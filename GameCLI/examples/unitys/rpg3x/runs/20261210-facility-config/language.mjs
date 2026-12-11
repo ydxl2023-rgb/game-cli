@@ -1,0 +1,13 @@
+import {FileBlob,SpreadsheetFile} from '@oai/artifact-tool';
+const root='G:/Works/GameCLI/GameCLI/examples/unitys/rpg3x';
+const old=await SpreadsheetFile.importXlsx(await FileBlob.load(`${root}/runs/20261210-facility-config/original-language.xlsx`));
+const generated=await SpreadsheetFile.importXlsx(await FileBlob.load(`${root}/runs/20261210-facility-tasks/input/propLanguage.xlsx`));
+const sheet=old.worksheets.getItem('Language');
+const existing=sheet.getRange('A1:H328').values;
+const keys=new Set(existing.slice(3).map(row=>row[1]));
+const added=generated.worksheets.getItem('Language').getRange('A4:H338').values.filter(row=>!keys.has(row[1]));
+if(added.length!==10)throw Error(`Expected ten rows, found ${added.length}`);
+for(let i=0;i<added.length;i++)sheet.getRange(`A${329+i}:H${329+i}`).copyFrom(sheet.getRange('A328:H328'),'all');
+sheet.getRange('A329:H338').values=added;
+await (await SpreadsheetFile.exportXlsx(old)).save(`${root}/config/propLanguage.xlsx`);
+console.log(JSON.stringify(added.map(row=>({id:row[1],text:row[3]}))));

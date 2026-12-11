@@ -1,0 +1,166 @@
+using UnityEngine;
+
+namespace Oathx.Battle.Render
+{
+    /// <summary>Plays construction before replacing a building's visual mesh in place.</summary>
+    public sealed class FacilityRepairView
+    {
+        /// <summary>Existing scene mesh retaining its pivot and navigation components.</summary>
+        private readonly MeshFilter filter;
+
+        /// <summary>Existing renderer retaining its battle health property block.</summary>
+        private readonly MeshRenderer renderer;
+
+        /// <summary>Complete model authored at the same local pivot.</summary>
+        private readonly MeshFilter model;
+
+        /// <summary>Complete model's shared palette materials.</summary>
+        private readonly Material[] materials;
+
+        /// <summary>Normalized construction appearance loaded with the world.</summary>
+        private readonly GameObject effectTemplate;
+
+        /// <summary>World-owned effect parent.</summary>
+        private readonly Transform parent;
+
+        /// <summary>Original building envelope used to place the effect.</summary>
+        private readonly Bounds bounds;
+
+        /// <summary>Configured presentation duration in seconds.</summary>
+        private readonly float duration;
+
+        /// <summary>Separate damaged decorations removed with the completed appearance.</summary>
+        private readonly GameObject[] damagedObjects;
+
+        /// <summary>Live construction instance, or null outside construction.</summary>
+        private GameObject effect;
+
+        /// <summary>Persistent effects authored under the completed model.</summary>
+        private GameObject ambient;
+
+        /// <summary>Presentation time remaining; paused with the world.</summary>
+        private float remaining;
+
+        /// <summary>Whether construction is currently visible.</summary>
+        public bool isRepairing
+        {
+            get
+            {
+                return effect;
+            }
+        }
+
+        /// <summary>Whether the complete mesh is installed.</summary>
+        public bool isComplete
+        {
+            get
+            {
+                return filter.sharedMesh == model.sharedMesh;
+            }
+        }
+
+        /// <summary>Bind a single-mesh building without changing authored scene transforms.</summary>
+        /// <param name="target">Existing building root.</param>
+        /// <param name="complete">Complete model with a matching local pivot.</param>
+        /// <param name="construction">Normalized original construction effect.</param>
+        /// <param name="owner">World-owned parent.</param>
+        /// <param name="envelope">Original world bounds.</param>
+        /// <param name="seconds">Configured construction duration.</param>
+        /// <param name="remnants">Authored damaged parts hidden after construction.</param>
+        public FacilityRepairView(Transform target, GameObject complete, GameObject construction,
+            Transform owner, Bounds envelope, float seconds, GameObject[] remnants)
+        {
+            filter = target.GetComponentInChildren<MeshFilter>();
+            renderer = filter.GetComponent<MeshRenderer>();
+            model = complete.GetComponentInChildren<MeshFilter>();
+            materials = model.GetComponent<MeshRenderer>().sharedMaterials;
+            effectTemplate = construction;
+            parent = owner;
+            bounds = envelope;
+            duration = seconds;
+            damagedObjects = remnants;
+        }
+
+        /// <summary>Begin visual construction after the server has committed the repair.</summary>
+        public void Begin()
+        {
+            effect = Object.Instantiate(effectTemplate, parent, false);
+            effect.name = "FacilityConstruction_" + filter.name;
+            effect.transform.position = new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
+            effect.transform.localScale = Vector3.one * Mathf.Max(bounds.size.x, bounds.size.z);
+            remaining = duration;
+            foreach (var particles in effect.GetComponentsInChildren<ParticleSystem>(true))
+                particles.Play(false);
+        }
+
+        /// <summary>Advance construction without changing persistent task data.</summary>
+        /// <param name="deltaTime">Running world presentation time.</param>
+        public void Update(float deltaTime)
+        {
+            if (effect)
+            {
+                remaining -= deltaTime;
+                if (remaining <= 0f)
+                    Complete();
+            }
+        }
+
+        /// <summary>Install the saved complete state immediately or after construction.</summary>
+        public void Complete()
+        {
+            filter.sharedMesh = model.sharedMesh;
+            renderer.sharedMaterials = materials;
+            foreach (var part in damagedObjects)
+                part.SetActive(false);
+
+            Dispose();
+            var template = model.transform.Find("AmbientEffects");
+            if (template)
+                ambient = Object.Instantiate(template.gameObject, filter.transform, false);
+        }
+
+        /// <summary>Keep particle and tool animation clocks aligned with world pause.</summary>
+        /// <param name="paused">Whether presentation should freeze.</param>
+        public void SetPaused(bool paused)
+        {
+            if (ambient)
+            {
+                foreach (var particles in ambient.GetComponentsInChildren<ParticleSystem>(true))
+                {
+                    if (paused)
+                        particles.Pause(false);
+                    else
+                        particles.Play(false);
+                }
+            }
+
+            if (effect)
+            {
+                foreach (var animator in effect.GetComponentsInChildren<Animator>(true))
+                    animator.speed = paused ? 0f : 1f;
+
+                foreach (var particles in effect.GetComponentsInChildren<ParticleSystem>(true))
+                {
+                    if (paused)
+                        particles.Pause(false);
+                    else
+                        particles.Play(false);
+                }
+            }
+        }
+
+        /// <summary>Release an interrupted or finished construction appearance.</summary>
+        public void Dispose()
+        {
+            if (ambient)
+                Object.Destroy(ambient);
+
+            ambient = null;
+            if (effect)
+                Object.Destroy(effect);
+
+            effect = null;
+            remaining = 0f;
+        }
+    }
+}

@@ -1,0 +1,67 @@
+{
+  "Facility": [
+    [
+      "Facility",
+      "N8",
+      null,
+      "Assets/Models/Miniwow/Repaired/forge_building-60002-39e3cc643c9f9b0e5f63_repaired.prefab"
+    ],
+    [
+      "Facility",
+      "O8",
+      null,
+      "Assets/Data/Effects/FacilityRepair/FacilityRepair.prefab"
+    ],
+    [
+      "Facility",
+      "P8",
+      0,
+      3
+    ]
+  ],
+  "Task": [
+    [
+      "Task",
+      "D26",
+      "前往铁匠铺，解锁铁匠铺",
+      "修复铁匠铺，恢复营业"
+    ],
+    [
+      "Task",
+      "E26",
+      "InteractFacility",
+      "RepairFacility"
+    ],
+    [
+      "Task",
+      "J26",
+      0,
+      1
+    ]
+  ],
+  "Language": [
+    [
+      "Language",
+      "D338",
+      "前往铁匠铺，解锁铁匠铺",
+      "修复铁匠铺，恢复营业"
+    ]
+  ],
+  "FacilityChangedRecord": [
+    "5"
+  ],
+  "TaskChangedRecord": [
+    "62005"
+  ],
+  "LanguageChangedRecord": [
+    "1419580622"
+  ],
+  "RepairHidePaths": {
+    "oldCellsUnchanged": true,
+    "forgePaths": [
+      "HomeWorldGeometry/Decorations/planks/planks_building-60002-1a5c7778382899dd0dd5",
+      "HomeWorldGeometry/Decorations/planks/planks_building-60002-b7518b48efd9358c709d"
+    ],
+    "otherFacilitiesEmpty": true
+  }
+}

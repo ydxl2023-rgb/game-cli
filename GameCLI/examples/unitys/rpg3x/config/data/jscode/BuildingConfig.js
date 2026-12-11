@@ -10,6 +10,8 @@ propBuildingConfig = {
 	[99999]:{ID:99999,NumID:99999,WorldId:1,ScenePath:"HomeWorldGeometry/Buildings/forgebase_building-60002-39e3cc643c9f9b0e5f63",MaxHp:1000,Defense:10,CampId:1},
 	[99998]:{ID:99998,NumID:99998,WorldId:1,ScenePath:"HomeWorldGeometry/Buildings/wellrim",MaxHp:1000,Defense:10,CampId:1},
 	[99997]:{ID:99997,NumID:99997,WorldId:1,ScenePath:"HomeWorldGeometry/Buildings/gryphon_1286",MaxHp:1000,Defense:10,CampId:1},
-	[99996]:{ID:99996,NumID:99996,WorldId:1,ScenePath:"HomeWorldGeometry/Buildings/pavilion_building-60019-6ee9c9e9301a0aa97d23",MaxHp:1000,Defense:10,CampId:1}
+	[99996]:{ID:99996,NumID:99996,WorldId:1,ScenePath:"HomeWorldGeometry/Buildings/pavilion_building-60019-6ee9c9e9301a0aa97d23",MaxHp:1000,Defense:10,CampId:1},
+	[99995]:{ID:99995,NumID:99995,WorldId:1,ScenePath:"HomeWorldGeometry/Buildings/rubble_building-60016-6034b8473a1e7dfc69d3",MaxHp:1000,Defense:10,CampId:1},
+	[99994]:{ID:99994,NumID:99994,WorldId:1,ScenePath:"HomeWorldGeometry/Buildings/rubble_building-60003-83a4ac9a4dcd4df8bae3",MaxHp:1000,Defense:10,CampId:1}
 
 }

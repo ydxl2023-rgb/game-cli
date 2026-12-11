@@ -12,6 +12,9 @@ public sealed class MasterEntity : XEntity
     /// <summary>Owned committed checkpoint, detached from protocol buffers.</summary>
     private HomeWorldCheckpoint worldCheckpoint;
 
+    /// <summary>Permanent facility unlocks independent of world health.</summary>
+    private HashSet<int> unlockedFacilities = new HashSet<int>();
+
     /// <summary>Persistent building entities indexed by authored identity.</summary>
     private readonly Dictionary<int, BuildingEntity> buildings = new Dictionary<int, BuildingEntity>();
 
@@ -96,6 +99,21 @@ public sealed class MasterEntity : XEntity
     public bool recoveredFromBackup
     { get; private set; }
 
+    /// <summary>Check a committed facility unlock.</summary>
+    /// <param name="id">Facility identity.</param>
+    /// <returns>Whether the facility has been unlocked.</returns>
+    public bool IsFacilityUnlocked(int id)
+    {
+        return unlockedFacilities.Contains(id);
+    }
+
+    /// <summary>Capture detached permanent unlocks.</summary>
+    /// <returns>Ordered facility identities.</returns>
+    public List<int> GetUnlockedFacilities()
+    {
+        return unlockedFacilities.OrderBy(value => value).ToList();
+    }
+
     /// <summary>
     /// Initialize the complete player graph from the successful login reply.
     /// </summary>
@@ -135,6 +153,7 @@ public sealed class MasterEntity : XEntity
             hero.Destroy();
 
         tasks.Apply(data.tasks);
+        unlockedFacilities = new HashSet<int>(data.unlockedFacilities);
         homeWorld = data.homeWorld;
         heros = nextHeros;
         resources = nextResources;
@@ -158,6 +177,7 @@ public sealed class MasterEntity : XEntity
             return false;
 
         tasks.Apply(response.tasks);
+        unlockedFacilities = new HashSet<int>(response.unlockedFacilities);
         resources = new Dictionary<int, long>(response.resources);
         revision = response.revision;
 
@@ -296,6 +316,7 @@ public sealed class MasterEntity : XEntity
             recoveredFromBackup = recoveredFromBackup,
             heros = GetHeros().Select(hero => hero.Capture()).ToList(),
             resources = GetResources(),
+            unlockedFacilities = GetUnlockedFacilities(),
             chapters = GetChapters().ToDictionary(chapter => chapter.chapterId)
         };
     }
@@ -306,6 +327,7 @@ public sealed class MasterEntity : XEntity
     public override void Destroy()
     {
         tasks.Destroy();
+        unlockedFacilities.Clear();
         foreach (var hero in heros.Values)
             hero.Destroy();
 

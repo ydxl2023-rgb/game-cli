@@ -237,6 +237,41 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext4320 = 1193902361;
         /// <summary>
+        /// LG-FacilityConfig-Facility-1-Name-3-2-0
+        /// 旅店
+        /// </summary>
+        public const int LGFacilityName320 = 1724559558;
+        /// <summary>
+        /// LG-FacilityConfig-Facility-2-Name-4-2-0
+        /// 医院
+        /// </summary>
+        public const int LGFacilityName420 = 654068384;
+        /// <summary>
+        /// LG-FacilityConfig-Facility-3-Name-5-2-0
+        /// 商店
+        /// </summary>
+        public const int LGFacilityName520 = 661069910;
+        /// <summary>
+        /// LG-FacilityConfig-Facility-4-Name-6-2-0
+        /// 狮鹫
+        /// </summary>
+        public const int LGFacilityName620 = 1819547636;
+        /// <summary>
+        /// LG-FacilityConfig-Facility-5-Name-7-2-0
+        /// 铁匠铺
+        /// </summary>
+        public const int LGFacilityName720 = 689765238;
+        /// <summary>
+        /// LG-FacilityConfig-Facility-6-Name-8-2-0
+        /// 水井
+        /// </summary>
+        public const int LGFacilityName820 = 540929920;
+        /// <summary>
+        /// LG-FacilityConfig-Facility-7-Name-9-2-0
+        /// 废墟
+        /// </summary>
+        public const int LGFacilityName920 = 1386468582;
+        /// <summary>
         /// LG-LegacyLanguageConfig-LegacyLanguage-10000-CN-3-3-0
         /// 你的游戏版本有更新, 更新包大小为 %s/MB 当前处于 %s, 点击确定进行更新
         /// </summary>
@@ -1666,6 +1701,31 @@ namespace Config
         /// 通关霍尔山1.山脚
         /// </summary>
         public const int LGTaskDescription2030 = 505057981;
+        /// <summary>
+        /// LG-TaskConfig-Task-62001-Description-21-3-0
+        /// 前往旅店，解锁旅店
+        /// </summary>
+        public const int LGTaskDescription2130 = 2026846462;
+        /// <summary>
+        /// LG-TaskConfig-Task-62002-Description-22-3-0
+        /// 前往医院，解锁医院
+        /// </summary>
+        public const int LGTaskDescription2230 = 665873440;
+        /// <summary>
+        /// LG-TaskConfig-Task-62003-Description-23-3-0
+        /// 前往商店，解锁商店
+        /// </summary>
+        public const int LGTaskDescription2330 = 44454194;
+        /// <summary>
+        /// LG-TaskConfig-Task-62004-Description-24-3-0
+        /// 前往狮鹫，解锁狮鹫
+        /// </summary>
+        public const int LGTaskDescription2430 = 626268568;
+        /// <summary>
+        /// LG-TaskConfig-Task-62005-Description-25-3-0
+        /// 前往铁匠铺，解锁铁匠铺
+        /// </summary>
+        public const int LGTaskDescription2530 = 1419580622;
         /// <summary>
         /// config data table
         /// </summary>

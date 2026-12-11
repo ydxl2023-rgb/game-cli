@@ -14,6 +14,7 @@ public sealed class TaskSystem : RuntimeSystem
         Subscribe<HomeReady>(OnHomeReady);
         Subscribe<TaskTalkFinished>(OnTalkFinished);
         Subscribe<TaskActionRequested>(OnAction);
+        Subscribe<TaskInteractRequested>(OnInteract);
 
         return true;
     }
@@ -34,6 +35,16 @@ public sealed class TaskSystem : RuntimeSystem
         return ApplyResponse(code, response);
     }
 
+    /// <summary>Apply a committed facility interaction.</summary>
+    /// <param name="code">Server outcome.</param>
+    /// <param name="response">Committed task and unlock snapshot.</param>
+    /// <returns>Whether a new revision was applied.</returns>
+    [RpcServerCallClient(XRpcType.Tcp)]
+    public bool TaskInteract(int code, TaskResponse response)
+    {
+        return ApplyResponse(code, response);
+    }
+
     /// <summary>Apply a reward receipt and advance the current task.</summary>
     /// <param name="code">Server outcome.</param>
     /// <param name="response">Committed task and resource snapshot.</param>
@@ -42,6 +53,27 @@ public sealed class TaskSystem : RuntimeSystem
     public bool TaskReceive(int code, TaskResponse response)
     {
         return ApplyResponse(code, response);
+    }
+
+    /// <summary>Send the configured facility interaction through the generated RPC.</summary>
+    /// <param name="request">Logical position and task target.</param>
+    /// <returns>Whether an authenticated request was submitted.</returns>
+    private bool OnInteract(TaskInteractRequested request)
+    {
+        var login = XEntityManager.GetSingleton().QueryEntity<LoginEntity>();
+        if (string.IsNullOrEmpty(login.sessionToken))
+            return false;
+
+        Rpc.TaskInteract(new ReqTaskInteract
+        {
+            taskId = request.taskId,
+            facilityId = request.facilityId,
+            xRaw = request.xRaw,
+            zRaw = request.zRaw,
+            sessionToken = login.sessionToken
+        });
+
+        return true;
     }
 
     /// <summary>Apply authoritative data before notifying task consumers.</summary>

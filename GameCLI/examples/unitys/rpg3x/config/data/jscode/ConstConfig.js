@@ -51,6 +51,7 @@ CONST_INITIAL_HERO_ID=90002
 CONST_INITIAL_HERO_LEVEL=90003
 CONST_LOCAL_DATABASE_FILE=90004
 CONST_SKILL_TIMELINE_CATALOG=90005
+CONST_FACILITY_REPAIR_WIDGET=90006
 
 
 propConstConfig = {
@@ -99,9 +100,10 @@ propConstConfig = {
 	[50003]:{ID:50003,NumID:50003,Value:"9",Version:"",MissingFields:"Version",LegacyAliases:""},
 	[50004]:{ID:50004,NumID:50004,Value:"9",Version:"",MissingFields:"Version",LegacyAliases:""},
 	[90001]:{ID:90001,NumID:90001,Value:"{\"campId\":1,\"tickRate\":30,\"fightId\":1,\"spawnZ\":14.11279,\"spawnX\":-23.90721,\"actorId\":1,\"realMinutesPerDay\":8,\"daysPerMonth\":3,\"startHour\":6,\"dayStartHour\":6,\"duskStartHour\":18,\"nightStartHour\":20}",Version:"",MissingFields:"",LegacyAliases:""},
-	[90002]:{ID:90002,NumID:90002,Value:"10001"},
-	[90003]:{ID:90003,NumID:90003,Value:"1"},
-	[90004]:{ID:90004,NumID:90004,Value:"home.homeentity.hero.sqlite3"},
-	[90005]:{ID:90005,NumID:90005,Value:"Assets/Data/SkillTimelines/catalog.json"}
+	[90002]:{ID:90002,NumID:90002,Value:"10001",Version:"",MissingFields:"",LegacyAliases:""},
+	[90003]:{ID:90003,NumID:90003,Value:"1",Version:"",MissingFields:"",LegacyAliases:""},
+	[90004]:{ID:90004,NumID:90004,Value:"home.homeentity.hero.sqlite3",Version:"",MissingFields:"",LegacyAliases:""},
+	[90005]:{ID:90005,NumID:90005,Value:"Assets/Data/SkillTimelines/catalog.json",Version:"",MissingFields:"",LegacyAliases:""},
+	[90006]:{ID:90006,NumID:90006,Value:"Assets/Data/Widgets/UIFacilityRepair.prefab",Version:"",MissingFields:"",LegacyAliases:""}
 
 }

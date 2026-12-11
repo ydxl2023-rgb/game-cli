@@ -1,0 +1,14 @@
+import fs from 'node:fs/promises';
+import {FileBlob,SpreadsheetFile} from '@oai/artifact-tool';
+const root='G:/Works/GameCLI/GameCLI/examples/unitys/rpg3x';
+const dir=`${root}/runs/20261211-jeweler-tailor-config`;
+const book=await SpreadsheetFile.importXlsx(await FileBlob.load(`${dir}/original-Language.xlsx`));
+const sheet=book.worksheets.getItem('Language');
+const rows=sheet.getRange('A1:H340').values;
+const i=rows.findIndex(row=>Number(row[1])===1386468582);
+if(i<3)throw Error('Missing facility 7 name');
+sheet.getRange(`D${i+1}`).values=[['珠宝店']];
+const additions=JSON.parse(await fs.readFile(`${dir}/language-additions.json`,'utf8'));
+sheet.getRange('A341:H343').copyFrom(sheet.getRange('A338:H340'),'all');
+sheet.getRange('A341:H343').values=additions;
+await(await SpreadsheetFile.exportXlsx(book)).save(`${root}/config/propLanguage.xlsx`);

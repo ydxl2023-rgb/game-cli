@@ -211,6 +211,14 @@ public sealed class LocalServer : IDisposable
         ReplyTask(nameof(TaskFinishTalk), request.sessionToken, () => database.FinishTaskTalk(request.taskId));
     }
 
+    /// <summary>Validate and commit a configured facility interaction.</summary>
+    /// <param name="request">Authenticated interaction.</param>
+    [RpcOfflineCallLocal]
+    public void TaskInteract(ReqTaskInteract request)
+    {
+        ReplyTask(nameof(TaskInteract), request.sessionToken, () => database.InteractTask(request));
+    }
+
     /// <summary>Receive a task reward after its condition has completed.</summary>
     /// <param name="request">Completed task and login session.</param>
     [RpcOfflineCallLocal]

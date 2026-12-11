@@ -1,5 +1,42 @@
 # RPG3X 迁移状态
 
+## 火堆大范围补光试做（2026-12-11，self-tested）
+
+新增无阴影宽角暖色聚光灯，与原点光源共用昼夜权重。开关对比证明更大范围地面与周边物体受光，运行专项PASS ALL，代码检查无问题；尚未GPU性能测量，效果待用户反馈。详情CAMPFIRE.md，证据runs/20261211-campfire-fill。
+
+
+## 中央火堆火焰与夜光（2026-12-11，accepted）
+
+fire_850增加循环火焰与暖色无阴影点光源（用户后续要求大火：粒子尺寸翻倍、夜光半径14、强度18；证据runs/20261211-campfire-large），现有HomeDaylight驱动夜晚渐亮、白天关闭。日夜/无灯画面对照及暂停恢复、卸载专项PASS ALL，独立验收通过，编译无错误。验证当前HighFidelity质量档。详情modules/facility-repair/CAMPFIRE.md，证据runs/20261211-campfire。
+
+
+## 铁匠铺烟囱烟雾（2026-12-11，accepted）
+
+完整模型新增AmbientEffects/ChimneySmoke，复用旧工程烟雾材质并按4×4序列播放，6粒子/秒、最多40，无新增灯光阴影。FacilityRepairView在完工/已解锁恢复时创建，随世界暂停恢复并在关闭时释放。真实任务验证铁匠完工出烟；专项生命周期PASS ALL、独立复核通过、最终编译成功。未完成本轮完整七任务回归或Player构建。详情modules/facility-repair/FORGE-SMOKE.md，证据runs/20261211-forge-smoke。
+
+
+## 铁匠铺修复任务（2026-12-11，功能验收通过，导航保留原烘焙）
+
+设施5/任务62005接入通用RepairFacility，保留用户新的NPC站位；5金币修复、施工3秒、换完整模型、显示NPC、奖励10金币。新增RepairHidePaths隐藏两组独立旧木板，其他设施为空。完整七任务、旧Ready领取、施工中退出和重登PASS ALL，最终编译及Console零错误，独立复核通过修复/解锁流程。用户存档未重置。
+
+明确限制：HomeGrid未重烘焙，旧木板隐藏后原范围内部分格仍不可走（5.5,27.5及9.5,26.5）；交互点路径可达。后续修复前后导航切换须保留其他物件阻挡，不直接清格。详情modules/facility-repair/FORGE-REPAIR.md；证据runs/20261211-forge-repair。
+
+## 铁匠铺完整模型（2026-12-11，accepted）
+
+按用户原图新增开放式石炉铁匠作坊，对应forgebase_building-60002红圈位置，保留原挂点、水平占地和破损资源。2620三角形、单材质prefab、FBX及可编辑Blender完成；正背面、Unity导入和原节点下占地检查通过，独立复核通过。炉火为静态几何，本轮未改设施5的任务/模型切换配置。详情modules/repaired-buildings/FORGE.md，证据runs/20261211-forge-model。
+
+## 珠宝店与裁缝店任务/NPC（2026-12-11，accepted）
+
+新增62006珠宝店、62007裁缝店，接原五建筑任务后；两者按配置扣费、施工3秒、切换完整模型后显示NPC。原默认开放废墟7在登录时按新任务门槛回锁，已完成建筑和角色数据保留。裁缝节点移入Buildings，新增NpcAnchor最终(5,0,43)/Yaw90，通过导航和实际Game视角遮挡检查；原七个站位不变。七任务完整流程及存档重登PASS ALL，代码/架构零error、Unity Console零错误、独立验收通过。详情modules/facility-repair/CRAFT-FACILITIES.md，证据runs/20261211-craft-facilities。本条覆盖前次模型尚未接入任务的阶段说明。
+
+## 珠宝店与裁缝店模型（2026-12-11，accepted）
+
+按用户确认的上方珠宝店、下方裁缝店新增两套完整模型，保留原废墟和Home场景。FBX、单材质prefab和可编辑Blender已生成；原挂点及水平占地保留，完整高度独立恢复。2332/2972三角形，UV2与Unity导入检查通过，Console零错误。详情 modules/repaired-buildings/CRAFT-SHOPS.md。尚未接入这两家店的新任务/NPC及修复切换。
+
+## 建筑修复任务（2026-12-11，accepted）
+
+旅店、医院、商店已接入配置驱动的 RepairFacility：到达交互点显示按钮，点击后事务结算，播放施工效果，切换完整模型后显示 NPC。商店使用用户指定双坡棚，旧模型保留。重复提交、旧 Ready、暂停、施工中退出与重登全部通过，Unity 完整流程 PASS ALL，独立复核通过。详情见 modules/facility-repair/README.md。本条将此前仅模型的阶段推进为已接入任务；未进行 Player 发布构建。
+
 ## 公共 UIJoystick（2026-12-04）
 
 HomeJoystick 已抽取为 Systems/Common/UI/UIJoystick.cs；预制和图片位于 Assets/Data/Widgets/Common/Micros/Joystick。HomeWorld/HomeRenderWorld 使用公共类型，Home安装工具同步公共预制路径。组件仅输出输入状态，不依赖Home或Battle，未来世界复用同一组件/预制。脚本/预制GUID保持；脚本改名后的缓存引用问题已通过重新导入预制/场景解决，未新增运行时防御或自动查找。输入死区、多指归属、拖动、双实例隔离、禁用复位、主角移动动画与退出释放全部通过。详见modules/common-joystick及runs/20261204-common-joystick。
@@ -685,3 +722,39 @@ propBuilding新增99998水井、99997 gryphon_1286、99996 pavilion，均沿用H
 ## 圆形脚底阴影与固定太阳（2026-12-10）
 
 主角/五职业怪物/换装关闭身体武器实时投影，沿用公共预制和共享柔边黑圆材质；空怪物Shadow配置默认使用公共脚底阴影。死亡同钟淡出、暂停和退出清理通过。太阳方向固定，昼夜亮度颜色保持；本轮未烘焙静态场景。50额外角色同帧测试drawCalls1483→1096（约-26.1%，Editor统计，非FPS）。详情modules/foot-shadow与runs/20261210-foot-shadow。优化前检查点已推送origin/main 472d485b1；本轮阴影优化独立提交。
+
+## 2026-12-10：配置驱动设施任务与解锁NPC — self-tested
+
+追加旅店→医院→商店→狮鹫→铁匠铺五任务，通用InteractFacility读取配置目标、消耗、奖励及解锁列表，不按任务ID写分支。propFacility配置既有建筑路径、NPC角色与站位；保持场景布局。LocalServer SQL v9事务扣费/领奖/永久解锁，MasterEntity随登录和任务回复恢复；HomeDisplayWorld预载NPC，解锁提交后显示，暂停与退出统一管理。NPC暂用已有三维职业角色去武器适配，未迁移二维Spine或实现经营窗口。
+
+实际Unity完整流程124项断言及PASS ALL：五次HUD寻路/交互/领奖、非法请求与资源不足拒绝、幂等、NPC显示/暂停/销毁、服务器重启重登、旧v8存档升级保留英雄资源。代码/架构passed，独立审查通过，临时探针已归档并经AssetDatabase删除。每日06:30刷怪增加铁匠铺解锁条件，不删除已有怪物。详见modules/facility-tasks及runs/20261210-facility-tasks。未做Player构建，未提交本轮改动。
+
+旅店交互点修正（2026-12-10）：Facility ID1站位改(-15,0,-2)、Yaw0。实际HUD寻路/领奖/NPC显示PASS ALL，最终画面确认门前可见、不再藏于树后；其他设施配置不变，证据runs/20261210-inn-point。
+
+任务金币消耗显示修复（2026-12-10）：UIHome不再用资源70001查装备表，改用CommonText金币名称配置。完整任务线、带成本HUD、重登升级与全程0异常通过，code passed、Console0错误，证据runs/20261210-task-cost-fix。
+
+商店NPC遮挡修正（2026-12-10）：ID3改为(1,0,14)、Yaw0，原建筑/导航不变。五个实际NPC均按Game角度复查，任务/重登/0异常通过，证据runs/20261210-npc-visibility。
+
+## 2026-12-10：NPC场景站位编辑器 — self-tested
+
+Rpg3x/Home/NPC站位编辑器，五建筑下创建EditorOnly的NpcAnchor，W/E编辑世界位置与Y轴朝向、Inspector半径、真实去武器Idle预览及Scene交互圈。同步按钮保存场景并调用tools/facility-points写Excel和原e2cs导出，仅发布Facility相关资源。源Excel并发变化、锁定、非法输入和语言引用变化明确失败，普通发布异常回滚；同步时又拖动不误报一致。运行仍读配置，编辑预览不影响战斗。
+
+Unity编辑/Undo/Redo/实际同步/并发编辑/保存重开/预览清理PASS ALL；完整五任务与重登、锚点隐藏和无预览泄漏PASS ALL，全程0异常。代码架构检查passed，独立审查通过，临时探针归档后通过AssetDatabase删除。说明modules/npc-anchor，证据runs/20261210-npc-anchor。未做Player构建，未提交推送。
+
+## 2026-12-10：水井与废墟交互NPC — self-tested
+
+水井复用building99998，新增Facility6；rubble移Buildings并以99995注册建筑，新增Facility7。各增NpcAnchor和默认开放NPC，UnlockTask0登录事务幂等入库，不修改原5任务或用户既有站位。七导航点可达、NPC显示/点击、原任务线、旧档升级、SQL重开恢复及0异常通过。code passed、独立审查通过，证据runs/20261210-extra-facilities，说明modules/extra-facilities。未做Player构建，未提交推送。
+
+## 2026-12-10：旅店、医院、商店完整模型 — self-tested
+
+按原完整态图与当前模型的尺度/pivot制作真实几何修复版，保留独立损毁模型。Blender源位于art/repaired-buildings，FBX与单材质优化prefab位于Assets/Models/Miniwow/Repaired。三角面8292/2216/672，Unity导入与材质合并bounds误差0、UV2有效、Console0错误；正反面独立审查通过。Home场景、NPC站位、配置与导航未改，任务完成切换完整模型尚未接入。详见modules/repaired-buildings与runs/20261210-repaired-buildings。未提交推送。
+
+## 2026-12-11：双坡木棚修复版商店 — self-tested
+
+用户选用当前双坡蓝屋顶木棚作为商店，修补孔洞/檐口/木构件并保留造型。新增Shop-Gabled-Repaired.blend和shop_gabled_building-60019_repaired预制，原破损模型与此前四坡亭保留。1012三角面、单材质、UV2有效，Unity导入0错误，13旧文件哈希不变。证据runs/20261211-gabled-shop；任务修复切换未接入，未提交推送。
+
+
+
+
+
+

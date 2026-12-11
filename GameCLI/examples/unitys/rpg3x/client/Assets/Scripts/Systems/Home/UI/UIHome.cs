@@ -26,10 +26,22 @@ public sealed class UIHome : UIWidget<VMHome>
             var config = Config.Excel.taskConfig[task.taskId];
             var chapter = Config.Excel.taskChapterConfig.Values.First(value => value.TaskIDs.Contains(task.taskId));
             vm.ChapterText = chapter.ID + "-" + (chapter.TaskIDs.IndexOf(task.taskId) + 1);
-            vm.TaskText = Config.Excel.propLanguageById(int.Parse(config.Description, CultureInfo.InvariantCulture));
+            vm.TaskText = CommonText.GetConfigured(config.Description);
             vm.TaskProgress = task.progress.ToString(CultureInfo.InvariantCulture) + "/" + config.Target;
             vm.TaskAction = CommonText.Get(entity.tasks.GetStatus(task.taskId) == TaskStatus.Ready
                 ? Config.Excel.HOME_TASK_RECEIVE : Config.Excel.HOME_TASK_GO);
+            if (TaskParameters.IsFacility(config.Condition))
+            {
+                var parameters = TaskParameters.Read(task.taskId);
+                foreach (var cost in parameters.costs)
+                {
+                    vm.TaskProgress += " · " + CommonText.Get(cost.id)
+                        + " " + cost.number;
+                }
+
+                if (entity.tasks.GetStatus(task.taskId) == TaskStatus.Ready)
+                    vm.TaskAction = "解锁";
+            }
         }
 
         return true;

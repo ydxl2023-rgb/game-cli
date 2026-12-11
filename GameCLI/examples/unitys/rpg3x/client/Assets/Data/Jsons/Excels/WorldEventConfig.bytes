@@ -12,7 +12,7 @@
       "Hour": 6,
       "Minute": 30,
       "Repeat": 1,
-      "Condition": "GetEnemyCount() < 6",
+      "Condition": "IsFacilityUnlocked(5) && GetEnemyCount() < 6",
       "Action": "SpawnGroup",
       "Args": "1"
     }

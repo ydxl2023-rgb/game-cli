@@ -6,6 +6,14 @@ using Config;
 /// </summary>
 public static class CommonText
 {
+    /// <summary>Resolve a configuration string exported as a language identity or literal text.</summary>
+    /// <param name="text">Exported configuration text.</param>
+    /// <returns>Localized display text.</returns>
+    public static string GetConfigured(string text)
+    {
+        return int.TryParse(text, out var id) ? Excel.propLanguageById(id) : text;
+    }
+
     /// <summary>Resolve a legacy gameplay text through the migrated language catalog.</summary>
     /// <param name="id">Original language identifier, or zero for omitted source text.</param>
     /// <returns>The migrated Chinese text, or empty when the source has no entry.</returns>

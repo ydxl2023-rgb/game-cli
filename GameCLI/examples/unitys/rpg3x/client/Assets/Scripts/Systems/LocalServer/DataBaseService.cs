@@ -94,6 +94,21 @@ public sealed class DataBaseService : IDisposable
                     session.Execute("INSERT OR IGNORE INTO master_tasks VALUES(?,0,0)", taskId);
             }
 
+            foreach (var facility in Config.Excel.facilityConfig.Values)
+            {
+                if (facility.UnlockTask == 0)
+                {
+                    session.Execute("INSERT OR IGNORE INTO master_facilities VALUES(?)", facility.ID);
+                }
+                else
+                {
+                    // A former default facility must complete its newly configured unlock task.
+                    session.Execute("DELETE FROM master_facilities WHERE facility_id=? AND NOT EXISTS"
+                        + "(SELECT 1 FROM master_tasks WHERE task_id=? AND claimed=1)",
+                        facility.ID, facility.UnlockTask);
+                }
+            }
+
             return new LocalAccountData {
                 pid = 1,
                 tmcreate = created,
@@ -241,6 +256,79 @@ public sealed class DataBaseService : IDisposable
         });
     }
 
+    /// <summary>Commit a nearby facility interaction and consume its configured costs once.</summary>
+    /// <param name="request">Authenticated interaction with a logical position.</param>
+    /// <returns>Committed snapshot, or null when conditions fail.</returns>
+    public TaskResponse InteractTask(ReqTaskInteract request)
+    {
+        if (!Config.Excel.taskConfig.TryGetValue(request.taskId, out var config)
+            || !TaskParameters.IsFacility(config.Condition))
+            return null;
+
+        var parameters = TaskParameters.Read(request.taskId);
+        if (parameters.facilityId != request.facilityId
+            || !Config.Excel.facilityConfig.TryGetValue(request.facilityId, out var facility))
+            return null;
+
+        var x = Oathx.Battle.Maths.f64.FromRaw(request.xRaw) - Oathx.Battle.Maths.f64.FromFloat(facility.X);
+        var z = Oathx.Battle.Maths.f64.FromRaw(request.zRaw) - Oathx.Battle.Maths.f64.FromFloat(facility.Z);
+        var radius = Oathx.Battle.Maths.f64.FromFloat(facility.Radius);
+        if (x * x + z * z > radius * radius)
+            return null;
+
+        return database.Transaction(session =>
+        {
+            var tasks = ReadTasks(session);
+            var task = tasks.FirstOrDefault(value => value.taskId == request.taskId);
+            if (task == null)
+                return null;
+            if (task.claimed || task.progress >= config.Target)
+                return ReadTaskResponse(session);
+            if (CurrentTask(tasks) != request.taskId)
+                return null;
+
+            var costs = parameters.costs.GroupBy(value => value.id)
+                .Select(group => new TaskResource
+                {
+                    id = group.Key,
+                    number = group.Sum(value => value.number)
+                }).ToArray();
+            foreach (var cost in costs)
+            {
+                var rows = session.Query("SELECT number FROM master_resources WHERE prop_id=?", cost.id);
+                if (cost.number < 0 || rows.Count == 0 || rows[0].GetInt64("number") < cost.number)
+                    return null;
+            }
+
+            foreach (var cost in costs)
+                session.Execute("UPDATE master_resources SET number=number-? WHERE prop_id=?", cost.number, cost.id);
+
+            session.Execute("UPDATE master_tasks SET progress=? WHERE task_id=?", config.Target, request.taskId);
+            if (config.AutoReceive != 0)
+                ReceiveTaskReward(session, request.taskId);
+
+            session.Execute("UPDATE master_player SET revision=revision+1 WHERE pid=1");
+
+            return ReadTaskResponse(session);
+        });
+    }
+
+    /// <summary>Store permanent unlocks separately from building damage snapshots.</summary>
+    /// <param name="session">Migration transaction.</param>
+    private static void CreateFacilitySchema(ISqlSession session)
+    {
+        session.Execute("CREATE TABLE master_facilities(facility_id INTEGER PRIMARY KEY)");
+    }
+
+    /// <summary>Read committed unlock identities.</summary>
+    /// <param name="session">Current transaction.</param>
+    /// <returns>Detached facility identities.</returns>
+    private static System.Collections.Generic.List<int> ReadFacilities(ISqlSession session)
+    {
+        return session.Query("SELECT facility_id FROM master_facilities ORDER BY facility_id")
+            .Select(row => Int(row, "facility_id")).ToList();
+    }
+
     /// <summary>Add persistent building health without modifying existing world records.</summary>
     /// <param name="session">Migration transaction.</param>
     private static void CreateBuildingSchema(ISqlSession session)
@@ -385,6 +473,12 @@ public sealed class DataBaseService : IDisposable
             session.Execute("INSERT OR REPLACE INTO master_resources VALUES(?,?)", reward.Id, number);
         }
 
+        if (TaskParameters.IsFacility(Config.Excel.taskConfig[taskId].Condition))
+        {
+            foreach (var id in TaskParameters.Read(taskId).unlockFacilities)
+                session.Execute("INSERT OR IGNORE INTO master_facilities VALUES(?)", id);
+        }
+
         session.Execute("UPDATE master_tasks SET claimed=1 WHERE task_id=?", taskId);
     }
 
@@ -396,6 +490,7 @@ public sealed class DataBaseService : IDisposable
         var response = new TaskResponse
         {
             revision = (long)session.Scalar("SELECT revision FROM master_player WHERE pid=1"),
+            unlockedFacilities = ReadFacilities(session),
             tasks = ReadTasks(session)
         };
 
@@ -419,7 +514,7 @@ public sealed class DataBaseService : IDisposable
         database = SqlDatabase.Open(databasePath);
         try
         {
-            if (database.schemaVersion > 8)
+            if (database.schemaVersion > 9)
                 throw new InvalidOperationException("Unsupported future local server schema.");
 
             database.Migrate(1, CreateSchema);
@@ -430,6 +525,7 @@ public sealed class DataBaseService : IDisposable
             database.Migrate(6, UpgradeWorldRandom);
             database.Migrate(7, CreateBuildingSchema);
             database.Migrate(8, UpgradeDamageRandom);
+            database.Migrate(9, CreateFacilitySchema);
         }
         catch
         {
@@ -637,6 +733,7 @@ public sealed class DataBaseService : IDisposable
 
         var data = new MasterData
         {
+            unlockedFacilities = ReadFacilities(session),
             tasks = ReadTasks(session),
             homeWorld = ReadWorld(session),
             pid = Int(row, "pid"),

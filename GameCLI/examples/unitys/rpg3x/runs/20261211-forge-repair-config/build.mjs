@@ -1,0 +1,17 @@
+import fs from 'node:fs/promises';
+import {FileBlob,SpreadsheetFile} from '@oai/artifact-tool';
+const root='G:/Works/GameCLI/GameCLI/examples/unitys/rpg3x';
+const dir=`${root}/runs/20261211-forge-repair-config`;
+const data=JSON.parse(await fs.readFile(`${dir}/inputs.json`,'utf8'));
+const books={};
+for(const n of ['Facility','Task','Language'])books[n]=await SpreadsheetFile.importXlsx(await FileBlob.load(`${dir}/original-${n}.xlsx`));
+const fi=data.Facility.Facility.findIndex(r=>r[0]===5)+1;
+const ti=data.Task.Task.findIndex(r=>r[0]===62005)+1;
+const li=data.Language.Language.findIndex(r=>String(r[2]).includes('Task-62005-Description'))+1;
+if(Math.min(fi,ti,li)<4)throw Error('Expected source records missing');
+books.Facility.worksheets.getItem('Facility').getRange(`N${fi}:P${fi}`).values=[['Assets/Models/Miniwow/Repaired/forge_building-60002-39e3cc643c9f9b0e5f63_repaired.prefab','Assets/Data/Effects/FacilityRepair/FacilityRepair.prefab',3]];
+const t=books.Task.worksheets.getItem('Task');
+t.getRange(`D${ti}:E${ti}`).values=[['修复铁匠铺，恢复营业','RepairFacility']];
+t.getRange(`J${ti}`).values=[[1]];
+books.Language.worksheets.getItem('Language').getRange(`D${li}`).values=[['修复铁匠铺，恢复营业']];
+for(const [n,b] of Object.entries(books))await(await SpreadsheetFile.exportXlsx(b)).save(`${root}/config/prop${n}.xlsx`);

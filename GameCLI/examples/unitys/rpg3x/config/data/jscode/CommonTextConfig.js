@@ -86,6 +86,7 @@ propCommonTextConfig = {
 	[1035]:{ID:1035,NumID:1035,Context:"1338727849"},
 	[1036]:{ID:1036,NumID:1036,Context:"1894850517"},
 	[1037]:{ID:1037,NumID:1037,Context:"2022958837"},
-	[1038]:{ID:1038,NumID:1038,Context:"1193902361"}
+	[1038]:{ID:1038,NumID:1038,Context:"1193902361"},
+	[70001]:{ID:70001,NumID:70001,Context:"2104579515"}
 
 }

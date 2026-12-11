@@ -16,7 +16,7 @@ using UnityEngine.EventSystems;
 /// <summary>
 /// Connects Unity resources and input to the logical Home world and its frame renderer.
 /// </summary>
-public sealed class HomeWorld : PlayWorld
+public sealed partial class HomeWorld : PlayWorld
 {
     /// <summary>
     /// Configured Home defaults prepared before scene loading.
@@ -192,6 +192,7 @@ public sealed class HomeWorld : PlayWorld
         previousInput = null;
         pointerPressed = false;
         keyboardMoving = false;
+        pendingFacility = 0;
         accumulated = 0;
 
         return true;
@@ -260,6 +261,7 @@ public sealed class HomeWorld : PlayWorld
 
         ReadSkillInput();
         ReadPointer();
+        UpdateFacilityInteraction();
         accumulated += deltaTime;
         var step = logic.deltaTime.Double;
         while (accumulated >= step)
@@ -296,29 +298,6 @@ public sealed class HomeWorld : PlayWorld
         return logic == null || logic.scheduler == null ? null : logic.CaptureWorld();
     }
 
-    /// <summary>
-    /// Submit a world destination through the current manual input.
-    /// </summary>
-    /// <param name="worldPosition">World point picked by the user.</param>
-    /// <returns>Whether a walkable destination was accepted.</returns>
-    public bool RequestMove(Vector3 worldPosition)
-    {
-        if (state != PlayWorldState.Fight || isClosing || isClosed || logic == null)
-            return false;
-
-        var target = F64Vector3D.FromRaw(ToFixed(worldPosition.x).Raw, 0, ToFixed(worldPosition.z).Raw);
-
-        return logic.RequestMove(target);
-    }
-
-    /// <summary>
-    /// Stop manual movement at the next fixed simulation tick.
-    /// </summary>
-    public void StopMove()
-    {
-        logic?.StopMove();
-    }
-
     /// <summary>Load a neighboring weapon preview without changing persistent equipment.</summary>
     /// <param name="direction">Positive for next, negative for previous.</param>
     /// <returns>Whether an appearance load was started.</returns>
@@ -333,6 +312,30 @@ public sealed class HomeWorld : PlayWorld
             OnWeaponLoaded, OnWeaponLoadFailed);
 
         return true;
+    }
+
+    /// <summary>
+    /// Submit a world destination through the current manual input.
+    /// </summary>
+    /// <param name="worldPosition">World point picked by the user.</param>
+    /// <returns>Whether a walkable destination was accepted.</returns>
+    public bool RequestMove(Vector3 worldPosition)
+    {
+        if (state != PlayWorldState.Fight || isClosing || isClosed || logic == null)
+            return false;
+
+        pendingFacility = 0;
+        var target = F64Vector3D.FromRaw(ToFixed(worldPosition.x).Raw, 0, ToFixed(worldPosition.z).Raw);
+
+        return logic.RequestMove(target);
+    }
+
+    /// <summary>
+    /// Stop manual movement at the next fixed simulation tick.
+    /// </summary>
+    public void StopMove()
+    {
+        logic?.StopMove();
     }
 
     /// <summary>Queue an original catalog slot, preserving slots for unlearned skills.</summary>
@@ -420,6 +423,7 @@ public sealed class HomeWorld : PlayWorld
         weaponPreviews = HomeWeaponPreview.Create(hero);
         weaponIndex = 0;
         presentation = new HomeDisplayWorld(hero.GetAvatar(), InstallLogic, BindControls);
+        presentation.repairRequested = RepairFacility;
         displayWorld = presentation;
 
         presentation.failed += Fail;
@@ -680,6 +684,7 @@ public sealed class HomeWorld : PlayWorld
         }
 
         keyboardMoving = true;
+        pendingFacility = 0;
         var forward = cameraView.transform.forward;
         forward.y = 0f;
         var right = cameraView.transform.right;
@@ -733,8 +738,13 @@ public sealed class HomeWorld : PlayWorld
         {
             var plane = new Plane(Vector3.up, new Vector3(0f, logic.position.Y.Float, 0f));
             var ray = cameraView.ScreenPointToRay(point);
-            if (plane.Raycast(ray, out var distance))
+            if (presentation.TryGetFacility(ray, out var facilityId))
+                InteractFacility(facilityId);
+            else if (plane.Raycast(ray, out var distance))
+            {
+                pendingFacility = 0;
                 RequestMove(ray.GetPoint(distance));
+            }
         }
 
         pointerPressed = false;
@@ -781,4 +791,5 @@ public sealed class HomeWorld : PlayWorld
 
         return definition.skill;
     }
+
 }

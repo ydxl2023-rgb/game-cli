@@ -14,6 +14,9 @@ public static class WorldEventUtility
     public static ExpressionEngine CreateEngine(HomeVirtualWorld world)
     {
         var engine = new ExpressionEngine();
+        engine.Register("IsFacilityUnlocked", ExpressionFunctionKind.Query, ExpressionValueKind.Boolean,
+            arguments => new ExpressionValue(world.IsFacilityUnlocked(ReadId(arguments[0]))),
+            ExpressionValueKind.Number);
         engine.Register("GetEnemyCount", ExpressionFunctionKind.Query, ExpressionValueKind.Number,
             arguments => new ExpressionValue(f64.FromInt(world.actor.enemies.Count(
                 actor => actor.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero))));

@@ -1,0 +1,40 @@
+import fs from 'node:fs/promises';
+import {Workbook, FileBlob, SpreadsheetFile} from '@oai/artifact-tool';
+const root='G:/Works/GameCLI/GameCLI/examples/unitys/rpg3x';
+const dir=`${root}/runs/20261210-facility-config`;
+const points=JSON.parse(await fs.readFile(`${dir}/positions.json`,'utf8'));
+const buildings=JSON.parse(await fs.readFile(`${root}/client/Assets/Data/Jsons/Excels/BuildingConfig.bytes`,'utf8')).data;
+const names=['旅店','医院','商店','狮鹫','铁匠铺'];
+const ids=[100001,100000,99996,99997,99999];
+const chars=[21001,25001,23001,22001,24001];
+const functions=['Recruit','Heal','Shop','Explore','Forge'];
+const book=Workbook.create();
+const sheet=book.worksheets.add('Facility');
+const headers=['ID','NumID','Name','BuildingId','ScenePath','NpcCharacterId','X','Y','Z','Yaw','Radius','Function','UnlockTask'];
+sheet.getRange('A1:M3').values=[headers,headers,['int','int','string','int','string','int','float','float','float','float','float','string','int']];
+sheet.getRange('A4:M8').values=ids.map((buildingId,i)=>{
+ const p=points.find(p=>p.buildingId===buildingId);
+ if(!p)throw Error(`Missing position ${buildingId}`);
+ return [i+1,i+1,names[i],buildingId,buildings[buildingId].ScenePath,chars[i],p.x,p.y,p.z,p.yaw??0,p.radius??2.5,functions[i],62001+i];
+});
+sheet.getRange('A1:M8').format.columnWidth=12;
+sheet.getRange('C1:C8').format.columnWidth=14;
+sheet.getRange('E1:E8').format.columnWidth=65;
+sheet.getRange('A1:M3').format.fill='#D9EAF7';
+sheet.getRange('A1:M8').format.rowHeight=22;
+await (await SpreadsheetFile.exportXlsx(book)).save(`${root}/config/propFacility.xlsx`);
+const task=await SpreadsheetFile.importXlsx(await FileBlob.load(`${dir}/original-task.xlsx`));
+const ts=task.worksheets.getItem('Task');
+for(let i=0;i<5;i++)ts.getRange(`A${22+i}:J${22+i}`).copyFrom(ts.getRange('A21:J21'),'all');
+ts.getRange('A22:J26').values=names.map((n,i)=>[62001+i,62001+i,i+1,`前往${n}，解锁${n}`,'InteractFacility',1,JSON.stringify({facilityId:i+1,costs:i?[{id:70001,number:5}]:[],unlockFacilities:[i+1]}),0,'{70001,10}',0]);
+task.worksheets.getItem('TaskChapter').getRange('C4').values=[['{62001,62002,62003,62004,62005}']];
+await (await SpreadsheetFile.exportXlsx(task)).save(`${root}/config/propTask.xlsx`);
+for(const [w,s,r,n] of [[book,'Facility','A1:M8','facility'],[task,'Task','A20:J26','tasks']]){
+ const preview=await w.render({sheetName:s,range:r,scale:1,format:'png'});
+ await fs.writeFile(`${dir}/${n}.png`,new Uint8Array(await preview.arrayBuffer()));
+}
+console.log('Saved Facility and Task configuration');
+const events=await SpreadsheetFile.importXlsx(await FileBlob.load(`${dir}/original-world-event.xlsx`));
+events.worksheets.getItem('WorldEvent').getRange('K4').values=[['IsFacilityUnlocked(5) && GetEnemyCount() < 6']];
+await (await SpreadsheetFile.exportXlsx(events)).save(`${root}/config/propWorldEvent.xlsx`);
+console.log('Updated WorldEvent K4 unlock prerequisite');

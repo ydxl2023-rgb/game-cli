@@ -294,6 +294,125 @@
         }
       ],
       "AutoReceive": 0
+    },
+    "62001": {
+      "ID": 62001,
+      "NumID": 62001,
+      "Order": 1,
+      "Description": "2026846462",
+      "Condition": "RepairFacility",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":1,\"costs\":[],\"unlockFacilities\":[1]}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 10
+        }
+      ],
+      "AutoReceive": 1
+    },
+    "62002": {
+      "ID": 62002,
+      "NumID": 62002,
+      "Order": 2,
+      "Description": "665873440",
+      "Condition": "RepairFacility",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":2,\"costs\":[{\"id\":70001,\"number\":5}],\"unlockFacilities\":[2]}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 10
+        }
+      ],
+      "AutoReceive": 1
+    },
+    "62003": {
+      "ID": 62003,
+      "NumID": 62003,
+      "Order": 3,
+      "Description": "44454194",
+      "Condition": "RepairFacility",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":3,\"costs\":[{\"id\":70001,\"number\":5}],\"unlockFacilities\":[3]}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 10
+        }
+      ],
+      "AutoReceive": 1
+    },
+    "62004": {
+      "ID": 62004,
+      "NumID": 62004,
+      "Order": 4,
+      "Description": "626268568",
+      "Condition": "InteractFacility",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":4,\"costs\":[{\"id\":70001,\"number\":5}],\"unlockFacilities\":[4]}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 10
+        }
+      ],
+      "AutoReceive": 0
+    },
+    "62005": {
+      "ID": 62005,
+      "NumID": 62005,
+      "Order": 5,
+      "Description": "1419580622",
+      "Condition": "RepairFacility",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":5,\"costs\":[{\"id\":70001,\"number\":5}],\"unlockFacilities\":[5]}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 10
+        }
+      ],
+      "AutoReceive": 1
+    },
+    "62006": {
+      "ID": 62006,
+      "NumID": 62006,
+      "Order": 6,
+      "Description": "2124648096",
+      "Condition": "RepairFacility",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":7,\"costs\":[{\"id\":70001,\"number\":10}],\"unlockFacilities\":[7]}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 10
+        }
+      ],
+      "AutoReceive": 1
+    },
+    "62007": {
+      "ID": 62007,
+      "NumID": 62007,
+      "Order": 7,
+      "Description": "199323482",
+      "Condition": "RepairFacility",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":8,\"costs\":[{\"id\":70001,\"number\":10}],\"unlockFacilities\":[8]}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 10
+        }
+      ],
+      "AutoReceive": 1
     }
   }
 }

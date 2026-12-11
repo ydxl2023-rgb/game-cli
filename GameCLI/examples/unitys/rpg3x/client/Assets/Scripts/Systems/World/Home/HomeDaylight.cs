@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using Oathx.Battle;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -8,6 +9,9 @@ public sealed class HomeDaylight : IDisposable
 {
     /// <summary>Home directional light reused as sunlight and moonlight.</summary>
     private readonly Light sun;
+
+    /// <summary>Scene-authored campfires illuminated by the same calendar.</summary>
+    private readonly CampfireView[] campfires;
 
     /// <summary>Configured calendar phase boundaries.</summary>
     private readonly HomeWorldConfigure configure;
@@ -51,6 +55,8 @@ public sealed class HomeDaylight : IDisposable
     public HomeDaylight(Light directionalLight, HomeWorldConfigure configuration)
     {
         sun = directionalLight;
+        campfires = sun.gameObject.scene.GetRootGameObjects()
+            .SelectMany(value => value.GetComponentsInChildren<CampfireView>(true)).ToArray();
         configure = configuration;
         dayIntensity = sun.intensity;
         dayColor = sun.color;
@@ -83,6 +89,14 @@ public sealed class HomeDaylight : IDisposable
     public void Update(float deltaTime)
     {
         Apply(1f - Mathf.Exp(-deltaTime * 8f));
+    }
+
+    /// <summary>Pause scene fire particles with the display world.</summary>
+    /// <param name="paused">Whether scene particles should freeze.</param>
+    public void SetPaused(bool paused)
+    {
+        foreach (var fire in campfires)
+            fire.SetPaused(paused);
     }
 
     /// <summary>Restore all changed scene settings and release the private sky.</summary>
@@ -130,6 +144,9 @@ public sealed class HomeDaylight : IDisposable
     /// <param name="blend">Presentation interpolation weight.</param>
     private void Apply(float blend)
     {
+        foreach (var fire in campfires)
+            fire.Apply(daylight, blend);
+
         var moon = new Color(0.6f, 0.7f, 1f);
         var dusk = new Color(1f, 0.48f, 0.22f);
         var color = Color.Lerp(Color.Lerp(moon, dayColor, daylight), dusk, twilight * 0.8f);

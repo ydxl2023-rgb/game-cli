@@ -54,3 +54,23 @@ public sealed class TaskRequestFailed : IEvent
     public ServerError error
     { get; set; }
 }
+
+/// <summary>Request a task interaction at the player's logical position.</summary>
+public sealed class TaskInteractRequested : IEvent
+{
+    /// <summary>Configured task identity.</summary>
+    public int taskId
+    { get; set; }
+
+    /// <summary>Configured facility identity.</summary>
+    public int facilityId
+    { get; set; }
+
+    /// <summary>Fixed point world X.</summary>
+    public long xRaw
+    { get; set; }
+
+    /// <summary>Fixed point world Z.</summary>
+    public long zRaw
+    { get; set; }
+}

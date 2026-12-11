@@ -1,0 +1,266 @@
+using System;
+using System.Collections;
+using Oathx.Bundle.Assets;
+using Oathx.Widget;
+using UnityEngine.UI;
+using System.Collections.Generic;
+using System.Linq;
+using Oathx.Battle.Render;
+using Oathx.Entity;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+/// <summary>Owns configured facility NPC appearances independently from attackable building actors.</summary>
+public sealed partial class HomeDisplayWorld
+{
+    /// <summary>Preloaded NPCs indexed by facility identity.</summary>
+    private readonly Dictionary<int, ActorShape> facilityNpcs = new Dictionary<int, ActorShape>();
+
+    /// <summary>Scene building bounds used by pointer interaction.</summary>
+    private readonly Dictionary<int, Bounds> facilityBounds = new Dictionary<int, Bounds>();
+
+    /// <summary>Construction views sharing the existing building renderers.</summary>
+    private readonly Dictionary<int, FacilityRepairView> facilityRepairs = new Dictionary<int, FacilityRepairView>();
+
+    /// <summary>Preloaded reusable repair-button prefab.</summary>
+    private GameObject repairWidgetTemplate;
+
+    /// <summary>World-owned overlay instance parented under the Home HUD.</summary>
+    private GameObject repairWidget;
+
+    /// <summary>Projected building action.</summary>
+    private Button repairButton;
+
+    /// <summary>Label showing the configured building and resource costs.</summary>
+    private Text repairLabel;
+
+    /// <summary>Facility currently represented by the button.</summary>
+    private int repairTarget;
+
+    /// <summary>World input boundary for clicking the repair button.</summary>
+    public Func<int, bool> repairRequested;
+
+    /// <summary>Show NPCs only after the server has committed their facility unlock.</summary>
+    /// <param name="animate">Play construction for newly committed repairs.</param>
+    public void RefreshFacilities(bool animate = true)
+    {
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        foreach (var pair in facilityNpcs)
+        {
+            bool unlocked = master.IsFacilityUnlocked(pair.Key);
+            if (unlocked && facilityRepairs.TryGetValue(pair.Key, out var repair))
+            {
+                if (!repair.isComplete && !repair.isRepairing)
+                {
+                    if (animate)
+                    {
+                        repair.Begin();
+                        repair.SetPaused(state != DisplayWorldState.Running);
+                    }
+                    else
+                    {
+                        repair.Complete();
+                    }
+                }
+
+                unlocked = repair.isComplete;
+            }
+
+            pair.Value.transform.gameObject.SetActive(unlocked);
+        }
+    }
+
+    /// <summary>Resume NPC animation with the presentation clock.</summary>
+    public override void Run()
+    {
+        base.Run();
+        daylight?.SetPaused(false);
+        foreach (var repair in facilityRepairs.Values)
+            repair.SetPaused(false);
+
+        foreach (var npc in facilityNpcs.Values)
+            npc.EnableAnimator(true);
+    }
+
+    /// <summary>Freeze NPC animators while preserving their scene instances.</summary>
+    public override void Pause()
+    {
+        base.Pause();
+        daylight?.SetPaused(true);
+        if (repairWidget)
+            repairWidget.SetActive(false);
+        foreach (var repair in facilityRepairs.Values)
+            repair.SetPaused(true);
+
+        foreach (var npc in facilityNpcs.Values)
+            npc.EnableAnimator(false);
+    }
+
+    /// <summary>Resolve the nearest configured building or visible NPC under a pointer ray.</summary>
+    /// <param name="ray">World-space pointer ray.</param>
+    /// <param name="facilityId">Nearest facility identity.</param>
+    /// <returns>Whether the ray intersects a configured interaction target.</returns>
+    public bool TryGetFacility(Ray ray, out int facilityId)
+    {
+        facilityId = 0;
+        float nearest = float.MaxValue;
+        foreach (var pair in facilityBounds)
+        {
+            if (pair.Value.IntersectRay(ray, out var distance) && distance < nearest)
+            {
+                facilityId = pair.Key;
+                nearest = distance;
+            }
+
+            var npc = facilityNpcs[pair.Key].transform;
+            var bounds = new Bounds(npc.position + Vector3.up, new Vector3(1.2f, 2f, 1.2f));
+            if (npc.gameObject.activeSelf && bounds.IntersectRay(ray, out distance) && distance < nearest)
+            {
+                facilityId = pair.Key;
+                nearest = distance;
+            }
+        }
+
+        return facilityId != 0;
+    }
+
+    /// <summary>Project the reusable action above a nearby building.</summary>
+    /// <param name="facilityId">Nearby repair target, or zero to hide.</param>
+    /// <param name="available">Whether a protocol request can be submitted.</param>
+    /// <param name="camera">Current world camera.</param>
+    public void ShowRepairPrompt(int facilityId, bool available, Camera camera)
+    {
+        repairTarget = facilityId;
+        if (facilityId == 0)
+        {
+            if (repairWidget)
+                repairWidget.SetActive(false);
+        }
+        else if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud))
+        {
+            if (!repairWidget)
+            {
+                repairWidget = UnityEngine.Object.Instantiate(repairWidgetTemplate, hud.transform, false);
+                repairWidget.name = "FacilityRepairWidget";
+                repairButton = repairWidget.GetComponentInChildren<Button>(true);
+                repairLabel = repairButton.GetComponentInChildren<Text>(true);
+                repairLabel.font = hud.GetComponentInChildren<Text>(true).font;
+                repairButton.onClick.AddListener(OnRepairClicked);
+            }
+
+            var facility = Config.Excel.facilityConfig[facilityId];
+            var bounds = facilityBounds[facilityId];
+            var screen = camera.WorldToScreenPoint(new Vector3(bounds.center.x,
+                bounds.max.y + facility.RepairButtonHeight, bounds.center.z));
+            repairWidget.SetActive(screen.z > 0f && state == DisplayWorldState.Running);
+            var parent = (RectTransform)repairButton.transform.parent;
+            var canvas = repairWidget.GetComponentInParent<Canvas>();
+            var uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+            RectTransformUtility.ScreenPointToWorldPointInRectangle(parent, screen, uiCamera, out var point);
+            repairButton.transform.position = point;
+            repairButton.interactable = available;
+            repairLabel.text = "修复" + CommonText.GetConfigured(facility.Name);
+            var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+            var task = master.tasks.GetCurrentTask();
+            if (task != null && master.tasks.GetStatus(task.taskId) == TaskStatus.Active)
+            {
+                foreach (var cost in TaskParameters.Read(task.taskId).costs)
+                    repairLabel.text += "\n" + CommonText.Get(cost.id) + " " + cost.number;
+            }
+        }
+    }
+
+    /// <summary>Preload NPCs before Home becomes interactive and bind their authored locations.</summary>
+    /// <returns>World-owned preparation sequence.</returns>
+    private IEnumerator PrepareFacilities()
+    {
+        var widgetPath = Config.Excel.propConstById(Config.Excel.CONST_FACILITY_REPAIR_WIDGET).Value;
+        yield return XRes.LoadAsync<GameObject>(widgetPath, value => repairWidgetTemplate = (GameObject)value);
+        if (state != DisplayWorldState.Loading)
+            yield break;
+
+        var scene = SceneManager.GetSceneByPath(scenePath);
+        foreach (var facility in Config.Excel.facilityConfig.Values)
+        {
+            var parts = facility.ScenePath.Split(new[] { '/' }, 2);
+            var sceneRoot = scene.GetRootGameObjects().Single(value => value.name == parts[0]).transform;
+            var target = sceneRoot.Find(parts[1]);
+            var renderers = target.GetComponentsInChildren<Renderer>(true);
+            var bounds = renderers[0].bounds;
+            foreach (var renderer in renderers)
+                bounds.Encapsulate(renderer.bounds);
+
+            facilityBounds.Add(facility.ID, bounds);
+            if (!string.IsNullOrEmpty(facility.RepairModel))
+            {
+                UnityEngine.Object[] assets = null;
+                yield return XRes.LoadMutliAsync(new[] { facility.RepairModel, facility.RepairEffect },
+                    values => assets = values);
+                if (state != DisplayWorldState.Loading)
+                    yield break;
+
+                if (!assets[0] || !assets[1])
+                {
+                    Fail(new InvalidOperationException("Missing facility repair resource: " + facility.ID));
+                    yield break;
+                }
+
+                var remnants = facility.RepairHidePaths.Select(path =>
+                {
+                    var nodes = path.Split(new[] { '/' }, 2);
+                    var owner = scene.GetRootGameObjects().Single(value => value.name == nodes[0]);
+
+                    return owner.transform.Find(nodes[1]).gameObject;
+                }).ToArray();
+
+                facilityRepairs.Add(facility.ID, new FacilityRepairView(target,
+                    (GameObject)assets[0], (GameObject)assets[1], root.transform, bounds,
+                    facility.RepairDuration, remnants));
+            }
+            var appearance = WorldEventConfiguration.BuildAvatar(facility.NpcCharacterId);
+            appearance.attachments.Clear();
+            appearance.overrideController = Config.Excel.characterConfig[facility.NpcCharacterId].OverrideController;
+            appearance.armed = false;
+            appearance.dissolve = null;
+            yield return ActorShapeFactory.LoadAsync(appearance, root.transform, shape =>
+            {
+                if (state != DisplayWorldState.Loading)
+                    return false;
+
+                shape.transform.name = "FacilityNpc_" + facility.ID;
+                shape.SetPosition(new Vector3(facility.X, facility.Y, facility.Z));
+                shape.SetEulerAngles(new Vector3(0f, facility.Yaw, 0f));
+                shape.transform.gameObject.SetActive(false);
+                facilityNpcs.Add(facility.ID, shape);
+
+                return true;
+            }, Fail);
+            if (state != DisplayWorldState.Loading)
+                yield break;
+        }
+
+        RefreshFacilities(false);
+    }
+
+    /// <summary>Forward the visible button's target to the world input boundary.</summary>
+    private void OnRepairClicked()
+    {
+        repairRequested?.Invoke(repairTarget);
+    }
+
+    /// <summary>Finish construction before exposing its NPC.</summary>
+    /// <param name="deltaTime">Running presentation duration.</param>
+    private void UpdateFacilityRepairs(float deltaTime)
+    {
+        foreach (var pair in facilityRepairs)
+        {
+            if (pair.Value.isRepairing)
+            {
+                pair.Value.Update(deltaTime);
+                if (pair.Value.isComplete)
+                    facilityNpcs[pair.Key].transform.gameObject.SetActive(true);
+            }
+        }
+    }
+
+}

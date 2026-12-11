@@ -1,0 +1,48 @@
+FacilityRepair original effect migration
+
+Source is read-only miniwow. copy_source.py walks GUID references in asset and
+meta files, checks the complete target Assets GUID index before copying, and
+preserves original bytes and metadata. source-copy.json records 21 assets.
+Construction.anim and Construction.controller are not edited.
+
+Build in the rpg3x editor only:
+1. Temporarily copy FacilityRepairImport.cs into Assets/Editor.
+2. Compile, create Library/FacilityRepairImport.request, wait for import.json.
+3. Remove the temporary Editor script after obtaining the prefab and report.
+   The script does not edit or save Home or any existing scene.
+
+Placement contract:
+referenceBounds is the envelope of original renderer and emitter origins,
+not the maximum animated particle extent. Initial source measurements:
+center = (-33.925, 36.12, -4.795)
+size = (9.51, 2.88, 8.17)
+ground center = (-33.925, 34.68, -4.795)
+horizontal span = 9.51
+Use generated import.json as the authoritative Unity measurement.
+The CenteredSource parent translates by minus ground center, Normalization
+scales by 1/span. Original nested prefab and animation bindings stay intact.
+The root is therefore horizontally centered, its reference ground is Y=0,
+and its reference horizontal maximum extent is 1.
+
+Runtime instance position = (building.bounds.center.x, building.bounds.min.y,
+building.bounds.center.z). Uniform instance scale = max(bounds.size.x,size.z).
+Use identity rotation for the original world-facing tools unless intentionally
+adapting their orientation. Authored particle spread may extend beyond bounds.
+The hierarchy scaling override lets original particle sizes follow this scale.
+Original lifetime/speed/color/material textures/tool animation stay unchanged.
+
+Acceptance in Unity (not executed by migration subagent):
+- import.json runtimeScripts = 0; materials all supported; no missing refs.
+- Dependencies include original controller, clip, four tool sprites, smoke
+  textures, glow/noise/par materials and original recovered particle shader.
+- At 0.8 seconds visible moving tools and nonzero smoke particles, no magenta.
+- At 2.5 seconds tool animation still follows the original clip; no giant
+  coordinates, large offset, or detached tools after wrapper normalization.
+- Both a small and large building keep the effect centered at their footprint.
+- Parent lifetime owns stop/destroy after configured 3 seconds. Do not rely
+  on particle callbacks to mutate task or database state.
+- Commit repair data once; delay only visible model/NPC swap until presentation
+  ends. Leaving Home releases the presentation; reentry reads committed data.
+- Run copy_source.py audit or compare source-copy.json hashes to prove copied
+  source animation and prefab were preserved; wrapper changes are overrides.
+- No scene, existing prefab or source miniwow asset is modified by the builder.

@@ -15,7 +15,7 @@ using UnityEngine.Rendering.Universal;
 /// <summary>
 /// Owns scene loading, presentation readiness and asynchronous unloading.
 /// </summary>
-public sealed class HomeDisplayWorld : DisplayWorld
+public sealed partial class HomeDisplayWorld : DisplayWorld
 {
     /// <summary>Static building geometry detached from the loaded scene.</summary>
     public IReadOnlyList<WorldBuildingConfigure> buildings
@@ -127,6 +127,20 @@ public sealed class HomeDisplayWorld : DisplayWorld
             template.Dispose();
 
         monsterTemplates.Clear();
+        foreach (var npc in facilityNpcs.Values)
+            npc.Dispose();
+
+        facilityNpcs.Clear();
+        facilityBounds.Clear();
+        foreach (var repair in facilityRepairs.Values)
+            repair.Dispose();
+
+        facilityRepairs.Clear();
+        repairRequested = null;
+        if (repairWidget)
+            UnityEngine.Object.Destroy(repairWidget);
+
+        repairWidget = null;
         gridView?.Dispose();
         gridView = null;
         daylight?.Dispose();
@@ -151,7 +165,15 @@ public sealed class HomeDisplayWorld : DisplayWorld
         base.Update(deltaTime, interpolation);
 
         if (state == DisplayWorldState.Running)
+        {
             daylight?.Update(deltaTime);
+            UpdateFacilityRepairs(deltaTime);
+            foreach (var npc in facilityNpcs.Values)
+            {
+                if (npc.transform.gameObject.activeSelf)
+                    npc.Update(deltaTime, interpolation);
+            }
+        }
 
         if (state == DisplayWorldState.Running && TryGetView(actorId, out var view))
             gridView?.Update(view.position);
@@ -328,6 +350,10 @@ public sealed class HomeDisplayWorld : DisplayWorld
         gridView = new HomeGridView(map, root.transform);
         gridView.Update(hero.transform.position);
         PrepareBuildings();
+        yield return PrepareFacilities();
+        if (state != DisplayWorldState.Loading)
+            yield break;
+
         installLogic(map);
         bindControls(joystick, camera, hero.transform);
         installLogic = null;
@@ -464,4 +490,5 @@ public sealed class HomeDisplayWorld : DisplayWorld
 
         CompleteClose();
     }
+
 }

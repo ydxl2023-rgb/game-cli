@@ -31,6 +31,8 @@ public sealed class HomeSystem : RuntimeSystem
         Subscribe<HomeReady>(OnHomeReady);
         Subscribe<HeroSkillsChanged>(OnHeroSkillsChanged);
         Subscribe<TaskChanged>(OnTaskChanged);
+        Subscribe<TaskGuideRequested>(OnTaskGuide);
+        Subscribe<TaskRequestFailed>(OnTaskFailed);
         Subscribe<ReqHomeTask>(OnTask);
 
         return InstallHome();
@@ -126,6 +128,8 @@ public sealed class HomeSystem : RuntimeSystem
     /// <returns>Whether widget loading was accepted.</returns>
     private bool OnHomeReady(HomeReady result)
     {
+        world.RefreshFacilities();
+
         return UISystem.GetSingleton().OpenWidget<UIHome>(widget =>
         {
             if (widget && IsActive())
@@ -158,8 +162,39 @@ public sealed class HomeSystem : RuntimeSystem
     private bool OnTaskChanged(TaskChanged result)
     {
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        world?.RefreshFacilities();
 
-        return UISystem.GetSingleton().TryGetWidget<UIHome>(out var widget) && widget.Invalidate(master);
+        if (!UISystem.GetSingleton().TryGetWidget<UIHome>(out var widget))
+            return false;
+
+        widget.Invalidate(master);
+        if (result.status == TaskStatus.Ready)
+            widget.ShowSkillFeedback("任务条件已完成，点击任务按钮领取奖励并解锁。");
+        else if (result.task == null)
+            widget.ShowSkillFeedback("当前任务线已完成。");
+        else
+            widget.ShowSkillFeedback(CommonText.GetConfigured(Config.Excel.taskConfig[result.task.taskId].Description));
+
+        return true;
+    }
+
+    /// <summary>Forward configured task guidance to the owned world.</summary>
+    /// <param name="request">Current task guidance.</param>
+    /// <returns>Whether the world accepted its target.</returns>
+    private bool OnTaskGuide(TaskGuideRequested request)
+    {
+        return world != null && world.GuideTask(request.taskId);
+    }
+
+    /// <summary>Explain a rejected server interaction without changing task progress.</summary>
+    /// <param name="result">Rejected task operation.</param>
+    /// <returns>Whether the open HUD displayed the failure.</returns>
+    private bool OnTaskFailed(TaskRequestFailed result)
+    {
+        world?.RejectRepair();
+
+        return UISystem.GetSingleton().TryGetWidget<UIHome>(out var widget)
+            && widget.ShowSkillFeedback("任务条件未满足，请确认目标、距离和所需资源。");
     }
 
     /// <summary>Apply committed learned skills to the active world.</summary>

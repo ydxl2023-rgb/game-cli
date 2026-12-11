@@ -35,6 +35,11 @@ public interface IRpcInterface
     [RpcClientCallServer(XRpcType.Tcp)]
     void TaskFinishTalk(ReqTaskFinishTalk request);
 
+    /// <summary>Interact with the configured task facility.</summary>
+    /// <param name="request">Task, target and logical position.</param>
+    [RpcClientCallServer(XRpcType.Tcp)]
+    void TaskInteract(ReqTaskInteract request);
+
     /// <summary>Receive a completed task reward and advance the configured flow.</summary>
     /// <param name="request">Completed task and authenticated session.</param>
     [RpcClientCallServer(XRpcType.Tcp)]
@@ -264,7 +269,11 @@ public sealed class MasterData
     public HomeWorldCheckpoint homeWorld
     { get; set; }
 
-    /// <summary>Authoritative main task progress.</summary>
+    /// <summary>Facilities permanently unlocked by committed task rewards.</summary>
+    public List<int> unlockedFacilities
+    { get; set; } = new List<int>();
+
+    /// <summary>Committed task progress records.</summary>
     public List<TaskData> tasks
     { get; set; } = new List<TaskData>();
 
@@ -681,7 +690,11 @@ public sealed class TaskResponse
     public long revision
     { get; set; }
 
-    /// <summary>Complete main task progress.</summary>
+    /// <summary>Facilities permanently unlocked by committed task rewards.</summary>
+    public List<int> unlockedFacilities
+    { get; set; } = new List<int>();
+
+    /// <summary>Committed task progress records.</summary>
     public List<TaskData> tasks
     { get; set; } = new List<TaskData>();
 
@@ -844,5 +857,29 @@ public sealed class WorldBuildingCheckpoint
 
     /// <summary>Remaining fixed-point health; zero preserves destruction.</summary>
     public long hpRaw
+    { get; set; }
+}
+
+/// <summary>Authenticated facility task interaction.</summary>
+public sealed class ReqTaskInteract
+{
+    /// <summary>Current task identity.</summary>
+    public int taskId
+    { get; set; }
+
+    /// <summary>Target facility identity.</summary>
+    public int facilityId
+    { get; set; }
+
+    /// <summary>Logical fixed point X position.</summary>
+    public long xRaw
+    { get; set; }
+
+    /// <summary>Logical fixed point Z position.</summary>
+    public long zRaw
+    { get; set; }
+
+    /// <summary>Authenticated session.</summary>
+    public string sessionToken
     { get; set; }
 }
