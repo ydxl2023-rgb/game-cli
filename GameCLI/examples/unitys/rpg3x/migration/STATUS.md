@@ -1,5 +1,26 @@
 # RPG3X 迁移状态
 
+## 熔炉小火焰（2026-12-11，self-tested）
+
+修复铁匠铺炉口新增小火焰及无阴影暖光，保留烟囱烟雾，沿用AmbientEffects/BuildingEffects生命周期。夜晚运行、暂停恢复、父级隐藏验证通过，Console零错误。详情modules/facility-repair/FORGE-FIRE.md。
+
+## 夜晚地表反光修复（2026-12-11，self-tested）
+
+纯色贴图改RGB24，消除Alpha=1被URP TerrainLit当成高光滑度导致的两个亮斑。Home夜晚实测通过，保留火堆照明；证据runs/20261211-terrain-matte。
+
+## Home 草地、土路与火堆干泥地（2026-12-11，accepted）
+
+最新按用户要求改纯色地表：三层共用1×1白纹理，通过层颜色呈现纯绿草地/纯棕土路；保留原道路及火堆干泥地分布和柔和过渡。纯色专项独立验收通过。Home场景/导航SHA256不变，Play核验高度全0、三层正确、控制台无错误；编辑视图独立验收通过。详情modules/home-ground/README.md，证据runs/20261211-home-ground。
+
+## 设施 NPC 绿色头顶名称（2026-12-11，accepted）
+
+八个 NPC 名称由 Facility.NpcName 本地化配置驱动，含用户确认的水井“村民”。绿色描边字幕跟随头顶，随 NPC 隐藏，退出清理；八名称专项及重登 PASS ALL。详情 modules/facility-repair/NPC-NAMES.md。
+
+## 火堆与三座修复设施可攻击（2026-12-11，accepted）
+
+补充火堆Building99993，保留铁匠99999/珠宝99995/裁缝99994；火堆归Buildings且变换不变。攻击包围盒排除粒子，Health0停用建筑常驻特效，修复换模和存档重入不会复燃。四目标真实近远程AI/死亡/SQL重开均PASS ALL、独立验收通过。用户存档未修改，未执行Player构建。详情modules/facility-repair/ATTACKABLE-FACILITIES.md，证据runs/20261211-attackable-facilities。
+
+
 ## 火堆大范围补光试做（2026-12-11，self-tested）
 
 新增无阴影宽角暖色聚光灯，与原点光源共用昼夜权重。开关对比证明更大范围地面与周边物体受光，运行专项PASS ALL，代码检查无问题；尚未GPU性能测量，效果待用户反馈。详情CAMPFIRE.md，证据runs/20261211-campfire-fill。
@@ -752,6 +773,7 @@ Unity编辑/Undo/Redo/实际同步/并发编辑/保存重开/预览清理PASS AL
 ## 2026-12-11：双坡木棚修复版商店 — self-tested
 
 用户选用当前双坡蓝屋顶木棚作为商店，修补孔洞/檐口/木构件并保留造型。新增Shop-Gabled-Repaired.blend和shop_gabled_building-60019_repaired预制，原破损模型与此前四坡亭保留。1012三角面、单材质、UV2有效，Unity导入0错误，13旧文件哈希不变。证据runs/20261211-gabled-shop；任务修复切换未接入，未提交推送。
+
 
 
 

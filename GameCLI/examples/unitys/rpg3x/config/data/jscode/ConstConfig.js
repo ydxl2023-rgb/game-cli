@@ -52,6 +52,7 @@ CONST_INITIAL_HERO_LEVEL=90003
 CONST_LOCAL_DATABASE_FILE=90004
 CONST_SKILL_TIMELINE_CATALOG=90005
 CONST_FACILITY_REPAIR_WIDGET=90006
+CONST_FACILITY_NPC_NAME_WIDGET=90007
 
 
 propConstConfig = {
@@ -104,6 +105,7 @@ propConstConfig = {
 	[90003]:{ID:90003,NumID:90003,Value:"1",Version:"",MissingFields:"",LegacyAliases:""},
 	[90004]:{ID:90004,NumID:90004,Value:"home.homeentity.hero.sqlite3",Version:"",MissingFields:"",LegacyAliases:""},
 	[90005]:{ID:90005,NumID:90005,Value:"Assets/Data/SkillTimelines/catalog.json",Version:"",MissingFields:"",LegacyAliases:""},
-	[90006]:{ID:90006,NumID:90006,Value:"Assets/Data/Widgets/UIFacilityRepair.prefab",Version:"",MissingFields:"",LegacyAliases:""}
+	[90006]:{ID:90006,NumID:90006,Value:"Assets/Data/Widgets/UIFacilityRepair.prefab",Version:"",MissingFields:"",LegacyAliases:""},
+	[90007]:{ID:90007,NumID:90007,Value:"Assets/Data/Widgets/FacilityNpcName/FacilityNpcName.prefab",Version:"",MissingFields:"",LegacyAliases:""}
 
 }

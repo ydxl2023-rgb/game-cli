@@ -116,7 +116,10 @@ namespace Oathx.Battle.Render
             Dispose();
             var template = model.transform.Find("AmbientEffects");
             if (template)
-                ambient = Object.Instantiate(template.gameObject, filter.transform, false);
+            {
+                var effects = filter.transform.Find("BuildingEffects");
+                ambient = Object.Instantiate(template.gameObject, effects ? effects : filter.transform, false);
+            }
         }
 
         /// <summary>Keep particle and tool animation clocks aligned with world pause.</summary>

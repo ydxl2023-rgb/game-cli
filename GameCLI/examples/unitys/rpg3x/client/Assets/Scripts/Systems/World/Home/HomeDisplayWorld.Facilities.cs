@@ -16,6 +16,15 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Preloaded NPCs indexed by facility identity.</summary>
     private readonly Dictionary<int, ActorShape> facilityNpcs = new Dictionary<int, ActorShape>();
 
+    /// <summary>Captions following the configured facility NPCs.</summary>
+    private readonly Dictionary<int, NpcNameView> npcNames = new Dictionary<int, NpcNameView>();
+
+    /// <summary>Shared noninteractive name prefab.</summary>
+    private GameObject npcNameTemplate;
+
+    /// <summary>Home camera projecting NPC captions.</summary>
+    private Camera npcCamera;
+
     /// <summary>Scene building bounds used by pointer interaction.</summary>
     private readonly Dictionary<int, Bounds> facilityBounds = new Dictionary<int, Bounds>();
 
@@ -172,8 +181,15 @@ public sealed partial class HomeDisplayWorld
 
     /// <summary>Preload NPCs before Home becomes interactive and bind their authored locations.</summary>
     /// <returns>World-owned preparation sequence.</returns>
-    private IEnumerator PrepareFacilities()
+    /// <param name="camera">Loaded Home view camera.</param>
+    private IEnumerator PrepareFacilities(Camera camera)
     {
+        npcCamera = camera;
+        var namePath = Config.Excel.propConstById(Config.Excel.CONST_FACILITY_NPC_NAME_WIDGET).Value;
+        yield return XRes.LoadAsync<GameObject>(namePath, value => npcNameTemplate = (GameObject)value);
+        if (state != DisplayWorldState.Loading)
+            yield break;
+
         var widgetPath = Config.Excel.propConstById(Config.Excel.CONST_FACILITY_REPAIR_WIDGET).Value;
         yield return XRes.LoadAsync<GameObject>(widgetPath, value => repairWidgetTemplate = (GameObject)value);
         if (state != DisplayWorldState.Loading)
@@ -259,6 +275,23 @@ public sealed partial class HomeDisplayWorld
                 pair.Value.Update(deltaTime);
                 if (pair.Value.isComplete)
                     facilityNpcs[pair.Key].transform.gameObject.SetActive(true);
+            }
+        }
+    }
+
+    /// <summary>Create captions after the HUD is ready and follow visible NPCs.</summary>
+    private void UpdateNpcNames()
+    {
+        if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud))
+        {
+            foreach (var pair in facilityNpcs)
+            {
+                if (!npcNames.TryGetValue(pair.Key, out var name))
+                {
+                    name = new NpcNameView(npcNameTemplate, hud.transform, pair.Value.transform, npcCamera,
+                        CommonText.GetConfigured(Config.Excel.facilityConfig[pair.Key].NpcName));
+                    npcNames.Add(pair.Key, name);
+                }
             }
         }
     }
