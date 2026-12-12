@@ -80,6 +80,9 @@ public sealed class HomeVillageRuntime
     /// <summary>Exact task presentation owning the current resident route.</summary>
     private TaskPresentationAction residentAction;
 
+    /// <summary>Actual unpaid construction request owning the current original player route.</summary>
+    private BuildingRepairRequest buildingRepair;
+
     /// <summary>Creates the scene adapter; business state remains in its entity.</summary>
     /// <param name="context">Current Home scene.</param>
     public HomeVillageRuntime(HomeScene context)
@@ -129,6 +132,8 @@ public sealed class HomeVillageRuntime
     /// <summary>Releases counter effects and routes before the existing Home actors are released.</summary>
     public void Release()
     {
+        CancelNavigation();
+
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         purchase.Clear(home);
         inn.Clear(home);
@@ -226,15 +231,44 @@ public sealed class HomeVillageRuntime
         residentAction = action;
     }
 
+    /// <summary>Uses the same recovered player navigation for an actual unpaid repair intention.</summary>
+    /// <param name="request">Exact repair request whose real arrival will be reported.</param>
+    public void NavigateBuildingRepair(BuildingRepairRequest request)
+    {
+        CancelNavigation();
+        navigationRoute = request.buildingId == 60018 ? scene.CalculateHospitalRoute()
+            : scene.CalculateResidentRoute(request.buildingId);
+        navigationCorner = 0;
+        residentDestination = request.buildingId;
+        buildingRepair = request;
+    }
+
+    /// <summary>Releases only the original player route still owned by this repair request.</summary>
+    /// <param name="request">Exact request being canceled by its presentation owner.</param>
+    /// <returns>Whether this actual route belonged to that request.</returns>
+    public bool CancelBuildingRepair(BuildingRepairRequest request)
+    {
+        if (!ReferenceEquals(buildingRepair, request))
+            return false;
+
+        CancelNavigation();
+
+        return true;
+    }
+
     /// <summary>Cancels only the player interaction route when manual input takes over.</summary>
     public void CancelNavigation()
     {
         int cancelled = residentDestination;
         var action = residentAction;
+        var repair = buildingRepair;
         residentDestination = 0;
         residentAction = null;
+        buildingRepair = null;
         navigationRoute = null;
-        if (cancelled != 0)
+        if (repair != null)
+            XPluginUtility.FireEvent(new BuildingRepairNavigationFinished { request = repair, arrived = false });
+        else if (cancelled != 0)
         {
             var finished = new HomeResidentNavigationFinished {
                 action = action,
@@ -296,10 +330,11 @@ public sealed class HomeVillageRuntime
     /// <summary>Advances the player before notifying the interaction owner.</summary>
     /// <param name="actor">Authoritative playable actor.</param>
     /// <param name="elapsed">Simulation interval.</param>
-    private void MoveToDestination(ActorEntity actor, float elapsed)
+    /// <returns>Whether an owned route advanced or completed its arrival handling.</returns>
+    private bool MoveToDestination(ActorEntity actor, float elapsed)
     {
         if (navigationRoute == null)
-            return;
+            return false;
 
         while (navigationCorner < navigationRoute.Length)
         {
@@ -315,17 +350,21 @@ public sealed class HomeVillageRuntime
             float step = actor.moveSpeed * elapsed;
             actor.SetMoveInput(offset.normalized * Mathf.Min(1f, offset.magnitude / Mathf.Max(step, 0.001f)));
 
-            return;
+            return true;
         }
 
         bool arrived = navigationRoute.Length > 0;
         int destination = residentDestination;
         var action = residentAction;
+        var repair = buildingRepair;
         residentDestination = 0;
         residentAction = null;
+        buildingRepair = null;
         navigationRoute = null;
         actor.SetMoveInput(Vector3.zero);
-        if (destination != 0)
+        if (repair != null)
+            XPluginUtility.PostEvent(new BuildingRepairNavigationFinished { request = repair, arrived = arrived });
+        else if (destination != 0)
         {
             var finished = new HomeResidentNavigationFinished {
                 action = action,
@@ -337,6 +376,8 @@ public sealed class HomeVillageRuntime
         }
         else if (arrived)
             XPluginUtility.PostEvent(new HomeHospitalArrived { action = action });
+
+        return true;
     }
 
 }

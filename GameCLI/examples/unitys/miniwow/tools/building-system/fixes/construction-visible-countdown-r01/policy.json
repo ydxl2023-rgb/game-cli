@@ -1,0 +1,207 @@
+{
+  "sourceGraphSha256": "a0ed85623ab98dc08172374a886c55ea2c36445d42e056da1b928b4307a649d4",
+  "sourceScene": "Building_sdc",
+  "sourceSemantics": "Original forge countdown passes null PeopleBubble to UIMountCom and therefore projects world zero. The target now uses each same building original Bubble only for countdown visibility; no source Transform/TRS, service PeopleBubble, business duration or presentation clock changes.",
+  "views": [
+    {
+      "buildingId": 60002,
+      "building": "WeaponStore_60002",
+      "mode": "OriginalBubblePresentation",
+      "sourceRootTransformPathId": "1242",
+      "sourceHasPeopleBubble": false,
+      "sourcePeopleBubble": null,
+      "constructionSeconds": 3,
+      "smokeSeconds": 5.2,
+      "upgradeSeconds": 2.2,
+      "smokePrefab": "Assets/Data/Scenes/Home/BuildingGrowth/e_jianzhu_jiesuo_weapon_smoke_1.prefab",
+      "originalCountdownFallback": "WorldZero from null PeopleBubble, retained in before-policy.json; not a recovered countdown mount.",
+      "sourceBubble": {
+        "name": "Bubble",
+        "transformPathId": "1025",
+        "transformSource": "extracted-resources/_unmapped/assets_data_scenes_building_sdc_6c9ebbdb5a4bd3e3c8f4d0cec71c420f/Transform/1025__921b682ff0cc.json",
+        "transformSha256": "6b58add337cf3b41f5f0064cbb9a459fc6aaf87b210e959afc9420f2f7d9d6ba",
+        "localPosition": {
+          "x": 1.809999942779541,
+          "y": 38.79999923706055,
+          "z": 27.059999465942383
+        },
+        "localRotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "localScale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      }
+    },
+    {
+      "buildingId": 60003,
+      "building": "AccessoriesStore_60003",
+      "mode": "OriginalBubblePresentation",
+      "sourceRootTransformPathId": "1089",
+      "sourceHasPeopleBubble": false,
+      "sourcePeopleBubble": null,
+      "constructionSeconds": 3,
+      "smokeSeconds": 5.2,
+      "upgradeSeconds": 2.2,
+      "smokePrefab": "Assets/Data/Scenes/Home/BuildingGrowth/e_jianzhu_jiesuo_accessories_smoke_1.prefab",
+      "originalCountdownFallback": "WorldZero from null PeopleBubble, retained in before-policy.json; not a recovered countdown mount.",
+      "sourceBubble": {
+        "name": "Bubble",
+        "transformPathId": "1096",
+        "transformSource": "extracted-resources/_unmapped/assets_data_scenes_building_sdc_6c9ebbdb5a4bd3e3c8f4d0cec71c420f/Transform/1096__e27aa86527f6.json",
+        "transformSha256": "9d14756c1c82dfd0db38947d5492c7c2d788fdb65261261cea46d13e5aac524a",
+        "localPosition": {
+          "x": -1.7899999618530273,
+          "y": 38.79999923706055,
+          "z": 36.54999923706055
+        },
+        "localRotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "localScale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      }
+    },
+    {
+      "buildingId": 60016,
+      "building": "Armor_60016",
+      "mode": "OriginalBubblePresentation",
+      "sourceRootTransformPathId": "882",
+      "sourceHasPeopleBubble": false,
+      "sourcePeopleBubble": null,
+      "constructionSeconds": 3,
+      "smokeSeconds": 5.2,
+      "upgradeSeconds": 2.2,
+      "smokePrefab": "Assets/Data/Scenes/Home/BuildingGrowth/e_jianzhu_jiesuo_tailor_smoke_1.prefab",
+      "originalCountdownFallback": "WorldZero from null PeopleBubble, retained in before-policy.json; not a recovered countdown mount.",
+      "sourceBubble": {
+        "name": "Bubble",
+        "transformPathId": "1227",
+        "transformSource": "extracted-resources/_unmapped/assets_data_scenes_building_sdc_6c9ebbdb5a4bd3e3c8f4d0cec71c420f/Transform/1227__10e580a33462.json",
+        "transformSha256": "c0f5b65dd86e043a321091f4865006450f25bee5a9fc44035ff05e068575ca31",
+        "localPosition": {
+          "x": -10.699999809265137,
+          "y": 38.29999923706055,
+          "z": 31.68000030517578
+        },
+        "localRotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "localScale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      }
+    },
+    {
+      "buildingId": 60017,
+      "building": "Hotel_60017",
+      "mode": "PeopleBubble",
+      "sourceRootTransformPathId": "1032",
+      "sourceHasPeopleBubble": true,
+      "sourcePeopleBubble": {
+        "name": "PeopleBubble",
+        "transformPathId": "1220",
+        "transformSource": "extracted-resources/_unmapped/assets_data_scenes_building_sdc_6c9ebbdb5a4bd3e3c8f4d0cec71c420f/Transform/1220__3fef970845bc.json",
+        "transformSha256": "953f7f9368bd0569fbd61de1378b618d176f266a37cbf9df9ca7271e6787346a",
+        "localPosition": {
+          "x": -16.84000015258789,
+          "y": 40.86000061035156,
+          "z": -8.517999649047852
+        },
+        "localRotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "localScale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "constructionSeconds": 3,
+      "smokeSeconds": 5.2,
+      "upgradeSeconds": 2.2,
+      "smokePrefab": "Assets/Data/Scenes/Home/BuildingGrowth/e_jianzhu_jiesuo_hotel_smoke_1.prefab"
+    },
+    {
+      "buildingId": 60018,
+      "building": "Hospital_60018",
+      "mode": "PeopleBubble",
+      "sourceRootTransformPathId": "849",
+      "sourceHasPeopleBubble": true,
+      "sourcePeopleBubble": {
+        "name": "PeopleBubble",
+        "transformPathId": "1243",
+        "transformSource": "extracted-resources/_unmapped/assets_data_scenes_building_sdc_6c9ebbdb5a4bd3e3c8f4d0cec71c420f/Transform/1243__e3954765c01b.json",
+        "transformSha256": "f6082e011be7c5c3f0672a995a8579cb522ab0856887eec220927a791c0e847b",
+        "localPosition": {
+          "x": -33.220001220703125,
+          "y": 37.0099983215332,
+          "z": -3.009999990463257
+        },
+        "localRotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "localScale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        }
+      },
+      "constructionSeconds": 3,
+      "smokeSeconds": 5.2,
+      "upgradeSeconds": 2.2,
+      "smokePrefab": "Assets/Data/Scenes/Home/BuildingGrowth/e_jianzhu_jiesuo_priest_smoke_1.prefab"
+    }
+  ],
+  "upgradePrefab": "Assets/Data/Scenes/Home/BuildingGrowth/ef_ms_shengji_jianzhu.prefab",
+  "originalMethods": [
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/BaseBuildingController.cs",
+      "sha256": "b65559d54d901d0c528e1753d9f5aa83ec6e37a97c5840891a2073451a184178"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIMountCom.cs",
+      "sha256": "0fb5ab12da83c7be5b51127ad30ea63faa6fe2877bac70789ed6227376df219b"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/BuildingGameMode.cs",
+      "sha256": "277b3895589f02c19c549ffef43a4ad6bdaa34ec2d638a65c5820332a362ce27"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIManager.cs",
+      "sha256": "0a7034c11dff8898d5f9a047e2d28df0dbdf943d784e884b529140efbc5ce304"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/ComponentDefines.cs",
+      "sha256": "b142470e6838b17cb7d99959f9a1b18202d82778cf5b5c2369dfcdff1f146bab"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/GuideStoryController.cs",
+      "sha256": "c652f319d9664494a9f19b654be6d7af7a5497cb84961a1512965ced856b08a2"
+    }
+  ],
+  "poolCallsites": "Both known BuildingConstructCountDownCom callsites (BaseBuildingController.CreateConstructCountDownCom and GuideStoryController.CreateCountDownProgress) call SetRoot(Transform) plus zero offset; neither sets rootPos through the Vector3 overload. The source pool is keyed by this exact component name.",
+  "previousOriginalPolicySha256": "81fc75e254ea8cc9699beab54d5d145263213944bcf0101160587ccfedb7e540"
+}

@@ -1,0 +1,526 @@
+{
+  "mechanism": "Existing MiniwowMainSceneSetup.ImportAssets + MiniwowAuctionSetup.InstallModel",
+  "sourceSceneSha256": "2ee42ba4f4e64dcfddea8df668b1be45d4a032f7c328c1d374f71b6dbbaa3c0a",
+  "bundles": [
+    {
+      "path": "D:\\sv_client\\miniwow-building-source-20261211\\research\\downloaded-bundles\\assets_data_models_building_accessoriesstore_d7a88ee4c682d95ca58f5a24e171a539.bundle",
+      "sha256": "447f8266af6e7d30358d2d3c336a5adc232d6c7308521f881b6e3d81b558ec6e"
+    },
+    {
+      "path": "D:\\sv_client\\miniwow-building-source-20261211\\research\\downloaded-bundles\\assets_data_models_building_tailor_59f598894bc23591b331f514f216684c.bundle",
+      "sha256": "b58b9452c6d6c135687bc0e539a9d2dbdd0e5de1824bf892fd7df962b693da04"
+    },
+    {
+      "path": "D:\\sv_client\\miniwow-building-source-20261211\\research\\downloaded-bundles\\assets_data_scenes_building_sdc_exres_cc4f41e7de5408ced04e92bbcdc0c660.bundle",
+      "sha256": "05357428c5b475b64d3d3e0afc43add13c25e9242e64896c361717818cce7b22"
+    },
+    {
+      "path": "D:\\sv_client\\miniwow-building-source-20261211\\research\\downloaded-bundles\\assets_data_scenes_building_sdc_materials_ee430dd362ee5603c097cdfb633eaef0.bundle",
+      "sha256": "3615cd7a99b28a43a56744e0e42e214c59f4db90d8239973b15cf8e3c4099283"
+    },
+    {
+      "path": "D:\\sv_client\\miniwow-building-source-20261211\\research\\downloaded-bundles\\assets_data_scenes_building_sdc_mesh_c115dc5629e386e2cb5e5ea70d79a0ce.bundle",
+      "sha256": "aafd9a87654b30bebb60b3250d8c6ec427ecb9583aab5ee845be447be0387ad5"
+    },
+    {
+      "path": "D:\\sv_client\\miniwow-building-source-20261211\\research\\downloaded-bundles\\assets_data_scenes_building_sdc_textures_7f145c2abee5b0ca10aaed37e8c2e081.bundle",
+      "sha256": "a6cecec412d9d95935bf37581fef8b00d7af06cec43cd09d079a2db872d25cf7"
+    }
+  ],
+  "models": [
+    {
+      "buildingId": 60003,
+      "modelPath": "AccessoriesStore/AccessoriesStore",
+      "sourcePrefab": "assets/data/models/building/accessoriesstore/accessoriesstore.prefab",
+      "file": "60003.json",
+      "sha256": "bae17b3ad12838265151d53fe4d97f758ce411c6aa6bf498acb01d6cb6c6fe9a",
+      "nodeCount": 7,
+      "sourceIdentity": {
+        "id": "3deff84a01ad4224f7f4",
+        "type": "GameObject",
+        "serializedFile": "CAB-c76ddb8d3505695ead23a8f82108f3c6",
+        "pathId": "-5572711339387313532",
+        "sourceObjectSha256": "71474812cc0fde2667d17ccfdaf00b0290b133afe40db607ef0d8d2cc173a1fc"
+      }
+    },
+    {
+      "buildingId": 60016,
+      "modelPath": "tailor/tailor",
+      "sourcePrefab": "assets/data/models/building/tailor/tailor.prefab",
+      "file": "60016.json",
+      "sha256": "4c606f82d0af728e94a6e7127ad1bc6a1ffeabf5aaafbfc32d56e6bd6a299ccb",
+      "nodeCount": 13,
+      "sourceIdentity": {
+        "id": "0dd5a186372ca2a3f03c",
+        "type": "GameObject",
+        "serializedFile": "CAB-eb4bc772af22d5bd7aff345a2f382111",
+        "pathId": "2992971815008826392",
+        "sourceObjectSha256": "da16ee627d88ca5ad8ad7cf177329079ad58cf61d76c247766e613dda597add4"
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "id": "aa68738cdcdfe4c14fd0",
+      "name": "Object065",
+      "file": "aa68738cdcdfe4c14fd0.mesh.json",
+      "existingNativePath": "Assets/Data/Scenes/Home/Recovered/aa68738cdcdfe4c14fd0.asset",
+      "sha256": "d6262cafb29c78f0eda01baaa426d2be50cdf927834bc6f3db102a80dd8ab29e"
+    },
+    {
+      "id": "9d22fec320dcfa8e7862",
+      "name": "Object066",
+      "file": "9d22fec320dcfa8e7862.mesh.json",
+      "existingNativePath": "Assets/Data/Scenes/Home/Recovered/9d22fec320dcfa8e7862.asset",
+      "sha256": "01e0e2268577a07375850fd221ad01398229f91a7ae05945a3fd666b967c38e0"
+    },
+    {
+      "id": "22766963739e3ca18ca2",
+      "name": "Object067",
+      "file": "22766963739e3ca18ca2.mesh.json",
+      "existingNativePath": "Assets/Data/Scenes/Home/Recovered/22766963739e3ca18ca2.asset",
+      "sha256": "b2f36963e3ccd8a07d2d84d5d83223824a47e6c2efa14833058117d20d4b1f48"
+    },
+    {
+      "id": "5aca5816d6d818575932",
+      "name": "Object068",
+      "file": "5aca5816d6d818575932.mesh.json",
+      "existingNativePath": "Assets/Data/Scenes/Home/Recovered/5aca5816d6d818575932.asset",
+      "sha256": "14fc653e92d690ba50a1173c3ed2d1071072b10809c7cfbe53628e1cdc97cf52"
+    },
+    {
+      "id": "ec76084f2c7ea171f9e6",
+      "name": "Object069",
+      "file": "ec76084f2c7ea171f9e6.mesh.json",
+      "existingNativePath": "Assets/Data/Scenes/Home/Recovered/ec76084f2c7ea171f9e6.asset",
+      "sha256": "c2eba04f2ca214830e90e19821297516fc61c44cdb9692fe66a764afa86fa2c2"
+    },
+    {
+      "id": "459cde16b51a8d2f0e4b",
+      "name": "Object070",
+      "file": "459cde16b51a8d2f0e4b.mesh.json",
+      "existingNativePath": "Assets/Data/Scenes/Home/Recovered/459cde16b51a8d2f0e4b.asset",
+      "sha256": "cc11ca4a501760399d99b1dc8d9d31a56390c94e8df3c4d83d219e96dfe74b6a"
+    },
+    {
+      "id": "296df95f28e60c261fd1",
+      "name": "Object001",
+      "file": "296df95f28e60c261fd1.mesh.json",
+      "existingNativePath": "Assets/Data/Scenes/Home/Recovered/296df95f28e60c261fd1.asset",
+      "sha256": "17d63f66a668f691a89ca0974713a25fde40d53924232ecf08eb2f7f83051241"
+    },
+    {
+      "id": "30e329c4ce7cd2e46551",
+      "name": "Object002",
+      "file": "30e329c4ce7cd2e46551.mesh.json",
+      "existingNativePath": "Assets/Data/Scenes/Home/Recovered/30e329c4ce7cd2e46551.asset",
+      "sha256": "27fa438eb20f64a47855f69c8f1d94c8d7e453d6c04050a911f636815b678e25"
+    },
+    {
+      "id": "46fa583446e5883816d5",
+      "name": "Object003",
+      "file": "46fa583446e5883816d5.mesh.json",
+      "existingNativePath": "Assets/Data/Scenes/Home/Recovered/46fa583446e5883816d5.asset",
+      "sha256": "e8c1fcb19ea525245f8f298f32ac527a5243f842bee682d702cf593ee114c304"
+    },
+    {
+      "id": "355aa9ff64d0b2ace596",
+      "name": "Object004",
+      "file": "355aa9ff64d0b2ace596.mesh.json",
+      "existingNativePath": "Assets/Data/Scenes/Home/Recovered/355aa9ff64d0b2ace596.asset",
+      "sha256": "7422ea1d2a38d88ff18b8158a304072170a9e8688ab56a58364145d1501c05d5"
+    },
+    {
+      "id": "f965d7f1ddbf0db85ec8",
+      "name": "Object005",
+      "file": "f965d7f1ddbf0db85ec8.mesh.json",
+      "existingNativePath": "Assets/Data/Scenes/Home/Recovered/f965d7f1ddbf0db85ec8.asset",
+      "sha256": "053b94d54e996669fc19f2036018525d7a17f515fe9990dc1a590b5294c26431"
+    },
+    {
+      "id": "77bd93cd778deccb93ee",
+      "name": "Object006",
+      "file": "77bd93cd778deccb93ee.mesh.json",
+      "existingNativePath": "Assets/Data/Scenes/Home/Recovered/77bd93cd778deccb93ee.asset",
+      "sha256": "5309477442829c7769eecb7215a9b9986276f64e0df4fc449bcc7a9f774d7585"
+    },
+    {
+      "id": "7d69ba4f54cbe21cca43",
+      "name": "Object008",
+      "file": "7d69ba4f54cbe21cca43.mesh.json",
+      "existingNativePath": "Assets/Data/Scenes/Home/Recovered/7d69ba4f54cbe21cca43.asset",
+      "sha256": "795b33697e2a8993f48f9fbb9ac7bc7f5571bc8f0824e3a4dce12d4b48f2d781"
+    },
+    {
+      "id": "51c3a6a13f79313c574f",
+      "name": "Object009",
+      "file": "51c3a6a13f79313c574f.mesh.json",
+      "existingNativePath": "Assets/Data/Scenes/Home/Recovered/51c3a6a13f79313c574f.asset",
+      "sha256": "335d0811462d45ebbf7aa15fdf9ba07fc5eb795532cd1da58dfc1bbae542351f"
+    },
+    {
+      "id": "21d0fb48a9f5de509b2a",
+      "name": "Object011",
+      "file": "21d0fb48a9f5de509b2a.mesh.json",
+      "existingNativePath": "Assets/Data/Scenes/Home/Recovered/21d0fb48a9f5de509b2a.asset",
+      "sha256": "7a2c7c3956a10ec1ba40def52ea2c9c34965369ad9bff2b35f3a70db6239696e"
+    },
+    {
+      "id": "c686387b0b384368341f",
+      "name": "Object012",
+      "file": "c686387b0b384368341f.mesh.json",
+      "existingNativePath": "Assets/Data/Scenes/Home/Recovered/c686387b0b384368341f.asset",
+      "sha256": "286e064737d7d5792cec6e75d4d809104f57ceeaba76d744abc361fc8e351a59"
+    },
+    {
+      "id": "6ae308bf35e949aad474",
+      "name": "Object013",
+      "file": "6ae308bf35e949aad474.mesh.json",
+      "existingNativePath": "Assets/Data/Scenes/Home/Recovered/6ae308bf35e949aad474.asset",
+      "sha256": "ae047ec947a020d42727ca3a01554b2b74bc8097dc283276ea66582e5dfe1713"
+    },
+    {
+      "id": "49384acefe84921f80f8",
+      "name": "Object014",
+      "file": "49384acefe84921f80f8.mesh.json",
+      "existingNativePath": "Assets/Data/Scenes/Home/Recovered/49384acefe84921f80f8.asset",
+      "sha256": "965b083c70ce5e0e4d67cf860b01304ace8e3564f35fac7cfb1428b1354e294c"
+    }
+  ],
+  "materials": [
+    {
+      "id": "17ce4a3941c4a9e2cad2",
+      "name": "New Material 7",
+      "nativePath": "Assets/Data/Scenes/Home/Recovered/17ce4a3941c4a9e2cad2.mat",
+      "nativeSha256": "25e1a001b2b7079415aafc4d99cba03c19380746a2cbf2d0e8edce7267f9df17"
+    },
+    {
+      "id": "6c9c19937a7748fc2564",
+      "name": "New Material 6",
+      "nativePath": "Assets/Data/Scenes/Home/Recovered/6c9c19937a7748fc2564.mat",
+      "nativeSha256": "b391cccfb44f73db9aa6c39f636f641af6621a7bbf8dfb3c093ec485935e06fd"
+    }
+  ],
+  "textures": [],
+  "sourceObjects": [
+    {
+      "id": "aa68738cdcdfe4c14fd0",
+      "type": "Mesh",
+      "serializedFile": "CAB-4c52fff4e3c5327da00f07c701929dd8",
+      "pathId": "-3413569683109788366",
+      "sourceObjectSha256": "a2399b4eb931484c555e6a3be33890dc26c62ce1dd44f30708c181e03892423f"
+    },
+    {
+      "id": "17ce4a3941c4a9e2cad2",
+      "type": "Material",
+      "serializedFile": "CAB-4c52fff4e3c5327da00f07c701929dd8",
+      "pathId": "3604976603823373602",
+      "sourceObjectSha256": "3e5a14136018a330c0045eafcaf367bf0d641781cd9c020e60bff93d36426dda"
+    },
+    {
+      "id": "9d22fec320dcfa8e7862",
+      "type": "Mesh",
+      "serializedFile": "CAB-4c52fff4e3c5327da00f07c701929dd8",
+      "pathId": "-5642896979077925286",
+      "sourceObjectSha256": "b117b3b3fe736b3bab8df0075db61e7fc8f2be8c142c3ed0a93821ca42bca8d6"
+    },
+    {
+      "id": "22766963739e3ca18ca2",
+      "type": "Mesh",
+      "serializedFile": "CAB-4c52fff4e3c5327da00f07c701929dd8",
+      "pathId": "-3571550123728263990",
+      "sourceObjectSha256": "9c67984fa96bc59ab8580b36057d6543ff55aa14a998363b07c9d7a959da532e"
+    },
+    {
+      "id": "5aca5816d6d818575932",
+      "type": "Mesh",
+      "serializedFile": "CAB-4c52fff4e3c5327da00f07c701929dd8",
+      "pathId": "3239742211065358178",
+      "sourceObjectSha256": "057bd101fdee74b76e8fd38889c5e9d2ff9d4b86992fb77f27fd453340e83aec"
+    },
+    {
+      "id": "ec76084f2c7ea171f9e6",
+      "type": "Mesh",
+      "serializedFile": "CAB-4c52fff4e3c5327da00f07c701929dd8",
+      "pathId": "647598055864050423",
+      "sourceObjectSha256": "c65ecf7e18d19a7c1abb2f72937884419a106f492c898fdacd66007658f30ada"
+    },
+    {
+      "id": "459cde16b51a8d2f0e4b",
+      "type": "Mesh",
+      "serializedFile": "CAB-4c52fff4e3c5327da00f07c701929dd8",
+      "pathId": "-6913572126744536381",
+      "sourceObjectSha256": "ddbd5682fbcdaab039d42ae5f6c45e066922a9ce15b3372b5b8721ebdbf28ff2"
+    },
+    {
+      "id": "3deff84a01ad4224f7f4",
+      "type": "GameObject",
+      "serializedFile": "CAB-c76ddb8d3505695ead23a8f82108f3c6",
+      "pathId": "-5572711339387313532",
+      "sourceObjectSha256": "71474812cc0fde2667d17ccfdaf00b0290b133afe40db607ef0d8d2cc173a1fc"
+    },
+    {
+      "id": "296df95f28e60c261fd1",
+      "type": "Mesh",
+      "serializedFile": "CAB-4c52fff4e3c5327da00f07c701929dd8",
+      "pathId": "-971175577057346276",
+      "sourceObjectSha256": "e21009de7a758e62177c9a87cc3d3354b189584a51b5899af6014ec966525df4"
+    },
+    {
+      "id": "6c9c19937a7748fc2564",
+      "type": "Material",
+      "serializedFile": "CAB-4c52fff4e3c5327da00f07c701929dd8",
+      "pathId": "-2612914357520938242",
+      "sourceObjectSha256": "e64599b54afc566457636848dd200c9c84309b9bb2a127c621f741cbd97a0291"
+    },
+    {
+      "id": "30e329c4ce7cd2e46551",
+      "type": "Mesh",
+      "serializedFile": "CAB-4c52fff4e3c5327da00f07c701929dd8",
+      "pathId": "6310637098632226382",
+      "sourceObjectSha256": "60126aa79204f13b49a784c8e173649e5f8b6fe373e37410301f4421ccfb8a89"
+    },
+    {
+      "id": "46fa583446e5883816d5",
+      "type": "Mesh",
+      "serializedFile": "CAB-4c52fff4e3c5327da00f07c701929dd8",
+      "pathId": "-656711618448759384",
+      "sourceObjectSha256": "3b68d14cc01018690adce6f36ff357191ea5c64298f3a87a67f51e4c675007b2"
+    },
+    {
+      "id": "355aa9ff64d0b2ace596",
+      "type": "Mesh",
+      "serializedFile": "CAB-4c52fff4e3c5327da00f07c701929dd8",
+      "pathId": "-1965034393009273919",
+      "sourceObjectSha256": "dcd26d755000db7e7910b8bc2bc636058e35c3bdf674219248879b7d1f9e2161"
+    },
+    {
+      "id": "f965d7f1ddbf0db85ec8",
+      "type": "Mesh",
+      "serializedFile": "CAB-4c52fff4e3c5327da00f07c701929dd8",
+      "pathId": "6149123476975013306",
+      "sourceObjectSha256": "38ae63a9598ae79e86651ae4941acfdeac24d6cab6561aad2eea0ccf2379e277"
+    },
+    {
+      "id": "77bd93cd778deccb93ee",
+      "type": "Mesh",
+      "serializedFile": "CAB-4c52fff4e3c5327da00f07c701929dd8",
+      "pathId": "-2388998195113826357",
+      "sourceObjectSha256": "6b0e7c4eee0da4f63c1cf4df01dc1b4ad99f8bfa2f3ce7b71844d5b3f7764a5d"
+    },
+    {
+      "id": "7d69ba4f54cbe21cca43",
+      "type": "Mesh",
+      "serializedFile": "CAB-4c52fff4e3c5327da00f07c701929dd8",
+      "pathId": "2605120491413204076",
+      "sourceObjectSha256": "0053b868a88dd2e01bfd067ad65e9ee31db837f0088d128952a38a1c59c2e012"
+    },
+    {
+      "id": "51c3a6a13f79313c574f",
+      "type": "Mesh",
+      "serializedFile": "CAB-4c52fff4e3c5327da00f07c701929dd8",
+      "pathId": "7714986504537414707",
+      "sourceObjectSha256": "7156de52ad302e60540776fc132ceaab53f878caeea1cc9a25619aff258f4fc7"
+    },
+    {
+      "id": "21d0fb48a9f5de509b2a",
+      "type": "Mesh",
+      "serializedFile": "CAB-4c52fff4e3c5327da00f07c701929dd8",
+      "pathId": "-4947303235680441286",
+      "sourceObjectSha256": "ceeb4385dae95aa3ab792f8a72ae6d08db08dd338c21511eb945a70e7b160dc8"
+    },
+    {
+      "id": "c686387b0b384368341f",
+      "type": "Mesh",
+      "serializedFile": "CAB-4c52fff4e3c5327da00f07c701929dd8",
+      "pathId": "-1735606701875258259",
+      "sourceObjectSha256": "a91da79c036676347a68a62c21f52bc2a48183142cd424dee7e80e3c4d5318e0"
+    },
+    {
+      "id": "6ae308bf35e949aad474",
+      "type": "Mesh",
+      "serializedFile": "CAB-4c52fff4e3c5327da00f07c701929dd8",
+      "pathId": "2442563292757401891",
+      "sourceObjectSha256": "cd17cf2380fa271bf1ddcc3908d9a76fdd7d46260cca6e4a6dae06f8ab6113be"
+    },
+    {
+      "id": "49384acefe84921f80f8",
+      "type": "Mesh",
+      "serializedFile": "CAB-4c52fff4e3c5327da00f07c701929dd8",
+      "pathId": "3767699789922352754",
+      "sourceObjectSha256": "710ca087056e14ca961f2a65953cd8b9594178e4004f06ce219622a621e6ea23"
+    },
+    {
+      "id": "0dd5a186372ca2a3f03c",
+      "type": "GameObject",
+      "serializedFile": "CAB-eb4bc772af22d5bd7aff345a2f382111",
+      "pathId": "2992971815008826392",
+      "sourceObjectSha256": "da16ee627d88ca5ad8ad7cf177329079ad58cf61d76c247766e613dda597add4"
+    }
+  ],
+  "entrances": [
+    {
+      "buildingId": 60003,
+      "building": "AccessoriesStore_60003",
+      "npc": "NPC_diningcar_2",
+      "sourceCollider": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\extracted-resources\\_unmapped\\assets_data_scenes_building_sdc_6c9ebbdb5a4bd3e3c8f4d0cec71c420f\\BoxCollider\\2194__505bdcb376ff.json",
+      "sourceColliderSha256": "617e4d35972e89f883f50410b3e42a9feb0d96234f4cdfb209057b8aeef7d743",
+      "center": {
+        "x": -0.15000000596046448,
+        "y": 0.0,
+        "z": 1.2200000286102295
+      },
+      "size": {
+        "x": 6.0,
+        "y": 1.1699999570846558,
+        "z": 6.0
+      },
+      "npcName": "珠宝匠"
+    },
+    {
+      "buildingId": 60016,
+      "building": "Armor_60016",
+      "npc": "NPC_tailor",
+      "sourceCollider": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\extracted-resources\\_unmapped\\assets_data_scenes_building_sdc_6c9ebbdb5a4bd3e3c8f4d0cec71c420f\\BoxCollider\\2191__e7f15dd1482a.json",
+      "sourceColliderSha256": "778b5626fb0b4508105093f490cc1789495631f92cf1583c10260eff450794fb",
+      "center": {
+        "x": -1.0199999809265137,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "size": {
+        "x": 6.0,
+        "y": 2.2899999618530273,
+        "z": 6.0
+      },
+      "npcName": "裁缝"
+    }
+  ],
+  "upgradeEffects": [
+    {
+      "buildingId": 60002,
+      "effect": "ef_ms_shengji_jianzhu",
+      "transform": {
+        "$type": "Zombie.Table.ObjectTransform",
+        "Position": {
+          "$type": "Zombie.Table.V3",
+          "X": 1.54,
+          "Y": -4.39,
+          "Z": -4.07
+        },
+        "Rotation": {
+          "$type": "Zombie.Table.V3",
+          "X": -90,
+          "Y": -3.98,
+          "Z": -1.99
+        },
+        "Scale": {
+          "$type": "Zombie.Table.V3",
+          "X": 0.45,
+          "Y": 0.45,
+          "Z": 0.45
+        }
+      }
+    },
+    {
+      "buildingId": 60003,
+      "effect": "ef_ms_shengji_jianzhu",
+      "transform": {
+        "$type": "Zombie.Table.ObjectTransform",
+        "Position": {
+          "$type": "Zombie.Table.V3",
+          "X": 1.42,
+          "Y": -4.02,
+          "Z": 4.91
+        },
+        "Rotation": {
+          "$type": "Zombie.Table.V3",
+          "X": -90,
+          "Y": 16.17,
+          "Z": 0
+        },
+        "Scale": {
+          "$type": "Zombie.Table.V3",
+          "X": 0.45,
+          "Y": 0.45,
+          "Z": 0.45
+        }
+      }
+    },
+    {
+      "buildingId": 60016,
+      "effect": "ef_ms_shengji_jianzhu",
+      "transform": {
+        "$type": "Zombie.Table.ObjectTransform",
+        "Position": {
+          "$type": "Zombie.Table.V3",
+          "X": -3.78,
+          "Y": -3.28,
+          "Z": 2.11
+        },
+        "Rotation": {
+          "$type": "Zombie.Table.V3",
+          "X": -90,
+          "Y": 9.14,
+          "Z": 0
+        },
+        "Scale": {
+          "$type": "Zombie.Table.V3",
+          "X": 0.45,
+          "Y": 0.45,
+          "Z": 0.45
+        }
+      }
+    },
+    {
+      "buildingId": 60017,
+      "effect": "ef_ms_shengji_jianzhu",
+      "transform": {
+        "$type": "Zombie.Table.ObjectTransform",
+        "Position": {
+          "$type": "Zombie.Table.V3",
+          "X": 0.2,
+          "Y": -5.17,
+          "Z": -5.68
+        },
+        "Rotation": {
+          "$type": "Zombie.Table.V3",
+          "X": -90,
+          "Y": 0,
+          "Z": 0
+        },
+        "Scale": {
+          "$type": "Zombie.Table.V3",
+          "X": 0.5,
+          "Y": 0.5,
+          "Z": 0.5
+        }
+      }
+    },
+    {
+      "buildingId": 60018,
+      "effect": "ef_ms_shengji_jianzhu",
+      "transform": {
+        "$type": "Zombie.Table.ObjectTransform",
+        "Position": {
+          "$type": "Zombie.Table.V3",
+          "X": -5.62,
+          "Y": -5.42,
+          "Z": -0.73
+        },
+        "Rotation": {
+          "$type": "Zombie.Table.V3",
+          "X": -90,
+          "Y": -161.4,
+          "Z": 0
+        },
+        "Scale": {
+          "$type": "Zombie.Table.V3",
+          "X": 0.5,
+          "Y": 0.5,
+          "Z": 0.5
+        }
+      }
+    }
+  ]
+}

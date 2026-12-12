@@ -84,6 +84,14 @@ public sealed class HomeVillageSave
     public Dictionary<int, int> buildings
     { get; set; } = new Dictionary<int, int>();
 
+    /// <summary>Original target building-level identities paid by the current upgrade implementation.</summary>
+    public HashSet<int> buildingUpgradeReceipts
+    { get; set; } = new HashSet<int>();
+
+    /// <summary>Original target village levels paid by the current upgrade implementation.</summary>
+    public HashSet<int> settlementUpgradeReceipts
+    { get; set; } = new HashSet<int>();
+
     /// <summary>Reward transactions already committed.</summary>
     public HashSet<int> receipts
     { get; set; } = new HashSet<int>();
@@ -124,6 +132,10 @@ public sealed class HomeVillageSave
 
     /// <summary>Most recent settled local battle.</summary>
     public FightReport lastFight { get; set; }
+
+    /// <summary>Known fixed-defeat history; null preserves unknown legacy history instead of fabricating a first defeat.</summary>
+    public bool? fixedFailureSeen
+    { get; set; }
 
     /// <summary>Committed purchase quantities by original shop offer ID.</summary>
     public Dictionary<int, long> shopPurchases
@@ -257,18 +269,27 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     {
         long now = DateTime.UtcNow.Ticks;
         configuration = Config.Excel.villageSettingConfig[1];
-        state = PlayerPrefs.HasKey(storageKey)
+        bool newSave = !PlayerPrefs.HasKey(storageKey);
+        state = !newSave
             ? JsonConvert.DeserializeObject<HomeVillageSave>(PlayerPrefs.GetString(storageKey))
             : new HomeVillageSave();
-        if (!PlayerPrefs.HasKey(storageKey))
+        if (newSave)
+        {
             state.items.Add(configuration.GoldID, initialGold);
+            state.fixedFailureSeen = false;
+        }
+
+        bool failureMigrated = !state.fixedFailureSeen.HasValue && state.lastFight != null
+            && state.lastFight.mode == FightMode.Fixed && !state.lastFight.won;
+        if (failureMigrated)
+            state.fixedFailureSeen = true;
 
         bool healthMigrated = HeroEntity.MigrateHealth(state);
         var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
         bool areasInitialized = explore.InitializeAreas(state, now);
         buildings = new BuildingEntity(state.buildings);
         heroes = new HeroCollectionEntity(state);
-        if (healthMigrated || areasInitialized)
+        if (healthMigrated || areasInitialized || failureMigrated)
             Commit(state);
 
         if (state.graveyard == null)
@@ -478,7 +499,8 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <returns>Whether all currently supported prerequisites have been fulfilled.</returns>
     public bool CanUpgradeSettlement(TaskCollectionEntity tasks)
     {
-        if (!Config.Excel.homeSettlementConfig.TryGetValue(state.settlementLevel + 1, out var next))
+        if (!Config.Excel.homeSettlementConfig.ContainsKey(state.settlementLevel)
+            || !Config.Excel.homeSettlementConfig.TryGetValue(state.settlementLevel + 1, out var next))
             return false;
 
         if (next.RequiredBossID != 0 && !state.passedStages.Contains(next.RequiredBossID))
@@ -487,21 +509,56 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         return next.RequiredTaskID == 0 || tasks.IsClaimed(next.RequiredTaskID);
     }
 
+    /// <summary>Captures current original parameters for actual and future consumers without persisting a copy.</summary>
+    /// <returns>Detached values from the unique committed village level.</returns>
+    /// <exception cref="KeyNotFoundException">The required current-level configuration has not been loaded.</exception>
+    public HomeSettlementParameters CaptureSettlementParameters()
+    {
+        var definition = Config.Excel.homeSettlementConfig[state.settlementLevel];
+
+        return new HomeSettlementParameters
+        {
+            level = definition.ID,
+            deployHero = definition.DeployHero,
+            tax = definition.Tax,
+            heroInitLevel = definition.HeroInitLevel,
+            heroMaxLevel = definition.HeroMaxLevel,
+            supplyMax = definition.SupplyMax,
+            adventureTeamNum = definition.AdventureTeamNum,
+            goods = definition.Goods.ToArray()
+        };
+    }
+
     /// <summary>Commits the original settlement cost and level in one save transaction.</summary>
     /// <param name="tasks">Authoritative chapter receipts.</param>
     /// <returns>Zero on success, otherwise the localized rejection.</returns>
     public int UpgradeSettlement(TaskCollectionEntity tasks)
     {
-        if (!CanUpgradeSettlement(tasks))
+        return UpgradeSettlement(tasks, state.settlementLevel);
+    }
+
+    /// <summary>Revalidates a displayed village quote and commits its payment, level and receipt together.</summary>
+    /// <param name="tasks">Authoritative chapter reward receipts.</param>
+    /// <param name="expectedLevel">Displayed input level captured before confirmation.</param>
+    /// <returns>Zero on success, otherwise the existing localized rejection.</returns>
+    public int UpgradeSettlement(TaskCollectionEntity tasks, int expectedLevel)
+    {
+        if (expectedLevel != state.settlementLevel || !CanUpgradeSettlement(tasks))
             return Config.Excel.TEXT_SETTLEMENT_UNMET;
 
         var definition = Config.Excel.homeSettlementConfig[state.settlementLevel + 1];
+        if (definition.CostItemID <= 0 || definition.Cost < 0
+            || state.settlementUpgradeReceipts.Contains(definition.ID))
+            return Config.Excel.TEXT_SETTLEMENT_UNMET;
+
         if (Count(definition.CostItemID) < definition.Cost)
             return Config.Excel.TEXT_SETTLEMENT_GOLD;
 
         var next = Snapshot();
-        next.items[definition.CostItemID] -= definition.Cost;
+        next.items[definition.CostItemID] = Count(definition.CostItemID) - definition.Cost;
         next.settlementLevel = definition.ID;
+        next.settlementUpgradeReceipts.Add(definition.ID);
+
         Commit(next);
 
         return 0;
@@ -515,6 +572,26 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     {
         return buildings.GetUpgradeRequirement(buildingId, state.settlementLevel, tasks, state.passedStages,
             state.explore.unlockedAreas);
+    }
+
+    /// <summary>Checks a displayed construction or upgrade against its authoritative current inputs.</summary>
+    /// <param name="buildingId">Original building identity.</param>
+    /// <param name="tasks">Authoritative task reward receipts.</param>
+    /// <param name="expectedLevel">Displayed input level, including zero before construction.</param>
+    /// <returns>The actual operation's present acceptance or rejection reason.</returns>
+    public BuildingUpgradeStatus GetBuildingUpgradeStatus(int buildingId, TaskCollectionEntity tasks, int expectedLevel)
+    {
+        return buildings.GetUpgradeStatus(state, buildingId, tasks, expectedLevel);
+    }
+
+    /// <summary>Evaluates an original building requirement without allocating or exposing the save.</summary>
+    /// <param name="condition">Configured feature or target-level condition.</param>
+    /// <param name="tasks">Authoritative chapter reward receipts.</param>
+    /// <returns>Whether its unique state owner satisfies this parameter.</returns>
+    public bool IsBuildingRequirementMet(Config.HomeBuildingCondition condition, TaskCollectionEntity tasks)
+    {
+        return buildings.IsRequirementMet(condition, state.settlementLevel, tasks,
+            state.passedStages, state.explore.unlockedAreas);
     }
 
     /// <summary>Commits an available zero-duration building upgrade with its original costs.</summary>
@@ -687,12 +764,16 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
                 settled.grantedRewards.Add(new FightReward { itemId = reward.itemId, amount = reward.amount });
             }
 
+        BattleSettlementEntity.CompleteFixed(next, settled);
+
         Commit(next);
         report.rewardCount = settled.rewardCount;
         report.grantedRewards = settled.grantedRewards.Select(reward => new FightReward {
             itemId = reward.itemId,
             amount = reward.amount
         }).ToList();
+        report.settlement = JsonConvert.DeserializeObject<FightSettlementContext>(
+            JsonConvert.SerializeObject(settled.settlement));
 
         return true;
     }
@@ -937,6 +1018,23 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     public int ExecuteBlacksmith(BlacksmithEntity forge, BlacksmithAction action, TaskCollectionEntity tasks,
         bool battleOccupied)
     {
+        if (action == BlacksmithAction.Repair)
+        {
+            if (buildings.Level(60002) > 0)
+                return Config.Excel.TEXT_BLACKSMITH_REPAIRED;
+
+            var status = GetBuildingUpgradeStatus(60002, tasks, 0);
+            if (status != BuildingUpgradeStatus.Ready)
+                return status == BuildingUpgradeStatus.InsufficientMaterials
+                    ? Config.Excel.TEXT_BLACKSMITH_NO_REPAIR_GOLD : Config.Excel.TEXT_BLACKSMITH_LOCKED;
+
+            bool constructed = UpgradeBuilding(60002, tasks, 0);
+            if (constructed)
+                forge.Cancel();
+
+            return constructed ? 0 : Config.Excel.TEXT_BLACKSMITH_REPAIR_FIRST;
+        }
+
         if (action == BlacksmithAction.Sell && battleOccupied)
             return Config.Excel.TEXT_BLACKSMITH_BUSY;
 
@@ -1207,4 +1305,40 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         heroes.Restore(state);
     }
 
+}
+
+/// <summary>Detached original village outputs for implemented and explicitly deferred consumers.</summary>
+public sealed class HomeSettlementParameters
+{
+    /// <summary>The unique committed village level that produced these values.</summary>
+    public int level
+    { get; set; }
+
+    /// <summary>Actual deployed-hero capacity consumed by deployment.</summary>
+    public int deployHero
+    { get; set; }
+
+    /// <summary>Actual percentage consumed by the existing tax calculation.</summary>
+    public int tax
+    { get; set; }
+
+    /// <summary>Original initial level contract for a later hero-growth consumer.</summary>
+    public int heroInitLevel
+    { get; set; }
+
+    /// <summary>Original maximum hero level contract, without granting unimplemented growth.</summary>
+    public int heroMaxLevel
+    { get; set; }
+
+    /// <summary>Original supply storage contract for the later supply system.</summary>
+    public int supplyMax
+    { get; set; }
+
+    /// <summary>Original adventure-team contract for the later adventure system.</summary>
+    public int adventureTeamNum
+    { get; set; }
+
+    /// <summary>Original ordered village shop goods, without granting or implementing those offers.</summary>
+    public int[] goods
+    { get; set; }
 }

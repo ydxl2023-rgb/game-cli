@@ -1,18 +1,55 @@
+using System.Linq;
 using Oathx.Widget;
+using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>Projects original settlement configuration and actual upgrade requirements.</summary>
 [Config("Assets/Data/Widgets/Home/UIHomeSettlement.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public sealed class UIHomeSettlement : UIWidget<VMHomeSettlement>
 {
+    /// <summary>Original promotion button, disabled while its committed result owns input.</summary>
+    [SerializeField]
+    private Button upgradeButton;
+
+    /// <summary>Existing original Top TipsBar presentation for actual click refusals.</summary>
+    [SerializeField]
+    private GrowthFeedbackMotion feedbackMotion;
+
+    /// <summary>Existing rank and benefit objects requiring a valid current configuration.</summary>
+    [SerializeField]
+    private GameObject[] configuredContent;
+
+    /// <summary>The level represented by the current confirmation view.</summary>
+    private int displayedLevel;
+
     /// <summary>Projects the committed village level and its configured preview.</summary>
     /// <param name="village">Committed village data.</param>
     /// <param name="tasks">Actual task receipts.</param>
-    public void Invalidate(HomeVillageEntity village, TaskCollectionEntity tasks)
+    /// <param name="allowUpgrade">Whether the promotion result has released this confirmation.</param>
+    /// <returns>Whether a configured current village row was projected to the initialized page.</returns>
+    public bool Invalidate(HomeVillageEntity village, TaskCollectionEntity tasks, bool allowUpgrade = true)
     {
         if (!vm)
-            return;
+            return false;
 
-        var current = Config.Excel.homeSettlementConfig[village.settlementLevel];
+        bool configured = Config.Excel.homeSettlementConfig.TryGetValue(village.settlementLevel, out var current);
+        foreach (var content in configuredContent)
+            content.SetActive(configured);
+
+        if (!configured)
+        {
+            vm.NextVisible = false;
+            vm.Benefit3Visible = false;
+            vm.RequirementMet = false;
+            vm.Requirement = string.Empty;
+            vm.Cost = string.Empty;
+            upgradeButton.interactable = false;
+            vm.Feedback = CommonText.Get(Config.Excel.TEXT_BUILDING_CONFIGURATION_MISSING);
+
+            return false;
+        }
+
+        displayedLevel = current.ID;
         vm.CurrentRank = current.RankPath;
         vm.CurrentLevel = current.RankLevelPath;
         vm.CurrentName = current.NamePath;
@@ -28,13 +65,18 @@ public sealed class UIHomeSettlement : UIWidget<VMHomeSettlement>
         }
 
         vm.NextVisible = Config.Excel.homeSettlementConfig.TryGetValue(current.ID + 1, out var next);
+        upgradeButton.interactable = vm.NextVisible && allowUpgrade;
+        vm.Feedback = vm.NextVisible ? string.Empty : CommonText.Get(
+            Config.Excel.homeSettlementConfig.Keys.Any(level => level > current.ID)
+                ? Config.Excel.TEXT_BUILDING_CONFIGURATION_MISSING : Config.Excel.TEXT_BUILDING_MAXIMUM);
         if (!vm.NextVisible)
-            return;
+            return true;
 
         vm.NextRank = next.RankPath;
         vm.NextLevel = next.RankLevelPath;
         vm.NextName = next.NamePath;
-        vm.Cost = next.Cost.ToString();
+        vm.Cost = "<color=" + (village.Count(next.CostItemID) >= next.Cost ? "#FFFFFF" : "#FF2B2B")
+            + ">" + next.Cost + "</color>";
         bool met = village.CanUpgradeSettlement(tasks);
         vm.RequirementMet = met;
         string condition = next.RequiredTaskID != 0
@@ -43,16 +85,29 @@ public sealed class UIHomeSettlement : UIWidget<VMHomeSettlement>
             : CommonText.Get(next.RequiredBossConditionTextID);
         vm.Requirement = "<color=" + (met ? "#45C62C" : "#FD2B2B") + ">" + condition + "</color>";
         vm.Feedback = string.Empty;
+
+        return true;
     }
 
     /// <summary>Shows a rejected transaction without fabricating progress.</summary>
     /// <param name="textId">The entity's localized rejection.</param>
-    public void ShowFeedback(int textId)
+    /// <returns>Whether the initialized page displayed the refusal.</returns>
+    public bool ShowFeedback(int textId)
     {
         if (!vm)
-            return;
+            return false;
+
+        if (textId == Config.Excel.TEXT_SETTLEMENT_GOLD || textId == Config.Excel.TEXT_SETTLEMENT_UNMET)
+        {
+            vm.TransientFeedback = CommonText.Get(textId);
+            feedbackMotion.Play();
+
+            return true;
+        }
 
         vm.Feedback = CommonText.Get(textId);
+
+        return true;
     }
 
     /// <summary>Binds localized headings and named user intentions.</summary>
@@ -64,8 +119,18 @@ public sealed class UIHomeSettlement : UIWidget<VMHomeSettlement>
         vm.RequirementsTitle = CommonText.Get(Config.Excel.TEXT_SETTLEMENT_REQUIREMENTS);
         vm.UpgradeLabel = CommonText.Get(Config.Excel.TEXT_SETTLEMENT_UPGRADE);
         vm.CloseClick = Send<ReqHomeSettlementClose>;
-        vm.UpgradeClick = Send<ReqHomeSettlementUpgrade>;
+        vm.UpgradeClick = OnUpgradeClick;
 
         return true;
+    }
+
+    /// <summary>Freezes the displayed level and prevents a second pointer during result loading.</summary>
+    /// <param name="button">Original promotion button.</param>
+    /// <returns>Whether the synchronous business request was dispatched.</returns>
+    private bool OnUpgradeClick(Button button)
+    {
+        upgradeButton.interactable = false;
+
+        return Send(new ReqHomeSettlementUpgrade { expectedLevel = displayedLevel });
     }
 }

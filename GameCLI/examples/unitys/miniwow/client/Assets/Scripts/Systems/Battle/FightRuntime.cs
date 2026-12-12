@@ -10,6 +10,9 @@ public sealed class FightClosed : IEvent
 {
     /// <summary>Runtime that requested closure.</summary>
     public FightRuntime owner { get; set; }
+
+    /// <summary>Accepted result navigation, defaulting to the existing town return.</summary>
+    public BattleResultDestination destination { get; set; }
 }
 
 /// <summary>Reports an actual ready assembly owned by the current runtime.</summary>
@@ -52,6 +55,9 @@ public sealed class FightRuntime : GameRuntime
 
     /// <summary>Returning for this battle presentation.</summary>
     private bool returning;
+
+    /// <summary>Source result destination retained through the original return transition.</summary>
+    private BattleResultDestination resultDestination;
 
     /// <summary>Return time for this battle presentation.</summary>
     private float returnTime;
@@ -120,6 +126,9 @@ public sealed class FightRuntime : GameRuntime
     /// <param name="deltaTime">Elapsed frame time.</param>
     protected override void OnReadyUpdate(float deltaTime)
     {
+        foreach (var lane in lanes)
+            lane.Tick(deltaTime, speed);
+
         if (returning)
         {
             returnTime += deltaTime;
@@ -140,7 +149,6 @@ public sealed class FightRuntime : GameRuntime
         for (int i = 0; i < lanes.Length; i++)
         {
             var lane = lanes[i];
-            lane.Tick(deltaTime, speed);
             bool ended = lane.IsFinished();
             allFinished &= ended;
             screen.Passage().UpdateRoom(i, lane, deltaTime);
@@ -162,7 +170,13 @@ public sealed class FightRuntime : GameRuntime
                     lane.Close();
         if (screen)
             screen.Passage().Close();
-        UISystem.GetSingleton().CloseWidget(typeof(UIFight), immediate: true);
+
+        System.Type[] widgets = new System.Type[] {
+            typeof(UIBattleBuffDetails),
+            typeof(UIFight)
+        };
+
+        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
         screen = null;
         report = null;
         completionNotice = null;
@@ -267,6 +281,18 @@ public sealed class FightRuntime : GameRuntime
         screen.ShowSpeed(speed);
     }
 
+    /// <summary>Accepts result navigation only once the current report has completed playback.</summary>
+    /// <param name="destination">Original town or boss-list destination.</param>
+    public void NavigateResult(BattleResultDestination destination)
+    {
+        if (!IsReady() || !finished || returning
+            || destination != BattleResultDestination.ReturnTown && destination != BattleResultDestination.BossList)
+            return;
+
+        resultDestination = destination;
+        Continue();
+    }
+
     /// <summary>Checks the source and completion of a proposed commit.</summary>
     /// <param name="candidate">Report proposed for settlement.</param>
     /// <returns>Whether the current runtime has completed this report.</returns>
@@ -296,6 +322,8 @@ public sealed class FightRuntime : GameRuntime
             itemId = reward.itemId,
             amount = reward.amount
         }).ToList();
+        report.settlement = Newtonsoft.Json.JsonConvert.DeserializeObject<FightSettlementContext>(
+            Newtonsoft.Json.JsonConvert.SerializeObject(settled.settlement));
         screen.ShowResult(settled.Capture(), task);
     }
 
@@ -332,7 +360,7 @@ public sealed class FightRuntime : GameRuntime
     /// <summary>Closes the active deployment.</summary>
     private void Cancel()
     {
-        XPluginUtility.FireEvent(new FightClosed { owner = this });
+        XPluginUtility.FireEvent(new FightClosed { owner = this, destination = resultDestination });
     }
 
     /// <summary>Receives the report widget or exits on load failure.</summary>

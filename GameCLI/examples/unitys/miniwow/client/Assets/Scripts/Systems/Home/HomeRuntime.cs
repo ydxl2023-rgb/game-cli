@@ -177,6 +177,52 @@ public sealed class HomeRuntime : GameRuntime
         widget.BindScene(context);
     }
 
+    /// <summary>Supplies the original world projection to the building repair entry Widget.</summary>
+    /// <param name="widget">Initialized original repair bubbles.</param>
+    public void BindBuildingRepairEntries(UIBuildingRepairEntries widget)
+    {
+        widget.BindWorld(context);
+    }
+
+    /// <summary>Starts the original unpaid repair walk using the existing player route owner.</summary>
+    /// <param name="request">Exact actual repair intention.</param>
+    public void NavigateBuildingRepair(BuildingRepairRequest request)
+    {
+        village.NavigateBuildingRepair(request);
+    }
+
+    /// <summary>Cancels only the player's route owned by this uncommitted repair.</summary>
+    /// <param name="request">Exact canceled request.</param>
+    public void CancelBuildingRepair(BuildingRepairRequest request)
+    {
+        if (village.CancelBuildingRepair(request))
+        {
+            var home = GetHomeEntity();
+            home.FindActor(context.GetPlayerId()).SetMoveInput(Vector3.zero);
+        }
+    }
+
+    /// <summary>Applies the original short payment-flight movement ownership independently of page gates.</summary>
+    /// <param name="buildingId">Original repair destination.</param>
+    /// <param name="enabled">Whether the cost flight has released manual movement.</param>
+    public void SetBuildingRepairMovement(int buildingId, bool enabled)
+    {
+        if (!enabled)
+            context.FaceBuildingRepair(buildingId);
+
+        context.SetRepairInputEnabled(enabled);
+    }
+
+    /// <summary>Forwards a committed building transition to its actual ready Home scene.</summary>
+    /// <param name="buildingId">Original building identity.</param>
+    /// <param name="previousLevel">Committed input level.</param>
+    /// <param name="level">Committed output level.</param>
+    /// <returns>Whether the scene accepted the original world presentation.</returns>
+    public bool PlayBuildingUpgrade(int buildingId, int previousLevel, int level)
+    {
+        return IsReady() && context.PlayBuildingUpgrade(buildingId, previousLevel, level);
+    }
+
     /// <summary>Supplies the current world's sanctuary entry projection without exposing scene fields.</summary>
     /// <param name="widget">Initialized sanctuary entrance widget.</param>
     public void BindGraveyardEntry(UIGraveyardEntry widget)

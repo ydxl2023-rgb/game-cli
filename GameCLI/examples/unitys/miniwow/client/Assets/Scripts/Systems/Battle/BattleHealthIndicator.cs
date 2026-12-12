@@ -1,4 +1,6 @@
 using DG.Tweening;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -29,6 +31,14 @@ public sealed class BattleHealthIndicator : MonoBehaviour
     [SerializeField]
     private GameObject shieldIcon;
 
+    /// <summary>Original character-attribute click surface used only to inspect current visible states.</summary>
+    [SerializeField]
+    private Button detailsButton;
+
+    /// <summary>Original four state icon positions; the fourth shows the original overflow icon.</summary>
+    [SerializeField]
+    private Image[] buffIcons;
+
     /// <summary>Original Text mount adjustment in world units.</summary>
     [SerializeField]
     private Vector3 followOffset;
@@ -51,8 +61,17 @@ public sealed class BattleHealthIndicator : MonoBehaviour
     /// <summary>Current displayed health value, including an interrupted source tween.</summary>
     private float displayedHealth;
 
+    /// <summary>Current combined health and shield fill on the original independent UI clock.</summary>
+    private float displayedCombined;
+
+    /// <summary>Original shared bar maximum captured at the latest attribute notification.</summary>
+    private float combinedMaximum;
+
     /// <summary>Source linear attribute transition owned by this component checkout.</summary>
     private Tween healthTween;
+
+    /// <summary>Original combined shield-fill transition, owned by this checkout.</summary>
+    private Tween shieldTween;
 
     /// <summary>Source opacity transition owned by this component checkout.</summary>
     private Tween fadeTween;
@@ -65,6 +84,16 @@ public sealed class BattleHealthIndicator : MonoBehaviour
 
     /// <summary>Whether this component still follows its current room owner.</summary>
     private bool attached;
+
+    /// <summary>Page owner supplying original icon assets and the one read-only detail popup.</summary>
+    private BattleNumberPresenter presenter;
+
+    /// <summary>Recorded current state instances, independent of the numerical rule state.</summary>
+    private readonly Dictionary<(int buffId, int sourceId), FightBuffChange> states =
+        new Dictionary<(int buffId, int sourceId), FightBuffChange>();
+
+    /// <summary>Surviving sources in insertion order, including equal-priority icons.</summary>
+    private readonly List<(int buffId, int sourceId)> stateOrder = new List<(int buffId, int sourceId)>();
 
     /// <summary>Attaches original artwork to the current source mount without borrowing battle authority.</summary>
     /// <param name="camera">Current room projection.</param>
@@ -85,6 +114,8 @@ public sealed class BattleHealthIndicator : MonoBehaviour
         textPoint = point;
         maximum = maximumHealth;
         displayedHealth = current;
+        displayedCombined = current;
+        combinedMaximum = Mathf.Max(maximumHealth, current);
         attached = true;
         opacity.alpha = 1;
         morale.SetActive(hero);
@@ -99,11 +130,83 @@ public sealed class BattleHealthIndicator : MonoBehaviour
     /// <param name="current">Authoritative health already consumed from the frozen report.</param>
     public void ChangeHealth(int current)
     {
+        ChangeAttributes(current, 0);
+    }
+
+    /// <summary>Consumes frozen health and shield together using the source shared maximum and two linear fills.</summary>
+    /// <param name="current">Authoritative current health from this report effect.</param>
+    /// <param name="currentShield">Authoritative remaining shield from this same report effect.</param>
+    public void ChangeAttributes(int current, int currentShield)
+    {
         Sample(healthTween, healthChangedAtUi);
+        Sample(shieldTween, healthChangedAtUi);
         healthTween?.Kill(false);
+        shieldTween?.Kill(false);
+        float combined = (float)current + currentShield;
+        combinedMaximum = Mathf.Max(maximum, combined);
+        shieldIcon.SetActive(currentShield > 0);
         healthChangedAtUi = Time.unscaledTimeAsDouble;
         healthTween = DOTween.To(() => displayedHealth, SetHealth, current, .1f)
             .SetEase(Ease.Linear).SetUpdate(UpdateType.Manual).SetTarget(this);
+        shieldTween = DOTween.To(() => displayedCombined, SetCombined, combined, .1f)
+            .SetEase(Ease.Linear).SetUpdate(UpdateType.Manual).SetTarget(this);
+    }
+
+    /// <summary>Attaches the actual page owner after native health checkout without adding gameplay authority.</summary>
+    /// <param name="owner">Page that owns icons, pooling and state details.</param>
+    public void BindBuffs(BattleNumberPresenter owner)
+    {
+        presenter = owner;
+        if (detailsButton)
+            detailsButton.onClick.AddListener(OnDetailsClicked);
+    }
+
+    /// <summary>Consumes one frozen add, refresh, trigger or removal in report order.</summary>
+    /// <param name="change">Recorded state operation.</param>
+    public void ChangeBuff(FightBuffChange change)
+    {
+        var key = (change.buffId, change.sourceId);
+        if (change.operation == FightBuffOperation.Remove)
+        {
+            if (states.Remove(key))
+                stateOrder.Remove(key);
+        }
+        else if (states.ContainsKey(key))
+        {
+            states[key] = change;
+        }
+        else if (change.operation != FightBuffOperation.Trigger)
+        {
+            states.Add(key, change);
+            stateOrder.Add(key);
+        }
+
+        var visible = CaptureBuffs();
+        for (int index = 0; index < buffIcons.Length; index++)
+        {
+            bool show = index < visible.Length;
+            buffIcons[index].gameObject.SetActive(show);
+            if (show)
+                buffIcons[index].sprite = index == 3 ? presenter.BuffOverflowIcon()
+                    : presenter.FindBuffIcon(visible[index].presentation.iconPath);
+        }
+
+        presenter.RefreshBuffDetails(this, visible);
+    }
+
+    /// <summary>Reads source ShowId-deduplicated states in their original first-visible order.</summary>
+    /// <returns>Detached ordered state references, never a mutable rule-state collection.</returns>
+    public FightBuffChange[] CaptureBuffs()
+    {
+        return stateOrder.Select(key => states[key]).Where(state => state.showId > 0 && state.presentation != null)
+            .GroupBy(state => state.showId).Select(group => group.First()).ToArray();
+    }
+
+    /// <summary>Checks the original attribute opacity and lifetime before opening state details.</summary>
+    /// <returns>Whether a real visible state can be inspected.</returns>
+    public bool CanInspectBuffs()
+    {
+        return attached && opacity.alpha >= .5f && CaptureBuffs().Length > 0;
     }
 
     /// <summary>Ports movement, death and celebration alpha transitions independently of battle speed.</summary>
@@ -111,6 +214,9 @@ public sealed class BattleHealthIndicator : MonoBehaviour
     /// <param name="duration">Source UI seconds.</param>
     public void Fade(float alpha, float duration)
     {
+        if (alpha < .5f && presenter)
+            presenter.CloseBuffDetails(this);
+
         Sample(fadeTween, fadeChangedAtUi);
         fadeTween?.Kill(false);
         fadeChangedAtUi = Time.unscaledTimeAsDouble;
@@ -121,10 +227,23 @@ public sealed class BattleHealthIndicator : MonoBehaviour
     /// <summary>Releases all borrowed owner references and native callbacks before removal or reuse.</summary>
     public void Detach()
     {
+        if (presenter)
+            presenter.CloseBuffDetails(this);
+        if (detailsButton)
+            detailsButton.onClick.RemoveListener(OnDetailsClicked);
+
+        states.Clear();
+        stateOrder.Clear();
+        if (buffIcons != null)
+            foreach (var icon in buffIcons)
+                icon.gameObject.SetActive(false);
+        presenter = null;
         attached = false;
         healthTween?.Kill(false);
+        shieldTween?.Kill(false);
         fadeTween?.Kill(false);
         healthTween = null;
+        shieldTween = null;
         fadeTween = null;
         roomCamera = null;
         surface = null;
@@ -135,6 +254,7 @@ public sealed class BattleHealthIndicator : MonoBehaviour
     private void Update()
     {
         Sample(healthTween, healthChangedAtUi);
+        Sample(shieldTween, healthChangedAtUi);
         Sample(fadeTween, fadeChangedAtUi);
     }
 
@@ -165,11 +285,23 @@ public sealed class BattleHealthIndicator : MonoBehaviour
     private void SetHealth(float value)
     {
         displayedHealth = value;
-        float denominator = Mathf.Max(maximum, value);
-        float fraction = denominator > 0 ? Mathf.Clamp01(value / denominator) : 0;
-        health.fillAmount = fraction;
-        // BattleUtility initializes shield to zero; its combined fill remains beneath HP.
-        shield.fillAmount = fraction;
+        health.fillAmount = combinedMaximum > 0 ? Mathf.Clamp01(value / combinedMaximum) : 0;
+        SetCombined(displayedCombined);
+    }
+
+    /// <summary>Updates the original lower fill with health plus shield, without changing the health foreground.</summary>
+    /// <param name="value">Interpolated combined value on the UI clock.</param>
+    private void SetCombined(float value)
+    {
+        displayedCombined = value;
+        shield.fillAmount = combinedMaximum > 0 ? Mathf.Clamp01(value / combinedMaximum) : 0;
+    }
+
+    /// <summary>Routes the original attribute click to its page-owned read-only popup.</summary>
+    private void OnDetailsClicked()
+    {
+        if (CanInspectBuffs())
+            presenter.OpenBuffDetails(this);
     }
 
     /// <summary>Converts the original world mount into the owning page's displayed room rectangle.</summary>

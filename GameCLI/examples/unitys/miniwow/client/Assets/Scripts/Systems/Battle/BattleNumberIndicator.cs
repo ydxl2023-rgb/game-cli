@@ -78,6 +78,10 @@ public sealed class BattleNumberIndicator : MonoBehaviour
     /// <summary>Original dynamic-font title, absent for numeric and image components.</summary>
     [SerializeField] private BattleDynamicText title;
 
+    /// <summary>Original Debuff controller-page color, independently authored from the source gear.</summary>
+    [SerializeField]
+    private Color harmfulBuffColor;
+
     /// <summary>Whether an XY tween resets logical position after a pivot-preserving title resize.</summary>
     [SerializeField] private bool positionTweened;
 
@@ -117,7 +121,8 @@ public sealed class BattleNumberIndicator : MonoBehaviour
     /// <summary>Restores package defaults, then assigns the dynamic title after starting the transition.</summary>
     /// <param name="value">Formatted number; ignored by an image component.</param>
     /// <param name="callback">Owner-scoped deferred return to the matching source pool.</param>
-    public void Begin(string value, Action<BattleNumberIndicator> callback)
+    /// <param name="style">Optional frozen original state title overrides.</param>
+    public void Begin(string value, Action<BattleNumberIndicator> callback, FightBuffPresentation style = null)
     {
         content.sizeDelta = originalSize;
         content.anchoredPosition = pivotAsAnchor ? Vector2.zero
@@ -132,7 +137,22 @@ public sealed class BattleNumberIndicator : MonoBehaviour
         if (number)
             number.SetText(value);
         if (title)
-            title.SetText(value);
+        {
+            if (style == null)
+                title.SetText(value);
+            else
+            {
+                Color tint = style.beneficial ? title.color : harmfulBuffColor;
+                if (!string.IsNullOrEmpty(style.color))
+                {
+                    string sourceColor = style.color.StartsWith("#") ? style.color : "#" + style.color;
+                    if (!ColorUtility.TryParseHtmlString(sourceColor, out tint))
+                        throw new InvalidOperationException("Invalid frozen state title color: " + style.color);
+                }
+
+                title.SetStyledText(value, style.size, tint);
+            }
+        }
         gameObject.SetActive(true);
     }
 

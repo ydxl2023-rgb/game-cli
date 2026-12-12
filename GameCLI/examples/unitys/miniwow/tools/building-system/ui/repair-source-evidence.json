@@ -1,0 +1,80 @@
+{
+  "scope": "Actual method reads for D067-R01/R02 repair; not full source review",
+  "baselineRefreshed": false,
+  "sources": {
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\BuildingInteractiveModule.cs": {
+      "sha256": "165a22d52fc1b5417eb4ee1cb4a4a060136efe965ab55e3f000dbec6d4265226",
+      "inspectedMethods": [
+        "SetBaseComponent",
+        "CreateBuildingEntranceBubble",
+        "CreateOperateBubble",
+        "SetByBuildingData",
+        "OpenOpBubble",
+        "FlyItemAnim",
+        "ConstructBuildingByClickOpBubble",
+        "OpenBuilding",
+        "TriggerSetEntranceBubble",
+        "HandleNotification"
+      ]
+    },
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\BuildingPlayer.cs": {
+      "sha256": "86266d60e3bfebeddeefba07e9038645628d4448c2252568d41622690c5f91f3",
+      "inspectedMethods": [
+        "FlyItemAnim"
+      ]
+    },
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\UIFuncButton.cs": {
+      "sha256": "c099cbdacc51811315b4e8babdafc19c0ec4d7cc522ad01f8c6efc334ec474eb",
+      "inspectedMethods": [
+        "ConstructFromXML",
+        "Open",
+        "Close",
+        "SetClick",
+        "OnEnterBuilding",
+        "OnExitBuilding"
+      ]
+    },
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\UIBtnCom.cs": {
+      "sha256": "fa813863b987664f4bf8ff905ce499b0c663985ef419d37a2c3007467a94ba63",
+      "inspectedMethods": [
+        "ConstructFromXML",
+        "SetNum",
+        "IsEnough"
+      ]
+    },
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\UIBuildingOpBubble.cs": {
+      "sha256": "0222d84e59f3d45cfdda2dc6f35ea209368d85f9cbc9f70b6a6ad180f33ddbc8",
+      "inspectedMethods": [
+        "ConstructFromXML",
+        "Init",
+        "Finish",
+        "OnClick",
+        "HandleNotification"
+      ]
+    },
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\UIBuildingEntranceBubble.cs": {
+      "sha256": "86e1c12d33770e0fd86b3636c75d71eaef40b5c5ee6135eaa48e815c2d2454f5",
+      "inspectedMethods": [
+        "ConstructFromXML",
+        "OnEnter",
+        "OnSetPlayerFaceDirection",
+        "Show"
+      ]
+    },
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\UIMountCom.cs": {
+      "sha256": "0fb5ab12da83c7be5b51127ad30ea63faa6fe2877bac70789ed6227376df219b",
+      "inspectedMethods": [
+        "SetRoot",
+        "SetOffset",
+        "OnUpdate"
+      ]
+    },
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\UIUtils.cs": {
+      "sha256": "58cfd98ebcbaa0de8716d2422710567e5eba80ef4a0a2e6fd7fb2db467fad03a",
+      "inspectedMethods": [
+        "FormatNum",
+        "GetUIPos"
+      ]
+    }
+  }
+}

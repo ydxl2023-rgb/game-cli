@@ -43,6 +43,34 @@ internal sealed class FightRuleSnapshot
     internal IReadOnlyDictionary<int, Config.FightPlay> plays
     { get; private set; }
 
+    /// <summary>Original projectile paths frozen only for new generic battle reports.</summary>
+    internal IReadOnlyDictionary<int, Config.FightProjectile> projectiles
+    { get; private set; } = new Dictionary<int, Config.FightProjectile>();
+
+    /// <summary>Original skill definitions frozen for generic resolution.</summary>
+    internal IReadOnlyDictionary<int, Config.FightSkill> skills
+    { get; private set; } = new Dictionary<int, Config.FightSkill>();
+
+    /// <summary>Original ordered effect parameters frozen for generic resolution.</summary>
+    internal IReadOnlyDictionary<int, Config.FightSkillEffect> skillEffects
+    { get; private set; } = new Dictionary<int, Config.FightSkillEffect>();
+
+    /// <summary>Original state trigger, stacking and finish definitions.</summary>
+    internal IReadOnlyDictionary<int, Config.FightBuff> buffs
+    { get; private set; } = new Dictionary<int, Config.FightBuff>();
+
+    /// <summary>Actual learned skills and source monster skill lists.</summary>
+    internal IReadOnlyDictionary<int, Config.FightModelSkill> modelSkills
+    { get; private set; } = new Dictionary<int, Config.FightModelSkill>();
+
+    /// <summary>Original state particle and attachment definitions.</summary>
+    internal IReadOnlyDictionary<int, Config.FightBuffPlay> buffPlays
+    { get; private set; } = new Dictionary<int, Config.FightBuffPlay>();
+
+    /// <summary>Original state text and icon definitions.</summary>
+    internal IReadOnlyDictionary<int, Config.FightBuffShow> buffShows
+    { get; private set; } = new Dictionary<int, Config.FightBuffShow>();
+
     /// <summary>Original-unit owned attributes frozen at the same boundary as rules and playback.</summary>
     internal IReadOnlyDictionary<int, BlacksmithAttributes> attributes
     { get; private set; } = new Dictionary<int, BlacksmithAttributes>();
@@ -59,6 +87,9 @@ internal sealed class FightRuleSnapshot
             .OrderBy(row => row.Wave).ToArray());
         models = Copy(Config.Excel.fightModelConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
         plays = Copy(Config.Excel.fightPlayConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
+        if (rule.Version >= 4)
+            FreezeMechanics();
+
         if (mode == FightMode.Random)
             FreezeRandomWaves();
     }
@@ -114,7 +145,15 @@ internal sealed class FightRuleSnapshot
         waves = Copy(original.waves);
         models = Copy(original.models.ToDictionary(pair => pair.Key, pair => pair.Value));
         plays = Copy(original.plays.ToDictionary(pair => pair.Key, pair => pair.Value));
+        projectiles = Copy(original.projectiles.ToDictionary(pair => pair.Key, pair => pair.Value));
         attributes = Copy(original.attributes.ToDictionary(pair => pair.Key, pair => pair.Value));
+        skills = Copy(original.skills.ToDictionary(pair => pair.Key, pair => pair.Value));
+        skillEffects = Copy(original.skillEffects.ToDictionary(pair => pair.Key, pair => pair.Value));
+        buffs = Copy(original.buffs.ToDictionary(pair => pair.Key, pair => pair.Value));
+        modelSkills = Copy(original.modelSkills.ToDictionary(pair => pair.Key, pair => pair.Value));
+        buffPlays = Copy(original.buffPlays.ToDictionary(pair => pair.Key, pair => pair.Value));
+        buffShows = Copy(original.buffShows.ToDictionary(pair => pair.Key, pair => pair.Value));
+
     }
 
     /// <summary>Creates independent calculation inputs for a new owner of the same attempt.</summary>
@@ -122,6 +161,18 @@ internal sealed class FightRuleSnapshot
     internal FightRuleSnapshot Capture()
     {
         return new FightRuleSnapshot(this);
+    }
+
+    /// <summary>Copies authored generic mechanics only for the explicitly versioned new rule.</summary>
+    private void FreezeMechanics()
+    {
+        projectiles = Copy(Config.Excel.fightProjectileConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
+        skills = Copy(Config.Excel.fightSkillConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
+        skillEffects = Copy(Config.Excel.fightSkillEffectConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
+        buffs = Copy(Config.Excel.fightBuffConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
+        modelSkills = Copy(Config.Excel.fightModelSkillConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
+        buffPlays = Copy(Config.Excel.fightBuffPlayConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
+        buffShows = Copy(Config.Excel.fightBuffShowConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
     }
 
     /// <summary>Draws each original lane and wave once before any deployment editing or playback.</summary>

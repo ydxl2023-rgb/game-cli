@@ -115,6 +115,24 @@ namespace Config
         public int RegularRewardPolicy { get; private set; }
 
         /// <summary>
+        /// RoomPath
+        /// </summary>
+        [JsonProperty]
+        public string RoomPath { get; private set; }
+
+        /// <summary>
+        /// RewardItemIDs
+        /// </summary>
+        [JsonProperty]
+        public List<int> RewardItemIDs { get; private set; }
+
+        /// <summary>
+        /// RewardAmounts
+        /// </summary>
+        [JsonProperty]
+        public List<int> RewardAmounts { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (FightRule exists)

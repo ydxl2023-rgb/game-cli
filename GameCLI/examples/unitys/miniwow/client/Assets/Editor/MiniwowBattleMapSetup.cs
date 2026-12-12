@@ -752,12 +752,24 @@ public static class MiniwowBattleMapSetup
         rect.pivot = pivot;
     }
 
-    /// <summary>Evaluates only the easing functions actually selected by the recovered map.</summary>
+    /// <summary>Evaluates original FairyGUI easing functions selected by recovered native UI transitions.</summary>
+    /// <param name="track">Original transition including its declared easing identity.</param>
+    /// <param name="progress">Normalized elapsed duration, as used by the original source evaluator.</param>
+    /// <returns>The original eased scalar, including back-curve overshoot.</returns>
     internal static float Ease(JToken track, float progress)
     {
         switch ((int)track["ease"])
         {
             case 5: return 1 - (1 - progress) * (1 - progress);
+            case 17:
+                if (progress == 1)
+                    return 1;
+
+                return -(float)Math.Pow(2, -10 * progress) + 1;
+            case 19:
+                return -((float)Math.Sqrt(1 - progress * progress) - 1);
+            case 25:
+                return progress * progress * (2.70158f * progress - 1.70158f);
             case 26:
                 float shifted = progress - 1;
                 return 1 + 2.70158f * shifted * shifted * shifted + 1.70158f * shifted * shifted;

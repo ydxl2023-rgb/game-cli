@@ -98,4 +98,8 @@ public partial class VMHomeSettlement : VM
     /// <summary>Presentation binding for requirementMet.</summary>
     [Binding(typeof(SyncVisible))]
     bool requirementMet;
+
+    /// <summary>Original transient Top TipsBar text for insufficient-cost or unmet-condition clicks.</summary>
+    [Binding(typeof(SyncText))]
+    string transientFeedback;
 }

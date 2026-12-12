@@ -11,6 +11,9 @@ using UnityEngine.UI;
 /// <summary>Installs only the exact recovered level-two forge model using existing native mesh identities.</summary>
 public static class MiniwowBuildingGrowthSetup
 {
+    /// <summary>Installed upgrade button bottom aligned with the forge recommendation boundary.</summary>
+    private const float forgeUpgradeButtonY = 44.5f;
+
     /// <summary>Original recovered second-level transform graph and source receipts.</summary>
     private const string modelSource = "../tools/growth-capability-batch/b/weapon-level-two/scene.json";
 
@@ -192,6 +195,34 @@ public static class MiniwowBuildingGrowthSetup
         return PreviewUi();
     }
 
+    /// <summary>Moves only the existing forge upgrade button above its own recommendation strip.</summary>
+    /// <param name="expectedForgeHash">Current forge hash from the immediately preceding PreviewUi.</param>
+    /// <returns>The saved forge hash and unchanged existing formal-binding targets.</returns>
+    public static string ApplyForgeUpgradePlacement(string expectedForgeHash)
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        if (EditorApplication.isPlayingOrWillChangePlaymode)
+            throw new InvalidOperationException("Forge placement authoring requires exclusive edit mode.");
+        if (Hash(forgePath) != expectedForgeHash)
+            throw new InvalidOperationException("The forge changed after its placement preview.");
+
+        var root = PrefabUtility.LoadPrefabContents(forgePath);
+        try
+        {
+            var button = (RectTransform)root.transform.Find("Header/UpgradeVisible/UpgradeAvailable/UpgradeClick");
+            Vector2 position = button.anchoredPosition;
+            position.y = forgeUpgradeButtonY;
+            button.anchoredPosition = position;
+            PrefabUtility.SaveAsPrefabAsset(root, forgePath);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+
+        return PreviewUi();
+    }
+
     /// <summary>Inspects the current shared scene, actual recipe export and captured icon geometry before rebinding.</summary>
     /// <returns>Current hashes required by the scoped native purchase binding operation.</returns>
     public static string PreviewPurchaseBindings()
@@ -364,7 +395,7 @@ public static class MiniwowBuildingGrowthSetup
 
             button.name = "UpgradeClick";
             button.interactable = true;
-            Place((RectTransform)button.transform, 832.5f, -12, 238.5f, 124.5f);
+            Place((RectTransform)button.transform, 832.5f, -forgeUpgradeButtonY, 238.5f, 124.5f);
             var requirement = EnsureText("UpgradeRequirement", blocked, title);
             Place(requirement.rectTransform, 463.5f, 25.5f, 417, 48);
             requirement.font = AssetDatabase.LoadAssetAtPath<Font>(

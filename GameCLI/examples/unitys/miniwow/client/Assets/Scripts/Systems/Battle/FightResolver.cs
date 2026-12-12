@@ -9,6 +9,9 @@ public static partial class FightResolver
     /// <summary>Attempt-owned mutable calculation state, never shared with presentation or persistence.</summary>
     private sealed class Combatant
     {
+        /// <summary>Generic skill and state inputs owned only by v4 attempts.</summary>
+        internal MechanicsState mechanics;
+
         /// <summary>Frozen identity and opening attributes.</summary>
         internal FightParticipant participant;
 
@@ -115,18 +118,42 @@ public static partial class FightResolver
             eventId = inputs.eventId,
             defId = inputs.defId,
             taxRate = inputs.taxRate,
+            roomPath = rule.Version >= 4 ? rule.RoomPath : null,
             ruleVersion = rule.Version,
-            formatVersion = 5,
+            formatVersion = rule.Version >= 4 ? 6 : 5,
             lanes = party.Length
         };
 
-        if (inputs.mode == FightMode.Fixed)
-            report.firstClearRewards.Add(new FightReward { itemId = rule.RewardItemID, amount = rule.RewardAmount });
-        if (inputs.mode == FightMode.Fixed && rule.ExtraRewardItemID > 0 && rule.ExtraRewardAmount > 0)
-            report.firstClearRewards.Add(new FightReward {
-                itemId = rule.ExtraRewardItemID,
-                amount = rule.ExtraRewardAmount
-            });
+        if (inputs.mode == FightMode.Fixed && rule.Version >= 4)
+        {
+            if (rule.RewardItemIDs.Count != rule.RewardAmounts.Count
+                || rule.RewardItemIDs.Any(id => id <= 0) || rule.RewardAmounts.Any(amount => amount <= 0))
+                throw new InvalidOperationException("Invalid frozen original battle reward list.");
+
+            for (int index = 0; index < rule.RewardItemIDs.Count; index++)
+            {
+                report.firstClearRewards.Add(new FightReward
+                {
+                    itemId = rule.RewardItemIDs[index],
+                    amount = rule.RewardAmounts[index]
+                });
+            }
+        }
+        else
+        {
+            if (inputs.mode == FightMode.Fixed)
+                report.firstClearRewards.Add(new FightReward
+                {
+                    itemId = rule.RewardItemID,
+                    amount = rule.RewardAmount
+                });
+            if (inputs.mode == FightMode.Fixed && rule.ExtraRewardItemID > 0 && rule.ExtraRewardAmount > 0)
+                report.firstClearRewards.Add(new FightReward
+                {
+                    itemId = rule.ExtraRewardItemID,
+                    amount = rule.ExtraRewardAmount
+                });
+        }
 
         uint randomState = 2166136261u;
         foreach (char part in report.attemptId)
@@ -146,7 +173,7 @@ public static partial class FightResolver
                     participant.armor = 0;
                 }
 
-                return CompleteCombatant(participant, inputs.models[participant.modelId]);
+                return CompleteCombatant(participant, inputs.models[participant.modelId], inputs);
             }).ToArray();
 
             var lane = new FightLane {
@@ -179,6 +206,8 @@ public static partial class FightResolver
                 {
                     var round = new FightRound { number = ++roundNumber };
                     encounter.rounds.Add(round);
+                    if (rule.Version >= 4)
+                        PrepareMechanics(allies, enemies, round, lane, wave.ID, inputs, ref randomState);
                     foreach (var actor in allies)
                     {
                         if (actor.health > 0 && enemies.Any(target => target.health > 0))
@@ -191,6 +220,11 @@ public static partial class FightResolver
                                 inputs, legacy, ref randomState);
                     }
                 }
+
+                bool finalEncounter = wave == inputs.waves.Last() || enemies.Any(actor => actor.health > 0)
+                    || !allies.Any(actor => actor.health > 0);
+                if (rule.Version >= 4 && finalEncounter && encounter.rounds.Count > 0)
+                    ClearMechanics(allies, enemies, encounter.rounds.Last(), lane, wave.ID, inputs, ref randomState);
 
                 if (enemies.Any(actor => actor.health > 0) || !allies.Any(actor => actor.health > 0))
                 {
@@ -229,7 +263,7 @@ public static partial class FightResolver
                 maxHealth = 100
             };
 
-            return CompleteCombatant(legacy, inputs.models[hero.configurationId]);
+            return CompleteCombatant(legacy, inputs.models[hero.configurationId], inputs);
         }
 
         var attributes = inputs.attributes[hero.configurationId];
@@ -252,7 +286,7 @@ public static partial class FightResolver
             equipmentIds = attributes.equipmentIds.ToArray()
         };
 
-        return CompleteCombatant(participant, inputs.models[hero.configurationId]);
+        return CompleteCombatant(participant, inputs.models[hero.configurationId], inputs);
     }
 
     /// <summary>Builds a source-identified enemy using configured original attribute lower bounds.</summary>
@@ -269,7 +303,8 @@ public static partial class FightResolver
         var model = inputs.models[modelId];
         var rule = inputs.rule;
         int maximum = legacyHealth > 0 ? legacyHealth
-            : checked((model.EnemyHealth * rule.HealthOutput + rule.HealthInput - 1) / rule.HealthInput);
+            : checked((int)(((long)model.EnemyHealth * rule.HealthOutput
+                + rule.HealthInput - 1) / rule.HealthInput));
 
         var participant = new FightParticipant {
             instanceId = identity,
@@ -279,18 +314,21 @@ public static partial class FightResolver
             maxHealth = maximum,
             health = maximum,
             attack = legacyAttack > 0 ? legacyAttack
-                : Math.Max(1, checked(model.EnemyAttack * rule.AttackOutput / rule.AttackInput)),
-            armor = legacyHealth > 0 ? 0 : Math.Max(0, checked(model.EnemyArmor * rule.ArmorOutput / rule.ArmorInput))
+                : Math.Max(1, checked((int)((long)model.EnemyAttack * rule.AttackOutput / rule.AttackInput))),
+            armor = legacyHealth > 0 ? 0 : Math.Max(0,
+                checked((int)((long)model.EnemyArmor * rule.ArmorOutput / rule.ArmorInput)))
         };
 
-        return CompleteCombatant(participant, model);
+        return CompleteCombatant(participant, model, inputs);
     }
 
     /// <summary>Copies shared authored appearance fields into the same identity that owns calculation state.</summary>
     /// <param name="participant">Frozen opening values.</param>
     /// <param name="model">Frozen source appearance and action definition.</param>
+    /// <param name="inputs">Captured rule version and original choreography, independent of current tables.</param>
     /// <returns>Participant state ready to resolve.</returns>
-    private static Combatant CompleteCombatant(FightParticipant participant, Config.FightModel model)
+    private static Combatant CompleteCombatant(FightParticipant participant, Config.FightModel model,
+        FightRuleSnapshot inputs)
     {
         participant.level = model.Level;
         participant.displayHeight = model.DisplayHeight;
@@ -299,6 +337,10 @@ public static partial class FightResolver
         participant.isElite = model.IsElite;
         participant.tradeType = model.TradeType;
         participant.power = participant.maxHealth.Value + participant.attack + participant.armor;
+        participant.rebirthPlayback = inputs.rule.Version >= 4 && model.RebirthPlayID != 0
+            ? JsonConvert.DeserializeObject<Config.FightPlay>(
+                JsonConvert.SerializeObject(inputs.plays[model.RebirthPlayID]))
+            : null;
 
         return new Combatant { participant = participant, model = model, health = participant.health };
     }
@@ -317,6 +359,13 @@ public static partial class FightResolver
     private static void TakeTurn(Combatant actor, Combatant[] allies, Combatant[] opponents, FightRound round,
         FightLane lane, int waveId, int divisor, FightRuleSnapshot inputs, bool legacy, ref uint randomState)
     {
+        if (inputs.rule.Version >= 4)
+        {
+            TakeMechanicsTurn(actor, allies, opponents, round, lane, waveId, divisor, inputs, ref randomState);
+
+            return;
+        }
+
         if (legacy)
         {
             TakeLegacyTurn(actor, opponents, round, lane, waveId, divisor, inputs);
@@ -522,12 +571,16 @@ public static partial class FightResolver
     private static FightAction CreateAction(Combatant actor, FightRound round, FightLane lane, int waveId,
         int playId, FightRuleSnapshot inputs)
     {
+        inputs.projectiles.TryGetValue(playId, out var projectile);
+
         return new FightAction(lane.id, round.number, actor.participant.ownedHeroId != 0, 0, 0, 0, waveId,
             actor.participant.slot - 1) {
             casterId = actor.participant.instanceId,
             playId = playId,
             playback = JsonConvert.DeserializeObject<Config.FightPlay>(
-                JsonConvert.SerializeObject(inputs.plays[playId]))
+                JsonConvert.SerializeObject(inputs.plays[playId])),
+            projectile = projectile == null ? null : JsonConvert.DeserializeObject<Config.FightProjectile>(
+                JsonConvert.SerializeObject(projectile))
         };
     }
 

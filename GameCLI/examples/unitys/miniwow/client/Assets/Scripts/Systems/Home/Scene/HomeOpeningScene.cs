@@ -44,6 +44,32 @@ public sealed class HomeOpeningScene : MonoBehaviour
     [SerializeField]
     private GameObject blacksmithInitial;
 
+    /// <summary>Original unconstructed accessories-store model.</summary>
+    [SerializeField]
+    private GameObject accessoriesInitial;
+
+    /// <summary>Original accessories-store model shared by all its constructed levels.</summary>
+    [SerializeField]
+    private GameObject accessoriesBuilt;
+
+    /// <summary>Original unconstructed armor-store model.</summary>
+    [SerializeField]
+    private GameObject armorInitial;
+
+    /// <summary>Original armor-store model shared by all its constructed levels.</summary>
+    [SerializeField]
+    private GameObject armorBuilt;
+
+    /// <summary>Original per-building smoke and upgrade effects authored on the existing scene owners.</summary>
+    [SerializeField]
+    private HomeBuildingWorldView[] buildingGrowthViews;
+
+    /// <summary>Unique committed building entity last supplied by the Home owner.</summary>
+    private BuildingEntity buildings;
+
+    /// <summary>Current opening entity supplied by its owner for original preconstruction model selection.</summary>
+    private HomeOpening currentOpening;
+
     /// <summary>Entity-bound Garen shape reused instead of duplicating the prototype visitor.</summary>
     [SerializeField]
     private ActorShape garen;
@@ -142,6 +168,116 @@ public sealed class HomeOpeningScene : MonoBehaviour
         return garen.transform.position;
     }
 
+    /// <summary>Plays original world effects for one actual committed building-level change.</summary>
+    /// <param name="buildingId">Original building identity.</param>
+    /// <param name="previousLevel">Committed input level.</param>
+    /// <param name="level">Committed output level.</param>
+    /// <returns>Whether the authored world owner accepted this actual transition.</returns>
+    public bool PlayBuildingUpgrade(int buildingId, int previousLevel, int level)
+    {
+        if (!buildings || buildings.Level(buildingId) != level)
+            return false;
+
+        foreach (var view in buildingGrowthViews)
+        {
+            if (view.Matches(buildingId))
+                return view.Play(buildingId, previousLevel, level);
+        }
+
+        return false;
+    }
+
+    /// <summary>Reads one actual original construction countdown without owning a second timer.</summary>
+    /// <param name="buildingId">Original building identity.</param>
+    /// <param name="remainingSeconds">Remaining source model-switch time.</param>
+    /// <param name="progress">Original elapsed fraction from zero to one.</param>
+    /// <returns>Whether this building's actual world countdown is running.</returns>
+    public bool TryGetBuildingConstruction(int buildingId, out float remainingSeconds, out float progress)
+    {
+        remainingSeconds = 0;
+        progress = 0;
+        foreach (var view in buildingGrowthViews)
+        {
+            if (view.Matches(buildingId))
+                return view.TryGetConstruction(out remainingSeconds, out progress);
+        }
+
+        return false;
+    }
+
+    /// <summary>Returns the original PeopleBubble position for a configured construction countdown.</summary>
+    /// <param name="buildingId">Original building identity.</param>
+    /// <returns>The source-authored world mount.</returns>
+    public Vector3 GetBuildingConstructionPosition(int buildingId)
+    {
+        return buildingGrowthViews.Single(view => view.Matches(buildingId)).GetConstructionPosition();
+    }
+
+    /// <summary>Returns the original operation-bubble world point for a configured building.</summary>
+    /// <param name="buildingId">Original building identity.</param>
+    /// <returns>The original Bubble mount with its operation-specific half-unit offset.</returns>
+    public Vector3 GetBuildingRepairBubblePosition(int buildingId)
+    {
+        return buildingGrowthViews.Single(view => view.Matches(buildingId)).GetRepairBubblePosition();
+    }
+
+    /// <summary>Returns an original per-coin payment arc point without changing player or inventory state.</summary>
+    /// <param name="buildingId">Original building identity.</param>
+    /// <param name="playerWorldPosition">Actual player start position captured by the presentation owner.</param>
+    /// <param name="progress">Original per-coin linear progress from zero to one.</param>
+    /// <returns>The original world-space quadratic Bezier point.</returns>
+    public Vector3 GetBuildingRepairFlightPoint(int buildingId, Vector3 playerWorldPosition, float progress)
+    {
+        return buildingGrowthViews.Single(view => view.Matches(buildingId))
+            .GetRepairFlightPoint(playerWorldPosition, progress);
+    }
+
+    /// <summary>Projects the current committed models while preserving each running source construction smoke.</summary>
+    /// <returns>Whether committed building state has been supplied by Home.</returns>
+    public bool RefreshBuildingModels()
+    {
+        if (!buildings)
+            return false;
+
+        bool forgeBuilt = buildings.Level(60002) > 0 && !IsConstructing(60002);
+        blacksmithBuilt.SetActive(forgeBuilt && buildings.Level(60002) == 1);
+        blacksmithSecondLevel.SetActive(forgeBuilt && buildings.Level(60002) >= 2);
+        blacksmithInitial.SetActive(!forgeBuilt);
+        bool accessories = buildings.Level(60003) > 0 && !IsConstructing(60003);
+        accessoriesInitial.SetActive(!accessories);
+        accessoriesBuilt.SetActive(accessories);
+        bool armor = buildings.Level(60016) > 0 && !IsConstructing(60016);
+        armorInitial.SetActive(!armor);
+        armorBuilt.SetActive(armor);
+        bool innBuilt = buildings.Level(60017) > 0 && !IsConstructing(60017);
+        hotelBuilt.SetActive(innBuilt);
+        if (innBuilt)
+        {
+            foreach (var model in hotelModels)
+                model.SetActive(false);
+        }
+        else if (IsConstructing(60017))
+        {
+            hotelModels[0].SetActive(!currentOpening.hotelRescued);
+            hotelModels[1].SetActive(currentOpening.hotelRescued);
+        }
+
+        bool built = buildings.Level(60018) > 0 && !hospitalConstruction.activeSelf && !IsConstructing(60018);
+        hospitalBuilt.SetActive(built);
+        if (built)
+        {
+            foreach (var model in hospitalModels)
+                model.SetActive(false);
+        }
+        else if (IsConstructing(60018))
+        {
+            for (int index = 0; index < hospitalModels.Length; index++)
+                hospitalModels[index].SetActive(index == currentOpening.hospitalStage);
+        }
+
+        return true;
+    }
+
     /// <summary>Displays the original hospital repair while delaying only its model replacement.</summary>
     /// <param name="active">Whether repair presentation is playing.</param>
     public void ShowHospitalConstruction(bool active)
@@ -210,6 +346,7 @@ public sealed class HomeOpeningScene : MonoBehaviour
     /// <param name="opening">The current rescue data.</param>
     public void Invalidate(HomeOpening opening)
     {
+        currentOpening = opening;
         bool restored = opening.auctionRestored;
         auctionDamaged.SetActive(!restored);
         auctionRestored.SetActive(restored);
@@ -234,33 +371,14 @@ public sealed class HomeOpeningScene : MonoBehaviour
     /// <param name="village">Actual ownership and construction data.</param>
     public void ShowVillage(HomeOpening opening, HomeVillageEntity village)
     {
+        buildings = village.buildings;
         foreach (var area in fireAreas)
             area.SetActive(!village.initialRecruitmentComplete);
 
         foreach (var resident in villageResidents)
             resident.SetActive(village.initialRecruitmentComplete);
 
-        bool forgeBuilt = village.buildings.Level(60002) > 0;
-        blacksmithBuilt.SetActive(forgeBuilt && village.buildings.Level(60002) == 1);
-        blacksmithSecondLevel.SetActive(village.buildings.Level(60002) >= 2);
-        blacksmithInitial.SetActive(!forgeBuilt);
-
-        bool innBuilt = village.buildings.Level(60017) > 0;
-        hotelBuilt.SetActive(innBuilt);
-        if (innBuilt)
-        {
-            foreach (var model in hotelModels)
-                model.SetActive(false);
-        }
-
-        bool built = village.buildings.Level(village.configuration.BuildingID) > 0
-            && !hospitalConstruction.activeSelf;
-        hospitalBuilt.SetActive(built);
-        if (built)
-        {
-            foreach (var model in hospitalModels)
-                model.SetActive(false);
-        }
+        RefreshBuildingModels();
 
         garen.gameObject.SetActive(opening.phase == HomeOpeningPhase.AwaitRecruit
             && village.recovery != HeroRecoveryPhase.Healing
@@ -268,5 +386,13 @@ public sealed class HomeOpeningScene : MonoBehaviour
                 && visit.phase == InnVisitPhase.Dining)
             && !village.IsDispatchHidden(village.configuration.HeroID)
             && village.exploration != ExplorePhase.Traveling && village.exploration != ExplorePhase.Executing);
+    }
+
+    /// <summary>Reads only an actual running world presentation, never a second saved construction state.</summary>
+    /// <param name="buildingId">Original building identity.</param>
+    /// <returns>Whether this building's source smoke still delays its model switch.</returns>
+    private bool IsConstructing(int buildingId)
+    {
+        return buildingGrowthViews.Any(view => view.Matches(buildingId) && view.constructing);
     }
 }

@@ -1,0 +1,205 @@
+{
+  "run": "20261212-200343-party-MW068-mechanism-101007",
+  "identity": "mechanism:caster-death-revive-thaw",
+  "originalEntry": true,
+  "fullSnapshotFrames": [
+    144,
+    337,
+    368,
+    409,
+    451
+  ],
+  "cacheSame": true,
+  "frameDomain": true,
+  "allIsolated": true,
+  "persistedSame": true,
+  "traceFrames": 156,
+  "exitFrame": 451,
+  "exitStageAndRoomsGone": true,
+  "cameraSceneExact": true,
+  "callLines": [
+    99,
+    102,
+    103,
+    106,
+    129
+  ],
+  "endSuccess": true,
+  "typed3Exact": true,
+  "consoleMatches": true,
+  "consoleZero": true,
+  "protectionExact": true,
+  "mirrorPairs": true,
+  "restoredNative7": true,
+  "restoredTyped3": true,
+  "restore": {
+    "restorationComplete": true,
+    "fullNativeExactlyRestored": true,
+    "typedExactlyRestored": true,
+    "allOriginalMirrorsExact": true,
+    "activeBackup": false,
+    "editor": {
+      "action": "status",
+      "isPlaying": false,
+      "isPaused": false,
+      "isPlayingOrWillChangePlaymode": false,
+      "respondedAtUtc": "2026-12-12T12:04:56.0320961Z"
+    },
+    "soleProtection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261212-111049Z-current-user-protected\\protection.json",
+    "protectionSha256": "cc2a356dacd11ec86797166dd99b7f670440c3607c36baee8239a1fdcb477e1d",
+    "handoffSha256": "4aa96fdd8953bef3089a3aa2b4952609353215d3a65b1149f32e1dd998cb2a17",
+    "actualLease": "R-exclusive-battle-whole-r02",
+    "nativeValues": 7,
+    "nativeWriterAdded": false,
+    "wholeSystemAccepted": false
+  },
+  "auditHashMatches": true,
+  "audit": {
+    "checks": {
+      "candidate": {
+        "passed": true,
+        "files": 8948
+      },
+      "entrySources": {
+        "passed": true,
+        "files": 51
+      },
+      "runtimeTools": {
+        "passed": true,
+        "files": 2404
+      },
+      "observerAfter": {
+        "passed": true,
+        "files": 0
+      },
+      "rootAuthority": {
+        "passed": true,
+        "files": 0
+      },
+      "expectedSourceSnapshots": {
+        "passed": true,
+        "changed": []
+      },
+      "originalNamespace": {
+        "passed": true,
+        "exactNative": true,
+        "activeBackup": false,
+        "editor": {
+          "action": "status",
+          "isPlaying": false,
+          "isPaused": false,
+          "isPlayingOrWillChangePlaymode": false,
+          "respondedAtUtc": "2026-12-12T12:05:13.8350886Z"
+        }
+      }
+    },
+    "errors": [],
+    "actualLease": "R-exclusive-battle-whole-r02",
+    "nativeRestorationPassed": true,
+    "wholeSystemAccepted": false
+  },
+  "videoMatches": true,
+  "sha256": {
+    "declared-home-isolation-before.json": "8ec360328fb46c34ff1c888733f840e3a051a1eb59827e9115ace7b0ed346166",
+    "declared-mechanism-source-carrier-before.json": "198ba71d6881898e75423372af83149692e05b8e7eeff9961b00705a685bd3d9",
+    "010-009-declared-mechanism-observed.json": "aa2b463981a5ecd1a54b893fae5a226f9254da435588be59aac92744d93acc57",
+    "011-declared-mechanism-after-source-lifetime.json": "606f7b4888d210fba33a9bb8e230dfdc88dea42519ad779d90e44bc641a39c4f",
+    "012-declared-home-isolation-after.json": "d794a920aabb162ea438df41ab4dbc527af59b22fcfeb7c01715318d1f22a58a",
+    "declared-mechanism-real-frames.jsonl": "10924683de602ee9af029000b46da7a75e568b903527fa16ac5fbe7b585b706f",
+    "unity.jsonl": "fc813cd778e4eda79ff432cd2059df28ff4080ea3770535437bd750ae7fcbbe0",
+    "declared-mechanism-typed-before.json": "feb966902e4f03b8240003cd700a57ea659979e6516747a564ea6dbed41ace7d",
+    "safe-entry-final-audit.json": "dd9e6a2eccf30e63b414574705456d1cc2f99b6e9a730948c00a71ffe019395b",
+    "PROGRESS-21-25.json": "c879143c95f073d9f38bbf061f9b5db105341a5688f65cac9780d216310b19c4",
+    "protection.json": "cc2a356dacd11ec86797166dd99b7f670440c3607c36baee8239a1fdcb477e1d",
+    "manifest.json": "518cc153c9c773c8a85da83debd00a1c0666ac8787574435c91c66d43adf11dd",
+    "declared-mechanism-typed-after.json": "feb966902e4f03b8240003cd700a57ea659979e6516747a564ea6dbed41ace7d",
+    "declared-mechanism-console.json": "81bb8ee4c4d90bb8a989a8792d3a24e3e5cc0999dec040a786a329aabcf48420",
+    "safe-entry-final-native.json": "b7a7ccec9df22a968720267a7bed546836cd29d9123c2b19dc4b63a83f81390e",
+    "safe-full-native-namespace-after.json": "b7a7ccec9df22a968720267a7bed546836cd29d9123c2b19dc4b63a83f81390e",
+    "safe-typed-from-stopped-native-after.json": "e11c4d6d0432b1bc847ea08dc32fa7b12d7de9a67eb40bc175e70ca24a20b194",
+    "safe-restoration-summary.json": "b9698a4fff83fd2977ae869fa41095a257cfb89e95eb234545d1214a67c6edbd",
+    "declared-mechanism-independent-scalar-audit.json": "6d0f961da3e610bd61cc98721f4721f692919c9aea61c76adc2c97ba047b312c",
+    "safe-entry-cleanup-errors.json": "8bafe0b38c29be611d1ffa199573ba4a22654f236fabdf55a42628eee90d66a8"
+  },
+  "detail": {
+    "events": [
+      {
+        "frame": 342,
+        "action": "production-Tick-start-actual-TrackEntry",
+        "Name": "skill",
+        "TrackTime": 0.0,
+        "trackCreatedByProduction": true,
+        "skippedEarlierActions": true,
+        "numericalResultClaimed": false
+      },
+      {
+        "frame": 343,
+        "casterReviewPhase": 0,
+        "transparentDeathFrame": -1,
+        "hadActualWait": true,
+        "waitCleared": true
+      },
+      {
+        "frame": 355,
+        "casterReviewPhase": 1,
+        "transparentDeathFrame": 353,
+        "hadActualWait": false,
+        "waitCleared": true
+      },
+      {
+        "frame": 361,
+        "action": "production-Tick-start-actual-TrackEntry",
+        "Name": "skill",
+        "TrackTime": 0.0,
+        "trackCreatedByProduction": true,
+        "skippedEarlierActions": true,
+        "numericalResultClaimed": false
+      },
+      {
+        "frame": 362,
+        "casterReviewPhase": 3,
+        "transparentDeathFrame": 353,
+        "hadActualWait": true,
+        "waitCleared": true
+      },
+      {
+        "frame": 365,
+        "casterReviewPhase": 4,
+        "transparentDeathFrame": 353,
+        "hadActualWait": false,
+        "waitCleared": true
+      },
+      {
+        "frame": 369,
+        "action": "production-Tick-start-actual-TrackEntry",
+        "Name": "skill",
+        "TrackTime": 0.0,
+        "trackCreatedByProduction": true,
+        "skippedEarlierActions": true,
+        "numericalResultClaimed": false
+      },
+      {
+        "frame": 370,
+        "action": "explicit-old-Complete-method-injection",
+        "actualSpineLateEmissionClaimed": false,
+        "currentActualTrackPreserved": true
+      }
+    ],
+    "frozenAtZero": [
+      363,
+      364,
+      365
+    ],
+    "zeroBar": [
+      353,
+      354
+    ],
+    "final": [
+      true,
+      null,
+      false,
+      1.0,
+      false
+    ]
+  }
+}

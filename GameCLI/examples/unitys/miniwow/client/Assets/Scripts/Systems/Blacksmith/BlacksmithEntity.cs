@@ -140,9 +140,9 @@ public sealed class BlacksmithEntity : XEntity
     /// <returns>Ordered configuration rows.</returns>
     public Config.BlacksmithRecipe[] GetRecipes(HomeVillageEntity village)
     {
-        int level = Math.Max(1, village.buildings.Level(60002));
+        int[] unlocked = village.buildings.GetNormalFormula(60002);
 
-        return Config.Excel.blacksmithRecipeConfig.Values.Where(row => row.Level <= level)
+        return Config.Excel.blacksmithRecipeConfig.Values.Where(row => unlocked.Contains(row.ID))
             .OrderBy(row => row.ID).ToArray();
     }
 
@@ -430,18 +430,7 @@ public sealed class BlacksmithEntity : XEntity
 
         var setting = Config.Excel.blacksmithSettingConfig[60002];
         if (action == BlacksmithAction.Repair)
-        {
-            if (next.buildings.ContainsKey(setting.ID))
-                return Config.Excel.TEXT_BLACKSMITH_REPAIRED;
-
-            if (!next.items.TryGetValue(setting.RepairCurrencyID, out long gold) || gold < setting.RepairCost)
-                return Config.Excel.TEXT_BLACKSMITH_NO_REPAIR_GOLD;
-
-            next.items[setting.RepairCurrencyID] -= setting.RepairCost;
-            next.buildings.Add(setting.ID, 1);
-
-            return 0;
-        }
+            throw new InvalidOperationException("Construction is owned by the village building transaction.");
 
         if (!next.buildings.ContainsKey(setting.ID))
             return Config.Excel.TEXT_BLACKSMITH_REPAIR_FIRST;
@@ -473,7 +462,8 @@ public sealed class BlacksmithEntity : XEntity
             return Config.Excel.TEXT_BLACKSMITH_NO_SELECTION;
 
         var recipe = Config.Excel.blacksmithRecipeConfig[selectedRecipe];
-        if (recipe.Level > next.buildings[60002])
+        var level = Config.Excel.homeBuildingLevelConfig[60002 * 1000 + next.buildings[60002]];
+        if (!level.NormalFormula.Contains(recipe.ID))
             return Config.Excel.TEXT_BLACKSMITH_REPAIR_FIRST;
 
         var costs = Config.Excel.blacksmithCostConfig.Values.Where(row => row.RecipeID == selectedRecipe).ToArray();

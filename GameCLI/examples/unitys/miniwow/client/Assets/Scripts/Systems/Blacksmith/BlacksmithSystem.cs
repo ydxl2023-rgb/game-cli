@@ -2,6 +2,8 @@ using Oathx.Core;
 using Oathx.Entity;
 using Oathx.Widget;
 using System.Linq;
+using System.Collections;
+using UnityEngine;
 
 /// <summary>Requests the forge after its configured system becomes active.</summary>
 public sealed class BlacksmithOpenRequested : IEvent
@@ -16,6 +18,9 @@ public sealed class BlacksmithSystem : RuntimeSystem
 {
     /// <summary>Request owning the framework's current page load.</summary>
     private BlacksmithOpenRequested openingRequest;
+
+    /// <summary>Original configured frame wait before showing a committed construction result.</summary>
+    private Coroutine resultDelay;
 
     /// <summary>Installs this system's event handlers.</summary>
     /// <returns>Whether installation succeeded.</returns>
@@ -88,6 +93,18 @@ public sealed class BlacksmithSystem : RuntimeSystem
         ReportProgress();
         if (request.guide != null && request.guide.status != TaskActionStatus.Running)
             return false;
+
+        var villageHome = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (!villageHome)
+            return false;
+
+        if (villageHome.village.buildings.Level(60002) == 0)
+        {
+            var repair = new BuildingRepairOpenRequested { buildingId = 60002, guide = request.guide };
+            XPluginUtility.FireEvent(repair);
+
+            return repair.accepted;
+        }
 
         if (ui.TryGetWidget<UIBlacksmith>(out _))
         {
@@ -168,6 +185,13 @@ public sealed class BlacksmithSystem : RuntimeSystem
     /// <param name="message">Displayed input level captured by the actual original control.</param>
     private void OnUpgrade(ReqBlacksmithUpgrade message)
     {
+        if (message.expectedLevel == 0)
+        {
+            XPluginUtility.FireEvent(new BuildingRepairOpenRequested { buildingId = 60002 });
+
+            return;
+        }
+
         XPluginUtility.FireEvent(new HomeBuildingUpgradeRequested {
             buildingId = 60002,
             expectedLevel = message.expectedLevel
@@ -179,9 +203,13 @@ public sealed class BlacksmithSystem : RuntimeSystem
     private void OnUpgradeGo(ReqBlacksmithUpgradeGo message)
     {
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (!home)
+            return;
+
         int levelId = 60002 * 1000 + home.village.buildings.Level(60002);
-        var definition = Config.Excel.homeBuildingLevelConfig[levelId];
-        XPluginUtility.FireEvent(new ContextGuideRequested { guideId = definition.JumpGuideID });
+        if (Config.Excel.homeBuildingLevelConfig.TryGetValue(levelId, out var definition)
+            && definition.JumpGuideID != 0)
+            XPluginUtility.FireEvent(new ContextGuideRequested { guideId = definition.JumpGuideID });
     }
 
     /// <summary>Shows the original new-formula result only after a successful forge commit.</summary>
@@ -193,8 +221,26 @@ public sealed class BlacksmithSystem : RuntimeSystem
             if (UISystem.GetSingleton().TryGetWidget<UIBlacksmith>(out var page))
                 page.PlayUpgrade();
 
-            OpenUpgradeResult(message);
+            int frames = Config.Excel.homeBuildingLevelConfig[message.buildingId * 1000 + message.level]
+                .PopupDelayMilliseconds / 1000;
+            if (frames > 0)
+                resultDelay = XCoroutine.Run(DelayUpgradeResult(message, frames));
+            else
+                OpenUpgradeResult(message);
         }
+    }
+
+    /// <summary>Matches the original ShowUpgradeView integer DelayFrame conversion for construction.</summary>
+    /// <param name="result">Exact successful construction output.</param>
+    /// <param name="frames">Original configured wait in frames, independent of upgrade completion.</param>
+    /// <returns>The owned original presentation wait.</returns>
+    private IEnumerator DelayUpgradeResult(HomeBuildingUpgraded result, int frames)
+    {
+        for (int frame = 0; frame < frames; frame++)
+            yield return null;
+
+        resultDelay = null;
+        OpenUpgradeResult(result);
     }
 
     /// <summary>Opens the framework-owned result using the already committed level pair.</summary>
@@ -209,9 +255,15 @@ public sealed class BlacksmithSystem : RuntimeSystem
         {
             if (widget)
             {
-                widget.Invalidate(result.previousLevel, result.level);
-                widget.PrepareBackdrop(null);
+                var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+                if (home)
+                {
+                    widget.Invalidate(home.village.buildings, result.buildingId, result.previousLevel, result.level);
+                    widget.PrepareBackdrop(null);
+                }
             }
+            else if (UISystem.GetSingleton().TryGetWidget<UIBlacksmith>(out var page))
+                page.CompleteUpgrade();
         });
 
         return true;
@@ -222,7 +274,10 @@ public sealed class BlacksmithSystem : RuntimeSystem
     private void OnBuildingUpgradeRejected(HomeBuildingUpgradeRejected message)
     {
         if (message.buildingId == 60002 && UISystem.GetSingleton().TryGetWidget<UIBlacksmith>(out var page))
+        {
+            page.CompleteUpgrade();
             page.ShowUpgradeRejected();
+        }
     }
 
     /// <summary>Closes only the original forge upgrade result.</summary>
@@ -234,6 +289,8 @@ public sealed class BlacksmithSystem : RuntimeSystem
         };
 
         UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
+        if (UISystem.GetSingleton().TryGetWidget<UIBlacksmith>(out var page))
+            page.CompleteUpgrade();
     }
 
     /// <summary>Handles the page back intention.</summary>
@@ -320,6 +377,13 @@ public sealed class BlacksmithSystem : RuntimeSystem
     /// <param name="message">Explicit operation intention.</param>
     private void OnAction(ReqBlacksmithAction message)
     {
+        if (message.action == BlacksmithAction.Repair)
+        {
+            XPluginUtility.FireEvent(new BuildingRepairOpenRequested { buildingId = 60002 });
+
+            return;
+        }
+
         var entity = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
@@ -517,6 +581,10 @@ public sealed class BlacksmithSystem : RuntimeSystem
     private void CloseBlacksmith()
     {
         openingRequest = null;
+        if (resultDelay != null)
+            XCoroutine.StopCoroutine(resultDelay);
+
+        resultDelay = null;
         var entity = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
         entity.Cancel();
 

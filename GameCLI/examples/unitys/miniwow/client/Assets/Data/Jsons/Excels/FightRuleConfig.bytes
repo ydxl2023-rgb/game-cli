@@ -19,7 +19,10 @@
       "BasisPoints": 0,
       "MaxRounds": 100,
       "BlockDamageBps": 0,
-      "RegularRewardPolicy": 0
+      "RegularRewardPolicy": 0,
+      "RoomPath": null,
+      "RewardItemIDs": null,
+      "RewardAmounts": null
     },
     "101002": {
       "ID": 101002,
@@ -39,7 +42,10 @@
       "BasisPoints": 10000,
       "MaxRounds": 100,
       "BlockDamageBps": 5000,
-      "RegularRewardPolicy": 0
+      "RegularRewardPolicy": 0,
+      "RoomPath": null,
+      "RewardItemIDs": null,
+      "RewardAmounts": null
     },
     "101003": {
       "ID": 101003,
@@ -59,7 +65,10 @@
       "BasisPoints": 10000,
       "MaxRounds": 100,
       "BlockDamageBps": 5000,
-      "RegularRewardPolicy": 0
+      "RegularRewardPolicy": 0,
+      "RoomPath": null,
+      "RewardItemIDs": null,
+      "RewardAmounts": null
     },
     "101004": {
       "ID": 101004,
@@ -79,11 +88,14 @@
       "BasisPoints": 10000,
       "MaxRounds": 100,
       "BlockDamageBps": 5000,
-      "RegularRewardPolicy": 0
+      "RegularRewardPolicy": 0,
+      "RoomPath": null,
+      "RewardItemIDs": null,
+      "RewardAmounts": null
     },
     "201001": {
       "ID": 201001,
-      "Version": 3,
+      "Version": 4,
       "WinsNeeded": 2,
       "RewardItemID": 0,
       "RewardAmount": 0,
@@ -99,11 +111,14 @@
       "BasisPoints": 10000,
       "MaxRounds": 100,
       "BlockDamageBps": 5000,
-      "RegularRewardPolicy": 0
+      "RegularRewardPolicy": 0,
+      "RoomPath": "Assets/Data/Scenes/FirstBattle/map_11.prefab",
+      "RewardItemIDs": null,
+      "RewardAmounts": null
     },
     "201002": {
       "ID": 201002,
-      "Version": 3,
+      "Version": 4,
       "WinsNeeded": 2,
       "RewardItemID": 0,
       "RewardAmount": 0,
@@ -119,7 +134,242 @@
       "BasisPoints": 10000,
       "MaxRounds": 100,
       "BlockDamageBps": 5000,
-      "RegularRewardPolicy": 0
+      "RegularRewardPolicy": 0,
+      "RoomPath": "Assets/Data/Scenes/FirstBattle/map_11.prefab",
+      "RewardItemIDs": null,
+      "RewardAmounts": null
+    },
+    "101005": {
+      "ID": 101005,
+      "Version": 4,
+      "WinsNeeded": 2,
+      "RewardItemID": 83008,
+      "RewardAmount": 1,
+      "ExtraRewardItemID": 70008,
+      "ExtraRewardAmount": 100,
+      "HealthInput": 576,
+      "HealthOutput": 100,
+      "AttackInput": 60,
+      "AttackOutput": 20,
+      "ArmorInput": 576,
+      "ArmorOutput": 100,
+      "ArmorDenominator": 100,
+      "BasisPoints": 10000,
+      "MaxRounds": 100,
+      "BlockDamageBps": 5000,
+      "RegularRewardPolicy": 0,
+      "RoomPath": "Assets/Data/Scenes/Battle/map_14.prefab",
+      "RewardItemIDs": [
+        83008,
+        70008
+      ],
+      "RewardAmounts": [
+        1,
+        100
+      ]
+    },
+    "101006": {
+      "ID": 101006,
+      "Version": 4,
+      "WinsNeeded": 2,
+      "RewardItemID": 83008,
+      "RewardAmount": 1,
+      "ExtraRewardItemID": 70008,
+      "ExtraRewardAmount": 100,
+      "HealthInput": 576,
+      "HealthOutput": 100,
+      "AttackInput": 60,
+      "AttackOutput": 20,
+      "ArmorInput": 576,
+      "ArmorOutput": 100,
+      "ArmorDenominator": 100,
+      "BasisPoints": 10000,
+      "MaxRounds": 100,
+      "BlockDamageBps": 5000,
+      "RegularRewardPolicy": 0,
+      "RoomPath": "Assets/Data/Scenes/Battle/map_14.prefab",
+      "RewardItemIDs": [
+        83008,
+        70008
+      ],
+      "RewardAmounts": [
+        1,
+        100
+      ]
+    },
+    "101007": {
+      "ID": 101007,
+      "Version": 4,
+      "WinsNeeded": 2,
+      "RewardItemID": 83008,
+      "RewardAmount": 1,
+      "ExtraRewardItemID": 70008,
+      "ExtraRewardAmount": 100,
+      "HealthInput": 576,
+      "HealthOutput": 100,
+      "AttackInput": 60,
+      "AttackOutput": 20,
+      "ArmorInput": 576,
+      "ArmorOutput": 100,
+      "ArmorDenominator": 100,
+      "BasisPoints": 10000,
+      "MaxRounds": 100,
+      "BlockDamageBps": 5000,
+      "RegularRewardPolicy": 0,
+      "RoomPath": "Assets/Data/Scenes/Battle/map_14.prefab",
+      "RewardItemIDs": [
+        83008,
+        70008
+      ],
+      "RewardAmounts": [
+        1,
+        100
+      ]
+    },
+    "101008": {
+      "ID": 101008,
+      "Version": 4,
+      "WinsNeeded": 2,
+      "RewardItemID": 83003,
+      "RewardAmount": 1,
+      "ExtraRewardItemID": 70008,
+      "ExtraRewardAmount": 100,
+      "HealthInput": 576,
+      "HealthOutput": 100,
+      "AttackInput": 60,
+      "AttackOutput": 20,
+      "ArmorInput": 576,
+      "ArmorOutput": 100,
+      "ArmorDenominator": 100,
+      "BasisPoints": 10000,
+      "MaxRounds": 100,
+      "BlockDamageBps": 5000,
+      "RegularRewardPolicy": 0,
+      "RoomPath": "Assets/Data/Scenes/Battle/map_14.prefab",
+      "RewardItemIDs": [
+        83003,
+        70008
+      ],
+      "RewardAmounts": [
+        1,
+        100
+      ]
+    },
+    "101009": {
+      "ID": 101009,
+      "Version": 4,
+      "WinsNeeded": 2,
+      "RewardItemID": 83008,
+      "RewardAmount": 1,
+      "ExtraRewardItemID": 70008,
+      "ExtraRewardAmount": 100,
+      "HealthInput": 576,
+      "HealthOutput": 100,
+      "AttackInput": 60,
+      "AttackOutput": 20,
+      "ArmorInput": 576,
+      "ArmorOutput": 100,
+      "ArmorDenominator": 100,
+      "BasisPoints": 10000,
+      "MaxRounds": 100,
+      "BlockDamageBps": 5000,
+      "RegularRewardPolicy": 0,
+      "RoomPath": "Assets/Data/Scenes/Battle/map_10.prefab",
+      "RewardItemIDs": [
+        83008,
+        70008
+      ],
+      "RewardAmounts": [
+        1,
+        100
+      ]
+    },
+    "101010": {
+      "ID": 101010,
+      "Version": 4,
+      "WinsNeeded": 2,
+      "RewardItemID": 83008,
+      "RewardAmount": 1,
+      "ExtraRewardItemID": 70008,
+      "ExtraRewardAmount": 100,
+      "HealthInput": 576,
+      "HealthOutput": 100,
+      "AttackInput": 60,
+      "AttackOutput": 20,
+      "ArmorInput": 576,
+      "ArmorOutput": 100,
+      "ArmorDenominator": 100,
+      "BasisPoints": 10000,
+      "MaxRounds": 100,
+      "BlockDamageBps": 5000,
+      "RegularRewardPolicy": 0,
+      "RoomPath": "Assets/Data/Scenes/Battle/map_10.prefab",
+      "RewardItemIDs": [
+        83008,
+        70008
+      ],
+      "RewardAmounts": [
+        1,
+        100
+      ]
+    },
+    "101011": {
+      "ID": 101011,
+      "Version": 4,
+      "WinsNeeded": 2,
+      "RewardItemID": 83008,
+      "RewardAmount": 1,
+      "ExtraRewardItemID": 70008,
+      "ExtraRewardAmount": 100,
+      "HealthInput": 576,
+      "HealthOutput": 100,
+      "AttackInput": 60,
+      "AttackOutput": 20,
+      "ArmorInput": 576,
+      "ArmorOutput": 100,
+      "ArmorDenominator": 100,
+      "BasisPoints": 10000,
+      "MaxRounds": 100,
+      "BlockDamageBps": 5000,
+      "RegularRewardPolicy": 0,
+      "RoomPath": "Assets/Data/Scenes/Battle/map_10.prefab",
+      "RewardItemIDs": [
+        83008,
+        70008
+      ],
+      "RewardAmounts": [
+        1,
+        100
+      ]
+    },
+    "101012": {
+      "ID": 101012,
+      "Version": 4,
+      "WinsNeeded": 2,
+      "RewardItemID": 83008,
+      "RewardAmount": 1,
+      "ExtraRewardItemID": 70008,
+      "ExtraRewardAmount": 100,
+      "HealthInput": 576,
+      "HealthOutput": 100,
+      "AttackInput": 60,
+      "AttackOutput": 20,
+      "ArmorInput": 576,
+      "ArmorOutput": 100,
+      "ArmorDenominator": 100,
+      "BasisPoints": 10000,
+      "MaxRounds": 100,
+      "BlockDamageBps": 5000,
+      "RegularRewardPolicy": 0,
+      "RoomPath": "Assets/Data/Scenes/Battle/map_10.prefab",
+      "RewardItemIDs": [
+        83008,
+        70008
+      ],
+      "RewardAmounts": [
+        1,
+        100
+      ]
     }
   }
 }

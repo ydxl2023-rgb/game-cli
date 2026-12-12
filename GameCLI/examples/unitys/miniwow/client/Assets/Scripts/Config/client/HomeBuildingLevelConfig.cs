@@ -79,6 +79,18 @@ namespace Config
         public int ReviveHealthPercent { get; private set; }
 
         /// <summary>
+        /// NormalFormula
+        /// </summary>
+        [JsonProperty]
+        public List<int> NormalFormula { get; private set; }
+
+        /// <summary>
+        /// PopupDelayMilliseconds
+        /// </summary>
+        [JsonProperty]
+        public int PopupDelayMilliseconds { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (HomeBuildingLevel exists)

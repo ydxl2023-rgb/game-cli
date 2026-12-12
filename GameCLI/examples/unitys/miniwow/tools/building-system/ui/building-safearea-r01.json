@@ -1,0 +1,54 @@
+{
+  "scope": "D067-R04 exact source-region cleanup in singleUIBuilding native author; no Runtime guard or other page author run",
+  "productFiles": [
+    {
+      "path": "client/Assets/Editor/MiniwowBuildingPageSetup.cs",
+      "mainBaseSHA256": "bf56dfef81e16e27d9d0c3b4834ef73b2d84878743673d657063b774ad76935c",
+      "sha256": "335c251705ef7e0a0f1b9119eb4b3f4152be5d8002844da9b87cb0316395d1c0"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowBuildingPageSetup.SafeArea.cs",
+      "mainBaseSHA256": null,
+      "sha256": "54bb23a80b0d4647af032fd86a7ec4dbcf0c3aa0fef1d24c4e267c17780041c5"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "tools/building-system/ui/building-safearea-r01.md",
+      "sha256": "06c0459c701a4f1f2eeb6ce19407cd86a88b1bf47d11b1ff6e8aefa6c51e7082"
+    },
+    {
+      "path": "tools/building-system/ui/building-safearea-r01-code-review.json",
+      "sha256": "079ce150bfaf43e804de82e9d2f53c7985c1728df3a3612ee15ed815619b633f"
+    },
+    {
+      "path": "tools/building-system/ui/building-safearea-native-before-r01.json",
+      "sha256": "210c722fcf805abc92adc7d18282279bebd6d75fb8e3f78626d9c5268043ed50"
+    }
+  ],
+  "patchSHA256": "27e387926f3841ed193c299753b0cbe4a309d761bb2f53dc831db5e6bdfb9893",
+  "negativeInvalidRegions": 7,
+  "sourceRegionCount": 14,
+  "targetRegionCountAfterPlan": 7,
+  "offlineCompile": {
+    "sources": 492,
+    "references": 151,
+    "exitCode": 0,
+    "logSHA256": "7f87e10d11cc0ce597c195493db57e0211da387166c5be051eca88940c687696",
+    "inputManifestSHA256": "cba85641515fec41be736acadf94a300945529e9d4125959674fe5cbdeba56b5",
+    "bothCurrentSourcesMatchInput": true
+  },
+  "r02FourSourcesUnchanged": true,
+  "nativeStatus": "Not executed offline; root formal preview/apply/verify/reload5geometry required",
+  "request": "tools/building-system/ui/native-page.request.json",
+  "actions": [
+    "safearea-preview",
+    "safearea-apply(planSha256)",
+    "safearea-verify"
+  ],
+  "codeVerify": {
+    "errors": 0,
+    "reviews": 5,
+    "manualReview": "All are Editor-only explicit path binding/measurement, no Runtime lookup"
+  }
+}

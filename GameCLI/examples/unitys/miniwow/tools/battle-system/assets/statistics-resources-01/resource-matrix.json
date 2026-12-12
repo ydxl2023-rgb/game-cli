@@ -1,0 +1,595 @@
+{
+  "role": "Developer root-cause and adjacent source/resource audit; no Native acceptance",
+  "actualRun": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261211-170511-party-MW068-fixed-101005",
+  "actualRawFiles": [
+    {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261211-170511-party-MW068-fixed-101005/original-failure-console.json",
+      "sha256": "d99e90238ad859e3211c38fcf0408afc7458bfb7e34c51336d8d493e3dd8e6cd"
+    },
+    {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261211-170511-party-MW068-fixed-101005/actual-legal-statistics-native-rows-DamageClick.json",
+      "sha256": "2aa812d4645d5a4eb58c05f09ae6ed7293400a98454f99bfe720d24a5c7c04f2"
+    },
+    {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261211-170511-party-MW068-fixed-101005/actual-legal-statistics-native-rows-TakenClick.json",
+      "sha256": "c7d02f436565b84aaa657375b3c82c2131bf4a9513b9b6926b33613832929044"
+    },
+    {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261211-170511-party-MW068-fixed-101005/actual-legal-statistics-native-rows-HealingClick.json",
+      "sha256": "e7bbb9d30e6c87f4c53da9ce318198a56d5724f8d89710c723b44fe8e430c192"
+    }
+  ],
+  "dynamicPaths": [
+    {
+      "role": "bars",
+      "previous": "Battle/Settlement/fight_bg_41",
+      "target": "Assets/Data/Widgets/Battle/Settlement/fight_bg_41.png",
+      "guid": "6ce79967f7d509643906a5dbd5e7533b",
+      "sha256": "17387ac44898009ce97140729375a525c2e1129bc3b42367d94e3f970da0bb0a",
+      "originalCatalogRow": {
+        "package": "4roaginu",
+        "itemId": "sp6d1p",
+        "name": "fight_bg_41",
+        "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\config\\recovery\\extracted-resources\\assets\\data\\ui\\atlas\\dungeon\\dungeon_atlas0.png",
+        "sourceSha256": "4e45a223031c9d63a11a36a99bbafbb8f6f756275ee4ed8e24d3bc1345477521",
+        "packageSha256": "57e21c7bbc074b81fec5ee1b309f8387a4119a6a6eb07a62dd045c57f6df593a",
+        "sprite": {
+          "item_id": "sp6d1p",
+          "atlas_id": "atlas0",
+          "rect": [
+            0,
+            925,
+            321,
+            15
+          ],
+          "rotated": false,
+          "offset": [
+            0,
+            0
+          ],
+          "original_size": [
+            321,
+            15
+          ]
+        },
+        "extension": {
+          "scaleOption": 0,
+          "scale9Grid": null,
+          "tileGridIndice": 0,
+          "smoothing": true
+        },
+        "output": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\config\\prepared-settlement\\fight_bg_41.png",
+        "outputSha256": "17387ac44898009ce97140729375a525c2e1129bc3b42367d94e3f970da0bb0a",
+        "destination": "Assets/Data/Widgets/Battle/Settlement/fight_bg_41.png"
+      }
+    },
+    {
+      "role": "bars",
+      "previous": "Battle/Settlement/fight_bg_42",
+      "target": "Assets/Data/Widgets/Battle/Settlement/fight_bg_42.png",
+      "guid": "60cf25d205b88424197b09eb141de3ad",
+      "sha256": "e858fe7d5d3da82a2def4d3d959ef85096cb2245e169b95d331ab0124a66b60d",
+      "originalCatalogRow": {
+        "package": "4roaginu",
+        "itemId": "sp6d1q",
+        "name": "fight_bg_42",
+        "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\config\\recovery\\extracted-resources\\assets\\data\\ui\\atlas\\dungeon\\dungeon_atlas0.png",
+        "sourceSha256": "4e45a223031c9d63a11a36a99bbafbb8f6f756275ee4ed8e24d3bc1345477521",
+        "packageSha256": "57e21c7bbc074b81fec5ee1b309f8387a4119a6a6eb07a62dd045c57f6df593a",
+        "sprite": {
+          "item_id": "sp6d1q",
+          "atlas_id": "atlas0",
+          "rect": [
+            0,
+            891,
+            321,
+            15
+          ],
+          "rotated": false,
+          "offset": [
+            0,
+            0
+          ],
+          "original_size": [
+            321,
+            15
+          ]
+        },
+        "extension": {
+          "scaleOption": 0,
+          "scale9Grid": null,
+          "tileGridIndice": 0,
+          "smoothing": true
+        },
+        "output": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\config\\prepared-settlement\\fight_bg_42.png",
+        "outputSha256": "e858fe7d5d3da82a2def4d3d959ef85096cb2245e169b95d331ab0124a66b60d",
+        "destination": "Assets/Data/Widgets/Battle/Settlement/fight_bg_42.png"
+      }
+    },
+    {
+      "role": "bars",
+      "previous": "Battle/Settlement/fight_bg_43",
+      "target": "Assets/Data/Widgets/Battle/Settlement/fight_bg_43.png",
+      "guid": "3a999dfdbe85b98449f21bc5f14cef27",
+      "sha256": "dcf75a748c2b37ff9f64463cc9ad7c173d47955797234b259c30fde00160ddff",
+      "originalCatalogRow": {
+        "package": "4roaginu",
+        "itemId": "sp6d1r",
+        "name": "fight_bg_43",
+        "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\config\\recovery\\extracted-resources\\assets\\data\\ui\\atlas\\dungeon\\dungeon_atlas0.png",
+        "sourceSha256": "4e45a223031c9d63a11a36a99bbafbb8f6f756275ee4ed8e24d3bc1345477521",
+        "packageSha256": "57e21c7bbc074b81fec5ee1b309f8387a4119a6a6eb07a62dd045c57f6df593a",
+        "sprite": {
+          "item_id": "sp6d1r",
+          "atlas_id": "atlas0",
+          "rect": [
+            0,
+            874,
+            321,
+            15
+          ],
+          "rotated": false,
+          "offset": [
+            0,
+            0
+          ],
+          "original_size": [
+            321,
+            15
+          ]
+        },
+        "extension": {
+          "scaleOption": 0,
+          "scale9Grid": null,
+          "tileGridIndice": 0,
+          "smoothing": true
+        },
+        "output": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\config\\prepared-settlement\\fight_bg_43.png",
+        "outputSha256": "dcf75a748c2b37ff9f64463cc9ad7c173d47955797234b259c30fde00160ddff",
+        "destination": "Assets/Data/Widgets/Battle/Settlement/fight_bg_43.png"
+      }
+    },
+    {
+      "role": "statuses",
+      "previous": "Battle/Settlement/fight_bg_17",
+      "target": "Assets/Data/Widgets/Battle/Settlement/fight_bg_17.png",
+      "guid": "392dc296fd31df640b6e03ce31415789",
+      "sha256": "91c7a986748f4545dd6ab166a7fa3075f68db6f7625fe33654c3a228534b6a0e",
+      "originalCatalogRow": {
+        "package": "e7vj4cmj",
+        "itemId": "107zg19",
+        "name": "fight_bg_17",
+        "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\extracted-resources\\assets\\data\\ui\\atlas\\groupbattle\\groupbattle_atlas0.png",
+        "sourceSha256": "c583df54b92a361a0cb3faf5bbd64865624bbb36c34578976a72e186813c6282",
+        "packageSha256": "eda99eeb4a59c3673af762d5a4c9825ff4d8ce3bed8aca379213a8c53847015a",
+        "sprite": {
+          "item_id": "107zg19",
+          "atlas_id": "atlas0",
+          "rect": [
+            140,
+            248,
+            49,
+            30
+          ],
+          "rotated": false,
+          "offset": [
+            0,
+            0
+          ],
+          "original_size": [
+            49,
+            30
+          ]
+        },
+        "extension": {
+          "scaleOption": 0,
+          "scale9Grid": null,
+          "tileGridIndice": 0,
+          "smoothing": true
+        },
+        "output": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\config\\prepared-settlement\\fight_bg_17.png",
+        "outputSha256": "91c7a986748f4545dd6ab166a7fa3075f68db6f7625fe33654c3a228534b6a0e",
+        "destination": "Assets/Data/Widgets/Battle/Settlement/fight_bg_17.png"
+      }
+    },
+    {
+      "role": "statuses",
+      "previous": "Battle/Settlement/fight_bg_20",
+      "target": "Assets/Data/Widgets/Battle/Settlement/fight_bg_20.png",
+      "guid": "60595154449733044920bbbc39a3db1a",
+      "sha256": "65224599f04b337eb2d3280c5ea62006134eb34ed11ebdea19fbd0a6354df6ff",
+      "originalCatalogRow": {
+        "package": "e7vj4cmj",
+        "itemId": "ieeng1i",
+        "name": "fight_bg_20",
+        "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\extracted-resources\\assets\\data\\ui\\atlas\\groupbattle\\groupbattle_atlas0.png",
+        "sourceSha256": "c583df54b92a361a0cb3faf5bbd64865624bbb36c34578976a72e186813c6282",
+        "packageSha256": "eda99eeb4a59c3673af762d5a4c9825ff4d8ce3bed8aca379213a8c53847015a",
+        "sprite": {
+          "item_id": "ieeng1i",
+          "atlas_id": "atlas0",
+          "rect": [
+            679,
+            149,
+            49,
+            30
+          ],
+          "rotated": false,
+          "offset": [
+            0,
+            0
+          ],
+          "original_size": [
+            49,
+            30
+          ]
+        },
+        "extension": {
+          "scaleOption": 0,
+          "scale9Grid": null,
+          "tileGridIndice": 0,
+          "smoothing": true
+        },
+        "output": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\config\\prepared-settlement\\fight_bg_20.png",
+        "outputSha256": "65224599f04b337eb2d3280c5ea62006134eb34ed11ebdea19fbd0a6354df6ff",
+        "destination": "Assets/Data/Widgets/Battle/Settlement/fight_bg_20.png"
+      }
+    },
+    {
+      "role": "statuses",
+      "previous": "Battle/Settlement/fight_bg_20_0",
+      "target": "Assets/Data/Widgets/Battle/Settlement/fight_bg_20_0.png",
+      "guid": "c4c0e5fa21f475e488f5bc8234205619",
+      "sha256": "630e9369f395fc474d3238fdfeebad1be62c1d3550b5b6ab38edc10969ff2f10",
+      "originalCatalogRow": {
+        "package": "e7vj4cmj",
+        "itemId": "n99ytg34",
+        "name": "fight_bg_20_0",
+        "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\extracted-resources\\assets\\data\\ui\\atlas\\groupbattle\\groupbattle_atlas0.png",
+        "sourceSha256": "c583df54b92a361a0cb3faf5bbd64865624bbb36c34578976a72e186813c6282",
+        "packageSha256": "eda99eeb4a59c3673af762d5a4c9825ff4d8ce3bed8aca379213a8c53847015a",
+        "sprite": {
+          "item_id": "n99ytg34",
+          "atlas_id": "atlas0",
+          "rect": [
+            605,
+            457,
+            49,
+            30
+          ],
+          "rotated": false,
+          "offset": [
+            0,
+            0
+          ],
+          "original_size": [
+            49,
+            30
+          ]
+        },
+        "extension": {
+          "scaleOption": 0,
+          "scale9Grid": null,
+          "tileGridIndice": 0,
+          "smoothing": true
+        },
+        "output": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\config\\prepared-settlement\\fight_bg_20_0.png",
+        "outputSha256": "630e9369f395fc474d3238fdfeebad1be62c1d3550b5b6ab38edc10969ff2f10",
+        "destination": "Assets/Data/Widgets/Battle/Settlement/fight_bg_20_0.png"
+      }
+    }
+  ],
+  "headsAndFrames": {
+    "source": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/SceneConfigExport/output/json/BlacksmithHeroConfig.bytes",
+    "sourceSha256": "c4d4df15dfa0b37f20571662c56ba8469a54497739349b32a2e8d13ab02a03f6",
+    "rows": [
+      {
+        "hero": 125,
+        "field": "HeadIconPath",
+        "path": "Assets/Data/Widgets/Common/Icons/RawHead125.png",
+        "sha256": "83f544e774712fd75d34007a5b6fe88aff0aef960f67b9ff2aa46849d863c939",
+        "metaSha256": "a09be234e3e770ce2fb8ab5ddbec15ee38a3bdf0e288ec4b76719068f4545492"
+      },
+      {
+        "hero": 125,
+        "field": "HeadFramePath",
+        "path": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_0.png",
+        "sha256": "481157b174230cedd695e0a8ef52dd8dff679aa9d3d0289fca0790b7f7fcd397",
+        "metaSha256": "fb9479d5253ba09f53983d79f3b1e2d17c0911b905de5dc4a29e70c902713770"
+      },
+      {
+        "hero": 127,
+        "field": "HeadIconPath",
+        "path": "Assets/Data/Widgets/Common/Icons/RawHead127.png",
+        "sha256": "cafed1da4e4eb6a8db3214060dba979176c1b19eee9df11130b4819c0752eec4",
+        "metaSha256": "ea4c998ddf2a280992f8af0aa63c736d4cba00f1ca05c6b8f7f2cff6d9e5147f"
+      },
+      {
+        "hero": 127,
+        "field": "HeadFramePath",
+        "path": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_1.png",
+        "sha256": "1692041cc45f83f3aa079737c1901cebe3f90d2a08e3869bd3b957f5723a165e",
+        "metaSha256": "9dfc8d5c365eb4ce5dd9dac1d7b7187f16679358a150319ef188312e0392e7f3"
+      },
+      {
+        "hero": 129,
+        "field": "HeadIconPath",
+        "path": "Assets/Data/Widgets/Common/Icons/RawHead129.png",
+        "sha256": "3cca07be7d95fe59356cdcef9c92b054c9e242b0adc687a08f7169c89d0c9269",
+        "metaSha256": "1bae2d1671f47dc74e513aee5b837a45b1ca547e12fd105b39aea696d0c74fe6"
+      },
+      {
+        "hero": 129,
+        "field": "HeadFramePath",
+        "path": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_0.png",
+        "sha256": "481157b174230cedd695e0a8ef52dd8dff679aa9d3d0289fca0790b7f7fcd397",
+        "metaSha256": "fb9479d5253ba09f53983d79f3b1e2d17c0911b905de5dc4a29e70c902713770"
+      },
+      {
+        "hero": 133,
+        "field": "HeadIconPath",
+        "path": "Assets/Data/Widgets/Common/Icons/RawHead133.png",
+        "sha256": "95b7667572f22ec0b6770cc6ade6d80393af482b214ef641bf1410a2a7eca371",
+        "metaSha256": "9d872e8d013a3d9d1a2df446aaa914b21342e2d68b09cbec7b308b5ff3f07fe2"
+      },
+      {
+        "hero": 133,
+        "field": "HeadFramePath",
+        "path": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_0.png",
+        "sha256": "481157b174230cedd695e0a8ef52dd8dff679aa9d3d0289fca0790b7f7fcd397",
+        "metaSha256": "fb9479d5253ba09f53983d79f3b1e2d17c0911b905de5dc4a29e70c902713770"
+      },
+      {
+        "hero": 138,
+        "field": "HeadIconPath",
+        "path": "Assets/Data/Widgets/Common/Icons/hero_head_20038_native.png",
+        "sha256": "437d3cdc740902c363de1545268393c23eade7f09d06d6bbb999e5ea8dbd3d13",
+        "metaSha256": "3010c77aa022786bd38e2da6828ad93cb283d1c69a2ab05baa93861fe22fbbff"
+      },
+      {
+        "hero": 138,
+        "field": "HeadFramePath",
+        "path": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_1.png",
+        "sha256": "1692041cc45f83f3aa079737c1901cebe3f90d2a08e3869bd3b957f5723a165e",
+        "metaSha256": "9dfc8d5c365eb4ce5dd9dac1d7b7187f16679358a150319ef188312e0392e7f3"
+      },
+      {
+        "hero": 139,
+        "field": "HeadIconPath",
+        "path": "Assets/Data/Widgets/Common/Icons/RawHead139.png",
+        "sha256": "afd2fc7ed486050133e7f3bbf478c178eadc11756195d70b8e3b2e5155a68592",
+        "metaSha256": "567f48e3733aee54696fb0e270d549d405d334911c80ca4b7b7faddaafbf480f"
+      },
+      {
+        "hero": 139,
+        "field": "HeadFramePath",
+        "path": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_1.png",
+        "sha256": "1692041cc45f83f3aa079737c1901cebe3f90d2a08e3869bd3b957f5723a165e",
+        "metaSha256": "9dfc8d5c365eb4ce5dd9dac1d7b7187f16679358a150319ef188312e0392e7f3"
+      },
+      {
+        "hero": 143,
+        "field": "HeadIconPath",
+        "path": "Assets/Data/Widgets/Common/Icons/RawHead143.png",
+        "sha256": "66d07b78b3a6572d8d4b77fbe8eccf8abdff4252110ea33f7261e926d3f86925",
+        "metaSha256": "194c56aaae1bd6c90b4bb343b98cd2144598b6b292d86610fde3fb2233c0b299"
+      },
+      {
+        "hero": 143,
+        "field": "HeadFramePath",
+        "path": "Assets/Data/Widgets/Blacksmith/Images/common_bg_4_1.png",
+        "sha256": "1692041cc45f83f3aa079737c1901cebe3f90d2a08e3869bd3b957f5723a165e",
+        "metaSha256": "9dfc8d5c365eb4ce5dd9dac1d7b7187f16679358a150319ef188312e0392e7f3"
+      }
+    ],
+    "finding": "All7actual hero14paths exist. Metadata is bound to correct actual loaded image. Head native bounds shifted by halfwidth/-halfheight relative to n51 mask, not missing hero art."
+  },
+  "itemNeighbors": {
+    "source": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/SceneConfigExport/output/json/HomeBuildingItemConfig.bytes",
+    "sourceSha256": "cc01d1a359fbb8e551d6ecd31be348aa7866a3ecb0fa307858c87e07b4d7b091",
+    "current14RuleRewardIDs": [
+      70008,
+      81001,
+      83003,
+      83008
+    ],
+    "paths": [
+      {
+        "itemID": 70008,
+        "field": "IconPath",
+        "path": "Assets/Data/Widgets/Common/Icons/big_zuanshi.png",
+        "exists": true,
+        "sha256": "d0b24f2da28cf3e9f27f4cbe0ea370b5f46968e46c774d0a56ed3cbb6caf742e"
+      },
+      {
+        "itemID": 70008,
+        "field": "QualityFramePath",
+        "path": "Assets/Data/Widgets/Common/Icons/common_bg_24.png",
+        "exists": true,
+        "sha256": "a05d379df519a4ba926c6f6729223e964a485b380f9d8f03cd773b52571d7fe4"
+      },
+      {
+        "itemID": 81001,
+        "field": "IconPath",
+        "path": "Assets/Data/Widgets/Common/Icons/big_whistle.png",
+        "exists": true,
+        "sha256": "5c6f79b90cbfa5688de8b41383f786c771285ad17e86148b8031548f61e54d20"
+      },
+      {
+        "itemID": 81001,
+        "field": "QualityFramePath",
+        "path": "",
+        "exists": false,
+        "sha256": null
+      },
+      {
+        "itemID": 83003,
+        "field": "IconPath",
+        "path": "Assets/Data/Widgets/Common/Icons/big_cert_1.png",
+        "exists": true,
+        "sha256": "1f74ad17758704ff2875d26cefbb5fe8639098db3511f9551e3b003c3a32fc82"
+      },
+      {
+        "itemID": 83003,
+        "field": "QualityFramePath",
+        "path": "Assets/Data/Widgets/Common/Icons/common_bg_24.png",
+        "exists": true,
+        "sha256": "a05d379df519a4ba926c6f6729223e964a485b380f9d8f03cd773b52571d7fe4"
+      },
+      {
+        "itemID": 83008,
+        "field": "IconPath",
+        "path": "Assets/Data/Widgets/Battle/Images/big_horn.png",
+        "exists": true,
+        "sha256": "6612e57b16e51cf6e0bddeb9559d56d85529855b96fae00d7c7a9c19fe3c9ce1"
+      },
+      {
+        "itemID": 83008,
+        "field": "QualityFramePath",
+        "path": "Assets/Data/Widgets/Common/Icons/common_bg_24.png",
+        "exists": true,
+        "sha256": "a05d379df519a4ba926c6f6729223e964a485b380f9d8f03cd773b52571d7fe4"
+      }
+    ],
+    "policy": "Random drops remain actual granted list/empty; no item inserted or reward granted."
+  },
+  "buttons": [
+    {
+      "path": "Assets/Data/Widgets/Battle/Images/common_button_1.png",
+      "sha256": "003cbf2933c58949154a202f30eeac80f0f34822692e0c48b4acfef242e4f164",
+      "metaSha256": "2941b92926005e0c6abaa70967e221fffe3d83ce17ae42f8b811592370e0aae4",
+      "guid": "00bdf8a07b6d9054bb98b2e6cc3d455f",
+      "size": [
+        80,
+        85
+      ],
+      "pixelSha256": "6d0c64e594a1d8131779b5bfbf45dac706fde58420c6146e3a783928c1f5f99a",
+      "url": "ui://g1d8o2bxq2mybk3406",
+      "source": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/extracted-resources/fairygui/Common/images/common_button_1.png",
+      "sourceSha256": "003cbf2933c58949154a202f30eeac80f0f34822692e0c48b4acfef242e4f164",
+      "sourceMetadata": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/extracted-resources/fairygui/Common/images/common_button_1.json",
+      "sourceMetadataSha256": "5950702b3eb31f74fd94ebd17145af497411e6113b15768f12da06baf8ade9d5",
+      "aliasNote": "Reuse exact original existing Battle/Images GUID; no new texture or import. Shared Common/Icons same-name close is pixel-different and not overwritten."
+    },
+    {
+      "path": "Assets/Data/Widgets/Battle/Images/common_button_10_7.png",
+      "sha256": "b67f8a10269f27e56f133d977aba1c90a9d1a67f063c874c873de9beb7e8651a",
+      "metaSha256": "f63c800a6a38b2bf2e583fe9c4f52759c346abd64cff33e14ac6670d1f96d9c2",
+      "guid": "b92249041f95f8242b324e864f6716f7",
+      "size": [
+        44,
+        47
+      ],
+      "pixelSha256": "1b1ade8226bb294ce12dc18a7f374c980b2f2259bf9a808609150341493f2203",
+      "url": "ui://g1d8o2bxsp6dbk34pc",
+      "source": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/extracted-resources/fairygui/Common/images/common_button_10_7.png",
+      "sourceSha256": "b67f8a10269f27e56f133d977aba1c90a9d1a67f063c874c873de9beb7e8651a",
+      "sourceMetadata": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/extracted-resources/fairygui/Common/images/common_button_10_7.json",
+      "sourceMetadataSha256": "0b7bd11981fa586e5148c6cc47bffba63f1b6de097a05930dafb38a2afb11128",
+      "aliasNote": "Reuse exact original existing Battle/Images GUID; no new texture or import. Shared Common/Icons same-name close is pixel-different and not overwritten."
+    }
+  ],
+  "buttonOverrideFieldDecoded": [
+    {
+      "component": "OverviewTeamCom",
+      "child": "DetailBtn",
+      "id": "n82_gbud",
+      "values": [
+        null,
+        null,
+        "ui://g1d8o2bxsp6dbk34pc",
+        null
+      ],
+      "sourcePackage": "e7vj4cmj"
+    },
+    {
+      "component": "TeamSettleCom",
+      "child": "statisticBtn",
+      "id": "n72_sp6d",
+      "values": [
+        null,
+        null,
+        "ui://g1d8o2bxsp6dbk34pc",
+        null
+      ],
+      "sourcePackage": "e7vj4cmj"
+    },
+    {
+      "component": "GroupBattleOverviewPage",
+      "child": "ReturnBtn",
+      "id": "n104_gbud",
+      "values": [
+        "返回村庄",
+        null,
+        null,
+        null
+      ],
+      "sourcePackage": "e7vj4cmj"
+    },
+    {
+      "component": "GroupBattleOverviewPage",
+      "child": "ReturnBtn2",
+      "id": "n109_10fy4",
+      "values": [
+        "返回村庄",
+        null,
+        null,
+        null
+      ],
+      "sourcePackage": "e7vj4cmj"
+    },
+    {
+      "component": "GroupBattleOverviewPage",
+      "child": "TryBtn",
+      "id": "n105_gbud",
+      "values": [
+        "再次尝试",
+        null,
+        null,
+        null
+      ],
+      "sourcePackage": "e7vj4cmj"
+    },
+    {
+      "component": "GroupBattleOverviewPage",
+      "child": "NextBtn",
+      "id": "n108_oaew",
+      "values": [
+        "下一关",
+        null,
+        null,
+        null
+      ],
+      "sourcePackage": "e7vj4cmj"
+    },
+    {
+      "component": "BattleDataStatisticPage",
+      "child": "closeBtn",
+      "id": "n6_sp6d",
+      "values": [
+        null,
+        null,
+        "ui://g1d8o2bxq2mybk3406",
+        null
+      ],
+      "sourcePackage": "4roaginu"
+    }
+  ],
+  "mask": {
+    "path": "Assets/Data/Widgets/Battle/Settlement/hero_head_01.png",
+    "sha256": "615d27faca940a369d4571d83ff749648c0c74301408f01eab56718be19bbc7a",
+    "metaSha256": "f52d293273716d1807612cc5e7a519270e0c2dc4493063a898e96b327c007917",
+    "guid": "7eac63cbc3b6ed344b2d0c3e9160a602",
+    "size": [
+      226,
+      226
+    ],
+    "pixelSha256": "e3d7a0d476355ca1f9bb7e51e12b3f089d62e3f3dbfdf1ab6043be98631e9a34"
+  },
+  "nativeGeometryCauses": [
+    "Head stretch anchors retained169.5,-169.5anchoredPosition, so339mask clips displaced portrait. Relation conversion/reparent did not normalize offsets.",
+    "Slider.fillRect retained481.5x22.5sizeDelta whileSlider changes anchors, adding source size to normalized parent: actual395wideparent/790widefill."
+  ],
+  "runtimeConsumersOfBarePrefix": "OnlyUIBattleStatistics.Bar andUIBattleRandomOutcome.Status; now serialized exact paths, noSyncSprite change.",
+  "nativePending": true
+}

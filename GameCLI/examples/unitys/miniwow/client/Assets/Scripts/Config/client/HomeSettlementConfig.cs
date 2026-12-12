@@ -115,6 +115,42 @@ namespace Config
         public int Tax { get; private set; }
 
         /// <summary>
+        /// HeroInitLevel
+        /// </summary>
+        [JsonProperty]
+        public int HeroInitLevel { get; private set; }
+
+        /// <summary>
+        /// HeroMaxLevel
+        /// </summary>
+        [JsonProperty]
+        public int HeroMaxLevel { get; private set; }
+
+        /// <summary>
+        /// SupplyMax
+        /// </summary>
+        [JsonProperty]
+        public int SupplyMax { get; private set; }
+
+        /// <summary>
+        /// AdventureTeamNum
+        /// </summary>
+        [JsonProperty]
+        public int AdventureTeamNum { get; private set; }
+
+        /// <summary>
+        /// Goods
+        /// </summary>
+        [JsonProperty]
+        public List<int> Goods { get; private set; }
+
+        /// <summary>
+        /// UnlockDescriptionTextIDs
+        /// </summary>
+        [JsonProperty]
+        public List<int> UnlockDescriptionTextIDs { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (HomeSettlement exists)

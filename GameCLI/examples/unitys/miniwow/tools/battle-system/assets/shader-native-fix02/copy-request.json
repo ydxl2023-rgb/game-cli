@@ -1,0 +1,20 @@
+{
+  "scope": "One existing Editor source replacement adding measurement-only operation; A exclusive native execution",
+  "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-native-fix02\\payload\\client\\Assets\\Editor\\MiniwowBattleProjectileShaderSetup.cs",
+  "destination": "client/Assets/Editor/MiniwowBattleProjectileShaderSetup.cs",
+  "expectedBeforeSha256": "da32b565e67938e18da05be507fea53a0bb3dbe93f939f67fefef7a222e8efae",
+  "sha256": "d7e84bee762904fe30cc22cfbe41e68a6cfbb43a63776c923886a3a6b6419f70",
+  "preserveMeta": true,
+  "requiresFormalCompile": true,
+  "nativeDiagnostic": {
+    "request": "Library/GameCLI/BattleSystem/projectile-shaders.request.json",
+    "body": {
+      "operation": "stream-diagnostics"
+    },
+    "result": "Library/GameCLI/BattleSystem/projectile-shaders.result.json",
+    "expectedSourceConfigurations": 4,
+    "uvChannelsPerBake": 8,
+    "measurementOnly": true,
+    "notPackingAcceptance": true
+  }
+}

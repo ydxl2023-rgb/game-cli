@@ -66,4 +66,12 @@ public partial class VMHomeBuildingEntries : VM
     /// <summary>Actual stored inn income awaiting the original collection flow.</summary>
     [Binding(typeof(SyncText))]
     string innRevenueCount;
+
+    /// <summary>Requests the original accessories-store page.</summary>
+    [Binding]
+    ButtonClick accessoriesClick;
+
+    /// <summary>Requests the original armor-store page.</summary>
+    [Binding]
+    ButtonClick armorClick;
 }

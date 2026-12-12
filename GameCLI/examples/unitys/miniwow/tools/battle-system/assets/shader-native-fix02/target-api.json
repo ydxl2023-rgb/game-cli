@@ -1,0 +1,58 @@
+[
+  {
+    "name": "T:UnityEngine.ParticleSystemBakeMeshOptions",
+    "description": "Configure how a Particle System is baked into a mesh."
+  },
+  {
+    "name": "F:UnityEngine.ParticleSystemBakeMeshOptions.BakePosition",
+    "description": "Bake the Transform position into the mesh."
+  },
+  {
+    "name": "F:UnityEngine.ParticleSystemBakeMeshOptions.BakeRotationAndScale",
+    "description": "Bake the Transform rotation and scale into the mesh."
+  },
+  {
+    "name": "F:UnityEngine.ParticleSystemBakeMeshOptions.Default",
+    "description": "The default baking options."
+  },
+  {
+    "name": "M:UnityEngine.ParticleSystemRenderer.BakeMesh(UnityEngine.Mesh,UnityEngine.ParticleSystemBakeMeshOptions)",
+    "description": "Creates a snapshot of ParticleSystemRenderer and stores it in a mesh. A static Mesh to receive the snapshot of the particles. The Camera used to determine which way camera-space particles face. Specifies whether to include the rotation and scale of the Transform in the baked Mesh. Specifies whether to include the rotation and scale of the Transform in the baked Mesh."
+  },
+  {
+    "name": "M:UnityEngine.ParticleSystemRenderer.BakeMesh(UnityEngine.Mesh,UnityEngine.Camera,UnityEngine.ParticleSystemBakeMeshOptions)",
+    "description": "Creates a snapshot of ParticleSystemRenderer and stores it in a mesh. A static Mesh to receive the snapshot of the particles. The Camera used to determine which way camera-space particles face. Specifies whether to include the rotation and scale of the Transform in the baked Mesh. Specifies whether to include the rotation and scale of the Transform in the baked Mesh."
+  },
+  {
+    "name": "M:UnityEngine.ParticleSystemRenderer.BakeMesh(UnityEngine.Mesh)",
+    "description": "Creates a snapshot of ParticleSystemRenderer and stores it in a mesh. A static Mesh to receive the snapshot of the particles. The Camera used to determine which way camera-space particles face. Specifies whether to include the rotation and scale of the Transform in the baked Mesh. Specifies whether to include the rotation and scale of the Transform in the baked Mesh."
+  },
+  {
+    "name": "M:UnityEngine.ParticleSystemRenderer.BakeMesh(UnityEngine.Mesh,System.Boolean)",
+    "description": "Creates a snapshot of ParticleSystemRenderer and stores it in a mesh. A static Mesh to receive the snapshot of the particles. The Camera used to determine which way camera-space particles face. Specifies whether to include the rotation and scale of the Transform in the baked Mesh. Specifies whether to include the rotation and scale of the Transform in the baked Mesh."
+  },
+  {
+    "name": "M:UnityEngine.ParticleSystemRenderer.BakeMesh(UnityEngine.Mesh,UnityEngine.Camera)",
+    "description": "Creates a snapshot of ParticleSystemRenderer and stores it in a mesh. A static Mesh to receive the snapshot of the particles. The Camera used to determine which way camera-space particles face. Specifies whether to include the rotation and scale of the Transform in the baked Mesh. Specifies whether to include the rotation and scale of the Transform in the baked Mesh."
+  },
+  {
+    "name": "M:UnityEngine.ParticleSystemRenderer.BakeMesh(UnityEngine.Mesh,UnityEngine.Camera,System.Boolean)",
+    "description": "Creates a snapshot of ParticleSystemRenderer and stores it in a mesh. A static Mesh to receive the snapshot of the particles. The Camera used to determine which way camera-space particles face. Specifies whether to include the rotation and scale of the Transform in the baked Mesh. Specifies whether to include the rotation and scale of the Transform in the baked Mesh."
+  },
+  {
+    "name": "M:UnityEngine.ParticleSystemRenderer.BakeTrailsMesh(UnityEngine.Mesh,UnityEngine.ParticleSystemBakeMeshOptions)",
+    "description": "Creates a snapshot of ParticleSystem Trails and stores them in a mesh. A static Mesh to receive the snapshot of the particle trails. The Camera used to determine which way camera-space trails face. Specifies whether to include the rotation and scale of the Transform in the baked Mesh. Specifies whether to include the rotation and scale of the Transform in the baked Mesh."
+  },
+  {
+    "name": "M:UnityEngine.ParticleSystemRenderer.BakeTrailsMesh(UnityEngine.Mesh,UnityEngine.Camera,UnityEngine.ParticleSystemBakeMeshOptions)",
+    "description": "Creates a snapshot of ParticleSystem Trails and stores them in a mesh. A static Mesh to receive the snapshot of the particle trails. The Camera used to determine which way camera-space trails face. Specifies whether to include the rotation and scale of the Transform in the baked Mesh. Specifies whether to include the rotation and scale of the Transform in the baked Mesh."
+  },
+  {
+    "name": "M:UnityEngine.ParticleSystemRenderer.GetActiveVertexStreams(System.Collections.Generic.List`1<UnityEngine.ParticleSystemVertexStream>)",
+    "description": "Queries which Vertex Shader streams are enabled on the ParticleSystemRenderer. The array of streams to populate."
+  },
+  {
+    "name": "M:UnityEngine.ParticleSystemRenderer.SetActiveVertexStreams(System.Collections.Generic.List`1<UnityEngine.ParticleSystemVertexStream>)",
+    "description": "Enables a set of Vertex Shader streams on the ParticleSystemRenderer. The new array of enabled vertex streams."
+  }
+]

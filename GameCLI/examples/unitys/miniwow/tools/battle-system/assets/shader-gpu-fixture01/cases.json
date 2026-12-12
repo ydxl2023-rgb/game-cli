@@ -1,0 +1,1325 @@
+{
+  "minimumPrograms": [
+    10,
+    27,
+    41,
+    48,
+    50,
+    58,
+    61,
+    64,
+    69,
+    71,
+    128,
+    165,
+    185,
+    196
+  ],
+  "minimumFrames": 48,
+  "fullPrograms": 56,
+  "fullFrames": 204,
+  "clockInputs": {
+    "original": 0.37,
+    "stress-hard": 1.3,
+    "stress-soft": 2.7,
+    "clip-world": 1.9,
+    "viewport": 0.73
+  },
+  "strictTolerances": {
+    "rgb": "2/255 + abs(original)/512",
+    "alpha": "2/255",
+    "outsideViewport": "1e-6",
+    "allPixelsRequired": true,
+    "noEdgeExemption": true
+  },
+  "cases": [
+    {
+      "program": 10,
+      "minimum": true,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "MAINUVANI",
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-10.glsl",
+      "sourceGlslSha256": "2301e86f6e0856e0ce2efed8afc04759da31ad4dcbdd9b48d3bf5245b587880d",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": []
+    },
+    {
+      "program": 11,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "MAINUVANI",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-11.glsl",
+      "sourceGlslSha256": "01c563fa9dc9f7d8b2f9096771e094697e8013316914e33c7210186cb0ee38f6",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "mainScrollAndAlphaMaskComposition"
+      ]
+    },
+    {
+      "program": 16,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "MAINUVANI",
+        "UVNOISECHANNEL",
+        "UVNOISEONE",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-16.glsl",
+      "sourceGlslSha256": "06e9a0ea6465a7141c1e677d6b091f3dba1915db1a50de867176aa516d9292b7",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "noiseAuxiliaryUv",
+        "mainScrollAndAlphaMaskComposition"
+      ]
+    },
+    {
+      "program": 19,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "MAINUVCUSTOM",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-19.glsl",
+      "sourceGlslSha256": "35744a83528770c2bc92ae3d8783df12fbeadc2fad219c56fa6c52d334262fd1",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": []
+    },
+    {
+      "program": 24,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "MAINUVCUSTOM",
+        "POWERCUSTOM",
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-24.glsl",
+      "sourceGlslSha256": "9d23016d2e61848c3083c0dd68bf800e68e69130aa4287121c2ba6c938a3a4f7",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": []
+    },
+    {
+      "program": 27,
+      "minimum": true,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "MASKONEUVCLAMP",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-27.glsl",
+      "sourceGlslSha256": "c865f21f0501ebf215c4d18789d5a32615e217e2aa73a8ee43e01548627d8e55",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "maskUvClamp"
+      ]
+    },
+    {
+      "program": 38,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "MAINUVCUSTOM",
+        "MASKALPHACHANNEL",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-38.glsl",
+      "sourceGlslSha256": "7378c6ea7a62890ecf850acd50d4fce146064382c9a0c2776d83aabe1b204297",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": []
+    },
+    {
+      "program": 40,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "MAINUVCLAMP",
+        "MAINUVCUSTOM",
+        "MASKALPHACHANNEL",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-40.glsl",
+      "sourceGlslSha256": "7e0c33e655b73cebaf8ce348c5f786362f6770b0af64f15517aaeab15e8a83eb",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": []
+    },
+    {
+      "program": 41,
+      "minimum": true,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "MAINUVCUSTOM",
+        "MASKALPHACHANNEL",
+        "UVNOISECHANNEL",
+        "UVNOISEONE",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-41.glsl",
+      "sourceGlslSha256": "ce2a84fefa9eb7315995ba9c03c61aa6aa177ed697a9ef05cdfe95758df5c938",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "noiseAuxiliaryUv"
+      ]
+    },
+    {
+      "program": 43,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "MASKALPHACHANNEL",
+        "MASKONEUVANI",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-43.glsl",
+      "sourceGlslSha256": "e90a365d2b59c453893ff851bc1d787c526e26babcbe6de603ed7d93a9b89c92",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "maskUvScroll"
+      ]
+    },
+    {
+      "program": 48,
+      "minimum": true,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "DISSOLVE",
+        "DISSOLVECOLORCUSTOM",
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-48.glsl",
+      "sourceGlslSha256": "7491dac8138327f5c0b29f5e1e05a8e05dadfaffe94ef17437afb564d639e060",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "customStreamDissolve"
+      ]
+    },
+    {
+      "program": 50,
+      "minimum": true,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "DISSOLVE",
+        "DISSOLVECOLORCUSTOM",
+        "UVNOISEONE",
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-50.glsl",
+      "sourceGlslSha256": "7bf9a06cbbc21bb694884bccca3d62c47f23beca76345365654c3da9521123d6",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "noiseAlphaChannel",
+        "noiseAuxiliaryUv",
+        "customStreamDissolve"
+      ]
+    },
+    {
+      "program": 53,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "DISSOLVE",
+        "DISSOLVECOLORCUSTOM",
+        "MAINUVANI",
+        "MASKALPHACHANNEL",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-53.glsl",
+      "sourceGlslSha256": "570a62726f97ab9a28572fd4290be7a14f72246cedca5a0767d134abbc3acad2",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "customStreamDissolve"
+      ]
+    },
+    {
+      "program": 55,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "DISSOLVE",
+        "DISSOLVECOLORCUSTOM",
+        "MAINUVCUSTOM",
+        "MASKALPHACHANNEL",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-55.glsl",
+      "sourceGlslSha256": "1a334bccca23d41646987e8886b4285f6eaa6abe7ad471f413057afa54d4d3b1",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "customStreamDissolve"
+      ]
+    },
+    {
+      "program": 56,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "DISSOLVE",
+        "DISSOLVECOLORCUSTOM",
+        "MAINUVCLAMP",
+        "MAINUVCUSTOM",
+        "MASKALPHACHANNEL",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-56.glsl",
+      "sourceGlslSha256": "30daaef3aed53cd0afd9c5888891a145b2b3cba49277911e34582b096714abde",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "customStreamDissolve"
+      ]
+    },
+    {
+      "program": 57,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "DISSOLVE",
+        "DISSOLVECOLORCUSTOM",
+        "MAINUVCUSTOM",
+        "MASKALPHACHANNEL",
+        "UVNOISECHANNEL",
+        "UVNOISEONE",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-57.glsl",
+      "sourceGlslSha256": "7d865fb0a854dc2c9fa643d125c1320e3447cc557f6f89302405c79e899c3cc2",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "noiseAuxiliaryUv",
+        "customStreamDissolve"
+      ]
+    },
+    {
+      "program": 58,
+      "minimum": true,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "DISSOLVE",
+        "DISSOLVECOLORCUSTOM",
+        "MAINUVANI",
+        "MASKALPHACHANNEL",
+        "MASKONEUVANI",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-58.glsl",
+      "sourceGlslSha256": "09c02e3856c88ec4d8b922fee3a2c02117f41fe8d165357736bf8fdde5eef87a",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "maskUvScroll",
+        "customStreamDissolve"
+      ]
+    },
+    {
+      "program": 59,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "DISONEUVANI",
+        "DISSOLVE",
+        "DISSOLVECOLORCUSTOM",
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-59.glsl",
+      "sourceGlslSha256": "1d4284e1e0ad15b57be9ef5d8a1f6a1706201fe0fd7bd382f6aa35e26df82708",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "customStreamDissolve",
+        "dissolveUvScroll"
+      ]
+    },
+    {
+      "program": 61,
+      "minimum": true,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "DISONEUVANI",
+        "DISSOLVE",
+        "DISSOLVECOLORCUSTOM",
+        "MAINUVCUSTOM",
+        "UVNOISECHANNEL",
+        "UVNOISEONE",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-61.glsl",
+      "sourceGlslSha256": "96399c228d96af41d764305496eeae49979d49f3c1390adb6bf00435e1adfb73",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "noiseAuxiliaryUv",
+        "customStreamDissolve",
+        "dissolveUvScroll"
+      ]
+    },
+    {
+      "program": 62,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "DISONEUVANI",
+        "DISSOLVE",
+        "DISSOLVECOLORCUSTOM",
+        "MAINUVCUSTOM",
+        "MASKALPHACHANNEL",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-62.glsl",
+      "sourceGlslSha256": "a6d980d09eebc621ac451d58a5f8b357dfdef80f8d45c536ae0af7061dff3d80",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "customStreamDissolve",
+        "dissolveUvScroll"
+      ]
+    },
+    {
+      "program": 64,
+      "minimum": true,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "DISOLVETWO",
+        "DISSOLVE",
+        "DISSOLVECOLORCUSTOM",
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-64.glsl",
+      "sourceGlslSha256": "6ebb62d94653c1ba5d0dda07ccab3f22ec7f91caad5b13309027807a49e5dcb8",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "customStreamDissolve",
+        "twoDissolveSamples"
+      ]
+    },
+    {
+      "program": 69,
+      "minimum": true,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "COLORALPHADISSOLVE",
+        "DISSOLVE",
+        "MAINUVCLAMP",
+        "MAINUVCUSTOM",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-69.glsl",
+      "sourceGlslSha256": "1ebf41375e1a7e93311b657d7e95ec721f29ee4cdecdc2d00e023478c04a7f79",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "vertexAlphaDissolveAndAlphaMaskComposition"
+      ]
+    },
+    {
+      "program": 71,
+      "minimum": true,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "DISONEROTATE",
+        "DISSOLVE",
+        "DISSOLVECOLORCUSTOM",
+        "UVNOISECHANNEL",
+        "UVNOISEONE",
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-71.glsl",
+      "sourceGlslSha256": "16089b5b8611b56835f0ca2dee7025613223e296b05f1d4d9366a965e60a9524",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "noiseAuxiliaryUv",
+        "customStreamDissolve",
+        "dissolveUvRotation"
+      ]
+    },
+    {
+      "program": 89,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "MAINROTATION",
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-89.glsl",
+      "sourceGlslSha256": "4398c4713bd70b2414ecb472999e3e37c8cfb1b15912af3c1bdbfbccd616f8ca",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": []
+    },
+    {
+      "program": 98,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "MAINROTATION",
+        "MAINUVANI",
+        "UVNOISEONE",
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-98.glsl",
+      "sourceGlslSha256": "c2459460bdabdd9833795b76608a93b4540426a90f80f7fa6e3c9d38ef8462b8",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "noiseAlphaChannel",
+        "mainRotationAndScrollComposition"
+      ]
+    },
+    {
+      "program": 102,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "MAINROTATION",
+        "MAINUVCLAMP",
+        "MASKONEUVCLAMP",
+        "POWERCUSTOM",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-102.glsl",
+      "sourceGlslSha256": "12ca83f2525fda4b8143a1559a873dc940f52f6f6e92e182f8af324a4b10f552",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "maskUvClamp"
+      ]
+    },
+    {
+      "program": 108,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "DISSOLVE",
+        "DISSOLVECOLORCUSTOM",
+        "MAINROTATION",
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-108.glsl",
+      "sourceGlslSha256": "4073925b2eca4f587c9e1b76b2ca4335f2ba1690a3b525f13ac191ee90017de3",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "customStreamDissolve",
+        "rotationAndDissolveComposition"
+      ]
+    },
+    {
+      "program": 110,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "MAINUVCLAMP",
+        "MASKONEROTATION",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-110.glsl",
+      "sourceGlslSha256": "f03447a19c5a93935b88634d0e2e5124cd3eb46334edbfade81c6bcf304c5c1d",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "maskUvRotation"
+      ]
+    },
+    {
+      "program": 112,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "MAINUVANI",
+        "MASKONEROTATION",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-112.glsl",
+      "sourceGlslSha256": "75229697aa207b3821d93ccfefcd66d110efe5e7032ee22d8fd5f8bb792001ad",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "maskUvRotation",
+        "mainScrollAndAlphaMaskComposition"
+      ]
+    },
+    {
+      "program": 121,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "MAINUVCUSTOM",
+        "MASKALPHACHANNEL",
+        "MASKONEROTATION",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-121.glsl",
+      "sourceGlslSha256": "c08d94d2c4002bc6443f89be4055b7bc50720d98cbe8047bd2dae906b592601c",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "maskUvRotation"
+      ]
+    },
+    {
+      "program": 128,
+      "minimum": true,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "MAINUVANI",
+        "MASKALPHACHANNEL",
+        "MASKONEROTATION",
+        "MASKONEUVCLAMP",
+        "MASKTWOALPHACHANNEL",
+        "_MASKCOUNT_TWO",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-128.glsl",
+      "sourceGlslSha256": "bc9a17b51f1f3cebbd9ddc789eb41311de68c1a3cb0aa67fc5038b3148f3cbe7",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "maskUvClamp",
+        "maskUvRotation",
+        "twoMaskChannelComposition"
+      ]
+    },
+    {
+      "program": 129,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "COLORALPHADISSOLVE",
+        "DISSOLVE",
+        "MAINUVCLAMP",
+        "MASKONEROTATION",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-129.glsl",
+      "sourceGlslSha256": "9ca5ee13bdd21e682c8bf5456e360b18cab45a26a0cbfdeec875c92bbf0ccd74",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "maskUvRotation",
+        "vertexAlphaDissolveAndAlphaMaskComposition"
+      ]
+    },
+    {
+      "program": 146,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft",
+        "clip-world",
+        "viewport"
+      ],
+      "sourceKeywords": [
+        "MAINUVANI",
+        "UISTENCILCUT",
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-146.glsl",
+      "sourceGlslSha256": "f9554dfb73917db8a8c344e64585dcfdf61c24e84225bbff0da3b02974bf714e",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": []
+    },
+    {
+      "program": 148,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft",
+        "clip-world",
+        "viewport"
+      ],
+      "sourceKeywords": [
+        "MAINUVCLAMP",
+        "MAINUVCUSTOM",
+        "UISTENCILCUT",
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-148.glsl",
+      "sourceGlslSha256": "20b00fd548fc3a2c3cb1e4c306524a3d93c57722e826493bf0e5020c3ebe93c8",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": []
+    },
+    {
+      "program": 149,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft",
+        "clip-world",
+        "viewport"
+      ],
+      "sourceKeywords": [
+        "MAINUVCLAMP",
+        "MAINUVCUSTOM",
+        "UISTENCILCUT",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-149.glsl",
+      "sourceGlslSha256": "617b01ac00d9cc867318267a38b23c5a7315f71f35e7bd637ae42e92b9766f94",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": []
+    },
+    {
+      "program": 150,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft",
+        "clip-world",
+        "viewport"
+      ],
+      "sourceKeywords": [
+        "MAINUVANI",
+        "MASKALPHACHANNEL",
+        "UISTENCILCUT",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-150.glsl",
+      "sourceGlslSha256": "5c12e41bb7c3dc0fb05133353220a643df242ee59637c37499402bfa578d5325",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": []
+    },
+    {
+      "program": 155,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft",
+        "clip-world",
+        "viewport"
+      ],
+      "sourceKeywords": [
+        "COLORALPHADISSOLVE",
+        "DISSOLVE",
+        "UISTENCILCUT",
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-155.glsl",
+      "sourceGlslSha256": "654235475d421a4e30de1b2ad3401caf3b4fa90b428e886eb591daeb08a48f8d",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": []
+    },
+    {
+      "program": 159,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft",
+        "clip-world",
+        "viewport"
+      ],
+      "sourceKeywords": [
+        "MAINROTATION",
+        "UISTENCILCUT",
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-159.glsl",
+      "sourceGlslSha256": "3036d9b7eedcf39e0a3d9801e3fb587506df11ffbe1f96f3640c780f46bfa9bc",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": []
+    },
+    {
+      "program": 163,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft",
+        "clip-world",
+        "viewport"
+      ],
+      "sourceKeywords": [
+        "MAINUVCLAMP",
+        "MAINUVCUSTOM",
+        "MASKALPHACHANNEL",
+        "MASKONEROTATION",
+        "UISTENCILCUT",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-163.glsl",
+      "sourceGlslSha256": "c2ba0c8706e90887994684a86cc96bbf2434fc2e942d7150f65b2bea94d23499",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "maskUvRotation"
+      ]
+    },
+    {
+      "program": 164,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "MASKONEALPHA",
+        "MASKONEUVANI",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-164.glsl",
+      "sourceGlslSha256": "d604e079e9e56f258dc2635f9f61e8af9ca09813471c28a3ad3dbf9c1f69e186",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "maskUvScroll",
+        "maskRgbMultiplication"
+      ]
+    },
+    {
+      "program": 165,
+      "minimum": true,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft",
+        "clip-world",
+        "viewport"
+      ],
+      "sourceKeywords": [
+        "MAINUVANI",
+        "MASKALPHACHANNEL",
+        "MASKONEALPHA",
+        "UISTENCILCUT",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-165.glsl",
+      "sourceGlslSha256": "cc27c033e841e74a1cbebfc25414eb8feb141f0b431b19d586734f694918bb1e",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "maskRgbMultiplication"
+      ]
+    },
+    {
+      "program": 177,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "IGNOREMASKNOISE",
+        "MAINUVANI",
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-177.glsl",
+      "sourceGlslSha256": "2301e86f6e0856e0ce2efed8afc04759da31ad4dcbdd9b48d3bf5245b587880d",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": []
+    },
+    {
+      "program": 178,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "IGNOREMASKNOISE",
+        "MAINUVANI",
+        "MASKALPHACHANNEL",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-178.glsl",
+      "sourceGlslSha256": "d8bbf82bd9df2519f0b422618ced0db4a44ea40570e058519e5b4f5880cbe762",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": []
+    },
+    {
+      "program": 179,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "IGNOREMASKNOISE",
+        "MAINUVANI",
+        "MASKALPHACHANNEL",
+        "UVNOISECHANNEL",
+        "UVNOISEONE",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-179.glsl",
+      "sourceGlslSha256": "2672f702233aac46eefa9ed2c216932d34035ada2ba8c114cf41486b3048b095",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": []
+    },
+    {
+      "program": 181,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "DISONEUVANI",
+        "DISSOLVE",
+        "DISSOLVECOLORCUSTOM",
+        "IGNOREMASKNOISE",
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-181.glsl",
+      "sourceGlslSha256": "1d4284e1e0ad15b57be9ef5d8a1f6a1706201fe0fd7bd382f6aa35e26df82708",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "customStreamDissolve",
+        "dissolveUvScroll"
+      ]
+    },
+    {
+      "program": 182,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft"
+      ],
+      "sourceKeywords": [
+        "DISONEUVANI",
+        "DISSOLVE",
+        "DISSOLVECOLORCUSTOM",
+        "IGNOREMASKNOISE",
+        "UVNOISECHANNEL",
+        "UVNOISEONE",
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-182.glsl",
+      "sourceGlslSha256": "9695d8cedfc93d8e4ab5f041e544b4fc3896176ccdffb12d0615267ad558f0c2",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "customStreamDissolve",
+        "dissolveUvScroll"
+      ]
+    },
+    {
+      "program": 184,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft",
+        "clip-world",
+        "viewport"
+      ],
+      "sourceKeywords": [
+        "IGNOREMASKNOISE",
+        "UISTENCILCUT",
+        "_MASKCOUNT_NONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-184.glsl",
+      "sourceGlslSha256": "5b364fb859cdfff3c3289089ca960a0ec4c04cbbbc59062ba9a024147472b702",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": []
+    },
+    {
+      "program": 185,
+      "minimum": true,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft",
+        "clip-world",
+        "viewport"
+      ],
+      "sourceKeywords": [
+        "IGNOREMASKNOISE",
+        "MAINUVANI",
+        "UISTENCILCUT",
+        "UVNOISECHANNEL",
+        "UVNOISEONE",
+        "_MASKCOUNT_TWO",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-185.glsl",
+      "sourceGlslSha256": "58c1395bcadc71a0a910a898e8a5fbe303837f0e04185005054994c5831ce274",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "twoMaskChannelComposition"
+      ]
+    },
+    {
+      "program": 186,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft",
+        "clip-world",
+        "viewport"
+      ],
+      "sourceKeywords": [
+        "IGNOREMASKNOISE",
+        "MASKALPHACHANNEL",
+        "UISTENCILCUT",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-186.glsl",
+      "sourceGlslSha256": "00969c2b7e3176694dd7f7716a9fe4f6ba8e28b2c3e05f723a50efa79c6bf613",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": []
+    },
+    {
+      "program": 188,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft",
+        "clip-world",
+        "viewport"
+      ],
+      "sourceKeywords": [
+        "IGNOREMASKNOISE",
+        "MAINUVANI",
+        "MASKALPHACHANNEL",
+        "UISTENCILCUT",
+        "UVNOISEONE",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-188.glsl",
+      "sourceGlslSha256": "79fcf5e542229c5b7ca8ee0c4b38631d1e2dfc147f837a95952227c8f3c6cc44",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "noiseAlphaChannel"
+      ]
+    },
+    {
+      "program": 189,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft",
+        "clip-world",
+        "viewport"
+      ],
+      "sourceKeywords": [
+        "IGNOREMASKNOISE",
+        "MAINUVANI",
+        "MASKALPHACHANNEL",
+        "UISTENCILCUT",
+        "UVNOISECHANNEL",
+        "UVNOISEONE",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-189.glsl",
+      "sourceGlslSha256": "375ac74a1c3b1b0f472cc814ac08ac1604b26940ed543fa0d5310647abdf7305",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": []
+    },
+    {
+      "program": 192,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft",
+        "clip-world",
+        "viewport"
+      ],
+      "sourceKeywords": [
+        "IGNOREMASKNOISE",
+        "MAINROTATION",
+        "MAINUVANI",
+        "UISTENCILCUT",
+        "UVNOISECHANNEL",
+        "UVNOISEONE",
+        "_MASKCOUNT_TWO",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-192.glsl",
+      "sourceGlslSha256": "bfc3237171379dfb2cc7b8df7204783c8b1a816a0904d75e37dfc11af2f9f855",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "twoMaskChannelComposition",
+        "mainRotationAndScrollComposition"
+      ]
+    },
+    {
+      "program": 193,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft",
+        "clip-world",
+        "viewport"
+      ],
+      "sourceKeywords": [
+        "IGNOREMASKNOISE",
+        "MAINROTATION",
+        "MAINUVANI",
+        "MASKALPHACHANNEL",
+        "UISTENCILCUT",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-193.glsl",
+      "sourceGlslSha256": "b69dea616c0d3e17282d47cdaa66c63bfd7910d2696c9461014f521aa143f904",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "mainRotationAndScrollComposition"
+      ]
+    },
+    {
+      "program": 194,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft",
+        "clip-world",
+        "viewport"
+      ],
+      "sourceKeywords": [
+        "IGNOREMASKNOISE",
+        "MAINROTATION",
+        "MAINUVANI",
+        "MASKALPHACHANNEL",
+        "UISTENCILCUT",
+        "UVNOISEONE",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-194.glsl",
+      "sourceGlslSha256": "a7da3ccc430700fec74071fd93e9fd7aae1553e0a8245c5e87f7f3b7dbb00ab3",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "noiseAlphaChannel",
+        "mainRotationAndScrollComposition"
+      ]
+    },
+    {
+      "program": 195,
+      "minimum": false,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft",
+        "clip-world",
+        "viewport"
+      ],
+      "sourceKeywords": [
+        "IGNOREMASKNOISE",
+        "MAINROTATION",
+        "MAINUVANI",
+        "MASKALPHACHANNEL",
+        "UISTENCILCUT",
+        "UVNOISECHANNEL",
+        "UVNOISEONE",
+        "_MASKCOUNT_ONE",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-195.glsl",
+      "sourceGlslSha256": "381e540d48d111a7b532543661490c6bc1747b95e3347dd719ad7d8adcfb1eca",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "mainRotationAndScrollComposition"
+      ]
+    },
+    {
+      "program": 196,
+      "minimum": true,
+      "profiles": [
+        "original",
+        "stress-hard",
+        "stress-soft",
+        "clip-world",
+        "viewport"
+      ],
+      "sourceKeywords": [
+        "IGNOREMASKNOISE",
+        "MAINROTATION",
+        "MAINUVANI",
+        "MASKALPHACHANNEL",
+        "MASKTWOUVANI",
+        "UISTENCILCUT",
+        "_MASKCOUNT_TWO",
+        "_RIMLIGHT_NONE"
+      ],
+      "sourceGlsl": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-audit\\program-196.glsl",
+      "sourceGlslSha256": "f9c835b36be5d6c660e36849f4effacf6a3422442dc789a1d9005bc61bda2092",
+      "targetShaderSha256": "2fef9b2bf067db08d1df26a08ae0da3f1d3034db84f79fb9f6049f6441dc826a",
+      "features": [
+        "secondMaskUvScroll",
+        "mainRotationAndScrollComposition"
+      ]
+    }
+  ]
+}

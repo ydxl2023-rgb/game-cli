@@ -18,7 +18,7 @@ public sealed class HomeResidentGuide
 
         int buildingId = checked((int)request.action.argument.AsNumber());
         if (buildingId != 60017 && buildingId != 60019 && buildingId != 60002
-            && buildingId != 60020 && buildingId != 60005)
+            && buildingId != 60020 && buildingId != 60005 && buildingId != 60003 && buildingId != 60016)
             return false;
 
         var manager = XEntityManager.GetSingleton();
@@ -97,7 +97,8 @@ public sealed class HomeResidentGuide
         };
 
         XPluginUtility.FireEvent(new SystemActive {
-            id = message.buildingId == 60005 ? 10013
+            id = message.buildingId == 60003 || message.buildingId == 60016 ? 10014
+                : message.buildingId == 60005 ? 10013
                 : message.buildingId == 60002 ? 10008 : message.buildingId == 60017 ? 10007 : 10005,
             complete = complete
         });
@@ -111,7 +112,30 @@ public sealed class HomeResidentGuide
             || message.action.status != TaskActionStatus.Running)
             return;
 
-        if (message.buildingId == 60005)
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (!home)
+            return;
+
+        if ((message.buildingId == 60002 || message.buildingId == 60003
+                || message.buildingId == 60016 || message.buildingId == 60017)
+            && home.village.buildings.Level(message.buildingId) == 0)
+        {
+            XPluginUtility.FireEvent(new BuildingRepairOpenRequested
+            {
+                buildingId = message.buildingId,
+                guide = message.action
+            });
+
+            return;
+        }
+
+        if (message.buildingId == 60003 || message.buildingId == 60016)
+            XPluginUtility.FireEvent(new BuildingOpenRequested
+            {
+                buildingId = message.buildingId,
+                guide = message.action
+            });
+        else if (message.buildingId == 60005)
             XPluginUtility.FireEvent(new GraveyardOpenRequested { guide = message.action });
         else if (message.buildingId == 60002)
             XPluginUtility.FireEvent(new BlacksmithOpenRequested { guide = message.action });

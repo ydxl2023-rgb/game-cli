@@ -1,0 +1,41 @@
+{
+  "scope": "Exact item70047 two-icon preview/import-only queue; A Native pending",
+  "payloadPath": "client/Assets/Editor/MiniwowBattleSettlementSetup.cs",
+  "payloadSha256": "97330408ed8886947a7155bb0fa39d5b058c4b743fc9b59418ff9c17c93f8f79",
+  "expectedAuthorBaselineSha256": "93a78eb403fb84c68482c808e64aba8d826c9f1962d6e31c6adaabd7584e47d8",
+  "unchangedHelper07Sha256": "f8d6afadbc40cfac2342f800a0ffaeb0988d6424219586539c53875257abea24",
+  "requestPath": "tools/battle-system/config/item70047-commonicon-native-request.json",
+  "requestSha256": "db7582f10b4d5ddc2849715c8def66cead99c0ba5c453a4f85da1f5384e2eafa",
+  "preparedDependencies": {
+    "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\config\\prepared-icons\\big_key.png": "ace98f3321214fc8078203c58c45bdc439186ced1d3fd7ada60797587244d1a0",
+    "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\config\\prepared-icons\\small_key.png": "1f145f31b5e41ff96a19961ccfd5658416223dc94d8704f84ab5132c6ee236b2"
+  },
+  "files": {
+    "tools/battle-system/config/item70047-icon-route/after-fix05-author.cs.txt": "93a78eb403fb84c68482c808e64aba8d826c9f1962d6e31c6adaabd7584e47d8",
+    "tools/battle-system/config/item70047-icon-route/after-fix05-minimal.patch": "d5903251aac2d875480df90606e2dc56f02aab4088a6ab72c225d3a51fce8ac4",
+    "tools/battle-system/config/item70047-icon-route/code-check.json": "92056ae6cd2724eef084b0179202a8209fd136221a7de7f28b262f81e270b10f",
+    "tools/battle-system/config/item70047-icon-route/development-drift.json": "c13348833854e01eaa152744975527cb34d22d36ba1d225cced8fccfe21a4a3c",
+    "tools/battle-system/config/item70047-icon-route/item70047-commonicon-native-request.json": "db7582f10b4d5ddc2849715c8def66cead99c0ba5c453a4f85da1f5384e2eafa",
+    "tools/battle-system/config/item70047-icon-route/MiniwowBattleSettlementSetup.cs": "97330408ed8886947a7155bb0fa39d5b058c4b743fc9b59418ff9c17c93f8f79",
+    "tools/battle-system/config/item70047-icon-route/package_route.py": "dfccba8966b2ee79c09e59be8ed118e7cf07b4d26a312ca4dbf3a2b36ad22a99",
+    "tools/battle-system/config/item70047-icon-route/README.md": "c9beb3104d33a2bbcdbd08d201efd03f90d30c2ad58ce3ae3402df96c55a0d9f"
+  },
+  "offlineCompile": {
+    "exitCode": 0,
+    "sources": 497,
+    "references": 151,
+    "inputManifestSha256": "7cf7e562555adb4b1135af80f5e283ac3bd18ff8b8499bc501df080818d5bf28",
+    "buildLogSha256": "956cebf410e3edba8502c4ed4860034f4dcdd649ece816021dd9f8cd8020923b",
+    "output": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleSystem\\development\\item70047-icon-route\\compile"
+  },
+  "frozenManifestsUnchanged": {
+    "settlement-ui-fix05": "fa89f7d92604db2924508fdf6a0319c6effe4189ca0556d6f6d2e5aade58164b",
+    "settlement-ui-fix06": "867ac7597911e67ee41eb0f5374dfcae917a1bc59d986f2715c759ba5dfe4364",
+    "settlement-ui-fix07": "06d594374ef5d0aba482e2ed2f7946f5df39691fdf27ea1e7974b933343326e8"
+  },
+  "nativeRequestFile": "Library/GameCLI/BattleSystem/settlement-ui.request.json",
+  "operations": [
+    "item70047-preview",
+    "item70047-import"
+  ]
+}

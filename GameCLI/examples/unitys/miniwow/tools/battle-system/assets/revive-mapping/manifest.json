@@ -1,0 +1,43 @@
+{
+  "scope": "Optional2005103 revival cast mapping only; A native pending",
+  "payloadPath": "client/Assets/Editor/MiniwowBattleFoundationAssetsSetup.cs",
+  "baselineSha256": "93f2b632860264bdd45ec47377b9fdb8b0d1e512ce948bfa273fd588b625d502",
+  "payloadSha256": "69dd775dba5acb4cd5893036e5c9dca32477ea949595c1b8e779243ab1696e3e",
+  "requestPath": "tools/battle-system/assets/revive-mapping/request.json",
+  "requestSha256": "aba808dd5624fc4b085d32476144621425a541cababbf16ad6cccd6b339dd8e5",
+  "queue": {
+    "request": "Library/GameCLI/BattleSystem/assets.request.json",
+    "result": "Library/GameCLI/BattleSystem/assets.result.json",
+    "operations": [
+      "revival-plan",
+      "revival-apply",
+      "revival-verify"
+    ]
+  },
+  "compile": {
+    "exitCode": 0,
+    "sourceCount": 497,
+    "references": 151,
+    "manifestPath": "D:/sv_client/miniwow-parallel-battle-20261211/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/BattleSystem/development/revive-mapping/compile/input-manifest.json",
+    "manifestSha256": "8a91410cb83c1caa039a4a53949db324a72905d8b1d1e0efefc625eb6fbe7e61",
+    "logSha256": "883f146dd3bde05307b759204a74e9ca832f2cbc32def516a9f639c20d598450",
+    "rootRuntimeSources": {
+      "client/Assets/Scripts/Systems/Battle/BattleLaneEffects.cs": "4ff0a9e9685234c95e1afaeef9638ea6b20ccbdabb29c515a0153963dd6c8d6b",
+      "client/Assets/Scripts/Systems/Battle/BattleLaneView.cs": "ff65a427d7311de0b02c1936b93a09b0d7ef5f7ecfa60611b8ac87639563f65e",
+      "client/Assets/Scripts/Systems/Battle/FightResolver.Mechanics.cs": "11c972f989774ebdb9612aa6d3d5f48dd060479145f655a339ecea4ce7d016de"
+    }
+  },
+  "previousConfigDtoManifestSha256": "bde4e52a8fefe966cf87dec98cb9d844c71f330bcfb5247c95580cdf3f2e9705",
+  "files": {
+    "tools/battle-system/assets/revive-mapping/baseline-author.cs.txt": "93f2b632860264bdd45ec47377b9fdb8b0d1e512ce948bfa273fd588b625d502",
+    "tools/battle-system/assets/revive-mapping/code-check.json": "e814fcc4ab370367523fa7c1ecad1b41d662ecd9a68296c3c464a4f0742f19c7",
+    "tools/battle-system/assets/revive-mapping/compile.py": "c6e1bcaf60c5a88a4f8a7066ded8be62c90e725a70b2f3519ef74c2d703dc683",
+    "tools/battle-system/assets/revive-mapping/minimal.patch": "373c1494e3931c099886d216684694f0b83ae71cc937a765ba4a17a53d3fc2f7",
+    "tools/battle-system/assets/revive-mapping/MiniwowBattleFoundationAssetsSetup.cs": "69dd775dba5acb4cd5893036e5c9dca32477ea949595c1b8e779243ab1696e3e",
+    "tools/battle-system/assets/revive-mapping/projection-check-final.txt": "4d27bc8dc28232fa508c3feb51f6ea61dcc9e93428712e6789fb591d52b34b34",
+    "tools/battle-system/assets/revive-mapping/README.md": "d0469ecccf88a4548ec983d00ab17a1d0d833b6ae2a8cd3029b11467b0aeba3e",
+    "tools/battle-system/assets/revive-mapping/request.json": "aba808dd5624fc4b085d32476144621425a541cababbf16ad6cccd6b339dd8e5",
+    "tools/battle-system/assets/revive-mapping/source-recheck.json": "3618b428858cf6554eab5d65d560ffa60669d5de9c7d33688baf6a06945df744"
+  },
+  "nativeExecuted": false
+}

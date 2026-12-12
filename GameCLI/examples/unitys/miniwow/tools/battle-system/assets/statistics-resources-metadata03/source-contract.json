@@ -1,0 +1,51 @@
+{
+  "role": "Developer exact API/source check, not native rerun",
+  "actualFailedApply": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BuildingSystem\\integration\\post-r-r13\\native\\statistics-resources-apply.json",
+    "sha256": "89066fe45cf415d23372dbfa7354d6b7f611a2f879b5e03fb2eaa2c85e52893e",
+    "ok": false,
+    "scope": "ThirdUIBattleStatistics save/reload occurred, nestedStatHero name generationfailed6fields; last3prefabs not processed. No19negativeNative pass claimed."
+  },
+  "actualAPI": [
+    {
+      "path": "client/LocalPackages/com.oathx.widget/Editor/WidgetMetadataPrefabGenerator.cs",
+      "Bsha256": "162ef347eafce4a00f39d1fb7d664e4fb067ce3904a4a862d037b947f8b10840",
+      "Mainsha256": "162ef347eafce4a00f39d1fb7d664e4fb067ce3904a4a862d037b947f8b10840",
+      "sameSourceBytes": true,
+      "readMethods": [
+        "GenerateAt",
+        "BuildFields",
+        "FindTarget"
+      ]
+    },
+    {
+      "path": "client/LocalPackages/com.oathx.unitycli/Editor/Services/UnityCliWidgetMetadataValidationService.cs",
+      "Bsha256": "615bc957c4699f19db42d5477904a82305142a81cfb8de0de832f0c37ce77126",
+      "Mainsha256": "615bc957c4699f19db42d5477904a82305142a81cfb8de0de832f0c37ce77126",
+      "sameSourceBytes": true,
+      "readMethods": [
+        "Execute(UnityCliBridgeRequest)",
+        "ValidateLoadedPrefab(GameObject,UnityCliBridgeRequest,WidgetMetadataValidationData,List<string>)",
+        "ReadBindings"
+      ]
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowBattleSettlementSetup.cs",
+      "Bsha256": "baecacfa95e77e636c17888e28753d2106a59d82dc017c99f562223104a2bcba",
+      "Mainsha256": "baecacfa95e77e636c17888e28753d2106a59d82dc017c99f562223104a2bcba",
+      "sameSourceBytes": true,
+      "readMethods": [
+        "Scroll: namespaces every prototype Transform; existing nativeMetadata references retained"
+      ]
+    }
+  ],
+  "contract": [
+    "GenerateAt objectPath selects owner only; FindTarget matches exact candidate name, not namespaced nodes.",
+    "CLIvalidate-existing Execute ignoresobjectPath; privateValidateLoadedPrefab receives onlyroot/request/data/issues. No imaginaryValidateExisting API used.",
+    "Scroll intentionally prefixes all nested prototype nodes while nativeMetadata components retain actual references.",
+    "Keep5standalone rootformal name-generationdryruns. For all14existingWidgetcontexts, validate each actualVM Binding sequence/name/sync/componenttype, live targets/components sameGO, ownsubtree withoutcrossWidgetboundary, classGuid resolvedMonoScript.GetClass exactVM.",
+    "Compare stable ownerpath/classGuid/VM/eachfield targetpath/componenttype/componentindex beforemutation, afterSaveReload, afterformalRootDryReload. No unprefixing or regenerating nestedMetadata.",
+    "UIFightscoped consumers all validated byexistingrefs; itsunmodified rootUIFightVM isnot a new namegenerationtarget inthisnarrowoperation.",
+    "No change to6resources targets/19existingpositivecontrolledresource negatives/request14b5/VM/runtime."
+  ]
+}

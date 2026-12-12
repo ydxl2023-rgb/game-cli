@@ -1,0 +1,153 @@
+{
+  "scope": "sampler diagnostics02, source-testable only; no native execution or descriptor acceptance",
+  "predecessor": {
+    "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-sampler-fix01\\delivery-manifest.json",
+    "sha256": "049c5486bc8626f407f95d19dcf9b7f55fc03feb31fc64319ac6c64f8085a6f9",
+    "all16FilesUnchanged": true
+  },
+  "failureAddendum": {
+    "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\shader-source-review\\sampler-native-failure-r08\\ADDENDUM.md",
+    "sha256": "b5d5f64f7679ecb0e8da1c01568b17d07671ca1ed9fb0780d1c3ea4db6f1ec47"
+  },
+  "checks": {
+    "cppX64CompileErrors": 0,
+    "cppWarnings": 0,
+    "unityAssemblyCompileErrors": 0,
+    "codeIssues": 0,
+    "nativeInvoked": false,
+    "unityInvoked": false,
+    "mainWritten": false,
+    "qualityOrClockWritten": false,
+    "sourceShaderOrMaterialChanged": false,
+    "effectiveSamplerAccepted": false,
+    "gpuAccepted": false
+  },
+  "files": [
+    {
+      "path": "author.diff",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-sampler-diagnostics02\\author.diff",
+      "sha256": "2a1ea2f2a8a1deb78621c41f8e23b08e0273f47c1f200698522e81c1a1b7fea6",
+      "bytes": 16625
+    },
+    {
+      "path": "check.py",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-sampler-diagnostics02\\check.py",
+      "sha256": "529ffc1d90d48da997f672447832b89c799ca83c398fb031e99a07d01b8a510b",
+      "bytes": 3133
+    },
+    {
+      "path": "code-check.json",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-sampler-diagnostics02\\code-check.json",
+      "sha256": "b9126d1c5dd799b5063ee0c41a01ae81cc18f570096965fe2d6d9d6f2e5756db",
+      "bytes": 5529
+    },
+    {
+      "path": "compile-result.json",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-sampler-diagnostics02\\compile-result.json",
+      "sha256": "09a9a982d33841536365e0889af25eb10ff83c0cc8fad0fa98a8c1001ee04081",
+      "bytes": 131
+    },
+    {
+      "path": "compile.log",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-sampler-diagnostics02\\compile.log",
+      "sha256": "afd83a0a1109ad906d0f42420938902d52824e8f19a8a6a6a4bc8c4dc37896bb",
+      "bytes": 9473
+    },
+    {
+      "path": "copy-request.json",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-sampler-diagnostics02\\copy-request.json",
+      "sha256": "20cd4ba0a0901c2babdeb3b81d6dc5dc0974c653ba72d7045383599c4cd804d0",
+      "bytes": 1824
+    },
+    {
+      "path": "DELIVERY.md",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-sampler-diagnostics02\\DELIVERY.md",
+      "sha256": "d9352ac81536f7bf5fb97cf909374426271c9f14be45a4005c991b881797f640",
+      "bytes": 5810
+    },
+    {
+      "path": "native\\build-command.json",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-sampler-diagnostics02\\native\\build-command.json",
+      "sha256": "4050c17645a847b2765db1b71a8f6bd47a02baf37ea154e28a15aca4aedef479",
+      "bytes": 1548
+    },
+    {
+      "path": "native\\compile.log",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-sampler-diagnostics02\\native\\compile.log",
+      "sha256": "ff253f738b940d441bfe8ee7801ba841139944dbba7b4d60780e7e541706714b",
+      "bytes": 390
+    },
+    {
+      "path": "native\\SourceSamplerSnapshot.cpp",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-sampler-diagnostics02\\native\\SourceSamplerSnapshot.cpp",
+      "sha256": "bdcca38c5587c3552b1995c8e9fda7f189f02a39c9eb78ebab4baa1f9fb9bd58",
+      "bytes": 7665
+    },
+    {
+      "path": "native\\SourceSamplerSnapshot.dll",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-sampler-diagnostics02\\native\\SourceSamplerSnapshot.dll",
+      "sha256": "918c41f9c3ed27a7fae9603ac7199a1bc09673fcb5324dfd350b6cbfae04cf62",
+      "bytes": 145920
+    },
+    {
+      "path": "native-binding.json",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-sampler-diagnostics02\\native-binding.json",
+      "sha256": "a0210d21d1b834cd0ece06c59463d03497a9dbd7d3f79ef68e597c58c1daa698",
+      "bytes": 279
+    },
+    {
+      "path": "native.diff",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-sampler-diagnostics02\\native.diff",
+      "sha256": "42ffe6f325d55505be872fc9186a3ce5ee580e803c324baf5c81e0853d6842d1",
+      "bytes": 9291
+    },
+    {
+      "path": "payload\\client\\Assets\\Editor\\MiniwowBattleSamplerReviewSetup.cs",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-sampler-diagnostics02\\payload\\client\\Assets\\Editor\\MiniwowBattleSamplerReviewSetup.cs",
+      "sha256": "3c0f5538962ffadc623bb6c6fc963270e54d524b43becada422732d0ffc14704",
+      "bytes": 15433
+    },
+    {
+      "path": "prepare.py",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-sampler-diagnostics02\\prepare.py",
+      "sha256": "3f8343f546c883ffc1461a9b5f12005af574934dd23e603a78ebcb791ba70fd0",
+      "bytes": 2299
+    },
+    {
+      "path": "seal.py",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-sampler-diagnostics02\\seal.py",
+      "sha256": "6e2bd44967b122423b6613c4206c6bc70cd28a21a0eda0544e784e6452f134bd",
+      "bytes": 5027
+    },
+    {
+      "path": "source-drift.json",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-sampler-diagnostics02\\source-drift.json",
+      "sha256": "c13348833854e01eaa152744975527cb34d22d36ba1d225cced8fccfe21a4a3c",
+      "bytes": 13925
+    },
+    {
+      "path": "source-policy.json",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-sampler-diagnostics02\\source-policy.json",
+      "sha256": "545ad16aca0efa5e6bd24137adbb3cb3c465739f7b2bb1fe8fb8a1a10fd2e605",
+      "bytes": 499
+    },
+    {
+      "path": "target-api-excerpts.xml",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-sampler-diagnostics02\\target-api-excerpts.xml",
+      "sha256": "03c59c8035c539c08ef579fe2155947255d84b29594fcb76e1c88b291ca0a919",
+      "bytes": 1166
+    },
+    {
+      "path": "target-api-il.txt",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-sampler-diagnostics02\\target-api-il.txt",
+      "sha256": "3d5b221109ddbd4544c30b42c0a008865e02bab5177c993a75fdc7c007ad467b",
+      "bytes": 1220
+    },
+    {
+      "path": "target-api-inputs.json",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-sampler-diagnostics02\\target-api-inputs.json",
+      "sha256": "e771dda6a992e667a5cbb485a5f850b1d67ca5b5853515060fdb44152b665955",
+      "bytes": 801
+    }
+  ]
+}

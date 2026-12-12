@@ -1,0 +1,1073 @@
+{
+  "reviewer": "/root/battle_acceptance",
+  "candidateSha256": "65d8aae6a2aa349838b95b635bc708832aad379463df9a23f604ae2b519b23c9",
+  "candidateFiles": 8928,
+  "evidenceReferences": [
+    {
+      "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\RULE-R17-RETEST-R.json",
+      "sha256": "c7f037453829d6d51617c96bbbabb57a31b7e08385aca39ff829910912b2e3e7"
+    },
+    {
+      "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\SOURCE-REVIEW.md",
+      "sha256": "c075030587952c7e3782865bbcda2452769a6b0f3652e5c32b54ae72f9bdd03d"
+    },
+    {
+      "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\SOURCE-REVIEW.md",
+      "sha256": "f27429ae0994af63b2721eb9a2bc2e1ceff00b92892ba8d1bcb981fcc107d534"
+    },
+    {
+      "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\FINISH9-FIX-ADDENDUM.md",
+      "sha256": "9da5ed2c3d86d4b41ad2e1d824d090beaa81dcfd4d608bbe78ad59de3dee20c6"
+    },
+    {
+      "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\revive02-source-review\\SOURCE-REVIEW.md",
+      "sha256": "acaab3be7ef6bfacaec0885913d0681fa44c8d0f2c1d6c1010b411ace3f2506f"
+    },
+    {
+      "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-independent-r02\\VERDICT.json",
+      "sha256": "093e9560e0f33d958839d3817ff9c6aa056a39c6032959feb42d147ef9e75ca3"
+    },
+    {
+      "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\ACTUAL-SOURCE-REUSE.json",
+      "sha256": "611fd44cf40b03b4dd807d3ab6cf33958699e99c45680a967e87b5bdbdf2efb1"
+    }
+  ],
+  "rows": [
+    {
+      "id": "C01",
+      "criterionVerdict": "passed",
+      "purePartVerdict": "passed",
+      "covered": "whole original source association",
+      "evidence": [
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\RULE-R17-RETEST-R.json",
+          "sha256": "c7f037453829d6d51617c96bbbabb57a31b7e08385aca39ff829910912b2e3e7"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\SOURCE-REVIEW.md",
+          "sha256": "c075030587952c7e3782865bbcda2452769a6b0f3652e5c32b54ae72f9bdd03d"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\SOURCE-REVIEW.md",
+          "sha256": "f27429ae0994af63b2721eb9a2bc2e1ceff00b92892ba8d1bcb981fcc107d534"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\FINISH9-FIX-ADDENDUM.md",
+          "sha256": "9da5ed2c3d86d4b41ad2e1d824d090beaa81dcfd4d608bbe78ad59de3dee20c6"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\revive02-source-review\\SOURCE-REVIEW.md",
+          "sha256": "acaab3be7ef6bfacaec0885913d0681fa44c8d0f2c1d6c1010b411ace3f2506f"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-independent-r02\\VERDICT.json",
+          "sha256": "093e9560e0f33d958839d3817ff9c6aa056a39c6032959feb42d147ef9e75ca3"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\ACTUAL-SOURCE-REUSE.json",
+          "sha256": "611fd44cf40b03b4dd807d3ab6cf33958699e99c45680a967e87b5bdbdf2efb1"
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "criterionVerdict": "incomplete",
+      "purePartVerdict": "passed",
+      "covered": "typed numerical fields + generic source semantics",
+      "evidence": [
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\RULE-R17-RETEST-R.json",
+          "sha256": "c7f037453829d6d51617c96bbbabb57a31b7e08385aca39ff829910912b2e3e7"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\SOURCE-REVIEW.md",
+          "sha256": "c075030587952c7e3782865bbcda2452769a6b0f3652e5c32b54ae72f9bdd03d"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\SOURCE-REVIEW.md",
+          "sha256": "f27429ae0994af63b2721eb9a2bc2e1ceff00b92892ba8d1bcb981fcc107d534"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\FINISH9-FIX-ADDENDUM.md",
+          "sha256": "9da5ed2c3d86d4b41ad2e1d824d090beaa81dcfd4d608bbe78ad59de3dee20c6"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\revive02-source-review\\SOURCE-REVIEW.md",
+          "sha256": "acaab3be7ef6bfacaec0885913d0681fa44c8d0f2c1d6c1010b411ace3f2506f"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-independent-r02\\VERDICT.json",
+          "sha256": "093e9560e0f33d958839d3817ff9c6aa056a39c6032959feb42d147ef9e75ca3"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\ACTUAL-SOURCE-REUSE.json",
+          "sha256": "611fd44cf40b03b4dd807d3ab6cf33958699e99c45680a967e87b5bdbdf2efb1"
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "criterionVerdict": "passed",
+      "purePartVerdict": "passed",
+      "covered": "necessary11/direct-type classification + externalExecute exclusion",
+      "evidence": [
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\RULE-R17-RETEST-R.json",
+          "sha256": "c7f037453829d6d51617c96bbbabb57a31b7e08385aca39ff829910912b2e3e7"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\SOURCE-REVIEW.md",
+          "sha256": "c075030587952c7e3782865bbcda2452769a6b0f3652e5c32b54ae72f9bdd03d"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\SOURCE-REVIEW.md",
+          "sha256": "f27429ae0994af63b2721eb9a2bc2e1ceff00b92892ba8d1bcb981fcc107d534"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\FINISH9-FIX-ADDENDUM.md",
+          "sha256": "9da5ed2c3d86d4b41ad2e1d824d090beaa81dcfd4d608bbe78ad59de3dee20c6"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\revive02-source-review\\SOURCE-REVIEW.md",
+          "sha256": "acaab3be7ef6bfacaec0885913d0681fa44c8d0f2c1d6c1010b411ace3f2506f"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-independent-r02\\VERDICT.json",
+          "sha256": "093e9560e0f33d958839d3817ff9c6aa056a39c6032959feb42d147ef9e75ca3"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\ACTUAL-SOURCE-REUSE.json",
+          "sha256": "611fd44cf40b03b4dd807d3ab6cf33958699e99c45680a967e87b5bdbdf2efb1"
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "criterionVerdict": "passed",
+      "purePartVerdict": "passed",
+      "covered": "generic config-driven numerical mechanisms",
+      "evidence": [
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\RULE-R17-RETEST-R.json",
+          "sha256": "c7f037453829d6d51617c96bbbabb57a31b7e08385aca39ff829910912b2e3e7"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\SOURCE-REVIEW.md",
+          "sha256": "c075030587952c7e3782865bbcda2452769a6b0f3652e5c32b54ae72f9bdd03d"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\SOURCE-REVIEW.md",
+          "sha256": "f27429ae0994af63b2721eb9a2bc2e1ceff00b92892ba8d1bcb981fcc107d534"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\FINISH9-FIX-ADDENDUM.md",
+          "sha256": "9da5ed2c3d86d4b41ad2e1d824d090beaa81dcfd4d608bbe78ad59de3dee20c6"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\revive02-source-review\\SOURCE-REVIEW.md",
+          "sha256": "acaab3be7ef6bfacaec0885913d0681fa44c8d0f2c1d6c1010b411ace3f2506f"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-independent-r02\\VERDICT.json",
+          "sha256": "093e9560e0f33d958839d3817ff9c6aa056a39c6032959feb42d147ef9e75ca3"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\ACTUAL-SOURCE-REUSE.json",
+          "sha256": "611fd44cf40b03b4dd807d3ab6cf33958699e99c45680a967e87b5bdbdf2efb1"
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "criterionVerdict": "incomplete",
+      "purePartVerdict": "partial-prior-candidate-only",
+      "covered": "priorR03 natural two-case functional evidence is not a new8928 full-stage fixture pass",
+      "evidence": [
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\RULE-R17-RETEST-R.json",
+          "sha256": "c7f037453829d6d51617c96bbbabb57a31b7e08385aca39ff829910912b2e3e7"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\SOURCE-REVIEW.md",
+          "sha256": "c075030587952c7e3782865bbcda2452769a6b0f3652e5c32b54ae72f9bdd03d"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\SOURCE-REVIEW.md",
+          "sha256": "f27429ae0994af63b2721eb9a2bc2e1ceff00b92892ba8d1bcb981fcc107d534"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\FINISH9-FIX-ADDENDUM.md",
+          "sha256": "9da5ed2c3d86d4b41ad2e1d824d090beaa81dcfd4d608bbe78ad59de3dee20c6"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\revive02-source-review\\SOURCE-REVIEW.md",
+          "sha256": "acaab3be7ef6bfacaec0885913d0681fa44c8d0f2c1d6c1010b411ace3f2506f"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-independent-r02\\VERDICT.json",
+          "sha256": "093e9560e0f33d958839d3817ff9c6aa056a39c6032959feb42d147ef9e75ca3"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\ACTUAL-SOURCE-REUSE.json",
+          "sha256": "611fd44cf40b03b4dd807d3ab6cf33958699e99c45680a967e87b5bdbdf2efb1"
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "criterionVerdict": "incomplete",
+      "purePartVerdict": "passed",
+      "covered": "formal data/DTO current hash equality only; original export CLI pipeline raw needs index",
+      "evidence": [
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\RULE-R17-RETEST-R.json",
+          "sha256": "c7f037453829d6d51617c96bbbabb57a31b7e08385aca39ff829910912b2e3e7"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\SOURCE-REVIEW.md",
+          "sha256": "c075030587952c7e3782865bbcda2452769a6b0f3652e5c32b54ae72f9bdd03d"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\SOURCE-REVIEW.md",
+          "sha256": "f27429ae0994af63b2721eb9a2bc2e1ceff00b92892ba8d1bcb981fcc107d534"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\FINISH9-FIX-ADDENDUM.md",
+          "sha256": "9da5ed2c3d86d4b41ad2e1d824d090beaa81dcfd4d608bbe78ad59de3dee20c6"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\revive02-source-review\\SOURCE-REVIEW.md",
+          "sha256": "acaab3be7ef6bfacaec0885913d0681fa44c8d0f2c1d6c1010b411ace3f2506f"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-independent-r02\\VERDICT.json",
+          "sha256": "093e9560e0f33d958839d3817ff9c6aa056a39c6032959feb42d147ef9e75ca3"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\ACTUAL-SOURCE-REUSE.json",
+          "sha256": "611fd44cf40b03b4dd807d3ab6cf33958699e99c45680a967e87b5bdbdf2efb1"
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "criterionVerdict": "passed",
+      "purePartVerdict": "passed",
+      "covered": "frozen/copy API and explicit future-mode boundary",
+      "evidence": [
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\RULE-R17-RETEST-R.json",
+          "sha256": "c7f037453829d6d51617c96bbbabb57a31b7e08385aca39ff829910912b2e3e7"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\SOURCE-REVIEW.md",
+          "sha256": "c075030587952c7e3782865bbcda2452769a6b0f3652e5c32b54ae72f9bdd03d"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\SOURCE-REVIEW.md",
+          "sha256": "f27429ae0994af63b2721eb9a2bc2e1ceff00b92892ba8d1bcb981fcc107d534"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\FINISH9-FIX-ADDENDUM.md",
+          "sha256": "9da5ed2c3d86d4b41ad2e1d824d090beaa81dcfd4d608bbe78ad59de3dee20c6"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\revive02-source-review\\SOURCE-REVIEW.md",
+          "sha256": "acaab3be7ef6bfacaec0885913d0681fa44c8d0f2c1d6c1010b411ace3f2506f"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-independent-r02\\VERDICT.json",
+          "sha256": "093e9560e0f33d958839d3817ff9c6aa056a39c6032959feb42d147ef9e75ca3"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\ACTUAL-SOURCE-REUSE.json",
+          "sha256": "611fd44cf40b03b4dd807d3ab6cf33958699e99c45680a967e87b5bdbdf2efb1"
+        }
+      ]
+    },
+    {
+      "id": "R01",
+      "pureNumericalSourceVerdict": "passed-reusable-necessary-original-closure",
+      "wholeCriterionVerdict": "source-numeric-part-passed",
+      "independentTests": "R23 immutable27 prior-source boundary cases + exact-source independent fullResolve19 revival/zero-control; not exhaustive all combinations",
+      "currentNumericDiff": "Mechanics only appends copied revival presentation after unchanged HP mutation; other numerical functions unchanged",
+      "runtimeNotInferred": true,
+      "evidence": [
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\RULE-R17-RETEST-R.json",
+          "sha256": "c7f037453829d6d51617c96bbbabb57a31b7e08385aca39ff829910912b2e3e7"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\SOURCE-REVIEW.md",
+          "sha256": "c075030587952c7e3782865bbcda2452769a6b0f3652e5c32b54ae72f9bdd03d"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\SOURCE-REVIEW.md",
+          "sha256": "f27429ae0994af63b2721eb9a2bc2e1ceff00b92892ba8d1bcb981fcc107d534"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\FINISH9-FIX-ADDENDUM.md",
+          "sha256": "9da5ed2c3d86d4b41ad2e1d824d090beaa81dcfd4d608bbe78ad59de3dee20c6"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\revive02-source-review\\SOURCE-REVIEW.md",
+          "sha256": "acaab3be7ef6bfacaec0885913d0681fa44c8d0f2c1d6c1010b411ace3f2506f"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-independent-r02\\VERDICT.json",
+          "sha256": "093e9560e0f33d958839d3817ff9c6aa056a39c6032959feb42d147ef9e75ca3"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\ACTUAL-SOURCE-REUSE.json",
+          "sha256": "611fd44cf40b03b4dd807d3ab6cf33958699e99c45680a967e87b5bdbdf2efb1"
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "pureNumericalSourceVerdict": "passed-reusable-necessary-original-closure",
+      "wholeCriterionVerdict": "source-numeric-part-passed",
+      "independentTests": "R23 immutable27 prior-source boundary cases + exact-source independent fullResolve19 revival/zero-control; not exhaustive all combinations",
+      "currentNumericDiff": "Mechanics only appends copied revival presentation after unchanged HP mutation; other numerical functions unchanged",
+      "runtimeNotInferred": true,
+      "evidence": [
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\RULE-R17-RETEST-R.json",
+          "sha256": "c7f037453829d6d51617c96bbbabb57a31b7e08385aca39ff829910912b2e3e7"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\SOURCE-REVIEW.md",
+          "sha256": "c075030587952c7e3782865bbcda2452769a6b0f3652e5c32b54ae72f9bdd03d"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\SOURCE-REVIEW.md",
+          "sha256": "f27429ae0994af63b2721eb9a2bc2e1ceff00b92892ba8d1bcb981fcc107d534"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\FINISH9-FIX-ADDENDUM.md",
+          "sha256": "9da5ed2c3d86d4b41ad2e1d824d090beaa81dcfd4d608bbe78ad59de3dee20c6"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\revive02-source-review\\SOURCE-REVIEW.md",
+          "sha256": "acaab3be7ef6bfacaec0885913d0681fa44c8d0f2c1d6c1010b411ace3f2506f"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-independent-r02\\VERDICT.json",
+          "sha256": "093e9560e0f33d958839d3817ff9c6aa056a39c6032959feb42d147ef9e75ca3"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\ACTUAL-SOURCE-REUSE.json",
+          "sha256": "611fd44cf40b03b4dd807d3ab6cf33958699e99c45680a967e87b5bdbdf2efb1"
+        }
+      ]
+    },
+    {
+      "id": "R03",
+      "pureNumericalSourceVerdict": "passed-reusable-necessary-original-closure",
+      "wholeCriterionVerdict": "source-numeric-part-passed",
+      "independentTests": "R23 immutable27 prior-source boundary cases + exact-source independent fullResolve19 revival/zero-control; not exhaustive all combinations",
+      "currentNumericDiff": "Mechanics only appends copied revival presentation after unchanged HP mutation; other numerical functions unchanged",
+      "runtimeNotInferred": true,
+      "evidence": [
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\RULE-R17-RETEST-R.json",
+          "sha256": "c7f037453829d6d51617c96bbbabb57a31b7e08385aca39ff829910912b2e3e7"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\SOURCE-REVIEW.md",
+          "sha256": "c075030587952c7e3782865bbcda2452769a6b0f3652e5c32b54ae72f9bdd03d"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\SOURCE-REVIEW.md",
+          "sha256": "f27429ae0994af63b2721eb9a2bc2e1ceff00b92892ba8d1bcb981fcc107d534"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\FINISH9-FIX-ADDENDUM.md",
+          "sha256": "9da5ed2c3d86d4b41ad2e1d824d090beaa81dcfd4d608bbe78ad59de3dee20c6"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\revive02-source-review\\SOURCE-REVIEW.md",
+          "sha256": "acaab3be7ef6bfacaec0885913d0681fa44c8d0f2c1d6c1010b411ace3f2506f"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-independent-r02\\VERDICT.json",
+          "sha256": "093e9560e0f33d958839d3817ff9c6aa056a39c6032959feb42d147ef9e75ca3"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\ACTUAL-SOURCE-REUSE.json",
+          "sha256": "611fd44cf40b03b4dd807d3ab6cf33958699e99c45680a967e87b5bdbdf2efb1"
+        }
+      ]
+    },
+    {
+      "id": "R04",
+      "pureNumericalSourceVerdict": "passed-reusable-necessary-original-closure",
+      "wholeCriterionVerdict": "source-numeric-part-passed",
+      "independentTests": "R23 immutable27 prior-source boundary cases + exact-source independent fullResolve19 revival/zero-control; not exhaustive all combinations",
+      "currentNumericDiff": "Mechanics only appends copied revival presentation after unchanged HP mutation; other numerical functions unchanged",
+      "runtimeNotInferred": true,
+      "evidence": [
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\RULE-R17-RETEST-R.json",
+          "sha256": "c7f037453829d6d51617c96bbbabb57a31b7e08385aca39ff829910912b2e3e7"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\SOURCE-REVIEW.md",
+          "sha256": "c075030587952c7e3782865bbcda2452769a6b0f3652e5c32b54ae72f9bdd03d"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\SOURCE-REVIEW.md",
+          "sha256": "f27429ae0994af63b2721eb9a2bc2e1ceff00b92892ba8d1bcb981fcc107d534"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\FINISH9-FIX-ADDENDUM.md",
+          "sha256": "9da5ed2c3d86d4b41ad2e1d824d090beaa81dcfd4d608bbe78ad59de3dee20c6"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\revive02-source-review\\SOURCE-REVIEW.md",
+          "sha256": "acaab3be7ef6bfacaec0885913d0681fa44c8d0f2c1d6c1010b411ace3f2506f"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-independent-r02\\VERDICT.json",
+          "sha256": "093e9560e0f33d958839d3817ff9c6aa056a39c6032959feb42d147ef9e75ca3"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\ACTUAL-SOURCE-REUSE.json",
+          "sha256": "611fd44cf40b03b4dd807d3ab6cf33958699e99c45680a967e87b5bdbdf2efb1"
+        }
+      ]
+    },
+    {
+      "id": "R05",
+      "pureNumericalSourceVerdict": "passed-reusable-necessary-original-closure",
+      "wholeCriterionVerdict": "source-numeric-part-passed",
+      "independentTests": "R23 immutable27 prior-source boundary cases + exact-source independent fullResolve19 revival/zero-control; not exhaustive all combinations",
+      "currentNumericDiff": "Mechanics only appends copied revival presentation after unchanged HP mutation; other numerical functions unchanged",
+      "runtimeNotInferred": true,
+      "evidence": [
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\RULE-R17-RETEST-R.json",
+          "sha256": "c7f037453829d6d51617c96bbbabb57a31b7e08385aca39ff829910912b2e3e7"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\SOURCE-REVIEW.md",
+          "sha256": "c075030587952c7e3782865bbcda2452769a6b0f3652e5c32b54ae72f9bdd03d"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\SOURCE-REVIEW.md",
+          "sha256": "f27429ae0994af63b2721eb9a2bc2e1ceff00b92892ba8d1bcb981fcc107d534"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\FINISH9-FIX-ADDENDUM.md",
+          "sha256": "9da5ed2c3d86d4b41ad2e1d824d090beaa81dcfd4d608bbe78ad59de3dee20c6"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\revive02-source-review\\SOURCE-REVIEW.md",
+          "sha256": "acaab3be7ef6bfacaec0885913d0681fa44c8d0f2c1d6c1010b411ace3f2506f"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-independent-r02\\VERDICT.json",
+          "sha256": "093e9560e0f33d958839d3817ff9c6aa056a39c6032959feb42d147ef9e75ca3"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\ACTUAL-SOURCE-REUSE.json",
+          "sha256": "611fd44cf40b03b4dd807d3ab6cf33958699e99c45680a967e87b5bdbdf2efb1"
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "pureNumericalSourceVerdict": "passed-reusable-necessary-original-closure",
+      "wholeCriterionVerdict": "source-numeric-part-passed",
+      "independentTests": "R23 immutable27 prior-source boundary cases + exact-source independent fullResolve19 revival/zero-control; not exhaustive all combinations",
+      "currentNumericDiff": "Mechanics only appends copied revival presentation after unchanged HP mutation; other numerical functions unchanged",
+      "runtimeNotInferred": true,
+      "evidence": [
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\RULE-R17-RETEST-R.json",
+          "sha256": "c7f037453829d6d51617c96bbbabb57a31b7e08385aca39ff829910912b2e3e7"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\SOURCE-REVIEW.md",
+          "sha256": "c075030587952c7e3782865bbcda2452769a6b0f3652e5c32b54ae72f9bdd03d"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\SOURCE-REVIEW.md",
+          "sha256": "f27429ae0994af63b2721eb9a2bc2e1ceff00b92892ba8d1bcb981fcc107d534"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\FINISH9-FIX-ADDENDUM.md",
+          "sha256": "9da5ed2c3d86d4b41ad2e1d824d090beaa81dcfd4d608bbe78ad59de3dee20c6"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\revive02-source-review\\SOURCE-REVIEW.md",
+          "sha256": "acaab3be7ef6bfacaec0885913d0681fa44c8d0f2c1d6c1010b411ace3f2506f"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-independent-r02\\VERDICT.json",
+          "sha256": "093e9560e0f33d958839d3817ff9c6aa056a39c6032959feb42d147ef9e75ca3"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\ACTUAL-SOURCE-REUSE.json",
+          "sha256": "611fd44cf40b03b4dd807d3ab6cf33958699e99c45680a967e87b5bdbdf2efb1"
+        }
+      ]
+    },
+    {
+      "id": "R07",
+      "pureNumericalSourceVerdict": "passed-reusable-necessary-original-closure",
+      "wholeCriterionVerdict": "source-numeric-part-passed",
+      "independentTests": "R23 immutable27 prior-source boundary cases + exact-source independent fullResolve19 revival/zero-control; not exhaustive all combinations",
+      "currentNumericDiff": "Mechanics only appends copied revival presentation after unchanged HP mutation; other numerical functions unchanged",
+      "runtimeNotInferred": true,
+      "evidence": [
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\RULE-R17-RETEST-R.json",
+          "sha256": "c7f037453829d6d51617c96bbbabb57a31b7e08385aca39ff829910912b2e3e7"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\SOURCE-REVIEW.md",
+          "sha256": "c075030587952c7e3782865bbcda2452769a6b0f3652e5c32b54ae72f9bdd03d"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\SOURCE-REVIEW.md",
+          "sha256": "f27429ae0994af63b2721eb9a2bc2e1ceff00b92892ba8d1bcb981fcc107d534"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\FINISH9-FIX-ADDENDUM.md",
+          "sha256": "9da5ed2c3d86d4b41ad2e1d824d090beaa81dcfd4d608bbe78ad59de3dee20c6"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\revive02-source-review\\SOURCE-REVIEW.md",
+          "sha256": "acaab3be7ef6bfacaec0885913d0681fa44c8d0f2c1d6c1010b411ace3f2506f"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-independent-r02\\VERDICT.json",
+          "sha256": "093e9560e0f33d958839d3817ff9c6aa056a39c6032959feb42d147ef9e75ca3"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\ACTUAL-SOURCE-REUSE.json",
+          "sha256": "611fd44cf40b03b4dd807d3ab6cf33958699e99c45680a967e87b5bdbdf2efb1"
+        }
+      ]
+    },
+    {
+      "id": "R08",
+      "pureNumericalSourceVerdict": "passed-reusable-necessary-original-closure",
+      "wholeCriterionVerdict": "source-numeric-part-passed",
+      "independentTests": "R23 immutable27 prior-source boundary cases + exact-source independent fullResolve19 revival/zero-control; not exhaustive all combinations",
+      "currentNumericDiff": "Mechanics only appends copied revival presentation after unchanged HP mutation; other numerical functions unchanged",
+      "runtimeNotInferred": true,
+      "evidence": [
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\RULE-R17-RETEST-R.json",
+          "sha256": "c7f037453829d6d51617c96bbbabb57a31b7e08385aca39ff829910912b2e3e7"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\SOURCE-REVIEW.md",
+          "sha256": "c075030587952c7e3782865bbcda2452769a6b0f3652e5c32b54ae72f9bdd03d"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\SOURCE-REVIEW.md",
+          "sha256": "f27429ae0994af63b2721eb9a2bc2e1ceff00b92892ba8d1bcb981fcc107d534"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\FINISH9-FIX-ADDENDUM.md",
+          "sha256": "9da5ed2c3d86d4b41ad2e1d824d090beaa81dcfd4d608bbe78ad59de3dee20c6"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\revive02-source-review\\SOURCE-REVIEW.md",
+          "sha256": "acaab3be7ef6bfacaec0885913d0681fa44c8d0f2c1d6c1010b411ace3f2506f"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-independent-r02\\VERDICT.json",
+          "sha256": "093e9560e0f33d958839d3817ff9c6aa056a39c6032959feb42d147ef9e75ca3"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\ACTUAL-SOURCE-REUSE.json",
+          "sha256": "611fd44cf40b03b4dd807d3ab6cf33958699e99c45680a967e87b5bdbdf2efb1"
+        }
+      ]
+    },
+    {
+      "id": "R09",
+      "pureNumericalSourceVerdict": "passed-reusable-necessary-original-closure",
+      "wholeCriterionVerdict": "source-numeric-part-passed",
+      "independentTests": "R23 immutable27 prior-source boundary cases + exact-source independent fullResolve19 revival/zero-control; not exhaustive all combinations",
+      "currentNumericDiff": "Mechanics only appends copied revival presentation after unchanged HP mutation; other numerical functions unchanged",
+      "runtimeNotInferred": true,
+      "evidence": [
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\RULE-R17-RETEST-R.json",
+          "sha256": "c7f037453829d6d51617c96bbbabb57a31b7e08385aca39ff829910912b2e3e7"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\SOURCE-REVIEW.md",
+          "sha256": "c075030587952c7e3782865bbcda2452769a6b0f3652e5c32b54ae72f9bdd03d"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\SOURCE-REVIEW.md",
+          "sha256": "f27429ae0994af63b2721eb9a2bc2e1ceff00b92892ba8d1bcb981fcc107d534"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\FINISH9-FIX-ADDENDUM.md",
+          "sha256": "9da5ed2c3d86d4b41ad2e1d824d090beaa81dcfd4d608bbe78ad59de3dee20c6"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\revive02-source-review\\SOURCE-REVIEW.md",
+          "sha256": "acaab3be7ef6bfacaec0885913d0681fa44c8d0f2c1d6c1010b411ace3f2506f"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-independent-r02\\VERDICT.json",
+          "sha256": "093e9560e0f33d958839d3817ff9c6aa056a39c6032959feb42d147ef9e75ca3"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\ACTUAL-SOURCE-REUSE.json",
+          "sha256": "611fd44cf40b03b4dd807d3ab6cf33958699e99c45680a967e87b5bdbdf2efb1"
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "pureNumericalSourceVerdict": "passed-reusable-necessary-original-closure",
+      "wholeCriterionVerdict": "source-numeric-part-passed",
+      "independentTests": "R23 immutable27 prior-source boundary cases + exact-source independent fullResolve19 revival/zero-control; not exhaustive all combinations",
+      "currentNumericDiff": "Mechanics only appends copied revival presentation after unchanged HP mutation; other numerical functions unchanged",
+      "runtimeNotInferred": true,
+      "evidence": [
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\RULE-R17-RETEST-R.json",
+          "sha256": "c7f037453829d6d51617c96bbbabb57a31b7e08385aca39ff829910912b2e3e7"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\SOURCE-REVIEW.md",
+          "sha256": "c075030587952c7e3782865bbcda2452769a6b0f3652e5c32b54ae72f9bdd03d"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\SOURCE-REVIEW.md",
+          "sha256": "f27429ae0994af63b2721eb9a2bc2e1ceff00b92892ba8d1bcb981fcc107d534"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\FINISH9-FIX-ADDENDUM.md",
+          "sha256": "9da5ed2c3d86d4b41ad2e1d824d090beaa81dcfd4d608bbe78ad59de3dee20c6"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\revive02-source-review\\SOURCE-REVIEW.md",
+          "sha256": "acaab3be7ef6bfacaec0885913d0681fa44c8d0f2c1d6c1010b411ace3f2506f"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-independent-r02\\VERDICT.json",
+          "sha256": "093e9560e0f33d958839d3817ff9c6aa056a39c6032959feb42d147ef9e75ca3"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\ACTUAL-SOURCE-REUSE.json",
+          "sha256": "611fd44cf40b03b4dd807d3ab6cf33958699e99c45680a967e87b5bdbdf2efb1"
+        }
+      ]
+    },
+    {
+      "id": "R11",
+      "pureNumericalSourceVerdict": "passed-reusable-necessary-original-closure",
+      "wholeCriterionVerdict": "source-numeric-part-passed",
+      "independentTests": "R23 immutable27 prior-source boundary cases + exact-source independent fullResolve19 revival/zero-control; not exhaustive all combinations",
+      "currentNumericDiff": "Mechanics only appends copied revival presentation after unchanged HP mutation; other numerical functions unchanged",
+      "runtimeNotInferred": true,
+      "evidence": [
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\RULE-R17-RETEST-R.json",
+          "sha256": "c7f037453829d6d51617c96bbbabb57a31b7e08385aca39ff829910912b2e3e7"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\SOURCE-REVIEW.md",
+          "sha256": "c075030587952c7e3782865bbcda2452769a6b0f3652e5c32b54ae72f9bdd03d"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\SOURCE-REVIEW.md",
+          "sha256": "f27429ae0994af63b2721eb9a2bc2e1ceff00b92892ba8d1bcb981fcc107d534"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\FINISH9-FIX-ADDENDUM.md",
+          "sha256": "9da5ed2c3d86d4b41ad2e1d824d090beaa81dcfd4d608bbe78ad59de3dee20c6"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\revive02-source-review\\SOURCE-REVIEW.md",
+          "sha256": "acaab3be7ef6bfacaec0885913d0681fa44c8d0f2c1d6c1010b411ace3f2506f"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-independent-r02\\VERDICT.json",
+          "sha256": "093e9560e0f33d958839d3817ff9c6aa056a39c6032959feb42d147ef9e75ca3"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\ACTUAL-SOURCE-REUSE.json",
+          "sha256": "611fd44cf40b03b4dd807d3ab6cf33958699e99c45680a967e87b5bdbdf2efb1"
+        }
+      ]
+    },
+    {
+      "id": "R12",
+      "pureNumericalSourceVerdict": "passed-reusable-necessary-original-closure",
+      "wholeCriterionVerdict": "source-numeric-part-passed",
+      "independentTests": "R23 immutable27 prior-source boundary cases + exact-source independent fullResolve19 revival/zero-control; not exhaustive all combinations",
+      "currentNumericDiff": "Mechanics only appends copied revival presentation after unchanged HP mutation; other numerical functions unchanged",
+      "runtimeNotInferred": true,
+      "evidence": [
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\RULE-R17-RETEST-R.json",
+          "sha256": "c7f037453829d6d51617c96bbbabb57a31b7e08385aca39ff829910912b2e3e7"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\SOURCE-REVIEW.md",
+          "sha256": "c075030587952c7e3782865bbcda2452769a6b0f3652e5c32b54ae72f9bdd03d"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\SOURCE-REVIEW.md",
+          "sha256": "f27429ae0994af63b2721eb9a2bc2e1ceff00b92892ba8d1bcb981fcc107d534"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\FINISH9-FIX-ADDENDUM.md",
+          "sha256": "9da5ed2c3d86d4b41ad2e1d824d090beaa81dcfd4d608bbe78ad59de3dee20c6"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\revive02-source-review\\SOURCE-REVIEW.md",
+          "sha256": "acaab3be7ef6bfacaec0885913d0681fa44c8d0f2c1d6c1010b411ace3f2506f"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-independent-r02\\VERDICT.json",
+          "sha256": "093e9560e0f33d958839d3817ff9c6aa056a39c6032959feb42d147ef9e75ca3"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\ACTUAL-SOURCE-REUSE.json",
+          "sha256": "611fd44cf40b03b4dd807d3ab6cf33958699e99c45680a967e87b5bdbdf2efb1"
+        }
+      ]
+    },
+    {
+      "id": "R13",
+      "pureNumericalSourceVerdict": "passed-reusable-necessary-original-closure",
+      "wholeCriterionVerdict": "source-numeric-part-passed",
+      "independentTests": "R23 immutable27 prior-source boundary cases + exact-source independent fullResolve19 revival/zero-control; not exhaustive all combinations",
+      "currentNumericDiff": "Mechanics only appends copied revival presentation after unchanged HP mutation; other numerical functions unchanged",
+      "runtimeNotInferred": true,
+      "evidence": [
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\RULE-R17-RETEST-R.json",
+          "sha256": "c7f037453829d6d51617c96bbbabb57a31b7e08385aca39ff829910912b2e3e7"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\SOURCE-REVIEW.md",
+          "sha256": "c075030587952c7e3782865bbcda2452769a6b0f3652e5c32b54ae72f9bdd03d"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\SOURCE-REVIEW.md",
+          "sha256": "f27429ae0994af63b2721eb9a2bc2e1ceff00b92892ba8d1bcb981fcc107d534"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\FINISH9-FIX-ADDENDUM.md",
+          "sha256": "9da5ed2c3d86d4b41ad2e1d824d090beaa81dcfd4d608bbe78ad59de3dee20c6"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\revive02-source-review\\SOURCE-REVIEW.md",
+          "sha256": "acaab3be7ef6bfacaec0885913d0681fa44c8d0f2c1d6c1010b411ace3f2506f"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-independent-r02\\VERDICT.json",
+          "sha256": "093e9560e0f33d958839d3817ff9c6aa056a39c6032959feb42d147ef9e75ca3"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\ACTUAL-SOURCE-REUSE.json",
+          "sha256": "611fd44cf40b03b4dd807d3ab6cf33958699e99c45680a967e87b5bdbdf2efb1"
+        }
+      ]
+    },
+    {
+      "id": "R14",
+      "pureNumericalSourceVerdict": "passed-reusable-necessary-original-closure",
+      "wholeCriterionVerdict": "source-numeric-part-passed",
+      "independentTests": "R23 immutable27 prior-source boundary cases + exact-source independent fullResolve19 revival/zero-control; not exhaustive all combinations",
+      "currentNumericDiff": "Mechanics only appends copied revival presentation after unchanged HP mutation; other numerical functions unchanged",
+      "runtimeNotInferred": true,
+      "evidence": [
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\RULE-R17-RETEST-R.json",
+          "sha256": "c7f037453829d6d51617c96bbbabb57a31b7e08385aca39ff829910912b2e3e7"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\SOURCE-REVIEW.md",
+          "sha256": "c075030587952c7e3782865bbcda2452769a6b0f3652e5c32b54ae72f9bdd03d"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\SOURCE-REVIEW.md",
+          "sha256": "f27429ae0994af63b2721eb9a2bc2e1ceff00b92892ba8d1bcb981fcc107d534"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\FINISH9-FIX-ADDENDUM.md",
+          "sha256": "9da5ed2c3d86d4b41ad2e1d824d090beaa81dcfd4d608bbe78ad59de3dee20c6"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\revive02-source-review\\SOURCE-REVIEW.md",
+          "sha256": "acaab3be7ef6bfacaec0885913d0681fa44c8d0f2c1d6c1010b411ace3f2506f"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-independent-r02\\VERDICT.json",
+          "sha256": "093e9560e0f33d958839d3817ff9c6aa056a39c6032959feb42d147ef9e75ca3"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\ACTUAL-SOURCE-REUSE.json",
+          "sha256": "611fd44cf40b03b4dd807d3ab6cf33958699e99c45680a967e87b5bdbdf2efb1"
+        }
+      ]
+    },
+    {
+      "id": "R15",
+      "pureNumericalSourceVerdict": "passed-reusable-necessary-original-closure",
+      "wholeCriterionVerdict": "source-numeric-part-passed",
+      "independentTests": "R23 immutable27 prior-source boundary cases + exact-source independent fullResolve19 revival/zero-control; not exhaustive all combinations",
+      "currentNumericDiff": "Mechanics only appends copied revival presentation after unchanged HP mutation; other numerical functions unchanged",
+      "runtimeNotInferred": true,
+      "evidence": [
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\RULE-R17-RETEST-R.json",
+          "sha256": "c7f037453829d6d51617c96bbbabb57a31b7e08385aca39ff829910912b2e3e7"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\SOURCE-REVIEW.md",
+          "sha256": "c075030587952c7e3782865bbcda2452769a6b0f3652e5c32b54ae72f9bdd03d"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\SOURCE-REVIEW.md",
+          "sha256": "f27429ae0994af63b2721eb9a2bc2e1ceff00b92892ba8d1bcb981fcc107d534"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\FINISH9-FIX-ADDENDUM.md",
+          "sha256": "9da5ed2c3d86d4b41ad2e1d824d090beaa81dcfd4d608bbe78ad59de3dee20c6"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\revive02-source-review\\SOURCE-REVIEW.md",
+          "sha256": "acaab3be7ef6bfacaec0885913d0681fa44c8d0f2c1d6c1010b411ace3f2506f"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-independent-r02\\VERDICT.json",
+          "sha256": "093e9560e0f33d958839d3817ff9c6aa056a39c6032959feb42d147ef9e75ca3"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\ACTUAL-SOURCE-REUSE.json",
+          "sha256": "611fd44cf40b03b4dd807d3ab6cf33958699e99c45680a967e87b5bdbdf2efb1"
+        }
+      ]
+    },
+    {
+      "id": "R16",
+      "pureNumericalSourceVerdict": "passed-reusable-necessary-original-closure",
+      "wholeCriterionVerdict": "incomplete-native-particle-timer-part",
+      "independentTests": "R23 immutable27 prior-source boundary cases + exact-source independent fullResolve19 revival/zero-control; not exhaustive all combinations",
+      "currentNumericDiff": "Mechanics only appends copied revival presentation after unchanged HP mutation; other numerical functions unchanged",
+      "runtimeNotInferred": true,
+      "evidence": [
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\RULE-R17-RETEST-R.json",
+          "sha256": "c7f037453829d6d51617c96bbbabb57a31b7e08385aca39ff829910912b2e3e7"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\SOURCE-REVIEW.md",
+          "sha256": "c075030587952c7e3782865bbcda2452769a6b0f3652e5c32b54ae72f9bdd03d"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\SOURCE-REVIEW.md",
+          "sha256": "f27429ae0994af63b2721eb9a2bc2e1ceff00b92892ba8d1bcb981fcc107d534"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\FINISH9-FIX-ADDENDUM.md",
+          "sha256": "9da5ed2c3d86d4b41ad2e1d824d090beaa81dcfd4d608bbe78ad59de3dee20c6"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\revive02-source-review\\SOURCE-REVIEW.md",
+          "sha256": "acaab3be7ef6bfacaec0885913d0681fa44c8d0f2c1d6c1010b411ace3f2506f"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-independent-r02\\VERDICT.json",
+          "sha256": "093e9560e0f33d958839d3817ff9c6aa056a39c6032959feb42d147ef9e75ca3"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\ACTUAL-SOURCE-REUSE.json",
+          "sha256": "611fd44cf40b03b4dd807d3ab6cf33958699e99c45680a967e87b5bdbdf2efb1"
+        }
+      ]
+    },
+    {
+      "id": "R17",
+      "pureNumericalSourceVerdict": "passed-reusable-necessary-original-closure",
+      "wholeCriterionVerdict": "source-numeric-part-passed",
+      "independentTests": "R23 immutable27 prior-source boundary cases + exact-source independent fullResolve19 revival/zero-control; not exhaustive all combinations",
+      "currentNumericDiff": "Mechanics only appends copied revival presentation after unchanged HP mutation; other numerical functions unchanged",
+      "runtimeNotInferred": true,
+      "evidence": [
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\RULE-R17-RETEST-R.json",
+          "sha256": "c7f037453829d6d51617c96bbbabb57a31b7e08385aca39ff829910912b2e3e7"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\SOURCE-REVIEW.md",
+          "sha256": "c075030587952c7e3782865bbcda2452769a6b0f3652e5c32b54ae72f9bdd03d"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\SOURCE-REVIEW.md",
+          "sha256": "f27429ae0994af63b2721eb9a2bc2e1ceff00b92892ba8d1bcb981fcc107d534"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\FINISH9-FIX-ADDENDUM.md",
+          "sha256": "9da5ed2c3d86d4b41ad2e1d824d090beaa81dcfd4d608bbe78ad59de3dee20c6"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\revive02-source-review\\SOURCE-REVIEW.md",
+          "sha256": "acaab3be7ef6bfacaec0885913d0681fa44c8d0f2c1d6c1010b411ace3f2506f"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-independent-r02\\VERDICT.json",
+          "sha256": "093e9560e0f33d958839d3817ff9c6aa056a39c6032959feb42d147ef9e75ca3"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\ACTUAL-SOURCE-REUSE.json",
+          "sha256": "611fd44cf40b03b4dd807d3ab6cf33958699e99c45680a967e87b5bdbdf2efb1"
+        }
+      ]
+    },
+    {
+      "id": "Q01",
+      "criterionVerdict": "incomplete",
+      "reusablePart": "existing exact source/framework semantic reviews, actual10 fileSHA mapping and three separately reviewed presentation-only deltas",
+      "preciseGap": "current whole checker raw+rule/configSHA/human conventions/delta review as applicable; no new Unity run required merely to read existing raw",
+      "evidence": [
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\RULE-R17-RETEST-R.json",
+          "sha256": "c7f037453829d6d51617c96bbbabb57a31b7e08385aca39ff829910912b2e3e7"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\SOURCE-REVIEW.md",
+          "sha256": "c075030587952c7e3782865bbcda2452769a6b0f3652e5c32b54ae72f9bdd03d"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\SOURCE-REVIEW.md",
+          "sha256": "f27429ae0994af63b2721eb9a2bc2e1ceff00b92892ba8d1bcb981fcc107d534"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\FINISH9-FIX-ADDENDUM.md",
+          "sha256": "9da5ed2c3d86d4b41ad2e1d824d090beaa81dcfd4d608bbe78ad59de3dee20c6"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\revive02-source-review\\SOURCE-REVIEW.md",
+          "sha256": "acaab3be7ef6bfacaec0885913d0681fa44c8d0f2c1d6c1010b411ace3f2506f"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-independent-r02\\VERDICT.json",
+          "sha256": "093e9560e0f33d958839d3817ff9c6aa056a39c6032959feb42d147ef9e75ca3"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\ACTUAL-SOURCE-REUSE.json",
+          "sha256": "611fd44cf40b03b4dd807d3ab6cf33958699e99c45680a967e87b5bdbdf2efb1"
+        }
+      ]
+    },
+    {
+      "id": "Q02",
+      "criterionVerdict": "incomplete",
+      "reusablePart": "existing exact source/framework semantic reviews, actual10 fileSHA mapping and three separately reviewed presentation-only deltas",
+      "preciseGap": "current whole checker raw+rule/configSHA/human conventions/delta review as applicable; no new Unity run required merely to read existing raw",
+      "evidence": [
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\RULE-R17-RETEST-R.json",
+          "sha256": "c7f037453829d6d51617c96bbbabb57a31b7e08385aca39ff829910912b2e3e7"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\SOURCE-REVIEW.md",
+          "sha256": "c075030587952c7e3782865bbcda2452769a6b0f3652e5c32b54ae72f9bdd03d"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\SOURCE-REVIEW.md",
+          "sha256": "f27429ae0994af63b2721eb9a2bc2e1ceff00b92892ba8d1bcb981fcc107d534"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\FINISH9-FIX-ADDENDUM.md",
+          "sha256": "9da5ed2c3d86d4b41ad2e1d824d090beaa81dcfd4d608bbe78ad59de3dee20c6"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\revive02-source-review\\SOURCE-REVIEW.md",
+          "sha256": "acaab3be7ef6bfacaec0885913d0681fa44c8d0f2c1d6c1010b411ace3f2506f"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-independent-r02\\VERDICT.json",
+          "sha256": "093e9560e0f33d958839d3817ff9c6aa056a39c6032959feb42d147ef9e75ca3"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\ACTUAL-SOURCE-REUSE.json",
+          "sha256": "611fd44cf40b03b4dd807d3ab6cf33958699e99c45680a967e87b5bdbdf2efb1"
+        }
+      ]
+    },
+    {
+      "id": "Q03",
+      "criterionVerdict": "incomplete",
+      "reusablePart": "existing exact source/framework semantic reviews, actual10 fileSHA mapping and three separately reviewed presentation-only deltas",
+      "preciseGap": "current whole checker raw+rule/configSHA/human conventions/delta review as applicable; no new Unity run required merely to read existing raw",
+      "evidence": [
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\RULE-R17-RETEST-R.json",
+          "sha256": "c7f037453829d6d51617c96bbbabb57a31b7e08385aca39ff829910912b2e3e7"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\SOURCE-REVIEW.md",
+          "sha256": "c075030587952c7e3782865bbcda2452769a6b0f3652e5c32b54ae72f9bdd03d"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\SOURCE-REVIEW.md",
+          "sha256": "f27429ae0994af63b2721eb9a2bc2e1ceff00b92892ba8d1bcb981fcc107d534"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\buff-block2\\FINISH9-FIX-ADDENDUM.md",
+          "sha256": "9da5ed2c3d86d4b41ad2e1d824d090beaa81dcfd4d608bbe78ad59de3dee20c6"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\runtime-source-review\\revive02-source-review\\SOURCE-REVIEW.md",
+          "sha256": "acaab3be7ef6bfacaec0885913d0681fa44c8d0f2c1d6c1010b411ace3f2506f"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-independent-r02\\VERDICT.json",
+          "sha256": "093e9560e0f33d958839d3817ff9c6aa056a39c6032959feb42d147ef9e75ca3"
+        },
+        {
+          "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\ACTUAL-SOURCE-REUSE.json",
+          "sha256": "611fd44cf40b03b4dd807d3ab6cf33958699e99c45680a967e87b5bdbdf2efb1"
+        }
+      ]
+    }
+  ],
+  "sourceOnlyPureCriteriaPassed": [
+    "C01",
+    "C03",
+    "C04",
+    "C08"
+  ],
+  "numericalSourcePartsPassed": [
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R08",
+    "R09",
+    "R10",
+    "R11",
+    "R12",
+    "R13",
+    "R14",
+    "R15",
+    "R16",
+    "R17"
+  ],
+  "full81Accepted": false,
+  "unityCalled": false,
+  "mainWritten": false,
+  "R03SealedMatrixNotModified": true,
+  "navigationCollectorCannotProveRealAgainNext": true
+}

@@ -1,0 +1,242 @@
+{
+  "plays": [
+    {
+      "id": 30001,
+      "cast": "",
+      "hit": "ef_pre_gw_chilun_hit_01",
+      "bullet": ""
+    },
+    {
+      "id": 30002,
+      "cast": "",
+      "hit": "ef_pre_gw_biaoqiang_hit_01",
+      "bullet": "ef_pre_gw_biaoqiang_zd_01"
+    },
+    {
+      "id": 30003,
+      "cast": "ef_pre_gw_daoguang_01",
+      "hit": "ef_pre_gw_daoguang_hit_01",
+      "bullet": ""
+    },
+    {
+      "id": 30004,
+      "cast": "ef_pre_gw_daoguang_01",
+      "hit": "ef_pre_gw_chilun_hit_01",
+      "bullet": ""
+    },
+    {
+      "id": 30026,
+      "cast": "ef_pre_gw_daoguang_01",
+      "hit": "ef_pre_gw_chilun_hit_01",
+      "bullet": ""
+    },
+    {
+      "id": 30030,
+      "cast": "ef_pre_gw_daoguang_01",
+      "hit": "ef_pre_gw_zhua_hit_01",
+      "bullet": ""
+    },
+    {
+      "id": 30044,
+      "cast": "",
+      "hit": "ef_pre_gw_gongjian_hit_01",
+      "bullet": "ef_pre_gw_gongjian_zd_01"
+    },
+    {
+      "id": 30045,
+      "cast": "",
+      "hit": "ef_pre_gw_dangong_hit_01",
+      "bullet": "ef_pre_gw_gongjian_zd_01"
+    },
+    {
+      "id": 80012,
+      "cast": "skill/e_skill_moster_59_chailangren_attack_01",
+      "hit": "skill/e_skill_moster_59_chailangren_hit",
+      "bullet": ""
+    },
+    {
+      "id": 8000001,
+      "cast": "skill/e_skill_monster_3_skill",
+      "hit": "",
+      "bullet": ""
+    },
+    {
+      "id": 8000012,
+      "cast": "skill/e_skill_moster_59_chailangren_skill",
+      "hit": "skill/e_skill_moster_59_chailangren_hit",
+      "bullet": ""
+    }
+  ],
+  "buffs": [
+    {
+      "$type": "Zombie.Table.CfgBuffPlay",
+      "ID": 90001,
+      "Particle": "skill/e_skill_lr_chaoyuanbaotou_1",
+      "Point": {
+        "value": 0,
+        "name": "Down"
+      },
+      "Offset": null,
+      "Type": {
+        "value": 0,
+        "name": "Normal"
+      },
+      "Delay": 0
+    },
+    {
+      "$type": "Zombie.Table.CfgBuffPlay",
+      "ID": 90002,
+      "Particle": "skill/e_skill_aess_shengdun_1",
+      "Point": {
+        "value": 0,
+        "name": "Down"
+      },
+      "Offset": null,
+      "Type": {
+        "value": 0,
+        "name": "Normal"
+      },
+      "Delay": 0
+    },
+    {
+      "$type": "Zombie.Table.CfgBuffPlay",
+      "ID": 20081,
+      "Particle": "skill/e_skill_jan_baofengxue_beiji_1",
+      "Point": {
+        "value": 0,
+        "name": "Down"
+      },
+      "Offset": null,
+      "Type": {
+        "value": 2,
+        "name": "Freeze"
+      },
+      "Delay": 0
+    },
+    {
+      "$type": "Zombie.Table.CfgBuffPlay",
+      "ID": 20140,
+      "Particle": "skill/e_skill_aess_shengguanghudun_1",
+      "Point": {
+        "value": 1,
+        "name": "Center"
+      },
+      "Offset": null,
+      "Type": {
+        "value": 0,
+        "name": "Normal"
+      },
+      "Delay": 0
+    },
+    {
+      "$type": "Zombie.Table.CfgBuffPlay",
+      "ID": 10003,
+      "Particle": "skill/e_skill_monster_28_buff",
+      "Point": {
+        "value": 0,
+        "name": "Down"
+      },
+      "Offset": null,
+      "Type": {
+        "value": 0,
+        "name": "Normal"
+      },
+      "Delay": 0
+    },
+    {
+      "$type": "Zombie.Table.CfgBuffPlay",
+      "ID": 10005,
+      "Particle": "skill/e_skill_xt_yunxuan_1",
+      "Point": {
+        "value": 2,
+        "name": "Up"
+      },
+      "Offset": {
+        "$type": "Zombie.Table.V3",
+        "X": 0,
+        "Y": 0.663,
+        "Z": 0
+      },
+      "Type": {
+        "value": 0,
+        "name": "Normal"
+      },
+      "Delay": 0
+    },
+    {
+      "$type": "Zombie.Table.CfgBuffPlay",
+      "ID": 800001101,
+      "Particle": "skill/e_skill_moster_62_diyuquan_buff",
+      "Point": {
+        "value": 0,
+        "name": "Down"
+      },
+      "Offset": null,
+      "Type": {
+        "value": 0,
+        "name": "Normal"
+      },
+      "Delay": 0
+    },
+    {
+      "$type": "Zombie.Table.CfgBuffPlay",
+      "ID": 157010401,
+      "Particle": "skill/e_skill_fbjx_buff_3",
+      "Point": {
+        "value": 0,
+        "name": "Down"
+      },
+      "Offset": null,
+      "Type": {
+        "value": 0,
+        "name": "Normal"
+      },
+      "Delay": 0
+    },
+    {
+      "$type": "Zombie.Table.CfgBuffPlay",
+      "ID": 157010501,
+      "Particle": "skill/e_skill_fbjx_buff_1",
+      "Point": {
+        "value": 0,
+        "name": "Down"
+      },
+      "Offset": null,
+      "Type": {
+        "value": 0,
+        "name": "Normal"
+      },
+      "Delay": 0
+    },
+    {
+      "$type": "Zombie.Table.CfgBuffPlay",
+      "ID": 157010601,
+      "Particle": "skill/e_skill_fbjx_buff_2",
+      "Point": {
+        "value": 0,
+        "name": "Down"
+      },
+      "Offset": null,
+      "Type": {
+        "value": 0,
+        "name": "Normal"
+      },
+      "Delay": 0
+    },
+    {
+      "$type": "Zombie.Table.CfgBuffPlay",
+      "ID": 10017,
+      "Particle": "skill/e_skill_hero_20059_skill_buff",
+      "Point": {
+        "value": 0,
+        "name": "Down"
+      },
+      "Offset": null,
+      "Type": {
+        "value": 0,
+        "name": "Normal"
+      },
+      "Delay": 0
+    }
+  ]
+}

@@ -169,6 +169,7 @@ public sealed partial class HomeVillageEntity
         settled.rewardCount = 0;
         settled.grantedRewards = new List<FightReward>();
         TaxEntity.AccrueBattleIncome(next, settled);
+        BattleSettlementEntity.CompleteRandom(next, settled);
         var randomEvent = next.explore.randomEvents[report.eventId];
         randomEvent.status = settled.won ? ExploreRandomEventStatus.Reward : ExploreRandomEventStatus.Available;
         if (settled.won)
@@ -179,6 +180,8 @@ public sealed partial class HomeVillageEntity
         report.taxRate = settled.taxRate;
         report.rewardCount = 0;
         report.grantedRewards = settled.grantedRewards;
+        report.settlement = JsonConvert.DeserializeObject<FightSettlementContext>(
+            JsonConvert.SerializeObject(settled.settlement));
 
         return true;
     }

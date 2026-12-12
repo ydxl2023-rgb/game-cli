@@ -1,10 +1,12 @@
 using System;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using Newtonsoft.Json.Linq;
 using Oathx.Widget;
 using Oathx.Widget.Editor;
 using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
@@ -75,6 +77,202 @@ public static class MiniwowBattleDeploymentSetup
         result["resourceMap"] = imports;
 
         return result.ToString();
+    }
+
+    /// <summary>Reads only the exact deployment script identity, imported root and one owned preview clone.</summary>
+    /// <returns>Raw native and CLR identities without binding a VM or changing an asset.</returns>
+    public static string InspectNative()
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isPaused
+            || EditorApplication.isCompiling || EditorApplication.isUpdating)
+            throw new InvalidOperationException("Deployment readback requires stopped, idle edit mode.");
+
+        string path = folder + "UIBattleDeployment.prefab";
+        string before = Hash(path);
+        string metaBefore = Hash(path + ".meta");
+        var scripts = new JArray();
+        foreach (string name in new[] { "UIBattleDeployment", "UIBattleDeploymentSlot",
+            "UIBattleDeploymentHero", "UIBattleEntry" })
+        {
+            string scriptPath = "Assets/Scripts/Systems/Battle/UI/" + name + ".cs";
+            var script = AssetDatabase.LoadAssetAtPath<MonoScript>(scriptPath);
+            var scriptClass = script ? script.GetClass() : null;
+            var clr = typeof(UIBattleDeployment).Assembly.GetType(name, false);
+            string diskGuid = File.ReadAllLines(scriptPath + ".meta")
+                .Single(line => line.StartsWith("guid: ", StringComparison.Ordinal)).Substring(6);
+            scripts.Add(new JObject
+            {
+                ["path"] = scriptPath,
+                ["sourceSha256"] = Hash(scriptPath),
+                ["metaSha256"] = Hash(scriptPath + ".meta"),
+                ["diskGuid"] = diskGuid,
+                ["nativeGuid"] = AssetDatabase.AssetPathToGUID(scriptPath),
+                ["diskGuidNativePath"] = AssetDatabase.GUIDToAssetPath(diskGuid),
+                ["nativeScript"] = NativeObject(script),
+                ["scriptClass"] = scriptClass?.AssemblyQualifiedName,
+                ["scriptBaseType"] = scriptClass?.BaseType?.AssemblyQualifiedName,
+                ["clrClass"] = clr?.AssemblyQualifiedName,
+                ["sameScriptAndClrClass"] = scriptClass == clr
+            });
+        }
+
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+        if (!prefab)
+            throw new InvalidOperationException("Exact deployment prefab is unavailable for readback.");
+
+        var result = new JObject
+        {
+            ["measurementOnly"] = true,
+            ["path"] = path,
+            ["prefabSha256Before"] = before,
+            ["metaSha256Before"] = metaBefore,
+            ["scripts"] = scripts,
+            ["actualClrAssembly"] = typeof(UIBattleDeployment).Assembly.FullName,
+            ["actualClrAssemblyLocation"] = typeof(UIBattleDeployment).Assembly.Location,
+            ["actualClrAssemblySha256"] = Hash(typeof(UIBattleDeployment).Assembly.Location),
+            ["loadedDeploymentTypes"] = new JArray(AppDomain.CurrentDomain.GetAssemblies()
+                .Select(assembly => assembly.GetType("UIBattleDeployment", false))
+                .Where(type => type != null).Select(type => type.AssemblyQualifiedName)),
+            ["asset"] = NativeDeploymentRoot(prefab)
+        };
+
+        var preview = EditorSceneManager.NewPreviewScene();
+        GameObject clone = null;
+        try
+        {
+            clone = (GameObject)PrefabUtility.InstantiatePrefab(prefab, preview);
+            if (!clone)
+                throw new InvalidOperationException("Owned deployment preview clone was not created.");
+
+            result["clone"] = NativeDeploymentRoot(clone);
+        }
+        finally
+        {
+            if (clone)
+                Object.DestroyImmediate(clone);
+
+            EditorSceneManager.ClosePreviewScene(preview);
+        }
+
+        result["prefabSha256After"] = Hash(path);
+        result["metaSha256After"] = Hash(path + ".meta");
+        if ((string)result["prefabSha256After"] != before || (string)result["metaSha256After"] != metaBefore)
+            throw new InvalidOperationException("Readback changed the protected deployment prefab or metadata.");
+
+        return result.ToString();
+    }
+
+    /// <summary>Reads the existing root components and every actual serialized deployment field.</summary>
+    /// <param name="root">Exact imported asset or the owned preview clone.</param>
+    /// <returns>Native component identities and reflected versus serialized values.</returns>
+    private static JObject NativeDeploymentRoot(GameObject root)
+    {
+        var components = new JArray();
+        foreach (var component in root.GetComponents<Component>())
+        {
+            var item = NativeObject(component);
+            if (component is MonoBehaviour behaviour)
+            {
+                var script = MonoScript.FromMonoBehaviour(behaviour);
+                item["script"] = NativeObject(script);
+                item["scriptClass"] = script ? script.GetClass()?.AssemblyQualifiedName : null;
+            }
+
+            components.Add(item);
+        }
+
+        var widget = root.GetComponent<UIBattleDeployment>();
+        var fields = new JArray();
+        if (widget)
+        {
+            var serialized = new SerializedObject(widget);
+            foreach (var field in typeof(UIBattleDeployment).GetFields(
+                BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.DeclaredOnly)
+                .Where(field => field.GetCustomAttribute<SerializeField>() != null))
+            {
+                object value = field.GetValue(widget);
+                var property = serialized.FindProperty(field.Name);
+                var values = new JArray();
+                if (value is Array array)
+                {
+                    foreach (object element in array)
+                        values.Add(NativeDeploymentValue(element));
+                }
+                else
+                    values.Add(NativeDeploymentValue(value));
+
+                fields.Add(new JObject
+                {
+                    ["name"] = field.Name,
+                    ["type"] = field.FieldType.AssemblyQualifiedName,
+                    ["reflectionNull"] = value == null,
+                    ["reflectionLength"] = value is Array items ? items.Length : -1,
+                    ["serializedExists"] = property != null,
+                    ["serializedType"] = property?.type,
+                    ["serializedArraySize"] = property != null && property.isArray ? property.arraySize : -1,
+                    ["values"] = values
+                });
+            }
+        }
+
+        return new JObject
+        {
+            ["root"] = NativeObject(root),
+            ["components"] = components,
+            ["deploymentComponentCount"] = root.GetComponents<UIBattleDeployment>().Length,
+            ["selectedDeploymentComponent"] = NativeObject(widget),
+            ["fields"] = fields
+        };
+    }
+
+    /// <summary>Describes only a native object's identity and existing prefab correspondence.</summary>
+    /// <param name="value">An observed asset, component or owned clone reference.</param>
+    /// <returns>Identity data without serializing mutable Unity object internals.</returns>
+    private static JObject NativeObject(Object value)
+    {
+        if (!value)
+            return new JObject { ["missing"] = true };
+
+        bool persistentId = AssetDatabase.TryGetGUIDAndLocalFileIdentifier(value, out string guid, out long fileId);
+        Object source = null;
+        if (value is GameObject || value is Component)
+            source = PrefabUtility.GetCorrespondingObjectFromSource(value);
+
+        var result = new JObject
+        {
+            ["instanceId"] = value.GetInstanceID(),
+            ["name"] = value.name,
+            ["type"] = value.GetType().AssemblyQualifiedName,
+            ["assetPath"] = AssetDatabase.GetAssetPath(value),
+            ["persistent"] = EditorUtility.IsPersistent(value),
+            ["hasPersistentId"] = persistentId,
+            ["guid"] = guid,
+            ["fileId"] = fileId,
+            ["sourceAssetPath"] = source ? AssetDatabase.GetAssetPath(source) : null
+        };
+
+        if (source && AssetDatabase.TryGetGUIDAndLocalFileIdentifier(
+            source, out string sourceGuid, out long sourceFileId))
+        {
+            result["sourceGuid"] = sourceGuid;
+            result["sourceFileId"] = sourceFileId;
+        }
+
+        return result;
+    }
+
+    /// <summary>Reads the scalar, source-vector or exact native reference stored in one deployment field.</summary>
+    /// <param name="value">Current reflected field or array element.</param>
+    /// <returns>Only its declared data without Unity object traversal.</returns>
+    private static JToken NativeDeploymentValue(object value)
+    {
+        if (value is Object native)
+            return NativeObject(native);
+        if (value is Vector2 vector)
+            return new JArray(vector.x, vector.y);
+
+        return value == null ? JValue.CreateNull() : JToken.FromObject(value);
     }
 
     /// <summary>Applies native source colors, opacity, fonts and pivots to an imported reusable component.</summary>
@@ -214,7 +412,8 @@ public static class MiniwowBattleDeploymentSetup
             string[] countNames = { "TankCount", "CaptainCount", "RangerCount", "MageCount", "HealerCount" };
             countLabels.arraySize = countNames.Length;
             for (int index = 0; index < countNames.Length; index++)
-                countLabels.GetArrayElementAtIndex(index).objectReferenceValue = nodes[countNames[index]].GetComponent<Text>();
+                countLabels.GetArrayElementAtIndex(index).objectReferenceValue =
+                    nodes[countNames[index]].GetComponent<Text>();
             data.FindProperty("tradeTipLabel").objectReferenceValue = nodes["TradeTip"].GetComponent<Text>();
             var selections = data.FindProperty("filterSelections");
             string[] names = { "All", "Tank", "Captain", "Ranger", "Mage", "Healer" };

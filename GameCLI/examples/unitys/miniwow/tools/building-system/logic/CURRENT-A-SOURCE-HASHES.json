@@ -1,0 +1,486 @@
+{
+  "capturedUtc": "2026-12-11T04:24:04.301195+00:00",
+  "purpose": "Current A-line source handoff/documentation snapshot only. A offline and main integration hashes deliberately separate; no tests rerun and no source synchronization performed.",
+  "sourceFiles": [
+    {
+      "path": "client/Assets/Editor/MiniwowBuildingPageSetup.cs",
+      "offlineASha256": "09c553c490fb63e81957e0992e96905021143d339cfdda616331e25f8c64f6e2",
+      "integratedMainSha256": "bf56dfef81e16e27d9d0c3b4834ef73b2d84878743673d657063b774ad76935c",
+      "same": false,
+      "integrationRule": "Text equivalent after UTF-8 BOM/newline decoding; exact byte hashes differ. Preserve current main bytes; do not overwrite.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowBuildingRepairSetup.cs",
+      "offlineASha256": "1c9a919e12ba8aceda123f71a37a7fd4b5d391326c5ae6d5e4c009a9d979e09b",
+      "integratedMainSha256": "1c9a919e12ba8aceda123f71a37a7fd4b5d391326c5ae6d5e4c009a9d979e09b",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowBuildingWorldSetup.cs",
+      "offlineASha256": "be4cba08f43eab8feb080c6a8ef8ac8e5e756728623f6417cd54936663618503",
+      "integratedMainSha256": "60e42ec1b031607fdaf9d54182ee172a14101e6821e361bcbacade1498d94801",
+      "same": false,
+      "integrationRule": "Text equivalent after UTF-8 BOM/newline decoding; exact byte hashes differ. Preserve current main bytes; do not overwrite.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Blacksmith/BlacksmithEntity.cs",
+      "offlineASha256": "8c71dce33793cf574cbbf902cb25ca15cfa2e9ff50caa9cbceeecd58e1d02d35",
+      "integratedMainSha256": "8c71dce33793cf574cbbf902cb25ca15cfa2e9ff50caa9cbceeecd58e1d02d35",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs",
+      "offlineASha256": "8d5500534dec366df027010f420519129bf7536bf03d1026d4f5cbf3a9317606",
+      "integratedMainSha256": "8d5500534dec366df027010f420519129bf7536bf03d1026d4f5cbf3a9317606",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmith.cs",
+      "offlineASha256": "eecaa35beed99a5d2401be12ebd344cefccbf683308b0d168dc586eaceaf6203",
+      "integratedMainSha256": "eecaa35beed99a5d2401be12ebd344cefccbf683308b0d168dc586eaceaf6203",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmithUpgrade.cs",
+      "offlineASha256": "7e1f3e34bda9c6d784fae5e1dccae2584bb501bb652a74d9d33146530929e055",
+      "integratedMainSha256": "7e1f3e34bda9c6d784fae5e1dccae2584bb501bb652a74d9d33146530929e055",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Blacksmith/VM/VMBlacksmith.cs",
+      "offlineASha256": "2a0cef798f80d787d8fae3899d1e36ad029b5455ec96ab5d3bb8d78cb53483b0",
+      "integratedMainSha256": "2a0cef798f80d787d8fae3899d1e36ad029b5455ec96ab5d3bb8d78cb53483b0",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Building/BuildingEntity.cs",
+      "offlineASha256": "3aada07b31ca19db6d23e9fcd073843005918a53ff4a4094fe19639c63a35d17",
+      "integratedMainSha256": "3aada07b31ca19db6d23e9fcd073843005918a53ff4a4094fe19639c63a35d17",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Building/BuildingPresentation.cs",
+      "offlineASha256": "fd82aee0e3d879afafa73bb7a60d2ec0764c717d5f2276c332dcdf726efc4a61",
+      "integratedMainSha256": "fd82aee0e3d879afafa73bb7a60d2ec0764c717d5f2276c332dcdf726efc4a61",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Building/BuildingRepairButtonPress.cs",
+      "offlineASha256": "4344c14f2fe18373e00afd9c5d7256691ca6c3c339c51aba364a18db5a91d2c7",
+      "integratedMainSha256": "4344c14f2fe18373e00afd9c5d7256691ca6c3c339c51aba364a18db5a91d2c7",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Building/BuildingRepairRequest.cs",
+      "offlineASha256": "e5e49f908770ef1bf49a76edf9989b24c3b9abab17ec0ffe3e2e5476620a4879",
+      "integratedMainSha256": "e5e49f908770ef1bf49a76edf9989b24c3b9abab17ec0ffe3e2e5476620a4879",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Building/BuildingService.cs",
+      "offlineASha256": "87ecb938c56de3a9ca2a2f64c55b741db8d5d4aa1f8688df6babcbf00261e118",
+      "integratedMainSha256": "87ecb938c56de3a9ca2a2f64c55b741db8d5d4aa1f8688df6babcbf00261e118",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Building/BuildingSystem.Repair.cs",
+      "offlineASha256": "9bce6143f0d2954b6fe8880c35fa96cb860619d3fca3fa6294a36ee94b096426",
+      "integratedMainSha256": "28ffcbc01aefa58cea642d262786eaf4e73a0b88bfa1946452458bd43353b23d",
+      "same": false,
+      "integrationRule": "Text equivalent after UTF-8 BOM/newline decoding; exact byte hashes differ. Preserve current main bytes; do not overwrite.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Building/BuildingSystem.cs",
+      "offlineASha256": "44e6cb4ff8743d60e70041749ae31197d7f7a130cb6ecc4b08c780aa8c26fe4f",
+      "integratedMainSha256": "44e6cb4ff8743d60e70041749ae31197d7f7a130cb6ecc4b08c780aa8c26fe4f",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Building/UI/UIBuilding.cs",
+      "offlineASha256": "cd5655e18556b5024a5550b65829b024b8672940a694333a7867777f39babe30",
+      "integratedMainSha256": "cd5655e18556b5024a5550b65829b024b8672940a694333a7867777f39babe30",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Building/UI/UIBuildingFormula.cs",
+      "offlineASha256": "cb46f6b5dc564978df97bf348a76474a09ffee562f840267b79aba9815ff85ca",
+      "integratedMainSha256": "cb46f6b5dc564978df97bf348a76474a09ffee562f840267b79aba9815ff85ca",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Building/UI/UIBuildingRepairBubble.cs",
+      "offlineASha256": "33e69182d8b61e7b22469d01b32f195d68df4c263f78d4b9d28e36348af8e283",
+      "integratedMainSha256": "33e69182d8b61e7b22469d01b32f195d68df4c263f78d4b9d28e36348af8e283",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Building/UI/UIBuildingRepairConfirm.cs",
+      "offlineASha256": "edf27dd854dc5a0142efac8e694b9bb084ee46c562c3b7dcbcf28fabf8e35534",
+      "integratedMainSha256": "edf27dd854dc5a0142efac8e694b9bb084ee46c562c3b7dcbcf28fabf8e35534",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Building/UI/UIBuildingRepairEntries.cs",
+      "offlineASha256": "916b894adb01fa7f14e47429abf42dc2ed1f81dc7dee32e255a725671cb0a61c",
+      "integratedMainSha256": "916b894adb01fa7f14e47429abf42dc2ed1f81dc7dee32e255a725671cb0a61c",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Building/VM/VMBuilding.cs",
+      "offlineASha256": "fe3e699cd361eccf0043f2e6803850a1833e62415aa9765d779be1520c8a57e4",
+      "integratedMainSha256": "fe3e699cd361eccf0043f2e6803850a1833e62415aa9765d779be1520c8a57e4",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Building/VM/VMBuildingFormula.cs",
+      "offlineASha256": "2f12836d6d441bd570385fb7ba946c30c2c003721943fabdd7b34b1b034fda26",
+      "integratedMainSha256": "2f12836d6d441bd570385fb7ba946c30c2c003721943fabdd7b34b1b034fda26",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Building/VM/VMBuildingRepairBubble.cs",
+      "offlineASha256": "1d4dda5c7771adac099944746585a4696fba0e4ad6f890189592ad443848d18f",
+      "integratedMainSha256": "1d4dda5c7771adac099944746585a4696fba0e4ad6f890189592ad443848d18f",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Building/VM/VMBuildingRepairConfirm.cs",
+      "offlineASha256": "688fdfe5af6eae9f2a84a0a090a4032f61c6851c548d63a36eca39fe2a371e39",
+      "integratedMainSha256": "688fdfe5af6eae9f2a84a0a090a4032f61c6851c548d63a36eca39fe2a371e39",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Building/VM/VMBuildingRepairEntries.cs",
+      "offlineASha256": "f8fac9c7556bd154d278aac2f67609bda7a5189c8f477fb511420af07dae88c1",
+      "integratedMainSha256": "f8fac9c7556bd154d278aac2f67609bda7a5189c8f477fb511420af07dae88c1",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeRuntime.cs",
+      "offlineASha256": "eb98c9fd6782fc6a875213bea8816991dbff6751d772176153df34de34d5a0a6",
+      "integratedMainSha256": "eb98c9fd6782fc6a875213bea8816991dbff6751d772176153df34de34d5a0a6",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeSystem.Settlement.cs",
+      "offlineASha256": "abe0f2e157792c262f9ab3252855cafae75208f9912cfe494bba19687b5b9771",
+      "integratedMainSha256": "abe0f2e157792c262f9ab3252855cafae75208f9912cfe494bba19687b5b9771",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeSystem.cs",
+      "offlineASha256": "92545ea40a5d691f683c0258d848cf9974c087e9e7210c90fab03493637cfdf6",
+      "integratedMainSha256": "92545ea40a5d691f683c0258d848cf9974c087e9e7210c90fab03493637cfdf6",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeVillageEntity.Dungeon.cs",
+      "offlineASha256": "dca427bf7e4072261e98854afdae8048addedc22eac0acfe835bcc4017e2e704",
+      "integratedMainSha256": "e9ec11f42a318ff0e423ce95fd283dfd864317a4e6284e803f7017799b63ac25",
+      "same": false,
+      "integrationRule": "Use the existing main integrated source; this document is not permission to overwrite shared files from A.",
+      "utf8TextEquivalent": false
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeVillageEntity.Hospital.cs",
+      "offlineASha256": "2a4188e39e7d207868702c88d93d881f2e66e406694e8c060f90a0d4742dbc49",
+      "integratedMainSha256": "2a4188e39e7d207868702c88d93d881f2e66e406694e8c060f90a0d4742dbc49",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeVillageEntity.Inn.cs",
+      "offlineASha256": "b69c0fca6e59bae33ae5227e0db134dfe78c2c66b10a2d888e87c9159bd00a75",
+      "integratedMainSha256": "b9cf3954795c1168d63ec6096fb223f74d2ae9d7176c97a657998d68fce977d8",
+      "same": false,
+      "integrationRule": "Text equivalent after UTF-8 BOM/newline decoding; exact byte hashes differ. Preserve current main bytes; do not overwrite.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs",
+      "offlineASha256": "1480bb4663fb1f532e9f1145d3d16d88baed786cc32644da78a167d0a543f0a1",
+      "integratedMainSha256": "4f38b63fa542d732249575093ecae7515f9d0573330a0d18c4062eb50fe77ebe",
+      "same": false,
+      "integrationRule": "Use the existing main integrated source; this document is not permission to overwrite shared files from A.",
+      "utf8TextEquivalent": false
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/HomeVillageRuntime.cs",
+      "offlineASha256": "c313073d15484616f17fa6d21fa7e9d5982e24d89ca66b439da12e67b79f6755",
+      "integratedMainSha256": "c313073d15484616f17fa6d21fa7e9d5982e24d89ca66b439da12e67b79f6755",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/Scene/HomeBuildingWorldView.cs",
+      "offlineASha256": "43ece4a03ac63176f14832538e19837c1533218ff48fb09c53644e5b77364975",
+      "integratedMainSha256": "43ece4a03ac63176f14832538e19837c1533218ff48fb09c53644e5b77364975",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/Scene/HomeOpeningScene.cs",
+      "offlineASha256": "eaa4ef7b615d2e9b76d0e7e4bc677959b2ce50eba29e1d176b93baaa855dbda9",
+      "integratedMainSha256": "eaa4ef7b615d2e9b76d0e7e4bc677959b2ce50eba29e1d176b93baaa855dbda9",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/Scene/HomeScene.cs",
+      "offlineASha256": "b21a7c0851c32a9c46ff82fba3d3473bb4521bf1eada7cea4b3512b344a58be5",
+      "integratedMainSha256": "b21a7c0851c32a9c46ff82fba3d3473bb4521bf1eada7cea4b3512b344a58be5",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/Scene/HomeSceneInput.cs",
+      "offlineASha256": "14cd7182aad21a2e50d5f218ee1999535e401d5597783cd13348d35ae0bf3701",
+      "integratedMainSha256": "14cd7182aad21a2e50d5f218ee1999535e401d5597783cd13348d35ae0bf3701",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/UI/UIHomeBuildingEntries.cs",
+      "offlineASha256": "ec7aa35698b4fd38ca9d4a240f9d77170a861320caf8e62807528c1298a9b597",
+      "integratedMainSha256": "ec7aa35698b4fd38ca9d4a240f9d77170a861320caf8e62807528c1298a9b597",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/UI/UIHomeSettlement.cs",
+      "offlineASha256": "cd8eb4b71ce9e3e83bbb187a4aaafe88fa993ac26eb1b0c914f535b64b6a1845",
+      "integratedMainSha256": "cd8eb4b71ce9e3e83bbb187a4aaafe88fa993ac26eb1b0c914f535b64b6a1845",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/UI/UIHomeSettlementUpgrade.cs",
+      "offlineASha256": "e66f71103b3667d67dba87d3f04273abaa8d406db7bb773af445055c34e2ea58",
+      "integratedMainSha256": "e66f71103b3667d67dba87d3f04273abaa8d406db7bb773af445055c34e2ea58",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/VM/VMHomeBuildingEntries.cs",
+      "offlineASha256": "3360ca068850bd912e5451aff1977a71ad5c31de6e4e5aeb0c4b85ee7eb73dda",
+      "integratedMainSha256": "3360ca068850bd912e5451aff1977a71ad5c31de6e4e5aeb0c4b85ee7eb73dda",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/VM/VMHomeSettlement.cs",
+      "offlineASha256": "649ebfa4b59d54f1d940d98ca58b5132447fe26ae837d89b5849629d5e147054",
+      "integratedMainSha256": "649ebfa4b59d54f1d940d98ca58b5132447fe26ae837d89b5849629d5e147054",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Home/VM/VMHomeSettlementUpgrade.cs",
+      "offlineASha256": "de5cc8f3c6f6142d9544cec6ba9b9f0c269845c697fdb32c2440d1f6cce51979",
+      "integratedMainSha256": "de5cc8f3c6f6142d9544cec6ba9b9f0c269845c697fdb32c2440d1f6cce51979",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Task/VillageTaskObservations.cs",
+      "offlineASha256": "ab5d88875f2e88cc1d48366fa666ee2783b7e3e6dff39c165b7dc18ad02a9e9a",
+      "integratedMainSha256": "ab5d88875f2e88cc1d48366fa666ee2783b7e3e6dff39c165b7dc18ad02a9e9a",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "tools/building-system/logic/SourceBuildingParticle.shader",
+      "offlineASha256": "2e9a0955379cb20ac6c65b4df004e9f515df9a5ea4f0cfe5d73b51caa4700fb8",
+      "integratedMainSha256": "2e9a0955379cb20ac6c65b4df004e9f515df9a5ea4f0cfe5d73b51caa4700fb8",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    },
+    {
+      "path": "tools/building-system/logic/building-shader-audit.json",
+      "offlineASha256": "e18858032eebd74e4e6c6bf96c6be0778aba236ebab5dbe9322287616e21c203",
+      "integratedMainSha256": "e18858032eebd74e4e6c6bf96c6be0778aba236ebab5dbe9322287616e21c203",
+      "same": true,
+      "integrationRule": "Matching source bytes at read-only capture.",
+      "utf8TextEquivalent": true
+    }
+  ],
+  "readOnlyConsumerReferences": [
+    {
+      "mainPath": "client/Assets/Scripts/Systems/Battle/BattleDeploymentEntity.cs",
+      "sha256": "7fb32b7dc05c74e975eb054c7107de9f8e5b4dfd131e047da229d208f078026c"
+    },
+    {
+      "mainPath": "client/Assets/Scripts/Systems/Battle/BattleEntryEntity.cs",
+      "sha256": "da256d973fc012cb8648b3501999befc01fe67b4b57aba069abddaf9e6958d78"
+    },
+    {
+      "mainPath": "client/Assets/Scripts/Systems/Tax/UI/UIHomeTax.cs",
+      "sha256": "8580d9c394c07c5814ee18234f40bb9dc6b8e4a5904606863a26e74d59cf649f"
+    },
+    {
+      "mainPath": "client/Assets/Scripts/Systems/Inn/InnEntity.cs",
+      "sha256": "3dec74d5a4924d06982d9daeaebdea6ad61495f62e7bbff2589ba16f95489513"
+    },
+    {
+      "mainPath": "client/Assets/Scripts/Systems/Hospital/HospitalEntity.cs",
+      "sha256": "5a5a5579781bbe8154e613cd91ff0cfe0013513f9ced3ee48421b1c19249ebda"
+    }
+  ],
+  "installedConfigReadOnlyInventory": [
+    {
+      "path": "client/Assets/Data/Jsons/Excels/HomeBuildingConfig.bytes",
+      "sha256": "8605f9fde7b08cbc33ab4f40fdc3dc3e13619af165d38e586ebd96c1129101eb",
+      "rows": 6,
+      "schema": [
+        "ID",
+        "FeatureID",
+        "NameTextID",
+        "NpcNameTextID",
+        "InitialModel",
+        "EntryGuideID",
+        "ConversationID"
+      ]
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/HomeBuildingLevelConfig.bytes",
+      "sha256": "1ed42ffb3d488975f5fbc0e5d082b6c5ad93bc8cb3997ec402f359621501d090",
+      "rows": 464,
+      "schema": [
+        "ID",
+        "BuildingID",
+        "Level",
+        "Power",
+        "Model",
+        "BuildSeconds",
+        "PricePercent",
+        "CutSeconds",
+        "Capacity",
+        "JumpGuideID",
+        "ReviveSeconds",
+        "ReviveHealthPercent",
+        "NormalFormula",
+        "PopupDelayMilliseconds"
+      ]
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/HomeBuildingFormulaConfig.bytes",
+      "sha256": "13764c9ae456b379d9e55fc37dc072725ae6c600e6cb23edfdf721439cd4082d",
+      "rows": 126,
+      "schema": [
+        "ID",
+        "NameTextID",
+        "IconPath",
+        "OriginalWidth",
+        "OriginalHeight",
+        "OffsetX",
+        "OffsetY",
+        "PackedWidth",
+        "PackedHeight"
+      ]
+    },
+    {
+      "path": "client/Assets/Data/Jsons/Excels/HomeSettlementConfig.bytes",
+      "sha256": "16fd26bb8667a1cc836a95740b786196a7b507bf121fe2f00aac206e44fae57c",
+      "rows": 39,
+      "schema": [
+        "ID",
+        "NameTextID",
+        "RequiredTaskID",
+        "RequiredBossID",
+        "CostItemID",
+        "Cost",
+        "NamePath",
+        "RankPath",
+        "RankLevelPath",
+        "Benefit1Path",
+        "Benefit1TextID",
+        "Benefit2Path",
+        "Benefit2TextID",
+        "Benefit3Path",
+        "Benefit3TextID",
+        "DeployHero",
+        "RequiredBossConditionTextID",
+        "Tax",
+        "HeroInitLevel",
+        "HeroMaxLevel",
+        "SupplyMax",
+        "AdventureTeamNum",
+        "Goods",
+        "UnlockDescriptionTextIDs"
+      ]
+    }
+  ],
+  "nativeEvidence": "BUILDING-NATIVE-R02-READBACK.json",
+  "historicalEvidenceNotFinal": {
+    "detachedRuleReportRows": 210,
+    "naturalTransactionAuditChecks": 15,
+    "independentFinalSignatures": false
+  }
+}

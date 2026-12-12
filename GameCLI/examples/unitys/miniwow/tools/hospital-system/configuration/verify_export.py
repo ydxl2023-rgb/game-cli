@@ -67,7 +67,16 @@ def workbook_rows(book, name):
                 continue
             value = cell.value
             assert not isinstance(value, str) or not value.startswith('='), (name, row[0].value, field)
-            if value is None:
+            if kind == 'List<int>':
+                if value is None:
+                    value = []
+                else:
+                    raw = str(value).strip()
+                    assert re.fullmatch(r'\{\s*(?:[+-]?\d+(?:\s*,\s*[+-]?\d+)*)?\s*\}', raw), (
+                        'invalid source integer list', name, row[0].value, field, value)
+                    content = raw[1:-1].strip()
+                    value = [int(item.strip()) for item in content.split(',')] if content else []
+            elif value is None:
                 if kind == 'string':
                     value = '' if cell.data_type == 'inlineStr' else None
                 else:
@@ -189,6 +198,7 @@ def verify(directory):
             'PricePercent': effect['PricePct'], 'CutSeconds': effect['CutCdSec'],
             'Capacity': effect['PeopleNum'], 'JumpGuideID': raw['JumpType'],
             'ReviveSeconds': 0, 'ReviveHealthPercent': 0,
+            'NormalFormula': [], 'PopupDelayMilliseconds': raw['PopupInterfaceDelayTime'],
         }
         assert level == expected, ('original level mismatch', level_id)
         assert level['BuildSeconds'] == 0 and level['Capacity'] == 3

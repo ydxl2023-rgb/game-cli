@@ -1,0 +1,301 @@
+{
+  "scope": "Exact original statistics resource/geometry repair plus shared random head/status/statistics-button consumers; no game rules or SyncSprite changes",
+  "sourceCatalog": {
+    "path": "D:/sv_client/miniwow-parallel-battle-20261211/GameCLI/examples/unitys/miniwow/tools/battle-system/config/settlement-ui-source.json",
+    "sha256": "7dcb029b75147a2a858666f4685d1256aa47ca2a38591b38a3c698d40ba758e9"
+  },
+  "imageCatalog": {
+    "path": "D:/sv_client/miniwow-parallel-battle-20261211/GameCLI/examples/unitys/miniwow/tools/battle-system/config/settlement-image-imports.json",
+    "sha256": "6b567a2feaa5fee07424c750169d91ed304640e74883cde7871e83bac413251e",
+    "count": 89
+  },
+  "packages": [
+    {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/extracted-resources/assets/data/ui/atlas/common/common_fui.bytes",
+      "sha256": "0224d5e27c5834aa0f0c72c6d5aeb031e75a800137bfc93734bae16229838202",
+      "packageID": "g1d8o2bx"
+    },
+    {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/extracted-resources/assets/data/ui/atlas/groupbattle/groupbattle_fui.bytes",
+      "sha256": "eda99eeb4a59c3673af762d5a4c9825ff4d8ce3bed8aca379213a8c53847015a",
+      "packageID": "e7vj4cmj"
+    },
+    {
+      "path": "D:/sv_client/miniwow-parallel-battle-20261211/GameCLI/examples/unitys/miniwow/tools/battle-system/config/recovery/extracted-resources/assets/data/ui/atlas/dungeon/dungeon_fui.bytes",
+      "sha256": "57e21c7bbc074b81fec5ee1b309f8387a4119a6a6eb07a62dd045c57f6df593a",
+      "packageID": "4roaginu"
+    }
+  ],
+  "decoder": {
+    "path": "D:/sv_client/miniwow-parallel-battle-20261211/GameCLI/examples/unitys/miniwow/tools/opening/audit_original_ui.py",
+    "sha256": "1efa22e6015d42cc0bfeba647ede316bf46090e7ee8cf61e7954d7ae20b164d9",
+    "semantics": "generic kind9/button block6 reads title/selectedTitle/icon/selectedIcon strings; no FGUI hit/layout inference"
+  },
+  "buttonOverrides": [
+    {
+      "component": "OverviewTeamCom",
+      "child": "DetailBtn",
+      "id": "n82_gbud",
+      "values": [
+        null,
+        null,
+        "ui://g1d8o2bxsp6dbk34pc",
+        null
+      ],
+      "sourcePackage": "e7vj4cmj"
+    },
+    {
+      "component": "TeamSettleCom",
+      "child": "statisticBtn",
+      "id": "n72_sp6d",
+      "values": [
+        null,
+        null,
+        "ui://g1d8o2bxsp6dbk34pc",
+        null
+      ],
+      "sourcePackage": "e7vj4cmj"
+    },
+    {
+      "component": "GroupBattleOverviewPage",
+      "child": "ReturnBtn",
+      "id": "n104_gbud",
+      "values": [
+        "返回村庄",
+        null,
+        null,
+        null
+      ],
+      "sourcePackage": "e7vj4cmj"
+    },
+    {
+      "component": "GroupBattleOverviewPage",
+      "child": "ReturnBtn2",
+      "id": "n109_10fy4",
+      "values": [
+        "返回村庄",
+        null,
+        null,
+        null
+      ],
+      "sourcePackage": "e7vj4cmj"
+    },
+    {
+      "component": "GroupBattleOverviewPage",
+      "child": "TryBtn",
+      "id": "n105_gbud",
+      "values": [
+        "再次尝试",
+        null,
+        null,
+        null
+      ],
+      "sourcePackage": "e7vj4cmj"
+    },
+    {
+      "component": "GroupBattleOverviewPage",
+      "child": "NextBtn",
+      "id": "n108_oaew",
+      "values": [
+        "下一关",
+        null,
+        null,
+        null
+      ],
+      "sourcePackage": "e7vj4cmj"
+    },
+    {
+      "component": "BattleDataStatisticPage",
+      "child": "closeBtn",
+      "id": "n6_sp6d",
+      "values": [
+        null,
+        null,
+        "ui://g1d8o2bxq2mybk3406",
+        null
+      ],
+      "sourcePackage": "4roaginu"
+    }
+  ],
+  "bars": [
+    {
+      "path": "Assets/Data/Widgets/Battle/Settlement/fight_bg_41.png",
+      "sha256": "17387ac44898009ce97140729375a525c2e1129bc3b42367d94e3f970da0bb0a",
+      "metaSha256": "ff903481bf03886d671623da6332225993959ff97ff8d3081004091f5a0d6d09",
+      "guid": "6ce79967f7d509643906a5dbd5e7533b",
+      "size": [
+        321,
+        15
+      ],
+      "pixelSha256": "b9e01b49b393cae343b2299bd5ec8a2c3ef455e7a48ff1174b34badfa512214c"
+    },
+    {
+      "path": "Assets/Data/Widgets/Battle/Settlement/fight_bg_42.png",
+      "sha256": "e858fe7d5d3da82a2def4d3d959ef85096cb2245e169b95d331ab0124a66b60d",
+      "metaSha256": "384378858a92f66d3eb0f8fd4f0e2f9ee230f51e728cfa926d26129bc94faeb7",
+      "guid": "60cf25d205b88424197b09eb141de3ad",
+      "size": [
+        321,
+        15
+      ],
+      "pixelSha256": "ed5e13fc0cc9a57838687b9f69b1ce7bd497abe53c2a3bf09b8e7ae9929d8347"
+    },
+    {
+      "path": "Assets/Data/Widgets/Battle/Settlement/fight_bg_43.png",
+      "sha256": "dcf75a748c2b37ff9f64463cc9ad7c173d47955797234b259c30fde00160ddff",
+      "metaSha256": "9b60eace1789b4e3004c77eb474603a81c18134a16fed0c79a5ab1af66828613",
+      "guid": "3a999dfdbe85b98449f21bc5f14cef27",
+      "size": [
+        321,
+        15
+      ],
+      "pixelSha256": "b5ddc6709318b2c0844f46d451e7a5ebef7c118f1a7f369bde0525e9c6b5777d"
+    }
+  ],
+  "statuses": [
+    {
+      "path": "Assets/Data/Widgets/Battle/Settlement/fight_bg_17.png",
+      "sha256": "91c7a986748f4545dd6ab166a7fa3075f68db6f7625fe33654c3a228534b6a0e",
+      "metaSha256": "45a0602f067d1f221927a2ac83d1b2cc9d565d41c73517084c4d59cb1b12aa09",
+      "guid": "392dc296fd31df640b6e03ce31415789",
+      "size": [
+        49,
+        30
+      ],
+      "pixelSha256": "1b935aaa15784fb088b42670841431f2a06b48fe04981d5ef51710bcb10ad901"
+    },
+    {
+      "path": "Assets/Data/Widgets/Battle/Settlement/fight_bg_20.png",
+      "sha256": "65224599f04b337eb2d3280c5ea62006134eb34ed11ebdea19fbd0a6354df6ff",
+      "metaSha256": "6e94572bddcf20bb10f45ce455f1128d23d32da9f50d1dba888811a35ec0fbeb",
+      "guid": "60595154449733044920bbbc39a3db1a",
+      "size": [
+        49,
+        30
+      ],
+      "pixelSha256": "beb47b246af291c129b2901a45f802bbdb2b51bb635000d8d5ba9ae33d2150b0"
+    },
+    {
+      "path": "Assets/Data/Widgets/Battle/Settlement/fight_bg_20_0.png",
+      "sha256": "630e9369f395fc474d3238fdfeebad1be62c1d3550b5b6ab38edc10969ff2f10",
+      "metaSha256": "ddada378956a900148222f6c85fad79aa227d2f4b3da3500832823efab8a3f1f",
+      "guid": "c4c0e5fa21f475e488f5bc8234205619",
+      "size": [
+        49,
+        30
+      ],
+      "pixelSha256": "fc3fc1f0d4e5568d2ad5c63f0adf2e27dc871a507b2700bd1caafeb8dd53960c"
+    }
+  ],
+  "buttons": [
+    {
+      "path": "Assets/Data/Widgets/Battle/Images/common_button_1.png",
+      "sha256": "003cbf2933c58949154a202f30eeac80f0f34822692e0c48b4acfef242e4f164",
+      "metaSha256": "2941b92926005e0c6abaa70967e221fffe3d83ce17ae42f8b811592370e0aae4",
+      "guid": "00bdf8a07b6d9054bb98b2e6cc3d455f",
+      "size": [
+        80,
+        85
+      ],
+      "pixelSha256": "6d0c64e594a1d8131779b5bfbf45dac706fde58420c6146e3a783928c1f5f99a",
+      "url": "ui://g1d8o2bxq2mybk3406",
+      "source": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/extracted-resources/fairygui/Common/images/common_button_1.png",
+      "sourceSha256": "003cbf2933c58949154a202f30eeac80f0f34822692e0c48b4acfef242e4f164",
+      "sourceMetadata": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/extracted-resources/fairygui/Common/images/common_button_1.json",
+      "sourceMetadataSha256": "5950702b3eb31f74fd94ebd17145af497411e6113b15768f12da06baf8ade9d5",
+      "aliasNote": "Reuse exact original existing Battle/Images GUID; no new texture or import. Shared Common/Icons same-name close is pixel-different and not overwritten."
+    },
+    {
+      "path": "Assets/Data/Widgets/Battle/Images/common_button_10_7.png",
+      "sha256": "b67f8a10269f27e56f133d977aba1c90a9d1a67f063c874c873de9beb7e8651a",
+      "metaSha256": "f63c800a6a38b2bf2e583fe9c4f52759c346abd64cff33e14ac6670d1f96d9c2",
+      "guid": "b92249041f95f8242b324e864f6716f7",
+      "size": [
+        44,
+        47
+      ],
+      "pixelSha256": "1b1ade8226bb294ce12dc18a7f374c980b2f2259bf9a808609150341493f2203",
+      "url": "ui://g1d8o2bxsp6dbk34pc",
+      "source": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/extracted-resources/fairygui/Common/images/common_button_10_7.png",
+      "sourceSha256": "b67f8a10269f27e56f133d977aba1c90a9d1a67f063c874c873de9beb7e8651a",
+      "sourceMetadata": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/extracted-resources/fairygui/Common/images/common_button_10_7.json",
+      "sourceMetadataSha256": "0b7bd11981fa586e5148c6cc47bffba63f1b6de097a05930dafb38a2afb11128",
+      "aliasNote": "Reuse exact original existing Battle/Images GUID; no new texture or import. Shared Common/Icons same-name close is pixel-different and not overwritten."
+    }
+  ],
+  "mask": {
+    "path": "Assets/Data/Widgets/Battle/Settlement/hero_head_01.png",
+    "sha256": "615d27faca940a369d4571d83ff749648c0c74301408f01eab56718be19bbc7a",
+    "metaSha256": "f52d293273716d1807612cc5e7a519270e0c2dc4493063a898e96b327c007917",
+    "guid": "7eac63cbc3b6ed344b2d0c3e9160a602",
+    "size": [
+      226,
+      226
+    ],
+    "pixelSha256": "e3d7a0d476355ca1f9bb7e51e12b3f089d62e3f3dbfdf1ab6043be98631e9a34"
+  },
+  "prefabs": [
+    {
+      "path": "Assets/Data/Widgets/Battle/Settlement/UIBattleRandomHero.prefab",
+      "guid": "984565e5d4eb10141a309902197b7dab",
+      "observedSha256": "6552e41b7000261f5235e369aa086076d788359cf23fa2b7ca121bef79cbe758",
+      "expected": {
+        "UIBattleRandomHero": 1
+      }
+    },
+    {
+      "path": "Assets/Data/Widgets/Battle/Settlement/UIBattleStatisticHero.prefab",
+      "guid": "aa1c195661856204cabd0407f1233e49",
+      "observedSha256": "6e1e3cf2a9d87480a853eb8a5afb3a3d85ed219a5d5b5a956633334e7a898ba7",
+      "expected": {
+        "UIBattleStatisticHero": 1
+      }
+    },
+    {
+      "path": "Assets/Data/Widgets/Battle/Settlement/UIBattleStatistics.prefab",
+      "guid": "90a851b58d30501499569f84fa5ffa8c",
+      "observedSha256": "9c70f3bb70affd98f6de8677173bcda2245fc41adfe4a85e00200a45bee945a5",
+      "expected": {
+        "UIBattleStatistics": 1,
+        "UIBattleStatisticHero": 1
+      }
+    },
+    {
+      "path": "Assets/Data/Widgets/Battle/Settlement/UIBattleRandomTeam.prefab",
+      "guid": "1412c999eb2ba30479b81382b4a1c423",
+      "observedSha256": "c98a38c84029c370a90902bf1f0006c4274816daa319cba21df4e5c188e9401b",
+      "expected": {
+        "UIBattleRandomTeam": 1,
+        "UIBattleRandomHero": 1
+      }
+    },
+    {
+      "path": "Assets/Data/Widgets/Battle/Settlement/UIBattleRandomOutcome.prefab",
+      "guid": "5b76ee2d0f26fb0448171c0547ca8456",
+      "observedSha256": "5443287f8672ba2f0237dfceb08c9fd1d50e953b1f446603cfc2d0a80ab88f1d",
+      "expected": {
+        "UIBattleRandomOutcome": 1,
+        "UIBattleRandomTeam": 1,
+        "UIBattleRandomHero": 1
+      }
+    },
+    {
+      "path": "Assets/Data/Widgets/Battle/UIFight.prefab",
+      "guid": "d898d1567ff28f34db8c35e494ff9be1",
+      "observedSha256": "a83dba941caaf0d5e7481db54ce773a5aa3c638c43c1cfa15592d2ed5290bc8d",
+      "expected": {
+        "UIBattleStatistics": 1,
+        "UIBattleStatisticHero": 1,
+        "UIBattleRandomOutcome": 1,
+        "UIBattleRandomTeam": 1,
+        "UIBattleRandomHero": 1
+      }
+    }
+  ],
+  "geometry": {
+    "head": "after attaching actual Head under original n51 Mask, stretch anchors0..1, offsets0, localScale1; frame remains behind unchanged",
+    "bar": "actual Slider.fillRect parent isSlider, offsets0; preserve actual value and original ratio policy, no padded sizeDelta added to slider anchors",
+    "close": "keep authored Button rect80x85source, original CommonButton instance icon stretches inside, no new hit area"
+  },
+  "native": false
+}

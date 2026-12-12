@@ -1,0 +1,19 @@
+{
+  "url": "https://raw.githubusercontent.com/Unity-Technologies/UnityCsReference/2022.3/Modules/ParticleSystem/ScriptBindings/ParticleSystemRenderer.bindings.cs",
+  "sha256": "59b9b87426181d6bc9ac3e9802602ac114ca31daa67e59e17a2d4791d1e9b2c5",
+  "matches": [
+    {
+      "name": "extern public void BakeMesh",
+      "line": 70
+    },
+    {
+      "name": "GetActiveVertexStreams",
+      "line": 126
+    },
+    {
+      "name": "SetActiveVertexStreams",
+      "line": 124
+    }
+  ],
+  "observedContract": "BakeMesh bool overload maps useTransform into BakeRotationAndScale, then calls the native options overload. Active stream APIs use native renderer stream binding separately."
+}

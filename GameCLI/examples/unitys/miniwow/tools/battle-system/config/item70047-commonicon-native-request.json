@@ -1,0 +1,252 @@
+{
+  "scope": "Exact2 original70047 generic icon Native imports; A after R lease, existing prepared PNGs reused, no new recovery or author framework.",
+  "itemId": 70047,
+  "requestSource": {
+    "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\config\\reward-resource-request.json",
+    "exists": true,
+    "sha256": "d4b2eb7186c2c94d39ee00bbfbdb9f4e64fe3413a5c617fd011bfbf564f7b106"
+  },
+  "originalItemSource": {
+    "Icon": "ui://CommonIcon/big_key",
+    "SmallIcon": "ui://CommonIcon/small_key",
+    "packageId": "p5rgfp2d",
+    "itemIdInPackage": "kndz1geiuwo",
+    "croppedSource": {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\extracted-resources\\fairygui\\CommonIcon\\big_key.png",
+      "exists": true,
+      "sha256": "74a908cda89d2272b191862feef496eedae842aca7e7f5b5bf46321d1eb65b57"
+    },
+    "croppedPngSize": [
+      85,
+      106
+    ],
+    "atlasOffset": [
+      37,
+      24
+    ],
+    "preparedPaddedOriginalSize": [
+      154,
+      157
+    ],
+    "prepared": {
+      "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\config\\prepared-icons\\big_key.png",
+      "exists": true,
+      "sha256": "ace98f3321214fc8078203c58c45bdc439186ced1d3fd7ada60797587244d1a0"
+    }
+  },
+  "targetFormalItem": {
+    "ID": 70047,
+    "NameTextID": 370237,
+    "DescriptionTextID": 370238,
+    "IconSource": "ui://CommonIcon/big_key",
+    "IconPath": "Assets/Data/Widgets/Common/Icons/big_key.png",
+    "UseSeconds": 0,
+    "SmallIconPath": "Assets/Data/Widgets/Common/Icons/small_key.png",
+    "QualityFramePath": "Assets/Data/Widgets/Common/Icons/common_bg_24.png",
+    "SourceGuideID": 0,
+    "SourceTextID": 0,
+    "Tier": 0,
+    "Quality": 3
+  },
+  "formalItemConfig": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Jsons\\Excels\\HomeBuildingItemConfig.bytes",
+    "exists": true,
+    "sha256": "cc01d1a359fbb8e551d6ecd31be348aa7866a3ecb0fa307858c87e07b4d7b091"
+  },
+  "reuseNativeAuthor": {
+    "file": "client/Assets/Editor/MiniwowBattleSettlementSetup.cs",
+    "sha256": "93a78eb403fb84c68482c808e64aba8d826c9f1962d6e31c6adaabd7584e47d8",
+    "method": "Import(JToken)",
+    "boundary": "A routes the existing native import method/official asset API through its stopped Editor queue. This request does not authorize Play-only call guard bypass or alteration of frozen settlement image manifests.",
+    "importRows": [
+      {
+        "destination": "Assets/Data/Widgets/Common/Icons/big_key.png",
+        "output": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\config\\prepared-icons\\big_key.png"
+      },
+      {
+        "destination": "Assets/Data/Widgets/Common/Icons/small_key.png",
+        "output": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\config\\prepared-icons\\small_key.png"
+      }
+    ]
+  },
+  "nativeImporterSettings": {
+    "textureType": "Sprite",
+    "spriteImportMode": "Single",
+    "spritePixelsPerUnit": 100,
+    "mipmapEnabled": false,
+    "alphaIsTransparency": false,
+    "npotScale": "None",
+    "textureCompression": "Uncompressed",
+    "filterMode": "Bilinear",
+    "wrapMode": "Clamp",
+    "spriteBorder": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "spritePivot": [
+      0.5,
+      0.5
+    ],
+    "maxTextureSize": 2048,
+    "spriteMeshTypeSerializedValue": 1,
+    "meshSettingProvenance": "Match actual existing Reward_big_key.png.meta; do not copy its meta/GUID"
+  },
+  "existingIndependentFixedRewardBinding": {
+    "itemId": 70047,
+    "rewardIconKeysIndex": 1,
+    "spriteGuid": "c9ae14bd17d9adf41bce69906200b83e",
+    "nativeSprite": {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Widgets\\Battle\\Settlement\\Reward_big_key.png",
+      "exists": true,
+      "sha256": "ace98f3321214fc8078203c58c45bdc439186ced1d3fd7ada60797587244d1a0"
+    },
+    "samePreparedPixelSha256": "ace98f3321214fc8078203c58c45bdc439186ced1d3fd7ada60797587244d1a0"
+  },
+  "ruleUsage": {
+    "formalRuleFile": {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Jsons\\Excels\\FightRuleConfig.bytes",
+      "exists": true,
+      "sha256": "4ee0a988f98cb6a15a8133bc6d116a1b45a42ae49810e4dcee555df96e58d970"
+    },
+    "allCurrentRuleIds": [
+      101001,
+      101002,
+      101003,
+      101004,
+      201001,
+      201002,
+      101005,
+      101006,
+      101007,
+      101008,
+      101009,
+      101010,
+      101011,
+      101012
+    ],
+    "anyCurrentRulesGrant70047": [],
+    "newFixed5Through12Grant70047": []
+  },
+  "AProcedure": [
+    "Require stopped A-owned queue after current R lease; verify every exact original/prepared SHA and154x157 /48x48 original dimensions.",
+    "For these2 rows only, reuse existing Import native algorithm/official TextureImporter API; do not rerun unrelated full prefab authoring or open a new system.",
+    "Copy existing prepared PNG bytes to each absent formal destination. If either file exists with different pixels, reject overwrite; matching pixels may be natively reimported without GUID replacement.",
+    "AssetDatabase.ImportAsset ForceSynchronousImport, apply listed actual Import settings and TextureImporter.SaveAndReimport. Do not write asset/meta/YAML, copy Reward meta, recrop, resize or fabricate a generated image.",
+    "Load both formal IconPath/SmallIconPath through AssetDatabase.LoadAssetAtPath<Sprite>; require actual single sprites154x157 and48x48 plus exact PNG SHA. Record importer values and native generated GUIDs.",
+    "Require both new GUIDs mutually distinct and distinct from existing Reward_big_key GUID; prove Outcome70047 existing reward binding/GUID/pixels unchanged.",
+    "No source-table, formal-item paths, inventory, task/guide, stage unlock, reward or gameplay mutation. Current14Rules (including8 new fixed) grant70047 in0cases. Resource contract closure does not establish a new first-clear display defect."
+  ],
+  "notClaimed": [
+    "No import/Unity execution by B.",
+    "No new restoration: both padded prepared PNGs were already in prepared-icons and were only read/hash/pixel-checked.",
+    "No physical or player reward invented; fixed Reward_big_key binding was already valid."
+  ],
+  "imports": [
+    {
+      "formalField": "IconPath",
+      "originalUiUrl": "ui://p5rgfp2dkndz1geiuwo",
+      "packageId": "p5rgfp2d",
+      "itemIdInPackage": "kndz1geiuwo",
+      "originalMetadata": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\extracted-resources\\fairygui\\CommonIcon\\big_key.json",
+        "sha256": "a69c1d8bd62d28ab746c204bcf77bf4a5e9ae1ede31f3761fa9167b8fa13bc78"
+      },
+      "croppedSource": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\extracted-resources\\fairygui\\CommonIcon\\big_key.png",
+        "sha256": "74a908cda89d2272b191862feef496eedae842aca7e7f5b5bf46321d1eb65b57",
+        "dimensions": [
+          85,
+          106
+        ]
+      },
+      "spriteAtlasRect": [
+        995,
+        0,
+        85,
+        106
+      ],
+      "atlasOffset": [
+        37,
+        24
+      ],
+      "originalSize": [
+        154,
+        157
+      ],
+      "prepared": {
+        "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\config\\prepared-icons\\big_key.png",
+        "sha256": "ace98f3321214fc8078203c58c45bdc439186ced1d3fd7ada60797587244d1a0",
+        "dimensions": [
+          154,
+          157
+        ]
+      },
+      "pixelCheck": "Readonly RGBA equality against original cropped PNG at declared offset on declared transparent original-size canvas; no resize/repaint/recovery/write performed.",
+      "destination": "Assets/Data/Widgets/Common/Icons/big_key.png",
+      "destinationBefore": {
+        "exists": false,
+        "sha256": null
+      },
+      "importRow": {
+        "destination": "Assets/Data/Widgets/Common/Icons/big_key.png",
+        "output": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\config\\prepared-icons\\big_key.png"
+      }
+    },
+    {
+      "formalField": "SmallIconPath",
+      "originalUiUrl": "ui://p5rgfp2dkndz1geiuwp",
+      "packageId": "p5rgfp2d",
+      "itemIdInPackage": "kndz1geiuwp",
+      "originalMetadata": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\extracted-resources\\fairygui\\CommonIcon\\small_key.json",
+        "sha256": "4932328e03b491a04e3c75b54f01512135725af76dcf0e75837efcd506df0de1"
+      },
+      "croppedSource": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\extracted-resources\\fairygui\\CommonIcon\\small_key.png",
+        "sha256": "f09fc628357741714c6d24b658979b7a24c31bdab83493d7cc24d8bea1274a39",
+        "dimensions": [
+          40,
+          48
+        ]
+      },
+      "spriteAtlasRect": [
+        1225,
+        349,
+        40,
+        48
+      ],
+      "atlasOffset": [
+        4,
+        0
+      ],
+      "originalSize": [
+        48,
+        48
+      ],
+      "prepared": {
+        "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\config\\prepared-icons\\small_key.png",
+        "sha256": "1f145f31b5e41ff96a19961ccfd5658416223dc94d8704f84ab5132c6ee236b2",
+        "dimensions": [
+          48,
+          48
+        ]
+      },
+      "pixelCheck": "Readonly RGBA equality against original cropped PNG at declared offset on declared transparent original-size canvas; no resize/repaint/recovery/write performed.",
+      "destination": "Assets/Data/Widgets/Common/Icons/small_key.png",
+      "destinationBefore": {
+        "exists": false,
+        "sha256": null
+      },
+      "importRow": {
+        "destination": "Assets/Data/Widgets/Common/Icons/small_key.png",
+        "output": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\config\\prepared-icons\\small_key.png"
+      }
+    }
+  ],
+  "bothFormalPathsPreviouslyReferenced": {
+    "IconPath": "Assets/Data/Widgets/Common/Icons/big_key.png",
+    "SmallIconPath": "Assets/Data/Widgets/Common/Icons/small_key.png"
+  }
+}

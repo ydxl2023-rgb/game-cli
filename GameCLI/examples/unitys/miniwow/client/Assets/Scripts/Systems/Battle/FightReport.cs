@@ -39,6 +39,14 @@ public sealed class FightReport
     /// <summary>Village tax percentage frozen with this random attempt.</summary>
     public int taxRate { get; set; }
 
+    /// <summary>Frozen original settlement presentation and actual accepted team receipts.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public FightSettlementContext settlement { get; set; }
+
+    /// <summary>Original room resource frozen for this attempt; absent from legacy reports.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public string roomPath { get; set; }
+
     /// <summary>Selected stage configuration ID.</summary>
     public int stageId { get; set; }
 
@@ -187,7 +195,8 @@ public sealed class FightLane
         var identities = new HashSet<int>(GetMembers().Select(member => member.instanceId));
 
         return encounters.SelectMany(room => room.rounds).SelectMany(round => round.actions)
-            .Where(action => identities.Contains(action.casterId)).SelectMany(action => action.effects)
+            .SelectMany(action => action.effects.Where(effect =>
+                identities.Contains(effect.sourceId ?? action.casterId)))
             .SelectMany(effect => effect.targets).Sum(target => Math.Max(0, -target.delta));
     }
 }
@@ -195,6 +204,10 @@ public sealed class FightLane
 /// <summary>Battle-local identity, authored model and initial health.</summary>
 public sealed class FightParticipant
 {
+    /// <summary>Optional original revival choreography captured only for the current generic rule.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public Config.FightPlay rebirthPlayback { get; set; }
+
     /// <summary>Unique participant key within the battle.</summary>
     public int instanceId { get; set; }
 
@@ -273,6 +286,26 @@ public sealed class FightRound
 /// <summary>Ordered targets of a single damage or healing effect.</summary>
 public sealed class FightEffect
 {
+    /// <summary>Optional revival presentation owned by the revived participant at this ordered effect boundary.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public FightRevivePresentation revival { get; set; }
+
+    /// <summary>Whether this is the original direct impact rather than a nested state notification.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public bool? directHit { get; set; }
+
+    /// <summary>Effective source of periodic or reflected effects, absent when equal to the action caster.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public int? sourceId { get; set; }
+
+    /// <summary>Original skill-effect key, absent from reports recorded before generic effects.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public int? sourceEffectId { get; set; }
+
+    /// <summary>Recorded effect classification; old reports retain their signed-health interpretation.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public FightEffectKind? kind { get; set; }
+
     /// <summary>Original hit point shared by damage and its immediately following bounded heal.</summary>
     public int? hitIndex { get; set; }
 
@@ -280,9 +313,35 @@ public sealed class FightEffect
     public List<FightTarget> targets { get; set; } = new List<FightTarget>();
 }
 
+/// <summary>Detached optional choreography for one recorded revival of the actual participant.</summary>
+public sealed class FightRevivePresentation
+{
+    /// <summary>Battle-local identity of the revived character, independent of the outer action caster.</summary>
+    public int instanceId { get; set; }
+
+    /// <summary>Original configured choreography copied from the participant's frozen revival input.</summary>
+    public Config.FightPlay playback { get; set; }
+}
+
 /// <summary>Signed health change and resulting health of one target.</summary>
 public sealed class FightTarget
 {
+    /// <summary>Signed shield change, absent from legacy health-only reports.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public int? shieldDelta { get; set; }
+
+    /// <summary>Total shield after this effect, frozen independently of current configuration.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public int? shield { get; set; }
+
+    /// <summary>Ordered state changes caused at this effect boundary.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public List<FightBuffChange> buffs { get; set; }
+
+    /// <summary>Whether this effect was blocked by the recorded deterministic defensive chance.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public bool? blocked { get; set; }
+
     /// <summary>Recorded dodge with zero effective damage.</summary>
     public bool evaded { get; set; }
 
@@ -305,6 +364,22 @@ public sealed class FightTarget
 /// <summary>One attack and its post-action state. The lane definition identifies both combatants.</summary>
 public sealed class FightAction
 {
+    /// <summary>Original projectile path and timing snapshot; absent from previously recorded actions.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public Config.FightProjectile projectile { get; set; }
+
+    /// <summary>Actual ordered cast selectors, independent of before-hit state effects and their beneficiaries.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public List<int> selectorIds { get; set; }
+
+    /// <summary>Original skill identity; null retains legacy action interpretation.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public int? skillId { get; set; }
+
+    /// <summary>Action origin used by deterministic skill, combo, counter and state playback.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public FightActionKind? kind { get; set; }
+
     /// <summary>Original playback configuration key.</summary>
     public int playId { get; set; }
 
@@ -392,4 +467,216 @@ public sealed class FightAction
             previous = accumulated;
         }
     }
+}
+
+/// <summary>Health and state effect categories frozen by the generic local rules.</summary>
+public enum FightEffectKind
+{
+    /// <summary>Effective health or shield damage.</summary>
+    Damage,
+
+    /// <summary>Bounded restoration of living health.</summary>
+    Heal,
+
+    /// <summary>Shield creation or replacement.</summary>
+    Shield,
+
+    /// <summary>Buff addition, trigger, refresh or removal.</summary>
+    Buff,
+
+    /// <summary>State-only transition, including death cleanup.</summary>
+    State
+}
+
+/// <summary>Action origins retained for presentation without recomputing rules.</summary>
+public enum FightActionKind
+{
+    /// <summary>Configured basic attack.</summary>
+    Normal,
+
+    /// <summary>Configured active skill.</summary>
+    Skill,
+
+    /// <summary>Deterministically earned additional basic attack.</summary>
+    Combo,
+
+    /// <summary>Deterministically earned defensive reaction.</summary>
+    Counter,
+
+    /// <summary>Passive or turn-boundary state processing.</summary>
+    Buff
+}
+
+/// <summary>Original state-operation meanings, extended with an explicit stack refresh.</summary>
+public enum FightBuffOperation
+{
+    /// <summary>New state instance.</summary>
+    Add,
+
+    /// <summary>Existing state duration or stack count changed.</summary>
+    Refresh,
+
+    /// <summary>State executed its configured trigger.</summary>
+    Trigger,
+
+    /// <summary>State expired, was consumed, dispelled or cleared at death.</summary>
+    Remove
+}
+
+/// <summary>Frozen state transition consumed at the same boundary as the associated health or shield outcome.</summary>
+public sealed class FightBuffChange
+{
+    /// <summary>Original state classification used by frozen action restrictions.</summary>
+    public int state { get; set; }
+
+    /// <summary>Original state effect classification, including freeze when no particle is configured.</summary>
+    public int effectType { get; set; }
+
+    /// <summary>State visuals frozen with the report rather than read from current configuration.</summary>
+    public FightBuffPresentation presentation { get; set; }
+
+    /// <summary>Original Buff definition key.</summary>
+    public int buffId { get; set; }
+
+    /// <summary>Participant that originally applied this state.</summary>
+    public int sourceId { get; set; }
+
+    /// <summary>Operation applied to the recorded state.</summary>
+    public FightBuffOperation operation { get; set; }
+
+    /// <summary>Stack count after the operation, zero after removal.</summary>
+    public int stacks { get; set; }
+
+    /// <summary>Remaining own-turn boundaries, or zero for a non-round lifetime.</summary>
+    public int rounds { get; set; }
+
+    /// <summary>Original Buff playback key frozen for state visualization.</summary>
+    public int playId { get; set; }
+
+    /// <summary>Original Buff display key frozen for text and icon visualization.</summary>
+    public int showId { get; set; }
+
+    /// <summary>Remaining shield amount owned by this state.</summary>
+    public int shield { get; set; }
+}
+
+/// <summary>Original state presentation values frozen with a recorded operation.</summary>
+public sealed class FightBuffPresentation
+{
+    /// <summary>Original particle resource key resolved by the native resource manifest.</summary>
+    public string particle { get; set; }
+
+    /// <summary>Original attachment point classification.</summary>
+    public int point { get; set; }
+
+    /// <summary>Original local horizontal offset.</summary>
+    public float offsetX { get; set; }
+
+    /// <summary>Original local vertical offset.</summary>
+    public float offsetY { get; set; }
+
+    /// <summary>Original local depth offset.</summary>
+    public float offsetZ { get; set; }
+
+    /// <summary>Original playback behavior classification.</summary>
+    public int playType { get; set; }
+
+    /// <summary>Original attachment delay in seconds.</summary>
+    public float delay { get; set; }
+
+    /// <summary>Frozen translated display label.</summary>
+    public string label { get; set; }
+
+    /// <summary>Frozen icon resource path.</summary>
+    public string iconPath { get; set; }
+
+    /// <summary>Original display color.</summary>
+    public string color { get; set; }
+
+    /// <summary>Original display font size, zero for the existing default.</summary>
+    public int size { get; set; }
+
+    /// <summary>Original icon ordering key.</summary>
+    public int sort { get; set; }
+
+    /// <summary>Whether the original display shows state stacks.</summary>
+    public bool showStack { get; set; }
+
+    /// <summary>Whether the state is beneficial in its original definition.</summary>
+    public bool beneficial { get; set; }
+}
+
+/// <summary>Original battle outcome context captured from the actual entry and settlement boundaries.</summary>
+public sealed class FightSettlementContext
+{
+    /// <summary>Original battle-area identity.</summary>
+    public int areaId { get; set; }
+
+    /// <summary>Final original boss identity.</summary>
+    public int finalBossId { get; set; }
+
+    /// <summary>Stable localized original map label key.</summary>
+    public int mapNameTextId { get; set; }
+
+    /// <summary>Stable localized original stage label key.</summary>
+    public int stageNameTextId { get; set; }
+
+    /// <summary>Original failure-guide identity.</summary>
+    public int defeatGuideId { get; set; }
+
+    /// <summary>Actual exploration area captured on entry.</summary>
+    public int currentAreaId { get; set; }
+
+    /// <summary>Whether the real area-two unlock conditions were met on entry.</summary>
+    public bool area2Unlocked { get; set; }
+
+    /// <summary>Whether this actual attempt has first-failure feedback eligibility.</summary>
+    public bool firstFailed { get; set; }
+
+    /// <summary>Eligible original failure-tip identities captured from real state.</summary>
+    public List<int> eligibleFailTipIds { get; set; } = new List<int>();
+
+    /// <summary>Original failure-tip definitions frozen at entry.</summary>
+    public List<FightFailureTip> failTips { get; set; } = new List<FightFailureTip>();
+
+    /// <summary>Actual accepted team settlement receipts, populated only at the settlement boundary.</summary>
+    public List<FightTeamSettlement> teamResults { get; set; } = new List<FightTeamSettlement>();
+}
+
+/// <summary>Original failure guidance captured without consulting subsequently changed configuration.</summary>
+public sealed class FightFailureTip
+{
+    /// <summary>Original failure-tip key.</summary>
+    public int id { get; set; }
+
+    /// <summary>Stable localized title key.</summary>
+    public int titleTextId { get; set; }
+
+    /// <summary>Original icon resource path.</summary>
+    public string iconPath { get; set; }
+
+    /// <summary>Original eligibility condition classification.</summary>
+    public int conditionType { get; set; }
+
+    /// <summary>Original eligibility condition parameter.</summary>
+    public int conditionValue { get; set; }
+}
+
+/// <summary>Actual per-team random encounter receipts, detached from enemy-gold calculation inputs.</summary>
+public sealed class FightTeamSettlement
+{
+    /// <summary>One-based recorded team number.</summary>
+    public int laneNumber { get; set; }
+
+    /// <summary>Gross gold present in accepted actual income receipts.</summary>
+    public long grossGold { get; set; }
+
+    /// <summary>Net gold present in accepted actual income receipts.</summary>
+    public long netGold { get; set; }
+
+    /// <summary>Tax present in accepted actual income receipts.</summary>
+    public long taxGold { get; set; }
+
+    /// <summary>Actually granted items attributed to this team.</summary>
+    public List<FightReward> dropItems { get; set; } = new List<FightReward>();
 }

@@ -1,6 +1,6 @@
-using System.Linq;
 using Oathx.Widget;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>Original forge-upgrade result animation names shared with native authoring.</summary>
 public static class BlacksmithUpgradeAnimationNames
@@ -21,10 +21,14 @@ public sealed class UIBlacksmithUpgrade : UIWidget<VMBlacksmithUpgrade>
     [SerializeField]
     private Animation entrance;
 
+    /// <summary>Original building whose committed result owns this instance.</summary>
+    private int displayedBuildingId;
+
     /// <summary>Stops page-owned tracks before releasing its bindings.</summary>
     public override void Deactive()
     {
         entrance.Stop();
+        backdrop.presentationReady -= OnBackdropReady;
 
         base.Deactive();
     }
@@ -51,23 +55,27 @@ public sealed class UIBlacksmithUpgrade : UIWidget<VMBlacksmithUpgrade>
     }
 
     /// <summary>Projects the newly available formulas from the committed building-level boundary.</summary>
+    /// <param name="buildings">The unique building rule owner.</param>
+    /// <param name="buildingId">The original committed building.</param>
     /// <param name="previous">The exact successful input level.</param>
     /// <param name="current">The exact successful output level.</param>
     /// <returns>Whether the bound result accepted its projection.</returns>
-    public bool Invalidate(int previous, int current)
+    public bool Invalidate(BuildingEntity buildings, int buildingId, int previous, int current)
     {
         if (!vm)
             return false;
 
-        vm.PreviousLevel = string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_LEVEL), previous);
-        vm.NextLevel = string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_LEVEL), current);
+        displayedBuildingId = buildingId;
+        vm.PreviousLevel = BuildingPresentation.Title(buildingId, previous);
+        vm.NextLevel = BuildingPresentation.Title(buildingId, current);
         var entries = new VList<VMBlacksmithUpgradeEntry>();
-        foreach (var recipe in Config.Excel.blacksmithRecipeConfig.Values
-            .Where(row => row.Level > previous && row.Level <= current).OrderBy(row => row.ID))
+        foreach (int id in buildings.GetAddedNormalFormula(buildingId, previous, current))
         {
+            var formula = Config.Excel.homeBuildingFormulaConfig[id];
+
             var entry = new VMBlacksmithUpgradeEntry {
-                recipeId = recipe.ID,
-                Icon = recipe.IconPath
+                recipeId = id,
+                Icon = formula.IconPath
             };
 
             entries.Add(entry);
@@ -75,21 +83,11 @@ public sealed class UIBlacksmithUpgrade : UIWidget<VMBlacksmithUpgrade>
 
         if (vm.Recipes == null)
             vm.Recipes = entries;
-        else
+        else if (!SameEntries(entries))
         {
-            for (int index = 0; index < entries.Count; index++)
-            {
-                if (index == vm.Recipes.Count)
-                    vm.Recipes.Add(entries[index]);
-                else
-                {
-                    vm.Recipes[index].recipeId = entries[index].recipeId;
-                    vm.Recipes[index].Icon = entries[index].Icon;
-                }
-            }
-
-            while (vm.Recipes.Count > entries.Count)
-                vm.Recipes.RemoveAt(vm.Recipes.Count - 1);
+            vm.Recipes.Clear();
+            foreach (VMBlacksmithUpgradeEntry entry in entries)
+                vm.Recipes.Add(entry);
         }
 
         return true;
@@ -99,9 +97,37 @@ public sealed class UIBlacksmithUpgrade : UIWidget<VMBlacksmithUpgrade>
     /// <returns>Whether the result interaction was bound.</returns>
     protected override bool Bind()
     {
-        vm.CloseClick = Send<ReqBlacksmithUpgradeClose>;
+        vm.CloseClick = OnCloseClick;
 
         return true;
+    }
+
+    /// <summary>Compares actual typed formula rows without assuming VList exposes a generic enumerable.</summary>
+    /// <param name="entries">Exact committed difference in original source order.</param>
+    /// <returns>Whether the current initialized result already contains those exact identities.</returns>
+    private bool SameEntries(VList<VMBlacksmithUpgradeEntry> entries)
+    {
+        if (vm.Recipes.Count != entries.Count)
+            return false;
+
+        for (int index = 0; index < entries.Count; index++)
+        {
+            if (entries[index].recipeId != vm.Recipes[index].recipeId)
+                return false;
+        }
+
+        return true;
+    }
+
+    /// <summary>Returns the result to its owning building page.</summary>
+    /// <param name="button">Original empty-background control.</param>
+    /// <returns>Whether its fresh close intention was dispatched.</returns>
+    private bool OnCloseClick(Button button)
+    {
+        if (displayedBuildingId == 60002)
+            return Send(new ReqBlacksmithUpgradeClose());
+
+        return Send(new ReqBuildingResultClose());
     }
 
     /// <summary>Starts the original entrance at the first visible frame after capture.</summary>

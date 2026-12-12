@@ -26,6 +26,19 @@ public static class BattleLaneAnimationNames
 /// <summary>Runs one orthographic room, its actors and its independent report cursor.</summary>
 public sealed class BattleLaneView : MonoBehaviour
 {
+    /// <summary>Original HitPoint values indexing model-authored hit_1 through hit_3 mounts.</summary>
+    private enum HitMount
+    {
+        /// <summary>Original hit_1 ground mount.</summary>
+        Down,
+
+        /// <summary>Original hit_2 center mount.</summary>
+        Center,
+
+        /// <summary>Original hit_3 upper mount.</summary>
+        Up
+    }
+
     /// <summary>Effects owned by this lane without report or actor ownership.</summary>
     [SerializeField]
     private BattleLaneEffects effects;
@@ -77,6 +90,10 @@ public sealed class BattleLaneView : MonoBehaviour
     /// <summary>Original hit_2 mounts paired with the same model identities.</summary>
     [SerializeField]
     private Vector3[] buffPoints;
+
+    /// <summary>Original hit_3 positions in the same stable model order as the other authored mounts.</summary>
+    [SerializeField]
+    private Vector3[] upPoints;
 
 
 
@@ -225,6 +242,9 @@ public sealed class BattleLaneView : MonoBehaviour
     /// <summary>Recorded boss instances whose health is shown exclusively by the room HUD.</summary>
     private readonly HashSet<int> bossInstances = new HashSet<int>();
 
+    /// <summary>Recorded deaths already presented, retained until revival or the next enemy room.</summary>
+    private readonly HashSet<int> deadInstances = new HashSet<int>();
+
     /// <summary>Boss whose derived death presentation is still playing on this room's clock.</summary>
     private SkeletonAnimation dyingBoss;
 
@@ -299,6 +319,9 @@ public sealed class BattleLaneView : MonoBehaviour
     /// <summary>Whether the lane is settled.</summary>
     private bool finished;
 
+    /// <summary>Lane presentation multiplier, independent of any one actor's recorded frozen animation.</summary>
+    private int playbackSpeed = 1;
+
     /// <summary>Whether the source exit has reached its route-result notification.</summary>
     private bool outcomeReady;
 
@@ -310,6 +333,9 @@ public sealed class BattleLaneView : MonoBehaviour
 
     /// <summary>Source parallel movement, derived Boss birth and hold owned by this room.</summary>
     private Sequence entranceSequence;
+
+    /// <summary>Original optional revival timeline at the current ordered effect boundary.</summary>
+    private Sequence revivalSequence;
 
     /// <summary>Travel animation.</summary>
     private const string run = "run";
@@ -488,7 +514,7 @@ public sealed class BattleLaneView : MonoBehaviour
         if (finished)
             return;
 
-        if (roomSequence != null || entranceSequence != null)
+        if (roomSequence != null || entranceSequence != null || revivalSequence != null)
             return;
         if (roomPause > 0)
         {
@@ -518,12 +544,15 @@ public sealed class BattleLaneView : MonoBehaviour
             throw new System.InvalidOperationException("Battle action requires frozen playback data.");
 
         useSourceEffects = effects.Select(choreography, formation.members != null && formation.members.Count > 0);
-        if (choreography.NameTextID != 0)
+        if (action.kind == FightActionKind.Combo || action.kind == FightActionKind.Counter)
+            ShowNumber(action.casterId, action.kind == FightActionKind.Combo
+                ? BattleNumberKind.Combo : BattleNumberKind.Counter, string.Empty);
+        if (action.kind != FightActionKind.Buff && choreography.NameTextID != 0)
             ShowNumber(action.casterId, BattleNumberKind.SkillName,
                 string.Format(CommonText.Get(Config.Excel.TEXT_FIGHT_SKILL_NAME_FORMAT),
                     CommonText.Get(choreography.NameTextID)));
         var clip = striker.Skeleton.Data.FindAnimation(choreography.Clip);
-        if (clip != null)
+        if (clip != null && action.kind != FightActionKind.Buff)
         {
             activeAttack = striker.AnimationState.SetAnimation(0, choreography.Clip, false);
             activeAttack.Complete += OnAttackComplete;
@@ -533,6 +562,8 @@ public sealed class BattleLaneView : MonoBehaviour
         nextDamage = 0;
         castPlayed = false;
         sourceProjectilePlayed = false;
+        if (action.projectile != null && action.kind != FightActionKind.Buff)
+            QueueFrozenProjectiles();
         AdvanceAction(0);
     }
 
@@ -544,14 +575,16 @@ public sealed class BattleLaneView : MonoBehaviour
         if (closed)
             return false;
 
-        hero.timeScale = speed;
-        foreach (var actor in modelRoots.Keys)
-            if (actor)
-                actor.timeScale = speed;
+        playbackSpeed = speed;
+        foreach (var actor in actors)
+            if (actor.Value)
+                actor.Value.timeScale = effects.IsFrozen(actor.Key) ? 0 : speed;
         if (entranceSequence != null)
             entranceSequence.timeScale = speed;
         if (roomSequence != null)
             roomSequence.timeScale = speed;
+        if (revivalSequence != null)
+            revivalSequence.timeScale = speed;
         effects.SetPlaybackSpeed(speed);
 
         return true;
@@ -566,6 +599,7 @@ public sealed class BattleLaneView : MonoBehaviour
         bossHealthChanged = null;
         entranceSequence?.Kill(false);
         roomSequence?.Kill(false);
+        revivalSequence?.Kill(false);
         foreach (var bar in alliedBars.Values)
             if (bar)
                 indicators.ReleaseHealth(bar);
@@ -601,27 +635,37 @@ public sealed class BattleLaneView : MonoBehaviour
         if (!castPlayed && actionTime >= castDelay)
         {
             castPlayed = true;
-            var targetActor = actors[playing.effects[0].targets[0].instanceId];
+            var firstTarget = playing.effects.SelectMany(effect => effect.targets).FirstOrDefault();
+            var targetActor = firstTarget != null ? actors[firstTarget.instanceId] : striker;
             Vector3 from = Root(striker).localPosition;
             Vector3 to = Root(targetActor).localPosition;
-            if (striker == targetActor && playing.effects[0].targets[0].delta == 0
+            if (striker == targetActor && firstTarget != null && firstTarget.delta == 0
+                && firstTarget.buffs == null && !firstTarget.shield.HasValue
                 && choreography.ID == 2002901)
             {
                 ShowNumber(playing.casterId, BattleNumberKind.BeneficialBuff,
                     CommonText.Get(Config.Excel.TEXT_FIGHT_COMBO_BUFF));
                 effects.ShowCombo(striker.transform);
             }
-            effects.PlayCast(choreography, useSourceEffects, from, to, playing.casterId > 0 ? 1 : -1);
+            if (playing.kind != FightActionKind.Buff)
+                effects.PlayCast(choreography, useSourceEffects, from, to, playing.casterId > 0 ? 1 : -1);
         }
-        if (useSourceEffects)
+        if (useSourceEffects && playing.kind != FightActionKind.Buff && playing.projectile == null)
             AdvanceSourceProjectiles();
         effects.AdvanceProjectiles(actionTime, choreography);
 
+        bool recordedDirectHits = playing.effects.Any(effect => effect.directHit.HasValue);
         while (nextImpact < playing.effects.Count && actionTime >= ImpactTime(nextImpact))
         {
+            if (playing.effects[nextImpact].revival != null)
+                break;
+
             foreach (var change in playing.effects[nextImpact].targets)
             {
-                if (change.evaded || change.instanceId == playing.casterId && change.delta == 0)
+                if (change.evaded || playing.kind == FightActionKind.Buff
+                    || recordedDirectHits && playing.effects[nextImpact].directHit != true
+                    || change.instanceId == playing.casterId && change.delta == 0
+                        && !change.shield.HasValue && change.buffs == null)
                     continue;
                 var point = useSourceEffects ? SourceHitPoint(change.instanceId)
                     : Root(actors[change.instanceId]).localPosition;
@@ -633,14 +677,31 @@ public sealed class BattleLaneView : MonoBehaviour
         }
         while (nextDamage < playing.effects.Count && actionTime >= ImpactTime(nextDamage) + choreography.DamageDelay)
         {
+            if (playing.effects[nextDamage].revival != null)
+            {
+                var effect = playing.effects[nextDamage];
+                nextDamage++;
+                nextImpact = Mathf.Max(nextImpact, nextDamage);
+                PlayRevival(effect);
+
+                return;
+            }
+
             foreach (var change in playing.effects[nextDamage].targets)
-                Apply(change);
+                Apply(change, playing.effects[nextDamage]);
             nextDamage++;
         }
+        if (activeAttack != null && effects.IsFrozen(playing.casterId))
+        {
+            activeAttack.Complete -= OnAttackComplete;
+            activeAttack = null;
+        }
         if (nextDamage < playing.effects.Count || activeAttack != null
-            || actionTime < choreography.Duration + choreography.AdditionalTime)
+            || playing.kind != FightActionKind.Buff
+                && actionTime < choreography.Duration + choreography.AdditionalTime)
             return;
-        bool targetDied = playing.effects.Any(effect => effect.targets.Any(target => target.health == 0));
+        bool targetDied = playing.effects.Any(effect => effect.targets.Any(target => target.health == 0
+            && (!playing.kind.HasValue || target.delta < 0)));
         roomPause = bossPresent ? formation.bossActionGap : formation.actionGap;
         if (targetDied)
             roomPause += .5f;
@@ -654,12 +715,43 @@ public sealed class BattleLaneView : MonoBehaviour
         }
     }
 
+    /// <summary>Consumes the optional original revival play before later recorded effects advance.</summary>
+    /// <param name="effect">Actual heal outcome and detached presentation belonging to its revived instance.</param>
+    private void PlayRevival(FightEffect effect)
+    {
+        var revival = effect.revival;
+        var play = revival.playback;
+        var actor = actors[revival.instanceId];
+        Play(actor, play.Clip, false);
+        var sequence = DOTween.Sequence().SetTarget(this);
+        sequence.timeScale = playbackSpeed;
+        revivalSequence = sequence;
+
+        sequence.OnKill(() =>
+        {
+            if (ReferenceEquals(revivalSequence, sequence))
+                revivalSequence = null;
+        });
+
+        sequence.InsertCallback(play.SourceCastDelay, () => effects.PlayRevival(play,
+            Root(actor), revival.instanceId > 0 ? 1 : -1));
+
+        sequence.InsertCallback(play.HitTimes.Last() + play.DamageDelay, () =>
+        {
+            foreach (var target in effect.targets)
+                Apply(target, effect);
+        });
+
+        sequence.InsertCallback(play.Duration, () => Play(actor, BattleLaneAnimationNames.idle, true));
+        sequence.AppendInterval(play.AdditionalTime);
+    }
+
     /// <summary>Ports the source clear, celebration, coin interval and final departure sequence.</summary>
     /// <param name="targetDied">Whether the local report supplies a post-action death boundary.</param>
     private void CompleteEncounter(bool targetDied)
     {
         var sequence = DOTween.Sequence().SetTarget(this);
-        sequence.timeScale = hero.timeScale;
+        sequence.timeScale = playbackSpeed;
         roomSequence = sequence;
 
         sequence.OnKill(() =>
@@ -719,9 +811,9 @@ public sealed class BattleLaneView : MonoBehaviour
     /// <param name="duration">Source UI duration.</param>
     private void FadeHeroHealth(float alpha, float duration)
     {
-        foreach (var bar in alliedBars.Values)
-            if (bar)
-                bar.Fade(alpha, duration);
+        foreach (var member in alliedBars)
+            if (member.Value && (alpha <= 0 || alliedHealth[member.Key] > 0))
+                member.Value.Fade(alpha, duration);
     }
 
     /// <summary>Changes only living allied appearances while preserving dead members and their identity.</summary>
@@ -743,11 +835,39 @@ public sealed class BattleLaneView : MonoBehaviour
 
         int originalHit = playing.effects[index].hitIndex ?? index;
 
-        return times[Mathf.Min(originalHit, times.Count - 1)];
+        return playing.kind == FightActionKind.Buff || times.Count == 0 ? 0
+            : times[Mathf.Min(originalHit, times.Count - 1)];
     }
 
 
-    /// <summary>Reuses BattleCharacterEntity.FireBullets and NormalBullet's per-target starts and source ease.</summary>
+    /// <summary>Uses original selectors and Character or Team groups before independent bullet clocks start.</summary>
+    private void QueueFrozenProjectiles()
+    {
+        if (!useSourceEffects)
+            throw new System.InvalidOperationException("Frozen projectile playback requires original source assets.");
+
+        var definition = playing.projectile;
+        if (playing.selectorIds == null)
+            throw new System.InvalidOperationException("Frozen projectile playback requires its original selectors.");
+
+        int direction = playing.casterId > 0 ? 1 : -1;
+        Vector3 start = Root(striker).localPosition
+            + new Vector3(definition.StartX * direction, definition.StartY, definition.StartZ);
+        var ends = playing.selectorIds.Select(id => SourceHitPoint(id, definition.HitPoint)
+            + new Vector3(definition.EndX * (id > 0 ? 1 : -1), definition.EndY, definition.EndZ)).ToArray();
+        int count = Mathf.Min(definition.FireTimes.Count, playing.effects.Count);
+        if (definition.HitPosition == 0)
+        {
+            foreach (var end in ends)
+                effects.QueueProjectiles(definition, start, new[] { end }, direction, count);
+        }
+        else if (definition.HitPosition == 1)
+            effects.QueueProjectiles(definition, start, ends, direction, count);
+        else
+            throw new System.InvalidOperationException("Unknown original projectile target position.");
+    }
+
+    /// <summary>Reuses the legacy recorded single-bullet presentation unchanged.</summary>
     private void AdvanceSourceProjectiles()
     {
         if (choreography.Projectile == 0)
@@ -759,7 +879,8 @@ public sealed class BattleLaneView : MonoBehaviour
             int direction = playing.casterId > 0 ? 1 : -1;
             var start = Root(striker).localPosition + new Vector3(choreography.BulletStartX * direction,
                 choreography.BulletStartY, choreography.BulletStartZ);
-            foreach (var target in playing.effects[0].targets)
+            var selected = playing.effects.FirstOrDefault(effect => effect.targets.Count > 0);
+            foreach (var target in selected != null ? selected.targets : new List<FightTarget>())
             {
                 var end = SourceHitPoint(target.instanceId) + new Vector3(
                     choreography.BulletEndX * (target.instanceId > 0 ? 1 : -1),
@@ -774,13 +895,36 @@ public sealed class BattleLaneView : MonoBehaviour
     /// <returns>The source mount converted into this room's local coordinates.</returns>
     private Vector3 SourceHitPoint(int instanceId)
     {
+        return SourceHitPoint(instanceId, choreography.HitAtFeet ? 0 : 1);
+    }
+
+    /// <summary>Reads the original Down, Center or Up mount selected by a frozen bullet.</summary>
+    /// <param name="instanceId">Actual recorded target.</param>
+    /// <param name="point">Original source hit-point enum.</param>
+    /// <returns>The original mount converted into lane coordinates.</returns>
+    private Vector3 SourceHitPoint(int instanceId, int point)
+    {
         int index = System.Array.IndexOf(textModelIds, modelKeys[instanceId]);
         if (index < 0)
             throw new System.InvalidOperationException("Missing original target hit point.");
 
-        var point = choreography.HitAtFeet ? footPoints[index] : buffPoints[index];
+        Vector3 mount;
+        switch ((HitMount)point)
+        {
+            case HitMount.Down:
+                mount = footPoints[index];
+                break;
+            case HitMount.Center:
+                mount = buffPoints[index];
+                break;
+            case HitMount.Up:
+                mount = upPoints[index];
+                break;
+            default:
+                throw new System.InvalidOperationException("Unknown original projectile hit mount.");
+        }
 
-        return transform.InverseTransformPoint(Root(actors[instanceId]).TransformPoint(point));
+        return transform.InverseTransformPoint(Root(actors[instanceId]).TransformPoint(mount));
     }
 
 
@@ -789,6 +933,9 @@ public sealed class BattleLaneView : MonoBehaviour
     private void OnAttackComplete(Spine.TrackEntry entry)
     {
         entry.Complete -= OnAttackComplete;
+        if (!ReferenceEquals(activeAttack, entry))
+            return;
+
         activeAttack = null;
         if (striker && striker.Skeleton.Data.FindAnimation(BattleLaneAnimationNames.idle) != null)
             striker.AnimationState.AddAnimation(0, BattleLaneAnimationNames.idle, true, 0);
@@ -796,7 +943,8 @@ public sealed class BattleLaneView : MonoBehaviour
 
     /// <summary>Applies one recorded outcome to its battle instance.</summary>
     /// <param name="change">Recorded target outcome.</param>
-    private void Apply(FightTarget change)
+    /// <param name="impact">Recorded direct or state effect owning this outcome.</param>
+    private void Apply(FightTarget change, FightEffect impact)
     {
         var victim = actors[change.instanceId];
         if (change.evaded)
@@ -806,27 +954,76 @@ public sealed class BattleLaneView : MonoBehaviour
 
             return;
         }
-        if (change.instanceId == playing.casterId && change.delta == 0)
+        if (change.instanceId == playing.casterId && change.delta == 0
+            && !change.shield.HasValue && change.buffs == null)
             return;
 
         victim.gameObject.SetActive(true);
         bool allied = alliedActors.ContainsKey(change.instanceId);
-        if (change.health == 0 && allied)
+        bool wasFrozen = effects.IsFrozen(change.instanceId);
+        bool direct = impact.directHit ?? (playing.kind != FightActionKind.Buff
+            && !playing.effects.Any(item => item.directHit.HasValue));
+        int number = change.delta + (!impact.kind.HasValue || impact.kind == FightEffectKind.Damage
+            ? Mathf.Min(0, change.shieldDelta ?? 0) : 0);
+        bool died = change.health == 0 && deadInstances.Add(change.instanceId);
+        bool revived = change.health > 0 && deadInstances.Remove(change.instanceId);
+        if (revived)
+        {
+            victim.GetComponent<MeshRenderer>().enabled = true;
+            if (impact.revival == null)
+                Play(victim, BattleLaneAnimationNames.idle, true);
+        }
+        if (died && allied)
             Play(victim, death, false);
-        else if (change.delta < 0 && victim != striker && change.health > 0)
+        else if (direct && number < 0 && change.blocked != true && victim != striker && change.health > 0)
             Play(victim, BattleLaneAnimationNames.hit, false);
         var bar = bars[change.instanceId];
         if (bar)
         {
-            bar.ChangeHealth(change.health);
+            if (change.shield.HasValue)
+                bar.ChangeAttributes(change.health, change.shield.Value);
+            else
+                bar.ChangeHealth(change.health);
             if (change.health == 0)
                 bar.Fade(0, .5f);
+            else if (revived)
+                bar.Fade(1, .1f);
         }
         if (allied)
             alliedHealth[change.instanceId] = change.health;
         if (victim == hero)
             heroHealth = change.health;
-        if (change.health == 0 && !allied)
+        if (change.buffs != null)
+        {
+            int modelIndex = System.Array.IndexOf(textModelIds, modelKeys[change.instanceId]);
+            foreach (var state in change.buffs)
+            {
+                var point = BuffPoint(modelIndex, state.presentation);
+                effects.ChangeBuff(change.instanceId, state, Root(victim), point);
+                if (bar)
+                    bar.ChangeBuff(state);
+                if (state.operation == FightBuffOperation.Add && state.showId > 0
+                    && state.presentation != null && indicators)
+                {
+                    Vector3 world = Root(victim).TransformPoint(buffPoints[modelIndex]);
+                    indicators.ShowBuff(state.presentation, laneCamera, surface, world);
+                }
+            }
+        }
+        if (died)
+            effects.ClearBuffs(change.instanceId);
+        bool thawed = wasFrozen && !effects.IsFrozen(change.instanceId) && change.health > 0;
+        if (victim == striker && activeAttack != null && (died || revived || thawed))
+        {
+            activeAttack.Complete -= OnAttackComplete;
+            activeAttack = null;
+        }
+        if (thawed)
+        {
+            Play(victim, BattleLaneAnimationNames.idle, true);
+            victim.timeScale = playbackSpeed;
+        }
+        if (died && !allied)
         {
             if (bossInstances.Contains(change.instanceId))
             {
@@ -845,9 +1042,31 @@ public sealed class BattleLaneView : MonoBehaviour
             bossHealth = (float)change.health / maxima[change.instanceId];
             bossHealthChanged?.Invoke(change.health, maxima[change.instanceId], false);
         }
-        if (change.delta != 0)
-            ShowNumber(change.instanceId, change.delta > 0 ? BattleNumberKind.Heal : BattleNumberKind.Damage,
-                change.delta.ToString("+0;-0;0"));
+        if (change.blocked == true)
+            ShowNumber(change.instanceId, BattleNumberKind.Block, string.Empty);
+        else if (number != 0)
+            ShowNumber(change.instanceId, number > 0 ? BattleNumberKind.Heal : BattleNumberKind.Damage,
+                number.ToString("+0;-0;0"));
+    }
+
+    /// <summary>Selects the original model-authored state mount without substituting another point.</summary>
+    /// <param name="modelIndex">Index shared by the authored model mount arrays.</param>
+    /// <param name="display">Frozen original attachment description.</param>
+    /// <returns>The exact original model-local hit mount.</returns>
+    private Vector3 BuffPoint(int modelIndex, FightBuffPresentation display)
+    {
+        var point = display != null ? (HitMount)display.point : HitMount.Center;
+        switch (point)
+        {
+            case HitMount.Down:
+                return footPoints[modelIndex];
+            case HitMount.Center:
+                return buffPoints[modelIndex];
+            case HitMount.Up:
+                return upPoints[modelIndex];
+            default:
+                throw new System.InvalidOperationException("Invalid recorded state attachment point.");
+        }
     }
 
     /// <summary>Captures the original mount position and jitter before any asynchronous UI guard.</summary>
@@ -1034,6 +1253,8 @@ public sealed class BattleLaneView : MonoBehaviour
         enteringBoss = null;
         dyingBoss = null;
         effects.ClearEncounter();
+        foreach (int instanceId in actors.Keys.Where(instanceId => !alliedActors.ContainsKey(instanceId)).ToArray())
+            effects.ClearBuffs(instanceId);
         foreach (var actor in enemies)
         {
             var root = Root(actor);
@@ -1045,6 +1266,7 @@ public sealed class BattleLaneView : MonoBehaviour
                 indicators.ReleaseHealth(bar);
         enemies.Clear();
         enemyBars.Clear();
+        deadInstances.RemoveWhere(instanceId => !alliedActors.ContainsKey(instanceId));
         wave = id;
         var definition = formation.encounters.First(room => room.waveId == id);
         enemyStandingPositions = Arrange(definition.enemies, enemyTeamPosition, false);
@@ -1072,7 +1294,7 @@ public sealed class BattleLaneView : MonoBehaviour
             int model = System.Array.IndexOf(monsterIds,definition.enemies[i].modelId);
             var position = enemyStandingPositions[i] + Vector3.right * 5f;
             var actor = Spawn(monsterModels[model], position, definition.enemies[i].modelId, facingRight: false);
-            actor.timeScale = hero.timeScale;
+            actor.timeScale = playbackSpeed;
             enemies.Add(actor);
             var participant = definition.enemies[i];
             modelKeys.Add(participant.instanceId, participant.modelId);
@@ -1107,7 +1329,7 @@ public sealed class BattleLaneView : MonoBehaviour
         movementDuration = first ? 2f : 1.5f;
         enterTime = movementDuration;
         var sequence = DOTween.Sequence().SetTarget(this);
-        sequence.timeScale = hero.timeScale;
+        sequence.timeScale = playbackSpeed;
         entranceSequence = sequence;
 
         sequence.OnKill(() =>

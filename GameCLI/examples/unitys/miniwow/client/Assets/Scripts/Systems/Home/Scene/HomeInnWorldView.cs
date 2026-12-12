@@ -113,7 +113,7 @@ public sealed class HomeInnWorldView : MonoBehaviour
         {
             int textId = WaitText(visit.waitReason);
             visual.speech.SetCaption(CommonText.Get(textId));
-            Place((RectTransform)visual.speech.transform, position + Vector3.up * 2.5f);
+            Place((RectTransform)visual.speech.transform, position + Vector3.up * 2.4f);
         }
 
         if (visual.phase == InnVisitPhase.GoingToRest && visit.phase == InnVisitPhase.Dining

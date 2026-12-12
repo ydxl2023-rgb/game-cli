@@ -1,0 +1,30 @@
+[
+  {
+    "name": "M:UnityEngine.ParticleSystem.Emit(UnityEngine.ParticleSystem/EmitParams,System.Int32)",
+    "content": "<member name=\"M:UnityEngine.ParticleSystem.Emit(UnityEngine.ParticleSystem/EmitParams,System.Int32)\">\n      <summary>\n        <para>Emit a number of particles from script.</para>\n      </summary>\n      <param name=\"emitParams\">Overidden particle properties.</param>\n      <param name=\"count\">Number of particles to emit.</param>\n    </member>\n    "
+  },
+  {
+    "name": "M:UnityEngine.ParticleSystem.GetParticles(UnityEngine.ParticleSystem/Particle[])",
+    "content": "<member name=\"M:UnityEngine.ParticleSystem.GetParticles(UnityEngine.ParticleSystem/Particle[])\">\n      <summary>\n        <para>Gets the particles of this Particle System.</para>\n      </summary>\n      <param name=\"particles\">Output particle buffer, containing the current particle state.</param>\n      <param name=\"size\">The number of elements that are read from the Particle System.</param>\n      <param name=\"offset\">The offset into the active particle list, from which to copy the particles.</param>\n      <returns>\n        <para>The number of particles written to the input particle array (the number of particles currently alive).</para>\n      </returns>\n    </member>\n    "
+  },
+  {
+    "name": "P:UnityEngine.ParticleSystem.Particle.remainingLifetime",
+    "content": "<member name=\"P:UnityEngine.ParticleSystem.Particle.remainingLifetime\">\n      <summary>\n        <para>The remaining lifetime of the particle.</para>\n      </summary>\n    </member>\n    "
+  },
+  {
+    "name": "P:UnityEngine.ParticleSystem.Particle.startLifetime",
+    "content": "<member name=\"P:UnityEngine.ParticleSystem.Particle.startLifetime\">\n      <summary>\n        <para>The starting lifetime of the particle.</para>\n      </summary>\n    </member>\n    "
+  },
+  {
+    "name": "M:UnityEngine.ParticleSystem.Pause(System.Boolean)",
+    "content": "<member name=\"M:UnityEngine.ParticleSystem.Pause(System.Boolean)\">\n      <summary>\n        <para>Pauses the system so no new particles are emitted and the existing particles are not updated.</para>\n      </summary>\n      <param name=\"withChildren\">Pause all child Particle Systems as well.</param>\n    </member>\n    "
+  },
+  {
+    "name": "M:UnityEngine.ParticleSystem.Play(System.Boolean)",
+    "content": "<member name=\"M:UnityEngine.ParticleSystem.Play(System.Boolean)\">\n      <summary>\n        <para>Starts the Particle System.</para>\n      </summary>\n      <param name=\"withChildren\">Play all child Particle Systems as well.</param>\n    </member>\n    "
+  },
+  {
+    "name": "M:UnityEngine.ParticleSystem.Simulate(System.Single,System.Boolean,System.Boolean,System.Boolean)",
+    "content": "<member name=\"M:UnityEngine.ParticleSystem.Simulate(System.Single,System.Boolean,System.Boolean,System.Boolean)\">\n      <summary>\n        <para>Fast-forwards the Particle System by simulating particles over the given period of time, then pauses it.</para>\n      </summary>\n      <param name=\"t\">Time period in seconds to advance the ParticleSystem simulation by. If restart is true, the ParticleSystem will be reset to 0 time, and then advanced by this value. If restart is false, the ParticleSystem simulation will be advanced in time from its current state by this value.</param>\n      <param name=\"withChildren\">Fast-forward all child Particle Systems as well.</param>\n      <param name=\"restart\">Restart and start from the beginning.</param>\n      <param name=\"fixedTimeStep\">Only update the system at fixed intervals, based on the value in \"Fixed Time\" in the Time options.</param>\n    </member>\n    "
+  }
+]

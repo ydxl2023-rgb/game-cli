@@ -1,11 +1,16 @@
 using System.Linq;
 using System;
+using System.Collections;
 using Oathx.Core;
 using Oathx.Entity;
 using Oathx.Widget;
 
 /// <summary>Requests the original exploration-to-stage entry page.</summary>
-public sealed class BattleEntryOpenRequested : IEvent { }
+public sealed class BattleEntryOpenRequested : IEvent
+{
+    /// <summary>Whether an accepted result returns to the original boss list after opening its map.</summary>
+    public bool showBossList { get; set; }
+}
 
 /// <summary>Coordinates battle entry, deployment, gathering, playback settlement and return.</summary>
 public sealed class BattleSystem : RuntimeSystem
@@ -32,6 +37,7 @@ public sealed class BattleSystem : RuntimeSystem
         Subscribe<ReqBattleEntrySelect>(OnSelect);
         Subscribe<ReqBattleEntryDropTip>(OnDropTip);
         Subscribe<ReqFightContinue>(OnContinue);
+        Subscribe<ReqFightResultNavigate>(OnResultNavigate);
         Subscribe<ReqFightSwap>(OnSwap);
         Subscribe<FightFinished>(OnFinished);
         Subscribe<FightClosed>(OnFightClosed);
@@ -192,6 +198,8 @@ public sealed class BattleSystem : RuntimeSystem
 
             openingRequest = null;
             RefreshEntry(widget);
+            if (widget && message.showBossList)
+                OnStage(new ReqBattleEntryStage());
         }
     }
 
@@ -439,7 +447,7 @@ public sealed class BattleSystem : RuntimeSystem
         }
         var reason = entry.Check(definition, tasks, village.heroes, village.Snapshot().passedStages);
         var blacksmith = entities.QueryEntity<BlacksmithEntity>();
-        var report = reason == BattleEntryStatus.Available ? entry.Gather(village, blacksmith) : null;
+        var report = reason == BattleEntryStatus.Available ? entry.Gather(village, blacksmith, tasks, explore) : null;
         if (report == null)
         {
             widget.ShowFeedback(UIBattleEntry.TextFor(reason == BattleEntryStatus.Available
@@ -487,6 +495,9 @@ public sealed class BattleSystem : RuntimeSystem
         var task = tasks.GetTasks()
             .FirstOrDefault(item => item.configuration.ID == definition.TutorialTaskID);
         runtime.PresentSettlement(completed, task);
+        if (committed && completed.settlement != null && completed.settlement.firstFailed
+            && completed.settlement.defeatGuideId > 0)
+            XPluginUtility.FireEvent(new ContextGuideRequested { guideId = completed.settlement.defeatGuideId });
     }
 
     /// <summary>Replays durable stage progress after login.</summary>
@@ -597,6 +608,13 @@ public sealed class BattleSystem : RuntimeSystem
         RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>()?.Continue();
     }
 
+    /// <summary>Requests the source result's selected destination after the owned return transition.</summary>
+    /// <param name="message">Native result button or random background intention.</param>
+    private void OnResultNavigate(ReqFightResultNavigate message)
+    {
+        RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>()?.NavigateResult(message.destination);
+    }
+
     /// <summary>Routes an owned deployment exchange to the current pre-departure session.</summary>
     /// <param name="message">Chosen hero from the live deployment popup.</param>
     private void OnSwap(ReqFightSwap message)
@@ -624,8 +642,31 @@ public sealed class BattleSystem : RuntimeSystem
     /// <param name="message">Dispatched gameplay intention or notification.</param>
     private void OnFightClosed(FightClosed message)
     {
-        if (ReferenceEquals(message.owner, RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>()))
-            CloseEntry();
+        if (!ReferenceEquals(message.owner, RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>()))
+            return;
+
+        CloseEntry();
+        if (message.destination == BattleResultDestination.BossList)
+        {
+            openingRequest = new BattleEntryOpenRequested { showBossList = true };
+            XCoroutine.Run(OpenReturnedBossList(message.owner, openingRequest));
+        }
+    }
+
+    /// <summary>Matches the source awaited scene return before opening the original map and boss list.</summary>
+    /// <param name="retiring">Unregistered runtime that still owns its scene unload.</param>
+    /// <param name="request">Opening intention canceled by normal session cleanup.</param>
+    /// <returns>The existing runtime's stopped-state wait followed by the ordinary entry route.</returns>
+    private IEnumerator OpenReturnedBossList(FightRuntime retiring, BattleEntryOpenRequested request)
+    {
+        while (retiring && !retiring.IsStopped())
+            yield return null;
+
+        if (!ReferenceEquals(openingRequest, request) || !IsActive())
+            yield break;
+
+        openingRequest = null;
+        OnOpen(request);
     }
 
     /// <summary>Closes entry presentation.</summary>

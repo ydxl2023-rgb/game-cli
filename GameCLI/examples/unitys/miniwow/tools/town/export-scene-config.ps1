@@ -63,6 +63,17 @@ if ($LASTEXITCODE -ne 0) { throw 'Hospital original area requirement description
 & python -X utf8 "$root/tools/explore-system/configuration/verify_export.py" --output $outputDirectory `
     --skip-resource-files --report "$workspace/explore-complete-source-validation.json"
 if ($LASTEXITCODE -ne 0) { throw 'Complete exploration and sanctuary source fidelity failed.' }
+& python -X utf8 "$root/tools/building-system/configuration/verify_export.py" --output $outputDirectory
+if ($LASTEXITCODE -ne 0) { throw 'Complete building and village growth source fidelity failed.' }
+& python -X utf8 "$root/tools/battle-system/config/verify_formal_export.py" --product $root `
+    --directory "$outputDirectory/json" --generated "$outputDirectory/csharp/client" `
+    --plan "$root/tools/battle-system/config/battle-source-plan.json" `
+    --plan "$root/tools/battle-system/config/settlement-source-delta.json" `
+    --plan "$root/tools/battle-system/config/settlement-original-guide-terminal-delta.json" `
+    --plan "$root/tools/battle-system/config/projectile-source-delta.json" `
+    --plan "$root/tools/battle-system/config/revive-playback/revive-playback-source-delta.json" `
+    --output "$workspace/battle-complete-source-validation.json"
+if ($LASTEXITCODE -ne 0) { throw 'Complete battle source and generated schema fidelity failed.' }
 $table = Get-Content -Raw "$outputDirectory/json/SceneConfig.bytes" | ConvertFrom-Json
 if (!$table.data.'10001'.Path -or !$table.data.'10002'.Path) { throw 'Required scene entries are missing.' }
 foreach ($file in @('client/SceneConfig.cs', 'client/ActorConfig.cs', 'client/FunctionSystemConfig.cs', 'client/CommonTextConfig.cs', 'client/TaskConfig.cs', 'client/TaskChapterConfig.cs', 'client/TaskUnlockConfig.cs', 'client/TaskGuideConfig.cs', 'client/TaskSettingConfig.cs', 'client/HomeInnSettingConfig.cs', 'client/HomeHospitalSettingConfig.cs', 'client/HomeBuildingConfig.cs', 'client/HomeBuildingLevelConfig.cs', 'client/HomeBuildingCostConfig.cs', 'client/HomeBuildingConditionConfig.cs', 'client/HomeBuildingGoodsConfig.cs', 'client/HomeBuildingItemConfig.cs', 'client/VillageSettingConfig.cs', 'client/VillageTaskConfig.cs', 'client/HomeOpeningConfig.cs', 'client/OpeningDialogueConfig.cs', 'client/OpeningRescueConfig.cs', 'client/ExcelEnumDefine.cs', 'language/LanguageConfig.cs', 'common/Excel.cs')) {
@@ -71,7 +82,7 @@ foreach ($file in @('client/SceneConfig.cs', 'client/ActorConfig.cs', 'client/Fu
     Copy-Item -LiteralPath "$outputDirectory/csharp/$file" -Destination $target -Force
 }
 $destination = "$root/client/Assets/Data/Jsons/Excels"
-foreach ($name in @('RecruitStep', 'RecruitDialogue', 'RecruitHero', 'RecruitResult', 'BattleEntry', 'FightLane', 'FightRule', 'FightWave', 'FightModel', 'FightPlay', 'HomeSettlement', 'ExploreRandomEvent', 'ExploreLevel', 'ExploreHornSetting', 'ExploreArea', 'ExploreStage', 'HomeGraveyardSetting', 'HomeTaxSetting')) {
+foreach ($name in @('RecruitStep', 'RecruitDialogue', 'RecruitHero', 'RecruitResult', 'BattleEntry', 'FightLane', 'FightRule', 'FightWave', 'FightModel', 'FightPlay', 'HomeSettlement', 'ExploreRandomEvent', 'ExploreLevel', 'ExploreHornSetting', 'ExploreArea', 'ExploreStage', 'HomeGraveyardSetting', 'HomeTaxSetting', 'HomeBuildingFormula', 'FightSkill', 'FightSkillEffect', 'FightBuff', 'FightModelSkill', 'FightBuffPlay', 'FightBuffShow', 'FightSettlement', 'FightFailureTip', 'FightProjectile')) {
     Copy-Item -LiteralPath "$outputDirectory/csharp/client/${name}Config.cs" -Destination "$root/client/Assets/Scripts/Config/client/${name}Config.cs" -Force
     Copy-Item -LiteralPath "$outputDirectory/json/${name}Config.bytes" -Destination "$destination/${name}Config.bytes" -Force
 }

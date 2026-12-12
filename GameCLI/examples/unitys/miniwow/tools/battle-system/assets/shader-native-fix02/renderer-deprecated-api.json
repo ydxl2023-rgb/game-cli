@@ -1,0 +1,34 @@
+{
+  "url": "https://raw.githubusercontent.com/Unity-Technologies/UnityCsReference/2022.3/Modules/ParticleSystem/Managed/ParticleSystemRenderer.deprecated.cs",
+  "sha256": "668af7946fbce8f7994c2e8bc2a04cc0572ad94e0bb497d7c2723c2aa9c70fe4",
+  "methods": [
+    {
+      "line": 111,
+      "signature": "        [Obsolete(\"BakeMesh with useTransform is deprecated. Use BakeMesh with ParticleSystemBakeMeshOptions instead.\", false)]"
+    },
+    {
+      "line": 112,
+      "signature": "        public void BakeMesh(Mesh mesh, bool useTransform = false) { BakeMesh(mesh, Camera.main, useTransform); }"
+    },
+    {
+      "line": 113,
+      "signature": "        [Obsolete(\"BakeMesh with useTransform is deprecated. Use BakeMesh with ParticleSystemBakeMeshOptions instead.\", false)]"
+    },
+    {
+      "line": 114,
+      "signature": "        public void BakeMesh(Mesh mesh, Camera camera, bool useTransform = false) { BakeMesh(mesh, camera, useTransform ? ParticleSystemBakeMeshOptions.BakeRotationAndScale : ParticleSystemBakeMeshOptions.Default); }"
+    },
+    {
+      "line": 116,
+      "signature": "        [Obsolete(\"BakeTrailsMesh with useTransform is deprecated. Use BakeTrailsMesh with ParticleSystemBakeMeshOptions instead.\", false)]"
+    },
+    {
+      "line": 118,
+      "signature": "        [Obsolete(\"BakeTrailsMesh with useTransform is deprecated. Use BakeTrailsMesh with ParticleSystemBakeMeshOptions instead.\", false)]"
+    },
+    {
+      "line": 119,
+      "signature": "        public void BakeTrailsMesh(Mesh mesh, Camera camera, bool useTransform = false) { BakeTrailsMesh(mesh, camera, useTransform ? ParticleSystemBakeMeshOptions.BakeRotationAndScale : ParticleSystemBakeMeshOptions.Default); }"
+    }
+  ]
+}

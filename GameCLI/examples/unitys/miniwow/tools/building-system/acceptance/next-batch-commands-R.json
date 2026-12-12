@@ -1,0 +1,366 @@
+{
+  "scope": "Dispatch preparation only. Placeholders must be replaced from next actual handoff. No Unity lease held.",
+  "cases": [
+    {
+      "case": "hud1920",
+      "executable": "python",
+      "script": "D:\\sv_client\\miniwow-parallel-building-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\building-system\\acceptance\\run_remaining.py",
+      "arguments": [
+        "--manifest",
+        "FROZEN_MANIFEST",
+        "--manifest-sha",
+        "FROZEN_MANIFEST_SHA",
+        "--observer",
+        "FRESH_FROZEN_DLL",
+        "--protection",
+        "LATEST_PROTECTION",
+        "--unity-lease",
+        "EXPLICIT_R_BUILDING_LEASE",
+        "--execute",
+        "--case",
+        "hud",
+        "--input",
+        "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261211-102552-party-explore-early\\baseline101004-actual-first-win-before-restart-preferences.json",
+        "--input-sha",
+        "9ad8633343c775d85365d8d922b0f688a7f987a4209d94132a1d1253248cfc79",
+        "--input-origin",
+        "Lawful village2to3 at original3000; existing inn/HUD regression; no replay of already accepted weapon economic chain"
+      ],
+      "runtimePassed": false
+    },
+    {
+      "case": "hud2400-safe-geometry",
+      "executable": "python",
+      "script": "D:\\sv_client\\miniwow-parallel-building-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\building-system\\acceptance\\run_remaining.py",
+      "arguments": [
+        "--manifest",
+        "FROZEN_MANIFEST",
+        "--manifest-sha",
+        "FROZEN_MANIFEST_SHA",
+        "--observer",
+        "FRESH_FROZEN_DLL",
+        "--protection",
+        "LATEST_PROTECTION",
+        "--unity-lease",
+        "EXPLICIT_R_BUILDING_LEASE",
+        "--execute",
+        "--case",
+        "hud",
+        "--dimensions",
+        "--input",
+        "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261211-102552-party-explore-early\\baseline101004-actual-first-win-before-restart-preferences.json",
+        "--input-sha",
+        "9ad8633343c775d85365d8d922b0f688a7f987a4209d94132a1d1253248cfc79",
+        "--input-origin",
+        "Lawful village2to3 at original3000; existing inn/HUD regression; no replay of already accepted weapon economic chain"
+      ],
+      "runtimePassed": false
+    },
+    {
+      "case": "village-natural2to3",
+      "executable": "python",
+      "script": "D:\\sv_client\\miniwow-parallel-building-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\building-system\\acceptance\\run_remaining.py",
+      "arguments": [
+        "--manifest",
+        "FROZEN_MANIFEST",
+        "--manifest-sha",
+        "FROZEN_MANIFEST_SHA",
+        "--observer",
+        "FRESH_FROZEN_DLL",
+        "--protection",
+        "LATEST_PROTECTION",
+        "--unity-lease",
+        "EXPLICIT_R_BUILDING_LEASE",
+        "--execute",
+        "--case",
+        "village",
+        "--input",
+        "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261211-102552-party-explore-early\\baseline101004-actual-first-win-before-restart-preferences.json",
+        "--input-sha",
+        "9ad8633343c775d85365d8d922b0f688a7f987a4209d94132a1d1253248cfc79",
+        "--input-origin",
+        "Lawful village2to3 at original3000; existing inn/HUD regression; no replay of already accepted weapon economic chain"
+      ],
+      "runtimePassed": false
+    },
+    {
+      "case": "hospital-first-repair",
+      "executable": "python",
+      "script": "D:\\sv_client\\miniwow-parallel-building-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\building-system\\acceptance\\run_remaining.py",
+      "arguments": [
+        "--manifest",
+        "FROZEN_MANIFEST",
+        "--manifest-sha",
+        "FROZEN_MANIFEST_SHA",
+        "--observer",
+        "FRESH_FROZEN_DLL",
+        "--protection",
+        "LATEST_PROTECTION",
+        "--unity-lease",
+        "EXPLICIT_R_BUILDING_LEASE",
+        "--execute",
+        "--case",
+        "repair",
+        "--building",
+        "60018",
+        "--cancel-first",
+        "--input",
+        "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HomeStructure\\runtime-review\\fresh-first-recruit-typed-checkpoint.json",
+        "--input-sha",
+        "66f99502f2ff062a66b2252b317dbc51e010f24801cacd63c154f1e8b83d1cfe",
+        "--input-origin",
+        "Natural hospital0 repair from the recorded first-recruit checkpoint; not a current fresh opening claim"
+      ],
+      "runtimePassed": false
+    },
+    {
+      "case": "inn-first-repair",
+      "executable": "python",
+      "script": "D:\\sv_client\\miniwow-parallel-building-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\building-system\\acceptance\\run_remaining.py",
+      "arguments": [
+        "--manifest",
+        "FROZEN_MANIFEST",
+        "--manifest-sha",
+        "FROZEN_MANIFEST_SHA",
+        "--observer",
+        "FRESH_FROZEN_DLL",
+        "--protection",
+        "LATEST_PROTECTION",
+        "--unity-lease",
+        "EXPLICIT_R_BUILDING_LEASE",
+        "--execute",
+        "--case",
+        "repair",
+        "--building",
+        "60017",
+        "--cancel-first",
+        "--input",
+        "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-194455-party-hospital-main\\primary-natural-hospital-through60105-hand-claim-preferences.json",
+        "--input-sha",
+        "ea77d4166349e486951e58010a61442b850ca132a80a90c4a03fa7bc84d74918",
+        "--input-origin",
+        "Natural inn0 repair after real60101..60105 hand claims; old hospital repair remains historical"
+      ],
+      "runtimePassed": false
+    },
+    {
+      "case": "weapon-first-repair",
+      "executable": "python",
+      "script": "D:\\sv_client\\miniwow-parallel-building-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\building-system\\acceptance\\run_remaining.py",
+      "arguments": [
+        "--manifest",
+        "FROZEN_MANIFEST",
+        "--manifest-sha",
+        "FROZEN_MANIFEST_SHA",
+        "--observer",
+        "FRESH_FROZEN_DLL",
+        "--protection",
+        "LATEST_PROTECTION",
+        "--unity-lease",
+        "EXPLICIT_R_BUILDING_LEASE",
+        "--execute",
+        "--case",
+        "repair",
+        "--building",
+        "60002",
+        "--cancel-first",
+        "--input",
+        "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural\\063-60329-claimed-natural-preferences.json",
+        "--input-sha",
+        "27bfc23d4a429ec785a8aca80b28129fd5c840be51c343b105a8c2a69316d62a",
+        "--input-origin",
+        "Natural weapon0 repair after real60329 claim; cancellation before payment and original construction presentation"
+      ],
+      "runtimePassed": false
+    },
+    {
+      "case": "actual-submitted-tax",
+      "executable": "python",
+      "script": "D:\\sv_client\\miniwow-parallel-building-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\building-system\\acceptance\\run_remaining.py",
+      "arguments": [
+        "--manifest",
+        "FROZEN_MANIFEST",
+        "--manifest-sha",
+        "FROZEN_MANIFEST_SHA",
+        "--observer",
+        "FRESH_FROZEN_DLL",
+        "--protection",
+        "LATEST_PROTECTION",
+        "--unity-lease",
+        "EXPLICIT_R_BUILDING_LEASE",
+        "--execute",
+        "--case",
+        "tax",
+        "--input",
+        "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural\\same-final-candidate-six-chapters-natural-preferences.json",
+        "--input-sha",
+        "bd1f84750890f78d13bc66706d357243a2e63488095cba44be164fa6e662a496",
+        "--input-origin",
+        "Actual retained submitted tax206; true receive UI and current rate consumer, no new income manufactured"
+      ],
+      "runtimePassed": false
+    },
+    {
+      "case": "inn-inflight-upgrade",
+      "executable": "python",
+      "script": "D:\\sv_client\\miniwow-parallel-building-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\building-system\\acceptance\\run_remaining.py",
+      "arguments": [
+        "--manifest",
+        "FROZEN_MANIFEST",
+        "--manifest-sha",
+        "FROZEN_MANIFEST_SHA",
+        "--observer",
+        "FRESH_FROZEN_DLL",
+        "--protection",
+        "LATEST_PROTECTION",
+        "--unity-lease",
+        "EXPLICIT_R_BUILDING_LEASE",
+        "--execute",
+        "--case",
+        "service-upgrade",
+        "--service",
+        "inn",
+        "--input",
+        "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261211-102552-party-explore-early\\baseline101004-actual-first-win-before-restart-preferences.json",
+        "--input-sha",
+        "9ad8633343c775d85365d8d922b0f688a7f987a4209d94132a1d1253248cfc79",
+        "--input-origin",
+        "Lawful village2to3 at original3000; existing inn/HUD regression; no replay of already accepted weapon economic chain"
+      ],
+      "runtimePassed": false
+    },
+    {
+      "case": "hospital-inflight-upgrade",
+      "executable": "python",
+      "script": "D:\\sv_client\\miniwow-parallel-building-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\building-system\\acceptance\\run_remaining.py",
+      "arguments": [
+        "--manifest",
+        "FROZEN_MANIFEST",
+        "--manifest-sha",
+        "FROZEN_MANIFEST_SHA",
+        "--observer",
+        "FRESH_FROZEN_DLL",
+        "--protection",
+        "LATEST_PROTECTION",
+        "--unity-lease",
+        "EXPLICIT_R_BUILDING_LEASE",
+        "--execute",
+        "--case",
+        "service-upgrade",
+        "--service",
+        "hospital",
+        "--input",
+        "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261211-102552-party-explore-early\\baseline101004-actual-first-win-before-restart-preferences.json",
+        "--input-sha",
+        "9ad8633343c775d85365d8d922b0f688a7f987a4209d94132a1d1253248cfc79",
+        "--input-origin",
+        "Lawful village2to3 at original3000; existing inn/HUD regression; no replay of already accepted weapon economic chain"
+      ],
+      "runtimePassed": false
+    },
+    {
+      "case": "declared-native-panels",
+      "executable": "python",
+      "script": "D:\\sv_client\\miniwow-parallel-building-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\building-system\\acceptance\\run_remaining.py",
+      "arguments": [
+        "--manifest",
+        "FROZEN_MANIFEST",
+        "--manifest-sha",
+        "FROZEN_MANIFEST_SHA",
+        "--observer",
+        "FRESH_FROZEN_DLL",
+        "--protection",
+        "LATEST_PROTECTION",
+        "--unity-lease",
+        "EXPLICIT_R_BUILDING_LEASE",
+        "--execute",
+        "--case",
+        "native",
+        "--dimensions",
+        "--input",
+        "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261211-102552-party-explore-early\\baseline101004-actual-first-win-before-restart-preferences.json",
+        "--input-sha",
+        "9ad8633343c775d85365d8d922b0f688a7f987a4209d94132a1d1253248cfc79",
+        "--input-origin",
+        "Lawful village2to3 at original3000; existing inn/HUD regression; no replay of already accepted weapon economic chain"
+      ],
+      "runtimePassed": false
+    }
+  ],
+  "unsafeToRunPreviewDll": true,
+  "observerCompile": {
+    "script": "D:\\sv_client\\miniwow-parallel-building-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\building-system\\acceptance\\compile_review_observer.py",
+    "arguments": [
+      "--project-root",
+      "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow",
+      "--prior",
+      "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/BuildingSystem/acceptance/early-growth-r01/observer-r01/compile.json",
+      "--manifest",
+      "FROZEN_MANIFEST",
+      "--output",
+      "NEW_LIBRARY_OUTPUT"
+    ]
+  },
+  "toolSources": [
+    {
+      "path": "D:\\sv_client\\miniwow-parallel-building-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\building-system\\acceptance\\audit_growth_configuration.py",
+      "sha256": "6a988c419997c71cb9b788a1750ab8edfdb0d7df01827129155d4530576a97dc"
+    },
+    {
+      "path": "D:\\sv_client\\miniwow-parallel-building-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\building-system\\acceptance\\audit_inn_overlap.py",
+      "sha256": "93d4d74ce09b583f1cf31a89964665f1fb3f6d5990264605db7c151e9b6280f1"
+    },
+    {
+      "path": "D:\\sv_client\\miniwow-parallel-building-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\building-system\\acceptance\\BuildingCoverageReview.cs",
+      "sha256": "c6ba4bf71f963fa8de24a5aa2cc874c162adb5ff5e407c7030a5b2d46278575e"
+    },
+    {
+      "path": "D:\\sv_client\\miniwow-parallel-building-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\building-system\\acceptance\\BuildingNativeFixtureReview.cs",
+      "sha256": "5f013d502df07213b20c845819b8c6538182f3fee7ecd45825b7c18309a2f9fe"
+    },
+    {
+      "path": "D:\\sv_client\\miniwow-parallel-building-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\building-system\\acceptance\\BuildingPresentationReview.cs",
+      "sha256": "a899cea1f6c55dadfd1384462a239104503cbe7752c9c04a745fce6f3f9e4cf7"
+    },
+    {
+      "path": "D:\\sv_client\\miniwow-parallel-building-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\building-system\\acceptance\\BuildingReviewObserver.cs",
+      "sha256": "ba35ac7b3a7d3797b6f1e953f4bb25a1a66f0581d02d3d12837ce200e2639c28"
+    },
+    {
+      "path": "D:\\sv_client\\miniwow-parallel-building-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\building-system\\acceptance\\BuildingRulesReview.cs",
+      "sha256": "3ffa261016b489736dc627c1010a851ccec2adde9a09729659c22940e058cddf"
+    },
+    {
+      "path": "D:\\sv_client\\miniwow-parallel-building-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\building-system\\acceptance\\compile_review_observer.py",
+      "sha256": "d182916b6d859b953dbed164cd8ee0cb6fa763402cdb41d61544f7a14a7ad09d"
+    },
+    {
+      "path": "D:\\sv_client\\miniwow-parallel-building-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\building-system\\acceptance\\configuration-cases-R.json",
+      "sha256": "c7e69d3e53eb964ec5859c576cba077d2675422a72b6f60c1ec6476809bb21a0"
+    },
+    {
+      "path": "D:\\sv_client\\miniwow-parallel-building-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\building-system\\acceptance\\lawful-inputs-R.json",
+      "sha256": "a96df824e7e5b1c5857345ccd92391c6a86b0d69432735305d5b7fd5cc1b898e"
+    },
+    {
+      "path": "D:\\sv_client\\miniwow-parallel-building-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\building-system\\acceptance\\prepare_remaining.py",
+      "sha256": "2d54bbc2c3a8bb56fe7d9af62a87b7879746ee046854eb373e929661a16d2863"
+    },
+    {
+      "path": "D:\\sv_client\\miniwow-parallel-building-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\building-system\\acceptance\\remaining-cases-R.json",
+      "sha256": "e91b9750a0f6d8ab9bbd7d131f1d6edee27360747e423300c36a61f978ef3007"
+    },
+    {
+      "path": "D:\\sv_client\\miniwow-parallel-building-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\building-system\\acceptance\\run_baseline_101004.py",
+      "sha256": "caddf85764691a60d4403229b9ac5cfafea73721afba8d1368df5a17d061612c"
+    },
+    {
+      "path": "D:\\sv_client\\miniwow-parallel-building-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\building-system\\acceptance\\run_growth_natural.py",
+      "sha256": "2850fd50c7be4ca2a2df19d2486ae313e5d833e407354d99f6c905bf0568e29d"
+    },
+    {
+      "path": "D:\\sv_client\\miniwow-parallel-building-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\building-system\\acceptance\\run_remaining.py",
+      "sha256": "466f5367de0d61ff563a1ac30a03dd7c04b5937e735ac5611991727890ba3ffe"
+    }
+  ]
+}

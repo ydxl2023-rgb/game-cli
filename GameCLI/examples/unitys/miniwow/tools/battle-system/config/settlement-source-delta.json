@@ -1,0 +1,4290 @@
+{
+  "sheets": [
+    {
+      "file": "propFight.xlsx",
+      "sheet": "FightSettlement",
+      "fields": [
+        [
+          "ID",
+          "int"
+        ],
+        [
+          "AreaID",
+          "int"
+        ],
+        [
+          "FinalBossID",
+          "int"
+        ],
+        [
+          "MapNameTextID",
+          "int"
+        ],
+        [
+          "StageNameTextID",
+          "int"
+        ],
+        [
+          "DefeatGuideID",
+          "int"
+        ],
+        [
+          "FailTipIDs",
+          "List<int>"
+        ]
+      ],
+      "rows": [
+        {
+          "ID": 101001,
+          "AreaID": 1,
+          "FinalBossID": 101012,
+          "MapNameTextID": 370501,
+          "StageNameTextID": 370502,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{1}"
+        },
+        {
+          "ID": 101002,
+          "AreaID": 1,
+          "FinalBossID": 101012,
+          "MapNameTextID": 370503,
+          "StageNameTextID": 370504,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{1}"
+        },
+        {
+          "ID": 101003,
+          "AreaID": 1,
+          "FinalBossID": 101012,
+          "MapNameTextID": 370506,
+          "StageNameTextID": 370507,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1}"
+        },
+        {
+          "ID": 101004,
+          "AreaID": 1,
+          "FinalBossID": 101012,
+          "MapNameTextID": 370508,
+          "StageNameTextID": 370509,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1}"
+        },
+        {
+          "ID": 101005,
+          "AreaID": 1,
+          "FinalBossID": 101012,
+          "MapNameTextID": 370511,
+          "StageNameTextID": 370512,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,3}"
+        },
+        {
+          "ID": 101006,
+          "AreaID": 1,
+          "FinalBossID": 101012,
+          "MapNameTextID": 370513,
+          "StageNameTextID": 370514,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,3}"
+        },
+        {
+          "ID": 101007,
+          "AreaID": 1,
+          "FinalBossID": 101012,
+          "MapNameTextID": 370515,
+          "StageNameTextID": 370516,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,3}"
+        },
+        {
+          "ID": 101008,
+          "AreaID": 1,
+          "FinalBossID": 101012,
+          "MapNameTextID": 370517,
+          "StageNameTextID": 370518,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,3}"
+        },
+        {
+          "ID": 101009,
+          "AreaID": 1,
+          "FinalBossID": 101012,
+          "MapNameTextID": 370519,
+          "StageNameTextID": 370520,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,3}"
+        },
+        {
+          "ID": 101010,
+          "AreaID": 1,
+          "FinalBossID": 101012,
+          "MapNameTextID": 370521,
+          "StageNameTextID": 370522,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,3}"
+        },
+        {
+          "ID": 101011,
+          "AreaID": 1,
+          "FinalBossID": 101012,
+          "MapNameTextID": 370523,
+          "StageNameTextID": 370524,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,3}"
+        },
+        {
+          "ID": 101012,
+          "AreaID": 1,
+          "FinalBossID": 101012,
+          "MapNameTextID": 370525,
+          "StageNameTextID": 370526,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,3}"
+        },
+        {
+          "ID": 201001,
+          "AreaID": 1,
+          "FinalBossID": 101012,
+          "MapNameTextID": 370527,
+          "StageNameTextID": 370528,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{}"
+        },
+        {
+          "ID": 201002,
+          "AreaID": 1,
+          "FinalBossID": 101012,
+          "MapNameTextID": 370529,
+          "StageNameTextID": 370530,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{}"
+        },
+        {
+          "ID": 102001,
+          "AreaID": 2,
+          "FinalBossID": 102012,
+          "MapNameTextID": 370532,
+          "StageNameTextID": 370533,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 102002,
+          "AreaID": 2,
+          "FinalBossID": 102012,
+          "MapNameTextID": 370534,
+          "StageNameTextID": 370535,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 102003,
+          "AreaID": 2,
+          "FinalBossID": 102012,
+          "MapNameTextID": 370536,
+          "StageNameTextID": 370537,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 102004,
+          "AreaID": 2,
+          "FinalBossID": 102012,
+          "MapNameTextID": 370538,
+          "StageNameTextID": 370539,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 102005,
+          "AreaID": 2,
+          "FinalBossID": 102012,
+          "MapNameTextID": 370540,
+          "StageNameTextID": 370541,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 102006,
+          "AreaID": 2,
+          "FinalBossID": 102012,
+          "MapNameTextID": 370542,
+          "StageNameTextID": 370543,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 102007,
+          "AreaID": 2,
+          "FinalBossID": 102012,
+          "MapNameTextID": 370544,
+          "StageNameTextID": 370545,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 102008,
+          "AreaID": 2,
+          "FinalBossID": 102012,
+          "MapNameTextID": 370546,
+          "StageNameTextID": 370547,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 102009,
+          "AreaID": 2,
+          "FinalBossID": 102012,
+          "MapNameTextID": 370548,
+          "StageNameTextID": 370549,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 102010,
+          "AreaID": 2,
+          "FinalBossID": 102012,
+          "MapNameTextID": 370550,
+          "StageNameTextID": 370551,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 102011,
+          "AreaID": 2,
+          "FinalBossID": 102012,
+          "MapNameTextID": 370552,
+          "StageNameTextID": 370553,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 102012,
+          "AreaID": 2,
+          "FinalBossID": 102012,
+          "MapNameTextID": 370554,
+          "StageNameTextID": 370555,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 103001,
+          "AreaID": 3,
+          "FinalBossID": 103030,
+          "MapNameTextID": 370556,
+          "StageNameTextID": 370557,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 103004,
+          "AreaID": 3,
+          "FinalBossID": 103030,
+          "MapNameTextID": 370558,
+          "StageNameTextID": 370559,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 103006,
+          "AreaID": 3,
+          "FinalBossID": 103030,
+          "MapNameTextID": 370560,
+          "StageNameTextID": 370561,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 103008,
+          "AreaID": 3,
+          "FinalBossID": 103030,
+          "MapNameTextID": 370562,
+          "StageNameTextID": 370563,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 103010,
+          "AreaID": 3,
+          "FinalBossID": 103030,
+          "MapNameTextID": 370564,
+          "StageNameTextID": 370565,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 103012,
+          "AreaID": 3,
+          "FinalBossID": 103030,
+          "MapNameTextID": 370566,
+          "StageNameTextID": 370567,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 103014,
+          "AreaID": 3,
+          "FinalBossID": 103030,
+          "MapNameTextID": 370568,
+          "StageNameTextID": 370569,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 103016,
+          "AreaID": 3,
+          "FinalBossID": 103030,
+          "MapNameTextID": 370570,
+          "StageNameTextID": 370571,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 103018,
+          "AreaID": 3,
+          "FinalBossID": 103030,
+          "MapNameTextID": 370572,
+          "StageNameTextID": 370573,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 103020,
+          "AreaID": 3,
+          "FinalBossID": 103030,
+          "MapNameTextID": 370574,
+          "StageNameTextID": 370575,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 103024,
+          "AreaID": 3,
+          "FinalBossID": 103030,
+          "MapNameTextID": 370576,
+          "StageNameTextID": 370577,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 103030,
+          "AreaID": 3,
+          "FinalBossID": 103030,
+          "MapNameTextID": 370578,
+          "StageNameTextID": 370579,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 104004,
+          "AreaID": 4,
+          "FinalBossID": 104030,
+          "MapNameTextID": 370580,
+          "StageNameTextID": 370581,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 104008,
+          "AreaID": 4,
+          "FinalBossID": 104030,
+          "MapNameTextID": 370582,
+          "StageNameTextID": 370583,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 104012,
+          "AreaID": 4,
+          "FinalBossID": 104030,
+          "MapNameTextID": 370584,
+          "StageNameTextID": 370585,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 104016,
+          "AreaID": 4,
+          "FinalBossID": 104030,
+          "MapNameTextID": 370586,
+          "StageNameTextID": 370587,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 104020,
+          "AreaID": 4,
+          "FinalBossID": 104030,
+          "MapNameTextID": 370588,
+          "StageNameTextID": 370589,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 104030,
+          "AreaID": 4,
+          "FinalBossID": 104030,
+          "MapNameTextID": 370590,
+          "StageNameTextID": 370591,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 105004,
+          "AreaID": 5,
+          "FinalBossID": 105030,
+          "MapNameTextID": 370592,
+          "StageNameTextID": 370593,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 105008,
+          "AreaID": 5,
+          "FinalBossID": 105030,
+          "MapNameTextID": 370594,
+          "StageNameTextID": 370595,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 105012,
+          "AreaID": 5,
+          "FinalBossID": 105030,
+          "MapNameTextID": 370596,
+          "StageNameTextID": 370597,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 105016,
+          "AreaID": 5,
+          "FinalBossID": 105030,
+          "MapNameTextID": 370598,
+          "StageNameTextID": 370599,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 105020,
+          "AreaID": 5,
+          "FinalBossID": 105030,
+          "MapNameTextID": 370600,
+          "StageNameTextID": 370601,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 105024,
+          "AreaID": 5,
+          "FinalBossID": 105030,
+          "MapNameTextID": 370602,
+          "StageNameTextID": 370603,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 105028,
+          "AreaID": 5,
+          "FinalBossID": 105030,
+          "MapNameTextID": 370604,
+          "StageNameTextID": 370605,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 105030,
+          "AreaID": 5,
+          "FinalBossID": 105030,
+          "MapNameTextID": 370606,
+          "StageNameTextID": 370607,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 106004,
+          "AreaID": 6,
+          "FinalBossID": 106030,
+          "MapNameTextID": 370608,
+          "StageNameTextID": 370609,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 106008,
+          "AreaID": 6,
+          "FinalBossID": 106030,
+          "MapNameTextID": 370610,
+          "StageNameTextID": 370611,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 106012,
+          "AreaID": 6,
+          "FinalBossID": 106030,
+          "MapNameTextID": 370612,
+          "StageNameTextID": 370613,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 106016,
+          "AreaID": 6,
+          "FinalBossID": 106030,
+          "MapNameTextID": 370614,
+          "StageNameTextID": 370615,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 106020,
+          "AreaID": 6,
+          "FinalBossID": 106030,
+          "MapNameTextID": 370616,
+          "StageNameTextID": 370617,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 106024,
+          "AreaID": 6,
+          "FinalBossID": 106030,
+          "MapNameTextID": 370618,
+          "StageNameTextID": 370619,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 106028,
+          "AreaID": 6,
+          "FinalBossID": 106030,
+          "MapNameTextID": 370620,
+          "StageNameTextID": 370621,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 106030,
+          "AreaID": 6,
+          "FinalBossID": 106030,
+          "MapNameTextID": 370622,
+          "StageNameTextID": 370623,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 107004,
+          "AreaID": 7,
+          "FinalBossID": 107040,
+          "MapNameTextID": 370624,
+          "StageNameTextID": 370625,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 107008,
+          "AreaID": 7,
+          "FinalBossID": 107040,
+          "MapNameTextID": 370626,
+          "StageNameTextID": 370627,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 107012,
+          "AreaID": 7,
+          "FinalBossID": 107040,
+          "MapNameTextID": 370628,
+          "StageNameTextID": 370629,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 107016,
+          "AreaID": 7,
+          "FinalBossID": 107040,
+          "MapNameTextID": 370630,
+          "StageNameTextID": 370631,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 107020,
+          "AreaID": 7,
+          "FinalBossID": 107040,
+          "MapNameTextID": 370632,
+          "StageNameTextID": 370633,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 107024,
+          "AreaID": 7,
+          "FinalBossID": 107040,
+          "MapNameTextID": 370634,
+          "StageNameTextID": 370635,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 107028,
+          "AreaID": 7,
+          "FinalBossID": 107040,
+          "MapNameTextID": 370636,
+          "StageNameTextID": 370637,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 107032,
+          "AreaID": 7,
+          "FinalBossID": 107040,
+          "MapNameTextID": 370638,
+          "StageNameTextID": 370639,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 107036,
+          "AreaID": 7,
+          "FinalBossID": 107040,
+          "MapNameTextID": 370640,
+          "StageNameTextID": 370641,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 107040,
+          "AreaID": 7,
+          "FinalBossID": 107040,
+          "MapNameTextID": 370642,
+          "StageNameTextID": 370643,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 108004,
+          "AreaID": 8,
+          "FinalBossID": 108040,
+          "MapNameTextID": 370644,
+          "StageNameTextID": 370645,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 108008,
+          "AreaID": 8,
+          "FinalBossID": 108040,
+          "MapNameTextID": 370646,
+          "StageNameTextID": 370647,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 108012,
+          "AreaID": 8,
+          "FinalBossID": 108040,
+          "MapNameTextID": 370648,
+          "StageNameTextID": 370649,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 108016,
+          "AreaID": 8,
+          "FinalBossID": 108040,
+          "MapNameTextID": 370650,
+          "StageNameTextID": 370651,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 108020,
+          "AreaID": 8,
+          "FinalBossID": 108040,
+          "MapNameTextID": 370652,
+          "StageNameTextID": 370653,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 108024,
+          "AreaID": 8,
+          "FinalBossID": 108040,
+          "MapNameTextID": 370654,
+          "StageNameTextID": 370655,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 108028,
+          "AreaID": 8,
+          "FinalBossID": 108040,
+          "MapNameTextID": 370656,
+          "StageNameTextID": 370657,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 108032,
+          "AreaID": 8,
+          "FinalBossID": 108040,
+          "MapNameTextID": 370658,
+          "StageNameTextID": 370659,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 108036,
+          "AreaID": 8,
+          "FinalBossID": 108040,
+          "MapNameTextID": 370660,
+          "StageNameTextID": 370661,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 108040,
+          "AreaID": 8,
+          "FinalBossID": 108040,
+          "MapNameTextID": 370662,
+          "StageNameTextID": 370663,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 109004,
+          "AreaID": 9,
+          "FinalBossID": 109040,
+          "MapNameTextID": 370664,
+          "StageNameTextID": 370665,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 109008,
+          "AreaID": 9,
+          "FinalBossID": 109040,
+          "MapNameTextID": 370666,
+          "StageNameTextID": 370667,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 109012,
+          "AreaID": 9,
+          "FinalBossID": 109040,
+          "MapNameTextID": 370668,
+          "StageNameTextID": 370669,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 109016,
+          "AreaID": 9,
+          "FinalBossID": 109040,
+          "MapNameTextID": 370670,
+          "StageNameTextID": 370671,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 109020,
+          "AreaID": 9,
+          "FinalBossID": 109040,
+          "MapNameTextID": 370672,
+          "StageNameTextID": 370673,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 109024,
+          "AreaID": 9,
+          "FinalBossID": 109040,
+          "MapNameTextID": 370674,
+          "StageNameTextID": 370675,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 109028,
+          "AreaID": 9,
+          "FinalBossID": 109040,
+          "MapNameTextID": 370676,
+          "StageNameTextID": 370677,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 109032,
+          "AreaID": 9,
+          "FinalBossID": 109040,
+          "MapNameTextID": 370678,
+          "StageNameTextID": 370679,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 109036,
+          "AreaID": 9,
+          "FinalBossID": 109040,
+          "MapNameTextID": 370680,
+          "StageNameTextID": 370681,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 109040,
+          "AreaID": 9,
+          "FinalBossID": 109040,
+          "MapNameTextID": 370682,
+          "StageNameTextID": 370683,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 110004,
+          "AreaID": 10,
+          "FinalBossID": 110040,
+          "MapNameTextID": 370684,
+          "StageNameTextID": 370685,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 110008,
+          "AreaID": 10,
+          "FinalBossID": 110040,
+          "MapNameTextID": 370686,
+          "StageNameTextID": 370687,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 110012,
+          "AreaID": 10,
+          "FinalBossID": 110040,
+          "MapNameTextID": 370688,
+          "StageNameTextID": 370689,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 110016,
+          "AreaID": 10,
+          "FinalBossID": 110040,
+          "MapNameTextID": 370690,
+          "StageNameTextID": 370691,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 110020,
+          "AreaID": 10,
+          "FinalBossID": 110040,
+          "MapNameTextID": 370692,
+          "StageNameTextID": 370693,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 110024,
+          "AreaID": 10,
+          "FinalBossID": 110040,
+          "MapNameTextID": 370694,
+          "StageNameTextID": 370695,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 110028,
+          "AreaID": 10,
+          "FinalBossID": 110040,
+          "MapNameTextID": 370696,
+          "StageNameTextID": 370697,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 110032,
+          "AreaID": 10,
+          "FinalBossID": 110040,
+          "MapNameTextID": 370698,
+          "StageNameTextID": 370699,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 110036,
+          "AreaID": 10,
+          "FinalBossID": 110040,
+          "MapNameTextID": 370700,
+          "StageNameTextID": 370701,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 110040,
+          "AreaID": 10,
+          "FinalBossID": 110040,
+          "MapNameTextID": 370702,
+          "StageNameTextID": 370703,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 111005,
+          "AreaID": 11,
+          "FinalBossID": 111050,
+          "MapNameTextID": 370704,
+          "StageNameTextID": 370705,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 111010,
+          "AreaID": 11,
+          "FinalBossID": 111050,
+          "MapNameTextID": 370706,
+          "StageNameTextID": 370707,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 111015,
+          "AreaID": 11,
+          "FinalBossID": 111050,
+          "MapNameTextID": 370708,
+          "StageNameTextID": 370709,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 111020,
+          "AreaID": 11,
+          "FinalBossID": 111050,
+          "MapNameTextID": 370710,
+          "StageNameTextID": 370711,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 111025,
+          "AreaID": 11,
+          "FinalBossID": 111050,
+          "MapNameTextID": 370712,
+          "StageNameTextID": 370713,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 111030,
+          "AreaID": 11,
+          "FinalBossID": 111050,
+          "MapNameTextID": 370714,
+          "StageNameTextID": 370715,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 111035,
+          "AreaID": 11,
+          "FinalBossID": 111050,
+          "MapNameTextID": 370716,
+          "StageNameTextID": 370717,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 111040,
+          "AreaID": 11,
+          "FinalBossID": 111050,
+          "MapNameTextID": 370718,
+          "StageNameTextID": 370719,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 111045,
+          "AreaID": 11,
+          "FinalBossID": 111050,
+          "MapNameTextID": 370720,
+          "StageNameTextID": 370721,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 111050,
+          "AreaID": 11,
+          "FinalBossID": 111050,
+          "MapNameTextID": 370722,
+          "StageNameTextID": 370723,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 112005,
+          "AreaID": 12,
+          "FinalBossID": 112050,
+          "MapNameTextID": 370724,
+          "StageNameTextID": 370725,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 112010,
+          "AreaID": 12,
+          "FinalBossID": 112050,
+          "MapNameTextID": 370726,
+          "StageNameTextID": 370727,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 112015,
+          "AreaID": 12,
+          "FinalBossID": 112050,
+          "MapNameTextID": 370728,
+          "StageNameTextID": 370729,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 112020,
+          "AreaID": 12,
+          "FinalBossID": 112050,
+          "MapNameTextID": 370730,
+          "StageNameTextID": 370731,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 112025,
+          "AreaID": 12,
+          "FinalBossID": 112050,
+          "MapNameTextID": 370732,
+          "StageNameTextID": 370733,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 112030,
+          "AreaID": 12,
+          "FinalBossID": 112050,
+          "MapNameTextID": 370734,
+          "StageNameTextID": 370735,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 112035,
+          "AreaID": 12,
+          "FinalBossID": 112050,
+          "MapNameTextID": 370736,
+          "StageNameTextID": 370737,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 112040,
+          "AreaID": 12,
+          "FinalBossID": 112050,
+          "MapNameTextID": 370738,
+          "StageNameTextID": 370739,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 112045,
+          "AreaID": 12,
+          "FinalBossID": 112050,
+          "MapNameTextID": 370740,
+          "StageNameTextID": 370741,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 112050,
+          "AreaID": 12,
+          "FinalBossID": 112050,
+          "MapNameTextID": 370742,
+          "StageNameTextID": 370743,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 113005,
+          "AreaID": 13,
+          "FinalBossID": 113050,
+          "MapNameTextID": 370744,
+          "StageNameTextID": 370745,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 113010,
+          "AreaID": 13,
+          "FinalBossID": 113050,
+          "MapNameTextID": 370746,
+          "StageNameTextID": 370747,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 113015,
+          "AreaID": 13,
+          "FinalBossID": 113050,
+          "MapNameTextID": 370748,
+          "StageNameTextID": 370749,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 113020,
+          "AreaID": 13,
+          "FinalBossID": 113050,
+          "MapNameTextID": 370750,
+          "StageNameTextID": 370751,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 113025,
+          "AreaID": 13,
+          "FinalBossID": 113050,
+          "MapNameTextID": 370752,
+          "StageNameTextID": 370753,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 113030,
+          "AreaID": 13,
+          "FinalBossID": 113050,
+          "MapNameTextID": 370754,
+          "StageNameTextID": 370755,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 113035,
+          "AreaID": 13,
+          "FinalBossID": 113050,
+          "MapNameTextID": 370756,
+          "StageNameTextID": 370757,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 113040,
+          "AreaID": 13,
+          "FinalBossID": 113050,
+          "MapNameTextID": 370758,
+          "StageNameTextID": 370759,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 113045,
+          "AreaID": 13,
+          "FinalBossID": 113050,
+          "MapNameTextID": 370760,
+          "StageNameTextID": 370761,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 113050,
+          "AreaID": 13,
+          "FinalBossID": 113050,
+          "MapNameTextID": 370762,
+          "StageNameTextID": 370763,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 114005,
+          "AreaID": 14,
+          "FinalBossID": 114050,
+          "MapNameTextID": 370764,
+          "StageNameTextID": 370765,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 114010,
+          "AreaID": 14,
+          "FinalBossID": 114050,
+          "MapNameTextID": 370766,
+          "StageNameTextID": 370767,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 114015,
+          "AreaID": 14,
+          "FinalBossID": 114050,
+          "MapNameTextID": 370768,
+          "StageNameTextID": 370769,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 114020,
+          "AreaID": 14,
+          "FinalBossID": 114050,
+          "MapNameTextID": 370770,
+          "StageNameTextID": 370771,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 114025,
+          "AreaID": 14,
+          "FinalBossID": 114050,
+          "MapNameTextID": 370772,
+          "StageNameTextID": 370773,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 114030,
+          "AreaID": 14,
+          "FinalBossID": 114050,
+          "MapNameTextID": 370774,
+          "StageNameTextID": 370775,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 114035,
+          "AreaID": 14,
+          "FinalBossID": 114050,
+          "MapNameTextID": 370776,
+          "StageNameTextID": 370777,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 114040,
+          "AreaID": 14,
+          "FinalBossID": 114050,
+          "MapNameTextID": 370778,
+          "StageNameTextID": 370779,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 114045,
+          "AreaID": 14,
+          "FinalBossID": 114050,
+          "MapNameTextID": 370780,
+          "StageNameTextID": 370781,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 114050,
+          "AreaID": 14,
+          "FinalBossID": 114050,
+          "MapNameTextID": 370782,
+          "StageNameTextID": 370783,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 115005,
+          "AreaID": 15,
+          "FinalBossID": 115050,
+          "MapNameTextID": 370784,
+          "StageNameTextID": 370785,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 115010,
+          "AreaID": 15,
+          "FinalBossID": 115050,
+          "MapNameTextID": 370786,
+          "StageNameTextID": 370787,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 115015,
+          "AreaID": 15,
+          "FinalBossID": 115050,
+          "MapNameTextID": 370788,
+          "StageNameTextID": 370789,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 115020,
+          "AreaID": 15,
+          "FinalBossID": 115050,
+          "MapNameTextID": 370790,
+          "StageNameTextID": 370791,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 115025,
+          "AreaID": 15,
+          "FinalBossID": 115050,
+          "MapNameTextID": 370792,
+          "StageNameTextID": 370793,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 115030,
+          "AreaID": 15,
+          "FinalBossID": 115050,
+          "MapNameTextID": 370794,
+          "StageNameTextID": 370795,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 115035,
+          "AreaID": 15,
+          "FinalBossID": 115050,
+          "MapNameTextID": 370796,
+          "StageNameTextID": 370797,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 115040,
+          "AreaID": 15,
+          "FinalBossID": 115050,
+          "MapNameTextID": 370798,
+          "StageNameTextID": 370799,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 115045,
+          "AreaID": 15,
+          "FinalBossID": 115050,
+          "MapNameTextID": 370800,
+          "StageNameTextID": 370801,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 115050,
+          "AreaID": 15,
+          "FinalBossID": 115050,
+          "MapNameTextID": 370802,
+          "StageNameTextID": 370803,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 116005,
+          "AreaID": 16,
+          "FinalBossID": 116050,
+          "MapNameTextID": 370804,
+          "StageNameTextID": 370805,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 116010,
+          "AreaID": 16,
+          "FinalBossID": 116050,
+          "MapNameTextID": 370806,
+          "StageNameTextID": 370807,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 116015,
+          "AreaID": 16,
+          "FinalBossID": 116050,
+          "MapNameTextID": 370808,
+          "StageNameTextID": 370809,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 116020,
+          "AreaID": 16,
+          "FinalBossID": 116050,
+          "MapNameTextID": 370810,
+          "StageNameTextID": 370811,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 116025,
+          "AreaID": 16,
+          "FinalBossID": 116050,
+          "MapNameTextID": 370812,
+          "StageNameTextID": 370813,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 116030,
+          "AreaID": 16,
+          "FinalBossID": 116050,
+          "MapNameTextID": 370814,
+          "StageNameTextID": 370815,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 116035,
+          "AreaID": 16,
+          "FinalBossID": 116050,
+          "MapNameTextID": 370816,
+          "StageNameTextID": 370817,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 116040,
+          "AreaID": 16,
+          "FinalBossID": 116050,
+          "MapNameTextID": 370818,
+          "StageNameTextID": 370819,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 116045,
+          "AreaID": 16,
+          "FinalBossID": 116050,
+          "MapNameTextID": 370820,
+          "StageNameTextID": 370821,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 116050,
+          "AreaID": 16,
+          "FinalBossID": 116050,
+          "MapNameTextID": 370822,
+          "StageNameTextID": 370823,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 117005,
+          "AreaID": 17,
+          "FinalBossID": 117050,
+          "MapNameTextID": 370824,
+          "StageNameTextID": 370825,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 117010,
+          "AreaID": 17,
+          "FinalBossID": 117050,
+          "MapNameTextID": 370826,
+          "StageNameTextID": 370827,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 117015,
+          "AreaID": 17,
+          "FinalBossID": 117050,
+          "MapNameTextID": 370828,
+          "StageNameTextID": 370829,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 117020,
+          "AreaID": 17,
+          "FinalBossID": 117050,
+          "MapNameTextID": 370830,
+          "StageNameTextID": 370831,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 117025,
+          "AreaID": 17,
+          "FinalBossID": 117050,
+          "MapNameTextID": 370832,
+          "StageNameTextID": 370833,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 117030,
+          "AreaID": 17,
+          "FinalBossID": 117050,
+          "MapNameTextID": 370834,
+          "StageNameTextID": 370835,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 117035,
+          "AreaID": 17,
+          "FinalBossID": 117050,
+          "MapNameTextID": 370836,
+          "StageNameTextID": 370837,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 117040,
+          "AreaID": 17,
+          "FinalBossID": 117050,
+          "MapNameTextID": 370838,
+          "StageNameTextID": 370839,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 117045,
+          "AreaID": 17,
+          "FinalBossID": 117050,
+          "MapNameTextID": 370840,
+          "StageNameTextID": 370841,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 117050,
+          "AreaID": 17,
+          "FinalBossID": 117050,
+          "MapNameTextID": 370842,
+          "StageNameTextID": 370843,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 118005,
+          "AreaID": 18,
+          "FinalBossID": 118050,
+          "MapNameTextID": 370844,
+          "StageNameTextID": 370845,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 118010,
+          "AreaID": 18,
+          "FinalBossID": 118050,
+          "MapNameTextID": 370846,
+          "StageNameTextID": 370847,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 118015,
+          "AreaID": 18,
+          "FinalBossID": 118050,
+          "MapNameTextID": 370848,
+          "StageNameTextID": 370849,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 118020,
+          "AreaID": 18,
+          "FinalBossID": 118050,
+          "MapNameTextID": 370850,
+          "StageNameTextID": 370851,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 118025,
+          "AreaID": 18,
+          "FinalBossID": 118050,
+          "MapNameTextID": 370852,
+          "StageNameTextID": 370853,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 118030,
+          "AreaID": 18,
+          "FinalBossID": 118050,
+          "MapNameTextID": 370854,
+          "StageNameTextID": 370855,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 118035,
+          "AreaID": 18,
+          "FinalBossID": 118050,
+          "MapNameTextID": 370856,
+          "StageNameTextID": 370857,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 118040,
+          "AreaID": 18,
+          "FinalBossID": 118050,
+          "MapNameTextID": 370858,
+          "StageNameTextID": 370859,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 118045,
+          "AreaID": 18,
+          "FinalBossID": 118050,
+          "MapNameTextID": 370860,
+          "StageNameTextID": 370861,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 118050,
+          "AreaID": 18,
+          "FinalBossID": 118050,
+          "MapNameTextID": 370862,
+          "StageNameTextID": 370863,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 119005,
+          "AreaID": 19,
+          "FinalBossID": 119050,
+          "MapNameTextID": 370864,
+          "StageNameTextID": 370865,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 119010,
+          "AreaID": 19,
+          "FinalBossID": 119050,
+          "MapNameTextID": 370866,
+          "StageNameTextID": 370867,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 119015,
+          "AreaID": 19,
+          "FinalBossID": 119050,
+          "MapNameTextID": 370868,
+          "StageNameTextID": 370869,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 119020,
+          "AreaID": 19,
+          "FinalBossID": 119050,
+          "MapNameTextID": 370870,
+          "StageNameTextID": 370871,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 119025,
+          "AreaID": 19,
+          "FinalBossID": 119050,
+          "MapNameTextID": 370872,
+          "StageNameTextID": 370873,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 119030,
+          "AreaID": 19,
+          "FinalBossID": 119050,
+          "MapNameTextID": 370874,
+          "StageNameTextID": 370875,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 119035,
+          "AreaID": 19,
+          "FinalBossID": 119050,
+          "MapNameTextID": 370876,
+          "StageNameTextID": 370877,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 119040,
+          "AreaID": 19,
+          "FinalBossID": 119050,
+          "MapNameTextID": 370878,
+          "StageNameTextID": 370879,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 119045,
+          "AreaID": 19,
+          "FinalBossID": 119050,
+          "MapNameTextID": 370880,
+          "StageNameTextID": 370881,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 119050,
+          "AreaID": 19,
+          "FinalBossID": 119050,
+          "MapNameTextID": 370882,
+          "StageNameTextID": 370883,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 120005,
+          "AreaID": 20,
+          "FinalBossID": 120050,
+          "MapNameTextID": 370884,
+          "StageNameTextID": 370885,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 120010,
+          "AreaID": 20,
+          "FinalBossID": 120050,
+          "MapNameTextID": 370886,
+          "StageNameTextID": 370887,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 120015,
+          "AreaID": 20,
+          "FinalBossID": 120050,
+          "MapNameTextID": 370888,
+          "StageNameTextID": 370889,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 120020,
+          "AreaID": 20,
+          "FinalBossID": 120050,
+          "MapNameTextID": 370890,
+          "StageNameTextID": 370891,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 120025,
+          "AreaID": 20,
+          "FinalBossID": 120050,
+          "MapNameTextID": 370892,
+          "StageNameTextID": 370893,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 120030,
+          "AreaID": 20,
+          "FinalBossID": 120050,
+          "MapNameTextID": 370894,
+          "StageNameTextID": 370895,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 120035,
+          "AreaID": 20,
+          "FinalBossID": 120050,
+          "MapNameTextID": 370896,
+          "StageNameTextID": 370897,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 120040,
+          "AreaID": 20,
+          "FinalBossID": 120050,
+          "MapNameTextID": 370898,
+          "StageNameTextID": 370899,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 120045,
+          "AreaID": 20,
+          "FinalBossID": 120050,
+          "MapNameTextID": 370900,
+          "StageNameTextID": 370901,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        },
+        {
+          "ID": 120050,
+          "AreaID": 20,
+          "FinalBossID": 120050,
+          "MapNameTextID": 370902,
+          "StageNameTextID": 370903,
+          "DefeatGuideID": 8000006,
+          "FailTipIDs": "{2,1,4,3}"
+        }
+      ]
+    },
+    {
+      "file": "propFight.xlsx",
+      "sheet": "FightFailureTip",
+      "fields": [
+        [
+          "ID",
+          "int"
+        ],
+        [
+          "TitleTextID",
+          "int"
+        ],
+        [
+          "IconPath",
+          "string"
+        ],
+        [
+          "ConditionType",
+          "int"
+        ],
+        [
+          "ConditionValue",
+          "int"
+        ]
+      ],
+      "rows": [
+        {
+          "ID": 1,
+          "TitleTextID": 370500,
+          "IconPath": "Battle/Settlement/Function_42",
+          "ConditionType": 6,
+          "ConditionValue": 60101
+        },
+        {
+          "ID": 2,
+          "TitleTextID": 370505,
+          "IconPath": "Battle/Settlement/Function_4",
+          "ConditionType": 6,
+          "ConditionValue": 60101
+        },
+        {
+          "ID": 3,
+          "TitleTextID": 370510,
+          "IconPath": "Battle/Settlement/Function_52",
+          "ConditionType": 6,
+          "ConditionValue": 60101
+        },
+        {
+          "ID": 4,
+          "TitleTextID": 370531,
+          "IconPath": "Battle/Settlement/Function_51",
+          "ConditionType": 6,
+          "ConditionValue": 60101
+        }
+      ]
+    },
+    {
+      "file": "propTask.xlsx",
+      "sheet": "TaskGuide",
+      "fields": [],
+      "rows": [
+        {
+          "ID": 8000006,
+          "NumID": 8000006,
+          "GroupID": 8000,
+          "TaskGuideType": "Strong",
+          "SourceGuideType": 0,
+          "NeedSave": true,
+          "ConditionExpression": "true",
+          "ActionExpression": "ShowDialogue(3046)",
+          "NextID": 0,
+          "FailureNextID": 0
+        }
+      ]
+    },
+    {
+      "file": "propRecruit.xlsx",
+      "sheet": "RecruitDialogue",
+      "fields": [],
+      "rows": [
+        {
+          "ID": 304601,
+          "GroupID": 3046,
+          "SpeakerTextID": 370915,
+          "ContentTextID": 370916,
+          "PortraitPath": "Battle/Settlement/Conversation_hero_20029",
+          "Direction": 0
+        }
+      ]
+    },
+    {
+      "file": "propHomeBuilding.xlsx",
+      "sheet": "HomeBuildingItem",
+      "fields": [
+        [
+          "Quality",
+          "int"
+        ]
+      ],
+      "rows": [
+        {
+          "ID": 70001,
+          "Quality": 2
+        },
+        {
+          "ID": 70008,
+          "Quality": 3
+        },
+        {
+          "ID": 70047,
+          "Quality": 3
+        },
+        {
+          "ID": 76001,
+          "Quality": 0
+        },
+        {
+          "ID": 76002,
+          "Quality": 0
+        },
+        {
+          "ID": 76005,
+          "Quality": 1
+        },
+        {
+          "ID": 76011,
+          "Quality": 0
+        },
+        {
+          "ID": 76025,
+          "Quality": 0
+        },
+        {
+          "ID": 76042,
+          "Quality": 0
+        },
+        {
+          "ID": 76059,
+          "Quality": 0
+        },
+        {
+          "ID": 76081,
+          "Quality": 0
+        },
+        {
+          "ID": 77001,
+          "Quality": 0
+        },
+        {
+          "ID": 77002,
+          "Quality": 1
+        },
+        {
+          "ID": 77003,
+          "Quality": 2
+        },
+        {
+          "ID": 77004,
+          "Quality": 3
+        },
+        {
+          "ID": 77005,
+          "Quality": 4
+        },
+        {
+          "ID": 77006,
+          "Quality": 4
+        },
+        {
+          "ID": 77011,
+          "Quality": 0
+        },
+        {
+          "ID": 77012,
+          "Quality": 1
+        },
+        {
+          "ID": 77013,
+          "Quality": 2
+        },
+        {
+          "ID": 77014,
+          "Quality": 3
+        },
+        {
+          "ID": 77015,
+          "Quality": 4
+        },
+        {
+          "ID": 77016,
+          "Quality": 4
+        },
+        {
+          "ID": 77101,
+          "Quality": 0
+        },
+        {
+          "ID": 77102,
+          "Quality": 1
+        },
+        {
+          "ID": 77103,
+          "Quality": 2
+        },
+        {
+          "ID": 77104,
+          "Quality": 3
+        },
+        {
+          "ID": 77105,
+          "Quality": 4
+        },
+        {
+          "ID": 77106,
+          "Quality": 4
+        },
+        {
+          "ID": 77111,
+          "Quality": 0
+        },
+        {
+          "ID": 77112,
+          "Quality": 1
+        },
+        {
+          "ID": 77113,
+          "Quality": 2
+        },
+        {
+          "ID": 77114,
+          "Quality": 3
+        },
+        {
+          "ID": 77115,
+          "Quality": 4
+        },
+        {
+          "ID": 77116,
+          "Quality": 4
+        },
+        {
+          "ID": 81001,
+          "Quality": 3
+        },
+        {
+          "ID": 81005,
+          "Quality": 0
+        },
+        {
+          "ID": 83003,
+          "Quality": 3
+        },
+        {
+          "ID": 83004,
+          "Quality": 3
+        },
+        {
+          "ID": 83005,
+          "Quality": 3
+        },
+        {
+          "ID": 83006,
+          "Quality": 3
+        },
+        {
+          "ID": 83007,
+          "Quality": 3
+        },
+        {
+          "ID": 83008,
+          "Quality": 3
+        },
+        {
+          "ID": 83010,
+          "Quality": 3
+        },
+        {
+          "ID": 83101,
+          "Quality": 3
+        },
+        {
+          "ID": 83102,
+          "Quality": 3
+        },
+        {
+          "ID": 83103,
+          "Quality": 3
+        },
+        {
+          "ID": 83104,
+          "Quality": 3
+        },
+        {
+          "ID": 83105,
+          "Quality": 3
+        },
+        {
+          "ID": 83106,
+          "Quality": 3
+        },
+        {
+          "ID": 83107,
+          "Quality": 3
+        },
+        {
+          "ID": 83108,
+          "Quality": 3
+        },
+        {
+          "ID": 83109,
+          "Quality": 3
+        },
+        {
+          "ID": 83110,
+          "Quality": 3
+        },
+        {
+          "ID": 83111,
+          "Quality": 3
+        },
+        {
+          "ID": 83112,
+          "Quality": 3
+        },
+        {
+          "ID": 83113,
+          "Quality": 3
+        },
+        {
+          "ID": 83114,
+          "Quality": 3
+        },
+        {
+          "ID": 83115,
+          "Quality": 3
+        }
+      ]
+    },
+    {
+      "file": "propCommonText.xlsx",
+      "sheet": "CommonText",
+      "fields": [
+        [
+          "ID",
+          "string"
+        ],
+        [
+          "NumID",
+          "int"
+        ],
+        [
+          "Context",
+          "string"
+        ]
+      ],
+      "rows": [
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370500",
+          "NumID": 370500,
+          "Context": "英雄招募"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370501",
+          "NumID": 370501,
+          "Context": "霍尔山"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370502",
+          "NumID": 370502,
+          "Context": "1.山脚"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370503",
+          "NumID": 370503,
+          "Context": "霍尔山"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370504",
+          "NumID": 370504,
+          "Context": "2.旧山道"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370505",
+          "NumID": 370505,
+          "Context": "装备打造"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370506",
+          "NumID": 370506,
+          "Context": "霍尔山"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370507",
+          "NumID": 370507,
+          "Context": "3.碎石坡"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370508",
+          "NumID": 370508,
+          "Context": "霍尔山"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370509",
+          "NumID": 370509,
+          "Context": "4.林间岔路"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370510",
+          "NumID": 370510,
+          "Context": "职业比例调整"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370511",
+          "NumID": 370511,
+          "Context": "霍尔山"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370512",
+          "NumID": 370512,
+          "Context": "5.半山营地"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370513",
+          "NumID": 370513,
+          "Context": "霍尔山"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370514",
+          "NumID": 370514,
+          "Context": "6.断桥"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370515",
+          "NumID": 370515,
+          "Context": "霍尔山"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370516",
+          "NumID": 370516,
+          "Context": "7.兽群巢穴"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370517",
+          "NumID": 370517,
+          "Context": "霍尔山"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370518",
+          "NumID": 370518,
+          "Context": "8.蛛网密林"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370519",
+          "NumID": 370519,
+          "Context": "霍尔山"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370520",
+          "NumID": 370520,
+          "Context": "9.豺狼人哨站"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370521",
+          "NumID": 370521,
+          "Context": "霍尔山"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370522",
+          "NumID": 370522,
+          "Context": "10.山腰废墟"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370523",
+          "NumID": 370523,
+          "Context": "霍尔山"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370524",
+          "NumID": 370524,
+          "Context": "11.风暴山径"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370525",
+          "NumID": 370525,
+          "Context": "霍尔山"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370526",
+          "NumID": 370526,
+          "Context": "12.山顶集结地"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370527",
+          "NumID": 370527,
+          "Context": "黑嚎兽栏-普通"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370528",
+          "NumID": 370528,
+          "Context": "黑嚎兽栏-普通"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370529",
+          "NumID": 370529,
+          "Context": "黑嚎兽栏-困难"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370530",
+          "NumID": 370530,
+          "Context": "黑嚎兽栏-困难"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370531",
+          "NumID": 370531,
+          "Context": "圣印强化"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370532",
+          "NumID": 370532,
+          "Context": "致命矿井"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370533",
+          "NumID": 370533,
+          "Context": "1.矿口营地"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370534",
+          "NumID": 370534,
+          "Context": "致命矿井"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370535",
+          "NumID": 370535,
+          "Context": "2.旧矿栈道"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370536",
+          "NumID": 370536,
+          "Context": "致命矿井"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370537",
+          "NumID": 370537,
+          "Context": "3.断轨深处"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370538",
+          "NumID": 370538,
+          "Context": "致命矿井"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370539",
+          "NumID": 370539,
+          "Context": "4.碎石矿坑"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370540",
+          "NumID": 370540,
+          "Context": "致命矿井"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370541",
+          "NumID": 370541,
+          "Context": "5.鼠人巷道"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370542",
+          "NumID": 370542,
+          "Context": "致命矿井"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370543",
+          "NumID": 370543,
+          "Context": "6.毒蛛矿层"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370544",
+          "NumID": 370544,
+          "Context": "致命矿井"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370545",
+          "NumID": 370545,
+          "Context": "7.鼠人巷道"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370546",
+          "NumID": 370546,
+          "Context": "致命矿井"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370547",
+          "NumID": 370547,
+          "Context": "8.炸药仓库"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370548",
+          "NumID": 370548,
+          "Context": "致命矿井"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370549",
+          "NumID": 370549,
+          "Context": "9.黑铁熔炉"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370550",
+          "NumID": 370550,
+          "Context": "致命矿井"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370551",
+          "NumID": 370551,
+          "Context": "10.塌方深井"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370552",
+          "NumID": 370552,
+          "Context": "致命矿井"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370553",
+          "NumID": 370553,
+          "Context": "11.头目矿厅"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370554",
+          "NumID": 370554,
+          "Context": "致命矿井"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370555",
+          "NumID": 370555,
+          "Context": "12.矿底集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370556",
+          "NumID": 370556,
+          "Context": "月影湖"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370557",
+          "NumID": 370557,
+          "Context": "1.雾沼入口"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370558",
+          "NumID": 370558,
+          "Context": "月影湖"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370559",
+          "NumID": 370559,
+          "Context": "4.荧火浅滩"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370560",
+          "NumID": 370560,
+          "Context": "月影湖"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370561",
+          "NumID": 370561,
+          "Context": "6.沼泽边哨"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370562",
+          "NumID": 370562,
+          "Context": "月影湖"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370563",
+          "NumID": 370563,
+          "Context": "8.灰藤岔路"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370564",
+          "NumID": 370564,
+          "Context": "月影湖"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370565",
+          "NumID": 370565,
+          "Context": "10.雾沼集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370566",
+          "NumID": 370566,
+          "Context": "月影湖"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370567",
+          "NumID": 370567,
+          "Context": "12.破网滩涂"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370568",
+          "NumID": 370568,
+          "Context": "月影湖"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370569",
+          "NumID": 370569,
+          "Context": "14.泡沫水洼"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370570",
+          "NumID": 370570,
+          "Context": "月影湖"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370571",
+          "NumID": 370571,
+          "Context": "16.乱鳞巢穴"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370572",
+          "NumID": 370572,
+          "Context": "月影湖"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370573",
+          "NumID": 370573,
+          "Context": "18.潮声洞口"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370574",
+          "NumID": 370574,
+          "Context": "月影湖"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370575",
+          "NumID": 370575,
+          "Context": "20.鱼人集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370576",
+          "NumID": 370576,
+          "Context": "月影湖"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370577",
+          "NumID": 370577,
+          "Context": "24.断舟码头"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370578",
+          "NumID": 370578,
+          "Context": "月影湖"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370579",
+          "NumID": 370579,
+          "Context": "30.月湖集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370580",
+          "NumID": 370580,
+          "Context": "巨骸裂谷"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370581",
+          "NumID": 370581,
+          "Context": "4.古木哨点"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370582",
+          "NumID": 370582,
+          "Context": "巨骸裂谷"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370583",
+          "NumID": 370583,
+          "Context": "8.暴龙足迹"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370584",
+          "NumID": 370584,
+          "Context": "巨骸裂谷"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370585",
+          "NumID": 370585,
+          "Context": "12.藤叶暗径"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370586",
+          "NumID": 370586,
+          "Context": "巨骸裂谷"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370587",
+          "NumID": 370587,
+          "Context": "16.沉木营地"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370588",
+          "NumID": 370588,
+          "Context": "巨骸裂谷"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370589",
+          "NumID": 370589,
+          "Context": "20.雨林集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370590",
+          "NumID": 370590,
+          "Context": "巨骸裂谷"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370591",
+          "NumID": 370591,
+          "Context": "30.巨骨集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370592",
+          "NumID": 370592,
+          "Context": "血色庭院"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370593",
+          "NumID": 370593,
+          "Context": "4.乌鸦栅门"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370594",
+          "NumID": 370594,
+          "Context": "血色庭院"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370595",
+          "NumID": 370595,
+          "Context": "8.白骨岗哨"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370596",
+          "NumID": 370596,
+          "Context": "血色庭院"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370597",
+          "NumID": 370597,
+          "Context": "12.破旗广场"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370598",
+          "NumID": 370598,
+          "Context": "血色庭院"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370599",
+          "NumID": 370599,
+          "Context": "16.圣像残庭"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370600",
+          "NumID": 370600,
+          "Context": "血色庭院"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370601",
+          "NumID": 370601,
+          "Context": "20.庭院集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370602",
+          "NumID": 370602,
+          "Context": "血色庭院"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370603",
+          "NumID": 370603,
+          "Context": "24.猩红钟楼"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370604",
+          "NumID": 370604,
+          "Context": "血色庭院"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370605",
+          "NumID": 370605,
+          "Context": "28.暗仪回声"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370606",
+          "NumID": 370606,
+          "Context": "血色庭院"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370607",
+          "NumID": 370607,
+          "Context": "30.血色集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370608",
+          "NumID": 370608,
+          "Context": "焚骨矿窟"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370609",
+          "NumID": 370609,
+          "Context": "4.饿狼岩口"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370610",
+          "NumID": 370610,
+          "Context": "焚骨矿窟"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370611",
+          "NumID": 370611,
+          "Context": "8.蛛巢矿窟"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370612",
+          "NumID": 370612,
+          "Context": "焚骨矿窟"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370613",
+          "NumID": 370613,
+          "Context": "12.塌陷矿区"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370614",
+          "NumID": 370614,
+          "Context": "焚骨矿窟"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370615",
+          "NumID": 370615,
+          "Context": "16.悬空矿梯"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370616",
+          "NumID": 370616,
+          "Context": "焚骨矿窟"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370617",
+          "NumID": 370617,
+          "Context": "20.矿窟集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370618",
+          "NumID": 370618,
+          "Context": "焚骨矿窟"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370619",
+          "NumID": 370619,
+          "Context": "24.兽骸残坡"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370620",
+          "NumID": 370620,
+          "Context": "焚骨矿窟"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370621",
+          "NumID": 370621,
+          "Context": "28.焚风长廊"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370622",
+          "NumID": 370622,
+          "Context": "焚骨矿窟"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370623",
+          "NumID": 370623,
+          "Context": "30.矿脊集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370624",
+          "NumID": 370624,
+          "Context": "怒涛海崖"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370625",
+          "NumID": 370625,
+          "Context": "4.地精哨卡"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370626",
+          "NumID": 370626,
+          "Context": "怒涛海崖"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370627",
+          "NumID": 370627,
+          "Context": "8.海难营地"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370628",
+          "NumID": 370628,
+          "Context": "怒涛海崖"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370629",
+          "NumID": 370629,
+          "Context": "12.断桅船骸"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370630",
+          "NumID": 370630,
+          "Context": "怒涛海崖"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370631",
+          "NumID": 370631,
+          "Context": "16.珊瑚残礁"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370632",
+          "NumID": 370632,
+          "Context": "怒涛海崖"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370633",
+          "NumID": 370633,
+          "Context": "20.海窟集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370634",
+          "NumID": 370634,
+          "Context": "怒涛海崖"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370635",
+          "NumID": 370635,
+          "Context": "24.悬藤木桥"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370636",
+          "NumID": 370636,
+          "Context": "怒涛海崖"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370637",
+          "NumID": 370637,
+          "Context": "28.不朽墓室"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370638",
+          "NumID": 370638,
+          "Context": "怒涛海崖"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370639",
+          "NumID": 370639,
+          "Context": "32.风蚀石林"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370640",
+          "NumID": 370640,
+          "Context": "怒涛海崖"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370641",
+          "NumID": 370641,
+          "Context": "36.双刃回廊"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370642",
+          "NumID": 370642,
+          "Context": "怒涛海崖"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370643",
+          "NumID": 370643,
+          "Context": "40.风暴集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370644",
+          "NumID": 370644,
+          "Context": "赤沙荒原"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370645",
+          "NumID": 370645,
+          "Context": "4.鸟妖巢崖"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370646",
+          "NumID": 370646,
+          "Context": "赤沙荒原"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370647",
+          "NumID": 370647,
+          "Context": "8.沙暴哨卡"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370648",
+          "NumID": 370648,
+          "Context": "赤沙荒原"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370649",
+          "NumID": 370649,
+          "Context": "12.兽群围栏"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370650",
+          "NumID": 370650,
+          "Context": "赤沙荒原"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370651",
+          "NumID": 370651,
+          "Context": "16.图腾石阵"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370652",
+          "NumID": 370652,
+          "Context": "赤沙荒原"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370653",
+          "NumID": 370653,
+          "Context": "20.部落集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370654",
+          "NumID": 370654,
+          "Context": "赤沙荒原"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370655",
+          "NumID": 370655,
+          "Context": "24.兽栅残迹"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370656",
+          "NumID": 370656,
+          "Context": "赤沙荒原"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370657",
+          "NumID": 370657,
+          "Context": "28.掩尘遗迹"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370658",
+          "NumID": 370658,
+          "Context": "赤沙荒原"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370659",
+          "NumID": 370659,
+          "Context": "32.炙阳石林"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370660",
+          "NumID": 370660,
+          "Context": "赤沙荒原"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370661",
+          "NumID": 370661,
+          "Context": "36.弹坑凹地"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370662",
+          "NumID": 370662,
+          "Context": "赤沙荒原"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370663",
+          "NumID": 370663,
+          "Context": "40.赤沙集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370664",
+          "NumID": 370664,
+          "Context": "冰霜高地"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370665",
+          "NumID": 370665,
+          "Context": "4.冰晶石柱"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370666",
+          "NumID": 370666,
+          "Context": "冰霜高地"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370667",
+          "NumID": 370667,
+          "Context": "8.深谷兽穴"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370668",
+          "NumID": 370668,
+          "Context": "冰霜高地"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370669",
+          "NumID": 370669,
+          "Context": "12.封冻浅湾"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370670",
+          "NumID": 370670,
+          "Context": "冰霜高地"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370671",
+          "NumID": 370671,
+          "Context": "16.雾凇哨口"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370672",
+          "NumID": 370672,
+          "Context": "冰霜高地"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370673",
+          "NumID": 370673,
+          "Context": "20.冰湖集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370674",
+          "NumID": 370674,
+          "Context": "冰霜高地"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370675",
+          "NumID": 370675,
+          "Context": "24.悬索吊桥"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370676",
+          "NumID": 370676,
+          "Context": "冰霜高地"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370677",
+          "NumID": 370677,
+          "Context": "28.冷雾回廊"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370678",
+          "NumID": 370678,
+          "Context": "冰霜高地"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370679",
+          "NumID": 370679,
+          "Context": "32.霜牙石丛"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370680",
+          "NumID": 370680,
+          "Context": "冰霜高地"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370681",
+          "NumID": 370681,
+          "Context": "36.霜风长廊"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370682",
+          "NumID": 370682,
+          "Context": "冰霜高地"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370683",
+          "NumID": 370683,
+          "Context": "40.冰霜集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370684",
+          "NumID": 370684,
+          "Context": "巨魔台地"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370685",
+          "NumID": 370685,
+          "Context": "4.兽人哨棚"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370686",
+          "NumID": 370686,
+          "Context": "巨魔台地"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370687",
+          "NumID": 370687,
+          "Context": "8.颅骨栅墙"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370688",
+          "NumID": 370688,
+          "Context": "巨魔台地"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370689",
+          "NumID": 370689,
+          "Context": "12.烟熏铁炉"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370690",
+          "NumID": 370690,
+          "Context": "巨魔台地"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370691",
+          "NumID": 370691,
+          "Context": "16.囚笼围场"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370692",
+          "NumID": 370692,
+          "Context": "巨魔台地"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370693",
+          "NumID": 370693,
+          "Context": "20.村寨集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370694",
+          "NumID": 370694,
+          "Context": "巨魔台地"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370695",
+          "NumID": 370695,
+          "Context": "24.龙牙陡阶"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370696",
+          "NumID": 370696,
+          "Context": "巨魔台地"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370697",
+          "NumID": 370697,
+          "Context": "28.骸骨谷地"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370698",
+          "NumID": 370698,
+          "Context": "巨魔台地"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370699",
+          "NumID": 370699,
+          "Context": "32.哨卫石像"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370700",
+          "NumID": 370700,
+          "Context": "巨魔台地"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370701",
+          "NumID": 370701,
+          "Context": "36.残偶废坑"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370702",
+          "NumID": 370702,
+          "Context": "巨魔台地"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370703",
+          "NumID": 370703,
+          "Context": "40.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370704",
+          "NumID": 370704,
+          "Context": "月影废墟"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370705",
+          "NumID": 370705,
+          "Context": "5.崖边货栈"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370706",
+          "NumID": 370706,
+          "Context": "月影废墟"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370707",
+          "NumID": 370707,
+          "Context": "10.崖脚集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370708",
+          "NumID": 370708,
+          "Context": "月影废墟"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370709",
+          "NumID": 370709,
+          "Context": "15.龙骨梁桥"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370710",
+          "NumID": 370710,
+          "Context": "月影废墟"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370711",
+          "NumID": 370711,
+          "Context": "20.村寨集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370712",
+          "NumID": 370712,
+          "Context": "月影废墟"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370713",
+          "NumID": 370713,
+          "Context": "25.腐骨祭坑"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370714",
+          "NumID": 370714,
+          "Context": "月影废墟"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370715",
+          "NumID": 370715,
+          "Context": "30.龙骨集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370716",
+          "NumID": 370716,
+          "Context": "月影废墟"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370717",
+          "NumID": 370717,
+          "Context": "35.石偶工坊"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370718",
+          "NumID": 370718,
+          "Context": "月影废墟"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370719",
+          "NumID": 370719,
+          "Context": "40.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370720",
+          "NumID": 370720,
+          "Context": "月影废墟"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370721",
+          "NumID": 370721,
+          "Context": "45.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370722",
+          "NumID": 370722,
+          "Context": "月影废墟"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370723",
+          "NumID": 370723,
+          "Context": "50.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370724",
+          "NumID": 370724,
+          "Context": "断矛峡谷"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370725",
+          "NumID": 370725,
+          "Context": "5.崖边货栈"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370726",
+          "NumID": 370726,
+          "Context": "断矛峡谷"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370727",
+          "NumID": 370727,
+          "Context": "10.崖脚集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370728",
+          "NumID": 370728,
+          "Context": "断矛峡谷"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370729",
+          "NumID": 370729,
+          "Context": "15.龙骨梁桥"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370730",
+          "NumID": 370730,
+          "Context": "断矛峡谷"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370731",
+          "NumID": 370731,
+          "Context": "20.村寨集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370732",
+          "NumID": 370732,
+          "Context": "断矛峡谷"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370733",
+          "NumID": 370733,
+          "Context": "25.腐骨祭坑"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370734",
+          "NumID": 370734,
+          "Context": "断矛峡谷"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370735",
+          "NumID": 370735,
+          "Context": "30.龙骨集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370736",
+          "NumID": 370736,
+          "Context": "断矛峡谷"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370737",
+          "NumID": 370737,
+          "Context": "35.石偶工坊"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370738",
+          "NumID": 370738,
+          "Context": "断矛峡谷"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370739",
+          "NumID": 370739,
+          "Context": "40.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370740",
+          "NumID": 370740,
+          "Context": "断矛峡谷"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370741",
+          "NumID": 370741,
+          "Context": "45.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370742",
+          "NumID": 370742,
+          "Context": "断矛峡谷"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370743",
+          "NumID": 370743,
+          "Context": "50.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370744",
+          "NumID": 370744,
+          "Context": "黑铁堡垒"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370745",
+          "NumID": 370745,
+          "Context": "5.崖边货栈"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370746",
+          "NumID": 370746,
+          "Context": "黑铁堡垒"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370747",
+          "NumID": 370747,
+          "Context": "10.崖脚集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370748",
+          "NumID": 370748,
+          "Context": "黑铁堡垒"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370749",
+          "NumID": 370749,
+          "Context": "15.龙骨梁桥"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370750",
+          "NumID": 370750,
+          "Context": "黑铁堡垒"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370751",
+          "NumID": 370751,
+          "Context": "20.村寨集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370752",
+          "NumID": 370752,
+          "Context": "黑铁堡垒"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370753",
+          "NumID": 370753,
+          "Context": "25.腐骨祭坑"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370754",
+          "NumID": 370754,
+          "Context": "黑铁堡垒"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370755",
+          "NumID": 370755,
+          "Context": "30.龙骨集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370756",
+          "NumID": 370756,
+          "Context": "黑铁堡垒"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370757",
+          "NumID": 370757,
+          "Context": "35.石偶工坊"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370758",
+          "NumID": 370758,
+          "Context": "黑铁堡垒"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370759",
+          "NumID": 370759,
+          "Context": "40.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370760",
+          "NumID": 370760,
+          "Context": "黑铁堡垒"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370761",
+          "NumID": 370761,
+          "Context": "45.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370762",
+          "NumID": 370762,
+          "Context": "黑铁堡垒"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370763",
+          "NumID": 370763,
+          "Context": "50.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370764",
+          "NumID": 370764,
+          "Context": "迷雾群岛"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370765",
+          "NumID": 370765,
+          "Context": "5.崖边货栈"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370766",
+          "NumID": 370766,
+          "Context": "迷雾群岛"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370767",
+          "NumID": 370767,
+          "Context": "10.崖脚集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370768",
+          "NumID": 370768,
+          "Context": "迷雾群岛"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370769",
+          "NumID": 370769,
+          "Context": "15.龙骨梁桥"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370770",
+          "NumID": 370770,
+          "Context": "迷雾群岛"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370771",
+          "NumID": 370771,
+          "Context": "20.村寨集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370772",
+          "NumID": 370772,
+          "Context": "迷雾群岛"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370773",
+          "NumID": 370773,
+          "Context": "25.腐骨祭坑"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370774",
+          "NumID": 370774,
+          "Context": "迷雾群岛"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370775",
+          "NumID": 370775,
+          "Context": "30.龙骨集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370776",
+          "NumID": 370776,
+          "Context": "迷雾群岛"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370777",
+          "NumID": 370777,
+          "Context": "35.石偶工坊"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370778",
+          "NumID": 370778,
+          "Context": "迷雾群岛"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370779",
+          "NumID": 370779,
+          "Context": "40.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370780",
+          "NumID": 370780,
+          "Context": "迷雾群岛"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370781",
+          "NumID": 370781,
+          "Context": "45.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370782",
+          "NumID": 370782,
+          "Context": "迷雾群岛"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370783",
+          "NumID": 370783,
+          "Context": "50.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370784",
+          "NumID": 370784,
+          "Context": "龙骨荒丘"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370785",
+          "NumID": 370785,
+          "Context": "5.崖边货栈"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370786",
+          "NumID": 370786,
+          "Context": "龙骨荒丘"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370787",
+          "NumID": 370787,
+          "Context": "10.崖脚集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370788",
+          "NumID": 370788,
+          "Context": "龙骨荒丘"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370789",
+          "NumID": 370789,
+          "Context": "15.龙骨梁桥"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370790",
+          "NumID": 370790,
+          "Context": "龙骨荒丘"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370791",
+          "NumID": 370791,
+          "Context": "20.村寨集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370792",
+          "NumID": 370792,
+          "Context": "龙骨荒丘"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370793",
+          "NumID": 370793,
+          "Context": "25.腐骨祭坑"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370794",
+          "NumID": 370794,
+          "Context": "龙骨荒丘"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370795",
+          "NumID": 370795,
+          "Context": "30.龙骨集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370796",
+          "NumID": 370796,
+          "Context": "龙骨荒丘"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370797",
+          "NumID": 370797,
+          "Context": "35.石偶工坊"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370798",
+          "NumID": 370798,
+          "Context": "龙骨荒丘"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370799",
+          "NumID": 370799,
+          "Context": "40.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370800",
+          "NumID": 370800,
+          "Context": "龙骨荒丘"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370801",
+          "NumID": 370801,
+          "Context": "45.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370802",
+          "NumID": 370802,
+          "Context": "龙骨荒丘"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370803",
+          "NumID": 370803,
+          "Context": "50.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370804",
+          "NumID": 370804,
+          "Context": "风暴尖塔"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370805",
+          "NumID": 370805,
+          "Context": "5.崖边货栈"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370806",
+          "NumID": 370806,
+          "Context": "风暴尖塔"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370807",
+          "NumID": 370807,
+          "Context": "10.崖脚集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370808",
+          "NumID": 370808,
+          "Context": "风暴尖塔"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370809",
+          "NumID": 370809,
+          "Context": "15.龙骨梁桥"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370810",
+          "NumID": 370810,
+          "Context": "风暴尖塔"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370811",
+          "NumID": 370811,
+          "Context": "20.村寨集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370812",
+          "NumID": 370812,
+          "Context": "风暴尖塔"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370813",
+          "NumID": 370813,
+          "Context": "25.腐骨祭坑"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370814",
+          "NumID": 370814,
+          "Context": "风暴尖塔"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370815",
+          "NumID": 370815,
+          "Context": "30.龙骨集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370816",
+          "NumID": 370816,
+          "Context": "风暴尖塔"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370817",
+          "NumID": 370817,
+          "Context": "35.石偶工坊"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370818",
+          "NumID": 370818,
+          "Context": "风暴尖塔"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370819",
+          "NumID": 370819,
+          "Context": "40.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370820",
+          "NumID": 370820,
+          "Context": "风暴尖塔"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370821",
+          "NumID": 370821,
+          "Context": "45.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370822",
+          "NumID": 370822,
+          "Context": "风暴尖塔"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370823",
+          "NumID": 370823,
+          "Context": "50.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370824",
+          "NumID": 370824,
+          "Context": "熔火裂谷"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370825",
+          "NumID": 370825,
+          "Context": "5.崖边货栈"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370826",
+          "NumID": 370826,
+          "Context": "熔火裂谷"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370827",
+          "NumID": 370827,
+          "Context": "10.崖脚集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370828",
+          "NumID": 370828,
+          "Context": "熔火裂谷"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370829",
+          "NumID": 370829,
+          "Context": "15.龙骨梁桥"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370830",
+          "NumID": 370830,
+          "Context": "熔火裂谷"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370831",
+          "NumID": 370831,
+          "Context": "20.村寨集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370832",
+          "NumID": 370832,
+          "Context": "熔火裂谷"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370833",
+          "NumID": 370833,
+          "Context": "25.腐骨祭坑"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370834",
+          "NumID": 370834,
+          "Context": "熔火裂谷"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370835",
+          "NumID": 370835,
+          "Context": "30.龙骨集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370836",
+          "NumID": 370836,
+          "Context": "熔火裂谷"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370837",
+          "NumID": 370837,
+          "Context": "35.石偶工坊"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370838",
+          "NumID": 370838,
+          "Context": "熔火裂谷"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370839",
+          "NumID": 370839,
+          "Context": "40.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370840",
+          "NumID": 370840,
+          "Context": "熔火裂谷"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370841",
+          "NumID": 370841,
+          "Context": "45.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370842",
+          "NumID": 370842,
+          "Context": "熔火裂谷"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370843",
+          "NumID": 370843,
+          "Context": "50.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370844",
+          "NumID": 370844,
+          "Context": "永夜冰原"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370845",
+          "NumID": 370845,
+          "Context": "5.崖边货栈"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370846",
+          "NumID": 370846,
+          "Context": "永夜冰原"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370847",
+          "NumID": 370847,
+          "Context": "10.崖脚集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370848",
+          "NumID": 370848,
+          "Context": "永夜冰原"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370849",
+          "NumID": 370849,
+          "Context": "15.龙骨梁桥"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370850",
+          "NumID": 370850,
+          "Context": "永夜冰原"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370851",
+          "NumID": 370851,
+          "Context": "20.村寨集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370852",
+          "NumID": 370852,
+          "Context": "永夜冰原"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370853",
+          "NumID": 370853,
+          "Context": "25.腐骨祭坑"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370854",
+          "NumID": 370854,
+          "Context": "永夜冰原"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370855",
+          "NumID": 370855,
+          "Context": "30.龙骨集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370856",
+          "NumID": 370856,
+          "Context": "永夜冰原"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370857",
+          "NumID": 370857,
+          "Context": "35.石偶工坊"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370858",
+          "NumID": 370858,
+          "Context": "永夜冰原"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370859",
+          "NumID": 370859,
+          "Context": "40.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370860",
+          "NumID": 370860,
+          "Context": "永夜冰原"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370861",
+          "NumID": 370861,
+          "Context": "45.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370862",
+          "NumID": 370862,
+          "Context": "永夜冰原"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370863",
+          "NumID": 370863,
+          "Context": "50.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370864",
+          "NumID": 370864,
+          "Context": "星陨荒庭"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370865",
+          "NumID": 370865,
+          "Context": "5.崖边货栈"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370866",
+          "NumID": 370866,
+          "Context": "星陨荒庭"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370867",
+          "NumID": 370867,
+          "Context": "10.崖脚集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370868",
+          "NumID": 370868,
+          "Context": "星陨荒庭"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370869",
+          "NumID": 370869,
+          "Context": "15.龙骨梁桥"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370870",
+          "NumID": 370870,
+          "Context": "星陨荒庭"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370871",
+          "NumID": 370871,
+          "Context": "20.村寨集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370872",
+          "NumID": 370872,
+          "Context": "星陨荒庭"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370873",
+          "NumID": 370873,
+          "Context": "25.腐骨祭坑"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370874",
+          "NumID": 370874,
+          "Context": "星陨荒庭"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370875",
+          "NumID": 370875,
+          "Context": "30.龙骨集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370876",
+          "NumID": 370876,
+          "Context": "星陨荒庭"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370877",
+          "NumID": 370877,
+          "Context": "35.石偶工坊"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370878",
+          "NumID": 370878,
+          "Context": "星陨荒庭"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370879",
+          "NumID": 370879,
+          "Context": "40.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370880",
+          "NumID": 370880,
+          "Context": "星陨荒庭"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370881",
+          "NumID": 370881,
+          "Context": "45.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370882",
+          "NumID": 370882,
+          "Context": "星陨荒庭"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370883",
+          "NumID": 370883,
+          "Context": "50.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370884",
+          "NumID": 370884,
+          "Context": "世界之门"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370885",
+          "NumID": 370885,
+          "Context": "5.崖边货栈"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370886",
+          "NumID": 370886,
+          "Context": "世界之门"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370887",
+          "NumID": 370887,
+          "Context": "10.崖脚集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370888",
+          "NumID": 370888,
+          "Context": "世界之门"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370889",
+          "NumID": 370889,
+          "Context": "15.龙骨梁桥"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370890",
+          "NumID": 370890,
+          "Context": "世界之门"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370891",
+          "NumID": 370891,
+          "Context": "20.村寨集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370892",
+          "NumID": 370892,
+          "Context": "世界之门"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370893",
+          "NumID": 370893,
+          "Context": "25.腐骨祭坑"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370894",
+          "NumID": 370894,
+          "Context": "世界之门"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370895",
+          "NumID": 370895,
+          "Context": "30.龙骨集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370896",
+          "NumID": 370896,
+          "Context": "世界之门"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370897",
+          "NumID": 370897,
+          "Context": "35.石偶工坊"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370898",
+          "NumID": 370898,
+          "Context": "世界之门"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370899",
+          "NumID": 370899,
+          "Context": "40.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370900",
+          "NumID": 370900,
+          "Context": "世界之门"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370901",
+          "NumID": 370901,
+          "Context": "45.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370902",
+          "NumID": 370902,
+          "Context": "世界之门"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370903",
+          "NumID": 370903,
+          "Context": "50.台地集结"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_RETURN",
+          "NumID": 370904,
+          "Context": "返回"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_TRY",
+          "NumID": 370905,
+          "Context": "再试一次"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_NEXT",
+          "NumID": 370906,
+          "Context": "下一步"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_EMPTY",
+          "NumID": 370907,
+          "Context": "一无所获"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_RANDOM_RETURN",
+          "NumID": 370908,
+          "Context": "点击任意位置返回主城"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_GOLD",
+          "NumID": 370909,
+          "Context": "全体获得"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_STAT_TITLE",
+          "NumID": 370910,
+          "Context": "战斗统计"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_STAT_DAMAGE",
+          "NumID": 370911,
+          "Context": "伤害"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_STAT_TAKEN",
+          "NumID": 370912,
+          "Context": "承伤"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_STAT_HEAL",
+          "NumID": 370913,
+          "Context": "治疗"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_STAT_NUMBER",
+          "NumID": 370914,
+          "Context": "{0} <color=#ffa627>( {1}% )</color>"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370915",
+          "NumID": 370915,
+          "Context": "影刃凯（盗贼）"
+        },
+        {
+          "ID": "TEXT_BATTLE_SETTLEMENT_SOURCE_370916",
+          "NumID": 370916,
+          "Context": "碰到硬茬子了，你得跟雷恩商量一下，再招几个战斗的好手来。"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Independent delta only; original queued battle-source-plan remains frozen.",
+    "FailTip eligibility: original PlayerProxy.IsMeetCondition ChapterTask reads FinishedChapterTasks.Contains(Value).",
+    "All original selected FailTips have one scalar condition (type6, value60101).",
+    "Original unknown condition defaults true; target intentionally rejects unsupported conditions.",
+    "firstFailed server history is unavailable in old saves; unknown migration must not claim first failure."
+  ]
+}

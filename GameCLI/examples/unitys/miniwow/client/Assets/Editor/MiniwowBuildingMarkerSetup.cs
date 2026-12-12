@@ -261,7 +261,10 @@ public static class MiniwowBuildingMarkerSetup
         text.horizontalOverflow = HorizontalWrapMode.Overflow;
         text.verticalOverflow = VerticalWrapMode.Overflow;
         text.raycastTarget = false;
-        var outline = text.GetComponent<Outline>() ?? text.gameObject.AddComponent<Outline>();
+        var outline = text.GetComponent<Outline>();
+        if (!outline)
+            outline = text.gameObject.AddComponent<Outline>();
+
         outline.effectColor = outlineColor;
         outline.effectDistance = new Vector2(2f, -2f);
     }

@@ -2,12 +2,12 @@
   "exportStatus": "passed",
   "scope": "configuration-only",
   "tables": {
-    "HomeBuilding": 4,
-    "HomeBuildingLevel": 412,
-    "HomeBuildingCost": 412,
-    "HomeBuildingCondition": 52,
+    "HomeBuilding": 6,
+    "HomeBuildingLevel": 464,
+    "HomeBuildingCost": 464,
+    "HomeBuildingCondition": 105,
     "HomeBuildingGoods": 2100,
-    "HomeBuildingItem": 58,
+    "HomeBuildingItem": 59,
     "HomeHospitalSetting": 1,
     "HomeInnSetting": 1
   },
@@ -20,6 +20,12 @@
   "originalNegativeIndexGoods": 300,
   "approvedInnRecoveryCorrections": 150,
   "approvedHospitalRecoveryCorrections": 150,
+  "growthExtensionRows": 54,
+  "growthExtensionFieldValidator": "tools/building-system/configuration/verify_export.py",
+  "originalBattleRewardItemIDs": [
+    70047
+  ],
+  "originalItemQualityRows": 59,
   "unresolvedOriginalGoods": 0,
   "limitation": "Original six-tier negative-index evidence retained; hospital uses the 2026-12-09 approved mapping, inn the 2026-12-08 mapping. Configuration validation is not runtime acceptance."
 }

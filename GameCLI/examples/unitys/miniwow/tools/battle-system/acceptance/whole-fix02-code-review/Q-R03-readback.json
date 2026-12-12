@@ -1,0 +1,250 @@
+{
+  "candidate": "481aa40376e80cca2411ce40ada2dc8724d752ed80e20a99e057c49917355a80",
+  "checks": {
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleSystem\\acceptance\\whole-r03\\compile.json": "18a79e00becc9b294e1ec9d363d6160699817ed2955d4e16d0791ae1a653518b",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleSystem\\acceptance\\whole-r03\\code.json": "8dfbe783e24cb833509c5b91be0219f15764a8b0d9ce94f3e7b8d33cbe95e59d",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleSystem\\acceptance\\whole-r03\\architecture.json": "0933aa9c8fadec2559170b7ba21a82debd14f3964e0f96eb619c04b89402943c",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleSystem\\acceptance\\whole-r03\\console.json": "46c09012f08bb36f9525cf0493f3a0f05a75e0d42cd78b96cdfaa3f997875af6",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleSystem\\acceptance\\whole-r03\\drift.json": "c13348833854e01eaa152744975527cb34d22d36ba1d225cced8fccfe21a4a3c",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleSystem\\acceptance\\whole-r03\\INTEGRATION.md": "aef95506c63721f328f4d63ba45cf4192341a9eee602c04106f0d22d29665917",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleSystem\\acceptance\\whole-r03\\recursive.json": "5b720b6a17749c8ca3dfb0950fe242d601135f5d5398572a9ce3695ddcfaf423",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleSystem\\acceptance\\whole-r03\\modify-laneShades--1.json": "cba5c353ea89a52961a3f85ed8ed701bf5aa985db204c6c754139112e9cda51e",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleSystem\\acceptance\\whole-r03\\modify-laneShades-0.json": "23a4f94c65c3cea27bf07f2e7427b8e41395878142e28604ecc3f8a5afc6ecd8",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleSystem\\acceptance\\whole-r03\\modify-laneShades-1.json": "caf62ea294f0c773a2b2b4acf99d28776f8ef61f2a71fa491791c3c2415f6e64",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleSystem\\acceptance\\whole-r03\\modify-laneShades-2.json": "2ae5f8806c00a8f2d7abc7996fa22ddb4294513063c011e594dfb7650f2d7125",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleSystem\\acceptance\\whole-r03\\modify-stageBackings--1.json": "94cec3c48b80a4bddf620e8276faf603964c8cdb342d9b1c9eed19752a7e7801",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleSystem\\acceptance\\whole-r03\\modify-stageBackings-0.json": "08bf4f452c28208314ae1749a157397f75d937ee3ccdf7f5889eee10f640d4b6",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleSystem\\acceptance\\whole-r03\\modify-stageBackings-1.json": "0ba371981807a597e0417c7e9a9c4e38c6975abb63540d24ee448a226f7174fa",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleSystem\\acceptance\\whole-r03\\modify-stageBackings-2.json": "655900fabf748f2250c3e6356192fbd82e279c2ddbcc2a424b07a318c3a4c9a1"
+  },
+  "sources": 8948,
+  "delta": {
+    "client/Assets/Data/Widgets/Battle/UIFight.prefab": "19be01eeb560eb170a913f0bcc2150ec8df1b1fe72fb65781ba54c2a0f314332",
+    "client/Assets/Scripts/Systems/Battle/BattleFightHud.cs": "0d58d562150e528ab34e3a5b3dc6cf4ecd2f780d0b707e7bff4593e37c6d6195",
+    "client/Assets/Scripts/Systems/Battle/BattleHealthIndicator.cs": "fa46b1384b2997da2a6b2c0c9ccea112aa794274b5dc087148130c0b90abb2a0",
+    "client/Assets/Scripts/Systems/Battle/BattleLaneView.cs": "6f16fe1498c1a87b25b0a63cc8fe4166a027459a6b7509a6c36b154db7f9e6b8",
+    "client/Assets/Scripts/Systems/Battle/UI/UIFight.cs": "d95a983d745d1db53c52a04c468fafae7ee9bfcb27b8939908e02413f3548ee1"
+  },
+  "assemblyChanges": [
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\ScriptAssemblies\\Assembly-CSharp-Editor.dll",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\ScriptAssemblies\\Assembly-CSharp.dll"
+  ],
+  "references": [
+    [
+      "stageBackings",
+      0,
+      "2880691852476766485",
+      2880691852476766485,
+      "UIFight/Surface1/StagePlate1"
+    ],
+    [
+      "stageBackings",
+      1,
+      "8544276269546495509",
+      8544276269546495509,
+      "UIFight/Surface2/StagePlate2"
+    ],
+    [
+      "stageBackings",
+      2,
+      "8160978433092258417",
+      8160978433092258417,
+      "UIFight/Surface3/StagePlate3"
+    ],
+    [
+      "laneShades",
+      0,
+      "7399517069956959074",
+      2364370353360990185,
+      "UIFight/UIBattlePassage/LaneOverlays/LaneOverlay0/LaneEnd0/Shade0"
+    ],
+    [
+      "laneShades",
+      1,
+      "509710804228095586",
+      4714539402901265129,
+      "UIFight/UIBattlePassage/LaneOverlays/LaneOverlay1/LaneEnd1/Shade1"
+    ],
+    [
+      "laneShades",
+      2,
+      "1365628221956182548",
+      6092275719075853983,
+      "UIFight/UIBattlePassage/LaneOverlays/LaneOverlay2/LaneEnd2/Shade2"
+    ]
+  ],
+  "operations": [
+    {
+      "assetPath": "Assets/Data/Widgets/Battle/UIFight.prefab",
+      "instanceId": 855674,
+      "objectPath": "UIFight/UIBattlePassage",
+      "component": "BattleFightHud",
+      "property": "laneShades.Array.size",
+      "propertyType": "ArraySize",
+      "oldValue": "0",
+      "newValue": "3"
+    },
+    {
+      "assetPath": "Assets/Data/Widgets/Battle/UIFight.prefab",
+      "instanceId": 866234,
+      "objectPath": "UIFight/UIBattlePassage",
+      "component": "BattleFightHud",
+      "property": "laneShades.Array.data[0]",
+      "propertyType": "ObjectReference",
+      "oldValue": "null",
+      "newValue": "Shade0 (RectTransform, -1853422)"
+    },
+    {
+      "assetPath": "Assets/Data/Widgets/Battle/UIFight.prefab",
+      "instanceId": 876796,
+      "objectPath": "UIFight/UIBattlePassage",
+      "component": "BattleFightHud",
+      "property": "laneShades.Array.data[1]",
+      "propertyType": "ObjectReference",
+      "oldValue": "null",
+      "newValue": "Shade1 (RectTransform, -1867548)"
+    },
+    {
+      "assetPath": "Assets/Data/Widgets/Battle/UIFight.prefab",
+      "instanceId": 887364,
+      "objectPath": "UIFight/UIBattlePassage",
+      "component": "BattleFightHud",
+      "property": "laneShades.Array.data[2]",
+      "propertyType": "ObjectReference",
+      "oldValue": "null",
+      "newValue": "Shade2 (RectTransform, -1880716)"
+    },
+    {
+      "assetPath": "Assets/Data/Widgets/Battle/UIFight.prefab",
+      "instanceId": 815486,
+      "objectPath": "UIFight",
+      "component": "UIFight",
+      "property": "stageBackings.Array.size",
+      "propertyType": "ArraySize",
+      "oldValue": "0",
+      "newValue": "3"
+    },
+    {
+      "assetPath": "Assets/Data/Widgets/Battle/UIFight.prefab",
+      "instanceId": 826046,
+      "objectPath": "UIFight",
+      "component": "UIFight",
+      "property": "stageBackings.Array.data[0]",
+      "propertyType": "ObjectReference",
+      "oldValue": "null",
+      "newValue": "StagePlate1 (RectTransform, 825156)"
+    },
+    {
+      "assetPath": "Assets/Data/Widgets/Battle/UIFight.prefab",
+      "instanceId": 836606,
+      "objectPath": "UIFight",
+      "component": "UIFight",
+      "property": "stageBackings.Array.data[1]",
+      "propertyType": "ObjectReference",
+      "oldValue": "null",
+      "newValue": "StagePlate2 (RectTransform, 838984)"
+    },
+    {
+      "assetPath": "Assets/Data/Widgets/Battle/UIFight.prefab",
+      "instanceId": 847166,
+      "objectPath": "UIFight",
+      "component": "UIFight",
+      "property": "stageBackings.Array.data[2]",
+      "propertyType": "ObjectReference",
+      "oldValue": "null",
+      "newValue": "StagePlate3 (RectTransform, 849282)"
+    }
+  ],
+  "recursive": {
+    "movedChildCount": 0,
+    "missingScriptRemovedCount": 0,
+    "monoBehaviourRemovedCount": 0,
+    "materialRepairedCount": 0,
+    "prefabUnpackedCount": 0,
+    "nodeCount": 1054,
+    "componentCount": 2994,
+    "objectReferenceCount": 818,
+    "missingScriptCount": 0,
+    "missingReferenceCount": 0
+  },
+  "code": {
+    "files": 319,
+    "lines": 53240,
+    "blankLines": 8754,
+    "commentLines": 9745,
+    "members": 6303,
+    "documentedMembers": 6303,
+    "blankLineRate": 0.1644252441773103,
+    "commentLineRate": 0.1830390683696469,
+    "documentedMemberRate": 1
+  },
+  "architecture": {
+    "files": 383,
+    "systems": 14
+  },
+  "unchangedReview": [
+    {
+      "file": "Assets/Scripts/GamePlugin.cs",
+      "line": 359,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    },
+    {
+      "file": "Assets/Scripts/GamePlugin.cs",
+      "line": 1,
+      "rule": "OX017",
+      "severity": "review",
+      "message": "Inactive preprocessor branches were not analyzed; inspect applicable Unity defines."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Actor/ActorEntity.cs",
+      "line": 253,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Battle/BattleEntryEntity.cs",
+      "line": 80,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Battle/BattleRandomMapCellView.cs",
+      "line": 78,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Explore/ExploreEntity.RandomEvent.cs",
+      "line": 13,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Home/HomeEntity.cs",
+      "line": 276,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Home/Scene/HomeScene.cs",
+      "line": 399,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    },
+    {
+      "file": "Assets/Scripts/Systems/Task/TaskEntity.cs",
+      "line": 127,
+      "rule": "OX020",
+      "severity": "review",
+      "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "scope": "Only village TipsBar Editor validation context; no runtime/VM/Bind/asset/source-table changes",
+  "files": [
+    {
+      "path": "client/Assets/Editor/MiniwowGrowthFeedbackSetup.cs",
+      "beforeSHA256": "e1f1b527dd2ca9ba53ff3ae353fb0baedc8361a06b54d30d3304e3c7a53dbbc4",
+      "afterSHA256": "e48a616d5d7668f132bdb4804da192a2eaa3e50d832580ebdec2f5cbb1761fa5"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowSettlementSetup.cs",
+      "beforeSHA256": "7e613657dc30d6a2eb97ffd17dc5db5345d76d11b13f857d31bf8f318b01a647",
+      "afterSHA256": "b9d38bb08899cfc566b1bd9720b52bfa111ebb0342e7b67087aff804334020fe"
+    }
+  ],
+  "patch": {
+    "path": "tools/building-system/ui/settlement-feedback-r03.patch",
+    "sha256": "d202034cfb3721f8daf53d35425c7e8cf97d336bbfd3f27e695f8fb076a970d6"
+  },
+  "preservedEvidence": [
+    {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/BuildingSystem/native-r08/growth-feedback-preview.json",
+      "sha256": "1933941dfd2b0edeaad50ac1547714fc3e5c7e760250f09b27451b55a2488389"
+    },
+    {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/BuildingSystem/native-r08/growth-feedback-apply.json",
+      "sha256": "b2314f04156a9c5a5e1a09e0dafad958a29e0394b4382779a1d893e103e359cc"
+    },
+    {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Assets/Data/Widgets/Home/UIHomeSettlement.prefab",
+      "sha256": "be5b5649baa5102f822367a12272b853c86305a4c962b11dabab7fff68f56ad1"
+    },
+    {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/BuildingSystem/native-r08/settlement-metadata-dryrun-before-context-fix.json",
+      "sha256": "e6206aedf044f742c529fd0927a504c109527d0a0d367d0278ab9f87e828ffac"
+    }
+  ],
+  "savedBefore": "Root observed WorldSpace overrideSorting serialized0/order503; this is a standalone PrefabContents context, not live nested playback.",
+  "sourceMechanisms": [
+    {
+      "source": "MiniwowUiAdaptationSetup.RenderPages",
+      "reuse": "Owned PreviewScene, camera/RenderTexture and parent Canvas; cleanup in finally"
+    },
+    {
+      "source": "UISystem.CreateWidget<T>",
+      "reuse": "Instantiate -> SetParent(false) -> zero offsets/position, unit scale"
+    },
+    {
+      "source": "GrowthFeedbackMotion.Play",
+      "reuse": "Invoke existing viewport projection, Animator playback, actual overrideSorting/order503; runtime unchanged"
+    },
+    {
+      "source": "UIUtils.Tips -> UITipsBar.SetContent",
+      "reuse": "Original Top+499 overlay requirement validated in actual nested playback context"
+    }
+  ],
+  "validationChange": "Saved structural references/controller/order/text/Metadata remain strict. The impossible standalone overrideSorting requirement moves to strict actual nested after-Play checks, plus owned parent/active/Animator/state/1080x1920 viewport. Standalone getters and serialized values are returned unchanged.",
+  "nativeRoute": {
+    "request": "../tools/ui-polish/settlement-bind.request",
+    "result": "../tools/ui-polish/settlement-bind-result.json",
+    "sequence": [
+      "growth-feedback-inspect (read-only; do not rerun Apply on saved Tip)",
+      "Formal widget-metadata UIHomeSettlement --vm VMHomeSettlement dry-run/apply",
+      "growth-feedback-validate"
+    ],
+    "applyStillAvailable": "Original hash-guarded Preview/Apply unchanged; both Apply and Validate use corrected context validation"
+  },
+  "checks": {
+    "codeVerify": "0 errors; two inherited OX015 Editor-only author lookups reviewed",
+    "compile": "492 A sources, 151 actual Unity/framework assemblies, WidgetGenerator; exit0; two known warnings",
+    "codeVerifyEvidence": {
+      "path": "tools/building-system/ui/settlement-feedback-r03-codeverify.json",
+      "sha256": "257167860f039321338c182fb704a1ffd816f1c159d01148eff8abf4064075ce"
+    },
+    "compileLog": {
+      "path": "client/Library/GameCLI/BuildingSystem/development/settlement-feedback-r03-compile/build.log",
+      "sha256": "eca540f3c678220cbd6dd419fa788298081713f3dc756d52f06cb06cfd64b1e9"
+    },
+    "sourceDrift": "stale559; not refreshed",
+    "native": "NOT RUN by offline developer; primary integrator must execute and preserve before/after getters. Preview is not runtime/media acceptance."
+  }
+}

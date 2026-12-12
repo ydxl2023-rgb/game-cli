@@ -53,6 +53,10 @@ public sealed class BattleFightHud : MonoBehaviour
     [SerializeField]
     private GameObject[] laneEnds;
 
+    /// <summary>Existing route-ending shades fitted to their live room before they cover the attribute layer.</summary>
+    [SerializeField]
+    private RectTransform[] laneShades;
+
     /// <summary>Seals for this battle presentation.</summary>
     [SerializeField]
     private Image[] seals;
@@ -215,6 +219,17 @@ public sealed class BattleFightHud : MonoBehaviour
         overlay.anchorMin = Vector2.zero;
         overlay.anchorMax = Vector2.one;
         overlay.offsetMin = overlay.offsetMax = Vector2.zero;
+        var ending = (RectTransform)laneEnds[index].transform;
+        ending.SetParent(lanes.transform, false);
+        ending.anchorMin = ending.anchorMax = new Vector2(.5f, .5f);
+        ending.pivot = new Vector2(.5f, .5f);
+        ending.localScale = Vector3.one;
+        ending.sizeDelta = surface.rect.size;
+        ending.position = surface.TransformPoint(surface.rect.center);
+        var shade = laneShades[index];
+        shade.anchorMin = Vector2.zero;
+        shade.anchorMax = Vector2.one;
+        shade.offsetMin = shade.offsetMax = Vector2.zero;
         var detail = (RectTransform)routeDetails[index].transform;
         detail.SetParent(overlay, false);
         detail.anchorMin = detail.anchorMax = new Vector2(0, 1);

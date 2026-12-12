@@ -1,0 +1,162 @@
+{
+  "scope": "A offline building shader and WorldSetup delta only; main/Unity exclusively coordinated by root after R returns lease",
+  "baselineWorldSetupSha256": "5aa36fa24d81a3ad1f12611a7ee5d1f7cac387eab65253fad21406e1f741efd2",
+  "changes": [
+    {
+      "path": "client/Assets/Editor/MiniwowBuildingWorldSetup.cs",
+      "role": "existingEditorSource",
+      "sha256": "be4cba08f43eab8feb080c6a8ef8ac8e5e756728623f6417cd54936663618503"
+    },
+    {
+      "path": "tools/building-system/logic/SourceBuildingParticle.shader",
+      "role": "newRequiredNativeInput",
+      "sha256": "2e9a0955379cb20ac6c65b4df004e9f515df9a5ea4f0cfe5d73b51caa4700fb8"
+    },
+    {
+      "path": "tools/building-system/logic/building-shader-audit.json",
+      "role": "newRequiredNativeInput",
+      "sha256": "e18858032eebd74e4e6c6bf96c6be0778aba236ebab5dbe9322287616e21c203"
+    },
+    {
+      "path": "tools/building-system/logic/audit_building_shader.py",
+      "role": "newToolOrHandoff",
+      "sha256": "348bac08432bc7af72798f5cbf57b353e5556856d6764aaad20ff9b8fe655237"
+    },
+    {
+      "path": "tools/building-system/logic/building-shader-world-setup.patch",
+      "role": "newToolOrHandoff",
+      "sha256": "416bfc56b3d53f2988b5391e7f0d18610b195d6e028d39b45aba8b55310c803c"
+    },
+    {
+      "path": "tools/building-system/logic/building-shader-native-request.json",
+      "role": "newToolOrHandoff",
+      "sha256": "6f76448a401abff33df85507dbf29b700c146403474dab5f4b2edf7091305504"
+    },
+    {
+      "path": "tools/building-system/logic/building-shader-native-preview-request.json",
+      "role": "newToolOrHandoff",
+      "sha256": "3769b891e4fc41870d3911d778ed436febf35bb7201de270146c9cbbc4b5ebb4"
+    },
+    {
+      "path": "tools/building-system/logic/BUILDING-SHADER-HANDOFF.md",
+      "role": "newToolOrHandoff",
+      "sha256": "f6a933decc5823c34ac9082f65dd01d18781eb900fa9df64d6ccfbda7b775a59"
+    },
+    {
+      "path": "tools/building-system/logic/shader-source/program-1.glsl",
+      "role": "frozenOriginalProgram",
+      "sha256": "efa4372d1a4ecfa128c905af6524946f8d2010dae6ea7fef6f45ac021b4102e4"
+    },
+    {
+      "path": "tools/building-system/logic/shader-source/program-2.glsl",
+      "role": "frozenOriginalProgram",
+      "sha256": "a68a587cc5cdfd0e36902129411cffe64bc1f4c05a579f7af8ec1e434fd56496"
+    },
+    {
+      "path": "tools/building-system/logic/shader-source/program-24.glsl",
+      "role": "frozenOriginalProgram",
+      "sha256": "9d23016d2e61848c3083c0dd68bf800e68e69130aa4287121c2ba6c938a3a4f7"
+    },
+    {
+      "path": "tools/building-system/logic/shader-source/program-122.glsl",
+      "role": "frozenOriginalProgram",
+      "sha256": "6194a8f27cfcf5ddbc2047bce1cfcf1b62eb32c22761c24820288a75bb54bf93"
+    },
+    {
+      "path": "tools/building-system/logic/checks/building-shader/static-program-check.json",
+      "role": "offlineEvidence",
+      "sha256": "dccc01cf60d28aab284d728d6383dffd6e72c72bb4ea83422a3af346e01da5dc"
+    },
+    {
+      "path": "tools/building-system/logic/checks/building-shader/hlsl-compile.json",
+      "role": "offlineEvidence",
+      "sha256": "555d74c03a4668b8578909767c7db5c6dbe3630bbccb559211d0f606fd92489a"
+    },
+    {
+      "path": "tools/building-system/logic/checks/building-shader/authoring-compile.log",
+      "role": "offlineEvidence",
+      "sha256": "e4dfe9ac9ec834fd1bd22a6b06439121a668abe9012049d3ed962a1dccb1a6bd"
+    },
+    {
+      "path": "tools/building-system/logic/checks/building-shader/authoring-code-verify.json",
+      "role": "offlineEvidence",
+      "sha256": "377a4c12663d7dbe0caee0f1a9c492ea1a766f698a55d083c8fd50d1526a7fa3"
+    },
+    {
+      "path": "tools/building-system/logic/checks/building-shader/source-drift.json",
+      "role": "offlineEvidence",
+      "sha256": "c13348833854e01eaa152744975527cb34d22d36ba1d225cced8fccfe21a4a3c"
+    },
+    {
+      "path": "tools/building-system/logic/checks/building-shader/native-before.json",
+      "role": "offlineEvidence",
+      "sha256": "4eaaa50a1c8aab2028799336c79534d1a559ec31e6398273044bfc5917b47edf"
+    },
+    {
+      "path": "tools/building-system/logic/checks/building-shader/hlsl/Program.cs",
+      "role": "offlineEvidence",
+      "sha256": "1ecb22ce93cc5589b363f1a47e8ef4533076b149d11f00f004403800e43c1b38"
+    },
+    {
+      "path": "tools/building-system/logic/checks/building-shader/hlsl/HlslCompile.csproj",
+      "role": "offlineEvidence",
+      "sha256": "bff93bb14a4e60d5d78c1178ece698f6804188cab14d8521c3bd24835d4e21eb"
+    },
+    {
+      "path": "tools/building-system/logic/checks/building-shader/compile/BuildingAuthoring.csproj",
+      "role": "offlineEvidence",
+      "sha256": "4c7deb06f42c6353b7bd6bc29195ea4447e7b207148899692b3e8a61796600b2"
+    },
+    {
+      "path": "tools/building-system/logic/checks/building-shader/before/MiniwowBuildingWorldSetup.cs",
+      "role": "offlineEvidence",
+      "sha256": "5aa36fa24d81a3ad1f12611a7ee5d1f7cac387eab65253fad21406e1f741efd2"
+    }
+  ],
+  "originalInputRefs": [
+    {
+      "path": "tools/building-system/logic/world-effects-source.json",
+      "sha256": "2929e95d6e508bb376b78fd43e0634e82e07b84c14a3512c66f30a2898f97ffe"
+    },
+    {
+      "path": "tools/building-system/logic/world-effects-imports.json",
+      "sha256": "338798d5318e11ca5982ee6062fd72df541fc060f7ef5fd4abc8575f51294e05"
+    }
+  ],
+  "previewRequest": {
+    "operation": "previewEffectMaterials"
+  },
+  "applyRequest": {
+    "operation": "repairEffectMaterials",
+    "effectShaderSha256": "2e9a0955379cb20ac6c65b4df004e9f515df9a5ea4f0cfe5d73b51caa4700fb8",
+    "effectShaderAuditSha256": "e18858032eebd74e4e6c6bf96c6be0778aba236ebab5dbe9322287616e21c203"
+  },
+  "requestPath": "client/Library/GameCLI/BuildingGrowth/world.request.json",
+  "resultPath": "client/Library/GameCLI/BuildingGrowth/world-result.json",
+  "validation": {
+    "exactMaterials": 5,
+    "programs": [
+      1,
+      2,
+      24,
+      122
+    ],
+    "matchingOriginalMip0PixelHashes": 7,
+    "offlineHlslStagesPassed": 8,
+    "offlineHlslWarnings": 0,
+    "actualUnityAssemblyCsharpErrors": 0,
+    "actualUnityAssemblyCsharpWarnings": "One inherited MSB3277 full-reference version conflict; raw log retained",
+    "codeVerifyErrors": 0,
+    "codeVerifyManualReview": "Existing Editor-only original selection object lookup OX015, unchanged code",
+    "unityNativeExecuted": false,
+    "runtimeAccepted": false
+  },
+  "explicitDifference": "Original ASTC textures reconstructed as existing decoded PNG. All seven mip0 RGBA SHA values match. Original sampler/sRGB/mip enable state restored; enabled target mip chains regenerated, original compressed storage and full per-level pixels not claimed.",
+  "nativeWrites": [
+    "new BuildingGrowth/SourceBuildingParticle.shader, preserve existing meta if repeated",
+    "only five existing BuildingGrowth .mat assets, preserve GUIDs, restore full used uniforms/texture slots/ST/keywords/queues",
+    "only six existing BuildingGrowth effect prefabs, preserve GUIDs, restore original particle modules/stream lists",
+    "seven existing BuildingGrowth PNG importer settings, preserve PNG files and GUIDs"
+  ],
+  "nativeRequiredAcceptance": "Compile ShaderLab/platform in Unity, inspect exact material/sampler/custom/stream records and GUID preservation, then visually regress construction and upgrade effects; see BUILDING-SHADER-HANDOFF.md"
+}

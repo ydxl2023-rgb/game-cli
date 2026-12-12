@@ -1,0 +1,206 @@
+{
+  "role": "developer input/source correspondence, no Native claim",
+  "formalSourceInputs": [
+    {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/config/propFight.xlsx",
+      "sha256": "88bd88dda11acc5eb307e9e671d960ce1fc5645a552f9f00f2a8e02f6f758834"
+    },
+    {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/SceneConfigExport/output/json/FightModelConfig.bytes",
+      "sha256": "12e05dae601f6336e5364bc2ca02f3079c2a440ee86532696e33d2317da19a01"
+    },
+    {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/SceneConfigExport/output/json/FightPlayConfig.bytes",
+      "sha256": "ca3186f2d979275decd6538009b307ef47d015cb56aaa60e87eba75476489720"
+    }
+  ],
+  "originalInputs": [
+    {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/research/config-study/tables/tbskillplay.json",
+      "sha256": "04030228038541827c2e0faec5dabb0ec802c5e959e645b8d641f7b6c86b6e38"
+    },
+    {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/research/config-study/tables/tbhero.json",
+      "sha256": "37e0dec20ec43b788fc117e5e6d994685743940a63582b6e42b9c9778d5388db"
+    }
+  ],
+  "originalPlayRow": {
+    "$type": "Zombie.Table.CfgSkillPlay",
+    "ID": 2005103,
+    "Animations": [
+      {
+        "$type": "Zombie.Table.Play.Animation",
+        "Name": "battle_idle",
+        "Time": 0.3
+      }
+    ],
+    "Particles": [
+      {
+        "$type": "Zombie.Table.Play.Particle",
+        "Name": "skill/e_skill_ms_shengguangshu_shifa_1",
+        "Delay": 0.3,
+        "Offset": {
+          "$type": "Zombie.Table.V3",
+          "X": 0,
+          "Y": 0,
+          "Z": 0
+        }
+      }
+    ],
+    "ParticlePoint": "",
+    "Sounds": [],
+    "HideModel": null,
+    "HitTimes": [
+      0.3
+    ],
+    "DamageTimes": 0,
+    "HitPosition": {
+      "value": 0,
+      "name": "Character"
+    },
+    "HitPoint": {
+      "value": 0,
+      "name": "Down"
+    },
+    "HitParticle": null,
+    "AdditionalTime": 0.5,
+    "FireBullet": false,
+    "BulletParam": null
+  },
+  "nonzeroHeroRebirthRows": [
+    {
+      "ID": 151,
+      "RebirthPlayId": 2005103
+    }
+  ],
+  "formalModelCount": 134,
+  "currentInstalledHeroIDs": [
+    125,
+    129,
+    133,
+    127,
+    139,
+    143,
+    138
+  ],
+  "formalRebirthPlayAbsent": true,
+  "formalModel151Absent": true,
+  "proposedSchema": {
+    "file": "propFight.xlsx",
+    "sheet": "FightModel",
+    "appendField": [
+      "RebirthPlayID",
+      "int"
+    ],
+    "rowDefault": "All current134 models0: original7heroes0; original base monster GetRebirthPlayId0. No151model added."
+  },
+  "proposedPlayRow": {
+    "ID": 2005103,
+    "Clip": "battle_idle",
+    "Duration": 0.3,
+    "HitTimes": [
+      0.3
+    ],
+    "DamageDelay": 0,
+    "AdditionalTime": 0.5,
+    "CastDelay": 0,
+    "Projectile": 0,
+    "NameTextID": 0,
+    "BulletDelay": 0,
+    "BulletMoveTime": 0,
+    "BulletStartX": 0,
+    "BulletStartY": 0,
+    "BulletStartZ": 0,
+    "BulletEndX": 0,
+    "BulletEndY": 0,
+    "BulletEndZ": 0,
+    "HitX": 0,
+    "HitY": 0,
+    "HitZ": 0,
+    "HitAtFeet": true,
+    "SourceCastDelay": 0.3,
+    "SourceCastX": 0,
+    "SourceCastY": 0,
+    "SourceCastZ": 0
+  },
+  "particleRequest": {
+    "playID": 2005103,
+    "sourceKey": "skill/e_skill_ms_shengguangshu_shifa_1",
+    "sourcePoint": "",
+    "offset": {
+      "$type": "Zombie.Table.V3",
+      "X": 0,
+      "Y": 0,
+      "Z": 0
+    },
+    "delay": 0.3,
+    "existingConsumer": "BattleLaneEffects.Select(play,true) then PlayCast at SourceCastDelay; root owns native original sourceCastEffects mapping",
+    "noBullet": true,
+    "noHitParticle": true,
+    "noHideModel": true,
+    "noSound": true
+  },
+  "mappingNotes": {
+    "Clip/Duration": "single original Animations[0].Name/Time, no shortening or alternate animation",
+    "HitTimes/DamageDelay/AdditionalTime": "raw HitTimes/DamageTimes/AdditionalTime",
+    "SourceCastDelay/XYZ": "raw particle Delay/Offset XYZ, emptyParticlePoint uses character transform",
+    "CastDelay/Projectile/NameTextID": "0: no legacy fallback cast, no bullet, no skill-name label",
+    "HitAtFeet": "original HitPoint.Down; noHitParticle so no extra hit effect",
+    "remainingFloatFields": "0: no bullet start/end/move or hit particle offsets in original row"
+  },
+  "reportContractProposal": {
+    "locked": true,
+    "participant": "Config.FightPlay rebirthPlayback nullable and NullIgnore",
+    "orderedEffect": "FightRevivePresentation revival nullable and NullIgnore",
+    "eventDTO": "int instanceId; Config.FightPlay playback (playback.ID already contains play ID)",
+    "actualFreeze": "FightResolver.CompleteCombatant(participant,model,inputs), all4 call sites. Version>=4 and nonzero frozen model.RebirthPlayID selects from already-copied inputs.plays, then JSON deep copies. Version3 or zero overwrites absent/null.",
+    "legacy": "FightReport.CapturePlayback unchanged, never infers missing old revival from current tables."
+  },
+  "sourceDrift": {
+    "status": "stale",
+    "files": 559,
+    "changed": 196,
+    "refreshed": false
+  },
+  "notDone": [
+    "No Unity/sourceExcel writes",
+    "No generatedcode edit",
+    "No151 ownership/content installed",
+    "No numericalordering or LaneView edits in this slice",
+    "No Native verification"
+  ],
+  "reviewRead": {
+    "path": "D:/sv_client/miniwow-parallel-battle-20261211/GameCLI/examples/unitys/miniwow/tools/battle-system/acceptance/runtime-source-review/revive-playback/SOURCE-REVIEW.md",
+    "sha256": "049923620b3a834cc9fd984a4d9b11dfb9c972968bed06d6dd68e5136943ee8d"
+  },
+  "originalMethods": [
+    {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/research/code-study/managed/decompiled/HotUpdate/Battle/BattleCharacterEntity.cs",
+      "fileSha256": "50f276ac540a2a8f255cba1d4bbb5cc6e5879b38e530b2f34b6daea9a3c13b31",
+      "signature": "public CfgSkillPlay GetSkillPlayCfg",
+      "utf8MethodSha256": "5a0946df323620835493181e9e2c46c80ddba498c5637b1a3a0a42324a00df3a",
+      "startLine": 150
+    },
+    {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/research/code-study/managed/decompiled/HotUpdate/Battle/BattleCharacterEntity.cs",
+      "fileSha256": "50f276ac540a2a8f255cba1d4bbb5cc6e5879b38e530b2f34b6daea9a3c13b31",
+      "signature": "protected virtual int GetRebirthPlayId",
+      "utf8MethodSha256": "caf6ab869364bdfef2b53d3fd71a8f2469e94efe2f18561c9ac46b787ceef30c",
+      "startLine": 179
+    },
+    {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/research/code-study/managed/decompiled/HotUpdate/Battle/BattleCharacterEntity.cs",
+      "fileSha256": "50f276ac540a2a8f255cba1d4bbb5cc6e5879b38e530b2f34b6daea9a3c13b31",
+      "signature": "public Sequence Attack",
+      "utf8MethodSha256": "bbe716f684aba6365da032406d7a56f585551d7feb0a276a7f488591f4316bba",
+      "startLine": 192
+    },
+    {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/research/code-study/managed/decompiled/HotUpdate/Battle/BattleHeroEntity.cs",
+      "fileSha256": "f94b28a534c71a8c3bc0456da24d60e96d26bb39f15b3654cb627240a4ef8ecb",
+      "signature": "protected override int GetRebirthPlayId",
+      "utf8MethodSha256": "4354f406175e5963db463f86599ef15c7c8ac2c129e5a8c76a5297ee1727a477",
+      "startLine": 54
+    }
+  ]
+}

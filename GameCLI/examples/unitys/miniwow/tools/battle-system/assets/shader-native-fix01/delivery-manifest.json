@@ -1,0 +1,114 @@
+{
+  "scope": "Editor-only native particle emission initialization fix over immutable bfd53 shader mechanism package",
+  "beforeAuthorSha256": "7395fcef701ba4871d342ef6e9ce3b25cc7f9c9746bce22b061f1e89594ab721",
+  "afterAuthorSha256": "da32b565e67938e18da05be507fea53a0bb3dbe93f939f67fefef7a222e8efae",
+  "previousManifests": [
+    {
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\delivery-manifest.json",
+      "sha256": "2a177e7e89d545bd4a74cc5cf0fb5be96ff275907d3914567609457285f988b2",
+      "allFilesUnchanged": true
+    },
+    {
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-inputs\\delivery-manifest.json",
+      "sha256": "a131f7a8e88d22a72eee4ec261c0eb2e684ec594bbe8af4a7b4cb072b48149de",
+      "allFilesUnchanged": true
+    },
+    {
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-animation\\delivery-manifest.json",
+      "sha256": "a730518ac24f6f16048b32ffc9627a84c1b128ed36267d892c08fe5f33c2f9fc",
+      "allFilesUnchanged": true
+    },
+    {
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\projectile-shaders\\delivery-manifest.json",
+      "sha256": "bfd53da6a8e780fdfec50edc449d5702e303839887839d4264cc71ecb38b5e52",
+      "allFilesUnchanged": true
+    }
+  ],
+  "checks": {
+    "onlyVerifyNativeStreamsChanged": true,
+    "originalFourConfigurationsPreserved": true,
+    "originalBakeAndUvAssertionsPreserved": true,
+    "addedLivingParticleAndCustomDataRoundTripAssertions": true,
+    "unityAssemblyCompileErrors": 0,
+    "codeErrors": 0,
+    "reviewedCodeAdvisories": 1,
+    "nativeUnityOperations": false,
+    "nativePlanPassed": false,
+    "shaderUtil69Passed": false,
+    "gpuAccepted": false
+  },
+  "files": [
+    {
+      "path": "tools/battle-system/assets/shader-native-fix01/payload/client/Assets/Editor/MiniwowBattleProjectileShaderSetup.cs",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-native-fix01\\payload\\client\\Assets\\Editor\\MiniwowBattleProjectileShaderSetup.cs",
+      "sha256": "da32b565e67938e18da05be507fea53a0bb3dbe93f939f67fefef7a222e8efae",
+      "bytes": 27321
+    },
+    {
+      "path": "tools/battle-system/assets/shader-native-fix01/author.diff",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-native-fix01\\author.diff",
+      "sha256": "a9e906e2f0a5a07673f943131cfa7769db59705a6dec448f271aa7d0d1328c0e",
+      "bytes": 3597
+    },
+    {
+      "path": "tools/battle-system/assets/shader-native-fix01/bindings-reference.json",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-native-fix01\\bindings-reference.json",
+      "sha256": "8de154f155afae0ad26a7d3f2d713d6f8aeafa7250042097cb3221a500213e53",
+      "bytes": 1058
+    },
+    {
+      "path": "tools/battle-system/assets/shader-native-fix01/check.py",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-native-fix01\\check.py",
+      "sha256": "fd10818a7720c329fb34cce20782f73ea3a5ab74b69e2dbf25e312b2bb51e04a",
+      "bytes": 2903
+    },
+    {
+      "path": "tools/battle-system/assets/shader-native-fix01/code-check.json",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-native-fix01\\code-check.json",
+      "sha256": "fecf40be5ec12925d5507a7fd5033de4b9fb69ddbc33e2b8576280194c08a7ce",
+      "bytes": 5715
+    },
+    {
+      "path": "tools/battle-system/assets/shader-native-fix01/compile.log",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-native-fix01\\compile.log",
+      "sha256": "6d6f0f37d523063adac9860558ec77a581e75b125b65d5a08354d543cb999c47",
+      "bytes": 10487
+    },
+    {
+      "path": "tools/battle-system/assets/shader-native-fix01/copy-request.json",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-native-fix01\\copy-request.json",
+      "sha256": "1755f535718389ad381dee02949c733fc7c3d4b930da84a559ba03be705cecf6",
+      "bytes": 931
+    },
+    {
+      "path": "tools/battle-system/assets/shader-native-fix01/DELIVERY.md",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-native-fix01\\DELIVERY.md",
+      "sha256": "fb718e4bc7c40d98137ba52591409d46f01fab61db61726eff3a48cc37e5b09f",
+      "bytes": 4989
+    },
+    {
+      "path": "tools/battle-system/assets/shader-native-fix01/native-r03-shader-plan.json",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-native-fix01\\native-r03-shader-plan.json",
+      "sha256": "d27839cb72769b1c0f87d041a109ef8fc1200318efad2362655e9856b73b66fa",
+      "bytes": 1144
+    },
+    {
+      "path": "tools/battle-system/assets/shader-native-fix01/source-drift.json",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-native-fix01\\source-drift.json",
+      "sha256": "c13348833854e01eaa152744975527cb34d22d36ba1d225cced8fccfe21a4a3c",
+      "bytes": 13925
+    },
+    {
+      "path": "tools/battle-system/assets/shader-native-fix01/structs-reference.json",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-native-fix01\\structs-reference.json",
+      "sha256": "92a4a93f66583ddb7bdef989531beb0cba8259c63bc81b31d2323b58814a3c42",
+      "bytes": 715
+    },
+    {
+      "path": "tools/battle-system/assets/shader-native-fix01/target-api.xml.json",
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-native-fix01\\target-api.xml.json",
+      "sha256": "fc3e07200ffea00edac31ae52332a81a837906bc4b18d44525b91e9c683b1d12",
+      "bytes": 3745
+    }
+  ]
+}

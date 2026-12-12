@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "scope": "Only three original decorative Image raycast bools; no gameplay/Meta changes",
+  "imageFileIds": [
+    2561738389191099532,
+    3130320175815157347,
+    2926088246365983069
+  ],
+  "beforeSha256": "690d43335cb4f4a33b5d43509512ae66d1e112095b96b106d5cd8c99947765f3",
+  "afterSha256": "bcfd693d45bd3202d1c3b67963f735c45316e4454eb9352091762b4223e301c0",
+  "metaUnchanged": true,
+  "metaSha256": "a92cff5c5c397b5ecd6ece368e1dceb19d3255f36712028de2121f8e53774ac9",
+  "prefabGuid": "cec31944fb0cd3946bdc3e6a16d25972",
+  "originalIntent": "HeroCallResultPage heroIcon/pieceIcon/trade touchable=false; bg.onClick.CloseView",
+  "nativePointerAccepted": false,
+  "formalCommands": [
+    {
+      "asset": "Assets/Data/Widgets/Recruit/UIRecruitCall.prefab",
+      "path": "UIRecruitCall/ResultVisible/ResultPortrait",
+      "component": "UnityEngine.UI.Image",
+      "property": "m_RaycastTarget",
+      "value": false
+    },
+    {
+      "asset": "Assets/Data/Widgets/Recruit/UIRecruitCall.prefab",
+      "path": "UIRecruitCall/ResultVisible/ResultPieceIcon",
+      "component": "UnityEngine.UI.Image",
+      "property": "m_RaycastTarget",
+      "value": false
+    },
+    {
+      "asset": "Assets/Data/Widgets/Recruit/UIRecruitCall.prefab",
+      "path": "UIRecruitCall/ResultVisible/ResultTradeIcon",
+      "component": "UnityEngine.UI.Image",
+      "property": "m_RaycastTarget",
+      "value": false
+    }
+  ],
+  "sourceInputPriorSha256": "cc060b9a7ba4f097a142ef06dd688129e59af00eb26deb97193a3e0efeeabd82",
+  "rawEvidence": "client/Library/GameCLI/BattleSystem/native-r08"
+}

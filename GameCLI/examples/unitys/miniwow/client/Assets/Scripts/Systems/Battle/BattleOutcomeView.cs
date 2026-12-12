@@ -9,6 +9,43 @@ using UnityEngine.UI;
 /// <summary>Displays accepted settlement rewards, frozen party statistics and the real task ribbon.</summary>
 public sealed class BattleOutcomeView : MonoBehaviour
 {
+    /// <summary>Original random-dungeon result page with independent member and drop lists.</summary>
+    [SerializeField]
+    private UIBattleRandomOutcome randomOutcome;
+
+    /// <summary>Original three-tab frozen member statistic popup.</summary>
+    [SerializeField]
+    private UIBattleStatistics statisticsPage;
+
+    /// <summary>Condition-approved original failure suggestions.</summary>
+    [SerializeField]
+    private UIBattleFailureTips failureTips;
+
+    /// <summary>Original non-final return action.</summary>
+    [SerializeField]
+    private Button returnButton;
+
+    /// <summary>Original centered final-page return action.</summary>
+    [SerializeField]
+    private Button finalReturnButton;
+
+    /// <summary>Original failed non-final retry action.</summary>
+    [SerializeField]
+    private Button tryButton;
+
+    /// <summary>Original won non-final next action.</summary>
+    [SerializeField]
+    private Button nextButton;
+
+    /// <summary>Widget-owned navigation intent bridge.</summary>
+    private Action<BattleResultDestination> navigate;
+
+    /// <summary>Active accepted result classification.</summary>
+    private bool randomResult;
+
+    /// <summary>Whether this native page instance already released its owned controls.</summary>
+    private bool closed;
+
     /// <summary>Outcome for this battle presentation.</summary>
     [SerializeField]
     private GameObject outcome;
@@ -32,6 +69,12 @@ public sealed class BattleOutcomeView : MonoBehaviour
     /// <summary>Settlement ribbons in visible route order.</summary>
     [SerializeField]
     private Image[] cardSeals;
+
+    /// <summary>Original successful team ribbon retained before any playback result changes the shared images.</summary>
+    private Sprite victory;
+
+    /// <summary>Original successful group ribbon retained for repeated read-only result projections.</summary>
+    private Sprite groupVictory;
 
     /// <summary>Result teams for this battle presentation.</summary>
     [SerializeField]
@@ -171,14 +214,54 @@ public sealed class BattleOutcomeView : MonoBehaviour
     [SerializeField]
     private Sprite defeat;
 
+    /// <summary>Connects the owner widget's typed result navigation bridge.</summary>
+    /// <param name="request">Runtime-owned navigation intent.</param>
+    internal void BindNavigation(Action<BattleResultDestination> request)
+    {
+        navigate = request;
+    }
+
+    /// <summary>Keeps all original result actions on the actual safe bottom edge.</summary>
+    /// <param name="safe">Safe rectangle in the owning fight widget coordinate space.</param>
+    /// <param name="root">Actual owning fight-widget transform.</param>
+    internal void FitControls(Rect safe, Transform root)
+    {
+        Button[] buttons = { returnButton, finalReturnButton, tryButton, nextButton };
+        for (int index = 0; index < buttons.Length; index++)
+        {
+            var control = (RectTransform)buttons[index].transform;
+            control.anchorMin = control.anchorMax = new Vector2(.5f,.5f);
+            control.pivot = new Vector2(.5f,.5f);
+            float x = index == 0 ? -240 : index == 1 ? 0 : 240;
+            control.position = root.TransformPoint(new Vector3(safe.center.x + x, safe.yMin + 80));
+        }
+        var tips = (RectTransform)failureTips.transform;
+        float scale = Mathf.Min(1, safe.width / tips.rect.width);
+        tips.localScale = Vector3.one * scale;
+        tips.pivot = new Vector2(.5f, 0);
+        float buttonTop = safe.yMin + 80 + ((RectTransform)returnButton.transform).rect.height
+            * returnButton.transform.localScale.y * .5f;
+        tips.position = root.TransformPoint(new Vector3(safe.center.x, buttonTop + 59 * 1.5f));
+    }
+
     /// <summary>Initializes result controls and native relation baselines once for this page instance.</summary>
     /// <param name="report">Current frozen report.</param>
     /// <param name="captions">Detached original profession caption values.</param>
     internal void Initialize(FightReport report, string[] captions)
     {
+        closed = false;
+        victory = cardSeals[0].sprite;
+        groupVictory = groupSeal.sprite;
         Array.Copy(captions, professionNames, professionNames.Length);
         statistics.SetActive(false);
         statisticsClose.onClick.AddListener(HideStatistics);
+        returnButton.onClick.AddListener(Return);
+        finalReturnButton.onClick.AddListener(Return);
+        tryButton.onClick.AddListener(Again);
+        nextButton.onClick.AddListener(Again);
+        randomOutcome.gameObject.SetActive(false);
+        statisticsPage.gameObject.SetActive(false);
+        failureTips.gameObject.SetActive(false);
         outcome.SetActive(false);
         for (int index = 0; index < 3; index++)
         {
@@ -200,9 +283,10 @@ public sealed class BattleOutcomeView : MonoBehaviour
         for (int lane = 0; lane < ordered.Length; lane++)
         {
             var roster = ordered[lane].GetMembers();
-            int portrait = Array.IndexOf(portraitKeys, roster[0].modelId);
+            var mvp = BattleSettlementProjection.Mvp(ordered[lane]);
+            int portrait = Array.IndexOf(portraitKeys, (mvp ?? roster[0]).modelId);
             overviewPortraits[lane].sprite = bodyPortraits[portrait];
-            overviewPortraits[lane].enabled = true;
+            overviewPortraits[lane].enabled = mvp != null;
             overviewPortraits[lane].preserveAspect = false;
             overviewPortraits[lane].rectTransform.sizeDelta = bodySizes[portrait] * 1.2f;
             overviewPortraits[lane].rectTransform.anchoredPosition = bodyAnchors[lane]
@@ -243,23 +327,39 @@ public sealed class BattleOutcomeView : MonoBehaviour
     /// <param name="won">Actual frozen route result.</param>
     internal void EndRoute(int index, bool won)
     {
-        if (!won)
-            cardSeals[index].sprite = defeat;
+        cardSeals[index].sprite = won ? victory : defeat;
     }
 
     /// <summary>Hides the accepted result when the return journey starts.</summary>
     internal void Hide()
     {
         outcome.SetActive(false);
+        if (randomOutcome.GetVM() != null)
+            randomOutcome.Unref(randomOutcome.GetVM());
+        randomOutcome.gameObject.SetActive(false);
+        HideStatistics();
+        if (failureTips.GetVM() != null)
+            failureTips.Unref(failureTips.GetVM());
+        failureTips.gameObject.SetActive(false);
     }
 
     /// <summary>Releases only this result instance's controls and report reference.</summary>
     internal void Close()
     {
+        if (closed)
+            return;
+
+        closed = true;
+        Hide();
         statisticsClose.onClick.RemoveListener(HideStatistics);
+        returnButton.onClick.RemoveListener(Return);
+        finalReturnButton.onClick.RemoveListener(Return);
+        tryButton.onClick.RemoveListener(Again);
+        nextButton.onClick.RemoveListener(Again);
         foreach (var button in statisticsButtons)
             button.onClick.RemoveAllListeners();
         deployedReport = null;
+        navigate = null;
     }
 
     /// <summary>Displays the settled encounter and granted items.</summary>
@@ -267,9 +367,43 @@ public sealed class BattleOutcomeView : MonoBehaviour
     /// <param name="task">Actual issued task after the accepted settlement.</param>
     internal void ShowOutcome(FightReport report, TaskEntity task)
     {
+        deployedReport = report;
+        randomResult = report.mode == FightMode.Random;
+        if (randomResult)
+        {
+            outcome.SetActive(false);
+            randomOutcome.Show(report, Return, ShowStatistics);
+
+            return;
+        }
+
+        BindParty(report);
+        var ordered = report.formation.OrderBy(lane => lane.displayOrder).ToArray();
+        for (int index = 0; index < ordered.Length; index++)
+        {
+            bool won = BattleSettlementProjection.Won(ordered[index]);
+            EndRoute(index, won);
+        }
         outcome.SetActive(true);
+        bool final = BattleSettlementProjection.IsFinal(report);
+        returnButton.gameObject.SetActive(!final);
+        finalReturnButton.gameObject.SetActive(final);
+        tryButton.gameObject.SetActive(!final && !report.won);
+        nextButton.gameObject.SetActive(!final && report.won);
+        var tips = new VMBattleFailureTips();
+        failureTips.gameObject.SetActive(!report.won);
         if (!report.won)
-            groupSeal.sprite = groupDefeat;
+        {
+            if (!failureTips.Ref(tips))
+                throw new InvalidOperationException("Native failure-tip Metadata could not bind.");
+
+            foreach (var tip in report.settlement?.failTips ?? new System.Collections.Generic.List<FightFailureTip>())
+                if (report.settlement.eligibleFailTipIds.Contains(tip.id))
+                    tips.Rows.Add(new VMBattleFailureTip {
+                        Icon = WidgetSpritePath.Resolve(tip.iconPath), Title = CommonText.Get(tip.titleTextId)
+                    });
+        }
+        groupSeal.sprite = report.won ? groupVictory : groupDefeat;
         clearTask.gameObject.SetActive(false);
         questIcon.SetActive(false);
         questCheck.SetActive(false);
@@ -281,23 +415,21 @@ public sealed class BattleOutcomeView : MonoBehaviour
         questRibbon.gameObject.SetActive(questCompleted);
         TickOutcome(0);
         rewardCaption.text = CommonText.Get(Config.Excel.TEXT_FIGHT_CLEAR_REWARD);
-        resultStage.text = CommonText.Get(Config.Excel.battleEntryConfig[report.stageId].TitleTextID)
-            + CommonText.Get(Config.Excel.battleEntryConfig[report.stageId].NameTextID);
-        var granted = report.grantedRewards ?? (report.rewardCount > 0 && report.firstClearReward != null
-            ? new System.Collections.Generic.List<FightReward> { new FightReward {
-                itemId = report.firstClearReward.itemId,
-                amount = report.rewardCount
-            } } : new System.Collections.Generic.List<FightReward>());
-        if (granted.Count > rewardCards.Length)
+        resultStage.text = report.settlement == null
+            ? CommonText.Get(Config.Excel.battleEntryConfig[report.stageId].TitleTextID)
+                + CommonText.Get(Config.Excel.battleEntryConfig[report.stageId].NameTextID)
+            : CommonText.Get(report.settlement.mapNameTextId) + CommonText.Get(report.settlement.stageNameTextId);
+        var granted = BattleSettlementProjection.Granted(report);
+        if (granted.Length > rewardCards.Length)
             throw new InvalidOperationException("The accepted reward list exceeds the native bound item slots.");
 
-        rewardCaption.gameObject.SetActive(granted.Count > 0);
+        rewardCaption.gameObject.SetActive(granted.Length > 0);
         for (int index = 0; index < rewardCards.Length; index++)
         {
-            rewardCards[index].SetActive(index < granted.Count);
-            rewardIcons[index].gameObject.SetActive(index < granted.Count);
-            rewardQuantities[index].gameObject.SetActive(index < granted.Count);
-            if (index >= granted.Count)
+            rewardCards[index].SetActive(index < granted.Length);
+            rewardIcons[index].gameObject.SetActive(index < granted.Length);
+            rewardQuantities[index].gameObject.SetActive(index < granted.Length);
+            if (index >= granted.Length)
                 continue;
 
             int icon = Array.IndexOf(rewardIconKeys, granted[index].itemId);
@@ -313,6 +445,9 @@ public sealed class BattleOutcomeView : MonoBehaviour
     /// <param name="delta">Elapsed presentation time.</param>
     internal void TickOutcome(float delta)
     {
+        if (randomResult)
+            return;
+
         outcomeTime += delta;
         SetOpacity(outcomeBackdrop, .9f * QuadOut(Mathf.Clamp01(outcomeTime / .20833334f)));
         if (!questCompleted)
@@ -345,17 +480,28 @@ public sealed class BattleOutcomeView : MonoBehaviour
     private void ShowStatistics(int index)
     {
         var current = deployedReport.formation.OrderBy(lane => lane.displayOrder).ElementAt(index);
-        int health = current.RemainingHealth();
-        statisticsText.text = string.Format(CommonText.Get(Config.Excel.TEXT_FIGHT_CARD), index + 1,
-            CommonText.Get(health > 0 ? Config.Excel.TEXT_FIGHT_CLEARED : Config.Excel.TEXT_FIGHT_FALLEN),
-            current.DealtDamage(), health);
-        statistics.SetActive(true);
+        statisticsPage.Show(current);
     }
 
     /// <summary>Closes only the local frozen-statistics plate.</summary>
     private void HideStatistics()
     {
         statistics.SetActive(false);
+        if (statisticsPage.GetVM() != null)
+            statisticsPage.Unref(statisticsPage.GetVM());
+        statisticsPage.gameObject.SetActive(false);
+    }
+
+    /// <summary>Requests the existing runtime's normal battle exit.</summary>
+    private void Return()
+    {
+        navigate?.Invoke(BattleResultDestination.ReturnTown);
+    }
+
+    /// <summary>Both source Again buttons exit before opening the map and Boss list.</summary>
+    private void Again()
+    {
+        navigate?.Invoke(BattleResultDestination.BossList);
     }
 
     /// <summary>Preserves the source label pivot while its related icon follows the auto-sized left edge.</summary>

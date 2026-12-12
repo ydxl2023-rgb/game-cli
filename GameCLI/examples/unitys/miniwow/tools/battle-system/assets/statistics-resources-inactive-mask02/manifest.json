@@ -1,0 +1,33 @@
+{
+  "scope": "Two required-mask lookups include inactive prototype parents; no nullguard, unchanged geometry and metadata validation",
+  "dependency": {
+    "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\statistics-resources-01\\manifest.json",
+    "sha256": "94c57d6b266fc7bfa003af0ad87d90c9806bda5eb63d4ca6c2d5965ca50b1c3f"
+  },
+  "target": "client/Assets/Editor/MiniwowBattleStatisticsResourceSetup.cs",
+  "beforeSha256": "19d88455d46440197ad3d459472bca8c09ed2d8167d5df1fdafe818d88f2ab78",
+  "sha256": "48266b8fa30172e96e8c2616543c0df8839b306a5c944e8ba8c500c1ea417fc9",
+  "payload": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\statistics-resources-inactive-mask02\\source\\client\\Assets\\Editor\\MiniwowBattleStatisticsResourceSetup.cs",
+  "patchSha256": "09f66a94cb5d0eec3a44f12950041a57963d0da57c225a9f4b2eb64f266a6ec0",
+  "codeVerify": {
+    "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\statistics-resources-inactive-mask02\\code-verify.json",
+    "sha256": "d17c8e3339395f59e5594dfae7f03d99cf638e074911cf476d448379eb80dcfc",
+    "issues": []
+  },
+  "compile": {
+    "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleSystem\\development\\statistics-resources-inactive-mask02\\compile\\input-manifest.json",
+    "sources": 498,
+    "actualReferences": 151,
+    "exitCode": 0
+  },
+  "sourceEvidence": [
+    "SettlementSetup.Scroll prototype.SetActive(false); Widgets GetComponentsInChildren(type,true)",
+    "Actual A recursive inspect: UIStats/.../UIBattleStatisticHero_Prototype inactive; Mask/Head activeSelftrue below inactive ancestor",
+    "Unity Component.GetComponentInParent<T>(bool) target overload compiled against actual UnityEngine refs"
+  ],
+  "nativeBeforeEvidence": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BuildingSystem\\integration\\post-r-r12\\statistics-before-recursive.json",
+    "sha256": "9ae4bb99fd091b3cba8e93ef1b1af4fae8cec8b16063ab8c13aeb520fc6b0f4b"
+  },
+  "nativeExecuted": false
+}

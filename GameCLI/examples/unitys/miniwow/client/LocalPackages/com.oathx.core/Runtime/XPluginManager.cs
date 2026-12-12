@@ -204,9 +204,6 @@ namespace Oathx.Core
         /// <returns></returns>
         public static bool FireEvent<T>(T fireEvent) where T : IEvent
         {
-#if UNITY_EDITOR
-            Debug.Log($"[{Time.frameCount}] Fire event <color=magenta>{fireEvent}</color>");
-#endif
             return XPluginManager.GetSingleton().FireEvent(fireEvent);
         }
     }

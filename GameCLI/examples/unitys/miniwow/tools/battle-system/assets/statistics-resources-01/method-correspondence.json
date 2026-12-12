@@ -1,0 +1,61 @@
+{
+  "original": [
+    {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/research/code-study/managed/decompiled/HotUpdate/Zombie/UIBattleDataStatisticView.cs",
+      "sha256": "a679d76f696528a67288f9844753f9857ebab124807620ccc488b30cf2653d8b",
+      "actualMethodsRead": [
+        "OnInitialize",
+        "OnShow",
+        "Refresh",
+        "GetNum"
+      ]
+    },
+    {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/research/code-study/managed/decompiled/HotUpdate/Zombie/UIHeroHead.cs",
+      "sha256": "fc81236b16470b2a180e8aeb0a0839238a53fe13c76448a49ad3996470cf8fac",
+      "actualMethodsRead": [
+        "ConstructFromXML",
+        "SetHero"
+      ]
+    },
+    {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/research/code-study/managed/decompiled/HotUpdate/Dungeon/UIGroupBattleHeroHead.cs",
+      "sha256": "63251ebd7304f5c11ff9807307a43dc3ad5fdcf909d5ffb86cdc7b582d3e90a6",
+      "actualMethodsRead": [
+        "ConstructFromXML",
+        "Refresh"
+      ]
+    }
+  ],
+  "target": [
+    {
+      "path": "client/Assets/Scripts/Systems/Battle/UI/UIBattleStatistics.cs",
+      "sha256": "c564ebfaf22ea827f98435cd5882490de71347a1c3dc835e436113ac6cef6331"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Battle/UI/UIBattleRandomOutcome.cs",
+      "sha256": "977e96a6d2e5193dcd0292e8635fef4fd3f8fc0dfc1c9e6430049e276214ab54"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowBattleSettlementSetup.cs",
+      "sha256": "baecacfa95e77e636c17888e28753d2106a59d82dc017c99f562223104a2bcba"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowBattleStatisticsResourceSetup.cs",
+      "sha256": "19d88455d46440197ad3d459472bca8c09ed2d8167d5df1fdafe818d88f2ab78"
+    }
+  ],
+  "reusedFrameworkMethods": [
+    {
+      "path": "client/LocalPackages/com.oathx.widget/Editor/WidgetMetadataPrefabGenerator.cs",
+      "sha256": "162ef347eafce4a00f39d1fb7d664e4fb067ce3904a4a862d037b947f8b10840",
+      "method": "GenerateAt(path,uiName,vmName,dryRun:true,objectPath)"
+    },
+    {
+      "path": "client/LocalPackages/com.oathx.widget/Runtime/Metadata/Metadata.cs",
+      "sha256": "4b0132aa77e8ffac20bb04e1733f059f4257e9aa41f7d39e0b70145d5967ab5f",
+      "method": "actual Metadata.metadatas field components, not name-based prefab guessing"
+    }
+  ],
+  "productDifference": "Same actual frozen totals/percent/max-ratio/tween and empty-drop policy. Static FGUI controller paths become serialized concrete Widget arrays, original GButton icon override now applied. NativeHead relation/Slider geometry corrections only, no new SyncSprite framework/guard/fallback."
+}

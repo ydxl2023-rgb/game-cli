@@ -618,6 +618,81 @@ public sealed class HomeScene : MonoBehaviour
         sceneInput.HidePrototypeTargets();
     }
 
+    /// <summary>Starts only the original world presentation for an already committed level change.</summary>
+    /// <param name="buildingId">Original building identity.</param>
+    /// <param name="previousLevel">Committed input level.</param>
+    /// <param name="level">Committed output level.</param>
+    /// <returns>Whether the authored world accepted the actual level transition.</returns>
+    public bool PlayBuildingUpgrade(int buildingId, int previousLevel, int level)
+    {
+        return openingScene.PlayBuildingUpgrade(buildingId, previousLevel, level);
+    }
+
+    /// <summary>Reads the actual source construction presentation without another business timer.</summary>
+    /// <param name="buildingId">Original building identity.</param>
+    /// <param name="remainingSeconds">Seconds left before its original model switch.</param>
+    /// <param name="progress">Normalized progress of that actual presentation.</param>
+    /// <returns>Whether that building's source construction presentation is running.</returns>
+    public bool TryGetBuildingConstruction(int buildingId, out float remainingSeconds, out float progress)
+    {
+        return openingScene.TryGetBuildingConstruction(buildingId, out remainingSeconds, out progress);
+    }
+
+    /// <summary>Projects the original PeopleBubble mount used by the construction countdown.</summary>
+    /// <param name="buildingId">Original building identity.</param>
+    /// <returns>The source mount projected by the active Home camera.</returns>
+    public Vector3 GetBuildingConstructionScreenPoint(int buildingId)
+    {
+        return sceneCamera.WorldToScreenPoint(openingScene.GetBuildingConstructionPosition(buildingId));
+    }
+
+    /// <summary>Freezes the actual player position at the start of the original repair cost flight.</summary>
+    /// <returns>The current logical player position in world space.</returns>
+    public Vector3 GetBuildingRepairFlightStart()
+    {
+        return player.position;
+    }
+
+    /// <summary>Projects the original operation bubble at Bubble plus its source half-unit offset.</summary>
+    /// <param name="buildingId">Original building identity.</param>
+    /// <returns>The operation-bubble mount projected by the actual Home camera.</returns>
+    public Vector3 GetBuildingRepairBubbleScreenPoint(int buildingId)
+    {
+        return sceneCamera.WorldToScreenPoint(openingScene.GetBuildingRepairBubblePosition(buildingId));
+    }
+
+    /// <summary>Projects one original cost coin along its source world-space quadratic curve.</summary>
+    /// <param name="buildingId">Original building identity.</param>
+    /// <param name="startWorldPosition">Actual player position captured before the flight.</param>
+    /// <param name="progress">Normalized progress of this coin's own quarter-second flight.</param>
+    /// <returns>The source curve point projected by the active Home camera.</returns>
+    public Vector3 GetBuildingRepairFlightScreenPoint(int buildingId, Vector3 startWorldPosition, float progress)
+    {
+        return sceneCamera.WorldToScreenPoint(
+            openingScene.GetBuildingRepairFlightPoint(buildingId, startWorldPosition, progress));
+    }
+
+    /// <summary>Changes only the original repair movement gate without overriding page or map ownership.</summary>
+    /// <param name="value">Whether the active cost presentation releases manual movement.</param>
+    public void SetRepairInputEnabled(bool value)
+    {
+        sceneInput.SetRepairInputEnabled(value);
+    }
+
+    /// <summary>Reads page ownership without treating the repair's own movement block as cancellation.</summary>
+    /// <returns>Whether the map and facility owners still permit the ongoing world repair.</returns>
+    public bool CanContinueBuildingRepair()
+    {
+        return sceneInput && sceneInput.AllowsPageInput();
+    }
+
+    /// <summary>Faces the original repair destination before the source coin flight begins.</summary>
+    /// <param name="buildingId">Original building identity.</param>
+    public void FaceBuildingRepair(int buildingId)
+    {
+        player.Face(openingScene.GetBuildingRepairFlightPoint(buildingId, player.position, 1f));
+    }
+
     /// <summary>Projects opening progress into serialized scene presentation.</summary>
     /// <param name="opening">The entity-owned rescue progress.</param>
     public void ShowOpening(HomeOpening opening)

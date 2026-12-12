@@ -9,6 +9,13 @@ using UnityEngine.UI;
 [InitializeOnLoad]
 public static class MiniwowSettlementSetup
 {
+    /// <summary>Existing native objects whose presentation depends on the current village row.</summary>
+    private static readonly string[] configuredContentNames = new[] {
+        "CurrentRank", "CurrentLevel", "CurrentName", "CurrentNameBack", "Arrow",
+        "Benefit1Back", "Benefit1Decor", "Benefit1Icon", "Benefit1Text",
+        "Benefit2Back", "Benefit2Decor", "Benefit2Icon", "Benefit2Text"
+    };
+
     /// <summary>Registers the explicit edit-mode binding request processor.</summary>
     static MiniwowSettlementSetup()
     {
@@ -51,17 +58,113 @@ public static class MiniwowSettlementSetup
             || EditorApplication.isPlayingOrWillChangePlaymode)
             return;
 
+        string operation = File.ReadAllText(request).Trim();
         File.Delete(request);
         try
         {
-            Install();
-            File.WriteAllText("../tools/ui-polish/settlement-bind-result.json", "{\"ok\":true}");
+            var result = new JObject { ["ok"] = true };
+            if (operation == "growth-feedback-preview")
+                result["result"] = JObject.Parse(MiniwowGrowthFeedbackSetup.PreviewSettlement());
+            else if (operation.StartsWith("growth-feedback-apply ", System.StringComparison.Ordinal))
+                result["result"] = JObject.Parse(MiniwowGrowthFeedbackSetup.ApplySettlement(
+                    operation.Substring("growth-feedback-apply ".Length).Trim()));
+            else if (operation == "growth-feedback-inspect")
+                result["result"] = JObject.Parse(MiniwowGrowthFeedbackSetup.InspectSettlement());
+            else if (operation == "growth-feedback-validate")
+                result["result"] = JObject.Parse(MiniwowGrowthFeedbackSetup.ValidateSettlement());
+            else if (operation == "configuration-content-preview")
+                result["result"] = BindConfigurationContent(false);
+            else if (operation == "configuration-content-apply")
+                result["result"] = BindConfigurationContent(true);
+            else if (operation == "growth-upgrade-button")
+                BindGrowthUpgradeButton();
+            else
+                Install();
+
+            File.WriteAllText("../tools/ui-polish/settlement-bind-result.json", result.ToString());
         }
         catch (System.Exception exception)
         {
             File.WriteAllText("../tools/ui-polish/settlement-bind-result.json",
                 new JObject { ["ok"] = false, ["error"] = exception.ToString() }.ToString());
             Debug.LogException(exception);
+        }
+    }
+
+    /// <summary>Previews or binds existing configuration-dependent objects without rebuilding the popup.</summary>
+    /// <param name="apply">Whether to save the thirteen verified object references.</param>
+    /// <returns>The exact object names and saved binding status.</returns>
+    private static JObject BindConfigurationContent(bool apply)
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        const string path = "Assets/Data/Widgets/Home/UIHomeSettlement.prefab";
+        string[] names = configuredContentNames;
+
+        var root = PrefabUtility.LoadPrefabContents(path);
+        try
+        {
+            var nodes = root.GetComponentsInChildren<Transform>(true);
+            var content = names.Select(name => nodes.Single(node => node.name == name).gameObject).ToArray();
+            var binding = new SerializedObject(root.GetComponent<UIHomeSettlement>());
+            if (apply)
+            {
+                AssignConfigurationContent(binding, root);
+                binding.ApplyModifiedPropertiesWithoutUndo();
+                PrefabUtility.SaveAsPrefabAsset(root, path);
+                var saved = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                var savedBinding = new SerializedObject(saved.GetComponent<UIHomeSettlement>());
+                var savedField = savedBinding.FindProperty("configuredContent");
+                if (savedField.arraySize != names.Length)
+                    throw new System.InvalidOperationException("Settlement content binding count changed.");
+
+                for (int index = 0; index < names.Length; index++)
+                {
+                    var node = (GameObject)savedField.GetArrayElementAtIndex(index).objectReferenceValue;
+                    if (!node || node.name != names[index] || !node.transform.IsChildOf(saved.transform))
+                        throw new System.InvalidOperationException("Settlement content binding owner changed.");
+                }
+            }
+
+            return new JObject { ["applied"] = apply, ["objects"] = new JArray(names),
+                ["count"] = content.Length, ["savedReferencesVerified"] = apply };
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+    }
+
+    /// <summary>Binds the same required objects for narrow repair and complete native authoring.</summary>
+    /// <param name="binding">The actual popup component's serialized fields.</param>
+    /// <param name="root">The owned native popup root.</param>
+    private static void AssignConfigurationContent(SerializedObject binding, GameObject root)
+    {
+        var nodes = root.GetComponentsInChildren<Transform>(true);
+        var field = binding.FindProperty("configuredContent");
+        field.arraySize = configuredContentNames.Length;
+        for (int index = 0; index < configuredContentNames.Length; index++)
+            field.GetArrayElementAtIndex(index).objectReferenceValue =
+                nodes.Single(node => node.name == configuredContentNames[index]).gameObject;
+    }
+
+    /// <summary>Binds only the new promotion input gate on the existing native popup.</summary>
+    private static void BindGrowthUpgradeButton()
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        const string path = "Assets/Data/Widgets/Home/UIHomeSettlement.prefab";
+        var root = PrefabUtility.LoadPrefabContents(path);
+        try
+        {
+            var button = root.GetComponentsInChildren<Button>(true).Single(node => node.name == "UpgradeClick");
+            var binding = new SerializedObject(root.GetComponent<UIHomeSettlement>());
+            binding.FindProperty("upgradeButton").objectReferenceValue = button;
+            binding.ApplyModifiedPropertiesWithoutUndo();
+            PrefabUtility.SaveAsPrefabAsset(root, path);
+            AssetDatabase.SaveAssets();
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
         }
     }
 
@@ -117,6 +220,11 @@ public static class MiniwowSettlementSetup
 
             nodes["Title"].GetComponent<Text>().color = new Color32(255, 220, 0, 255);
             nodes["DetailsBack"].GetComponent<Image>().color = Color.white;
+            var binding = new SerializedObject(root.GetComponent<UIHomeSettlement>());
+            binding.FindProperty("upgradeButton").objectReferenceValue = nodes["UpgradeClick"].GetComponent<Button>();
+            AssignConfigurationContent(binding, root);
+            binding.ApplyModifiedPropertiesWithoutUndo();
+
             nodes["Requirement"].GetComponent<Text>().alignment = TextAnchor.MiddleLeft;
             foreach (string name in new[] { "PreviewBack", "RequirementsBack" })
                 nodes[name].GetComponent<Image>().color = new Color32(140, 116, 88, 255);

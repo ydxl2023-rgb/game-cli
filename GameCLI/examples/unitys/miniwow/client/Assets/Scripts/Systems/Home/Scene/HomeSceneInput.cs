@@ -55,6 +55,9 @@ public sealed class HomeSceneInput : MonoBehaviour
     /// <summary>Whether the current Home presentation permits scene gestures.</summary>
     private bool inputEnabled;
 
+    /// <summary>Whether the original building-cost flight currently permits manual movement.</summary>
+    private bool repairInputEnabled = true;
+
     /// <summary>Identity of the only accepted touch or mouse gesture.</summary>
     private int pointerId;
 
@@ -85,7 +88,17 @@ public sealed class HomeSceneInput : MonoBehaviour
         CancelPointer();
         inputEnabled = value;
         if (joystick)
-            joystick.SetVisible(value);
+            joystick.SetVisible(value && repairInputEnabled);
+    }
+
+    /// <summary>Combines the original cost-flight movement gate with the existing page permission.</summary>
+    /// <param name="value">Whether the active repair presentation releases movement.</param>
+    public void SetRepairInputEnabled(bool value)
+    {
+        CancelPointer();
+        repairInputEnabled = value;
+        if (joystick)
+            joystick.SetVisible(inputEnabled && repairInputEnabled);
     }
 
     /// <summary>Projects the existing joystick after the scene camera has followed its actor.</summary>
@@ -119,7 +132,7 @@ public sealed class HomeSceneInput : MonoBehaviour
         if (gestureActive)
             return false;
 
-        pressed = inputEnabled
+        pressed = inputEnabled && repairInputEnabled
             && owner != null
             && owner.IsReady()
             && sceneCamera.pixelRect.Contains(position)
@@ -136,16 +149,17 @@ public sealed class HomeSceneInput : MonoBehaviour
 
     /// <summary>Cancels click eligibility after dragging beyond the threshold.</summary>
     /// <param name="position">Current screen position.</param>
-    public void MovePointer(Vector2 position)
+    /// <returns>Whether the active gesture projected its movement to the player.</returns>
+    public bool MovePointer(Vector2 position)
     {
         if (!gestureActive)
-            return;
+            return false;
 
-        if (!inputEnabled)
+        if (!inputEnabled || !repairInputEnabled)
         {
             CancelPointer();
 
-            return;
+            return false;
         }
 
         Vector2 intent = joystick.Move(position);
@@ -156,6 +170,8 @@ public sealed class HomeSceneInput : MonoBehaviour
         float threshold = clickThreshold * Screen.width / 1080f;
         if ((position - pressPosition).sqrMagnitude > threshold * threshold)
             pressed = false;
+
+        return true;
     }
 
     /// <summary>Ends a valid gesture and dispatches its authored scene target.</summary>
@@ -207,6 +223,13 @@ public sealed class HomeSceneInput : MonoBehaviour
     /// <summary>Reports whether this scene accepts new movement intent.</summary>
     /// <returns>Whether interaction is enabled.</returns>
     public bool AcceptsInput()
+    {
+        return inputEnabled && repairInputEnabled && isActiveAndEnabled;
+    }
+
+    /// <summary>Reads page and map permission independently of the cost flight's own movement gate.</summary>
+    /// <returns>Whether the current Home page still permits the world repair presentation.</returns>
+    public bool AllowsPageInput()
     {
         return inputEnabled && isActiveAndEnabled;
     }

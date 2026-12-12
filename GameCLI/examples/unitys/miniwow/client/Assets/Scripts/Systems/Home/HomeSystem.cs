@@ -88,6 +88,11 @@ public sealed partial class HomeSystem : RuntimeSystem
         Subscribe<ReqHomeSettlementUpgrade>(OnSettlementUpgrade);
         Subscribe<ReqHomeSettlementResultClose>(OnSettlementResultClose);
         Subscribe<HomeBuildingUpgradeRequested>(OnBuildingUpgrade);
+        Subscribe<BuildingRepairEntriesReady>(OnBuildingRepairEntriesReady);
+        Subscribe<BuildingRepairNavigationRequested>(OnBuildingRepairNavigationRequested);
+        Subscribe<BuildingRepairNavigationCancelled>(OnBuildingRepairNavigationCancelled);
+        Subscribe<BuildingRepairMovementChanged>(OnBuildingRepairMovementChanged);
+        Subscribe<BuildingRepairConfirmationChanged>(OnBuildingRepairConfirmationChanged);
 
         return InstallHome();
     }
@@ -134,6 +139,8 @@ public sealed partial class HomeSystem : RuntimeSystem
             runtime.SetInputEnabled(!visible);
             if (UISystem.GetSingleton().TryGetWidget<UIHomeBuildingEntries>(out var entry))
                 entry.ShowMap(visible);
+            if (UISystem.GetSingleton().TryGetWidget<UIBuildingRepairEntries>(out var repairs))
+                repairs.ShowMap(visible);
         }
 
         return changed;
@@ -347,6 +354,34 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <param name="message">The resident entrance intention.</param>
     private void OnResidentVisit(ReqHomeResidentVisit message)
     {
+        var entity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (!entity)
+            return;
+
+        if ((message.buildingId == 60002 || message.buildingId == 60003
+                || message.buildingId == 60016 || message.buildingId == 60017)
+            && entity.village.buildings.Level(message.buildingId) == 0)
+        {
+            XPluginUtility.FireEvent(new SystemActive
+            {
+                id = 10014,
+                complete = new BuildingRepairOpenRequested { buildingId = message.buildingId }
+            });
+
+            return;
+        }
+
+        if (message.buildingId == 60003 || message.buildingId == 60016)
+        {
+            XPluginUtility.FireEvent(new SystemActive
+            {
+                id = 10014,
+                complete = new BuildingOpenRequested { buildingId = message.buildingId }
+            });
+
+            return;
+        }
+
         if (message.buildingId == 60005)
         {
             XPluginUtility.FireEvent(new SystemActive { id = 10013, complete = new GraveyardOpenRequested() });
@@ -559,6 +594,10 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <param name="message">The committed task change.</param>
     private void OnTaskChanged(TaskChanged message)
     {
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (home && home.IsInitialized())
+            VillageTaskObservations.ReportProgress(home.village);
+
         if (UISystem.GetSingleton().TryGetWidget<UIHomeOpening>(out _))
             RefreshOpening();
     }
@@ -749,6 +788,9 @@ public sealed partial class HomeSystem : RuntimeSystem
             var runtime = GetRuntime();
             runtime.FocusFacility(message.visible ? 60002 : 0);
         }
+        if (message.systemId == 10014)
+            GetRuntime().FocusFacility(message.visible ? message.buildingId : 0);
+
         if (message.systemId == 10011 && !message.visible)
             GetRuntime().FocusGathering(false);
 
@@ -758,9 +800,10 @@ public sealed partial class HomeSystem : RuntimeSystem
 
         RefreshWorldMarkerCover();
 
-        if ((message.systemId == 10008 || message.systemId == 10011 || message.systemId == 10013 || recruitment)
+        if ((message.systemId == 10008 || message.systemId == 10011 || message.systemId == 10013
+                || message.systemId == 10014 || recruitment)
             && UISystem.GetSingleton().TryGetWidget<UIHome>(out var home))
-            home.ShowFacility(facilityPages.Count > 0);
+            home.ShowFacility(HasHomeControlOwner());
 
         RefreshOpening();
     }
@@ -787,6 +830,61 @@ public sealed partial class HomeSystem : RuntimeSystem
         bool covered = facilityPages.Count > 0 && !gatheringOnly;
         if (UISystem.GetSingleton().TryGetWidget<UIHomeBuildingEntries>(out var entry))
             entry.ShowFacility(covered);
+        if (UISystem.GetSingleton().TryGetWidget<UIBuildingRepairEntries>(out var repairs))
+            repairs.ShowFacility(covered);
+    }
+
+    /// <summary>Binds only the initialized building repair projection to this actual Home world.</summary>
+    /// <param name="message">The building system's initialized source entry Widget.</param>
+    private void OnBuildingRepairEntriesReady(BuildingRepairEntriesReady message)
+    {
+        var runtime = GetRuntime();
+        if (runtime && runtime.IsReady() && message.widget)
+            runtime.BindBuildingRepairEntries(message.widget);
+    }
+
+    /// <summary>Starts the actual unpaid repair walk without inventing a task action.</summary>
+    /// <param name="message">The repair owner's exact current request.</param>
+    private void OnBuildingRepairNavigationRequested(BuildingRepairNavigationRequested message)
+    {
+        var runtime = GetRuntime();
+        if (runtime && runtime.IsReady())
+            runtime.NavigateBuildingRepair(message.request);
+    }
+
+    /// <summary>Retires only the original navigation owned by the canceled unpaid repair.</summary>
+    /// <param name="message">The exact request being released.</param>
+    private void OnBuildingRepairNavigationCancelled(BuildingRepairNavigationCancelled message)
+    {
+        var runtime = GetRuntime();
+        if (runtime)
+            runtime.CancelBuildingRepair(message.request);
+    }
+
+    /// <summary>Applies the source payment's own movement ownership while preserving page gates.</summary>
+    /// <param name="message">Original coin-flight start or release.</param>
+    private void OnBuildingRepairMovementChanged(BuildingRepairMovementChanged message)
+    {
+        var runtime = GetRuntime();
+        if (runtime)
+            runtime.SetBuildingRepairMovement(message.request.buildingId, message.enabled);
+    }
+
+    /// <summary>Matches the original bottom confirmation's HUD visibility without changing the world camera.</summary>
+    /// <param name="message">Actual source confirmation visibility.</param>
+    private void OnBuildingRepairConfirmationChanged(BuildingRepairConfirmationChanged message)
+    {
+        if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var home))
+            home.ShowFacility(message.visible || HasHomeControlOwner());
+    }
+
+    /// <summary>Reads actual presentation owners that hide camp controls, excluding ordinary interior cover.</summary>
+    /// <returns>Whether a current immersive facility or the original repair confirmation owns these controls.</returns>
+    private bool HasHomeControlOwner()
+    {
+        return facilityPages.Contains(10008) || facilityPages.Contains(10010)
+            || facilityPages.Contains(10011) || facilityPages.Contains(10013) || facilityPages.Contains(10014)
+            || UISystem.GetSingleton().TryGetWidget<UIBuildingRepairConfirm>(out _);
     }
 
     /// <summary>Moves the same camp camera closer after all heroes arrive.</summary>

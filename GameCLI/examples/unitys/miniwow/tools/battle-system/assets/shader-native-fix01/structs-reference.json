@@ -1,0 +1,19 @@
+{
+  "url": "https://raw.githubusercontent.com/Unity-Technologies/UnityCsReference/2022.3/Modules/ParticleSystem/Managed/ParticleSystemStructs.cs",
+  "sha256": "c4160c80cb7ef0ffe83beca0ed83c1b2a317d1a80b111ee6af708219f2c72b02",
+  "matches": [
+    {
+      "name": "EmitParams",
+      "line": 241
+    },
+    {
+      "name": "Particle",
+      "line": 184
+    }
+  ],
+  "observedContract": [
+    "Particle.remainingLifetime and startLifetime write separate stored float fields.",
+    "EmitParams.startLifetime writes its source particle startLifetime and sets the native startLifetime override flag.",
+    "EmitParams also has per-field position, velocity, size, color and shape override flags."
+  ]
+}

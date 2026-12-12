@@ -1,0 +1,44 @@
+{
+  "base": "518cc153c9c773c8a85da83debd00a1c0666ac8787574435c91c66d43adf11dd",
+  "source": {
+    "BattleFightHud.cs": {
+      "before": "ff62f16a03da608b1dc29ad42484bf110e7fe14d0ee28192ba20caeace3b6110",
+      "after": "0d58d562150e528ab34e3a5b3dc6cf4ecd2f780d0b707e7bff4593e37c6d6195"
+    },
+    "UI/UIFight.cs": {
+      "before": "c3dec59c469da1fa427bff9ff1562021a2c7486c7564b12a18a462cf23433b9f",
+      "after": "d95a983d745d1db53c52a04c468fafae7ee9bfcb27b8939908e02413f3548ee1"
+    },
+    "BattleHealthIndicator.cs": {
+      "before": "81634112f446422f80cdbdadee8a3785e1e5831d2ec98feb84ad2efd8508ef81",
+      "after": "fa46b1384b2997da2a6b2c0c9ccea112aa794274b5dc087148130c0b90abb2a0"
+    },
+    "BattleLaneView.cs": {
+      "before": "4f68d973dba652eb03662af6488d86927108e6b47264a22b94f75015a43503ff",
+      "after": "6f16fe1498c1a87b25b0a63cc8fe4166a027459a6b7509a6c36b154db7f9e6b8"
+    }
+  },
+  "compile": {
+    "exitCode": 0,
+    "sources": 537,
+    "references": 151,
+    "output": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleSystem\\development\\concentrated-02-c"
+  },
+  "scope": "Offline product delta only, no Unity or CLI invocation",
+  "dependencies": {
+    "client/Assets/Data/Widgets/Battle/Health/BattleCharacterAttr.prefab": "28aca2adf66ac4aecd0b7abfc06c583446ba329d39ed29cb7ce211d24ee12075",
+    "client/Assets/Data/Widgets/Battle/UIFight.prefab": "a83dba941caaf0d5e7481db54ce773a5aa3c638c43c1cfa15592d2ed5290bc8d",
+    "client/Assets/Data/Widgets/Battle/UIBattlePassage.prefab": "40b979117caf154123a8af2b08e7db981535c738bcebc0ed855883648a400098",
+    "client/Assets/Data/Widgets/Battle/Route/RouteOutcome0.anim": "38ac23a82b3bcb6c350d4a2670179768e0f74cc0626daffe3395231c49a89303",
+    "client/Assets/Data/Widgets/Battle/Route/RouteOutcome1.anim": "8d0a0be16a4a7300f5d893d276f47815f2ea5f4f792545b514b2d7e807918b76",
+    "client/Assets/Data/Widgets/Battle/Route/RouteOutcome2.anim": "76ed3e831637ba07839810b1827b2462607fd6a36708417c3080dae320dc01fd"
+  },
+  "inputs": {
+    "whole-r02\\ISSUES.md": "c024ef4e7e623f9f89c541a3b14265385db382b2914436dd57f67f25829d3d81",
+    "whole-r02\\label-readback\\OVERLAP.md": "d6f5701792e86aeb30178fe0dc14a134afd87c82d0ff0d9817faa8d6a6e68c94",
+    "whole-r02\\label-readback\\REPORT.md": "4e1e446c5291e90e6bc3817157c373dde243cd01e8a9817776e9886c5a24d01d",
+    "whole-r02-concentrated-fix\\BUFF.md": "4389cd954740aac2bee3a118130dc342be0ec9eb82381543e3c950a331eb224d",
+    "whole-r02-concentrated-fix\\hud\\code-verify.json": "7885130cd2644a94dda8dac06da98d89cbbdd2084a532ca115aef27d83a2674c",
+    "whole-mechanism-readback-r02\\READBACK-21.md": "6d5fe8d06902d5156006b2d1c60b96f51f980e1db6a47121d2e475d9d9115cb9"
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "run": "20261212-203148-party-MW068-revival-101012",
+  "speed": 1,
+  "sha": "83caabf60b9a32a4f5336ba348ccb6589cb958f93f4c25889e56c3deb6aa3a75",
+  "sourceMatches": true,
+  "attempt": "9f51cd41bb794f6d80866aedc4b6d015",
+  "skipped": 0,
+  "expected": {
+    "10101201": 68,
+    "10101202": 29,
+    "10101203": 32
+  },
+  "lateCount": 1947,
+  "uniformSize": true,
+  "failures": [],
+  "correctOwner": true,
+  "sourceIndices": [
+    -1
+  ],
+  "distinct": "not-applicable-cancel",
+  "revival": [
+    [
+      2116,
+      0.0372828,
+      0,
+      14.0,
+      0.0372828
+    ],
+    [
+      2117,
+      0.0762348,
+      0,
+      8.5467205,
+      0.038952
+    ],
+    [
+      2118,
+      0.1129227,
+      0,
+      3.4104135,
+      0.0366879
+    ],
+    [
+      2119,
+      0.1487782,
+      0,
+      0.0,
+      0.0358555
+    ],
+    [
+      2120,
+      0.1865673,
+      0,
+      0.0,
+      0.0377891
+    ],
+    [
+      2121,
+      0.223101,
+      0,
+      0.0,
+      0.0365337
+    ],
+    [
+      2122,
+      0.2880499,
+      0,
+      0.0,
+      0.0649489
+    ],
+    [
+      2123,
+      0.5884671,
+      100,
+      0.0,
+      0.3004172
+    ]
+  ],
+  "beforeAllZero": true,
+  "afterAll100": true,
+  "thresholdOk": true,
+  "settledBar100": "not-applicable-cancel",
+  "particles": 1,
+  "attachedAll": true,
+  "lastThresholdOk": "not-applicable-cancel",
+  "completedTail": "not-applicable-cancel",
+  "closedFrames": 90,
+  "closedHp": [
+    100
+  ],
+  "sequenceReleased": true,
+  "lastFiveParticlesGone": true,
+  "normalEnd": [
+    [
+      "after-hp",
+      2123,
+      100
+    ]
+  ],
+  "captureLines": [
+    24,
+    59,
+    391,
+    416
+  ],
+  "typedSame": true,
+  "captureCount": 4,
+  "commands": [],
+  "traceCount": 2020,
+  "isolated": true,
+  "transition": [
+    [
+      2116,
+      [
+        [
+          10101202,
+          29,
+          false,
+          true
+        ],
+        [
+          10101203,
+          32,
+          false,
+          true
+        ],
+        [
+          10101201,
+          60,
+          true,
+          false
+        ]
+      ]
+    ],
+    [
+      2122,
+      [
+        [
+          10101202,
+          29,
+          false,
+          true
+        ],
+        [
+          10101203,
+          32,
+          false,
+          true
+        ],
+        [
+          10101201,
+          60,
+          false,
+          false
+        ]
+      ]
+    ],
+    [
+      2124,
+      []
+    ]
+  ],
+  "terminalRooms": null,
+  "release": 2124,
+  "restoration": {
+    "restorationComplete": true,
+    "fullNativeExactlyRestored": true,
+    "typedExactlyRestored": true,
+    "allOriginalMirrorsExact": true,
+    "activeBackup": false,
+    "editor": {
+      "action": "status",
+      "isPlaying": false,
+      "isPaused": false,
+      "isPlayingOrWillChangePlaymode": false,
+      "respondedAtUtc": "2026-12-12T12:34:50.8895003Z"
+    },
+    "soleProtection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261212-111049Z-current-user-protected\\protection.json",
+    "protectionSha256": "cc2a356dacd11ec86797166dd99b7f670440c3607c36baee8239a1fdcb477e1d",
+    "handoffSha256": "4aa96fdd8953bef3089a3aa2b4952609353215d3a65b1149f32e1dd998cb2a17",
+    "actualLease": "R-exclusive-battle-whole-r02",
+    "nativeValues": 7,
+    "nativeWriterAdded": false,
+    "wholeSystemAccepted": false
+  },
+  "nativeExact": true,
+  "typedExact": true,
+  "audit": {
+    "checks": {
+      "candidate": {
+        "passed": true,
+        "files": 8948
+      },
+      "entrySources": {
+        "passed": true,
+        "files": 51
+      },
+      "runtimeTools": {
+        "passed": true,
+        "files": 2426
+      },
+      "observerAfter": {
+        "passed": true,
+        "files": 0
+      },
+      "rootAuthority": {
+        "passed": true,
+        "files": 0
+      },
+      "expectedSourceSnapshots": {
+        "passed": true,
+        "changed": []
+      },
+      "originalNamespace": {
+        "passed": true,
+        "exactNative": true,
+        "activeBackup": false,
+        "editor": {
+          "action": "status",
+          "isPlaying": false,
+          "isPaused": false,
+          "isPlayingOrWillChangePlaymode": false,
+          "respondedAtUtc": "2026-12-12T12:35:15.6472580Z"
+        }
+      }
+    },
+    "errors": [],
+    "actualLease": "R-exclusive-battle-whole-r02",
+    "nativeRestorationPassed": true,
+    "wholeSystemAccepted": false
+  },
+  "normalBoundaries": {
+    "typedAfter": true,
+    "console": 0,
+    "homeIsolated": true,
+    "retainedLaneAliveLastFive": false,
+    "closeExactlyFirst": true
+  },
+  "hashes": {
+    "revival-exact-close-boundary-armed.json": "01fb65597ece3cc7124856c7b27037eeb2b65890715b84e6cb30c484cf027947",
+    "revival-independent-native-timeline-audit.json": "9e834b566f96a9f07b967f27a6ceed65f05ff9ecd71c225dc215eafdea25a3d2",
+    "revival-native-began.json": "ae9933849670411192852cc630d8b1784b4902bfc80ba84d96a4659fc0f28f1a",
+    "revival-native-typed-report-correspondence.json": "afd0a0349145dcd8a0e3cadf21a6e3849dcec31ec5980ebf87c4250e7c827caf",
+    "revival-normal-console.json": "28470ef6798d8ea7ff5e21797dcff1c66a36c7d02f142b4000b6d55b023f5987",
+    "revival-passive-recorder-begin.json": "ff7457f36f701e3684159e52ba800f81fb6e04559829235f6ff9beb69ee1e960",
+    "revival-single-produced-input-no-resolve.json": "2bd177ae149ffa437609f94ea2bcaf8b79f74fee92f0b6b5386782f4632cd209",
+    "revival-typed-after-normal-close.json": "dd1a79b5847016162fa6168f783f45cbc28d27fa483302e3897dccc17c8f5549",
+    "revival-independent-lateupdate.jsonl": "bea2d64f472e8309afc9c7b5cb83f5d613dbd5c0ae30a511f809042297dcfc87",
+    "revival-all-three-lanes-real-frames.jsonl": "b57424a2e7cfba364f6f0c74f5485b953e32b6fdf54b63238ba87445dcdf3b0a",
+    "unity.jsonl": "0fcedc8dbac33519ec63df25ba94ddd37d70d030efca42f6c854ae58a98284f0",
+    "safe-entry-final-audit.json": "87cbfe79b863d81577c73f9a0d8319ea2d401b1e7bf410c3fb627f26c5a1d396",
+    "safe-restoration-summary.json": "8f3e1b5ce06fcc5c9967ec4af248cd6594c9cdc38a80cdf30256717000f7ffb4"
+  }
+}

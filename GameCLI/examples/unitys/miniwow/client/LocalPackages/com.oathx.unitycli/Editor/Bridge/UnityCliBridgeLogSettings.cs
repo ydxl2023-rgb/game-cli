@@ -52,11 +52,11 @@ namespace Oathx.UnityCLI.Editor
         {
             try
             {
-                Volatile.Write(ref _cached, EditorPrefs.GetBool(EditorPrefsKey, true) ? 1 : 0);
+                Volatile.Write(ref _cached, EditorPrefs.GetBool(EditorPrefsKey, false) ? 1 : 0);
             }
             catch
             {
-                Volatile.Write(ref _cached, 1);
+                Volatile.Write(ref _cached, 0);
             }
         }
     }

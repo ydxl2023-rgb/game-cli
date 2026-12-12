@@ -1,0 +1,13 @@
+# MW-068 priority and used-rendering scope decision — 2026-12-11
+
+The user explicitly adjusted this delivery through the authorized planning chat 01a25a46-ea32-7d82-bf98-28b84dcf3770. This decision supersedes earlier expectations that all 56 extra shader programs / 204 frames were a prerequisite for completing MW-068. No reconfirmation is required.
+
+Prioritize the complete fixed and random battle chains: real entry, assembly, playback, their respective original settlement pages and applicable branches, statistics, visible close/return, duplicate-settlement protection, persistence and full restart, including actual defects. Shader work must not delay development, integration or independent runtime acceptance of those two chains.
+
+For shaders, validate the programs, materials and effect paths actually consumed by this delivery. Keep rendering and dynamic correctness evidence for that actual usage closure. Do not expand full pixel comparisons or add unrelated program combinations/new validation frameworks. Preserve existing failures and original raw evidence; actual rendering defects on used paths still require repair. Unused paths remain explicitly pending future validation and must never be reported as passed.
+
+Current progress remains factual: independent native69 compilation passed; the program10 three-profile hardware reference passed; the first14 48-frame comparison retained 34 passing and 14 failing results. Three viewport failures have evidence of a comparator coordinate-domain defect; eleven other failures remain under noise-path investigation. These historical records remain immutable. No additional full56 request is authorized as a delivery prerequisite. Only an actual-used-path intersection may justify further targeted shader investigation in this delivery.
+
+At decision receipt, independent R is already executing only fixed101005 and random201001 under A's exclusive lease R-exclusive-battle-statistics-repaired-r03, candidate ef2d057a… / 8920 files, using only protection 20261211-111032Z (a3f019fe…). That runtime lease and its two allowed cases remain unchanged. B root and other agents perform no Main write, including STATUS-B/Library, and no Unity calls. This decision is recorded in B while the Main candidate is frozen; A will synchronize its planning/matrix records after explicit return as permitted.
+
+The earlier user decision allowing progress/reward-isolated original-configuration fixtures for 101007/101012, while natural prerequisites remain unpassed, is unchanged. Other complete battle/assembly/settlement/compatibility/coexistence requirements remain active. This is not a completed-system declaration and does not authorize Git commits, pushes, publication or a third system.

@@ -3873,6 +3873,2346 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext93520 = 1722666314;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-360102-Context-938-2-0
+        /// 建筑配置不可用
+        /// </summary>
+        public const int LGCommonTextContext93820 = 868659358;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360103-Context-939-2-0
+        /// 建筑尚未开放
+        /// </summary>
+        public const int LGCommonTextContext93920 = 1088449430;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360105-Context-941-2-0
+        /// 已解锁配方
+        /// </summary>
+        public const int LGCommonTextContext94120 = 789573823;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360106-Context-942-2-0
+        /// 村庄等级已改变，请重新确认
+        /// </summary>
+        public const int LGCommonTextContext94220 = 436722187;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360107-Context-943-2-0
+        /// 村庄可驻扎{0}人
+        /// </summary>
+        public const int LGCommonTextContext94320 = 1207627843;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360108-Context-944-2-0
+        /// 英雄可升{0}级
+        /// </summary>
+        public const int LGCommonTextContext94420 = 704698719;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360109-Context-945-2-0
+        /// 税率提升至{0}%
+        /// </summary>
+        public const int LGCommonTextContext94520 = 1915897975;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360200-Context-946-2-0
+        /// 炼金商店
+        /// </summary>
+        public const int LGCommonTextContext94620 = 390281576;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360201-Context-947-2-0
+        /// 珠宝匠
+        /// </summary>
+        public const int LGCommonTextContext94720 = 179667408;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360202-Context-948-2-0
+        /// 裁缝店
+        /// </summary>
+        public const int LGCommonTextContext94820 = 1331296800;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360203-Context-949-2-0
+        /// 裁缝
+        /// </summary>
+        public const int LGCommonTextContext94920 = 1278028120;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360205-Context-951-2-0
+        /// 霍尔山8.蛛网密林通关
+        /// </summary>
+        public const int LGCommonTextContext95120 = 916104743;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360207-Context-953-2-0
+        /// 致命矿井4.碎石矿坑通关
+        /// </summary>
+        public const int LGCommonTextContext95320 = 1169017535;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360208-Context-954-2-0
+        /// 致命矿井8.炸药仓库通关
+        /// </summary>
+        public const int LGCommonTextContext95420 = 156156395;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360210-Context-956-2-0
+        /// 月影湖8.灰藤岔路通关
+        /// </summary>
+        public const int LGCommonTextContext95620 = 1365489012;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360211-Context-957-2-0
+        /// 月影湖16.乱鳞巢穴通关
+        /// </summary>
+        public const int LGCommonTextContext95720 = 1601460816;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360213-Context-959-2-0
+        /// 巨骸裂谷8.暴龙足迹通关
+        /// </summary>
+        public const int LGCommonTextContext95920 = 2022036004;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360214-Context-960-2-0
+        /// 巨骸裂谷16.沉木营地通关
+        /// </summary>
+        public const int LGCommonTextContext96020 = 559612437;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360216-Context-962-2-0
+        /// 血色庭院8.白骨岗哨通关
+        /// </summary>
+        public const int LGCommonTextContext96220 = 1078121497;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360217-Context-963-2-0
+        /// 血色庭院16.圣像残庭通关
+        /// </summary>
+        public const int LGCommonTextContext96320 = 1993239509;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360219-Context-965-2-0
+        /// 焚骨矿窟8.蛛巢矿窟通关
+        /// </summary>
+        public const int LGCommonTextContext96520 = 461835577;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360220-Context-966-2-0
+        /// 焚骨矿窟16.悬空矿梯通关
+        /// </summary>
+        public const int LGCommonTextContext96620 = 1923023660;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360221-Context-967-2-0
+        /// 完成章节任务3-4
+        /// </summary>
+        public const int LGCommonTextContext96720 = 2099042784;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360222-Context-968-2-0
+        /// 完成章节任务7-1
+        /// </summary>
+        public const int LGCommonTextContext96820 = 1060994636;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360228-Context-974-2-0
+        /// 粗布外衣
+        /// </summary>
+        public const int LGCommonTextContext97420 = 1412049631;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360229-Context-975-2-0
+        /// 铜质戒指
+        /// </summary>
+        public const int LGCommonTextContext97520 = 123358415;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360235-Context-981-2-0
+        /// 亚麻外衣
+        /// </summary>
+        public const int LGCommonTextContext98120 = 2076639429;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360236-Context-982-2-0
+        /// 青铜戒指
+        /// </summary>
+        public const int LGCommonTextContext98220 = 1378326897;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360237-Context-983-2-0
+        /// 钢纹大剑
+        /// </summary>
+        public const int LGCommonTextContext98320 = 1086477217;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360238-Context-984-2-0
+        /// 淬毒匕首
+        /// </summary>
+        public const int LGCommonTextContext98420 = 2026248093;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360239-Context-985-2-0
+        /// 精工火枪
+        /// </summary>
+        public const int LGCommonTextContext98520 = 1233164437;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360240-Context-986-2-0
+        /// 水之法杖
+        /// </summary>
+        public const int LGCommonTextContext98620 = 264489864;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360241-Context-987-2-0
+        /// 秘法魔导书
+        /// </summary>
+        public const int LGCommonTextContext98720 = 1402003824;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360242-Context-988-2-0
+        /// 锁甲外衣
+        /// </summary>
+        public const int LGCommonTextContext98820 = 170094496;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360243-Context-989-2-0
+        /// 银质戒指
+        /// </summary>
+        public const int LGCommonTextContext98920 = 472338352;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360244-Context-990-2-0
+        /// 重铁大剑
+        /// </summary>
+        public const int LGCommonTextContext99020 = 202822155;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360245-Context-991-2-0
+        /// 迅捷匕首
+        /// </summary>
+        public const int LGCommonTextContext99120 = 921254247;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360246-Context-992-2-0
+        /// 雕花火枪
+        /// </summary>
+        public const int LGCommonTextContext99220 = 824563603;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360247-Context-993-2-0
+        /// 云杉法杖
+        /// </summary>
+        public const int LGCommonTextContext99320 = 1338162567;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360248-Context-994-2-0
+        /// 学者魔导书
+        /// </summary>
+        public const int LGCommonTextContext99420 = 2145303179;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360249-Context-995-2-0
+        /// 棉质外衣
+        /// </summary>
+        public const int LGCommonTextContext99520 = 898605839;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360250-Context-996-2-0
+        /// 赤铜戒指
+        /// </summary>
+        public const int LGCommonTextContext99620 = 676064252;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360251-Context-997-2-0
+        /// 裂岩大剑
+        /// </summary>
+        public const int LGCommonTextContext99720 = 582842704;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360252-Context-998-2-0
+        /// 影牙匕首
+        /// </summary>
+        public const int LGCommonTextContext99820 = 1543210592;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360253-Context-999-2-0
+        /// 鹰角火枪
+        /// </summary>
+        public const int LGCommonTextContext99920 = 841750468;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360254-Context-1000-2-0
+        /// 荆棘法杖
+        /// </summary>
+        public const int LGCommonTextContext100020 = 638688013;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360255-Context-1001-2-0
+        /// 自然魔导书
+        /// </summary>
+        public const int LGCommonTextContext100120 = 1697032163;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360256-Context-1002-2-0
+        /// 毛料外衣
+        /// </summary>
+        public const int LGCommonTextContext100220 = 1156226969;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360257-Context-1003-2-0
+        /// 星纹戒指
+        /// </summary>
+        public const int LGCommonTextContext100320 = 1199317491;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360258-Context-1004-2-0
+        /// 寒钢大剑
+        /// </summary>
+        public const int LGCommonTextContext100420 = 574581693;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360259-Context-1005-2-0
+        /// 刺骨匕首
+        /// </summary>
+        public const int LGCommonTextContext100520 = 606263851;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360260-Context-1006-2-0
+        /// 鹰隼火枪
+        /// </summary>
+        public const int LGCommonTextContext100620 = 1830193066;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360261-Context-1007-2-0
+        /// 火焰法杖
+        /// </summary>
+        public const int LGCommonTextContext100720 = 1365247808;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360262-Context-1008-2-0
+        /// 奥术魔导书
+        /// </summary>
+        public const int LGCommonTextContext100820 = 696159310;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360263-Context-1009-2-0
+        /// 精钢外衣
+        /// </summary>
+        public const int LGCommonTextContext100920 = 931796440;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360264-Context-1010-2-0
+        /// 青铜纹戒指
+        /// </summary>
+        public const int LGCommonTextContext101020 = 491066481;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360265-Context-1011-2-0
+        /// 精铁大剑
+        /// </summary>
+        public const int LGCommonTextContext101120 = 1175933703;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360266-Context-1012-2-0
+        /// 轻盈匕首
+        /// </summary>
+        public const int LGCommonTextContext101220 = 251877733;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360267-Context-1013-2-0
+        /// 精工雕花枪
+        /// </summary>
+        public const int LGCommonTextContext101320 = 299811695;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360268-Context-1014-2-0
+        /// 橡木之心法杖
+        /// </summary>
+        public const int LGCommonTextContext101420 = 1750171249;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360269-Context-1015-2-0
+        /// 博学者魔导书
+        /// </summary>
+        public const int LGCommonTextContext101520 = 247904591;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360270-Context-1016-2-0
+        /// 丝绸外衣
+        /// </summary>
+        public const int LGCommonTextContext101620 = 308083960;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360271-Context-1017-2-0
+        /// 白银戒指
+        /// </summary>
+        public const int LGCommonTextContext101720 = 669072254;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360272-Context-1018-2-0
+        /// 巨熊大剑
+        /// </summary>
+        public const int LGCommonTextContext101820 = 1271555388;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360273-Context-1019-2-0
+        /// 猎豹匕首
+        /// </summary>
+        public const int LGCommonTextContext101920 = 1599664886;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360274-Context-1020-2-0
+        /// 狩猎火枪
+        /// </summary>
+        public const int LGCommonTextContext102020 = 806041417;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360275-Context-1021-2-0
+        /// 生命法杖
+        /// </summary>
+        public const int LGCommonTextContext102120 = 26454999;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360276-Context-1022-2-0
+        /// 丛林魔导书
+        /// </summary>
+        public const int LGCommonTextContext102220 = 166031469;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360277-Context-1023-2-0
+        /// 魔纹外衣
+        /// </summary>
+        public const int LGCommonTextContext102320 = 859959439;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360278-Context-1024-2-0
+        /// 翡翠戒指
+        /// </summary>
+        public const int LGCommonTextContext102420 = 600412529;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360279-Context-1025-2-0
+        /// 雷霆大剑
+        /// </summary>
+        public const int LGCommonTextContext102520 = 905588327;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360280-Context-1026-2-0
+        /// 冰霜匕首
+        /// </summary>
+        public const int LGCommonTextContext102620 = 1195681534;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360281-Context-1027-2-0
+        /// 风行者火枪
+        /// </summary>
+        public const int LGCommonTextContext102720 = 892263020;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360282-Context-1028-2-0
+        /// 元素法杖
+        /// </summary>
+        public const int LGCommonTextContext102820 = 1407375570;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360283-Context-1029-2-0
+        /// 星辰魔导书
+        /// </summary>
+        public const int LGCommonTextContext102920 = 151155524;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360284-Context-1030-2-0
+        /// 板甲外衣
+        /// </summary>
+        public const int LGCommonTextContext103020 = 39367901;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360285-Context-1031-2-0
+        /// 蓝宝石戒指
+        /// </summary>
+        public const int LGCommonTextContext103120 = 1496242715;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360286-Context-1032-2-0
+        /// 工匠大剑
+        /// </summary>
+        public const int LGCommonTextContext103220 = 1487280185;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360287-Context-1033-2-0
+        /// 工匠匕首
+        /// </summary>
+        public const int LGCommonTextContext103320 = 75847419;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360288-Context-1034-2-0
+        /// 工匠火枪
+        /// </summary>
+        public const int LGCommonTextContext103420 = 1012237877;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360289-Context-1035-2-0
+        /// 工匠枫木法杖
+        /// </summary>
+        public const int LGCommonTextContext103520 = 1011245259;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360290-Context-1036-2-0
+        /// 工匠魔导书
+        /// </summary>
+        public const int LGCommonTextContext103620 = 1343796328;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360291-Context-1037-2-0
+        /// 细布外衣
+        /// </summary>
+        public const int LGCommonTextContext103720 = 1972108054;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360292-Context-1038-2-0
+        /// 黄铜戒指
+        /// </summary>
+        public const int LGCommonTextContext103820 = 1415748884;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360293-Context-1039-2-0
+        /// 锯齿大剑
+        /// </summary>
+        public const int LGCommonTextContext103920 = 528211126;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360294-Context-1040-2-0
+        /// 毒牙匕首
+        /// </summary>
+        public const int LGCommonTextContext104020 = 2100149325;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360295-Context-1041-2-0
+        /// 强化火枪
+        /// </summary>
+        public const int LGCommonTextContext104120 = 1735145571;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360296-Context-1042-2-0
+        /// 野藤法杖
+        /// </summary>
+        public const int LGCommonTextContext104220 = 2079007185;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360297-Context-1043-2-0
+        /// 低语魔导书
+        /// </summary>
+        public const int LGCommonTextContext104320 = 1477958251;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360298-Context-1044-2-0
+        /// 厚亚麻外衣
+        /// </summary>
+        public const int LGCommonTextContext104420 = 536854813;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360299-Context-1045-2-0
+        /// 青铜雕花戒指
+        /// </summary>
+        public const int LGCommonTextContext104520 = 1915638091;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360300-Context-1046-2-0
+        /// 蓝钢大剑
+        /// </summary>
+        public const int LGCommonTextContext104620 = 1370311393;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360301-Context-1047-2-0
+        /// 寒冰匕首
+        /// </summary>
+        public const int LGCommonTextContext104720 = 1718955323;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360302-Context-1048-2-0
+        /// 迅捷火枪
+        /// </summary>
+        public const int LGCommonTextContext104820 = 609061913;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360303-Context-1049-2-0
+        /// 烈焰法杖
+        /// </summary>
+        public const int LGCommonTextContext104920 = 1009417135;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360304-Context-1050-2-0
+        /// 光辉魔导书
+        /// </summary>
+        public const int LGCommonTextContext105020 = 1902400326;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360305-Context-1051-2-0
+        /// 合金外衣
+        /// </summary>
+        public const int LGCommonTextContext105120 = 981761616;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360306-Context-1052-2-0
+        /// 水银戒指
+        /// </summary>
+        public const int LGCommonTextContext105220 = 1979293014;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360307-Context-1053-2-0
+        /// 狂狮大剑
+        /// </summary>
+        public const int LGCommonTextContext105320 = 1370739476;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360308-Context-1054-2-0
+        /// 猛虎匕首
+        /// </summary>
+        public const int LGCommonTextContext105420 = 1311724174;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360309-Context-1055-2-0
+        /// 掠食者火枪
+        /// </summary>
+        public const int LGCommonTextContext105520 = 1493406328;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360310-Context-1056-2-0
+        /// 野性法杖
+        /// </summary>
+        public const int LGCommonTextContext105620 = 80179035;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360311-Context-1057-2-0
+        /// 自然之语魔导书
+        /// </summary>
+        public const int LGCommonTextContext105720 = 1215668789;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360312-Context-1058-2-0
+        /// 符文布外衣
+        /// </summary>
+        public const int LGCommonTextContext105820 = 1384667203;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360313-Context-1059-2-0
+        /// 祖母绿戒指
+        /// </summary>
+        public const int LGCommonTextContext105920 = 706505017;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360314-Context-1060-2-0
+        /// 风暴大剑
+        /// </summary>
+        public const int LGCommonTextContext106020 = 896677134;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360315-Context-1061-2-0
+        /// 闪电匕首
+        /// </summary>
+        public const int LGCommonTextContext106120 = 327172224;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360316-Context-1062-2-0
+        /// 破空火枪
+        /// </summary>
+        public const int LGCommonTextContext106220 = 1559291982;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360317-Context-1063-2-0
+        /// 雷霆法杖
+        /// </summary>
+        public const int LGCommonTextContext106320 = 552912244;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360318-Context-1064-2-0
+        /// 苍穹魔导书
+        /// </summary>
+        public const int LGCommonTextContext106420 = 785768494;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360319-Context-1065-2-0
+        /// 泰坦外衣
+        /// </summary>
+        public const int LGCommonTextContext106520 = 1992726816;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360320-Context-1066-2-0
+        /// 钻石戒指
+        /// </summary>
+        public const int LGCommonTextContext106620 = 1393395925;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360321-Context-1067-2-0
+        /// 炼狱大剑
+        /// </summary>
+        public const int LGCommonTextContext106720 = 609906103;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360322-Context-1068-2-0
+        /// 炼狱匕首
+        /// </summary>
+        public const int LGCommonTextContext106820 = 754226973;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360323-Context-1069-2-0
+        /// 炼狱火枪
+        /// </summary>
+        public const int LGCommonTextContext106920 = 811304523;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360324-Context-1070-2-0
+        /// 炼狱法杖
+        /// </summary>
+        public const int LGCommonTextContext107020 = 1556459634;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360325-Context-1071-2-0
+        /// 炼狱魔导书
+        /// </summary>
+        public const int LGCommonTextContext107120 = 1098126468;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360326-Context-1072-2-0
+        /// 炼狱外衣
+        /// </summary>
+        public const int LGCommonTextContext107220 = 563099322;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360327-Context-1073-2-0
+        /// 炼狱戒指
+        /// </summary>
+        public const int LGCommonTextContext107320 = 1029647056;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360328-Context-1074-2-0
+        /// 陨铁大剑
+        /// </summary>
+        public const int LGCommonTextContext107420 = 1418880210;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360329-Context-1075-2-0
+        /// 陨铁匕首
+        /// </summary>
+        public const int LGCommonTextContext107520 = 835173092;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360330-Context-1076-2-0
+        /// 陨铁火枪
+        /// </summary>
+        public const int LGCommonTextContext107620 = 771673819;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360331-Context-1077-2-0
+        /// 陨铁法杖
+        /// </summary>
+        public const int LGCommonTextContext107720 = 879491709;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360332-Context-1078-2-0
+        /// 陨铁魔导书
+        /// </summary>
+        public const int LGCommonTextContext107820 = 718835403;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360333-Context-1079-2-0
+        /// 陨铁外衣
+        /// </summary>
+        public const int LGCommonTextContext107920 = 1509662793;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360334-Context-1080-2-0
+        /// 陨铁戒指
+        /// </summary>
+        public const int LGCommonTextContext108020 = 93399562;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360335-Context-1081-2-0
+        /// 秘银大剑
+        /// </summary>
+        public const int LGCommonTextContext108120 = 753882740;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360336-Context-1082-2-0
+        /// 秘银匕首
+        /// </summary>
+        public const int LGCommonTextContext108220 = 1916971754;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360337-Context-1083-2-0
+        /// 秘银火枪
+        /// </summary>
+        public const int LGCommonTextContext108320 = 2002305672;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360338-Context-1084-2-0
+        /// 秘银法杖
+        /// </summary>
+        public const int LGCommonTextContext108420 = 1533810898;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360339-Context-1085-2-0
+        /// 秘银魔导书
+        /// </summary>
+        public const int LGCommonTextContext108520 = 278319964;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360340-Context-1086-2-0
+        /// 秘银外衣
+        /// </summary>
+        public const int LGCommonTextContext108620 = 585705241;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360341-Context-1087-2-0
+        /// 秘银戒指
+        /// </summary>
+        public const int LGCommonTextContext108720 = 223226115;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360342-Context-1088-2-0
+        /// 寒渊大剑
+        /// </summary>
+        public const int LGCommonTextContext108820 = 274022985;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360343-Context-1089-2-0
+        /// 寒渊匕首
+        /// </summary>
+        public const int LGCommonTextContext108920 = 216175455;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360344-Context-1090-2-0
+        /// 寒渊火枪
+        /// </summary>
+        public const int LGCommonTextContext109020 = 186981086;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360345-Context-1091-2-0
+        /// 寒渊法杖
+        /// </summary>
+        public const int LGCommonTextContext109120 = 265990040;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360346-Context-1092-2-0
+        /// 寒渊魔导书
+        /// </summary>
+        public const int LGCommonTextContext109220 = 648838438;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360347-Context-1093-2-0
+        /// 寒渊外衣
+        /// </summary>
+        public const int LGCommonTextContext109320 = 2128315236;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360348-Context-1094-2-0
+        /// 寒渊戒指
+        /// </summary>
+        public const int LGCommonTextContext109420 = 1875981894;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360349-Context-1095-2-0
+        /// 订单任务/挂机/探索/地图/招募
+        /// </summary>
+        public const int LGCommonTextContext109520 = 1969111712;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360350-Context-1096-2-0
+        /// 村庄可驻扎6人
+        /// </summary>
+        public const int LGCommonTextContext109620 = 1993050435;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360351-Context-1097-2-0
+        /// 英雄可升12级
+        /// </summary>
+        public const int LGCommonTextContext109720 = 811425213;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360352-Context-1098-2-0
+        /// 税率提升至21%
+        /// </summary>
+        public const int LGCommonTextContext109820 = 135623747;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360353-Context-1099-2-0
+        /// 村庄可驻扎7人
+        /// </summary>
+        public const int LGCommonTextContext109920 = 100406281;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360354-Context-1100-2-0
+        /// 英雄可升15级
+        /// </summary>
+        public const int LGCommonTextContext110020 = 922988767;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360355-Context-1101-2-0
+        /// 税率提升至22%
+        /// </summary>
+        public const int LGCommonTextContext110120 = 1942631961;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360356-Context-1102-2-0
+        /// 村庄可驻扎9人
+        /// </summary>
+        public const int LGCommonTextContext110220 = 1002433887;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360357-Context-1103-2-0
+        /// 英雄可升18级
+        /// </summary>
+        public const int LGCommonTextContext110320 = 395611253;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360358-Context-1104-2-0
+        /// 税率提升至23%
+        /// </summary>
+        public const int LGCommonTextContext110420 = 1536825959;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360359-Context-1105-2-0
+        /// 村庄可驻扎10人
+        /// </summary>
+        public const int LGCommonTextContext110520 = 1982445145;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360360-Context-1106-2-0
+        /// 英雄可升22级
+        /// </summary>
+        public const int LGCommonTextContext110620 = 674354644;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360361-Context-1107-2-0
+        /// 税率提升至24%
+        /// </summary>
+        public const int LGCommonTextContext110720 = 1521724574;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360362-Context-1108-2-0
+        /// 村庄可驻扎11人
+        /// </summary>
+        public const int LGCommonTextContext110820 = 774257348;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360363-Context-1109-2-0
+        /// 英雄可升25级
+        /// </summary>
+        public const int LGCommonTextContext110920 = 351992842;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360364-Context-1110-2-0
+        /// 税率提升至25%
+        /// </summary>
+        public const int LGCommonTextContext111020 = 1924620215;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360365-Context-1111-2-0
+        /// 村庄可驻扎12人
+        /// </summary>
+        public const int LGCommonTextContext111120 = 2136502297;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360366-Context-1112-2-0
+        /// 英雄可升28级
+        /// </summary>
+        public const int LGCommonTextContext111220 = 502504911;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360367-Context-1113-2-0
+        /// 税率提升至26%
+        /// </summary>
+        public const int LGCommonTextContext111320 = 349961757;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360368-Context-1114-2-0
+        /// 村庄可驻扎13人
+        /// </summary>
+        public const int LGCommonTextContext111420 = 1730320615;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360369-Context-1115-2-0
+        /// 英雄可升32级
+        /// </summary>
+        public const int LGCommonTextContext111520 = 884585889;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360370-Context-1116-2-0
+        /// 税率提升至27%
+        /// </summary>
+        public const int LGCommonTextContext111620 = 1706123610;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360371-Context-1117-2-0
+        /// 村庄可驻扎14人
+        /// </summary>
+        public const int LGCommonTextContext111720 = 1089424604;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360372-Context-1118-2-0
+        /// 英雄可升35级
+        /// </summary>
+        public const int LGCommonTextContext111820 = 512432426;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360373-Context-1119-2-0
+        /// 税率提升至28%
+        /// </summary>
+        public const int LGCommonTextContext111920 = 306101112;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360374-Context-1120-2-0
+        /// 村庄可驻扎15人
+        /// </summary>
+        public const int LGCommonTextContext112020 = 375141267;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360375-Context-1121-2-0
+        /// 英雄可升38级
+        /// </summary>
+        public const int LGCommonTextContext112120 = 1500030357;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360376-Context-1122-2-0
+        /// 税率提升至29%
+        /// </summary>
+        public const int LGCommonTextContext112220 = 738924947;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360378-Context-1124-2-0
+        /// 英雄可升42级
+        /// </summary>
+        public const int LGCommonTextContext112420 = 212078699;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360379-Context-1125-2-0
+        /// 税率提升至30%
+        /// </summary>
+        public const int LGCommonTextContext112520 = 1077154549;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360381-Context-1127-2-0
+        /// 英雄可升45级
+        /// </summary>
+        public const int LGCommonTextContext112720 = 2088842322;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360382-Context-1128-2-0
+        /// 税率提升至31%
+        /// </summary>
+        public const int LGCommonTextContext112820 = 1906954520;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360384-Context-1130-2-0
+        /// 英雄可升48级
+        /// </summary>
+        public const int LGCommonTextContext113020 = 2037207491;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360385-Context-1131-2-0
+        /// 税率提升至32%
+        /// </summary>
+        public const int LGCommonTextContext113120 = 964112573;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360387-Context-1133-2-0
+        /// 英雄可升52级
+        /// </summary>
+        public const int LGCommonTextContext113320 = 455013953;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360388-Context-1134-2-0
+        /// 税率提升至33%
+        /// </summary>
+        public const int LGCommonTextContext113420 = 2059046371;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360390-Context-1136-2-0
+        /// 英雄可升55级
+        /// </summary>
+        public const int LGCommonTextContext113620 = 1416725034;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360391-Context-1137-2-0
+        /// 税率提升至34%
+        /// </summary>
+        public const int LGCommonTextContext113720 = 576520068;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360393-Context-1139-2-0
+        /// 英雄可升58级
+        /// </summary>
+        public const int LGCommonTextContext113920 = 1387075120;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360394-Context-1140-2-0
+        /// 税率提升至35%
+        /// </summary>
+        public const int LGCommonTextContext114020 = 1879500815;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360396-Context-1142-2-0
+        /// 英雄可升60级
+        /// </summary>
+        public const int LGCommonTextContext114220 = 13093087;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360397-Context-1143-2-0
+        /// 税率提升至36%
+        /// </summary>
+        public const int LGCommonTextContext114320 = 1581252797;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360444-Context-1190-2-0
+        /// 税率提升至58%
+        /// </summary>
+        public const int LGCommonTextContext119020 = 750827250;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370001-Context-1191-2-0
+        /// 5.半山营地
+        /// </summary>
+        public const int LGCommonTextContext119120 = 1837634809;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370002-Context-1192-2-0
+        /// 6.断桥
+        /// </summary>
+        public const int LGCommonTextContext119220 = 1185860079;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370003-Context-1193-2-0
+        /// 7.兽群巢穴
+        /// </summary>
+        public const int LGCommonTextContext119320 = 1999611917;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370004-Context-1194-2-0
+        /// 8.蛛网密林
+        /// </summary>
+        public const int LGCommonTextContext119420 = 2088722991;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370005-Context-1195-2-0
+        /// 9.豺狼人哨站
+        /// </summary>
+        public const int LGCommonTextContext119520 = 1042539609;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370006-Context-1196-2-0
+        /// 10.山腰废墟
+        /// </summary>
+        public const int LGCommonTextContext119620 = 1731819991;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370007-Context-1197-2-0
+        /// 11.风暴山径
+        /// </summary>
+        public const int LGCommonTextContext119720 = 1886543365;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370008-Context-1198-2-0
+        /// 12.山顶集结地
+        /// </summary>
+        public const int LGCommonTextContext119820 = 113355975;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370012-Context-1202-2-0
+        /// 不屈意志
+        /// </summary>
+        public const int LGCommonTextContext120220 = 1943377152;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370013-Context-1203-2-0
+        /// 嗜血之力
+        /// </summary>
+        public const int LGCommonTextContext120320 = 248060282;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370018-Context-1208-2-0
+        /// 枯甲之击
+        /// </summary>
+        public const int LGCommonTextContext120820 = 1624315680;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370019-Context-1209-2-0
+        /// 枯甲守护
+        /// </summary>
+        public const int LGCommonTextContext120920 = 1498199526;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370022-Context-1212-2-0
+        /// 迅刃迭击
+        /// </summary>
+        public const int LGCommonTextContext121220 = 1997849252;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370023-Context-1213-2-0
+        /// 致命打击
+        /// </summary>
+        public const int LGCommonTextContext121320 = 1026164774;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370024-Context-1214-2-0
+        /// 掠攻暗刺
+        /// </summary>
+        public const int LGCommonTextContext121420 = 1062947532;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370025-Context-1215-2-0
+        /// 追窃绝杀
+        /// </summary>
+        public const int LGCommonTextContext121520 = 336664874;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370027-Context-1217-2-0
+        /// 绝命收割
+        /// </summary>
+        public const int LGCommonTextContext121720 = 889592534;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370028-Context-1218-2-0
+        /// 盛血裁决
+        /// </summary>
+        public const int LGCommonTextContext121820 = 726556132;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370030-Context-1220-2-0
+        /// 追猎连斩
+        /// </summary>
+        public const int LGCommonTextContext122020 = 1549825352;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370031-Context-1221-2-0
+        /// 穷寇猛击
+        /// </summary>
+        public const int LGCommonTextContext122120 = 1207618126;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370034-Context-1224-2-0
+        /// 裂血狂击
+        /// </summary>
+        public const int LGCommonTextContext122420 = 801140496;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370035-Context-1225-2-0
+        /// 弱点识破
+        /// </summary>
+        public const int LGCommonTextContext122520 = 1492722806;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370036-Context-1226-2-0
+        /// 锐矢连射
+        /// </summary>
+        public const int LGCommonTextContext122620 = 896305160;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370037-Context-1227-2-0
+        /// 锐击增伤
+        /// </summary>
+        public const int LGCommonTextContext122720 = 792276922;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370039-Context-1229-2-0
+        /// 致命一击
+        /// </summary>
+        public const int LGCommonTextContext122920 = 1705058734;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370040-Context-1230-2-0
+        /// 摧坚破甲
+        /// </summary>
+        public const int LGCommonTextContext123020 = 677699652;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370042-Context-1232-2-0
+        /// 追痕爆击
+        /// </summary>
+        public const int LGCommonTextContext123220 = 1690783996;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370043-Context-1233-2-0
+        /// 猎踪标记
+        /// </summary>
+        public const int LGCommonTextContext123320 = 1819410670;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370045-Context-1235-2-0
+        /// 灼魂之焰
+        /// </summary>
+        public const int LGCommonTextContext123520 = 344561474;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370046-Context-1236-2-0
+        /// 焚身痛击
+        /// </summary>
+        public const int LGCommonTextContext123620 = 752887452;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370054-Context-1244-2-0
+        /// 净毒破法
+        /// </summary>
+        public const int LGCommonTextContext124420 = 1834703368;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370055-Context-1245-2-0
+        /// 淬毒咒击
+        /// </summary>
+        public const int LGCommonTextContext124520 = 2121442070;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370057-Context-1247-2-0
+        /// 残血圣疗
+        /// </summary>
+        public const int LGCommonTextContext124720 = 77994298;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370058-Context-1248-2-0
+        /// 圣恩赐力
+        /// </summary>
+        public const int LGCommonTextContext124820 = 591332856;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370060-Context-1250-2-0
+        /// 圣佑回生
+        /// </summary>
+        public const int LGCommonTextContext125020 = 1409380356;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370061-Context-1251-2-0
+        /// 圣谕同沐
+        /// </summary>
+        public const int LGCommonTextContext125120 = 1075043546;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370066-Context-1256-2-0
+        /// 圣光庇盾
+        /// </summary>
+        public const int LGCommonTextContext125620 = 2110483364;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370067-Context-1257-2-0
+        /// 振奋之力
+        /// </summary>
+        public const int LGCommonTextContext125720 = 2001081750;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370069-Context-1259-2-0
+        /// 铁壁怒击
+        /// </summary>
+        public const int LGCommonTextContext125920 = 963627546;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370070-Context-1260-2-0
+        /// 盾御固甲
+        /// </summary>
+        public const int LGCommonTextContext126020 = 699577008;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370072-Context-1262-2-0
+        /// 凝霜冰封
+        /// </summary>
+        public const int LGCommonTextContext126220 = 1655054192;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370073-Context-1263-2-0
+        /// 冰锢生息
+        /// </summary>
+        public const int LGCommonTextContext126320 = 1372735026;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370075-Context-1265-2-0
+        /// 残猎绝杀
+        /// </summary>
+        public const int LGCommonTextContext126520 = 698454534;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370076-Context-1266-2-0
+        /// 众志猎心
+        /// </summary>
+        public const int LGCommonTextContext126620 = 1521189288;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370078-Context-1268-2-0
+        /// 圣佑坚壁
+        /// </summary>
+        public const int LGCommonTextContext126820 = 1226922736;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370079-Context-1269-2-0
+        /// 神恩再临
+        /// </summary>
+        public const int LGCommonTextContext126920 = 29163358;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370081-Context-1271-2-0
+        /// 追猎强袭
+        /// </summary>
+        public const int LGCommonTextContext127120 = 252618250;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370082-Context-1272-2-0
+        /// 破血猎袭
+        /// </summary>
+        public const int LGCommonTextContext127220 = 564648228;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370084-Context-1274-2-0
+        /// 圣脉生机
+        /// </summary>
+        public const int LGCommonTextContext127420 = 1902615572;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370085-Context-1275-2-0
+        /// 生机慑敌
+        /// </summary>
+        public const int LGCommonTextContext127520 = 1451921482;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370087-Context-1277-2-0
+        /// 撼地重击
+        /// </summary>
+        public const int LGCommonTextContext127720 = 1085702742;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370088-Context-1278-2-0
+        /// 不灭战魂
+        /// </summary>
+        public const int LGCommonTextContext127820 = 1851116292;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370090-Context-1280-2-0
+        /// 残影猎杀
+        /// </summary>
+        public const int LGCommonTextContext128020 = 2031750768;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370091-Context-1281-2-0
+        /// 伺机爆击
+        /// </summary>
+        public const int LGCommonTextContext128120 = 325754326;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370093-Context-1283-2-0
+        /// 绝愈重咒
+        /// </summary>
+        public const int LGCommonTextContext128320 = 882670762;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370094-Context-1284-2-0
+        /// 禁愈结界
+        /// </summary>
+        public const int LGCommonTextContext128420 = 1409091376;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370096-Context-1286-2-0
+        /// 炽焰凰击
+        /// </summary>
+        public const int LGCommonTextContext128620 = 1152328048;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370097-Context-1287-2-0
+        /// 炽火瞬燎
+        /// </summary>
+        public const int LGCommonTextContext128720 = 1724518306;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370099-Context-1289-2-0
+        /// 汲取之箭
+        /// </summary>
+        public const int LGCommonTextContext128920 = 711149110;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370100-Context-1290-2-0
+        /// 固甲锐攻
+        /// </summary>
+        public const int LGCommonTextContext129020 = 72656315;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370102-Context-1292-2-0
+        /// 亡灵渡生
+        /// </summary>
+        public const int LGCommonTextContext129220 = 1879870439;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370103-Context-1293-2-0
+        /// 幽魂战赋
+        /// </summary>
+        public const int LGCommonTextContext129320 = 1911856933;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370105-Context-1295-2-0
+        /// 三仙聚灵
+        /// </summary>
+        public const int LGCommonTextContext129520 = 848903453;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370106-Context-1296-2-0
+        /// 聚灵焚衣
+        /// </summary>
+        public const int LGCommonTextContext129620 = 636645359;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370108-Context-1298-2-0
+        /// 三仙聚灵-土
+        /// </summary>
+        public const int LGCommonTextContext129820 = 511505355;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370109-Context-1299-2-0
+        /// 三仙聚灵-风
+        /// </summary>
+        public const int LGCommonTextContext129920 = 943442821;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370110-Context-1300-2-0
+        /// 三仙聚灵-火
+        /// </summary>
+        public const int LGCommonTextContext130020 = 811042434;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370111-Context-1301-2-0
+        /// 猎魔连斩
+        /// </summary>
+        public const int LGCommonTextContext130120 = 979590684;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370112-Context-1302-2-0
+        /// 灼刃噬魂
+        /// </summary>
+        public const int LGCommonTextContext130220 = 966373318;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370114-Context-1304-2-0
+        /// 影刃淬毒
+        /// </summary>
+        public const int LGCommonTextContext130420 = 418540450;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370115-Context-1305-2-0
+        /// 影毒暗侵
+        /// </summary>
+        public const int LGCommonTextContext130520 = 1759743772;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370117-Context-1307-2-0
+        /// 群星坠落
+        /// </summary>
+        public const int LGCommonTextContext130720 = 1024296556;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370118-Context-1308-2-0
+        /// 灼热之箭
+        /// </summary>
+        public const int LGCommonTextContext130820 = 260486130;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370120-Context-1310-2-0
+        /// 暗灵愈潮
+        /// </summary>
+        public const int LGCommonTextContext131020 = 959479602;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370121-Context-1311-2-0
+        /// 巫毒附着
+        /// </summary>
+        public const int LGCommonTextContext131120 = 486407260;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370123-Context-1313-2-0
+        /// 旋风斩击
+        /// </summary>
+        public const int LGCommonTextContext131320 = 1299453740;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370124-Context-1314-2-0
+        /// 地狱战歌
+        /// </summary>
+        public const int LGCommonTextContext131420 = 1630265618;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370126-Context-1316-2-0
+        /// 霜冻新星
+        /// </summary>
+        public const int LGCommonTextContext131620 = 1907411694;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370127-Context-1317-2-0
+        /// 寒霜护甲
+        /// </summary>
+        public const int LGCommonTextContext131720 = 1778448540;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370129-Context-1319-2-0
+        /// 圣光预言
+        /// </summary>
+        public const int LGCommonTextContext131920 = 2125486380;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370130-Context-1320-2-0
+        /// 预见之力
+        /// </summary>
+        public const int LGCommonTextContext132020 = 633841090;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370132-Context-1322-2-0
+        /// 致命刺击
+        /// </summary>
+        public const int LGCommonTextContext132220 = 308020054;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370133-Context-1323-2-0
+        /// 法术屏障
+        /// </summary>
+        public const int LGCommonTextContext132320 = 1335468860;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370135-Context-1325-2-0
+        /// 虚空斥力
+        /// </summary>
+        public const int LGCommonTextContext132520 = 1286603548;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370136-Context-1326-2-0
+        /// 熵能共鸣
+        /// </summary>
+        public const int LGCommonTextContext132620 = 1133983086;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370138-Context-1328-2-0
+        /// 圣佑恩赐
+        /// </summary>
+        public const int LGCommonTextContext132820 = 106689954;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370139-Context-1329-2-0
+        /// 圣光永驻
+        /// </summary>
+        public const int LGCommonTextContext132920 = 1302185884;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370141-Context-1331-2-0
+        /// 致命穿刺
+        /// </summary>
+        public const int LGCommonTextContext133120 = 1215664868;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370142-Context-1332-2-0
+        /// 尖刺甲壳
+        /// </summary>
+        public const int LGCommonTextContext133220 = 997669262;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370144-Context-1334-2-0
+        /// 灾厄毒液
+        /// </summary>
+        public const int LGCommonTextContext133420 = 1594269466;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370145-Context-1335-2-0
+        /// 剧毒摧残
+        /// </summary>
+        public const int LGCommonTextContext133520 = 718920404;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370147-Context-1337-2-0
+        /// 蓄力毒击
+        /// </summary>
+        public const int LGCommonTextContext133720 = 1537296836;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370148-Context-1338-2-0
+        /// 凋零积蓄
+        /// </summary>
+        public const int LGCommonTextContext133820 = 776889754;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370150-Context-1340-2-0
+        /// 影刃收割
+        /// </summary>
+        public const int LGCommonTextContext134020 = 148765410;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370151-Context-1341-2-0
+        /// 致命追猎
+        /// </summary>
+        public const int LGCommonTextContext134120 = 1660030940;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370153-Context-1343-2-0
+        /// 裂魂连击
+        /// </summary>
+        public const int LGCommonTextContext134320 = 272870636;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370154-Context-1344-2-0
+        /// 血怒回复
+        /// </summary>
+        public const int LGCommonTextContext134420 = 1611289490;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370156-Context-1346-2-0
+        /// 嗜血狂击
+        /// </summary>
+        public const int LGCommonTextContext134620 = 1941158702;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370157-Context-1347-2-0
+        /// 御盾凝聚
+        /// </summary>
+        public const int LGCommonTextContext134720 = 174061228;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370159-Context-1349-2-0
+        /// 邪能烈焰
+        /// </summary>
+        public const int LGCommonTextContext134920 = 787807788;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370160-Context-1350-2-0
+        /// 灼热连击
+        /// </summary>
+        public const int LGCommonTextContext135020 = 809974034;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370162-Context-1352-2-0
+        /// 寒冰风暴
+        /// </summary>
+        public const int LGCommonTextContext135220 = 564017206;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370163-Context-1353-2-0
+        /// 冰霜迟滞
+        /// </summary>
+        public const int LGCommonTextContext135320 = 384658684;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370165-Context-1355-2-0
+        /// 圣光治愈
+        /// </summary>
+        public const int LGCommonTextContext135520 = 171243436;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370166-Context-1356-2-0
+        /// 圣光庇护
+        /// </summary>
+        public const int LGCommonTextContext135620 = 1942902830;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370168-Context-1358-2-0
+        /// 神圣新星
+        /// </summary>
+        public const int LGCommonTextContext135820 = 1563138626;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370169-Context-1359-2-0
+        /// 圣光祝福
+        /// </summary>
+        public const int LGCommonTextContext135920 = 504896508;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370171-Context-1361-2-0
+        /// 毒箭突袭
+        /// </summary>
+        public const int LGCommonTextContext136120 = 388313308;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370172-Context-1362-2-0
+        /// 淬毒追击
+        /// </summary>
+        public const int LGCommonTextContext136220 = 1546864694;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370174-Context-1364-2-0
+        /// 炎火枪击
+        /// </summary>
+        public const int LGCommonTextContext136420 = 279310450;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370175-Context-1365-2-0
+        /// 灼热追击
+        /// </summary>
+        public const int LGCommonTextContext136520 = 2046774044;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370177-Context-1367-2-0
+        /// 暗影突袭
+        /// </summary>
+        public const int LGCommonTextContext136720 = 2097451372;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370178-Context-1368-2-0
+        /// 暗影蓄势
+        /// </summary>
+        public const int LGCommonTextContext136820 = 722663010;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370180-Context-1370-2-0
+        /// 致命猎杀
+        /// </summary>
+        public const int LGCommonTextContext137020 = 2018851162;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370181-Context-1371-2-0
+        /// 处刑时刻
+        /// </summary>
+        public const int LGCommonTextContext137120 = 1769020212;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370184-Context-1374-2-0
+        /// 刀光掠影
+        /// </summary>
+        public const int LGCommonTextContext137420 = 1527909914;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370185-Context-1375-2-0
+        /// 狂轰滥炸
+        /// </summary>
+        public const int LGCommonTextContext137520 = 1971324820;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370186-Context-1376-2-0
+        /// 圣光弹
+        /// </summary>
+        public const int LGCommonTextContext137620 = 862017110;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370187-Context-1377-2-0
+        /// 巨浪奔袭
+        /// </summary>
+        public const int LGCommonTextContext137720 = 1508019188;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370188-Context-1378-2-0
+        /// 陨石雨
+        /// </summary>
+        public const int LGCommonTextContext137820 = 936983834;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370189-Context-1379-2-0
+        /// 剧毒蛛网
+        /// </summary>
+        public const int LGCommonTextContext137920 = 816113028;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370190-Context-1380-2-0
+        /// 枪林弹雨
+        /// </summary>
+        public const int LGCommonTextContext138020 = 1499898434;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370191-Context-1381-2-0
+        /// 地狱吼叫
+        /// </summary>
+        public const int LGCommonTextContext138120 = 1709405996;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370192-Context-1382-2-0
+        /// 猎爪怒劈
+        /// </summary>
+        public const int LGCommonTextContext138220 = 1591726934;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370193-Context-1383-2-0
+        /// 幽冥魂击
+        /// </summary>
+        public const int LGCommonTextContext138320 = 81622492;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370194-Context-1384-2-0
+        /// 虚空打击
+        /// </summary>
+        public const int LGCommonTextContext138420 = 1637345810;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370195-Context-1385-2-0
+        /// 怒拳连击
+        /// </summary>
+        public const int LGCommonTextContext138520 = 249367644;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370196-Context-1386-2-0
+        /// 高压水柱
+        /// </summary>
+        public const int LGCommonTextContext138620 = 426989966;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370197-Context-1387-2-0
+        /// 致命之歌
+        /// </summary>
+        public const int LGCommonTextContext138720 = 1573734812;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370198-Context-1388-2-0
+        /// 魔石爆裂
+        /// </summary>
+        public const int LGCommonTextContext138820 = 109491058;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370199-Context-1389-2-0
+        /// 烈焰冲锋
+        /// </summary>
+        public const int LGCommonTextContext138920 = 2692332;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370200-Context-1390-2-0
+        /// 魔能激光
+        /// </summary>
+        public const int LGCommonTextContext139020 = 1191810899;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370201-Context-1391-2-0
+        /// 天火降临
+        /// </summary>
+        public const int LGCommonTextContext139120 = 45378889;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370202-Context-1392-2-0
+        /// 邪焰焚烧
+        /// </summary>
+        public const int LGCommonTextContext139220 = 989232579;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370203-Context-1393-2-0
+        /// 荆棘藤曼
+        /// </summary>
+        public const int LGCommonTextContext139320 = 1104705629;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370204-Context-1394-2-0
+        /// 爆炎狂怒
+        /// </summary>
+        public const int LGCommonTextContext139420 = 294192547;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370205-Context-1395-2-0
+        /// 电光落雷
+        /// </summary>
+        public const int LGCommonTextContext139520 = 1141142361;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370206-Context-1396-2-0
+        /// 寒霜冰击
+        /// </summary>
+        public const int LGCommonTextContext139620 = 1788027619;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370207-Context-1397-2-0
+        /// 魔能锁链
+        /// </summary>
+        public const int LGCommonTextContext139720 = 2012696613;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370208-Context-1398-2-0
+        /// 烈焰陨落
+        /// </summary>
+        public const int LGCommonTextContext139820 = 208088259;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370209-Context-1399-2-0
+        /// 魔能炮击
+        /// </summary>
+        public const int LGCommonTextContext139920 = 1232817481;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370210-Context-1400-2-0
+        /// 海盗巨炮
+        /// </summary>
+        public const int LGCommonTextContext140020 = 110740368;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370211-Context-1401-2-0
+        /// 逐风电击
+        /// </summary>
+        public const int LGCommonTextContext140120 = 1985014738;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370212-Context-1402-2-0
+        /// 缠丝缚魂
+        /// </summary>
+        public const int LGCommonTextContext140220 = 13476624;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370213-Context-1403-2-0
+        /// 灵魂汲取
+        /// </summary>
+        public const int LGCommonTextContext140320 = 436443686;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370214-Context-1404-2-0
+        /// 虚空落石
+        /// </summary>
+        public const int LGCommonTextContext140420 = 1942965312;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370215-Context-1405-2-0
+        /// 攻击提升
+        /// </summary>
+        public const int LGCommonTextContext140520 = 452558362;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370216-Context-1406-2-0
+        /// 护甲提升
+        /// </summary>
+        public const int LGCommonTextContext140620 = 1521844848;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370217-Context-1407-2-0
+        /// 恢复降低
+        /// </summary>
+        public const int LGCommonTextContext140720 = 2112083494;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370218-Context-1408-2-0
+        /// 嘲讽率提升
+        /// </summary>
+        public const int LGCommonTextContext140820 = 1417071168;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370219-Context-1409-2-0
+        /// 速度降低
+        /// </summary>
+        public const int LGCommonTextContext140920 = 231412514;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370220-Context-1410-2-0
+        /// 闪避值提升
+        /// </summary>
+        public const int LGCommonTextContext141020 = 505606900;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370221-Context-1411-2-0
+        /// 暴击率提升
+        /// </summary>
+        public const int LGCommonTextContext141120 = 768456886;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370222-Context-1412-2-0
+        /// 爆伤提升
+        /// </summary>
+        public const int LGCommonTextContext141220 = 1348625812;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370224-Context-1414-2-0
+        /// 反击率提升
+        /// </summary>
+        public const int LGCommonTextContext141420 = 594699444;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370225-Context-1415-2-0
+        /// 吸血提升
+        /// </summary>
+        public const int LGCommonTextContext141520 = 1040394398;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370226-Context-1416-2-0
+        /// 伤害提升
+        /// </summary>
+        public const int LGCommonTextContext141620 = 228371732;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370227-Context-1417-2-0
+        /// 伤减提升
+        /// </summary>
+        public const int LGCommonTextContext141720 = 193003546;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370228-Context-1418-2-0
+        /// 灼烧
+        /// </summary>
+        public const int LGCommonTextContext141820 = 1633499572;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370229-Context-1419-2-0
+        /// 坚固
+        /// </summary>
+        public const int LGCommonTextContext141920 = 14173798;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370230-Context-1420-2-0
+        /// 破甲
+        /// </summary>
+        public const int LGCommonTextContext142020 = 14381112;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370231-Context-1421-2-0
+        /// 标记
+        /// </summary>
+        public const int LGCommonTextContext142120 = 1133904378;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370232-Context-1422-2-0
+        /// 会心
+        /// </summary>
+        public const int LGCommonTextContext142220 = 1643003664;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370233-Context-1423-2-0
+        /// 鼓舞
+        /// </summary>
+        public const int LGCommonTextContext142320 = 924863030;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370234-Context-1424-2-0
+        /// 充能
+        /// </summary>
+        public const int LGCommonTextContext142420 = 421743984;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370235-Context-1425-2-0
+        /// 生机
+        /// </summary>
+        public const int LGCommonTextContext142520 = 1212899258;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370236-Context-1426-2-0
+        /// 中毒
+        /// </summary>
+        public const int LGCommonTextContext142620 = 1166607896;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370237-Context-1427-2-0
+        /// 圣印秘钥
+        /// </summary>
+        public const int LGCommonTextContext142720 = 1413963950;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370238-Context-1428-2-0
+        /// 用于圣印之塔的扫荡
+        /// </summary>
+        public const int LGCommonTextContext142820 = 1058323208;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-360801-Context-1430-2-0
+        /// {0}不足，请前往税收获取
+        /// </summary>
+        public const int LGCommonTextContext143020 = 296759734;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370500-Context-1431-2-0
+        /// 英雄招募
+        /// </summary>
+        public const int LGCommonTextContext143120 = 1204818236;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370505-Context-1436-2-0
+        /// 装备打造
+        /// </summary>
+        public const int LGCommonTextContext143620 = 1995584556;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370510-Context-1441-2-0
+        /// 职业比例调整
+        /// </summary>
+        public const int LGCommonTextContext144120 = 1369908520;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370531-Context-1462-2-0
+        /// 圣印强化
+        /// </summary>
+        public const int LGCommonTextContext146220 = 1339298084;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370532-Context-1463-2-0
+        /// 致命矿井
+        /// </summary>
+        public const int LGCommonTextContext146320 = 484415912;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370533-Context-1464-2-0
+        /// 1.矿口营地
+        /// </summary>
+        public const int LGCommonTextContext146420 = 1398732160;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370535-Context-1466-2-0
+        /// 2.旧矿栈道
+        /// </summary>
+        public const int LGCommonTextContext146620 = 411270236;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370537-Context-1468-2-0
+        /// 3.断轨深处
+        /// </summary>
+        public const int LGCommonTextContext146820 = 471354752;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370539-Context-1470-2-0
+        /// 4.碎石矿坑
+        /// </summary>
+        public const int LGCommonTextContext147020 = 2103680455;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370541-Context-1472-2-0
+        /// 5.鼠人巷道
+        /// </summary>
+        public const int LGCommonTextContext147220 = 570774276;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370543-Context-1474-2-0
+        /// 6.毒蛛矿层
+        /// </summary>
+        public const int LGCommonTextContext147420 = 1774805840;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370545-Context-1476-2-0
+        /// 7.鼠人巷道
+        /// </summary>
+        public const int LGCommonTextContext147620 = 80134700;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370547-Context-1478-2-0
+        /// 8.炸药仓库
+        /// </summary>
+        public const int LGCommonTextContext147820 = 412984752;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370549-Context-1480-2-0
+        /// 9.黑铁熔炉
+        /// </summary>
+        public const int LGCommonTextContext148020 = 1895166761;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370551-Context-1482-2-0
+        /// 10.塌方深井
+        /// </summary>
+        public const int LGCommonTextContext148220 = 1635005384;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370553-Context-1484-2-0
+        /// 11.头目矿厅
+        /// </summary>
+        public const int LGCommonTextContext148420 = 1922291180;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370555-Context-1486-2-0
+        /// 12.矿底集结
+        /// </summary>
+        public const int LGCommonTextContext148620 = 1180347928;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370556-Context-1487-2-0
+        /// 月影湖
+        /// </summary>
+        public const int LGCommonTextContext148720 = 1316485252;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370557-Context-1488-2-0
+        /// 1.雾沼入口
+        /// </summary>
+        public const int LGCommonTextContext148820 = 1437639172;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370559-Context-1490-2-0
+        /// 4.荧火浅滩
+        /// </summary>
+        public const int LGCommonTextContext149020 = 143137947;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370561-Context-1492-2-0
+        /// 6.沼泽边哨
+        /// </summary>
+        public const int LGCommonTextContext149220 = 512637560;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370563-Context-1494-2-0
+        /// 8.灰藤岔路
+        /// </summary>
+        public const int LGCommonTextContext149420 = 841706940;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370565-Context-1496-2-0
+        /// 10.雾沼集结
+        /// </summary>
+        public const int LGCommonTextContext149620 = 1389543528;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370567-Context-1498-2-0
+        /// 12.破网滩涂
+        /// </summary>
+        public const int LGCommonTextContext149820 = 215629412;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370569-Context-1500-2-0
+        /// 14.泡沫水洼
+        /// </summary>
+        public const int LGCommonTextContext150020 = 202005520;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370571-Context-1502-2-0
+        /// 16.乱鳞巢穴
+        /// </summary>
+        public const int LGCommonTextContext150220 = 462266265;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370573-Context-1504-2-0
+        /// 18.潮声洞口
+        /// </summary>
+        public const int LGCommonTextContext150420 = 1573774573;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370575-Context-1506-2-0
+        /// 20.鱼人集结
+        /// </summary>
+        public const int LGCommonTextContext150620 = 1498149321;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370577-Context-1508-2-0
+        /// 24.断舟码头
+        /// </summary>
+        public const int LGCommonTextContext150820 = 2001399781;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370579-Context-1510-2-0
+        /// 30.月湖集结
+        /// </summary>
+        public const int LGCommonTextContext151020 = 1668577158;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370580-Context-1511-2-0
+        /// 巨骸裂谷
+        /// </summary>
+        public const int LGCommonTextContext151120 = 1790392529;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370581-Context-1512-2-0
+        /// 4.古木哨点
+        /// </summary>
+        public const int LGCommonTextContext151220 = 169337269;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370583-Context-1514-2-0
+        /// 8.暴龙足迹
+        /// </summary>
+        public const int LGCommonTextContext151420 = 607792865;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370585-Context-1516-2-0
+        /// 12.藤叶暗径
+        /// </summary>
+        public const int LGCommonTextContext151620 = 693171549;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370587-Context-1518-2-0
+        /// 16.沉木营地
+        /// </summary>
+        public const int LGCommonTextContext151820 = 1095771169;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370589-Context-1520-2-0
+        /// 20.雨林集结
+        /// </summary>
+        public const int LGCommonTextContext152020 = 2036333712;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370591-Context-1522-2-0
+        /// 30.巨骨集结
+        /// </summary>
+        public const int LGCommonTextContext152220 = 2115839821;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370592-Context-1523-2-0
+        /// 血色庭院
+        /// </summary>
+        public const int LGCommonTextContext152320 = 495329973;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370593-Context-1524-2-0
+        /// 4.乌鸦栅门
+        /// </summary>
+        public const int LGCommonTextContext152420 = 2126329401;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370595-Context-1526-2-0
+        /// 8.白骨岗哨
+        /// </summary>
+        public const int LGCommonTextContext152620 = 944193261;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370597-Context-1528-2-0
+        /// 12.破旗广场
+        /// </summary>
+        public const int LGCommonTextContext152820 = 1498637345;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370599-Context-1530-2-0
+        /// 16.圣像残庭
+        /// </summary>
+        public const int LGCommonTextContext153020 = 1567110282;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370601-Context-1532-2-0
+        /// 20.庭院集结
+        /// </summary>
+        public const int LGCommonTextContext153220 = 1977332432;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370603-Context-1534-2-0
+        /// 24.猩红钟楼
+        /// </summary>
+        public const int LGCommonTextContext153420 = 1352786784;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370605-Context-1536-2-0
+        /// 28.暗仪回声
+        /// </summary>
+        public const int LGCommonTextContext153620 = 595417328;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370607-Context-1538-2-0
+        /// 30.血色集结
+        /// </summary>
+        public const int LGCommonTextContext153820 = 1732724288;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370608-Context-1539-2-0
+        /// 焚骨矿窟
+        /// </summary>
+        public const int LGCommonTextContext153920 = 520228420;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370609-Context-1540-2-0
+        /// 4.饿狼岩口
+        /// </summary>
+        public const int LGCommonTextContext154020 = 510963109;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370611-Context-1542-2-0
+        /// 8.蛛巢矿窟
+        /// </summary>
+        public const int LGCommonTextContext154220 = 1313415204;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370613-Context-1544-2-0
+        /// 12.塌陷矿区
+        /// </summary>
+        public const int LGCommonTextContext154420 = 2041605996;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370615-Context-1546-2-0
+        /// 16.悬空矿梯
+        /// </summary>
+        public const int LGCommonTextContext154620 = 1874939212;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370617-Context-1548-2-0
+        /// 20.矿窟集结
+        /// </summary>
+        public const int LGCommonTextContext154820 = 6023380;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370619-Context-1550-2-0
+        /// 24.兽骸残坡
+        /// </summary>
+        public const int LGCommonTextContext155020 = 1886653623;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370621-Context-1552-2-0
+        /// 28.焚风长廊
+        /// </summary>
+        public const int LGCommonTextContext155220 = 950549388;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370623-Context-1554-2-0
+        /// 30.矿脊集结
+        /// </summary>
+        public const int LGCommonTextContext155420 = 1593128980;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370624-Context-1555-2-0
+        /// 怒涛海崖
+        /// </summary>
+        public const int LGCommonTextContext155520 = 2046772912;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370625-Context-1556-2-0
+        /// 4.地精哨卡
+        /// </summary>
+        public const int LGCommonTextContext155620 = 324848076;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370627-Context-1558-2-0
+        /// 8.海难营地
+        /// </summary>
+        public const int LGCommonTextContext155820 = 1486477476;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370629-Context-1560-2-0
+        /// 12.断桅船骸
+        /// </summary>
+        public const int LGCommonTextContext156020 = 240194069;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370631-Context-1562-2-0
+        /// 16.珊瑚残礁
+        /// </summary>
+        public const int LGCommonTextContext156220 = 48706912;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370633-Context-1564-2-0
+        /// 20.海窟集结
+        /// </summary>
+        public const int LGCommonTextContext156420 = 552248016;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370635-Context-1566-2-0
+        /// 24.悬藤木桥
+        /// </summary>
+        public const int LGCommonTextContext156620 = 1733733368;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370637-Context-1568-2-0
+        /// 28.不朽墓室
+        /// </summary>
+        public const int LGCommonTextContext156820 = 1538076808;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370639-Context-1570-2-0
+        /// 32.风蚀石林
+        /// </summary>
+        public const int LGCommonTextContext157020 = 1953063859;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370641-Context-1572-2-0
+        /// 36.双刃回廊
+        /// </summary>
+        public const int LGCommonTextContext157220 = 2047239680;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370643-Context-1574-2-0
+        /// 40.风暴集结
+        /// </summary>
+        public const int LGCommonTextContext157420 = 1407672160;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370645-Context-1576-2-0
+        /// 4.鸟妖巢崖
+        /// </summary>
+        public const int LGCommonTextContext157620 = 1994053424;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370647-Context-1578-2-0
+        /// 8.沙暴哨卡
+        /// </summary>
+        public const int LGCommonTextContext157820 = 759118608;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370649-Context-1580-2-0
+        /// 12.兽群围栏
+        /// </summary>
+        public const int LGCommonTextContext158020 = 1949596461;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370651-Context-1582-2-0
+        /// 16.图腾石阵
+        /// </summary>
+        public const int LGCommonTextContext158220 = 912197164;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370653-Context-1584-2-0
+        /// 20.部落集结
+        /// </summary>
+        public const int LGCommonTextContext158420 = 1825901444;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370655-Context-1586-2-0
+        /// 24.兽栅残迹
+        /// </summary>
+        public const int LGCommonTextContext158620 = 1017395412;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370657-Context-1588-2-0
+        /// 28.掩尘遗迹
+        /// </summary>
+        public const int LGCommonTextContext158820 = 1885349756;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370659-Context-1590-2-0
+        /// 32.炙阳石林
+        /// </summary>
+        public const int LGCommonTextContext159020 = 1608775407;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370661-Context-1592-2-0
+        /// 36.弹坑凹地
+        /// </summary>
+        public const int LGCommonTextContext159220 = 1841413156;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370663-Context-1594-2-0
+        /// 40.赤沙集结
+        /// </summary>
+        public const int LGCommonTextContext159420 = 1005594700;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370665-Context-1596-2-0
+        /// 4.冰晶石柱
+        /// </summary>
+        public const int LGCommonTextContext159620 = 1530366052;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370667-Context-1598-2-0
+        /// 8.深谷兽穴
+        /// </summary>
+        public const int LGCommonTextContext159820 = 1652102796;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370669-Context-1600-2-0
+        /// 12.封冻浅湾
+        /// </summary>
+        public const int LGCommonTextContext160020 = 871066954;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370671-Context-1602-2-0
+        /// 16.雾凇哨口
+        /// </summary>
+        public const int LGCommonTextContext160220 = 57929255;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370673-Context-1604-2-0
+        /// 20.冰湖集结
+        /// </summary>
+        public const int LGCommonTextContext160420 = 1716701895;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370675-Context-1606-2-0
+        /// 24.悬索吊桥
+        /// </summary>
+        public const int LGCommonTextContext160620 = 1716092935;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370677-Context-1608-2-0
+        /// 28.冷雾回廊
+        /// </summary>
+        public const int LGCommonTextContext160820 = 1956402487;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370679-Context-1610-2-0
+        /// 32.霜牙石丛
+        /// </summary>
+        public const int LGCommonTextContext161020 = 568052168;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370681-Context-1612-2-0
+        /// 36.霜风长廊
+        /// </summary>
+        public const int LGCommonTextContext161220 = 1433136799;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370683-Context-1614-2-0
+        /// 40.冰霜集结
+        /// </summary>
+        public const int LGCommonTextContext161420 = 1108030471;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370685-Context-1616-2-0
+        /// 4.兽人哨棚
+        /// </summary>
+        public const int LGCommonTextContext161620 = 1205358215;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370687-Context-1618-2-0
+        /// 8.颅骨栅墙
+        /// </summary>
+        public const int LGCommonTextContext161820 = 2118436447;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370689-Context-1620-2-0
+        /// 12.烟熏铁炉
+        /// </summary>
+        public const int LGCommonTextContext162020 = 938728434;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370691-Context-1622-2-0
+        /// 16.囚笼围场
+        /// </summary>
+        public const int LGCommonTextContext162220 = 1992399867;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370693-Context-1624-2-0
+        /// 20.村寨集结
+        /// </summary>
+        public const int LGCommonTextContext162420 = 1627882891;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370695-Context-1626-2-0
+        /// 24.龙牙陡阶
+        /// </summary>
+        public const int LGCommonTextContext162620 = 1032187411;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370697-Context-1628-2-0
+        /// 28.骸骨谷地
+        /// </summary>
+        public const int LGCommonTextContext162820 = 1882315235;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370699-Context-1630-2-0
+        /// 32.哨卫石像
+        /// </summary>
+        public const int LGCommonTextContext163020 = 142200700;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370701-Context-1632-2-0
+        /// 36.残偶废坑
+        /// </summary>
+        public const int LGCommonTextContext163220 = 1716664760;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370703-Context-1634-2-0
+        /// 40.台地集结
+        /// </summary>
+        public const int LGCommonTextContext163420 = 2128638140;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370705-Context-1636-2-0
+        /// 5.崖边货栈
+        /// </summary>
+        public const int LGCommonTextContext163620 = 820157336;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370707-Context-1638-2-0
+        /// 10.崖脚集结
+        /// </summary>
+        public const int LGCommonTextContext163820 = 812621028;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370709-Context-1640-2-0
+        /// 15.龙骨梁桥
+        /// </summary>
+        public const int LGCommonTextContext164020 = 1409886301;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370713-Context-1644-2-0
+        /// 25.腐骨祭坑
+        /// </summary>
+        public const int LGCommonTextContext164420 = 1053125784;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370715-Context-1646-2-0
+        /// 30.龙骨集结
+        /// </summary>
+        public const int LGCommonTextContext164620 = 1153720132;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370717-Context-1648-2-0
+        /// 35.石偶工坊
+        /// </summary>
+        public const int LGCommonTextContext164820 = 1393526624;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370721-Context-1652-2-0
+        /// 45.台地集结
+        /// </summary>
+        public const int LGCommonTextContext165220 = 2102671468;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370723-Context-1654-2-0
+        /// 50.台地集结
+        /// </summary>
+        public const int LGCommonTextContext165420 = 1670693608;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370904-Context-1835-2-0
+        /// 返回
+        /// </summary>
+        public const int LGCommonTextContext183520 = 100095540;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370905-Context-1836-2-0
+        /// 再试一次
+        /// </summary>
+        public const int LGCommonTextContext183620 = 1341005924;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370906-Context-1837-2-0
+        /// 下一步
+        /// </summary>
+        public const int LGCommonTextContext183720 = 1902861616;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370907-Context-1838-2-0
+        /// 一无所获
+        /// </summary>
+        public const int LGCommonTextContext183820 = 1945155480;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370908-Context-1839-2-0
+        /// 点击任意位置返回主城
+        /// </summary>
+        public const int LGCommonTextContext183920 = 80832332;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370909-Context-1840-2-0
+        /// 全体获得
+        /// </summary>
+        public const int LGCommonTextContext184020 = 985413449;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370910-Context-1841-2-0
+        /// 战斗统计
+        /// </summary>
+        public const int LGCommonTextContext184120 = 1651325152;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370911-Context-1842-2-0
+        /// 伤害
+        /// </summary>
+        public const int LGCommonTextContext184220 = 247573656;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370912-Context-1843-2-0
+        /// 承伤
+        /// </summary>
+        public const int LGCommonTextContext184320 = 2139295180;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370913-Context-1844-2-0
+        /// 治疗
+        /// </summary>
+        public const int LGCommonTextContext184420 = 54142852;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-370916-Context-1847-2-0
+        /// 碰到硬茬子了，你得跟雷恩商量一下，再招几个战斗的好手来。
+        /// </summary>
+        public const int LGCommonTextContext184720 = 75153076;
+        /// <summary>
         /// LG-SceneConfig-Scene-10001-Name-3-2-0
         /// 登录
         /// </summary>

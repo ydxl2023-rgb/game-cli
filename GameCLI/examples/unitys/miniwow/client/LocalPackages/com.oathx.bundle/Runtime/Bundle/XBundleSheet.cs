@@ -348,9 +348,6 @@ namespace Oathx.Bundle.Assets
             if (!fastPaths.ContainsKey(fastName))
             {
                 fastPaths.Add(fastName, assetInfo);
-#if UNITY_EDITOR
-                Debug.Log($"[XBundleSheet.AddAssetPath] fast {fastName} path {assetInfo.path} succeed");
-#endif
             }
         }
 

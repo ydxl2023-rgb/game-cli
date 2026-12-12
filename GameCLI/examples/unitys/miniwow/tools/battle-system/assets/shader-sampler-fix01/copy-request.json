@@ -1,0 +1,28 @@
+{
+  "scope": "Only independent read-only D3D11 sampler observer; no global quality or clock writes",
+  "author": {
+    "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-sampler-fix01\\payload\\client\\Assets\\Editor\\MiniwowBattleSamplerReviewSetup.cs",
+    "destination": "client/Assets/Editor/MiniwowBattleSamplerReviewSetup.cs",
+    "sha256": "b45faa113d9d1d95e90364e2c390711a9d964f129553c482a9c08a758170f584"
+  },
+  "binding": {
+    "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-sampler-fix01\\native-binding.json",
+    "destination": "tools/battle-system/assets/shader-sampler-fix01/native-binding.json",
+    "sha256": "60f516fe1ccee50dfb9216b3264eb8e2a6bec01c927cf2c2b2e6737432e24c22"
+  },
+  "nativeDll": {
+    "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-sampler-fix01\\native\\SourceSamplerSnapshot.dll",
+    "sha256": "4c6f11c97c395fcc34fb134ffdc7c08828142c39a13984717aa65404baa849b6",
+    "loadFromBOnly": true,
+    "noAssetsPluginInstall": true
+  },
+  "request": {
+    "operation": "capture",
+    "levels": [
+      1,
+      2
+    ]
+  },
+  "requestPath": "Library/GameCLI/BattleSystem/sampler.request.json",
+  "resultPath": "Library/GameCLI/BattleSystem/sampler.result.json"
+}

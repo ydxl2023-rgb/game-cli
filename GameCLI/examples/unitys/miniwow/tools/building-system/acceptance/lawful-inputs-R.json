@@ -1,0 +1,207 @@
+{
+  "scope": "Curated original actual checkpoints; no field edits or automatic adoption of filename-only discoveries",
+  "checkpoints": [
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HomeStructure\\runtime-review\\fresh-first-recruit-typed-checkpoint.json",
+      "sha256": "66f99502f2ff062a66b2252b317dbc51e010f24801cacd63c154f1e8b83d1cfe",
+      "purpose": "Natural hospital0 repair from the recorded first-recruit checkpoint; not a current fresh opening claim",
+      "lineageEvidence": [
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-194455-party-hospital-main\\hospital-execution-contract.json",
+          "sha256": "fc19d2536069d9e351487c515e1cbf25443ee5c8834833429e64cc8688a5e1d3"
+        }
+      ],
+      "saved": {
+        "settlementLevel": 1,
+        "gold": 19000,
+        "buildings": {},
+        "receipts": [],
+        "passedStages": [],
+        "innRevenue": 0,
+        "hospitalRevenue": 0
+      },
+      "gameplayFieldsModified": [],
+      "inputMustBeActuallyLoadedAndRevalidatedOnFrozenCandidate": true
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-194455-party-hospital-main\\primary-natural-hospital-through60105-hand-claim-preferences.json",
+      "sha256": "ea77d4166349e486951e58010a61442b850ca132a80a90c4a03fa7bc84d74918",
+      "purpose": "Natural inn0 repair after real60101..60105 hand claims; old hospital repair remains historical",
+      "lineageEvidence": [
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261209-194455-party-hospital-main\\primary-natural-hospital-through60105-hand-claim-checkpoint-origin.json",
+          "sha256": "2c0769dc6d7673ba55c57c489da1e4f8e511f8189e2b50e18b49e6ef9511f384"
+        }
+      ],
+      "saved": {
+        "settlementLevel": 1,
+        "gold": 18750,
+        "buildings": {
+          "60018": 1
+        },
+        "receipts": [
+          60101,
+          60102,
+          60103,
+          60104,
+          60105
+        ],
+        "passedStages": [],
+        "innRevenue": 0,
+        "hospitalRevenue": 50
+      },
+      "gameplayFieldsModified": [],
+      "inputMustBeActuallyLoadedAndRevalidatedOnFrozenCandidate": true
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural\\063-60329-claimed-natural-preferences.json",
+      "sha256": "27bfc23d4a429ec785a8aca80b28129fd5c840be51c343b105a8c2a69316d62a",
+      "purpose": "Natural weapon0 repair after real60329 claim; cancellation before payment and original construction presentation",
+      "lineageEvidence": [
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural\\063-60329-claimed-checkpoint-origin.json",
+          "sha256": "f4f2be39be87342ba53f0e75ffce0d63bb256dd560e1abbe4c968050e1b3c1a0"
+        }
+      ],
+      "saved": {
+        "settlementLevel": 2,
+        "gold": 21010,
+        "buildings": {
+          "60018": 1,
+          "60017": 1
+        },
+        "receipts": [
+          60101,
+          60102,
+          60103,
+          60104,
+          60105,
+          60106,
+          60112,
+          60113,
+          60114,
+          60107,
+          60108,
+          60109,
+          60110,
+          60111,
+          60212,
+          60217,
+          60218,
+          60219,
+          60220,
+          60321,
+          60325,
+          60327,
+          60329
+        ],
+        "passedStages": [
+          101001,
+          101002
+        ],
+        "innRevenue": 17,
+        "hospitalRevenue": 0
+      },
+      "gameplayFieldsModified": [],
+      "inputMustBeActuallyLoadedAndRevalidatedOnFrozenCandidate": true
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261211-102552-party-explore-early\\baseline101004-actual-first-win-before-restart-preferences.json",
+      "sha256": "9ad8633343c775d85365d8d922b0f688a7f987a4209d94132a1d1253248cfc79",
+      "purpose": "Lawful village2to3 at original3000; existing inn/HUD regression; no replay of already accepted weapon economic chain",
+      "lineageEvidence": [
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261211-102552-party-explore-early\\baseline101004-actual-first-win-before-restart-checkpoint-origin.json",
+          "sha256": "8de3a6efbd3ca06305f32f5750f46084c92fc8708e3441b6fa46e636e2504a68"
+        }
+      ],
+      "saved": {
+        "settlementLevel": 2,
+        "gold": 19910,
+        "buildings": {
+          "60018": 1,
+          "60017": 1,
+          "60002": 1
+        },
+        "receipts": [
+          60101,
+          60102,
+          60103,
+          60104,
+          60105,
+          60106,
+          60112,
+          60113,
+          60114,
+          60107,
+          60108,
+          60109,
+          60110,
+          60111,
+          60212,
+          60217,
+          60218,
+          60219,
+          60220,
+          60321,
+          60325,
+          60327,
+          60329,
+          10010,
+          60432
+        ],
+        "passedStages": [
+          101001,
+          101002,
+          101003,
+          101004
+        ],
+        "innRevenue": 17,
+        "hospitalRevenue": 0
+      },
+      "gameplayFieldsModified": [],
+      "inputMustBeActuallyLoadedAndRevalidatedOnFrozenCandidate": true
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural\\same-final-candidate-six-chapters-natural-preferences.json",
+      "sha256": "bd1f84750890f78d13bc66706d357243a2e63488095cba44be164fa6e662a496",
+      "purpose": "Actual retained submitted tax206; true receive UI and current rate consumer, no new income manufactured",
+      "lineageEvidence": [
+        {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261206-184623-party-dungeon-natural\\same-final-candidate-six-chapters-checkpoint-origin.json",
+          "sha256": "a7bf1caaf6e71bf6adc6910566a948bc943cb1fbe43b6d18b67dc6c7ec0c0d18"
+        }
+      ],
+      "saved": {
+        "settlementLevel": 3,
+        "taxBalance": 206,
+        "gold": 21371
+      },
+      "gameplayFieldsModified": []
+    }
+  ],
+  "notAvailable": [
+    {
+      "scope": "60003/60016 natural entry",
+      "reason": "Actual Feature ChapterTask60972; no lawful60972 checkpoint found; use approved isolated native presentation only"
+    },
+    {
+      "scope": "Pending historical service deadline future at replay",
+      "reason": "Old UTC deadlines may already be due; cannot shift clock. Existing paid runner distinguishes early completion from proved pending restart"
+    }
+  ],
+  "existingRunners": {
+    "protectedReplay": "tools/explore-system/acceptance/run_explore.py",
+    "innHospitalPaidRestart": "tools/explore-system/acceptance/run_paid_restart.py",
+    "naturalFatalAndRevival": "tools/explore-system/acceptance/run_graveyard_restart.py",
+    "exploreOwnershipLifecycle": "tools/explore-system/acceptance/run_lifecycle.py",
+    "exploreRegionsGeometry": "tools/explore-system/acceptance/run_regions.py",
+    "hospitalNatural": "tools/hospital-system/acceptance/run_hospital.py",
+    "sevenProfiles": "tools/explore-system/acceptance/run_regions.py:RegionReview.dimension_roundtrip"
+  },
+  "unsafeToReuseUnderCurrentBoundary": [
+    "HospitalQuoteReview.Verify and InnQuoteMatrixReview.Verify write PlayerPrefs and construct HomeVillageEntity; use pure BuildingEntity.GetServices instead"
+  ],
+  "unityCalled": false,
+  "runtimeAccepted": false
+}

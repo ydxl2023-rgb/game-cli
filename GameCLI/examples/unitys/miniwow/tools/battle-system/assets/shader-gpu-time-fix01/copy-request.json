@@ -1,0 +1,20 @@
+{
+  "scope": "Separate GPU fixture time-state correction only; native-fix03 independent",
+  "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-gpu-time-fix01\\payload\\client\\Assets\\Editor\\MiniwowBattleShaderGpuReviewSetup.cs",
+  "destination": "client/Assets/Editor/MiniwowBattleShaderGpuReviewSetup.cs",
+  "expectedBeforeSha256": "955173c28cec96d22b8bff1e8340e0f8b4b9dd7475b9c5cfb8d23bf0baee2b97",
+  "allowAbsentBefore": true,
+  "sha256": "4c6e95713a614e29e2953c53d3ea81aab4df471562b96071317ab5591b6bd545",
+  "preserveMeta": true,
+  "requiresFormalCompile": true,
+  "request": {
+    "operation": "capture",
+    "programs": [
+      10
+    ],
+    "output": "Library/GameCLI/BattleSystem/gpu-time-check01"
+  },
+  "requestPath": "Library/GameCLI/BattleSystem/shader-gpu.request.json",
+  "resultPath": "Library/GameCLI/BattleSystem/shader-gpu.result.json",
+  "referenceScript": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-gpu-time-fix01\\gles_reference.py"
+}

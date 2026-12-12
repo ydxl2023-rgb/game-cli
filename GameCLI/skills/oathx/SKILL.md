@@ -30,6 +30,7 @@ description: 整理和使用 com.oathx.* Unity 框架的开发规范，按框架
 | system/actor | Actor 角色基础：[开发](system/actor/development/SKILL.md) / [验收](system/actor/acceptance/SKILL.md) |
 | system/battle | 战报驱动的战斗：[开发](system/battle/development/SKILL.md) / [验收](system/battle/acceptance/SKILL.md) |
 | system/home | Home：[开发](system/home/development/SKILL.md) / [验收](system/home/acceptance/SKILL.md) |
+| system/building | Village / Building：[开发](system/building/development/SKILL.md) / [验收](system/building/acceptance/SKILL.md) |
 | system/function | Function：[开发](system/function/development/SKILL.md) / [验收](system/function/acceptance/SKILL.md) |
 | system/red-dot | RedDot：[开发](system/red-dot/development/SKILL.md) / [验收](system/red-dot/acceptance/SKILL.md) |
 | system/shop | Shop：[开发](system/shop/development/SKILL.md) / [验收](system/shop/acceptance/SKILL.md) |

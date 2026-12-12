@@ -92,7 +92,7 @@ public sealed class UIRecruit : UIWidget<VMRecruit>
         vm.Speaker = CommonText.Get(row.SpeakerTextID);
         fullText = CommonText.Get(row.ContentTextID);
         vm.Dialogue = string.Empty;
-        vm.Portrait = row.PortraitPath;
+        vm.Portrait = WidgetSpritePath.Resolve(row.PortraitPath);
         portrait.anchoredPosition = new Vector2(row.Direction == 0 ? 247.5f : 832.5f,
             portrait.anchoredPosition.y);
         arrow.SetActive(false);

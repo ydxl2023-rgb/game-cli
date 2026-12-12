@@ -26,20 +26,29 @@ def main():
     approved_recovery = approved_inn_recovery | approved_hospital_recovery
     sanctuary = [row for row in json.loads((source_directory/'tbbuildinglevel.json').read_text())
                  if row['ID']//1000 == 60005]
+    growth_buildings = {60002, 60003, 60016}
+    growth_levels = [row for row in json.loads((source_directory/'tbbuildinglevel.json').read_text())
+                     if row['ID']//1000 in growth_buildings]
+    growth_features = {row['Feature']['value'] for row in json.loads(
+        (source_directory/'tbbuilding.json').read_text()) if row['ID'] in growth_buildings}
+    features = json.loads((source_directory/'tbfeatureunlock.json').read_text())
     areas = json.loads((source_directory/'tbbattlearea.json').read_text())
     explore_levels = json.loads((source_directory/'tbadventurerandomeventlevel.json').read_text())
     explore_items = {item['Id'] for area in areas for item in area['RewardPreview']}
     explore_items |= {row['UpgradeNeed']['Id'] for row in explore_levels}
     explore_items |= {item['Id'] for row in explore_levels for item in row['Reward']}
     item_sources = {row['Id']: row for row in json.loads((source_directory/'tbitem.json').read_text())}
+    battle_reward_items = {70047}
     permitted_additions = {
-        'HomeBuilding': {60005},
-        'HomeBuildingLevel': {row['ID'] for row in sanctuary},
-        'HomeBuildingCost': {row['ID']*10+index for row in sanctuary
+        'HomeBuilding': {60005} | growth_buildings,
+        'HomeBuildingLevel': {row['ID'] for row in sanctuary + growth_levels},
+        'HomeBuildingCost': {row['ID']*10+index for row in sanctuary + growth_levels
                              for index in range(1, len(row['BuildingUpCost'])+1)},
-        'HomeBuildingCondition': {10411} | {row['ID']*10+index for row in sanctuary
-                                          for index in range(1, len(row['BuildingUpCondition'])+1)},
-        'HomeBuildingItem': explore_items,
+        'HomeBuildingCondition': {10411} | {row['ID']*10+index for row in sanctuary + growth_levels
+                                          for index in range(1, len(row['BuildingUpCondition'])+1)}
+            | {row['ID']['value']*10+index for row in features if row['ID']['value'] in growth_features
+               for index in range(1, len(row['UnlockNeedCondition'])+1)},
+        'HomeBuildingItem': explore_items | battle_reward_items,
     }
     actual = {}
     for source in manifest['sources']:
@@ -64,6 +73,10 @@ def main():
         actual[sheet['name']] = data
     level = actual['HomeBuildingLevel']
     items = actual['HomeBuildingItem']
+    # MW-068 adds the original item quality to every existing item; no historical field is replaced.
+    for identity, row in items.items():
+        assert type(row['Quality']) is int and row['Quality'] == item_sources[int(identity)]['Quality']['value'], (
+            'HomeBuildingItem', identity, 'Quality')
     for row in actual['HomeBuildingCost'].values():
         assert str(row['LevelID']) in level and str(row['ItemID']) in items
     for row in actual['HomeBuildingGoods'].values():
@@ -71,7 +84,8 @@ def main():
     for row in level.values():
         assert row['ID'] == row['BuildingID']*1000+row['Level']
     assert len([row for row in level.values() if row['BuildingID'] in (60017, 60018)]) == len(original) == 400
-    assert len(level) == 402 + len(sanctuary)
+    assert len(growth_levels) == 54
+    assert len(level) == 400 + len(sanctuary) + len(growth_levels)
     response = json.loads((source_directory/'tbglobal.json').read_text())[0]['ResponseEffect']
     failures = []
     for row in original:
@@ -109,12 +123,27 @@ def main():
     for id,alias,text in manifest['languages']:
         assert str(id) in common, alias
         assert languages[common[str(id)]['Context']] == text, alias
+    for identity in battle_reward_items:
+        row = items[str(identity)]
+        source = item_sources[identity]
+        assert row['ID'] == source['Id'] and row['IconSource'] == source['Icon']
+        assert row['IconPath'] == 'Assets/Data/Widgets/Common/Icons/' + source['Icon'].rsplit('/', 1)[1] + '.png'
+        assert row['SmallIconPath'] == 'Assets/Data/Widgets/Common/Icons/' + source['SmallIcon'].rsplit('/', 1)[1] + '.png'
+        assert row['QualityFramePath'] == 'Assets/Data/Widgets/Common/Icons/common_bg_24.png'
+        assert source['Quality']['value'] == 3 and row['Tier'] == source['Tier'] == 0
+        assert row['UseSeconds'] == row['SourceGuideID'] == row['SourceTextID'] == 0
+        for field, original_field in [('NameTextID', 'Name'), ('DescriptionTextID', 'Desc')]:
+            assert languages[str(common[str(row[field])]['Context'])] == source[original_field]
     report = dict(exportStatus='passed',scope='configuration-only',
                   tables={name:len(rows) for name,rows in actual.items()},
                   firstLevel=dict(repairGold=280,serviceGold=50,useSeconds=4,recoveryPercent=100),
                   originalNegativeIndexGoods=len(failures),
                   approvedInnRecoveryCorrections=len(approved_inn_recovery),
                   approvedHospitalRecoveryCorrections=len(approved_hospital_recovery),
+                  growthExtensionRows=len(growth_levels),
+                  growthExtensionFieldValidator='tools/building-system/configuration/verify_export.py',
+                  originalBattleRewardItemIDs=sorted(battle_reward_items),
+                  originalItemQualityRows=len(items),
                   unresolvedOriginalGoods=len(failures)-len(approved_recovery),
                   limitation='Original six-tier negative-index evidence retained; hospital uses the '
                              '2026-12-09 approved mapping, inn the 2026-12-08 mapping. '

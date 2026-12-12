@@ -6,6 +6,12 @@ public sealed class BattleEffectView : MonoBehaviour
     /// <summary>Root particle systems whose children share their simulation clock.</summary>
     private ParticleSystem[] particles;
 
+    /// <summary>Previous active state for the original PlayOnAwake activation boundary of each system.</summary>
+    private bool[] activeParticles;
+
+    /// <summary>Original root particle animator controlled by ParticleObject.Speed.</summary>
+    private Animator animator;
+
     /// <summary>Elapsed playback time since creation.</summary>
     private float elapsed;
 
@@ -21,9 +27,15 @@ public sealed class BattleEffectView : MonoBehaviour
     public void Initialize(float duration, bool preserveLoop = false)
     {
         lifetime = duration;
-        particles = GetComponentsInChildren<ParticleSystem>();
-        foreach (var particle in particles)
+        particles = GetComponentsInChildren<ParticleSystem>(true);
+        activeParticles = new bool[particles.Length];
+        animator = GetComponent<Animator>();
+        foreach (var trail in GetComponentsInChildren<TrailRenderer>(true))
+            trail.Clear();
+        for (int index = 0; index < particles.Length; index++)
         {
+            var particle = particles[index];
+            activeParticles[index] = particle.gameObject.activeInHierarchy;
             particle.Stop(false, ParticleSystemStopBehavior.StopEmittingAndClear);
             var main = particle.main;
             if (duration > 0 && !preserveLoop)
@@ -38,8 +50,17 @@ public sealed class BattleEffectView : MonoBehaviour
     {
         delta *= playbackSpeed;
         elapsed += delta;
-        foreach (var particle in particles)
-            particle.Simulate(delta, false, false, false);
+        for (int index = 0; index < particles.Length; index++)
+        {
+            var particle = particles[index];
+            bool active = particle.gameObject.activeInHierarchy;
+            if (active)
+            {
+                bool restart = !activeParticles[index] && particle.main.playOnAwake;
+                particle.Simulate(delta, false, restart, false);
+            }
+            activeParticles[index] = active;
+        }
 
         if (lifetime > 0 && elapsed >= lifetime)
             Destroy(gameObject);
@@ -50,5 +71,7 @@ public sealed class BattleEffectView : MonoBehaviour
     internal void SetPlaybackSpeed(float speed)
     {
         playbackSpeed = speed;
+        if (animator)
+            animator.speed = speed;
     }
 }

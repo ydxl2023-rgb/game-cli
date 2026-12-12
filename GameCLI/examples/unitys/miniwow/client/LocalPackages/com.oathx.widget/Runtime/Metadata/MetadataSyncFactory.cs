@@ -296,40 +296,77 @@ namespace Oathx.Widget
     }
 
 
+    /// <summary>Synchronizes a Sprite while hiding unresolved images and rejecting released loads.</summary>
     [Binding(typeof(Image))]
     public class SyncSprite : ISyncAction
     {
+        /// <summary>The currently pending load owned by each bound image.</summary>
+        private readonly Dictionary<Image, object> pending = new Dictionary<Image, object>();
+
+        /// <summary>Applies a supplied Sprite or starts the existing shared path loader.</summary>
+        /// <param name="propertyName">Bound model property name.</param>
+        /// <param name="value">Sprite or resource path supplied by the model.</param>
+        /// <param name="property">Binding released by the owning widget.</param>
+        /// <param name="component">Image selected by formal Metadata.</param>
         public void Sync(string propertyName, object value, Property property, Component component)
         {
-            if (component is Image c)
+            if (!(component is Image image))
+                throw new System.InvalidOperationException("Sprite binding requires an Image: " + propertyName);
+
+            pending.Remove(image);
+            if (value is Sprite sprite)
             {
-                if (value is Sprite sprite)
+                image.sprite = sprite;
+                image.enabled = true;
+            }
+            else if (value is string path)
+            {
+                var request = new object();
+                pending[image] = request;
+                image.sprite = null;
+                image.enabled = false;
+
+                UIResourceManager.GetSingleton().LoadAsync<Sprite>(path, loaded =>
                 {
-                    c.sprite = sprite;
-                }
-                else if (value is string path)
-                {
-                    UIResourceManager.GetSingleton().LoadAsync<Sprite>(path, (sprite) =>
+                    if (!pending.TryGetValue(image, out var current) || !ReferenceEquals(current, request))
+                        return;
+
+                    pending.Remove(image);
+                    if (image)
                     {
-                        // A closed widget can release its Image before the shared load completes.
-                        if (c)
-                            c.sprite = sprite as Sprite;
-                    });
-                }
-                else
-                {
-                    throw new System.InvalidCastException($"Sync property {propertyName} to {component.gameObject} failure" +
-                        $" Invalid cast {value.GetType()} to {typeof(Sprite)}");
-                }
+                        image.sprite = loaded as Sprite;
+                        image.enabled = image.sprite;
+                    }
+                });
             }
             else
             {
-                throw new System.ArgumentNullException($"The bound component {component.GetType().Name} and synchronizer [Image] do not match");
+                throw new System.InvalidCastException("Sprite binding requires a Sprite or path: " + propertyName);
             }
         }
 
+        /// <summary>Releases pending image ownership when the UI resource session shuts down.</summary>
+        public void ClearPending()
+        {
+            pending.Clear();
+        }
+
+        /// <summary>Invalidates released loads before a virtual cell can bind a different model.</summary>
+        /// <param name="property">Binding owned by the released widget.</param>
         public void UnSync(Property property)
         {
+            foreach (var component in property.components)
+            {
+                if (component is Image image)
+                {
+                    pending.Remove(image);
+                    if (image)
+                    {
+                        image.sprite = null;
+                        image.enabled = false;
+                    }
+                }
+            }
         }
     }
 

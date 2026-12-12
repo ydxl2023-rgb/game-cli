@@ -32,6 +32,15 @@ public sealed class RecruitSystem : RuntimeSystem
     /// <summary>Explicit interaction awaiting the hero's actual entry walk.</summary>
     private RecruitOpenRequested arrivalRequest;
 
+    /// <summary>Task-owned contextual dialogue, separate from recruitment business selection.</summary>
+    private TaskPresentationAction dialogueAction;
+
+    /// <summary>Original configured lines owned by the contextual dialogue.</summary>
+    private Config.RecruitDialogue[] dialogueLines;
+
+    /// <summary>Current line within the owned contextual dialogue.</summary>
+    private int dialogueIndex;
+
     /// <summary>Installs named interaction handlers.</summary>
     /// <returns>Whether installation succeeded.</returns>
     public override bool OnActive()
@@ -123,7 +132,7 @@ public sealed class RecruitSystem : RuntimeSystem
         ReportProgress();
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var saved = home.village.Snapshot();
-        if (saved.recruit.pendingHorn != 0 && openingStep == null
+        if (saved.recruit.pendingHorn != 0 && dialogueAction == null && openingStep == null
             && !UISystem.GetSingleton().TryGetWidget<UIRecruit>(out _))
         {
             var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
@@ -134,7 +143,7 @@ public sealed class RecruitSystem : RuntimeSystem
             else
                 OpenRecruit();
         }
-        else if (saved.recruit.pendingCall != 0)
+        else if (saved.recruit.pendingCall != 0 && dialogueAction == null)
             OpenCall(Config.Excel.recruitStepConfig.Values
                 .Single(row => (RecruitStepKind)row.Kind == RecruitStepKind.Call));
 
@@ -145,6 +154,12 @@ public sealed class RecruitSystem : RuntimeSystem
     /// <param name="message">Task presentation request.</param>
     private void OnPresentation(TaskPresentationRequested message)
     {
+        if (message.action.operation == TaskPresentation.ShowDialogue)
+        {
+            OpenGuideDialogue(message);
+
+            return;
+        }
         if (message.action.operation != TaskPresentation.Navigate)
             return;
 
@@ -168,6 +183,12 @@ public sealed class RecruitSystem : RuntimeSystem
     /// <param name="message">Canceled presentation.</param>
     private void OnPresentationCancelled(TaskPresentationCancelled message)
     {
+        if (ReferenceEquals(dialogueAction, message.action))
+        {
+            CloseGuideDialogue(false);
+
+            return;
+        }
         if (!ReferenceEquals(navigation, message.action))
             return;
 
@@ -175,6 +196,64 @@ public sealed class RecruitSystem : RuntimeSystem
         navigation = null;
         XPluginUtility.FireEvent(new HomeResidentNavigationCancelled { action = action });
         CloseRecruit();
+    }
+
+    /// <summary>Displays a task-owned original conversation without selecting a recruitment operation.</summary>
+    /// <param name="message">Guide action retaining completion and cancellation ownership.</param>
+    private void OpenGuideDialogue(TaskPresentationRequested message)
+    {
+        int group = checked((int)message.action.argument.AsNumber());
+        var lines = Config.Excel.recruitDialogueConfig.Values.Where(row => row.GroupID == group)
+            .OrderBy(row => row.ID).ToArray();
+        var ui = UISystem.GetSingleton();
+        message.accepted = true;
+        if (!IsActive() || lines.Length == 0 || dialogueAction != null || openingStep != null || arrivalRequest != null
+            || ui.TryGetWidget<UIRecruit>(out _) || ui.TryGetWidget<UIRecruitCall>(out _)
+            || ui.TryGetWidget<UIRecruitWhistle>(out _) || ui.TryGetWidget<UIHeroReward>(out _))
+        {
+            message.action.Complete(false);
+
+            return;
+        }
+
+        var action = message.action;
+        dialogueAction = action;
+        dialogueLines = lines;
+        dialogueIndex = 0;
+        XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10010, visible = true });
+        ui.OpenWidget<UIRecruit>(OnDialogueOpened);
+
+        /// <summary>Initializes only the still-owned dialogue after the framework finishes loading.</summary>
+        /// <param name="widget">Existing conversation page with its authored typing and portrait bindings.</param>
+        void OnDialogueOpened(UIRecruit widget)
+        {
+            if (!ReferenceEquals(dialogueAction, action))
+                return;
+
+            if (widget)
+                widget.Invalidate(dialogueLines[dialogueIndex]);
+            else
+                CloseGuideDialogue(false);
+        }
+    }
+
+    /// <summary>Releases contextual dialogue resources and reports only its actual presentation outcome.</summary>
+    /// <param name="succeeded">Whether the final line was acknowledged or explicitly skipped.</param>
+    private void CloseGuideDialogue(bool succeeded)
+    {
+        var action = dialogueAction;
+        dialogueAction = null;
+        dialogueLines = null;
+        dialogueIndex = 0;
+
+        Type[] widgets =
+        {
+            typeof(UIRecruit)
+        };
+
+        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
+        XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10010, visible = false });
+        action.Complete(succeeded);
     }
 
     /// <summary>Opens a conversation only after the player actually arrives.</summary>
@@ -218,7 +297,7 @@ public sealed class RecruitSystem : RuntimeSystem
     /// <param name="message">Resident selected by the player.</param>
     private void OnOpen(RecruitOpenRequested message)
     {
-        if (openingStep != null || UISystem.GetSingleton().TryGetWidget<UIRecruit>(out _)
+        if (dialogueAction != null || openingStep != null || UISystem.GetSingleton().TryGetWidget<UIRecruit>(out _)
             || UISystem.GetSingleton().TryGetWidget<UIRecruitCall>(out _)
             || UISystem.GetSingleton().TryGetWidget<UIHeroReward>(out _))
             return;
@@ -318,10 +397,23 @@ public sealed class RecruitSystem : RuntimeSystem
     /// <param name="message">Explicit conversation continuation.</param>
     private void OnContinue(ReqRecruitContinue message)
     {
-        var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
         if (!UISystem.GetSingleton().TryGetWidget<UIRecruit>(out var widget))
             return;
 
+        if (dialogueAction != null)
+        {
+            if (!message.skip && dialogueIndex + 1 < dialogueLines.Length)
+            {
+                dialogueIndex++;
+                widget.Invalidate(dialogueLines[dialogueIndex]);
+            }
+            else
+                CloseGuideDialogue(true);
+
+            return;
+        }
+
+        var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
         if (!message.skip && recruit.NextDialogue())
         {
             widget.Invalidate(recruit.GetDialogue());
@@ -388,6 +480,13 @@ public sealed class RecruitSystem : RuntimeSystem
     /// <summary>Releases modal ownership and transient dialogue selection.</summary>
     private void CloseRecruit()
     {
+        if (dialogueAction != null)
+        {
+            CloseGuideDialogue(false);
+
+            return;
+        }
+
         openingStep = null;
         arrivalRequest = null;
 
@@ -536,7 +635,7 @@ public sealed class RecruitSystem : RuntimeSystem
         var saved = home.village.Snapshot();
         var ui = UISystem.GetSingleton();
         if (!IsActive() || saved.recruit.pendingRewards.Count == 0 || saved.recruit.pendingCall != 0
-            || saved.recruit.pendingHorn != 0 || openingStep != null
+            || saved.recruit.pendingHorn != 0 || dialogueAction != null || openingStep != null
             || ui.TryGetWidget<UIRecruitCall>(out _) || ui.TryGetWidget<UIRecruit>(out _)
             || ui.TryGetWidget<UIRecruitWhistle>(out _))
             return;

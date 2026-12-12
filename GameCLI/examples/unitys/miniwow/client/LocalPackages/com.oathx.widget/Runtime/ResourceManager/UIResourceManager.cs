@@ -95,6 +95,10 @@ namespace Oathx.Widget
             sender = null;
             loading.Clear();
             callbacks.Clear();
+
+            var sprites = (SyncSprite)MetadataSyncFactory.GetSingleton().GetAction(nameof(SyncSprite));
+            sprites.ClearPending();
+
             if (cacher != null)
                 cacher.Clear();
         }

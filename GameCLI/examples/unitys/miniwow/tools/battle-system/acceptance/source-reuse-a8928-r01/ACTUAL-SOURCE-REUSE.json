@@ -1,0 +1,387 @@
+{
+  "reviewer": "/root/battle_acceptance",
+  "atUtc": "2026-12-11T12:46:46.937554+00:00",
+  "candidate": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BuildingSystem\\acceptance\\remaining-integrated-dynamic-r04\\manifest.json",
+    "sha256": "65d8aae6a2aa349838b95b635bc708832aad379463df9a23f604ae2b519b23c9",
+    "files": 8928
+  },
+  "currentComparedSourceFiles": [
+    {
+      "file": "FightReport.cs",
+      "oldCompiledCopy": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleSystem\\acceptance\\rules-semantic-r23-execute-reject\\FightReport.cs",
+      "oldSha256": "0b2eb60b97976750880a3c65ebf655a3a3f62b0f84a3c2a60328b61b14ebda62",
+      "actual": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Battle\\FightReport.cs",
+      "actualSha256": "ade7fcbae5404a4a62605ecfc54176feab22d9ca748ec916f869a7c8c0bacb6f",
+      "manifestMatchesActual": true,
+      "rawUnchanged": false,
+      "differenceEvidence": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\FightReport.cs.R23-to-A8928.patch"
+    },
+    {
+      "file": "FightResolver.cs",
+      "oldCompiledCopy": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleSystem\\acceptance\\rules-semantic-r23-execute-reject\\FightResolver.cs",
+      "oldSha256": "dfc5f3fe2633cdcc03183b8fffd154271993aa3ae86ae78f81a088e2a31366f3",
+      "actual": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Battle\\FightResolver.cs",
+      "actualSha256": "442da71eef01ef37e85ab925d2996e2b181604b9e44fa4236a628846c8d93beb",
+      "manifestMatchesActual": true,
+      "rawUnchanged": false,
+      "differenceEvidence": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\FightResolver.cs.R23-to-A8928.patch"
+    },
+    {
+      "file": "FightResolver.Legacy.cs",
+      "oldCompiledCopy": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleSystem\\acceptance\\rules-semantic-r23-execute-reject\\FightResolver.Legacy.cs",
+      "oldSha256": "5a5c54fa1736dad8f5087b460d79f0fcbac425b1fc1480ffe0f259d10ea856ee",
+      "actual": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Battle\\FightResolver.Legacy.cs",
+      "actualSha256": "5a5c54fa1736dad8f5087b460d79f0fcbac425b1fc1480ffe0f259d10ea856ee",
+      "manifestMatchesActual": true,
+      "rawUnchanged": true,
+      "differenceEvidence": null
+    },
+    {
+      "file": "FightRuleSnapshot.cs",
+      "oldCompiledCopy": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleSystem\\acceptance\\rules-semantic-r23-execute-reject\\FightRuleSnapshot.cs",
+      "oldSha256": "994ceb35594d6040cc58657cbae849b350458c67776bcabfca17676f69b43f54",
+      "actual": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Battle\\FightRuleSnapshot.cs",
+      "actualSha256": "994ceb35594d6040cc58657cbae849b350458c67776bcabfca17676f69b43f54",
+      "manifestMatchesActual": true,
+      "rawUnchanged": true,
+      "differenceEvidence": null
+    },
+    {
+      "file": "FightResolver.Mechanics.cs",
+      "oldCompiledCopy": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleSystem\\acceptance\\rules-semantic-r23-execute-reject\\FightResolver.Mechanics.cs",
+      "oldSha256": "ef566379ee1045f82aee5606d9a2a36d1d7a8a3a2a43ea7708b3fd14c0956ffc",
+      "actual": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Battle\\FightResolver.Mechanics.cs",
+      "actualSha256": "11c972f989774ebdb9612aa6d3d5f48dd060479145f655a339ecea4ce7d016de",
+      "manifestMatchesActual": true,
+      "rawUnchanged": false,
+      "differenceEvidence": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\source-reuse-a8928-r01\\FightResolver.Mechanics.cs.R23-to-A8928.patch"
+    },
+    {
+      "file": "FightSkillEffectType.cs",
+      "oldCompiledCopy": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleSystem\\acceptance\\rules-semantic-r23-execute-reject\\FightSkillEffectType.cs",
+      "oldSha256": "7230a7f99296ec457673a6d229b440de9f7b784218692c0a70654495fd47220b",
+      "actual": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Battle\\FightSkillEffectType.cs",
+      "actualSha256": "7230a7f99296ec457673a6d229b440de9f7b784218692c0a70654495fd47220b",
+      "manifestMatchesActual": true,
+      "rawUnchanged": true,
+      "differenceEvidence": null
+    },
+    {
+      "file": "FightResolver.Hunting.cs",
+      "oldSha256": "b03118e0888098459779872abeb625188d69746ca759483b63149320739492ee",
+      "actual": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Battle\\FightResolver.Hunting.cs",
+      "actualSha256": "b03118e0888098459779872abeb625188d69746ca759483b63149320739492ee",
+      "manifestMatchesActual": true,
+      "rawUnchanged": true
+    },
+    {
+      "file": "BattleEntryEntity.cs",
+      "oldSha256": "da256d973fc012cb8648b3501999befc01fe67b4b57aba069abddaf9e6958d78",
+      "actual": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Battle\\BattleEntryEntity.cs",
+      "actualSha256": "da256d973fc012cb8648b3501999befc01fe67b4b57aba069abddaf9e6958d78",
+      "manifestMatchesActual": true,
+      "rawUnchanged": true
+    },
+    {
+      "file": "BattleDeploymentEntity.cs",
+      "oldSha256": "7fb32b7dc05c74e975eb054c7107de9f8e5b4dfd131e047da229d208f078026c",
+      "actual": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Battle\\BattleDeploymentEntity.cs",
+      "actualSha256": "7fb32b7dc05c74e975eb054c7107de9f8e5b4dfd131e047da229d208f078026c",
+      "manifestMatchesActual": true,
+      "rawUnchanged": true
+    },
+    {
+      "file": "FightRuntime.cs",
+      "oldSha256": "5c968b73d850899f542692a51deb06a2205071ff5058420fb4b22f22e4f38866",
+      "actual": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Battle\\FightRuntime.cs",
+      "actualSha256": "5c968b73d850899f542692a51deb06a2205071ff5058420fb4b22f22e4f38866",
+      "manifestMatchesActual": true,
+      "rawUnchanged": true
+    }
+  ],
+  "independentR23": {
+    "raw": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleSystem\\acceptance\\rules-semantic-r23-execute-reject\\independent-results-R.json",
+    "sha256": "274bb387fee8ad36bc82b628f8adb26e97fe87c4f508caa5053696b565064ae0",
+    "count": 27,
+    "allPassed": true,
+    "sourceNotFullyIdentical": true,
+    "changedOnlyThreeFiles": "Nullable presentation DTOs; CompleteCombatant detached play with v4/nonzero guard; revival presentation append after original HP mutation"
+  },
+  "independentProducer19": {
+    "manifestSha256": "482bd7dc2c77dcaecee56b071335c8c2ce1c6431fd4b0510ccbf248f5ef1b79e",
+    "manifestFilesAllExact": 121,
+    "results": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-independent-r02\\isolated\\results.json",
+    "resultsSha256": "561d6537f9649c5fb74bcfea7e05dee744c892c98f928e9363dc5d7c2dac390f",
+    "passed": 19,
+    "formalSources": [
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Config\\client\\FightRuleConfig.cs",
+        "oldSha256": "341fac54c2b236b7a1c8870dc06bff62c03994e20590274d9b544a71ccf504e4",
+        "actualSha256": "341fac54c2b236b7a1c8870dc06bff62c03994e20590274d9b544a71ccf504e4",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Jsons\\Excels\\FightRuleConfig.bytes",
+        "oldSha256": "4ee0a988f98cb6a15a8133bc6d116a1b45a42ae49810e4dcee555df96e58d970",
+        "actualSha256": "4ee0a988f98cb6a15a8133bc6d116a1b45a42ae49810e4dcee555df96e58d970",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Config\\client\\FightModelConfig.cs",
+        "oldSha256": "6d423ed6dcd72d8718dd7d4289a2808973d5b4efe57cb956cd0f0ae82caba13c",
+        "actualSha256": "6d423ed6dcd72d8718dd7d4289a2808973d5b4efe57cb956cd0f0ae82caba13c",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Jsons\\Excels\\FightModelConfig.bytes",
+        "oldSha256": "5f31567f87240cc704e05ce34f4d7a4e3c1b13be2c6c6b8deca4c3647bcdd98c",
+        "actualSha256": "5f31567f87240cc704e05ce34f4d7a4e3c1b13be2c6c6b8deca4c3647bcdd98c",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Config\\client\\FightLaneConfig.cs",
+        "oldSha256": "968e625001d35f36d10d73bff98fa2567ace4b2cb3ca74c2d0eb6e7e3e8e7f53",
+        "actualSha256": "968e625001d35f36d10d73bff98fa2567ace4b2cb3ca74c2d0eb6e7e3e8e7f53",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Jsons\\Excels\\FightLaneConfig.bytes",
+        "oldSha256": "3b957ac81ac8afe48126307f6b926868fafebe937680d0d1cb0fbbb382f1b541",
+        "actualSha256": "3b957ac81ac8afe48126307f6b926868fafebe937680d0d1cb0fbbb382f1b541",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Config\\client\\FightWaveConfig.cs",
+        "oldSha256": "98aa8c4bc40337f43936612b2dbf4df7afb31a960579bf1956708a3d0e1281fc",
+        "actualSha256": "98aa8c4bc40337f43936612b2dbf4df7afb31a960579bf1956708a3d0e1281fc",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Jsons\\Excels\\FightWaveConfig.bytes",
+        "oldSha256": "da22eb4aeacbb08b18ea3d5660d8ccdd60428c1c877896a58f3b9bc30e8f33f2",
+        "actualSha256": "da22eb4aeacbb08b18ea3d5660d8ccdd60428c1c877896a58f3b9bc30e8f33f2",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Config\\client\\FightPlayConfig.cs",
+        "oldSha256": "9dfb5f60db51420073eb6da22215942c157935c84f6ca82b8e164f7ee3729e71",
+        "actualSha256": "9dfb5f60db51420073eb6da22215942c157935c84f6ca82b8e164f7ee3729e71",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Jsons\\Excels\\FightPlayConfig.bytes",
+        "oldSha256": "fdf8d1febbbaff6855b809a4882c46d537a731b58af716094db860fc55f09305",
+        "actualSha256": "fdf8d1febbbaff6855b809a4882c46d537a731b58af716094db860fc55f09305",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Config\\client\\BattleEntryConfig.cs",
+        "oldSha256": "e27a147ae7e771f23608d02da622103e19896ce290286b2b07dc3d09a6537975",
+        "actualSha256": "e27a147ae7e771f23608d02da622103e19896ce290286b2b07dc3d09a6537975",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Jsons\\Excels\\BattleEntryConfig.bytes",
+        "oldSha256": "5d9bb1ea4a115ba5d6111770bf5a1a4a0482a26d0b275be71cbd781639b50c51",
+        "actualSha256": "5d9bb1ea4a115ba5d6111770bf5a1a4a0482a26d0b275be71cbd781639b50c51",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Config\\client\\ExploreDispatchEventConfig.cs",
+        "oldSha256": "520abc5b5febbabc58694a18d382accc1991fe217e7d0e198b4cd873a51ced15",
+        "actualSha256": "520abc5b5febbabc58694a18d382accc1991fe217e7d0e198b4cd873a51ced15",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Jsons\\Excels\\ExploreDispatchEventConfig.bytes",
+        "oldSha256": "f11915fa2f68e904c14f676f2110e0be2722deacbdafb497b9a0e4bf925f017c",
+        "actualSha256": "f11915fa2f68e904c14f676f2110e0be2722deacbdafb497b9a0e4bf925f017c",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Config\\client\\ExploreDispatchSettingConfig.cs",
+        "oldSha256": "21e84d28ff4de71b040b942aad2f0355c42ce81391fdecaa02eb590255a5be79",
+        "actualSha256": "21e84d28ff4de71b040b942aad2f0355c42ce81391fdecaa02eb590255a5be79",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Jsons\\Excels\\ExploreDispatchSettingConfig.bytes",
+        "oldSha256": "8812b8ba21c424f4909dbcbfd4846fd8ef3d9047c024f03e74440d40a2c3f015",
+        "actualSha256": "8812b8ba21c424f4909dbcbfd4846fd8ef3d9047c024f03e74440d40a2c3f015",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Config\\client\\FightProjectileConfig.cs",
+        "oldSha256": "c8340b56f5715010df71e3411b5be4fa0e2cd8b1ebd9d1939da1b1fc9db793d6",
+        "actualSha256": "c8340b56f5715010df71e3411b5be4fa0e2cd8b1ebd9d1939da1b1fc9db793d6",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Jsons\\Excels\\FightProjectileConfig.bytes",
+        "oldSha256": "3e0bf8af1ece73e82ee4fd1e474556d0b9842b271333de23afcc0c22cbe31557",
+        "actualSha256": "3e0bf8af1ece73e82ee4fd1e474556d0b9842b271333de23afcc0c22cbe31557",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Config\\client\\FightSkillConfig.cs",
+        "oldSha256": "e8f5c5ce687cb260c79d22e6fdef5117666c91558d577d93676de4c08b93fd21",
+        "actualSha256": "e8f5c5ce687cb260c79d22e6fdef5117666c91558d577d93676de4c08b93fd21",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Jsons\\Excels\\FightSkillConfig.bytes",
+        "oldSha256": "6097a4ba50859ee1fc9027da392f284a7f6600a9e9be33ed7def5038c5bf7a04",
+        "actualSha256": "6097a4ba50859ee1fc9027da392f284a7f6600a9e9be33ed7def5038c5bf7a04",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Config\\client\\FightSkillEffectConfig.cs",
+        "oldSha256": "9186f8a454e30f5ea4621f6c4d1cd5e9b58fcf43c7411c89ef9fcb49d0f8db80",
+        "actualSha256": "9186f8a454e30f5ea4621f6c4d1cd5e9b58fcf43c7411c89ef9fcb49d0f8db80",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Jsons\\Excels\\FightSkillEffectConfig.bytes",
+        "oldSha256": "4134211b04f39fbf5aaeb2bb10a79b8b3a6897ed1d44443fd19448eb12335ca5",
+        "actualSha256": "4134211b04f39fbf5aaeb2bb10a79b8b3a6897ed1d44443fd19448eb12335ca5",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Config\\client\\FightBuffConfig.cs",
+        "oldSha256": "6fb041cccf7edbd8955de5e8a256bb6f64a549dcb7c0a3908fd044b00fc9d737",
+        "actualSha256": "6fb041cccf7edbd8955de5e8a256bb6f64a549dcb7c0a3908fd044b00fc9d737",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Jsons\\Excels\\FightBuffConfig.bytes",
+        "oldSha256": "1a1b753e4f0e9f42378556cdb4f3999084abed1939873324cef85d3f3fd9874c",
+        "actualSha256": "1a1b753e4f0e9f42378556cdb4f3999084abed1939873324cef85d3f3fd9874c",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Config\\client\\FightModelSkillConfig.cs",
+        "oldSha256": "60fbd9394727327de0293498febf91c376406fec7ffc14e69edd6d822b09923c",
+        "actualSha256": "60fbd9394727327de0293498febf91c376406fec7ffc14e69edd6d822b09923c",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Jsons\\Excels\\FightModelSkillConfig.bytes",
+        "oldSha256": "5cee0e371b611426fec8a8c7762f89c59c11362da8300a83e1c41be18f9bca02",
+        "actualSha256": "5cee0e371b611426fec8a8c7762f89c59c11362da8300a83e1c41be18f9bca02",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Config\\client\\FightBuffPlayConfig.cs",
+        "oldSha256": "6a2ca86f852670e9d42377e11eca568fb15314b836d355a48952151bca00f098",
+        "actualSha256": "6a2ca86f852670e9d42377e11eca568fb15314b836d355a48952151bca00f098",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Jsons\\Excels\\FightBuffPlayConfig.bytes",
+        "oldSha256": "dad369e0afa4bb2097c668a730a06a391e942d38eabeaa2858243ad825e52356",
+        "actualSha256": "dad369e0afa4bb2097c668a730a06a391e942d38eabeaa2858243ad825e52356",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Config\\client\\FightBuffShowConfig.cs",
+        "oldSha256": "c7477e6576cd04cc833a5100adc81ea8c96c62cda8aed1f1cc17cb0f52a04df4",
+        "actualSha256": "c7477e6576cd04cc833a5100adc81ea8c96c62cda8aed1f1cc17cb0f52a04df4",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Jsons\\Excels\\FightBuffShowConfig.bytes",
+        "oldSha256": "b5b6f268347733356b48ab1d406c0045ba59cf00a076eadc53771485f3b2eb3b",
+        "actualSha256": "b5b6f268347733356b48ab1d406c0045ba59cf00a076eadc53771485f3b2eb3b",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-proxy-preparation-r01\\source-actual-attributes.json",
+        "oldSha256": "e2db6bee2cd9d87ff5eaa1d31db6c3d25b7d39ec25d7812ffdf0bd6dca709a8e",
+        "actualSha256": "e2db6bee2cd9d87ff5eaa1d31db6c3d25b7d39ec25d7812ffdf0bd6dca709a8e",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Battle\\FightReport.cs",
+        "oldSha256": "ade7fcbae5404a4a62605ecfc54176feab22d9ca748ec916f869a7c8c0bacb6f",
+        "actualSha256": "ade7fcbae5404a4a62605ecfc54176feab22d9ca748ec916f869a7c8c0bacb6f",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Battle\\FightResolver.cs",
+        "oldSha256": "442da71eef01ef37e85ab925d2996e2b181604b9e44fa4236a628846c8d93beb",
+        "actualSha256": "442da71eef01ef37e85ab925d2996e2b181604b9e44fa4236a628846c8d93beb",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Battle\\FightResolver.Legacy.cs",
+        "oldSha256": "5a5c54fa1736dad8f5087b460d79f0fcbac425b1fc1480ffe0f259d10ea856ee",
+        "actualSha256": "5a5c54fa1736dad8f5087b460d79f0fcbac425b1fc1480ffe0f259d10ea856ee",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Battle\\FightRuleSnapshot.cs",
+        "oldSha256": "994ceb35594d6040cc58657cbae849b350458c67776bcabfca17676f69b43f54",
+        "actualSha256": "994ceb35594d6040cc58657cbae849b350458c67776bcabfca17676f69b43f54",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Battle\\FightResolver.Mechanics.cs",
+        "oldSha256": "11c972f989774ebdb9612aa6d3d5f48dd060479145f655a339ecea4ce7d016de",
+        "actualSha256": "11c972f989774ebdb9612aa6d3d5f48dd060479145f655a339ecea4ce7d016de",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Battle\\FightSkillEffectType.cs",
+        "oldSha256": "7230a7f99296ec457673a6d229b440de9f7b784218692c0a70654495fd47220b",
+        "actualSha256": "7230a7f99296ec457673a6d229b440de9f7b784218692c0a70654495fd47220b",
+        "matches": true
+      },
+      {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\PackageCache\\com.unity.nuget.newtonsoft-json@3.2.1\\Runtime\\Newtonsoft.Json.dll",
+        "oldSha256": "7292d3eb508652d14726749dd27094f2d481aeccf2db6427b62f68a71460897e",
+        "actualSha256": "7292d3eb508652d14726749dd27094f2d481aeccf2db6427b62f68a71460897e",
+        "matches": true
+      }
+    ],
+    "noNative": true
+  },
+  "oldV3IndependentCopy": {
+    "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\acceptance\\revive-independent-r02\\isolated\\legacy-copy-result.json",
+    "sha256": "5f3570829cdce8652b71d1b36f24aaf523bdd5ba7a60a01261c29640e27b861d",
+    "exactBinary32AndOtherFields": true,
+    "rawCanonicalFullReportExact": false,
+    "singleFormattingDifferences": 13,
+    "optionalFieldsOmitted": true
+  },
+  "strictOriginalFormalFields": [
+    {
+      "name": "FightSkillEffect",
+      "originalSha256": "f7690eab13920cada58f961c74be6f37907c5d63f98665c61490e0ce23070a6c",
+      "formalActualSha256": "4134211b04f39fbf5aaeb2bb10a79b8b3a6897ed1d44443fd19448eb12335ca5",
+      "rows": 267,
+      "allPriorIndependentFieldsEqual": true,
+      "currentFileExactlySame": true
+    },
+    {
+      "name": "FightBuff",
+      "originalSha256": "4455bfff5faca828e36ab8126532d6b9577d0572542e534785fe94b5034e64c4",
+      "formalActualSha256": "1a1b753e4f0e9f42378556cdb4f3999084abed1939873324cef85d3f3fd9874c",
+      "rows": 213,
+      "allPriorIndependentFieldsEqual": true,
+      "currentFileExactlySame": true
+    },
+    {
+      "name": "FightSkill",
+      "originalSha256": "bedda0e44ab59e8e994e98e88073c60159bab320090b2a2eedb51a6c9d330516",
+      "formalActualSha256": "6097a4ba50859ee1fc9027da392f284a7f6600a9e9be33ed7def5038c5bf7a04",
+      "rows": 206,
+      "allPriorIndependentFieldsEqual": true,
+      "currentFileExactlySame": true
+    }
+  ],
+  "C01AssociationsSha256": "498d025b01e67395efd731a1781f2ca085e9674d60d721b9de3e3d7dc1588afb",
+  "unityCalled": false,
+  "mainWritten": false,
+  "wholeSystemAccepted": false
+}

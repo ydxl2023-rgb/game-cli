@@ -1,0 +1,24 @@
+{
+  "commonTexts": [
+    {
+      "ID": "TEXT_BUILDING_REPAIR_LABEL",
+      "NumID": 360800,
+      "Context": "修复"
+    },
+    {
+      "ID": "TEXT_BUILDING_REPAIR_SHORTAGE",
+      "NumID": 360801,
+      "Context": "{0}不足，请前往税收获取"
+    }
+  ],
+  "cellEdits": [
+    {
+      "file": "propHomeBuilding.xlsx",
+      "sheet": "HomeBuildingItem",
+      "keyField": "ID",
+      "key": 70001,
+      "field": "SmallIconPath",
+      "value": "Assets/Data/Widgets/Common/Icons/small_gold.png"
+    }
+  ]
+}

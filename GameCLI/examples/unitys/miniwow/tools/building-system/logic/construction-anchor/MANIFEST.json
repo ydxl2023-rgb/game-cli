@@ -1,0 +1,103 @@
+{
+  "scope": "D067-R03 A offline required construction references only; no Unity/main/config/save writes",
+  "baselineEditorOfflineSha256": "be4cba08f43eab8feb080c6a8ef8ac8e5e756728623f6417cd54936663618503",
+  "baselineEditorMainSha256": "60e42ec1b031607fdaf9d54182ee172a14101e6821e361bcbacade1498d94801",
+  "newEditorSha256": "5492ffd4d0595de9228ee23096d182f651b7330601b2df04019ca75e36f1af4d",
+  "failingSceneBaseline": {
+    "path": "client/Assets/Scenes/Home.unity",
+    "sha256": "b2e4ccbfa0a564b2e36e56ed296e96f3349d1c450d704dc853af3775ad8527f4",
+    "metaSha256": "e123046e2115bd61929f23eb80c8d17cdc0a38e36a429f11bf9fe4ed5f0d98f2"
+  },
+  "sourceConclusion": "Original three forge roots have no PeopleBubble; UIMountCom uses default worldZero. Bind existing strictly zero roots, preserve service PeopleBubble, no fabricated mount/offset or runtime guard.",
+  "native": {
+    "request": "client/Library/GameCLI/BuildingGrowth/world.request.json",
+    "result": "client/Library/GameCLI/BuildingGrowth/world-result.json",
+    "operations": [
+      "previewConstructionAnchors",
+      "repairConstructionAnchors",
+      "verifyConstructionAnchors"
+    ],
+    "executed": false,
+    "requiredViews": 5,
+    "allowedChangedFields": 3,
+    "preserve": "All other scene fields, source identity/TRS, clocks, referenced assets/meta/GUIDs, unrelated dirty/loaded/active scene context"
+  },
+  "validation": {
+    "actualUnityAssemblyOfflineCompileErrors": 0,
+    "compileWarning": "One existing MSB3277 Oathx.UnityCLI.Editor full-reference conflict",
+    "codeVerifyPolicy": "oathx-code/13",
+    "codeVerifyPolicySha256": "0979e1f14c74ead55bda1e76f33f27a12fc348094dd4d95a56c18f6bc1822c0b",
+    "codeVerifyErrors": 0,
+    "manualEditorLookupReviews": 5,
+    "independentInMemoryDeltaGate": true,
+    "negativeGateCasesRejected": 5,
+    "nativeSavedReloadPassed": false,
+    "finalIndependentSigned": false
+  },
+  "files": [
+    {
+      "path": "client/Assets/Editor/MiniwowBuildingWorldSetup.cs",
+      "sha256": "5492ffd4d0595de9228ee23096d182f651b7330601b2df04019ca75e36f1af4d"
+    },
+    {
+      "path": "tools/building-system/logic/construction-anchor/apply.request.json",
+      "sha256": "89f826675852108bc9039ff16fa66319a381a6067fb2b3c275d7965508130ddb"
+    },
+    {
+      "path": "tools/building-system/logic/construction-anchor/before-world-setup.cs",
+      "sha256": "be4cba08f43eab8feb080c6a8ef8ac8e5e756728623f6417cd54936663618503"
+    },
+    {
+      "path": "tools/building-system/logic/construction-anchor/code-verify.json",
+      "sha256": "ac1e17a945fa173dd8246964624541e5079aa2a58db477efe27142200867f34e"
+    },
+    {
+      "path": "tools/building-system/logic/construction-anchor/compare_native_scene.py",
+      "sha256": "6d6602b5710e5c7c6514b071fa948245692362b787382b305cda535a7b6625aa"
+    },
+    {
+      "path": "tools/building-system/logic/construction-anchor/compile.log",
+      "sha256": "c3e5a74d2dc58cde14c0edf0f4721980106fd88cd028f31a45754e04dd308995"
+    },
+    {
+      "path": "tools/building-system/logic/construction-anchor/failure-evidence-refs.json",
+      "sha256": "d181bd8d5d5b446a0bf3e257b7cb6bab9d44224a3136ba733e6c5e02a5ff6e4a"
+    },
+    {
+      "path": "tools/building-system/logic/construction-anchor/frozen-scene-read-only.json",
+      "sha256": "516a2384c846eb06bbc300ca67a669dc8970dc0697bc05e251c7509a80828072"
+    },
+    {
+      "path": "tools/building-system/logic/construction-anchor/offline-save-comparison-gates.json",
+      "sha256": "7f2fa7d71b30ebfbc7e3a6d1fca1d5528dbd1ca6c95f5a4ffdadb0d918b0b1b4"
+    },
+    {
+      "path": "tools/building-system/logic/construction-anchor/original-anchor-graph.json",
+      "sha256": "a0ed85623ab98dc08172374a886c55ea2c36445d42e056da1b928b4307a649d4"
+    },
+    {
+      "path": "tools/building-system/logic/construction-anchor/policy.json",
+      "sha256": "81fc75e254ea8cc9699beab54d5d145263213944bcf0101160587ccfedb7e540"
+    },
+    {
+      "path": "tools/building-system/logic/construction-anchor/preview.request.json",
+      "sha256": "beb7da074a9d93b17ecb112429cc4ff127d19ea83aaa68a362f178b00d236d48"
+    },
+    {
+      "path": "tools/building-system/logic/construction-anchor/README.md",
+      "sha256": "d0039224c32bf92dcacd131c0fbe9a26eb81f082a321780031730cf4e32d3263"
+    },
+    {
+      "path": "tools/building-system/logic/construction-anchor/source-drift.json",
+      "sha256": "c13348833854e01eaa152744975527cb34d22d36ba1d225cced8fccfe21a4a3c"
+    },
+    {
+      "path": "tools/building-system/logic/construction-anchor/verify.request.json",
+      "sha256": "d937ffdf20162c12480def2772e3c301dc1e679c2eac8192b28983cb339502f0"
+    },
+    {
+      "path": "tools/building-system/logic/construction-anchor/world-construction-anchors.patch",
+      "sha256": "af4becb5646a7f560f8f690a6154f22d392d68acca46b3d2b47bcad391f8228b"
+    }
+  ]
+}

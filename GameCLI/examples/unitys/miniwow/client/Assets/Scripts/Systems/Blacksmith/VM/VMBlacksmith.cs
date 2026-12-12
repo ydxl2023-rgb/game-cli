@@ -106,4 +106,8 @@ public partial class VMBlacksmith : VM
     /// <summary>Actual refusal text shown by the original transient TipsBar presentation.</summary>
     [Binding(typeof(SyncText))]
     string transientFeedback;
+
+    /// <summary>Original last-level state in the building panel.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool maximumVisible;
 }

@@ -19,7 +19,13 @@ parser.add_argument('--mesh-identity-paths', action='store_true',
                     help='Retain distinct original mesh PathIDs when source objects share a name.')
 parser.add_argument('--bundle-directory', type=Path, help='Additional verified original bundle directory.')
 parser.add_argument('--output-root', type=Path, help='Isolated output root; source lookup still uses this product.')
+parser.add_argument('--reference-root', type=Path, help='Read original bundles from this explicit product root.')
+parser.add_argument('--evidence-output-root', type=Path, help='Write evidence beneath this explicit isolation root.')
 args = parser.parse_args()
+if args.reference_root:
+    ROOT = args.reference_root.resolve()
+    cache = ROOT / 'wxecf0e106809a477d/game-cache/StreamingAssets'
+    download = ROOT / 'research/downloaded-bundles'
 output_root = args.output_root.resolve() if args.output_root else ROOT
 assets = output_root / 'client' / args.folder
 assets.mkdir(parents=True, exist_ok=True)
@@ -165,9 +171,12 @@ for name in names:
                                    sha256=hashlib.sha256(matches[0].get_raw_data()).hexdigest())
     records.append(record)
 prefix = 'arrow' if names == ('e_ui_jiantou_1',) else 'smoke' if names == ('e_jianzhu_jiesuo_priest_smoke_1',) else 'recruit' if names == ('e_chouka_2',) else 'effects'
-path = ROOT / ((args.evidence_prefix or 'tools/prebattle-fidelity/' + prefix) + '-source.json')
+evidence_root = args.evidence_output_root.resolve() if args.evidence_output_root else ROOT
+path = evidence_root / ((args.evidence_prefix or 'tools/prebattle-fidelity/' + prefix) + '-source.json')
+path.parent.mkdir(parents=True, exist_ok=True)
 path.write_text(json.dumps(records, indent=2, ensure_ascii=False), encoding='utf-8')
-sources = [dict(path=path.relative_to(ROOT).as_posix(), sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+sources = [dict(path=path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else str(path.resolve()),
+               sha256=hashlib.sha256(path.read_bytes()).hexdigest())
            for path in bundles]
 path.with_name(path.stem.replace('-source','-imports') + '.json').write_text(json.dumps(dict(bundles=sources,
     assets=list(imports.values())), indent=2, ensure_ascii=False), encoding='utf-8')

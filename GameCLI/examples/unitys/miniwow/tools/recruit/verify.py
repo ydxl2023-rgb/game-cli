@@ -10,10 +10,13 @@ args = parser.parse_args()
 root = Path(__file__).resolve().parents[2]
 source = json.loads((Path(__file__).parent / 'configuration-source.json').read_text(encoding='utf8'))
 tables = {}
+representative_battles = {str(identity) for identity in range(101005, 101013)}
 for sheet in source['sheets']:
     data = json.loads((args.output / 'json' / (sheet['name'] + 'Config.bytes')).read_text(encoding='utf8'))['data']
     tables[sheet['name']] = data
-    assert len(data) == len(sheet['rows'])
+    historical_ids = {str(row[0]) for row in sheet['rows']}
+    additions = {'BattleEntry': representative_battles, 'RecruitDialogue': {'304601'}}.get(sheet['name'], set())
+    assert set(data) == historical_ids | additions, sheet['name']
     for row in sheet['rows']:
         for column, value in zip(sheet['columns'],row):
             actual = data[str(row[0])][column[0]]
@@ -22,6 +25,50 @@ for sheet in source['sheets']:
             else:
                 assert actual == value, (sheet['name'],row[0],column[0])
 tasks = json.loads((args.output / 'json/TaskConfig.bytes').read_text(encoding='utf8'))['data']
+raw_battles = {row['ID']: row for row in json.loads(
+    (root / 'research/config-study/tables/tbbattle.json').read_text(encoding='utf8'))}
+raw_tasks = json.loads((root / 'research/config-study/tables/tbtask.json').read_text(encoding='utf8'))
+texts = json.loads((args.output / 'json/CommonTextConfig.bytes').read_text(encoding='utf8'))['data']
+language = json.loads((args.output / 'json/LanguageConfig.bytes').read_text(encoding='utf8'))['data']
+entry_sheet = next(sheet for sheet in source['sheets'] if sheet['name'] == 'BattleEntry')
+base_entry = dict(zip((column[0] for column in entry_sheet['columns']),
+                      next(row for row in entry_sheet['rows'] if row[0] == 101002)))
+for identity in sorted(representative_battles, key=int):
+    actual = tables['BattleEntry'][identity]
+    original = raw_battles[int(identity)]
+    gather = next((row for row in raw_tasks
+                   if row['FinishConditionType']['name'] == 'AssembleTargetFixBossTimes'
+                   and row['FinishConditionValues'].get('Param1') == int(identity)), None)
+    expected = dict(base_entry)
+    expected.update(ID=original['ID'], AreaID=original['AreaId'],
+                    TutorialTaskID=gather['TaskID'] if gather else 0,
+                    RecommendPower=original['RecommendPower'], DropTipItemID=original['DropTips'], Mode=0)
+    context = str(texts[str(actual['NameTextID'])]['Context'])
+    assert language.get(context, context) == original['BattleName'], (identity, 'NameTextID')
+    expected['NameTextID'] = actual['NameTextID']
+    for field, value in expected.items():
+        assert actual[field] == value, ('representative battle source mismatch', identity, field, value, actual[field])
+# Original GuideManager.StartGuide reads TbGuideTask; its defeat entry opens conversation 3046.
+raw_global = json.loads((root / 'research/config-study/tables/tbglobal.json').read_text(encoding='utf8'))[0]
+raw_guides = {row['ID']: row for row in json.loads(
+    (root / 'research/config-study/tables/tbguidetask.json').read_text(encoding='utf8'))}
+defeat_guide = raw_guides[raw_global['DefeatGuideConversation']]
+assert defeat_guide['ID'] == 8000006 and defeat_guide['Action'] == 'Conversation'
+assert defeat_guide['ActionParam'] == ['3046'] and defeat_guide['NextID'] == -1
+raw_dialogues = json.loads((root / 'research/config-study/tables/tbconversation.json').read_text(encoding='utf8'))
+defeat_dialogues = [row for row in raw_dialogues if row['GroupID'] == int(defeat_guide['ActionParam'][0])]
+assert [row['ID'] for row in defeat_dialogues] == [304601]
+original = defeat_dialogues[0]
+actual = tables['RecruitDialogue'][str(original['ID'])]
+expected = {'ID': original['ID'], 'GroupID': original['GroupID'],
+            'SpeakerTextID': actual['SpeakerTextID'], 'ContentTextID': actual['ContentTextID'],
+            'PortraitPath': 'Battle/Settlement/' + original['CharacterImg'].rsplit('/', 1)[1],
+            'Direction': original['Direction']}
+assert actual == expected, ('defeat conversation source mismatch', original['ID'])
+for field, source_field in [('SpeakerTextID', 'CharacterName'), ('ContentTextID', 'Content')]:
+    context = str(texts[str(actual[field])]['Context'])
+    assert language.get(context, context) == original[source_field], (original['ID'], field)
+
 groups = {row['GroupID'] for row in tables['RecruitDialogue'].values()}
 for row in tables['RecruitStep'].values():
     assert str(row['ID']) in tasks and str(row['RequiredTaskID']) in tasks
@@ -50,4 +97,7 @@ for row in results.values():
     activation = items[row['AutoUseItemID']]
     assert activation['AutoUse'] and activation['UseAble']
     assert activation['UseEffect']['HeroId'] == row['ID']
-print(json.dumps({'passed':True,'tables':{key:len(value) for key,value in tables.items()}}))
+print(json.dumps({'passed':True,'tables':{key:len(value) for key,value in tables.items()},
+                  'originalRepresentativeBattleEntries': sorted(int(identity) for identity in representative_battles),
+                  'originalDefeatDialogueIDs': [row['ID'] for row in defeat_dialogues],
+                  'battleExtensionValidator': 'tools/battle-system/config/verify_formal_export.py'}))

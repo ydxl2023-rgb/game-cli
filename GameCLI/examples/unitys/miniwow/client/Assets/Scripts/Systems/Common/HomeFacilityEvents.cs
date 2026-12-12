@@ -30,4 +30,8 @@ public sealed class HomeFacilityPresentationChanged : IEvent
     /// <summary>Whether this page explicitly replaces the main HUD while keeping the town visible.</summary>
     public bool hideMainUI
     { get; set; }
+
+    /// <summary>Optional original building when one system serves several resident pages.</summary>
+    public int buildingId
+    { get; set; }
 }

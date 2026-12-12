@@ -1,0 +1,387 @@
+{
+  "targetBefore": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Widgets\\Building\\UIBuilding.prefab",
+    "sha256": "86529ab5b994fa0c9bd91e814af69bfacf0b38ebc318834b058e6679ac72bb2a",
+    "regions": [
+      {
+        "targetFileID": 7430269507338706863,
+        "path": "UIBuilding/Background",
+        "minimum": [
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          1.0,
+          1.0
+        ],
+        "includeBottomInset": true
+      },
+      {
+        "targetFileID": 2520282613419828402,
+        "path": "UIBuilding/CatalogVisible",
+        "minimum": [
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          0.0,
+          1.0
+        ],
+        "includeBottomInset": false
+      },
+      {
+        "targetFileID": 0,
+        "path": "",
+        "minimum": [
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          0.0,
+          0.0
+        ],
+        "includeBottomInset": false
+      },
+      {
+        "targetFileID": 744636159312502899,
+        "path": "UIBuilding/Footer",
+        "minimum": [
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          0.0,
+          0.0
+        ],
+        "includeBottomInset": false
+      },
+      {
+        "targetFileID": 4581287744513089025,
+        "path": "UIBuilding/Footer/BackdropViewport",
+        "minimum": [
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          1.0,
+          1.0
+        ],
+        "includeBottomInset": true
+      },
+      {
+        "targetFileID": 4200401191217847936,
+        "path": "UIBuilding/Gold",
+        "minimum": [
+          0.0,
+          1.0
+        ],
+        "maximum": [
+          0.0,
+          1.0
+        ],
+        "includeBottomInset": false
+      },
+      {
+        "targetFileID": 389957823096201527,
+        "path": "UIBuilding/GoldIcon",
+        "minimum": [
+          0.0,
+          1.0
+        ],
+        "maximum": [
+          0.0,
+          1.0
+        ],
+        "includeBottomInset": false
+      },
+      {
+        "targetFileID": 3402482170408188588,
+        "path": "UIBuilding/Header",
+        "minimum": [
+          0.0,
+          1.0
+        ],
+        "maximum": [
+          0.0,
+          1.0
+        ],
+        "includeBottomInset": false
+      },
+      {
+        "targetFileID": 0,
+        "path": "",
+        "minimum": [
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          0.0,
+          0.0
+        ],
+        "includeBottomInset": false
+      },
+      {
+        "targetFileID": 0,
+        "path": "",
+        "minimum": [
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          0.0,
+          1.0
+        ],
+        "includeBottomInset": false
+      },
+      {
+        "targetFileID": 0,
+        "path": "",
+        "minimum": [
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          0.0,
+          0.0
+        ],
+        "includeBottomInset": false
+      },
+      {
+        "targetFileID": 0,
+        "path": "",
+        "minimum": [
+          0.0,
+          1.0
+        ],
+        "maximum": [
+          0.0,
+          1.0
+        ],
+        "includeBottomInset": false
+      },
+      {
+        "targetFileID": 0,
+        "path": "",
+        "minimum": [
+          0.0,
+          1.0
+        ],
+        "maximum": [
+          0.0,
+          1.0
+        ],
+        "includeBottomInset": false
+      },
+      {
+        "targetFileID": 0,
+        "path": "",
+        "minimum": [
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          0.0,
+          0.0
+        ],
+        "includeBottomInset": false
+      }
+    ],
+    "invalidCount": 7,
+    "rawSafeArea": "MonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 3669001496234716878}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 1204f7469c42f7547a76a4603ee4c2da, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: \n  regions:\n  - target: {fileID: 7430269507338706863}\n    minimum: {x: 0, y: 0}\n    maximum: {x: 1, y: 1}\n    includeBottomInset: 1\n  - target: {fileID: 2520282613419828402}\n    minimum: {x: 0, y: 0}\n    maximum: {x: 0, y: 1}\n    includeBottomInset: 0\n  - target: {fileID: 0}\n    minimum: {x: 0, y: 0}\n    maximum: {x: 0, y: 0}\n    includeBottomInset: 0\n  - target: {fileID: 744636159312502899}\n    minimum: {x: 0, y: 0}\n    maximum: {x: 0, y: 0}\n    includeBottomInset: 0\n  - target: {fileID: 4581287744513089025}\n    minimum: {x: 0, y: 0}\n    maximum: {x: 1, y: 1}\n    includeBottomInset: 1\n  - target: {fileID: 4200401191217847936}\n    minimum: {x: 0, y: 1}\n    maximum: {x: 0, y: 1}\n    includeBottomInset: 0\n  - target: {fileID: 389957823096201527}\n    minimum: {x: 0, y: 1}\n    maximum: {x: 0, y: 1}\n    includeBottomInset: 0\n  - target: {fileID: 3402482170408188588}\n    minimum: {x: 0, y: 1}\n    maximum: {x: 0, y: 1}\n    includeBottomInset: 0\n  - target: {fileID: 0}\n    minimum: {x: 0, y: 0}\n    maximum: {x: 0, y: 0}\n    includeBottomInset: 0\n  - target: {fileID: 0}\n    minimum: {x: 0, y: 0}\n    maximum: {x: 0, y: 1}\n    includeBottomInset: 0\n  - target: {fileID: 0}\n    minimum: {x: 0, y: 0}\n    maximum: {x: 0, y: 0}\n    includeBottomInset: 0\n  - target: {fileID: 0}\n    minimum: {x: 0, y: 1}\n    maximum: {x: 0, y: 1}\n    includeBottomInset: 0\n  - target: {fileID: 0}\n    minimum: {x: 0, y: 1}\n    maximum: {x: 0, y: 1}\n    includeBottomInset: 0\n  - target: {fileID: 0}\n    minimum: {x: 0, y: 0}\n    maximum: {x: 0, y: 0}\n    includeBottomInset: 0\n  fullScreenRegions: []\n"
+  },
+  "sourceSkin": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Data\\Widgets\\Blacksmith\\UIBlacksmith.prefab",
+    "sha256": "12b45d82a0a2bc5975f62ec7e0c9fb6b7b64430f38e282dbc1ccca53a7bf0f13",
+    "regions": [
+      {
+        "targetFileID": 7430269507338706863,
+        "path": "UIBlacksmith/Background",
+        "minimum": [
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          1.0,
+          1.0
+        ],
+        "includeBottomInset": true
+      },
+      {
+        "targetFileID": 2520282613419828402,
+        "path": "UIBlacksmith/CatalogVisible",
+        "minimum": [
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          0.0,
+          1.0
+        ],
+        "includeBottomInset": false
+      },
+      {
+        "targetFileID": 6139671968882841168,
+        "path": "UIBlacksmith/Feedback",
+        "minimum": [
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          0.0,
+          0.0
+        ],
+        "includeBottomInset": false
+      },
+      {
+        "targetFileID": 744636159312502899,
+        "path": "UIBlacksmith/Footer",
+        "minimum": [
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          0.0,
+          0.0
+        ],
+        "includeBottomInset": false
+      },
+      {
+        "targetFileID": 4581287744513089025,
+        "path": "UIBlacksmith/Footer/BackdropViewport",
+        "minimum": [
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          1.0,
+          1.0
+        ],
+        "includeBottomInset": true
+      },
+      {
+        "targetFileID": 4200401191217847936,
+        "path": "UIBlacksmith/Gold",
+        "minimum": [
+          0.0,
+          1.0
+        ],
+        "maximum": [
+          0.0,
+          1.0
+        ],
+        "includeBottomInset": false
+      },
+      {
+        "targetFileID": 389957823096201527,
+        "path": "UIBlacksmith/GoldIcon",
+        "minimum": [
+          0.0,
+          1.0
+        ],
+        "maximum": [
+          0.0,
+          1.0
+        ],
+        "includeBottomInset": false
+      },
+      {
+        "targetFileID": 3402482170408188588,
+        "path": "UIBlacksmith/Header",
+        "minimum": [
+          0.0,
+          1.0
+        ],
+        "maximum": [
+          0.0,
+          1.0
+        ],
+        "includeBottomInset": false
+      },
+      {
+        "targetFileID": 2028242822908067772,
+        "path": "UIBlacksmith/HeroClick",
+        "minimum": [
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          0.0,
+          0.0
+        ],
+        "includeBottomInset": false
+      },
+      {
+        "targetFileID": 8272560208046642634,
+        "path": "UIBlacksmith/HeroVisible",
+        "minimum": [
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          0.0,
+          1.0
+        ],
+        "includeBottomInset": false
+      },
+      {
+        "targetFileID": 984728647382976433,
+        "path": "UIBlacksmith/RecipesClick",
+        "minimum": [
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          0.0,
+          0.0
+        ],
+        "includeBottomInset": false
+      },
+      {
+        "targetFileID": 4041154291734045379,
+        "path": "UIBlacksmith/Recommendation",
+        "minimum": [
+          0.0,
+          1.0
+        ],
+        "maximum": [
+          0.0,
+          1.0
+        ],
+        "includeBottomInset": false
+      },
+      {
+        "targetFileID": 6873516284234027422,
+        "path": "UIBlacksmith/RepairVisible",
+        "minimum": [
+          0.0,
+          1.0
+        ],
+        "maximum": [
+          0.0,
+          1.0
+        ],
+        "includeBottomInset": false
+      },
+      {
+        "targetFileID": 1147500893035640949,
+        "path": "UIBlacksmith/ShelfClick",
+        "minimum": [
+          0.0,
+          0.0
+        ],
+        "maximum": [
+          0.0,
+          0.0
+        ],
+        "includeBottomInset": false
+      }
+    ],
+    "invalidCount": 0,
+    "rawSafeArea": "MonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 3669001496234716878}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 1204f7469c42f7547a76a4603ee4c2da, type: 3}\n  m_Name: \n  m_EditorClassIdentifier: \n  regions:\n  - target: {fileID: 7430269507338706863}\n    minimum: {x: 0, y: 0}\n    maximum: {x: 1, y: 1}\n    includeBottomInset: 1\n  - target: {fileID: 2520282613419828402}\n    minimum: {x: 0, y: 0}\n    maximum: {x: 0, y: 1}\n    includeBottomInset: 0\n  - target: {fileID: 6139671968882841168}\n    minimum: {x: 0, y: 0}\n    maximum: {x: 0, y: 0}\n    includeBottomInset: 0\n  - target: {fileID: 744636159312502899}\n    minimum: {x: 0, y: 0}\n    maximum: {x: 0, y: 0}\n    includeBottomInset: 0\n  - target: {fileID: 4581287744513089025}\n    minimum: {x: 0, y: 0}\n    maximum: {x: 1, y: 1}\n    includeBottomInset: 1\n  - target: {fileID: 4200401191217847936}\n    minimum: {x: 0, y: 1}\n    maximum: {x: 0, y: 1}\n    includeBottomInset: 0\n  - target: {fileID: 389957823096201527}\n    minimum: {x: 0, y: 1}\n    maximum: {x: 0, y: 1}\n    includeBottomInset: 0\n  - target: {fileID: 3402482170408188588}\n    minimum: {x: 0, y: 1}\n    maximum: {x: 0, y: 1}\n    includeBottomInset: 0\n  - target: {fileID: 2028242822908067772}\n    minimum: {x: 0, y: 0}\n    maximum: {x: 0, y: 0}\n    includeBottomInset: 0\n  - target: {fileID: 8272560208046642634}\n    minimum: {x: 0, y: 0}\n    maximum: {x: 0, y: 1}\n    includeBottomInset: 0\n  - target: {fileID: 984728647382976433}\n    minimum: {x: 0, y: 0}\n    maximum: {x: 0, y: 0}\n    includeBottomInset: 0\n  - target: {fileID: 4041154291734045379}\n    minimum: {x: 0, y: 1}\n    maximum: {x: 0, y: 1}\n    includeBottomInset: 0\n  - target: {fileID: 6873516284234027422}\n    minimum: {x: 0, y: 1}\n    maximum: {x: 0, y: 1}\n    includeBottomInset: 0\n  - target: {fileID: 1147500893035640949}\n    minimum: {x: 0, y: 0}\n    maximum: {x: 0, y: 0}\n    includeBottomInset: 0\n  fullScreenRegions: []\n"
+  },
+  "independentNegative": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BuildingSystem\\acceptance\\complete-dynamic-r01\\independent-native-safearea-prefab-read-R.json",
+    "sha256": "0b2868cd1a74b96324940bd59cb871e737d5c1496a116e80542632333631ef22"
+  },
+  "nativeAfter": "Not executed by offline developer"
+}

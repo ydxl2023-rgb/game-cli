@@ -1,0 +1,86 @@
+{
+  "scope": "Actual statistics P1/P2 originalresource/nativegeometry fix plus sharedrandom consumers; nativepending",
+  "payloads": {
+    "client/Assets/Scripts/Systems/Battle/UI/UIBattleStatistics.cs": {
+      "beforeSha256": "11af3fff14bde1cb73a823b10cbe77eb14c3b047c91088f47e121a2a77f9b189",
+      "sha256": "c564ebfaf22ea827f98435cd5882490de71347a1c3dc835e436113ac6cef6331",
+      "payload": "tools/battle-system/assets/statistics-resources-01/source/client/Assets/Scripts/Systems/Battle/UI/UIBattleStatistics.cs"
+    },
+    "client/Assets/Scripts/Systems/Battle/UI/UIBattleRandomOutcome.cs": {
+      "beforeSha256": "980f91e3e25180c2f64edd86bda03ea8100817b8aac4c3f2a025b3b5eb53ff87",
+      "sha256": "977e96a6d2e5193dcd0292e8635fef4fd3f8fc0dfc1c9e6430049e276214ab54",
+      "payload": "tools/battle-system/assets/statistics-resources-01/source/client/Assets/Scripts/Systems/Battle/UI/UIBattleRandomOutcome.cs"
+    },
+    "client/Assets/Editor/MiniwowBattleSettlementSetup.cs": {
+      "beforeSha256": "97330408ed8886947a7155bb0fa39d5b058c4b743fc9b59418ff9c17c93f8f79",
+      "sha256": "baecacfa95e77e636c17888e28753d2106a59d82dc017c99f562223104a2bcba",
+      "payload": "tools/battle-system/assets/statistics-resources-01/source/client/Assets/Editor/MiniwowBattleSettlementSetup.cs"
+    },
+    "client/Assets/Editor/MiniwowBattleStatisticsResourceSetup.cs": {
+      "beforeSha256": null,
+      "sha256": "19d88455d46440197ad3d459472bca8c09ed2d8167d5df1fdafe818d88f2ab78",
+      "payload": "tools/battle-system/assets/statistics-resources-01/source/client/Assets/Editor/MiniwowBattleStatisticsResourceSetup.cs"
+    }
+  },
+  "requestPath": "tools/battle-system/assets/statistics-resources-01/request.json",
+  "requestSha256": "14b51af2b9e078fcd58fb0def77644c106c31aba28cb8f0e4bab63d1cb713fb7",
+  "queue": {
+    "request": "Library/GameCLI/BattleSystem/settlement-ui.request.json",
+    "result": "Library/GameCLI/BattleSystem/settlement-ui.result.json",
+    "operations": [
+      "statistics-resources-preview",
+      "statistics-resources-apply",
+      "statistics-resources-verify"
+    ]
+  },
+  "nativeGateDesign": {
+    "prefabs": 6,
+    "affectedConsumerContexts": 14,
+    "exactPositiveControlledNegatives": 19,
+    "imports": 0,
+    "executed": false
+  },
+  "compile": {
+    "exitCode": 0,
+    "sources": 498,
+    "references": 151,
+    "manifestPath": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleSystem\\development\\statistics-resources-01\\compile\\input-manifest.json",
+    "manifestSha256": "84b36c0041b4817d019ccb58f221b9144a737b706c940205f0ab4b522169e07f",
+    "buildLogSha256": "50d69732328cd5a582b74244a0aaee829b7f4843a4ae980365d7fff41984176a"
+  },
+  "oldSealedPackages": {
+    "tools/battle-system/config/item70047-icon-route/manifest.json": {
+      "sha256": "bf70673b7d4e0ebf80a5eb7a25754bce00e3f9bdac750da093d0dc38c8257b86",
+      "filesUnchanged": true
+    },
+    "tools/battle-system/config/revive-playback/manifest.json": {
+      "sha256": "bde4e52a8fefe966cf87dec98cb9d844c71f330bcfb5247c95580cdf3f2e9705",
+      "filesUnchanged": true
+    },
+    "tools/battle-system/assets/revive-mapping/manifest.json": {
+      "sha256": "76206084899b32756922b92b8058a71ae1e68314fdd54beef1936fd1b64e461a",
+      "filesUnchanged": true
+    }
+  },
+  "files": {
+    "tools/battle-system/assets/statistics-resources-01/baseline/MiniwowBattleSettlementSetup.cs": "97330408ed8886947a7155bb0fa39d5b058c4b743fc9b59418ff9c17c93f8f79",
+    "tools/battle-system/assets/statistics-resources-01/baseline/UIBattleRandomOutcome.cs": "980f91e3e25180c2f64edd86bda03ea8100817b8aac4c3f2a025b3b5eb53ff87",
+    "tools/battle-system/assets/statistics-resources-01/baseline/UIBattleStatistics.cs": "11af3fff14bde1cb73a823b10cbe77eb14c3b047c91088f47e121a2a77f9b189",
+    "tools/battle-system/assets/statistics-resources-01/button-overrides-decoded.json": "7440d875d6c1aa6272e5e087f4651a3f4835d3d772e03f7caae10a556dc274e4",
+    "tools/battle-system/assets/statistics-resources-01/catalog89-audit.json": "a235c2c18c6ffcd8744d51793ccaecfde7f14ab356af3d3338f43ce5310a6575",
+    "tools/battle-system/assets/statistics-resources-01/code-check.json": "9f3cb7497de6a3aa4b8b4446608719a83e2f6c36180a94c979e057c7c3bb3d83",
+    "tools/battle-system/assets/statistics-resources-01/compile.py": "dfa7685272c181016f1cdc69bb0cf802830822a9532269dd7751f7cb19334610",
+    "tools/battle-system/assets/statistics-resources-01/decode_button_overrides.py": "1cc1a57bffa79e8f83403e6b8af75e924c3fdd8e183a2c98f2edd8542c30fe2e",
+    "tools/battle-system/assets/statistics-resources-01/import-preservation.json": "3ced8335daf3beb09c7302139f97204ba40d6f7948ff392fcd4c6cf24b41f453",
+    "tools/battle-system/assets/statistics-resources-01/method-correspondence.json": "1af85bda5adf57cd80b7eae32dbc47640602e0c3d980d9d48679cee05d687a60",
+    "tools/battle-system/assets/statistics-resources-01/minimal.patch": "96668e293f410b39df316a6fa765a68dae1f3f065349c4869f67c7cda9bfabfe",
+    "tools/battle-system/assets/statistics-resources-01/README.md": "1f2fb452bd5eafee32e194841abca6bf2c611d206db5f3c214168bdaaed3f7bd",
+    "tools/battle-system/assets/statistics-resources-01/request.json": "14b51af2b9e078fcd58fb0def77644c106c31aba28cb8f0e4bab63d1cb713fb7",
+    "tools/battle-system/assets/statistics-resources-01/resource-matrix.json": "e4f2401daaef5ef7ee0a69004c83b1bc545fa7925b95b35d49b14dbaa583bd24",
+    "tools/battle-system/assets/statistics-resources-01/source/client/Assets/Editor/MiniwowBattleSettlementSetup.cs": "baecacfa95e77e636c17888e28753d2106a59d82dc017c99f562223104a2bcba",
+    "tools/battle-system/assets/statistics-resources-01/source/client/Assets/Editor/MiniwowBattleStatisticsResourceSetup.cs": "19d88455d46440197ad3d459472bca8c09ed2d8167d5df1fdafe818d88f2ab78",
+    "tools/battle-system/assets/statistics-resources-01/source/client/Assets/Scripts/Systems/Battle/UI/UIBattleRandomOutcome.cs": "977e96a6d2e5193dcd0292e8635fef4fd3f8fc0dfc1c9e6430049e276214ab54",
+    "tools/battle-system/assets/statistics-resources-01/source/client/Assets/Scripts/Systems/Battle/UI/UIBattleStatistics.cs": "c564ebfaf22ea827f98435cd5882490de71347a1c3dc835e436113ac6cef6331",
+    "tools/battle-system/assets/statistics-resources-01/source-drift.json": "a5961e0f4e180146c95bec856602734d20e95a4b641cca67a77d2d1bd9c24a66"
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "run": "20261212-194200-party-MW068-mechanism-101007",
+  "identity": "mechanism:one-shot-20140",
+  "originalEntry": true,
+  "fullSnapshotFrames": [
+    214,
+    414,
+    431,
+    567,
+    617
+  ],
+  "cacheSame": true,
+  "frameDomain": true,
+  "allIsolated": true,
+  "persistedSame": true,
+  "traceFrames": 240,
+  "exitFrame": 617,
+  "exitStageAndRoomsGone": true,
+  "cameraSceneExact": true,
+  "callLines": [
+    115,
+    118,
+    119,
+    122,
+    145
+  ],
+  "endSuccess": true,
+  "typed3Exact": true,
+  "consoleMatches": true,
+  "consoleZero": true,
+  "protectionExact": true,
+  "mirrorPairs": true,
+  "restoredNative7": true,
+  "restoredTyped3": true,
+  "restore": {
+    "restorationComplete": true,
+    "fullNativeExactlyRestored": true,
+    "typedExactlyRestored": true,
+    "allOriginalMirrorsExact": true,
+    "activeBackup": false,
+    "editor": {
+      "action": "status",
+      "isPlaying": false,
+      "isPaused": false,
+      "isPlayingOrWillChangePlaymode": false,
+      "respondedAtUtc": "2026-12-12T11:43:23.0005111Z"
+    },
+    "soleProtection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261212-111049Z-current-user-protected\\protection.json",
+    "protectionSha256": "cc2a356dacd11ec86797166dd99b7f670440c3607c36baee8239a1fdcb477e1d",
+    "handoffSha256": "4aa96fdd8953bef3089a3aa2b4952609353215d3a65b1149f32e1dd998cb2a17",
+    "actualLease": "R-exclusive-battle-whole-r02",
+    "nativeValues": 7,
+    "nativeWriterAdded": false,
+    "wholeSystemAccepted": false
+  },
+  "auditHashMatches": true,
+  "audit": {
+    "checks": {
+      "candidate": {
+        "passed": true,
+        "files": 8948
+      },
+      "entrySources": {
+        "passed": true,
+        "files": 51
+      },
+      "runtimeTools": {
+        "passed": true,
+        "files": 2404
+      },
+      "observerAfter": {
+        "passed": true,
+        "files": 0
+      },
+      "rootAuthority": {
+        "passed": true,
+        "files": 0
+      },
+      "expectedSourceSnapshots": {
+        "passed": true,
+        "changed": []
+      },
+      "originalNamespace": {
+        "passed": true,
+        "exactNative": true,
+        "activeBackup": false,
+        "editor": {
+          "action": "status",
+          "isPlaying": false,
+          "isPaused": false,
+          "isPlayingOrWillChangePlaymode": false,
+          "respondedAtUtc": "2026-12-12T11:43:41.9167527Z"
+        }
+      }
+    },
+    "errors": [],
+    "actualLease": "R-exclusive-battle-whole-r02",
+    "nativeRestorationPassed": true,
+    "wholeSystemAccepted": false
+  },
+  "videoMatches": true,
+  "sha256": {
+    "declared-home-isolation-before.json": "b60936f4f570995ab1fec882a21ead08c21fe9ffd293b9085b429ab48bf32045",
+    "declared-mechanism-source-carrier-before.json": "a004f142567dde2bff82cf47fb96f6eea532599517579c5d0be2b7c139a208a4",
+    "010-009-declared-mechanism-observed.json": "a1ca633f4392ca71096808a7564372d26b1889566fbd731c87c87370f4296298",
+    "011-declared-mechanism-after-source-lifetime.json": "7e4dea42a25fa8825399cca5c7483e20c2ddd8b32bdbba37b502e62e1a5ce568",
+    "012-declared-home-isolation-after.json": "58e93b0adda761fba3f58aa6ede8fc371222c73497c37ae2c7f4373b650b62cf",
+    "declared-mechanism-real-frames.jsonl": "8d47702e98e91ee39ce8d1c5d7009c7b243aac1711232031e97959ebe9d00eff",
+    "unity.jsonl": "ac1405e50f19c468978398e78c07b1fa5b02ebe279f490b53be454cdee1bbf75",
+    "declared-mechanism-typed-before.json": "62c1a11d209b8c9a79c09cd7dcb3cf7254e267370005078b9b1d0ac2041f81d4",
+    "safe-entry-final-audit.json": "d9234cf0aa0f1a28a98372c8e0f111c022083923181115bd9f7dfaec793ba051",
+    "PROGRESS-11-15.json": "2964e333be6cf3206d2a94ce07228d908c6a73e3dd9fbde1495483134cd55d43",
+    "protection.json": "cc2a356dacd11ec86797166dd99b7f670440c3607c36baee8239a1fdcb477e1d",
+    "manifest.json": "518cc153c9c773c8a85da83debd00a1c0666ac8787574435c91c66d43adf11dd",
+    "declared-mechanism-typed-after.json": "62c1a11d209b8c9a79c09cd7dcb3cf7254e267370005078b9b1d0ac2041f81d4",
+    "declared-mechanism-console.json": "1907a65312d6e011bcc7b4337a1a02f9f7d26696b60921ee4026e25b22fb1713",
+    "safe-entry-final-native.json": "b7a7ccec9df22a968720267a7bed546836cd29d9123c2b19dc4b63a83f81390e",
+    "safe-full-native-namespace-after.json": "b7a7ccec9df22a968720267a7bed546836cd29d9123c2b19dc4b63a83f81390e",
+    "safe-typed-from-stopped-native-after.json": "e11c4d6d0432b1bc847ea08dc32fa7b12d7de9a67eb40bc175e70ca24a20b194",
+    "safe-restoration-summary.json": "81f226618c35289247498862fb89bad2a00ec0f9b163569ff069336dfe6fd79b",
+    "declared-mechanism-independent-scalar-audit.json": "4ad0546c1e6eb895d419534691f13a20acdb58a6df5a65011e90e1a403f71267",
+    "safe-entry-cleanup-errors.json": "8bafe0b38c29be611d1ffa199573ba4a22654f236fabdf55a42628eee90d66a8"
+  },
+  "events": [
+    [
+      419,
+      145010202,
+      0,
+      20140,
+      0
+    ],
+    [
+      419,
+      145010202,
+      2,
+      20140,
+      0
+    ],
+    [
+      419,
+      145010202,
+      3,
+      20140,
+      0
+    ]
+  ],
+  "detail": [
+    [
+      414,
+      [],
+      0,
+      false,
+      []
+    ],
+    [
+      431,
+      [],
+      0,
+      false,
+      [
+        [
+          -1214432,
+          7,
+          0
+        ]
+      ]
+    ],
+    [
+      567,
+      [],
+      0,
+      false,
+      []
+    ]
+  ]
+}

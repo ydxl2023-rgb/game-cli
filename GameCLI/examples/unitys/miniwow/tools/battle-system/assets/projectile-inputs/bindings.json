@@ -1,0 +1,373 @@
+{
+  "scope": "Projectile visual capability fixtures; no new business combat content granted",
+  "sourceTable": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\config-study\\tables\\tbskillplay.json",
+  "sourceTableSha256": "04030228038541827c2e0faec5dabb0ec802c5e959e645b8d641f7b6c86b6e38",
+  "plays": [
+    {
+      "id": 30044,
+      "source": {
+        "$type": "Zombie.Table.CfgSkillPlay",
+        "ID": 30044,
+        "Animations": [
+          {
+            "$type": "Zombie.Table.Play.Animation",
+            "Name": "attack",
+            "Time": 0.4
+          }
+        ],
+        "Particles": [],
+        "ParticlePoint": "",
+        "Sounds": [],
+        "HideModel": null,
+        "HitTimes": [
+          0.6
+        ],
+        "DamageTimes": 0,
+        "HitPosition": {
+          "value": 0,
+          "name": "Character"
+        },
+        "HitPoint": {
+          "value": 1,
+          "name": "Center"
+        },
+        "HitParticle": {
+          "$type": "Zombie.Table.Play.Particle",
+          "Name": "ef_pre_gw_gongjian_hit_01",
+          "Delay": 0,
+          "Offset": {
+            "$type": "Zombie.Table.V3",
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        },
+        "AdditionalTime": 0.3,
+        "FireBullet": true,
+        "BulletParam": {
+          "$type": "Zombie.Table.Play.CurveBulletParam",
+          "MoveTime": 0.4,
+          "PointH": 0.2,
+          "PointV": 0.3,
+          "Rotate": true,
+          "Particle": "ef_pre_gw_gongjian_zd_01",
+          "FireTime": [
+            0.3
+          ],
+          "StartOffset": {
+            "$type": "Zombie.Table.V3",
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          },
+          "EndOffset": {
+            "$type": "Zombie.Table.V3",
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        }
+      },
+      "cast": "",
+      "hit": "ef_pre_gw_gongjian_hit_01",
+      "bullet": "ef_pre_gw_gongjian_zd_01"
+    },
+    {
+      "id": 8000004,
+      "source": {
+        "$type": "Zombie.Table.CfgSkillPlay",
+        "ID": 8000004,
+        "Animations": [
+          {
+            "$type": "Zombie.Table.Play.Animation",
+            "Name": "skill",
+            "Time": 1.333
+          }
+        ],
+        "Particles": [],
+        "ParticlePoint": "",
+        "Sounds": [],
+        "HideModel": null,
+        "HitTimes": [
+          1,
+          1.25,
+          1.5
+        ],
+        "DamageTimes": 0,
+        "HitPosition": {
+          "value": 1,
+          "name": "Team"
+        },
+        "HitPoint": {
+          "value": 1,
+          "name": "Center"
+        },
+        "HitParticle": {
+          "$type": "Zombie.Table.Play.Particle",
+          "Name": "skill/e_skill_moster_43_baozha",
+          "Delay": 0,
+          "Offset": {
+            "$type": "Zombie.Table.V3",
+            "X": 0,
+            "Y": -0.562,
+            "Z": 1
+          }
+        },
+        "AdditionalTime": 0.4,
+        "FireBullet": true,
+        "BulletParam": {
+          "$type": "Zombie.Table.Play.ScatteredBulletParam",
+          "MoveTime": 0.6,
+          "PointH": {
+            "$type": "Zombie.Table.V2",
+            "X": 0.2,
+            "Y": 0.4
+          },
+          "PointV": {
+            "$type": "Zombie.Table.V2",
+            "X": 0.6,
+            "Y": 0.8
+          },
+          "Rotate": true,
+          "Interval": 0,
+          "Reverse1": false,
+          "Reverse2": false,
+          "Particle": "skill/e_skill_moster_43_zhadan",
+          "FireTime": [
+            0.4,
+            0.65,
+            0.9
+          ],
+          "StartOffset": {
+            "$type": "Zombie.Table.V3",
+            "X": 0.476,
+            "Y": 1.482,
+            "Z": 1
+          },
+          "EndOffset": {
+            "$type": "Zombie.Table.V3",
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        }
+      },
+      "cast": "",
+      "hit": "skill/e_skill_moster_43_baozha",
+      "bullet": "skill/e_skill_moster_43_zhadan"
+    },
+    {
+      "id": 8000005,
+      "source": {
+        "$type": "Zombie.Table.CfgSkillPlay",
+        "ID": 8000005,
+        "Animations": [
+          {
+            "$type": "Zombie.Table.Play.Animation",
+            "Name": "skill",
+            "Time": 1.6
+          }
+        ],
+        "Particles": [
+          {
+            "$type": "Zombie.Table.Play.Particle",
+            "Name": "skill/e_skill_monster_52_shifa_1",
+            "Delay": 0,
+            "Offset": {
+              "$type": "Zombie.Table.V3",
+              "X": 0,
+              "Y": 0,
+              "Z": 0
+            }
+          }
+        ],
+        "ParticlePoint": "",
+        "Sounds": [],
+        "HideModel": null,
+        "HitTimes": [
+          0.8,
+          1.05,
+          1.3,
+          1.55,
+          1.8
+        ],
+        "DamageTimes": 0,
+        "HitPosition": {
+          "value": 1,
+          "name": "Team"
+        },
+        "HitPoint": {
+          "value": 1,
+          "name": "Center"
+        },
+        "HitParticle": {
+          "$type": "Zombie.Table.Play.Particle",
+          "Name": "skill/e_skill_monster_52_hit_1",
+          "Delay": 0,
+          "Offset": {
+            "$type": "Zombie.Table.V3",
+            "X": 0,
+            "Y": 0,
+            "Z": 1
+          }
+        },
+        "AdditionalTime": 0.7,
+        "FireBullet": true,
+        "BulletParam": {
+          "$type": "Zombie.Table.Play.ScatteredBulletParam",
+          "MoveTime": 0.5,
+          "PointH": {
+            "$type": "Zombie.Table.V2",
+            "X": 0.2,
+            "Y": 0.4
+          },
+          "PointV": {
+            "$type": "Zombie.Table.V2",
+            "X": 0.6,
+            "Y": 0.8
+          },
+          "Rotate": true,
+          "Interval": 0,
+          "Reverse1": false,
+          "Reverse2": true,
+          "Particle": "skill/e_skill_monster_52_zidan_1",
+          "FireTime": [
+            0.3,
+            0.55,
+            0.8,
+            1.05,
+            1.3
+          ],
+          "StartOffset": {
+            "$type": "Zombie.Table.V3",
+            "X": 0.89,
+            "Y": 2.36,
+            "Z": 1
+          },
+          "EndOffset": {
+            "$type": "Zombie.Table.V3",
+            "X": 0,
+            "Y": 0,
+            "Z": 0
+          }
+        }
+      },
+      "cast": "skill/e_skill_monster_52_shifa_1",
+      "hit": "skill/e_skill_monster_52_hit_1",
+      "bullet": "skill/e_skill_monster_52_zidan_1"
+    }
+  ],
+  "models": [
+    {
+      "playId": 30044,
+      "modelId": 30006,
+      "mode": "original-basic-play",
+      "originalModel": "moster_5_chailangren",
+      "upMount": {
+        "id": 30006,
+        "model": "moster_5_chailangren",
+        "up": {
+          "x": 0.09300000220537186,
+          "y": 0.9340000152587891,
+          "z": 0.0
+        },
+        "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\recovery\\research\\downloaded-bundles\\assets_data_spines_moster_5_chailangren_be6a86c1383c7abcaf246849f83cea8a.bundle",
+        "sourceSha256": "c5820edd6b54dcbfb5e627a4eb6a6a402b05325a768170039d65f2ccc2c77909",
+        "cab": "CAB-23be7f0d8e9fdd2ca598fc5e953c23ef",
+        "transformPathId": "-7518749383220476890",
+        "rawSha256": "4f75bea922a9f394224929bc6be9d7828fe7a017106cd2284044d3e18b8ef58a"
+      }
+    },
+    {
+      "playId": 8000004,
+      "modelId": 50001,
+      "mode": "declared-visual-fixture",
+      "originalModel": "moster_3_chailangren",
+      "upMount": {
+        "id": 50001,
+        "model": "moster_3_chailangren",
+        "up": {
+          "x": 0.0,
+          "y": 1.1239999532699585,
+          "z": 0.0
+        },
+        "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\recovery\\research\\downloaded-bundles\\assets_data_spines_moster_3_chailangren_f0d95380d177f913e096e01f2b1c577e.bundle",
+        "sourceSha256": "6217f6c788275559c05b24261657054af5b99670dc7deaeb0f3107cc5cdec66b",
+        "cab": "CAB-710f089d536a17dca6fd902d8d2f6f49",
+        "transformPathId": "2379992502190817232",
+        "rawSha256": "1c2ad2611b02cadc9c09e90a00c0a45710c8eac5069f198bd0a0d3b736530735"
+      }
+    },
+    {
+      "playId": 8000005,
+      "modelId": 50007,
+      "mode": "declared-visual-fixture",
+      "originalModel": "moster_59_chailangren",
+      "upMount": {
+        "id": 50007,
+        "model": "moster_59_chailangren",
+        "up": {
+          "x": 0.3100000023841858,
+          "y": 0.8999999761581421,
+          "z": 0.0
+        },
+        "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\config\\recovery\\research\\downloaded-bundles\\assets_data_spines_moster_59_chailangren_e5bccf38cf2193546fea9867a1147ea5.bundle",
+        "sourceSha256": "803014305bcba32c82c528f7d851e738f92f1e565b9e68f30f4c5cdb6569910a",
+        "cab": "CAB-e4dda3e747d96d086026c14eb41da3c2",
+        "transformPathId": "-5784955783197650009",
+        "rawSha256": "dfb7eb48e44db99ea65452241ecfaa9879595bb48bef208a0102f9272c19cd80"
+      }
+    }
+  ],
+  "components": {
+    "assets_data_effects_prefabs_skill_e_skill_monster_52_hit_1_1c43ed8ac3fafca63e7180d771de05b6.bundle": {
+      "ParticleSystem": 7,
+      "Transform": 8,
+      "ParticleSystemRenderer": 7,
+      "GameObject": 8,
+      "AssetBundle": 1
+    },
+    "assets_data_effects_prefabs_skill_e_skill_monster_52_shifa_1_5ebb4659fad98082fcb9bb2edc979baf.bundle": {
+      "ParticleSystemRenderer": 19,
+      "Transform": 20,
+      "ParticleSystem": 19,
+      "GameObject": 20,
+      "AssetBundle": 1
+    },
+    "assets_data_effects_prefabs_skill_e_skill_monster_52_zidan_1_60feace1aa6efb6960b9afeb7bb3c4fd.bundle": {
+      "Transform": 6,
+      "GameObject": 6,
+      "ParticleSystemRenderer": 4,
+      "AssetBundle": 1,
+      "ParticleSystem": 4,
+      "TrailRenderer": 2
+    },
+    "assets_data_effects_prefabs_skill_e_skill_moster_43_baozha_0153bd1a2231be709d3ffbb1181c77c8.bundle": {
+      "GameObject": 9,
+      "Transform": 9,
+      "ParticleSystem": 9,
+      "ParticleSystemRenderer": 9,
+      "AssetBundle": 1
+    },
+    "assets_data_effects_prefabs_skill_e_skill_moster_43_zhadan_ba23785090ad66b21b01ce4fb7d6f4e8.bundle": {
+      "GameObject": 5,
+      "ParticleSystemRenderer": 5,
+      "ParticleSystem": 5,
+      "Transform": 5,
+      "AssetBundle": 1
+    }
+  },
+  "randomRoom": "Assets/Data/Scenes/FirstBattle/map_11.prefab",
+  "roomPaths": [
+    "Assets/Data/Scenes/FirstBattle/map_0.prefab",
+    "Assets/Data/Scenes/FirstBattle/map_11.prefab",
+    "Assets/Data/Scenes/Battle/map_10.prefab",
+    "Assets/Data/Scenes/Battle/map_14.prefab"
+  ],
+  "roomGuids": {
+    "Assets/Data/Scenes/FirstBattle/map_0.prefab": "ef268acd9adc01e48a536788e9def260",
+    "Assets/Data/Scenes/FirstBattle/map_11.prefab": "3613d61cb7bc72d49b6c86dcba52ae43",
+    "Assets/Data/Scenes/Battle/map_10.prefab": "d447f836203fb92498ede1d94de38867",
+    "Assets/Data/Scenes/Battle/map_14.prefab": "cf448ee9874cd9e4ea495ff6db485946"
+  }
+}

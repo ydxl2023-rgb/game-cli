@@ -1,0 +1,70 @@
+{
+  "ok": true,
+  "action": "apply",
+  "result": {
+    "sourceSHA256": "61f13d1e48401802bf73b2ff33a9946c046c4e3445c0e307fc60afcd3f234a40",
+    "feedbackSHA256": "2b4a81498026d7e1623199b703bf0e37113d62a2bd4b260a7b263ac89c44ced9",
+    "selected": {
+      "funcButtonTypeIndex": 3,
+      "typePage": "3",
+      "text": "修复",
+      "secondaryButtonVisible": false,
+      "costLineIndex": 1,
+      "buttonColorPage": "2",
+      "buttonBack": "g1d8o2bx:q2mybk3408"
+    },
+    "assets": [
+      {
+        "path": "Assets/Data/Widgets/Hospital/Resources/hub_bg_4_1.png",
+        "sha256": "48f416e69d05f7cdf1326b155021d24803b3355265258b294f83f42f747729df",
+        "exists": true
+      },
+      {
+        "path": "Assets/Data/Widgets/Home/Settlement/common_icon_4.png",
+        "sha256": "9056a27075085bce1bc7264ac5a9ce044eabb3b89d708cb28d665642a7f91c7b",
+        "exists": true
+      },
+      {
+        "path": "Assets/Data/Widgets/Common/Icons/common_bg_17.png",
+        "sha256": "c666ef2a3726570789efe1a8fbea540448b82bd31590c439be74aaf22999b2bf",
+        "exists": true
+      },
+      {
+        "path": "Assets/Data/Widgets/Common/Icons/common_bg_7.png",
+        "sha256": "d1529fe6ae9203ef4d0ddf08c7416db3d1026f5641b98b4fd109fb1d911e7cb1",
+        "exists": true
+      },
+      {
+        "path": "Assets/Data/Widgets/Common/Icons/common_bg_7_0.png",
+        "sha256": "f54b7dc95c6b6cadbfef2303624cab05814fc8ab462f91c12a924c0064d9485b",
+        "exists": true
+      },
+      {
+        "path": "Assets/Data/Widgets/Battle/Images/common_button_2.png",
+        "sha256": "2bc3d85eccc5e445a6317c80b9619efe84bd1cb68a71f417e38d03186a2c78fd",
+        "exists": true
+      },
+      {
+        "path": "Assets/Data/Widgets/Battle/Images/common_button_4.png",
+        "sha256": "f1b0d05755fa7fb00adef0902c8476b88ecba8cdd6216c3d1b80ed5db74b93a8",
+        "exists": true
+      },
+      {
+        "path": "Assets/Data/Widgets/Common/Icons/big_gold.png",
+        "sha256": "ca5fe7cdd64bd039d9ab45f317d079ec112e206f8e286fcd0f02fed24529fb8f",
+        "exists": true
+      },
+      {
+        "path": "Assets/Data/Widgets/Common/Icons/small_gold.png",
+        "sha256": "5f87b0a72f39dfeb5a4a06e0b0be06e4b14a5aa2b71332033f43a545f121a55d",
+        "exists": true
+      }
+    ],
+    "targets": [
+      "Assets/Data/Widgets/Common/Micros/UIBuildingRepairBubble.prefab",
+      "Assets/Data/Widgets/Building/UIBuildingRepairEntries.prefab",
+      "Assets/Data/Widgets/Building/UIBuildingRepairConfirm.prefab"
+    ],
+    "mechanism": "Original operation bubble; real route then 0.75-second source flight; separate type-three button"
+  }
+}

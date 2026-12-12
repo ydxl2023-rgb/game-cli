@@ -187,6 +187,12 @@ namespace Config
         public int Gold { get; private set; }
 
         /// <summary>
+        /// RebirthPlayID
+        /// </summary>
+        [JsonProperty]
+        public int RebirthPlayID { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (FightModel exists)

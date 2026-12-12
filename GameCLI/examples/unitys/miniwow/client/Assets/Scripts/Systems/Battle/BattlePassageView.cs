@@ -31,6 +31,7 @@ public static class BattlePassageAnimationNames
 /// <summary>Coordinates camp, live-room and accepted-result stages and owns their screen transitions.</summary>
 public sealed class BattlePassageView : MonoBehaviour
 {
+
     /// <summary>Camp party and portal departure presentation.</summary>
     [SerializeField]
     private BattleGatheringView gathering;
@@ -86,6 +87,21 @@ public sealed class BattlePassageView : MonoBehaviour
 
     /// <summary>Elapsed return transition time.</summary>
     private float loadingTime;
+
+    /// <summary>Connects result navigation to the owner widget's typed request sender.</summary>
+    /// <param name="request">Runtime navigation intent.</param>
+    internal void BindResultNavigation(Action<BattleResultDestination> request)
+    {
+        outcomeView.BindNavigation(request);
+    }
+
+    /// <summary>Fits the original fixed-result actions to the current safe viewport.</summary>
+    /// <param name="safe">Owning fight-widget safe rectangle.</param>
+    /// <param name="root">Actual owning fight-widget transform.</param>
+    internal void FitResultControls(Rect safe, Transform root)
+    {
+        outcomeView.FitControls(safe, root);
+    }
 
     /// <summary>Creates the concrete stage presentations for one frozen party.</summary>
     /// <param name="models">Models in frozen visible member order.</param>

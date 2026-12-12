@@ -1,0 +1,5 @@
+{
+  "operation": "plan",
+  "ok": false,
+  "exception": "System.IndexOutOfRangeException: The custom data array is larger than the number of particles. This can happen when calling SetParticles before SetCustomParticleData, because SetParticles can kill particles that have no remaining lifetime\r\n  at (wrapper managed-to-native) UnityEngine.ParticleSystem.SetCustomParticleData(UnityEngine.ParticleSystem,System.Collections.Generic.List`1<UnityEngine.Vector4>,UnityEngine.ParticleSystemCustomData)\r\n  at MiniwowBattleProjectileShaderSetup.VerifyNativeStreams () [0x00128] in D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Editor\\MiniwowBattleProjectileShaderSetup.cs:232 \r\n  at MiniwowBattleProjectileShaderSetup.Install (System.Boolean dryRun, System.Boolean samples) [0x00104] in D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Editor\\MiniwowBattleProjectileShaderSetup.cs:63 \r\n  at MiniwowBattleProjectileShaderSetup.Poll () [0x000c9] in D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Editor\\MiniwowBattleProjectileShaderSetup.cs:493 "
+}

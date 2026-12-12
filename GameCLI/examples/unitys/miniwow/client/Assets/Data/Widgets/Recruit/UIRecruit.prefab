@@ -883,8 +883,8 @@ MonoBehaviour:
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
+    m_HorizontalOverflow: 1
+    m_VerticalOverflow: 1
     m_LineSpacing: 1
   m_Text: 
 --- !u!1 &8097434885260062795
@@ -1077,9 +1077,12 @@ MonoBehaviour:
   - target: {fileID: 1003012733124856846}
     minimum: {x: 1, y: 1}
     maximum: {x: 1, y: 1}
+    includeBottomInset: 0
   - target: {fileID: 1937782595176357305}
     minimum: {x: 0, y: 0}
     maximum: {x: 1, y: 1}
+    includeBottomInset: 0
+  fullScreenRegions: []
 --- !u!1 &8496552522740722064
 GameObject:
   m_ObjectHideFlags: 0

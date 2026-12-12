@@ -1,0 +1,43 @@
+{
+  "scope": "Developer config/DTO/participant freeze only; native mapping and parent numerical/playback separate",
+  "payloads": {
+    "client/Assets/Scripts/Systems/Battle/FightReport.cs": {
+      "beforeSha256": "0b2eb60b97976750880a3c65ebf655a3a3f62b0f84a3c2a60328b61b14ebda62",
+      "afterSha256": "ade7fcbae5404a4a62605ecfc54176feab22d9ca748ec916f869a7c8c0bacb6f",
+      "payload": "tools/battle-system/config/revive-playback/FightReport.cs"
+    },
+    "client/Assets/Scripts/Systems/Battle/FightResolver.cs": {
+      "beforeSha256": "dfc5f3fe2633cdcc03183b8fffd154271993aa3ae86ae78f81a088e2a31366f3",
+      "afterSha256": "442da71eef01ef37e85ab925d2996e2b181604b9e44fa4236a628846c8d93beb",
+      "payload": "tools/battle-system/config/revive-playback/FightResolver.cs"
+    }
+  },
+  "sourcePlanSha256": "13c09c589697654a5f7357bbde5a124dca01b37c7dbd2498f36e1c757b0c7867",
+  "compile": {
+    "exitCode": 0,
+    "sources": 497,
+    "references": 151,
+    "manifestPath": "D:/sv_client/miniwow-parallel-battle-20261211/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/BattleSystem/development/revive-playback/compile/input-manifest.json",
+    "manifestSha256": "4edff60c676fe555f1c479bb5d0b8905c18cc5f68f6c3d23979cd391865935fe",
+    "logSha256": "a4ce0e63bf55007847eed520287692c2f304abe06f666cafd6ed9b8dc8d084a9"
+  },
+  "projectionChecks": {
+    "assertions": 11,
+    "native": false,
+    "scope": "actual compiled pure methods; reflection-supplied detached inputs, not production Snapshot constructor/config loader/full resolver/golden corpus"
+  },
+  "files": {
+    "tools/battle-system/config/revive-playback/baseline/FightReport.cs": "0b2eb60b97976750880a3c65ebf655a3a3f62b0f84a3c2a60328b61b14ebda62",
+    "tools/battle-system/config/revive-playback/baseline/FightResolver.cs": "dfc5f3fe2633cdcc03183b8fffd154271993aa3ae86ae78f81a088e2a31366f3",
+    "tools/battle-system/config/revive-playback/code-check.json": "d520e9421c48338a71360ca54aa039c547935428f9d1beceebb455fe2963282b",
+    "tools/battle-system/config/revive-playback/compile.py": "3dd5e1767382a63399b4792e305ff1def0121d3a6717dbc0a0c590c04fcb2ab3",
+    "tools/battle-system/config/revive-playback/FightReport.cs": "ade7fcbae5404a4a62605ecfc54176feab22d9ca748ec916f869a7c8c0bacb6f",
+    "tools/battle-system/config/revive-playback/FightResolver.cs": "442da71eef01ef37e85ab925d2996e2b181604b9e44fa4236a628846c8d93beb",
+    "tools/battle-system/config/revive-playback/minimal.patch": "53ed23865a60e31a0afbd9a8ba847bf982ed111c39a72783a9048807fdb363dd",
+    "tools/battle-system/config/revive-playback/projection-check-result.txt": "4d27bc8dc28232fa508c3feb51f6ea61dcc9e93428712e6789fb591d52b34b34",
+    "tools/battle-system/config/revive-playback/ProjectionChecks.cs": "fecb1e229fc73ac978c0d76b2aa4ca0611ed3a6491e9bf0cbc4d2f3a6faa8839",
+    "tools/battle-system/config/revive-playback/README.md": "736d103fde1d1f5f78752bf5fdf28c861bdb85159ab3910008b0800c60bbe80b",
+    "tools/battle-system/config/revive-playback/revive-playback-source-delta.json": "13c09c589697654a5f7357bbde5a124dca01b37c7dbd2498f36e1c757b0c7867",
+    "tools/battle-system/config/revive-playback/source-correspondence.json": "c2ab496a4d03fa7726bb8f69b9b90bae2b3f832db8ea5118721b208f96f6daa6"
+  }
+}

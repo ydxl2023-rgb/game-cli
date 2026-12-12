@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Newtonsoft.Json;
 
 /// <summary>Result of an immediate deployed-roster transaction.</summary>
 public enum BattleDeploymentStatus
@@ -65,6 +66,9 @@ public sealed class BattleDeploymentEntity
     /// <summary>Captured calculation and playback inputs.</summary>
     private readonly FightRuleSnapshot inputs;
 
+    /// <summary>Original outcome context captured for this same attempt, preserved across permitted exchanges.</summary>
+    private readonly FightSettlementContext settlement;
+
     /// <summary>Unspent local match response actions.</summary>
     public int remainingActions { get; private set; }
 
@@ -75,7 +79,9 @@ public sealed class BattleDeploymentEntity
         stageId = report.stageId;
         attemptId = report.attemptId;
         inputs = report.inputs;
-        party = report.Capture().formation.OrderBy(lane => lane.number)
+        var frozen = report.Capture();
+        settlement = frozen.settlement;
+        party = frozen.formation.OrderBy(lane => lane.number)
             .Select(lane => lane.GetMembers()).ToArray();
         remainingActions = Config.Excel.battleEntryConfig[stageId].PartyActionCharges;
     }
@@ -270,6 +276,8 @@ public sealed class BattleDeploymentEntity
         reordered[target.lane][target.slot] = origin.member;
         var result = FightResolver.Resolve(stageId, reordered, inputs, attemptId);
         result.attemptId = attemptId;
+        result.settlement = JsonConvert.DeserializeObject<FightSettlementContext>(
+            JsonConvert.SerializeObject(settlement));
         party = result.Capture().formation.OrderBy(lane => lane.number)
             .Select(lane => lane.GetMembers()).ToArray();
         remainingActions--;

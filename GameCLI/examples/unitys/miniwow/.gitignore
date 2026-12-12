@@ -180,3 +180,59 @@ __pycache__/
 # Reproducible local layout execution results, matching the hospital result policy above
 /tools/ui-adaptation/inn-applied.json
 /tools/ui-adaptation/inn-dry-run.json
+
+# MW-067/068 local authoring, compiler and frozen handoff intermediates.
+# Formal Unity Assets/meta, Excel sources, reusable scripts and final text reports stay tracked.
+/tools/building-system/**/bin/
+/tools/building-system/**/obj/
+/tools/building-system/**/compile/
+/tools/building-system/**/before/
+/tools/building-system/**/payload/
+/tools/building-system/logic/checks/
+/tools/battle-system/**/bin/
+/tools/battle-system/**/obj/
+/tools/battle-system/**/compile/
+/tools/battle-system/**/before/
+/tools/battle-system/**/payload/
+/tools/battle-system/handoff/
+/tools/building-system/**/*.patch
+/tools/building-system/**/*.diff
+/tools/building-system/**/*.before.cs
+/tools/building-system/**/before-*.cs
+/tools/battle-system/**/*.patch
+/tools/battle-system/**/*.diff
+/tools/battle-system/**/*.before.cs
+/tools/battle-system/**/before-*.cs
+/tools/battle-system/**/*.cs.txt
+
+# Decoded reference data and generated shader inputs can be rebuilt from local original packages.
+/tools/building-system/logic/world-effects-source.json
+/tools/building-system/logic/building-shader-audit.json
+/tools/battle-system/assets/effects-source.json
+/tools/battle-system/assets/projectile-audit/
+/tools/battle-system/assets/projectile-inputs/effects-source.json
+/tools/battle-system/assets/projectile-shaders/programs/
+/tools/battle-system/assets/projectile-shaders/textures/
+/tools/battle-system/assets/shader-native-fix03/native-r06-shader-stream-diagnostics.json
+
+# Raw media and rendering buffers remain local; report/index files are retained.
+/tools/building-system/**/*.png
+/tools/building-system/**/*.jpg
+/tools/building-system/**/*.jpeg
+/tools/building-system/**/*.mp4
+/tools/building-system/**/*.zip
+/tools/building-system/**/*.rgba32f
+/tools/battle-system/**/*.png
+/tools/battle-system/**/*.jpg
+/tools/battle-system/**/*.jpeg
+/tools/battle-system/**/*.mp4
+/tools/battle-system/**/*.zip
+/tools/battle-system/**/*.rgba32f
+/tools/battle-system/acceptance/config-pipeline-c06-a8928-r01/INDEPENDENT-PIPELINE-RESULT.json
+/tools/battle-system/acceptance/config-pipeline-c06-a8928-r01/NATIVE-RAW-AUDIT.json
+/tools/battle-system/acceptance/source-reuse-a8928-r01/C01-full-stage-associations.json
+/tools/battle-system/config/settlement-ui-fix*/
+/tools/battle-system/config/item70047-icon-route/*.cs
+/tools/battle-system/assets/projectile-shaders/vertex-streams.json
+/tools/battle-system/assets/projectile-shaders/materials.json
+/tools/battle-system/assets/shader-audit.json

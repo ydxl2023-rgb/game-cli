@@ -1,0 +1,235 @@
+{
+  "scope": "Offline development checks only; A formal Unity authoring and distinct R remain required",
+  "checks": [
+    {
+      "name": "code-conventions",
+      "passed": true,
+      "evidence": [
+        {
+          "file": "Assets/Editor/MiniwowBattleSettlementSetup.cs",
+          "line": 392,
+          "rule": "OX015",
+          "severity": "review",
+          "message": "Review runtime UI lookup; fixed UI references must be serialized."
+        },
+        {
+          "file": "Assets/Editor/MiniwowBattleSettlementSetup.cs",
+          "line": 424,
+          "rule": "OX015",
+          "severity": "review",
+          "message": "Review runtime UI lookup; fixed UI references must be serialized."
+        }
+      ]
+    },
+    {
+      "name": "source-paths-GroupBattleHeroHead",
+      "passed": true,
+      "evidence": [
+        "heroHead/n0",
+        "heroHead/icon/icon",
+        "heroHead/icon/n51",
+        "statusIcon",
+        "n32",
+        "n35",
+        "heroLevel/title"
+      ]
+    },
+    {
+      "name": "source-paths-GroupBattleItem",
+      "passed": true,
+      "evidence": [
+        "item/icon",
+        "item/border",
+        "item/title",
+        "n1"
+      ]
+    },
+    {
+      "name": "source-paths-DataStatisticItem",
+      "passed": true,
+      "evidence": [
+        "head/icon/icon",
+        "head/icon/n51",
+        "name",
+        "number",
+        "bar/bar"
+      ]
+    },
+    {
+      "name": "source-paths-OverviewFailedTipsCom",
+      "passed": true,
+      "evidence": [
+        "icon",
+        "title"
+      ]
+    },
+    {
+      "name": "source-paths-TeamSettleCom",
+      "passed": true,
+      "evidence": [
+        "n50",
+        "teamNameText",
+        "n52",
+        "n53",
+        "n65",
+        "n55",
+        "n56",
+        "n64",
+        "heroList",
+        "itemList",
+        "n66",
+        "n67",
+        "n68",
+        "n69",
+        "statisticBtn"
+      ]
+    },
+    {
+      "name": "source-paths-RandomGroupBattleOverviewPage",
+      "passed": true,
+      "evidence": [
+        "bg",
+        "mapNameText",
+        "goldText",
+        "n42",
+        "n61",
+        "n62",
+        "n49",
+        "n67",
+        "teamList"
+      ]
+    },
+    {
+      "name": "source-paths-BattleDataStatisticPage",
+      "passed": true,
+      "evidence": [
+        "BlurBG/BlackBack",
+        "heroList",
+        "closeBtn",
+        "typeList",
+        "title"
+      ]
+    },
+    {
+      "name": "all-original-image-hashes",
+      "passed": true,
+      "evidence": 89
+    },
+    {
+      "name": "no-unverified-rotated-sprites",
+      "passed": true,
+      "evidence": 89
+    },
+    {
+      "name": "legal-language-aliases",
+      "passed": true,
+      "evidence": 417
+    },
+    {
+      "name": "unique-language-number",
+      "passed": true,
+      "evidence": 417
+    },
+    {
+      "name": "reserved-new-language-range",
+      "passed": true,
+      "evidence": 417
+    },
+    {
+      "name": "all-current-random-contexts",
+      "passed": true,
+      "evidence": 200
+    },
+    {
+      "name": "source-single-condition",
+      "passed": true,
+      "evidence": [
+        {
+          "ID": 1,
+          "TitleTextID": 370500,
+          "IconPath": "Battle/Settlement/Function_42",
+          "ConditionType": 6,
+          "ConditionValue": 60101
+        },
+        {
+          "ID": 2,
+          "TitleTextID": 370505,
+          "IconPath": "Battle/Settlement/Function_4",
+          "ConditionType": 6,
+          "ConditionValue": 60101
+        },
+        {
+          "ID": 3,
+          "TitleTextID": 370510,
+          "IconPath": "Battle/Settlement/Function_52",
+          "ConditionType": 6,
+          "ConditionValue": 60101
+        },
+        {
+          "ID": 4,
+          "TitleTextID": 370531,
+          "IconPath": "Battle/Settlement/Function_51",
+          "ConditionType": 6,
+          "ConditionValue": 60101
+        }
+      ]
+    },
+    {
+      "name": "correct-task-guide-table",
+      "passed": true,
+      "evidence": "GuideManager.StartGuide uses TbGuideTask, not TbGuide"
+    },
+    {
+      "name": "captain-and-upgrade-original-controller",
+      "passed": true,
+      "evidence": "n32=captain/fight_icon_1; n35=upgrade/fight_icon_4"
+    },
+    {
+      "name": "all-page-transition-types-supported",
+      "passed": true,
+      "evidence": [
+        0,
+        2,
+        4
+      ]
+    },
+    {
+      "name": "all-page-transition-eases-supported",
+      "passed": true,
+      "evidence": [
+        0,
+        5,
+        17,
+        26
+      ]
+    }
+  ],
+  "passed": 19,
+  "failed": 0,
+  "files": {
+    "client/Assets/Scripts/Systems/Battle/BattleOutcomeView.cs": "82eb791cba725cf7dafbd99dea255682b706beb54d43dfadf4aa5d4ce771192e",
+    "client/Assets/Scripts/Systems/Battle/BattlePassageView.cs": "8017290f5d105de29ddce9562d3d1990defb86d9f7343705c6902afb7a4ee6e4",
+    "client/Assets/Scripts/Systems/Battle/BattleSettlementEntrance.cs": "67b8a7df54fec96c3268e7246a952982e5aedbfa688227d325b5f8cd82a5f405",
+    "client/Assets/Scripts/Systems/Battle/BattleSettlementProjection.cs": "256d3db3e5d3f26f7d99c75b692a9b34ec4a7fadd0b92bba8a1e06cf19255733",
+    "client/Assets/Scripts/Systems/Battle/BattleSettlementViewport.cs": "5825d9b41a6fa24949838c4524ff7c232572b25c1bd764d5093c45b8d20523fa",
+    "client/Assets/Scripts/Systems/Battle/UI/UIBattleFailureTip.cs": "272ccf11b5fc6c38479f4a1f6abb81a0f4dd72397b76cecf3163255a761c5d93",
+    "client/Assets/Scripts/Systems/Battle/UI/UIBattleFailureTips.cs": "0415714019149856ddd8f03d6d01dafcafd7cc44b8ed2d4f7dc3377f1cbb8965",
+    "client/Assets/Scripts/Systems/Battle/UI/UIBattleRandomHero.cs": "d4bec13b654148f71e4d5c7d3764bcf9b6ce823cead7d2635109a2f11c35cd06",
+    "client/Assets/Scripts/Systems/Battle/UI/UIBattleRandomOutcome.cs": "980f91e3e25180c2f64edd86bda03ea8100817b8aac4c3f2a025b3b5eb53ff87",
+    "client/Assets/Scripts/Systems/Battle/UI/UIBattleRandomTeam.cs": "2fc53061e0a53041ef87f751b9e7a2ab352d09505a13b8ec3f60ef304563fd2f",
+    "client/Assets/Scripts/Systems/Battle/UI/UIBattleSettlementItem.cs": "e37bc1e7e54b316963c77f1b37e1334e0d8ee296510143e792b41554b56dddaa",
+    "client/Assets/Scripts/Systems/Battle/UI/UIBattleStatisticHero.cs": "af1ee28829b9aff36df4147c13de4a9dee9e08855e0545d38eab8bb560c633a2",
+    "client/Assets/Scripts/Systems/Battle/UI/UIBattleStatistics.cs": "11af3fff14bde1cb73a823b10cbe77eb14c3b047c91088f47e121a2a77f9b189",
+    "client/Assets/Scripts/Systems/Battle/UI/UIFight.cs": "4c43748eae6cca4d2883c5d3f684e3bb59fec49ae247640125a4cfeceb65fa29",
+    "client/Assets/Scripts/Systems/Battle/VM/VMBattleFailureTip.cs": "196cbb6c6d536ddce11f27841806401ac97968f0d9b849dab93dea68ee3490ef",
+    "client/Assets/Scripts/Systems/Battle/VM/VMBattleFailureTips.cs": "cca46a186b7f34e3aa1a3f8cdf895889d988273f08440e95f2c5769a94ca9222",
+    "client/Assets/Scripts/Systems/Battle/VM/VMBattleRandomHero.cs": "bcdeafe4c12c4ca5c1dc7e6a7fe73977c0a30dfa5bf96cce13c3657fcdf1e231",
+    "client/Assets/Scripts/Systems/Battle/VM/VMBattleRandomOutcome.cs": "1fb27314b0cf82b9c17c89cb6c68e942cdfe92b889b1d64ff5e39c6246fa15af",
+    "client/Assets/Scripts/Systems/Battle/VM/VMBattleRandomTeam.cs": "73ebc5f809d57d81bf01dde135490b0de76645652cf513e10d1c96984460cd86",
+    "client/Assets/Scripts/Systems/Battle/VM/VMBattleSettlementItem.cs": "909a69de680652b43a6cf5ac158ed40eac66a3e82f850df9c6d3b5dd1327c5f6",
+    "client/Assets/Scripts/Systems/Battle/VM/VMBattleStatisticHero.cs": "0f164d1f63df06dcf56102a6c777f4b25285398edddf1e92c8cb7d9bddb8d982",
+    "client/Assets/Scripts/Systems/Battle/VM/VMBattleStatistics.cs": "b7446b105bed2ecde2906fd2c8bd51db6958380521930868fa72bd285e11fc37",
+    "client/Assets/Editor/MiniwowBattleSettlementSetup.cs": "af9bfe3341b85203ded673e46a0b93d03463d007c39e4be57d183f31acd2fe76"
+  },
+  "deltaSha256": "9c60b402fe7d235557722471be879226e7af6e1041afc63a949495b89c8f8522"
+}

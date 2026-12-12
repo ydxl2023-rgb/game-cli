@@ -1,0 +1,1232 @@
+{
+  "candidate": "481aa40376e80cca2411ce40ada2dc8724d752ed80e20a99e057c49917355a80",
+  "wholeRound": 3,
+  "reviewer": "/root/deployment_r",
+  "functionalScope": "PASS",
+  "isWholeSignature": false,
+  "mediaOrCodeSignature": false,
+  "changedVsWholeR02": [
+    "client/Assets/Data/Widgets/Battle/UIFight.prefab",
+    "client/Assets/Scripts/Systems/Battle/BattleFightHud.cs",
+    "client/Assets/Scripts/Systems/Battle/BattleHealthIndicator.cs",
+    "client/Assets/Scripts/Systems/Battle/BattleLaneView.cs",
+    "client/Assets/Scripts/Systems/Battle/UI/UIFight.cs"
+  ],
+  "allCases": [
+    "settlement:S-C02-statistics-switch-close",
+    "mechanism:icons-overflow-detail",
+    "declared-stage:101007:full-stage",
+    "revival:whole:1x",
+    "revival:whole:2x",
+    "fixed-history-3046-navigation-receipts",
+    "random201002-observed-green-event"
+  ],
+  "sameCandidateAllSeven": true,
+  "retiredCallbackDeliveryWasExplicit": true,
+  "navigation": [
+    {
+      "stage": 101004,
+      "attempt": "3832c17ea6484c5ca1910388248f4084",
+      "ready": 367,
+      "firstPlaying": {
+        "10100402": 391,
+        "10100403": 391,
+        "10100401": 391
+      },
+      "lastUnfinished": 663,
+      "terminal": 664,
+      "samples": 523,
+      "wins": 3,
+      "newReceiptCount": 10,
+      "noGrants": true,
+      "firstFailed": false
+    },
+    {
+      "stage": 101005,
+      "attempt": "2fd71d7b841d4fd688b6c15fd1ed0121",
+      "ready": 1149,
+      "firstPlaying": {
+        "10100502": 1181,
+        "10100503": 1181,
+        "10100501": 1181
+      },
+      "lastUnfinished": 1523,
+      "terminal": 1524,
+      "samples": 577,
+      "wins": 0,
+      "newReceiptCount": 11,
+      "noGrants": true,
+      "firstFailed": true
+    },
+    {
+      "stage": 101005,
+      "attempt": "ec37a287bae44419b6ce6c7a749937a2",
+      "ready": 302,
+      "firstPlaying": {
+        "10100502": 332,
+        "10100503": 332,
+        "10100501": 332
+      },
+      "lastUnfinished": 646,
+      "terminal": 647,
+      "samples": 479,
+      "wins": 0,
+      "newReceiptCount": 12,
+      "noGrants": true,
+      "firstFailed": false
+    },
+    {
+      "stage": 101005,
+      "attempt": "1c80c9311cfa4d7b97a2016c179a6671",
+      "ready": 336,
+      "firstPlaying": {
+        "10100502": 363,
+        "10100503": 363,
+        "10100501": 363
+      },
+      "lastUnfinished": 685,
+      "terminal": 686,
+      "samples": 463,
+      "wins": 0,
+      "newReceiptCount": 13,
+      "noGrants": true,
+      "firstFailed": false
+    }
+  ],
+  "acceptedPointers": {
+    "027-one-field-pointer-nextButton": 757,
+    "064-one-pointer-UIRecruit-ContinueClick": 1574,
+    "066-one-field-pointer-tryButton": 1631,
+    "088-one-field-pointer-finalReturnButton": 693,
+    "103-one-field-pointer-back": 253,
+    "109-one-pointer-UIBattleEntry-GatherClick": 277,
+    "111-one-field-pointer-depart": 295,
+    "115-one-field-pointer-finalReturnButton": 727,
+    "117-one-pointer-UIHomeEntry-OpenClick": 751,
+    "119-one-pointer-UIBattleEntry-CloseClick": 758
+  },
+  "actualLoadAndReentry": {
+    "A": "9a9772b409574239ba9fce4fa9cd5fc0",
+    "B": "1c80c9311cfa4d7b97a2016c179a6671",
+    "Aback": 253,
+    "Bgather": 277,
+    "oldExplicitCallbacks": 285,
+    "town": 741,
+    "countsAfter": {
+      "scenes": 2,
+      "rooms": 0,
+      "cameras": 2
+    }
+  },
+  "greenEvent": {
+    "attempt": "be3a86aafee647cca23954538e8c6538",
+    "id": "bd02130b22fd4b6286b56e00459c99d0",
+    "stage": 201002,
+    "horns": [
+      20,
+      19
+    ],
+    "taxRate": 22,
+    "totals": {
+      "gross": 475,
+      "tax": 101,
+      "net": 374
+    },
+    "actualEntries": [
+      {
+        "receiptId": "be3a86aafee647cca23954538e8c6538:133",
+        "eventId": "bd02130b22fd4b6286b56e00459c99d0",
+        "attemptId": "be3a86aafee647cca23954538e8c6538",
+        "heroId": 133,
+        "lane": 20100201,
+        "slot": 1,
+        "gross": 54,
+        "net": 43,
+        "tax": 11,
+        "submitted": false
+      },
+      {
+        "receiptId": "be3a86aafee647cca23954538e8c6538:127",
+        "eventId": "bd02130b22fd4b6286b56e00459c99d0",
+        "attemptId": "be3a86aafee647cca23954538e8c6538",
+        "heroId": 127,
+        "lane": 20100201,
+        "slot": 2,
+        "gross": 53,
+        "net": 42,
+        "tax": 11,
+        "submitted": false
+      },
+      {
+        "receiptId": "be3a86aafee647cca23954538e8c6538:143",
+        "eventId": "bd02130b22fd4b6286b56e00459c99d0",
+        "attemptId": "be3a86aafee647cca23954538e8c6538",
+        "heroId": 143,
+        "lane": 20100201,
+        "slot": 3,
+        "gross": 53,
+        "net": 42,
+        "tax": 11,
+        "submitted": false
+      },
+      {
+        "receiptId": "be3a86aafee647cca23954538e8c6538:129",
+        "eventId": "bd02130b22fd4b6286b56e00459c99d0",
+        "attemptId": "be3a86aafee647cca23954538e8c6538",
+        "heroId": 129,
+        "lane": 20100202,
+        "slot": 1,
+        "gross": 70,
+        "net": 55,
+        "tax": 15,
+        "submitted": false
+      },
+      {
+        "receiptId": "be3a86aafee647cca23954538e8c6538:138",
+        "eventId": "bd02130b22fd4b6286b56e00459c99d0",
+        "attemptId": "be3a86aafee647cca23954538e8c6538",
+        "heroId": 138,
+        "lane": 20100202,
+        "slot": 2,
+        "gross": 70,
+        "net": 55,
+        "tax": 15,
+        "submitted": false
+      },
+      {
+        "receiptId": "be3a86aafee647cca23954538e8c6538:125",
+        "eventId": "bd02130b22fd4b6286b56e00459c99d0",
+        "attemptId": "be3a86aafee647cca23954538e8c6538",
+        "heroId": 125,
+        "lane": 20100203,
+        "slot": 1,
+        "gross": 88,
+        "net": 69,
+        "tax": 19,
+        "submitted": false
+      },
+      {
+        "receiptId": "be3a86aafee647cca23954538e8c6538:139",
+        "eventId": "bd02130b22fd4b6286b56e00459c99d0",
+        "attemptId": "be3a86aafee647cca23954538e8c6538",
+        "heroId": 139,
+        "lane": 20100203,
+        "slot": 2,
+        "gross": 87,
+        "net": 68,
+        "tax": 19,
+        "submitted": false
+      }
+    ],
+    "restartPersistedEqual": true
+  },
+  "limits": [
+    "允许隔离夹具，自然前置保留未通过",
+    "101007、101012 的自然进入和通关未签。",
+    "仅实际可发生的条件 89/91/92。112 的四项未支持，以 MW-046 后续区域品质及搜索能力为前提。",
+    "06 历史声明 fixedFailureSeen=false，非最终显示条件仅在提交后分离投影。未宣称自然新档、自然解锁区域 2 或自然迟到。",
+    "05 已核同报倍速及末局时序，不证明末路战斗内紫字直接可见。"
+  ],
+  "evidence": {
+    "R2": {
+      "path": "D:/sv_client/miniwow-parallel-battle-20261211/GameCLI/examples/unitys/miniwow/tools/battle-system/acceptance/whole-81-readback-r02/MW068-81.json",
+      "sha256": "03ab0c1309539fe81e970d2965b74613d4ba686655a3424b4e3f911556038c10"
+    },
+    "M2": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/BattleSystem/acceptance/whole-r02/manifest.json",
+      "sha256": "518cc153c9c773c8a85da83debd00a1c0666ac8787574435c91c66d43adf11dd"
+    },
+    "M3": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/BattleSystem/acceptance/whole-r03/manifest.json",
+      "sha256": "481aa40376e80cca2411ce40ada2dc8724d752ed80e20a99e057c49917355a80"
+    },
+    "P6": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/BattleSystem/acceptance/whole-r03/PROGRESS-06-FINAL-CLOSED.json",
+      "sha256": "6ca9b9ef06099c3603dbf50b169c2d6cff35a8eb7ebcd0a3112e7deb9a3b5c45"
+    },
+    "P14": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/BattleSystem/acceptance/whole-r03/PROGRESS-01-04.json",
+      "sha256": "10ae21a990a85c923189187b581b94e0d6571bd0d7d88bc32eaf57111353ef4e"
+    },
+    "MECH": {
+      "path": "D:/sv_client/miniwow-parallel-battle-20261211/GameCLI/examples/unitys/miniwow/tools/battle-system/acceptance/whole-mechanism-readback-r03/READBACK-01-05.md",
+      "sha256": "173d12b26f702715a8d1db9070bd5b3ba859a6535ad17eabac8eda1b0e9e1638"
+    },
+    "VS": {
+      "path": "D:/sv_client/miniwow-parallel-battle-20261211/GameCLI/examples/unitys/miniwow/tools/battle-system/acceptance/whole-mechanism-readback-r02/V10-S13.md",
+      "sha256": "d6dbbb74db42ff98cafa77028740b94168e0bbaff6f3895f484ccc822368b425"
+    },
+    "Q": {
+      "path": "D:/sv_client/miniwow-parallel-battle-20261211/GameCLI/examples/unitys/miniwow/tools/battle-system/acceptance/whole-fix02-code-review/Q-R03-independent.md",
+      "sha256": "5a0642bf4fd0e7cd57f0de2daa3880603b072d538ed99b5c5fe7bd5efb6e85a4"
+    },
+    "S13": {
+      "path": "D:/sv_client/miniwow-parallel-battle-20261211/GameCLI/examples/unitys/miniwow/tools/battle-system/acceptance/whole-s09-s13-r01/REPORT.md",
+      "sha256": "da480776be3f5f7cccfa2c164037f93cc0f4775e8383c6effd1dc2c68795a129"
+    },
+    "MEC": {
+      "path": "D:/sv_client/miniwow-parallel-battle-20261211/GameCLI/examples/unitys/miniwow/tools/battle-system/acceptance/whole-mechanism-readback-r03/READBACK-01-05.json",
+      "sha256": "d4a307acebec65567e3387f475c7c278d5b1240e318131b1345bbba41f16f95f"
+    },
+    "QA": {
+      "path": "D:/sv_client/miniwow-parallel-battle-20261211/GameCLI/examples/unitys/miniwow/tools/battle-system/acceptance/whole-fix02-code-review/Q-R03-readback.json",
+      "sha256": "7138fad157292eabfb98c6793329aed2e37f6170d571d52ad9298f9bde5f97a3"
+    },
+    "navigation-history-and-projection-boundary": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/navigation-history-and-projection-boundary.json",
+      "sha256": "94ec7a4b2197a9e4f2158eacd63355f96eb01de7c9544a40dcff99da4d2c4070"
+    },
+    "navigation-scalar-boundaries": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/navigation-scalar-boundaries.json",
+      "sha256": "5163e8cf0c92b29245623fa7d35ee1c90e2599cd635a6b25b60ccdec425cd1de"
+    },
+    "v10-load-back-and-real-successor": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/v10-load-back-and-real-successor.json",
+      "sha256": "993695271834bebaffc8de8194788b57ce1c76eb9ab46ea31f0a634c4159b80f"
+    },
+    "repeat-win-next-frozen-before-depart": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/repeat-win-next-frozen-before-depart.json",
+      "sha256": "c518a72e7fdcdafb0900c25c1403ce5f43a783f93fa26861499b27175395d9fd"
+    },
+    "repeat-win-next-terminal": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/repeat-win-next-terminal.json",
+      "sha256": "2675e5b137a1a0473bb8911c9c607ed6abff198662eaee3256f1853d39e57891"
+    },
+    "repeat-win-next-actual-health-reward-audit": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/repeat-win-next-actual-health-reward-audit.json",
+      "sha256": "61ae9b92724642d653c77d1565c507b92278200cf0affe892f1b510eaf472640"
+    },
+    "tr0": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/navigation-repeat-win-next-frames.jsonl",
+      "sha256": "adbb1a73bf17362f60317598d6af4dea033533dfae06baf7600d32fff0ab022e"
+    },
+    "repeat-win-next-actual-returned-boss-list": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/repeat-win-next-actual-returned-boss-list.json",
+      "sha256": "d3a40b13ae6ac0501d5f2c17d3b534cb139a0a9c104178ea961530d4face10d5"
+    },
+    "first-defeat-again-frozen-before-depart": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/first-defeat-again-frozen-before-depart.json",
+      "sha256": "51f2606a90311ff5bbbb5fc3fe6934c8526a67debdcf48bedbdbd0b2d6e25df3"
+    },
+    "first-defeat-again-terminal": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/first-defeat-again-terminal.json",
+      "sha256": "81f8ceed85e89d6a41ddd4b706f522652aa2ed98ca04acc1c0315b1813834de6"
+    },
+    "first-defeat-again-actual-health-reward-audit": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/first-defeat-again-actual-health-reward-audit.json",
+      "sha256": "33aeae87893b18449b4cd3e7e3861eef49c36b052bb97a374dc366540794e0a9"
+    },
+    "tr1": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/navigation-first-defeat-again-frames.jsonl",
+      "sha256": "d54f8791524bb8233b4363bd4576f48829944d3f4b45cc3f4e3d9a1877ede45f"
+    },
+    "075-first-defeat-again-actual-full-restart": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/075-first-defeat-again-actual-full-restart.json",
+      "sha256": "76761d4e57be69b9754dac73e63f1aba7bebbade863dad9780e99bfaa89dc5db"
+    },
+    "first-defeat-again-after-restart-no-guide": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/first-defeat-again-after-restart-no-guide.json",
+      "sha256": "8e99b3870e5722b0f0c4a8597fa12f2035c27eb95101e7076143b87d7d59b812"
+    },
+    "first-defeat-again-actual-returned-boss-list": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/first-defeat-again-actual-returned-boss-list.json",
+      "sha256": "715387aab99142422b6125f97bafe6bdc13166f6c797a3ff33ea436be97f7517"
+    },
+    "repeat-defeat-return-frozen-before-depart": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/repeat-defeat-return-frozen-before-depart.json",
+      "sha256": "663a96bfc6b0bd6539b49938b7d493d526ed2a0a6d8e1b23f9a71b4c4cd2556a"
+    },
+    "repeat-defeat-return-terminal": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/repeat-defeat-return-terminal.json",
+      "sha256": "c2ae6b506494370a8b1f9cbd3d3f5d4455c14103cdb0f062dc0ab533c005aad5"
+    },
+    "repeat-defeat-return-actual-health-reward-audit": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/repeat-defeat-return-actual-health-reward-audit.json",
+      "sha256": "2072d7b13ecc0c12f2f1fc5a04be034349c46de26794373de48f1abcc0f8e05f"
+    },
+    "tr2": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/navigation-repeat-defeat-return-frames.jsonl",
+      "sha256": "7a6f2a38c9eec3a9f9ba2eb5875fb74b0be9592ad25bbb5af6209a48fad0e4f8"
+    },
+    "093-repeat-defeat-return-actual-full-restart": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/093-repeat-defeat-return-actual-full-restart.json",
+      "sha256": "dadc43915b5ac940970eb8334adf29ec437c0f244c6585f782f89298bc6fa279"
+    },
+    "repeat-defeat-return-after-restart-no-guide": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/repeat-defeat-return-after-restart-no-guide.json",
+      "sha256": "1ded57b0dac6355d7509af6f602028d27b5f39322b4d51ac191a430ee95bc8f3"
+    },
+    "v10-b-frozen-before-depart": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/v10-b-frozen-before-depart.json",
+      "sha256": "574a984db4f3f042b6975c724ad09154da049bbf5b489e44e88b0390ffcb86ba"
+    },
+    "v10-b-terminal": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/v10-b-terminal.json",
+      "sha256": "16c1485791500930003ddd0d4b2fb4912b8587d37e342be6918404a46f9b5e2a"
+    },
+    "v10-b-actual-health-reward-audit": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/v10-b-actual-health-reward-audit.json",
+      "sha256": "7632221043e2a010cf08f9f75cfa82eeca2a7e5ac783a755c8d906d77769ff4c"
+    },
+    "tr3": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/v10-load-reentry-frames.jsonl",
+      "sha256": "a757386e6d8cfeb9621648398f5478d5564a1d0d2975f7b021b972e98829cc64"
+    },
+    "navigation-copied-and-direct-live": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/navigation-copied-and-direct-live.json",
+      "sha256": "240ed247e5916955f5c41eaf55fe96c32748b94d0083fbb6053632988f9285b5"
+    },
+    "navigation-copied-and-direct-late": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/navigation-copied-and-direct-late.json",
+      "sha256": "a81587fd56023428f2205755ba5d1a594b0e4eecb94333e1164f393eb4594fd8"
+    },
+    "navigation-authentic-retired-notice-after-b": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/navigation-authentic-retired-notice-after-b.json",
+      "sha256": "0ef5170fa63ca3fa46f64ca8a7b22d032a121f808449c953a4fd2986e8983cda"
+    },
+    "navigation-304601-full-line": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/navigation-304601-full-line.json",
+      "sha256": "f1958fa973fa2476a1eaa8f77a657f24f6bf5789948086ae3dffa479003336ac"
+    },
+    "navigation-304601-ack": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/navigation-304601-ack.json",
+      "sha256": "4e08a123cdf09a230e4e896a0f267ad2eb1fa27205ccbfe1a09cbe62b3854250"
+    },
+    "repeat-win-next-no-defeat-dialogue": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/repeat-win-next-no-defeat-dialogue.json",
+      "sha256": "5e0bb779741211bb8eba6ebcae8104c98d6e72149adca3e2a8a83705cc96b050"
+    },
+    "repeat-defeat-return-no-defeat-dialogue": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/repeat-defeat-return-no-defeat-dialogue.json",
+      "sha256": "b092fdcd5c9bd4039df2cc4cfe9e8c77bee7987064fa68b3a8d148069437de66"
+    },
+    "027-one-field-pointer-nextButton": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/027-one-field-pointer-nextButton.json",
+      "sha256": "0124f97a20ba2af0ed1a348d4354c4e51fa80e92d354e642b46409f49c51b0b0"
+    },
+    "064-one-pointer-UIRecruit-ContinueClick": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/064-one-pointer-UIRecruit-ContinueClick.json",
+      "sha256": "baa636de763f1c1126432defd11d2452df62e2dffcda5b94f8c1befc38b881da"
+    },
+    "066-one-field-pointer-tryButton": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/066-one-field-pointer-tryButton.json",
+      "sha256": "0abfd3b779238706ed0463f880c3b9915433dbaf307c7dd6ac0c47b0bd32138f"
+    },
+    "088-one-field-pointer-finalReturnButton": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/088-one-field-pointer-finalReturnButton.json",
+      "sha256": "a3bc5b9ae39c71301647af8d2cee107074c2ee2113d33f465f6ef3fa16cc7c15"
+    },
+    "103-one-field-pointer-back": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/103-one-field-pointer-back.json",
+      "sha256": "5e43d10b9d74b778ab5c3f546c366b238a3e923739ed8473da95a52286fc7d64"
+    },
+    "109-one-pointer-UIBattleEntry-GatherClick": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/109-one-pointer-UIBattleEntry-GatherClick.json",
+      "sha256": "58daa0d7734a5f8df0918c284330ecb2f8808f21775c200ad9925f6fc3985c38"
+    },
+    "111-one-field-pointer-depart": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/111-one-field-pointer-depart.json",
+      "sha256": "158d664740f92013c6d4981d39dae2ebd3834b18d5db8bc73cf045f3748897d0"
+    },
+    "115-one-field-pointer-finalReturnButton": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/115-one-field-pointer-finalReturnButton.json",
+      "sha256": "b5c9b49a5e02d98528216895ab46cf44369b6101d1d5210b8d976bec01ea3376"
+    },
+    "117-one-pointer-UIHomeEntry-OpenClick": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/117-one-pointer-UIHomeEntry-OpenClick.json",
+      "sha256": "d50cf8087b1311da22a11e65354d9bcda48ded1468ad9f0ccbcbdf8c6b280ef2"
+    },
+    "119-one-pointer-UIBattleEntry-CloseClick": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/119-one-pointer-UIBattleEntry-CloseClick.json",
+      "sha256": "e6ae6ae26de6b598f659322a631f81148725a9b3d6019b274483bf24c28f8936"
+    },
+    "v10-retained-a": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/v10-retained-a.json",
+      "sha256": "3078aea65377fcec56e30de5f80caa062843966b6c50165d9d80c00a4a718071"
+    },
+    "v10-explicit-retired-a-callbacks-during-b": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/v10-explicit-retired-a-callbacks-during-b.json",
+      "sha256": "53855c3ca364449c0e3484428dcf2063720e5d2631a773f9a0607f99e7a9d101"
+    },
+    "094-v10-restarted-town": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/094-v10-restarted-town.json",
+      "sha256": "8837199b0003c5769f9b1012828b1e3431d3c1183db2c6bc192c8b15f1c71aac"
+    },
+    "v10-returned-town": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/v10-returned-town.json",
+      "sha256": "a7682cf07e4abed44f33eee59a13f454218e53ef18a4db8ad7fd314a179c59eb"
+    },
+    "START7": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-214012-party-MW068-random-201002/006-actual-input-after-full-restart.json",
+      "sha256": "fec0d00a316ba4d6067b9ee89f2beda826d9483e9a899e1b12bf714124ac6e66"
+    },
+    "TERM7": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-214012-party-MW068-random-201002/terminal-accepted-report-and-ledger.json",
+      "sha256": "bac9629a7e0b3c62b1cc0ebeebf04e735ef386e50282d2e8d8a275649115c7de"
+    },
+    "BACK7": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-214012-party-MW068-random-201002/028-legal-chain-returned-actual.json",
+      "sha256": "f79f4ad99bb90c9e6a67b2ff6c212fefd11e1fdf997d94ffc3e2cf34a7282c48"
+    },
+    "REBOOT7": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-214012-party-MW068-random-201002/032-legal-chain-complete-restart.json",
+      "sha256": "c4eef56f2254cab6eb3dc5ebe6e2d01e83c3d67c7892dca4e2058c1293b20752"
+    },
+    "07-005-one-pointer-UILogin-EnterClick": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-214012-party-MW068-random-201002/005-one-pointer-UILogin-EnterClick.json",
+      "sha256": "b551aa5ef45eccc01c2801b10c47fba304de8c44103ab628542b1249cd1a2985"
+    },
+    "07-009-one-pointer-UIHomeEntry-OpenClick": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-214012-party-MW068-random-201002/009-one-pointer-UIHomeEntry-OpenClick.json",
+      "sha256": "419deee76d2e0d1b3950b2daf22cf926a653554effdaa21fe4509f18ca31fa82"
+    },
+    "07-011-one-pointer-BattleRandomMapCellView-RandomEventClick": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-214012-party-MW068-random-201002/011-one-pointer-BattleRandomMapCellView-RandomEventClick.json",
+      "sha256": "3b2f06bf4c39fc0999c232db1c5c52d8474521f0f3e87b29d8a8008a45de644b"
+    },
+    "07-013-one-pointer-BattleRandomEntranceView-RandomGatherClick": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-214012-party-MW068-random-201002/013-one-pointer-BattleRandomEntranceView-RandomGatherClick.json",
+      "sha256": "05cbc745dc6088ad41331ebbdfb66f39ae92df7226484c0c0fa1100f3be155b0"
+    },
+    "07-015-one-field-pointer-depart": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-214012-party-MW068-random-201002/015-one-field-pointer-depart.json",
+      "sha256": "d60eda7a56019f32360c0fd6297a1df96bdd93bc5308e228d434fc99d599cf75"
+    },
+    "07-017-one-pointer-UIBattleRandomTeam-UIBattleRandomTeam_StatisticsClick": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-214012-party-MW068-random-201002/017-one-pointer-UIBattleRandomTeam-UIBattleRandomTeam_StatisticsClick.json",
+      "sha256": "c1beb892a73b63d3a91da918db334f39ff439960ceddea540fd04a162618bd3b"
+    },
+    "07-019-one-pointer-UIBattleStatistics-DamageClick": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-214012-party-MW068-random-201002/019-one-pointer-UIBattleStatistics-DamageClick.json",
+      "sha256": "3d88c5c12dd9c891b5cb0b6d7d67a340e30fd73fd1d5aba8795c7784a7ce6a53"
+    },
+    "07-021-one-pointer-UIBattleStatistics-TakenClick": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-214012-party-MW068-random-201002/021-one-pointer-UIBattleStatistics-TakenClick.json",
+      "sha256": "92e25e9d41a35520cdbd7388aefe8d9e767f646fb3ae24c432553d2015a71514"
+    },
+    "07-023-one-pointer-UIBattleStatistics-HealingClick": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-214012-party-MW068-random-201002/023-one-pointer-UIBattleStatistics-HealingClick.json",
+      "sha256": "dd0bad8c17e4178d0925ec869506705d68d0e3764e50691eef9097f149a540af"
+    },
+    "07-025-one-pointer-UIBattleStatistics-CloseClick": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-214012-party-MW068-random-201002/025-one-pointer-UIBattleStatistics-CloseClick.json",
+      "sha256": "c3797c8f654eaf3dd5342e489bf3d7b1a24411d6b1c8d2cd7114713603a668df"
+    },
+    "07-027-one-pointer-UIBattleRandomOutcome-CloseClick": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-214012-party-MW068-random-201002/027-one-pointer-UIBattleRandomOutcome-CloseClick.json",
+      "sha256": "87e3c9c73bf2d20fec5ff3a29ea5410cb19f7fbc8baf03fee81de95ca38f87f0"
+    },
+    "07-031-one-pointer-UILogin-EnterClick": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-214012-party-MW068-random-201002/031-one-pointer-UILogin-EnterClick.json",
+      "sha256": "de09bdc5b21d37d229ad724c0fe775f88325569ad5f02c1c460b60bac2401d55"
+    },
+    "1-declared-cold-statistics-closed.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/declared-cold-statistics-closed.json",
+      "sha256": "e83911654b6cf17865bec30e5bf4b91b7b3e69a1cb0aee9eccf584ee83ed6807"
+    },
+    "1-declared-cold-statistics-damage.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/declared-cold-statistics-damage.json",
+      "sha256": "dcc09baf308cf984d235fefb39b947d31245e87bc526d1ba40c20325991497cb"
+    },
+    "1-declared-cold-statistics-taken.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/declared-cold-statistics-taken.json",
+      "sha256": "e6f87da398f226d6952b8c6afcbe88949712ef37cab515f8d59f58b9f1bc5d5f"
+    },
+    "1-declared-early-close-actual-timing-and-pointer.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/declared-early-close-actual-timing-and-pointer.json",
+      "sha256": "a558d537b460771f74e14d5a35e8fff3e32b6f5d08e54771b574c3194f827ca8"
+    },
+    "1-declared-early-close-late-row-audit.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/declared-early-close-late-row-audit.json",
+      "sha256": "0edf9450eeec35d73c47b743f6e3581426dc75bea70c6d6d0faef983145c020a"
+    },
+    "1-declared-early-close-late-statistics-audit.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/declared-early-close-late-statistics-audit.json",
+      "sha256": "fb0db2327feff07bef9f7be26f70d4ad61260e24aea235c9478883c3fea60c96"
+    },
+    "1-declared-early-close-whole-real-frame.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/declared-early-close-whole-real-frame.json",
+      "sha256": "5d6bdcd36ea97ea062ece5a2c2aaa0ff8711b83a18d40c54cf58c4825ed78105"
+    },
+    "1-declared-home-isolation-before.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/declared-home-isolation-before.json",
+      "sha256": "ca9cec1cd02fea17d65977997a4f58cb9b10eb554fb0136f81ca3845c6e39692"
+    },
+    "1-declared-settlement-actual-drop-item-pages.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/declared-settlement-actual-drop-item-pages.json",
+      "sha256": "589c9f1b0d0d3f7f3c004bc31789414080088c82da46cd77476090d12104d319"
+    },
+    "1-declared-settlement-actual-member-state-pages.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/declared-settlement-actual-member-state-pages.json",
+      "sha256": "70f2e0e2db5d09a861e6f9cfe90e8497d55349e1eb9af56c2aacee13209e9c16"
+    },
+    "1-declared-settlement-audit.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/declared-settlement-audit.json",
+      "sha256": "c0934b9b9bb73aef1e756d93f085def5c7b30c38edc9b21906071ff86a273d8c"
+    },
+    "1-declared-settlement-console.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/declared-settlement-console.json",
+      "sha256": "736e1a6eceb6ec7540802523663e47580f938c554bc519feb0b2da8cc0a20e7f"
+    },
+    "1-declared-settlement-exact-historical-and-override-input.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/declared-settlement-exact-historical-and-override-input.json",
+      "sha256": "adf7aa2aeaa780f0f6ecbba3ea1071f872d4abb2ead08d2a1dc2fd191048aa75"
+    },
+    "1-declared-settlement-fixed-page.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/declared-settlement-fixed-page.json",
+      "sha256": "128adb87b29c6cfe0171cb37642e0ba2f303083c24e652e2006b8b429ae4b621"
+    },
+    "1-declared-settlement-isolation-audit.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/declared-settlement-isolation-audit.json",
+      "sha256": "f2ba8b2e6c47c27e77bf058e3a8a1fbc131986b56bbbca78047d6c52a1877b20"
+    },
+    "1-declared-settlement-native-began.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/declared-settlement-native-began.json",
+      "sha256": "465895162e02ff6f9dd47af2d49eb967735502e2b1bead7b8d444997df148194"
+    },
+    "1-declared-settlement-random-page.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/declared-settlement-random-page.json",
+      "sha256": "35557b7837ffed43288e791ce75d6f2e592afb1b06d17c61ade207bd3ab5aaf4"
+    },
+    "1-declared-settlement-real-bound-team-identities.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/declared-settlement-real-bound-team-identities.json",
+      "sha256": "997a0d0520f0a0c8385a3eeacc6cdf07b7b4d13e3f75392ecaed6ace64fb04d8"
+    },
+    "1-declared-settlement-real-frames.jsonl": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/declared-settlement-real-frames.jsonl",
+      "sha256": "c5c5a7f5367ccf00a7872d932da19e8e853864bbf86a6e718b193ceee51450f4"
+    },
+    "1-declared-settlement-real-frames.jsonl.sprite-lifecycle.jsonl": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/declared-settlement-real-frames.jsonl.sprite-lifecycle.jsonl",
+      "sha256": "20b14fecbbb80c0545809c0c0a55c0264170e319accd0609418afbda3cda861d"
+    },
+    "1-declared-settlement-shown.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/declared-settlement-shown.json",
+      "sha256": "2794e27832ef21bbbdbc5721729d42fdf48c4f59b6df6b1a0bf5e2d0309b7160"
+    },
+    "1-declared-settlement-typed-after.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/declared-settlement-typed-after.json",
+      "sha256": "3687fecb22668b563a77f6450232d38b42f9eb2b4232c2e2e5031fc552ad4522"
+    },
+    "1-declared-settlement-typed-before.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/declared-settlement-typed-before.json",
+      "sha256": "3687fecb22668b563a77f6450232d38b42f9eb2b4232c2e2e5031fc552ad4522"
+    },
+    "1-declared-statistics-DamageClick.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/declared-statistics-DamageClick.json",
+      "sha256": "83ef38160abe25232f98919b3a59c4d352240ffb853a1be8c1b5a63766b13447"
+    },
+    "1-declared-statistics-HealingClick.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/declared-statistics-HealingClick.json",
+      "sha256": "1734f613400d5df01320a4ce1d03a37cd97b647c019e16649efde0939c77b242"
+    },
+    "1-declared-statistics-native-rows-DamageClick.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/declared-statistics-native-rows-DamageClick.json",
+      "sha256": "c1d5e22df2425ae7cf9a836971335855e5100002dcf150ce404a1c15ddeab168"
+    },
+    "1-declared-statistics-native-rows-HealingClick.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/declared-statistics-native-rows-HealingClick.json",
+      "sha256": "c72a554365cc3239e2968e6f6b67ca50ad5901b0101241fc99a08c118792ba43"
+    },
+    "1-declared-statistics-native-rows-TakenClick.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/declared-statistics-native-rows-TakenClick.json",
+      "sha256": "8b7f2cf16ff1eaa4bc159612d12e357028eb0f65b2e1b2a6fe06995739059e0b"
+    },
+    "1-declared-statistics-TakenClick.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/declared-statistics-TakenClick.json",
+      "sha256": "d793347b0339243a8f172c413c170575e32c574bb6d16599340e513e6cb27599"
+    },
+    "1-fixture-preferences.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/fixture-preferences.json",
+      "sha256": "3687fecb22668b563a77f6450232d38b42f9eb2b4232c2e2e5031fc552ad4522"
+    },
+    "1-safe-entry-cleanup-errors.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/safe-entry-cleanup-errors.json",
+      "sha256": "8bafe0b38c29be611d1ffa199573ba4a22654f236fabdf55a42628eee90d66a8"
+    },
+    "1-safe-entry-console-before-domain-restart.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/safe-entry-console-before-domain-restart.json",
+      "sha256": "b3fea9977fc0791eb085d7dd48ce3fdb4bd5cfac293cef523952da3644899f71"
+    },
+    "1-safe-entry-final-audit.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/safe-entry-final-audit.json",
+      "sha256": "31a9c31deed51ebbb13cf8eca3195661f239141224a0e057525114044ad8bd54"
+    },
+    "1-safe-entry-final-native.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/safe-entry-final-native.json",
+      "sha256": "b7a7ccec9df22a968720267a7bed546836cd29d9123c2b19dc4b63a83f81390e"
+    },
+    "1-safe-entry-summary.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/safe-entry-summary.json",
+      "sha256": "7aefb383ff4861b5f3f37d9c594cb3e726d281b57813e6bb26d4186ee3ef7ba2"
+    },
+    "1-safe-full-native-namespace-after.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/safe-full-native-namespace-after.json",
+      "sha256": "b7a7ccec9df22a968720267a7bed546836cd29d9123c2b19dc4b63a83f81390e"
+    },
+    "1-safe-restoration-before.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/safe-restoration-before.json",
+      "sha256": "c1929d4856a3e1bf47da2666de79d2217184a9319d143467a958e8b7cc2cb33a"
+    },
+    "1-safe-restoration-summary.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/safe-restoration-summary.json",
+      "sha256": "e7aaffe7b97b642abea0c3a784b8bfc1acfd7295a651afd319c48bb41004e43c"
+    },
+    "1-safe-typed-from-stopped-native-after.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/safe-typed-from-stopped-native-after.json",
+      "sha256": "e11c4d6d0432b1bc847ea08dc32fa7b12d7de9a67eb40bc175e70ca24a20b194"
+    },
+    "1-unity.jsonl": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/unity.jsonl",
+      "sha256": "102a3cbdfae8e76c94e7e82a2a81a24c6f74f437b1adfccbdfc106befdb84de7"
+    },
+    "2-declared-detail-boundary-audit.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/declared-detail-boundary-audit.json",
+      "sha256": "bc7ab825e80120f9a83e4eb92f6e94d7ef4b9216d3db7ab3f343c4307d5309c7"
+    },
+    "2-declared-detail-drag-end.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/declared-detail-drag-end.json",
+      "sha256": "016c98f125e3a44e9fc92b0598e4aceca83a1686e0571b1f78318c5f85cbb60f"
+    },
+    "2-declared-detail-drag-start.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/declared-detail-drag-start.json",
+      "sha256": "a984c6e64ffab2d4eb1b8f813f7feb9b82bed10f9dc45fd2a8c5fe9f74106d78"
+    },
+    "2-declared-detail-empty-bar.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/declared-detail-empty-bar.json",
+      "sha256": "5305a945bbcc3228cab85e91f6ffe258beae1eb78f50f4a80519a498ad7fe065"
+    },
+    "2-declared-detail-fifth-visible.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/declared-detail-fifth-visible.json",
+      "sha256": "afd1972a3c8d20ab9fb536beecc9708513f0c8bdcc95f52e9d92d9562b33d717"
+    },
+    "2-declared-detail-restored-ordered-five.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/declared-detail-restored-ordered-five.json",
+      "sha256": "583a72b017a2fde371a4e41cf0cdcb5e160fc06da2b45dca887c69bfaf6b44e9"
+    },
+    "2-declared-detail-restored-six-sources.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/declared-detail-restored-six-sources.json",
+      "sha256": "3d6ba7dd0d52fe52fb500ee3be191d8ee61fa765dff5a1965bd77db39059bb4b"
+    },
+    "2-declared-detail-visible-half-before-close.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/declared-detail-visible-half-before-close.json",
+      "sha256": "a387ace315d8bebeceb44fc991f0eb0f0f95a0fa98effb1fd94c21710e99b23b"
+    },
+    "2-declared-home-isolation-before.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/declared-home-isolation-before.json",
+      "sha256": "6b13ca14fad3dd1e65d60d469b1ec1817ba21c9232bb3cd39b9ecd50d2518fe2"
+    },
+    "2-declared-mechanism-console.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/declared-mechanism-console.json",
+      "sha256": "7d41d21590e8273abd33dbc9a8a98c9089278765ea4bd2818b20cb5485c2c865"
+    },
+    "2-declared-mechanism-independent-scalar-audit.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/declared-mechanism-independent-scalar-audit.json",
+      "sha256": "7f77c81e94ead53be311efb8952d8cb3402f331d9c44dd2f08bb70d9477efc36"
+    },
+    "2-declared-mechanism-input-and-original-room-preparation.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/declared-mechanism-input-and-original-room-preparation.json",
+      "sha256": "9638de42cd25b7271a25e2a17dd810d3f24a22346b4a05dd973a60cbb1d0f439"
+    },
+    "2-declared-mechanism-isolation-audit.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/declared-mechanism-isolation-audit.json",
+      "sha256": "4e447f86864ff6ff42cf4cb659726f4e22be0d70801e0cd2bd5342d7686f1654"
+    },
+    "2-declared-mechanism-native-began.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/declared-mechanism-native-began.json",
+      "sha256": "1183625716aab81374e7d08e5a7f3a3671943749ad01819de3e83e17e6074da5"
+    },
+    "2-declared-mechanism-real-buff-detail-rows.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/declared-mechanism-real-buff-detail-rows.json",
+      "sha256": "fd8f1fc51fa1e02ebfe310abe95e9325e3a53420ad8a50684766f41ee0b8c8a5"
+    },
+    "2-declared-mechanism-real-frames.jsonl": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/declared-mechanism-real-frames.jsonl",
+      "sha256": "03a0d141871e497f6531e071d6507eeefdcf8cdd24754aaa4c4bb23a69c5b7b1"
+    },
+    "2-declared-mechanism-real-frames.jsonl.sprite-lifecycle.jsonl": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/declared-mechanism-real-frames.jsonl.sprite-lifecycle.jsonl",
+      "sha256": "bf5e20ef9a83038522b68797db906e504033df2f7e6ea12fa828309e95820ca4"
+    },
+    "2-declared-mechanism-source-carrier-before.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/declared-mechanism-source-carrier-before.json",
+      "sha256": "404f70d6b53fc1860a7225efe7d7d23ad455dfbd2349db80f530d1d52a6aabd4"
+    },
+    "2-declared-mechanism-typed-after.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/declared-mechanism-typed-after.json",
+      "sha256": "951a4092e2413a91297e15fbc9dc244804bede44f60cbec95e18a174ca5f00ff"
+    },
+    "2-declared-mechanism-typed-before.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/declared-mechanism-typed-before.json",
+      "sha256": "951a4092e2413a91297e15fbc9dc244804bede44f60cbec95e18a174ca5f00ff"
+    },
+    "2-fixture-preferences.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/fixture-preferences.json",
+      "sha256": "951a4092e2413a91297e15fbc9dc244804bede44f60cbec95e18a174ca5f00ff"
+    },
+    "2-safe-entry-cleanup-errors.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/safe-entry-cleanup-errors.json",
+      "sha256": "8bafe0b38c29be611d1ffa199573ba4a22654f236fabdf55a42628eee90d66a8"
+    },
+    "2-safe-entry-console-before-domain-restart.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/safe-entry-console-before-domain-restart.json",
+      "sha256": "17e1c744e5701a4f6d7835fff5afda2b6cfc8227d4b22dd311f925b4c17caf1c"
+    },
+    "2-safe-entry-final-audit.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/safe-entry-final-audit.json",
+      "sha256": "ea28ae2e67897a660f079be7c456c3c9d26f5b7a7588db8da32a3b783291cbee"
+    },
+    "2-safe-entry-final-native.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/safe-entry-final-native.json",
+      "sha256": "b7a7ccec9df22a968720267a7bed546836cd29d9123c2b19dc4b63a83f81390e"
+    },
+    "2-safe-entry-summary.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/safe-entry-summary.json",
+      "sha256": "7aefb383ff4861b5f3f37d9c594cb3e726d281b57813e6bb26d4186ee3ef7ba2"
+    },
+    "2-safe-full-native-namespace-after.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/safe-full-native-namespace-after.json",
+      "sha256": "b7a7ccec9df22a968720267a7bed546836cd29d9123c2b19dc4b63a83f81390e"
+    },
+    "2-safe-restoration-before.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/safe-restoration-before.json",
+      "sha256": "0e7d6c03c5c13729f011505c81a8be1d8620745da12dc0bc66122c6b1485cc66"
+    },
+    "2-safe-restoration-summary.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/safe-restoration-summary.json",
+      "sha256": "a121919ce11859aca827233d6636e009b00a1568ef1d93a5c1aa7a1329e8c846"
+    },
+    "2-safe-typed-from-stopped-native-after.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/safe-typed-from-stopped-native-after.json",
+      "sha256": "e11c4d6d0432b1bc847ea08dc32fa7b12d7de9a67eb40bc175e70ca24a20b194"
+    },
+    "2-unity.jsonl": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/unity.jsonl",
+      "sha256": "d422abecfa18032ed068bfa3662ae38174604ffdb006a58191285d4faa647b41"
+    },
+    "3-declared-fixed-result-page.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212439-party-MW068-declared-stage-101007/declared-fixed-result-page.json",
+      "sha256": "184ec68082db26f26ed0bfcfd874833cf4d5d773c6d37e06c2b4c969b2922f53"
+    },
+    "3-declared-home-isolation-before.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212439-party-MW068-declared-stage-101007/declared-home-isolation-before.json",
+      "sha256": "6375cebf575f2ccacc8cca844ffea97f69a452f5946fabb89bb9af80ee4db600"
+    },
+    "3-declared-login-typed-after.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212439-party-MW068-declared-stage-101007/declared-login-typed-after.json",
+      "sha256": "a35e9727395ab09b6c8f3c26a404794aa20fdbddbb974efdd19f76e8793ee3b2"
+    },
+    "3-declared-login-typed-before.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212439-party-MW068-declared-stage-101007/declared-login-typed-before.json",
+      "sha256": "a35e9727395ab09b6c8f3c26a404794aa20fdbddbb974efdd19f76e8793ee3b2"
+    },
+    "3-declared-original-stage-console.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212439-party-MW068-declared-stage-101007/declared-original-stage-console.json",
+      "sha256": "24d7f5302fba815ebb2a92e68060abb9165c98dc6e3f08e3e3e6213e8ea01ed1"
+    },
+    "3-declared-original-stage-one-resolve-source-and-report.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212439-party-MW068-declared-stage-101007/declared-original-stage-one-resolve-source-and-report.json",
+      "sha256": "0080a2cdefba0c0ee7812d1d10fa17b44e051b0cd6e2a43433daa67969086512"
+    },
+    "3-declared-stage-actual-terminal.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212439-party-MW068-declared-stage-101007/declared-stage-actual-terminal.json",
+      "sha256": "c787b625e0be85f3fbe3a3e8ba269f6ded5e499a8043780fbddeeefa41ab6cde"
+    },
+    "3-declared-stage-isolation-audit.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212439-party-MW068-declared-stage-101007/declared-stage-isolation-audit.json",
+      "sha256": "0a9aecbdea32ab26d32554f3d1e8acf4284ca1c0e725c0226056ef1053040d81"
+    },
+    "3-declared-stage-native-began.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212439-party-MW068-declared-stage-101007/declared-stage-native-began.json",
+      "sha256": "29c72b9dc5b719fd98506cd258e5326fbbda3ba99fcf1a63032d7ffbc8110705"
+    },
+    "3-declared-stage-real-frames.jsonl": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212439-party-MW068-declared-stage-101007/declared-stage-real-frames.jsonl",
+      "sha256": "7565b5c45cb373889536d3eb565ea4ef6099e912fd707dec43495246467dad48"
+    },
+    "3-declared-stage-real-frames.jsonl.sprite-lifecycle.jsonl": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212439-party-MW068-declared-stage-101007/declared-stage-real-frames.jsonl.sprite-lifecycle.jsonl",
+      "sha256": "d89f2e1505838cf5e5edf1dc8632d6867d64d83613953670cac5a56f163b70aa"
+    },
+    "3-declared-statistics-page-before-open.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212439-party-MW068-declared-stage-101007/declared-statistics-page-before-open.json",
+      "sha256": "1d6b0670b9769257b85ba24fd6daaf699b5bf19692f37db8cbc2667333000648"
+    },
+    "3-fixture-preferences.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212439-party-MW068-declared-stage-101007/fixture-preferences.json",
+      "sha256": "a35e9727395ab09b6c8f3c26a404794aa20fdbddbb974efdd19f76e8793ee3b2"
+    },
+    "3-safe-entry-cleanup-errors.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212439-party-MW068-declared-stage-101007/safe-entry-cleanup-errors.json",
+      "sha256": "8bafe0b38c29be611d1ffa199573ba4a22654f236fabdf55a42628eee90d66a8"
+    },
+    "3-safe-entry-console-before-domain-restart.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212439-party-MW068-declared-stage-101007/safe-entry-console-before-domain-restart.json",
+      "sha256": "5a2daa2bef8527310f30e671f312cab93a953bd7fd8263b3e88570c3dc1822ae"
+    },
+    "3-safe-entry-final-audit.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212439-party-MW068-declared-stage-101007/safe-entry-final-audit.json",
+      "sha256": "ee3160531be4899f951183b95ee2fefaade68849aca25d93b0f9a056f784313b"
+    },
+    "3-safe-entry-final-native.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212439-party-MW068-declared-stage-101007/safe-entry-final-native.json",
+      "sha256": "b7a7ccec9df22a968720267a7bed546836cd29d9123c2b19dc4b63a83f81390e"
+    },
+    "3-safe-entry-summary.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212439-party-MW068-declared-stage-101007/safe-entry-summary.json",
+      "sha256": "7aefb383ff4861b5f3f37d9c594cb3e726d281b57813e6bb26d4186ee3ef7ba2"
+    },
+    "3-safe-full-native-namespace-after.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212439-party-MW068-declared-stage-101007/safe-full-native-namespace-after.json",
+      "sha256": "b7a7ccec9df22a968720267a7bed546836cd29d9123c2b19dc4b63a83f81390e"
+    },
+    "3-safe-restoration-before.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212439-party-MW068-declared-stage-101007/safe-restoration-before.json",
+      "sha256": "a2189c13fd230f024fffeee914a1edf5cd3ba2e53acfc502f1346045169c222b"
+    },
+    "3-safe-restoration-summary.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212439-party-MW068-declared-stage-101007/safe-restoration-summary.json",
+      "sha256": "7866d1d5ac2aae88a89b5a02b1a9184658e7d9d57704445ea276dcba12ef89c0"
+    },
+    "3-safe-typed-from-stopped-native-after.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212439-party-MW068-declared-stage-101007/safe-typed-from-stopped-native-after.json",
+      "sha256": "e11c4d6d0432b1bc847ea08dc32fa7b12d7de9a67eb40bc175e70ca24a20b194"
+    },
+    "3-unity.jsonl": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212439-party-MW068-declared-stage-101007/unity.jsonl",
+      "sha256": "2f0f46b159c4d6d0700d142b2f592cc5f4c6fbc4d2bea2eefb59d1e4df85caba"
+    },
+    "4-declared-home-isolation-before.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212808-party-MW068-revival-101012/declared-home-isolation-before.json",
+      "sha256": "be130b356181b6d870b81a779a2562ad072c12bae09ab899bb29487ba1af481d"
+    },
+    "4-fixture-preferences.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212808-party-MW068-revival-101012/fixture-preferences.json",
+      "sha256": "6cbdc0fbe56166d9571dae61bcdfee330886e639a68209c775d1ffbf4977f5b3"
+    },
+    "4-revival-all-three-lanes-real-frames.jsonl": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212808-party-MW068-revival-101012/revival-all-three-lanes-real-frames.jsonl",
+      "sha256": "b6faa1ea6496c05e99ca1c50cacd33ee7d923010f735061fb8ea6355b91b1d1b"
+    },
+    "4-revival-all-three-lanes-real-frames.jsonl.sprite-lifecycle.jsonl": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212808-party-MW068-revival-101012/revival-all-three-lanes-real-frames.jsonl.sprite-lifecycle.jsonl",
+      "sha256": "b68d2cf638432b0fa615d6f5532cfe25d8944ecc0a3eb09316993afcad8ab565"
+    },
+    "4-revival-all129-actions-terminal.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212808-party-MW068-revival-101012/revival-all129-actions-terminal.json",
+      "sha256": "1878aa9799f5f69e117cfc9b72e47ecd010120ab03c24814e6718803a0f0be54"
+    },
+    "4-revival-declared-old-track-callback.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212808-party-MW068-revival-101012/revival-declared-old-track-callback.json",
+      "sha256": "944223cb17a2018a187c5f2f87af455b8a3af5c965da2f0e57ced6f2110e176a"
+    },
+    "4-revival-independent-lateupdate.jsonl": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212808-party-MW068-revival-101012/revival-independent-lateupdate.jsonl",
+      "sha256": "0175b46225921619d1649870db007a56d0bad09de75166a0bb025651a5b35f80"
+    },
+    "4-revival-independent-native-timeline-audit.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212808-party-MW068-revival-101012/revival-independent-native-timeline-audit.json",
+      "sha256": "cc5b9f6a4f99289342fbf399120fe4f87c4c8d5be5f64cdc2edd90337225f049"
+    },
+    "4-revival-native-began.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212808-party-MW068-revival-101012/revival-native-began.json",
+      "sha256": "77247a75a3d62bf7b14c0981b87e0812531c5e15e49179fc107879c558875e85"
+    },
+    "4-revival-native-typed-report-correspondence.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212808-party-MW068-revival-101012/revival-native-typed-report-correspondence.json",
+      "sha256": "afd0a0349145dcd8a0e3cadf21a6e3849dcec31ec5980ebf87c4250e7c827caf"
+    },
+    "4-revival-normal-console.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212808-party-MW068-revival-101012/revival-normal-console.json",
+      "sha256": "614e59024bf17722df9c4ba2439d20b66bb57dcf0c943b0bc08a3b640859bcb2"
+    },
+    "4-revival-recorder-begin.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212808-party-MW068-revival-101012/revival-recorder-begin.json",
+      "sha256": "99adedbaa1881a22e69b5bdade5021910703c300506e0255fb56733cf3f41075"
+    },
+    "4-revival-single-produced-input-no-resolve.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212808-party-MW068-revival-101012/revival-single-produced-input-no-resolve.json",
+      "sha256": "8cb9153e19efd21003e6fe869a1cab4d4da61319e2ff7ec9a6579e6ef821ea4a"
+    },
+    "4-revival-tail-and-old-callback-boundaries.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212808-party-MW068-revival-101012/revival-tail-and-old-callback-boundaries.json",
+      "sha256": "bce3e5a2b95f530d87c71fe6918457fec1166efd03adb07636b6672c71ac1afe"
+    },
+    "4-revival-tail-live-owned-particle-motion.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212808-party-MW068-revival-101012/revival-tail-live-owned-particle-motion.json",
+      "sha256": "df66b64da5979b090642165bce39a26cf4c5df28d593642d15ddcbe82a4157ab"
+    },
+    "4-revival-typed-after-normal-close.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212808-party-MW068-revival-101012/revival-typed-after-normal-close.json",
+      "sha256": "6cbdc0fbe56166d9571dae61bcdfee330886e639a68209c775d1ffbf4977f5b3"
+    },
+    "4-safe-entry-cleanup-errors.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212808-party-MW068-revival-101012/safe-entry-cleanup-errors.json",
+      "sha256": "8bafe0b38c29be611d1ffa199573ba4a22654f236fabdf55a42628eee90d66a8"
+    },
+    "4-safe-entry-console-before-domain-restart.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212808-party-MW068-revival-101012/safe-entry-console-before-domain-restart.json",
+      "sha256": "961c3817948389a948ff2e2deec22bb7e723118eca3aa721e8ac87e566d8f66f"
+    },
+    "4-safe-entry-final-audit.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212808-party-MW068-revival-101012/safe-entry-final-audit.json",
+      "sha256": "478efd64b1887df0c32f1f8bc36638ddd35f08e3b4e0d68b9196ec64514a68aa"
+    },
+    "4-safe-entry-final-native.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212808-party-MW068-revival-101012/safe-entry-final-native.json",
+      "sha256": "b7a7ccec9df22a968720267a7bed546836cd29d9123c2b19dc4b63a83f81390e"
+    },
+    "4-safe-entry-summary.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212808-party-MW068-revival-101012/safe-entry-summary.json",
+      "sha256": "7aefb383ff4861b5f3f37d9c594cb3e726d281b57813e6bb26d4186ee3ef7ba2"
+    },
+    "4-safe-full-native-namespace-after.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212808-party-MW068-revival-101012/safe-full-native-namespace-after.json",
+      "sha256": "b7a7ccec9df22a968720267a7bed546836cd29d9123c2b19dc4b63a83f81390e"
+    },
+    "4-safe-restoration-before.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212808-party-MW068-revival-101012/safe-restoration-before.json",
+      "sha256": "5ec2d332437c6852158deba5b8e3fe46dd1fe4083958f73346c192aa30866746"
+    },
+    "4-safe-restoration-summary.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212808-party-MW068-revival-101012/safe-restoration-summary.json",
+      "sha256": "f4e04992cffdfb36cdad932d3e7b3e7dc898570b24e7e8d0ecf470a8e1569af8"
+    },
+    "4-safe-typed-from-stopped-native-after.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212808-party-MW068-revival-101012/safe-typed-from-stopped-native-after.json",
+      "sha256": "e11c4d6d0432b1bc847ea08dc32fa7b12d7de9a67eb40bc175e70ca24a20b194"
+    },
+    "4-unity.jsonl": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212808-party-MW068-revival-101012/unity.jsonl",
+      "sha256": "8a9c8bfe43db280ec439d34523b262d7696e4742f51b4e8381787b81e39f2b25"
+    },
+    "5-declared-home-isolation-before.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213144-party-MW068-revival-101012/declared-home-isolation-before.json",
+      "sha256": "78123fdaf0c2d7f308e08c7cabe09374628855536daf467f05bdb17c9238bdd3"
+    },
+    "5-fixture-preferences.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213144-party-MW068-revival-101012/fixture-preferences.json",
+      "sha256": "415e794b3fd5bbea44e49fbb6de508de30ca5c4b69acb7a089d97d65e6faf698"
+    },
+    "5-revival-all-three-lanes-real-frames.jsonl": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213144-party-MW068-revival-101012/revival-all-three-lanes-real-frames.jsonl",
+      "sha256": "cd3c80a0b654a2b990ccd4bb90fff3515daabcd8377388f5034f527783c67033"
+    },
+    "5-revival-all-three-lanes-real-frames.jsonl.sprite-lifecycle.jsonl": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213144-party-MW068-revival-101012/revival-all-three-lanes-real-frames.jsonl.sprite-lifecycle.jsonl",
+      "sha256": "b82c46dfa1031057d13f9edc05f2d03e1d693460d0ea0f03be8b9c50b14916e8"
+    },
+    "5-revival-all129-actions-terminal.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213144-party-MW068-revival-101012/revival-all129-actions-terminal.json",
+      "sha256": "d3466ebc496dd83dea82c0c8e4a36299c14b2d0fee7d80473149b6b6e8aeecba"
+    },
+    "5-revival-declared-old-track-callback.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213144-party-MW068-revival-101012/revival-declared-old-track-callback.json",
+      "sha256": "6c538a594394425a748f7785696f440a3fde4ad890e7ddb2219ef8b0d43c706e"
+    },
+    "5-revival-independent-lateupdate.jsonl": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213144-party-MW068-revival-101012/revival-independent-lateupdate.jsonl",
+      "sha256": "a0e087efec7d444f29c14af1eebd567cc8f9e037a170ff9ea675e1df4ceeb466"
+    },
+    "5-revival-independent-native-timeline-audit.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213144-party-MW068-revival-101012/revival-independent-native-timeline-audit.json",
+      "sha256": "cd4d8ce54d57abc56a2e595d4a21d96ce231c7e79ba3b7f6d51bf2a7b47d6ad1"
+    },
+    "5-revival-native-began.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213144-party-MW068-revival-101012/revival-native-began.json",
+      "sha256": "0243ec8c7b40afff6203633cd38d14b4b572942c7d3aae2f30633dca2a0c4221"
+    },
+    "5-revival-native-typed-report-correspondence.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213144-party-MW068-revival-101012/revival-native-typed-report-correspondence.json",
+      "sha256": "afd0a0349145dcd8a0e3cadf21a6e3849dcec31ec5980ebf87c4250e7c827caf"
+    },
+    "5-revival-normal-console.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213144-party-MW068-revival-101012/revival-normal-console.json",
+      "sha256": "58c559b6cd429648cd5eaafae2492a210002f3d8a95458c0bae738f06a458fd0"
+    },
+    "5-revival-recorder-begin.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213144-party-MW068-revival-101012/revival-recorder-begin.json",
+      "sha256": "3dd3880c0c9ce2109f6f1a93e06dc3a132f294eb68231fdd7090aadc2c131b21"
+    },
+    "5-revival-single-produced-input-no-resolve.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213144-party-MW068-revival-101012/revival-single-produced-input-no-resolve.json",
+      "sha256": "8cb9153e19efd21003e6fe869a1cab4d4da61319e2ff7ec9a6579e6ef821ea4a"
+    },
+    "5-revival-tail-and-old-callback-boundaries.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213144-party-MW068-revival-101012/revival-tail-and-old-callback-boundaries.json",
+      "sha256": "bce3e5a2b95f530d87c71fe6918457fec1166efd03adb07636b6672c71ac1afe"
+    },
+    "5-revival-tail-live-owned-particle-motion.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213144-party-MW068-revival-101012/revival-tail-live-owned-particle-motion.json",
+      "sha256": "63a34f334728ba663c2a16b56ec829fff4e300509cdd3545840acc7b2bfdc2cd"
+    },
+    "5-revival-typed-after-normal-close.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213144-party-MW068-revival-101012/revival-typed-after-normal-close.json",
+      "sha256": "415e794b3fd5bbea44e49fbb6de508de30ca5c4b69acb7a089d97d65e6faf698"
+    },
+    "5-safe-entry-cleanup-errors.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213144-party-MW068-revival-101012/safe-entry-cleanup-errors.json",
+      "sha256": "8bafe0b38c29be611d1ffa199573ba4a22654f236fabdf55a42628eee90d66a8"
+    },
+    "5-safe-entry-console-before-domain-restart.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213144-party-MW068-revival-101012/safe-entry-console-before-domain-restart.json",
+      "sha256": "371f394af7c7274d6b1d903537ee687233033600781481be48bbd8e39097621e"
+    },
+    "5-safe-entry-final-audit.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213144-party-MW068-revival-101012/safe-entry-final-audit.json",
+      "sha256": "ef41fe298d2e272f140b4b7d69bee9fcded4597f887ad735cbf28cb35bd00465"
+    },
+    "5-safe-entry-final-native.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213144-party-MW068-revival-101012/safe-entry-final-native.json",
+      "sha256": "b7a7ccec9df22a968720267a7bed546836cd29d9123c2b19dc4b63a83f81390e"
+    },
+    "5-safe-entry-summary.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213144-party-MW068-revival-101012/safe-entry-summary.json",
+      "sha256": "7aefb383ff4861b5f3f37d9c594cb3e726d281b57813e6bb26d4186ee3ef7ba2"
+    },
+    "5-safe-full-native-namespace-after.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213144-party-MW068-revival-101012/safe-full-native-namespace-after.json",
+      "sha256": "b7a7ccec9df22a968720267a7bed546836cd29d9123c2b19dc4b63a83f81390e"
+    },
+    "5-safe-restoration-before.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213144-party-MW068-revival-101012/safe-restoration-before.json",
+      "sha256": "ff4e178091fe67160a887f9971c33183816cf843380be7ae50b75f05c5f5e9e4"
+    },
+    "5-safe-restoration-summary.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213144-party-MW068-revival-101012/safe-restoration-summary.json",
+      "sha256": "10a8410525b6b9704e00f6a5ef5b08edc4381e7d34258873e8d20c87c8a99c16"
+    },
+    "5-safe-typed-from-stopped-native-after.json": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213144-party-MW068-revival-101012/safe-typed-from-stopped-native-after.json",
+      "sha256": "e11c4d6d0432b1bc847ea08dc32fa7b12d7de9a67eb40bc175e70ca24a20b194"
+    },
+    "5-unity.jsonl": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213144-party-MW068-revival-101012/unity.jsonl",
+      "sha256": "5fe928a9cab5a43a4491837dad1214864079f8433d9189932702f9feaa026497"
+    },
+    "RET": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/BattleSystem/acceptance/whole-r03/LEASE-RETURN-WHOLE-R03.json",
+      "sha256": "c524caf8ce11caef1344001d4326b3518cc1580a3ebdb5ed5f7a5f44287a4d08"
+    },
+    "LED": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/BattleSystem/acceptance/whole-r03/WHOLE-R03-EXECUTION-LEDGER.json",
+      "sha256": "02b917dfa5bd6a03912d7ee48446ce7df122bc2e54ee9d41c8fa024c1be836f6"
+    },
+    "PP": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/HospitalSystem/20261212-131623Z-current-user-protected/protection.json",
+      "sha256": "37c0c05844bbf8ef59015713d1bf9519d7f64044deb7c8c92ca18a576e9431a1"
+    },
+    "P57": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/BattleSystem/acceptance/whole-r03/PROGRESS-05-07.json",
+      "sha256": "17ed41a29b0018b20a8778222e3f6d2c9c3c6ef47ed6fef880ac4a9f2b620b02"
+    },
+    "SAFE1": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/safe-entry-final-audit.json",
+      "sha256": "31a9c31deed51ebbb13cf8eca3195661f239141224a0e057525114044ad8bd54"
+    },
+    "MP01": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/007-declared-settlement-S-C02-statistics-switch-close-window-video/capture.mp4",
+      "sha256": "b96ff750a3d049b59952dad7ed98ea4315448a0cacaeae317ec1c3af6e6c358f"
+    },
+    "CAP01": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-211908-party-MW068-settlement-201001/007-declared-settlement-S-C02-statistics-switch-close-window-video/capture.json",
+      "sha256": "53fe8eb6ab986a3f99110670c133f1b3d37ef503ae49ead961524195f707836a"
+    },
+    "SAFE2": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/safe-entry-final-audit.json",
+      "sha256": "ea28ae2e67897a660f079be7c456c3c9d26f5b7a7588db8da32a3b783291cbee"
+    },
+    "MP02": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/007-declared-mechanism-icons-overflow-detail-window-video/capture.mp4",
+      "sha256": "aecf646fcbf5d703241bf43633c616bfd2bfb18e1ec2c84107814e1ce006e4c9"
+    },
+    "CAP02": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212213-party-MW068-mechanism-101007/007-declared-mechanism-icons-overflow-detail-window-video/capture.json",
+      "sha256": "c5192c824d94962e07185e333a45bf5afe757306d55ab4cb2e6dd97651ad6c69"
+    },
+    "SAFE3": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212439-party-MW068-declared-stage-101007/safe-entry-final-audit.json",
+      "sha256": "ee3160531be4899f951183b95ee2fefaade68849aca25d93b0f9a056f784313b"
+    },
+    "MP03": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212439-party-MW068-declared-stage-101007/007-declared-stage-101007-full-stage-window-video/capture.mp4",
+      "sha256": "2645e6fa9e26bf3c1aed747a562e6a080dd9675a18ef686128d4430ed3a0737c"
+    },
+    "CAP03": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212439-party-MW068-declared-stage-101007/007-declared-stage-101007-full-stage-window-video/capture.json",
+      "sha256": "b3a8791265d987d805ab2f6f4e3d2c73cf9b0c7554340becffe44b3993aeeba6"
+    },
+    "SAFE4": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212808-party-MW068-revival-101012/safe-entry-final-audit.json",
+      "sha256": "478efd64b1887df0c32f1f8bc36638ddd35f08e3b4e0d68b9196ec64514a68aa"
+    },
+    "MP04": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212808-party-MW068-revival-101012/007-same-full-report-revival-whole-1-window-video/capture.mp4",
+      "sha256": "d8d0ead5d1f28b3f0c591a858ab3b135c4c11a73aea1b1ac5069021f3f41eb71"
+    },
+    "CAP04": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-212808-party-MW068-revival-101012/007-same-full-report-revival-whole-1-window-video/capture.json",
+      "sha256": "6d14b5e8f223ac125e5f5131c18af95e1d57332ae6fa5a47044662adb0af78d6"
+    },
+    "SAFE5": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213144-party-MW068-revival-101012/safe-entry-final-audit.json",
+      "sha256": "ef41fe298d2e272f140b4b7d69bee9fcded4597f887ad735cbf28cb35bd00465"
+    },
+    "MP05": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213144-party-MW068-revival-101012/007-same-full-report-revival-whole-2-window-video/capture.mp4",
+      "sha256": "5a138810bc35313e3965a8305ba442c88cbdf01d5ff56e020012df61587c980b"
+    },
+    "CAP05": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213144-party-MW068-revival-101012/007-same-full-report-revival-whole-2-window-video/capture.json",
+      "sha256": "af5f77b51ec9bd47c95710ea728facadeb27fbf5448c76ad2ce7d4ebc0b3fea1"
+    },
+    "SAFE6": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/safe-entry-final-audit.json",
+      "sha256": "fe0be2fea10b7a88fdc30899551a5444516d536ae82894e1fb7afa4032b6a5bb"
+    },
+    "MP061": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/008-navigation-repeat-win-next-window-video/capture.mp4",
+      "sha256": "7bc620fe5c664a660e79c1e61d32b0b1a7d736d0e9ea606790d57407fed0b035"
+    },
+    "CAP061": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/008-navigation-repeat-win-next-window-video/capture.json",
+      "sha256": "e6c8d29fc6b8600a6120c4020ed4a10259e476cfb6ecc579971a3a91e7156687"
+    },
+    "MP062": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/033-navigation-first-defeat-again-window-video/capture.mp4",
+      "sha256": "52e3837e5ccfc6182a8fc41828038818f09619ece9a28cd938830ae289b9a33f"
+    },
+    "CAP062": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/033-navigation-first-defeat-again-window-video/capture.json",
+      "sha256": "d9d832c2d659f3dda1824341205a1baad74542e3b96fbc76de74ab7a715a9412"
+    },
+    "MP063": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/076-navigation-repeat-defeat-return-window-video/capture.mp4",
+      "sha256": "1a7e517e7eebabdc2e771aee260853576e4b67bb277ca83915a31979b6152e9a"
+    },
+    "CAP063": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/076-navigation-repeat-defeat-return-window-video/capture.json",
+      "sha256": "e5e4ce9395e9eed48025318b225ee98030bd44e61e6240a7dda7ed85e762f315"
+    },
+    "MP064": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/095-v10-load-back-immediate-reentry-window-video/capture.mp4",
+      "sha256": "20af169a06fd37f212fa8d64e3e57b076b68c6cdfffe2e7b5a2fb248c8e72d92"
+    },
+    "CAP064": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-213420-party-MW068-fixed-101005/095-v10-load-back-immediate-reentry-window-video/capture.json",
+      "sha256": "c8a0031f14c61a9c8db462448d2086809ff18f712f650087f995487f5aeaedc9"
+    },
+    "SAFE7": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-214012-party-MW068-random-201002/safe-entry-final-audit.json",
+      "sha256": "e8d8f4cba838d21a138efb27b0a2cffe450384b766b65aa5e40b601579f6a99f"
+    },
+    "MP07": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-214012-party-MW068-random-201002/007-legal-random-whole-entry-to-return-window-video/capture.mp4",
+      "sha256": "b472b4b195057e37a4db06e3f0fc2213fdc4930f015b5e3106b91603f815f3a3"
+    },
+    "CAP07": {
+      "path": "D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow/client/Library/GameCLI/MultiPartyBattle/acceptance/20261212-214012-party-MW068-random-201002/007-legal-random-whole-entry-to-return-window-video/capture.json",
+      "sha256": "d2b6aff116bc3ee61dc196b81582da81cadbd583302f7b13c5e5e9148c2e66d7"
+    }
+  }
+}

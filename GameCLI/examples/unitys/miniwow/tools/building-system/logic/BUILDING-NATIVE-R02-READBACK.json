@@ -1,0 +1,241 @@
+{
+  "kind": "read-only inspection of root formal native evidence; not an independent runtime acceptance",
+  "testsRerun": false,
+  "mainWrites": false,
+  "preview": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BuildingSystem\\native-r02\\growth-effects-preview.json",
+    "sha256": "b444107950df2ffc89c12c7c0855de65142f294a5d99498ef784ce74e089016d",
+    "ok": true,
+    "operation": "previewEffectMaterials",
+    "result": {
+      "effectShaderSha256": "2e9a0955379cb20ac6c65b4df004e9f515df9a5ea4f0cfe5d73b51caa4700fb8",
+      "effectShaderAuditSha256": "e18858032eebd74e4e6c6bf96c6be0778aba236ebab5dbe9322287616e21c203",
+      "effectsSha256": "2929e95d6e508bb376b78fd43e0634e82e07b84c14a3512c66f30a2898f97ffe",
+      "programs": [
+        1,
+        2,
+        24,
+        122
+      ],
+      "materials": [
+        {
+          "name": "M_Smoke_07",
+          "guid": "44551969485704c4292638fa0af80349"
+        },
+        {
+          "name": "M_Smoke_16",
+          "guid": "c5be4c22e5fbde344a20d472425ac7fe"
+        },
+        {
+          "name": "ef_mat_noise_8",
+          "guid": "4e32b07030c61b144bb7f19f14ae45fd"
+        },
+        {
+          "name": "ef_mat_glow_20",
+          "guid": "338f5ec10821e1a4991e1b46d5d8733f"
+        },
+        {
+          "name": "ef_mat_par_1",
+          "guid": "fc586c69a6f2f3e4ca09cad24daf5141"
+        }
+      ],
+      "nativeWrites": false
+    }
+  },
+  "apply": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BuildingSystem\\native-r02\\growth-effects-apply.json",
+    "sha256": "2714db84062fc774422e8b757e77b8684136f4992064b526ffa53e07155f328c",
+    "ok": true,
+    "operation": "repairEffectMaterials",
+    "shaderSha256": "2e9a0955379cb20ac6c65b4df004e9f515df9a5ea4f0cfe5d73b51caa4700fb8",
+    "shaderGuid": "b9581483ec849ab47a3525191a6c917a",
+    "materialCount": 5,
+    "samplerCount": 7,
+    "particleCount": 60,
+    "prefabCount": 6,
+    "materials": [
+      {
+        "name": "M_Smoke_07",
+        "guid": "44551969485704c4292638fa0af80349",
+        "programs": [
+          1
+        ]
+      },
+      {
+        "name": "M_Smoke_16",
+        "guid": "c5be4c22e5fbde344a20d472425ac7fe",
+        "programs": [
+          1
+        ]
+      },
+      {
+        "name": "ef_mat_noise_8",
+        "guid": "4e32b07030c61b144bb7f19f14ae45fd",
+        "programs": [
+          122
+        ]
+      },
+      {
+        "name": "ef_mat_glow_20",
+        "guid": "338f5ec10821e1a4991e1b46d5d8733f",
+        "programs": [
+          24
+        ]
+      },
+      {
+        "name": "ef_mat_par_1",
+        "guid": "fc586c69a6f2f3e4ca09cad24daf5141",
+        "programs": [
+          2
+        ]
+      }
+    ],
+    "specialStreams": [
+      {
+        "prefab": "Assets/Data/Scenes/Home/BuildingGrowth/e_jianzhu_jiesuo_accessories_smoke_1.prefab",
+        "name": "guang",
+        "streams": [
+          0,
+          1,
+          3,
+          4,
+          34
+        ],
+        "customEnabled": true
+      },
+      {
+        "prefab": "Assets/Data/Scenes/Home/BuildingGrowth/e_jianzhu_jiesuo_accessories_smoke_1.prefab",
+        "name": "xnantiao",
+        "streams": [
+          0,
+          1,
+          3,
+          4,
+          34
+        ],
+        "customEnabled": false
+      },
+      {
+        "prefab": "Assets/Data/Scenes/Home/BuildingGrowth/e_jianzhu_jiesuo_tailor_smoke_1.prefab",
+        "name": "guang",
+        "streams": [
+          0,
+          1,
+          3,
+          4,
+          34
+        ],
+        "customEnabled": true
+      },
+      {
+        "prefab": "Assets/Data/Scenes/Home/BuildingGrowth/e_jianzhu_jiesuo_tailor_smoke_1.prefab",
+        "name": "xnantiao",
+        "streams": [
+          0,
+          1,
+          3,
+          4,
+          34
+        ],
+        "customEnabled": false
+      },
+      {
+        "prefab": "Assets/Data/Scenes/Home/BuildingGrowth/e_jianzhu_jiesuo_weapon_smoke_1.prefab",
+        "name": "guang",
+        "streams": [
+          0,
+          1,
+          3,
+          4,
+          34
+        ],
+        "customEnabled": true
+      },
+      {
+        "prefab": "Assets/Data/Scenes/Home/BuildingGrowth/e_jianzhu_jiesuo_weapon_smoke_1.prefab",
+        "name": "xnantiao",
+        "streams": [
+          0,
+          1,
+          3,
+          4,
+          34
+        ],
+        "customEnabled": false
+      },
+      {
+        "prefab": "Assets/Data/Scenes/Home/BuildingGrowth/e_jianzhu_jiesuo_hotel_smoke_1.prefab",
+        "name": "guang",
+        "streams": [
+          0,
+          1,
+          3,
+          4,
+          34
+        ],
+        "customEnabled": true
+      },
+      {
+        "prefab": "Assets/Data/Scenes/Home/BuildingGrowth/e_jianzhu_jiesuo_hotel_smoke_1.prefab",
+        "name": "xnantiao",
+        "streams": [
+          0,
+          1,
+          3,
+          4,
+          34
+        ],
+        "customEnabled": false
+      },
+      {
+        "prefab": "Assets/Data/Scenes/Home/BuildingGrowth/e_jianzhu_jiesuo_priest_smoke_1.prefab",
+        "name": "guang",
+        "streams": [
+          0,
+          1,
+          3,
+          4,
+          34
+        ],
+        "customEnabled": true
+      },
+      {
+        "prefab": "Assets/Data/Scenes/Home/BuildingGrowth/e_jianzhu_jiesuo_priest_smoke_1.prefab",
+        "name": "xnantiao",
+        "streams": [
+          0,
+          1,
+          3,
+          4,
+          34
+        ],
+        "customEnabled": false
+      },
+      {
+        "prefab": "Assets/Data/Scenes/Home/BuildingGrowth/ef_ms_shengji_jianzhu.prefab",
+        "name": "guang",
+        "streams": [
+          0,
+          1,
+          3,
+          4,
+          34
+        ],
+        "customEnabled": true
+      },
+      {
+        "prefab": "Assets/Data/Scenes/Home/BuildingGrowth/ef_ms_shengji_jianzhu.prefab",
+        "name": "xnantiao",
+        "streams": [
+          0,
+          1,
+          3,
+          4,
+          34
+        ],
+        "customEnabled": false
+      }
+    ]
+  },
+  "pending": "Independent R visual/process regression, final functional/UI/code signatures and A+B coexistence; native author success closes authoring task only."
+}

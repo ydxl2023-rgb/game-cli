@@ -1,0 +1,495 @@
+{
+  "driver": {
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3050 (0x00002582) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.7602)",
+    "vendor": "Google Inc. (NVIDIA)",
+    "version": "OpenGL ES 3.0 (ANGLE 2.1 git hash: unknown hash)",
+    "shadingLanguage": "OpenGL ES GLSL ES 3.00 (ANGLE 2.1 git hash: unknown hash)",
+    "extensions": [
+      "GL_AMD_performance_monitor",
+      "GL_ANGLE_base_vertex_base_instance_shader_builtin",
+      "GL_ANGLE_blob_cache",
+      "GL_ANGLE_client_arrays",
+      "GL_ANGLE_clip_cull_distance",
+      "GL_ANGLE_copy_texture_3d",
+      "GL_ANGLE_depth_texture",
+      "GL_ANGLE_framebuffer_blit",
+      "GL_ANGLE_framebuffer_multisample",
+      "GL_ANGLE_get_serialized_context_string",
+      "GL_ANGLE_get_tex_level_parameter",
+      "GL_ANGLE_instanced_arrays",
+      "GL_ANGLE_lossy_etc_decode",
+      "GL_ANGLE_memory_size",
+      "GL_ANGLE_multiview_multisample",
+      "GL_ANGLE_pack_reverse_row_order",
+      "GL_ANGLE_polygon_mode",
+      "GL_ANGLE_program_binary_readiness_query",
+      "GL_ANGLE_program_cache_control",
+      "GL_ANGLE_provoking_vertex",
+      "GL_ANGLE_renderability_validation",
+      "GL_ANGLE_request_extension",
+      "GL_ANGLE_robust_client_memory",
+      "GL_ANGLE_shader_pixel_local_storage",
+      "GL_ANGLE_shader_pixel_local_storage_coherent",
+      "GL_ANGLE_stencil_texturing",
+      "GL_ANGLE_texture_compression_dxt3",
+      "GL_ANGLE_texture_compression_dxt5",
+      "GL_ANGLE_texture_multisample",
+      "GL_ANGLE_texture_usage",
+      "GL_ANGLE_translated_shader_source",
+      "GL_APPLE_clip_distance",
+      "GL_ARM_rgba8",
+      "GL_CHROMIUM_bind_generates_resource",
+      "GL_CHROMIUM_bind_uniform_location",
+      "GL_CHROMIUM_copy_compressed_texture",
+      "GL_CHROMIUM_copy_texture",
+      "GL_CHROMIUM_lose_context",
+      "GL_EXT_EGL_image_external_wrap_modes",
+      "GL_EXT_base_instance",
+      "GL_EXT_blend_func_extended",
+      "GL_EXT_blend_minmax",
+      "GL_EXT_clip_control",
+      "GL_EXT_clip_cull_distance",
+      "GL_EXT_color_buffer_float",
+      "GL_EXT_color_buffer_half_float",
+      "GL_EXT_conservative_depth",
+      "GL_EXT_debug_label",
+      "GL_EXT_debug_marker",
+      "GL_EXT_depth_clamp",
+      "GL_EXT_discard_framebuffer",
+      "GL_EXT_disjoint_timer_query",
+      "GL_EXT_draw_buffers",
+      "GL_EXT_draw_buffers_indexed",
+      "GL_EXT_draw_elements_base_vertex",
+      "GL_EXT_float_blend",
+      "GL_EXT_frag_depth",
+      "GL_EXT_instanced_arrays",
+      "GL_EXT_map_buffer_range",
+      "GL_EXT_occlusion_query_boolean",
+      "GL_EXT_polygon_offset_clamp",
+      "GL_EXT_read_format_bgra",
+      "GL_EXT_render_snorm",
+      "GL_EXT_robustness",
+      "GL_EXT_sRGB",
+      "GL_EXT_shader_texture_lod",
+      "GL_EXT_texture_border_clamp",
+      "GL_EXT_texture_compression_bptc",
+      "GL_EXT_texture_compression_dxt1",
+      "GL_EXT_texture_compression_rgtc",
+      "GL_EXT_texture_compression_s3tc_srgb",
+      "GL_EXT_texture_filter_anisotropic",
+      "GL_EXT_texture_format_BGRA8888",
+      "GL_EXT_texture_mirror_clamp_to_edge",
+      "GL_EXT_texture_norm16",
+      "GL_EXT_texture_rg",
+      "GL_EXT_texture_storage",
+      "GL_EXT_texture_type_2_10_10_10_REV",
+      "GL_EXT_unpack_subimage",
+      "GL_KHR_debug",
+      "GL_KHR_parallel_shader_compile",
+      "GL_KHR_robustness",
+      "GL_NV_EGL_stream_consumer_external",
+      "GL_NV_fence",
+      "GL_NV_framebuffer_blit",
+      "GL_NV_pack_subimage",
+      "GL_NV_pixel_buffer_object",
+      "GL_NV_shader_noperspective_interpolation",
+      "GL_OES_EGL_image",
+      "GL_OES_EGL_image_external",
+      "GL_OES_EGL_image_external_essl3",
+      "GL_OES_compressed_EAC_R11_signed_texture",
+      "GL_OES_compressed_EAC_R11_unsigned_texture",
+      "GL_OES_compressed_EAC_RG11_signed_texture",
+      "GL_OES_compressed_EAC_RG11_unsigned_texture",
+      "GL_OES_compressed_ETC2_RGB8_texture",
+      "GL_OES_compressed_ETC2_RGBA8_texture",
+      "GL_OES_compressed_ETC2_punchthroughA_RGBA8_texture",
+      "GL_OES_compressed_ETC2_punchthroughA_sRGB8_alpha_texture",
+      "GL_OES_compressed_ETC2_sRGB8_alpha8_texture",
+      "GL_OES_compressed_ETC2_sRGB8_texture",
+      "GL_OES_depth24",
+      "GL_OES_depth32",
+      "GL_OES_draw_buffers_indexed",
+      "GL_OES_draw_elements_base_vertex",
+      "GL_OES_element_index_uint",
+      "GL_OES_fbo_render_mipmap",
+      "GL_OES_get_program_binary",
+      "GL_OES_mapbuffer",
+      "GL_OES_packed_depth_stencil",
+      "GL_OES_required_internalformat",
+      "GL_OES_rgb8_rgba8",
+      "GL_OES_sample_variables",
+      "GL_OES_shader_multisample_interpolation",
+      "GL_OES_standard_derivatives",
+      "GL_OES_surfaceless_context",
+      "GL_OES_texture_border_clamp",
+      "GL_OES_texture_float",
+      "GL_OES_texture_float_linear",
+      "GL_OES_texture_half_float",
+      "GL_OES_texture_half_float_linear",
+      "GL_OES_texture_npot",
+      "GL_OES_texture_stencil8",
+      "GL_OES_texture_storage_multisample_2d_array",
+      "GL_OES_vertex_array_object",
+      "GL_OVR_multiview",
+      "GL_OVR_multiview2",
+      "GL_WEBGL_video_texture"
+    ],
+    "eglVersion": [
+      1,
+      5
+    ],
+    "dlls": [
+      {
+        "path": "C:\\Users\\Admin\\AppData\\Local\\Programs\\Microsoft VS Code\\b26542a094\\libEGL.dll",
+        "sha256": "c0ca9ae7a2090f4db3ee443bbb3119f4c350cd5d5923a98a5f27d370f0b4aaa5"
+      },
+      {
+        "path": "C:\\Users\\Admin\\AppData\\Local\\Programs\\Microsoft VS Code\\b26542a094\\libGLESv2.dll",
+        "sha256": "de2dff757a1f9480be16ea028e85e0758cfc71fdee796136a76fdd325579b85c"
+      }
+    ],
+    "softwareRenderer": false
+  },
+  "directOriginalGlsl": true,
+  "sourceProgramsRendered": 56,
+  "actualPortPixelsCompared": false,
+  "accepted": false,
+  "results": [
+    {
+      "program": 10,
+      "finitePixels": 9216,
+      "minimum": 0.031127450987696648,
+      "maximum": 4.0
+    },
+    {
+      "program": 11,
+      "finitePixels": 9216,
+      "minimum": 0.031004901975393295,
+      "maximum": 1.0
+    },
+    {
+      "program": 16,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 0.8683309555053711
+    },
+    {
+      "program": 19,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 1.9975395202636719
+    },
+    {
+      "program": 24,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 1.4341373443603516
+    },
+    {
+      "program": 27,
+      "finitePixels": 9216,
+      "minimum": 0.031127450987696648,
+      "maximum": 1.3195079565048218
+    },
+    {
+      "program": 38,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 0.9907103776931763
+    },
+    {
+      "program": 40,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 1.4964631795883179
+    },
+    {
+      "program": 41,
+      "finitePixels": 9216,
+      "minimum": 0.012771801091730595,
+      "maximum": 1.0
+    },
+    {
+      "program": 43,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 1.258791208267212
+    },
+    {
+      "program": 48,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 1.189345121383667
+    },
+    {
+      "program": 50,
+      "finitePixels": 9216,
+      "minimum": 0.031236257404088974,
+      "maximum": 0.9175451993942261
+    },
+    {
+      "program": 53,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 1.4002150297164917
+    },
+    {
+      "program": 55,
+      "finitePixels": 9216,
+      "minimum": 0.031225603073835373,
+      "maximum": 2.946061849594116
+    },
+    {
+      "program": 56,
+      "finitePixels": 9216,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    {
+      "program": 57,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 1.9774118661880493
+    },
+    {
+      "program": 58,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 1.7616348266601562
+    },
+    {
+      "program": 59,
+      "finitePixels": 9216,
+      "minimum": 0.0,
+      "maximum": 5.34031343460083
+    },
+    {
+      "program": 61,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 1.0
+    },
+    {
+      "program": 62,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 1.4249807596206665
+    },
+    {
+      "program": 64,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 2.6380527019500732
+    },
+    {
+      "program": 69,
+      "finitePixels": 9216,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    {
+      "program": 71,
+      "finitePixels": 9216,
+      "minimum": 0.031127450987696648,
+      "maximum": 2.1185474395751953
+    },
+    {
+      "program": 89,
+      "finitePixels": 9216,
+      "minimum": 0.030553806573152542,
+      "maximum": 1.0
+    },
+    {
+      "program": 98,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 0.920926570892334
+    },
+    {
+      "program": 102,
+      "finitePixels": 9216,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    {
+      "program": 108,
+      "finitePixels": 9216,
+      "minimum": 0.03111647255718708,
+      "maximum": 1.26447331905365
+    },
+    {
+      "program": 110,
+      "finitePixels": 9216,
+      "minimum": 0.009741336107254028,
+      "maximum": 1.092786431312561
+    },
+    {
+      "program": 112,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 1.0
+    },
+    {
+      "program": 121,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 0.4011891484260559
+    },
+    {
+      "program": 128,
+      "finitePixels": 9216,
+      "minimum": 0.03147060424089432,
+      "maximum": 1.25
+    },
+    {
+      "program": 129,
+      "finitePixels": 9216,
+      "minimum": 0.017421986907720566,
+      "maximum": 1.1835569143295288
+    },
+    {
+      "program": 146,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 1.0
+    },
+    {
+      "program": 148,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 1.25
+    },
+    {
+      "program": 149,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 1.25
+    },
+    {
+      "program": 150,
+      "finitePixels": 9216,
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    {
+      "program": 155,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 1.0
+    },
+    {
+      "program": 159,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 0.89000004529953
+    },
+    {
+      "program": 163,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 1.25
+    },
+    {
+      "program": 164,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 1.4700744152069092
+    },
+    {
+      "program": 165,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 1.150638222694397
+    },
+    {
+      "program": 177,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 1.0
+    },
+    {
+      "program": 178,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 1.25
+    },
+    {
+      "program": 179,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 1.441176414489746
+    },
+    {
+      "program": 181,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 1.2009443044662476
+    },
+    {
+      "program": 182,
+      "finitePixels": 9216,
+      "minimum": 0.0,
+      "maximum": 3.938920497894287
+    },
+    {
+      "program": 184,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 0.83186274766922
+    },
+    {
+      "program": 185,
+      "finitePixels": 9216,
+      "minimum": 0.031249994412064552,
+      "maximum": 0.8179600238800049
+    },
+    {
+      "program": 186,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 1.0021765232086182
+    },
+    {
+      "program": 188,
+      "finitePixels": 9216,
+      "minimum": 0.022968968376517296,
+      "maximum": 0.8160392642021179
+    },
+    {
+      "program": 189,
+      "finitePixels": 9216,
+      "minimum": 0.031249959021806717,
+      "maximum": 0.7749636769294739
+    },
+    {
+      "program": 192,
+      "finitePixels": 9216,
+      "minimum": 0.03122243843972683,
+      "maximum": 1.0647857189178467
+    },
+    {
+      "program": 193,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 0.8621843457221985
+    },
+    {
+      "program": 194,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 2.678929328918457
+    },
+    {
+      "program": 195,
+      "finitePixels": 9216,
+      "minimum": 0.03123999387025833,
+      "maximum": 0.9112370014190674
+    },
+    {
+      "program": 196,
+      "finitePixels": 9216,
+      "minimum": 0.03125,
+      "maximum": 1.489615797996521
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "sources": [
+    {
+      "url": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Texture-anisoLevel.html",
+      "sha256": "3d8e25eef8aa686247ab1bf74ed35b5961703823df5ad648a8d0b3a2d5791172"
+    },
+    {
+      "url": "https://docs.unity3d.com/2022.3/Documentation/ScriptReference/Texture.SetGlobalAnisotropicFilteringLimits.html",
+      "sha256": "e63b82ae668f45e90802a51ab5279fc547234c80d51adfcbb56c9ec23496619d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/google/angle/main/src/libANGLE/renderer/d3d/d3d11/RenderStateCache.cpp",
+      "sha256": "2f552225d208743c1c659f73c948c5699a28c382927eb36126d6ec05f6d1b955"
+    }
+  ],
+  "documentedDefault": "Unity2022.3 ForceEnable: requested0 remains disabled;1..9 becomes9;higher clamps9..16. D3D11 anisotropic also uses trilinear. Global limits API can override defaults.",
+  "defaultNotUsedAsNativeEvidence": true,
+  "actualBoundSamplerSnapshotRequired": true,
+  "nativeR08Sha256": "d8ec0fa5dc9102cc8bd309f0024a1fbaa4c883fd31c13ae060f1424744433a3b"
+}

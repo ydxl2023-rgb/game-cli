@@ -35,6 +35,12 @@ public sealed class BattleDynamicText : MaskableGraphic
     /// <summary>Whether the current glyph request owns font texture rebuilding.</summary>
     private bool preparing;
 
+    /// <summary>Source format size selected for the current pooled title.</summary>
+    private int activeFormatSize;
+
+    /// <summary>Source color selected for the current pooled title.</summary>
+    private Color activeColor;
+
     /// <summary>Supplies the native Graphic material texture contract.</summary>
     public override Texture mainTexture
     {
@@ -62,8 +68,41 @@ public sealed class BattleDynamicText : MaskableGraphic
     public void SetText(string text)
     {
         value = text;
+        activeFormatSize = formatSize;
+        activeColor = color;
+        RebuildText();
+    }
+
+    /// <summary>Applies original BuffShow overrides without changing the serialized pooled defaults.</summary>
+    /// <param name="text">Frozen original state name.</param>
+    /// <param name="size">Original override size, or zero for the authored source format.</param>
+    /// <param name="tint">Actual source type color or configured override.</param>
+    public void SetStyledText(string text, int size, Color tint)
+    {
+        value = text;
+        activeFormatSize = size > 0 ? size : formatSize;
+        activeColor = tint;
+        RebuildText();
+    }
+
+    /// <summary>Builds source-sized glyphs and the original cardinal outline before the text body.</summary>
+    /// <param name="mesh">Mesh provided by the native UI contract.</param>
+    protected override void OnPopulateMesh(VertexHelper mesh)
+    {
+        mesh.Clear();
+        if (value.Length == 0)
+            return;
+        Prepare();
+        foreach (Vector2 direction in outlineDirections)
+            Draw(mesh, direction * (outlineWidth * units), outlineColor);
+        Draw(mesh, Vector2.zero, activeColor);
+    }
+
+    /// <summary>Rebuilds the current source title while preserving its selected original format.</summary>
+    private void RebuildText()
+    {
         rasterScale = canvas.scaleFactor;
-        requestedSize = Mathf.Max(1, Mathf.FloorToInt(formatSize * units * rasterScale));
+        requestedSize = Mathf.Max(1, Mathf.FloorToInt(activeFormatSize * units * rasterScale));
         Prepare();
         float width = 0;
         foreach (char character in value)
@@ -78,24 +117,11 @@ public sealed class BattleDynamicText : MaskableGraphic
         SetMaterialDirty();
     }
 
-    /// <summary>Builds source-sized glyphs and the original cardinal outline before the text body.</summary>
-    /// <param name="mesh">Mesh provided by the native UI contract.</param>
-    protected override void OnPopulateMesh(VertexHelper mesh)
-    {
-        mesh.Clear();
-        if (value.Length == 0)
-            return;
-        Prepare();
-        foreach (Vector2 direction in outlineDirections)
-            Draw(mesh, direction * (outlineWidth * units), outlineColor);
-        Draw(mesh, Vector2.zero, color);
-    }
-
     /// <summary>Maintains crisp glyph requests if the actual canvas raster scale changes.</summary>
     private void LateUpdate()
     {
         if (value.Length > 0 && canvas.scaleFactor != rasterScale)
-            SetText(value);
+            RebuildText();
     }
 
     /// <summary>Requests actual font glyphs without recursively responding to that request.</summary>

@@ -1,0 +1,51 @@
+{
+  "scope": "A offline documentation only; no Unity/main/source/config/save writes; no repeated verification runs",
+  "files": [
+    {
+      "path": "tools/building-system/DELIVERY.md",
+      "sha256": "04a124508233144fc275884f521446d68c1f16c85c4a875044697b5a064fbdb8"
+    },
+    {
+      "path": "tools/building-system/INTEGRATION-DRAFT.md",
+      "sha256": "166f238b99eca21088457cd28ab81a95c665416a233a4f403bd070e0a1af8476"
+    },
+    {
+      "path": "tools/building-system/logic/MECHANISMS.md",
+      "sha256": "4aaf3b6156e871533d624e3b739bded6ecb5644add54e9918cf328d9d22fe524"
+    },
+    {
+      "path": "tools/building-system/logic/BUILDING-NATIVE-R02-READBACK.json",
+      "sha256": "8559d5076a2fd5da6750ef10d3557aad6589270e913ce85241b5a68d16c169d6"
+    },
+    {
+      "path": "tools/building-system/logic/CURRENT-A-SOURCE-HASHES.json",
+      "sha256": "c490f49c4c91870d5cbedff21a8562991e965da0db9ddf8af1b929aec74d67b9"
+    }
+  ],
+  "readOnlyMainNativeEvidence": [
+    {
+      "path": "client/Library/GameCLI/BuildingSystem/native-r02/growth-effects-preview.json",
+      "sha256": "b444107950df2ffc89c12c7c0855de65142f294a5d99498ef784ce74e089016d"
+    },
+    {
+      "path": "client/Library/GameCLI/BuildingSystem/native-r02/growth-effects-apply.json",
+      "sha256": "2714db84062fc774422e8b757e77b8684136f4992064b526ffa53e07155f328c"
+    }
+  ],
+  "sourceSnapshot": {
+    "files": 46,
+    "byteDifferent": 6,
+    "textEquivalentByteDifferences": [
+      "client/Assets/Editor/MiniwowBuildingPageSetup.cs",
+      "client/Assets/Editor/MiniwowBuildingWorldSetup.cs",
+      "client/Assets/Scripts/Systems/Building/BuildingSystem.Repair.cs",
+      "client/Assets/Scripts/Systems/Home/HomeVillageEntity.Inn.cs"
+    ],
+    "actualIntegratedTextDifferences": [
+      "client/Assets/Scripts/Systems/Home/HomeVillageEntity.Dungeon.cs",
+      "client/Assets/Scripts/Systems/Home/HomeVillageEntity.cs"
+    ]
+  },
+  "frozenShaderManifestUnchangedSha256": "4e4b2265df446c24c232b0c3ae7ece2c836ffaeaa22bfcd006c820912d32287c",
+  "acceptanceBoundary": "Early 210 detached report rows and 15 transaction checks remain scoped historical evidence; final functional/UI-process/code signatures and A+B final regression are not signed by this documentation update."
+}

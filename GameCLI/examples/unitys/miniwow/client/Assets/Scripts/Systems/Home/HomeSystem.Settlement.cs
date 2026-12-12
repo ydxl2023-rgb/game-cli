@@ -110,14 +110,13 @@ public sealed partial class HomeSystem
         if (!tasks)
             return;
 
-        int result = home.village.UpgradeSettlement(tasks);
+        int result = home.village.UpgradeSettlement(tasks, message.expectedLevel);
         var ui = UISystem.GetSingleton();
         if (ui.TryGetWidget<UIHomeSettlement>(out var widget))
         {
+            widget.Invalidate(home.village, tasks, result != 0);
             if (result != 0)
                 widget.ShowFeedback(result);
-            else
-                widget.Invalidate(home.village, tasks);
         }
 
         if (result == 0)
@@ -151,6 +150,9 @@ public sealed partial class HomeSystem
         };
 
         UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
+
+        if (UISystem.GetSingleton().TryGetWidget<UIHomeSettlement>(out var widget))
+            OnSettlementOpened(widget);
     }
 
     /// <summary>Commits facility upgrades through the shared building collection.</summary>
@@ -158,9 +160,20 @@ public sealed partial class HomeSystem
     private void OnBuildingUpgrade(HomeBuildingUpgradeRequested message)
     {
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (!home)
+            return;
+
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        if (!tasks)
+            return;
+
         if (home.village.UpgradeBuilding(message.buildingId, tasks, message.expectedLevel))
         {
+            var runtime = GetRuntime();
+            if (runtime)
+                runtime.PlayBuildingUpgrade(message.buildingId, message.expectedLevel,
+                    home.village.buildings.Level(message.buildingId));
+
             XPluginUtility.FireEvent(new HomeVillageChanged());
             XPluginUtility.FireEvent(new HomeBuildingUpgraded {
                 buildingId = message.buildingId,

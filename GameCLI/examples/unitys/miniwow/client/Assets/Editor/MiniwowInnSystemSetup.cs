@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Security.Cryptography;
+using System.Text;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 using Oathx.Widget;
@@ -44,36 +46,6 @@ public static class MiniwowInnSystemSetup
     static MiniwowInnSystemSetup()
     {
         EditorApplication.update += OnUpdate;
-    }
-
-    /// <summary>Consumes a serialized authoring request when the integrating agent owns the stopped Editor.</summary>
-    private static void OnUpdate()
-    {
-        if (!File.Exists(requestPath) || EditorApplication.isPlayingOrWillChangePlaymode
-            || EditorApplication.isCompiling || EditorApplication.isUpdating)
-            return;
-
-        var request = JObject.Parse(File.ReadAllText(requestPath));
-        File.Delete(requestPath);
-        string output = (string)request["resultPath"];
-        Directory.CreateDirectory(Path.GetDirectoryName(output));
-        try
-        {
-            string result = (string)request["operation"] == "page"
-                ? InstallPage((bool)request["dryRun"]) : InstallWorld((bool)request["dryRun"]);
-            File.WriteAllText(output, result);
-        }
-        catch (Exception error)
-        {
-            var result = new JObject
-            {
-                ["ok"] = false,
-                ["error"] = error.ToString()
-            };
-
-            File.WriteAllText(output, result.ToString());
-            Debug.LogException(error);
-        }
     }
 
     /// <summary>Validates or installs the original inn points, world feedback and passive markers.</summary>
@@ -187,6 +159,7 @@ public static class MiniwowInnSystemSetup
             Set(bindings, "playerPoint", player.transform);
             BindHeroPoints(bindings, heroPoints);
             bindings.ApplyModifiedPropertiesWithoutUndo();
+            ConfigureWorldLayer(view, canvas);
             Set(fields, "innWaitPoint", wait);
             Set(fields, "innRestPoint", rest);
             Set(fields, "innPeopleAnchor", people);
@@ -202,6 +175,122 @@ public static class MiniwowInnSystemSetup
         finally
         {
             if (opened)
+                EditorSceneManager.CloseScene(scene, true);
+        }
+    }
+
+    /// <summary>Previews, applies or verifies only the owned world-bubble canvas without rebuilding inn content.</summary>
+    /// <param name="operation">Explicit world-layer-preview, world-layer-apply or world-layer-verify request.</param>
+    /// <param name="expectedPlanSha256">Required immutable input identity for apply.</param>
+    /// <returns>Negative-before and actual saved/reloaded canvas, reference and screen-bound evidence.</returns>
+    public static string WorldLayer(string operation, string expectedPlanSha256 = null)
+    {
+        RequireStopped();
+        if (operation != "world-layer-preview" && operation != "world-layer-apply"
+            && operation != "world-layer-verify")
+            throw new InvalidDataException("Unknown scoped inn world-layer operation.");
+
+        string path = (string)JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/SceneConfig.bytes"))
+            ["data"]["10002"]["Path"];
+        string startup = EditorBuildSettings.scenes.First(entry => entry.enabled).path;
+        var inputs = new JObject();
+        foreach (string file in new[] { path, path + ".meta", startup,
+            "ProjectSettings/EditorBuildSettings.asset", "Assets/Editor/MiniwowInnSystemSetup.cs",
+            "Assets/Data/Widgets/Home/UIHome.prefab", "Assets/Data/Jsons/Excels/SceneConfig.bytes",
+            "../tools/building-system/ui/home-bubble-layer-source-r01.json",
+            "../extracted-resources/assets/data/ui/atlas/main/main_fui.bytes" })
+            inputs[file] = HashWorldLayer(File.ReadAllBytes(file));
+
+        var original = JObject.Parse(File.ReadAllText("../tools/building-system/ui/home-bubble-layer-source-r01.json"));
+        if ((string)original["sourcePackageSHA256"]
+            != (string)inputs["../extracted-resources/assets/data/ui/atlas/main/main_fui.bytes"])
+            throw new InvalidDataException("The reviewed original MainPage package changed.");
+
+        string plan = HashWorldLayer(Encoding.UTF8.GetBytes(inputs.ToString(Formatting.None)));
+        if (operation == "world-layer-apply" && plan != expectedPlanSha256)
+            throw new InvalidOperationException("An inn world-layer input changed after preview.");
+
+        var scene = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path);
+        bool opened = !scene.isLoaded;
+        if (operation == "world-layer-apply" && !opened)
+            throw new InvalidOperationException("Close the stopped Home scene before scoped save/reload authoring.");
+        if (opened)
+            scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+        try
+        {
+            if (scene.isDirty)
+                throw new InvalidOperationException("Scoped inn world-layer inspection requires a clean Home scene.");
+
+            var view = scene.GetRootGameObjects()
+                .SelectMany(root => root.GetComponentsInChildren<HomeInnWorldView>(true)).Single();
+            var before = WorldLayerSnapshot(view);
+
+            var result = new JObject
+            {
+                ["ok"] = true,
+                ["operation"] = operation,
+                ["planSha256"] = plan,
+                ["inputs"] = inputs,
+                ["sceneGUID"] = AssetDatabase.AssetPathToGUID(path),
+                ["before"] = before,
+                ["headerRuntimeOrder"] = (int)WidgetLayer.center,
+                ["boundsContext"] = "Stopped Editor projection; active runtime geometry requires independent R"
+            };
+
+            if (operation == "world-layer-preview")
+                return result.ToString();
+
+            if (operation == "world-layer-apply")
+            {
+                ConfigureWorldLayer(view, view.transform.parent.GetComponentInParent<Canvas>());
+                EditorSceneManager.MarkSceneDirty(scene);
+                EditorSceneManager.SaveScene(scene);
+                result["afterSave"] = WorldLayerSnapshot(view);
+                EditorSceneManager.CloseScene(scene, true);
+                scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+                view = scene.GetRootGameObjects()
+                    .SelectMany(root => root.GetComponentsInChildren<HomeInnWorldView>(true)).Single();
+            }
+
+            var after = WorldLayerSnapshot(view);
+            var fields = new SerializedObject(view);
+            var own = view.GetComponent<Canvas>();
+            var projection = fields.FindProperty("canvas").objectReferenceValue as Canvas;
+            var parent = view.transform.parent.GetComponentInParent<Canvas>();
+            if (!own || projection != own || !own.overrideSorting || own.sortingOrder != (int)WidgetLayer.background
+                || own.sortingLayerID != parent.sortingLayerID || own.renderMode != parent.renderMode
+                || own.sortingOrder >= (int)WidgetLayer.center)
+                throw new InvalidDataException("The saved inn world canvas is not below the original Header layer.");
+            if (!JToken.DeepEquals(before["references"], after["references"])
+                || !JToken.DeepEquals(before["parentCanvas"], after["parentCanvas"])
+                || !JToken.DeepEquals(before["heroIds"], after["heroIds"])
+                || !JToken.DeepEquals(before["masks"], after["masks"])
+                || !JToken.DeepEquals(before["rectMasks"], after["rectMasks"])
+                || !JToken.DeepEquals(before["raycasters"], after["raycasters"]))
+                throw new InvalidDataException("Scoped world-layer authoring changed references or parent input.");
+
+            foreach (var property in (JObject)before["screenBounds"])
+            {
+                var previous = (JArray)property.Value;
+                var current = (JArray)after["screenBounds"][property.Key];
+                for (int index = 0; index < previous.Count; index++)
+                {
+                    if (Mathf.Abs((float)previous[index] - (float)current[index]) > .1f)
+                        throw new InvalidDataException("Owned canvas changed stopped screen geometry: " + property.Key);
+                }
+            }
+
+            if (AssetDatabase.AssetPathToGUID(path) != (string)result["sceneGUID"])
+                throw new InvalidDataException("Scoped inn world-layer authoring changed the existing scene GUID.");
+
+            result["afterReload"] = after;
+            result["sceneSHA256"] = HashWorldLayer(File.ReadAllBytes(path));
+
+            return result.ToString();
+        }
+        finally
+        {
+            if (opened && scene.isLoaded)
                 EditorSceneManager.CloseScene(scene, true);
         }
     }
@@ -730,6 +819,151 @@ public static class MiniwowInnSystemSetup
         importer.alphaIsTransparency = true;
         importer.textureCompression = TextureImporterCompression.Uncompressed;
         importer.SaveAndReimport();
+    }
+
+    /// <summary>Consumes a serialized authoring request when the integrating agent owns the stopped Editor.</summary>
+    private static void OnUpdate()
+    {
+        if (!File.Exists(requestPath) || EditorApplication.isPlayingOrWillChangePlaymode
+            || EditorApplication.isCompiling || EditorApplication.isUpdating)
+            return;
+
+        var request = JObject.Parse(File.ReadAllText(requestPath));
+        File.Delete(requestPath);
+        string output = (string)request["resultPath"];
+        Directory.CreateDirectory(Path.GetDirectoryName(output));
+        try
+        {
+            string operation = (string)request["operation"];
+            string result = operation.StartsWith("world-layer-", StringComparison.Ordinal)
+                ? WorldLayer(operation, (string)request["planSha256"])
+                : operation == "page" ? InstallPage((bool)request["dryRun"]) : InstallWorld((bool)request["dryRun"]);
+            File.WriteAllText(output, result);
+        }
+        catch (Exception error)
+        {
+            var result = new JObject
+            {
+                ["ok"] = false,
+                ["error"] = error.ToString()
+            };
+
+            File.WriteAllText(output, result.ToString());
+            Debug.LogException(error);
+        }
+    }
+
+    /// <summary>Maps only the inn-owned BubbleLayer subtree below the Main Header while preserving its input parent.</summary>
+    /// <param name="view">Existing scene-local speech and original money presentation owner.</param>
+    /// <param name="parent">Unchanged existing PlayerInputCanvas projection/input root.</param>
+    private static void ConfigureWorldLayer(HomeInnWorldView view, Canvas parent)
+    {
+        if (parent.renderMode != RenderMode.ScreenSpaceOverlay || parent.sortingLayerID != 0)
+            throw new InvalidDataException("The reviewed Home input canvas must retain Overlay/Default layer.");
+
+        var canvas = view.GetComponent<Canvas>();
+        if (!canvas)
+            canvas = view.gameObject.AddComponent<Canvas>();
+
+        canvas.overrideSorting = true;
+        canvas.sortingLayerID = parent.sortingLayerID;
+        canvas.sortingOrder = (int)WidgetLayer.background;
+        var fields = new SerializedObject(view);
+        Set(fields, "canvas", canvas);
+        fields.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    /// <summary>Records actual native render ownership, required references and unclamped screen coordinates.</summary>
+    /// <param name="view">The single existing inn world presentation.</param>
+    /// <returns>Read-only state suitable for before/save/reload comparison.</returns>
+    private static JObject WorldLayerSnapshot(HomeInnWorldView view)
+    {
+        Canvas.ForceUpdateCanvases();
+        var fields = new SerializedObject(view);
+        var parent = view.transform.parent.GetComponentInParent<Canvas>();
+        var own = view.GetComponent<Canvas>();
+        var projection = fields.FindProperty("canvas").objectReferenceValue as Canvas;
+        var references = new JObject();
+        var property = fields.GetIterator();
+        while (property.NextVisible(true))
+        {
+            if (property.propertyType == SerializedPropertyType.ObjectReference && property.propertyPath != "canvas")
+                references[property.propertyPath] = property.objectReferenceValue
+                    ? GlobalObjectId.GetGlobalObjectIdSlow(property.objectReferenceValue).ToString() : null;
+        }
+
+        var heroIds = fields.FindProperty("heroIds");
+        var ids = new JArray();
+        for (int index = 0; index < heroIds.arraySize; index++)
+            ids.Add(heroIds.GetArrayElementAtIndex(index).intValue);
+
+        var bounds = new JObject { ["root"] = WorldLayerBounds((RectTransform)view.transform, projection) };
+        foreach (string name in new[] { "speechTemplate", "moneyTemplate", "recoveryTemplate" })
+        {
+            var caption = fields.FindProperty(name).objectReferenceValue as HomeEquipmentPurchaseCaption;
+            bounds[name] = WorldLayerBounds((RectTransform)caption.transform, projection);
+        }
+
+        return new JObject
+        {
+            ["owner"] = GlobalObjectId.GetGlobalObjectIdSlow(view).ToString(),
+            ["projectionCanvas"] = GlobalObjectId.GetGlobalObjectIdSlow(projection).ToString(),
+            ["parentCanvas"] = WorldCanvasState(parent),
+            ["ownedCanvas"] = own ? WorldCanvasState(own) : null,
+            ["effectiveOrder"] = own && own.overrideSorting ? own.sortingOrder : parent.sortingOrder,
+            ["parentNativeRenderOrder"] = parent.renderOrder,
+            ["ownedNativeRenderOrder"] = own ? own.renderOrder : -1,
+            ["screenWidth"] = Screen.width,
+            ["screenHeight"] = Screen.height,
+            ["references"] = references,
+            ["heroIds"] = ids,
+            ["screenBounds"] = bounds,
+            ["masks"] = view.GetComponentsInChildren<Mask>(true).Length,
+            ["rectMasks"] = view.GetComponentsInChildren<RectMask2D>(true).Length,
+            ["raycasters"] = view.GetComponentsInChildren<GraphicRaycaster>(true).Length
+        };
+    }
+
+    /// <summary>Describes actual persisted canvas mode, sorting layer and order without changing parent state.</summary>
+    /// <param name="canvas">Actual native canvas reference.</param>
+    /// <returns>Stable canvas identity and rendering settings.</returns>
+    private static JObject WorldCanvasState(Canvas canvas)
+    {
+        return new JObject
+        {
+            ["identity"] = GlobalObjectId.GetGlobalObjectIdSlow(canvas).ToString(),
+            ["name"] = canvas.name,
+            ["renderMode"] = canvas.renderMode.ToString(),
+            ["sortingLayerID"] = canvas.sortingLayerID,
+            ["order"] = canvas.sortingOrder,
+            ["overrideSorting"] = canvas.overrideSorting
+        };
+    }
+
+    /// <summary>Measures current native screen bounds without repositioning or clipping any world caption.</summary>
+    /// <param name="rectangle">Original unchanged rectangle.</param>
+    /// <param name="canvas">Actual explicitly bound coordinate canvas.</param>
+    /// <returns>Screen minimum and maximum x/y coordinates in the current stopped Editor.</returns>
+    private static JArray WorldLayerBounds(RectTransform rectangle, Canvas canvas)
+    {
+        var corners = new Vector3[4];
+        rectangle.GetWorldCorners(corners);
+        var screen = corners.Select(point => RectTransformUtility.WorldToScreenPoint(
+            canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera, point)).ToArray();
+
+        return new JArray(screen.Min(point => point.x), screen.Min(point => point.y),
+            screen.Max(point => point.x), screen.Max(point => point.y));
+    }
+
+    /// <summary>Hashes exact scoped source and native input bytes before an explicit reviewed mutation.</summary>
+    /// <param name="bytes">Actual current file or canonical preview contents.</param>
+    /// <returns>The lowercase immutable input identity.</returns>
+    private static string HashWorldLayer(byte[] bytes)
+    {
+        using (var digest = SHA256.Create())
+        {
+            return BitConverter.ToString(digest.ComputeHash(bytes)).Replace("-", string.Empty).ToLowerInvariant();
+        }
     }
 
     /// <summary>Validates stopped shared-Editor ownership and the explicit independent project identity.</summary>

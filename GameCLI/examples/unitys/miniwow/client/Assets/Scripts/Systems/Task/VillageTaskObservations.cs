@@ -15,11 +15,24 @@ public static class VillageTaskObservations
 
         XPluginUtility.FireEvent(settlement);
 
+        foreach (int buildingId in Config.Excel.homeBuildingConfig.Keys)
+        {
+            var building = new TaskProgressReported
+            {
+                condition = Config.ETaskConditionType.BuildingUpLevelTo,
+                param1 = buildingId,
+                value = village.buildings.Level(buildingId)
+            };
+
+            XPluginUtility.FireEvent(building);
+        }
+
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         foreach (var step in Config.Excel.villageTaskConfig.Values)
         {
             var action = (HomeVillageAction)step.Action;
-            if (action == HomeVillageAction.Craft || action == HomeVillageAction.Heal)
+            if (action == HomeVillageAction.Repair || action == HomeVillageAction.Craft
+                || action == HomeVillageAction.Heal)
                 continue;
 
             var task = Config.Excel.taskConfig[step.ID];

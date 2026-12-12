@@ -2,9 +2,94 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
+/// <summary>Original state animator names shared by state creation and trigger playback.</summary>
+public static class BattleBuffAnimationNames
+{
+    /// <summary>Original normal state trigger.</summary>
+    public const string trigger = "trigger";
+
+    /// <summary>Original SpriteBuff trigger animation.</summary>
+    public const string attack = "attack";
+}
+
 /// <summary>Owns one lane's particles, projectiles and combo appearance without advancing its report.</summary>
 public sealed class BattleLaneEffects : MonoBehaviour
 {
+    /// <summary>One original bullet with its own fire delay and lifetime across parent actions.</summary>
+    private sealed class ProjectileVisual
+    {
+        /// <summary>Frozen original path parameters.</summary>
+        public Config.FightProjectile definition { get; set; }
+
+        /// <summary>Verified original source particle template.</summary>
+        public GameObject prefab { get; set; }
+
+        /// <summary>Current original particle checkout, absent before its fire delay.</summary>
+        public BattleEffectView effect { get; set; }
+
+        /// <summary>Whether this bullet already consumed its one original creation callback.</summary>
+        public bool fired { get; set; }
+
+        /// <summary>Frozen original start.</summary>
+        public Vector3 start { get; set; }
+
+        /// <summary>Original target or team-average endpoint.</summary>
+        public Vector3 end { get; set; }
+
+        /// <summary>Original sampled quadratic control.</summary>
+        public Vector3 control { get; set; }
+
+        /// <summary>Source fire delay including scattered target interval.</summary>
+        public float delay { get; set; }
+
+        /// <summary>Elapsed battle time since the source Fire call.</summary>
+        public float elapsed { get; set; }
+
+        /// <summary>Original caster facing used by particle scale and rotation.</summary>
+        public int direction { get; set; }
+    }
+
+    /// <summary>One source state presentation whose lifetime belongs to a recorded participant and state source.</summary>
+    private sealed class BuffVisual
+    {
+        /// <summary>Actual participant receiving this state.</summary>
+        public int instanceId { get; set; }
+
+        /// <summary>Last recorded state operation and frozen presentation.</summary>
+        public FightBuffChange state { get; set; }
+
+        /// <summary>Original logical model root borrowed while the participant exists.</summary>
+        public Transform root { get; set; }
+
+        /// <summary>Original model-local attachment point.</summary>
+        public Vector3 point { get; set; }
+
+        /// <summary>Unspent original attachment delay in battle seconds.</summary>
+        public float remainingDelay { get; set; }
+
+        /// <summary>Current source particle checkout.</summary>
+        public BattleEffectView effect { get; set; }
+
+        /// <summary>Whether removal owns immediate disposal of this original looping particle.</summary>
+        public bool looping
+        { get; set; }
+
+        /// <summary>Original animator attached to that particle, when supplied by the source.</summary>
+        public Animator animator { get; set; }
+    }
+
+    /// <summary>Original state particle keys paired with native source assets.</summary>
+    [SerializeField]
+    private string[] buffParticleKeys;
+
+    /// <summary>Native original state particle templates in stable key order.</summary>
+    [SerializeField]
+    private GameObject[] buffParticlePrefabs;
+
+    /// <summary>Visual state instances indexed by target, definition and original source identity.</summary>
+    private readonly Dictionary<(int targetId, int buffId, int sourceId), BuffVisual> buffs =
+        new Dictionary<(int targetId, int buffId, int sourceId), BuffVisual>();
+
     /// <summary>Source skill-play identities that require their exact recovered particles.</summary>
     [SerializeField]
     private int[] sourceEffectKeys;
@@ -32,6 +117,9 @@ public sealed class BattleLaneEffects : MonoBehaviour
 
     /// <summary>Original bullet destinations corresponding to the current native projectiles.</summary>
     private readonly List<Vector3> sourceProjectileEnds = new List<Vector3>();
+
+    /// <summary>Frozen bullets retain their source lifetime after the parent action ends.</summary>
+    private readonly List<ProjectileVisual> frozenProjectiles = new List<ProjectileVisual>();
 
     /// <summary>Original playback keys paired with authored effect hierarchies.</summary>
     [SerializeField]
@@ -133,6 +221,21 @@ public sealed class BattleLaneEffects : MonoBehaviour
         }
     }
 
+    /// <summary>Plays a recorded revival on its owner without replacing the outer action's effect selection.</summary>
+    /// <param name="play">Detached original revival choreography.</param>
+    /// <param name="root">Revived character's original logical root, retained as the particle parent.</param>
+    /// <param name="direction">Revived character's original facing.</param>
+    public void PlayRevival(Config.FightPlay play, Transform root, int direction)
+    {
+        int index = System.Array.IndexOf(sourceEffectKeys, play.ID);
+        if (index < 0 || !sourceCastEffects[index])
+            throw new System.InvalidOperationException("A recorded revival is missing its original effect mapping.");
+
+        var particle = SpawnSourceEffect(sourceCastEffects[index], root.localPosition + new Vector3(
+            play.SourceCastX * direction, play.SourceCastY, play.SourceCastZ), direction);
+        particle.transform.SetParent(root, true);
+    }
+
     /// <summary>Creates one source bullet at the caller's exact FireTime and frozen target mount.</summary>
     /// <param name="start">Original lane-local bullet start.</param>
     /// <param name="end">Original lane-local target mount.</param>
@@ -149,6 +252,57 @@ public sealed class BattleLaneEffects : MonoBehaviour
         sourceProjectiles.Add(bullet);
         sourceProjectileStarts.Add(start);
         sourceProjectileEnds.Add(end);
+    }
+
+    /// <summary>Queues original FireTime groups and per-target scattered paths without numerical effects.</summary>
+    /// <param name="definition">Frozen original projectile parameters.</param>
+    /// <param name="start">Original caster position including source start offset.</param>
+    /// <param name="ends">Ordered target mounts including original end offsets.</param>
+    /// <param name="direction">Original caster facing.</param>
+    /// <param name="fireCount">Original FireTime count bounded by the actual effects.</param>
+    public void QueueProjectiles(Config.FightProjectile definition, Vector3 start, Vector3[] ends,
+        int direction, int fireCount)
+    {
+        if (ends.Length == 0)
+            return;
+
+        var prefab = sourceProjectileEffects[sourceEffectIndex];
+        if (!prefab)
+            throw new System.InvalidOperationException("A frozen bullet has no verified original particle.");
+
+        var kind = (BattleProjectileKind)definition.BulletKind;
+        if (kind != BattleProjectileKind.Normal && kind != BattleProjectileKind.Curve
+            && kind != BattleProjectileKind.Scattered)
+            throw new System.InvalidOperationException("Unknown original projectile implementation.");
+
+        for (int shot = 0; shot < fireCount; shot++)
+        {
+            bool reverse = definition.Reverse2 && shot % 2 == 1;
+            int count = kind == BattleProjectileKind.Scattered ? ends.Length : 1;
+            for (int target = 0; target < count; target++)
+            {
+                Vector3 end = kind == BattleProjectileKind.Scattered ? ends[target]
+                    : ends.Aggregate(Vector3.zero, (sum, value) => sum + value) / ends.Length;
+                Vector3 origin = start;
+                if (kind != BattleProjectileKind.Normal)
+                    origin.z = end.z = Mathf.Max(origin.z, end.z);
+                float horizontal = kind == BattleProjectileKind.Scattered
+                    ? Random.Range(definition.PointHMin, definition.PointHMax) : definition.PointHMin;
+                float vertical = kind == BattleProjectileKind.Scattered
+                    ? Random.Range(definition.PointVMin, definition.PointVMax) : definition.PointVMin;
+                frozenProjectiles.Add(new ProjectileVisual {
+                    definition = definition,
+                    prefab = prefab,
+                    start = origin,
+                    end = end,
+                    control = BattleProjectilePath.Control(origin, end, horizontal, vertical, reverse),
+                    direction = direction,
+                    delay = definition.FireTimes[shot] + target * definition.Interval
+                });
+                if (definition.Reverse1)
+                    reverse = !reverse;
+            }
+        }
     }
 
     /// <summary>Samples bullets from the lane's absolute action time without a second action clock.</summary>
@@ -199,10 +353,84 @@ public sealed class BattleLaneEffects : MonoBehaviour
         SpawnEffect(defeatDebris, position, 1);
     }
 
+    /// <summary>Consumes one recorded state operation without running any numerical state logic.</summary>
+    /// <param name="instanceId">Actual target instance from this lane.</param>
+    /// <param name="change">Frozen state operation.</param>
+    /// <param name="root">Original logical model root.</param>
+    /// <param name="point">Original model-local hit point selected by the frozen presentation.</param>
+    public void ChangeBuff(int instanceId, FightBuffChange change, Transform root, Vector3 point)
+    {
+        var key = (instanceId, change.buffId, change.sourceId);
+        buffs.TryGetValue(key, out var visual);
+        if (change.operation == FightBuffOperation.Remove)
+        {
+            if (visual != null && visual.looping && visual.effect)
+                Destroy(visual.effect.gameObject);
+            buffs.Remove(key);
+        }
+        else if (change.operation == FightBuffOperation.Add || change.operation == FightBuffOperation.Refresh)
+        {
+            if (visual == null)
+            {
+                visual = new BuffVisual {
+                    instanceId = instanceId,
+                    state = change,
+                    root = root,
+                    point = point,
+                    remainingDelay = change.presentation != null ? change.presentation.delay : 0
+                };
+
+                buffs.Add(key, visual);
+                if (visual.remainingDelay <= 0)
+                    AttachBuff(visual);
+            }
+            else
+                visual.state = change;
+        }
+        else if (visual != null && visual.animator)
+        {
+            visual.animator.Play(change.presentation != null && change.presentation.playType == 1
+                ? BattleBuffAnimationNames.attack : BattleBuffAnimationNames.trigger);
+        }
+    }
+
+    /// <summary>Reads only the original freeze appearance, independent of numerical turn restrictions.</summary>
+    /// <param name="instanceId">Current lane participant.</param>
+    /// <returns>Whether an attached recorded state freezes this actor's animation.</returns>
+    public bool IsFrozen(int instanceId)
+    {
+        return buffs.Values.Any(visual => visual.instanceId == instanceId && visual.remainingDelay <= 0
+            && visual.state.presentation != null && visual.state.presentation.playType == 2);
+    }
+
+    /// <summary>Releases looping state particles and pending attachments; one-shots finish on the lane clock.</summary>
+    /// <param name="instanceId">Actual participant being retired.</param>
+    public void ClearBuffs(int instanceId)
+    {
+        foreach (var key in buffs.Keys.Where(key => key.targetId == instanceId).ToArray())
+        {
+            var visual = buffs[key];
+            if (visual.looping && visual.effect)
+                Destroy(visual.effect.gameObject);
+            buffs.Remove(key);
+        }
+    }
+
     /// <summary>Advances existing particle lifetime using the original unmultiplied frame delta.</summary>
     /// <param name="elapsed">Original frame delta; each particle already owns the current multiplier.</param>
     public void Tick(float elapsed)
     {
+        AdvanceFrozenProjectiles(elapsed * playbackSpeed);
+        foreach (var visual in buffs.Values)
+        {
+            if (visual.remainingDelay <= 0)
+                continue;
+
+            visual.remainingDelay -= elapsed * playbackSpeed;
+            if (visual.remainingDelay <= 0)
+                AttachBuff(visual);
+        }
+
         for (int index = liveEffects.Count - 1; index >= 0; index--)
         {
             if (liveEffects[index])
@@ -248,11 +476,102 @@ public sealed class BattleLaneEffects : MonoBehaviour
     public void Close()
     {
         EndAction();
+        frozenProjectiles.Clear();
         ClearEncounter();
+        buffs.Clear();
         foreach (var effect in liveEffects)
             if (effect)
                 Destroy(effect.gameObject);
         liveEffects.Clear();
+    }
+
+    /// <summary>Samples original bullet lifetimes independently of the parent action's animation.</summary>
+    /// <param name="delta">Elapsed battle time after the owner's single speed conversion.</param>
+    private void AdvanceFrozenProjectiles(float delta)
+    {
+        for (int index = frozenProjectiles.Count - 1; index >= 0; index--)
+        {
+            var visual = frozenProjectiles[index];
+            var definition = visual.definition;
+            var kind = (BattleProjectileKind)definition.BulletKind;
+            visual.elapsed += delta;
+            float age = visual.elapsed - visual.delay;
+            if (age < 0)
+                continue;
+
+            float lifetime = kind == BattleProjectileKind.Normal
+                ? Mathf.Max(definition.MoveTime, definition.TotalTime) : definition.MoveTime;
+            if (age >= lifetime)
+            {
+                if (visual.effect)
+                    Destroy(visual.effect.gameObject);
+                frozenProjectiles.RemoveAt(index);
+
+                continue;
+            }
+            if (visual.fired && !visual.effect)
+            {
+                frozenProjectiles.RemoveAt(index);
+
+                continue;
+            }
+            if (!visual.fired)
+            {
+                visual.fired = true;
+                visual.effect = SpawnSourceEffect(visual.prefab, visual.start,
+                    kind == BattleProjectileKind.Scattered ? 1 : visual.direction);
+            }
+
+            float progress = definition.MoveTime <= 0 ? 1 : Mathf.Clamp01(age / definition.MoveTime);
+            Vector3 tangent = visual.end - visual.start;
+            Vector3 position;
+            if (kind == BattleProjectileKind.Normal)
+                position = Vector3.Lerp(visual.start, visual.end, 1 - Mathf.Cos(progress * Mathf.PI * .5f));
+            else
+            {
+                position = BattleProjectilePath.Position(visual.start, visual.control, visual.end, progress);
+                tangent = BattleProjectilePath.Direction(visual.start, visual.control, visual.end, progress);
+            }
+            visual.effect.transform.localPosition = position;
+            bool rotate = kind == BattleProjectileKind.Normal ? definition.MoveTime > 0 : definition.Rotate;
+            tangent *= visual.direction;
+            visual.effect.transform.localRotation = rotate
+                ? Quaternion.Euler(0, 0, Mathf.Atan2(tangent.y, tangent.x) * Mathf.Rad2Deg) : Quaternion.identity;
+        }
+    }
+
+    /// <summary>Ports the original delayed state attachment and loop ownership onto the existing effect clock.</summary>
+    /// <param name="visual">Current recorded state presentation.</param>
+    /// <returns>Whether an original particle was attached for this state.</returns>
+    private bool AttachBuff(BuffVisual visual)
+    {
+        var display = visual.state.presentation;
+        if (display == null || string.IsNullOrEmpty(display.particle))
+            return false;
+
+        int index = System.Array.IndexOf(buffParticleKeys, display.particle);
+        if (index < 0 || index >= buffParticlePrefabs.Length || !buffParticlePrefabs[index])
+            throw new System.InvalidOperationException("The recorded state particle is not installed: "
+                + display.particle);
+
+        var instance = Instantiate(buffParticlePrefabs[index], visual.root, false);
+        instance.transform.localPosition = visual.point
+            + new Vector3(display.offsetX, display.offsetY, display.offsetZ);
+        instance.transform.rotation = Quaternion.identity;
+        instance.transform.localScale = new Vector3(visual.instanceId > 0 ? 1 : -1, 1, 1);
+        var particles = instance.GetComponentsInChildren<ParticleSystem>(true);
+        bool looping = particles.Any(particle => particle.main.loop);
+        float lifetime = looping ? 0 : particles.Select(particle => particle.main.duration
+            + particle.main.startDelay.constantMax + particle.main.startLifetime.constantMax).DefaultIfEmpty(0).Max();
+        var playback = instance.AddComponent<BattleEffectView>();
+        playback.Initialize(lifetime, true);
+        playback.SetPlaybackSpeed(playbackSpeed);
+        liveEffects.Add(playback);
+        visual.effect = playback;
+        visual.looping = looping;
+        visual.animator = instance.GetComponent<Animator>();
+
+        return true;
     }
 
     /// <summary>Creates a scoped particle effect using authored modules and the lane clock.</summary>

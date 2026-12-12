@@ -1,0 +1,57 @@
+{
+  "scope": "In-memory planned reference-only mutation and independent gate negatives; no native scene save or Unity execution",
+  "plannedChanges": [
+    {
+      "buildingId": 60003,
+      "viewFileId": 1011108706,
+      "from": {
+        "fileID": 0
+      },
+      "to": {
+        "fileID": 1011108705
+      }
+    },
+    {
+      "buildingId": 60016,
+      "viewFileId": 1389781056,
+      "from": {
+        "fileID": 0
+      },
+      "to": {
+        "fileID": 1389781055
+      }
+    },
+    {
+      "buildingId": 60002,
+      "viewFileId": 1809624333,
+      "from": {
+        "fileID": 0
+      },
+      "to": {
+        "fileID": 1809624332
+      }
+    }
+  ],
+  "negativeCases": [
+    {
+      "case": "still-null",
+      "rejected": true
+    },
+    {
+      "case": "wrong-forge",
+      "rejected": true
+    },
+    {
+      "case": "service-anchor",
+      "rejected": true
+    },
+    {
+      "case": "clock",
+      "rejected": true
+    },
+    {
+      "case": "repair-anchor",
+      "rejected": true
+    }
+  ]
+}

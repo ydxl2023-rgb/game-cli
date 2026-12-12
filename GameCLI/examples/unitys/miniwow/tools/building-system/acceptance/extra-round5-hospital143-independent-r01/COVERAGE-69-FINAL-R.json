@@ -1,0 +1,1112 @@
+{
+  "reviewer": "/root/independent",
+  "utc": "2026-12-12T08:00:01.229157+00:00",
+  "criterionCount": 69,
+  "pass": 69,
+  "failed": [],
+  "unverified": [],
+  "candidate": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BuildingSystem\\acceptance\\extra-round5-hospital143-r01\\manifest.json",
+    "sha256": "ad384e07094c2235462aeb7f910e967ce2ef3c266f7162f5293885d4cdc464b8"
+  },
+  "priorWithAllReferences": {
+    "path": "D:\\sv_client\\miniwow-parallel-building-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\building-system\\acceptance\\extra-round4-final-media-composition-r01\\COVERAGE-69-COMPOSED-R.json",
+    "sha256": "1042c62111aebbf206747f9d259e245eed3cca05373db66bbdb0ed755a809f87"
+  },
+  "evidence": {
+    "path": "D:\\sv_client\\miniwow-parallel-building-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\building-system\\acceptance\\extra-round5-hospital143-independent-r01\\EVIDENCE-INDEX-R.json",
+    "sha256": "524de59a698de5bdb8e585ceadb5ff5d1085e4defe8984d36e3aca691f800f7b"
+  },
+  "criteria": {
+    "P01": {
+      "requirement": "根/产品AGENTS、miniwow-project、完整NEXT-BUILDING及NEXT-PARALLEL、DEVELOPMENT-WORKFLOW、development-rules/README/CONFIGURATION/SYSTEMS/FRAMEWORK/AUTHOR-STYLE及A新增building两技能实际阅读",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Prior scope plus new r08 review, current declared lineage, exclusive grant and exact audit. P01 scheduling-only plan delta independently reconstructed. See checkpoint-and-scope-R.",
+      "priorQualifiedIds": [
+        "PROMPT",
+        "PLAN",
+        "SKILL",
+        "CONVENTIONS",
+        "STATIC",
+        "AUDIO_SOURCE",
+        "IMPORTER_SOURCE"
+      ]
+    },
+    "P02": {
+      "requirement": "源码漂移检查保留原始输出；559文件/196变化stale不刷新；按实际调用方法检查变化",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Prior scope plus new r08 review, current declared lineage, exclusive grant and exact audit. P01 scheduling-only plan delta independently reconstructed. See checkpoint-and-scope-R.",
+      "priorQualifiedIds": [
+        "EARLY",
+        "BASELINE",
+        "CONVENTIONS",
+        "STATIC",
+        "AUDIO_SOURCE",
+        "IMPORTER_SOURCE"
+      ]
+    },
+    "P03": {
+      "requirement": "原方法/实际表→当前目标/框架重载→批准差异→状态/提交点→用例逐项对应",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Prior scope plus new r08 review, current declared lineage, exclusive grant and exact audit. P01 scheduling-only plan delta independently reconstructed. See checkpoint-and-scope-R.",
+      "priorQualifiedIds": [
+        "IMPACT",
+        "CONVENTIONS",
+        "SMOKE_SOURCE",
+        "SOURCE999",
+        "TEXT_SOURCE",
+        "STATIC",
+        "AUDIO_SOURCE",
+        "ANCHOR_POLICY",
+        "ORIGINAL_CONSTRUCT"
+      ]
+    },
+    "P04": {
+      "requirement": "最终共存候选源码/配置/资源/身份全量清单与SHA，前后无漂移；A明确移交R独占直到归还",
+      "status": "PASS",
+      "priorDisposition": "PASS_CURRENT_ROUND4_PROCEDURE",
+      "basis": "Prior scope plus new r08 review, current declared lineage, exclusive grant and exact audit. P01 scheduling-only plan delta independently reconstructed. See checkpoint-and-scope-R.",
+      "priorQualifiedIds": [
+        "R05_RETURN",
+        "R06_RETURN",
+        "CURRENT8934",
+        "AUDIO_NATIVE",
+        "WORLD23_1",
+        "WORLD23_5"
+      ]
+    },
+    "P05": {
+      "requirement": "开跑时最新typed及完整native双镜像/hash，当前注册表逐名称/类型/值相同；历史066保护不得覆盖当前档",
+      "status": "PASS",
+      "priorDisposition": "PASS_CURRENT_ROUND4_PROCEDURE",
+      "basis": "Prior scope plus new r08 review, current declared lineage, exclusive grant and exact audit. P01 scheduling-only plan delta independently reconstructed. See checkpoint-and-scope-R.",
+      "priorQualifiedIds": [
+        "R05_RETURN",
+        "R06_RETURN",
+        "COLD21",
+        "TEXT19",
+        "INN22_JSON",
+        "WORLD23_1",
+        "WORLD23_5"
+      ]
+    },
+    "P06": {
+      "requirement": "每次换档/重启核输入实际加载、配置身份、走帧/视口、页面就绪、top-raycast；失败工具记录不算业务通过",
+      "status": "PASS",
+      "priorDisposition": "EXECUTION_FAILURES_PRESERVED_NOT_PRODUCT_FAILURES_OR_TARGET_PASSES",
+      "basis": "Prior scope plus new r08 review, current declared lineage, exclusive grant and exact audit. P01 scheduling-only plan delta independently reconstructed. See checkpoint-and-scope-R.",
+      "priorQualifiedIds": [
+        "R04",
+        "R05",
+        "R06",
+        "COLD21",
+        "TEXT19",
+        "WORLD23_1",
+        "INN10_SOURCE"
+      ]
+    },
+    "P07": {
+      "requirement": "合法自然输入保留来源与未修改字节；高阶夹具逐字段声明；不补钱/物/通关/任务/种子",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Prior scope plus new r08 review, current declared lineage, exclusive grant and exact audit. P01 scheduling-only plan delta independently reconstructed. See checkpoint-and-scope-R.",
+      "priorQualifiedIds": [
+        "EARLY",
+        "DYNAMIC",
+        "R05",
+        "R06",
+        "IMPACT",
+        "COLD21",
+        "INN22_MD",
+        "WORLD23_1"
+      ]
+    },
+    "P08": {
+      "requirement": "结束先正常停用/持久化，再恢复本轮保护，typed及完整namespace逐值精确一致、无activeBackup、Stopped/unpaused/无transition",
+      "status": "PASS",
+      "priorDisposition": "PASS_CURRENT_ROUND4_PROCEDURE",
+      "basis": "Prior scope plus new r08 review, current declared lineage, exclusive grant and exact audit. P01 scheduling-only plan delta independently reconstructed. See checkpoint-and-scope-R.",
+      "priorQualifiedIds": [
+        "R05_RETURN",
+        "R06_RETURN",
+        "RECOVERY",
+        "COLD21",
+        "TEXT19",
+        "INN22_JSON",
+        "WORLD23_1",
+        "WORLD23_5"
+      ]
+    },
+    "V01": {
+      "requirement": "全39行原tbguildlevel与正式Excel/export逐字段核对，键唯一/连续性/next/max正确",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "ORIGINAL",
+        "EARLY",
+        "AUDIT_CONFIG",
+        "RULES551",
+        "DYNAMIC",
+        "R05",
+        "STATIC",
+        "CONFIG_CURRENT"
+      ]
+    },
+    "V02": {
+      "requirement": "当前N级显示并读取N+1的条件/NeedItem；不把当前级成本用于下一次升级",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "RULES551",
+        "EARLY",
+        "DYNAMIC",
+        "R05",
+        "STATIC",
+        "CONFIG_CURRENT"
+      ]
+    },
+    "V03": {
+      "requirement": "ChapterTask未领与已领分别判定；PassedBoss读唯一通关集合，未知配置拒绝",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "EARLY",
+        "RULES551",
+        "DYNAMIC",
+        "R05",
+        "STATIC",
+        "CONFIG_CURRENT"
+      ]
+    },
+    "V04": {
+      "requirement": "缺料/条件不足真实入口拒绝，整次调用成本/等级/收据/观察不变",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "DYNAMIC",
+        "R04",
+        "REFUSAL_MEDIA",
+        "RULES551",
+        "EARLY",
+        "R05",
+        "STATIC",
+        "CONFIG_CURRENT"
+      ]
+    },
+    "V05": {
+      "requirement": "一条合法完整自然链：前置→村落入口→不足→真实补足→原价升级→真实效果→任务观察→返回重开→完整重启",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "DYNAMIC",
+        "R05",
+        "RULES551",
+        "EARLY",
+        "STATIC",
+        "CONFIG_CURRENT"
+      ]
+    },
+    "V06": {
+      "requirement": "expectedLevel旧确认、连续相同意图最多一次；不跨两级、不二次扣发",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "EARLY",
+        "RULES551",
+        "DYNAMIC",
+        "R05",
+        "STATIC",
+        "CONFIG_CURRENT"
+      ]
+    },
+    "V07": {
+      "requirement": "1级/跨徽章档/38→39/39最高级及缺配置边界；夹具不冒称自然39级",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "RULES551",
+        "R05",
+        "MISSING_MEDIA",
+        "EARLY",
+        "DYNAMIC",
+        "STATIC",
+        "CONFIG_CURRENT"
+      ]
+    },
+    "V08": {
+      "requirement": "实际DeployHero变化到部署页/有效上阵/集结资格；满容量与扩容正确，无复制常量",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "RULES551",
+        "DYNAMIC",
+        "IMPACT",
+        "EARLY",
+        "R05",
+        "STATIC",
+        "CONFIG_CURRENT"
+      ]
+    },
+    "V09": {
+      "requirement": "Tax实际原参数到逐英雄钱包/税单/真实提交收取，税率变化不只显示",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "RULES551",
+        "DYNAMIC",
+        "EARLY",
+        "R05",
+        "STATIC",
+        "CONFIG_CURRENT"
+      ]
+    },
+    "V10": {
+      "requirement": "HeroInitLevel/HeroMaxLevel/SupplyMax/AdventureTeamNum/Goods等稳定输出逐字段可读；未接后继消费者准确标注",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "RULES551",
+        "ORIGINAL",
+        "EARLY",
+        "DYNAMIC",
+        "R05",
+        "STATIC",
+        "CONFIG_CURRENT"
+      ]
+    },
+    "V11": {
+      "requirement": "等级、徽章、村名、解锁说明使用当前真实参数；原静态描述冲突有据记录且UI不误导",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "DYNAMIC",
+        "R05",
+        "MISSING_MEDIA",
+        "RULES551",
+        "EARLY",
+        "STATIC",
+        "CONFIG_CURRENT"
+      ]
+    },
+    "V12": {
+      "requirement": "38个GuildLevelTo原主线引用全参数核对，经通用观察读真实状态，无任务ID完成分支",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "EARLY",
+        "ORIGINAL",
+        "RULES551",
+        "DYNAMIC",
+        "R05",
+        "STATIC",
+        "CONFIG_CURRENT"
+      ]
+    },
+    "B01": {
+      "requirement": "60002/60003/60016各18级、60017/60018各200级的全部454行，连同60005历史行及全489行台账核原表",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "ORIGINAL",
+        "EARLY",
+        "AUDIT_CONFIG",
+        "RULES551",
+        "DYNAMIC",
+        "R05",
+        "STATIC",
+        "CONFIG_CURRENT"
+      ]
+    },
+    "B02": {
+      "requirement": "五建筑原Feature及0级建造/修复入口、开放/未开放、已建重入、缺配置和最高级",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "DYNAMIC",
+        "R05",
+        "MISSING_MEDIA",
+        "R02",
+        "RULES551",
+        "EARLY",
+        "STATIC",
+        "CONFIG_CURRENT"
+      ]
+    },
+    "B03": {
+      "requirement": "ChapterTask条件：未完成/完成未领取/已领取；按原FinishedChapterTasks及当前权威收据契约",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "EARLY",
+        "RULES551",
+        "DYNAMIC",
+        "R05",
+        "STATIC",
+        "CONFIG_CURRENT"
+      ]
+    },
+    "B04": {
+      "requirement": "GuildLevel条件：阈值前/等于/大于，当前村落权威状态",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "EARLY",
+        "RULES551",
+        "DYNAMIC",
+        "R05",
+        "STATIC",
+        "CONFIG_CURRENT"
+      ]
+    },
+    "B05": {
+      "requirement": "MapId条件：实际unlockedAreas集合判定，不由场景可见、等级或猜测推导",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "EARLY",
+        "IMPACT",
+        "RULES551",
+        "DYNAMIC",
+        "R05",
+        "STATIC",
+        "CONFIG_CURRENT"
+      ]
+    },
+    "B06": {
+      "requirement": "PassedBoss条件：未通/已通/其他关通，不伪造区域或通关集合",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "EARLY",
+        "RULES551",
+        "DYNAMIC",
+        "R05",
+        "STATIC",
+        "CONFIG_CURRENT"
+      ]
+    },
+    "B07": {
+      "requirement": "多条件AND全部满足；显示首个未达条件且完整可见；未知类型不默许",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "EARLY",
+        "TEXT_SOURCE",
+        "TEXT_HOLD",
+        "RULES551",
+        "DYNAMIC",
+        "R05",
+        "STATIC",
+        "CONFIG_CURRENT"
+      ]
+    },
+    "B08": {
+      "requirement": "首级/中间跨档/最高级代表，全等级每行next、原BuildingUpCost及BuildSeconds=0精确匹配",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "EARLY",
+        "ORIGINAL",
+        "RULES551",
+        "DYNAMIC",
+        "R05",
+        "STATIC",
+        "CONFIG_CURRENT"
+      ]
+    },
+    "B09": {
+      "requirement": "多项成本/同物品重复成本先聚合、边界刚好/差1/缺键/溢出正确；拒绝整档无部分提交",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "EARLY",
+        "TEXT_SOURCE",
+        "RULES551",
+        "DYNAMIC",
+        "R05",
+        "STATIC",
+        "CONFIG_CURRENT"
+      ]
+    },
+    "B10": {
+      "requirement": "过期expectedLevel/连点重复/取消确认/关闭重开，成功仅一次且不跳级",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "EARLY",
+        "DYNAMIC",
+        "R04",
+        "R05",
+        "RULES551",
+        "STATIC",
+        "CONFIG_CURRENT"
+      ]
+    },
+    "B11": {
+      "requirement": "成本、建筑级别、村落聚合、业务收据及通用观察同一提交点；同次调用整状态证据",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "EARLY",
+        "DYNAMIC",
+        "R05",
+        "RULES551",
+        "STATIC",
+        "CONFIG_CURRENT"
+      ]
+    },
+    "B12": {
+      "requirement": "一条合法建筑自然完整链：前置→世界真实入口→不足→真实购买/产出补足→扣费→级别/效果→观察→重开/完整重启",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "EARLY",
+        "DYNAMIC",
+        "R05",
+        "RULES551",
+        "STATIC",
+        "CONFIG_CURRENT"
+      ]
+    },
+    "B13": {
+      "requirement": "ForgeEffect正常配方集合按新旧级NormalFormula差集；首级previous为空；新增0/1/多项及顺序核原",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "EARLY",
+        "ORIGINAL",
+        "RULES551",
+        "DYNAMIC",
+        "R05",
+        "STATIC",
+        "CONFIG_CURRENT"
+      ]
+    },
+    "B14": {
+      "requirement": "配方真正进入既有制造解锁消费者/稳定契约；未实现完整装备系统不冒称已做",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "EARLY",
+        "IMPACT",
+        "RULES551",
+        "DYNAMIC",
+        "R05",
+        "STATIC",
+        "CONFIG_CURRENT"
+      ]
+    },
+    "B15": {
+      "requirement": "CostEffect PricePercent实际影响旅店/医院原服务价格及取整；真实钱包扣款/收入守恒",
+      "status": "PASS",
+      "priorDisposition": "PARTIAL_SPECIFIC_143_NEWCONSUMER_UNVERIFIED_SCRIPT_WAIT_COVERAGE_OMISSION",
+      "basis": "Original scope plus actual stage3 143 continuation in LEDGER-R. Actual single occupancy and release plus preserved 56-case capacity branches, not a new live three-plus-one queue.",
+      "priorQualifiedIds": [
+        "RULES551",
+        "DYNAMIC",
+        "R06",
+        "INN22_JSON",
+        "INN_HP_SCOPE",
+        "HOSPITAL_PACKET"
+      ]
+    },
+    "B16": {
+      "requirement": "CostEffect CutSeconds真实影响新服务耗时；升级时已付在途服务截止与所有权保留",
+      "status": "PASS",
+      "priorDisposition": "PARTIAL_SPECIFIC_143_NEWCONSUMER_UNVERIFIED_SCRIPT_WAIT_COVERAGE_OMISSION",
+      "basis": "Original scope plus actual stage3 143 continuation in LEDGER-R. Actual single occupancy and release plus preserved 56-case capacity branches, not a new live three-plus-one queue.",
+      "priorQualifiedIds": [
+        "RULES551",
+        "DYNAMIC",
+        "R06",
+        "INN22_JSON",
+        "INN_POWER",
+        "INN_HP_SCOPE",
+        "HOSPITAL_SOURCE",
+        "INN10_SOURCE"
+      ]
+    },
+    "B17": {
+      "requirement": "CostEffect容量实际影响入场/等待/队列，满容量拒绝且不会重置已服务角色",
+      "status": "PASS",
+      "priorDisposition": "PARTIAL_SPECIFIC_143_NEWCONSUMER_UNVERIFIED_SCRIPT_WAIT_COVERAGE_OMISSION",
+      "basis": "Original scope plus actual stage3 143 continuation in LEDGER-R. Actual single occupancy and release plus preserved 56-case capacity branches, not a new live three-plus-one queue.",
+      "priorQualifiedIds": [
+        "CAPACITY",
+        "R04",
+        "IMPACT",
+        "RULES551",
+        "INN_PENDING",
+        "HOSPITAL_PACKET"
+      ]
+    },
+    "B18": {
+      "requirement": "84个BuildingUpLevelTo原主线引用全部走参数化规则；实际建筑ID与level区分，不特判任务",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "EARLY",
+        "ORIGINAL",
+        "RULES551",
+        "DYNAMIC",
+        "R05",
+        "STATIC",
+        "CONFIG_CURRENT"
+      ]
+    },
+    "B19": {
+      "requirement": "旧存档兼容、缺新增字段迁移不增送；已有建筑/物品/收据/HP/通关/区域值保留",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "EARLY",
+        "IMPACT",
+        "R06",
+        "INN22_JSON",
+        "INN_HP_SCOPE",
+        "NONCOUNT",
+        "HOSPITAL_PACKET"
+      ]
+    },
+    "B20": {
+      "requirement": "跨返回Login/重进/完整Stop Play，升级及配方保留、业务系统与场景清理无泄漏",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "EARLY",
+        "DYNAMIC",
+        "R05",
+        "R06",
+        "COLD21",
+        "INN22_JSON",
+        "WORLD23_1",
+        "WORLD23_5"
+      ]
+    },
+    "U01": {
+      "requirement": "原UIBuildingPanel.Refresh：当前/下级、max、首个条件、成本、缺料；内容实体一致，不显示裸未知ID/裁切条件",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_REUSE_PLUS_CURRENT_VISIBLE_2TO3_COST_AND_QUOTES",
+      "basis": "Qualified original UI scope, unaffected by external observer. Added independent real two-segment media for patient 143 entrance, display, removal and return. See media-extra-round5-r01.",
+      "priorQualifiedIds": [
+        "R04",
+        "REFUSAL_MEDIA",
+        "R05",
+        "MISSING_MEDIA",
+        "TEXT_SOURCE",
+        "TEXT16",
+        "TEXT16_MEDIA",
+        "TEXT19",
+        "TEXT19_MEDIA"
+      ]
+    },
+    "U02": {
+      "requirement": "原BuildingProxy Upgrade/Construct→完成通知→ShowUpgradeView；真实确认、成功独立反馈及返回顺序",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_REUSE_PLUS_CURRENT_REAL_UPGRADE_AND_REPAIR_FEEDBACK",
+      "basis": "Qualified original UI scope, unaffected by external observer. Added independent real two-segment media for patient 143 entrance, display, removal and return. See media-extra-round5-r01.",
+      "priorQualifiedIds": [
+        "DYNAMIC",
+        "R05",
+        "NPC_MEDIA1",
+        "NPC_MEDIA2",
+        "EARLY",
+        "OLD_RESULT_MEDIA",
+        "NONCOUNT",
+        "INN10_SOURCE"
+      ]
+    },
+    "U03": {
+      "requirement": "原BaseBuildingController.PlayConstructEffect：5类各自smoke、3秒倒计时/进度、随后ConstructFinish/解锁tips；业务0秒不能省表现",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_COMPOSITION_CURRENT_062_CAPTION_FIX_CLOSED_AT_BOUNDED_SCOPE",
+      "basis": "Qualified original UI scope, unaffected by external observer. Added independent real two-segment media for patient 143 entrance, display, removal and return. See media-extra-round5-r01.",
+      "priorQualifiedIds": [
+        "DYNAMIC",
+        "R02",
+        "SMOKE_SOURCE",
+        "WORLD_REVIEW",
+        "ORIGINAL_CONSTRUCT",
+        "ORIGINAL_MOUNT",
+        "ANCHOR_POLICY",
+        "OLD_NATURAL_MEDIA",
+        "COUNTDOWN23_1",
+        "WORLD15_MEDIA",
+        "WORLD23_MEDIA1",
+        "WORLD23_MEDIA4",
+        "WORLD23_MEDIA5"
+      ]
+    },
+    "U04": {
+      "requirement": "原SwitchModel新资源加载后替换旧模型；正确模型/Shader/依赖/挂点、世界图标和交互位置",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_REUSE_PLUS_CURRENT_HOSPITAL_MODEL_ENTER_ICON",
+      "basis": "Qualified original UI scope, unaffected by external observer. Added independent real two-segment media for patient 143 entrance, display, removal and return. See media-extra-round5-r01.",
+      "priorQualifiedIds": [
+        "DYNAMIC",
+        "R05",
+        "SOURCE999",
+        "WORLD_REVIEW",
+        "NONCOUNT",
+        "AUDIO_NATIVE",
+        "WORLD15_MEDIA",
+        "WORLD23_MEDIA1",
+        "WORLD23_MEDIA2",
+        "WORLD23_MEDIA4"
+      ]
+    },
+    "U05": {
+      "requirement": "原UIShopUpgradeView.OnShow的NormalFormula.Except差集图标/旧新等级与入场；非全量配方伪替代",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Qualified original UI scope, unaffected by external observer. Added independent real two-segment media for patient 143 entrance, display, removal and return. See media-extra-round5-r01.",
+      "priorQualifiedIds": [
+        "EARLY",
+        "DYNAMIC",
+        "WORLD_REVIEW",
+        "OLD_RESULT_MEDIA",
+        "RESULT_UI_REBIND",
+        "RULES551",
+        "STATIC",
+        "COLD21"
+      ]
+    },
+    "U06": {
+      "requirement": "原UIGuildUpgradeView等级图标/上一等级Icons/新UnlockDesc；当前参数差异有记录",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Qualified original UI scope, unaffected by external observer. Added independent real two-segment media for patient 143 entrance, display, removal and return. See media-extra-round5-r01.",
+      "priorQualifiedIds": [
+        "DYNAMIC",
+        "R05",
+        "MISSING_MEDIA",
+        "CONFIG_CURRENT",
+        "STATIC"
+      ]
+    },
+    "U07": {
+      "requirement": "升级effect、音效、世界反馈与账本提交相符；不能截图/纯数字替代动态",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_REUSE_PLUS_CURRENT_VISIBLE_SMOKE_AND_UPGRADE_CUE",
+      "basis": "Qualified original UI scope, unaffected by external observer. Added independent real two-segment media for patient 143 entrance, display, removal and return. See media-extra-round5-r01.",
+      "priorQualifiedIds": [
+        "DYNAMIC",
+        "R05",
+        "WORLD_REVIEW",
+        "AUDIO_SOURCE",
+        "IMPORTER_SOURCE",
+        "AUDIO_NATIVE",
+        "WORLD23_AUDIO2",
+        "WORLD23_AUDIO3",
+        "WORLD23_MEDIA2",
+        "WORLD23_MEDIA3",
+        "NONCOUNT"
+      ]
+    },
+    "U08": {
+      "requirement": "所有入口、关闭、取消、确认真实pointer/top-raycast；弹窗遮挡和返回HUD/摇杆恢复，无穿透",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_OLD_TRUE_PREPAY_CANCEL_PLUS_CURRENT_DEPLOYMENT_RECOVERY",
+      "basis": "Qualified original UI scope, unaffected by external observer. Added independent real two-segment media for patient 143 entrance, display, removal and return. See media-extra-round5-r01.",
+      "priorQualifiedIds": [
+        "DYNAMIC",
+        "R04",
+        "R05",
+        "REFUSAL_MEDIA",
+        "NPC_MEDIA1",
+        "NPC_MEDIA2",
+        "COLD21",
+        "TEXT19_MEDIA",
+        "NONCOUNT",
+        "INN10_SOURCE"
+      ]
+    },
+    "U09": {
+      "requirement": "同状态连续Invalidate无二次业务/入场/订阅；关开只响应一次",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_REUSE_PLUS_CURRENT_DEPLOYMENT_CLOSE_AND_HOSPITAL_REOPEN",
+      "basis": "Qualified original UI scope, unaffected by external observer. Added independent real two-segment media for patient 143 entrance, display, removal and return. See media-extra-round5-r01.",
+      "priorQualifiedIds": [
+        "EARLY",
+        "R05",
+        "MISSING_MEDIA",
+        "INN_PENDING",
+        "PENDING_UI_REBIND",
+        "TEXT16",
+        "TEXT19",
+        "COLD21"
+      ]
+    },
+    "U10": {
+      "requirement": "1080×1920及2400代表安全区真实操作；2160/2340几何；长条件/多项成本/配方列表不遮挡或变形",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Qualified original UI scope, unaffected by external observer. Added independent real two-segment media for patient 143 entrance, display, removal and return. See media-extra-round5-r01.",
+      "priorQualifiedIds": [
+        "DYNAMIC",
+        "R05",
+        "MISSING_MEDIA",
+        "TEXT_HOLD",
+        "TEXT16",
+        "TEXT16_MEDIA",
+        "TEXT19",
+        "TEXT19_MEDIA"
+      ]
+    },
+    "U11": {
+      "requirement": "每段实操复用begin/end_recording，固定尺寸贴实际Game矩形；动态尺寸连续片按workflow§6允许留边保完整视口；源视频/PTS/哈希/候选/输入/日志偏移闭合",
+      "status": "PASS",
+      "priorDisposition": "PASS_CURRENT_DIRECT_ORIGINAL_MP4_PTS_METADATA",
+      "basis": "Qualified original UI scope, unaffected by external observer. Added independent real two-segment media for patient 143 entrance, display, removal and return. See media-extra-round5-r01.",
+      "priorQualifiedIds": [
+        "DYNAMIC",
+        "R05",
+        "R06",
+        "NPC_MEDIA1",
+        "NPC_MEDIA2",
+        "MISSING_MEDIA",
+        "INN_MEDIA1",
+        "INN_MEDIA2",
+        "COLD21",
+        "COLD21_MEDIA",
+        "TEXT19_MEDIA",
+        "WORLD15_MEDIA",
+        "WORLD23_MEDIA1",
+        "WORLD23_MEDIA5"
+      ]
+    },
+    "U12": {
+      "requirement": "每独立媒体批次新无完整历史Agent，读analyze-video，先scan聚合/索引再inspect疑点；失败与未验明确，未变证据有据复用",
+      "status": "PASS",
+      "priorDisposition": "PASS_SEPARATE_INDEPENDENT_FRESH_MEDIA_PROCEDURE_BOUNDED_TARGETS",
+      "basis": "Qualified original UI scope, unaffected by external observer. Added independent real two-segment media for patient 143 entrance, display, removal and return. See media-extra-round5-r01.",
+      "priorQualifiedIds": [
+        "REFUSAL_MEDIA",
+        "NPC_MEDIA1",
+        "NPC_MEDIA2",
+        "MISSING_MEDIA",
+        "INN_MEDIA1",
+        "INN_MEDIA2",
+        "COLD21_MEDIA",
+        "TEXT19_MEDIA",
+        "OLD_RESULT_MEDIA",
+        "WORLD23_MEDIA1",
+        "WORLD23_MEDIA5"
+      ]
+    },
+    "U13": {
+      "requirement": "取消/返回/系统停用中清理模型、effect、弹窗、订阅和迟到资源；无旧页面重开",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_CLEANUP_REUSE_PLUS_CURRENT_ORDINARY_CLOSE_RETURN",
+      "basis": "Qualified original UI scope, unaffected by external observer. Added independent real two-segment media for patient 143 entrance, display, removal and return. See media-extra-round5-r01.",
+      "priorQualifiedIds": [
+        "R05",
+        "MISSING_MEDIA",
+        "R06",
+        "WORLD_REVIEW",
+        "COLD21",
+        "INN_PENDING",
+        "WORLD23_1",
+        "WORLD23_3",
+        "WORLD23_5",
+        "AUDIO_NATIVE"
+      ]
+    },
+    "C01": {
+      "requirement": "当前全Assets/Scripts code verify及architecture，规则版本/SHA、排除项/静态覆盖边界原始输出",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_STATIC_NATIVE_DELTA_REUSE_CURRENT_EDITOR_SOURCE_AND_MAPPING_LINKED",
+      "basis": "Exact previous qualified review plus 318 / 382 current-source hash checks, retained formal compile with identical assemblies and current Console0.",
+      "priorQualifiedIds": [
+        "CONVENTIONS",
+        "CODE",
+        "ARCH",
+        "STATIC",
+        "CONFIG_CURRENT",
+        "CURRENT_CODE",
+        "CURRENT_ARCH",
+        "AUDIO_SOURCE",
+        "IMPORTER_SOURCE",
+        "AUDIO_NATIVE"
+      ]
+    },
+    "C02": {
+      "requirement": "参考development实际方法和目标Entity/UIWidget/UISystem/列表/资源重载成功调用逐项核对，不新造重复框架",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact previous qualified review plus 318 / 382 current-source hash checks, retained formal compile with identical assemblies and current Console0.",
+      "priorQualifiedIds": [
+        "CONVENTIONS",
+        "IMPACT",
+        "SMOKE_SOURCE",
+        "TEXT_SOURCE",
+        "STATIC",
+        "CONFIG_CURRENT",
+        "CURRENT_CODE",
+        "CURRENT_ARCH",
+        "AUDIO_SOURCE",
+        "IMPORTER_SOURCE",
+        "AUDIO_NATIVE"
+      ]
+    },
+    "C03": {
+      "requirement": "Entity封装规则/私有集合/快照复制；System仅流程事件，Widget持VM；业务系统无直接具体互引",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact previous qualified review plus 318 / 382 current-source hash checks, retained formal compile with identical assemblies and current Console0.",
+      "priorQualifiedIds": [
+        "CONVENTIONS",
+        "EARLY",
+        "IMPACT",
+        "STATIC",
+        "CONFIG_CURRENT",
+        "CURRENT_CODE",
+        "CURRENT_ARCH",
+        "AUDIO_SOURCE",
+        "IMPORTER_SOURCE",
+        "AUDIO_NATIVE"
+      ]
+    },
+    "C04": {
+      "requirement": "UI请求定义主UI文件、Req命名、每次新建、UIWidget.Send/Post时序、具名订阅/成对取消",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact previous qualified review plus 318 / 382 current-source hash checks, retained formal compile with identical assemblies and current Console0.",
+      "priorQualifiedIds": [
+        "CONVENTIONS",
+        "REQUEST_TINY",
+        "STATIC",
+        "CONFIG_CURRENT",
+        "CURRENT_CODE",
+        "CURRENT_ARCH",
+        "AUDIO_SOURCE",
+        "IMPORTER_SOURCE",
+        "AUDIO_NATIVE"
+      ]
+    },
+    "C05": {
+      "requirement": "无多余generation/ready/防御镜像；OpenWidget显式回调与活动判断、CloseWidget局部Type数组",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact previous qualified review plus 318 / 382 current-source hash checks, retained formal compile with identical assemblies and current Console0.",
+      "priorQualifiedIds": [
+        "CONVENTIONS",
+        "SOURCE999",
+        "TEXT_SOURCE",
+        "STATIC",
+        "COLD21",
+        "INN_PENDING",
+        "WORLD23_3",
+        "WORLD23_5"
+      ]
+    },
+    "C06": {
+      "requirement": "成员顺序、camelCase/私有字段、Binding独行、英文XML、120列、OX032/033/034与空行人工复核",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_STATIC_NATIVE_DELTA_REUSE_CURRENT_EDITOR_SOURCE_AND_MAPPING_LINKED",
+      "basis": "Exact previous qualified review plus 318 / 382 current-source hash checks, retained formal compile with identical assemblies and current Console0.",
+      "priorQualifiedIds": [
+        "CONVENTIONS",
+        "REQUEST_TINY",
+        "STATIC",
+        "CONFIG_CURRENT",
+        "CURRENT_CODE",
+        "CURRENT_ARCH",
+        "AUDIO_SOURCE",
+        "IMPORTER_SOURCE",
+        "AUDIO_NATIVE"
+      ]
+    },
+    "C07": {
+      "requirement": "正式源Excel先dry-run后写/导出，稳定数字ID/语言NumID，生成物不手写、既有翻译及GUID保留",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact previous qualified review plus 318 / 382 current-source hash checks, retained formal compile with identical assemblies and current Console0.",
+      "priorQualifiedIds": [
+        "ORIGINAL",
+        "EARLY",
+        "AUDIT_CONFIG",
+        "STATIC",
+        "CONFIG_CURRENT",
+        "CURRENT_CODE",
+        "CURRENT_ARCH",
+        "AUDIO_SOURCE",
+        "IMPORTER_SOURCE",
+        "AUDIO_NATIVE"
+      ]
+    },
+    "C08": {
+      "requirement": "prefab/Metadata/序列化引用及Inspector实际选择检查，组件非空且正确；正式工具记录，禁止YAML拼接",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_STATIC_NATIVE_DELTA_REUSE_CURRENT_EDITOR_SOURCE_AND_MAPPING_LINKED",
+      "basis": "Exact previous qualified review plus 318 / 382 current-source hash checks, retained formal compile with identical assemblies and current Console0.",
+      "priorQualifiedIds": [
+        "SOURCE999",
+        "R05",
+        "MISSING_MEDIA",
+        "TEXT_SOURCE",
+        "STATIC",
+        "PLACEMENT_NATIVE",
+        "AUDIO_NATIVE",
+        "PENDING_UI_REBIND",
+        "TEXT19"
+      ]
+    },
+    "C09": {
+      "requirement": "Unity实际编译/Console0错，Assets/Editor与共享GamePlugin依赖纳入，不能仅离线DLL证明",
+      "status": "PASS",
+      "priorDisposition": "PASS_CURRENT_FORMAL_COMPILE_AND_ACTUAL_CONSOLE0",
+      "basis": "Exact previous qualified review plus 318 / 382 current-source hash checks, retained formal compile with identical assemblies and current Console0.",
+      "priorQualifiedIds": [
+        "COMPILE",
+        "R05_RETURN",
+        "R06_RETURN",
+        "CURRENT_COMPILE",
+        "CURRENT_CHECKS",
+        "COLD21",
+        "TEXT19",
+        "INN22_JSON",
+        "WORLD23_1",
+        "WORLD23_5"
+      ]
+    },
+    "C10": {
+      "requirement": "所有新增层次/字段/catch有真实需求，原作直接Try/bool/out结构人工审阅；无任务ID特判/补值作弊",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact previous qualified review plus 318 / 382 current-source hash checks, retained formal compile with identical assemblies and current Console0.",
+      "priorQualifiedIds": [
+        "CONVENTIONS",
+        "EARLY",
+        "IMPACT",
+        "STATIC",
+        "CONFIG_CURRENT",
+        "CURRENT_CODE",
+        "CURRENT_ARCH",
+        "AUDIO_SOURCE",
+        "IMPORTER_SOURCE",
+        "AUDIO_NATIVE"
+      ]
+    },
+    "J01": {
+      "requirement": "最终实际A+B共存候选，部署上限/税率→固定及现随机副本真实资格/结算；唯一Snapshot/Commit",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_CURRENT_A_REQUIRED_COEXISTENCE_RECOVERY_PLUS_UNCHANGED_OLD_SCOPE",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "RULES551",
+        "DYNAMIC",
+        "IMPACT",
+        "R05",
+        "STATIC",
+        "EARLY"
+      ]
+    },
+    "J02": {
+      "requirement": "早期自然101004入口→六成员集结→冻结战报→实际播放→获胜/首奖/收据→回城→完整重启",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "BASELINE",
+        "EARLY",
+        "RULES551",
+        "IMPACT",
+        "STATIC"
+      ]
+    },
+    "J03": {
+      "requirement": "旅店与医院各升级后真实价格/减时/容量、已付服务/排队/实际HP保留",
+      "status": "PASS",
+      "priorDisposition": "PARTIAL_SPECIFIC_143_NEWCONSUMER_UNVERIFIED_SCRIPT_WAIT_COVERAGE_OMISSION",
+      "basis": "Original scope plus actual stage3 143 continuation in LEDGER-R. Actual single occupancy and release plus preserved 56-case capacity branches, not a new live three-plus-one queue.",
+      "priorQualifiedIds": [
+        "RULES551",
+        "DYNAMIC",
+        "CAPACITY",
+        "R06",
+        "IMPACT",
+        "INN22_JSON",
+        "INN_POWER",
+        "INN_PENDING",
+        "INN_HP_SCOPE",
+        "HOSPITAL_PACKET",
+        "INN10_SOURCE"
+      ]
+    },
+    "J04": {
+      "requirement": "60005墓地原066建造/死亡/免费及付费复活回归，实际HP与所有权不被副本结果覆盖",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "IMPACT",
+        "RULES551",
+        "NONCOUNT",
+        "INN_HP_SCOPE"
+      ]
+    },
+    "J05": {
+      "requirement": "066探索门槛、唯一unlockedAreas、日期/通关、整数HP及恢复；复用未变证据须注明最终差异依据",
+      "status": "PASS",
+      "priorDisposition": "QUALIFIED_EVIDENCE_UNCHANGED_SCOPE_RETAINED",
+      "basis": "Exact qualified scope inherited unchanged from previous composite and its linked deltas.",
+      "priorQualifiedIds": [
+        "IMPACT",
+        "RULES551",
+        "R06",
+        "NONCOUNT",
+        "INN_HP_SCOPE"
+      ]
+    },
+    "J06": {
+      "requirement": "最终哈希、原始CLI/账本/视频索引、缺陷及影响复验、三签、原档恢复、后继接口完整",
+      "status": "PASS",
+      "priorDisposition": "WITHHELD_WHOLE_MW067_NEWCONSUMER_UNVERIFIED_EXTRA_ROUND_ENDED",
+      "basis": "Final candidate, evidence index, signed scope, prior consumer contracts and original restoration linked in FINAL-SIGNATURES-R.",
+      "priorQualifiedIds": [
+        "R05_RETURN",
+        "R06_RETURN",
+        "IMPACT",
+        "CURRENT8934",
+        "CURRENT_CHECKS",
+        "STATIC",
+        "INN_HP_SCOPE",
+        "WORLD23_1",
+        "WORLD23_5"
+      ]
+    }
+  }
+}

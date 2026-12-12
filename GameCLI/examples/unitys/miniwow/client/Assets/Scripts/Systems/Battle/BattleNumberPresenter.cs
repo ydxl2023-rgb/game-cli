@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Oathx.Widget;
 using UnityEngine;
 
 /// <summary>Available native components supported by the current recorded report format.</summary>
@@ -14,7 +15,16 @@ public enum BattleNumberKind
     /// <summary>Original static skill-name component with independent background and title opacity.</summary>
     SkillName,
     /// <summary>Original beneficial buff component for the current local self-skill report.</summary>
-    BeneficialBuff
+    BeneficialBuff,
+
+    /// <summary>Original image-based block controller page.</summary>
+    Block,
+
+    /// <summary>Original image-based combo controller page.</summary>
+    Combo,
+
+    /// <summary>Original image-based counter controller page.</summary>
+    Counter
 }
 
 /// <summary>Owns source-style FIFO component pools and asynchronous projection for one fight page.</summary>
@@ -38,8 +48,35 @@ public sealed class BattleNumberPresenter : MonoBehaviour
     /// <summary>Original beneficial buff title and motion template.</summary>
     [SerializeField] private BattleNumberIndicator beneficialBuff;
 
+    /// <summary>Original block component sharing the original common-title motion.</summary>
+    [SerializeField]
+    private BattleNumberIndicator block;
+
+    /// <summary>Original combo component sharing the original common-title motion.</summary>
+    [SerializeField]
+    private BattleNumberIndicator combo;
+
+    /// <summary>Original counter component sharing the original common-title motion.</summary>
+    [SerializeField]
+    private BattleNumberIndicator counter;
+
     /// <summary>Original page-owned projected character attribute component.</summary>
     [SerializeField] private BattleHealthIndicator healthTemplate;
+
+    /// <summary>Stable original icon paths frozen into state display snapshots.</summary>
+    [SerializeField]
+    private string[] buffIconPaths;
+
+    /// <summary>Original padded state sprites paired with the stable source paths.</summary>
+    [SerializeField]
+    private Sprite[] buffIconSprites;
+
+    /// <summary>Original fourth-slot overflow icon from BuffIcon.</summary>
+    [SerializeField]
+    private Sprite buffOverflowIcon;
+
+    /// <summary>Actual character awaiting the current asynchronous state-detail page load.</summary>
+    private BattleHealthIndicator pendingBuffDetails;
 
     /// <summary>Original attribute component FIFO shared only within this fight page.</summary>
     private readonly Queue<BattleHealthIndicator> idleHealth = new Queue<BattleHealthIndicator>();
@@ -69,6 +106,18 @@ public sealed class BattleNumberPresenter : MonoBehaviour
             StartCoroutine(ShowComponent(kind, value, camera, surface, worldPosition));
     }
 
+    /// <summary>Queues the original state title component with the frozen source type, color and size.</summary>
+    /// <param name="style">Frozen original title presentation.</param>
+    /// <param name="camera">Current room camera.</param>
+    /// <param name="surface">Actual displayed room rectangle.</param>
+    /// <param name="worldPosition">Original target hit-point position.</param>
+    public void ShowBuff(FightBuffPresentation style, Camera camera, RectTransform surface, Vector3 worldPosition)
+    {
+        if (isActiveAndEnabled)
+            StartCoroutine(ShowComponent(BattleNumberKind.BeneficialBuff, style.label,
+                camera, surface, worldPosition, style));
+    }
+
     /// <summary>Acquires the original attribute component after this room's models are ready.</summary>
     /// <param name="camera">Current room camera.</param>
     /// <param name="surface">Current displayed room rectangle.</param>
@@ -92,6 +141,7 @@ public sealed class BattleNumberPresenter : MonoBehaviour
         }
         component.transform.SetAsLastSibling();
         component.Attach(camera, surface, root, point, participant.health, maximum, hero, elite);
+        component.BindBuffs(this);
 
         return component;
     }
@@ -112,6 +162,9 @@ public sealed class BattleNumberPresenter : MonoBehaviour
     /// <summary>Retires all presentation work without changing report data or battle state.</summary>
     public void Clear()
     {
+        if (pendingBuffDetails)
+            CloseBuffDetails(pendingBuffDetails);
+
         StopAllCoroutines();
         foreach (var item in instances)
             if (item)
@@ -131,6 +184,100 @@ public sealed class BattleNumberPresenter : MonoBehaviour
         healthInstances.Clear();
         idleHealth.Clear();
         collectionTime = 0;
+    }
+
+    /// <summary>Resolves a frozen original state icon using the explicitly installed page catalog.</summary>
+    /// <param name="path">Stable original resource path captured with this report.</param>
+    /// <returns>The native source sprite for that exact identity.</returns>
+    internal Sprite FindBuffIcon(string path)
+    {
+        int index = System.Array.IndexOf(buffIconPaths, path);
+        if (index < 0 || index >= buffIconSprites.Length || !buffIconSprites[index])
+            throw new System.InvalidOperationException("The recorded state icon is not installed: " + path);
+
+        return buffIconSprites[index];
+    }
+
+    /// <summary>Reads the source fourth-slot overflow artwork.</summary>
+    /// <returns>The explicitly installed original overflow icon.</returns>
+    internal Sprite BuffOverflowIcon()
+    {
+        if (!buffOverflowIcon)
+            throw new System.InvalidOperationException("The original state overflow icon is not installed.");
+
+        return buffOverflowIcon;
+    }
+
+    /// <summary>Opens the source read-only popup for a currently visible character component.</summary>
+    /// <param name="owner">Actual clicked health component.</param>
+    /// <returns>Whether the page request or current-page refresh was accepted.</returns>
+    internal bool OpenBuffDetails(BattleHealthIndicator owner)
+    {
+        if (!isActiveAndEnabled || !owner.CanInspectBuffs())
+            return false;
+
+        if (UISystem.GetSingleton().TryGetWidget<UIBattleBuffDetails>(out var current))
+        {
+            current.Invalidate(owner, owner.CaptureBuffs());
+            current.Place(owner.transform.TransformPoint(new Vector3(90, 90, 0)));
+
+            return true;
+        }
+
+        if (pendingBuffDetails)
+            CloseBuffDetails(pendingBuffDetails);
+        pendingBuffDetails = owner;
+
+        UISystem.GetSingleton().OpenWidget<UIBattleBuffDetails>(OnOpened);
+
+        return true;
+
+        /// <summary>Consumes the current real component intent after the shared loader completes.</summary>
+        /// <param name="widget">Loaded source detail page.</param>
+        void OnOpened(UIBattleBuffDetails widget)
+        {
+            if (widget)
+            {
+                if (ReferenceEquals(pendingBuffDetails, owner) && owner && owner.CanInspectBuffs())
+                {
+                    pendingBuffDetails = null;
+                    widget.Invalidate(owner, owner.CaptureBuffs());
+                    widget.Place(owner.transform.TransformPoint(new Vector3(90, 90, 0)));
+                }
+            }
+        }
+    }
+
+    /// <summary>Refreshes only the detail page belonging to the changed current component.</summary>
+    /// <param name="owner">Actual changed component.</param>
+    /// <param name="states">Source-visible states after the recorded operation.</param>
+    internal void RefreshBuffDetails(BattleHealthIndicator owner, FightBuffChange[] states)
+    {
+        if (UISystem.GetSingleton().TryGetWidget<UIBattleBuffDetails>(out var widget) && widget.IsFor(owner))
+            widget.Invalidate(owner, states);
+    }
+
+    /// <summary>Closes the source detail page on movement, death, release or pending-load cancellation.</summary>
+    /// <param name="owner">Actual component relinquishing its detail presentation.</param>
+    /// <returns>Whether this owner had a pending or visible detail page to close.</returns>
+    internal bool CloseBuffDetails(BattleHealthIndicator owner)
+    {
+        bool pending = ReferenceEquals(pendingBuffDetails, owner);
+        bool visible = UISystem.GetSingleton().TryGetWidget<UIBattleBuffDetails>(out var widget)
+            && widget.IsFor(owner);
+        if (!pending && !visible)
+            return false;
+
+        if (pending)
+            pendingBuffDetails = null;
+
+        System.Type[] widgets = new System.Type[] {
+            typeof(UIBattleBuffDetails)
+        };
+
+        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
+
+        return true;
     }
 
     /// <summary>Collects one excess idle component per source pool every two UI seconds.</summary>
@@ -167,9 +314,10 @@ public sealed class BattleNumberPresenter : MonoBehaviour
     /// <param name="camera">Current room projection camera.</param>
     /// <param name="surface">Current room display rectangle.</param>
     /// <param name="worldPosition">Frozen birth position.</param>
+    /// <param name="style">Optional original state title overrides, absent for legacy title use.</param>
     /// <returns>Source component-acquisition continuations.</returns>
     private IEnumerator ShowComponent(BattleNumberKind kind, string value, Camera camera,
-        RectTransform surface, Vector3 worldPosition)
+        RectTransform surface, Vector3 worldPosition, FightBuffPresentation style = null)
     {
         yield return null;
         if (!camera || !surface)
@@ -201,7 +349,7 @@ public sealed class BattleNumberPresenter : MonoBehaviour
         {
             if (this && isActiveAndEnabled && instances.Contains(item))
                 StartCoroutine(ReturnComponent(queue, item));
-        });
+        }, style);
     }
 
     /// <summary>Hides immediately but defers FIFO availability like the source MTimers removal.</summary>
@@ -237,6 +385,9 @@ public sealed class BattleNumberPresenter : MonoBehaviour
             case BattleNumberKind.Dodge: return dodge;
             case BattleNumberKind.SkillName: return skillName;
             case BattleNumberKind.BeneficialBuff: return beneficialBuff;
+            case BattleNumberKind.Block: return block;
+            case BattleNumberKind.Combo: return combo;
+            case BattleNumberKind.Counter: return counter;
             default: throw new System.ArgumentOutOfRangeException(nameof(kind));
         }
     }

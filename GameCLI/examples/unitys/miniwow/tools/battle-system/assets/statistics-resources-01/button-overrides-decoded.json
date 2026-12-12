@@ -1,0 +1,112 @@
+{
+  "fields": [
+    "title",
+    "selectedTitle",
+    "icon",
+    "selectedIcon"
+  ],
+  "rows": [
+    {
+      "component": "OverviewTeamCom",
+      "child": "DetailBtn",
+      "id": "n82_gbud",
+      "values": [
+        null,
+        null,
+        "ui://g1d8o2bxsp6dbk34pc",
+        null
+      ],
+      "sourcePackage": "e7vj4cmj"
+    },
+    {
+      "component": "TeamSettleCom",
+      "child": "statisticBtn",
+      "id": "n72_sp6d",
+      "values": [
+        null,
+        null,
+        "ui://g1d8o2bxsp6dbk34pc",
+        null
+      ],
+      "sourcePackage": "e7vj4cmj"
+    },
+    {
+      "component": "GroupBattleOverviewPage",
+      "child": "ReturnBtn",
+      "id": "n104_gbud",
+      "values": [
+        "返回村庄",
+        null,
+        null,
+        null
+      ],
+      "sourcePackage": "e7vj4cmj"
+    },
+    {
+      "component": "GroupBattleOverviewPage",
+      "child": "ReturnBtn2",
+      "id": "n109_10fy4",
+      "values": [
+        "返回村庄",
+        null,
+        null,
+        null
+      ],
+      "sourcePackage": "e7vj4cmj"
+    },
+    {
+      "component": "GroupBattleOverviewPage",
+      "child": "TryBtn",
+      "id": "n105_gbud",
+      "values": [
+        "再次尝试",
+        null,
+        null,
+        null
+      ],
+      "sourcePackage": "e7vj4cmj"
+    },
+    {
+      "component": "GroupBattleOverviewPage",
+      "child": "NextBtn",
+      "id": "n108_oaew",
+      "values": [
+        "下一关",
+        null,
+        null,
+        null
+      ],
+      "sourcePackage": "e7vj4cmj"
+    },
+    {
+      "component": "BattleDataStatisticPage",
+      "child": "closeBtn",
+      "id": "n6_sp6d",
+      "values": [
+        null,
+        null,
+        "ui://g1d8o2bxq2mybk3406",
+        null
+      ],
+      "sourcePackage": "4roaginu"
+    }
+  ],
+  "packages": [
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\extracted-resources\\assets\\data\\ui\\atlas\\common\\common_fui.bytes",
+      "sha256": "0224d5e27c5834aa0f0c72c6d5aeb031e75a800137bfc93734bae16229838202"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\extracted-resources\\assets\\data\\ui\\atlas\\groupbattle\\groupbattle_fui.bytes",
+      "sha256": "eda99eeb4a59c3673af762d5a4c9825ff4d8ce3bed8aca379213a8c53847015a"
+    },
+    {
+      "path": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\config\\recovery\\extracted-resources\\assets\\data\\ui\\atlas\\dungeon\\dungeon_fui.bytes",
+      "sha256": "57e21c7bbc074b81fec5ee1b309f8387a4119a6a6eb07a62dd045c57f6df593a"
+    }
+  ],
+  "reader": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\opening\\audit_original_ui.py",
+  "readerSha256": "1efa22e6015d42cc0bfeba647ede316bf46090e7ee8cf61e7954d7ae20b164d9",
+  "readOnlyOriginal": true,
+  "native": false
+}

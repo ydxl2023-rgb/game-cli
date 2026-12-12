@@ -335,6 +335,9 @@ public static class MiniwowGrowthBattleSetup
                 return dryRun ? MiniwowBuildingGrowthSetup.PreviewUi()
                     : MiniwowBuildingGrowthSetup.ApplyUi((string)input["forgeHash"],
                         (string)input["resultHash"], (string)input["entryHash"]);
+            case "building-upgrade-placement":
+                return dryRun ? MiniwowBuildingGrowthSetup.PreviewUi()
+                    : MiniwowBuildingGrowthSetup.ApplyForgeUpgradePlacement((string)input["forgeHash"]);
             case "building-cost":
                 return dryRun ? MiniwowBuildingGrowthSetup.PreviewUi()
                     : MiniwowBuildingGrowthSetup.ApplyForgeCost((string)input["forgeHash"]);

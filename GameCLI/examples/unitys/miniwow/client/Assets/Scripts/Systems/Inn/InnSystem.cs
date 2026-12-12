@@ -153,6 +153,13 @@ public sealed class InnSystem : RuntimeSystem
             return;
         }
 
+        if (home.village.buildings.Level(60017) == 0)
+        {
+            XPluginUtility.FireEvent(new BuildingRepairOpenRequested { buildingId = 60017, guide = message.guide });
+
+            return;
+        }
+
         OpenInn(message);
     }
 
@@ -240,11 +247,13 @@ public sealed class InnSystem : RuntimeSystem
             CloseInn();
     }
 
-    /// <summary>Commits the first construction.</summary>
+    /// <summary>Returns a legacy unbuilt-page click to the original nearby repair confirmation.</summary>
     /// <param name="message">Explicit repair intention.</param>
     private void OnRepair(ReqInnRepair message)
     {
-        Execute(InnAction.Repair, Config.Excel.TEXT_INN_REPAIRED, Config.Excel.TEXT_INN_NO_GOLD);
+        CloseInn();
+
+        XPluginUtility.FireEvent(new BuildingRepairOpenRequested { buildingId = 60017 });
     }
 
     /// <summary>Plays the original consumable upgrade feedback only for a committed inn level.</summary>

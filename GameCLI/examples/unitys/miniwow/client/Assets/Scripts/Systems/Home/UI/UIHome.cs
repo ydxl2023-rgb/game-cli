@@ -13,7 +13,12 @@ public sealed class ReqHomeSettlement : UIRequestEvent { }
 public sealed class ReqHomeSettlementClose : UIRequestEvent { }
 
 /// <summary>Requests the configured village upgrade transaction.</summary>
-public sealed class ReqHomeSettlementUpgrade : UIRequestEvent { }
+public sealed class ReqHomeSettlementUpgrade : UIRequestEvent
+{
+    /// <summary>Village level displayed when the player confirmed the upgrade.</summary>
+    public int expectedLevel
+    { get; set; }
+}
 
 /// <summary>Closes the original village promotion result.</summary>
 public sealed class ReqHomeSettlementResultClose : UIRequestEvent { }

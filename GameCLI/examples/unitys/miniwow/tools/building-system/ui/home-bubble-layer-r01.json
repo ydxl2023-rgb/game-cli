@@ -1,0 +1,57 @@
+{
+  "scope": "Single Inn native author original layer correction; no Runtime/WorldSetup/r02 files modified",
+  "productFiles": [
+    {
+      "path": "client/Assets/Editor/MiniwowInnSystemSetup.cs",
+      "sha256": "c9d9e72d1ab7a8b15216fe1ed033587fb171d56b5f38f6ffe0bda51757c733fc",
+      "mainBaseSHA256": "d1cdb94f2d0d68759c0365e75080ef6a3b739e2ff318cd013fb8d0e7517fc32d"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "tools/building-system/ui/home-bubble-layer-source-r01.json",
+      "sha256": "f6865576668adbd899838b756810604e08eb7ffc9c44ddad85d340abd5d57b2b"
+    },
+    {
+      "path": "tools/building-system/ui/review_home_bubble_layer_source.py",
+      "sha256": "6e5ea099226a3ca0345f1bab6cd9ca43c3b242c5cdc51e51ce6e8eed8f3da000"
+    },
+    {
+      "path": "tools/building-system/ui/home-bubble-layer-r01-code-review.json",
+      "sha256": "ccba76f5a1ec26862f7a4d1c23d4a1cb976484fed7bb8827d63d66f75e0e3f0c"
+    },
+    {
+      "path": "tools/building-system/ui/home-bubble-layer-r01.md",
+      "sha256": "245d81b46b16774f02971a560fece39fb92ae3d05f9ff0b53fc244f19a458b4d"
+    }
+  ],
+  "patchSHA256": "83119438b21d036418bb6ce92ed3612ca2f44bb7214c1ec1327936aa3af43594",
+  "sourceReferences": {
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\BuildingHero.cs": "90c2eb3efd88455751eec872c3de2f1a905f2d0a966d8c3128d293e2e124b971",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\UIMainView.cs": "823b796d011a18cea0f3964dc62076046dadbd00163e3b783c74b32448236bdf",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\UIChatCom.cs": "89f8e8609dd399304dbff30fd4e4a47dc797fa4de5e7221f8f47b6254e1246ba",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\UIMountCom.cs": "0fb5ab12da83c7be5b51127ad30ea63faa6fe2877bac70789ed6227376df219b",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\UIManager.cs": "0a7034c11dff8898d5f9a047e2d28df0dbdf943d784e884b529140efbc5ce304",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\first-battle\\fidelity\\exact\\GComponent.reference.cs.txt": "120db0e8c5d213c63a1efb7b3d213c4689e7fecc626aefea120dacbcc239ecb5",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Home\\Scene\\HomeInnWorldView.cs": "84a182b347f6ec358e6e027cff1a22b931bd6ecb7540163ef7d50222b162fe6e",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\LocalPackages\\com.oathx.widget.extension\\Runtime\\Scripts\\UISystem.cs": "ca5ad74e067b179be1acc37b40e7a7b3ea46553d46baf354ccdf711e811ba637",
+    "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Home\\UI\\UIHome.cs": "d09d01658042c2d190c5cf0c145111b96974f336069d55132a96b1fb3340e139"
+  },
+  "r02FourSourcesUnchanged": true,
+  "offlineCompile": {
+    "exitCode": 0,
+    "sources": 491,
+    "references": 151,
+    "logSHA256": "46777d75aad991fc348bed76ce7657d26336d749c17485521a5f68ed1c8b1b47",
+    "inputManifestSHA256": "f5bc2229b37103ea3e78105ff5afcdd6b89af8c2ffca1c9292d514cd8e6e758c",
+    "currentAuthorSHA256Matches": true
+  },
+  "nativeStatus": "Not executed by offline developer; preview/apply/save/reload/verify outputs and runtime R remain required",
+  "request": "Library/GameCLI/InnSystem/setup.request",
+  "operations": [
+    "world-layer-preview",
+    "world-layer-apply",
+    "world-layer-verify"
+  ],
+  "dependency": "Retain earlier source-backed inn speech2.4 correction; this package changes no Runtime height"
+}

@@ -7,6 +7,24 @@ using UnityEngine.UI;
 /// <summary>Requests a speed change or departure from battle.</summary>
 public sealed class ReqFightContinue : UIRequestEvent { }
 
+/// <summary>Original result-page departure destinations.</summary>
+public enum BattleResultDestination
+{
+    /// <summary>Normal return to the village.</summary>
+    ReturnTown,
+
+    /// <summary>Return, then open the exploration map and Boss list without auto-starting combat.</summary>
+    BossList
+}
+
+/// <summary>Requests an original result-page navigation through the unique battle runtime.</summary>
+public sealed class ReqFightResultNavigate : UIRequestEvent
+{
+    /// <summary>Requested post-exit destination.</summary>
+    public BattleResultDestination destination
+    { get; set; }
+}
+
 /// <summary>Requests a source-style party exchange for the selected deployment member.</summary>
 public sealed class ReqFightSwap : UIRequestEvent
 {
@@ -26,6 +44,14 @@ public sealed class UIFight : UIWidget<VMFight>
     /// <summary>First-stage room template.</summary>
     [SerializeField]
     private BattleLaneView room;
+
+    /// <summary>Stable asset paths paired with explicitly installed original stage rooms.</summary>
+    [SerializeField]
+    private string[] roomPaths;
+
+    /// <summary>Original native stage-room templates in the same order as their stable asset paths.</summary>
+    [SerializeField]
+    private BattleLaneView[] stageRooms;
 
     /// <summary>Room camera displays.</summary>
     [SerializeField]
@@ -58,6 +84,10 @@ public sealed class UIFight : UIWidget<VMFight>
     /// <summary>Stage headers.</summary>
     [SerializeField]
     private Text[] stages;
+
+    /// <summary>Original right-aligned stage plates whose widths follow their corresponding captions.</summary>
+    [SerializeField]
+    private RectTransform[] stageBackings;
 
     /// <summary>Team overview panel.</summary>
     [SerializeField]
@@ -155,6 +185,16 @@ public sealed class UIFight : UIWidget<VMFight>
     /// <returns>Room template bound in the HUD prefab.</returns>
     internal BattleLaneView GetRoom(FightReport report)
     {
+        if (!string.IsNullOrEmpty(report.roomPath))
+        {
+            int index = System.Array.IndexOf(roomPaths, report.roomPath);
+            if (index < 0 || index >= stageRooms.Length || !stageRooms[index])
+                throw new System.InvalidOperationException("The frozen battle room has not been installed: "
+                    + report.roomPath);
+
+            return stageRooms[index];
+        }
+
         return report.mode == FightMode.Random ? randomRoom : room;
     }
 
@@ -193,6 +233,7 @@ public sealed class UIFight : UIWidget<VMFight>
         teams[index].text = string.Format(CommonText.Get(Config.Excel.TEXT_FIGHT_TEAM), laneNumber);
         combatPowers[index].text = power.ToString();
         stages[index].text = CommonText.Get(Config.Excel.battleEntryConfig[stageId].NameTextID);
+        FitStage(index, SafeViewport());
         cleared[index].SetActive(false);
         fallen[index].SetActive(false);
     }
@@ -238,9 +279,9 @@ public sealed class UIFight : UIWidget<VMFight>
         int textId = report.won ? Config.Excel.TEXT_FIGHT_WIN : Config.Excel.TEXT_FIGHT_LOSS;
         foreach (var item in fightContents)
             item.SetActive(false);
-        continueButton.gameObject.SetActive(true);
+        continueButton.gameObject.SetActive(false);
         resultUnderlay.SetActive(true);
-        overview.SetActive(true);
+        overview.SetActive(report.mode != FightMode.Random);
         title.text = string.Empty;
         passage.ShowOutcome(report, task);
         for (int i = 0; i < outcomes.Length; i++)
@@ -270,6 +311,7 @@ public sealed class UIFight : UIWidget<VMFight>
     protected override bool Bind()
     {
         vm.ContinueClick = Send<ReqFightContinue>;
+        passage.BindResultNavigation(destination => Send(new ReqFightResultNavigate { destination = destination }));
 
         return true;
     }
@@ -286,6 +328,28 @@ public sealed class UIFight : UIWidget<VMFight>
         Vector2 upper = viewport.rect.min + Vector2.Scale(maximum, viewport.rect.size);
 
         return Rect.MinMaxRect(lower.x, lower.y, upper.x, upper.y);
+    }
+
+    /// <summary>Preserves the source right edge, auto-sized caption and related plate width inside the safe viewport.</summary>
+    /// <param name="index">Visible lane index shared by the original caption and plate bindings.</param>
+    /// <param name="safe">Actual safe rectangle in the owning full-screen widget.</param>
+    private void FitStage(int index, Rect safe)
+    {
+        const float designUnits = 1.5f;
+        var label = stages[index];
+        var rectangle = label.rectTransform;
+        float inset = Mathf.Max(0, ((RectTransform)transform).rect.xMax - safe.xMax);
+        label.alignment = TextAnchor.MiddleRight;
+        rectangle.anchorMin = rectangle.anchorMax = new Vector2(1, 1);
+        rectangle.pivot = new Vector2(1, .5f);
+        rectangle.anchoredPosition = new Vector2(-9 * designUnits - inset, -20 * designUnits);
+        rectangle.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, label.preferredWidth + 4 * designUnits);
+        var backing = stageBackings[index];
+        backing.anchorMin = backing.anchorMax = new Vector2(1, 1);
+        backing.pivot = new Vector2(1, .5f);
+        backing.anchoredPosition = new Vector2(-inset, -22.5f * designUnits);
+        backing.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,
+            rectangle.rect.width + (154 - 48) * designUnits);
     }
 
     /// <summary>Projects the original world strips through the current portrait camera dimensions.</summary>
@@ -312,6 +376,7 @@ public sealed class UIFight : UIWidget<VMFight>
             surface.localScale = Vector3.one;
             surface.localPosition = new Vector3(viewport.rect.center.x,
                 viewport.rect.center.y + (1 - i) * 5.36f * units);
+            FitStage(i, safe);
             if (cameraRooms[i])
                 cameraRooms[i].ResizeViewport(surface.rect.width / surface.rect.height);
             var shade = laneVignettes[i];
@@ -339,6 +404,7 @@ public sealed class UIFight : UIWidget<VMFight>
     /// <param name="safe">Safe control rectangle in the full-screen widget coordinate space.</param>
     private void FitResultViewport(Rect safe)
     {
+        passage.FitResultControls(safe, transform);
         continueButton.anchorMin = continueButton.anchorMax = new Vector2(.5f, .5f);
         continueButton.localPosition = new Vector3(safe.center.x, safe.yMin + 80);
     }

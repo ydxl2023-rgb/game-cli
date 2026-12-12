@@ -1,0 +1,182 @@
+{
+  "run": "20261212-202736-party-MW068-revival-101012",
+  "speed": 1,
+  "sha": "83caabf60b9a32a4f5336ba348ccb6589cb958f93f4c25889e56c3deb6aa3a75",
+  "sourceMatches": true,
+  "attempt": "9f51cd41bb794f6d80866aedc4b6d015",
+  "skipped": 0,
+  "expected": {
+    "10101201": 68,
+    "10101202": 29,
+    "10101203": 32
+  },
+  "lateCount": 1915,
+  "uniformSize": true,
+  "failures": [],
+  "correctOwner": true,
+  "sourceIndices": [
+    -1
+  ],
+  "distinct": "not-applicable-cancel",
+  "revival": [
+    [
+      2100,
+      0.1484066,
+      0,
+      14.0,
+      0.1484066
+    ]
+  ],
+  "beforeAllZero": true,
+  "afterAll100": "not-applicable-before-hp",
+  "thresholdOk": "not-applicable-before-hp",
+  "settledBar100": "not-applicable-cancel",
+  "particles": 0,
+  "attachedAll": "not-applicable-before-hp",
+  "lastThresholdOk": "not-applicable-cancel",
+  "completedTail": "not-applicable-cancel",
+  "closedFrames": 90,
+  "closedHp": [
+    0
+  ],
+  "sequenceReleased": true,
+  "lastFiveParticlesGone": true,
+  "normalEnd": [
+    [
+      "before-hp",
+      2100,
+      0
+    ]
+  ],
+  "captureLines": [
+    24,
+    59,
+    387,
+    412
+  ],
+  "typedSame": true,
+  "captureCount": 4,
+  "commands": [],
+  "traceCount": 1989,
+  "isolated": true,
+  "transition": [
+    [
+      2100,
+      [
+        [
+          10101202,
+          29,
+          false,
+          true
+        ],
+        [
+          10101203,
+          32,
+          false,
+          true
+        ],
+        [
+          10101201,
+          60,
+          true,
+          false
+        ]
+      ]
+    ],
+    [
+      2101,
+      []
+    ]
+  ],
+  "terminalRooms": null,
+  "release": 2101,
+  "restoration": {
+    "restorationComplete": true,
+    "fullNativeExactlyRestored": true,
+    "typedExactlyRestored": true,
+    "allOriginalMirrorsExact": true,
+    "activeBackup": false,
+    "editor": {
+      "action": "status",
+      "isPlaying": false,
+      "isPaused": false,
+      "isPlayingOrWillChangePlaymode": false,
+      "respondedAtUtc": "2026-12-12T12:30:45.9737612Z"
+    },
+    "soleProtection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261212-111049Z-current-user-protected\\protection.json",
+    "protectionSha256": "cc2a356dacd11ec86797166dd99b7f670440c3607c36baee8239a1fdcb477e1d",
+    "handoffSha256": "4aa96fdd8953bef3089a3aa2b4952609353215d3a65b1149f32e1dd998cb2a17",
+    "actualLease": "R-exclusive-battle-whole-r02",
+    "nativeValues": 7,
+    "nativeWriterAdded": false,
+    "wholeSystemAccepted": false
+  },
+  "nativeExact": true,
+  "typedExact": true,
+  "audit": {
+    "checks": {
+      "candidate": {
+        "passed": true,
+        "files": 8948
+      },
+      "entrySources": {
+        "passed": true,
+        "files": 51
+      },
+      "runtimeTools": {
+        "passed": true,
+        "files": 2426
+      },
+      "observerAfter": {
+        "passed": true,
+        "files": 0
+      },
+      "rootAuthority": {
+        "passed": true,
+        "files": 0
+      },
+      "expectedSourceSnapshots": {
+        "passed": true,
+        "changed": []
+      },
+      "originalNamespace": {
+        "passed": true,
+        "exactNative": true,
+        "activeBackup": false,
+        "editor": {
+          "action": "status",
+          "isPlaying": false,
+          "isPaused": false,
+          "isPlayingOrWillChangePlaymode": false,
+          "respondedAtUtc": "2026-12-12T12:31:13.2185633Z"
+        }
+      }
+    },
+    "errors": [],
+    "actualLease": "R-exclusive-battle-whole-r02",
+    "nativeRestorationPassed": true,
+    "wholeSystemAccepted": false
+  },
+  "normalBoundaries": {
+    "typedAfter": true,
+    "console": 0,
+    "homeIsolated": true,
+    "retainedLaneAliveLastFive": false,
+    "closeExactlyFirst": true
+  },
+  "hashes": {
+    "revival-exact-close-boundary-armed.json": "8fe668ac9194a7f132a9f06eb3affbf9c22bd6c04eb007f917f20972217b046a",
+    "revival-independent-native-timeline-audit.json": "0a56cbe75b7f2a8909376c529d5bb51ccaee160069436a084c3c96747fca7301",
+    "revival-native-began.json": "60711a27333ab4c3eb1dd1bbcce938ce1c4184bc7f94f7ab6fccb5c7918fa50d",
+    "revival-native-typed-report-correspondence.json": "afd0a0349145dcd8a0e3cadf21a6e3849dcec31ec5980ebf87c4250e7c827caf",
+    "revival-normal-console.json": "fcc0a4ef675ad139ef1dacc481023945cfd1f4d6d6e93d241ac9028527ba5373",
+    "revival-passive-recorder-begin.json": "02520b741cd93907a76e79ea9011fa234cf3dad92deab787a6d003c3f79094ce",
+    "revival-single-produced-input-no-resolve.json": "2bd177ae149ffa437609f94ea2bcaf8b79f74fee92f0b6b5386782f4632cd209",
+    "revival-typed-after-normal-close.json": "0844a7df9e96deeb4d110b07f5b180520cd8daf891c9adb0456e7fcc2cb220cf",
+    "revival-independent-lateupdate.jsonl": "958c8527bd1a6a8166500a090d916a6812bd9632a1ec6fefe0892e17fc799df3",
+    "revival-all-three-lanes-real-frames.jsonl": "f72f0f7c46b29befebb1ce96bb0b73636ed9e14245986ebb58714bed6f5cd920",
+    "unity.jsonl": "79f001f7a40db10be67de43b217d407a5546e3cba3d61c3109b8dab4c3919594",
+    "safe-entry-final-audit.json": "f54ef7f7e8d8ed57c83188ebecaf7632f28f80fa160a176eb0449a5c9a9b30ec",
+    "safe-restoration-summary.json": "378e86ff33fbc74e6c69a7db5ae73657ec04727f465961643576a0ffba219bc3"
+  }
+}

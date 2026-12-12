@@ -1,0 +1,959 @@
+{
+  "rawSource": "tools\\battle-system\\assets\\shader-native-fix03\\native-r06-shader-stream-diagnostics.json",
+  "rawSha256": "b5b5c0644a14492c9317cf7cc253d4fd2847bce349ded0d5cd225aee99345b62",
+  "conclusion": "Disabled native CustomData module does not populate the baked custom attributes despite manual storage readback; enabled Vector module produces original expected packing. This observation alone is not live PS GPU acceptance.",
+  "configurations": [
+    {
+      "sourceNames": [
+        "Position",
+        "Normal",
+        "Color",
+        "UV",
+        "Custom1XYZW"
+      ],
+      "nativeNames": [
+        "Position",
+        "Normal",
+        "Color",
+        "UV",
+        "Custom1XYZW"
+      ],
+      "manualCustom1": [
+        [
+          0.11,
+          0.22,
+          0.33,
+          0.44
+        ]
+      ],
+      "manualCustom2": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "manualBakedChannels": [
+        {
+          "scenario": "original-null-material-bool-false",
+          "channels": [
+            {
+              "channel": 0,
+              "count": 4,
+              "values": [
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "channel": 1,
+              "count": 4,
+              "values": [
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "scenario": "original-null-material-options-default",
+          "channels": [
+            {
+              "channel": 0,
+              "count": 4,
+              "values": [
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "channel": 1,
+              "count": 4,
+              "values": [
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "scenario": "existing-source-port-material",
+          "channels": [
+            {
+              "channel": 0,
+              "count": 4,
+              "values": [
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "channel": 1,
+              "count": 4,
+              "values": [
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "vectorCustom1": [
+        [
+          0.11,
+          0.22,
+          0.33,
+          0.44
+        ]
+      ],
+      "vectorBakedChannels": [
+        {
+          "channel": 0,
+          "count": 4,
+          "values": [
+            [
+              0.0,
+              1.0,
+              0.11,
+              0.22
+            ],
+            [
+              1.0,
+              1.0,
+              0.11,
+              0.22
+            ],
+            [
+              1.0,
+              0.0,
+              0.11,
+              0.22
+            ],
+            [
+              0.0,
+              0.0,
+              0.11,
+              0.22
+            ]
+          ]
+        },
+        {
+          "channel": 1,
+          "count": 4,
+          "values": [
+            [
+              0.33,
+              0.44,
+              0.0,
+              0.0
+            ],
+            [
+              0.33,
+              0.44,
+              0.0,
+              0.0
+            ],
+            [
+              0.33,
+              0.44,
+              0.0,
+              0.0
+            ],
+            [
+              0.33,
+              0.44,
+              0.0,
+              0.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sourceNames": [
+        "Position",
+        "Color",
+        "UV"
+      ],
+      "nativeNames": [
+        "Position",
+        "Color",
+        "UV"
+      ],
+      "manualCustom1": [
+        [
+          0.11,
+          0.22,
+          0.33,
+          0.44
+        ]
+      ],
+      "manualCustom2": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "manualBakedChannels": [
+        {
+          "scenario": "original-null-material-bool-false",
+          "channels": [
+            {
+              "channel": 0,
+              "count": 4,
+              "values": [
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "scenario": "original-null-material-options-default",
+          "channels": [
+            {
+              "channel": 0,
+              "count": 4,
+              "values": [
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "scenario": "existing-source-port-material",
+          "channels": [
+            {
+              "channel": 0,
+              "count": 4,
+              "values": [
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "vectorCustom1": [
+        [
+          0.11,
+          0.22,
+          0.33,
+          0.44
+        ]
+      ],
+      "vectorBakedChannels": [
+        {
+          "channel": 0,
+          "count": 4,
+          "values": [
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sourceNames": [
+        "Position",
+        "Normal",
+        "Color",
+        "UV",
+        "Custom1XY"
+      ],
+      "nativeNames": [
+        "Position",
+        "Normal",
+        "Color",
+        "UV",
+        "Custom1XY"
+      ],
+      "manualCustom1": [
+        [
+          0.11,
+          0.22,
+          0.33,
+          0.44
+        ]
+      ],
+      "manualCustom2": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "manualBakedChannels": [
+        {
+          "scenario": "original-null-material-bool-false",
+          "channels": [
+            {
+              "channel": 0,
+              "count": 4,
+              "values": [
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "scenario": "original-null-material-options-default",
+          "channels": [
+            {
+              "channel": 0,
+              "count": 4,
+              "values": [
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "scenario": "existing-source-port-material",
+          "channels": [
+            {
+              "channel": 0,
+              "count": 4,
+              "values": [
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "vectorCustom1": [
+        [
+          0.11,
+          0.22,
+          0.33,
+          0.44
+        ]
+      ],
+      "vectorBakedChannels": [
+        {
+          "channel": 0,
+          "count": 4,
+          "values": [
+            [
+              0.0,
+              1.0,
+              0.11,
+              0.22
+            ],
+            [
+              1.0,
+              1.0,
+              0.11,
+              0.22
+            ],
+            [
+              1.0,
+              0.0,
+              0.11,
+              0.22
+            ],
+            [
+              0.0,
+              0.0,
+              0.11,
+              0.22
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "sourceNames": [
+        "Position",
+        "Normal",
+        "UV",
+        "Color",
+        "Custom1XYZW"
+      ],
+      "nativeNames": [
+        "Position",
+        "Normal",
+        "UV",
+        "Color",
+        "Custom1XYZW"
+      ],
+      "manualCustom1": [
+        [
+          0.11,
+          0.22,
+          0.33,
+          0.44
+        ]
+      ],
+      "manualCustom2": [
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "manualBakedChannels": [
+        {
+          "scenario": "original-null-material-bool-false",
+          "channels": [
+            {
+              "channel": 0,
+              "count": 4,
+              "values": [
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "channel": 1,
+              "count": 4,
+              "values": [
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "scenario": "original-null-material-options-default",
+          "channels": [
+            {
+              "channel": 0,
+              "count": 4,
+              "values": [
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "channel": 1,
+              "count": 4,
+              "values": [
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "scenario": "existing-source-port-material",
+          "channels": [
+            {
+              "channel": 0,
+              "count": 4,
+              "values": [
+                [
+                  0.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  1.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            },
+            {
+              "channel": 1,
+              "count": 4,
+              "values": [
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "vectorCustom1": [
+        [
+          0.11,
+          0.22,
+          0.33,
+          0.44
+        ]
+      ],
+      "vectorBakedChannels": [
+        {
+          "channel": 0,
+          "count": 4,
+          "values": [
+            [
+              0.0,
+              1.0,
+              0.11,
+              0.22
+            ],
+            [
+              1.0,
+              1.0,
+              0.11,
+              0.22
+            ],
+            [
+              1.0,
+              0.0,
+              0.11,
+              0.22
+            ],
+            [
+              0.0,
+              0.0,
+              0.11,
+              0.22
+            ]
+          ]
+        },
+        {
+          "channel": 1,
+          "count": 4,
+          "values": [
+            [
+              0.33,
+              0.44,
+              0.0,
+              0.0
+            ],
+            [
+              0.33,
+              0.44,
+              0.0,
+              0.0
+            ],
+            [
+              0.33,
+              0.44,
+              0.0,
+              0.0
+            ],
+            [
+              0.33,
+              0.44,
+              0.0,
+              0.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

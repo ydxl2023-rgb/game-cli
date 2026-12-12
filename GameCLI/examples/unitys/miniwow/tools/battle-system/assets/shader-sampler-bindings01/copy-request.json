@@ -1,0 +1,29 @@
+{
+  "scope": "Controlled same-owned pass register proof, not direct nativePS bytecode retrieval",
+  "files": [
+    {
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-sampler-bindings01\\payload\\client\\Assets\\Editor\\MiniwowBattleSamplerReviewSetup.cs",
+      "destination": "client/Assets/Editor/MiniwowBattleSamplerReviewSetup.cs",
+      "expectedMainBeforeSha256": "3c0f5538962ffadc623bb6c6fc963270e54d524b43becada422732d0ffc14704",
+      "sha256": "1f6daa52099c2620460ce80c2ff2e92b30380cca68cf6c0a2c2935751dacb0b6"
+    },
+    {
+      "source": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\battle-system\\assets\\shader-sampler-bindings01\\payload\\client\\Assets\\Editor\\MiniwowBattleSamplerBindings.cs",
+      "destination": "client/Assets/Editor/MiniwowBattleSamplerBindings.cs",
+      "expectedMainAbsent": true,
+      "sha256": "6093e19803e9072f6bc657f462ee3f0df4c79449c3d75c8ec04d3a436edc6b15"
+    }
+  ],
+  "existingNativeBinding": "tools/battle-system/assets/shader-sampler-diagnostics02/native-binding.json",
+  "unchangedNativeDllSha256": "918c41f9c3ed27a7fae9603ac7199a1bc09673fcb5324dfd350b6cbfae04cf62",
+  "request": {
+    "operation": "bindings",
+    "levels": [
+      1,
+      2
+    ]
+  },
+  "requestPath": "Library/GameCLI/BattleSystem/sampler.request.json",
+  "resultPath": "Library/GameCLI/BattleSystem/sampler.result.json",
+  "execution": "Only A after independent source review and its formal Unity compile/Console; no reader DLL copy/rebuild"
+}

@@ -136,8 +136,11 @@ public sealed class BattleEntryEntity : XEntity
     /// <summary>Freezes every deployed owned member and its actual equipment attributes.</summary>
     /// <param name="village">Current authoritative village aggregate.</param>
     /// <param name="blacksmith">The existing equipment attribute provider.</param>
+    /// <param name="tasks">Actual task receipts used by original failure-tip eligibility.</param>
+    /// <param name="explore">Single current-area and unlocked-area owner.</param>
     /// <returns>A real deterministic battle report, or null for an invalid arrangement.</returns>
-    public FightReport Gather(HomeVillageEntity village, BlacksmithEntity blacksmith)
+    public FightReport Gather(HomeVillageEntity village, BlacksmithEntity blacksmith,
+        TaskCollectionEntity tasks, ExploreEntity explore)
     {
         var saved = village.Snapshot();
         var deployment = CaptureDeployment(saved, village.heroes);
@@ -162,7 +165,10 @@ public sealed class BattleEntryEntity : XEntity
         {
             blacksmith.CancelPurchases(deployment.slots.Select(slot => slot.ownedHeroId));
 
-            return FightResolver.Resolve(selectedId, party, attributes);
+            var fixedReport = FightResolver.Resolve(selectedId, party, attributes);
+            fixedReport.settlement = BattleSettlementEntity.Capture(selectedId, saved, tasks, explore);
+
+            return fixedReport;
         }
 
         var randomEvent = village.ReadRandomEvent(selectedEventId);
@@ -175,7 +181,10 @@ public sealed class BattleEntryEntity : XEntity
         var inputs = new FightRuleSnapshot(selectedId, attributes, randomEvent,
             Config.Excel.homeSettlementConfig[saved.settlementLevel].Tax);
 
-        return FightResolver.Resolve(selectedId, party, inputs);
+        var randomReport = FightResolver.Resolve(selectedId, party, inputs);
+        randomReport.settlement = BattleSettlementEntity.Capture(selectedId, saved, tasks, explore);
+
+        return randomReport;
     }
 
     /// <summary>Retains the existing single-member first-stage probe boundary.</summary>

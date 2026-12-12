@@ -85,6 +85,9 @@ public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
     /// <summary>Page-owned post-commit forging presentation.</summary>
     private Coroutine production;
 
+    /// <summary>Whether this page's displayed confirmation is waiting for its refusal or committed result.</summary>
+    private bool upgradePending;
+
     /// <summary>Releases presentation independently of committed equipment.</summary>
     public override void Deactive()
     {
@@ -111,43 +114,28 @@ public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
         var saved = village.Snapshot();
         var setting = Config.Excel.blacksmithSettingConfig[60002];
         vm.Gold = village.Count(setting.RepairCurrencyID).ToString();
-        vm.RepairText = string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_REPAIR), setting.RepairCost);
         vm.displayedLevel = village.buildings.Level(setting.ID);
-        vm.BuildingTitle = string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_LEVEL), vm.displayedLevel);
-        vm.RepairVisible = vm.displayedLevel == 0;
-        var requirement = village.GetBuildingUpgradeRequirement(setting.ID, tasks);
-        int nextLevelId = setting.ID * 1000 + vm.displayedLevel + 1;
-        bool nextExists = Config.Excel.homeBuildingLevelConfig.ContainsKey(nextLevelId);
-        vm.UpgradeVisible = !vm.RepairVisible && nextExists;
-        vm.UpgradeAvailable = vm.UpgradeVisible && requirement == null;
-        vm.UpgradeRequirementVisible = vm.UpgradeVisible && requirement != null;
-        vm.UpgradeRequirement = string.Empty;
-        var costs = Config.Excel.homeBuildingCostConfig.Values.Where(row => row.LevelID == nextLevelId)
-            .OrderBy(row => row.ID).ToArray();
-        bool enough = costs.All(row => village.Count(row.ItemID) >= row.Amount);
-        upgradeGlow.gameObject.SetActive(vm.UpgradeAvailable && enough);
-        string cost = string.Join(" / ", costs.Select(row => row.Amount.ToString()));
-        vm.UpgradeCost = enough ? "<color=#FFF5E4>" + cost + "</color>"
-            : "<color=#FD2B2B>" + cost + "</color>";
-        if (requirement != null)
-        {
-            switch ((HomeBuildingConditionType)requirement.Type)
-            {
-                case HomeBuildingConditionType.PassedBoss:
-                    var battle = Config.Excel.battleEntryConfig[requirement.Value];
-                    vm.UpgradeRequirement = string.Format(CommonText.Get(Config.Excel.TEXT_BUILDING_BOSS_REQUIREMENT),
-                        CommonText.Get(battle.TitleTextID), CommonText.Get(battle.NameTextID));
-                    break;
-                case HomeBuildingConditionType.GuildLevel:
-                    vm.UpgradeRequirement = string.Format(CommonText.Get(Config.Excel.TEXT_BUILDING_REQUIREMENT),
-                        CommonText.Get(Config.Excel.homeSettlementConfig[requirement.Value].NameTextID));
-                    break;
-                case HomeBuildingConditionType.ChapterTask:
-                    vm.UpgradeRequirement = string.Format(CommonText.Get(Config.Excel.TEXT_BUILDING_TASK_REQUIREMENT),
-                        Config.Excel.taskConfig[requirement.Value].Name);
-                    break;
-            }
-        }
+        vm.BuildingTitle = BuildingPresentation.Title(setting.ID, vm.displayedLevel);
+        var status = village.GetBuildingUpgradeStatus(setting.ID, tasks, vm.displayedLevel);
+        bool unavailable = status == BuildingUpgradeStatus.MissingConfiguration
+            || status == BuildingUpgradeStatus.Unavailable;
+        vm.RepairVisible = vm.displayedLevel == 0 && !unavailable;
+        bool nextExists = status == BuildingUpgradeStatus.Ready || status == BuildingUpgradeStatus.InsufficientMaterials
+            || status == BuildingUpgradeStatus.ConditionUnmet;
+        vm.UpgradeVisible = unavailable || (!vm.RepairVisible && nextExists);
+        vm.UpgradeAvailable = vm.UpgradeVisible && (status == BuildingUpgradeStatus.Ready
+            || status == BuildingUpgradeStatus.InsufficientMaterials);
+        vm.UpgradeRequirementVisible = unavailable
+            || (vm.UpgradeVisible && status == BuildingUpgradeStatus.ConditionUnmet);
+        vm.UpgradeRequirement = status == BuildingUpgradeStatus.MissingConfiguration
+            ? CommonText.Get(Config.Excel.TEXT_BUILDING_CONFIGURATION_MISSING)
+            : status == BuildingUpgradeStatus.Unavailable ? CommonText.Get(Config.Excel.TEXT_BUILDING_NOT_AVAILABLE)
+            : BuildingPresentation.Requirements(village, tasks, setting.ID);
+        vm.UpgradeCost = nextExists ? BuildingPresentation.Costs(village, setting.ID) : string.Empty;
+        vm.RepairText = string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_REPAIR), vm.UpgradeCost);
+        upgradeGlow.gameObject.SetActive(vm.UpgradeAvailable && status == BuildingUpgradeStatus.Ready);
+        vm.MaximumVisible = status == BuildingUpgradeStatus.MaximumLevel;
+
         vm.CatalogVisible = !vm.RepairVisible && tab != 2;
         vm.HeroVisible = !vm.RepairVisible && tab == 2;
         vm.Revenue = saved.blacksmith.revenue.ToString();
@@ -206,13 +194,14 @@ public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
     }
 
     /// <summary>Shows only a rejected building upgrade through the original transient TipsBar.</summary>
+    /// <param name="status">Current entity-owned refusal.</param>
     /// <returns>Whether the actual page displayed its current rejection.</returns>
-    public bool ShowUpgradeRejected()
+    public bool ShowUpgradeRejected(BuildingUpgradeStatus status = BuildingUpgradeStatus.StaleLevel)
     {
         if (!vm)
             return false;
 
-        vm.TransientFeedback = CommonText.Get(Config.Excel.TEXT_BUILDING_UPGRADE_REJECTED);
+        vm.TransientFeedback = CommonText.Get(BuildingPresentation.Rejection(status));
         feedbackMotion.Play();
 
         return true;
@@ -222,6 +211,12 @@ public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
     public void PlayUpgrade()
     {
         upgradeEffect.Play();
+    }
+
+    /// <summary>Releases the displayed confirmation after refusal or closing its committed result.</summary>
+    public void CompleteUpgrade()
+    {
+        upgradePending = false;
     }
 
     /// <summary>Plays the recovered one-second post-commit forge duration.</summary>
@@ -359,7 +354,15 @@ public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
     /// <returns>Whether sent.</returns>
     private bool OnRepairClick(Button button)
     {
-        return Send(new ReqBlacksmithAction { action = BlacksmithAction.Repair });
+        if (!vm)
+            return false;
+
+        if (upgradePending)
+            return false;
+
+        upgradePending = true;
+
+        return Send(new ReqBlacksmithUpgrade { expectedLevel = vm.displayedLevel });
     }
 
     /// <summary>Shows recipe rows.</summary>
@@ -393,6 +396,11 @@ public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
     {
         if (!vm)
             return false;
+
+        if (upgradePending)
+            return false;
+
+        upgradePending = true;
 
         return Send(new ReqBlacksmithUpgrade { expectedLevel = vm.displayedLevel });
     }

@@ -1,0 +1,213 @@
+{
+  "status": "PASS_B15_B16_B17_J03_STAGE3_NEW_PATIENT",
+  "utc": "2026-12-12T07:58:19.154577+00:00",
+  "reviewer": "/root/independent",
+  "run": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261212-155342-party-explore-early",
+  "case": "declared-hospital3-return-143",
+  "originalCheckpoint": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261212-130014-party-explore-early\\failure-state-preserved-preferences.json",
+    "sha256": "71c8f76854a20f8a9246f3ac7a97871eab1509823d8b672e03317a91f23490ca"
+  },
+  "declaredHealthOnly": true,
+  "source143": 819,
+  "max143": 922,
+  "declared143": 461,
+  "dispatch": "8ecfb1bd6e7c400cb3b0540acf45e154",
+  "returnEvidence": {
+    "frame285": "Moving",
+    "frame287": "Returning",
+    "frame288To297": "physical movement",
+    "frame298": "arrivals increased to 1",
+    "frame299": "Home",
+    "frame527": "Home; inn waiting not serving; immediate HP release. No extra busy polls were required."
+  },
+  "productionObservations": [
+    {
+      "observationLine": 113,
+      "frame": 527,
+      "ticks": 639326588709913449,
+      "phase": 0,
+      "health": 461,
+      "gold": 500011,
+      "stock": 3,
+      "income": 0,
+      "receipts": [
+        "2192f1cff854449c841a0ce8a533d47b"
+      ]
+    },
+    {
+      "observationLine": 145,
+      "frame": 552,
+      "ticks": 639326588759000872,
+      "phase": 1,
+      "health": 461,
+      "gold": 500011,
+      "stock": 3,
+      "income": 0,
+      "receipts": [
+        "2192f1cff854449c841a0ce8a533d47b"
+      ]
+    },
+    {
+      "observationLine": 153,
+      "frame": 553,
+      "ticks": 639326588765714445,
+      "phase": 2,
+      "health": 461,
+      "gold": 500011,
+      "stock": 3,
+      "income": 0,
+      "receipts": [
+        "2192f1cff854449c841a0ce8a533d47b"
+      ]
+    },
+    {
+      "observationLine": 169,
+      "frame": 557,
+      "ticks": 639326588779902657,
+      "phase": 3,
+      "health": 461,
+      "gold": 499958,
+      "stock": 2,
+      "income": 53,
+      "receipts": [
+        "2192f1cff854449c841a0ce8a533d47b"
+      ]
+    },
+    {
+      "observationLine": 193,
+      "frame": 580,
+      "ticks": 639326588820443410,
+      "phase": 4,
+      "health": 922,
+      "gold": 499958,
+      "stock": 2,
+      "income": 53,
+      "receipts": [
+        "2192f1cff854449c841a0ce8a533d47b",
+        "63076eff587e433db87303ffe0fd51b0"
+      ]
+    },
+    {
+      "observationLine": 201,
+      "frame": 581,
+      "ticks": 639326588828203392,
+      "phase": 5,
+      "health": 922,
+      "gold": 499958,
+      "stock": 2,
+      "income": 53,
+      "receipts": [
+        "2192f1cff854449c841a0ce8a533d47b",
+        "63076eff587e433db87303ffe0fd51b0"
+      ]
+    }
+  ],
+  "traceSamples": 275,
+  "traceVisiblePhasesByFrame": {
+    "528": "GoingToWait",
+    "553": "Waiting",
+    "554": "GoingToHealing",
+    "558": "Healing",
+    "581": "Leaving",
+    "582": "Complete"
+  },
+  "fee": 53,
+  "stockChange": [
+    3,
+    2
+  ],
+  "walletChange": [
+    500011,
+    499958
+  ],
+  "incomeChange": [
+    0,
+    53
+  ],
+  "capacity": 3,
+  "occupancyChange": [
+    0,
+    1,
+    0
+  ],
+  "paidVisit": {
+    "visitId": "63076eff587e433db87303ffe0fd51b0",
+    "heroId": 143,
+    "phase": 3,
+    "waitReason": 0,
+    "startTicks": 639326588779004052,
+    "endTicks": 639326588819004052,
+    "productId": 77101,
+    "paidGold": 53,
+    "recoveryPercent": 100,
+    "recoveredHealth": 0,
+    "recoveredHealthUnit": 0
+  },
+  "completeVisit": {
+    "visitId": "63076eff587e433db87303ffe0fd51b0",
+    "heroId": 143,
+    "phase": 5,
+    "waitReason": 0,
+    "startTicks": 639326588779004052,
+    "endTicks": 639326588819004052,
+    "productId": 77101,
+    "paidGold": 53,
+    "recoveryPercent": 100,
+    "recoveredHealth": 461,
+    "recoveredHealthUnit": 1
+  },
+  "old125Preserved": {
+    "visitId": "2192f1cff854449c841a0ce8a533d47b",
+    "heroId": 125,
+    "phase": 5,
+    "waitReason": 0,
+    "startTicks": 639326485019843224,
+    "endTicks": 639326485059843224,
+    "productId": 77101,
+    "paidGold": 52,
+    "recoveryPercent": 100,
+    "recoveredHealth": 650,
+    "recoveredHealthUnit": 1
+  },
+  "settlements": [
+    "2192f1cff854449c841a0ce8a533d47b",
+    "63076eff587e433db87303ffe0fd51b0"
+  ],
+  "sameTransactionProjectionPayment": [
+    "heroGoldById",
+    "hospital",
+    "hospitalRevenue",
+    "items"
+  ],
+  "sameTransactionProjectionCompletion": [
+    "healthPoints",
+    "hospital"
+  ],
+  "snapshotScope": "Hospital trace filters unrelated explore and lastFight; full typed comparisons used for release, actual paid, completion and held. No global unchanging village assumption.",
+  "concurrentRawMaterial": {
+    "actor": 127,
+    "receipt": "3c04c82569af41cf899ce0224696d090:4",
+    "item": 77001,
+    "amount": 1,
+    "observedFrame": 564
+  },
+  "UI": {
+    "countdown": [
+      "4s",
+      "3s",
+      "2s",
+      "1s"
+    ],
+    "frame580": "Last prior projection remains through deadline sample. Actual completion already in production callback of frame580; cleared on frame581.",
+    "progressRange": [
+      0.0160415,
+      0.990218461
+    ],
+    "independentMedia": {
+      "path": "D:\\sv_client\\miniwow-parallel-building-20261211\\GameCLI\\examples\\unitys\\miniwow\\tools\\building-system\\acceptance\\media-extra-round5-r01\\REPORT.md",
+      "sha256": "17f9a14dbad92e888fb80032d6ed9df669443cd1a8e1237867ca31067720fc9d"
+    }
+  },
+  "mediaFilesVerified": 40
+}

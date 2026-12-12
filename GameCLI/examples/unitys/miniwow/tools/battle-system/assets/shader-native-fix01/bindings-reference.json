@@ -1,0 +1,35 @@
+{
+  "url": "https://raw.githubusercontent.com/Unity-Technologies/UnityCsReference/2022.3/Modules/ParticleSystem/ScriptBindings/ParticleSystem.bindings.cs",
+  "sha256": "43e847eaf010420c3cbfbe6f59ccdcdc39620c441ada3fc988c16da125f62e1e",
+  "matches": [
+    {
+      "name": "SetParticles",
+      "line": 102
+    },
+    {
+      "name": "Emit",
+      "line": 184
+    },
+    {
+      "name": "extern public void Simulate",
+      "line": 156
+    },
+    {
+      "name": "extern public void Play",
+      "line": 162
+    },
+    {
+      "name": "extern public void Pause",
+      "line": 166
+    },
+    {
+      "name": "extern public int particleCount",
+      "line": 46
+    }
+  ],
+  "observedContract": [
+    "Simulate(float,bool,bool,bool), Play(bool), Pause(bool) enter their named ParticleSystemScriptBindings native methods.",
+    "Emit(EmitParams,int) enters SyncJobs()->EmitParticlesExternal.",
+    "SetParticles and GetParticles array overloads forward to native methods; native particleCount synchronizes particle jobs."
+  ]
+}

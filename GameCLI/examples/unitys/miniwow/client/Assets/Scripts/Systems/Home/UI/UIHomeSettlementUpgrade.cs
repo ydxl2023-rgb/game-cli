@@ -6,10 +6,11 @@ public sealed class UIHomeSettlementUpgrade : UIWidget<VMHomeSettlementUpgrade>
 {
     /// <summary>Projects the new rank and the benefits previewed at the previous level.</summary>
     /// <param name="village">The village whose level was committed successfully.</param>
-    public void Invalidate(HomeVillageEntity village)
+    /// <returns>Whether the initialized result projected the committed village.</returns>
+    public bool Invalidate(HomeVillageEntity village)
     {
         if (!vm)
-            return;
+            return false;
 
         var current = Config.Excel.homeSettlementConfig[village.settlementLevel];
         var previous = Config.Excel.homeSettlementConfig[current.ID - 1];
@@ -25,6 +26,8 @@ public sealed class UIHomeSettlementUpgrade : UIWidget<VMHomeSettlementUpgrade>
             vm.Benefit3Icon = previous.Benefit3Path;
             vm.Benefit3Text = CommonText.Get(previous.Benefit3TextID);
         }
+
+        return true;
     }
 
     /// <summary>Binds the original full-screen background close intention once.</summary>

@@ -1,0 +1,16 @@
+{
+  "sheets": [
+    {
+      "file": "propTask.xlsx",
+      "sheet": "TaskGuide",
+      "fields": [],
+      "rows": [
+        {
+          "ID": 8000006,
+          "NextID": -1
+        }
+      ]
+    }
+  ],
+  "reason": "Preserve the existing original tbguidetask terminal -1; source/package delta had unnecessarily normalized it to 0. Before-source workbook and original task verification both require -1."
+}
