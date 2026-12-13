@@ -1,0 +1,785 @@
+{
+  "task": "MW-069",
+  "baseline": "b115e9a5",
+  "root": "examples/unitys/miniwow",
+  "review": [
+    {
+      "path": "tools/hero-system/acceptance/media-r01.md",
+      "sha256": "4ded3e7dc9b9d21192ca954b611dd5d070de9810552532c78c43561161818088"
+    },
+    {
+      "path": "tools/hero-system/acceptance/media-r02.md",
+      "sha256": "6e147488f338b65d6f0fddd563da811396e56725f82b194427d5481328e2ad0d"
+    },
+    {
+      "path": "tools/hero-system/acceptance/media-r03.md",
+      "sha256": "6f749fe2fb0f314e9ab4fa334c1a1683c4c11e35b7b7ed25a5f8e88600643781"
+    },
+    {
+      "path": "tools/hero-system/acceptance/REVIEW.md",
+      "sha256": "9144c3971b5b2b03e2dd21a28d7ac9814df48939b045f8d9db04b65908004718"
+    },
+    {
+      "path": "tools/hero-system/BATTLE.md",
+      "sha256": "821a06413e9c80705e40bf4f4a1ca6de61946cb769d2ba733adfb1099ca0751e"
+    },
+    {
+      "path": "tools/hero-system/DELIVERY.md",
+      "sha256": "3b42624c6533fcaf88264b5618bf0297bc3cdb347282213cf66cf9dc79dc60a3"
+    },
+    {
+      "path": "tools/hero-system/MECHANISMS.md",
+      "sha256": "e0d42f0fd0296ce69de2310873c25d30c9142b39e28e7474983ce403b8b12388"
+    },
+    {
+      "path": "tools/hero-system/ROUNDS.md",
+      "sha256": "f6221372ef91ec75f8bd4bd92732ead36d7f03b9f9e05e83b04c3b88deea172a"
+    },
+    {
+      "path": "tools/hero-system/ui/hero-assets.json",
+      "sha256": "4c45a99b9597fce30d57740f61f18c59eae14aeebce6fee106aef81d0b6ac816"
+    },
+    {
+      "path": "tools/hero-system/UI.md",
+      "sha256": "98cc5c2088df838c152b0506286b5a3777a19baeeaa0ca92c2511c2b05d0b2c5"
+    }
+  ],
+  "checks": [
+    {
+      "path": "client/Library/GameCLI/HeroSystem/candidate-01.json",
+      "sha256": "51670119c0a2c2e40dfd495b3f6c576c274dd2e206bf441f9d669f3ef941ab95"
+    },
+    {
+      "path": "client/Library/GameCLI/HeroSystem/candidate-02.json",
+      "sha256": "0180344a7af1729f59431a27bfd852f0dae03273e980075191dce6304436ff58"
+    },
+    {
+      "path": "client/Library/GameCLI/HeroSystem/candidate-03.json",
+      "sha256": "72f7ccb7b36fecadd6850907050b78350f1dadaac44caf780bf0b678289284e5"
+    },
+    {
+      "path": "client/Library/hero-compile.log",
+      "sha256": "ea4470d6e4f0bde5d30d86dae18840a3c6e88273fba0382b34977167257a5c94"
+    },
+    {
+      "path": "client/Library/hero-compile2.log",
+      "sha256": "50a326bb72247b80c35a8abdd84dd05ad2cad923bce7b062e04762033bca59b5"
+    },
+    {
+      "path": "client/Library/hero-compile3.log",
+      "sha256": "1e0fce75886383e758b52cde3d1d40fb3177f00f7a4bfb69d1e46c375f8924fa"
+    },
+    {
+      "path": "client/Library/hero-export.log",
+      "sha256": "978918119eb8912f6d1f2b0aad2cc42735af59e70c8226dbbed16b8b89b3879c"
+    },
+    {
+      "path": "client/Library/hero-export2.log",
+      "sha256": "135757498815129017a4fbfaba8df9ad5a0c1d3d93e493b03de484e7dcccdb65"
+    },
+    {
+      "path": "client/Library/hero-export3.log",
+      "sha256": "96da196d8729ebfe4e2f30aa0c65f1e899c34d09ce3bd43da77fea91c46c6114"
+    },
+    {
+      "path": "client/Library/hero-export4.log",
+      "sha256": "df73e20edcde136a6dc4223ffd1677e445a65f0243d48cc6601614b05d14c6f5"
+    },
+    {
+      "path": "client/Library/hero-verify-architecture.log",
+      "sha256": "66a6a7dd336323796f4f64cf8c1f3942c61e9c1bec0f446817432223ef2270f1"
+    },
+    {
+      "path": "client/Library/hero-verify-code.log",
+      "sha256": "9adaf8e09a3bff87a025cb89119891f97445f0efb402df216147d9c6e2d0b617"
+    },
+    {
+      "path": "client/Library/hero-verify-Hero.log",
+      "sha256": "ec9822f5ff80ad92d62d0a3113a61a328b2a84fa9435cbda85e407270edf5dd6"
+    },
+    {
+      "path": "client/Library/GameCLI/HeroSystem/r02/hero-verify-architecture.log",
+      "sha256": "23fdd5957a74a8732ff3129f4036f44ef2620fcf9e194180c58a99b049374ca3"
+    },
+    {
+      "path": "client/Library/GameCLI/HeroSystem/r02/hero-verify-code.log",
+      "sha256": "8976fccef52e6d8ef6c8d8c43746a2576dc11661f10e3246ab4356a313539176"
+    },
+    {
+      "path": "client/Library/GameCLI/HeroSystem/r02/hero-verify-Hero.log",
+      "sha256": "e7f2685a37b5e68942bb36f79fde024f328e31e2b11e3299ff7b85332af330cf"
+    }
+  ],
+  "batches": {
+    "20261213-093103-party-hero-preflight": [
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093103-party-hero-preflight/final-console.json",
+        "sha256": "44a69303a3b9bddb550d68bd65271b7992d070281db45452d0bded55b3603bad"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093103-party-hero-preflight/final-editor.json",
+        "sha256": "cc9e846d830790e4371d4b49b20cab61701ba85a7fd15d51458b0060a78c8fec"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093103-party-hero-preflight/full-native-namespace-restored.json",
+        "sha256": "b7a7ccec9df22a968720267a7bed546836cd29d9123c2b19dc4b63a83f81390e"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093103-party-hero-preflight/native-after.json",
+        "sha256": "428128d09c07d8438de38b16492da2b3b9e94e5a36eb5ff0ad2eaff8e8d84d6b"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093103-party-hero-preflight/native-before.json",
+        "sha256": "428128d09c07d8438de38b16492da2b3b9e94e5a36eb5ff0ad2eaff8e8d84d6b"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093103-party-hero-preflight/native-cache-match.json",
+        "sha256": "1d1fefb18ae3832f875f71f4b95a7503c1ced8e98f87af609d8834a0f1603dff"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093103-party-hero-preflight/observations.jsonl",
+        "sha256": "bea49feab93ceae6144cec2c9f72ddf183ceb4c39c816260966e0f9c802c0c45"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093103-party-hero-preflight/preflight-manifest.json",
+        "sha256": "488693c32eeceac885d9dfbf6fc33242a6e932568bb35b11d7874e37e1c95e25"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093103-party-hero-preflight/preflight-window-video/capture.mp4",
+        "sha256": "847ad52d976b8380e7570fc9f19f4d8b330b4a25e781f2795bcfce7a751ff83e"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093103-party-hero-preflight/protection.json",
+        "sha256": "31215b998b5ae1feca5023a898b786aedafaf0b83bba3c20c13951a347f4e1d1"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093103-party-hero-preflight/restoration-summary.json",
+        "sha256": "82d86e5ba2356dc88ea67d3197c71f0c1e2ad3207622bd3813e202653fc3f612"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093103-party-hero-preflight/typed-backup.json",
+        "sha256": "d299ce8c2c432ffa729a29d620767097b0b1f5df38888ceb62c548b0007075e2"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093103-party-hero-preflight/typed-restored.json",
+        "sha256": "9c4478e6179bf14111d31af21c61daa2ba0f9cbaca542df9bb5de6e39af2df61"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093103-party-hero-preflight/unity.jsonl",
+        "sha256": "dc07c523d1b14e56078572bd2c0d9ffd73c31d7992ac01527ad274f6beaaef94"
+      }
+    ],
+    "20261213-093821-party-hero-batch": [
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/boundary-console.json",
+        "sha256": "45b673e55e920fe3b0723a61f19449a02ab7b5b58a8329d23782d0de15d17c7f"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/candidate-after.json",
+        "sha256": "e1ad55c1bf59a68e879393679b4986e9713fe956065862d5ae9a9af3b6c0205c"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/candidate-before.json",
+        "sha256": "e1ad55c1bf59a68e879393679b4986e9713fe956065862d5ae9a9af3b6c0205c"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/configuration.json",
+        "sha256": "05a5f9efe95b01f39ca3314215c3102e694fb0a71b653357c37ba9dc4fa018cf"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/final-console.json",
+        "sha256": "0552c681c67a64b0cba0cf54394ce10b0bbda244a4ed6ac8231409c1333fd69e"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/final-editor.json",
+        "sha256": "9c3171ce70079e2a0119916c302a15c9c97488118fe1cb2c614e093e2bb5f1de"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/full-native-namespace-restored.json",
+        "sha256": "b7a7ccec9df22a968720267a7bed546836cd29d9123c2b19dc4b63a83f81390e"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/group-results.json",
+        "sha256": "ff24293c585b5a4b0acb352be5496d4daf3d92c0696a2c18fd63ecf77443ed0c"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/isolated-activation-manifest.json",
+        "sha256": "eee74ce054a0bf4fd9a0b5963cc88f7c1da4371b268c68e09bc94b3b345e388a"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/isolated-activation-window-video/capture.mp4",
+        "sha256": "2431af4c525a29af935fc76ca1c1fa361f31bfb68fd05a16f49dfd2700ed1a06"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/isolated-boundaries-manifest.json",
+        "sha256": "970de127f8ff8d1e830ccf320d3b2c646dd56f5498d8fe34ad4bd2791640c5e5"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/isolated-boundaries-window-video/capture.mp4",
+        "sha256": "8554ca713843783c926534b6ed99cf617b50a956d1f81b46abe19af5e0325d4a"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/isolated-skill-replacement-manifest.json",
+        "sha256": "9d7dde118cdc406393905a2cda14eeeef1e133b163e2872a36f840b3a7b203ae"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/isolated-skill-replacement-window-video/capture.mp4",
+        "sha256": "c4272066338554755f179a1dd57f12321a488f45a6ccceeb9823a645ad82993e"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/legacy-pending-manifest.json",
+        "sha256": "71bf7efe5fb02cd6236cafc34acf616972a7abed15d3610d3ce383d4920c978d"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/legacy-pending-window-video/capture.mp4",
+        "sha256": "64a812d51ee218ac4f77f9252ef42651e2558678f3605e5275e150426e3f2b00"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/native-after.json",
+        "sha256": "67ebe3be044c8a1bf4b7d631a6557fd2b3da2ab6e58ecef911fa5be00f51f392"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/native-before.json",
+        "sha256": "67ebe3be044c8a1bf4b7d631a6557fd2b3da2ab6e58ecef911fa5be00f51f392"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/native-cache-match.json",
+        "sha256": "5e17fb05257e5a6fdc65e4a265fdbad1e3618fa4a80c2cbebef8959567cd4da8"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/natural-battle-manifest.json",
+        "sha256": "b6eb7f00b48a1446c9a845c51eb0259d9a38d460a9b20af20ce614f4084f7b37"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/natural-battle-window-video/capture.mp4",
+        "sha256": "2ca10ad8cdc0ee44dbf25172df4a54141231fdf0d848d403bdb6956ac1a4bc83"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/natural-console.json",
+        "sha256": "3988824364e64e0bee875a27ea98ca86038a284e03e2fe065aad09721ae80763"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/natural-recruit-manifest.json",
+        "sha256": "b3579d19bc5bf8bba9e9c9e2d9331bb140b693af018c9db99b3ef229180e736a"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/natural-recruit-window-video/capture.mp4",
+        "sha256": "296415e89c8c152eeae22db5ed4e6e7b7039ad8425a56ee87a6ca9580af87e1e"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/natural-upgrade-manifest.json",
+        "sha256": "fe1d900511962c82fdac0946231b23a268bd43f3e4d2eee975316f2c272cb75d"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/natural-upgrade-window-video/capture.mp4",
+        "sha256": "56cd2b7fbace3ecb46f30df878a5af33caffbe79be51e64de11be1ffedb3a319"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/observations.jsonl",
+        "sha256": "78e7a44c17cc12cc0bf3a49070c00206b32aff8057a00686a1f99eb12f57f7cb"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/paid-console.json",
+        "sha256": "74c4f46d25d70b004a330f10c2896f1560014f0c29ddbee89902ca31432cd10d"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/pending-reconciliation.json",
+        "sha256": "e3f086f160130d2c9b2342e67382572f393d9f7dfa331b71d1b7f93f7fb529c6"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/protection.json",
+        "sha256": "66423ba6ec22c55b705b5bcdcf3379efc6f5414366a004eacea6b79c536f4b55"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/replace-console.json",
+        "sha256": "e6d0828430c184f8bade5e9792ac0e3d19f7cdbd6234f904ee8c0871ed3f73c1"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/restoration-summary.json",
+        "sha256": "ee91b92717bd18e54a1b245acf914bea5ac1af4d5819d97cf39604e6b7a213e6"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/tasks-console.json",
+        "sha256": "0685ed75fd72db7309919cfb34b581eec2a9a30960fa61b1b8a8803599b1576b"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/typed-backup.json",
+        "sha256": "b841aaed2d780e8ce7dd45e54764997fde2601a9dd1c871e46bc561937224133"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/typed-restored.json",
+        "sha256": "9c4478e6179bf14111d31af21c61daa2ba0f9cbaca542df9bb5de6e39af2df61"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/unity.jsonl",
+        "sha256": "079fc6ec20074d4560c6fd151d39ddcd39459fb5906a1bcf4f85b6c9b91b53b0"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/viewport-console.json",
+        "sha256": "fad1d8caa8d0f5be831b131408205a6eb0275e3948090a5d07129d1014a0264a"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/viewports-manifest.json",
+        "sha256": "e0199e33916f5730203d5322fba36bd87b20fcca7252c40de3a84c74a315ce88"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-093821-party-hero-batch/viewports-window-video/capture.mp4",
+        "sha256": "55e55fe6f47661082cacee173d96d9d729f7955b4a29685306a6707be58887ae"
+      }
+    ],
+    "20261213-095248-party-hero-batch": [
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095248-party-hero-batch/candidate-after.json",
+        "sha256": "0abe929454a07b6aa372cc199ef85a35b13b6f14d54e03f9470a5663a4ceeba3"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095248-party-hero-batch/candidate-before.json",
+        "sha256": "0abe929454a07b6aa372cc199ef85a35b13b6f14d54e03f9470a5663a4ceeba3"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095248-party-hero-batch/configuration.json",
+        "sha256": "3d3f14b5d7036546b93133b1964cef57addb16618dc5ce4c09e3c1bd8d9477c3"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095248-party-hero-batch/explore-reconciliation.json",
+        "sha256": "0afb6ae3b29c5dda5552166150f5778c1b8589e97da5a7c1a2e526ebaf751b95"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095248-party-hero-batch/final-console.json",
+        "sha256": "c402fd57c54244366b27d733e3aa38b024da411cd8b1f3ee16a960d9780da4bd"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095248-party-hero-batch/final-editor.json",
+        "sha256": "c3620cf31b488cbdb8e57e68b03561312083c04edf06b458a03335ed1db6cc46"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095248-party-hero-batch/full-native-namespace-restored.json",
+        "sha256": "b7a7ccec9df22a968720267a7bed546836cd29d9123c2b19dc4b63a83f81390e"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095248-party-hero-batch/group-results.json",
+        "sha256": "4da9427d11e3410bc6f7433c4314ce3da6843fe4797b3df5e70343027ca81939"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095248-party-hero-batch/isolated-boundaries-manifest.json",
+        "sha256": "20ed60c8c4a0c312246db513b213617245fc6daa8b5c9d1d63bc23b73f6c8607"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095248-party-hero-batch/isolated-boundaries-window-video/capture.mp4",
+        "sha256": "0b95f0f9856f616c95016842d19651fabc679e17a5a705905a0c8c687a0ef7cc"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095248-party-hero-batch/isolated-skill-replacement-manifest.json",
+        "sha256": "35077a7e47f40ee291c1b257a5e685f05ce2f2a560c0838e48dd3e84454dd595"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095248-party-hero-batch/isolated-skill-replacement-window-video/capture.mp4",
+        "sha256": "afce847ab8c21447dea66a3b4f98a6f665feae32cd93746b7c0a993ccd3236d6"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095248-party-hero-batch/native-after.json",
+        "sha256": "eab87ba18d341743f4fdc908db41a80e88be7ea15a5dce3128a1466c67b48331"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095248-party-hero-batch/native-before.json",
+        "sha256": "eab87ba18d341743f4fdc908db41a80e88be7ea15a5dce3128a1466c67b48331"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095248-party-hero-batch/native-cache-match.json",
+        "sha256": "aa651d6ed209f3b2872e47973047a153c377d132addc11aeaf9929935891c9d3"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095248-party-hero-batch/observations.jsonl",
+        "sha256": "d36a77344e78a4e76995da6d29e6a4b52d01eded164f6f1debec6d7cee89e678"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095248-party-hero-batch/protection.json",
+        "sha256": "a3d1c634559d0da3ed187a3758030db292c734211e19d7500865aa167d562d61"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095248-party-hero-batch/replace-console.json",
+        "sha256": "464d9107e86cd45eaa70b2d12b918f690a2753fda02bc9868c9e3a42fc6df0de"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095248-party-hero-batch/replay-127-manifest.json",
+        "sha256": "9957fc26bd1176c1cee5c5ff628ae53b8c935b9a90d7bf85440001db33394369"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095248-party-hero-batch/replay-127-window-video/capture.mp4",
+        "sha256": "8471cb4a1eae3103a03b4688dfdc7e23e80a293931a1414276f8f5e4372d44df"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095248-party-hero-batch/replay-console.json",
+        "sha256": "1918caeb39bdb3968706585b950a22efd541281e337e80c55f3bf79af4c9f9ef"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095248-party-hero-batch/restoration-summary.json",
+        "sha256": "23176c4bca9dd2a463d3b92d22b53166a04b86de6d033af8f8bab138e3bd5310"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095248-party-hero-batch/return-deploy-manifest.json",
+        "sha256": "62bc3024a3a04db92845abfaf4c1a283aa15c23a1a8621f10fbdc0494d2109f0"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095248-party-hero-batch/return-deploy-window-video/capture.mp4",
+        "sha256": "089a65a055be35c033d987dda7f658e4b31a175c9241cd1aa7d26a5298246eab"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095248-party-hero-batch/typed-backup.json",
+        "sha256": "4be96fab14527ee1e65fd7de47edd7405fd57c0e1e4d618a469c7623f0a9cdf4"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095248-party-hero-batch/typed-restored.json",
+        "sha256": "9c4478e6179bf14111d31af21c61daa2ba0f9cbaca542df9bb5de6e39af2df61"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095248-party-hero-batch/unity.jsonl",
+        "sha256": "41b7ad864ed54881fa0845d8a158688b6b84fd67a99f0e141d897a7c41f1f778"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095248-party-hero-batch/viewports-manifest.json",
+        "sha256": "3012f873f810e498762a3d0ba684dc29da0c4ba45393856608c27107ccf59a19"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095248-party-hero-batch/viewports-window-video/capture.mp4",
+        "sha256": "cb9fa8f9f691577ba8919e174cda06603653a98de63266ddc03dfc28248f03dc"
+      }
+    ],
+    "20261213-095727-party-hero-batch": [
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095727-party-hero-batch/candidate-after.json",
+        "sha256": "0abe929454a07b6aa372cc199ef85a35b13b6f14d54e03f9470a5663a4ceeba3"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095727-party-hero-batch/candidate-before.json",
+        "sha256": "0abe929454a07b6aa372cc199ef85a35b13b6f14d54e03f9470a5663a4ceeba3"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095727-party-hero-batch/configuration.json",
+        "sha256": "3d3f14b5d7036546b93133b1964cef57addb16618dc5ce4c09e3c1bd8d9477c3"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095727-party-hero-batch/final-console.json",
+        "sha256": "924e45facada5dbc5918ecc745bde26d72d1d6787ba33809d006211d893c923b"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095727-party-hero-batch/final-editor.json",
+        "sha256": "b21cb3f4b3f411fb806de25bb8db546695746ffa341a6a37355156b47565a3f9"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095727-party-hero-batch/forge-navigation-manifest.json",
+        "sha256": "0bd0448fbf30fb0f203cf4330d7c1cc601b2191c2c98b0c826cbaf555b4cda28"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095727-party-hero-batch/forge-navigation-window-video/capture.mp4",
+        "sha256": "d3868d9ab42d1aae9dfd58971c3047ba69827aeef0b37e86358ee651735a0d8b"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095727-party-hero-batch/full-native-namespace-restored.json",
+        "sha256": "b7a7ccec9df22a968720267a7bed546836cd29d9123c2b19dc4b63a83f81390e"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095727-party-hero-batch/group-results.json",
+        "sha256": "91cfb0b01c956feb9ec1e05f30aa0e1b65af860f636e3a9d2af0dbddd317f9b7"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095727-party-hero-batch/isolated-composition-manifest.json",
+        "sha256": "3bbaa8844fc47b186d1c1c1917813bbd1750ac887408e2cb4c8737a373bdc9f6"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095727-party-hero-batch/isolated-composition-window-video/capture.mp4",
+        "sha256": "665ab1d40a72adac7047aad1ae16d996880ea8b6a3d03a602e2cbcdd09293c29"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095727-party-hero-batch/native-after.json",
+        "sha256": "f536e72b2deee0bec52ea741b8e5e4ef68d21e6fa5d9dcb0936751552b746e67"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095727-party-hero-batch/native-before.json",
+        "sha256": "f536e72b2deee0bec52ea741b8e5e4ef68d21e6fa5d9dcb0936751552b746e67"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095727-party-hero-batch/native-cache-match.json",
+        "sha256": "d9b506b89743b34d440299452612dd9548552b90c8c08a6850ee2a9a5cb303f8"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095727-party-hero-batch/observations.jsonl",
+        "sha256": "9ed2893afd5a16d605a21b6a4828f556c101533454c3807e4a2e0589ed87c8ba"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095727-party-hero-batch/protection.json",
+        "sha256": "6417bdec9098cb1f93fa459ca398a257b7acc0136735cf87efcdf01ab05875d9"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095727-party-hero-batch/remaining_boundary-console.json",
+        "sha256": "9df18243ae7b5be56680669dd08ab6f4f465e6c9b841435680fa076c095680b9"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095727-party-hero-batch/restoration-summary.json",
+        "sha256": "4c6bf52c1138e9ec2e0a3750b02adebf8d7e5e53bf66b4a89faa78daf506796c"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095727-party-hero-batch/typed-backup.json",
+        "sha256": "07a6601adccb3c87379f2f4a14f311768c3d13a2cb3d91aca5b10bd968fe8774"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095727-party-hero-batch/typed-restored.json",
+        "sha256": "9c4478e6179bf14111d31af21c61daa2ba0f9cbaca542df9bb5de6e39af2df61"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095727-party-hero-batch/unity.jsonl",
+        "sha256": "ace34ef676edebc84836d79c5f1b9ae419911decd5e6a740440c6a6a4fdec823"
+      }
+    ],
+    "20261213-095922-party-hero-batch": [
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095922-party-hero-batch/candidate-after.json",
+        "sha256": "0abe929454a07b6aa372cc199ef85a35b13b6f14d54e03f9470a5663a4ceeba3"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095922-party-hero-batch/candidate-before.json",
+        "sha256": "0abe929454a07b6aa372cc199ef85a35b13b6f14d54e03f9470a5663a4ceeba3"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095922-party-hero-batch/configuration.json",
+        "sha256": "3d3f14b5d7036546b93133b1964cef57addb16618dc5ce4c09e3c1bd8d9477c3"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095922-party-hero-batch/final-console.json",
+        "sha256": "ae5b34993f77274c4883e06d626ca9dae4f95fa8497186bfe63ff479ee49a0e1"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095922-party-hero-batch/final-editor.json",
+        "sha256": "cc99cf8c6f09de6a9c79461feb5de8abcda39fa199e90d51dd587cb2ae102dd9"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095922-party-hero-batch/full-native-namespace-restored.json",
+        "sha256": "b7a7ccec9df22a968720267a7bed546836cd29d9123c2b19dc4b63a83f81390e"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095922-party-hero-batch/group-results.json",
+        "sha256": "1ff5203a15eb8f15d8c5477cd0fe80f9299b5a92579490523006842b48f0ec67"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095922-party-hero-batch/native-after.json",
+        "sha256": "aa9b269efc0330cd7169bcacc3e7cf0f3bb5e7c941784d66f4eb199a7d7ddd24"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095922-party-hero-batch/native-before.json",
+        "sha256": "aa9b269efc0330cd7169bcacc3e7cf0f3bb5e7c941784d66f4eb199a7d7ddd24"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095922-party-hero-batch/native-cache-match.json",
+        "sha256": "e3e5a3c1761adcd1276ec6ae606953234f046c82cebbe42dde0a7abbd85d2401"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095922-party-hero-batch/observations.jsonl",
+        "sha256": "6af85f28e1cc5f8adb537d85eb5de9295d26e96d906aa504d96338922e44b5f3"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095922-party-hero-batch/protection.json",
+        "sha256": "9d79e8661fc7565cd653ac31be16c1c9146371e7b0a8d2a87105308774fa34c5"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095922-party-hero-batch/restoration-summary.json",
+        "sha256": "86fc2a6710b4b1d4f9afc4c7514b786a264a51b8d58094d184a4533a429299c6"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095922-party-hero-batch/typed-backup.json",
+        "sha256": "1a9bb943541a943dd61e757247ac70ed404742e58b7ffafea7f3030bfdf7dd05"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095922-party-hero-batch/typed-restored.json",
+        "sha256": "9c4478e6179bf14111d31af21c61daa2ba0f9cbaca542df9bb5de6e39af2df61"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095922-party-hero-batch/unity.jsonl",
+        "sha256": "f5f9fe00b697a3c7b9398c96cfb1fb9d76ebb24998ca9845f1bc829db7ef80f7"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095922-party-hero-batch/village-forge-manifest.json",
+        "sha256": "61585f7f870ce8a3166672cef640ae16a52f0c9c69f5adb177e51220c53d9d25"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095922-party-hero-batch/village-forge-window-video/capture.mp4",
+        "sha256": "4eb4b7d2390f2720c0aaab2b9c5ee03e2ca4dfc9865677027e9e282bb85a0978"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-095922-party-hero-batch/village_forge-console.json",
+        "sha256": "14401a89148a736cd271c9359a53b4633ebde63908cbcb565a99e3aca74d45a0"
+      }
+    ],
+    "20261213-100149-party-hero-batch": [
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-100149-party-hero-batch/candidate-after.json",
+        "sha256": "deb526a1216b0f1d77c640d696a727772c3f48d4eaab461d99967bc38847d0a7"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-100149-party-hero-batch/candidate-before.json",
+        "sha256": "deb526a1216b0f1d77c640d696a727772c3f48d4eaab461d99967bc38847d0a7"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-100149-party-hero-batch/configuration.json",
+        "sha256": "3d3f14b5d7036546b93133b1964cef57addb16618dc5ce4c09e3c1bd8d9477c3"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-100149-party-hero-batch/final-console.json",
+        "sha256": "ba459d162680b9e4822a171e13f47b6e370d52b000542c1afbae202dc2a1a8dc"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-100149-party-hero-batch/final-editor.json",
+        "sha256": "9c7e9f34081039ceeca6fd7603d04a73eb433aecf3809808d50a6df07c15cac9"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-100149-party-hero-batch/forge-cycle-manifest.json",
+        "sha256": "f0777e3d16e59ed5c7512a4be8e5fa26f9ad51ebebadbb613838908f2e4eb781"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-100149-party-hero-batch/forge-cycle-window-video/capture.mp4",
+        "sha256": "a1659f9196b5f917758af14e2ad235b274fccb4d26933170dd0babdcb73887e9"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-100149-party-hero-batch/forge_cycle-console.json",
+        "sha256": "592fd998dbf25e42323aeb9adac941aa4366bb782981c0673a72295030edb7af"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-100149-party-hero-batch/full-native-namespace-restored.json",
+        "sha256": "b7a7ccec9df22a968720267a7bed546836cd29d9123c2b19dc4b63a83f81390e"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-100149-party-hero-batch/group-results.json",
+        "sha256": "6f9648c6b775273315726b560ec14d8e46da1dd246f175a86039b8599ccf7c67"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-100149-party-hero-batch/native-after.json",
+        "sha256": "0670f6a8c45112da6976b4d1900e45484aa9cbf9fc0e12518266bb0be41453d4"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-100149-party-hero-batch/native-before.json",
+        "sha256": "0670f6a8c45112da6976b4d1900e45484aa9cbf9fc0e12518266bb0be41453d4"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-100149-party-hero-batch/native-cache-match.json",
+        "sha256": "e1b6190a40d0575f18457db148dcb2111c94b876bb6b02b4e8a2021048631877"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-100149-party-hero-batch/observations.jsonl",
+        "sha256": "7e59f1f023aac7ee24a2faccff4ae660b81ef8699a3d2297a7ad9598437b0721"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-100149-party-hero-batch/protection.json",
+        "sha256": "b002fe2659c917f942e734bd7dbc20b51e6ae7cd860b70620012e3bd1a8db378"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-100149-party-hero-batch/restoration-summary.json",
+        "sha256": "6aee9f7f27be0c1eb30e8feeebf0ea3897e98e977ddd79d688080a5f76b23b67"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-100149-party-hero-batch/screen_review-console.json",
+        "sha256": "4e9709508a68a2404a5c94473179de79319932cb72c3f0335979b779cd84ee96"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-100149-party-hero-batch/stat-and-skill-manifest.json",
+        "sha256": "e4e2f885c3f42454145e8da1f99d8afb4e5d1f5105bdc5132b232dc4a9d7f739"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-100149-party-hero-batch/stat-and-skill-window-video/capture.mp4",
+        "sha256": "d1319446487c1610a4daf88f7c3a89779b83d3cdbb883c79b90f667e3008ca94"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-100149-party-hero-batch/typed-backup.json",
+        "sha256": "708c9e5d0e66e4d64712e76657359f0c619f4e35ae80425aa626dd0ded1c6156"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-100149-party-hero-batch/typed-restored.json",
+        "sha256": "9c4478e6179bf14111d31af21c61daa2ba0f9cbaca542df9bb5de6e39af2df61"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-100149-party-hero-batch/unity.jsonl",
+        "sha256": "c0651f4acf15891594db8a6ba537618e770406f51828e6fa45103a325f9c9594"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-100149-party-hero-batch/version-review-manifest.json",
+        "sha256": "93a47434629091be257989c0899c27ce6735a9d0d0377d4ce97cf355e94bc242"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-100149-party-hero-batch/version-review-window-video/capture.mp4",
+        "sha256": "57e7d305d602ade012a9756cbd949efb4f1fc80ae076e68531760c3ed066816b"
+      },
+      {
+        "path": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-100149-party-hero-batch/version_review-console.json",
+        "sha256": "755e8f5a6aaeb588d09264b79d5cb81f0f65c6ff5469dfb0477f0480b261d42f"
+      }
+    ]
+  },
+  "source": [
+    {
+      "path": "config/propCommonText.xlsx",
+      "sha256": "30aae5f2b524129d89adb819b6a77e37d90059afb1e65b9b612603e3c9a8c63b"
+    },
+    {
+      "path": "config/propFight.xlsx",
+      "sha256": "9e04a469f36996ecfe18ba039393c0b682644dfa71096b208809cb1245473ec9"
+    },
+    {
+      "path": "config/propHero.xlsx",
+      "sha256": "fb9fc672e172ff7d04af84dc1e9bc01fd35684c9c6477eb4ddab78ba6e04ad5f"
+    },
+    {
+      "path": "config/propLanguage.xlsx",
+      "sha256": "fee53e5ddb4ac46eaf1c1823a3cb3c9f11a15e79dc86b5d23a92b3996377c29d"
+    },
+    {
+      "path": "config/propRecruit.xlsx",
+      "sha256": "5fa5b02ddbefe7cc26baa31f07be98cb4c01937d67db716098b1531f16862688"
+    },
+    {
+      "path": "tools/hero-system/acceptance/compile_observer.py",
+      "sha256": "0beed28bf5997ec113db04c02cc24fdf9e012b62cfe226cdbf7914e4d52038e7"
+    },
+    {
+      "path": "tools/hero-system/acceptance/hero_audit.py",
+      "sha256": "763d6d80501435ca53028ae230690da1edb41c11207960f6671257bf92f5222c"
+    },
+    {
+      "path": "tools/hero-system/acceptance/HeroReviewObserver.cs",
+      "sha256": "3396f18cfd4b110e0829f99473d7b23aa533e13e035f7ad535c6a005221f43ed"
+    },
+    {
+      "path": "tools/hero-system/acceptance/preflight.py",
+      "sha256": "6868a2d5f02949b68f59a72afb2502aa71cd82aaa7264059b7d34d3310db8d7f"
+    },
+    {
+      "path": "tools/hero-system/acceptance/reconcile_pending.py",
+      "sha256": "3176c3ea27c344f3a06bf4e3eeece4e2d26bb1d5ee4d1a54ab5c2902904eb541"
+    },
+    {
+      "path": "tools/hero-system/acceptance/run_batch.py",
+      "sha256": "3c82448e2f529f3e89755371a1360e70fe0764fee8502e0cecdb717301f113a6"
+    },
+    {
+      "path": "tools/hero-system/build_battle_growth.py",
+      "sha256": "087d196ff3a6aa08f01c233013d55eccff9909cbd8875eafbcc09608147b17d7"
+    },
+    {
+      "path": "tools/hero-system/build_growth.py",
+      "sha256": "11d088650dd75541680864e558133eb9187bb1c4998e716bc2a4bf677f016d65"
+    },
+    {
+      "path": "tools/hero-system/ui/prepare_assets.py",
+      "sha256": "b6dee88d923cd3c7622c19deeffe0afccc725dc69fe4a19854efa431c36cdce8"
+    },
+    {
+      "path": "tools/hero-system/ui/prepare_ui.py",
+      "sha256": "479cf95aff2417d132cdeabe45bdf8d21781c36371b4f550febdd09c74d97548"
+    }
+  ],
+  "candidate": {
+    "manifest": {
+      "path": "client/Library/GameCLI/HeroSystem/candidate-03.json",
+      "sha256": "72f7ccb7b36fecadd6850907050b78350f1dadaac44caf780bf0b678289284e5"
+    },
+    "count": 1942,
+    "changesAfterReview": []
+  }
+}

@@ -30,7 +30,7 @@ public static partial class FightResolver
             stageId = definition.ID,
             mode = FightMode.Hunting,
             ruleVersion = inputs.rule.Version,
-            formatVersion = 5,
+            formatVersion = inputs.skills.Count > 0 ? 6 : 5,
             lanes = 1
         };
 
@@ -60,10 +60,17 @@ public static partial class FightResolver
         {
             var round = new FightRound { number = index + 1 };
             encounter.rounds.Add(round);
+            if (inputs.skills.Count > 0 && index == 0)
+                PrepareMechanics(allies, enemies, round, lane, definition.ID, inputs, ref randomState);
+
             TakeTurn(ally, allies, enemies, round, lane, definition.ID, 1, inputs, false, ref randomState);
             if (enemy.health > 0 && ally.health > 0)
                 TakeTurn(enemy, enemies, allies, round, lane, definition.ID, 1, inputs, false, ref randomState);
         }
+
+        if (inputs.skills.Count > 0 && encounter.rounds.Count > 0)
+            ClearMechanics(allies, enemies, encounter.rounds[encounter.rounds.Count - 1], lane, definition.ID,
+                inputs, ref randomState);
 
         lane.won = enemy.health == 0 && ally.health > 0;
         report.won = lane.won.Value;

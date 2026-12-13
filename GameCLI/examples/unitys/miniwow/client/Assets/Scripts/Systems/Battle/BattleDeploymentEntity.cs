@@ -217,7 +217,7 @@ public sealed class BattleDeploymentEntity
             return BattleDeploymentStatus.InvalidFormation;
 
         var ids = roster.GetHeroIds().Where(id => IsEligible(saved, roster.Find(id)))
-            .OrderByDescending(id => Config.Excel.fightModelConfig[id].Power).ThenBy(id => id)
+            .OrderByDescending(id => BlacksmithEntity.CaptureAttributes(saved, id).power).ThenBy(id => id)
             .Take(Math.Min(capacity, laneCount * laneCapacity)).ToArray();
         var candidate = new BattleDeploymentSave();
         for (int index = 0; index < ids.Length; index++)

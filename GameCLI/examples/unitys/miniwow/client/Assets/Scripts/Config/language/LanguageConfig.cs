@@ -6213,6 +6213,2433 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext184720 = 75153076;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900001-Context-1848-2-0
+        /// 已上阵英雄 {0}/{1}
+        /// </summary>
+        public const int LGCommonTextContext184820 = 96050084;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900002-Context-1849-2-0
+        /// {0}.{1}星
+        /// </summary>
+        public const int LGCommonTextContext184920 = 921580308;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900003-Context-1850-2-0
+        /// 等级:{0}
+        /// </summary>
+        public const int LGCommonTextContext185020 = 998145055;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900004-Context-1851-2-0
+        /// 经验 {0}/{1}
+        /// </summary>
+        public const int LGCommonTextContext185120 = 1427349027;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900005-Context-1852-2-0
+        /// 战力: {0}
+        /// </summary>
+        public const int LGCommonTextContext185220 = 279791167;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900006-Context-1853-2-0
+        /// 未获得
+        /// </summary>
+        public const int LGCommonTextContext185320 = 1635889027;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900007-Context-1854-2-0
+        /// 碎片不足！
+        /// </summary>
+        public const int LGCommonTextContext185420 = 1343984559;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900008-Context-1855-2-0
+        /// 英雄已升至满星
+        /// </summary>
+        public const int LGCommonTextContext185520 = 1234692283;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900009-Context-1856-2-0
+        /// 使用通用碎片（{0}）
+        /// </summary>
+        public const int LGCommonTextContext185620 = 1826389519;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900011-Context-1858-2-0
+        /// 当前星级:{0}星
+        /// </summary>
+        public const int LGCommonTextContext185820 = 61603842;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900012-Context-1859-2-0
+        /// 下一星级:{0}星
+        /// </summary>
+        public const int LGCommonTextContext185920 = 1494577662;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900016-Context-1863-2-0
+        /// {0}级：{1}
+        /// </summary>
+        public const int LGCommonTextContext186320 = 1120770599;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900017-Context-1864-2-0
+        /// {0}    {1}级 → {2}级
+        /// </summary>
+        public const int LGCommonTextContext186420 = 1979631555;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900018-Context-1865-2-0
+        /// 解锁新技能  {0}
+        /// </summary>
+        public const int LGCommonTextContext186520 = 271177687;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900019-Context-1866-2-0
+        /// 攻击: {0}
+        /// </summary>
+        public const int LGCommonTextContext186620 = 982392707;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900020-Context-1867-2-0
+        /// 生命: {0}
+        /// </summary>
+        public const int LGCommonTextContext186720 = 1189967576;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900021-Context-1868-2-0
+        /// 护甲: {0}
+        /// </summary>
+        public const int LGCommonTextContext186820 = 1968076000;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900022-Context-1869-2-0
+        /// 暂未开放
+        /// </summary>
+        public const int LGCommonTextContext186920 = 100026880;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900024-Context-1871-2-0
+        /// 盗贼
+        /// </summary>
+        public const int LGCommonTextContext187120 = 433643927;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900025-Context-1872-2-0
+        /// 猎人
+        /// </summary>
+        public const int LGCommonTextContext187220 = 1721825787;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900028-Context-1875-2-0
+        /// 攻击 {0}      生命 {1}      护甲 {2}
+        /// </summary>
+        public const int LGCommonTextContext187520 = 650668759;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900029-Context-1876-2-0
+        /// 升星效果: 攻击 / 血量 / 护甲 提升   {0}% → &lt;color=#5cce00&gt;{1}%&lt;/color&gt;
+        /// </summary>
+        public const int LGCommonTextContext187620 = 267722099;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900030-Context-1877-2-0
+        /// 集齐{0}个{1}碎片可招募该英雄，招募后碎片可用于提升英雄星级。
+        /// </summary>
+        public const int LGCommonTextContext187720 = 504772846;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900031-Context-1878-2-0
+        /// {0}星预览
+        /// </summary>
+        public const int LGCommonTextContext187820 = 999092010;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900032-Context-1879-2-0
+        /// 合成
+        /// </summary>
+        public const int LGCommonTextContext187920 = 1216592710;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900033-Context-1880-2-0
+        /// 升星
+        /// </summary>
+        public const int LGCommonTextContext188020 = 3766623;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900034-Context-1881-2-0
+        /// 当前装备: {0}
+        /// </summary>
+        public const int LGCommonTextContext188120 = 563900707;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900035-Context-1882-2-0
+        /// 未装备
+        /// </summary>
+        public const int LGCommonTextContext188220 = 1137813615;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900037-Context-1884-2-0
+        /// {0}  {1}级
+        /// </summary>
+        public const int LGCommonTextContext188420 = 1933248111;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900038-Context-1885-2-0
+        /// 可合成
+        /// </summary>
+        public const int LGCommonTextContext188520 = 928753995;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900039-Context-1886-2-0
+        /// 技能升级
+        /// </summary>
+        public const int LGCommonTextContext188620 = 1118376399;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900040-Context-1887-2-0
+        /// 解锁新技能
+        /// </summary>
+        public const int LGCommonTextContext188720 = 602918572;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900041-Context-1888-2-0
+        /// 专属碎片 {0}/{1}
+        /// </summary>
+        public const int LGCommonTextContext188820 = 877427044;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900042-Context-1889-2-0
+        /// 英雄列表
+        /// </summary>
+        public const int LGCommonTextContext188920 = 400899020;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900043-Context-1890-2-0
+        /// 未上阵英雄
+        /// </summary>
+        public const int LGCommonTextContext189020 = 1354842775;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900045-Context-1892-2-0
+        /// 上阵
+        /// </summary>
+        public const int LGCommonTextContext189220 = 1549810015;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900047-Context-1894-2-0
+        /// 宠物分配
+        /// </summary>
+        public const int LGCommonTextContext189420 = 1644510023;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900048-Context-1895-2-0
+        /// 英雄星级达到上限
+        /// </summary>
+        public const int LGCommonTextContext189520 = 1983166059;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900049-Context-1896-2-0
+        /// 技能
+        /// </summary>
+        public const int LGCommonTextContext189620 = 1154000111;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900050-Context-1897-2-0
+        /// 装备
+        /// </summary>
+        public const int LGCommonTextContext189720 = 945853558;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900051-Context-1898-2-0
+        /// 宠物
+        /// </summary>
+        public const int LGCommonTextContext189820 = 2091201306;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900052-Context-1899-2-0
+        /// 前往装备
+        /// </summary>
+        public const int LGCommonTextContext189920 = 1637481150;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900053-Context-1900-2-0
+        /// 升星成功
+        /// </summary>
+        public const int LGCommonTextContext190020 = 691167830;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900054-Context-1901-2-0
+        /// [ 无技能变化 ]
+        /// </summary>
+        public const int LGCommonTextContext190120 = 1239249398;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900056-Context-1903-2-0
+        /// {0}    未解锁 → {1}级
+        /// </summary>
+        public const int LGCommonTextContext190320 = 784672646;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900057-Context-1904-2-0
+        /// （{0}星解锁）
+        /// </summary>
+        public const int LGCommonTextContext190420 = 1978809582;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900058-Context-1905-2-0
+        /// 基础属性
+        /// </summary>
+        public const int LGCommonTextContext190520 = 415234590;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900059-Context-1906-2-0
+        /// 加成属性
+        /// </summary>
+        public const int LGCommonTextContext190620 = 1392537590;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900060-Context-1907-2-0
+        /// 特殊属性
+        /// </summary>
+        public const int LGCommonTextContext190720 = 441467009;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900062-Context-1909-2-0
+        /// 属性详情
+        /// </summary>
+        public const int LGCommonTextContext190920 = 1445939809;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900063-Context-1910-2-0
+        /// 可上阵{0}人
+        /// </summary>
+        public const int LGCommonTextContext191020 = 1440732786;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70900065-Context-1912-2-0
+        /// 升级效果
+        /// </summary>
+        public const int LGCommonTextContext191220 = 1024096818;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1250101-Description-3-7-0
+        /// 随机对一名敌人造成攻击*&lt;color=#206100&gt;100%&lt;/color&gt;的伤害，自身每拥有一层&lt;color=#206100&gt;坚固&lt;/color&gt;，该技能伤害提高&lt;color=#206100&gt;8%&lt;/color&gt;，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription370 = 538348819;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1250102-Description-4-7-0
+        /// 每次受到伤害时，有&lt;color=#206100&gt;15%&lt;/color&gt;概率为自身添加1层3回合&lt;color=#206100&gt;坚固&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription470 = 1989614591;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1250103-Description-5-7-0
+        /// 进入战斗后，护甲提升&lt;color=#206100&gt;10%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription570 = 1236488575;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1250202-Description-6-7-0
+        /// 概率提升至&lt;color=#206100&gt;25%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription670 = 1468747292;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1250201-Description-7-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;110%&lt;/color&gt;，技能伤害提高至&lt;color=#206100&gt;10%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription770 = 1521858394;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1250203-Description-8-7-0
+        /// 护甲提升至&lt;color=#206100&gt;15%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription870 = 551960601;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1250301-Description-10-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;120%&lt;/color&gt;，技能伤害提高至&lt;color=#206100&gt;12%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription1070 = 1805917375;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1250303-Description-11-7-0
+        /// 护甲提升至&lt;color=#206100&gt;20%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription1170 = 1110200142;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1250401-Description-12-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;133%&lt;/color&gt;，技能伤害提高至&lt;color=#206100&gt;15%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription1270 = 780528506;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1260101-Description-13-7-0
+        /// 随机对一名敌人造成攻击*&lt;color=#206100&gt;110%&lt;/color&gt;的伤害，自身血量每低于最大生命值10%，该技能伤害提高&lt;color=#206100&gt;8%&lt;/color&gt;，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription1370 = 81660419;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1260102-Description-14-7-0
+        /// 当自身血量低于50%时，吸血率提升&lt;color=#206100&gt;18%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription1470 = 1650873413;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1260202-Description-16-7-0
+        /// 吸血率提升至&lt;color=#206100&gt;22%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription1670 = 672336556;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1260201-Description-17-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;124%&lt;/color&gt;，技能伤害提高至&lt;color=#206100&gt;9%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription1770 = 1867722260;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1260302-Description-19-7-0
+        /// 吸血率提升至&lt;color=#206100&gt;28%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription1970 = 78539564;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1260301-Description-20-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;140%&lt;/color&gt;，技能伤害提高至&lt;color=#206100&gt;10%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription2070 = 1737578919;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1260401-Description-22-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;158%&lt;/color&gt;，技能伤害提高至&lt;color=#206100&gt;12%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription2270 = 2041249058;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1270101-Description-23-7-0
+        /// 1回合内自身嘲讽率提升&lt;color=#206100&gt;33%&lt;/color&gt;，反击率提升&lt;color=#206100&gt;22%&lt;/color&gt;，并立即进行1次普攻，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription2370 = 533603353;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1270102-Description-24-7-0
+        /// 每进行2次反击，自身回复攻击*&lt;color=#206100&gt;80%&lt;/color&gt;生命值
+        /// </summary>
+        public const int LGHeroAbilityDescription2470 = 562000091;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1270202-Description-26-7-0
+        /// 回复攻击*&lt;color=#206100&gt;90%&lt;/color&gt;生命值
+        /// </summary>
+        public const int LGHeroAbilityDescription2670 = 862750706;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1270201-Description-27-7-0
+        /// 嘲讽率提升至&lt;color=#206100&gt;37%&lt;/color&gt;，反击率提升至&lt;color=#206100&gt;25%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription2770 = 23339846;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1270302-Description-29-7-0
+        /// 回复攻击*&lt;color=#206100&gt;105%&lt;/color&gt;生命值
+        /// </summary>
+        public const int LGHeroAbilityDescription2970 = 1741897238;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1270301-Description-30-7-0
+        /// 嘲讽率提升至&lt;color=#206100&gt;42%&lt;/color&gt;，反击率提升至&lt;color=#206100&gt;28%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription3070 = 421020367;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1270401-Description-32-7-0
+        /// 嘲讽率提升至&lt;color=#206100&gt;48%&lt;/color&gt;，反击率提升至&lt;color=#206100&gt;35%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription3270 = 1837065522;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1280101-Description-33-7-0
+        /// 随机对一名敌人造成攻击*&lt;color=#206100&gt;120%&lt;/color&gt;的伤害，并对敌人附加1层2回合&lt;color=#206100&gt;破甲&lt;/color&gt;，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription3370 = 1425987663;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1280102-Description-34-7-0
+        /// 在受到持有&lt;color=#206100&gt;破甲&lt;/color&gt;的敌人造成的伤害时，伤害减免提升&lt;color=#206100&gt;15%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription3470 = 116694417;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1280202-Description-36-7-0
+        /// 伤害减免提升至&lt;color=#206100&gt;20%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription3670 = 691293104;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1280201-Description-37-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;138%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription3770 = 231803904;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1280302-Description-39-7-0
+        /// 伤害减免提升至&lt;color=#206100&gt;25%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription3970 = 1021262832;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1280301-Description-40-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;160%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription4070 = 846002847;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1280401-Description-42-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;185%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription4270 = 836221666;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1290101-Description-43-7-0
+        /// 本回合连击率提升&lt;color=#206100&gt;25%&lt;/color&gt;，并立即进行一次普攻，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription4370 = 1344520217;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1290102-Description-44-7-0
+        /// 每造成一次连击伤害时，提升自身连击率&lt;color=#206100&gt;5%&lt;/color&gt;，持续2回合，可叠加3层
+        /// </summary>
+        public const int LGHeroAbilityDescription4470 = 500668307;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1290103-Description-45-7-0
+        /// 进入战斗后，攻击力提升&lt;color=#206100&gt;10%&lt;/color&gt;，速度提升8%
+        /// </summary>
+        public const int LGHeroAbilityDescription4570 = 1085823613;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1290202-Description-46-7-0
+        /// 连击率提升至&lt;color=#206100&gt;8%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription4670 = 2145957298;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1290201-Description-47-7-0
+        /// 连击率提升至&lt;color=#206100&gt;30%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription4770 = 1846294398;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1290203-Description-48-7-0
+        /// 攻击力提升至&lt;color=#206100&gt;15%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription4870 = 1257368897;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1290302-Description-49-7-0
+        /// 连击率提升至&lt;color=#206100&gt;12%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription4970 = 1043986446;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1290301-Description-50-7-0
+        /// 连击率提升至&lt;color=#206100&gt;35%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription5070 = 1876588671;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1290303-Description-51-7-0
+        /// 攻击力提升至&lt;color=#206100&gt;20%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription5170 = 1546864126;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1290401-Description-52-7-0
+        /// 连击率提升至&lt;color=#206100&gt;40%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription5270 = 1351233674;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1300101-Description-53-7-0
+        /// 对随机一名敌方造成攻击*&lt;color=#206100&gt;175%&lt;/color&gt;伤害并施加1层2回合&lt;color=#206100&gt;标记&lt;/color&gt;，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription5370 = 140825670;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1300102-Description-54-7-0
+        /// 对&lt;color=#206100&gt;标记&lt;/color&gt;敌人造成直接伤害时，自身攻击提升&lt;color=#206100&gt;12%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription5470 = 1893974464;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1300202-Description-56-7-0
+        /// 攻击提升至&lt;color=#206100&gt;16%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription5670 = 1101200069;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1300201-Description-57-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;200%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription5770 = 1576068017;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1300302-Description-59-7-0
+        /// 攻击提升至&lt;color=#206100&gt;20%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription5970 = 1025184541;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1300301-Description-60-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;225%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription6070 = 800033866;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1300401-Description-62-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;250%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription6270 = 1507379323;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1310101-Description-63-7-0
+        /// 对敌方血量百分比最低目标造成攻击*&lt;color=#206100&gt;175%&lt;/color&gt;伤害,冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription6370 = 1403377364;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1310102-Description-64-7-0
+        /// 对满血目标造成直接伤害时，伤害提升&lt;color=#206100&gt;20%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription6470 = 1696200766;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1310202-Description-66-7-0
+        /// 伤害提升至&lt;color=#206100&gt;25%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription6670 = 2129733531;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1310302-Description-69-7-0
+        /// 伤害提升至&lt;color=#206100&gt;30%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription6970 = 1631827863;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1320101-Description-73-7-0
+        /// 对敌方血量百分比最低的目标造成2次攻击*&lt;color=#206100&gt;95%&lt;/color&gt;伤害，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription7370 = 642573174;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1320102-Description-74-7-0
+        /// 若击杀敌人，则有35%概率立即获得1层&lt;color=#206100&gt;涌动&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription7470 = 1678800440;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1320202-Description-76-7-0
+        /// 概率提升至&lt;color=#206100&gt;40%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription7670 = 131959861;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1320201-Description-77-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;110%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription7770 = 191860105;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1320302-Description-79-7-0
+        /// 概率提升至&lt;color=#206100&gt;50%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription7970 = 1225923957;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1320301-Description-80-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;125%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription8070 = 375860462;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1320401-Description-82-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;145%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription8270 = 701096687;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1330101-Description-83-7-0
+        /// 对随机一名目标造成攻击*&lt;color=#206100&gt;160%&lt;/color&gt;伤害，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription8370 = 1988471152;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1330102-Description-84-7-0
+        /// 自身血量低于50%时，伤害提升&lt;color=#206100&gt;20%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription8470 = 1296483034;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1330103-Description-85-7-0
+        /// 进入战斗后，攻击力提升&lt;color=#206100&gt;8%&lt;/color&gt;，暴击伤害提升&lt;color=#206100&gt;15%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription8570 = 562995088;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1330201-Description-87-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;175%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription8770 = 657411135;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1330203-Description-88-7-0
+        /// 攻击提升至&lt;color=#206100&gt;12%&lt;/color&gt;，暴击伤害提升至&lt;color=#206100&gt;30%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription8870 = 264658696;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1330302-Description-89-7-0
+        /// 伤害提升至&lt;color=#206100&gt;35%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription8970 = 1165400219;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1330301-Description-90-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;195%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription9070 = 2083812334;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1330303-Description-91-7-0
+        /// 攻击提升至&lt;color=#206100&gt;15%&lt;/color&gt;，暴击伤害提升至&lt;color=#206100&gt;50%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription9170 = 617736187;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1330401-Description-92-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;215%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription9270 = 683704103;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1340101-Description-93-7-0
+        /// 对随机一个目标连续造成3次攻击*&lt;color=#206100&gt;60%&lt;/color&gt;伤害，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription9370 = 1130442582;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1340102-Description-94-7-0
+        /// 每造成3次伤害，有&lt;color=#206100&gt;30%&lt;/color&gt;概率获得1层3回合&lt;color=#206100&gt;会心&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription9470 = 358829376;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1340202-Description-96-7-0
+        /// 概率提升至&lt;color=#206100&gt;35%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription9670 = 142063205;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1340201-Description-97-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;65%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription9770 = 1097209985;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1340302-Description-99-7-0
+        /// 概率提升至&lt;color=#206100&gt;40%&lt;/color&gt;，触发次数降低至&lt;color=#206100&gt;2&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription9970 = 2086518861;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1340301-Description-100-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;75%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription10070 = 2043119925;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1340401-Description-102-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;85%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription10270 = 1289065894;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1350101-Description-103-7-0
+        /// 对随机一名目标造成攻击*&lt;color=#206100&gt;175%&lt;/color&gt;伤害，且该次伤害暴击率提升50%，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription10370 = 590576269;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1350102-Description-104-7-0
+        /// 对目标造成暴击伤害时，有&lt;color=#206100&gt;25%&lt;/color&gt;概率施加1层3回合&lt;color=#206100&gt;破甲&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription10470 = 807948313;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1360101-Description-113-7-0
+        /// 对一名随机敌人造成攻击*&lt;color=#206100&gt;190%&lt;/color&gt;伤害并施加1层2回合&lt;color=#206100&gt;标记&lt;/color&gt;，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription11370 = 1330066581;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1360102-Description-114-7-0
+        /// 对&lt;color=#206100&gt;标记&lt;/color&gt;敌人造成暴击时，暴击伤害提升&lt;color=#206100&gt;25%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription11470 = 1558980753;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1360202-Description-116-7-0
+        /// 暴击伤害提升至&lt;color=#206100&gt;35%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription11670 = 1321234998;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1360201-Description-117-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;220%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription11770 = 1875020704;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1360302-Description-119-7-0
+        /// 暴击伤害提升至&lt;color=#206100&gt;50%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription11970 = 953530976;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1360301-Description-120-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;255%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription12070 = 1590306177;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1360401-Description-122-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;290%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription12270 = 593754326;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1370101-Description-123-7-0
+        /// 随机选取2名敌人，造成1次攻击*&lt;color=#206100&gt;85%&lt;/color&gt;伤害。且有&lt;color=#206100&gt;25%&lt;/color&gt;概率对目标添加一层&lt;color=#206100&gt;灼烧&lt;/color&gt;，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription12370 = 280355229;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1370102-Description-124-7-0
+        /// 对持有&lt;color=#206100&gt;灼烧&lt;/color&gt;敌人造成直接伤害时，伤害提升&lt;color=#206100&gt;12%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription12470 = 1063832029;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1370103-Description-125-7-0
+        /// 进入战斗后，攻击力提升&lt;color=#206100&gt;12%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription12570 = 995923289;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1370202-Description-126-7-0
+        /// 伤害提升至&lt;color=#206100&gt;16%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription12670 = 969357390;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1370201-Description-127-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;95%&lt;/color&gt;，概率提升至&lt;color=#206100&gt;30%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription12770 = 483866524;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1370301-Description-130-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;105%&lt;/color&gt;，概率提升至&lt;color=#206100&gt;35%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription13070 = 1303719091;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1370303-Description-131-7-0
+        /// 攻击提升至&lt;color=#206100&gt;25%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription13170 = 1121676370;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1370401-Description-132-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;115%&lt;/color&gt;，概率提升至&lt;color=#206100&gt;40%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription13270 = 2077400680;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1380101-Description-133-7-0
+        /// 随机选取敌方至多3个目标造成1次攻击*&lt;color=#206100&gt;65%&lt;/color&gt;伤害，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription13370 = 1336580981;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1380102-Description-134-7-0
+        /// 每累计造成3次直接伤害，自身有&lt;color=#206100&gt;30%&lt;/color&gt;概率获得1层3回合&lt;color=#206100&gt;鼓舞&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription13470 = 72053661;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1380202-Description-136-7-0
+        /// 概率提升至&lt;color=#206100&gt;36%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription13670 = 13788726;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1380201-Description-137-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;72%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription13770 = 971391948;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1380302-Description-139-7-0
+        /// 概率提升至&lt;color=#206100&gt;45%&lt;/color&gt;，触发次数降低至&lt;color=#206100&gt;2&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription13970 = 552903732;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1380301-Description-140-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;82%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription14070 = 1855621853;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1380401-Description-142-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;95%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription14270 = 972517534;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1390101-Description-143-7-0
+        /// 随机选取3名敌方造成攻击*&lt;color=#206100&gt;90%&lt;/color&gt;伤害。若此次攻击时自身持有5层&lt;color=#206100&gt;充能&lt;/color&gt;，则清空&lt;color=#206100&gt;充能&lt;/color&gt;，且攻击附带有15%概率施加&lt;color=#206100&gt;冻结&lt;/color&gt;，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription14370 = 369017285;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1390102-Description-144-7-0
+        /// 战斗开始时，自身获得3层&lt;color=#206100&gt;充能&lt;/color&gt;。每次受到伤害时，有&lt;color=#206100&gt;30%&lt;/color&gt;概率获得1层&lt;color=#206100&gt;充能&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription14470 = 961475169;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1390201-Description-147-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;105%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription14770 = 1771987008;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1390302-Description-149-7-0
+        /// 战斗开始额外获得1层&lt;color=#206100&gt;充能&lt;/color&gt;，概率提升至&lt;color=#206100&gt;45%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription14970 = 518503044;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1390301-Description-150-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;118%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription15070 = 6543547;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1390401-Description-152-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;132%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription15270 = 7683268;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1400101-Description-153-7-0
+        /// 选取敌方全体并造成攻击*&lt;color=#206100&gt;45%&lt;/color&gt;伤害，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription15370 = 1346118352;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1400102-Description-154-7-0
+        /// 对目标造成普攻伤害时，有&lt;color=#206100&gt;30%&lt;/color&gt;概率施加1层3回合&lt;color=#206100&gt;破甲&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription15470 = 368949588;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1400201-Description-157-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;50%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription15770 = 1546025573;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1400301-Description-160-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;60%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription16070 = 1384389632;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1400401-Description-162-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;70%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription16270 = 190028835;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1410101-Description-163-7-0
+        /// 选取友方1名生命值百分比最低的单位为目标，回复攻击*&lt;color=#206100&gt;100%&lt;/color&gt;的生命值,冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription16370 = 2108868076;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1410102-Description-164-7-0
+        /// 治疗友方后，目标下一次造成直接伤害提升&lt;color=#206100&gt;15%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription16470 = 955768892;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1410103-Description-165-7-0
+        /// 进入战斗后，治疗加成提升&lt;color=#206100&gt;10%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription16570 = 1303410768;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1410202-Description-166-7-0
+        /// 伤害提升至&lt;color=#206100&gt;20%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription16670 = 1185732243;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1410201-Description-167-7-0
+        /// 回复提升至攻击*&lt;color=#206100&gt;110%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription16770 = 736683613;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1410203-Description-168-7-0
+        /// 治疗加成提升至&lt;color=#206100&gt;15%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription16870 = 44652758;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1410301-Description-170-7-0
+        /// 回复提升至攻击*&lt;color=#206100&gt;120%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription17070 = 1642046926;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1410303-Description-171-7-0
+        /// 治疗加成提升至&lt;color=#206100&gt;20%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription17170 = 327249671;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1410401-Description-172-7-0
+        /// 回复提升至攻击*&lt;color=#206100&gt;130%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription17270 = 826164537;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1420101-Description-173-7-0
+        /// 选取友方1名生命值百分比最低的单位为目标，回复攻击*&lt;color=#206100&gt;110%&lt;/color&gt;的生命值，并附带1层&lt;color=#206100&gt;1&lt;/color&gt;回合&lt;color=#206100&gt;自愈&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription17370 = 1444102880;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1420102-Description-174-7-0
+        /// 释放技能后有&lt;color=#206100&gt;25%&lt;/color&gt;概率对自身也施加1层1回合&lt;color=#206100&gt;自愈&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription17470 = 1671564016;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1420201-Description-177-7-0
+        /// 回复提升至攻击*&lt;color=#206100&gt;125%&lt;/color&gt;，&lt;color=#206100&gt;自愈&lt;/color&gt;提升至&lt;color=#206100&gt;2&lt;/color&gt;回合&lt;color=#206100&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription17770 = 840618529;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1420302-Description-179-7-0
+        /// 概率提升至&lt;color=#206100&gt;45%&lt;/color&gt;，&lt;color=#206100&gt;自愈&lt;/color&gt;提升至&lt;color=#206100&gt;2&lt;/color&gt;回合&lt;color=#206100&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription17970 = 868999841;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1420301-Description-180-7-0
+        /// 回复提升至攻击*&lt;color=#206100&gt;140%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription18070 = 1380021724;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1420401-Description-182-7-0
+        /// 回复提升至攻击*&lt;color=#206100&gt;160%&lt;/color&gt;，&lt;color=#206100&gt;自愈&lt;/color&gt;提升至&lt;color=#206100&gt;3&lt;/color&gt;回合&lt;color=#206100&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription18270 = 270186275;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1430101-Description-183-7-0
+        /// 选取友方2名生命值百分比最低的单位为目标，回复攻击*&lt;color=#206100&gt;75%&lt;/color&gt;的生命值，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription18370 = 885777140;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1430102-Description-184-7-0
+        /// 治疗友方后，接下来1回合内友方吸血率提升&lt;color=#206100&gt;12%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription18470 = 23497120;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1430202-Description-186-7-0
+        /// 吸血率提升至&lt;color=#206100&gt;18%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription18670 = 164276971;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1430201-Description-187-7-0
+        /// 回复提升至攻击*&lt;color=#206100&gt;85%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription18770 = 694639665;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1430302-Description-189-7-0
+        /// 效果提升至&lt;color=#206100&gt;2&lt;/color&gt;回合，吸血率提升至&lt;color=#206100&gt;25%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription18970 = 995073285;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1430301-Description-190-7-0
+        /// 回复提升至攻击*&lt;color=#206100&gt;95%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription19070 = 1305890294;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1430401-Description-192-7-0
+        /// 回复提升至攻击*&lt;color=#206100&gt;105%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription19270 = 206717677;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1440101-Description-193-7-0
+        /// 选取友方1名生命值百分比最低的单位为目标，回复攻击*&lt;color=#206100&gt;120%&lt;/color&gt;的生命值。并为其提供持续3回合攻击*&lt;color=#206100&gt;80%&lt;/color&gt;的&lt;color=#206100&gt;护盾&lt;/color&gt;，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription19370 = 604237240;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1440102-Description-194-7-0
+        /// 治疗友方时，有&lt;color=#206100&gt;30%&lt;/color&gt;概率为其添加1层3回合&lt;color=#206100&gt;鼓舞&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription19470 = 1920068860;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1440201-Description-197-7-0
+        /// 回复提升至攻击*&lt;color=#206100&gt;135%&lt;/color&gt;，&lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;90%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription19770 = 1968347933;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1440301-Description-200-7-0
+        /// 回复提升至攻击*&lt;color=#206100&gt;150%&lt;/color&gt;，&lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;105%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription20070 = 1894107243;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1440401-Description-202-7-0
+        /// 回复提升至攻击*&lt;color=#206100&gt;165%&lt;/color&gt;，&lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;125%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription20270 = 2042183500;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1450101-Description-203-7-0
+        /// 为自身添加攻击*&lt;color=#206100&gt;220%&lt;/color&gt;的&lt;color=#206100&gt;护盾&lt;/color&gt;，持续2回合。并立即进行1次普攻
+        /// </summary>
+        public const int LGHeroAbilityDescription20370 = 1943937899;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1450102-Description-204-7-0
+        /// 当自身存在护盾时，护甲提升&lt;color=#206100&gt;40&lt;/color&gt;%
+        /// </summary>
+        public const int LGHeroAbilityDescription20470 = 2085552855;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1450202-Description-206-7-0
+        /// 护甲提升至&lt;color=#206100&gt;55&lt;/color&gt;%
+        /// </summary>
+        public const int LGHeroAbilityDescription20670 = 1265357172;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1450201-Description-207-7-0
+        /// &lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;280%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription20770 = 115783538;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1450302-Description-209-7-0
+        /// 护甲提升至&lt;color=#206100&gt;70&lt;/color&gt;%
+        /// </summary>
+        public const int LGHeroAbilityDescription20970 = 700052414;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1450301-Description-210-7-0
+        /// &lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;380%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription21070 = 1656578713;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1450401-Description-212-7-0
+        /// &lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;500%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription21270 = 1727529154;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1460101-Description-213-7-0
+        /// 随机对3名目标造成2次攻击*&lt;color=#206100&gt;55%&lt;/color&gt;伤害，每次造成伤害时，有&lt;color=#206100&gt;20%&lt;/color&gt;概率施加1回合&lt;color=#206100&gt;冻结&lt;/color&gt;，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription21370 = 1026929471;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1460102-Description-214-7-0
+        /// 造成直接伤害时，有&lt;color=#206100&gt;48%&lt;/color&gt;概率对目标施加1层2回合&lt;color=#206100&gt;破甲&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription21470 = 1531270075;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1460202-Description-216-7-0
+        /// 概率提升至&lt;color=#206100&gt;56%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription21670 = 2074769904;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1460201-Description-217-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;70%&lt;/color&gt;，概率提升至&lt;color=#206100&gt;28%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription21770 = 112580518;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1460302-Description-219-7-0
+        /// 概率提升至&lt;color=#206100&gt;65%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription21970 = 26677174;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1460301-Description-220-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;90%&lt;/color&gt;，概率提升至&lt;color=#206100&gt;35%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription22070 = 1365955671;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1460401-Description-222-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;120%&lt;/color&gt;，概率提升至&lt;color=#206100&gt;45%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription22270 = 211978036;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1470101-Description-223-7-0
+        /// 随机选取1名敌方目标，对其造成攻击*&lt;color=#206100&gt;240%&lt;/color&gt;伤害，若触发暴击则额外提升&lt;color=#206100&gt;50%&lt;/color&gt;暴击伤害，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription22370 = 1916652355;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1470102-Description-224-7-0
+        /// 造成暴击时，每有1名友方存活，最终伤害提升&lt;color=#206100&gt;2.5%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription22470 = 1145364299;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1470202-Description-226-7-0
+        /// 最终伤害提升至&lt;color=#206100&gt;3.5%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription22670 = 1965009900;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1470201-Description-227-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;300%&lt;/color&gt;，暴击伤害提升至&lt;color=#206100&gt;75%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription22770 = 421579206;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1470302-Description-229-7-0
+        /// 最终伤害提升至&lt;color=#206100&gt;5%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription22970 = 654359026;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1470301-Description-230-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;390%&lt;/color&gt;，暴击伤害提升至&lt;color=#206100&gt;100%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription23070 = 1001740129;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1470401-Description-232-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;500%&lt;/color&gt;，暴击伤害提升至&lt;color=#206100&gt;125%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription23270 = 791105270;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1480101-Description-233-7-0
+        /// 选取友方3名生命值百分比最低的单位为目标，回复攻击力&lt;color=#206100&gt;70%&lt;/color&gt;的生命值，并为其添加1层2回合&lt;color=#206100&gt;会心&lt;/color&gt;，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription23370 = 145808087;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1480102-Description-234-7-0
+        /// 释放技能时，有&lt;color=#206100&gt;30%&lt;/color&gt;概率额外对目标添加1层2回合&lt;color=#206100&gt;会心&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription23470 = 2086335623;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1480201-Description-237-7-0
+        /// 回复提升至攻击*&lt;color=#206100&gt;75%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription23770 = 2142931506;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1480302-Description-239-7-0
+        /// 概率提升至&lt;color=#206100&gt;55%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription23970 = 913503434;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1480301-Description-240-7-0
+        /// 回复提升至攻击*&lt;color=#206100&gt;82%&lt;/color&gt;，&lt;color=#206100&gt;会心&lt;/color&gt;提升至&lt;color=#206100&gt;2&lt;/color&gt;层
+        /// </summary>
+        public const int LGHeroAbilityDescription24070 = 496934299;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1480401-Description-242-7-0
+        /// 回复提升至攻击*&lt;color=#206100&gt;90%&lt;/color&gt;，&lt;color=#206100&gt;会心&lt;/color&gt;提升至&lt;color=#206100&gt;3&lt;/color&gt;回合
+        /// </summary>
+        public const int LGHeroAbilityDescription24270 = 589697764;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1490101-Description-243-7-0
+        /// 随机选取1名敌方目标，对其造成3次攻击*&lt;color=#206100&gt;75%&lt;/color&gt;伤害
+        /// </summary>
+        public const int LGHeroAbilityDescription24370 = 581700835;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1490102-Description-244-7-0
+        /// 造成直接伤害时，有&lt;color=#206100&gt;40%&lt;/color&gt;概率为自身添加1层2回合&lt;color=#206100&gt;鼓舞&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription24470 = 382570215;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1490301-Description-250-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;120%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription25070 = 900181665;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1490401-Description-252-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;150%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription25270 = 1886896730;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1500101-Description-253-7-0
+        /// 选取友方2名生命值百分比最低的单位为目标，为其附加&lt;color=#206100&gt;2&lt;/color&gt;回合&lt;color=#206100&gt;生机&lt;/color&gt;并治愈攻击*&lt;color=#206100&gt;64%&lt;/color&gt;生命值，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription25370 = 587057056;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1500102-Description-254-7-0
+        /// 持有&lt;color=#206100&gt;生机&lt;/color&gt;的友方造成直接伤害时，额外附加其攻击*&lt;color=#206100&gt;20%&lt;/color&gt;的伤害
+        /// </summary>
+        public const int LGHeroAbilityDescription25470 = 1838151332;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1500202-Description-256-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;25%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription25670 = 316247215;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1500201-Description-257-7-0
+        /// 回复提升至攻击*&lt;color=#206100&gt;72%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription25770 = 1359181221;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1500302-Description-259-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;35%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription25970 = 767575869;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1500301-Description-260-7-0
+        /// &lt;color=#206100&gt;生机&lt;/color&gt;提升至&lt;color=#206100&gt;2&lt;/color&gt;回合，回复提升至攻击*&lt;color=#206100&gt;80%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription26070 = 1097547352;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1500401-Description-262-7-0
+        /// &lt;color=#206100&gt;生机&lt;/color&gt;提升至&lt;color=#206100&gt;3&lt;/color&gt;回合，回复提升至攻击*&lt;color=#206100&gt;88%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription26270 = 1943200571;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1510101-Description-263-7-0
+        /// 对全体敌人造成攻击力&lt;color=#206100&gt;65%&lt;/color&gt;伤害并减少目标1回合内暴击伤害减免&lt;color=#206100&gt;25%&lt;/color&gt;，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription26370 = 1935631636;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1510102-Description-264-7-0
+        /// 死亡时复活，血量回复至最大生命值&lt;color=#206100&gt;40%&lt;/color&gt;，每场战斗生效1次
+        /// </summary>
+        public const int LGHeroAbilityDescription26470 = 363057556;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1510202-Description-266-7-0
+        /// 回复提升至最大生命值&lt;color=#206100&gt;55%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription26670 = 1966708331;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1510201-Description-267-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;85%&lt;/color&gt;，减益提升至&lt;color=#206100&gt;2&lt;/color&gt;回合，效果提升至&lt;color=#206100&gt;35%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription26770 = 865824645;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1510302-Description-269-7-0
+        /// 回复提升至最大生命值&lt;color=#206100&gt;75%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription26970 = 357366457;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1510301-Description-270-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;110%&lt;/color&gt;，效果提升至&lt;color=#206100&gt;45%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription27070 = 1423987102;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1510401-Description-272-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;140%&lt;/color&gt;，减益提升至&lt;color=#206100&gt;3&lt;/color&gt;回合，效果提升至&lt;color=#206100&gt;55%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription27270 = 261760169;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1520101-Description-273-7-0
+        /// 对至多3名生命值百分比最低的目标，根据选取目标数量，造成攻击*&lt;color=#206100&gt;180%/130%/80%&lt;/color&gt;伤害，本次伤害暴击率提升&lt;color=#206100&gt;15%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription27370 = 337250040;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1520102-Description-274-7-0
+        /// 每次造成伤害时，若未触发暴击，则自身获得1层2回合&lt;color=#206100&gt;会心&lt;/color&gt;。每有1层会心，攻击提升&lt;color=#206100&gt;15%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription27470 = 1314152600;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1520201-Description-277-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;225%/165%/100%&lt;/color&gt;，暴击率提升至&lt;color=#206100&gt;20%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription27770 = 1124427193;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1520203-Description-278-7-0
+        /// 攻击提升至&lt;color=#206100&gt;15%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription27870 = 1501260478;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1520301-Description-280-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;280%/205%/125%&lt;/color&gt;，暴击率提升至&lt;color=#206100&gt;30%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription28070 = 1179078188;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1520401-Description-282-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;350%/255%/155%&lt;/color&gt;，暴击率提升至&lt;color=#206100&gt;50%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription28270 = 751129619;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1530101-Description-283-7-0
+        /// 随机选取1名敌方为目标，造成1次攻击*&lt;color=#206100&gt;100%&lt;/color&gt;伤害并弹射3次。每造成1次伤害获得1层2回合&lt;color=#206100&gt;会心&lt;/color&gt;，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription28370 = 1689202308;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1530102-Description-284-7-0
+        /// 技能伤害额外降低目标&lt;color=#206100&gt;40%&lt;/color&gt;恢复加成，持续2回合
+        /// </summary>
+        public const int LGHeroAbilityDescription28470 = 2063949104;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1530202-Description-286-7-0
+        /// 减益效果提升至&lt;color=#206100&gt;50%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription28670 = 1484867659;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1530201-Description-287-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;130%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription28770 = 1743527889;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1530302-Description-289-7-0
+        /// 减益效果提升至&lt;color=#206100&gt;65%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription28970 = 192099101;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1530301-Description-290-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;170%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription29070 = 265726606;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1540101-Description-293-7-0
+        /// 随机选取3名敌人造成2次攻击*&lt;color=#206100&gt;30%&lt;/color&gt;伤害，每次伤害对敌方添加1层&lt;color=#206100&gt;灼烧&lt;/color&gt;，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription29370 = 1200569496;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1540102-Description-294-7-0
+        /// 对敌人造成普攻伤害时，若目标已有&lt;color=#206100&gt;灼烧&lt;/color&gt;，则有&lt;color=#206100&gt;20%&lt;/color&gt;概率立即结算一次&lt;color=#206100&gt;灼烧&lt;/color&gt;效果
+        /// </summary>
+        public const int LGHeroAbilityDescription29470 = 123742268;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1540201-Description-297-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;40%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription29770 = 1217552941;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1550101-Description-303-7-0
+        /// 随机选取1名敌人，对其造成攻击*&lt;color=#206100&gt;210%&lt;/color&gt;的伤害，并将该伤害的&lt;color=#206100&gt;50%&lt;/color&gt;转化为自身持续2回合&lt;color=#206100&gt;护盾&lt;/color&gt;，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription30370 = 1294664529;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1550102-Description-304-7-0
+        /// 当自身存在&lt;color=#206100&gt;护盾&lt;/color&gt;时，提升自身&lt;color=#206100&gt;15%&lt;/color&gt;攻击加成
+        /// </summary>
+        public const int LGHeroAbilityDescription30470 = 1212040317;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1550202-Description-306-7-0
+        /// 攻击加成提升至&lt;color=#206100&gt;20%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription30670 = 2109598730;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1550201-Description-307-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;250%&lt;/color&gt;，转化率提升至&lt;color=#206100&gt;60%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription30770 = 596090812;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1550302-Description-309-7-0
+        /// 攻击加成提升至&lt;color=#206100&gt;28%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription30970 = 873386064;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1550301-Description-310-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;300%&lt;/color&gt;，转化率提升至&lt;color=#206100&gt;75%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription31070 = 436827927;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1550401-Description-312-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;360%&lt;/color&gt;，转化率提升至&lt;color=#206100&gt;90%&lt;/color&gt;，&lt;color=#206100&gt;护盾&lt;/color&gt;提升至&lt;color=#206100&gt;3&lt;/color&gt;回合
+        /// </summary>
+        public const int LGHeroAbilityDescription31270 = 1676594552;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1560101-Description-313-7-0
+        /// 选取至多3名友方，回复攻击*&lt;color=#206100&gt;70%&lt;/color&gt;生命值，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription31370 = 1356772641;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1560102-Description-314-7-0
+        /// 释放技能时，有&lt;color=#206100&gt;30%&lt;/color&gt;概率为目标施加1层2回合&lt;color=#206100&gt;鼓舞&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription31470 = 386145261;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1560302-Description-319-7-0
+        /// 概率提升至&lt;color=#206100&gt;50%&lt;/color&gt;，&lt;color=#206100&gt;鼓舞&lt;/color&gt;提升至&lt;color=#206100&gt;3&lt;/color&gt;回合
+        /// </summary>
+        public const int LGHeroAbilityDescription31970 = 1282072820;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1560301-Description-320-7-0
+        /// 回复提升至攻击*&lt;color=#206100&gt;80%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription32070 = 2120869709;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1560401-Description-322-7-0
+        /// 回复提升至攻击*&lt;color=#206100&gt;90%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription32270 = 1766620290;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1570101-Description-323-7-0
+        /// 随机获得一种灵力附体，并随机对一名敌人造成攻击*&lt;color=#206100&gt;160%&lt;/color&gt;伤害，并随机切换至一种灵体，冷却3回合
+        /// 【大地之灵】：&lt;color=#206100&gt;10%&lt;/color&gt;概率使伤害目标眩晕，【风暴之灵】：闪避率提升&lt;color=#206100&gt;15%&lt;/color&gt;，【火焰之灵】：普攻附加&lt;color=#206100&gt;1&lt;/color&gt;层&lt;color=#206100&gt;灼烧&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription32370 = 1485023281;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1570102-Description-324-7-0
+        /// 自身每经过2回合，有15%概率对随机1名敌人施加1层&lt;color=#206100&gt;灼烧&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription32470 = 1931251249;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1570202-Description-326-7-0
+        /// 触发回合降低至&lt;color=#206100&gt;1&lt;/color&gt;，概率提升至&lt;color=#206100&gt;18%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription32670 = 651673386;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1570201-Description-327-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;210%&lt;/color&gt;，【大地之灵】：概率提升至&lt;color=#206100&gt;12%&lt;/color&gt;，【风暴之灵】：闪避率提升至&lt;color=#206100&gt;20%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription32770 = 403700976;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1570301-Description-330-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;270%&lt;/color&gt;，【大地之灵】：概率提升至&lt;color=#206100&gt;16%&lt;/color&gt;，【风暴之灵】：闪避率提升至&lt;color=#206100&gt;25%&lt;/color&gt;，【火焰之灵】：&lt;color=#206100&gt;灼烧&lt;/color&gt;提升至&lt;color=#206100&gt;2&lt;/color&gt;层
+        /// </summary>
+        public const int LGHeroAbilityDescription33070 = 868548119;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1570401-Description-332-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;350%&lt;/color&gt;，【大地之灵】：概率提升至&lt;color=#206100&gt;20%&lt;/color&gt;，【风暴之灵】：闪避率提升至&lt;color=#206100&gt;30%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription33270 = 179342892;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1580101-Description-333-7-0
+        /// 对敌方生命值最低的敌人造成2段攻击*&lt;color=#206100&gt;130%&lt;/color&gt;的伤害并附加2层&lt;color=#206100&gt;灼烧&lt;/color&gt;，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription33370 = 192703929;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1580102-Description-334-7-0
+        /// 吸血率提升&lt;color=#206100&gt;5%&lt;/color&gt;，对持有&lt;color=#206100&gt;灼烧&lt;/color&gt;目标造成伤害时，额外提升自身&lt;color=#206100&gt;10%&lt;/color&gt;吸血率
+        /// </summary>
+        public const int LGHeroAbilityDescription33470 = 1448484097;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1580202-Description-336-7-0
+        /// 吸血率提升至&lt;color=#206100&gt;10%&lt;/color&gt;，额外效果提升至&lt;color=#206100&gt;15%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription33670 = 855420610;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1580302-Description-339-7-0
+        /// 吸血率提升至&lt;color=#206100&gt;15%&lt;/color&gt;，额外效果提升至&lt;color=#206100&gt;20%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription33970 = 1903167584;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1580401-Description-342-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;285%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription34270 = 1743402618;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1590101-Description-343-7-0
+        /// 对生命值最低的敌人施加2层3回合&lt;color=#206100&gt;中毒&lt;/color&gt;后造成攻击*&lt;color=#206100&gt;180%&lt;/color&gt;伤害并引爆&lt;color=#206100&gt;中毒&lt;/color&gt;，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription34370 = 2031505929;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1590102-Description-344-7-0
+        /// 造成直接伤害时，有&lt;color=#206100&gt;20%&lt;/color&gt;概率对目标施加1层3回合&lt;color=#206100&gt;中毒&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription34470 = 1413315477;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1590202-Description-346-7-0
+        /// 概率提升至&lt;color=#206100&gt;30%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription34670 = 153370626;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1590201-Description-347-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;235%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription34770 = 1539632564;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1590301-Description-350-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;305%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription35070 = 668053679;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1590401-Description-352-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;395%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription35270 = 435069512;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1600101-Description-353-7-0
+        /// 连续5次对随机敌人造成攻击*&lt;color=#206100&gt;45%&lt;/color&gt;伤害，每段伤害有&lt;color=#206100&gt;20%&lt;/color&gt;概率对目标施加1层&lt;color=#206100&gt;灼烧&lt;/color&gt;，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription35370 = 383668972;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1600102-Description-354-7-0
+        /// 普攻伤害提升&lt;color=#206100&gt;10%&lt;/color&gt;，普攻对持有&lt;color=#206100&gt;灼烧&lt;/color&gt;的敌人额外造成&lt;color=#206100&gt;15%&lt;/color&gt;伤害
+        /// </summary>
+        public const int LGHeroAbilityDescription35470 = 454115520;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1600202-Description-356-7-0
+        /// 普攻伤害提升至&lt;color=#206100&gt;15%&lt;/color&gt;，额外伤害提升至&lt;color=#206100&gt;20%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription35670 = 1661263299;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1600201-Description-357-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;60%&lt;/color&gt;，概率提升至&lt;color=#206100&gt;25%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription35770 = 1441214001;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1600302-Description-359-7-0
+        /// 普攻伤害提升至&lt;color=#206100&gt;25%&lt;/color&gt;，额外伤害提升至&lt;color=#206100&gt;28%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription35970 = 649998073;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1600301-Description-360-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;75%&lt;/color&gt;，概率提升至&lt;color=#206100&gt;30%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription36070 = 155303564;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1600401-Description-362-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;100%&lt;/color&gt;，概率提升至&lt;color=#206100&gt;40%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription36270 = 1345296015;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1610101-Description-363-7-0
+        /// 对至多3名友方治疗攻击*&lt;color=#206100&gt;70%&lt;/color&gt;点生命，并使目标接下来&lt;color=#206100&gt;1&lt;/color&gt;次直接攻击对目标添加1层3回合&lt;color=#206100&gt;中毒&lt;/color&gt;，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription36370 = 934189696;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1610102-Description-364-7-0
+        /// 普攻有&lt;color=#206100&gt;45%&lt;/color&gt;概率对目标施加1层3回合&lt;color=#206100&gt;中毒&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription36470 = 103002992;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1610301-Description-370-7-0
+        /// 回复提升至攻击*&lt;color=#206100&gt;90%&lt;/color&gt;，生效次数提升为&lt;color=#206100&gt;2&lt;/color&gt;次
+        /// </summary>
+        public const int LGHeroAbilityDescription37070 = 487362690;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1610401-Description-372-7-0
+        /// 回复提升至攻击*&lt;color=#206100&gt;100%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription37270 = 1751874621;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1620101-Description-373-7-0
+        /// 对全体敌人造成3段攻击*&lt;color=#206100&gt;30%&lt;/color&gt;点伤害，并恢复自身最大生命值*&lt;color=#206100&gt;8%&lt;/color&gt;生命值，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription37370 = 1464780876;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1620102-Description-374-7-0
+        /// 每造成&lt;color=#206100&gt;3&lt;/color&gt;次伤害，有&lt;color=#206100&gt;40%&lt;/color&gt;概率为自身施加1层持续2回合&lt;color=#206100&gt;坚固&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription37470 = 190180156;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1620201-Description-377-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;38%&lt;/color&gt;，回复提升至最大生命值*&lt;color=#206100&gt;12%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription37770 = 837704685;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1620302-Description-379-7-0
+        /// 触发条件降低为&lt;color=#206100&gt;2&lt;/color&gt;次，概率提升至&lt;color=#206100&gt;65%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription37970 = 80928789;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1620301-Description-380-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;45%&lt;/color&gt;，回复提升至最大生命值*&lt;color=#206100&gt;16%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription38070 = 1835617792;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1620401-Description-382-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;55%&lt;/color&gt;，回复提升至最大生命值*&lt;color=#206100&gt;20%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription38270 = 901627623;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1630101-Description-383-7-0
+        /// 对至多3名敌人造成1次攻击*&lt;color=#206100&gt;85%&lt;/color&gt;点伤害，并附带自身&lt;color=#206100&gt;护盾&lt;/color&gt;*&lt;color=#206100&gt;25%&lt;/color&gt;点伤害，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription38370 = 186642608;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1630102-Description-384-7-0
+        /// 自身回合开始时，若没有&lt;color=#206100&gt;护盾&lt;/color&gt;，则获得攻击*&lt;color=#206100&gt;30%&lt;/color&gt;点持续2回合的&lt;color=#206100&gt;护盾&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription38470 = 147976124;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1630103-Description-385-7-0
+        /// 攻击提升至&lt;color=#206100&gt;12%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription38570 = 829103596;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1630202-Description-386-7-0
+        /// &lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;50%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription38670 = 549978351;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1630201-Description-387-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;110%&lt;/color&gt;，额外伤害提升至&lt;color=#206100&gt;护盾&lt;/color&gt;*&lt;color=#206100&gt;40%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription38770 = 1277010669;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1630302-Description-389-7-0
+        /// &lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;75%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription38970 = 2057840985;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1630301-Description-390-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;140%&lt;/color&gt;，额外伤害提升至&lt;color=#206100&gt;护盾&lt;/color&gt;*&lt;color=#206100&gt;55%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription39070 = 1244424306;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1630401-Description-392-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;180%&lt;/color&gt;，额外伤害提升至&lt;color=#206100&gt;护盾&lt;/color&gt;*&lt;color=#206100&gt;75%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription39270 = 2108715321;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1640101-Description-393-7-0
+        /// 对至多3名友方治疗攻击*&lt;color=#206100&gt;80%&lt;/color&gt;点生命，并使目标接下来1次受到的伤害减少&lt;color=#206100&gt;20%&lt;/color&gt;，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription39370 = 386749732;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1640102-Description-394-7-0
+        /// 自身存活时，提升友方的暴击伤害减免&lt;color=#206100&gt;15%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription39470 = 1560151256;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1640202-Description-396-7-0
+        /// 暴伤减免提升至&lt;color=#206100&gt;25%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription39670 = 1124348907;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1640201-Description-397-7-0
+        /// 回复提升至攻击*&lt;color=#206100&gt;95%&lt;/color&gt;，减伤提升至&lt;color=#206100&gt;25%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription39770 = 1981979641;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1640302-Description-399-7-0
+        /// 暴伤减免提升至&lt;color=#206100&gt;45%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription39970 = 224221017;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1640301-Description-400-7-0
+        /// 回复提升至攻击*&lt;color=#206100&gt;108%&lt;/color&gt;，减伤提升至&lt;color=#206100&gt;30%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription40070 = 1768913931;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1640401-Description-402-7-0
+        /// 回复提升至攻击*&lt;color=#206100&gt;122%&lt;/color&gt;，减伤提升至&lt;color=#206100&gt;40%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription40270 = 1093952612;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1650101-Description-403-7-0
+        /// 对敌方生命值最低的敌人造成1段攻击*&lt;color=#206100&gt;225%&lt;/color&gt;的伤害，并将伤害值的25%转化为持续3回合&lt;color=#206100&gt;护盾&lt;/color&gt;，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription40370 = 1030334339;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1650102-Description-404-7-0
+        /// &lt;color=#206100&gt;护盾&lt;/color&gt;存在时，自身获得&lt;color=#206100&gt;20%&lt;/color&gt;技能伤害减免
+        /// </summary>
+        public const int LGHeroAbilityDescription40470 = 1702169303;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1650202-Description-406-7-0
+        /// 技能伤害减免提升至&lt;color=#206100&gt;30%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription40670 = 1177467180;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1650201-Description-407-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;280%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription40770 = 399812402;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1650302-Description-409-7-0
+        /// 技能伤害减免提升至&lt;color=#206100&gt;45%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription40970 = 168138638;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1650301-Description-410-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;350%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription41070 = 1835986945;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1650401-Description-412-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;435%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription41270 = 2072986274;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1660101-Description-413-7-0
+        /// 对随机一名敌人造成3段攻击*&lt;color=#206100&gt;60%&lt;/color&gt;伤害，并获得1层持续2回合&lt;color=#206100&gt;鼓舞&lt;/color&gt;。若击杀敌人，则额外获得攻击*&lt;color=#206100&gt;140%&lt;/color&gt;点持续3回合&lt;color=#206100&gt;护盾&lt;/color&gt;，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription41370 = 218634687;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1660102-Description-414-7-0
+        /// 当自身获得&lt;color=#206100&gt;护盾&lt;/color&gt;时，&lt;color=#206100&gt;25%&lt;/color&gt;概率额外获得1层持续2回合&lt;color=#206100&gt;鼓舞&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription41470 = 204229203;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1660201-Description-417-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;80%&lt;/color&gt;，&lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;160%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription41770 = 1624858494;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1660301-Description-420-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;100%&lt;/color&gt;，&lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;200%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription42070 = 662331879;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1660401-Description-422-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;130%&lt;/color&gt;，&lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;250%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription42270 = 1034320924;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1670101-Description-423-7-0
+        /// 对至多3名友方治疗攻击*&lt;color=#206100&gt;48%&lt;/color&gt;点生命，并为目标添加攻击*&lt;color=#206100&gt;40%&lt;/color&gt;点持续2回合&lt;color=#206100&gt;护盾&lt;/color&gt;，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription42370 = 396111659;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1670102-Description-424-7-0
+        /// 自身存活时，友方全体获得&lt;color=#206100&gt;15%&lt;/color&gt;恢复加成
+        /// </summary>
+        public const int LGHeroAbilityDescription42470 = 270655387;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1670202-Description-426-7-0
+        /// 恢复加成提升至&lt;color=#206100&gt;20%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription42670 = 1674847092;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1670201-Description-427-7-0
+        /// 回复提升至攻击*&lt;color=#206100&gt;54%&lt;/color&gt;，&lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;55%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription42770 = 556132214;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1670302-Description-429-7-0
+        /// 恢复加成提升至&lt;color=#206100&gt;28%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription42970 = 346097330;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1670301-Description-430-7-0
+        /// 回复提升至攻击*&lt;color=#206100&gt;58%&lt;/color&gt;，&lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;70%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription43070 = 868703801;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1670401-Description-432-7-0
+        /// 回复提升至攻击*&lt;color=#206100&gt;64%&lt;/color&gt;，&lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;95%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription43270 = 1401863910;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1680101-Description-433-7-0
+        /// 对随机一名敌人造成攻击*&lt;color=#206100&gt;160%&lt;/color&gt;伤害并附带1层3回合&lt;color=#206100&gt;中毒&lt;/color&gt;，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription43370 = 765781271;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1680102-Description-434-7-0
+        /// 提升&lt;color=#206100&gt;10%&lt;/color&gt;伤害减免，并且受伤时有&lt;color=#206100&gt;48%&lt;/color&gt;概率对伤害来源目标施加1层3回合&lt;color=#206100&gt;中毒&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription43470 = 713280303;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1680202-Description-436-7-0
+        /// 效果提升至&lt;color=#206100&gt;15%&lt;/color&gt;，概率提升至&lt;color=#206100&gt;56%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription43670 = 606089096;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1680302-Description-439-7-0
+        /// 效果提升至&lt;color=#206100&gt;25%&lt;/color&gt;，概率提升至&lt;color=#206100&gt;65%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription43970 = 1193795570;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1680301-Description-440-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;270%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription44070 = 1075777131;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1690101-Description-443-7-0
+        /// 对至多3名敌人造成1次攻击*&lt;color=#206100&gt;88%&lt;/color&gt;点伤害，并附带1层3回合&lt;color=#206100&gt;中毒&lt;/color&gt;，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription44370 = 1907597435;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1690102-Description-444-7-0
+        /// 对&lt;color=#206100&gt;中毒&lt;/color&gt;敌人造成伤害时，提升&lt;color=#206100&gt;15%&lt;/color&gt;最终伤害加成，并有&lt;color=#206100&gt;15%&lt;/color&gt;概率再次施加1层3回合&lt;color=#206100&gt;中毒&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription44470 = 1922578807;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1690202-Description-446-7-0
+        /// 增伤提升至&lt;color=#206100&gt;25%&lt;/color&gt;，概率提升至&lt;color=#206100&gt;25%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription44670 = 330683172;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1690201-Description-447-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;112%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription44770 = 1104409586;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1690302-Description-449-7-0
+        /// 增伤提升至&lt;color=#206100&gt;40%&lt;/color&gt;，概率提升至&lt;color=#206100&gt;40%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription44970 = 361843622;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1690401-Description-452-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;180%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription45270 = 33713226;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1700101-Description-453-7-0
+        /// 对随机一名敌人造成攻击*&lt;color=#206100&gt;145%&lt;/color&gt;伤害并引爆目标身上的&lt;color=#206100&gt;中毒&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription45370 = 447694196;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1700102-Description-454-7-0
+        /// 每造成&lt;color=#206100&gt;4&lt;/color&gt;次伤害，则对伤害目标施加1层3回合&lt;color=#206100&gt;中毒&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription45470 = 1126896728;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1700202-Description-456-7-0
+        /// 触发条件降低为&lt;color=#206100&gt;3&lt;/color&gt;次
+        /// </summary>
+        public const int LGHeroAbilityDescription45670 = 1556363675;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1700201-Description-457-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;190%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription45770 = 415435737;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1700302-Description-459-7-0
+        /// 触发条件降低为&lt;color=#206100&gt;2&lt;/color&gt;次
+        /// </summary>
+        public const int LGHeroAbilityDescription45970 = 217632873;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1700301-Description-460-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;245%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription46070 = 407637260;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1700401-Description-462-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;325%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription46270 = 894090415;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1710101-Description-463-7-0
+        /// 对敌方生命值最低的敌人造成3段攻击*&lt;color=#206100&gt;85%&lt;/color&gt;的伤害，每次命中后自身获得1层&lt;color=#206100&gt;会心&lt;/color&gt;，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription46370 = 221401936;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1710102-Description-464-7-0
+        /// 对生命值低于75%的目标造成伤害时，暴击伤害提升&lt;color=#206100&gt;40%&lt;/color&gt;，命中后自身获得1层&lt;color=#206100&gt;会心&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription46470 = 150804240;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1710202-Description-466-7-0
+        /// 暴击伤害提升至&lt;color=#206100&gt;60%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription46670 = 785974831;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1710302-Description-469-7-0
+        /// 暴击伤害提升至&lt;color=#206100&gt;80%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription46970 = 1692276733;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1720101-Description-473-7-0
+        /// 对随机一名敌人造成2次攻击力&lt;color=#206100&gt;95%&lt;/color&gt;伤害，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription47370 = 176419756;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1720102-Description-474-7-0
+        /// 每造成2次伤害，自身回复攻击力&lt;color=#206100&gt;90%&lt;/color&gt;生命值
+        /// </summary>
+        public const int LGHeroAbilityDescription47470 = 831069964;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1730101-Description-483-7-0
+        /// 本回合获得&lt;color=#206100&gt;15%&lt;/color&gt;吸血，并立即进行一次普攻
+        /// </summary>
+        public const int LGHeroAbilityDescription48370 = 933490232;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1730102-Description-484-7-0
+        /// 自身回合结束时，有&lt;color=#206100&gt;35%&lt;/color&gt;概率获得2回合攻击力&lt;color=#206100&gt;15%&lt;/color&gt;的&lt;color=#206100&gt;护盾&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription48470 = 2027973620;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1730202-Description-486-7-0
+        /// 概率提升至&lt;color=#206100&gt;40%&lt;/color&gt;，&lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;20%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription48670 = 166595303;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1730201-Description-487-7-0
+        /// 吸血提升至&lt;color=#206100&gt;20%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription48770 = 1253139669;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1730302-Description-489-7-0
+        /// 概率提升至&lt;color=#206100&gt;50%&lt;/color&gt;，&lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;25%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription48970 = 821197529;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1730301-Description-490-7-0
+        /// 吸血提升至&lt;color=#206100&gt;25%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription49070 = 800019106;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1730401-Description-492-7-0
+        /// 吸血提升至&lt;color=#206100&gt;35%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription49270 = 627971145;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1740101-Description-493-7-0
+        /// 对随机3名敌人造成攻击力&lt;color=#206100&gt;45%&lt;/color&gt;伤害，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription49370 = 395191084;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1740102-Description-494-7-0
+        /// 每造成&lt;color=#206100&gt;4&lt;/color&gt;次伤害，使自身下次普攻对目标施加&lt;color=#206100&gt;1&lt;/color&gt;层&lt;color=#206100&gt;灼烧&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription49470 = 388358672;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1740302-Description-499-7-0
+        /// 触发条件降低为&lt;color=#206100&gt;2&lt;/color&gt;次，效果提升为&lt;color=#206100&gt;2&lt;/color&gt;层
+        /// </summary>
+        public const int LGHeroAbilityDescription49970 = 2122289865;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1750102-Description-504-7-0
+        /// 造成技能伤害时，降低目标2回合&lt;color=#206100&gt;5%&lt;/color&gt;速度
+        /// </summary>
+        public const int LGHeroAbilityDescription50470 = 1296829113;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1750202-Description-506-7-0
+        /// 减益提升至&lt;color=#206100&gt;7.5%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription50670 = 2034011342;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1750302-Description-509-7-0
+        /// 减益提升至&lt;color=#206100&gt;10%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription50970 = 1552409012;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1760101-Description-513-7-0
+        /// 治疗生命百分比最低的一名友方攻击力&lt;color=#206100&gt;120%&lt;/color&gt;生命值，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription51370 = 677286549;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1760102-Description-514-7-0
+        /// 治疗友方后，使其接下来1次受到伤害时，最终伤害减免提升&lt;color=#206100&gt;15%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription51470 = 1394419009;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1760202-Description-516-7-0
+        /// 最终伤害减免提升至&lt;color=#206100&gt;20%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription51670 = 1659743830;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1760302-Description-519-7-0
+        /// 最终伤害减免提升至&lt;color=#206100&gt;30%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription51970 = 1086118992;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1760301-Description-520-7-0
+        /// 回复提升至攻击*&lt;color=#206100&gt;145%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription52070 = 1851996401;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1760401-Description-522-7-0
+        /// 回复提升至攻击*&lt;color=#206100&gt;160%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription52270 = 972900950;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1770101-Description-523-7-0
+        /// 治疗至多3名生命百分比最低的友方攻击力&lt;color=#206100&gt;65%&lt;/color&gt;生命值，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription52370 = 1595069901;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1770102-Description-524-7-0
+        /// 治疗友方后，目标下一次造成伤害提升&lt;color=#206100&gt;10%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription52470 = 1311831629;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1770202-Description-526-7-0
+        /// 伤害提升至&lt;color=#206100&gt;15%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription52670 = 295076158;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1780101-Description-533-7-0
+        /// 对随机一名敌人造成攻击力&lt;color=#206100&gt;100%&lt;/color&gt;伤害并施加1层3回合&lt;color=#206100&gt;中毒&lt;/color&gt;，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription53370 = 1956216709;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1780102-Description-534-7-0
+        /// 对&lt;color=#206100&gt;中毒&lt;/color&gt;目标造成伤害时，提升自身&lt;color=#206100&gt;35%&lt;/color&gt;暴击伤害
+        /// </summary>
+        public const int LGHeroAbilityDescription53470 = 1884999085;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1780202-Description-536-7-0
+        /// 暴击伤害提升至&lt;color=#206100&gt;40%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription53670 = 201213862;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1780201-Description-537-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;115%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription53770 = 1058591068;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1790101-Description-543-7-0
+        /// 对随机一名敌人造成攻击力&lt;color=#206100&gt;100%&lt;/color&gt;伤害并施加1层&lt;color=#206100&gt;灼烧&lt;/color&gt;，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription54370 = 492570165;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1790102-Description-544-7-0
+        /// 对&lt;color=#206100&gt;灼烧&lt;/color&gt;目标造成伤害时，提升自身&lt;color=#206100&gt;15%&lt;/color&gt;攻击力
+        /// </summary>
+        public const int LGHeroAbilityDescription54470 = 601605697;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1800101-Description-553-7-0
+        /// 对敌方生命值最低的敌人造成2段攻击力&lt;color=#206100&gt;90%&lt;/color&gt;伤害，冷却3回合
+        /// </summary>
+        public const int LGHeroAbilityDescription55370 = 1601561608;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1800102-Description-554-7-0
+        /// 每造成1次伤害，提升自身&lt;color=#206100&gt;2.5%&lt;/color&gt;攻击，至多叠加5层
+        /// </summary>
+        public const int LGHeroAbilityDescription55470 = 282538620;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1800202-Description-556-7-0
+        /// 攻击提升至&lt;color=#206100&gt;3.5%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription55670 = 1661906855;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1800302-Description-559-7-0
+        /// 攻击提升至&lt;color=#206100&gt;5%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription55970 = 344377677;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1800401-Description-562-7-0
+        /// 伤害提升至攻击*&lt;color=#206100&gt;140%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription56270 = 1746975051;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1810102-Description-564-7-0
+        /// 对血量低于&lt;color=#206100&gt;30%&lt;/color&gt;目标造成伤害时，提升自身25%暴击率
+        /// </summary>
+        public const int LGHeroAbilityDescription56470 = 1210994868;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1810202-Description-566-7-0
+        /// 触发条件提升至&lt;color=#206100&gt;40%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription56670 = 1508329963;
+        /// <summary>
+        /// LG-HeroAbilityConfig-HeroAbility-1810302-Description-569-7-0
+        /// 触发条件提升至&lt;color=#206100&gt;50%&lt;/color&gt;
+        /// </summary>
+        public const int LGHeroAbilityDescription56970 = 1486483313;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-1-Name-3-4-0
+        /// 攻击
+        /// </summary>
+        public const int LGHeroStatName340 = 952988518;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-1-Description-3-5-0
+        /// 攻击越高，英雄造成伤害越高
+        /// </summary>
+        public const int LGHeroStatDescription350 = 1597504878;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-5-Name-4-4-0
+        /// 护甲
+        /// </summary>
+        public const int LGHeroStatName440 = 1966653995;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-5-Description-4-5-0
+        /// 降低英雄受到的伤害
+        /// </summary>
+        public const int LGHeroStatDescription450 = 638139203;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-2-Name-5-4-0
+        /// 生命
+        /// </summary>
+        public const int LGHeroStatName540 = 315091583;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-2-Description-5-5-0
+        /// 英雄可承受伤害总值
+        /// </summary>
+        public const int LGHeroStatDescription550 = 670435629;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-8-Name-6-4-0
+        /// 速度
+        /// </summary>
+        public const int LGHeroStatName640 = 1908291540;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-8-Description-6-5-0
+        /// 影响战斗中出手先后顺序
+        /// </summary>
+        public const int LGHeroStatDescription650 = 687018178;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-3-Name-7-4-0
+        /// 勇气
+        /// </summary>
+        public const int LGHeroStatName740 = 1754742352;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-3-Description-7-5-0
+        /// 【仅集结战斗生效】
+        /// 战斗中士气为0时，英雄逃跑
+        /// </summary>
+        public const int LGHeroStatDescription750 = 275250516;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-43-Name-8-4-0
+        /// 暴击值
+        /// </summary>
+        public const int LGHeroStatName840 = 1571601343;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-43-Description-8-5-0
+        /// 每提升1点，提升造成暴击的概率
+        /// </summary>
+        public const int LGHeroStatDescription850 = 1883969855;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-44-Name-9-4-0
+        /// 抗暴值
+        /// </summary>
+        public const int LGHeroStatName940 = 1017292363;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-44-Description-9-5-0
+        /// 每提升1点，降低自身受到暴击的概率
+        /// </summary>
+        public const int LGHeroStatDescription950 = 368677425;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-45-Name-10-4-0
+        /// 命中值
+        /// </summary>
+        public const int LGHeroStatName1040 = 1468374302;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-45-Description-10-5-0
+        /// 每提升1点，提升攻击命中的概率
+        /// </summary>
+        public const int LGHeroStatDescription1050 = 923536696;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-46-Name-11-4-0
+        /// 闪避值
+        /// </summary>
+        public const int LGHeroStatName1140 = 251844656;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-46-Description-11-5-0
+        /// 每提升1点，提升自身闪避攻击的概率
+        /// </summary>
+        public const int LGHeroStatDescription1150 = 1086011120;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10003-Name-12-4-0
+        /// 嘲讽率
+        /// </summary>
+        public const int LGHeroStatName1240 = 956933371;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10003-Description-12-5-0
+        /// 嘲讽率越高，敌方普攻越容易选中自身
+        /// </summary>
+        public const int LGHeroStatDescription1250 = 1504232135;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-68-Name-13-4-0
+        /// 普攻破防
+        /// </summary>
+        public const int LGHeroStatName1340 = 524708954;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-68-Description-13-5-0
+        /// 当自身普攻破防低于敌方普攻格挡时，降低自身普攻伤害
+        /// 最低降至60%
+        /// </summary>
+        public const int LGHeroStatDescription1350 = 1348582202;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-69-Name-14-4-0
+        /// 普攻格挡
+        /// </summary>
+        public const int LGHeroStatName1440 = 209508272;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-69-Description-14-5-0
+        /// 当自身普攻格挡高于敌方普攻破防时，降低敌方普攻伤害
+        /// 最低降至60%
+        /// </summary>
+        public const int LGHeroStatDescription1450 = 2133929102;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-70-Name-15-4-0
+        /// 技能破防
+        /// </summary>
+        public const int LGHeroStatName1540 = 1417130369;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-70-Description-15-5-0
+        /// 当自身技能破防低于敌方技能格挡时，降低自身技能伤害
+        /// 最低降至60%
+        /// </summary>
+        public const int LGHeroStatDescription1550 = 1885140867;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-71-Name-16-4-0
+        /// 技能格挡
+        /// </summary>
+        public const int LGHeroStatName1640 = 1086808883;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-71-Description-16-5-0
+        /// 当自身技能格挡高于敌方技能破防时，降低敌方技能伤害
+        /// 最低降至60%
+        /// </summary>
+        public const int LGHeroStatDescription1650 = 526793639;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10005-Name-17-4-0
+        /// 攻击加成
+        /// </summary>
+        public const int LGHeroStatName1740 = 1588863550;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10005-Description-17-5-0
+        /// 攻击值提升比例
+        /// </summary>
+        public const int LGHeroStatDescription1750 = 726420774;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10007-Name-18-4-0
+        /// 护甲加成
+        /// </summary>
+        public const int LGHeroStatName1840 = 1176779245;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10007-Description-18-5-0
+        /// 护甲值提升比例
+        /// </summary>
+        public const int LGHeroStatDescription1850 = 1725069129;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10006-Name-19-4-0
+        /// 生命加成
+        /// </summary>
+        public const int LGHeroStatName1940 = 143238701;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10006-Description-19-5-0
+        /// 生命值提升比例
+        /// </summary>
+        public const int LGHeroStatDescription1950 = 1515561479;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10027-Name-20-4-0
+        /// 速度加成
+        /// </summary>
+        public const int LGHeroStatName2040 = 1549100288;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10027-Description-20-5-0
+        /// 速度值提升比例
+        /// </summary>
+        public const int LGHeroStatDescription2050 = 1398031136;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10028-Name-21-4-0
+        /// 暴击值加成
+        /// </summary>
+        public const int LGHeroStatName2140 = 677278326;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10028-Description-21-5-0
+        /// 暴击值提升比例
+        /// </summary>
+        public const int LGHeroStatDescription2150 = 1136387492;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10029-Name-22-4-0
+        /// 抗暴值加成
+        /// </summary>
+        public const int LGHeroStatName2240 = 1313305264;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10029-Description-22-5-0
+        /// 抗暴值提升比例
+        /// </summary>
+        public const int LGHeroStatDescription2250 = 1264080692;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10031-Name-23-4-0
+        /// 命中值加成
+        /// </summary>
+        public const int LGHeroStatName2340 = 539617642;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10031-Description-23-5-0
+        /// 命中值提升比例
+        /// </summary>
+        public const int LGHeroStatDescription2350 = 2064959672;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10032-Name-24-4-0
+        /// 闪避值加成
+        /// </summary>
+        public const int LGHeroStatName2440 = 767793874;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10032-Description-24-5-0
+        /// 闪避值提升比例
+        /// </summary>
+        public const int LGHeroStatDescription2450 = 433879278;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10002-Name-25-4-0
+        /// 暴击率加成
+        /// </summary>
+        public const int LGHeroStatName2540 = 899468382;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10002-Description-25-5-0
+        /// 提高攻击造成暴击的概率
+        /// </summary>
+        public const int LGHeroStatDescription2550 = 983991236;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10008-Name-26-4-0
+        /// 抗暴率加成
+        /// </summary>
+        public const int LGHeroStatName2640 = 2051151301;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10008-Description-26-5-0
+        /// 降低自身受到暴击的概率
+        /// </summary>
+        public const int LGHeroStatDescription2650 = 1608246467;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10004-Name-27-4-0
+        /// 暴击伤害加成
+        /// </summary>
+        public const int LGHeroStatName2740 = 860934678;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10004-Description-27-5-0
+        /// 造成暴击时，伤害提升比例
+        /// </summary>
+        public const int LGHeroStatDescription2750 = 1581285172;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10009-Name-28-4-0
+        /// 暴击伤害减免
+        /// </summary>
+        public const int LGHeroStatName2840 = 1141649752;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10009-Description-28-5-0
+        /// 受到暴击时，伤害降低比例
+        /// </summary>
+        public const int LGHeroStatDescription2850 = 2101811720;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10014-Name-29-4-0
+        /// 连击率
+        /// </summary>
+        public const int LGHeroStatName2940 = 1641189989;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10014-Description-29-5-0
+        /// 造成攻击后额外进行普攻的概率
+        /// 无法连续触发连击
+        /// </summary>
+        public const int LGHeroStatDescription2950 = 726708401;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10015-Name-30-4-0
+        /// 连击抵抗
+        /// </summary>
+        public const int LGHeroStatName3040 = 476442252;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10015-Description-30-5-0
+        /// 受到伤害时，降低对方触发连击的概率
+        /// </summary>
+        public const int LGHeroStatDescription3050 = 920504902;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10016-Name-31-4-0
+        /// 连击伤害加成
+        /// </summary>
+        public const int LGHeroStatName3140 = 1264974614;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10016-Description-31-5-0
+        /// 造成连击时伤害提升比例
+        /// </summary>
+        public const int LGHeroStatDescription3150 = 627338410;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10017-Name-32-4-0
+        /// 连击伤害减免
+        /// </summary>
+        public const int LGHeroStatName3240 = 1749619908;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10017-Description-32-5-0
+        /// 受到连击时伤害降低比例
+        /// </summary>
+        public const int LGHeroStatDescription3250 = 326698982;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10010-Name-33-4-0
+        /// 反击率
+        /// </summary>
+        public const int LGHeroStatName3340 = 1497253746;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10010-Description-33-5-0
+        /// 受到攻击后自身进行反击的概率
+        /// </summary>
+        public const int LGHeroStatDescription3350 = 1018481146;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10011-Name-34-4-0
+        /// 反击抵抗
+        /// </summary>
+        public const int LGHeroStatName3440 = 149634772;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10011-Description-34-5-0
+        /// 造成伤害时，降低对方触发反击的概率
+        /// </summary>
+        public const int LGHeroStatDescription3450 = 1414118262;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10012-Name-35-4-0
+        /// 反击伤害加成
+        /// </summary>
+        public const int LGHeroStatName3540 = 1523211542;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10012-Description-35-5-0
+        /// 造成反击时伤害提升比例
+        /// </summary>
+        public const int LGHeroStatDescription3550 = 692001570;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10013-Name-36-4-0
+        /// 反击伤害减免
+        /// </summary>
+        public const int LGHeroStatName3640 = 269865420;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10013-Description-36-5-0
+        /// 受到反击时伤害降低比例
+        /// </summary>
+        public const int LGHeroStatDescription3650 = 627235958;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10030-Name-37-4-0
+        /// 闪避率加成
+        /// </summary>
+        public const int LGHeroStatName3740 = 137753568;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10030-Description-37-5-0
+        /// 提高闪避攻击的概率
+        /// </summary>
+        public const int LGHeroStatDescription3750 = 1941699044;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10001-Name-38-4-0
+        /// 命中率加成
+        /// </summary>
+        public const int LGHeroStatName3840 = 335981321;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10001-Description-38-5-0
+        /// 提高攻击命中的概率
+        /// </summary>
+        public const int LGHeroStatDescription3850 = 1728737525;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10018-Name-39-4-0
+        /// 吸血率
+        /// </summary>
+        public const int LGHeroStatName3940 = 1359445380;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10018-Description-39-5-0
+        /// 造成伤害后自身恢复伤害值血量的比例
+        /// </summary>
+        public const int LGHeroStatDescription3950 = 1923657908;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10-Name-40-4-0
+        /// 吸血减免
+        /// </summary>
+        public const int LGHeroStatName4040 = 1034734193;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10-Description-40-5-0
+        /// 降低自身受到伤害后对方吸血量的比例
+        /// </summary>
+        public const int LGHeroStatDescription4050 = 569220579;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10019-Name-41-4-0
+        /// 治疗加成
+        /// </summary>
+        public const int LGHeroStatName4140 = 1690681596;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10019-Description-41-5-0
+        /// 提升自身施放治疗时治疗量的比例
+        /// </summary>
+        public const int LGHeroStatDescription4150 = 795584618;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10020-Name-42-4-0
+        /// 恢复加成
+        /// </summary>
+        public const int LGHeroStatName4240 = 404942341;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10020-Description-42-5-0
+        /// 提升自身受到治疗时治疗量的比例
+        /// </summary>
+        public const int LGHeroStatDescription4250 = 1300522167;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10079-Name-43-4-0
+        /// 持续伤害加成
+        /// </summary>
+        public const int LGHeroStatName4340 = 1852867180;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10079-Description-43-5-0
+        /// 对目标造成持续伤害时，伤害提升比例
+        /// </summary>
+        public const int LGHeroStatDescription4350 = 986640962;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10080-Name-44-4-0
+        /// 持续伤害减免
+        /// </summary>
+        public const int LGHeroStatName4440 = 1852469657;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10080-Description-44-5-0
+        /// 受到持续伤害时，伤害减免比例
+        /// </summary>
+        public const int LGHeroStatDescription4450 = 1423780011;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10023-Name-45-4-0
+        /// 普攻伤害加成
+        /// </summary>
+        public const int LGHeroStatName4540 = 324980505;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10023-Description-45-5-0
+        /// 造成普攻伤害时伤害提升比例
+        /// </summary>
+        public const int LGHeroStatDescription4550 = 1348436077;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10024-Name-46-4-0
+        /// 普攻伤害减免
+        /// </summary>
+        public const int LGHeroStatName4640 = 1834887117;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10024-Description-46-5-0
+        /// 受到普攻伤害时伤害降低比例
+        /// </summary>
+        public const int LGHeroStatDescription4650 = 2064291151;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10025-Name-47-4-0
+        /// 技能伤害加成
+        /// </summary>
+        public const int LGHeroStatName4740 = 765881097;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10025-Description-47-5-0
+        /// 造成技能伤害时伤害提升比例
+        /// </summary>
+        public const int LGHeroStatDescription4750 = 1799032465;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10026-Name-48-4-0
+        /// 技能伤害减免
+        /// </summary>
+        public const int LGHeroStatName4840 = 854775693;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10026-Description-48-5-0
+        /// 受到技能伤害时伤害降低比例
+        /// </summary>
+        public const int LGHeroStatDescription4850 = 516704967;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10021-Name-49-4-0
+        /// 最终伤害加成
+        /// </summary>
+        public const int LGHeroStatName4940 = 367398467;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10021-Description-49-5-0
+        /// 造成伤害时最终伤害提升比例
+        /// </summary>
+        public const int LGHeroStatDescription4950 = 332254675;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10022-Name-50-4-0
+        /// 最终伤害减免
+        /// </summary>
+        public const int LGHeroStatName5040 = 936273232;
+        /// <summary>
+        /// LG-HeroStatConfig-HeroStat-10022-Description-50-5-0
+        /// 受到伤害时最终伤害降低比例
+        /// </summary>
+        public const int LGHeroStatDescription5050 = 1547565230;
+        /// <summary>
         /// LG-SceneConfig-Scene-10001-Name-3-2-0
         /// 登录
         /// </summary>

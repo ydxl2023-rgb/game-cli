@@ -41,7 +41,7 @@ public enum BattleDeploymentTradeFilter
 [Config("Assets/Data/Widgets/Battle/UIBattleDeployment.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public sealed class UIBattleDeployment : UIWidget<VMBattleDeployment>
 {
-    /// <summary>Six supported exact source hero identities, paired with appearance paths.</summary>
+    /// <summary>Supported exact source hero identities paired with appearance paths.</summary>
     [SerializeField]
     private int[] appearanceIds;
 
@@ -207,9 +207,12 @@ public sealed class UIBattleDeployment : UIWidget<VMBattleDeployment>
     /// <param name="deployed">Current deployed identities.</param>
     private void RefreshHeroes(int[] deployed)
     {
-        int[] ids = village.heroes.GetHeroIds().Where(id => filter == BattleDeploymentTradeFilter.All
-            || Config.Excel.blacksmithHeroConfig[id].Trade == (int)filter)
-            .OrderByDescending(id => Config.Excel.fightModelConfig[id].Power).ThenBy(id => id).ToArray();
+        var saved = village.Snapshot();
+        var powers = village.heroes.GetHeroIds().Where(id => Config.Excel.fightModelConfig.ContainsKey(id)
+            && (filter == BattleDeploymentTradeFilter.All
+                || Config.Excel.blacksmithHeroConfig[id].Trade == (int)filter))
+            .ToDictionary(id => id, id => BlacksmithEntity.CaptureAttributes(saved, id).power);
+        int[] ids = powers.Keys.OrderByDescending(id => powers[id]).ThenBy(id => id).ToArray();
         if (!Enumerable.Range(0, vm.Heroes.Count).Select(index => vm.Heroes[index].heroId).SequenceEqual(ids))
         {
             vm.Heroes.Clear();
@@ -227,11 +230,12 @@ public sealed class UIBattleDeployment : UIWidget<VMBattleDeployment>
             row.NameBacking = nameBackingPaths[appearance];
             row.TradeIcon = definition.TradeIconPath;
             row.NameText = CommonText.Get(definition.NameTextID);
-            row.Power = Config.Excel.fightModelConfig[row.heroId].Power.ToString();
-            row.Level = definition.BaseLevel.ToString();
-            row.FirstStar = owned.initialStar >= 1;
-            row.SecondStar = owned.initialStar >= 2;
-            row.ThirdStar = owned.initialStar >= 3;
+            row.Power = powers[row.heroId].ToString();
+            row.Level = owned.level.ToString();
+            int stars = (owned.star - 1) % 3 + 1;
+            row.FirstStar = stars >= 1;
+            row.SecondStar = stars >= 2;
+            row.ThirdStar = stars >= 3;
             row.Selected = deployed.Contains(row.heroId);
         }
     }

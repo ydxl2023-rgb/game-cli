@@ -74,6 +74,11 @@ public sealed partial class HomeSystem : RuntimeSystem
         Subscribe<ReqHomeMap>(OnHomeMap);
         Subscribe<ReqHomeCamp>(OnHomeCamp);
         Subscribe<ReqHomeEntry>(OnHomeEntry);
+        Subscribe<HomeEntryRequested>(OnHeroEntry);
+        Subscribe<ReqHeroClose>(OnHeroClose);
+        Subscribe<ReqHeroUpgrade>(OnHeroUpgrade);
+        Subscribe<ReqHeroCompose>(OnHeroCompose);
+        Subscribe<ReqHeroEquipment>(OnHeroEquipment);
         Subscribe<ReqHomeShortcut>(OnHomeShortcut);
         Subscribe<TaskPresentationRequested>(OnTaskPresentation);
         Subscribe<TaskPresentationCancelled>(OnTaskPresentationCancelled);
@@ -102,6 +107,7 @@ public sealed partial class HomeSystem : RuntimeSystem
     {
         UnsubscribeAll();
 
+        CloseHeroes();
         UninstallHome();
     }
 
@@ -531,6 +537,9 @@ public sealed partial class HomeSystem : RuntimeSystem
     {
         var entity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         VillageTaskObservations.ReportProgress(entity.village);
+        if (UISystem.GetSingleton().TryGetWidget<UIHero>(out var page))
+            page.Invalidate(HeroCard.Capture(entity.village));
+
         RefreshVillage();
     }
 
@@ -801,7 +810,7 @@ public sealed partial class HomeSystem : RuntimeSystem
         RefreshWorldMarkerCover();
 
         if ((message.systemId == 10008 || message.systemId == 10011 || message.systemId == 10013
-                || message.systemId == 10014 || recruitment)
+                || message.systemId == 10014 || message.systemId == 10003 || recruitment)
             && UISystem.GetSingleton().TryGetWidget<UIHome>(out var home))
             home.ShowFacility(HasHomeControlOwner());
 
@@ -882,7 +891,7 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <returns>Whether a current immersive facility or the original repair confirmation owns these controls.</returns>
     private bool HasHomeControlOwner()
     {
-        return facilityPages.Contains(10008) || facilityPages.Contains(10010)
+        return facilityPages.Contains(10003) || facilityPages.Contains(10008) || facilityPages.Contains(10010)
             || facilityPages.Contains(10011) || facilityPages.Contains(10013) || facilityPages.Contains(10014)
             || UISystem.GetSingleton().TryGetWidget<UIBuildingRepairConfirm>(out _);
     }

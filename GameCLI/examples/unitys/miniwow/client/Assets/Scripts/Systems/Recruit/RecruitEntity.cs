@@ -291,6 +291,19 @@ public sealed partial class RecruitEntity : XEntity
         else
             next.recruit.heroes.Add(heroId);
 
+        foreach (var task in tasks.GetTasks())
+        {
+            if (task.status != TaskStatus.Active
+                || task.configuration.TaskConditionType != ETaskConditionType.HeroRecruitmentCount)
+                continue;
+
+            int id = task.configuration.ID;
+            if (!next.taskCalls.TryGetValue(id, out long calls))
+                calls = task.progress;
+
+            next.taskCalls[id] = checked(calls + 1);
+        }
+
         next.recruit.regularCount++;
         next.recruit.pendingCall = heroId;
         next.recruit.pendingCallReceipt = transactionId;

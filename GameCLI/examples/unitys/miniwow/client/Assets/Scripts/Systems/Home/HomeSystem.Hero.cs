@@ -1,0 +1,95 @@
+using Oathx.Core;
+using Oathx.Entity;
+using Oathx.Widget;
+
+/// <summary>Coordinates the roster with the existing Home session and its single transaction owner.</summary>
+public sealed partial class HomeSystem
+{
+    /// <summary>Opens the roster through the same loader as the other Home pages.</summary>
+    /// <param name="message">Validated navigation destination.</param>
+    private void OnHeroEntry(HomeEntryRequested message)
+    {
+        if (message.route != HomeEntryRoute.Heroes)
+            return;
+
+        UISystem.GetSingleton().OpenWidget<UIHero>(page =>
+        {
+            if (!page)
+                return;
+
+            var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+            page.Invalidate(HeroCard.Capture(home.village));
+            XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10003, visible = true });
+        });
+    }
+
+    /// <summary>Returns to camp without mutating a preview.</summary>
+    /// <param name="message">Player back action.</param>
+    private void OnHeroClose(ReqHeroClose message)
+    {
+        CloseHeroes();
+    }
+
+    /// <summary>Cancels a pending open or immediately releases the roster.</summary>
+    private void CloseHeroes()
+    {
+        var widgets = new[] { typeof(UIHero) };
+        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
+        if (facilityPages.Contains(10003))
+            XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10003, visible = false });
+    }
+
+    /// <summary>Hands equipment navigation to the existing forge.</summary>
+    /// <param name="message">Selected owner.</param>
+    private void OnHeroEquipment(ReqHeroEquipment message)
+    {
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (!home.village.heroes.Contains(message.heroId))
+            return;
+
+        CloseHeroes();
+        XPluginUtility.FireEvent(new SystemActive {
+            id = 10008,
+            complete = new BlacksmithOpenRequested { heroId = message.heroId }
+        });
+    }
+
+    /// <summary>Requests a single ownership transaction.</summary>
+    /// <param name="message">Selected locked hero.</param>
+    private void OnHeroCompose(ReqHeroCompose message)
+    {
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (UISystem.GetSingleton().TryGetWidget<UIHero>(out var page))
+            PresentHero(page, message.heroId, 0, home.village.ComposeHero(message.heroId));
+    }
+
+    /// <summary>Forwards the reviewed star and the player's explicit fragment choice.</summary>
+    /// <param name="message">Reviewed upgrade.</param>
+    private void OnHeroUpgrade(ReqHeroUpgrade message)
+    {
+        if (message.expectedStar < 1 || !UISystem.GetSingleton().TryGetWidget<UIHero>(out var page))
+            return;
+
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        bool committed = home.village.UpgradeHero(message.heroId, message.expectedStar, message.useGeneral);
+        PresentHero(page, message.heroId, message.expectedStar, committed);
+    }
+
+    /// <summary>Publishes only a committed transition and shows its result after refresh.</summary>
+    /// <param name="page">Open roster.</param>
+    /// <param name="heroId">Selected identity.</param>
+    /// <param name="previous">Reviewed star or zero for activation.</param>
+    /// <param name="committed">Whether the transaction succeeded.</param>
+    private void PresentHero(UIHero page, int heroId, int previous, bool committed)
+    {
+        if (!committed)
+        {
+            page.ShowFeedback(CommonText.Get(Config.Excel.TEXT_HOME_INVALID));
+
+            return;
+        }
+
+        XPluginUtility.FireEvent(new HomeVillageChanged());
+        page.ShowResult(heroId, previous);
+    }
+}

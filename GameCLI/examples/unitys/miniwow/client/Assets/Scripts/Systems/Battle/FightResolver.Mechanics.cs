@@ -235,7 +235,8 @@ public static partial class FightResolver
             lane = lane,
             waveId = waveId,
             inputs = inputs,
-            enemyDivisor = inputs.waves.Single(wave => wave.ID == waveId).DamageDivisor,
+            enemyDivisor = inputs.mode == FightMode.Hunting ? 1
+                : inputs.waves.Single(wave => wave.ID == waveId).DamageDivisor,
             random = random
         };
     }
@@ -255,6 +256,18 @@ public static partial class FightResolver
         action.skillId = skill != null ? (int?)skill.ID : null;
 
         return action;
+    }
+
+    /// <summary>Freezes projectiles only with actual cast selectors, leaving legacy lanes on their own playback.</summary>
+    /// <param name="action">Action with its final playback identity after any skill delegation.</param>
+    /// <param name="targets">Ordered targets selected before effects and reactions.</param>
+    /// <param name="inputs">Attempt-owned projectile definitions.</param>
+    private static void FreezeSelectors(FightAction action, IEnumerable<Combatant> targets, FightRuleSnapshot inputs)
+    {
+        action.selectorIds = targets.Select(target => target.participant.instanceId).ToList();
+        if (action.kind != FightActionKind.Buff && inputs.projectiles.TryGetValue(action.playId, out var projectile))
+            action.projectile = JsonConvert.DeserializeObject<Config.FightProjectile>(
+                JsonConvert.SerializeObject(projectile));
     }
 
     /// <summary>Executes configured effects in source order against selectors frozen once for this cast.</summary>
@@ -289,7 +302,7 @@ public static partial class FightResolver
                 throw new NotSupportedException("Execute is outside the supported original mainline skill closure.");
 
             var targets = MechanicsTargets(actor, skill, turn);
-            action.selectorIds = targets.Select(target => target.participant.instanceId).ToList();
+            FreezeSelectors(action, targets, turn.inputs);
             bool sequential = skill.TargetType == (int)FightTargetType.Scattered
                 || skill.TargetType == (int)FightTargetType.Ejection;
             if (skill.TargetType == (int)FightTargetType.EjectionNotFullHpAlly)
@@ -567,7 +580,7 @@ public static partial class FightResolver
             if (kind == FightActionKind.Counter)
                 TriggerMechanics(actor, FightBuffTrigger.Counter, candidates[0], action, turn);
             var targets = HasMechanics(actor, FightBuffEffectType.ChooseAllEnemy) ? candidates : candidates.Take(1);
-            action.selectorIds = targets.Select(target => target.participant.instanceId).ToList();
+            FreezeSelectors(action, targets, turn.inputs);
             foreach (var target in targets)
             {
                 if (target.health <= 0 || actor.health <= 0)

@@ -23,7 +23,7 @@ public sealed class BattleSystem : RuntimeSystem
     public override bool OnActive()
     {
         Subscribe<BattleEntryOpenRequested>(OnOpen);
-        Subscribe<HomeEntryRequested>(OnHomeEntry);
+        Subscribe<ReqHeroDeploy>(OnHeroDeploy);
         Subscribe<HomeVillageChanged>(OnVillageChanged);
         Subscribe<TaskChanged>(OnTaskChanged);
         Subscribe<ReqBattleDeploymentClose>(OnDeploymentClose);
@@ -58,11 +58,11 @@ public sealed class BattleSystem : RuntimeSystem
         CloseEntry();
     }
 
-    /// <summary>Routes the configured actual Heroes entrance into the original deployment page.</summary>
+    /// <summary>Opens deployment over the hero roster.</summary>
     /// <param name="message">Validated Home destination request.</param>
-    private void OnHomeEntry(HomeEntryRequested message)
+    private void OnHeroDeploy(ReqHeroDeploy message)
     {
-        if (message.route != HomeEntryRoute.Heroes || !IsActive()
+        if (!IsActive()
             || RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>())
             return;
 
@@ -75,7 +75,11 @@ public sealed class BattleSystem : RuntimeSystem
     private void OnDeploymentOpened(UIBattleDeployment widget)
     {
         if (widget)
+        {
             RefreshDeployment(widget);
+            if (UISystem.GetSingleton().TryGetWidget<UIHero>(out _))
+                XPluginUtility.FireEvent(new ReqHeroClose());
+        }
     }
 
     /// <summary>Refreshes a loaded page from the aggregate without committing default deployment.</summary>

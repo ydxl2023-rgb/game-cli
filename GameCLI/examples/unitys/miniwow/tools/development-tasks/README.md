@@ -1,5 +1,7 @@
 # Miniwow 开发任务数据库
 
+2026-12-12下一系统规划：MW-069主线英雄系统，见[完整计划](NEXT-HERO-SYSTEM-PLAN.md)及[可复制提示词](NEXT-HERO-SYSTEM-PROMPT.md)。仅建planned，尚未实施；后续串行推进，沿用整体验收整体修复最多3轮、原MP4及真实业务计时要求。用户已批准升星专属片优先、勾选后通用片1:1补差额，未拥有英雄合成只用专属片。
+
 2026-12-12最终交付：MW-067村落建筑69/69、MW-068战斗集结81/81均按约定范围独立三签通过，数据库done。最新入口为[建筑交付](../building-system/DELIVERY.md)与[战斗交付](../battle-system/DELIVERY.md)。以下planned、暂停及待验文字为历史时点；不据此重新实施。原始媒体/存档/编译及研究缓存留本机，正式源码、Assets/meta、源Excel和最终文本证据纳入版本控制。
 
 2026-12-11当前接续：MW-066/041已done，探索candidate18独立61/61、127/127与三类签字通过；完整系统已交付旅店/医院/探索3项。当前新建MW-067村落建筑、MW-068战斗集结两个planned完整系统工单；[共同计划](NEXT-PARALLEL-FOUNDATION-PLAN.md)、[A提示词](NEXT-BUILDING-SYSTEM-PROMPT.md)、[B提示词](NEXT-BATTLE-SYSTEM-PROMPT.md)为最新入口。两个离线worktree已准备，主工程A唯一集成及Unity调度。当前只规划，后文“下一探索/医院”保留历史，勿重复实施。

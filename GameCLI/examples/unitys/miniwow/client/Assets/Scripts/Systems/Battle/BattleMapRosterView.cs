@@ -136,13 +136,13 @@ public sealed class BattleMapRosterView : MonoBehaviour
 
             int id = ids[index];
             var hero = roster.Find(id);
-            int starCount = (hero.initialStar - 1) % maxTierStar + 1;
-            int tier = (hero.initialStar - 1) / maxTierStar + 1;
+            int starCount = (hero.star - 1) % maxTierStar + 1;
+            int tier = (hero.star - 1) / maxTierStar + 1;
             int modelIndex = Array.IndexOf(modelIds, id);
             heads[index].sprite = portraits[modelIndex];
             backings[index].sprite = portraitBackings[modelIndex];
             trades[index].sprite = tradeIcons[Config.Excel.fightModelConfig[id].TradeType];
-            levels[index].text = Config.Excel.fightModelConfig[id].Level.ToString();
+            levels[index].text = hero.level.ToString();
             names[index].text = CommonText.Get(Config.Excel.blacksmithHeroConfig[id].NameTextID);
             names[index].gameObject.SetActive(id == selectedId);
             for (int starIndex = 0; starIndex < maxTierStar; starIndex++)
@@ -165,8 +165,10 @@ public sealed class BattleMapRosterView : MonoBehaviour
                 Config.Excel.fightModelConfig[explorer.heroId].TradeType, explorer.heroId == selectedId, SelectHero);
         }
         if (eventDetail)
-            eventDetail.Show(current.FirstOrDefault(hero => hero.heroId == selectedId
-                && hero.areaId == areaId), areaId);
+        {
+            var selected = current.FirstOrDefault(hero => hero.heroId == selectedId && hero.areaId == areaId);
+            eventDetail.Show(selected, areaId, selected == null ? 0 : roster.Find(selected.heroId).level);
+        }
     }
 
     /// <summary>Updates local map selection by stable hero identity.</summary>

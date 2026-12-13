@@ -36,6 +36,18 @@ public enum HeroRecoveryPhase
 /// <summary>Atomic local save for village costs, results and reward receipts.</summary>
 public sealed class HomeVillageSave
 {
+    /// <summary>Growth keyed by the same identities as ownership and actual health.</summary>
+    public Dictionary<int, HeroProgress> growth
+    { get; set; } = new Dictionary<int, HeroProgress>();
+
+    /// <summary>Committed fragment transactions keyed by hero and previous star.</summary>
+    public Dictionary<string, HeroReceipt> heroReceipts
+    { get; set; } = new Dictionary<string, HeroReceipt>();
+
+    /// <summary>Calls made while each relative recruitment task was active.</summary>
+    public Dictionary<int, long> taskCalls
+    { get; set; } = new Dictionary<int, long>();
+
     /// <summary>Explicit soul-sanctuary queue, durable revival deadlines and completion receipts.</summary>
     public GraveyardSave graveyard
     { get; set; } = new GraveyardSave();
@@ -284,12 +296,13 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         if (failureMigrated)
             state.fixedFailureSeen = true;
 
+        bool growthMigrated = HeroEntity.InitializeGrowth(state, true);
         bool healthMigrated = HeroEntity.MigrateHealth(state);
         var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
         bool areasInitialized = explore.InitializeAreas(state, now);
         buildings = new BuildingEntity(state.buildings);
         heroes = new HeroCollectionEntity(state);
-        if (healthMigrated || areasInitialized || failureMigrated)
+        if (growthMigrated || healthMigrated || areasInitialized || failureMigrated)
             Commit(state);
 
         if (state.graveyard == null)
@@ -1288,6 +1301,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <param name="next">Fully calculated transaction candidate.</param>
     private void Commit(HomeVillageSave next)
     {
+        HeroEntity.InitializeGrowth(next, false);
         HeroEntity.MigrateHealth(next);
         if (next.heroGoldById == null)
             next.heroGoldById = new Dictionary<int, long>();

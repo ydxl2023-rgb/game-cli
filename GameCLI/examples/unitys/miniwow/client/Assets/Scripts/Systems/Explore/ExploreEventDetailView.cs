@@ -217,7 +217,8 @@ public sealed class ExploreEventDetailView : MonoBehaviour
     /// <summary>Projects the current selected explorer without resolving or submitting any business outcome.</summary>
     /// <param name="snapshot">Actual selected map explorer, or null for the source returned state.</param>
     /// <param name="areaId">Actually displayed original region.</param>
-    public void Show(ExploreMapHeroSnapshot snapshot, int areaId)
+    /// <param name="level">Current level of the selected owner, or zero when the detail is empty.</param>
+    public void Show(ExploreMapHeroSnapshot snapshot, int areaId, int level)
     {
         if (displayedArea != areaId)
             LoadScene(areaId);
@@ -268,7 +269,7 @@ public sealed class ExploreEventDetailView : MonoBehaviour
 
         powerText.text = string.Format(CommonText.Get(Config.Excel.TEXT_EXPLORE_POWER),
             current.stamina, current.staminaCapacity);
-        heroLevel.text = Config.Excel.fightModelConfig[current.heroId].Level.ToString();
+        heroLevel.text = level.ToString();
         SampleEvent();
     }
 

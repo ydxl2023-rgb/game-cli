@@ -9,7 +9,7 @@ public static partial class FightResolver
     /// <summary>Attempt-owned mutable calculation state, never shared with presentation or persistence.</summary>
     private sealed class Combatant
     {
-        /// <summary>Generic skill and state inputs owned only by v4 attempts.</summary>
+        /// <summary>Generic skill and state inputs for encounters with learned skills.</summary>
         internal MechanicsState mechanics;
 
         /// <summary>Frozen identity and opening attributes.</summary>
@@ -120,7 +120,7 @@ public static partial class FightResolver
             taxRate = inputs.taxRate,
             roomPath = rule.Version >= 4 ? rule.RoomPath : null,
             ruleVersion = rule.Version,
-            formatVersion = rule.Version >= 4 ? 6 : 5,
+            formatVersion = inputs.skills.Count > 0 ? 6 : 5,
             lanes = party.Length
         };
 
@@ -186,6 +186,8 @@ public static partial class FightResolver
             };
 
             report.formation.Add(lane);
+            bool useEffects = rule.Version >= 4 || rule.Version == 3
+                && allies.Any(actor => inputs.NeedsSkillEffects(actor.participant.ownedHeroId));
             int roundNumber = 0;
             bool wonLane = true;
             foreach (var wave in inputs.waves)
@@ -206,7 +208,7 @@ public static partial class FightResolver
                 {
                     var round = new FightRound { number = ++roundNumber };
                     encounter.rounds.Add(round);
-                    if (rule.Version >= 4)
+                    if (useEffects)
                         PrepareMechanics(allies, enemies, round, lane, wave.ID, inputs, ref randomState);
                     foreach (var actor in allies)
                     {
@@ -223,7 +225,7 @@ public static partial class FightResolver
 
                 bool finalEncounter = wave == inputs.waves.Last() || enemies.Any(actor => actor.health > 0)
                     || !allies.Any(actor => actor.health > 0);
-                if (rule.Version >= 4 && finalEncounter && encounter.rounds.Count > 0)
+                if (useEffects && finalEncounter && encounter.rounds.Count > 0)
                     ClearMechanics(allies, enemies, encounter.rounds.Last(), lane, wave.ID, inputs, ref randomState);
 
                 if (enemies.Any(actor => actor.health > 0) || !allies.Any(actor => actor.health > 0))
@@ -242,6 +244,26 @@ public static partial class FightResolver
         report.won = report.wins >= rule.WinsNeeded;
 
         return report;
+    }
+
+    /// <summary>Applies the common v3 and v4 normalization for both roster preview and new combatants.</summary>
+    /// <param name="attributes">Original-unit hero growth and equipment.</param>
+    /// <param name="rule">Captured stage rule or configured hunting rule for roster projections.</param>
+    /// <param name="maximum">Normalized maximum health.</param>
+    /// <param name="attack">Normalized attack.</param>
+    /// <param name="armor">Normalized armor.</param>
+    /// <returns>Existing local combat rating at full strength.</returns>
+    internal static int NormalizeHero(BlacksmithAttributes attributes, Config.FightRule rule,
+        out int maximum, out int attack, out int armor)
+    {
+        maximum = checked((int)(((long)(attributes.baseHealth + attributes.equipmentHealth)
+            * rule.HealthOutput + rule.HealthInput - 1) / rule.HealthInput));
+        attack = Math.Max(1, checked((int)((long)(attributes.baseAttack + attributes.equipmentAttack)
+            * rule.AttackOutput / rule.AttackInput)));
+        armor = Math.Max(0, checked((int)((long)(attributes.baseArmor + attributes.equipmentArmor)
+            * rule.ArmorOutput / rule.ArmorInput)));
+
+        return checked(maximum + attack + armor);
     }
 
     /// <summary>Builds a real owned hero from original-unit equipment input and the selected local normalization.</summary>
@@ -268,8 +290,7 @@ public static partial class FightResolver
 
         var attributes = inputs.attributes[hero.configurationId];
         var rule = inputs.rule;
-        int maximum = checked((int)(((long)(attributes.baseHealth + attributes.equipmentHealth)
-            * rule.HealthOutput + rule.HealthInput - 1) / rule.HealthInput));
+        NormalizeHero(attributes, rule, out int maximum, out int attack, out int armor);
 
         var participant = new FightParticipant {
             instanceId = Array.IndexOf(identities, hero.configurationId) + 1,
@@ -279,10 +300,8 @@ public static partial class FightResolver
             health = checked((int)Math.Min(maximum,
                 (hero.health * rule.HealthOutput + rule.HealthInput - 1) / rule.HealthInput)),
             maxHealth = maximum,
-            attack = Math.Max(1, checked((int)((long)(attributes.baseAttack + attributes.equipmentAttack)
-                * rule.AttackOutput / rule.AttackInput))),
-            armor = Math.Max(0, checked((int)((long)(attributes.baseArmor + attributes.equipmentArmor)
-                * rule.ArmorOutput / rule.ArmorInput))),
+            attack = attack,
+            armor = armor,
             equipmentIds = attributes.equipmentIds.ToArray()
         };
 
@@ -330,7 +349,16 @@ public static partial class FightResolver
     private static Combatant CompleteCombatant(FightParticipant participant, Config.FightModel model,
         FightRuleSnapshot inputs)
     {
-        participant.level = model.Level;
+        if (participant.ownedHeroId > 0 && inputs.attributes.TryGetValue(participant.ownedHeroId, out var hero))
+        {
+            participant.level = hero.level;
+            participant.star = hero.star;
+            participant.skillIds = hero.skillIds?.ToArray();
+        }
+        else
+        {
+            participant.level = model.Level;
+        }
         participant.displayHeight = model.DisplayHeight;
         participant.column = model.Column;
         participant.isBoss = model.IsBoss;
@@ -359,7 +387,7 @@ public static partial class FightResolver
     private static void TakeTurn(Combatant actor, Combatant[] allies, Combatant[] opponents, FightRound round,
         FightLane lane, int waveId, int divisor, FightRuleSnapshot inputs, bool legacy, ref uint randomState)
     {
-        if (inputs.rule.Version >= 4)
+        if (actor.mechanics != null)
         {
             TakeMechanicsTurn(actor, allies, opponents, round, lane, waveId, divisor, inputs, ref randomState);
 
@@ -381,6 +409,7 @@ public static partial class FightResolver
         if (skill && model.SkillSelf != 0)
         {
             var state = CreateAction(actor, round, lane, waveId, model.SkillPlayID, inputs);
+            state.skillId = model.SkillID;
             RecordTarget(state, actor, 0);
             round.actions.Add(state);
             actor.comboActive |= model.ComboRateBps > 0;
@@ -389,6 +418,7 @@ public static partial class FightResolver
         else if (skill && model.SkillHeals)
         {
             var healing = CreateAction(actor, round, lane, waveId, model.SkillPlayID, inputs);
+            healing.skillId = model.SkillID;
             var targets = allies.Where(target => target.health > 0 && target.health < target.participant.maxHealth)
                 .OrderBy(target => (decimal)target.health / target.participant.maxHealth.Value)
                 .ThenBy(target => target.participant.slot).Take(model.SkillTargetCount).ToArray();
@@ -409,6 +439,9 @@ public static partial class FightResolver
             int hits = skill ? model.SkillHits : 1;
             var action = CreateAction(actor, round, lane, waveId,
                 skill ? model.SkillPlayID : model.AttackPlayID, inputs);
+            if (skill)
+                action.skillId = model.SkillID;
+
             var selected = skill && model.SkillRandomTargets
                 ? RandomTargets(opponents, count, ref randomState) : null;
             for (int hit = 0; hit < hits && actor.health > 0; hit++)
@@ -571,16 +604,12 @@ public static partial class FightResolver
     private static FightAction CreateAction(Combatant actor, FightRound round, FightLane lane, int waveId,
         int playId, FightRuleSnapshot inputs)
     {
-        inputs.projectiles.TryGetValue(playId, out var projectile);
-
         return new FightAction(lane.id, round.number, actor.participant.ownedHeroId != 0, 0, 0, 0, waveId,
             actor.participant.slot - 1) {
             casterId = actor.participant.instanceId,
             playId = playId,
             playback = JsonConvert.DeserializeObject<Config.FightPlay>(
-                JsonConvert.SerializeObject(inputs.plays[playId])),
-            projectile = projectile == null ? null : JsonConvert.DeserializeObject<Config.FightProjectile>(
-                JsonConvert.SerializeObject(projectile))
+                JsonConvert.SerializeObject(inputs.plays[playId]))
         };
     }
 

@@ -28,6 +28,23 @@ public static class VillageTaskObservations
         }
 
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        foreach (var task in tasks.GetTasks())
+        {
+            var condition = task.configuration.TaskConditionType;
+            if (task.status != TaskStatus.Active || condition != Config.ETaskConditionType.HeroRecruitmentCount
+                && condition != Config.ETaskConditionType.TotalHeroRecruitmentCount
+                && condition != Config.ETaskConditionType.AssembleHeroUpStar)
+                continue;
+
+            var progress = new TaskProgressReported {
+                taskId = task.configuration.ID,
+                condition = condition,
+                value = village.HeroProgressFor(task.configuration)
+            };
+
+            XPluginUtility.FireEvent(progress);
+        }
+
         foreach (var step in Config.Excel.villageTaskConfig.Values)
         {
             var action = (HomeVillageAction)step.Action;

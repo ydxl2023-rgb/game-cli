@@ -4,13 +4,13 @@ using System.Collections.Generic;
 using System.Linq;
 
 /// <summary>Persistent hero identity and local recovery data, separate from scene actors.</summary>
-public sealed class HeroEntity : XEntity
+public sealed partial class HeroEntity : XEntity
 {
     /// <summary>Hero configuration ID; zero means no hero has been recruited.</summary>
     public int configurationId
     { get; private set; }
 
-    /// <summary>Original configured starting stars; local star-upgrade transactions are not implemented.</summary>
+    /// <summary>Configured acquisition star, independent of subsequent upgrades.</summary>
     public int initialStar
     { get; private set; }
 
@@ -145,7 +145,9 @@ public sealed class HeroEntity : XEntity
     internal void Restore(HomeVillageSave saved, int heroId = 0)
     {
         configurationId = heroId == 0 ? saved.heroId : heroId;
-        initialStar = configurationId == 0 ? 0 : Config.Excel.blacksmithHeroConfig[configurationId].InitialStar;
+        initialStar = configurationId == 0 ? 0 : Config.Excel.heroGrowthConfig[configurationId].InitStar;
+        star = configurationId == 0 ? 0 : ReadStar(saved, configurationId);
+        level = configurationId == 0 ? 0 : ReadLevel(saved, configurationId);
         health = ReadHealth(saved, configurationId);
         maxHealth = ReadMaxHealth(saved, configurationId);
         healthPercent = ReadHealthPercent(saved, configurationId);

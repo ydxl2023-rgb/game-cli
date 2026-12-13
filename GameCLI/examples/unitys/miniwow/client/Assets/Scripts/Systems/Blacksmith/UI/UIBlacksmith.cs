@@ -252,7 +252,8 @@ public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
             vm.Heroes = new VList<VMBlacksmithHero>();
 
         int[] ids = village.heroes.GetHeroIds();
-        var equipped = village.Snapshot().blacksmith.equipped;
+        var saved = village.Snapshot();
+        var equipped = saved.blacksmith.equipped;
         for (int index = 0; index < ids.Length; index++)
         {
             int id = ids[index];
@@ -264,13 +265,13 @@ public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
             row.TradeIcon = definition.TradeIconPath;
             row.EmptyWeapon = definition.EmptyWeaponPath;
             row.NameText = CommonText.Get(definition.NameTextID);
-            row.Power = Config.Excel.fightModelConfig.TryGetValue(id, out var model) && model.Power > 0
-                ? model.Power.ToString() : "";
-            row.Level = definition.BaseLevel.ToString();
+            row.Power = BlacksmithEntity.CaptureAttributes(saved, id).power.ToString();
             var owned = village.heroes.Find(id);
-            row.FirstStarVisible = owned.initialStar >= 1;
-            row.SecondStarVisible = owned.initialStar >= 2;
-            row.ThirdStarVisible = owned.initialStar >= 3;
+            row.Level = owned.level.ToString();
+            int stars = (owned.star - 1) % 3 + 1;
+            row.FirstStarVisible = stars >= 1;
+            row.SecondStarVisible = stars >= 2;
+            row.ThirdStarVisible = stars >= 3;
             row.HeroGold = village.ReadHeroGold(id).ToString();
             row.EquipmentVisible = equipped.TryGetValue(id, out var item);
             row.EmptyWeaponVisible = !row.EquipmentVisible;

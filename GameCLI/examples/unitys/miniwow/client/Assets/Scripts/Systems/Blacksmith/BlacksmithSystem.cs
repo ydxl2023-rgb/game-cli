@@ -8,6 +8,10 @@ using UnityEngine;
 /// <summary>Requests the forge after its configured system becomes active.</summary>
 public sealed class BlacksmithOpenRequested : IEvent
 {
+    /// <summary>Selected roster owner, or zero for the usual village entrance.</summary>
+    public int heroId
+    { get; set; }
+
     /// <summary>Optional owner of an asynchronous guide opening.</summary>
     public TaskPresentationAction guide
     { get; set; }
@@ -129,9 +133,10 @@ public sealed class BlacksmithSystem : RuntimeSystem
                 previous.Cancel();
         }
 
-        entity.Cancel();
-        var homeEntity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        entity.SelectHero(homeEntity.village, homeEntity.village.hero.configurationId);
+        int owner = request.heroId == 0 ? villageHome.village.hero.configurationId : request.heroId;
+        if (!entity.SelectHero(villageHome.village, owner))
+            return false;
+
         openingRequest = request;
         XPluginUtility.FireEvent(new HomeFacilityPresentationChanged {
             systemId = 10008,

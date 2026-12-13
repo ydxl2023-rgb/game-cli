@@ -100,6 +100,7 @@ internal sealed class FightRuleSnapshot
     internal FightRuleSnapshot(int stageId, BlacksmithAttributes[] owned) : this(stageId)
     {
         attributes = Copy(owned.ToDictionary(row => row.heroId, row => row));
+        FreezeLearnedSkills();
     }
 
     /// <summary>Captures the existing v3 rule and original models for a single exploration encounter.</summary>
@@ -117,6 +118,7 @@ internal sealed class FightRuleSnapshot
         models = Copy(Config.Excel.fightModelConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
         plays = Copy(Config.Excel.fightPlayConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
         attributes = Copy(new Dictionary<int, BlacksmithAttributes> { { owned.heroId, owned } });
+        FreezeLearnedSkills();
     }
 
     /// <summary>Captures the actual exploration event and village tax with the random encounter.</summary>
@@ -163,7 +165,37 @@ internal sealed class FightRuleSnapshot
         return new FightRuleSnapshot(this);
     }
 
-    /// <summary>Copies authored generic mechanics only for the explicitly versioned new rule.</summary>
+    /// <summary>Checks whether the single-skill v3 model can represent an owner's learned set.</summary>
+    /// <param name="heroId">Frozen owned identity.</param>
+    /// <returns>True for a new skill or a replacement version.</returns>
+    internal bool NeedsSkillEffects(int heroId)
+    {
+        var learned = attributes[heroId].skillIds;
+
+        return learned != null && (learned.Length != 1 || learned[0] != models[heroId].SkillID);
+    }
+
+    /// <summary>Keeps v3 single-skill inputs until a learned set needs the shared effect resolver.</summary>
+    private void FreezeLearnedSkills()
+    {
+        if (rule.Version == 3 && attributes.Keys.Any(NeedsSkillEffects))
+            FreezeMechanics();
+
+        if (modelSkills.Count == 0)
+            return;
+
+        foreach (var hero in attributes.Values)
+        {
+            if (hero.skillIds == null)
+                continue;
+
+            var learned = modelSkills[hero.heroId].SkillIDs;
+            learned.Clear();
+            learned.AddRange(hero.skillIds);
+        }
+    }
+
+    /// <summary>Copies authored generic mechanics for encounters requiring the effect resolver.</summary>
     private void FreezeMechanics()
     {
         projectiles = Copy(Config.Excel.fightProjectileConfig.ToDictionary(pair => pair.Key, pair => pair.Value));

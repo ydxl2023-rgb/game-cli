@@ -204,6 +204,16 @@ public sealed class FightLane
 /// <summary>Battle-local identity, authored model and initial health.</summary>
 public sealed class FightParticipant
 {
+    /// <summary>Total star at entry, absent on enemies and earlier reports.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public int? star
+    { get; set; }
+
+    /// <summary>Exact learned skill versions at entry, including passive skills.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public int[] skillIds
+    { get; set; }
+
     /// <summary>Optional original revival choreography captured only for the current generic rule.</summary>
     [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
     public Config.FightPlay rebirthPlayback { get; set; }

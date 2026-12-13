@@ -11,6 +11,7 @@ foreach ($path in @($inputDirectory, $outputDirectory)) {
     }
     New-Item -ItemType Directory -Force -Path $path | Out-Null
 }
+Copy-Item -LiteralPath "$root/config/propHero.xlsx" -Destination "$inputDirectory/propHero.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propScene.xlsx" -Destination "$inputDirectory/propScene.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propActor.xlsx" -Destination "$inputDirectory/propActor.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propFunctionSystem.xlsx" -Destination "$inputDirectory/propFunctionSystem.xlsx" -Force
@@ -82,7 +83,7 @@ foreach ($file in @('client/SceneConfig.cs', 'client/ActorConfig.cs', 'client/Fu
     Copy-Item -LiteralPath "$outputDirectory/csharp/$file" -Destination $target -Force
 }
 $destination = "$root/client/Assets/Data/Jsons/Excels"
-foreach ($name in @('RecruitStep', 'RecruitDialogue', 'RecruitHero', 'RecruitResult', 'BattleEntry', 'FightLane', 'FightRule', 'FightWave', 'FightModel', 'FightPlay', 'HomeSettlement', 'ExploreRandomEvent', 'ExploreLevel', 'ExploreHornSetting', 'ExploreArea', 'ExploreStage', 'HomeGraveyardSetting', 'HomeTaxSetting', 'HomeBuildingFormula', 'FightSkill', 'FightSkillEffect', 'FightBuff', 'FightModelSkill', 'FightBuffPlay', 'FightBuffShow', 'FightSettlement', 'FightFailureTip', 'FightProjectile')) {
+foreach ($name in @('HeroGrowth', 'HeroStat', 'HeroLevel', 'HeroStar', 'HeroSkillMap', 'HeroAbility', 'RecruitStep', 'RecruitDialogue', 'RecruitHero', 'RecruitResult', 'BattleEntry', 'FightLane', 'FightRule', 'FightWave', 'FightModel', 'FightPlay', 'HomeSettlement', 'ExploreRandomEvent', 'ExploreLevel', 'ExploreHornSetting', 'ExploreArea', 'ExploreStage', 'HomeGraveyardSetting', 'HomeTaxSetting', 'HomeBuildingFormula', 'FightSkill', 'FightSkillEffect', 'FightBuff', 'FightModelSkill', 'FightBuffPlay', 'FightBuffShow', 'FightSettlement', 'FightFailureTip', 'FightProjectile')) {
     Copy-Item -LiteralPath "$outputDirectory/csharp/client/${name}Config.cs" -Destination "$root/client/Assets/Scripts/Config/client/${name}Config.cs" -Force
     Copy-Item -LiteralPath "$outputDirectory/json/${name}Config.bytes" -Destination "$destination/${name}Config.bytes" -Force
 }

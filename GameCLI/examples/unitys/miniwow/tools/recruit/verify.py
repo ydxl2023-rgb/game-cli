@@ -16,6 +16,12 @@ for sheet in source['sheets']:
     tables[sheet['name']] = data
     historical_ids = {str(row[0]) for row in sheet['rows']}
     additions = {'BattleEntry': representative_battles, 'RecruitDialogue': {'304601'}}.get(sheet['name'], set())
+    if sheet['name'] == 'RecruitHero':
+        growth = json.loads((args.output / 'json/HeroGrowthConfig.bytes').read_text(encoding='utf8'))['data']
+        assert len(growth) == 57
+        additions = set(growth) - historical_ids
+        assert all(data[i]['TaskID'] == data[i]['ActorID'] == data[i]['InitialGold'] == 0
+                   and data[i]['InitialHealthPercent'] == 100 for i in additions)
     assert set(data) == historical_ids | additions, sheet['name']
     for row in sheet['rows']:
         for column, value in zip(sheet['columns'],row):

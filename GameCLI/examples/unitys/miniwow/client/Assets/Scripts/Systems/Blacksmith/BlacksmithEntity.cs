@@ -395,25 +395,42 @@ public sealed class BlacksmithEntity : XEntity
     /// <returns>Detached base and equipped attributes without another state source.</returns>
     internal static BlacksmithAttributes CaptureAttributes(HomeVillageSave village, int heroId)
     {
-        var hero = Config.Excel.blacksmithHeroConfig[heroId];
-        var saved = village.blacksmith;
+        return CaptureAttributes(village, heroId, HeroEntity.ReadStar(village, heroId));
+    }
 
-        var result = new BlacksmithAttributes {
+    /// <summary>Projects the requested star with the same level and actual equipment as a committed owner.</summary>
+    /// <param name="village">Detached village state.</param>
+    /// <param name="heroId">Source hero identity.</param>
+    /// <param name="previewStar">Star being evaluated, or zero for the current star.</param>
+    /// <returns>Original-unit attributes and the learned versions for this star.</returns>
+    internal static BlacksmithAttributes CaptureAttributes(HomeVillageSave village, int heroId, int previewStar)
+    {
+        int star = previewStar > 0 ? previewStar : HeroEntity.ReadStar(village, heroId);
+        int level = HeroEntity.ReadLevel(village, heroId);
+
+        var result = new BlacksmithAttributes
+        {
             heroId = heroId,
+            level = level,
+            star = star,
+            skillIds = HeroEntity.ReadSkills(heroId, star),
             ruleVersion = Config.Excel.blacksmithSettingConfig[60002].AttributeVersion,
-            baseAttack = hero.BaseAttack,
-            baseHealth = hero.BaseHealth,
-            baseArmor = hero.BaseArmor
+            baseAttack = HeroEntity.ReadBase(heroId, level, star, 4100),
+            baseHealth = HeroEntity.ReadBase(heroId, level, star, 4101),
+            baseArmor = HeroEntity.ReadBase(heroId, level, star, 4107)
         };
 
-        if (saved.equipped.TryGetValue(heroId, out var equipment))
+        if (village.blacksmith.equipped.TryGetValue(heroId, out var equipment))
         {
             var recipe = Config.Excel.blacksmithRecipeConfig[equipment.recipeId];
-            result.equipmentAttack = recipe.Attack;
-            result.equipmentHealth = recipe.Health;
-            result.equipmentArmor = recipe.Armor;
+            result.equipmentAttack = HeroEntity.ReadBase(heroId, level, star, 4100, recipe.Attack) - result.baseAttack;
+            result.equipmentHealth = HeroEntity.ReadBase(heroId, level, star, 4101, recipe.Health) - result.baseHealth;
+            result.equipmentArmor = HeroEntity.ReadBase(heroId, level, star, 4107, recipe.Armor) - result.baseArmor;
             result.equipmentIds = new[] { equipment.id };
         }
+
+        var rule = Config.Excel.fightRuleConfig[Config.Excel.exploreDispatchSettingConfig[1].HuntingRuleID];
+        result.power = FightResolver.NormalizeHero(result, rule, out _, out _, out _);
 
         return result;
     }
@@ -549,15 +566,31 @@ public sealed class BlacksmithAttributes
     public int heroId
     { get; set; }
 
-    /// <summary>Level-one attack in original absolute units.</summary>
+    /// <summary>Actual level at capture.</summary>
+    public int level
+    { get; set; }
+
+    /// <summary>Evaluated total star at capture.</summary>
+    public int star
+    { get; set; }
+
+    /// <summary>Ordered learned skill versions, absent on old hunting records.</summary>
+    public int[] skillIds
+    { get; set; }
+
+    /// <summary>Local normalized combat rating for roster display and fast deployment.</summary>
+    public long power
+    { get; set; }
+
+    /// <summary>Ungeared attack at this level and star in original absolute units.</summary>
     public int baseAttack
     { get; set; }
 
-    /// <summary>Level-one health in original absolute units.</summary>
+    /// <summary>Ungeared health at this level and star in original absolute units.</summary>
     public int baseHealth
     { get; set; }
 
-    /// <summary>Level-one armor in original absolute units.</summary>
+    /// <summary>Ungeared armor at this level and star in original absolute units.</summary>
     public int baseArmor
     { get; set; }
 

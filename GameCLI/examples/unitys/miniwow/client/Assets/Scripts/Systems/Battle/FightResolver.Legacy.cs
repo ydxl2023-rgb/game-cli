@@ -72,17 +72,21 @@ public static partial class FightResolver
             var lane = lanes[i];
             var hero = party[i];
 
+            inputs.attributes.TryGetValue(hero.ownedHeroId, out var attributes);
+
             var participant = new FightParticipant {
                 instanceId = Array.IndexOf(instanceKeys, hero.modelId) + 1,
                 modelId = hero.modelId,
                 ownedHeroId = hero.ownedHeroId != 0 ? hero.ownedHeroId : hero.modelId,
                 slot = 1,
-                level = inputs.models[hero.modelId].Level,
+                level = attributes?.level ?? inputs.models[hero.modelId].Level,
+                star = attributes?.star,
+                skillIds = attributes?.skillIds?.ToArray(),
                 displayHeight = inputs.models[hero.modelId].DisplayHeight,
                 isBoss = false,
                 column = inputs.models[hero.modelId].Column,
                 isElite = false,
-                power = inputs.models[hero.modelId].Power,
+                power = attributes != null ? checked((int)attributes.power) : inputs.models[hero.modelId].Power,
                 tradeType = inputs.models[hero.modelId].TradeType,
                 health = hero.health,
                 maxHealth = 100
