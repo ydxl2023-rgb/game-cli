@@ -1,0 +1,30 @@
+RUNNING
+PASS TaskSystem installed from configuration
+PASS Login widget available
+PASS Home HUD loaded once
+PASS all Home texts use original fonts
+PASS only implemented task action is enabled
+PASS HUD root is full-screen stretch
+PASS HomeReady resumes first task exactly once
+PASS login initializes 18 active/locked tasks
+PASS original chapter task label bound
+PASS HUD does not intercept the centered joystick
+PASS real joystick pointer capture works with HUD open
+PASS joystick direction survives HUD overlay
+PASS actual task button is the first UI raycast hit
+PASS active task action publishes story guidance with guide ID zero
+PASS out of order story completion rejected
+PASS task label updates to receive
+PASS completed task waits for reward
+PASS actual task button is the first UI raycast hit
+PASS reward commit advances to next configured task
+PASS repeated reply does not restart flow consumers
+PASS task update preserves live hero handle
+PASS actual task button is the first UI raycast hit
+PASS rescue task auto receipt advances to recruitment
+PASS recruitment cannot be completed as dialogue
+PASS Home exit releases HUD
+PASS Login widget available
+PASS relogin after database reopen resumes committed task
+PASS reentry restores one HUD
+PASS ALL

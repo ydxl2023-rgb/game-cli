@@ -1,0 +1,18 @@
+Independent read-only source review: 2026-12-07
+Reviewed HomeSystem.cs, UI/UIHome.cs, VM/VMHome.cs and UNITY-CLI/UIHome/UIHome.payload.json.
+PASS: HUD values are read from MasterEntity; no fabricated balance or client-side progression.
+PASS: task button sends UI intent only, forwarded through TaskActionRequested; no direct System reference.
+PASS: every non-task Button in payload is non-interactable; TaskClick is the only enabled button.
+PASS: Home deactivation removes subscriptions and closes UIHome; late load completion closes inactive HUD.
+PASS: TaskChanged refresh reads committed Master snapshot; initial load callback also reads current snapshot.
+PASS: third resource uses ID83008/HornText, not an energy counter.
+No blocking defect identified in inspected source. No Unity execution performed by reviewer.
+
+Source-fidelity limits:
+Original MainPage uses IsGuide controller and VisibleTaskCom; new HUD currently shows task whenever it exists. Exact opening-phase visibility awaits StorySystem integration.
+Original playerName is playerProxy.name; new UI displays formatted player pid because current player data has no name.
+Original ChapterButton displays TaskName (1-1 etc). Current HUD does not bind this label.
+Resource IDs are original MainRes identities; new product item/catalog mapping remains the prior TaskSystem boundary.
+Disabled original feature entries do not imply their subsystems are implemented.
+
+Implementation follow-up: ChapterText added after review; first-chapter TaskName verified from ordered chapter/index. Unity test asserts 1-1 and subsequent task refresh.

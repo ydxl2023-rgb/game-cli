@@ -1,0 +1,175 @@
+{
+  "prefab": "Assets/Data/Effects/FacilityRepair/FacilityRepair.prefab",
+  "referenceBoundsDefinition": "Envelope of active emission-enabled particle origins and visible tool sprite origins sampled at 0.8 seconds on a disposable clone. Excludes the emission-disabled root container at zero. Particle spread may exceed this envelope.",
+  "sampleTime": 0.8,
+  "sampleEmitters": [
+    {
+      "name": "e_jianzhu_jiesuo_priest_smoke_1(Clone)",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "emissionEnabled": false,
+      "included": false
+    },
+    {
+      "name": "FX_Smoke_07",
+      "position": [
+        -33.83,
+        36.855,
+        -2.49
+      ],
+      "emissionEnabled": true,
+      "included": true
+    },
+    {
+      "name": "FX_Smoke_07 (1)",
+      "position": [
+        -29.17,
+        36.855,
+        -3.21
+      ],
+      "emissionEnabled": true,
+      "included": true
+    },
+    {
+      "name": "FX_Smoke_16",
+      "position": [
+        -34.31,
+        36.02,
+        -2.97
+      ],
+      "emissionEnabled": true,
+      "included": true
+    },
+    {
+      "name": "FX_Smoke_16 (1)",
+      "position": [
+        -34.48,
+        35.71,
+        -8.88
+      ],
+      "emissionEnabled": true,
+      "included": true
+    },
+    {
+      "name": "FX_Smoke_16 (2)",
+      "position": [
+        -38.68,
+        34.68,
+        -5.77
+      ],
+      "emissionEnabled": true,
+      "included": true
+    },
+    {
+      "name": "guang",
+      "position": [
+        -30.21,
+        34.78,
+        -0.71
+      ],
+      "emissionEnabled": true,
+      "included": true
+    },
+    {
+      "name": "xnantiao",
+      "position": [
+        -30.21,
+        34.78,
+        -0.71
+      ],
+      "emissionEnabled": true,
+      "included": true
+    },
+    {
+      "name": "dian",
+      "position": [
+        -30.21,
+        34.78,
+        -0.71
+      ],
+      "emissionEnabled": true,
+      "included": true
+    }
+  ],
+  "referenceCenter": [
+    -33.925,
+    36.5615234,
+    -4.795
+  ],
+  "referenceSize": [
+    9.510002,
+    3.76304245,
+    8.17
+  ],
+  "referenceGround": [
+    -33.925,
+    34.68,
+    -4.795
+  ],
+  "referenceHorizontalSpan": 9.510002,
+  "normalizationScale": 0.105152451,
+  "particleSystems": 9,
+  "spriteRenderers": 4,
+  "animators": 1,
+  "runtimeScripts": 0,
+  "dependencies": [
+    "Assets/Data/Effects/FacilityRepair/Source/Construction.controller",
+    "Assets/Data/Effects/FacilityRepair/Source/sprite_gongju-2.png",
+    "Assets/Data/Effects/FacilityRepair/Source/sprite_gongju-4.png",
+    "Assets/Data/Effects/FacilityRepair/Source/e_jianzhu_jiesuo_priest_smoke_1.prefab",
+    "Assets/Data/Effects/FacilityRepair/Source/ef_tex_mask_08.png",
+    "Assets/Data/Effects/FacilityRepair/Source/ef_mat_glow_20.mat",
+    "Assets/Data/Effects/FacilityRepair/Source/ef_tex_noise_04.png",
+    "Assets/Data/Effects/FacilityRepair/Source/sprite_gongju-1.png",
+    "Assets/Data/Effects/FacilityRepair/Source/e_shizhipian_02.obj",
+    "Assets/Data/Effects/FacilityRepair/Source/M_Smoke_07.mat",
+    "Assets/Data/Effects/FacilityRepair/Source/ef_tex_par_01.png",
+    "Assets/Data/Effects/FacilityRepair/Source/Cylinder.obj",
+    "Assets/Data/Effects/FacilityRepair/Source/sprite_gongju-3.png",
+    "Assets/Data/Effects/FacilityRepair/Source/ef_tex_glow_08.png",
+    "Assets/Data/Effects/FacilityRepair/Source/ef_mat_noise_8.mat",
+    "Assets/Data/Effects/FacilityRepair/Source/ef_mat_par_1.mat",
+    "Assets/Data/Effects/FacilityRepair/Source/M_Smoke_16.mat",
+    "Assets/Data/Effects/FacilityRepair/FacilityRepair.prefab",
+    "Assets/Data/Effects/FacilityRepair/Source/Tx_Smoke_Radial_06_1.png",
+    "Assets/Data/Effects/FacilityRepair/Source/Construction.anim",
+    "Assets/Data/Effects/FacilityRepair/Source/RecoveredParticle.shader",
+    "Packages/com.unity.render-pipelines.universal/Shaders/Lit.shader",
+    "Assets/Data/Effects/FacilityRepair/Source/Tx_Smoke_directional_07_blr_1.png"
+  ],
+  "materials": [
+    {
+      "name": "M_Smoke_07",
+      "shader": "Miniwow/RecoveredOpeningParticle",
+      "supported": true
+    },
+    {
+      "name": "M_Smoke_16",
+      "shader": "Miniwow/RecoveredOpeningParticle",
+      "supported": true
+    },
+    {
+      "name": "ef_mat_noise_8",
+      "shader": "Miniwow/RecoveredOpeningParticle",
+      "supported": true
+    },
+    {
+      "name": "ef_mat_glow_20",
+      "shader": "Miniwow/RecoveredOpeningParticle",
+      "supported": true
+    },
+    {
+      "name": "ef_mat_par_1",
+      "shader": "Miniwow/RecoveredOpeningParticle",
+      "supported": true
+    },
+    {
+      "name": "Sprites-Default",
+      "shader": "Sprites/Default",
+      "supported": true
+    }
+  ]
+}

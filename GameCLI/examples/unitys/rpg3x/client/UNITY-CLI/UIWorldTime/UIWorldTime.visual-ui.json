@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0",
+  "uiName": "UIWorldTime",
+  "referenceResolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "nodes": [
+    {
+      "id": "UIWorldTime",
+      "name": "UIWorldTime",
+      "element": "Container",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1080,
+        "height": 1920
+      },
+      "style": {
+        "color": "#FFFFFF00"
+      },
+      "children": [
+        {
+          "id": "SafeArea",
+          "name": "SafeArea",
+          "element": "Container",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1080,
+            "height": 1920
+          },
+          "style": {
+            "color": "#FFFFFF00"
+          },
+          "children": [
+            {
+              "id": "WorldTimeText",
+              "name": "WorldTimeText",
+              "element": "Text",
+              "rect": {
+                "x": 235,
+                "y": 65,
+                "width": 825,
+                "height": 44
+              },
+              "text": {
+                "content": "",
+                "fontSize": 26,
+                "color": "#F6E9D4",
+                "alignment": "MiddleRight"
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

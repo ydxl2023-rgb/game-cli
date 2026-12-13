@@ -1,0 +1,13 @@
+RUNNING
+PASS no smoke on ruined forge
+PASS no smoke during construction
+PASS complete forge emits bounded smoke
+PASS smoke uses 4x4 flipbook
+PASS pause freezes smoke
+PASS resume advances smoke
+PASS repeated complete does not duplicate smoke
+PASS dispose removes smoke
+PASS saved complete restoration creates one running smoke
+PASS shutdown releases particle object
+PASS scene unloaded without retained building
+PASS ALL

@@ -1,0 +1,10 @@
+import {FileBlob,SpreadsheetFile} from '@oai/artifact-tool';
+const root='G:/Works/GameCLI/GameCLI/examples/unitys/rpg3x';
+const dir=`${root}/runs/20261211-forge-repair-config`;
+const book=await SpreadsheetFile.importXlsx(await FileBlob.load(`${dir}/before-hide-Facility.xlsx`));
+const s=book.worksheets.getItem('Facility');
+s.getRange('R1:R3').copyFrom(s.getRange('Q1:Q3'),'all');
+s.getRange('R1:R3').values=[['RepairHidePaths'],['RepairHidePaths'],['List<string>']];
+s.getRange('R4:R11').values=Array.from({length:8},()=>['{}']);
+s.getRange('R8').values=[['{HomeWorldGeometry/Decorations/planks/planks_building-60002-1a5c7778382899dd0dd5,HomeWorldGeometry/Decorations/planks/planks_building-60002-b7518b48efd9358c709d}']];
+await(await SpreadsheetFile.exportXlsx(book)).save(`${root}/config/propFacility.xlsx`);

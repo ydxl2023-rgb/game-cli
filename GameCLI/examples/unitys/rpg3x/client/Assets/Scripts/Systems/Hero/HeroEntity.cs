@@ -104,7 +104,7 @@ public sealed class HeroEntity : UnitEntity
         foreach (var itemId in character.Equips)
         {
             var item = new ItemEntity(itemId);
-            initial.equipment.Add(item.partType, ItemSchema.Write(item.Capture()));
+            initial.equipment.Add(item.partType, item.Capture());
         }
 
         foreach (var talentId in GetTalentSlots().Values)
@@ -114,7 +114,17 @@ public sealed class HeroEntity : UnitEntity
     }
 
     /// <summary>
-    /// Export detached progression, including opaque rolled equipment data.
+    /// Initialize an out-of-battle hero directly from authoritative data.
+    /// </summary>
+    /// <param name="snapshot">Complete server-owned progression snapshot.</param>
+    public HeroEntity(HeroData snapshot) : base(snapshot.heroId, snapshot.configurationId)
+    {
+        heroId = snapshot.heroId;
+        Install(snapshot);
+    }
+
+    /// <summary>
+    /// Export detached progression, including typed equipment, skills and talents.
     /// </summary>
     /// <returns>A snapshot that may be edited without mutating this hero.</returns>
     public HeroData Capture()
@@ -126,10 +136,89 @@ public sealed class HeroEntity : UnitEntity
             level = level,
             experience = experience,
             unlocked = unlocked,
-            equipment = equipment.ToDictionary(pair => pair.Key, pair => ItemSchema.Write(pair.Value.Capture())),
+            equipment = equipment.ToDictionary(pair => pair.Key, pair => pair.Value.Capture()),
             skills = skills.ToDictionary(pair => pair.Key, pair => pair.Value.level),
             talents = talents.ToDictionary(pair => pair.Key, pair => pair.Value.level)
         };
+    }
+
+    /// <summary>
+    /// Resolve default parts, equipped replacements and hidden parts like the original unit entity.
+    /// </summary>
+    /// <param name="weaponIds">Temporary hand equipment; null retains equipment and empty removes both hands.</param>
+    /// <returns>A detached appearance description without scene objects.</returns>
+    public UnitAvatar GetAvatar(IReadOnlyList<int> weaponIds = null)
+    {
+        var character = GetCharacter();
+
+        var avatar = new UnitAvatar
+        {
+            skeleton = character.Skeleton,
+            overrideController = character.OverrideController,
+            scale = character.MissingFields.Split(',').Contains("Scale") ? 1 : character.Scale,
+            shadow = character.Shadow
+        };
+
+        var parts = new SortedDictionary<int, Config.Item>();
+        foreach (var id in character.Equips)
+        {
+            var item = Config.Excel.itemConfig[id];
+            parts[item.PartType] = item;
+        }
+
+        foreach (var item in equipment.Values)
+            parts[item.partType] = Config.Excel.itemConfig[item.configurationId];
+
+        if (weaponIds != null)
+        {
+            parts.Remove(UnitEquipmentParts.weapon);
+            parts.Remove(UnitEquipmentParts.assistant);
+            foreach (int id in weaponIds)
+            {
+                var item = Config.Excel.itemConfig[id];
+                parts[item.PartType] = item;
+            }
+        }
+
+        var replacements = weaponIds == null
+            ? equipment.Values.Select(item => Config.Excel.itemConfig[item.configurationId]).ToArray()
+            : parts.Values.ToArray();
+        foreach (var item in replacements)
+        {
+            foreach (var part in item.IgnoreParts)
+                parts.Remove(part);
+        }
+
+        avatar.canBlock = parts.Values.Any(item => item.PartSubType == UnitEquipmentParts.shield);
+
+        foreach (var item in parts.Values)
+        {
+            // Main hand precedes off hand, which selects the combined weapon stance.
+            if ((item.PartType == UnitEquipmentParts.weapon || item.PartType == UnitEquipmentParts.assistant)
+                && !string.IsNullOrEmpty(item.OverrideController))
+            {
+                avatar.overrideController = item.OverrideController;
+                avatar.armed = true;
+            }
+
+            var elements = JsonConvert.DeserializeObject<string[]>(item.Elements);
+            if (item.BoneNogPoint == 0)
+            {
+                avatar.elements.AddRange(elements);
+            }
+            else
+            {
+                if (!avatar.attachments.TryGetValue(item.BoneNogPoint, out var attachments))
+                {
+                    attachments = new List<string>();
+                    avatar.attachments.Add(item.BoneNogPoint, attachments);
+                }
+
+                attachments.AddRange(elements);
+            }
+        }
+
+        return avatar;
     }
 
     /// <summary>
@@ -138,7 +227,7 @@ public sealed class HeroEntity : UnitEntity
     /// <param name="snapshot">Same-identity progression snapshot.</param>
     public void Restore(HeroData snapshot)
     {
-        Install(Copy(snapshot));
+        Install(snapshot);
         dirty = true;
     }
 
@@ -357,30 +446,14 @@ public sealed class HeroEntity : UnitEntity
     /// </summary>
     /// <param name="partType">Configured equipment slot.</param>
     /// <param name="item">Item snapshot; the caller retains ownership of its instance.</param>
-    /// <returns>Whether equipment changed.</returns>
+    /// <returns>True after the supplied equipment snapshot has been installed.</returns>
     public bool SetEquipment(int partType, ItemEntity item)
     {
-        var schema = ItemSchema.Write(item.Capture());
-        if (equipment.TryGetValue(partType, out var current)
-            && JToken.DeepEquals(ItemSchema.Write(current.Capture()), schema))
-            return false;
-
         var candidate = Capture();
-        candidate.equipment[partType] = schema;
+        candidate.equipment[partType] = item.Capture();
         Restore(candidate);
 
         return true;
-    }
-
-    /// <summary>
-    /// Import legacy equipment schemas at the compatibility boundary.
-    /// </summary>
-    /// <param name="partType">Configured equipment slot.</param>
-    /// <param name="schema">Complete legacy item schema.</param>
-    /// <returns>Whether equipment changed.</returns>
-    public bool SetEquipment(int partType, JObject schema)
-    {
-        return SetEquipment(partType, new ItemEntity(ItemSchema.Read(schema)));
     }
 
     /// <summary>
@@ -407,12 +480,13 @@ public sealed class HeroEntity : UnitEntity
     private void Install(HeroData candidate)
     {
         var nextEquipment = candidate.equipment.ToDictionary(
-            pair => pair.Key, pair => new ItemEntity(ItemSchema.Read(pair.Value)));
+            pair => pair.Key, pair => new ItemEntity(pair.Value));
         var nextSkills = candidate.skills.ToDictionary(pair => pair.Key, pair => new SkillEntity(pair.Key, pair.Value));
         var nextTalents = candidate.talents.ToDictionary(
             pair => pair.Key, pair => new TalentEntity(pair.Key, pair.Value));
         Validate(candidate, nextEquipment, nextSkills, nextTalents);
         var properties = CreateProperties(candidate.level, candidate.experience);
+        ApplyStoredAttributes(properties, nextEquipment, nextTalents);
 
         currentLevel = candidate.level;
         currentExperience = candidate.experience;
@@ -421,6 +495,114 @@ public sealed class HeroEntity : UnitEntity
         skills = nextSkills;
         talents = nextTalents;
         attrs = properties;
+    }
+
+    /// <summary>Restore persisted equipment and learned talent attribute contributions.</summary>
+    /// <param name="properties">Fresh base property container.</param>
+    /// <param name="items">Owned stored equipment.</param>
+    /// <param name="learned">Owned talent ranks.</param>
+    private void ApplyStoredAttributes(Oathx.Entity.Property[] properties,
+        Dictionary<int, ItemEntity> items, Dictionary<int, TalentEntity> learned)
+    {
+        var original = properties.ToArray();
+        foreach (var pair in items.OrderBy(value => value.Key))
+        {
+            var item = pair.Value;
+            foreach (var modifier in item.GetMainAttributes().Concat(item.GetCoreAttributes())
+                .Concat(item.GetViceAttributes()))
+                ApplyStoredModifier(properties, modifier.attrId, modifier.type, modifier.value);
+        }
+
+        foreach (var pair in learned.OrderBy(value => value.Key))
+        {
+            if (pair.Value.level == 0)
+                continue;
+
+            foreach (var effect in JArray.Parse(pair.Value.GetAttributes().Effects))
+            {
+                if ((string)effect[0] != "Attr")
+                    continue;
+
+                foreach (var modifier in effect[1])
+                {
+                    string name = (string)modifier[0];
+                    var operation = name == "MUL" ? ItemAttributeOperation.Multiply
+                        : name == "SET" ? ItemAttributeOperation.Set : ItemAttributeOperation.Add;
+                    ApplyStoredModifier(properties, (int)modifier[1], operation, (decimal)modifier[2]);
+                }
+            }
+        }
+
+        RefreshDerivedAttribute(properties, original, UnitProperty.Strength, UnitProperty.Attack,
+            Config.Excel.CONST_STRENGTH);
+        RefreshDerivedAttribute(properties, original, UnitProperty.Agility, UnitProperty.Defense,
+            Config.Excel.CONST_AGILITY);
+        RefreshDerivedAttribute(properties, original, UnitProperty.Stamina, UnitProperty.MaxHp,
+            Config.Excel.CONST_STAMINA);
+        RefreshDerivedAttribute(properties, original, UnitProperty.Wit, UnitProperty.MaxMp, Config.Excel.CONST_WIT);
+        RefreshDerivedAttribute(properties, original, UnitProperty.Spirit, UnitProperty.HpRecover,
+            Config.Excel.CONST_SPIRT);
+        RefreshDerivedAttribute(properties, original, UnitProperty.Spirit, UnitProperty.MpRecover,
+            Config.Excel.CONST_SPIRT);
+        var elements = new[] { UnitProperty.Light, UnitProperty.Fire, UnitProperty.Ice, UnitProperty.Dark };
+        decimal elementalChange = elements.Sum(value =>
+            ReadStoredValue(properties, value) - ReadStoredValue(original, value));
+        var externalDamage = properties[(int)UnitProperty.Damage];
+        externalDamage.baseValue += checked((int)(elementalChange * GetPropertyScale(UnitProperty.Damage)));
+        properties[(int)UnitProperty.Damage] = externalDamage;
+        properties[(int)UnitProperty.Hp] = new Oathx.Entity.Property(
+            (int)(ReadStoredValue(properties, UnitProperty.MaxHp) * GetPropertyScale(UnitProperty.Hp)));
+        properties[(int)UnitProperty.Mp] = new Oathx.Entity.Property(
+            (int)(ReadStoredValue(properties, UnitProperty.MaxMp) * GetPropertyScale(UnitProperty.Mp)));
+    }
+
+    /// <summary>Apply one persisted modifier using the entity's encoded property units.</summary>
+    /// <param name="values">Candidate property container.</param>
+    /// <param name="identity">Legacy property identifier.</param>
+    /// <param name="operation">Stored add, percentage or base operation.</param>
+    /// <param name="value">Unscaled authored value.</param>
+    private static void ApplyStoredModifier(Oathx.Entity.Property[] values, int identity,
+        ItemAttributeOperation operation, decimal value)
+    {
+        var property = values[identity];
+        int encoded = checked((int)Math.Floor(value * GetPropertyScale((UnitProperty)identity) + 0.5m));
+        if (operation == ItemAttributeOperation.Multiply)
+            property.mulValue += checked((int)value);
+        else if (operation == ItemAttributeOperation.Set)
+            property.baseValue = encoded;
+        else
+            property.addValue += encoded;
+
+        values[identity] = property;
+    }
+
+    /// <summary>Decode a candidate property using the legacy final-value rounding.</summary>
+    /// <param name="values">Candidate container.</param>
+    /// <param name="identity">Property identity.</param>
+    /// <returns>Unscaled rounded final value.</returns>
+    private static decimal ReadStoredValue(Oathx.Entity.Property[] values, UnitProperty identity)
+    {
+        var property = values[(int)identity];
+        decimal value = (property.baseValue + property.addValue) * (1 + property.mulValue / 100m)
+            / GetPropertyScale(identity);
+
+        return Math.Floor(value * 100m + 0.5m) / 100m;
+    }
+
+    /// <summary>Recompute a dependent base after equipment or talents change a primary property.</summary>
+    /// <param name="values">Modified candidate container.</param>
+    /// <param name="original">Initial base container.</param>
+    /// <param name="primary">Dependency identity.</param>
+    /// <param name="derived">Dependent property identity.</param>
+    /// <param name="constant">Configured conversion coefficient.</param>
+    private static void RefreshDerivedAttribute(Oathx.Entity.Property[] values, Oathx.Entity.Property[] original,
+        UnitProperty primary, UnitProperty derived, int constant)
+    {
+        decimal difference = ReadStoredValue(values, primary) - ReadStoredValue(original, primary);
+        decimal coefficient = JToken.Parse(Config.Excel.constConfig[constant].Value).Value<decimal>();
+        var property = values[(int)derived];
+        property.baseValue += checked((int)Math.Floor(difference * coefficient * GetPropertyScale(derived) + 0.5m));
+        values[(int)derived] = property;
     }
 
     /// <summary>
@@ -492,90 +674,5 @@ public sealed class HeroEntity : UnitEntity
         }
     }
 
-    /// <summary>
-    /// Deep-copy the complete persistence contract including nested item tokens.
-    /// </summary>
-    /// <param name="source">Snapshot to copy.</param>
-    /// <returns>Detached progression.</returns>
-    private static HeroData Copy(HeroData source)
-    {
-        return JsonConvert.DeserializeObject<HeroData>(JsonConvert.SerializeObject(source), new JsonSerializerSettings
-        {
-            FloatParseHandling = FloatParseHandling.Decimal
-        });
-    }
-}
 
-/// <summary>
-/// Versioned progression snapshot; equipment schemas preserve all original rolled fields.
-/// </summary>
-public sealed class HeroData
-{
-    /// <summary>
-    /// Supported persistence schema.
-    /// </summary>
-    public const int currentVersion = 1;
-
-    /// <summary>
-    /// Snapshot schema version.
-    /// </summary>
-    [JsonProperty(Required = Required.Always)]
-    public int version
-    { get; set; } = currentVersion;
-
-    /// <summary>
-    /// Persistent roster identity.
-    /// </summary>
-    [JsonProperty(Required = Required.Always)]
-    public int heroId
-    { get; set; }
-
-    /// <summary>
-    /// Character configuration identity.
-    /// </summary>
-    [JsonProperty(Required = Required.Always)]
-    public int configurationId
-    { get; set; }
-
-    /// <summary>
-    /// Progression level.
-    /// </summary>
-    [JsonProperty(Required = Required.Always)]
-    public int level
-    { get; set; }
-
-    /// <summary>
-    /// Unspent experience at this level.
-    /// </summary>
-    [JsonProperty(Required = Required.Always)]
-    public long experience
-    { get; set; }
-
-    /// <summary>
-    /// Persistent unlock state.
-    /// </summary>
-    [JsonProperty(Required = Required.Always)]
-    public bool unlocked
-    { get; set; }
-
-    /// <summary>
-    /// Learned skill IDs and ranks, without runtime cooldowns.
-    /// </summary>
-    [JsonProperty(Required = Required.Always)]
-    public Dictionary<int, int> skills
-    { get; set; } = new Dictionary<int, int>();
-
-    /// <summary>
-    /// Talent IDs and ranks; sparse display slots come from configuration.
-    /// </summary>
-    [JsonProperty(Required = Required.Always)]
-    public Dictionary<int, int> talents
-    { get; set; } = new Dictionary<int, int>();
-
-    /// <summary>
-    /// Equipment by part type; each schema is independently owned.
-    /// </summary>
-    [JsonProperty(Required = Required.Always)]
-    public Dictionary<int, JObject> equipment
-    { get; set; } = new Dictionary<int, JObject>();
 }

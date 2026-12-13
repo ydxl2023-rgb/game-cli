@@ -1,0 +1,17 @@
+# 玩家根实体迁移
+
+来源：旧XMasterEntity.Init/InitHeros/SyncPlayer/SyncFight/GetHeros/GetUnlockHeros/GetLockHeros/GetChapters，旧server/entity/player.js、fight.js和chapter.js。源码哈希与独立阅读记录见runs/20261207-master-entity。
+
+旧Master拥有pid、vip、resources、heros、chapters；背包、商店、引导等是同步路由到各自实体，不能理解为所有模块都塞进MasterEntity。旧客户端构造全部Type=Hero锁定目录后同步服务器拥有的数据。本轮将完整锁定/解锁目录初始化放到本地服务器并存SQL，客户端只依据权威快照构建内存实体。
+
+新MasterEntity替代HomeEntity成为玩家数据根，持有多个HeroEntity、资源和章节。GetHero按持久化heroId查询，GetHeroByConfiguration对应旧GetHero按配置查找的用途，两个ID不混用。新库全新账号使用独立序号heroId；旧存档迁移保留原heroId。mainHeroId为本项目新增的Home主控选择，旧XMasterEntity没有此字段。
+
+LoginResponse.data为MasterData，协议保持原Host/Login生成入口。完整数据在同一SQL事务读取，客户端ApplyData成功后再发LoginSucceeded。HomeWorld借用MasterEntity.GetHero(mainHeroId)，不持有或销毁玩家数据。MasterEntity负责完整图生命周期与快照复制。
+
+SQL v3：master_player、master_resources、master_chapters；server_hero以id为主键，hero_ranks以(hero_id,kind,id)为键，hero_items以guid为键并限制UNIQUE(hero_id,part)。现有道具子表字段不变。v2升级在事务中保留旧英雄/装备/子数据和原主控，补齐缺失锁定目录与章节；失败回滚。数据库文件名沿用配置以保留现有存档，未重置玩家数据。
+
+章节沿用chapterId、curLayer、maxLayer、curLevel，默认后三项为1；当前章节配置覆盖旧Endless/Challenge/GameCopy三类。资源统一为配置ID到Int64数量，不再混用原服务器数组与Lua字段对象。
+
+验收：acceptance目录可独立运行真实SQLite+生成RPC+MasterEntity链路。默认配置实际5英雄，仅starter解锁；40英雄是独立测试数据库中的合成记录，不是给玩家授予40英雄。覆盖多英雄隔离、数值精度、章节资源、反复登录、数据库重开、v2逐字段迁移与失败回滚。Unity实测见同运行目录unity-result.txt。
+
+本轮不迁移背包、商店、引导玩法，不实现招募/战斗结算或主控切换协议。沿用数据根与初始化结构，不复制旧Master中的网络重试和UI代码。

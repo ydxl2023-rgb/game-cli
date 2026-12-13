@@ -1,0 +1,15 @@
+PASS fresh profile has no checkpoint
+PASS unauthorized checkpoint rejected
+PASS generated local SaveWorld succeeds
+PASS unsigned random state survives RPC and SQL
+PASS relogin restores exact fixed raw time
+PASS event receipt restored
+PASS surviving monster fully restored
+PASS duplicate receipt fails transaction
+PASS failed transaction rolls back entire snapshot
+PASS create schema five fixture
+PASS schema five upgrade retains entire checkpoint and initializes zero state
+PASS upgraded database persists random state
+PASS create schema four fixture
+PASS schema four upgrades without losing heroes
+PASS ALL

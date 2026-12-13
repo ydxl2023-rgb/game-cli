@@ -1,0 +1,140 @@
+RUNNING
+PASS Login widget available
+PASS button available: Enter
+PASS actual raycast reaches Enter
+PASS Home loaded with facility NPC resources
+PASS authoring anchors inactive during gameplay
+PASS no editor previews leak into gameplay
+PASS five NPCs prepared and hidden before unlock
+PASS new profile starts with facilities locked
+PASS invasion condition locked during tutorial
+PASS NPC and task location reachable 1
+PASS NPC and task location reachable 2
+PASS NPC and task location reachable 3
+PASS NPC and task location reachable 4
+PASS NPC and task location reachable 5
+PASS configured task order 1
+PASS NPC stays hidden until reward commit 1
+PASS FinishTalk cannot bypass facility condition
+PASS distant interaction rejected
+PASS wrong facility rejected
+PASS future task rejected
+PASS unauthorized RPC cannot advance task
+PASS task HUD refresh succeeds 1
+PASS button available: TaskClick
+PASS actual raycast reaches TaskClick
+PASS actual HUD navigation and RPC completes condition 1
+PASS configured cost charged once
+PASS completion waits for explicit unlock reward
+PASS duplicate interaction does not charge again
+PASS button available: TaskClick
+PASS actual raycast reaches TaskClick
+PASS committed unlock shows NPC 1
+PASS configured reward committed
+PASS NPC uses configured station
+PASS NPC inherits circular shadow policy
+PASS duplicate reward does not pay twice
+PASS configured task order 2
+PASS NPC stays hidden until reward commit 2
+PASS FinishTalk cannot bypass facility condition
+PASS distant interaction rejected
+PASS wrong facility rejected
+PASS task HUD refresh succeeds 2
+PASS configured gold cost text visible 2
+PASS insufficient resources rejected without task advance
+PASS button available: TaskClick
+PASS actual raycast reaches TaskClick
+PASS actual HUD navigation and RPC completes condition 2
+PASS configured cost charged once
+PASS completion waits for explicit unlock reward
+PASS duplicate interaction does not charge again
+PASS button available: TaskClick
+PASS actual raycast reaches TaskClick
+PASS committed unlock shows NPC 2
+PASS configured reward committed
+PASS NPC uses configured station
+PASS NPC inherits circular shadow policy
+PASS duplicate reward does not pay twice
+PASS configured task order 3
+PASS NPC stays hidden until reward commit 3
+PASS FinishTalk cannot bypass facility condition
+PASS distant interaction rejected
+PASS wrong facility rejected
+PASS task HUD refresh succeeds 3
+PASS configured gold cost text visible 3
+PASS insufficient resources rejected without task advance
+PASS button available: TaskClick
+PASS actual raycast reaches TaskClick
+PASS actual HUD navigation and RPC completes condition 3
+PASS configured cost charged once
+PASS completion waits for explicit unlock reward
+PASS duplicate interaction does not charge again
+PASS button available: TaskClick
+PASS actual raycast reaches TaskClick
+PASS committed unlock shows NPC 3
+PASS configured reward committed
+PASS NPC uses configured station
+PASS NPC inherits circular shadow policy
+PASS duplicate reward does not pay twice
+PASS configured task order 4
+PASS NPC stays hidden until reward commit 4
+PASS FinishTalk cannot bypass facility condition
+PASS distant interaction rejected
+PASS wrong facility rejected
+PASS task HUD refresh succeeds 4
+PASS configured gold cost text visible 4
+PASS insufficient resources rejected without task advance
+PASS button available: TaskClick
+PASS actual raycast reaches TaskClick
+PASS actual HUD navigation and RPC completes condition 4
+PASS configured cost charged once
+PASS completion waits for explicit unlock reward
+PASS duplicate interaction does not charge again
+PASS button available: TaskClick
+PASS actual raycast reaches TaskClick
+PASS committed unlock shows NPC 4
+PASS configured reward committed
+PASS NPC uses configured station
+PASS NPC inherits circular shadow policy
+PASS duplicate reward does not pay twice
+PASS configured task order 5
+PASS NPC stays hidden until reward commit 5
+PASS FinishTalk cannot bypass facility condition
+PASS distant interaction rejected
+PASS wrong facility rejected
+PASS task HUD refresh succeeds 5
+PASS configured gold cost text visible 5
+PASS insufficient resources rejected without task advance
+PASS button available: TaskClick
+PASS actual raycast reaches TaskClick
+PASS actual HUD navigation and RPC completes condition 5
+PASS configured cost charged once
+PASS completion waits for explicit unlock reward
+PASS duplicate interaction does not charge again
+PASS button available: TaskClick
+PASS actual raycast reaches TaskClick
+PASS committed unlock shows NPC 5
+PASS configured reward committed
+PASS NPC uses configured station
+PASS NPC inherits circular shadow policy
+PASS duplicate reward does not pay twice
+PASS configured five-facility line completed
+PASS invasion condition opens after unlock line
+PASS entity unlock snapshot is detached
+PASS NPC animation freezes during pause
+PASS NPC animation resumes
+PASS world saves cannot overwrite permanent unlocks
+PASS world close destroys all owned NPCs
+PASS Login widget available
+PASS button available: Enter
+PASS actual raycast reaches Enter
+PASS reopened SQL restores progress rewards and unlocks
+PASS authoring anchors inactive during gameplay
+PASS no editor previews leak into gameplay
+PASS relogin restores exactly five visible NPCs
+PASS legacy schema8 fixture
+PASS schema8 upgrade adds new configured tasks without unlocking
+PASS migration preserves old heroes and resources
+PASS schema9 database reopens
+PASS no Unity errors or exceptions during task line
+PASS ALL

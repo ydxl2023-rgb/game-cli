@@ -42,6 +42,10 @@ namespace Oathx.Pathfinder
         public bool smoothPaths
         { get; set; } = true;
 
+        /// <summary>Maximum original edges per shortcut; zero allows full routes for a solo actor.</summary>
+        public int shortcutLookAhead
+        { get; set; } = 8;
+
         /// <summary>Enable coordinated reservations; false selects independent followers.</summary>
         public bool avoidance
         { get; set; } = true;
@@ -153,7 +157,7 @@ namespace Oathx.Pathfinder
         public PathfinderService(GridMap source, PathfinderOptions options = null)
         {
             var settings = options ?? new PathfinderOptions();
-            if (!Enum.IsDefined(typeof(PathfinderAlgorithm), settings.algorithm))
+            if (!Enum.IsDefined(typeof(PathfinderAlgorithm), settings.algorithm) || settings.shortcutLookAhead < 0)
                 throw new ArgumentOutOfRangeException(nameof(options));
             map = source;
             layer = new DynamicGrid(source);
@@ -164,7 +168,8 @@ namespace Oathx.Pathfinder
                 (IPathfinder)new HierarchicalPathfinder(source, settings.clusterSize, layer, clearance) :
                 new PartitionedPathfinder(source, settings.clusterSize, layer, clearance);
             if (settings.avoidance)
-                crowd = new GridCrowd(source, layer, finder, settings.smoothPaths, clearance);
+                crowd = new GridCrowd(source, layer, finder, settings.smoothPaths, clearance,
+                    settings.shortcutLookAhead);
         }
 
         /// <summary>Synchronously query a route without reserving it for an agent.</summary>
@@ -519,6 +524,14 @@ namespace Oathx.Pathfinder
                 agents[id].StopAfterSegment();
         }
 
+        /// <summary>Change agent speed without rebuilding its route or snapping its position.</summary>
+        /// <param name="id">Registered agent identity.</param>
+        /// <param name="speed">Positive world units per second.</param>
+        public void SetAgentSpeed(int id, f64 speed)
+        {
+            agents[id].SetSpeed(speed);
+        }
+
         /// <summary>Cancel navigation immediately without snapping the agent to a cell center.</summary>
         /// <param name="id">Registered agent identity.</param>
         public void StopAgentImmediately(int id)
@@ -612,6 +625,25 @@ namespace Oathx.Pathfinder
                 throw new ArgumentException("Path is blocked.");
 
             agents[id].SetPath(path);
+        }
+
+        /// <summary>Copy the actual remaining route without issuing another path search.</summary>
+        /// <param name="id">Registered agent identifier.</param>
+        /// <param name="points">Reusable output buffer, cleared on every call.</param>
+        /// <returns>Whether an active route has at least two points.</returns>
+        public bool CopyAgentPath(int id, List<F64Vector3D> points)
+        {
+            points.Clear();
+
+            if (agents.TryGetValue(id, out var agent))
+            {
+                if (crowd != null)
+                    crowd.CopyPath(id, points);
+                else
+                    agent.CopyPath(points);
+            }
+
+            return points.Count > 1;
         }
 
         /// <summary>Copy current state without exposing the mutable follower.</summary>

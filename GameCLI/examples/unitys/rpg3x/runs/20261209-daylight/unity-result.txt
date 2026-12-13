@@ -1,0 +1,21 @@
+RUNNING
+PASS Login widget available
+PASS button available: Enter
+PASS actual raycast reaches Enter
+PASS clock widget loaded
+PASS clock frame received Noon
+Noon light=1.19967 color=RGBA(1.000, 0.950, 0.870, 1.000) ambient=RGBA(0.520, 0.570, 0.640, 1.000)
+PASS clock frame received Dusk
+Dusk light=0.7473333 color=RGBA(0.958, 0.548, 0.365, 1.000) ambient=RGBA(0.287, 0.239, 0.267, 1.000)
+PASS clock frame received Night
+Night light=0.3361284 color=RGBA(0.600, 0.700, 1.000, 1.000) ambient=RGBA(0.180, 0.220, 0.320, 1.000)
+PASS night dims and cools light
+PASS clock frame received NextMorning
+NextMorning light=1.199743 color=RGBA(1.000, 0.950, 0.870, 1.000) ambient=RGBA(0.520, 0.570, 0.640, 1.000)
+PASS next morning restores daylight
+PASS paused calendar does not drift lighting
+PASS world shutdown releases actor and owned resources
+PASS world shutdown closes clock HUD
+PASS private sky material released
+PASS world shutdown leaves no battle visuals
+PASS ALL

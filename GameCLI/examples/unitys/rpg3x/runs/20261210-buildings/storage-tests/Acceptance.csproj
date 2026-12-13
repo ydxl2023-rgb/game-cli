@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="../../../client/Assets/Scripts/Systems/Home/BuildingEntity.cs" /><Compile Include="../../../client/LocalPackages/com.oathx.maths/Runtime/fp/**/*.cs" /><Reference Include="LitJson"><HintPath>../../../client/Assets/Plugins/LitJson.dll</HintPath></Reference>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <Analyzer Include="../../../client/Assets/WidgetGenerator.dll" />
+    <Compile Include="../../../client/Assets/Scripts/Systems/Hero/*.cs" /><Compile Include="../../../client/Assets/Scripts/Systems/Task/TaskEntity.cs" />
+    <Compile Include="../../../client/Assets/Scripts/Systems/Master/MasterEntity.cs" />
+    <Compile Include="../../../client/Assets/Scripts/Systems/LocalServer/*.cs" />
+<Compile Include="../../../client/Assets/Scripts/Systems/Protocols/*.cs" />
+    <Compile Include="../../../client/Assets/Scripts/Config/**/*.cs" />
+    <Compile Include="../../../client/LocalPackages/com.oathx.entity/Runtime/XNumerical.cs" />
+    <Compile Include="../../../client/LocalPackages/com.oathx.sql/Runtime/*.cs" />
+    <Compile Include="../../../client/LocalPackages/com.oathx.rpc/Runtime/*.cs" />
+    <Compile Include="../../../client/LocalPackages/com.oathx.rpc/Runtime/Local/*.cs" />
+    <Compile Include="../../../client/LocalPackages/com.oathx.rpc/Runtime/Utility/XNetUtility.cs" />
+    <Compile Include="../../../client/LocalPackages/com.oathx.rpc/Runtime/Utility/XNetMessageQueue.cs" />
+    <None Include="../../../client/LocalPackages/com.oathx.sql/Plugins/x86_64/sqlite3.dll" Link="sqlite3.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

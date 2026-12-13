@@ -1,0 +1,529 @@
+{
+  "animationEvents": "    events:\n      - time: 0\n        functionName: OnAnimationAttackWarnStart\n        data: Attack1\n        objectReferenceParameter: {fileID: 11400000, guid: 069486787384d1a4388699c15b8b66cf,\n          type: 2}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n      - time: 0\n        functionName: OnAnimationSound\n        data: \n        objectReferenceParameter: {fileID: 3586576558222503973, guid: 9c9c82bdb065047409b16c8e47f75104,\n          type: 3}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n      - time: 0.3\n        functionName: OnAnimationAttackWarnEnd\n        data: \n        objectReferenceParameter: {instanceID: 0}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n      - time: 0.36666667\n        functionName: OnAnimationEffect\n        data: \n        objectReferenceParameter: {fileID: 11400000, guid: 538858f466759c24dbc684aaf956b0ba,\n          type: 2}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n      - time: 0.36666667\n        functionName: OnAnimationAttackStart\n        data: Attack1\n        objectReferenceParameter: {fileID: 11400000, guid: f8046bb56fdc8f24ab9e2847b839f0fa,\n          type: 2}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n      - time: 0.5\n        functionName: OnAnimationAttackEnd\n        data: \n        objectReferenceParameter: {instanceID: 0}\n        floatParameter: 0\n        intParameter: 0\n        messageOptions: 0\n  ",
+  "dependencies": [
+    {
+      "guid": "f8046bb56fdc8f24ab9e2847b839f0fa",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Heros\\Boy01\\EventObject\\Attack\\Attack1.asset",
+      "existingTarget": null,
+      "sha256": "e32aefabad78cb8597dc7667bdcc81c5728a0e3276445f4341d77cba661af9b2",
+      "references": [
+        "8c8653157e88bf147a9155567f5efbc5",
+        "cafde15df067a944695c867bfd5a4676",
+        "dcc4204cf89318743be63602be83845a"
+      ],
+      "serialized": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: dcc4204cf89318743be63602be83845a, type: 3}\n  m_Name: Attack1\n  m_EditorClassIdentifier: \n  AssetGUID: \n  bone: 0\n  position: {x: 0, y: 0, z: 0}\n  rotation: {x: 0, y: 0, z: 0, w: 0}\n  range: 0\n  checkType: 0\n  bulletPrefab: {fileID: 0}\n  fireNogType: 0\n  fireOffset: {x: 0, y: 0, z: 0}\n  blur: 0\n  blurDist: 0.1\n  blurStrength: 3.5\n  blurFrame: 3\n  react:\n    hitAudioClip: {fileID: 9076992761133982965, guid: 8c8653157e88bf147a9155567f5efbc5,\n      type: 3}\n    hitEffects:\n    - {fileID: 11400000, guid: cafde15df067a944695c867bfd5a4676, type: 2}\n    hitGround: 0\n    hitAir: 0\n    hitBlock: 2\n"
+    },
+    {
+      "guid": "dcc4204cf89318743be63602be83845a",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Code\\Sources\\Core\\XScriptable\\XAttackFrameObject.cs",
+      "existingTarget": null,
+      "sha256": "35e07dc9745d8b197fcbad8e84ed950ecb258ab40b188de099aa11ec9d1db7af",
+      "references": [],
+      "serialized": null
+    },
+    {
+      "guid": "cafde15df067a944695c867bfd5a4676",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Effects\\configs\\common\\effect_hit.asset",
+      "existingTarget": null,
+      "sha256": "c59db088118123eb002c080c96ae11a49a2b93a5031609f61e574b8a0cab88c5",
+      "references": [
+        "d0543e0a9006e6241bac360f98a53d8f"
+      ],
+      "serialized": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: d0543e0a9006e6241bac360f98a53d8f, type: 3}\n  m_Name: effect_hit\n  m_EditorClassIdentifier: \n  effectFiles:\n  - effects/prefabs/common/effect_hit\n  linkBone: 6\n  follow: 1\n"
+    },
+    {
+      "guid": "d0543e0a9006e6241bac360f98a53d8f",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Code\\Sources\\Core\\XEffect\\XEffectConfigObject.cs",
+      "existingTarget": null,
+      "sha256": "276de53b5d2eb7bbf2fe95293d4e43b47343317290ae1dc700428c1e66eedc69",
+      "references": [],
+      "serialized": null
+    },
+    {
+      "guid": "8c8653157e88bf147a9155567f5efbc5",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Audio\\Fight\\Sword\\hit.prefab",
+      "existingTarget": null,
+      "sha256": "120630d33d2c5ad4bda25c7055d39f3d14e0ec71f05220e03900582f29499862",
+      "references": [
+        "2ec9728274ab45d4f96a36533b8dd05e",
+        "8c074da9350cf5c41a68745ae9d869ac"
+      ],
+      "serialized": null
+    },
+    {
+      "guid": "8c074da9350cf5c41a68745ae9d869ac",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Code\\Sources\\Core\\XAudioComponent.cs",
+      "existingTarget": null,
+      "sha256": "77b76c1be61cf3452b6b7b98c72abdbb63d0a44d47637d906c29d4048d4edc71",
+      "references": [],
+      "serialized": null
+    },
+    {
+      "guid": "2ec9728274ab45d4f96a36533b8dd05e",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Audio\\Fight\\Sword\\hit.ogg",
+      "existingTarget": null,
+      "sha256": "62dd8bd0e8ba35ce5f39396d60d61022e38016918b49e5275d297dffadfad906"
+    },
+    {
+      "guid": "9c9c82bdb065047409b16c8e47f75104",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Audio\\Fight\\Sword\\jian_qing.prefab",
+      "existingTarget": null,
+      "sha256": "25fee583a339bc105e148646ee56833ef505ef835f9608b693b35838731a7ff3",
+      "references": [
+        "119dcbe1c30b5374eaa2939dde1b6260",
+        "8c074da9350cf5c41a68745ae9d869ac"
+      ],
+      "serialized": null
+    },
+    {
+      "guid": "119dcbe1c30b5374eaa2939dde1b6260",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Audio\\Fight\\Sword\\jian_qing.ogg",
+      "existingTarget": null,
+      "sha256": "eda0dd64b553b75a71a462b030fc43dec508ecd9f5715f21b789ef0f543ad3c9"
+    },
+    {
+      "guid": "538858f466759c24dbc684aaf956b0ba",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Effects\\configs\\skills\\sword01_attack01.asset",
+      "existingTarget": null,
+      "sha256": "404f8521f48f87a667f29bd1d27b54f5860fbfce366aef9d80d624fdc693277c",
+      "references": [
+        "d0543e0a9006e6241bac360f98a53d8f"
+      ],
+      "serialized": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: d0543e0a9006e6241bac360f98a53d8f, type: 3}\n  m_Name: sword01_attack01\n  m_EditorClassIdentifier: \n  effectFiles:\n  - effects/prefabs/skills/sword01_attack01\n  linkBone: 6\n  follow: 1\n"
+    },
+    {
+      "guid": "069486787384d1a4388699c15b8b66cf",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Heros\\Boy01\\EventObject\\Warn\\Attack1.asset",
+      "existingTarget": null,
+      "sha256": "44f6f0357edf76075bfafa8b921a89c764b5daa69a5e54384db1756d43fe7bbe",
+      "references": [
+        "706c072ffe33ef049be59f0b89a61904",
+        "57e62688d10956c478b0eeb3d39e09ec"
+      ],
+      "serialized": "%YAML 1.1\n%TAG !u! tag:unity3d.com,2011:\n--- !u!114 &11400000\nMonoBehaviour:\n  m_ObjectHideFlags: 0\n  m_CorrespondingSourceObject: {fileID: 0}\n  m_PrefabInstance: {fileID: 0}\n  m_PrefabAsset: {fileID: 0}\n  m_GameObject: {fileID: 0}\n  m_Enabled: 1\n  m_EditorHideFlags: 0\n  m_Script: {fileID: 11500000, guid: 57e62688d10956c478b0eeb3d39e09ec, type: 3}\n  m_Name: Attack1\n  m_EditorClassIdentifier: \n  AssetGUID: \n  material: {fileID: 2100000, guid: 706c072ffe33ef049be59f0b89a61904, type: 2}\n"
+    },
+    {
+      "guid": "57e62688d10956c478b0eeb3d39e09ec",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Code\\Sources\\Core\\XScriptable\\XAttackWarnFrameObject.cs",
+      "existingTarget": null,
+      "sha256": "6e5c61e75e66f2a6f99f3f988ec070620214aebd4156bb9ce25c19c1fbd6f35e",
+      "references": [],
+      "serialized": null
+    },
+    {
+      "guid": "706c072ffe33ef049be59f0b89a61904",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Materials\\Common\\AttackWarn.mat",
+      "existingTarget": null,
+      "sha256": "8459cbba4ce1e1541e00cb60e443bd15ca8b1fdf7b3d18cfb6306612a4945ee3",
+      "references": [
+        "6a58c762f512be84285b8b4373e999ca"
+      ],
+      "serialized": null
+    },
+    {
+      "guid": "6a58c762f512be84285b8b4373e999ca",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Shaders\\Common\\QuadColor.shader",
+      "existingTarget": null,
+      "sha256": "1f92169b20c6ba9cd973ffeef760d84a328804eea0e435e091caece3451021c3",
+      "references": [],
+      "serialized": "Shader \"Common/Effect/QuadColor\"\n{\n\tProperties\n\t{\n\t\t_Color(\"Color\",color) = (1,1,1,0.5)\n\t}\n\tSubShader\n\t{\n\t\tTags { \"RenderType\"=\"Opaque\" \"Queue\"=\"Transparent+100\"}\n\t\tLOD 100\n\t\tZTest Always\n\t\tZWrite Off\n\t\tBlend SrcAlpha OneMinusSrcAlpha\n\n\t\tPass\n\t\t{\n\t\t\tCGPROGRAM\n\t\t\t#pragma vertex vert\n\t\t\t#pragma fragment frag\n\t\t\t#include \"UnityCG.cginc\"\n\n\t\t\tstruct appdata\n\t\t\t{\n\t\t\t\tfloat4 vertex : POSITION;\n\t\t\t};\n\n\t\t\tstruct v2f\n\t\t\t{\n\t\t\t\tfloat4 vertex : SV_POSITION;\n\t\t\t};\n\n\t\t\tfixed4 _Color;\n\n\t\t\tv2f vert (appdata v)\n\t\t\t{\n\t\t\t\tv2f o;\n\t\t\t\to.vertex = UnityObjectToClipPos(v.vertex);\n\t\t\t\treturn o;\n\t\t\t}\n\t\t\t\n\t\t\tfixed4 frag (v2f i) : SV_Target\n\t\t\t{\n\t\t\t\treturn _Color;\n\t\t\t}\n\t\t\tENDCG\n\t\t}\n\t}\n}\n"
+    },
+    {
+      "guid": "32d488b4b45107248b686c7d58895052",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Effects\\Prefabs\\Skills\\Sword01_Attack01.prefab",
+      "existingTarget": null,
+      "sha256": "b42ea739a4bbf3a1e849f38f4917a9d915559bdc5b0576c3b45956d698491162",
+      "references": [
+        "52de1aaa5541f054897ed39b3971045c",
+        "8aedccbe3bca5eb4e89eef231c82a95a",
+        "0000000000000000e000000000000000",
+        "d4a71ddaaaba8f3498651ac0b384a16e",
+        "ba098cc7ae8d42045925fd8dbaa33cbe",
+        "1fed180876de743418f87370a047caf3",
+        "08a1bc3dc349f464ebf4f382de8747ff",
+        "bbf9ca70eef4cce40809ae425a1ac0a7",
+        "cb7d9d51a2e96894da8792ce965ce2c2",
+        "893389ca32e94ca41929c2621b62233f",
+        "a54947b603e9e294ca43465b9429d710",
+        "49ad9bfe4255ac449a15ef75bbe262be",
+        "f4ada38910d65824c8a25a2ca7905c2d",
+        "bda9b80d630945e48b5e81edbaac02e3"
+      ],
+      "serialized": null
+    },
+    {
+      "guid": "bda9b80d630945e48b5e81edbaac02e3",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Materials\\trail066.mat",
+      "existingTarget": null,
+      "sha256": "ce9753efc6f8b403f19ca91ac43c3f4618f31d61c3a58be399f96653c9995961",
+      "references": [
+        "cd024a3ea054bf54a877f05a98895105",
+        "d700041aaf065c8458896a65f9191a8c",
+        "0000000000000000f000000000000000"
+      ],
+      "serialized": null
+    },
+    {
+      "guid": "0000000000000000f000000000000000",
+      "source": null,
+      "existingTarget": null
+    },
+    {
+      "guid": "d700041aaf065c8458896a65f9191a8c",
+      "source": null,
+      "existingTarget": null
+    },
+    {
+      "guid": "cd024a3ea054bf54a877f05a98895105",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Textures\\trail\\trail066.png",
+      "existingTarget": null,
+      "sha256": "ea0f8bbf7387717ac6c2333aa80c9aa8fa2e044630c4920a1b7f7fc1db9af395"
+    },
+    {
+      "guid": "f4ada38910d65824c8a25a2ca7905c2d",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Materials\\trail071.mat",
+      "existingTarget": null,
+      "sha256": "28be6b65276c43d22ac529aa4f443dd14e5e3f66bd58d6c4143e2c17300b5239",
+      "references": [
+        "154db4b7ebd29cf41a584823cde4b9a6",
+        "d700041aaf065c8458896a65f9191a8c",
+        "0000000000000000f000000000000000"
+      ],
+      "serialized": null
+    },
+    {
+      "guid": "154db4b7ebd29cf41a584823cde4b9a6",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Textures\\trail\\trail071.png",
+      "existingTarget": null,
+      "sha256": "b17f12a134b1a216cd347289dfc814773fdc024681b0dddba45d1276c18642e2"
+    },
+    {
+      "guid": "49ad9bfe4255ac449a15ef75bbe262be",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Fbx\\ring001.FBX",
+      "existingTarget": null,
+      "sha256": "0aed6e98b6771f0c37a4fcf490aa3e958de42f865716434aad76311caf894cb7"
+    },
+    {
+      "guid": "a54947b603e9e294ca43465b9429d710",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Materials\\trail065.mat",
+      "existingTarget": null,
+      "sha256": "ca71a2b05099c36fda039156729d213a67fe70e246fbe694d6c7014a24d2b8b4",
+      "references": [
+        "08772321098b87b4482830fa329558a7",
+        "ff5f7343903212d428507c78be7ff2f0",
+        "0000000000000000f000000000000000"
+      ],
+      "serialized": null
+    },
+    {
+      "guid": "ff5f7343903212d428507c78be7ff2f0",
+      "source": null,
+      "existingTarget": null
+    },
+    {
+      "guid": "08772321098b87b4482830fa329558a7",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Textures\\trail\\trail065.png",
+      "existingTarget": null,
+      "sha256": "13d605c599880051936f3b3fc7b64bdb61f3b6c7eae68627ee173cf0e8eaf9ee"
+    },
+    {
+      "guid": "893389ca32e94ca41929c2621b62233f",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Materials\\trail069.mat",
+      "existingTarget": null,
+      "sha256": "3c38375040ca80c3bf25f09b05071844790cc889554bfa52662bc6fca91e03dd",
+      "references": [
+        "b71ee7df5231af5458d63f48ea475301",
+        "a8ae082f2325206478577c9c1fa38ca8",
+        "6052e79db12ed8f49b4e8735a9982a00",
+        "06e75e0d180ec244ca02e1b9e6381087",
+        "ec8b18f0649c0fd4e9d325719795206b"
+      ],
+      "serialized": null
+    },
+    {
+      "guid": "ec8b18f0649c0fd4e9d325719795206b",
+      "source": null,
+      "existingTarget": null
+    },
+    {
+      "guid": "06e75e0d180ec244ca02e1b9e6381087",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Textures\\noise\\noise004.png",
+      "existingTarget": null,
+      "sha256": "7e0aa80799807a6eb8493f9fa9b5062513451049641d616cc76080ed4e63f218"
+    },
+    {
+      "guid": "6052e79db12ed8f49b4e8735a9982a00",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Textures\\mask\\mask001.png",
+      "existingTarget": null,
+      "sha256": "2462ac09d94fab74a8d1f0d1a2d1a0eddd5e3828582c673dcf269f63022ca789"
+    },
+    {
+      "guid": "a8ae082f2325206478577c9c1fa38ca8",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Shaders\\Effects\\AlphaBlend.shader",
+      "existingTarget": null,
+      "sha256": "72c933eaf4d442dc34f19ad5abc19a707574e3928697f3c9c61e0085e40c326a",
+      "references": [],
+      "serialized": "Shader \"HC/AlphaBlend\" {\n    Properties {\n        [HDR]_Color (\"Color\", Color) = (1,1,1,1)\n        _Angle (\"Angle\", Range(0, 360)) = 0\n        _MainTex (\"MainTex\", 2D) = \"white\" {}\n        _Tex_U_Speed (\"Tex_U_Speed\", Float ) = 0\n        _Tex_V_Speed (\"Tex_V_Speed\", Float ) = 0\n        [MaterialToggle] _OpacitySelf (\"Opacity Self?\", Float ) = 0\n        _OpacityTex (\"OpacityTex\", 2D) = \"white\" {}\n        _DissolveTexR (\"DissolveTex(R)\", 2D) = \"white\" {}\n        [MaterialToggle] _Dissolve (\"Dissolve(X)?\", Float ) = 0\n        [MaterialToggle] _UVOn (\"UV On(ZW)?\", Float ) = 0\n        [MaterialToggle] _Depth (\"Depth?\", Float ) = 0\n        _DepthPower (\"DepthPower\", Range(0, 5)) = 3\n    }\n    SubShader {\n        Tags {\n            \"IgnoreProjector\"=\"True\"\n            \"Queue\"=\"Transparent\"\n            \"RenderType\"=\"Transparent\"\n            \"PreviewType\"=\"Plane\"\n        }\n        Pass {\n            Name \"FORWARD\"\n            Tags {\"LightMode\"=\"ForwardBase\"}\n            Blend SrcAlpha OneMinusSrcAlpha\n            Cull Off\n            ZWrite Off\n            Lighting Off\n            \n            CGPROGRAM\n            #pragma vertex vert\n            #pragma fragment frag\n            #include \"UnityCG.cginc\"\n            #pragma multi_compile_fwdbase\n            #pragma target 3.0\n\n            sampler2D _CameraDepthTexture;\n            float4 _Color;\n            sampler2D _MainTex;float4 _MainTex_ST;\n            sampler2D _DissolveTexR;float4 _DissolveTexR_ST;\n            float _Tex_U_Speed;\n            float _Tex_V_Speed;\n            sampler2D _OpacityTex; float4 _OpacityTex_ST;\n            fixed _Dissolve;\n            fixed _UVOn;\n            fixed _OpacitySelf;\n            float _DepthPower;\n            fixed _Depth;\n            float _Angle;\n\n            struct appdata {\n                float4 vertex : POSITION;\n                float2 uv0 : TEXCOORD0;\n                float4 uv1 : TEXCOORD1;\n                float4 vertexColor : COLOR;\n            };\n\n            struct v2f {\n                float4 pos : SV_POSITION;\n                float2 uv0 : TEXCOORD0;\n                float4 uv1 : TEXCOORD1;\n                float4 vertexColor : COLOR;\n                float4 projPos : TEXCOORD2;\n            };\n\n            v2f vert (appdata v) {\n                v2f o ;\n                o.uv0 = v.uv0;\n                o.uv1 = v.uv1;\n                o.vertexColor = v.vertexColor;\n                o.pos = UnityObjectToClipPos( v.vertex );\n                o.projPos = ComputeScreenPos (o.pos);\n                COMPUTE_EYEDEPTH(o.projPos.z);\n                return o;\n            }\n\n            float4 frag(v2f i, float facing : VFACE) : COLOR {\n                float isFrontFace = ( facing >= 0 ? 1 : 0 );\n                float faceSign = ( facing >= 0 ? 1 : -1 );\n                float sceneZ = max(0,LinearEyeDepth (UNITY_SAMPLE_DEPTH(tex2Dproj(_CameraDepthTexture, UNITY_PROJ_COORD(i.projPos)))) - _ProjectionParams.g);\n                float partZ = max(0,i.projPos.z - _ProjectionParams.g);\n\n                float angle = ((_Angle*0.005555556)*3.141592654);\n                float _cos = cos(angle);\n                float _sin = sin(angle);\n                float2 pivot = float2(0.5,0.5);\n                float2 center = (mul(i.uv0-pivot,float2x2( _cos, -_sin, _sin, _cos))+pivot);\n                float2 _UVOn_var = lerp( (float2((_Tex_U_Speed*_Time.y),(_Time.y*_Tex_V_Speed))+center), (center+float2(i.uv1.z,i.uv1.w)), _UVOn );\n                float4 _Texture_var = tex2D(_MainTex,TRANSFORM_TEX(_UVOn_var, _MainTex));\n\n                float3 emissive = (_Texture_var.rgb*_Color.rgb*i.vertexColor.rgb*2);\n                float3 finalColor = emissive;\n                float4 _OpacityTex_var = tex2D(_OpacityTex,TRANSFORM_TEX(i.uv0, _OpacityTex));\n                float4 _DissolveTexR_var = tex2D(_DissolveTexR,TRANSFORM_TEX(i.uv0, _DissolveTexR));\n                float _Opacity = ((_Texture_var.a*i.vertexColor.a*_OpacityTex_var.r*lerp( 1.0, step(i.uv1.r,_DissolveTexR_var.r), _Dissolve )*1.0)*lerp( 1.0, saturate((sceneZ-partZ)/_DepthPower), _Depth ));\n                return fixed4(finalColor,saturate(lerp( _Opacity, (_Texture_var.r*_Opacity), _OpacitySelf )));\n            }\n            ENDCG\n        }\n    }\n}\n"
+    },
+    {
+      "guid": "b71ee7df5231af5458d63f48ea475301",
+      "source": null,
+      "existingTarget": null
+    },
+    {
+      "guid": "cb7d9d51a2e96894da8792ce965ce2c2",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Materials\\trail067.mat",
+      "existingTarget": null,
+      "sha256": "a18dcd8c70ac13ea66d4066d711e8e34825250ee82be7465219333c6ed88d5fd",
+      "references": [
+        "6052e79db12ed8f49b4e8735a9982a00",
+        "c2d87995985f9ba4e9ab22c6d0591126",
+        "a8ae082f2325206478577c9c1fa38ca8",
+        "7f7a6e93e50c8d24bbc4e39680f83e35"
+      ],
+      "serialized": null
+    },
+    {
+      "guid": "7f7a6e93e50c8d24bbc4e39680f83e35",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Textures\\noise\\noise002.png",
+      "existingTarget": null,
+      "sha256": "60487d5e6df48f194cf3b8cc3bb1489b8904eb287b9a8d80f8a069aa5566e21d"
+    },
+    {
+      "guid": "c2d87995985f9ba4e9ab22c6d0591126",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Textures\\trail\\trail067.png",
+      "existingTarget": null,
+      "sha256": "eb9e5a7180af79ebe07ebe3a6f02b7a9bcd2ddb2acf5de279802f6986c7d1f70"
+    },
+    {
+      "guid": "bbf9ca70eef4cce40809ae425a1ac0a7",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Code\\Sources\\Core\\XEffect\\XEffectComponent.cs",
+      "existingTarget": null,
+      "sha256": "efdb4dfb6a9e2b4baad8540580942d2a59ef617cd42b947d4150ed8c81b3f160",
+      "references": [],
+      "serialized": null
+    },
+    {
+      "guid": "08a1bc3dc349f464ebf4f382de8747ff",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Materials\\glow004_yue02_trail_always.mat",
+      "existingTarget": null,
+      "sha256": "8f9d5543abd23bb00686e96ea6b1a8c7d151e4c78d0c4e71136367d987f51176",
+      "references": [
+        "f9ace9df948e1644e94541344f95fcc2",
+        "aec14829c4edaa3418a2a8cee634203f",
+        "aa53eeadff034624b841cb94aecf3dc2",
+        "6052e79db12ed8f49b4e8735a9982a00"
+      ],
+      "serialized": null
+    },
+    {
+      "guid": "aa53eeadff034624b841cb94aecf3dc2",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Shaders\\Effects\\MobileParticleAddZOff.shader",
+      "existingTarget": null,
+      "sha256": "7eed6e4a32c170818d20395f1e217ea9c5c854ba9539d433b7f1175d9711a441",
+      "references": [],
+      "serialized": "// Simplified Additive Particle shader. Differences from regular Additive Particle one:\n// - no Tint color\n// - no Smooth particle support\n// - no AlphaTest\n// - no ColorMask\n\nShader \"HC/Mobile Additive ZOff\" {\nProperties {\n\t_MainTex (\"Particle Texture\", 2D) = \"white\" {}\n}\n\nCategory {\n\tTags { \"Queue\"=\"Transparent\" \"IgnoreProjector\"=\"True\" \"RenderType\"=\"Transparent\" }\n\tBlend SrcAlpha One\n\tCull Off Lighting Off ZWrite Off ZTest Always Fog {Mode Off}\n\t\n\tBindChannels {\n\t\tBind \"Color\", color\n\t\tBind \"Vertex\", vertex\n\t\tBind \"TexCoord\", texcoord\n\t}\n\t\n\tSubShader {\n\t\tPass {\n\t\t\tSetTexture [_MainTex] {\n\t\t\t\tcombine texture * primary\n\t\t\t}\n\t\t}\n\t}\n}\n}"
+    },
+    {
+      "guid": "aec14829c4edaa3418a2a8cee634203f",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Textures\\glow\\glow004_yue02.png",
+      "existingTarget": null,
+      "sha256": "82b85acd27f1950cc5addc6f97be097b27006ccb16abdcb2acf0533431dfec67"
+    },
+    {
+      "guid": "f9ace9df948e1644e94541344f95fcc2",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Textures\\mask\\mask052.png",
+      "existingTarget": null,
+      "sha256": "aaea22d8fadef18af6914e1a585df3ef990a251931e1df970d8629b0eb0f7874"
+    },
+    {
+      "guid": "1fed180876de743418f87370a047caf3",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Materials\\trail068.mat",
+      "existingTarget": null,
+      "sha256": "83307f0bbdcc9f333cb6e3dee32f99341bf6dc1e8ce24312954e245bead780b8",
+      "references": [
+        "93fd5514b4737a64bb5e10e167a19360",
+        "d700041aaf065c8458896a65f9191a8c",
+        "0000000000000000f000000000000000"
+      ],
+      "serialized": null
+    },
+    {
+      "guid": "93fd5514b4737a64bb5e10e167a19360",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Textures\\trail\\trail068.png",
+      "existingTarget": null,
+      "sha256": "141f4499c2a7e6fa26c98c591ca6b94bac5c4124a9115024c1300ee046b8bbfe"
+    },
+    {
+      "guid": "ba098cc7ae8d42045925fd8dbaa33cbe",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Materials\\trail070.mat",
+      "existingTarget": null,
+      "sha256": "6d498d6195ce049cceaba9ba8f54a23ea89a315bdf971832d266225ab811daaf",
+      "references": [
+        "3daa039240124584194f43402d1fcf2a",
+        "76f8df012ae37d64dbf3daef2e3fb933",
+        "a8ae082f2325206478577c9c1fa38ca8",
+        "547c964ecfc7e7a46ab0973fa67f31a9",
+        "4039dc2707260904ba985aad4a0b5853"
+      ],
+      "serialized": null
+    },
+    {
+      "guid": "4039dc2707260904ba985aad4a0b5853",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Textures\\mask\\fx_mask007_02.png",
+      "existingTarget": null,
+      "sha256": "33f62fb708d6090a553b53cee401ff31f68a00978be6fb550e4a535b69b598fa"
+    },
+    {
+      "guid": "547c964ecfc7e7a46ab0973fa67f31a9",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Textures\\trail\\trail072.png",
+      "existingTarget": null,
+      "sha256": "4f37f0abed321febafb9afb37ce75edb63548fa2a0de6cccb9e2410e6eb4acb2"
+    },
+    {
+      "guid": "76f8df012ae37d64dbf3daef2e3fb933",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Textures\\noise\\noise009.png",
+      "existingTarget": null,
+      "sha256": "1778263aacf3045dce299e1fb5534b114afd27c999c8e48ebeac679ce8656fbd"
+    },
+    {
+      "guid": "3daa039240124584194f43402d1fcf2a",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Textures\\trail\\trail073.tga",
+      "existingTarget": null,
+      "sha256": "1c2532f48f82c54a734e1bda5bb1c38a676e6acbdb0c3be2b5d28efb08485f55"
+    },
+    {
+      "guid": "d4a71ddaaaba8f3498651ac0b384a16e",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Fbx\\ring005.FBX",
+      "existingTarget": null,
+      "sha256": "08529358c4386e79d771b776a4954b6e0b62c48fbfd98c0c414e78790133a83a"
+    },
+    {
+      "guid": "0000000000000000e000000000000000",
+      "source": null,
+      "existingTarget": null
+    },
+    {
+      "guid": "8aedccbe3bca5eb4e89eef231c82a95a",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Fbx\\ring002.FBX",
+      "existingTarget": null,
+      "sha256": "53436b23a715ec102366526269e9fccdfc5c6fbb690ff03a1b82773d60513f35"
+    },
+    {
+      "guid": "52de1aaa5541f054897ed39b3971045c",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Materials\\ring059.mat",
+      "existingTarget": null,
+      "sha256": "58250c670222640fc5975e2ec3ece25fb9773b5246d48fb218d099627842b96d",
+      "references": [
+        "408bc932b297ef0429fc8bd2a3fc66d4",
+        "0000000000000000f000000000000000"
+      ],
+      "serialized": null
+    },
+    {
+      "guid": "408bc932b297ef0429fc8bd2a3fc66d4",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Textures\\ring\\ring059.png",
+      "existingTarget": null,
+      "sha256": "5cd89d7d79ad303062dfe7db2a72168d5354dcce20e9968315e6000d83451c40"
+    },
+    {
+      "guid": "65f17bd30e2a1c241840a687e962c7e0",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Effects\\Prefabs\\Common\\effect_hit.prefab",
+      "existingTarget": null,
+      "sha256": "f346c29a27d26b4dbeadc5b2fcce958220813e40a7365453174f173da5010c7c",
+      "references": [
+        "28832e616ccedcd479829ff22ea0d0df",
+        "0a81ac36fcc8c9949810eae29856ea02",
+        "4f2e68f391c5ce04b9f53917f06c20fa",
+        "47d88abd0b5dde748abef313286f1a07",
+        "2e0b79cc34ec8a94b92478d63af89c4c",
+        "bbf9ca70eef4cce40809ae425a1ac0a7"
+      ]
+    },
+    {
+      "guid": "2e0b79cc34ec8a94b92478d63af89c4c",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Materials\\glow002_alpha_zoff.mat",
+      "existingTarget": null,
+      "sha256": "ebb35fdbdf4301a53676e89bdeb926559bc8edebce50738f97f2200757f03cd0",
+      "references": [
+        "23659eddc3aed9e46912e55ad30006eb",
+        "3a43f6a3b01e8a645b755fc1416c7a98"
+      ]
+    },
+    {
+      "guid": "3a43f6a3b01e8a645b755fc1416c7a98",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Resources\\Shaders\\Effects\\MobileParticleAlphaZOff.shader",
+      "existingTarget": null,
+      "sha256": "629a55dcdcca73161178469d60f8a6fa063badabc3fc49585e65c5ba8ccedc1a",
+      "references": []
+    },
+    {
+      "guid": "23659eddc3aed9e46912e55ad30006eb",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Textures\\glow\\glow002.png",
+      "existingTarget": null,
+      "sha256": "79920632702c23ac456ab9094351acbdd641a2abc983f3e9d81fc71614635365"
+    },
+    {
+      "guid": "47d88abd0b5dde748abef313286f1a07",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Materials\\dot016.mat",
+      "existingTarget": null,
+      "sha256": "cf723c3a77ed2e90bff300087b2dde0c1f19daa1246a6efe0d35f99ec80ce30c",
+      "references": [
+        "aa53eeadff034624b841cb94aecf3dc2",
+        "e3192c197abcb7b4a9facdb278e62c2b"
+      ]
+    },
+    {
+      "guid": "e3192c197abcb7b4a9facdb278e62c2b",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Textures\\dot\\dot016.png",
+      "existingTarget": null,
+      "sha256": "3522ecb9e07e1915e1473328e924475f18043cf16d2a0cf8f787aedf14ff118b"
+    },
+    {
+      "guid": "4f2e68f391c5ce04b9f53917f06c20fa",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Materials\\flash47.mat",
+      "existingTarget": null,
+      "sha256": "c24606da69cb16fa5381f8618b75b77c649ad37190d59559f6d01d0f8226a7fb",
+      "references": [
+        "8fbc0ad48c0ce444f9743a300481a8d8",
+        "3a43f6a3b01e8a645b755fc1416c7a98"
+      ]
+    },
+    {
+      "guid": "8fbc0ad48c0ce444f9743a300481a8d8",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Textures\\flash\\flash47.png",
+      "existingTarget": null,
+      "sha256": "d3ea4b5682e83517c336c8064784a7867b12cf9b77fd846ce48aa50f253501c2"
+    },
+    {
+      "guid": "0a81ac36fcc8c9949810eae29856ea02",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Materials\\flash22.mat",
+      "existingTarget": null,
+      "sha256": "47a3d803bed12f1e8efc5cdae3e754fa6d1db5fd5e7c43026c1d9277d2af37a2",
+      "references": [
+        "aa53eeadff034624b841cb94aecf3dc2",
+        "d1d558819bc6c0749ad6fc3fdc5cf322"
+      ]
+    },
+    {
+      "guid": "d1d558819bc6c0749ad6fc3fdc5cf322",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Textures\\flash\\flash22.png",
+      "existingTarget": null,
+      "sha256": "46ad5e0fa6a3d00883502eefb39e814a312ebaebb147f16366b79b3b484f7c8a"
+    },
+    {
+      "guid": "28832e616ccedcd479829ff22ea0d0df",
+      "source": "D:\\Works\\rpg3x\\master\\v0\\client\\client\\Assets\\Art\\Effects\\Materials\\glow002_add_zoff.mat",
+      "existingTarget": null,
+      "sha256": "ad050970a87b035e8919e409a57c92cef77ac8f2aa11baf967afeb213fcfbe0a",
+      "references": [
+        "aa53eeadff034624b841cb94aecf3dc2",
+        "23659eddc3aed9e46912e55ad30006eb"
+      ]
+    }
+  ],
+  "notes": [
+    "Includes string-resolved sword01_attack01 and effect_hit prefab references, not just YAML GUID references.",
+    "Unknown GUIDs in material saved properties can be stale textures; inspect actual shader bindings before treating as missing render dependencies."
+  ]
+}

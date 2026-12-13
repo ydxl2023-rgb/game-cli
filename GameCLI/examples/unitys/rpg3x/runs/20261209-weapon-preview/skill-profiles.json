@@ -1,0 +1,218 @@
+[
+  {
+    "characterId": 10001,
+    "controller": "Assets/Data/Heros/Boy01/animatoroverridecontroller/SwordShield.OverrideController",
+    "skills": [
+      {
+        "id": 11001,
+        "clip": "Attack1",
+        "rank1Exists": true,
+        "frameEffects": ""
+      },
+      {
+        "id": 11002,
+        "clip": "Attack2",
+        "rank1Exists": true,
+        "frameEffects": ""
+      },
+      {
+        "id": 11003,
+        "clip": "Attack3",
+        "rank1Exists": true,
+        "frameEffects": ""
+      },
+      {
+        "id": 11004,
+        "clip": "Attack4",
+        "rank1Exists": true,
+        "frameEffects": ""
+      },
+      {
+        "id": 11005,
+        "clip": "Attack5",
+        "rank1Exists": true,
+        "frameEffects": ""
+      },
+      {
+        "id": 11006,
+        "clip": "Attack6",
+        "rank1Exists": true,
+        "frameEffects": ""
+      },
+      {
+        "id": 11007,
+        "clip": "Attack7",
+        "rank1Exists": true,
+        "frameEffects": ""
+      },
+      {
+        "id": 11008,
+        "clip": "Charge",
+        "rank1Exists": true,
+        "frameEffects": ""
+      }
+    ]
+  },
+  {
+    "characterId": 10002,
+    "controller": "Assets/Data/Heros/Boy01/animatoroverridecontroller/MagicWand.OverrideController",
+    "skills": [
+      {
+        "id": 14001,
+        "clip": "Attack1",
+        "rank1Exists": true,
+        "frameEffects": "[[\"Bullet\",\"prefabs/bullets/bullet_magicwand_fireball_fire\",43,[0,0,0],7]]"
+      },
+      {
+        "id": 14002,
+        "clip": "Attack2",
+        "rank1Exists": true,
+        "frameEffects": "[[\"UVChain\",0.5,\"effects/prefabs/lines/skill_effect_lighting_uvchain\"],[\"Sound\",\"audio/fight/magic/lightning2\"]]"
+      },
+      {
+        "id": 14003,
+        "clip": "Attack3",
+        "rank1Exists": true,
+        "frameEffects": "[[\"UVChain\",0.5,\"effects/prefabs/lines/skill_effect_lighting_uvchain_pur\"],[\"Sound\",\"audio/fight/magic/lightning2\"]]"
+      },
+      {
+        "id": 14004,
+        "clip": "Attack4",
+        "rank1Exists": true,
+        "frameEffects": ""
+      },
+      {
+        "id": 14005,
+        "clip": "Attack5",
+        "rank1Exists": true,
+        "frameEffects": "[[\"PlaySfx\",1,0,\"effects/configs/common/fx_magicwand_lightning_fire\"],[\"PlaySfx\",1,0,\"effects/configs/common/fx_magicwand_lightning_hit\"],[\"Sound\",\"audio/fight/magic/magic_ray\"]]"
+      },
+      {
+        "id": 14006,
+        "clip": "Magic1",
+        "rank1Exists": true,
+        "frameEffects": ""
+      },
+      {
+        "id": 14007,
+        "clip": "Attack6",
+        "rank1Exists": true,
+        "frameEffects": ""
+      }
+    ]
+  },
+  {
+    "characterId": 10003,
+    "controller": "Assets/Data/Heros/Boy01/animatoroverridecontroller/MagicWand.OverrideController",
+    "skills": [
+      {
+        "id": 15001,
+        "clip": "Attack1",
+        "rank1Exists": true,
+        "frameEffects": "[[\"Bullet\",\"prefabs/bullets/bullet_magicwand_poisonball_fire\",43,[0,0,0],7]]"
+      },
+      {
+        "id": 15002,
+        "clip": "Attack4",
+        "rank1Exists": true,
+        "frameEffects": "[[\"Sound\",\"audio/common/recover\"],[\"PlaySfx\",1,0,\"effects/configs/common/skill_effect_addhp_once\"]]"
+      },
+      {
+        "id": 15003,
+        "clip": "Attack2",
+        "rank1Exists": true,
+        "frameEffects": "[[\"HealChain\",0,[0,0,0],1,6,0,10059,\"effects/prefabs/lines/skill_effect_heal_wave\",\"effects/configs/common/skill_effect_addhp_once\"]]"
+      },
+      {
+        "id": 15004,
+        "clip": "",
+        "rank1Exists": true,
+        "frameEffects": ""
+      }
+    ]
+  },
+  {
+    "characterId": 10004,
+    "controller": "Assets/Data/Heros/Boy01/animatoroverridecontroller/DoubleSword.OverrideController",
+    "skills": [
+      {
+        "id": 13001,
+        "clip": "Attack1",
+        "rank1Exists": true,
+        "frameEffects": ""
+      },
+      {
+        "id": 13002,
+        "clip": "Attack2",
+        "rank1Exists": true,
+        "frameEffects": ""
+      },
+      {
+        "id": 13003,
+        "clip": "Attack3",
+        "rank1Exists": true,
+        "frameEffects": ""
+      },
+      {
+        "id": 13004,
+        "clip": "Attack4",
+        "rank1Exists": true,
+        "frameEffects": ""
+      },
+      {
+        "id": 13005,
+        "clip": "Attack5",
+        "rank1Exists": true,
+        "frameEffects": ""
+      },
+      {
+        "id": 13006,
+        "clip": "Attack6",
+        "rank1Exists": true,
+        "frameEffects": ""
+      },
+      {
+        "id": 13007,
+        "clip": "Attack7",
+        "rank1Exists": true,
+        "frameEffects": ""
+      }
+    ]
+  },
+  {
+    "characterId": 10005,
+    "controller": "Assets/Data/Heros/Boy01/animatoroverridecontroller/Bow.OverrideController",
+    "skills": [
+      {
+        "id": 12001,
+        "clip": "Attack1",
+        "rank1Exists": true,
+        "frameEffects": "[[\"Bullet\",\"prefabs/bullets/ArrowFire01\",43,[0,0,0],3]]"
+      },
+      {
+        "id": 12002,
+        "clip": "Attack2",
+        "rank1Exists": true,
+        "frameEffects": "[[\"Bullet\",\"prefabs/bullets/ArrowIce01\",43,[0,0,0],3]]"
+      },
+      {
+        "id": 12003,
+        "clip": "Attack3",
+        "rank1Exists": true,
+        "frameEffects": "[[\"Bullet\",\"prefabs/bullets/ArrowIce01\",43,[0,0,0],3]]"
+      },
+      {
+        "id": 12004,
+        "clip": "Attack4",
+        "rank1Exists": true,
+        "frameEffects": ""
+      },
+      {
+        "id": 12005,
+        "clip": "Attack5",
+        "rank1Exists": true,
+        "frameEffects": ""
+      }
+    ]
+  }
+]

@@ -1,0 +1,112 @@
+using System;
+using System.IO;
+using System.Linq;
+using Newtonsoft.Json;
+using Oathx.Avatar;
+using UnityEditor;
+using UnityEngine;
+
+[InitializeOnLoad]
+public static class ActorAppearanceImport
+{
+    const string folder = "Assets/Models/Hero/LegacyAppearance";
+    const string output = "../runs/20261207-actor-appearance/import-result.txt";
+    static ActorAppearanceImport() { EditorApplication.update += Check; }
+    static void Check()
+    {
+        const string marker = "Library/ActorAppearanceImport.request";
+        if (!File.Exists(marker) || EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlaying) return;
+        var mode = File.ReadAllText(marker).Trim();
+        File.Delete(marker);
+        if (mode == "diagnose")
+        {
+            var rows = new System.Collections.Generic.List<string>();
+            foreach (var action in new[]{ "Idle", "Run", "Walk", "Stand" })
+            {
+                var clip = AssetDatabase.LoadAllAssetsAtPath(folder + "/Art/Heros/Boy01/Animations/SwordShield/Boy01@" + action + ".fbx").OfType<AnimationClip>().First(c => !c.name.StartsWith("__"));
+                rows.Add(action + ":");
+                rows.AddRange(AnimationUtility.GetCurveBindings(clip).Where(b => b.path.Contains("weapon")).Select(b => b.path + " " + b.propertyName));
+            }
+            var model = AssetDatabase.LoadAssetAtPath<GameObject>(folder + "/Resources/Heros/Boy01/Boy01.prefab");
+            rows.AddRange(model.GetComponentsInChildren<Transform>(true).Where(t => t.name.Contains("weaponShield")).Select(t => AnimationUtility.CalculateTransformPath(t, model.transform)));
+            File.WriteAllLines("../runs/20261207-actor-appearance/curve-paths.txt", rows);
+            return;
+        }
+        try { Import(); File.WriteAllText(output, "PASS"); }
+        catch (Exception e) { File.WriteAllText(output, e.ToString()); Debug.LogException(e); }
+    }
+    static void Import()
+    {
+        foreach (var guid in AssetDatabase.FindAssets("t:Model", new[] { folder }))
+        {
+            var importer = (ModelImporter)AssetImporter.GetAtPath(AssetDatabase.GUIDToAssetPath(guid));
+            var clips = importer.clipAnimations.Length > 0 ? importer.clipAnimations : importer.defaultClipAnimations;
+            foreach (var clip in clips) clip.events = Array.Empty<AnimationEvent>();
+            importer.clipAnimations = clips;
+            importer.isReadable = true;
+            importer.SaveAndReimport();
+        }
+        foreach (var guid in AssetDatabase.FindAssets("t:Material", new[] { folder }))
+        {
+            var material = AssetDatabase.LoadAssetAtPath<Material>(AssetDatabase.GUIDToAssetPath(guid));
+            var texture = material.HasProperty("_MainTex") ? material.GetTexture("_MainTex") : null;
+            var color = material.HasProperty("_Color") ? material.GetColor("_Color") : Color.white;
+            bool shadow = material.name.ToLowerInvariant().Contains("shad");
+            material.shader = Shader.Find(shadow ? "Universal Render Pipeline/Unlit" : "Universal Render Pipeline/Lit");
+            material.SetTexture("_BaseMap", texture);
+            material.SetColor("_BaseColor", color);
+            if (shadow)
+            {
+                material.SetFloat("_Surface", 1);
+                material.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
+                material.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+                material.SetFloat("_ZWrite", 0);
+                material.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+                material.renderQueue = 3000;
+            }
+            EditorUtility.SetDirty(material);
+        }
+        string path = folder + "/Resources/Heros/Boy01/Boy01.prefab";
+        var root = PrefabUtility.LoadPrefabContents(path);
+        try
+        {
+            foreach (var t in root.GetComponentsInChildren<Transform>(true))
+                GameObjectUtility.RemoveMonoBehavioursWithMissingScript(t.gameObject);
+            var agent = root.GetComponent<UnityEngine.AI.NavMeshAgent>();
+            if (agent) UnityEngine.Object.DestroyImmediate(agent);
+            var actor = root.GetComponent<XAvatarActor>();
+            if (!actor) actor = root.AddComponent<XAvatarActor>();
+            actor.boneNogPoints.Clear();
+            var transforms = root.GetComponentsInChildren<Transform>(true);
+            actor.boneNogPoints.Add(new XBoneNogPoint { name = "1", bone = transforms.Single(t => t.name == "hand_r") });
+            actor.boneNogPoints.Add(new XBoneNogPoint { name = "2", bone = transforms.Single(t => t.name == "hand_l") });
+            actor.boneNogPoints.Add(new XBoneNogPoint { name = "3", bone = transforms.Single(t => t.name == "spine_02") });
+            actor.boneNogPoints.Add(new XBoneNogPoint { name = "4", bone = transforms.Single(t => t.name == "foot_r") });
+            actor.boneNogPoints.Add(new XBoneNogPoint { name = "5", bone = transforms.Single(t => t.name == "foot_l") });
+            actor.boneNogPoints.Add(new XBoneNogPoint { name = "6", bone = transforms.Single(t => t.name == "Renderer") });
+            actor.boneNogPoints.Add(new XBoneNogPoint { name = "7", bone = transforms.Single(t => t.name == "head") });
+            actor.boneNogPoints.Add(new XBoneNogPoint { name = "8", bone = transforms.Single(t => t.name == "pelvis") });
+            actor.boneNogPoints.Add(new XBoneNogPoint { name = "9", bone = transforms.Single(t => t.name == "lowerarm_r") });
+            actor.boneNogPoints.Add(new XBoneNogPoint { name = "10", bone = transforms.Single(t => t.name == "lowerarm_l") });
+            actor.boneNogPoints.Add(new XBoneNogPoint { name = "11", bone = transforms.Single(t => t.name == "calf_r") });
+            actor.boneNogPoints.Add(new XBoneNogPoint { name = "12", bone = transforms.Single(t => t.name == "calf_l") });
+            actor.boneNogPoints.Add(new XBoneNogPoint { name = "26", bone = transforms.Single(t => t.name == "spine_01") });
+            actor.boneNogPoints.Add(new XBoneNogPoint { name = "40", bone = transforms.Single(t => t.name == "weaponShield_l") });
+            actor.boneNogPoints.Add(new XBoneNogPoint { name = "41", bone = transforms.Single(t => t.name == "weaponShield_r") });
+            // Imported transform curves use root/... paths; the legacy prefab adds an inert Renderer parent.
+            transforms.Single(t => t.name == "root").SetParent(root.transform, true);
+            var animator = root.GetComponent<Animator>();
+            animator.applyRootMotion = false;
+            animator.enabled = true;
+            PrefabUtility.SaveAsPrefabAsset(root, path);
+        }
+        finally { PrefabUtility.UnloadPrefabContents(root); }
+        var home = UnityEngine.SceneManagement.SceneManager.GetSceneByPath("Assets/Scenes/Home.unity");
+        bool alreadyOpen = home.isLoaded;
+        if (!alreadyOpen) home = UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/Home.unity", UnityEditor.SceneManagement.OpenSceneMode.Additive);
+        UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(home);
+        UnityEditor.SceneManagement.EditorSceneManager.SaveScene(home);
+        if (!alreadyOpen) UnityEditor.SceneManagement.EditorSceneManager.CloseScene(home, true);
+        AssetDatabase.SaveAssets();
+    }
+}

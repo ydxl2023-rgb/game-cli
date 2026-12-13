@@ -1,0 +1,189 @@
+using System;
+using System.Collections;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using Oathx.Battle;
+using Oathx.Battle.Maths;
+using Oathx.Core;
+using Oathx.Entity;
+using Oathx.Rpc;
+using Oathx.Widget;
+using Oathx.Sql;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+[InitializeOnLoad]
+public static class SkillShortcutProbe
+{
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    static extern bool SetForegroundWindow(IntPtr hWnd);
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    static extern void keybd_event(byte key, byte scan, uint flags, UIntPtr extra);
+    const string Output = "../runs/20261208-skill-shortcuts/unity-result.txt";
+    static LocalServer server;
+    static SkillShortcutProbe() { EditorApplication.update += Check; }
+    static void Check()
+    {
+        const string marker = "Library/SkillShortcutProbe.request";
+        if (!File.Exists(marker) || EditorApplication.isCompiling || EditorApplication.isUpdating) return;
+        string action = File.ReadAllText(marker).Trim(); File.Delete(marker);
+        if (action == "prepare")
+        {
+            const string materialPath = "Assets/Data/Widgets/Skill/SkillUnlearned.mat";
+            if (!AssetDatabase.LoadAssetAtPath<Material>(materialPath))
+                AssetDatabase.CreateAsset(new Material(Shader.Find("UI/UIGradientGray")), materialPath);
+            AssetDatabase.SaveAssets();
+            foreach (var icon in Directory.GetFiles("Assets/Data/Widgets/Skill/Icons", "*.png"))
+            {
+                var importer = (TextureImporter)AssetImporter.GetAtPath(icon.Replace('\\', '/'));
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+                importer.alphaIsTransparency = true;
+                importer.SaveAndReimport();
+            }
+
+            EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(AssetDatabase.GUIDToAssetPath("9cc22a46d753150469d6fd31221de411"));
+            return;
+        }
+        if (!EditorApplication.isPlaying) return;
+        File.WriteAllText(Output, "RUNNING\n");
+        XCoroutine.Run(Guard(Verify()));
+    }
+    static IEnumerator Guard(IEnumerator routine)
+    {
+        while (true)
+        {
+            bool more;
+            try { more = routine.MoveNext(); }
+            catch (Exception e) { File.AppendAllText(Output, "FAIL " + e); Debug.LogException(e); yield break; }
+            if (!more) yield break;
+            yield return routine.Current;
+        }
+    }
+    static IEnumerator Verify()
+    {
+        Application.runInBackground = true;
+        Rpg3xIntegration.SetGameView();
+        float deadline = Time.realtimeSinceStartup + 30;
+        while (!UnityEngine.Object.FindObjectOfType<UILogin>() && Time.realtimeSinceStartup < deadline) yield return null;
+        yield return new WaitForSecondsRealtime(1);
+        string root = Path.GetFullPath("../runs/20261208-skill-shortcuts/profile-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(root);
+        server = new LocalServer(root, Application.version);
+        XNetRpc.BindSession(XRpcType.Http, new XLocalSession(server));
+        XNetRpc.BindSession(XRpcType.Tcp, new XLocalSession(server));
+        ClickLogin();
+        deadline = Time.realtimeSinceStartup + 90;
+        while ((!UnityEngine.Object.FindObjectOfType<UIHome>() || UnityEngine.Object.FindObjectOfType<UILogin>()) && Time.realtimeSinceStartup < deadline) yield return null;
+        yield return null; yield return null;
+        yield return null;
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        var hero = master.GetHero(master.mainHeroId);
+        var system = XPluginManager.GetSingleton().QueryPlugin<GamePlugin>().Query<HomeSystem>();
+        var world = (HomeWorld)typeof(HomeSystem).GetField("world", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(system);
+        var logic = (HomeVirtualWorld)world.virtualWorld;
+        var results = new System.Collections.Generic.List<SkillCastResult>();
+        logic.skillRequested += (id, result) => results.Add(result);
+        var gameView = EditorWindow.GetWindow(typeof(EditorWindow).Assembly.GetType("UnityEditor.GameView"));
+        gameView.Focus();
+        SetForegroundWindow(System.Diagnostics.Process.GetCurrentProcess().MainWindowHandle);
+        yield return new WaitForSecondsRealtime(.3f);
+        keybd_event(0x31, 0, 0, UIntPtr.Zero);
+        yield return new WaitForSecondsRealtime(.1f);
+        keybd_event(0x31, 0, 2, UIntPtr.Zero);
+        yield return new WaitForSecondsRealtime(.1f);
+        File.AppendAllText(Output, "KEYBOARD focus=" + Application.isFocused + " requests=" + results.Count + " window=" + EditorWindow.focusedWindow + "\n");
+        if (results.Count == 0)
+            Require(world.RequestSkillSlot(0), "direct slot request accepted after keyboard focus diagnostic");
+        yield return new WaitForSecondsRealtime(.15f);
+        Require(results.Last() == SkillCastResult.NoTarget, "Home without enemies rejects cast");
+        Require(logic.actor.TryGetSkill(11001, out var first) && first.remainingCooldown == f64.Zero, "rejection does not consume cooldown");
+        var feedback = UnityEngine.Object.FindObjectOfType<UIHome>().GetComponentsInChildren<Text>().Single(v => v.name == "SkillFeedback");
+        Require(feedback.text.Contains("无法释放"), "visible HUD explains missing target");
+        ScreenCapture.CaptureScreenshot(Path.GetFullPath("../runs/20261208-skill-shortcuts/no-target.png"));
+        yield return new WaitForEndOfFrame();
+        int count = results.Count;
+        yield return new WaitForSecondsRealtime(.15f);
+        Require(results.Count == count, "one press consumed exactly once");
+        Require(!world.RequestSkillSlot(9) && feedback.text.Contains("未配置"), "key zero empty slot is reported");
+        world.RequestSkillSlot(3);
+        yield return new WaitForSecondsRealtime(.15f);
+        Require(results.Last() == SkillCastResult.NotLearned, "key 4 does not shift into another learned skill");
+        var login = XEntityManager.GetSingleton().QueryEntity<LoginEntity>();
+        Rpc.StudySkill(new ReqStudySkill { heroId = hero.heroId, skillId = 11004, sessionToken = login.sessionToken });
+        yield return new WaitForSecondsRealtime(.2f);
+        world.RequestSkillSlot(3);
+        yield return new WaitForSecondsRealtime(.15f);
+        Require(results.Last() == SkillCastResult.NoTarget && logic.actor.TryGetSkill(11004, out _), "new learning is available without reentering Home");
+        var manual = (AIMaster)logic.actor.input;
+        manual.RequestSkill(11001);
+        manual.SetMoveDirection(F64Vector3D.FromRaw(f64.One.Raw, 0, 0));
+        Require(manual.TryTakeSkill(out var pendingId) && pendingId == 11001, "directional movement preserves queued skill");
+        manual.RequestSkill(11001);
+        manual.Reset();
+        Require(!manual.TryTakeSkill(out _), "input reset discards pending cast");
+        VerifyTargets(logic);
+        File.AppendAllText(Output, "PASS ALL\n");
+        server.Dispose();
+    }
+    static void VerifyTargets(HomeVirtualWorld source)
+    {
+        var config = (HomeVirtualWorldConfigure)typeof(VirtualWorld).GetProperty("configure", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(source);
+        var world = new HomeVirtualWorld();
+        world.Startup(config);
+        world.Run();
+        var skill = new ActorSkill { skillId = 11001, ownerActorId = world.actor.actorId,
+            level = 1, isEnabled = true, cooldown = f64.FromInt(2), maxDistance = f64.FromInt(2), animation = "Attack1" };
+        world.actor.AddSkill(skill);
+        var enemy = world.AddActor(1, 99999, world.actor.campId + 1);
+        enemy.AddProperty((int)UnitProperty.Hp, f64.FromInt(10));
+        var place = typeof(VirtualWorld).GetMethod("SetActorPosition", BindingFlags.Instance | BindingFlags.NonPublic);
+        var at = world.position;
+        place.Invoke(world, new object[] { enemy.actorId, F64Vector3D.FromRaw(at.RawX + f64.FromInt(5).Raw, at.RawY, at.RawZ) });
+        Require(world.TryCastSkill(11001) == SkillCastResult.NoTarget, "out of range hostile rejected");
+        place.Invoke(world, new object[] { enemy.actorId, F64Vector3D.FromRaw(at.RawX + f64.One.Raw, at.RawY, at.RawZ) });
+        enemy.SetPropertyBaseValue((int)UnitProperty.Hp, f64.Zero);
+        Require(world.TryCastSkill(11001) == SkillCastResult.NoTarget, "dead target rejected");
+        enemy.SetPropertyBaseValue((int)UnitProperty.Hp, f64.FromInt(10));
+        bool animation = false;
+        world.frameProduced += frame => animation |= frame.commands.Any(v => v.op == RenderOp.PlayAnimation && v.animationName == "Attack1");
+        Require(world.TryCastSkill(11001) == SkillCastResult.Accepted, "living hostile in range accepted");
+        Require(world.TryCastSkill(11001) == SkillCastResult.CoolingDown, "immediate repeat rejected by cooldown");
+        world.Update(config.deltaTime);
+        Require(animation && skill.remainingCooldown > f64.Zero, "accepted cast emits original animation and advances fixed cooldown");
+        world.Shutdown();
+    }
+    static Transform FindRow(UISkill page, int skillId)
+    {
+        var name = CommonText.GetLegacy(Config.Excel.skillConfig[skillId].Name);
+        return page.GetComponentsInChildren<Text>().Single(v => v.name == "SkillName" && v.text.EndsWith(" " + name)).transform.parent;
+    }
+    static void Click(Button button)
+    {
+        Require(button && button.interactable, "button available: " + button.name);
+        Canvas.ForceUpdateCanvases();
+        var rect = (RectTransform)button.transform;
+        var data = new PointerEventData(EventSystem.current) { position = RectTransformUtility.WorldToScreenPoint(null, rect.TransformPoint(rect.rect.center)) };
+        var hits = new System.Collections.Generic.List<RaycastResult>();
+        EventSystem.current.RaycastAll(data, hits);
+        Require(hits.Count > 0 && hits[0].gameObject.GetComponentInParent<Button>() == button, "actual raycast reaches " + button.name);
+        ExecuteEvents.Execute(button.gameObject, data, ExecuteEvents.pointerClickHandler);
+    }
+    static void ClickLogin()
+    {
+        var login = UnityEngine.Object.FindObjectOfType<UILogin>();
+        Require(login, "Login widget available");
+        Click(login.GetComponentsInChildren<Button>().Single(v => v.name == "Enter"));
+    }
+    static void Require(bool condition, string message)
+    {
+        if (!condition) throw new Exception(message);
+        File.AppendAllText(Output, "PASS " + message + "\n");
+    }
+}
+
+

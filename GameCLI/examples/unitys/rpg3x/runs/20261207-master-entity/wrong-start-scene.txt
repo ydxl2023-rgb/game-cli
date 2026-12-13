@@ -1,0 +1,10 @@
+RUNNING
+PASS DisplayWorld owns presentation in Assembly-CSharp
+PASS VirtualWorld directly inherits state machine
+PASS DisplayWorld directly inherits state machine
+PASS PlayWorld directly inherits state machine
+FAIL System.Collections.Generic.KeyNotFoundException: The given key 'GamePlugin' was not present in the dictionary.
+  at System.Collections.Generic.Dictionary`2[TKey,TValue].get_Item (TKey key) [0x0001e] in <1071a2cb0cb3433aae80a793c277a048>:0
+  at Oathx.Core.XPluginManager.QueryPlugin[T] () [0x00000] in .\LocalPackages\com.oathx.core\Runtime\XPluginManager.cs:123
+  at HomePartitionProbe+<Verify>d__7.MoveNext () [0x00149] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\HomePartitionProbe.cs:76
+  at HomePartitionProbe+<Guard>d__6.MoveNext () [0x00018] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\HomePartitionProbe.cs:62

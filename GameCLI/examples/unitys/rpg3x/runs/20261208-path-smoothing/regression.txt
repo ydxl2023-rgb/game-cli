@@ -1,0 +1,7 @@
+PASS flat route skipped waypoints=12
+PASS dynamic corner obstruction rejects shortcut
+PASS height variation and four-way diagonal rejected
+PASS 90 permanently unreachable agents each searched within90ticks budget1
+PASS 12-agent random crowd600ticks separation and repeatable position hash
+PASS diagonal crossing, high-ID budget, future blockage replan retains goal, narrow corridor safe
+PASS opposing agents yield, no overlap, both destinations reached, occupied obstacle rejected

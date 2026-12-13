@@ -65,6 +65,28 @@ namespace Config
         public const int LOGIN_CONNECTING = 1014;
         public const int LOGIN_AUTHENTICATING = 1015;
         public const int LOGIN_AUTH_FAILED = 1016;
+        public const int HOME_TASK_GO = 1017;
+        public const int HOME_TASK_RECEIVE = 1018;
+        public const int HOME_PLAYER_ID = 1019;
+        public const int SKILL_LEVEL = 1020;
+        public const int SKILL_LEARNED = 1021;
+        public const int SKILL_LEARN_SUCCESS = 1022;
+        public const int SKILL_LEARN_FAILED = 1023;
+        public const int SKILL_NAME_LEVEL = 1024;
+        public const int SKILL_SHORTCUT_EMPTY = 1025;
+        public const int SKILL_CAST_ACCEPTED = 1026;
+        public const int SKILL_CAST_NOT_LEARNED = 1027;
+        public const int SKILL_CAST_COOLDOWN = 1028;
+        public const int SKILL_CAST_NO_TARGET = 1029;
+        public const int SKILL_CAST_UNAVAILABLE = 1030;
+        public const int HOME_WORLD_TIME = 1031;
+        public const int HOME_SEASON_SPRING = 1032;
+        public const int HOME_SEASON_SUMMER = 1033;
+        public const int HOME_SEASON_AUTUMN = 1034;
+        public const int HOME_SEASON_WINTER = 1035;
+        public const int HOME_PHASE_DAY = 1036;
+        public const int HOME_PHASE_DUSK = 1037;
+        public const int HOME_PHASE_NIGHT = 1038;
         /// <summary>
         /// config CommonTextConfig table
         /// </summary>

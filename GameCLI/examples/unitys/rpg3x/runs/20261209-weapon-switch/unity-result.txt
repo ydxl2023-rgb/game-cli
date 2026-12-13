@@ -1,0 +1,80 @@
+RUNNING
+PASS Login widget available
+PASS button available: Enter
+PASS actual raycast reaches Enter
+PASS runtime animation events removed
+PASS original Boy01 Attack1 duration preserved
+PASS six configured weapon stances available
+PASS new loaded model committed Bow
+PASS old model released Bow
+PASS switch preserves logical position Bow
+PASS attack clip belongs to selected controller Bow
+PASS selected clip duration Bow
+PASS armed parameter matches preview Bow
+PASS Attack1 accepted after switch Bow
+PASS logic timing matches new weapon clip Bow
+PASS new weapon returns to correct resting state Bow
+PASS weapon switch accepted
+PASS second request waits for current atomic switch
+PASS new loaded model committed DoubleSword
+PASS old model released DoubleSword
+PASS switch preserves logical position DoubleSword
+PASS attack clip belongs to selected controller DoubleSword
+PASS selected clip duration DoubleSword
+PASS armed parameter matches preview DoubleSword
+PASS Attack1 accepted after switch DoubleSword
+PASS logic timing matches new weapon clip DoubleSword
+PASS new weapon returns to correct resting state DoubleSword
+PASS weapon switch accepted
+PASS second request waits for current atomic switch
+PASS new loaded model committed MagicWand
+PASS old model released MagicWand
+PASS switch preserves logical position MagicWand
+PASS attack clip belongs to selected controller MagicWand
+PASS selected clip duration MagicWand
+PASS armed parameter matches preview MagicWand
+PASS Attack1 accepted after switch MagicWand
+PASS logic timing matches new weapon clip MagicWand
+PASS new weapon returns to correct resting state MagicWand
+PASS weapon switch accepted
+PASS second request waits for current atomic switch
+PASS new loaded model committed NoWeapon
+PASS old model released NoWeapon
+PASS switch preserves logical position NoWeapon
+PASS armed parameter matches preview NoWeapon
+PASS unmapped unarmed attack is rejected
+PASS new weapon returns to correct resting state NoWeapon
+PASS weapon switch accepted
+PASS second request waits for current atomic switch
+PASS new loaded model committed TwoHandSword
+PASS old model released TwoHandSword
+PASS switch preserves logical position TwoHandSword
+PASS attack clip belongs to selected controller TwoHandSword
+PASS selected clip duration TwoHandSword
+PASS armed parameter matches preview TwoHandSword
+PASS Attack1 accepted after switch TwoHandSword
+PASS logic timing matches new weapon clip TwoHandSword
+PASS new weapon returns to correct resting state TwoHandSword
+PASS weapon switch accepted
+PASS second request waits for current atomic switch
+PASS new loaded model committed SwordShield
+PASS old model released SwordShield
+PASS switch preserves logical position SwordShield
+PASS attack clip belongs to selected controller SwordShield
+PASS selected clip duration SwordShield
+PASS armed parameter matches preview SwordShield
+PASS Attack1 accepted after switch SwordShield
+PASS logic timing matches new weapon clip SwordShield
+PASS new weapon returns to correct resting state SwordShield
+PASS start attack before reverse switching
+PASS attack executing during reverse request
+PASS Q reverses weapon selection while attacking
+PASS old execution ends before new weapon takes ownership
+PASS weapon switching retains manual input ownership
+PASS switch preserves facing
+PASS loader reports preparation errors and leaves current model intact
+PASS weapon preview does not mutate persistent hero equipment
+PASS start loading before world close
+PASS world shutdown releases actor and owned resources
+PASS world shutdown leaves no battle visuals
+PASS ALL

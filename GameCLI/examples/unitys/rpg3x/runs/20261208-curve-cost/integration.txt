@@ -1,0 +1,24 @@
+PASS open right angle creates bounded round corner
+PASS bounded sample count and exact endpoints
+PASS repeated rounder results are bit-identical
+PASS unsafe control hull rejects rounding without changing source
+PASS production crowd uses actual rounded points
+PASS full rounded route reservation protects its interior
+PASS rounded follower respects movement budget and reaches exact goal
+trajectory hash=5600313856667341631
+PASS mid-curve retarget preserves continuous position
+PASS immediate stop clears curve
+PASS unrelated obstacle can be placed
+PASS safe obstacle placement outside reservation does not replan curves
+PASS unprotected dynamic revision discards the sampled route before moving
+PASS adding a peer retains the original destination while returning to crowd mode
+PASS public stop does not finish the whole curved route
+production planning round=False: median=0.734001ms allocated=28672bytes/path
+remaining points round=False: 8
+600 ticks update+path copy round=False: 2.545900ms allocation=88144bytes
+production planning round=True: median=0.737673ms allocated=29872bytes/path
+remaining points round=True: 32
+600 ticks update+path copy round=True: 0.185800ms allocation=86464bytes
+200-agent crowd roundOptIn=False: median=0.017200ms p95=0.045800ms hash=-7369006114451736008
+200-agent crowd roundOptIn=True: median=0.016700ms p95=0.045500ms hash=-7369006114451736008
+PASS 200-agent opt-in fallback keeps the default trajectory hash

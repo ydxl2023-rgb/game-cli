@@ -1,0 +1,112 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Reflection;
+using Oathx.Battle.Maths;
+using Oathx.Core;
+using Oathx.Rpc;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+[InitializeOnLoad]
+public static class NavigationViewProbe
+{
+    const string Output = "../runs/20261208-navigation-view/result.txt";
+    static LocalServer server;
+    static NavigationViewProbe() { EditorApplication.update += Check; }
+    static void Check()
+    {
+        const string marker = "Library/NavigationViewProbe.request";
+        if (!File.Exists(marker) || EditorApplication.isCompiling || EditorApplication.isUpdating) return;
+        var command = File.ReadAllText(marker).Trim(); File.Delete(marker);
+        if (command == "prepare")
+        {
+            EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(AssetDatabase.GUIDToAssetPath("9cc22a46d753150469d6fd31221de411"));
+            return;
+        }
+        if (!EditorApplication.isPlaying) return;
+        File.WriteAllText(Output, "RUNNING\n"); XCoroutine.Run(Guard(Verify()));
+    }
+    static IEnumerator Guard(IEnumerator test)
+    {
+        while (true)
+        {
+            bool more;
+            try { more = test.MoveNext(); }
+            catch (Exception e) { File.AppendAllText(Output,"FAIL " + e); Debug.LogException(e); yield break; }
+            if (!more) yield break;
+            yield return test.Current;
+        }
+    }
+    static HomeWorld World()
+    {
+        try
+        {
+        var system = XPluginManager.GetSingleton().QueryPlugin<GamePlugin>().Query<HomeSystem>();
+        return (HomeWorld)typeof(HomeSystem).GetField("world", BindingFlags.Instance | BindingFlags.NonPublic).GetValue(system);
+        }
+        catch (KeyNotFoundException) { return null; }
+    }
+    static IEnumerator Verify()
+    {
+        Application.runInBackground = true;
+        Rpg3xIntegration.SetGameView();
+        float deadline = Time.realtimeSinceStartup + 40;
+        while (!UnityEngine.Object.FindObjectOfType<UILogin>() && Time.realtimeSinceStartup < deadline) yield return null;
+        string profile = Path.GetFullPath("../runs/20261208-navigation-view/profile-" + Guid.NewGuid().ToString("N"));
+        server = new LocalServer(profile, Application.version);
+        XNetRpc.BindSession(XRpcType.Http, new XLocalSession(server));
+        XNetRpc.BindSession(XRpcType.Tcp, new XLocalSession(server));
+        var button = UnityEngine.Object.FindObjectOfType<UILogin>().GetComponentsInChildren<Button>().Single(x => x.name == "Enter");
+        ExecuteEvents.Execute(button.gameObject, new PointerEventData(EventSystem.current), ExecuteEvents.pointerClickHandler);
+        deadline = Time.realtimeSinceStartup + 90;
+        while ((World() == null || World().state != PlayWorldState.Fight) && Time.realtimeSinceStartup < deadline) yield return null;
+        var world = World(); Require(world != null && world.state == PlayWorldState.Fight, "Login enters Home");
+        yield return null;
+        var grid = GameObject.Find("HomeNavigationGrid");
+        Require(grid, "Runtime grid exists");
+        var mesh = grid.GetComponent<MeshFilter>().sharedMesh;
+        Require(mesh.vertexCount > 0 && mesh.vertexCount <= 33800, "Grid is bounded: " + mesh.vertexCount + " vertices");
+        Require(grid.GetComponent<MeshRenderer>().sharedMaterial.shader.isSupported, "Grid shader supported");
+        var logic = (HomeVirtualWorld)world.virtualWorld;
+        var start = logic.position;
+        bool requested = false;
+        for (int z = 8; z >= -8 && !requested; z -= 4)
+            for (int x = 8; x >= -8 && !requested; x -= 4)
+                if (Math.Abs(x) + Math.Abs(z) > 8)
+                    requested = world.RequestMove(new Vector3(start.X.Float + x, start.Y.Float, start.Z.Float + z));
+        Require(requested, "Destination accepted");
+        yield return new WaitForSeconds(0.25f);
+        var line = GameObject.Find("HomeNavigationPath").GetComponent<LineRenderer>();
+        var points = new List<F64Vector3D>();
+        Require(logic.CopyMovePath(points) && line.positionCount == points.Count, "Rendered route matches actual waypoint count");
+        Require(line.positionCount > 2, "Route exposes cell turns");
+        for (int i = 1; i < points.Count; i++)
+            Require(Vector3.Distance(line.GetPosition(i),new Vector3(points[i].X.Float,points[i].Y.Float + .08f,points[i].Z.Float)) < .001f, "Waypoint " + i + " matches navigation");
+        ScreenCapture.CaptureScreenshot(Path.GetFullPath("../runs/20261208-navigation-view/runtime.png"));
+        yield return new WaitForSeconds(0.3f);
+        Require(logic.position != start, "Actor moves along displayed route");
+        var joystick = UnityEngine.Object.FindObjectOfType<UIJoystick>();
+        var pad = (RectTransform)typeof(UIJoystick).GetField("pad",BindingFlags.NonPublic | BindingFlags.Instance).GetValue(joystick);
+        var pointer = new PointerEventData(EventSystem.current) { position = RectTransformUtility.WorldToScreenPoint(null,pad.position), pointerId = 64 };
+        joystick.OnPointerDown(pointer);
+        yield return new WaitForSeconds(.15f);
+        Require(line.positionCount == 0, "Joystick takeover clears path");
+        joystick.OnPointerUp(pointer);
+        XPluginUtility.FireEvent(new ReturnToLogin());
+        deadline = Time.realtimeSinceStartup + 30;
+        while (GameObject.Find("HomeNavigationGrid") && Time.realtimeSinceStartup < deadline) yield return null;
+        Require(!GameObject.Find("HomeNavigationGrid") && !GameObject.Find("HomeNavigationPath"), "Exit releases both displays");
+        File.AppendAllText(Output,"COMPLETE\n");
+    }
+    static void Require(bool condition,string message)
+    {
+        if (!condition) throw new Exception(message);
+        File.AppendAllText(Output,"PASS " + message + "\n");
+    }
+}

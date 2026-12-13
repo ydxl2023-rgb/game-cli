@@ -1,0 +1,34 @@
+RUNNING
+PASS Login widget available
+PASS button available: Enter
+PASS actual raycast reaches Enter
+PASS original scene building bound
+PASS friendly stationary building actor
+PASS building has no crowd agent
+PASS configured initial health
+BOUNDS (-21.3067893981934, 0, -14.8383464813232) (-11.9413452148438, 7.16993713378906, -4.01247215270996) centerWalkable=False
+PASS melee and ranged test actors
+ATTACKER 21001 position=(-16.5, 0, -2.19999990193173) target=100001 skill=Attack1 hp=956.000000005588
+PASS real AI building damage 21001
+PASS attacker stays outside footprint 21001
+ATTACKER 25001 position=(-15.5, 0, 5.8333333900664) target=100001 skill=Attack1 hp=917.500000010477
+PASS real AI building damage 25001
+PASS attacker stays outside footprint 25001
+PASS ranged arrow impacts building
+PASS logic publishes health changes
+PASS actual lethal attack destroys building
+PASS health precedes unique death command
+PASS AI stops attacking destroyed building
+PASS destruction preserves navigation footprint
+PASS original model transform preserved
+PASS checkpoint retains zero health
+PASS RPC commits destroyed building
+PASS scene shutdown releases building
+PASS Login widget available
+PASS button available: Enter
+FAIL System.Exception: actual raycast reaches Enter
+  at BuildingProbe.Require (System.Boolean condition, System.String message) [0x00024] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\BuildingProbe.cs:222 
+  at BuildingProbe.Click (UnityEngine.UI.Button button) [0x00079] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\BuildingProbe.cs:209 
+  at BuildingProbe.ClickLogin () [0x00015] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\BuildingProbe.cs:216 
+  at BuildingProbe+<Verify>d__7.MoveNext () [0x00e78] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\BuildingProbe.cs:150 
+  at BuildingProbe+<Guard>d__6.MoveNext () [0x00018] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\BuildingProbe.cs:47 

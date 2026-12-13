@@ -1,0 +1,1261 @@
+{
+  "root": "UISkill",
+  "design": {
+    "schemaVersion": 1,
+    "rootId": "Canvas",
+    "name": "Legacy UISkill learning page fidelity",
+    "width": 1080,
+    "height": 1920,
+    "nodes": [
+      {
+        "id": "UISkill",
+        "name": "UISkill",
+        "parent": null,
+        "type": "Container",
+        "x": 0,
+        "y": 0,
+        "width": 1080,
+        "height": 1920,
+        "color": "#FFFFFFFF",
+        "active": true,
+        "surface": "transparent",
+        "fontSize": 30,
+        "text": "",
+        "textAlign": "left",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 0
+          },
+          "anchorMax": {
+            "x": 1,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0.5,
+            "y": 0.5
+          },
+          "anchoredPosition": {
+            "x": 0,
+            "y": 0
+          },
+          "sizeDelta": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "id": "Shade",
+        "name": "Shade",
+        "parent": "UISkill",
+        "type": "Image",
+        "x": 0,
+        "y": 0,
+        "width": 1080,
+        "height": 1920,
+        "color": "#00000064",
+        "active": true,
+        "surface": "solid",
+        "fontSize": 30,
+        "text": "",
+        "textAlign": "left",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 0,
+            "y": 0
+          },
+          "sizeDelta": {
+            "x": 1080,
+            "y": 1920
+          }
+        }
+      },
+      {
+        "id": "Panel",
+        "name": "Panel",
+        "parent": "UISkill",
+        "type": "Image",
+        "x": 2.5,
+        "y": 219,
+        "width": 1080,
+        "height": 1482,
+        "color": "#FFFFFFFF",
+        "active": true,
+        "surface": "solid",
+        "fontSize": 30,
+        "text": "",
+        "textAlign": "left",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 2.5,
+            "y": -219
+          },
+          "sizeDelta": {
+            "x": 1080,
+            "y": 1482
+          }
+        },
+        "image": "ec4b0b9cd1ea7e642e62ddc77e743c199d8b6592cf2695d5216b526df1b31db4",
+        "imageFit": "100% 100%",
+        "imageType": "simple",
+        "imageBorder": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        }
+      },
+      {
+        "id": "TitleBack",
+        "name": "TitleBack",
+        "parent": "Panel",
+        "type": "Image",
+        "x": 354.7,
+        "y": 51.6,
+        "width": 478,
+        "height": 90,
+        "color": "#FFFFFFFF",
+        "active": true,
+        "surface": "solid",
+        "fontSize": 30,
+        "text": "",
+        "textAlign": "left",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 354.7,
+            "y": -51.6
+          },
+          "sizeDelta": {
+            "x": 478,
+            "y": 90
+          }
+        },
+        "image": "ec2c2c49bd6dcc7ec13da2c7e67d0fa6528ed656c45dca9b3883077ed6f587bf",
+        "imageFit": "100% 100%",
+        "imageType": "simple",
+        "imageBorder": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        }
+      },
+      {
+        "id": "Title",
+        "name": "Title",
+        "parent": "TitleBack",
+        "type": "Text",
+        "x": 0,
+        "y": 0,
+        "width": 478,
+        "height": 90,
+        "color": "#703E26FF",
+        "active": true,
+        "surface": "solid",
+        "fontSize": 60,
+        "text": "技能",
+        "textAlign": "center",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 0,
+            "y": 0
+          },
+          "sizeDelta": {
+            "x": 478,
+            "y": 90
+          }
+        }
+      },
+      {
+        "id": "CloseClick",
+        "name": "CloseClick",
+        "parent": "Panel",
+        "type": "Button",
+        "x": 952.9,
+        "y": 39.9,
+        "width": 100,
+        "height": 100,
+        "color": "#FFFFFFFF",
+        "active": true,
+        "surface": "solid",
+        "fontSize": 30,
+        "text": "",
+        "textAlign": "left",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 952.9,
+            "y": -39.9
+          },
+          "sizeDelta": {
+            "x": 100,
+            "y": 100
+          }
+        },
+        "image": "de7510ca50c10800a8b06c3adff5d6bc2fbc2b3b9da396a12765beafc0ca2f24",
+        "imageFit": "100% 100%",
+        "imageType": "simple",
+        "imageBorder": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        }
+      },
+      {
+        "id": "HeroGrid",
+        "name": "HeroGrid",
+        "parent": "Panel",
+        "type": "Container",
+        "x": 23.2,
+        "y": 41,
+        "width": 153.6,
+        "height": 1400,
+        "color": "#FFFFFFFF",
+        "active": true,
+        "surface": "transparent",
+        "fontSize": 30,
+        "text": "",
+        "textAlign": "left",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 23.2,
+            "y": -41
+          },
+          "sizeDelta": {
+            "x": 153.6,
+            "y": 1400
+          }
+        }
+      },
+      {
+        "id": "HeroContent",
+        "name": "HeroContent",
+        "parent": "HeroGrid",
+        "type": "Container",
+        "x": 0,
+        "y": 0,
+        "width": 153.6,
+        "height": 1400,
+        "color": "#FFFFFFFF",
+        "active": true,
+        "surface": "transparent",
+        "fontSize": 30,
+        "text": "",
+        "textAlign": "left",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 0,
+            "y": 0
+          },
+          "sizeDelta": {
+            "x": 153.6,
+            "y": 1400
+          }
+        }
+      },
+      {
+        "id": "SkillGrid",
+        "name": "SkillGrid",
+        "parent": "Panel",
+        "type": "Container",
+        "x": 213.5,
+        "y": 159.5,
+        "width": 833,
+        "height": 1249,
+        "color": "#FFFFFFFF",
+        "active": true,
+        "surface": "transparent",
+        "fontSize": 30,
+        "text": "",
+        "textAlign": "left",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 213.5,
+            "y": -159.5
+          },
+          "sizeDelta": {
+            "x": 833,
+            "y": 1249
+          }
+        }
+      },
+      {
+        "id": "SkillContent",
+        "name": "SkillContent",
+        "parent": "SkillGrid",
+        "type": "Container",
+        "x": 0,
+        "y": 0,
+        "width": 833,
+        "height": 1249,
+        "color": "#FFFFFFFF",
+        "active": true,
+        "surface": "transparent",
+        "fontSize": 30,
+        "text": "",
+        "textAlign": "left",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 0,
+            "y": 0
+          },
+          "sizeDelta": {
+            "x": 833,
+            "y": 1249
+          }
+        }
+      },
+      {
+        "id": "HeroTemplate",
+        "name": "HeroTemplate",
+        "parent": "Panel",
+        "type": "Button",
+        "x": 0,
+        "y": 0,
+        "width": 154,
+        "height": 154,
+        "color": "#FFFFFFFF",
+        "active": true,
+        "surface": "solid",
+        "fontSize": 30,
+        "text": "",
+        "textAlign": "left",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 0,
+            "y": 0
+          },
+          "sizeDelta": {
+            "x": 154,
+            "y": 154
+          }
+        },
+        "image": "cb8c0273be35fb77f7c69952c3778b8739b7b314ec96743dd8b8acb2992a9857",
+        "imageFit": "100% 100%",
+        "imageType": "simple",
+        "imageBorder": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        }
+      },
+      {
+        "id": "HeroBack",
+        "name": "HeroBack",
+        "parent": "HeroTemplate",
+        "type": "Image",
+        "x": 0,
+        "y": 0,
+        "width": 154,
+        "height": 154,
+        "color": "#FFFFFFFF",
+        "active": true,
+        "surface": "solid",
+        "fontSize": 30,
+        "text": "",
+        "textAlign": "left",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 0,
+            "y": 0
+          },
+          "sizeDelta": {
+            "x": 154,
+            "y": 154
+          }
+        },
+        "image": "cb8c0273be35fb77f7c69952c3778b8739b7b314ec96743dd8b8acb2992a9857",
+        "imageFit": "100% 100%",
+        "imageType": "simple",
+        "imageBorder": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        }
+      },
+      {
+        "id": "Head",
+        "name": "Head",
+        "parent": "HeroTemplate",
+        "type": "Image",
+        "x": 0,
+        "y": 0,
+        "width": 154,
+        "height": 154,
+        "color": "#FFFFFFFF",
+        "active": true,
+        "surface": "solid",
+        "fontSize": 30,
+        "text": "",
+        "textAlign": "left",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 0,
+            "y": 0
+          },
+          "sizeDelta": {
+            "x": 154,
+            "y": 154
+          }
+        },
+        "image": "214b37bb785b8b91ff32aee5ecf3b67f076fced927bf1cd874262cbcd8c6e5b9",
+        "imageFit": "100% 100%",
+        "imageType": "simple",
+        "imageBorder": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        }
+      },
+      {
+        "id": "Portrait",
+        "name": "Portrait",
+        "parent": "Head",
+        "type": "Image",
+        "x": 10,
+        "y": 10,
+        "width": 134,
+        "height": 134,
+        "color": "#FFFFFFFF",
+        "active": true,
+        "surface": "solid",
+        "fontSize": 30,
+        "text": "",
+        "textAlign": "left",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 10,
+            "y": -10
+          },
+          "sizeDelta": {
+            "x": 134,
+            "y": 134
+          }
+        },
+        "image": "50b99b90f0fb4da869cd95d447acc91514048be761daf0e2ed08846861c34f24",
+        "imageFit": "100% 100%",
+        "imageType": "sliced",
+        "imageBorder": {
+          "x": 2.0,
+          "y": 2.0,
+          "z": 2.0,
+          "w": 2.0
+        }
+      },
+      {
+        "id": "HeroEdge",
+        "name": "HeroEdge",
+        "parent": "HeroTemplate",
+        "type": "Image",
+        "x": 7,
+        "y": 7,
+        "width": 140,
+        "height": 140,
+        "color": "#FFFFFFFF",
+        "active": true,
+        "surface": "solid",
+        "fontSize": 30,
+        "text": "",
+        "textAlign": "left",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 7,
+            "y": -7
+          },
+          "sizeDelta": {
+            "x": 140,
+            "y": 140
+          }
+        },
+        "image": "d2d7fd1cf69b20a12bb817c0354384f0ee0aa5bee685ad375a74efb6a0fa6ea7",
+        "imageFit": "100% 100%",
+        "imageType": "simple",
+        "imageBorder": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0,
+          "w": 0.0
+        }
+      },
+      {
+        "id": "SkillTemplate",
+        "name": "SkillTemplate",
+        "parent": "Panel",
+        "type": "Container",
+        "x": 0,
+        "y": 0,
+        "width": 737.5,
+        "height": 160,
+        "color": "#FFFFFFFF",
+        "active": true,
+        "surface": "transparent",
+        "fontSize": 30,
+        "text": "",
+        "textAlign": "left",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 0,
+            "y": 0
+          },
+          "sizeDelta": {
+            "x": 737.5,
+            "y": 160
+          }
+        }
+      },
+      {
+        "id": "RowBack",
+        "name": "RowBack",
+        "parent": "SkillTemplate",
+        "type": "Image",
+        "x": -25.25,
+        "y": -3,
+        "width": 788,
+        "height": 166,
+        "color": "#FFFFFFFF",
+        "active": true,
+        "surface": "solid",
+        "fontSize": 30,
+        "text": "",
+        "textAlign": "left",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": -25.25,
+            "y": 3
+          },
+          "sizeDelta": {
+            "x": 788,
+            "y": 166
+          }
+        },
+        "image": "27b151174de512a94ffb7f4cc3ab079a0059175e3f1e0a2927a7f3d878088d0f",
+        "imageFit": "100% 100%",
+        "imageType": "simple",
+        "imageBorder": {
+          "x": 303.0,
+          "y": 66.0,
+          "z": 422.0,
+          "w": 48.0
+        }
+      },
+      {
+        "id": "Slot",
+        "name": "Slot",
+        "parent": "SkillTemplate",
+        "type": "Container",
+        "x": 14.7,
+        "y": 16,
+        "width": 128,
+        "height": 128,
+        "color": "#FFFFFFFF",
+        "active": true,
+        "surface": "transparent",
+        "fontSize": 30,
+        "text": "",
+        "textAlign": "left",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 14.7,
+            "y": -16
+          },
+          "sizeDelta": {
+            "x": 128,
+            "y": 128
+          }
+        }
+      },
+      {
+        "id": "SlotBack",
+        "name": "SlotBack",
+        "parent": "Slot",
+        "type": "Image",
+        "x": 0,
+        "y": 0,
+        "width": 128,
+        "height": 128,
+        "color": "#FFFFFFFF",
+        "active": true,
+        "surface": "solid",
+        "fontSize": 30,
+        "text": "",
+        "textAlign": "left",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 0,
+            "y": 0
+          },
+          "sizeDelta": {
+            "x": 128,
+            "y": 128
+          }
+        },
+        "image": "212a1a905d91e86c2618bdd4d565fffd19a330bc00343d8de376270922f34979",
+        "imageFit": "100% 100%",
+        "imageType": "sliced",
+        "imageBorder": {
+          "x": 20.0,
+          "y": 20.0,
+          "z": 20.0,
+          "w": 20.0
+        }
+      },
+      {
+        "id": "Icon",
+        "name": "Icon",
+        "parent": "Slot",
+        "type": "Image",
+        "x": 8,
+        "y": 8,
+        "width": 112,
+        "height": 112,
+        "color": "#FFFFFFFF",
+        "active": true,
+        "surface": "solid",
+        "fontSize": 30,
+        "text": "",
+        "textAlign": "left",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 8,
+            "y": -8
+          },
+          "sizeDelta": {
+            "x": 112,
+            "y": 112
+          }
+        },
+        "image": "50b99b90f0fb4da869cd95d447acc91514048be761daf0e2ed08846861c34f24",
+        "imageFit": "100% 100%",
+        "imageType": "sliced",
+        "imageBorder": {
+          "x": 2.0,
+          "y": 2.0,
+          "z": 2.0,
+          "w": 2.0
+        }
+      },
+      {
+        "id": "SlotEdge",
+        "name": "SlotEdge",
+        "parent": "Slot",
+        "type": "Image",
+        "x": 0,
+        "y": 0,
+        "width": 128,
+        "height": 128,
+        "color": "#FFFFFFFF",
+        "active": true,
+        "surface": "solid",
+        "fontSize": 30,
+        "text": "",
+        "textAlign": "left",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 0,
+            "y": 0
+          },
+          "sizeDelta": {
+            "x": 128,
+            "y": 128
+          }
+        },
+        "image": "62d8e4819aa7f8de0c891abb06c613c110aa92d04639c2e67f29d0315dbb8d53",
+        "imageFit": "100% 100%",
+        "imageType": "sliced",
+        "imageBorder": {
+          "x": 20.0,
+          "y": 20.0,
+          "z": 20.0,
+          "w": 20.0
+        }
+      },
+      {
+        "id": "SkillName",
+        "name": "SkillName",
+        "parent": "SkillTemplate",
+        "type": "Text",
+        "x": 156,
+        "y": 10,
+        "width": 481.5,
+        "height": 50.52,
+        "color": "#FFFFFFFF",
+        "active": true,
+        "surface": "solid",
+        "fontSize": 36,
+        "text": "",
+        "textAlign": "left",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 156,
+            "y": -10
+          },
+          "sizeDelta": {
+            "x": 481.5,
+            "y": 50.52
+          }
+        }
+      },
+      {
+        "id": "Description",
+        "name": "Description",
+        "parent": "SkillTemplate",
+        "type": "Text",
+        "x": 156,
+        "y": 60.5,
+        "width": 481.5,
+        "height": 88.8,
+        "color": "#000000FF",
+        "active": true,
+        "surface": "solid",
+        "fontSize": 25,
+        "text": "",
+        "textAlign": "left",
+        "verticalAlign": "top",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 156,
+            "y": -60.5
+          },
+          "sizeDelta": {
+            "x": 481.5,
+            "y": 88.8
+          }
+        }
+      },
+      {
+        "id": "LearnVisible",
+        "name": "LearnVisible",
+        "parent": "SkillTemplate",
+        "type": "Container",
+        "x": 639.75,
+        "y": 47,
+        "width": 108,
+        "height": 66,
+        "color": "#FFFFFFFF",
+        "active": true,
+        "surface": "transparent",
+        "fontSize": 30,
+        "text": "",
+        "textAlign": "left",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 639.75,
+            "y": -47
+          },
+          "sizeDelta": {
+            "x": 108,
+            "y": 66
+          }
+        }
+      },
+      {
+        "id": "LearnClick",
+        "name": "LearnClick",
+        "parent": "LearnVisible",
+        "type": "Button",
+        "x": 0,
+        "y": 0,
+        "width": 108,
+        "height": 66,
+        "color": "#FFFFFFFF",
+        "active": true,
+        "surface": "solid",
+        "fontSize": 30,
+        "text": "",
+        "textAlign": "left",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 0,
+            "y": 0
+          },
+          "sizeDelta": {
+            "x": 108,
+            "y": 66
+          }
+        },
+        "image": "83fc7c7cb0f70e90944adada149b1d20d4a547ba9ab56d1d884c83b2509e3462",
+        "imageFit": "100% 100%",
+        "imageType": "sliced",
+        "imageBorder": {
+          "x": 40.0,
+          "y": 25.0,
+          "z": 40.0,
+          "w": 25.0
+        }
+      },
+      {
+        "id": "LearnLabel",
+        "name": "LearnLabel",
+        "parent": "LearnClick",
+        "type": "Text",
+        "x": 0,
+        "y": 0,
+        "width": 108,
+        "height": 66,
+        "color": "#FFFFFFFF",
+        "active": true,
+        "surface": "solid",
+        "fontSize": 30,
+        "text": "学习",
+        "textAlign": "center",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 0,
+            "y": 0
+          },
+          "sizeDelta": {
+            "x": 108,
+            "y": 66
+          }
+        }
+      },
+      {
+        "id": "LearnedVisible",
+        "name": "LearnedVisible",
+        "parent": "SkillTemplate",
+        "type": "Container",
+        "x": 639.75,
+        "y": 47,
+        "width": 108,
+        "height": 66,
+        "color": "#FFFFFFFF",
+        "active": true,
+        "surface": "transparent",
+        "fontSize": 30,
+        "text": "",
+        "textAlign": "left",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 639.75,
+            "y": -47
+          },
+          "sizeDelta": {
+            "x": 108,
+            "y": 66
+          }
+        }
+      },
+      {
+        "id": "LearnedLabel",
+        "name": "LearnedLabel",
+        "parent": "LearnedVisible",
+        "type": "Text",
+        "x": 0,
+        "y": 0,
+        "width": 108,
+        "height": 66,
+        "color": "#703E26FF",
+        "active": true,
+        "surface": "solid",
+        "fontSize": 25,
+        "text": "已学习",
+        "textAlign": "center",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 0,
+            "y": 0
+          },
+          "sizeDelta": {
+            "x": 108,
+            "y": 66
+          }
+        }
+      },
+      {
+        "id": "ResultText",
+        "name": "ResultText",
+        "parent": "Panel",
+        "type": "Text",
+        "x": 220,
+        "y": 1418,
+        "width": 700,
+        "height": 45,
+        "color": "#703E26FF",
+        "active": true,
+        "surface": "solid",
+        "fontSize": 30,
+        "text": "",
+        "textAlign": "left",
+        "verticalAlign": "center",
+        "rectTransform": {
+          "anchorMin": {
+            "x": 0,
+            "y": 1
+          },
+          "anchorMax": {
+            "x": 0,
+            "y": 1
+          },
+          "pivot": {
+            "x": 0,
+            "y": 1
+          },
+          "anchoredPosition": {
+            "x": 220,
+            "y": -1418
+          },
+          "sizeDelta": {
+            "x": 700,
+            "y": 45
+          }
+        }
+      }
+    ],
+    "animations": []
+  }
+}

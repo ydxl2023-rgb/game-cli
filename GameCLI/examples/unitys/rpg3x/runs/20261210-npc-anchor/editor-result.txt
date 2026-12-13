@@ -1,0 +1,42 @@
+RUNNING
+PASS created five building-owned anchors
+PASS editor-only nodes named NpcAnchor
+PASS world-space configured position 1
+PASS one transient NPC preview 1
+PASS real NPC meshes exist 1
+PASS preview hidden outside Scene rendering 1
+PASS no gameplay scripts on preview 1
+PASS world-space configured position 2
+PASS one transient NPC preview 2
+PASS real NPC meshes exist 2
+PASS preview hidden outside Scene rendering 2
+PASS no gameplay scripts on preview 2
+PASS world-space configured position 3
+PASS one transient NPC preview 3
+PASS real NPC meshes exist 3
+PASS preview hidden outside Scene rendering 3
+PASS no gameplay scripts on preview 3
+PASS world-space configured position 4
+PASS one transient NPC preview 4
+PASS real NPC meshes exist 4
+PASS preview hidden outside Scene rendering 4
+PASS no gameplay scripts on preview 4
+PASS world-space configured position 5
+PASS one transient NPC preview 5
+PASS real NPC meshes exist 5
+PASS preview hidden outside Scene rendering 5
+PASS no gameplay scripts on preview 5
+PASS movement undo restores position
+PASS movement redo restores edit
+PASS undo redo refreshes previews without duplication
+PASS actual editor sync saves Excel export and scene
+PASS position yaw radius exported
+PASS concurrent scene edit does not report synchronized success
+PASS concurrent edit is preserved without overwrite
+PASS restored authored station and all exports
+PASS preview hierarchy not serialized in scene
+PASS closing window releases previews
+PASS scene reload preserves anchors without previews
+PASS reopening window rebuilds previews
+PASS Scene render returns previews to hidden state
+PASS ALL

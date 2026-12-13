@@ -1,0 +1,21 @@
+RUNNING
+PASS Login widget available
+PASS button available: Enter
+PASS actual raycast reaches Enter
+PASS Home loaded with facility NPC resources
+PASS all facility NPC resources prepared
+PASS legacy default ruin relocked by configured task, tailor locked
+PASS login adds newly configured tasks to old profile
+PASS new profile stores only default unlocked facilities
+PASS invasion condition locked during tutorial
+PASS NPC and task location reachable 1
+PASS NPC and task location reachable 2
+PASS NPC and task location reachable 3
+PASS NPC and task location reachable 4
+PASS NPC and task location reachable 5
+PASS NPC and task location reachable 6
+PASS NPC and task location reachable 7
+FAIL System.Exception: NPC and task location reachable 8
+  at CraftFacilityProbe.Require (System.Boolean condition, System.String message) [0x00024] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\CraftFacilityProbe.cs:364 
+  at CraftFacilityProbe+<Verify>d__5.MoveNext () [0x00579] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\CraftFacilityProbe.cs:97 
+  at CraftFacilityProbe+<Guard>d__4.MoveNext () [0x00018] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\CraftFacilityProbe.cs:42 

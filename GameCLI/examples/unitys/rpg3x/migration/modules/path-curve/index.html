@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Home 有限圆角与性能验收</title><body>
+<h1>Home 有限圆角与性能验收（已撤回）</h1><p><strong>当前状态：2026-12-08用户认为视觉改善不大，已撤回生产实现；Home恢复直线平滑且wallPenalty=0。以下仅为历史研究结果，不代表当前启用。</strong></p><p>状态：self-tested，2026-12-08。用户要求开销不大才接入。</p>
+<p>参考：原NarDevGH快照 Modifiers/SimpleSmoothModifier.cs 的路径后处理；Core/AI/AIPath.cs 的距离跟随与移动/转向分离。产品适配采用定点数、局部二次Bezier、控制区域一次验证。未复制原库浮点运行时。</p>
+<p>实现：GridCornerRounder负责安全圆角；GridCrowd负责单角色整路预约、动态重算及多人回退；GridAIAgent沿样点推进；HomeVirtualWorld开启roundSoloCorners。绿色显示仍使用CopyAgentPath。墙角不安全、坡度或窄路保持折线。</p>
+<p>Unity Mono：同一128×128长墙地图，每组100次，共7组，预热100次。完整寻路加首帧1.46443→1.51013毫秒；增加约0.0457毫秒，约3.1%。该地图结果不能泛化到所有地图或手机。每路径额外分配约1200字节（.NET Release）。多人不启用弧线；200角色回退轨迹hash一致。</p>
+<p><a href="../../../runs/20261208-curve-cost/unity-performance.txt">Unity性能</a> · <a href="../../../runs/20261208-curve-cost/integration.txt">集成与分配测试</a> · <a href="../../../runs/20261208-curve-cost/result.txt">Home实际运行</a> · <a href="../../../runs/20261208-curve-cost/runtime.png">运行截图</a></p>
+<p>隔离历史快照复现（不引用当前生产圆角代码）：dotnet run -c Release --project runs/20261208-curve-cost/Integration/Integration.csproj。设置DOTNET_TieredCompilation=0。Unity临时探针已归档为NavigationViewProbe.cs.txt，运行前在独立测试存档通过Login进入Home，不修改真实存档。</p>
+<p>未验证Player、IL2CPP与移动设备；没有改变Task/UI流程，没有提交推送。</p></body></html>

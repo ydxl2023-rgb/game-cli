@@ -8,6 +8,19 @@ namespace Oathx.Battle
     /// </summary>
     public interface IActor
     {
+        /// <summary>Execution begins before any zero-time events.</summary>
+        event System.Action<SkillExecution> skillStarted;
+
+        /// <summary>Current execution, or null when idle.</summary>
+        SkillExecution currentSkillExecution
+        { get; }
+
+        /// <summary>Ordered simulation events with actor-local execution identity.</summary>
+        event System.Action<long, SkillFrameEvent> skillEvent;
+
+        /// <summary>Execution completion; the second argument indicates interruption.</summary>
+        event System.Action<long, bool> skillEnded;
+
         /// <summary>
         /// Stable actor identifier, compatible with fight inputs.
         /// </summary>
@@ -192,6 +205,18 @@ namespace Oathx.Battle
         /// <param name="instanceId">Instance identifier.</param>
         /// <returns>Whether the buff existed.</returns>
         bool RemoveBuff(long instanceId);
+
+        /// <summary>Begin an owned enabled skill and dispatch zero-time events.</summary>
+        /// <param name="skill">Owned skill.</param>
+        /// <param name="speed">Positive simulation speed.</param>
+        /// <param name="execution">Accepted execution.</param>
+        /// <returns>Whether the execution was accepted.</returns>
+        bool StartSkillExecution(ActorSkill skill, f64 speed, out SkillExecution execution);
+
+        /// <summary>Cancel the current execution and stop future events.</summary>
+        /// <returns>Whether an execution was interrupted.</returns>
+        bool InterruptSkillExecution();
+
     }
 }
 

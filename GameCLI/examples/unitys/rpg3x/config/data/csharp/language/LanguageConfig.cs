@@ -137,6 +137,106 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext2120 = 1324081981;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-1017-Context-22-2-0
+        /// 前往
+        /// </summary>
+        public const int LGCommonTextContext2220 = 1154527365;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1018-Context-23-2-0
+        /// 领取
+        /// </summary>
+        public const int LGCommonTextContext2320 = 1789045257;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1020-Context-25-2-0
+        /// 等级 {0}/{1}
+        /// </summary>
+        public const int LGCommonTextContext2520 = 1171824934;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1021-Context-26-2-0
+        /// 已学习
+        /// </summary>
+        public const int LGCommonTextContext2620 = 2138461986;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1022-Context-27-2-0
+        /// 学习成功
+        /// </summary>
+        public const int LGCommonTextContext2720 = 29264570;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1023-Context-28-2-0
+        /// 学习失败，请重试
+        /// </summary>
+        public const int LGCommonTextContext2820 = 81485878;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1025-Context-30-2-0
+        /// 此快捷键未配置技能
+        /// </summary>
+        public const int LGCommonTextContext3020 = 1324830641;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1026-Context-31-2-0
+        /// {0}：已释放
+        /// </summary>
+        public const int LGCommonTextContext3120 = 59384397;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1027-Context-32-2-0
+        /// {0}：尚未学习
+        /// </summary>
+        public const int LGCommonTextContext3220 = 1713730757;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1028-Context-33-2-0
+        /// {0}：冷却中
+        /// </summary>
+        public const int LGCommonTextContext3320 = 395561793;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1029-Context-34-2-0
+        /// {0}：没有范围内的敌方目标，无法释放
+        /// </summary>
+        public const int LGCommonTextContext3420 = 1653232057;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1030-Context-35-2-0
+        /// {0}：当前无法释放
+        /// </summary>
+        public const int LGCommonTextContext3520 = 680120228;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1031-Context-36-2-0
+        /// 第{0}年 {1}月{2}日 {3:00}:{4:00} · {5} · {6}
+        /// </summary>
+        public const int LGCommonTextContext3620 = 2064801996;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1032-Context-37-2-0
+        /// 春季
+        /// </summary>
+        public const int LGCommonTextContext3720 = 1937029080;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1033-Context-38-2-0
+        /// 夏季
+        /// </summary>
+        public const int LGCommonTextContext3820 = 374971672;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1034-Context-39-2-0
+        /// 秋季
+        /// </summary>
+        public const int LGCommonTextContext3920 = 758632372;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1035-Context-40-2-0
+        /// 冬季
+        /// </summary>
+        public const int LGCommonTextContext4020 = 1338727849;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1036-Context-41-2-0
+        /// 白天
+        /// </summary>
+        public const int LGCommonTextContext4120 = 1894850517;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1037-Context-42-2-0
+        /// 黄昏
+        /// </summary>
+        public const int LGCommonTextContext4220 = 2022958837;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1038-Context-43-2-0
+        /// 夜晚
+        /// </summary>
+        public const int LGCommonTextContext4320 = 1193902361;
+        /// <summary>
         /// LG-LegacyLanguageConfig-LegacyLanguage-10000-CN-3-3-0
         /// 你的游戏版本有更新, 更新包大小为 %s/MB 当前处于 %s, 点击确定进行更新
         /// </summary>
@@ -1476,6 +1576,96 @@ namespace Config
         /// 12 区 · 本地演示
         /// </summary>
         public const int LGLoginServerName1420 = 2090455522;
+        /// <summary>
+        /// LG-TaskConfig-Task-60001-Description-3-3-0
+        /// 打水去交易行救火
+        /// </summary>
+        public const int LGTaskDescription330 = 1366865192;
+        /// <summary>
+        /// LG-TaskConfig-Task-60002-Description-4-3-0
+        /// 打水去旅店和医院救火
+        /// </summary>
+        public const int LGTaskDescription430 = 1539230652;
+        /// <summary>
+        /// LG-TaskConfig-Task-60003-Description-5-3-0
+        /// 救出受困的英雄
+        /// </summary>
+        public const int LGTaskDescription530 = 1368361596;
+        /// <summary>
+        /// LG-TaskConfig-Task-60004-Description-6-3-0
+        /// 招募石盾加伦
+        /// </summary>
+        public const int LGTaskDescription630 = 805490824;
+        /// <summary>
+        /// LG-TaskConfig-Task-60101-Description-7-3-0
+        /// 使用退伍金修复医院
+        /// </summary>
+        public const int LGTaskDescription730 = 556928055;
+        /// <summary>
+        /// LG-TaskConfig-Task-60102-Description-8-3-0
+        /// 购买宁神花
+        /// </summary>
+        public const int LGTaskDescription830 = 1091331411;
+        /// <summary>
+        /// LG-TaskConfig-Task-60103-Description-9-3-0
+        /// 生产微效药剂
+        /// </summary>
+        public const int LGTaskDescription930 = 894911315;
+        /// <summary>
+        /// LG-TaskConfig-Task-60104-Description-10-3-0
+        /// 等待加伦疗伤
+        /// </summary>
+        public const int LGTaskDescription1030 = 607372364;
+        /// <summary>
+        /// LG-TaskConfig-Task-60105-Description-11-3-0
+        /// 观察加伦前往探索
+        /// </summary>
+        public const int LGTaskDescription1130 = 341246218;
+        /// <summary>
+        /// LG-TaskConfig-Task-60106-Description-12-3-0
+        /// 与兄弟对话
+        /// </summary>
+        public const int LGTaskDescription1230 = 704308476;
+        /// <summary>
+        /// LG-TaskConfig-Task-60112-Description-13-3-0
+        /// 去狮鹫管理员吹响哨子
+        /// </summary>
+        public const int LGTaskDescription1330 = 1600615988;
+        /// <summary>
+        /// LG-TaskConfig-Task-60113-Description-14-3-0
+        /// 招募影刃凯
+        /// </summary>
+        public const int LGTaskDescription1430 = 352205968;
+        /// <summary>
+        /// LG-TaskConfig-Task-60114-Description-15-3-0
+        /// 招募快枪托比
+        /// </summary>
+        public const int LGTaskDescription1530 = 976223176;
+        /// <summary>
+        /// LG-TaskConfig-Task-60107-Description-16-3-0
+        /// 为英雄们修复旅店
+        /// </summary>
+        public const int LGTaskDescription1630 = 1574041541;
+        /// <summary>
+        /// LG-TaskConfig-Task-60108-Description-17-3-0
+        /// 购买1个美味小鱼
+        /// </summary>
+        public const int LGTaskDescription1730 = 1275395789;
+        /// <summary>
+        /// LG-TaskConfig-Task-60109-Description-18-3-0
+        /// 找旅店老板生产炸鱼
+        /// </summary>
+        public const int LGTaskDescription1830 = 1368390401;
+        /// <summary>
+        /// LG-TaskConfig-Task-60110-Description-19-3-0
+        /// 等待他们享用炸鱼
+        /// </summary>
+        public const int LGTaskDescription1930 = 1564160488;
+        /// <summary>
+        /// LG-TaskConfig-Task-60111-Description-20-3-0
+        /// 通关霍尔山1.山脚
+        /// </summary>
+        public const int LGTaskDescription2030 = 505057981;
         /// <summary>
         /// config data table
         /// </summary>

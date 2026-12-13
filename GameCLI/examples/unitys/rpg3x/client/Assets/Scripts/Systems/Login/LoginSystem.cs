@@ -111,7 +111,14 @@ public class LoginSystem : RuntimeSystem
         var entity = XEntityManager.GetSingleton().QueryEntity<LoginEntity>();
         try
         {
+            if (response.data == null || response.data.pid != response.pid)
+                throw new InvalidOperationException("Login did not include complete player data.");
+
             entity.ApplyLogin(response);
+
+            var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+            if (!master.ApplyData(response.data))
+                throw new InvalidOperationException("Login returned an obsolete player revision.");
         }
         catch (InvalidOperationException exception)
         {

@@ -7,12 +7,6 @@ using Oathx.Pathfinder;
 public sealed class HomeSceneBindings : MonoBehaviour
 {
     /// <summary>
-    /// Actor visual template.
-    /// </summary>
-    [SerializeField]
-    private GameObject actorPrefab;
-
-    /// <summary>
     /// Baked navigation asset.
     /// </summary>
     [SerializeField]
@@ -25,13 +19,30 @@ public sealed class HomeSceneBindings : MonoBehaviour
     private GameObject joystickPrefab;
 
     /// <summary>
+    /// Show the runtime navigation grid and accepted movement route.
+    /// </summary>
+    [SerializeField]
+    private bool showNavigation;
+
+    /// <summary>
+    /// Current scene navigation display preference.
+    /// </summary>
+    public bool navigationVisible
+    {
+        get
+        {
+            return showNavigation;
+        }
+    }
+
+    /// <summary>
     /// Pass authored resources to the composed world without retaining ownership.
     /// </summary>
     /// <param name="world">World owning this loaded scene.</param>
     /// <param name="controller">Scene camera.</param>
-    public void Bind(HomeRenderWorld world, HomeCamera controller)
+    public void Bind(HomeDisplayWorld world, HomeCamera controller)
     {
-        world.InstallSceneResources(actorPrefab, navigationAsset, joystickPrefab, transform, controller);
+        world.InstallSceneResources(navigationAsset, joystickPrefab, transform, controller, this);
     }
 }
 

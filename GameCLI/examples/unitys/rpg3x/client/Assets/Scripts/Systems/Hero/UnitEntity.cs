@@ -121,21 +121,29 @@ public abstract class UnitEntity : XEntity
     /// </summary>
     /// <param name="nextLevel">Validated progression level.</param>
     /// <param name="nextExperience">Unspent experience.</param>
+    /// <param name="factor">Offset into the character attribute-factor group.</param>
     /// <returns>A detached sparse-ID container with deterministic primary and derived attributes.</returns>
-    protected Property[] CreateProperties(int nextLevel, long nextExperience)
+    protected Property[] CreateProperties(int nextLevel, long nextExperience, int factor = 0)
     {
         var template = RequireLevel(nextLevel);
+        int factorId = GetCharacter().AttrFactor;
+        var multiplier = factorId == 0 ? null : Config.Excel.attrFactorConfig[factorId + factor];
+        decimal strength = template.Strength * (decimal)(multiplier?.Strength ?? 1);
+        decimal agility = template.Agility * (decimal)(multiplier?.Agility ?? 1);
+        decimal wit = template.Wit * (decimal)(multiplier?.Wit ?? 1);
+        decimal stamina = template.Stamina * (decimal)(multiplier?.Stamina ?? 1);
+        decimal spirit = template.Spirit * (decimal)(multiplier?.Spirit ?? 1);
         var result = new Property[(int)UnitProperty.MitigationDmg + 1];
         SetProperty(result, UnitProperty.Level, nextLevel);
         SetProperty(result, UnitProperty.Experience, nextExperience);
         SetProperty(result, UnitProperty.Walk, (decimal)template.Walk);
         SetProperty(result, UnitProperty.Speed, (decimal)template.Speed);
         SetProperty(result, UnitProperty.AngularSpeed, (decimal)template.AngularSpeed);
-        SetProperty(result, UnitProperty.Strength, (decimal)template.Strength);
-        SetProperty(result, UnitProperty.Agility, (decimal)template.Agility);
-        SetProperty(result, UnitProperty.Wit, (decimal)template.Wit);
-        SetProperty(result, UnitProperty.Stamina, (decimal)template.Stamina);
-        SetProperty(result, UnitProperty.Spirit, (decimal)template.Spirit);
+        SetProperty(result, UnitProperty.Strength, strength);
+        SetProperty(result, UnitProperty.Agility, agility);
+        SetProperty(result, UnitProperty.Wit, wit);
+        SetProperty(result, UnitProperty.Stamina, stamina);
+        SetProperty(result, UnitProperty.Spirit, spirit);
         SetProperty(result, UnitProperty.HitRate, (decimal)template.HitRate);
         SetProperty(result, UnitProperty.DodgeRate, (decimal)template.DodgeRate);
         SetProperty(result, UnitProperty.BlockRate, (decimal)template.BlockRate);
@@ -161,11 +169,13 @@ public abstract class UnitEntity : XEntity
         SetProperty(result, UnitProperty.IncreaseDmg, (decimal)template.IncreaseDmg);
         SetProperty(result, UnitProperty.MitigationDmg, (decimal)template.MitigationDmg);
 
-        var attack = template.Attack + template.Strength * ReadConstant(Config.Excel.CONST_STRENGTH);
-        var defense = template.Defense + template.Agility * ReadConstant(Config.Excel.CONST_AGILITY);
-        var hp = template.Hp + template.Stamina * ReadConstant(Config.Excel.CONST_STAMINA);
-        var mp = template.Mp + template.Wit * ReadConstant(Config.Excel.CONST_WIT);
-        var recovery = template.Spirit * ReadConstant(Config.Excel.CONST_SPIRT);
+        var attack = template.Attack * (decimal)(multiplier?.Attack ?? 1)
+            + strength * ReadConstant(Config.Excel.CONST_STRENGTH);
+        var defense = template.Defense * (decimal)(multiplier?.Defense ?? 1)
+            + agility * ReadConstant(Config.Excel.CONST_AGILITY);
+        var hp = template.Hp * (decimal)(multiplier?.Hp ?? 1) + stamina * ReadConstant(Config.Excel.CONST_STAMINA);
+        var mp = template.Mp * (decimal)(multiplier?.Mp ?? 1) + wit * ReadConstant(Config.Excel.CONST_WIT);
+        var recovery = spirit * ReadConstant(Config.Excel.CONST_SPIRT);
         SetProperty(result, UnitProperty.Attack, attack);
         SetProperty(result, UnitProperty.Defense, defense);
         SetProperty(result, UnitProperty.MaxHp, hp);

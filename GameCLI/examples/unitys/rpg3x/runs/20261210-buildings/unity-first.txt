@@ -1,0 +1,16 @@
+RUNNING
+PASS Login widget available
+PASS button available: Enter
+PASS actual raycast reaches Enter
+PASS original scene building bound
+PASS friendly stationary building actor
+PASS building has no crowd agent
+PASS configured initial health
+BOUNDS (-21.3067893981934, 0, -14.8383464813232) (-11.9413452148438, 7.16993713378906, -4.01247215270996) centerWalkable=False
+PASS melee and ranged test actors
+PASS real AI building damage 21001
+PASS attacker stays outside footprint 21001
+FAIL System.Exception: real AI building damage 25001
+  at BuildingProbe.Require (System.Boolean condition, System.String message) [0x00024] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\BuildingProbe.cs:218 
+  at BuildingProbe+<Verify>d__7.MoveNext () [0x00753] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\BuildingProbe.cs:113 
+  at BuildingProbe+<Guard>d__6.MoveNext () [0x00018] in G:\Works\GameCLI\GameCLI\examples\unitys\rpg3x\client\Assets\Editor\BuildingProbe.cs:47 

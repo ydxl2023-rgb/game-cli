@@ -1,0 +1,35 @@
+import fs from 'node:fs/promises';
+import {FileBlob,SpreadsheetFile} from '@oai/artifact-tool';
+const root='G:/Works/GameCLI/GameCLI/examples/unitys/rpg3x';
+const dir=`${root}/runs/20261211-repair-config`;
+const data=JSON.parse(await fs.readFile(`${dir}/inputs.json`,'utf8'));
+const effect=process.argv[2]??'';
+const models=['inn_building-60017-a9475773f2cb3492caff_repaired','tent_building-60018-f7fdfe66a4d7d11f467f_repaired','shop_gabled_building-60019_repaired'];
+const names=['旅店','医院','商店'];
+const books={};
+for(const name of ['Facility','Task','Const','Language'])books[name]=await SpreadsheetFile.importXlsx(await FileBlob.load(`${dir}/original-${name}.xlsx`));
+const facility=books.Facility.worksheets.getItem('Facility');
+const headers=['RepairModel','RepairEffect','RepairDuration','RepairButtonHeight'];
+facility.getRange('N1:Q3').values=[headers,headers,['string','string','float','float']];
+facility.getRange('N1:Q3').format.fill='#D9EAF7';
+facility.getRange('N4:Q10').values=data.Facility.Facility.slice(3).map(row=>row[0]<=3?[`Assets/Models/Miniwow/Repaired/${models[row[0]-1]}.prefab`,effect,3,1]:['','',0,1]);
+const tasks=books.Task.worksheets.getItem('Task');
+const language=books.Language.worksheets.getItem('Language');
+for(let i=0;i<3;i++){
+ const taskId=data.Facility.Facility.find(row=>row[0]===i+1)[12];
+ const index=data.Task.Task.findIndex(row=>row[0]===taskId);
+ const languageIndex=data.Language.Language.findIndex(row=>String(row[2]).includes(`Task-${taskId}-Description`));
+ if(index<3||languageIndex<3)throw Error('Missing existing task/language');
+ const id=data.Language.Language[languageIndex][1];
+ tasks.getRange(`D${index+1}:E${index+1}`).values=[[`修复${names[i]}，恢复营业`,'RepairFacility']];
+ tasks.getRange(`J${index+1}`).values=[[1]];
+ language.getRange(`D${languageIndex+1}`).values=[[`修复${names[i]}，恢复营业`]];
+}
+const constSheet=books.Const.worksheets.getItem('Const');
+const count=data.Const.Const.length;
+for(let i=3;i<count;i++)if(data.Const.Const[i][5]===null)constSheet.getRange(`F${i+1}`).values=[[null]];
+if(data.Const.Const.some(row=>row[1]===90006))throw Error('Const conflict');
+constSheet.getRange(`A${count+1}:F${count+1}`).copyFrom(constSheet.getRange(`A${count}:F${count}`),'all');
+constSheet.getRange(`A${count+1}:F${count+1}`).values=[['CONST_FACILITY_REPAIR_WIDGET',90006,'Assets/Data/Widgets/UIFacilityRepair.prefab',null,null,null]];
+for(const [name,book] of Object.entries(books))await (await SpreadsheetFile.exportXlsx(book)).save(`${root}/config/prop${name}.xlsx`);
+console.log('Saved repair config sources with existing language IDs');

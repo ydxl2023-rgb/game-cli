@@ -1,0 +1,77 @@
+RUNNING
+PASS URP distortion shader compiles
+PASS Login widget available
+PASS button available: Enter
+PASS actual raycast reaches Enter
+PASS natural 06:30 spawns three AI monsters
+PASS behavior tree input 2
+PASS configured skills installed 2
+PASS behavior tree input 3
+PASS configured skills installed 3
+PASS behavior tree input 4
+PASS configured skills installed 4
+CAST 2 skill=12001
+CAST 3 skill=15001
+CAST 2 skill=12003
+CAST 2 skill=12002
+CAST 3 skill=15001
+CAST 2 skill=12001
+CAST 2 skill=12003
+PASS monsters navigate toward player
+PASS monster attacks reduce player health
+PASS logic starts monster skill timelines
+PASS pause freezes AI and navigation
+PASS additional profession batch
+PASS all five professions present
+PASS original skill list 25001
+PASS original skill list 23001
+PASS original skill list 22001
+PASS original skill list 21001
+PASS original skill list 23001
+PASS original skill list 24001
+CAST 3 skill=15001
+CAST 2 skill=12001
+CAST 2 skill=12003
+CAST 4 skill=14001
+CAST 3 skill=15001
+CAST 2 skill=12002
+CAST 2 skill=12001
+CAST 2 skill=12003
+CAST 3 skill=15001
+CAST 4 skill=14001
+CAST 2 skill=12001
+CAST 2 skill=12003
+CAST 3 skill=15001
+CAST 4 skill=14001
+CAST 2 skill=12002
+CAST 2 skill=12001
+CAST 3 skill=15001
+CAST 2 skill=12003
+CAST 4 skill=14001
+CAST 2 skill=12001
+CAST 3 skill=15001
+CAST 2 skill=12003
+PASS all five professions cast through AI
+PASS isolated profession damages player 21001
+CAST 4 skill=14001
+PASS isolated profession damages player 22001
+CAST 3 skill=15001
+PASS isolated profession damages player 23001
+PASS isolated profession damages player 24001
+CAST 2 skill=12001
+PASS isolated profession damages player 25001
+CAST 3 skill=15001
+CAST 3 skill=15002
+PASS priest heals wounded ally on logical hit frame
+CAST 4 skill=14001
+PASS disabled AI stops navigation
+CAST 2 skill=12001
+PASS dead actor stops movement and casting
+PASS dead monster excluded from checkpoint
+PASS shutdown releases actor views
+PASS Login widget available
+PASS button available: Enter
+PASS actual raycast reaches Enter
+PASS restart restores living roster
+PASS restored monsters regain AI and skills
+PASS ALL

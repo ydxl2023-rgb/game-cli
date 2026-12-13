@@ -61,6 +61,9 @@ namespace Oathx.Battle
         /// </summary>
         private bool disposed;
 
+        /// <summary>Latest skill request awaiting a fixed simulation step.</summary>
+        private int pendingSkill;
+
         /// <summary>
         /// Exclusive owner.
         /// </summary>
@@ -156,6 +159,25 @@ namespace Oathx.Battle
             return found;
         }
 
+        /// <summary>Queue a single skill press without retaining Unity input.</summary>
+        /// <param name="skillId">Configured skill identity.</param>
+        public void RequestSkill(int skillId)
+        {
+            RequireActive();
+            pendingSkill = skillId;
+        }
+
+        /// <summary>Consume the latest skill press exactly once.</summary>
+        /// <param name="skillId">Requested skill identity.</param>
+        /// <returns>Whether a press was pending.</returns>
+        public bool TryTakeSkill(out int skillId)
+        {
+            skillId = pendingSkill;
+            pendingSkill = 0;
+
+            return skillId != 0;
+        }
+
         /// <summary>
         /// Validate the manual input lifecycle without reading Unity devices.
         /// </summary>
@@ -173,6 +195,7 @@ namespace Oathx.Battle
         public void Reset()
         {
             pending = false;
+            pendingSkill = 0;
             stopping = false;
             destination = default;
             directional = false;

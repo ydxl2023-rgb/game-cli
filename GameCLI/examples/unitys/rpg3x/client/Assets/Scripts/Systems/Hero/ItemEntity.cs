@@ -134,7 +134,7 @@ public sealed class ItemEntity : XEntity
     /// <summary>
     /// Copy all typed members into an independent storage snapshot.
     /// </summary>
-    /// <returns>Detached item data; JSON conversion belongs to ItemSchema.</returns>
+    /// <returns>Detached typed item data for protocol and storage boundaries.</returns>
     public ItemData Capture()
     {
         return new ItemData
@@ -166,12 +166,12 @@ public sealed class ItemEntity : XEntity
     }
 
     /// <summary>
-    /// Read a detached configuration without sharing mutable lists.
+    /// Read the shared configuration for inspection without modifying its collections.
     /// </summary>
-    /// <returns>An independent configuration row.</returns>
+    /// <returns>The shared item definition; callers must not mutate it.</returns>
     public Config.Item GetConfiguration()
     {
-        return ItemSchema.CopyConfiguration(configurationId);
+        return Config.Excel.itemConfig[configurationId];
     }
 
     /// <summary>
@@ -390,211 +390,4 @@ public sealed class ItemEntity : XEntity
 
         return result;
     }
-}
-
-/// <summary>
-/// Supported legacy equipment modifier operations.
-/// </summary>
-public enum ItemAttributeOperation
-{
-    /// <summary>
-    /// Add an absolute attribute contribution.
-    /// </summary>
-    Add,
-
-    /// <summary>
-    /// Add a percentage multiplier contribution.
-    /// </summary>
-    Multiply,
-
-    /// <summary>
-    /// Set the base attribute value.
-    /// </summary>
-    Set
-}
-
-/// <summary>
-/// Typed item snapshot exchanged with the persistence adapter.
-/// </summary>
-public sealed class ItemData
-{
-    /// <summary>
-    /// Item configuration identifier.
-    /// </summary>
-    public int propId
-    { get; set; }
-
-    /// <summary>
-    /// Persistent item GUID.
-    /// </summary>
-    public string guid
-    { get; set; }
-
-    /// <summary>
-    /// Positive quantity.
-    /// </summary>
-    public int number
-    { get; set; } = 1;
-
-    /// <summary>
-    /// Enhancement level.
-    /// </summary>
-    public int level
-    { get; set; }
-
-    /// <summary>
-    /// Rolled quality.
-    /// </summary>
-    public int quality
-    { get; set; }
-
-    /// <summary>
-    /// Legacy apparel flag.
-    /// </summary>
-    public bool apparel
-    { get; set; }
-
-    /// <summary>
-    /// Ordered attribute modifiers.
-    /// </summary>
-    public ItemAttribute[] coreAttrs
-    { get; set; } = Array.Empty<ItemAttribute>();
-
-    /// <summary>
-    /// Ordered attribute modifiers.
-    /// </summary>
-    public ItemAttribute[] mainAttrs
-    { get; set; } = Array.Empty<ItemAttribute>();
-
-    /// <summary>
-    /// Ordered attribute modifiers.
-    /// </summary>
-    public ItemAttribute[] viceAttrs
-    { get; set; } = Array.Empty<ItemAttribute>();
-
-    /// <summary>
-    /// Ordered attribute modifiers.
-    /// </summary>
-    public ItemAttribute[] backAttrs
-    { get; set; } = Array.Empty<ItemAttribute>();
-
-    /// <summary>
-    /// Rolled sockets.
-    /// </summary>
-    public ItemSocket[] slotAttrs
-    { get; set; } = Array.Empty<ItemSocket>();
-
-    /// <summary>
-    /// Rolled skill grants.
-    /// </summary>
-    public ItemSkillAttribute[] skillAttrs
-    { get; set; } = Array.Empty<ItemSkillAttribute>();
-
-    /// <summary>
-    /// Optional dismantling reward.
-    /// </summary>
-    public ItemResource resolvePrice
-    { get; set; }
-
-    /// <summary>
-    /// Unknown save fields as opaque serialized text, never business attributes.
-    /// </summary>
-    public Dictionary<string, string> legacyFields
-    { get; set; } = new Dictionary<string, string>(StringComparer.Ordinal);
-}
-
-/// <summary>
-/// Typed equipment attribute contribution.
-/// </summary>
-public sealed class ItemAttribute
-{
-    /// <summary>
-    /// Legacy attribute identifier.
-    /// </summary>
-    public int attrId
-    { get; set; }
-
-    /// <summary>
-    /// Modifier operation.
-    /// </summary>
-    public ItemAttributeOperation type
-    { get; set; } = ItemAttributeOperation.Add;
-
-    /// <summary>
-    /// Exact rolled numerical value.
-    /// </summary>
-    public decimal value
-    { get; set; }
-
-    /// <summary>
-    /// Optional source entry identifier.
-    /// </summary>
-    public int? entryId
-    { get; set; }
-
-    /// <summary>
-    /// Optional legacy effect discriminator; zero is an attribute effect.
-    /// </summary>
-    public int? effectType
-    { get; set; }
-}
-
-/// <summary>
-/// Typed equipment socket.
-/// </summary>
-public sealed class ItemSocket
-{
-    /// <summary>
-    /// Legacy socket category.
-    /// </summary>
-    public int type
-    { get; set; }
-
-    /// <summary>
-    /// Inserted item identity, or zero when empty.
-    /// </summary>
-    public int value
-    { get; set; }
-}
-
-/// <summary>
-/// Typed skill grant rolled on equipment.
-/// </summary>
-public sealed class ItemSkillAttribute
-{
-    /// <summary>
-    /// Legacy skill effect discriminator.
-    /// </summary>
-    public int effectType
-    { get; set; } = 1;
-
-    /// <summary>
-    /// Source entry identifier.
-    /// </summary>
-    public int entryId
-    { get; set; }
-
-    /// <summary>
-    /// Granted skill configuration identifier.
-    /// </summary>
-    public int skillId
-    { get; set; }
-}
-
-/// <summary>
-/// Typed dismantling reward.
-/// </summary>
-public sealed class ItemResource
-{
-    /// <summary>
-    /// Resource configuration identifier.
-    /// </summary>
-    public int resourceId
-    { get; set; }
-
-    /// <summary>
-    /// Reward quantity.
-    /// </summary>
-    public int number
-    { get; set; }
 }

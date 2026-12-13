@@ -1,0 +1,30 @@
+using System;
+using System.IO;
+using UnityEditor;
+[InitializeOnLoad]
+public static class RenderMigration
+{
+    static RenderMigration() { EditorApplication.delayCall += Move; }
+    static void Move()
+    {
+        const string marker = "Library/RenderMigration.request";
+        if (!File.Exists(marker) || EditorApplication.isPlayingOrWillChangePlaymode) return;
+        File.Delete(marker);
+        const string source = "Assets/Scripts/Systems/Fight/Render";
+        const string target = "Assets/Scripts/World";
+        if (!AssetDatabase.IsValidFolder(target)) AssetDatabase.CreateFolder("Assets/Scripts", "World");
+        foreach (var name in new[] { "ActorShape", "IRenderWorld", "XFightRenderer" })
+        {
+            var from = source + "/" + name + ".cs";
+            var to = target + "/" + name + ".cs";
+            var guid = AssetDatabase.AssetPathToGUID(from);
+            var error = AssetDatabase.MoveAsset(from, to);
+            if (error.Length != 0) throw new Exception(error);
+            if (guid != AssetDatabase.AssetPathToGUID(to)) throw new Exception("GUID changed");
+        }
+        AssetDatabase.DeleteAsset(source + "/oathx.battle.render.asmdef");
+        AssetDatabase.DeleteAsset(source);
+        AssetDatabase.SaveAssets();
+        File.WriteAllText("../runs/20261207-render-migration/move.txt", "Moved three scripts; GUIDs preserved; render asmdef removed.");
+    }
+}

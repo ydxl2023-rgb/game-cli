@@ -9,7 +9,7 @@ using UnityEngine;
 public static class HomeAnimationSetup
 {
     /// <summary>Original unarmed controller with its dependency closure.</summary>
-    public const string controllerPath = "Assets/Models/Hero/LegacyAnimation/Resources/Heros/Boy01/"
+    public const string controllerPath = "Assets/Data/Heros/Boy01/"
         + "AnimatorOverrideController/NoWeapon.OverrideController";
 
     /// <summary>Register explicit editor-only binding requests.</summary>
@@ -21,7 +21,7 @@ public static class HomeAnimationSetup
     /// <summary>Bind original animation states and disable legacy callback events on imported clips.</summary>
     public static void Bind()
     {
-        foreach (var guid in AssetDatabase.FindAssets("t:Model", new[] { "Assets/Models/Hero/LegacyAnimation" }))
+        foreach (var guid in AssetDatabase.FindAssets("t:Model", new[] { "Assets/Data/Art/Heros/Boy01" }))
         {
             var importer = (ModelImporter)AssetImporter.GetAtPath(AssetDatabase.GUIDToAssetPath(guid));
             var clips = importer.clipAnimations.Length > 0 ? importer.clipAnimations : importer.defaultClipAnimations;
@@ -49,7 +49,7 @@ public static class HomeAnimationSetup
             var animator = root.GetComponent<Animator>();
             animator.runtimeAnimatorController = controller;
             animator.avatar = AssetDatabase.LoadAllAssetsAtPath(
-                "Assets/Models/Hero/LegacyAnimation/Art/Heros/Boy01/Boy01.fbx").OfType<Avatar>().Single();
+                "Assets/Data/Art/Heros/Boy01/Boy01.fbx").OfType<Avatar>().Single();
             if (!animator.avatar.isValid || !animator.avatar.isHuman)
                 throw new InvalidOperationException("The source humanoid avatar is invalid.");
             animator.applyRootMotion = false;

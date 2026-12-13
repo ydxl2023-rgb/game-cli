@@ -1,0 +1,17 @@
+RUNNING
+PASS Login widget available
+PASS button available: Enter
+PASS actual raycast reaches Enter
+PASS runtime animation events removed
+PASS original Boy01 Attack1 duration preserved
+PASS real Attack1 request accepted
+Fight transition=False nextIdle=False normalized=0.01363275
+Attack1 transition=False nextIdle=False normalized=0
+Attack1 transition=True nextIdle=False normalized=1.005083
+Fight transition=False nextIdle=False normalized=0.1885193
+Idle frames=0
+PASS armed attack returns without any Idle frame
+PASS attack returns to Fight
+PASS world shutdown releases actor and owned resources
+PASS world shutdown leaves no battle visuals
+PASS ALL

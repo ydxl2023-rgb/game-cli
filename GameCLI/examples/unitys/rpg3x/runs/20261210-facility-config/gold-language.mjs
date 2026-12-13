@@ -1,0 +1,11 @@
+import fs from 'node:fs/promises';
+import {FileBlob,SpreadsheetFile} from '@oai/artifact-tool';
+const root='G:/Works/GameCLI/GameCLI/examples/unitys/rpg3x';
+const dir=`${root}/runs/20261210-facility-config`;
+const data=JSON.parse(await fs.readFile(`${dir}/gold-language-row.json`,'utf8'));
+const book=await SpreadsheetFile.importXlsx(await FileBlob.load(`${dir}/before-gold-language.xlsx`));
+const sheet=book.worksheets.getItem('Language');
+if(sheet.getRange(`B4:B${data.count}`).values.some(r=>r[0]===1407628582))throw Error('Duplicate language key');
+sheet.getRange(`A${data.count+1}:H${data.count+1}`).copyFrom(sheet.getRange(`A${data.count}:H${data.count}`),'all');
+sheet.getRange(`A${data.count+1}:H${data.count+1}`).values=[data.row];
+await (await SpreadsheetFile.exportXlsx(book)).save(`${root}/config/propLanguage.xlsx`);

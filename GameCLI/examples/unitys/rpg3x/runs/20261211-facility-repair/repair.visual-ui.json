@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0",
+  "uiName": "UIFacilityRepair",
+  "referenceResolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "nodes": [
+    {
+      "id": "UIFacilityRepair",
+      "name": "UIFacilityRepair",
+      "element": "Container",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1080,
+        "height": 1920
+      },
+      "style": {
+        "color": "#ffffff00"
+      },
+      "text": null,
+      "children": [
+        {
+          "id": "RepairButton",
+          "name": "RepairButton",
+          "element": "Button",
+          "rect": {
+            "x": 400,
+            "y": 900,
+            "width": 280,
+            "height": 120
+          },
+          "style": {
+            "color": "#ffffff",
+            "sprite": "repair-button",
+            "imageType": "sliced"
+          },
+          "text": null,
+          "children": [
+            {
+              "id": "RepairLabel",
+              "name": "RepairLabel",
+              "element": "Text",
+              "rect": {
+                "x": 410,
+                "y": 906,
+                "width": 260,
+                "height": 108
+              },
+              "style": {
+                "color": "#ffffff00"
+              },
+              "text": {
+                "content": "修复建筑",
+                "fontSize": 30,
+                "color": "#ffffff",
+                "alignment": "center"
+              },
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+RUNNING
+PASS Login widget available
+PASS button available: Enter
+PASS actual raycast reaches Enter
+PASS original scene building bound
+PASS friendly stationary building actor
+PASS building has no crowd agent
+PASS configured initial health
+BOUNDS (-21.3067893981934, 0, -14.8383464813232) (-11.9413452148438, 7.16993713378906, -4.01247215270996) centerWalkable=False
+PASS melee and ranged test actors
+ATTR profession=25001 HP=32.3999999999069 ATK=7.39999999990687 DEF=2.39999999990687
+ATTR profession=23001 HP=32.3999999999069 ATK=6.5999999998603 DEF=2.39999999990687
+ATTR profession=22001 HP=16.1999999999534 ATK=9 DEF=2.19999999995343
+ATTR profession=21001 HP=40.5999999998603 ATK=5.19999999995343 DEF=2.39999999990687
+ATTR profession=24001 HP=32.3999999999069 ATK=5.5999999998603 DEF=3.39999999990687
+PLAYER HP=283 ATK=50 DEF=18
+DAMAGE source=100005 target=1 flags=Blocked damage=1 hpChange=-1
+PASS actual monster attack uses formal damage
+PASS player manual skill request accepted
+DAMAGE source=1 target=100005 flags=None damage=52 hpChange=-52
+PASS player real hit frame damages enemy
+FRAME 21001 kind=WarningStart type=Normal t=0
+FRAME 21001 kind=Sound type=Normal t=0
+FRAME 21001 kind=WarningEnd type=Normal t=0.149999999906868
+FRAME 21001 kind=Effect type=Normal t=0.18333333497867
+DAMAGE source=100005 target=100001 flags=None damage=1 hpChange=-1
+FRAME 21001 kind=Hit type=Normal t=0.18333333497867
+ATTACKER 21001 position=(-21.5080424465705, 0, -2.19456025841646) target=100001 skill=Attack1 hp=999
+PASS real AI building damage 21001
+PASS attacker stays outside footprint 21001
+END 21001 interrupted=True HP=99948
+FRAME 25001 kind=Hit type=Bullet t=0.550000016344711
+VISUAL Bullet src=100002 dst=100001 hit=False pos=(-15.5, 0, 5.83333335397765) dest=(-15.5, 0, -4.01247215270996) progress=0
+VISUAL MoveBullet src=100002 dst=100001 hit=False pos=(-15.5000000002328, 0, 5.30000001518056) dest=(-15.5, 0, -4.01247215270996) progress=0.0541685824282467
+VISUAL MoveBullet src=100002 dst=100001 hit=False pos=(-15.5000000004657, 0, 4.76666666823439) dest=(-15.5, 0, -4.01247215270996) progress=0.108337160432711
+VISUAL MoveBullet src=100002 dst=100001 hit=False pos=(-15.5000000006985, 0, 4.23333335155621) dest=(-15.5, 0, -4.01247215270996) progress=0.162505731452256
+VISUAL MoveBullet src=100002 dst=100001 hit=False pos=(-15.5000000006985, 0, 3.70000006305054) dest=(-15.5, 0, -4.01247215270996) progress=0.216674320865422
+VISUAL MoveBullet src=100002 dst=100001 hit=False pos=(-15.5000000009313, 0, 3.16666672704741) dest=(-15.5, 0, -4.01247215270996) progress=0.270842904457822
+VISUAL MoveBullet src=100002 dst=100001 hit=False pos=(-15.5000000011642, 0, 2.63333338592201) dest=(-15.5, 0, -4.01247215270996) progress=0.3250114871189
+VISUAL MoveBullet src=100002 dst=100001 hit=False pos=(-15.500000001397, 0, 2.1000000461936) dest=(-15.5, 0, -4.01247215270996) progress=0.379180061863735
+VISUAL MoveBullet src=100002 dst=100001 hit=False pos=(-15.500000001397, 0, 1.56666672532447) dest=(-15.5, 0, -4.01247215270996) progress=0.433348646154627
+VISUAL MoveBullet src=100002 dst=100001 hit=False pos=(-15.500000001397, 0, 1.03333339770325) dest=(-15.5, 0, -4.01247215270996) progress=0.487517231144011
+VISUAL MoveBullet src=100002 dst=100001 hit=False pos=(-15.500000001397, 0, 0.500000064028427) dest=(-15.5, 0, -4.01247215270996) progress=0.541685820091516
+VISUAL MoveBullet src=100002 dst=100001 hit=False pos=(-15.500000001397, 0, -0.0333332817535847) dest=(-15.5, 0, -4.01247215270996) progress=0.595854399725795
+VISUAL MoveBullet src=100002 dst=100001 hit=False pos=(-15.500000001397, 0, -0.566666616825387) dest=(-15.5, 0, -4.01247215270996) progress=0.650022987509146
+VISUAL MoveBullet src=100002 dst=100001 hit=False pos=(-15.500000001397, 0, -1.09999996167608) dest=(-15.5, 0, -4.01247215270996) progress=0.70419155061245
+VISUAL MoveBullet src=100002 dst=100001 hit=False pos=(-15.5000000011642, 0, -1.63333325064741) dest=(-15.5, 0, -4.01247215270996) progress=0.758360145846382
+VISUAL MoveBullet src=100002 dst=100001 hit=False pos=(-15.5000000011642, 0, -2.16666657919995) dest=(-15.5, 0, -4.01247215270996) progress=0.812528730137274
+VISUAL MoveBullet src=100002 dst=100001 hit=False pos=(-15.5000000009313, 0, -2.69999990751967) dest=(-15.5, 0, -4.01247215270996) progress=0.866697316523641
+VISUAL MoveBullet src=100002 dst=100001 hit=False pos=(-15.5000000006985, 0, -3.23333324328996) dest=(-15.5, 0, -4.01247215270996) progress=0.920865901513025
+DAMAGE source=100002 target=100001 flags=None damage=1 hpChange=-1
+VISUAL MoveBullet src=100002 dst=100001 hit=False pos=(-15.5000000004657, 0, -3.51247215270996) dest=(-15.5, 0, -4.01247215270996) progress=0.97503448673524
+VISUAL Stop src=100002 dst=100001 hit=True pos=(-15.5000000004657, 0, -3.51247215270996) dest=(0, 0, 0) progress=0
+ATTACKER 25001 position=(-15.5, 0, 5.83333335397765) target=100001 skill=Attack1 hp=998
+PASS real AI building damage 25001
+PASS attacker stays outside footprint 25001
+PASS ranged arrow impacts building
+END 25001 interrupted=True HP=32.3999999999069
+PASS logic publishes health changes
+FRAME 21001 kind=WarningStart type=Normal t=0
+FRAME 21001 kind=Sound type=Normal t=0
+FRAME 21001 kind=WarningEnd type=Normal t=0.149999999906868
+FRAME 21001 kind=Effect type=Normal t=0.18333333497867
+DAMAGE source=100005 target=100001 flags=None damage=1 hpChange=-1
+FRAME 21001 kind=Hit type=Normal t=0.18333333497867
+PASS actual lethal attack destroys building
+END 21001 interrupted=False HP=99948
+PASS health precedes unique death command
+PASS AI stops attacking destroyed building
+PASS destruction preserves navigation footprint
+PASS original model transform preserved
+PASS checkpoint retains zero health
+PASS RPC commits destroyed building
+PASS SQL reopen restores damage RNG
+PASS scene shutdown releases building
+PASS Login widget available
+PASS button available: Enter
+PASS actual raycast reaches Enter
+PASS server restart restores destroyed building
+PASS destroyed shell remains after reload
+PASS restored destroyed material override
+PASS ALL

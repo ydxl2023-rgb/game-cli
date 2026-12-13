@@ -278,8 +278,11 @@ namespace Oathx.Avatar
 #if UNITY_EDITOR
         void OnDrawGizmos()
         {
-            Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(transform.position, radius);
+            if (Camera.current && Camera.current.cameraType == CameraType.SceneView)
+            {
+                Gizmos.color = Color.red;
+                Gizmos.DrawWireSphere(transform.position, radius);
+            }
         }
 #endif
 

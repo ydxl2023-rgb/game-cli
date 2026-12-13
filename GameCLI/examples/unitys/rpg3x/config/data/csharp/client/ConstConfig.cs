@@ -112,6 +112,10 @@ namespace Config
         public const int CONST_INITIAL_HERO_ID = 90002;
         public const int CONST_INITIAL_HERO_LEVEL = 90003;
         public const int CONST_LOCAL_DATABASE_FILE = 90004;
+        public const int CONST_SKILL_TIMELINE_CATALOG = 90005;
+        public const int CONST_FACILITY_REPAIR_WIDGET = 90006;
+        public const int CONST_FACILITY_NPC_NAME_WIDGET = 90007;
+        public const int CONST_FACILITY_NPC_ARRIVAL_EFFECT = 90008;
         /// <summary>
         /// config ConstConfig table
         /// </summary>

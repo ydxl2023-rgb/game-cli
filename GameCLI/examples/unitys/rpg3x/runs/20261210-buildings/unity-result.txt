@@ -1,0 +1,33 @@
+RUNNING
+PASS Login widget available
+PASS button available: Enter
+PASS actual raycast reaches Enter
+PASS original scene building bound
+PASS friendly stationary building actor
+PASS building has no crowd agent
+PASS configured initial health
+BOUNDS (-21.3067893981934, 0, -14.8383464813232) (-11.9413452148438, 7.16993713378906, -4.01247215270996) centerWalkable=False
+PASS melee and ranged test actors
+ATTACKER 21001 position=(-16.5, 0, -2.19999990193173) target=100001 skill=Attack1 hp=956.000000005588
+PASS real AI building damage 21001
+PASS attacker stays outside footprint 21001
+ATTACKER 25001 position=(-15.5, 0, 5.83333335397765) target=100001 skill=Attack1 hp=919.700000010198
+PASS real AI building damage 25001
+PASS attacker stays outside footprint 25001
+PASS ranged arrow impacts building
+PASS logic publishes health changes
+PASS actual lethal attack destroys building
+PASS health precedes unique death command
+PASS AI stops attacking destroyed building
+PASS destruction preserves navigation footprint
+PASS original model transform preserved
+PASS checkpoint retains zero health
+PASS RPC commits destroyed building
+PASS scene shutdown releases building
+PASS Login widget available
+PASS button available: Enter
+PASS actual raycast reaches Enter
+PASS server restart restores destroyed building
+PASS destroyed shell remains after reload
+PASS restored destroyed material override
+PASS ALL
