@@ -20,8 +20,18 @@ for sheet in source['sheets']:
         growth = json.loads((args.output / 'json/HeroGrowthConfig.bytes').read_text(encoding='utf8'))['data']
         assert len(growth) == 57
         additions = set(growth) - historical_ids
-        assert all(data[i]['TaskID'] == data[i]['ActorID'] == data[i]['InitialGold'] == 0
-                   and data[i]['InitialHealthPercent'] == 100 for i in additions)
+        readiness = json.loads((args.output / 'json/HeroResourceConfig.bytes').read_bytes())['data']
+        assert set(readiness) == set(growth)
+        for identity in additions:
+            row = data[identity]
+            assert row['TaskID'] == row['InitialGold'] == 0 and row['InitialHealthPercent'] == 100
+            if row['ActorID']:
+                assert readiness[identity]['WorldReady'] and row['ActorID'] > 0
+                assert row['Model'] and row['SkeletonPath'], ('world binding', identity)
+            else:
+                assert not readiness[identity]['WorldReady'] or identity == '125'
+        actors = [row['ActorID'] for row in data.values() if row['ActorID']]
+        assert len(actors) == len(set(actors)), 'Recruit world actors must remain unique'
     assert set(data) == historical_ids | additions, sheet['name']
     for row in sheet['rows']:
         for column, value in zip(sheet['columns'],row):

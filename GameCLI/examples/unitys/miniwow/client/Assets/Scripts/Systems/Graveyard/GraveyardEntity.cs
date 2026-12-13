@@ -32,7 +32,8 @@ public sealed class GraveyardEntity : XEntity
 
         foreach (int heroId in saved.recruit.heroes.Concat(new[] { saved.heroId }).Where(id => id > 0).Distinct())
         {
-            if (HeroEntity.ReadHealth(saved, heroId) == 0 && !saved.explore.IsAway(heroId)
+            if (HeroResources.WorldReady(heroId)
+                && HeroEntity.ReadHealth(saved, heroId) == 0 && !saved.explore.IsAway(heroId)
                 && (heroId != saved.heroId || saved.recruitmentAcknowledged)
                 && !HospitalEntity.IsServing(saved, heroId) && !InnEntity.IsServing(saved, heroId)
                 && !IsVisiting(saved, heroId))
@@ -73,7 +74,8 @@ public sealed class GraveyardEntity : XEntity
 
         foreach (int heroId in village.heroes.GetHeroIds())
         {
-            if (HeroEntity.ReadHealth(next, heroId) > 0 || next.explore.IsAway(heroId)
+            if (!HeroResources.WorldReady(heroId) || HeroEntity.ReadHealth(next, heroId) > 0
+                || next.explore.IsAway(heroId)
                 || heroId == next.heroId && !next.recruitmentAcknowledged
                 || HospitalEntity.IsServing(next, heroId) || InnEntity.IsServing(next, heroId)
                 || IsVisiting(next, heroId))

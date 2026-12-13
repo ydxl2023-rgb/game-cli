@@ -10,6 +10,19 @@ using Ability = Config.HeroAbility;
 /// <summary>Returns to the underlying village page.</summary>
 public sealed class ReqHeroClose : UIRequestEvent { }
 
+/// <summary>Requests the existing skill explanation from an obtained hero's skill icon.</summary>
+public sealed class ReqHeroSkill : UIRequestEvent
+{
+    /// <summary>Actual obtained hero identity.</summary>
+    public int heroId { get; set; }
+
+    /// <summary>Original ordered skill slot.</summary>
+    public int slot { get; set; }
+
+    /// <summary>Actual clicked icon center in screen coordinates.</summary>
+    public Vector2 point { get; set; }
+}
+
 /// <summary>Requests the existing formation page.</summary>
 public sealed class ReqHeroDeploy : UIRequestEvent { }
 
@@ -88,6 +101,25 @@ public sealed class UIHero : UIWidget<VMHero>
     /// <summary>Arrow pointing at the selected attribute.</summary>
     [SerializeField]
     private RectTransform statArrow;
+
+    /// <summary>Nested language explanation above the current skill page.</summary>
+    [SerializeField]
+    private RectTransform linkBubble;
+
+    /// <summary>Original common explanation pointer.</summary>
+    [SerializeField]
+    private RectTransform linkArrow;
+
+    /// <summary>Authored rich descriptions on ordinary and confirmation pages.</summary>
+    [SerializeField]
+    private HeroDescriptionText[] linkTexts;
+
+    /// <summary>Full-page backdrop omitted when this Widget only presents an obtained skill bubble.</summary>
+    [SerializeField]
+    private GameObject backdrop;
+
+    /// <summary>Whether the current open owns only the shared skill explanation.</summary>
+    private bool explanationOnly;
 
     /// <summary>Confirmation panel constrained to the safe frame.</summary>
     [SerializeField]
@@ -195,6 +227,12 @@ public sealed class UIHero : UIWidget<VMHero>
     /// <summary>Releases projection references when leaving the page.</summary>
     public override void Deactive()
     {
+        foreach (var text in linkTexts)
+            text.clicked = null;
+
+        if (vm)
+            vm.LinkVisible = false;
+
         roster = null;
         ordered = null;
         current = null;
@@ -226,6 +264,30 @@ public sealed class UIHero : UIWidget<VMHero>
             if (vm.DetailVisible)
                 RefreshDetail();
         }
+
+        return true;
+    }
+
+    /// <summary>Reuses the original learned/future skill and language bubbles over the obtained page.</summary>
+    /// <param name="values">Authoritative detached roster.</param>
+    /// <param name="heroId">Actually obtained owner.</param>
+    /// <param name="slot">Clicked original skill slot.</param>
+    /// <param name="point">Actual icon position in screen coordinates.</param>
+    /// <returns>Whether the explanation was shown.</returns>
+    public bool ShowReceivedSkill(HeroCard[] values, int heroId, int slot, Vector2 point)
+    {
+        if (!vm || slot < 0 || slot > 2)
+            return false;
+
+        Invalidate(values);
+        current = roster.First(item => item.heroId == heroId);
+        explanationOnly = true;
+        backdrop.SetActive(false);
+        vm.RosterVisible = false;
+        vm.DetailVisible = false;
+        var skill = Preview(slot);
+        ProjectSkill(skill);
+        AnchorScreen(point, skillBubble, skillArrow);
 
         return true;
     }
@@ -367,6 +429,11 @@ public sealed class UIHero : UIWidget<VMHero>
         vm.LastSkillClick = button => ShowSkill(button, priorSkill);
         vm.NextSkillClick = button => ShowSkill(button, targetSkill);
         vm.BubbleDismissClick = button => HideBubble();
+        vm.LinkDismissClick = button => HideBubble();
+        foreach (var text in linkTexts)
+            text.clicked = ShowDescriptionLink;
+
+        vm.LinkVisible = false;
         vm.StatsDismissClick = button => CloseStats();
         vm.DismissClick = button => Dismiss();
         vm.ConfirmClick = button => Confirm();
@@ -571,6 +638,11 @@ public sealed class UIHero : UIWidget<VMHero>
         }
 
         vm.Level = Format(TEXT_HERO_PAGE_LEVEL, current.level);
+        vm.Experience = current.maximumLevel ? CommonText.Get(TEXT_RECRUIT_DYNAMIC_HERO_MAX)
+            : Format(TEXT_HERO_PAGE_EXPERIENCE, current.exp, current.nextExp);
+        vm.ExperienceFill = current.maximumLevel ? 1f
+            : Mathf.Clamp01(current.exp / (float)Math.Max(1, current.nextExp));
+        vm.ExperienceGate = current.levelBlocked ? CommonText.Get(TEXT_RECRUIT_DYNAMIC_HERO_GATE) : string.Empty;
         vm.Stats = Format(TEXT_HERO_PAGE_STATS, current.attributes[1], current.attributes[0], current.attributes[2]);
         vm.UpgradeVisible = shown < current.maxStar;
         vm.MaximumVisible = shown >= current.maxStar;
@@ -744,6 +816,7 @@ public sealed class UIHero : UIWidget<VMHero>
     {
         feedback.gameObject.SetActive(false);
         vm.TransientFeedback = string.Empty;
+        vm.LinkVisible = false;
     }
 
     /// <summary>Opens the source skill bubble at the exact clicked illustration.</summary>
@@ -755,6 +828,16 @@ public sealed class UIHero : UIWidget<VMHero>
         if (skill == null)
             return false;
 
+        ProjectSkill(skill);
+        Anchor(button, skillBubble, skillArrow);
+
+        return true;
+    }
+
+    /// <summary>Projects all original skill versions without changing the underlying page.</summary>
+    /// <param name="skill">Actually selected skill.</param>
+    private void ProjectSkill(Ability skill)
+    {
         ClearFeedback();
         vm.BubbleName = Localized(skill.Name);
         vm.BubbleIcon = skill.Icon;
@@ -766,11 +849,8 @@ public sealed class UIHero : UIWidget<VMHero>
         vm.StatBubbleVisible = false;
         vm.SkillBubbleVisible = true;
         vm.BubbleVisible = true;
-        Anchor(button, skillBubble, skillArrow);
         ResetScroll(firstLevel);
         ResetScroll(nextLevels);
-
-        return true;
     }
 
     /// <summary>Distinguishes learned levels, later unlock gates and a confirmation target.</summary>
@@ -827,9 +907,54 @@ public sealed class UIHero : UIWidget<VMHero>
     /// <returns>Whether the bubble closed.</returns>
     private bool HideBubble()
     {
+        if (vm.LinkVisible)
+        {
+            vm.LinkVisible = false;
+
+            return true;
+        }
+
         vm.BubbleVisible = false;
+        if (explanationOnly)
+            return Send(new ReqHeroClose());
 
         return true;
+    }
+
+    /// <summary>Anchors the shared bubble to a real icon from another Widget.</summary>
+    /// <param name="point">Actual screen position.</param>
+    /// <param name="panel">Safe-area panel.</param>
+    /// <param name="arrow">Original pointer.</param>
+    private static void AnchorScreen(Vector2 point, RectTransform panel, RectTransform arrow)
+    {
+        var frame = (RectTransform)panel.parent;
+        var canvas = frame.GetComponentInParent<Canvas>();
+        var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(frame, point, camera, out Vector2 local);
+        float half = panel.rect.width * .5f;
+        float rise = panel.rect.height * .5f;
+        float x = Mathf.Clamp(local.x, frame.rect.xMin + half + 8f, frame.rect.xMax - half - 8f);
+        bool above = local.y + rise * 2f + 24f <= frame.rect.yMax;
+        float y = Mathf.Clamp(local.y + (above ? rise + 24f : -rise - 24f),
+            frame.rect.yMin + rise + 8f, frame.rect.yMax - rise - 8f);
+        panel.anchoredPosition = new Vector2(x, y);
+        arrow.anchoredPosition = new Vector2(Mathf.Clamp(local.x - x, 35f - half, half - 35f),
+            above ? -rise - 6f : rise + 6f);
+        arrow.localScale = new Vector3(1, above ? 1 : -1, 1);
+    }
+
+    /// <summary>Looks up the original href as a language key and anchors its explanation at the clicked word.</summary>
+    /// <param name="href">Original language identity, unrelated to a battle Buff instance.</param>
+    /// <param name="point">Visible linked word in screen coordinates.</param>
+    private void ShowDescriptionLink(string href, Vector2 point)
+    {
+        var row = heroDescriptionLinkConfig.Values.FirstOrDefault(item => item.Href == href);
+        if (row == null)
+            return;
+
+        vm.LinkDescription = Localized(row.Description);
+        vm.LinkVisible = true;
+        AnchorScreen(point, linkBubble, linkArrow);
     }
 
     /// <summary>Shows equipped art and the actual navigation entry.</summary>

@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using Oathx.Widget;
 using Spine.Unity;
 using UnityEngine;
@@ -24,46 +25,81 @@ public sealed class UIHeroReward : UIWidget<VMHeroReward>
     [SerializeField]
     private float modelHeight;
 
+    /// <summary>Original quality labels in source controller order.</summary>
+    [SerializeField]
+    private string[] qualityPaths;
+
+    /// <summary>Original small-star tier sprites, including the source empty tier.</summary>
+    [SerializeField]
+    private string[] starPaths;
+
     /// <summary>Receipt currently projected by the page.</summary>
     private HeroRewardReceipt receipt;
 
+    /// <summary>Actual owned growth projected for the current obtained-hero presentation.</summary>
+    private HeroCard current;
+
     /// <summary>Projects committed identity, initial-star skills and actual duplicate conversion.</summary>
+    /// <param name="village">Actual single ownership and growth owner.</param>
     /// <param name="result">Detached authoritative reward result.</param>
-    public void Invalidate(HeroRewardReceipt result)
+    public void Invalidate(HomeVillageEntity village, HeroRewardReceipt result)
     {
         if (!vm)
             return;
 
         receipt = result;
-        var definition = Config.Excel.recruitHeroConfig[result.heroId];
-        var presentation = Config.Excel.recruitResultConfig[result.heroId];
+        current = HeroCard.Capture(village).Single(card => card.heroId == result.heroId);
+        var definition = Config.Excel.blacksmithHeroConfig[result.heroId];
+        var growth = Config.Excel.heroGrowthConfig[result.heroId];
+        var first = Preview(0);
+        var second = Preview(1);
+        var third = Preview(2);
         vm.NewHeroVisible = result.newHero;
         vm.FragmentsVisible = result.fragments > 0;
-        vm.FragmentIcon = presentation.ChipIconPath;
-        vm.HeroName = CommonText.Get(definition.NameTextID);
-        vm.HeroProfession = CommonText.Get(presentation.RewardTradeTextID);
-        vm.HeroProfessionIcon = presentation.TradeIconPath;
-        vm.HeroQuality = presentation.RewardQualityIconPath;
-        vm.SkillName0 = CommonText.Get(presentation.RewardSkillTextIDs[0]);
-        vm.SkillName1 = CommonText.Get(presentation.RewardSkillTextIDs[1]);
-        vm.SkillName2 = CommonText.Get(presentation.RewardSkillTextIDs[2]);
-        vm.SkillIcon0 = presentation.RewardSkillIconPaths[0];
-        vm.SkillIcon1 = presentation.RewardSkillIconPaths[1];
-        vm.SkillIcon2 = presentation.RewardSkillIconPaths[2];
-        vm.SkillLevel0 = SkillLevel(presentation, 0);
-        vm.SkillLevel1 = SkillLevel(presentation, 1);
-        vm.SkillLevel2 = SkillLevel(presentation, 2);
-        vm.SkillShade1 = presentation.InitialStar < presentation.RewardSkillUnlockStars[1];
-        vm.SkillShade2 = presentation.InitialStar < presentation.RewardSkillUnlockStars[2];
+        vm.FragmentIcon = growth.ChipIcon;
+        vm.HeroName = current.name;
+        vm.HeroProfession = TradeName(current.profession);
+        vm.HeroProfessionIcon = definition.TradeIconPath;
+        vm.HeroQuality = qualityPaths[current.quality];
+        vm.LimitedVisible = growth.Limit;
+        vm.SkillName0 = Localized(first.Name);
+        vm.SkillName1 = Localized(second.Name);
+        vm.SkillName2 = Localized(third.Name);
+        vm.SkillIcon0 = first.Icon;
+        vm.SkillIcon1 = second.Icon;
+        vm.SkillIcon2 = third.Icon;
+        vm.SkillLevel0 = SkillLevel(first);
+        vm.SkillLevel1 = SkillLevel(second);
+        vm.SkillLevel2 = SkillLevel(third);
+        vm.SkillShade1 = current.star < second.UnlockStar;
+        vm.SkillShade2 = current.star < third.UnlockStar;
         vm.SkillLock1 = vm.SkillShade1;
         vm.SkillLock2 = vm.SkillShade2;
+        int count = (current.star - 1) % 3 + 1;
+        int tier = (current.star - 1) / 3 + 1;
+        vm.Star0 = starPaths[tier];
+        vm.Star1 = starPaths[tier];
+        vm.Star2 = starPaths[tier];
+        vm.SecondStarVisible = count > 1;
+        vm.ThirdStarVisible = count > 2;
         vm.Fragments = result.fragments == 0 ? string.Empty
             : string.Format(CommonText.Get(Config.Excel.TEXT_RECRUIT_CALL_FRAGMENTS), result.fragments);
+        hero.gameObject.SetActive(false);
+        vm.BodyVisible = false;
 
         if (!result.newHero)
             return;
 
-        hero.skeletonDataAsset = skeletons[Array.IndexOf(heroIds, result.heroId)];
+        int index = Array.IndexOf(heroIds, result.heroId);
+        if (index < 0)
+        {
+            vm.Body = growth.BodyPortrait;
+            vm.BodyVisible = true;
+
+            return;
+        }
+
+        hero.skeletonDataAsset = skeletons[index];
         hero.Initialize(true);
         hero.AnimationState.SetAnimation(0, ActorAnimationNames.idle, true);
         hero.Skeleton.SetToSetupPose();
@@ -82,21 +118,69 @@ public sealed class UIHeroReward : UIWidget<VMHeroReward>
             return false;
 
         vm.CloseClick = Acknowledge;
+        vm.SkillDetail0Click = button => ShowSkill(button, 0);
+        vm.SkillDetail1Click = button => ShowSkill(button, 1);
+        vm.SkillDetail2Click = button => ShowSkill(button, 2);
 
         return true;
     }
 
-    /// <summary>Uses the configured initial unlock star instead of recommended-skill availability.</summary>
-    /// <param name="result">Configured hero presentation.</param>
-    /// <param name="index">Original ordered skill slot.</param>
-    /// <returns>The original unlocked or locked label.</returns>
-    private static string SkillLevel(Config.RecruitResult result, int index)
+    /// <summary>Requests the existing original skill explanation without acknowledging the obtained reward.</summary>
+    /// <param name="button">Actual clicked skill icon.</param>
+    /// <param name="slot">Original ordered skill slot.</param>
+    /// <returns>Whether the display intention was sent.</returns>
+    private bool ShowSkill(Button button, int slot)
     {
-        int requiredStar = result.RewardSkillUnlockStars[index];
+        var canvas = button.GetComponentInParent<Canvas>();
+        var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+        var rect = (RectTransform)button.transform;
+        var point = RectTransformUtility.WorldToScreenPoint(camera, rect.TransformPoint(rect.rect.center));
 
-        return result.InitialStar >= requiredStar
-            ? CommonText.Get(Config.Excel.TEXT_HERO_REWARD_SKILL_LEVEL)
-            : string.Format(CommonText.Get(Config.Excel.TEXT_HERO_REWARD_SKILL_LOCKED), requiredStar);
+        return Send(new ReqHeroSkill { heroId = receipt.heroId, slot = slot, point = point });
+    }
+
+    /// <summary>Projects a learned version or the original first unlock preview in that slot.</summary>
+    /// <param name="slot">Original ordered skill slot.</param>
+    /// <returns>Actual current or locked preview version.</returns>
+    private Config.HeroAbility Preview(int slot)
+    {
+        return current.skills.FirstOrDefault(ability => ability.Slot == slot)
+            ?? current.allSkills.First(ability => ability.Slot == slot);
+    }
+
+    /// <summary>Uses the actual current growth and the original mapped unlock requirement.</summary>
+    /// <param name="ability">Actual learned or locked preview version.</param>
+    /// <returns>The original unlocked or locked label.</returns>
+    private string SkillLevel(Config.HeroAbility ability)
+    {
+        return current.star >= ability.UnlockStar
+            ? string.Format(CommonText.Get(Config.Excel.TEXT_HERO_PAGE_SKILL_LEVEL), ability.Level)
+            : string.Format(CommonText.Get(Config.Excel.TEXT_HERO_REWARD_SKILL_LOCKED), ability.UnlockStar);
+    }
+
+    /// <summary>Uses the same original profession captions as the actual hero details.</summary>
+    /// <param name="trade">Original profession controller index.</param>
+    /// <returns>Current localized original profession.</returns>
+    private static string TradeName(int trade)
+    {
+        int[] ids =
+        {
+            Config.Excel.TEXT_HERO_PAGE_SHIELD,
+            Config.Excel.TEXT_HERO_PAGE_CAPTAIN,
+            Config.Excel.TEXT_HERO_PAGE_RANGER,
+            Config.Excel.TEXT_HERO_PAGE_MAGE,
+            Config.Excel.TEXT_HERO_PAGE_HEALER
+        };
+
+        return CommonText.Get(ids[trade]);
+    }
+
+    /// <summary>Resolves an original exported skill name without a second text source.</summary>
+    /// <param name="value">Exported language identity.</param>
+    /// <returns>Localized original name.</returns>
+    private static string Localized(string value)
+    {
+        return int.TryParse(value, out int id) ? Config.Excel.propLanguageById(id) : value;
     }
 
     /// <summary>Sends the exact displayed receipt without awarding or recruiting again.</summary>
@@ -104,6 +188,11 @@ public sealed class UIHeroReward : UIWidget<VMHeroReward>
     /// <returns>Whether the framework accepted the acknowledgement intention.</returns>
     private bool Acknowledge(Button button)
     {
-        return Send(new ReqRecruitCloseHeroReward { taskId = receipt.taskId, itemId = receipt.itemId });
+        return Send(new ReqRecruitCloseHeroReward
+        {
+            taskId = receipt.taskId,
+            itemId = receipt.itemId,
+            callReceipt = receipt.callReceipt
+        });
     }
 }

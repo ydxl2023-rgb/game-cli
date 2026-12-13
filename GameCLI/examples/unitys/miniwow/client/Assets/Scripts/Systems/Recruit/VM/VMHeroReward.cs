@@ -7,6 +7,18 @@ public partial class VMHeroReward : VM
     [Binding]
     ButtonClick closeClick;
 
+    /// <summary>Original first skill detail entrance.</summary>
+    [Binding]
+    ButtonClick skillDetail0Click;
+
+    /// <summary>Original second skill detail entrance.</summary>
+    [Binding]
+    ButtonClick skillDetail1Click;
+
+    /// <summary>Original third skill detail entrance.</summary>
+    [Binding]
+    ButtonClick skillDetail2Click;
+
     /// <summary>Actual result hero name.</summary>
     [Binding(typeof(SyncText))]
     string heroName;
@@ -90,4 +102,36 @@ public partial class VMHeroReward : VM
     /// <summary>Original fragment item for the exact converted result.</summary>
     [Binding(typeof(SyncSprite))]
     string fragmentIcon;
+
+    /// <summary>The hero's own source body art when its original skeleton is not installed.</summary>
+    [Binding(typeof(SyncSprite))]
+    string body;
+
+    /// <summary>Whether this actual hero currently requires its own original static body art.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool bodyVisible;
+
+    /// <summary>Original limited-hero badge visibility from the hero configuration.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool limitedVisible;
+
+    /// <summary>Actual first small star in the current tier.</summary>
+    [Binding(typeof(SyncSprite))]
+    string star0;
+
+    /// <summary>Actual second small star in the current tier.</summary>
+    [Binding(typeof(SyncSprite))]
+    string star1;
+
+    /// <summary>Actual third small star in the current tier.</summary>
+    [Binding(typeof(SyncSprite))]
+    string star2;
+
+    /// <summary>Whether the current tier actually contains its second small star.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool secondStarVisible;
+
+    /// <summary>Whether the current tier actually contains its third small star.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool thirdStarVisible;
 }

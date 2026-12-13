@@ -133,6 +133,12 @@ namespace Config
         public List<int> RewardAmounts { get; private set; }
 
         /// <summary>
+        /// OrderVersion
+        /// </summary>
+        [JsonProperty]
+        public int OrderVersion { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (FightRule exists)

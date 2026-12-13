@@ -171,7 +171,7 @@ public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
             for (int index = 0; index < entries.Count; index++)
                 vm.Entries[index].ActionText = entries[index].ActionText;
 
-        RefreshHeroes(village);
+        RefreshHeroes(forge, village);
 
         return true;
     }
@@ -244,14 +244,17 @@ public sealed class UIBlacksmith : UIWidget<VMBlacksmith>
         return true;
     }
 
-    /// <summary>Refreshes existing buyer rows without duplicating list subscriptions.</summary>
+    /// <summary>Refreshes world-ready buyers while retaining accepted counter actions and current confirmations.</summary>
+    /// <param name="forge">Actual accepted purchases and current uncommitted selection.</param>
     /// <param name="village">Committed ownership and personal currency.</param>
-    private void RefreshHeroes(HomeVillageEntity village)
+    private void RefreshHeroes(BlacksmithEntity forge, HomeVillageEntity village)
     {
         if (vm.Heroes == null)
             vm.Heroes = new VList<VMBlacksmithHero>();
 
-        int[] ids = village.heroes.GetHeroIds();
+        int[] pending = forge.CapturePurchases().Select(order => order.heroId).ToArray();
+        int[] ids = village.heroes.GetHeroIds().Where(id => HeroResources.WorldReady(id) || pending.Contains(id)
+            || forge.selectedEquipment != 0 && forge.selectedHero == id).ToArray();
         var saved = village.Snapshot();
         var equipped = saved.blacksmith.equipped;
         for (int index = 0; index < ids.Length; index++)

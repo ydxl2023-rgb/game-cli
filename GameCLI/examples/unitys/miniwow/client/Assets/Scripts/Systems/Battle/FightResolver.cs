@@ -103,6 +103,9 @@ public static partial class FightResolver
             || rule.RegularRewardPolicy != 0))
             throw new InvalidOperationException("Unsupported or invalid local multiplayer rule.");
 
+        if (rule.OrderVersion != 0 && rule.OrderVersion != 5)
+            throw new InvalidOperationException("Unsupported local action-order version.");
+
         if (party.Length != inputs.lanes.Length || party.Any(lane => lane.Length == 0))
             throw new InvalidOperationException("The report requires a nonempty party for every configured lane.");
 
@@ -120,6 +123,7 @@ public static partial class FightResolver
             taxRate = inputs.taxRate,
             roomPath = rule.Version >= 4 ? rule.RoomPath : null,
             ruleVersion = rule.Version,
+            orderVersion = rule.OrderVersion > 0 ? (int?)rule.OrderVersion : null,
             formatVersion = inputs.skills.Count > 0 ? 6 : 5,
             lanes = party.Length
         };
@@ -210,15 +214,14 @@ public static partial class FightResolver
                     encounter.rounds.Add(round);
                     if (useEffects)
                         PrepareMechanics(allies, enemies, round, lane, wave.ID, inputs, ref randomState);
-                    foreach (var actor in allies)
+                    var ordered = OrderParticipants(allies, enemies, round, lane, wave.ID, inputs, randomState);
+                    foreach (var actor in ordered)
                     {
-                        if (actor.health > 0 && enemies.Any(target => target.health > 0))
-                            TakeTurn(actor, allies, enemies, round, lane, wave.ID, 1, inputs, legacy, ref randomState);
-                    }
-                    foreach (var actor in enemies)
-                    {
-                        if (actor.health > 0 && allies.Any(target => target.health > 0))
-                            TakeTurn(actor, enemies, allies, round, lane, wave.ID, wave.DamageDivisor,
+                        bool allied = actor.participant.ownedHeroId > 0;
+                        var own = allied ? allies : enemies;
+                        var opponents = allied ? enemies : allies;
+                        if (actor.health > 0 && opponents.Any(target => target.health > 0))
+                            TakeTurn(actor, own, opponents, round, lane, wave.ID, allied ? 1 : wave.DamageDivisor,
                                 inputs, legacy, ref randomState);
                     }
                 }
@@ -365,12 +368,42 @@ public static partial class FightResolver
         participant.isElite = model.IsElite;
         participant.tradeType = model.TradeType;
         participant.power = participant.maxHealth.Value + participant.attack + participant.armor;
+        if (inputs.rule.OrderVersion >= 5)
+        {
+            if (model.Speed < 0)
+                throw new InvalidOperationException("Speed ordering requires a nonnegative original base speed.");
+
+            participant.speed = model.Speed;
+        }
         participant.rebirthPlayback = inputs.rule.Version >= 4 && model.RebirthPlayID != 0
             ? JsonConvert.DeserializeObject<Config.FightPlay>(
                 JsonConvert.SerializeObject(inputs.plays[model.RebirthPlayID]))
             : null;
 
         return new Combatant { participant = participant, model = model, health = participant.health };
+    }
+
+    /// <summary>Freezes this round's living action order without changing legacy numerical rule versions.</summary>
+    /// <param name="allies">Owned participants in frozen slot order.</param>
+    /// <param name="enemies">Enemy participants in frozen slot order.</param>
+    /// <param name="round">Current complete round.</param>
+    /// <param name="lane">Frozen lane.</param>
+    /// <param name="waveId">Current encounter.</param>
+    /// <param name="inputs">Attempt-owned rules.</param>
+    /// <param name="random">Current stream, not consumed by ordering.</param>
+    /// <returns>Stable detached order, retaining allied then enemy slots for ties and old rules.</returns>
+    private static Combatant[] OrderParticipants(Combatant[] allies, Combatant[] enemies, FightRound round,
+        FightLane lane, int waveId, FightRuleSnapshot inputs, uint random)
+    {
+        var participants = allies.Concat(enemies).Where(actor => actor.health > 0);
+        if (inputs.rule.OrderVersion < 5)
+            return participants.ToArray();
+
+        var turn = NewMechanicsTurn(allies, enemies, round, lane, waveId, inputs, random);
+
+        return participants.OrderByDescending(actor => (long)actor.participant.speed.Value
+            * Math.Max(0, inputs.rule.BasisPoints + (actor.mechanics == null ? 0
+                : Stat(actor, FightAttribute.SpeedBonus, null, turn)))).ToArray();
     }
 
     /// <summary>Resolves one living participant's configured skill or basic action in deterministic slot order.</summary>

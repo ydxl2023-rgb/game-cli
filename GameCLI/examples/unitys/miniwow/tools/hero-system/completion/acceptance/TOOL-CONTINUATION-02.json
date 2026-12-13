@@ -1,0 +1,29 @@
+{
+  "round": 4,
+  "sameCandidateSha256": "6eac1af6125321e38e0e6e937bc2dc498b9d49bcf5b01eb9451775cf3ec3dab6",
+  "priorOutput": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-123936-party-hero-completion-batch",
+  "freshProtection": "client/Library/GameCLI/HospitalSystem/20261213-051953Z-current-user-protected/protection.json",
+  "productWritten": false,
+  "tools": {
+    "ClosureChecks.cs": "1bf73f344100270eb18d1a355f40854fb189120ebf86594bb61bfba78c929cd4",
+    "compile_observer.py": "d414bef2b094f5a3ec044aec402b2422882a1fc2b9f2a396c656f54b5c7a484b",
+    "CompletionPlaybackDriver.cs": "b71fd3333df5a2c3e11f4e054d5377af7b0e56111230df4388cec0625153efad",
+    "CompletionReviewObserver.cs": "1e6b773b9c5af97254172b77dfe21a6cd4780d9f97dc2546ba9b6a9bb011ca62",
+    "CompletionReviewObserver.Rules.cs": "f84dc4f3e9a6b02ea9f528f1033d80b665d3129c2af26185b6ad684dbce64be0",
+    "CompletionReviewObserver.UI.cs": "3382a4b7333535e4c617acca3742e783da356050321bb1a05abb4042fdd13a8a",
+    "ledger.py": "114e6336bd76959cc157be58a9575b434d08c1909f4bd15eae59041f2c4d61eb",
+    "numeric.py": "09f117065bcba8e6cf5239fcbcdd8aaeebbf7c0d5fcee2c38a4c6f870b352177",
+    "routes.py": "2d8b4628be1fa1a7ef9b395ab5cba1cb82564938064de26f4494fe16c40da25f",
+    "runtime_helpers.py": "9c395164464bad8ca7501a97bf1f24a5206783c00a37fed0ad188c8061aed0a2",
+    "run_batch.py": "e3c10359efdaf8a88e19eff31fc6a2d841c6e1ef28cfb1eb16d03250b47bbc8b",
+    "source_audit.py": "3775a367bddd4b06b8fb4fcde64f1b358511d15edce3c0f4689eb81b901fef5e",
+    "SpeedChecks.cs": "137bb95e7655d92354e8dedba7982a0342da52dcaac4e51afc5701984c5c3135",
+    "suite.py": "bf26b958898de21a85dd621500fdf44f7c1b3450aba1823b03ceebc5c8332e3c"
+  },
+  "observer": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HeroCompletion\\independent-observers\\round4-tool-continuation-04\\CompletionReview.dll",
+  "observerSha256": "5e480ccfe39d514945f28e65da194e5e2264e8cdd9a462a0c2233a0d84676402",
+  "compileSha256": "6f6af4553839eb39ef3f3a185a543ab08b569c64ebe75d57169c7d8dc7c299c7",
+  "dtoAudit": "Only anonymous x/y/z or numeric arrays leave the observer. Rect/Bounds use scalar corners; Color/Quaternion/Unity object instances are never returned. All own C# compiler+code verifier passed.",
+  "longArgumentCause": "Actual LocalPackages/com.oathx.unitycli/Editor/ReflectionCallInvoker.cs ParseNumber:842 always double; string converter then Invariant long.Parse preserves Int64 exactly.",
+  "numericMissingPlayScope": "Original raw hit choreography projected only into copied detached numeric inputs; no formal resources/model eligibility changed."
+}

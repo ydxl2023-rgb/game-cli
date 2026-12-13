@@ -522,6 +522,9 @@ public sealed class BlacksmithEntity : XEntity
         if (buyer == 0 || (buyer != next.heroId && !next.recruit.heroes.Contains(buyer)))
             return Config.Excel.TEXT_BLACKSMITH_NO_HERO;
 
+        if (!HeroResources.WorldReady(buyer))
+            return Config.Excel.TEXT_HERO_RESOURCE_UNAVAILABLE;
+
         if (HeroEntity.ReadHealth(next, buyer) <= 0 || GraveyardEntity.IsVisiting(next, buyer))
             return Config.Excel.TEXT_BLACKSMITH_BUSY;
 

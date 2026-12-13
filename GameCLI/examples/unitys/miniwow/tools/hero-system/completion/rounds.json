@@ -1,0 +1,475 @@
+{
+  "task": "MW-070",
+  "historicalHeroRounds": 3,
+  "historicalEvidence": [
+    {
+      "path": "tools/hero-system/ROUNDS.md",
+      "sha256": "f6221372ef91ec75f8bd4bd92732ead36d7f03b9f9e05e83b04c3b88deea172a"
+    },
+    {
+      "path": "tools/hero-system/acceptance/REVIEW.md",
+      "sha256": "9144c3971b5b2b03e2dd21a28d7ac9814df48939b045f8d9db04b65908004718"
+    },
+    {
+      "path": "tools/hero-system/acceptance/media-r01.md",
+      "sha256": "4ded3e7dc9b9d21192ca954b611dd5d070de9810552532c78c43561161818088"
+    },
+    {
+      "path": "tools/hero-system/acceptance/media-r02.md",
+      "sha256": "6e147488f338b65d6f0fddd563da811396e56725f82b194427d5481328e2ad0d"
+    },
+    {
+      "path": "tools/hero-system/acceptance/media-r03.md",
+      "sha256": "6f749fe2fb0f314e9ab4fa334c1a1683c4c11e35b7b7ed25a5f8e88600643781"
+    },
+    {
+      "path": "client/Library/GameCLI/HeroSystem/candidate-01.json",
+      "sha256": "51670119c0a2c2e40dfd495b3f6c576c274dd2e206bf441f9d669f3ef941ab95"
+    },
+    {
+      "path": "client/Library/GameCLI/HeroSystem/candidate-02.json",
+      "sha256": "0180344a7af1729f59431a27bfd852f0dae03273e980075191dce6304436ff58"
+    },
+    {
+      "path": "client/Library/GameCLI/HeroSystem/candidate-03.json",
+      "sha256": "72f7ccb7b36fecadd6850907050b78350f1dadaac44caf780bf0b678289284e5"
+    }
+  ],
+  "additionalRoundLimit": 2,
+  "rounds": [
+    {
+      "name": "补齐第1轮 / 英雄总第4轮",
+      "totalRound": 4,
+      "status": "failed-closed",
+      "candidate": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HeroSystem\\completion\\candidate-total-04.json",
+      "candidateSha256": "6eac1af6125321e38e0e6e937bc2dc498b9d49bcf5b01eb9451775cf3ec3dab6",
+      "candidateFiles": 9339,
+      "protection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261213-042738Z-current-user-protected\\protection.json",
+      "protectionNamespaceSha256": "b4a9f0d0eef521ecfce76fe4219f0d374fab5f14d8ee2a022a58c9dfb67580e7",
+      "startedAtUtc": "2026-12-13T04:30:12.262081+00:00",
+      "output": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-122958-party-hero-completion-batch",
+      "continuations": [
+        {
+          "output": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-123936-party-hero-completion-batch",
+          "protection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261213-043805Z-current-user-protected\\protection.json",
+          "namespaceCanonicalSha256": "b4a9f0d0eef521ecfce76fe4219f0d374fab5f14d8ee2a022a58c9dfb67580e7",
+          "reason": "Tool-only continuation; same frozen candidate and same total round4; original failure and passed evidence retained",
+          "reusedCases": [
+            "R03",
+            "R05",
+            "R07",
+            "R08"
+          ],
+          "markerSha256": "8a9a7ac80ae598d191bdc053bb76a5270b28c98acfe0be80ea1c7c1e53c76d7b",
+          "status": "stopped-restored-with-tool-gaps",
+          "restorationEvidence": [
+            {
+              "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-123936-party-hero-completion-batch\\final-editor.json",
+              "sha256": "a5a2fdaccdcf759224ebadff6c32c1025f9fedfee57910218d30bc8b9bccb1a7"
+            },
+            {
+              "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-123936-party-hero-completion-batch\\restoration-summary.json",
+              "sha256": "f33cc2b6644918b74eb101f40ec8779f5c90069848ad55614eb4bc81c2de3426"
+            },
+            {
+              "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-123936-party-hero-completion-batch\\final-console.json",
+              "sha256": "0facfa6c2380ee382ab31970a8cb1acd3656c96d3714318b36c79557aa5f4f1a"
+            }
+          ]
+        },
+        {
+          "output": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-132040-party-hero-completion-batch",
+          "protection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261213-051953Z-current-user-protected\\protection.json",
+          "namespaceCanonicalSha256": "b4a9f0d0eef521ecfce76fe4219f0d374fab5f14d8ee2a022a58c9dfb67580e7",
+          "reason": "Tool-only continuation, same candidate and total round4",
+          "status": "stopped-restored-with-remaining-gaps",
+          "evidence": [
+            {
+              "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-132040-party-hero-completion-batch\\round-continuation.json",
+              "sha256": "c1dfccce82c916220f0b8d791d04c1df20d3f51c0158ec4343f5668238f9fd61"
+            },
+            {
+              "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-132040-party-hero-completion-batch\\final-editor.json",
+              "sha256": "24e16e5425fac95367b31eb0611586a9d5e0b9035adef5ab56ac52ff15941312"
+            },
+            {
+              "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-132040-party-hero-completion-batch\\restoration-summary.json",
+              "sha256": "b8a9444d54cba9344b45b34d63e5e9d4f7ac19df088f6e74fb36ff932ca83ae3"
+            },
+            {
+              "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-132040-party-hero-completion-batch\\final-console.json",
+              "sha256": "c224f07d4889b8b9dfe8de4fafd73504928993f3abc702d2e637e24a3a35fd5c"
+            }
+          ]
+        },
+        {
+          "output": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-134930-party-hero-completion-batch",
+          "protection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261213-054907Z-current-user-protected\\protection.json",
+          "namespaceCanonicalSha256": "b4a9f0d0eef521ecfce76fe4219f0d374fab5f14d8ee2a022a58c9dfb67580e7",
+          "status": "failed-closed-stopped-restored",
+          "reason": "Same6eac candidate/same total round4; remaining operation/media gaps only; all product defects retained",
+          "markerSha256": "87020445f0c046dc06113d233f177fee16a09e20ab7c9412a373f2b5697f332c"
+        }
+      ],
+      "closedAtUtc": "2026-12-13T06:05:51.0796377Z",
+      "unityLeaseReturned": true,
+      "finalReview": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\VERDICT-TOTAL04.json",
+        "sha256": "dea767fdbcb29efd38f6f2b242681f7f0245cbd93903cc0135c2acc2e357b86c"
+      },
+      "finalRestoration": {
+        "latestProtection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261213-054907Z-current-user-protected\\protection.json",
+        "typedAndCompleteNamespaceMirrorsExact": true,
+        "editor": {
+          "action": "status",
+          "isPlaying": false,
+          "isPaused": false,
+          "isPlayingOrWillChangePlaymode": false,
+          "respondedAtUtc": "2026-12-13T06:05:51.0796377Z"
+        },
+        "activeBackup": false,
+        "candidate": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HeroSystem\\completion\\candidate-total-04.json",
+          "sha256": "6eac1af6125321e38e0e6e937bc2dc498b9d49bcf5b01eb9451775cf3ec3dab6",
+          "fileCount": 9339,
+          "changed": []
+        }
+      },
+      "noMoreRound4Continuations": true
+    },
+    {
+      "name": "补齐第2轮 / 英雄总第5轮",
+      "totalRound": 5,
+      "status": "failed-closed",
+      "candidate": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HeroSystem\\completion\\candidate-total-05.json",
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "candidateFiles": 9429,
+      "protection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261213-063614Z-current-user-protected\\protection.json",
+      "protectionNamespaceSha256": "b4a9f0d0eef521ecfce76fe4219f0d374fab5f14d8ee2a022a58c9dfb67580e7",
+      "deliveryIndex": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HeroSystem\\completion\\delivery-index-total-05.json",
+      "startedAtUtc": "2026-12-13T06:44:53.148903+00:00",
+      "output": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-144432-party-hero-completion-batch",
+      "roundStartSha256": "947434b6c57334cee1eca335e518dd1dec105c3d85618e3bcf519a16474d2390",
+      "selectedCases": 32,
+      "reusedCases": 23,
+      "closedAtUtc": "2026-12-13T07:14:46.3488537Z",
+      "unityLeaseReturned": true,
+      "deliveryComplete": false,
+      "reviewedCaseCounts": {
+        "passed": 47,
+        "incomplete": 7,
+        "failed": 1,
+        "includedReuse": 23
+      },
+      "finalReview": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\VERDICT-TOTAL05.json",
+        "sha256": "e9202c8a8c47d1bc639d1320ba6e5456478eaa144a0357f26ac0369d833400b9"
+      },
+      "finalRestoration": {
+        "latestProtection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261213-063614Z-current-user-protected\\protection.json",
+        "typedAndCompleteNamespaceMirrorsExact": true,
+        "editor": {
+          "action": "status",
+          "isPlaying": false,
+          "isPaused": false,
+          "isPlayingOrWillChangePlaymode": false,
+          "respondedAtUtc": "2026-12-13T07:14:46.3488537Z"
+        },
+        "activeBackup": false,
+        "sameSessionRecoveryAfterExecCtrlC": true,
+        "candidate": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HeroSystem\\completion\\candidate-total-05.json",
+          "sha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+          "fileCount": 9429,
+          "changed": []
+        }
+      }
+    }
+  ],
+  "userRequestedDiagnostics": [
+    {
+      "instruction": "重启看下又没损失",
+      "scope": "Single whole Editor restart and same frozen B08 short replay; no resolution/reward/product/tool change, no full acceptance replay or round reset",
+      "formalRound": false,
+      "output": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-144432-party-hero-completion-batch\\user-requested-editor-restart",
+      "independentReport": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\UI-DYNAMIC-EDITOR-RESTART-DIAGNOSTIC.json",
+      "independentReportSha256": "e1f31e202df3f3d2f7f74d7089f690d426b96386dfe5e4ef780279955d18c011",
+      "result": "Original MP4 still Login/Loading; no hero132/155 HUD/action visible; root cause unresolved",
+      "restoration": {
+        "exactNamespaceRestored": true,
+        "nativeValues": 7,
+        "soleRestorationSource": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261213-071653Z-current-user-protected\\protection.json",
+        "activeBackup": false
+      },
+      "editor": {
+        "action": "status",
+        "isPlaying": false,
+        "isPaused": false,
+        "isPlayingOrWillChangePlaymode": false,
+        "respondedAtUtc": "2026-12-13T07:19:57.2809823Z"
+      },
+      "candidate": {
+        "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+        "files": 9429,
+        "changed": []
+      },
+      "consoleErrors": 0
+    }
+  ],
+  "userAuthorizedAdditionalRuns": [
+    {
+      "name": "用户追加剩余范围 / 英雄总第6轮",
+      "totalRound": 6,
+      "status": "passed-closed",
+      "authorization": {
+        "userInstruction": "那完整跑完啊",
+        "context": "第4/5轮已关闭并向用户报告47通过、7未完成、1失败后，用户明确要求继续跑完",
+        "originalRoundsUnmodified": true,
+        "noCounterReset": true
+      },
+      "scope": "仅补验未通过/未验及工具受影响范围，复用未变通过证据；MW071不启动",
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "latestProtection": "client/Library/GameCLI/HospitalSystem/20261213-093525Z-current-user-protected/protection.json",
+      "protectionNamespaceSha256": "5673146a0d715304f30a472fa503448073eaa3dda85cb1204c0a958deb50c100",
+      "recordedAtUtc": "2026-12-13T07:47:23.802474+00:00",
+      "toolPreflight": {
+        "output": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HeroSystem\\completion\\user-completion-tool-preflight",
+        "actualHomeBusinessReadback": true,
+        "sameFrozenReportVisibleInOriginalMp4": true,
+        "independentMediaReviewer": "completion06_media",
+        "originalMp4Sha256": "2cec7982e2c4293a5df72ebfd2715237e16ea394f249117f14584c793746f15b",
+        "duration": 10.589469,
+        "formalAcceptanceStarted": false,
+        "latestUserRestored": {
+          "exactNamespaceRestored": true,
+          "nativeValues": 7,
+          "soleRestorationSource": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261213-074257Z-current-user-protected\\protection.json",
+          "activeBackup": false
+        },
+        "editor": {
+          "action": "status",
+          "isPlaying": false,
+          "isPaused": false,
+          "isPlayingOrWillChangePlaymode": false,
+          "respondedAtUtc": "2026-12-13T07:49:22.0418845Z"
+        },
+        "consoleErrors": 0,
+        "candidateFiles": 9429,
+        "candidateChanged": []
+      },
+      "preflightProtectionRetained": "client/Library/GameCLI/HospitalSystem/20261213-074257Z-current-user-protected/protection.json",
+      "output": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-173609-party-hero-completion-batch",
+      "selectedCases": 9,
+      "reusedCases": 46,
+      "executionPlan": {
+        "path": "tools/hero-system/completion/acceptance/TOTAL06-EXECUTION-PLAN.json",
+        "sha256": "fda9a527007c29eddfe55c13c3d6a4649a66d43271eeaec516195017c6837e17"
+      },
+      "observerSha256": "d0dbc731e3fd830ea251f000ce5ca64949cbda75652f3daf9f47a91a70b9ac0d",
+      "toolAttempts": [
+        {
+          "output": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-155828-party-hero-completion-batch",
+          "status": "failed-tool-input-and-recovery",
+          "productCandidateChanged": false,
+          "executedCase": "B03 five independent branches attempted",
+          "notEntered": [
+            "B08",
+            "B09",
+            "B10",
+            "B11",
+            "B12",
+            "Q05",
+            "Q06",
+            "Q07-handler"
+          ],
+          "rootCause": "Artificial world dispatch for WorldReady=false131; cleanup reentered same illegal input",
+          "rawFailureSha256": "fffff6c6112d5a30e94d89f17b9bdd89ddeaf0b240e2839bd620d5e30b30f1c2",
+          "latestUserRestored": {
+            "exactNamespaceRestored": true,
+            "nativeValues": 7,
+            "soleRestorationSource": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261213-075406Z-current-user-protected\\protection.json",
+            "activeBackup": false
+          },
+          "editor": {
+            "action": "status",
+            "isPlaying": false,
+            "isPaused": false,
+            "isPlayingOrWillChangePlaymode": false,
+            "respondedAtUtc": "2026-12-13T08:02:49.6792697Z"
+          },
+          "originalConsolePreserved": true
+        },
+        {
+          "output": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-160735-party-hero-completion-batch",
+          "status": "all9-selected-handlers-collected",
+          "selectedCases": 9,
+          "reusedCases": 46,
+          "rawSelectedStatuses": {
+            "B03": "failed",
+            "B08": "passed",
+            "B09": "passed",
+            "B10": "passed",
+            "B11": "failed",
+            "B12": "passed",
+            "Q05": "pending-media",
+            "Q06": "incomplete",
+            "Q07": "passed"
+          },
+          "deepBoundaryReviewNotReplacedByRawPassed": true,
+          "originalRecordsUnmodified": true,
+          "latestUserRestored": {
+            "exactNamespaceRestored": true,
+            "nativeValues": 7,
+            "soleRestorationSource": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261213-080424Z-current-user-protected\\protection.json",
+            "activeBackup": false
+          },
+          "editor": {
+            "action": "status",
+            "isPlaying": false,
+            "isPaused": false,
+            "isPlayingOrWillChangePlaymode": false,
+            "respondedAtUtc": "2026-12-13T08:42:36.8164841Z"
+          },
+          "consoleErrors": 0
+        },
+        {
+          "output": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-170359-party-hero-completion-batch",
+          "status": "safely-stopped-at-user-request",
+          "plannedCases": 7,
+          "directReusedCases": 48,
+          "rawSelectedStatuses": {
+            "B03": "passed",
+            "B09": "failed",
+            "B10": "passed",
+            "B11": "incomplete",
+            "B12": "incomplete",
+            "Q06": "incomplete",
+            "Q07": "passed"
+          },
+          "safeStop": {
+            "reason": "User explicitly instructed safe stop, concentrated tool verification, then one remaining-scope batch; no fragmented evidence reruns.",
+            "controlFile": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HeroCompletion\\remaining-tool-repair-01\\control-concentrated-closing.json",
+            "currentCase": "B11",
+            "utc": "2026-12-13T09:10:45.929490+00:00",
+            "normalContextUnwind": true,
+            "processKillUsed": false
+          },
+          "latestUserRestored": {
+            "exactNamespaceRestored": true,
+            "nativeValues": 7,
+            "soleRestorationSource": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261213-090207Z-current-user-protected\\protection.json",
+            "activeBackup": false
+          },
+          "editor": {
+            "action": "status",
+            "isPlaying": false,
+            "isPaused": false,
+            "isPlayingOrWillChangePlaymode": false,
+            "respondedAtUtc": "2026-12-13T09:10:48.3058763Z"
+          },
+          "consoleErrors": 0,
+          "originalRecordsUnmodified": true
+        }
+      ],
+      "concentratedToolRepair": {
+        "productChanged": false,
+        "csRecompiled": false,
+        "pythonOnly": [
+          "world/battle/config-qualified dispatch input validation",
+          "one lawful fullRestart failure recovery clearing cached HomeEntity"
+        ],
+        "scope": "one full9 remaining run, old tool-failed attempt retained"
+      },
+      "runtimeCollectionComplete": true,
+      "formalAcceptanceComplete": false,
+      "latestReviewedCounts": {
+        "passed": 52,
+        "incomplete": 3
+      },
+      "finalUnclosedIDs": [
+        "B09",
+        "B12",
+        "Q06"
+      ],
+      "latestUserInstruction": {
+        "instruction": "先集中修好剩余验收工具并验证，再一次跑完剩余范围；不边跑边修、不零碎补证、不重验有效项、不无限增加轮次",
+        "singleBoundedToolValidation": true,
+        "singleRemainingBatchAfterReady": true,
+        "failedScriptIsNotProductFailure": true,
+        "newSourceResourcesSystemsAllowed": false,
+        "mechanicalOldCountsNotUsed": true,
+        "receivedAtUtc": "2026-12-13T09:17:54.471116+00:00"
+      },
+      "finalSelectedCases": 4,
+      "finalDirectReuseCases": 51,
+      "singleToolReadiness": {
+        "output": "client/Library/GameCLI/HeroCompletion/remaining-tool-repair-01/one-bounded-technical-check",
+        "attempts": 1,
+        "actualResultReturnReadonlyReady": true,
+        "formalPointerClicked": false,
+        "deathReportPlayed": false,
+        "originalWindowMp4Sha256": "51fe3915e585939bd636fce71e1e7093dac0100ae86f33ba542ceab2ec5558c0",
+        "exactLatest7Restored": true,
+        "originalConsoleErrorsPreserved": 4,
+        "nativeDiagnosticReviewSha256": "b4793f3693ae7b40ad13e4a43351587b86ece5522049260e316a5c3d145f2e74",
+        "observedOperationBlocked": false,
+        "noFurtherTechnicalRetry": true
+      },
+      "singleFinalBatch": {
+        "plan": "tools/hero-system/completion/acceptance/TOTAL06-FINAL-SINGLE-BATCH-PLAN.json",
+        "selected": [
+          "B09",
+          "B12",
+          "Q06",
+          "Q07"
+        ],
+        "directReuse": 51,
+        "automaticRetryAllowed": false,
+        "startedGuard": "client/Library/GameCLI/HeroCompletion/remaining-tool-repair-01/user-final-single-batch-started.json",
+        "completed": true,
+        "output": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-173609-party-hero-completion-batch",
+        "rawQ06IncompletePreserved": true,
+        "offlineThreeSignaturesClosedQ06": true,
+        "noFurtherRuntimeOrRecording": true
+      },
+      "deliveryComplete": true,
+      "unityLeaseReturned": true,
+      "closedAtUtc": "2026-12-13T09:42:16.9087281Z",
+      "reviewedCaseCounts": {
+        "passed": 55,
+        "failed": 0,
+        "incomplete": 0,
+        "finalSelected": 4,
+        "directReuse": 51
+      },
+      "finalReview": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\VERDICT-TOTAL06.json",
+        "sha256": "58e7a56f6eec561c76c55d43efa71099a6b570181e4930c1c17e8d2e82091432"
+      },
+      "finalRestoration": {
+        "latestProtection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261213-093525Z-current-user-protected\\protection.json",
+        "typedAndCompleteNamespaceMirrorsExact": true,
+        "editor": {
+          "action": "status",
+          "isPlaying": false,
+          "isPaused": false,
+          "isPlayingOrWillChangePlaymode": false,
+          "respondedAtUtc": "2026-12-13T09:42:16.9087281Z"
+        },
+        "activeBackup": false,
+        "candidate": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HeroSystem\\completion\\candidate-total-05.json",
+          "sha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+          "fileCount": 9429,
+          "changed": []
+        }
+      },
+      "formalDeliverables": {
+        "DELIVERY.md": "bd1256485b028060224d8df56cca3d1497e2a916860a78508ef9ebf365dbe22e",
+        "MECHANISM-COVERAGE-TOTAL06.md": "2e70d985c05d5adf92807344ea8e7f3a14b683b2faaa7961034556771883eff9",
+        "MECHANISM-COVERAGE-TOTAL06.json": "1dfa1f3e92f47c2a1dbe70dbb72a843cbb2ab6ae4cae39f204d63588089dbadf",
+        "CONTRACTS.md": "1aa915abd8dc5b5219c16a5c566215f2ea58554cce70c4b6cf91a16ef85b209c"
+      }
+    }
+  ]
+}

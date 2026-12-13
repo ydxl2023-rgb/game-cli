@@ -1,0 +1,185 @@
+{
+  "reviewer": "final_media",
+  "round": 5,
+  "scope": "Focused actual method reads for original process/UI comparison; not full-source review or runtime acceptance",
+  "unityCalled": false,
+  "productWritten": false,
+  "drift": {
+    "status": "stale",
+    "files": 559,
+    "baselineRefreshed": false
+  },
+  "reads": [
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\HeroProxy.cs",
+      "sha256": "4c6e02cffe120fbeeef5b703363c6b7e1cada158acee4a5e6fafd617ae9355be",
+      "actualReadRange": "1008-1128: UpdateCallPool/RequestCallHeroInitData/RequestCallHero/RequestHeroCallRefresh"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\HeroData.cs",
+      "sha256": "10c7c127c9289a00d268453e6b213aaaa1fae786cdb364f4ebf55c11e53ba359",
+      "actualReadRange": "243-290: GetLevelExp/UpdateExp/UpdateLv"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\UIHeroCallMainView.cs",
+      "sha256": "10a477ef87a236df4b780cb9131d5917abaae8bb48fe4b45e4a4464df3745e30",
+      "actualReadRange": "175-514: Show/Hide/Refresh/OnSecond/first/again/change/refresh/level/info/FlyExp prefix"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\UICallHeroSpine.cs",
+      "sha256": "f3f148607abd3a7c81dfa53b5a7c8b4fcafbb6ac968cd646c7a55aea3318f7bd",
+      "actualReadRange": "full file: identity source model scaling/quality/gray/Destroy"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\UIHeroCallingView.cs",
+      "sha256": "87a50508226f407885834ebfe4d798dfda6a604464c52ea6621d9cfe236ac09a",
+      "actualReadRange": "full file: initialize/show/hide/Play/DoLooping"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\UIHeroCallResultView.cs",
+      "sha256": "b25c47bb302f4399b43c7f0213403b1fc67de3b1e85773db0018c88a3f17edff",
+      "actualReadRange": "full file: initialize/show/hide"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\UISkillDetailCom.cs",
+      "sha256": "952b202818e5942738424df2152fe51df741a07356d83e3c36433974b2d51116",
+      "actualReadRange": "full file: source href binding/chain/level description"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\UIUtils.cs",
+      "sha256": "58cfd98ebcbaa0de8716d2422710567e5eba80ef4a0a2e6fd7fb2db467fad03a",
+      "actualReadRange": "727-766: OnClickTxtDescLink"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Battle\\BattleCharacterEntity.cs",
+      "sha256": "50f276ac540a2a8f255cba1d4bbb5cc6e5879b38e530b2f34b6daea9a3c13b31",
+      "actualReadRange": "150-183,192-360,590-749: source Play selection,Attack timelines,FireBullets,PlayParticle"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Battle\\ChainLightningBullet.cs",
+      "sha256": "243872eac8b8e669a9216697b6b7bb8a9e4c6d8d3d777efca6823d83206718e6",
+      "actualReadRange": "full file: Fire/LoadParticle"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Battle\\BattleBuff.cs",
+      "sha256": "50321ca8517811e9bae1d21e65502cc3ad201541c99e0992cb282200525f16e6",
+      "actualReadRange": "full file: Init/OnAwake/Attach/Trigger/Destroy/LoadParticle"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Battle\\SpriteBuff.cs",
+      "sha256": "dde19490e0a8ea0ebb84f4ef7b90a59303a29aa2122498e43d51ec120e7e6b75",
+      "actualReadRange": "full file: Trigger"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Battle\\BattleScene.cs",
+      "sha256": "d72e12105be8cca6e2cdf6117be7d6a6dcd857a801c9cabb3eef085ffbda4d67",
+      "actualReadRange": "221-270: Action original Play and preload prefix"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Recruit\\UI\\UIRecruitCall.cs",
+      "sha256": "4ff7694c30b79cb799165c8dd92b453807058015e787584e2e01740ee0d9989d",
+      "actualReadRange": "380-449: candidate model/portrait ownership"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Recruit\\RecruitCallingView.cs",
+      "sha256": "abf35f55362450771202690346e540ee9aa368e726b2c5f043b7ae28ed31af44",
+      "actualReadRange": "210-264,444-526: quality render target lifecycle;CreateStage/CreateCamera/Release"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Editor\\MiniwowRecruitCompletionSetup.cs",
+      "sha256": "bcad8061b286d660af2f3805c47880f5059e39a7f954093917df87dfbacb4922",
+      "actualReadRange": "568-631: UpgradeCandidatePresentation"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Battle\\FightRuntime.cs",
+      "sha256": "5c968b73d850899f542692a51deb06a2205071ff5058420fb4b22f22e4f38866",
+      "actualReadRange": "1-200: load/ready/unload lifecycle and completion"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Battle\\BattleLaneView.cs",
+      "sha256": "26acf1ab91578d3fbc4c1b34b9c7010336ab8dd65c936c2ad2bd1f7c1b983459",
+      "actualReadRange": "680-884: hit/damage/completion/source animation/cast/sound/duration/hidden restore"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Battle\\BattleLaneEffects.cs",
+      "sha256": "1afd8745942e72f32c0df23da70cafc6734ccc70fb31b02fb2d89f13ccbbce7d",
+      "actualReadRange": "320-385,555-600: projectile scheduling/Lightning spawning"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\LocalPackages\\com.oathx.widget\\Runtime\\Metadata\\MetadataSyncFactory.cs",
+      "sha256": "50274df3e8202e2a7923029b4592b7734ba739e32416789df6639e95d052ab4c",
+      "actualReadRange": "301-379: SyncSprite load/hide/UnSync ownership"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Inn\\UI\\UIInn.cs",
+      "sha256": "6a818c8a50847cf481c244f170afec056bfed82ba42be1c5d3221a70d5eafe68",
+      "actualReadRange": "344-377: retained paid visits versus new WorldReady choices"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Blacksmith\\UI\\UIBlacksmith.cs",
+      "sha256": "f8122a9d233c3a9428aab8e77ada747100919f2310f938e585e3b551f384df51",
+      "actualReadRange": "247-272: retained accepted orders/current confirmation versus new WorldReady choices"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\UIHeroCallRefreshView.cs",
+      "sha256": "8f91f780ea3691dd77bfab7f0c5c9be185db97731ab2d3e409ea68cf38069da6",
+      "actualReadRange": "full file: original initialize/show/refresh/buttons/cleanup methods as applicable"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\UIHeroCallLevelView.cs",
+      "sha256": "4dc113e9d3e76535ab753855611fbefc9f359ac569337376aca9f8b061e3b02d",
+      "actualReadRange": "full file: original initialize/show/refresh/buttons/cleanup methods as applicable"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\UIHeroCallLvUpView.cs",
+      "sha256": "c59364bf3f892dd36728cd189f93856c5e2c217feab8b8848b481486320a0c7b",
+      "actualReadRange": "full file: original initialize/show/refresh/buttons/cleanup methods as applicable"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\UICommonDescBubble.cs",
+      "sha256": "a77fe38d730502f6c6f5c07a7de4bf0f105c205a9eebada642698c9b737a79a9",
+      "actualReadRange": "full file: original initialize/show/refresh/buttons/cleanup methods as applicable"
+    }
+  ],
+  "originalUi": [
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\extracted-resources\\assets\\data\\ui\\atlas\\hero\\hero_fui.bytes",
+      "sha256": "59b8019f98083562b67d299f2fbca6a8e47a0d27351223631031cf4eb456b182",
+      "actualRead": "Directly decoded original bytes using existing decode_ui.load_package/component. CallHeroSpine,CallChangeBtn,CallingHero,HeroCallMainPage,HeroCallingPage,SkillDetailCom,HeroDetailPage,HeroCallResultPage; focused geometry/relations/gears/controllers/transitions"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\extracted-resources\\assets\\data\\ui\\atlas\\common\\common_fui.bytes",
+      "sha256": "0224d5e27c5834aa0f0c72c6d5aeb031e75a800137bfc93734bae16229838202",
+      "actualRead": "Directly decoded original bytes using existing decode_ui.load_package/component. CommonDescBubble geometry/relations/text/arrow"
+    }
+  ],
+  "candidate": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HeroSystem\\completion\\candidate-total-05.json",
+    "sha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb"
+  },
+  "mediaStatus": "Awaiting only final closed original MP4 directory and exact cases from lease owner",
+  "conditionalReuseAudit": {
+    "basis": "Exact frozen manifests comparison for previously passed L02-L06 description/link/safe-area representatives; candidate LanguageConfig changed and must be treated separately from href source identity. This is not new media playback.",
+    "examinedFiles": 816,
+    "changedRelevant": [],
+    "unchangedPathHashListSha256": "5053532fe9c19aa2f160e85f021637e37eddc68eea7eddc9fe5f31e1b6e3fa53",
+    "unchangedRepresentativePaths": [
+      {
+        "path": "client/Assets/Scripts/Systems/Hero/UI/HeroDescriptionText.cs",
+        "sha256": "f9c01c2d06b203c9407ec519dc776e2833da5a306a09860518189f302222f767"
+      },
+      {
+        "path": "client/Assets/Scripts/Systems/Hero/UI/HeroDescriptionText.cs.meta",
+        "sha256": "9437db111a354fc356e353896e99b0ede507e8a02154823f7312029041dc36f7"
+      },
+      {
+        "path": "client/Assets/Scripts/Systems/Hero/UI/UIHero.cs",
+        "sha256": "8c31673ab28bb0b3834dfbc379b4070cd79f0798dc8191af95a87c3c59de45cb"
+      },
+      {
+        "path": "client/Assets/Scripts/Systems/Hero/UI/UIHero.cs.meta",
+        "sha256": "0040915cd56defb8007eebe49763e4bbafdfdd56d1362c9c9f7b1d42644cc673"
+      }
+    ]
+  }
+}

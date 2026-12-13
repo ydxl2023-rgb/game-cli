@@ -19,7 +19,9 @@ public enum BattleDeploymentStatus
     /// <summary>Identity or slot arrangement is invalid.</summary>
     InvalidFormation,
     /// <summary>A frozen battle currently owns the roster.</summary>
-    Busy
+    Busy,
+    /// <summary>Ownership exists but its actual battle resources are not ready.</summary>
+    ResourceUnavailable
 }
 
 /// <summary>Durable owned identity; lane is one-based and slot is zero-based.</summary>
@@ -100,7 +102,7 @@ public sealed class BattleDeploymentEntity
         foreach (var lane in Config.Excel.fightLaneConfig.Values.Where(row => row.StageID == stage)
             .OrderBy(row => row.Lane))
         {
-            if (IsEligible(saved, roster.Find(lane.HeroID)))
+            if (IsEligible(saved, roster.Find(lane.HeroID)) && HasResources(lane.HeroID))
                 result.slots.Add(new BattleDeploymentSlot { ownedHeroId = lane.HeroID, lane = lane.Lane });
         }
 
@@ -148,6 +150,9 @@ public sealed class BattleDeploymentEntity
 
             if (eligible && !IsEligible(saved, roster.Find(row.ownedHeroId)))
                 return BattleDeploymentStatus.Ineligible;
+
+            if (eligible && !HasResources(row.ownedHeroId))
+                return BattleDeploymentStatus.ResourceUnavailable;
         }
 
         return BattleDeploymentStatus.Unchanged;
@@ -178,6 +183,9 @@ public sealed class BattleDeploymentEntity
         {
             if (!IsEligible(saved, roster.Find(heroId)))
                 return BattleDeploymentStatus.Ineligible;
+
+            if (!HasResources(heroId))
+                return BattleDeploymentStatus.ResourceUnavailable;
 
             if (candidate.slots.Count >= Capacity(saved))
                 return BattleDeploymentStatus.Capacity;
@@ -216,7 +224,7 @@ public sealed class BattleDeploymentEntity
         if (capacity <= 0)
             return BattleDeploymentStatus.InvalidFormation;
 
-        var ids = roster.GetHeroIds().Where(id => IsEligible(saved, roster.Find(id)))
+        var ids = roster.GetHeroIds().Where(id => IsEligible(saved, roster.Find(id)) && HasResources(id))
             .OrderByDescending(id => BlacksmithEntity.CaptureAttributes(saved, id).power).ThenBy(id => id)
             .Take(Math.Min(capacity, laneCount * laneCapacity)).ToArray();
         var candidate = new BattleDeploymentSave();
@@ -296,9 +304,15 @@ public sealed class BattleDeploymentEntity
             && !HospitalEntity.IsServing(saved, hero.configurationId)
             && !(saved.explore.IsAway()
                 && Config.Excel.exploreJourneyConfig[saved.explore.journeyId].HeroID == hero.configurationId)
-            && !InnEntity.IsServing(saved, hero.configurationId)
-            && Config.Excel.fightModelConfig.ContainsKey(hero.configurationId)
-            && Config.Excel.blacksmithHeroConfig.ContainsKey(hero.configurationId);
+            && !InnEntity.IsServing(saved, hero.configurationId);
+    }
+
+    /// <summary>Checks the separately authored resource contract without changing ownership or health eligibility.</summary>
+    /// <param name="heroId">Actual hero identity.</param>
+    /// <returns>Whether its exact resources and combat configuration have been integrated.</returns>
+    public static bool HasResources(int heroId)
+    {
+        return HeroResources.BattleReady(heroId);
     }
 
     /// <summary>Copies only durable schema fields.</summary>

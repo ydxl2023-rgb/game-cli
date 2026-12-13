@@ -10,7 +10,10 @@ public enum BattleProjectileKind
     Curve,
 
     /// <summary>Original ScatteredBullet with per-target quadratic control points.</summary>
-    Scattered
+    Scattered,
+
+    /// <summary>Original ChainLightningBullet connecting selectors in their frozen order.</summary>
+    Lightning
 }
 
 /// <summary>Original quadratic bullet geometry, independent of numerical battle resolution.</summary>

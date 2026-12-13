@@ -85,6 +85,24 @@ namespace Config
         public string Portrait { get; private set; }
 
         /// <summary>
+        /// BodyPortrait
+        /// </summary>
+        [JsonProperty]
+        public string BodyPortrait { get; private set; }
+
+        /// <summary>
+        /// ChipIcon
+        /// </summary>
+        [JsonProperty]
+        public string ChipIcon { get; private set; }
+
+        /// <summary>
+        /// Limit
+        /// </summary>
+        [JsonProperty]
+        public bool Limit { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (HeroGrowth exists)

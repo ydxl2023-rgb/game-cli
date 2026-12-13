@@ -1,0 +1,89 @@
+{
+  "round": 6,
+  "name": "用户追加剩余范围 / 英雄总第6轮",
+  "userAuthorization": "那完整跑完啊",
+  "old04And05ReportsUnchanged": true,
+  "unityCalledDuringPreparation": false,
+  "roundStarted": false,
+  "candidate": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HeroSystem\\completion\\candidate-total-05.json",
+    "sha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb"
+  },
+  "selected": [
+    "B03",
+    "B08",
+    "B09",
+    "B10",
+    "B11",
+    "B12",
+    "Q05",
+    "Q06",
+    "Q07"
+  ],
+  "selectedCount": 9,
+  "reusedCount": 46,
+  "previous47PassedOneQ07Reexecuted": true,
+  "reuseResults": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL05.json",
+    "sha256": "7317f274c1c0af51d634acc1d52375cfe70deddeead59e8d0db7049c7b6f14a1"
+  },
+  "reuseCheckpoints": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\TOTAL06-REUSE-CHECKPOINTS.json",
+    "sha256": "a618f7dce74b5d13276dafe39fd166a81ea6f9590532dd905dff4b59cdf81b6a"
+  },
+  "observer": {
+    "dll": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HeroCompletion\\independent-observers\\round6-user-remaining-01\\CompletionReview.dll",
+    "sha256": "d0dbc731e3fd830ea251f000ce5ca64949cbda75652f3daf9f47a91a70b9ac0d",
+    "compile": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HeroCompletion\\independent-observers\\round6-user-remaining-01\\compile.json",
+    "compileSha256": "8866ed485a1b3b18aed27ab9af30103eb8d5b99e22be66308b843a2784a26ded"
+  },
+  "protection": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261213-080424Z-current-user-protected\\protection.json",
+    "sha256": "35a0f96f2e227aa493663583e91617a2e9dce1b80aaf29b39bbe79c066629182"
+  },
+  "mediaPrerequisite": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\MEDIA-PREREQUISITE-TOTAL06.json",
+    "sha256": "891b0fc34fbc0dd12dc32f7d331847b11174ad39571146277a0474f97801f0bb"
+  },
+  "controlFile": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HeroCompletion\\remaining-tool-repair-01\\control-total06.json",
+  "mediaReview": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\UI-DYNAMIC-TOTAL06.json",
+  "requiredSubcasesB03": [
+    "hospital-visible",
+    "hospital-restart",
+    "inn-visible",
+    "inn-restart",
+    "forge-independent"
+  ],
+  "nativeMediaGate": "Each closed native clip awaits candidate+manifest-bound independent media entry, maximum600seconds. Ordinary failed marks only this case/media and continues remaining clips/unrelated cases. Only sharedNativeBlock:true explicitly blocks later native dependency; pending/invalid may block because common prerequisite unconfirmed. Pending never auto-passes.",
+  "stopProtocol": "Atomic replace control JSON with stop:true/reason. RequestedStop unwinds driver and recorder finally, then mature protected restore_latest; no Ctrl+C/process kill.",
+  "repairList": [
+    "5 independent service branches; recorder/trace before real Home and resource-triggered 4s services",
+    "restart exact actual paid snapshot with original deadlines; record before Home resumes",
+    "forge independent of inn result; original pointers/real manufacture/real counter",
+    "3 original fixture masking nodes reset by root driver; original UpdateRoom/TickOutcome/ShowResult reused, short MP4 independently visible",
+    "candidate/manifest media failure inlet plus pendingMedia states",
+    "normal file stop and protected finally; no ffmpeg kill",
+    "R02/R11 only reference existing readonly corrections, no rerun"
+  ],
+  "priorToolAttempt": {
+    "output": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-155828-party-hero-completion-batch",
+    "status": "failed-tool-input-and-cleanup-reentry",
+    "rawUnchanged": true,
+    "planAtAttempt": {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HeroCompletion\\remaining-tool-repair-01\\TOTAL06-EXECUTION-PLAN-attempt155828.json",
+      "sha256": "60592a4872d3aebbf5c4a766202a55eb197b53deff1e1252497c8ca1f773a5ab"
+    }
+  },
+  "centralPythonRepairs": [
+    "Construct dispatch only for actual Resources.world && Resources.battle && formal ExploreDispatchHeroConfig intersection; ownership retained separately",
+    "Validate every staged dispatch before RestoreUser/Home; invalid shared tool input blocks remaining dependent service branches without further Home loads",
+    "after_case and root cleanup fallback share ONE verified temporary natural-final recovery, normal Login RestoreUser + mature full_restart clears cached HomeEntity; if that one recovery fails, safe original-user finally only"
+  ],
+  "pythonSourceSha256": {
+    "remaining_routes.py": "5f2299e7a0f1d1b66ba252009d404e5c84f4e941f58b659583efdf47cf3d00fe",
+    "suite.py": "ec08ac20faac40c8600c9605dd99e0db94f41f6a45bf3aa27aec95d8320d1ba6",
+    "run_batch.py": "c54bb0e14ccbf729dcf4b234a57c68b0a337b34c07b6fab7429ecd361a12c805",
+    "routes.py": "86b6160c486ed98a8ef38d1b99467f779f27d91571b24405ed5395c0cae8b1e2",
+    "acceptance_control.py": "2796b998e166557e7884b265f13b84bd574f2d31c5c6cd1a4a0c58ce5b03bf2a"
+  }
+}

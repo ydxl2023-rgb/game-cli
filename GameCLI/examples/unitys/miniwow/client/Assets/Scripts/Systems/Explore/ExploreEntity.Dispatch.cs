@@ -114,7 +114,12 @@ public sealed partial class ExploreEntity
                                     - consumed * 100 / hero.staminaCapacity);
 
                             if (hero.hunting != null)
+                            {
                                 next.healthPoints[hero.heroId] = hero.hunting.healthAfter;
+                                if (hero.hunting.experienceVersion > 0 && hero.hunting.heroId == hero.heroId
+                                    && hero.hunting.receiptId == receipt && hero.hunting.report.won)
+                                    HeroEntity.GrantExperience(next, hero.heroId, receipt, hero.hunting.experience);
+                            }
 
                             int type = completed.EventType;
                             next.explore.counts.TryGetValue(type, out long count);
@@ -285,6 +290,9 @@ public sealed partial class ExploreEntity
     /// <returns>Whether that hero is healthy and free of mutually exclusive services.</returns>
     private static bool Eligible(HomeVillageSave saved, int heroId)
     {
+        if (!HeroResources.WorldReady(heroId) || !HeroResources.BattleReady(heroId))
+            return false;
+
         if (InnEntity.IsVisiting(saved, heroId) || HospitalEntity.IsVisiting(saved, heroId)
             || GraveyardEntity.IsVisiting(saved, heroId))
             return false;

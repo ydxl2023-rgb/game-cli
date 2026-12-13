@@ -53,6 +53,10 @@ public sealed class FightReport
     /// <summary>Rules used to calculate this report.</summary>
     public int ruleVersion { get; set; }
 
+    /// <summary>Frozen local action-order policy, absent from reports created before speed ordering.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public int? orderVersion { get; set; }
+
     /// <summary>Number of victorious lanes.</summary>
     public int wins { get; set; }
 
@@ -204,6 +208,10 @@ public sealed class FightLane
 /// <summary>Battle-local identity, authored model and initial health.</summary>
 public sealed class FightParticipant
 {
+    /// <summary>Original base speed frozen only for the version-five action-order policy.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public int? speed { get; set; }
+
     /// <summary>Total star at entry, absent on enemies and earlier reports.</summary>
     [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
     public int? star
@@ -216,6 +224,7 @@ public sealed class FightParticipant
 
     /// <summary>Optional original revival choreography captured only for the current generic rule.</summary>
     [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    [JsonConverter(typeof(FightSnapshotConverter))]
     public Config.FightPlay rebirthPlayback { get; set; }
 
     /// <summary>Unique participant key within the battle.</summary>
@@ -330,6 +339,7 @@ public sealed class FightRevivePresentation
     public int instanceId { get; set; }
 
     /// <summary>Original configured choreography copied from the participant's frozen revival input.</summary>
+    [JsonConverter(typeof(FightSnapshotConverter))]
     public Config.FightPlay playback { get; set; }
 }
 
@@ -376,6 +386,7 @@ public sealed class FightAction
 {
     /// <summary>Original projectile path and timing snapshot; absent from previously recorded actions.</summary>
     [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    [JsonConverter(typeof(FightSnapshotConverter))]
     public Config.FightProjectile projectile { get; set; }
 
     /// <summary>Actual ordered cast selectors, independent of before-hit state effects and their beneficiaries.</summary>
@@ -394,6 +405,7 @@ public sealed class FightAction
     public int playId { get; set; }
 
     /// <summary>Choreography frozen with the action, independent of subsequently installed configuration.</summary>
+    [JsonConverter(typeof(FightSnapshotConverter))]
     public Config.FightPlay playback { get; set; }
 
     /// <summary>Actor performing this action.</summary>

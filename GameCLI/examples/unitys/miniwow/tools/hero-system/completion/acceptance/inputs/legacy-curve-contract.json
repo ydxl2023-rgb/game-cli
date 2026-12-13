@@ -1,0 +1,190 @@
+{
+  "declared": true,
+  "numericalBattleOrRewardClaimed": false,
+  "frame": 193,
+  "play": 30044,
+  "casterModel": 30006,
+  "casterAsset": "Assets/Data/Scenes/FirstBattle/moster_5_chailangren/Skeleton.asset",
+  "roomPath": "Assets/Data/Scenes/Battle/map_14.prefab",
+  "speed": 1,
+  "elapsed": 0.0,
+  "parentEnded": false,
+  "definition": {
+    "ID": 30044,
+    "BulletKind": 1,
+    "HitPosition": 0,
+    "HitPoint": 1,
+    "FireTimes": [
+      0.3
+    ],
+    "MoveTime": 0.4,
+    "TotalTime": 0.0,
+    "PointHMin": 0.2,
+    "PointHMax": 0.2,
+    "PointVMin": 0.3,
+    "PointVMax": 0.3,
+    "Rotate": true,
+    "Interval": 0.0,
+    "Reverse1": false,
+    "Reverse2": false,
+    "StartX": 0.0,
+    "StartY": 0.0,
+    "StartZ": 0.0,
+    "EndX": 0.0,
+    "EndY": 0.0,
+    "EndZ": 0.0
+  },
+  "models": [
+    {
+      "modelId": 30006,
+      "asset": "Assets/Data/Scenes/FirstBattle/moster_5_chailangren/Skeleton.asset",
+      "declaredPosition": [
+        -3.2,
+        -1.78,
+        -1.0
+      ],
+      "actor": -766124
+    },
+    {
+      "modelId": 125,
+      "asset": "Assets/Data/Scenes/Town/Spine/hero_20025/Skeleton.asset",
+      "declaredPosition": [
+        -5.2,
+        -1.78,
+        -1.0
+      ],
+      "actor": -766146
+    },
+    {
+      "modelId": 127,
+      "asset": "Assets/Data/Scenes/Town/Spine/hero_20027/Skeleton.asset",
+      "declaredPosition": [
+        -5.2,
+        -1.07999992,
+        -1.0
+      ],
+      "actor": -766168
+    }
+  ],
+  "effects": {
+    "buffs": [],
+    "frozenProjectiles": [
+      {
+        "definition": {
+          "ID": 30044,
+          "BulletKind": 1,
+          "HitPosition": 0,
+          "HitPoint": 1,
+          "FireTimes": [
+            0.3
+          ],
+          "MoveTime": 0.4,
+          "TotalTime": 0.0,
+          "PointHMin": 0.2,
+          "PointHMax": 0.2,
+          "PointVMin": 0.3,
+          "PointVMax": 0.3,
+          "Rotate": true,
+          "Interval": 0.0,
+          "Reverse1": false,
+          "Reverse2": false,
+          "StartX": 0.0,
+          "StartY": 0.0,
+          "StartZ": 0.0,
+          "EndX": 0.0,
+          "EndY": 0.0,
+          "EndZ": 0.0
+        },
+        "prefab": {
+          "instance": 214982,
+          "name": "ef_pre_gw_gongjian_zd_01",
+          "asset": "Assets/Data/Widgets/Battle/RecoveredSkills/ef_pre_gw_gongjian_zd_01.prefab"
+        },
+        "effect": null,
+        "fired": false,
+        "start": [
+          -3.2,
+          -1.78,
+          -1.0
+        ],
+        "end": [
+          -5.200012,
+          -1.2800293,
+          -1.0
+        ],
+        "control": [
+          -3.45001125,
+          -1.08000207,
+          -1.0
+        ],
+        "delay": 0.3,
+        "elapsed": 0.0,
+        "direction": -1
+      },
+      {
+        "definition": {
+          "ID": 30044,
+          "BulletKind": 1,
+          "HitPosition": 0,
+          "HitPoint": 1,
+          "FireTimes": [
+            0.3
+          ],
+          "MoveTime": 0.4,
+          "TotalTime": 0.0,
+          "PointHMin": 0.2,
+          "PointHMax": 0.2,
+          "PointVMin": 0.3,
+          "PointVMax": 0.3,
+          "Rotate": true,
+          "Interval": 0.0,
+          "Reverse1": false,
+          "Reverse2": false,
+          "StartX": 0.0,
+          "StartY": 0.0,
+          "StartZ": 0.0,
+          "EndX": 0.0,
+          "EndY": 0.0,
+          "EndZ": 0.0
+        },
+        "prefab": {
+          "instance": 214982,
+          "name": "ef_pre_gw_gongjian_zd_01",
+          "asset": "Assets/Data/Widgets/Battle/RecoveredSkills/ef_pre_gw_gongjian_zd_01.prefab"
+        },
+        "effect": null,
+        "fired": false,
+        "start": [
+          -3.2,
+          -1.78,
+          -1.0
+        ],
+        "end": [
+          -5.200012,
+          -0.5800171,
+          -1.0
+        ],
+        "control": [
+          -3.24000764,
+          -0.939999759,
+          -1.0
+        ],
+        "delay": 0.3,
+        "elapsed": 0.0,
+        "direction": -1
+      }
+    ]
+  },
+  "_frameContext": {
+    "ticket": "f1717662cecc48e7a93ca46db636ea76",
+    "complete": true,
+    "passed": true,
+    "domain": "MonoBehaviour.Update",
+    "frame": 193,
+    "width": 1080,
+    "height": 1920,
+    "finalFrame": 193,
+    "finalWidth": 1080,
+    "finalHeight": 1920
+  }
+}

@@ -275,6 +275,30 @@ public sealed class BattleLaneView : MonoBehaviour
     /// <summary>Whether the current cast effect has fired.</summary>
     private bool castPlayed;
 
+    /// <summary>Next original animation-array callback on the current action clock.</summary>
+    private int nextAnimation;
+
+    /// <summary>Cumulative start time of that next original animation.</summary>
+    private float nextAnimationTime;
+
+    /// <summary>Whether the original animation array has returned its living owner to idle.</summary>
+    private bool animationTimelineComplete;
+
+    /// <summary>Next original particle-array entry on the current action clock.</summary>
+    private int nextCastParticle;
+
+    /// <summary>Next original sound-array callback on the current action clock.</summary>
+    private int nextSound;
+
+    /// <summary>Renderer borrowed by the current original HideModel interval.</summary>
+    private MeshRenderer hiddenRenderer;
+
+    /// <summary>Renderer visibility before the current HideModel interval.</summary>
+    private bool hiddenRendererEnabled;
+
+    /// <summary>Whether the current original HideModel start callback has run.</summary>
+    private bool hidePlayed;
+
     /// <summary>Spine track awaited by the current action.</summary>
     private Spine.TrackEntry activeAttack;
 
@@ -552,7 +576,8 @@ public sealed class BattleLaneView : MonoBehaviour
                 string.Format(CommonText.Get(Config.Excel.TEXT_FIGHT_SKILL_NAME_FORMAT),
                     CommonText.Get(choreography.NameTextID)));
         var clip = striker.Skeleton.Data.FindAnimation(choreography.Clip);
-        if (clip != null && action.kind != FightActionKind.Buff)
+        if (clip != null && action.kind != FightActionKind.Buff
+            && (!useSourceEffects || choreography.AnimationClips == null || choreography.AnimationClips.Count == 0))
         {
             activeAttack = striker.AnimationState.SetAnimation(0, choreography.Clip, false);
             activeAttack.Complete += OnAttackComplete;
@@ -561,6 +586,12 @@ public sealed class BattleLaneView : MonoBehaviour
         nextImpact = 0;
         nextDamage = 0;
         castPlayed = false;
+        nextAnimation = 0;
+        nextAnimationTime = 0;
+        animationTimelineComplete = false;
+        nextCastParticle = 0;
+        nextSound = 0;
+        hidePlayed = false;
         sourceProjectilePlayed = false;
         if (action.projectile != null && action.kind != FightActionKind.Buff)
             QueueFrozenProjectiles();
@@ -615,6 +646,7 @@ public sealed class BattleLaneView : MonoBehaviour
         if (activeAttack != null)
             activeAttack.Complete -= OnAttackComplete;
         activeAttack = null;
+        RestoreHiddenModel();
         effects.Close();
     }
 
@@ -631,6 +663,21 @@ public sealed class BattleLaneView : MonoBehaviour
     private void AdvanceAction(float delta)
     {
         actionTime += delta;
+        AdvanceAnimationTimeline();
+        AdvanceCastTimeline();
+        AdvanceSoundTimeline();
+        if (useSourceEffects && playing.kind != FightActionKind.Buff && choreography.HideDuration > 0)
+        {
+            if (!hidePlayed && actionTime >= choreography.HideDelay)
+            {
+                hidePlayed = true;
+                hiddenRenderer = striker.GetComponent<MeshRenderer>();
+                hiddenRendererEnabled = hiddenRenderer.enabled;
+                hiddenRenderer.enabled = false;
+            }
+            if (hiddenRenderer && actionTime >= choreography.HideDelay + choreography.HideDuration)
+                RestoreHiddenModel();
+        }
         float castDelay = useSourceEffects ? choreography.SourceCastDelay : choreography.CastDelay;
         if (!castPlayed && actionTime >= castDelay)
         {
@@ -647,7 +694,9 @@ public sealed class BattleLaneView : MonoBehaviour
                     CommonText.Get(Config.Excel.TEXT_FIGHT_COMBO_BUFF));
                 effects.ShowCombo(striker.transform);
             }
-            if (playing.kind != FightActionKind.Buff)
+            if (playing.kind != FightActionKind.Buff
+                && (!useSourceEffects || choreography.CastParticleKeys == null
+                    || choreography.CastParticleKeys.Count == 0))
                 effects.PlayCast(choreography, useSourceEffects, from, to, playing.casterId > 0 ? 1 : -1);
         }
         if (useSourceEffects && playing.kind != FightActionKind.Buff && playing.projectile == null)
@@ -698,13 +747,14 @@ public sealed class BattleLaneView : MonoBehaviour
         }
         if (nextDamage < playing.effects.Count || activeAttack != null
             || playing.kind != FightActionKind.Buff
-                && actionTime < choreography.Duration + choreography.AdditionalTime)
+                && actionTime < ActionDuration())
             return;
         bool targetDied = playing.effects.Any(effect => effect.targets.Any(target => target.health == 0
             && (!playing.kind.HasValue || target.delta < 0)));
         roomPause = bossPresent ? formation.bossActionGap : formation.actionGap;
         if (targetDied)
             roomPause += .5f;
+        RestoreHiddenModel();
         effects.EndAction();
         playing = null;
         cursor++;
@@ -713,6 +763,111 @@ public sealed class BattleLaneView : MonoBehaviour
             roomPause = 0;
             CompleteEncounter(targetDied);
         }
+    }
+
+    /// <summary>Advances original animation callbacks by their configured cumulative durations.</summary>
+    /// <returns>Whether a source animation array belongs to the current non-Buff action.</returns>
+    private bool AdvanceAnimationTimeline()
+    {
+        if (!useSourceEffects || playing.kind == FightActionKind.Buff || choreography.AnimationClips == null
+            || choreography.AnimationClips.Count == 0)
+            return false;
+
+        if (choreography.AnimationClips.Count != choreography.AnimationDurations.Count)
+            throw new System.InvalidOperationException("Original animation names and durations must be paired.");
+
+        while (nextAnimation < choreography.AnimationClips.Count && actionTime >= nextAnimationTime)
+        {
+            if (!deadInstances.Contains(playing.casterId))
+                striker.AnimationState.SetAnimation(0, choreography.AnimationClips[nextAnimation], false);
+            nextAnimationTime += choreography.AnimationDurations[nextAnimation];
+            nextAnimation++;
+        }
+        if (!animationTimelineComplete && nextAnimation == choreography.AnimationClips.Count
+            && actionTime >= nextAnimationTime)
+        {
+            animationTimelineComplete = true;
+            if (!deadInstances.Contains(playing.casterId))
+                striker.AnimationState.SetAnimation(0, BattleLaneAnimationNames.idle, true);
+        }
+
+        return true;
+    }
+
+    /// <summary>Consumes original particle entries at their individual action-relative delays.</summary>
+    /// <returns>Whether the action has an original particle array.</returns>
+    private bool AdvanceCastTimeline()
+    {
+        if (!useSourceEffects || playing.kind == FightActionKind.Buff || choreography.CastParticleKeys == null
+            || choreography.CastParticleKeys.Count == 0)
+            return false;
+
+        int count = choreography.CastParticleKeys.Count;
+        if (choreography.CastDelays.Count != count || choreography.CastX.Count != count
+            || choreography.CastY.Count != count || choreography.CastZ.Count != count)
+            throw new System.InvalidOperationException("Original cast-particle arrays must retain matching lengths.");
+
+        while (nextCastParticle < count && actionTime >= choreography.CastDelays[nextCastParticle])
+        {
+            effects.PlayCastParticle(choreography.CastParticleKeys[nextCastParticle], Root(striker),
+                new Vector3(choreography.CastX[nextCastParticle], choreography.CastY[nextCastParticle],
+                    choreography.CastZ[nextCastParticle]), playing.casterId > 0 ? 1 : -1);
+            nextCastParticle++;
+        }
+
+        return true;
+    }
+
+    /// <summary>Reads the joined source animation, hide, particle and hit timeline plus its final tail.</summary>
+    /// <returns>Minimum action lifetime in battle seconds.</returns>
+    private float ActionDuration()
+    {
+        if (!useSourceEffects)
+            return choreography.Duration + choreography.AdditionalTime;
+
+        float duration = choreography.AnimationDurations != null && choreography.AnimationDurations.Count > 0
+            ? choreography.AnimationDurations.Sum() : choreography.Duration;
+        duration = Mathf.Max(duration, choreography.HideDelay + choreography.HideDuration);
+        if (choreography.CastDelays != null && choreography.CastDelays.Count > 0)
+            duration = Mathf.Max(duration, choreography.CastDelays.Max());
+        if (choreography.SoundDelays != null && choreography.SoundDelays.Count > 0)
+            duration = Mathf.Max(duration, choreography.SoundDelays.Max());
+        if (useSourceEffects && choreography.AnimationClips != null && choreography.AnimationClips.Count > 0
+            && playing.effects.Count > 0)
+            duration = Mathf.Max(duration, Enumerable.Range(0, playing.effects.Count).Max(ImpactTime)
+                + choreography.DamageDelay);
+
+        return duration + choreography.AdditionalTime;
+    }
+
+    /// <summary>Schedules original one-shot sounds on the same single-conversion action clock.</summary>
+    /// <returns>Whether this action contains an original sound array.</returns>
+    private bool AdvanceSoundTimeline()
+    {
+        if (!useSourceEffects || playing.kind == FightActionKind.Buff || choreography.SoundKeys == null
+            || choreography.SoundKeys.Count == 0)
+            return false;
+
+        int count = choreography.SoundKeys.Count;
+        if (choreography.SoundVolumes.Count != count || choreography.SoundDelays.Count != count)
+            throw new System.InvalidOperationException("Original sound keys, volumes and delays must be paired.");
+
+        while (nextSound < count && actionTime >= choreography.SoundDelays[nextSound])
+        {
+            effects.PlaySound(choreography.SoundKeys[nextSound], choreography.SoundVolumes[nextSound]);
+            nextSound++;
+        }
+
+        return true;
+    }
+
+    /// <summary>Releases only the renderer visibility borrowed by the current HideModel interval.</summary>
+    private void RestoreHiddenModel()
+    {
+        if (hiddenRenderer)
+            hiddenRenderer.enabled = hiddenRendererEnabled
+                && !(playing != null && playing.casterId < 0 && deadInstances.Contains(playing.casterId));
+        hiddenRenderer = null;
     }
 
     /// <summary>Consumes the optional original revival play before later recorded effects advance.</summary>

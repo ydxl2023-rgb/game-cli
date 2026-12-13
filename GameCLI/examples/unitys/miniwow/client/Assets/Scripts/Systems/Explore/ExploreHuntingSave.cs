@@ -13,6 +13,21 @@ public sealed class ExploreHuntingSave
     public int monsterId
     { get; set; }
 
+    /// <summary>Actual participant identity frozen before any later ownership or level changes.</summary>
+    [Newtonsoft.Json.JsonProperty(DefaultValueHandling = Newtonsoft.Json.DefaultValueHandling.Ignore)]
+    public int heroId
+    { get; set; }
+
+    /// <summary>Zero for historical frozen events that must never receive new experience.</summary>
+    [Newtonsoft.Json.JsonProperty(DefaultValueHandling = Newtonsoft.Json.DefaultValueHandling.Ignore)]
+    public int experienceVersion
+    { get; set; }
+
+    /// <summary>Experience frozen from the real monster or the explicitly approved zero-Exp rule.</summary>
+    [Newtonsoft.Json.JsonProperty(DefaultValueHandling = Newtonsoft.Json.DefaultValueHandling.Ignore)]
+    public long experience
+    { get; set; }
+
     /// <summary>Original-unit health before the accepted result.</summary>
     public long healthBefore
     { get; set; }
@@ -38,14 +53,17 @@ public sealed class ExploreHuntingSave
     { get; set; }
 
     /// <summary>Frozen approved local v3 rule, not a recovered server algorithm.</summary>
+    [Newtonsoft.Json.JsonConverter(typeof(FightSnapshotConverter))]
     public Config.FightRule rule
     { get; set; }
 
     /// <summary>Original hero action and skill inputs.</summary>
+    [Newtonsoft.Json.JsonConverter(typeof(FightSnapshotConverter))]
     public Config.FightModel heroModel
     { get; set; }
 
     /// <summary>Original monster attributes and actions.</summary>
+    [Newtonsoft.Json.JsonConverter(typeof(FightSnapshotConverter))]
     public Config.FightModel monsterModel
     { get; set; }
 

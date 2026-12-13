@@ -43,6 +43,24 @@ namespace Config
         public List<int> Values { get; private set; }
 
         /// <summary>
+        /// CostID
+        /// </summary>
+        [JsonProperty]
+        public int CostID { get; private set; }
+
+        /// <summary>
+        /// NeedBuildingType
+        /// </summary>
+        [JsonProperty]
+        public int NeedBuildingType { get; private set; }
+
+        /// <summary>
+        /// NeedBuildingLevel
+        /// </summary>
+        [JsonProperty]
+        public int NeedBuildingLevel { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (HeroLevel exists)

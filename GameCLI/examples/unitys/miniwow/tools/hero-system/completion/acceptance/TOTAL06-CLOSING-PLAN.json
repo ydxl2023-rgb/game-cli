@@ -1,0 +1,65 @@
+{
+  "round": 6,
+  "phase": "one concentrated closing of remaining actual consumers",
+  "userAuthorization": "那完整跑完啊",
+  "sameCandidate": true,
+  "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+  "selectedCases": [
+    "B03",
+    "B09",
+    "B10",
+    "B11",
+    "B12",
+    "Q06",
+    "Q07"
+  ],
+  "selectedCount": 7,
+  "directReusedCount": 48,
+  "priorSelectedCollection": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-160735-party-hero-completion-batch",
+  "priorToolFailedAttemptPreserved": "client/Library/GameCLI/MultiPartyBattle/acceptance/20261213-155828-party-hero-completion-batch",
+  "scope": {
+    "B03": [
+      "inn-visible",
+      "inn-restart",
+      "forge-independent"
+    ],
+    "B09": [
+      "actual-visible-hidden-close",
+      "first-real-lowHP152-hide-restoration-death"
+    ],
+    "B10": [
+      "actual161-lightning-root-and-inflight-close"
+    ],
+    "B11": [
+      "same-original-frozen-Curve-queue",
+      "same-original-frozen-Scattered-queue",
+      "actual-clip-schedule-PCM-DSP-listener-and-Stop"
+    ],
+    "B12": [
+      "original-result-Return-pointer",
+      "same-frozen-terminal-reopen"
+    ],
+    "Q06": [
+      "independent combined closure only"
+    ],
+    "Q07": [
+      "latest090207 complete7/typed/mirrors exact restore"
+    ]
+  },
+  "hospitalBothSubcasesReused": true,
+  "Q05Reused": true,
+  "B08Reused": true,
+  "B12FullTwoSpeedsAndActiveSpriteCloseReused": true,
+  "noProductSourceConfigAssetChanges": true,
+  "noNewRandomSeedOrOriginalFrozenQueueSampling": true,
+  "noRecordingBackendChange": true,
+  "runtimePassNotClaimed": true,
+  "files": {
+    "REVIEWED-CASES-TOTAL06-COLLECTION.json": "16b3e606ea6ea7d50d8d5a935da1eb4172dccc3fa0f5ae93d27e9ef929fcd5e3",
+    "CLOSING-REUSE-CHECKPOINTS.json": "dea29bcdda304f60661c90c579935c04cb34d8c2adf9e7fbc9d88e1ac847601d",
+    "closing_cases.py": "40c28369d2cf9c756fd65323a69549d9fedecf2a9fdc9645520958e9873f01ed"
+  },
+  "observer": "c5daba07c128c0490f2e5984468a1baf82d08e9d85e8ebb05dd31aeeb201890e",
+  "protection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261213-090207Z-current-user-protected\\protection.json",
+  "controlFile": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HeroCompletion\\remaining-tool-repair-01\\control-concentrated-closing.json"
+}

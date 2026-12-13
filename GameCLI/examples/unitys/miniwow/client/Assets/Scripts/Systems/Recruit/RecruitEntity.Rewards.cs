@@ -42,11 +42,19 @@ public sealed partial class RecruitEntity
         if (next.recruit.pendingCall == 0 || receiptId != next.recruit.pendingCallReceipt)
             return false;
 
+        if (next.recruit.pendingCallRuleVersion >= 3 && next.recruit.pendingCallNewHero
+            && next.recruit.pendingRewards.Any(result => result.callReceipt == receiptId))
+            return false;
+
         next.recruit.pendingCall = 0;
         next.recruit.pendingCallReceipt = string.Empty;
         next.recruit.pendingCallNewHero = false;
         next.recruit.pendingCallFragments = 0;
         next.recruit.pendingCallRuleVersion = 0;
+        next.recruit.pendingCallCandidates = Array.Empty<int>();
+        next.recruit.pendingCallMultiplier = 0;
+        next.recruit.pendingCallLevelBefore = 0;
+        next.recruit.pendingCallLevelAfter = 0;
 
         return true;
     }
@@ -55,11 +63,13 @@ public sealed partial class RecruitEntity
     /// <param name="next">Candidate committed by the village.</param>
     /// <param name="taskId">Displayed task receipt.</param>
     /// <param name="itemId">Displayed activation item.</param>
+    /// <param name="callReceipt">Stable call presentation identity, or empty for a task-owned result.</param>
     /// <returns>Whether the first queued reward matched and was removed.</returns>
-    public static bool AcknowledgeReward(HomeVillageSave next, int taskId, int itemId)
+    public static bool AcknowledgeReward(HomeVillageSave next, int taskId, int itemId, string callReceipt = "")
     {
         var pending = next.recruit.pendingRewards.FirstOrDefault();
-        if (pending == null || pending.taskId != taskId || pending.itemId != itemId)
+        if (pending == null || pending.taskId != taskId || pending.itemId != itemId
+            || pending.callReceipt != callReceipt)
             return false;
 
         next.recruit.pendingRewards.RemoveAt(0);

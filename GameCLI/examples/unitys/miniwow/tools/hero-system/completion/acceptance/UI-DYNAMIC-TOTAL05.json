@@ -1,0 +1,121 @@
+{
+  "reviewer": "final_media",
+  "round": 5,
+  "status": "failed",
+  "passed": false,
+  "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+  "report": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\UI-DYNAMIC-TOTAL05.md",
+    "sha256": "ec0ff7ec7711a2b4e1abd0a52de93d8d5bf243ad0907d24788456ce7382cceda"
+  },
+  "sourceReads": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\UI-DYNAMIC-TOTAL05-SOURCES.json",
+    "sha256": "b78fc3d74f4f1c698e50d3f04e17c34000b9077c13a061cbaa359ec72796139c"
+  },
+  "reused": {
+    "cases": [
+      "L02",
+      "L03",
+      "L04",
+      "L05",
+      "L06"
+    ],
+    "basis": "Exact 04/05 Hero/Common-related816 frozen path hashes unchanged; prior signed visible representatives only; LanguageConfig change separately limited",
+    "report": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\UI-DYNAMIC-TOTAL04.md"
+  },
+  "defects": [],
+  "blocked": [
+    {
+      "id": "B08-native-visual",
+      "reason": "Both original speed videos contain only Login/Loading, despite scalar visible precondition pass; root cause unconfirmed, not classified as product defect"
+    },
+    {
+      "id": "B09/B10-native-visual",
+      "reason": "Same visibility precondition not established; queuedB09 retained raw, B10 interrupted. No visible Hide/Lightning/cleanup signature from internal states"
+    }
+  ],
+  "incomplete": [
+    {
+      "id": "B03-hospital-feedback",
+      "reason": "Same paid visit restored HP712to1425; no identifiable+713 original visible feedback PTS"
+    },
+    {
+      "id": "B03-inn-recovery",
+      "reason": "Entry/payment visible; helper missed short Dining window and waited NoFood; no complete same-visit restart/recovery signature"
+    },
+    {
+      "id": "B03-forge",
+      "reason": "Serial forge consumer never reached; unrun"
+    },
+    {
+      "id": "B11/B12",
+      "reason": "Not executed after stop; original projectiles,157delegate/sprite/replay/audioSource cleanup unverified"
+    },
+    {
+      "id": "B10-capture",
+      "reason": "Original process terminated without finally; capture.json remains recording, exit unknown, no closed manifest; excluded"
+    },
+    {
+      "id": "post-stop-Q-business",
+      "reason": "Not run; final cleanupQ07 evidence registered separately"
+    }
+  ],
+  "unityCalled": false,
+  "productWritten": false,
+  "newCaptureRequested": false,
+  "extraRoundAuthorized": false,
+  "uniqueOutput": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-144432-party-hero-completion-batch",
+  "roundStartUtc": "2026-12-13T06:44:53.148903+00:00",
+  "candidateBefore": {
+    "fileCount": 9429,
+    "changed": [],
+    "sha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb"
+  },
+  "mediaIndex": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-144432-party-hero-completion-batch\\media-analysis\\independent-media-index.json",
+    "sha256": "b6a807237525de746ddba365f4bbd45b262520cbf18bb1e21a8c58582d350614",
+    "closedVideos": 40,
+    "visuallyReadVideos": 30,
+    "analysisFiles": 136,
+    "interruptedUnaccepted": 1,
+    "visualAndTimeEvidenceFiles": 106,
+    "cacheMetadataFiles": 30
+  },
+  "closed": true,
+  "visualCoverageStatus": "incomplete",
+  "confirmedNewProductVisualDefects": 0,
+  "passedRepresentatives": [
+    "UI04-01-main-candidate-proportion/top-labels",
+    "UI04-02-single-line-abandon",
+    "UI04-03-real-visible-expiry-no-opaque-white",
+    "R03/R05/R06/R07/R09/R10/R12-actual-visible-representatives",
+    "T02/T06/T07-actual-visible-representatives",
+    "E01-real-14th-win/E09-own129-level2-detail-new-battle-return",
+    "B02-own145-deploy-map-gather-HUD-skill-settle-return",
+    "B03-own145-exploration-return/inn-entry-visible-coin-flow"
+  ],
+  "toolIssues": [
+    "R02 legacy expected assertion preserved separately from visible restoration",
+    "R11 plan reason does not match detached rejection handler; noR11MP4 exists",
+    "B03 Dining wait missed short actual window",
+    "Scalar native visible assertion did not establish actual GameView playback",
+    "Queued shared-dependent B09/B10 proceeded after known visibility gap; root-directed stop",
+    "Ctrl+C ended original exec without finally; same-output cleanup only, no newPlay"
+  ],
+  "restoration": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-144432-party-hero-completion-batch\\Q07-actual-post-restore.json",
+    "sha256": "1772d8d206bf95883d057b1a39c1a370f02a665801c3867d5eaaaf1c1ca8fa6a",
+    "utc": "2026-12-13T07:14:46.3488537Z",
+    "stopped": true,
+    "unpaused": true,
+    "activeBackup": false,
+    "typedAndCompleteNamespaceMirrorsExact": true,
+    "candidateFiles": 9429,
+    "candidateChanged": [],
+    "boundary": "Read-only registration of independent operator cleanup evidence; reviewer never operated Unity or user archive"
+  },
+  "interruptionControl": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-144432-party-hero-completion-batch\\interruption-control.json",
+    "sha256": "6cb3fab832ee0feabede943b268f5e2de4566fdf566df2ebf0d6ee508dcfa9d3"
+  }
+}

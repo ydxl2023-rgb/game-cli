@@ -1,0 +1,164 @@
+{
+  "passed": true,
+  "signature": "independent-source-and-conventions-only",
+  "reviewer": "independent_review",
+  "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+  "candidateFileCount": 9429,
+  "runtimeOrMediaPassedByThisSignature": false,
+  "unityCalledByThisReview": false,
+  "priorScopedSignature": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\CONVENTIONS-TOTAL05.json",
+    "sha256": "03e78baadef209591edb57ece84dee511e5cc41540a381b3c10e5e550456dc2d"
+  },
+  "priorActualSourceHashesAllExact": true,
+  "priorActualSourceChecks": [
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Editor\\MiniwowHeroResourcesSetup.cs",
+      "expectedSha256": "bb8d55177a3b2182208b255d4109801c36587a80dbd9c8035463d16633953674",
+      "actualSha256": "bb8d55177a3b2182208b255d4109801c36587a80dbd9c8035463d16633953674"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Editor\\MiniwowRecruitCompletionSetup.cs",
+      "expectedSha256": "bcad8061b286d660af2f3805c47880f5059e39a7f954093917df87dfbacb4922",
+      "actualSha256": "bcad8061b286d660af2f3805c47880f5059e39a7f954093917df87dfbacb4922"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Config\\language\\LanguageConfig.cs",
+      "expectedSha256": "9985b2b4d05b627988614b5a6915ba8a4c7506cc6d58b69afec3336d78cf0e5a",
+      "actualSha256": "9985b2b4d05b627988614b5a6915ba8a4c7506cc6d58b69afec3336d78cf0e5a"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Blacksmith\\UI\\UIBlacksmith.cs",
+      "expectedSha256": "f8122a9d233c3a9428aab8e77ada747100919f2310f938e585e3b551f384df51",
+      "actualSha256": "f8122a9d233c3a9428aab8e77ada747100919f2310f938e585e3b551f384df51"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Inn\\UI\\UIInn.cs",
+      "expectedSha256": "6a818c8a50847cf481c244f170afec056bfed82ba42be1c5d3221a70d5eafe68",
+      "actualSha256": "6a818c8a50847cf481c244f170afec056bfed82ba42be1c5d3221a70d5eafe68"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Recruit\\RecruitCallingView.cs",
+      "expectedSha256": "abf35f55362450771202690346e540ee9aa368e726b2c5f043b7ae28ed31af44",
+      "actualSha256": "abf35f55362450771202690346e540ee9aa368e726b2c5f043b7ae28ed31af44"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Recruit\\UI\\UIRecruitCall.cs",
+      "expectedSha256": "4ff7694c30b79cb799165c8dd92b453807058015e787584e2e01740ee0d9989d",
+      "actualSha256": "4ff7694c30b79cb799165c8dd92b453807058015e787584e2e01740ee0d9989d"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\SOURCE-READS.json",
+      "expectedSha256": "4b619260ab825ef4245eb5cb20871168da5626e0df1d8165adf66c07a9ca8dfe",
+      "actualSha256": "4b619260ab825ef4245eb5cb20871168da5626e0df1d8165adf66c07a9ca8dfe"
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\ORIGINAL-UI-READS.json",
+      "expectedSha256": "583bfc2673c91d0acc43d431c2f3498af33e4626012271e0ac9d0690dcb93863",
+      "actualSha256": "583bfc2673c91d0acc43d431c2f3498af33e4626012271e0ac9d0690dcb93863"
+    }
+  ],
+  "additionalActualSourceReads": [
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Battle\\BattleLaneView.cs",
+      "sha256": "26acf1ab91578d3fbc4c1b34b9c7010336ab8dd65c936c2ad2bd1f7c1b983459",
+      "actualMethodsRead": [
+        "AdvanceAction663-759",
+        "AdvanceAnimationTimeline770-794",
+        "AdvanceCastTimeline799-819",
+        "ActionDuration823-840",
+        "AdvanceSoundTimeline845-861",
+        "RestoreHiddenModel865-870",
+        "Apply1116-1193",
+        "StartWave1406-1456",
+        "Close625-650"
+      ]
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Battle\\BattleLaneEffects.cs",
+      "sha256": "1afd8745942e72f32c0df23da70cafc6734ccc70fb31b02fb2d89f13ccbbce7d",
+      "actualMethodsRead": [
+        "PlayCastParticle250-265",
+        "PlaySound272-283",
+        "QueueProjectiles325-371",
+        "AdvanceFrozenProjectiles557-625",
+        "Close541-552"
+      ]
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Battle\\FightResolver.Mechanics.cs",
+      "sha256": "48403e0db55c0c5fb7af95d227c40cfabcae800b0607470021a58f6ecb27eda6",
+      "actualMethodsRead": [
+        "MechanicsAction250-258",
+        "CastMechanicsSkill278-305",
+        "FreezeSelectors265-270"
+      ]
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Home\\HomeEquipmentPurchaseRuntime.cs",
+      "sha256": "1763bc6ff77ec3aee902363e0a5b2ee731997dbdeec6244df3b4531db46ba312",
+      "actualMethodsRead": [
+        "Tick103-197 actualarrival/.5commit/2wait"
+      ]
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Home\\Scene\\HomeEquipmentPurchaseView.cs",
+      "sha256": "26235ce37d4fad8812979b008246d738c5cebbdda323246dcb028f88709b090d",
+      "actualMethodsRead": [
+        "LateUpdate307-329 attributes2s/equipment4s/cleanup"
+      ]
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Assets\\Scripts\\Systems\\Inn\\InnEntity.cs",
+      "sha256": "00520e4dea08df961beafed11b839eccb1ab7f28283469b3cdb74724b374fabe",
+      "actualMethodsRead": [
+        "ReadPower179-194 actualprimaryenergy versusdispatch"
+      ]
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Battle\\BattleCharacterEntity.cs",
+      "sha256": "50f276ac540a2a8f255cba1d4bbb5cc6e5879b38e530b2f34b6daea9a3c13b31",
+      "actualMethodsRead": [
+        "Attack231-265 originalanimationjoinedhide"
+      ]
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Battle\\ChainLightningBullet.cs",
+      "sha256": "243872eac8b8e669a9216697b6b7bb8a9e4c6d8d3d777efca6823d83206718e6",
+      "actualMethodsRead": [
+        "Fire58-92/LoadParticle96-110 originalpreviousendpoint/angle/length"
+      ]
+    }
+  ],
+  "mechanismReview": [
+    "Originalcumulativeanimationcallbacks/sourceCastDelays/Sounddelays port ontoexistinglaneclock; actualduration includesjoinedtimelines/tail; no separate numericaleffects inrenderer.",
+    "Lightning actualpreviousendpoint→nexttarget queue, sourceFire/EjectTime, length/angle; oldCurve/Scattered exactfrozenqueues replaycurrentconsumer withoutRandom.",
+    "Hide changesrenderer only; realdeath fromactualresolver, deadanimation guardedagainstidle; actualClose restores borrowedrenderer beforeownerrelease; actualalliedActors reusedacrossrounds.",
+    "Paidservices shareactualvillage/actor13/own145model; existingpaidstart/end authoritative acrossrestart; equipmentcounter actualroutearrival andoriginalcommit/wait/feedback consumers.",
+    "Delegationselects realchild usingexistingattempt flow beforedeepfreezing playback/projectile/selectors; isolatedreplayusesexactfrozenreport anddoesnotreselect/reward."
+  ],
+  "scopeLimits": [
+    "Reuseprioractualsource/FUI/assetidentity evidence forunchangedfrozencandidate; not a claim all337files manuallyread.",
+    "Pureacceptancetool repairs andtechnicaldomain diagnostic are separatelyrecorded anddo not alterproductsources/Assets/Excel.",
+    "SourceDrift stale snapshot remainsraw andwasnot --write refreshed; do not treat inventory/driftcount as fullmanualsource review.",
+    "Formalfunction/media/Console/safefreshrestore requireactualfinalrecords, independentofthissource signature."
+  ],
+  "productSourceDifferences": [
+    {
+      "area": "Recruitment",
+      "original": "Original HeroCallMain model223x360, Calling count controller, raw quality effects and 原换一批 label",
+      "current": "One source UI→camera/pixel scale applied to skeleton child only; ordinary UI mounts remain one; owned candidate GameObjects explicitly activated/deactivated; RawImages disabled before release and textures cleared; no pool RNG/economy/receipt changes. Dynamic visual correctness awaits final media."
+    },
+    {
+      "area": "World/service choices",
+      "original": "Existing actual actors and ownedHero service requests; previously paid deadlines remain authoritative",
+      "current": "Inn choices WorldReady OR existing unfinished visit; Blacksmith WorldReady OR pending order OR current equipment confirmation selection. No second wallet, actor, reward source or new paid deadline."
+    },
+    {
+      "area": "Native resources",
+      "original": "Actual parallel key/reference arrays consumed by Array.IndexOf; actual originals per hero",
+      "current": "Key appends preserve old arrays. Business145 service mounts point to actual configured actor13. Isolated eight native identities gain own portraits/models/basic/active dependencies; no added natural ownership or business resource qualification for other representatives."
+    }
+  ],
+  "originalRawAndOld069Untouched": "Verified8historicalhashes independently in173609/independent-historical-integrity.json; no backwardrewrite."
+}

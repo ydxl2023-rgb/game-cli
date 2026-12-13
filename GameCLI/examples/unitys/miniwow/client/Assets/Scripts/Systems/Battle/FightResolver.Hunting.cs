@@ -17,6 +17,9 @@ public static partial class FightResolver
         if (inputs.rule.Version != 3 || HeroEntity.ReadHealth(saved, heroId) <= 0)
             throw new InvalidOperationException("Hunting requires the approved v3 rule and a living actual owner.");
 
+        if (inputs.rule.OrderVersion != 0 && inputs.rule.OrderVersion != 5)
+            throw new InvalidOperationException("Unsupported local hunting action-order version.");
+
         var hero = new HeroEntity(saved, heroId);
         var ally = CreateAlly(hero, 0, new[] { heroId }, inputs);
         hero.Destroy();
@@ -30,6 +33,7 @@ public static partial class FightResolver
             stageId = definition.ID,
             mode = FightMode.Hunting,
             ruleVersion = inputs.rule.Version,
+            orderVersion = inputs.rule.OrderVersion > 0 ? (int?)inputs.rule.OrderVersion : null,
             formatVersion = inputs.skills.Count > 0 ? 6 : 5,
             lanes = 1
         };
@@ -63,9 +67,14 @@ public static partial class FightResolver
             if (inputs.skills.Count > 0 && index == 0)
                 PrepareMechanics(allies, enemies, round, lane, definition.ID, inputs, ref randomState);
 
-            TakeTurn(ally, allies, enemies, round, lane, definition.ID, 1, inputs, false, ref randomState);
-            if (enemy.health > 0 && ally.health > 0)
-                TakeTurn(enemy, enemies, allies, round, lane, definition.ID, 1, inputs, false, ref randomState);
+            var ordered = OrderParticipants(allies, enemies, round, lane, definition.ID, inputs, randomState);
+            foreach (var actor in ordered)
+            {
+                var own = actor.participant.ownedHeroId > 0 ? allies : enemies;
+                var opponents = actor.participant.ownedHeroId > 0 ? enemies : allies;
+                if (actor.health > 0 && ally.health > 0 && enemy.health > 0)
+                    TakeTurn(actor, own, opponents, round, lane, definition.ID, 1, inputs, false, ref randomState);
+            }
         }
 
         if (inputs.skills.Count > 0 && encounter.rounds.Count > 0)
@@ -86,6 +95,10 @@ public static partial class FightResolver
             receiptId = receiptId,
             eventId = definition.ID,
             monsterId = definition.MonsterID,
+            heroId = heroId,
+            experienceVersion = Config.Excel.heroGrowthSettingConfig[1].HuntingExperienceVersion,
+            experience = report.won ? definition.MonsterExp > 0 ? definition.MonsterExp
+                : Config.Excel.heroGrowthSettingConfig[1].ZeroMonsterExperience : 0,
             healthBefore = before,
             maxHealth = maximum,
             healthAfter = after,

@@ -1,0 +1,59 @@
+{
+  "reviewer": "completion06_media",
+  "round": 6,
+  "scope": "Root tool short-chain actual visible playback prerequisite only; formal case acceptance has not started",
+  "status": "passed",
+  "passed": true,
+  "actualPlaybackVisible": true,
+  "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+  "manifest": {
+    "path": "client/Library/GameCLI/HeroSystem/completion/user-completion-tool-preflight/same-report-manifest.json",
+    "sha256": "f4266c3a30d29199d579434051c35d5b6d40b9bcbfa21257a4eb8e6a88c8e8e3"
+  },
+  "video": {
+    "path": "client/Library/GameCLI/HeroSystem/completion/user-completion-tool-preflight/same-report-window-video/capture.mp4",
+    "sha256": "2cec7982e2c4293a5df72ebfd2715237e16ea394f249117f14584c793746f15b",
+    "captureKind": "window-video",
+    "status": "closed",
+    "decodeExit": 0,
+    "captureExit": 0,
+    "width": 442,
+    "height": 786,
+    "durationSeconds": 10.589469
+  },
+  "visibleObservations": [
+    {"ptsSeconds": 2.300, "observation": "Login illustration gives way to the actual three-lane battle presentation", "evidence": "timeline-atlas-01.jpg#04"},
+    {"startPtsSeconds": 3.100, "endPtsSeconds": 6.658, "observation": "Three lane rooms, actual character models, portrait/health HUD and advancing attack poses are visible; fixture identity 132/155 is limited to the associated prepared/native mapping", "evidence": "event-atlas-0003100-0006700ms.jpg#01-16"},
+    {"startPtsSeconds": 5.235, "endPtsSeconds": 5.947, "observation": "Middle lane black smoke and green feedback appear during advancing combat", "evidence": "event-atlas-0003100-0006700ms.jpg#10-13"},
+    {"ptsSeconds": 10.506, "observation": "Short-chain teardown returns to the loading illustration; no battle completion claim", "evidence": "timeline-atlas-01.jpg#23"}
+  ],
+  "analysis": {
+    "method": "Existing analyze-video scan quick/ui-motion followed by inspect 3.1-6.7 seconds; no extracted full frames",
+    "evidenceDirectory": "D:/sv_client/game-cli/.ai-debug/video-analysis/mw070-total06-preflight/quick",
+    "readArtifacts": ["timeline-atlas-01.jpg", "timeline-atlas-01.txt", "event-atlas-0003100-0006700ms.jpg", "event-atlas-0003100-0006700ms.txt"]
+  },
+  "notSigned": [
+    "B08 or any formal case passed/complete",
+    "Exact animation-array sequencing, dual particle timing, all native mechanics, speed equivalence, outcome or resource cleanup",
+    "Natural entry, ownership acquisition, rewards, persistent accounting or the full player chain",
+    "Audio listening quality"
+  ],
+  "restorationReferences": {
+    "directory": "client/Library/GameCLI/HeroSystem/completion/user-completion-tool-preflight",
+    "summary": "restoration-summary.json",
+    "exactNamespaceRestored": true,
+    "activeBackup": false,
+    "source": "client/Library/GameCLI/HospitalSystem/20261213-074257Z-current-user-protected/protection.json",
+    "typedReadback": "typed-restored.json",
+    "namespaceReadback": "full-native-namespace-restored.json",
+    "finalEditor": "final-editor.json",
+    "isPlaying": false,
+    "isPaused": false,
+    "finalErrorConsole": "final-console.json",
+    "errorCount": 0,
+    "boundary": "Read-only reference to the root tool's recorded restoration; this reviewer did not operate Unity or restore user data"
+  },
+  "unityOperatedByReviewer": false,
+  "productModifiedByReviewer": false,
+  "oldReportsModified": false
+}

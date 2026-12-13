@@ -23,6 +23,19 @@ public sealed class RecruitCallDoor : MonoBehaviour
     /// <summary>Owned source entrance timeline.</summary>
     private Coroutine reveal;
 
+    /// <summary>Replays the original full door when an accepted refresh replaces the candidate pool.</summary>
+    public void PlayReplacement()
+    {
+        gameObject.SetActive(true);
+        if (reveal != null)
+            StopCoroutine(reveal);
+
+        inputMask.SetActive(true);
+        graphic.Initialize(false);
+        var track = graphic.AnimationState.SetAnimation(0, RecruitCallDoorAnimationNames.entrance, false);
+        reveal = StartCoroutine(Reveal(track.Animation.Duration));
+    }
+
     /// <summary>Starts the source first-view entrance rather than leaving its closed setup pose on screen.</summary>
     private void OnEnable()
     {

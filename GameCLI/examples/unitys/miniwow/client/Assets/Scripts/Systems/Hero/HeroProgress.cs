@@ -28,6 +28,25 @@ public sealed class HeroReceipt
     public int general { get; set; }
 }
 
+/// <summary>Experience credited once from an actual completed activity.</summary>
+public sealed class HeroExperienceReceipt
+{
+    /// <summary>Actual participant receiving the experience.</summary>
+    public int heroId { get; set; }
+
+    /// <summary>Experience supplied by the activity before the global maximum cap.</summary>
+    public long amount { get; set; }
+
+    /// <summary>Experience actually retained after the maximum cap.</summary>
+    public long credited { get; set; }
+
+    /// <summary>Level before applying this source.</summary>
+    public int previousLevel { get; set; }
+
+    /// <summary>Level after applying this source and current legal gates.</summary>
+    public int level { get; set; }
+}
+
 /// <summary>Resolves the same growth for village services and newly frozen encounters.</summary>
 public sealed partial class HeroEntity
 {
@@ -66,6 +85,32 @@ public sealed partial class HeroEntity
         return Excel.heroSkillMapConfig[heroId * 1000 + star].Skills.ToArray();
     }
 
+    /// <summary>Reads the current settlement limit without lowering an existing owner's level.</summary>
+    /// <param name="saved">Current village candidate.</param>
+    /// <param name="heroId">Actual growth identity.</param>
+    /// <returns>Current legal level ceiling.</returns>
+    public static int ReadLevelLimit(HomeVillageSave saved, int heroId)
+    {
+        var hero = Excel.heroGrowthConfig[heroId];
+        int settlementLevel = Math.Max(1, saved.settlementLevel);
+
+        return Math.Min(hero.MaxLevel, Excel.homeSettlementConfig[settlementLevel].HeroMaxLevel);
+    }
+
+    /// <summary>Checks the original current-row building prerequisite before crossing its threshold.</summary>
+    /// <param name="saved">Current village candidate.</param>
+    /// <param name="row">Current level's original requirement.</param>
+    /// <returns>Whether the original configured building requirement has actually been met.</returns>
+    public static bool MeetsLevelBuilding(HomeVillageSave saved, HeroLevel row)
+    {
+        if (row.NeedBuildingType == Excel.heroGrowthSettingConfig[1].NeedBuildingVillageType)
+            return Math.Max(1, saved.settlementLevel) >= row.NeedBuildingLevel;
+
+        return row.NeedBuildingType == 0 || row.NeedBuildingLevel <= 0
+            || saved.buildings.TryGetValue(row.NeedBuildingType, out int actual)
+                && actual >= row.NeedBuildingLevel;
+    }
+
     /// <summary>Applies the mapped total attribute addition once to base plus equipment.</summary>
     /// <param name="heroId">Hero configuration identity.</param>
     /// <param name="level">Level in the original level group.</param>
@@ -84,6 +129,56 @@ public sealed partial class HeroEntity
             : attributeId == 4107 ? bonus.Armor : 0;
 
         return checked((int)(value * (1.0 + points / 10000.0)));
+    }
+
+    /// <summary>Credits a validated source on the caller's existing atomic village transaction.</summary>
+    /// <param name="saved">Detached candidate committed by the activity owner.</param>
+    /// <param name="heroId">Actual participating owner.</param>
+    /// <param name="sourceId">Permanent activity receipt, stable across retries and presentation.</param>
+    /// <param name="amount">Positive experience provided by that activity's actual result.</param>
+    /// <returns>Whether this source was newly accepted.</returns>
+    internal static bool GrantExperience(HomeVillageSave saved, int heroId, string sourceId, long amount)
+    {
+        if (amount <= 0 || string.IsNullOrEmpty(sourceId) || !saved.growth.TryGetValue(heroId, out var progress)
+            || heroId != saved.heroId && !saved.recruit.heroes.Contains(heroId))
+            return false;
+
+        string key = heroId + ":" + sourceId;
+        if (saved.heroExperienceReceipts.ContainsKey(key))
+            return false;
+
+        var hero = Excel.heroGrowthConfig[heroId];
+        long ceiling = Excel.heroLevelConfig[hero.LevelGroup * 1000 + hero.MaxLevel - 1].CostValue;
+        long available = Math.Max(0, ceiling - progress.exp);
+        long credited = Math.Min(available, amount);
+        int previousLevel = progress.level;
+        progress.exp = checked(progress.exp + credited);
+        AdvanceLevel(saved, heroId, progress);
+
+        var receipt = new HeroExperienceReceipt
+        {
+            heroId = heroId,
+            amount = amount,
+            credited = credited,
+            previousLevel = previousLevel,
+            level = progress.level
+        };
+
+        saved.heroExperienceReceipts.Add(key, receipt);
+
+        return true;
+    }
+
+    /// <summary>Consumes only already-earned experience after legal settlement or building changes.</summary>
+    /// <param name="saved">Detached village candidate with its latest committed prerequisites.</param>
+    /// <returns>Whether at least one level changed.</returns>
+    internal static bool AdvanceEarnedExperience(HomeVillageSave saved)
+    {
+        bool changed = false;
+        foreach (var entry in saved.growth)
+            changed |= AdvanceLevel(saved, entry.Key, entry.Value);
+
+        return changed;
     }
 
     /// <summary>Initializes only missing owners. Existing saves predate settlement starting levels.</summary>
@@ -114,5 +209,27 @@ public sealed partial class HeroEntity
         }
 
         return changed;
+    }
+
+    /// <summary>Crosses cumulative thresholds while preserving actual health and all unrelated state.</summary>
+    /// <param name="saved">Detached transaction with actual prerequisite owners.</param>
+    /// <param name="heroId">Owned hero being advanced.</param>
+    /// <param name="progress">Growth record in the same candidate.</param>
+    /// <returns>Whether its level changed.</returns>
+    private static bool AdvanceLevel(HomeVillageSave saved, int heroId, HeroProgress progress)
+    {
+        int before = progress.level;
+        int limit = ReadLevelLimit(saved, heroId);
+        int group = Excel.heroGrowthConfig[heroId].LevelGroup;
+        while (progress.level < limit)
+        {
+            var row = Excel.heroLevelConfig[group * 1000 + progress.level];
+            if (row.CostValue <= 0 || progress.exp < row.CostValue || !MeetsLevelBuilding(saved, row))
+                break;
+
+            progress.level++;
+        }
+
+        return progress.level != before;
     }
 }

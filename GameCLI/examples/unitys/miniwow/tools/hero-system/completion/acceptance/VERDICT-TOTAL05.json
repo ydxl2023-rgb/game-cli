@@ -1,0 +1,81 @@
+{
+  "round": 5,
+  "completionRound": 2,
+  "status": "failed",
+  "passed": false,
+  "deliveryComplete": false,
+  "candidate": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HeroSystem\\completion\\candidate-total-05.json",
+    "sha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb"
+  },
+  "soleSessionOutput": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-144432-party-hero-completion-batch",
+  "roundStartedUtc": "2026-12-13T06:44:53.148903+00:00",
+  "closed": true,
+  "unityLeaseReturned": true,
+  "safeStopUtc": "2026-12-13T07:14:46.3488537Z",
+  "restoration": {
+    "latestProtection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261213-063614Z-current-user-protected\\protection.json",
+    "typedAndCompleteNamespaceMirrorsExact": true,
+    "editor": {
+      "action": "status",
+      "isPlaying": false,
+      "isPaused": false,
+      "isPlayingOrWillChangePlaymode": false,
+      "respondedAtUtc": "2026-12-13T07:14:46.3488537Z"
+    },
+    "activeBackup": false,
+    "sameSessionRecoveryAfterExecCtrlC": true,
+    "candidate": {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HeroSystem\\completion\\candidate-total-05.json",
+      "sha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "fileCount": 9429,
+      "changed": []
+    }
+  },
+  "errorConsoleCount": 0,
+  "noRemainingPythonOrRecorderProcess": true,
+  "natural129": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-144432-party-hero-completion-batch\\NATURAL-14-PROVENANCE.json",
+    "sha256": "4ed692d7c15616c6ad965a1d7f8805b9a2ed7bd73933d559f89ddaa3d1bdcea9"
+  },
+  "numeric144Passed": 144,
+  "reviewedCases": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL05.json",
+    "sha256": "7317f274c1c0af51d634acc1d52375cfe70deddeead59e8d0db7049c7b6f14a1"
+  },
+  "issues": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\DEFECTS-TOTAL05.json",
+    "sha256": "c39e607e5b1f409e605c784f0b580c7145c1a1fbd56f785369aa63cfb4a35bbb"
+  },
+  "evidence": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\EVIDENCE-INDEX-TOTAL05.json",
+    "sha256": "52933429cb0891fe288c08656f06c018375257de1730bf7f71adb1dd0cec4e6c"
+  },
+  "mediaSnapshot": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-144432-party-hero-completion-batch\\independent-media-report-at-stop.json",
+    "sha256": "95d6b1e12e55ed8864ee91158443f5fb9d303daee72271fe16e8c56fde4c6e2f"
+  },
+  "rawCaseResultsLeftUnchanged": true,
+  "noSixthRound": true,
+  "postAcceptanceUserRestartDiagnostic": {
+    "independentMedia": {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\UI-DYNAMIC-EDITOR-RESTART-DIAGNOSTIC.json",
+      "sha256": "e1f31e202df3f3d2f7f74d7089f690d426b96386dfe5e4ef780279955d18c011"
+    },
+    "rootRestoration": {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-144432-party-hero-completion-batch\\user-requested-editor-restart\\restoration-summary.json",
+      "sha256": "36aa2e211b5138cdb6825b22d4f3be5d3bdf024cf9eeb83c35902e1ae94dbaea"
+    },
+    "rootFinalEditor": {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-144432-party-hero-completion-batch\\user-requested-editor-restart\\final-editor.json",
+      "sha256": "a84d73668243a3baa58083df978f8e87ef6a864c48bc05ce9ba43af6e5954113"
+    },
+    "candidateAfterRestart": {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-144432-party-hero-completion-batch\\user-requested-editor-restart\\candidate-after-editor-restart.json",
+      "sha256": "093efbf433abb02d46586052817a3f068512d12a08fbbbaa8312dcae43482f0d"
+    },
+    "separateFromAcceptanceRound": true,
+    "businessRerun": false
+  },
+  "diagnosis": "Actual natural and145 business battles visible; isolated coldLogin movies showLogin despite internal visibletrue. User-authorized root-only bounded Editor restart diagnosis also remainedLogin/Loading throughout9.429s; restart did not eliminate that observed isolated display problem. Exact root cause unresolved; no complete acceptance inference."
+}

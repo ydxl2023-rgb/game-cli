@@ -1,5 +1,8 @@
 using System.Linq;
+using System;
+using System.Collections.Generic;
 using Oathx.Widget;
+using Spine.Unity;
 using UnityEngine;
 
 /// <summary>Requests one actual normal recruitment from the open source page.</summary>
@@ -8,10 +11,43 @@ public sealed class ReqRecruitCall : UIRequestEvent
     /// <summary>Stable transaction identity reused when the same operation is retried.</summary>
     public string transactionId
     { get; set; } = System.Guid.NewGuid().ToString("N");
+
+    /// <summary>Selected equal-value multiplier.</summary>
+    public int multiplier { get; set; } = 1;
+
+    /// <summary>Whether the displayed continuation spends premium currency.</summary>
+    public bool useDiamond { get; set; }
+}
+
+/// <summary>Changes the current untouched pool's multiplier.</summary>
+public sealed class ReqRecruitCallMultiply : UIRequestEvent
+{
+    /// <summary>Desired one-unit or multiple-unit selection.</summary>
+    public int multiplier { get; set; }
+}
+
+/// <summary>Requests one accounted refresh from its actual source control.</summary>
+public sealed class ReqRecruitCallRefresh : UIRequestEvent
+{
+    /// <summary>Free, paid or explicit post-draw abandon operation.</summary>
+    public RecruitRefreshKind kind { get; set; }
+
+    /// <summary>Stable identity for this refresh attempt.</summary>
+    public string transactionId { get; set; } = Guid.NewGuid().ToString("N");
+
+    /// <summary>Explicit original checkbox permission to suppress this warning for the current Beijing day.</summary>
+    public bool suppressWarningToday { get; set; }
 }
 
 /// <summary>Acknowledges or closes the original normal-call presentation.</summary>
 public sealed class ReqRecruitCallClose : UIRequestEvent { }
+
+/// <summary>Reports that the actual reveal has reached its already committed result presentation.</summary>
+public sealed class ReqRecruitCallPresentationReady : UIRequestEvent
+{
+    /// <summary>Exact committed result whose original reveal actually completed or was skipped.</summary>
+    public string transactionId { get; set; }
+}
 
 /// <summary>Acknowledges only the already committed result displayed by this widget.</summary>
 public sealed class ReqRecruitCallResultClose : UIRequestEvent
@@ -48,6 +84,52 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
     /// <summary>Durable result identity associated with the current projection.</summary>
     private string resultReceipt;
 
+    /// <summary>Original candidate skeleton surfaces, one per authored card.</summary>
+    [SerializeField]
+    private SkeletonGraphic[] candidateActors;
+
+    /// <summary>Actual installed hero identities, independent of ownership or eligibility.</summary>
+    [SerializeField]
+    private int[] modelIds;
+
+    /// <summary>Actual original skeletons corresponding to modelIds.</summary>
+    [SerializeField]
+    private SkeletonDataAsset[] models;
+
+    /// <summary>Original candidate body illustrations hidden only when a real skeleton is available.</summary>
+    [SerializeField]
+    private UnityEngine.UI.Image[] candidatePortraits;
+
+    /// <summary>Original summon door reused for accepted candidate replacements.</summary>
+    [SerializeField]
+    private RecruitCallDoor door;
+
+    /// <summary>Original candidate name fields receiving the original quality-controller colors.</summary>
+    [SerializeField]
+    private UnityEngine.UI.Text[] nameLabels;
+
+    /// <summary>Original name colors ordered by source hero quality.</summary>
+    [SerializeField]
+    private Color[] qualityNameColors;
+
+    /// <summary>Latest detached projection used for local popup presentation.</summary>
+    private HomeVillageSave projection;
+
+    /// <summary>Current normal-call step used only for view projection.</summary>
+    private Config.RecruitStep callStep;
+
+    /// <summary>Latest multiplier copied into the next actual intention.</summary>
+    private int multiplier = 1;
+
+    /// <summary>Whether the latest projection is in the continuation state.</summary>
+    private bool continuation;
+
+    /// <summary>Actual frozen pool generation displayed by the page.</summary>
+    private long poolSequence;
+
+    /// <summary>Transient checkbox selection, persisted only with an accepted abandon operation.</summary>
+    private bool suppressWarningToday;
+
     /// <summary>Projects authoritative inventory, original candidates and the saved result.</summary>
     /// <param name="village">Actual shared inventory and hero ownership.</param>
     /// <param name="recruit">Rule owner supplying the current effective call probabilities.</param>
@@ -59,23 +141,39 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
             return;
 
         var saved = village.Snapshot();
-        var candidates = Config.Excel.recruitHeroConfig.Values.Where(row => row.TaskID == step.ID).ToArray();
-        vm.Whistles = village.Count(step.CostItemID).ToString();
-        vm.Diamonds = gems.ToString();
-        vm.Cost = step.CostCount.ToString();
-        vm.FirstName = CommonText.Get(candidates[0].NameTextID);
-        vm.SecondName = CommonText.Get(candidates[1].NameTextID);
-        vm.ThirdName = CommonText.Get(candidates[2].NameTextID);
-        float firstProbability = recruit.GetCallProbability(saved, step, candidates[0].ID);
-        float secondProbability = recruit.GetCallProbability(saved, step, candidates[1].ID);
-        float thirdProbability = recruit.GetCallProbability(saved, step, candidates[2].ID);
-        vm.FirstProbability = FormatProbability(firstProbability);
-        vm.SecondProbability = FormatProbability(secondProbability);
-        vm.ThirdProbability = FormatProbability(thirdProbability);
-        vm.FirstUnavailableVisible = firstProbability <= 0;
-        vm.SecondUnavailableVisible = secondProbability <= 0;
-        vm.ThirdUnavailableVisible = thirdProbability <= 0;
+        projection = saved;
+        callStep = step;
+        var candidateIds = RecruitEntity.GetCallCandidates(saved, step);
         bool result = saved.recruit.pendingCall != 0;
+        bool dynamic = RecruitEntity.IsDynamicCall(saved, step);
+        multiplier = dynamic ? saved.recruit.callMultiplier : 1;
+        continuation = dynamic && saved.recruit.callDrawn.Count > 0;
+        vm.Whistles = village.Count(step.CostItemID).ToString();
+        vm.Diamonds = village.Count(Config.Excel.recruitCallSettingConfig[1].DiamondID).ToString();
+        vm.Cost = (step.CostCount * multiplier).ToString();
+        vm.FirstDrawVisible = !continuation;
+        vm.AgainDrawVisible = continuation;
+        vm.ChangeVisible = continuation;
+        vm.MultipleVisible = dynamic && !continuation;
+        vm.RefreshVisible = dynamic;
+        vm.MultipleText = string.Format(CommonText.Get(Config.Excel.TEXT_RECRUIT_DYNAMIC_MULTIPLE), multiplier);
+        vm.CandidateMultipleVisible = multiplier > 1;
+        vm.AgainCost = RecruitEntity.GetCallDiamondCost(saved, multiplier).ToString();
+        vm.OriginalCost = (Config.Excel.recruitCallSettingConfig[1].WhistleDiamondPrice * multiplier).ToString();
+        int level = Math.Max(1, saved.recruit.callLevel);
+        var levelRow = Config.Excel.recruitCallLevelConfig[level];
+        bool maximum = level == Config.Excel.recruitCallLevelConfig.Keys.Max();
+        vm.LevelText = level.ToString();
+        vm.ExperienceText = maximum ? CommonText.Get(Config.Excel.TEXT_RECRUIT_DYNAMIC_MAX)
+            : saved.recruit.callExp + "/" + levelRow.NeedExp;
+        vm.ExperienceProgress = maximum ? 1 : Mathf.Clamp01(saved.recruit.callExp / (float)levelRow.NeedExp);
+        if (!calling.IsPlaying())
+            SetCandidates(candidateIds, saved, recruit, step, result);
+
+        if (poolSequence > 0 && poolSequence != saved.recruit.callPoolSequence && !result)
+            door.PlayReplacement();
+
+        poolSequence = saved.recruit.callPoolSequence;
         resultReceipt = saved.recruit.pendingCallReceipt;
         vm.CallVisible = !result || calling.IsPlaying();
         vm.ResultVisible = result && !calling.IsPlaying();
@@ -85,29 +183,70 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
         {
             var hero = Config.Excel.recruitHeroConfig[saved.recruit.pendingCall];
             vm.ResultName = CommonText.Get(hero.NameTextID);
-            vm.ResultPortrait = "Assets/Data/Widgets/Recruit/Call/hero_" + hero.ID + ".png";
-            var presentation = Config.Excel.recruitResultConfig[hero.ID];
-            long pieces = village.Count(presentation.ChipID);
+            var growth = Config.Excel.heroGrowthConfig[hero.ID];
+            vm.ResultPortrait = growth.BodyPortrait;
+            int star = HeroEntity.ReadStar(saved, hero.ID);
+            var starRow = Config.Excel.heroStarConfig[growth.StarGroup * 1000 + star];
+            long pieces = village.Count(growth.ChipID);
             vm.ResultPieces = string.Format(CommonText.Get(Config.Excel.TEXT_RECRUIT_PIECES),
-                pieces, presentation.StarCost);
-            vm.ResultProgress = UnityEngine.Mathf.Clamp01((float)pieces / presentation.StarCost);
+                pieces, starRow.CostValue);
+            vm.ResultProgress = starRow.CostValue <= 0 ? 1 : Mathf.Clamp01((float)pieces / starRow.CostValue);
             vm.ResultFragmentText = saved.recruit.pendingCallFragments > 0
                 ? string.Format(CommonText.Get(Config.Excel.TEXT_RECRUIT_CALL_FRAGMENTS),
                     saved.recruit.pendingCallFragments)
                 : string.Empty;
-            vm.ResultPieceIcon = presentation.ChipIconPath;
-            vm.ResultTradeIcon = presentation.TradeIconPath;
+            vm.ResultPieceIcon = growth.ChipIcon;
+            vm.ResultTradeIcon = Config.Excel.blacksmithHeroConfig[hero.ID].TradeIconPath;
         }
+
+        RefreshClock();
     }
 
     /// <summary>Starts the source reveal only after one successful durable recruitment.</summary>
     /// <param name="heroId">Already saved result hero.</param>
-    public void PlayCalling(int heroId)
+    /// <param name="useDiamond">Whether the real continuation control supplied the flight origin.</param>
+    public void PlayCalling(int heroId, bool useDiamond = false)
     {
+        if (!vm)
+            return;
+
+        ClosePopup();
+        foreach (var actor in candidateActors)
+            actor.gameObject.SetActive(false);
+        foreach (var portrait in candidatePortraits)
+            portrait.gameObject.SetActive(false);
+
         vm.CallVisible = true;
         vm.ResultVisible = false;
         vm.CallingVisible = true;
-        calling.Play(heroId);
+        calling.Play(heroId, useDiamond);
+    }
+
+    /// <summary>Updates the source countdown without changing any business deadline.</summary>
+    public void RefreshClock()
+    {
+        if (!vm || projection == null)
+            return;
+
+        long remaining = Math.Max(0,
+            projection.recruit.callExpiresAt - DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+        vm.ExpireText = RecruitEntity.IsDynamicCall(projection, callStep)
+            ? string.Format(CommonText.Get(Config.Excel.TEXT_RECRUIT_DYNAMIC_EXPIRE),
+                TimeSpan.FromMilliseconds(remaining).ToString(@"mm\:ss")) : string.Empty;
+    }
+
+    /// <summary>Shows original probability changes after acknowledgement of the paid result.</summary>
+    /// <param name="before">Frozen level before that paid call.</param>
+    /// <param name="after">Frozen level after that paid call.</param>
+    public void ShowLevelUp(int before, int after)
+    {
+        if (!vm || after <= before || before <= 0)
+            return;
+
+        ClosePopup();
+        FillLevels(vm.LevelUpRows, before, after, true);
+        vm.LevelUpText = string.Format(CommonText.Get(Config.Excel.TEXT_RECRUIT_DYNAMIC_LEVELUP), after);
+        vm.LevelUpPopupVisible = true;
     }
 
     /// <summary>Reveals the saved result without acknowledging or awarding it.</summary>
@@ -119,6 +258,15 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
         vm.CallVisible = false;
         vm.CallingVisible = false;
         vm.ResultVisible = true;
+        Send(new ReqRecruitCallPresentationReady { transactionId = resultReceipt });
+    }
+
+    /// <summary>Checks actual visible result ownership before an obtained-hero overlay is opened.</summary>
+    /// <param name="transactionId">Committed paid result identity.</param>
+    /// <returns>Whether that result is actually presented and no reveal still owns the page.</returns>
+    public bool PresentsResult(string transactionId)
+    {
+        return vm && vm.ResultVisible && !calling.IsPlaying() && resultReceipt == transactionId;
     }
 
     /// <summary>Projects the real task using the same format as existing resident pages.</summary>
@@ -147,6 +295,24 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
         vm.Feedback = CommonText.Get(textId);
     }
 
+    /// <summary>Closes only presentation overlays and retains all paid results.</summary>
+    /// <returns>Whether the view model accepted cleanup.</returns>
+    public bool ClosePopup()
+    {
+        if (!vm)
+            return false;
+
+        vm.RefreshPopupVisible = false;
+        vm.LevelPopupVisible = false;
+        vm.InfoPopupVisible = false;
+        vm.AbandonPopupVisible = false;
+        vm.LevelUpPopupVisible = false;
+        suppressWarningToday = false;
+        vm.AbandonWarningSelected = false;
+
+        return true;
+    }
+
     /// <summary>Binds explicit gameplay intentions.</summary>
     /// <returns>Whether the view model was available.</returns>
     protected override bool Bind()
@@ -154,16 +320,248 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
         if (!vm)
             return false;
 
-        vm.DrawClick = Send<ReqRecruitCall>;
         vm.CloseClick = Send<ReqRecruitCallClose>;
         vm.ResultCloseClick = AcknowledgeResult;
-        vm.UnavailableClick = ShowUnavailable;
-        vm.MultipleClick = ShowUnavailable;
-        vm.LevelClick = ShowUnavailable;
-        vm.InfoClick = ShowUnavailable;
+        vm.MultipleClick = ToggleMultiple;
+        vm.LevelClick = button => ShowLevels();
+        vm.InfoClick = button => ShowInfo();
         vm.CallingSkipClick = SkipCalling;
+        vm.DrawClick = button => Call(false);
+        vm.AgainClick = button => Call(true);
+        vm.ChangeClick = button => ShowAbandon();
+        vm.RefreshClick = button => ShowRefresh();
+        vm.FreeRefreshClick = button => Refresh(RecruitRefreshKind.Free);
+        vm.PaidRefreshClick = button => Refresh(RecruitRefreshKind.Paid);
+        vm.AbandonConfirmClick = button => Refresh(RecruitRefreshKind.Abandon);
+        vm.AbandonWarningClick = button => ToggleAbandonWarning();
+        vm.PopupCloseClick = button => ClosePopup();
+
+        var rows = new List<VMRecruitLevelRow>();
+        var upRows = new List<VMRecruitLevelRow>();
+        for (int index = 0; index < 4; index++)
+        {
+            rows.Add(new VMRecruitLevelRow());
+            upRows.Add(new VMRecruitLevelRow());
+        }
+
+        vm.LevelRows = new VList<VMRecruitLevelRow>(rows);
+        vm.LevelUpRows = new VList<VMRecruitLevelRow>(upRows);
+        ClosePopup();
 
         return true;
+    }
+
+    /// <summary>Projects only the three actual source identities without generating a replacement pool.</summary>
+    /// <param name="identities">Current or paid-result frozen candidate identities.</param>
+    /// <param name="saved">Detached authoritative result and ownership.</param>
+    /// <param name="recruit">Existing source-probability rule owner.</param>
+    /// <param name="step">Original first-call definition.</param>
+    /// <param name="result">Whether this projection belongs to a frozen result.</param>
+    private void SetCandidates(int[] identities, HomeVillageSave saved, RecruitEntity recruit,
+        Config.RecruitStep step, bool result)
+    {
+        calling.SetCandidates(identities);
+        vm.FirstCandidateVisible = identities.Length > 0;
+        vm.SecondCandidateVisible = identities.Length > 1;
+        vm.ThirdCandidateVisible = identities.Length > 2;
+        for (int index = 0; index < identities.Length; index++)
+        {
+            int id = identities[index];
+            var hero = Config.Excel.recruitHeroConfig[id];
+            var growth = Config.Excel.heroGrowthConfig[id];
+            float probability = recruit.GetCallProbability(saved, step, id);
+            string name = CommonText.Get(hero.NameTextID);
+            string chance = FormatProbability(probability);
+            if (index == 0)
+            {
+                vm.FirstName = name;
+                vm.FirstPortrait = growth.BodyPortrait;
+                vm.FirstTradeIcon = Config.Excel.blacksmithHeroConfig[id].TradeIconPath;
+                vm.FirstProbability = chance;
+                vm.FirstUnavailableVisible = probability <= 0;
+            }
+            else if (index == 1)
+            {
+                vm.SecondName = name;
+                vm.SecondPortrait = growth.BodyPortrait;
+                vm.SecondTradeIcon = Config.Excel.blacksmithHeroConfig[id].TradeIconPath;
+                vm.SecondProbability = chance;
+                vm.SecondUnavailableVisible = probability <= 0;
+            }
+            else
+            {
+                vm.ThirdName = name;
+                vm.ThirdPortrait = growth.BodyPortrait;
+                vm.ThirdTradeIcon = Config.Excel.blacksmithHeroConfig[id].TradeIconPath;
+                vm.ThirdProbability = chance;
+                vm.ThirdUnavailableVisible = probability <= 0;
+            }
+
+            candidatePortraits[index].color = Color.white;
+            nameLabels[index].color = qualityNameColors[growth.Quality];
+            bool model = !result && ShowCandidateModel(index, id);
+            candidatePortraits[index].gameObject.SetActive(!model);
+            if (result)
+                candidateActors[index].gameObject.SetActive(false);
+        }
+    }
+
+    /// <summary>Uses a source skeleton only when its own identity is actually installed.</summary>
+    /// <param name="index">Actual authored candidate slot.</param>
+    /// <param name="heroId">Actual candidate configuration identity.</param>
+    /// <returns>Whether a matching source skeleton is shown.</returns>
+    private bool ShowCandidateModel(int index, int heroId)
+    {
+        var actor = candidateActors[index];
+        int installed = Array.IndexOf(modelIds, heroId);
+        if (installed < 0)
+        {
+            actor.gameObject.SetActive(false);
+
+            return false;
+        }
+
+        if (actor.gameObject.activeSelf && actor.skeletonDataAsset == models[installed])
+            return true;
+
+        actor.skeletonDataAsset = models[installed];
+        actor.Initialize(true);
+        actor.AnimationState.SetAnimation(0, ActorAnimationNames.idle, true);
+        actor.Skeleton.SetToSetupPose();
+        actor.Skeleton.UpdateWorldTransform(Spine.Skeleton.Physics.None);
+        actor.gameObject.SetActive(true);
+
+        return true;
+    }
+
+    /// <summary>Sends the displayed price mode while the entity rechecks its current pool.</summary>
+    /// <param name="useDiamond">Whether the actual continuation control was clicked.</param>
+    /// <returns>Whether the intention was sent.</returns>
+    private bool Call(bool useDiamond)
+    {
+        if (calling.IsPlaying() || useDiamond != continuation)
+            return false;
+
+        return Send(new ReqRecruitCall { multiplier = multiplier, useDiamond = useDiamond });
+    }
+
+    /// <summary>Requests the other configured multiplier without changing the page's business projection.</summary>
+    /// <param name="button">Actual original multiple control.</param>
+    /// <returns>Whether the intention was sent.</returns>
+    private bool ToggleMultiple(UnityEngine.UI.Button button)
+    {
+        return Send(new ReqRecruitCallMultiply
+        {
+            multiplier = multiplier == 1 ? Config.Excel.recruitCallSettingConfig[1].Multiple : 1
+        });
+    }
+
+    /// <summary>Shows original current and following level pool probabilities.</summary>
+    /// <returns>Whether the comparison was displayed.</returns>
+    private bool ShowLevels()
+    {
+        ClosePopup();
+        int level = Math.Max(1, projection.recruit.callLevel);
+        int next = Math.Min(Config.Excel.recruitCallLevelConfig.Keys.Max(), level + 1);
+        FillLevels(vm.LevelRows, level, next);
+        vm.LevelCurrent = string.Format(CommonText.Get(Config.Excel.TEXT_RECRUIT_DYNAMIC_CURRENT), level);
+        vm.LevelNext = level == next ? CommonText.Get(Config.Excel.TEXT_RECRUIT_DYNAMIC_MAX)
+            : string.Format(CommonText.Get(Config.Excel.TEXT_RECRUIT_DYNAMIC_NEXT), next);
+        vm.LevelPopupVisible = true;
+
+        return true;
+    }
+
+    /// <summary>Projects four original ordered Drop rows into their retained child view models.</summary>
+    /// <param name="rows">Existing fixed child bindings.</param>
+    /// <param name="currentLevel">Original current level.</param>
+    /// <param name="nextLevel">Original comparison level.</param>
+    /// <param name="result">Whether the obtained-level page displays the new probabilities.</param>
+    private static void FillLevels(VList<VMRecruitLevelRow> rows, int currentLevel, int nextLevel, bool result = false)
+    {
+        var current = Config.Excel.recruitCallLevelConfig[currentLevel];
+        var next = Config.Excel.recruitCallLevelConfig[nextLevel];
+        for (int index = 0; index < current.PoolIDs.Count; index++)
+        {
+            var row = (VMRecruitLevelRow)rows.GetAt(index);
+            int shown = result ? next.Weights[index] : current.Weights[index];
+            row.Current = (shown / 100d).ToString("F2") + "%";
+            row.Next = currentLevel == nextLevel ? string.Empty : (next.Weights[index] / 100d).ToString("F2") + "%";
+            int difference = next.Weights[index] - current.Weights[index];
+            row.Difference = difference <= 0 ? string.Empty : "+" + FormatProbability(difference / 10000f);
+        }
+    }
+
+    /// <summary>Shows the original free and diamond refresh alternatives.</summary>
+    /// <returns>Whether the popup was displayed.</returns>
+    private bool ShowRefresh()
+    {
+        if (!RecruitEntity.IsDynamicCall(projection, callStep) || calling.IsPlaying())
+            return false;
+
+        ClosePopup();
+        vm.FreeRefreshText = string.Format(CommonText.Get(Config.Excel.TEXT_RECRUIT_DYNAMIC_FREE),
+            projection.recruit.callFreeRefreshes);
+        vm.PaidRefreshCost = Config.Excel.recruitCallSettingConfig[1].RefreshDiamondCount.ToString();
+        vm.RefreshPopupVisible = true;
+
+        return true;
+    }
+
+    /// <summary>Shows an explicit confirmation before abandoning paid remaining candidates.</summary>
+    /// <returns>Whether confirmation was displayed.</returns>
+    private bool ShowAbandon()
+    {
+        if (!continuation || calling.IsPlaying())
+            return false;
+
+        long day = (DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() + 8 * 60 * 60 * 1000L)
+            / (24 * 60 * 60 * 1000L);
+        bool rareRemaining = projection.recruit.callCandidates
+            .Any(id => !projection.recruit.callDrawn.Contains(id) && Config.Excel.heroGrowthConfig[id].Quality >= 4);
+        if (!rareRemaining || projection.recruit.callAbandonWarningDay == day)
+            return Refresh(RecruitRefreshKind.Abandon);
+
+        ClosePopup();
+        suppressWarningToday = false;
+        vm.AbandonWarningSelected = false;
+        vm.AbandonPopupVisible = true;
+
+        return true;
+    }
+
+    /// <summary>Toggles only the original pending confirmation preference.</summary>
+    /// <returns>Whether the checkbox selection was updated.</returns>
+    private bool ToggleAbandonWarning()
+    {
+        suppressWarningToday = !suppressWarningToday;
+        vm.AbandonWarningSelected = suppressWarningToday;
+
+        return true;
+    }
+
+    /// <summary>Shows the original localized recruitment explanation.</summary>
+    /// <returns>Whether the explanation was displayed.</returns>
+    private bool ShowInfo()
+    {
+        ClosePopup();
+        vm.InfoTitle = CommonText.Get(Config.Excel.TEXT_RECRUIT_DYNAMIC_INFO_TITLE);
+        vm.InfoDescription = CommonText.Get(Config.Excel.TEXT_RECRUIT_DYNAMIC_INFO);
+        vm.InfoPopupVisible = true;
+
+        return true;
+    }
+
+    /// <summary>Sends the actual refresh source and leaves charging to the transaction owner.</summary>
+    /// <param name="kind">Actual free, paid or abandon control.</param>
+    /// <returns>Whether the intention was sent.</returns>
+    private bool Refresh(RecruitRefreshKind kind)
+    {
+        return Send(new ReqRecruitCallRefresh
+        {
+            kind = kind,
+            suppressWarningToday = kind == RecruitRefreshKind.Abandon && suppressWarningToday
+        });
     }
 
     /// <summary>Formats the source rounded basis-point probability without deciding the recruitment rule.</summary>
@@ -193,16 +591,6 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
     private bool SkipCalling(UnityEngine.UI.Button button)
     {
         calling.Skip();
-
-        return true;
-    }
-
-    /// <summary>Reports a visible source control whose rules are outside the first-call delivery.</summary>
-    /// <param name="button">Actual native control that received the intent.</param>
-    /// <returns>Whether the explicit feedback was accepted.</returns>
-    private bool ShowUnavailable(UnityEngine.UI.Button button)
-    {
-        ShowFailure(Config.Excel.TEXT_RECRUIT_CALL_UNAVAILABLE);
 
         return true;
     }

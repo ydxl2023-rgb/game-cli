@@ -658,4 +658,28 @@ public partial class VMHero : VM
     /// <summary>Original stat list rows.</summary>
     [Binding(typeof(SyncScrollRect))]
     VList<VMHeroStat> statList;
+
+    /// <summary>Original linked language explanation.</summary>
+    [Binding(typeof(SyncText))]
+    string linkDescription;
+
+    /// <summary>Nested explanation visibility.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool linkVisible;
+
+    /// <summary>Returns to the skill information underneath the explanation.</summary>
+    [Binding]
+    ButtonClick linkDismissClick;
+
+    /// <summary>Actual earned experience interval or maximum-level caption.</summary>
+    [Binding(typeof(SyncText))]
+    string experience;
+
+    /// <summary>Current threshold progress, capped visually without discarding earned experience.</summary>
+    [Binding(typeof(SyncImageAmount))]
+    float experienceFill;
+
+    /// <summary>Explicit temporary prerequisite blocking the next earned level.</summary>
+    [Binding(typeof(SyncText))]
+    string experienceGate;
 }

@@ -33,30 +33,6 @@ public static class MiniwowHeroPageSetup
         EditorApplication.update += Poll;
     }
 
-    /// <summary>Consumes one preview or build request in the project-local cache.</summary>
-    private static void Poll()
-    {
-        const string request = "Library/GameCLI/HeroSystem/page.request";
-        const string response = "Library/GameCLI/HeroSystem/page.response";
-        if (!File.Exists(request) || EditorApplication.isCompiling || EditorApplication.isUpdating
-            || EditorApplication.isPlayingOrWillChangePlaymode)
-            return;
-
-        string action = File.ReadAllText(request).Trim();
-        File.Delete(request);
-        try
-        {
-            if (action != "preview" && action != "apply")
-                throw new InvalidDataException(action);
-
-            File.WriteAllText(response, Build(action == "preview"));
-        }
-        catch (Exception error)
-        {
-            File.WriteAllText(response, error.ToString());
-        }
-    }
-
     /// <summary>Authors only in the target product outside play mode.</summary>
     /// <param name="dryRun">Check all input hashes without changing importer settings or prefabs.</param>
     /// <returns>Verified assets and actual binding counts.</returns>
@@ -93,6 +69,7 @@ public static class MiniwowHeroPageSetup
             var fields = new SerializedObject(widget);
             var backdrop = Layer(root.transform, "Backdrop");
             Block(backdrop, new Color32(32, 25, 21, 255));
+            fields.FindProperty("backdrop").objectReferenceValue = backdrop.gameObject;
             var safe = Layer(root.transform, "SafeArea");
             safe.gameObject.AddComponent<ViewportSafeArea>();
             Roster(safe, fields);
@@ -102,6 +79,12 @@ public static class MiniwowHeroPageSetup
             Acquired(safe, fields);
             Attributes(safe, fields);
             Bubbles(safe, fields);
+            var descriptions = root.GetComponentsInChildren<HeroDescriptionText>(true);
+            var links = fields.FindProperty("linkTexts");
+            links.arraySize = descriptions.Length;
+            for (int index = 0; index < descriptions.Length; index++)
+                links.GetArrayElementAtIndex(index).objectReferenceValue = descriptions[index];
+
             var building = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Data/Widgets/Building/UIBuilding.prefab");
             var feedback = Object.Instantiate(building.GetComponentInChildren<GrowthFeedbackMotion>(true),
                 root.transform, false);
@@ -120,9 +103,79 @@ public static class MiniwowHeroPageSetup
         }
 
         int count = Bind("Deployed") + Bind("Undeployed") + Bind("StatList") + Bind(null);
+        BindObtainedSkills();
         AssetDatabase.SaveAssets();
 
         return JsonUtility.ToJson(new Report { images = images.Count, fields = count });
+    }
+
+    /// <summary>Consumes one preview or build request in the project-local cache.</summary>
+    private static void Poll()
+    {
+        const string request = "Library/GameCLI/HeroSystem/page.request";
+        const string response = "Library/GameCLI/HeroSystem/page.response";
+        if (!File.Exists(request) || EditorApplication.isCompiling || EditorApplication.isUpdating
+            || EditorApplication.isPlayingOrWillChangePlaymode)
+            return;
+
+        string action = File.ReadAllText(request).Trim();
+        File.Delete(request);
+        try
+        {
+            if (action != "preview" && action != "apply")
+                throw new InvalidDataException(action);
+
+            File.WriteAllText(response, Build(action == "preview"));
+        }
+        catch (Exception error)
+        {
+            File.WriteAllText(response, error.ToString());
+        }
+    }
+
+    /// <summary>Adds actual skill-icon input to the original obtained page without replacing its existing art.</summary>
+    private static void BindObtainedSkills()
+    {
+        const string obtained = "Assets/Data/Widgets/Recruit/UIHeroReward.prefab";
+        var root = PrefabUtility.LoadPrefabContents(obtained);
+        try
+        {
+            for (int index = 0; index < 3; index++)
+            {
+                string name = "SkillDetail" + index + "Click";
+                if (root.GetComponentsInChildren<Button>(true).Any(item => item.name == name))
+                    continue;
+
+                var icon = root.GetComponentsInChildren<Image>(true).Single(item => item.name == "SkillIcon" + index);
+                var original = icon.rectTransform;
+                var click = new GameObject(name, typeof(RectTransform), typeof(Image), typeof(Button));
+                var rect = (RectTransform)click.transform;
+                rect.SetParent(original.parent, false);
+                rect.SetSiblingIndex(original.GetSiblingIndex());
+                rect.anchorMin = original.anchorMin;
+                rect.anchorMax = original.anchorMax;
+                rect.pivot = original.pivot;
+                rect.sizeDelta = original.sizeDelta;
+                rect.anchoredPosition = original.anchoredPosition;
+                rect.localScale = original.localScale;
+                click.GetComponent<Image>().color = Color.clear;
+                original.SetParent(rect, false);
+                original.anchorMin = Vector2.zero;
+                original.anchorMax = Vector2.one;
+                original.offsetMin = Vector2.zero;
+                original.offsetMax = Vector2.zero;
+                original.localScale = Vector3.one;
+                icon.raycastTarget = false;
+            }
+
+            PrefabUtility.SaveAsPrefabAsset(root, obtained);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+
+        // The obtained-page author binds Metadata after these inputs and its resource companions exist.
     }
 
     /// <summary>Summary of the persisted authoring operation.</summary>
@@ -413,6 +466,10 @@ public static class MiniwowHeroPageSetup
         Label(owned, "Level", 18, 3, 137, 45, 25);
         Label(owned, "Stats", 160, 3, 475, 45, 24);
         Button(owned, "AttributeClick", 648, 4, 48, 50, "common_button_10");
+        Picture(owned, "ExperienceBacking", 170, 48, 391, 16, "hero_bg_8_1");
+        Fill(owned, "ExperienceFill", 170, 48, 391, 16, "hero_bg_8_2");
+        Label(owned, "Experience", 170, 41, 391, 28, 16);
+        Label(owned, "ExperienceGate", 5, 48, 156, 24, 11);
         Picture(owned, "UpgradePlate", 0, 69, 720, 303, "hero_bg_16");
         Stars(owned, "Current", 134, 81, 42);
         Label(owned, "CurrentStar", 7, 86, 129, 32, 18);
@@ -677,6 +734,10 @@ public static class MiniwowHeroPageSetup
         fields.FindProperty("nextLevels").objectReferenceValue = Description(later, "BubbleNext");
         var stat = Bubble(layer, fields, "StatBubbleVisible", "statBubble", "statArrow", 360, 160);
         Label(stat, "StatDescription", 20, 15, 320, 130, 22, "", true);
+        var explanation = Layer(safe, "LinkVisible");
+        Hit(explanation, "LinkDismissClick", Color.clear);
+        var linked = Bubble(explanation, fields, "LanguageExplanation", "linkBubble", "linkArrow", 440, 240);
+        Label(linked, "LinkDescription", 22, 18, 396, 204, 22, "", true);
     }
 
     /// <summary>Uses the same extracted Common bubble and pointer as the existing hospital pages.</summary>
@@ -813,7 +874,8 @@ public static class MiniwowHeroPageSetup
         int size, string content = "", bool dark = false, float anchor = 1)
     {
         var rect = Box(parent, name, x, y, width, height, anchor);
-        var text = rect.gameObject.AddComponent<Text>();
+        Text text = name == "ModalDescription" || name == "BubbleDescription" || name == "BubbleNext"
+            ? rect.gameObject.AddComponent<HeroDescriptionText>() : rect.gameObject.AddComponent<Text>();
         text.font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf");
         text.text = content;
         text.resizeTextForBestFit = true;
@@ -823,7 +885,7 @@ public static class MiniwowHeroPageSetup
         text.color = dark ? new Color32(73, 46, 31, 255) : new Color32(255, 245, 215, 255);
         text.alignment = TextAnchor.MiddleCenter;
         text.supportRichText = true;
-        text.raycastTarget = false;
+        text.raycastTarget = text is HeroDescriptionText;
         if (!dark)
         {
             var outline = rect.gameObject.AddComponent<Outline>();

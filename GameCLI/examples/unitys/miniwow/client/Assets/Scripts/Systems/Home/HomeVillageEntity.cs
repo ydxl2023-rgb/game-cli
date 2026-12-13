@@ -44,6 +44,10 @@ public sealed class HomeVillageSave
     public Dictionary<string, HeroReceipt> heroReceipts
     { get; set; } = new Dictionary<string, HeroReceipt>();
 
+    /// <summary>Experience sources committed with the same activity result and actual health.</summary>
+    public Dictionary<string, HeroExperienceReceipt> heroExperienceReceipts
+    { get; set; } = new Dictionary<string, HeroExperienceReceipt>();
+
     /// <summary>Calls made while each relative recruitment task was active.</summary>
     public Dictionary<int, long> taskCalls
     { get; set; } = new Dictionary<int, long>();
@@ -298,11 +302,12 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
 
         bool growthMigrated = HeroEntity.InitializeGrowth(state, true);
         bool healthMigrated = HeroEntity.MigrateHealth(state);
+        bool growthAdvanced = HeroEntity.AdvanceEarnedExperience(state);
         var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
         bool areasInitialized = explore.InitializeAreas(state, now);
         buildings = new BuildingEntity(state.buildings);
         heroes = new HeroCollectionEntity(state);
-        if (growthMigrated || healthMigrated || areasInitialized || failureMigrated)
+        if (growthMigrated || healthMigrated || growthAdvanced || areasInitialized || failureMigrated)
             Commit(state);
 
         if (state.graveyard == null)
@@ -913,26 +918,12 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     public bool ExecuteRecruitCall(RecruitEntity recruit, Config.RecruitStep step,
         TaskCollectionEntity tasks, string transactionId)
     {
-        var next = Snapshot();
-        if (!recruit.Call(next, step, tasks, transactionId))
-            return false;
+        bool dynamicEnabled = RecruitEntity.IsDynamicCall(state, step);
+        int multiplier = dynamicEnabled ? state.recruit.callMultiplier : 1;
+        bool useDiamond = dynamicEnabled && state.recruit.callDrawn.Count > 0;
 
-        if (state.recruit.regularCount == 0 && next.recruit.pendingCallNewHero)
-        {
-            var roster = new HeroCollectionEntity(next);
-            try
-            {
-                BattleDeploymentEntity.Execute(next, roster, next.recruit.pendingCall, true);
-            }
-            finally
-            {
-                roster.Destroy();
-            }
-        }
-
-        Commit(next);
-
-        return true;
+        return ExecuteRecruitCall(recruit, step, tasks, transactionId, multiplier, useDiamond,
+            DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
     }
 
     /// <summary>Acknowledges only the presentation of an already committed normal-call result.</summary>
@@ -951,7 +942,8 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
             return false;
 
         var next = Snapshot();
-        RecruitEntity.AcknowledgeCall(next, transactionId);
+        if (!RecruitEntity.AcknowledgeCall(next, transactionId))
+            return false;
 
         Commit(next);
 
@@ -1157,15 +1149,17 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <summary>Acknowledges only the currently displayed durable hero-reward result.</summary>
     /// <param name="taskId">Task receipt captured by the visible widget.</param>
     /// <param name="itemId">Activation item captured by the visible widget.</param>
+    /// <param name="callReceipt">Stable paid-call presentation identity, or empty for a task-owned result.</param>
     /// <returns>Whether the first pending result matched and was removed exactly once.</returns>
-    public bool AcknowledgeHeroReward(int taskId, int itemId)
+    public bool AcknowledgeHeroReward(int taskId, int itemId, string callReceipt = "")
     {
         var pending = state.recruit.pendingRewards.FirstOrDefault();
-        if (pending == null || pending.taskId != taskId || pending.itemId != itemId)
+        if (pending == null || pending.taskId != taskId || pending.itemId != itemId
+            || pending.callReceipt != callReceipt)
             return false;
 
         var next = Snapshot();
-        RecruitEntity.AcknowledgeReward(next, taskId, itemId);
+        RecruitEntity.AcknowledgeReward(next, taskId, itemId, callReceipt);
         Commit(next);
 
         return true;
@@ -1302,6 +1296,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     private void Commit(HomeVillageSave next)
     {
         HeroEntity.InitializeGrowth(next, false);
+        HeroEntity.AdvanceEarnedExperience(next);
         HeroEntity.MigrateHealth(next);
         if (next.heroGoldById == null)
             next.heroGoldById = new Dictionary<int, long>();
@@ -1336,11 +1331,11 @@ public sealed class HomeSettlementParameters
     public int tax
     { get; set; }
 
-    /// <summary>Original initial level contract for a later hero-growth consumer.</summary>
+    /// <summary>Original initial level consumed only when a new hero is acquired.</summary>
     public int heroInitLevel
     { get; set; }
 
-    /// <summary>Original maximum hero level contract, without granting unimplemented growth.</summary>
+    /// <summary>Original settlement ceiling applied to already-earned hero experience.</summary>
     public int heroMaxLevel
     { get; set; }
 

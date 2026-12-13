@@ -341,12 +341,18 @@ public sealed class UIInn : UIWidget<VMInn>
         }
     }
 
-    /// <summary>Projects owned heroes and actual paid room occupants with stable identities.</summary>
+    /// <summary>Projects world-ready choices while retaining existing visits and actual paid room occupants.</summary>
     /// <param name="home">Existing hero owner.</param>
     /// <param name="state">One committed snapshot.</param>
     private void RefreshHeroes(HomeEntity home, HomeVillageSave state)
     {
-        foreach (int id in home.village.heroes.GetHeroIds())
+        int[] ids = home.village.heroes.GetHeroIds().Where(id => HeroResources.WorldReady(id)
+            || state.inn.visits.TryGetValue(id, out var visit) && visit.phase != InnVisitPhase.Complete).ToArray();
+        for (int index = vm.Heroes.Count - 1; index >= 0; index--)
+            if (!ids.Contains(vm.Heroes[index].heroId))
+                vm.Heroes.RemoveAt(index);
+
+        foreach (int id in ids)
             if (!vm.Heroes.Exists(item => item.heroId == id))
                 vm.Heroes.Add(new VMInnHero { heroId = id });
 

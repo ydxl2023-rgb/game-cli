@@ -98,6 +98,26 @@ public sealed class BattleLaneEffects : MonoBehaviour
     [SerializeField]
     private GameObject[] sourceCastEffects;
 
+    /// <summary>Original particle resource identities shared by array-authored cast timelines.</summary>
+    [SerializeField]
+    private string[] sourceParticleKeys;
+
+    /// <summary>Verified original particle templates in the same stable resource-key order.</summary>
+    [SerializeField]
+    private GameObject[] sourceParticlePrefabs;
+
+    /// <summary>Original sound resource identities used by authored action timelines.</summary>
+    [SerializeField]
+    private string[] soundKeys;
+
+    /// <summary>Verified original sound clips in the same stable key order.</summary>
+    [SerializeField]
+    private AudioClip[] soundClips;
+
+    /// <summary>Lane-owned one-shot source, stopped when its room is retired.</summary>
+    [SerializeField]
+    private AudioSource battleAudio;
+
     /// <summary>Exact source impact particles in skill-play key order.</summary>
     [SerializeField]
     private GameObject[] sourceHitEffects;
@@ -221,6 +241,48 @@ public sealed class BattleLaneEffects : MonoBehaviour
         }
     }
 
+    /// <summary>Plays one original cast-array entry attached to its actual logical character root.</summary>
+    /// <param name="key">Original Particles.Name resource key.</param>
+    /// <param name="root">Actual caster's logical root.</param>
+    /// <param name="offset">Original local particle offset.</param>
+    /// <param name="direction">Actual caster facing.</param>
+    /// <returns>Whether the original entry names a particle to play.</returns>
+    public bool PlayCastParticle(string key, Transform root, Vector3 offset, int direction)
+    {
+        if (string.IsNullOrEmpty(key))
+            return false;
+
+        int index = System.Array.IndexOf(sourceParticleKeys, key);
+        if (index < 0 || index >= sourceParticlePrefabs.Length || !sourceParticlePrefabs[index])
+            throw new System.InvalidOperationException("The original cast particle is not installed: " + key);
+
+        var particle = SpawnSourceEffect(sourceParticlePrefabs[index], Vector3.zero, direction);
+        particle.transform.SetParent(root, false);
+        particle.transform.localPosition = offset;
+        particle.transform.rotation = Quaternion.identity;
+        particle.transform.localScale = new Vector3(direction, 1, 1);
+
+        return true;
+    }
+
+    /// <summary>Plays one original timeline sound without changing its sample pitch at battle speed changes.</summary>
+    /// <param name="key">Original sound identity.</param>
+    /// <param name="volume">Original per-entry volume.</param>
+    /// <returns>Whether the entry names a sound to play.</returns>
+    public bool PlaySound(string key, float volume)
+    {
+        if (string.IsNullOrEmpty(key))
+            return false;
+
+        int index = System.Array.IndexOf(soundKeys, key);
+        if (index < 0 || index >= soundClips.Length || !soundClips[index])
+            throw new System.InvalidOperationException("The original battle sound is not installed: " + key);
+
+        battleAudio.PlayOneShot(soundClips[index], volume);
+
+        return true;
+    }
+
     /// <summary>Plays a recorded revival on its owner without replacing the outer action's effect selection.</summary>
     /// <param name="play">Detached original revival choreography.</param>
     /// <param name="root">Revived character's original logical root, retained as the particle parent.</param>
@@ -272,19 +334,21 @@ public sealed class BattleLaneEffects : MonoBehaviour
 
         var kind = (BattleProjectileKind)definition.BulletKind;
         if (kind != BattleProjectileKind.Normal && kind != BattleProjectileKind.Curve
-            && kind != BattleProjectileKind.Scattered)
+            && kind != BattleProjectileKind.Scattered && kind != BattleProjectileKind.Lightning)
             throw new System.InvalidOperationException("Unknown original projectile implementation.");
 
         for (int shot = 0; shot < fireCount; shot++)
         {
             bool reverse = definition.Reverse2 && shot % 2 == 1;
-            int count = kind == BattleProjectileKind.Scattered ? ends.Length : 1;
+            int count = kind == BattleProjectileKind.Scattered || kind == BattleProjectileKind.Lightning
+                ? ends.Length : 1;
             for (int target = 0; target < count; target++)
             {
-                Vector3 end = kind == BattleProjectileKind.Scattered ? ends[target]
+                Vector3 end = kind == BattleProjectileKind.Scattered || kind == BattleProjectileKind.Lightning
+                    ? ends[target]
                     : ends.Aggregate(Vector3.zero, (sum, value) => sum + value) / ends.Length;
-                Vector3 origin = start;
-                if (kind != BattleProjectileKind.Normal)
+                Vector3 origin = kind == BattleProjectileKind.Lightning && target > 0 ? ends[target - 1] : start;
+                if (kind != BattleProjectileKind.Normal && kind != BattleProjectileKind.Lightning)
                     origin.z = end.z = Mathf.Max(origin.z, end.z);
                 float horizontal = kind == BattleProjectileKind.Scattered
                     ? Random.Range(definition.PointHMin, definition.PointHMax) : definition.PointHMin;
@@ -297,7 +361,8 @@ public sealed class BattleLaneEffects : MonoBehaviour
                     end = end,
                     control = BattleProjectilePath.Control(origin, end, horizontal, vertical, reverse),
                     direction = direction,
-                    delay = definition.FireTimes[shot] + target * definition.Interval
+                    delay = definition.FireTimes[shot] + target
+                        * (kind == BattleProjectileKind.Lightning ? definition.EjectTime : definition.Interval)
                 });
                 if (definition.Reverse1)
                     reverse = !reverse;
@@ -476,6 +541,8 @@ public sealed class BattleLaneEffects : MonoBehaviour
     public void Close()
     {
         EndAction();
+        if (battleAudio)
+            battleAudio.Stop();
         frozenProjectiles.Clear();
         ClearEncounter();
         buffs.Clear();
@@ -489,7 +556,7 @@ public sealed class BattleLaneEffects : MonoBehaviour
     /// <param name="delta">Elapsed battle time after the owner's single speed conversion.</param>
     private void AdvanceFrozenProjectiles(float delta)
     {
-        for (int index = frozenProjectiles.Count - 1; index >= 0; index--)
+        for (int index = 0; index < frozenProjectiles.Count;)
         {
             var visual = frozenProjectiles[index];
             var definition = visual.definition;
@@ -497,7 +564,24 @@ public sealed class BattleLaneEffects : MonoBehaviour
             visual.elapsed += delta;
             float age = visual.elapsed - visual.delay;
             if (age < 0)
+            {
+                index++;
+
                 continue;
+            }
+
+            if (kind == BattleProjectileKind.Lightning)
+            {
+                var particle = SpawnSourceEffect(visual.prefab, visual.start, visual.direction, false);
+                Vector3 line = (visual.end - visual.start) * visual.direction;
+                particle.transform.localRotation = Quaternion.Euler(0, 0,
+                    Mathf.Atan2(line.y, line.x) * Mathf.Rad2Deg);
+                particle.transform.localScale = new Vector3(
+                    new Vector2(line.x, line.y).magnitude / 3f * visual.direction, 1, 1);
+                frozenProjectiles.RemoveAt(index);
+
+                continue;
+            }
 
             float lifetime = kind == BattleProjectileKind.Normal
                 ? Mathf.Max(definition.MoveTime, definition.TotalTime) : definition.MoveTime;
@@ -537,6 +621,7 @@ public sealed class BattleLaneEffects : MonoBehaviour
             tangent *= visual.direction;
             visual.effect.transform.localRotation = rotate
                 ? Quaternion.Euler(0, 0, Mathf.Atan2(tangent.y, tangent.x) * Mathf.Rad2Deg) : Quaternion.identity;
+            index++;
         }
     }
 
@@ -599,8 +684,9 @@ public sealed class BattleLaneEffects : MonoBehaviour
     /// <param name="prefab">Verified original particle prefab.</param>
     /// <param name="position">Room-local original mount.</param>
     /// <param name="direction">Original allied or enemy horizontal direction.</param>
+    /// <param name="once">Whether source PlayParticle requested the five-second looping one-shot cap.</param>
     /// <returns>The particle owner whose clock follows the battle speed.</returns>
-    private BattleEffectView SpawnSourceEffect(GameObject prefab, Vector3 position, int direction)
+    private BattleEffectView SpawnSourceEffect(GameObject prefab, Vector3 position, int direction, bool once = true)
     {
         var instance = Instantiate(prefab, transform);
         instance.transform.localPosition = position;
@@ -608,7 +694,7 @@ public sealed class BattleLaneEffects : MonoBehaviour
         instance.transform.rotation = Quaternion.identity;
         var particles = instance.GetComponentsInChildren<ParticleSystem>(true);
         bool looping = particles.Any(particle => particle.main.loop);
-        float lifetime = looping ? 5f : particles.Select(particle => particle.main.duration
+        float lifetime = looping ? once ? 5f : 0 : particles.Select(particle => particle.main.duration
             + particle.main.startDelay.constantMax + particle.main.startLifetime.constantMax).DefaultIfEmpty(0).Max();
         var playback = instance.AddComponent<BattleEffectView>();
         playback.Initialize(lifetime, true);

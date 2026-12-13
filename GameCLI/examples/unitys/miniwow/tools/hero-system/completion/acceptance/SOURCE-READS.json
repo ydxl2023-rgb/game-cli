@@ -1,0 +1,269 @@
+{
+  "scope": "Focused actual method reads recorded during independent preparation; not whole-source review or runtime acceptance.",
+  "sourceBaselineRefreshed": false,
+  "sourceDriftStaleFiles": 559,
+  "reads": [
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\HeroData.cs",
+      "sha256": "10c7c127c9289a00d268453e6b213aaaa1fae786cdb364f4ebf55c11e53ba359",
+      "methods": [
+        {
+          "method": "GetLevelExp",
+          "lines": [
+            243
+          ]
+        },
+        {
+          "method": "UpdateExp",
+          "lines": [
+            119,
+            272
+          ]
+        },
+        {
+          "method": "UpdateLv",
+          "lines": [
+            120,
+            281
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\HeroProxy.cs",
+      "sha256": "4c6e02cffe120fbeeef5b703363c6b7e1cada158acee4a5e6fafd617ae9355be",
+      "methods": [
+        {
+          "method": "UpdateCallPool",
+          "lines": [
+            1008,
+            1045,
+            1077,
+            1108
+          ]
+        },
+        {
+          "method": "RequestCallHeroInitData",
+          "lines": [
+            1040
+          ]
+        },
+        {
+          "method": "RequestCallHero",
+          "lines": [
+            1058
+          ]
+        },
+        {
+          "method": "RequestHeroCallRefresh",
+          "lines": [
+            1099
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\UIHeroCallMainView.cs",
+      "sha256": "10a477ef87a236df4b780cb9131d5917abaae8bb48fe4b45e4a4464df3745e30",
+      "methods": [
+        {
+          "method": "OnShow",
+          "lines": [
+            195,
+            199
+          ]
+        },
+        {
+          "method": "Show",
+          "lines": [
+            195,
+            199,
+            203,
+            206
+          ]
+        },
+        {
+          "method": "OnHide",
+          "lines": [
+            238,
+            240
+          ]
+        },
+        {
+          "method": "Refresh",
+          "lines": [
+            184,
+            190,
+            212,
+            217,
+            255,
+            427,
+            432,
+            472
+          ]
+        },
+        {
+          "method": "OnSecond",
+          "lines": [
+            280,
+            333
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\UIHeroCallingView.cs",
+      "sha256": "87a50508226f407885834ebfe4d798dfda6a604464c52ea6621d9cfe236ac09a",
+      "methods": [
+        {
+          "method": "OnShow",
+          "lines": [
+            67,
+            71
+          ]
+        },
+        {
+          "method": "OnHide",
+          "lines": [
+            97,
+            99
+          ]
+        },
+        {
+          "method": "Play",
+          "lines": [
+            94,
+            115
+          ]
+        },
+        {
+          "method": "DoLooping",
+          "lines": [
+            121,
+            125
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\UIHeroCallResultView.cs",
+      "sha256": "b25c47bb302f4399b43c7f0213403b1fc67de3b1e85773db0018c88a3f17edff",
+      "methods": [
+        {
+          "method": "OnInitialize",
+          "lines": [
+            29,
+            33
+          ]
+        },
+        {
+          "method": "OnShow",
+          "lines": [
+            50,
+            52
+          ]
+        },
+        {
+          "method": "OnHide",
+          "lines": [
+            73,
+            75
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\UISkillDetailCom.cs",
+      "sha256": "952b202818e5942738424df2152fe51df741a07356d83e3c36433974b2d51116",
+      "methods": [
+        {
+          "method": "ConstructFromXML",
+          "lines": [
+            31,
+            37
+          ]
+        },
+        {
+          "method": "Refresh",
+          "lines": [
+            48,
+            54
+          ]
+        },
+        {
+          "method": "BuildSkillChain",
+          "lines": [
+            57,
+            93
+          ]
+        },
+        {
+          "method": "FormatLevelDesc",
+          "lines": [
+            65,
+            73,
+            136
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Zombie\\UIUtils.cs",
+      "sha256": "58cfd98ebcbaa0de8716d2422710567e5eba80ef4a0a2e6fd7fb2db467fad03a",
+      "methods": [
+        {
+          "method": "OnClickTxtDescLink",
+          "lines": [
+            727
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Battle\\BattleCharacterEntity.cs",
+      "sha256": "50f276ac540a2a8f255cba1d4bbb5cc6e5879b38e530b2f34b6daea9a3c13b31",
+      "methods": [
+        {
+          "method": "Attack",
+          "lines": [
+            192
+          ]
+        },
+        {
+          "method": "FireBullets",
+          "lines": [
+            269,
+            590
+          ]
+        },
+        {
+          "method": "PlayParticle",
+          "lines": [
+            296,
+            322,
+            704
+          ]
+        }
+      ]
+    },
+    {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\research\\code-study\\managed\\decompiled\\HotUpdate\\Battle\\ChainLightningBullet.cs",
+      "sha256": "243872eac8b8e669a9216697b6b7bb8a9e4c6d8d3d777efca6823d83206718e6",
+      "methods": [
+        {
+          "method": "Fire",
+          "lines": [
+            24
+          ]
+        },
+        {
+          "method": "LoadParticle",
+          "lines": [
+            89,
+            96
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # MW-069 主线英雄系统完整交付计划
 
+2026-12-13接续：本文件是已交付069的原限定范围记录，不代表完整英雄基础已收口。用户要求遗漏机制补回基础计划、资源铺量另列；当前执行入口改为[MW-070补齐计划](NEXT-HERO-COMPLETION-PLAN.md)及[新提示词](NEXT-HERO-COMPLETION-PROMPT.md)，资源见[MW-071](HERO-RESOURCE-ROLLOUT-PLAN.md)。原先动态招募/刷新及经验奖励的排除已由本次具体批准扩展，旧范围、3轮和done证据保留。
+
 日期：2026-12-12。用户要求继续复刻并给出提示词，吸取MW-067/068开发慢的经验。本次仅核实来源、规划范围、记录批准规则并建立planned工单，不实施Unity客户端。完整实施提示词见[NEXT-HERO-SYSTEM-PROMPT.md](NEXT-HERO-SYSTEM-PROMPT.md)。
 
 ## 1. 已完成的前置与边界

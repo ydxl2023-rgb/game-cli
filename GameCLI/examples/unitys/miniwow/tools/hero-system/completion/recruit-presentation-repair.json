@@ -1,0 +1,132 @@
+{
+  "scope": "Developer concentrated repair after failed hero total04; not independent acceptance",
+  "drift": {
+    "status": "stale",
+    "files": 559,
+    "baselineRefreshed": false
+  },
+  "references": [
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UICallHeroSpine.cs",
+      "sha256": "f3f148607abd3a7c81dfa53b5a7c8b4fcafbb6ac968cd646c7a55aea3318f7bd",
+      "mechanism": "Load: real FightModel, original graph position and Stage/GRoot compensation; no per-hero height normalization"
+    },
+    {
+      "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIHeroCallMainView.cs",
+      "sha256": "10a477ef87a236df4b780cb9131d5917abaae8bb48fe4b45e4a4464df3745e30",
+      "mechanism": "Show: source door animation at .5 first-view offset, transparent input mask; no white placeholder"
+    },
+    {
+      "path": "extracted-resources/assets/data/ui/atlas/hero/hero_fui.bytes",
+      "sha256": "59b8019f98083562b67d299f2fbca6a8e47a0d27351223631031cf4eb456b182",
+      "mechanism": "CallHeroSpine223x360; heroGraph109,273 size0; multi image151,212,74,71"
+    },
+    {
+      "path": "tools/first-battle/fidelity/acceptance/independent-final19-native-presentation/original-stage-camera-objects-reproduced.json",
+      "sha256": "7f5e3abcfbeb8073b983db889a2853bbdd7000845a4317090415e31eef561f01",
+      "mechanism": "Original Stage Camera orthographic size5"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowChapterSetup.cs",
+      "sha256": "548001a7083aea5c1cabe66a49955216d360e6610182641f29653dbc2310b293",
+      "mechanism": "InstallCall: source PPU156, product234, SkeletonGraphic MeshScale100; original legacy renderer source"
+    },
+    {
+      "path": "client/Assets/Plugins/Spine/Runtime/spine-unity/Components/SkeletonGraphic.cs",
+      "sha256": "a9c8528db36362a46ac383e1ae3ff9037de81a3ef2f397da53380a1bfbf9c965",
+      "mechanism": "UpdateMeshSingleCanvasRenderer/UpdateMeshMultipleCanvasRenderers: meshScale=canvas.referencePixelsPerUnit, fallback100"
+    },
+    {
+      "path": "client/Assets/Plugins/Spine/Runtime/spine-unity/Asset Types/SkeletonDataAsset.cs",
+      "sha256": "d3775f8c8bfd1edeee637f996a6841a7f334bbcf871da5e45faa2f68e1f8a5fb",
+      "mechanism": "GetSkeletonData(bool quiet) actual overload"
+    },
+    {
+      "path": "client/Assets/Plugins/Spine/Runtime/spine-csharp/Skeleton.cs",
+      "sha256": "30525799ffbec43ff045915b9345f4a9d47c6b83194983fc4232a0dac546568c",
+      "mechanism": "Skeleton(SkeletonData), UpdateWorldTransform(Physics), GetBounds actual overloads"
+    },
+    {
+      "path": "client/Assets/Scenes/App.unity",
+      "sha256": "1f138d5d413949f5fbe7c37b4acd59882796e77eec4e9326bd4eb3f800ff6dad",
+      "mechanism": "Product UI canvas referencePixelsPerUnit100"
+    },
+    {
+      "path": "client/LocalPackages/com.oathx.widget/Runtime/Metadata/MetadataSyncFactory.cs",
+      "sha256": "50274df3e8202e2a7923029b4592b7734ba739e32416789df6639e95d052ab4c",
+      "mechanism": "SyncSprite hides unresolved image and enables only actual loaded sprite; Widget must own independent GameObject visibility"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowBattleGatheringGeometry.cs",
+      "sha256": "e213f44de30ae03858f4fc71277d4e9498d3b1177c1e70e5ca912d04be1b4091",
+      "mechanism": "Actual successful Camera.Render() and detach target before releasing render target; read only, not modified"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowHeroResourcesSetup.cs",
+      "sha256": "ceeb79f46ab192625369d95cd73f78200818a02bb6fb40be6dbb0f893941ab10",
+      "mechanism": "Actual source-bound SkeletonDataAsset->Skeleton->setup pose->GetBounds successful authoring consumer; read only, not modified"
+    }
+  ],
+  "projection": {
+    "sourceViewportHeight": 1560,
+    "sourceOrthographicSize": 5,
+    "productDesignScale": 1.5,
+    "canvasReferencePixelsPerUnit": 100,
+    "sourcePixelsPerUnit": 156,
+    "productPixelsPerUnit": 234,
+    "skeletonGraphicLocalScale": 2.34,
+    "legacyParentRendererRemoved": true,
+    "perHeroHeightFitRemoved": true,
+    "bodySourceSize": [
+      223,
+      273
+    ],
+    "bodySourceFoot": [
+      109,
+      273
+    ],
+    "limits": "Author preview/apply must read and preserve actual per-model setupBounds; no natural runtime or independent UI pass claimed."
+  },
+  "visibility": {
+    "mainPortraitGameObject": "Widget owns only GO visibility; authored inactive; installed own model hides GO; missing own model shows own BodyPortrait",
+    "imageEnabled": "Only target SyncSprite controls image enabled/loading",
+    "rawImage": "Authored disabled/null; owned camera transparent first render before enabling; release disables UI/cameras and detaches targets before releasing textures"
+  },
+  "changedSources": [
+    {
+      "path": "client/Assets/Scripts/Systems/Recruit/UI/UIRecruitCall.cs",
+      "sha256": "4ff7694c30b79cb799165c8dd92b453807058015e787584e2e01740ee0d9989d"
+    },
+    {
+      "path": "client/Assets/Scripts/Systems/Recruit/RecruitCallingView.cs",
+      "sha256": "abf35f55362450771202690346e540ee9aa368e726b2c5f043b7ae28ed31af44"
+    },
+    {
+      "path": "client/Assets/Editor/MiniwowRecruitCompletionSetup.cs",
+      "sha256": "46bd300e3f001c643910660b0f41e7a4c0ff7e47dbdf9ba30b35facca435e5d8"
+    }
+  ],
+  "developerStaticEvidence": "client/Library/GameCLI/HeroSystem/completion-experience/recruit-total04-repair-code-check.json",
+  "actualApply": "Pending root-owned Unity compile and native preview/apply; implementing agent did not operate Unity/Excel/other author/framework/shader/capture.",
+  "targetUnityApi": {
+    "path": "D:\\Program Files\\Unity 2022.3.61f1\\Editor\\Data\\Managed\\UnityEngine\\UnityEngine.CoreModule.xml",
+    "sha256": "23e7eea5554969f3a6a9b77c74a6673f2c7ef2db24c6cebc6e8048d5cfc57bfd",
+    "overload": "M:UnityEngine.Camera.Render(), P:UnityEngine.Camera.targetTexture; actual target2022.3.61f1"
+  },
+  "serviceConsumers": {
+    "mechanism": "Reuse actual HeroResources.WorldReady; retain actual nonComplete inn visits, CapturePurchases and selected confirmation; no entity clock/ownership/payment edits",
+    "changedSources": [
+      {
+        "path": "client/Assets/Scripts/Systems/Inn/UI/UIInn.cs",
+        "sha256": "6a818c8a50847cf481c244f170afec056bfed82ba42be1c5d3221a70d5eafe68"
+      },
+      {
+        "path": "client/Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmith.cs",
+        "sha256": "f8122a9d233c3a9428aab8e77ada747100919f2310f938e585e3b551f384df51"
+      }
+    ],
+    "evidence": "client/Library/GameCLI/HeroSystem/completion-experience/service-consumer-code-check.json",
+    "issues": [],
+    "runtimeValidation": "Pending root-owned integration; not independent acceptance"
+  }
+}

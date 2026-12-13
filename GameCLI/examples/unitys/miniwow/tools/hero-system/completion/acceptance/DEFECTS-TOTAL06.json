@@ -1,0 +1,158 @@
+{
+  "round": 6,
+  "status": "all-required-closures-passed",
+  "openRequiredProductDefects": 0,
+  "openRequiredToolFailures": 0,
+  "openRequiredEvidenceGaps": 0,
+  "productDefects": [
+    {
+      "id": "UI04-01",
+      "description": "招募三模型比例与槽位重叠",
+      "status": "closed-by-valid-evidence",
+      "closure": "UI-DYNAMIC-TOTAL05.md R03/R05 + current exact unchanged candidate"
+    },
+    {
+      "id": "UI04-02",
+      "description": "弃池按钮文案断行",
+      "status": "closed-by-valid-evidence",
+      "closure": "UI-DYNAMIC-TOTAL05.md R05 original单行换一批"
+    },
+    {
+      "id": "UI04-03",
+      "description": "主招募切换白色RawImage占位",
+      "status": "closed-by-valid-evidence",
+      "closure": "UI-DYNAMIC-TOTAL05.md R03/R12/T07 actual affected transitions"
+    },
+    {
+      "id": "UI04-04",
+      "description": "145副本名册及并行资源消费者缺绑定",
+      "status": "closed-by-valid-evidence",
+      "closure": "B02/E09 total05 actual battle + B03 total06 services"
+    },
+    {
+      "id": "UI04-05",
+      "description": "145医院恢复heroPoints缺绑定",
+      "status": "closed-by-valid-evidence",
+      "closure": "160735 hospital2 actual+713/50 + samepaidrestart, independentmedia"
+    },
+    {
+      "id": "UI04-06",
+      "description": "157战斗HUD旧portrait索引",
+      "status": "closed-by-valid-evidence",
+      "closure": "160735157 actualfull1x2x/spirits;173609 actualresultReturn/reopen"
+    },
+    {
+      "id": "RESOURCE04-FOUNDATION",
+      "description": "六机制代表Model/ModelSkill/basicPlay及必需Projectile/FX缺口",
+      "status": "closed-by-valid-evidence",
+      "closure": "B08/B09/B10/B12 actual original identities; exactfrozen catalog/candidate"
+    }
+  ],
+  "toolFailures": [
+    {
+      "id": "T04-ROUTING",
+      "description": "旧工具owner/DTO/typed-envelope/重启录制guard与依赖编排",
+      "status": "closed-with-original-failure-preserved",
+      "closure": "Valid later samecandidate evidence retained; original failures stay raw"
+    },
+    {
+      "id": "T06-01",
+      "description": "无WorldReady131/142被工具构造dispatch",
+      "status": "closed-with-original-failure-preserved",
+      "closure": "155828 raw preserved; before160735 legalConfig intersection and bounded recovery"
+    },
+    {
+      "id": "T06-02",
+      "description": "清理重复回进非法cached Home",
+      "status": "closed-with-original-failure-preserved",
+      "closure": "Mature legaltyped fullStopPlay recovery;160735/170359/173609 normal finally exactrestored"
+    },
+    {
+      "id": "T06-03",
+      "description": "Inn主角体力权威未置满导致125先吃唯一餐",
+      "status": "closed-with-original-failure-preserved",
+      "closure": "170359 only145 deficient/paid17/restored5/samepaidrestart"
+    },
+    {
+      "id": "T06-04",
+      "description": "Forge ScrollList错误寻找UIHero",
+      "status": "closed-with-original-failure-preserved",
+      "closure": "170359 originalpointer scroll/reservation/counter/feedback cleanup"
+    },
+    {
+      "id": "T06-05",
+      "description": "固定sleep中断未击中隐藏或活链",
+      "status": "closed-with-original-failure-preserved",
+      "closure": "170359 actualhidden .150918s and actual161 live+pending .100706s state-triggeredEnd"
+    },
+    {
+      "id": "T06-06",
+      "description": "B11 mixed夹具无Curve/Scattered",
+      "status": "closed-with-original-failure-preserved",
+      "closure": "170359 exactold frozen2/6 paths current native andmedia"
+    },
+    {
+      "id": "T06-07",
+      "description": "PlayOneShot共享source.clip游标投影不适用",
+      "status": "closed-with-original-failure-preserved",
+      "closure": "170359 actual152 boundclip/nextSound/PCM/RMS/DSP/listener/Stop and125 naturalexpiry"
+    },
+    {
+      "id": "T06-08",
+      "description": "driver.End曾被误标真实结果返回",
+      "status": "closed-with-original-failure-preserved",
+      "closure": "173609 two actual originalReturn accepted pointer→ReturnTown; same647b report"
+    },
+    {
+      "id": "T06-09",
+      "description": "audit_death读取合法省略的零HideDelay",
+      "status": "closed-with-original-failure-preserved",
+      "closure": "Original170359 KeyError preserved; final onlyretained3ee94 report parseddefault0 andnative actualdeath"
+    }
+  ],
+  "evidenceGaps": [
+    {
+      "id": "Natural14",
+      "status": "closed",
+      "evidence": "14unique actual129 winning receipts60each/840/level2; oldE09ownattributes/deploy/battle/result/town+finalfullStopPlay"
+    },
+    {
+      "id": "B09 death",
+      "status": "closed",
+      "evidence": "173609 source152Hide/Restore→realoriginalenemy30044 HP0/death/cleanup"
+    },
+    {
+      "id": "B12 actualReturn",
+      "status": "closed",
+      "evidence": "173609 originalpointer accepted twice, samefrozenreport, nativeReturnTown, typednoCommit"
+    },
+    {
+      "id": "Q06 finalmedia",
+      "status": "closed",
+      "evidence": "Finalindependentmedia passed; raw earlierpartial-read incomplete preserved"
+    }
+  ],
+  "nonProductDiagnostic": {
+    "status": "recorded-non-blocking-nativeEditor-domain-diagnostic",
+    "originalTechnicalConsoleCount": 4,
+    "finalFormalConsoleCount": 0,
+    "evidence": {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HeroCompletion\\remaining-tool-repair-01\\one-bounded-technical-check\\independent-domain-diagnostic-review.json",
+      "sha256": "b4793f3693ae7b40ad13e4a43351587b86ece5522049260e316a5c3d145f2e74"
+    },
+    "limits": "No productmanagedstack observed in originalfour; no guarantee offutureabsence; originalraw4notchangedto0."
+  },
+  "sourceLedger": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06.json",
+    "sha256": "165bdde2dc32a0213b4b6ec3d82193025a3d0306cfd5eca107e8c5fcb490411b"
+  },
+  "sourceFunction": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-173609-party-hero-completion-batch\\independent-final-functional-review.json",
+    "sha256": "1fbad39edf82059b87ff1453f7045ca3913c9bcd91e4426c46800080163bdc54"
+  },
+  "sourceMedia": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-173609-party-hero-completion-batch\\MEDIA-FINAL-SNAPSHOT.json",
+    "sha256": "6be5dec09a261ca953e6f78a07acbb46df0fd8d3e4b8fe46d1ca69f9b271b0f3"
+  },
+  "oldFailuresRewritten": false
+}

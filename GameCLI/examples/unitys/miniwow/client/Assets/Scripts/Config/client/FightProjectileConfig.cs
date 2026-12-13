@@ -133,6 +133,12 @@ namespace Config
         public float EndZ { get; private set; }
 
         /// <summary>
+        /// EjectTime
+        /// </summary>
+        [JsonProperty]
+        public float EjectTime { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (FightProjectile exists)

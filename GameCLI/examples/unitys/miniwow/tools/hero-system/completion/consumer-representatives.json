@@ -1,0 +1,7579 @@
+{
+  "scope": "Source fields and old recorded-state index only; not runtime coverage or independent acceptance",
+  "counts": {
+    "trigger": 23,
+    "condition": 8,
+    "finish": 7,
+    "add": 2,
+    "modifierAttribute": 18,
+    "modifierBuffRows": 358
+  },
+  "rows": [
+    {
+      "group": "buffTrigger",
+      "type": "1:OnAction",
+      "ids": [
+        10002,
+        10003,
+        10005,
+        10012,
+        10014,
+        150010201,
+        150020201,
+        150030201,
+        163010201,
+        163020201,
+        163030201
+      ],
+      "representative": 10002,
+      "heroStar": [
+        144,
+        1
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 10002,
+        "Name": "通用护盾",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 1,
+            "name": "OnAction"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "提供护盾",
+        "EffectType": {
+          "value": 32,
+          "name": "Shield"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectValue",
+          "Value": 8000
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 90002,
+        "ShowId": 0
+      },
+      "consumer": "TriggerMechanics and its actual event producer -> MechanicsCondition -> TriggerOneMechanics",
+      "oldR23RecordedStateIds": {
+        "RULE-R04": [
+          10003
+        ],
+        "RULE-R13a": [
+          10003
+        ],
+        "RULE-R13b": [
+          10003
+        ],
+        "RULE-R17": [
+          10002
+        ],
+        "RULE-R18": [
+          150010201
+        ]
+      },
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffTrigger",
+      "type": "2:OnBeDamage",
+      "ids": [
+        125010201,
+        125020201,
+        125030201,
+        128010201,
+        128020201,
+        128030201,
+        139010202,
+        139020202,
+        139030202
+      ],
+      "representative": 125010201,
+      "heroStar": [
+        125,
+        2
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 125010201,
+        "Name": "坚韧之心",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 2,
+            "name": "OnBeDamage"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "每次受到伤害概率添加【坚固】",
+        "EffectType": {
+          "value": 24,
+          "name": "SelfApplySpecBuff"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectBuffValue",
+          "Id": 10006,
+          "Round": 3,
+          "Rate": 1500,
+          "Statck": 1
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "TriggerMechanics and its actual event producer -> MechanicsCondition -> TriggerOneMechanics",
+      "oldR23RecordedStateIds": {},
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffTrigger",
+      "type": "4:OnBeforeDmgTrigger",
+      "ids": [
+        10015,
+        139010102
+      ],
+      "representative": 10015,
+      "heroStar": [
+        150,
+        1
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 10015,
+        "Name": "生机",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 4,
+            "name": "OnBeforeDmgTrigger"
+          },
+          "Condition": {
+            "value": 6,
+            "name": "Count"
+          },
+          "Value": 2,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "每攻击2次，回复生命值",
+        "EffectType": {
+          "value": 25,
+          "name": "SelfAttrHealBuff"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectAttrValue",
+          "Id": {
+            "value": 1,
+            "name": "Base_damage"
+          },
+          "Value": 7500
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 1048
+      },
+      "consumer": "TriggerMechanics and its actual event producer -> MechanicsCondition -> TriggerOneMechanics",
+      "oldR23RecordedStateIds": {
+        "RULE-R02": [
+          139010102
+        ],
+        "RULE-R17b": [
+          10015
+        ],
+        "RULE-R18": [
+          10015
+        ]
+      },
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffTrigger",
+      "type": "5:OnBeforeNormalDmgTrigger",
+      "ids": [
+        140010201,
+        140020201,
+        140030201,
+        154010201,
+        154020201,
+        154030201,
+        161010201,
+        161020201,
+        161030201
+      ],
+      "representative": 140010201,
+      "heroStar": [
+        140,
+        2
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 140010201,
+        "Name": "淬毒咒击",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 5,
+            "name": "OnBeforeNormalDmgTrigger"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "造成普攻伤害时，附带1层【破甲】",
+        "EffectType": {
+          "value": 22,
+          "name": "DmgTargetProbApplyBuff"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectBuffValue",
+          "Id": 10007,
+          "Round": 3,
+          "Rate": 3000,
+          "Statck": 1
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "TriggerMechanics and its actual event producer -> MechanicsCondition -> TriggerOneMechanics",
+      "oldR23RecordedStateIds": {},
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffTrigger",
+      "type": "7:OnNonCritTrigger",
+      "ids": [
+        152010201,
+        152020201,
+        152030201
+      ],
+      "representative": 152010201,
+      "heroStar": [
+        152,
+        2
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 152010201,
+        "Name": "伺机爆击-未触发暴击添加【会心】",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 7,
+            "name": "OnNonCritTrigger"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "获得【会心】",
+        "EffectType": {
+          "value": 24,
+          "name": "SelfApplySpecBuff"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectBuffValue",
+          "Id": 10010,
+          "Round": 2,
+          "Rate": 10000,
+          "Statck": 1
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "TriggerMechanics and its actual event producer -> MechanicsCondition -> TriggerOneMechanics",
+      "oldR23RecordedStateIds": {},
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffTrigger",
+      "type": "8:OnCritTrigger",
+      "ids": [
+        147010101,
+        147010201,
+        147020101,
+        147020201,
+        147030101,
+        147030201,
+        147040101
+      ],
+      "representative": 147010101,
+      "heroStar": [
+        147,
+        1
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 147010101,
+        "Name": "残猎绝杀",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 8,
+            "name": "OnCritTrigger"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "技能伤害造成暴击，提升爆伤",
+        "EffectType": {
+          "value": 24,
+          "name": "SelfApplySpecBuff"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectBuffValue",
+          "Id": 147010102,
+          "Round": 0,
+          "Rate": 10000,
+          "Statck": 1
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "TriggerMechanics and its actual event producer -> MechanicsCondition -> TriggerOneMechanics",
+      "oldR23RecordedStateIds": {
+        "RULE-R11a": [
+          147010101
+        ],
+        "RULE-R11b": [
+          147010101,
+          147010201
+        ]
+      },
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffTrigger",
+      "type": "9:OnKill",
+      "ids": [
+        132010201,
+        132020201,
+        132030201,
+        166010101,
+        166020101,
+        166030101,
+        166040101
+      ],
+      "representative": 132010201,
+      "heroStar": [
+        132,
+        2
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 132010201,
+        "Name": "穷寇猛击",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 9,
+            "name": "OnKill"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "若击杀敌人，概率获得【涌动】",
+        "EffectType": {
+          "value": 24,
+          "name": "SelfApplySpecBuff"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectBuffValue",
+          "Id": 10009,
+          "Round": 0,
+          "Rate": 3500,
+          "Statck": 1
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "TriggerMechanics and its actual event producer -> MechanicsCondition -> TriggerOneMechanics",
+      "oldR23RecordedStateIds": {},
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffTrigger",
+      "type": "10:OnCombo",
+      "ids": [
+        129010201,
+        129020201,
+        129030201
+      ],
+      "representative": 129010201,
+      "heroStar": [
+        129,
+        2
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 129010201,
+        "Name": "迅刃迭击",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 10,
+            "name": "OnCombo"
+          },
+          "Condition": {
+            "value": 6,
+            "name": "Count"
+          },
+          "Value": 1,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "每造成一次连击伤害时，提升自身连击率",
+        "EffectType": {
+          "value": 24,
+          "name": "SelfApplySpecBuff"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectBuffValue",
+          "Id": 129010202,
+          "Round": 2,
+          "Rate": 10000,
+          "Statck": 1
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "TriggerMechanics and its actual event producer -> MechanicsCondition -> TriggerOneMechanics",
+      "oldR23RecordedStateIds": {},
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffTrigger",
+      "type": "12:OnSelfHpDown",
+      "ids": [
+        126010201,
+        126020201,
+        126030201,
+        133010201,
+        133020201,
+        133030201
+      ],
+      "representative": 126010201,
+      "heroStar": [
+        126,
+        2
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 126010201,
+        "Name": "嗜血之力",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 12,
+            "name": "OnSelfHpDown"
+          },
+          "Condition": {
+            "value": 8,
+            "name": "SelfHpLowEver"
+          },
+          "Value": 5000,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "当自身血量低于50%时，添加吸血率提升buff",
+        "EffectType": {
+          "value": 24,
+          "name": "SelfApplySpecBuff"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectBuffValue",
+          "Id": 126010202,
+          "Round": 1000,
+          "Rate": 10000,
+          "Statck": 1
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "TriggerMechanics and its actual event producer -> MechanicsCondition -> TriggerOneMechanics",
+      "oldR23RecordedStateIds": {
+        "RULE-R06": [
+          133010201
+        ]
+      },
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffTrigger",
+      "type": "13:OnTakeDamageTimes",
+      "ids": [
+        168010202,
+        168020202,
+        168030202
+      ],
+      "representative": 168010202,
+      "heroStar": [
+        168,
+        2
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 168010202,
+        "Name": "尖刺甲壳-反伤中毒",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 13,
+            "name": "OnTakeDamageTimes"
+          },
+          "Condition": {
+            "value": 6,
+            "name": "Count"
+          },
+          "Value": 1,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "对伤害来源添加【中毒】",
+        "EffectType": {
+          "value": 48,
+          "name": "DmgSourceBuff"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectBuffValue",
+          "Id": 10016,
+          "Round": 3,
+          "Rate": 4800,
+          "Statck": 1
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "TriggerMechanics and its actual event producer -> MechanicsCondition -> TriggerOneMechanics",
+      "oldR23RecordedStateIds": {},
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffTrigger",
+      "type": "14:OnCritical",
+      "ids": [
+        135010201,
+        135020201,
+        135030201
+      ],
+      "representative": 135010201,
+      "heroStar": [
+        135,
+        2
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 135010201,
+        "Name": "摧坚破甲",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 14,
+            "name": "OnCritical"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "对目标造成暴击伤害时，概率施加【破甲】",
+        "EffectType": {
+          "value": 22,
+          "name": "DmgTargetProbApplyBuff"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectBuffValue",
+          "Id": 10007,
+          "Round": 3,
+          "Rate": 2500,
+          "Statck": 1
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "TriggerMechanics and its actual event producer -> MechanicsCondition -> TriggerOneMechanics",
+      "oldR23RecordedStateIds": {},
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffTrigger",
+      "type": "15:OnNormalAttack",
+      "ids": [
+        157010601,
+        157020601,
+        157030601,
+        157040601,
+        174010202,
+        174020202,
+        174030202
+      ],
+      "representative": 157010601,
+      "heroStar": [
+        157,
+        1
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 157010601,
+        "Name": "三仙聚灵-普攻附带灼烧",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 15,
+            "name": "OnNormalAttack"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "普攻概率附带灼烧",
+        "EffectType": {
+          "value": 22,
+          "name": "DmgTargetProbApplyBuff"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectBuffValue",
+          "Id": 10003,
+          "Round": 1000,
+          "Rate": 10000,
+          "Statck": 1
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 157010601,
+        "ShowId": 0
+      },
+      "consumer": "TriggerMechanics and its actual event producer -> MechanicsCondition -> TriggerOneMechanics",
+      "oldR23RecordedStateIds": {},
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffTrigger",
+      "type": "16:OnCauseDamageTimes",
+      "ids": [
+        134010201,
+        134020201,
+        134030201
+      ],
+      "representative": 134010201,
+      "heroStar": [
+        134,
+        2
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 134010201,
+        "Name": "锐击增伤",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 16,
+            "name": "OnCauseDamageTimes"
+          },
+          "Condition": {
+            "value": 6,
+            "name": "Count"
+          },
+          "Value": 3,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "每次造成3次伤害后，概率获得【会心】",
+        "EffectType": {
+          "value": 24,
+          "name": "SelfApplySpecBuff"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectBuffValue",
+          "Id": 10010,
+          "Round": 3,
+          "Rate": 3000,
+          "Statck": 1
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "TriggerMechanics and its actual event producer -> MechanicsCondition -> TriggerOneMechanics",
+      "oldR23RecordedStateIds": {},
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffTrigger",
+      "type": "17:OnAfterSkillCast",
+      "ids": [
+        141010201,
+        141020201,
+        141030201,
+        142010201,
+        142020201,
+        142030201,
+        143010201,
+        143020201,
+        143030201,
+        144010201,
+        144020201,
+        144030201,
+        148010201,
+        148020201,
+        148030201,
+        153010201,
+        153020201,
+        153030201,
+        156010201,
+        156020201,
+        156030201,
+        175010201,
+        175020201,
+        175030201,
+        176010201,
+        176020201,
+        176030201,
+        177010201,
+        177020201,
+        177030201
+      ],
+      "representative": 141010201,
+      "heroStar": [
+        141,
+        2
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 141010201,
+        "Name": "圣恩赐力-治疗添加伤害提升",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 17,
+            "name": "OnAfterSkillCast"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "治疗友方时，并提升目标攻击力",
+        "EffectType": {
+          "value": 22,
+          "name": "DmgTargetProbApplyBuff"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectBuffValue",
+          "Id": 141010202,
+          "Round": 1000,
+          "Rate": 10000,
+          "Statck": 1
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "TriggerMechanics and its actual event producer -> MechanicsCondition -> TriggerOneMechanics",
+      "oldR23RecordedStateIds": {
+        "RULE-R09": [
+          141010201
+        ],
+        "RULE-R10": [
+          153010201
+        ]
+      },
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffTrigger",
+      "type": "18:OnWhenDead",
+      "ids": [
+        151010201,
+        151020201,
+        151030201
+      ],
+      "representative": 151010201,
+      "heroStar": [
+        151,
+        2
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 151010201,
+        "Name": "酋长铁蹄-死亡复活",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 18,
+            "name": "OnWhenDead"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "死亡时复活",
+        "EffectType": {
+          "value": 31,
+          "name": "Rebirth"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectValue",
+          "Value": 4000
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "TriggerMechanics and its actual event producer -> MechanicsCondition -> TriggerOneMechanics",
+      "oldR23RecordedStateIds": {},
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffTrigger",
+      "type": "20:OnCounter",
+      "ids": [
+        127010201,
+        127020201,
+        127030201
+      ],
+      "representative": 127010201,
+      "heroStar": [
+        127,
+        2
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 127010201,
+        "Name": "愈战愈勇",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 20,
+            "name": "OnCounter"
+          },
+          "Condition": {
+            "value": 6,
+            "name": "Count"
+          },
+          "Value": 2,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "每进行2次反击，自身回复生命值",
+        "EffectType": {
+          "value": 25,
+          "name": "SelfAttrHealBuff"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectAttrValue",
+          "Id": {
+            "value": 1,
+            "name": "Base_damage"
+          },
+          "Value": 8000
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "TriggerMechanics and its actual event producer -> MechanicsCondition -> TriggerOneMechanics",
+      "oldR23RecordedStateIds": {},
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffTrigger",
+      "type": "21:OnAdd",
+      "ids": [
+        10006,
+        10007,
+        10008,
+        10009,
+        10010,
+        10011,
+        10013,
+        10016,
+        10017,
+        125010101,
+        125010301,
+        125020101,
+        125020301,
+        125030101,
+        125030301,
+        125040101,
+        126010202,
+        126010301,
+        126020202,
+        126020301,
+        126030202,
+        126030301,
+        127010101,
+        127010102,
+        127010301,
+        127020101,
+        127020102,
+        127020301,
+        127030101,
+        127030102,
+        127030301,
+        127040101,
+        127040102,
+        128010301,
+        128020301,
+        128030301,
+        129010101,
+        129010202,
+        129010301,
+        129010302,
+        129020101,
+        129020202,
+        129020301,
+        129030101,
+        129030202,
+        129030301,
+        129040101,
+        130010301,
+        130010302,
+        130020301,
+        130030301,
+        131010202,
+        131010301,
+        131010302,
+        131020202,
+        131020301,
+        131030202,
+        131030301,
+        132010301,
+        132010302,
+        132020301,
+        132030301,
+        133010202,
+        133010301,
+        133010302,
+        133020202,
+        133020301,
+        133020302,
+        133030202,
+        133030301,
+        133030302,
+        134010301,
+        134010302,
+        134020301,
+        134020302,
+        134030301,
+        134030302,
+        135010101,
+        135010301,
+        135010302,
+        135020301,
+        135020302,
+        135030301,
+        135030302,
+        136010301,
+        136010302,
+        136020301,
+        136020302,
+        136030301,
+        136030302,
+        137010301,
+        137020301,
+        137030301,
+        138010301,
+        138020301,
+        138030301,
+        139010101,
+        139010201,
+        139010301,
+        139020301,
+        139030301,
+        140010301,
+        140020301,
+        140030301,
+        141010203,
+        141010301,
+        141020203,
+        141020301,
+        141030203,
+        141030301,
+        142010301,
+        142020301,
+        142030301,
+        143010202,
+        143010301,
+        143020202,
+        143020301,
+        143030202,
+        143030301,
+        144010301,
+        144020301,
+        144030301,
+        145010202,
+        145010301,
+        145020202,
+        145020301,
+        145030202,
+        145030301,
+        146010301,
+        146020301,
+        146030301,
+        147010102,
+        147010202,
+        147010301,
+        147010302,
+        147020102,
+        147020202,
+        147020301,
+        147020302,
+        147030102,
+        147030202,
+        147030301,
+        147030302,
+        147040102,
+        148010301,
+        148020301,
+        148030301,
+        149010301,
+        149010302,
+        149020301,
+        149020302,
+        149030301,
+        149030302,
+        150010301,
+        150020301,
+        150030301,
+        151010101,
+        151010301,
+        151020101,
+        151020301,
+        151030101,
+        151030301,
+        151040101,
+        152010101,
+        152010202,
+        152010301,
+        152010302,
+        152020101,
+        152020202,
+        152020301,
+        152030101,
+        152030202,
+        152030301,
+        152040101,
+        153010202,
+        153010301,
+        153020202,
+        153020301,
+        153030202,
+        153030301,
+        154010202,
+        154010301,
+        154020301,
+        154030301,
+        155010202,
+        155010301,
+        155010302,
+        155020202,
+        155020301,
+        155020302,
+        155030202,
+        155030301,
+        155030302,
+        156010301,
+        156020301,
+        156030301,
+        157010301,
+        157010501,
+        157020301,
+        157020501,
+        157030301,
+        157030501,
+        157040501,
+        158010201,
+        158010203,
+        158010301,
+        158010302,
+        158020201,
+        158020203,
+        158020301,
+        158030201,
+        158030203,
+        158030301,
+        159010301,
+        159010302,
+        159020301,
+        159030301,
+        160010201,
+        160010203,
+        160010301,
+        160010302,
+        160020201,
+        160020203,
+        160020301,
+        160020302,
+        160030201,
+        160030203,
+        160030301,
+        160030302,
+        161010301,
+        161020301,
+        161030301,
+        162010101,
+        162010301,
+        162020101,
+        162020301,
+        162030101,
+        162030301,
+        162040101,
+        163010301,
+        163020301,
+        163030301,
+        164010102,
+        164010201,
+        164010301,
+        164020102,
+        164020201,
+        164020301,
+        164030102,
+        164030201,
+        164030301,
+        164040102,
+        165010202,
+        165010301,
+        165010302,
+        165020202,
+        165020301,
+        165030202,
+        165030301,
+        166010103,
+        166010301,
+        166010302,
+        166020301,
+        166020302,
+        166030301,
+        166030302,
+        167010201,
+        167010301,
+        167020201,
+        167020301,
+        167030201,
+        167030301,
+        168010201,
+        168010301,
+        168020201,
+        168020301,
+        168030201,
+        168030301,
+        169010203,
+        169010301,
+        169020203,
+        169020301,
+        169030203,
+        169030301,
+        170010301,
+        170010302,
+        170020301,
+        170020302,
+        170030301,
+        170030302,
+        171010202,
+        171010301,
+        171010302,
+        171020202,
+        171020301,
+        171030202,
+        171030301,
+        172010301,
+        172020301,
+        172030301,
+        173010101,
+        173010202,
+        173010301,
+        173020101,
+        173020202,
+        173020301,
+        173030101,
+        173030202,
+        173030301,
+        173040101,
+        174010301,
+        174020301,
+        174030301,
+        175010202,
+        175010301,
+        175020202,
+        175020301,
+        175030202,
+        175030301,
+        176010202,
+        176010301,
+        176020202,
+        176020301,
+        176030202,
+        176030301,
+        177010202,
+        177010301,
+        177020202,
+        177020301,
+        177030202,
+        177030301,
+        178010202,
+        178010301,
+        178010302,
+        178020202,
+        178020301,
+        178020302,
+        178030202,
+        178030301,
+        178030302,
+        179010202,
+        179010301,
+        179010302,
+        179020202,
+        179020301,
+        179020302,
+        179030202,
+        179030301,
+        179030302,
+        180010202,
+        180010301,
+        180010302,
+        180020202,
+        180020301,
+        180030202,
+        180030301,
+        181010202,
+        181010301,
+        181010302,
+        181020301,
+        181030301
+      ],
+      "representative": 10006,
+      "heroStar": [
+        125,
+        1
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 10006,
+        "Name": "坚固",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 21,
+            "name": "OnAdd"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "护甲提升",
+        "EffectType": {
+          "value": 7,
+          "name": "AttributeChange"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectAttrValue",
+          "Id": {
+            "value": 10007,
+            "name": "Armor_Bonus"
+          },
+          "Value": 1000
+        },
+        "Stack": 1,
+        "MaxStack": 5,
+        "AddType": {
+          "value": 3,
+          "name": "RoundStack"
+        },
+        "CanAddStack": true,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 1042
+      },
+      "consumer": "TriggerMechanics and its actual event producer -> MechanicsCondition -> TriggerOneMechanics",
+      "oldR23RecordedStateIds": {
+        "RULE-R01": [
+          10016
+        ],
+        "RULE-R02": [
+          10013,
+          139010101
+        ],
+        "RULE-R03": [
+          10010
+        ],
+        "RULE-R06": [
+          133010202
+        ],
+        "RULE-R10": [
+          10010,
+          153010202
+        ],
+        "RULE-R11a": [
+          10010,
+          147010102
+        ],
+        "RULE-R11b": [
+          10010,
+          147010102,
+          147010202
+        ],
+        "RULE-R12": [
+          10011
+        ],
+        "RULE-R13a": [
+          160010203
+        ],
+        "RULE-R13b": [
+          160010203
+        ],
+        "RULE-R15": [
+          10010
+        ],
+        "RULE-R17": [
+          145010202
+        ]
+      },
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffTrigger",
+      "type": "22:OnSelfOtherBuffAdd",
+      "ids": [
+        145010201,
+        145020201,
+        145030201,
+        150010202,
+        150020202,
+        150030202,
+        155010201,
+        155020201,
+        155030201,
+        165010201,
+        165020201,
+        165030201,
+        166010201,
+        166020201,
+        166030201
+      ],
+      "representative": 145010201,
+      "heroStar": [
+        145,
+        2
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 145010201,
+        "Name": "盾御固甲-自身有用护盾添加buff",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 22,
+            "name": "OnSelfOtherBuffAdd"
+          },
+          "Condition": {
+            "value": 12,
+            "name": "BuffId"
+          },
+          "Value": 10002,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "当自身存在护盾时，护甲提升",
+        "EffectType": {
+          "value": 24,
+          "name": "SelfApplySpecBuff"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectBuffValue",
+          "Id": 145010202,
+          "Round": 1000,
+          "Rate": 10000,
+          "Statck": 1
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "TriggerMechanics and its actual event producer -> MechanicsCondition -> TriggerOneMechanics",
+      "oldR23RecordedStateIds": {
+        "RULE-R17": [
+          145010201
+        ],
+        "RULE-R17b": [
+          150010202
+        ],
+        "RULE-R18": [
+          150010202
+        ]
+      },
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffTrigger",
+      "type": "23:OnCauseNotBuffDamageTimes",
+      "ids": [
+        170010201,
+        170020201,
+        170030201,
+        171010101,
+        172010201,
+        172020201,
+        172030201,
+        174010201,
+        174020201,
+        174030201,
+        180010201,
+        180020201,
+        180030201
+      ],
+      "representative": 170010201,
+      "heroStar": [
+        170,
+        2
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 170010201,
+        "Name": "凋零积蓄",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 23,
+            "name": "OnCauseNotBuffDamageTimes"
+          },
+          "Condition": {
+            "value": 6,
+            "name": "Count"
+          },
+          "Value": 4,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "每造成X直接伤害，施加【中毒】",
+        "EffectType": {
+          "value": 22,
+          "name": "DmgTargetProbApplyBuff"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectBuffValue",
+          "Id": 10016,
+          "Round": 3,
+          "Rate": 10000,
+          "Statck": 1
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "TriggerMechanics and its actual event producer -> MechanicsCondition -> TriggerOneMechanics",
+      "oldR23RecordedStateIds": {},
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffTrigger",
+      "type": "24:OnEveryXTurns",
+      "ids": [
+        157010201,
+        157020201,
+        157030201
+      ],
+      "representative": 157010201,
+      "heroStar": [
+        157,
+        2
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 157010201,
+        "Name": "聚灵焚衣",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 24,
+            "name": "OnEveryXTurns"
+          },
+          "Condition": {
+            "value": 6,
+            "name": "Count"
+          },
+          "Value": 2,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "每经过X回合，随机施加【灼烧】",
+        "EffectType": {
+          "value": 43,
+          "name": "AddBuffToRandomEnemy"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectBuffValue",
+          "Id": 10003,
+          "Round": 1000,
+          "Rate": 1500,
+          "Statck": 1
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "TriggerMechanics and its actual event producer -> MechanicsCondition -> TriggerOneMechanics",
+      "oldR23RecordedStateIds": {},
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffTrigger",
+      "type": "28:OnDamageWithBuff",
+      "ids": [
+        158010202,
+        158020202,
+        158030202,
+        160010202,
+        160020202,
+        160030202,
+        169010201,
+        169010202,
+        169020201,
+        169020202,
+        169030201,
+        169030202,
+        178010201,
+        178020201,
+        178030201,
+        179010201,
+        179020201,
+        179030201
+      ],
+      "representative": 158010202,
+      "heroStar": [
+        158,
+        2
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 158010202,
+        "Name": "灼刃噬魂-额外提升吸血",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 28,
+            "name": "OnDamageWithBuff"
+          },
+          "Condition": {
+            "value": 13,
+            "name": "State"
+          },
+          "Value": 0,
+          "State": {
+            "value": 1,
+            "name": "Burn"
+          }
+        },
+        "Description": "对【灼烧】目标造成直接伤害时，提升吸血率",
+        "EffectType": {
+          "value": 24,
+          "name": "SelfApplySpecBuff"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectBuffValue",
+          "Id": 158010203,
+          "Round": 0,
+          "Rate": 10000,
+          "Statck": 1
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "TriggerMechanics and its actual event producer -> MechanicsCondition -> TriggerOneMechanics",
+      "oldR23RecordedStateIds": {},
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffTrigger",
+      "type": "31:OnBeforeNotBuffDamageTimes",
+      "ids": [
+        130010201,
+        130020201,
+        130030201,
+        131010201,
+        131020201,
+        131030201,
+        136010201,
+        136020201,
+        136030201,
+        137010201,
+        137020201,
+        137030201,
+        138010201,
+        138020201,
+        138030201,
+        141010202,
+        141020202,
+        141030202,
+        146010101,
+        146010201,
+        146020101,
+        146020201,
+        146030101,
+        146030201,
+        146040101,
+        149010201,
+        149020201,
+        149030201,
+        150010203,
+        150020203,
+        150030203,
+        153010101,
+        157010401,
+        157020401,
+        157030401,
+        157040401,
+        159010201,
+        159020201,
+        159030201,
+        161010102,
+        161020102,
+        161030102,
+        161040102,
+        162010201,
+        162020201,
+        162030201,
+        171010201,
+        171010203,
+        171020201,
+        171030201,
+        181010201,
+        181020201,
+        181030201
+      ],
+      "representative": 130010201,
+      "heroStar": [
+        130,
+        2
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 130010201,
+        "Name": "追窃绝杀",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 31,
+            "name": "OnBeforeNotBuffDamageTimes"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "对持有【标记】敌人造成伤害时，攻击提升",
+        "EffectType": {
+          "value": 20,
+          "name": "AttackBuffOwnerAttrChange"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectBuffAttrValue",
+          "BuffId": 10008,
+          "Id": {
+            "value": 10005,
+            "name": "Base_damage_Bonus"
+          },
+          "Value": 1200
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "TriggerMechanics and its actual event producer -> MechanicsCondition -> TriggerOneMechanics",
+      "oldR23RecordedStateIds": {
+        "RULE-R01": [
+          161010102
+        ],
+        "RULE-R03": [
+          153010101
+        ],
+        "RULE-R07": [
+          161010102
+        ],
+        "RULE-R09": [
+          141010202
+        ],
+        "RULE-R10": [
+          153010101
+        ],
+        "RULE-R12": [
+          138010201
+        ],
+        "RULE-R15": [
+          153010101
+        ],
+        "RULE-R16": [
+          161010102
+        ],
+        "RULE-R17b": [
+          150010203
+        ],
+        "RULE-R18": [
+          150010203
+        ]
+      },
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffTrigger",
+      "type": "32:OnActionEnd",
+      "ids": [
+        173010201,
+        173020201,
+        173030201
+      ],
+      "representative": 173010201,
+      "heroStar": [
+        173,
+        2
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 173010201,
+        "Name": "御盾凝聚",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 32,
+            "name": "OnActionEnd"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "回合结束，概率获得【护盾】",
+        "EffectType": {
+          "value": 24,
+          "name": "SelfApplySpecBuff"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectBuffValue",
+          "Id": 173010202,
+          "Round": 0,
+          "Rate": 3500,
+          "Statck": 1
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "TriggerMechanics and its actual event producer -> MechanicsCondition -> TriggerOneMechanics",
+      "oldR23RecordedStateIds": {},
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffCondition",
+      "type": "1:None",
+      "ids": [
+        10002,
+        10003,
+        10005,
+        10006,
+        10007,
+        10008,
+        10009,
+        10010,
+        10011,
+        10012,
+        10013,
+        10014,
+        10016,
+        10017,
+        125010101,
+        125010201,
+        125010301,
+        125020101,
+        125020201,
+        125020301,
+        125030101,
+        125030201,
+        125030301,
+        125040101,
+        126010202,
+        126010301,
+        126020202,
+        126020301,
+        126030202,
+        126030301,
+        127010101,
+        127010102,
+        127010301,
+        127020101,
+        127020102,
+        127020301,
+        127030101,
+        127030102,
+        127030301,
+        127040101,
+        127040102,
+        128010201,
+        128010301,
+        128020201,
+        128020301,
+        128030201,
+        128030301,
+        129010101,
+        129010202,
+        129010301,
+        129010302,
+        129020101,
+        129020202,
+        129020301,
+        129030101,
+        129030202,
+        129030301,
+        129040101,
+        130010201,
+        130010301,
+        130010302,
+        130020201,
+        130020301,
+        130030201,
+        130030301,
+        131010202,
+        131010301,
+        131010302,
+        131020202,
+        131020301,
+        131030202,
+        131030301,
+        132010201,
+        132010301,
+        132010302,
+        132020201,
+        132020301,
+        132030201,
+        132030301,
+        133010202,
+        133010301,
+        133010302,
+        133020202,
+        133020301,
+        133020302,
+        133030202,
+        133030301,
+        133030302,
+        134010301,
+        134010302,
+        134020301,
+        134020302,
+        134030301,
+        134030302,
+        135010101,
+        135010201,
+        135010301,
+        135010302,
+        135020201,
+        135020301,
+        135020302,
+        135030201,
+        135030301,
+        135030302,
+        136010201,
+        136010301,
+        136010302,
+        136020201,
+        136020301,
+        136020302,
+        136030201,
+        136030301,
+        136030302,
+        137010201,
+        137010301,
+        137020201,
+        137020301,
+        137030201,
+        137030301,
+        138010301,
+        138020301,
+        138030301,
+        139010101,
+        139010102,
+        139010201,
+        139010202,
+        139010301,
+        139020202,
+        139020301,
+        139030202,
+        139030301,
+        140010201,
+        140010301,
+        140020201,
+        140020301,
+        140030201,
+        140030301,
+        141010201,
+        141010202,
+        141010203,
+        141010301,
+        141020201,
+        141020202,
+        141020203,
+        141020301,
+        141030201,
+        141030202,
+        141030203,
+        141030301,
+        142010201,
+        142010301,
+        142020201,
+        142020301,
+        142030201,
+        142030301,
+        143010201,
+        143010202,
+        143010301,
+        143020201,
+        143020202,
+        143020301,
+        143030201,
+        143030202,
+        143030301,
+        144010201,
+        144010301,
+        144020201,
+        144020301,
+        144030201,
+        144030301,
+        145010202,
+        145010301,
+        145020202,
+        145020301,
+        145030202,
+        145030301,
+        146010101,
+        146010201,
+        146010301,
+        146020101,
+        146020201,
+        146020301,
+        146030101,
+        146030201,
+        146030301,
+        146040101,
+        147010101,
+        147010102,
+        147010201,
+        147010202,
+        147010301,
+        147010302,
+        147020101,
+        147020102,
+        147020201,
+        147020202,
+        147020301,
+        147020302,
+        147030101,
+        147030102,
+        147030201,
+        147030202,
+        147030301,
+        147030302,
+        147040101,
+        147040102,
+        148010201,
+        148010301,
+        148020201,
+        148020301,
+        148030201,
+        148030301,
+        149010201,
+        149010301,
+        149010302,
+        149020201,
+        149020301,
+        149020302,
+        149030201,
+        149030301,
+        149030302,
+        150010201,
+        150010203,
+        150010301,
+        150020201,
+        150020203,
+        150020301,
+        150030201,
+        150030203,
+        150030301,
+        151010101,
+        151010201,
+        151010301,
+        151020101,
+        151020201,
+        151020301,
+        151030101,
+        151030201,
+        151030301,
+        151040101,
+        152010101,
+        152010201,
+        152010202,
+        152010301,
+        152010302,
+        152020101,
+        152020201,
+        152020202,
+        152020301,
+        152030101,
+        152030201,
+        152030202,
+        152030301,
+        152040101,
+        153010101,
+        153010201,
+        153010202,
+        153010301,
+        153020201,
+        153020202,
+        153020301,
+        153030201,
+        153030202,
+        153030301,
+        154010201,
+        154010202,
+        154010301,
+        154020201,
+        154020301,
+        154030201,
+        154030301,
+        155010202,
+        155010301,
+        155010302,
+        155020202,
+        155020301,
+        155020302,
+        155030202,
+        155030301,
+        155030302,
+        156010201,
+        156010301,
+        156020201,
+        156020301,
+        156030201,
+        156030301,
+        157010301,
+        157010401,
+        157010501,
+        157010601,
+        157020301,
+        157020401,
+        157020501,
+        157020601,
+        157030301,
+        157030401,
+        157030501,
+        157030601,
+        157040401,
+        157040501,
+        157040601,
+        158010201,
+        158010203,
+        158010301,
+        158010302,
+        158020201,
+        158020203,
+        158020301,
+        158030201,
+        158030203,
+        158030301,
+        159010201,
+        159010301,
+        159010302,
+        159020201,
+        159020301,
+        159030201,
+        159030301,
+        160010201,
+        160010203,
+        160010301,
+        160010302,
+        160020201,
+        160020203,
+        160020301,
+        160020302,
+        160030201,
+        160030203,
+        160030301,
+        160030302,
+        161010102,
+        161010201,
+        161010301,
+        161020102,
+        161020201,
+        161020301,
+        161030102,
+        161030201,
+        161030301,
+        161040102,
+        162010101,
+        162010301,
+        162020101,
+        162020301,
+        162030101,
+        162030301,
+        162040101,
+        163010301,
+        163020301,
+        163030301,
+        164010102,
+        164010201,
+        164010301,
+        164020102,
+        164020201,
+        164020301,
+        164030102,
+        164030201,
+        164030301,
+        164040102,
+        165010202,
+        165010301,
+        165010302,
+        165020202,
+        165020301,
+        165030202,
+        165030301,
+        166010101,
+        166010103,
+        166010301,
+        166010302,
+        166020101,
+        166020301,
+        166020302,
+        166030101,
+        166030301,
+        166030302,
+        166040101,
+        167010201,
+        167010301,
+        167020201,
+        167020301,
+        167030201,
+        167030301,
+        168010201,
+        168010301,
+        168020201,
+        168020301,
+        168030201,
+        168030301,
+        169010203,
+        169010301,
+        169020203,
+        169020301,
+        169030203,
+        169030301,
+        170010301,
+        170010302,
+        170020301,
+        170020302,
+        170030301,
+        170030302,
+        171010202,
+        171010301,
+        171010302,
+        171020202,
+        171020301,
+        171030202,
+        171030301,
+        172010301,
+        172020301,
+        172030301,
+        173010101,
+        173010201,
+        173010202,
+        173010301,
+        173020101,
+        173020201,
+        173020202,
+        173020301,
+        173030101,
+        173030201,
+        173030202,
+        173030301,
+        173040101,
+        174010202,
+        174010301,
+        174020202,
+        174020301,
+        174030202,
+        174030301,
+        175010201,
+        175010202,
+        175010301,
+        175020201,
+        175020202,
+        175020301,
+        175030201,
+        175030202,
+        175030301,
+        176010201,
+        176010202,
+        176010301,
+        176020201,
+        176020202,
+        176020301,
+        176030201,
+        176030202,
+        176030301,
+        177010201,
+        177010202,
+        177010301,
+        177020201,
+        177020202,
+        177020301,
+        177030201,
+        177030202,
+        177030301,
+        178010202,
+        178010301,
+        178010302,
+        178020202,
+        178020301,
+        178020302,
+        178030202,
+        178030301,
+        178030302,
+        179010202,
+        179010301,
+        179010302,
+        179020202,
+        179020301,
+        179020302,
+        179030202,
+        179030301,
+        179030302,
+        180010201,
+        180010202,
+        180010301,
+        180010302,
+        180020201,
+        180020202,
+        180020301,
+        180030201,
+        180030202,
+        180030301,
+        181010202,
+        181010301,
+        181010302,
+        181020301,
+        181030301
+      ],
+      "representative": 10002,
+      "heroStar": [
+        144,
+        1
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 10002,
+        "Name": "通用护盾",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 1,
+            "name": "OnAction"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "提供护盾",
+        "EffectType": {
+          "value": 32,
+          "name": "Shield"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectValue",
+          "Value": 8000
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 90002,
+        "ShowId": 0
+      },
+      "consumer": "MechanicsCondition using actual state owner/other/opportunities/turns/buffId",
+      "oldR23RecordedStateIds": {
+        "RULE-R01": [
+          10016,
+          161010102
+        ],
+        "RULE-R02": [
+          10013,
+          139010101,
+          139010102
+        ],
+        "RULE-R03": [
+          10010,
+          153010101
+        ],
+        "RULE-R04": [
+          10003
+        ],
+        "RULE-R06": [
+          133010202
+        ],
+        "RULE-R07": [
+          161010102
+        ],
+        "RULE-R09": [
+          141010201,
+          141010202
+        ],
+        "RULE-R10": [
+          10010,
+          153010101,
+          153010201,
+          153010202
+        ],
+        "RULE-R11a": [
+          10010,
+          147010101,
+          147010102
+        ],
+        "RULE-R11b": [
+          10010,
+          147010101,
+          147010102,
+          147010201,
+          147010202
+        ],
+        "RULE-R12": [
+          10011
+        ],
+        "RULE-R13a": [
+          10003,
+          160010203
+        ],
+        "RULE-R13b": [
+          10003,
+          160010203
+        ],
+        "RULE-R15": [
+          10010,
+          153010101
+        ],
+        "RULE-R16": [
+          161010102
+        ],
+        "RULE-R17": [
+          10002,
+          145010202
+        ],
+        "RULE-R17b": [
+          150010203
+        ],
+        "RULE-R18": [
+          150010201,
+          150010203
+        ]
+      },
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffCondition",
+      "type": "3:TargetHpLowEver",
+      "ids": [
+        171010201,
+        171010203,
+        171020201,
+        171030201,
+        181010201,
+        181020201,
+        181030201
+      ],
+      "representative": 171010201,
+      "heroStar": [
+        171,
+        2
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 171010201,
+        "Name": "致命追猎-添加爆伤提高",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 31,
+            "name": "OnBeforeNotBuffDamageTimes"
+          },
+          "Condition": {
+            "value": 3,
+            "name": "TargetHpLowEver"
+          },
+          "Value": 7500,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "对低于75%生命敌人造成伤害时，提升爆伤",
+        "EffectType": {
+          "value": 24,
+          "name": "SelfApplySpecBuff"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectBuffValue",
+          "Id": 171010202,
+          "Round": 0,
+          "Rate": 10000,
+          "Statck": 1
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "MechanicsCondition using actual state owner/other/opportunities/turns/buffId",
+      "oldR23RecordedStateIds": {},
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffCondition",
+      "type": "5:TargetHpHighEver",
+      "ids": [
+        131010201,
+        131020201,
+        131030201
+      ],
+      "representative": 131010201,
+      "heroStar": [
+        131,
+        2
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 131010201,
+        "Name": "盛血裁决",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 31,
+            "name": "OnBeforeNotBuffDamageTimes"
+          },
+          "Condition": {
+            "value": 5,
+            "name": "TargetHpHighEver"
+          },
+          "Value": 9999,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "对满血目标造成伤害时，自身临时获得伤害加成",
+        "EffectType": {
+          "value": 24,
+          "name": "SelfApplySpecBuff"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectBuffValue",
+          "Id": 131010202,
+          "Round": 0,
+          "Rate": 10000,
+          "Statck": 1
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "MechanicsCondition using actual state owner/other/opportunities/turns/buffId",
+      "oldR23RecordedStateIds": {},
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffCondition",
+      "type": "6:Count",
+      "ids": [
+        10015,
+        127010201,
+        127020201,
+        127030201,
+        129010201,
+        129020201,
+        129030201,
+        134010201,
+        134020201,
+        134030201,
+        138010201,
+        138020201,
+        138030201,
+        157010201,
+        157020201,
+        157030201,
+        162010201,
+        162020201,
+        162030201,
+        168010202,
+        168020202,
+        168030202,
+        170010201,
+        170020201,
+        170030201,
+        171010101,
+        172010201,
+        172020201,
+        172030201,
+        174010201,
+        174020201,
+        174030201
+      ],
+      "representative": 10015,
+      "heroStar": [
+        150,
+        1
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 10015,
+        "Name": "生机",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 4,
+            "name": "OnBeforeDmgTrigger"
+          },
+          "Condition": {
+            "value": 6,
+            "name": "Count"
+          },
+          "Value": 2,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "每攻击2次，回复生命值",
+        "EffectType": {
+          "value": 25,
+          "name": "SelfAttrHealBuff"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectAttrValue",
+          "Id": {
+            "value": 1,
+            "name": "Base_damage"
+          },
+          "Value": 7500
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 1048
+      },
+      "consumer": "MechanicsCondition using actual state owner/other/opportunities/turns/buffId",
+      "oldR23RecordedStateIds": {
+        "RULE-R12": [
+          138010201
+        ],
+        "RULE-R17b": [
+          10015
+        ],
+        "RULE-R18": [
+          10015
+        ]
+      },
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffCondition",
+      "type": "8:SelfHpLowEver",
+      "ids": [
+        126010201,
+        126020201,
+        126030201,
+        133010201,
+        133020201,
+        133030201
+      ],
+      "representative": 126010201,
+      "heroStar": [
+        126,
+        2
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 126010201,
+        "Name": "嗜血之力",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 12,
+            "name": "OnSelfHpDown"
+          },
+          "Condition": {
+            "value": 8,
+            "name": "SelfHpLowEver"
+          },
+          "Value": 5000,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "当自身血量低于50%时，添加吸血率提升buff",
+        "EffectType": {
+          "value": 24,
+          "name": "SelfApplySpecBuff"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectBuffValue",
+          "Id": 126010202,
+          "Round": 1000,
+          "Rate": 10000,
+          "Statck": 1
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "MechanicsCondition using actual state owner/other/opportunities/turns/buffId",
+      "oldR23RecordedStateIds": {
+        "RULE-R06": [
+          133010201
+        ]
+      },
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffCondition",
+      "type": "11:SelfHasShield",
+      "ids": [
+        163010201,
+        163020201,
+        163030201
+      ],
+      "representative": 163010201,
+      "heroStar": [
+        163,
+        2
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 163010201,
+        "Name": "寒冰护甲",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 1,
+            "name": "OnAction"
+          },
+          "Condition": {
+            "value": 11,
+            "name": "SelfHasShield"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "回合开始，自身没护盾则获得【护盾】",
+        "EffectType": {
+          "value": 41,
+          "name": "GainShield"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectShieldValue",
+          "Id": {
+            "value": 1,
+            "name": "Base_damage"
+          },
+          "Factor": 3000,
+          "Round": 2,
+          "ShieldId": 10002
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "MechanicsCondition using actual state owner/other/opportunities/turns/buffId",
+      "oldR23RecordedStateIds": {},
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffCondition",
+      "type": "12:BuffId",
+      "ids": [
+        145010201,
+        145020201,
+        145030201,
+        150010202,
+        150020202,
+        150030202,
+        155010201,
+        155020201,
+        155030201,
+        165010201,
+        165020201,
+        165030201,
+        166010201,
+        166020201,
+        166030201
+      ],
+      "representative": 145010201,
+      "heroStar": [
+        145,
+        2
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 145010201,
+        "Name": "盾御固甲-自身有用护盾添加buff",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 22,
+            "name": "OnSelfOtherBuffAdd"
+          },
+          "Condition": {
+            "value": 12,
+            "name": "BuffId"
+          },
+          "Value": 10002,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "当自身存在护盾时，护甲提升",
+        "EffectType": {
+          "value": 24,
+          "name": "SelfApplySpecBuff"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectBuffValue",
+          "Id": 145010202,
+          "Round": 1000,
+          "Rate": 10000,
+          "Statck": 1
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "MechanicsCondition using actual state owner/other/opportunities/turns/buffId",
+      "oldR23RecordedStateIds": {
+        "RULE-R17": [
+          145010201
+        ],
+        "RULE-R17b": [
+          150010202
+        ],
+        "RULE-R18": [
+          150010202
+        ]
+      },
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffCondition",
+      "type": "13:State",
+      "ids": [
+        158010202,
+        158020202,
+        158030202,
+        160010202,
+        160020202,
+        160030202,
+        169010201,
+        169010202,
+        169020201,
+        169020202,
+        169030201,
+        169030202,
+        178010201,
+        178020201,
+        178030201,
+        179010201,
+        179020201,
+        179030201
+      ],
+      "representative": 158010202,
+      "heroStar": [
+        158,
+        2
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 158010202,
+        "Name": "灼刃噬魂-额外提升吸血",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 28,
+            "name": "OnDamageWithBuff"
+          },
+          "Condition": {
+            "value": 13,
+            "name": "State"
+          },
+          "Value": 0,
+          "State": {
+            "value": 1,
+            "name": "Burn"
+          }
+        },
+        "Description": "对【灼烧】目标造成直接伤害时，提升吸血率",
+        "EffectType": {
+          "value": 24,
+          "name": "SelfApplySpecBuff"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectBuffValue",
+          "Id": 158010203,
+          "Round": 0,
+          "Rate": 10000,
+          "Statck": 1
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "MechanicsCondition using actual state owner/other/opportunities/turns/buffId",
+      "oldR23RecordedStateIds": {},
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffFinish",
+      "type": "3:OnBattleEnd",
+      "ids": [
+        10002,
+        10003,
+        10005,
+        10006,
+        10007,
+        10008,
+        10009,
+        10011,
+        10012,
+        10013,
+        10014,
+        10015,
+        10016,
+        125010101,
+        125010201,
+        125010301,
+        125020101,
+        125020201,
+        125020301,
+        125030101,
+        125030201,
+        125030301,
+        125040101,
+        126010201,
+        126010301,
+        126020201,
+        126020301,
+        126030201,
+        126030301,
+        127010101,
+        127010102,
+        127010201,
+        127010301,
+        127020101,
+        127020102,
+        127020201,
+        127020301,
+        127030101,
+        127030102,
+        127030201,
+        127030301,
+        127040101,
+        127040102,
+        128010201,
+        128010301,
+        128020201,
+        128020301,
+        128030201,
+        128030301,
+        129010101,
+        129010201,
+        129010202,
+        129010301,
+        129010302,
+        129020101,
+        129020201,
+        129020202,
+        129020301,
+        129030101,
+        129030201,
+        129030202,
+        129030301,
+        129040101,
+        130010201,
+        130010301,
+        130010302,
+        130020201,
+        130020301,
+        130030201,
+        130030301,
+        131010201,
+        131010301,
+        131010302,
+        131020201,
+        131020301,
+        131030201,
+        131030301,
+        132010201,
+        132010301,
+        132010302,
+        132020201,
+        132020301,
+        132030201,
+        132030301,
+        133010201,
+        133010301,
+        133010302,
+        133020201,
+        133020301,
+        133020302,
+        133030201,
+        133030301,
+        133030302,
+        134010201,
+        134010301,
+        134010302,
+        134020201,
+        134020301,
+        134020302,
+        134030201,
+        134030301,
+        134030302,
+        135010201,
+        135010301,
+        135010302,
+        135020201,
+        135020301,
+        135020302,
+        135030201,
+        135030301,
+        135030302,
+        136010201,
+        136010301,
+        136010302,
+        136020201,
+        136020301,
+        136020302,
+        136030201,
+        136030301,
+        136030302,
+        137010201,
+        137010301,
+        137020201,
+        137020301,
+        137030201,
+        137030301,
+        138010201,
+        138010301,
+        138020201,
+        138020301,
+        138030201,
+        138030301,
+        139010101,
+        139010102,
+        139010201,
+        139010202,
+        139010301,
+        139020202,
+        139020301,
+        139030202,
+        139030301,
+        140010201,
+        140010301,
+        140020201,
+        140020301,
+        140030201,
+        140030301,
+        141010201,
+        141010202,
+        141010301,
+        141020201,
+        141020202,
+        141020301,
+        141030201,
+        141030202,
+        141030301,
+        142010201,
+        142010301,
+        142020201,
+        142020301,
+        142030201,
+        142030301,
+        143010201,
+        143010202,
+        143010301,
+        143020201,
+        143020202,
+        143020301,
+        143030201,
+        143030202,
+        143030301,
+        144010201,
+        144010301,
+        144020201,
+        144020301,
+        144030201,
+        144030301,
+        145010201,
+        145010301,
+        145020201,
+        145020301,
+        145030201,
+        145030301,
+        146010101,
+        146010201,
+        146010301,
+        146020101,
+        146020201,
+        146020301,
+        146030101,
+        146030201,
+        146030301,
+        146040101,
+        147010101,
+        147010102,
+        147010201,
+        147010301,
+        147010302,
+        147020101,
+        147020102,
+        147020201,
+        147020301,
+        147020302,
+        147030101,
+        147030102,
+        147030201,
+        147030301,
+        147030302,
+        147040101,
+        147040102,
+        148010201,
+        148010301,
+        148020201,
+        148020301,
+        148030201,
+        148030301,
+        149010201,
+        149010301,
+        149010302,
+        149020201,
+        149020301,
+        149020302,
+        149030201,
+        149030301,
+        149030302,
+        150010201,
+        150010202,
+        150010301,
+        150020201,
+        150020202,
+        150020301,
+        150030201,
+        150030202,
+        150030301,
+        151010101,
+        151010201,
+        151010301,
+        151020101,
+        151020201,
+        151020301,
+        151030101,
+        151030201,
+        151030301,
+        151040101,
+        152010101,
+        152010201,
+        152010202,
+        152010301,
+        152010302,
+        152020101,
+        152020201,
+        152020202,
+        152020301,
+        152030101,
+        152030201,
+        152030202,
+        152030301,
+        152040101,
+        153010101,
+        153010201,
+        153010202,
+        153010301,
+        153020201,
+        153020202,
+        153020301,
+        153030201,
+        153030202,
+        153030301,
+        154010201,
+        154010202,
+        154010301,
+        154020201,
+        154020301,
+        154030201,
+        154030301,
+        155010201,
+        155010301,
+        155010302,
+        155020201,
+        155020301,
+        155020302,
+        155030201,
+        155030301,
+        155030302,
+        156010201,
+        156010301,
+        156020201,
+        156020301,
+        156030201,
+        156030301,
+        157010201,
+        157010301,
+        157010401,
+        157010501,
+        157010601,
+        157020201,
+        157020301,
+        157020401,
+        157020501,
+        157020601,
+        157030201,
+        157030301,
+        157030401,
+        157030501,
+        157030601,
+        157040401,
+        157040501,
+        157040601,
+        158010201,
+        158010202,
+        158010301,
+        158010302,
+        158020201,
+        158020202,
+        158020301,
+        158030201,
+        158030202,
+        158030301,
+        159010201,
+        159010301,
+        159010302,
+        159020201,
+        159020301,
+        159030201,
+        159030301,
+        160010201,
+        160010202,
+        160010301,
+        160010302,
+        160020201,
+        160020202,
+        160020301,
+        160020302,
+        160030201,
+        160030202,
+        160030301,
+        160030302,
+        161010201,
+        161010301,
+        161020201,
+        161020301,
+        161030201,
+        161030301,
+        162010101,
+        162010201,
+        162010301,
+        162020101,
+        162020201,
+        162020301,
+        162030101,
+        162030201,
+        162030301,
+        162040101,
+        163010201,
+        163010301,
+        163020201,
+        163020301,
+        163030201,
+        163030301,
+        164010201,
+        164010301,
+        164020201,
+        164020301,
+        164030201,
+        164030301,
+        165010201,
+        165010301,
+        165010302,
+        165020201,
+        165020301,
+        165030201,
+        165030301,
+        166010101,
+        166010103,
+        166010201,
+        166010301,
+        166010302,
+        166020101,
+        166020201,
+        166020301,
+        166020302,
+        166030101,
+        166030201,
+        166030301,
+        166030302,
+        166040101,
+        167010201,
+        167010301,
+        167020201,
+        167020301,
+        167030201,
+        167030301,
+        168010201,
+        168010202,
+        168010301,
+        168020201,
+        168020202,
+        168020301,
+        168030201,
+        168030202,
+        168030301,
+        169010201,
+        169010202,
+        169010301,
+        169020201,
+        169020202,
+        169020301,
+        169030201,
+        169030202,
+        169030301,
+        170010201,
+        170010301,
+        170010302,
+        170020201,
+        170020301,
+        170020302,
+        170030201,
+        170030301,
+        170030302,
+        171010101,
+        171010201,
+        171010203,
+        171010301,
+        171010302,
+        171020201,
+        171020301,
+        171030201,
+        171030301,
+        172010201,
+        172010301,
+        172020201,
+        172020301,
+        172030201,
+        172030301,
+        173010101,
+        173010201,
+        173010301,
+        173020101,
+        173020201,
+        173020301,
+        173030101,
+        173030201,
+        173030301,
+        173040101,
+        174010201,
+        174010301,
+        174020201,
+        174020301,
+        174030201,
+        174030301,
+        175010201,
+        175010202,
+        175010301,
+        175020201,
+        175020202,
+        175020301,
+        175030201,
+        175030202,
+        175030301,
+        176010201,
+        176010301,
+        176020201,
+        176020301,
+        176030201,
+        176030301,
+        177010201,
+        177010301,
+        177020201,
+        177020301,
+        177030201,
+        177030301,
+        178010201,
+        178010301,
+        178010302,
+        178020201,
+        178020301,
+        178020302,
+        178030201,
+        178030301,
+        178030302,
+        179010201,
+        179010301,
+        179010302,
+        179020201,
+        179020301,
+        179020302,
+        179030201,
+        179030301,
+        179030302,
+        180010201,
+        180010202,
+        180010301,
+        180010302,
+        180020201,
+        180020202,
+        180020301,
+        180030201,
+        180030202,
+        180030301,
+        181010201,
+        181010301,
+        181010302,
+        181020201,
+        181020301,
+        181030201,
+        181030301
+      ],
+      "representative": 10002,
+      "heroStar": [
+        144,
+        1
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 10002,
+        "Name": "通用护盾",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 1,
+            "name": "OnAction"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "提供护盾",
+        "EffectType": {
+          "value": 32,
+          "name": "Shield"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectValue",
+          "Value": 8000
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 90002,
+        "ShowId": 0
+      },
+      "consumer": "FinishMechanics or RemoveMechanicsBuff dependency or TriggerOneMechanics success; BattleEnd by encounter lifecycle",
+      "oldR23RecordedStateIds": {
+        "RULE-R01": [
+          10016
+        ],
+        "RULE-R02": [
+          10013,
+          139010101,
+          139010102
+        ],
+        "RULE-R03": [
+          153010101
+        ],
+        "RULE-R04": [
+          10003
+        ],
+        "RULE-R06": [
+          133010201
+        ],
+        "RULE-R09": [
+          141010201,
+          141010202
+        ],
+        "RULE-R10": [
+          153010101,
+          153010201,
+          153010202
+        ],
+        "RULE-R11a": [
+          147010101,
+          147010102
+        ],
+        "RULE-R11b": [
+          147010101,
+          147010102,
+          147010201
+        ],
+        "RULE-R12": [
+          10011,
+          138010201
+        ],
+        "RULE-R13a": [
+          10003
+        ],
+        "RULE-R13b": [
+          10003
+        ],
+        "RULE-R15": [
+          153010101
+        ],
+        "RULE-R17": [
+          10002,
+          145010201
+        ],
+        "RULE-R17b": [
+          10015,
+          150010202
+        ],
+        "RULE-R18": [
+          10015,
+          150010201,
+          150010202
+        ]
+      },
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffFinish",
+      "type": "4:OnTakeDamage",
+      "ids": [
+        164010102,
+        164020102,
+        164030102,
+        164040102,
+        176010202,
+        176020202,
+        176030202
+      ],
+      "representative": 164010102,
+      "heroStar": [
+        164,
+        1
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 164010102,
+        "Name": "圣光预言",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 4,
+            "name": "OnTakeDamage"
+          },
+          "Num": 1
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 21,
+            "name": "OnAdd"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "提升伤害减免",
+        "EffectType": {
+          "value": 7,
+          "name": "AttributeChange"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectAttrValue",
+          "Id": {
+            "value": 10022,
+            "name": "DamageReduction"
+          },
+          "Value": 2000
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 1035
+      },
+      "consumer": "FinishMechanics or RemoveMechanicsBuff dependency or TriggerOneMechanics success; BattleEnd by encounter lifecycle",
+      "oldR23RecordedStateIds": {},
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffFinish",
+      "type": "5:OnCauseDamage",
+      "ids": [
+        131010202,
+        131020202,
+        131030202,
+        135010101,
+        141010203,
+        141020203,
+        141030203,
+        147010202,
+        147020202,
+        147030202,
+        158010203,
+        158020203,
+        158030203,
+        160010203,
+        160020203,
+        160030203,
+        169010203,
+        169020203,
+        169030203,
+        171010202,
+        171020202,
+        171030202,
+        177010202,
+        177020202,
+        177030202,
+        178010202,
+        178020202,
+        178030202,
+        179010202,
+        179020202,
+        179030202,
+        181010202
+      ],
+      "representative": 131010202,
+      "heroStar": [
+        131,
+        2
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 131010202,
+        "Name": "盛血裁决-伤害加成",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 5,
+            "name": "OnCauseDamage"
+          },
+          "Num": 1
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 21,
+            "name": "OnAdd"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "提升伤害加成",
+        "EffectType": {
+          "value": 7,
+          "name": "AttributeChange"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectAttrValue",
+          "Id": {
+            "value": 10021,
+            "name": "DamageIncreased"
+          },
+          "Value": 2000
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 1033
+      },
+      "consumer": "FinishMechanics or RemoveMechanicsBuff dependency or TriggerOneMechanics success; BattleEnd by encounter lifecycle",
+      "oldR23RecordedStateIds": {
+        "RULE-R11b": [
+          147010202
+        ],
+        "RULE-R13a": [
+          160010203
+        ],
+        "RULE-R13b": [
+          160010203
+        ]
+      },
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffFinish",
+      "type": "7:OnSelfHPUp",
+      "ids": [
+        126010202,
+        126020202,
+        126030202,
+        133010202,
+        133020202,
+        133030202
+      ],
+      "representative": 126010202,
+      "heroStar": [
+        126,
+        2
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 126010202,
+        "Name": "嗜血之力-吸血率提升",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 7,
+            "name": "OnSelfHPUp"
+          },
+          "Num": 5000
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 21,
+            "name": "OnAdd"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "吸血率提升",
+        "EffectType": {
+          "value": 7,
+          "name": "AttributeChange"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectAttrValue",
+          "Id": {
+            "value": 10018,
+            "name": "Life_Steal"
+          },
+          "Value": 1800
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 90001,
+        "ShowId": 1031
+      },
+      "consumer": "FinishMechanics or RemoveMechanicsBuff dependency or TriggerOneMechanics success; BattleEnd by encounter lifecycle",
+      "oldR23RecordedStateIds": {
+        "RULE-R06": [
+          133010202
+        ]
+      },
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffFinish",
+      "type": "8:OnBuffTriggerSuccess",
+      "ids": [
+        10017,
+        161010102,
+        161020102,
+        161030102,
+        161040102,
+        173010202,
+        173020202,
+        173030202,
+        174010202,
+        174020202,
+        174030202
+      ],
+      "representative": 10017,
+      "heroStar": [
+        159,
+        1
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 10017,
+        "Name": "引爆",
+        "Icon": "",
+        "Bufftype": {
+          "value": 2,
+          "name": "Debuff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 8,
+            "name": "OnBuffTriggerSuccess"
+          },
+          "Num": 1
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 21,
+            "name": "OnAdd"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "根据【中毒】层数造成伤害",
+        "EffectType": {
+          "value": 50,
+          "name": "StackDmgOnTarget"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectBuffDmgValue",
+          "BuffId": 10016,
+          "Stack": 0,
+          "UpFactor": 7000,
+          "Id": {
+            "value": 1,
+            "name": "Base_damage"
+          }
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "FinishMechanics or RemoveMechanicsBuff dependency or TriggerOneMechanics success; BattleEnd by encounter lifecycle",
+      "oldR23RecordedStateIds": {
+        "RULE-R01": [
+          161010102
+        ],
+        "RULE-R07": [
+          161010102
+        ],
+        "RULE-R16": [
+          161010102
+        ]
+      },
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffFinish",
+      "type": "9:OnSelfOtherBuffRemove",
+      "ids": [
+        145010202,
+        145020202,
+        145030202,
+        150010203,
+        150020203,
+        150030203,
+        155010202,
+        155020202,
+        155030202,
+        165010202,
+        165020202,
+        165030202
+      ],
+      "representative": 145010202,
+      "heroStar": [
+        145,
+        2
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 145010202,
+        "Name": "盾御固甲-护甲提升",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 9,
+            "name": "OnSelfOtherBuffRemove"
+          },
+          "Num": 10002
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 21,
+            "name": "OnAdd"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "护甲提升",
+        "EffectType": {
+          "value": 7,
+          "name": "AttributeChange"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectAttrValue",
+          "Id": {
+            "value": 10007,
+            "name": "Armor_Bonus"
+          },
+          "Value": 4000
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 20140,
+        "ShowId": 1002
+      },
+      "consumer": "FinishMechanics or RemoveMechanicsBuff dependency or TriggerOneMechanics success; BattleEnd by encounter lifecycle",
+      "oldR23RecordedStateIds": {
+        "RULE-R17": [
+          145010202
+        ],
+        "RULE-R17b": [
+          150010203
+        ],
+        "RULE-R18": [
+          150010203
+        ]
+      },
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffFinish",
+      "type": "10:OnCauseCrit",
+      "ids": [
+        10010
+      ],
+      "representative": 10010,
+      "heroStar": [
+        134,
+        2
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 10010,
+        "Name": "会心",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 10,
+            "name": "OnCauseCrit"
+          },
+          "Num": 1
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 21,
+            "name": "OnAdd"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "暴击几率提升",
+        "EffectType": {
+          "value": 7,
+          "name": "AttributeChange"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectAttrValue",
+          "Id": {
+            "value": 10002,
+            "name": "Crit_Chance"
+          },
+          "Value": 1000
+        },
+        "Stack": 1,
+        "MaxStack": 5,
+        "AddType": {
+          "value": 3,
+          "name": "RoundStack"
+        },
+        "CanAddStack": true,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 1045
+      },
+      "consumer": "FinishMechanics or RemoveMechanicsBuff dependency or TriggerOneMechanics success; BattleEnd by encounter lifecycle",
+      "oldR23RecordedStateIds": {
+        "RULE-R03": [
+          10010
+        ],
+        "RULE-R10": [
+          10010
+        ],
+        "RULE-R11a": [
+          10010
+        ],
+        "RULE-R11b": [
+          10010
+        ],
+        "RULE-R15": [
+          10010
+        ]
+      },
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffAdd",
+      "type": "1:Round",
+      "ids": [
+        10002,
+        10005,
+        10008,
+        10009,
+        10012,
+        10014,
+        10015,
+        10017,
+        125010101,
+        125010201,
+        125010301,
+        125020101,
+        125020201,
+        125020301,
+        125030101,
+        125030201,
+        125030301,
+        125040101,
+        126010201,
+        126010202,
+        126010301,
+        126020201,
+        126020202,
+        126020301,
+        126030201,
+        126030202,
+        126030301,
+        127010101,
+        127010102,
+        127010201,
+        127010301,
+        127020101,
+        127020102,
+        127020201,
+        127020301,
+        127030101,
+        127030102,
+        127030201,
+        127030301,
+        127040101,
+        127040102,
+        128010201,
+        128010301,
+        128020201,
+        128020301,
+        128030201,
+        128030301,
+        129010101,
+        129010201,
+        129010301,
+        129010302,
+        129020101,
+        129020201,
+        129020301,
+        129030101,
+        129030201,
+        129030301,
+        129040101,
+        130010201,
+        130010301,
+        130010302,
+        130020201,
+        130020301,
+        130030201,
+        130030301,
+        131010201,
+        131010202,
+        131010301,
+        131010302,
+        131020201,
+        131020202,
+        131020301,
+        131030201,
+        131030202,
+        131030301,
+        132010201,
+        132010301,
+        132010302,
+        132020201,
+        132020301,
+        132030201,
+        132030301,
+        133010201,
+        133010202,
+        133010301,
+        133010302,
+        133020201,
+        133020202,
+        133020301,
+        133020302,
+        133030201,
+        133030202,
+        133030301,
+        133030302,
+        134010201,
+        134010301,
+        134010302,
+        134020201,
+        134020301,
+        134020302,
+        134030201,
+        134030301,
+        134030302,
+        135010101,
+        135010201,
+        135010301,
+        135010302,
+        135020201,
+        135020301,
+        135020302,
+        135030201,
+        135030301,
+        135030302,
+        136010201,
+        136010301,
+        136010302,
+        136020201,
+        136020301,
+        136020302,
+        136030201,
+        136030301,
+        136030302,
+        137010201,
+        137010301,
+        137020201,
+        137020301,
+        137030201,
+        137030301,
+        138010201,
+        138010301,
+        138020201,
+        138020301,
+        138030201,
+        138030301,
+        139010101,
+        139010102,
+        139010202,
+        139010301,
+        139020202,
+        139020301,
+        139030202,
+        139030301,
+        140010201,
+        140010301,
+        140020201,
+        140020301,
+        140030201,
+        140030301,
+        141010201,
+        141010202,
+        141010203,
+        141010301,
+        141020201,
+        141020202,
+        141020203,
+        141020301,
+        141030201,
+        141030202,
+        141030203,
+        141030301,
+        142010201,
+        142010301,
+        142020201,
+        142020301,
+        142030201,
+        142030301,
+        143010201,
+        143010202,
+        143010301,
+        143020201,
+        143020202,
+        143020301,
+        143030201,
+        143030202,
+        143030301,
+        144010201,
+        144010301,
+        144020201,
+        144020301,
+        144030201,
+        144030301,
+        145010201,
+        145010202,
+        145010301,
+        145020201,
+        145020202,
+        145020301,
+        145030201,
+        145030202,
+        145030301,
+        146010101,
+        146010201,
+        146010301,
+        146020101,
+        146020201,
+        146020301,
+        146030101,
+        146030201,
+        146030301,
+        146040101,
+        147010101,
+        147010102,
+        147010201,
+        147010301,
+        147010302,
+        147020101,
+        147020102,
+        147020201,
+        147020301,
+        147020302,
+        147030101,
+        147030102,
+        147030201,
+        147030301,
+        147030302,
+        147040101,
+        147040102,
+        148010201,
+        148010301,
+        148020201,
+        148020301,
+        148030201,
+        148030301,
+        149010201,
+        149010301,
+        149010302,
+        149020201,
+        149020301,
+        149020302,
+        149030201,
+        149030301,
+        149030302,
+        150010201,
+        150010202,
+        150010203,
+        150010301,
+        150020201,
+        150020202,
+        150020203,
+        150020301,
+        150030201,
+        150030202,
+        150030203,
+        150030301,
+        151010101,
+        151010201,
+        151010301,
+        151020101,
+        151020201,
+        151020301,
+        151030101,
+        151030201,
+        151030301,
+        151040101,
+        152010101,
+        152010201,
+        152010202,
+        152010301,
+        152010302,
+        152020101,
+        152020201,
+        152020202,
+        152020301,
+        152030101,
+        152030201,
+        152030202,
+        152030301,
+        152040101,
+        153010101,
+        153010201,
+        153010202,
+        153010301,
+        153020201,
+        153020202,
+        153020301,
+        153030201,
+        153030202,
+        153030301,
+        154010201,
+        154010202,
+        154010301,
+        154020201,
+        154020301,
+        154030201,
+        154030301,
+        155010201,
+        155010202,
+        155010301,
+        155010302,
+        155020201,
+        155020202,
+        155020301,
+        155020302,
+        155030201,
+        155030202,
+        155030301,
+        155030302,
+        156010201,
+        156010301,
+        156020201,
+        156020301,
+        156030201,
+        156030301,
+        157010201,
+        157010301,
+        157010401,
+        157010501,
+        157010601,
+        157020201,
+        157020301,
+        157020401,
+        157020501,
+        157020601,
+        157030201,
+        157030301,
+        157030401,
+        157030501,
+        157030601,
+        157040401,
+        157040501,
+        157040601,
+        158010201,
+        158010202,
+        158010203,
+        158010301,
+        158010302,
+        158020201,
+        158020202,
+        158020203,
+        158020301,
+        158030201,
+        158030202,
+        158030203,
+        158030301,
+        159010201,
+        159010301,
+        159010302,
+        159020201,
+        159020301,
+        159030201,
+        159030301,
+        160010201,
+        160010202,
+        160010203,
+        160010301,
+        160010302,
+        160020201,
+        160020202,
+        160020203,
+        160020301,
+        160020302,
+        160030201,
+        160030202,
+        160030203,
+        160030301,
+        160030302,
+        161010102,
+        161010201,
+        161010301,
+        161020102,
+        161020201,
+        161020301,
+        161030102,
+        161030201,
+        161030301,
+        161040102,
+        162010101,
+        162010201,
+        162010301,
+        162020101,
+        162020201,
+        162020301,
+        162030101,
+        162030201,
+        162030301,
+        162040101,
+        163010201,
+        163010301,
+        163020201,
+        163020301,
+        163030201,
+        163030301,
+        164010102,
+        164010201,
+        164010301,
+        164020102,
+        164020201,
+        164020301,
+        164030102,
+        164030201,
+        164030301,
+        164040102,
+        165010201,
+        165010202,
+        165010301,
+        165010302,
+        165020201,
+        165020202,
+        165020301,
+        165030201,
+        165030202,
+        165030301,
+        166010101,
+        166010103,
+        166010201,
+        166010301,
+        166010302,
+        166020101,
+        166020201,
+        166020301,
+        166020302,
+        166030101,
+        166030201,
+        166030301,
+        166030302,
+        166040101,
+        167010201,
+        167010301,
+        167020201,
+        167020301,
+        167030201,
+        167030301,
+        168010201,
+        168010202,
+        168010301,
+        168020201,
+        168020202,
+        168020301,
+        168030201,
+        168030202,
+        168030301,
+        169010201,
+        169010202,
+        169010203,
+        169010301,
+        169020201,
+        169020202,
+        169020203,
+        169020301,
+        169030201,
+        169030202,
+        169030203,
+        169030301,
+        170010201,
+        170010301,
+        170010302,
+        170020201,
+        170020301,
+        170020302,
+        170030201,
+        170030301,
+        170030302,
+        171010101,
+        171010201,
+        171010202,
+        171010203,
+        171010301,
+        171010302,
+        171020201,
+        171020202,
+        171020301,
+        171030201,
+        171030202,
+        171030301,
+        172010201,
+        172010301,
+        172020201,
+        172020301,
+        172030201,
+        172030301,
+        173010101,
+        173010201,
+        173010202,
+        173010301,
+        173020101,
+        173020201,
+        173020202,
+        173020301,
+        173030101,
+        173030201,
+        173030202,
+        173030301,
+        173040101,
+        174010201,
+        174010202,
+        174010301,
+        174020201,
+        174020202,
+        174020301,
+        174030201,
+        174030202,
+        174030301,
+        175010201,
+        175010202,
+        175010301,
+        175020201,
+        175020202,
+        175020301,
+        175030201,
+        175030202,
+        175030301,
+        176010201,
+        176010202,
+        176010301,
+        176020201,
+        176020202,
+        176020301,
+        176030201,
+        176030202,
+        176030301,
+        177010201,
+        177010202,
+        177010301,
+        177020201,
+        177020202,
+        177020301,
+        177030201,
+        177030202,
+        177030301,
+        178010201,
+        178010202,
+        178010301,
+        178010302,
+        178020201,
+        178020202,
+        178020301,
+        178020302,
+        178030201,
+        178030202,
+        178030301,
+        178030302,
+        179010201,
+        179010202,
+        179010301,
+        179010302,
+        179020201,
+        179020202,
+        179020301,
+        179020302,
+        179030201,
+        179030202,
+        179030301,
+        179030302,
+        180010201,
+        180010301,
+        180010302,
+        180020201,
+        180020301,
+        180030201,
+        180030301,
+        181010201,
+        181010202,
+        181010301,
+        181010302,
+        181020201,
+        181020301,
+        181030201,
+        181030301
+      ],
+      "representative": 10002,
+      "heroStar": [
+        144,
+        1
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 10002,
+        "Name": "通用护盾",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 1,
+            "name": "OnAction"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "提供护盾",
+        "EffectType": {
+          "value": 32,
+          "name": "Shield"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectValue",
+          "Value": 8000
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 90002,
+        "ShowId": 0
+      },
+      "consumer": "AddMechanicsBuff; same owner+source+ID, rounds/max stacks; owner turn RoundReduce",
+      "oldR23RecordedStateIds": {
+        "RULE-R01": [
+          161010102
+        ],
+        "RULE-R02": [
+          139010101,
+          139010102
+        ],
+        "RULE-R03": [
+          153010101
+        ],
+        "RULE-R06": [
+          133010201,
+          133010202
+        ],
+        "RULE-R07": [
+          161010102
+        ],
+        "RULE-R09": [
+          141010201,
+          141010202
+        ],
+        "RULE-R10": [
+          153010101,
+          153010201,
+          153010202
+        ],
+        "RULE-R11a": [
+          147010101,
+          147010102
+        ],
+        "RULE-R11b": [
+          147010101,
+          147010102,
+          147010201
+        ],
+        "RULE-R12": [
+          138010201
+        ],
+        "RULE-R13a": [
+          160010203
+        ],
+        "RULE-R13b": [
+          160010203
+        ],
+        "RULE-R15": [
+          153010101
+        ],
+        "RULE-R16": [
+          161010102
+        ],
+        "RULE-R17": [
+          10002,
+          145010201,
+          145010202
+        ],
+        "RULE-R17b": [
+          10015,
+          150010202,
+          150010203
+        ],
+        "RULE-R18": [
+          10015,
+          150010201,
+          150010202,
+          150010203
+        ]
+      },
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "buffAdd",
+      "type": "3:RoundStack",
+      "ids": [
+        10003,
+        10006,
+        10007,
+        10010,
+        10011,
+        10013,
+        10016,
+        129010202,
+        129020202,
+        129030202,
+        139010201,
+        147010202,
+        147020202,
+        147030202,
+        180010202,
+        180020202,
+        180030202
+      ],
+      "representative": 10003,
+      "heroStar": [
+        137,
+        1
+      ],
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 10003,
+        "Name": "灼烧",
+        "Icon": "",
+        "Bufftype": {
+          "value": 2,
+          "name": "Debuff"
+        },
+        "Buffstate": {
+          "value": 1,
+          "name": "Burn"
+        },
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 1,
+            "name": "OnAction"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "回合开始时，持有者受到添加者攻击力*30%伤害",
+        "EffectType": {
+          "value": 4,
+          "name": "DmageOverTimeBase"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectPercentValue",
+          "Value": 3000
+        },
+        "Stack": 1,
+        "MaxStack": 8,
+        "AddType": {
+          "value": 3,
+          "name": "RoundStack"
+        },
+        "CanAddStack": true,
+        "CanDispel": true,
+        "RoundReduce": 1,
+        "PlayId": 10003,
+        "ShowId": 1041
+      },
+      "consumer": "AddMechanicsBuff; same owner+source+ID, rounds/max stacks; owner turn RoundReduce",
+      "oldR23RecordedStateIds": {
+        "RULE-R01": [
+          10016
+        ],
+        "RULE-R02": [
+          10013
+        ],
+        "RULE-R03": [
+          10010
+        ],
+        "RULE-R04": [
+          10003
+        ],
+        "RULE-R10": [
+          10010
+        ],
+        "RULE-R11a": [
+          10010
+        ],
+        "RULE-R11b": [
+          10010,
+          147010202
+        ],
+        "RULE-R12": [
+          10011
+        ],
+        "RULE-R13a": [
+          10003
+        ],
+        "RULE-R13b": [
+          10003
+        ],
+        "RULE-R15": [
+          10010
+        ]
+      },
+      "evidenceBoundary": "A recorded Buff ID proves that operation only; it does not prove every trigger/condition/finish branch or its negative boundary. Read that criterion and original fields."
+    },
+    {
+      "group": "modifierAttribute",
+      "type": 10002,
+      "ids": [
+        10010,
+        135010101,
+        152010101,
+        152020101,
+        152030101,
+        152040101,
+        181010202
+      ],
+      "representative": 10010,
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 10010,
+        "Name": "会心",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 10,
+            "name": "OnCauseCrit"
+          },
+          "Num": 1
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 21,
+            "name": "OnAdd"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "暴击几率提升",
+        "EffectType": {
+          "value": 7,
+          "name": "AttributeChange"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectAttrValue",
+          "Id": {
+            "value": 10002,
+            "name": "Crit_Chance"
+          },
+          "Value": 1000
+        },
+        "Stack": 1,
+        "MaxStack": 5,
+        "AddType": {
+          "value": 3,
+          "name": "RoundStack"
+        },
+        "CanAddStack": true,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 1045
+      },
+      "consumer": "Stat -> MechanicsDamage critical Chance before current hit attributes",
+      "oldR23RecordedStateIds": {
+        "RULE-R03": [
+          10010
+        ],
+        "RULE-R10": [
+          10010
+        ],
+        "RULE-R11a": [
+          10010
+        ],
+        "RULE-R11b": [
+          10010
+        ],
+        "RULE-R15": [
+          10010
+        ]
+      },
+      "evidenceBoundary": "18 natural modifier IDs, not 19. Source-external 10008/10011/10024/10078 are not invented natural representatives; base Attribute1/2/5/48/49 are a separate consumer scope."
+    },
+    {
+      "group": "modifierAttribute",
+      "type": 10003,
+      "ids": [
+        127010101,
+        127020101,
+        127030101,
+        127040101
+      ],
+      "representative": 127010101,
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 127010101,
+        "Name": "狂怒反击-嘲讽率提升",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 21,
+            "name": "OnAdd"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "自身嘲讽率提升",
+        "EffectType": {
+          "value": 7,
+          "name": "AttributeChange"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectAttrValue",
+          "Id": {
+            "value": 10003,
+            "name": "Blockage"
+          },
+          "Value": 3300
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 1007
+      },
+      "consumer": "Stat -> MechanicsDamage block Chance and original BlockDivisor",
+      "oldR23RecordedStateIds": {},
+      "evidenceBoundary": "18 natural modifier IDs, not 19. Source-external 10008/10011/10024/10078 are not invented natural representatives; base Attribute1/2/5/48/49 are a separate consumer scope."
+    },
+    {
+      "group": "modifierAttribute",
+      "type": 10004,
+      "ids": [
+        133010302,
+        133020302,
+        133030302,
+        134010302,
+        134020302,
+        134030302,
+        135010302,
+        135020302,
+        135030302,
+        136010201,
+        136010302,
+        136020201,
+        136020302,
+        136030201,
+        136030302,
+        147010102,
+        147010302,
+        147020102,
+        147020302,
+        147030102,
+        147030302,
+        147040102,
+        149010302,
+        149020302,
+        149030302,
+        155010302,
+        155020302,
+        155030302,
+        160010302,
+        160020302,
+        160030302,
+        166010302,
+        166020302,
+        166030302,
+        170010302,
+        170020302,
+        170030302,
+        171010202,
+        171020202,
+        171030202,
+        178010202,
+        178010302,
+        178020202,
+        178020302,
+        178030202,
+        178030302,
+        179010302,
+        179020302,
+        179030302
+      ],
+      "representative": 133010302,
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 133010302,
+        "Name": "弱点识破-暴击伤害提升",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 21,
+            "name": "OnAdd"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "提升暴击伤害",
+        "EffectType": {
+          "value": 7,
+          "name": "AttributeChange"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectAttrValue",
+          "Id": {
+            "value": 10004,
+            "name": "Crit_Damage"
+          },
+          "Value": 1500
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "Stat -> MechanicsDamage critical factor",
+      "oldR23RecordedStateIds": {
+        "RULE-R11a": [
+          147010102
+        ],
+        "RULE-R11b": [
+          147010102
+        ]
+      },
+      "evidenceBoundary": "18 natural modifier IDs, not 19. Source-external 10008/10011/10024/10078 are not invented natural representatives; base Attribute1/2/5/48/49 are a separate consumer scope."
+    },
+    {
+      "group": "modifierAttribute",
+      "type": 10005,
+      "ids": [
+        10011,
+        129010301,
+        129020301,
+        129030301,
+        130010201,
+        130010301,
+        130020201,
+        130020301,
+        130030201,
+        130030301,
+        131010301,
+        131020301,
+        131030301,
+        132010301,
+        132020301,
+        132030301,
+        133010301,
+        133020301,
+        133030301,
+        134010301,
+        134020301,
+        134030301,
+        135010301,
+        135020301,
+        135030301,
+        136010301,
+        136020301,
+        136030301,
+        137010301,
+        137020301,
+        137030301,
+        138010301,
+        138020301,
+        138030301,
+        139010301,
+        139020301,
+        139030301,
+        140010301,
+        140020301,
+        140030301,
+        146010301,
+        146020301,
+        146030301,
+        147010301,
+        147020301,
+        147030301,
+        149010301,
+        149020301,
+        149030301,
+        152010202,
+        152010301,
+        152020202,
+        152020301,
+        152030202,
+        152030301,
+        153010301,
+        153020301,
+        153030301,
+        154010301,
+        154020301,
+        154030301,
+        155010202,
+        155010301,
+        155020202,
+        155020301,
+        155030202,
+        155030301,
+        158010301,
+        158020301,
+        158030301,
+        159010301,
+        159020301,
+        159030301,
+        160010301,
+        160020301,
+        160030301,
+        163010301,
+        163020301,
+        163030301,
+        165010301,
+        165020301,
+        165030301,
+        166010301,
+        166020301,
+        166030301,
+        169010301,
+        169020301,
+        169030301,
+        170010301,
+        170020301,
+        170030301,
+        171010301,
+        171020301,
+        171030301,
+        174010301,
+        174020301,
+        174030301,
+        175010301,
+        175020301,
+        175030301,
+        178010301,
+        178020301,
+        178030301,
+        179010202,
+        179010301,
+        179020202,
+        179020301,
+        179030202,
+        179030301,
+        180010202,
+        180010301,
+        180020202,
+        180020301,
+        180030202,
+        180030301,
+        181010301,
+        181020301,
+        181030301
+      ],
+      "representative": 10011,
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 10011,
+        "Name": "鼓舞",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 21,
+            "name": "OnAdd"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "攻击提升",
+        "EffectType": {
+          "value": 7,
+          "name": "AttributeChange"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectAttrValue",
+          "Id": {
+            "value": 10005,
+            "name": "Base_damage_Bonus"
+          },
+          "Value": 1000
+        },
+        "Stack": 1,
+        "MaxStack": 5,
+        "AddType": {
+          "value": 3,
+          "name": "RoundStack"
+        },
+        "CanAddStack": true,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 1046
+      },
+      "consumer": "Stat -> Attribute(1) attack scaling",
+      "oldR23RecordedStateIds": {
+        "RULE-R12": [
+          10011
+        ]
+      },
+      "evidenceBoundary": "18 natural modifier IDs, not 19. Source-external 10008/10011/10024/10078 are not invented natural representatives; base Attribute1/2/5/48/49 are a separate consumer scope."
+    },
+    {
+      "group": "modifierAttribute",
+      "type": 10007,
+      "ids": [
+        10006,
+        10007,
+        125010301,
+        125020301,
+        125030301,
+        126010301,
+        126020301,
+        126030301,
+        127010301,
+        127020301,
+        127030301,
+        128010301,
+        128020301,
+        128030301,
+        145010202,
+        145010301,
+        145020202,
+        145020301,
+        145030202,
+        145030301,
+        151010301,
+        151020301,
+        151030301,
+        157010301,
+        157020301,
+        157030301,
+        162010301,
+        162020301,
+        162030301,
+        168010301,
+        168020301,
+        168030301,
+        172010301,
+        172020301,
+        172030301,
+        173010301,
+        173020301,
+        173030301
+      ],
+      "representative": 10006,
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 10006,
+        "Name": "坚固",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 21,
+            "name": "OnAdd"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "护甲提升",
+        "EffectType": {
+          "value": 7,
+          "name": "AttributeChange"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectAttrValue",
+          "Id": {
+            "value": 10007,
+            "name": "Armor_Bonus"
+          },
+          "Value": 1000
+        },
+        "Stack": 1,
+        "MaxStack": 5,
+        "AddType": {
+          "value": 3,
+          "name": "RoundStack"
+        },
+        "CanAddStack": true,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 1042
+      },
+      "consumer": "Stat -> Attribute(5) armor scaling",
+      "oldR23RecordedStateIds": {
+        "RULE-R17": [
+          145010202
+        ]
+      },
+      "evidenceBoundary": "18 natural modifier IDs, not 19. Source-external 10008/10011/10024/10078 are not invented natural representatives; base Attribute1/2/5/48/49 are a separate consumer scope."
+    },
+    {
+      "group": "modifierAttribute",
+      "type": 10009,
+      "ids": [
+        151010101,
+        151020101,
+        151030101,
+        151040101,
+        164010201,
+        164020201,
+        164030201
+      ],
+      "representative": 151010101,
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 151010101,
+        "Name": "撼地重击",
+        "Icon": "",
+        "Bufftype": {
+          "value": 2,
+          "name": "Debuff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 21,
+            "name": "OnAdd"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "减少暴击伤害减免",
+        "EffectType": {
+          "value": 7,
+          "name": "AttributeChange"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectAttrValue",
+          "Id": {
+            "value": 10009,
+            "name": "Crit_Damage_Reduction"
+          },
+          "Value": -2500
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": true,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "Stat -> MechanicsDamage incoming critical factor subtraction",
+      "oldR23RecordedStateIds": {},
+      "evidenceBoundary": "18 natural modifier IDs, not 19. Source-external 10008/10011/10024/10078 are not invented natural representatives; base Attribute1/2/5/48/49 are a separate consumer scope."
+    },
+    {
+      "group": "modifierAttribute",
+      "type": 10010,
+      "ids": [
+        127010102,
+        127020102,
+        127030102,
+        127040102
+      ],
+      "representative": 127010102,
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 127010102,
+        "Name": "狂怒反击-反击率提升",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 21,
+            "name": "OnAdd"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "自身反击率提升",
+        "EffectType": {
+          "value": 7,
+          "name": "AttributeChange"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectAttrValue",
+          "Id": {
+            "value": 10010,
+            "name": "Counter_Rate"
+          },
+          "Value": 2200
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 1027
+      },
+      "consumer": "Stat -> MechanicsDamage earned counter Chance",
+      "oldR23RecordedStateIds": {},
+      "evidenceBoundary": "18 natural modifier IDs, not 19. Source-external 10008/10011/10024/10078 are not invented natural representatives; base Attribute1/2/5/48/49 are a separate consumer scope."
+    },
+    {
+      "group": "modifierAttribute",
+      "type": 10014,
+      "ids": [
+        129010101,
+        129010202,
+        129020101,
+        129020202,
+        129030101,
+        129030202,
+        129040101
+      ],
+      "representative": 129010101,
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 129010101,
+        "Name": "瞬影连击-提升连击率",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 21,
+            "name": "OnAdd"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "提升连击率",
+        "EffectType": {
+          "value": 7,
+          "name": "AttributeChange"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectAttrValue",
+          "Id": {
+            "value": 10014,
+            "name": "Combo_Rate"
+          },
+          "Value": 2500
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 1023
+      },
+      "consumer": "Stat -> MechanicsBasic combo Chance",
+      "oldR23RecordedStateIds": {},
+      "evidenceBoundary": "18 natural modifier IDs, not 19. Source-external 10008/10011/10024/10078 are not invented natural representatives; base Attribute1/2/5/48/49 are a separate consumer scope."
+    },
+    {
+      "group": "modifierAttribute",
+      "type": 10018,
+      "ids": [
+        126010202,
+        126020202,
+        126030202,
+        143010202,
+        143020202,
+        143030202,
+        158010201,
+        158010203,
+        158020201,
+        158020203,
+        158030201,
+        158030203,
+        173010101,
+        173020101,
+        173030101,
+        173040101
+      ],
+      "representative": 126010202,
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 126010202,
+        "Name": "嗜血之力-吸血率提升",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 7,
+            "name": "OnSelfHPUp"
+          },
+          "Num": 5000
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 21,
+            "name": "OnAdd"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "吸血率提升",
+        "EffectType": {
+          "value": 7,
+          "name": "AttributeChange"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectAttrValue",
+          "Id": {
+            "value": 10018,
+            "name": "Life_Steal"
+          },
+          "Value": 1800
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 90001,
+        "ShowId": 1031
+      },
+      "consumer": "Stat -> MechanicsDamage actual HP-loss lifesteal, not absorbed shield damage",
+      "oldR23RecordedStateIds": {},
+      "evidenceBoundary": "18 natural modifier IDs, not 19. Source-external 10008/10011/10024/10078 are not invented natural representatives; base Attribute1/2/5/48/49 are a separate consumer scope."
+    },
+    {
+      "group": "modifierAttribute",
+      "type": 10019,
+      "ids": [
+        141010301,
+        141020301,
+        141030301,
+        142010301,
+        142020301,
+        142030301,
+        143010301,
+        143020301,
+        143030301,
+        144010301,
+        144020301,
+        144030301,
+        148010301,
+        148020301,
+        148030301,
+        150010301,
+        150020301,
+        150030301,
+        156010301,
+        156020301,
+        156030301,
+        161010301,
+        161020301,
+        161030301,
+        164010301,
+        164020301,
+        164030301,
+        167010301,
+        167020301,
+        167030301,
+        176010301,
+        176020301,
+        176030301,
+        177010301,
+        177020301,
+        177030301
+      ],
+      "representative": 141010301,
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 141010301,
+        "Name": "生命赐福",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 21,
+            "name": "OnAdd"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "提升治疗加成",
+        "EffectType": {
+          "value": 7,
+          "name": "AttributeChange"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectAttrValue",
+          "Id": {
+            "value": 10019,
+            "name": "HealEffect"
+          },
+          "Value": 1000
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "Stat -> MechanicsHeal outgoing heal factor",
+      "oldR23RecordedStateIds": {},
+      "evidenceBoundary": "18 natural modifier IDs, not 19. Source-external 10008/10011/10024/10078 are not invented natural representatives; base Attribute1/2/5/48/49 are a separate consumer scope."
+    },
+    {
+      "group": "modifierAttribute",
+      "type": 10020,
+      "ids": [
+        153010202,
+        153020202,
+        153030202,
+        167010201,
+        167020201,
+        167030201
+      ],
+      "representative": 153010202,
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 153010202,
+        "Name": "禁愈结界-减疗",
+        "Icon": "",
+        "Bufftype": {
+          "value": 2,
+          "name": "Debuff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 21,
+            "name": "OnAdd"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "减疗",
+        "EffectType": {
+          "value": 7,
+          "name": "AttributeChange"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectAttrValue",
+          "Id": {
+            "value": 10020,
+            "name": "BeHealEffect"
+          },
+          "Value": -4000
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": true,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 1006
+      },
+      "consumer": "Stat -> MechanicsHeal received heal factor",
+      "oldR23RecordedStateIds": {
+        "RULE-R10": [
+          153010202
+        ]
+      },
+      "evidenceBoundary": "18 natural modifier IDs, not 19. Source-external 10008/10011/10024/10078 are not invented natural representatives; base Attribute1/2/5/48/49 are a separate consumer scope."
+    },
+    {
+      "group": "modifierAttribute",
+      "type": 10021,
+      "ids": [
+        131010202,
+        131020202,
+        131030202,
+        133010202,
+        133020202,
+        133030202,
+        137010201,
+        137020201,
+        137030201,
+        141010203,
+        141020203,
+        141030203,
+        147010202,
+        147020202,
+        147030202,
+        169010203,
+        169020203,
+        169030203,
+        177010202,
+        177020202,
+        177030202
+      ],
+      "representative": 131010202,
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 131010202,
+        "Name": "盛血裁决-伤害加成",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 5,
+            "name": "OnCauseDamage"
+          },
+          "Num": 1
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 21,
+            "name": "OnAdd"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "提升伤害加成",
+        "EffectType": {
+          "value": 7,
+          "name": "AttributeChange"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectAttrValue",
+          "Id": {
+            "value": 10021,
+            "name": "DamageIncreased"
+          },
+          "Value": 2000
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 1033
+      },
+      "consumer": "Stat -> MechanicsDamage outgoing final damage factor",
+      "oldR23RecordedStateIds": {
+        "RULE-R06": [
+          133010202
+        ],
+        "RULE-R11b": [
+          147010202
+        ]
+      },
+      "evidenceBoundary": "18 natural modifier IDs, not 19. Source-external 10008/10011/10024/10078 are not invented natural representatives; base Attribute1/2/5/48/49 are a separate consumer scope."
+    },
+    {
+      "group": "modifierAttribute",
+      "type": 10022,
+      "ids": [
+        10016,
+        128010201,
+        128020201,
+        128030201,
+        164010102,
+        164020102,
+        164030102,
+        164040102,
+        168010201,
+        168020201,
+        168030201,
+        176010202,
+        176020202,
+        176030202
+      ],
+      "representative": 10016,
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 10016,
+        "Name": "中毒",
+        "Icon": "",
+        "Bufftype": {
+          "value": 2,
+          "name": "Debuff"
+        },
+        "Buffstate": {
+          "value": 2,
+          "name": "Poison"
+        },
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 21,
+            "name": "OnAdd"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "每层降低最终伤害减免",
+        "EffectType": {
+          "value": 7,
+          "name": "AttributeChange"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectAttrValue",
+          "Id": {
+            "value": 10022,
+            "name": "DamageReduction"
+          },
+          "Value": -500
+        },
+        "Stack": 1,
+        "MaxStack": 5,
+        "AddType": {
+          "value": 3,
+          "name": "RoundStack"
+        },
+        "CanAddStack": true,
+        "CanDispel": true,
+        "RoundReduce": 0,
+        "PlayId": 10017,
+        "ShowId": 1049
+      },
+      "consumer": "Stat -> MechanicsDamage incoming final damage factor",
+      "oldR23RecordedStateIds": {
+        "RULE-R01": [
+          10016
+        ]
+      },
+      "evidenceBoundary": "18 natural modifier IDs, not 19. Source-external 10008/10011/10024/10078 are not invented natural representatives; base Attribute1/2/5/48/49 are a separate consumer scope."
+    },
+    {
+      "group": "modifierAttribute",
+      "type": 10023,
+      "ids": [
+        160010201,
+        160010203,
+        160020201,
+        160020203,
+        160030201,
+        160030203
+      ],
+      "representative": 160010201,
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 160010201,
+        "Name": "灼热之箭",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 21,
+            "name": "OnAdd"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "提升普攻伤害",
+        "EffectType": {
+          "value": 7,
+          "name": "AttributeChange"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectAttrValue",
+          "Id": {
+            "value": 10023,
+            "name": "BaseActDamageIncreased"
+          },
+          "Value": 1000
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 1033
+      },
+      "consumer": "Stat -> MechanicsDamage nonperiodic basic/combo/counter factor",
+      "oldR23RecordedStateIds": {
+        "RULE-R13a": [
+          160010203
+        ],
+        "RULE-R13b": [
+          160010203
+        ]
+      },
+      "evidenceBoundary": "18 natural modifier IDs, not 19. Source-external 10008/10011/10024/10078 are not invented natural representatives; base Attribute1/2/5/48/49 are a separate consumer scope."
+    },
+    {
+      "group": "modifierAttribute",
+      "type": 10025,
+      "ids": [
+        125010101,
+        125020101,
+        125030101,
+        125040101
+      ],
+      "representative": 125010101,
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 125010101,
+        "Name": "沉重打击",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 21,
+            "name": "OnAdd"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "根据【坚固】层数增伤",
+        "EffectType": {
+          "value": 51,
+          "name": "DynamicStackBonus"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectBuffAttrValue",
+          "BuffId": 10006,
+          "Id": {
+            "value": 10025,
+            "name": "SkillActDamageIncreased"
+          },
+          "Value": 800
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "Stat -> MechanicsDamage nonperiodic Skill factor",
+      "oldR23RecordedStateIds": {},
+      "evidenceBoundary": "18 natural modifier IDs, not 19. Source-external 10008/10011/10024/10078 are not invented natural representatives; base Attribute1/2/5/48/49 are a separate consumer scope."
+    },
+    {
+      "group": "modifierAttribute",
+      "type": 10026,
+      "ids": [
+        165010202,
+        165020202,
+        165030202
+      ],
+      "representative": 165010202,
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 165010202,
+        "Name": "法术屏障-属性提升",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 9,
+            "name": "OnSelfOtherBuffRemove"
+          },
+          "Num": 10002
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 21,
+            "name": "OnAdd"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "技能伤害减免提升",
+        "EffectType": {
+          "value": 7,
+          "name": "AttributeChange"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectAttrValue",
+          "Id": {
+            "value": 10026,
+            "name": "SkillActDamageReduction"
+          },
+          "Value": 2000
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 1035
+      },
+      "consumer": "Stat -> MechanicsDamage incoming nonperiodic Skill factor",
+      "oldR23RecordedStateIds": {},
+      "evidenceBoundary": "18 natural modifier IDs, not 19. Source-external 10008/10011/10024/10078 are not invented natural representatives; base Attribute1/2/5/48/49 are a separate consumer scope."
+    },
+    {
+      "group": "modifierAttribute",
+      "type": 10027,
+      "ids": [
+        129010302,
+        130010302,
+        131010302,
+        132010302,
+        152010302,
+        158010302,
+        159010302,
+        165010302,
+        171010302,
+        175010202,
+        175020202,
+        175030202,
+        180010302,
+        181010302
+      ],
+      "representative": 129010302,
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 129010302,
+        "Name": "致命打击-速度提升",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 21,
+            "name": "OnAdd"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "提升速度",
+        "EffectType": {
+          "value": 7,
+          "name": "AttributeChange"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectAttrValue",
+          "Id": {
+            "value": 10027,
+            "name": "Speed_Bonus"
+          },
+          "Value": 800
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 0,
+        "ShowId": 0
+      },
+      "consumer": "Stat -> OrderParticipants new OrderVersion5 next-round effective speed",
+      "oldR23RecordedStateIds": {},
+      "evidenceBoundary": "18 natural modifier IDs, not 19. Source-external 10008/10011/10024/10078 are not invented natural representatives; base Attribute1/2/5/48/49 are a separate consumer scope."
+    },
+    {
+      "group": "modifierAttribute",
+      "type": 10030,
+      "ids": [
+        157010501,
+        157020501,
+        157030501,
+        157040501
+      ],
+      "representative": 157010501,
+      "original": {
+        "$type": "Zombie.Table.CfgHeroSkillBuff",
+        "ID": 157010501,
+        "Name": "三仙聚灵-闪避率提升",
+        "Icon": "",
+        "Bufftype": {
+          "value": 1,
+          "name": "Buff"
+        },
+        "Buffstate": null,
+        "Finish": {
+          "$type": "Zombie.Table.skill.BuffFinish",
+          "Type": {
+            "value": 3,
+            "name": "OnBattleEnd"
+          },
+          "Num": 0
+        },
+        "Mutex": false,
+        "MutexGroup": 0,
+        "MutexPriority": 0,
+        "TriggerType": {
+          "$type": "Zombie.Table.skill.BuffTrigger",
+          "Type": {
+            "value": 21,
+            "name": "OnAdd"
+          },
+          "Condition": {
+            "value": 1,
+            "name": "None"
+          },
+          "Value": 0,
+          "State": {
+            "value": 0,
+            "name": "None"
+          }
+        },
+        "Description": "闪避率提升",
+        "EffectType": {
+          "value": 7,
+          "name": "AttributeChange"
+        },
+        "Effect": {
+          "$type": "Zombie.Table.skill.effect.EffectAttrValue",
+          "Id": {
+            "value": 10030,
+            "name": "Evasion_Chance"
+          },
+          "Value": 1500
+        },
+        "Stack": 1,
+        "MaxStack": 1,
+        "AddType": {
+          "value": 1,
+          "name": "Round"
+        },
+        "CanAddStack": false,
+        "CanDispel": false,
+        "RoundReduce": 0,
+        "PlayId": 157010501,
+        "ShowId": 1017
+      },
+      "consumer": "Stat -> MechanicsDamage target evasion Chance",
+      "oldR23RecordedStateIds": {},
+      "evidenceBoundary": "18 natural modifier IDs, not 19. Source-external 10008/10011/10024/10078 are not invented natural representatives; base Attribute1/2/5/48/49 are a separate consumer scope."
+    }
+  ],
+  "oldCriteria": [
+    {
+      "id": "RULE-R01",
+      "criterion": "Every ordered target conserves HP, including before-hit Buff changes"
+    },
+    {
+      "id": "RULE-R02",
+      "criterion": "A later1390101 cast rechecks newly acquired five charges"
+    },
+    {
+      "id": "RULE-R03",
+      "criterion": "1530101 original one hit plus three bounces grants four stacks"
+    },
+    {
+      "id": "RULE-R04",
+      "criterion": "Mainline800001101 direct damage applies burn when a shield absorbs HP loss"
+    },
+    {
+      "id": "RULE-R05",
+      "criterion": "Multi-target8000001 lifesteal and127 counters preserve global report HP order"
+    },
+    {
+      "id": "RULE-R06",
+      "criterion": "133010202 OnSelfHPUp5000 ends bonus above50% HP, not after5000 heals"
+    },
+    {
+      "id": "RULE-R07",
+      "criterion": "1610101 heals three original distinct allies and records their own subsequent Buff state"
+    },
+    {
+      "id": "RULE-R08",
+      "criterion": "Shield-only damage has zero source lifesteal and no HP-down conditional bonus"
+    },
+    {
+      "id": "RULE-R09",
+      "criterion": "141010201 applies its original AfterSkill attack bonus to healed allies"
+    },
+    {
+      "id": "RULE-R10",
+      "criterion": "153010201 AfterSkill state and127 counter preserve the complete owner turn ledger"
+    },
+    {
+      "id": "RULE-R11a",
+      "criterion": "147 critical-trigger buffs affect the triggering240% hit: original+50% crit damage and optional+2.5% per living ally"
+    },
+    {
+      "id": "RULE-R11b",
+      "criterion": "147 critical-trigger buffs affect the triggering240% hit: original+50% crit damage and optional+2.5% per living ally"
+    },
+    {
+      "id": "RULE-R12",
+      "criterion": "138010201 Count3/Rate3000 first proc at12th opportunity changes that same hit attack"
+    },
+    {
+      "id": "RULE-R13a",
+      "criterion": "Original10003 burn30% ignores source basic/active-only and received-active-only modifiers"
+    },
+    {
+      "id": "RULE-R13b",
+      "criterion": "Original10003 burn30% ignores source basic/active-only and received-active-only modifiers"
+    },
+    {
+      "id": "RULE-R14",
+      "criterion": "160 scattered primary impact selectors reflect actual dead-target replacement"
+    },
+    {
+      "id": "RULE-R15",
+      "criterion": "153 third before-hit stack inherits its actual .6-second impact, rather than default hit0"
+    },
+    {
+      "id": "RULE-R16",
+      "criterion": "161 EjectionNotFullHpAlly3 original paired heal/state impacts at .3/.6/.9"
+    },
+    {
+      "id": "RULE-R17",
+      "criterion": "Original145 shield armor persists until the last source-owned10002 is removed"
+    },
+    {
+      "id": "RULE-R17b",
+      "criterion": "Original150 life dependency persists until the last independently sourced10015 expires"
+    },
+    {
+      "id": "RULE-R18",
+      "criterion": "Original150 Effect52 all living allies includes owner, without changing its OnAction timing"
+    },
+    {
+      "id": "RULE-R19-70102-cast",
+      "criterion": "Original external Execute rejects before selector, HP/state/chance/random dispatch; impact scope restored"
+    },
+    {
+      "id": "RULE-R19-70102-raw",
+      "criterion": "Original Execute25 raw numerator is explicitly unsupported instead of inventing HP-threshold semantics"
+    },
+    {
+      "id": "RULE-R19-70202-cast",
+      "criterion": "Original external Execute rejects before selector, HP/state/chance/random dispatch; impact scope restored"
+    },
+    {
+      "id": "RULE-R19-70202-raw",
+      "criterion": "Original Execute25 raw numerator is explicitly unsupported instead of inventing HP-threshold semantics"
+    },
+    {
+      "id": "RULE-R19-70302-cast",
+      "criterion": "Original external Execute rejects before selector, HP/state/chance/random dispatch; impact scope restored"
+    },
+    {
+      "id": "RULE-R19-70302-raw",
+      "criterion": "Original Execute25 raw numerator is explicitly unsupported instead of inventing HP-threshold semantics"
+    }
+  ],
+  "oldResult": "D:\\sv_client\\miniwow-parallel-battle-20261211\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\BattleSystem\\acceptance\\rules-semantic-r23-execute-reject\\independent-results-R.json",
+  "oldResultSha256": "274bb387fee8ad36bc82b628f8adb26e97fe87c4f508caa5053696b565064ae0",
+  "sourceSha256": "4455bfff5faca828e36ab8126532d6b9577d0572542e534785fe94b5034e64c4"
+}

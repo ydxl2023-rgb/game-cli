@@ -36,10 +36,15 @@ public sealed class HeroRewardReceipt
 
     /// <summary>Fragments committed for duplicate units of this result.</summary>
     public long fragments { get; set; }
+
+    /// <summary>Stable paid-call presentation identity; absent from legacy task-owned results.</summary>
+    [Newtonsoft.Json.JsonProperty(DefaultValueHandling = Newtonsoft.Json.DefaultValueHandling.Ignore)]
+    [System.ComponentModel.DefaultValue("")]
+    public string callReceipt { get; set; } = string.Empty;
 }
 
 /// <summary>Recruitment receipts committed with village inventory and rewards.</summary>
-public sealed class RecruitSave
+public sealed partial class RecruitSave
 {
     /// <summary>Reward results awaiting acknowledgement, separate from paid normal-call results.</summary>
     public List<HeroRewardReceipt> pendingRewards
@@ -177,6 +182,17 @@ public sealed partial class RecruitEntity : XEntity
     /// <returns>The candidate's probability between zero and one.</returns>
     public float GetCallProbability(HomeVillageSave saved, RecruitStep step, int heroId)
     {
+        if (IsDynamicCall(saved, step) && saved.recruit.callCandidates.Count > 0)
+        {
+            var dynamicAvailable = saved.recruit.callCandidates.Where(id => !saved.recruit.callDrawn.Contains(id));
+            int total = dynamicAvailable.Sum(id =>
+                Excel.recruitCallQualityConfig[Excel.heroGrowthConfig[id].Quality].Weight);
+            if (total <= 0 || !dynamicAvailable.Contains(heroId))
+                return 0;
+
+            return (float)Excel.recruitCallQualityConfig[Excel.heroGrowthConfig[heroId].Quality].Weight / total;
+        }
+
         if (saved.recruit.regularCount == 0)
             return heroId == step.HeroID ? 1 : 0;
 
@@ -245,6 +261,66 @@ public sealed partial class RecruitEntity : XEntity
     /// <param name="transactionId">Identity retained by retries of the same user operation.</param>
     /// <returns>Whether one previously uncommitted draw was applied to the candidate.</returns>
     public bool Call(HomeVillageSave next, RecruitStep step, TaskCollectionEntity tasks, string transactionId)
+    {
+        bool dynamicEnabled = IsDynamicCall(next, step);
+        int multiplier = dynamicEnabled ? next.recruit.callMultiplier : 1;
+        bool useDiamond = dynamicEnabled && next.recruit.callDrawn.Count > 0;
+
+        return Call(next, step, tasks, transactionId, multiplier, useDiamond,
+            DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+    }
+
+    /// <summary>Acknowledges the paid horn movie without consuming another whistle.</summary>
+    /// <param name="next">Detached transaction candidate.</param>
+    /// <returns>Whether the pending operation completed.</returns>
+    public bool CompleteHorn(HomeVillageSave next)
+    {
+        if (next.recruit.pendingHorn == 0)
+            return false;
+
+        next.recruit.completed.Add(next.recruit.pendingHorn);
+        next.recruit.pendingHorn = 0;
+
+        return true;
+    }
+
+    /// <summary>Computes the existing recruitment interaction eligibility independently of its screen projection.</summary>
+    /// <param name="stepId">Authored interaction configuration.</param>
+    /// <param name="resident">Whether the original resident conversation selects the current step.</param>
+    /// <param name="saved">Detached village data.</param>
+    /// <param name="tasks">Current claimed prerequisites.</param>
+    /// <param name="home">Existing actor identity owner for arrival qualification.</param>
+    /// <returns>Whether the existing world bubble is available.</returns>
+    public bool CanShowWorldEntry(int stepId, bool resident, HomeVillageSave saved,
+        TaskCollectionEntity tasks, HomeEntity home)
+    {
+        var step = Config.Excel.recruitStepConfig[stepId];
+        if (resident)
+            step = FindStep(step.BuildingID, saved, tasks);
+
+        if (step == null)
+            return false;
+
+        bool regular = (RecruitStepKind)step.Kind == RecruitStepKind.Call && saved.recruit.regularCount > 0;
+        bool visible = tasks.IsClaimed(step.RequiredTaskID)
+            && (regular || !saved.recruit.completed.Contains(step.ID));
+        if ((RecruitStepKind)step.Kind == RecruitStepKind.Receive)
+        {
+            var definition = Config.Excel.recruitHeroConfig[step.HeroID];
+            var actor = home.FindActor(definition.ActorID);
+            visible &= actor.phase == ActorPhase.Waiting;
+        }
+
+        return visible;
+    }
+
+    /// <summary>Retains the approved starter roster, random stream and version-two pending result.</summary>
+    /// <param name="next">Detached inventory, ownership and receipt transaction.</param>
+    /// <param name="step">Original cost and guaranteed first-result definition.</param>
+    /// <param name="tasks">Current prerequisite receipts.</param>
+    /// <param name="transactionId">Identity retained by retries of the same user operation.</param>
+    /// <returns>Whether one previously uncommitted starter draw was applied.</returns>
+    private bool CallStarter(HomeVillageSave next, RecruitStep step, TaskCollectionEntity tasks, string transactionId)
     {
         if ((RecruitStepKind)step.Kind != RecruitStepKind.Call || !tasks.IsClaimed(step.RequiredTaskID)
             || next.recruit.pendingCall != 0 || string.IsNullOrEmpty(transactionId)
@@ -316,50 +392,6 @@ public sealed partial class RecruitEntity : XEntity
         next.recruit.completed.Add(step.ID);
 
         return true;
-    }
-
-    /// <summary>Acknowledges the paid horn movie without consuming another whistle.</summary>
-    /// <param name="next">Detached transaction candidate.</param>
-    /// <returns>Whether the pending operation completed.</returns>
-    public bool CompleteHorn(HomeVillageSave next)
-    {
-        if (next.recruit.pendingHorn == 0)
-            return false;
-
-        next.recruit.completed.Add(next.recruit.pendingHorn);
-        next.recruit.pendingHorn = 0;
-
-        return true;
-    }
-
-    /// <summary>Computes the existing recruitment interaction eligibility independently of its screen projection.</summary>
-    /// <param name="stepId">Authored interaction configuration.</param>
-    /// <param name="resident">Whether the original resident conversation selects the current step.</param>
-    /// <param name="saved">Detached village data.</param>
-    /// <param name="tasks">Current claimed prerequisites.</param>
-    /// <param name="home">Existing actor identity owner for arrival qualification.</param>
-    /// <returns>Whether the existing world bubble is available.</returns>
-    public bool CanShowWorldEntry(int stepId, bool resident, HomeVillageSave saved,
-        TaskCollectionEntity tasks, HomeEntity home)
-    {
-        var step = Config.Excel.recruitStepConfig[stepId];
-        if (resident)
-            step = FindStep(step.BuildingID, saved, tasks);
-
-        if (step == null)
-            return false;
-
-        bool regular = (RecruitStepKind)step.Kind == RecruitStepKind.Call && saved.recruit.regularCount > 0;
-        bool visible = tasks.IsClaimed(step.RequiredTaskID)
-            && (regular || !saved.recruit.completed.Contains(step.ID));
-        if ((RecruitStepKind)step.Kind == RecruitStepKind.Receive)
-        {
-            var definition = Config.Excel.recruitHeroConfig[step.HeroID];
-            var actor = home.FindActor(definition.ActorID);
-            visible &= actor.phase == ActorPhase.Waiting;
-        }
-
-        return visible;
     }
 
     /// <summary>Checks the configured facility prerequisite before offering or committing its conversation.</summary>

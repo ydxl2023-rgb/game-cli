@@ -1916,6 +1916,30 @@ namespace Config
         public const int TEXT_HERO_PAGE_SLOT = 70900063;
         public const int TEXT_HERO_PAGE_PREVIEW_LEVEL = 70900064;
         public const int TEXT_HERO_PAGE_SKILL_EFFECT = 70900065;
+        public const int TEXT_RECRUIT_DYNAMIC_EXPIRE = 70910001;
+        public const int TEXT_RECRUIT_DYNAMIC_MULTIPLE = 70910002;
+        public const int TEXT_RECRUIT_DYNAMIC_FREE = 70910003;
+        public const int TEXT_RECRUIT_DYNAMIC_CURRENT = 70910004;
+        public const int TEXT_RECRUIT_DYNAMIC_NEXT = 70910005;
+        public const int TEXT_RECRUIT_DYNAMIC_MAX = 70910006;
+        public const int TEXT_RECRUIT_DYNAMIC_LEVELUP = 70910007;
+        public const int TEXT_RECRUIT_DYNAMIC_INFO_TITLE = 70910008;
+        public const int TEXT_RECRUIT_DYNAMIC_INFO = 70910009;
+        public const int TEXT_RECRUIT_DYNAMIC_DIAMONDS_MISSING = 70910010;
+        public const int TEXT_RECRUIT_DYNAMIC_REFRESH = 70910011;
+        public const int TEXT_RECRUIT_DYNAMIC_FREE_REFRESH = 70910012;
+        public const int TEXT_RECRUIT_DYNAMIC_PAID_REFRESH = 70910013;
+        public const int TEXT_RECRUIT_DYNAMIC_AGAIN = 70910014;
+        public const int TEXT_RECRUIT_DYNAMIC_ABANDON = 70910015;
+        public const int TEXT_RECRUIT_DYNAMIC_ABANDON_MESSAGE = 70910016;
+        public const int TEXT_RECRUIT_DYNAMIC_CONFIRM = 70910017;
+        public const int TEXT_RECRUIT_DYNAMIC_CANCEL = 70910018;
+        public const int TEXT_RECRUIT_DYNAMIC_LEVEL_TITLE = 70910019;
+        public const int TEXT_RECRUIT_DYNAMIC_PROBABILITY = 70910020;
+        public const int TEXT_RECRUIT_DYNAMIC_EXPERIENCE = 70910021;
+        public const int TEXT_RECRUIT_DYNAMIC_HERO_MAX = 70910022;
+        public const int TEXT_RECRUIT_DYNAMIC_HERO_GATE = 70910023;
+        public const int TEXT_HERO_RESOURCE_UNAVAILABLE = 70910100;
         /// <summary>
         /// config CommonTextConfig table
         /// </summary>

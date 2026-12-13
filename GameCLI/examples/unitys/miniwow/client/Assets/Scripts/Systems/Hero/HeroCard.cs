@@ -29,6 +29,18 @@ public sealed class HeroCard
     /// <summary>Experience interval for this level.</summary>
     public int nextExp { get; private set; }
 
+    /// <summary>Original hero maximum, independent of the temporary settlement ceiling.</summary>
+    public int maxLevel { get; private set; }
+
+    /// <summary>Current legal settlement ceiling.</summary>
+    public int levelLimit { get; private set; }
+
+    /// <summary>Whether the hero has reached its original final level.</summary>
+    public bool maximumLevel { get; private set; }
+
+    /// <summary>Whether earned experience is waiting for an actual prerequisite change.</summary>
+    public bool levelBlocked { get; private set; }
+
     /// <summary>Configured star limit.</summary>
     public int maxStar { get; private set; }
 
@@ -127,10 +139,17 @@ public sealed class HeroCard
         bonus = current.Attack;
         nextBonus = Excel.heroStarConfig[hero.StarGroup * 1000 + following].Attack;
         level = HeroEntity.ReadLevel(saved, heroId);
+        maxLevel = hero.MaxLevel;
+        levelLimit = HeroEntity.ReadLevelLimit(saved, heroId);
+        maximumLevel = level >= maxLevel;
         int levelKey = hero.LevelGroup * 1000 + level;
         int threshold = level == 1 ? 0 : Excel.heroLevelConfig[levelKey - 1].CostValue;
-        nextExp = Excel.heroLevelConfig[levelKey].CostValue - threshold;
-        exp = progress == null ? 0 : (int)Math.Max(0, progress.exp - threshold);
+        var levelRow = Excel.heroLevelConfig[levelKey];
+        nextExp = maximumLevel ? 0 : Math.Max(0, levelRow.CostValue - threshold);
+        exp = progress == null || maximumLevel ? 0
+            : (int)Math.Min(int.MaxValue, Math.Max(0, progress.exp - threshold));
+        levelBlocked = progress != null && !maximumLevel && progress.exp >= levelRow.CostValue
+            && (level >= levelLimit || !HeroEntity.MeetsLevelBuilding(saved, levelRow));
 
         var actual = BlacksmithEntity.CaptureAttributes(saved, heroId, preview);
         var next = BlacksmithEntity.CaptureAttributes(saved, heroId, following);

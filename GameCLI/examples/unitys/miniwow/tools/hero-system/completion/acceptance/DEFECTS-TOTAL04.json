@@ -1,0 +1,178 @@
+{
+  "round": 4,
+  "candidate": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HeroSystem\\completion\\candidate-total-04.json",
+    "sha256": "6eac1af6125321e38e0e6e937bc2dc498b9d49bcf5b01eb9451775cf3ec3dab6"
+  },
+  "productDefects": [
+    {
+      "id": "UI04-01",
+      "cases": [
+        "R03",
+        "R05",
+        "R07",
+        "R09",
+        "R12",
+        "T07"
+      ],
+      "defect": "Main recruitment skeletons overlap three slots and cover upper labels; Calling cards do not establish main-page correctness.",
+      "basis": "independent original MP4 review"
+    },
+    {
+      "id": "UI04-02",
+      "cases": [
+        "R05",
+        "R07",
+        "R09"
+      ],
+      "defect": "Change label wraps 更换英/雄; original CallChangeBtn is single-line 换一批.",
+      "basis": "original FGUI and independent MP4 review"
+    },
+    {
+      "id": "UI04-03",
+      "cases": [
+        "R12",
+        "T07"
+      ],
+      "defect": "Opaque white rectangle briefly appears during recruitment open/expiry refresh; final T07 66.274s.",
+      "basis": "independent original MP4 review"
+    },
+    {
+      "id": "UI04-04",
+      "cases": [
+        "B02"
+      ],
+      "defect": "Actual145 deployment opens MapRoster with modelIndex=-1; BattleMapRosterView.Show:142 throws and blocks map entry.",
+      "basis": "actual production exception plus serialized asset"
+    },
+    {
+      "id": "UI04-05",
+      "cases": [
+        "B03"
+      ],
+      "defect": "Actual145 hospital recovery feedback indexes missing hero anchor at HomeHospitalWorldView.BeginRecovery:158. Paid visit/restart/712→1425 HP/50 personal gold and dispatch-return remain valid partial observations.",
+      "basis": "actual production exception, world trace, MP4"
+    },
+    {
+      "id": "UI04-06",
+      "cases": [
+        "B12"
+      ],
+      "defect": "Actual157 frozen report cannot initialize native fight: BattleFightHud.BindParty:181 missing portrait index, rooms=0. It is not the earlier cold-Login tool guard.",
+      "basis": "expanded production stack and serialized asset"
+    },
+    {
+      "id": "RESOURCE04-01",
+      "cases": [
+        "B02",
+        "B03",
+        "B08",
+        "B09",
+        "B10",
+        "B11",
+        "B12"
+      ],
+      "defect": "Seven necessary serialized consumers lack new identities: MapRoster.modelIds; Gathering/Outcome/Hud.portraitKeys; Hospital/Inn.heroIds; EquipmentPurchase.resultHeroIds. First/Hospital/Hud reproduced; other four are exact source/asset defects, not claimed native reproductions.",
+      "basis": "independent-resource-consumers-total04.json plus independent-additional-resource-consumers.json"
+    },
+    {
+      "id": "RESOURCE04-02",
+      "cases": [
+        "B08",
+        "B09",
+        "B10",
+        "B11"
+      ],
+      "defect": "Imported representatives132/152/153/155/158/161 lack formal Model/ModelSkill; actual132/152/153 FreezeLearnedSkills:192 fail. Five original basic Play rows2005202/5302/5502/5802/6102 absent, with155/161 basic projectile dependencies. Remaining identities are source/config confirmed gaps, not six runtime failures.",
+      "basis": "expanded inner exceptions plus frozen formal config closure"
+    }
+  ],
+  "toolFailures": [
+    {
+      "id": "TOOL04-01",
+      "issue": "import/module owner, typed envelope, pending-page readiness, author suffix and Horn owner errors",
+      "disposition": "Corrected within same candidate; original failures retained."
+    },
+    {
+      "id": "TOOL04-02",
+      "issue": "Domain Reload/window guard invalidated capture segments",
+      "disposition": "Preserved failed segments and closed recorders; split Stop/Play outside business clips using original backend/guard."
+    },
+    {
+      "id": "TOOL04-03",
+      "issue": "Unity value-structure JSON recursion and CLI double/Int64 binding",
+      "disposition": "Scalar x/y/z/corners projections and invariant string→long wrapper corrected; no framework/product edits."
+    },
+    {
+      "id": "TOOL04-04",
+      "issue": "Stale R02 passive reconcile and R04 Quality schema assertion",
+      "disposition": "Read-only re-evaluation of existing observed outputs passed; raw failed case-results are preserved."
+    },
+    {
+      "id": "TOOL04-05",
+      "issue": "Independent numeric counter owner / absent unimported numeric Play input / ancient raw Capture schema",
+      "disposition": "Explicit isolated input correction and archived old Capture baseline; not synthetic native resource coverage."
+    },
+    {
+      "id": "TOOL04-06",
+      "issue": "Wrong hospital NPC lookup created false no-ground error, and old native cold-Login guard",
+      "disposition": "Correct original collider/route and true cold Login used; subsequent actual product exceptions remain failed."
+    },
+    {
+      "id": "TOOL04-07",
+      "issue": "E01 fixed3.2sec craft click did not wait actual VM/native button readiness",
+      "disposition": "Final0568 rejected with ownsRaycast=true/interactable=false; no definite product cooldown defect established. See CLEAR-READY-TOTAL05.md."
+    },
+    {
+      "id": "TOOL04-08",
+      "issue": "Queued handlers did not promptly apply known-blocked/收口 instruction",
+      "disposition": "B11/B12 known dependencies were called again; acknowledged scheduling defect. No new round. Central tools must freeze selection/dependencies before next run and skip blocked handlers."
+    },
+    {
+      "id": "TOOL04-09",
+      "issue": "Earliest Session had hashes but lacked full Python source snapshot",
+      "disposition": "Later sessions preserve full14/15-file snapshots. Do not reconstruct earliest source and call it original."
+    }
+  ],
+  "evidenceGaps": [
+    {
+      "id": "GAP04-01",
+      "cases": [
+        "E01",
+        "E04",
+        "E09",
+        "E10",
+        "Q05"
+      ],
+      "detail": "129 real13 wins/780/level1; 14th win/first upgrade/same129 attributes/new battle/result/town/restart not completed. Other heroes level2 are not substituted."
+    },
+    {
+      "id": "GAP04-02",
+      "cases": [
+        "B02",
+        "B08",
+        "B09",
+        "B10",
+        "B11",
+        "B12",
+        "Q06"
+      ],
+      "detail": "145 actual battle and new representative native multi-animation/Hide/Lightning/157 child-play, replay/no-reroll and audio samples/cleanup remain blocked/incomplete. Numeric144 is not native media."
+    },
+    {
+      "id": "GAP04-03",
+      "cases": [
+        "B03"
+      ],
+      "detail": "145 hospital business/actor/restart/recovery and world dispatch-return observed; original hospital feedback failed, inn/purchase extra consumers source-confirmed, not native signed."
+    },
+    {
+      "id": "GAP04-04",
+      "cases": [
+        "Q04",
+        "Q06"
+      ],
+      "detail": "Targeted source/conventions and original25 FGUI components read; no claim all337 source files manually read or every type Cartesian combination played. Media final failed, not all55 visually passed."
+    }
+  ]
+}

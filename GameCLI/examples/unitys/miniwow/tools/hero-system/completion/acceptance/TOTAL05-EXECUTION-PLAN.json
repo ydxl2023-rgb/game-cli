@@ -1,0 +1,109 @@
+{
+  "round": 5,
+  "roundStarted": false,
+  "leaseReceived": false,
+  "candidate": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HeroSystem\\completion\\candidate-total-05.json",
+    "sha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb"
+  },
+  "diff": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HeroSystem\\completion\\candidate-total-05-diff.json",
+    "sha256": "1ac4f61a1d4350b2361648658fa24da773116890336bfc16b86b40c3909b6ce0"
+  },
+  "selected": [
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "R07",
+    "R09",
+    "R10",
+    "R11",
+    "R12",
+    "T02",
+    "T06",
+    "T07",
+    "E01",
+    "E04",
+    "E09",
+    "E10",
+    "B02",
+    "B03",
+    "B05",
+    "B08",
+    "B09",
+    "B10",
+    "B11",
+    "B12",
+    "Q01",
+    "Q02",
+    "Q03",
+    "Q04",
+    "Q05",
+    "Q06",
+    "Q07"
+  ],
+  "selectedCount": 32,
+  "reuse": [
+    "R01",
+    "R08",
+    "T01",
+    "T03",
+    "T04",
+    "T05",
+    "T08",
+    "E02",
+    "E03",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L06",
+    "B01",
+    "B04",
+    "B06",
+    "B07"
+  ],
+  "reviewedPriorResults": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL04.json",
+    "sha256": "304b8600e10704d137685d8e9ce31cabbcb73b967e9a0e53dea64863cb2e679a"
+  },
+  "reuseCheckpoints": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\TOTAL05-REUSE-CHECKPOINTS.json",
+    "sha256": "cc60e0897e40bd6a656c6c2a6710df3c26997f04ea3e1d42b7b2369fe3b43c02"
+  },
+  "conventionsReview": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\CONVENTIONS-TOTAL05.json",
+    "sha256": "03e78baadef209591edb57ece84dee511e5cc41540a381b3c10e5e550456dc2d"
+  },
+  "observer": {
+    "dll": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HeroCompletion\\independent-observers\\round5-tool-preparation-03\\CompletionReview.dll",
+    "sha256": "51d0445d73488035a31d6699c89209c4b08c01b72b3a0f20dbb5dfafcccfcda4",
+    "compile": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HeroCompletion\\independent-observers\\round5-tool-preparation-03\\compile.json",
+    "compileSha256": "931c187c78f5967de40d4da4519394968734d42eac69310e4232b9c054f19f21"
+  },
+  "sourceImpact": "31 prior planned failures/affected +R11 Calling cancellation/skip/close affected by RawImage release. B03 includes hospital/world, actual145 inn/payment/restart/recovery and real forge/filter/counter/result feedback. L01–06 inputs unchanged by exact candidate diff and reused; native rooms/resource-dependent cases and Q gates repeated.",
+  "noPreflightPlay": true,
+  "noNewBusinessRound": true,
+  "candidateFileCount": 9429,
+  "candidateDrift": [],
+  "offlineChecks": [
+    "all Python py_compile",
+    "55 callable handlers",
+    "reviewed55 scope/failed mandatory selection",
+    "exact13 provenance and13 real frozen encounters",
+    "four early missing-dependency guards",
+    "current observer external csc exit0/source/reference hashes",
+    "all9429 frozen file hashes",
+    "independent seven saved catalogs with preserved old prefix"
+  ],
+  "nativeViewport": "Uses actual UISystem.SetTopWidget (same NotifyOpenWidget contract), never forces alpha/order/graphics. Reads activeInHierarchy/topWidget/canvases/groups/raw textures/culling before accepting visible playback. Actual MP4 still required; failure ends scope without tool rerun.",
+  "naturalInput": "E01 fixed natural-resume key immune to R05 natural checkpoint updates; starts trace at cold Login before actual Home business resumes, cumulative14+level2, no repeated8+8preparation.",
+  "executionCommandAfterExplicitLease": "python run_batch.py --execute --lease-received --round 5 --manifest <candidate-total-05.json> --observer <aboveDLL> --protection <fresh063614 protection.json> --delivery-index <delivery-index-total-05.json> --conventions-review CONVENTIONS-TOTAL05.json --reuse-results REVIEWED-CASES-TOTAL04.json --reuse-checkpoints TOTAL05-REUSE-CHECKPOINTS.json --impact-note <this-plan-path+SHA> --cases R02 R03 R04 R05 R06 R07 R09 R10 R11 R12 T02 T06 T07 E01 E04 E09 E10 B02 B03 B05 B08 B09 B10 B11 B12 Q01 Q02 Q03 Q04 Q05 Q06 Q07"
+}

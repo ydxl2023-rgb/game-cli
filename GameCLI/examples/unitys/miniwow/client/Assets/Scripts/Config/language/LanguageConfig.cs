@@ -6473,13 +6473,127 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext191220 = 1024096818;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-70910001-Context-1913-2-0
+        /// 可招募英雄将在&lt;color=#4fec18&gt;{0}&lt;/color&gt;后自动刷新
+        /// </summary>
+        public const int LGCommonTextContext191320 = 2112024442;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70910002-Context-1914-2-0
+        /// {0}倍
+        /// </summary>
+        public const int LGCommonTextContext191420 = 405746272;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70910003-Context-1915-2-0
+        /// 刷新次数：{0}
+        /// </summary>
+        public const int LGCommonTextContext191520 = 281647710;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70910004-Context-1916-2-0
+        /// 当前等级：{0}
+        /// </summary>
+        public const int LGCommonTextContext191620 = 127371360;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70910005-Context-1917-2-0
+        /// 下一等级：{0}
+        /// </summary>
+        public const int LGCommonTextContext191720 = 1275956322;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70910006-Context-1918-2-0
+        /// 已达最高等级
+        /// </summary>
+        public const int LGCommonTextContext191820 = 5812112;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70910007-Context-1919-2-0
+        /// 招募等级提升至 {0}
+        /// </summary>
+        public const int LGCommonTextContext191920 = 1982253390;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70910009-Context-1921-2-0
+        /// 1. 在狮鹫管理员处，会探查到领地附近可招募的英雄，领主可向其支付一定的报酬进行招募，同时间内只会出现 3 名可招募英雄。
+        /// 2. 可招募英雄有四种刷新方式：
+        /// ①. 3 名英雄全部被招募入队时，会立即刷新所有可招募英雄。
+        /// ②. 招募至少 1 名英雄入队后，可手动更换一批英雄。
+        /// ③. 通过消耗免费刷新次数或消耗钻石进行手动刷新，每日数量有限。
+        /// ④. 若 3 名英雄未全部招募入队，且不使用手动刷新方式时，可招募英雄会在附近停留三十分钟，到时间后，领主再次点开招募界面时，当前所有英雄将会被自动刷新。
+        /// 每日有 10 次自动刷新次数（前 3 种方式不占用该次数），次数用完后所有英雄不会再进行自动刷新，自动刷新次数将在 0 点（UTC+8）重置。
+        /// 3. 每次进行招募都会获得招募等级经验，招募等级提升后，高品质英雄出现的概率将增加。
+        /// 4.3倍招募：勾选后进行招募，一次消耗3倍资源并获得3倍奖励。
+        /// 5.招募到已拥有英雄时，会自动转化为英雄碎片。
+        /// </summary>
+        public const int LGCommonTextContext192120 = 857335403;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70910010-Context-1922-2-0
+        /// 钻石不足
+        /// </summary>
+        public const int LGCommonTextContext192220 = 574205160;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70910011-Context-1923-2-0
+        /// 刷新
+        /// </summary>
+        public const int LGCommonTextContext192320 = 1932620690;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70910012-Context-1924-2-0
+        /// 免费刷新
+        /// </summary>
+        public const int LGCommonTextContext192420 = 355303008;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70910013-Context-1925-2-0
+        /// 钻石刷新
+        /// </summary>
+        public const int LGCommonTextContext192520 = 1843006542;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70910014-Context-1926-2-0
+        /// 再次招募
+        /// </summary>
+        public const int LGCommonTextContext192620 = 288529280;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70910015-Context-1927-2-0
+        /// 换一批
+        /// </summary>
+        public const int LGCommonTextContext192720 = 1296064946;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70910016-Context-1928-2-0
+        /// 放弃本轮剩余可招募英雄，重新生成候选英雄？
+        /// </summary>
+        public const int LGCommonTextContext192820 = 1700983896;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70910017-Context-1929-2-0
+        /// 确定
+        /// </summary>
+        public const int LGCommonTextContext192920 = 541965238;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70910019-Context-1931-2-0
+        /// 招募等级
+        /// </summary>
+        public const int LGCommonTextContext193120 = 16665445;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70910020-Context-1932-2-0
+        /// 招募概率
+        /// </summary>
+        public const int LGCommonTextContext193220 = 1985192348;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70910022-Context-1934-2-0
+        /// 英雄已达满级
+        /// </summary>
+        public const int LGCommonTextContext193420 = 1240155284;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70910023-Context-1935-2-0
+        /// 经验已保留，提升村庄等级后可继续升级
+        /// </summary>
+        public const int LGCommonTextContext193520 = 1558769882;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70910100-Context-1936-2-0
+        /// 该英雄的资源尚未就绪
+        /// </summary>
+        public const int LGCommonTextContext193620 = 1393219843;
+        /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1250101-Description-3-7-0
-        /// 随机对一名敌人造成攻击*&lt;color=#206100&gt;100%&lt;/color&gt;的伤害，自身每拥有一层&lt;color=#206100&gt;坚固&lt;/color&gt;，该技能伤害提高&lt;color=#206100&gt;8%&lt;/color&gt;，冷却3回合
+        /// 随机对一名敌人造成攻击*&lt;color=#206100&gt;100%&lt;/color&gt;的伤害，自身每拥有一层&lt;color=#206100&gt; &lt;a href=Buff_9&gt;坚固&lt;/a&gt; &lt;/color&gt;，该技能伤害提高&lt;color=#206100&gt;8%&lt;/color&gt;，冷却3回合
         /// </summary>
         public const int LGHeroAbilityDescription370 = 538348819;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1250102-Description-4-7-0
-        /// 每次受到伤害时，有&lt;color=#206100&gt;15%&lt;/color&gt;概率为自身添加1层3回合&lt;color=#206100&gt;坚固&lt;/color&gt;
+        /// 每次受到伤害时，有&lt;color=#206100&gt;15%&lt;/color&gt;概率为自身添加1层3回合&lt;color=#206100&gt; &lt;a href=Buff_9&gt;坚固&lt;/a&gt; &lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription470 = 1989614591;
         /// <summary>
@@ -6589,12 +6703,12 @@ namespace Config
         public const int LGHeroAbilityDescription3270 = 1837065522;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1280101-Description-33-7-0
-        /// 随机对一名敌人造成攻击*&lt;color=#206100&gt;120%&lt;/color&gt;的伤害，并对敌人附加1层2回合&lt;color=#206100&gt;破甲&lt;/color&gt;，冷却3回合
+        /// 随机对一名敌人造成攻击*&lt;color=#206100&gt;120%&lt;/color&gt;的伤害，并对敌人附加1层2回合&lt;color=#206100&gt; &lt;a href=Buff_3&gt;破甲&lt;/a&gt; &lt;/color&gt;，冷却3回合
         /// </summary>
         public const int LGHeroAbilityDescription3370 = 1425987663;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1280102-Description-34-7-0
-        /// 在受到持有&lt;color=#206100&gt;破甲&lt;/color&gt;的敌人造成的伤害时，伤害减免提升&lt;color=#206100&gt;15%&lt;/color&gt;
+        /// 在受到持有&lt;color=#206100&gt; &lt;a href=Buff_3&gt;破甲&lt;/a&gt; &lt;/color&gt;的敌人造成的伤害时，伤害减免提升&lt;color=#206100&gt;15%&lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription3470 = 116694417;
         /// <summary>
@@ -6674,12 +6788,12 @@ namespace Config
         public const int LGHeroAbilityDescription5270 = 1351233674;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1300101-Description-53-7-0
-        /// 对随机一名敌方造成攻击*&lt;color=#206100&gt;175%&lt;/color&gt;伤害并施加1层2回合&lt;color=#206100&gt;标记&lt;/color&gt;，冷却3回合
+        /// 对随机一名敌方造成攻击*&lt;color=#206100&gt;175%&lt;/color&gt;伤害并施加1层2回合&lt;color=#206100&gt; &lt;a href=Buff_13&gt;标记&lt;/a&gt; &lt;/color&gt;，冷却3回合
         /// </summary>
         public const int LGHeroAbilityDescription5370 = 140825670;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1300102-Description-54-7-0
-        /// 对&lt;color=#206100&gt;标记&lt;/color&gt;敌人造成直接伤害时，自身攻击提升&lt;color=#206100&gt;12%&lt;/color&gt;
+        /// 对&lt;color=#206100&gt; &lt;a href=Buff_13&gt;标记&lt;/a&gt; &lt;/color&gt;敌人造成直接伤害时，自身攻击提升&lt;color=#206100&gt;12%&lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription5470 = 1893974464;
         /// <summary>
@@ -6734,7 +6848,7 @@ namespace Config
         public const int LGHeroAbilityDescription7370 = 642573174;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1320102-Description-74-7-0
-        /// 若击杀敌人，则有35%概率立即获得1层&lt;color=#206100&gt;涌动&lt;/color&gt;
+        /// 若击杀敌人，则有35%概率立即获得1层&lt;color=#206100&gt; &lt;a href=Buff_14&gt;涌动&lt;/a&gt; &lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription7470 = 1678800440;
         /// <summary>
@@ -6814,7 +6928,7 @@ namespace Config
         public const int LGHeroAbilityDescription9370 = 1130442582;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1340102-Description-94-7-0
-        /// 每造成3次伤害，有&lt;color=#206100&gt;30%&lt;/color&gt;概率获得1层3回合&lt;color=#206100&gt;会心&lt;/color&gt;
+        /// 每造成3次伤害，有&lt;color=#206100&gt;30%&lt;/color&gt;概率获得1层3回合&lt;color=#206100&gt; &lt;a href=Buff_7&gt;会心&lt;/a&gt; &lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription9470 = 358829376;
         /// <summary>
@@ -6849,17 +6963,17 @@ namespace Config
         public const int LGHeroAbilityDescription10370 = 590576269;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1350102-Description-104-7-0
-        /// 对目标造成暴击伤害时，有&lt;color=#206100&gt;25%&lt;/color&gt;概率施加1层3回合&lt;color=#206100&gt;破甲&lt;/color&gt;
+        /// 对目标造成暴击伤害时，有&lt;color=#206100&gt;25%&lt;/color&gt;概率施加1层3回合&lt;color=#206100&gt; &lt;a href=Buff_3&gt;破甲&lt;/a&gt; &lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription10470 = 807948313;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1360101-Description-113-7-0
-        /// 对一名随机敌人造成攻击*&lt;color=#206100&gt;190%&lt;/color&gt;伤害并施加1层2回合&lt;color=#206100&gt;标记&lt;/color&gt;，冷却3回合
+        /// 对一名随机敌人造成攻击*&lt;color=#206100&gt;190%&lt;/color&gt;伤害并施加1层2回合&lt;color=#206100&gt; &lt;a href=Buff_13&gt;标记&lt;/a&gt; &lt;/color&gt;，冷却3回合
         /// </summary>
         public const int LGHeroAbilityDescription11370 = 1330066581;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1360102-Description-114-7-0
-        /// 对&lt;color=#206100&gt;标记&lt;/color&gt;敌人造成暴击时，暴击伤害提升&lt;color=#206100&gt;25%&lt;/color&gt;
+        /// 对&lt;color=#206100&gt; &lt;a href=Buff_13&gt;标记&lt;/a&gt; &lt;/color&gt;敌人造成暴击时，暴击伤害提升&lt;color=#206100&gt;25%&lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription11470 = 1558980753;
         /// <summary>
@@ -6889,12 +7003,12 @@ namespace Config
         public const int LGHeroAbilityDescription12270 = 593754326;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1370101-Description-123-7-0
-        /// 随机选取2名敌人，造成1次攻击*&lt;color=#206100&gt;85%&lt;/color&gt;伤害。且有&lt;color=#206100&gt;25%&lt;/color&gt;概率对目标添加一层&lt;color=#206100&gt;灼烧&lt;/color&gt;，冷却3回合
+        /// 随机选取2名敌人，造成1次攻击*&lt;color=#206100&gt;85%&lt;/color&gt;伤害。且有&lt;color=#206100&gt;25%&lt;/color&gt;概率对目标添加一层&lt;color=#206100&gt; &lt;a href=Buff_1&gt;灼烧&lt;/a&gt; &lt;/color&gt;，冷却3回合
         /// </summary>
         public const int LGHeroAbilityDescription12370 = 280355229;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1370102-Description-124-7-0
-        /// 对持有&lt;color=#206100&gt;灼烧&lt;/color&gt;敌人造成直接伤害时，伤害提升&lt;color=#206100&gt;12%&lt;/color&gt;
+        /// 对持有&lt;color=#206100&gt; &lt;a href=Buff_1&gt;灼烧&lt;/a&gt; &lt;/color&gt;敌人造成直接伤害时，伤害提升&lt;color=#206100&gt;12%&lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription12470 = 1063832029;
         /// <summary>
@@ -6934,7 +7048,7 @@ namespace Config
         public const int LGHeroAbilityDescription13370 = 1336580981;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1380102-Description-134-7-0
-        /// 每累计造成3次直接伤害，自身有&lt;color=#206100&gt;30%&lt;/color&gt;概率获得1层3回合&lt;color=#206100&gt;鼓舞&lt;/color&gt;
+        /// 每累计造成3次直接伤害，自身有&lt;color=#206100&gt;30%&lt;/color&gt;概率获得1层3回合&lt;color=#206100&gt; &lt;a href=Buff_6&gt;鼓舞&lt;/a&gt; &lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription13470 = 72053661;
         /// <summary>
@@ -6964,12 +7078,12 @@ namespace Config
         public const int LGHeroAbilityDescription14270 = 972517534;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1390101-Description-143-7-0
-        /// 随机选取3名敌方造成攻击*&lt;color=#206100&gt;90%&lt;/color&gt;伤害。若此次攻击时自身持有5层&lt;color=#206100&gt;充能&lt;/color&gt;，则清空&lt;color=#206100&gt;充能&lt;/color&gt;，且攻击附带有15%概率施加&lt;color=#206100&gt;冻结&lt;/color&gt;，冷却3回合
+        /// 随机选取3名敌方造成攻击*&lt;color=#206100&gt;90%&lt;/color&gt;伤害。若此次攻击时自身持有5层&lt;color=#206100&gt; &lt;a href=Buff_12&gt;充能&lt;/a&gt; &lt;/color&gt;，则清空&lt;color=#206100&gt; &lt;a href=Buff_12&gt;充能&lt;/a&gt; &lt;/color&gt;，且攻击附带有15%概率施加&lt;color=#206100&gt; &lt;a href=Buff_4&gt;冻结&lt;/a&gt; &lt;/color&gt;，冷却3回合
         /// </summary>
         public const int LGHeroAbilityDescription14370 = 369017285;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1390102-Description-144-7-0
-        /// 战斗开始时，自身获得3层&lt;color=#206100&gt;充能&lt;/color&gt;。每次受到伤害时，有&lt;color=#206100&gt;30%&lt;/color&gt;概率获得1层&lt;color=#206100&gt;充能&lt;/color&gt;
+        /// 战斗开始时，自身获得3层&lt;color=#206100&gt; &lt;a href=Buff_12&gt;充能&lt;/a&gt; &lt;/color&gt;。每次受到伤害时，有&lt;color=#206100&gt;30%&lt;/color&gt;概率获得1层&lt;color=#206100&gt; &lt;a href=Buff_12&gt;充能&lt;/a&gt; &lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription14470 = 961475169;
         /// <summary>
@@ -6979,7 +7093,7 @@ namespace Config
         public const int LGHeroAbilityDescription14770 = 1771987008;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1390302-Description-149-7-0
-        /// 战斗开始额外获得1层&lt;color=#206100&gt;充能&lt;/color&gt;，概率提升至&lt;color=#206100&gt;45%&lt;/color&gt;
+        /// 战斗开始额外获得1层&lt;color=#206100&gt; &lt;a href=Buff_12&gt;充能&lt;/a&gt; &lt;/color&gt;，概率提升至&lt;color=#206100&gt;45%&lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription14970 = 518503044;
         /// <summary>
@@ -6999,7 +7113,7 @@ namespace Config
         public const int LGHeroAbilityDescription15370 = 1346118352;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1400102-Description-154-7-0
-        /// 对目标造成普攻伤害时，有&lt;color=#206100&gt;30%&lt;/color&gt;概率施加1层3回合&lt;color=#206100&gt;破甲&lt;/color&gt;
+        /// 对目标造成普攻伤害时，有&lt;color=#206100&gt;30%&lt;/color&gt;概率施加1层3回合&lt;color=#206100&gt; &lt;a href=Buff_3&gt;破甲&lt;/a&gt; &lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription15470 = 368949588;
         /// <summary>
@@ -7064,22 +7178,22 @@ namespace Config
         public const int LGHeroAbilityDescription17270 = 826164537;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1420101-Description-173-7-0
-        /// 选取友方1名生命值百分比最低的单位为目标，回复攻击*&lt;color=#206100&gt;110%&lt;/color&gt;的生命值，并附带1层&lt;color=#206100&gt;1&lt;/color&gt;回合&lt;color=#206100&gt;自愈&lt;/color&gt;
+        /// 选取友方1名生命值百分比最低的单位为目标，回复攻击*&lt;color=#206100&gt;110%&lt;/color&gt;的生命值，并附带1层&lt;color=#206100&gt;1&lt;/color&gt;回合&lt;color=#206100&gt; &lt;a href=Buff_11&gt;自愈&lt;/a&gt; &lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription17370 = 1444102880;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1420102-Description-174-7-0
-        /// 释放技能后有&lt;color=#206100&gt;25%&lt;/color&gt;概率对自身也施加1层1回合&lt;color=#206100&gt;自愈&lt;/color&gt;
+        /// 释放技能后有&lt;color=#206100&gt;25%&lt;/color&gt;概率对自身也施加1层1回合&lt;color=#206100&gt; &lt;a href=Buff_11&gt;自愈&lt;/a&gt; &lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription17470 = 1671564016;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1420201-Description-177-7-0
-        /// 回复提升至攻击*&lt;color=#206100&gt;125%&lt;/color&gt;，&lt;color=#206100&gt;自愈&lt;/color&gt;提升至&lt;color=#206100&gt;2&lt;/color&gt;回合&lt;color=#206100&gt;
+        /// 回复提升至攻击*&lt;color=#206100&gt;125%&lt;/color&gt;，&lt;color=#206100&gt; &lt;a href=Buff_11&gt;自愈&lt;/a&gt; &lt;/color&gt;提升至&lt;color=#206100&gt;2&lt;/color&gt;回合&lt;color=#206100&gt;
         /// </summary>
         public const int LGHeroAbilityDescription17770 = 840618529;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1420302-Description-179-7-0
-        /// 概率提升至&lt;color=#206100&gt;45%&lt;/color&gt;，&lt;color=#206100&gt;自愈&lt;/color&gt;提升至&lt;color=#206100&gt;2&lt;/color&gt;回合&lt;color=#206100&gt;
+        /// 概率提升至&lt;color=#206100&gt;45%&lt;/color&gt;，&lt;color=#206100&gt; &lt;a href=Buff_11&gt;自愈&lt;/a&gt; &lt;/color&gt;提升至&lt;color=#206100&gt;2&lt;/color&gt;回合&lt;color=#206100&gt;
         /// </summary>
         public const int LGHeroAbilityDescription17970 = 868999841;
         /// <summary>
@@ -7089,7 +7203,7 @@ namespace Config
         public const int LGHeroAbilityDescription18070 = 1380021724;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1420401-Description-182-7-0
-        /// 回复提升至攻击*&lt;color=#206100&gt;160%&lt;/color&gt;，&lt;color=#206100&gt;自愈&lt;/color&gt;提升至&lt;color=#206100&gt;3&lt;/color&gt;回合&lt;color=#206100&gt;
+        /// 回复提升至攻击*&lt;color=#206100&gt;160%&lt;/color&gt;，&lt;color=#206100&gt; &lt;a href=Buff_11&gt;自愈&lt;/a&gt; &lt;/color&gt;提升至&lt;color=#206100&gt;3&lt;/color&gt;回合&lt;color=#206100&gt;
         /// </summary>
         public const int LGHeroAbilityDescription18270 = 270186275;
         /// <summary>
@@ -7129,32 +7243,32 @@ namespace Config
         public const int LGHeroAbilityDescription19270 = 206717677;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1440101-Description-193-7-0
-        /// 选取友方1名生命值百分比最低的单位为目标，回复攻击*&lt;color=#206100&gt;120%&lt;/color&gt;的生命值。并为其提供持续3回合攻击*&lt;color=#206100&gt;80%&lt;/color&gt;的&lt;color=#206100&gt;护盾&lt;/color&gt;，冷却3回合
+        /// 选取友方1名生命值百分比最低的单位为目标，回复攻击*&lt;color=#206100&gt;120%&lt;/color&gt;的生命值。并为其提供持续3回合攻击*&lt;color=#206100&gt;80%&lt;/color&gt;的&lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;，冷却3回合
         /// </summary>
         public const int LGHeroAbilityDescription19370 = 604237240;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1440102-Description-194-7-0
-        /// 治疗友方时，有&lt;color=#206100&gt;30%&lt;/color&gt;概率为其添加1层3回合&lt;color=#206100&gt;鼓舞&lt;/color&gt;
+        /// 治疗友方时，有&lt;color=#206100&gt;30%&lt;/color&gt;概率为其添加1层3回合&lt;color=#206100&gt; &lt;a href=Buff_6&gt;鼓舞&lt;/a&gt; &lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription19470 = 1920068860;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1440201-Description-197-7-0
-        /// 回复提升至攻击*&lt;color=#206100&gt;135%&lt;/color&gt;，&lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;90%&lt;/color&gt;
+        /// 回复提升至攻击*&lt;color=#206100&gt;135%&lt;/color&gt;，&lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;提升至攻击*&lt;color=#206100&gt;90%&lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription19770 = 1968347933;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1440301-Description-200-7-0
-        /// 回复提升至攻击*&lt;color=#206100&gt;150%&lt;/color&gt;，&lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;105%&lt;/color&gt;
+        /// 回复提升至攻击*&lt;color=#206100&gt;150%&lt;/color&gt;，&lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;提升至攻击*&lt;color=#206100&gt;105%&lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription20070 = 1894107243;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1440401-Description-202-7-0
-        /// 回复提升至攻击*&lt;color=#206100&gt;165%&lt;/color&gt;，&lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;125%&lt;/color&gt;
+        /// 回复提升至攻击*&lt;color=#206100&gt;165%&lt;/color&gt;，&lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;提升至攻击*&lt;color=#206100&gt;125%&lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription20270 = 2042183500;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1450101-Description-203-7-0
-        /// 为自身添加攻击*&lt;color=#206100&gt;220%&lt;/color&gt;的&lt;color=#206100&gt;护盾&lt;/color&gt;，持续2回合。并立即进行1次普攻
+        /// 为自身添加攻击*&lt;color=#206100&gt;220%&lt;/color&gt;的&lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;，持续2回合。并立即进行1次普攻
         /// </summary>
         public const int LGHeroAbilityDescription20370 = 1943937899;
         /// <summary>
@@ -7169,7 +7283,7 @@ namespace Config
         public const int LGHeroAbilityDescription20670 = 1265357172;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1450201-Description-207-7-0
-        /// &lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;280%&lt;/color&gt;
+        /// &lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;提升至攻击*&lt;color=#206100&gt;280%&lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription20770 = 115783538;
         /// <summary>
@@ -7179,22 +7293,22 @@ namespace Config
         public const int LGHeroAbilityDescription20970 = 700052414;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1450301-Description-210-7-0
-        /// &lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;380%&lt;/color&gt;
+        /// &lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;提升至攻击*&lt;color=#206100&gt;380%&lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription21070 = 1656578713;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1450401-Description-212-7-0
-        /// &lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;500%&lt;/color&gt;
+        /// &lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;提升至攻击*&lt;color=#206100&gt;500%&lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription21270 = 1727529154;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1460101-Description-213-7-0
-        /// 随机对3名目标造成2次攻击*&lt;color=#206100&gt;55%&lt;/color&gt;伤害，每次造成伤害时，有&lt;color=#206100&gt;20%&lt;/color&gt;概率施加1回合&lt;color=#206100&gt;冻结&lt;/color&gt;，冷却3回合
+        /// 随机对3名目标造成2次攻击*&lt;color=#206100&gt;55%&lt;/color&gt;伤害，每次造成伤害时，有&lt;color=#206100&gt;20%&lt;/color&gt;概率施加1回合&lt;color=#206100&gt; &lt;a href=Buff_4&gt;冻结&lt;/a&gt; &lt;/color&gt;，冷却3回合
         /// </summary>
         public const int LGHeroAbilityDescription21370 = 1026929471;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1460102-Description-214-7-0
-        /// 造成直接伤害时，有&lt;color=#206100&gt;48%&lt;/color&gt;概率对目标施加1层2回合&lt;color=#206100&gt;破甲&lt;/color&gt;
+        /// 造成直接伤害时，有&lt;color=#206100&gt;48%&lt;/color&gt;概率对目标施加1层2回合&lt;color=#206100&gt; &lt;a href=Buff_3&gt;破甲&lt;/a&gt; &lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription21470 = 1531270075;
         /// <summary>
@@ -7259,12 +7373,12 @@ namespace Config
         public const int LGHeroAbilityDescription23270 = 791105270;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1480101-Description-233-7-0
-        /// 选取友方3名生命值百分比最低的单位为目标，回复攻击力&lt;color=#206100&gt;70%&lt;/color&gt;的生命值，并为其添加1层2回合&lt;color=#206100&gt;会心&lt;/color&gt;，冷却3回合
+        /// 选取友方3名生命值百分比最低的单位为目标，回复攻击力&lt;color=#206100&gt;70%&lt;/color&gt;的生命值，并为其添加1层2回合&lt;color=#206100&gt; &lt;a href=Buff_7&gt;会心&lt;/a&gt; &lt;/color&gt;，冷却3回合
         /// </summary>
         public const int LGHeroAbilityDescription23370 = 145808087;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1480102-Description-234-7-0
-        /// 释放技能时，有&lt;color=#206100&gt;30%&lt;/color&gt;概率额外对目标添加1层2回合&lt;color=#206100&gt;会心&lt;/color&gt;
+        /// 释放技能时，有&lt;color=#206100&gt;30%&lt;/color&gt;概率额外对目标添加1层2回合&lt;color=#206100&gt; &lt;a href=Buff_7&gt;会心&lt;/a&gt; &lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription23470 = 2086335623;
         /// <summary>
@@ -7279,12 +7393,12 @@ namespace Config
         public const int LGHeroAbilityDescription23970 = 913503434;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1480301-Description-240-7-0
-        /// 回复提升至攻击*&lt;color=#206100&gt;82%&lt;/color&gt;，&lt;color=#206100&gt;会心&lt;/color&gt;提升至&lt;color=#206100&gt;2&lt;/color&gt;层
+        /// 回复提升至攻击*&lt;color=#206100&gt;82%&lt;/color&gt;，&lt;color=#206100&gt; &lt;a href=Buff_7&gt;会心&lt;/a&gt; &lt;/color&gt;提升至&lt;color=#206100&gt;2&lt;/color&gt;层
         /// </summary>
         public const int LGHeroAbilityDescription24070 = 496934299;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1480401-Description-242-7-0
-        /// 回复提升至攻击*&lt;color=#206100&gt;90%&lt;/color&gt;，&lt;color=#206100&gt;会心&lt;/color&gt;提升至&lt;color=#206100&gt;3&lt;/color&gt;回合
+        /// 回复提升至攻击*&lt;color=#206100&gt;90%&lt;/color&gt;，&lt;color=#206100&gt; &lt;a href=Buff_7&gt;会心&lt;/a&gt; &lt;/color&gt;提升至&lt;color=#206100&gt;3&lt;/color&gt;回合
         /// </summary>
         public const int LGHeroAbilityDescription24270 = 589697764;
         /// <summary>
@@ -7294,7 +7408,7 @@ namespace Config
         public const int LGHeroAbilityDescription24370 = 581700835;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1490102-Description-244-7-0
-        /// 造成直接伤害时，有&lt;color=#206100&gt;40%&lt;/color&gt;概率为自身添加1层2回合&lt;color=#206100&gt;鼓舞&lt;/color&gt;
+        /// 造成直接伤害时，有&lt;color=#206100&gt;40%&lt;/color&gt;概率为自身添加1层2回合&lt;color=#206100&gt; &lt;a href=Buff_6&gt;鼓舞&lt;/a&gt; &lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription24470 = 382570215;
         /// <summary>
@@ -7309,12 +7423,12 @@ namespace Config
         public const int LGHeroAbilityDescription25270 = 1886896730;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1500101-Description-253-7-0
-        /// 选取友方2名生命值百分比最低的单位为目标，为其附加&lt;color=#206100&gt;2&lt;/color&gt;回合&lt;color=#206100&gt;生机&lt;/color&gt;并治愈攻击*&lt;color=#206100&gt;64%&lt;/color&gt;生命值，冷却3回合
+        /// 选取友方2名生命值百分比最低的单位为目标，为其附加&lt;color=#206100&gt;2&lt;/color&gt;回合&lt;color=#206100&gt; &lt;a href=Buff_8&gt;生机&lt;/a&gt; &lt;/color&gt;并治愈攻击*&lt;color=#206100&gt;64%&lt;/color&gt;生命值，冷却3回合
         /// </summary>
         public const int LGHeroAbilityDescription25370 = 587057056;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1500102-Description-254-7-0
-        /// 持有&lt;color=#206100&gt;生机&lt;/color&gt;的友方造成直接伤害时，额外附加其攻击*&lt;color=#206100&gt;20%&lt;/color&gt;的伤害
+        /// 持有&lt;color=#206100&gt; &lt;a href=Buff_8&gt;生机&lt;/a&gt; &lt;/color&gt;的友方造成直接伤害时，额外附加其攻击*&lt;color=#206100&gt;20%&lt;/color&gt;的伤害
         /// </summary>
         public const int LGHeroAbilityDescription25470 = 1838151332;
         /// <summary>
@@ -7334,12 +7448,12 @@ namespace Config
         public const int LGHeroAbilityDescription25970 = 767575869;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1500301-Description-260-7-0
-        /// &lt;color=#206100&gt;生机&lt;/color&gt;提升至&lt;color=#206100&gt;2&lt;/color&gt;回合，回复提升至攻击*&lt;color=#206100&gt;80%&lt;/color&gt;
+        /// &lt;color=#206100&gt; &lt;a href=Buff_8&gt;生机&lt;/a&gt; &lt;/color&gt;提升至&lt;color=#206100&gt;2&lt;/color&gt;回合，回复提升至攻击*&lt;color=#206100&gt;80%&lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription26070 = 1097547352;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1500401-Description-262-7-0
-        /// &lt;color=#206100&gt;生机&lt;/color&gt;提升至&lt;color=#206100&gt;3&lt;/color&gt;回合，回复提升至攻击*&lt;color=#206100&gt;88%&lt;/color&gt;
+        /// &lt;color=#206100&gt; &lt;a href=Buff_8&gt;生机&lt;/a&gt; &lt;/color&gt;提升至&lt;color=#206100&gt;3&lt;/color&gt;回合，回复提升至攻击*&lt;color=#206100&gt;88%&lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription26270 = 1943200571;
         /// <summary>
@@ -7384,7 +7498,7 @@ namespace Config
         public const int LGHeroAbilityDescription27370 = 337250040;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1520102-Description-274-7-0
-        /// 每次造成伤害时，若未触发暴击，则自身获得1层2回合&lt;color=#206100&gt;会心&lt;/color&gt;。每有1层会心，攻击提升&lt;color=#206100&gt;15%&lt;/color&gt;
+        /// 每次造成伤害时，若未触发暴击，则自身获得1层2回合&lt;color=#206100&gt; &lt;a href=Buff_7&gt;会心&lt;/a&gt; &lt;/color&gt;。每有1层会心，攻击提升&lt;color=#206100&gt;15%&lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription27470 = 1314152600;
         /// <summary>
@@ -7409,7 +7523,7 @@ namespace Config
         public const int LGHeroAbilityDescription28270 = 751129619;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1530101-Description-283-7-0
-        /// 随机选取1名敌方为目标，造成1次攻击*&lt;color=#206100&gt;100%&lt;/color&gt;伤害并弹射3次。每造成1次伤害获得1层2回合&lt;color=#206100&gt;会心&lt;/color&gt;，冷却3回合
+        /// 随机选取1名敌方为目标，造成1次攻击*&lt;color=#206100&gt;100%&lt;/color&gt;伤害并弹射3次。每造成1次伤害获得1层2回合&lt;color=#206100&gt; &lt;a href=Buff_7&gt;会心&lt;/a&gt; &lt;/color&gt;，冷却3回合
         /// </summary>
         public const int LGHeroAbilityDescription28370 = 1689202308;
         /// <summary>
@@ -7439,12 +7553,12 @@ namespace Config
         public const int LGHeroAbilityDescription29070 = 265726606;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1540101-Description-293-7-0
-        /// 随机选取3名敌人造成2次攻击*&lt;color=#206100&gt;30%&lt;/color&gt;伤害，每次伤害对敌方添加1层&lt;color=#206100&gt;灼烧&lt;/color&gt;，冷却3回合
+        /// 随机选取3名敌人造成2次攻击*&lt;color=#206100&gt;30%&lt;/color&gt;伤害，每次伤害对敌方添加1层&lt;color=#206100&gt; &lt;a href=Buff_1&gt;灼烧&lt;/a&gt; &lt;/color&gt;，冷却3回合
         /// </summary>
         public const int LGHeroAbilityDescription29370 = 1200569496;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1540102-Description-294-7-0
-        /// 对敌人造成普攻伤害时，若目标已有&lt;color=#206100&gt;灼烧&lt;/color&gt;，则有&lt;color=#206100&gt;20%&lt;/color&gt;概率立即结算一次&lt;color=#206100&gt;灼烧&lt;/color&gt;效果
+        /// 对敌人造成普攻伤害时，若目标已有&lt;color=#206100&gt; &lt;a href=Buff_1&gt;灼烧&lt;/a&gt; &lt;/color&gt;，则有&lt;color=#206100&gt;20%&lt;/color&gt;概率立即结算一次&lt;color=#206100&gt; &lt;a href=Buff_1&gt;灼烧&lt;/a&gt; &lt;/color&gt;效果
         /// </summary>
         public const int LGHeroAbilityDescription29470 = 123742268;
         /// <summary>
@@ -7454,12 +7568,12 @@ namespace Config
         public const int LGHeroAbilityDescription29770 = 1217552941;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1550101-Description-303-7-0
-        /// 随机选取1名敌人，对其造成攻击*&lt;color=#206100&gt;210%&lt;/color&gt;的伤害，并将该伤害的&lt;color=#206100&gt;50%&lt;/color&gt;转化为自身持续2回合&lt;color=#206100&gt;护盾&lt;/color&gt;，冷却3回合
+        /// 随机选取1名敌人，对其造成攻击*&lt;color=#206100&gt;210%&lt;/color&gt;的伤害，并将该伤害的&lt;color=#206100&gt;50%&lt;/color&gt;转化为自身持续2回合&lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;，冷却3回合
         /// </summary>
         public const int LGHeroAbilityDescription30370 = 1294664529;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1550102-Description-304-7-0
-        /// 当自身存在&lt;color=#206100&gt;护盾&lt;/color&gt;时，提升自身&lt;color=#206100&gt;15%&lt;/color&gt;攻击加成
+        /// 当自身存在&lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;时，提升自身&lt;color=#206100&gt;15%&lt;/color&gt;攻击加成
         /// </summary>
         public const int LGHeroAbilityDescription30470 = 1212040317;
         /// <summary>
@@ -7484,7 +7598,7 @@ namespace Config
         public const int LGHeroAbilityDescription31070 = 436827927;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1550401-Description-312-7-0
-        /// 伤害提升至攻击*&lt;color=#206100&gt;360%&lt;/color&gt;，转化率提升至&lt;color=#206100&gt;90%&lt;/color&gt;，&lt;color=#206100&gt;护盾&lt;/color&gt;提升至&lt;color=#206100&gt;3&lt;/color&gt;回合
+        /// 伤害提升至攻击*&lt;color=#206100&gt;360%&lt;/color&gt;，转化率提升至&lt;color=#206100&gt;90%&lt;/color&gt;，&lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;提升至&lt;color=#206100&gt;3&lt;/color&gt;回合
         /// </summary>
         public const int LGHeroAbilityDescription31270 = 1676594552;
         /// <summary>
@@ -7494,12 +7608,12 @@ namespace Config
         public const int LGHeroAbilityDescription31370 = 1356772641;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1560102-Description-314-7-0
-        /// 释放技能时，有&lt;color=#206100&gt;30%&lt;/color&gt;概率为目标施加1层2回合&lt;color=#206100&gt;鼓舞&lt;/color&gt;
+        /// 释放技能时，有&lt;color=#206100&gt;30%&lt;/color&gt;概率为目标施加1层2回合&lt;color=#206100&gt; &lt;a href=Buff_6&gt;鼓舞&lt;/a&gt; &lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription31470 = 386145261;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1560302-Description-319-7-0
-        /// 概率提升至&lt;color=#206100&gt;50%&lt;/color&gt;，&lt;color=#206100&gt;鼓舞&lt;/color&gt;提升至&lt;color=#206100&gt;3&lt;/color&gt;回合
+        /// 概率提升至&lt;color=#206100&gt;50%&lt;/color&gt;，&lt;color=#206100&gt; &lt;a href=Buff_6&gt;鼓舞&lt;/a&gt; &lt;/color&gt;提升至&lt;color=#206100&gt;3&lt;/color&gt;回合
         /// </summary>
         public const int LGHeroAbilityDescription31970 = 1282072820;
         /// <summary>
@@ -7515,12 +7629,12 @@ namespace Config
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1570101-Description-323-7-0
         /// 随机获得一种灵力附体，并随机对一名敌人造成攻击*&lt;color=#206100&gt;160%&lt;/color&gt;伤害，并随机切换至一种灵体，冷却3回合
-        /// 【大地之灵】：&lt;color=#206100&gt;10%&lt;/color&gt;概率使伤害目标眩晕，【风暴之灵】：闪避率提升&lt;color=#206100&gt;15%&lt;/color&gt;，【火焰之灵】：普攻附加&lt;color=#206100&gt;1&lt;/color&gt;层&lt;color=#206100&gt;灼烧&lt;/color&gt;
+        /// 【大地之灵】：&lt;color=#206100&gt;10%&lt;/color&gt;概率使伤害目标眩晕，【风暴之灵】：闪避率提升&lt;color=#206100&gt;15%&lt;/color&gt;，【火焰之灵】：普攻附加&lt;color=#206100&gt;1&lt;/color&gt;层&lt;color=#206100&gt; &lt;a href=Buff_1&gt;灼烧&lt;/a&gt; &lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription32370 = 1485023281;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1570102-Description-324-7-0
-        /// 自身每经过2回合，有15%概率对随机1名敌人施加1层&lt;color=#206100&gt;灼烧&lt;/color&gt;
+        /// 自身每经过2回合，有15%概率对随机1名敌人施加1层&lt;color=#206100&gt; &lt;a href=Buff_1&gt;灼烧&lt;/a&gt; &lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription32470 = 1931251249;
         /// <summary>
@@ -7535,7 +7649,7 @@ namespace Config
         public const int LGHeroAbilityDescription32770 = 403700976;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1570301-Description-330-7-0
-        /// 伤害提升至攻击*&lt;color=#206100&gt;270%&lt;/color&gt;，【大地之灵】：概率提升至&lt;color=#206100&gt;16%&lt;/color&gt;，【风暴之灵】：闪避率提升至&lt;color=#206100&gt;25%&lt;/color&gt;，【火焰之灵】：&lt;color=#206100&gt;灼烧&lt;/color&gt;提升至&lt;color=#206100&gt;2&lt;/color&gt;层
+        /// 伤害提升至攻击*&lt;color=#206100&gt;270%&lt;/color&gt;，【大地之灵】：概率提升至&lt;color=#206100&gt;16%&lt;/color&gt;，【风暴之灵】：闪避率提升至&lt;color=#206100&gt;25%&lt;/color&gt;，【火焰之灵】：&lt;color=#206100&gt; &lt;a href=Buff_1&gt;灼烧&lt;/a&gt; &lt;/color&gt;提升至&lt;color=#206100&gt;2&lt;/color&gt;层
         /// </summary>
         public const int LGHeroAbilityDescription33070 = 868548119;
         /// <summary>
@@ -7545,12 +7659,12 @@ namespace Config
         public const int LGHeroAbilityDescription33270 = 179342892;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1580101-Description-333-7-0
-        /// 对敌方生命值最低的敌人造成2段攻击*&lt;color=#206100&gt;130%&lt;/color&gt;的伤害并附加2层&lt;color=#206100&gt;灼烧&lt;/color&gt;，冷却3回合
+        /// 对敌方生命值最低的敌人造成2段攻击*&lt;color=#206100&gt;130%&lt;/color&gt;的伤害并附加2层&lt;color=#206100&gt; &lt;a href=Buff_1&gt;灼烧&lt;/a&gt; &lt;/color&gt;，冷却3回合
         /// </summary>
         public const int LGHeroAbilityDescription33370 = 192703929;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1580102-Description-334-7-0
-        /// 吸血率提升&lt;color=#206100&gt;5%&lt;/color&gt;，对持有&lt;color=#206100&gt;灼烧&lt;/color&gt;目标造成伤害时，额外提升自身&lt;color=#206100&gt;10%&lt;/color&gt;吸血率
+        /// 吸血率提升&lt;color=#206100&gt;5%&lt;/color&gt;，对持有&lt;color=#206100&gt; &lt;a href=Buff_1&gt;灼烧&lt;/a&gt; &lt;/color&gt;目标造成伤害时，额外提升自身&lt;color=#206100&gt;10%&lt;/color&gt;吸血率
         /// </summary>
         public const int LGHeroAbilityDescription33470 = 1448484097;
         /// <summary>
@@ -7570,12 +7684,12 @@ namespace Config
         public const int LGHeroAbilityDescription34270 = 1743402618;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1590101-Description-343-7-0
-        /// 对生命值最低的敌人施加2层3回合&lt;color=#206100&gt;中毒&lt;/color&gt;后造成攻击*&lt;color=#206100&gt;180%&lt;/color&gt;伤害并引爆&lt;color=#206100&gt;中毒&lt;/color&gt;，冷却3回合
+        /// 对生命值最低的敌人施加2层3回合&lt;color=#206100&gt; &lt;a href=Buff_10&gt;中毒&lt;/a&gt; &lt;/color&gt;后造成攻击*&lt;color=#206100&gt;180%&lt;/color&gt;伤害并引爆&lt;color=#206100&gt; &lt;a href=Buff_10&gt;中毒&lt;/a&gt; &lt;/color&gt;，冷却3回合
         /// </summary>
         public const int LGHeroAbilityDescription34370 = 2031505929;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1590102-Description-344-7-0
-        /// 造成直接伤害时，有&lt;color=#206100&gt;20%&lt;/color&gt;概率对目标施加1层3回合&lt;color=#206100&gt;中毒&lt;/color&gt;
+        /// 造成直接伤害时，有&lt;color=#206100&gt;20%&lt;/color&gt;概率对目标施加1层3回合&lt;color=#206100&gt; &lt;a href=Buff_10&gt;中毒&lt;/a&gt; &lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription34470 = 1413315477;
         /// <summary>
@@ -7600,12 +7714,12 @@ namespace Config
         public const int LGHeroAbilityDescription35270 = 435069512;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1600101-Description-353-7-0
-        /// 连续5次对随机敌人造成攻击*&lt;color=#206100&gt;45%&lt;/color&gt;伤害，每段伤害有&lt;color=#206100&gt;20%&lt;/color&gt;概率对目标施加1层&lt;color=#206100&gt;灼烧&lt;/color&gt;，冷却3回合
+        /// 连续5次对随机敌人造成攻击*&lt;color=#206100&gt;45%&lt;/color&gt;伤害，每段伤害有&lt;color=#206100&gt;20%&lt;/color&gt;概率对目标施加1层&lt;color=#206100&gt; &lt;a href=Buff_1&gt;灼烧&lt;/a&gt; &lt;/color&gt;，冷却3回合
         /// </summary>
         public const int LGHeroAbilityDescription35370 = 383668972;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1600102-Description-354-7-0
-        /// 普攻伤害提升&lt;color=#206100&gt;10%&lt;/color&gt;，普攻对持有&lt;color=#206100&gt;灼烧&lt;/color&gt;的敌人额外造成&lt;color=#206100&gt;15%&lt;/color&gt;伤害
+        /// 普攻伤害提升&lt;color=#206100&gt;10%&lt;/color&gt;，普攻对持有&lt;color=#206100&gt; &lt;a href=Buff_1&gt;灼烧&lt;/a&gt; &lt;/color&gt;的敌人额外造成&lt;color=#206100&gt;15%&lt;/color&gt;伤害
         /// </summary>
         public const int LGHeroAbilityDescription35470 = 454115520;
         /// <summary>
@@ -7635,12 +7749,12 @@ namespace Config
         public const int LGHeroAbilityDescription36270 = 1345296015;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1610101-Description-363-7-0
-        /// 对至多3名友方治疗攻击*&lt;color=#206100&gt;70%&lt;/color&gt;点生命，并使目标接下来&lt;color=#206100&gt;1&lt;/color&gt;次直接攻击对目标添加1层3回合&lt;color=#206100&gt;中毒&lt;/color&gt;，冷却3回合
+        /// 对至多3名友方治疗攻击*&lt;color=#206100&gt;70%&lt;/color&gt;点生命，并使目标接下来&lt;color=#206100&gt;1&lt;/color&gt;次直接攻击对目标添加1层3回合&lt;color=#206100&gt; &lt;a href=Buff_10&gt;中毒&lt;/a&gt; &lt;/color&gt;，冷却3回合
         /// </summary>
         public const int LGHeroAbilityDescription36370 = 934189696;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1610102-Description-364-7-0
-        /// 普攻有&lt;color=#206100&gt;45%&lt;/color&gt;概率对目标施加1层3回合&lt;color=#206100&gt;中毒&lt;/color&gt;
+        /// 普攻有&lt;color=#206100&gt;45%&lt;/color&gt;概率对目标施加1层3回合&lt;color=#206100&gt; &lt;a href=Buff_10&gt;中毒&lt;/a&gt; &lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription36470 = 103002992;
         /// <summary>
@@ -7660,7 +7774,7 @@ namespace Config
         public const int LGHeroAbilityDescription37370 = 1464780876;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1620102-Description-374-7-0
-        /// 每造成&lt;color=#206100&gt;3&lt;/color&gt;次伤害，有&lt;color=#206100&gt;40%&lt;/color&gt;概率为自身施加1层持续2回合&lt;color=#206100&gt;坚固&lt;/color&gt;
+        /// 每造成&lt;color=#206100&gt;3&lt;/color&gt;次伤害，有&lt;color=#206100&gt;40%&lt;/color&gt;概率为自身施加1层持续2回合&lt;color=#206100&gt; &lt;a href=Buff_9&gt;坚固&lt;/a&gt; &lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription37470 = 190180156;
         /// <summary>
@@ -7685,12 +7799,12 @@ namespace Config
         public const int LGHeroAbilityDescription38270 = 901627623;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1630101-Description-383-7-0
-        /// 对至多3名敌人造成1次攻击*&lt;color=#206100&gt;85%&lt;/color&gt;点伤害，并附带自身&lt;color=#206100&gt;护盾&lt;/color&gt;*&lt;color=#206100&gt;25%&lt;/color&gt;点伤害，冷却3回合
+        /// 对至多3名敌人造成1次攻击*&lt;color=#206100&gt;85%&lt;/color&gt;点伤害，并附带自身&lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;*&lt;color=#206100&gt;25%&lt;/color&gt;点伤害，冷却3回合
         /// </summary>
         public const int LGHeroAbilityDescription38370 = 186642608;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1630102-Description-384-7-0
-        /// 自身回合开始时，若没有&lt;color=#206100&gt;护盾&lt;/color&gt;，则获得攻击*&lt;color=#206100&gt;30%&lt;/color&gt;点持续2回合的&lt;color=#206100&gt;护盾&lt;/color&gt;
+        /// 自身回合开始时，若没有&lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;，则获得攻击*&lt;color=#206100&gt;30%&lt;/color&gt;点持续2回合的&lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription38470 = 147976124;
         /// <summary>
@@ -7700,27 +7814,27 @@ namespace Config
         public const int LGHeroAbilityDescription38570 = 829103596;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1630202-Description-386-7-0
-        /// &lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;50%&lt;/color&gt;
+        /// &lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;提升至攻击*&lt;color=#206100&gt;50%&lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription38670 = 549978351;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1630201-Description-387-7-0
-        /// 伤害提升至攻击*&lt;color=#206100&gt;110%&lt;/color&gt;，额外伤害提升至&lt;color=#206100&gt;护盾&lt;/color&gt;*&lt;color=#206100&gt;40%&lt;/color&gt;
+        /// 伤害提升至攻击*&lt;color=#206100&gt;110%&lt;/color&gt;，额外伤害提升至&lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;*&lt;color=#206100&gt;40%&lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription38770 = 1277010669;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1630302-Description-389-7-0
-        /// &lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;75%&lt;/color&gt;
+        /// &lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;提升至攻击*&lt;color=#206100&gt;75%&lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription38970 = 2057840985;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1630301-Description-390-7-0
-        /// 伤害提升至攻击*&lt;color=#206100&gt;140%&lt;/color&gt;，额外伤害提升至&lt;color=#206100&gt;护盾&lt;/color&gt;*&lt;color=#206100&gt;55%&lt;/color&gt;
+        /// 伤害提升至攻击*&lt;color=#206100&gt;140%&lt;/color&gt;，额外伤害提升至&lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;*&lt;color=#206100&gt;55%&lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription39070 = 1244424306;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1630401-Description-392-7-0
-        /// 伤害提升至攻击*&lt;color=#206100&gt;180%&lt;/color&gt;，额外伤害提升至&lt;color=#206100&gt;护盾&lt;/color&gt;*&lt;color=#206100&gt;75%&lt;/color&gt;
+        /// 伤害提升至攻击*&lt;color=#206100&gt;180%&lt;/color&gt;，额外伤害提升至&lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;*&lt;color=#206100&gt;75%&lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription39270 = 2108715321;
         /// <summary>
@@ -7760,12 +7874,12 @@ namespace Config
         public const int LGHeroAbilityDescription40270 = 1093952612;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1650101-Description-403-7-0
-        /// 对敌方生命值最低的敌人造成1段攻击*&lt;color=#206100&gt;225%&lt;/color&gt;的伤害，并将伤害值的25%转化为持续3回合&lt;color=#206100&gt;护盾&lt;/color&gt;，冷却3回合
+        /// 对敌方生命值最低的敌人造成1段攻击*&lt;color=#206100&gt;225%&lt;/color&gt;的伤害，并将伤害值的25%转化为持续3回合&lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;，冷却3回合
         /// </summary>
         public const int LGHeroAbilityDescription40370 = 1030334339;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1650102-Description-404-7-0
-        /// &lt;color=#206100&gt;护盾&lt;/color&gt;存在时，自身获得&lt;color=#206100&gt;20%&lt;/color&gt;技能伤害减免
+        /// &lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;存在时，自身获得&lt;color=#206100&gt;20%&lt;/color&gt;技能伤害减免
         /// </summary>
         public const int LGHeroAbilityDescription40470 = 1702169303;
         /// <summary>
@@ -7795,32 +7909,32 @@ namespace Config
         public const int LGHeroAbilityDescription41270 = 2072986274;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1660101-Description-413-7-0
-        /// 对随机一名敌人造成3段攻击*&lt;color=#206100&gt;60%&lt;/color&gt;伤害，并获得1层持续2回合&lt;color=#206100&gt;鼓舞&lt;/color&gt;。若击杀敌人，则额外获得攻击*&lt;color=#206100&gt;140%&lt;/color&gt;点持续3回合&lt;color=#206100&gt;护盾&lt;/color&gt;，冷却3回合
+        /// 对随机一名敌人造成3段攻击*&lt;color=#206100&gt;60%&lt;/color&gt;伤害，并获得1层持续2回合&lt;color=#206100&gt; &lt;a href=Buff_6&gt;鼓舞&lt;/a&gt; &lt;/color&gt;。若击杀敌人，则额外获得攻击*&lt;color=#206100&gt;140%&lt;/color&gt;点持续3回合&lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;，冷却3回合
         /// </summary>
         public const int LGHeroAbilityDescription41370 = 218634687;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1660102-Description-414-7-0
-        /// 当自身获得&lt;color=#206100&gt;护盾&lt;/color&gt;时，&lt;color=#206100&gt;25%&lt;/color&gt;概率额外获得1层持续2回合&lt;color=#206100&gt;鼓舞&lt;/color&gt;
+        /// 当自身获得&lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;时，&lt;color=#206100&gt;25%&lt;/color&gt;概率额外获得1层持续2回合&lt;color=#206100&gt; &lt;a href=Buff_6&gt;鼓舞&lt;/a&gt; &lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription41470 = 204229203;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1660201-Description-417-7-0
-        /// 伤害提升至攻击*&lt;color=#206100&gt;80%&lt;/color&gt;，&lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;160%&lt;/color&gt;
+        /// 伤害提升至攻击*&lt;color=#206100&gt;80%&lt;/color&gt;，&lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;提升至攻击*&lt;color=#206100&gt;160%&lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription41770 = 1624858494;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1660301-Description-420-7-0
-        /// 伤害提升至攻击*&lt;color=#206100&gt;100%&lt;/color&gt;，&lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;200%&lt;/color&gt;
+        /// 伤害提升至攻击*&lt;color=#206100&gt;100%&lt;/color&gt;，&lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;提升至攻击*&lt;color=#206100&gt;200%&lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription42070 = 662331879;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1660401-Description-422-7-0
-        /// 伤害提升至攻击*&lt;color=#206100&gt;130%&lt;/color&gt;，&lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;250%&lt;/color&gt;
+        /// 伤害提升至攻击*&lt;color=#206100&gt;130%&lt;/color&gt;，&lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;提升至攻击*&lt;color=#206100&gt;250%&lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription42270 = 1034320924;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1670101-Description-423-7-0
-        /// 对至多3名友方治疗攻击*&lt;color=#206100&gt;48%&lt;/color&gt;点生命，并为目标添加攻击*&lt;color=#206100&gt;40%&lt;/color&gt;点持续2回合&lt;color=#206100&gt;护盾&lt;/color&gt;，冷却3回合
+        /// 对至多3名友方治疗攻击*&lt;color=#206100&gt;48%&lt;/color&gt;点生命，并为目标添加攻击*&lt;color=#206100&gt;40%&lt;/color&gt;点持续2回合&lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;，冷却3回合
         /// </summary>
         public const int LGHeroAbilityDescription42370 = 396111659;
         /// <summary>
@@ -7835,7 +7949,7 @@ namespace Config
         public const int LGHeroAbilityDescription42670 = 1674847092;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1670201-Description-427-7-0
-        /// 回复提升至攻击*&lt;color=#206100&gt;54%&lt;/color&gt;，&lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;55%&lt;/color&gt;
+        /// 回复提升至攻击*&lt;color=#206100&gt;54%&lt;/color&gt;，&lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;提升至攻击*&lt;color=#206100&gt;55%&lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription42770 = 556132214;
         /// <summary>
@@ -7845,22 +7959,22 @@ namespace Config
         public const int LGHeroAbilityDescription42970 = 346097330;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1670301-Description-430-7-0
-        /// 回复提升至攻击*&lt;color=#206100&gt;58%&lt;/color&gt;，&lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;70%&lt;/color&gt;
+        /// 回复提升至攻击*&lt;color=#206100&gt;58%&lt;/color&gt;，&lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;提升至攻击*&lt;color=#206100&gt;70%&lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription43070 = 868703801;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1670401-Description-432-7-0
-        /// 回复提升至攻击*&lt;color=#206100&gt;64%&lt;/color&gt;，&lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;95%&lt;/color&gt;
+        /// 回复提升至攻击*&lt;color=#206100&gt;64%&lt;/color&gt;，&lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;提升至攻击*&lt;color=#206100&gt;95%&lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription43270 = 1401863910;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1680101-Description-433-7-0
-        /// 对随机一名敌人造成攻击*&lt;color=#206100&gt;160%&lt;/color&gt;伤害并附带1层3回合&lt;color=#206100&gt;中毒&lt;/color&gt;，冷却3回合
+        /// 对随机一名敌人造成攻击*&lt;color=#206100&gt;160%&lt;/color&gt;伤害并附带1层3回合&lt;color=#206100&gt; &lt;a href=Buff_10&gt;中毒&lt;/a&gt; &lt;/color&gt;，冷却3回合
         /// </summary>
         public const int LGHeroAbilityDescription43370 = 765781271;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1680102-Description-434-7-0
-        /// 提升&lt;color=#206100&gt;10%&lt;/color&gt;伤害减免，并且受伤时有&lt;color=#206100&gt;48%&lt;/color&gt;概率对伤害来源目标施加1层3回合&lt;color=#206100&gt;中毒&lt;/color&gt;
+        /// 提升&lt;color=#206100&gt;10%&lt;/color&gt;伤害减免，并且受伤时有&lt;color=#206100&gt;48%&lt;/color&gt;概率对伤害来源目标施加1层3回合&lt;color=#206100&gt; &lt;a href=Buff_10&gt;中毒&lt;/a&gt; &lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription43470 = 713280303;
         /// <summary>
@@ -7880,12 +7994,12 @@ namespace Config
         public const int LGHeroAbilityDescription44070 = 1075777131;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1690101-Description-443-7-0
-        /// 对至多3名敌人造成1次攻击*&lt;color=#206100&gt;88%&lt;/color&gt;点伤害，并附带1层3回合&lt;color=#206100&gt;中毒&lt;/color&gt;，冷却3回合
+        /// 对至多3名敌人造成1次攻击*&lt;color=#206100&gt;88%&lt;/color&gt;点伤害，并附带1层3回合&lt;color=#206100&gt; &lt;a href=Buff_10&gt;中毒&lt;/a&gt; &lt;/color&gt;，冷却3回合
         /// </summary>
         public const int LGHeroAbilityDescription44370 = 1907597435;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1690102-Description-444-7-0
-        /// 对&lt;color=#206100&gt;中毒&lt;/color&gt;敌人造成伤害时，提升&lt;color=#206100&gt;15%&lt;/color&gt;最终伤害加成，并有&lt;color=#206100&gt;15%&lt;/color&gt;概率再次施加1层3回合&lt;color=#206100&gt;中毒&lt;/color&gt;
+        /// 对&lt;color=#206100&gt; &lt;a href=Buff_10&gt;中毒&lt;/a&gt; &lt;/color&gt;敌人造成伤害时，提升&lt;color=#206100&gt;15%&lt;/color&gt;最终伤害加成，并有&lt;color=#206100&gt;15%&lt;/color&gt;概率再次施加1层3回合&lt;color=#206100&gt; &lt;a href=Buff_10&gt;中毒&lt;/a&gt; &lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription44470 = 1922578807;
         /// <summary>
@@ -7910,12 +8024,12 @@ namespace Config
         public const int LGHeroAbilityDescription45270 = 33713226;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1700101-Description-453-7-0
-        /// 对随机一名敌人造成攻击*&lt;color=#206100&gt;145%&lt;/color&gt;伤害并引爆目标身上的&lt;color=#206100&gt;中毒&lt;/color&gt;
+        /// 对随机一名敌人造成攻击*&lt;color=#206100&gt;145%&lt;/color&gt;伤害并引爆目标身上的&lt;color=#206100&gt; &lt;a href=Buff_10&gt;中毒&lt;/a&gt; &lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription45370 = 447694196;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1700102-Description-454-7-0
-        /// 每造成&lt;color=#206100&gt;4&lt;/color&gt;次伤害，则对伤害目标施加1层3回合&lt;color=#206100&gt;中毒&lt;/color&gt;
+        /// 每造成&lt;color=#206100&gt;4&lt;/color&gt;次伤害，则对伤害目标施加1层3回合&lt;color=#206100&gt; &lt;a href=Buff_10&gt;中毒&lt;/a&gt; &lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription45470 = 1126896728;
         /// <summary>
@@ -7945,12 +8059,12 @@ namespace Config
         public const int LGHeroAbilityDescription46270 = 894090415;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1710101-Description-463-7-0
-        /// 对敌方生命值最低的敌人造成3段攻击*&lt;color=#206100&gt;85%&lt;/color&gt;的伤害，每次命中后自身获得1层&lt;color=#206100&gt;会心&lt;/color&gt;，冷却3回合
+        /// 对敌方生命值最低的敌人造成3段攻击*&lt;color=#206100&gt;85%&lt;/color&gt;的伤害，每次命中后自身获得1层&lt;color=#206100&gt; &lt;a href=Buff_7&gt;会心&lt;/a&gt; &lt;/color&gt;，冷却3回合
         /// </summary>
         public const int LGHeroAbilityDescription46370 = 221401936;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1710102-Description-464-7-0
-        /// 对生命值低于75%的目标造成伤害时，暴击伤害提升&lt;color=#206100&gt;40%&lt;/color&gt;，命中后自身获得1层&lt;color=#206100&gt;会心&lt;/color&gt;
+        /// 对生命值低于75%的目标造成伤害时，暴击伤害提升&lt;color=#206100&gt;40%&lt;/color&gt;，命中后自身获得1层&lt;color=#206100&gt; &lt;a href=Buff_7&gt;会心&lt;/a&gt; &lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription46470 = 150804240;
         /// <summary>
@@ -7980,12 +8094,12 @@ namespace Config
         public const int LGHeroAbilityDescription48370 = 933490232;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1730102-Description-484-7-0
-        /// 自身回合结束时，有&lt;color=#206100&gt;35%&lt;/color&gt;概率获得2回合攻击力&lt;color=#206100&gt;15%&lt;/color&gt;的&lt;color=#206100&gt;护盾&lt;/color&gt;
+        /// 自身回合结束时，有&lt;color=#206100&gt;35%&lt;/color&gt;概率获得2回合攻击力&lt;color=#206100&gt;15%&lt;/color&gt;的&lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription48470 = 2027973620;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1730202-Description-486-7-0
-        /// 概率提升至&lt;color=#206100&gt;40%&lt;/color&gt;，&lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;20%&lt;/color&gt;
+        /// 概率提升至&lt;color=#206100&gt;40%&lt;/color&gt;，&lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;提升至攻击*&lt;color=#206100&gt;20%&lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription48670 = 166595303;
         /// <summary>
@@ -7995,7 +8109,7 @@ namespace Config
         public const int LGHeroAbilityDescription48770 = 1253139669;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1730302-Description-489-7-0
-        /// 概率提升至&lt;color=#206100&gt;50%&lt;/color&gt;，&lt;color=#206100&gt;护盾&lt;/color&gt;提升至攻击*&lt;color=#206100&gt;25%&lt;/color&gt;
+        /// 概率提升至&lt;color=#206100&gt;50%&lt;/color&gt;，&lt;color=#206100&gt; &lt;a href=Buff_2&gt;护盾&lt;/a&gt; &lt;/color&gt;提升至攻击*&lt;color=#206100&gt;25%&lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription48970 = 821197529;
         /// <summary>
@@ -8015,7 +8129,7 @@ namespace Config
         public const int LGHeroAbilityDescription49370 = 395191084;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1740102-Description-494-7-0
-        /// 每造成&lt;color=#206100&gt;4&lt;/color&gt;次伤害，使自身下次普攻对目标施加&lt;color=#206100&gt;1&lt;/color&gt;层&lt;color=#206100&gt;灼烧&lt;/color&gt;
+        /// 每造成&lt;color=#206100&gt;4&lt;/color&gt;次伤害，使自身下次普攻对目标施加&lt;color=#206100&gt;1&lt;/color&gt;层&lt;color=#206100&gt; &lt;a href=Buff_1&gt;灼烧&lt;/a&gt; &lt;/color&gt;
         /// </summary>
         public const int LGHeroAbilityDescription49470 = 388358672;
         /// <summary>
@@ -8085,12 +8199,12 @@ namespace Config
         public const int LGHeroAbilityDescription52670 = 295076158;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1780101-Description-533-7-0
-        /// 对随机一名敌人造成攻击力&lt;color=#206100&gt;100%&lt;/color&gt;伤害并施加1层3回合&lt;color=#206100&gt;中毒&lt;/color&gt;，冷却3回合
+        /// 对随机一名敌人造成攻击力&lt;color=#206100&gt;100%&lt;/color&gt;伤害并施加1层3回合&lt;color=#206100&gt; &lt;a href=Buff_10&gt;中毒&lt;/a&gt; &lt;/color&gt;，冷却3回合
         /// </summary>
         public const int LGHeroAbilityDescription53370 = 1956216709;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1780102-Description-534-7-0
-        /// 对&lt;color=#206100&gt;中毒&lt;/color&gt;目标造成伤害时，提升自身&lt;color=#206100&gt;35%&lt;/color&gt;暴击伤害
+        /// 对&lt;color=#206100&gt; &lt;a href=Buff_10&gt;中毒&lt;/a&gt; &lt;/color&gt;目标造成伤害时，提升自身&lt;color=#206100&gt;35%&lt;/color&gt;暴击伤害
         /// </summary>
         public const int LGHeroAbilityDescription53470 = 1884999085;
         /// <summary>
@@ -8105,12 +8219,12 @@ namespace Config
         public const int LGHeroAbilityDescription53770 = 1058591068;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1790101-Description-543-7-0
-        /// 对随机一名敌人造成攻击力&lt;color=#206100&gt;100%&lt;/color&gt;伤害并施加1层&lt;color=#206100&gt;灼烧&lt;/color&gt;，冷却3回合
+        /// 对随机一名敌人造成攻击力&lt;color=#206100&gt;100%&lt;/color&gt;伤害并施加1层&lt;color=#206100&gt; &lt;a href=Buff_1&gt;灼烧&lt;/a&gt; &lt;/color&gt;，冷却3回合
         /// </summary>
         public const int LGHeroAbilityDescription54370 = 492570165;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1790102-Description-544-7-0
-        /// 对&lt;color=#206100&gt;灼烧&lt;/color&gt;目标造成伤害时，提升自身&lt;color=#206100&gt;15%&lt;/color&gt;攻击力
+        /// 对&lt;color=#206100&gt; &lt;a href=Buff_1&gt;灼烧&lt;/a&gt; &lt;/color&gt;目标造成伤害时，提升自身&lt;color=#206100&gt;15%&lt;/color&gt;攻击力
         /// </summary>
         public const int LGHeroAbilityDescription54470 = 601605697;
         /// <summary>
@@ -8639,6 +8753,75 @@ namespace Config
         /// 受到伤害时最终伤害降低比例
         /// </summary>
         public const int LGHeroStatDescription5050 = 1547565230;
+        /// <summary>
+        /// LG-HeroDescriptionLinkConfig-HeroDescriptionLink-1-Description-3-2-0
+        /// 回合开始时，受到施加者添加时攻击*30%伤害，最多叠加8层
+        /// 每回合减少1层，每层伤害来源独立计算
+        /// </summary>
+        public const int LGHeroDescriptionLinkDescription320 = 435414393;
+        /// <summary>
+        /// LG-HeroDescriptionLinkConfig-HeroDescriptionLink-2-Description-4-2-0
+        /// 每层使目标受到伤害增加5%，最多叠加5层
+        /// 中毒被引爆时，造成攻击*70%*层数的额外伤害
+        /// </summary>
+        public const int LGHeroDescriptionLinkDescription420 = 232833085;
+        /// <summary>
+        /// LG-HeroDescriptionLinkConfig-HeroDescriptionLink-3-Description-5-2-0
+        /// 回合开始时，恢复自身5%最大生命值，无法叠加
+        /// </summary>
+        public const int LGHeroDescriptionLinkDescription520 = 1732885637;
+        /// <summary>
+        /// LG-HeroDescriptionLinkConfig-HeroDescriptionLink-4-Description-6-2-0
+        /// 特定技能根据自身充能层数，附带额外效果，最多叠加5层
+        /// </summary>
+        public const int LGHeroDescriptionLinkDescription620 = 1969333233;
+        /// <summary>
+        /// LG-HeroDescriptionLinkConfig-HeroDescriptionLink-5-Description-7-2-0
+        /// 特定技能对标记目标拥有额外效果，无法叠加
+        /// </summary>
+        public const int LGHeroDescriptionLinkDescription720 = 1779707249;
+        /// <summary>
+        /// LG-HeroDescriptionLinkConfig-HeroDescriptionLink-6-Description-8-2-0
+        /// 回合结束后再次进行1回合，每回合减少1层
+        /// 无法叠加与连续触发
+        /// </summary>
+        public const int LGHeroDescriptionLinkDescription820 = 1390325037;
+        /// <summary>
+        /// LG-HeroDescriptionLinkConfig-HeroDescriptionLink-7-Description-9-2-0
+        /// 抵挡对应伤害，额外受到100%持续伤害
+        /// 护盾最高不超过80%最大生命值
+        /// </summary>
+        public const int LGHeroDescriptionLinkDescription920 = 781917141;
+        /// <summary>
+        /// LG-HeroDescriptionLinkConfig-HeroDescriptionLink-8-Description-10-2-0
+        /// 降低10%护甲，最多叠加5层
+        /// </summary>
+        public const int LGHeroDescriptionLinkDescription1020 = 1245001788;
+        /// <summary>
+        /// LG-HeroDescriptionLinkConfig-HeroDescriptionLink-9-Description-11-2-0
+        /// 持有者不可行动，回合结束后移除，无法叠加
+        /// </summary>
+        public const int LGHeroDescriptionLinkDescription1120 = 1824445286;
+        /// <summary>
+        /// LG-HeroDescriptionLinkConfig-HeroDescriptionLink-10-Description-12-2-0
+        /// 提升10%攻击，最多叠加5层
+        /// </summary>
+        public const int LGHeroDescriptionLinkDescription1220 = 79913555;
+        /// <summary>
+        /// LG-HeroDescriptionLinkConfig-HeroDescriptionLink-11-Description-13-2-0
+        /// 提升10%暴击率，最多叠加5层，触发暴击后移除
+        /// </summary>
+        public const int LGHeroDescriptionLinkDescription1320 = 1366999829;
+        /// <summary>
+        /// LG-HeroDescriptionLinkConfig-HeroDescriptionLink-12-Description-14-2-0
+        /// 每攻击2次，回复75%攻击的生命值，无法叠加
+        /// </summary>
+        public const int LGHeroDescriptionLinkDescription1420 = 1457800823;
+        /// <summary>
+        /// LG-HeroDescriptionLinkConfig-HeroDescriptionLink-13-Description-15-2-0
+        /// 护甲提升10%，最多叠加5层
+        /// </summary>
+        public const int LGHeroDescriptionLinkDescription1520 = 934680749;
         /// <summary>
         /// LG-SceneConfig-Scene-10001-Name-3-2-0
         /// 登录

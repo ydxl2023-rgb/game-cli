@@ -76,6 +76,7 @@ public sealed partial class HomeSystem : RuntimeSystem
         Subscribe<ReqHomeEntry>(OnHomeEntry);
         Subscribe<HomeEntryRequested>(OnHeroEntry);
         Subscribe<ReqHeroClose>(OnHeroClose);
+        Subscribe<ReqHeroSkill>(OnHeroSkill);
         Subscribe<ReqHeroUpgrade>(OnHeroUpgrade);
         Subscribe<ReqHeroCompose>(OnHeroCompose);
         Subscribe<ReqHeroEquipment>(OnHeroEquipment);

@@ -1,0 +1,12 @@
+[
+  {
+    "phase": "before Session construction / before Unity / before round-start",
+    "candidate": "candidate-total-04.json",
+    "type": "ImportError",
+    "originalOutput": "ImportError: cannot import name digest from compile_observer (tools/chapter-one-closeout/acceptance/compile_observer.py)",
+    "cause": "Historical nested Session imports change sys.path/cache compile_observer",
+    "toolCorrection": "Pin unchanged MW069 compiler module to its precise path before importing unchanged Batch",
+    "productWritten": false,
+    "roundStarted": false
+  }
+]

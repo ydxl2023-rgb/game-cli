@@ -269,7 +269,7 @@ public sealed class InnEntity : XEntity
     internal bool Request(HomeVillageSave next, int heroId)
     {
         if (heroId <= 0 || heroId != next.heroId && !next.recruit.heroes.Contains(heroId)
-            || !CanVisit(next, heroId)
+            || !HeroResources.WorldReady(heroId) || !CanVisit(next, heroId)
             || next.explore.IsAway(heroId) || ReadPower(next, heroId, out int capacity) >= capacity
             || next.inn.visits.TryGetValue(heroId, out var previous) && previous.phase != InnVisitPhase.Complete)
             return false;

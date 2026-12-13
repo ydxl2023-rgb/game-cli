@@ -1,0 +1,1319 @@
+{
+  "schemaVersion": 1,
+  "round": 6,
+  "status": "passed",
+  "passed": true,
+  "reviewer": "independent_review",
+  "candidate": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HeroSystem\\completion\\candidate-total-05.json",
+    "sha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+    "fileCount": 9429,
+    "changed": []
+  },
+  "rawRecordsUnmodified": true,
+  "counts": {
+    "passed": 55,
+    "incomplete": 0,
+    "failed": 0
+  },
+  "finalSelected4": [
+    "B09",
+    "B12",
+    "Q06",
+    "Q07"
+  ],
+  "exactValidPriorReuse": 51,
+  "finalRawSelectedStatuses": {
+    "B09": "passed",
+    "Q07": "passed",
+    "Q06": "incomplete",
+    "B12": "passed"
+  },
+  "cases": [
+    {
+      "id": "R01",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "R01",
+      "scope": {}
+    },
+    {
+      "id": "R02",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "R02",
+      "scope": {}
+    },
+    {
+      "id": "R03",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "R03",
+      "scope": {}
+    },
+    {
+      "id": "R04",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "R04",
+      "scope": {}
+    },
+    {
+      "id": "R05",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "R05",
+      "scope": {}
+    },
+    {
+      "id": "R06",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "R06",
+      "scope": {}
+    },
+    {
+      "id": "R07",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "R07",
+      "scope": {}
+    },
+    {
+      "id": "R08",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "R08",
+      "scope": {}
+    },
+    {
+      "id": "R09",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "R09",
+      "scope": {}
+    },
+    {
+      "id": "R10",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "R10",
+      "scope": {}
+    },
+    {
+      "id": "R11",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "R11",
+      "scope": {}
+    },
+    {
+      "id": "R12",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "R12",
+      "scope": {}
+    },
+    {
+      "id": "T01",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "T01",
+      "scope": {}
+    },
+    {
+      "id": "T02",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "T02",
+      "scope": {}
+    },
+    {
+      "id": "T03",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "T03",
+      "scope": {}
+    },
+    {
+      "id": "T04",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "T04",
+      "scope": {}
+    },
+    {
+      "id": "T05",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "T05",
+      "scope": {}
+    },
+    {
+      "id": "T06",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "T06",
+      "scope": {}
+    },
+    {
+      "id": "T07",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "T07",
+      "scope": {}
+    },
+    {
+      "id": "T08",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "T08",
+      "scope": {}
+    },
+    {
+      "id": "E01",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "E01",
+      "scope": {}
+    },
+    {
+      "id": "E02",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "E02",
+      "scope": {}
+    },
+    {
+      "id": "E03",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "E03",
+      "scope": {}
+    },
+    {
+      "id": "E04",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "E04",
+      "scope": {}
+    },
+    {
+      "id": "E05",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "E05",
+      "scope": {}
+    },
+    {
+      "id": "E06",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "E06",
+      "scope": {}
+    },
+    {
+      "id": "E07",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "E07",
+      "scope": {}
+    },
+    {
+      "id": "E08",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "E08",
+      "scope": {}
+    },
+    {
+      "id": "E09",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "E09",
+      "scope": {}
+    },
+    {
+      "id": "E10",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "E10",
+      "scope": {}
+    },
+    {
+      "id": "L01",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "L01",
+      "scope": {}
+    },
+    {
+      "id": "L02",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "L02",
+      "scope": {}
+    },
+    {
+      "id": "L03",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "L03",
+      "scope": {}
+    },
+    {
+      "id": "L04",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "L04",
+      "scope": {}
+    },
+    {
+      "id": "L05",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "L05",
+      "scope": {}
+    },
+    {
+      "id": "L06",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "L06",
+      "scope": {}
+    },
+    {
+      "id": "B01",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "B01",
+      "scope": {}
+    },
+    {
+      "id": "B02",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "B02",
+      "scope": {}
+    },
+    {
+      "id": "B03",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "B03",
+      "scope": {
+        "closedSubcases": [
+          "hospital-visible reused160735",
+          "hospital-paidrestart reused160735",
+          "inn-visible170359",
+          "inn-paidrestart170359",
+          "forge-independent170359"
+        ],
+        "functionEvidence": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-170359-party-hero-completion-batch\\independent-service-review.json",
+          "sha256": "bb83b7c81c5a17a62792b72ae9ea390f6125f86dd0e5ffb375e4c705e3f827e5"
+        },
+        "media": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-170359-party-hero-completion-batch\\MEDIA-STOP170359-SNAPSHOT.json",
+          "sha256": "10b764eed0ffd9ead96bcc368cb0ab9d32545652b1d612f5443c7549b2f17988"
+        },
+        "note": "145 actualActor13/original20045, isolated inputs declared; Inn only145 needs andpays17, samepaid4s restart; Forge actual113purchase/attributes2s/equipment4s+cleanup."
+      }
+    },
+    {
+      "id": "B04",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "B04",
+      "scope": {}
+    },
+    {
+      "id": "B05",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "B05",
+      "scope": {}
+    },
+    {
+      "id": "B06",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "B06",
+      "scope": {}
+    },
+    {
+      "id": "B07",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "B07",
+      "scope": {}
+    },
+    {
+      "id": "B08",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "B08",
+      "scope": {
+        "status": "passed",
+        "scope": "actual132/155 representative originalarrays/twocasts/cumulativeanimation/idle/cleanup bothspeeds andmedia"
+      }
+    },
+    {
+      "id": "B09",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "final-executed-functional",
+      "rawStatus": "passed",
+      "rawResult": {
+        "id": "B09",
+        "group": 5,
+        "trigger": "152/158 HideModel",
+        "expected": "原delay/duration，只隐藏renderer；HP/UI/资格不变；死亡/关闭/重用恢复正确",
+        "status": "passed",
+        "evidence": [
+          "0002-B09-retained-first-real-low-health152-frozen-report.json",
+          "0003-B09-retained-real-hide-restore-then-original-death-native-baseline.json",
+          "0004-B09-retained-real-hide-restore-then-original-death-scope.json",
+          "0005-B09-retained-real-hide-restore-then-original-death-closing-scope.json",
+          "0006-B09-retained-real-hide-restore-then-original-death-opened-and-actually-visible.json",
+          "0007-B09-retained-real-hide-restore-then-original-death-actual-viewport-samples.json",
+          "0008-B09-retained-real-hide-restore-then-original-death-completed.json",
+          "0009-B09-retained-real-hide-restore-then-original-death-native-released.json",
+          "B09-retained-real-hide-restore-then-original-death-speed1-manifest.json",
+          "retained-real-hide-restore-then-original-death-speed1-native.jsonl",
+          "retained-real-hide-restore-then-original-death-speed1-closing-native.jsonl",
+          "0010-B09-retained-real-hide-restore-then-original-death-closing-native-identity.json",
+          "0011-B09-retained-real-hide-restore-then-original-death-no-commit.json"
+        ],
+        "functionAssertions": true,
+        "uiDynamicSigned": false,
+        "conventionsSigned": false,
+        "functionStatus": "passed",
+        "mediaStatus": "passed"
+      },
+      "rawEvidence": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-173609-party-hero-completion-batch\\case-results.json",
+        "sha256": "4bbc2803713ddf6844c296a8268c7a3c90129668cced2ee1ebf66a4e16e072ba"
+      },
+      "functionEvidence": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-173609-party-hero-completion-batch\\independent-final-functional-review.json",
+        "sha256": "1fbad39edf82059b87ff1453f7045ca3913c9bcd91e4426c46800080163bdc54"
+      },
+      "mediaEvidence": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-173609-party-hero-completion-batch\\MEDIA-FINAL-SNAPSHOT.json",
+        "sha256": "6be5dec09a261ca953e6f78a07acbb46df0fd8d3e4b8fe46d1ca69f9b271b0f3"
+      },
+      "scope": {
+        "sourceNative": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-173609-party-hero-completion-batch\\retained-real-hide-restore-then-original-death-speed1-closing-native.jsonl",
+          "sha256": "2109162899bc94736c5b41716eed5dc32491f5a6a0df36d7dab741f7eee5cd89"
+        },
+        "nativeSamples": 1429,
+        "uniqueIdentitySets": [
+          [
+            -581380,
+            -581472,
+            -581470,
+            3
+          ]
+        ],
+        "firstHide": {
+          "frame": 365,
+          "dspTime": 3260.309333333333,
+          "room": -581380,
+          "actor": {
+            "battleId": 3,
+            "actor": -581472,
+            "renderer": -581470,
+            "enabled": false,
+            "asset": "Assets/Data/Scenes/FirstBattle/hero_20052/Skeleton.asset",
+            "animation": "skill_1",
+            "cursor": 0.0191905
+          },
+          "health": 1,
+          "dead": false,
+          "actionTime": 0.0,
+          "playId": 2005201,
+          "casterId": 3,
+          "hiddenRenderer": -581470
+        },
+        "restoreBefore": {
+          "frame": 472,
+          "dspTime": 3262.08,
+          "room": -581380,
+          "actor": {
+            "battleId": 3,
+            "actor": -581472,
+            "renderer": -581470,
+            "enabled": false,
+            "asset": "Assets/Data/Scenes/FirstBattle/hero_20052/Skeleton.asset",
+            "animation": "skill_1",
+            "cursor": 1.8044939
+          },
+          "health": 1,
+          "dead": false,
+          "actionTime": 1.78530335,
+          "playId": 2005201,
+          "casterId": 3,
+          "hiddenRenderer": -581470
+        },
+        "restoreAfter": {
+          "frame": 473,
+          "dspTime": 3262.1013333333335,
+          "room": -581380,
+          "actor": {
+            "battleId": 3,
+            "actor": -581472,
+            "renderer": -581470,
+            "enabled": true,
+            "asset": "Assets/Data/Scenes/FirstBattle/hero_20052/Skeleton.asset",
+            "animation": "skill_1",
+            "cursor": 1.82181442
+          },
+          "health": 1,
+          "dead": false,
+          "actionTime": 1.80262387,
+          "playId": 2005201,
+          "casterId": 3,
+          "hiddenRenderer": 0
+        },
+        "deathBefore": {
+          "frame": 996,
+          "dspTime": 3270.826666666667,
+          "room": -581380,
+          "actor": {
+            "battleId": 3,
+            "actor": -581472,
+            "renderer": -581470,
+            "enabled": true,
+            "asset": "Assets/Data/Scenes/FirstBattle/hero_20052/Skeleton.asset",
+            "animation": "battle_idle",
+            "cursor": 2.13298
+          },
+          "health": 1,
+          "dead": false,
+          "actionTime": 0.583637655,
+          "playId": 30044,
+          "casterId": -5,
+          "hiddenRenderer": 0
+        },
+        "deathAfter": {
+          "frame": 997,
+          "dspTime": 3270.848,
+          "room": -581380,
+          "actor": {
+            "battleId": 3,
+            "actor": -581472,
+            "renderer": -581470,
+            "enabled": true,
+            "asset": "Assets/Data/Scenes/FirstBattle/hero_20052/Skeleton.asset",
+            "animation": "death",
+            "cursor": 0.017636
+          },
+          "health": 0,
+          "dead": true,
+          "actionTime": 0.601273656,
+          "playId": 30044,
+          "casterId": -5,
+          "hiddenRenderer": 0
+        },
+        "lastActor": {
+          "frame": 1604,
+          "dspTime": 3280.96,
+          "room": -581380,
+          "actor": {
+            "battleId": 3,
+            "actor": -581472,
+            "renderer": -581470,
+            "enabled": true,
+            "asset": "Assets/Data/Scenes/FirstBattle/hero_20052/Skeleton.asset",
+            "animation": "death",
+            "cursor": 10.1442881
+          },
+          "health": 0,
+          "dead": true,
+          "actionTime": 0.9002371,
+          "playId": null,
+          "casterId": null,
+          "hiddenRenderer": 0
+        },
+        "allAfterDeathStayDeadHP0": true,
+        "allAfterDeathAnimationIsDeath": true,
+        "allAfterDeathRendererTrueNoHiddenOwner": true,
+        "nativeReleased": {
+          "frame": 1614,
+          "rooms": [],
+          "audio": []
+        },
+        "functionSupported": true,
+        "scope": "Actual real152 previouslyhidden/restored then originalenemy30044 realHP0/death/cleanup; samewindowdeath notrequired. Earlieralive/reuse/hiddenClose remain separatelyreused."
+      }
+    },
+    {
+      "id": "B10",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "B10",
+      "scope": {
+        "closedSubcases": [
+          "153/161 fullorderedchain1x2x160735",
+          "161 rootgeometry pluslaterpending/liveparticle.100706s thenClose170359"
+        ],
+        "functionEvidence": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-170359-party-hero-completion-batch\\independent-native-closing-review.json",
+          "sha256": "cae3b19096067ec1527a9c3bc615d06bc47fcf7887f1a5d72a8dbfbced10e432"
+        },
+        "media": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-170359-party-hero-completion-batch\\MEDIA-STOP170359-SNAPSHOT.json",
+          "sha256": "10b764eed0ffd9ead96bcc368cb0ab9d32545652b1d612f5443c7549b2f17988"
+        }
+      }
+    },
+    {
+      "id": "B11",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "B11",
+      "scope": {
+        "closedSubcases": [
+          "Normal originalnative160735",
+          "currentCurve30044 exactfrozen2paths170359",
+          "currentScattered8000004 exactfrozen6paths170359",
+          "Sound actual152 boundclip/nextSound/RMS/DSP/listener/CloseStop and125sameclip naturalexpiry170359"
+        ],
+        "functionEvidence": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-170359-party-hero-completion-batch\\independent-native-closing-review.json",
+          "sha256": "cae3b19096067ec1527a9c3bc615d06bc47fcf7887f1a5d72a8dbfbced10e432"
+        },
+        "media": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-170359-party-hero-completion-batch\\MEDIA-STOP170359-SNAPSHOT.json",
+          "sha256": "10b764eed0ffd9ead96bcc368cb0ab9d32545652b1d612f5443c7549b2f17988"
+        },
+        "rawStopBoundary": "DedicatedB11soundclip not executed; requiredSounds mechanism actually proved by priorrecordedB09current native. No audio listeningclaim. Original339Play contains93samekey/.5/0 entries; representative only."
+      }
+    },
+    {
+      "id": "B12",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "final-executed-functional",
+      "rawStatus": "passed",
+      "rawResult": {
+        "id": "B12",
+        "group": 5,
+        "trigger": "原157委托真实子skill/play/selector冻结→同报1x/2x原157模型/精灵播放→退出/关闭/返回重放；其余受影响重放/换位/清理",
+        "expected": "选择只消耗本次流，子play与原资源一致，CapturePlayback/返回/播放不重抽；HP/目标/胜负一致；对象/场景/相机回基线。无旧原生157证据可豁免",
+        "status": "passed",
+        "evidence": [
+          "0012-B12-delegate-unchanged-evidence-reused.json",
+          "0013-B12-157-original-terminal-return-pointer-native-baseline.json",
+          "0014-B12-157-original-terminal-return-pointer-scope.json",
+          "0015-B12-157-original-terminal-return-pointer-closing-scope.json",
+          "0016-B12-157-original-terminal-return-pointer-opened-and-actually-visible.json",
+          "0017-B12-157-original-terminal-return-pointer-actual-viewport-samples.json",
+          "0018-B12-157-original-terminal-return-pointer-actual-original-return-pointer.json",
+          "0019-B12-157-original-terminal-return-pointer-native-released.json",
+          "B12-157-original-terminal-return-pointer-speed1-manifest.json",
+          "157-original-terminal-return-pointer-speed1-native.jsonl",
+          "157-original-terminal-return-pointer-speed1-closing-native.jsonl",
+          "0020-B12-157-original-terminal-return-pointer-closing-native-identity.json",
+          "0021-B12-157-original-terminal-return-pointer-no-commit.json",
+          "0022-B12-157-same-frozen-terminal-reopen-and-return-native-baseline.json",
+          "0023-B12-157-same-frozen-terminal-reopen-and-return-scope.json",
+          "0024-B12-157-same-frozen-terminal-reopen-and-return-closing-scope.json",
+          "0025-B12-157-same-frozen-terminal-reopen-and-return-opened-and-actually-visible.json",
+          "0026-B12-157-same-frozen-terminal-reopen-and-return-actual-viewport-samples.json",
+          "0027-B12-157-same-frozen-terminal-reopen-and-return-actual-original-return-pointer.json",
+          "0028-B12-157-same-frozen-terminal-reopen-and-return-native-released.json",
+          "B12-157-same-frozen-terminal-reopen-and-return-speed1-manifest.json",
+          "157-same-frozen-terminal-reopen-and-return-speed1-native.jsonl",
+          "157-same-frozen-terminal-reopen-and-return-speed1-closing-native.jsonl",
+          "0029-B12-157-same-frozen-terminal-reopen-and-return-closing-native-identity.json",
+          "0030-B12-157-same-frozen-terminal-reopen-and-return-no-commit.json"
+        ],
+        "functionAssertions": true,
+        "uiDynamicSigned": false,
+        "conventionsSigned": false,
+        "functionStatus": "passed",
+        "mediaStatus": "passed"
+      },
+      "rawEvidence": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-173609-party-hero-completion-batch\\case-results.json",
+        "sha256": "4bbc2803713ddf6844c296a8268c7a3c90129668cced2ee1ebf66a4e16e072ba"
+      },
+      "functionEvidence": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-173609-party-hero-completion-batch\\independent-final-functional-review.json",
+        "sha256": "1fbad39edf82059b87ff1453f7045ca3913c9bcd91e4426c46800080163bdc54"
+      },
+      "mediaEvidence": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-173609-party-hero-completion-batch\\MEDIA-FINAL-SNAPSHOT.json",
+        "sha256": "6be5dec09a261ca953e6f78a07acbb46df0fd8d3e4b8fe46d1ca69f9b271b0f3"
+      },
+      "scope": {
+        "functionSupported": true,
+        "sameOriginalReportSha256": "647bade9d1e0316e2bb634aaff11eeaa80a289d9af6a29c0c06042a37383b563",
+        "bothPreparedTerminalReportsDeepEqualOriginal": true,
+        "terminalOnlyScope": true,
+        "reusePriorFull1x2xPlayback": true,
+        "original157Model": true,
+        "checks": [
+          {
+            "pointerFile": "0018-B12-157-original-terminal-return-pointer-actual-original-return-pointer.json",
+            "pointerSha256": "f18c6a5c9e5111376c07d05c90984e96b74731668a116a32661a5eb760f0a666",
+            "actualPointer": {
+              "ready": true,
+              "revealed": true,
+              "evidence": {
+                "name": "finalReturnButton",
+                "active": true,
+                "interactable": true,
+                "point": [
+                  540.0,
+                  80.0
+                ],
+                "ownsRaycast": true,
+                "topHit": "finalReturnButton",
+                "bounds": [
+                  [
+                    361.5,
+                    9.237498
+                  ],
+                  [
+                    361.5,
+                    150.7625
+                  ],
+                  [
+                    718.5,
+                    150.7625
+                  ],
+                  [
+                    718.5,
+                    9.237498
+                  ]
+                ]
+              },
+              "pointer": {
+                "accepted": true,
+                "evidence": {
+                  "name": "finalReturnButton",
+                  "active": true,
+                  "interactable": true,
+                  "point": [
+                    540.0,
+                    80.0
+                  ],
+                  "ownsRaycast": true,
+                  "topHit": "finalReturnButton",
+                  "bounds": [
+                    [
+                      361.5,
+                      9.237498
+                    ],
+                    [
+                      361.5,
+                      150.7625
+                    ],
+                    [
+                      718.5,
+                      150.7625
+                    ],
+                    [
+                      718.5,
+                      9.237498
+                    ]
+                  ]
+                }
+              },
+              "originalNavigation": {
+                "mode": "observe",
+                "heroId": 0,
+                "boundary": null,
+                "navigation": {
+                  "frame": 265,
+                  "realtime": 7.59949636,
+                  "destination": "ReturnTown",
+                  "attemptId": "f96c4f2e05094b818e15de535a371b27"
+                }
+              }
+            },
+            "typedBeforeEqualsAfter": true,
+            "nativeReleased": {
+              "frame": 322,
+              "rooms": [],
+              "audio": []
+            },
+            "supported": true
+          },
+          {
+            "pointerFile": "0027-B12-157-same-frozen-terminal-reopen-and-return-actual-original-return-pointer.json",
+            "pointerSha256": "68f8eb27e21ae16fd8da7998a0a560b65369e9f91d466b8d05151cc34d2837ce",
+            "actualPointer": {
+              "ready": true,
+              "revealed": true,
+              "evidence": {
+                "name": "finalReturnButton",
+                "active": true,
+                "interactable": true,
+                "point": [
+                  540.0,
+                  80.0
+                ],
+                "ownsRaycast": true,
+                "topHit": "finalReturnButton",
+                "bounds": [
+                  [
+                    361.5,
+                    9.237498
+                  ],
+                  [
+                    361.5,
+                    150.7625
+                  ],
+                  [
+                    718.5,
+                    150.7625
+                  ],
+                  [
+                    718.5,
+                    9.237498
+                  ]
+                ]
+              },
+              "pointer": {
+                "accepted": true,
+                "evidence": {
+                  "name": "finalReturnButton",
+                  "active": true,
+                  "interactable": true,
+                  "point": [
+                    540.0,
+                    80.0
+                  ],
+                  "ownsRaycast": true,
+                  "topHit": "finalReturnButton",
+                  "bounds": [
+                    [
+                      361.5,
+                      9.237498
+                    ],
+                    [
+                      361.5,
+                      150.7625
+                    ],
+                    [
+                      718.5,
+                      150.7625
+                    ],
+                    [
+                      718.5,
+                      9.237498
+                    ]
+                  ]
+                }
+              },
+              "originalNavigation": {
+                "mode": "observe",
+                "heroId": 0,
+                "boundary": null,
+                "navigation": {
+                  "frame": 264,
+                  "realtime": 7.378792,
+                  "destination": "ReturnTown",
+                  "attemptId": "f96c4f2e05094b818e15de535a371b27"
+                }
+              }
+            },
+            "typedBeforeEqualsAfter": true,
+            "nativeReleased": {
+              "frame": 321,
+              "rooms": [],
+              "audio": []
+            },
+            "supported": true
+          }
+        ],
+        "scope": "ActualoriginalfinalReturnButton pointer/productionReturnTown callback twice acrosssamefrozen terminalreopen; no directEndsubstitute/no progresscommit. No newfullbattleclaim; priorfull157 child/play/selector/native/sprite1x2x andactive2xcleanup retained."
+      }
+    },
+    {
+      "id": "Q01",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "Q01",
+      "scope": {}
+    },
+    {
+      "id": "Q02",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "Q02",
+      "scope": {}
+    },
+    {
+      "id": "Q03",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "Q03",
+      "scope": {}
+    },
+    {
+      "id": "Q04",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "Q04",
+      "scope": {}
+    },
+    {
+      "id": "Q05",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "exact-valid-evidence-reuse",
+      "sourceLedger": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06-STOP170359.json",
+        "sha256": "2f656ed84bb65c817d9bf9df91385cbd2081ef8caa4d94bad8743b9f79ba28e3"
+      },
+      "sourceCaseId": "Q05",
+      "scope": {
+        "functionStatus": "passed",
+        "mediaStatus": "current125hrefpassed + unchanged129E09priorpassed; completeStopPlaynativeonly",
+        "scope": "exact14real129sources/840/level2 reuse; actualBuff9linkexample125 separate; actualfullStopPlaytypedcomparisonexact; previousactual129attributes/deploymentbattle/resultreused",
+        "status": "passed-composite-evidence",
+        "mediaScope": {
+          "currentMediaSha256": "2ffdf2e12c66a1cdf7b076c6c8586ec2dacb5502fe5423e9828540ac7a99006b",
+          "currentClip": {
+            "label": "Q05-natural-chain-final-attributes-href-and-restart",
+            "attempt": "160735",
+            "case": "Q05",
+            "status": "passed",
+            "classification": "visible-href125-only",
+            "videoSha256": "5bd8a72d7403ba599130033c9f683d3f0fa7cb1d054b58541fa8fa659b9006bb",
+            "duration": 5.295163,
+            "analysis": "run160735/Q05-href-restart",
+            "reads": [
+              "timeline-atlas-01",
+              "event-atlas-0003750-0004600ms",
+              "full-frame-000004000ms"
+            ],
+            "observations": "Actual125 detail and link:3.966–4.235 innerexplanation,4.0 fullframe reads armor+10percent max5stacks matchesBuff_9;4.289 innercloses parentkept,4.504 parentcloses,5.000Home.0153 explicitly separates grown129level2exp840 from125linkexample;129detail not opened in thisclip. Single restart-segments manifest domainTransitionsRecordedfalse; fullStopPlay native0157/0158 separate, no invented visual restart.",
+            "media": {
+              "attempt": "20261213-160735-party-hero-completion-batch",
+              "label": "Q05-natural-chain-final-attributes-href-and-restart",
+              "manifestPath": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-160735-party-hero-completion-batch\\Q05-natural-chain-final-attributes-href-and-restart-manifest.json",
+              "manifestSha256": "055848d48f27a51a9ac79560cde9995c5959daea2437a2a33bc556c723b30152",
+              "videoPath": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-160735-party-hero-completion-batch\\Q05-natural-chain-final-attributes-href-and-restart-window-video\\capture.mp4",
+              "videoSha256": "5bd8a72d7403ba599130033c9f683d3f0fa7cb1d054b58541fa8fa659b9006bb",
+              "hashMatches": true,
+              "captureKind": "window-video",
+              "captureStatus": "closed",
+              "decodeExit": 0,
+              "captureExit": 0,
+              "durationSeconds": 5.295163,
+              "size": [
+                442,
+                786
+              ]
+            }
+          },
+          "oldE09MediaReportSha256": "ec0ff7ec7711a2b4e1abd0a52de93d8d5bf243ad0907d24788456ce7382cceda",
+          "unchangedOldE09": [
+            {
+              "manifestPath": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-144432-party-hero-completion-batch\\E09-natural-grown-attributes-and-deploy-manifest.json",
+              "manifestSha256": "dc98c2be01e98e7e636300fe00a5c3a0572fa028ab98a684bdaaaddffb9d5787",
+              "videoPath": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-144432-party-hero-completion-batch\\E09-natural-grown-attributes-and-deploy-window-video\\capture.mp4",
+              "videoSha256": "1af9a8d0880e0796c3c35054f6ef07b36e02c71f63c4388722da531adf3e8d83",
+              "signature": "UI-DYNAMIC-TOTAL05.md E09 exact representative; actual129level2 attributes/deployment/newbattle/result/town"
+            },
+            {
+              "manifestPath": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-144432-party-hero-completion-batch\\E09-natural-grown-new-battle-manifest.json",
+              "manifestSha256": "7952cf56fe4be1a94217bbc1c9afb2310099fc1893e2bc2b58c9ae5543f87e68",
+              "videoPath": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-144432-party-hero-completion-batch\\E09-natural-grown-new-battle-window-video\\capture.mp4",
+              "videoSha256": "4a0adeaaac9ec6fdde8113e7c41c1f7a4d090586bc7f0a8bd61116f1c5f5f969",
+              "signature": "UI-DYNAMIC-TOTAL05.md E09 exact representative; actual129level2 attributes/deployment/newbattle/result/town"
+            }
+          ],
+          "notClaimed": "No new129detail/restartpixels in current5.3s clip. Oldown129 E09 values82/490/41 level2 and40/900 remain separately signed."
+        }
+      }
+    },
+    {
+      "id": "Q06",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "final-independent-media-offline-signature",
+      "rawStatus": "incomplete",
+      "rawResult": {
+        "id": "Q06",
+        "group": 6,
+        "trigger": "功能、原过程/UI动态、规范三签与旧证据复用",
+        "expected": "逐例passed/failed/incomplete/not-applicable；旧证据哈希/精确差异范围；070机制不塞071",
+        "status": "incomplete",
+        "category": "independent-media",
+        "reason": "Independent original media remains incomplete; no automatic pass",
+        "mediaStatus": "incomplete"
+      },
+      "rawEvidence": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-173609-party-hero-completion-batch\\case-results.json",
+        "sha256": "4bbc2803713ddf6844c296a8268c7a3c90129668cced2ee1ebf66a4e16e072ba"
+      },
+      "mediaEvidence": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-173609-party-hero-completion-batch\\MEDIA-FINAL-SNAPSHOT.json",
+        "sha256": "6be5dec09a261ca953e6f78a07acbb46df0fd8d3e4b8fe46d1ca69f9b271b0f3"
+      },
+      "conventionsEvidence": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\CONVENTIONS-TOTAL06.json",
+        "sha256": "a683844f50ca5895f82f25a40c17725f9ffaa91d6dc292a226ffb18e38b99949"
+      },
+      "reason": "Raw Q06 read earlier partial media before canonical final media landed. Close by independent read-only signature of all existing originals; no business rerun or raw edit.",
+      "mediaSigned": true
+    },
+    {
+      "id": "Q07",
+      "reviewedStatus": "passed",
+      "rawRecordsUnmodified": true,
+      "candidateSha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+      "category": "final-exact-fresh-restoration",
+      "rawStatus": "passed",
+      "rawResult": {
+        "id": "Q07",
+        "group": 6,
+        "trigger": "最终恢复与候选复核",
+        "expected": "最新typed+完整namespace双镜像精确一致；Stopped/unpaused无backup；候选前后无漂移；保留原始索引",
+        "status": "passed",
+        "evidence": [
+          "Q07-actual-post-restore.json",
+          "final-console.json"
+        ],
+        "functionAssertions": true,
+        "uiDynamicSigned": false,
+        "conventionsSigned": false,
+        "mediaStatus": "pending-independent-review"
+      },
+      "rawEvidence": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-173609-party-hero-completion-batch\\case-results.json",
+        "sha256": "4bbc2803713ddf6844c296a8268c7a3c90129668cced2ee1ebf66a4e16e072ba"
+      },
+      "functionEvidence": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-173609-party-hero-completion-batch\\independent-final-restore-review.json",
+        "sha256": "09a2d17b180ab3198d5e2d3fcf213a851e2d2ff1a267a469b69c38168fd38f54"
+      },
+      "scope": "Latest093525 complete7/decodedtyped/mirrors exact;Stopped/unpaused/noactivebackup;finalConsole0;9429 independentlyrehashed unchanged."
+    }
+  ],
+  "independentMedia": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-173609-party-hero-completion-batch\\MEDIA-FINAL-SNAPSHOT.json",
+    "sha256": "6be5dec09a261ca953e6f78a07acbb46df0fd8d3e4b8fe46d1ca69f9b271b0f3"
+  },
+  "independentConventions": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\CONVENTIONS-TOTAL06.json",
+    "sha256": "a683844f50ca5895f82f25a40c17725f9ffaa91d6dc292a226ffb18e38b99949"
+  },
+  "finalSafeRestore": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-173609-party-hero-completion-batch\\independent-final-restore-review.json",
+    "sha256": "09a2d17b180ab3198d5e2d3fcf213a851e2d2ff1a267a469b69c38168fd38f54"
+  },
+  "scope": "Composite55 acceptance conclusions use exact signed sources; only4 selected in final173609. RawQ06 incomplete and all previous failures remain unchanged."
+}

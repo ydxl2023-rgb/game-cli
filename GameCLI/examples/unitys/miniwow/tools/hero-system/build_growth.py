@@ -6,8 +6,10 @@ import openpyxl
 
 root = Path(__file__).resolve().parents[2]
 config = root / 'config'
-book = openpyxl.Workbook()
-book.remove(book.active)
+book = openpyxl.load_workbook(config / 'propHero.xlsx')
+for owned in ('HeroGrowth', 'HeroStat', 'HeroLevel', 'HeroStar', 'HeroSkillMap', 'HeroAbility'):
+    if owned in book:
+        del book[owned]
 
 
 def table(name):
@@ -33,9 +35,9 @@ def icon(value):
 
 heroes = table('hero')
 assert len(heroes) == 57
-growth = sheet('HeroGrowth', 'ID Quality Sort ChipID GeneralFragment UnlockChip TranslateChip InitStar MaxStar StarGroup LevelGroup MaxLevel Portrait:string')
+growth = sheet('HeroGrowth', 'ID Quality Sort ChipID GeneralFragment UnlockChip TranslateChip InitStar MaxStar StarGroup LevelGroup MaxLevel Portrait:string BodyPortrait:string ChipIcon:string Limit:bool')
 stars = sheet('HeroStar', 'ID StarGroup Star CostValue Attack Health Armor')
-levels = sheet('HeroLevel', 'ID LevelGroup Level CostValue AttributeIDs:List<int> Values:List<int>')
+levels = sheet('HeroLevel', 'ID LevelGroup Level CostValue AttributeIDs:List<int> Values:List<int> CostID NeedBuildingType NeedBuildingLevel')
 mapping = sheet('HeroSkillMap', 'ID HeroID Star Skills:List<int>')
 abilities = sheet('HeroAbility', 'ID UnlockStar Slot Level Order Name:string Icon:string Description:string')
 types = {a['ID']: a['AttributeType']['value'] for a in table('attribute')}
@@ -58,17 +60,20 @@ for row in table('herostar'):
                  [bonuses[addition[types[i]]] for i in (4100,4101,4107)])
 for row in table('herolevel'):
     levels.append([row[k] for k in ('ID','LevelGroup','Level','CostValue')] +
-                  [vector(a[k] for a in row['Attribute']) for k in ('AttributeID','AttributeValue')])
+                  [vector(a[k] for a in row['Attribute']) for k in ('AttributeID','AttributeValue')] +
+                  [row['CostID'], row['NeedBuilding']['Type'], row['NeedBuilding']['Lv']])
 skills = {r['ID']: r for r in table('heroskill')}
 maps = {r['ID']: r['StarMapToSkillList'] for r in table('herostarmaptoskilllist')}
 seen = set()
 recruit = openpyxl.load_workbook(config / 'propRecruit.xlsx')
 roster = recruit['RecruitHero']
 existing = {r[0] for r in roster.values}
+items = {row['Id']: row for row in table('item')}
 for h in heroes:
     identity = h['ID']
     growth.append([identity, h['HeroQuality']['value']] + [h[k] for k in
-        'Sort ChipID GeneralFragment UnlockChip TranslateChip InitStar MaxStar StarGroup LevelGroup MaxLevel'.split()] + [icon(h['HalfIcon'])])
+        'Sort ChipID GeneralFragment UnlockChip TranslateChip InitStar MaxStar StarGroup LevelGroup MaxLevel'.split()] +
+        [icon(h['HalfIcon']), icon(h['BodyIcon']), icon(items[h['ChipID']]['Icon']), h['Limit']])
     if identity not in existing:
         roster.append([identity,0,0,900000+identity,None,None,0,0,0,0,0,0,100,0])
     for star in range(1, h['MaxStar'] + 1):
@@ -79,7 +84,7 @@ for h in heroes:
                 continue
             seen.add(key)
             skill = skills[key]
-            desc = re.sub(r'</?a\b[^>]*>', '', skill['Description'])
+            desc = skill['Description']
             desc = re.sub(r'\[(color=[^\]]+|/color)\]', r'<\1>', desc)
             abilities.append([key,star,slot,skill['Level'],skill['Order'],skill['Name'],icon(skill['Icon']),desc])
 assert len(seen) == 570 and stars.max_row == 99 and levels.max_row == 3423

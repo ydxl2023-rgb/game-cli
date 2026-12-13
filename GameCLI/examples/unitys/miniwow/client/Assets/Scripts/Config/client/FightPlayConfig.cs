@@ -157,6 +157,78 @@ namespace Config
         public float SourceCastZ { get; private set; }
 
         /// <summary>
+        /// AnimationClips
+        /// </summary>
+        [JsonProperty]
+        public List<string> AnimationClips { get; private set; }
+
+        /// <summary>
+        /// AnimationDurations
+        /// </summary>
+        [JsonProperty]
+        public List<float> AnimationDurations { get; private set; }
+
+        /// <summary>
+        /// CastParticleKeys
+        /// </summary>
+        [JsonProperty]
+        public List<string> CastParticleKeys { get; private set; }
+
+        /// <summary>
+        /// CastDelays
+        /// </summary>
+        [JsonProperty]
+        public List<float> CastDelays { get; private set; }
+
+        /// <summary>
+        /// CastX
+        /// </summary>
+        [JsonProperty]
+        public List<float> CastX { get; private set; }
+
+        /// <summary>
+        /// CastY
+        /// </summary>
+        [JsonProperty]
+        public List<float> CastY { get; private set; }
+
+        /// <summary>
+        /// CastZ
+        /// </summary>
+        [JsonProperty]
+        public List<float> CastZ { get; private set; }
+
+        /// <summary>
+        /// HideDelay
+        /// </summary>
+        [JsonProperty]
+        public float HideDelay { get; private set; }
+
+        /// <summary>
+        /// HideDuration
+        /// </summary>
+        [JsonProperty]
+        public float HideDuration { get; private set; }
+
+        /// <summary>
+        /// SoundKeys
+        /// </summary>
+        [JsonProperty]
+        public List<string> SoundKeys { get; private set; }
+
+        /// <summary>
+        /// SoundVolumes
+        /// </summary>
+        [JsonProperty]
+        public List<float> SoundVolumes { get; private set; }
+
+        /// <summary>
+        /// SoundDelays
+        /// </summary>
+        [JsonProperty]
+        public List<float> SoundDelays { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (FightPlay exists)

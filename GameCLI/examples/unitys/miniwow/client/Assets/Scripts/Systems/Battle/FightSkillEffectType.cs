@@ -429,6 +429,9 @@ internal enum FightAttribute
     /// <summary>Incoming active skill damage reduction.</summary>
     SkillDamageReduction = 10026,
 
+    /// <summary>Original speed adjustment used by the approved version-five action-order policy.</summary>
+    SpeedBonus = 10027,
+
     /// <summary>Deterministic evasion chance.</summary>
     EvasionChance = 10030,
 

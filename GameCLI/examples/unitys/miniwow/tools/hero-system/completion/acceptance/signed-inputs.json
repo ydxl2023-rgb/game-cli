@@ -1,0 +1,174 @@
+{
+  "hideReport": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-144432-party-hero-completion-batch\\mechanism-declared-produced-report-hide.json",
+    "sha256": "14b9d171484aac24ac2bca75081f31765f2408875a902e14a0a44a7c2ee65f24"
+  },
+  "lightningReport": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-160735-party-hero-completion-batch\\mechanism-declared-produced-report-lightning.json",
+    "sha256": "e640c062c82b6315ae894a323e1a6aa9338629d8c9dff76adbf850b92fbe8546"
+  },
+  "audioReport": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-144432-party-hero-completion-batch\\mechanism-declared-produced-report-animations.json",
+    "sha256": "efe75a32d1357cffdd77a8c9cc52c2fcb2d29bd2440ae88cd612faf5b3c8fa8f"
+  },
+  "delegateReport": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-160735-party-hero-completion-batch\\mechanism-declared-produced-report-delegate.json",
+    "sha256": "647bade9d1e0316e2bb634aaff11eeaa80a289d9af6a29c0c06042a37383b563"
+  },
+  "hideFixture": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-144432-party-hero-completion-batch\\B09-new-original-model-playback-hide-fixture.json",
+    "sha256": "9d3462f71ab4fe80eb0a359a1fca1fd83336b7451399df64efe1499259574d65"
+  },
+  "curve": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261212-180701-party-MW068-projectile-101005\\declared-original-projectile-contract.json",
+    "sha256": "061c3999f0fd69aa5e15e2e9a7c1132c7280388934c52420e7311bb26fa24bb0",
+    "formalRelativePath": "tools/hero-system/completion/acceptance/inputs/legacy-curve-contract.json"
+  },
+  "scattered": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261212-180850-party-MW068-projectile-101005\\declared-original-projectile-contract.json",
+    "sha256": "d88b1992478727c33654b4beae329cb1f7af55236f028d010458f77f86f098e1",
+    "formalRelativePath": "tools/hero-system/completion/acceptance/inputs/legacy-scattered-contract.json"
+  },
+  "hospitalReuse": {
+    "checkpoint": {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\CLOSING-REUSE-CHECKPOINTS.json",
+      "sha256": "dea29bcdda304f60661c90c579935c04cb34d8c2adf9e7fbc9d88e1ac847601d"
+    },
+    "passedSubcases": [
+      {
+        "subcase": "hospital-visible",
+        "functionStatus": "passed",
+        "mediaStatus": "passed",
+        "reviewedStatus": "passed",
+        "rawResult": {
+          "subcase": "hospital-visible",
+          "functionStatus": "passed",
+          "mediaStatus": "pending"
+        },
+        "signature": "independent-hospital-partial-review + completion06_media exactclip; rawpending retained"
+      },
+      {
+        "subcase": "hospital-restart",
+        "functionStatus": "passed",
+        "mediaStatus": "passed",
+        "reviewedStatus": "passed",
+        "rawResult": {
+          "subcase": "hospital-restart",
+          "functionStatus": "passed",
+          "mediaStatus": "pending"
+        },
+        "signature": "independent-hospital-partial-review + completion06_media exactclip; rawpending retained"
+      }
+    ],
+    "evidence": [
+      {
+        "subcase": "hospital-visible",
+        "reviewedStatus": "passed",
+        "input": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-160735-party-hero-completion-batch\\B03-remaining-hospital-145-fixture.json",
+          "sha256": "3bdf470773ebe3760b6f2af984dfbb6e2cf75c515ed196b260aad60d9e2dbdf5"
+        },
+        "paidCheckpoint": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-160735-party-hero-completion-batch\\remaining145-hospital-paid-preferences.json",
+          "sha256": "a40ac2d9ac8466bc4115c134ba4500b13bfdc1e4b8db19e9f26183a5797c7718"
+        },
+        "manifest": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-160735-party-hero-completion-batch\\B03-remaining145-hospital-visible-manifest.json",
+          "sha256": "3ee8bafff7e77ba5c536dd9b7d6bcfaad10ab093f67ae72d3b06f10d929035a9"
+        },
+        "video": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-160735-party-hero-completion-batch\\B03-remaining145-hospital-visible-window-video\\capture.mp4",
+          "sha256": "3ec993c2689088a4bbc10468b7ab3c29beee3bee81e5440d99aa27aade68841b"
+        },
+        "trace": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-160735-party-hero-completion-batch\\remaining145-hospital-visible-native.jsonl",
+          "sha256": "06160cdbe7bc2d4cf7cfcf384c5a02c124f88431cd3ebbe68bb60281188cdb28"
+        },
+        "observations": [
+          {
+            "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-160735-party-hero-completion-batch\\0012-B03-hospital-first-real-paid.json",
+            "sha256": "6da17081f6a538fc6d300a42242bd97dfa269fcff8892c8104ac7abb793d0307"
+          },
+          {
+            "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-160735-party-hero-completion-batch\\0014-B03-hospital-real-recovered.json",
+            "sha256": "d73c3ec0aa546a662eeea3d10799cef8696463e1f87f261c9fcd4f5248ced540"
+          },
+          {
+            "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-160735-party-hero-completion-batch\\0015-B03-HomeHospitalWorldView-original-float-handles.json",
+            "sha256": "e64abd66e5c8a20ffef7f5fd9b9033e47f54d43d4d89d6246b0c309b663aea51"
+          }
+        ],
+        "independentFunction": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-160735-party-hero-completion-batch\\independent-hospital-partial-review.json",
+          "sha256": "a6d64c48bcad1762685a489ce72ec83e12dae488c8ca1421d21eaf4031dec51b"
+        },
+        "media": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-160735-party-hero-completion-batch\\MEDIA-COLLECTION-SNAPSHOT.json",
+          "sha256": "2ffdf2e12c66a1cdf7b076c6c8586ec2dacb5502fe5423e9828540ac7a99006b"
+        },
+        "scope": "Explicit isolated145 actualActor13/original20045; actual50personalfee/+713recovery andsamepaiddeadline restart; no naturalrewardclaim; do not rerun."
+      },
+      {
+        "subcase": "hospital-restart",
+        "reviewedStatus": "passed",
+        "input": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-160735-party-hero-completion-batch\\remaining145-hospital-paid-preferences.json",
+          "sha256": "a40ac2d9ac8466bc4115c134ba4500b13bfdc1e4b8db19e9f26183a5797c7718"
+        },
+        "paidCheckpoint": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-160735-party-hero-completion-batch\\remaining145-hospital-paid-preferences.json",
+          "sha256": "a40ac2d9ac8466bc4115c134ba4500b13bfdc1e4b8db19e9f26183a5797c7718"
+        },
+        "manifest": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-160735-party-hero-completion-batch\\B03-remaining145-hospital-paid-restart-manifest.json",
+          "sha256": "e8f34f7abd6a2879c6ea9a7c4a7856851c1224bf527aa630fd66076ed7c64860"
+        },
+        "video": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-160735-party-hero-completion-batch\\B03-remaining145-hospital-paid-restart-window-video\\capture.mp4",
+          "sha256": "fcc3ffc9c2f72d7caa4b1ed20ef10936185ded8ff0c7db95282a2ac69ac4fc14"
+        },
+        "trace": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-160735-party-hero-completion-batch\\remaining145-hospital-paid-restart-native.jsonl",
+          "sha256": "bcc8be08cf158423c3a1cd0393aa88152826a7853009504f95a57a6c6e316216"
+        },
+        "observations": [
+          {
+            "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-160735-party-hero-completion-batch\\0021-B03-hospital-same-paid-restart-complete.json",
+            "sha256": "9e033d1fce611525f694830cd1ae13a4fc9477c7e6826d4d22e2adaaf7225992"
+          }
+        ],
+        "independentFunction": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-160735-party-hero-completion-batch\\independent-hospital-partial-review.json",
+          "sha256": "a6d64c48bcad1762685a489ce72ec83e12dae488c8ca1421d21eaf4031dec51b"
+        },
+        "media": {
+          "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-160735-party-hero-completion-batch\\MEDIA-COLLECTION-SNAPSHOT.json",
+          "sha256": "2ffdf2e12c66a1cdf7b076c6c8586ec2dacb5502fe5423e9828540ac7a99006b"
+        },
+        "scope": "Explicit isolated145 actualActor13/original20045; actual50personalfee/+713recovery andsamepaiddeadline restart; no naturalrewardclaim; do not rerun."
+      }
+    ]
+  },
+  "delegateReuse": {
+    "nativeReview": {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-160735-party-hero-completion-batch\\independent-native-contract-review.json",
+      "sha256": "b8fb51f55513c578af2c18c4395d0a74efeb794c37c6dea8ad5ddc9811d5bd2d"
+    },
+    "completeSpeeds": [
+      1,
+      2
+    ],
+    "activeDelegateInterruptSpeed2Reused": true,
+    "fullPlaybackNotRepeated": true,
+    "report": {
+      "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-160735-party-hero-completion-batch\\mechanism-declared-produced-report-delegate.json",
+      "sha256": "647bade9d1e0316e2bb634aaff11eeaa80a289d9af6a29c0c06042a37383b563"
+    }
+  },
+  "deathReport": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-170359-party-hero-completion-batch\\first-real-low-health152-original-monsters.json",
+    "sha256": "3ee94b9e6d48d02c796a432431f358433caff93d72035eb01ef9a195682f99ca",
+    "alreadyResolvedOnce": true,
+    "resolveAgainForbidden": true
+  }
+}

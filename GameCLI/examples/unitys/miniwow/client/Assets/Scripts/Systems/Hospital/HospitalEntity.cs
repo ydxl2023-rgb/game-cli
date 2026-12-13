@@ -284,7 +284,8 @@ public sealed class HospitalEntity : XEntity
     {
         long health = HeroEntity.ReadHealth(next, heroId);
         long maximum = HeroEntity.ReadMaxHealth(next, heroId);
-        if (!CanVisit(next, heroId) || next.explore.IsAway(heroId) || InnEntity.IsServing(next, heroId)
+        if (!HeroResources.WorldReady(heroId) || !CanVisit(next, heroId)
+            || next.explore.IsAway(heroId) || InnEntity.IsServing(next, heroId)
             || health >= maximum || health * 100 > maximum * 80 && !(firstTreatment && heroId == next.heroId)
             || next.hospital.visits.TryGetValue(heroId, out var previous)
             && previous.phase != HospitalVisitPhase.Complete)

@@ -174,6 +174,27 @@ __pycache__/
 /tools/inn-system/configuration/consumer138/workspace/dispatch-source-verifier.patch
 /tools/inn-system/configuration/consumer138/workspace/verifier-draft-review.json
 
+# Hero acceptance checkpoints are local replay caches, not delivery reports.
+# Keep their original bytes locally; signed ledgers and evidence indexes retain hashes.
+/tools/hero-system/completion/acceptance/*-REUSE-CHECKPOINTS.json
+/tools/hero-system/completion/acceptance/STOP170359-REMAINING-INTERFACE.json
+
+# Hero compiler/authoring intermediates and raw captures; native Assets stay tracked.
+/tools/hero-system/**/bin/
+/tools/hero-system/**/obj/
+/tools/hero-system/**/compile/
+/tools/hero-system/**/before/
+/tools/hero-system/**/payload/
+/tools/hero-system/**/*.mp4
+/tools/hero-system/**/*.png
+/tools/hero-system/**/*.jpg
+/tools/hero-system/**/*.jpeg
+/tools/hero-system/**/*.zip
+/tools/hero-system/**/*.rgba32f
+/tools/hero-system/**/*.dll
+/tools/hero-system/**/*.pdb
+/tools/hero-system/**/*.rsp
+
 # Keep consumer138/workspace's frozen configuration contract and verifier baselines.
 # They are required inputs of freeze_candidate.py and verify.py, not user save archives.
 

@@ -30,6 +30,24 @@ public sealed partial class HomeSystem
         CloseHeroes();
     }
 
+    /// <summary>Reuses the hero skill bubble above an actual obtained-hero page.</summary>
+    /// <param name="message">Obtained identity, original slot and clicked icon position.</param>
+    private void OnHeroSkill(ReqHeroSkill message)
+    {
+        if (!IsActive())
+            return;
+
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (!home.village.heroes.Contains(message.heroId) || message.slot < 0 || message.slot > 2)
+            return;
+
+        UISystem.GetSingleton().OpenWidget<UIHero>(page =>
+        {
+            if (page)
+                page.ShowReceivedSkill(HeroCard.Capture(home.village), message.heroId, message.slot, message.point);
+        });
+    }
+
     /// <summary>Cancels a pending open or immediately releases the roster.</summary>
     private void CloseHeroes()
     {

@@ -32,11 +32,15 @@ for prefix, name in (("Exit", "ExplorePoint"), ("Transfer", "TransferPoint")):
     for axis in "XYZ":
         assert math.isclose(setting[prefix + axis], point[axis.lower()], abs_tol=.0001)
 heroes = table("ExploreDispatchHero")
-# The delivered starter six and hero 138 share six concurrent original exploration places.
-assert set(heroes) == {"125", "127", "129", "133", "138", "139", "143"}
-assert len({row["ActorID"] for row in heroes.values()}) == 7
-assert heroes["125"]["ActorID"] == table("VillageSetting")["1"]["ActorID"]
-for identity in ("127", "129", "133", "138", "139", "143"):
+# World readiness extends the roster while preserving the original six-place capacity.
+readiness = table("HeroResource")
+assert set(heroes) == {identity for identity, row in readiness.items() if row["WorldReady"]}
+assert {"125", "127", "129", "133", "138", "139", "143"} <= set(heroes)
+assert len({row["ActorID"] for row in heroes.values()}) == len(heroes)
+main = table("VillageSetting")["1"]
+main_id = str(main["HeroID"])
+assert heroes[main_id]["ActorID"] == main["ActorID"]
+for identity in set(heroes) - {main_id}:
     assert heroes[identity]["ActorID"] == table("RecruitHero")[identity]["ActorID"]
     for axis in "XYZ":
         assert math.isclose(heroes[identity]["Return" + axis], table("RecruitHero")[identity]["End" + axis], abs_tol=.000001)
@@ -50,6 +54,6 @@ for row in definitions.values():
     assert math.isclose(row["ExecuteSeconds"], native["AdventureEventExecuteTime"][source["EventType"]["name"]] / 1000, abs_tol=.000001)
 print(json.dumps({"passed": True, "sourceHeroes": len(heroes), "configuredEvents": len(definitions),
                   "nativeCapacity": 6, "nativeInitialPower": 5, "offlineEventPowerCost": 1,
-                  "heroScope": "Delivered starter six and hero 138; six concurrent journeys, not every original hero",
+                  "heroScope": "Explicit world-ready heroes; six concurrent journeys, not every original hero",
                   "representativeHero138": True,
                   "scope": "Configuration only; full exploration source validation owns hunting and region output."}))

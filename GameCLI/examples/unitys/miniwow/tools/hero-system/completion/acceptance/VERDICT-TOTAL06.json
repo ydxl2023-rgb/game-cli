@@ -1,0 +1,81 @@
+{
+  "task": "MW-070",
+  "round": 6,
+  "status": "passed",
+  "passed": true,
+  "done": true,
+  "reviewer": "independent_review",
+  "candidate": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HeroSystem\\completion\\candidate-total-05.json",
+    "sha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb",
+    "fileCount": 9429,
+    "changed": []
+  },
+  "counts": {
+    "reviewedCases": 55,
+    "passed": 55,
+    "failed": 0,
+    "incomplete": 0,
+    "finalExecutedSelections": 4,
+    "validPriorReuse": 51
+  },
+  "signatures": {
+    "function": {
+      "passed": true,
+      "reviewer": "independent_review",
+      "evidence": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-173609-party-hero-completion-batch\\independent-final-functional-review.json",
+        "sha256": "1fbad39edf82059b87ff1453f7045ca3913c9bcd91e4426c46800080163bdc54"
+      },
+      "reviewed55": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEWED-CASES-TOTAL06.json",
+        "sha256": "165bdde2dc32a0213b4b6ec3d82193025a3d0306cfd5eca107e8c5fcb490411b"
+      }
+    },
+    "conventions": {
+      "passed": true,
+      "reviewer": "independent_review",
+      "evidence": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\CONVENTIONS-TOTAL06.json",
+        "sha256": "a683844f50ca5895f82f25a40c17725f9ffaa91d6dc292a226ffb18e38b99949"
+      }
+    },
+    "uiDynamic": {
+      "passed": true,
+      "reviewer": "completion06_media",
+      "evidence": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-173609-party-hero-completion-batch\\MEDIA-FINAL-SNAPSHOT.json",
+        "sha256": "6be5dec09a261ca953e6f78a07acbb46df0fd8d3e4b8fe46d1ca69f9b271b0f3"
+      },
+      "canonicalReport": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\UI-DYNAMIC-TOTAL06.json",
+        "sha256": "6be5dec09a261ca953e6f78a07acbb46df0fd8d3e4b8fe46d1ca69f9b271b0f3"
+      }
+    }
+  },
+  "finalSafeRestore": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261213-173609-party-hero-completion-batch\\independent-final-restore-review.json",
+    "sha256": "09a2d17b180ab3198d5e2d3fcf213a851e2d2ff1a267a469b69c38168fd38f54"
+  },
+  "latestProtection": "20261213-093525Z-current-user-protected",
+  "candidateFilesRehashed": 9429,
+  "candidateChanged": [],
+  "rawQ06Status": "incomplete",
+  "Q06ReviewedStatus": "passed-after-final-media-readonly-integration",
+  "rawRecordsUnmodified": true,
+  "defects": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\DEFECTS-TOTAL06.json",
+    "sha256": "aaa8785aceb8dc3eb8616ce12489cf4278c3c678422d9195819995d5e7362bdf"
+  },
+  "review": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\REVIEW-TOTAL06.md",
+    "sha256": "b18f1eb2a27fb8cd6bc867ae5d93ed435fe4fb4afcc0c75257f53d472817649e"
+  },
+  "evidenceIndexPath": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\tools\\hero-system\\completion\\acceptance\\EVIDENCE-INDEX-TOTAL06.json",
+  "scopeLimits": [
+    "Acceptance of actual55 scoped criteria and requiredoriginalrepresentatives; not everypossible skillcombination or allheroesnaturalownership.",
+    "Currentterminalreturn reuses priorfull157 playback, no newfullbattle/rewardclaim.",
+    "OldrawJSON andreportversions retained; normalization differences remainexplicit originalcontract evidence.",
+    "OriginaltechnicalConsole4 diagnostic retained separately; finalformalConsole0 is separatelyobserved."
+  ]
+}

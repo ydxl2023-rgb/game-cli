@@ -1,5 +1,7 @@
 # MW-069完整执行提示词
 
+2026-12-13：以下为已交付069的历史提示词；当前补齐使用[MW-070新提示词](NEXT-HERO-COMPLETION-PROMPT.md)。不要重复执行旧069或沿用旧排除范围声称英雄全部基础已完成。
+
 以下内容整体复制到同项目新会话即可。完整范围和机制证据见[NEXT-HERO-SYSTEM-PLAN.md](NEXT-HERO-SYSTEM-PLAN.md)。
 
 ```text

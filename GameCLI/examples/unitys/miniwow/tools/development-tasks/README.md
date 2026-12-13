@@ -1,5 +1,7 @@
 # Miniwow 开发任务数据库
 
+2026-12-13英雄补齐：MW-069原限定范围已done；新增[MW-070基础机制补齐计划](NEXT-HERO-COMPLETION-PLAN.md)和[可复制提示词](NEXT-HERO-COMPLETION-PROMPT.md)，独立列[MW-071逐英雄资源铺量](HERO-RESOURCE-ROLLOUT-PLAN.md)。新工单只建planned，本会话未实施。基础机制未完成不能转配表；用户明确追加本次最多2轮，连同069原3轮合计最多5轮，历史记录不改。071不借资源工单补新机制或重置验收额度。
+
 2026-12-12下一系统规划：MW-069主线英雄系统，见[完整计划](NEXT-HERO-SYSTEM-PLAN.md)及[可复制提示词](NEXT-HERO-SYSTEM-PROMPT.md)。仅建planned，尚未实施；后续串行推进，沿用整体验收整体修复最多3轮、原MP4及真实业务计时要求。用户已批准升星专属片优先、勾选后通用片1:1补差额，未拥有英雄合成只用专属片。
 
 2026-12-12最终交付：MW-067村落建筑69/69、MW-068战斗集结81/81均按约定范围独立三签通过，数据库done。最新入口为[建筑交付](../building-system/DELIVERY.md)与[战斗交付](../battle-system/DELIVERY.md)。以下planned、暂停及待验文字为历史时点；不据此重新实施。原始媒体/存档/编译及研究缓存留本机，正式源码、Assets/meta、源Excel和最终文本证据纳入版本控制。

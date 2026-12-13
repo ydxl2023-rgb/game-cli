@@ -1,0 +1,47 @@
+{
+  "task": "MW-070",
+  "stage": "total06-accepted-and-stopped",
+  "historicalPreparationPointerPreserved": "CURRENT-TOOLS-TOTAL05-SNAPSHOT.json",
+  "observer": {
+    "dll": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HeroCompletion\\independent-observers\\round6-concentrated-closing-final\\CompletionReview.dll",
+    "sha256": "c5daba07c128c0490f2e5984468a1baf82d08e9d85e8ebb05dd31aeeb201890e",
+    "compile": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HeroCompletion\\independent-observers\\round6-concentrated-closing-final\\compile.json",
+    "compileSha256": "02ee2199da7822fd387bde78366240b0419724fc8e1fdaec1b1c559f89c7d8d8"
+  },
+  "sources": {
+    "acceptance_control.py": "2796b998e166557e7884b265f13b84bd574f2d31c5c6cd1a4a0c58ce5b03bf2a",
+    "closing_cases.py": "d073405fe19b4d48dee1eff80ebda595d5e380bb8080fe1e19c352a18377fbdb",
+    "ClosingNative.cs": "fbafb06240782c97eb6e9302b22e90e70066c968718491fed4b2100854fb4b9f",
+    "ClosureChecks.cs": "1bf73f344100270eb18d1a355f40854fb189120ebf86594bb61bfba78c929cd4",
+    "compile_observer.py": "593cd6b943896f82250c73243c36018a8585de352e3b6464ca39be8b67efa9d4",
+    "CompletionPlaybackDriver.Closing.cs": "e8d22e198a1a9c78838a872aa440bfb97885b4701e1fd40ddd99c899b380efb3",
+    "CompletionPlaybackDriver.cs": "aa4a045fff150b423b7c7d0185446cac3d5c37d28cf323d81663da0423f9b3a6",
+    "CompletionReviewObserver.Closing.cs": "6fa790ce943472835a694117603ad986e7e26b006ed9a715d33880bcfefce15a",
+    "CompletionReviewObserver.cs": "1e6b773b9c5af97254172b77dfe21a6cd4780d9f97dc2546ba9b6a9bb011ca62",
+    "CompletionReviewObserver.Navigation.cs": "0a4eabb2fd4e3be935e337963abe81b5e47ed19d7b02667c27b5d7bcbc0731a3",
+    "CompletionReviewObserver.Rules.cs": "f84dc4f3e9a6b02ea9f528f1033d80b665d3129c2af26185b6ad684dbce64be0",
+    "CompletionReviewObserver.UI.cs": "d37943a09fce056b45f3c92a1778a3e030800966e64f23e6684a490ff7a5245d",
+    "finalize_total04.py": "bef10bd6d4c777381b8e73db610c01f8426739b1074933b3303e6b4f872942b4",
+    "finalize_total05.py": "25fcd50cf7f4a222772479ae28fb602b744f67d786cbd887dfdf67c451134529",
+    "FrozenProjectileReplay.cs": "38d1f55523e63db13b438a49cb376ae2cb69cbb20c291c07bf87cbe356b5b1f1",
+    "ledger.py": "114e6336bd76959cc157be58a9575b434d08c1909f4bd15eae59041f2c4d61eb",
+    "natural_resume.py": "bec7cd9afa04f7d837730bb65d6ca983ffad5dccebe40e809825bb3e90780ad2",
+    "numeric.py": "09f117065bcba8e6cf5239fcbcdd8aaeebbf7c0d5fcee2c38a4c6f870b352177",
+    "prepare_total05.py": "2f18404d941ccdec54e7f776cd17c93b252c57410ba26f1f1a433e9034e9ca0b",
+    "remaining_routes.py": "3dfe0196e5f3fe3026638331d5826c0b78d63c29b2aeb01ad152ece9e8f3747b",
+    "routes.py": "8020df7bf122d1e7d992156fd617134e45b3c90e243484ccc07f8e9440c73f0e",
+    "run_batch.py": "97868e1a5690302138a17b481ccc3ce8882da4eea89fa346b2f8a8167dfe7e69",
+    "runtime_helpers.py": "9c395164464bad8ca7501a97bf1f24a5206783c00a37fed0ad188c8061aed0a2",
+    "seal_total05_preparation.py": "ed272e56a0f731092cb8b2f71b5758eb7a37f6cb1d7e14967293bb04c3e4a0e2",
+    "source_audit.py": "3775a367bddd4b06b8fb4fcde64f1b358511d15edce3c0f4689eb81b901fef5e",
+    "SpeedChecks.cs": "137bb95e7655d92354e8dedba7982a0342da52dcaac4e51afc5701984c5c3135",
+    "suite.py": "61c0d51121bd5c3ca441f45779725294d982387dbdb89b778d22d1dd7e24830c"
+  },
+  "currentCandidate": {
+    "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HeroSystem\\completion\\candidate-total-05.json",
+    "sha256": "68751ecfda81265715c84f648ce664a0e775443246af781ce4037f46da13b0bb"
+  },
+  "finalReview": "VERDICT-TOTAL06.json",
+  "noAutomaticFurtherBatch": true,
+  "sourceLearningBaselineRefreshed": false
+}

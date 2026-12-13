@@ -208,7 +208,7 @@ public sealed class UIBattleDeployment : UIWidget<VMBattleDeployment>
     private void RefreshHeroes(int[] deployed)
     {
         var saved = village.Snapshot();
-        var powers = village.heroes.GetHeroIds().Where(id => Config.Excel.fightModelConfig.ContainsKey(id)
+        var powers = village.heroes.GetHeroIds().Where(id => BattleDeploymentEntity.HasResources(id)
             && (filter == BattleDeploymentTradeFilter.All
                 || Config.Excel.blacksmithHeroConfig[id].Trade == (int)filter))
             .ToDictionary(id => id, id => BlacksmithEntity.CaptureAttributes(saved, id).power);
@@ -381,6 +381,7 @@ public sealed class UIBattleDeployment : UIWidget<VMBattleDeployment>
         {
             case BattleDeploymentStatus.MissingHero: return Config.Excel.TEXT_DEPLOYMENT_MISSING;
             case BattleDeploymentStatus.Ineligible: return Config.Excel.TEXT_DEPLOYMENT_INELIGIBLE;
+            case BattleDeploymentStatus.ResourceUnavailable: return Config.Excel.TEXT_HERO_RESOURCE_UNAVAILABLE;
             case BattleDeploymentStatus.Capacity: return Config.Excel.TEXT_DEPLOYMENT_CAPACITY;
             case BattleDeploymentStatus.Busy: return Config.Excel.TEXT_DEPLOYMENT_BUSY;
             default: return Config.Excel.TEXT_DEPLOYMENT_INVALID;

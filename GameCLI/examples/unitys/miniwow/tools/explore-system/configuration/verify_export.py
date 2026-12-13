@@ -88,7 +88,8 @@ def verify_excel(file, name, data):
             if kind.startswith("List<"):
                 values = [] if value is None else str(value).strip("{}").split(",")
                 values = [item for item in values if item != ""]
-                value = [float(item) if kind == "List<float>" else int(item) for item in values]
+                convert = float if kind == "List<float>" else str if kind == "List<string>" else int
+                value = [convert(item) for item in values]
             elif kind == "bool":
                 value = bool(value)
             else:
@@ -105,7 +106,7 @@ def verify(directory, skip_resources, baseline):
               "propHomeBuilding.xlsx": ["HomeBuilding", "HomeBuildingLevel", "HomeBuildingCost",
                                         "HomeBuildingCondition", "HomeGraveyardSetting", "HomeBuildingItem"],
               "propFunctionSystem.xlsx": ["FunctionSystem"]}
-    names = [name for group in sheets.values() for name in group] + ["CommonText", "Language", "BattleEntry", "FightRule", "RecruitHero"]
+    names = [name for group in sheets.values() for name in group] + ["CommonText", "Language", "BattleEntry", "FightRule", "RecruitHero", "HeroResource", "VillageSetting"]
     data = {name: json.loads((directory / (name + "Config.bytes")).read_text(encoding="utf-8-sig"))["data"]
             for name in names}
     texts = verify_texts(data, baseline)
@@ -113,10 +114,13 @@ def verify(directory, skip_resources, baseline):
         for name in group:
             verify_excel(file, name, data)
     heroes = data["ExploreDispatchHero"]
-    assert set(heroes) == {"125", "127", "129", "133", "138", "139", "143"}
-    assert len({row["ActorID"] for row in heroes.values()}) == 7
-    assert heroes["125"]["ActorID"] == 1
-    for identity in ("127", "129", "133", "138", "139", "143"):
+    assert set(heroes) == {identity for identity, row in data["HeroResource"].items() if row["WorldReady"]}
+    assert {"125", "127", "129", "133", "138", "139", "143"} <= set(heroes)
+    assert len({row["ActorID"] for row in heroes.values()}) == len(heroes)
+    main = data["VillageSetting"]["1"]
+    main_id = str(main["HeroID"])
+    assert heroes[main_id]["ActorID"] == main["ActorID"]
+    for identity in set(heroes) - {main_id}:
         recruit = data["RecruitHero"][identity]
         assert heroes[identity]["ActorID"] == recruit["ActorID"]
         for axis in "XYZ":

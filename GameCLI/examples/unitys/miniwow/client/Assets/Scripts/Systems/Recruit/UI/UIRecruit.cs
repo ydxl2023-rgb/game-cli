@@ -26,6 +26,9 @@ public sealed class ReqRecruitCloseHeroReward : UIRequestEvent
 
     /// <summary>Original activation item in the displayed receipt.</summary>
     public int itemId { get; set; }
+
+    /// <summary>Stable paid-call presentation identity, or empty for an original task reward.</summary>
+    public string callReceipt { get; set; } = string.Empty;
 }
 
 /// <summary>Projects dialogue and plays the recovered recruitment video.</summary>
