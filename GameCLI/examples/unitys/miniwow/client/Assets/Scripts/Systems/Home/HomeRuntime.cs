@@ -342,6 +342,14 @@ public sealed class HomeRuntime : GameRuntime
         return IsReady() && village != null && village.OwnsInnRoute(owner);
     }
 
+    /// <summary>Authenticates the tax deposit against this ready Home attachment.</summary>
+    /// <param name="message">Actual hero arrival sent by the active scene.</param>
+    /// <returns>Whether this scene still owns the completed route.</returns>
+    public bool OwnsTaxRoute(HomeHeroTaxArrived message)
+    {
+        return IsReady() && village != null && village.OwnsTaxRoute(message);
+    }
+
     /// <summary>Authenticates the ready world's current hospital attachment.</summary>
     /// <param name="owner">Actual world route owner.</param>
     /// <returns>Whether this ready Home owns that exact patient route.</returns>

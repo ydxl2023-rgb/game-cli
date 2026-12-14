@@ -12,7 +12,7 @@ using Object = UnityEngine.Object;
 
 /// <summary>Appends original mainline room geometry, model identities and source particle catalogs.</summary>
 [InitializeOnLoad]
-public static class MiniwowBattleFoundationAssetsSetup
+public static partial class MiniwowBattleFoundationAssetsSetup
 {
     /// <summary>Explicit integration-owned request consumed only in idle edit mode.</summary>
     private const string requestPath = "Library/GameCLI/BattleSystem/assets.request.json";
@@ -479,6 +479,13 @@ public static class MiniwowBattleFoundationAssetsSetup
             result["operation"] = operation;
             switch (operation)
             {
+                case "random-area2-mask":
+                    result["result"] = RestoreAreaMask();
+                    break;
+                case "random-area2-plan":
+                case "random-area2-apply":
+                    result["result"] = InstallRandomArea(operation == "random-area2-plan");
+                    break;
                 case "state-particles-preview":
                     result["result"] = JObject.Parse(MiniwowBattleStateParticleAssetsSetup.Repair(true));
                     break;

@@ -13,7 +13,7 @@ public sealed class BattleEntryOpenRequested : IEvent
 }
 
 /// <summary>Coordinates battle entry, deployment, gathering, playback settlement and return.</summary>
-public sealed class BattleSystem : RuntimeSystem
+public sealed partial class BattleSystem : RuntimeSystem
 {
     /// <summary>Opening intention retained only until its page resource completes.</summary>
     private BattleEntryOpenRequested openingRequest;
@@ -23,6 +23,7 @@ public sealed class BattleSystem : RuntimeSystem
     public override bool OnActive()
     {
         Subscribe<BattleEntryOpenRequested>(OnOpen);
+        Subscribe<ReqBattleSearch>(OnSearch);
         Subscribe<ReqHeroDeploy>(OnHeroDeploy);
         Subscribe<HomeVillageChanged>(OnVillageChanged);
         Subscribe<TaskChanged>(OnTaskChanged);
@@ -55,7 +56,7 @@ public sealed class BattleSystem : RuntimeSystem
     public override void OnDetive()
     {
         UnsubscribeAll();
-        CloseEntry();
+        CloseEntry(true);
     }
 
     /// <summary>Opens deployment over the hero roster.</summary>
@@ -103,7 +104,8 @@ public sealed class BattleSystem : RuntimeSystem
         if (UISystem.GetSingleton().TryGetWidget<UIBattleEntry>(out var map))
         {
             var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-            map.InvalidateRandomEvents(home.village.CaptureRandomEvents());
+            map.InvalidateRandomEvents(home.village.CaptureRandomEvents(),
+                home.village.SearchBalance(), home.village.SearchDeadline());
             RefreshExplorers(map, home);
         }
     }
@@ -230,7 +232,8 @@ public sealed class BattleSystem : RuntimeSystem
             widget.Invalidate(definition, passed);
 
         widget.InvalidateArea(Config.Excel.exploreAreaConfig[areaId]);
-        widget.InvalidateRandomEvents(home.village.CaptureRandomEvents());
+        widget.InvalidateRandomEvents(home.village.CaptureRandomEvents(),
+                home.village.SearchBalance(), home.village.SearchDeadline());
         RefreshExplorers(widget, home);
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         widget.InvalidateTask(definition == null ? null : tasks.GetTasks()
@@ -260,7 +263,8 @@ public sealed class BattleSystem : RuntimeSystem
 
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         RefreshExplorers(widget, home);
-        widget.InvalidateRandomEvents(home.village.CaptureRandomEvents());
+        widget.InvalidateRandomEvents(home.village.CaptureRandomEvents(),
+                home.village.SearchBalance(), home.village.SearchDeadline());
     }
 
     /// <summary>Projects actual explorers rather than all heroes in the owned roster.</summary>
@@ -312,7 +316,7 @@ public sealed class BattleSystem : RuntimeSystem
 
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var current = home.village.ReadRandomEvent(message.eventId);
-        if (current == null || current.areaId != widget.DisplayedArea())
+        if (current == null || current.IsExpired(DateTime.UtcNow.Ticks) || current.areaId != widget.DisplayedArea())
             return;
 
         var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
@@ -347,6 +351,9 @@ public sealed class BattleSystem : RuntimeSystem
 
         var entry = XEntityManager.GetSingleton().QueryEntity<BattleEntryEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        if (ResumeRandomAssembly(current))
+            return;
+
         var result = entry.SelectRandom(current, tasks, home.village.heroes);
         if (result != BattleEntryStatus.Available)
         {
@@ -374,7 +381,7 @@ public sealed class BattleSystem : RuntimeSystem
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var current = home.village.ReadRandomEvent(message.eventId);
         var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
-        if (current == null || current.areaId != widget.DisplayedArea()
+        if (current == null || current.IsExpired(DateTime.UtcNow.Ticks) || current.areaId != widget.DisplayedArea()
             || current.areaId != explore.ReadCurrentArea(home.village.Snapshot()))
             return;
 
@@ -401,6 +408,12 @@ public sealed class BattleSystem : RuntimeSystem
             || !UISystem.GetSingleton().TryGetWidget<UIBattleEntry>(out var widget))
             return;
 
+        if (home.village.HasPaidRandomAssembly())
+        {
+            widget.ShowFeedback(Config.Excel.TEXT_BATTLE_SEARCH_BUSY);
+
+            return;
+        }
         if (definition.AreaID != widget.DisplayedArea())
             return;
 
@@ -432,13 +445,20 @@ public sealed class BattleSystem : RuntimeSystem
             return;
         }
         var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
+        if (home.village.HasPaidRandomAssembly())
+        {
+            widget.ShowFeedback(Config.Excel.TEXT_BATTLE_SEARCH_BUSY);
+
+            return;
+        }
         if (definition.AreaID != widget.DisplayedArea()
             || definition.AreaID != explore.ReadCurrentArea(village.Snapshot()))
             return;
         if (definition.Mode == (int)FightMode.Random)
         {
             var current = village.ReadRandomEvent(entry.selectedEventId);
-            if (current == null || current.status != ExploreRandomEventStatus.Available)
+            if (current == null || current.IsExpired(DateTime.UtcNow.Ticks)
+                || current.status != ExploreRandomEventStatus.Available)
                 return;
 
             var source = Config.Excel.exploreRandomEventConfig[current.defId];
@@ -530,6 +550,7 @@ public sealed class BattleSystem : RuntimeSystem
             return;
 
         var saved = home.village.Snapshot();
+        ReportSearchProgress(saved);
         var deployment = BattleDeploymentEntity.Capture(saved, home.village.heroes);
         if (BattleDeploymentEntity.Validate(saved, home.village.heroes, deployment, false)
             == BattleDeploymentStatus.Unchanged)
@@ -693,17 +714,18 @@ public sealed class BattleSystem : RuntimeSystem
     /// <param name="message">Session closing notification.</param>
     private void OnSessionClosing(HomeSessionClosing message)
     {
-        CloseEntry();
+        CloseEntry(true);
     }
 
     /// <summary>Releases the page and its scene input claim.</summary>
-    private void CloseEntry()
+    /// <param name="preservePaid">Keep paid assemblies during session teardown.</param>
+    private void CloseEntry(bool preservePaid = false)
     {
         openingRequest = null;
         var manager = RuntimeManager.GetSingleton();
         var runtime = manager.QueryRuntime<FightRuntime>();
         var gathered = runtime ? runtime.CaptureGatheredReport() : null;
-        if (gathered != null && gathered.mode == FightMode.Random)
+        if (!preservePaid && gathered != null && gathered.mode == FightMode.Random)
         {
             var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
             home.village.CancelRandomAssembly(gathered.eventId, gathered.attemptId);

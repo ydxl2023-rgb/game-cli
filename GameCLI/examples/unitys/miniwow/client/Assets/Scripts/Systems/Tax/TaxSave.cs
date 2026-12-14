@@ -39,6 +39,14 @@ public sealed class HomeHeroTaxSave
     public long tax
     { get; set; }
 
+    /// <summary>Assigned item quantities retained as evidence after the hero empties this bag.</summary>
+    public List<FightReward> materials
+    { get; set; } = new List<FightReward>();
+
+    /// <summary>UTC ticks of the actual deposit. Zero preserves undated legacy records.</summary>
+    public long submittedUtcTicks
+    { get; set; }
+
     /// <summary>Whether a real village tax-point arrival delivered this tax.</summary>
     public bool submitted
     { get; set; }

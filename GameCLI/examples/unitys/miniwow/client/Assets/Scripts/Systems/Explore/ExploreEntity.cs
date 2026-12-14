@@ -80,6 +80,11 @@ public sealed class ExploreSave
     public Dictionary<string, ExploreRandomEventSave> randomEvents
     { get; set; } = new Dictionary<string, ExploreRandomEventSave>();
 
+    /// <summary>First eligible tick initializes the local calendar without generating a free batch.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public ExploreSearchSave search
+    { get; set; }
+
     /// <summary>Optional real per-hero dispatches; legacy saves omit this field until an accepted dispatch.</summary>
     [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
     public Dictionary<int, ExploreDispatchSave> dispatches
@@ -256,7 +261,7 @@ public sealed partial class ExploreEntity : XEntity
         {
             saved.counts.TryGetValue(definition.EventType, out long count);
             saved.counts[definition.EventType] = checked(count + 1);
-            DiscoverRandomEvent(next, definition.AreaID, 345, 698);
+            DiscoverRandomEvent(next, definition.AreaID, now);
             saved.phase = ExplorePhase.Returning;
             saved.endTicks = 0;
             changed = true;

@@ -327,7 +327,8 @@ public sealed class BattleGatheringView : MonoBehaviour
     {
         gatheringScene = scene;
         deployedReport = report;
-        partyActions = Config.Excel.battleEntryConfig[report.stageId].PartyActionCharges;
+        partyActions = report.mode == FightMode.Random && report.inputs == null
+            ? 0 : Config.Excel.battleEntryConfig[report.stageId].PartyActionCharges;
         for (int trade = 0; trade < 3; trade++)
             professionNames[trade] = gatheringProfessionTexts[trade].text;
 

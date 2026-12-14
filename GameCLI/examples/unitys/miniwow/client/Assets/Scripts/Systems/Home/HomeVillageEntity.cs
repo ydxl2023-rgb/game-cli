@@ -317,16 +317,6 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
             Commit(next);
         }
 
-        if (state.explore.randomEvents.Values.Any(item => item.status == ExploreRandomEventStatus.Assembled))
-        {
-            var next = Snapshot();
-            foreach (var item in next.explore.randomEvents.Values)
-                if (item.status == ExploreRandomEventStatus.Assembled)
-                    item.status = ExploreRandomEventStatus.Available;
-
-            Commit(next);
-        }
-
         if (state.recruit.heroes.Any(id => id != state.heroId
             && (state.heroGoldById == null || !state.heroGoldById.ContainsKey(id))))
         {
@@ -1067,7 +1057,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
 
         var order = forge.CapturePurchases().FirstOrDefault(item => item.purchaseId == purchaseId);
         if (order != null && (InnEntity.IsServing(state, order.heroId) || HospitalEntity.IsServing(state, order.heroId)
-            || state.tax.entries.Values.Any(entry => entry.heroId == order.heroId && entry.tax > 0 && !entry.submitted)
+            || state.tax.entries.Values.Any(entry => entry.heroId == order.heroId && TaxEntity.IsPending(entry))
             || state.explore.dispatches != null && state.explore.dispatches.TryGetValue(order.heroId, out var dispatch)
             && dispatch.phase != ExploreDispatchPhase.Home))
             return Config.Excel.TEXT_BLACKSMITH_BUSY;
@@ -1282,7 +1272,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <param name="next">Detached transaction candidate.</param>
     /// <param name="itemId">Item identity.</param>
     /// <param name="amount">Quantity to add.</param>
-    private static void Add(HomeVillageSave next, int itemId, long amount)
+    internal static void Add(HomeVillageSave next, int itemId, long amount)
     {
         if (amount < 0)
             throw new InvalidOperationException("Village rewards cannot remove items.");

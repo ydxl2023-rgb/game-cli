@@ -130,7 +130,7 @@ public sealed partial class ExploreEntity
                                 next.items[completed.RewardItemID] = checked(amount + completed.RewardAmount);
                             }
 
-                            DiscoverRandomEvent(next, hero.areaId, hero.targetX, hero.targetY);
+                            DiscoverRandomEvent(next, hero.areaId, now);
                         }
 
                         if (hero.stamina > 0 && HeroEntity.ReadHealth(next, hero.heroId) * 100
@@ -297,7 +297,7 @@ public sealed partial class ExploreEntity
             || GraveyardEntity.IsVisiting(saved, heroId))
             return false;
 
-        if (saved.tax.entries.Values.Any(entry => entry.heroId == heroId && entry.tax > 0 && !entry.submitted))
+        if (saved.tax.entries.Values.Any(entry => entry.heroId == heroId && TaxEntity.IsPending(entry)))
             return false;
 
         if (heroId == saved.heroId)

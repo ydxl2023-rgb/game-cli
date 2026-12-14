@@ -19,6 +19,10 @@ internal sealed class FightRuleSnapshot
     internal int defId
     { get; private set; }
 
+    /// <summary>Potential drops for every wave before deployment changes or combat losses.</summary>
+    internal FightMaterialDrops materialDrops
+    { get; private set; }
+
     /// <summary>Village tax percentage captured for this attempt.</summary>
     internal int taxRate
     { get; private set; }
@@ -132,6 +136,7 @@ internal sealed class FightRuleSnapshot
         eventId = randomEvent.eventId;
         defId = randomEvent.defId;
         taxRate = rate;
+        materialDrops = FightMaterialDrops.Freeze(this, Config.Excel.exploreRandomEventConfig[defId]);
     }
 
     /// <summary>Copies frozen inputs without reading subsequently installed configuration.</summary>
@@ -142,6 +147,7 @@ internal sealed class FightRuleSnapshot
         eventId = original.eventId;
         defId = original.defId;
         taxRate = original.taxRate;
+        materialDrops = Copy(original.materialDrops);
         rule = Copy(original.rule);
         lanes = Copy(original.lanes);
         waves = Copy(original.waves);

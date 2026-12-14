@@ -81,7 +81,12 @@ public static class BattleSettlementEntity
                     grossGold = accepted.Sum(entry => entry.gross),
                     netGold = accepted.Sum(entry => entry.net),
                     taxGold = accepted.Sum(entry => entry.tax),
-                    dropItems = new List<FightReward>()
+                    dropItems = accepted.OrderBy(entry => entry.slot).SelectMany(entry => entry.materials)
+                        .GroupBy(item => item.itemId).Select(group => new FightReward
+                        {
+                            itemId = group.Key,
+                            amount = group.Sum(item => item.amount)
+                        }).ToList()
                 };
             }).ToList();
         }

@@ -265,6 +265,38 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
             RemoveResult(heroId);
     }
 
+    /// <summary>Reuses the original BuyAnimIcon geometry and canvas for a tax bag item.</summary>
+    /// <param name="path">Original item sprite address from the village item table.</param>
+    /// <returns>Inactive scene instance owned by the calling delivery.</returns>
+    public RectTransform CreateDeliveryIcon(string path)
+    {
+        var icon = Instantiate(coinTemplate, transform, false);
+        var image = icon.GetComponentInChildren<Image>(true);
+        image.enabled = false;
+
+        Oathx.Widget.UIResourceManager.GetSingleton().LoadAsync<Sprite>(path, loaded =>
+        {
+            if (image && loaded is Sprite sprite)
+            {
+                image.sprite = sprite;
+                image.enabled = true;
+            }
+        });
+
+        return icon;
+    }
+
+    /// <summary>Projects the original world mount through the existing Home camera and canvas.</summary>
+    /// <param name="target">Center-anchored native visual instance.</param>
+    /// <param name="world">Original or authoritative world point.</param>
+    public void Place(RectTransform target, Vector3 world)
+    {
+        var root = (RectTransform)transform;
+        Vector3 screen = sceneCamera.WorldToScreenPoint(world);
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(root, screen, null, out var local);
+        target.anchoredPosition = local;
+    }
+
     /// <summary>Creates native instances exclusively from the author's fixed serialized templates.</summary>
     /// <param name="heroId">Diagnostic identity of the existing hero.</param>
     /// <returns>Independent visual handles with no transaction or actor lookup.</returns>
@@ -290,17 +322,6 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
             visual.coins[index] = Instantiate(coinTemplate, rect, false);
 
         return visual;
-    }
-
-    /// <summary>Projects the original world mount through the existing Home camera and canvas.</summary>
-    /// <param name="target">Center-anchored native visual instance.</param>
-    /// <param name="world">Original or authoritative world point.</param>
-    private void Place(RectTransform target, Vector3 world)
-    {
-        var root = (RectTransform)transform;
-        Vector3 screen = sceneCamera.WorldToScreenPoint(world);
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(root, screen, null, out var local);
-        target.anchoredPosition = local;
     }
 
     /// <summary>Follows the existing hero during the complete original successful-feedback lifetime.</summary>

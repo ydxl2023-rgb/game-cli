@@ -121,6 +121,10 @@ public sealed class TaxSystem : RuntimeSystem
     /// <param name="message">Actual endpoint notification from the owned Home scene.</param>
     private void OnHeroTaxArrived(HomeHeroTaxArrived message)
     {
+        var runtime = RuntimeManager.GetSingleton().QueryRuntime<HomeRuntime>();
+        if (!runtime || !runtime.OwnsTaxRoute(message))
+            return;
+
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         if (!home)
             return;
@@ -158,7 +162,7 @@ public sealed class TaxSystem : RuntimeSystem
 
     }
 
-    /// <summary>Opens actual cumulative tax records from the income page.</summary>
+    /// <summary>Opens daily deposits and historical tax records from the income page.</summary>
     /// <param name="message">Original report button intention.</param>
     private void OnTaxReport(ReqHomeTaxReport message)
     {

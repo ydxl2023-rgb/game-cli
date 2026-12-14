@@ -48,6 +48,18 @@ public sealed class ReqBattleRandomGather : UIRequestEvent
 /// <summary>Closes exploration entry.</summary>
 public sealed class ReqBattleEntryClose : UIRequestEvent { }
 
+/// <summary>Requests one paid search for the region currently displayed.</summary>
+public sealed class ReqBattleSearch : UIRequestEvent
+{
+    /// <summary>Displayed region at click time.</summary>
+    public int areaId
+    { get; set; }
+
+    /// <summary>One immutable request identity across repeated deliveries.</summary>
+    public string requestId
+    { get; set; }
+}
+
 /// <summary>Reports successful initialization of the actual region background and live detail scene.</summary>
 public sealed class ReqExploreAreaViewed : UIRequestEvent
 {
@@ -60,9 +72,17 @@ public sealed class ReqExploreAreaViewed : UIRequestEvent
 [Config("Assets/Data/Widgets/Battle/UIBattleEntry.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
 {
-    /// <summary>Original map-cell subtree for the actual single unhandled discovery.</summary>
+    /// <summary>First original native discovery cell.</summary>
     [SerializeField]
     private BattleRandomMapCellView randomEventCell;
+
+    /// <summary>Additional original map cells with independent button and animation ownership.</summary>
+    [SerializeField]
+    private BattleRandomMapCellView[] additionalEvents;
+
+    /// <summary>Original button and modal page on the existing exploration map.</summary>
+    [SerializeField]
+    private BattleSearchView search;
 
     /// <summary>Original BossEntrancePage popup authored as part of this map page.</summary>
     [SerializeField]
@@ -171,6 +191,8 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
         if (!vm)
             return;
 
+        if (displayedArea != area.ID)
+            search.Close();
         displayedArea = area.ID;
         pendingAreaView = area.ID;
         bool fixedAvailable = Config.Excel.battleEntryConfig.Values.Any(row => row.AreaID == area.ID
@@ -220,15 +242,34 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
 
     /// <summary>Projects actual discoveries without creating a fixed boss or a reward from a preview.</summary>
     /// <param name="events">Detached actual discovery instances.</param>
-    public void InvalidateRandomEvents(ExploreRandomEventSave[] events)
+    /// <param name="balance">Actual paid refresh inventory.</param>
+    /// <param name="deadline">Next schedule boundary in UTC ticks.</param>
+    public void InvalidateRandomEvents(ExploreRandomEventSave[] events, long balance, long deadline)
     {
-        var current = events.FirstOrDefault(item => item.areaId == displayedArea
-            && item.status != ExploreRandomEventStatus.Claimed);
-        randomEventCell.Show(current, OnRandomEvent);
+        var visible = events.Where(item => item.areaId == displayedArea
+            && item.status != ExploreRandomEventStatus.Claimed).ToArray();
+        randomEventCell.Show(visible.FirstOrDefault(), OnRandomEvent);
+        for (int index = 0; index < additionalEvents.Length; index++)
+            additionalEvents[index].Show(visible.ElementAtOrDefault(index + 1), OnRandomEvent);
+
+        search.Refresh(visible, areaBackground.sprite, balance, deadline);
         if (!string.IsNullOrEmpty(displayedRandomEvent)
-            && (current == null || current.eventId != displayedRandomEvent
-                || current.status != ExploreRandomEventStatus.Available))
+            && !visible.Any(item => item.eventId == displayedRandomEvent
+                && item.status == ExploreRandomEventStatus.Available))
             CloseRandomEntrance();
+    }
+
+    /// <summary>Requests a new region batch only from the original paid search click.</summary>
+    public void Search()
+    {
+        Send(new ReqBattleSearch { areaId = displayedArea, requestId = System.Guid.NewGuid().ToString("N") });
+    }
+
+    /// <summary>Shows an actual request outcome on its originating page.</summary>
+    /// <param name="status">Result of the village transaction.</param>
+    public void ShowSearchResult(ExploreSearchStatus status)
+    {
+        search.ShowResult(status);
     }
 
     /// <summary>Opens the original preview with the selected actual event identity and real horn balance.</summary>
@@ -367,6 +408,7 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
         };
         vm.DropTipVisible = false;
         randomEntrance.gameObject.SetActive(false);
+        search.Close();
         vm.StageClick = Send<ReqBattleEntryStage>;
         vm.GatherClick = Send<ReqBattleEntryGather>;
         vm.StageBackClick = button =>

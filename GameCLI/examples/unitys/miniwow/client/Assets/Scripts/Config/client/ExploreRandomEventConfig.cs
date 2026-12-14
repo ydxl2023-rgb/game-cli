@@ -73,6 +73,30 @@ namespace Config
         public bool ConsumerAvailable { get; private set; }
 
         /// <summary>
+        /// MaterialItemIDs
+        /// </summary>
+        [JsonProperty]
+        public List<int> MaterialItemIDs { get; private set; }
+
+        /// <summary>
+        /// MaterialWeights
+        /// </summary>
+        [JsonProperty]
+        public List<int> MaterialWeights { get; private set; }
+
+        /// <summary>
+        /// BonusDraws
+        /// </summary>
+        [JsonProperty]
+        public int BonusDraws { get; private set; }
+
+        /// <summary>
+        /// DropID
+        /// </summary>
+        [JsonProperty]
+        public int DropID { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (ExploreRandomEvent exists)

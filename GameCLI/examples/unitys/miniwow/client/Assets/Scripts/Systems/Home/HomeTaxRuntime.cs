@@ -6,6 +6,10 @@ using UnityEngine;
 /// <summary>Reports the actual arrival of an owned hero and its pending tax receipt.</summary>
 public sealed class HomeHeroTaxArrived : IEvent
 {
+    /// <summary>World attachment that observed the actual route and deposit delay.</summary>
+    public HomeTaxRuntime routeOwner
+    { get; set; }
+
     /// <summary>Owned hero that reached an original tax point.</summary>
     public int heroId
     { get; set; }
@@ -40,6 +44,28 @@ public sealed class HomeTaxRuntime
         public bool arrived;
     }
 
+    /// <summary>One original item icon whose flight may finish after the half-second deposit.</summary>
+    private sealed class DeliveryIcon
+    {
+        /// <summary>Receipt that owns this flight until interruption or completion.</summary>
+        public string receiptId;
+
+        /// <summary>Original scene template instance.</summary>
+        public RectTransform icon;
+
+        /// <summary>Frozen world point above the arriving actor.</summary>
+        public Vector3 start;
+
+        /// <summary>Original tax building tip with the source vertical offset.</summary>
+        public Vector3 end;
+
+        /// <summary>Seconds since this item's staggered launch, negative before launch.</summary>
+        public float elapsed;
+    }
+
+    /// <summary>Scene-local effects, separate from the persistent bag and collection.</summary>
+    private readonly List<DeliveryIcon> flights = new List<DeliveryIcon>();
+
     /// <summary>Existing scene references and native navigation adapter.</summary>
     private readonly HomeScene scene;
 
@@ -65,17 +91,18 @@ public sealed class HomeTaxRuntime
             return;
         }
 
+        AdvanceFlights(elapsed);
         var forge = Oathx.Entity.XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
         var purchases = forge.CapturePurchases();
         var pending = home.village.CapturePendingTaxes();
         var active = new HashSet<int>();
-        var dispatches = home.village.CaptureDispatches();
         foreach (var entry in pending)
         {
             if (!active.Add(entry.heroId))
                 continue;
 
-            if (home.village.IsInnServing(entry.heroId)
+            if (!home.village.heroes.Contains(entry.heroId) || !HeroResources.WorldReady(entry.heroId)
+                || home.village.IsInnServing(entry.heroId)
                 || home.village.IsHospitalServing(entry.heroId)
                 || home.village.IsGraveyardVisiting(entry.heroId)
                 || home.village.heroes.Find(entry.heroId).health <= 0)
@@ -85,19 +112,17 @@ public sealed class HomeTaxRuntime
                     var serving = home.FindActor(paused.actorId);
                     if (serving)
                         serving.FollowRoute(new[] { serving.position });
+                    CancelFlights(paused.receiptId);
                     routes.Remove(entry.heroId);
                 }
 
                 continue;
             }
 
-            bool atHome = true;
-            foreach (var dispatch in dispatches)
-                if (dispatch.heroId == entry.heroId && dispatch.phase != ExploreDispatchPhase.Home)
-                    atHome = false;
-
-            if (!atHome)
+            if (home.village.IsTaxCarrierAway(entry.heroId))
             {
+                if (routes.TryGetValue(entry.heroId, out var departing))
+                    CancelFlights(departing.receiptId);
                 routes.Remove(entry.heroId);
 
                 continue;
@@ -114,6 +139,9 @@ public sealed class HomeTaxRuntime
             if (!routes.TryGetValue(entry.heroId, out var route) || route.receiptId != entry.receiptId
                 || purchase != null && route.purchaseId != purchase.purchaseId)
             {
+                if (route != null && route.receiptId == entry.receiptId)
+                    CancelFlights(route.receiptId);
+
                 var corners = scene.CalculateTaxRoute(actor.position, entry.slot);
                 float speed = purchase != null
                     ? Config.Excel.blacksmithSettingConfig[60002].PurchaseMoveSpeed : 1f;
@@ -138,6 +166,9 @@ public sealed class HomeTaxRuntime
 
             if (!route.arrived)
             {
+                var end = scene.GetTaxDeliveryPoint();
+                actor.Face(end);
+                StartFlights(entry, home.village.configuration.GoldID, actor.position + Vector3.up, end);
                 route.arrived = true;
                 continue;
             }
@@ -148,6 +179,7 @@ public sealed class HomeTaxRuntime
 
             var arrived = new HomeHeroTaxArrived
             {
+                routeOwner = this,
                 heroId = entry.heroId,
                 receiptId = route.receiptId
             };
@@ -163,6 +195,15 @@ public sealed class HomeTaxRuntime
             routes.Remove(heroId);
     }
 
+    /// <summary>Authenticates arrival and the source wait for this exact actor and bag.</summary>
+    /// <param name="message">Synchronous arrival carrying both identities.</param>
+    /// <returns>Whether this route just reached its deposit boundary.</returns>
+    public bool HasArrived(HomeHeroTaxArrived message)
+    {
+        return routes.TryGetValue(message.heroId, out var route) && route.receiptId == message.receiptId
+            && route.arrived && route.arrivedSeconds >= 0.5f;
+    }
+
     /// <summary>Checks actual route ownership before another Home action starts movement.</summary>
     /// <param name="heroId">Owned hero requesting a different route.</param>
     /// <returns>Whether an original tax route still owns this actor.</returns>
@@ -173,8 +214,11 @@ public sealed class HomeTaxRuntime
 
     /// <summary>Stops only routes this tax presentation owns when gathering or battle takes over.</summary>
     /// <param name="home">Current actor collection.</param>
-    private void StopRoutes(HomeEntity home)
+    public void StopRoutes(HomeEntity home)
     {
+        while (flights.Count > 0)
+            RemoveFlight(flights.Count - 1);
+
         foreach (var route in routes.Values)
         {
             var actor = home.FindActor(route.actorId);
@@ -183,5 +227,83 @@ public sealed class HomeTaxRuntime
         }
 
         routes.Clear();
+    }
+
+    /// <summary>Starts the original gold-first sequence with one image per distinct material.</summary>
+    /// <param name="entry">Frozen receipt for the actor at the tax point.</param>
+    /// <param name="goldId">Village currency image identity.</param>
+    /// <param name="start">Original actor tip with the upward offset.</param>
+    /// <param name="end">Original tax building destination.</param>
+    private void StartFlights(HomeHeroTaxSave entry, int goldId, Vector3 start, Vector3 end)
+    {
+        var items = entry.materials.Select(item => item.itemId).Distinct().ToList();
+        if (entry.tax > 0)
+            items.Insert(0, goldId);
+
+        for (int index = 0; index < items.Count; index++)
+        {
+            var item = Config.Excel.homeBuildingItemConfig[items[index]];
+
+            var flight = new DeliveryIcon
+            {
+                receiptId = entry.receiptId,
+                icon = scene.GetPurchaseView().CreateDeliveryIcon(item.IconPath),
+                start = start,
+                end = end,
+                elapsed = -(index + 1) * 0.1f
+            };
+
+            flights.Add(flight);
+        }
+    }
+
+    /// <summary>Samples the original linear quarter-second quadratic path independently of deposits.</summary>
+    /// <param name="elapsed">Actual Home simulation interval.</param>
+    private void AdvanceFlights(float elapsed)
+    {
+        for (int index = flights.Count - 1; index >= 0; index--)
+        {
+            var flight = flights[index];
+            flight.elapsed += elapsed;
+            if (flight.elapsed < 0f)
+                continue;
+
+            if (flight.elapsed >= 0.25f)
+            {
+                RemoveFlight(index);
+                continue;
+            }
+
+            float progress = flight.elapsed / 0.25f;
+            float inverse = 1f - progress;
+            var middle = (flight.start + flight.end) * 0.5f + Vector3.up * 2f;
+            var point = inverse * inverse * flight.start + 2f * inverse * progress * middle
+                + progress * progress * flight.end;
+            flight.icon.gameObject.SetActive(true);
+            scene.GetPurchaseView().Place(flight.icon, point);
+        }
+    }
+
+    /// <summary>Cancels one interrupted sequence without affecting other heroes.</summary>
+    /// <param name="receiptId">Identity of the interrupted bag.</param>
+    private void CancelFlights(string receiptId)
+    {
+        for (int index = flights.Count - 1; index >= 0; index--)
+            if (flights[index].receiptId == receiptId)
+                RemoveFlight(index);
+    }
+
+    /// <summary>Hides and releases a single original icon at completion or cancellation.</summary>
+    /// <param name="index">Current flight position in the scene-local list.</param>
+    private void RemoveFlight(int index)
+    {
+        var icon = flights[index].icon;
+        if (icon)
+        {
+            icon.gameObject.SetActive(false);
+            Object.Destroy(icon.gameObject);
+        }
+
+        flights.RemoveAt(index);
     }
 }

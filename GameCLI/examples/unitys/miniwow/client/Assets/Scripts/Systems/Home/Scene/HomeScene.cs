@@ -192,6 +192,13 @@ public sealed class HomeScene : MonoBehaviour
         return recruitment;
     }
 
+    /// <summary>Returns the original tax building Bubble point with the source flight end offset.</summary>
+    /// <returns>World destination before the active camera projects it.</returns>
+    public Vector3 GetTaxDeliveryPoint()
+    {
+        return GetResident(60020).GetTitlePosition() - Vector3.up * 0.5f;
+    }
+
     /// <summary>Reads the native purchase projection without exposing its bound transforms.</summary>
     /// <returns>Scene-owned original purchase effects.</returns>
     public HomeEquipmentPurchaseView GetPurchaseView()

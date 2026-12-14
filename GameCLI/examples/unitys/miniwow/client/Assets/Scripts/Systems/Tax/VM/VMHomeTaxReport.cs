@@ -7,7 +7,7 @@ public partial class VMHomeTaxReport : VM
     [Binding]
     ButtonClick closeClick;
 
-    /// <summary>Actually submitted cumulative tax amount.</summary>
+    /// <summary>Tax deposited on the current Beijing day.</summary>
     [Binding(typeof(SyncText))]
     string total;
 

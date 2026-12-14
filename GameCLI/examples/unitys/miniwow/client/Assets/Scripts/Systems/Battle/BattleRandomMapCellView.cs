@@ -60,7 +60,7 @@ public sealed class BattleRandomMapCellView : MonoBehaviour
             selected(eventId);
     }
 
-    /// <summary>Projects the single unhandled discovery without changing its business state.</summary>
+    /// <summary>Projects one unhandled discovery without changing its business state.</summary>
     /// <param name="current">Actual current event, or null when no discovery exists.</param>
     /// <param name="selection">Parent Widget-owned selection callback.</param>
     /// <returns>Whether an actual discovery was projected into the original cell.</returns>

@@ -45,7 +45,9 @@ assert event['RewardItemIDs'] == [row['Id'] for row in original['Reward']]
 assert event['RewardAmounts'] == [row['Num'] for row in original['Reward']]
 entries = table('BattleEntry')
 assert entries['201001']['Mode'] == 1 and entries['201001']['PreviewItemIDs'] == []
-assert all(row['Mode'] == 0 for row in entries.values() if row['ID'] not in (201001, 201002))
+random_ids = {row['TypeEffect']['BattleId'] for row in source('tbadventurerandomevent')}
+assert random_ids == {row['ID'] for row in entries.values() if row['Mode'] == 1}
+assert all(row['Mode'] == 0 for row in entries.values() if row['ID'] not in random_ids)
 assert entries['201002']['Mode'] == 1 and entries['201002']['PreviewItemIDs'] == []
 assert table('FightRule')['201001']['WinsNeeded'] == 2
 levels = {row['ID']: row for row in source('tbguildlevel')}

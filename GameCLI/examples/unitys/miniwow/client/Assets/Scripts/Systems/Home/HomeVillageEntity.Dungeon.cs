@@ -14,6 +14,17 @@ public sealed partial class HomeVillageEntity
     public long taxCollectionCount
     { get { return state.tax.collections; } }
 
+    /// <summary>Gold already transferred from delivered tax to player currency.</summary>
+    public long collectedTax
+    { get { return state.tax.collectionReceipts.Values.Sum(); } }
+
+    /// <summary>Enforces one paid formation even after the runtime has been released.</summary>
+    /// <returns>Whether an existing encounter still owns deployment.</returns>
+    public bool HasPaidRandomAssembly()
+    {
+        return state.explore.randomEvents.Values.Any(item => item.status == ExploreRandomEventStatus.Assembled);
+    }
+
     /// <summary>Captures map-event instances without exposing live mutable save data.</summary>
     /// <returns>Detached exploration events in discovery order.</returns>
     public ExploreRandomEventSave[] CaptureRandomEvents()
@@ -40,11 +51,15 @@ public sealed partial class HomeVillageEntity
         return JsonConvert.DeserializeObject<HomeHeroTaxSave[]>(JsonConvert.SerializeObject(state.tax.entries.Values));
     }
 
-    /// <summary>Captures only withheld tax that still requires actual village navigation.</summary>
+    /// <summary>Captures only outstanding tax and material bags for actual village navigation.</summary>
     /// <returns>Detached pending hero deliveries.</returns>
     public HomeHeroTaxSave[] CapturePendingTaxes()
     {
-        return CaptureTaxes().Where(entry => !entry.submitted && entry.tax > 0).ToArray();
+        var pending = state.tax.entries.Values.Where(TaxEntity.IsPending).ToArray();
+        if (pending.Length == 0)
+            return Array.Empty<HomeHeroTaxSave>();
+
+        return JsonConvert.DeserializeObject<HomeHeroTaxSave[]>(JsonConvert.SerializeObject(pending));
     }
 
     /// <summary>Claims the original event reward separately from monster gold and tax.</summary>
@@ -84,12 +99,24 @@ public sealed partial class HomeVillageEntity
         return true;
     }
 
+    /// <summary>Checks both the introductory journey and current map dispatch for an income owner.</summary>
+    /// <param name="heroId">Hero whose actual village presence is required.</param>
+    /// <returns>Whether an excursion currently owns the actor.</returns>
+    public bool IsTaxCarrierAway(int heroId)
+    {
+        return state.explore.IsAway(heroId);
+    }
+
     /// <summary>Moves withheld tax to the village balance exactly once after real arrival.</summary>
     /// <param name="heroId">Actual hero at the original tax point.</param>
     /// <param name="receiptId">Income receipt carried by this route.</param>
     /// <returns>Whether this delivery committed.</returns>
     public bool SubmitHeroTax(int heroId, string receiptId)
     {
+        if (!heroes.Contains(heroId) || heroes.Find(heroId).health <= 0 || IsTaxCarrierAway(heroId)
+            || IsInnServing(heroId) || IsHospitalServing(heroId) || IsGraveyardVisiting(heroId))
+            return false;
+
         var next = Snapshot();
         if (!TaxEntity.SubmitHeroTax(next, heroId, receiptId))
             return false;
@@ -129,12 +156,14 @@ public sealed partial class HomeVillageEntity
 
         bool updating = current.status == ExploreRandomEventStatus.Assembled
             && current.attemptId == report.attemptId;
-        if (!updating && (current.status != ExploreRandomEventStatus.Available
+        if (!updating && (HasPaidRandomAssembly() || current.status != ExploreRandomEventStatus.Available
+            || current.IsExpired(System.DateTime.UtcNow.Ticks)
             || current.assemblies.Contains(report.attemptId)))
             return false;
 
         var definition = Config.Excel.exploreRandomEventConfig[current.defId];
-        if (definition.BattleID != report.stageId || !updating && Count(definition.CostItemID) < definition.CostAmount)
+        if (definition.BattleID != report.stageId || !updating && (!definition.ConsumerAvailable
+            || report.materialDrops == null || Count(definition.CostItemID) < definition.CostAmount))
             return false;
 
         var next = Snapshot();
@@ -149,6 +178,8 @@ public sealed partial class HomeVillageEntity
         report.taxRate = updating ? current.assembly.taxRate
             : Config.Excel.homeSettlementConfig[state.settlementLevel].Tax;
         accepted.assembly = report.Capture();
+        if (updating)
+            accepted.assembly.materialDrops = current.assembly.materialDrops;
         Commit(next);
 
         return true;

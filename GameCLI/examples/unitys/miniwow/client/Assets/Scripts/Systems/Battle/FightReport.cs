@@ -39,6 +39,10 @@ public sealed class FightReport
     /// <summary>Village tax percentage frozen with this random attempt.</summary>
     public int taxRate { get; set; }
 
+    /// <summary>Potential drops frozen for a paid random encounter. Absent on legacy attempts.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public FightMaterialDrops materialDrops { get; set; }
+
     /// <summary>Frozen original settlement presentation and actual accepted team receipts.</summary>
     [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
     public FightSettlementContext settlement { get; set; }

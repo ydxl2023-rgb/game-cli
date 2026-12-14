@@ -121,6 +121,7 @@ public static partial class FightResolver
             eventId = inputs.eventId,
             defId = inputs.defId,
             taxRate = inputs.taxRate,
+            materialDrops = inputs.materialDrops,
             roomPath = rule.Version >= 4 ? rule.RoomPath : null,
             ruleVersion = rule.Version,
             orderVersion = rule.OrderVersion > 0 ? (int?)rule.OrderVersion : null,

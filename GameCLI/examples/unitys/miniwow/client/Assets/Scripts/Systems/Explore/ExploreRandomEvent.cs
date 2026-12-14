@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Newtonsoft.Json;
 
 /// <summary>Availability of the actual delivered consumer for a discovered original definition.</summary>
 public enum ExploreRandomEventConsumerStatus
@@ -27,6 +28,11 @@ public enum ExploreRandomEventStatus
 /// <summary>One original map event instance saved inside the exploration aggregate.</summary>
 public sealed class ExploreRandomEventSave
 {
+    /// <summary>UTC deadline. Legacy discoveries without an original deadline stay protected.</summary>
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    public long expiresTicks
+    { get; set; }
+
     /// <summary>Unique discovery identity, distinct from its reusable definition.</summary>
     public string eventId
     { get; set; }
@@ -70,4 +76,12 @@ public sealed class ExploreRandomEventSave
     /// <summary>Actual victorious terminal attempts, independent from fixed stage clears.</summary>
     public long victories
     { get; set; }
+
+    /// <summary>Checks the deadline only for replaceable unpaid entrances.</summary>
+    /// <param name="now">UTC ticks at the attempted operation.</param>
+    /// <returns>True once the unpaid event can no longer accept a new assembly.</returns>
+    public bool IsExpired(long now)
+    {
+        return status == ExploreRandomEventStatus.Available && expiresTicks > 0 && expiresTicks <= now;
+    }
 }

@@ -77,8 +77,10 @@ public sealed class BattleEntryEntity : XEntity
     public BattleEntryStatus SelectRandom(ExploreRandomEventSave randomEvent, TaskCollectionEntity tasks,
         HeroCollectionEntity heroes)
     {
-        if (randomEvent == null || randomEvent.status != ExploreRandomEventStatus.Available
+        if (randomEvent == null || randomEvent.IsExpired(System.DateTime.UtcNow.Ticks)
+            || randomEvent.status != ExploreRandomEventStatus.Available
             || !Config.Excel.exploreRandomEventConfig.TryGetValue(randomEvent.defId, out var source)
+            || !source.ConsumerAvailable
             || !Config.Excel.battleEntryConfig.TryGetValue(source.BattleID, out var definition)
             || definition.Mode != 1 || definition.AreaID != randomEvent.areaId)
             return BattleEntryStatus.Locked;
@@ -142,6 +144,9 @@ public sealed class BattleEntryEntity : XEntity
     public FightReport Gather(HomeVillageEntity village, BlacksmithEntity blacksmith,
         TaskCollectionEntity tasks, ExploreEntity explore)
     {
+        if (village.HasPaidRandomAssembly())
+            return null;
+
         var saved = village.Snapshot();
         var deployment = CaptureDeployment(saved, village.heroes);
         if (BattleDeploymentEntity.Validate(saved, village.heroes, deployment, true)
@@ -172,8 +177,10 @@ public sealed class BattleEntryEntity : XEntity
         }
 
         var randomEvent = village.ReadRandomEvent(selectedEventId);
-        if (randomEvent == null || randomEvent.status != ExploreRandomEventStatus.Available
-            || Config.Excel.exploreRandomEventConfig[randomEvent.defId].BattleID != selectedId)
+        if (randomEvent == null || randomEvent.IsExpired(System.DateTime.UtcNow.Ticks)
+            || randomEvent.status != ExploreRandomEventStatus.Available
+            || !Config.Excel.exploreRandomEventConfig.TryGetValue(randomEvent.defId, out var source)
+            || !source.ConsumerAvailable || source.BattleID != selectedId)
             return null;
 
         blacksmith.CancelPurchases(deployment.slots.Select(slot => slot.ownedHeroId));

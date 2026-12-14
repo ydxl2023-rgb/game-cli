@@ -1,0 +1,605 @@
+{
+  "stage": 202001,
+  "room": {
+    "container": "assets/data/models/room/map_2.prefab",
+    "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+    "pathId": "4106761133158431498",
+    "rawSha256": "d2d406a0f35baa95574b239ebed3ac80725d04581a0359ba3ebf4b715dbcaa68"
+  },
+  "guid": "f335bb26c3fdd134398ab7c09e000a27",
+  "sizes": {
+    "monsterIds": 106,
+    "textModelIds": 113,
+    "nativeModelIds": 113,
+    "sourceEffectKeys": 49
+  },
+  "roomBundles": [
+    {
+      "name": "assets_data_models_room_1f784f05c2a5d9f6ab0f664b90332c36.bundle",
+      "sha256": "dd87d1504c1cccc8cdde1d0aa9ff1d59f6ca0644d2fab47a4f4321445636e1f6"
+    },
+    {
+      "name": "assets_data_models_room_material_57a8ca212bc066b0abaa28944e6af372.bundle",
+      "sha256": "ac0582048c018034579c343d735a4628e44c2483a87e145348f85ce9290e8939"
+    },
+    {
+      "name": "assets_data_models_room_mesh_07194afbe3b0de88ae3c1970d2278619.bundle",
+      "sha256": "ae0c67cb787c7b270db9de0d7fa4dffbcf44a14f7cee95b6d67d987b1dd2fa69"
+    },
+    {
+      "name": "assets_data_models_room_textures_46ee476e3c6e3138363d5bf028fbad98.bundle",
+      "sha256": "ad4dcaa572ada1dff6f63aedbcac44ad8353f50e062aed29e5325fbaeb7cfda5"
+    }
+  ],
+  "effectBundles": [
+    {
+      "path": "client/Library/GameCLI/RandomDungeonSystem/assets/recovery/research/downloaded-bundles/assets_data_effects_prefabs_ef_pre_gw_chilun_zd_01_59397ae31bf166490b9135fb2918ce6d.bundle",
+      "sha256": "115fc83790dc1b76492b1e4490997010bdc1222ecc909bab0fd8c08a24a0e55a"
+    },
+    {
+      "path": "client/Library/GameCLI/RandomDungeonSystem/assets/recovery/research/downloaded-bundles/assets_data_effects_prefabs_ef_pre_gw_dangong_zd_01_b887135d79da2fb94e0f998718df1e30.bundle",
+      "sha256": "714670dc3b8b215b78cc17376e84dae85ed0dcdcade7a867d742581f38c18579"
+    },
+    {
+      "path": "research/downloaded-bundles/assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+      "sha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3"
+    },
+    {
+      "path": "research/downloaded-bundles/assets_data_effects_models_4429e3efcca0bcfa724454acb4c6e38e.bundle",
+      "sha256": "70939070abce2eec0661bb5939df80cc8d291369c355c72616f8d76994b57861"
+    },
+    {
+      "path": "research/downloaded-bundles/assets_data_effects_textures_3206021219891521a3bb7c8ce3ee37af.bundle",
+      "sha256": "8ad366700be44cb1d3cea43820d20dc952edb99d6e791a2e2014a4f65d8849de"
+    }
+  ],
+  "models": [
+    {
+      "id": 30190,
+      "model": "moster_53_lang",
+      "aliasFromModelId": 0,
+      "mesh": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "components": [
+          {
+            "type": "MeshRenderer",
+            "tree": {
+              "m_SortingOrder": 0
+            }
+          }
+        ]
+      },
+      "skeletonScale": 0.0125,
+      "displayHeight": 0.89502716,
+      "text": {
+        "x": 0.03799999877810478,
+        "y": 1.0,
+        "z": 0.0
+      },
+      "center": {
+        "x": 0.029999999329447746,
+        "y": 0.3700000047683716,
+        "z": 0.0
+      },
+      "foot": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "up": {
+        "x": 0.3499999940395355,
+        "y": 0.3199999928474426,
+        "z": 0.0
+      },
+      "column": 1,
+      "isElite": false,
+      "isBoss": false
+    },
+    {
+      "id": 30191,
+      "model": "moster_9_daocaoren",
+      "aliasFromModelId": 0,
+      "mesh": {
+        "position": {
+          "x": 0.03999999910593033,
+          "y": -0.019999999552965164,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "components": [
+          {
+            "type": "MeshRenderer",
+            "tree": {
+              "m_SortingOrder": 0
+            }
+          }
+        ]
+      },
+      "skeletonScale": 0.01,
+      "displayHeight": 1.4631176,
+      "text": {
+        "x": 0.035999998450279236,
+        "y": 1.5700000524520874,
+        "z": 0.0
+      },
+      "center": {
+        "x": 0.032999999821186066,
+        "y": 0.7360000014305115,
+        "z": 0.0
+      },
+      "foot": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "up": {
+        "x": 0.054999999701976776,
+        "y": 1.25600004196167,
+        "z": 0.0
+      },
+      "column": 2,
+      "isElite": false,
+      "isBoss": false
+    },
+    {
+      "id": 30192,
+      "model": "moster_26_dongquanmingxiao",
+      "aliasFromModelId": 0,
+      "mesh": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 0.6499999761581421,
+          "y": 0.6499999761581421,
+          "z": 0.6499999761581421
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "components": [
+          {
+            "type": "MeshRenderer",
+            "tree": {
+              "m_SortingOrder": 0
+            }
+          }
+        ]
+      },
+      "skeletonScale": 0.01,
+      "displayHeight": 0.9090421266565323,
+      "text": {
+        "x": 0.03799999877810478,
+        "y": 1.2100000381469727,
+        "z": 0.0
+      },
+      "center": {
+        "x": 0.04699999839067459,
+        "y": 0.4020000100135803,
+        "z": 0.0
+      },
+      "foot": {
+        "x": 0.29100000858306885,
+        "y": 0.4180000126361847,
+        "z": 0.0
+      },
+      "up": {
+        "x": 0.30399999022483826,
+        "y": 1.0700000524520874,
+        "z": 0.0
+      },
+      "column": 1,
+      "isElite": false,
+      "isBoss": false
+    },
+    {
+      "id": 30193,
+      "model": "moster_7_goutouren",
+      "aliasFromModelId": 0,
+      "mesh": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "components": [
+          {
+            "type": "MeshRenderer",
+            "tree": {
+              "m_SortingOrder": 0
+            }
+          }
+        ]
+      },
+      "skeletonScale": 0.01,
+      "displayHeight": 1.1761183,
+      "text": {
+        "x": 0.1599999964237213,
+        "y": 1.2999999523162842,
+        "z": 0.0
+      },
+      "center": {
+        "x": 0.054999999701976776,
+        "y": 0.4699999988079071,
+        "z": 0.0
+      },
+      "foot": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "up": {
+        "x": 0.13699999451637268,
+        "y": 0.6019999980926514,
+        "z": 0.0
+      },
+      "column": 1,
+      "isElite": false,
+      "isBoss": false
+    },
+    {
+      "id": 30194,
+      "model": "moster_8_goutouren",
+      "aliasFromModelId": 0,
+      "mesh": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "components": [
+          {
+            "type": "MeshRenderer",
+            "tree": {
+              "m_SortingOrder": 0
+            }
+          }
+        ]
+      },
+      "skeletonScale": 0.01,
+      "displayHeight": 1.1661781,
+      "text": {
+        "x": -0.012000000104308128,
+        "y": 1.2999999523162842,
+        "z": 0.0
+      },
+      "center": {
+        "x": 0.0560000017285347,
+        "y": 0.43799999356269836,
+        "z": 0.0
+      },
+      "foot": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "up": {
+        "x": 0.12399999797344208,
+        "y": 0.6129999756813049,
+        "z": 0.0
+      },
+      "column": 2,
+      "isElite": false,
+      "isBoss": false
+    },
+    {
+      "id": 30195,
+      "model": "moster_38_difeiyadaozei",
+      "aliasFromModelId": 0,
+      "mesh": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "components": [
+          {
+            "type": "MeshRenderer",
+            "tree": {
+              "m_SortingOrder": 0
+            }
+          }
+        ]
+      },
+      "skeletonScale": 0.01,
+      "displayHeight": 1.0957919,
+      "text": {
+        "x": 0.0,
+        "y": 1.2999999523162842,
+        "z": 0.0
+      },
+      "center": {
+        "x": 0.0,
+        "y": 0.4950000047683716,
+        "z": 0.0
+      },
+      "foot": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "up": {
+        "x": 0.0,
+        "y": 0.9259999990463257,
+        "z": 0.0
+      },
+      "column": 0,
+      "isElite": true,
+      "isBoss": false
+    },
+    {
+      "id": 30196,
+      "model": "moster_39_difeiyafashi",
+      "aliasFromModelId": 0,
+      "mesh": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "components": [
+          {
+            "type": "MeshRenderer",
+            "tree": {
+              "m_SortingOrder": 0
+            }
+          }
+        ]
+      },
+      "skeletonScale": 0.01,
+      "displayHeight": 1.0248734,
+      "text": {
+        "x": 0.0,
+        "y": 1.2999999523162842,
+        "z": 0.0
+      },
+      "center": {
+        "x": 0.0,
+        "y": 0.4950000047683716,
+        "z": 0.0
+      },
+      "foot": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "up": {
+        "x": 0.0,
+        "y": 0.9259999990463257,
+        "z": 0.0
+      },
+      "column": 1,
+      "isElite": true,
+      "isBoss": false
+    }
+  ],
+  "plays": [
+    {
+      "id": 30049,
+      "cast": "ef_pre_gw_daoguang_01",
+      "hit": "ef_pre_gw_zhua_hit_01",
+      "bullet": ""
+    },
+    {
+      "id": 30024,
+      "cast": "",
+      "hit": "ef_pre_gw_chilun_hit_01",
+      "bullet": "ef_pre_gw_chilun_zd_01"
+    },
+    {
+      "id": 30023,
+      "cast": "",
+      "hit": "ef_pre_gw_chilun_hit_01",
+      "bullet": ""
+    },
+    {
+      "id": 30007,
+      "cast": "ef_pre_gw_daoguang_01",
+      "hit": "ef_pre_gw_daoguang_hit_01",
+      "bullet": ""
+    },
+    {
+      "id": 30008,
+      "cast": "",
+      "hit": "ef_pre_gw_dangong_hit_01",
+      "bullet": "ef_pre_gw_dangong_zd_01"
+    },
+    {
+      "id": 30034,
+      "cast": "",
+      "hit": "ef_pre_gw_daoguang_hit_01",
+      "bullet": ""
+    },
+    {
+      "id": 30035,
+      "cast": "",
+      "hit": "ef_pre_gw_dangong_hit_01",
+      "bullet": "ef_pre_gw_gongjian_zd_01"
+    }
+  ],
+  "imports": [
+    {
+      "path": "Assets/Data/Scenes/Battle/Dependencies/rm3_6610930099619591726.png",
+      "sha256": "71a320a004e8d87be1a18fda9593fb2e5e93845f7fdc1604e4533791254767f2"
+    },
+    {
+      "path": "Assets/Data/Scenes/FirstBattle/moster_53_lang/moster_53_lang.png",
+      "sha256": "5519d11b2b51b537eb69383924fdc91030c647682a0e24b5a6133252f237ccc4"
+    },
+    {
+      "path": "Assets/Data/Scenes/FirstBattle/moster_53_lang/moster_53_lang.atlas.txt",
+      "sha256": "73b533ad8c520176bd0a5d5cfc7133e005ada6a5dacb5970ad089597e78db8e5"
+    },
+    {
+      "path": "Assets/Data/Scenes/FirstBattle/moster_53_lang/moster_53_lang.skel.bytes",
+      "sha256": "70b2bd8e9b74d33a41164b67331333355f891fad0a9282928d2c4ac211ff6639"
+    },
+    {
+      "path": "Assets/Data/Scenes/FirstBattle/moster_9_daocaoren/moster_9_daocaoren.png",
+      "sha256": "ab640f033787bbbb7684f5e1a1e29439627986604d3b1d447bc72c61072ca72b"
+    },
+    {
+      "path": "Assets/Data/Scenes/FirstBattle/moster_9_daocaoren/moster_9_daocaoren.atlas.txt",
+      "sha256": "4e213e1478510e7fd1bda21c456d59fc2ab3acc883f1ca1b05277b1c348c44cc"
+    },
+    {
+      "path": "Assets/Data/Scenes/FirstBattle/moster_9_daocaoren/moster_9_daocaoren.skel.bytes",
+      "sha256": "c7abc98c770221f62280407b4168b1e7a02a22eef5c41fb73c5c7101febfbe56"
+    },
+    {
+      "path": "Assets/Data/Scenes/FirstBattle/moster_26_dongquanmingxiao/moster_26_dongquanmingxiao.png",
+      "sha256": "a6696dd916a7bb068ad22d7f9830953f24ec10e69b58c90c6fcc849990b04fef"
+    },
+    {
+      "path": "Assets/Data/Scenes/FirstBattle/moster_26_dongquanmingxiao/moster_26_dongquanmingxiao.atlas.txt",
+      "sha256": "76c38bbb790122fa1675f49dac35d3faf5c9793fa309be1e13b7d04359b9adb9"
+    },
+    {
+      "path": "Assets/Data/Scenes/FirstBattle/moster_26_dongquanmingxiao/moster_26_dongquanmingxiao.skel.bytes",
+      "sha256": "49a4ddd2bd91a4bd839144e25a456cf83ccf39570ef75763ea20fe1325e1bc2e"
+    },
+    {
+      "path": "Assets/Data/Scenes/FirstBattle/moster_7_goutouren/moster_7_goutouren.png",
+      "sha256": "3b1d73346bf2f49805a7b0c291581df2e2b33d8fb4f5e8ec9b62581b30153ef8"
+    },
+    {
+      "path": "Assets/Data/Scenes/FirstBattle/moster_7_goutouren/moster_7_goutouren.atlas.txt",
+      "sha256": "2977ef6b832412bfe35807bd51c2dcd058ff31213d76764b4949dd7002a6600c"
+    },
+    {
+      "path": "Assets/Data/Scenes/FirstBattle/moster_7_goutouren/moster_7_goutouren.skel.bytes",
+      "sha256": "dff6af1e538faced64555de34e44636dd9ad1bb635c481b99665635342808fa0"
+    },
+    {
+      "path": "Assets/Data/Scenes/FirstBattle/moster_8_goutouren/moster_8_goutouren.png",
+      "sha256": "206271389c7602d5eb14d05c2fd3265b757d0b848d69523448700275a20126e3"
+    },
+    {
+      "path": "Assets/Data/Scenes/FirstBattle/moster_8_goutouren/moster_8_goutouren.atlas.txt",
+      "sha256": "5a03c1c7ecdc3c81f127e126d39112e0c0f61c1236fa2a02837472d9171a9620"
+    },
+    {
+      "path": "Assets/Data/Scenes/FirstBattle/moster_8_goutouren/moster_8_goutouren.skel.bytes",
+      "sha256": "fb5a5f867833e603fc19161ca5f07cce613beaa4a639f2c89ca1ac9c1d14bf1b"
+    },
+    {
+      "path": "Assets/Data/Scenes/FirstBattle/moster_38_difeiyadaozei/moster_38_difeiyadaozei.png",
+      "sha256": "c435a675eb95a598eca52e23cbcf73fa7ed637b51620b4a494c050eb65a897d5"
+    },
+    {
+      "path": "Assets/Data/Scenes/FirstBattle/moster_38_difeiyadaozei/moster_38_difeiyadaozei.atlas.txt",
+      "sha256": "c661ac6c7c754eb1d67bfa031f2ec2bba6e4c735e60190cbf31b2cb016db61bf"
+    },
+    {
+      "path": "Assets/Data/Scenes/FirstBattle/moster_38_difeiyadaozei/moster_38_difeiyadaozei.skel.bytes",
+      "sha256": "1be9cc6f987c1ba3ee86fc551570488582605cb3c8a1057a3b9fd796e4739412"
+    },
+    {
+      "path": "Assets/Data/Scenes/FirstBattle/moster_39_difeiyafashi/moster_39_difeiyafashi.png",
+      "sha256": "70e23d26a406ad71662ac76d7d2f229aafdf9e8161f61c9affb3909bcb9ec565"
+    },
+    {
+      "path": "Assets/Data/Scenes/FirstBattle/moster_39_difeiyafashi/moster_39_difeiyafashi.atlas.txt",
+      "sha256": "8f4c1c5691551be90edb9390a0493958b150fff935265103f827d58d58064a47"
+    },
+    {
+      "path": "Assets/Data/Scenes/FirstBattle/moster_39_difeiyafashi/moster_39_difeiyafashi.skel.bytes",
+      "sha256": "66a85338d6d0e57e12f84a4d832e974abcef9c4f9e1056065fd3b1b395163f4b"
+    },
+    {
+      "path": "Assets/Data/Widgets/Battle/RecoveredSkills/ef_tex_zd_chinun_01.png",
+      "sha256": "faa543e78232b5fff4c3e792885ac2e73c4c6310569b803b2bf9ced7f9e659b0"
+    },
+    {
+      "path": "Assets/Data/Widgets/Battle/RecoveredSkills/ef_tex_mask_12.png",
+      "sha256": "03c4f00861f459be873dc940c2292ff047da4d2c77d49dbdbd2a8b3179dfaf66"
+    },
+    {
+      "path": "Assets/Data/Widgets/Battle/RecoveredSkills/ef_tex_splash_sequence_1x4_01.png",
+      "sha256": "100378d4ec99bc802e6615b8a139804bc17d03750366a98eeb6ebc1ab24c1379"
+    },
+    {
+      "path": "Assets/Data/Widgets/Battle/RecoveredSkills/ef_tex_stone_01.png",
+      "sha256": "82a3d70dcc588fdce82e0ca21a93ae2ab03b0c247603862ea7029eeef102761f"
+    },
+    {
+      "path": "Assets/Data/Widgets/Battle/RecoveredSkills/ef_tex_bullet_08.png",
+      "sha256": "b40dcc415ce41395e332827d5c69155e77963011f37cade958184d2adbd5f05f"
+    }
+  ],
+  "scope": "Static serialized references and source identity only"
+}

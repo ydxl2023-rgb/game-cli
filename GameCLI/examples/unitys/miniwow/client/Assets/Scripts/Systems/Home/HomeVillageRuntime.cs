@@ -135,11 +135,20 @@ public sealed class HomeVillageRuntime
         CancelNavigation();
 
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        tax.StopRoutes(home);
         purchase.Clear(home);
         inn.Clear(home);
         hospital.Clear(home);
         dispatch.Clear(home);
         graveyard.Clear(home);
+    }
+
+    /// <summary>Authenticates a tax arrival against the active scene attachment and its running route.</summary>
+    /// <param name="message">Actual actor and bag reaching the original tax point.</param>
+    /// <returns>Whether this attachment owns that completed route.</returns>
+    public bool OwnsTaxRoute(HomeHeroTaxArrived message)
+    {
+        return ReferenceEquals(tax, message.routeOwner) && tax.HasArrived(message);
     }
 
     /// <summary>Checks the actual inn world attachment without creating a parallel session identity.</summary>

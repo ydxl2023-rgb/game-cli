@@ -39,6 +39,10 @@ def main():
     explore_items |= {item['Id'] for row in explore_levels for item in row['Reward']}
     item_sources = {row['Id']: row for row in json.loads((source_directory/'tbitem.json').read_text())}
     battle_reward_items = {70047}
+    random_ids = {row['TypeEffect']['BattleId'] for row in json.loads((source_directory/'tbadventurerandomevent.json').read_bytes())}
+    dungeon_items = {item['Id'] for row in json.loads((source_directory/'tbbattle.json').read_bytes())
+                     if row['ID'] in random_ids for item in row['RewardPreview']
+                     if item['Num'] > 0 and item_sources[item['Id']]['ItemType']['name'] == 'Material'} | {83009}
     permitted_additions = {
         'HomeBuilding': {60005} | growth_buildings,
         'HomeBuildingLevel': {row['ID'] for row in sanctuary + growth_levels},
@@ -48,7 +52,7 @@ def main():
                                           for index in range(1, len(row['BuildingUpCondition'])+1)}
             | {row['ID']['value']*10+index for row in features if row['ID']['value'] in growth_features
                for index in range(1, len(row['UnlockNeedCondition'])+1)},
-        'HomeBuildingItem': explore_items | battle_reward_items,
+        'HomeBuildingItem': explore_items | battle_reward_items | dungeon_items,
     }
     actual = {}
     for source in manifest['sources']:

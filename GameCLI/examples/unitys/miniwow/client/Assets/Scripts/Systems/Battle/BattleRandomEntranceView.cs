@@ -28,9 +28,13 @@ public sealed class BattleRandomEntranceView : MonoBehaviour
     [SerializeField]
     private Text reward;
 
-    /// <summary>Original MonsterShow models indexed by supported event quality.</summary>
+    /// <summary>Original MonsterShow models paired with each supported battle.</summary>
     [SerializeField]
     private GameObject[] qualityPreviews;
+
+    /// <summary>Original battle identities paired with the installed MonsterShow models.</summary>
+    [SerializeField]
+    private int[] previewStageIds;
 
     /// <summary>Parent Widget-owned original gather intention.</summary>
     private Action gather;
@@ -65,7 +69,7 @@ public sealed class BattleRandomEntranceView : MonoBehaviour
         cost.text = string.Format(CommonText.Get(Config.Excel.TEXT_DUNGEON_COST), source.CostAmount, balance);
         reward.text = CommonText.Get(definition.DescriptionSourceTextID);
         for (int index = 0; index < qualityPreviews.Length; index++)
-            qualityPreviews[index].SetActive(index == source.Quality);
+            qualityPreviews[index].SetActive(previewStageIds[index] == definition.ID);
         gameObject.SetActive(true);
         motion.Play(BattleRandomEntranceAnimationNames.entrance, PlayMode.StopAll);
     }

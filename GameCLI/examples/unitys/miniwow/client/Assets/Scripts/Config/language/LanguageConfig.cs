@@ -6587,6 +6587,1681 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext193620 = 1393219843;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130304-Context-1937-2-0
+        /// 今日 {0}
+        /// </summary>
+        public const int LGCommonTextContext193720 = 1621764988;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130305-Context-1938-2-0
+        /// 历史
+        /// </summary>
+        public const int LGCommonTextContext193820 = 1498421064;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130306-Context-1939-2-0
+        /// 物资×{0}
+        /// </summary>
+        public const int LGCommonTextContext193920 = 1564280488;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130307-Context-1940-2-0
+        /// 已领取税金 {0}
+        /// </summary>
+        public const int LGCommonTextContext194020 = 1798836257;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130308-Context-1941-2-0
+        /// 可领取税金 {0}
+        /// </summary>
+        public const int LGCommonTextContext194120 = 989450865;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130309-Context-1942-2-0
+        /// 副本搜索
+        /// </summary>
+        public const int LGCommonTextContext194220 = 1067448845;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130311-Context-1944-2-0
+        /// 下次自动刷新: {0}
+        /// </summary>
+        public const int LGCommonTextContext194420 = 130469176;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130312-Context-1945-2-0
+        /// 集结完成，请出发！
+        /// </summary>
+        public const int LGCommonTextContext194520 = 797090728;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130313-Context-1946-2-0
+        /// 暂无可替换的事件
+        /// </summary>
+        public const int LGCommonTextContext194620 = 1417609492;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130314-Context-1947-2-0
+        /// 副本随机券不足
+        /// </summary>
+        public const int LGCommonTextContext194720 = 154738460;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130317-Context-1950-2-0
+        /// 探索事件奖励：永恒晶钻×20、Res_Coin×500（胜利后手动领取）
+        /// </summary>
+        public const int LGCommonTextContext195020 = 657411943;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130320-Context-1953-2-0
+        /// 探索事件奖励：永恒晶钻×40、Res_Coin×1000（胜利后手动领取）
+        /// </summary>
+        public const int LGCommonTextContext195320 = 605559040;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130321-Context-1954-2-0
+        /// 黑嚎兽栏-地狱
+        /// </summary>
+        public const int LGCommonTextContext195420 = 44655484;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130322-Context-1955-2-0
+        /// 探索事件奖励：永恒晶钻×60、Res_Coin×2000（胜利后手动领取）
+        /// </summary>
+        public const int LGCommonTextContext195520 = 373669756;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130323-Context-1956-2-0
+        /// 赤巾矿窟-普通
+        /// </summary>
+        public const int LGCommonTextContext195620 = 118748048;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130326-Context-1959-2-0
+        /// 赤巾矿窟-困难
+        /// </summary>
+        public const int LGCommonTextContext195920 = 544805068;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130328-Context-1961-2-0
+        /// 赤巾矿窟-地狱
+        /// </summary>
+        public const int LGCommonTextContext196120 = 573113385;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130330-Context-1963-2-0
+        /// 致命藏宝洞-紫
+        /// </summary>
+        public const int LGCommonTextContext196320 = 1761069384;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130331-Context-1964-2-0
+        /// 探索事件奖励：永恒晶钻×20、铜锭×20、宁神花×20、美味小鱼×20（胜利后手动领取）
+        /// </summary>
+        public const int LGCommonTextContext196420 = 1379199604;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130332-Context-1965-2-0
+        /// 幽鳞水窟-普通
+        /// </summary>
+        public const int LGCommonTextContext196520 = 236650316;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130335-Context-1968-2-0
+        /// 幽鳞水窟-困难
+        /// </summary>
+        public const int LGCommonTextContext196820 = 1467670924;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130337-Context-1970-2-0
+        /// 幽鳞水窟-地狱
+        /// </summary>
+        public const int LGCommonTextContext197020 = 272612739;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130339-Context-1972-2-0
+        /// 月影藏宝洞-紫
+        /// </summary>
+        public const int LGCommonTextContext197220 = 377801231;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130341-Context-1974-2-0
+        /// 月影藏宝洞-橙
+        /// </summary>
+        public const int LGCommonTextContext197420 = 360397080;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130342-Context-1975-2-0
+        /// 探索事件奖励：永恒晶钻×40、铜锭×20、宁神花×20、美味小鱼×20（胜利后手动领取）
+        /// </summary>
+        public const int LGCommonTextContext197520 = 1862946992;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130343-Context-1976-2-0
+        /// 巨骨兽栏-普通
+        /// </summary>
+        public const int LGCommonTextContext197620 = 1624798620;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130346-Context-1979-2-0
+        /// 巨骨兽栏-困难
+        /// </summary>
+        public const int LGCommonTextContext197920 = 714797600;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130348-Context-1981-2-0
+        /// 巨骨兽栏-地狱
+        /// </summary>
+        public const int LGCommonTextContext198120 = 1135117153;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130350-Context-1983-2-0
+        /// 巨骸藏宝洞-紫
+        /// </summary>
+        public const int LGCommonTextContext198320 = 879532484;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130351-Context-1984-2-0
+        /// 探索事件奖励：永恒晶钻×20、银锭×20、银叶草×20、夜鳞鲷鱼×20（胜利后手动领取）
+        /// </summary>
+        public const int LGCommonTextContext198420 = 910869928;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130352-Context-1985-2-0
+        /// 巨骸藏宝洞-橙
+        /// </summary>
+        public const int LGCommonTextContext198520 = 1888711296;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130353-Context-1986-2-0
+        /// 探索事件奖励：永恒晶钻×40、银锭×20、银叶草×20、夜鳞鲷鱼×20（胜利后手动领取）
+        /// </summary>
+        public const int LGCommonTextContext198620 = 1631615300;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130354-Context-1987-2-0
+        /// 血烛墓堂-普通
+        /// </summary>
+        public const int LGCommonTextContext198720 = 1173120116;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130357-Context-1990-2-0
+        /// 血烛墓堂-困难
+        /// </summary>
+        public const int LGCommonTextContext199020 = 1107333879;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130359-Context-1992-2-0
+        /// 血烛墓堂-地狱
+        /// </summary>
+        public const int LGCommonTextContext199220 = 1874808539;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130361-Context-1994-2-0
+        /// 血色藏宝洞-紫
+        /// </summary>
+        public const int LGCommonTextContext199420 = 241079044;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130363-Context-1996-2-0
+        /// 血色藏宝洞-橙
+        /// </summary>
+        public const int LGCommonTextContext199620 = 1152874072;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130365-Context-1998-2-0
+        /// 骨焰熔窟-普通
+        /// </summary>
+        public const int LGCommonTextContext199820 = 2031485364;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130368-Context-2001-2-0
+        /// 骨焰熔窟-困难
+        /// </summary>
+        public const int LGCommonTextContext200120 = 1224782627;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130370-Context-2003-2-0
+        /// 骨焰熔窟-地狱
+        /// </summary>
+        public const int LGCommonTextContext200320 = 1309252162;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130372-Context-2005-2-0
+        /// 焚骨藏宝洞-紫
+        /// </summary>
+        public const int LGCommonTextContext200520 = 1078510122;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130374-Context-2007-2-0
+        /// 焚骨藏宝洞-橙
+        /// </summary>
+        public const int LGCommonTextContext200720 = 555620122;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130376-Context-2009-2-0
+        /// 风暴藏宝洞-白
+        /// </summary>
+        public const int LGCommonTextContext200920 = 242627090;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130377-Context-2010-2-0
+        /// 无额外事件奖励
+        /// </summary>
+        public const int LGCommonTextContext201020 = 368960973;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130379-Context-2012-2-0
+        /// 风暴藏宝洞-绿
+        /// </summary>
+        public const int LGCommonTextContext201220 = 345053653;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130381-Context-2014-2-0
+        /// 风暴藏宝洞-蓝
+        /// </summary>
+        public const int LGCommonTextContext201420 = 1930492942;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130383-Context-2016-2-0
+        /// 风暴藏宝洞-紫
+        /// </summary>
+        public const int LGCommonTextContext201620 = 422216278;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130385-Context-2018-2-0
+        /// 风暴藏宝洞-橙
+        /// </summary>
+        public const int LGCommonTextContext201820 = 1579712814;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130387-Context-2020-2-0
+        /// 风暴藏宝洞-强化
+        /// </summary>
+        public const int LGCommonTextContext202020 = 173333247;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130395-Context-2028-2-0
+        /// 风暴藏宝洞-图纸
+        /// </summary>
+        public const int LGCommonTextContext202820 = 198337458;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130401-Context-2034-2-0
+        /// 风暴藏宝洞-结晶
+        /// </summary>
+        public const int LGCommonTextContext203420 = 576097251;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130405-Context-2038-2-0
+        /// 赤沙藏宝洞-白
+        /// </summary>
+        public const int LGCommonTextContext203820 = 112604971;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130408-Context-2041-2-0
+        /// 赤沙藏宝洞-绿
+        /// </summary>
+        public const int LGCommonTextContext204120 = 87159846;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130410-Context-2043-2-0
+        /// 赤沙藏宝洞-蓝
+        /// </summary>
+        public const int LGCommonTextContext204320 = 57829631;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130412-Context-2045-2-0
+        /// 赤沙藏宝洞-紫
+        /// </summary>
+        public const int LGCommonTextContext204520 = 1053924499;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130414-Context-2047-2-0
+        /// 赤沙藏宝洞-橙
+        /// </summary>
+        public const int LGCommonTextContext204720 = 597262519;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130416-Context-2049-2-0
+        /// 赤沙藏宝洞-强化
+        /// </summary>
+        public const int LGCommonTextContext204920 = 704387715;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130424-Context-2057-2-0
+        /// 赤沙藏宝洞-图纸
+        /// </summary>
+        public const int LGCommonTextContext205720 = 2137805339;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130430-Context-2063-2-0
+        /// 赤沙藏宝洞-结晶
+        /// </summary>
+        public const int LGCommonTextContext206320 = 433652499;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130434-Context-2067-2-0
+        /// 冰霜藏宝洞-白
+        /// </summary>
+        public const int LGCommonTextContext206720 = 1655915427;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130437-Context-2070-2-0
+        /// 冰霜藏宝洞-绿
+        /// </summary>
+        public const int LGCommonTextContext207020 = 466389820;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130439-Context-2072-2-0
+        /// 冰霜藏宝洞-蓝
+        /// </summary>
+        public const int LGCommonTextContext207220 = 1443823816;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130441-Context-2074-2-0
+        /// 冰霜藏宝洞-紫
+        /// </summary>
+        public const int LGCommonTextContext207420 = 632118595;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130443-Context-2076-2-0
+        /// 冰霜藏宝洞-橙
+        /// </summary>
+        public const int LGCommonTextContext207620 = 431769351;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130445-Context-2078-2-0
+        /// 冰霜藏宝洞-强化
+        /// </summary>
+        public const int LGCommonTextContext207820 = 720199867;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130453-Context-2086-2-0
+        /// 冰霜藏宝洞-图纸
+        /// </summary>
+        public const int LGCommonTextContext208620 = 115943575;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130459-Context-2092-2-0
+        /// 冰霜藏宝洞-结晶
+        /// </summary>
+        public const int LGCommonTextContext209220 = 784239740;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130463-Context-2096-2-0
+        /// 巨魔藏宝洞-白
+        /// </summary>
+        public const int LGCommonTextContext209620 = 432777315;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130466-Context-2099-2-0
+        /// 巨魔藏宝洞-绿
+        /// </summary>
+        public const int LGCommonTextContext209920 = 267219863;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130468-Context-2101-2-0
+        /// 巨魔藏宝洞-蓝
+        /// </summary>
+        public const int LGCommonTextContext210120 = 1984297139;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130470-Context-2103-2-0
+        /// 巨魔藏宝洞-紫
+        /// </summary>
+        public const int LGCommonTextContext210320 = 1093040442;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130472-Context-2105-2-0
+        /// 巨魔藏宝洞-橙
+        /// </summary>
+        public const int LGCommonTextContext210520 = 388173142;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130474-Context-2107-2-0
+        /// 巨魔藏宝洞-强化
+        /// </summary>
+        public const int LGCommonTextContext210720 = 995288386;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130482-Context-2115-2-0
+        /// 巨魔藏宝洞-图纸
+        /// </summary>
+        public const int LGCommonTextContext211520 = 1183146110;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130488-Context-2121-2-0
+        /// 巨魔藏宝洞-结晶
+        /// </summary>
+        public const int LGCommonTextContext212120 = 1276953387;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130492-Context-2125-2-0
+        /// 月影藏宝洞-白
+        /// </summary>
+        public const int LGCommonTextContext212520 = 1603907986;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130495-Context-2128-2-0
+        /// 月影藏宝洞-绿
+        /// </summary>
+        public const int LGCommonTextContext212820 = 94100574;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130497-Context-2130-2-0
+        /// 月影藏宝洞-蓝
+        /// </summary>
+        public const int LGCommonTextContext213020 = 1101598009;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130503-Context-2136-2-0
+        /// 月影藏宝洞-强化
+        /// </summary>
+        public const int LGCommonTextContext213620 = 1924338673;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130511-Context-2144-2-0
+        /// 月影藏宝洞-图纸
+        /// </summary>
+        public const int LGCommonTextContext214420 = 878076045;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130517-Context-2150-2-0
+        /// 月影藏宝洞-结晶
+        /// </summary>
+        public const int LGCommonTextContext215020 = 721074186;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130521-Context-2154-2-0
+        /// 断矛藏宝洞-白
+        /// </summary>
+        public const int LGCommonTextContext215420 = 5924253;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130524-Context-2157-2-0
+        /// 断矛藏宝洞-绿
+        /// </summary>
+        public const int LGCommonTextContext215720 = 1301073593;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130526-Context-2159-2-0
+        /// 断矛藏宝洞-蓝
+        /// </summary>
+        public const int LGCommonTextContext215920 = 229091489;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130528-Context-2161-2-0
+        /// 断矛藏宝洞-紫
+        /// </summary>
+        public const int LGCommonTextContext216120 = 1429548284;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130531-Context-2164-2-0
+        /// 断矛藏宝洞-橙
+        /// </summary>
+        public const int LGCommonTextContext216420 = 1747788761;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130533-Context-2166-2-0
+        /// 断矛藏宝洞-强化
+        /// </summary>
+        public const int LGCommonTextContext216620 = 1290425609;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130541-Context-2174-2-0
+        /// 断矛藏宝洞-图纸
+        /// </summary>
+        public const int LGCommonTextContext217420 = 1035676153;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130547-Context-2180-2-0
+        /// 断矛藏宝洞-结晶
+        /// </summary>
+        public const int LGCommonTextContext218020 = 667611960;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130551-Context-2184-2-0
+        /// 黑铁藏宝洞-白
+        /// </summary>
+        public const int LGCommonTextContext218420 = 426385125;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130554-Context-2187-2-0
+        /// 黑铁藏宝洞-绿
+        /// </summary>
+        public const int LGCommonTextContext218720 = 1367722441;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130556-Context-2189-2-0
+        /// 黑铁藏宝洞-蓝
+        /// </summary>
+        public const int LGCommonTextContext218920 = 543159257;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130558-Context-2191-2-0
+        /// 黑铁藏宝洞-紫
+        /// </summary>
+        public const int LGCommonTextContext219120 = 1405540602;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130561-Context-2194-2-0
+        /// 黑铁藏宝洞-橙
+        /// </summary>
+        public const int LGCommonTextContext219420 = 519183989;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130563-Context-2196-2-0
+        /// 黑铁藏宝洞-强化
+        /// </summary>
+        public const int LGCommonTextContext219620 = 869308317;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130571-Context-2204-2-0
+        /// 黑铁藏宝洞-图纸
+        /// </summary>
+        public const int LGCommonTextContext220420 = 815166214;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130577-Context-2210-2-0
+        /// 黑铁藏宝洞-结晶
+        /// </summary>
+        public const int LGCommonTextContext221020 = 82276901;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130581-Context-2214-2-0
+        /// 迷雾藏宝洞-白
+        /// </summary>
+        public const int LGCommonTextContext221420 = 1548511990;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130584-Context-2217-2-0
+        /// 迷雾藏宝洞-绿
+        /// </summary>
+        public const int LGCommonTextContext221720 = 1996556334;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130586-Context-2219-2-0
+        /// 迷雾藏宝洞-蓝
+        /// </summary>
+        public const int LGCommonTextContext221920 = 578012950;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130588-Context-2221-2-0
+        /// 迷雾藏宝洞-紫
+        /// </summary>
+        public const int LGCommonTextContext222120 = 1606481543;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130591-Context-2224-2-0
+        /// 迷雾藏宝洞-橙
+        /// </summary>
+        public const int LGCommonTextContext222420 = 1810091330;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130593-Context-2226-2-0
+        /// 迷雾藏宝洞-强化
+        /// </summary>
+        public const int LGCommonTextContext222620 = 625683050;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130601-Context-2234-2-0
+        /// 迷雾藏宝洞-图纸
+        /// </summary>
+        public const int LGCommonTextContext223420 = 1374946883;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130607-Context-2240-2-0
+        /// 迷雾藏宝洞-结晶
+        /// </summary>
+        public const int LGCommonTextContext224020 = 1260934310;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130611-Context-2244-2-0
+        /// 龙骨藏宝洞-白
+        /// </summary>
+        public const int LGCommonTextContext224420 = 1615675627;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130613-Context-2246-2-0
+        /// 龙骨藏宝洞-绿
+        /// </summary>
+        public const int LGCommonTextContext224620 = 381038023;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130615-Context-2248-2-0
+        /// 龙骨藏宝洞-蓝
+        /// </summary>
+        public const int LGCommonTextContext224820 = 190023603;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130617-Context-2250-2-0
+        /// 龙骨藏宝洞-紫
+        /// </summary>
+        public const int LGCommonTextContext225020 = 1291239464;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130619-Context-2252-2-0
+        /// 龙骨藏宝洞-橙
+        /// </summary>
+        public const int LGCommonTextContext225220 = 589681820;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130621-Context-2254-2-0
+        /// 龙骨藏宝洞-强化
+        /// </summary>
+        public const int LGCommonTextContext225420 = 914430031;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130629-Context-2262-2-0
+        /// 龙骨藏宝洞-图纸
+        /// </summary>
+        public const int LGCommonTextContext226220 = 1036102146;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130635-Context-2268-2-0
+        /// 龙骨藏宝洞-结晶
+        /// </summary>
+        public const int LGCommonTextContext226820 = 1695059511;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130667-Context-2300-2-0
+        /// 熔火藏宝洞-白
+        /// </summary>
+        public const int LGCommonTextContext230020 = 1568517975;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130669-Context-2302-2-0
+        /// 熔火藏宝洞-绿
+        /// </summary>
+        public const int LGCommonTextContext230220 = 1698294643;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130671-Context-2304-2-0
+        /// 熔火藏宝洞-蓝
+        /// </summary>
+        public const int LGCommonTextContext230420 = 981091202;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130673-Context-2306-2-0
+        /// 熔火藏宝洞-紫
+        /// </summary>
+        public const int LGCommonTextContext230620 = 908006206;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130675-Context-2308-2-0
+        /// 熔火藏宝洞-橙
+        /// </summary>
+        public const int LGCommonTextContext230820 = 897803922;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130677-Context-2310-2-0
+        /// 熔火藏宝洞-强化
+        /// </summary>
+        public const int LGCommonTextContext231020 = 593388181;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130685-Context-2318-2-0
+        /// 熔火藏宝洞-图纸
+        /// </summary>
+        public const int LGCommonTextContext231820 = 937781658;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130691-Context-2324-2-0
+        /// 熔火藏宝洞-结晶
+        /// </summary>
+        public const int LGCommonTextContext232420 = 1701015158;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130695-Context-2328-2-0
+        /// 永夜藏宝洞-白
+        /// </summary>
+        public const int LGCommonTextContext232820 = 1653566134;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130698-Context-2331-2-0
+        /// 永夜藏宝洞-绿
+        /// </summary>
+        public const int LGCommonTextContext233120 = 1854218317;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130700-Context-2333-2-0
+        /// 永夜藏宝洞-蓝
+        /// </summary>
+        public const int LGCommonTextContext233320 = 89615549;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130702-Context-2335-2-0
+        /// 永夜藏宝洞-紫
+        /// </summary>
+        public const int LGCommonTextContext233520 = 787313613;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130705-Context-2338-2-0
+        /// 永夜藏宝洞-橙
+        /// </summary>
+        public const int LGCommonTextContext233820 = 1985034349;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130707-Context-2340-2-0
+        /// 永夜藏宝洞-强化
+        /// </summary>
+        public const int LGCommonTextContext234020 = 431993260;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130715-Context-2348-2-0
+        /// 永夜藏宝洞-图纸
+        /// </summary>
+        public const int LGCommonTextContext234820 = 400510345;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130721-Context-2354-2-0
+        /// 永夜藏宝洞-结晶
+        /// </summary>
+        public const int LGCommonTextContext235420 = 97419905;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130725-Context-2358-2-0
+        /// 星陨藏宝洞-白
+        /// </summary>
+        public const int LGCommonTextContext235820 = 2076487649;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130728-Context-2361-2-0
+        /// 星陨藏宝洞-绿
+        /// </summary>
+        public const int LGCommonTextContext236120 = 1333191980;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130730-Context-2363-2-0
+        /// 星陨藏宝洞-蓝
+        /// </summary>
+        public const int LGCommonTextContext236320 = 1649128509;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130732-Context-2365-2-0
+        /// 星陨藏宝洞-紫
+        /// </summary>
+        public const int LGCommonTextContext236520 = 1110302637;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130735-Context-2368-2-0
+        /// 星陨藏宝洞-橙
+        /// </summary>
+        public const int LGCommonTextContext236820 = 515422029;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130737-Context-2370-2-0
+        /// 星陨藏宝洞-强化
+        /// </summary>
+        public const int LGCommonTextContext237020 = 1298721322;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130745-Context-2378-2-0
+        /// 星陨藏宝洞-图纸
+        /// </summary>
+        public const int LGCommonTextContext237820 = 738068853;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130751-Context-2384-2-0
+        /// 星陨藏宝洞-结晶
+        /// </summary>
+        public const int LGCommonTextContext238420 = 2128551433;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130755-Context-2388-2-0
+        /// 世界藏宝洞-白
+        /// </summary>
+        public const int LGCommonTextContext238820 = 644236921;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130758-Context-2391-2-0
+        /// 世界藏宝洞-绿
+        /// </summary>
+        public const int LGCommonTextContext239120 = 855725898;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130760-Context-2393-2-0
+        /// 世界藏宝洞-蓝
+        /// </summary>
+        public const int LGCommonTextContext239320 = 7024089;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130762-Context-2395-2-0
+        /// 世界藏宝洞-紫
+        /// </summary>
+        public const int LGCommonTextContext239520 = 560991697;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130765-Context-2398-2-0
+        /// 世界藏宝洞-橙
+        /// </summary>
+        public const int LGCommonTextContext239820 = 232442689;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130767-Context-2400-2-0
+        /// 世界藏宝洞-强化
+        /// </summary>
+        public const int LGCommonTextContext240020 = 1694271023;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130775-Context-2408-2-0
+        /// 世界藏宝洞-图纸
+        /// </summary>
+        public const int LGCommonTextContext240820 = 407064718;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130781-Context-2414-2-0
+        /// 世界藏宝洞-结晶
+        /// </summary>
+        public const int LGCommonTextContext241420 = 1183098966;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130789-Context-2422-2-0
+        /// 轻羽毛
+        /// </summary>
+        public const int LGCommonTextContext242220 = 630281159;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130790-Context-2423-2-0
+        /// 打造10级白品防具的材料，取自平原飞行生物的羽翼，轻盈且韧性十足，处理后嵌入防具内层，能减轻装备重量，提升穿戴透气性。
+        /// </summary>
+        public const int LGCommonTextContext242320 = 1866461102;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130791-Context-2424-2-0
+        /// 蛛魔之眼
+        /// </summary>
+        public const int LGCommonTextContext242420 = 271266114;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130792-Context-2425-2-0
+        /// 打造10级白品饰品的材料，低阶蛛魔的核心器官，保留着微弱感知能力，打磨后制成饰品，可让佩戴者对周围危险产生轻微警觉。
+        /// </summary>
+        public const int LGCommonTextContext242520 = 1788635054;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130795-Context-2428-2-0
+        /// 熔火护甲片
+        /// </summary>
+        public const int LGCommonTextContext242820 = 1317179210;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130796-Context-2429-2-0
+        /// 打造10级绿品防具的材料，采用火山附近耐热矿石锻造，具备基础防火性能，适合应对火焰环境，为冒险者提供基础防护。
+        /// </summary>
+        public const int LGCommonTextContext242920 = 2013530270;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130797-Context-2430-2-0
+        /// 冰刺剑饰
+        /// </summary>
+        public const int LGCommonTextContext243020 = 401007601;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130798-Context-2431-2-0
+        /// 打造10级绿品饰品的材料，采自诺森德冰冠冰川冰鳞尖鳍鱼脊鳞，经符文锻铸凝霜寒之气，是北境行者珍视的稀有饰件。
+        /// </summary>
+        public const int LGCommonTextContext243120 = 537377713;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130799-Context-2432-2-0
+        /// 重型兽爪
+        /// </summary>
+        public const int LGCommonTextContext243220 = 1411345937;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130800-Context-2433-2-0
+        /// 打造10级蓝品武器的材料，高阶猛兽的粗壮利爪，带有天然纹路，需击败强力野兽才能获取，成品锋利度远超普通装备。
+        /// </summary>
+        public const int LGCommonTextContext243320 = 1251632791;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130801-Context-2434-2-0
+        /// 幽影羽毛
+        /// </summary>
+        public const int LGCommonTextContext243420 = 1297636339;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130802-Context-2435-2-0
+        /// 打造10级蓝品防具的材料，产自暗影森林的夜行飞鸟羽毛，蕴含微弱暗影能量，制成的防具能提升使用者隐蔽性，不易被敌人察觉。
+        /// </summary>
+        public const int LGCommonTextContext243520 = 2099717739;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130803-Context-2436-2-0
+        /// 火焰之心
+        /// </summary>
+        public const int LGCommonTextContext243620 = 613105647;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130804-Context-2437-2-0
+        /// 打造10级蓝品饰品的材料，火山深处诞生的火焰结晶，散发恒定温热，制成的饰品可抵御低温，还能轻微提升火焰抗性。
+        /// </summary>
+        public const int LGCommonTextContext243720 = 1095719191;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130807-Context-2440-2-0
+        /// 水晶蜥蜴的脊骨
+        /// </summary>
+        public const int LGCommonTextContext244020 = 1322994918;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130808-Context-2441-2-0
+        /// 打造20级白品武器的材料，水晶蜥蜴钙化后的半透明脊骨，内部能量可增强武器穿刺力。
+        /// </summary>
+        public const int LGCommonTextContext244120 = 1119521006;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130809-Context-2442-2-0
+        /// 裂羽鳞片
+        /// </summary>
+        public const int LGCommonTextContext244220 = 950119602;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130810-Context-2443-2-0
+        /// 打造20级白品防具的材料，沼泽飞蜥带天然裂纹的鳞片，能分散冲击力，加工后嵌入防具，可显著提升装备抗冲击能力，应对中阶魔物攻击。
+        /// </summary>
+        public const int LGCommonTextContext244320 = 2013612031;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130811-Context-2444-2-0
+        /// 安瑟瑞尔花
+        /// </summary>
+        public const int LGCommonTextContext244420 = 2053327579;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130812-Context-2445-2-0
+        /// 打造20级白品饰品的材料，静谧林地的珍稀花卉，花瓣散发安神香气，晒干研磨后融入饰品，能帮助佩戴者平复情绪，抵御轻微精神干扰。
+        /// </summary>
+        public const int LGCommonTextContext244520 = 1977613091;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130813-Context-2446-2-0
+        /// 带角骷髅头
+        /// </summary>
+        public const int LGCommonTextContext244620 = 408182887;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130814-Context-2447-2-0
+        /// 打造20级绿品武器的材料，低阶亡灵生物的带角颅骨，尖角坚硬异常，用于武器的装饰与配重，既能增强威力，又能威慑普通魔物。
+        /// </summary>
+        public const int LGCommonTextContext244720 = 592546887;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130815-Context-2448-2-0
+        /// 龟壳
+        /// </summary>
+        public const int LGCommonTextContext244820 = 1569112235;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130816-Context-2449-2-0
+        /// 打造20级绿品防具的材料，深水巨龟的龟甲经处理后坚硬轻便，尤其适合盾牌与胸甲制作。
+        /// </summary>
+        public const int LGCommonTextContext244920 = 1066867363;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130817-Context-2450-2-0
+        /// 黄金矿石
+        /// </summary>
+        public const int LGCommonTextContext245020 = 399724048;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130818-Context-2451-2-0
+        /// 打造20级绿品饰品的材料，产自金矿脉的天然矿石，蕴含微量金属能量，打磨抛光后制成饰品，不仅外观华贵，还能小幅提升佩戴者的体质。
+        /// </summary>
+        public const int LGCommonTextContext245120 = 226699532;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130819-Context-2452-2-0
+        /// 巨型兽爪
+        /// </summary>
+        public const int LGCommonTextContext245220 = 980955420;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130820-Context-2453-2-0
+        /// 打造20级蓝品武器的材料，巨型野兽的锋利爪刃，比普通兽爪更具破坏力，能对敌人造成重创。
+        /// </summary>
+        public const int LGCommonTextContext245320 = 932924187;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130821-Context-2454-2-0
+        /// 厚毛皮
+        /// </summary>
+        public const int LGCommonTextContext245420 = 420878751;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130822-Context-2455-2-0
+        /// 打造20级蓝品防具的材料，厚皮野兽的致密毛皮，经鞣制后兼具保暖与防护性能，适合寒冷地区探险使用。
+        /// </summary>
+        public const int LGCommonTextContext245520 = 74198135;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130823-Context-2456-2-0
+        /// 黑莲花
+        /// </summary>
+        public const int LGCommonTextContext245620 = 1130057051;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130824-Context-2457-2-0
+        /// 打造20级蓝品饰品的材料，生长在阴暗山谷的珍稀花朵，花瓣呈墨色，蕴含微弱暗影能量，制成饰品后可提升佩戴者的潜行能力。
+        /// </summary>
+        public const int LGCommonTextContext245720 = 818266611;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130825-Context-2458-2-0
+        /// 断裂的英雄之剑
+        /// </summary>
+        public const int LGCommonTextContext245820 = 1632595295;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130826-Context-2459-2-0
+        /// 打造20级紫品武器的材料，远古英雄断裂的佩剑残片，残留着微弱的神圣能量，需通过秘境探索获取。
+        /// </summary>
+        public const int LGCommonTextContext245920 = 906646711;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130827-Context-2460-2-0
+        /// 熟化厚毛皮
+        /// </summary>
+        public const int LGCommonTextContext246020 = 1663436886;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130828-Context-2461-2-0
+        /// 打造20级紫品防具的材料，高阶野兽毛皮经特殊工艺熟化而成，质地柔软且防御性极强，成品防护效果远超普通皮甲。
+        /// </summary>
+        public const int LGCommonTextContext246120 = 954766462;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130829-Context-2462-2-0
+        /// 诺兹多姆的徽记
+        /// </summary>
+        public const int LGCommonTextContext246220 = 710849442;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130830-Context-2463-2-0
+        /// 打造20级紫品饰品的材料，传说中守护时光的巨龙留下的徽记碎片，蕴含微弱的时间能量，需在古老遗迹中探寻。
+        /// </summary>
+        public const int LGCommonTextContext246320 = 1829178947;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130833-Context-2466-2-0
+        /// 硬化兽角
+        /// </summary>
+        public const int LGCommonTextContext246620 = 439639179;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130834-Context-2467-2-0
+        /// 打造30级白品武器的材料，高阶野兽经过千锤百炼的硬化兽角，坚硬如铁且锋利无比，能轻易撕裂魔物护甲。
+        /// </summary>
+        public const int LGCommonTextContext246720 = 1983110179;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130835-Context-2468-2-0
+        /// 战熊皮
+        /// </summary>
+        public const int LGCommonTextContext246820 = 1526691455;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130836-Context-2469-2-0
+        /// 打造30级白品防具的材料，产自北方冰原战熊的厚实皮毛，经鞣制后兼具保暖与防护性能，适合极寒地区探险。
+        /// </summary>
+        public const int LGCommonTextContext246920 = 1908110591;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130837-Context-2470-2-0
+        /// 翡翠徽记
+        /// </summary>
+        public const int LGCommonTextContext247020 = 1987324812;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130838-Context-2471-2-0
+        /// 打造30级白品饰品的材料，由高品质翡翠雕琢而成的徽记，蕴含自然能量，能提升佩戴者与自然的亲和力，小幅恢复体力。
+        /// </summary>
+        public const int LGCommonTextContext247120 = 398860864;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130839-Context-2472-2-0
+        /// 巨魔战鼓
+        /// </summary>
+        public const int LGCommonTextContext247220 = 1901208112;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130840-Context-2473-2-0
+        /// 打造30级绿品武器的材料，巨魔部落传承的古老战鼓碎片，蕴含野性的力量，能增强武器的震慑效果。
+        /// </summary>
+        public const int LGCommonTextContext247320 = 1080968487;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130841-Context-2474-2-0
+        /// 坚固的骸骨
+        /// </summary>
+        public const int LGCommonTextContext247420 = 817779443;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130842-Context-2475-2-0
+        /// 打造30级绿品防具的材料，远古巨兽遗留的坚固骸骨，质地坚硬且重量较轻，能有效抵御利刃与钝器的攻击。
+        /// </summary>
+        public const int LGCommonTextContext247520 = 2026787523;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130843-Context-2476-2-0
+        /// 弧光金币
+        /// </summary>
+        public const int LGCommonTextContext247620 = 249385031;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130844-Context-2477-2-0
+        /// 打造30级绿品饰品的材料，由弧光矿石锻造而成的金币，蕴含微弱的雷电能量，制成饰品后可提升佩戴者的雷电抗性，还能在黑暗中发出微光。
+        /// </summary>
+        public const int LGCommonTextContext247720 = 1203980951;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130845-Context-2478-2-0
+        /// 箭矢残片
+        /// </summary>
+        public const int LGCommonTextContext247820 = 1845623899;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130846-Context-2479-2-0
+        /// 打造30级蓝品武器的材料，远古箭矢残留的金属残片，经过岁月洗礼依然锋利，能提升箭矢的穿透力。
+        /// </summary>
+        public const int LGCommonTextContext247920 = 1603035115;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130847-Context-2480-2-0
+        /// 恶魔布
+        /// </summary>
+        public const int LGCommonTextContext248020 = 1419805878;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130848-Context-2481-2-0
+        /// 打造30级蓝品防具的材料，产自深渊恶魔的致密布料，蕴含微弱的暗影能量，能提升防具的魔法抗性。
+        /// </summary>
+        public const int LGCommonTextContext248120 = 1367453526;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130849-Context-2482-2-0
+        /// 符文铜棒
+        /// </summary>
+        public const int LGCommonTextContext248220 = 1310020458;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130850-Context-2483-2-0
+        /// 打造30级蓝品饰品的材料，由铜棒与符文铭刻而成的道具，蕴含魔法能量，能为饰品附加基础的魔法效果。
+        /// </summary>
+        public const int LGCommonTextContext248320 = 1748559887;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130851-Context-2484-2-0
+        /// 霜狼战旗
+        /// </summary>
+        public const int LGCommonTextContext248420 = 1212330923;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130852-Context-2485-2-0
+        /// 打造30级紫品武器的材料，霜狼部落的神圣战旗碎片，蕴含冰霜与野性的双重能量，需在霜狼圣地中探寻。
+        /// </summary>
+        public const int LGCommonTextContext248520 = 1506368411;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130853-Context-2486-2-0
+        /// 坚韧魔骨
+        /// </summary>
+        public const int LGCommonTextContext248620 = 1423834735;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130854-Context-2487-2-0
+        /// 打造30级紫品防具的材料，由魔物骨骼经魔法强化而成的坚韧魔骨，质地坚硬且韧性十足，成品防御效果卓越。
+        /// </summary>
+        public const int LGCommonTextContext248720 = 804566103;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130855-Context-2488-2-0
+        /// 符文银棒
+        /// </summary>
+        public const int LGCommonTextContext248820 = 1437226139;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130856-Context-2489-2-0
+        /// 打造30级紫品饰品的材料，由银棒与高阶符文铭刻而成的道具，蕴含强大的魔法能量，能为饰品附加强力魔法效果。
+        /// </summary>
+        public const int LGCommonTextContext248920 = 199322571;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130857-Context-2490-2-0
+        /// 猎头者的图腾
+        /// </summary>
+        public const int LGCommonTextContext249020 = 764922744;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130858-Context-2491-2-0
+        /// 打造30级橙品武器的材料，猎头者部落传承的古老图腾碎片，蕴含蛮荒的力量，需击败猎头者首领才能获取。
+        /// </summary>
+        public const int LGCommonTextContext249120 = 609332284;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130859-Context-2492-2-0
+        /// 灵纹布卷
+        /// </summary>
+        public const int LGCommonTextContext249220 = 901037484;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130860-Context-2493-2-0
+        /// 打造30级橙品防具的材料，由灵纹布缝制而成的布卷，蕴含强大的魔法能量，成品魔法抗性远超普通装备。
+        /// </summary>
+        public const int LGCommonTextContext249320 = 900494227;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130861-Context-2494-2-0
+        /// 巨型獠牙
+        /// </summary>
+        public const int LGCommonTextContext249420 = 446404407;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130862-Context-2495-2-0
+        /// 打造30级橙品饰品的材料，巨型猛兽遗留的锋利獠牙，经过岁月洗礼依然尖锐，需击败巨型猛兽才能获取。
+        /// </summary>
+        public const int LGCommonTextContext249520 = 1265808039;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130863-Context-2496-2-0
+        /// 永恒之土
+        /// </summary>
+        public const int LGCommonTextContext249620 = 1641302267;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130864-Context-2497-2-0
+        /// 打造30级橙品装备的通用材料，蕴含永恒土元素能量的结晶，产自元素位面的土之领域，需通过元素秘境探索获取。
+        /// </summary>
+        public const int LGCommonTextContext249720 = 593750315;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130867-Context-2500-2-0
+        /// 倒刺尖牙
+        /// </summary>
+        public const int LGCommonTextContext250020 = 495579359;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130868-Context-2501-2-0
+        /// 打造40级白品武器的材料，产自蛮荒之地凶兽的倒刺尖牙，坚硬如钻且带有剧毒，能轻易刺穿敌人护甲并注入毒素。
+        /// </summary>
+        public const int LGCommonTextContext250120 = 486316971;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130869-Context-2502-2-0
+        /// 月布
+        /// </summary>
+        public const int LGCommonTextContext250220 = 323199915;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130870-Context-2503-2-0
+        /// 打造40级白品防具的材料，由月光丝线编织而成的月布，蕴含月光能量，能提升防具的魔法抗性与隐蔽性。
+        /// </summary>
+        public const int LGCommonTextContext250320 = 110886474;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130871-Context-2504-2-0
+        /// 红玉坠饰
+        /// </summary>
+        public const int LGCommonTextContext250420 = 1321582394;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130872-Context-2505-2-0
+        /// 打造40级白品饰品的材料，由高品质红玉雕琢而成的坠饰，蕴含火焰能量，能提升佩戴者的火焰抗性，小幅提升攻击力。
+        /// </summary>
+        public const int LGCommonTextContext250520 = 1589121942;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130873-Context-2506-2-0
+        /// 精钢箭头
+        /// </summary>
+        public const int LGCommonTextContext250620 = 1436855606;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130874-Context-2507-2-0
+        /// 打造40级绿品武器的材料，由精钢打造的箭头残片，经过魔法强化后锋利无比，能提升箭矢的破坏力。
+        /// </summary>
+        public const int LGCommonTextContext250720 = 1382775554;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130875-Context-2508-2-0
+        /// 奥术水晶
+        /// </summary>
+        public const int LGCommonTextContext250820 = 2002859650;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130876-Context-2509-2-0
+        /// 打造40级绿品防具的材料，产自魔法水晶矿脉的奥术水晶，蕴含强大的奥术能量，能有效抵御魔法攻击。
+        /// </summary>
+        public const int LGCommonTextContext250920 = 1729550998;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130877-Context-2510-2-0
+        /// 魔法水晶球
+        /// </summary>
+        public const int LGCommonTextContext251020 = 505472917;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130878-Context-2511-2-0
+        /// 打造40级绿品饰品的材料，由魔法水晶雕琢而成的水晶球，蕴含强大的魔法能量，能为饰品附加强力的魔法效果。
+        /// </summary>
+        public const int LGCommonTextContext251120 = 1974162429;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130879-Context-2512-2-0
+        /// 断裂的混乱之触
+        /// </summary>
+        public const int LGCommonTextContext251220 = 667261593;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130880-Context-2513-2-0
+        /// 打造40级蓝品武器的材料，远古混乱之神遗留的武器残片，残留着狂暴的混乱能量，触碰者需拥有强大的意志力才能驾驭。
+        /// </summary>
+        public const int LGCommonTextContext251320 = 1148783746;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130881-Context-2514-2-0
+        /// 冰虫鳞片
+        /// </summary>
+        public const int LGCommonTextContext251420 = 1953990506;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130882-Context-2515-2-0
+        /// 打造40级蓝品防具的材料，产自极寒之地冰虫的鳞片，蕴含浓郁的冰霜能量，能大幅提升防具的抗寒与防御能力。
+        /// </summary>
+        public const int LGCommonTextContext251520 = 541109022;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130883-Context-2516-2-0
+        /// 盲目之眼
+        /// </summary>
+        public const int LGCommonTextContext251620 = 281767526;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130884-Context-2517-2-0
+        /// 打造40级蓝品饰品的材料，盲目魔物的核心眼球，蕴含微弱的洞察能量，制成饰品后可让佩戴者看破低级幻术。
+        /// </summary>
+        public const int LGCommonTextContext251720 = 641439522;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130885-Context-2518-2-0
+        /// 损坏的黑曜石斧
+        /// </summary>
+        public const int LGCommonTextContext251820 = 366050954;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130886-Context-2519-2-0
+        /// 打造40级紫品武器的材料，远古黑曜石战斧的破损残片，残留着熔岩的灼热能量，需在火山深处的遗迹中探寻。
+        /// </summary>
+        public const int LGCommonTextContext251920 = 1780215734;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130887-Context-2520-2-0
+        /// 蓝龙鳞片
+        /// </summary>
+        public const int LGCommonTextContext252020 = 1868041223;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130888-Context-2521-2-0
+        /// 打造40级紫品防具的材料，产自蓝龙巢穴的龙鳞，蕴含纯净的冰霜能量，制成的防具兼具防御与控场能力。
+        /// </summary>
+        public const int LGCommonTextContext252120 = 1537047315;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130889-Context-2522-2-0
+        /// 大地之核
+        /// </summary>
+        public const int LGCommonTextContext252220 = 229051219;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130890-Context-2523-2-0
+        /// 打造40级紫品饰品的材料，大地深处孕育的土元素核心，蕴含厚重的大地能量，能提升佩戴者的抗冲击能力。
+        /// </summary>
+        public const int LGCommonTextContext252320 = 1731431438;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130891-Context-2524-2-0
+        /// 绿龙鳞片
+        /// </summary>
+        public const int LGCommonTextContext252420 = 1161950982;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130892-Context-2525-2-0
+        /// 打造40级橙品防具的材料，产自绿龙栖息地的龙鳞，蕴含充沛的自然能量，制成的防具能缓慢恢复穿戴者的体力。
+        /// </summary>
+        public const int LGCommonTextContext252520 = 103339842;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130893-Context-2526-2-0
+        /// 成年龙爪
+        /// </summary>
+        public const int LGCommonTextContext252620 = 1617615010;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130894-Context-2527-2-0
+        /// 打造40级橙品饰品的材料，成年巨龙的锋利爪牙，蕴含磅礴的龙威能量，能威慑低阶魔物不敢靠近。
+        /// </summary>
+        public const int LGCommonTextContext252720 = 209760838;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130895-Context-2528-2-0
+        /// 永恒生命
+        /// </summary>
+        public const int LGCommonTextContext252820 = 284457006;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130896-Context-2529-2-0
+        /// 打造40级橙品装备的通用材料，蕴含永恒生命能量的结晶，产自生命之树的根部，需守护生命秘境的守护者认可才能获取。
+        /// </summary>
+        public const int LGCommonTextContext252920 = 1111772242;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130899-Context-2532-2-0
+        /// 萨隆邪铁矿石
+        /// </summary>
+        public const int LGCommonTextContext253220 = 1158171837;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130900-Context-2533-2-0
+        /// 打造50级白品武器的材料，产自暗影深渊的萨隆邪铁矿石，蕴含浓郁的暗影能量，带有轻微的腐蚀效果。
+        /// </summary>
+        public const int LGCommonTextContext253320 = 910058477;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130901-Context-2534-2-0
+        /// 魔纹布卷
+        /// </summary>
+        public const int LGCommonTextContext253420 = 2114132817;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130902-Context-2535-2-0
+        /// 打造50级白品防具的材料，由魔纹丝线编织而成的布卷，蕴含神秘的魔法纹路，能增强防具的魔法防御效果。
+        /// </summary>
+        public const int LGCommonTextContext253520 = 723781229;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130903-Context-2536-2-0
+        /// 深渊水晶
+        /// </summary>
+        public const int LGCommonTextContext253620 = 1477602769;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130904-Context-2537-2-0
+        /// 打造50级白品饰品的材料，深渊深处孕育的水晶碎片，蕴含混沌的深渊能量，能提升佩戴者的黑暗抗性。
+        /// </summary>
+        public const int LGCommonTextContext253720 = 1947152701;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130905-Context-2538-2-0
+        /// 燃铁矿石
+        /// </summary>
+        public const int LGCommonTextContext253820 = 1269375705;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130906-Context-2539-2-0
+        /// 打造50级绿品武器的材料，产自火山深处的燃铁矿石，蕴含灼热的火焰能量，触碰时会散发出高温。
+        /// </summary>
+        public const int LGCommonTextContext253920 = 1980950285;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130907-Context-2540-2-0
+        /// 火焰抗性徽章
+        /// </summary>
+        public const int LGCommonTextContext254020 = 2024506720;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130908-Context-2541-2-0
+        /// 打造50级绿品防具的材料，由火焰抗性矿石打造的徽章，蕴含防火能量，能大幅提升穿戴者的抗火能力。
+        /// </summary>
+        public const int LGCommonTextContext254120 = 1066183836;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130909-Context-2542-2-0
+        /// 泰坦神铁粉末
+        /// </summary>
+        public const int LGCommonTextContext254220 = 784602736;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130910-Context-2543-2-0
+        /// 打造50级绿品饰品的材料，泰坦神铁研磨而成的粉末，蕴含古老的泰坦能量，能小幅提升饰品的魔法效果。
+        /// </summary>
+        public const int LGCommonTextContext254320 = 1782288377;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130911-Context-2544-2-0
+        /// 氪金矿石
+        /// </summary>
+        public const int LGCommonTextContext254420 = 879729973;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130912-Context-2545-2-0
+        /// 打造50级蓝品武器的材料，产自氪金矿脉的稀有矿石，蕴含璀璨的圣光能量，对魔物有额外的克制效果。
+        /// </summary>
+        public const int LGCommonTextContext254520 = 297493345;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130913-Context-2546-2-0
+        /// 铁网蛛丝
+        /// </summary>
+        public const int LGCommonTextContext254620 = 374037461;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130914-Context-2547-2-0
+        /// 打造50级蓝品防具的材料，产自巨型铁网蜘蛛的蛛丝，蕴含坚韧的丝线能量，制成的防具轻便且防御强悍。
+        /// </summary>
+        public const int LGCommonTextContext254720 = 1176942945;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130915-Context-2548-2-0
+        /// 符文恒金棒
+        /// </summary>
+        public const int LGCommonTextContext254820 = 2107487109;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130916-Context-2549-2-0
+        /// 打造50级蓝品饰品的材料，由恒金与符文铭刻而成的法杖部件，蕴含强大的魔法增幅能量。
+        /// </summary>
+        public const int LGCommonTextContext254920 = 1143963385;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130917-Context-2550-2-0
+        /// 破损闪烁冰剑
+        /// </summary>
+        public const int LGCommonTextContext255020 = 501538194;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130918-Context-2551-2-0
+        /// 打造50级紫品武器的材料，闪烁着寒冰光芒的破损冰剑，蕴含极寒的冰霜能量，需在极北冰川的秘境中获取。
+        /// </summary>
+        public const int LGCommonTextContext255120 = 2111449778;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130919-Context-2552-2-0
+        /// 冰冷的龙鳞
+        /// </summary>
+        public const int LGCommonTextContext255220 = 630761858;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130920-Context-2553-2-0
+        /// 打造50级紫品防具的材料，产自极地巨龙的冰冷龙鳞，蕴含极致的冰霜能量，能冻结靠近的敌人。
+        /// </summary>
+        public const int LGCommonTextContext255320 = 200043753;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130921-Context-2554-2-0
+        /// 萨弗拉斯之眼
+        /// </summary>
+        public const int LGCommonTextContext255420 = 1044331741;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130922-Context-2555-2-0
+        /// 打造50级紫品饰品的材料，火焰领主萨弗拉斯的右眼碎片，蕴含焚尽一切的火焰能量，威力极强。
+        /// </summary>
+        public const int LGCommonTextContext255520 = 936911825;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130923-Context-2556-2-0
+        /// 龙银矿石
+        /// </summary>
+        public const int LGCommonTextContext255620 = 1824889197;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130924-Context-2557-2-0
+        /// 打造50级橙品武器的材料，产自龙银矿脉的稀有矿石，蕴含神圣的龙威能量，对黑暗生物有克制作用。
+        /// </summary>
+        public const int LGCommonTextContext255720 = 822414473;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130925-Context-2558-2-0
+        /// 极地毛皮
+        /// </summary>
+        public const int LGCommonTextContext255820 = 428015269;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130926-Context-2559-2-0
+        /// 打造50级橙品防具的材料，产自极地巨兽的厚实毛皮，蕴含抗寒能量，能抵御极寒之地的恶劣环境。
+        /// </summary>
+        public const int LGCommonTextContext255920 = 1069241025;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130927-Context-2560-2-0
+        /// 梦境碎片
+        /// </summary>
+        public const int LGCommonTextContext256020 = 1761883792;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130928-Context-2561-2-0
+        /// 打造50级橙品饰品的材料，梦境位面飘落的碎片，蕴含虚幻的梦境能量，能让佩戴者进入浅度梦境探查信息。
+        /// </summary>
+        public const int LGCommonTextContext256120 = 2033860076;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130929-Context-2562-2-0
+        /// 不完美虚无石
+        /// </summary>
+        public const int LGCommonTextContext256220 = 582108448;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130930-Context-2563-2-0
+        /// 打造50级橙品装备的通用材料，蕴含虚无能量的不完美结晶，产自虚无位面的边缘地带，能量不稳定但潜力巨大。
+        /// </summary>
+        public const int LGCommonTextContext256320 = 301065509;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130933-Context-2566-2-0
+        /// 邪魔矿石
+        /// </summary>
+        public const int LGCommonTextContext256620 = 1652395657;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130934-Context-2567-2-0
+        /// 打造60级白品武器的材料，产自邪能侵蚀过的魔铁矿脉，蕴含狂暴的邪能，锻造出的武器锋利异常。
+        /// </summary>
+        public const int LGCommonTextContext256720 = 613517277;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130935-Context-2568-2-0
+        /// 邪魔布卷
+        /// </summary>
+        public const int LGCommonTextContext256820 = 951091465;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130936-Context-2569-2-0
+        /// 打造60级白品防具的材料，由魔铁丝线与附魔绸缎编织而成，蕴含坚韧的魔力，能大幅增强护甲强度。
+        /// </summary>
+        public const int LGCommonTextContext256920 = 1624609117;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130937-Context-2570-2-0
+        /// 邪魔水晶
+        /// </summary>
+        public const int LGCommonTextContext257020 = 1857302214;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130938-Context-2571-2-0
+        /// 打造60级白品饰品的材料，产自魔铁矿脉深处的水晶，蕴含跃动的元素能量，能增强饰品的魔法共鸣。
+        /// </summary>
+        public const int LGCommonTextContext257120 = 1366211950;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130939-Context-2572-2-0
+        /// 精金矿石
+        /// </summary>
+        public const int LGCommonTextContext257220 = 1288564174;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130940-Context-2573-2-0
+        /// 打造60级绿品武器的材料，产自深层精金矿脉的稀有矿石，蕴含沉重的星界之力，对高等级魔物有克制效果。
+        /// </summary>
+        public const int LGCommonTextContext257320 = 57270613;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130941-Context-2574-2-0
+        /// 精金绸缎
+        /// </summary>
+        public const int LGCommonTextContext257420 = 396351937;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130942-Context-2575-2-0
+        /// 打造60级绿品防具的材料，由精金丝线编织的绸缎，蕴含厚重的守护能量，制成的护甲坚固而轻便。
+        /// </summary>
+        public const int LGCommonTextContext257520 = 1037274085;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130943-Context-2576-2-0
+        /// 精金宝珠
+        /// </summary>
+        public const int LGCommonTextContext257620 = 1458092353;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130944-Context-2577-2-0
+        /// 打造60级绿品饰品的材料，由精金打磨而成的宝珠，蕴含凝聚的星界能量，能大幅提升饰品的属性加成。
+        /// </summary>
+        public const int LGCommonTextContext257720 = 1377188965;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130945-Context-2578-2-0
+        /// 钴蓝矿石
+        /// </summary>
+        public const int LGCommonTextContext257820 = 440549113;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130946-Context-2579-2-0
+        /// 打造60级蓝品武器的材料，产自极北矿脉的钴蓝矿石，蕴含刺骨的寒霜能量，攻击时附带冰霜伤害。
+        /// </summary>
+        public const int LGCommonTextContext257920 = 602883669;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130947-Context-2580-2-0
+        /// 钴蓝蛛丝
+        /// </summary>
+        public const int LGCommonTextContext258020 = 773312168;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130948-Context-2581-2-0
+        /// 打造60级蓝品防具的材料，产自寒霜巨蛛的蛛丝，蕴含柔韧的寒冰能量，制成的护甲能抵御极寒侵蚀。
+        /// </summary>
+        public const int LGCommonTextContext258120 = 1239877852;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130949-Context-2582-2-0
+        /// 钴蓝水晶
+        /// </summary>
+        public const int LGCommonTextContext258220 = 1095837992;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130950-Context-2583-2-0
+        /// 打造60级蓝品饰品的材料，产自钴蓝矿脉深处的水晶，蕴含澄澈的寒霜能量，能净化佩戴者身上的诅咒。
+        /// </summary>
+        public const int LGCommonTextContext258320 = 1621484057;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130951-Context-2584-2-0
+        /// 泰坦钢矿石
+        /// </summary>
+        public const int LGCommonTextContext258420 = 585274029;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130952-Context-2585-2-0
+        /// 打造60级紫品武器的材料，产自上古泰坦遗迹的矿石，蕴含古老的泰坦之力，只有真正的强者才能熔炼。
+        /// </summary>
+        public const int LGCommonTextContext258520 = 1050070097;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130953-Context-2586-2-0
+        /// 泰坦钢鳞片
+        /// </summary>
+        public const int LGCommonTextContext258620 = 11982221;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130954-Context-2587-2-0
+        /// 打造60级紫品防具的材料，泰坦造物遗落的鳞片，蕴含不灭的泰坦能量，能抵御最猛烈的攻击。
+        /// </summary>
+        public const int LGCommonTextContext258720 = 1410507233;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130955-Context-2588-2-0
+        /// 泰坦钢印记
+        /// </summary>
+        public const int LGCommonTextContext258820 = 1752354893;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130956-Context-2589-2-0
+        /// 打造60级紫品饰品的材料，泰坦亲自铭刻的印记，蕴含秩序的泰坦之力，能让佩戴者获得守护祝福。
+        /// </summary>
+        public const int LGCommonTextContext258920 = 16977513;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130957-Context-2590-2-0
+        /// 创世残刃
+        /// </summary>
+        public const int LGCommonTextContext259020 = 1221431722;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130958-Context-2591-2-0
+        /// 打造60级橙品武器的材料，世界初开时破碎的刀刃残片，蕴含创世的原始能量，需要万神殿的认可才能熔铸。
+        /// </summary>
+        public const int LGCommonTextContext259120 = 968461858;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130959-Context-2592-2-0
+        /// 世界树皮
+        /// </summary>
+        public const int LGCommonTextContext259220 = 190971370;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130960-Context-2593-2-0
+        /// 打造60级橙品防具的材料，世界之树脱落的树皮，蕴含生生不息的自然能量，制成的护甲能缓慢自愈。
+        /// </summary>
+        public const int LGCommonTextContext259320 = 374853881;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130961-Context-2594-2-0
+        /// 泰坦之眼
+        /// </summary>
+        public const int LGCommonTextContext259420 = 1334356725;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130962-Context-2595-2-0
+        /// 打造60级橙品饰品的材料，泰坦留下的注视之眼，蕴含洞察一切的秩序能量，能让佩戴者看破虚妄。
+        /// </summary>
+        public const int LGCommonTextContext259520 = 1361665057;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130963-Context-2596-2-0
+        /// 永恒结晶
+        /// </summary>
+        public const int LGCommonTextContext259620 = 495136469;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130964-Context-2597-2-0
+        /// 打造60级橙品装备的通用材料，蕴含永恒能量的纯净结晶，产自时间尽头的秘境，是打造60级图纸装备的关键材料。
+        /// </summary>
+        public const int LGCommonTextContext259720 = 1954354777;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130965-Context-2598-2-0
+        /// 武器徽记
+        /// </summary>
+        public const int LGCommonTextContext259820 = 1177324493;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130966-Context-2599-2-0
+        /// 60级橙品武器专用强化材料。可用于 +1~+3，每级消耗递增。风暴海岸及之后的副本概率掉落。
+        /// </summary>
+        public const int LGCommonTextContext259920 = 982791441;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130967-Context-2600-2-0
+        /// 中级武器徽记
+        /// </summary>
+        public const int LGCommonTextContext260020 = 2021246199;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130968-Context-2601-2-0
+        /// 60级橙品武器专用强化材料。可用于 +4~+6，每级消耗递增。月影废墟及之后的副本概率掉落。
+        /// </summary>
+        public const int LGCommonTextContext260120 = 69612655;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130969-Context-2602-2-0
+        /// 高级武器徽记
+        /// </summary>
+        public const int LGCommonTextContext260220 = 956380287;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130970-Context-2603-2-0
+        /// 60级橙品武器专用强化材料。可用于 +7~+9，每级消耗递增。熔火裂谷及之后的副本概率掉落。
+        /// </summary>
+        public const int LGCommonTextContext260320 = 1100201622;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130971-Context-2604-2-0
+        /// 防具徽记
+        /// </summary>
+        public const int LGCommonTextContext260420 = 794429110;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130972-Context-2605-2-0
+        /// 60级橙品防具专用强化材料。可用于 +1~+3，每级消耗递增。风暴海岸及之后的副本概率掉落。
+        /// </summary>
+        public const int LGCommonTextContext260520 = 330151878;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130973-Context-2606-2-0
+        /// 中级防具徽记
+        /// </summary>
+        public const int LGCommonTextContext260620 = 1292198678;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130974-Context-2607-2-0
+        /// 60级橙品防具专用强化材料。可用于 +4~+6，每级消耗递增。月影废墟及之后的副本概率掉落。
+        /// </summary>
+        public const int LGCommonTextContext260720 = 747701526;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130975-Context-2608-2-0
+        /// 高级防具徽记
+        /// </summary>
+        public const int LGCommonTextContext260820 = 1150138150;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130976-Context-2609-2-0
+        /// 60级橙品防具专用强化材料。可用于 +7~+9，每级消耗递增。熔火裂谷及之后的副本概率掉落。
+        /// </summary>
+        public const int LGCommonTextContext260920 = 1048747142;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130977-Context-2610-2-0
+        /// 饰品徽记
+        /// </summary>
+        public const int LGCommonTextContext261020 = 1017219797;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130978-Context-2611-2-0
+        /// 60级橙品饰品专用强化材料。可用于 +1~+3，每级消耗递增。风暴海岸及之后的副本概率掉落。
+        /// </summary>
+        public const int LGCommonTextContext261120 = 1284804057;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130979-Context-2612-2-0
+        /// 中级饰品徽记
+        /// </summary>
+        public const int LGCommonTextContext261220 = 608417421;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130980-Context-2613-2-0
+        /// 60级橙品饰品专用强化材料。可用于 +4~+6，每级消耗递增。月影废墟及之后的副本概率掉落。
+        /// </summary>
+        public const int LGCommonTextContext261320 = 1871938054;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130981-Context-2614-2-0
+        /// 高级饰品徽记
+        /// </summary>
+        public const int LGCommonTextContext261420 = 712264430;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130982-Context-2615-2-0
+        /// 60级橙品饰品专用强化材料。可用于 +7~+9，每级消耗递增。熔火裂谷及之后的副本概率掉落。
+        /// </summary>
+        public const int LGCommonTextContext261520 = 515194318;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130983-Context-2616-2-0
+        /// 强化石
+        /// </summary>
+        public const int LGCommonTextContext261620 = 733856006;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130984-Context-2617-2-0
+        /// 60级橙品装备通用强化材料。可用于 +1~+3，每级消耗递增。风暴海岸及之后的副本概率掉落，在「强化副本」掉落概率大幅提升。
+        /// </summary>
+        public const int LGCommonTextContext261720 = 367579598;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130985-Context-2618-2-0
+        /// 中级强化石
+        /// </summary>
+        public const int LGCommonTextContext261820 = 115808870;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130986-Context-2619-2-0
+        /// 60级橙品装备通用强化材料。可用于 +4~+6，每级消耗递增。月影废墟及之后的副本概率掉落，在「强化副本」掉落概率大幅提升。
+        /// </summary>
+        public const int LGCommonTextContext261920 = 1488892774;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130987-Context-2620-2-0
+        /// 高级强化石
+        /// </summary>
+        public const int LGCommonTextContext262020 = 432667271;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130988-Context-2621-2-0
+        /// 60级橙品装备通用强化材料。可用于 +7~+9，每级消耗递增。熔火裂谷及之后的副本概率掉落，在「强化副本」掉落概率大幅提升。
+        /// </summary>
+        public const int LGCommonTextContext262120 = 322417575;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130989-Context-2622-2-0
+        /// 副本随机券
+        /// </summary>
+        public const int LGCommonTextContext262220 = 936361647;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130990-Context-2623-2-0
+        /// 在探索地图中的副本搜索中使用，用于刷新副本时消耗
+        /// </summary>
+        public const int LGCommonTextContext262320 = 1203023482;
+        /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1250101-Description-3-7-0
         /// 随机对一名敌人造成攻击*&lt;color=#206100&gt;100%&lt;/color&gt;的伤害，自身每拥有一层&lt;color=#206100&gt; &lt;a href=Buff_9&gt;坚固&lt;/a&gt; &lt;/color&gt;，该技能伤害提高&lt;color=#206100&gt;8%&lt;/color&gt;，冷却3回合
         /// </summary>
@@ -13437,11 +15112,6 @@ namespace Config
         /// 符文之塔
         /// </summary>
         public const int LGTaskName117020 = 1453882212;
-        /// <summary>
-        /// LG-TaskConfig-Task-70012-Name-1171-2-0
-        /// 副本搜索
-        /// </summary>
-        public const int LGTaskName117120 = 431369510;
         /// <summary>
         /// LG-TaskConfig-Task-70013-Name-1172-2-0
         /// 排行榜

@@ -85,7 +85,8 @@ public sealed class BattleDeploymentEntity
         settlement = frozen.settlement;
         party = frozen.formation.OrderBy(lane => lane.number)
             .Select(lane => lane.GetMembers()).ToArray();
-        remainingActions = Config.Excel.battleEntryConfig[stageId].PartyActionCharges;
+        remainingActions = report.mode == FightMode.Random && inputs == null
+            ? 0 : Config.Excel.battleEntryConfig[stageId].PartyActionCharges;
     }
 
     /// <summary>Captures explicit deployment or projects eligible legacy defaults without writing.</summary>

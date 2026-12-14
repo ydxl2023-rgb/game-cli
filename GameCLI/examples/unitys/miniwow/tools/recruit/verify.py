@@ -11,11 +11,13 @@ root = Path(__file__).resolve().parents[2]
 source = json.loads((Path(__file__).parent / 'configuration-source.json').read_text(encoding='utf8'))
 tables = {}
 representative_battles = {str(identity) for identity in range(101005, 101013)}
+random_battles = {str(row['TypeEffect']['BattleId']) for row in json.loads(
+    (root / 'research/config-study/tables/tbadventurerandomevent.json').read_bytes())}
 for sheet in source['sheets']:
     data = json.loads((args.output / 'json' / (sheet['name'] + 'Config.bytes')).read_text(encoding='utf8'))['data']
     tables[sheet['name']] = data
     historical_ids = {str(row[0]) for row in sheet['rows']}
-    additions = {'BattleEntry': representative_battles, 'RecruitDialogue': {'304601'}}.get(sheet['name'], set())
+    additions = {'BattleEntry': representative_battles | random_battles, 'RecruitDialogue': {'304601'}}.get(sheet['name'], set())
     if sheet['name'] == 'RecruitHero':
         growth = json.loads((args.output / 'json/HeroGrowthConfig.bytes').read_text(encoding='utf8'))['data']
         assert len(growth) == 57
