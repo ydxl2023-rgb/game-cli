@@ -59,4 +59,12 @@ public partial class VMShopPurchase : VM
     [Binding(typeof(SyncText))]
     string buyLabel;
 
+
+    /// <summary>Per-pack quantity on the item slot.</summary>
+    [Binding(typeof(SyncText))]
+    string packAmount;
+
+    /// <summary>Original small payment icon.</summary>
+    [Binding(typeof(SyncSprite))]
+    string currency;
 }

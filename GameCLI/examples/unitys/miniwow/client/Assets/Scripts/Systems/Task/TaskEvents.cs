@@ -103,6 +103,10 @@ public sealed class ContextGuideRequested : IEvent
     /// <summary>Guide-chain identity from the requesting feature's configuration.</summary>
     public int guideId
     { get; set; }
+
+    /// <summary>Original item whose source was requested, or zero for non-item guides.</summary>
+    public int sourceItemId
+    { get; set; }
 }
 
 /// <summary>Rechecks a blocked guide condition after business state changes.</summary>

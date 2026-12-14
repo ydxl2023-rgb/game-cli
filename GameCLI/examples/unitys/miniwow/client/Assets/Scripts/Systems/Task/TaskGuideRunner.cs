@@ -49,6 +49,9 @@ public sealed class TaskGuideRunner
     /// <summary>Presentation currently owned by this chain.</summary>
     private ITaskAction action;
 
+    /// <summary>Item carried through this guide's show-main and navigate steps.</summary>
+    private int sourceItemId;
+
     /// <summary>The current guide ID, or zero after the chain ends.</summary>
     public int nodeId
     { get; private set; }
@@ -78,7 +81,8 @@ public sealed class TaskGuideRunner
 
     /// <summary>Starts a guide after canceling the previous owned action.</summary>
     /// <param name="id">Guide ID; zero means no configured guide.</param>
-    public void Start(int id)
+    /// <param name="itemId">Requested source item, or zero for other guide chains.</param>
+    public void Start(int id, int itemId = 0)
     {
         Cancel();
         if (id == 0)
@@ -86,6 +90,7 @@ public sealed class TaskGuideRunner
 
         var definition = definitions[id];
         nodeId = definition.ID;
+        sourceItemId = itemId;
 
         Retry();
     }
@@ -131,6 +136,8 @@ public sealed class TaskGuideRunner
         int next = action.status == TaskActionStatus.Succeeded ? definition.NextID : definition.FailureNextID;
         action = null;
         nodeId = next > 0 ? next : 0;
+        if (nodeId == 0)
+            sourceItemId = 0;
 
         Retry();
     }
@@ -160,6 +167,7 @@ public sealed class TaskGuideRunner
         var previous = action;
         action = null;
         nodeId = 0;
+        sourceItemId = 0;
 
         previous?.Cancel();
     }
@@ -183,7 +191,7 @@ public sealed class TaskGuideRunner
             var parameter = arguments.count == 0 ? default : arguments[0];
             ITaskAction presentation = operation == TaskPresentation.GuideFinger
                 ? new TaskFingerAction(parameter.AsString())
-                : new TaskPresentationAction(operation, parameter);
+                : new TaskPresentationAction(operation, parameter, sourceItemId);
             SelectAction(presentation);
 
             return default;

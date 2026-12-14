@@ -157,6 +157,15 @@ public sealed class HomeVillageSave
     public Dictionary<int, long> shopPurchases
     { get; set; } = new Dictionary<int, long>();
 
+    /// <summary>Shop clocks and periodic limits, absent in pre-market saves.</summary>
+    public ShopLedgerSave shop
+    { get; set; }
+
+
+    /// <summary>Dated material trades only, without inferred entries for legacy totals.</summary>
+    public List<ShopTradeReceipt> materialTrades
+    { get; set; } = new List<ShopTradeReceipt>();
+
     /// <summary>Cumulative production batches.</summary>
     public long crafts
     { get; set; }
@@ -279,6 +288,37 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     public int settlementLevel
     { get { return state.settlementLevel; } }
 
+    /// <summary>Next automatic market boundary in UTC ticks.</summary>
+    public long nextMarketTicks
+    { get { return ShopEntity.NextRestock(state.shop.marketTicks); } }
+
+    /// <summary>Next fixed-phase allowance recovery in UTC ticks.</summary>
+    public long nextQuotaTicks
+    { get { return ShopEntity.NextAllowance(state.shop); } }
+
+    /// <summary>Actual refresh item count in the player inventory.</summary>
+    public long shopRefreshCount
+    { get { return Count(Config.Excel.shopSettingConfig[60019].RefreshItemID); } }
+
+    /// <summary>Highest material tier with both stock definitions and an unlocked region.</summary>
+    public int highestShopTier
+    {
+        get
+        {
+            return Config.Excel.shopGoodsConfig.Values.Where(row => row.ShopType == (int)ShopCategory.AuctionHouse
+                && IsShopAreaUnlocked(row.Tier)).Select(row => row.Tier).DefaultIfEmpty().Max();
+        }
+    }
+
+    /// <summary>Identity of the stock displayed by the free item warning.</summary>
+    internal long marketGeneration
+    { get { return state.shop.generation; } }
+
+    /// <summary>Purchased market packs during the current generation.</summary>
+    internal long marketPacks
+    { get { return state.shop.marketUsage.Values.Sum(); } }
+
+
     /// <summary>Restores local transactions or starts with the existing Home-configured balance.</summary>
     /// <param name="initialGold">Existing product Home configuration balance.</param>
     public HomeVillageEntity(long initialGold)
@@ -305,9 +345,10 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         bool growthAdvanced = HeroEntity.AdvanceEarnedExperience(state);
         var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
         bool areasInitialized = explore.InitializeAreas(state, now);
+        bool shopChanged = ShopEntity.Advance(state, now);
         buildings = new BuildingEntity(state.buildings);
         heroes = new HeroCollectionEntity(state);
-        if (growthMigrated || healthMigrated || growthAdvanced || areasInitialized || failureMigrated)
+        if (growthMigrated || healthMigrated || growthAdvanced || areasInitialized || failureMigrated || shopChanged)
             Commit(state);
 
         if (state.graveyard == null)
@@ -698,23 +739,31 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         return ShopEntity.Purchased(state, offer);
     }
 
-    /// <summary>Commits the approved shop candidate through the unique village save.</summary>
-    /// <param name="shop">Trading rule owner.</param>
-    /// <param name="offer">Configured offer.</param>
-    /// <param name="quantity">Requested pack count.</param>
-    /// <returns>The unchanged purchase result.</returns>
-    public ShopPurchaseResult Purchase(ShopEntity shop, Config.ShopGoods offer, int quantity)
+    /// <summary>Reads dated purchases for one Beijing calendar day.</summary>
+    /// <param name="day">Local calendar date in Beijing.</param>
+    /// <returns>Immutable trade records in commit order.</returns>
+    public IReadOnlyList<ShopTradeReceipt> GetMaterialTrades(DateTime day)
     {
-        var result = shop.CheckPurchase(state, offer, quantity);
-        if (result != ShopPurchaseResult.Success)
-            return result;
+        return state.materialTrades.Where(entry => entry.IsOnDay(day)).ToArray();
+    }
+
+    /// <summary>Settles elapsed shop clocks even while no shop page is open.</summary>
+    /// <param name="now">UTC ticks of the session clock.</param>
+    /// <returns>Whether the village committed a clock boundary.</returns>
+    public bool AdvanceShop(long now)
+    {
+        if (now < nextMarketTicks && now < nextQuotaTicks)
+            return false;
 
         var next = Snapshot();
-        shop.ApplyPurchase(next, offer, quantity);
+        if (!ShopEntity.Advance(next, now))
+            return false;
+
         Commit(next);
 
-        return ShopPurchaseResult.Success;
+        return true;
     }
+
 
     /// <summary>Persists the report and the monotonic set of cleared stages together.</summary>
     /// <param name="report">Battle accepted by the runtime.</param>
@@ -1280,6 +1329,93 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         next.items.TryGetValue(itemId, out long current);
         next.items[itemId] = checked(current + amount);
     }
+
+    /// <summary>Reads actual area membership instead of deriving it from the highest area.</summary>
+    /// <param name="area">Original region ID.</param>
+    /// <returns>Whether progression has unlocked this region.</returns>
+    internal bool IsShopAreaUnlocked(int area)
+    {
+        return state.explore.unlockedAreas.Contains(area);
+    }
+
+    /// <summary>Reads the current period identity for a pending purchase.</summary>
+    /// <param name="offer">Active catalog definition.</param>
+    /// <returns>Stock identity.</returns>
+    internal long ShopPeriod(Config.ShopGoods offer)
+    {
+        return ShopEntity.Period(state.shop, offer);
+    }
+
+    /// <summary>Reads current usage without exposing the village state.</summary>
+    /// <param name="offer">Active catalog definition.</param>
+    /// <returns>Used packs for this limit.</returns>
+    internal long ShopUsage(Config.ShopGoods offer)
+    {
+        return ShopEntity.Usage(state, offer);
+    }
+
+    /// <summary>Reads actual zero-cost market deliveries from persisted receipts.</summary>
+    /// <param name="id">Original free offer identity.</param>
+    /// <returns>Lifetime delivered units.</returns>
+    internal long FreeMarketDeliveries(int id)
+    {
+        return state.shop.receipts.Where(receipt => receipt.IsFreeMarketDelivery(id)).Sum(receipt => receipt.amount);
+    }
+
+    /// <summary>Commits manual refresh, quota recovery and automatic restock together.</summary>
+    /// <param name="shop">Shop holding the submitted refresh quote.</param>
+    /// <param name="now">Current UTC ticks.</param>
+    /// <returns>Whether the requested refresh was applied.</returns>
+    internal ShopPurchaseResult RefreshMarket(ShopEntity shop, long now)
+    {
+        var next = Snapshot();
+        bool changed = ShopEntity.Advance(next, now);
+        var result = shop.ApplyRefresh(next);
+        if (changed || result == ShopPurchaseResult.Success)
+            Commit(next);
+
+        return result;
+    }
+
+    /// <summary>Commits one complete shop candidate through the unique village save.</summary>
+    /// <param name="shop">Trading rule owner.</param>
+    /// <param name="offer">Selected and qualified catalog version.</param>
+    /// <param name="quantity">Requested packs.</param>
+    /// <param name="now">UTC ticks shared by all clock checks and the receipt.</param>
+    /// <returns>Order outcome before visual feedback.</returns>
+    internal ShopPurchaseResult Purchase(ShopEntity shop, Config.ShopGoods offer, int quantity, long now)
+    {
+        var next = Snapshot();
+        bool changed = ShopEntity.Advance(next, now);
+        if (!shop.IsCurrent(next, offer))
+        {
+            if (changed)
+                Commit(next);
+
+            return ShopPurchaseResult.Expired;
+        }
+
+        bool horn = offer.ItemID == Config.Excel.exploreHornSettingConfig[1].ItemID;
+        if (horn)
+        {
+            var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
+            changed |= explore.AdvanceHorn(next, now);
+        }
+
+        var result = ShopEntity.CheckPurchase(next, offer, quantity, now, out var receipt);
+        if (result == ShopPurchaseResult.Success)
+        {
+            ShopEntity.ApplyPurchase(next, receipt);
+            if (horn && next.items[offer.ItemID] >= Config.Excel.exploreHornSettingConfig[1].Capacity)
+                next.explore.horn.nextRefreshTicks = 0;
+        }
+
+        if (changed || result == ShopPurchaseResult.Success)
+            Commit(next);
+
+        return result;
+    }
+
 
     /// <summary>Persists costs and outputs together before publishing the new state.</summary>
     /// <param name="next">Fully calculated transaction candidate.</param>

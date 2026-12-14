@@ -38,7 +38,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Task configuration verification failed; genera
 if ($LASTEXITCODE -ne 0) { throw 'Task expression validation failed; generated files were not installed.' }
 & python -X utf8 "$root/tools/hospital-ui/verify.py" --output $outputDirectory
 if ($LASTEXITCODE -ne 0) { throw 'Hospital configuration verification failed.' }
-& python -X utf8 "$root/tools/shop-ui/verify.py" --output $outputDirectory
+& python -X utf8 "$root/tools/shop-market-system/configure.py" --verify "$outputDirectory/json"
 if ($LASTEXITCODE -ne 0) { throw 'Trading configuration verification failed.' }
 & python -X utf8 "$root/tools/blacksmith-ui/verify.py" --output $outputDirectory
 if ($LASTEXITCODE -ne 0) { throw 'Blacksmith configuration verification failed.' }
@@ -93,7 +93,7 @@ foreach ($name in @('ExploreDispatchSetting', 'ExploreDispatchHero', 'ExploreDis
     Copy-Item -LiteralPath "$outputDirectory/csharp/client/${name}Config.cs" -Destination "$root/client/Assets/Scripts/Config/client/${name}Config.cs" -Force
     Copy-Item -LiteralPath "$outputDirectory/json/${name}Config.bytes" -Destination "$destination/${name}Config.bytes" -Force
 }
-foreach ($name in @('ShopGoods', 'ShopSetting', 'BlacksmithSetting', 'BlacksmithRecipe', 'BlacksmithCost', 'BlacksmithMaterial', 'BlacksmithHero')) {
+foreach ($name in @('ShopGoods', 'ShopSetting', 'ShopShow', 'ShopArea', 'BlacksmithSetting', 'BlacksmithRecipe', 'BlacksmithCost', 'BlacksmithMaterial', 'BlacksmithHero')) {
     Copy-Item -LiteralPath "$outputDirectory/csharp/client/${name}Config.cs" -Destination "$root/client/Assets/Scripts/Config/client/${name}Config.cs" -Force
     Copy-Item -LiteralPath "$outputDirectory/json/${name}Config.bytes" -Destination "$destination/${name}Config.bytes" -Force
 }

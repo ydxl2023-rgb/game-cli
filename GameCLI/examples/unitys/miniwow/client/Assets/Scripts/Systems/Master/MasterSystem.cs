@@ -83,6 +83,7 @@ public sealed class MasterSystem : RuntimeSystem
     private void OnLoginSucceed(LoginSucceed message)
     {
         RequestActivation(TaskConfigurationIds.system, null);
+        RequestActivation(10005, null);
         RequestActivation(10006, null);
         RequestActivation(10007, null);
         RequestActivation(10009, null);

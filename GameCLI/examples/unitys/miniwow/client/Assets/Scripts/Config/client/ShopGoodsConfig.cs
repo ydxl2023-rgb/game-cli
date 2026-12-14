@@ -7,70 +7,130 @@ namespace Config
     public class ShopGoods
     {
         /// <summary>
-        /// 原商品ID
+        /// ID
         /// </summary>
         [JsonProperty]
         public int ID { get; private set; }
 
         /// <summary>
-        /// 物品ID
+        /// ItemID
         /// </summary>
         [JsonProperty]
         public int ItemID { get; private set; }
 
         /// <summary>
-        /// 每份数量
+        /// Amount
         /// </summary>
         [JsonProperty]
         public int Amount { get; private set; }
 
         /// <summary>
-        /// 货币ID
+        /// CurrencyID
         /// </summary>
         [JsonProperty]
         public int CurrencyID { get; private set; }
 
         /// <summary>
-        /// 每份价格
+        /// Price
         /// </summary>
         [JsonProperty]
         public int Price { get; private set; }
 
         /// <summary>
-        /// 原排序
+        /// Order
         /// </summary>
         [JsonProperty]
         public int Order { get; private set; }
 
         /// <summary>
-        /// 原配置限购上限
+        /// Limit
         /// </summary>
         [JsonProperty]
         public int Limit { get; private set; }
 
         /// <summary>
-        /// 原物品档位
+        /// Tier
         /// </summary>
         [JsonProperty]
         public int Tier { get; private set; }
 
         /// <summary>
-        /// 名称语言ID
+        /// NameTextID
         /// </summary>
         [JsonProperty]
         public int NameTextID { get; private set; }
 
         /// <summary>
-        /// 说明语言ID
+        /// DescriptionTextID
         /// </summary>
         [JsonProperty]
         public int DescriptionTextID { get; private set; }
 
         /// <summary>
-        /// 共享图标
+        /// IconPath
         /// </summary>
         [JsonProperty]
         public string IconPath { get; private set; }
+
+        /// <summary>
+        /// ShopType
+        /// </summary>
+        [JsonProperty]
+        public int ShopType { get; private set; }
+
+        /// <summary>
+        /// Group
+        /// </summary>
+        [JsonProperty]
+        public int Group { get; private set; }
+
+        /// <summary>
+        /// RequiredLevel
+        /// </summary>
+        [JsonProperty]
+        public int RequiredLevel { get; private set; }
+
+        /// <summary>
+        /// RepeatType
+        /// </summary>
+        [JsonProperty]
+        public int RepeatType { get; private set; }
+
+        /// <summary>
+        /// LockHide
+        /// </summary>
+        [JsonProperty]
+        public int LockHide { get; private set; }
+
+        /// <summary>
+        /// Discount
+        /// </summary>
+        [JsonProperty]
+        public int Discount { get; private set; }
+
+        /// <summary>
+        /// CurrencyIDs
+        /// </summary>
+        [JsonProperty]
+        public List<int> CurrencyIDs { get; private set; }
+
+        /// <summary>
+        /// Prices
+        /// </summary>
+        [JsonProperty]
+        public List<int> Prices { get; private set; }
+
+        /// <summary>
+        /// CurrencyIconPath
+        /// </summary>
+        [JsonProperty]
+        public string CurrencyIconPath { get; private set; }
+
+        /// <summary>
+        /// Quality
+        /// </summary>
+        [JsonProperty]
+        public int Quality { get; private set; }
 
         /// <summary>
         /// override bool operator

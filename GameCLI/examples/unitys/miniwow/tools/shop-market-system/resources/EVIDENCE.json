@@ -1,0 +1,1389 @@
+{
+  "scope": "Resources only; no system acceptance",
+  "files": {
+    "tools/shop-market-system/resources/arrival-effect-imports.json": {
+      "bytes": 2418,
+      "sha256": "12e2399c81436a3eaf4301f1e148e2a0ec4714f19fe15b30af706a39af1e8e3d"
+    },
+    "tools/shop-market-system/resources/arrival-effect-source.json": {
+      "bytes": 487942,
+      "sha256": "5a0e26ad56fc2cc983412a0ff81f2b70e16782db1f6e1bd2d468b04f8ccdf469"
+    },
+    "tools/shop-market-system/resources/bitmap-font.json": {
+      "bytes": 6365,
+      "sha256": "266e03430a8cd23623b5fd8a90c87c59594f4ed13a11392d3f071621cbeea7e0"
+    },
+    "tools/shop-market-system/resources/dependencies.json": {
+      "bytes": 7104,
+      "sha256": "8e64f3626e8292b5815c2570246803c775f4e6863595aa79d0bb6cd59f85d7b7"
+    },
+    "tools/shop-market-system/resources/manifest.json": {
+      "bytes": 188560,
+      "sha256": "edfdc7b86c4eb2cdf348eb43a39881c9d11fbdba46f76fb5c33afdf9cc0d2f5a"
+    },
+    "tools/shop-market-system/resources/reader-references.json": {
+      "bytes": 971,
+      "sha256": "8b88c0fafcaa41a01dbf25aeddb891fd9855958d2a1ad497d208ac474450ad44"
+    },
+    "tools/shop-market-system/resources/source-ui.json": {
+      "bytes": 281709,
+      "sha256": "4961db627c865c4e2ce9fac1829b5ded79e8e89e7df367b7a34763acb6e002a7"
+    },
+    "tools/shop-market-system/resources/VERIFY.json": {
+      "bytes": 422,
+      "sha256": "eedfdb60549a3b4a338b04f9b632896e81250eb5fb8ca1e8767a032a45c43ad7"
+    },
+    "client/Assets/Editor/MiniwowShopResourcesSetup.cs": {
+      "bytes": 14483,
+      "sha256": "7b630f735ebfea408220912a8971953ed534f6b45d41bf55906133edc32ffdf3"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/Function_21.png": {
+      "bytes": 6713,
+      "sha256": "e4a3eed53b026ddef19bff448b2fd79aea295a6d24807805301c834337156ebb"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/Function_44.png": {
+      "bytes": 6609,
+      "sha256": "55e901327248ced068bb9f0a48b5b77e74a1a74849e49990bc1a4da503270106"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/Function_65.png": {
+      "bytes": 9686,
+      "sha256": "3117c05addb432bcecf2b00a1b2aff4683fec36131e16f77057c5b94a43a262e"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/Function_76.png": {
+      "bytes": 6828,
+      "sha256": "c5d290364a75bb9cd33653697c6f45de483f7983847641c46fc030ab3b07ade2"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/Function_7.png": {
+      "bytes": 7694,
+      "sha256": "c3fd709875d041e7a816ab0419e948e659aa603a98fd8ba6c049ec21657597f0"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/expl_button_6.png": {
+      "bytes": 7391,
+      "sha256": "e21e7be007d7d2c10993fae820da60f78bf5f88f9cc62037003c2ffb64098b2a"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_icon_10_0.png": {
+      "bytes": 2132,
+      "sha256": "c2bcfde39a7485523c44c57023ec87cc736251020874f6b5fe17fe1fff6730ca"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_bg_9_1.png": {
+      "bytes": 43731,
+      "sha256": "55cc7ba568c6ba7af5ade093cf84113adefe4e901ed29290e1aa635247f007da"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_25_0.png": {
+      "bytes": 14993,
+      "sha256": "b89500ab3120647ee9e4049d2a9475f1264810ace24b59cd4dc10038c427afeb"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_20.png": {
+      "bytes": 687,
+      "sha256": "3580a0a74d7f9dc33e58c56227a5a7d0c2dc441ef088161c85d279c84c3e8648"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_button_10.png": {
+      "bytes": 2689,
+      "sha256": "c24906f95a2741fac5f60399e53f2dea365a494cc187de7d8ba08116e92e0528"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/shop_bg_4.png": {
+      "bytes": 300,
+      "sha256": "1a9610faa456e9c3e6eeec4cf5bfb3b52363755b4fee16ae72315ea4ea21ca5f"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/shop_bg_3.png": {
+      "bytes": 186,
+      "sha256": "56fc2571ec8a62e67a8f3b4b783aafe1651fddd7bf78c9ea665ad599f268dea9"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_icon_10_3.png": {
+      "bytes": 1989,
+      "sha256": "1ed3b79c77d6e043e283626a092c15e511fad46b1635dcb70e5008cd0bb46478"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/jjc_bg_2.png": {
+      "bytes": 4969,
+      "sha256": "145ac88d5df2792607942e6092b930a7a26a9d5896f0a9f3a8773055fa90a25e"
+    },
+    "client/Assets/Data/Widgets/Battle/Deployment/Images/g1d8o2bx_dlfobk3446.png": {
+      "bytes": 117,
+      "sha256": "f22d089f90751aa712e34fb5fa7f0fb6484bb56a6163f9ccaa3404df4c7c38e3"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/goldshop_bg_10.png": {
+      "bytes": 38388,
+      "sha256": "6a227d06249addac23e1ab00ac053eb07256f6be8003fb0133669ee6afc46558"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/common_bg_18.png": {
+      "bytes": 17835,
+      "sha256": "ad68a365237192b95cd602033f5bd8693f4f57f152f0ee6725ba99dd438e7144"
+    },
+    "client/Assets/Data/Widgets/Inn/Resources/hub_bg_7.png": {
+      "bytes": 3818,
+      "sha256": "2b8bb3c8c58a8c40558465ac1f0465146088cc413de9580a18d2312d15275343"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_25_3.png": {
+      "bytes": 5643,
+      "sha256": "fb24be7e66b233654bcde8a4e20d50679c452a648c7841e0b733d29c7958138b"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_25_4.png": {
+      "bytes": 6677,
+      "sha256": "c724871714e733cf213a5f33f8c128f92bfb4e28355f8af5326441bebc181d59"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_25_1.png": {
+      "bytes": 7184,
+      "sha256": "a9e5d0935f931574d8c30b84fcd759acd2ec2db22f5f093042cb556c01f62ed1"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_4_3.png": {
+      "bytes": 14006,
+      "sha256": "3eb7f150f5be634086b8ebf3b5adcad5f8b178eb32a251da4c8e1ab45160bd29"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/hub_bg_2.png": {
+      "bytes": 233,
+      "sha256": "8cb1403e04a1aeacca185ac51c29934b4a009985ba15e954120fec5e9cf66cf2"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/hero_bg_30.png": {
+      "bytes": 4892,
+      "sha256": "a0e5e446485b8cc687ca7e382c614461546e22e20885c6cfac95915f39c538a0"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/relic_bg_17.png": {
+      "bytes": 3203,
+      "sha256": "e1120de2cf87fa71fb4085278a8bab9ab0bc34ce000fa5d844f0c2544bebed2f"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/Common_common_icon_16.png": {
+      "bytes": 5448,
+      "sha256": "1d17419b1d4cb346517216a4f3c64eab34312162eb3b68abbff84f5b77a5717a"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_title_27.png": {
+      "bytes": 5550,
+      "sha256": "a77bf071240f278ff3af8760c726f16d14c8b7fc5c6237146e881158b573b271"
+    },
+    "client/Assets/Data/Widgets/Inn/Resources/shop_button_8.png": {
+      "bytes": 10744,
+      "sha256": "2bb885086f9657b664fb72f06f2fde552bff0b7541c024b2cdaf9fda5f692484"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/hub_button_14_0.png": {
+      "bytes": 915,
+      "sha256": "275ec2f7b39efed19b90202cfd38384048a414142a013ad4c1a646f03fb8355b"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/common_bg_13_4.png": {
+      "bytes": 1724,
+      "sha256": "48b91e3b5c9d8760650ca8c3018b219cd57a22c0b7f20e9769d8a39a9e0f61af"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_4.png": {
+      "bytes": 9348,
+      "sha256": "d4688f92c51e02e56ae62609d84d8250009fd375502da9f299d38b12d395f57a"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_title_21.png": {
+      "bytes": 8065,
+      "sha256": "07cef2324ca50aa49d4561439541198e9cefa12db145f184e6b3df71547ad560"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_25_6.png": {
+      "bytes": 7501,
+      "sha256": "f19621e6d4b5af122ec908f1a4a87d0d51f83fc88578717725904c2275c74931"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_25_7.png": {
+      "bytes": 6466,
+      "sha256": "83c8376b67169a4921101b8d9494cef2e8df96392b3c56b1b4e77a7dcd993acb"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_25_8.png": {
+      "bytes": 6167,
+      "sha256": "c61cbaab886b8ac63d79cf94f276de344abcac3b65a212f554a06a58cebcc973"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_25_9.png": {
+      "bytes": 7235,
+      "sha256": "0ab42e35712b3129f74bb40df6241b972f4de097d04507262b93c59411bf1ada"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_4_1.png": {
+      "bytes": 13663,
+      "sha256": "0343e6aa9c7653e41dc6a04555a054ea9191df21594cc62e556f76957da26fdc"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_4_2.png": {
+      "bytes": 14137,
+      "sha256": "fa754f2a0944b721dd116b8f93d1fd33f0ac1e334653e7267402e195006c8ab5"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/common_button_16.png": {
+      "bytes": 2133,
+      "sha256": "749783159fb820e17acbf224ea8d492575f05a99933816a64675a51d39eff0ae"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_icon_10_4.png": {
+      "bytes": 2167,
+      "sha256": "942640484ff266fd46f6a32df8602a78ffcc5df9dce8085148438af9bd74ae05"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_icon_10_5.png": {
+      "bytes": 2100,
+      "sha256": "3d060ae7ae830ef9aaf50c36b23e702a7a88f0b569d0d59d9d510b7655091dbf"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_icon_10_6.png": {
+      "bytes": 2678,
+      "sha256": "651cea1c2bbc0c84b1380ae90fb3a31d1a9afd400cb8c804f50ce25e4e96a1ef"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_icon_10_7.png": {
+      "bytes": 2503,
+      "sha256": "331ef36a725a1e7ed82fada4fcaeba7b18e4070ead1b40aae42c36fe5ba46488"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/common_bg_13_2.png": {
+      "bytes": 1900,
+      "sha256": "dcb8dfd48175be7c76510bbaf75237900c5a92a58b5dcf73ea2f4cc52b7e62df"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/hero_head_01.png": {
+      "bytes": 2512,
+      "sha256": "8bb2704bd5f680611d27f6b751daa54004bf5fa42ed455ffa964201c5e92d95b"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/common_button_15.png": {
+      "bytes": 1719,
+      "sha256": "d3b75f6f2df5a755dd8d76c737fdd9d1b9ebbc1cdee76fb6f980aebaa8640e99"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_button_3_0.png": {
+      "bytes": 4435,
+      "sha256": "1e284ab7fb42a43952413c57720b7e713abb03decd7add9131f6fadced4cd2ff"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_25.png": {
+      "bytes": 15499,
+      "sha256": "450ee1f8d7d7e68b1428f11225a5d78d16bdd4a78289dd6ee459d8b1bb272e67"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/common_bg_21.png": {
+      "bytes": 15618,
+      "sha256": "b820f39f4fd65d1b1f1a0239e5fd7f128509e10f7a80cd8d0d06866688743a1d"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/OriginalPadding/common_bg_22.png": {
+      "bytes": 16299,
+      "sha256": "bb4510f65c196e098e3f52d0c9e881d96cd53b9c3be8d4394ba3ba79c59a5fb8"
+    },
+    "client/Assets/Data/Widgets/Battle/Images/common_bg_23.png": {
+      "bytes": 15880,
+      "sha256": "9812462f749afcece1310b33f8d7aadbc43a0a55f4e38d29263f1704d028ae88"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_24.png": {
+      "bytes": 15849,
+      "sha256": "83a062629933bd569b256f44aa1c1b123b58ac50ae04bd0694a28f87edf46dbb"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_button_11.png": {
+      "bytes": 1611,
+      "sha256": "f923a21cd2767242dc2993adf1b440de3742670b9ad6adf7491d936829fbdf25"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_icon_12.png": {
+      "bytes": 1401,
+      "sha256": "59584c27101b249ab0f452ba92ff7f1115d4717d97a9c7ff6e3ca01de2b07313"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_icon_10.png": {
+      "bytes": 2199,
+      "sha256": "fe5afa1b6d78c4e57cb6197691d8c5ad5bfd8f389909ddf4d51d6a974323ee74"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_title_25_0.png": {
+      "bytes": 7017,
+      "sha256": "fcf0e0c15fe1e2726c898eee6d28a00a6a5e7274889ad0c5c3363525c1d0c9e7"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_20_2.png": {
+      "bytes": 21035,
+      "sha256": "cfc5cec4cf8403c805eda4d8a440eff44f7e9dd4feead4e137dabe7d851e000a"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_20_1.png": {
+      "bytes": 18637,
+      "sha256": "b038131466bab0dbfec5b1d4c878dc75241e07a7d5282070027d5d17d618f0d0"
+    },
+    "client/Assets/Data/Widgets/Battle/Images/common_bg_15.png": {
+      "bytes": 5397,
+      "sha256": "6f8f8b014cb158a1fea715ca94bad88f192689d9a663357b36db4c358176e4b9"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_4_0.png": {
+      "bytes": 13427,
+      "sha256": "2d687c82d958fb0448881d0ea8840678692379700b7de81661a892a0e6c2286f"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_bg_5.png": {
+      "bytes": 673,
+      "sha256": "bf416ccfe97e4e07f34fe82723ff6909f18140ffb42fe089ef2f128806d41ce3"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_bg_6.png": {
+      "bytes": 700,
+      "sha256": "420ea8848e3841c63e83bc46f1ca6ea1e07633df9281ba9bffd5b374f887aa42"
+    },
+    "client/Assets/Data/Widgets/Battle/Images/common_bg_8.png": {
+      "bytes": 2301,
+      "sha256": "35881e1265dfa880b26b09f319ff06e3fbc7e1d560070ee5cd2a749f74bbd6ba"
+    },
+    "client/Assets/Data/Widgets/Battle/Images/common_bg_9.png": {
+      "bytes": 52792,
+      "sha256": "8a07e8732866174a72a9eafea6fffc86b50e26daed79ef27141a8e90f4e7cc32"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_button_1.png": {
+      "bytes": 4223,
+      "sha256": "003cbf2933c58949154a202f30eeac80f0f34822692e0c48b4acfef242e4f164"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/common_button_3.png": {
+      "bytes": 4374,
+      "sha256": "bc5dd181c2e2fcb0cef414f3169de0165a0564b5b06b9a88592606df4f70e32d"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/common_button_4.png": {
+      "bytes": 4527,
+      "sha256": "f1b0d05755fa7fb00adef0902c8476b88ecba8cdd6216c3d1b80ed5db74b93a8"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_button_5.png": {
+      "bytes": 4745,
+      "sha256": "eab5ff22cd6507515a1f7d9aea4e748977a62bf4d2dada4c09fc0a328b78a756"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_button_6.png": {
+      "bytes": 4486,
+      "sha256": "51962591dfedf460faf1d34cdca03f8cc2888ea922ecb7a550f70992502d211b"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_icon_4.png": {
+      "bytes": 1417,
+      "sha256": "9056a27075085bce1bc7264ac5a9ce044eabb3b89d708cb28d665642a7f91c7b"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_line_1.png": {
+      "bytes": 170,
+      "sha256": "34e7528412a0cfa118842a800abe6dc8b1f375c6b8b3b019e47003a2d0745348"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_button_2.png": {
+      "bytes": 4748,
+      "sha256": "2bc3d85eccc5e445a6317c80b9619efe84bd1cb68a71f417e38d03186a2c78fd"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/common_line_2.png": {
+      "bytes": 775,
+      "sha256": "4593b5479f73ca1461a531e5bc6795f3c70054bac646b32a300ea1877156d4e1"
+    },
+    "client/Assets/Data/Widgets/Inn/Resources/common_icon_5_2.png": {
+      "bytes": 619,
+      "sha256": "b6e3c5160e5871513c27d0cc392c406d19938a1d688a516d8dedfdbe96ab135b"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_bg_14.png": {
+      "bytes": 450,
+      "sha256": "0ce821613e6b617b9a5f2472ca2f98906e258c7f75f7a19d00a1b20ce62ca227"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_6_3.png": {
+      "bytes": 85,
+      "sha256": "5319ebae0d75c5c34339829e9311de1f5803a8abf83987978346d754f4ee9d0f"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/common_button_17.png": {
+      "bytes": 3674,
+      "sha256": "76f0183166d7ab3439d709a85cc54d403805f9fa721828f2f4ace8d623f4e155"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/jjc_title_7.png": {
+      "bytes": 108559,
+      "sha256": "cb9a75457e69162281be71a4bec210e12236f0491d1a809a022cb8beccf7e59f"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_icon_10_2.png": {
+      "bytes": 2133,
+      "sha256": "952df1cf7314fd4c7ea264994ccd778df9331161f2ec1f593c76ddd47313850d"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_icon_10_1.png": {
+      "bytes": 2186,
+      "sha256": "3bed49fdb0699a2660b2e295e196220be3276da3c6603288bfe2c9233342aab7"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/common_icon_23.png": {
+      "bytes": 3901,
+      "sha256": "53e56987f2721b51215e7a9e2a6bb632983b82baa99d210e653743451d5dde01"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/shop_bg_1.png": {
+      "bytes": 460,
+      "sha256": "9d19c5f2f390cc88ed878cfb1a6cfa414017d91ed0b64578117ed886bf068b69"
+    },
+    "client/Assets/Data/Widgets/Blacksmith/Images/hub_bg_8_0.png": {
+      "bytes": 7781,
+      "sha256": "c919f48c9bec436ac3998aa147b7c0d50ce9eb0256cd53422293a14d6627fcb9"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_button_7.png": {
+      "bytes": 6827,
+      "sha256": "bb1c9b5e6a62b62ede3f3c12c365a0d94d9d7e4b87f9e34a5b1364c42441cfb9"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/shop_title_1.png": {
+      "bytes": 1336,
+      "sha256": "0252f1bd5d584d0c07ad90bbd70dbbe7bcf3d5066b711ffecba73618aa5d05b4"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Shop/goldshop_bg_5.png": {
+      "bytes": 10768,
+      "sha256": "4acf930c85648f4eb5a74b1b427fc87d1899c30dfefac6f2a6b83a05bbca9ae7"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/goldshop_bg_12.png": {
+      "bytes": 1599,
+      "sha256": "3e6fe414a926d1b04d1eef388d55e32318b3e886a1f175d2a77ccd5c204a40f9"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/goldshop_bg_11.png": {
+      "bytes": 28082,
+      "sha256": "0cb89666ad46a65f9bc7f1fdad009a151ddd9877667713f0460a8282bfe925c0"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/shop_button_3_1.png": {
+      "bytes": 3837,
+      "sha256": "0f1e7f474ba79cf947ea80da8b7b8a7346293126f679144bf2be155f5a709948"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Shop/shop_button_4_1.png": {
+      "bytes": 2473,
+      "sha256": "e8f69879fdb52dfda0f42cf896fcbf25625777d0047e162852d7ba399576dd66"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Shop/shop_button_2_1.png": {
+      "bytes": 3238,
+      "sha256": "d96f880fe4ea24ee3466fba4497513edc9eed7f86e90befe6e777f502a6f9eb1"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Shop/shop_button_2_2.png": {
+      "bytes": 3234,
+      "sha256": "5a764302357a57eb9f52c6b71591e3815652a655812f7eeaacfb8c078aa5b847"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Shop/goldshop_bg_9.png": {
+      "bytes": 2025,
+      "sha256": "cf6b6f47e1b3fb38fc1b8f4b4f2a4ad5e27bcd947493fa54a44e36ea723700c2"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/cons_button_1.png": {
+      "bytes": 9238,
+      "sha256": "699de2e2e947692a2e9e13c4c3f0d85dcb665faf70cdfa6fbbbc70cb071762d3"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Shop/jjc_bg_2.png": {
+      "bytes": 5159,
+      "sha256": "94ff6dd11b4df0a1250bb1eba520a6a6afc09a14071d95ab9ed97b45245ed9fb"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/cons_icon_1.png": {
+      "bytes": 13762,
+      "sha256": "e5dbc5236ee9e37d9bd915966a8cc5d876ba1aca98897fe2b1708fedac599d30"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Shop/jishi_bg_2.png": {
+      "bytes": 16963,
+      "sha256": "4c0bf0172f526819b7b6d0cf857993cf32c14b4638fbfb3a276d9ccbfa3c6e07"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Shop/jishi_bg_3.png": {
+      "bytes": 15300,
+      "sha256": "5aa989fb8da627c176c45a6aff2af94ce187abafbe7b61b8db42e98d8438b057"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Shop/jishi_bg_4.png": {
+      "bytes": 7088,
+      "sha256": "53b4d60c5cf9506bed831f520bb397166f90e0939f546eb7dcbee376b5a994e8"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Shop/jishi_bg_5.png": {
+      "bytes": 29036,
+      "sha256": "756f04973759d1c4b29559d4c87b528bfeaad614972deaad101dbd32e82bc8cc"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Shop/jishi_bg_6.png": {
+      "bytes": 71627,
+      "sha256": "c76c034d6896a13fa0518c9d4f8222b4cf580d51ea01c0f3ded93f0bb1a51cc3"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/small_bell.png": {
+      "bytes": 3077,
+      "sha256": "a573189cc6a31748ee781327fbc5d13c9e0fff24371720da62a6772044bdde2b"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/big_bell.png": {
+      "bytes": 10117,
+      "sha256": "c86226996402da06c8f1f7bbad6d147d55cde11bb106e5165292970a1f712478"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/small_rou.png": {
+      "bytes": 2837,
+      "sha256": "8eb1006a0dfa86e961185adaddecc432d7038d974e91cce4c1646e93a10585f8"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/material_76025_hyvfbk34n3.png": {
+      "bytes": 9887,
+      "sha256": "d631f71d8de2d780305e588e1474e4d1a5f60892362793b9967e70153b1ac63a"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/CommonIcon_small_gold.png": {
+      "bytes": 3697,
+      "sha256": "ef524c13185582bfad669d4dbd2445738234c882fdb2b8ed2142b665f0889737"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/material_76081_iuvt1geiv2n.png": {
+      "bytes": 14220,
+      "sha256": "9221be854b040d3df8fff73c9b95ce8d79b5f656b487e1759905f92bdccb9d2a"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/material_76110_iuvt1geiv2o.png": {
+      "bytes": 9733,
+      "sha256": "7e3691c6af6e61202002a7f9676489b71a982200a80b6410eaeb272c82b93655"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/material_76097_iuvt1geiv2y.png": {
+      "bytes": 15969,
+      "sha256": "50c25dbadbaedd7323cbd32f6e782c7625eb86f9f1bb88f5a11abda7252a10ad"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/material_76111_iuvt1geiv30.png": {
+      "bytes": 10072,
+      "sha256": "3a58ac2cd631d78937a78320e01e5656dd81dfd1fe7ece481b9810b563d64b45"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/material_76112_iuvt1geiv3f.png": {
+      "bytes": 11279,
+      "sha256": "069da8fdd61ad1f4701d0599a0ae1a832e272b9ed5008c54620638c3b7af3d10"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/ApMaterial_4_iwxmbk34nl.png": {
+      "bytes": 13991,
+      "sha256": "6d0a18244851987da623aba24475a98616cda12f0aefaa2aa60a7bf04bde2432"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/ApMaterial_5_iwxmbk34nm.png": {
+      "bytes": 18971,
+      "sha256": "a58319ea0559b36816289b6bd5af765ac91c240ffa1c04104a4ed7fb4aae3e8a"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/small_pen.png": {
+      "bytes": 2544,
+      "sha256": "afd62c96730620683b61cc1b82c4ae195232cd3008d02a01d3b5bf602771b6a6"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/big_pen.png": {
+      "bytes": 9445,
+      "sha256": "e38faee70ced4182b83487f0c78cd19ddec35c6cecab04bf7a99883742996ef8"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/CommonIcon_small_zuanshi.png": {
+      "bytes": 2740,
+      "sha256": "2d46af41344df5a05f87babb6ccfe6151aea41f900a320522beba1673ee8f24d"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/big_key_kndz1geiuwo.png": {
+      "bytes": 10683,
+      "sha256": "a1ec01a1ea9029fa9850251f4a35ea95af4ad6ebf3fdc00a6b0c40c85de159f1"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/small_key_kndz1geiuwp.png": {
+      "bytes": 3006,
+      "sha256": "b4406031f9121c79c1b81f44ce44f90509a4b961cf6c46b45e2ac83fa4adaa3c"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/ApMaterial_6_kqxj1geiv6y.png": {
+      "bytes": 16162,
+      "sha256": "eaa5ba2288d1bccef5c4dbf5b22cfd230ec2f9fe54a7aea4eaee339d9678344f"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/HpMaterial_6_kqxj1geiv70.png": {
+      "bytes": 14229,
+      "sha256": "943af1eae2f0ee6a4c56fe95c47ada494e682b6eb60aa687ced9a60f81e611b8"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/small_sxcard.png": {
+      "bytes": 3663,
+      "sha256": "6adeab3cfac96b4e94eb05f897c005a65c2020c897591f39774e65c17d43e0c3"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/big_horn.png": {
+      "bytes": 11278,
+      "sha256": "f2aa9845b6a98156f4f721a8f1c09fec5dfbc8dca059d2b899387475a799bf4c"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/big_whistle_oaew1geiuwe.png": {
+      "bytes": 12548,
+      "sha256": "cc980f9161ccdc488e17b35b95606ed8f563925829bb06456b365151bc350798"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/common_file_oaew1geiuwf.png": {
+      "bytes": 12112,
+      "sha256": "e9d813c8642c51b94deb73d34c86d2de8e5a40d20549c41d565fb91dfa068128"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/small_horn.png": {
+      "bytes": 2815,
+      "sha256": "d00b429d9295d90b684fca91370eda420066a7341414054c04858c50fa3640f0"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/small_whistle.png": {
+      "bytes": 3579,
+      "sha256": "f970a787516e42089abc8f308f6d858fa6b699d0d1b0ec5323914cefa925d3a9"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/big_rou.png": {
+      "bytes": 9196,
+      "sha256": "99368a04a6c8de32bbb5652593eb6a254386da3d611e32528d7cd27d0f2ba34f"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/small_suipian.png": {
+      "bytes": 2873,
+      "sha256": "eed510958e6f78b9641a0d0d4891eed9b1ecbcd812801a1c7f8d1b75bba021e3"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/ApMaterial_1_qljjbk34k8.png": {
+      "bytes": 12320,
+      "sha256": "d1f2f41b28ab4647414d8e72596562e1ca1d2b7b1d9e0f793f6d6d8932d819cb"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/ApMaterial_2_qljjbk34k9.png": {
+      "bytes": 13632,
+      "sha256": "865a7105155e1675d88f5cadc0c26fbac772a5010a12275a94b90f6d2f462460"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/ApMaterial_3_qljjbk34ka.png": {
+      "bytes": 16621,
+      "sha256": "e842590081235268d8b16e01f5bb68f04cdfaf865de55eef1cdc3e8ea640588c"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/HpMaterial_1_qljjbk34ke.png": {
+      "bytes": 14726,
+      "sha256": "4335040cc1b5ca76b866f86095d289a881f57be6cb740f89ac8f11fa64275867"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/HpMaterial_2_qljjbk34kf.png": {
+      "bytes": 12708,
+      "sha256": "89c2f5b4780e60a9ec9d677ff92d5eaf9ae5ee98be5d06035a2416536e289685"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/HpMaterial_3_qljjbk34kg.png": {
+      "bytes": 13808,
+      "sha256": "6a0dbf487db0fdc8c40bba6705eb217d6d362660883f319f420eb149e0b32362"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/big_gold_stj73w.png": {
+      "bytes": 12848,
+      "sha256": "919632bed3c8d46efcbad0a6e878bcf2215bf0c28ce5637eba8d07611240c601"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/big_lwquan.png": {
+      "bytes": 11242,
+      "sha256": "c83934b03b3eae5ca5ff3f85e845bd54dea15588692e347731a7b066b27236e6"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/small_lwquan.png": {
+      "bytes": 3151,
+      "sha256": "1eb22b679c48f9cd7f6735c5ba9e4ed6dd4b9ed0c58cfb5340d871276848135c"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/big_sxcard.png": {
+      "bytes": 12583,
+      "sha256": "042aaf70feff47d4a11dab4d117aa092f122521255f35d1b6c609eba9f5863ec"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/big_zuanshi_ur2ubk34h3.png": {
+      "bytes": 8133,
+      "sha256": "572214dba2559859cd7f07d966e1b7beea4ac44bcbd11bc78295fd71e26c2507"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/material_76011_uxwmbk34kz.png": {
+      "bytes": 11388,
+      "sha256": "1f20ffa3fb75358e90b701b240d77724a150e78773220094b545a09de3ff5177"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/material_76001_uxwmbk34l9.png": {
+      "bytes": 10640,
+      "sha256": "61980a6d75d20e63a418b6f5caf71aed28fdd18ea811abf923bd1151a3d9e558"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/material_76058_uxwmbk34lp.png": {
+      "bytes": 20412,
+      "sha256": "53c0e006e5544facb187bc2e960c25c17098b424e353800d6769940a99b7553d"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/material_76059_uxwmbk34lq.png": {
+      "bytes": 9891,
+      "sha256": "3e083623d0d5b5a45ecef71fe4f091450e63c76758b8cd961110adc1751a6b53"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/material_76041_uxwmbk34ml.png": {
+      "bytes": 18245,
+      "sha256": "d7eaeb122f21033f108f9362bb0972c6ddf5e809a9e341a6d9bde4ddff0a4681"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/material_76042_uxwmbk34mm.png": {
+      "bytes": 11646,
+      "sha256": "988687eab3766ebf76a9abe46bc330480ba9d5e70f9b81f0231e6b829b79fdf4"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/material_76075_uxwmbk34mv.png": {
+      "bytes": 15253,
+      "sha256": "0e617e6b63b3c275fcae9ea2c7edd381ffa329ef39bb0a0684b03c257a2f69b5"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/small_sousuo_vqoe1geiuy9.png": {
+      "bytes": 3530,
+      "sha256": "eef7b122f4ed8e34ed42c36ce2f59a0f45f622f57a57d7b30fc8b9fc181d7ef4"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/RelicUpgradeStone_01.png": {
+      "bytes": 11313,
+      "sha256": "6626217876f2b7157c7c5662c3bc0fc547fe8f330c53c6e5ce1cb59a8cbceaf9"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/HpMaterial_4_yw2abk34nt.png": {
+      "bytes": 16394,
+      "sha256": "79379bac3cae9012d8f9d712b41a4451be8377b35e8daa26a55822c0aeb79c0a"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/HpMaterial_5_yw2abk34nu.png": {
+      "bytes": 19880,
+      "sha256": "e6b4a8e9206cb58a9e6d98a9e3180c5bb5bd1a7f706661a19eed78bddd4b112e"
+    },
+    "client/Assets/Editor/MiniwowShopResourcesSetup.cs.meta": {
+      "bytes": 243,
+      "sha256": "1fa3e9121c4f7304058382e87266c069614d7de9605f3e8c83b10ed7cf1c374b"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/Function_21.png.meta": {
+      "bytes": 3691,
+      "sha256": "37e6931d61a4adff3765bf5f1cfeab29a8ec6dabc03b441418fe20d804ab170d"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/Function_44.png.meta": {
+      "bytes": 3691,
+      "sha256": "318bb4fd65039fe675fb9681639784e3c04337b12584423453d1cc96eb0e5296"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/Function_65.png.meta": {
+      "bytes": 3691,
+      "sha256": "4d56ad244a1e2b791e2c07dc04692fccab06b0681f2a3db6e3daa9d31ab4fa1f"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/Function_76.png.meta": {
+      "bytes": 3691,
+      "sha256": "0338a7ad5e91a682adc5aa1d2eb3733b5d576f8cf975fd62f1e4b937e9c4bc80"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/Function_7.png.meta": {
+      "bytes": 3691,
+      "sha256": "5cb3343749c80d708ffd7c1ed53a2af47d31e551d83d398da4dfb697cce98b6c"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/expl_button_6.png.meta": {
+      "bytes": 3691,
+      "sha256": "fb36ad0ae1b24f65e655b57ae365f76484195cb5711a2d78c1c9725d151dd50b"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_icon_10_0.png.meta": {
+      "bytes": 3691,
+      "sha256": "c529915d147004421271dc9cda7b1c59c1e84dab6e8ee5af13346af66da42695"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_bg_9_1.png.meta": {
+      "bytes": 3699,
+      "sha256": "bc5ca2ab66acccbaf59f074aba3de1d4ffe12461811db6e559cc266d63051a98"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_25_0.png.meta": {
+      "bytes": 3691,
+      "sha256": "9c840972170ea730184600347e86d6bd1973a1715e647df78774f6527f674f4d"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_20.png.meta": {
+      "bytes": 3691,
+      "sha256": "282aff08f4a5bf3f44eca1169ec8ddcf5fa162cd69081d5500bd506e079fcbd1"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_button_10.png.meta": {
+      "bytes": 3691,
+      "sha256": "bbb95b2df6d3d16f5366dfc586ba17219a7fa684bf6303b1d951ac4652a22722"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/shop_bg_4.png.meta": {
+      "bytes": 3113,
+      "sha256": "1b6861e5d35cb52ce5fe433e4a0187d1a58549dd3fb5feebaed2d6ea50be6e20"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/shop_bg_3.png.meta": {
+      "bytes": 3107,
+      "sha256": "7a3c7ab1e58b42b623ca938595d25e0e2fd6d5c7be8f808b36944a46bda9ca3a"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_icon_10_3.png.meta": {
+      "bytes": 3691,
+      "sha256": "398c052d70e1a8d367486a9c9f1523f892e0f9f9c5df4ebb2991431a8cab35b2"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/jjc_bg_2.png.meta": {
+      "bytes": 3696,
+      "sha256": "7671fd22956afe48449078aa18187ce1e47a71a1ad17964c01c8bb0e91dc1b94"
+    },
+    "client/Assets/Data/Widgets/Battle/Deployment/Images/g1d8o2bx_dlfobk3446.png.meta": {
+      "bytes": 3691,
+      "sha256": "e38ede36bf6e8171b8d68e0f5b43f3f959028813b96969f719583b35f1119859"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/goldshop_bg_10.png.meta": {
+      "bytes": 3115,
+      "sha256": "fbb760e0098f4a08acfab1d5cda8a1889f48d73ac89a167fa87130df59a3f609"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/common_bg_18.png.meta": {
+      "bytes": 3114,
+      "sha256": "6cd6ced3a25ca6aa2ce58d309e1b3f5761f334cdfd8a2f0b382238c0fdabcc0b"
+    },
+    "client/Assets/Data/Widgets/Inn/Resources/hub_bg_7.png.meta": {
+      "bytes": 3113,
+      "sha256": "8a5f1dfd182c8bbacfef109768bcb8e0876a95816e1ed551214d1a7860ae7598"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_25_3.png.meta": {
+      "bytes": 3691,
+      "sha256": "d00a7736c6dbc5bed5f7c3e39687304a64736884f62dc79d7a8de476a719c97b"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_25_4.png.meta": {
+      "bytes": 3691,
+      "sha256": "8a1c53414acbad483825acda801d9d79b5f13c044b7ba9a698a06076150535f0"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_25_1.png.meta": {
+      "bytes": 3691,
+      "sha256": "22c6d3cd996d3a91f6e3fc836d417575d2da08daf94cb59b39ce436107c0963e"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_4_3.png.meta": {
+      "bytes": 3691,
+      "sha256": "7b67ada3989f13c1b217853d0b6309650bc086dbb2de99a38ea03b2dfecfc95a"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/hub_bg_2.png.meta": {
+      "bytes": 3692,
+      "sha256": "34cc5e02093caeeb7d01241f2a92c8a5124aba096ac41fd0270c289ba7aebf07"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/hero_bg_30.png.meta": {
+      "bytes": 3691,
+      "sha256": "89d1566910c0a8d574d7ab1d1d7618e21b22799d8baa80d049e8c0ef9bf7c3ef"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/relic_bg_17.png.meta": {
+      "bytes": 3691,
+      "sha256": "edc4d40d04661e7cb4ac339c31171d5209170dbdd89b1d06a6722e15ec5b8454"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/Common_common_icon_16.png.meta": {
+      "bytes": 3107,
+      "sha256": "2b2f86186dbb990d69cbf8ee0d85fd7aac1c7ac433c632987cbd72b23ac10693"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_title_27.png.meta": {
+      "bytes": 3697,
+      "sha256": "0ba1c23d41a73f4d09aa834b7dc98b5d38be1a59fc51666344d2a546dc4c6eab"
+    },
+    "client/Assets/Data/Widgets/Inn/Resources/shop_button_8.png.meta": {
+      "bytes": 3107,
+      "sha256": "207584224573bd902cc64b33d7d849b1e16c109e0f4b1d8509249be9e69dbfba"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/hub_button_14_0.png.meta": {
+      "bytes": 3107,
+      "sha256": "cf0be5dc755a0f15b764475705178bc1a972687753f864379555ba3b4cde5111"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/common_bg_13_4.png.meta": {
+      "bytes": 3111,
+      "sha256": "71a2af7c886da506fdf3f7246df8042524f1eb272a61dbe4c0aeb27da77084a8"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_4.png.meta": {
+      "bytes": 3691,
+      "sha256": "de1f91fe109a6cc5e82e23a066c1c4446ca0cfef682569743599be9420623876"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_title_21.png.meta": {
+      "bytes": 3697,
+      "sha256": "9cf083020b27f435951c7aaafeaa7bbc2dddfe445dae6560ad25dffaee557977"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_25_6.png.meta": {
+      "bytes": 3691,
+      "sha256": "776ebbbb8311eed2aa2819ef847bce9cb0a22d2b190a6bfba9e4af96973e4e06"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_25_7.png.meta": {
+      "bytes": 3691,
+      "sha256": "79129e9692c0da02c60e23e6af81a54fcbc61e6bd116dc8c4626f30b2a62c422"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_25_8.png.meta": {
+      "bytes": 3691,
+      "sha256": "1f4a5571de620fb595e0a6e6036b677a40fc268b822dd13f554a89fc0a0519bd"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_25_9.png.meta": {
+      "bytes": 3691,
+      "sha256": "baee56669fa8debece61b1b486e0617e1261016df4a032b68c5725955fd64c43"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_4_1.png.meta": {
+      "bytes": 3691,
+      "sha256": "ad418cea66bce74b6e7c0cbf08beed67fa81322b0aa64169c44c13a85e9097be"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_4_2.png.meta": {
+      "bytes": 3691,
+      "sha256": "7f1a5d820b235ec38894301c8c1e0d435531a7760a97a4f8dc6deb1b73fa4263"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/common_button_16.png.meta": {
+      "bytes": 3107,
+      "sha256": "0522eb4ef95489b3f0a5d1021d3404daeb51638edfc6e9ee498f5a6995b45ccb"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_icon_10_4.png.meta": {
+      "bytes": 3691,
+      "sha256": "84f589f33c6e5134cff1d099fdf7c13c79dee766cf4b74ae5628c116e94f3e19"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_icon_10_5.png.meta": {
+      "bytes": 3691,
+      "sha256": "a4e131af504280062d25d29cba84193c66a631618043dafe5f41e7212a0147e8"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_icon_10_6.png.meta": {
+      "bytes": 3691,
+      "sha256": "c90f7cacad55fb2e981b1846e2e9bafa37611605bf5a960f46eb290c423feeea"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_icon_10_7.png.meta": {
+      "bytes": 3691,
+      "sha256": "67ee29ee84117603c35b7d3136e04d741e32a7bfd5225d151c21e3de3c7c9fc7"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/common_bg_13_2.png.meta": {
+      "bytes": 3111,
+      "sha256": "8aa51dff955255b00458036397d26ab48450b5689ed754da628da444e6691d70"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/hero_head_01.png.meta": {
+      "bytes": 3691,
+      "sha256": "cd31dad168ae64a76e03c86d54fce63104e5451b7882315257eda831a34bd0f3"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/common_button_15.png.meta": {
+      "bytes": 3111,
+      "sha256": "e00df49f7f9581204a64e5a656e247cfd4ab579f6ba253102e89ba97d49fd0c0"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_button_3_0.png.meta": {
+      "bytes": 3691,
+      "sha256": "f109c2814340490c0a1e37fabb17ae0487cd83a2a948c80c5a9cbba022fc6339"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_25.png.meta": {
+      "bytes": 3691,
+      "sha256": "4a6845df31511e59f1867e0e74c4e392620004004f585c364ea35e375659db6b"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/common_bg_21.png.meta": {
+      "bytes": 3691,
+      "sha256": "13b96883949a56c09ccec897715030dd88d5d7380ef2ec921a7b6a9e15d4b5f0"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/OriginalPadding/common_bg_22.png.meta": {
+      "bytes": 3691,
+      "sha256": "1ab58f78054b48699e5b01a1a9888ccf618792d407f89e8e814c911d0c41d676"
+    },
+    "client/Assets/Data/Widgets/Battle/Images/common_bg_23.png.meta": {
+      "bytes": 3107,
+      "sha256": "71e33f0c7b3b7a8090a82a082ebcd5a297da12b25fa6ff8782a7f402dde6bfdd"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_24.png.meta": {
+      "bytes": 3691,
+      "sha256": "88b09df6395c6c59dddd22a544a3793dd6bdd504c91a18f0872bf80ae846662f"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_button_11.png.meta": {
+      "bytes": 3695,
+      "sha256": "5e25df3e33809c651f48d929902156d0fec766130b23f3cbe067e04aaf21229f"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_icon_12.png.meta": {
+      "bytes": 3691,
+      "sha256": "c09fbe6c8221ca7d8ada1573e1338884d903f438f1f51035c2090166bb89cbfb"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_icon_10.png.meta": {
+      "bytes": 3691,
+      "sha256": "e2a51004f788f585223c2c48b87199579273728d1733b102ecf6d8c5438c4aee"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_title_25_0.png.meta": {
+      "bytes": 3697,
+      "sha256": "fd529ac3a32ec6d0fa65be09ec95359c1f8b2c3fc0dd648917fb888021cfb4b4"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_20_2.png.meta": {
+      "bytes": 3691,
+      "sha256": "819a36da83e940416a5658fb5d77e280deb5bd246d85cb98b37ce1c6f6d7487d"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_20_1.png.meta": {
+      "bytes": 3691,
+      "sha256": "dccb175ef04cf08a7dc2770e086dd311815e4aff65edba0d8884c0c805ecb808"
+    },
+    "client/Assets/Data/Widgets/Battle/Images/common_bg_15.png.meta": {
+      "bytes": 3695,
+      "sha256": "cccfa72cdf8254ebd57c29a5617458e233ce543370a63aa6327fb9279579d42a"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_4_0.png.meta": {
+      "bytes": 3691,
+      "sha256": "44b759e9ea9971ea0a62bfd9415fe652ba861747e7fc10b10f28085753f7cdf0"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_bg_5.png.meta": {
+      "bytes": 3693,
+      "sha256": "0aa2e7701b79effb10de1ccfdfa8038e70af7484c562a663fa815cd4e2b3f87b"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_bg_6.png.meta": {
+      "bytes": 3695,
+      "sha256": "716677c29319d89625519894c64e65fba8155294340e8e1cc27a07ec3c2b1353"
+    },
+    "client/Assets/Data/Widgets/Battle/Images/common_bg_8.png.meta": {
+      "bytes": 3695,
+      "sha256": "6c5979fd5e3bbbd4b5f60d1c5af1bd36f1e41514c6e6e26b503af181abc298bb"
+    },
+    "client/Assets/Data/Widgets/Battle/Images/common_bg_9.png.meta": {
+      "bytes": 3699,
+      "sha256": "62633e087b57aba99751838c5d8adb788cd7e985c6ed19d4611a0f00e8ff18eb"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_button_1.png.meta": {
+      "bytes": 3691,
+      "sha256": "fb0b6faf8892f17af876602ad73a926ed66fec98021995524887a2be75d46925"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/common_button_3.png.meta": {
+      "bytes": 3107,
+      "sha256": "89128b2091fe1fd98508a427ae16a9b755817873d917ae02c2ff9c5e82f69c0b"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/common_button_4.png.meta": {
+      "bytes": 3107,
+      "sha256": "0ded858895fa52e78f8ca81f90f9da65a94b46d3adba0a6d3b6f4bc0b3bc9b5f"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_button_5.png.meta": {
+      "bytes": 3691,
+      "sha256": "bb81f416917f54f04fcbad3fd23d407f3e7443c875c7197654e6a145f33ffa9b"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_button_6.png.meta": {
+      "bytes": 3697,
+      "sha256": "b511eadc702e8d3d64bc2ecfacbe9578d1aada76d00df1ec344be3a1023d9b4b"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_icon_4.png.meta": {
+      "bytes": 3691,
+      "sha256": "4670695b46eb3009805f690bd6760486d63d7c102348ac0b1a16b81a6c8e70a6"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_line_1.png.meta": {
+      "bytes": 3693,
+      "sha256": "4ad710fd2c7ef78427fbc6da9196adb10d637c690a46079bde025c88a748e9f9"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_button_2.png.meta": {
+      "bytes": 3697,
+      "sha256": "595f949374a35cb06b78dc84ed4447473ea753d08afe1d8d9a3f77186c4c5db2"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/common_line_2.png.meta": {
+      "bytes": 3693,
+      "sha256": "2456f95e1182de2278ea38c1fa489740092748b60a59514209adb38f10e3dd7b"
+    },
+    "client/Assets/Data/Widgets/Inn/Resources/common_icon_5_2.png.meta": {
+      "bytes": 3107,
+      "sha256": "b2bd1a90c7bab1cb1ceb15ae3224a11564daf39c5bb93e00e2bd0107390818e5"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_bg_14.png.meta": {
+      "bytes": 3695,
+      "sha256": "4c60997deda3779bd9dc36a881838ca7701e4d328794e623224855767973794d"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/common_bg_6_3.png.meta": {
+      "bytes": 3691,
+      "sha256": "c2e03a18c62f45be18761b51aa9afa9e7d0e9d94286ac9b816d3fcb412b6fe91"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/common_button_17.png.meta": {
+      "bytes": 3109,
+      "sha256": "4fcd0b901f5cebb8086e0aa7fedc2c696e663f8da6fd78c74dd8d6c01d8f9e27"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Common/jjc_title_7.png.meta": {
+      "bytes": 3691,
+      "sha256": "68915b8edc12fc998d816055c071ef952d59211ba340e51eba677a6c9ca7e93e"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_icon_10_2.png.meta": {
+      "bytes": 3691,
+      "sha256": "b57e87fe3552c557e55e85a7b5ca84c7631e25f4e88619f0d39533ef594f460f"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_icon_10_1.png.meta": {
+      "bytes": 3691,
+      "sha256": "cf7f34fccc028a63fafbb315dc8464df03baf10eedd61b9c6f06fef8aaa8dc78"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/common_icon_23.png.meta": {
+      "bytes": 3107,
+      "sha256": "54dc5a257537778b8e738eb8c347aa3078509229ce705bc09b7b220a2cd69873"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/shop_bg_1.png.meta": {
+      "bytes": 3111,
+      "sha256": "ead66545fc9fa35b6380cfba79dac179e087696a6b13b68a4cb1cad881eaff85"
+    },
+    "client/Assets/Data/Widgets/Blacksmith/Images/hub_bg_8_0.png.meta": {
+      "bytes": 3107,
+      "sha256": "8fda774a32d3ca247461c1153bd053d19a86d8b3fbcfb4a59b95ab103c3268d1"
+    },
+    "client/Assets/Data/Widgets/Hero/Images/common_button_7.png.meta": {
+      "bytes": 3691,
+      "sha256": "928468ae8b5c0c32ee49a4229b8da41bc7e918907055653f6e589b6f8026714c"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/shop_title_1.png.meta": {
+      "bytes": 3107,
+      "sha256": "bd38ecba2f9db85bbc49a4f3ffa03360dc65ccf5c9f10286de96093c8aca6372"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Shop/goldshop_bg_5.png.meta": {
+      "bytes": 3691,
+      "sha256": "e915c5c7bb8f1fc34be9d6f4ba7063f8c97c441933f84239ac940bde39cfab3e"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/goldshop_bg_12.png.meta": {
+      "bytes": 3107,
+      "sha256": "9ab124af7085995e0819a5324d7821065788005c86b9def8a33a320056e70c0a"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/goldshop_bg_11.png.meta": {
+      "bytes": 3107,
+      "sha256": "72512f938ca9802a682cc84edcb488ebf8fa9cf5f83a1ac9230a6abbdccc0266"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/shop_button_3_1.png.meta": {
+      "bytes": 3107,
+      "sha256": "9c1b45be56f754c8882bc037795a92fefb10ed42116e971e4edc2b025a5b9ba7"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Shop/shop_button_4_1.png.meta": {
+      "bytes": 3691,
+      "sha256": "236fdd0c9dc4bc9e8b32f2bd497a014f84d1887601e5891402b7b65f30c11a6b"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Shop/shop_button_2_1.png.meta": {
+      "bytes": 3691,
+      "sha256": "fa785d8a5b9917d56b3b6a78a1249e12ff25422e5c9130fbca677156356bd204"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Shop/shop_button_2_2.png.meta": {
+      "bytes": 3691,
+      "sha256": "4d97c60991eeb00d9c5fc0402eb82de55fe0dd3918c5f3a2d2de4a639a85c08c"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Shop/goldshop_bg_9.png.meta": {
+      "bytes": 3691,
+      "sha256": "610382cf1b7910d85499119c38c70b43fb473732caea1b78ead52e25ccf87424"
+    },
+    "client/Assets/Data/Widgets/Shop/Images/cons_button_1.png.meta": {
+      "bytes": 3107,
+      "sha256": "cacb0a30f5411ec1d0ffc4aa2677017903f2782abf531849e1873bfa8e92d5c5"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Shop/jjc_bg_2.png.meta": {
+      "bytes": 3696,
+      "sha256": "d6d366ae346d215b7b39a059d5bd3af65c5e0124713ae8d9d181b55f968de842"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/cons_icon_1.png.meta": {
+      "bytes": 3691,
+      "sha256": "2ef0b16cadf17b40f08d85d99e0eed94ecf0691bee640a92a4d5a1e74da88308"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Shop/jishi_bg_2.png.meta": {
+      "bytes": 3691,
+      "sha256": "87fd52f8c99218e62325398448b2dbeedd41594ba9cacb9fd467b3d296c53db7"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Shop/jishi_bg_3.png.meta": {
+      "bytes": 3691,
+      "sha256": "cfda16e7e442166eabef4b27e4b058a5db14ee585365e5cb68629e1b35a2fcc2"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Shop/jishi_bg_4.png.meta": {
+      "bytes": 3691,
+      "sha256": "b9259e2beacf92d4b7410ab52abe1c4abe60f2f6ffc96a3cb3e811990157ca2d"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Shop/jishi_bg_5.png.meta": {
+      "bytes": 3695,
+      "sha256": "b4605196906574810e95ce7ee3820b1f22016e499981fed33a7e78b20d50abed"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Images/Shop/jishi_bg_6.png.meta": {
+      "bytes": 3691,
+      "sha256": "d9e0b1129bdde9d8a1d6fc2c22ca0b40227bfba1da90563f10187a4bc302548e"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/small_bell.png.meta": {
+      "bytes": 3691,
+      "sha256": "05e85b02265f6ecf0a3c94dd82a9e5c6bea124815a9d28f879a942cd6c6f40e2"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/big_bell.png.meta": {
+      "bytes": 3691,
+      "sha256": "3b972e4589b1f292997943ec6e3b109540a9b893efc384aac5cf39c793e79f31"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/small_rou.png.meta": {
+      "bytes": 3691,
+      "sha256": "08292e8c3749f69fa68b6c9007823329db6bb31a5ec08a94a5792046ae8c914e"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/material_76025_hyvfbk34n3.png.meta": {
+      "bytes": 3691,
+      "sha256": "632b299951a07edf0c1fbdb3d32453f1d1bb35b66746b1affc7e64fc229656d8"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/CommonIcon_small_gold.png.meta": {
+      "bytes": 3107,
+      "sha256": "e1a714e540d0e891308be42f0136829c69c6ced803cffde06af6cbaed449356a"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/material_76081_iuvt1geiv2n.png.meta": {
+      "bytes": 3691,
+      "sha256": "0669f0c5fe4c954e7d89c553ac09b1f61fbc47abdc2e25729501e6aa2622d91d"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/material_76110_iuvt1geiv2o.png.meta": {
+      "bytes": 3691,
+      "sha256": "fb166401ab5509af99cc74608cf5ec80e9bedea087cfd1a98a768abe960211c6"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/material_76097_iuvt1geiv2y.png.meta": {
+      "bytes": 3691,
+      "sha256": "511aaf0a54cd7c4ade20cd6f801d05aa66a2ec992a8b34f2ff2f03bbef84139a"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/material_76111_iuvt1geiv30.png.meta": {
+      "bytes": 3691,
+      "sha256": "5af217a22a80b0aef6b7a721a1823db392378194141019a6bdec3338e7ef3e0f"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/material_76112_iuvt1geiv3f.png.meta": {
+      "bytes": 3691,
+      "sha256": "0ea00349bf0c931d65088866018f1f0e89f95ed175b820fd8d73bb6ceffb9c7a"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/ApMaterial_4_iwxmbk34nl.png.meta": {
+      "bytes": 3691,
+      "sha256": "65ed1d9c3a4342c155e334cf44ae9f8c0634e1f39d48a351db2cca94bb51c7d3"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/ApMaterial_5_iwxmbk34nm.png.meta": {
+      "bytes": 3691,
+      "sha256": "1f61ae29b984450a41571167ec7fe378e2918c5972641574c2ced8b2b82dbc7f"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/small_pen.png.meta": {
+      "bytes": 3691,
+      "sha256": "040e500b2aa4fe128819ba0546ceae65e5b390e2f125cbf4b9aba6f02e54d618"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/big_pen.png.meta": {
+      "bytes": 3691,
+      "sha256": "25db53afcc49f8ced3eedf6f0fe106dc42f61e85d62153e7b99f190708a9b639"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/CommonIcon_small_zuanshi.png.meta": {
+      "bytes": 3107,
+      "sha256": "074b4307f60a0a2fa667acc61fd4aa4d41f6ea29e6a9aff563fb1d5c0281c75f"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/big_key_kndz1geiuwo.png.meta": {
+      "bytes": 3691,
+      "sha256": "63707769d5b2bb4bdaa3a85e84d6f100bca5b898b5ff8c16afa38c2dc557ba29"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/small_key_kndz1geiuwp.png.meta": {
+      "bytes": 3691,
+      "sha256": "32b98ae845fe44152608ff28ba3f2efec4d644b8f81eb5a83a9ebb25e2ec57e6"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/ApMaterial_6_kqxj1geiv6y.png.meta": {
+      "bytes": 3691,
+      "sha256": "396c8410ef70b9136261775973a2106cf72426a7bd5322a2b0760b2541f07ce3"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/HpMaterial_6_kqxj1geiv70.png.meta": {
+      "bytes": 3691,
+      "sha256": "0cc962c80d50d4e494a4683972d7cd1a5f78220b3e6ef0593596905b28a0f809"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/small_sxcard.png.meta": {
+      "bytes": 3691,
+      "sha256": "71ee0c27540bda15ff937fdffe67c94d60e29abe80c1fb21e94104e3aac1d305"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/big_horn.png.meta": {
+      "bytes": 3691,
+      "sha256": "c4f8593f7cf28659e19a99f685a7c4199ef314c9cc1a84e0e5c2e0f9a0262793"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/big_whistle_oaew1geiuwe.png.meta": {
+      "bytes": 3691,
+      "sha256": "f283989238ba9178674528615b4fd0f24a86cb841455f3114acd7cdd57999c3c"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/common_file_oaew1geiuwf.png.meta": {
+      "bytes": 3691,
+      "sha256": "dc83a7c85e765f9ebb23282f003a175b515c2c4cd7c9ed894a1c6f8135aca2bd"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/small_horn.png.meta": {
+      "bytes": 3691,
+      "sha256": "daf29f32c7c56ee3631a5edbbd932eb14b3c652761d7dace4f9a4d2e04126c08"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/small_whistle.png.meta": {
+      "bytes": 3691,
+      "sha256": "e1dbba0ba367b5c489992be86f7e5ae97402200296ac9706817dcd6ecae9a006"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/big_rou.png.meta": {
+      "bytes": 3691,
+      "sha256": "3d443f844284525fbea794b115f7f7030c482de8b4af5e89af973fd7ece2f35b"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/small_suipian.png.meta": {
+      "bytes": 3691,
+      "sha256": "f5bcd386527a66fcde754c02e5975bc0c92194a785581ab8095e775b5ac41ac2"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/ApMaterial_1_qljjbk34k8.png.meta": {
+      "bytes": 3691,
+      "sha256": "7d2c735a258e8c4c33532231381d416684d0db0e67334c6618d2581c7e6d1a5c"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/ApMaterial_2_qljjbk34k9.png.meta": {
+      "bytes": 3691,
+      "sha256": "72f5d10266ea0eed968e36ef6a92afbc9dbf57b05124a39c10812c5d9fec9f4f"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/ApMaterial_3_qljjbk34ka.png.meta": {
+      "bytes": 3691,
+      "sha256": "6bef6764e8c792c1e846f2459638c52486c6c7b36e18accc357113192ef8c862"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/HpMaterial_1_qljjbk34ke.png.meta": {
+      "bytes": 3691,
+      "sha256": "394ddbe201561e525a0976087d7949e8a9c37f5a58e4ee12aba121073e8d84c5"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/HpMaterial_2_qljjbk34kf.png.meta": {
+      "bytes": 3691,
+      "sha256": "23326705911ec39b665eba34a1d2055987962532a3bb7aa543677a9213ad1b9d"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/HpMaterial_3_qljjbk34kg.png.meta": {
+      "bytes": 3691,
+      "sha256": "af948c1a2b89bef612ec7e858198034c9664269b97244900789d6e096a063952"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/big_gold_stj73w.png.meta": {
+      "bytes": 3691,
+      "sha256": "6882f8e2bedde6d1e753df09c64a602ecaf50473e0cf8364bc7353b4704557b7"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/big_lwquan.png.meta": {
+      "bytes": 3691,
+      "sha256": "65c372f3dd4991f3c2423a5f8abeab43148627bb8de6e64d2fbdac208229c283"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/small_lwquan.png.meta": {
+      "bytes": 3691,
+      "sha256": "def6d0c9267ba2d2a04910c69b4223f7f253bd2b44413109642af8a4471d314f"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/big_sxcard.png.meta": {
+      "bytes": 3691,
+      "sha256": "b3de804d0da70c756a99b52487d67e82fc160e1deb358b10a8f4e38cb107184e"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/big_zuanshi_ur2ubk34h3.png.meta": {
+      "bytes": 3691,
+      "sha256": "8650dc23e906839c6509e77d5d4de952b8fdb3357e4ba733cd8177d054aa7a32"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/material_76011_uxwmbk34kz.png.meta": {
+      "bytes": 3691,
+      "sha256": "c0b19cd43509f3fb6e87f71e5b9b81bbc1fb6f81cb6dc955aa65224bce460e15"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/material_76001_uxwmbk34l9.png.meta": {
+      "bytes": 3691,
+      "sha256": "1d2184acde5f18d8322a254887934b5f8b60696a38f192920c8ed7625856a05b"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/material_76058_uxwmbk34lp.png.meta": {
+      "bytes": 3691,
+      "sha256": "47ab851677d11fc6ab1df7d99b664a3d881ada98a0ff3c0c3d3998e538ec03fd"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/material_76059_uxwmbk34lq.png.meta": {
+      "bytes": 3691,
+      "sha256": "af21046e36418d594e28b39f843175dd285374431c7d7f08043038871ce7fe90"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/material_76041_uxwmbk34ml.png.meta": {
+      "bytes": 3691,
+      "sha256": "7ecf9583fccdf32e4293c5a239e401437e366d74e6597eb81ca33073f0878e1b"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/material_76042_uxwmbk34mm.png.meta": {
+      "bytes": 3691,
+      "sha256": "bb6b8504dfce39d9bcf04ff7dcfdc288b9978670bdb53b8fda50aeb51da8badf"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/material_76075_uxwmbk34mv.png.meta": {
+      "bytes": 3691,
+      "sha256": "d80d01887b5f4f2c7bbca8549956e8720c384f6cfff6766fd355d61eec992558"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/small_sousuo_vqoe1geiuy9.png.meta": {
+      "bytes": 3691,
+      "sha256": "d4b6901f87b233fc91d428ccea522a3dc58654859f220f00b1ba0c328600d5d2"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/RelicUpgradeStone_01.png.meta": {
+      "bytes": 3691,
+      "sha256": "0230926d6ec3c3a90101cc276de008887fd935b66e9ba14f61e23f4ada266a34"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/HpMaterial_4_yw2abk34nt.png.meta": {
+      "bytes": 3691,
+      "sha256": "f62d3fd9cca021a358e990a8a89449e900d4cc314adbf68d467a98d0e4674374"
+    },
+    "client/Assets/Data/Widgets/Common/Icons/HpMaterial_5_yw2abk34nu.png.meta": {
+      "bytes": 3691,
+      "sha256": "f93f27fc391e705b5a87b3fe767a5cc03ebed4aa8c8231aaec22bd14c8e0b943"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Effects/circlestretchy.png": {
+      "bytes": 17097,
+      "sha256": "257b03633b8c3522e2ff83bc060c02e5e588c7f4606f2a921ac17a3b6be4fece"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Effects/circlestretchy.png.meta": {
+      "bytes": 3659,
+      "sha256": "263ac4907459227f971e193fed150408fda7cb1aaf49db612ad7f85ee8ade3cd"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Effects/circlestretchy_AB.mat": {
+      "bytes": 2062,
+      "sha256": "0d8d3298867dc6cd46919897bb5a0829beacb4c3b376eb8619e74afcd730bd29"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Effects/circlestretchy_AB.mat.meta": {
+      "bytes": 188,
+      "sha256": "df6fc5779f105867a11c7cd9e1818a80311a67d784845b3c8424513706dca682"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Effects/ef_mat_glow_11.mat": {
+      "bytes": 2082,
+      "sha256": "fbc1b896999a3f64c8db5cd210e56bfdc59612445a47bddfbfec2507b33f73a0"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Effects/ef_mat_glow_11.mat.meta": {
+      "bytes": 188,
+      "sha256": "6d0997ce19f8eefcdc1facd5fd72db7e0fddd587cbfd721587e07e9fbc7e708b"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Effects/ef_mat_object_3.mat": {
+      "bytes": 2060,
+      "sha256": "1f7c834dc5eb4a3c2552fc697943e0cff7b3338b34306d7d49b298c53b2f8672"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Effects/ef_mat_object_3.mat.meta": {
+      "bytes": 188,
+      "sha256": "90e8f5d3607a409fee471e7ebd20f33b0d36b08df491f387b5457f6361a0d222"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Effects/ef_tex_aperture_01.png": {
+      "bytes": 2792,
+      "sha256": "6392ee672c642aa2cf15e4681128293a6c407fc527ee986228a04824a93e1bcb"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Effects/ef_tex_aperture_01.png.meta": {
+      "bytes": 3659,
+      "sha256": "894a31370ad48ba0e22c7954d3c7acdd92070647c1f9b36c8aac9a7b451863d4"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Effects/ef_tex_glow_04.png": {
+      "bytes": 89225,
+      "sha256": "2a65bad350ba852641d25d788aaed267a98f248250a7f9e89852666a45581fdd"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Effects/ef_tex_glow_04.png.meta": {
+      "bytes": 3659,
+      "sha256": "3a76e4cf052e1a8df424d0833b61439c1ca18eacb9a507ae0f65efeeef2307a4"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Effects/ef_tex_object_03.png": {
+      "bytes": 45406,
+      "sha256": "930474b8e297826411a219f09a3771be19593d9ef956836b4c188bd2583c06b2"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Effects/ef_tex_object_03.png.meta": {
+      "bytes": 3659,
+      "sha256": "3b974c8ae37648a81f8e06459c04b7d6d0ac7ff23e7da217f2c972b2eeb71fb0"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Effects/e_ui_wuping_huode_1.prefab": {
+      "bytes": 227897,
+      "sha256": "212384141bfbb7da25af2dccd1a037014d44054cbaf99cce2a4c542820ce2f70"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Effects/e_ui_wuping_huode_1.prefab.meta": {
+      "bytes": 154,
+      "sha256": "a2ddcb0de4cd4898fe92db789d7b578cba2ccc83ce802a5be8a849e8f031591f"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Effects/ring_ADD.mat": {
+      "bytes": 2076,
+      "sha256": "f6a8530db84d5b0a2817f39df18cae807f72c0ac2ff4fe6b5137480e261a9672"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Effects/ring_ADD.mat.meta": {
+      "bytes": 188,
+      "sha256": "a9c92dc224ea6cf462979d8f51254ce6953e2f25aa9980a2c29f44fd3506fe55"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Sounds/ui_short.wav": {
+      "bytes": 14414,
+      "sha256": "5802e003f8fd421620caace7a7cf25d80afeb93ede8455b85b27dc4d252c6db5"
+    },
+    "client/Assets/Data/Widgets/Shop/Resources/Sounds/ui_short.wav.meta": {
+      "bytes": 485,
+      "sha256": "b6efa2e2bcbac46aaa5c5e66b6e43007da1ff80e688c03cc3009d1099c02700c"
+    },
+    "client/Library/GameCLI/ShopMarket/resources/native-final.json": {
+      "bytes": 47188,
+      "sha256": "25a91ace7569b23f14dffc0bd5be094b547deb4abc985b1933fa91e446be2539"
+    },
+    "client/Library/GameCLI/ShopMarket/resources/native-first-apply.json": {
+      "bytes": 3418,
+      "sha256": "5c6b6768939ed54394c68e5334313fabe48a138e9a35d4db8f92a71ccd3e731a"
+    },
+    "client/Library/GameCLI/ShopMarket/resources/native-preview.json": {
+      "bytes": 89,
+      "sha256": "7e36746fae96c38cbdb04e8e24530f17a411d9daa5745044f4ad985bcd7d0e6a"
+    },
+    "client/Library/GameCLI/ShopMarket/resources/resource-architecture.json": {
+      "bytes": 87,
+      "sha256": "fd0f1bb77197589c50baf7a9fc005dd80c12627f5b337e3c9e4739023860422c"
+    },
+    "client/Library/GameCLI/ShopMarket/resources/resource-code.json": {
+      "bytes": 7607,
+      "sha256": "c7f1bb31dd85fec8c552a9125cb57e3ae678ee5d052060a114b7d6570c878a35"
+    },
+    "client/Library/GameCLI/ShopMarket/resources/console-final.json": {
+      "bytes": 239,
+      "sha256": "153fbe7f76e6290ca8a99c2e36ccd54f79556904284cac6b5f017fa3ab412330"
+    },
+    "client/Library/GameCLI/ShopMarket/resources/state-final.json": {
+      "bytes": 252,
+      "sha256": "b4f8665a2453e3c5f68321d5d782dabaca1caab70779fc86d405ca562baa0671"
+    },
+    "tools/shop-market-system/RESOURCE-DELIVERY.md": {
+      "bytes": 6272,
+      "sha256": "02416a3d9aaeff66aa8a00f92ec6d4d055011e19ee077ab40da00dc0cf2708e9"
+    },
+    "tools/shop-market-system/RESOURCE-REVIEW.md": {
+      "bytes": 5502,
+      "sha256": "0bfd48b060d6c2751b7574fa90439c9197aee1c9666e6074308d79bdee260f4d"
+    },
+    "tools/shop-market-system/SOURCE-AUDIT.md": {
+      "bytes": 11434,
+      "sha256": "d2c0397e813efa01f918f94f4c71fec7b08de77ba1dc8b0ccb25158587a7b695"
+    },
+    "tools/shop-market-system/DEVELOPMENT-REFERENCE.md": {
+      "bytes": 10819,
+      "sha256": "a78e1abeb041862fae6c1cf39bef50a1c0412e83e6ca5a38182f578331fc783e"
+    },
+    "tools/shop-market-system/ROUNDS.md": {
+      "bytes": 2581,
+      "sha256": "fe6cf9c8e39dfdd3d9b2a0a9292626bca3c8b2855499fcef6dd510d63dc1b54b"
+    },
+    "tools/shop-market-system/prepare_resources.py": {
+      "bytes": 11771,
+      "sha256": "ded01d19ef294c1521b9ec63ac5e42fdc9becd6e5d6e456f3dd253375bba3b3e"
+    },
+    "tools/shop-market-system/prepare_resource_dependencies.py": {
+      "bytes": 5021,
+      "sha256": "3852113bc01ce3ccc95b4068c5e28c7c0b6859c8ebc34c13315b99b4d03ae9a6"
+    }
+  }
+}

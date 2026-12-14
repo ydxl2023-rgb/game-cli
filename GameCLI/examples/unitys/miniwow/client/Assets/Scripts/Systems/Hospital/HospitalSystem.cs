@@ -557,13 +557,15 @@ public sealed class HospitalSystem : RuntimeSystem
         var hospital = XEntityManager.GetSingleton().QueryEntity<HospitalEntity>();
         var shop = XEntityManager.GetSingleton().QueryEntity<ShopEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-        if (!hospital.CanNavigateMaterialSource(shop, tasks, message.materialId))
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (!hospital.CanNavigateMaterialSource(shop, tasks, message.materialId, home.village))
             return;
 
         OnMaterialBubbleClose(new ReqHospitalMaterialBubbleClose());
         XPluginUtility.FireEvent(new ContextGuideRequested
         {
-            guideId = Config.Excel.homeBuildingItemConfig[message.materialId].SourceGuideID
+            guideId = Config.Excel.homeBuildingItemConfig[message.materialId].SourceGuideID,
+            sourceItemId = message.materialId
         });
     }
 

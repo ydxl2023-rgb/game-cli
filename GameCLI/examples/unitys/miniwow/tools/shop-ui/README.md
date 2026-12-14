@@ -1,5 +1,7 @@
 # 商店与医院独立系统（2026-11-26）
 
+MW-075 当前配置由 [configure.py](../shop-market-system/configure.py) 从商品表、语言和资源清单生成，build.mjs 和 verify.py 已切换到完整商品范围。页面制作沿用新增 MiniwowMarketSetup。下方首档制作记录仅供历史核对，旧 bind.request 会触发旧医院及商店装配。
+
 2026-11-27：主页面已按原作恢复三列商品牌、材料档位、日报入口和底部图标导航。当前视觉实现与验收边界见 [原作布局修复](ORIGINAL-LAYOUT-FIX.md)，下文保留首版业务接入记录。
 
 本轮实现交易行首档材料购买 → 医院制作药剂 → 治疗 → 任务推进。

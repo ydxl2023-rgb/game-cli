@@ -1,3 +1,6 @@
+using System.Collections;
+using System.Linq;
+using UnityEngine;
 using Oathx.Core;
 using Oathx.Entity;
 using Oathx.Widget;
@@ -5,6 +8,10 @@ using Oathx.Widget;
 /// <summary>Requests opening the trading page after system activation.</summary>
 public sealed class ShopOpenRequested : IEvent
 {
+    /// <summary>Material tier requested by a contextual source, or zero for the highest unlocked tier.</summary>
+    public int tier
+    { get; set; }
+
     /// <summary>Optional task presentation owning this page request; absent for manual entrance clicks.</summary>
     public TaskPresentationAction guide
     { get; set; }
@@ -13,6 +20,9 @@ public sealed class ShopOpenRequested : IEvent
 /// <summary>Coordinates trading UI and atomic inventory changes through events.</summary>
 public sealed class ShopSystem : RuntimeSystem
 {
+    /// <summary>Advances stock and quota for the attached Home session even with the page closed.</summary>
+    private Coroutine clock;
+
     /// <summary>Current opening request retained only until the framework completes its page load.</summary>
     private ShopOpenRequested openingRequest;
 
@@ -20,6 +30,14 @@ public sealed class ShopSystem : RuntimeSystem
     /// <returns>Whether subscriptions were installed.</returns>
     public override bool OnActive()
     {
+        Subscribe<HomeReady>(OnHomeReady);
+        Subscribe<HomeSessionAvailable>(OnSessionAvailable);
+        Subscribe<HomeEntryRequested>(OnHomeEntry);
+        Subscribe<ReqShopTab>(OnTab);
+        Subscribe<ReqShopTier>(OnTier);
+        Subscribe<ReqShopRefresh>(OnRefresh);
+        Subscribe<ReqShopCancelRefresh>(OnCancelRefresh);
+        Subscribe<ReqShopLog>(OnLog);
         Subscribe<ShopOpenRequested>(OnOpen);
         Subscribe<ReqShopClose>(OnClose);
         Subscribe<ReqShopSelect>(OnSelect);
@@ -32,6 +50,8 @@ public sealed class ShopSystem : RuntimeSystem
         Subscribe<HomeSessionClosing>(OnSessionClosing);
         Subscribe<TaskPresentationCancelled>(OnGuideCancelled);
 
+        XPluginUtility.FireEvent(new HomeSessionRequested());
+
         return true;
     }
 
@@ -39,8 +59,169 @@ public sealed class ShopSystem : RuntimeSystem
     public override void OnDetive()
     {
         UnsubscribeAll();
+        EndSession();
+    }
 
+    /// <summary>Starts the clock with the initialized village.</summary>
+    /// <param name="message">Ready Home session.</param>
+    private void OnHomeReady(HomeReady message)
+    {
+        StartSession();
+    }
+
+    /// <summary>Reattaches when loaded into an existing village.</summary>
+    /// <param name="message">Current Home session response.</param>
+    private void OnSessionAvailable(HomeSessionAvailable message)
+    {
+        StartSession();
+    }
+
+    /// <summary>Replays persisted observations once for each session attachment.</summary>
+    private void StartSession()
+    {
+        if (clock != null)
+            return;
+
+        clock = XCoroutine.Run(UpdateShop());
+        ReportPurchaseProgress();
+    }
+
+    /// <summary>Releases the clock and outstanding work before village destruction.</summary>
+    private void EndSession()
+    {
+        if (clock != null)
+            XCoroutine.StopCoroutine(clock);
+
+        clock = null;
         CloseShop();
+    }
+
+    /// <summary>Applies due changes without manufacturing elapsed inventory.</summary>
+    /// <returns>Session-owned clock routine.</returns>
+    private IEnumerator UpdateShop()
+    {
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var interval = new WaitForSecondsRealtime(1);
+        while (true)
+        {
+            if (home.village.AdvanceShop(System.DateTime.UtcNow.Ticks))
+                XPluginUtility.FireEvent(new HomeVillageChanged());
+            else if (UISystem.GetSingleton().TryGetWidget<UIMarketShop>(out var market))
+            {
+                var shop = XEntityManager.GetSingleton().QueryEntity<ShopEntity>();
+                var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+                market.Invalidate(shop, home.village, tasks);
+            }
+
+            yield return interval;
+        }
+    }
+
+    /// <summary>Opens the configured function menu in source tab order.</summary>
+    /// <param name="message">Validated Home route.</param>
+    private void OnHomeEntry(HomeEntryRequested message)
+    {
+        if (message.route != HomeEntryRoute.Market || !IsActive() || clock == null)
+            return;
+
+        var ui = UISystem.GetSingleton();
+        if (ui.TryGetWidget<UIMarketShop>(out _) || ui.TryGetWidget<UIShop>(out _) || openingRequest != null)
+            return;
+
+        var entity = XEntityManager.GetSingleton().QueryEntity<ShopEntity>();
+        var first = Config.Excel.shopShowConfig.Values.OrderBy(row => row.Order).First(row => row.Feature == 0);
+        entity.ChangePage(first.ID, entity.tier);
+        XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10005, visible = true });
+        ui.OpenWidget<UIMarketShop>(OnMarketOpened);
+    }
+
+    /// <summary>Publishes contents only after the widget is ready.</summary>
+    /// <param name="widget">Loaded market screen.</param>
+    private void OnMarketOpened(UIMarketShop widget)
+    {
+        if (widget)
+            RefreshShop();
+        else
+            XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10005, visible = false });
+    }
+
+    /// <summary>Switches only to a visible and unlocked shop.</summary>
+    /// <param name="message">Requested tab identity.</param>
+    private void OnTab(ReqShopTab message)
+    {
+        if (!UISystem.GetSingleton().TryGetWidget<UIMarketShop>(out _)
+            || !Config.Excel.shopShowConfig.TryGetValue(message.shopType, out var tab))
+            return;
+
+        var entity = XEntityManager.GetSingleton().QueryEntity<ShopEntity>();
+        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        if (tab.Feature != 0 && !entity.IsMarketAvailable(tasks))
+            return;
+
+        ClosePurchase();
+        if (entity.ChangePage(tab.ID, entity.tier))
+            RefreshShop();
+    }
+
+    /// <summary>Rechecks area access before changing material tier.</summary>
+    /// <param name="message">Area selected by the player.</param>
+    private void OnTier(ReqShopTier message)
+    {
+        if (!UISystem.GetSingleton().TryGetWidget<UIShop>(out var widget))
+            return;
+
+        var entity = XEntityManager.GetSingleton().QueryEntity<ShopEntity>();
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (!entity.IsTierAvailable(home.village, message.tier))
+        {
+            widget.ShowResult(ShopPurchaseResult.Locked);
+
+            return;
+        }
+
+        ClosePurchase();
+        if (entity.ChangePage((int)ShopCategory.AuctionHouse, message.tier))
+            RefreshShop();
+    }
+
+    /// <summary>Projects actual dated trades on the existing page.</summary>
+    /// <param name="message">Report button click.</param>
+    private void OnLog(ReqShopLog message)
+    {
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (UISystem.GetSingleton().TryGetWidget<UIShop>(out var widget))
+            widget.ShowLog(home.village);
+    }
+
+    /// <summary>Requests or confirms a refresh against the current stock generation.</summary>
+    /// <param name="message">Refresh or confirmation click.</param>
+    private void OnRefresh(ReqShopRefresh message)
+    {
+        if (!UISystem.GetSingleton().TryGetWidget<UIMarketShop>(out var widget))
+            return;
+
+        var entity = XEntityManager.GetSingleton().QueryEntity<ShopEntity>();
+        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var result = message.confirmed ? entity.ConfirmRefresh(home.village, tasks)
+            : entity.RequestRefresh(home.village, tasks);
+        if (result == ShopPurchaseResult.ConfirmationRequired)
+            widget.ShowRefreshConfirmation();
+        else
+        {
+            widget.ShowResult(result);
+            if (result == ShopPurchaseResult.Success)
+                XPluginUtility.FireEvent(new HomeVillageChanged());
+        }
+    }
+
+    /// <summary>Releases the pending refresh without consuming the allowance.</summary>
+    /// <param name="message">Explicit cancellation.</param>
+    private void OnCancelRefresh(ReqShopCancelRefresh message)
+    {
+        var entity = XEntityManager.GetSingleton().QueryEntity<ShopEntity>();
+        if (entity.awaitingRefresh)
+            entity.Cancel();
     }
 
     /// <summary>Opens trading only after the original prerequisite task is claimed.</summary>
@@ -60,7 +241,9 @@ public sealed class ShopSystem : RuntimeSystem
 
         var entity = XEntityManager.GetSingleton().QueryEntity<ShopEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-        if (!entity.IsAvailable(tasks))
+        var homeEntity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        int tier = request.tier > 0 ? request.tier : homeEntity.village.highestShopTier;
+        if (!entity.IsAvailable(tasks) || !entity.IsTierAvailable(homeEntity.village, tier))
         {
             var ui = UISystem.GetSingleton();
             if (ui.TryGetWidget<UIHome>(out var home))
@@ -81,6 +264,12 @@ public sealed class ShopSystem : RuntimeSystem
 
         if (UISystem.GetSingleton().TryGetWidget<UIShop>(out _))
         {
+            if (entity.tier != tier)
+            {
+                ClosePurchase();
+                entity.ChangePage((int)ShopCategory.AuctionHouse, tier);
+            }
+
             RefreshShop();
             XPluginUtility.FireEvent(new HomeFacilityOpened {
                 action = request.guide,
@@ -102,7 +291,10 @@ public sealed class ShopSystem : RuntimeSystem
                 previous.Cancel();
         }
 
-        entity.Cancel();
+        if (UISystem.GetSingleton().TryGetWidget<UIMarketShop>(out _))
+            CloseShop();
+
+        entity.ChangePage((int)ShopCategory.AuctionHouse, tier);
         openingRequest = request;
         XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10005, visible = true });
         UISystem.GetSingleton().OpenWidget<UIShop>(OnLoaded);
@@ -165,7 +357,7 @@ public sealed class ShopSystem : RuntimeSystem
     /// <param name="message">The closing session.</param>
     private void OnSessionClosing(HomeSessionClosing message)
     {
-        CloseShop();
+        EndSession();
     }
 
     /// <summary>Selects an offer and opens the quantity confirmation.</summary>
@@ -184,7 +376,27 @@ public sealed class ShopSystem : RuntimeSystem
             return false;
 
         var entity = XEntityManager.GetSingleton().QueryEntity<ShopEntity>();
-        entity.Select(offerId);
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        var ui = UISystem.GetSingleton();
+        if (!ui.TryGetWidget<UIShop>(out var trading) && !ui.TryGetWidget<UIMarketShop>(out _))
+            return false;
+
+        var result = entity.Select(offerId, home.village, tasks);
+        if (result != ShopPurchaseResult.Success)
+        {
+            if (trading)
+                trading.ShowResult(result);
+            else if (ui.TryGetWidget<UIMarketShop>(out var market))
+                market.ShowResult(result);
+
+            return false;
+        }
+
+        if (Config.Excel.shopGoodsConfig[offerId].Prices.Count == 0)
+            return CommitSelection();
+
+
         if (UISystem.GetSingleton().TryGetWidget<UIShopPurchase>(out var widget))
         {
             OnPurchaseOpened(widget);
@@ -219,9 +431,18 @@ public sealed class ShopSystem : RuntimeSystem
     /// <param name="message">The explicit purchase confirmation.</param>
     private void OnConfirm(ReqShopConfirm message)
     {
+        CommitSelection();
+    }
+
+    /// <summary>Debits and credits the inventory before playing feedback.</summary>
+    /// <returns>Whether the selected order committed.</returns>
+    private bool CommitSelection()
+    {
         var entity = XEntityManager.GetSingleton().QueryEntity<ShopEntity>();
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        int id = entity.selectedId;
+        int packs = entity.quantity;
         var result = entity.Confirm(home.village, tasks);
         var ui = UISystem.GetSingleton();
         if (result == ShopPurchaseResult.Success)
@@ -229,10 +450,24 @@ public sealed class ShopSystem : RuntimeSystem
             ClosePurchase();
             XPluginUtility.FireEvent(new HomeVillageChanged());
             if (ui.TryGetWidget<UIShop>(out var shop))
-                shop.ShowPurchased();
+                shop.ShowPurchased(id, packs);
+            else if (ui.TryGetWidget<UIMarketShop>(out var market))
+                market.ShowPurchased(id, packs);
+
+            return true;
         }
-        else if (ui.TryGetWidget<UIShopPurchase>(out var purchase))
+
+        if (entity.selectedId == 0)
+            ClosePurchase();
+
+        if (ui.TryGetWidget<UIShopPurchase>(out var purchase))
             purchase.ShowResult(result);
+        else if (ui.TryGetWidget<UIMarketShop>(out var page))
+            page.ShowResult(result);
+        else if (ui.TryGetWidget<UIShop>(out var trading))
+            trading.ShowResult(result);
+
+        return false;
     }
 
     /// <summary>Cancels confirmation without modifying the wallet.</summary>
@@ -272,6 +507,9 @@ public sealed class ShopSystem : RuntimeSystem
     /// <summary>Replays committed item purchases without binding progress to particular task IDs.</summary>
     private void ReportPurchaseProgress()
     {
+        if (clock == null)
+            return;
+
         var shop = XEntityManager.GetSingleton().QueryEntity<ShopEntity>();
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         foreach (var item in shop.GetPurchaseCounts(home.village))
@@ -282,7 +520,31 @@ public sealed class ShopSystem : RuntimeSystem
                 value = item.Value
             };
 
-            XPluginUtility.FireEvent(observation);
+            if (item.Value > 0)
+                XPluginUtility.FireEvent(observation);
+        }
+
+        foreach (var source in shop.GetShopTypeCounts(home.village))
+        {
+            if (source.Value > 0)
+                XPluginUtility.FireEvent(new TaskProgressReported
+                {
+                    condition = Config.ETaskConditionType.ShopTypeBuyCumulativeTimes,
+                    param1 = source.Key,
+                    value = source.Value
+                });
+        }
+
+        long count = shop.GetFreeHornCount(home.village);
+        if (count > 0)
+        {
+            var setting = Config.Excel.shopSettingConfig[60019];
+            XPluginUtility.FireEvent(new TaskProgressReported
+            {
+                condition = Config.ETaskConditionType.ItemPurchaseCount,
+                param1 = Config.Excel.shopGoodsConfig[setting.FreeHornOfferID].ItemID,
+                value = count
+            });
         }
     }
 
@@ -295,6 +557,9 @@ public sealed class ShopSystem : RuntimeSystem
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         if (ui.TryGetWidget<UIShop>(out var shop))
             shop.Invalidate(entity, home.village, tasks.GetTrackedTask());
+
+        if (ui.TryGetWidget<UIMarketShop>(out var market))
+            market.Invalidate(entity, home.village, tasks);
 
         if (ui.TryGetWidget<UIShopPurchase>(out var purchase) && entity.selectedId != 0)
             purchase.Invalidate(entity, home.village);
@@ -322,6 +587,7 @@ public sealed class ShopSystem : RuntimeSystem
 
         System.Type[] widgets = new System.Type[] {
             typeof(UIShopPurchase),
+            typeof(UIMarketShop),
             typeof(UIShop)
         };
 

@@ -167,14 +167,17 @@ public sealed class HospitalEntity : XEntity
     /// <param name="shop">Existing trading catalog and feature rule owner.</param>
     /// <param name="tasks">Authoritative feature prerequisites.</param>
     /// <param name="materialId">Actual medicine material displayed by the bubble.</param>
+    /// <param name="village">Current inventory and real exploration area unlocks.</param>
     /// <returns>Whether the configured source guide leads to an available current material offer.</returns>
-    public bool CanNavigateMaterialSource(ShopEntity shop, TaskCollectionEntity tasks, int materialId)
+    public bool CanNavigateMaterialSource(ShopEntity shop, TaskCollectionEntity tasks, int materialId,
+        HomeVillageEntity village)
     {
         if (!Config.Excel.homeBuildingItemConfig.TryGetValue(materialId, out var item)
             || item.SourceGuideID <= 0 || !shop.IsAvailable(tasks))
             return false;
 
-        return shop.GetOffers().Any(id => Config.Excel.shopGoodsConfig[id].ItemID == materialId);
+        return shop.GetOffers((int)ShopCategory.AuctionHouse, village, item.Tier)
+            .Any(id => Config.Excel.shopGoodsConfig[id].ItemID == materialId && shop.IsUnlocked(id, village, tasks));
     }
 
     /// <summary>Checks ownership that must finish before another hero action.</summary>

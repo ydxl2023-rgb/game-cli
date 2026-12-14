@@ -110,6 +110,10 @@ public sealed class TaskPresentationAction : ITaskAction
     public ExpressionValue argument
     { get; }
 
+    /// <summary>Item requested by the contextual guide that owns this action.</summary>
+    public int sourceItemId
+    { get; }
+
     /// <summary>Current outcome, initially awaiting the consumer.</summary>
     public TaskActionStatus status
     { get; private set; }
@@ -117,10 +121,13 @@ public sealed class TaskPresentationAction : ITaskAction
     /// <summary>Creates a request without retaining temporary expression argument views.</summary>
     /// <param name="requestedOperation">Presentation operation.</param>
     /// <param name="presentationArgument">Copied parameter value.</param>
-    public TaskPresentationAction(TaskPresentation requestedOperation, ExpressionValue presentationArgument)
+    /// <param name="itemId">Source item for the active guide, or zero.</param>
+    public TaskPresentationAction(TaskPresentation requestedOperation, ExpressionValue presentationArgument,
+        int itemId = 0)
     {
         operation = requestedOperation;
         argument = presentationArgument;
+        sourceItemId = itemId;
     }
 
     /// <summary>Publishes the action handle to the presentation owner.</summary>

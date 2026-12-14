@@ -256,7 +256,7 @@ public sealed class TaskSystem : RuntimeSystem
     private void OnContextGuide(ContextGuideRequested message)
     {
         guidedTaskId = 0;
-        guides.Start(message.guideId);
+        guides.Start(message.guideId, message.sourceItemId);
     }
 
     /// <summary>Rechecks a condition following a business state change.</summary>

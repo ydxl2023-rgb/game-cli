@@ -43,7 +43,7 @@ public static class MiniwowShopProbe
             PlayerPrefs.SetString(key, JsonConvert.SerializeObject(data));
             var inventory = new HomeVillageEntity(0);
             var shop = new ShopEntity();
-            shop.Select(6001);
+            shop.Select(offer.ID, inventory, tasks);
             var poor = shop.Confirm(inventory, tasks);
             if (poor != ShopPurchaseResult.NoGold || inventory.Count(offer.CurrencyID) != 29)
                 throw new System.InvalidOperationException("Insufficient balance modified inventory.");
@@ -56,8 +56,7 @@ public static class MiniwowShopProbe
             data.shopPurchases[6001] = offer.Limit;
             PlayerPrefs.SetString(key, JsonConvert.SerializeObject(data));
             inventory = new HomeVillageEntity(0);
-            shop.Select(6001);
-            var sold = shop.Confirm(inventory, tasks);
+            var sold = shop.Select(offer.ID, inventory, tasks);
             if (sold != ShopPurchaseResult.SoldOut || inventory.Count(offer.CurrencyID) != 100)
                 throw new System.InvalidOperationException("Exhausted stock modified inventory.");
 
@@ -65,7 +64,7 @@ public static class MiniwowShopProbe
             PlayerPrefs.SetString(key, JsonConvert.SerializeObject(data));
             inventory = new HomeVillageEntity(0);
             long before = inventory.Count(offer.ItemID);
-            shop.Select(6001);
+            shop.Select(offer.ID, inventory, tasks);
             var first = shop.Confirm(inventory, tasks);
             var duplicate = shop.Confirm(inventory, tasks);
             if (first != ShopPurchaseResult.Success || duplicate != ShopPurchaseResult.NoSelection

@@ -1,3 +1,4 @@
+using System.Linq;
 using Oathx.Widget;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,17 +11,24 @@ public sealed class UIShopPurchase : UIWidget<VMShopPurchase>
     [SerializeField]
     private Slider quantitySlider;
 
-    /// <summary>Original reset shortcut.</summary>
+    /// <summary>Quick quantity actions including the leading reset.</summary>
     [SerializeField]
-    private Button resetQuantity;
+    private Button[] shortcuts;
 
-    /// <summary>Original one-pack shortcut.</summary>
+    /// <summary>Configured shortcut labels.</summary>
     [SerializeField]
-    private Button addOne;
+    private Text[] labels;
 
-    /// <summary>Original first-area ten-pack shortcut.</summary>
+    /// <summary>Quality page from the original item frame.</summary>
     [SerializeField]
-    private Button addTen;
+    private Image border;
+
+    /// <summary>Frames in controller index order.</summary>
+    [SerializeField]
+    private Sprite[] borders;
+
+    /// <summary>Active area shortcuts projected by the page.</summary>
+    private System.Collections.Generic.List<int> steps;
 
     /// <summary>Last projected selection, used to translate slider movement into an intention.</summary>
     private int displayedQuantity;
@@ -33,36 +41,44 @@ public sealed class UIShopPurchase : UIWidget<VMShopPurchase>
         var offer = Config.Excel.shopGoodsConfig[shop.selectedId];
         vm.Name = CommonText.Get(offer.NameTextID);
         vm.Description = CommonText.Get(offer.DescriptionTextID);
-        vm.Icon = offer.IconPath;
+        if (vm.Icon != offer.IconPath)
+            vm.Icon = offer.IconPath;
+
         vm.Quantity = shop.quantity.ToString();
-        vm.Total = ((long)offer.Price * shop.quantity).ToString();
+        vm.Total = Price(offer, shop.quantity, inventory);
+        if (vm.Currency != offer.CurrencyIconPath)
+            vm.Currency = offer.CurrencyIconPath;
+
+        vm.PackAmount = offer.Amount.ToString();
+        border.sprite = borders[offer.Quality];
+        steps = Config.Excel.shopAreaConfig.Values.OrderBy(area => area.ID)
+            .TakeWhile(area => inventory.IsShopAreaUnlocked(area.ID)).Last().QuickBuyNum;
+        for (int i = 0; i < shortcuts.Length; i++)
+        {
+            bool shown = i <= steps.Count;
+            shortcuts[i].gameObject.SetActive(shown);
+            if (shown)
+                labels[i].text = i == 0 ? CommonText.Get(Config.Excel.TEXT_MARKET_RESET) : "+" + steps[i - 1];
+        }
         vm.PopupTitle = CommonText.Get(Config.Excel.TEXT_TRADE_CONFIRM);
         vm.BuyLabel = CommonText.Get(Config.Excel.TEXT_TRADE_BUY);
         vm.Stock = string.Format(CommonText.Get(Config.Excel.TEXT_TRADE_REMAINING),
-            offer.Limit - inventory.Purchased(offer));
+            shop.Remaining(offer.ID, inventory));
         vm.Owned = string.Format(CommonText.Get(Config.Excel.TEXT_TRADE_OWNED), inventory.Count(offer.ItemID));
         displayedQuantity = shop.quantity;
+        quantitySlider.onValueChanged.RemoveListener(OnQuantityChanged);
         quantitySlider.minValue = 1;
         quantitySlider.maxValue = System.Math.Max(1, System.Math.Min(
-            Config.Excel.shopSettingConfig[60019].MaxQuantity, offer.Limit - inventory.Purchased(offer)));
+            Config.Excel.shopSettingConfig[60019].MaxQuantity, shop.Remaining(offer.ID, inventory)));
         quantitySlider.SetValueWithoutNotify(displayedQuantity);
+        quantitySlider.onValueChanged.AddListener(OnQuantityChanged);
     }
 
     /// <summary>Explains an actual rejected transaction.</summary>
     /// <param name="result">Business validation result.</param>
     public void ShowResult(ShopPurchaseResult result)
     {
-        int text;
-        switch (result)
-        {
-            case ShopPurchaseResult.Locked: text = Config.Excel.TEXT_TRADE_LOCKED; break;
-            case ShopPurchaseResult.NoGold: text = Config.Excel.TEXT_TRADE_NO_GOLD; break;
-            case ShopPurchaseResult.SoldOut: text = Config.Excel.TEXT_TRADE_SOLD_OUT; break;
-            case ShopPurchaseResult.NoSelection: text = Config.Excel.TEXT_TRADE_NO_SELECTION; break;
-            default: text = Config.Excel.TEXT_TRADE_INVALID_QUANTITY; break;
-        }
-
-        vm.Feedback = CommonText.Get(text);
+        vm.Feedback = Message(result);
     }
 
     /// <summary>Releases page-owned control listeners.</summary>
@@ -70,11 +86,49 @@ public sealed class UIShopPurchase : UIWidget<VMShopPurchase>
     public override void Unref(VM model)
     {
         quantitySlider.onValueChanged.RemoveListener(OnQuantityChanged);
-        resetQuantity.onClick.RemoveListener(OnResetQuantity);
-        addOne.onClick.RemoveListener(OnAddOne);
-        addTen.onClick.RemoveListener(OnAddTen);
+        foreach (var shortcut in shortcuts)
+            shortcut.onClick.RemoveAllListeners();
 
         base.Unref(model);
+    }
+
+    /// <summary>Formats the complete price and marks insufficient balances.</summary>
+    /// <param name="offer">Configured per-pack prices.</param>
+    /// <param name="packs">Requested pack count.</param>
+    /// <param name="inventory">Balance provider.</param>
+    /// <returns>Price in each configured currency.</returns>
+    internal static string Price(Config.ShopGoods offer, int packs, HomeVillageEntity inventory)
+    {
+        var parts = new string[offer.Prices.Count];
+        for (int i = 0; i < parts.Length; i++)
+        {
+            long amount = checked((long)offer.Prices[i] * packs);
+            int currency = offer.CurrencyIDs[i];
+            string formatted = parts.Length == 1 ? amount.ToString() : currency + " × " + amount;
+            parts[i] = inventory.Count(currency) < amount ? "<color=#ff4646>" + formatted + "</color>" : formatted;
+        }
+
+        return string.Join(" + ", parts);
+    }
+
+    /// <summary>Maps a declined business intention to the shared language table.</summary>
+    /// <param name="result">Reason for rejection.</param>
+    /// <returns>Localized description.</returns>
+    internal static string Message(ShopPurchaseResult result)
+    {
+        int text;
+        switch (result)
+        {
+            case ShopPurchaseResult.Locked: text = Config.Excel.TEXT_TRADE_LOCKED; break;
+            case ShopPurchaseResult.NoGold: text = Config.Excel.TEXT_MARKET_SHORT; break;
+            case ShopPurchaseResult.Expired: text = Config.Excel.TEXT_MARKET_EXPIRED; break;
+            case ShopPurchaseResult.NoQuota: text = Config.Excel.TEXT_MARKET_NO_QUOTA; break;
+            case ShopPurchaseResult.SoldOut: text = Config.Excel.TEXT_TRADE_SOLD_OUT; break;
+            case ShopPurchaseResult.NoSelection: text = Config.Excel.TEXT_TRADE_NO_SELECTION; break;
+            default: text = Config.Excel.TEXT_TRADE_INVALID_QUANTITY; break;
+        }
+
+        return CommonText.Get(text);
     }
 
     /// <summary>Binds confirmation and quantity intentions.</summary>
@@ -86,9 +140,11 @@ public sealed class UIShopPurchase : UIWidget<VMShopPurchase>
         vm.ConfirmClick = Send<ReqShopConfirm>;
         vm.CancelClick = Send<ReqShopCancel>;
         quantitySlider.onValueChanged.AddListener(OnQuantityChanged);
-        resetQuantity.onClick.AddListener(OnResetQuantity);
-        addOne.onClick.AddListener(OnAddOne);
-        addTen.onClick.AddListener(OnAddTen);
+        for (int i = 0; i < shortcuts.Length; i++)
+        {
+            int index = i;
+            shortcuts[i].onClick.AddListener(() => OnShortcut(index));
+        }
 
         return true;
     }
@@ -100,22 +156,11 @@ public sealed class UIShopPurchase : UIWidget<VMShopPurchase>
         Send(new ReqShopQuantity { delta = Mathf.RoundToInt(value) - displayedQuantity });
     }
 
-    /// <summary>Resets the pending quantity to the original initial value.</summary>
-    private void OnResetQuantity()
+    /// <summary>Converts the currently shown shortcut into a delta.</summary>
+    /// <param name="index">Button position in the original quantity list.</param>
+    private void OnShortcut(int index)
     {
-        Send(new ReqShopQuantity { delta = 1 - displayedQuantity });
-    }
-
-    /// <summary>Adds one pack using the original first-area shortcut.</summary>
-    private void OnAddOne()
-    {
-        Send(new ReqShopQuantity { delta = 1 });
-    }
-
-    /// <summary>Adds ten packs using the original first-area shortcut.</summary>
-    private void OnAddTen()
-    {
-        Send(new ReqShopQuantity { delta = 10 });
+        Send(new ReqShopQuantity { delta = index == 0 ? 1 - displayedQuantity : steps[index - 1] });
     }
 
     /// <summary>Requests one fewer pack.</summary>

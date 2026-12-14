@@ -70,7 +70,7 @@ public sealed class UIHospitalMaterialBubble : UIWidget<VMHospitalMaterialBubble
         vm.ItemLevel = string.Format(CommonText.Get(Config.Excel.TEXT_BATTLE_MAP_ITEM_LEVEL), item.Tier * 10);
         vm.SourceVisible = item.SourceGuideID != 0;
         vm.SourceText = vm.SourceVisible ? CommonText.Get(item.SourceTextID) : string.Empty;
-        vm.SourceInteractable = hospital.CanNavigateMaterialSource(shop, tasks, itemId);
+        vm.SourceInteractable = hospital.CanNavigateMaterialSource(shop, tasks, itemId, village);
         panel.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, vm.SourceVisible ? 540 : 420);
         var canvas = GetComponentInParent<Canvas>();
         var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;

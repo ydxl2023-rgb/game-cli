@@ -59,4 +59,19 @@ public partial class VMShop : VM
     [Binding(typeof(SyncVisible))]
     bool taskVisible;
 
+    /// <summary>Trading day report overlay.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool logVisible;
+
+    /// <summary>Closes the report without leaving the trading room.</summary>
+    [Binding]
+    ButtonClick logClose;
+
+    /// <summary>One record per confirmed trade.</summary>
+    [Binding(typeof(SyncScrollRect))]
+    VList<VMShopLog> logs;
+
+    /// <summary>Selected material level label.</summary>
+    [Binding(typeof(SyncText))]
+    string tierLabel;
 }

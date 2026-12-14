@@ -8262,6 +8262,165 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext262320 = 1203023482;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130991-Context-2624-2-0
+        /// 免费
+        /// </summary>
+        public const int LGCommonTextContext262420 = 885404458;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130992-Context-2625-2-0
+        /// 已售罄
+        /// </summary>
+        public const int LGCommonTextContext262520 = 165821082;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130993-Context-2626-2-0
+        /// 村庄{0}级解锁
+        /// </summary>
+        public const int LGCommonTextContext262620 = 922526018;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130994-Context-2627-2-0
+        /// 每天剩余: {0}/{1}
+        /// </summary>
+        public const int LGCommonTextContext262720 = 1298107138;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130995-Context-2628-2-0
+        /// 剩余: {0}
+        /// </summary>
+        public const int LGCommonTextContext262820 = 2046614834;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130996-Context-2629-2-0
+        /// 免费刷新次数: {0}/{1}
+        /// </summary>
+        public const int LGCommonTextContext262920 = 280905218;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130998-Context-2631-2-0
+        /// 免费刷新次数不足
+        /// </summary>
+        public const int LGCommonTextContext263120 = 1420310541;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92130999-Context-2632-2-0
+        /// 商品已更新，请重新确认
+        /// </summary>
+        public const int LGCommonTextContext263220 = 1139165833;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92131000-Context-2633-2-0
+        /// 当前存在未领取的免费商品，确认要刷新商店吗？
+        /// </summary>
+        public const int LGCommonTextContext263320 = 1462738474;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92131001-Context-2634-2-0
+        /// 确认
+        /// </summary>
+        public const int LGCommonTextContext263420 = 1572818210;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92131003-Context-2636-2-0
+        /// 重置
+        /// </summary>
+        public const int LGCommonTextContext263620 = 151721314;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92131005-Context-2638-2-0
+        /// 交易日报
+        /// </summary>
+        public const int LGCommonTextContext263820 = 1171069346;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92131006-Context-2639-2-0
+        /// 今日收入
+        /// </summary>
+        public const int LGCommonTextContext263920 = 1363727938;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92131007-Context-2640-2-0
+        /// [{0}] 购买了&lt;color=#71d100&gt;{1}&lt;/color&gt;个&lt;color=#71d100&gt;{2}&lt;/color&gt;，支付&lt;color=#71d100&gt;{3}&lt;/color&gt;金币
+        /// </summary>
+        public const int LGCommonTextContext264020 = 618520023;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92131008-Context-2641-2-0
+        /// 货币不足
+        /// </summary>
+        public const int LGCommonTextContext264120 = 1129204783;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92131009-Context-2642-2-0
+        /// 下次补货 {0}
+        /// </summary>
+        public const int LGCommonTextContext264220 = 748452791;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92131010-Context-2643-2-0
+        /// 下次免费刷新 {0}
+        /// </summary>
+        public const int LGCommonTextContext264320 = 670015782;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92131049-Context-2682-2-0
+        /// 藏品卷轴
+        /// </summary>
+        public const int LGCommonTextContext268220 = 2108956279;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92131050-Context-2683-2-0
+        /// 用于在藏品寻宝中搜寻藏品时消耗。
+        /// </summary>
+        public const int LGCommonTextContext268320 = 2065295102;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92131051-Context-2684-2-0
+        /// 藏品升星石
+        /// </summary>
+        public const int LGCommonTextContext268420 = 447808302;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92131052-Context-2685-2-0
+        /// 藏品升星必备材料，神秘的石头，通常在藏品遗迹的周围发现，其中蕴含的力量使藏品可以与圣骸碎片的力量链接
+        /// </summary>
+        public const int LGCommonTextContext268520 = 74290734;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92131055-Context-2688-2-0
+        /// 刷新卡
+        /// </summary>
+        public const int LGCommonTextContext268820 = 1830342862;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92131056-Context-2689-2-0
+        /// 用于领地中刷新资源
+        /// </summary>
+        public const int LGCommonTextContext268920 = 541622430;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92131061-Context-2694-2-0
+        /// 唤兽铃铛
+        /// </summary>
+        public const int LGCommonTextContext269420 = 414339674;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92131062-Context-2695-2-0
+        /// 用于捕捉宠物的道具
+        /// </summary>
+        public const int LGCommonTextContext269520 = 2127080266;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92131065-Context-2698-2-0
+        /// 羽毛笔
+        /// </summary>
+        public const int LGCommonTextContext269820 = 821694066;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92131066-Context-2699-2-0
+        /// 用于抄录专精书的道具
+        /// </summary>
+        public const int LGCommonTextContext269920 = 831269474;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92131075-Context-2708-2-0
+        /// 金币商店
+        /// </summary>
+        public const int LGCommonTextContext270820 = 1848293015;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92131077-Context-2710-2-0
+        /// 在金币商店中可用金币购买商品；
+        /// 商品每天0会重置限购次数；
+        /// 提升自身村庄等级，可解锁更多商品
+        /// </summary>
+        public const int LGCommonTextContext271020 = 633388248;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92131078-Context-2711-2-0
+        /// 集市
+        /// </summary>
+        public const int LGCommonTextContext271120 = 953954864;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92131080-Context-2713-2-0
+        /// 在集市中可用钻石购买商品，每次进行刷新会补充商品库存；
+        /// 商品每天0/8/16点会进行自动刷新；
+        /// 角色创建时起，主动刷新次数每隔24小时会补充一次，至多保留一次；
+        /// </summary>
+        public const int LGCommonTextContext271320 = 93722355;
+        /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1250101-Description-3-7-0
         /// 随机对一名敌人造成攻击*&lt;color=#206100&gt;100%&lt;/color&gt;的伤害，自身每拥有一层&lt;color=#206100&gt; &lt;a href=Buff_9&gt;坚固&lt;/a&gt; &lt;/color&gt;，该技能伤害提高&lt;color=#206100&gt;8%&lt;/color&gt;，冷却3回合
         /// </summary>

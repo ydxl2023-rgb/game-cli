@@ -7,28 +7,64 @@ namespace Config
     public class ShopSetting
     {
         /// <summary>
-        /// 交易行建筑ID
+        /// ID
         /// </summary>
         [JsonProperty]
         public int ID { get; private set; }
 
         /// <summary>
-        /// 原开放任务
+        /// RequiredTaskID
         /// </summary>
         [JsonProperty]
         public int RequiredTaskID { get; private set; }
 
         /// <summary>
-        /// 本地单次购买上限
+        /// MaxQuantity
         /// </summary>
         [JsonProperty]
         public int MaxQuantity { get; private set; }
 
         /// <summary>
-        /// 首版开放档位
+        /// Tier
         /// </summary>
         [JsonProperty]
         public int Tier { get; private set; }
+
+        /// <summary>
+        /// MarketTaskID
+        /// </summary>
+        [JsonProperty]
+        public int MarketTaskID { get; private set; }
+
+        /// <summary>
+        /// RefreshItemID
+        /// </summary>
+        [JsonProperty]
+        public int RefreshItemID { get; private set; }
+
+        /// <summary>
+        /// RefreshSeconds
+        /// </summary>
+        [JsonProperty]
+        public int RefreshSeconds { get; private set; }
+
+        /// <summary>
+        /// RefreshLimit
+        /// </summary>
+        [JsonProperty]
+        public int RefreshLimit { get; private set; }
+
+        /// <summary>
+        /// RefreshHours
+        /// </summary>
+        [JsonProperty]
+        public List<int> RefreshHours { get; private set; }
+
+        /// <summary>
+        /// FreeHornOfferID
+        /// </summary>
+        [JsonProperty]
+        public int FreeHornOfferID { get; private set; }
 
         /// <summary>
         /// override bool operator

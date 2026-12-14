@@ -142,7 +142,12 @@ public sealed class HomeResidentGuide
         else if (message.buildingId == 60017)
             XPluginUtility.FireEvent(new InnOpenRequested { guide = message.action });
         else
-            XPluginUtility.FireEvent(new ShopOpenRequested { guide = message.action });
+            XPluginUtility.FireEvent(new ShopOpenRequested
+            {
+                guide = message.action,
+                tier = message.action.sourceItemId == 0 ? Config.Excel.shopSettingConfig[60019].Tier
+                    : Config.Excel.homeBuildingItemConfig[message.action.sourceItemId].Tier
+            });
     }
 
     /// <summary>Stops the task-owned route when the player explicitly takes movement control.</summary>

@@ -35,4 +35,7 @@ public partial class VMShopOffer : VM
     [Binding]
     ButtonClick selectClick;
 
+    /// <summary>Localized material level from the selected tier.</summary>
+    [Binding(typeof(SyncText))]
+    string itemTier;
 }
