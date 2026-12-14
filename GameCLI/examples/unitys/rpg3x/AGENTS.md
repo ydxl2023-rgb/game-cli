@@ -37,3 +37,7 @@ VirtualWorld 在 Battle 内保留角色/工厂/帧管理和 Update(f64)，由状
 PlayWorld、VirtualWorld、DisplayWorld 的初始化入口统一 Startup(WorldConfigure configuration)，更新为 Update，释放统一 Shutdown。删除世界的 Start/Close/Dispose/Load 旧入口，不添加兼容别名。虚拟世界保持 Update(f64)，显示世界保持 Update(float, float interpolation)，PlayWorld 保持 Update(float)。Shutdown 的返回不代表 Unity 异步卸载结束，完成仍通过 closed 通知。
 
 WorldConfigure 位于 Battle，包含 fightId 与 f64 deltaTime，不引用 Unity。HomeSystem 读取配置表构造 HomeWorldConfigure（场景、角色、出生点、tickRate），计算定点步长后传给 HomeWorld；HomeDisplayWorld 使用同一配置。导航和服务器角色数据就绪后，HomeWorld 构造 HomeVirtualWorldConfigure 并传入虚拟世界。世界内部不自行读取常量或场景配置表，构造函数不再接收世界 ID、步长和出生配置。HomeDisplayWorld 构造函数只绑定场景装配回调。
+
+## 购买模型资源工程
+
+模型源工程为 `G:/Cq/egg/My project`（Unity 2022.3.62f2，URP）。Mini Legion Warband HP 源目录为 `G:/Cq/egg/My project/Assets/Mini Legion Warband HP`。源工程作为只读资源参考，客户端按依赖复制至 `client/Assets/Data/Monster`。配置使用工程内 Assets 路径。角色、AI、语言和动作映射见 [Warband](migration/modules/warband/README.md)。

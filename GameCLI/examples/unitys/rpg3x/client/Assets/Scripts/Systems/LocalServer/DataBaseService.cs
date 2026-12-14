@@ -109,6 +109,15 @@ public sealed class DataBaseService : IDisposable
                 }
             }
 
+            foreach (var task in Config.Excel.taskConfig.Values.Where(value => value.Condition == "ExtinguishFire"))
+            {
+                int facilityId = TaskParameters.Read(task.ID).facilityId;
+                session.Execute("UPDATE master_tasks SET progress=?,claimed=1 WHERE task_id=? AND EXISTS"
+                    + "(SELECT 1 FROM master_facilities WHERE facility_id=?)", task.Target, task.ID, facilityId);
+            }
+
+            CollectProduction(session, 0);
+
             return new LocalAccountData {
                 pid = 1,
                 tmcreate = created,
@@ -192,7 +201,18 @@ public sealed class DataBaseService : IDisposable
     /// <returns>Committed snapshot, or null for a non-scripted task.</returns>
     public TaskResponse FinishTaskTalk(int taskId)
     {
-        if (!Config.Excel.taskConfig.TryGetValue(taskId, out var config) || config.Condition != "FinishTalk")
+        if (!Config.Excel.taskConfig.TryGetValue(taskId, out var config))
+            return null;
+
+        if (config.Condition == "LearnSkill")
+        {
+            int skillId = TaskParameters.Read(taskId).skillId;
+            bool learned = database.Transaction(session =>
+                (long)session.Scalar("SELECT count(*) FROM hero_ranks WHERE kind=0 AND id=? AND level>0", skillId) > 0);
+            if (!learned)
+                return null;
+        }
+        else if (config.Condition != "FinishTalk")
             return null;
 
         return AdvanceTask(taskId, config.Target);
@@ -262,11 +282,41 @@ public sealed class DataBaseService : IDisposable
     /// <returns>Committed snapshot, or null when conditions fail.</returns>
     public TaskResponse InteractTask(ReqTaskInteract request)
     {
+        if (request.operation == TaskOperation.Collect)
+        {
+            if (request.facilityId <= 0)
+                return null;
+
+            return database.Transaction(session =>
+            {
+                CollectProduction(session, request.facilityId);
+
+                return ReadOrderResponse(session, request);
+            });
+        }
+
+        bool repeat = request.operation != TaskOperation.Objective;
         if (!Config.Excel.taskConfig.TryGetValue(request.taskId, out var config)
-            || !TaskParameters.IsFacility(config.Condition))
+            || (!TaskParameters.IsFacility(config.Condition) && !TaskParameters.IsActivity(config.Condition)
+                && config.Condition != "ExtinguishFire" && config.Condition != "Expedition"))
             return null;
 
         var parameters = TaskParameters.Read(request.taskId);
+        if (config.Condition == "ExtinguishFire")
+        {
+            if (request.skillId != parameters.skillId)
+                return null;
+
+            var effect = HomeEnvironmentSkill.Read(request.skillId);
+            if (effect == null || effect.kind != HomeEnvironmentEffect.Extinguish
+                || Oathx.Battle.Maths.f64.FromRaw(request.durationRaw)
+                    < Oathx.Battle.Maths.f64.FromFloat(effect.duration))
+                return null;
+        }
+        if (!repeat && TaskParameters.IsActivity(config.Condition)
+            && request.durationRaw < Oathx.Battle.Maths.f64.FromInt(parameters.clearSeconds + parameters.duration).Raw)
+            return null;
+
         if (parameters.facilityId != request.facilityId
             || !Config.Excel.facilityConfig.TryGetValue(request.facilityId, out var facility))
             return null;
@@ -283,9 +333,32 @@ public sealed class DataBaseService : IDisposable
             var task = tasks.FirstOrDefault(value => value.taskId == request.taskId);
             if (task == null)
                 return null;
-            if (task.claimed || task.progress >= config.Target)
-                return ReadTaskResponse(session);
-            if (CurrentTask(tasks) != request.taskId)
+
+            if (repeat)
+            {
+                bool purchase = request.operation == TaskOperation.Purchase && config.Condition == "PurchaseItem";
+                bool produce = request.operation == TaskOperation.Produce && config.Condition == "ProduceItem"
+                    && parameters.duration > 0;
+                if (!task.claimed || (!purchase && !produce) || config.Rewards.Count != 1 || config.Rewards[0].Num <= 0)
+                    return null;
+
+                if (request.revision != (long)session.Scalar("SELECT revision FROM master_player WHERE pid=1"))
+                    return ReadOrderResponse(session, request);
+            }
+            else
+            {
+                if (task.claimed || task.progress >= config.Target)
+                    return ReadTaskResponse(session, parameters.recruitTaskId);
+                if (CurrentTask(tasks) != request.taskId)
+                    return null;
+            }
+
+            if (config.Condition == "ExtinguishFire"
+                && (long)session.Scalar("SELECT count(*) FROM hero_ranks WHERE kind=0 AND id=? AND level>0",
+                    request.skillId) == 0)
+                return null;
+
+            if (config.Condition == "Expedition" && !ValidateExpedition(session, request, parameters))
                 return null;
 
             var costs = parameters.costs.GroupBy(value => value.id)
@@ -297,12 +370,30 @@ public sealed class DataBaseService : IDisposable
             foreach (var cost in costs)
             {
                 var rows = session.Query("SELECT number FROM master_resources WHERE prop_id=?", cost.id);
-                if (cost.number < 0 || rows.Count == 0 || rows[0].GetInt64("number") < cost.number)
+                long reserve = repeat ? TaskParameters.GetReserve(tasks, cost.id) : 0;
+                if (cost.number < 0 || rows.Count == 0 || rows[0].GetInt64("number") - reserve < cost.number)
                     return null;
             }
 
+            if (TaskParameters.IsActivity(config.Condition)
+                && !ApplyActivity(session, request.taskId, config.Condition, parameters))
+                return null;
+
             foreach (var cost in costs)
                 session.Execute("UPDATE master_resources SET number=number-? WHERE prop_id=?", cost.number, cost.id);
+
+            if (repeat)
+            {
+                var output = config.Rewards[0];
+                if (request.operation == TaskOperation.Purchase)
+                    AddResource(session, output.Id, output.Num);
+                else
+                    QueueProduction(session, request, parameters.duration, output);
+
+                session.Execute("UPDATE master_player SET revision=revision+1 WHERE pid=1");
+
+                return ReadOrderResponse(session, request);
+            }
 
             session.Execute("UPDATE master_tasks SET progress=? WHERE task_id=?", config.Target, request.taskId);
             if (config.AutoReceive != 0)
@@ -310,8 +401,178 @@ public sealed class DataBaseService : IDisposable
 
             session.Execute("UPDATE master_player SET revision=revision+1 WHERE pid=1");
 
-            return ReadTaskResponse(session);
+            return ReadTaskResponse(session, parameters.recruitTaskId);
         });
+    }
+
+    /// <summary>Check the completed expedition against the configured wave, roster and supply receipt.</summary>
+    /// <param name="session">Active settlement transaction.</param>
+    /// <param name="request">Returning party and combat outcome.</param>
+    /// <param name="parameters">Requirements from the current task.</param>
+    /// <returns>Whether the party qualifies for the objective.</returns>
+    private static bool ValidateExpedition(ISqlSession session, ReqTaskInteract request, TaskParameters parameters)
+    {
+        if (!Config.Excel.worldSpawnConfig.TryGetValue(parameters.groupId, out var group)
+            || group.Count <= 0 || request.defeatedCount != group.Count)
+            return false;
+
+        var party = request.heroIds;
+        if (parameters.partySize <= 0 || party == null || party.Length != parameters.partySize
+            || party.Distinct().Count() != party.Length)
+            return false;
+
+        if ((long)session.Scalar("SELECT count(*) FROM master_facilities WHERE facility_id=?", request.facilityId) == 0
+            || (long)session.Scalar("SELECT count(*) FROM master_tasks WHERE task_id=? AND claimed=1",
+                parameters.supplyTaskId) == 0)
+            return false;
+
+        var eligible = session.Query("SELECT h.id FROM server_hero h "
+            + "JOIN master_tasks t ON t.task_id=h.recruit_task_id AND t.claimed=1 "
+            + "WHERE h.unlocked=1 AND h.injured=0 AND h.recruit_task_id>0 "
+            + "AND h.id<>(SELECT main_hero_id FROM master_player WHERE pid=1)")
+            .Select(row => Int(row, "id")).ToHashSet();
+
+        return party.All(eligible.Contains);
+    }
+
+    /// <summary>Apply a validated activity within the cost and reward transaction.</summary>
+    /// <param name="session">Active task transaction.</param>
+    /// <param name="taskId">Task being completed.</param>
+    /// <param name="condition">Configured interaction kind.</param>
+    /// <param name="parameters">Configured facility and hero requirements.</param>
+    /// <returns>Whether all required activity changes were applied.</returns>
+    private static bool ApplyActivity(ISqlSession session, int taskId, string condition, TaskParameters parameters)
+    {
+        if (condition == "RescueHero")
+            return true;
+
+        if (condition == "ReceiveFreeHero")
+        {
+            bool rescued = parameters.rescueTaskId > 0;
+            long available = rescued
+                ? (long)session.Scalar("SELECT count(*) FROM master_tasks WHERE task_id=? AND claimed=1",
+                    parameters.rescueTaskId)
+                : (long)session.Scalar("SELECT count(*) FROM master_facilities WHERE facility_id=?",
+                    parameters.facilityId);
+            if (parameters.recruitTaskId != taskId || available == 0)
+                return false;
+
+            int injured = rescued ? 1 : 0;
+            if (session.Execute("UPDATE server_hero SET injured=? WHERE recruit_task_id=?", injured, taskId) == 0)
+            {
+                int id = checked((int)(long)session.Scalar("SELECT max(id) FROM server_hero") + 1);
+                var hero = LocalServer.CreateHero(id, parameters.heroConfigId, 1);
+                hero.unlocked = true;
+                InsertHero(session, hero);
+                session.Execute("UPDATE server_hero SET recruit_task_id=?,injured=? WHERE id=?", taskId, injured, id);
+            }
+
+            return true;
+        }
+
+        if ((long)session.Scalar("SELECT count(*) FROM master_facilities WHERE facility_id=?",
+            parameters.facilityId) == 0)
+            return false;
+
+        if (condition == "TreatHero")
+        {
+            return session.Execute("UPDATE server_hero SET injured=0 WHERE recruit_task_id=? AND injured=1",
+                parameters.recruitTaskId) == 1;
+        }
+
+        return condition == "PurchaseItem" || condition == "ProduceItem"
+            || condition == "UseFood" || condition == "CallGryphon";
+    }
+
+    /// <summary>Store prepaid orders and their output independently of future recipe changes.</summary>
+    /// <param name="session">Migration transaction.</param>
+    private static void CreateProductionSchema(ISqlSession session)
+    {
+        session.Execute("CREATE TABLE production_orders(id INTEGER PRIMARY KEY, facility_id INTEGER NOT NULL,"
+            + "task_id INTEGER NOT NULL, finish_at INTEGER NOT NULL, output_id INTEGER NOT NULL,"
+            + "quantity INTEGER NOT NULL)");
+    }
+
+    /// <summary>Append work behind the last order at the same facility.</summary>
+    /// <param name="session">Active trade transaction.</param>
+    /// <param name="request">Validated recipe and facility.</param>
+    /// <param name="seconds">Duration of one order.</param>
+    /// <param name="output">Committed yield.</param>
+    private static void QueueProduction(ISqlSession session, ReqTaskInteract request, int seconds,
+        Config.TaskRewards output)
+    {
+        long last = (long)session.Scalar("SELECT COALESCE(MAX(finish_at),0) FROM production_orders WHERE facility_id=?",
+            request.facilityId);
+        long start = Math.Max(last, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+        session.Execute("INSERT INTO production_orders(facility_id,task_id,finish_at,output_id,quantity)"
+            + " VALUES(?,?,?,?,?)",
+            request.facilityId, request.taskId, start + seconds * 1000L, output.Id, output.Num);
+    }
+
+    /// <summary>Deliver due outputs and remove their receipts in one transaction.</summary>
+    /// <param name="session">Active transaction.</param>
+    /// <param name="facilityId">Facility to settle, or zero for every facility on login.</param>
+    private static void CollectProduction(ISqlSession session, int facilityId)
+    {
+        long now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        var rows = session.Query("SELECT * FROM production_orders WHERE finish_at<=? AND (?=0 OR facility_id=?)",
+            now, facilityId, facilityId);
+        foreach (var row in rows)
+        {
+            AddResource(session, Int(row, "output_id"), row.GetInt64("quantity"));
+            session.Execute("DELETE FROM production_orders WHERE id=?", row.GetInt64("id"));
+        }
+
+        if (rows.Count > 0)
+            session.Execute("UPDATE master_player SET revision=revision+1 WHERE pid=1");
+    }
+
+    /// <summary>Credit a resource without replacing other balances.</summary>
+    /// <param name="session">Active transaction.</param>
+    /// <param name="id">Resource identity.</param>
+    /// <param name="quantity">Credited quantity.</param>
+    private static void AddResource(ISqlSession session, int id, long quantity)
+    {
+        var rows = session.Query("SELECT number FROM master_resources WHERE prop_id=?", id);
+        long previous = rows.Count == 0 ? 0 : rows[0].GetInt64("number");
+        session.Execute("INSERT OR REPLACE INTO master_resources VALUES(?,?)", id, checked(previous + quantity));
+    }
+
+    /// <summary>Read all outstanding orders by delivery time.</summary>
+    /// <param name="session">Active transaction.</param>
+    /// <returns>Pending orders for the player snapshot.</returns>
+    private static System.Collections.Generic.List<ProductionData> ReadProduction(ISqlSession session)
+    {
+        return session.Query("SELECT * FROM production_orders ORDER BY finish_at,id").Select(row => new ProductionData
+        {
+            taskId = Int(row, "task_id"),
+            facilityId = Int(row, "facility_id"),
+            finishAt = row.GetInt64("finish_at")
+        }).ToList();
+    }
+
+    /// <summary>Return changed balances and queues without advancing the active objective.</summary>
+    /// <param name="session">Trade transaction.</param>
+    /// <param name="request">Order identity.</param>
+    /// <returns>Updated player state and facility notification.</returns>
+    private static TaskResponse ReadOrderResponse(ISqlSession session, ReqTaskInteract request)
+    {
+        var response = ReadTaskResponse(session);
+        response.operation = request.operation;
+        response.taskId = request.taskId;
+        response.facilityId = request.facilityId;
+
+        return response;
+    }
+
+    /// <summary>Keep recruitment receipts unique without changing any existing hero identity.</summary>
+    /// <param name="session">Active migration transaction.</param>
+    private static void UpgradeRecruitment(ISqlSession session)
+    {
+        session.Execute("ALTER TABLE server_hero ADD COLUMN recruit_task_id INTEGER NOT NULL DEFAULT 0");
+        session.Execute("ALTER TABLE server_hero ADD COLUMN injured INTEGER NOT NULL DEFAULT 0");
+        session.Execute("CREATE UNIQUE INDEX hero_recruit_task ON server_hero(recruit_task_id)"
+            + " WHERE recruit_task_id>0");
     }
 
     /// <summary>Store permanent unlocks separately from building damage snapshots.</summary>
@@ -475,12 +736,7 @@ public sealed class DataBaseService : IDisposable
     private static void ReceiveTaskReward(ISqlSession session, int taskId)
     {
         foreach (var reward in Config.Excel.taskConfig[taskId].Rewards)
-        {
-            var rows = session.Query("SELECT number FROM master_resources WHERE prop_id=?", reward.Id);
-            var previous = rows.Count == 0 ? 0 : rows[0].GetInt64("number");
-            var number = checked(previous + reward.Num);
-            session.Execute("INSERT OR REPLACE INTO master_resources VALUES(?,?)", reward.Id, number);
-        }
+            AddResource(session, reward.Id, reward.Num);
 
         if (TaskParameters.IsFacility(Config.Excel.taskConfig[taskId].Condition))
         {
@@ -493,15 +749,24 @@ public sealed class DataBaseService : IDisposable
 
     /// <summary>Read task progress and balances from one committed-operation transaction.</summary>
     /// <param name="session">Active transaction.</param>
+    /// <param name="recruitTaskId">Recruitment receipt to refresh, or zero for ordinary tasks.</param>
     /// <returns>Detached task and resource snapshot.</returns>
-    private static TaskResponse ReadTaskResponse(ISqlSession session)
+    private static TaskResponse ReadTaskResponse(ISqlSession session, int recruitTaskId = 0)
     {
         var response = new TaskResponse
         {
             revision = (long)session.Scalar("SELECT revision FROM master_player WHERE pid=1"),
+            production = ReadProduction(session),
             unlockedFacilities = ReadFacilities(session),
             tasks = ReadTasks(session)
         };
+
+        if (recruitTaskId > 0)
+        {
+            var rows = session.Query("SELECT * FROM server_hero WHERE recruit_task_id=?", recruitTaskId);
+            if (rows.Count != 0)
+                response.hero = ReadHero(session, rows[0]);
+        }
 
         foreach (var row in session.Query("SELECT * FROM master_resources ORDER BY prop_id"))
             response.resources.Add(Int(row, "prop_id"), row.GetInt64("number"));
@@ -523,7 +788,7 @@ public sealed class DataBaseService : IDisposable
         database = SqlDatabase.Open(databasePath);
         try
         {
-            if (database.schemaVersion > 10)
+            if (database.schemaVersion > 12)
                 throw new InvalidOperationException("Unsupported future local server schema.");
 
             database.Migrate(1, CreateSchema);
@@ -536,6 +801,8 @@ public sealed class DataBaseService : IDisposable
             database.Migrate(8, UpgradeDamageRandom);
             database.Migrate(9, CreateFacilitySchema);
             database.Migrate(10, UpgradeMonsterArrival);
+            database.Migrate(11, UpgradeRecruitment);
+            database.Migrate(12, CreateProductionSchema);
         }
         catch
         {
@@ -693,7 +960,7 @@ public sealed class DataBaseService : IDisposable
     /// <param name="hero">Validated progression.</param>
     private static void InsertHero(ISqlSession session, HeroData hero)
     {
-        session.Execute("INSERT INTO server_hero VALUES(?,?,?,?,?)",
+        session.Execute("INSERT INTO server_hero(id,config,level,experience,unlocked) VALUES(?,?,?,?,?)",
             hero.heroId, hero.configurationId, hero.level, hero.experience, hero.unlocked);
         foreach (var pair in hero.skills)
             session.Execute("INSERT INTO hero_ranks VALUES(?,0,?,?)", hero.heroId, pair.Key, pair.Value);
@@ -743,6 +1010,7 @@ public sealed class DataBaseService : IDisposable
 
         var data = new MasterData
         {
+            production = ReadProduction(session),
             unlockedFacilities = ReadFacilities(session),
             tasks = ReadTasks(session),
             homeWorld = ReadWorld(session),
@@ -787,6 +1055,8 @@ public sealed class DataBaseService : IDisposable
         var hero = new HeroData
         {
             heroId = Int(row, "id"),
+            recruitTaskId = Int(row, "recruit_task_id"),
+            injured = row.GetInt64("injured") != 0,
             configurationId = Int(row, "config"),
             level = Int(row, "level"),
             experience = row.GetInt64("experience"),

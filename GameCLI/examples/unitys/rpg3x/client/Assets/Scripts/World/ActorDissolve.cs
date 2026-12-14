@@ -10,6 +10,9 @@ namespace Oathx.Battle.Render
         /// <summary>Original non-hero death effect duration in seconds.</summary>
         public const float duration = 6f;
 
+        /// <summary>Texture priority for opaque surfaces and emission-only models.</summary>
+        private static readonly string[] textureSlots = { "_BaseMap", "_MainTex", "_EmissionMap" };
+
         /// <summary>Model hidden when its visual dissolution finishes.</summary>
         private readonly GameObject model;
 
@@ -52,11 +55,7 @@ namespace Oathx.Battle.Render
                         continue;
 
                     var material = new Material(template);
-                    if (source.HasProperty("_BaseMap"))
-                        material.SetTexture("_MainTex", source.GetTexture("_BaseMap"));
-                    else if (source.HasProperty("_MainTex"))
-                        material.SetTexture("_MainTex", source.GetTexture("_MainTex"));
-
+                    CopyAppearance(source, material);
                     material.SetFloat("_Clip", 0f);
                     materials.Add(material);
                     replacements[index] = material;
@@ -93,6 +92,25 @@ namespace Oathx.Battle.Render
                 UnityEngine.Object.Destroy(material);
 
             materials.Clear();
+        }
+
+        /// <summary>Use the visible texture, including models colored entirely by emission.</summary>
+        /// <param name="source">Live renderer material.</param>
+        /// <param name="target">Private dissolve material.</param>
+        private static void CopyAppearance(Material source, Material target)
+        {
+            foreach (var slot in textureSlots)
+            {
+                var texture = source.HasTexture(slot) ? source.GetTexture(slot) : null;
+                if (!texture)
+                    continue;
+
+                target.SetTexture("_MainTex", texture);
+                target.SetTextureScale("_MainTex", source.GetTextureScale(slot));
+                target.SetTextureOffset("_MainTex", source.GetTextureOffset(slot));
+
+                break;
+            }
         }
     }
 }

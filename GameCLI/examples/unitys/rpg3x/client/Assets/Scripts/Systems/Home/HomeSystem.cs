@@ -30,6 +30,7 @@ public sealed class HomeSystem : RuntimeSystem
     {
         Subscribe<HomeReady>(OnHomeReady);
         Subscribe<HeroSkillsChanged>(OnHeroSkillsChanged);
+        Subscribe<ProductionChanged>(OnProductionChanged);
         Subscribe<TaskChanged>(OnTaskChanged);
         Subscribe<TaskGuideRequested>(OnTaskGuide);
         Subscribe<TaskRequestFailed>(OnTaskFailed);
@@ -156,6 +157,22 @@ public sealed class HomeSystem : RuntimeSystem
         });
     }
 
+    /// <summary>Refresh balances without resetting the active objective.</summary>
+    /// <param name="result">Committed facility transaction.</param>
+    /// <returns>Whether the Home HUD received the change.</returns>
+    private bool OnProductionChanged(ProductionChanged result)
+    {
+        if (!UISystem.GetSingleton().TryGetWidget<UIHome>(out var widget))
+            return false;
+
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        widget.Invalidate(master);
+        if (result.operation == TaskOperation.Collect)
+            return widget.ShowSkillFeedback("生产完成，已放入背包");
+
+        return widget.ShowSkillFeedback(result.operation == TaskOperation.Purchase ? "购买成功" : "已加入生产队列");
+    }
+
     /// <summary>Refresh the HUD after committed task progression.</summary>
     /// <param name="result">Task change notification.</param>
     /// <returns>True when an open HUD was refreshed.</returns>
@@ -230,7 +247,7 @@ public sealed class HomeSystem : RuntimeSystem
     /// <param name="error">Failure cause.</param>
     private void OnFailure(Exception error)
     {
-        Debug.LogWarning("Home world failed: " + error.Message);
+        Debug.LogWarning("Home world failed: " + error);
         if (IsActive())
             XPluginUtility.FireEvent(new HomeLoadFailed());
     }

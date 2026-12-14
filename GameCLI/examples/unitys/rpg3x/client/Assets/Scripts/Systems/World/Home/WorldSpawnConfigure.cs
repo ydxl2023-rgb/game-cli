@@ -42,6 +42,10 @@ public sealed class WorldSpawnCandidate
     public int characterId
     { get; set; }
 
+    /// <summary>Equipped weapon form required by conditional skills.</summary>
+    public SkillCastCondition weaponCondition
+    { get; set; }
+
     /// <summary>Configured level-one skills with character animation timing.</summary>
     public IReadOnlyList<WorldSkillConfigure> skills
     { get; set; }

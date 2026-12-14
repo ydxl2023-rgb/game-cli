@@ -265,6 +265,10 @@ public sealed class LoginResponse
 /// </summary>
 public sealed class MasterData
 {
+    /// <summary>Pending orders in completion order.</summary>
+    public List<ProductionData> production
+    { get; set; } = new List<ProductionData>();
+
     /// <summary>Last committed Home simulation checkpoint.</summary>
     public HomeWorldCheckpoint homeWorld
     { get; set; }
@@ -341,6 +345,14 @@ public sealed class HeroData
     /// Supported persistence schema.
     /// </summary>
     public const int currentVersion = 1;
+
+    /// <summary>Task that granted this individual hero, or zero for the initial roster.</summary>
+    public int recruitTaskId
+    { get; set; }
+
+    /// <summary>Whether this hero still needs treatment.</summary>
+    public bool injured
+    { get; set; }
 
     /// <summary>
     /// Snapshot schema version.
@@ -686,6 +698,26 @@ public sealed class ReqTaskReceive
 /// <summary>Committed task progress and resource balances without replacing hero entities.</summary>
 public sealed class TaskResponse
 {
+    /// <summary>Interaction requested by the player.</summary>
+    public TaskOperation operation
+    { get; set; }
+
+    /// <summary>Facility processing the order.</summary>
+    public int facilityId
+    { get; set; }
+
+    /// <summary>Recipe task identity.</summary>
+    public int taskId
+    { get; set; }
+
+    /// <summary>Pending orders in completion order.</summary>
+    public List<ProductionData> production
+    { get; set; } = new List<ProductionData>();
+
+    /// <summary>Hero recruited or treated by this interaction.</summary>
+    public HeroData hero
+    { get; set; }
+
     /// <summary>Player revision after the transaction.</summary>
     public long revision
     { get; set; }
@@ -864,9 +896,66 @@ public sealed class WorldBuildingCheckpoint
     { get; set; }
 }
 
+/// <summary>Separate one-time objectives from recurrent facility operations.</summary>
+public enum TaskOperation
+{
+    /// <summary>Complete the active task.</summary>
+    Objective,
+
+    /// <summary>Buy an unlocked recipe output.</summary>
+    Purchase,
+
+    /// <summary>Queue a recipe at its facility.</summary>
+    Produce,
+
+    /// <summary>Deliver completed orders.</summary>
+    Collect
+}
+
+/// <summary>Pending production order.</summary>
+public sealed class ProductionData
+{
+    /// <summary>Facility processing the order.</summary>
+    public int facilityId
+    { get; set; }
+
+    /// <summary>Recipe task identity.</summary>
+    public int taskId
+    { get; set; }
+
+    /// <summary>Completion time in Unix milliseconds.</summary>
+    public long finishAt
+    { get; set; }
+}
+
 /// <summary>Authenticated facility task interaction.</summary>
 public sealed class ReqTaskInteract
 {
+    /// <summary>Recruited hero identities selected for the expedition.</summary>
+    public int[] heroIds
+    { get; set; }
+
+    /// <summary>Number of expedition enemies defeated.</summary>
+    public int defeatedCount
+    { get; set; }
+
+    /// <summary>Interaction requested by the player.</summary>
+    public TaskOperation operation
+    { get; set; }
+
+    /// <summary>Expected player revision before a repeat purchase or order.</summary>
+    public long revision
+    { get; set; }
+
+    /// <summary>Skill that completed the environmental interaction; zero for repairs.</summary>
+    public int skillId
+    { get; set; }
+
+    /// <summary>Completed fixed-time channel duration.</summary>
+    public long durationRaw
+    { get; set; }
+
+
     /// <summary>Current task identity.</summary>
     public int taskId
     { get; set; }

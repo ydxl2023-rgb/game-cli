@@ -18,19 +18,89 @@ public sealed partial class HomeVirtualWorld
     /// <summary>Active control bindings indexed by actor identity.</summary>
     private readonly Dictionary<int, MonsterControl> monsterControls = new Dictionary<int, MonsterControl>();
 
+    /// <summary>Retain deployment IDs after death so task changes cannot resurrect defenders.</summary>
+    private readonly Dictionary<int, int> defenders = new Dictionary<int, int>();
+
     /// <summary>Automatic combat resumed whenever manual movement releases control.</summary>
     private BehaviorAIAgent masterAI;
 
-
     /// <summary>Paired skill event cleanup owned by each installed actor.</summary>
     private readonly Dictionary<int, Action> monsterUnbind = new Dictionary<int, Action>();
+
+    /// <summary>Whether this recruit already entered this Home session.</summary>
+    /// <param name="heroId">Persistent roster identity.</param>
+    /// <returns>True for living and fallen defenders.</returns>
+    public bool WasDeployed(int heroId)
+    {
+        return defenders.ContainsKey(heroId);
+    }
+
+    /// <summary>Resolve a healthy roster member to its living combat actor.</summary>
+    /// <param name="heroId">Persistent roster identity.</param>
+    /// <param name="defender">Living actor or null.</param>
+    /// <returns>Whether the defender is active.</returns>
+    public bool TryGetDefender(int heroId, out IActor defender)
+    {
+        defender = null;
+
+        return defenders.TryGetValue(heroId, out var id) && !deadActors.Contains(id)
+            && TryFindActor(id, out defender);
+    }
+
+    /// <summary>Deploy an ally near its recruitment site without adding it to the invasion checkpoint.</summary>
+    /// <param name="heroId">Persistent roster identity.</param>
+    /// <param name="candidate">Character template with the recruit's own attributes and skills.</param>
+    /// <param name="site">Preferred walkable spawn location.</param>
+    /// <returns>Whether a new ally joined the battle.</returns>
+    public bool DeployDefender(int heroId, WorldSpawnCandidate candidate, F64Vector3D site)
+    {
+        if (WasDeployed(heroId))
+            return false;
+
+        var occupied = new List<F64Vector3D> { site, position };
+        foreach (int id in defenders.Values)
+        {
+            if (TryFindActor(id, out _))
+                occupied.Add(GetActorPosition(id));
+        }
+
+        // Leave the approach from the village center open for returning players.
+        var outward = site - position;
+        var length = f64.Sqrt(outward.X * outward.X + outward.Z * outward.Z);
+        var offset = length > f64.Zero ? f64.FromInt(4) / length : f64.Zero;
+        var post = new F64Vector3D(site.X + outward.X * offset, site.Y, site.Z + outward.Z * offset);
+        if (!TryReserveMonsterSpawn(int.MinValue, post, out var point, occupied))
+            return false;
+
+        navigation.RemoveAgent(int.MinValue);
+
+        // Reserve negative character keys for allies sharing an appearance with enemy templates.
+        int type = -candidate.characterId;
+        if (!HasActorFactory(type))
+            RegisterActorFactory(type, new MasterActorFactory());
+
+        if (!TrySummonActor(type, campId, point, out var defender))
+            return false;
+
+        foreach (var property in candidate.properties)
+            defender.AddProperty(property.Key, property.Value);
+
+        InstallCombatAI(defender, candidate);
+        monsterControls[defender.actorId].hasEnteredVillage = true;
+        defenders.Add(heroId, defender.actorId);
+        RebuildExpeditionRelations();
+
+        return true;
+    }
 
     /// <summary>Reserve a deterministic nearby cell before mutating actors or spawn randomness.</summary>
     /// <param name="reservationId">Temporary navigation identity.</param>
     /// <param name="requested">Authored or saved position.</param>
     /// <param name="point">Reserved walkable cell center.</param>
+    /// <param name="occupied">Keep recruits clear of the NPC, player and other defenders.</param>
     /// <returns>Whether a free cell was reserved within thirty-two cells.</returns>
-    private bool TryReserveMonsterSpawn(int reservationId, F64Vector3D requested, out F64Vector3D point)
+    private bool TryReserveMonsterSpawn(int reservationId, F64Vector3D requested, out F64Vector3D point,
+        List<F64Vector3D> occupied = null)
     {
         point = F64Vector3D.Zero;
         if (!navigation.TryWorldToCell(requested, out var origin))
@@ -48,6 +118,14 @@ public sealed partial class HomeVirtualWorld
                         continue;
 
                     navigation.TryGetAgentState(reservationId, out var state);
+                    if (occupied != null && occupied.Any(other =>
+                        F64Vector3D.Distance(state.position, other) < f64.Ratio(3, 2)))
+                    {
+                        navigation.RemoveAgent(reservationId);
+
+                        continue;
+                    }
+
                     point = state.position;
 
                     return true;
@@ -64,6 +142,9 @@ public sealed partial class HomeVirtualWorld
     /// <returns>Whether the candidate is inside this actor's detection area.</returns>
     private bool IsWithinDetection(IActor source, IActor target)
     {
+        if (expeditionParty.Count > 0 && IsExpeditionActor(source) != IsExpeditionActor(target))
+            return false;
+
         var radius = source == actor ? ((HomeVirtualWorldConfigure)configure).detectionRadius
             : monsterControls[source.actorId].candidate.detectionRadius;
         var origin = GetActorPosition(source.actorId);
@@ -155,6 +236,14 @@ public sealed partial class HomeVirtualWorld
         var candidate = setting.spawnGroups.SelectMany(group => group.candidates)
             .First(item => item.characterId == characterId);
 
+        InstallCombatAI(value, candidate);
+    }
+
+    /// <summary>Share skill frames, navigation and behavior between invaders and defenders.</summary>
+    /// <param name="value">Controlled actor.</param>
+    /// <param name="candidate">Detached combat setup.</param>
+    private void InstallCombatAI(IActor value, WorldSpawnCandidate candidate)
+    {
         foreach (var entry in candidate.skills)
         {
             var source = entry.skill;
@@ -169,6 +258,10 @@ public sealed partial class HomeVirtualWorld
                 minDistance = source.minDistance,
                 maxDistance = source.maxDistance,
                 animation = source.animation,
+                castCondition = source.castCondition,
+                autoCast = source.autoCast,
+                castMode = source.castMode,
+                targetMode = source.targetMode,
                 timeline = source.timeline
             });
         }
@@ -426,7 +519,13 @@ public sealed partial class HomeVirtualWorld
             {
                 owner.TryGetSkill(entry.skill.skillId, out var owned);
                 var skill = (ActorSkill)owned;
-                if (!skill.isEnabled || skill.isPassive || skill.timeline == null || skill.remainingCooldown > f64.Zero)
+                var weapon = owner == world.actor ? world.playerWeapon : candidate.weaponCondition;
+                if (!MeetsSkillCondition(skill, weapon))
+                    continue;
+
+                if (!skill.autoCast || skill.targetMode == SkillTargetMode.Point
+                    || !skill.isEnabled || skill.isPassive || skill.timeline == null
+                    || skill.remainingCooldown > f64.Zero)
                     continue;
 
                 IEnumerable<IActor> targets = owner.enemies;
@@ -524,6 +623,11 @@ public sealed partial class HomeVirtualWorld
         {
             Stop();
             if (!InRange() || world.effects.HasStatus(owner, silenceStatus))
+                return BehaviorStatus.Failure;
+
+            var weapon = owner == world.actor ? world.playerWeapon : candidate.weaponCondition;
+            if (!selected.autoCast || selected.targetMode == SkillTargetMode.Point
+                || !MeetsSkillCondition(selected, weapon))
                 return BehaviorStatus.Failure;
 
             facing = world.GetTargetPoint(world.GetActorPosition(owner.actorId), world.GetSkillTarget(owner))

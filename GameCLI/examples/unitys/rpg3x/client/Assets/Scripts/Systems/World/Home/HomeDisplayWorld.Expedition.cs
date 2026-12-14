@@ -1,0 +1,118 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>Party selection and remaining enemies on the Home HUD.</summary>
+public sealed partial class HomeDisplayWorld
+{
+    /// <summary>Selection or retreat controls for the current visit.</summary>
+    private GameObject formation;
+
+    /// <summary>Enemy counter on the retreat control.</summary>
+    private Text retreatLabel;
+
+    /// <summary>Last enemy count rendered.</summary>
+    private int remaining;
+
+    /// <summary>Whether the visit occupies the facility prompt.</summary>
+    public bool formationOpen
+    {
+        get { return formation; }
+    }
+
+    /// <summary>Preselect a party and allow replacements before deployment.</summary>
+    /// <param name="heroes">Available defenders.</param>
+    /// <param name="size">Number of companions required.</param>
+    /// <param name="depart">Submit a snapshot of the selection.</param>
+    public void ShowFormation(HeroEntity[] heroes, int size, Func<int[], bool> depart)
+    {
+        CloseFormation();
+        formation = CreateVisit("ExpeditionFormation", 0.43f);
+        var selected = heroes.Take(size).Select(value => value.heroId).ToList();
+        var labels = new Dictionary<int, Text>();
+        var buttons = new Dictionary<int, Button>();
+        var launch = VisitButton(formation, "Depart", new Vector2(115, -98), new Vector2(458, 120));
+        var cancel = VisitButton(formation, "CancelFormation", new Vector2(-246, -98), new Vector2(212, 120));
+        cancel.GetComponentInChildren<Text>().text = "取消";
+        cancel.onClick.AddListener(CloseFormation);
+        launch.onClick.AddListener(() => depart(selected.ToArray()));
+
+        for (int i = 0; i < heroes.Length; i++)
+        {
+            int id = heroes[i].heroId;
+            var position = new Vector2((i % 3 - 1) * 306, 65 + i / 3 * 150);
+            var button = VisitButton(formation, "Companion_" + id, position, new Vector2(292, 138));
+            buttons.Add(id, button);
+            labels.Add(id, button.GetComponentInChildren<Text>());
+
+            button.onClick.AddListener(() =>
+            {
+                if (!selected.Remove(id))
+                {
+                    if (selected.Count == size)
+                        selected.RemoveAt(0);
+
+                    selected.Add(id);
+                }
+
+                RefreshSelection();
+            });
+        }
+
+        RefreshSelection();
+
+        void RefreshSelection()
+        {
+            foreach (var hero in heroes)
+            {
+                int slot = selected.IndexOf(hero.heroId);
+                string name = TaskParameters.Read(hero.recruitTaskId).heroName;
+                buttons[hero.heroId].image.color = slot < 0 ? new Color(0.65f, 0.65f, 0.65f) : Color.white;
+                labels[hero.heroId].color = slot < 0 ? Color.white : new Color(0.24f, 0.11f, 0.04f);
+                labels[hero.heroId].text = name + (slot < 0 ? "\n留守" : "\n出战 " + (slot + 1));
+            }
+
+            launch.interactable = selected.Count == size;
+            launch.GetComponentInChildren<Text>().text = $"补给就绪  出征 {selected.Count}/{size}";
+        }
+    }
+
+    /// <summary>Replace the party selector with one compact retreat control.</summary>
+    /// <param name="count">Initial wave size.</param>
+    /// <param name="retreat">Leave without claiming the task.</param>
+    public void ShowRetreat(int count, Action retreat)
+    {
+        CloseFormation();
+        formation = CreateVisit("ExpeditionCombat", 0.81f);
+        var button = VisitButton(formation, "Retreat", Vector2.zero, new Vector2(360, 106));
+        button.onClick.AddListener(() => retreat());
+        retreatLabel = button.GetComponentInChildren<Text>();
+        remaining = -1;
+        UpdateRemaining(count);
+    }
+
+    /// <summary>Refresh the counter only on enemy deaths.</summary>
+    /// <param name="count">Living enemies in this wave.</param>
+    public void UpdateRemaining(int count)
+    {
+        if (remaining != count)
+        {
+            remaining = count;
+            retreatLabel.text = $"敌人剩余 {count}  ·  撤退";
+        }
+    }
+
+    /// <summary>Remove the current controls immediately on return or cancellation.</summary>
+    public void CloseFormation()
+    {
+        if (formation)
+        {
+            formation.SetActive(false);
+            UnityEngine.Object.Destroy(formation);
+            formation = null;
+            retreatLabel = null;
+        }
+    }
+}

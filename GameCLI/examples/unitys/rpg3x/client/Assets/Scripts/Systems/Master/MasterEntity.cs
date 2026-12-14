@@ -9,6 +9,9 @@ using Oathx.Entity;
 [Initialize]
 public sealed class MasterEntity : XEntity
 {
+    /// <summary>Server orders sorted by completion time.</summary>
+    private List<ProductionData> production = new List<ProductionData>();
+
     /// <summary>Owned committed checkpoint, detached from protocol buffers.</summary>
     private HomeWorldCheckpoint worldCheckpoint;
 
@@ -152,6 +155,7 @@ public sealed class MasterEntity : XEntity
         foreach (var hero in heros.Values)
             hero.Destroy();
 
+        production = CopyOrders(data.production);
         tasks.Apply(data.tasks);
         unlockedFacilities = new HashSet<int>(data.unlockedFacilities);
         homeWorld = data.homeWorld;
@@ -176,12 +180,34 @@ public sealed class MasterEntity : XEntity
         if (response.revision <= revision)
             return false;
 
+        if (response.hero != null)
+        {
+            if (heros.TryGetValue(response.hero.heroId, out var hero))
+                hero.Restore(response.hero);
+            else
+            {
+                hero = new HeroEntity(response.hero);
+                heros.Add(hero.heroId, hero);
+            }
+
+            hero.dirty = false;
+        }
+
+        production = CopyOrders(response.production);
         tasks.Apply(response.tasks);
         unlockedFacilities = new HashSet<int>(response.unlockedFacilities);
         resources = new Dictionary<int, long>(response.resources);
         revision = response.revision;
 
         return true;
+    }
+
+    /// <summary>Find a recruit independently of the main hero and shared character template.</summary>
+    /// <param name="recruitTaskId">Recruitment task identity.</param>
+    /// <returns>The recruited hero, or null before recruitment.</returns>
+    public HeroEntity GetRecruitedHero(int recruitTaskId)
+    {
+        return recruitTaskId > 0 ? heros.Values.FirstOrDefault(hero => hero.recruitTaskId == recruitTaskId) : null;
     }
 
     /// <summary>Apply committed skill progression without replacing the live hero.</summary>
@@ -298,6 +324,46 @@ public sealed class MasterEntity : XEntity
         return chapters.TryGetValue(chapterId, out var chapter) ? CopyChapter(chapter) : null;
     }
 
+    /// <summary>Reserve the balance needed to finish outstanding tasks.</summary>
+    /// <param name="resourceId">Resource to protect.</param>
+    /// <returns>Minimum required balance.</returns>
+    public long GetTaskReserve(int resourceId)
+    {
+        return TaskParameters.GetReserve(tasks.Capture(), resourceId);
+    }
+
+    /// <summary>Count orders at one facility.</summary>
+    /// <param name="facilityId">Configured facility.</param>
+    /// <returns>Pending orders including the active one.</returns>
+    public int GetProductionCount(int facilityId)
+    {
+        return production.Count(order => order.facilityId == facilityId);
+    }
+
+    /// <summary>Read the time to the next delivery at a facility.</summary>
+    /// <param name="facilityId">Configured facility.</param>
+    /// <returns>Remaining seconds, rounded up.</returns>
+    public int GetProductionSeconds(int facilityId)
+    {
+        var order = production.FirstOrDefault(value => value.facilityId == facilityId);
+        if (order == null)
+            return 0;
+
+        long remaining = order.finishAt - DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+
+        return (int)((Math.Max(0, remaining) + 999) / 1000);
+    }
+
+    /// <summary>Find the earliest order ready for delivery.</summary>
+    /// <returns>Order identity or null when none is due.</returns>
+    public ProductionData GetDueProduction()
+    {
+        if (production.Count == 0 || production[0].finishAt > DateTimeOffset.UtcNow.ToUnixTimeMilliseconds())
+            return null;
+
+        return CopyOrder(production[0]);
+    }
+
     /// <summary>
     /// Export a detached complete player graph.
     /// </summary>
@@ -306,6 +372,7 @@ public sealed class MasterEntity : XEntity
     {
         return new MasterData
         {
+            production = CopyOrders(production),
             tasks = tasks.Capture(),
             homeWorld = homeWorld,
             pid = pid,
@@ -326,6 +393,7 @@ public sealed class MasterEntity : XEntity
     /// </summary>
     public override void Destroy()
     {
+        production.Clear();
         tasks.Destroy();
         unlockedFacilities.Clear();
         foreach (var hero in heros.Values)
@@ -411,6 +479,27 @@ public sealed class MasterEntity : XEntity
         }
 
         return result;
+    }
+
+    /// <summary>Detach the queue from the protocol snapshot.</summary>
+    /// <param name="orders">Server orders.</param>
+    /// <returns>Independent queue.</returns>
+    private static List<ProductionData> CopyOrders(List<ProductionData> orders)
+    {
+        return orders.Select(CopyOrder).ToList();
+    }
+
+    /// <summary>Copy an order without exposing the entity record.</summary>
+    /// <param name="order">Source order.</param>
+    /// <returns>Independent order.</returns>
+    private static ProductionData CopyOrder(ProductionData order)
+    {
+        return new ProductionData
+        {
+            facilityId = order.facilityId,
+            taskId = order.taskId,
+            finishAt = order.finishAt
+        };
     }
 
     /// <summary>

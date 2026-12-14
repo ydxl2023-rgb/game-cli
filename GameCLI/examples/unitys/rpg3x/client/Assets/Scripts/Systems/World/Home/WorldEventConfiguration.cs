@@ -11,6 +11,27 @@ using Oathx.Battle.Render;
 /// <summary>Converts authored tables into detached world event and spawn definitions.</summary>
 public static class WorldEventConfiguration
 {
+    /// <summary>Translate the equipped animation controller into a logical weapon requirement.</summary>
+    /// <param name="controller">Resolved equipped controller path.</param>
+    /// <returns>The weapon form used by skill conditions.</returns>
+    public static SkillCastCondition ResolveWeaponCondition(string controller)
+    {
+        string name = System.IO.Path.GetFileNameWithoutExtension(controller);
+        if (name.IndexOf("MagicWand", StringComparison.OrdinalIgnoreCase) >= 0)
+            return SkillCastCondition.Staff;
+        if (name.IndexOf("SwordShield", StringComparison.OrdinalIgnoreCase) >= 0)
+            return SkillCastCondition.SwordShield;
+        if (name.IndexOf("Bow", StringComparison.OrdinalIgnoreCase) >= 0)
+            return SkillCastCondition.Bow;
+        if (name.IndexOf("TwoHand", StringComparison.OrdinalIgnoreCase) >= 0)
+            return SkillCastCondition.TwoHand;
+        if (name.IndexOf("Dual", StringComparison.OrdinalIgnoreCase) >= 0
+            || name.IndexOf("DoubleSword", StringComparison.OrdinalIgnoreCase) >= 0)
+            return SkillCastCondition.Dual;
+
+        return SkillCastCondition.Any;
+    }
+
     /// <summary>Resolve events assigned to the selected world.</summary>
     /// <param name="worldId">World configuration identity.</param>
     /// <returns>Stable event definitions.</returns>
@@ -54,18 +75,7 @@ public static class WorldEventConfiguration
                 var unit = new ConfiguredMonster(characterId);
                 try
                 {
-                    candidates.Add(new WorldSpawnCandidate
-                    {
-                        characterId = characterId,
-                        canBlock = Config.Excel.characterConfig[characterId].Equips
-                            .Any(id => Config.Excel.itemConfig[id].PartSubType == UnitEquipmentParts.shield),
-                        skills = BuildSkills(characterId, template(characterId)),
-                        thinkTime = ToFixed(GetAI(characterId).ThinkTime[0]),
-                        detectionRadius = ToFixed(GetAI(characterId).DetectionRadius),
-                        properties = Enum.GetValues(typeof(UnitProperty)).Cast<UnitProperty>()
-                            .ToDictionary(property => (int)property,
-                                property => ToFixed(unit.GetPropertyValue(property)))
-                    });
+                    candidates.Add(BuildCombatant(unit, template(characterId)));
                 }
                 finally
                 {
@@ -145,6 +155,16 @@ public static class WorldEventConfiguration
     {
         var definition = Config.Excel.skillConfig[id];
         var attributes = Config.Excel.skillAttrConfig[definition.Attr * 100 + level];
+        var environment = HomeEnvironmentSkill.Read(id);
+        if (environment != null)
+        {
+            var duration = f64.FromFloat(environment.duration);
+            timeline = new SkillTimeline(duration, new[]
+            {
+                new SkillFrameEvent(duration, SkillEventKind.Hit, 0)
+            });
+        }
+
         var stages = BattleEffectConfiguration.BuildSkill(attributes);
         BattleEffectConfiguration.BindProjectiles(stages.momentarys, catalog.projectiles);
         BattleEffectConfiguration.BindProjectiles(stages.frameEffects, catalog.projectiles);
@@ -157,6 +177,11 @@ public static class WorldEventConfiguration
                 skillId = id,
                 level = level,
                 animation = definition.Clip,
+                autoCast = definition.AutoCast != 0,
+                castMode = (SkillCastMode)Enum.Parse(typeof(SkillCastMode), definition.CastMode),
+                targetMode = (SkillTargetMode)Enum.Parse(typeof(SkillTargetMode), definition.TargetMode),
+                castCondition = string.IsNullOrEmpty(definition.CastCondition) ? SkillCastCondition.Any
+                    : (SkillCastCondition)Enum.Parse(typeof(SkillCastCondition), definition.CastCondition),
                 isEnabled = true,
                 isPassive = !string.IsNullOrEmpty(attributes.Passives) && attributes.Passives != "[]",
                 cooldown = ToFixed(attributes.cd),
@@ -191,20 +216,47 @@ public static class WorldEventConfiguration
         return ai;
     }
 
+    /// <summary>Detach actor data for both recruited heroes and invasion templates.</summary>
+    /// <param name="unit">Persistent hero or temporary invasion unit.</param>
+    /// <param name="shape">Prepared matching appearance.</param>
+    /// <returns>World-owned properties and combat rules.</returns>
+    public static WorldSpawnCandidate BuildCombatant(UnitEntity unit, ActorShape shape)
+    {
+        int characterId = unit.configurationId;
+        var ai = GetAI(characterId);
+
+        return new WorldSpawnCandidate
+        {
+            characterId = characterId,
+            weaponCondition = ResolveWeaponCondition(BuildAvatar(characterId).overrideController),
+            canBlock = Config.Excel.characterConfig[characterId].Equips
+                .Any(id => Config.Excel.itemConfig[id].PartSubType == UnitEquipmentParts.shield),
+            skills = BuildSkills(unit, shape),
+            thinkTime = ToFixed(ai.ThinkTime[0]),
+            detectionRadius = ToFixed(ai.DetectionRadius),
+            properties = Enum.GetValues(typeof(UnitProperty)).Cast<UnitProperty>()
+                .ToDictionary(property => (int)property, property => ToFixed(unit.GetPropertyValue(property)))
+        };
+    }
+
     /// <summary>Prepare original skills with the matching weapon timelines.</summary>
-    /// <param name="characterId">Original monster identity.</param>
+    /// <param name="unit">Source of learned skill ranks.</param>
     /// <param name="shape">Fully prepared character appearance.</param>
     /// <returns>Detached skills and effects.</returns>
-    private static WorldSkillConfigure[] BuildSkills(int characterId, ActorShape shape)
+    private static WorldSkillConfigure[] BuildSkills(UnitEntity unit, ActorShape shape)
     {
-        return Config.Excel.characterConfig[characterId].Skills.Select(id =>
+        var hero = unit as HeroEntity;
+        var skills = Config.Excel.characterConfig[unit.configurationId].Skills;
+
+        return skills.Select(id =>
         {
+            int level = hero != null && hero.TryGetSkill(id, out var learned) ? learned.level : 1;
             var authored = shape.skillPresentations.Single(
                 value => value.animation == Config.Excel.skillConfig[id].Clip);
             var timeline = new SkillTimeline(ToFixed(authored.duration), authored.events.Select(value =>
                 new SkillFrameEvent(ToFixed(value.time), value.kind, value.dataId, value.checkType)));
 
-            return BuildSkill(id, 1, timeline, shape.battlePresentation);
+            return BuildSkill(id, level, timeline, shape.battlePresentation);
         }).ToArray();
     }
 
