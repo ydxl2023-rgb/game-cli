@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Oathx.Battle;
 using Oathx.Battle.Maths;
@@ -10,10 +11,23 @@ public sealed partial class HomeVirtualWorld
     /// <summary>Factory key reserved for static buildings.</summary>
     private const int buildingActorType = -1;
 
+    /// <summary>Shared objective for invading monsters, independent of local detection range.</summary>
+    private BuildingActor invasionTarget;
+
+    /// <summary>Only the invasion roster follows the fixed building objective.</summary>
+    private BuildingActor GetInvasionTarget(IActor source)
+    {
+        if (invasionTarget == null || !monsters.ContainsKey(source.actorId))
+            return null;
+
+        return invasionTarget.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero ? invasionTarget : null;
+    }
+
     /// <summary>Install authored buildings before autonomous monsters.</summary>
     /// <param name="setting">Detached scene definitions and saved state.</param>
     private void InstallBuildings(HomeVirtualWorldConfigure setting)
     {
+        invasionTarget = null;
         RegisterActorFactory(buildingActorType, new BuildingActorFactory());
         foreach (var item in setting.buildings)
         {
@@ -28,6 +42,66 @@ public sealed partial class HomeVirtualWorld
                 value.GetPropertyValue((int)UnitProperty.Hp), item.maxHp));
             PublishDeath(value);
         }
+
+        RefreshInvasionTarget(setting);
+    }
+
+    /// <summary>Prefer the well, then the closest surviving building to its footprint.</summary>
+    /// <param name="setting">Home building and wave definitions.</param>
+    private void RefreshInvasionTarget(HomeVirtualWorldConfigure setting)
+    {
+        if (!TryFindActor(setting.invasionBuildingId, out var well) || !(well is BuildingActor center))
+            return;
+
+        var origin = GetActorPosition(center.actorId);
+        invasionTarget = setting.buildings.Where(item => item.campId == center.campId)
+            .Select(item => (BuildingActor)FindActor(item.buildingId))
+            .Where(value => value.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero)
+            .OrderByDescending(value => value == center)
+            .ThenBy(value => F64Vector3D.Distance(origin, value.ClosestPoint(origin)))
+            .ThenBy(value => value.actorId).FirstOrDefault();
+
+        // With no buildings left, use the well ruins only as a rally point.
+        PrepareInvasionFlow(setting, invasionTarget ?? center);
+    }
+
+    /// <summary>Cover the siege objective, configured spawn locations and enough surrounding space for detours.</summary>
+    private void PrepareInvasionFlow(HomeVirtualWorldConfigure setting, BuildingActor target)
+    {
+        CollectBuildingPositions(target, f64.Zero, f64.FromInt(2));
+        var goals = new List<GridCell>(entryCandidates.Count);
+        foreach (var point in entryCandidates)
+        {
+            if (navigation.TryWorldToCell(point, out var cell))
+                goals.Add(cell);
+        }
+
+        if (goals.Count == 0)
+            return;
+
+        int left = goals.Min(cell => cell.x);
+        int right = goals.Max(cell => cell.x);
+        int bottom = goals.Min(cell => cell.z);
+        int top = goals.Max(cell => cell.z);
+        const int margin = 32;
+        foreach (var group in setting.spawnGroups)
+        {
+            var origins = group.points == null || group.points.Count == 0 ? new[] { group.position } : group.points;
+            foreach (var point in origins)
+            {
+                if (!navigation.TryWorldToCell(point, out var cell))
+                    continue;
+
+                left = Math.Min(left, cell.x);
+                right = Math.Max(right, cell.x);
+                bottom = Math.Min(bottom, cell.z);
+                top = Math.Max(top, cell.z);
+            }
+        }
+
+        var min = new GridCell(Math.Max(0, left - margin), Math.Max(0, bottom - margin));
+        var max = new GridCell(Math.Min(map.width - 1, right + margin), Math.Min(map.height - 1, top + margin));
+        navigation.PrepareFlowField(min, max, goals);
     }
 
     /// <summary>Resolve target distance against static footprints.</summary>
@@ -37,6 +111,34 @@ public sealed partial class HomeVirtualWorld
     private F64Vector3D GetTargetPoint(F64Vector3D source, IActor target)
     {
         return target is BuildingActor building ? building.ClosestPoint(source) : GetActorPosition(target.actorId);
+    }
+
+    /// <summary>Collect statically walkable attack positions outside the building footprint.</summary>
+    private void CollectBuildingPositions(BuildingActor target, f64 minimumRange, f64 maximumRange)
+    {
+        int margin = f64.CeilToInt(maximumRange / map.cellSize) + 1;
+        int left = Math.Max(0, f64.FloorToInt((target.min.X - map.origin.X) / map.cellSize) - margin);
+        int right = Math.Min(map.width - 1, f64.FloorToInt((target.max.X - map.origin.X) / map.cellSize) + margin);
+        int bottom = Math.Max(0, f64.FloorToInt((target.min.Z - map.origin.Z) / map.cellSize) - margin);
+        int top = Math.Min(map.height - 1, f64.FloorToInt((target.max.Z - map.origin.Z) / map.cellSize) + margin);
+
+        entryCandidates.Clear();
+        var minimum = minimumRange * minimumRange;
+        var maximum = maximumRange * maximumRange;
+        for (int x = left; x <= right; x++)
+        {
+            for (int z = bottom; z <= top; z++)
+            {
+                if (!map.IsWalkable(x, z))
+                    continue;
+
+                var point = map.GetCenter(x, z);
+                var offset = point - target.ClosestPoint(point);
+                var distance = offset.X * offset.X + offset.Z * offset.Z;
+                if (distance > f64.Zero && distance >= minimum && distance <= maximum)
+                    entryCandidates.Add(point);
+            }
+        }
     }
 
     /// <summary>Choose a walkable perimeter cell reachable from the attacker.</summary>
@@ -51,24 +153,19 @@ public sealed partial class HomeVirtualWorld
     {
         destination = default;
         var origin = GetActorPosition(source.actorId);
-        int margin = f64.CeilToInt(maximumRange / map.cellSize) + 1;
-        int left = Math.Max(0, f64.FloorToInt((target.min.X - map.origin.X) / map.cellSize) - margin);
-        int right = Math.Min(map.width - 1, f64.FloorToInt((target.max.X - map.origin.X) / map.cellSize) + margin);
-        int bottom = Math.Max(0, f64.FloorToInt((target.min.Z - map.origin.Z) / map.cellSize) - margin);
-        int top = Math.Min(map.height - 1, f64.FloorToInt((target.max.Z - map.origin.Z) / map.cellSize) + margin);
-        var points = Enumerable.Range(left, right - left + 1)
-            .SelectMany(x => Enumerable.Range(bottom, top - bottom + 1).Select(z => new GridCell(x, z)))
-            .Where(cell => map.IsWalkable(cell.x, cell.z)).Select(cell => map.GetCenter(cell.x, cell.z))
-            .Where(point => point.X < target.min.X || point.X > target.max.X
-                || point.Z < target.min.Z || point.Z > target.max.Z)
-            .Where(point =>
-            {
-                var offset = point - target.ClosestPoint(point);
-                var distance = offset.X * offset.X + offset.Z * offset.Z;
+        CollectBuildingPositions(target, minimumRange, maximumRange);
 
-                return distance >= minimumRange * minimumRange && distance <= maximumRange * maximumRange;
-            })
-            .OrderBy(point => F64Vector3D.Dot(origin - point, origin - point));
+        if (target == GetInvasionTarget(source))
+        {
+            if (!navigation.TryFindNearestFree(origin, entryCandidates, out int best, out _, out _))
+                return false;
+
+            destination = entryCandidates[best];
+
+            return true;
+        }
+
+        var points = entryCandidates.OrderBy(point => F64Vector3D.Dot(origin - point, origin - point));
         foreach (var point in points)
         {
             if (!navigation.TryFindPath(origin, point, out _))

@@ -63,6 +63,9 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     /// </summary>
     private HomeSceneBindings sceneBindings;
 
+    /// <summary>Worker and cargo visuals owned by the loaded scene.</summary>
+    public HomeMineView goldMine => sceneBindings.goldMine;
+
     /// <summary>
     /// Whether the scene requests navigation debug rendering.
     /// </summary>
@@ -140,6 +143,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     {
         installLogic = null;
         bindControls = null;
+        ShapePool.GetSingleton().Clear();
         foreach (var template in monsterTemplates.Values)
             template.Dispose();
 
@@ -148,14 +152,22 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
             npc.Dispose();
 
         facilityNpcs.Clear();
+        ShowRescue(0, false, false);
+        foreach (var patient in patients.Values)
+            patient.Dispose();
+
+        patients.Clear();
+        patientNames.Clear();
         foreach (var arrival in npcArrivals)
-            UnityEngine.Object.Destroy(arrival.gameObject);
+            EffectPool.GetSingleton().Release(arrival.gameObject);
 
         npcArrivals.Clear();
         foreach (var name in npcNames.Values)
             name.Dispose();
 
         npcNames.Clear();
+        ClearFireEffects();
+        EffectPool.GetSingleton().Clear();
         facilityBounds.Clear();
         foreach (var repair in facilityRepairs.Values)
             repair.Dispose();
@@ -190,12 +202,16 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         base.Update(deltaTime, interpolation);
 
         if (state == DisplayWorldState.Running || state == DisplayWorldState.Ready)
+        {
             UpdateNpcNames();
+            UpdatePatientCaption();
+        }
 
         if (state == DisplayWorldState.Running)
         {
             daylight?.Update(deltaTime);
             UpdateFacilityRepairs(deltaTime);
+            UpdateFireEffects(deltaTime);
             UpdateNpcArrivals(deltaTime);
             foreach (var npc in facilityNpcs.Values)
             {
@@ -217,7 +233,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         {
             foreach (var command in frame.commands)
             {
-                if (command.op == RenderOp.Spawn && monsterTemplates.ContainsKey(command.actorType)
+                if (command.op == RenderOp.Spawn && monsterTemplates.ContainsKey(Math.Abs(command.actorType))
                     && TryGetView(command.actorId, out var view))
                     PlayArrival(view.gameObject);
             }
@@ -271,7 +287,9 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         root = new GameObject("HomeActors");
         root.transform.SetParent(parent, false);
         joystickRoot = UnityEngine.Object.Instantiate(controls, parent);
-        var joystick = joystickRoot.GetComponentInChildren<UIJoystick>();
+        joystickRoot.SetActive(false);
+
+        var joystick = joystickRoot.GetComponentInChildren<UIJoystick>(true);
         if (!joystick)
             throw new InvalidOperationException("Home joystick binding is missing.");
 
@@ -290,12 +308,34 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         }, Fail);
     }
 
+    /// <summary>Show the scene controls after the login handoff.</summary>
+    internal void ShowJoystick()
+    {
+        joystickRoot.SetActive(true);
+    }
+
+    /// <summary>Cancel any pending reveal before reassigning the model to another actor.</summary>
+    protected override void ReleaseShape(ActorShape shape)
+    {
+        for (int index = npcArrivals.Count - 1; index >= 0; index--)
+        {
+            var arrival = npcArrivals[index];
+            if (arrival.IsWaitingFor(shape.transform.gameObject))
+            {
+                EffectPool.GetSingleton().Release(arrival.gameObject);
+                npcArrivals.RemoveAt(index);
+            }
+        }
+
+        base.ReleaseShape(shape);
+    }
+
     /// <summary>Create a view only after its logical spawn command has arrived.</summary>
     /// <param name="actorType">Original character identity.</param>
     /// <returns>Owned presentation clone.</returns>
     protected override ActorShape CreateShape(int actorType)
     {
-        return monsterTemplates[actorType].Clone(root.transform);
+        return ShapePool.GetSingleton().Rent(monsterTemplates[Math.Abs(actorType)], root.transform);
     }
 
     /// <summary>Display time delivered by the logical frame stream.</summary>
@@ -375,8 +415,12 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     private IEnumerator PrepareMonsters(GridMapAsset navigation, UIJoystick joystick,
         HomeCamera camera, ActorShape hero)
     {
+        var recruits = Config.Excel.taskChapterConfig.Values.SelectMany(chapter => chapter.TaskIDs)
+            .Select(id => Config.Excel.taskConfig[id]).Where(value => value.Condition == "ReceiveFreeHero")
+            .Select(value => TaskParameters.Read(value.ID).heroConfigId);
+
         foreach (int characterId in Config.Excel.worldSpawnConfig.Values
-            .SelectMany(value => value.CharacterIds).Distinct())
+            .SelectMany(value => value.CharacterIds).Concat(recruits).Distinct())
         {
             yield return ActorShapeFactory.LoadAsync(WorldEventConfiguration.BuildAvatar(characterId), root.transform,
                 shape =>
@@ -385,7 +429,10 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
                         return false;
 
                     shape.transform.gameObject.SetActive(false);
+                    // Shared prefabs can represent multiple character definitions.
+                    shape.transform.GetComponent<Oathx.Avatar.XAvatarActor>().cid = characterId;
                     monsterTemplates.Add(characterId, shape);
+                    ShapePool.GetSingleton().Warm(shape, root.transform);
 
                     return true;
                 }, Fail);
@@ -397,7 +444,11 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         gridView = new HomeGridView(map, root.transform);
         gridView.Update(hero.transform.position, showNavigation);
         PrepareBuildings();
-        yield return PrepareFacilities(camera.GetComponent<Camera>());
+        yield return PrepareFacilities(camera.GetComponent<Camera>(), map);
+        if (state != DisplayWorldState.Loading)
+            yield break;
+
+        yield return PreparePatients(map);
         if (state != DisplayWorldState.Loading)
             yield break;
 

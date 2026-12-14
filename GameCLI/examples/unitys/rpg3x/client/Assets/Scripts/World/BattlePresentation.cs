@@ -22,6 +22,9 @@ namespace Oathx.Battle.Render
         /// <summary>Owned transient visuals by logical identity.</summary>
         private readonly Dictionary<long, Visual> visuals = new Dictionary<long, Visual>();
 
+        /// <summary>Reusable scratch list of completed visual identities.</summary>
+        private readonly List<long> finished = new List<long>();
+
         /// <summary>Detached projectile launch and impact visuals.</summary>
         private readonly List<GameObject> oneShots = new List<GameObject>();
 
@@ -84,7 +87,7 @@ namespace Oathx.Battle.Render
             var visual = new Visual
             {
                 command = command,
-                root = new GameObject("BattleVisual_" + command.visualId),
+                root = EffectPool.GetSingleton().RentRoot(null, command.kind == BattleVisualKind.Sound),
                 duration = command.duration.Float
             };
 
@@ -97,8 +100,7 @@ namespace Oathx.Battle.Render
                     var effect = options[command.level > 0 ? command.level - 1 : 0];
                     var prefab = (GameObject)resources[effect.path];
                     var bone = findShape(command.targetActorId).GetBoneNogPoint(effect.bone);
-                    var instance = UnityEngine.Object.Instantiate(prefab, visual.root.transform, false);
-                    PrepareInstance(instance);
+                    var instance = EffectPool.GetSingleton().Attach(prefab, visual.root.transform);
                     var settings = instance.GetComponent<LegacyEffectSettings>();
                     bool follow = effect.follow == 1 && !(settings && settings.forceUnfollow);
                     instance.transform.SetPositionAndRotation(bone.position,
@@ -114,17 +116,15 @@ namespace Oathx.Battle.Render
                     break;
                 case BattleVisualKind.Sound:
                     var sound = catalog.sounds[command.path];
-                    var audio = visual.root.AddComponent<AudioSource>();
+                    var audio = visual.root.GetComponent<AudioSource>();
                     audio.clip = (AudioClip)resources[sound.path];
                     audio.loop = sound.loop;
                     visual.duration = sound.loop ? -1f : audio.clip.length;
                     break;
                 case BattleVisualKind.Bullet:
                     var projectilePrefab = (GameObject)resources[catalog.bullets[command.path]];
-                    var projectile = UnityEngine.Object.Instantiate(projectilePrefab,
-                        visual.root.transform, false);
+                    var projectile = EffectPool.GetSingleton().Attach(projectilePrefab, visual.root.transform);
                     projectile.transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
-                    PrepareInstance(projectile);
                     visual.projectile = catalog.projectiles[command.path];
                     visual.sourceOffset = Bone(command.sourceActorId, command.sourceBone).position
                         - findShape(command.sourceActorId).transform.position;
@@ -143,18 +143,14 @@ namespace Oathx.Battle.Render
                     break;
                 case BattleVisualKind.Chain:
                     visual.chain = catalog.chains[command.path];
-                    var chain = UnityEngine.Object.Instantiate((GameObject)resources[visual.chain.path],
-                        visual.root.transform, false);
-                    PrepareInstance(chain);
+                    var chain = EffectPool.GetSingleton().Attach((GameObject)resources[visual.chain.path], visual.root.transform);
                     visual.line = chain.GetComponentInChildren<LineRenderer>(true);
                     visual.line.useWorldSpace = true;
                     if (command.mode == 1 && command.actorIds.Length > 1)
                         visual.duration *= command.actorIds.Length - 1;
                     if (!string.IsNullOrEmpty(visual.chain.hitEffectPath))
                     {
-                        var hit = UnityEngine.Object.Instantiate((GameObject)resources[visual.chain.hitEffectPath],
-                            visual.root.transform, false);
-                        PrepareInstance(hit);
+                        var hit = EffectPool.GetSingleton().Attach((GameObject)resources[visual.chain.hitEffectPath], visual.root.transform);
                         visual.hit = hit.transform;
                         hit.transform.position = Bone(command.targetActorId, command.targetBone).position
                             + new Vector3(visual.chain.offsetX, visual.chain.offsetY, visual.chain.offsetZ);
@@ -207,7 +203,7 @@ namespace Oathx.Battle.Render
                     }
                     break;
                 default:
-                    UnityEngine.Object.Destroy(visual.root);
+                    EffectPool.GetSingleton().ReleaseRoot(visual.root);
                     throw new InvalidOperationException("Unknown battle visual command.");
             }
 
@@ -224,7 +220,7 @@ namespace Oathx.Battle.Render
         /// <param name="deltaTime">Render time step.</param>
         public void Update(float deltaTime)
         {
-            var finished = new List<long>();
+            finished.Clear();
             foreach (var pair in visuals)
             {
                 var visual = pair.Value;
@@ -254,7 +250,7 @@ namespace Oathx.Battle.Render
                 if (!instance || instance.GetComponentsInChildren<ParticleSystem>(true)
                     .All(value => !value.IsAlive(true)))
                 {
-                    UnityEngine.Object.Destroy(instance);
+                    EffectPool.GetSingleton().ReleaseRoot(instance);
                     oneShots.RemoveAt(index);
                 }
             }
@@ -279,7 +275,7 @@ namespace Oathx.Battle.Render
             foreach (var identity in visuals.Keys.ToArray())
                 Stop(identity);
             foreach (var instance in oneShots)
-                UnityEngine.Object.Destroy(instance);
+                EffectPool.GetSingleton().ReleaseRoot(instance);
             oneShots.Clear();
         }
 
@@ -385,11 +381,10 @@ namespace Oathx.Battle.Render
         /// <param name="position">Logical launch or impact position.</param>
         private void PlayOneShot(GameObject prefab, Vector3 position)
         {
-            var instance = new GameObject("BattleParticle");
+            var instance = EffectPool.GetSingleton().RentRoot(null);
             instance.SetActive(false);
             instance.transform.SetPositionAndRotation(position, prefab.transform.rotation);
-            var particleObject = UnityEngine.Object.Instantiate(prefab, instance.transform, false);
-            PrepareInstance(particleObject);
+            EffectPool.GetSingleton().Attach(prefab, instance.transform);
             foreach (var particle in instance.GetComponentsInChildren<ParticleSystem>(true))
             {
                 var main = particle.main;
@@ -411,7 +406,7 @@ namespace Oathx.Battle.Render
                 UnityEngine.Object.Destroy(overlay);
             foreach (var material in visual.materials)
                 UnityEngine.Object.Destroy(material);
-            UnityEngine.Object.Destroy(visual.root);
+            EffectPool.GetSingleton().ReleaseRoot(visual.root);
             visuals.Remove(identity);
         }
 

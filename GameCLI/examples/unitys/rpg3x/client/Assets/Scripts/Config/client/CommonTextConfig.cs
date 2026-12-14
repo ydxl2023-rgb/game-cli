@@ -87,6 +87,14 @@ namespace Config
         public const int HOME_PHASE_DAY = 1036;
         public const int HOME_PHASE_DUSK = 1037;
         public const int HOME_PHASE_NIGHT = 1038;
+        public const int FIRE_SWITCH_STAFF = 70101;
+        public const int FIRE_CAST = 70102;
+        public const int FIRE_INSTRUCTION = 70103;
+        public const int SKILL_CAST_CONDITION = 70104;
+        public const int ITEM_CALM_FLOWER = 77001;
+        public const int ITEM_MINOR_POTION = 77101;
+        public const int ITEM_TASTY_FISH = 77011;
+        public const int ITEM_FRIED_FISH = 77111;
         /// <summary>
         /// config CommonTextConfig table
         /// </summary>

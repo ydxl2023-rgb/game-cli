@@ -8,6 +8,9 @@ using Oathx.Pathfinder;
 /// </summary>
 public sealed class HomeVirtualWorldConfigure : WorldConfigure
 {
+    /// <summary>Per-facility debris still present on entry.</summary>
+    public Dictionary<int, GridCell[]> repairObstacles { get; set; } = new Dictionary<int, GridCell[]>();
+
     /// <summary>Authored stationary targets.</summary>
     public WorldBuildingConfigure[] buildings
     { get; set; } = System.Array.Empty<WorldBuildingConfigure>();
@@ -16,9 +19,19 @@ public sealed class HomeVirtualWorldConfigure : WorldConfigure
     public WorldEventConfigure[] events
     { get; set; } = System.Array.Empty<WorldEventConfigure>();
 
-    /// <summary>NPC approach locations used before monster combat begins.</summary>
-    public F64Vector3D[] entryPoints
-    { get; set; } = System.Array.Empty<F64Vector3D>();
+    /// <summary>Village patrol stops in facility order.</summary>
+    public (int facilityId, int buildingId, F64Vector3D point)[] patrolPosts
+    { get; set; } = System.Array.Empty<(int, int, F64Vector3D)>();
+
+    /// <summary>Building targeted by Home invasion waves.</summary>
+    public int invasionBuildingId
+    { get; set; }
+
+    /// <summary>Worker contact cell at the exposed ore seam.</summary>
+    public F64Vector3D minePoint { get; set; }
+
+    /// <summary>Worker contact cell at the forge bin.</summary>
+    public F64Vector3D forgePoint { get; set; }
 
     /// <summary>Detached spawn groups.</summary>
     public WorldSpawnConfigure[] spawnGroups
@@ -86,8 +99,10 @@ public sealed class HomeVirtualWorldConfigure : WorldConfigure
     public IReadOnlyDictionary<int, BattleBuffDefinition> buffs
     { get; set; }
 
-    /// <summary>Resolve a runtime skill from product configuration.</summary>
-    public System.Func<int, int, ActorSkill> skillFactory
-    { get; set; }
+    /// <summary>Environmental definitions resolved before the simulation starts.</summary>
+    public Dictionary<int, HomeEnvironmentSkill> environmentSkills { get; } = new Dictionary<int, HomeEnvironmentSkill>();
 
+    /// <summary>Detached rank templates for effects granting a skill during simulation.</summary>
+    public Dictionary<(int id, int level), WorldSkillConfigure> ranks { get; }
+        = new Dictionary<(int, int), WorldSkillConfigure>();
 }

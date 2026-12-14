@@ -9,6 +9,9 @@ using Oathx.Battle.Maths;
 /// <summary>Actor-specific AI targets and logical skill presentation.</summary>
 public sealed partial class HomeVirtualWorld
 {
+    /// <summary>Scratch destinations shared by sequential AI decisions on the simulation thread.</summary>
+    private readonly List<F64Vector3D> entryCandidates = new List<F64Vector3D>(64);
+
     /// <summary>Targets selected by autonomous inputs.</summary>
     private readonly Dictionary<int, IActor> monsterTargets = new Dictionary<int, IActor>();
 
@@ -18,19 +21,90 @@ public sealed partial class HomeVirtualWorld
     /// <summary>Active control bindings indexed by actor identity.</summary>
     private readonly Dictionary<int, MonsterControl> monsterControls = new Dictionary<int, MonsterControl>();
 
+    /// <summary>Retain deployment IDs after death so task changes cannot resurrect defenders.</summary>
+    private readonly Dictionary<int, int> defenders = new Dictionary<int, int>();
+
     /// <summary>Automatic combat resumed whenever manual movement releases control.</summary>
     private BehaviorAIAgent masterAI;
 
-
     /// <summary>Paired skill event cleanup owned by each installed actor.</summary>
     private readonly Dictionary<int, Action> monsterUnbind = new Dictionary<int, Action>();
+
+    /// <summary>Whether this recruit already entered this Home session.</summary>
+    /// <param name="heroId">Persistent roster identity.</param>
+    /// <returns>True for living and fallen defenders.</returns>
+    public bool WasDeployed(int heroId)
+    {
+        return defenders.ContainsKey(heroId);
+    }
+
+    /// <summary>Resolve a healthy roster member to its living combat actor.</summary>
+    /// <param name="heroId">Persistent roster identity.</param>
+    /// <param name="defender">Living actor or null.</param>
+    /// <returns>Whether the defender is active.</returns>
+    public bool TryGetDefender(int heroId, out IActor defender)
+    {
+        defender = null;
+
+        return defenders.TryGetValue(heroId, out var id) && !deadActors.Contains(id)
+            && TryFindActor(id, out defender);
+    }
+
+    /// <summary>Deploy an ally near its recruitment site without adding it to the invasion checkpoint.</summary>
+    /// <param name="heroId">Persistent roster identity.</param>
+    /// <param name="candidate">Character template with the recruit's own attributes and skills.</param>
+    /// <param name="site">Preferred walkable spawn location.</param>
+    /// <returns>Whether a new ally joined the battle.</returns>
+    public bool DeployDefender(int heroId, WorldSpawnCandidate candidate, F64Vector3D site)
+    {
+        if (WasDeployed(heroId))
+            return false;
+
+        var occupied = new List<F64Vector3D> { site, position };
+        foreach (int id in defenders.Values)
+        {
+            if (TryFindActor(id, out _))
+                occupied.Add(GetActorPosition(id));
+        }
+
+        // Leave the approach from the village center open for returning players.
+        var outward = site - position;
+        var length = f64.Sqrt(outward.X * outward.X + outward.Z * outward.Z);
+        var offset = length > f64.Zero ? f64.FromInt(4) / length : f64.Zero;
+        var post = new F64Vector3D(site.X + outward.X * offset, site.Y, site.Z + outward.Z * offset);
+        if (!TryReserveMonsterSpawn(int.MinValue, post, out var point, occupied))
+            return false;
+
+        navigation.RemoveAgent(int.MinValue);
+
+        // Reserve negative character keys for allies sharing an appearance with enemy templates.
+        int type = -candidate.characterId;
+        if (!HasActorFactory(type))
+            RegisterActorFactory(type, new MasterActorFactory());
+
+        if (!TrySummonActor(type, campId, point, out var defender))
+            return false;
+
+        foreach (var property in candidate.properties)
+            defender.AddProperty(property.Key, property.Value);
+
+        InstallCombatAI(defender, candidate);
+        monsterControls[defender.actorId].hasEnteredVillage = true;
+        monsterControls[defender.actorId].patrolIndex = defenders.Count * 3;
+        defenders.Add(heroId, defender.actorId);
+        RebuildExpeditionRelations();
+
+        return true;
+    }
 
     /// <summary>Reserve a deterministic nearby cell before mutating actors or spawn randomness.</summary>
     /// <param name="reservationId">Temporary navigation identity.</param>
     /// <param name="requested">Authored or saved position.</param>
     /// <param name="point">Reserved walkable cell center.</param>
+    /// <param name="occupied">Keep recruits clear of the NPC, player and other defenders.</param>
     /// <returns>Whether a free cell was reserved within thirty-two cells.</returns>
-    private bool TryReserveMonsterSpawn(int reservationId, F64Vector3D requested, out F64Vector3D point)
+    private bool TryReserveMonsterSpawn(int reservationId, F64Vector3D requested, out F64Vector3D point,
+        List<F64Vector3D> occupied = null)
     {
         point = F64Vector3D.Zero;
         if (!navigation.TryWorldToCell(requested, out var origin))
@@ -48,6 +122,14 @@ public sealed partial class HomeVirtualWorld
                         continue;
 
                     navigation.TryGetAgentState(reservationId, out var state);
+                    if (occupied != null && occupied.Any(other =>
+                        F64Vector3D.Distance(state.position, other) < f64.Ratio(3, 2)))
+                    {
+                        navigation.RemoveAgent(reservationId);
+
+                        continue;
+                    }
+
                     point = state.position;
 
                     return true;
@@ -64,6 +146,9 @@ public sealed partial class HomeVirtualWorld
     /// <returns>Whether the candidate is inside this actor's detection area.</returns>
     private bool IsWithinDetection(IActor source, IActor target)
     {
+        if (expeditionParty.Count > 0 && IsExpeditionActor(source) != IsExpeditionActor(target))
+            return false;
+
         var radius = source == actor ? ((HomeVirtualWorldConfigure)configure).detectionRadius
             : monsterControls[source.actorId].candidate.detectionRadius;
         var origin = GetActorPosition(source.actorId);
@@ -85,7 +170,8 @@ public sealed partial class HomeVirtualWorld
         if (monsterTargets.TryGetValue(caster.actorId, out var target))
             return TryFindActor(target.actorId, out var current) && ReferenceEquals(current, target)
                 && target.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero
-                && IsWithinDetection(caster, target) ? target : null;
+                && (target == GetInvasionTarget(caster)
+                    || IsWithinDetection(caster, target)) ? target : null;
 
         IEnumerable<IActor> candidates = caster.enemies;
         if (definition?.skillType == 2)
@@ -155,6 +241,14 @@ public sealed partial class HomeVirtualWorld
         var candidate = setting.spawnGroups.SelectMany(group => group.candidates)
             .First(item => item.characterId == characterId);
 
+        InstallCombatAI(value, candidate);
+    }
+
+    /// <summary>Share skill frames, navigation and behavior between invaders and defenders.</summary>
+    /// <param name="value">Controlled actor.</param>
+    /// <param name="candidate">Detached combat setup.</param>
+    private void InstallCombatAI(IActor value, WorldSpawnCandidate candidate)
+    {
         foreach (var entry in candidate.skills)
         {
             var source = entry.skill;
@@ -169,6 +263,10 @@ public sealed partial class HomeVirtualWorld
                 minDistance = source.minDistance,
                 maxDistance = source.maxDistance,
                 animation = source.animation,
+                castCondition = source.castCondition,
+                autoCast = source.autoCast,
+                castMode = source.castMode,
+                targetMode = source.targetMode,
                 timeline = source.timeline
             });
         }
@@ -180,7 +278,7 @@ public sealed partial class HomeVirtualWorld
         var control = new MonsterControl(this, value, candidate);
         monsterControls.Add(value.actorId, control);
         value.SetInput(new AIInput(MonsterBehavior.Create(value, control.CanAct,
-            () => value.currentSkillExecution != null, control.Select, control.InRange,
+            () => value.currentSkillExecution != null, control.SelectForCombat, control.InRange,
             control.Chase, control.Cast, control.Stop, control.Approach)));
     }
 
@@ -244,7 +342,8 @@ public sealed partial class HomeVirtualWorld
 
         var origin = GetActorPosition(caster.actorId);
         var heading = caster == actor ? facing : monsterControls[caster.actorId].facing;
-        IEnumerable<IActor> targets = skill.checkType == 7 ? new[] { target }
+        IEnumerable<IActor> targets = skill.checkType == 7 || GetInvasionTarget(caster) != null
+            ? new[] { target }
             : skill.skillType == 2 ? caster.friends.Concat(new[] { caster }) : caster.enemies;
         int remaining = Math.Max(1, skill.checkCount);
         foreach (var receiver in targets.OrderBy(value => value.actorId))
@@ -274,7 +373,7 @@ public sealed partial class HomeVirtualWorld
     }
 
     /// <summary>Instance-local decisions owned by one autonomous actor.</summary>
-    private sealed class MonsterControl
+    private sealed partial class MonsterControl
     {
         /// <summary>Actor receiving this input.</summary>
         public readonly IActor owner;
@@ -288,7 +387,7 @@ public sealed partial class HomeVirtualWorld
         /// <summary>Detached profession and skill configuration.</summary>
         public readonly WorldSpawnCandidate candidate;
 
-        /// <summary>Whether this monster has reached a village NPC approach.</summary>
+        /// <summary>Whether the invader has reached attack range, retained for checkpoint compatibility.</summary>
         public bool hasEnteredVillage;
 
         /// <summary>Selected NPC area during entry.</summary>
@@ -297,14 +396,8 @@ public sealed partial class HomeVirtualWorld
         /// <summary>Position sampled at the previous entry route check.</summary>
         private F64Vector3D entryPosition;
 
-        /// <summary>NPC whose reachable entry area is currently selected.</summary>
-        private int entryNpc = -1;
-
-        /// <summary>Selected side around the current NPC.</summary>
-        private int entrySide = -1;
-
-        /// <summary>Sides rejected after the current route stopped advancing.</summary>
-        private int entryFailedSides;
+        /// <summary>Squared distance at the previous check for a blocked attack position.</summary>
+        private f64 entryDistance;
 
         /// <summary>Retry interval for changed or blocked entry routes.</summary>
         private f64 entryRetry;
@@ -337,78 +430,91 @@ public sealed partial class HomeVirtualWorld
                 && !world.effects.HasStatus(owner, stunStatus);
         }
 
-        /// <summary>Reach a navigable NPC area before enabling combat.</summary>
-        /// <param name="deltaTime">Logical elapsed time.</param>
-        /// <returns>Running until the entry area has been reached.</returns>
+        /// <summary>Only defenders patrol before combat. Invaders select their objective immediately.</summary>
         public BehaviorStatus Approach(f64 deltaTime)
         {
-            if (hasEnteredVillage)
+            if (onDuty)
+                return Guard(deltaTime);
+
+            if (world.invasionTarget != null || hasEnteredVillage || !world.monsters.ContainsKey(owner.actorId))
                 return BehaviorStatus.Success;
 
-            var position = world.GetActorPosition(owner.actorId);
-            if (entryTarget.HasValue && F64Vector3D.Distance(position, entryTarget.Value) <= f64.One)
+            if (owner.enemies.Any(value => value.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero
+                && world.IsWithinDetection(owner, value)))
             {
-                hasEnteredVillage = true;
                 Stop();
 
                 return BehaviorStatus.Success;
             }
 
-            entryRetry -= deltaTime;
-            if (entryRetry > f64.Zero)
+            if (world.navigation.IsFollowingFlow(owner.actorId))
                 return BehaviorStatus.Running;
 
-            entryRetry = f64.FromInt(2);
-            bool advancing = F64Vector3D.Distance(position, entryPosition) > f64.Ratio(1, 4);
-            entryPosition = position;
-            if (entryTarget.HasValue && advancing && world.navigation.HasDestination(owner.actorId))
+            var setting = (HomeVirtualWorldConfigure)world.configure;
+            if (world.TryFindActor(setting.invasionBuildingId, out var well)
+                && Distance(well) > f64.FromInt(9) && world.navigation.TryFollowFlow(owner.actorId))
                 return BehaviorStatus.Running;
 
-            var locations = ((HomeVirtualWorldConfigure)world.configure).entryPoints;
-            if (entryNpc >= 0)
+            return BehaviorStatus.Success;
+        }
+
+        /// <summary>Actual HP lost to each hero during this invader's current engagement.</summary>
+        private List<(IActor hero, f64 damage)> hatred;
+
+        /// <summary>Accumulate damage independently for each invader.</summary>
+        /// <param name="hero">Hero responsible for this hit.</param>
+        /// <param name="damage">Health lost after mitigation and absorption.</param>
+        /// <returns>Accumulated threat from this hero.</returns>
+        public f64 AddHatred(IActor hero, f64 damage)
+        {
+            hatred ??= new List<(IActor hero, f64 damage)>();
+            for (int index = 0; index < hatred.Count; index++)
             {
-                entryFailedSides |= 1 << entrySide;
-                if (TryFindEntry(position, locations[entryNpc], entryFailedSides,
-                    out var nearby, out _, out var nearbySide))
+                var entry = hatred[index];
+                if (entry.hero == hero)
                 {
-                    SetEntry(entryNpc, nearbySide, nearby);
+                    hatred[index] = (hero, entry.damage + damage);
 
-                    return BehaviorStatus.Running;
+                    return hatred[index].damage;
                 }
             }
 
-            int bestNpc = -1;
-            int bestSide = -1;
-            var bestPoint = F64Vector3D.Zero;
-            var bestCost = f64.Zero;
-            for (int index = 0; index < locations.Length; index++)
+            hatred.Add((hero, damage));
+
+            return damage;
+        }
+
+        /// <summary>Drop lost contacts and break equal damage by stable actor ID.</summary>
+        /// <returns>The highest threat in sight or the default siege objective.</returns>
+        private IActor GetPriorityTarget()
+        {
+            if (hatred == null)
+                return world.GetInvasionTarget(owner);
+
+            IActor target = null;
+            var highest = f64.Zero;
+            for (int index = hatred.Count - 1; index >= 0; index--)
             {
-                if (index == entryNpc || !TryFindEntry(position, locations[index], 0,
-                    out var point, out var cost, out var side))
+                var entry = hatred[index];
+                var hero = entry.hero;
+                if (!world.TryFindActor(hero.actorId, out var current) || current != hero
+                    || hero.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero
+                    || !world.IsWithinDetection(owner, hero))
+                {
+                    hatred.RemoveAt(index);
+
                     continue;
-                if (bestNpc >= 0 && cost >= bestCost)
-                    continue;
+                }
 
-                bestNpc = index;
-                bestSide = side;
-                bestPoint = point;
-                bestCost = cost;
+                if (target == null || entry.damage > highest
+                    || entry.damage == highest && hero.actorId < target.actorId)
+                {
+                    target = hero;
+                    highest = entry.damage;
+                }
             }
 
-            if (bestNpc >= 0)
-            {
-                entryFailedSides = 0;
-                SetEntry(bestNpc, bestSide, bestPoint);
-            }
-            else
-            {
-                entryNpc = -1;
-                entrySide = -1;
-                entryFailedSides = 0;
-                entryTarget = null;
-            }
-
-            return BehaviorStatus.Running;
+            return target ?? world.GetInvasionTarget(owner);
         }
 
         /// <summary>Choose an available skill with a legal target.</summary>
@@ -416,6 +522,8 @@ public sealed partial class HomeVirtualWorld
         public bool Select()
         {
             world.monsterTargets.Remove(owner.actorId);
+            var objective = GetPriorityTarget();
+
             var entries = owner == world.actor
                 ? ((HomeVirtualWorldConfigure)world.configure).skills.Values
                     .Where(value => owner.TryGetSkill(value.skill.skillId, out var learned) && learned.isEnabled)
@@ -426,8 +534,25 @@ public sealed partial class HomeVirtualWorld
             {
                 owner.TryGetSkill(entry.skill.skillId, out var owned);
                 var skill = (ActorSkill)owned;
-                if (!skill.isEnabled || skill.isPassive || skill.timeline == null || skill.remainingCooldown > f64.Zero)
+                var weapon = owner == world.actor ? world.playerWeapon : candidate.weaponCondition;
+                if (!MeetsSkillCondition(skill, weapon))
                     continue;
+
+                if (!skill.autoCast || skill.targetMode == SkillTargetMode.Point
+                    || !skill.isEnabled || skill.isPassive || skill.timeline == null
+                    || skill.remainingCooldown > f64.Zero)
+                    continue;
+
+                if (objective != null)
+                {
+                    if (entry.targetType == 0 || entry.targetType == 5 || entry.targetType == 9 || entry.skillType == 2)
+                        continue;
+
+                    selected = skill;
+                    world.monsterTargets[owner.actorId] = objective;
+
+                    return true;
+                }
 
                 IEnumerable<IActor> targets = owner.enemies;
                 if (entry.targetType == 0)
@@ -443,7 +568,8 @@ public sealed partial class HomeVirtualWorld
                     .Where(value => world.IsWithinDetection(owner, value))
                     .Where(value => !patient || value.GetPropertyValue((int)UnitProperty.Hp)
                         < value.GetPropertyValue((int)UnitProperty.MaxHp))
-                    .OrderBy(value => patient ? value.GetPropertyValue((int)UnitProperty.Hp)
+                    .OrderByDescending(value => value == attacker)
+                    .ThenBy(value => patient ? value.GetPropertyValue((int)UnitProperty.Hp)
                         : entry.targetType == 4 ? -Distance(value) : Distance(value))
                     .ThenBy(value => value.actorId).FirstOrDefault();
                 if (target == null)
@@ -474,8 +600,21 @@ public sealed partial class HomeVirtualWorld
         public BehaviorStatus Chase(f64 deltaTime)
         {
             var target = world.GetSkillTarget(owner);
+            if (onDuty && attacker != null && (!activeAlarm || !world.IsWithinDetection(owner, attacker)))
+                return BehaviorStatus.Failure;
+
+            if (hatred != null && GetPriorityTarget() is IActor priority && priority != target)
+            {
+                repath = f64.Zero;
+                entryDistance = f64.Zero;
+                goal = null;
+
+                return BehaviorStatus.Failure;
+            }
+
             if (target == null)
                 return BehaviorStatus.Failure;
+
             if (InRange())
                 return BehaviorStatus.Success;
 
@@ -483,6 +622,41 @@ public sealed partial class HomeVirtualWorld
             if (repath <= f64.Zero)
             {
                 repath = f64.Max(candidate?.thinkTime ?? f64.Ratio(1, 5), f64.Ratio(1, 5));
+                if (target == world.GetInvasionTarget(owner))
+                {
+                    repath = f64.One;
+                    var position = world.GetActorPosition(owner.actorId);
+                    bool moving = F64Vector3D.Distance(position, entryPosition) > f64.Ratio(1, 4);
+                    entryPosition = position;
+                    if (world.navigation.HasDestination(owner.actorId))
+                    {
+                        var approach = selected.maxDistance + world.map.cellSize * f64.FromInt(4);
+                        if (Distance(target) <= approach * approach)
+                        {
+                            var previous = entryDistance;
+                            entryDistance = Distance(target);
+                            if (previous > f64.Zero && entryDistance >= previous)
+                            {
+                                world.navigation.StopAgentImmediately(owner.actorId);
+                                world.CollectBuildingPositions(world.invasionTarget, selected.minDistance, selected.maxDistance);
+                                if (world.navigation.TryApproach(owner.actorId, world.entryCandidates))
+                                    return BehaviorStatus.Running;
+                            }
+                        }
+
+                        if (moving || world.navigation.IsFollowingFlow(owner.actorId))
+                            return BehaviorStatus.Running;
+                    }
+                    else if (selected.maxDistance >= f64.FromInt(2)
+                        && Distance(target) > selected.maxDistance * selected.maxDistance
+                        && world.navigation.TryFollowFlow(owner.actorId))
+                    {
+                        goal = null;
+
+                        return BehaviorStatus.Running;
+                    }
+                }
+
                 var destination = world.GetActorPosition(target.actorId);
                 if (target is BuildingActor building
                     && !world.TryGetBuildingApproach(owner, building,
@@ -526,6 +700,14 @@ public sealed partial class HomeVirtualWorld
             if (!InRange() || world.effects.HasStatus(owner, silenceStatus))
                 return BehaviorStatus.Failure;
 
+            var weapon = owner == world.actor ? world.playerWeapon : candidate.weaponCondition;
+            if (!selected.autoCast || selected.targetMode == SkillTargetMode.Point
+                || !MeetsSkillCondition(selected, weapon))
+                return BehaviorStatus.Failure;
+
+            if (world.monsters.ContainsKey(owner.actorId))
+                hasEnteredVillage = true;
+
             facing = world.GetTargetPoint(world.GetActorPosition(owner.actorId), world.GetSkillTarget(owner))
                 - world.GetActorPosition(owner.actorId);
             world.EmitCommand(RenderCommand.CreatePose(owner.actorId, world.GetActorPosition(owner.actorId), facing));
@@ -537,72 +719,36 @@ public sealed partial class HomeVirtualWorld
                     ? BehaviorStatus.Success : BehaviorStatus.Failure;
             }
 
-            return owner.TryStartSkill(selected.skillId, f64.One, out _)
+            return world.StartCombatSkill(owner, selected)
                 ? BehaviorStatus.Success : BehaviorStatus.Failure;
         }
 
         /// <summary>Cancel the active navigation route.</summary>
         public void Stop()
         {
-            if (world.navigation != null && world.navigation.TryGetAgentState(owner.actorId, out _))
+            if (!world.charges.ContainsKey(owner.actorId) && world.navigation != null
+                && world.navigation.TryGetAgentState(owner.actorId, out _))
                 world.navigation.StopAgentImmediately(owner.actorId);
         }
 
-        /// <summary>Find the lowest-cost free route into one NPC's surrounding area.</summary>
-        /// <param name="position">Current logical position.</param>
-        /// <param name="location">Configured NPC position.</param>
-        /// <param name="excluded">Sides rejected by a stalled route.</param>
-        /// <param name="point">Selected reachable destination.</param>
-        /// <param name="cost">Actual grid route cost.</param>
-        /// <param name="side">Selected side index.</param>
-        /// <returns>Whether a free reachable destination exists.</returns>
-        private bool TryFindEntry(F64Vector3D position, F64Vector3D location, int excluded,
-            out F64Vector3D point, out f64 cost, out int side)
+        /// <summary>Find a free patrol or defense position beside a village NPC.</summary>
+        private bool TryFindEntry(F64Vector3D position, F64Vector3D location, out F64Vector3D point)
         {
-            point = F64Vector3D.Zero;
-            cost = f64.Zero;
-            side = -1;
-            for (int direction = 0; direction < 8; direction++)
+            var points = world.entryCandidates;
+            points.Clear();
+            for (int cell = 0; cell < 9; cell++)
             {
-                if ((excluded & (1 << direction)) != 0)
+                if (cell == 4)
                     continue;
 
-                int cell = direction < 4 ? direction : direction + 1;
-                var destination = location + new F64Vector3D(f64.FromInt((cell % 3 - 1) * 2),
-                    f64.Zero, f64.FromInt((cell / 3 - 1) * 2));
-                int reservation = int.MinValue + owner.actorId;
-                if (!world.navigation.TryAddAgent(reservation, destination, f64.One))
-                    continue;
-
-                world.navigation.RemoveAgent(reservation);
-                if (!world.navigation.TryFindPath(position, destination, out var path))
-                    continue;
-                if (side >= 0 && path.cost >= cost)
-                    continue;
-
-                point = destination;
-                cost = path.cost;
-                side = direction;
+                points.Add(location + new F64Vector3D(f64.FromInt((cell % 3 - 1) * 2),
+                    f64.Zero, f64.FromInt((cell / 3 - 1) * 2)));
             }
 
-            return side >= 0;
-        }
+            bool found = world.navigation.TryFindNearestFree(position, points, out int best, out _, out _);
+            point = found ? points[best] : F64Vector3D.Zero;
 
-        /// <summary>Keep one entry route until arrival or measured lack of progress.</summary>
-        /// <param name="npc">Configured NPC index.</param>
-        /// <param name="side">Selected approach side.</param>
-        /// <param name="point">Validated destination.</param>
-        /// <returns>Whether navigation accepted the route.</returns>
-        private bool SetEntry(int npc, int side, F64Vector3D point)
-        {
-            if (!world.navigation.TrySetDestination(owner.actorId, point))
-                return false;
-
-            entryNpc = npc;
-            entrySide = side;
-            entryTarget = point;
-
-            return true;
+            return found;
         }
 
         /// <summary>Compute squared planar distance to a live target.</summary>

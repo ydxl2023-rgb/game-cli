@@ -237,40 +237,135 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext4320 = 1193902361;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-70101-Context-45-2-0
+        /// 切换法杖
+        /// </summary>
+        public const int LGCommonTextContext4520 = 1593902544;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70102-Context-46-2-0
+        /// 释放冰雨
+        /// </summary>
+        public const int LGCommonTextContext4620 = 1208748414;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70103-Context-47-2-0
+        /// 切换法杖后释放冰雨灭火
+        /// </summary>
+        public const int LGCommonTextContext4720 = 1493271244;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70104-Context-48-2-0
+        /// 该技能需要对应武器形态
+        /// </summary>
+        public const int LGCommonTextContext4820 = 622802470;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-77001-Context-49-2-0
+        /// 宁神花
+        /// </summary>
+        public const int LGCommonTextContext4920 = 633873704;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-77101-Context-50-2-0
+        /// 微效药剂
+        /// </summary>
+        public const int LGCommonTextContext5020 = 1412139987;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-77011-Context-51-2-0
+        /// 美味小鱼
+        /// </summary>
+        public const int LGCommonTextContext5120 = 1587629366;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-77111-Context-52-2-0
+        /// 炸鱼
+        /// </summary>
+        public const int LGCommonTextContext5220 = 1744141422;
+        /// <summary>
         /// LG-FacilityConfig-Facility-1-Name-3-2-0
         /// 旅店
         /// </summary>
         public const int LGFacilityName320 = 1724559558;
+        /// <summary>
+        /// LG-FacilityConfig-Facility-1-NpcName-3-18-0
+        /// 旅店老板
+        /// </summary>
+        public const int LGFacilityNpcName3180 = 1359526940;
         /// <summary>
         /// LG-FacilityConfig-Facility-2-Name-4-2-0
         /// 医院
         /// </summary>
         public const int LGFacilityName420 = 654068384;
         /// <summary>
+        /// LG-FacilityConfig-Facility-2-NpcName-4-18-0
+        /// 医师
+        /// </summary>
+        public const int LGFacilityNpcName4180 = 1241014612;
+        /// <summary>
         /// LG-FacilityConfig-Facility-3-Name-5-2-0
         /// 商店
         /// </summary>
         public const int LGFacilityName520 = 661069910;
+        /// <summary>
+        /// LG-FacilityConfig-Facility-3-NpcName-5-18-0
+        /// 商人
+        /// </summary>
+        public const int LGFacilityNpcName5180 = 1290994052;
         /// <summary>
         /// LG-FacilityConfig-Facility-4-Name-6-2-0
         /// 狮鹫
         /// </summary>
         public const int LGFacilityName620 = 1819547636;
         /// <summary>
+        /// LG-FacilityConfig-Facility-4-NpcName-6-18-0
+        /// 驯兽师
+        /// </summary>
+        public const int LGFacilityNpcName6180 = 4111028;
+        /// <summary>
         /// LG-FacilityConfig-Facility-5-Name-7-2-0
         /// 铁匠铺
         /// </summary>
         public const int LGFacilityName720 = 689765238;
+        /// <summary>
+        /// LG-FacilityConfig-Facility-5-NpcName-7-18-0
+        /// 铁匠
+        /// </summary>
+        public const int LGFacilityNpcName7180 = 1758967996;
         /// <summary>
         /// LG-FacilityConfig-Facility-6-Name-8-2-0
         /// 水井
         /// </summary>
         public const int LGFacilityName820 = 540929920;
         /// <summary>
+        /// LG-FacilityConfig-Facility-6-NpcName-8-18-0
+        /// 村民
+        /// </summary>
+        public const int LGFacilityNpcName8180 = 674190676;
+        /// <summary>
         /// LG-FacilityConfig-Facility-7-Name-9-2-0
-        /// 废墟
+        /// 珠宝店
         /// </summary>
         public const int LGFacilityName920 = 1386468582;
+        /// <summary>
+        /// LG-FacilityConfig-Facility-7-NpcName-9-18-0
+        /// 珠宝商
+        /// </summary>
+        public const int LGFacilityNpcName9180 = 1230798420;
+        /// <summary>
+        /// LG-FacilityConfig-Facility-8-Name-10-2-0
+        /// 裁缝店
+        /// </summary>
+        public const int LGFacilityName1020 = 396921695;
+        /// <summary>
+        /// LG-FacilityConfig-Facility-8-NpcName-10-18-0
+        /// 裁缝
+        /// </summary>
+        public const int LGFacilityNpcName10180 = 24161391;
+        /// <summary>
+        /// LG-FacilityConfig-Facility-9-Name-11-2-0
+        /// 金矿
+        /// </summary>
+        public const int LGFacilityName1120 = 1473336159;
+        /// <summary>
+        /// LG-FacilityConfig-Facility-9-NpcName-11-18-0
+        /// 矿工
+        /// </summary>
+        public const int LGFacilityNpcName11180 = 1523496425;
         /// <summary>
         /// LG-LegacyLanguageConfig-LegacyLanguage-10000-CN-3-3-0
         /// 你的游戏版本有更新, 更新包大小为 %s/MB 当前处于 %s, 点击确定进行更新
@@ -1552,6 +1647,71 @@ namespace Config
         /// </summary>
         public const int LGLegacyLanguageEN30720 = 230399008;
         /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-49001-CN-308-3-0
+        /// 冰雨
+        /// </summary>
+        public const int LGLegacyLanguageCN30830 = 185227736;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-49002-CN-309-3-0
+        /// 手持法杖向地面区域引导冰雨3秒，移动打断施法，扑灭范围内的灾害火焰。
+        /// </summary>
+        public const int LGLegacyLanguageCN30930 = 2111422588;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61001-CN-310-3-0
+        /// 兽人战车
+        /// </summary>
+        public const int LGLegacyLanguageCN31030 = 536814643;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61002-CN-311-3-0
+        /// 狂战士
+        /// </summary>
+        public const int LGLegacyLanguageCN31130 = 989674575;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61003-CN-312-3-0
+        /// 幼龙
+        /// </summary>
+        public const int LGLegacyLanguageCN31230 = 1467063831;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61004-CN-313-3-0
+        /// 兽人步兵
+        /// </summary>
+        public const int LGLegacyLanguageCN31330 = 1918735827;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61005-CN-314-3-0
+        /// 猎头者
+        /// </summary>
+        public const int LGLegacyLanguageCN31430 = 889469507;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61006-CN-315-3-0
+        /// 野猪骑士
+        /// </summary>
+        public const int LGLegacyLanguageCN31530 = 667203191;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61007-CN-316-3-0
+        /// 兽人苦工
+        /// </summary>
+        public const int LGLegacyLanguageCN31630 = 1004565791;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61008-CN-317-3-0
+        /// 兽人术士
+        /// </summary>
+        public const int LGLegacyLanguageCN31730 = 340277363;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61009-CN-318-3-0
+        /// 雏龙
+        /// </summary>
+        public const int LGLegacyLanguageCN31830 = 54852707;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61010-CN-319-3-0
+        /// 成年火龙
+        /// </summary>
+        public const int LGLegacyLanguageCN31930 = 1266157570;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61011-CN-320-3-0
+        /// 远古火龙
+        /// </summary>
+        public const int LGLegacyLanguageCN32030 = 1897781019;
+        /// <summary>
         /// LG-LoginServerConfig-LoginServer-1-Name-3-2-0
         /// 1 区 · 本地演示
         /// </summary>
@@ -1703,17 +1863,17 @@ namespace Config
         public const int LGTaskDescription2030 = 505057981;
         /// <summary>
         /// LG-TaskConfig-Task-62001-Description-21-3-0
-        /// 前往旅店，解锁旅店
+        /// 修复旅店，恢复营业
         /// </summary>
         public const int LGTaskDescription2130 = 2026846462;
         /// <summary>
         /// LG-TaskConfig-Task-62002-Description-22-3-0
-        /// 前往医院，解锁医院
+        /// 修复医院，恢复营业
         /// </summary>
         public const int LGTaskDescription2230 = 665873440;
         /// <summary>
         /// LG-TaskConfig-Task-62003-Description-23-3-0
-        /// 前往商店，解锁商店
+        /// 修复商店，恢复营业
         /// </summary>
         public const int LGTaskDescription2330 = 44454194;
         /// <summary>
@@ -1723,9 +1883,99 @@ namespace Config
         public const int LGTaskDescription2430 = 626268568;
         /// <summary>
         /// LG-TaskConfig-Task-62005-Description-25-3-0
-        /// 前往铁匠铺，解锁铁匠铺
+        /// 修复铁匠铺，恢复营业
         /// </summary>
         public const int LGTaskDescription2530 = 1419580622;
+        /// <summary>
+        /// LG-TaskConfig-Task-62006-Description-26-3-0
+        /// 修复珠宝店，恢复营业
+        /// </summary>
+        public const int LGTaskDescription2630 = 2124648096;
+        /// <summary>
+        /// LG-TaskConfig-Task-62007-Description-27-3-0
+        /// 修复裁缝店，恢复营业
+        /// </summary>
+        public const int LGTaskDescription2730 = 199323482;
+        /// <summary>
+        /// LG-TaskConfig-Task-59001-Description-28-3-0
+        /// 学习冰雨魔法
+        /// </summary>
+        public const int LGTaskDescription2830 = 1221532607;
+        /// <summary>
+        /// LG-TaskConfig-Task-59002-Description-29-3-0
+        /// 释放冰雨扑灭商店火灾
+        /// </summary>
+        public const int LGTaskDescription2930 = 1735435819;
+        /// <summary>
+        /// LG-TaskConfig-Task-59003-Description-30-3-0
+        /// 释放冰雨扑灭旅店火灾
+        /// </summary>
+        public const int LGTaskDescription3030 = 2090139936;
+        /// <summary>
+        /// LG-TaskConfig-Task-59004-Description-31-3-0
+        /// 释放冰雨扑灭医院火灾
+        /// </summary>
+        public const int LGTaskDescription3130 = 1635522824;
+        /// <summary>
+        /// LG-TaskConfig-Task-59005-Description-32-3-0
+        /// 清理横梁，救出受困的加伦
+        /// </summary>
+        public const int LGTaskDescription3230 = 1509253564;
+        /// <summary>
+        /// LG-TaskConfig-Task-59006-Description-33-3-0
+        /// 招募受伤的石盾加伦
+        /// </summary>
+        public const int LGTaskDescription3330 = 1085755500;
+        /// <summary>
+        /// LG-TaskConfig-Task-59007-Description-34-3-0
+        /// 去商店购买宁神花
+        /// </summary>
+        public const int LGTaskDescription3430 = 1972120720;
+        /// <summary>
+        /// LG-TaskConfig-Task-59008-Description-35-3-0
+        /// 在医院生产微效药剂
+        /// </summary>
+        public const int LGTaskDescription3530 = 1720305976;
+        /// <summary>
+        /// LG-TaskConfig-Task-59009-Description-36-3-0
+        /// 使用微效药剂治疗加伦
+        /// </summary>
+        public const int LGTaskDescription3630 = 437546580;
+        /// <summary>
+        /// LG-TaskConfig-Task-59010-Description-37-3-0
+        /// 去商店购买美味小鱼
+        /// </summary>
+        public const int LGTaskDescription3730 = 991187061;
+        /// <summary>
+        /// LG-TaskConfig-Task-59011-Description-38-3-0
+        /// 在旅店制作炸鱼
+        /// </summary>
+        public const int LGTaskDescription3830 = 686205585;
+        /// <summary>
+        /// LG-TaskConfig-Task-59012-Description-39-3-0
+        /// 在旅店为英雄们补给炸鱼
+        /// </summary>
+        public const int LGTaskDescription3930 = 1814318337;
+        /// <summary>
+        /// LG-TaskConfig-Task-59013-Description-40-3-0
+        /// 找驯兽师吹响狮鹫哨
+        /// </summary>
+        public const int LGTaskDescription4030 = 186146708;
+        /// <summary>
+        /// LG-TaskConfig-Task-59016-Description-43-3-0
+        /// 在狮鹫处编队，前往村外消灭入侵者
+        /// </summary>
+        public const int LGTaskDescription4330 = 1268881632;
+        /// <summary>
+        /// LG-TaskConfig-Task-62008-Description-44-3-0
+        /// 前往金矿，开通矿洞
+        /// </summary>
+        public const int LGTaskDescription4430 = 2084779766;
+        /// <summary>
+        /// LG-TaskConfig-Task-59017-Description-45-3-0
+        /// 招募矿工，开始采金
+        /// </summary>
+        public const int LGTaskDescription4530 = 184410423;
         /// <summary>
         /// config data table
         /// </summary>

@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Threading;
 using System.IO;
 using System.Linq;
 using Oathx.Rpc;
@@ -13,6 +15,15 @@ public sealed class LocalServer : IDisposable
     /// Server-owned persistence service.
     /// </summary>
     private readonly DataBaseService database;
+
+    /// <summary>HTTP and TCP requests share a single FIFO and SQLite connection.</summary>
+    private readonly BlockingCollection<Action> requests = new BlockingCollection<Action>();
+
+    /// <summary>Client dispatcher that owns RPC registration and response serialization.</summary>
+    private readonly SynchronizationContext client = SynchronizationContext.Current;
+
+    /// <summary>Serial executor for the local session and its data.</summary>
+    private readonly Thread worker;
 
     /// <summary>Session authorized to mutate the local player.</summary>
     private string sessionToken;
@@ -42,6 +53,11 @@ public sealed class LocalServer : IDisposable
         var filename = Config.Excel.propConstById(Config.Excel.CONST_LOCAL_DATABASE_FILE).Value;
         database = new DataBaseService(Path.Combine(storageRoot, filename));
         version = clientVersion;
+        if (client != null)
+        {
+            worker = new Thread(Run) { IsBackground = true, Name = "Oathx.LocalServer" };
+            worker.Start();
+        }
     }
 
     /// <summary>
@@ -53,6 +69,9 @@ public sealed class LocalServer : IDisposable
             return;
 
         disposed = true;
+        requests.CompleteAdding();
+        worker?.Join();
+        requests.Dispose();
         grants.Clear();
         sessionToken = null;
 
@@ -66,7 +85,13 @@ public sealed class LocalServer : IDisposable
     [RpcOfflineCallLocal]
     public void Host(ReqHost request)
     {
-        RequireAvailable();
+        Enqueue(() => HandleHost(request));
+    }
+
+    /// <summary>Process the detached request in submission order.</summary>
+    /// <param name="request">Decoded protocol data.</param>
+    private void HandleHost(ReqHost request)
+    {
         var error = ValidateLogin(request.requestId, request.accountId, request.serverId, request.version);
         var response = new HostResponse { requestId = request.requestId, serverId = request.serverId };
         if (error == ServerError.None)
@@ -101,7 +126,7 @@ public sealed class LocalServer : IDisposable
         if (error != ServerError.None)
             response.message = "The account, client version or selected server is not available.";
 
-        Rpc.Post(XRpcType.Http, nameof(Host), (int)error, response);
+        Reply(XRpcType.Http, nameof(Host), (int)error, response);
     }
 
     /// <summary>
@@ -111,7 +136,13 @@ public sealed class LocalServer : IDisposable
     [RpcOfflineCallLocal]
     public void Login(ReqLogin request)
     {
-        RequireAvailable();
+        Enqueue(() => HandleLogin(request));
+    }
+
+    /// <summary>Process the detached request in submission order.</summary>
+    /// <param name="request">Decoded protocol data.</param>
+    private void HandleLogin(ReqLogin request)
+    {
         var error = ValidateLogin(request.requestId, request.accountId, request.serverId, request.version);
         var response = new LoginResponse { requestId = request.requestId, serverId = request.serverId };
         if (error == ServerError.None)
@@ -146,7 +177,7 @@ public sealed class LocalServer : IDisposable
         if (error != ServerError.None && response.message == null)
             response.message = "The discovery grant or selected server is no longer valid.";
 
-        Rpc.Post(XRpcType.Http, nameof(Login), (int)error, response);
+        Reply(XRpcType.Http, nameof(Login), (int)error, response);
     }
 
     /// <summary>Commit an authorized local simulation checkpoint.</summary>
@@ -154,7 +185,13 @@ public sealed class LocalServer : IDisposable
     [RpcOfflineCallLocal]
     public void SaveWorld(ReqSaveWorld request)
     {
-        RequireAvailable();
+        Enqueue(() => HandleSaveWorld(request));
+    }
+
+    /// <summary>Process the detached request in submission order.</summary>
+    /// <param name="request">Decoded protocol data.</param>
+    private void HandleSaveWorld(ReqSaveWorld request)
+    {
         var error = ServerError.Unauthorized;
         var response = new SaveWorldResponse();
         if (!string.IsNullOrEmpty(sessionToken) && request.sessionToken == sessionToken)
@@ -168,12 +205,12 @@ public sealed class LocalServer : IDisposable
             }
             catch (Exception exception)
             {
-                UnityEngine.Debug.LogWarning("World storage failed: " + exception.Message);
+                ReportError(exception);
                 error = ServerError.StorageFailure;
             }
         }
 
-        Rpc.Post(XRpcType.Tcp, nameof(SaveWorld), (int)error, response);
+        Reply(XRpcType.Tcp, nameof(SaveWorld), (int)error, response);
     }
 
     /// <summary>Commit skill learning before notifying the client.</summary>
@@ -181,7 +218,13 @@ public sealed class LocalServer : IDisposable
     [RpcOfflineCallLocal]
     public void StudySkill(ReqStudySkill request)
     {
-        RequireAvailable();
+        Enqueue(() => HandleStudySkill(request));
+    }
+
+    /// <summary>Process the detached request in submission order.</summary>
+    /// <param name="request">Decoded protocol data.</param>
+    private void HandleStudySkill(ReqStudySkill request)
+    {
         var response = new SkillResponse { heroId = request.heroId, skillId = request.skillId };
         var error = ServerError.Unauthorized;
         if (!string.IsNullOrEmpty(sessionToken) && request.sessionToken == sessionToken)
@@ -195,12 +238,12 @@ public sealed class LocalServer : IDisposable
             }
             catch (Exception exception)
             {
-                UnityEngine.Debug.LogWarning("Skill storage failed: " + exception.Message);
+                ReportError(exception);
                 error = ServerError.StorageFailure;
             }
         }
 
-        Rpc.Post(XRpcType.Tcp, nameof(StudySkill), (int)error, response);
+        Reply(XRpcType.Tcp, nameof(StudySkill), (int)error, response);
     }
 
     /// <summary>Complete a scripted interaction through the original task condition.</summary>
@@ -208,7 +251,7 @@ public sealed class LocalServer : IDisposable
     [RpcOfflineCallLocal]
     public void TaskFinishTalk(ReqTaskFinishTalk request)
     {
-        ReplyTask(nameof(TaskFinishTalk), request.sessionToken, () => database.FinishTaskTalk(request.taskId));
+        Enqueue(() => ReplyTask(nameof(TaskFinishTalk), request.sessionToken, () => database.FinishTaskTalk(request.taskId)));
     }
 
     /// <summary>Validate and commit a configured facility interaction.</summary>
@@ -216,7 +259,7 @@ public sealed class LocalServer : IDisposable
     [RpcOfflineCallLocal]
     public void TaskInteract(ReqTaskInteract request)
     {
-        ReplyTask(nameof(TaskInteract), request.sessionToken, () => database.InteractTask(request));
+        Enqueue(() => ReplyTask(nameof(TaskInteract), request.sessionToken, () => database.InteractTask(request)));
     }
 
     /// <summary>Receive a task reward after its condition has completed.</summary>
@@ -224,7 +267,49 @@ public sealed class LocalServer : IDisposable
     [RpcOfflineCallLocal]
     public void TaskReceive(ReqTaskReceive request)
     {
-        ReplyTask(nameof(TaskReceive), request.sessionToken, () => database.ReceiveTask(request.taskId));
+        Enqueue(() => ReplyTask(nameof(TaskReceive), request.sessionToken, () => database.ReceiveTask(request.taskId)));
+    }
+
+    /// <summary>
+    /// Create detached hero defaults without constructing client entities.
+    /// </summary>
+    /// <param name="identity">Persistent roster identity.</param>
+    /// <param name="configurationId">Character configuration identity.</param>
+    /// <param name="level">Initial progression level.</param>
+    /// <returns>Typed hero progression and equipment.</returns>
+    internal static HeroData CreateHero(int identity, int configurationId, int level)
+    {
+        var character = Config.Excel.characterConfig[configurationId];
+
+        var hero = new HeroData
+        {
+            heroId = identity,
+            configurationId = configurationId,
+            level = level
+        };
+
+        foreach (var skill in character.Skills)
+            hero.skills.Add(skill, 1);
+
+        foreach (var equipment in character.Equips)
+        {
+            var item = new ItemData
+            {
+                propId = equipment,
+                guid = Guid.NewGuid().ToString("N")
+            };
+
+            hero.equipment.Add(Config.Excel.itemConfig[equipment].PartType, item);
+        }
+
+        var talents = Newtonsoft.Json.Linq.JToken.Parse(character.Talents);
+        var slots = talents is Newtonsoft.Json.Linq.JArray
+            ? talents.ToObject<int[]>()
+            : new List<int>(talents.ToObject<Dictionary<int, int>>().Values).ToArray();
+        foreach (var talent in slots)
+            hero.talents.Add(talent, 0);
+
+        return hero;
     }
 
     /// <summary>Validate login, commit the operation and queue its result.</summary>
@@ -233,10 +318,9 @@ public sealed class LocalServer : IDisposable
     /// <param name="operation">Synchronous database operation.</param>
     private void ReplyTask(string method, string token, Func<TaskResponse> operation)
     {
-        RequireAvailable();
         if (string.IsNullOrEmpty(sessionToken) || token != sessionToken)
         {
-            Rpc.Post(XRpcType.Tcp, method, (int)ServerError.Unauthorized, new TaskResponse());
+            Reply(XRpcType.Tcp, method, (int)ServerError.Unauthorized, new TaskResponse());
         }
         else
         {
@@ -244,12 +328,12 @@ public sealed class LocalServer : IDisposable
             {
                 var response = operation();
                 var error = response == null ? ServerError.InvalidRequest : ServerError.None;
-                Rpc.Post(XRpcType.Tcp, method, (int)error, response ?? new TaskResponse());
+                Reply(XRpcType.Tcp, method, (int)error, response ?? new TaskResponse());
             }
             catch (Exception exception)
             {
-                UnityEngine.Debug.LogWarning("Task storage failed: " + exception.Message);
-                Rpc.Post(XRpcType.Tcp, method, (int)ServerError.StorageFailure, new TaskResponse());
+                ReportError(exception);
+                Reply(XRpcType.Tcp, method, (int)ServerError.StorageFailure, new TaskResponse());
             }
         }
     }
@@ -291,48 +375,6 @@ public sealed class LocalServer : IDisposable
     }
 
     /// <summary>
-    /// Create detached hero defaults without constructing client entities.
-    /// </summary>
-    /// <param name="identity">Persistent roster identity.</param>
-    /// <param name="configurationId">Character configuration identity.</param>
-    /// <param name="level">Initial progression level.</param>
-    /// <returns>Typed hero progression and equipment.</returns>
-    private static HeroData CreateHero(int identity, int configurationId, int level)
-    {
-        var character = Config.Excel.characterConfig[configurationId];
-
-        var hero = new HeroData
-        {
-            heroId = identity,
-            configurationId = configurationId,
-            level = level
-        };
-
-        foreach (var skill in character.Skills)
-            hero.skills.Add(skill, 1);
-
-        foreach (var equipment in character.Equips)
-        {
-            var item = new ItemData
-            {
-                propId = equipment,
-                guid = Guid.NewGuid().ToString("N")
-            };
-
-            hero.equipment.Add(Config.Excel.itemConfig[equipment].PartType, item);
-        }
-
-        var talents = Newtonsoft.Json.Linq.JToken.Parse(character.Talents);
-        var slots = talents is Newtonsoft.Json.Linq.JArray
-            ? talents.ToObject<int[]>()
-            : new List<int>(talents.ToObject<Dictionary<int, int>>().Values).ToArray();
-        foreach (var talent in slots)
-            hero.talents.Add(talent, 0);
-
-        return hero;
-    }
-
-    /// <summary>
     /// Validate a local guest request against the trusted build and server catalog.
     /// </summary>
     /// <param name="identity">Request correlation identity.</param>
@@ -351,13 +393,60 @@ public sealed class LocalServer : IDisposable
         return ServerError.None;
     }
 
-    /// <summary>
-    /// Reject calls after the server has closed.
-    /// </summary>
-    private void RequireAvailable()
+    /// <summary>Accept decoded requests on the session owner. Headless callers without a dispatcher run inline.</summary>
+    /// <param name="operation">Database or session operation.</param>
+    private void Enqueue(Action operation)
     {
         if (disposed)
             throw new ObjectDisposedException(nameof(LocalServer));
+
+        if (worker == null)
+            operation();
+        else
+            requests.Add(operation);
+    }
+
+    /// <summary>Drain accepted work before closing the database.</summary>
+    private void Run()
+    {
+        foreach (var operation in requests.GetConsumingEnumerable())
+        {
+            try
+            {
+                operation();
+            }
+            catch (Exception error)
+            {
+                ReportError(error);
+            }
+        }
+    }
+
+    /// <summary>Forward storage exceptions to the application thread.</summary>
+    /// <param name="error">Original failure.</param>
+    private void ReportError(Exception error)
+    {
+        if (client == null)
+            UnityEngine.Debug.LogWarning(error.Message);
+        else
+            client.Post(_ => UnityEngine.Debug.LogWarning(error.Message), null);
+    }
+
+    /// <summary>Serialize replies only on the client thread while its session is live.</summary>
+    /// <param name="route">Registered transport.</param>
+    /// <param name="method">Client handler.</param>
+    /// <param name="code">Protocol result.</param>
+    /// <param name="response">Detached response payload.</param>
+    private void Reply(XRpcType route, string method, int code, object response)
+    {
+        if (worker == null)
+            Rpc.Post(route, method, code, response);
+        else
+            client.Post(_ =>
+            {
+                if (!disposed)
+                    Rpc.Post(route, method, code, response);
+            }, null);
     }
 
     /// <summary>

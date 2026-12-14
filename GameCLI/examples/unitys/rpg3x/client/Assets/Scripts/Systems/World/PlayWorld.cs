@@ -80,11 +80,23 @@ public abstract class PlayWorld : XActionStateMachine
     public bool isClosed
     { get; private set; }
 
-    /// <summary>
-    /// Installed logic instance.
-    /// </summary>
+    /// <summary>Fixed-step scheduler owned by this play session.</summary>
+    protected BattleThread battleThread { get; set; }
+
+    /// <summary>Installed simulation, accessible at completed frame boundaries.</summary>
+    private VirtualWorld simulation;
+
+    /// <summary>Return the simulation to synchronous callers after consuming outstanding frames.</summary>
     public VirtualWorld virtualWorld
-    { get; protected set; }
+    {
+        get
+        {
+            battleThread?.Complete();
+
+            return simulation;
+        }
+        protected set => simulation = value;
+    }
 
     /// <summary>
     /// Installed presentation instance.

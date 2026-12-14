@@ -375,6 +375,17 @@ namespace Config
         public const int LG_ENTRY_GROUP_32 = 80049;
         public const int LG_ENTRY_GROUP_33 = 80050;
         public const int LG_ENTRY_GROUP_34 = 80051;
+        public const int LG_NAME_WARBAND_BANDWAGON = 61001;
+        public const int LG_NAME_WARBAND_BERSERKER = 61002;
+        public const int LG_NAME_WARBAND_DRAKE = 61003;
+        public const int LG_NAME_WARBAND_GRUNT = 61004;
+        public const int LG_NAME_WARBAND_HEAD_HUNTER = 61005;
+        public const int LG_NAME_WARBAND_HOG_RIDER = 61006;
+        public const int LG_NAME_WARBAND_MINION = 61007;
+        public const int LG_NAME_WARBAND_WARLOCK = 61008;
+        public const int LG_NAME_WARBAND_DRAKE_HATCHLING = 61009;
+        public const int LG_NAME_WARBAND_DRAKE_ADULT = 61010;
+        public const int LG_NAME_WARBAND_DRAKE_ANCIENT = 61011;
         /// <summary>
         /// config LegacyLanguageConfig table
         /// </summary>

@@ -54,6 +54,7 @@ CONST_SKILL_TIMELINE_CATALOG=90005
 CONST_FACILITY_REPAIR_WIDGET=90006
 CONST_FACILITY_NPC_NAME_WIDGET=90007
 CONST_FACILITY_NPC_ARRIVAL_EFFECT=90008
+CONST_DISASTER_FIRE_EFFECT=90009
 
 
 propConstConfig = {
@@ -108,6 +109,7 @@ propConstConfig = {
 	[90005]:{ID:90005,NumID:90005,Value:"Assets/Data/SkillTimelines/catalog.json",Version:"",MissingFields:"",LegacyAliases:""},
 	[90006]:{ID:90006,NumID:90006,Value:"Assets/Data/Widgets/UIFacilityRepair.prefab",Version:"",MissingFields:"",LegacyAliases:""},
 	[90007]:{ID:90007,NumID:90007,Value:"Assets/Data/Widgets/FacilityNpcName/FacilityNpcName.prefab",Version:"",MissingFields:"",LegacyAliases:""},
-	[90008]:{ID:90008,NumID:90008,Value:"Assets/Data/Effects/NpcArrival/NpcArrival.prefab",Version:"",MissingFields:"",LegacyAliases:""}
+	[90008]:{ID:90008,NumID:90008,Value:"Assets/Data/Effects/NpcArrival/NpcArrival.prefab",Version:"",MissingFields:"",LegacyAliases:""},
+	[90009]:{ID:90009,NumID:90009,Value:"Assets/Data/Effects/Hailstorm/DisasterFire.prefab",Version:"",MissingFields:"",LegacyAliases:""}
 
 }

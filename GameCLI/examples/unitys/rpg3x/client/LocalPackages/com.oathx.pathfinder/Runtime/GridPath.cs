@@ -94,6 +94,10 @@ namespace Oathx.Pathfinder
     /// <summary>Ipathfinder.</summary>
     internal interface IPathfinder
     {
+        /// <summary>Shared detailed search workspace for destination selection.</summary>
+        AStarPathfinder detail
+        { get; }
+
         /// <summary>Find a path between two grid cells.</summary>
         /// <param name="startX">Start column.</param>
         /// <param name="startZ">Start row.</param>

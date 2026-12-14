@@ -11,6 +11,9 @@ using Oathx.Expression;
 /// </summary>
 public sealed partial class HomeVirtualWorld : VirtualWorld
 {
+    /// <summary>Installed player weapon form used by skill activation rules.</summary>
+    private SkillCastCondition playerWeapon;
+
     /// <summary>Actors whose terminal presentation has already been published.</summary>
     private readonly HashSet<int> deadActors = new HashSet<int>();
 
@@ -67,6 +70,9 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     /// Navigation authority for this world.
     /// </summary>
     private PathfinderService navigation;
+
+    /// <summary>Noncombat worker using the same Home navigation layer.</summary>
+    public HomeMiner miner { get; private set; }
 
     /// <summary>
     /// Registered local actor identity.
@@ -175,6 +181,10 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
             // Bound shared-crowd swept reservations while several invasion routes converge.
             shortcutLookAhead = 8
         });
+
+        foreach (var pair in setting.repairObstacles)
+            navigation.TrySetObstacle(pair.Key, pair.Value);
+
         if (!navigation.TryAddAgent(actorId, spawn, speed))
             throw new InvalidOperationException("Configured Home spawn is not walkable.");
 
@@ -194,6 +204,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         EmitCommand(RenderCommand.CreatePose(actorId, position, facing));
         EmitCommand(RenderCommand.CreateLocomotion(actorId, f64.Zero));
         InstallBuildings(setting);
+        miner = new HomeMiner(navigation, setting.minePoint, setting.forgePoint);
         InstallWorldEvents(setting);
         var control = new MonsterControl(this, actor, null);
         masterAI = MonsterBehavior.Create(actor, control.CanAct,
@@ -207,11 +218,25 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     /// <param name="removed">Actor removed from the world roster.</param>
     protected override void OnActorDestroyed(IActor removed)
     {
-        removed.InterruptSkill();
+        if (removed.actorId == actorId)
+        {
+            removed.skillStarted -= OnSkillStarted;
+            removed.skillEvent -= OnSkillEvent;
+            removed.skillEnded -= OnSkillEnded;
+        }
+
         if (monsterUnbind.TryGetValue(removed.actorId, out var unbind))
         {
             unbind();
             monsterUnbind.Remove(removed.actorId);
+        }
+
+        var execution = removed.currentSkillExecution;
+        if (removed.InterruptSkill())
+        {
+            EndSkillEffects(removed, execution.executionId, true);
+            if (removed.actorId == actorId)
+                EndEnvironmentSkill(execution.executionId, true);
         }
 
         effects?.RemoveActor(removed);
@@ -221,13 +246,10 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         monsterControls.Remove(removed.actorId);
         monsterTargets.Remove(removed.actorId);
         navigation?.RemoveAgent(removed.actorId);
+        RebuildExpeditionRelations();
         if (removed.actorId != actorId)
             return;
 
-        removed.skillStarted -= OnSkillStarted;
-        removed.skillEvent -= OnSkillEvent;
-        removed.skillEnded -= OnSkillEnded;
-        navigation?.RemoveAgent(actorId);
         previousInput = null;
         movementGoal = null;
         locomotionGrace = f64.Zero;
@@ -242,6 +264,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
             masterAI.enabled = false;
         effects?.Shutdown();
         effectSources.Clear();
+        charges.Clear();
         deadActors.Clear();
         corpseExpiry.Clear();
         foreach (var unbind in monsterUnbind.Values)
@@ -249,6 +272,9 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
 
         monsterUnbind.Clear();
         monsterControls.Clear();
+        defenders.Clear();
+        expeditionParty.Clear();
+        expeditionEnemies.Clear();
         monsterTargets.Clear();
         navigation = null;
         previousInput = null;
@@ -280,7 +306,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         if (actor.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero
             && !effects.HasStatus(actor, stunStatus) && actor.input is AIMaster manual)
         {
-            if (manual.TryTakeStop())
+            if (manual.TryTakeStop() && !charges.ContainsKey(actorId))
             {
                 masterAI.enabled = false;
                 navigation.StopAgentImmediately(actorId);
@@ -321,12 +347,12 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         }
 
         masterAI.enabled = actor.input is AIMaster && !directional && !movementGoal.HasValue
-            && !requested && !effectMoving;
+            && !requested && !effectMoving && !IsChanneling();
         masterAI.Update(step);
 
         effects.Update(step);
         PublishDeath(actor);
-        foreach (int id in monsters.Keys)
+        foreach (int id in monsterControls.Keys)
             PublishDeath(FindActor(id));
         if (effects.HasStatus(actor, stunStatus) || actor.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
         {
@@ -335,9 +361,18 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
             locomotionGrace = f64.Zero;
         }
 
+        if (IsChanneling())
+        {
+            navigation.StopAgentImmediately(actorId);
+            movementGoal = null;
+            effectMoving = false;
+        }
+
         UpdateMonsters(false);
         navigation.Update(step, 4);
+        UpdateCharges();
         UpdateMonsters(true);
+        miner.Update(step, miner.recruited && !deadActors.Contains(miner.destinationId));
         UpdateEffectMovement();
         navigation.TryGetAgentState(actorId, out var navigationState);
         var displacement = F64Vector3D.FromRaw(navigationState.position.RawX - position.RawX, 0,
@@ -361,51 +396,12 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
 
         var setting = (HomeVirtualWorldConfigure)configure;
         var group = setting.spawnGroups.Single(value => value.id == groupId);
-        var points = new List<F64Vector3D>();
         var random = new WorldSpawnRandom(spawnRandom.state);
-        var origins = group.points == null || group.points.Count == 0
-            ? new[] { group.position } : group.points;
-        var order = random.Select(Enumerable.Range(0, origins.Count).ToArray(), origins.Count);
-        foreach (int originIndex in order)
-        {
-            points.Clear();
-            try
-            {
-                for (int index = 0; index < group.count; index++)
-                {
-                    var origin = origins[originIndex];
-                    var requested = new F64Vector3D(origin.X + group.spacing * f64.FromInt(index),
-                        origin.Y, origin.Z);
-                    if (!TryReserveMonsterSpawn(int.MinValue + index, requested, out var point))
-                        break;
-
-                    points.Add(point);
-                }
-            }
-            finally
-            {
-                for (int index = 0; index < points.Count; index++)
-                    navigation.RemoveAgent(int.MinValue + index);
-            }
-
-            if (points.Count == group.count)
-                break;
-        }
-
-        if (points.Count != group.count)
+        if (!TryPrepareWave(group, random, 0, out var points))
             return false;
 
-        var selected = random.Select(group.candidates.Select(value => value.characterId).ToArray(), group.count);
+        SpawnWave(group, random, points, false);
         spawnRandom = random;
-        for (int index = 0; index < points.Count; index++)
-        {
-            int characterId = selected[index];
-            if (!TrySummonActor(characterId, group.campId, points[index], out var monster))
-                return false;
-
-            monsters.Add(monster.actorId, characterId);
-            InstallMonsterAI(monster, characterId);
-        }
 
         return true;
     }
@@ -461,6 +457,66 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         return checkpoint;
     }
 
+    /// <summary>Bind a prepared rank to the actor's current timeline without reading client tables.</summary>
+    /// <param name="id">Skill identity.</param>
+    /// <param name="level">Rank requested by equipment or effects.</param>
+    /// <returns>New runtime skill or null for an unavailable rank.</returns>
+    public ActorSkill CreateSkill(int id, int level)
+    {
+        var setting = (HomeVirtualWorldConfigure)configure;
+        if (!setting.ranks.TryGetValue((id, level), out var template))
+            return null;
+
+        var timing = EnvironmentSkill(id) == null ? GetSkillTimeline(template.skill.animation) : template.skill.timeline;
+        var definition = template.CreateInstance(timing);
+        definition.skill.ownerActorId = actorId;
+        ConfigureSkill(definition);
+
+        return definition.skill;
+    }
+
+    /// <summary>Validate an input against the frame that actually consumes it.</summary>
+    /// <param name="id">Skill identity.</param>
+    /// <param name="level">Learned rank or zero for an unlearned shortcut.</param>
+    /// <param name="point">Optional ground target.</param>
+    public void RequestManualSkill(int id, int level, F64Vector3D? point = null)
+    {
+        if (actor.input is not AIMaster manual)
+            return;
+
+        if (level <= 0)
+        {
+            skillRequested?.Invoke(id, SkillCastResult.NotLearned);
+
+            return;
+        }
+
+        if (actor.currentSkillExecution != null || (point.HasValue && !SetEnvironmentTarget(id, point.Value)))
+        {
+            skillRequested?.Invoke(id, SkillCastResult.Unavailable);
+
+            return;
+        }
+
+        var skill = CreateSkill(id, level);
+        if (skill?.timeline == null)
+        {
+            skillRequested?.Invoke(id, SkillCastResult.Unavailable);
+
+            return;
+        }
+
+        if (actor.TryGetSkill(id, out var existing))
+            skill.remainingCooldown = existing.remainingCooldown;
+
+        actor.RemoveSkill(id);
+        actor.AddSkill(skill);
+        if (point.HasValue)
+            StopMove();
+
+        manual.RequestSkill(id);
+    }
+
     /// <summary>Refresh one shared skill definition when a rank or weapon changes.</summary>
     /// <param name="definition">Detached skill metadata.</param>
     public void ConfigureSkill(WorldSkillConfigure definition)
@@ -475,12 +531,25 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         ((HomeVirtualWorldConfigure)configure).canBlock = enabled;
     }
 
+    /// <summary>Install the weapon form after equipment and animation preparation.</summary>
+    /// <param name="weapon">Resolved animation controller weapon form.</param>
+    public void SetPlayerWeapon(SkillCastCondition weapon)
+    {
+        playerWeapon = weapon;
+    }
+
     /// <summary>Activate a learned skill in the current facing without requiring a target.</summary>
     /// <param name="skillId">Configured skill identity.</param>
     /// <param name="force">Bypass optional cooldown and passive checks for effect-triggered skills.</param>
     /// <returns>The activation result without consuming cooldown on rejection.</returns>
     public SkillCastResult TryCastSkill(int skillId, bool force = false)
     {
+        if (!PrepareEnvironmentCast(skillId))
+            return SkillCastResult.Unavailable;
+
+        if (actor.currentSkillExecution != null && (!force || IsChanneling()))
+            return SkillCastResult.Unavailable;
+
         if (actor.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
             return SkillCastResult.Unavailable;
 
@@ -490,6 +559,9 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
             return SkillCastResult.NotLearned;
 
         var skill = (ActorSkill)owned;
+        if (!MeetsSkillCondition(skill, playerWeapon))
+            return SkillCastResult.ConditionNotMet;
+
         if (!skill.isEnabled || (!force && skill.isPassive))
             return SkillCastResult.Unavailable;
         if (!force && skill.remainingCooldown > f64.Zero)
@@ -511,7 +583,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
                 skill.remainingCooldown = f64.Zero;
             }
 
-            var accepted = actor.TryStartSkill(skillId, f64.One, out _);
+            var accepted = StartCombatSkill(actor, skill);
             skill.isPassive = passive;
             if (!accepted)
                 skill.remainingCooldown = cooldown;
@@ -535,7 +607,10 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     {
         ((HomeVirtualWorldConfigure)configure).skillTimelines = timelines;
         foreach (var skill in actor.GetSkills().Cast<ActorSkill>())
-            skill.timeline = GetSkillTimeline(skill.animation);
+        {
+            if (EnvironmentSkill(skill.skillId) == null)
+                skill.timeline = GetSkillTimeline(skill.animation);
+        }
     }
 
     /// <summary>Resolve an exported logical timeline for the active equipment animation.</summary>
@@ -543,6 +618,9 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     /// <returns>The exported sequence, or null for an unmigrated skill.</returns>
     public SkillTimeline GetSkillTimeline(string animation)
     {
+        if (string.IsNullOrEmpty(animation))
+            return null;
+
         ((HomeVirtualWorldConfigure)configure).skillTimelines.TryGetValue(animation, out var timeline);
 
         return timeline;
@@ -594,6 +672,25 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
             manual.StopMove();
     }
 
+    /// <summary>Read the active execution policy without maintaining a second channel state.</summary>
+    /// <returns>Whether the player is executing a stationary channel.</returns>
+    private bool IsChanneling()
+    {
+        return actor.currentSkillExecution != null
+            && actor.TryGetSkill(actor.currentSkillExecution.skillId, out var skill)
+            && ((ActorSkill)skill).castMode == SkillCastMode.Channel;
+    }
+
+    /// <summary>Check the configured weapon requirement without consuming a skill.</summary>
+    /// <param name="skill">Owned skill.</param>
+    /// <param name="weapon">Equipped weapon form.</param>
+    /// <returns>Whether the weapon satisfies the requirement.</returns>
+    private static bool MeetsSkillCondition(ActorSkill skill, SkillCastCondition weapon)
+    {
+        return skill.castCondition == SkillCastCondition.Any
+            || skill.castCondition == weapon;
+    }
+
     /// <summary>Publish animation before zero-time presentation events.</summary>
     /// <param name="execution">Accepted logic execution.</param>
     private void OnSkillStarted(SkillExecution execution)
@@ -601,6 +698,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         EmitCommand(RenderCommand.CreateSkillAnimation(
             actorId, execution.executionId, execution.animation, execution.speed));
         BeginSkillEffects(actor, execution);
+        BeginEnvironmentSkill(execution);
     }
 
     /// <summary>Keep hit timing in simulation and forward only presentation events.</summary>
@@ -610,7 +708,10 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     {
         if (entry.kind == SkillEventKind.Hit)
         {
-            ApplySkillFrameEffects(actor, executionId, entry);
+            if (EnvironmentSkill(actor.currentSkillExecution.skillId) == null)
+                ApplySkillFrameEffects(actor, executionId, entry);
+            else
+                ApplyEnvironmentSkillFrame(executionId, entry);
             skillHit?.Invoke(actorId, executionId, entry.dataId);
         }
         else
@@ -623,6 +724,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     private void OnSkillEnded(long executionId, bool interrupted)
     {
         EndSkillEffects(actor, executionId, interrupted);
+        EndEnvironmentSkill(executionId, interrupted);
         if (state != VirtualWorldState.Stopped)
             EmitCommand(RenderCommand.CreateSkillEnd(actorId, executionId, interrupted));
     }
@@ -745,6 +847,13 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     {
         long source = effects.AllocateSourceId();
         effectSources.Add((caster.actorId, execution.executionId), source);
+        if (charges.TryGetValue(caster.actorId, out var charge))
+        {
+            effects.SetTarget(caster, charge.target);
+
+            return;
+        }
+
         var target = GetSkillTarget(caster);
         effects.SetTarget(caster, target);
         var definition = GetCombatSkill(caster, execution.skillId);
@@ -771,6 +880,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     /// <param name="caster">Owner of this skill execution.</param>
     private void EndSkillEffects(IActor caster, long executionId, bool interrupted)
     {
+        StopCharge(caster);
         if (effectSources.TryGetValue((caster.actorId, executionId), out long source))
         {
             if (interrupted)
@@ -790,10 +900,12 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     /// <param name="rate">Legacy metadata; the original damage function did not apply this fraction.</param>
     private void OnEffectHit(IActor caster, IActor target, int skillId, f64 rate)
     {
-        ApplyDamage(caster, target, GetCombatSkill(caster, skillId));
+        var objective = GetInvasionTarget(caster);
+        if (objective == null || target == objective || target is MasterActor && target.campId != caster.campId)
+            ApplyDamage(caster, target, GetCombatSkill(caster, skillId));
     }
 
-    /// <summary>Release dead monster navigation and publish death after interrupted skill cleanup.</summary>
+    /// <summary>Release dead combatant navigation and publish death after interrupted skill cleanup.</summary>
     /// <param name="value">Actor whose health changed or was sampled.</param>
     private void PublishDeath(IActor value)
     {
@@ -803,13 +915,26 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         if (navigation.TryGetAgentState(value.actorId, out _))
             navigation.StopAgentImmediately(value.actorId);
 
+        if (value == invasionTarget)
+            RefreshInvasionTarget((HomeVirtualWorldConfigure)configure);
+
         value.InterruptSkill();
         foreach (var buff in value.GetBuffs().OfType<EffectBuff>().ToArray())
             effects.RemoveBuff(buff);
 
         EmitCommand(RenderCommand.CreateLocomotion(value.actorId, f64.Zero));
+        if (expeditionParty.ContainsKey(value.actorId))
+        {
+            if (value != actor)
+                navigation.RemoveAgent(value.actorId);
+
+            EmitCommand(RenderCommand.CreateAnimation(value.actorId, "Dead"));
+
+            return;
+        }
+
         EmitCommand(RenderCommand.CreateDeath(value.actorId));
-        if (monsters.ContainsKey(value.actorId))
+        if (monsterControls.ContainsKey(value.actorId))
         {
             navigation.RemoveAgent(value.actorId);
             corpseExpiry.Add(value.actorId, currentTick + f64.CeilToInt(f64.FromInt(6) / deltaTime));
@@ -854,6 +979,14 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         public override F64Vector3D GetTargetPosition(F64Vector3D origin, IActor target)
         {
             return world.GetTargetPoint(origin, target);
+        }
+
+        /// <summary>Keep siege shots on the target chosen when the projectile was fired.</summary>
+        /// <param name="caster">Projectile owner.</param>
+        /// <returns>Whether an intervening actor may take the hit.</returns>
+        public override bool AllowInterception(IActor caster)
+        {
+            return world.GetInvasionTarget(caster) == null;
         }
 
         /// <summary>Read logical facing without consulting a rendered bone or transform.</summary>
@@ -962,12 +1095,8 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         /// <returns>Result of the world operation.</returns>
         public override bool TryAddSkill(IActor value, int skillId)
         {
-            var setting = (HomeVirtualWorldConfigure)world.configure;
-            if (setting.skillFactory == null)
-                return false;
-
             var level = value.TryGetSkill(skillId, out var existing) ? existing.level + 1 : 1;
-            var skill = setting.skillFactory(skillId, level);
+            var skill = world.CreateSkill(skillId, level);
             if (skill == null)
                 return false;
 

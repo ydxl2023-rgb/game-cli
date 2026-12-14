@@ -1,0 +1,116 @@
+using System.Collections.Generic;
+using System.Linq;
+using Oathx.Battle;
+using Oathx.Battle.Maths;
+using Oathx.Core;
+using Oathx.Entity;
+
+/// <summary>Route visits to the recipes learned at each facility.</summary>
+public sealed partial class HomeWorld
+{
+    /// <summary>Facility currently serving the player.</summary>
+    private int productionSite;
+
+    /// <summary>Last inventory revision displayed.</summary>
+    private long productionRevision;
+
+    /// <summary>Remaining time shown on the next delivery.</summary>
+    private int productionSeconds;
+
+    /// <summary>Find recipes unlocked through the tutorial.</summary>
+    /// <param name="master">Current player roster.</param>
+    /// <param name="facilityId">Visited facility.</param>
+    /// <returns>Learned recipes in configuration order.</returns>
+    private IEnumerable<int> Recipes(MasterEntity master, int facilityId)
+    {
+        foreach (var task in Config.Excel.taskConfig.Values)
+        {
+            if (task.Condition != "PurchaseItem" && task.Condition != "ProduceItem")
+                continue;
+
+            if (master.tasks.GetStatus(task.ID) == TaskStatus.Claimed
+                && TaskParameters.Read(task.ID).facilityId == facilityId)
+                yield return task.ID;
+        }
+    }
+
+    /// <summary>Open service actions after arriving at the entrance.</summary>
+    /// <param name="master">Current player.</param>
+    /// <param name="facilityId">Destination.</param>
+    /// <returns>Whether the visit started.</returns>
+    private bool OpenProduction(MasterEntity master, int facilityId)
+    {
+        productionSite = facilityId;
+        productionRevision = -1;
+        presentation.ShowRecipes(Recipes(master, facilityId).ToArray(), OrderRecipe, CloseProduction);
+        UpdateProduction();
+
+        return true;
+    }
+
+    /// <summary>Submit a single purchase or production order.</summary>
+    /// <param name="taskId">Recipe source.</param>
+    /// <returns>Whether the action was handled.</returns>
+    private bool OrderRecipe(int taskId)
+    {
+        var recipe = TaskParameters.Read(taskId);
+        if (productionSite != recipe.facilityId || !IsNearFacility(Config.Excel.facilityConfig[productionSite]))
+            return false;
+
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        foreach (var cost in recipe.costs)
+        {
+            long balance = master.GetResourceValue(cost.id);
+            if (balance < cost.number)
+                return ShowTaskFeedback(CommonText.Get(cost.id) + "不足");
+
+            if (balance - cost.number < master.GetTaskReserve(cost.id))
+                return ShowTaskFeedback("需要为主线任务保留" + CommonText.Get(cost.id));
+        }
+
+        bool purchase = Config.Excel.taskConfig[taskId].Condition == "PurchaseItem";
+        XPluginUtility.FireEvent(new TaskInteractRequested
+        {
+            operation = purchase ? TaskOperation.Purchase : TaskOperation.Produce,
+            taskId = taskId,
+            facilityId = productionSite,
+            xRaw = logic.position.X.Raw,
+            zRaw = logic.position.Z.Raw
+        });
+
+        return true;
+    }
+
+    /// <summary>Close on departure and update only changed counters.</summary>
+    private void UpdateProduction()
+    {
+        if (productionSite == 0)
+            return;
+
+        if (!IsNearFacility(Config.Excel.facilityConfig[productionSite])
+            || logic.actor.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
+        {
+            CloseProduction();
+
+            return;
+        }
+
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        int seconds = master.GetProductionSeconds(productionSite);
+        if (productionRevision == master.revision && productionSeconds == seconds)
+            return;
+
+        productionRevision = master.revision;
+        productionSeconds = seconds;
+        presentation.RefreshRecipes(master, master.GetProductionCount(productionSite), seconds);
+    }
+
+    /// <summary>Release visit controls without cancelling queued work.</summary>
+    private void CloseProduction()
+    {
+        if (productionSite != 0)
+            presentation.HideRecipes();
+
+        productionSite = 0;
+    }
+}

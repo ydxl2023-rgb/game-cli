@@ -30,7 +30,7 @@ public sealed class UIHome : UIWidget<VMHome>
             vm.TaskProgress = task.progress.ToString(CultureInfo.InvariantCulture) + "/" + config.Target;
             vm.TaskAction = CommonText.Get(entity.tasks.GetStatus(task.taskId) == TaskStatus.Ready
                 ? Config.Excel.HOME_TASK_RECEIVE : Config.Excel.HOME_TASK_GO);
-            if (TaskParameters.IsFacility(config.Condition))
+            if (TaskParameters.IsFacility(config.Condition) || TaskParameters.IsActivity(config.Condition))
             {
                 var parameters = TaskParameters.Read(task.taskId);
                 foreach (var cost in parameters.costs)
@@ -39,7 +39,8 @@ public sealed class UIHome : UIWidget<VMHome>
                         + " " + cost.number;
                 }
 
-                if (entity.tasks.GetStatus(task.taskId) == TaskStatus.Ready)
+                if (TaskParameters.IsFacility(config.Condition)
+                    && entity.tasks.GetStatus(task.taskId) == TaskStatus.Ready)
                     vm.TaskAction = "解锁";
             }
         }

@@ -1,0 +1,103 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Oathx.Widget;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>Present unlocked recipes using the existing facility action style.</summary>
+public sealed partial class HomeDisplayWorld
+{
+    /// <summary>Visit actions by source task.</summary>
+    private readonly Dictionary<int, Text> recipeLabels = new Dictionary<int, Text>();
+
+    /// <summary>Container for the visit controls.</summary>
+    private GameObject visit;
+
+    /// <summary>Build one action per unlocked recipe.</summary>
+    /// <param name="recipes">Recipe task identifiers.</param>
+    /// <param name="order">Order handler.</param>
+    /// <param name="close">Dismiss handler.</param>
+    public void ShowRecipes(int[] recipes, Func<int, bool> order, Action close)
+    {
+        visit = CreateVisit("FacilityVisit", 0.38f);
+
+        for (int i = 0; i < recipes.Length; i++)
+        {
+            int id = recipes[i];
+            var position = new Vector2((i % 2 - (recipes.Length == 1 ? 0 : 0.5f)) * 420, i / 2 * 170);
+            var button = VisitButton(visit, "ProductionRecipe_" + id, position, new Vector2(400, 156));
+            button.onClick.AddListener(() => order(id));
+            recipeLabels.Add(id, button.GetComponentInChildren<Text>(true));
+        }
+
+        var exit = VisitButton(visit, "CloseVisit", new Vector2(0, -134), new Vector2(190, 88));
+        exit.GetComponentInChildren<Text>(true).text = "离开";
+        exit.onClick.AddListener(() => close());
+    }
+
+    /// <summary>Show stock, costs and the time to the next delivery.</summary>
+    /// <param name="master">Authoritative inventory.</param>
+    /// <param name="count">Pending orders.</param>
+    /// <param name="seconds">Next delivery countdown.</param>
+    public void RefreshRecipes(MasterEntity master, int count, int seconds)
+    {
+        foreach (var pair in recipeLabels)
+        {
+            var task = Config.Excel.taskConfig[pair.Key];
+            var recipe = TaskParameters.Read(pair.Key);
+            var item = task.Rewards.First();
+            var action = task.Condition == "PurchaseItem" ? "购买" : "制作";
+            var costs = recipe.costs.Select(cost => CommonText.Get(cost.id) + " " + cost.number
+                + " / 持有 " + master.GetResourceValue(cost.id));
+            string label = action + CommonText.Get(item.Id) + "  库存 " + master.GetResourceValue(item.Id);
+            label += "\n" + string.Join("  ", costs);
+            if (recipe.duration > 0)
+                label += count > 0 ? $"\n排队 {count}  剩余 {seconds}秒" : $"\n耗时 {recipe.duration}秒";
+
+            pair.Value.text = label;
+        }
+    }
+
+    /// <summary>Release all controls for this visit.</summary>
+    public void HideRecipes()
+    {
+        recipeLabels.Clear();
+        UnityEngine.Object.Destroy(visit);
+        visit = null;
+    }
+
+    /// <summary>Create a container on the portrait HUD.</summary>
+    /// <param name="name">Visit identity.</param>
+    /// <param name="height">Normalized vertical anchor.</param>
+    /// <returns>Container for the visit actions.</returns>
+    private GameObject CreateVisit(string name, float height)
+    {
+        UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud);
+        var panel = new GameObject(name, typeof(RectTransform));
+        panel.transform.SetParent(hud.transform, false);
+        var root = (RectTransform)panel.transform;
+        root.anchorMin = root.anchorMax = new Vector2(0.5f, height);
+
+        return panel;
+    }
+
+    /// <summary>Reuse the facility button prefab and label.</summary>
+    /// <param name="panel">Owner of the action.</param>
+    /// <param name="name">Action name.</param>
+    /// <param name="position">Local offset.</param>
+    /// <param name="size">Button dimensions.</param>
+    /// <returns>Created action.</returns>
+    private Button VisitButton(GameObject panel, string name, Vector2 position, Vector2 size)
+    {
+        var widget = UnityEngine.Object.Instantiate(repairWidgetTemplate, panel.transform, false);
+        widget.name = name;
+        var button = widget.GetComponentInChildren<Button>(true);
+        var rect = (RectTransform)button.transform;
+        rect.anchoredPosition = position;
+        rect.sizeDelta = size;
+        button.GetComponentInChildren<Text>(true).rectTransform.sizeDelta = size - new Vector2(20, 12);
+
+        return button;
+    }
+}

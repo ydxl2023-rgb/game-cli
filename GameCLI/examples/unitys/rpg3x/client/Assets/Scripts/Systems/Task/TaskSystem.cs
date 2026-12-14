@@ -7,6 +7,31 @@ using Oathx.Rpc;
 /// </summary>
 public sealed class TaskSystem : RuntimeSystem
 {
+    /// <summary>Time until the next local delivery check.</summary>
+    private float deliveryTimer;
+
+    /// <summary>Collect due orders even when the facility panel is closed.</summary>
+    /// <param name="deltaTime">Elapsed application seconds.</param>
+    public override void Update(float deltaTime)
+    {
+        deliveryTimer -= deltaTime;
+        if (deliveryTimer <= 0)
+        {
+            deliveryTimer = 0.25f;
+            var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+            var order = master.GetDueProduction();
+            if (order != null)
+            {
+                OnInteract(new TaskInteractRequested
+                {
+                    operation = TaskOperation.Collect,
+                    taskId = order.taskId,
+                    facilityId = order.facilityId
+                });
+            }
+        }
+    }
+
     /// <summary>Subscribe to Home readiness and player task intentions.</summary>
     /// <returns>True after subscriptions are installed.</returns>
     public override bool OnActive()
@@ -15,6 +40,7 @@ public sealed class TaskSystem : RuntimeSystem
         Subscribe<TaskTalkFinished>(OnTalkFinished);
         Subscribe<TaskActionRequested>(OnAction);
         Subscribe<TaskInteractRequested>(OnInteract);
+        Subscribe<HeroSkillsChanged>(OnSkillsChanged);
 
         return true;
     }
@@ -64,9 +90,16 @@ public sealed class TaskSystem : RuntimeSystem
         if (string.IsNullOrEmpty(login.sessionToken))
             return false;
 
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         Rpc.TaskInteract(new ReqTaskInteract
         {
+            operation = request.operation,
+            heroIds = request.heroIds,
+            defeatedCount = request.defeatedCount,
+            revision = master.revision,
             taskId = request.taskId,
+            skillId = request.skillId,
+            durationRaw = request.durationRaw,
             facilityId = request.facilityId,
             xRaw = request.xRaw,
             zRaw = request.zRaw,
@@ -93,9 +126,34 @@ public sealed class TaskSystem : RuntimeSystem
         if (!master.ApplyTasks(response))
             return false;
 
-        PublishCurrent();
+        if (response.operation == TaskOperation.Objective)
+        {
+            PublishCurrent();
+        }
+        else
+        {
+            XPluginUtility.FireEvent(new ProductionChanged
+            {
+                operation = response.operation,
+                taskId = response.taskId,
+                facilityId = response.facilityId
+            });
+        }
 
         return true;
+    }
+
+    /// <summary>Ask the server to validate the current learning objective.</summary>
+    /// <param name="change">Committed hero progression.</param>
+    /// <returns>Whether a learning task was evaluated.</returns>
+    private bool OnSkillsChanged(HeroSkillsChanged change)
+    {
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        var task = master.tasks.GetCurrentTask();
+        if (task == null || Config.Excel.taskConfig[task.taskId].Condition != "LearnSkill")
+            return false;
+
+        return OnTalkFinished(new TaskTalkFinished { taskId = task.taskId });
     }
 
     /// <summary>Resume task-driven scene consumers after Home is available.</summary>

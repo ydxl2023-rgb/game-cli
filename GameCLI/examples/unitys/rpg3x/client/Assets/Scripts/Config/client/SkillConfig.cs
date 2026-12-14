@@ -61,6 +61,36 @@ namespace Config
         public string MissingFields { get; private set; }
 
         /// <summary>
+        /// 释放条件
+        /// </summary>
+        [JsonProperty]
+        public string CastCondition { get; private set; }
+
+        /// <summary>
+        /// 环境效果
+        /// </summary>
+        [JsonProperty]
+        public string EnvironmentEffect { get; private set; }
+
+        /// <summary>
+        /// 自动释放
+        /// </summary>
+        [JsonProperty]
+        public int AutoCast { get; private set; }
+
+        /// <summary>
+        /// 施法方式
+        /// </summary>
+        [JsonProperty]
+        public string CastMode { get; private set; }
+
+        /// <summary>
+        /// 目标方式
+        /// </summary>
+        [JsonProperty]
+        public string TargetMode { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (Skill exists)

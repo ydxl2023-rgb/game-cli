@@ -808,3 +808,73 @@ WorldSpawn新增Points，八个外围点经Unity导航逐点验证；每波确�
 ## 2026-12-11：寻路线显示开关 — implementing
 
 HomeSceneBindings 新增 Show Navigation，默认关闭运行时网格和路线；Inspector 可切换。关闭时跳过网格几何更新与路线复制，寻路逻辑不变。Unity 编译、控制台与 CodeVerify 检查通过；未执行 Play Mode 视觉验收。证据 runs/20261211-navigation-display。未提交推送。
+
+## 2026-12-11：法杖冰雨与救火任务 — self-tested
+
+Skill16001新增三维冰雨，所有技能增加CastCondition，主角与怪物选技/施法校验武器条件。五层空间粒子及独立灾害火焰，逻辑三秒Hit决定灭火，暂停/中断/重复拒绝/范围均有验证。新增学习→商店→旅店→医院灭火任务，自动衔接原修复解锁链，SQL保存及重登PASS ALL，旧已解锁建筑跳过灭火不清档。修复切换法杖时相机跳回初始位置。CodeVerify/架构无errors，Unity Console零错误，临时Editor探针已归档移除。详见modules/hailstorm/README.md，证据runs/20261211-hailstorm及runs/20261211-hail-config。未做Player构建，未提交推送。
+
+## 2026-12-11：冰雨目标点修正 — self-tested
+
+键盘入口与按钮统一绑定当前救火建筑中心，每次请求刷新逻辑任务目标；无任务时将朝向归一化，避免每帧位移导致落点贴近角色。隔离存档三建筑键盘0施法中心逐一断言、灭火及重登PASS ALL，Console零错误，CodeVerify无issues。正式重置存档未改。
+
+
+### 2026-12-11 冰雨手动点位引导 — self-tested
+
+16001新增AutoCast=false/Channel/Point，采用旧火雨14006的Magic1循环动作。自动AI排除手动点位技能；数字键0按鼠标地面点施法，救火按钮传建筑中心，通用入口不再锁任务建筑。3秒引导期间停止导航，移动中断且停止粒子，重复请求不重启。隔离SQL Play Mode测试验证待机不连放、任意地面点、循环骨骼运动、站立、移动取消、不提前灭火、三处任务和重登持久化。结果runs/20261211-hailstorm/result.txt=ALL，正式进度未修改。CodeVerify code/architecture无issues；未执行Player构建。
+
+
+### 2026-12-14 重登怪物恢复战斗 — self-tested
+
+根因是e2cs标量bool未赋值，AutoCast在正式bytes中全部变成false，而非存档AI未恢复。源表AutoCast改int，54个旧技能为1、冰雨16001为0；WorldEventConfiguration用!=0映射bool。正式导出核验55行通过。使用当前3个怪物的正式存档副本运行，确认三个怪物施放技能、逻辑打击帧、建筑扣血，冰雨保持手动；runs/20261214-monster-resume/result.txt=ALL。临时Editor探针清理，正式存档未修改。未改共享导出工具；未做Player构建。
+
+### 2026-12-14 医院救援、招募与制药 — self-tested
+
+59004 后接救援、招募石盾加伦、医院与商店修复、采购宁神花、制作微效药剂、治疗，之后继续旅店。详见 [模块说明](modules/rescue-production/README.md)。独立 SQL 档预置完成灭火，Unity Play Mode 验证导航、清障与救起表现、移动取消、重复提交、独立英雄、成本和产物、重登状态，结果 runs/20261214-rescue-production/result.txt 为 PASS ALL。正式档未重置。当前仅任务内配方，无自由生产队列与守村 AI。
+
+### 2026-12-14 守村、狮鹫和旅店补给 — self-tested
+
+加伦治疗后守村，狮鹫任务招募凯和托比，旅店补给后继续铁匠铺。支持重复购买、生产排队、在线和离线交付。Unity 独立档验证通过，见 [模块说明](modules/home-supply/README.md)。
+
+### 2026-12-14 首次出征 — self-tested
+
+旅店补给后从狮鹫编队进入 Home 村外战斗，通关后继续铁匠铺。独立旧档副本通过撤退、战败、胜利、重复提交和重登测试。见[首次出征](modules/expedition/README.md)。
+
+### 2026-12-14 Mini Legion Warband HP — self-tested
+
+新增怪物 28013 至 28020，配置角色、AI、名称、标准模型、动画与普攻帧。正式 Excel 重导数据一致，8 个模型通过 Unity Play Mode 加载检查。Home 刷怪池未调整。见[角色映射与验收](modules/warband/README.md)。
+
+### 2026-12-14 Home 定时入侵切换至 Warband — self-tested
+
+定时刷怪改用第 2 组，首次出征保留第 1 组。Unity 独立档验证定时触发、模型匹配、重登与攻击命中帧。见 [Warband](modules/warband/README.md)。
+
+### 2026-12-14 Home 双入口围栏 — self-tested
+
+旧工程 Art/Build/FBX/Props/Fence.fbx 的 78 段围栏合并为两个网格，共用棕色 URP 材质。HomeWorldGeometry/Decorations/VillageFence 下 15 个 HomeObstacle 碰撞体随 HomeGrid 烘焙。铁匠铺东侧和医院南侧各留一道常开门。8 个刷怪点分别验证单门连通、双门封闭与实际 A* 路径。独立测试档在 06:30 刷出 3 名怪物，重登后触发攻击命中帧。重建工具见 [FenceBuilder](../tools/home-ground/FenceBuilder.cs)，临时放入 Assets/Editor 后在 client/Library/FenceBuilder.request 写入 build，输出目录为 runs/20261214-fence。
+
+### 2026-12-14 Home 单门围栏 — self-tested
+
+按俯视标注外扩至西侧木桥、西北岩石和南侧树林。184 段栅栏仍合并为两个网格，只有铁匠铺旁 X=6.5、Z=29.5 至 35.5 开口。propWorldSpawn 两组的西侧和西北点移至 (-98,15)、(-68,58)。HomeGrid 重新烘焙，8 点路径均过此门，封门后全部隔离。独立档强制西侧出生并重登，观察到怪物经过门口并触发攻击命中。重建工具 [FenceBuilder](../tools/home-ground/FenceBuilder.cs) 输出到 runs/20261214-single-gate。
+
+### 2026-12-14 Home 金矿与苦工 — self-tested
+
+HomeWorldGeometry/Buildings/MiningStation 下的金矿位于 (-22, 29.5)，seam 和 drop 为作业、交货挂点。场景资源使用自建低模与现有 28019 苦工的工作动作。铁匠铺解锁且存活时，HomeMiner 按定点逻辑帧和共享寻路推进，HomeMineView 负责插值和背包矿石表现。收料箱仅显示本次进场前 3 趟矿石，不修改账户及配方。重烘 HomeGrid，独立档验证连续两次交付，工具见 tools/home-mine，记录与预览见 runs/20261214-mine。
+
+### 2026-12-14 铁匠铺旁金矿解锁与招募 — self-tested
+
+保留手调 GoldMine 位姿，移除树 1028、1178、880、937、938，恢复其余树木并重烘导航。GoldMine/seam 为工作挂点，propFacility 9 的 X、Z 为玩家交互点。章节顺序为 62005 修复铁匠铺 → 62008 开通金矿（2 秒）→ 59017 招募矿工（1 秒）→ 62006 珠宝店。两步免费，复用 TaskInteract 和 SQL 领取记录。矿工不进入英雄名单，重登恢复开工，矿石仍为场景表现。独立档 MineProbe 通过提前招募和远程开启拒绝、实际导航及点击、重登和两趟交货。证据在 runs/20261214-mine-site。
+
+### 2026-12-14 铁匠铺修复阻挡与矿路 — self-tested
+
+移除 bush_1015，金矿移至 (14.5,17.5)，矿口 (11.5,20.5)，交货点 (8.5,23.5)，玩家交互点 (9.5,19.5)。HomeBakeProfile 忽略 HomeRepairDebris 层。可移除木板使用 propFacility.RepairHidePaths 登记，逻辑按未解锁状态添加动态阻挡，解锁提交后移除。HomeGrid 保留永久建筑。MineProbe 实测 22 格释放，炉子仍阻挡，重登和两次交付通过。记录见 runs/20261214-forge-grid。
+
+### 2026-12-14 Home 招募英雄巡逻与建筑支援 — self-tested
+
+在村招募英雄按设施 ID 错开起点，轮巡已解锁且尚存的固定 NPC，停留 2 秒。敌人对 NPC 建筑实际造成伤害后，优先响应第一处警报，同一袭击者继续命中时刷新 10 秒时限。出征期间暂停。Unity Play Mode 使用独立存档，三人均访问多个 NPC。模拟两处建筑受击，确认三人赶往第一处并有英雄命中，移除首敌并再次触发第二处受击后三人转向第二处，移除敌人后恢复巡逻。记录见 runs/20261214-patrol/result.txt。
+
+### 2026-12-14 Home 冲锋寻路 — self-tested
+
+首条即时指令为 Path 的主动技能在施放前验证目标与路径，逻辑层按表中速度沿网格冲锋，接触后执行后续指令。11008 沿用 4–7 单位施放距离和 12 单位/秒。独立存档验证主角手动与自动施放，测试时自动选技仅启用冲锋。直线路径插入阻挡后由 5 单位绕行至 1.02 单位触发眩晕，无目标、重复施放、中断、退出检查通过。自动施放记录见 runs/20261214-charge/result.txt。
+
+### 2026-12-14 Home 战斗与本地服务线程 — self-tested
+
+新增单线程调试与默认工作线程调度，主线程按固定步授权，控制命令和显示帧按批次交接。本地会话串行处理协议和 SQLite 事务，回到主线程发出回复。三波入侵、805 帧有序交付、快捷键、存档重登、线程回收和最小世界双模式回放通过。测试范围及剩余性能问题见 [调度记录](modules/battle-thread/README.md)。

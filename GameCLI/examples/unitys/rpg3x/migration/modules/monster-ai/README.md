@@ -51,3 +51,11 @@ Root-owned real Unity verification returned PASS ALL (`unity-result.txt`): natur
 The legacy distortion GrabPass caused URP errors. Transient effects now clone their distortion materials privately and use a URP opaque-texture sampling shader. Home camera requests the color texture. Original shader/material assets are unchanged and cloned materials are destroyed with the effects. Normal-map distortion, particle alpha and distance attenuation are retained; old depth soft-particle fading is not reproduced. The extra camera color copy has not been benchmarked.
 
 No MP consumption, generalized boss targeting, full death/reward/removal/respawn loop, Player build or networking acceptance is claimed. Cooldowns and active skills/buffs/projectiles reset when restored; saved actor identities, poses and HP are restored with fresh AI.
+
+## Home 入侵仇恨
+
+每只入侵怪首次受到英雄有效伤害后，在自身 MonsterControl 中记录各英雄累计造成的实际生命损失。未命中、闪避、完全吸收、治疗不产生仇恨。旧版全局 Hatred 属性保留给公式使用，不参与此排序。
+
+行为树优先攻击索敌范围内累计伤害最高的存活英雄，同值时选较小的 actorId。追击途中可切换，已起手的技能执行完再选。英雄失效、退出索敌范围或转入远征后，在下一次评估时移除记录。无有效记录时优先攻打水井。读档或当前目标被毁时，优先选择水井，其次按水井中心到存活建筑边界的距离、建筑 ID 排序并重建共享流场。全部建筑被毁时，新入侵者仍向水井遗址集结，沿途按索敌半径接敌。仇恨属于本次战斗的临时状态，不写入存档，重登后重新累计。
+
+在 tools/home-navigation/WellProbe.cs 中验证双英雄排序和实战反击。
