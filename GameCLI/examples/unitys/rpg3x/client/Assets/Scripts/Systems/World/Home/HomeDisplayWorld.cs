@@ -63,6 +63,9 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     /// </summary>
     private HomeSceneBindings sceneBindings;
 
+    /// <summary>Worker and cargo visuals owned by the loaded scene.</summary>
+    public HomeMineView goldMine => sceneBindings.goldMine;
+
     /// <summary>
     /// Whether the scene requests navigation debug rendering.
     /// </summary>
@@ -412,7 +415,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         gridView = new HomeGridView(map, root.transform);
         gridView.Update(hero.transform.position, showNavigation);
         PrepareBuildings();
-        yield return PrepareFacilities(camera.GetComponent<Camera>());
+        yield return PrepareFacilities(camera.GetComponent<Camera>(), map);
         if (state != DisplayWorldState.Loading)
             yield break;
 

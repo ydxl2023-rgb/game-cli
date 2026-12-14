@@ -21,6 +21,10 @@ public sealed class TaskParameters
     public int facilityId
     { get; set; }
 
+    /// <summary>Facility that must already be operational before this activity.</summary>
+    public int requiredFacilityId
+    { get; set; }
+
     /// <summary>Skill required by a learning or environmental task.</summary>
     public int skillId
     { get; set; }
@@ -70,7 +74,7 @@ public sealed class TaskParameters
     /// <returns>Whether the condition uses a facility target.</returns>
     public static bool IsFacility(string condition)
     {
-        return condition == "InteractFacility" || condition == "RepairFacility";
+        return condition == "InteractFacility" || condition == "RepairFacility" || condition == "UnlockFacility";
     }
 
     /// <summary>Recognize interactive tasks that do not unlock their destination.</summary>
@@ -80,7 +84,8 @@ public sealed class TaskParameters
     {
         return condition == "RescueHero" || condition == "ReceiveFreeHero" || condition == "PurchaseItem"
             || condition == "ProduceItem" || condition == "TreatHero"
-            || condition == "UseFood" || condition == "CallGryphon";
+            || condition == "UseFood" || condition == "CallGryphon"
+            || condition == "UnlockFacility" || condition == "RecruitWorker";
     }
 
     /// <summary>Protect the largest pending resource deficit along the remaining task chain.</summary>

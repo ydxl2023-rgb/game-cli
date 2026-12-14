@@ -443,6 +443,14 @@ public sealed class DataBaseService : IDisposable
     /// <returns>Whether all required activity changes were applied.</returns>
     private static bool ApplyActivity(ISqlSession session, int taskId, string condition, TaskParameters parameters)
     {
+        if (parameters.requiredFacilityId > 0 && (long)session.Scalar(
+            "SELECT count(*) FROM master_facilities WHERE facility_id=?", parameters.requiredFacilityId) == 0)
+            return false;
+
+        if (condition == "UnlockFacility")
+            return parameters.unlockFacilities.Contains(parameters.facilityId)
+                && Config.Excel.facilityConfig[parameters.facilityId].UnlockTask == taskId;
+
         if (condition == "RescueHero")
             return true;
 
@@ -481,7 +489,7 @@ public sealed class DataBaseService : IDisposable
         }
 
         return condition == "PurchaseItem" || condition == "ProduceItem"
-            || condition == "UseFood" || condition == "CallGryphon";
+            || condition == "UseFood" || condition == "CallGryphon" || condition == "RecruitWorker";
     }
 
     /// <summary>Store prepaid orders and their output independently of future recipe changes.</summary>

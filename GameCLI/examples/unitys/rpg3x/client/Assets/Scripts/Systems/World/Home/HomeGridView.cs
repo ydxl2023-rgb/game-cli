@@ -76,6 +76,25 @@ public sealed class HomeGridView : IDisposable
         renderer.receiveShadows = false;
     }
 
+    /// <summary>Repairable obstructions are excluded from the static terrain bake.</summary>
+    private readonly HashSet<int> debris = new HashSet<int>();
+
+    /// <summary>Invalidate the debug patch when task progress changes.</summary>
+    public void SetDebris(IEnumerable<GridCell> cells)
+    {
+        debris.Clear();
+        foreach (var cell in cells)
+            debris.Add(cell.z * map.width + cell.x);
+
+        column = int.MinValue;
+    }
+
+    /// <summary>Refresh the grid with the currently committed building state.</summary>
+    private bool IsWalkable(int x, int z)
+    {
+        return map.IsWalkable(x, z) && !debris.Contains(z * map.width + x);
+    }
+
     /// <summary>
     /// Refresh only when the actor enters another cell; never draw the full map.
     /// </summary>
@@ -108,15 +127,15 @@ public sealed class HomeGridView : IDisposable
         {
             for (int cellX = left; cellX <= right; cellX++)
             {
-                if (map.IsWalkable(cellX, cellZ))
+                if (IsWalkable(cellX, cellZ))
                 {
                     AddEdge(cellX, cellZ, cellX + 1, cellZ);
                     AddEdge(cellX, cellZ, cellX, cellZ + 1);
 
-                    if (cellX == right || !map.IsWalkable(cellX + 1, cellZ))
+                    if (cellX == right || !IsWalkable(cellX + 1, cellZ))
                         AddEdge(cellX + 1, cellZ, cellX + 1, cellZ + 1);
 
-                    if (cellZ == top || !map.IsWalkable(cellX, cellZ + 1))
+                    if (cellZ == top || !IsWalkable(cellX, cellZ + 1))
                         AddEdge(cellX, cellZ + 1, cellX + 1, cellZ + 1);
                 }
             }

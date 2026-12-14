@@ -99,6 +99,21 @@ public sealed partial class HomeWorld
         return ShowTaskFeedback("暂时无法到达" + name);
     }
 
+    /// <summary>Restore the worker only from a committed recruitment and an open mine.</summary>
+    private void RefreshMining(MasterEntity master)
+    {
+        var task = Config.Excel.taskChapterConfig.Values.SelectMany(chapter => chapter.TaskIDs)
+            .Select(id => Config.Excel.taskConfig[id]).Single(value => value.Condition == "RecruitWorker"
+                && Config.Excel.facilityConfig[TaskParameters.Read(value.ID).facilityId].Function == "GoldMine");
+        var job = TaskParameters.Read(task.ID);
+        var forge = Config.Excel.facilityConfig[job.requiredFacilityId];
+        bool open = master.IsFacilityUnlocked(job.facilityId);
+        presentation.goldMine.SetOpen(open, master.IsFacilityUnlocked(forge.ID));
+        logic.miner.destinationId = forge.BuildingId;
+        logic.miner.recruited = open && master.IsFacilityUnlocked(forge.ID)
+            && master.tasks.GetStatus(task.ID) == TaskStatus.Claimed;
+    }
+
     /// <summary>Apply committed facility visibility without changing the battle building health.</summary>
     public void RefreshFacilities()
     {
@@ -106,6 +121,7 @@ public sealed partial class HomeWorld
         presentation?.RefreshFacilities();
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         logic?.SetUnlockedFacilities(master.GetUnlockedFacilities());
+        RefreshMining(master);
         activeTaskId = 0;
         var task = master.tasks.GetCurrentTask();
         var condition = task == null ? null : Config.Excel.taskConfig[task.taskId].Condition;

@@ -41,6 +41,10 @@ public sealed partial class HomeVirtualWorld
         if ((result.flags & (BattleDamageFlags.NoHit | BattleDamageFlags.Dodge)) != 0)
             return;
 
+        if (target is BuildingActor && caster.campId != campId && target.campId == campId
+            && result.hpChange < f64.Zero && !result.dead)
+            AlertDefenders(caster, target.actorId);
+
         if (result.hpChange != f64.Zero)
             DispatchPassive(target, "HpChange");
         if (target.TryGetProperty((int)UnitProperty.Mp, out mp) && mp.finalValue != previousMp)

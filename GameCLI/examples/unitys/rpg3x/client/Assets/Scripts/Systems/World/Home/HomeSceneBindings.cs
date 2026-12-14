@@ -24,6 +24,13 @@ public sealed class HomeSceneBindings : MonoBehaviour
     [SerializeField]
     private bool showNavigation;
 
+    /// <summary>Authored work points and worker presentation.</summary>
+    [SerializeField]
+    private HomeMineView mine;
+
+    /// <summary>Scene-owned gold mine.</summary>
+    public HomeMineView goldMine => mine;
+
     /// <summary>
     /// Current scene navigation display preference.
     /// </summary>
