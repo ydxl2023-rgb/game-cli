@@ -57,6 +57,14 @@ public sealed class TaskEntity : XEntity
     public TaskStatus status
     { get; private set; }
 
+    /// <summary>Committed production at activation, absent on legacy receipts.</summary>
+    public long? forgeBaseline
+    { get; private set; }
+
+    /// <summary>Progress earned before a legacy task acquired its production baseline.</summary>
+    public long forgeCarry
+    { get; private set; }
+
     /// <summary>Creates one task instance from an exported definition.</summary>
     /// <param name="definition">The definition selected by the collection.</param>
     public TaskEntity(Config.Task definition) : base(definition.ID)
@@ -70,9 +78,13 @@ public sealed class TaskEntity : XEntity
     /// <summary>Restores a validated local task receipt without executing rewards again.</summary>
     /// <param name="savedProgress">Saved absolute progress.</param>
     /// <param name="savedStatus">Saved stable task status.</param>
-    public void Restore(long savedProgress, TaskStatus savedStatus)
+    /// <param name="savedBaseline">Production at issuance or migration, including a legitimate zero.</param>
+    /// <param name="savedCarry">Progress already earned at migration.</param>
+    public void Restore(long savedProgress, TaskStatus savedStatus, long? savedBaseline = null, long savedCarry = 0)
     {
         if (savedProgress < 0 || savedProgress > configuration.FinishValue
+            || savedBaseline < 0 || savedCarry < 0 || savedCarry > savedProgress
+            || (!savedBaseline.HasValue && savedCarry != 0)
             || savedStatus == TaskStatus.Claiming
             || !Enum.IsDefined(typeof(TaskStatus), savedStatus)
             || (savedStatus != TaskStatus.Active && savedProgress != configuration.FinishValue))
@@ -80,6 +92,23 @@ public sealed class TaskEntity : XEntity
 
         progress = savedProgress;
         status = savedStatus;
+        forgeBaseline = savedBaseline;
+        forgeCarry = savedCarry;
+    }
+
+    /// <summary>Starts counting new pieces without granting credit for past manufacture.</summary>
+    /// <param name="total">Current committed lifetime production across all equipment shops.</param>
+    /// <returns>Whether the task receipt acquired a new baseline.</returns>
+    public bool ActivateForge(long total)
+    {
+        if (configuration.TaskConditionType != ETaskConditionType.ForgeAnyEquipment
+            || status != TaskStatus.Active || forgeBaseline.HasValue)
+            return false;
+
+        forgeBaseline = total;
+        forgeCarry = progress;
+
+        return true;
     }
 
     /// <summary>Accepts an absolute observation only when its task and condition parameters match.</summary>
@@ -98,7 +127,7 @@ public sealed class TaskEntity : XEntity
 
         long observed = GetObservedProgress(observation);
         long next = Math.Min(observed, configuration.FinishValue);
-        if (next <= progress)
+        if (next == progress || (next < progress && observation.condition != ETaskConditionType.HeroEquipmentLevel))
             return false;
 
         progress = next;
@@ -173,6 +202,16 @@ public sealed class TaskEntity : XEntity
     /// <returns>Progress selected by the configured condition shape.</returns>
     private long GetObservedProgress(TaskProgressReported observation)
     {
+        if (configuration.TaskConditionType == ETaskConditionType.ForgeAnyEquipment)
+        {
+            if (!forgeBaseline.HasValue || observation.value <= forgeBaseline.Value)
+                return progress;
+
+            long produced = observation.value - forgeBaseline.Value;
+
+            return forgeCarry + Math.Min(produced, configuration.FinishValue - forgeCarry);
+        }
+
         if (configuration.TaskConditionShape != ETaskConditionShape.ListParamCondition)
             return observation.value;
 

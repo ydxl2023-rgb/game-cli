@@ -8,6 +8,9 @@ using Oathx.Widget;
 /// <summary>Requests the original exploration-to-stage entry page.</summary>
 public sealed class BattleEntryOpenRequested : IEvent
 {
+    /// <summary>Contextual action waiting for the map to finish opening.</summary>
+    public TaskPresentationAction guide { get; set; }
+
     /// <summary>Whether an accepted result returns to the original boss list after opening its map.</summary>
     public bool showBossList { get; set; }
 }
@@ -23,6 +26,8 @@ public sealed partial class BattleSystem : RuntimeSystem
     public override bool OnActive()
     {
         Subscribe<BattleEntryOpenRequested>(OnOpen);
+        Subscribe<TaskPresentationRequested>(OnMapGuide);
+        Subscribe<TaskPresentationCancelled>(OnMapGuideCancelled);
         Subscribe<ReqBattleSearch>(OnSearch);
         Subscribe<ReqHeroDeploy>(OnHeroDeploy);
         Subscribe<HomeVillageChanged>(OnVillageChanged);
@@ -170,13 +175,53 @@ public sealed partial class BattleSystem : RuntimeSystem
         XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10011, visible = false });
     }
 
+    /// <summary>Routes the original exploration map command through the normal map entrance.</summary>
+    /// <param name="message">Presentation requested by the configured guide.</param>
+    private void OnMapGuide(TaskPresentationRequested message)
+    {
+        var action = message.action;
+        if (action.operation != TaskPresentation.OpenUI || action.argument.AsString() != "ExploreMapPage")
+            return;
+
+        message.accepted = true;
+        OnOpen(new BattleEntryOpenRequested { guide = action });
+    }
+
+    /// <summary>Releases only the pending map load owned by the cancelled guide.</summary>
+    /// <param name="message">Cancelled presentation handle.</param>
+    private void OnMapGuideCancelled(TaskPresentationCancelled message)
+    {
+        if (openingRequest == null || !ReferenceEquals(openingRequest.guide, message.action))
+            return;
+
+        openingRequest = null;
+
+        System.Type[] widgets = new System.Type[] {
+            typeof(UIBattleEntry)
+        };
+
+        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
+        XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10011, visible = false });
+    }
+
     /// <summary>Opens the map using original feature availability.</summary>
     /// <param name="message">Explicit exploration intention.</param>
     private void OnOpen(BattleEntryOpenRequested message)
     {
         if (!IsActive() || RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>()
-            || openingRequest != null || UISystem.GetSingleton().TryGetWidget<UIBattleEntry>(out _))
+            || openingRequest != null)
+        {
+            message.guide?.Complete(false);
+
             return;
+        }
+
+        if (UISystem.GetSingleton().TryGetWidget<UIBattleEntry>(out _))
+        {
+            message.guide?.Complete(true);
+
+            return;
+        }
 
         var entry = XEntityManager.GetSingleton().QueryEntity<BattleEntryEntity>();
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
@@ -187,6 +232,8 @@ public sealed partial class BattleSystem : RuntimeSystem
         {
             if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var widget))
                 widget.ShowFeedback(UIBattleEntry.TextFor(result));
+
+            message.guide?.Complete(false);
 
             return;
         }
@@ -204,6 +251,7 @@ public sealed partial class BattleSystem : RuntimeSystem
 
             openingRequest = null;
             RefreshEntry(widget);
+            message.guide?.Complete(widget);
             if (widget && message.showBossList)
                 OnStage(new ReqBattleEntryStage());
         }
@@ -721,6 +769,7 @@ public sealed partial class BattleSystem : RuntimeSystem
     /// <param name="preservePaid">Keep paid assemblies during session teardown.</param>
     private void CloseEntry(bool preservePaid = false)
     {
+        openingRequest?.guide?.Complete(false);
         openingRequest = null;
         var manager = RuntimeManager.GetSingleton();
         var runtime = manager.QueryRuntime<FightRuntime>();

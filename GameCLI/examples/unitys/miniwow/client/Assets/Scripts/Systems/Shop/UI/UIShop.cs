@@ -1,4 +1,7 @@
 using System;
+using System.Linq;
+using System.Collections;
+using Excel = Config.Excel;
 using UnityEngine;
 using Oathx.Widget;
 using UnityEngine.UI;
@@ -82,6 +85,31 @@ public sealed class UIShop : UIWidget<VMShop>
     [SerializeField]
     private ScrollRect report;
 
+    /// <summary>Material scroll body hidden during resale.</summary>
+    [SerializeField]
+    private ScrollRect materials;
+
+    /// <summary>Material level selector.</summary>
+    [SerializeField]
+    private Button tierButton;
+
+    /// <summary>Equipment auction grid.</summary>
+    [SerializeField]
+    private ScrollRect auctions;
+
+    /// <summary>Equipment detail stars in source order.</summary>
+    [SerializeField]
+    private RectTransform[] detailStars;
+
+    /// <summary>Visible auction deadline coroutine.</summary>
+    private Coroutine countdown;
+
+    /// <summary>Current village owning the offers.</summary>
+    private HomeVillageEntity village;
+
+    /// <summary>Identity being inspected.</summary>
+    private long inspected;
+
     /// <summary>Calendar day in the currently visible report.</summary>
     private DateTime reportDay;
 
@@ -91,6 +119,13 @@ public sealed class UIShop : UIWidget<VMShop>
     /// <param name="task">Currently tracked task.</param>
     public void Invalidate(ShopEntity shop, HomeVillageEntity inventory, TaskEntity task)
     {
+        village = inventory;
+        vm.AuctionLock = !inventory.IsShopAreaUnlocked(Excel.blacksmithSettingConfig[60002].AuctionMapID);
+        if (countdown != null)
+            RefreshListings();
+        else
+            vm.SaleTitle = CommonText.Get(Excel.TEXT_TRADE_SALE_TITLE);
+
         int[] ids = shop.GetOffers(shop.shopType, inventory, shop.tier);
         if (vm.Offers == null)
             vm.Offers = new VList<VMShopOffer>();
@@ -197,6 +232,8 @@ public sealed class UIShop : UIWidget<VMShop>
     {
         if (vm && ReferenceEquals(model, vm))
         {
+            HideListings();
+            village = null;
             vm.Logs?.Clear();
             vm.Offers?.Clear();
             for (int i = 1; i < tiers.Length; i++)
@@ -204,6 +241,32 @@ public sealed class UIShop : UIWidget<VMShop>
         }
 
         base.Unref(model);
+    }
+
+    /// <summary>Starts flight only for a confirmed buyback, before the village change removes the card.</summary>
+    /// <param name="ids">Submitted instance.</param>
+    /// <param name="result">Committed result or rejection text.</param>
+    public void ShowBuyback(long[] ids, int result)
+    {
+        if (result != 0)
+        {
+            vm.Feedback = CommonText.Get(result == Excel.TEXT_BLACKSMITH_NO_STOCK
+                ? Excel.TEXT_AUCTION_TOO_LATE : result);
+
+            return;
+        }
+
+        vm.Feedback = CommonText.Get(Excel.TEXT_TRADE_SUCCESS);
+        foreach (Transform child in auctions.content)
+        {
+            var card = child.GetComponent<UIShopListing>();
+            if (card && card.vm && card.vm.listing.item.id == ids[0])
+            {
+                card.Fly(flight);
+
+                return;
+            }
+        }
     }
 
     /// <summary>Binds page-level intentions once.</summary>
@@ -221,6 +284,7 @@ public sealed class UIShop : UIWidget<VMShop>
         }
         vm.MaterialClick = OnMaterialClick;
         vm.EquipmentClick = OnEquipmentClick;
+        vm.DismissListing = OnDismissListing;
         vm.LogClick = Send<ReqShopLog>;
         vm.LogClose = OnLogClose;
 
@@ -237,23 +301,43 @@ public sealed class UIShop : UIWidget<VMShop>
         return true;
     }
 
-    /// <summary>Keeps the material tab selected without changing inventory.</summary>
+    /// <summary>Returns to the existing material rows.</summary>
     /// <param name="button">Original material or tier control.</param>
     /// <returns>Whether the presentation was updated.</returns>
     private bool OnMaterialClick(Button button)
     {
+        HideListings();
         vm.TierVisible = false;
         vm.Feedback = string.Empty;
 
         return true;
     }
 
-    /// <summary>Explains the unavailable equipment market without presenting fake offers.</summary>
+    /// <summary>Opens the auction from the unlocked area gate.</summary>
     /// <param name="button">Original locked equipment control.</param>
     /// <returns>Whether feedback was shown.</returns>
     private bool OnEquipmentClick(Button button)
     {
-        vm.Feedback = CommonText.Get(Config.Excel.TEXT_TRADE_EQUIPMENT_PENDING);
+        if (vm.AuctionLock)
+        {
+            vm.Feedback = string.Format(CommonText.Get(Excel.TEXT_AUCTION_LOCKED),
+                Excel.blacksmithSettingConfig[60002].AuctionMapID);
+
+            return true;
+        }
+
+        if (countdown != null)
+            return true;
+
+        vm.Feedback = string.Empty;
+        vm.TierVisible = false;
+        vm.SaleTitle = CommonText.Get(Excel.TEXT_AUCTION_TITLE);
+        materials.gameObject.SetActive(false);
+        tierButton.gameObject.SetActive(false);
+        auctions.gameObject.SetActive(true);
+        RefreshListings();
+        auctions.verticalNormalizedPosition = 1f;
+        countdown = StartCoroutine(CountDown());
 
         return true;
     }
@@ -296,5 +380,177 @@ public sealed class UIShop : UIWidget<VMShop>
         item.Stock = string.Format(CommonText.Get(Config.Excel.TEXT_TRADE_REMAINING),
             offer.Limit - inventory.Purchased(offer));
         item.Owned = string.Format(CommonText.Get(Config.Excel.TEXT_TRADE_OWNED), inventory.Count(offer.ItemID));
+    }
+
+    /// <summary>Closes active listing controls and lets the adapter release the rows.</summary>
+    private void HideListings()
+    {
+        if (countdown == null)
+            return;
+
+        StopCoroutine(countdown);
+        countdown = null;
+        inspected = 0;
+        vm.ListingDetail = false;
+        vm.EmptyListings = false;
+        vm.Listings.Clear();
+        vm.SaleTitle = CommonText.Get(Excel.TEXT_TRADE_SALE_TITLE);
+        auctions.StopMovement();
+        auctions.gameObject.SetActive(false);
+        materials.gameObject.SetActive(true);
+        tierButton.gameObject.SetActive(true);
+    }
+
+    /// <summary>Projects the forty most recent immutable sale terms, matching the source list cap.</summary>
+    private void RefreshListings()
+    {
+        if (vm.Listings == null)
+            vm.Listings = new VList<VMShopListing>();
+
+        var rows = village.equipmentListings.ToArray();
+        vm.EmptyListings = rows.Length == 0;
+        if (inspected != 0 && !rows.Any(row => row.item.id == inspected))
+        {
+            inspected = 0;
+            vm.ListingDetail = false;
+        }
+
+        bool changed = vm.Listings.Count != rows.Length;
+        for (int i = 0; !changed && i < rows.Length; i++)
+        {
+            var quote = vm.Listings[i].listing;
+            changed = quote.item.id != rows[i].item.id || quote.expires != rows[i].expires;
+        }
+
+        if (!changed)
+            return;
+
+        vm.Listings.Clear();
+        foreach (var row in rows)
+        {
+            var definition = Excel.blacksmithRecipeConfig[row.item.recipeId];
+            var seller = Excel.blacksmithHeroConfig[row.seller];
+            vm.Listings.Add(new VMShopListing {
+                listing = row,
+                ItemName = CommonText.Get(definition.NameTextID),
+                ItemIcon = definition.IconPath,
+                ItemBorder = definition.QualityFramePath,
+                ItemTier = string.Format(CommonText.Get(Excel.TEXT_MARKET_TIER), definition.Tier * 10),
+                StrengthVisible = row.item.level > 0,
+                StrengthText = "+" + row.item.level,
+                Portrait = Excel.heroGrowthConfig[row.seller].Portrait,
+                PortraitFrame = seller.HeadFramePath,
+                AskingPrice = row.price.ToString(),
+                Deadline = Remaining(row.expires - DateTime.UtcNow.Ticks),
+                InspectClick = button => ShowDetails(row.item)
+            });
+        }
+    }
+
+    /// <summary>Updates labels without changing the village clock or awarding expired items.</summary>
+    /// <returns>Real-time refresh intervals.</returns>
+    private IEnumerator CountDown()
+    {
+        var interval = new WaitForSecondsRealtime(1f);
+        while (true)
+        {
+            yield return interval;
+            long now = DateTime.UtcNow.Ticks;
+            for (int i = 0; i < vm.Listings.Count; i++)
+            {
+                var row = vm.Listings[i];
+                row.Deadline = Remaining(row.listing.expires - now);
+            }
+        }
+    }
+
+    /// <summary>Uses the source ceiling convention for the largest remaining time unit.</summary>
+    /// <param name="ticks">Time until the frozen deadline.</param>
+    /// <returns>Localized countdown or expiration.</returns>
+    private static string Remaining(long ticks)
+    {
+        if (ticks <= 0)
+            return CommonText.Get(Excel.TEXT_AUCTION_EXPIRED);
+
+        long unit = TimeSpan.TicksPerSecond;
+        int label = Excel.TEXT_AUCTION_SECONDS;
+        if (ticks >= TimeSpan.TicksPerHour)
+        {
+            unit = TimeSpan.TicksPerHour;
+            label = Excel.TEXT_AUCTION_HOURS;
+        }
+        else if (ticks >= TimeSpan.TicksPerMinute)
+        {
+            unit = TimeSpan.TicksPerMinute;
+            label = Excel.TEXT_AUCTION_MINUTES;
+        }
+
+        string time = string.Format(CommonText.Get(label), (ticks - 1) / unit + 1);
+
+        return string.Format(CommonText.Get(Excel.TEXT_AUCTION_TIME), time);
+    }
+
+    /// <summary>Shows the frozen item with its actual level and ordered affixes.</summary>
+    /// <param name="item">Listed item, independent of the seller's replacement.</param>
+    /// <returns>Whether the detail was opened.</returns>
+    private bool ShowDetails(BlacksmithEquipment item)
+    {
+        inspected = item.id;
+        var definition = Excel.blacksmithRecipeConfig[item.recipeId];
+        var level = Excel.blacksmithEnhanceConfig[item.recipeId * 100 + item.level];
+
+        int[] qualities = {
+            Excel.TEXT_GEAR_QUALITY1, Excel.TEXT_GEAR_QUALITY2, Excel.TEXT_GEAR_QUALITY3,
+            Excel.TEXT_GEAR_QUALITY4, Excel.TEXT_GEAR_QUALITY5
+        };
+
+        int[] slots = { Excel.TEXT_GEAR_ARMOR, Excel.TEXT_GEAR_WEAPON, Excel.TEXT_GEAR_RING };
+        vm.ListingName = CommonText.Get(definition.NameTextID);
+        vm.ListingType = CommonText.Get(qualities[definition.Quality]) + "." + CommonText.Get(slots[definition.Slot]);
+        vm.ListingBorder = definition.QualityFramePath;
+        vm.ListingIcon = definition.IconPath;
+        vm.ListingTier = string.Format(CommonText.Get(Excel.TEXT_MARKET_TIER), definition.Tier * 10);
+        vm.ListingStrengthVisible = item.level > 0;
+        vm.ListingStrengthText = "+" + item.level;
+        UIShopListing.ShowStars(detailStars, definition.Stars);
+        vm.ListingStats = string.Join("\n", new[] {
+            AttributeText(4100, level.Attack), AttributeText(4101, level.Health), AttributeText(4107, level.Armor)
+        }.Where(value => value.Length != 0));
+        vm.ListingAffixes = item.affixes.Count == 0 ? CommonText.Get(Excel.TEXT_AUCTION_NO_AFFIX)
+            : string.Join("\n", item.affixes.Select(id =>
+            {
+                var row = Excel.blacksmithAffixPackConfig[id];
+
+                return AttributeText(row.AttributeID, row.AttributeValue);
+            }));
+        vm.ListingDetail = true;
+
+        return true;
+    }
+
+    /// <summary>Formats the configured absolute or percent value.</summary>
+    /// <param name="id">Original attribute identity.</param>
+    /// <param name="value">Raw level or affix value.</param>
+    /// <returns>Visible attribute and value.</returns>
+    private static string AttributeText(int id, int value)
+    {
+        if (value == 0)
+            return string.Empty;
+
+        var row = Excel.blacksmithAttributeConfig[id];
+        string amount = row.Percent == 1 ? (value / 100m).ToString("F2") + "%" : value.ToString();
+
+        return CommonText.Get(row.NameTextID) + "  " + amount;
+    }
+
+    /// <summary>Returns to the unchanged auction scroll position.</summary>
+    /// <param name="button">Outside touch target.</param>
+    /// <returns>Whether the panel closed.</returns>
+    private bool OnDismissListing(Button button)
+    {
+        inspected = 0;
+        vm.ListingDetail = false;
+
+        return true;
     }
 }

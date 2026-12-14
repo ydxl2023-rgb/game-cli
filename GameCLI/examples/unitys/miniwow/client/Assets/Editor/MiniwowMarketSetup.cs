@@ -68,11 +68,14 @@ public static class MiniwowMarketSetup
         bindings = new JArray();
         try
         {
-            if (command != "preview" && command != "apply")
+            if (command != "preview" && command != "apply" && command != "resale")
                 throw new InvalidOperationException(command);
 
             preview = command == "preview";
-            Build();
+            if (command == "resale")
+                BuildAuction();
+            else
+                Build();
             result["ok"] = true;
         }
         catch (Exception error)
@@ -975,5 +978,134 @@ public static class MiniwowMarketSetup
         Set(view, "arrival", stage);
 
         return view;
+    }
+
+    /// <summary>Rebuilds only the auction tab and its equipment template from the prepared packages.</summary>
+    private static void BuildAuction()
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        const string directory = "../tools/equipment-system/resources/";
+
+        string[] keys = {
+            "Shop/jjc_bg_2", "Common/hero_bg_30", "CommonIcon/small_gold", "Common/common_line_1",
+            "Common/common_line_2", "Common/common_bg_13", "Common/common_bg_6", "Common/common_button_3",
+            "Common/hero_head_01", "Common/shop_title_1", "Common/common_icon_10"
+        };
+
+        var art = JObject.Parse(File.ReadAllText(directory + "manifest.json"))["images"];
+        images = keys.ToDictionary(key => key, key => Asset<Sprite>((string)art.Single(row =>
+            (string)row["package"] + "/" + (string)row["name"] == key)["destination"]));
+        sources = JObject.Parse(File.ReadAllText(directory + "source-ui.json"))["components"]
+            .Where(row => (string)row["packageName"] == "Common" || (string)row["packageName"] == "Shop")
+            .GroupBy(row => (string)row["name"]).ToDictionary(group => group.Key, group => group.First());
+        texts = JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/CommonTextConfig.bytes"))["data"];
+        language = JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/LanguageConfig.bytes"))["data"];
+        Create<UIShopListing>(164, 233, Listing);
+        Modify(folder + "UIShop.prefab", Auction);
+        Bind("UIShop");
+        AssetDatabase.SaveAssets();
+    }
+
+    /// <summary>Recreates CommonEquipment at the source scale with a centered star list.</summary>
+    /// <param name="root">CommonEquipment frame.</param>
+    /// <param name="prefix">Binding prefix.</param>
+    /// <returns>Authored star row.</returns>
+    private static RectTransform[] Equipment(RectTransform root, string prefix)
+    {
+        Art(root, prefix + "Border", null, 3, 2, 154, 157);
+        Art(root, prefix + "Icon", null, 3, 0, 154, 162);
+        Art(root, "TierPlate", "Common/shop_title_1", -2, -1, 69, 42);
+        Label(root, prefix + "Tier", -2, -1, 69, 37, "ItemTier", "title");
+        var stars = Rect(root, "Stars", 3, 108, 154, 36);
+        var slots = new RectTransform[3];
+        for (int i = 0; i < slots.Length; i++)
+        {
+            var slot = Art(stars, "Star" + i, "Common/common_icon_10", 0, 0, 40, 40).rectTransform;
+            slot.anchorMin = slot.anchorMax = Vector2.one * .5f;
+            slot.anchoredPosition = Vector2.zero;
+            slots[i] = slot;
+        }
+
+        string strength = prefix == "Item" ? "Strength" : "ListingStrength";
+        var badge = Art(root, strength + "Visible", "Common/hero_bg_30", 104, -21, 77, 77);
+        Label(badge.rectTransform, strength + "Text", 15, 22, 46, 34, "EquipmentStrengthLevel", "title");
+
+        return slots;
+    }
+
+    /// <summary>Builds Shop/MarketItem in its equipment controller state.</summary>
+    /// <param name="root">Listing template.</param>
+    private static void Listing(RectTransform root)
+    {
+        var widget = root.GetComponent<UIShopListing>();
+        Art(root, "Backing", "Shop/jjc_bg_2", 0, 0, 164, 233);
+        Label(root, "ItemName", 3, 0, 158, 29, "MarketItem", "Name");
+        // CommonEquipment scales its 160 px canvas about the original center pivot.
+        var icon = ButtonAt(root, "InspectClick", null, 1 + 32, 7 + 32, 96, 96, false);
+        var equipment = Rect((RectTransform)icon.transform, "CommonEquipment", -32, -32, 160, 160);
+        equipment.localScale = Vector3.one * .6f;
+        SetArray(widget, "stars", Equipment(equipment, "Item"));
+        Set(widget, "icon", Find(equipment, "ItemIcon").GetComponent<Image>());
+        Set(widget, "frame", Find(equipment, "ItemBorder").GetComponent<Image>());
+        Art(root, "PortraitFrame", null, 95, 80, 56, 56);
+        var mask = Art(root, "PortraitMask", "Common/hero_head_01", 83.45f, 68.1f, 79.1f, 79.1f);
+        mask.gameObject.AddComponent<Mask>().showMaskGraphic = false;
+        Art(mask.rectTransform, "Portrait", null, 0, 0, 79.1f, 79.1f);
+        Label(root, "Deadline", 3, 135, 158, 26, "MarketItem", "ExDesc");
+        var buy = ButtonAt(root, "BuyClick", "Common/common_button_3", 10, 172, 139, 55);
+        var button = (RectTransform)buy.transform;
+        Art(button, "Coin", "CommonIcon/small_gold", 15, 9, 33.6f, 33.6f);
+        Label(button, "AskingPrice", 51, 12, 82, 29, "BuyButton", "title");
+    }
+
+    /// <summary>Restores the equipment list and read-only detail on the existing trading room.</summary>
+    /// <param name="root">Existing Shop/TradeMarketPage.</param>
+    private static void Auction(RectTransform root)
+    {
+        var view = root.GetComponent<UIShop>();
+        foreach (string key in new[] { "Listings", "EmptyListings", "ListingDetail" })
+        {
+            var previous = root.Find(key);
+            if (previous)
+                Object.DestroyImmediate(previous.gameObject);
+        }
+
+        var gate = root.GetComponentsInChildren<RectTransform>(true)
+            .Single(x => x.name == "Lock" || x.name == "AuctionLock");
+        gate.name = "AuctionLock";
+        Set(view, "tierButton", Find(root, "TierClick").GetComponent<Button>());
+        var materials = Find(root, "Offers");
+        Set(view, "materials", materials.GetComponent<ScrollRect>());
+        var list = Rect(root, "Listings", 0, 0, 677, 672);
+        list.anchorMin = Vector2.zero;
+        list.anchorMax = materials.anchorMax;
+        list.pivot = materials.pivot;
+        list.anchoredPosition = new Vector2(23f * unit, -255f);
+        list.sizeDelta = new Vector2(677f * unit, -480f);
+        list.SetSiblingIndex(materials.GetSiblingIndex() + 1);
+        var scroll = Scroll(list, "UIShopListing", 164, 233, 4);
+        var grid = scroll.content.GetComponent<GridLayoutGroup>();
+        grid.spacing = new Vector2(4f, 5f) * unit;
+        grid.childAlignment = TextAnchor.UpperLeft;
+        Set(view, "auctions", scroll);
+        list.gameObject.SetActive(false);
+        var empty = Label(root, "EmptyListings", 270, 1001, 184, 42, "TradeMarketPage", "n22",
+            TextOf(Config.Excel.TEXT_AUCTION_EMPTY)).rectTransform;
+        empty.anchorMin = empty.anchorMax = new Vector2(.5f, .324f);
+        empty.anchoredPosition = Vector2.zero;
+        empty.SetSiblingIndex(list.GetSiblingIndex() + 1);
+        empty.gameObject.SetActive(false);
+        var body = Popup(root, "ListingDetail");
+        ButtonAt(body, "DismissListing", null, 0, -300, 720, 2160, false);
+        var panel = Rect(body, "EquipmentDetailCom", 150, 576, 419, 410);
+        const string source = "EquipmentDetailCom";
+        ArtFrom(panel, source, "n0", "n1", "n11", "n3", "n4", "n15");
+        Find(panel, source + "n0").GetComponent<Image>().raycastTarget = true;
+        Label(panel, "ListingName", 14, 9, 391, 49, source, "nameTxt");
+        Label(panel, "ListingType", 136, 59, 148, 34, source, "typeTxt");
+        SetArray(view, "detailStars", Equipment(Rect(panel, "DetailItem", 7, 102, 160, 160), "Listing"));
+        Label(panel, "ListingStats", 160, 132, 242, 94, source, "attrTxt").alignment = TextAnchor.MiddleLeft;
+        Label(panel, "ListingAffixes", 22, 272, 377, 105, "EquipmentDetailAttr", "title").alignment
+            = TextAnchor.MiddleLeft;
     }
 }

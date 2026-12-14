@@ -70,4 +70,64 @@ public partial class VMBlacksmithConfirm : VM
     /// <summary>Actual refusal text shown by the original transient TipsBar presentation.</summary>
     [Binding(typeof(SyncText))]
     string transientFeedback;
+
+    /// <summary>Supply confirm for the equipment page.</summary>
+    [Binding]
+    ButtonClick supplyConfirm;
+
+    /// <summary>Supply cancel for the equipment page.</summary>
+    [Binding]
+    ButtonClick supplyCancel;
+
+    /// <summary>Source go for the equipment page.</summary>
+    [Binding]
+    ButtonClick sourceGo;
+
+    /// <summary>Supply label for the equipment page.</summary>
+    [Binding(typeof(SyncText))]
+    string supplyLabel;
+
+    /// <summary>Supply confirm name for the equipment page.</summary>
+    [Binding(typeof(SyncText))]
+    string supplyConfirmName;
+
+    /// <summary>Supply cancel name for the equipment page.</summary>
+    [Binding(typeof(SyncText))]
+    string supplyCancelName;
+
+    /// <summary>Source name for the equipment page.</summary>
+    [Binding(typeof(SyncText))]
+    string sourceName;
+
+    /// <summary>Supply panel for the equipment page.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool supplyPanel;
+
+    /// <summary>Source panel for the equipment page.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool sourcePanel;
+
+    /// <summary>Source cancel for the equipment page.</summary>
+    [Binding]
+    ButtonClick sourceCancel;
+
+    /// <summary>Alternate go for the equipment page.</summary>
+    [Binding]
+    ButtonClick alternateGo;
+
+    /// <summary>Second source for the equipment page.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool secondSource;
+
+    /// <summary>Alternate source for the equipment page.</summary>
+    [Binding(typeof(SyncText))]
+    string alternateSource;
+
+    /// <summary>Deal page result preview click.</summary>
+    [Binding]
+    ButtonClick resultPreviewClick;
+
+    /// <summary>Deal page preview group.</summary>
+    [Binding(typeof(SyncGroup))]
+    VList<VMForgePreview> previewGroup;
 }

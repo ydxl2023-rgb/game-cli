@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(MSBuildSDKsPath)/../Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Compile Include="../../../../client/Assets/Scripts/Systems/Battle/FightResolver.cs" />
+    <Compile Include="../../../../client/Assets/Scripts/Systems/Battle/FightResolver.Hunting.cs" />
+    <Compile Include="../../../../client/Assets/Scripts/Systems/Battle/FightResolver.Legacy.cs" />
+    <Compile Include="../../../../client/Assets/Scripts/Systems/Battle/FightResolver.Mechanics.cs" />
+    <Compile Include="../../../../client/Assets/Scripts/Systems/Battle/FightRuleSnapshot.cs" />
+    <Compile Include="../../../../client/Assets/Scripts/Systems/Battle/FightReport.cs" />
+    <Compile Include="../../../../client/Assets/Scripts/Systems/Battle/FightSkillEffectType.cs" />
+    <Compile Include="../../../../client/Assets/Scripts/Systems/Battle/FightMaterialDrops.cs" />
+    <Compile Include="../../../../client/Assets/Scripts/Systems/Battle/FightSnapshotConverter.cs" />
+    <Compile Include="../../../../client/Assets/Scripts/Systems/Explore/ExploreHuntingSave.cs" />
+    <Compile Include="../../../../client/Assets/Scripts/Config/common/Excel.cs" />
+    <Compile Include="../../../../client/Assets/Scripts/Config/client/FightBuffConfig.cs" />
+    <Compile Include="../../../../client/Assets/Scripts/Config/client/FightBuffPlayConfig.cs" />
+    <Compile Include="../../../../client/Assets/Scripts/Config/client/FightBuffShowConfig.cs" />
+    <Compile Include="../../../../client/Assets/Scripts/Config/client/FightFailureTipConfig.cs" />
+    <Compile Include="../../../../client/Assets/Scripts/Config/client/FightLaneConfig.cs" />
+    <Compile Include="../../../../client/Assets/Scripts/Config/client/FightModelConfig.cs" />
+    <Compile Include="../../../../client/Assets/Scripts/Config/client/FightModelSkillConfig.cs" />
+    <Compile Include="../../../../client/Assets/Scripts/Config/client/FightPlayConfig.cs" />
+    <Compile Include="../../../../client/Assets/Scripts/Config/client/FightProjectileConfig.cs" />
+    <Compile Include="../../../../client/Assets/Scripts/Config/client/FightRuleConfig.cs" />
+    <Compile Include="../../../../client/Assets/Scripts/Config/client/FightSettlementConfig.cs" />
+    <Compile Include="../../../../client/Assets/Scripts/Config/client/FightSkillConfig.cs" />
+    <Compile Include="../../../../client/Assets/Scripts/Config/client/FightSkillEffectConfig.cs" />
+    <Compile Include="../../../../client/Assets/Scripts/Config/client/FightWaveConfig.cs" />
+    <Compile Include="../../../../client/Assets/Scripts/Config/client/ExploreDispatchEventConfig.cs" />
+    <Compile Include="../../../../client/Assets/Scripts/Config/client/ExploreDispatchSettingConfig.cs" />
+    <Compile Include="../../../../client/Assets/Scripts/Config/client/BlacksmithAttributeConfig.cs" />
+    <Compile Include="../../../../client/Assets/Scripts/Config/client/ExploreRandomEventConfig.cs" />
+    <Compile Include="../../../../client/Assets/Scripts/Config/client/BattleEntryConfig.cs" />
+    <Compile Include="../../../../client/Assets/Scripts/Config/client/HeroGrowthSettingConfig.cs" />
+  </ItemGroup>
+</Project>

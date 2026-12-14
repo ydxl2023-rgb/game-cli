@@ -109,6 +109,127 @@ public static class MiniwowHeroPageSetup
         return JsonUtility.ToJson(new Report { images = images.Count, fields = count });
     }
 
+    /// <summary>Resolves a static caption from the exported product source at authoring time.</summary>
+    /// <param name="id">Stable CommonText alias.</param>
+    /// <returns>Current localized source text.</returns>
+    internal static string Caption(int id)
+    {
+        const string folder = "Assets/Data/Jsons/Excels/";
+        var common = JObject.Parse(File.ReadAllText(folder + "CommonTextConfig.bytes"));
+        string key = (string)common["data"][id.ToString()]["Context"];
+        var languages = JObject.Parse(File.ReadAllText(folder + "LanguageConfig.bytes"));
+
+        return (string)languages["data"][key];
+    }
+
+    /// <summary>Creates a clipping and drag surface for a real scroll region.</summary>
+    /// <param name="parent">Scroll owner.</param>
+    /// <returns>Clipping rectangle.</returns>
+    internal static RectTransform Viewport(Transform parent)
+    {
+        var rect = Layer(parent, "Viewport");
+        Block(rect, Color.clear);
+        rect.gameObject.AddComponent<RectMask2D>();
+
+        return rect;
+    }
+
+    /// <summary>Creates an authored single-line or wrapped label.</summary>
+    /// <param name="parent">Local canvas.</param>
+    /// <param name="name">Metadata identity.</param>
+    /// <param name="x">Left edge.</param>
+    /// <param name="y">Vertical inset.</param>
+    /// <param name="width">Label width.</param>
+    /// <param name="height">Label height.</param>
+    /// <param name="size">Original font size.</param>
+    /// <param name="content">Static source caption.</param>
+    /// <param name="dark">Dark ink on a light plate.</param>
+    /// <param name="anchor">Vertical attachment.</param>
+    /// <returns>Native text.</returns>
+    internal static Text Label(Transform parent, string name, float x, float y, float width, float height,
+        int size, string content = "", bool dark = false, float anchor = 1)
+    {
+        var rect = Box(parent, name, x, y, width, height, anchor);
+        Text text = name == "ModalDescription" || name == "BubbleDescription" || name == "BubbleNext"
+            ? rect.gameObject.AddComponent<HeroDescriptionText>() : rect.gameObject.AddComponent<Text>();
+        text.font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf");
+        text.text = content;
+        text.resizeTextForBestFit = true;
+        text.fontSize = Mathf.RoundToInt(size * scale);
+        text.resizeTextMaxSize = text.fontSize;
+        text.resizeTextMinSize = Mathf.RoundToInt(size * .85f);
+        text.color = dark ? new Color32(73, 46, 31, 255) : new Color32(255, 245, 215, 255);
+        text.alignment = TextAnchor.MiddleCenter;
+        text.supportRichText = true;
+        text.raycastTarget = text is HeroDescriptionText;
+        if (!dark)
+        {
+            var outline = rect.gameObject.AddComponent<Outline>();
+            outline.effectDistance = new Vector2(1.5f, -1.5f);
+            outline.effectColor = new Color32(44, 27, 14, 255);
+        }
+
+        return text;
+    }
+
+    /// <summary>Creates an interactive native artwork surface.</summary>
+    /// <param name="parent">Local canvas.</param>
+    /// <param name="name">Metadata click name.</param>
+    /// <param name="x">Left edge.</param>
+    /// <param name="y">Top edge.</param>
+    /// <param name="width">Control width.</param>
+    /// <param name="height">Control height.</param>
+    /// <param name="icon">Source image or transparent surface.</param>
+    /// <returns>Control transform.</returns>
+    internal static RectTransform Button(Transform parent, string name, float x, float y, float width,
+        float height, string icon = null)
+    {
+        var rect = Box(parent, name, x, y, width, height);
+        var image = Paint(rect, icon);
+        image.raycastTarget = true;
+        if (icon == null)
+            image.color = Color.clear;
+
+        rect.gameObject.AddComponent<UnityEngine.UI.Button>().targetGraphic = image;
+
+        return rect;
+    }
+
+    /// <summary>Creates an original source-sized rectangle.</summary>
+    /// <param name="parent">Anchor frame.</param>
+    /// <param name="name">Node name.</param>
+    /// <param name="x">Left edge.</param>
+    /// <param name="y">Inset from the attached edge.</param>
+    /// <param name="width">Width.</param>
+    /// <param name="height">Height.</param>
+    /// <param name="anchor">Vertical attachment.</param>
+    /// <returns>Native rectangle.</returns>
+    internal static RectTransform Box(Transform parent, string name, float x, float y, float width,
+        float height, float anchor = 1)
+    {
+        var rect = Layer(parent, name);
+        rect.anchorMin = new Vector2(0, anchor);
+        rect.anchorMax = rect.anchorMin;
+        rect.sizeDelta = new Vector2(width, height) * scale;
+        float position = anchor == 1 ? -y - height / 2 : anchor == 0 ? y + height / 2 : y;
+        rect.anchoredPosition = new Vector2(x + width / 2, position) * scale;
+
+        return rect;
+    }
+
+    /// <summary>Builds a stretching layer.</summary>
+    /// <param name="parent">Parent transform.</param>
+    /// <param name="name">Node identity.</param>
+    /// <returns>New child rectangle.</returns>
+    internal static RectTransform Layer(Transform parent, string name)
+    {
+        var rect = (RectTransform)new GameObject(name, typeof(RectTransform)).transform;
+        rect.SetParent(parent, false);
+        Stretch(rect);
+
+        return rect;
+    }
+
     /// <summary>Consumes one preview or build request in the project-local cache.</summary>
     private static void Poll()
     {
@@ -807,19 +928,6 @@ public static class MiniwowHeroPageSetup
         hit.gameObject.AddComponent<UnityEngine.UI.Button>();
     }
 
-    /// <summary>Resolves a static caption from the exported product source at authoring time.</summary>
-    /// <param name="id">Stable CommonText alias.</param>
-    /// <returns>Current localized source text.</returns>
-    private static string Caption(int id)
-    {
-        const string folder = "Assets/Data/Jsons/Excels/";
-        var common = JObject.Parse(File.ReadAllText(folder + "CommonTextConfig.bytes"));
-        string key = (string)common["data"][id.ToString()]["Context"];
-        var languages = JObject.Parse(File.ReadAllText(folder + "LanguageConfig.bytes"));
-
-        return (string)languages["data"][key];
-    }
-
     /// <summary>Creates an original bottom-tab icon and caption.</summary>
     /// <param name="parent">Tab strip.</param>
     /// <param name="name">Intent name.</param>
@@ -844,79 +952,6 @@ public static class MiniwowHeroPageSetup
     {
         for (int i = 0; i < 3; i++)
             Picture(parent, name + i, x + i * size * 1.45f, y, size, size);
-    }
-
-    /// <summary>Creates a clipping and drag surface for a real scroll region.</summary>
-    /// <param name="parent">Scroll owner.</param>
-    /// <returns>Clipping rectangle.</returns>
-    private static RectTransform Viewport(Transform parent)
-    {
-        var rect = Layer(parent, "Viewport");
-        Block(rect, Color.clear);
-        rect.gameObject.AddComponent<RectMask2D>();
-
-        return rect;
-    }
-
-    /// <summary>Creates an authored single-line or wrapped label.</summary>
-    /// <param name="parent">Local canvas.</param>
-    /// <param name="name">Metadata identity.</param>
-    /// <param name="x">Left edge.</param>
-    /// <param name="y">Vertical inset.</param>
-    /// <param name="width">Label width.</param>
-    /// <param name="height">Label height.</param>
-    /// <param name="size">Original font size.</param>
-    /// <param name="content">Static source caption.</param>
-    /// <param name="dark">Dark ink on a light plate.</param>
-    /// <param name="anchor">Vertical attachment.</param>
-    /// <returns>Native text.</returns>
-    private static Text Label(Transform parent, string name, float x, float y, float width, float height,
-        int size, string content = "", bool dark = false, float anchor = 1)
-    {
-        var rect = Box(parent, name, x, y, width, height, anchor);
-        Text text = name == "ModalDescription" || name == "BubbleDescription" || name == "BubbleNext"
-            ? rect.gameObject.AddComponent<HeroDescriptionText>() : rect.gameObject.AddComponent<Text>();
-        text.font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf");
-        text.text = content;
-        text.resizeTextForBestFit = true;
-        text.fontSize = Mathf.RoundToInt(size * scale);
-        text.resizeTextMaxSize = text.fontSize;
-        text.resizeTextMinSize = Mathf.RoundToInt(size * .85f);
-        text.color = dark ? new Color32(73, 46, 31, 255) : new Color32(255, 245, 215, 255);
-        text.alignment = TextAnchor.MiddleCenter;
-        text.supportRichText = true;
-        text.raycastTarget = text is HeroDescriptionText;
-        if (!dark)
-        {
-            var outline = rect.gameObject.AddComponent<Outline>();
-            outline.effectDistance = new Vector2(1.5f, -1.5f);
-            outline.effectColor = new Color32(44, 27, 14, 255);
-        }
-
-        return text;
-    }
-
-    /// <summary>Creates an interactive native artwork surface.</summary>
-    /// <param name="parent">Local canvas.</param>
-    /// <param name="name">Metadata click name.</param>
-    /// <param name="x">Left edge.</param>
-    /// <param name="y">Top edge.</param>
-    /// <param name="width">Control width.</param>
-    /// <param name="height">Control height.</param>
-    /// <param name="icon">Source image or transparent surface.</param>
-    /// <returns>Control transform.</returns>
-    private static RectTransform Button(Transform parent, string name, float x, float y, float width,
-        float height, string icon = null)
-    {
-        var rect = Box(parent, name, x, y, width, height);
-        var image = Paint(rect, icon);
-        image.raycastTarget = true;
-        if (icon == null)
-            image.color = Color.clear;
-
-        rect.gameObject.AddComponent<UnityEngine.UI.Button>().targetGraphic = image;
-
-        return rect;
     }
 
     /// <summary>Builds a horizontal fragment fill.</summary>
@@ -986,41 +1021,6 @@ public static class MiniwowHeroPageSetup
         var image = Paint(rect, null);
         image.raycastTarget = true;
         image.color = color;
-    }
-
-    /// <summary>Creates an original source-sized rectangle.</summary>
-    /// <param name="parent">Anchor frame.</param>
-    /// <param name="name">Node name.</param>
-    /// <param name="x">Left edge.</param>
-    /// <param name="y">Inset from the attached edge.</param>
-    /// <param name="width">Width.</param>
-    /// <param name="height">Height.</param>
-    /// <param name="anchor">Vertical attachment.</param>
-    /// <returns>Native rectangle.</returns>
-    private static RectTransform Box(Transform parent, string name, float x, float y, float width,
-        float height, float anchor = 1)
-    {
-        var rect = Layer(parent, name);
-        rect.anchorMin = new Vector2(0, anchor);
-        rect.anchorMax = rect.anchorMin;
-        rect.sizeDelta = new Vector2(width, height) * scale;
-        float position = anchor == 1 ? -y - height / 2 : anchor == 0 ? y + height / 2 : y;
-        rect.anchoredPosition = new Vector2(x + width / 2, position) * scale;
-
-        return rect;
-    }
-
-    /// <summary>Builds a stretching layer.</summary>
-    /// <param name="parent">Parent transform.</param>
-    /// <param name="name">Node identity.</param>
-    /// <returns>New child rectangle.</returns>
-    private static RectTransform Layer(Transform parent, string name)
-    {
-        var rect = (RectTransform)new GameObject(name, typeof(RectTransform)).transform;
-        rect.SetParent(parent, false);
-        Stretch(rect);
-
-        return rect;
     }
 
     /// <summary>Attaches opposite edges independently for the supported aspect range.</summary>

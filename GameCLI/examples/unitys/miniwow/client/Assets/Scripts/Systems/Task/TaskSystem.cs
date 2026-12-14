@@ -144,7 +144,7 @@ public sealed class TaskSystem : RuntimeSystem
         var collection = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         if (collection.Dispatch(message.taskId))
         {
-            collection.Save();
+            SaveIssuedTasks(collection);
             XPluginUtility.PostEvent(new TaskChanged { taskId = message.taskId });
         }
     }
@@ -157,7 +157,7 @@ public sealed class TaskSystem : RuntimeSystem
         collection.OpenChapter(message.chapterId);
         guides.Cancel();
         guidedTaskId = 0;
-        collection.Save();
+        SaveIssuedTasks(collection);
 
         XPluginUtility.PostEvent(new TaskChanged());
     }
@@ -207,16 +207,20 @@ public sealed class TaskSystem : RuntimeSystem
         var task = collection.GetTask(message.taskId);
         TaskClaimResult result = task.Claim(rewards);
 
-        if (result == TaskClaimResult.Claimed && collection.AdvanceCompletedChapter())
+        bool issued = result == TaskClaimResult.Claimed && collection.AdvanceCompletedChapter();
+        if (issued)
         {
             guides.Cancel();
             guidedTaskId = 0;
         }
 
         if (result == TaskClaimResult.Claimed)
-            collection.DispatchCapabilities(Config.Excel.taskSettingConfig[TaskConfigurationIds.settings]);
+            issued |= collection.DispatchCapabilities(Config.Excel.taskSettingConfig[TaskConfigurationIds.settings]);
 
-        collection.Save();
+        if (issued)
+            SaveIssuedTasks(collection);
+        else
+            collection.Save();
 
         XPluginUtility.PostEvent(new TaskClaimed { taskId = message.taskId, result = result });
         if (result == TaskClaimResult.Claimed)
@@ -228,6 +232,27 @@ public sealed class TaskSystem : RuntimeSystem
     private void OnRewardsRegistered(TaskRewardsRegistered message)
     {
         rewards = message.receiver;
+        if (rewards is HomeVillageEntity village)
+        {
+            var collection = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+            if (collection.ActivateForgeTasks(village))
+                collection.Save();
+
+            VillageTaskObservations.ReportEquipment(village);
+        }
+    }
+
+    /// <summary>Commits new task baselines before publishing observations from the current economy.</summary>
+    /// <param name="collection">Collection containing all tasks activated by the current request.</param>
+    private void SaveIssuedTasks(TaskCollectionEntity collection)
+    {
+        var village = rewards as HomeVillageEntity;
+        if (village != null)
+            collection.ActivateForgeTasks(village);
+
+        collection.Save();
+        if (village != null)
+            VillageTaskObservations.ReportEquipment(village);
     }
 
     /// <summary>Starts only the requested active task's configured guide.</summary>

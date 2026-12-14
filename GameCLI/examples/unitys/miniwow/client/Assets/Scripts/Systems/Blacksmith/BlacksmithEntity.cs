@@ -13,18 +13,60 @@ public enum BlacksmithAction
     /// <summary>Transfers the selected equipment to the recruited hero.</summary>
     Sell,
     /// <summary>Transfers earned income into the shared wallet.</summary>
-    Collect
+    Collect,
+    /// <summary>Protects or releases one piece.</summary>
+    Lock,
+    /// <summary>Recovers materials from selected stock.</summary>
+    Dismantle,
+    /// <summary>Advances a worn item one level.</summary>
+    Enhance,
+    /// <summary>Buys listed equipment back for the store.</summary>
+    Buyback,
+    /// <summary>Buys confirmed missing materials only.</summary>
+    Supply
 }
 
 /// <summary>Equipment identity, independent of its UI representation.</summary>
 public sealed class BlacksmithEquipment
 {
+    /// <summary>Current enhancement level.</summary>
+    public int level
+    { get; set; }
+
+    /// <summary>Protected from transfer and dismantling.</summary>
+    public bool locked
+    { get; set; }
+
+    /// <summary>Ordered rolled affix identities.</summary>
+    public List<int> affixes
+    { get; set; } = new List<int>();
+
     /// <summary>Unique saved instance identity.</summary>
     public long id
     { get; set; }
 
     /// <summary>Original equipment definition.</summary>
     public int recipeId
+    { get; set; }
+}
+
+/// <summary>One unsold instance with immutable sale terms.</summary>
+public sealed class EquipmentListing
+{
+    /// <summary>Transferred item.</summary>
+    public BlacksmithEquipment item
+    { get; set; }
+
+    /// <summary>Original owner.</summary>
+    public int seller
+    { get; set; }
+
+    /// <summary>Frozen gold price.</summary>
+    public long price
+    { get; set; }
+
+    /// <summary>UTC deadline in ticks.</summary>
+    public long expires
     { get; set; }
 }
 
@@ -43,6 +85,26 @@ public sealed class BlacksmithSave
     public Dictionary<int, BlacksmithEquipment> equipped
     { get; set; } = new Dictionary<int, BlacksmithEquipment>();
 
+    /// <summary>Armor by hero.</summary>
+    public Dictionary<int, BlacksmithEquipment> armor
+    { get; set; } = new Dictionary<int, BlacksmithEquipment>();
+
+    /// <summary>Rings by hero.</summary>
+    public Dictionary<int, BlacksmithEquipment> rings
+    { get; set; } = new Dictionary<int, BlacksmithEquipment>();
+
+    /// <summary>Committed affix stream.</summary>
+    public uint? randomState
+    { get; set; }
+
+    /// <summary>Exclusive resale ownership.</summary>
+    public List<EquipmentListing> listings
+    { get; set; } = new List<EquipmentListing>();
+
+    /// <summary>Uncollected armor and ring proceeds.</summary>
+    public Dictionary<int, long> income
+    { get; set; } = new Dictionary<int, long>();
+
     /// <summary>Cumulative production by recipe.</summary>
     public Dictionary<int, long> forged
     { get; set; } = new Dictionary<int, long>();
@@ -51,9 +113,52 @@ public sealed class BlacksmithSave
     public Dictionary<int, long> sold
     { get; set; } = new Dictionary<int, long>();
 
-    /// <summary>Income awaiting collection.</summary>
+    /// <summary>Uncollected weapon proceeds retained from existing saves.</summary>
     public long revenue
     { get; set; }
+
+    /// <summary>Resolves a slot to its only ownership map.</summary>
+    /// <param name="slot">Configured equipment type.</param>
+    /// <returns>Hero to item map.</returns>
+    public Dictionary<int, BlacksmithEquipment> Owners(int slot)
+    {
+        switch (slot)
+        {
+            case 0: return armor;
+            case 1: return equipped;
+            case 2: return rings;
+            default: throw new ArgumentOutOfRangeException(nameof(slot));
+        }
+    }
+
+    /// <summary>Enumerates all worn pieces in slot order.</summary>
+    /// <param name="heroId">Owned hero.</param>
+    /// <returns>Only occupied slots.</returns>
+    public IEnumerable<BlacksmithEquipment> Worn(int heroId)
+    {
+        for (int slot = 0; slot < 3; slot++)
+            if (Owners(slot).TryGetValue(heroId, out var item))
+                yield return item;
+    }
+
+    /// <summary>Reads proceeds for one shop.</summary>
+    /// <param name="building">Shop identity.</param>
+    /// <returns>Unclaimed personal payments.</returns>
+    public long Income(int building)
+    {
+        return building == 60002 ? revenue : income.TryGetValue(building, out long value) ? value : 0;
+    }
+
+    /// <summary>Writes proceeds on the detached transaction.</summary>
+    /// <param name="building">Shop identity.</param>
+    /// <param name="amount">New unclaimed gold.</param>
+    internal void SetIncome(int building, long amount)
+    {
+        if (building == 60002)
+            revenue = amount;
+        else
+            income[building] = amount;
+    }
 }
 
 /// <summary>Transient reservation retained until the original counter action finishes.</summary>
@@ -71,6 +176,10 @@ public sealed class BlacksmithPurchase
     public int heroId
     { get; set; }
 
+    /// <summary>Original slot occupant at reservation.</summary>
+    public long replacedId
+    { get; set; }
+
     /// <summary>Original recipe frozen when the reservation was accepted.</summary>
     public int recipeId
     { get; set; }
@@ -86,10 +195,14 @@ public sealed class BlacksmithPurchase
 
 /// <summary>Owns forge selections and validates complete economy transactions.</summary>
 [Initialize(InstallType.Startup, true)]
-public sealed class BlacksmithEntity : XEntity
+public sealed partial class BlacksmithEntity : XEntity
 {
     /// <summary>Single owner of accepted reservations and their final counter wait.</summary>
     private readonly List<BlacksmithPurchase> orders = new List<BlacksmithPurchase>();
+
+    /// <summary>Current shop independent of pending counter orders.</summary>
+    public int buildingId
+    { get; private set; } = 60002;
 
     /// <summary>Owned hero explicitly selected for the current trading page.</summary>
     public int selectedHero
@@ -106,6 +219,14 @@ public sealed class BlacksmithEntity : XEntity
     /// <summary>Quantity awaiting explicit confirmation.</summary>
     public int quantity
     { get; private set; }
+
+    /// <summary>Changes the catalog without canceling walking buyers.</summary>
+    /// <param name="building">Configured shop.</param>
+    public void SelectShop(int building)
+    {
+        Cancel();
+        buildingId = building;
+    }
 
     /// <summary>Checks the recovered chapter reward prerequisite.</summary>
     /// <param name="tasks">Authoritative task collection.</param>
@@ -140,10 +261,13 @@ public sealed class BlacksmithEntity : XEntity
     /// <returns>Ordered configuration rows.</returns>
     public Config.BlacksmithRecipe[] GetRecipes(HomeVillageEntity village)
     {
-        int[] unlocked = village.buildings.GetNormalFormula(60002);
+        int[] unlocked = village.buildings.GetNormalFormula(buildingId);
+        var papers = Config.Excel.blacksmithShopConfig[buildingId].TierFormula;
 
-        return Config.Excel.blacksmithRecipeConfig.Values.Where(row => unlocked.Contains(row.ID))
-            .OrderBy(row => row.ID).ToArray();
+        return Config.Excel.blacksmithRecipeConfig.Values.Where(row => row.BuildingID == buildingId
+            && (row.PaperID == 0 ? unlocked.Contains(row.ID)
+                : papers.Contains(row.ID) && village.Count(row.PaperID) > 0))
+            .OrderByDescending(row => row.Quality).ThenByDescending(row => row.Stars).ToArray();
     }
 
     /// <summary>Counts committed instances matching one original tier, quality and slot parameter tuple.</summary>
@@ -159,7 +283,7 @@ public sealed class BlacksmithEntity : XEntity
         foreach (var pair in totals)
         {
             var recipe = Config.Excel.blacksmithRecipeConfig[pair.Key];
-            if (recipe.Tier == tier && recipe.Quality == quality && recipe.Slot == slot)
+            if (recipe.Tier == tier && recipe.Quality == quality && (slot == -1 || recipe.Slot == slot))
                 result = checked(result + pair.Value);
         }
 
@@ -171,7 +295,15 @@ public sealed class BlacksmithEntity : XEntity
     /// <returns>Maximum selectable quantity, keeping one selectable when materials are missing.</returns>
     public int GetMaximumQuantity(HomeVillageEntity village)
     {
-        long maximum = Config.Excel.blacksmithSettingConfig[60002].MaxQuantity;
+        if (selectedRecipe == 0)
+            return 1;
+
+        var setting = Config.Excel.blacksmithSettingConfig[60002];
+        long maximum = Math.Min(setting.MaxQuantity, setting.MaximumItemCount - Stock(village.Snapshot()));
+        var recipe = Config.Excel.blacksmithRecipeConfig[selectedRecipe];
+        if (recipe.PaperID != 0)
+            maximum = Math.Min(maximum, village.Count(recipe.PaperID));
+
         foreach (var cost in Config.Excel.blacksmithCostConfig.Values.Where(row => row.RecipeID == selectedRecipe))
             maximum = Math.Min(maximum, village.Count(cost.ItemID) / cost.Amount);
 
@@ -226,10 +358,10 @@ public sealed class BlacksmithEntity : XEntity
     /// <returns>Number of actually owned heroes wearing an equipment instance.</returns>
     public int CountEquippedHeroes(HomeVillageEntity village)
     {
-        return village.Snapshot().blacksmith.equipped.Keys.Count(village.heroes.Contains);
+        return CountEquippedHeroes(village, 0, 0, -1);
     }
 
-    /// <summary>Counts owned heroes whose committed weapon meets one original tier and quality requirement.</summary>
+    /// <summary>Counts owned heroes whose worn equipment meets one original tier and quality requirement.</summary>
     /// <param name="village">Authoritative ownership and equipment state.</param>
     /// <param name="tier">Minimum original equipment tier.</param>
     /// <param name="quality">Minimum original equipment quality.</param>
@@ -237,24 +369,23 @@ public sealed class BlacksmithEntity : XEntity
     /// <returns>Owned heroes satisfying the actual configured equipment requirement.</returns>
     public int CountEquippedHeroes(HomeVillageEntity village, int tier, int quality, int slot)
     {
-        return village.Snapshot().blacksmith.equipped.Count(pair =>
+        var saved = village.Snapshot().blacksmith;
+
+        return village.heroes.GetHeroIds().Distinct().Count(id => saved.Worn(id).Any(item =>
         {
-            if (!village.heroes.Contains(pair.Key))
-                return false;
+            var recipe = Config.Excel.blacksmithRecipeConfig[item.recipeId];
 
-            var recipe = Config.Excel.blacksmithRecipeConfig[pair.Value.recipeId];
-
-            return recipe.Tier >= tier && recipe.Quality >= quality && recipe.Slot == slot;
-        });
+            return recipe.Tier >= tier && recipe.Quality >= quality && (slot == -1 || recipe.Slot == slot);
+        }));
     }
 
     /// <summary>Counts the real equipment instances worn by one owned hero.</summary>
     /// <param name="village">Authoritative village aggregate.</param>
     /// <param name="heroId">Requested owned hero key.</param>
-    /// <returns>Equipped pieces for the supported weapon slot.</returns>
+    /// <returns>Equipped pieces across all three slots.</returns>
     public int CountEquippedPieces(HomeVillageEntity village, int heroId)
     {
-        return village.heroes.Contains(heroId) && village.Snapshot().blacksmith.equipped.ContainsKey(heroId) ? 1 : 0;
+        return village.heroes.Contains(heroId) ? village.Snapshot().blacksmith.Worn(heroId).Count() : 0;
     }
 
     /// <summary>Returns the actual distinct slot types without pretending one weapon occupies several parts.</summary>
@@ -267,10 +398,8 @@ public sealed class BlacksmithEntity : XEntity
             return Array.Empty<int>();
 
         var saved = village.Snapshot().blacksmith;
-        if (!saved.equipped.TryGetValue(heroId, out var equipment))
-            return Array.Empty<int>();
 
-        return new[] { Config.Excel.blacksmithRecipeConfig[equipment.recipeId].Slot };
+        return saved.Worn(heroId).Select(item => Config.Excel.blacksmithRecipeConfig[item.recipeId].Slot).ToArray();
     }
 
     /// <summary>Changes quantity within the recovered per-order limit.</summary>
@@ -297,6 +426,7 @@ public sealed class BlacksmithEntity : XEntity
             purchaseId = order.purchaseId,
             equipmentId = order.equipmentId,
             heroId = order.heroId,
+            replacedId = order.replacedId,
             recipeId = order.recipeId,
             price = order.price,
             committed = order.committed
@@ -356,7 +486,8 @@ public sealed class BlacksmithEntity : XEntity
         if (order == null || order.committed)
             return Config.Excel.TEXT_BLACKSMITH_NO_SELECTION;
 
-        if (!next.buildings.ContainsKey(60002))
+        var recipe = Config.Excel.blacksmithRecipeConfig[order.recipeId];
+        if (!next.buildings.TryGetValue(recipe.BuildingID, out int shopLevel) || shopLevel <= 0)
             return Config.Excel.TEXT_BLACKSMITH_REPAIR_FIRST;
 
         var equipment = next.blacksmith.shelf.FirstOrDefault(item => item.id == order.equipmentId);
@@ -369,7 +500,13 @@ public sealed class BlacksmithEntity : XEntity
         if (HeroEntity.ReadHealth(next, order.heroId) <= 0 || GraveyardEntity.IsVisiting(next, order.heroId))
             return Config.Excel.TEXT_BLACKSMITH_BUSY;
 
-        var recipe = Config.Excel.blacksmithRecipeConfig[order.recipeId];
+        var owners = next.blacksmith.Owners(recipe.Slot);
+        owners.TryGetValue(order.heroId, out var previous);
+        if (previous != null && previous.locked)
+            return Config.Excel.TEXT_EQUIPMENT_LOCKED;
+        if (recipe.Price != order.price || (previous?.id ?? 0) != order.replacedId)
+            return Config.Excel.TEXT_BLACKSMITH_NO_SELECTION;
+
         var hero = Config.Excel.blacksmithHeroConfig[order.heroId];
         if (recipe.Trade != (int)BlacksmithTrade.Common && recipe.Trade != hero.Trade)
             return Config.Excel.TEXT_BLACKSMITH_INCOMPATIBLE;
@@ -377,12 +514,27 @@ public sealed class BlacksmithEntity : XEntity
         if (!HomeVillageEntity.SpendHeroGold(next, order.heroId, order.price))
             return Config.Excel.TEXT_BLACKSMITH_NO_GOLD;
 
-        next.blacksmith.revenue = checked(next.blacksmith.revenue + order.price);
-        next.blacksmith.shelf.Remove(equipment);
-        if (next.blacksmith.equipped.TryGetValue(order.heroId, out var previous))
-            next.blacksmith.shelf.Add(previous);
+        var saved = next.blacksmith;
+        saved.SetIncome(recipe.BuildingID, checked(saved.Income(recipe.BuildingID) + order.price));
+        saved.shelf.Remove(equipment);
+        if (previous != null)
+        {
+            var setting = Config.Excel.blacksmithSettingConfig[60002];
+            var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
+            if (explore.IsAreaUnlocked(next, setting.AuctionMapID))
+            {
+                saved.listings.Add(new EquipmentListing {
+                    item = previous,
+                    seller = order.heroId,
+                    price = Config.Excel.blacksmithRecipeConfig[previous.recipeId].AuctionPrice,
+                    expires = DateTime.UtcNow.AddSeconds(setting.EquipmentSoldInvalidTime).Ticks
+                });
+            }
+            else
+                saved.shelf.Add(previous);
+        }
 
-        next.blacksmith.equipped[order.heroId] = equipment;
+        owners[order.heroId] = equipment;
         next.blacksmith.sold.TryGetValue(recipe.ID, out long count);
         next.blacksmith.sold[recipe.ID] = checked(count + 1);
 
@@ -420,19 +572,41 @@ public sealed class BlacksmithEntity : XEntity
             baseArmor = HeroEntity.ReadBase(heroId, level, star, 4107)
         };
 
-        if (village.blacksmith.equipped.TryGetValue(heroId, out var equipment))
+        result.equipment = village.blacksmith.Worn(heroId).ToArray();
+        result.equipmentIds = result.equipment.Select(item => item.id).ToArray();
+        int attack = 0;
+        int health = 0;
+        int armor = 0;
+        foreach (var item in result.equipment)
         {
-            var recipe = Config.Excel.blacksmithRecipeConfig[equipment.recipeId];
-            result.equipmentAttack = HeroEntity.ReadBase(heroId, level, star, 4100, recipe.Attack) - result.baseAttack;
-            result.equipmentHealth = HeroEntity.ReadBase(heroId, level, star, 4101, recipe.Health) - result.baseHealth;
-            result.equipmentArmor = HeroEntity.ReadBase(heroId, level, star, 4107, recipe.Armor) - result.baseArmor;
-            result.equipmentIds = new[] { equipment.id };
+            var row = Config.Excel.blacksmithEnhanceConfig[item.recipeId * 100 + item.level];
+            attack += row.Attack;
+            health += row.Health;
+            armor += row.Armor;
+            foreach (int id in item.affixes)
+            {
+                var affix = Config.Excel.blacksmithAffixPackConfig[id];
+                result.modifiers.TryGetValue(affix.AttributeID, out int value);
+                result.modifiers[affix.AttributeID] = checked(value + affix.AttributeValue);
+            }
         }
+
+        result.equipmentAttack = HeroEntity.ReadBase(heroId, level, star, 4100, attack + Bonus(4100), Bonus(4112))
+            - result.baseAttack;
+        result.equipmentHealth = HeroEntity.ReadBase(heroId, level, star, 4101, health + Bonus(4101), Bonus(4113))
+            - result.baseHealth;
+        result.equipmentArmor = HeroEntity.ReadBase(heroId, level, star, 4107, armor + Bonus(4107), Bonus(4114))
+            - result.baseArmor;
 
         var rule = Config.Excel.fightRuleConfig[Config.Excel.exploreDispatchSettingConfig[1].HuntingRuleID];
         result.power = FightResolver.NormalizeHero(result, rule, out _, out _, out _);
 
         return result;
+
+        int Bonus(int id)
+        {
+            return result.modifiers.TryGetValue(id, out int value) ? value : 0;
+        }
     }
 
     /// <summary>Validates and mutates only an isolated save candidate.</summary>
@@ -442,14 +616,14 @@ public sealed class BlacksmithEntity : XEntity
     /// <returns>Zero on success, otherwise a localized feedback ID.</returns>
     internal int Execute(BlacksmithAction action, HomeVillageSave next, TaskCollectionEntity tasks)
     {
-        if (!IsAvailable(tasks))
+        if (buildingId == 60002 && !IsAvailable(tasks))
             return Config.Excel.TEXT_BLACKSMITH_LOCKED;
 
         var setting = Config.Excel.blacksmithSettingConfig[60002];
         if (action == BlacksmithAction.Repair)
             throw new InvalidOperationException("Construction is owned by the village building transaction.");
 
-        if (!next.buildings.ContainsKey(setting.ID))
+        if (!next.buildings.TryGetValue(buildingId, out int currentLevel) || currentLevel <= 0)
             return Config.Excel.TEXT_BLACKSMITH_REPAIR_FIRST;
 
         switch (action)
@@ -460,8 +634,8 @@ public sealed class BlacksmithEntity : XEntity
                 return ReservePurchase(next);
             case BlacksmithAction.Collect:
                 next.items.TryGetValue(setting.RepairCurrencyID, out long current);
-                next.items[setting.RepairCurrencyID] = checked(current + next.blacksmith.revenue);
-                next.blacksmith.revenue = 0;
+                next.items[setting.RepairCurrencyID] = checked(current + next.blacksmith.Income(buildingId));
+                next.blacksmith.SetIncome(buildingId, 0);
 
                 return 0;
             default:
@@ -479,9 +653,10 @@ public sealed class BlacksmithEntity : XEntity
             return Config.Excel.TEXT_BLACKSMITH_NO_SELECTION;
 
         var recipe = Config.Excel.blacksmithRecipeConfig[selectedRecipe];
-        var level = Config.Excel.homeBuildingLevelConfig[60002 * 1000 + next.buildings[60002]];
-        if (!level.NormalFormula.Contains(recipe.ID))
+        if (!CanProduce(next, recipe))
             return Config.Excel.TEXT_BLACKSMITH_REPAIR_FIRST;
+        if (Stock(next) + quantity > Config.Excel.blacksmithSettingConfig[60002].MaximumItemCount)
+            return Config.Excel.TEXT_EQUIPMENT_CAPACITY;
 
         var costs = Config.Excel.blacksmithCostConfig.Values.Where(row => row.RecipeID == selectedRecipe).ToArray();
         foreach (var cost in costs)
@@ -493,12 +668,18 @@ public sealed class BlacksmithEntity : XEntity
         foreach (var cost in costs)
             next.items[cost.ItemID] -= (long)cost.Amount * quantity;
 
+        if (recipe.PaperID != 0)
+            next.items[recipe.PaperID] -= quantity;
+
         for (int i = 0; i < quantity; i++)
         {
             var equipment = new BlacksmithEquipment {
                 id = next.blacksmith.nextId++,
                 recipeId = selectedRecipe
             };
+
+            foreach (int lib in recipe.InitLib)
+                equipment.affixes.Add(Roll(next.blacksmith, lib));
 
             next.blacksmith.shelf.Add(equipment);
         }
@@ -532,6 +713,13 @@ public sealed class BlacksmithEntity : XEntity
             return Config.Excel.TEXT_BLACKSMITH_BUSY;
 
         var recipe = Config.Excel.blacksmithRecipeConfig[equipment.recipeId];
+        if (recipe.BuildingID != buildingId)
+            return Config.Excel.TEXT_BLACKSMITH_NO_STOCK;
+
+        next.blacksmith.Owners(recipe.Slot).TryGetValue(buyer, out var previous);
+        if (previous != null && previous.locked)
+            return Config.Excel.TEXT_EQUIPMENT_LOCKED;
+
         var hero = Config.Excel.blacksmithHeroConfig[buyer];
         if (recipe.Trade != (int)BlacksmithTrade.Common && recipe.Trade != hero.Trade)
             return Config.Excel.TEXT_BLACKSMITH_INCOMPATIBLE;
@@ -544,6 +732,7 @@ public sealed class BlacksmithEntity : XEntity
             equipmentId = equipment.id,
             heroId = buyer,
             recipeId = recipe.ID,
+            replacedId = previous?.id ?? 0,
             price = recipe.Price
         });
 
@@ -561,6 +750,14 @@ internal enum BlacksmithTrade
 /// <summary>Detached original-unit battle input derived from committed ownership, never a second saved truth.</summary>
 public sealed class BlacksmithAttributes
 {
+    /// <summary>Summed affix values by attribute ID.</summary>
+    public Dictionary<int, int> modifiers
+    { get; set; } = new Dictionary<int, int>();
+
+    /// <summary>Worn instances at capture.</summary>
+    public BlacksmithEquipment[] equipment
+    { get; set; } = Array.Empty<BlacksmithEquipment>();
+
     /// <summary>Configured original-unit attribute projection version.</summary>
     public int ruleVersion
     { get; set; }
@@ -597,15 +794,15 @@ public sealed class BlacksmithAttributes
     public int baseArmor
     { get; set; }
 
-    /// <summary>Original absolute attack provided by the equipped weapon.</summary>
+    /// <summary>Original absolute attack provided by all equipped slots.</summary>
     public int equipmentAttack
     { get; set; }
 
-    /// <summary>Original absolute health provided by the equipped weapon.</summary>
+    /// <summary>Original absolute health provided by all equipped slots.</summary>
     public int equipmentHealth
     { get; set; }
 
-    /// <summary>Original absolute armor provided by the equipped weapon.</summary>
+    /// <summary>Original absolute armor provided by all equipped slots.</summary>
     public int equipmentArmor
     { get; set; }
 

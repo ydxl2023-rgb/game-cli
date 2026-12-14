@@ -257,3 +257,16 @@ __pycache__/
 /tools/battle-system/assets/projectile-shaders/vertex-streams.json
 /tools/battle-system/assets/projectile-shaders/materials.json
 /tools/battle-system/assets/shader-audit.json
+
+# MW-077 keeps test sources, signed reviews and resource indexes. Local runs stay untracked.
+/tools/equipment-system/**/runs/
+/tools/equipment-system/**/backups/
+/tools/equipment-system/**/working/
+/tools/equipment-system/**/*.mp4
+/tools/equipment-system/**/*.png
+/tools/equipment-system/**/*.jpg
+/tools/equipment-system/**/*.jpeg
+/tools/equipment-system/**/*.zip
+/tools/equipment-system/**/*.dll
+/tools/equipment-system/**/*.pdb
+/tools/equipment-system/**/*.rsp

@@ -305,8 +305,7 @@ public static partial class FightResolver
                 (hero.health * rule.HealthOutput + rule.HealthInput - 1) / rule.HealthInput)),
             maxHealth = maximum,
             attack = attack,
-            armor = armor,
-            equipmentIds = attributes.equipmentIds.ToArray()
+            armor = armor
         };
 
         return CompleteCombatant(participant, inputs.models[hero.configurationId], inputs);
@@ -355,6 +354,8 @@ public static partial class FightResolver
     {
         if (participant.ownedHeroId > 0 && inputs.attributes.TryGetValue(participant.ownedHeroId, out var hero))
         {
+            participant.attributes = hero;
+            participant.equipmentIds = hero.equipmentIds.ToArray();
             participant.level = hero.level;
             participant.star = hero.star;
             participant.skillIds = hero.skillIds?.ToArray();

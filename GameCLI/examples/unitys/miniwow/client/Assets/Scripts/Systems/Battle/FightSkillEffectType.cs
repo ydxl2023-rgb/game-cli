@@ -372,6 +372,63 @@ internal enum FightAttribute
     /// <summary>Current normalized shield.</summary>
     Shield = 49,
 
+    /// <summary>Reduction of healing stolen by the attacker.</summary>
+    LifeStealReduction = 10,
+
+    /// <summary>Unscaled critical rating.</summary>
+    CriticalRating = 43,
+
+    /// <summary>Unscaled critical resistance rating.</summary>
+    CriticalResistance = 44,
+
+    /// <summary>Outgoing accuracy rating.</summary>
+    HitRating = 45,
+
+    /// <summary>Incoming evasion rating.</summary>
+    EvasionRating = 46,
+
+    /// <summary>Basic penetration points.</summary>
+    BasicPenetration = 68,
+
+    /// <summary>Basic block points.</summary>
+    BasicBlock = 69,
+
+    /// <summary>Skill penetration points.</summary>
+    SkillPenetration = 70,
+
+    /// <summary>Skill block points.</summary>
+    SkillBlock = 71,
+
+    /// <summary>Outgoing accuracy bonus.</summary>
+    HitChance = 10001,
+
+    /// <summary>Outgoing counter damage bonus.</summary>
+    CounterDamage = 10012,
+
+    /// <summary>Incoming counter damage reduction.</summary>
+    CounterDamageReduction = 10013,
+
+    /// <summary>Resistance to an additional basic attack.</summary>
+    ComboResistance = 10015,
+
+    /// <summary>Outgoing combo damage bonus.</summary>
+    ComboDamage = 10016,
+
+    /// <summary>Incoming combo damage reduction.</summary>
+    ComboDamageReduction = 10017,
+
+    /// <summary>Percentage applied to critical rating.</summary>
+    CriticalRatingBonus = 10028,
+
+    /// <summary>Percentage applied to critical resistance rating.</summary>
+    CriticalResistanceBonus = 10029,
+
+    /// <summary>Outgoing periodic damage bonus.</summary>
+    PeriodicDamage = 10079,
+
+    /// <summary>Incoming periodic damage reduction.</summary>
+    PeriodicDamageReduction = 10080,
+
     /// <summary>Deterministic critical chance.</summary>
     CriticalChance = 10002,
 

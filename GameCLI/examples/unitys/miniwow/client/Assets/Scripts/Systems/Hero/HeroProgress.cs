@@ -117,8 +117,10 @@ public sealed partial class HeroEntity
     /// <param name="star">Star in the original star group.</param>
     /// <param name="attributeId">Original attribute key.</param>
     /// <param name="equipment">Absolute equipment contribution before addition.</param>
+    /// <param name="equipmentBonus">Combined equipment basis points before rounding.</param>
     /// <returns>Original units truncated after applying basis points.</returns>
-    public static int ReadBase(int heroId, int level, int star, int attributeId, int equipment = 0)
+    public static int ReadBase(int heroId, int level, int star, int attributeId, int equipment = 0,
+        int equipmentBonus = 0)
     {
         var hero = Excel.heroGrowthConfig[heroId];
         var row = Excel.heroLevelConfig[hero.LevelGroup * 1000 + level];
@@ -128,7 +130,7 @@ public sealed partial class HeroEntity
         int points = attributeId == 4100 ? bonus.Attack : attributeId == 4101 ? bonus.Health
             : attributeId == 4107 ? bonus.Armor : 0;
 
-        return checked((int)(value * (1.0 + points / 10000.0)));
+        return checked((int)((long)value * (10000 + points + equipmentBonus) / 10000));
     }
 
     /// <summary>Credits a validated source on the caller's existing atomic village transaction.</summary>

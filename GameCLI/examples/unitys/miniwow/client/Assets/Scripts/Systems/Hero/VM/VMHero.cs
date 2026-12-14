@@ -682,4 +682,156 @@ public partial class VMHero : VM
     /// <summary>Explicit temporary prerequisite blocking the next earned level.</summary>
     [Binding(typeof(SyncText))]
     string experienceGate;
+
+    /// <summary>Equipment open strength.</summary>
+    [Binding]
+    ButtonClick openStrength;
+
+    /// <summary>Equipment close strength.</summary>
+    [Binding]
+    ButtonClick closeStrength;
+
+    /// <summary>Equipment blur strength.</summary>
+    [Binding]
+    ButtonClick blurStrength;
+
+    /// <summary>Equipment confirm strength.</summary>
+    [Binding]
+    ButtonClick confirmStrength;
+
+    /// <summary>Equipment equipment page.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool equipmentPage;
+
+    /// <summary>Equipment strength page.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool strengthPage;
+
+    /// <summary>Equipment growth page.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool growthPage;
+
+    /// <summary>Original upgrade controls under the owned hero footer.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool ownedGrowth;
+
+    /// <summary>Equipment gear empty.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool gearEmpty;
+
+    /// <summary>Equipment gear details.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool gearDetails;
+
+    /// <summary>Equipment enhancement available.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool enhancementAvailable;
+
+    /// <summary>Equipment enhancement requirement.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool enhancementRequirement;
+
+    /// <summary>Equipment enhancement gate.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool enhancementGate;
+
+    /// <summary>Equipment strength preview.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool strengthPreview;
+
+    /// <summary>Equipment strength max.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool strengthMax;
+
+    /// <summary>Equipment gear name.</summary>
+    [Binding(typeof(SyncText))]
+    string gearName;
+
+    /// <summary>Equipment strength name.</summary>
+    [Binding(typeof(SyncText))]
+    string strengthName;
+
+    /// <summary>Equipment strength current.</summary>
+    [Binding(typeof(SyncText))]
+    string strengthCurrent;
+
+    /// <summary>Equipment strength next.</summary>
+    [Binding(typeof(SyncText))]
+    string strengthNext;
+
+    /// <summary>Equipment strength label.</summary>
+    [Binding(typeof(SyncText))]
+    string strengthLabel;
+
+    /// <summary>Equipment gear slots.</summary>
+    [Binding(typeof(SyncGroup))]
+    VList<VMHeroGear> gearSlots;
+
+    /// <summary>Equipment strength slots.</summary>
+    [Binding(typeof(SyncGroup))]
+    VList<VMHeroGear> strengthSlots;
+
+    /// <summary>Equipment gear rows.</summary>
+    [Binding(typeof(SyncScrollRect))]
+    VList<VMHeroGearStat> gearRows;
+
+    /// <summary>Equipment strength rows.</summary>
+    [Binding(typeof(SyncScrollRect))]
+    VList<VMHeroGearStat> strengthRows;
+
+    /// <summary>Equipment strength costs.</summary>
+    [Binding(typeof(SyncScrollRect))]
+    VList<VMHeroGearCost> strengthCosts;
+
+    /// <summary>Equipment close ingredient.</summary>
+    [Binding]
+    ButtonClick closeIngredient;
+
+    /// <summary>Equipment primary source.</summary>
+    [Binding]
+    ButtonClick primarySource;
+
+    /// <summary>Equipment secondary source.</summary>
+    [Binding]
+    ButtonClick secondarySource;
+
+    /// <summary>Equipment ingredient name.</summary>
+    [Binding(typeof(SyncText))]
+    string ingredientName;
+
+    /// <summary>Equipment ingredient count.</summary>
+    [Binding(typeof(SyncText))]
+    string ingredientCount;
+
+    /// <summary>Equipment ingredient tier.</summary>
+    [Binding(typeof(SyncText))]
+    string ingredientTier;
+
+    /// <summary>Equipment ingredient description.</summary>
+    [Binding(typeof(SyncText))]
+    string ingredientDescription;
+
+    /// <summary>Equipment primary source text.</summary>
+    [Binding(typeof(SyncText))]
+    string primarySourceText;
+
+    /// <summary>Equipment secondary source text.</summary>
+    [Binding(typeof(SyncText))]
+    string secondarySourceText;
+
+    /// <summary>Equipment ingredient visible.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool ingredientVisible;
+
+    /// <summary>Equipment extra source visible.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool extraSourceVisible;
+
+    /// <summary>Equipment ingredient frame.</summary>
+    [Binding(typeof(SyncSprite))]
+    string ingredientFrame;
+
+    /// <summary>Equipment ingredient icon.</summary>
+    [Binding(typeof(SyncSprite))]
+    string ingredientIcon;
 }

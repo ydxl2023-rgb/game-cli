@@ -572,6 +572,21 @@ public static partial class FightResolver
 
         try
         {
+            // Equipment type 10003 attracts single basic attacks. Existing skill buffs still grant block.
+            if (kind == FightActionKind.Normal && candidates.Length > 1
+                && !HasMechanics(actor, FightBuffEffectType.ChooseAllEnemy))
+            {
+                foreach (var candidate in candidates)
+                {
+                    int taunt = EquipmentBonus(candidate, FightAttribute.BlockChance, turn);
+                    if (!Chance(candidate, -4106, taunt, turn))
+                        continue;
+
+                    candidates = new[] { candidate };
+                    break;
+                }
+            }
+
             var action = MechanicsAction(actor, turn, kind);
             turn.round.actions.Add(action);
             TriggerMechanics(actor, FightBuffTrigger.NormalAttack, candidates[0], action, turn);
@@ -598,7 +613,8 @@ public static partial class FightResolver
                 MechanicsDamage(actor, target, 0, effect, action, turn, false, basic: true);
             }
             ResolveMechanicsCounters(action, turn);
-            int combo = Stat(actor, FightAttribute.ComboChance, null, turn);
+            int combo = Stat(actor, FightAttribute.ComboChance, null, turn)
+                - targets.Max(target => Stat(target, FightAttribute.ComboResistance, actor, turn));
             if (!reaction && actor.health > 0 && Opponents(actor, turn).Any(target => target.health > 0)
                 && Chance(actor, -(int)FightAttribute.ComboChance, combo, turn))
                 MechanicsBasic(actor, turn, FightActionKind.Combo, true);
@@ -646,10 +662,17 @@ public static partial class FightResolver
         var rule = turn.inputs.rule;
         bool evaded = !periodic
             && Chance(target, -(int)FightAttribute.EvasionChance,
-                Stat(target, FightAttribute.EvasionChance, source, turn), turn);
+                Stat(target, FightAttribute.EvasionChance, source, turn)
+                + Stat(target, FightAttribute.EvasionRating, source, turn)
+                - Stat(source, FightAttribute.HitChance, target, turn)
+                - Stat(source, FightAttribute.HitRating, target, turn), turn);
         bool critical = !periodic && !evaded && Chance(source, -(int)FightAttribute.CriticalChance,
             Stat(source, FightAttribute.CriticalChance, target, turn)
-                - Stat(target, FightAttribute.CriticalChanceReduction, source, turn), turn);
+                + Scale(Stat(source, FightAttribute.CriticalRating, target, turn), rule.BasisPoints
+                    + Stat(source, FightAttribute.CriticalRatingBonus, target, turn), turn)
+                - Stat(target, FightAttribute.CriticalChanceReduction, source, turn)
+                - Scale(Stat(target, FightAttribute.CriticalResistance, source, turn), rule.BasisPoints
+                    + Stat(target, FightAttribute.CriticalResistanceBonus, source, turn), turn), turn);
         if (!periodic && !evaded)
             TriggerMechanics(source, critical ? FightBuffTrigger.CriticalTrigger : FightBuffTrigger.NonCritical,
                 target, action, turn);
@@ -668,11 +691,30 @@ public static partial class FightResolver
         int amount = raw <= 0 ? 0 : Math.Max(1, checked((int)(raw * rule.ArmorDenominator / denominator)));
         int increased = Stat(source, FightAttribute.DamageBonus, target, turn);
         int reduced = Stat(target, FightAttribute.DamageReduction, source, turn);
-        if (!periodic)
+        int deficit = 0;
+        if (periodic)
         {
-            increased += Stat(source, action.kind == FightActionKind.Skill
+            increased += Stat(source, FightAttribute.PeriodicDamage, target, turn);
+            reduced += Stat(target, FightAttribute.PeriodicDamageReduction, source, turn);
+        }
+        else
+        {
+            bool skill = action.kind == FightActionKind.Skill;
+            deficit = Stat(target, skill ? FightAttribute.SkillBlock : FightAttribute.BasicBlock, source, turn)
+                - Stat(source, skill ? FightAttribute.SkillPenetration : FightAttribute.BasicPenetration, target, turn);
+            if (action.kind == FightActionKind.Counter)
+            {
+                increased += Stat(source, FightAttribute.CounterDamage, target, turn);
+                reduced += Stat(target, FightAttribute.CounterDamageReduction, source, turn);
+            }
+            else if (action.kind == FightActionKind.Combo)
+            {
+                increased += Stat(source, FightAttribute.ComboDamage, target, turn);
+                reduced += Stat(target, FightAttribute.ComboDamageReduction, source, turn);
+            }
+            increased += Stat(source, skill
                 ? FightAttribute.SkillDamageBonus : FightAttribute.BasicDamageBonus, target, turn);
-            reduced += Stat(target, action.kind == FightActionKind.Skill
+            reduced += Stat(target, skill
                 ? FightAttribute.SkillDamageReduction : FightAttribute.BasicDamageReduction, source, turn);
         }
         amount = Scale(amount, Math.Max(0, rule.BasisPoints + increased - reduced), turn);
@@ -685,6 +727,8 @@ public static partial class FightResolver
                 Stat(target, FightAttribute.BlockChance, source, turn), turn);
         if (blocked && amount > 0)
             amount = Math.Max(1, Scale(amount, rule.BlockDamageBps, turn));
+        if (deficit > 0)
+            amount = Scale(amount, Math.Max(rule.BasisPoints * 6 / 10, rule.BasisPoints - deficit), turn);
         if (evaded)
             amount = 0;
 
@@ -738,7 +782,9 @@ public static partial class FightResolver
                 {
                     var healing = MechanicsEffect(source, FightEffectKind.Heal, effect.hitIndex);
                     action.effects.Add(healing);
-                    MechanicsHeal(source, source, Scale(damage, steal, turn), healing, action, turn);
+                    int reduction = Stat(target, FightAttribute.LifeStealReduction, source, turn);
+                    int stolen = Scale(Scale(damage, steal, turn), rule.BasisPoints - reduction, turn);
+                    MechanicsHeal(source, source, stolen, healing, action, turn);
                 }
             }
         }
@@ -1198,7 +1244,18 @@ public static partial class FightResolver
         return Stat(owner, (FightAttribute)id, other, turn);
     }
 
-    /// <summary>Aggregates state-owned numerical modifiers without mutating frozen opening attributes.</summary>
+    /// <summary>Looks up summed rolls from the current attempt, independent of subsequent equipment changes.</summary>
+    /// <param name="owner">Frozen combatant.</param>
+    /// <param name="id">Original attribute type.</param>
+    /// <param name="turn">Attempt context.</param>
+    /// <returns>Opening equipment contribution in the configured units.</returns>
+    private static int EquipmentBonus(Combatant owner, FightAttribute id, MechanicsTurn turn)
+    {
+        return turn.inputs.bonuses.TryGetValue(owner.participant.ownedHeroId, out var values)
+            && values.TryGetValue((int)id, out int amount) ? amount : 0;
+    }
+
+    /// <summary>Aggregates equipment and state modifiers without mutating frozen opening attributes.</summary>
     /// <param name="owner">Actual attribute owner.</param>
     /// <param name="id">Original attribute identity.</param>
     /// <param name="other">Current target or source, when needed by a conditional modifier.</param>
@@ -1206,7 +1263,7 @@ public static partial class FightResolver
     /// <returns>Signed configured modifier.</returns>
     private static int Stat(Combatant owner, FightAttribute id, Combatant other, MechanicsTurn turn)
     {
-        int result = 0;
+        int result = id == FightAttribute.BlockChance ? 0 : EquipmentBonus(owner, id, turn);
         foreach (var state in Allies(owner, turn).SelectMany(actor => actor.mechanics.buffs))
         {
             var definition = state.definition;

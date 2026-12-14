@@ -29,6 +29,18 @@ public sealed class ReqHeroDeploy : UIRequestEvent { }
 /// <summary>Navigates to the existing equipment flow.</summary>
 public sealed class ReqHeroEquipment : UIRequestEvent
 {
+    /// <summary>Material whose source is requested, zero for an equipment shop.</summary>
+    public int itemId
+    { get; set; }
+
+    /// <summary>Source selected from the actual enhancement material's Jump list.</summary>
+    public int guideId
+    { get; set; }
+
+    /// <summary>Shop belonging to the selected slot.</summary>
+    public int buildingId
+    { get; set; } = 60002;
+
     /// <summary>Displayed owner.</summary>
     public int heroId
     { get; set; }
@@ -224,6 +236,32 @@ public sealed class UIHero : UIWidget<VMHero>
     /// <summary>Start of the current source result transition.</summary>
     private float entrance;
 
+    /// <summary>Actual equipment slot, distinct from its visual tab order.</summary>
+    private int equipmentSlot;
+
+    /// <summary>Empty armor, ring and profession-specific weapon artwork in source controller order.</summary>
+    [SerializeField]
+    private string[] emptyEquipment;
+
+    /// <summary>Source evaluation artwork by affix grade.</summary>
+    [SerializeField]
+    private string[] grades;
+
+    /// <summary>Full strength sheet centered inside the actual safe frame.</summary>
+    [SerializeField]
+    private RectTransform strengthPanel;
+
+    /// <summary>Source CommonItemBubble anchored to the selected enhancement cost.</summary>
+    [SerializeField]
+    private RectTransform ingredientPanel;
+
+    /// <summary>Source pointer aligned to the actual clicked icon.</summary>
+    [SerializeField]
+    private RectTransform ingredientArrow;
+
+    /// <summary>Displayed item identity for the bubble's source rows.</summary>
+    private int ingredient;
+
     /// <summary>Releases projection references when leaving the page.</summary>
     public override void Deactive()
     {
@@ -415,7 +453,7 @@ public sealed class UIHero : UIWidget<VMHero>
         vm.PreviewClick = button => Attributes();
         vm.PieceClick = button => PieceHint();
         vm.EquipmentClick = button => Equipment();
-        vm.SkillsClick = button => ShowSkill(button, Preview(0));
+        vm.SkillsClick = button => vm.EquipmentPage ? CloseEquipment() : ShowSkill(button, Preview(0));
         vm.Skill0Click = button => ShowSkill(button, Preview(0));
         vm.AcquiredSkill0Click = button => ShowSkill(button, Preview(0));
         vm.Skill1Click = button => ShowSkill(button, Preview(1));
@@ -440,6 +478,23 @@ public sealed class UIHero : UIWidget<VMHero>
         vm.ResultClick = button => CloseResult();
         vm.AcquiredClick = button => CloseResult();
         vm.EquipmentGo = button => Send(new ReqHeroEquipment { heroId = current.heroId });
+        vm.GearSlots = CreateEquipmentSlots();
+        vm.StrengthSlots = CreateEquipmentSlots();
+        vm.GearRows = new VList<VMHeroGearStat>();
+        vm.StrengthRows = new VList<VMHeroGearStat>();
+        vm.StrengthCosts = new VList<VMHeroGearCost>();
+        vm.OpenStrength = button => Strength(true);
+        vm.CloseStrength = button => Strength(false);
+        vm.BlurStrength = button => Strength(false);
+        vm.ConfirmStrength = button => Enhance();
+        vm.CloseIngredient = button => CloseIngredient();
+        vm.PrimarySource = button => FollowIngredient(0);
+        vm.SecondarySource = button => FollowIngredient(1);
+        vm.IngredientVisible = false;
+        vm.EquipmentPage = false;
+        vm.StrengthPage = false;
+        vm.GrowthPage = true;
+        vm.OwnedGrowth = true;
         vm.StatList = new VList<VMHeroStat>();
         vm.BubbleVisible = false;
         vm.StatsVisible = false;
@@ -549,6 +604,9 @@ public sealed class UIHero : UIWidget<VMHero>
     private bool ReturnToRoster()
     {
         ClearFeedback();
+        if (vm.EquipmentPage)
+            return CloseEquipment();
+
         current = null;
         actor.gameObject.SetActive(false);
         vm.DetailVisible = false;
@@ -600,11 +658,22 @@ public sealed class UIHero : UIWidget<VMHero>
     private void RefreshDetail()
     {
         bool owned = current.star > 0;
+        if (!owned)
+        {
+            vm.EquipmentPage = false;
+            vm.StrengthPage = false;
+            vm.GrowthPage = true;
+            vm.OwnedGrowth = true;
+        }
+
+        if (vm.EquipmentPage)
+            RefreshEquipment();
+
         int shown = owned ? current.star : current.maxStar;
         vm.DetailName = Format(TEXT_HERO_PAGE_NAME, current.name, shown);
         vm.DetailTrade = TradeName(current.profession);
         vm.DetailPower = owned ? Power(current) : Format(TEXT_HERO_PAGE_PREVIEW, shown);
-        vm.PowerVisible = !owned || current.power > 0;
+        vm.PowerVisible = !vm.EquipmentPage && (!owned || current.power > 0);
         vm.Quality = qualities[current.quality];
         vm.Background = backgrounds[current.quality];
         vm.Trade = trades[current.profession];
@@ -964,15 +1033,345 @@ public sealed class UIHero : UIWidget<VMHero>
         if (current.star == 0)
             return false;
 
-        bool equipped = !string.IsNullOrEmpty(current.equipment);
-        Modal(current.name, equipped ? vm.Stats : CommonText.Get(TEXT_HERO_PAGE_EMPTY_EQUIPMENT));
-        vm.ModalIconVisible = equipped;
-        if (equipped)
-            vm.ModalIcon = current.equipment;
-
-        vm.EquipmentVisible = true;
+        ClearFeedback();
+        vm.EquipmentPage = true;
+        vm.GrowthPage = false;
+        vm.OwnedGrowth = false;
+        vm.PowerVisible = false;
+        equipmentSlot = 1;
+        RefreshEquipment();
 
         return true;
+    }
+
+    /// <summary>Restores the owner's original growth controls.</summary>
+    /// <returns>Whether the growth tab was restored.</returns>
+    private bool CloseEquipment()
+    {
+        vm.EquipmentPage = false;
+        vm.StrengthPage = false;
+        vm.GrowthPage = true;
+        vm.OwnedGrowth = true;
+        vm.PowerVisible = current.power > 0;
+
+        return true;
+    }
+
+    /// <summary>Creates fixed tabs in controller order followed by the enlarged selection.</summary>
+    /// <returns>One model per authored child.</returns>
+    private VList<VMHeroGear> CreateEquipmentSlots()
+    {
+        var slots = new VList<VMHeroGear>();
+        foreach (int slot in new[] { 1, 0, 2 })
+            slots.Add(new VMHeroGear { SelectPiece = button => SelectEquipment(slot) });
+
+        slots.Add(new VMHeroGear { SelectPiece = button => InspectEquipment() });
+
+        return slots;
+    }
+
+    /// <summary>Reads a worn instance from the displayed owner's detached data.</summary>
+    /// <param name="slot">Original equipment type.</param>
+    /// <returns>The worn item, or null for an empty position.</returns>
+    private BlacksmithEquipment Worn(int slot)
+    {
+        return current.equipment.FirstOrDefault(item => blacksmithRecipeConfig[item.recipeId].Slot == slot);
+    }
+
+    /// <summary>Retains the previous selection when a preview tab cannot be enhanced.</summary>
+    /// <param name="slot">Original equipment type.</param>
+    /// <returns>Whether the click was handled.</returns>
+    private bool SelectEquipment(int slot)
+    {
+        var item = Worn(slot);
+        if (vm.StrengthPage && (item == null || blacksmithRecipeConfig[item.recipeId].UpgradeLib.Count == 0))
+            return ShowFeedback(CommonText.Get(TEXT_FORGE_NO_TARGET));
+
+        equipmentSlot = slot;
+        RefreshEquipment();
+
+        return true;
+    }
+
+    /// <summary>Opens the empty slot's shop or changes protection on the exact worn instance.</summary>
+    /// <returns>Whether the intent was sent.</returns>
+    private bool InspectEquipment()
+    {
+        var item = Worn(equipmentSlot);
+        if (item == null)
+        {
+            int shop = blacksmithShopConfig.Values.Single(row => row.Slot == equipmentSlot).ID;
+
+            return Send(new ReqHeroEquipment { heroId = current.heroId, buildingId = shop });
+        }
+
+        return Send(new ReqEquipmentOperation {
+            action = BlacksmithAction.Lock,
+            ids = new[] { item.id },
+            locked = item.locked,
+            level = item.level
+        });
+    }
+
+    /// <summary>Changes the strength overlay while retaining its last selected slot.</summary>
+    /// <param name="open">Whether to open the preview.</param>
+    /// <returns>Whether the controller changed.</returns>
+    private bool Strength(bool open)
+    {
+        ClearFeedback();
+        vm.StrengthPage = open;
+        if (open)
+            FitStrength();
+
+        RefreshEquipment();
+
+        return true;
+    }
+
+    /// <summary>Retains the original proportion when a short safe area would clip the close control.</summary>
+    private void FitStrength()
+    {
+        var frame = (RectTransform)strengthPanel.parent;
+        float size = Mathf.Min(1f, frame.rect.height / strengthPanel.rect.height,
+            frame.rect.width / strengthPanel.rect.width);
+        strengthPanel.localScale = Vector3.one * size;
+    }
+
+    /// <summary>Displays actual costs before submitting the exact instance and offered level.</summary>
+    /// <returns>Whether a request or a shortage message was issued.</returns>
+    private bool Enhance()
+    {
+        var item = Worn(equipmentSlot);
+        if (item == null || !vm.StrengthPreview)
+            return false;
+
+        var row = blacksmithEnhanceConfig[item.recipeId * 100 + item.level];
+        for (int index = 0; index < row.NeedItems.Count; index++)
+        {
+            int id = row.NeedItems[index];
+            current.inventory.TryGetValue(id, out long count);
+            if (count < row.NeedAmounts[index])
+                return ShowFeedback(Format(TEXT_FORGE_SHORT, CommonText.Get(blacksmithMaterialConfig[id].NameTextID)));
+        }
+
+        return Send(new ReqEquipmentOperation {
+            action = BlacksmithAction.Enhance,
+            ids = new[] { item.id },
+            level = item.level
+        });
+    }
+
+    /// <summary>Refreshes the original equipment and strength controllers after selection or commit.</summary>
+    private void RefreshEquipment()
+    {
+        var item = Worn(equipmentSlot);
+        var recipe = item == null ? null : blacksmithRecipeConfig[item.recipeId];
+        bool supports = recipe != null && recipe.UpgradeLib.Count > 0;
+        if (!supports || !current.enhancementUnlocked)
+            vm.StrengthPage = false;
+
+        var slots = vm.StrengthPage ? vm.StrengthSlots : vm.GearSlots;
+        FillEquipment(slots[0], 1, equipmentSlot == 1);
+        FillEquipment(slots[1], 0, equipmentSlot == 0);
+        FillEquipment(slots[2], 2, equipmentSlot == 2);
+        FillEquipment(slots[3], equipmentSlot, false);
+        vm.GearEmpty = item == null;
+        vm.GearDetails = item != null;
+        vm.GearName = recipe == null ? string.Empty : CommonText.Get(recipe.NameTextID);
+        vm.EnhancementAvailable = supports && current.enhancementUnlocked;
+        vm.EnhancementGate = supports && !current.enhancementUnlocked;
+        vm.EnhancementRequirement = item != null && !supports;
+        var rows = vm.StrengthPage ? vm.StrengthRows : vm.GearRows;
+        rows.Clear();
+        vm.StrengthCosts.Clear();
+        if (item == null)
+            return;
+
+        var row = blacksmithEnhanceConfig[recipe.ID * 100 + item.level];
+        bool next = blacksmithEnhanceConfig.TryGetValue(row.ID + 1, out var upgrade);
+        vm.StrengthLabel = CommonText.Get(next ? TEXT_FORGE_ENHANCE : TEXT_FORGE_MAX_BUTTON);
+        vm.StrengthName = vm.GearName;
+        vm.StrengthMax = !next;
+        vm.StrengthPreview = next;
+        vm.StrengthCurrent = "+" + item.level;
+        vm.StrengthNext = "+" + (next ? item.level + 1 : item.level);
+        if (!vm.StrengthPage)
+            AddEquipmentRow(rows, CommonText.Get(TEXT_FORGE_LEVEL), vm.StrengthCurrent);
+        else if (next)
+            FillStrengthCosts(row);
+
+        if (row.Attack > 0)
+            AddBaseRow(rows, 4100, row.Attack, upgrade?.Attack);
+        if (row.Armor > 0)
+            AddBaseRow(rows, 4107, row.Armor, upgrade?.Armor);
+
+        AddBaseRow(rows, 4101, row.Health, upgrade?.Health);
+        int index = 0;
+        foreach (int id in item.affixes)
+        {
+            var affix = blacksmithAffixPackConfig[id];
+            var attribute = blacksmithAttributeConfig[affix.AttributeID];
+            string value = attribute.Percent == 0 ? affix.AttributeValue.ToString()
+                : (affix.AttributeValue / 100.0).ToString("F2") + "%";
+            AddEquipmentRow(rows, CommonText.Get(attribute.NameTextID), value, "???", affix.UpgradeNeed);
+            index++;
+        }
+
+        int unlocked = recipe.InitLib.Count + recipe.UpgradeLevels.Count(level => item.level >= level);
+        for (; index < unlocked; index++)
+            AddEquipmentRow(rows, "--", string.Empty);
+
+        foreach (int level in recipe.UpgradeLevels.Where(level => level > item.level))
+        {
+            string text = Format(TEXT_FORGE_UNLOCK_LEVEL, level);
+            bool imminent = vm.StrengthPage && level == item.level + 1;
+            rows.Add(new VMHeroGearStat {
+                UnlockVisible = true,
+                ValueVisible = false,
+                UnlockText = imminent ? "<color=#70c210>" + text + "</color>" : text
+            });
+        }
+    }
+
+    /// <summary>Displays the source quality, occupation placeholder, lock and enhancement badges.</summary>
+    /// <param name="target">Bound slot model.</param>
+    /// <param name="slot">Original equipment type.</param>
+    /// <param name="selected">Whether to show the active tab frame.</param>
+    private void FillEquipment(VMHeroGear target, int slot, bool selected)
+    {
+        var item = Worn(slot);
+        target.SelectedVisible = selected;
+        target.FilledVisible = item != null;
+        target.LevelVisible = item != null && item.level > 0;
+        target.LockVisible = item != null && item.locked;
+        if (item == null)
+        {
+            target.PieceIcon = emptyEquipment[slot == 0 ? 0 : slot == 2 ? 1 : current.profession + 2];
+
+            return;
+        }
+
+        var recipe = blacksmithRecipeConfig[item.recipeId];
+        target.PieceIcon = recipe.IconPath;
+        target.QualityFrame = recipe.QualityFramePath;
+        target.PieceTier = Format(TEXT_HERO_PAGE_LEVEL, recipe.Tier * 10);
+        target.PieceLevel = "+" + item.level;
+        target.StarOne = recipe.Stars > 0;
+        target.StarTwo = recipe.Stars > 1;
+        target.StarThree = recipe.Stars > 2;
+    }
+
+    /// <summary>Appends one guaranteed enhancement attribute from adjacent formal rows.</summary>
+    /// <param name="rows">Active list.</param>
+    /// <param name="attribute">Original attribute key.</param>
+    /// <param name="value">Current guaranteed amount.</param>
+    /// <param name="next">Next guaranteed amount when a row exists.</param>
+    private void AddBaseRow(VList<VMHeroGearStat> rows, int attribute, int value, int? next)
+    {
+        int name = blacksmithAttributeConfig[attribute].NameTextID;
+        AddEquipmentRow(rows, CommonText.Get(name), value.ToString(), next.ToString());
+    }
+
+    /// <summary>Separates a known next base value from a random, still unknown affix result.</summary>
+    /// <param name="rows">Current attribute list.</param>
+    /// <param name="name">Localized attribute.</param>
+    /// <param name="value">Current formatted value.</param>
+    /// <param name="next">Next value or an unknown marker.</param>
+    /// <param name="grade">Visual evaluation from the source pack.</param>
+    private void AddEquipmentRow(VList<VMHeroGearStat> rows, string name, string value,
+        string next = "", int grade = -1)
+    {
+        bool preview = vm.StrengthPage && vm.StrengthPreview;
+
+        var row = new VMHeroGearStat {
+            ValueVisible = true,
+            UnlockVisible = false,
+            AttributeName = name,
+            AttributeValue = value,
+            UpgradeValue = next,
+            ArrowVisible = preview,
+            NextVisible = preview,
+            GradeVisible = grade >= 0
+        };
+
+        if (grade >= 0)
+            row.GradeIcon = grades[grade];
+
+        rows.Add(row);
+    }
+
+    /// <summary>Renders only the current level's actual inventory requirements.</summary>
+    /// <param name="level">Current enhancement row.</param>
+    private void FillStrengthCosts(Config.BlacksmithEnhance level)
+    {
+        for (int index = 0; index < level.NeedItems.Count; index++)
+        {
+            int id = level.NeedItems[index];
+            var material = blacksmithMaterialConfig[id];
+            current.inventory.TryGetValue(id, out long count);
+            int need = level.NeedAmounts[index];
+            string color = count >= need ? "#70c210" : "#fd2b2b";
+
+            var entry = new VMHeroGearCost {
+                MaterialIcon = material.FullIconPath,
+                MaterialCount = "<color=" + color + ">" + count + "</color>/" + need,
+                MissingVisible = count < need,
+                MaterialClick = button => ShowIngredient(button, material)
+            };
+
+            vm.StrengthCosts.Add(entry);
+        }
+    }
+
+    /// <summary>Anchors the original CommonItemBubble to the selected enhancement cost.</summary>
+    /// <param name="button">Actual item target.</param>
+    /// <param name="material">Ingredient with its configured source choices.</param>
+    /// <returns>Whether the current cost was displayed.</returns>
+    private bool ShowIngredient(Button button, Config.BlacksmithMaterial material)
+    {
+        ingredient = material.ID;
+        var item = homeBuildingItemConfig[ingredient];
+        current.inventory.TryGetValue(ingredient, out long count);
+        vm.IngredientName = CommonText.Get(item.NameTextID);
+        vm.IngredientDescription = CommonText.Get(item.DescriptionTextID);
+        vm.IngredientCount = Format(TEXT_HOSPITAL_ITEM_COUNT, count);
+        vm.IngredientTier = Format(TEXT_BATTLE_MAP_ITEM_LEVEL, item.Tier * 10);
+        vm.IngredientFrame = item.QualityFramePath;
+        vm.IngredientIcon = material.FullIconPath;
+        vm.PrimarySourceText = CommonText.Get(material.JumpTextIDs[0]);
+        vm.ExtraSourceVisible = material.JumpIDs.Count > 1;
+        if (vm.ExtraSourceVisible)
+            vm.SecondarySourceText = CommonText.Get(material.JumpTextIDs[1]);
+
+        vm.IngredientVisible = true;
+        ingredientPanel.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, vm.ExtraSourceVisible ? 618 : 540);
+        Anchor(button, ingredientPanel, ingredientArrow);
+
+        return true;
+    }
+
+    /// <summary>Dismisses the material bubble without affecting the preview.</summary>
+    /// <returns>Whether the bubble was dismissed.</returns>
+    private bool CloseIngredient()
+    {
+        ingredient = 0;
+        vm.IngredientVisible = false;
+
+        return true;
+    }
+
+    /// <summary>Forwards only the source belonging to the displayed material.</summary>
+    /// <param name="index">Displayed source order.</param>
+    /// <returns>Whether the selected navigation request was dispatched.</returns>
+    private bool FollowIngredient(int index)
+    {
+        var material = blacksmithMaterialConfig[ingredient];
+
+        return Send(new ReqHeroEquipment {
+            heroId = current.heroId,
+            itemId = material.ID,
+            guideId = material.JumpIDs[index]
+        });
     }
 
     /// <summary>Shows all three original attribute groups in the projected source order.</summary>

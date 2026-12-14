@@ -37,10 +37,15 @@ public sealed class HeroStat
         values[4101] = card.attributes[0];
         values[4100] = card.attributes[1];
         values[4107] = card.attributes[2];
+        var totals = card.modifiers.GroupBy(pair => Excel.blacksmithAttributeConfig[pair.Key].TypeID)
+            .ToDictionary(group => group.Key, group => group.Sum(pair => (long)pair.Value));
 
         return Excel.heroStatConfig.Values.OrderBy(row => row.Section).ThenBy(row => row.Position).Select(row =>
         {
             values.TryGetValue(row.SourceID, out long amount);
+            if (row.SourceID != 4100 && row.SourceID != 4101 && row.SourceID != 4107
+                && totals.TryGetValue(row.ID, out long extra))
+                amount += extra;
 
             var result = new HeroStat {
                 group = row.Section,
@@ -48,7 +53,7 @@ public sealed class HeroStat
                 description = Localize(row.Description),
                 icon = row.Icon,
                 value = row.DataType == 0 ? amount.ToString()
-                    : (amount / 100.0).ToString(amount % 100 == 0 ? "F0" : "F1") + "%"
+                    : (amount / 100.0).ToString("0.##") + "%"
             };
 
             return result;

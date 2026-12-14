@@ -230,6 +230,9 @@ public sealed partial class BuildingSystem : RuntimeSystem
     private void OnBuildingUpgraded(HomeBuildingUpgraded message)
     {
         OnRepairCommitted(message);
+        if (UISystem.GetSingleton().TryGetWidget<UIBlacksmith>(out _))
+            return;
+
         if (message.buildingId != 60003 && message.buildingId != 60016)
             return;
 

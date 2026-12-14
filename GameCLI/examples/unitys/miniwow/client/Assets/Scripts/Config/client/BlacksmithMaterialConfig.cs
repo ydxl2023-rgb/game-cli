@@ -25,6 +25,30 @@ namespace Config
         public string IconPath { get; private set; }
 
         /// <summary>
+        /// BuyoutPrice
+        /// </summary>
+        [JsonProperty]
+        public int BuyoutPrice { get; private set; }
+
+        /// <summary>
+        /// JumpIDs
+        /// </summary>
+        [JsonProperty]
+        public List<int> JumpIDs { get; private set; }
+
+        /// <summary>
+        /// JumpTextIDs
+        /// </summary>
+        [JsonProperty]
+        public List<int> JumpTextIDs { get; private set; }
+
+        /// <summary>
+        /// FullIconPath
+        /// </summary>
+        [JsonProperty]
+        public string FullIconPath { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (BlacksmithMaterial exists)

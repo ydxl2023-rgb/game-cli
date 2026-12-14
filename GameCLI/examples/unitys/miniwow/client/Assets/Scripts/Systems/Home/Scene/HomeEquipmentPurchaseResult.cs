@@ -91,6 +91,13 @@ public sealed class HomeEquipmentPurchaseResult : MonoBehaviour
         equipment.anchoredPosition = new Vector2(content.rectTransform.anchoredPosition.x - width + equipmentGap,
             equipment.anchoredPosition.y);
         for (int index = 0; index < stars.Length; index++)
-            stars[index].gameObject.SetActive(index < sourceStars);
+        {
+            var star = stars[index];
+            star.gameObject.SetActive(index < sourceStars);
+            var cell = (RectTransform)star.transform.parent;
+            var center = equipment.rect.width * .5f;
+            var offset = (index - sourceStars * .5f) * cell.rect.width;
+            cell.anchoredPosition = new Vector2(center + offset, cell.anchoredPosition.y);
+        }
     }
 }

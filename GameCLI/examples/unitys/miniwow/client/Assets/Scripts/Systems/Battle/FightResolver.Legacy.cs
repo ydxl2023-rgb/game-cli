@@ -81,6 +81,8 @@ public static partial class FightResolver
                 slot = 1,
                 level = attributes?.level ?? inputs.models[hero.modelId].Level,
                 star = attributes?.star,
+                attributes = attributes,
+                equipmentIds = attributes?.equipmentIds?.ToArray() ?? Array.Empty<long>(),
                 skillIds = attributes?.skillIds?.ToArray(),
                 displayHeight = inputs.models[hero.modelId].DisplayHeight,
                 isBoss = false,

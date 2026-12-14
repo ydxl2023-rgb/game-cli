@@ -44,6 +44,7 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <returns>True when the transition has been requested.</returns>
     public override bool OnActive()
     {
+        Subscribe<ReqEquipmentOperation>(OnEquipmentOperation);
         Subscribe<ReqHomeOpeningContinue>(OnOpeningContinue);
         Subscribe<ReqHomeOpeningRescue>(OnOpeningRescue);
         Subscribe<ReqHomeOpeningClaim>(OnOpeningClaim);
@@ -378,17 +379,6 @@ public sealed partial class HomeSystem : RuntimeSystem
             return;
         }
 
-        if (message.buildingId == 60003 || message.buildingId == 60016)
-        {
-            XPluginUtility.FireEvent(new SystemActive
-            {
-                id = 10014,
-                complete = new BuildingOpenRequested { buildingId = message.buildingId }
-            });
-
-            return;
-        }
-
         if (message.buildingId == 60005)
         {
             XPluginUtility.FireEvent(new SystemActive { id = 10013, complete = new GraveyardOpenRequested() });
@@ -410,9 +400,10 @@ public sealed partial class HomeSystem : RuntimeSystem
             return;
         }
 
-        if (message.buildingId == 60002)
+        if (Config.Excel.blacksmithShopConfig.ContainsKey(message.buildingId))
         {
-            XPluginUtility.FireEvent(new SystemActive { id = 10008, complete = new BlacksmithOpenRequested() });
+            XPluginUtility.FireEvent(new SystemActive { id = 10008,
+                complete = new BlacksmithOpenRequested { buildingId = message.buildingId } });
 
             return;
         }
@@ -796,7 +787,7 @@ public sealed partial class HomeSystem : RuntimeSystem
         if (message.systemId == 10008)
         {
             var runtime = GetRuntime();
-            runtime.FocusFacility(message.visible ? 60002 : 0);
+            runtime.FocusFacility(message.visible ? message.buildingId : 0);
         }
         if (message.systemId == 10014)
             GetRuntime().FocusFacility(message.visible ? message.buildingId : 0);
@@ -985,5 +976,26 @@ public sealed partial class HomeSystem : RuntimeSystem
             else
                 entry.ShowMissingGold();
         }
+    }
+
+    /// <summary>Processes explicit inventory operations from the hero, market or shop page.</summary>
+    /// <param name="message">Immutable displayed identities and terms.</param>
+    private void OnEquipmentOperation(ReqEquipmentOperation message)
+    {
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var forge = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
+        int result = home.village.ChangeEquipment(forge, message, System.DateTime.UtcNow.Ticks);
+        var ui = UISystem.GetSingleton();
+        if (message.action == BlacksmithAction.Buyback && ui.TryGetWidget<UIShop>(out var trading))
+            trading.ShowBuyback(message.ids, result);
+        if (message.action == BlacksmithAction.Supply && ui.TryGetWidget<UIBlacksmithConfirm>(out var confirm))
+            confirm.CompleteSupply(result);
+
+        if (result == 0)
+            XPluginUtility.FireEvent(new HomeVillageChanged());
+        else if (UISystem.GetSingleton().TryGetWidget<UIBlacksmith>(out var page))
+            page.ShowFeedback(result);
+        else if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var widget))
+            widget.ShowFeedback(result);
     }
 }

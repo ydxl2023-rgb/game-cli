@@ -11,6 +11,10 @@ public partial class VMBlacksmithEntry : VM
     public bool shelf
     { get; set; }
 
+    /// <summary>Original recommendation corner mark.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool suggested;
+
     /// <summary>Displays or submits title.</summary>
     [Binding(typeof(SyncText))]
     string title;

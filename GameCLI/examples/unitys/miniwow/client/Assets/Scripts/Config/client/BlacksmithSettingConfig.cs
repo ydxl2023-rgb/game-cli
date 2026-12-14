@@ -73,6 +73,42 @@ namespace Config
         public float PurchaseWaitSeconds { get; private set; }
 
         /// <summary>
+        /// MaximumItemCount
+        /// </summary>
+        [JsonProperty]
+        public int MaximumItemCount { get; private set; }
+
+        /// <summary>
+        /// EquipmentSoldInvalidTime
+        /// </summary>
+        [JsonProperty]
+        public int EquipmentSoldInvalidTime { get; private set; }
+
+        /// <summary>
+        /// EnhanceMapID
+        /// </summary>
+        [JsonProperty]
+        public int EnhanceMapID { get; private set; }
+
+        /// <summary>
+        /// AuctionMapID
+        /// </summary>
+        [JsonProperty]
+        public int AuctionMapID { get; private set; }
+
+        /// <summary>
+        /// GradeWeights
+        /// </summary>
+        [JsonProperty]
+        public List<int> GradeWeights { get; private set; }
+
+        /// <summary>
+        /// DiamondID
+        /// </summary>
+        [JsonProperty]
+        public int DiamondID { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (BlacksmithSetting exists)

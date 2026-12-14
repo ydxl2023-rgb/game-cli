@@ -91,6 +91,66 @@ namespace Config
         public string QualityFramePath { get; private set; }
 
         /// <summary>
+        /// BuildingID
+        /// </summary>
+        [JsonProperty]
+        public int BuildingID { get; private set; }
+
+        /// <summary>
+        /// PaperID
+        /// </summary>
+        [JsonProperty]
+        public int PaperID { get; private set; }
+
+        /// <summary>
+        /// AuctionPrice
+        /// </summary>
+        [JsonProperty]
+        public int AuctionPrice { get; private set; }
+
+        /// <summary>
+        /// InitLib
+        /// </summary>
+        [JsonProperty]
+        public List<int> InitLib { get; private set; }
+
+        /// <summary>
+        /// UpgradeLevels
+        /// </summary>
+        [JsonProperty]
+        public List<int> UpgradeLevels { get; private set; }
+
+        /// <summary>
+        /// UpgradeLib
+        /// </summary>
+        [JsonProperty]
+        public List<int> UpgradeLib { get; private set; }
+
+        /// <summary>
+        /// ReturnItems
+        /// </summary>
+        [JsonProperty]
+        public List<int> ReturnItems { get; private set; }
+
+        /// <summary>
+        /// ReturnAmounts
+        /// </summary>
+        [JsonProperty]
+        public List<int> ReturnAmounts { get; private set; }
+
+        /// <summary>
+        /// PaperIconPath
+        /// </summary>
+        [JsonProperty]
+        public string PaperIconPath { get; private set; }
+
+        /// <summary>
+        /// DescriptionTextID
+        /// </summary>
+        [JsonProperty]
+        public int DescriptionTextID { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (BlacksmithRecipe exists)

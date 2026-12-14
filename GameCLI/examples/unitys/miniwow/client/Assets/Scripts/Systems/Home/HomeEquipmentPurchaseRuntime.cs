@@ -77,10 +77,12 @@ public sealed class HomeEquipmentPurchaseRuntime
         var pendingTaxes = home.village.CapturePendingTaxes();
         foreach (var order in orders)
         {
-            if (!order.committed && (home.village.heroes.Find(order.heroId).health <= 0
+            var hero = home.village.heroes.Find(order.heroId);
+            if (!order.committed && (!hero || hero.health <= 0
                 || home.village.IsGraveyardVisiting(order.heroId)))
             {
-                Remove(home, order.heroId);
+                if (routes.ContainsKey(order.heroId))
+                    Remove(home, order.heroId);
                 forge.CancelPurchase(order.purchaseId);
 
                 continue;
@@ -119,6 +121,7 @@ public sealed class HomeEquipmentPurchaseRuntime
         var pendingTaxes = home.village.CapturePendingTaxes();
         foreach (var order in orders)
         {
+            var recipe = Config.Excel.blacksmithRecipeConfig[order.recipeId];
             if (!routes.TryGetValue(order.heroId, out var route))
             {
                 if (dispatches.Any(hero => hero.heroId == order.heroId && hero.phase != ExploreDispatchPhase.Home)
@@ -133,7 +136,8 @@ public sealed class HomeEquipmentPurchaseRuntime
                     ? home.village.configuration.ActorID : Config.Excel.recruitHeroConfig[order.heroId].ActorID;
                 var actor = home.FindActor(actorId);
                 var view = scene.GetPurchaseView();
-                var corners = actor ? scene.CalculateEquipmentCounterRoute(actor.position) : new Vector3[0];
+                var corners = actor ? scene.CalculateEquipmentCounterRoute(actor.position, recipe.Slot)
+                    : System.Array.Empty<Vector3>();
                 if (!actor || !view || corners.Length == 0 || !actor.FollowRoute(corners, setting.PurchaseMoveSpeed,
                     Config.Excel.exploreDispatchSettingConfig[1].WorldHeroMoveSpeed))
                 {
@@ -152,17 +156,25 @@ public sealed class HomeEquipmentPurchaseRuntime
             }
 
             var buyer = home.FindActor(route.actorId);
+            if (!buyer)
+            {
+                Remove(home, order.heroId);
+                Fail(forge, order, Config.Excel.TEXT_BLACKSMITH_COUNTER_UNAVAILABLE);
+                continue;
+            }
+
+            var title = scene.GetEquipmentTitle(recipe.BuildingID);
             if (!route.arrived && buyer.phase == ActorPhase.Waiting
                 && (buyer.position - route.destination).sqrMagnitude < .04f)
             {
                 route.arrived = true;
-                scene.FaceEquipmentCounter(buyer);
+                buyer.Face(title);
             }
             else if (route.arrived)
                 route.arrivedSeconds += elapsed;
 
             scene.GetPurchaseView().Present(order.heroId, buyer.position, !route.arrived,
-                route.arrivedSeconds, order.price);
+                route.arrivedSeconds, order.price, recipe.Slot, title);
             if (!route.arrived)
                 continue;
 

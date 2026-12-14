@@ -1,9 +1,66 @@
 using Oathx.Core;
 using Oathx.Entity;
+using System.Linq;
+using Config;
 
 /// <summary>Reports committed village observations through the existing task input contract.</summary>
 public static class VillageTaskObservations
 {
+    /// <summary>Reports only issued equipment conditions, including filters absent from the recipe table.</summary>
+    /// <param name="village">Committed village ledger and actual equipped owners.</param>
+    public static void ReportEquipment(HomeVillageEntity village)
+    {
+        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        var blacksmith = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
+        BlacksmithSave saved = null;
+        foreach (var task in tasks.GetTasks())
+        {
+            if (task.status != TaskStatus.Active)
+                continue;
+
+            var definition = task.configuration;
+            long value;
+            System.Collections.Generic.IReadOnlyDictionary<int, long> counts = null;
+            switch (definition.TaskConditionType)
+            {
+                case ETaskConditionType.HeroEquipmentLevel:
+                    value = blacksmith.CountEquippedHeroes(village, definition.Param1,
+                        definition.Param2, definition.Param3);
+                    break;
+                case ETaskConditionType.CumulativeBuildEquipmentConditionTimes:
+                case ETaskConditionType.CumulativeTradeEquipmentConditionTimes:
+                    saved ??= village.Snapshot().blacksmith;
+                    bool build = definition.TaskConditionType
+                        == ETaskConditionType.CumulativeBuildEquipmentConditionTimes;
+                    value = blacksmith.CountEquipment(build ? saved.forged : saved.sold,
+                        definition.Param1, definition.Param2, definition.Param3);
+                    break;
+                case ETaskConditionType.ForgeAnyEquipment:
+                case ETaskConditionType.BuildEquipmentTimes:
+                case ETaskConditionType.TradeEquipmentTimes:
+                    saved ??= village.Snapshot().blacksmith;
+                    counts = definition.TaskConditionType == ETaskConditionType.TradeEquipmentTimes
+                        ? saved.sold : saved.forged;
+                    value = counts.Values.Sum();
+                    break;
+                default:
+                    continue;
+            }
+
+            var observation = new TaskProgressReported {
+                taskId = definition.ID,
+                condition = definition.TaskConditionType,
+                param1 = definition.Param1,
+                param2 = definition.Param2,
+                param3 = definition.Param3,
+                value = value,
+                itemCounts = counts
+            };
+
+            XPluginUtility.FireEvent(observation);
+        }
+    }
+
     /// <summary>Replays absolute committed business observations after a transaction or restore.</summary>
     /// <param name="village">Authoritative village state.</param>
     public static void ReportProgress(HomeVillageEntity village)

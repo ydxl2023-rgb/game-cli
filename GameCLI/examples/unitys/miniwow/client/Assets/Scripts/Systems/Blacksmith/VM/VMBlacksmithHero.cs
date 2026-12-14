@@ -74,4 +74,44 @@ public partial class VMBlacksmithHero : VM
     /// <summary>Original configured equipment-quality frame for the actual recipe.</summary>
     [Binding(typeof(SyncSprite))]
     string equipmentFrame;
+
+    /// <summary>Deal page worn inspect.</summary>
+    [Binding]
+    ButtonClick wornInspect;
+
+    /// <summary>Deal page can deal.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool canDeal;
+
+    /// <summary>Deal page equipment satisfied.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool equipmentSatisfied;
+
+    /// <summary>Deal page equipment below.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool equipmentBelow;
+
+    /// <summary>Deal page worn star one.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool wornStarOne;
+
+    /// <summary>Deal page worn star two.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool wornStarTwo;
+
+    /// <summary>Deal page worn star three.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool wornStarThree;
+
+    /// <summary>Deal page worn enhanced.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool wornEnhanced;
+
+    /// <summary>Deal page deal state.</summary>
+    [Binding(typeof(SyncText))]
+    string dealState;
+
+    /// <summary>Deal page worn strength.</summary>
+    [Binding(typeof(SyncText))]
+    string wornStrength;
 }

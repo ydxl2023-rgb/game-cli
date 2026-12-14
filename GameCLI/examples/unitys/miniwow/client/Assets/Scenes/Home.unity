@@ -7432,6 +7432,43 @@ Transform:
   m_Children: []
   m_Father: {fileID: 741976721}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &98494624
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 98494625}
+  m_Layer: 0
+  m_Name: OriginalGotoBuyEquipmentBubble60003
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &98494625
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 98494624}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2079113047}
+  - {fileID: 1413239449}
+  m_Father: {fileID: 607102630}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100.5, y: 96}
+  m_Pivot: {x: 0, y: 1}
 --- !u!1 &101449448
 GameObject:
   m_ObjectHideFlags: 0
@@ -11068,6 +11105,8 @@ RectTransform:
   - {fileID: 363795953}
   - {fileID: 464632891}
   - {fileID: 826761819}
+  - {fileID: 1520705639}
+  - {fileID: 910510519}
   m_Father: {fileID: 1576069952}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
@@ -25464,6 +25503,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 491216503}
+  - component: {fileID: 491216506}
+  - component: {fileID: 491216505}
+  - component: {fileID: 491216504}
   m_Layer: 0
   m_Name: NPC_tailor
   m_TagString: Untagged
@@ -25486,6 +25528,99 @@ Transform:
   m_Children: []
   m_Father: {fileID: 761572117}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &491216504
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 491216502}
+  m_Mesh: {fileID: 0}
+--- !u!114 &491216505
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 491216502}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d247ba06193faa74d9335f5481b2b56c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skeletonDataAsset: {fileID: 11400000, guid: f45295421123a0744a285f765716fc03, type: 2}
+  initialSkinName: 
+  fixPrefabOverrideViaMeshFilter: 2
+  initialFlipX: 0
+  initialFlipY: 0
+  updateWhenInvisible: 3
+  separatorSlotNames: []
+  zSpacing: 0
+  useClipping: 1
+  immutableTriangles: 0
+  pmaVertexColors: 1
+  clearStateOnDisable: 0
+  tintBlack: 0
+  singleSubmesh: 0
+  fixDrawOrder: 0
+  addNormals: 0
+  calculateTangents: 0
+  maskInteraction: 0
+  maskMaterials:
+    materialsMaskDisabled: []
+    materialsInsideMask: []
+    materialsOutsideMask: []
+  disableRenderingOnOverride: 1
+  physicsPositionInheritanceFactor: {x: 1, y: 1}
+  physicsRotationInheritanceFactor: 1
+  physicsMovementRelativeTo: {fileID: 0}
+  updateTiming: 1
+  unscaledTime: 0
+  _animationName: idle
+  loop: 1
+  timeScale: 1
+--- !u!23 &491216506
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 491216502}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: aa8375d3afde37c42b5a1d9e8c7fa605, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &494652505
 GameObject:
   m_ObjectHideFlags: 0
@@ -25631,6 +25766,81 @@ Transform:
   m_Children: []
   m_Father: {fileID: 249717763}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &497839135
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 497839136}
+  - component: {fileID: 497839138}
+  - component: {fileID: 497839137}
+  m_Layer: 0
+  m_Name: OriginalPixels
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &497839136
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 497839135}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1413239449}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &497839137
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 497839135}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 16c4e87cbf79cd74a9889ab6c84fab2f, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 0.6666667
+--- !u!222 &497839138
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 497839135}
+  m_CullTransparentMesh: 1
 --- !u!1 &501199764
 GameObject:
   m_ObjectHideFlags: 0
@@ -26451,6 +26661,81 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 4713665448861342317, guid: 7ac77642d49a70645af56bf6ef569d14, type: 3}
   m_PrefabInstance: {fileID: 524278190}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &527342007
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 527342008}
+  - component: {fileID: 527342010}
+  - component: {fileID: 527342009}
+  m_Layer: 0
+  m_Name: OriginalPixels
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &527342008
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 527342007}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1368428600}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &527342009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 527342007}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 00aee01e02124b246ba9276a301225a5, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 0.6666667
+--- !u!222 &527342010
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 527342007}
+  m_CullTransparentMesh: 1
 --- !u!1 &530219951
 GameObject:
   m_ObjectHideFlags: 0
@@ -27705,6 +27990,42 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 589770044}
   m_Mesh: {fileID: 4300000, guid: ab365d8833e4d564791e07ce2fd983b6, type: 2}
+--- !u!1 &597740287
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 597740288}
+  m_Layer: 0
+  m_Name: n0
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &597740288
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 597740287}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 939508935}
+  m_Father: {fileID: 1223183390}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 28.5, y: -0}
+  m_SizeDelta: {x: 100.5, y: 96}
+  m_Pivot: {x: 0, y: 1}
 --- !u!1 &598577709
 GameObject:
   m_ObjectHideFlags: 0
@@ -27941,6 +28262,8 @@ RectTransform:
   - {fileID: 1333809911}
   - {fileID: 1731360757}
   - {fileID: 1576069952}
+  - {fileID: 98494625}
+  - {fileID: 1223183390}
   m_Father: {fileID: 587668655}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -27961,8 +28284,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sceneCamera: {fileID: 450782334}
-  blacksmithTitlePoint: {fileID: 2056243307}
-  bubbleTemplate: {fileID: 1832795766}
+  bubbleTemplates:
+  - {fileID: 1223183390}
+  - {fileID: 1832795766}
+  - {fileID: 98494625}
   coinTemplate: {fileID: 423687674}
   moneyTemplate: {fileID: 1333809912}
   moneyAnimation: {fileID: 7400000, guid: 1b06bd19d3abc8842a54d4d0980a8de7, type: 2}
@@ -27987,55 +28312,985 @@ MonoBehaviour:
   resultSeconds: 4
   equipment:
   - recipeId: 110001
-    icon: {fileID: 21300000, guid: 4b0057abac75e084e98226a7be925ab9, type: 3}
+    icon: {fileID: 21300000, guid: eecf061aa2f93644b842065fba3506f5, type: 3}
     qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
     tier: 1
     stars: 1
   - recipeId: 110002
-    icon: {fileID: 21300000, guid: 548cdc8e3788f4c4a84aa9e307252fd8, type: 3}
+    icon: {fileID: 21300000, guid: 3161ace7139e70b4f95febc36b698ee8, type: 3}
     qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
     tier: 1
     stars: 1
   - recipeId: 110003
-    icon: {fileID: 21300000, guid: 450212f0521dc9d4a8b87ef23fcc1015, type: 3}
+    icon: {fileID: 21300000, guid: 011ee6f5a08c47f41a8a5552015876fc, type: 3}
     qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
     tier: 1
     stars: 1
   - recipeId: 110004
-    icon: {fileID: 21300000, guid: 20d9da255a1a8b34c98a148ba32065c6, type: 3}
+    icon: {fileID: 21300000, guid: 0e86530376b3f0d43948ea0e5716c7fb, type: 3}
     qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
     tier: 1
     stars: 1
   - recipeId: 110005
-    icon: {fileID: 21300000, guid: 53a8ae527bd74994d9bd7e3779412106, type: 3}
+    icon: {fileID: 21300000, guid: ecc66c2d364018c4ba069e38aceb9e01, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 1
+    stars: 1
+  - recipeId: 110011
+    icon: {fileID: 21300000, guid: f69ae6271387f8c4993d1eaf4366a146, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 1
+    stars: 1
+  - recipeId: 110021
+    icon: {fileID: 21300000, guid: 28f1f7a1980ee694c8b0299bc663b47e, type: 3}
     qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
     tier: 1
     stars: 1
   - recipeId: 110101
-    icon: {fileID: 21300000, guid: 7db8663ef94c22c4793f94a3d3efc18f, type: 3}
+    icon: {fileID: 21300000, guid: 5d03d95a620d5b54e9cff5d04c21ea95, type: 3}
     qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
     tier: 1
     stars: 1
   - recipeId: 110102
-    icon: {fileID: 21300000, guid: 7e28186907ccfea4c85002c17ac0fb7d, type: 3}
+    icon: {fileID: 21300000, guid: 26bd6ef9780aa294a9d22861565932d0, type: 3}
     qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
     tier: 1
     stars: 1
   - recipeId: 110103
-    icon: {fileID: 21300000, guid: d281608f5f48aa84d8ff2c51956a9d61, type: 3}
+    icon: {fileID: 21300000, guid: beac9d6c20b758b44a315a0015797795, type: 3}
     qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
     tier: 1
     stars: 1
   - recipeId: 110104
-    icon: {fileID: 21300000, guid: b1865dfed78c2f34883ba27b22c7cecd, type: 3}
+    icon: {fileID: 21300000, guid: b640b3a006e6636479e753b013cc546a, type: 3}
     qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
     tier: 1
     stars: 1
   - recipeId: 110105
-    icon: {fileID: 21300000, guid: 844786dc397eb3d48855a51b8ce96fea, type: 3}
+    icon: {fileID: 21300000, guid: ce29e3db1e1989941830d184240b3560, type: 3}
     qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
     tier: 1
     stars: 1
+  - recipeId: 110111
+    icon: {fileID: 21300000, guid: 007aa538257eb924e85bb0b20f7811ac, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 1
+    stars: 1
+  - recipeId: 110121
+    icon: {fileID: 21300000, guid: cce8c81b7a3f8f042ac00c43a0593906, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 1
+    stars: 1
+  - recipeId: 110201
+    icon: {fileID: 21300000, guid: 9ef8e5debbcd13c44b1789d049a22026, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 1
+    stars: 1
+  - recipeId: 110202
+    icon: {fileID: 21300000, guid: 45ee800a7d708d34d96c42957f21af30, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 1
+    stars: 1
+  - recipeId: 110203
+    icon: {fileID: 21300000, guid: 49c65bbb4c151c547bd6311295f98473, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 1
+    stars: 1
+  - recipeId: 110204
+    icon: {fileID: 21300000, guid: 42568a670b15b4843a5299ab9460a005, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 1
+    stars: 1
+  - recipeId: 110205
+    icon: {fileID: 21300000, guid: bf9e487f20add5b44806def87661ab30, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 1
+    stars: 1
+  - recipeId: 110211
+    icon: {fileID: 21300000, guid: 9b9ade0b6e8e76d44aea29029fa1e287, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 1
+    stars: 1
+  - recipeId: 110221
+    icon: {fileID: 21300000, guid: 75b047f9a7af47c489ed82358ed94994, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 1
+    stars: 1
+  - recipeId: 110301
+    icon: {fileID: 21300000, guid: c294f62687fd0c74c9d6591caba4cf4e, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 1
+    stars: 2
+  - recipeId: 110302
+    icon: {fileID: 21300000, guid: 5c2c2c67bc4538e4f9768e93ec96f0fe, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 1
+    stars: 2
+  - recipeId: 110303
+    icon: {fileID: 21300000, guid: d029c97259ea4394e88d59717574e250, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 1
+    stars: 2
+  - recipeId: 110304
+    icon: {fileID: 21300000, guid: 1e7baa2bd0093764c8279845e5b7f6bb, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 1
+    stars: 2
+  - recipeId: 110305
+    icon: {fileID: 21300000, guid: ac2228084ad8a2044ba762dbfa3bf4d7, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 1
+    stars: 2
+  - recipeId: 110311
+    icon: {fileID: 21300000, guid: ba58deb621ee5054381e2ba2c722156b, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 1
+    stars: 2
+  - recipeId: 110321
+    icon: {fileID: 21300000, guid: 177b38455f3879242b7b7fa0be27a7d8, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 1
+    stars: 2
+  - recipeId: 210001
+    icon: {fileID: 21300000, guid: 73ec0eac788454a46a7afd97cee9969f, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 2
+    stars: 1
+  - recipeId: 210002
+    icon: {fileID: 21300000, guid: f21f867a80245e5449c9d6c003b9ed31, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 2
+    stars: 1
+  - recipeId: 210003
+    icon: {fileID: 21300000, guid: b60ef9d60974d32409862960148b371a, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 2
+    stars: 1
+  - recipeId: 210004
+    icon: {fileID: 21300000, guid: 871f7676b0b44604caf901e754381b82, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 2
+    stars: 1
+  - recipeId: 210005
+    icon: {fileID: 21300000, guid: 5878e38a96441f942b3fa944eb811a72, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 2
+    stars: 1
+  - recipeId: 210011
+    icon: {fileID: 21300000, guid: 86ea72e88318c5145a627ab808c5b043, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 2
+    stars: 1
+  - recipeId: 210021
+    icon: {fileID: 21300000, guid: ca29be662d8ee754ca061bd5dc79ebc6, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 2
+    stars: 1
+  - recipeId: 210101
+    icon: {fileID: 21300000, guid: 5815d32a907f90d4ba6d2d76cf2a4af4, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 2
+    stars: 1
+  - recipeId: 210102
+    icon: {fileID: 21300000, guid: ad1387050293f274094b5e6ab834bf47, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 2
+    stars: 1
+  - recipeId: 210103
+    icon: {fileID: 21300000, guid: 5ab4760e512b69248b79bde3cbd73912, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 2
+    stars: 1
+  - recipeId: 210104
+    icon: {fileID: 21300000, guid: 450140102762e224fb6016d517425377, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 2
+    stars: 1
+  - recipeId: 210105
+    icon: {fileID: 21300000, guid: 15d6f6bc45ef17b4f8603a968c6450b3, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 2
+    stars: 1
+  - recipeId: 210111
+    icon: {fileID: 21300000, guid: 7550ee5f3ea857140bb8b2dd09b910e1, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 2
+    stars: 1
+  - recipeId: 210121
+    icon: {fileID: 21300000, guid: c78b4b75d9ef6a04f96b0579b034c6ae, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 2
+    stars: 1
+  - recipeId: 210201
+    icon: {fileID: 21300000, guid: c1b265fa92e3c9b41988c34561e48b0c, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 2
+    stars: 1
+  - recipeId: 210202
+    icon: {fileID: 21300000, guid: 560ee17a130f15442b04329ebd986adc, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 2
+    stars: 1
+  - recipeId: 210203
+    icon: {fileID: 21300000, guid: d2c4758356e883e4abf9559bee1ecd2f, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 2
+    stars: 1
+  - recipeId: 210204
+    icon: {fileID: 21300000, guid: 61f3404029970444cba99447689b9cc9, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 2
+    stars: 1
+  - recipeId: 210205
+    icon: {fileID: 21300000, guid: a827a041dd57a684e88ae12e74a8f300, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 2
+    stars: 1
+  - recipeId: 210211
+    icon: {fileID: 21300000, guid: 05f760624c9273f42bbfc43633408b49, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 2
+    stars: 1
+  - recipeId: 210221
+    icon: {fileID: 21300000, guid: 888cc651268c56946852e759c4381ac9, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 2
+    stars: 1
+  - recipeId: 210301
+    icon: {fileID: 21300000, guid: ec958e6453f6d4349ae8f6533a6f8a38, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 2
+    stars: 2
+  - recipeId: 210302
+    icon: {fileID: 21300000, guid: 4b158bd8121585c40884fd3566e34e2a, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 2
+    stars: 2
+  - recipeId: 210303
+    icon: {fileID: 21300000, guid: 4ce1febf60eb36449ade0b3a4e27da0b, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 2
+    stars: 2
+  - recipeId: 210304
+    icon: {fileID: 21300000, guid: fcbaa122a5eb4a047805fb67fb9c78be, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 2
+    stars: 2
+  - recipeId: 210305
+    icon: {fileID: 21300000, guid: c6faa5a35c9df68459ead9b823942020, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 2
+    stars: 2
+  - recipeId: 210311
+    icon: {fileID: 21300000, guid: 8b47359c6547b294b9c6322a78627df9, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 2
+    stars: 2
+  - recipeId: 210321
+    icon: {fileID: 21300000, guid: 09988dbfc01554548bbce632ae1604f8, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 2
+    stars: 2
+  - recipeId: 310001
+    icon: {fileID: 21300000, guid: 3dfae14c294ece84a8668aa883663501, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 3
+    stars: 1
+  - recipeId: 310002
+    icon: {fileID: 21300000, guid: a0ce6903548e87c498e9a22928ef7b6a, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 3
+    stars: 1
+  - recipeId: 310003
+    icon: {fileID: 21300000, guid: 79e44b3581105fe43b4b965b4582dce3, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 3
+    stars: 1
+  - recipeId: 310004
+    icon: {fileID: 21300000, guid: 01212a2d387c76c44a50370bb665c4c0, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 3
+    stars: 1
+  - recipeId: 310005
+    icon: {fileID: 21300000, guid: 8dcd9433aaea8384a90b63669950f82a, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 3
+    stars: 1
+  - recipeId: 310011
+    icon: {fileID: 21300000, guid: a77bac491c1b47c43aaa75da749e2b92, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 3
+    stars: 1
+  - recipeId: 310021
+    icon: {fileID: 21300000, guid: 817897d98ddb6054a84f9f376e34678a, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 3
+    stars: 1
+  - recipeId: 310101
+    icon: {fileID: 21300000, guid: c1f08d767df2d5d4cb8a12e46f3bb50e, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 3
+    stars: 1
+  - recipeId: 310102
+    icon: {fileID: 21300000, guid: 433891975675e9e4d8dc125799e44253, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 3
+    stars: 1
+  - recipeId: 310103
+    icon: {fileID: 21300000, guid: 86c9471fa16be7f4ebfe80602c3b499d, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 3
+    stars: 1
+  - recipeId: 310104
+    icon: {fileID: 21300000, guid: 0cc139956f7221042b0d7be72e8856c2, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 3
+    stars: 1
+  - recipeId: 310105
+    icon: {fileID: 21300000, guid: 4da63608ec3b67a40a17f8ec6c34cb0c, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 3
+    stars: 1
+  - recipeId: 310111
+    icon: {fileID: 21300000, guid: e1d029cc6d51db04086907ea8b15beb4, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 3
+    stars: 1
+  - recipeId: 310121
+    icon: {fileID: 21300000, guid: a22079f79436b554a9997dc7b61ff7f9, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 3
+    stars: 1
+  - recipeId: 310201
+    icon: {fileID: 21300000, guid: 84355c0a727110e479428d776bf42d6d, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 3
+    stars: 1
+  - recipeId: 310202
+    icon: {fileID: 21300000, guid: b9288e11fa546574b9cf90a84f86e40b, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 3
+    stars: 1
+  - recipeId: 310203
+    icon: {fileID: 21300000, guid: 364077f64b1580344adafdea685fdc37, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 3
+    stars: 1
+  - recipeId: 310204
+    icon: {fileID: 21300000, guid: ffd62a7e98e23514a8f49c57d67aca4e, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 3
+    stars: 1
+  - recipeId: 310205
+    icon: {fileID: 21300000, guid: fe0ed4d8991d0a4459bb18dbc5a2ec92, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 3
+    stars: 1
+  - recipeId: 310211
+    icon: {fileID: 21300000, guid: ab7b97bee94cc2045b5f14b544ae46fc, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 3
+    stars: 1
+  - recipeId: 310221
+    icon: {fileID: 21300000, guid: 908263cbc2a2cb74eba0bbef544e999c, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 3
+    stars: 1
+  - recipeId: 310301
+    icon: {fileID: 21300000, guid: 9e1dee5469b094e40b94012c8341717e, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 3
+    stars: 2
+  - recipeId: 310302
+    icon: {fileID: 21300000, guid: 200f6bdba8eebbd4d839a23eff64c246, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 3
+    stars: 2
+  - recipeId: 310303
+    icon: {fileID: 21300000, guid: aa7d389ca62f5414aa8c9faa6f3332ff, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 3
+    stars: 2
+  - recipeId: 310304
+    icon: {fileID: 21300000, guid: 3193ff924a1b05e4ca1421d0c826f75b, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 3
+    stars: 2
+  - recipeId: 310305
+    icon: {fileID: 21300000, guid: 12ad6c34af90c0d4095648b39e1196e7, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 3
+    stars: 2
+  - recipeId: 310311
+    icon: {fileID: 21300000, guid: 76195b951daa0b74095e88a29bd6b677, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 3
+    stars: 2
+  - recipeId: 310321
+    icon: {fileID: 21300000, guid: 75fa77074db96b54ca00b92d009e4e58, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 3
+    stars: 2
+  - recipeId: 310401
+    icon: {fileID: 21300000, guid: 701c05e41da61fe4fb29ac3c74cd671f, type: 3}
+    qualityFrame: {fileID: 21300000, guid: ee6a907b821e3d44a93593d13e7a5a79, type: 3}
+    tier: 3
+    stars: 3
+  - recipeId: 310402
+    icon: {fileID: 21300000, guid: 60b0d39657e6d7f4e93342653f24769f, type: 3}
+    qualityFrame: {fileID: 21300000, guid: ee6a907b821e3d44a93593d13e7a5a79, type: 3}
+    tier: 3
+    stars: 3
+  - recipeId: 310403
+    icon: {fileID: 21300000, guid: 71b6749d5c4c3ff44b16439221d78bb1, type: 3}
+    qualityFrame: {fileID: 21300000, guid: ee6a907b821e3d44a93593d13e7a5a79, type: 3}
+    tier: 3
+    stars: 3
+  - recipeId: 310404
+    icon: {fileID: 21300000, guid: e58ff9a23235d464db8ef77d42597d90, type: 3}
+    qualityFrame: {fileID: 21300000, guid: ee6a907b821e3d44a93593d13e7a5a79, type: 3}
+    tier: 3
+    stars: 3
+  - recipeId: 310405
+    icon: {fileID: 21300000, guid: 692c8ca06766d404a80bf2ecaaf607c4, type: 3}
+    qualityFrame: {fileID: 21300000, guid: ee6a907b821e3d44a93593d13e7a5a79, type: 3}
+    tier: 3
+    stars: 3
+  - recipeId: 310411
+    icon: {fileID: 21300000, guid: 46435f76e574666479972a546c36a825, type: 3}
+    qualityFrame: {fileID: 21300000, guid: ee6a907b821e3d44a93593d13e7a5a79, type: 3}
+    tier: 3
+    stars: 3
+  - recipeId: 310421
+    icon: {fileID: 21300000, guid: e4b7d78bd6867ae4aa8d38804faf82da, type: 3}
+    qualityFrame: {fileID: 21300000, guid: ee6a907b821e3d44a93593d13e7a5a79, type: 3}
+    tier: 3
+    stars: 3
+  - recipeId: 410001
+    icon: {fileID: 21300000, guid: 50601937f3f102041a4475e394f1d375, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 4
+    stars: 1
+  - recipeId: 410002
+    icon: {fileID: 21300000, guid: 0bc37a18d1d3d9644a882b5c7e2c8b7f, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 4
+    stars: 1
+  - recipeId: 410003
+    icon: {fileID: 21300000, guid: a75e4caf5fb49784a89c6610e64e1a67, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 4
+    stars: 1
+  - recipeId: 410004
+    icon: {fileID: 21300000, guid: 5b6d781ce9d127f48b8d48fe9ae89724, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 4
+    stars: 1
+  - recipeId: 410005
+    icon: {fileID: 21300000, guid: 44ef0be3df66d144aafd4c60ba261698, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 4
+    stars: 1
+  - recipeId: 410011
+    icon: {fileID: 21300000, guid: be337b6cccf624545bc94b22db2edfb3, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 4
+    stars: 1
+  - recipeId: 410021
+    icon: {fileID: 21300000, guid: b2366a0a773e1bc47854ba3e7fb0f1e7, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 4
+    stars: 1
+  - recipeId: 410101
+    icon: {fileID: 21300000, guid: 555b45a168c02414d86753c3dfa29f1b, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 4
+    stars: 1
+  - recipeId: 410102
+    icon: {fileID: 21300000, guid: c977b58f9e0dc49418f448470afbbfd5, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 4
+    stars: 1
+  - recipeId: 410103
+    icon: {fileID: 21300000, guid: 54f7ab20fa07f6043bd092fa7cf66cfa, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 4
+    stars: 1
+  - recipeId: 410104
+    icon: {fileID: 21300000, guid: 54f459b377aac97498c99c23b27e5a74, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 4
+    stars: 1
+  - recipeId: 410105
+    icon: {fileID: 21300000, guid: 5a0b2804283ab7f478f77f5db1041f08, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 4
+    stars: 1
+  - recipeId: 410111
+    icon: {fileID: 21300000, guid: 1586db35f9062b544a30e3625e0690d0, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 4
+    stars: 1
+  - recipeId: 410121
+    icon: {fileID: 21300000, guid: 181c69241fa75454289b6c6b24a327b4, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 4
+    stars: 1
+  - recipeId: 410201
+    icon: {fileID: 21300000, guid: 3a9841590a8c87447933e49fbfcf1c2c, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 4
+    stars: 1
+  - recipeId: 410202
+    icon: {fileID: 21300000, guid: 75d4ea9712f4a054b88609c915883ef7, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 4
+    stars: 1
+  - recipeId: 410203
+    icon: {fileID: 21300000, guid: 702a407135b59ea4c8b0ccedee876795, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 4
+    stars: 1
+  - recipeId: 410204
+    icon: {fileID: 21300000, guid: b1f3e0fd16d5860468b51d724543cb38, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 4
+    stars: 1
+  - recipeId: 410205
+    icon: {fileID: 21300000, guid: 6f8aa85c38a2cdd41b7ccdfd939a8292, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 4
+    stars: 1
+  - recipeId: 410211
+    icon: {fileID: 21300000, guid: f89e1026639616149a1d349578654c7e, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 4
+    stars: 1
+  - recipeId: 410221
+    icon: {fileID: 21300000, guid: a05673e1425c5c342bf555c4978424ee, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 4
+    stars: 1
+  - recipeId: 410301
+    icon: {fileID: 21300000, guid: 72f6a24fcfee47a4289e1ae2e12c8293, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 4
+    stars: 2
+  - recipeId: 410302
+    icon: {fileID: 21300000, guid: e848abdfc17564c4a84f7353127f0358, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 4
+    stars: 2
+  - recipeId: 410303
+    icon: {fileID: 21300000, guid: 5d1d3b8eb1bafe042b9c4f89bfa4361f, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 4
+    stars: 2
+  - recipeId: 410304
+    icon: {fileID: 21300000, guid: 751be3081371acd458540f8887e09f65, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 4
+    stars: 2
+  - recipeId: 410305
+    icon: {fileID: 21300000, guid: ca18326143292374daf44abb8fff8721, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 4
+    stars: 2
+  - recipeId: 410311
+    icon: {fileID: 21300000, guid: d83ba8922809f7842815de4246849340, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 4
+    stars: 2
+  - recipeId: 410321
+    icon: {fileID: 21300000, guid: d46107977c3127948ae545c97cf7e2ea, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 4
+    stars: 2
+  - recipeId: 410401
+    icon: {fileID: 21300000, guid: e2347b3a942877249adf575bf2d4d48a, type: 3}
+    qualityFrame: {fileID: 21300000, guid: ee6a907b821e3d44a93593d13e7a5a79, type: 3}
+    tier: 4
+    stars: 3
+  - recipeId: 410402
+    icon: {fileID: 21300000, guid: e210475e735d12341b7f287be388fd58, type: 3}
+    qualityFrame: {fileID: 21300000, guid: ee6a907b821e3d44a93593d13e7a5a79, type: 3}
+    tier: 4
+    stars: 3
+  - recipeId: 410403
+    icon: {fileID: 21300000, guid: 67e074241e4145441ac096b489f27795, type: 3}
+    qualityFrame: {fileID: 21300000, guid: ee6a907b821e3d44a93593d13e7a5a79, type: 3}
+    tier: 4
+    stars: 3
+  - recipeId: 410404
+    icon: {fileID: 21300000, guid: 471e096d1ca98dc45912dfd494e593d8, type: 3}
+    qualityFrame: {fileID: 21300000, guid: ee6a907b821e3d44a93593d13e7a5a79, type: 3}
+    tier: 4
+    stars: 3
+  - recipeId: 410405
+    icon: {fileID: 21300000, guid: 3e8d1f5b1d61b1140b8aaf0a7895409c, type: 3}
+    qualityFrame: {fileID: 21300000, guid: ee6a907b821e3d44a93593d13e7a5a79, type: 3}
+    tier: 4
+    stars: 3
+  - recipeId: 410411
+    icon: {fileID: 21300000, guid: a02a0b5f46743e748b70df0f6621d61c, type: 3}
+    qualityFrame: {fileID: 21300000, guid: ee6a907b821e3d44a93593d13e7a5a79, type: 3}
+    tier: 4
+    stars: 3
+  - recipeId: 410421
+    icon: {fileID: 21300000, guid: 5d60d1356892f6c469a12b98153122da, type: 3}
+    qualityFrame: {fileID: 21300000, guid: ee6a907b821e3d44a93593d13e7a5a79, type: 3}
+    tier: 4
+    stars: 3
+  - recipeId: 510001
+    icon: {fileID: 21300000, guid: 004311702b1491143b1f70df5cdf5906, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 5
+    stars: 1
+  - recipeId: 510002
+    icon: {fileID: 21300000, guid: 3a8f9bc737fe6e74784c57a74c168197, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 5
+    stars: 1
+  - recipeId: 510003
+    icon: {fileID: 21300000, guid: 5cce6174647d5744c99db1f5a1ce01b5, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 5
+    stars: 1
+  - recipeId: 510004
+    icon: {fileID: 21300000, guid: e2a2e2c579cc482429e01840be2a4906, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 5
+    stars: 1
+  - recipeId: 510005
+    icon: {fileID: 21300000, guid: 8355ad205559fd04b9fa64d82d968c5e, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 5
+    stars: 1
+  - recipeId: 510011
+    icon: {fileID: 21300000, guid: 78f1b87c3afc3cb4f9658ed3805e75d1, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 5
+    stars: 1
+  - recipeId: 510021
+    icon: {fileID: 21300000, guid: a84171daa41fe0149b991e303632d8b2, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 5
+    stars: 1
+  - recipeId: 510101
+    icon: {fileID: 21300000, guid: 4217a90c9884b7d4e88bb343ecd15c0d, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 5
+    stars: 1
+  - recipeId: 510102
+    icon: {fileID: 21300000, guid: 653a725b2dcb7fb4099c494073a24ab8, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 5
+    stars: 1
+  - recipeId: 510103
+    icon: {fileID: 21300000, guid: 179201b7d0b1bfd488189088d6fb7c46, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 5
+    stars: 1
+  - recipeId: 510104
+    icon: {fileID: 21300000, guid: a1df4ec7feac1f2498b25c8eda86a16a, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 5
+    stars: 1
+  - recipeId: 510105
+    icon: {fileID: 21300000, guid: 9c22bb203d9622f4d83d5f12f5a5e902, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 5
+    stars: 1
+  - recipeId: 510111
+    icon: {fileID: 21300000, guid: 84802e064f0138247b81f9e60691434a, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 5
+    stars: 1
+  - recipeId: 510121
+    icon: {fileID: 21300000, guid: 793ca45b552d853489f221abcef62990, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 5
+    stars: 1
+  - recipeId: 510201
+    icon: {fileID: 21300000, guid: 2aef7acdf51d6a2408b0875be6ad6f2b, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 5
+    stars: 1
+  - recipeId: 510202
+    icon: {fileID: 21300000, guid: e8dd046c78840a347a5454b2ebf7e634, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 5
+    stars: 1
+  - recipeId: 510203
+    icon: {fileID: 21300000, guid: fbffcdcbe8b03274b9e76d273c5294a5, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 5
+    stars: 1
+  - recipeId: 510204
+    icon: {fileID: 21300000, guid: ed7d7ede43edf2b469961dd5bfaba1ba, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 5
+    stars: 1
+  - recipeId: 510205
+    icon: {fileID: 21300000, guid: 7db91c12be8345e4490b4cbf27337c1b, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 5
+    stars: 1
+  - recipeId: 510211
+    icon: {fileID: 21300000, guid: 9f9cb55fc7c70604b935acd9e726881a, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 5
+    stars: 1
+  - recipeId: 510221
+    icon: {fileID: 21300000, guid: 61e71b82e2a096e4b9527ffc614be0a3, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 5
+    stars: 1
+  - recipeId: 510301
+    icon: {fileID: 21300000, guid: 7d1b3abd5333fea4cab639893ba15362, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 5
+    stars: 2
+  - recipeId: 510302
+    icon: {fileID: 21300000, guid: 6999570a719aee547b22569fd73b949b, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 5
+    stars: 2
+  - recipeId: 510303
+    icon: {fileID: 21300000, guid: 7f3775305fa254149a17011832a0cf1c, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 5
+    stars: 2
+  - recipeId: 510304
+    icon: {fileID: 21300000, guid: ae9db4ae174017d488067cc484e07c82, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 5
+    stars: 2
+  - recipeId: 510305
+    icon: {fileID: 21300000, guid: 89499a182911f954087b551e638adad6, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 5
+    stars: 2
+  - recipeId: 510311
+    icon: {fileID: 21300000, guid: b57e807928d9c30499208edf45e19950, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 5
+    stars: 2
+  - recipeId: 510321
+    icon: {fileID: 21300000, guid: 83321b05185520a4e90e538f9c78cc52, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 5
+    stars: 2
+  - recipeId: 510401
+    icon: {fileID: 21300000, guid: 1ef79d755dcba7e488ef71172b179037, type: 3}
+    qualityFrame: {fileID: 21300000, guid: ee6a907b821e3d44a93593d13e7a5a79, type: 3}
+    tier: 5
+    stars: 3
+  - recipeId: 510402
+    icon: {fileID: 21300000, guid: 7bee278aa0f4991409b3e5a0f6bfe9dc, type: 3}
+    qualityFrame: {fileID: 21300000, guid: ee6a907b821e3d44a93593d13e7a5a79, type: 3}
+    tier: 5
+    stars: 3
+  - recipeId: 510403
+    icon: {fileID: 21300000, guid: 67bbf1a5534844a4983299f4611a78ed, type: 3}
+    qualityFrame: {fileID: 21300000, guid: ee6a907b821e3d44a93593d13e7a5a79, type: 3}
+    tier: 5
+    stars: 3
+  - recipeId: 510404
+    icon: {fileID: 21300000, guid: a5a72eb87a7d4cf4f8cfcf009d84ab21, type: 3}
+    qualityFrame: {fileID: 21300000, guid: ee6a907b821e3d44a93593d13e7a5a79, type: 3}
+    tier: 5
+    stars: 3
+  - recipeId: 510405
+    icon: {fileID: 21300000, guid: ee8594f779eddd34aacc3639e0a7aa5c, type: 3}
+    qualityFrame: {fileID: 21300000, guid: ee6a907b821e3d44a93593d13e7a5a79, type: 3}
+    tier: 5
+    stars: 3
+  - recipeId: 510411
+    icon: {fileID: 21300000, guid: c9484569dd84baa4e8e6935ff5a6a58b, type: 3}
+    qualityFrame: {fileID: 21300000, guid: ee6a907b821e3d44a93593d13e7a5a79, type: 3}
+    tier: 5
+    stars: 3
+  - recipeId: 510421
+    icon: {fileID: 21300000, guid: b683cd37d3613b54fad423fe6d8b3f18, type: 3}
+    qualityFrame: {fileID: 21300000, guid: ee6a907b821e3d44a93593d13e7a5a79, type: 3}
+    tier: 5
+    stars: 3
+  - recipeId: 520001
+    icon: {fileID: 21300000, guid: b8170d15cf7fc754ea293abb5ab48e67, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 6
+    stars: 1
+  - recipeId: 520002
+    icon: {fileID: 21300000, guid: f996057eb70248a4894e201c43232baa, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 6
+    stars: 1
+  - recipeId: 520003
+    icon: {fileID: 21300000, guid: 9a26a00c70f49694f9ab2db75f87f6c6, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 6
+    stars: 1
+  - recipeId: 520004
+    icon: {fileID: 21300000, guid: 0ed8d02ba25a5324094b3288ea0bd1ba, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 6
+    stars: 1
+  - recipeId: 520005
+    icon: {fileID: 21300000, guid: 05842691905c43f468f5db105a0eee58, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 6
+    stars: 1
+  - recipeId: 520011
+    icon: {fileID: 21300000, guid: 126b9b1ad44907f4998773e46e0a6b96, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 6
+    stars: 1
+  - recipeId: 520021
+    icon: {fileID: 21300000, guid: bee01acf17e679345bb8e8f8abb68263, type: 3}
+    qualityFrame: {fileID: 21300000, guid: d0e3d16c6f7880b48ab606a6ba4f4ecc, type: 3}
+    tier: 6
+    stars: 1
+  - recipeId: 520101
+    icon: {fileID: 21300000, guid: f792c01b46db85b42b86b48c5b102a58, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 6
+    stars: 1
+  - recipeId: 520102
+    icon: {fileID: 21300000, guid: 15297da7c898eb74b910639b576727f8, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 6
+    stars: 1
+  - recipeId: 520103
+    icon: {fileID: 21300000, guid: db921559d14f13b42af52877d0da0dc0, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 6
+    stars: 1
+  - recipeId: 520104
+    icon: {fileID: 21300000, guid: 88013129075e8a74eaa1a126b379a832, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 6
+    stars: 1
+  - recipeId: 520105
+    icon: {fileID: 21300000, guid: f8a9cb94d482cd94b8bc19cf538a06c6, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 6
+    stars: 1
+  - recipeId: 520111
+    icon: {fileID: 21300000, guid: a3a24e1df6e995941a50fc82164d608c, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 6
+    stars: 1
+  - recipeId: 520121
+    icon: {fileID: 21300000, guid: 2da5f77ff71717f4d8c14f43916e4086, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 8d7bbdeea9914e647a4265680422fa95, type: 3}
+    tier: 6
+    stars: 1
+  - recipeId: 520201
+    icon: {fileID: 21300000, guid: 8a6afe3b86a42b94e8ac07db7587cb93, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 6
+    stars: 1
+  - recipeId: 520202
+    icon: {fileID: 21300000, guid: ab3c2a04e4b00bf4ca067524e4a6c34f, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 6
+    stars: 1
+  - recipeId: 520203
+    icon: {fileID: 21300000, guid: 71f5769b64d3c474281cfc456c6f43b4, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 6
+    stars: 1
+  - recipeId: 520204
+    icon: {fileID: 21300000, guid: e39f25f8627d1d1409cda98d5a6ffd8a, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 6
+    stars: 1
+  - recipeId: 520205
+    icon: {fileID: 21300000, guid: 101b880a16e1a6942b4aec6be04f1714, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 6
+    stars: 1
+  - recipeId: 520211
+    icon: {fileID: 21300000, guid: aa14ec39dd8e2f14e8d0d6e974ab1acd, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 6
+    stars: 1
+  - recipeId: 520221
+    icon: {fileID: 21300000, guid: f554d7d797732f346b3d6f0e985a6e99, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 243194390e37b2b429675674e68c97be, type: 3}
+    tier: 6
+    stars: 1
+  - recipeId: 520301
+    icon: {fileID: 21300000, guid: f3af3701125bf8e4697c036e97b74eb1, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 6
+    stars: 2
+  - recipeId: 520302
+    icon: {fileID: 21300000, guid: 3b11bc5d01b1be54baaa039b1764b0b1, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 6
+    stars: 2
+  - recipeId: 520303
+    icon: {fileID: 21300000, guid: 84f809b79b1c7934cbd9984dee85cf50, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 6
+    stars: 2
+  - recipeId: 520304
+    icon: {fileID: 21300000, guid: add9dd94b96eb6f4f9f7a7800251b351, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 6
+    stars: 2
+  - recipeId: 520305
+    icon: {fileID: 21300000, guid: 378cea845e8f2e94ca10e7d699727deb, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 6
+    stars: 2
+  - recipeId: 520311
+    icon: {fileID: 21300000, guid: 6209b41cb73dca040bbdca915d390bfc, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 6
+    stars: 2
+  - recipeId: 520321
+    icon: {fileID: 21300000, guid: 78c00ea21f34c7e4c9b8317b7b12e099, type: 3}
+    qualityFrame: {fileID: 21300000, guid: 1b63f40cb44654e4d9e2effe9d851870, type: 3}
+    tier: 6
+    stars: 2
+  - recipeId: 520401
+    icon: {fileID: 21300000, guid: 38b1c8ac80225c94eaaacc24090a4548, type: 3}
+    qualityFrame: {fileID: 21300000, guid: ee6a907b821e3d44a93593d13e7a5a79, type: 3}
+    tier: 6
+    stars: 3
+  - recipeId: 520402
+    icon: {fileID: 21300000, guid: a0675763b24fa554e9ec80b660f5755d, type: 3}
+    qualityFrame: {fileID: 21300000, guid: ee6a907b821e3d44a93593d13e7a5a79, type: 3}
+    tier: 6
+    stars: 3
+  - recipeId: 520403
+    icon: {fileID: 21300000, guid: c6e67e3be67a5004e970f42c03981abf, type: 3}
+    qualityFrame: {fileID: 21300000, guid: ee6a907b821e3d44a93593d13e7a5a79, type: 3}
+    tier: 6
+    stars: 3
+  - recipeId: 520404
+    icon: {fileID: 21300000, guid: c86dff7dfb440e84489d20f9762ce607, type: 3}
+    qualityFrame: {fileID: 21300000, guid: ee6a907b821e3d44a93593d13e7a5a79, type: 3}
+    tier: 6
+    stars: 3
+  - recipeId: 520405
+    icon: {fileID: 21300000, guid: c12d2651725226344b867a50a3bce2c2, type: 3}
+    qualityFrame: {fileID: 21300000, guid: ee6a907b821e3d44a93593d13e7a5a79, type: 3}
+    tier: 6
+    stars: 3
+  - recipeId: 520411
+    icon: {fileID: 21300000, guid: 040aeb35dc6c47d448be1440fe4192f5, type: 3}
+    qualityFrame: {fileID: 21300000, guid: ee6a907b821e3d44a93593d13e7a5a79, type: 3}
+    tier: 6
+    stars: 3
+  - recipeId: 520421
+    icon: {fileID: 21300000, guid: defab23f65755364bad81045c38e37c3, type: 3}
+    qualityFrame: {fileID: 21300000, guid: ee6a907b821e3d44a93593d13e7a5a79, type: 3}
+    tier: 6
+    stars: 3
 --- !u!225 &607102632
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -34795,6 +36050,81 @@ Transform:
   - {fileID: 134385324}
   m_Father: {fileID: 2043416552}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &676156967
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 676156968}
+  - component: {fileID: 676156970}
+  - component: {fileID: 676156969}
+  m_Layer: 0
+  m_Name: OriginalPixels
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &676156968
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 676156967}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1520705639}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &676156969
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 676156967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 1ce0f9d7d63fa3641b11ff1a16694205, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 0.6666667
+--- !u!222 &676156970
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 676156967}
+  m_CullTransparentMesh: 1
 --- !u!1 &677542784
 GameObject:
   m_ObjectHideFlags: 0
@@ -50308,6 +51638,81 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 858716294}
   m_Mesh: {fileID: 4300000, guid: 9ec4d037acc9cc247b2951d85cf6c1d0, type: 2}
+--- !u!1 &859882001
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 859882002}
+  - component: {fileID: 859882004}
+  - component: {fileID: 859882003}
+  m_Layer: 0
+  m_Name: OriginalPixels
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &859882002
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 859882001}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 910510519}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &859882003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 859882001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 1ce0f9d7d63fa3641b11ff1a16694205, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 0.6666667
+--- !u!222 &859882004
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 859882001}
+  m_CullTransparentMesh: 1
 --- !u!1 &860088364
 GameObject:
   m_ObjectHideFlags: 0
@@ -52286,6 +53691,42 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1180114650}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &910510518
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 910510519}
+  m_Layer: 0
+  m_Name: OriginalEquipmentStar(Clone)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &910510519
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 910510518}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 859882002}
+  m_Father: {fileID: 206451054}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 90, y: -159}
+  m_SizeDelta: {x: 60, y: 60}
+  m_Pivot: {x: 0, y: 1}
 --- !u!1 &911089442
 GameObject:
   m_ObjectHideFlags: 0
@@ -52889,6 +54330,81 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 938601268}
+  m_CullTransparentMesh: 1
+--- !u!1 &939508934
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 939508935}
+  - component: {fileID: 939508937}
+  - component: {fileID: 939508936}
+  m_Layer: 0
+  m_Name: OriginalPixels
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &939508935
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 939508934}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 597740288}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &939508936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 939508934}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 03c1425eb616a8f4189c8e1e18033547, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 0.6666667
+--- !u!222 &939508937
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 939508934}
   m_CullTransparentMesh: 1
 --- !u!1 &941100082
 GameObject:
@@ -60419,6 +61935,43 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1222157306}
   m_Mesh: {fileID: 4300000, guid: 34ea6349850033f47be6fd511ae4e0e9, type: 2}
+--- !u!1 &1223183389
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1223183390}
+  m_Layer: 0
+  m_Name: OriginalGotoBuyEquipmentBubble60016
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 0
+--- !u!224 &1223183390
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1223183389}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 597740288}
+  - {fileID: 1368428600}
+  m_Father: {fileID: 607102630}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100.5, y: 96}
+  m_Pivot: {x: 0, y: 1}
 --- !u!1 &1226400495
 GameObject:
   m_ObjectHideFlags: 0
@@ -74230,6 +75783,42 @@ Transform:
   m_Children: []
   m_Father: {fileID: 400950749}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1368428599
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1368428600}
+  m_Layer: 0
+  m_Name: n2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1368428600
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1368428599}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 527342008}
+  m_Father: {fileID: 1223183390}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 28.5, y: -0}
+  m_SizeDelta: {x: 100.5, y: 96}
+  m_Pivot: {x: 0, y: 1}
 --- !u!1 &1369030354
 GameObject:
   m_ObjectHideFlags: 0
@@ -75896,7 +77485,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 9b9fc2b9bec39ab46b50b854e931d6be, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 96da25d2fed4cba43ae4128e5d59c93f, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -75945,6 +77534,42 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1695164346}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1413239448
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1413239449}
+  m_Layer: 0
+  m_Name: n2
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1413239449
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1413239448}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 497839136}
+  m_Father: {fileID: 98494625}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 28.5, y: -0}
+  m_SizeDelta: {x: 100.5, y: 96}
+  m_Pivot: {x: 0, y: 1}
 --- !u!1 &1415543276
 GameObject:
   m_ObjectHideFlags: 0
@@ -79064,6 +80689,42 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1520001548}
   m_CullTransparentMesh: 1
+--- !u!1 &1520705638
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1520705639}
+  m_Layer: 0
+  m_Name: OriginalEquipmentStar(Clone)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1520705639
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1520705638}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 676156968}
+  m_Father: {fileID: 206451054}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 90, y: -159}
+  m_SizeDelta: {x: 60, y: 60}
+  m_Pivot: {x: 0, y: 1}
 --- !u!1 &1521048085
 GameObject:
   m_ObjectHideFlags: 0
@@ -80935,39 +82596,599 @@ MonoBehaviour:
   tier: {fileID: 1853225064}
   stars:
   - {fileID: 120867330}
+  - {fileID: 676156969}
+  - {fileID: 859882003}
   equipmentGap: -175.5
   backgroundPadding: 142.5
   iconGeometry:
-  - sprite: {fileID: 21300000, guid: 4b0057abac75e084e98226a7be925ab9, type: 3}
+  - sprite: {fileID: 21300000, guid: eecf061aa2f93644b842065fba3506f5, type: 3}
     originalSize: {x: 154, y: 157}
-    offset: {x: 24, y: 24}
-  - sprite: {fileID: 21300000, guid: 548cdc8e3788f4c4a84aa9e307252fd8, type: 3}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 3161ace7139e70b4f95febc36b698ee8, type: 3}
     originalSize: {x: 154, y: 157}
-    offset: {x: 25, y: 26}
-  - sprite: {fileID: 21300000, guid: 450212f0521dc9d4a8b87ef23fcc1015, type: 3}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 011ee6f5a08c47f41a8a5552015876fc, type: 3}
     originalSize: {x: 154, y: 157}
-    offset: {x: 25, y: 20}
-  - sprite: {fileID: 21300000, guid: 20d9da255a1a8b34c98a148ba32065c6, type: 3}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 0e86530376b3f0d43948ea0e5716c7fb, type: 3}
     originalSize: {x: 154, y: 157}
-    offset: {x: 22, y: 22}
-  - sprite: {fileID: 21300000, guid: 53a8ae527bd74994d9bd7e3779412106, type: 3}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: ecc66c2d364018c4ba069e38aceb9e01, type: 3}
     originalSize: {x: 154, y: 157}
-    offset: {x: 23, y: 22}
-  - sprite: {fileID: 21300000, guid: 7db8663ef94c22c4793f94a3d3efc18f, type: 3}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: f69ae6271387f8c4993d1eaf4366a146, type: 3}
     originalSize: {x: 154, y: 157}
-    offset: {x: 23, y: 24}
-  - sprite: {fileID: 21300000, guid: 7e28186907ccfea4c85002c17ac0fb7d, type: 3}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 28f1f7a1980ee694c8b0299bc663b47e, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 5d03d95a620d5b54e9cff5d04c21ea95, type: 3}
     originalSize: {x: 154, y: 157}
-    offset: {x: 24, y: 22}
-  - sprite: {fileID: 21300000, guid: d281608f5f48aa84d8ff2c51956a9d61, type: 3}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 26bd6ef9780aa294a9d22861565932d0, type: 3}
     originalSize: {x: 154, y: 157}
-    offset: {x: 22, y: 18}
-  - sprite: {fileID: 21300000, guid: b1865dfed78c2f34883ba27b22c7cecd, type: 3}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: beac9d6c20b758b44a315a0015797795, type: 3}
     originalSize: {x: 154, y: 157}
-    offset: {x: 18, y: 19}
-  - sprite: {fileID: 21300000, guid: 844786dc397eb3d48855a51b8ce96fea, type: 3}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: b640b3a006e6636479e753b013cc546a, type: 3}
     originalSize: {x: 154, y: 157}
-    offset: {x: 23, y: 22}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: ce29e3db1e1989941830d184240b3560, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 007aa538257eb924e85bb0b20f7811ac, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: cce8c81b7a3f8f042ac00c43a0593906, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 9ef8e5debbcd13c44b1789d049a22026, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 45ee800a7d708d34d96c42957f21af30, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 49c65bbb4c151c547bd6311295f98473, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 42568a670b15b4843a5299ab9460a005, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: bf9e487f20add5b44806def87661ab30, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 9b9ade0b6e8e76d44aea29029fa1e287, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 75b047f9a7af47c489ed82358ed94994, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: c294f62687fd0c74c9d6591caba4cf4e, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 5c2c2c67bc4538e4f9768e93ec96f0fe, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: d029c97259ea4394e88d59717574e250, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 1e7baa2bd0093764c8279845e5b7f6bb, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: ac2228084ad8a2044ba762dbfa3bf4d7, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: ba58deb621ee5054381e2ba2c722156b, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 177b38455f3879242b7b7fa0be27a7d8, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 73ec0eac788454a46a7afd97cee9969f, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: f21f867a80245e5449c9d6c003b9ed31, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: b60ef9d60974d32409862960148b371a, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 871f7676b0b44604caf901e754381b82, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 5878e38a96441f942b3fa944eb811a72, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 86ea72e88318c5145a627ab808c5b043, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: ca29be662d8ee754ca061bd5dc79ebc6, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 5815d32a907f90d4ba6d2d76cf2a4af4, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: ad1387050293f274094b5e6ab834bf47, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 5ab4760e512b69248b79bde3cbd73912, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 450140102762e224fb6016d517425377, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 15d6f6bc45ef17b4f8603a968c6450b3, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 7550ee5f3ea857140bb8b2dd09b910e1, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: c78b4b75d9ef6a04f96b0579b034c6ae, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: c1b265fa92e3c9b41988c34561e48b0c, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 560ee17a130f15442b04329ebd986adc, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: d2c4758356e883e4abf9559bee1ecd2f, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 61f3404029970444cba99447689b9cc9, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: a827a041dd57a684e88ae12e74a8f300, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 05f760624c9273f42bbfc43633408b49, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 888cc651268c56946852e759c4381ac9, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: ec958e6453f6d4349ae8f6533a6f8a38, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 4b158bd8121585c40884fd3566e34e2a, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 4ce1febf60eb36449ade0b3a4e27da0b, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: fcbaa122a5eb4a047805fb67fb9c78be, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: c6faa5a35c9df68459ead9b823942020, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 8b47359c6547b294b9c6322a78627df9, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 09988dbfc01554548bbce632ae1604f8, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 3dfae14c294ece84a8668aa883663501, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: a0ce6903548e87c498e9a22928ef7b6a, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 79e44b3581105fe43b4b965b4582dce3, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 01212a2d387c76c44a50370bb665c4c0, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 8dcd9433aaea8384a90b63669950f82a, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: a77bac491c1b47c43aaa75da749e2b92, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 817897d98ddb6054a84f9f376e34678a, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: c1f08d767df2d5d4cb8a12e46f3bb50e, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 433891975675e9e4d8dc125799e44253, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 86c9471fa16be7f4ebfe80602c3b499d, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 0cc139956f7221042b0d7be72e8856c2, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 4da63608ec3b67a40a17f8ec6c34cb0c, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: e1d029cc6d51db04086907ea8b15beb4, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: a22079f79436b554a9997dc7b61ff7f9, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 84355c0a727110e479428d776bf42d6d, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: b9288e11fa546574b9cf90a84f86e40b, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 364077f64b1580344adafdea685fdc37, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: ffd62a7e98e23514a8f49c57d67aca4e, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: fe0ed4d8991d0a4459bb18dbc5a2ec92, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: ab7b97bee94cc2045b5f14b544ae46fc, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 908263cbc2a2cb74eba0bbef544e999c, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 9e1dee5469b094e40b94012c8341717e, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 200f6bdba8eebbd4d839a23eff64c246, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: aa7d389ca62f5414aa8c9faa6f3332ff, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 3193ff924a1b05e4ca1421d0c826f75b, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 12ad6c34af90c0d4095648b39e1196e7, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 76195b951daa0b74095e88a29bd6b677, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 75fa77074db96b54ca00b92d009e4e58, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 701c05e41da61fe4fb29ac3c74cd671f, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 60b0d39657e6d7f4e93342653f24769f, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 71b6749d5c4c3ff44b16439221d78bb1, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: e58ff9a23235d464db8ef77d42597d90, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 692c8ca06766d404a80bf2ecaaf607c4, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 46435f76e574666479972a546c36a825, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: e4b7d78bd6867ae4aa8d38804faf82da, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 50601937f3f102041a4475e394f1d375, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 0bc37a18d1d3d9644a882b5c7e2c8b7f, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: a75e4caf5fb49784a89c6610e64e1a67, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 5b6d781ce9d127f48b8d48fe9ae89724, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 44ef0be3df66d144aafd4c60ba261698, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: be337b6cccf624545bc94b22db2edfb3, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: b2366a0a773e1bc47854ba3e7fb0f1e7, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 555b45a168c02414d86753c3dfa29f1b, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: c977b58f9e0dc49418f448470afbbfd5, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 54f7ab20fa07f6043bd092fa7cf66cfa, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 54f459b377aac97498c99c23b27e5a74, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 5a0b2804283ab7f478f77f5db1041f08, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 1586db35f9062b544a30e3625e0690d0, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 181c69241fa75454289b6c6b24a327b4, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 3a9841590a8c87447933e49fbfcf1c2c, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 75d4ea9712f4a054b88609c915883ef7, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 702a407135b59ea4c8b0ccedee876795, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: b1f3e0fd16d5860468b51d724543cb38, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 6f8aa85c38a2cdd41b7ccdfd939a8292, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: f89e1026639616149a1d349578654c7e, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: a05673e1425c5c342bf555c4978424ee, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 72f6a24fcfee47a4289e1ae2e12c8293, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: e848abdfc17564c4a84f7353127f0358, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 5d1d3b8eb1bafe042b9c4f89bfa4361f, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 751be3081371acd458540f8887e09f65, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: ca18326143292374daf44abb8fff8721, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: d83ba8922809f7842815de4246849340, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: d46107977c3127948ae545c97cf7e2ea, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: e2347b3a942877249adf575bf2d4d48a, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: e210475e735d12341b7f287be388fd58, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 67e074241e4145441ac096b489f27795, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 471e096d1ca98dc45912dfd494e593d8, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 3e8d1f5b1d61b1140b8aaf0a7895409c, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: a02a0b5f46743e748b70df0f6621d61c, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 5d60d1356892f6c469a12b98153122da, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 004311702b1491143b1f70df5cdf5906, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 3a8f9bc737fe6e74784c57a74c168197, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 5cce6174647d5744c99db1f5a1ce01b5, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: e2a2e2c579cc482429e01840be2a4906, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 8355ad205559fd04b9fa64d82d968c5e, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 78f1b87c3afc3cb4f9658ed3805e75d1, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: a84171daa41fe0149b991e303632d8b2, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 4217a90c9884b7d4e88bb343ecd15c0d, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 653a725b2dcb7fb4099c494073a24ab8, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 179201b7d0b1bfd488189088d6fb7c46, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: a1df4ec7feac1f2498b25c8eda86a16a, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 9c22bb203d9622f4d83d5f12f5a5e902, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 84802e064f0138247b81f9e60691434a, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 793ca45b552d853489f221abcef62990, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 2aef7acdf51d6a2408b0875be6ad6f2b, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: e8dd046c78840a347a5454b2ebf7e634, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: fbffcdcbe8b03274b9e76d273c5294a5, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: ed7d7ede43edf2b469961dd5bfaba1ba, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 7db91c12be8345e4490b4cbf27337c1b, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 9f9cb55fc7c70604b935acd9e726881a, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 61e71b82e2a096e4b9527ffc614be0a3, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 7d1b3abd5333fea4cab639893ba15362, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 6999570a719aee547b22569fd73b949b, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 7f3775305fa254149a17011832a0cf1c, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: ae9db4ae174017d488067cc484e07c82, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 89499a182911f954087b551e638adad6, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: b57e807928d9c30499208edf45e19950, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 83321b05185520a4e90e538f9c78cc52, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 1ef79d755dcba7e488ef71172b179037, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 7bee278aa0f4991409b3e5a0f6bfe9dc, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 67bbf1a5534844a4983299f4611a78ed, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: a5a72eb87a7d4cf4f8cfcf009d84ab21, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: ee8594f779eddd34aacc3639e0a7aa5c, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: c9484569dd84baa4e8e6935ff5a6a58b, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: b683cd37d3613b54fad423fe6d8b3f18, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: b8170d15cf7fc754ea293abb5ab48e67, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: f996057eb70248a4894e201c43232baa, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 9a26a00c70f49694f9ab2db75f87f6c6, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 0ed8d02ba25a5324094b3288ea0bd1ba, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 05842691905c43f468f5db105a0eee58, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 126b9b1ad44907f4998773e46e0a6b96, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: bee01acf17e679345bb8e8f8abb68263, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: f792c01b46db85b42b86b48c5b102a58, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 15297da7c898eb74b910639b576727f8, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: db921559d14f13b42af52877d0da0dc0, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 88013129075e8a74eaa1a126b379a832, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: f8a9cb94d482cd94b8bc19cf538a06c6, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: a3a24e1df6e995941a50fc82164d608c, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 2da5f77ff71717f4d8c14f43916e4086, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 8a6afe3b86a42b94e8ac07db7587cb93, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: ab3c2a04e4b00bf4ca067524e4a6c34f, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 71f5769b64d3c474281cfc456c6f43b4, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: e39f25f8627d1d1409cda98d5a6ffd8a, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 101b880a16e1a6942b4aec6be04f1714, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: aa14ec39dd8e2f14e8d0d6e974ab1acd, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: f554d7d797732f346b3d6f0e985a6e99, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: f3af3701125bf8e4697c036e97b74eb1, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 3b11bc5d01b1be54baaa039b1764b0b1, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 84f809b79b1c7934cbd9984dee85cf50, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: add9dd94b96eb6f4f9f7a7800251b351, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 378cea845e8f2e94ca10e7d699727deb, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 6209b41cb73dca040bbdca915d390bfc, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 78c00ea21f34c7e4c9b8317b7b12e099, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 38b1c8ac80225c94eaaacc24090a4548, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: a0675763b24fa554e9ec80b660f5755d, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: c6e67e3be67a5004e970f42c03981abf, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: c86dff7dfb440e84489d20f9762ce607, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: c12d2651725226344b867a50a3bce2c2, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: 040aeb35dc6c47d448be1440fe4192f5, type: 3}
+    originalSize: {x: 170, y: 170}
+    offset: {x: 0, y: 0}
+  - sprite: {fileID: 21300000, guid: defab23f65755364bad81045c38e37c3, type: 3}
+    originalSize: {x: 154, y: 157}
+    offset: {x: 0, y: 0}
 --- !u!1 &1576793635
 GameObject:
   m_ObjectHideFlags: 0
@@ -87302,6 +89523,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1610041309}
+  - component: {fileID: 1610041312}
+  - component: {fileID: 1610041311}
+  - component: {fileID: 1610041310}
   m_Layer: 0
   m_Name: NPC_diningcar_2
   m_TagString: Untagged
@@ -87324,6 +89548,99 @@ Transform:
   m_Children: []
   m_Father: {fileID: 761572117}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &1610041310
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1610041308}
+  m_Mesh: {fileID: 0}
+--- !u!114 &1610041311
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1610041308}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d247ba06193faa74d9335f5481b2b56c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skeletonDataAsset: {fileID: 11400000, guid: 90ccb772abb70974999284a09f6998da, type: 2}
+  initialSkinName: 
+  fixPrefabOverrideViaMeshFilter: 2
+  initialFlipX: 0
+  initialFlipY: 0
+  updateWhenInvisible: 3
+  separatorSlotNames: []
+  zSpacing: 0
+  useClipping: 1
+  immutableTriangles: 0
+  pmaVertexColors: 1
+  clearStateOnDisable: 0
+  tintBlack: 0
+  singleSubmesh: 0
+  fixDrawOrder: 0
+  addNormals: 0
+  calculateTangents: 0
+  maskInteraction: 0
+  maskMaterials:
+    materialsMaskDisabled: []
+    materialsInsideMask: []
+    materialsOutsideMask: []
+  disableRenderingOnOverride: 1
+  physicsPositionInheritanceFactor: {x: 1, y: 1}
+  physicsRotationInheritanceFactor: 1
+  physicsMovementRelativeTo: {fileID: 0}
+  updateTiming: 1
+  unscaledTime: 0
+  _animationName: idle
+  loop: 1
+  timeScale: 1
+--- !u!23 &1610041312
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1610041308}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 39c214ec651e6454ab44650b054852dd, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &1610746503
 GameObject:
   m_ObjectHideFlags: 0
@@ -101753,6 +104070,81 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1906961482}
   m_Mesh: {fileID: 4300000, guid: c34a5306b6865c847a7a932c7cbf6789, type: 2}
+--- !u!1 &1911459282
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1911459283}
+  - component: {fileID: 1911459285}
+  - component: {fileID: 1911459284}
+  m_Layer: 0
+  m_Name: OriginalPixels
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1911459283
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1911459282}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2079113047}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1911459284
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1911459282}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 03c1425eb616a8f4189c8e1e18033547, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 0.6666667
+--- !u!222 &1911459285
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1911459282}
+  m_CullTransparentMesh: 1
 --- !u!1 &1913535876
 GameObject:
   m_ObjectHideFlags: 0
@@ -105139,8 +107531,10 @@ MonoBehaviour:
   - {fileID: 1857048055}
   - {fileID: 607102632}
   - {fileID: 476212277}
-  equipmentCounter: {fileID: 2111337437}
-  blacksmithTitlePoint: {fileID: 2056243307}
+  equipmentCounters:
+  - {fileID: 1728694347}
+  - {fileID: 2111337437}
+  - {fileID: 686884634}
   hospitalTitleAnchor: {fileID: 670132873}
   hospitalPeopleAnchor: {fileID: 1393869221}
   hospitalCollider: {fileID: 1339296985}
@@ -108381,6 +110775,42 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2079073137}
   m_CullTransparentMesh: 1
+--- !u!1 &2079113046
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2079113047}
+  m_Layer: 0
+  m_Name: n0
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2079113047
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2079113046}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1911459283}
+  m_Father: {fileID: 98494625}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 28.5, y: -0}
+  m_SizeDelta: {x: 100.5, y: 96}
+  m_Pivot: {x: 0, y: 1}
 --- !u!1 &2079448830
 GameObject:
   m_ObjectHideFlags: 0

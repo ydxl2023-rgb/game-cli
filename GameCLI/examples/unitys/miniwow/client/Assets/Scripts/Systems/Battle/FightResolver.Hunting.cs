@@ -104,7 +104,7 @@ public static partial class FightResolver
             healthAfter = after,
             healthInput = inputs.rule.HealthInput,
             healthOutput = inputs.rule.HealthOutput,
-            attributes = attributes,
+            attributes = inputs.attributes[heroId],
             rule = inputs.rule,
             heroModel = inputs.models[heroId],
             monsterModel = inputs.models[definition.MonsterID],

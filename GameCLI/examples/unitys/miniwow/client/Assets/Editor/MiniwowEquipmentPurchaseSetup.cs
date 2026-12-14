@@ -34,34 +34,49 @@ public static class MiniwowEquipmentPurchaseSetup
         EditorApplication.update += OnUpdate;
     }
 
-    /// <summary>Consumes a queued JSON authoring request only while the shared Editor is stopped.</summary>
-    private static void OnUpdate()
+    /// <summary>Binds the three original world counters without replacing the shared presentation.</summary>
+    /// <param name="dryRun">Validate all configured mounts and images without writing the scene.</param>
+    /// <returns>Shop, scene and configured equipment evidence.</returns>
+    public static string BindCounters(bool dryRun)
     {
-        if (!File.Exists(requestPath) || EditorApplication.isPlayingOrWillChangePlaymode
-            || EditorApplication.isCompiling || EditorApplication.isUpdating)
-            return;
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling
+            || EditorApplication.isUpdating)
+            throw new InvalidOperationException("Counter binding requires the stopped editor.");
 
-        string request;
+        var scenes = JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/SceneConfig.bytes"));
+        string path = (string)scenes["data"]["10002"]["Path"];
+        var scene = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path);
+        bool opened = !scene.isLoaded;
+        if (opened)
+            scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+
         try
         {
-            request = File.ReadAllText(requestPath);
+            if (scene.isDirty)
+                throw new InvalidOperationException("Home has unsaved edits.");
+
+            var nodes = scene.GetRootGameObjects()
+                .SelectMany(root => root.GetComponentsInChildren<Transform>(true)).ToArray();
+            var home = nodes.Select(node => node.GetComponent<HomeScene>()).Single(item => item);
+            var fields = new SerializedObject(home);
+            var view = (HomeEquipmentPurchaseView)fields.FindProperty("purchaseView").objectReferenceValue;
+            var evidence = ConfigureCounters(fields, view, nodes, dryRun);
+            if (!dryRun)
+            {
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene))
+                    throw new IOException("Could not persist Home purchase bindings.");
+
+                AssetDatabase.SaveAssets();
+            }
+
+            return evidence.ToString();
         }
-        catch (IOException error) when ((error.HResult & 0xffff) == 32)
+        finally
         {
-            return;
-        }
-        File.Delete(requestPath);
-        var input = JObject.Parse(request);
-        string output = (string)input["resultPath"];
-        Directory.CreateDirectory(Path.GetDirectoryName(output));
-        try
-        {
-            File.WriteAllText(output, Install((bool)input["dryRun"]));
-        }
-        catch (Exception error)
-        {
-            File.WriteAllText(output, new JObject { ["ok"] = false, ["error"] = error.ToString() }.ToString());
-            Debug.LogException(error);
+            if (opened)
+                EditorSceneManager.CloseScene(scene, true);
         }
     }
 
@@ -82,7 +97,8 @@ public static class MiniwowEquipmentPurchaseSetup
         var inputs = JArray.Parse(File.ReadAllText(inputPath + "imports.json"));
         foreach (var input in inputs)
             if (!File.Exists((string)input["input"]))
-                throw new FileNotFoundException("A reviewed original purchase sprite is missing.", (string)input["input"]);
+                throw new FileNotFoundException("A reviewed original purchase sprite is missing.",
+                    (string)input["input"]);
 
         var config = JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/SceneConfig.bytes"));
         var purchaseSetting = JObject.Parse(File.ReadAllText(
@@ -103,13 +119,14 @@ public static class MiniwowEquipmentPurchaseSetup
             var canvas = nodes.Select(node => node.GetComponent<Canvas>())
                 .Single(item => item && item.name == "PlayerInputCanvas");
             var homeFields = new SerializedObject(home);
-            foreach (string field in new[] { "purchaseView", "equipmentCounter", "blacksmithTitlePoint" })
+            foreach (string field in new[] { "purchaseView", "equipmentCounters" })
                 if (homeFields.FindProperty(field) == null)
                     throw new InvalidOperationException("M must add the reviewed HomeScene binding first: " + field);
 
             var moneySource = Component(source, "MoneyFloatCom");
             var transition = moneySource["transitions"].Single(item => (string)item["name"] == "in");
             float duration = transition["items"].Max(item => (float)item["time"] + ((float?)item["duration"] ?? 0));
+
             var evidence = new JObject
             {
                 ["ok"] = true,
@@ -124,6 +141,7 @@ public static class MiniwowEquipmentPurchaseSetup
                 ["moneyStartAfterArrival"] = commitSeconds + .1f,
                 ["sprites"] = inputs.DeepClone()
             };
+
             if (dryRun)
                 return evidence.ToString();
 
@@ -196,9 +214,8 @@ public static class MiniwowEquipmentPurchaseSetup
             attributes.gameObject.SetActive(false);
             result.gameObject.SetActive(false);
             var fields = new SerializedObject(view);
-            fields.FindProperty("sceneCamera").objectReferenceValue = homeFields.FindProperty("sceneCamera").objectReferenceValue;
-            fields.FindProperty("blacksmithTitlePoint").objectReferenceValue = title;
-            fields.FindProperty("bubbleTemplate").objectReferenceValue = bubble;
+            fields.FindProperty("sceneCamera").objectReferenceValue =
+                homeFields.FindProperty("sceneCamera").objectReferenceValue;
             fields.FindProperty("coinTemplate").objectReferenceValue = coin;
             fields.FindProperty("moneyTemplate").objectReferenceValue = moneyCaption;
             fields.FindProperty("moneyAnimation").objectReferenceValue = clip;
@@ -207,26 +224,6 @@ public static class MiniwowEquipmentPurchaseSetup
             fields.FindProperty("attributesSeconds").floatValue = 2f;
             fields.FindProperty("resultSeconds").floatValue = 4f;
             BindResultHeroes(fields, homeFields);
-            var equipmentSource = JObject.Parse(File.ReadAllText(
-                "Assets/Data/Jsons/Excels/BlacksmithRecipeConfig.bytes"))["data"].Children<JProperty>()
-                .Select(item => item.Value).ToArray();
-            var equipment = fields.FindProperty("equipment");
-            equipment.arraySize = equipmentSource.Length;
-            for (int index = 0; index < equipmentSource.Length; index++)
-            {
-                var original = equipmentSource[index];
-                if ((int)original["Quality"] != 0 || (int)original["Stars"] != 1)
-                    throw new InvalidDataException("The reviewed native template requires the current ordinary one-star equipment.");
-
-                var entry = equipment.GetArrayElementAtIndex(index);
-                entry.FindPropertyRelative("recipeId").intValue = (int)original["ID"];
-                entry.FindPropertyRelative("tier").intValue = (int)original["Tier"];
-                entry.FindPropertyRelative("stars").intValue = (int)original["Stars"];
-                entry.FindPropertyRelative("icon").objectReferenceValue =
-                    AssetDatabase.LoadAssetAtPath<Sprite>((string)original["IconPath"]);
-                if (!entry.FindPropertyRelative("icon").objectReferenceValue)
-                    throw new InvalidDataException("An actual equipped item's native icon is missing: " + original["ID"]);
-            }
             fields.FindProperty("coinCount").intValue = 10;
             fields.FindProperty("coinInterval").floatValue = .1f;
             fields.FindProperty("coinDuration").floatValue = .25f;
@@ -234,8 +231,7 @@ public static class MiniwowEquipmentPurchaseSetup
             fields.FindProperty("moneyDelay").floatValue = commitSeconds + .1f;
             fields.ApplyModifiedPropertiesWithoutUndo();
             homeFields.FindProperty("purchaseView").objectReferenceValue = view;
-            homeFields.FindProperty("equipmentCounter").objectReferenceValue = counter;
-            homeFields.FindProperty("blacksmithTitlePoint").objectReferenceValue = title;
+            ConfigureCounters(homeFields, view, nodes, false);
             homeFields.ApplyModifiedPropertiesWithoutUndo();
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
@@ -248,6 +244,179 @@ public static class MiniwowEquipmentPurchaseSetup
             if (opened)
                 EditorSceneManager.CloseScene(scene, true);
         }
+    }
+
+    /// <summary>Consumes a queued JSON authoring request only while the shared Editor is stopped.</summary>
+    private static void OnUpdate()
+    {
+        if (!File.Exists(requestPath) || EditorApplication.isPlayingOrWillChangePlaymode
+            || EditorApplication.isCompiling || EditorApplication.isUpdating)
+            return;
+
+        string request;
+        try
+        {
+            request = File.ReadAllText(requestPath);
+        }
+        catch (IOException error) when ((error.HResult & 0xffff) == 32)
+        {
+            return;
+        }
+        File.Delete(requestPath);
+        var input = JObject.Parse(request);
+        string output = (string)input["resultPath"];
+        Directory.CreateDirectory(Path.GetDirectoryName(output));
+        try
+        {
+            File.WriteAllText(output, Install((bool)input["dryRun"]));
+        }
+        catch (Exception error)
+        {
+            File.WriteAllText(output, new JObject { ["ok"] = false, ["error"] = error.ToString() }.ToString());
+            Debug.LogException(error);
+        }
+    }
+
+    /// <summary>Applies native mounts and the source Type controller to the retained transaction feedback.</summary>
+    /// <param name="home">Scene owner.</param>
+    /// <param name="view">Existing purchase presentation.</param>
+    /// <param name="nodes">Recovered scene nodes.</param>
+    /// <param name="dryRun">Whether to validate only.</param>
+    /// <returns>Checked recipe and mount identities.</returns>
+    private static JObject ConfigureCounters(SerializedObject home, HomeEquipmentPurchaseView view,
+        Transform[] nodes, bool dryRun)
+    {
+        var source = JObject.Parse(File.ReadAllText("../tools/equipment-system/resources/manifest.json"));
+        var images = source["images"].ToDictionary(row => (string)row["destination"]);
+        var shops = JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/BlacksmithShopConfig.bytes"))["data"];
+        var recipes = JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/BlacksmithRecipeConfig.bytes"))
+            ["data"].Children<JProperty>().Select(pair => pair.Value).OrderBy(row => (int)row["ID"]).ToArray();
+        var fields = new SerializedObject(view);
+        var result = new SerializedObject(fields.FindProperty("resultTemplate").objectReferenceValue);
+        var entries = fields.FindProperty("equipment");
+        var geometry = result.FindProperty("iconGeometry");
+        entries.arraySize = recipes.Length;
+        geometry.arraySize = recipes.Length;
+        var packed = JArray.Parse(File.ReadAllText("../tools/growth-capability-batch/b/sprite-layout.json"));
+        for (int index = 0; index < recipes.Length; index++)
+        {
+            var recipe = recipes[index];
+            string path = (string)recipe["IconPath"];
+            var icon = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+            var frame = AssetDatabase.LoadAssetAtPath<Sprite>((string)recipe["QualityFramePath"]);
+            if (!icon || !frame || (int)shops[(string)recipe["BuildingID"]]["Slot"] != (int)recipe["Slot"])
+                throw new InvalidDataException("Missing equipment art or inconsistent shop for " + recipe["ID"]);
+
+            var entry = entries.GetArrayElementAtIndex(index);
+            entry.FindPropertyRelative("recipeId").intValue = (int)recipe["ID"];
+            entry.FindPropertyRelative("tier").intValue = (int)recipe["Tier"];
+            entry.FindPropertyRelative("stars").intValue = (int)recipe["Stars"];
+            entry.FindPropertyRelative("icon").objectReferenceValue = icon;
+            entry.FindPropertyRelative("qualityFrame").objectReferenceValue = frame;
+            var shape = geometry.GetArrayElementAtIndex(index);
+            shape.FindPropertyRelative("sprite").objectReferenceValue = icon;
+            if (images.TryGetValue(path, out var full))
+            {
+                if (icon.rect.width != (int)full["width"] || icon.rect.height != (int)full["height"])
+                    throw new InvalidDataException("Equipment canvas changed: " + path);
+
+                shape.FindPropertyRelative("originalSize").vector2Value = icon.rect.size;
+                shape.FindPropertyRelative("offset").vector2Value = Vector2.zero;
+            }
+            else
+            {
+                var old = packed.Single(item => (string)item["path"] == path);
+                shape.FindPropertyRelative("originalSize").vector2Value =
+                    new Vector2((float)old["originalSize"][0], (float)old["originalSize"][1]);
+                shape.FindPropertyRelative("offset").vector2Value =
+                    new Vector2((float)old["offset"][0], (float)old["offset"][1]);
+            }
+        }
+
+        var pages = fields.FindProperty("bubbleTemplates");
+        var points = home.FindProperty("equipmentCounters");
+        var residents = home.FindProperty("npcSelections");
+        var original = (RectTransform)view.transform.Find("OriginalGotoBuyEquipmentBubble");
+        var evidence = new JArray();
+        points.arraySize = shops.Count();
+        pages.arraySize = points.arraySize;
+        foreach (var pair in shops.Children<JProperty>())
+        {
+            int id = (int)pair.Value["ID"];
+            int slot = (int)pair.Value["Slot"];
+            var point = nodes.Single(node => node.name == "Point_" + id);
+            var resident = Enumerable.Range(0, residents.arraySize).Select(residents.GetArrayElementAtIndex)
+                .Single(item => item.FindPropertyRelative("buildingId").intValue == id);
+            var title = (Transform)resident.FindPropertyRelative("titleAnchor").objectReferenceValue;
+            var npc = (GameObject)resident.FindPropertyRelative("occupant").objectReferenceValue;
+            string resource = npc.name.ToLowerInvariant();
+            string directory = "Assets/Data/Scenes/Town/Spine/" + resource + "/";
+            if (!File.Exists(directory + resource + ".skel.bytes") || !title || !original)
+                throw new InvalidDataException("Missing original NPC or mount for " + id);
+
+            string pageId = slot == 1 ? "8vydbk3406" : slot == 0 ? "ichkbk340n" : "ichkbk340o";
+            var image = images.Values.Single(row => (string)row["itemId"] == pageId
+                && (string)row["packageId"] == "vl61mvdh");
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>((string)image["destination"]);
+            if (!sprite)
+                throw new InvalidDataException("Missing original purchase bubble for " + id);
+
+            evidence.Add(new JObject
+            {
+                ["building"] = id, ["slot"] = slot, ["point"] = point.name, ["npc"] = npc.name,
+                ["tips"] = GlobalObjectId.GetGlobalObjectIdSlow(title).ToString(), ["bubble"] = sprite.name
+            });
+
+            if (dryRun)
+                continue;
+
+            if (!npc.GetComponent<Spine.Unity.SkeletonAnimation>())
+            {
+                var data = MiniwowTownSetup.ImportSkeleton(resource);
+                var animation = Spine.Unity.SkeletonAnimation.AddToGameObject(npc, data);
+                animation.Initialize(true);
+                animation.loop = true;
+                animation.AnimationName = ActorAnimationNames.idle;
+                EditorUtility.SetDirty(animation);
+            }
+
+            string name = slot == 1 ? original.name : "OriginalGotoBuyEquipmentBubble" + id;
+            var page = (RectTransform)view.transform.Find(name);
+            if (!page)
+            {
+                page = Object.Instantiate(original, original.parent, false);
+                page.name = name;
+            }
+
+            var glyph = (RectTransform)page.Find("n2/OriginalPixels");
+            glyph.GetComponent<Image>().sprite = sprite;
+            glyph.anchorMin = Vector2.zero;
+            glyph.anchorMax = Vector2.one;
+            glyph.offsetMin = Vector2.zero;
+            glyph.offsetMax = Vector2.zero;
+            points.GetArrayElementAtIndex(slot).objectReferenceValue = point;
+            pages.GetArrayElementAtIndex(slot).objectReferenceValue = page;
+        }
+
+        if (!dryRun)
+        {
+            var stars = result.FindProperty("stars");
+            var first = (Image)stars.GetArrayElementAtIndex(0).objectReferenceValue;
+            int count = recipes.Max(row => (int)row["Stars"]);
+            while (stars.arraySize < count)
+            {
+                var copy = Object.Instantiate(first.transform.parent, first.transform.parent.parent, false);
+                int index = stars.arraySize;
+                stars.arraySize = index + 1;
+                stars.GetArrayElementAtIndex(index).objectReferenceValue = copy.GetComponentInChildren<Image>(true);
+            }
+
+            result.ApplyModifiedPropertiesWithoutUndo();
+            fields.ApplyModifiedPropertiesWithoutUndo();
+            home.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        return new JObject { ["dryRun"] = dryRun, ["shops"] = evidence, ["equipment"] = recipes.Length };
     }
 
     /// <summary>Imports only selected recovered PNGs while preserving existing native asset GUIDs.</summary>
@@ -308,7 +477,7 @@ public static class MiniwowEquipmentPurchaseSetup
                 throw new InvalidDataException("A shared original purchase Sprite is missing: " + path);
     }
 
-    /// <summary>Requires exact packed-image inputs and every current recipe's source rectangle before dry-run succeeds.</summary>
+    /// <summary>Checks the original template image geometry and fonts before native assembly.</summary>
     private static void ValidatePixelGeometry()
     {
         var layout = JArray.Parse(File.ReadAllText(inputPath + "sprite-layout.json"));
@@ -318,13 +487,8 @@ public static class MiniwowEquipmentPurchaseSetup
             var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
             if (!sprite || sprite.rect.width != (float)source["packedSize"][0]
                 || sprite.rect.height != (float)source["packedSize"][1])
-                throw new InvalidDataException("The native packed Sprite differs from its reviewed original rectangle: " + path);
+                throw new InvalidDataException("Native sprite rectangle differs: " + path);
         }
-        var recipes = JObject.Parse(File.ReadAllText(
-            "Assets/Data/Jsons/Excels/BlacksmithRecipeConfig.bytes"))["data"].Children<JProperty>();
-        foreach (var recipe in recipes)
-            layout.Single(item => (string)item["path"] == (string)recipe.Value["IconPath"]);
-
         foreach (string name in new[] { "fangzhenglanting", "hanyijingkai" })
             if (!AssetDatabase.LoadAssetAtPath<Font>("Assets/Data/Widgets/Common/Fonts/" + name + ".ttf"))
                 throw new InvalidDataException("An original purchase font is missing: " + name);
@@ -499,6 +663,7 @@ public static class MiniwowEquipmentPurchaseSetup
         Picture(tier, Child(tierSource, "n29"), "Assets/Data/Widgets/Common/Icons/shop_title_1.png");
         var tierText = Caption(tier, Child(tierSource, "title"));
         var starSource = Child(equipmentSource, "starList");
+
         var starRow = new JObject
         {
             ["name"] = "OriginalEquipmentStar",
@@ -506,6 +671,7 @@ public static class MiniwowEquipmentPurchaseSetup
             ["y"] = (float)starSource["y"] + ((float)starSource["size"][1] - 40) / 2,
             ["size"] = new JArray(40, 40)
         };
+
         var star = Picture(equipment, starRow, "Assets/Data/Widgets/Common/Icons/HeroStarTier1.png");
         var view = bubble.gameObject.AddComponent<HomeEquipmentPurchaseResult>();
         var fields = new SerializedObject(view);
@@ -513,7 +679,7 @@ public static class MiniwowEquipmentPurchaseSetup
         fields.FindProperty("backdrop").objectReferenceValue = backdrop;
         fields.FindProperty("equipment").objectReferenceValue = equipment;
         fields.FindProperty("icon").objectReferenceValue = iconRect.GetComponentInChildren<Image>();
-        BindEquipmentPixelGeometry(fields);
+        fields.FindProperty("qualityFrame").objectReferenceValue = equipment.Find("n1").GetComponentInChildren<Image>();
         fields.FindProperty("tier").objectReferenceValue = tierText;
         var stars = fields.FindProperty("stars");
         stars.arraySize = 1;
@@ -525,38 +691,13 @@ public static class MiniwowEquipmentPurchaseSetup
         return view;
     }
 
-    /// <summary>Copies original packed-icon geometry for each actual product recipe into native result bindings.</summary>
-    /// <param name="fields">Native successful-bubble authoring fields.</param>
-    private static void BindEquipmentPixelGeometry(SerializedObject fields)
-    {
-        var recipes = JObject.Parse(File.ReadAllText(
-            "Assets/Data/Jsons/Excels/BlacksmithRecipeConfig.bytes"))["data"].Children<JProperty>().ToArray();
-        var layout = JArray.Parse(File.ReadAllText(inputPath + "sprite-layout.json"));
-        var geometry = fields.FindProperty("iconGeometry");
-        geometry.arraySize = recipes.Length;
-        for (int index = 0; index < recipes.Length; index++)
-        {
-            string path = (string)recipes[index].Value["IconPath"];
-            var source = layout.Single(item => (string)item["path"] == path);
-            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
-            if (!sprite)
-                throw new InvalidDataException("An actual recipe's packed Sprite is missing: " + path);
-
-            var entry = geometry.GetArrayElementAtIndex(index);
-            entry.FindPropertyRelative("sprite").objectReferenceValue = sprite;
-            entry.FindPropertyRelative("originalSize").vector2Value =
-                new Vector2((float)source["originalSize"][0], (float)source["originalSize"][1]);
-            entry.FindPropertyRelative("offset").vector2Value =
-                new Vector2((float)source["offset"][0], (float)source["offset"][1]);
-        }
-    }
-
     /// <summary>Binds existing hero shape transforms through the already configured hero-to-actor mapping.</summary>
     /// <param name="fields">Purchase view authoring fields.</param>
     /// <param name="home">Existing HomeScene authoring fields.</param>
     private static void BindResultHeroes(SerializedObject fields, SerializedObject home)
     {
-        var village = JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/VillageSettingConfig.bytes"))["data"]["1"];
+        var village = JObject.Parse(File.ReadAllText(
+            "Assets/Data/Jsons/Excels/VillageSettingConfig.bytes"))["data"]["1"];
         var heroes = new Dictionary<int, int> { [(int)village["HeroID"]] = (int)village["ActorID"] };
         var recruit = JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/RecruitHeroConfig.bytes"))["data"];
         foreach (var entry in recruit.Children<JProperty>())

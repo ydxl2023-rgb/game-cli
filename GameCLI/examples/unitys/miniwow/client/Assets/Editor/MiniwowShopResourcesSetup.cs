@@ -139,6 +139,40 @@ public static class MiniwowShopResourcesSetup
         return Inspect(manifest, dependencies).ToString();
     }
 
+    /// <summary>Restores original native streams and the reviewed basic UberParticle shader program.</summary>
+    /// <param name="node">Temporary native particle hierarchy.</param>
+    /// <param name="source">Matching original serialized node.</param>
+    /// <param name="shader">Existing exact program port shared by the product.</param>
+    internal static void RestoreParticles(Transform node, JToken source, Shader shader)
+    {
+        if (source["renderer"] != null)
+        {
+            var renderer = node.GetComponent<ParticleSystemRenderer>();
+            renderer.SetActiveVertexStreams(source["renderer"]["m_VertexStreams"].Values<int>()
+                .Select(value => (ParticleSystemVertexStream)value).ToList());
+            var material = renderer.sharedMaterial;
+            material.shader = shader;
+            var properties = source["material"]["m_SavedProperties"];
+            foreach (var pair in properties["m_Floats"])
+            {
+                if (material.HasProperty((string)pair[0]))
+                    material.SetFloat((string)pair[0], (float)pair[1]);
+            }
+
+            foreach (var pair in properties["m_Colors"])
+            {
+                if (material.HasProperty((string)pair[0]))
+                    material.SetColor((string)pair[0], pair[1].ToObject<Color>());
+            }
+
+            material.shaderKeywords = source["material"]["m_ValidKeywords"].Values<string>().ToArray();
+            EditorUtility.SetDirty(material);
+        }
+
+        for (int index = 0; index < source["children"].Count(); index++)
+            RestoreParticles(node.GetChild(index), source["children"][index], shader);
+    }
+
     /// <summary>Consumes a bounded explicit preview or apply request without opening gameplay.</summary>
     private static void Poll()
     {
@@ -195,40 +229,6 @@ public static class MiniwowShopResourcesSetup
         importer.wrapModeU = (TextureWrapMode)(int)settings["m_WrapU"];
         importer.wrapModeV = (TextureWrapMode)(int)settings["m_WrapV"];
         importer.SaveAndReimport();
-    }
-
-    /// <summary>Restores original native streams and the reviewed basic UberParticle shader program.</summary>
-    /// <param name="node">Temporary native particle hierarchy.</param>
-    /// <param name="source">Matching original serialized node.</param>
-    /// <param name="shader">Existing exact program port shared by the product.</param>
-    private static void RestoreParticles(Transform node, JToken source, Shader shader)
-    {
-        if (source["renderer"] != null)
-        {
-            var renderer = node.GetComponent<ParticleSystemRenderer>();
-            renderer.SetActiveVertexStreams(source["renderer"]["m_VertexStreams"].Values<int>()
-                .Select(value => (ParticleSystemVertexStream)value).ToList());
-            var material = renderer.sharedMaterial;
-            material.shader = shader;
-            var properties = source["material"]["m_SavedProperties"];
-            foreach (var pair in properties["m_Floats"])
-            {
-                if (material.HasProperty((string)pair[0]))
-                    material.SetFloat((string)pair[0], (float)pair[1]);
-            }
-
-            foreach (var pair in properties["m_Colors"])
-            {
-                if (material.HasProperty((string)pair[0]))
-                    material.SetColor((string)pair[0], pair[1].ToObject<Color>());
-            }
-
-            material.shaderKeywords = source["material"]["m_ValidKeywords"].Values<string>().ToArray();
-            EditorUtility.SetDirty(material);
-        }
-
-        for (int index = 0; index < source["children"].Count(); index++)
-            RestoreParticles(node.GetChild(index), source["children"][index], shader);
     }
 
     /// <summary>Reads saved sprite, sound, skeleton and particle identities without executing business flows.</summary>

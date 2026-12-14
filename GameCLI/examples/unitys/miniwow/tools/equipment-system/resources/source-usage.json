@@ -1,0 +1,362 @@
+{
+  "files": [
+    {
+      "source": {
+        "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIEquipmentShopView.cs",
+        "sha256": "16bafdf2e3baea98ac5d231e0e6a4522ed346d6faed90441e7174b405a1807fa",
+        "bytes": 8659
+      },
+      "resourceReferences": []
+    },
+    {
+      "source": {
+        "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIShopShelfCom.cs",
+        "sha256": "0cf012652011053902fb3c063c889aa0cc6e0252bb5507943f5a0d121bc29abd",
+        "bytes": 8575
+      },
+      "resourceReferences": [
+        {
+          "line": 30,
+          "text": "UIManager.Instance.ShowView(\"Forge/EquipmentDetailPage\", UIType.Popup, 1, heroEquipMeta);"
+        },
+        {
+          "line": 105,
+          "text": "UIManager.Instance.ShowView(\"Forge/DecomposePage\", UIType.Popup, buildingId);"
+        },
+        {
+          "line": 114,
+          "text": "UIManager.Instance.ShowView(\"Forge/EquipmentDetailPage\", UIType.Popup, 1, heroEquipMeta);"
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIShopPaperCom.cs",
+        "sha256": "b7df2706fbc83e13f458f12af00bcfbad2807ed4478203e77d6d571192185141",
+        "bytes": 3977
+      },
+      "resourceReferences": [
+        {
+          "line": 117,
+          "text": "UIManager.Instance.ShowView(\"Forge/ForgePage\", UIType.Popup, buildingId, cfgHeroEquip);"
+        },
+        {
+          "line": 123,
+          "text": "UIManager.Instance.ShowView(\"Common/CommonInfoPage\", UIType.Popup, \"Forge_Title\", \"Forge_Info\");"
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIShopRecommendCom.cs",
+        "sha256": "3fc707c819284c1fdea32f047f954bf72ad0c3f26f0ab67695d2cee49ddf2056",
+        "bytes": 3233
+      },
+      "resourceReferences": [
+        {
+          "line": 99,
+          "text": "UIManager.Instance.ShowView(\"Forge/EquipmentDealPage\", UIType.Popup, heroData, buildingId);"
+        },
+        {
+          "line": 105,
+          "text": "UIManager.Instance.ShowView(\"Forge/ForgePage\", UIType.Popup, buildingId, cfg);"
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIShopHeroCom.cs",
+        "sha256": "5ffab40d5f76ffa86f0a412a20b22a3fb55eada42819430174c400ddce5a1065",
+        "bytes": 6367
+      },
+      "resourceReferences": [
+        {
+          "line": 188,
+          "text": "UIManager.Instance.ShowView(\"Forge/EquipmentDealPage\", UIType.Popup, heroData, buildingId);"
+        },
+        {
+          "line": 195,
+          "text": "UIManager.Instance.ShowView(\"Forge/EquipmentDetailPage\", UIType.Popup, 2, heroEquipMeta);"
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIEquipmentPaperView.cs",
+        "sha256": "5ef887104248df1d9db9132d7b685f2ac94385d2f6c63f27793ecd2969a95541",
+        "bytes": 5477
+      },
+      "resourceReferences": []
+    },
+    {
+      "source": {
+        "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIForgeView.cs",
+        "sha256": "f743ef12014280d963ee80c171fc74b0e1c6e916a2f3c8d68917b6e7509542eb",
+        "bytes": 6091
+      },
+      "resourceReferences": [
+        {
+          "line": 180,
+          "text": "UIManager.Instance.ShowView(\"Forge/EquipmentDetailPage\", UIType.Popup, 0, cfg);"
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIForgingView.cs",
+        "sha256": "0ff5333b253f616cd8f570228a1ec89da3de595233e5678064720a21d3da4397",
+        "bytes": 1517
+      },
+      "resourceReferences": [
+        {
+          "line": 40,
+          "text": "UIManager.Instance.ShowView(\"Forge/ForgeFinishPage\", UIType.Popup, ack.equipMetaList);"
+        },
+        {
+          "line": 42,
+          "text": "UIUtils.ShowSpine(cfgBuilding.NPCUiModel, npcGraph, Vector3.zero, Vector3.zero, Vector3.one, \"idle\", loop: true).Forget();"
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIForgeFinishView.cs",
+        "sha256": "688d3facde079f5b29e4c8259896485859e3943c4607d8864084917eec8d23e7",
+        "bytes": 6862
+      },
+      "resourceReferences": [
+        {
+          "line": 83,
+          "text": "UIManager.Instance.ShowView(\"Forge/EquipmentDetailPage\", UIType.Popup, 1, heroEquipMeta);"
+        },
+        {
+          "line": 126,
+          "text": "GComponent asCom = UIPackage.CreateObject(\"Forge\", \"ScaleEquipment\").asCom;"
+        },
+        {
+          "line": 142,
+          "text": "GComponent asCom2 = UIPackage.CreateObject(\"Forge\", \"ScaleEquipment\").asCom;"
+        },
+        {
+          "line": 156,
+          "text": "((GObject)((GComponent)(object)GRoot.inst).CreateEffect(\"e_ui_wuping_huode_1\", end)).sortingOrder = sortingOrder;"
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIDecomposeView.cs",
+        "sha256": "1b7da26aee6209defc2f2501d4d9bd348cbf42f87b72588df31a6141c19d84ed",
+        "bytes": 3151
+      },
+      "resourceReferences": []
+    },
+    {
+      "source": {
+        "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIEquipmentDealView.cs",
+        "sha256": "c6cef3da89854c4096f0bf6f573965f148eaacfec18ccef613a19d2c2eafd09e",
+        "bytes": 14296
+      },
+      "resourceReferences": [
+        {
+          "line": 343,
+          "text": "UIManager.Instance.ShowView(\"Forge/EquipmentDetailPage\", UIType.Popup, 2, heroEquipMeta);"
+        },
+        {
+          "line": 384,
+          "text": "UIManager.Instance.ShowView(\"Forge/TradeInstructionPage\", UIType.Popup);"
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIEquipmentDetailCom.cs",
+        "sha256": "ab688485f81a8aff1a968d352f75fa4884c15b8971a8963a13216d7318556cb4",
+        "bytes": 5350
+      },
+      "resourceReferences": []
+    },
+    {
+      "source": {
+        "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIHeroDetailEquipmentCom.cs",
+        "sha256": "c2471c7f7922a5b33e79b5ac6a88f17bd6beaa145d3ad84f43855ab32cf6f06d",
+        "bytes": 9456
+      },
+      "resourceReferences": [
+        {
+          "line": 282,
+          "text": "if (await UIManager.Instance.ShowViewAwait(\"Hero/EquipmentStrengthDetailPage\", UIType.Popup, GetSelectedType(), heroData.Id) is UIEquipmentStrengthDetailView uIEquipmentStrengthDetailView)"
+        },
+        {
+          "line": 326,
+          "text": "UIManager.Instance.ShowView(\"Common/CommonCheckBox\", UIType.MsgBox, checkParams);"
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIEquipmentStrengthDetailView.cs",
+        "sha256": "e36d708d425eb5e4b6628eb3a22620ef81e1bee092c37af8cbff23629e371810",
+        "bytes": 12778
+      },
+      "resourceReferences": []
+    },
+    {
+      "source": {
+        "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UIBuildingPanel.cs",
+        "sha256": "7ac0830f9f57c12023787c7b09c6c4b5eb240702995cd669e9ced4f09e54aad1",
+        "bytes": 4309
+      },
+      "resourceReferences": [
+        {
+          "line": 58,
+          "text": "UIUtils.ShowUIEffect(\"e_ui_shangdian_shengji_1\", ((GComponent)upgradeBtn).GetChild(\"effect\").asGraph).Forget();"
+        },
+        {
+          "line": 113,
+          "text": "UIUtils.ShowUIEffect(\"e_ui_shangdian_shengji_2\", ((GComponent)this).GetChild(\"upgradeEffect\").asGraph).Forget();"
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/BuildingHeroStateBuyEquipment.cs",
+        "sha256": "91df0c2ee59293fcff7b61d786d26ca9e58dd5b98bbe409a03ab08a8bfe7f5d2",
+        "bytes": 5594
+      },
+      "resourceReferences": [
+        {
+          "line": 40,
+          "text": "GameObject val = GameObject.Find($\"Point_{param.targetBuildingID}\");"
+        },
+        {
+          "line": 56,
+          "text": "Debug.LogError((object)$\"HeroID:{hero.GetHeroData().Id} not find Point_{param.targetBuildingID}\");"
+        },
+        {
+          "line": 82,
+          "text": "GLabel obj = UIPackage.CreateObject(\"Building\", \"BuyAnimIcon\").asLabel;"
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/BuildingHeroStateBuyEquipmentWait.cs",
+        "sha256": "6d42a1597a613be85cfce157ec8459c68a65c9e53c5fc10e9d7af0a61e54e136",
+        "bytes": 571
+      },
+      "resourceReferences": []
+    },
+    {
+      "source": {
+        "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/UITradeMarketView.cs",
+        "sha256": "a9fedf29f2b67aa4fc6164443976c36e2c9db2f3db881e0b4c1ba7cf2b6030bd",
+        "bytes": 18381
+      },
+      "resourceReferences": [
+        {
+          "line": 29,
+          "text": "UIManager.Instance.ShowView(\"Shop/TradeMarketLogPage\", UIType.Popup);"
+        },
+        {
+          "line": 136,
+          "text": "UIManager.Instance.ShowView(\"Shop/TradeMarketLogPage\", UIType.Popup);"
+        },
+        {
+          "line": 164,
+          "text": "LoadSpine(npcPoint, \"e_ui_bg_trading_1/e_ui_bg_trading_1\").Forget();"
+        },
+        {
+          "line": 440,
+          "text": "UIManager.Instance.ShowView(\"Forge/EquipmentDetailPage\", UIType.Popup, 2, auctionHouseEquipmentMeta.equip);"
+        },
+        {
+          "line": 464,
+          "text": "UIManager.Instance.ShowView(\"Shop/ShopBuyPage\", UIType.Popup, data, ShopType.AuctionHouse);"
+        },
+        {
+          "line": 512,
+          "text": "(await UIUtils.ShowSpine(\"role_01/role_01\", heroArea, new Vector3(164f, -46f, 0f), Vector3.zero, Vector2.op_Implicit(Vector2.one), \"\", loop: false, null, cts)).GetComponentInChildren<SkeletonAnimation>().AnimationState.SetAnimation(0, \"idle\", true);"
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "research/code-study/managed/decompiled/HotUpdate/Zombie/BuildingGameMode.cs",
+        "sha256": "277b3895589f02c19c549ffef43a4ad6bdaa34ec2d638a65c5820332a362ce27",
+        "bytes": 52051
+      },
+      "resourceReferences": [
+        {
+          "line": 147,
+          "text": "mainView = (await UIManager.Instance.ShowViewAwait(\"Main/MainPage\", UIType.Screen)) as UIMainView;"
+        },
+        {
+          "line": 193,
+          "text": "InitNPCs();"
+        },
+        {
+          "line": 313,
+          "text": "InitNPCs();"
+        },
+        {
+          "line": 605,
+          "text": "await UIManager.Instance.ShowViewAwait(\"TurfWar/TurfWarMainPage\", UIType.Screen);"
+        },
+        {
+          "line": 624,
+          "text": "await UIManager.Instance.ShowViewAwait(\"MineWar/MineWarMainPage\", UIType.Screen);"
+        },
+        {
+          "line": 663,
+          "text": "UICommonCheck checkBox = (await UIManager.Instance.ShowViewAwait(\"Common/CommonCheckBox\", UIType.MsgBox)) as UICommonCheck;"
+        },
+        {
+          "line": 667,
+          "text": "UIManager.Instance.ShowViewAwait(\"Level/ExploreMapPage\", UIType.Screen, true);"
+        },
+        {
+          "line": 680,
+          "text": "EffectBehaviour obj = await EffectManager.Instance.CreateEffect(\"ef_yx_swim_smoke\", isAutoRelease: false);"
+        },
+        {
+          "line": 687,
+          "text": "EffectBehaviour obj = await EffectManager.Instance.CreateEffect(\"e_scene_gouhuo_1\", isAutoRelease: false);"
+        },
+        {
+          "line": 818,
+          "text": "EffectBehaviour obj = await EffectManager.Instance.CreateEffect(effectName, isAutoRelease: true);"
+        },
+        {
+          "line": 835,
+          "text": "await UIManager.Instance.ShowViewAwait(\"Building/GatherHeroPage\", UIType.Popup);"
+        },
+        {
+          "line": 933,
+          "text": "EffectBehaviour effect = await EffectManager.Instance.CreateEffect(effectName, isAutoRelease: false);"
+        },
+        {
+          "line": 985,
+          "text": "UIManager.Instance.ShowView(\"Main/ScreenFocusPage\", UIType.Popup);"
+        },
+        {
+          "line": 1000,
+          "text": "EffectBehaviour obj = await EffectManager.Instance.CreateEffect(\"e_chuansongmen_1\", isAutoRelease: false);"
+        },
+        {
+          "line": 1072,
+          "text": "private void InitNPCs()"
+        },
+        {
+          "line": 1075,
+          "text": "string[] array = new string[10] { \"NPC_doghouse\", \"NPC_vendor\", \"NPC_hotel\", \"NPC_tailor\", \"NPC_auction_2\", \"NPC_diningcar_2\", \"NPC_priest_2\", \"NPC_forgingtable_2\", \"NPC_mage\", \"NPC_brother_2\" };"
+        },
+        {
+          "line": 1462,
+          "text": "UIManager.Instance.ShowView(\"Day3Rank/Day3RankLoginPage\", UIType.Top);"
+        }
+      ]
+    }
+  ],
+  "limits": "Resource reference index only. Not full method review or implementation/acceptance sign-off."
+}

@@ -8421,6 +8421,1242 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext271320 = 93722355;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200001-Context-2714-2-0
+        /// 库存已满，请先整理装备
+        /// </summary>
+        public const int LGCommonTextContext271420 = 1633271957;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200002-Context-2715-2-0
+        /// 装备已锁定，请先解锁
+        /// </summary>
+        public const int LGCommonTextContext271520 = 249190253;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200003-Context-2716-2-0
+        /// 已达最高强化等级
+        /// </summary>
+        public const int LGCommonTextContext271620 = 2145953037;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200004-Context-2717-2-0
+        /// 是否花费{2}钻石购买{0}×{1}？
+        /// </summary>
+        public const int LGCommonTextContext271720 = 1475810413;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200005-Context-2718-2-0
+        /// 交易行上新，{0}正在拍卖中
+        /// </summary>
+        public const int LGCommonTextContext271820 = 175159653;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200006-Context-2719-2-0
+        /// 打造说明
+        /// </summary>
+        public const int LGCommonTextContext271920 = 897981549;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200007-Context-2720-2-0
+        /// 1、铁匠铺打造各职业武器，裁缝铺打造防具，炼金商店打造饰品；
+        /// 2、升级建筑，可以解锁更好的打造配方；
+        /// 3、配方打造需要的是一些比较常见的材料，只要材料足够可以无限打造；
+        /// 4、图纸打造还额外需要一些稀有材料，而且能打造出具有更强属性的装备，但是图纸在打造的时候会被一同消耗，缺少图纸则无法进行打造；
+        /// </summary>
+        public const int LGCommonTextContext272020 = 1094274200;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-2110001-Context-2721-2-0
+        /// 词缀效果
+        /// [color=#E25254]◇[/color]攻击加成[color=#7B9E2C]+2%~8%[/color]
+        /// </summary>
+        public const int LGCommonTextContext272120 = 843325543;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-2110011-Context-2727-2-0
+        /// 词缀效果
+        /// [color=#E25254]◇[/color]护甲加成[color=#7B9E2C]+2%~8%[/color]
+        /// </summary>
+        public const int LGCommonTextContext272720 = 1153967866;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-2110021-Context-2729-2-0
+        /// 词缀效果
+        /// [color=#E25254]◇[/color]生命加成[color=#7B9E2C]+2%~8%[/color]
+        /// </summary>
+        public const int LGCommonTextContext272920 = 1772468169;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-710301-Context-2753-2-0
+        /// 紫晶大剑
+        /// </summary>
+        public const int LGCommonTextContext275320 = 1531398311;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-2110301-Context-2754-2-0
+        /// 词缀效果
+        /// [color=#E25254]◇[/color]攻击加成[color=#7B9E2C]+2%~8%[/color]
+        /// [color=#E25254]◇[/color]随机属性词条
+        /// </summary>
+        public const int LGCommonTextContext275420 = 1551878380;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-710302-Context-2755-2-0
+        /// 紫晶匕首
+        /// </summary>
+        public const int LGCommonTextContext275520 = 1068280190;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-710303-Context-2757-2-0
+        /// 紫晶火枪
+        /// </summary>
+        public const int LGCommonTextContext275720 = 629360445;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-710304-Context-2759-2-0
+        /// 紫晶法杖
+        /// </summary>
+        public const int LGCommonTextContext275920 = 1660756424;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-710305-Context-2761-2-0
+        /// 紫晶魔导书
+        /// </summary>
+        public const int LGCommonTextContext276120 = 870983014;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-710311-Context-2763-2-0
+        /// 紫晶外衣
+        /// </summary>
+        public const int LGCommonTextContext276320 = 1346579683;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-2110311-Context-2764-2-0
+        /// 词缀效果
+        /// [color=#E25254]◇[/color]护甲加成[color=#7B9E2C]+2%~8%[/color]
+        /// [color=#E25254]◇[/color]随机属性词条
+        /// </summary>
+        public const int LGCommonTextContext276420 = 1973512628;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-710321-Context-2765-2-0
+        /// 紫晶戒指
+        /// </summary>
+        public const int LGCommonTextContext276520 = 616853596;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-2110321-Context-2766-2-0
+        /// 词缀效果
+        /// [color=#E25254]◇[/color]生命加成[color=#7B9E2C]+2%~8%[/color]
+        /// [color=#E25254]◇[/color]随机属性词条
+        /// </summary>
+        public const int LGCommonTextContext276620 = 1285784999;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-810301-Context-2809-2-0
+        /// 暮光大剑
+        /// </summary>
+        public const int LGCommonTextContext280920 = 1877617512;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-810302-Context-2811-2-0
+        /// 暗影匕首
+        /// </summary>
+        public const int LGCommonTextContext281120 = 288622010;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-810303-Context-2813-2-0
+        /// 夜枭火枪
+        /// </summary>
+        public const int LGCommonTextContext281320 = 756703009;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-810304-Context-2815-2-0
+        /// 虚空法杖
+        /// </summary>
+        public const int LGCommonTextContext281520 = 1230739416;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-810305-Context-2817-2-0
+        /// 禁忌魔导书
+        /// </summary>
+        public const int LGCommonTextContext281720 = 1353428259;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-810311-Context-2819-2-0
+        /// 灵纹外衣
+        /// </summary>
+        public const int LGCommonTextContext281920 = 1869412978;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-810321-Context-2821-2-0
+        /// 秘法戒指
+        /// </summary>
+        public const int LGCommonTextContext282120 = 1612551844;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-910301-Context-2865-2-0
+        /// 噬魂大剑
+        /// </summary>
+        public const int LGCommonTextContext286520 = 362633081;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-910302-Context-2867-2-0
+        /// 湮灭匕首
+        /// </summary>
+        public const int LGCommonTextContext286720 = 2051473172;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-910303-Context-2869-2-0
+        /// 暗鸦火枪
+        /// </summary>
+        public const int LGCommonTextContext286920 = 708342423;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-910304-Context-2871-2-0
+        /// 诅咒法杖
+        /// </summary>
+        public const int LGCommonTextContext287120 = 724953121;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-910305-Context-2873-2-0
+        /// 灾厄魔导书
+        /// </summary>
+        public const int LGCommonTextContext287320 = 1668840238;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-910311-Context-2875-2-0
+        /// 符文外衣
+        /// </summary>
+        public const int LGCommonTextContext287520 = 1938006827;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-910321-Context-2877-2-0
+        /// 紫水晶戒指
+        /// </summary>
+        public const int LGCommonTextContext287720 = 1629500368;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-910401-Context-2879-2-0
+        /// 灰烬使者大剑
+        /// </summary>
+        public const int LGCommonTextContext287920 = 596725947;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-2310401-Context-2880-2-0
+        /// 词缀效果
+        /// [color=#E25254]◇[/color]攻击加成[color=#7B9E2C]+2%~8%[/color]
+        /// [color=#E25254]◇[/color]随机属性词条
+        /// [color=#E25254]◇[/color]随机属性词条
+        /// </summary>
+        public const int LGCommonTextContext288020 = 1346768969;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-910402-Context-2881-2-0
+        /// 埃辛诺斯匕首
+        /// </summary>
+        public const int LGCommonTextContext288120 = 542634595;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-910403-Context-2883-2-0
+        /// 群星之怒火枪
+        /// </summary>
+        public const int LGCommonTextContext288320 = 1619619660;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-910404-Context-2885-2-0
+        /// 埃提耶什法杖
+        /// </summary>
+        public const int LGCommonTextContext288520 = 576781033;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-910405-Context-2887-2-0
+        /// 守护者魔导书
+        /// </summary>
+        public const int LGCommonTextContext288720 = 1438717838;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-910411-Context-2889-2-0
+        /// 炎魔外衣
+        /// </summary>
+        public const int LGCommonTextContext288920 = 52588123;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-2310411-Context-2890-2-0
+        /// 词缀效果
+        /// [color=#E25254]◇[/color]护甲加成[color=#7B9E2C]+2%~8%[/color]
+        /// [color=#E25254]◇[/color]随机属性词条
+        /// [color=#E25254]◇[/color]随机属性词条
+        /// </summary>
+        public const int LGCommonTextContext289020 = 1906242411;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-910421-Context-2891-2-0
+        /// 太阳之戒
+        /// </summary>
+        public const int LGCommonTextContext289120 = 1926328947;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-2310421-Context-2892-2-0
+        /// 词缀效果
+        /// [color=#E25254]◇[/color]生命加成[color=#7B9E2C]+2%~8%[/color]
+        /// [color=#E25254]◇[/color]随机属性词条
+        /// [color=#E25254]◇[/color]随机属性词条
+        /// </summary>
+        public const int LGCommonTextContext289220 = 1672779716;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1010301-Context-2935-2-0
+        /// 虚空大剑
+        /// </summary>
+        public const int LGCommonTextContext293520 = 971957003;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1010302-Context-2937-2-0
+        /// 影杀匕首
+        /// </summary>
+        public const int LGCommonTextContext293720 = 1142774726;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1010303-Context-2939-2-0
+        /// 暗月火枪
+        /// </summary>
+        public const int LGCommonTextContext293920 = 9092881;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1010304-Context-2941-2-0
+        /// 邪能法杖
+        /// </summary>
+        public const int LGCommonTextContext294120 = 1304179837;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1010305-Context-2943-2-0
+        /// 噬魂魔导书
+        /// </summary>
+        public const int LGCommonTextContext294320 = 985518022;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1010311-Context-2945-2-0
+        /// 魔化外衣
+        /// </summary>
+        public const int LGCommonTextContext294520 = 206594515;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1010321-Context-2947-2-0
+        /// 暗影戒指
+        /// </summary>
+        public const int LGCommonTextContext294720 = 1078231708;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1010401-Context-2949-2-0
+        /// 史诗大剑
+        /// </summary>
+        public const int LGCommonTextContext294920 = 1585980059;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1010402-Context-2951-2-0
+        /// 史诗匕首
+        /// </summary>
+        public const int LGCommonTextContext295120 = 1618891017;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1010403-Context-2953-2-0
+        /// 史诗火枪
+        /// </summary>
+        public const int LGCommonTextContext295320 = 1565455434;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1010404-Context-2955-2-0
+        /// 史诗橡木法杖
+        /// </summary>
+        public const int LGCommonTextContext295520 = 1248232911;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1010405-Context-2957-2-0
+        /// 史诗魔导书
+        /// </summary>
+        public const int LGCommonTextContext295720 = 1377719316;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1010411-Context-2959-2-0
+        /// 丝绸刺绣外衣
+        /// </summary>
+        public const int LGCommonTextContext295920 = 948521105;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1010421-Context-2961-2-0
+        /// 黄金戒指
+        /// </summary>
+        public const int LGCommonTextContext296120 = 897026891;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1110301-Context-3005-2-0
+        /// 大师大剑
+        /// </summary>
+        public const int LGCommonTextContext300520 = 1827131761;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1110302-Context-3007-2-0
+        /// 大师匕首
+        /// </summary>
+        public const int LGCommonTextContext300720 = 1981790540;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1110303-Context-3009-2-0
+        /// 大师火枪
+        /// </summary>
+        public const int LGCommonTextContext300920 = 1603124615;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1110304-Context-3011-2-0
+        /// 大师紫木法杖
+        /// </summary>
+        public const int LGCommonTextContext301120 = 1879702297;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1110305-Context-3013-2-0
+        /// 大师魔导书
+        /// </summary>
+        public const int LGCommonTextContext301320 = 1664257598;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1110311-Context-3015-2-0
+        /// 魔法布外衣
+        /// </summary>
+        public const int LGCommonTextContext301520 = 806131363;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1110321-Context-3017-2-0
+        /// 白金戒指
+        /// </summary>
+        public const int LGCommonTextContext301720 = 2056770636;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1110401-Context-3019-2-0
+        /// 龙鳞大剑
+        /// </summary>
+        public const int LGCommonTextContext301920 = 2098675291;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1110402-Context-3021-2-0
+        /// 龙牙匕首
+        /// </summary>
+        public const int LGCommonTextContext302120 = 1588717647;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1110403-Context-3023-2-0
+        /// 巨龙火枪
+        /// </summary>
+        public const int LGCommonTextContext302320 = 253337136;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1110404-Context-3025-2-0
+        /// 龙息法杖
+        /// </summary>
+        public const int LGCommonTextContext302520 = 1522382957;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1110405-Context-3027-2-0
+        /// 龙魂魔导书
+        /// </summary>
+        public const int LGCommonTextContext302720 = 35297082;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1110411-Context-3029-2-0
+        /// 龙鳞外衣
+        /// </summary>
+        public const int LGCommonTextContext302920 = 564079447;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1110421-Context-3031-2-0
+        /// 龙晶戒指
+        /// </summary>
+        public const int LGCommonTextContext303120 = 1684011291;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1120301-Context-3075-2-0
+        /// 神铸大剑
+        /// </summary>
+        public const int LGCommonTextContext307520 = 2120160897;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1120302-Context-3077-2-0
+        /// 神铸匕首
+        /// </summary>
+        public const int LGCommonTextContext307720 = 310438140;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1120303-Context-3079-2-0
+        /// 神铸火枪
+        /// </summary>
+        public const int LGCommonTextContext307920 = 1536080783;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1120304-Context-3081-2-0
+        /// 神铸法杖
+        /// </summary>
+        public const int LGCommonTextContext308120 = 1124231643;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1120305-Context-3083-2-0
+        /// 神铸魔导书
+        /// </summary>
+        public const int LGCommonTextContext308320 = 2130130196;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1120311-Context-3085-2-0
+        /// 神铸外衣
+        /// </summary>
+        public const int LGCommonTextContext308520 = 1738671321;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1120321-Context-3087-2-0
+        /// 神铸戒指
+        /// </summary>
+        public const int LGCommonTextContext308720 = 999872290;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1120401-Context-3089-2-0
+        /// 创世大剑
+        /// </summary>
+        public const int LGCommonTextContext308920 = 1883494865;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1120402-Context-3091-2-0
+        /// 创世匕首
+        /// </summary>
+        public const int LGCommonTextContext309120 = 1201778011;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1120403-Context-3093-2-0
+        /// 创世火枪
+        /// </summary>
+        public const int LGCommonTextContext309320 = 1550071172;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1120404-Context-3095-2-0
+        /// 创世法杖
+        /// </summary>
+        public const int LGCommonTextContext309520 = 1034828017;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1120405-Context-3097-2-0
+        /// 创世魔导书
+        /// </summary>
+        public const int LGCommonTextContext309720 = 277275478;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1120411-Context-3099-2-0
+        /// 创世外衣
+        /// </summary>
+        public const int LGCommonTextContext309920 = 717003139;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-1120421-Context-3101-2-0
+        /// 创世戒指
+        /// </summary>
+        public const int LGCommonTextContext310120 = 345195984;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-3700010-Context-3103-2-0
+        /// 税收
+        /// </summary>
+        public const int LGCommonTextContext310320 = 1277965008;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-3760011-Context-3105-2-0
+        /// 副本获取
+        /// </summary>
+        public const int LGCommonTextContext310520 = 72183777;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-3760411-Context-3184-2-0
+        /// 金币商店（中级村庄III解锁该商品）
+        /// </summary>
+        public const int LGCommonTextContext318420 = 2053333314;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-876055-Context-3212-2-0
+        /// 穆拉丁的望远镜
+        /// </summary>
+        public const int LGCommonTextContext321220 = 745521675;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-3760581-Context-3220-2-0
+        /// 金币商店（高级村庄III解锁该商品）
+        /// </summary>
+        public const int LGCommonTextContext322020 = 114136087;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-3760751-Context-3256-2-0
+        /// 金币商店（高级村庄VII解锁该商品）
+        /// </summary>
+        public const int LGCommonTextContext325620 = 737362535;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-876077-Context-3257-2-0
+        /// 坚韧的赤岩之颚
+        /// </summary>
+        public const int LGCommonTextContext325720 = 570996480;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-876078-Context-3259-2-0
+        /// 覆羽蛇鳞
+        /// </summary>
+        public const int LGCommonTextContext325920 = 1069535305;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-876079-Context-3261-2-0
+        /// 海巨人的脚灰
+        /// </summary>
+        public const int LGCommonTextContext326120 = 1277632131;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-3760971-Context-3298-2-0
+        /// 金币商店（高级村庄IX解锁该商品）
+        /// </summary>
+        public const int LGCommonTextContext329820 = 495198109;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-3761101-Context-3319-2-0
+        /// 金币商店（无畏要塞I解锁该商品）
+        /// </summary>
+        public const int LGCommonTextContext331920 = 903241919;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-3761111-Context-3322-2-0
+        /// 金币商店（无畏要塞IX解锁该商品）
+        /// </summary>
+        public const int LGCommonTextContext332220 = 1675631886;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-3761121-Context-3325-2-0
+        /// 金币商店（暴风之城VIII解锁该商品）
+        /// </summary>
+        public const int LGCommonTextContext332520 = 1782891698;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004100-Context-3326-2-0
+        /// 攻击
+        /// </summary>
+        public const int LGCommonTextContext332620 = 1721258815;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104100-Context-3327-2-0
+        /// 攻击越高，英雄造成伤害越高
+        /// </summary>
+        public const int LGCommonTextContext332720 = 2006237287;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004101-Context-3328-2-0
+        /// 生命
+        /// </summary>
+        public const int LGCommonTextContext332820 = 945450652;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104101-Context-3329-2-0
+        /// 英雄可承受伤害总值
+        /// </summary>
+        public const int LGCommonTextContext332920 = 1108084096;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004103-Context-3330-2-0
+        /// 闪避率加成
+        /// </summary>
+        public const int LGCommonTextContext333020 = 183578867;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104103-Context-3331-2-0
+        /// 提高闪避攻击的概率
+        /// </summary>
+        public const int LGCommonTextContext333120 = 997597759;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004104-Context-3332-2-0
+        /// 命中率加成
+        /// </summary>
+        public const int LGCommonTextContext333220 = 1806709710;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104104-Context-3333-2-0
+        /// 提高攻击命中的概率
+        /// </summary>
+        public const int LGCommonTextContext333320 = 592925810;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004106-Context-3334-2-0
+        /// 嘲讽率
+        /// </summary>
+        public const int LGCommonTextContext333420 = 658289630;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104106-Context-3335-2-0
+        /// 嘲讽率越高，敌方普攻越容易选中自身
+        /// </summary>
+        public const int LGCommonTextContext333520 = 1408014726;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004107-Context-3336-2-0
+        /// 护甲
+        /// </summary>
+        public const int LGCommonTextContext333620 = 304117257;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104107-Context-3337-2-0
+        /// 降低英雄受到的伤害
+        /// </summary>
+        public const int LGCommonTextContext333720 = 340379565;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004111-Context-3338-2-0
+        /// 暴击伤害加成
+        /// </summary>
+        public const int LGCommonTextContext333820 = 1632345178;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104111-Context-3339-2-0
+        /// 造成暴击时，伤害提升比例
+        /// </summary>
+        public const int LGCommonTextContext333920 = 1258930026;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004112-Context-3340-2-0
+        /// 攻击加成
+        /// </summary>
+        public const int LGCommonTextContext334020 = 739706070;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104112-Context-3341-2-0
+        /// 攻击值提升比例
+        /// </summary>
+        public const int LGCommonTextContext334120 = 449396582;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004113-Context-3342-2-0
+        /// 生命加成
+        /// </summary>
+        public const int LGCommonTextContext334220 = 428556353;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104113-Context-3343-2-0
+        /// 生命值提升比例
+        /// </summary>
+        public const int LGCommonTextContext334320 = 398440421;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004114-Context-3344-2-0
+        /// 护甲加成
+        /// </summary>
+        public const int LGCommonTextContext334420 = 1364657924;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104114-Context-3345-2-0
+        /// 护甲值提升比例
+        /// </summary>
+        public const int LGCommonTextContext334520 = 2107054360;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004116-Context-3346-2-0
+        /// 抗暴率加成
+        /// </summary>
+        public const int LGCommonTextContext334620 = 413084976;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104116-Context-3347-2-0
+        /// 降低自身受到暴击的概率
+        /// </summary>
+        public const int LGCommonTextContext334720 = 739125040;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004117-Context-3348-2-0
+        /// 暴击伤害减免
+        /// </summary>
+        public const int LGCommonTextContext334820 = 1278819863;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104117-Context-3349-2-0
+        /// 受到暴击时，伤害降低比例
+        /// </summary>
+        public const int LGCommonTextContext334920 = 144583227;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004118-Context-3350-2-0
+        /// 反击率
+        /// </summary>
+        public const int LGCommonTextContext335020 = 1033529217;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104118-Context-3351-2-0
+        /// 受到攻击后自身进行反击的概率
+        /// </summary>
+        public const int LGCommonTextContext335120 = 891424145;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004119-Context-3352-2-0
+        /// 反击抵抗
+        /// </summary>
+        public const int LGCommonTextContext335220 = 56817226;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104119-Context-3353-2-0
+        /// 造成伤害时，降低对方触发反击的概率
+        /// </summary>
+        public const int LGCommonTextContext335320 = 914204806;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004120-Context-3354-2-0
+        /// 反击伤害加成
+        /// </summary>
+        public const int LGCommonTextContext335420 = 116675560;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104120-Context-3355-2-0
+        /// 造成反击时伤害提升比例
+        /// </summary>
+        public const int LGCommonTextContext335520 = 1755414888;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004121-Context-3356-2-0
+        /// 反击伤害减免
+        /// </summary>
+        public const int LGCommonTextContext335620 = 1125490935;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104121-Context-3357-2-0
+        /// 受到反击时伤害降低比例
+        /// </summary>
+        public const int LGCommonTextContext335720 = 949612259;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004122-Context-3358-2-0
+        /// 连击率
+        /// </summary>
+        public const int LGCommonTextContext335820 = 625105190;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104122-Context-3359-2-0
+        /// 造成攻击后额外进行普攻的概率
+        /// 无法连续触发连击
+        /// </summary>
+        public const int LGCommonTextContext335920 = 512650298;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004123-Context-3360-2-0
+        /// 连击抵抗
+        /// </summary>
+        public const int LGCommonTextContext336020 = 1942705740;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104123-Context-3361-2-0
+        /// 受到伤害时，降低对方触发连击的概率
+        /// </summary>
+        public const int LGCommonTextContext336120 = 737416636;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004124-Context-3362-2-0
+        /// 连击伤害加成
+        /// </summary>
+        public const int LGCommonTextContext336220 = 1986135989;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104124-Context-3363-2-0
+        /// 造成连击时伤害提升比例
+        /// </summary>
+        public const int LGCommonTextContext336320 = 90852965;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004125-Context-3364-2-0
+        /// 连击伤害减免
+        /// </summary>
+        public const int LGCommonTextContext336420 = 2105737686;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104125-Context-3365-2-0
+        /// 受到连击时伤害降低比例
+        /// </summary>
+        public const int LGCommonTextContext336520 = 998438650;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004126-Context-3366-2-0
+        /// 吸血率
+        /// </summary>
+        public const int LGCommonTextContext336620 = 1144157339;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104126-Context-3367-2-0
+        /// 造成伤害后自身恢复伤害值血量的比例
+        /// </summary>
+        public const int LGCommonTextContext336720 = 1090734879;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004127-Context-3368-2-0
+        /// 吸血减免
+        /// </summary>
+        public const int LGCommonTextContext336820 = 1241306512;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104127-Context-3369-2-0
+        /// 降低自身受到伤害后对方吸血量的比例
+        /// </summary>
+        public const int LGCommonTextContext336920 = 1125725736;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004129-Context-3370-2-0
+        /// 最终伤害加成
+        /// </summary>
+        public const int LGCommonTextContext337020 = 1675797939;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104129-Context-3371-2-0
+        /// 造成伤害时最终伤害提升比例
+        /// </summary>
+        public const int LGCommonTextContext337120 = 1686558347;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004130-Context-3372-2-0
+        /// 技能伤害加成
+        /// </summary>
+        public const int LGCommonTextContext337220 = 300334691;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104130-Context-3373-2-0
+        /// 造成技能伤害时伤害提升比例
+        /// </summary>
+        public const int LGCommonTextContext337320 = 197273927;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004131-Context-3374-2-0
+        /// 技能伤害减免
+        /// </summary>
+        public const int LGCommonTextContext337420 = 1427127944;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104131-Context-3375-2-0
+        /// 受到技能伤害时伤害降低比例
+        /// </summary>
+        public const int LGCommonTextContext337520 = 171239192;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004132-Context-3376-2-0
+        /// 最终伤害减免
+        /// </summary>
+        public const int LGCommonTextContext337620 = 75073741;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104132-Context-3377-2-0
+        /// 受到伤害时最终伤害降低比例
+        /// </summary>
+        public const int LGCommonTextContext337720 = 1476250245;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004133-Context-3378-2-0
+        /// 普攻伤害加成
+        /// </summary>
+        public const int LGCommonTextContext337820 = 949729254;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104133-Context-3379-2-0
+        /// 造成普攻伤害时伤害提升比例
+        /// </summary>
+        public const int LGCommonTextContext337920 = 418210026;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004134-Context-3380-2-0
+        /// 普攻伤害减免
+        /// </summary>
+        public const int LGCommonTextContext338020 = 1570466582;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104134-Context-3381-2-0
+        /// 受到普攻伤害时伤害降低比例
+        /// </summary>
+        public const int LGCommonTextContext338120 = 1292484730;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004136-Context-3382-2-0
+        /// 恢复加成
+        /// </summary>
+        public const int LGCommonTextContext338220 = 1432119266;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104136-Context-3383-2-0
+        /// 提升自身受到治疗时治疗量的比例
+        /// </summary>
+        public const int LGCommonTextContext338320 = 582659506;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004727-Context-3384-2-0
+        /// 暴击值
+        /// </summary>
+        public const int LGCommonTextContext338420 = 122449316;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104727-Context-3385-2-0
+        /// 每提升1点，提升造成暴击的概率
+        /// </summary>
+        public const int LGCommonTextContext338520 = 748623372;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004728-Context-3386-2-0
+        /// 抗暴值
+        /// </summary>
+        public const int LGCommonTextContext338620 = 413607165;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104728-Context-3387-2-0
+        /// 每提升1点，降低自身受到暴击的概率
+        /// </summary>
+        public const int LGCommonTextContext338720 = 223623637;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004729-Context-3388-2-0
+        /// 命中值
+        /// </summary>
+        public const int LGCommonTextContext338820 = 1897768406;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104729-Context-3389-2-0
+        /// 每提升1点，提升攻击命中的概率
+        /// </summary>
+        public const int LGCommonTextContext338920 = 1327813018;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004730-Context-3390-2-0
+        /// 闪避值
+        /// </summary>
+        public const int LGCommonTextContext339020 = 1975551077;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104730-Context-3391-2-0
+        /// 每提升1点，提升自身闪避攻击的概率
+        /// </summary>
+        public const int LGCommonTextContext339120 = 1216980641;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004731-Context-3392-2-0
+        /// 暴击值加成
+        /// </summary>
+        public const int LGCommonTextContext339220 = 168249966;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104731-Context-3393-2-0
+        /// 暴击值提升比例
+        /// </summary>
+        public const int LGCommonTextContext339320 = 1999799030;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004732-Context-3394-2-0
+        /// 抗暴值加成
+        /// </summary>
+        public const int LGCommonTextContext339420 = 2041606923;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104732-Context-3395-2-0
+        /// 抗暴值提升比例
+        /// </summary>
+        public const int LGCommonTextContext339520 = 659557659;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004737-Context-3396-2-0
+        /// 速度加成
+        /// </summary>
+        public const int LGCommonTextContext339620 = 1213819260;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104737-Context-3397-2-0
+        /// 速度值提升比例
+        /// </summary>
+        public const int LGCommonTextContext339720 = 1655245208;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004756-Context-3398-2-0
+        /// 普攻破防
+        /// </summary>
+        public const int LGCommonTextContext339820 = 689630717;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104756-Context-3399-2-0
+        /// 当自身普攻破防低于敌方普攻格挡时，降低自身普攻伤害
+        /// 最低降至60%
+        /// </summary>
+        public const int LGCommonTextContext339920 = 33424741;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004757-Context-3400-2-0
+        /// 普攻格挡
+        /// </summary>
+        public const int LGCommonTextContext340020 = 765875256;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104757-Context-3401-2-0
+        /// 当自身普攻格挡高于敌方普攻破防时，降低敌方普攻伤害
+        /// 最低降至60%
+        /// </summary>
+        public const int LGCommonTextContext340120 = 796402784;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004758-Context-3402-2-0
+        /// 技能破防
+        /// </summary>
+        public const int LGCommonTextContext340220 = 1252233357;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104758-Context-3403-2-0
+        /// 当自身技能破防低于敌方技能格挡时，降低自身技能伤害
+        /// 最低降至60%
+        /// </summary>
+        public const int LGCommonTextContext340320 = 14768309;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004759-Context-3404-2-0
+        /// 技能格挡
+        /// </summary>
+        public const int LGCommonTextContext340420 = 1294660702;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104759-Context-3405-2-0
+        /// 当自身技能格挡高于敌方技能破防时，降低敌方技能伤害
+        /// 最低降至60%
+        /// </summary>
+        public const int LGCommonTextContext340520 = 1380069658;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004790-Context-3406-2-0
+        /// 持续伤害加成
+        /// </summary>
+        public const int LGCommonTextContext340620 = 272948733;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104790-Context-3407-2-0
+        /// 对目标造成持续伤害时，伤害提升比例
+        /// </summary>
+        public const int LGCommonTextContext340720 = 1721737749;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4004791-Context-3408-2-0
+        /// 持续伤害减免
+        /// </summary>
+        public const int LGCommonTextContext340820 = 804336166;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4104791-Context-3409-2-0
+        /// 受到持续伤害时，伤害减免比例
+        /// </summary>
+        public const int LGCommonTextContext340920 = 979265850;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200010-Context-3410-2-0
+        /// 强化
+        /// </summary>
+        public const int LGCommonTextContext341020 = 518361607;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200011-Context-3411-2-0
+        /// 强化等级{0}解锁
+        /// </summary>
+        public const int LGCommonTextContext341120 = 130516261;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200012-Context-3412-2-0
+        /// 满级
+        /// </summary>
+        public const int LGCommonTextContext341220 = 1203442251;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200013-Context-3413-2-0
+        /// 装备已满级
+        /// </summary>
+        public const int LGCommonTextContext341320 = 1201688285;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200014-Context-3414-2-0
+        /// 无装备可强化
+        /// </summary>
+        public const int LGCommonTextContext341420 = 421991823;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200015-Context-3415-2-0
+        /// 强化功能未解锁
+        /// </summary>
+        public const int LGCommonTextContext341520 = 1052617901;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200017-Context-3417-2-0
+        /// 装备属性
+        /// </summary>
+        public const int LGCommonTextContext341720 = 1761378181;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200018-Context-3418-2-0
+        /// 无装备
+        /// </summary>
+        public const int LGCommonTextContext341820 = 152490055;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200019-Context-3419-2-0
+        /// 橙色装备60级解锁强化
+        /// </summary>
+        public const int LGCommonTextContext341920 = 1516886949;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200020-Context-3420-2-0
+        /// 强化材料
+        /// </summary>
+        public const int LGCommonTextContext342020 = 807824377;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200021-Context-3421-2-0
+        /// 装备强化
+        /// </summary>
+        public const int LGCommonTextContext342120 = 1187488783;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200022-Context-3422-2-0
+        /// 强化等级
+        /// </summary>
+        public const int LGCommonTextContext342220 = 16783565;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200030-Context-3424-2-0
+        /// 待售装备
+        /// </summary>
+        public const int LGCommonTextContext342420 = 1585365342;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200031-Context-3425-2-0
+        /// 暂无装备拍卖
+        /// </summary>
+        public const int LGCommonTextContext342520 = 432732512;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200032-Context-3426-2-0
+        /// 剩余时间：{0}
+        /// </summary>
+        public const int LGCommonTextContext342620 = 2052415886;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200033-Context-3427-2-0
+        /// 已过期
+        /// </summary>
+        public const int LGCommonTextContext342720 = 1838254772;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200034-Context-3428-2-0
+        /// 解锁地区{0}后开放
+        /// </summary>
+        public const int LGCommonTextContext342820 = 1826052934;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200035-Context-3429-2-0
+        /// 无特殊词条
+        /// </summary>
+        public const int LGCommonTextContext342920 = 582053112;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200039-Context-3433-2-0
+        /// 已过装备购买时效，无法购买
+        /// </summary>
+        public const int LGCommonTextContext343320 = 566738279;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200040-Context-3434-2-0
+        /// 锁定
+        /// </summary>
+        public const int LGCommonTextContext343420 = 1149707778;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200041-Context-3435-2-0
+        /// 解锁
+        /// </summary>
+        public const int LGCommonTextContext343520 = 1538579732;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200042-Context-3436-2-0
+        /// 分解
+        /// </summary>
+        public const int LGCommonTextContext343620 = 1386290306;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200043-Context-3437-2-0
+        /// 批量分解
+        /// </summary>
+        public const int LGCommonTextContext343720 = 1477064728;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200044-Context-3438-2-0
+        /// 库存：{0}/{1}
+        /// </summary>
+        public const int LGCommonTextContext343820 = 1079482042;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200045-Context-3439-2-0
+        /// 简略
+        /// </summary>
+        public const int LGCommonTextContext343920 = 159735068;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200046-Context-3440-2-0
+        /// 详细
+        /// </summary>
+        public const int LGCommonTextContext344020 = 714678079;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200047-Context-3441-2-0
+        /// 推荐
+        /// </summary>
+        public const int LGCommonTextContext344120 = 1519084637;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200048-Context-3442-2-0
+        /// 图纸
+        /// </summary>
+        public const int LGCommonTextContext344220 = 798467655;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200049-Context-3443-2-0
+        /// 全部
+        /// </summary>
+        public const int LGCommonTextContext344320 = 827503257;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200050-Context-3444-2-0
+        /// 购买缺少的材料
+        /// </summary>
+        public const int LGCommonTextContext344420 = 45583174;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200051-Context-3445-2-0
+        /// 合计：{0}钻石
+        /// </summary>
+        public const int LGCommonTextContext344520 = 1381199192;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200053-Context-3447-2-0
+        /// 武器
+        /// </summary>
+        public const int LGCommonTextContext344720 = 1198923084;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200054-Context-3448-2-0
+        /// 戒指
+        /// </summary>
+        public const int LGCommonTextContext344820 = 2098662630;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200056-Context-3450-2-0
+        /// 优质
+        /// </summary>
+        public const int LGCommonTextContext345020 = 450707701;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200057-Context-3451-2-0
+        /// 稀有
+        /// </summary>
+        public const int LGCommonTextContext345120 = 1254260523;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200058-Context-3452-2-0
+        /// 史诗
+        /// </summary>
+        public const int LGCommonTextContext345220 = 684030285;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200059-Context-3453-2-0
+        /// 传说
+        /// </summary>
+        public const int LGCommonTextContext345320 = 144532815;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200080-Context-3454-2-0
+        /// 装备打造中
+        /// </summary>
+        public const int LGCommonTextContext345420 = 2052097888;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200081-Context-3455-2-0
+        /// 打造成功
+        /// </summary>
+        public const int LGCommonTextContext345520 = 1803287858;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200082-Context-3456-2-0
+        /// 点击下方空白区域关闭界面
+        /// </summary>
+        public const int LGCommonTextContext345620 = 1028609312;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200100-Context-3457-2-0
+        /// 装备交易
+        /// </summary>
+        public const int LGCommonTextContext345720 = 1744135156;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200101-Context-3458-2-0
+        /// 没有可供更换的装备
+        /// </summary>
+        public const int LGCommonTextContext345820 = 359852732;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200102-Context-3459-2-0
+        /// 前往打造
+        /// </summary>
+        public const int LGCommonTextContext345920 = 1537597852;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200104-Context-3461-2-0
+        /// 未选择
+        /// </summary>
+        public const int LGCommonTextContext346120 = 2121746005;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200105-Context-3462-2-0
+        /// 词条详情
+        /// </summary>
+        public const int LGCommonTextContext346220 = 1935101909;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200106-Context-3463-2-0
+        /// 正在取货
+        /// </summary>
+        public const int LGCommonTextContext346320 = 507882269;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200107-Context-3464-2-0
+        /// 英雄职业
+        /// </summary>
+        public const int LGCommonTextContext346420 = 957887613;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200108-Context-3465-2-0
+        /// 盾战: 使用大剑作为武器
+        /// </summary>
+        public const int LGCommonTextContext346520 = 2102727789;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200109-Context-3466-2-0
+        /// 盗贼: 使用匕首作为武器
+        /// </summary>
+        public const int LGCommonTextContext346620 = 1768371037;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200110-Context-3467-2-0
+        /// 猎人: 使用弓箭作为武器
+        /// </summary>
+        public const int LGCommonTextContext346720 = 1768285896;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200111-Context-3468-2-0
+        /// 法师: 使用法杖作为武器
+        /// </summary>
+        public const int LGCommonTextContext346820 = 663177032;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200112-Context-3469-2-0
+        /// 牧师: 使用魔导书作为武器
+        /// </summary>
+        public const int LGCommonTextContext346920 = 225144544;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200113-Context-3470-2-0
+        /// 交易
+        /// </summary>
+        public const int LGCommonTextContext347020 = 1924421795;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200114-Context-3471-2-0
+        /// 职业不符
+        /// </summary>
+        public const int LGCommonTextContext347120 = 1610774047;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200115-Context-3472-2-0
+        /// 需要补货
+        /// </summary>
+        public const int LGCommonTextContext347220 = 1992210283;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200116-Context-3473-2-0
+        /// 英雄正在集结，无法交易
+        /// </summary>
+        public const int LGCommonTextContext347320 = 207500023;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200117-Context-3474-2-0
+        /// 战力:{0}
+        /// </summary>
+        public const int LGCommonTextContext347420 = 1227270051;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200118-Context-3475-2-0
+        /// 财产:{0}
+        /// </summary>
+        public const int LGCommonTextContext347520 = 1614443831;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200119-Context-3476-2-0
+        /// 随机词条
+        /// </summary>
+        public const int LGCommonTextContext347620 = 528273627;
+        /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1250101-Description-3-7-0
         /// 随机对一名敌人造成攻击*&lt;color=#206100&gt;100%&lt;/color&gt;的伤害，自身每拥有一层&lt;color=#206100&gt; &lt;a href=Buff_9&gt;坚固&lt;/a&gt; &lt;/color&gt;，该技能伤害提高&lt;color=#206100&gt;8%&lt;/color&gt;，冷却3回合
         /// </summary>
@@ -10102,36 +11338,6 @@ namespace Config
         /// </summary>
         public const int LGHeroAbilityDescription56970 = 1486483313;
         /// <summary>
-        /// LG-HeroStatConfig-HeroStat-1-Name-3-4-0
-        /// 攻击
-        /// </summary>
-        public const int LGHeroStatName340 = 952988518;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-1-Description-3-5-0
-        /// 攻击越高，英雄造成伤害越高
-        /// </summary>
-        public const int LGHeroStatDescription350 = 1597504878;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-5-Name-4-4-0
-        /// 护甲
-        /// </summary>
-        public const int LGHeroStatName440 = 1966653995;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-5-Description-4-5-0
-        /// 降低英雄受到的伤害
-        /// </summary>
-        public const int LGHeroStatDescription450 = 638139203;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-2-Name-5-4-0
-        /// 生命
-        /// </summary>
-        public const int LGHeroStatName540 = 315091583;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-2-Description-5-5-0
-        /// 英雄可承受伤害总值
-        /// </summary>
-        public const int LGHeroStatDescription550 = 670435629;
-        /// <summary>
         /// LG-HeroStatConfig-HeroStat-8-Name-6-4-0
         /// 速度
         /// </summary>
@@ -10152,160 +11358,6 @@ namespace Config
         /// 战斗中士气为0时，英雄逃跑
         /// </summary>
         public const int LGHeroStatDescription750 = 275250516;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-43-Name-8-4-0
-        /// 暴击值
-        /// </summary>
-        public const int LGHeroStatName840 = 1571601343;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-43-Description-8-5-0
-        /// 每提升1点，提升造成暴击的概率
-        /// </summary>
-        public const int LGHeroStatDescription850 = 1883969855;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-44-Name-9-4-0
-        /// 抗暴值
-        /// </summary>
-        public const int LGHeroStatName940 = 1017292363;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-44-Description-9-5-0
-        /// 每提升1点，降低自身受到暴击的概率
-        /// </summary>
-        public const int LGHeroStatDescription950 = 368677425;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-45-Name-10-4-0
-        /// 命中值
-        /// </summary>
-        public const int LGHeroStatName1040 = 1468374302;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-45-Description-10-5-0
-        /// 每提升1点，提升攻击命中的概率
-        /// </summary>
-        public const int LGHeroStatDescription1050 = 923536696;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-46-Name-11-4-0
-        /// 闪避值
-        /// </summary>
-        public const int LGHeroStatName1140 = 251844656;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-46-Description-11-5-0
-        /// 每提升1点，提升自身闪避攻击的概率
-        /// </summary>
-        public const int LGHeroStatDescription1150 = 1086011120;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10003-Name-12-4-0
-        /// 嘲讽率
-        /// </summary>
-        public const int LGHeroStatName1240 = 956933371;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10003-Description-12-5-0
-        /// 嘲讽率越高，敌方普攻越容易选中自身
-        /// </summary>
-        public const int LGHeroStatDescription1250 = 1504232135;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-68-Name-13-4-0
-        /// 普攻破防
-        /// </summary>
-        public const int LGHeroStatName1340 = 524708954;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-68-Description-13-5-0
-        /// 当自身普攻破防低于敌方普攻格挡时，降低自身普攻伤害
-        /// 最低降至60%
-        /// </summary>
-        public const int LGHeroStatDescription1350 = 1348582202;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-69-Name-14-4-0
-        /// 普攻格挡
-        /// </summary>
-        public const int LGHeroStatName1440 = 209508272;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-69-Description-14-5-0
-        /// 当自身普攻格挡高于敌方普攻破防时，降低敌方普攻伤害
-        /// 最低降至60%
-        /// </summary>
-        public const int LGHeroStatDescription1450 = 2133929102;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-70-Name-15-4-0
-        /// 技能破防
-        /// </summary>
-        public const int LGHeroStatName1540 = 1417130369;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-70-Description-15-5-0
-        /// 当自身技能破防低于敌方技能格挡时，降低自身技能伤害
-        /// 最低降至60%
-        /// </summary>
-        public const int LGHeroStatDescription1550 = 1885140867;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-71-Name-16-4-0
-        /// 技能格挡
-        /// </summary>
-        public const int LGHeroStatName1640 = 1086808883;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-71-Description-16-5-0
-        /// 当自身技能格挡高于敌方技能破防时，降低敌方技能伤害
-        /// 最低降至60%
-        /// </summary>
-        public const int LGHeroStatDescription1650 = 526793639;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10005-Name-17-4-0
-        /// 攻击加成
-        /// </summary>
-        public const int LGHeroStatName1740 = 1588863550;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10005-Description-17-5-0
-        /// 攻击值提升比例
-        /// </summary>
-        public const int LGHeroStatDescription1750 = 726420774;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10007-Name-18-4-0
-        /// 护甲加成
-        /// </summary>
-        public const int LGHeroStatName1840 = 1176779245;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10007-Description-18-5-0
-        /// 护甲值提升比例
-        /// </summary>
-        public const int LGHeroStatDescription1850 = 1725069129;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10006-Name-19-4-0
-        /// 生命加成
-        /// </summary>
-        public const int LGHeroStatName1940 = 143238701;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10006-Description-19-5-0
-        /// 生命值提升比例
-        /// </summary>
-        public const int LGHeroStatDescription1950 = 1515561479;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10027-Name-20-4-0
-        /// 速度加成
-        /// </summary>
-        public const int LGHeroStatName2040 = 1549100288;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10027-Description-20-5-0
-        /// 速度值提升比例
-        /// </summary>
-        public const int LGHeroStatDescription2050 = 1398031136;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10028-Name-21-4-0
-        /// 暴击值加成
-        /// </summary>
-        public const int LGHeroStatName2140 = 677278326;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10028-Description-21-5-0
-        /// 暴击值提升比例
-        /// </summary>
-        public const int LGHeroStatDescription2150 = 1136387492;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10029-Name-22-4-0
-        /// 抗暴值加成
-        /// </summary>
-        public const int LGHeroStatName2240 = 1313305264;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10029-Description-22-5-0
-        /// 抗暴值提升比例
-        /// </summary>
-        public const int LGHeroStatDescription2250 = 1264080692;
         /// <summary>
         /// LG-HeroStatConfig-HeroStat-10031-Name-23-4-0
         /// 命中值加成
@@ -10337,157 +11389,6 @@ namespace Config
         /// </summary>
         public const int LGHeroStatDescription2550 = 983991236;
         /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10008-Name-26-4-0
-        /// 抗暴率加成
-        /// </summary>
-        public const int LGHeroStatName2640 = 2051151301;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10008-Description-26-5-0
-        /// 降低自身受到暴击的概率
-        /// </summary>
-        public const int LGHeroStatDescription2650 = 1608246467;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10004-Name-27-4-0
-        /// 暴击伤害加成
-        /// </summary>
-        public const int LGHeroStatName2740 = 860934678;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10004-Description-27-5-0
-        /// 造成暴击时，伤害提升比例
-        /// </summary>
-        public const int LGHeroStatDescription2750 = 1581285172;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10009-Name-28-4-0
-        /// 暴击伤害减免
-        /// </summary>
-        public const int LGHeroStatName2840 = 1141649752;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10009-Description-28-5-0
-        /// 受到暴击时，伤害降低比例
-        /// </summary>
-        public const int LGHeroStatDescription2850 = 2101811720;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10014-Name-29-4-0
-        /// 连击率
-        /// </summary>
-        public const int LGHeroStatName2940 = 1641189989;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10014-Description-29-5-0
-        /// 造成攻击后额外进行普攻的概率
-        /// 无法连续触发连击
-        /// </summary>
-        public const int LGHeroStatDescription2950 = 726708401;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10015-Name-30-4-0
-        /// 连击抵抗
-        /// </summary>
-        public const int LGHeroStatName3040 = 476442252;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10015-Description-30-5-0
-        /// 受到伤害时，降低对方触发连击的概率
-        /// </summary>
-        public const int LGHeroStatDescription3050 = 920504902;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10016-Name-31-4-0
-        /// 连击伤害加成
-        /// </summary>
-        public const int LGHeroStatName3140 = 1264974614;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10016-Description-31-5-0
-        /// 造成连击时伤害提升比例
-        /// </summary>
-        public const int LGHeroStatDescription3150 = 627338410;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10017-Name-32-4-0
-        /// 连击伤害减免
-        /// </summary>
-        public const int LGHeroStatName3240 = 1749619908;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10017-Description-32-5-0
-        /// 受到连击时伤害降低比例
-        /// </summary>
-        public const int LGHeroStatDescription3250 = 326698982;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10010-Name-33-4-0
-        /// 反击率
-        /// </summary>
-        public const int LGHeroStatName3340 = 1497253746;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10010-Description-33-5-0
-        /// 受到攻击后自身进行反击的概率
-        /// </summary>
-        public const int LGHeroStatDescription3350 = 1018481146;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10011-Name-34-4-0
-        /// 反击抵抗
-        /// </summary>
-        public const int LGHeroStatName3440 = 149634772;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10011-Description-34-5-0
-        /// 造成伤害时，降低对方触发反击的概率
-        /// </summary>
-        public const int LGHeroStatDescription3450 = 1414118262;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10012-Name-35-4-0
-        /// 反击伤害加成
-        /// </summary>
-        public const int LGHeroStatName3540 = 1523211542;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10012-Description-35-5-0
-        /// 造成反击时伤害提升比例
-        /// </summary>
-        public const int LGHeroStatDescription3550 = 692001570;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10013-Name-36-4-0
-        /// 反击伤害减免
-        /// </summary>
-        public const int LGHeroStatName3640 = 269865420;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10013-Description-36-5-0
-        /// 受到反击时伤害降低比例
-        /// </summary>
-        public const int LGHeroStatDescription3650 = 627235958;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10030-Name-37-4-0
-        /// 闪避率加成
-        /// </summary>
-        public const int LGHeroStatName3740 = 137753568;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10030-Description-37-5-0
-        /// 提高闪避攻击的概率
-        /// </summary>
-        public const int LGHeroStatDescription3750 = 1941699044;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10001-Name-38-4-0
-        /// 命中率加成
-        /// </summary>
-        public const int LGHeroStatName3840 = 335981321;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10001-Description-38-5-0
-        /// 提高攻击命中的概率
-        /// </summary>
-        public const int LGHeroStatDescription3850 = 1728737525;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10018-Name-39-4-0
-        /// 吸血率
-        /// </summary>
-        public const int LGHeroStatName3940 = 1359445380;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10018-Description-39-5-0
-        /// 造成伤害后自身恢复伤害值血量的比例
-        /// </summary>
-        public const int LGHeroStatDescription3950 = 1923657908;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10-Name-40-4-0
-        /// 吸血减免
-        /// </summary>
-        public const int LGHeroStatName4040 = 1034734193;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10-Description-40-5-0
-        /// 降低自身受到伤害后对方吸血量的比例
-        /// </summary>
-        public const int LGHeroStatDescription4050 = 569220579;
-        /// <summary>
         /// LG-HeroStatConfig-HeroStat-10019-Name-41-4-0
         /// 治疗加成
         /// </summary>
@@ -10497,96 +11398,6 @@ namespace Config
         /// 提升自身施放治疗时治疗量的比例
         /// </summary>
         public const int LGHeroStatDescription4150 = 795584618;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10020-Name-42-4-0
-        /// 恢复加成
-        /// </summary>
-        public const int LGHeroStatName4240 = 404942341;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10020-Description-42-5-0
-        /// 提升自身受到治疗时治疗量的比例
-        /// </summary>
-        public const int LGHeroStatDescription4250 = 1300522167;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10079-Name-43-4-0
-        /// 持续伤害加成
-        /// </summary>
-        public const int LGHeroStatName4340 = 1852867180;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10079-Description-43-5-0
-        /// 对目标造成持续伤害时，伤害提升比例
-        /// </summary>
-        public const int LGHeroStatDescription4350 = 986640962;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10080-Name-44-4-0
-        /// 持续伤害减免
-        /// </summary>
-        public const int LGHeroStatName4440 = 1852469657;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10080-Description-44-5-0
-        /// 受到持续伤害时，伤害减免比例
-        /// </summary>
-        public const int LGHeroStatDescription4450 = 1423780011;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10023-Name-45-4-0
-        /// 普攻伤害加成
-        /// </summary>
-        public const int LGHeroStatName4540 = 324980505;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10023-Description-45-5-0
-        /// 造成普攻伤害时伤害提升比例
-        /// </summary>
-        public const int LGHeroStatDescription4550 = 1348436077;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10024-Name-46-4-0
-        /// 普攻伤害减免
-        /// </summary>
-        public const int LGHeroStatName4640 = 1834887117;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10024-Description-46-5-0
-        /// 受到普攻伤害时伤害降低比例
-        /// </summary>
-        public const int LGHeroStatDescription4650 = 2064291151;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10025-Name-47-4-0
-        /// 技能伤害加成
-        /// </summary>
-        public const int LGHeroStatName4740 = 765881097;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10025-Description-47-5-0
-        /// 造成技能伤害时伤害提升比例
-        /// </summary>
-        public const int LGHeroStatDescription4750 = 1799032465;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10026-Name-48-4-0
-        /// 技能伤害减免
-        /// </summary>
-        public const int LGHeroStatName4840 = 854775693;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10026-Description-48-5-0
-        /// 受到技能伤害时伤害降低比例
-        /// </summary>
-        public const int LGHeroStatDescription4850 = 516704967;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10021-Name-49-4-0
-        /// 最终伤害加成
-        /// </summary>
-        public const int LGHeroStatName4940 = 367398467;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10021-Description-49-5-0
-        /// 造成伤害时最终伤害提升比例
-        /// </summary>
-        public const int LGHeroStatDescription4950 = 332254675;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10022-Name-50-4-0
-        /// 最终伤害减免
-        /// </summary>
-        public const int LGHeroStatName5040 = 936273232;
-        /// <summary>
-        /// LG-HeroStatConfig-HeroStat-10022-Description-50-5-0
-        /// 受到伤害时最终伤害降低比例
-        /// </summary>
-        public const int LGHeroStatDescription5050 = 1547565230;
         /// <summary>
         /// LG-HeroDescriptionLinkConfig-HeroDescriptionLink-1-Description-3-2-0
         /// 回合开始时，受到施加者添加时攻击*30%伤害，最多叠加8层

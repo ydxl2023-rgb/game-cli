@@ -11,13 +11,9 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
     [SerializeField]
     private Camera sceneCamera;
 
-    /// <summary>Original WeaponStore_60002/Bubble transform.</summary>
+    /// <summary>Original Type controller pages indexed by the configured equipment slot.</summary>
     [SerializeField]
-    private Transform blacksmithTitlePoint;
-
-    /// <summary>Inactive native source weapon-purchase bubble template.</summary>
-    [SerializeField]
-    private RectTransform bubbleTemplate;
+    private RectTransform[] bubbleTemplates;
 
     /// <summary>Inactive native BuyAnimIcon template using the original big_gold image.</summary>
     [SerializeField]
@@ -152,11 +148,14 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
     /// <param name="walking">Whether the actor is still traveling to the original counter.</param>
     /// <param name="arrivedSeconds">Seconds since actual counter arrival, starting at zero.</param>
     /// <param name="price">Actual frozen equipment price, without changing any wallet.</param>
-    public void Present(int heroId, Vector3 actorPosition, bool walking, float arrivedSeconds, long price)
+    /// <param name="slot">Reserved equipment type.</param>
+    /// <param name="title">Actual building tips mount in world coordinates.</param>
+    public void Present(int heroId, Vector3 actorPosition, bool walking, float arrivedSeconds, long price,
+        int slot, Vector3 title)
     {
         if (!visuals.TryGetValue(heroId, out var visual))
         {
-            visual = CreateVisual(heroId);
+            visual = CreateVisual(heroId, slot);
             visuals.Add(heroId, visual);
         }
 
@@ -169,7 +168,7 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
         {
             visual.arrived = true;
             visual.start = actorPosition + Vector3.up;
-            visual.end = blacksmithTitlePoint.position - Vector3.up;
+            visual.end = title - Vector3.up;
         }
 
         Vector3 middle = (visual.start + visual.end) * .5f + Vector3.up * 2f;
@@ -194,7 +193,7 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
         if (moneyVisible)
         {
             visual.money.SetCaption(price.ToString(price > 0 ? "+0" : "0", CultureInfo.InvariantCulture));
-            Place((RectTransform)visual.money.transform, blacksmithTitlePoint.position + Vector3.up * .5f);
+            Place((RectTransform)visual.money.transform, title + Vector3.up * .5f);
             moneyAnimation.SampleAnimation(visual.money.gameObject, moneySeconds);
         }
     }
@@ -300,7 +299,8 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
     /// <summary>Creates native instances exclusively from the author's fixed serialized templates.</summary>
     /// <param name="heroId">Diagnostic identity of the existing hero.</param>
     /// <returns>Independent visual handles with no transaction or actor lookup.</returns>
-    private PurchaseVisual CreateVisual(int heroId)
+    /// <param name="slot">Reserved equipment type.</param>
+    private PurchaseVisual CreateVisual(int heroId, int slot)
     {
         var root = new GameObject("EquipmentPurchaseHero" + heroId, typeof(RectTransform));
         var rect = (RectTransform)root.transform;
@@ -313,7 +313,7 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
         var visual = new PurchaseVisual
         {
             root = rect,
-            bubble = Instantiate(bubbleTemplate, rect, false),
+            bubble = Instantiate(bubbleTemplates[slot], rect, false),
             money = Instantiate(moneyTemplate, rect, false),
             coins = new RectTransform[coinCount]
         };

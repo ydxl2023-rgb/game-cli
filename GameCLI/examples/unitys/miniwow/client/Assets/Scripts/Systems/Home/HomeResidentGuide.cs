@@ -97,7 +97,7 @@ public sealed class HomeResidentGuide
         };
 
         XPluginUtility.FireEvent(new SystemActive {
-            id = message.buildingId == 60003 || message.buildingId == 60016 ? 10014
+            id = message.buildingId == 60003 || message.buildingId == 60016 ? 10008
                 : message.buildingId == 60005 ? 10013
                 : message.buildingId == 60002 ? 10008 : message.buildingId == 60017 ? 10007 : 10005,
             complete = complete
@@ -130,7 +130,7 @@ public sealed class HomeResidentGuide
         }
 
         if (message.buildingId == 60003 || message.buildingId == 60016)
-            XPluginUtility.FireEvent(new BuildingOpenRequested
+            XPluginUtility.FireEvent(new BlacksmithOpenRequested
             {
                 buildingId = message.buildingId,
                 guide = message.action

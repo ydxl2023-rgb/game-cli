@@ -124,7 +124,8 @@ public sealed class UIBlacksmithUpgrade : UIWidget<VMBlacksmithUpgrade>
     /// <returns>Whether its fresh close intention was dispatched.</returns>
     private bool OnCloseClick(Button button)
     {
-        if (displayedBuildingId == 60002)
+        if (Config.Excel.blacksmithShopConfig.ContainsKey(displayedBuildingId)
+            && UISystem.GetSingleton().TryGetWidget<UIBlacksmith>(out _))
             return Send(new ReqBlacksmithUpgradeClose());
 
         return Send(new ReqBuildingResultClose());

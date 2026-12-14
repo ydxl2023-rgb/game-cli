@@ -7,6 +7,10 @@ using Newtonsoft.Json.Linq;
 /// <summary>Retains detached local resolution inputs for edits within one match response.</summary>
 internal sealed class FightRuleSnapshot
 {
+    /// <summary>Equipment contributions keyed by the same source attribute types as battle effects.</summary>
+    internal Dictionary<int, Dictionary<int, int>> bonuses
+    { get; private set; } = new Dictionary<int, Dictionary<int, int>>();
+
     /// <summary>Original fixed or random battle classification.</summary>
     internal FightMode mode
     { get; private set; }
@@ -144,6 +148,7 @@ internal sealed class FightRuleSnapshot
     private FightRuleSnapshot(FightRuleSnapshot original)
     {
         mode = original.mode;
+        bonuses = Copy(original.bonuses);
         eventId = original.eventId;
         defId = original.defId;
         taxRate = original.taxRate;
@@ -178,12 +183,30 @@ internal sealed class FightRuleSnapshot
     {
         var learned = attributes[heroId].skillIds;
 
-        return learned != null && (learned.Length != 1 || learned[0] != models[heroId].SkillID);
+        return bonuses.ContainsKey(heroId)
+            || learned != null && (learned.Length != 1 || learned[0] != models[heroId].SkillID);
     }
 
     /// <summary>Keeps v3 single-skill inputs until a learned set needs the shared effect resolver.</summary>
     private void FreezeLearnedSkills()
     {
+        foreach (var hero in attributes.Values)
+        {
+            var values = new Dictionary<int, int>();
+            foreach (var pair in hero.modifiers)
+            {
+                // Base attributes and their percentages were already combined with star progression.
+                if (pair.Value == 0 || pair.Key == 4100 || pair.Key == 4101 || pair.Key == 4107
+                    || pair.Key == 4112 || pair.Key == 4113 || pair.Key == 4114)
+                    continue;
+
+                int type = Config.Excel.blacksmithAttributeConfig[pair.Key].TypeID;
+                values.Add(type, pair.Value);
+            }
+            if (values.Count > 0)
+                bonuses.Add(hero.heroId, values);
+        }
+
         if (rule.Version == 3 && attributes.Keys.Any(NeedsSkillEffects))
             FreezeMechanics();
 

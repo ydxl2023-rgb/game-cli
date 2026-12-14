@@ -246,6 +246,11 @@ public sealed class FightParticipant
     /// <summary>Frozen normalized armor used by the local rule.</summary>
     public int armor { get; set; }
 
+    /// <summary>Original units, version and full equipment rolls captured before deployment.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public BlacksmithAttributes attributes
+    { get; set; }
+
     /// <summary>Equipment instances consumed when this participant's attributes were captured.</summary>
     public long[] equipmentIds { get; set; } = Array.Empty<long>();
 

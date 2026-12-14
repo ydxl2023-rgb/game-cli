@@ -288,6 +288,18 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     public int settlementLevel
     { get { return state.settlementLevel; } }
 
+    /// <summary>Current resale entries for the market countdown.</summary>
+    internal IReadOnlyList<EquipmentListing> equipmentListings
+    {
+        get
+        {
+            var visible = state.blacksmith.listings.OrderByDescending(row => row.expires).Take(40);
+            string json = JsonConvert.SerializeObject(visible);
+
+            return JsonConvert.DeserializeObject<EquipmentListing[]>(json);
+        }
+    }
+
     /// <summary>Next automatic market boundary in UTC ticks.</summary>
     public long nextMarketTicks
     { get { return ShopEntity.NextRestock(state.shop.marketTicks); } }
@@ -752,11 +764,12 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <returns>Whether the village committed a clock boundary.</returns>
     public bool AdvanceShop(long now)
     {
-        if (now < nextMarketTicks && now < nextQuotaTicks)
+        if (now < nextMarketTicks && now < nextQuotaTicks && !state.blacksmith.listings.Any(row => row.expires <= now))
             return false;
 
         var next = Snapshot();
-        if (!ShopEntity.Advance(next, now))
+        bool expired = BlacksmithEntity.Expire(next.blacksmith, now);
+        if (!ShopEntity.Advance(next, now) && !expired)
             return false;
 
         Commit(next);
@@ -1064,21 +1077,23 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     {
         if (action == BlacksmithAction.Repair)
         {
-            if (buildings.Level(60002) > 0)
+            if (buildings.Level(forge.buildingId) > 0)
                 return Config.Excel.TEXT_BLACKSMITH_REPAIRED;
 
-            var status = GetBuildingUpgradeStatus(60002, tasks, 0);
+            var status = GetBuildingUpgradeStatus(forge.buildingId, tasks, 0);
             if (status != BuildingUpgradeStatus.Ready)
                 return status == BuildingUpgradeStatus.InsufficientMaterials
                     ? Config.Excel.TEXT_BLACKSMITH_NO_REPAIR_GOLD : Config.Excel.TEXT_BLACKSMITH_LOCKED;
 
-            bool constructed = UpgradeBuilding(60002, tasks, 0);
+            bool constructed = UpgradeBuilding(forge.buildingId, tasks, 0);
             if (constructed)
                 forge.Cancel();
 
             return constructed ? 0 : Config.Excel.TEXT_BLACKSMITH_REPAIR_FIRST;
         }
 
+        if (!buildings.IsAvailable(forge.buildingId, tasks))
+            return Config.Excel.TEXT_BLACKSMITH_LOCKED;
         if (action == BlacksmithAction.Sell && battleOccupied)
             return Config.Excel.TEXT_BLACKSMITH_BUSY;
 
@@ -1092,6 +1107,22 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         forge.Cancel();
 
         return 0;
+    }
+
+    /// <summary>Commits a validated equipment change and elapsed listings together.</summary>
+    /// <param name="forge">Owner of the active shop and reservations.</param>
+    /// <param name="request">Displayed operation.</param>
+    /// <param name="now">UTC ticks.</param>
+    /// <returns>Zero for success or a localized rejection.</returns>
+    public int ChangeEquipment(BlacksmithEntity forge, ReqEquipmentOperation request, long now)
+    {
+        var next = Snapshot();
+        bool expired = BlacksmithEntity.Expire(next.blacksmith, now);
+        int result = forge.Change(next, request, now);
+        if (result == 0 || expired)
+            Commit(next);
+
+        return result;
     }
 
     /// <summary>Commits the exact counter action using the existing single village transaction.</summary>

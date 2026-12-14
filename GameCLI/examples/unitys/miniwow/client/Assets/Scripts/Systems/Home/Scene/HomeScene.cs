@@ -78,13 +78,9 @@ public sealed class HomeScene : MonoBehaviour
     [SerializeField]
     private CanvasGroup[] worldFeedback;
 
-    /// <summary>Original Point_60002 counter destination.</summary>
+    /// <summary>Original Point mounts indexed by the shop's configured equipment slot.</summary>
     [SerializeField]
-    private Transform equipmentCounter;
-
-    /// <summary>Original smith title point used by income and facing feedback.</summary>
-    [SerializeField]
-    private Transform blacksmithTitlePoint;
+    private Transform[] equipmentCounters;
 
     /// <summary>Original building tips point used by its NPC title.</summary>
     [SerializeField]
@@ -326,17 +322,22 @@ public sealed class HomeScene : MonoBehaviour
 
     /// <summary>Calculates the real counter route on the original navigation mesh.</summary>
     /// <param name="origin">Existing hero's logical world position.</param>
+    /// <param name="slot">Original equipment slot of the reserved instance.</param>
     /// <returns>Reachable native corners, or empty when the original binding is unavailable.</returns>
-    public Vector3[] CalculateEquipmentCounterRoute(Vector3 origin)
+    public Vector3[] CalculateEquipmentCounterRoute(Vector3 origin, int slot)
     {
-        return equipmentCounter ? CalculateActorRoute(origin, equipmentCounter.position) : new Vector3[0];
+        if (slot < 0 || slot >= equipmentCounters.Length || !equipmentCounters[slot])
+            return System.Array.Empty<Vector3>();
+
+        return CalculateActorRoute(origin, equipmentCounters[slot].position);
     }
 
-    /// <summary>Faces the original smith building after actual counter arrival.</summary>
-    /// <param name="actor">Actual buyer at the counter.</param>
-    public void FaceEquipmentCounter(ActorEntity actor)
+    /// <summary>Reads the original building tips mount before its resident label offset.</summary>
+    /// <param name="buildingId">Store belonging to the reserved recipe.</param>
+    /// <returns>World destination used for buyer facing and coin flight.</returns>
+    public Vector3 GetEquipmentTitle(int buildingId)
     {
-        actor.Face(blacksmithTitlePoint.position);
+        return GetResident(buildingId).GetTitlePosition() + Vector3.up * .5f;
     }
 
     /// <summary>Frames the selected resident or resumes the original player follow.</summary>

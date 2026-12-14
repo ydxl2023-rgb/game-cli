@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Config;
 using Newtonsoft.Json;
 using UnityEngine;
@@ -35,7 +36,7 @@ public sealed class TaskCollectionEntity : XEntity
         foreach (var receipt in saved.tasks)
         {
             Dispatch(receipt.id);
-            tasks[receipt.id].Restore(receipt.progress, receipt.status);
+            tasks[receipt.id].Restore(receipt.progress, receipt.status, receipt.forgeBaseline, receipt.forgeCarry);
         }
     }
 
@@ -48,12 +49,33 @@ public sealed class TaskCollectionEntity : XEntity
             saved.tasks.Add(new TaskReceipt {
                 id = task.configuration.ID,
                 progress = task.progress,
-                status = task.status
+                status = task.status,
+                forgeBaseline = task.forgeBaseline,
+                forgeCarry = task.forgeCarry
             });
         }
 
         PlayerPrefs.SetString(storageKey, JsonConvert.SerializeObject(saved));
         PlayerPrefs.Save();
+    }
+
+    /// <summary>Captures issuance and legacy production boundaries before accepting new forge orders.</summary>
+    /// <param name="village">Restored economy supplying absolute production by definition.</param>
+    /// <returns>Whether any active receipt needs saving.</returns>
+    public bool ActivateForgeTasks(HomeVillageEntity village)
+    {
+        long? total = null;
+        foreach (var task in tasks.Values)
+        {
+            if (task.status != TaskStatus.Active || task.forgeBaseline.HasValue
+                || task.configuration.TaskConditionType != ETaskConditionType.ForgeAnyEquipment)
+                continue;
+
+            total ??= village.Snapshot().blacksmith.forged.Values.Sum();
+            task.ActivateForge(total.Value);
+        }
+
+        return total.HasValue;
     }
 
     /// <summary>Starts a chapter after its predecessor has been fully claimed.</summary>
@@ -241,4 +263,14 @@ public sealed class TaskReceipt
 
     /// <summary>The stable task status.</summary>
     public TaskStatus status { get; set; }
+
+    /// <summary>Lifetime production at activation or first legacy migration.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public long? forgeBaseline
+    { get; set; }
+
+    /// <summary>Saved progress already earned at the start of production tracking.</summary>
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    public long forgeCarry
+    { get; set; }
 }

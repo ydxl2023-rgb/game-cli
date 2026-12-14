@@ -61,6 +61,21 @@ public sealed partial class HomeSystem
     /// <param name="message">Selected owner.</param>
     private void OnHeroEquipment(ReqHeroEquipment message)
     {
+        if (message.itemId != 0)
+        {
+            if (!Config.Excel.blacksmithMaterialConfig.TryGetValue(message.itemId, out var row)
+                || !row.JumpIDs.Contains(message.guideId))
+                return;
+
+            CloseHeroes();
+            XPluginUtility.FireEvent(new ContextGuideRequested {
+                sourceItemId = message.itemId,
+                guideId = message.guideId
+            });
+
+            return;
+        }
+
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         if (!home.village.heroes.Contains(message.heroId))
             return;
@@ -68,7 +83,7 @@ public sealed partial class HomeSystem
         CloseHeroes();
         XPluginUtility.FireEvent(new SystemActive {
             id = 10008,
-            complete = new BlacksmithOpenRequested { heroId = message.heroId }
+            complete = new BlacksmithOpenRequested { heroId = message.heroId, buildingId = message.buildingId }
         });
     }
 

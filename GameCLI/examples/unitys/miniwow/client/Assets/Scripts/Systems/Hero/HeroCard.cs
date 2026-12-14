@@ -83,8 +83,21 @@ public sealed class HeroCard
     /// <summary>Source half portrait.</summary>
     public string portrait { get; private set; }
 
-    /// <summary>Equipped weapon icon.</summary>
-    public string equipment { get; private set; }
+    /// <summary>Worn instances from the same detached projection as combat values.</summary>
+    public BlacksmithEquipment[] equipment
+    { get; private set; }
+
+    /// <summary>Committed affix sums keyed by source attribute.</summary>
+    public System.Collections.Generic.IReadOnlyDictionary<int, int> modifiers
+    { get; private set; }
+
+    /// <summary>Detached inventory used to preview current enhancement costs.</summary>
+    public System.Collections.Generic.IReadOnlyDictionary<int, long> inventory
+    { get; private set; }
+
+    /// <summary>Actual exploration gate for enhancement.</summary>
+    public bool enhancementUnlocked
+    { get; private set; }
 
     /// <summary>Health, attack and armor including equipment.</summary>
     public long[] attributes { get; private set; }
@@ -128,8 +141,9 @@ public sealed class HeroCard
         saved.items.TryGetValue(generalId, out long shared);
         chips = (int)Math.Min(stock, int.MaxValue);
         general = (int)Math.Min(shared, int.MaxValue);
-        if (saved.blacksmith.equipped.TryGetValue(heroId, out var weapon))
-            equipment = Excel.blacksmithRecipeConfig[weapon.recipeId].IconPath;
+        inventory = saved.items;
+        var explore = Oathx.Entity.XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
+        enhancementUnlocked = explore.IsAreaUnlocked(saved, Excel.blacksmithSettingConfig[60002].EnhanceMapID);
 
         star = saved.growth.TryGetValue(heroId, out var progress) ? progress.star : 0;
         int preview = star == 0 ? hero.InitStar : star;
@@ -152,6 +166,8 @@ public sealed class HeroCard
             && (level >= levelLimit || !HeroEntity.MeetsLevelBuilding(saved, levelRow));
 
         var actual = BlacksmithEntity.CaptureAttributes(saved, heroId, preview);
+        equipment = actual.equipment;
+        modifiers = actual.modifiers;
         var next = BlacksmithEntity.CaptureAttributes(saved, heroId, following);
         attributes = Totals(actual);
         nextAttributes = Totals(next);
