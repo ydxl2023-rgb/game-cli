@@ -404,15 +404,20 @@ namespace Oathx.Battle.Render
         /// <returns>The attachment transform.</returns>
         public virtual Transform GetBoneNogPoint(string point)
         {
+            var avatar = model.GetComponent<XAvatarActor>();
             if (point == "43")
             {
-                var hand = GetBoneNogPoint("41");
+                var muzzle = avatar.boneNogPoints.Find(value => value.name == point);
+                if (muzzle?.bone)
+                    return muzzle.bone;
+
+                var hand = avatar.GetBoneNogPoint("41");
                 var mount = hand.childCount > 0 ? hand.GetChild(0).Find("WeaponMount") : null;
 
                 return mount ? mount : transform;
             }
 
-            return model.GetComponent<XAvatarActor>().GetBoneNogPoint(point);
+            return avatar.GetBoneNogPoint(point);
         }
 
         /// <summary>Resolve an effect attachment relative to the logical actor position.</summary>

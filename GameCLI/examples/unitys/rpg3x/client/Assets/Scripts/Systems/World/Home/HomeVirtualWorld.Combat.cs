@@ -37,6 +37,11 @@ public sealed partial class HomeVirtualWorld
         var previousMp = target.TryGetProperty((int)UnitProperty.Mp, out var mp) ? mp.finalValue : f64.Zero;
         var result = BattleDamage.Apply(caster, target, skill.damageRate,
             effects.Evaluate(target, caster, skill.value), skill.skillType == 2, canBlock, damageRandom);
+
+        if (result.hpChange < f64.Zero && !result.dead && caster is MasterActor
+            && caster.campId != target.campId && monsters.ContainsKey(target.actorId))
+            monsterControls[target.actorId].AddHatred(caster, -result.hpChange);
+
         damageResolved?.Invoke(caster.actorId, target.actorId, result);
         if ((result.flags & (BattleDamageFlags.NoHit | BattleDamageFlags.Dodge)) != 0)
             return;

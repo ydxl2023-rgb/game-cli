@@ -342,7 +342,7 @@ public sealed partial class HomeVirtualWorld
 
         var origin = GetActorPosition(caster.actorId);
         var heading = caster == actor ? facing : monsterControls[caster.actorId].facing;
-        IEnumerable<IActor> targets = skill.checkType == 7 || target == GetInvasionTarget(caster)
+        IEnumerable<IActor> targets = skill.checkType == 7 || GetInvasionTarget(caster) != null
             ? new[] { target }
             : skill.skillType == 2 ? caster.friends.Concat(new[] { caster }) : caster.enemies;
         int remaining = Math.Max(1, skill.checkCount);
@@ -433,7 +433,88 @@ public sealed partial class HomeVirtualWorld
         /// <summary>Only defenders patrol before combat. Invaders select their objective immediately.</summary>
         public BehaviorStatus Approach(f64 deltaTime)
         {
-            return onDuty ? Guard(deltaTime) : BehaviorStatus.Success;
+            if (onDuty)
+                return Guard(deltaTime);
+
+            if (world.invasionTarget != null || hasEnteredVillage || !world.monsters.ContainsKey(owner.actorId))
+                return BehaviorStatus.Success;
+
+            if (owner.enemies.Any(value => value.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero
+                && world.IsWithinDetection(owner, value)))
+            {
+                Stop();
+
+                return BehaviorStatus.Success;
+            }
+
+            if (world.navigation.IsFollowingFlow(owner.actorId))
+                return BehaviorStatus.Running;
+
+            var setting = (HomeVirtualWorldConfigure)world.configure;
+            if (world.TryFindActor(setting.invasionBuildingId, out var well)
+                && Distance(well) > f64.FromInt(9) && world.navigation.TryFollowFlow(owner.actorId))
+                return BehaviorStatus.Running;
+
+            return BehaviorStatus.Success;
+        }
+
+        /// <summary>Actual HP lost to each hero during this invader's current engagement.</summary>
+        private List<(IActor hero, f64 damage)> hatred;
+
+        /// <summary>Accumulate damage independently for each invader.</summary>
+        /// <param name="hero">Hero responsible for this hit.</param>
+        /// <param name="damage">Health lost after mitigation and absorption.</param>
+        /// <returns>Accumulated threat from this hero.</returns>
+        public f64 AddHatred(IActor hero, f64 damage)
+        {
+            hatred ??= new List<(IActor hero, f64 damage)>();
+            for (int index = 0; index < hatred.Count; index++)
+            {
+                var entry = hatred[index];
+                if (entry.hero == hero)
+                {
+                    hatred[index] = (hero, entry.damage + damage);
+
+                    return hatred[index].damage;
+                }
+            }
+
+            hatred.Add((hero, damage));
+
+            return damage;
+        }
+
+        /// <summary>Drop lost contacts and break equal damage by stable actor ID.</summary>
+        /// <returns>The highest threat in sight or the default siege objective.</returns>
+        private IActor GetPriorityTarget()
+        {
+            if (hatred == null)
+                return world.GetInvasionTarget(owner);
+
+            IActor target = null;
+            var highest = f64.Zero;
+            for (int index = hatred.Count - 1; index >= 0; index--)
+            {
+                var entry = hatred[index];
+                var hero = entry.hero;
+                if (!world.TryFindActor(hero.actorId, out var current) || current != hero
+                    || hero.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero
+                    || !world.IsWithinDetection(owner, hero))
+                {
+                    hatred.RemoveAt(index);
+
+                    continue;
+                }
+
+                if (target == null || entry.damage > highest
+                    || entry.damage == highest && hero.actorId < target.actorId)
+                {
+                    target = hero;
+                    highest = entry.damage;
+                }
+            }
+
+            return target ?? world.GetInvasionTarget(owner);
         }
 
         /// <summary>Choose an available skill with a legal target.</summary>
@@ -441,7 +522,7 @@ public sealed partial class HomeVirtualWorld
         public bool Select()
         {
             world.monsterTargets.Remove(owner.actorId);
-            var objective = world.GetInvasionTarget(owner);
+            var objective = GetPriorityTarget();
 
             var entries = owner == world.actor
                 ? ((HomeVirtualWorldConfigure)world.configure).skills.Values
@@ -522,8 +603,18 @@ public sealed partial class HomeVirtualWorld
             if (onDuty && attacker != null && (!activeAlarm || !world.IsWithinDetection(owner, attacker)))
                 return BehaviorStatus.Failure;
 
+            if (hatred != null && GetPriorityTarget() is IActor priority && priority != target)
+            {
+                repath = f64.Zero;
+                entryDistance = f64.Zero;
+                goal = null;
+
+                return BehaviorStatus.Failure;
+            }
+
             if (target == null)
                 return BehaviorStatus.Failure;
+
             if (InRange())
                 return BehaviorStatus.Success;
 
