@@ -193,6 +193,9 @@ namespace Config
         public const int CHAR_MONSTER_WARBAND_HOG_RIDER = 28018;
         public const int CHAR_MONSTER_WARBAND_MINION = 28019;
         public const int CHAR_MONSTER_WARBAND_WARLOCK = 28020;
+        public const int CHAR_MONSTER_WARBAND_DRAKE_HATCHLING = 28021;
+        public const int CHAR_MONSTER_WARBAND_DRAKE_ADULT = 28022;
+        public const int CHAR_MONSTER_WARBAND_DRAKE_ANCIENT = 28023;
         /// <summary>
         /// config CharacterConfig table
         /// </summary>

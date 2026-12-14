@@ -73,7 +73,7 @@ public static class WaveProbe
         int hits=0;
         foreach(var m in wave)
         {
-            Require(m.characterId>=28013&&m.characterId<=28020,"new monster "+m.characterId);
+            Require(Config.Excel.worldSpawnConfig[2].CharacterIds.Contains(m.characterId),"new monster "+m.characterId);
             var actor=logic.FindActor(m.actorId);
             actor.skillEvent+=(execution,e)=>{if(e.kind==SkillEventKind.Hit)hits++;};
         }

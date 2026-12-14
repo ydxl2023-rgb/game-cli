@@ -429,6 +429,8 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
                         return false;
 
                     shape.transform.gameObject.SetActive(false);
+                    // Shared prefabs can represent multiple character definitions.
+                    shape.transform.GetComponent<Oathx.Avatar.XAvatarActor>().cid = characterId;
                     monsterTemplates.Add(characterId, shape);
                     ShapePool.GetSingleton().Warm(shape, root.transform);
 

@@ -222,6 +222,10 @@ internal static class WarbandImport
         avatar.AddBoneNogPoint("26", chest);
         avatar.AddBoneNogPoint("40", left);
         avatar.AddBoneNogPoint("41", right);
+
+        var muzzle = Find(null, "UpperJaw03");
+        if (muzzle)
+            avatar.AddBoneNogPoint("43", muzzle);
     }
 
     /// <summary>Measure actual skinned vertices in the unscaled prefab's rest pose.</summary>

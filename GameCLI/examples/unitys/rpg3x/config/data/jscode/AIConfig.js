@@ -23,6 +23,9 @@ propAIConfig = {
 	[28017]:{ID:28017,DetectionRadius:8,FollowRadius:3,PursuitDuration:4,ThinkTime:[0.2,1],Version:"",MissingFields:"Version"},
 	[28018]:{ID:28018,DetectionRadius:8,FollowRadius:3,PursuitDuration:4,ThinkTime:[0.2,1],Version:"",MissingFields:"Version"},
 	[28019]:{ID:28019,DetectionRadius:8,FollowRadius:3,PursuitDuration:4,ThinkTime:[0.2,1],Version:"",MissingFields:"Version"},
-	[28020]:{ID:28020,DetectionRadius:8,FollowRadius:3,PursuitDuration:4,ThinkTime:[0.2,1],Version:"",MissingFields:"Version"}
+	[28020]:{ID:28020,DetectionRadius:8,FollowRadius:3,PursuitDuration:4,ThinkTime:[0.2,1],Version:"",MissingFields:"Version"},
+	[28021]:{ID:28021,DetectionRadius:8,FollowRadius:3,PursuitDuration:4,ThinkTime:[0.2,1],Version:"",MissingFields:"Version"},
+	[28022]:{ID:28022,DetectionRadius:8,FollowRadius:3,PursuitDuration:4,ThinkTime:[0.2,1],Version:"",MissingFields:"Version"},
+	[28023]:{ID:28023,DetectionRadius:8,FollowRadius:3,PursuitDuration:4,ThinkTime:[0.2,1],Version:"",MissingFields:"Version"}
 
 }

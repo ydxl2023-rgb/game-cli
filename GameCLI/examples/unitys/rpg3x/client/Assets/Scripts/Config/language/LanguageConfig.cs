@@ -1697,6 +1697,21 @@ namespace Config
         /// </summary>
         public const int LGLegacyLanguageCN31730 = 340277363;
         /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61009-CN-318-3-0
+        /// 雏龙
+        /// </summary>
+        public const int LGLegacyLanguageCN31830 = 54852707;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61010-CN-319-3-0
+        /// 成年火龙
+        /// </summary>
+        public const int LGLegacyLanguageCN31930 = 1266157570;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-61011-CN-320-3-0
+        /// 远古火龙
+        /// </summary>
+        public const int LGLegacyLanguageCN32030 = 1897781019;
+        /// <summary>
         /// LG-LoginServerConfig-LoginServer-1-Name-3-2-0
         /// 1 区 · 本地演示
         /// </summary>
