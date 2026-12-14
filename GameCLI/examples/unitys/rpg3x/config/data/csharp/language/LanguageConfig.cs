@@ -357,6 +357,16 @@ namespace Config
         /// </summary>
         public const int LGFacilityNpcName10180 = 24161391;
         /// <summary>
+        /// LG-FacilityConfig-Facility-9-Name-11-2-0
+        /// 金矿
+        /// </summary>
+        public const int LGFacilityName1120 = 1473336159;
+        /// <summary>
+        /// LG-FacilityConfig-Facility-9-NpcName-11-18-0
+        /// 矿工
+        /// </summary>
+        public const int LGFacilityNpcName11180 = 1523496425;
+        /// <summary>
         /// LG-LegacyLanguageConfig-LegacyLanguage-10000-CN-3-3-0
         /// 你的游戏版本有更新, 更新包大小为 %s/MB 当前处于 %s, 点击确定进行更新
         /// </summary>
@@ -1941,6 +1951,16 @@ namespace Config
         /// 在狮鹫处编队，前往村外消灭入侵者
         /// </summary>
         public const int LGTaskDescription4330 = 1268881632;
+        /// <summary>
+        /// LG-TaskConfig-Task-62008-Description-44-3-0
+        /// 前往金矿，开通矿洞
+        /// </summary>
+        public const int LGTaskDescription4430 = 2084779766;
+        /// <summary>
+        /// LG-TaskConfig-Task-59017-Description-45-3-0
+        /// 招募矿工，开始采金
+        /// </summary>
+        public const int LGTaskDescription4530 = 184410423;
         /// <summary>
         /// config data table
         /// </summary>

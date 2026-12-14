@@ -204,6 +204,10 @@ public sealed partial class HomeVirtualWorld
         int id = member.actorId;
         member.InterruptSkill();
         member.input?.Reset();
+
+        if (monsterControls.TryGetValue(id, out var control))
+            control.ResetGuard();
+
         effects.RemoveActor(member);
         monsterTargets.Remove(id);
         navigation.RemoveAgent(id);

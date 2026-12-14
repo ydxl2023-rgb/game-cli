@@ -12,6 +12,13 @@ public sealed partial class HomeVirtualWorld
     {
         unlockedFacilities.Clear();
         unlockedFacilities.UnionWith(facilities);
+
+        var setting = (HomeVirtualWorldConfigure)configure;
+        foreach (int id in unlockedFacilities)
+        {
+            if (setting.repairObstacles.Remove(id))
+                navigation.RemoveObstacle(id);
+        }
     }
 
     /// <summary>Resolve a facility condition from the world's detached state.</summary>

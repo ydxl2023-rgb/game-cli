@@ -71,6 +71,9 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     /// </summary>
     private PathfinderService navigation;
 
+    /// <summary>Noncombat worker using the same Home navigation layer.</summary>
+    public HomeMiner miner { get; private set; }
+
     /// <summary>
     /// Registered local actor identity.
     /// </summary>
@@ -178,6 +181,10 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
             // Bound shared-crowd swept reservations while several invasion routes converge.
             shortcutLookAhead = 8
         });
+
+        foreach (var pair in setting.repairObstacles)
+            navigation.TrySetObstacle(pair.Key, pair.Value);
+
         if (!navigation.TryAddAgent(actorId, spawn, speed))
             throw new InvalidOperationException("Configured Home spawn is not walkable.");
 
@@ -197,6 +204,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         EmitCommand(RenderCommand.CreatePose(actorId, position, facing));
         EmitCommand(RenderCommand.CreateLocomotion(actorId, f64.Zero));
         InstallBuildings(setting);
+        miner = new HomeMiner(navigation, setting.minePoint, setting.forgePoint);
         InstallWorldEvents(setting);
         var control = new MonsterControl(this, actor, null);
         masterAI = MonsterBehavior.Create(actor, control.CanAct,
@@ -210,13 +218,27 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     /// <param name="removed">Actor removed from the world roster.</param>
     protected override void OnActorDestroyed(IActor removed)
     {
+        if (removed.actorId == actorId)
+        {
+            removed.skillStarted -= OnSkillStarted;
+            removed.skillEvent -= OnSkillEvent;
+            removed.skillEnded -= OnSkillEnded;
+        }
+
         if (monsterUnbind.TryGetValue(removed.actorId, out var unbind))
         {
             unbind();
             monsterUnbind.Remove(removed.actorId);
         }
 
-        removed.InterruptSkill();
+        var execution = removed.currentSkillExecution;
+        if (removed.InterruptSkill())
+        {
+            EndSkillEffects(removed, execution.executionId, true);
+            if (removed.actorId == actorId)
+                EndEnvironmentSkill(execution.executionId, true);
+        }
+
         effects?.RemoveActor(removed);
         monsters.Remove(removed.actorId);
         corpseExpiry.Remove(removed.actorId);
@@ -228,10 +250,6 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         if (removed.actorId != actorId)
             return;
 
-        removed.skillStarted -= OnSkillStarted;
-        removed.skillEvent -= OnSkillEvent;
-        removed.skillEnded -= OnSkillEnded;
-        navigation?.RemoveAgent(actorId);
         previousInput = null;
         movementGoal = null;
         locomotionGrace = f64.Zero;
@@ -246,6 +264,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
             masterAI.enabled = false;
         effects?.Shutdown();
         effectSources.Clear();
+        charges.Clear();
         deadActors.Clear();
         corpseExpiry.Clear();
         foreach (var unbind in monsterUnbind.Values)
@@ -287,7 +306,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         if (actor.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero
             && !effects.HasStatus(actor, stunStatus) && actor.input is AIMaster manual)
         {
-            if (manual.TryTakeStop())
+            if (manual.TryTakeStop() && !charges.ContainsKey(actorId))
             {
                 masterAI.enabled = false;
                 navigation.StopAgentImmediately(actorId);
@@ -351,7 +370,9 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
 
         UpdateMonsters(false);
         navigation.Update(step, 4);
+        UpdateCharges();
         UpdateMonsters(true);
+        miner.Update(step, miner.recruited && !deadActors.Contains(miner.destinationId));
         UpdateEffectMovement();
         navigation.TryGetAgentState(actorId, out var navigationState);
         var displacement = F64Vector3D.FromRaw(navigationState.position.RawX - position.RawX, 0,
@@ -502,7 +523,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
                 skill.remainingCooldown = f64.Zero;
             }
 
-            var accepted = actor.TryStartSkill(skillId, f64.One, out _);
+            var accepted = StartCombatSkill(actor, skill);
             skill.isPassive = passive;
             if (!accepted)
                 skill.remainingCooldown = cooldown;
@@ -763,6 +784,13 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     {
         long source = effects.AllocateSourceId();
         effectSources.Add((caster.actorId, execution.executionId), source);
+        if (charges.TryGetValue(caster.actorId, out var charge))
+        {
+            effects.SetTarget(caster, charge.target);
+
+            return;
+        }
+
         var target = GetSkillTarget(caster);
         effects.SetTarget(caster, target);
         var definition = GetCombatSkill(caster, execution.skillId);
@@ -789,6 +817,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     /// <param name="caster">Owner of this skill execution.</param>
     private void EndSkillEffects(IActor caster, long executionId, bool interrupted)
     {
+        StopCharge(caster);
         if (effectSources.TryGetValue((caster.actorId, executionId), out long source))
         {
             if (interrupted)

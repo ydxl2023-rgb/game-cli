@@ -8,6 +8,9 @@ using Oathx.Pathfinder;
 /// </summary>
 public sealed class HomeVirtualWorldConfigure : WorldConfigure
 {
+    /// <summary>Per-facility debris still present on entry.</summary>
+    public Dictionary<int, GridCell[]> repairObstacles { get; set; } = new Dictionary<int, GridCell[]>();
+
     /// <summary>Authored stationary targets.</summary>
     public WorldBuildingConfigure[] buildings
     { get; set; } = System.Array.Empty<WorldBuildingConfigure>();
@@ -16,9 +19,19 @@ public sealed class HomeVirtualWorldConfigure : WorldConfigure
     public WorldEventConfigure[] events
     { get; set; } = System.Array.Empty<WorldEventConfigure>();
 
+    /// <summary>Village patrol stops in facility order.</summary>
+    public (int facilityId, int buildingId, F64Vector3D point)[] patrolPosts
+    { get; set; } = System.Array.Empty<(int, int, F64Vector3D)>();
+
     /// <summary>NPC approach locations used before monster combat begins.</summary>
     public F64Vector3D[] entryPoints
     { get; set; } = System.Array.Empty<F64Vector3D>();
+
+    /// <summary>Worker contact cell at the exposed ore seam.</summary>
+    public F64Vector3D minePoint { get; set; }
+
+    /// <summary>Worker contact cell at the forge bin.</summary>
+    public F64Vector3D forgePoint { get; set; }
 
     /// <summary>Detached spawn groups.</summary>
     public WorldSpawnConfigure[] spawnGroups

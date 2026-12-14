@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Oathx.Pathfinder;
 using Oathx.Bundle.Assets;
 using Oathx.Widget;
 using UnityEngine.UI;
@@ -52,6 +53,9 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Facility currently represented by the button.</summary>
     private int repairTarget;
 
+    /// <summary>Work site whose moving worker replaces a stationary vendor.</summary>
+    private Config.Facility mineFacility;
+
     /// <summary>World input boundary for clicking the repair button.</summary>
     public Func<int, bool> repairRequested;
 
@@ -60,6 +64,9 @@ public sealed partial class HomeDisplayWorld
     public void RefreshFacilities(bool animate = true)
     {
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        gridView.SetDebris(repairObstacles.Where(pair => !master.IsFacilityUnlocked(pair.Key))
+            .SelectMany(pair => pair.Value));
+
         foreach (var pair in facilityNpcs)
         {
             bool unlocked = master.IsFacilityUnlocked(pair.Key);
@@ -143,7 +150,10 @@ public sealed partial class HomeDisplayWorld
                 nearest = distance;
             }
 
-            var npc = facilityNpcs[pair.Key].transform;
+            if (!facilityNpcs.TryGetValue(pair.Key, out var shape))
+                continue;
+
+            var npc = shape.transform;
             var bounds = new Bounds(npc.position + Vector3.up, new Vector3(1.2f, 2f, 1.2f));
             if (npc.gameObject.activeSelf && bounds.IntersectRay(ray, out distance) && distance < nearest)
             {
@@ -213,7 +223,8 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Preload NPCs before Home becomes interactive and bind their authored locations.</summary>
     /// <returns>World-owned preparation sequence.</returns>
     /// <param name="camera">Loaded Home view camera.</param>
-    private IEnumerator PrepareFacilities(Camera camera)
+    /// <param name="map">Static map excluding removable debris.</param>
+    private IEnumerator PrepareFacilities(Camera camera, GridMap map)
     {
         npcCamera = camera;
         var namePath = Config.Excel.propConstById(Config.Excel.CONST_FACILITY_NPC_NAME_WIDGET).Value;
@@ -265,10 +276,21 @@ public sealed partial class HomeDisplayWorld
                     return owner.transform.Find(nodes[1]).gameObject;
                 }).ToArray();
 
+                if (remnants.Length > 0)
+                    repairObstacles.Add(facility.ID, GetDebrisCells(map, remnants));
+
                 facilityRepairs.Add(facility.ID, new FacilityRepairView(target,
                     (GameObject)assets[0], (GameObject)assets[1], root.transform, bounds,
                     facility.RepairDuration, remnants));
             }
+            if (facility.NpcCharacterId == 0)
+            {
+                if (facility.Function == "GoldMine")
+                    mineFacility = facility;
+
+                continue;
+            }
+
             var appearance = WorldEventConfiguration.BuildAvatar(facility.NpcCharacterId);
             appearance.attachments.Clear();
             appearance.overrideController = Config.Excel.characterConfig[facility.NpcCharacterId].OverrideController;
@@ -293,6 +315,35 @@ public sealed partial class HomeDisplayWorld
 
         yield return PrepareFireEffects();
         RefreshFacilities(false);
+    }
+
+    /// <summary>Temporary blockers owned by each repairable facility.</summary>
+    public Dictionary<int, GridCell[]> repairObstacles { get; } = new Dictionary<int, GridCell[]>();
+
+    /// <summary>Rasterize the damaged parts using the same bounds and origin as HomeGrid.</summary>
+    private static GridCell[] GetDebrisCells(GridMap map, GameObject[] remnants)
+    {
+        var cells = new HashSet<GridCell>();
+
+        foreach (var part in remnants)
+        {
+            var bounds = part.GetComponent<Renderer>().bounds;
+            int left = Mathf.FloorToInt((bounds.min.x - map.origin.X.Float) / map.cellSize.Float);
+            int right = Mathf.FloorToInt((bounds.max.x - map.origin.X.Float) / map.cellSize.Float);
+            int bottom = Mathf.FloorToInt((bounds.min.z - map.origin.Z.Float) / map.cellSize.Float);
+            int top = Mathf.FloorToInt((bounds.max.z - map.origin.Z.Float) / map.cellSize.Float);
+
+            for (int z = bottom; z <= top; z++)
+            {
+                for (int x = left; x <= right; x++)
+                {
+                    if (map.IsWalkable(x, z))
+                        cells.Add(new GridCell(x, z));
+                }
+            }
+        }
+
+        return cells.OrderBy(cell => cell.z).ThenBy(cell => cell.x).ToArray();
     }
 
     /// <summary>Forward the visible button's target to the world input boundary.</summary>
@@ -349,6 +400,13 @@ public sealed partial class HomeDisplayWorld
     {
         if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud))
         {
+            if (mineFacility != null && goldMine.workerView.gameObject.activeSelf
+                && !npcNames.ContainsKey(mineFacility.ID))
+            {
+                npcNames.Add(mineFacility.ID, new NpcNameView(npcNameTemplate, hud.transform,
+                    goldMine.workerView, npcCamera, CommonText.GetConfigured(mineFacility.NpcName)));
+            }
+
             foreach (var pair in facilityNpcs)
             {
                 if (!npcNames.TryGetValue(pair.Key, out var name))

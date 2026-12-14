@@ -87,6 +87,7 @@ public sealed partial class HomeVirtualWorld
 
         InstallCombatAI(defender, candidate);
         monsterControls[defender.actorId].hasEnteredVillage = true;
+        monsterControls[defender.actorId].patrolIndex = defenders.Count * 3;
         defenders.Add(heroId, defender.actorId);
         RebuildExpeditionRelations();
 
@@ -273,7 +274,7 @@ public sealed partial class HomeVirtualWorld
         var control = new MonsterControl(this, value, candidate);
         monsterControls.Add(value.actorId, control);
         value.SetInput(new AIInput(MonsterBehavior.Create(value, control.CanAct,
-            () => value.currentSkillExecution != null, control.Select, control.InRange,
+            () => value.currentSkillExecution != null, control.SelectForCombat, control.InRange,
             control.Chase, control.Cast, control.Stop, control.Approach)));
     }
 
@@ -367,7 +368,7 @@ public sealed partial class HomeVirtualWorld
     }
 
     /// <summary>Instance-local decisions owned by one autonomous actor.</summary>
-    private sealed class MonsterControl
+    private sealed partial class MonsterControl
     {
         /// <summary>Actor receiving this input.</summary>
         public readonly IActor owner;
@@ -435,6 +436,9 @@ public sealed partial class HomeVirtualWorld
         /// <returns>Running until the entry area has been reached.</returns>
         public BehaviorStatus Approach(f64 deltaTime)
         {
+            if (onDuty)
+                return Guard(deltaTime);
+
             if (hasEnteredVillage)
                 return BehaviorStatus.Success;
 
@@ -542,7 +546,8 @@ public sealed partial class HomeVirtualWorld
                     .Where(value => world.IsWithinDetection(owner, value))
                     .Where(value => !patient || value.GetPropertyValue((int)UnitProperty.Hp)
                         < value.GetPropertyValue((int)UnitProperty.MaxHp))
-                    .OrderBy(value => patient ? value.GetPropertyValue((int)UnitProperty.Hp)
+                    .OrderByDescending(value => value == attacker)
+                    .ThenBy(value => patient ? value.GetPropertyValue((int)UnitProperty.Hp)
                         : entry.targetType == 4 ? -Distance(value) : Distance(value))
                     .ThenBy(value => value.actorId).FirstOrDefault();
                 if (target == null)
@@ -573,6 +578,9 @@ public sealed partial class HomeVirtualWorld
         public BehaviorStatus Chase(f64 deltaTime)
         {
             var target = world.GetSkillTarget(owner);
+            if (onDuty && attacker != null && (!activeAlarm || !world.IsWithinDetection(owner, attacker)))
+                return BehaviorStatus.Failure;
+
             if (target == null)
                 return BehaviorStatus.Failure;
             if (InRange())
@@ -641,14 +649,15 @@ public sealed partial class HomeVirtualWorld
                     ? BehaviorStatus.Success : BehaviorStatus.Failure;
             }
 
-            return owner.TryStartSkill(selected.skillId, f64.One, out _)
+            return world.StartCombatSkill(owner, selected)
                 ? BehaviorStatus.Success : BehaviorStatus.Failure;
         }
 
         /// <summary>Cancel the active navigation route.</summary>
         public void Stop()
         {
-            if (world.navigation != null && world.navigation.TryGetAgentState(owner.actorId, out _))
+            if (!world.charges.ContainsKey(owner.actorId) && world.navigation != null
+                && world.navigation.TryGetAgentState(owner.actorId, out _))
                 world.navigation.StopAgentImmediately(owner.actorId);
         }
 

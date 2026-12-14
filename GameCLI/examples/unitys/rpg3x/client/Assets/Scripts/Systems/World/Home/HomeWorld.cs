@@ -280,7 +280,9 @@ public sealed partial class HomeWorld : PlayWorld
             accumulated -= step;
         }
 
-        displayWorld.Update(deltaTime, (float)(accumulated / step));
+        var interpolation = (float)(accumulated / step);
+        displayWorld.Update(deltaTime, interpolation);
+        presentation.goldMine.Present(logic.miner, interpolation, deltaTime);
 
         if (presentation.showNavigation)
         {
@@ -475,6 +477,12 @@ public sealed partial class HomeWorld : PlayWorld
 
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
 
+        var posts = Config.Excel.facilityConfig.Values.Where(value => value.NpcCharacterId > 0)
+            .OrderBy(value => value.ID)
+            .Select(value => (facilityId: value.ID, buildingId: value.BuildingId,
+                point: new F64Vector3D(f64.FromFloat(value.X), f64.FromFloat(value.Y), f64.FromFloat(value.Z))))
+            .ToArray();
+
         var configuration = new HomeVirtualWorldConfigure
         {
             fightId = setting.fightId,
@@ -496,9 +504,12 @@ public sealed partial class HomeWorld : PlayWorld
             spawnGroups = WorldEventConfiguration.BuildSpawnGroups(presentation.GetMonsterTemplate),
             checkpoint = master.homeWorld,
             buildings = presentation.buildings.ToArray(),
-            entryPoints = Config.Excel.facilityConfig.Values.OrderBy(value => value.ID)
-                .Select(value => new F64Vector3D(f64.FromFloat(value.X), f64.FromFloat(value.Y),
-                    f64.FromFloat(value.Z))).ToArray(),
+            repairObstacles = presentation.repairObstacles.Where(pair => !master.IsFacilityUnlocked(pair.Key))
+                .ToDictionary(pair => pair.Key, pair => pair.Value),
+            minePoint = presentation.goldMine.minePoint,
+            forgePoint = presentation.goldMine.forgePoint,
+            patrolPosts = posts,
+            entryPoints = posts.Select(post => post.point).ToArray(),
             map = map,
             spawn = F64Vector3D.FromRaw(ToFixed(setting.spawnX).Raw, 0, ToFixed(setting.spawnZ).Raw),
             speed = ToFixed(hero.GetPropertyValue(UnitProperty.Speed))

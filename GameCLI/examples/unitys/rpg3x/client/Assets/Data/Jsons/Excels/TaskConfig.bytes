@@ -383,7 +383,7 @@
     "62006": {
       "ID": 62006,
       "NumID": 62006,
-      "Order": 16,
+      "Order": 18,
       "Description": "2124648096",
       "Condition": "RepairFacility",
       "Target": 1,
@@ -400,7 +400,7 @@
     "62007": {
       "ID": 62007,
       "NumID": 62007,
-      "Order": 17,
+      "Order": 19,
       "Description": "199323482",
       "Condition": "RepairFacility",
       "Target": 1,
@@ -634,6 +634,30 @@
           "Num": 10
         }
       ],
+      "AutoReceive": 1
+    },
+    "62008": {
+      "ID": 62008,
+      "NumID": 62008,
+      "Order": 16,
+      "Description": "2084779766",
+      "Condition": "UnlockFacility",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":9,\"costs\":[],\"caption\":\"\\u5f00\\u901a\\u91d1\\u77ff\",\"duration\":2,\"requiredFacilityId\":5,\"unlockFacilities\":[9]}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1
+    },
+    "59017": {
+      "ID": 59017,
+      "NumID": 59017,
+      "Order": 17,
+      "Description": "184410423",
+      "Condition": "RecruitWorker",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":9,\"costs\":[],\"caption\":\"\\u62db\\u52df\\u77ff\\u5de5\",\"duration\":1,\"requiredFacilityId\":5}",
+      "GuideID": 0,
+      "Rewards": [],
       "AutoReceive": 1
     }
   }
