@@ -494,6 +494,14 @@ namespace Oathx.Battle
         /// <returns>Operation result.</returns>
         public abstract BattleBuffDefinition CreateBuff(int id);
 
+        /// <summary>Whether other actors can intercept a targeted projectile.</summary>
+        /// <param name="caster">Projectile owner.</param>
+        /// <returns>True to test other units along the trajectory.</returns>
+        public virtual bool AllowInterception(IActor caster)
+        {
+            return true;
+        }
+
         /// <summary>MatchesTarget through the owning world.</summary>
         /// <param name="actor">actor input.</param>
         /// <param name="type">type input.</param>
@@ -1491,7 +1499,9 @@ namespace Oathx.Battle
             var lengthSquared = F64Vector3D.Dot(segment, segment);
             var candidates = job.caster.enemies.AsEnumerable();
             if (job.actor != null)
-                candidates = candidates.Concat(new[] { job.actor });
+                candidates = host.AllowInterception(job.caster)
+                    ? candidates.Concat(new[] { job.actor }) : new[] { job.actor };
+
             foreach (var candidate in candidates.Distinct().OrderBy(value => value.actorId))
             {
                 if (!Alive(candidate) || candidate == job.caster)

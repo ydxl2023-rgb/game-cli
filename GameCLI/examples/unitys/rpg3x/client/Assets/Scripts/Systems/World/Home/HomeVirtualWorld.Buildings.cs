@@ -27,13 +27,11 @@ public sealed partial class HomeVirtualWorld
     /// <param name="setting">Detached scene definitions and saved state.</param>
     private void InstallBuildings(HomeVirtualWorldConfigure setting)
     {
+        invasionTarget = null;
         RegisterActorFactory(buildingActorType, new BuildingActorFactory());
         foreach (var item in setting.buildings)
         {
             var value = (BuildingActor)AddActor(buildingActorType, item.buildingId, item.campId);
-            if (item.buildingId == setting.invasionBuildingId)
-                invasionTarget = value;
-
             value.min = item.min;
             value.max = item.max;
             value.AddProperty((int)UnitProperty.MaxHp, item.maxHp);
@@ -45,14 +43,31 @@ public sealed partial class HomeVirtualWorld
             PublishDeath(value);
         }
 
-        if (invasionTarget != null && invasionTarget.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero)
-            PrepareInvasionFlow(setting);
+        RefreshInvasionTarget(setting);
     }
 
-    /// <summary>Cover the well, configured spawn locations and enough surrounding space for detours.</summary>
-    private void PrepareInvasionFlow(HomeVirtualWorldConfigure setting)
+    /// <summary>Prefer the well, then the closest surviving building to its footprint.</summary>
+    /// <param name="setting">Home building and wave definitions.</param>
+    private void RefreshInvasionTarget(HomeVirtualWorldConfigure setting)
     {
-        var target = invasionTarget;
+        if (!TryFindActor(setting.invasionBuildingId, out var well) || !(well is BuildingActor center))
+            return;
+
+        var origin = GetActorPosition(center.actorId);
+        invasionTarget = setting.buildings.Where(item => item.campId == center.campId)
+            .Select(item => (BuildingActor)FindActor(item.buildingId))
+            .Where(value => value.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero)
+            .OrderByDescending(value => value == center)
+            .ThenBy(value => F64Vector3D.Distance(origin, value.ClosestPoint(origin)))
+            .ThenBy(value => value.actorId).FirstOrDefault();
+
+        // With no buildings left, use the well ruins only as a rally point.
+        PrepareInvasionFlow(setting, invasionTarget ?? center);
+    }
+
+    /// <summary>Cover the siege objective, configured spawn locations and enough surrounding space for detours.</summary>
+    private void PrepareInvasionFlow(HomeVirtualWorldConfigure setting, BuildingActor target)
+    {
         CollectBuildingPositions(target, f64.Zero, f64.FromInt(2));
         var goals = new List<GridCell>(entryCandidates.Count);
         foreach (var point in entryCandidates)

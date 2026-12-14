@@ -230,30 +230,42 @@ public static class FlowProbe
         });
         var hp = sim.FindActor(well).GetPropertyValue((int)UnitProperty.Hp);
         var hits = new System.Collections.Generic.HashSet<int>();
-        int wrong = 0, received = 0;
+        var damagedBy = new System.Collections.Generic.HashSet<(int monster, int hero)>();
+        int wrong = 0, retaliation = 0;
         sim.damageResolved += (src, dst, result) =>
         {
-            if (ids.Contains(dst))
-                received++;
+            if (ids.Contains(dst) && result.hpChange < f64.Zero)
+                damagedBy.Add((dst, src));
+
             if (!ids.Contains(src))
                 return;
             if (dst == well)
                 hits.Add(src);
+            else if (damagedBy.Contains((src, dst)))
+            {
+                if (result.hpChange < f64.Zero)
+                    retaliation++;
+            }
             else
+            {
+                File.AppendAllText(log, $"unexpected {src} -> {dst} hp={result.hpChange.Float}\n");
                 wrong++;
+            }
+
         };
         Time.timeScale = 3;
         for (int i = 0; i < 35; i++)
         {
             yield return new WaitForSecondsRealtime(1);
             runner.Complete();
-            File.AppendAllText(log, i + " hp=" + sim.FindActor(well).GetPropertyValue((int)UnitProperty.Hp).Float + " hits=" + string.Join(",", hits) + " other=" + wrong + " received=" + received + " " + string.Join(" ", sim.CaptureWorld().monsters.Select(m => m.actorId + "@" + f64.FromRaw(m.xRaw).Float + "," + f64.FromRaw(m.zRaw).Float)) + "\n");
-            if (hits.Count == 5 || sim.FindActor(well).GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
+            File.AppendAllText(log, i + " hp=" + sim.FindActor(well).GetPropertyValue((int)UnitProperty.Hp).Float + " hits=" + string.Join(",", hits) + " other=" + wrong + " retaliation=" + retaliation + " " + string.Join(" ", sim.CaptureWorld().monsters.Select(m => m.actorId + "@" + f64.FromRaw(m.xRaw).Float + "," + f64.FromRaw(m.zRaw).Float)) + "\n");
+            if ((hits.Count > 0 && retaliation > 0) || sim.FindActor(well).GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
                 break;
         }
 
         Time.timeScale = 1;
-        Require(hits.Count == 5 && wrong == 0 && received > 0 && sim.FindActor(well).GetPropertyValue((int)UnitProperty.Hp) < hp, "actual damage to well");
+        Require(wrong == 0 && retaliation > 0, "only retaliate against own attackers " + retaliation + " wrong " + wrong);
+        Require(hits.Count > 0 && sim.FindActor(well).GetPropertyValue((int)UnitProperty.Hp) < hp, "actual damage to well");
         hud = UnityEngine.Object.FindObjectOfType<UIHome>();
         XPluginUtility.FireEvent(new ReturnToLogin());
         while (hud || !UnityEngine.Object.FindObjectOfType<UILogin>())

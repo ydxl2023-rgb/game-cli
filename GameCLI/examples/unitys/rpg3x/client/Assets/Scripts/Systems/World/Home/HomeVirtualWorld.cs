@@ -901,7 +901,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     private void OnEffectHit(IActor caster, IActor target, int skillId, f64 rate)
     {
         var objective = GetInvasionTarget(caster);
-        if (objective == null || target == objective)
+        if (objective == null || target == objective || target is MasterActor && target.campId != caster.campId)
             ApplyDamage(caster, target, GetCombatSkill(caster, skillId));
     }
 
@@ -914,6 +914,9 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
 
         if (navigation.TryGetAgentState(value.actorId, out _))
             navigation.StopAgentImmediately(value.actorId);
+
+        if (value == invasionTarget)
+            RefreshInvasionTarget((HomeVirtualWorldConfigure)configure);
 
         value.InterruptSkill();
         foreach (var buff in value.GetBuffs().OfType<EffectBuff>().ToArray())
@@ -976,6 +979,14 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         public override F64Vector3D GetTargetPosition(F64Vector3D origin, IActor target)
         {
             return world.GetTargetPoint(origin, target);
+        }
+
+        /// <summary>Keep siege shots on the target chosen when the projectile was fired.</summary>
+        /// <param name="caster">Projectile owner.</param>
+        /// <returns>Whether an intervening actor may take the hit.</returns>
+        public override bool AllowInterception(IActor caster)
+        {
+            return world.GetInvasionTarget(caster) == null;
         }
 
         /// <summary>Read logical facing without consulting a rendered bone or transform.</summary>

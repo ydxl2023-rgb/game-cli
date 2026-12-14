@@ -154,6 +154,43 @@ public static class WellProbe
         yield return new WaitForSecondsRealtime(2);
         runner.Complete();
         Require(ids.Where((id, i) => F64Vector3D.Distance(initial[i], logic.GetActorPosition(id)) > f64.One).Count() == 5, "five moved");
+        runner.SendInput(() =>
+        {
+            var controls = (IDictionary)typeof(HomeVirtualWorld).GetField("monsterControls", flags).GetValue(logic);
+            var guards = (System.Collections.Generic.Dictionary<int, int>)typeof(HomeVirtualWorld)
+                .GetField("defenders", flags).GetValue(logic);
+            var guard = logic.FindActor(guards.Values.First());
+            var player = logic.actor;
+            var control = controls[ids[0]];
+            var choose = control.GetType().GetMethod("GetPriorityTarget", flags);
+            var add = control.GetType().GetMethod("AddHatred");
+            var move = typeof(VirtualWorld).GetMethod("SetActorPosition", flags);
+            var origin = logic.GetActorPosition(ids[0]);
+            var post = logic.GetActorPosition(guard.actorId);
+            var center = logic.GetActorPosition(player.actorId);
+            var life = guard.GetPropertyValue((int)UnitProperty.Hp);
+
+            move.Invoke(logic, new object[] { ids[0], center });
+            move.Invoke(logic, new object[] { guard.actorId, center });
+            add.Invoke(control, new object[] { player, f64.FromInt(10) });
+            add.Invoke(control, new object[] { guard, f64.FromInt(15) });
+            Require(choose.Invoke(control, null) == guard, "higher threat wins");
+            Require(((IActor)choose.Invoke(controls[ids[1]], null)).actorId == well, "independent threat");
+            add.Invoke(control, new object[] { player, f64.FromInt(5) });
+            Require(((IActor)choose.Invoke(control, null)).actorId == Math.Min(player.actorId, guard.actorId), "stable tie");
+            add.Invoke(control, new object[] { player, f64.One });
+            Require(choose.Invoke(control, null) == player, "cumulative overtaking");
+            move.Invoke(logic, new object[] { player.actorId, origin });
+            Require(choose.Invoke(control, null) == guard, "lost contact");
+            move.Invoke(logic, new object[] { player.actorId, center });
+            guard.SetPropertyBaseValue((int)UnitProperty.Hp, f64.Zero);
+            Require(((IActor)choose.Invoke(control, null)).actorId == well, "dead target and cleared contact");
+            guard.SetPropertyBaseValue((int)UnitProperty.Hp, life);
+            move.Invoke(logic, new object[] { guard.actorId, post });
+            move.Invoke(logic, new object[] { ids[0], origin });
+        });
+        yield return new WaitForSecondsRealtime(1);
+        runner.Complete();
         var hud = UnityEngine.Object.FindObjectOfType<UIHome>();
         XPluginUtility.FireEvent(new ReturnToLogin());
         while (hud || !UnityEngine.Object.FindObjectOfType<UILogin>())
@@ -180,30 +217,42 @@ public static class WellProbe
         });
         var hp = sim.FindActor(well).GetPropertyValue((int)UnitProperty.Hp);
         var hits = new System.Collections.Generic.HashSet<int>();
-        int wrong = 0, received = 0;
+        var damagedBy = new System.Collections.Generic.HashSet<(int monster, int hero)>();
+        int wrong = 0, retaliation = 0;
         sim.damageResolved += (src, dst, result) =>
         {
-            if (ids.Contains(dst))
-                received++;
+            if (ids.Contains(dst) && result.hpChange < f64.Zero)
+                damagedBy.Add((dst, src));
+
             if (!ids.Contains(src))
                 return;
             if (dst == well)
                 hits.Add(src);
+            else if (damagedBy.Contains((src, dst)))
+            {
+                if (result.hpChange < f64.Zero)
+                    retaliation++;
+            }
             else
+            {
+                File.AppendAllText(log, $"unexpected {src} -> {dst} hp={result.hpChange.Float}\n");
                 wrong++;
+            }
+
         };
         Time.timeScale = 3;
         for (int i = 0; i < 35; i++)
         {
             yield return new WaitForSecondsRealtime(1);
             runner.Complete();
-            File.AppendAllText(log, i + " hp=" + sim.FindActor(well).GetPropertyValue((int)UnitProperty.Hp).Float + " hits=" + string.Join(",", hits) + " other=" + wrong + " received=" + received + " " + string.Join(" ", sim.CaptureWorld().monsters.Select(m => m.actorId + "@" + f64.FromRaw(m.xRaw).Float + "," + f64.FromRaw(m.zRaw).Float)) + "\n");
-            if (hits.Count == 5 || sim.FindActor(well).GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
+            File.AppendAllText(log, i + " hp=" + sim.FindActor(well).GetPropertyValue((int)UnitProperty.Hp).Float + " hits=" + string.Join(",", hits) + " other=" + wrong + " retaliation=" + retaliation + " " + string.Join(" ", sim.CaptureWorld().monsters.Select(m => m.actorId + "@" + f64.FromRaw(m.xRaw).Float + "," + f64.FromRaw(m.zRaw).Float)) + "\n");
+            if ((hits.Count > 0 && retaliation > 0) || sim.FindActor(well).GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
                 break;
         }
 
         Time.timeScale = 1;
-        Require(hits.Count == 5 && wrong == 0 && received > 0 && sim.FindActor(well).GetPropertyValue((int)UnitProperty.Hp) < hp, "actual damage to well");
+        Require(wrong == 0 && retaliation > 0, "only retaliate against own attackers " + retaliation + " wrong " + wrong);
+        Require(hits.Count > 0 && sim.FindActor(well).GetPropertyValue((int)UnitProperty.Hp) < hp, "actual damage to well");
         hud = UnityEngine.Object.FindObjectOfType<UIHome>();
         XPluginUtility.FireEvent(new ReturnToLogin());
         while (hud || !UnityEngine.Object.FindObjectOfType<UILogin>())
