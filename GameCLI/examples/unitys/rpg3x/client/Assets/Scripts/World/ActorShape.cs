@@ -328,11 +328,11 @@ namespace Oathx.Battle.Render
             else if (entry.kind == SkillEventKind.Sound)
             {
                 var definition = executionPresentations[executionId].sounds.Single(value => value.id == entry.dataId);
-                var instance = new GameObject("SkillSound");
-                instance.transform.SetParent(transform, false);
-                var audio = instance.AddComponent<AudioSource>();
+                var instance = EffectPool.GetSingleton().RentRoot(transform, true);
+                var audio = instance.GetComponent<AudioSource>();
                 audio.clip = (AudioClip)skillResources[definition.path];
                 audio.loop = definition.loop;
+                instance.SetActive(true);
                 audio.Play();
                 skillVisuals.Add(new SkillVisual(executionId, instance,
                     definition.loop ? -1f : audio.clip.length));
@@ -369,7 +369,7 @@ namespace Oathx.Battle.Render
                 var visual = skillVisuals[i];
                 if (visual.executionId == executionId && (interrupted || visual.duration < 0f))
                 {
-                    UnityEngine.Object.Destroy(visual.instance);
+                    EffectPool.GetSingleton().Release(visual.instance);
                     skillVisuals.RemoveAt(i);
                 }
             }
@@ -486,7 +486,7 @@ namespace Oathx.Battle.Render
                     : visual.duration > 0f && visual.elapsed >= visual.duration;
                 if (!visual.instance || finished)
                 {
-                    UnityEngine.Object.Destroy(visual.instance);
+                    EffectPool.GetSingleton().Release(visual.instance);
                     skillVisuals.RemoveAt(i);
                 }
             }
@@ -542,18 +542,53 @@ namespace Oathx.Battle.Render
             return animator && animator.GetCurrentAnimatorStateInfo(0).IsName(state);
         }
 
-        /// <summary>
-        /// Destroy the owned model.
-        /// </summary>
-        public virtual void Dispose()
+        /// <summary>Drop executions and restore renderer slots before reuse.</summary>
+        internal void Recycle()
         {
+            model.SetActive(false);
             dissolve?.Dispose();
             dissolve = null;
+            if (shadowProperties != null)
+            {
+                footShadowRenderer.SetPropertyBlock(null);
+                shadowProperties = null;
+            }
 
             foreach (var visual in skillVisuals)
-                UnityEngine.Object.Destroy(visual.instance);
+                EffectPool.GetSingleton().Release(visual.instance);
+
             skillVisuals.Clear();
             executionPresentations.Clear();
+            animationExecution = 0;
+            sampled = false;
+            previous = current = Vector3.zero;
+        }
+
+        /// <summary>Reset the existing controller and start with the original equipment pose.</summary>
+        internal void Restore(ActorShape template, Transform parent)
+        {
+            transform.SetParent(parent, false);
+            transform.localScale = template.transform.localScale;
+            heading = template.transform.localRotation;
+            transform.SetLocalPositionAndRotation(Vector3.zero, heading);
+            model.SetActive(true);
+            animator.enabled = true;
+            animator.Rebind();
+            animator.speed = 1f;
+            SetLocomotion(0f);
+            bool armed = template.animator.GetBool(ActorAnimationNames.fight);
+            SetAnimationBool(ActorAnimationNames.dead, false);
+            SetAnimationBool(ActorAnimationNames.fight, armed);
+            Play(armed ? ActorAnimationNames.fightState : ActorAnimationNames.idle);
+            animator.Update(0f);
+            if (footShadow)
+                footShadow.rotation = Quaternion.identity;
+        }
+
+        /// <summary>Destroy the owned model and private controller.</summary>
+        public virtual void Dispose()
+        {
+            Recycle();
             foreach (var clip in skillClips)
                 UnityEngine.Object.Destroy(clip);
             UnityEngine.Object.Destroy(skillController);
@@ -567,11 +602,7 @@ namespace Oathx.Battle.Render
         private void PlayEffect(long executionId, SkillEffectDefinition definition, GameObject prefab)
         {
             var bone = GetBoneNogPoint(definition.bone);
-            var holder = new GameObject("SkillEffectPreparation");
-            holder.SetActive(false);
-            var instance = UnityEngine.Object.Instantiate(prefab, holder.transform, false);
-            BattlePresentation.PrepareInstance(instance);
-            instance.SetActive(false);
+            var instance = EffectPool.GetSingleton().Rent(prefab, null);
             var settings = instance.GetComponent<LegacyEffectSettings>();
             bool follow = definition.follow == 1 && !(settings && settings.forceUnfollow);
             instance.transform.SetPositionAndRotation(bone.position,
@@ -582,7 +613,6 @@ namespace Oathx.Battle.Render
                 instance.transform.Translate(prefab.transform.position, Space.World);
             instance.transform.localScale = prefab.transform.localScale;
             instance.SetActive(true);
-            UnityEngine.Object.Destroy(holder);
 
             skillVisuals.Add(new SkillVisual(executionId, instance, definition.duration));
         }

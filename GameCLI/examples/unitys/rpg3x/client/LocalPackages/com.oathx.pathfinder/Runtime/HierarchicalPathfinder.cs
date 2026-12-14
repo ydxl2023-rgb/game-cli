@@ -14,7 +14,8 @@ namespace Oathx.Pathfinder
         private readonly DynamicGrid obstacles;
 
         /// <summary>Reusable detailed search.</summary>
-        private readonly AStarPathfinder detail;
+        public AStarPathfinder detail
+        { get; }
 
         /// <summary>Cell to connected cluster region mapping.</summary>
         private readonly int[] regions;

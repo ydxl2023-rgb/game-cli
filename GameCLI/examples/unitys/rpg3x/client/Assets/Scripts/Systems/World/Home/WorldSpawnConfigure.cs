@@ -103,6 +103,18 @@ public sealed class WorldMonsterFactory : IActorFactory
 /// <summary>Shared player and monster skill data with original hit rules.</summary>
 public sealed class WorldSkillConfigure
 {
+    /// <summary>Give a skill its own mutable cooldown and animation binding.</summary>
+    /// <param name="timeline">Current weapon timing.</param>
+    /// <returns>Runtime definition sharing only read-only effect data.</returns>
+    public WorldSkillConfigure CreateInstance(SkillTimeline timeline)
+    {
+        var definition = (WorldSkillConfigure)MemberwiseClone();
+        definition.skill = skill.Copy();
+        definition.skill.timeline = timeline;
+
+        return definition;
+    }
+
     /// <summary>Template copied for each actor.</summary>
     public ActorSkill skill
     { get; set; }

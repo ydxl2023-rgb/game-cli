@@ -39,6 +39,11 @@ public sealed class HomeReady : IEvent
 {
 }
 
+/// <summary>Login and the launch overlay have left the screen.</summary>
+public sealed class HomeEntered : IEvent
+{
+}
+
 /// <summary>
 /// Reports a failed Home load while Login remains available.
 /// </summary>

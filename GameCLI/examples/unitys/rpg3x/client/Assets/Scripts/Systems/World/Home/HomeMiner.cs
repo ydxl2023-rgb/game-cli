@@ -4,6 +4,40 @@ using Oathx.Pathfinder;
 /// <summary>Fixed-step production cycle for the village gold mine.</summary>
 public sealed class HomeMiner
 {
+    /// <summary>Detached interpolation data for the main thread.</summary>
+    public readonly struct Sample
+    {
+        /// <summary>Visible worker activity.</summary>
+        public readonly Phase phase;
+
+        /// <summary>Previous simulation point.</summary>
+        public readonly F64Vector3D previous;
+
+        /// <summary>Latest simulation point.</summary>
+        public readonly F64Vector3D position;
+
+        /// <summary>Normalized delivery animation progress.</summary>
+        public readonly f64 unloadProgress;
+
+        /// <summary>Completed deliveries in this session.</summary>
+        public readonly int deliveries;
+
+        internal Sample(HomeMiner miner)
+        {
+            phase = miner.phase;
+            previous = miner.previous;
+            position = miner.position;
+            unloadProgress = miner.unloadProgress;
+            deliveries = miner.deliveries;
+        }
+    }
+
+    /// <summary>Capture a completed simulation sample.</summary>
+    public Sample Capture()
+    {
+        return new Sample(this);
+    }
+
     /// <summary>Worker phases shared with the dedicated work controller.</summary>
     public enum Phase
     {

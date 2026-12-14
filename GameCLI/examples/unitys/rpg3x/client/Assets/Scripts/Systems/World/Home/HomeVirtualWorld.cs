@@ -457,6 +457,66 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         return checkpoint;
     }
 
+    /// <summary>Bind a prepared rank to the actor's current timeline without reading client tables.</summary>
+    /// <param name="id">Skill identity.</param>
+    /// <param name="level">Rank requested by equipment or effects.</param>
+    /// <returns>New runtime skill or null for an unavailable rank.</returns>
+    public ActorSkill CreateSkill(int id, int level)
+    {
+        var setting = (HomeVirtualWorldConfigure)configure;
+        if (!setting.ranks.TryGetValue((id, level), out var template))
+            return null;
+
+        var timing = EnvironmentSkill(id) == null ? GetSkillTimeline(template.skill.animation) : template.skill.timeline;
+        var definition = template.CreateInstance(timing);
+        definition.skill.ownerActorId = actorId;
+        ConfigureSkill(definition);
+
+        return definition.skill;
+    }
+
+    /// <summary>Validate an input against the frame that actually consumes it.</summary>
+    /// <param name="id">Skill identity.</param>
+    /// <param name="level">Learned rank or zero for an unlearned shortcut.</param>
+    /// <param name="point">Optional ground target.</param>
+    public void RequestManualSkill(int id, int level, F64Vector3D? point = null)
+    {
+        if (actor.input is not AIMaster manual)
+            return;
+
+        if (level <= 0)
+        {
+            skillRequested?.Invoke(id, SkillCastResult.NotLearned);
+
+            return;
+        }
+
+        if (actor.currentSkillExecution != null || (point.HasValue && !SetEnvironmentTarget(id, point.Value)))
+        {
+            skillRequested?.Invoke(id, SkillCastResult.Unavailable);
+
+            return;
+        }
+
+        var skill = CreateSkill(id, level);
+        if (skill?.timeline == null)
+        {
+            skillRequested?.Invoke(id, SkillCastResult.Unavailable);
+
+            return;
+        }
+
+        if (actor.TryGetSkill(id, out var existing))
+            skill.remainingCooldown = existing.remainingCooldown;
+
+        actor.RemoveSkill(id);
+        actor.AddSkill(skill);
+        if (point.HasValue)
+            StopMove();
+
+        manual.RequestSkill(id);
+    }
+
     /// <summary>Refresh one shared skill definition when a rank or weapon changes.</summary>
     /// <param name="definition">Detached skill metadata.</param>
     public void ConfigureSkill(WorldSkillConfigure definition)
@@ -548,7 +608,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         ((HomeVirtualWorldConfigure)configure).skillTimelines = timelines;
         foreach (var skill in actor.GetSkills().Cast<ActorSkill>())
         {
-            if (HomeEnvironmentSkill.Read(skill.skillId) == null)
+            if (EnvironmentSkill(skill.skillId) == null)
                 skill.timeline = GetSkillTimeline(skill.animation);
         }
     }
@@ -558,6 +618,9 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     /// <returns>The exported sequence, or null for an unmigrated skill.</returns>
     public SkillTimeline GetSkillTimeline(string animation)
     {
+        if (string.IsNullOrEmpty(animation))
+            return null;
+
         ((HomeVirtualWorldConfigure)configure).skillTimelines.TryGetValue(animation, out var timeline);
 
         return timeline;
@@ -645,7 +708,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     {
         if (entry.kind == SkillEventKind.Hit)
         {
-            if (HomeEnvironmentSkill.Read(actor.currentSkillExecution.skillId) == null)
+            if (EnvironmentSkill(actor.currentSkillExecution.skillId) == null)
                 ApplySkillFrameEffects(actor, executionId, entry);
             else
                 ApplyEnvironmentSkillFrame(executionId, entry);
@@ -837,7 +900,9 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     /// <param name="rate">Legacy metadata; the original damage function did not apply this fraction.</param>
     private void OnEffectHit(IActor caster, IActor target, int skillId, f64 rate)
     {
-        ApplyDamage(caster, target, GetCombatSkill(caster, skillId));
+        var objective = GetInvasionTarget(caster);
+        if (objective == null || target == objective)
+            ApplyDamage(caster, target, GetCombatSkill(caster, skillId));
     }
 
     /// <summary>Release dead combatant navigation and publish death after interrupted skill cleanup.</summary>
@@ -1019,12 +1084,8 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         /// <returns>Result of the world operation.</returns>
         public override bool TryAddSkill(IActor value, int skillId)
         {
-            var setting = (HomeVirtualWorldConfigure)world.configure;
-            if (setting.skillFactory == null)
-                return false;
-
             var level = value.TryGetSkill(skillId, out var existing) ? existing.level + 1 : 1;
-            var skill = setting.skillFactory(skillId, level);
+            var skill = world.CreateSkill(skillId, level);
             if (skill == null)
                 return false;
 

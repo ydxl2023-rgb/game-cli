@@ -97,6 +97,12 @@ namespace Oathx.Pathfinder
         /// <summary>Private selected search implementation.</summary>
         private readonly IPathfinder finder;
 
+        /// <summary>Wall costs shared by A* and the optional flow field.</summary>
+        private readonly GridClearance clearance;
+
+        /// <summary>Shared destination field for this navigation world.</summary>
+        private GridFlowField flow;
+
         /// <summary>Optional private reservation coordinator.</summary>
         private readonly GridCrowd crowd;
 
@@ -161,7 +167,7 @@ namespace Oathx.Pathfinder
                 throw new ArgumentOutOfRangeException(nameof(options));
             map = source;
             layer = new DynamicGrid(source);
-            var clearance = new GridClearance(source, settings.wallClearanceCells, settings.wallPenalty);
+            clearance = new GridClearance(source, settings.wallClearanceCells, settings.wallPenalty);
             finder = settings.algorithm == PathfinderAlgorithm.Standard ?
                 (IPathfinder)new AStarPathfinder(source, layer, clearance) :
                 settings.algorithm == PathfinderAlgorithm.Hierarchical ?
@@ -170,6 +176,73 @@ namespace Oathx.Pathfinder
             if (settings.avoidance)
                 crowd = new GridCrowd(source, layer, finder, settings.smoothPaths, clearance,
                     settings.shortcutLookAhead);
+        }
+
+        /// <summary>Build a shared field at load time. Bounds are inclusive grid coordinates.</summary>
+        public void PrepareFlowField(GridCell min, GridCell max, IReadOnlyList<GridCell> destinations)
+        {
+            if (!map.Contains(min.x, min.z) || !map.Contains(max.x, max.z)
+                || min.x > max.x || min.z > max.z || destinations.Count == 0)
+                throw new ArgumentException("Invalid flow field bounds or empty destination list.");
+
+            flow = new GridFlowField(finder.detail, layer, clearance, min, max, destinations);
+            flow.Advance(int.MaxValue);
+            if (crowd != null)
+                crowd.flow = flow;
+        }
+
+        /// <summary>Whether the current obstacle revision has finished integrating.</summary>
+        public bool flowReady => flow != null && flow.ready;
+
+        /// <summary>Read a downhill step and total grid cost. At a destination the next cell is itself.</summary>
+        public bool TryGetFlowStep(GridCell cell, out GridCell next, out f64 cost)
+        {
+            if (flow != null)
+                return flow.TryRead(cell, out next, out _, out cost);
+
+            next = default;
+            cost = f64.Zero;
+
+            return false;
+        }
+
+        /// <summary>Accepted flow requests, excluding individual searches and local detours.</summary>
+        public int flowAssignments { get; private set; }
+
+        /// <summary>Check whether an agent still belongs to the flow queue.</summary>
+        public bool IsFollowingFlow(int id)
+        {
+            return crowd != null && crowd.IsFollowingFlow(id);
+        }
+
+        /// <summary>Assign the shared objective to a registered crowd agent without an individual search.</summary>
+        public bool TryFollowFlow(int id)
+        {
+            if (crowd == null || !flowReady || !crowd.TryFollowFlow(id))
+                return false;
+
+            flowAssignments++;
+
+            return true;
+        }
+
+        /// <summary>Attempt a local, reservation-aware alternate approach for a stalled crowd agent.</summary>
+        public bool TryApproach(int id, IReadOnlyList<F64Vector3D> candidates)
+        {
+            return crowd != null && agents.ContainsKey(id) && crowd.TryApproach(id, candidates);
+        }
+
+        /// <summary>Choose the first free destination with minimum grid cost in one reverse A* search.</summary>
+        /// <param name="origin">Agent position.</param>
+        /// <param name="candidates">Destinations in tie-breaking order.</param>
+        /// <param name="index">Selected candidate index or -1.</param>
+        /// <param name="cost">Exact route cost, including wall penalties.</param>
+        /// <param name="visited">Number of settled cells.</param>
+        /// <returns>Whether a free destination was reachable.</returns>
+        public bool TryFindNearestFree(F64Vector3D origin, IReadOnlyList<F64Vector3D> candidates,
+            out int index, out f64 cost, out int visited)
+        {
+            return finder.detail.TryFindNearestFree(origin, candidates, crowd, out index, out cost, out visited);
         }
 
         /// <summary>Synchronously query a route without reserving it for an agent.</summary>
@@ -704,6 +777,9 @@ namespace Oathx.Pathfinder
         {
             if (deltaTime < f64.Zero || searchBudget < 0)
                 throw new ArgumentOutOfRangeException();
+            if (flow != null && !flow.ready)
+                flow.Advance(512);
+
             if (crowd != null)
                 crowd.Update(deltaTime, searchBudget);
             else

@@ -21,6 +21,12 @@ public sealed class NpcArrivalView : MonoBehaviour
     /// <summary>Elapsed presentation time.</summary>
     private float elapsed;
 
+    /// <summary>Drop the old target when this arrival is returned to the pool.</summary>
+    private void OnDisable()
+    {
+        target = null;
+    }
+
     /// <summary>Start the one-shot effect at the NPC feet.</summary>
     /// <param name="npc">Prepared NPC instance.</param>
     public void Begin(GameObject npc)

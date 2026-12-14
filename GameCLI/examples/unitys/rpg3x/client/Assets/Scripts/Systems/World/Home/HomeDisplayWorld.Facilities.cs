@@ -233,7 +233,8 @@ public sealed partial class HomeDisplayWorld
             yield break;
 
         var arrivalPath = Config.Excel.propConstById(Config.Excel.CONST_FACILITY_NPC_ARRIVAL_EFFECT).Value;
-        yield return XRes.LoadAsync<GameObject>(arrivalPath, value => npcArrivalTemplate = (GameObject)value);
+        yield return XRes.LoadAsync<GameObject>(arrivalPath, value => npcArrivalTemplate = (GameObject)value);
+        EffectPool.GetSingleton().Warm(npcArrivalTemplate, 3);
         if (state != DisplayWorldState.Loading)
             yield break;
 
@@ -373,8 +374,9 @@ public sealed partial class HomeDisplayWorld
     /// <param name="target">NPC or monster whose position has been applied.</param>
     private void PlayArrival(GameObject target)
     {
-        var effect = UnityEngine.Object.Instantiate(npcArrivalTemplate, root.transform, false);
+        var effect = EffectPool.GetSingleton().Rent(npcArrivalTemplate, root.transform);
         var arrival = effect.GetComponent<NpcArrivalView>();
+        effect.SetActive(true);
         arrival.Begin(target);
         arrival.SetPaused(state != DisplayWorldState.Running);
         npcArrivals.Add(arrival);
@@ -389,7 +391,7 @@ public sealed partial class HomeDisplayWorld
             var arrival = npcArrivals[index];
             if (!arrival.Advance(deltaTime))
             {
-                UnityEngine.Object.Destroy(arrival.gameObject);
+                EffectPool.GetSingleton().Release(arrival.gameObject);
                 npcArrivals.RemoveAt(index);
             }
         }

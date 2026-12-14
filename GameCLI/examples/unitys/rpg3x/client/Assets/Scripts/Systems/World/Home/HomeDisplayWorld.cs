@@ -143,6 +143,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     {
         installLogic = null;
         bindControls = null;
+        ShapePool.GetSingleton().Clear();
         foreach (var template in monsterTemplates.Values)
             template.Dispose();
 
@@ -158,7 +159,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         patients.Clear();
         patientNames.Clear();
         foreach (var arrival in npcArrivals)
-            UnityEngine.Object.Destroy(arrival.gameObject);
+            EffectPool.GetSingleton().Release(arrival.gameObject);
 
         npcArrivals.Clear();
         foreach (var name in npcNames.Values)
@@ -166,6 +167,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
 
         npcNames.Clear();
         ClearFireEffects();
+        EffectPool.GetSingleton().Clear();
         facilityBounds.Clear();
         foreach (var repair in facilityRepairs.Values)
             repair.Dispose();
@@ -285,7 +287,9 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         root = new GameObject("HomeActors");
         root.transform.SetParent(parent, false);
         joystickRoot = UnityEngine.Object.Instantiate(controls, parent);
-        var joystick = joystickRoot.GetComponentInChildren<UIJoystick>();
+        joystickRoot.SetActive(false);
+
+        var joystick = joystickRoot.GetComponentInChildren<UIJoystick>(true);
         if (!joystick)
             throw new InvalidOperationException("Home joystick binding is missing.");
 
@@ -304,12 +308,34 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         }, Fail);
     }
 
+    /// <summary>Show the scene controls after the login handoff.</summary>
+    internal void ShowJoystick()
+    {
+        joystickRoot.SetActive(true);
+    }
+
+    /// <summary>Cancel any pending reveal before reassigning the model to another actor.</summary>
+    protected override void ReleaseShape(ActorShape shape)
+    {
+        for (int index = npcArrivals.Count - 1; index >= 0; index--)
+        {
+            var arrival = npcArrivals[index];
+            if (arrival.IsWaitingFor(shape.transform.gameObject))
+            {
+                EffectPool.GetSingleton().Release(arrival.gameObject);
+                npcArrivals.RemoveAt(index);
+            }
+        }
+
+        base.ReleaseShape(shape);
+    }
+
     /// <summary>Create a view only after its logical spawn command has arrived.</summary>
     /// <param name="actorType">Original character identity.</param>
     /// <returns>Owned presentation clone.</returns>
     protected override ActorShape CreateShape(int actorType)
     {
-        return monsterTemplates[Math.Abs(actorType)].Clone(root.transform);
+        return ShapePool.GetSingleton().Rent(monsterTemplates[Math.Abs(actorType)], root.transform);
     }
 
     /// <summary>Display time delivered by the logical frame stream.</summary>
@@ -404,6 +430,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
 
                     shape.transform.gameObject.SetActive(false);
                     monsterTemplates.Add(characterId, shape);
+                    ShapePool.GetSingleton().Warm(shape, root.transform);
 
                     return true;
                 }, Fail);

@@ -7,6 +7,9 @@ namespace Oathx.Battle
     /// </summary>
     public class WorldConfigure
     {
+        /// <summary>Choose inline execution for debugging or a dedicated simulation worker.</summary>
+        public BattleThreadMode threadMode { get; set; } = BattleThreadMode.MultiThread;
+
         /// <summary>
         /// World identity.
         /// </summary>

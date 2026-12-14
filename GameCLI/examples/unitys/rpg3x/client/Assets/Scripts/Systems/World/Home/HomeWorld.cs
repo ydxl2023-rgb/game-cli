@@ -47,7 +47,13 @@ public sealed partial class HomeWorld : PlayWorld
     /// <summary>
     /// Pure logic owner for the loaded Home scene.
     /// </summary>
-    private HomeVirtualWorld logic;
+    private HomeVirtualWorld logic => (HomeVirtualWorld)virtualWorld;
+
+    /// <summary>Last event revision delivered to the main thread.</summary>
+    private int presentedRevision;
+
+    /// <summary>Elapsed presentation time since the last published fixed sample.</summary>
+    private double sampleTime;
 
     /// <summary>
     /// Current directional pointer control.
@@ -124,7 +130,7 @@ public sealed partial class HomeWorld : PlayWorld
     {
         get
         {
-            return logic == null ? 0 : logic.eventRevision;
+            return presentedRevision;
         }
     }
 
@@ -159,10 +165,13 @@ public sealed partial class HomeWorld : PlayWorld
     /// <returns>Whether the state callback completed.</returns>
     protected override bool OnFightEnter()
     {
+        minerSample = logic.miner.Capture();
+        sampleHeight = logic.position.Y.Float;
         logic.actor.SetInput(new AIMaster(logic.actor));
         previousInput = logic.actor.input;
 
         RefreshDefenders();
+        CaptureCheckpoint();
         cameraController.Follow(actorView);
         joystick.pressedChanged += OnJoystickPressedChanged;
         cameraController.SetPointerBlocker(joystick.BlocksPointer);
@@ -176,6 +185,7 @@ public sealed partial class HomeWorld : PlayWorld
     /// <returns>Whether the state callback completed.</returns>
     protected override bool OnFightExit()
     {
+        battleThread?.Pause();
         if (joystick)
         {
             joystick.pressedChanged -= OnJoystickPressedChanged;
@@ -197,6 +207,7 @@ public sealed partial class HomeWorld : PlayWorld
         keyboardMoving = false;
         pendingFacility = 0;
         accumulated = 0;
+        sampleTime = 0;
 
         return true;
     }
@@ -214,8 +225,6 @@ public sealed partial class HomeWorld : PlayWorld
     /// </summary>
     protected override void BeginClose()
     {
-        if (logic != null)
-            logic.frameProduced -= OnWeaponFrame;
         loadedWeapon?.Dispose();
         loadedWeapon = null;
         weaponLoading = null;
@@ -227,12 +236,13 @@ public sealed partial class HomeWorld : PlayWorld
         }
         finally
         {
-            if (logic != null && presentation != null)
-                logic.frameProduced -= presentation.Apply;
+            battleThread?.Dispose();
+            battleThread = null;
+            stopInput = null;
+            inputWorld = null;
             pathView?.Dispose();
             pathView = null;
             pathPoints.Clear();
-            logic = null;
             virtualWorld = null;
             previousInput = null;
 
@@ -253,8 +263,9 @@ public sealed partial class HomeWorld : PlayWorld
     /// <param name="deltaTime">Application frame duration.</param>
     protected override void Advance(float deltaTime)
     {
-        if (logic == null)
-            return;
+        accumulated += deltaTime;
+        sampleTime += deltaTime;
+        var step = setting.deltaTime.Double;
 
         if (focused != Application.isFocused)
         {
@@ -264,30 +275,33 @@ public sealed partial class HomeWorld : PlayWorld
 
         ReadSkillInput();
         ReadPointer();
-        UpdateFacilityInteraction();
-        UpdateProduction();
-        accumulated += deltaTime;
-        var step = logic.deltaTime.Double;
-        while (accumulated >= step)
+        if (battleThread.ready)
         {
-            SynchronizeInput();
-            ReadDirectionalInput();
-            if (loadedWeapon != null)
-                logic.SetMoveDirection(F64Vector3D.Zero);
-            logic.Update(logic.deltaTime);
-            AdvanceActivity();
-            AdvanceExpedition();
-            accumulated -= step;
+            battleThread.Complete();
+            UpdateFacilityInteraction();
+            UpdateProduction();
+            if (accumulated >= step)
+            {
+                SynchronizeInput();
+                ReadDirectionalInput();
+                if (loadedWeapon != null)
+                    QueueDirection(F64Vector3D.Zero);
+
+                int limit = activeTaskId != 0 || departure != null || loadedWeapon != null ? 1 : 4;
+                int count = Math.Min(limit, (int)(accumulated / step));
+                accumulated -= count * step;
+                battleThread.Submit(count);
+                if (setting.threadMode == BattleThreadMode.SingleThread)
+                    battleThread.Complete();
+            }
         }
 
-        var interpolation = (float)(accumulated / step);
+        var interpolation = (float)Math.Min(1, sampleTime / step);
         displayWorld.Update(deltaTime, interpolation);
-        presentation.goldMine.Present(logic.miner, interpolation, deltaTime);
+        presentation.goldMine.Present(minerSample, interpolation, deltaTime);
 
         if (presentation.showNavigation)
         {
-            logic.CopyMovePath(pathPoints);
-
             if (presentation.TryGetView(setting.actorId, out var view))
             {
                 if (pathView == null)
@@ -336,18 +350,23 @@ public sealed partial class HomeWorld : PlayWorld
     /// Submit a world destination through the current manual input.
     /// </summary>
     /// <param name="worldPosition">World point picked by the user.</param>
-    /// <returns>Whether a walkable destination was accepted.</returns>
+    /// <returns>Whether the request was queued for validation by the simulation.</returns>
     public bool RequestMove(Vector3 worldPosition)
     {
-        if (state != PlayWorldState.Fight || isClosing || isClosed || logic == null)
+        if (state != PlayWorldState.Fight || isClosing || isClosed || previousInput is not AIMaster)
             return false;
 
         pendingFacility = 0;
         var target = F64Vector3D.FromRaw(ToFixed(worldPosition.x).Raw, 0, ToFixed(worldPosition.z).Raw);
 
-        if (!logic.RequestMove(target))
-            return false;
-
+        int request = ++moveRequest;
+        var world = inputWorld;
+        var runner = battleThread;
+        runner.SendInput(() =>
+        {
+            if (!world.RequestMove(target))
+                runner.Dispatch(() => RejectMove(request));
+        });
         CancelActivity();
 
         return true;
@@ -358,7 +377,9 @@ public sealed partial class HomeWorld : PlayWorld
     /// </summary>
     public void StopMove()
     {
-        logic?.StopMove();
+        moveRequest++;
+        if (battleThread != null)
+            battleThread.SendInput(stopInput);
     }
 
     /// <summary>Queue an original catalog slot, preserving slots for unlearned skills.</summary>
@@ -366,7 +387,7 @@ public sealed partial class HomeWorld : PlayWorld
     /// <returns>Whether a configured skill request was queued.</returns>
     public bool RequestSkillSlot(int slot)
     {
-        if (weaponLoading != null || logic.actor.input is not AIMaster manual)
+        if (weaponLoading != null || previousInput is not AIMaster)
             return false;
 
         var environmentSkills = Config.Excel.characterConfig[hero.configurationId].SkillList
@@ -393,25 +414,8 @@ public sealed partial class HomeWorld : PlayWorld
         else if (character.ID != hero.configurationId && character.Skills.Contains(skillId))
             level = 1;
 
-        if (level > 0)
-        {
-            var definition = CreateEffectSkill(skillId, level);
-            if (definition.timeline == null)
-            {
-                OnSkillRequested(skillId, SkillCastResult.Unavailable);
-
-                return false;
-            }
-            if (logic.actor.TryGetSkill(skillId, out var existing))
-                definition.remainingCooldown = existing.remainingCooldown;
-
-            logic.actor.RemoveSkill(skillId);
-            logic.actor.AddSkill(definition);
-        }
-        else
-            logic.actor.RemoveSkill(skillId);
-
-        manual.RequestSkill(skillId);
+        var world = inputWorld;
+        battleThread.SendInput(() => world.RequestManualSkill(skillId, level));
 
         return true;
     }
@@ -439,7 +443,7 @@ public sealed partial class HomeWorld : PlayWorld
             if (logic.actor.TryGetSkill(pair.Key, out var existing) && existing.level == pair.Value)
                 continue;
 
-            var skill = CreateEffectSkill(pair.Key, pair.Value);
+            var skill = logic.CreateSkill(pair.Key, pair.Value);
             if (existing != null)
                 skill.remainingCooldown = existing.remainingCooldown;
             logic.actor.RemoveSkill(pair.Key);
@@ -486,6 +490,7 @@ public sealed partial class HomeWorld : PlayWorld
         var configuration = new HomeVirtualWorldConfigure
         {
             fightId = setting.fightId,
+            threadMode = setting.threadMode,
             deltaTime = setting.deltaTime,
             actorId = setting.actorId,
             campId = setting.campId,
@@ -509,7 +514,7 @@ public sealed partial class HomeWorld : PlayWorld
             minePoint = presentation.goldMine.minePoint,
             forgePoint = presentation.goldMine.forgePoint,
             patrolPosts = posts,
-            entryPoints = posts.Select(post => post.point).ToArray(),
+            invasionBuildingId = Config.Excel.facilityConfig.Values.Single(value => value.Function == "Well").BuildingId,
             map = map,
             spawn = F64Vector3D.FromRaw(ToFixed(setting.spawnX).Raw, 0, ToFixed(setting.spawnZ).Raw),
             speed = ToFixed(hero.GetPropertyValue(UnitProperty.Speed))
@@ -526,22 +531,38 @@ public sealed partial class HomeWorld : PlayWorld
         configuration.properties = Enum.GetValues(typeof(UnitProperty)).Cast<UnitProperty>()
             .ToDictionary(value => (int)value, value => ToFixed(hero.GetPropertyValue(value)));
         configuration.buffs = BattleEffectConfiguration.BuildBuffs();
-        configuration.skillFactory = CreateEffectSkill;
+        PrepareSkills(configuration);
 
-        logic = new HomeVirtualWorld();
-        virtualWorld = logic;
-        logic.frameProduced += presentation.Apply;
-        logic.skillRequested += OnSkillRequested;
+        virtualWorld = new HomeVirtualWorld();
+        battleThread = new BattleThread(logic, setting.threadMode, presentation.Apply);
+        battleThread.completed += OnSimulationCompleted;
+        logic.skillRequested += (id, result) => battleThread.Dispatch(() => OnSkillRequested(id, result));
+        inputWorld = logic;
+        stopInput = logic.StopMove;
         logic.Startup(configuration);
         logic.SetPlayerWeapon(GetWeaponCondition());
-        logic.environmentStarted += presentation.PlayEnvironmentSkill;
-        logic.environmentEnded += presentation.EndEnvironmentSkill;
-        logic.fireExtinguished += OnFireExtinguished;
+        logic.environmentStarted += (id, center) =>
+            battleThread.Dispatch(() => presentation.PlayEnvironmentSkill(id, center));
+        logic.environmentEnded += interrupted =>
+            battleThread.Dispatch(() => presentation.EndEnvironmentSkill(interrupted));
+        logic.fireExtinguished += (facility, skill, duration) =>
+            battleThread.Dispatch(() => OnFireExtinguished(facility, skill, duration));
         RefreshFireTask();
         RefreshSkills(hero.heroId);
 
         logic.actor.SetInput(null);
         previousInput = null;
+    }
+
+    /// <summary>Enable the joystick when Home owns the screen.</summary>
+    internal bool ShowJoystick()
+    {
+        if (state != PlayWorldState.Fight)
+            return false;
+
+        presentation.ShowJoystick();
+
+        return true;
     }
 
     /// <summary>
@@ -613,7 +634,6 @@ public sealed partial class HomeWorld : PlayWorld
         loadedWeapon = shape;
         logic.actor.InterruptSkill();
         logic.StopMove();
-        logic.frameProduced += OnWeaponFrame;
 
         return true;
     }
@@ -627,8 +647,7 @@ public sealed partial class HomeWorld : PlayWorld
     }
 
     /// <summary>Commit model, controller, timing and camera after old skill commands are consumed.</summary>
-    /// <param name="frame">Completed frame already applied to the previous shape.</param>
-    private void OnWeaponFrame(FightFrame frame)
+    private void OnWeaponFrame()
     {
         if (logic.actor.currentSkillExecution != null)
         {
@@ -637,7 +656,6 @@ public sealed partial class HomeWorld : PlayWorld
             return;
         }
 
-        logic.frameProduced -= OnWeaponFrame;
         presentation.ReplaceAppearance(loadedWeapon);
         logic.SetSkillTimelines(presentation.skillPresentations.ToDictionary(
             authored => authored.animation,
@@ -657,7 +675,7 @@ public sealed partial class HomeWorld : PlayWorld
     /// <summary>Translate weapon and number key edges once per rendered frame.</summary>
     private void ReadSkillInput()
     {
-        if (!Application.isFocused || logic.actor.input is not AIMaster)
+        if (!Application.isFocused || previousInput is not AIMaster)
             return;
         if (UISystem.GetSingleton().TryGetWidget<UISkill>(out _))
             return;
@@ -729,7 +747,7 @@ public sealed partial class HomeWorld : PlayWorld
         if (x == 0f && z == 0f)
         {
             if (joystick.pressed)
-                logic.SetMoveDirection(F64Vector3D.Zero);
+                QueueDirection(F64Vector3D.Zero);
             else if (keyboardMoving)
                 StopMove();
             keyboardMoving = false;
@@ -745,7 +763,7 @@ public sealed partial class HomeWorld : PlayWorld
         var right = cameraView.transform.right;
         right.y = 0f;
         var steeringDirection = (right.normalized * x + forward.normalized * z).normalized;
-        logic.SetMoveDirection(F64Vector3D.FromRaw(
+        QueueDirection(F64Vector3D.FromRaw(
             ToFixed(steeringDirection.x).Raw, 0, ToFixed(steeringDirection.z).Raw));
     }
 
@@ -791,7 +809,7 @@ public sealed partial class HomeWorld : PlayWorld
 
         if (pointerPressed && pointerTravel < 8f && !overUi)
         {
-            var plane = new Plane(Vector3.up, new Vector3(0f, logic.position.Y.Float, 0f));
+            var plane = new Plane(Vector3.up, new Vector3(0f, sampleHeight, 0f));
             var ray = cameraView.ScreenPointToRay(point);
             if (presentation.TryGetFacility(ray, out var facilityId))
                 InteractFacility(facilityId);
@@ -817,7 +835,8 @@ public sealed partial class HomeWorld : PlayWorld
             if (joystick)
                 joystick.Cancel();
             keyboardMoving = false;
-            logic?.actor?.input?.Reset();
+            var world = inputWorld;
+            battleThread.SendInput(() => world.actor.input?.Reset());
             StopMove();
         }
     }
@@ -831,20 +850,4 @@ public sealed partial class HomeWorld : PlayWorld
     {
         return ExpressionFixed.Parse(value.ToString("R", CultureInfo.InvariantCulture));
     }
-
-    /// <summary>Build a configured skill requested by a battle effect.</summary>
-    /// <param name="id">Skill configuration identifier.</param>
-    /// <param name="level">Requested rank.</param>
-    /// <returns>Detached runtime skill.</returns>
-    private ActorSkill CreateEffectSkill(int id, int level)
-    {
-        var animation = Config.Excel.skillConfig[id].Clip;
-        var definition = WorldEventConfiguration.BuildSkill(id, level,
-            logic.GetSkillTimeline(animation), presentation.battlePresentation);
-        definition.skill.ownerActorId = setting.actorId;
-        logic.ConfigureSkill(definition);
-
-        return definition.skill;
-    }
-
 }

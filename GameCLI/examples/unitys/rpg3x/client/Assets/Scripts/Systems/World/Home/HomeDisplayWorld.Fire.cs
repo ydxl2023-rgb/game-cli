@@ -65,11 +65,13 @@ public sealed partial class HomeDisplayWorld
     {
         EndEnvironmentSkill(true);
         if (environmentView)
-            UnityEngine.Object.Destroy(environmentView);
+            EffectPool.GetSingleton().Release(environmentView);
 
         var effect = HomeEnvironmentSkill.Read(skillId);
-        environmentView = UnityEngine.Object.Instantiate(environmentTemplates[skillId],
-            new Vector3(point.X.Float, point.Y.Float, point.Z.Float), Quaternion.identity, root.transform);
+        environmentView = EffectPool.GetSingleton().Rent(environmentTemplates[skillId], root.transform);
+        environmentView.transform.SetPositionAndRotation(
+            new Vector3(point.X.Float, point.Y.Float, point.Z.Float), Quaternion.identity);
+        environmentView.SetActive(true);
         environmentAge = 0f;
         environmentDuration = effect.duration;
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
@@ -151,7 +153,7 @@ public sealed partial class HomeDisplayWorld
 
             if (environmentAge >= environmentDuration + 1f)
             {
-                UnityEngine.Object.Destroy(environmentView);
+                EffectPool.GetSingleton().Release(environmentView);
                 environmentView = null;
             }
         }
@@ -192,7 +194,7 @@ public sealed partial class HomeDisplayWorld
     private void ClearFireEffects()
     {
         if (environmentView)
-            UnityEngine.Object.Destroy(environmentView);
+            EffectPool.GetSingleton().Release(environmentView);
 
         environmentView = null;
         foreach (var fire in disasterFires.Values)
