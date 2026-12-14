@@ -412,14 +412,14 @@ public sealed class InnSystem : RuntimeSystem
     {
         var inn = XEntityManager.GetSingleton().QueryEntity<InnEntity>();
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        var state = home.village.Snapshot();
+        var crafts = home.village.CaptureInnProgress(out long services, out int collections);
 
         XPluginUtility.FireEvent(new TaskProgressReported {
             condition = Config.ETaskConditionType.BuildingUpLevelTo,
             param1 = inn.buildingId,
             value = home.village.buildings.Level(inn.buildingId)
         });
-        foreach (var product in state.inn.crafts)
+        foreach (var product in crafts)
             XPluginUtility.FireEvent(new TaskProgressReported
             {
                 condition = Config.ETaskConditionType.CumulativeBuildItemTimes,
@@ -429,13 +429,13 @@ public sealed class InnSystem : RuntimeSystem
         XPluginUtility.FireEvent(new TaskProgressReported {
             condition = Config.ETaskConditionType.UseCostItem,
             param1 = inn.buildingId,
-            value = state.innMeals
+            value = services
         });
         XPluginUtility.FireEvent(new TaskProgressReported
         {
             condition = Config.ETaskConditionType.ReceiveBuildingGold,
             param1 = inn.buildingId,
-            value = state.inn.collectionReceipts.Count
+            value = collections
         });
     }
 

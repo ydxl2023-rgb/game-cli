@@ -245,8 +245,8 @@ public sealed class HospitalSystem : RuntimeSystem
     private void ReportIncome()
     {
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        var state = home.village.Snapshot();
-        foreach (var product in state.hospital.crafts)
+        var crafts = home.village.CaptureHospitalProgress(out long services, out long collections);
+        foreach (var product in crafts)
             XPluginUtility.FireEvent(new TaskProgressReported
             {
                 condition = Config.ETaskConditionType.CumulativeBuildItemTimes,
@@ -257,13 +257,13 @@ public sealed class HospitalSystem : RuntimeSystem
         {
             condition = Config.ETaskConditionType.UseCostItem,
             param1 = home.village.configuration.BuildingID,
-            value = state.hospital.treatments
+            value = services
         });
         XPluginUtility.FireEvent(new TaskProgressReported
         {
             condition = Config.ETaskConditionType.ReceiveBuildingGold,
             param1 = home.village.configuration.BuildingID,
-            value = state.hospitalCollections
+            value = collections
         });
     }
 

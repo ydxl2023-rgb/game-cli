@@ -423,6 +423,38 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         return JsonConvert.DeserializeObject<HomeVillageSave>(JsonConvert.SerializeObject(state));
     }
 
+    /// <summary>Checks the committed village reward without copying battle reports.</summary>
+    /// <param name="taskId">Configured task identity.</param>
+    /// <returns>Whether the village has received this reward.</returns>
+    public bool HasTaskReceipt(int taskId)
+    {
+        return state.receipts.Contains(taskId);
+    }
+
+    /// <summary>Captures the inn counters before task notifications can change the village.</summary>
+    /// <param name="meals">Completed meals.</param>
+    /// <param name="collections">Collected payments.</param>
+    /// <returns>Detached craft counts by product.</returns>
+    public KeyValuePair<int, long>[] CaptureInnProgress(out long meals, out int collections)
+    {
+        meals = state.innMeals;
+        collections = state.inn.collectionReceipts.Count;
+
+        return state.inn.crafts.ToArray();
+    }
+
+    /// <summary>Captures the hospital counters before task notifications can change the village.</summary>
+    /// <param name="treatments">Completed treatments.</param>
+    /// <param name="collections">Collected payments.</param>
+    /// <returns>Detached craft counts by product.</returns>
+    public KeyValuePair<int, long>[] CaptureHospitalProgress(out long treatments, out long collections)
+    {
+        treatments = state.hospital.treatments;
+        collections = state.hospitalCollections;
+
+        return state.hospital.crafts.ToArray();
+    }
+
     /// <summary>Checks the live recruitment rule without copying village inventory or fight reports.</summary>
     /// <param name="recruit">Existing recruitment rule owner.</param>
     /// <param name="stepId">Authored bubble interaction.</param>

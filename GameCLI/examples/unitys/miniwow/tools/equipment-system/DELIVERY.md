@@ -51,9 +51,11 @@
 |2|[失败与日志](acceptance/round02/functional-review.md)|[规范](acceptance/round02/quality-review.md)|[恢复](../../client/Library/GameCLI/EquipmentSystem/runs/20261214-060806-761688-round2/restoration.json)|
 |3|[最终复核](acceptance/round03/functional-review.md)|[规范](acceptance/round03/quality-review.md)|[恢复](../../client/Library/GameCLI/EquipmentSystem/runs/20261214-061814-596839-round3/restoration.json)|
 
-## 2026-12-14 追加修复
+## 2026-12-14 追加修复与主城性能抽样
 
-用户另行要求修复材料来源。下述为专项开发验证，保留第三轮独立验收原结论。
+用户另行要求修复材料来源并初查主城卡顿。下述为专项开发验证，保留第三轮独立验收原结论。
 
 - 原始 BuildingInteractiveModule 的 Explore 入口打开 Level/ExploreMapPage。正式 TaskGuide 1000017 调用 OpenUI("ExploreMapPage")。原有 TaskGuideRunner 解析后由 TaskPresentationAction.Start 发布请求，缺少对应接收方。BattleSystem 现仅接收这个地图操作，复用 HomeSystem.OnHomeMap 使用的 OnOpen 和正式入口检查。UISystem.OpenWidget<T>(Action<T>, Transform) 加载回调报告成功或失败，取消只释放当前引导所拥有的未完成打开请求。未绕过入口限制。development 漂移检查仍为 stale，未刷新基线。
 - 沿用真实村庄存档，隔离输入只将铁匠铺等级设为 10 以显示 410001。两次专项操作均从主城走到铁匠铺，点 76043 → 副本获取 → UIBattleEntry → 关闭返回，核对装备账本相同。原始证据位于 client/Library/GameCLI/EquipmentSystem/development 下的 20261214-063400-967954-preflight 和 20261214-063947-883795-preflight。见 017、018、019、020、source-link-window-video/capture.mp4、restoration.json。两次全档及双镜像精确恢复，Stopped、未暂停、无活动录屏或备份，Console 零错误。仅覆盖该跳转样例。
+- 每次先静置约 10 秒，再录制并用真实操作走至入口。以 Canvas.willRenderCanvases 实时时差和两帧间收到的 HomeVillageChanged 分组。006 为静置，007 为单独测量的 Snapshot，013 为走动至页面打开。优化前 8 次 Snapshot 中位约 44 毫秒。InnSystem 与 HospitalSystem 现在一次复制各自的制作计数字典和两项计数，ExploreSystem 直接核对同一份奖励收据。未改变村庄事务、任务事件、存档和角色移动。
+- 发生状态变化的帧，静置中位从 422.0 毫秒（8 帧）降至 223.1 毫秒（7 帧），走动中位从 463.7 毫秒（10 帧）降至 338.3 毫秒（11 帧）。未发生状态变化的帧中位约 16.5 毫秒。优化后走动最长仍为 539.8 毫秒。样本是编辑器内各一次，包含导航操作与进入店铺，不能外推到设备。内存分配计数器返回全零，未用来估算分配。后续可重点测量真实提交中的 JSON 克隆、PlayerPrefs.Save 及事件订阅者耗时，现有数据不能把剩余卡顿归因于某一项。

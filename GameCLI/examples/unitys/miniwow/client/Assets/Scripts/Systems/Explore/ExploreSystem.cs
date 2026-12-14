@@ -185,8 +185,7 @@ public sealed partial class ExploreSystem : RuntimeSystem
     private void BeginExplore()
     {
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        var saved = home.village.Snapshot();
-        if (saved.receipts.Contains(Config.Excel.exploreDispatchSettingConfig[1].RequiredTaskID))
+        if (home.village.HasTaskReceipt(Config.Excel.exploreDispatchSettingConfig[1].RequiredTaskID))
             return;
 
         if (home.village.exploration != ExplorePhase.None && home.village.exploration != ExplorePhase.Completed)
