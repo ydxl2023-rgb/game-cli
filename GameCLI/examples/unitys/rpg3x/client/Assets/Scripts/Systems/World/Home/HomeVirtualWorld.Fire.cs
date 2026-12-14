@@ -39,6 +39,16 @@ public sealed partial class HomeVirtualWorld
     /// <summary>Successful logical area interaction, independent of particles.</summary>
     public event Action<int, int, f64> fireExtinguished;
 
+    /// <summary>Resolve a prepared environmental skill without reading client tables.</summary>
+    /// <param name="id">Skill configuration identity.</param>
+    /// <returns>Optional environmental operation.</returns>
+    private HomeEnvironmentSkill EnvironmentSkill(int id)
+    {
+        ((HomeVirtualWorldConfigure)configure).environmentSkills.TryGetValue(id, out var effect);
+
+        return effect;
+    }
+
     /// <summary>Set the currently authorized task fire.</summary>
     /// <param name="facilityId">Active target, or zero to clear.</param>
     /// <param name="skillId">Required environmental skill.</param>
@@ -57,7 +67,7 @@ public sealed partial class HomeVirtualWorld
     public bool SetEnvironmentTarget(int skillId, F64Vector3D point)
     {
         environmentTarget = null;
-        var effect = HomeEnvironmentSkill.Read(skillId);
+        var effect = EnvironmentSkill(skillId);
         var x = point.X - position.X;
         var z = point.Z - position.Z;
         var range = f64.FromFloat(effect.range);
@@ -76,7 +86,7 @@ public sealed partial class HomeVirtualWorld
     {
         var target = environmentTarget;
         environmentTarget = null;
-        var effect = HomeEnvironmentSkill.Read(skillId);
+        var effect = EnvironmentSkill(skillId);
         if (effect == null)
             return true;
 
@@ -96,7 +106,7 @@ public sealed partial class HomeVirtualWorld
     /// <param name="execution">Accepted fixed-time execution.</param>
     private void BeginEnvironmentSkill(SkillExecution execution)
     {
-        var effect = HomeEnvironmentSkill.Read(execution.skillId);
+        var effect = EnvironmentSkill(execution.skillId);
         if (effect == null)
             return;
 
@@ -123,7 +133,7 @@ public sealed partial class HomeVirtualWorld
             || environmentExecution.skillId != fireSkill)
             return;
 
-        var effect = HomeEnvironmentSkill.Read(fireSkill);
+        var effect = EnvironmentSkill(fireSkill);
         var x = firePosition.X - environmentCenter.X;
         var z = firePosition.Z - environmentCenter.Z;
         var radius = f64.FromFloat(effect.radius);

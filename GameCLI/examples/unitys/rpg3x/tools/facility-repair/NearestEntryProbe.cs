@@ -87,7 +87,7 @@ public static class NearestEntryProbe
             var nav=(PathfinderService)typeof(HomeVirtualWorld).GetField("navigation",flags).GetValue(logic);
             var origin=F64Vector3D.FromRaw(newest.xRaw,newest.yRaw,newest.zRaw);
             f64? lowest=null;
-            foreach(var location in setting.entryPoints)
+            foreach(var location in setting.patrolPosts.Select(post => post.point))
             {
                 for(int z=-1;z<=1;z++)for(int x=-1;x<=1;x++)
                 {

@@ -62,6 +62,13 @@ namespace Oathx.Battle
     /// <summary>Actor-owned runtime skill copied from persistent progression.</summary>
     public sealed class ActorSkill : ISkill
     {
+        /// <summary>Copy the instance while sharing its immutable timeline.</summary>
+        /// <returns>Independently mutable skill data.</returns>
+        public ActorSkill Copy()
+        {
+            return (ActorSkill)MemberwiseClone();
+        }
+
         /// <summary>Stable identity within the owning actor.</summary>
         public long instanceId
         {

@@ -16,11 +16,8 @@ public sealed class HomeSystem : RuntimeSystem
     /// </summary>
     private HomeWorld world;
 
-    /// <summary>Last checkpoint hour, used to avoid per-frame SQL writes.</summary>
-    private long savedHour;
-
-    /// <summary>Last checkpoint event revision.</summary>
-    private int savedEventRevision;
+    /// <summary>Last immutable checkpoint submitted to the local session.</summary>
+    private HomeWorldCheckpoint submitted;
 
     /// <summary>
     /// Create the world and subscribe to the application clock.
@@ -29,6 +26,7 @@ public sealed class HomeSystem : RuntimeSystem
     public override bool OnActive()
     {
         Subscribe<HomeReady>(OnHomeReady);
+        Subscribe<HomeEntered>(OnHomeEntered);
         Subscribe<HeroSkillsChanged>(OnHeroSkillsChanged);
         Subscribe<ProductionChanged>(OnProductionChanged);
         Subscribe<TaskChanged>(OnTaskChanged);
@@ -55,12 +53,8 @@ public sealed class HomeSystem : RuntimeSystem
     public override void Update(float deltaTime)
     {
         world?.Update(deltaTime);
-        if (world != null && world.state == PlayWorldState.Fight)
-        {
-            long hour = world.displayWorld.worldTime.totalMinutes / 60;
-            if (hour != savedHour || world.eventRevision != savedEventRevision)
-                SaveCheckpoint();
-        }
+        if (world != null && world.state == PlayWorldState.Fight && world.checkpoint != submitted)
+            SaveCheckpoint(world.checkpoint);
     }
 
     /// <summary>
@@ -77,8 +71,7 @@ public sealed class HomeSystem : RuntimeSystem
         configure.scenePath = Config.Excel.propSceneById(Config.Excel.SCENE_HOME).Path;
         configure.deltaTime = f64.Ratio(1, configure.tickRate);
 
-        savedHour = -1;
-        savedEventRevision = -1;
+        submitted = null;
         world = new HomeWorld();
         world.ready += OnReady;
         world.failed += OnFailure;
@@ -100,15 +93,15 @@ public sealed class HomeSystem : RuntimeSystem
         };
 
         UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
-        SaveCheckpoint();
+        SaveCheckpoint(world?.CaptureWorld());
         world?.Shutdown();
     }
 
     /// <summary>Persist a complete simulation boundary through the shared RPC entry.</summary>
+    /// <param name="checkpoint">Completed simulation snapshot.</param>
     /// <returns>Whether a checkpoint was available to send.</returns>
-    private bool SaveCheckpoint()
+    private bool SaveCheckpoint(HomeWorldCheckpoint checkpoint)
     {
-        var checkpoint = world?.CaptureWorld();
         if (checkpoint == null)
             return false;
 
@@ -118,10 +111,15 @@ public sealed class HomeSystem : RuntimeSystem
             sessionToken = login.sessionToken,
             checkpoint = checkpoint
         });
-        savedHour = world.displayWorld.worldTime.totalMinutes / 60;
-        savedEventRevision = world.eventRevision;
+        submitted = checkpoint;
 
         return true;
+    }
+
+    /// <summary>Show controls after the login handoff.</summary>
+    private bool OnHomeEntered(HomeEntered result)
+    {
+        return world.ShowJoystick();
     }
 
     /// <summary>Open the HUD only after the Home scene is ready.</summary>

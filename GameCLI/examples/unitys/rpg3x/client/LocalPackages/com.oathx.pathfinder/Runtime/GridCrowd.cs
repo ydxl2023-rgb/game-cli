@@ -11,6 +11,12 @@ namespace Oathx.Pathfinder
         private readonly List<(int id, int x, int z, int nx, int nz)> swept =
             new List<(int id, int x, int z, int nx, int nz)>();
 
+        /// <summary>Stationary cells to avoid during a short reroute, never written to the obstacle layer.</summary>
+        private readonly HashSet<int> occupiedCells = new HashSet<int>();
+
+        /// <summary>Service-owned shared flow for this crowd.</summary>
+        internal GridFlowField flow { get; set; }
+
         /// <summary>Per-agent destination and reserved segment.</summary>
         private sealed class Entry
         {
@@ -25,6 +31,9 @@ namespace Oathx.Pathfinder
 
             /// <summary>Whether a destination remains pending.</summary>
             public bool active;
+
+            /// <summary>Use the shared field until a local detour or explicit retarget.</summary>
+            public bool following;
 
             /// <summary>Whether the follower is traversing its reserved segment.</summary>
             public bool moving;
@@ -113,6 +122,12 @@ namespace Oathx.Pathfinder
             wallClearance = clearance;
         }
 
+        /// <summary>Check reservations without adding an agent or changing the search scheduler.</summary>
+        internal bool IsFree(int x, int z)
+        {
+            return Free(null, x, z, x, z);
+        }
+
         /// <summary>Register an agent at an unoccupied cell; only this crowd may advance its follower.</summary>
         /// <param name="id">Unique stable agent identifier.</param>
         /// <param name="x">Initial cell column.</param>
@@ -139,6 +154,12 @@ namespace Oathx.Pathfinder
             return entries[id].active;
         }
 
+        /// <summary>Whether the current request still follows the shared objective.</summary>
+        internal bool IsFollowingFlow(int id)
+        {
+            return entries.TryGetValue(id, out var entry) && entry.active && entry.following;
+        }
+
         /// <summary>Retarget after the reserved adjacent edge; interrupt longer unlimited shortcuts immediately.</summary>
         /// <param name="id">Registered agent identifier.</param>
         /// <param name="x">Destination column.</param>
@@ -156,10 +177,42 @@ namespace Oathx.Pathfinder
                 entry.moving = false;
             }
 
+            entry.following = false;
             entry.goal = new GridCell(x, z);
             entry.active = true;
             entry.route = null;
             entry.retry = f64.Zero;
+        }
+
+        /// <summary>Join the field at the end of any already reserved movement segment.</summary>
+        internal bool TryFollowFlow(int id)
+        {
+            if (!entries.TryGetValue(id, out var entry))
+                return false;
+
+            var cell = entry.moving ? entry.next : new GridCell(entry.agent.cellX, entry.agent.cellZ);
+            if (!flow.TryRead(cell, out _, out var goal, out _))
+                return false;
+
+            entry.active = true;
+            entry.following = true;
+            entry.goal = goal;
+            entry.route = null;
+            entry.waiting = f64.Zero;
+            entry.retry = f64.Zero;
+
+            return true;
+        }
+
+        /// <summary>Read an unreserved direction without materializing a private route.</summary>
+        private bool TryAdvanceFlow(ref GridCell cell)
+        {
+            if (!flow.TryRead(cell, out var next, out _, out var cost) || cost == f64.Zero)
+                return false;
+
+            cell = next;
+
+            return true;
         }
 
         /// <summary>Copy the reserved segment and remaining accepted route.</summary>
@@ -169,6 +222,16 @@ namespace Oathx.Pathfinder
         {
             var entry = entries[id];
             entry.agent.CopyPath(points);
+
+            if (entry.active && entry.following)
+            {
+                var cell = entry.moving ? entry.next : new GridCell(entry.agent.cellX, entry.agent.cellZ);
+                if (points.Count == 0)
+                    points.Add(entry.agent.position);
+
+                while (TryAdvanceFlow(ref cell))
+                    points.Add(map.GetCenter(cell.x, cell.z));
+            }
 
             if (entry.active && entry.route != null)
             {
@@ -199,6 +262,18 @@ namespace Oathx.Pathfinder
         public bool TryGetRouteCell(int id, int ahead, out GridCell cell)
         {
             var entry = entries[id];
+            if (entry.active && entry.following && ahead >= 0)
+            {
+                cell = entry.moving ? entry.next : new GridCell(entry.agent.cellX, entry.agent.cellZ);
+                for (int i = 0; i <= ahead; i++)
+                {
+                    if (!TryAdvanceFlow(ref cell))
+                        return false;
+                }
+
+                return true;
+            }
+
             int index = entry.index + ahead;
             if (ahead < 0 || entry.route == null || index >= entry.route.cells.Count)
             {
@@ -273,9 +348,32 @@ namespace Oathx.Pathfinder
                         break;
                     int x = entry.agent.cellX;
                     int z = entry.agent.cellZ;
+                    GridCell next = default;
+                    if (entry.following)
+                    {
+                        if (!flow.ready)
+                        {
+                            if (!flow.TryContinue(new GridCell(x, z), out next)
+                                || !Free(pair.Key, x, z, next.x, next.z))
+                                break;
+
+                            Move(pair.Key, entry, next);
+
+                            continue;
+                        }
+
+                        if (!flow.TryRead(new GridCell(x, z), out next, out entry.goal, out _))
+                        {
+                            entry.active = false;
+                            entry.following = false;
+                            break;
+                        }
+                    }
+
                     if (x == entry.goal.x && z == entry.goal.z)
                     {
                         entry.active = false;
+                        entry.following = false;
                         completedDestinations++;
                         break;
                     }
@@ -293,57 +391,80 @@ namespace Oathx.Pathfinder
                             GridPathSmoother.BuildCorners(map, obstacles, entry.route, wallClearance,
                                 entry.corners, Math.Max(0, entry.index - 1), shortcutLookAhead);
                     }
-                    if (entry.route == null)
-                        ScheduleSearches(ref searchBudget);
-                    if (entry.route == null || entry.index >= entry.route.cells.Count)
-                        break;
-                    if (smoothing)
+                    if (entry.following)
                     {
-                        int target = entry.index;
-                        foreach (int corner in entry.corners)
-                        {
-                            if (corner >= entry.index)
-                            {
-                                target = corner;
-                                break;
-                            }
-                        }
-
-                        var start = new GridCell(x, z);
-                        if (target > entry.index)
-                        {
-                            var endpoint = entry.route.cells[target];
-                            if (Free(pair.Key, x, z, endpoint.x, endpoint.z) &&
-                                GridPathSmoother.CanShortcut(map, obstacles, start, endpoint, wallClearance,
-                                    entry.agent.position != map.GetCenter(x, z)))
-                            {
-                                Move(pair.Key, entry, endpoint, true);
-                                skippedWaypoints += target - entry.index;
-                                entry.index = target + 1;
-                                entry.waiting = f64.Zero;
-
-                                continue;
-                            }
-                        }
+                        if (smoothing && TryFlowShortcut(pair.Key, entry, new GridCell(x, z), next))
+                            continue;
                     }
-                    var next = entry.route.cells[entry.index];
+                    else
+                    {
+                        if (entry.route == null)
+                            ScheduleSearches(ref searchBudget);
+                        if (entry.route == null || entry.index >= entry.route.cells.Count)
+                            break;
+                        if (smoothing)
+                        {
+                            int target = entry.index;
+                            foreach (int corner in entry.corners)
+                            {
+                                if (corner >= entry.index)
+                                {
+                                    target = corner;
+                                    break;
+                                }
+                            }
+
+                            var start = new GridCell(x, z);
+                            if (target > entry.index)
+                            {
+                                var endpoint = entry.route.cells[target];
+                                if (Free(pair.Key, x, z, endpoint.x, endpoint.z) &&
+                                    GridPathSmoother.CanShortcut(map, obstacles, start, endpoint, wallClearance,
+                                        entry.agent.position != map.GetCenter(x, z)))
+                                {
+                                    Move(pair.Key, entry, endpoint, true);
+                                    skippedWaypoints += target - entry.index;
+                                    entry.index = target + 1;
+                                    entry.waiting = f64.Zero;
+
+                                    continue;
+                                }
+                            }
+                        }
+                        next = entry.route.cells[entry.index];
+                    }
+
                     if (obstacles.CanTraverse(x, z, next.x, next.z) && Free(pair.Key, x, z, next.x, next.z))
                     {
                         Move(pair.Key, entry, next);
 
-                        if (smoothing)
-                            GridPathSmoother.BuildCorners(map, obstacles, entry.route, wallClearance,
-                                entry.corners, entry.index, shortcutLookAhead);
+                        if (!entry.following)
+                        {
+                            if (smoothing)
+                                GridPathSmoother.BuildCorners(map, obstacles, entry.route, wallClearance,
+                                    entry.corners, entry.index, shortcutLookAhead);
 
-                        entry.index++;
+                            entry.index++;
+                        }
+
                         entry.waiting = f64.Zero;
                     }
                     else
                     {
+                        if (entry.following && TryAlternateStep(pair.Key, entry, x, z))
+                            continue;
+
                         waitCount++;
                         entry.waiting += deltaTime;
                         if (entry.waiting >= f64.Ratio(1, 2))
                         {
+                            // A moving queue shares one downhill route. Keep its place instead of running A*.
+                            bool queued = entry.following && Free(pair.Key, x, z, next.x, next.z, false, true);
+                            if (queued && entry.waiting < f64.FromInt(2))
+                                break;
+                            if (!queued && searchBudget > 0 && TryDetour(entry, ref searchBudget))
+                                break;
+
                             for (int direction = 0; direction < 4; direction++)
                             {
                                 int choice = (next.x > x || next.z < z) ? direction : direction ^ 1;
@@ -387,6 +508,7 @@ namespace Oathx.Pathfinder
         {
             var entry = entries[id];
             entry.active = false;
+            entry.following = false;
             entry.route = null;
         }
 
@@ -397,6 +519,7 @@ namespace Oathx.Pathfinder
             var entry = entries[id];
             entry.agent.StopImmediately();
             entry.active = false;
+            entry.following = false;
             entry.moving = false;
             entry.route = null;
             entry.waiting = f64.Zero;
@@ -415,6 +538,120 @@ namespace Oathx.Pathfinder
             return Free(id, x, z, nx, nz, false);
         }
 
+        /// <summary>Prefer a free downhill neighbor over replanning when several agents converge.</summary>
+        private bool TryAlternateStep(int id, Entry entry, int x, int z)
+        {
+            var start = new GridCell(x, z);
+            flow.TryRead(start, out _, out _, out var best);
+            var choice = start;
+            for (int dz = -1; dz <= 1; dz++)
+            {
+                for (int dx = -1; dx <= 1; dx++)
+                {
+                    var cell = new GridCell(x + dx, z + dz);
+                    if (!flow.TryRead(cell, out _, out var goal, out var cost) || cost >= best
+                        || !obstacles.CanTraverse(x, z, cell.x, cell.z) || !Free(id, x, z, cell.x, cell.z))
+                        continue;
+
+                    best = cost;
+                    choice = cell;
+                    entry.goal = goal;
+                }
+            }
+
+            if (choice.x == x && choice.z == z)
+                return false;
+
+            Move(id, entry, choice);
+            entry.waiting = f64.Zero;
+
+            return true;
+        }
+
+        /// <summary>Look ahead a bounded distance, using the same clearance and reservation checks as A*.</summary>
+        private bool TryFlowShortcut(int id, Entry entry, GridCell start, GridCell end)
+        {
+            int limit = shortcutLookAhead == 0 ? 8 : shortcutLookAhead;
+            int skipped = 0;
+            while (skipped + 1 < limit && TryAdvanceFlow(ref end))
+                skipped++;
+
+            if (skipped == 0 || !Free(id, start.x, start.z, end.x, end.z)
+                || !GridPathSmoother.CanShortcut(map, obstacles, start, end, wallClearance,
+                    entry.agent.position != map.GetCenter(start.x, start.z)))
+                return false;
+
+            Move(id, entry, end, true);
+            skippedWaypoints += skipped;
+            entry.waiting = f64.Zero;
+
+            return true;
+        }
+
+        /// <summary>Collect temporary stationary blockers without changing the shared obstacle revision.</summary>
+        private void CollectOccupied(Entry entry)
+        {
+            occupiedCells.Clear();
+            foreach (var other in entries.Values)
+            {
+                if (other != entry && !other.moving)
+                    occupiedCells.Add(other.agent.cellZ * map.width + other.agent.cellX);
+            }
+        }
+
+        /// <summary>Choose another attack position with a clear approach when nearby units block the field.</summary>
+        internal bool TryApproach(int id, IReadOnlyList<F64Vector3D> candidates)
+        {
+            var entry = entries[id];
+            if (entry.moving)
+                return false;
+
+            CollectOccupied(entry);
+            totalSearches++;
+            if (!finder.detail.TryFindNearestFree(entry.agent.position, candidates, this,
+                out int index, out _, out _, occupiedCells))
+                return false;
+
+            map.TryWorldToCell(candidates[index], out int x, out int z);
+
+            return TryRouteAround(entry, new GridCell(x, z));
+        }
+
+        /// <summary>Route around stationary units before falling back to a local sidestep.</summary>
+        private bool TryDetour(Entry entry, ref int budget)
+        {
+            CollectOccupied(entry);
+            if (occupiedCells.Count == 0 || occupiedCells.Contains(entry.goal.z * map.width + entry.goal.x))
+                return false;
+
+            budget--;
+
+            return TryRouteAround(entry, entry.goal);
+        }
+
+        /// <summary>Install a bounded local route with the same reservations used during selection.</summary>
+        private bool TryRouteAround(Entry entry, GridCell goal)
+        {
+            totalSearches++;
+            var path = finder.detail.FindPath(entry.agent.cellX, entry.agent.cellZ,
+                goal.x, goal.z, null, null, occupiedCells);
+            if (path.status != PathStatus.Success)
+                return false;
+
+            entry.goal = goal;
+            entry.active = true;
+            entry.following = false;
+            entry.route = path;
+            entry.index = 1;
+            entry.waiting = f64.Zero;
+            replanCount++;
+            if (smoothing)
+                GridPathSmoother.BuildCorners(map, obstacles, path, wallClearance,
+                    entry.corners, 0, shortcutLookAhead);
+
+            return true;
+        }
+
         /// <summary>Spend the shared request budget fairly across eligible stationary agents.</summary>
         /// <param name="budget">Maximum number of searches for this tick.</param>
         private void ScheduleSearches(ref int budget)
@@ -426,7 +663,7 @@ namespace Oathx.Pathfinder
                 searchCursor = (searchCursor + 1) % searchOrder.Count;
                 examined++;
                 var entry = entries[id];
-                if (!entry.active || entry.moving || entry.route != null || entry.retry > f64.Zero)
+                if (!entry.active || entry.following || entry.moving || entry.route != null || entry.retry > f64.Zero)
                     continue;
                 budget--;
                 totalSearches++;
@@ -474,8 +711,10 @@ namespace Oathx.Pathfinder
         /// <param name="nx">Segment end column.</param>
         /// <param name="nz">Segment end row.</param>
         /// <param name="includeSwept">Include reservations retained for the current crowd update.</param>
+        /// <param name="ignoreFollowers">Only inspect non-flow blockers when diagnosing a queue.</param>
         /// <returns>True when no other stationary cell or reserved segment overlaps.</returns>
-        private bool Free(int id, int x, int z, int nx, int nz, bool includeSwept = true)
+        private bool Free(int? id, int x, int z, int nx, int nz, bool includeSwept = true,
+            bool ignoreFollowers = false)
         {
             foreach (var occupied in swept)
             {
@@ -487,8 +726,9 @@ namespace Oathx.Pathfinder
             }
             foreach (var pair in entries)
             {
-                if (pair.Key == id)
+                if (pair.Key == id || ignoreFollowers && pair.Value.active && pair.Value.following)
                     continue;
+
                 var other = pair.Value;
                 int ox = other.agent.cellX;
                 int oz = other.agent.cellZ;

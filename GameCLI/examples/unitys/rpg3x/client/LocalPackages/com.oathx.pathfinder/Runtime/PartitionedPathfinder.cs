@@ -14,7 +14,8 @@ namespace Oathx.Pathfinder
         private readonly DynamicGrid obstacles;
 
         /// <summary>Reusable detailed search.</summary>
-        private readonly AStarPathfinder detail;
+        public AStarPathfinder detail
+        { get; }
 
         /// <summary>Soft wall penalties used by the direct route filter.</summary>
         private readonly GridClearance clearance;

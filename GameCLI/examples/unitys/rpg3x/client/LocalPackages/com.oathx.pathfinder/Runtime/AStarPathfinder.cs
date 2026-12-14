@@ -7,6 +7,9 @@ namespace Oathx.Pathfinder
     /// <summary>Deterministic standard A* with a binary heap and an admissible octile heuristic.</summary>
     internal sealed class AStarPathfinder : IPathfinder
     {
+        /// <summary>Standard searches already use the detailed grid.</summary>
+        AStarPathfinder IPathfinder.detail => this;
+
         /// <summary>Grid.</summary>
         private readonly GridMap grid;
 
@@ -40,17 +43,24 @@ namespace Oathx.Pathfinder
         /// <summary>Current search generation.</summary>
         private int generation;
 
+        /// <summary>Limit temporary crowd reroutes without limiting normal path searches.</summary>
+        private const int detourBudget = 512;
+
         /// <summary>Straight cost.</summary>
-        private const long straightCost = 4294967296L;
+        internal const long straightCost = 4294967296L;
 
         /// <summary>Diagonal cost.</summary>
-        private const long diagonalCost = 6074000999L;
+        internal const long diagonalCost = 6074000999L;
 
         /// <summary>Entry.</summary>
-        private readonly struct Entry
+        internal readonly struct Entry
         {
             /// <summary>Index.</summary>
             public int index
+            { get; }
+
+            /// <summary>Input order for equal-cost destination choices.</summary>
+            public int rank
             { get; }
 
             /// <summary>G.</summary>
@@ -69,8 +79,10 @@ namespace Oathx.Pathfinder
             /// <param name="cell">Cell.</param>
             /// <param name="distance">Distance.</param>
             /// <param name="estimate">Estimate.</param>
-            public Entry(int cell, long distance, long estimate)
+            /// <param name="priority">Destination order for reverse searches.</param>
+            public Entry(int cell, long distance, long estimate, int priority = 0)
             {
+                rank = priority;
                 index = cell;
                 g = distance;
                 h = estimate;
@@ -126,6 +138,12 @@ namespace Oathx.Pathfinder
             }
         }
 
+        /// <summary>Static links shared with reverse flow integration, including step and corner rules.</summary>
+        internal byte GetConnections(int x, int z)
+        {
+            return connections[z * grid.width + x];
+        }
+
         /// <summary>Find an optimal path in fixed neighbor order.</summary>
         /// <param name="startX">Start x.</param>
         /// <param name="startZ">Start z.</param>
@@ -145,13 +163,14 @@ namespace Oathx.Pathfinder
         /// <param name="regions">Optional region mapping.</param>
         /// <param name="allowedRegions">Allowed region flags.</param>
         /// <returns>Independent immutable route.</returns>
+        /// <param name="occupied">Temporary crowd reservations for a bounded detour.</param>
         internal GridPath FindPath(int startX, int startZ, int goalX, int goalZ,
-            int[] regions, bool[] allowedRegions)
+            int[] regions, bool[] allowedRegions, HashSet<int> occupied = null)
         {
             lock (gate)
             {
                 lock (obstacles != null ? obstacles.syncRoot : gate)
-                    return Search(startX, startZ, goalX, goalZ, regions, allowedRegions);
+                    return Search(startX, startZ, goalX, goalZ, regions, allowedRegions, occupied);
             }
         }
 
@@ -163,8 +182,9 @@ namespace Oathx.Pathfinder
         /// <param name="regions">Optional region mapping.</param>
         /// <param name="allowedRegions">Allowed region flags.</param>
         /// <returns>Independent immutable route.</returns>
+        /// <param name="occupied">Temporary reservations for this request only.</param>
         private GridPath Search(int startX, int startZ, int goalX, int goalZ,
-            int[] regions, bool[] allowedRegions)
+            int[] regions, bool[] allowedRegions, HashSet<int> occupied)
         {
             if (!grid.IsWalkable(startX, startZ) || obstacles != null && obstacles.IsBlocked(startX, startZ))
                 return Empty(PathStatus.InvalidStart, 0);
@@ -172,6 +192,69 @@ namespace Oathx.Pathfinder
                 return Empty(PathStatus.InvalidGoal, 0);
             if (regions != null && (regions.Length != distances.Length || allowedRegions == null))
                 throw new ArgumentException("Invalid corridor mapping.");
+
+            BeginSearch();
+            int start = startZ * grid.width + startX;
+            int goal = goalZ * grid.width + goalX;
+            if (!Allowed(start, regions, allowedRegions) || !Allowed(goal, regions, allowedRegions))
+                return Empty(PathStatus.Unreachable, 0);
+
+            discovered[start] = generation;
+            parents[start] = -1;
+            distances[start] = 0;
+            Push(frontier, new Entry(start, 0, Estimate(startX, startZ, goalX, goalZ)));
+
+            if (!Expand(goalX, goalZ, regions, allowedRegions, false, out int visited, occupied))
+                return Empty(PathStatus.Unreachable, visited);
+
+            return Build(goal, parents, distances[goal], visited);
+        }
+
+        /// <summary>Use every free destination as a source and stop when the actor cell is settled.</summary>
+        internal bool TryFindNearestFree(F64Vector3D origin, IReadOnlyList<F64Vector3D> candidates,
+            GridCrowd crowd, out int index, out f64 cost, out int visited, HashSet<int> occupied = null)
+        {
+            index = -1;
+            cost = f64.Zero;
+            visited = 0;
+            lock (gate)
+            lock (obstacles != null ? obstacles.syncRoot : gate)
+            {
+                if (!grid.TryWorldToCell(origin, out int x, out int z) || !grid.IsWalkable(x, z)
+                    || obstacles != null && obstacles.IsBlocked(x, z))
+                    return false;
+
+                BeginSearch();
+                for (int i = 0; i < candidates.Count; i++)
+                {
+                    if (!grid.TryWorldToCell(candidates[i], out int cx, out int cz) || !grid.IsWalkable(cx, cz))
+                        continue;
+
+                    int cell = cz * grid.width + cx;
+                    if (discovered[cell] == generation || obstacles != null && obstacles.IsBlocked(cx, cz)
+                        || crowd != null && !crowd.IsFree(cx, cz))
+                        continue;
+
+                    discovered[cell] = generation;
+                    distances[cell] = 0;
+                    parents[cell] = i;
+                    Push(frontier, new Entry(cell, 0, Estimate(cx, cz, x, z), i));
+                }
+
+                if (!Expand(x, z, null, null, true, out visited, occupied))
+                    return false;
+
+                int goal = z * grid.width + x;
+                index = parents[goal];
+                cost = f64.FromRaw(distances[goal]);
+
+                return true;
+            }
+        }
+
+        /// <summary>Reuse the search workspace without clearing the entire map.</summary>
+        private void BeginSearch()
+        {
             if (generation == int.MaxValue)
             {
                 Array.Clear(discovered, 0, discovered.Length);
@@ -180,17 +263,16 @@ namespace Oathx.Pathfinder
             }
             generation++;
             frontier.Clear();
-            int start = startZ * grid.width + startX;
-            int goal = goalZ * grid.width + goalX;
-            if (!Allowed(start, regions, allowedRegions) || !Allowed(goal, regions, allowedRegions))
-                return Empty(PathStatus.Unreachable, 0);
+        }
+
+        /// <summary>Reverse searches store the winning candidate index instead of a route parent.</summary>
+        private bool Expand(int goalX, int goalZ, int[] regions, bool[] allowedRegions, bool reverse,
+            out int visited, HashSet<int> occupied = null)
+        {
             var heap = frontier;
-            discovered[start] = generation;
-            parents[start] = -1;
-            distances[start] = 0;
-            Push(heap, new Entry(start, 0, Estimate(startX, startZ, goalX, goalZ)));
-            int visited = 0;
-            while (heap.Count > 0)
+            int goal = goalZ * grid.width + goalX;
+            visited = 0;
+            while (heap.Count > 0 && (occupied == null || visited < detourBudget))
             {
                 Entry current = Pop(heap);
                 if (settled[current.index] == generation || current.g != distances[current.index])
@@ -198,9 +280,12 @@ namespace Oathx.Pathfinder
                 settled[current.index] = generation;
                 visited++;
                 if (current.index == goal)
-                    return Build(goal, parents, current.g, visited);
+                    return true;
+
                 int x = current.index % grid.width;
                 int z = current.index / grid.width;
+                // Grid edges are symmetric. In reverse the forward entry penalty belongs to this cell.
+                long entryPenalty = reverse && clearance != null ? clearance.GetPenalty(x, z).Raw : 0;
                 int direction = 0;
                 for (int dz = -1; dz <= 1; dz++)
                 {
@@ -217,22 +302,28 @@ namespace Oathx.Pathfinder
                         if (obstacles != null && !obstacles.IsEdgeClear(x, z, nx, nz))
                             continue;
                         int next = nz * grid.width + nx;
+                        if (occupied != null && (occupied.Contains(next) || diagonal &&
+                            (occupied.Contains(z * grid.width + nx) || occupied.Contains(nz * grid.width + x))))
+                            continue;
                         if (!Allowed(next, regions, allowedRegions))
                             continue;
-                        long penalty = clearance != null ? clearance.GetPenalty(nx, nz).Raw : 0;
+                        long penalty = !reverse && clearance != null ? clearance.GetPenalty(nx, nz).Raw : entryPenalty;
                         long candidate = checked(current.g + (diagonal ? diagonalCost : straightCost) + penalty);
-                        if (settled[next] == generation ||
-                            discovered[next] == generation && candidate >= distances[next])
+                        if (settled[next] == generation)
                             continue;
+                        if (discovered[next] == generation && (candidate > distances[next]
+                            || candidate == distances[next] && (!reverse || current.rank >= parents[next])))
+                            continue;
+
                         discovered[next] = generation;
                         distances[next] = candidate;
-                        parents[next] = current.index;
-                        Push(heap, new Entry(next, candidate, Estimate(nx, nz, goalX, goalZ)));
+                        parents[next] = reverse ? current.rank : current.index;
+                        Push(heap, new Entry(next, candidate, Estimate(nx, nz, goalX, goalZ), current.rank));
                     }
                 }
             }
 
-            return Empty(PathStatus.Unreachable, visited);
+            return false;
         }
 
         /// <summary>Check corridor membership.</summary>
@@ -304,6 +395,8 @@ namespace Oathx.Pathfinder
         {
             if (left.f != right.f)
                 return left.f < right.f;
+            if (left.rank != right.rank)
+                return left.rank < right.rank;
             if (left.h != right.h)
                 return left.h < right.h;
 
@@ -313,7 +406,7 @@ namespace Oathx.Pathfinder
         /// <summary>Insert a frontier entry into the binary heap.</summary>
         /// <param name="heap">Heap.</param>
         /// <param name="entry">Entry.</param>
-        private static void Push(List<Entry> heap, Entry entry)
+        internal static void Push(List<Entry> heap, Entry entry)
         {
             int index = heap.Count;
             heap.Add(entry);
@@ -331,7 +424,7 @@ namespace Oathx.Pathfinder
         /// <summary>Remove the minimum frontier entry.</summary>
         /// <param name="heap">Heap.</param>
         /// <returns>Computed result.</returns>
-        private static Entry Pop(List<Entry> heap)
+        internal static Entry Pop(List<Entry> heap)
         {
             Entry result = heap[0];
             Entry last = heap[heap.Count - 1];

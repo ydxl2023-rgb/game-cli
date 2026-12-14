@@ -36,17 +36,60 @@ public sealed class LegacyEffectTransform : MonoBehaviour
     /// <summary>Local visual random sampling timer.</summary>
     private float randomTimer;
 
-    /// <summary>Schedule visual activation and removal.</summary>
-    private void Start()
+    /// <summary>Rest pose of a reusable effect layer.</summary>
+    private (Vector3 position, Quaternion rotation, Vector3 scale, bool active) initial;
+
+    /// <summary>Whether this layer belongs to a reusable hierarchy.</summary>
+    private bool pooled;
+
+    /// <summary>A delayed reveal may enable the layer twice during one playback.</summary>
+    private bool started;
+
+    /// <summary>Remember child transforms before the first playback.</summary>
+    public void PrepareLease()
     {
+        pooled = true;
+        initial = (transform.localPosition, transform.localRotation, transform.localScale, gameObject.activeSelf);
+    }
+
+    /// <summary>Discard callbacks from a previous activation and restore the rest pose.</summary>
+    public void ResetLease()
+    {
+        CancelInvoke();
+        started = false;
+        transform.SetLocalPositionAndRotation(initial.position, initial.rotation);
+        transform.localScale = initial.scale;
+        gameObject.SetActive(initial.active);
+    }
+
+    /// <summary>Schedule visual activation once per playback.</summary>
+    private void OnEnable()
+    {
+        if (started)
+            return;
+
+        started = true;
         randomTimer = randomFrequency > 0f ? 1f / randomFrequency : 0f;
         if (delay > 0f)
         {
             gameObject.SetActive(false);
             Invoke(nameof(Activate), delay);
         }
+
         if (life > 0f)
-            Destroy(gameObject, life);
+        {
+            if (pooled)
+                Invoke(nameof(Hide), life);
+            else
+                Destroy(gameObject, life);
+        }
+    }
+
+    /// <summary>Expire this layer without destroying its pooled hierarchy.</summary>
+    private void Hide()
+    {
+        CancelInvoke(nameof(Activate));
+        gameObject.SetActive(false);
     }
 
     /// <summary>Advance authored transform-only effects.</summary>

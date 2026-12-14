@@ -109,7 +109,7 @@ public sealed partial class HomeVirtualWorld
                         || F64Vector3D.Distance(entryTarget.Value, incident) > f64.One)
                     {
                         if (world.navigation.TrySetDestination(owner.actorId, incident)
-                            || (TryFindEntry(position, incident, 0, out var nearby, out _, out _)
+                            || (TryFindEntry(position, incident, out var nearby)
                                 && world.navigation.TrySetDestination(owner.actorId, nearby)))
                             entryTarget = incident;
                     }
@@ -167,7 +167,7 @@ public sealed partial class HomeVirtualWorld
                 if (F64Vector3D.Distance(position, post.point) <= f64.FromInt(3))
                     continue;
 
-                if (TryFindEntry(position, post.point, 0, out var point, out _, out _)
+                if (TryFindEntry(position, post.point, out var point)
                     && world.navigation.TrySetDestination(owner.actorId, point))
                 {
                     entryTarget = point;

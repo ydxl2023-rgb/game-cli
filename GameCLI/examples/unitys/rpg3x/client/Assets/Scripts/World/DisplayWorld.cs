@@ -204,7 +204,7 @@ namespace Oathx.Battle.Render
                 if (cmd.op == RenderOp.Despawn)
                 {
                     battlePresentation?.RemoveActor(cmd.actorId);
-                    shapes[cmd.actorId].Dispose();
+                    ReleaseShape(shapes[cmd.actorId]);
                     shapes.Remove(cmd.actorId);
                     continue;
                 }
@@ -288,11 +288,18 @@ namespace Oathx.Battle.Render
                 battlePresentation?.Dispose();
                 battlePresentation = null;
                 foreach (var shape in shapes.Values)
-                    shape.Dispose();
+                    ReleaseShape(shape);
 
                 shapes.Clear();
                 OnShutdown();
             }
+        }
+
+        /// <summary>Return dynamic appearances and dispose uniquely owned scene views.</summary>
+        protected virtual void ReleaseShape(ActorShape shape)
+        {
+            if (!ShapePool.GetSingleton().Release(shape))
+                shape.Dispose();
         }
 
         /// <summary>Create a dynamically spawned view from preloaded resources.</summary>

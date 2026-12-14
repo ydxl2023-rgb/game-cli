@@ -209,6 +209,11 @@ public sealed class MasterSystem : RuntimeSystem
 
         dispatcher.Unload(Resolve(Config.Excel.SYSTEM_LOGIN));
         XApp.GetSingleton().HideLaunch();
+
+        // Unity destroys the closed login view at the end of the frame.
+        yield return null;
+        if (IsActive())
+            XPluginUtility.FireEvent(new HomeEntered());
     }
 
     /// <summary>

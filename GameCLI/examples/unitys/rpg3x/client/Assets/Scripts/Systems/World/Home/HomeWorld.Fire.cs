@@ -117,7 +117,7 @@ public sealed partial class HomeWorld
     /// <returns>Whether a ground cast was queued.</returns>
     private bool RequestSkillAtPointer(int skillId)
     {
-        var plane = new Plane(Vector3.up, new Vector3(0f, logic.position.Y.Float, 0f));
+        var plane = new Plane(Vector3.up, new Vector3(0f, sampleHeight, 0f));
         var ray = cameraView.ScreenPointToRay(Input.mousePosition);
 
         return plane.Raycast(ray, out var distance) && RequestSkillAtPoint(skillId, ray.GetPoint(distance));
@@ -129,7 +129,7 @@ public sealed partial class HomeWorld
     /// <returns>Whether the manual input accepted it.</returns>
     private bool RequestLearnedSkill(int skillId, Vector3 point)
     {
-        if (weaponLoading != null || logic.actor.input is not AIMaster manual)
+        if (weaponLoading != null || previousInput is not AIMaster)
             return false;
 
         if (!hero.TryGetSkill(skillId, out var learned) || learned.level <= 0)
@@ -139,29 +139,10 @@ public sealed partial class HomeWorld
             return false;
         }
 
-        if (logic.actor.currentSkillExecution != null)
-        {
-            OnSkillRequested(skillId, SkillCastResult.Unavailable);
-
-            return false;
-        }
-
-        if (!logic.SetEnvironmentTarget(skillId,
-            new F64Vector3D(ToFixed(point.x), ToFixed(point.y), ToFixed(point.z))))
-        {
-            OnSkillRequested(skillId, SkillCastResult.Unavailable);
-
-            return false;
-        }
-
-        var definition = CreateEffectSkill(skillId, learned.level);
-        if (logic.actor.TryGetSkill(skillId, out var existing))
-            definition.remainingCooldown = existing.remainingCooldown;
-
-        logic.actor.RemoveSkill(skillId);
-        logic.actor.AddSkill(definition);
-        logic.StopMove();
-        manual.RequestSkill(skillId);
+        var world = inputWorld;
+        var level = learned.level;
+        var target = new F64Vector3D(ToFixed(point.x), ToFixed(point.y), ToFixed(point.z));
+        battleThread.SendInput(() => world.RequestManualSkill(skillId, level, target));
 
         return true;
     }

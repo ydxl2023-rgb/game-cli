@@ -65,7 +65,7 @@ public sealed class HomeMineView : MonoBehaviour
     }
 
     /// <summary>Play the work clips without driving simulation from the animator.</summary>
-    public void Present(HomeMiner miner, float interpolation, float deltaTime)
+    public void Present(HomeMiner.Sample miner, float interpolation, float deltaTime)
     {
         if (action != miner.phase)
         {
