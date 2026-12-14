@@ -162,6 +162,7 @@ public sealed partial class HomeWorld : PlayWorld
         logic.actor.SetInput(new AIMaster(logic.actor));
         previousInput = logic.actor.input;
 
+        RefreshDefenders();
         cameraController.Follow(actorView);
         joystick.pressedChanged += OnJoystickPressedChanged;
         cameraController.SetPointerBlocker(joystick.BlocksPointer);
@@ -186,6 +187,8 @@ public sealed partial class HomeWorld : PlayWorld
             cameraController.SetPointerBlocker(null);
         }
 
+        CloseProduction();
+        presentation?.CloseFormation();
         logic?.StopMove();
         if (logic != null)
             logic.actor?.SetInput(null);
@@ -262,6 +265,7 @@ public sealed partial class HomeWorld : PlayWorld
         ReadSkillInput();
         ReadPointer();
         UpdateFacilityInteraction();
+        UpdateProduction();
         accumulated += deltaTime;
         var step = logic.deltaTime.Double;
         while (accumulated >= step)
@@ -271,6 +275,8 @@ public sealed partial class HomeWorld : PlayWorld
             if (loadedWeapon != null)
                 logic.SetMoveDirection(F64Vector3D.Zero);
             logic.Update(logic.deltaTime);
+            AdvanceActivity();
+            AdvanceExpedition();
             accumulated -= step;
         }
 
@@ -337,7 +343,12 @@ public sealed partial class HomeWorld : PlayWorld
         pendingFacility = 0;
         var target = F64Vector3D.FromRaw(ToFixed(worldPosition.x).Raw, 0, ToFixed(worldPosition.z).Raw);
 
-        return logic.RequestMove(target);
+        if (!logic.RequestMove(target))
+            return false;
+
+        CancelActivity();
+
+        return true;
     }
 
     /// <summary>
@@ -356,6 +367,11 @@ public sealed partial class HomeWorld : PlayWorld
         if (weaponLoading != null || logic.actor.input is not AIMaster manual)
             return false;
 
+        var environmentSkills = Config.Excel.characterConfig[hero.configurationId].SkillList
+            .Where(id => HomeEnvironmentSkill.Read(id) != null).ToArray();
+        if (slot == 9 && environmentSkills.Length > 0)
+            return RequestSkillAtPointer(environmentSkills[0]);
+
         var character = Config.Excel.characterConfig[weaponPreviews[weaponIndex].skillCharacterId];
         var catalog = character.SkillList;
         if (slot < 0 || slot >= 10 || slot >= catalog.Count)
@@ -366,8 +382,11 @@ public sealed partial class HomeWorld : PlayWorld
         }
 
         int skillId = catalog[slot];
+        if (HomeEnvironmentSkill.Read(skillId) != null)
+            return RequestSkillAtPointer(skillId);
+
         int level = 0;
-        if (character.ID == hero.configurationId && hero.TryGetSkill(skillId, out var learned))
+        if (hero.TryGetSkill(skillId, out var learned))
             level = learned.level;
         else if (character.ID != hero.configurationId && character.Skills.Contains(skillId))
             level = 1;
@@ -407,6 +426,9 @@ public sealed partial class HomeWorld : PlayWorld
         var learned = character.ID == hero.configurationId
             ? hero.GetSkills().ToDictionary(value => value.configurationId, value => value.level)
             : character.Skills.ToDictionary(value => value, value => 1);
+        foreach (var skill in hero.GetSkills().Where(value => HomeEnvironmentSkill.Read(value.configurationId) != null))
+            learned[skill.configurationId] = skill.level;
+
         foreach (var skill in logic.actor.GetSkills())
             skill.isEnabled = learned.ContainsKey(skill.skillId);
 
@@ -500,6 +522,11 @@ public sealed partial class HomeWorld : PlayWorld
         logic.frameProduced += presentation.Apply;
         logic.skillRequested += OnSkillRequested;
         logic.Startup(configuration);
+        logic.SetPlayerWeapon(GetWeaponCondition());
+        logic.environmentStarted += presentation.PlayEnvironmentSkill;
+        logic.environmentEnded += presentation.EndEnvironmentSkill;
+        logic.fireExtinguished += OnFireExtinguished;
+        RefreshFireTask();
         RefreshSkills(hero.heroId);
 
         logic.actor.SetInput(null);
@@ -606,11 +633,12 @@ public sealed partial class HomeWorld : PlayWorld
             authored => new SkillTimeline(ToFixed(authored.duration), authored.events.Select(
                 value => new SkillFrameEvent(ToFixed(value.time), value.kind, value.dataId, value.checkType)))));
         actorView = loadedWeapon.transform;
-        cameraController.Follow(actorView);
+        cameraController.Follow(actorView, true);
         loadedWeapon = null;
         weaponLoading = null;
         weaponIndex = requestedWeaponIndex;
         logic.SetPlayerBlock(weaponPreviews[weaponIndex].avatar.canBlock);
+        logic.SetPlayerWeapon(GetWeaponCondition());
         RefreshSkills(hero.heroId);
         logic.StopMove();
     }
@@ -654,6 +682,7 @@ public sealed partial class HomeWorld : PlayWorld
             SkillCastResult.NotLearned => Config.Excel.SKILL_CAST_NOT_LEARNED,
             SkillCastResult.CoolingDown => Config.Excel.SKILL_CAST_COOLDOWN,
             SkillCastResult.NoTarget => Config.Excel.SKILL_CAST_NO_TARGET,
+            SkillCastResult.ConditionNotMet => Config.Excel.SKILL_CAST_CONDITION,
             _ => Config.Excel.SKILL_CAST_UNAVAILABLE
         };
         ShowSkillFeedback(CommonText.Get(textId,
@@ -699,6 +728,7 @@ public sealed partial class HomeWorld : PlayWorld
 
         keyboardMoving = true;
         pendingFacility = 0;
+        CancelActivity();
         var forward = cameraView.transform.forward;
         forward.y = 0f;
         var right = cameraView.transform.right;

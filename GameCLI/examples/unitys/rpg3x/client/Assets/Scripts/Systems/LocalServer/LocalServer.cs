@@ -227,6 +227,48 @@ public sealed class LocalServer : IDisposable
         ReplyTask(nameof(TaskReceive), request.sessionToken, () => database.ReceiveTask(request.taskId));
     }
 
+    /// <summary>
+    /// Create detached hero defaults without constructing client entities.
+    /// </summary>
+    /// <param name="identity">Persistent roster identity.</param>
+    /// <param name="configurationId">Character configuration identity.</param>
+    /// <param name="level">Initial progression level.</param>
+    /// <returns>Typed hero progression and equipment.</returns>
+    internal static HeroData CreateHero(int identity, int configurationId, int level)
+    {
+        var character = Config.Excel.characterConfig[configurationId];
+
+        var hero = new HeroData
+        {
+            heroId = identity,
+            configurationId = configurationId,
+            level = level
+        };
+
+        foreach (var skill in character.Skills)
+            hero.skills.Add(skill, 1);
+
+        foreach (var equipment in character.Equips)
+        {
+            var item = new ItemData
+            {
+                propId = equipment,
+                guid = Guid.NewGuid().ToString("N")
+            };
+
+            hero.equipment.Add(Config.Excel.itemConfig[equipment].PartType, item);
+        }
+
+        var talents = Newtonsoft.Json.Linq.JToken.Parse(character.Talents);
+        var slots = talents is Newtonsoft.Json.Linq.JArray
+            ? talents.ToObject<int[]>()
+            : new List<int>(talents.ToObject<Dictionary<int, int>>().Values).ToArray();
+        foreach (var talent in slots)
+            hero.talents.Add(talent, 0);
+
+        return hero;
+    }
+
     /// <summary>Validate login, commit the operation and queue its result.</summary>
     /// <param name="method">Registered request and reply method.</param>
     /// <param name="token">Caller session.</param>
@@ -288,48 +330,6 @@ public sealed class LocalServer : IDisposable
             data.chapters.Add(chapter.ID, new ChapterData { chapterId = chapter.ID });
 
         return data;
-    }
-
-    /// <summary>
-    /// Create detached hero defaults without constructing client entities.
-    /// </summary>
-    /// <param name="identity">Persistent roster identity.</param>
-    /// <param name="configurationId">Character configuration identity.</param>
-    /// <param name="level">Initial progression level.</param>
-    /// <returns>Typed hero progression and equipment.</returns>
-    private static HeroData CreateHero(int identity, int configurationId, int level)
-    {
-        var character = Config.Excel.characterConfig[configurationId];
-
-        var hero = new HeroData
-        {
-            heroId = identity,
-            configurationId = configurationId,
-            level = level
-        };
-
-        foreach (var skill in character.Skills)
-            hero.skills.Add(skill, 1);
-
-        foreach (var equipment in character.Equips)
-        {
-            var item = new ItemData
-            {
-                propId = equipment,
-                guid = Guid.NewGuid().ToString("N")
-            };
-
-            hero.equipment.Add(Config.Excel.itemConfig[equipment].PartType, item);
-        }
-
-        var talents = Newtonsoft.Json.Linq.JToken.Parse(character.Talents);
-        var slots = talents is Newtonsoft.Json.Linq.JArray
-            ? talents.ToObject<int[]>()
-            : new List<int>(talents.ToObject<Dictionary<int, int>>().Values).ToArray();
-        foreach (var talent in slots)
-            hero.talents.Add(talent, 0);
-
-        return hero;
     }
 
     /// <summary>

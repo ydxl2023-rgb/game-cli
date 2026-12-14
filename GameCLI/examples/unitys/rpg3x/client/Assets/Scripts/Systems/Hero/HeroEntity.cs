@@ -45,6 +45,14 @@ public sealed class HeroEntity : UnitEntity
     public int heroId
     { get; private set; }
 
+    /// <summary>Task that granted this individual hero.</summary>
+    public int recruitTaskId
+    { get; private set; }
+
+    /// <summary>Whether this hero still needs treatment.</summary>
+    public bool injured
+    { get; private set; }
+
     /// <summary>
     /// Current progression level.
     /// </summary>
@@ -132,6 +140,8 @@ public sealed class HeroEntity : UnitEntity
         return new HeroData
         {
             heroId = heroId,
+            recruitTaskId = recruitTaskId,
+            injured = injured,
             configurationId = configurationId,
             level = level,
             experience = experience,
@@ -491,6 +501,8 @@ public sealed class HeroEntity : UnitEntity
         currentLevel = candidate.level;
         currentExperience = candidate.experience;
         isUnlocked = candidate.unlocked;
+        recruitTaskId = candidate.recruitTaskId;
+        injured = candidate.injured;
         equipment = nextEquipment;
         skills = nextSkills;
         talents = nextTalents;

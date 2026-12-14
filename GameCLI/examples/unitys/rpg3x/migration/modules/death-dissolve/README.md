@@ -12,3 +12,7 @@ Evidence: runs/20261210-dissolve. Source assets and hashes in assets.json. Origi
 
 Actual five-profession runtime verification covered Dead flags, initial/cubic clip progression, pause/resume, retention before six seconds, actor/view/material removal, unaffected live neighbour, player/building exclusion and mid-effect world-exit cleanup. Screenshots at 0/2/3.5 seconds were visually inspected; original shader renders correctly in the current URP Editor. No Player build was run. The first probe attempt ran before configuration initialization during a queued editor reload; that diagnostic is retained in unity-first.txt. The final clean Play Mode run passed. Temporary probe removed through AssetDatabase.
 
+
+## Warband emission textures (2026-12-14)
+
+ActorDissolve uses the first assigned texture from _BaseMap, _MainTex and _EmissionMap, preserving tiling and offset. Warband stores its visible colors in emission. WarbandProbe verifies the source texture, UV settings, mid-effect clip and completion for all eight templates. Evidence in runs/20261214-warband-dissolve.

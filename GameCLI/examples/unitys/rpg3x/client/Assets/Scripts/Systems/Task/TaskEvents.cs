@@ -58,6 +58,26 @@ public sealed class TaskRequestFailed : IEvent
 /// <summary>Request a task interaction at the player's logical position.</summary>
 public sealed class TaskInteractRequested : IEvent
 {
+    /// <summary>Recruited hero identities selected for the expedition.</summary>
+    public int[] heroIds
+    { get; set; }
+
+    /// <summary>Number of expedition enemies defeated.</summary>
+    public int defeatedCount
+    { get; set; }
+
+    /// <summary>Interaction requested by the player.</summary>
+    public TaskOperation operation
+    { get; set; }
+
+    /// <summary>Skill completing the environmental interaction.</summary>
+    public int skillId
+    { get; set; }
+
+    /// <summary>Completed fixed-time channel duration.</summary>
+    public long durationRaw
+    { get; set; }
+
     /// <summary>Configured task identity.</summary>
     public int taskId
     { get; set; }
@@ -72,5 +92,21 @@ public sealed class TaskInteractRequested : IEvent
 
     /// <summary>Fixed point world Z.</summary>
     public long zRaw
+    { get; set; }
+}
+
+/// <summary>Committed purchase, order or delivery.</summary>
+public sealed class ProductionChanged : IEvent
+{
+    /// <summary>Interaction requested by the player.</summary>
+    public TaskOperation operation
+    { get; set; }
+
+    /// <summary>Facility processing the order.</summary>
+    public int facilityId
+    { get; set; }
+
+    /// <summary>Recipe task identity.</summary>
+    public int taskId
     { get; set; }
 }

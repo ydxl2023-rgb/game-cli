@@ -185,6 +185,14 @@ namespace Config
         public const int CHAR_BOSS_MONSTER0804 = 30104;
         public const int INTERACTIVE_FIRERAIN01 = 40001;
         public const int CHAR_PET_FLYING_GOLEM = 50001;
+        public const int CHAR_MONSTER_WARBAND_BANDWAGON = 28013;
+        public const int CHAR_MONSTER_WARBAND_BERSERKER = 28014;
+        public const int CHAR_MONSTER_WARBAND_DRAKE = 28015;
+        public const int CHAR_MONSTER_WARBAND_GRUNT = 28016;
+        public const int CHAR_MONSTER_WARBAND_HEAD_HUNTER = 28017;
+        public const int CHAR_MONSTER_WARBAND_HOG_RIDER = 28018;
+        public const int CHAR_MONSTER_WARBAND_MINION = 28019;
+        public const int CHAR_MONSTER_WARBAND_WARLOCK = 28020;
         /// <summary>
         /// config CharacterConfig table
         /// </summary>

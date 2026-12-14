@@ -148,6 +148,12 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
             npc.Dispose();
 
         facilityNpcs.Clear();
+        ShowRescue(0, false, false);
+        foreach (var patient in patients.Values)
+            patient.Dispose();
+
+        patients.Clear();
+        patientNames.Clear();
         foreach (var arrival in npcArrivals)
             UnityEngine.Object.Destroy(arrival.gameObject);
 
@@ -156,6 +162,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
             name.Dispose();
 
         npcNames.Clear();
+        ClearFireEffects();
         facilityBounds.Clear();
         foreach (var repair in facilityRepairs.Values)
             repair.Dispose();
@@ -190,12 +197,16 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         base.Update(deltaTime, interpolation);
 
         if (state == DisplayWorldState.Running || state == DisplayWorldState.Ready)
+        {
             UpdateNpcNames();
+            UpdatePatientCaption();
+        }
 
         if (state == DisplayWorldState.Running)
         {
             daylight?.Update(deltaTime);
             UpdateFacilityRepairs(deltaTime);
+            UpdateFireEffects(deltaTime);
             UpdateNpcArrivals(deltaTime);
             foreach (var npc in facilityNpcs.Values)
             {
@@ -217,7 +228,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         {
             foreach (var command in frame.commands)
             {
-                if (command.op == RenderOp.Spawn && monsterTemplates.ContainsKey(command.actorType)
+                if (command.op == RenderOp.Spawn && monsterTemplates.ContainsKey(Math.Abs(command.actorType))
                     && TryGetView(command.actorId, out var view))
                     PlayArrival(view.gameObject);
             }
@@ -295,7 +306,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     /// <returns>Owned presentation clone.</returns>
     protected override ActorShape CreateShape(int actorType)
     {
-        return monsterTemplates[actorType].Clone(root.transform);
+        return monsterTemplates[Math.Abs(actorType)].Clone(root.transform);
     }
 
     /// <summary>Display time delivered by the logical frame stream.</summary>
@@ -375,8 +386,12 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     private IEnumerator PrepareMonsters(GridMapAsset navigation, UIJoystick joystick,
         HomeCamera camera, ActorShape hero)
     {
+        var recruits = Config.Excel.taskChapterConfig.Values.SelectMany(chapter => chapter.TaskIDs)
+            .Select(id => Config.Excel.taskConfig[id]).Where(value => value.Condition == "ReceiveFreeHero")
+            .Select(value => TaskParameters.Read(value.ID).heroConfigId);
+
         foreach (int characterId in Config.Excel.worldSpawnConfig.Values
-            .SelectMany(value => value.CharacterIds).Distinct())
+            .SelectMany(value => value.CharacterIds).Concat(recruits).Distinct())
         {
             yield return ActorShapeFactory.LoadAsync(WorldEventConfiguration.BuildAvatar(characterId), root.transform,
                 shape =>
@@ -398,6 +413,10 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         gridView.Update(hero.transform.position, showNavigation);
         PrepareBuildings();
         yield return PrepareFacilities(camera.GetComponent<Camera>());
+        if (state != DisplayWorldState.Loading)
+            yield break;
+
+        yield return PreparePatients(map);
         if (state != DisplayWorldState.Loading)
             yield break;
 

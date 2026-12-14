@@ -144,10 +144,12 @@ public sealed class HomeCamera : MonoBehaviour
     /// Follow actor displacement without changing the original projection or angles.
     /// </summary>
     /// <param name="target">Actor view, or null to release following.</param>
-    public void Follow(Transform target)
+    /// <param name="preserveOrigin">Keep framing when replacing the same actor appearance.</param>
+    public void Follow(Transform target, bool preserveOrigin = false)
     {
         followTarget = target;
-        followOrigin = target ? target.position : Vector3.zero;
+        if (!preserveOrigin)
+            followOrigin = target ? target.position : Vector3.zero;
         ApplyView();
     }
 

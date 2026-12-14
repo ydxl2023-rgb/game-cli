@@ -1,3 +1,5 @@
+using Oathx.Battle;
+using Oathx.Battle.Maths;
 using System.Linq;
 using Oathx.Core;
 using Oathx.Entity;
@@ -13,13 +15,34 @@ public sealed partial class HomeWorld
     /// <summary>Facility awaiting its repair protocol result.</summary>
     private int requestedRepair;
 
+    /// <summary>Current configured action, shared by navigation and the scene prompt.</summary>
+    private TaskParameters activity;
+
+    /// <summary>Task executing on the fixed clock, or zero while waiting for input.</summary>
+    private int activeTaskId;
+
+    /// <summary>Elapsed work at the interaction point.</summary>
+    private f64 workTime;
+
     /// <summary>Guide the current configured task without interpreting task identities.</summary>
     /// <param name="taskId">Current task configuration.</param>
     /// <returns>Whether its interaction could be started.</returns>
     public bool GuideTask(int taskId)
     {
         var task = Config.Excel.taskConfig[taskId];
-        if (!TaskParameters.IsFacility(task.Condition))
+        if (task.Condition == "LearnSkill")
+        {
+            int skillId = TaskParameters.Read(taskId).skillId;
+            if (hero.TryGetSkill(skillId, out var learned) && learned.level > 0)
+                XPluginUtility.FireEvent(new TaskTalkFinished { taskId = taskId });
+            else
+                XPluginUtility.FireEvent(new ReqOpenSkill());
+
+            return true;
+        }
+
+        if (!TaskParameters.IsFacility(task.Condition) && task.Condition != "ExtinguishFire"
+            && task.Condition != "Expedition" && !TaskParameters.IsActivity(task.Condition))
             return false;
 
         return InteractFacility(TaskParameters.Read(taskId).facilityId);
@@ -33,24 +56,31 @@ public sealed partial class HomeWorld
         if (state != PlayWorldState.Fight)
             return false;
 
+        if (departure != null)
+            return ShowTaskFeedback("出征中，请先结束战斗或撤退");
+
+        presentation.CloseFormation();
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         var facility = Config.Excel.facilityConfig[facilityId];
         var name = CommonText.GetConfigured(facility.Name);
-        if (master.IsFacilityUnlocked(facilityId))
+        CloseProduction();
+        if (master.IsFacilityUnlocked(facilityId) && activity?.facilityId != facilityId)
         {
-            return ShowTaskFeedback(name + "已解锁");
+            if (!Recipes(master, facilityId).Any())
+                return ShowTaskFeedback(name + "已解锁");
         }
-
-        var task = master.tasks.GetCurrentTask();
-        if (task == null || !TaskParameters.IsFacility(Config.Excel.taskConfig[task.taskId].Condition)
-            || TaskParameters.Read(task.taskId).facilityId != facilityId)
-            return ShowTaskFeedback("请先完成当前任务，再解锁" + name);
-
-        if (master.tasks.GetStatus(task.taskId) == TaskStatus.Ready)
+        else
         {
-            XPluginUtility.FireEvent(new TaskActionRequested());
+            var task = master.tasks.GetCurrentTask();
+            if (task == null || TaskParameters.Read(task.taskId).facilityId != facilityId)
+                return ShowTaskFeedback("请先完成当前任务，再解锁" + name);
 
-            return true;
+            if (master.tasks.GetStatus(task.taskId) == TaskStatus.Ready)
+            {
+                XPluginUtility.FireEvent(new TaskActionRequested());
+
+                return true;
+            }
         }
 
         pendingFacility = facilityId;
@@ -76,6 +106,26 @@ public sealed partial class HomeWorld
         presentation?.RefreshFacilities();
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         logic?.SetUnlockedFacilities(master.GetUnlockedFacilities());
+        activeTaskId = 0;
+        var task = master.tasks.GetCurrentTask();
+        var condition = task == null ? null : Config.Excel.taskConfig[task.taskId].Condition;
+        activity = TaskParameters.IsActivity(condition) || condition == "Expedition"
+            ? TaskParameters.Read(task.taskId) : null;
+        if (condition == "RescueHero" || (condition == "ReceiveFreeHero" && activity.rescueTaskId > 0))
+        {
+            bool rescued = condition == "ReceiveFreeHero";
+            presentation?.ShowRescue(activity.facilityId, rescued, rescued);
+        }
+        else
+        {
+            var patient = master.GetHeros().FirstOrDefault(value => value.injured && value.recruitTaskId > 0);
+            int site = patient == null ? 0 : TaskParameters.Read(patient.recruitTaskId).facilityId;
+            presentation?.ShowRescue(site, true, true);
+        }
+
+        CloseProduction();
+        RefreshDefenders();
+        RefreshFireTask();
     }
 
     /// <summary>Commit a repair only after the building button is clicked in range.</summary>
@@ -88,6 +138,15 @@ public sealed partial class HomeWorld
 
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         var task = master.tasks.GetCurrentTask();
+        if (task != null && Config.Excel.taskConfig[task.taskId].Condition == "Expedition")
+            return OpenFormation(master, facilityId);
+
+        if (task != null && activity != null)
+            return BeginActivity(task.taskId, facilityId, master);
+
+        if (task != null && Config.Excel.taskConfig[task.taskId].Condition == "ExtinguishFire")
+            return CastAtFire(facilityId);
+
         if (task == null || Config.Excel.taskConfig[task.taskId].Condition != "RepairFacility")
             return false;
 
@@ -125,12 +184,103 @@ public sealed partial class HomeWorld
     public void RejectRepair()
     {
         requestedRepair = 0;
+        if (activity?.clearSeconds > 0)
+            presentation.ShowRescue(activity.facilityId, false, false);
+
+        RefreshFireTask();
+    }
+
+    /// <summary>Start a timed task or submit an instantaneous purchase or recruitment.</summary>
+    /// <param name="taskId">Current task identity.</param>
+    /// <param name="facilityId">Clicked scene anchor.</param>
+    /// <param name="master">Committed resource balances.</param>
+    /// <returns>Whether the action was started.</returns>
+    private bool BeginActivity(int taskId, int facilityId, MasterEntity master)
+    {
+        if (activeTaskId != 0 || activity.facilityId != facilityId
+            || !IsNearFacility(Config.Excel.facilityConfig[facilityId])
+            || logic.actor.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero
+            || logic.actor.currentSkillExecution != null)
+            return false;
+
+        foreach (var cost in activity.costs)
+        {
+            if (master.GetResourceValue(cost.id) < cost.number)
+                return ShowTaskFeedback(CommonText.Get(cost.id) + "不足");
+        }
+
+        StopMove();
+        pendingFacility = 0;
+        activeTaskId = taskId;
+        workTime = f64.Zero;
+        if (activity.clearSeconds + activity.duration == 0)
+            CompleteActivity();
+
+        return true;
+    }
+
+    /// <summary>Advance only while the hero remains alive and stationary at the work site.</summary>
+    private void AdvanceActivity()
+    {
+        if (activeTaskId == 0)
+            return;
+
+        if (!IsNearFacility(Config.Excel.facilityConfig[activity.facilityId])
+            || logic.actor.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero
+            || logic.actor.currentSkillExecution != null)
+        {
+            CancelActivity();
+
+            return;
+        }
+
+        var clear = f64.FromInt(activity.clearSeconds);
+        var previous = workTime;
+        workTime += logic.deltaTime;
+        if (previous < clear && workTime >= clear)
+            presentation.ShowRescue(activity.facilityId, true, false);
+
+        if (workTime >= clear + f64.FromInt(activity.duration))
+            CompleteActivity();
+    }
+
+    /// <summary>Revert transient work without changing inventory or task progress.</summary>
+    private void CancelActivity()
+    {
+        if (activeTaskId != 0 && activity.clearSeconds > 0)
+            presentation.ShowRescue(activity.facilityId, false, false);
+
+        activeTaskId = 0;
+    }
+
+    /// <summary>Submit once and wait for the committed snapshot before showing the next action.</summary>
+    private void CompleteActivity()
+    {
+        int taskId = activeTaskId;
+        activeTaskId = 0;
+        requestedRepair = activity.facilityId;
+
+        XPluginUtility.FireEvent(new TaskInteractRequested
+        {
+            taskId = taskId,
+            facilityId = activity.facilityId,
+            xRaw = logic.position.X.Raw,
+            zRaw = logic.position.Z.Raw,
+            durationRaw = workTime.Raw
+        });
     }
 
     /// <summary>Submit a single interaction when the logical actor reaches the configured range.</summary>
     /// <returns>Whether a pending interaction was submitted.</returns>
     private bool UpdateFacilityInteraction()
     {
+        if (departure != null)
+            return false;
+
+        if (presentation.formationOpen && (activity == null
+            || !IsNearFacility(Config.Excel.facilityConfig[activity.facilityId])))
+            presentation.CloseFormation();
+
         UpdateRepairPrompt();
 
         if (pendingFacility == 0 || logic == null)
@@ -140,17 +290,30 @@ public sealed partial class HomeWorld
         var position = logic.position;
         float x = position.X.Float - facility.X;
         float z = position.Z.Float - facility.Z;
-        if (x * x + z * z > facility.Radius * facility.Radius * 0.81f)
+        float arrival = 0.9f;
+        if (activity?.facilityId == facility.ID)
+        {
+            if (activity.clearSeconds > 0)
+                arrival = 0.4f;
+            else if (activity.partySize > 0)
+                arrival = 0.65f;
+        }
+
+        if (x * x + z * z > facility.Radius * facility.Radius * arrival * arrival)
             return false;
 
         pendingFacility = 0;
         StopMove();
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        if (master.IsFacilityUnlocked(facility.ID) && activity?.facilityId != facility.ID)
+            return OpenProduction(master, facility.ID);
+
         var task = master.tasks.GetCurrentTask();
         if (task == null || master.tasks.GetStatus(task.taskId) != TaskStatus.Active)
             return false;
 
-        if (Config.Excel.taskConfig[task.taskId].Condition == "RepairFacility")
+        if (activity != null || Config.Excel.taskConfig[task.taskId].Condition == "RepairFacility"
+            || Config.Excel.taskConfig[task.taskId].Condition == "ExtinguishFire")
             return true;
 
         var parameters = TaskParameters.Read(task.taskId);
@@ -177,14 +340,36 @@ public sealed partial class HomeWorld
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         var task = master.tasks.GetCurrentTask();
         int facilityId = 0;
-        if (task != null && Config.Excel.taskConfig[task.taskId].Condition == "RepairFacility")
+        string caption = null;
+        if (activity != null)
+        {
+            if (IsNearFacility(Config.Excel.facilityConfig[activity.facilityId]))
+                facilityId = activity.facilityId;
+
+            bool clearing = activity.clearSeconds > 0
+                && (activeTaskId == 0 || workTime < f64.FromInt(activity.clearSeconds));
+            caption = CommonText.GetConfigured(clearing ? activity.clearCaption : activity.caption);
+            if (activeTaskId != 0)
+            {
+                int end = clearing ? activity.clearSeconds : activity.clearSeconds + activity.duration;
+                caption += " " + Mathf.CeilToInt(end - workTime.Float) + "s";
+            }
+        }
+        else if (task != null && (Config.Excel.taskConfig[task.taskId].Condition == "RepairFacility"
+            || Config.Excel.taskConfig[task.taskId].Condition == "ExtinguishFire"))
         {
             var facility = Config.Excel.facilityConfig[TaskParameters.Read(task.taskId).facilityId];
             if (IsNearFacility(facility) && !master.IsFacilityUnlocked(facility.ID))
                 facilityId = facility.ID;
+
+            if (Config.Excel.taskConfig[task.taskId].Condition == "ExtinguishFire")
+                caption = CommonText.Get(GetWeaponCondition() == Oathx.Battle.SkillCastCondition.Staff
+                    ? Config.Excel.FIRE_CAST : Config.Excel.FIRE_SWITCH_STAFF);
         }
 
-        presentation?.ShowRepairPrompt(facilityId, requestedRepair == 0, cameraView);
+        presentation?.ShowRepairPrompt(presentation.formationOpen ? 0 : facilityId,
+            requestedRepair == 0 && weaponLoading == null && activeTaskId == 0
+            && logic.actor.currentSkillExecution == null, cameraView, caption);
     }
 
     /// <summary>Check the current logical position against the configured interaction radius.</summary>
