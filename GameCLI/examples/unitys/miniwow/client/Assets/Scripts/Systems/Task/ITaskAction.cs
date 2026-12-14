@@ -135,12 +135,8 @@ public sealed class TaskPresentationAction : ITaskAction
     {
         var request = new TaskPresentationRequested { action = this };
         XPluginUtility.FireEvent(request);
-        if (!request.accepted && status == TaskActionStatus.Running)
-        {
-            status = TaskActionStatus.Failed;
-
-            throw new InvalidOperationException("No task presentation handler accepted: " + operation);
-        }
+        if (!request.accepted)
+            Complete(false);
     }
 
     /// <summary>Waits for the consumer rather than inferring completion from elapsed time.</summary>

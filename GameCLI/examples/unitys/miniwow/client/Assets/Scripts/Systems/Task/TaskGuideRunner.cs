@@ -46,6 +46,12 @@ public sealed class TaskGuideRunner
     /// <summary>Guide definitions read from the exported table.</summary>
     private readonly IReadOnlyDictionary<int, TaskGuide> definitions;
 
+    /// <summary>Checks the player's completed guide groups at entry.</summary>
+    private readonly Func<int, bool> hasSavedGroup;
+
+    /// <summary>Writes the group receipt before entering the next step.</summary>
+    private readonly Action<int> saveGroup;
+
     /// <summary>Presentation currently owned by this chain.</summary>
     private ITaskAction action;
 
@@ -62,9 +68,14 @@ public sealed class TaskGuideRunner
 
     /// <summary>Creates a guide executor and registers the product command signatures.</summary>
     /// <param name="guideDefinitions">Exported guide nodes.</param>
-    public TaskGuideRunner(IReadOnlyDictionary<int, TaskGuide> guideDefinitions)
+    /// <param name="lookupGroup">Query for previously completed groups.</param>
+    /// <param name="commitGroup">Persistence operation for a completed checkpoint.</param>
+    public TaskGuideRunner(IReadOnlyDictionary<int, TaskGuide> guideDefinitions,
+        Func<int, bool> lookupGroup = null, Action<int> commitGroup = null)
     {
         definitions = guideDefinitions;
+        hasSavedGroup = lookupGroup;
+        saveGroup = commitGroup;
         context = engine.CreateContext();
 
         engine.Register(TaskCommands.wait, ExpressionFunctionKind.Command, ExpressionValueKind.Void,
@@ -82,17 +93,29 @@ public sealed class TaskGuideRunner
     /// <summary>Starts a guide after canceling the previous owned action.</summary>
     /// <param name="id">Guide ID; zero means no configured guide.</param>
     /// <param name="itemId">Requested source item, or zero for other guide chains.</param>
-    public void Start(int id, int itemId = 0)
+    /// <returns>Whether the request replaced or explicitly cleared the previous guide.</returns>
+    public bool Start(int id, int itemId = 0)
     {
-        Cancel();
         if (id == 0)
-            return;
+        {
+            Cancel();
 
-        var definition = definitions[id];
+            return true;
+        }
+
+        if (!definitions.TryGetValue(id, out var definition) || hasSavedGroup?.Invoke(definition.GroupID) == true)
+            return false;
+
+        Cancel();
+        if (nodeId != 0 || hasSavedGroup?.Invoke(definition.GroupID) == true)
+            return false;
+
         nodeId = definition.ID;
         sourceItemId = itemId;
 
         Retry();
+
+        return true;
     }
 
     /// <summary>Rechecks a blocked condition only when explicitly requested.</summary>
@@ -101,21 +124,24 @@ public sealed class TaskGuideRunner
         if (nodeId == 0 || action != null)
             return;
 
-        var definition = definitions[nodeId];
-        if (!engine.Evaluate(definition.ConditionExpression, context).AsBoolean())
-            return;
-
+        ITaskAction started = null;
         try
         {
+            var definition = definitions[nodeId];
+            if (!engine.Evaluate(definition.ConditionExpression, context).AsBoolean())
+                return;
+
             engine.Execute(definition.ActionExpression, context);
             if (action == null)
                 throw new InvalidOperationException("Guide expression must create one presentation action.");
 
-            action.Start();
+            started = action;
+            started.Start();
         }
         catch
         {
-            Cancel();
+            if (started == null || ReferenceEquals(started, action))
+                Cancel();
 
             throw;
         }
@@ -128,14 +154,26 @@ public sealed class TaskGuideRunner
         if (action == null)
             return;
 
-        action.Tick(elapsed);
-        if (action.status == TaskActionStatus.Running)
+        var current = action;
+        current.Tick(elapsed);
+        if (!ReferenceEquals(current, action) || current.status == TaskActionStatus.Running)
             return;
 
+        if (current.status == TaskActionStatus.Cancelled)
+        {
+            Cancel();
+
+            return;
+        }
+
         var definition = definitions[nodeId];
-        int next = action.status == TaskActionStatus.Succeeded ? definition.NextID : definition.FailureNextID;
+        bool succeeded = current.status == TaskActionStatus.Succeeded;
+        if (succeeded && definition.NeedSave)
+            saveGroup?.Invoke(definition.GroupID);
+
+        int next = succeeded ? definition.NextID : definition.FailureNextID;
         action = null;
-        nodeId = next > 0 ? next : 0;
+        nodeId = next > 0 && next != nodeId && definitions.ContainsKey(next) ? next : 0;
         if (nodeId == 0)
             sourceItemId = 0;
 
@@ -165,9 +203,14 @@ public sealed class TaskGuideRunner
     public void Cancel()
     {
         var previous = action;
+        int previousId = nodeId;
         action = null;
         nodeId = 0;
         sourceItemId = 0;
+
+        // The owner can shut down between an acknowledged button or dialogue and the next frame.
+        if (previous?.status == TaskActionStatus.Succeeded && definitions[previousId].NeedSave)
+            saveGroup?.Invoke(definitions[previousId].GroupID);
 
         previous?.Cancel();
     }
@@ -190,7 +233,7 @@ public sealed class TaskGuideRunner
         {
             var parameter = arguments.count == 0 ? default : arguments[0];
             ITaskAction presentation = operation == TaskPresentation.GuideFinger
-                ? new TaskFingerAction(parameter.AsString())
+                ? new TaskFingerAction(parameter.AsString(), definitions[nodeId].TaskGuideType == ETaskGuideType.Strong)
                 : new TaskPresentationAction(operation, parameter, sourceItemId);
             SelectAction(presentation);
 

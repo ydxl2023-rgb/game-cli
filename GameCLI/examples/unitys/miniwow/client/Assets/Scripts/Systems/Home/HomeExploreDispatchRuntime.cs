@@ -56,7 +56,7 @@ public sealed class HomeExploreDispatchRuntime
             return;
         }
         var setting = Config.Excel.exploreDispatchSettingConfig[1];
-        foreach (var hero in home.village.CaptureDispatches())
+        foreach (var hero in home.village.CaptureRoutes())
         {
             var definition = Config.Excel.exploreDispatchHeroConfig[hero.heroId];
             int actorId = definition.ActorID;

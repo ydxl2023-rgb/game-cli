@@ -117,14 +117,13 @@ public sealed class HomeEquipmentPurchaseRuntime
             return;
 
         var setting = Config.Excel.blacksmithSettingConfig[60002];
-        var dispatches = home.village.CaptureDispatches();
         var pendingTaxes = home.village.CapturePendingTaxes();
         foreach (var order in orders)
         {
             var recipe = Config.Excel.blacksmithRecipeConfig[order.recipeId];
             if (!routes.TryGetValue(order.heroId, out var route))
             {
-                if (dispatches.Any(hero => hero.heroId == order.heroId && hero.phase != ExploreDispatchPhase.Home)
+                if (home.village.IsDispatched(order.heroId)
                     || pendingTaxes.Any(entry => entry.heroId == order.heroId) || tax.HasRoute(order.heroId))
                     continue;
 

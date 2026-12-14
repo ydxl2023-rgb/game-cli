@@ -29,7 +29,7 @@ public static class VillageTaskObservations
                     break;
                 case ETaskConditionType.CumulativeBuildEquipmentConditionTimes:
                 case ETaskConditionType.CumulativeTradeEquipmentConditionTimes:
-                    saved ??= village.Snapshot().blacksmith;
+                    saved ??= village.CaptureEquipment();
                     bool build = definition.TaskConditionType
                         == ETaskConditionType.CumulativeBuildEquipmentConditionTimes;
                     value = blacksmith.CountEquipment(build ? saved.forged : saved.sold,
@@ -38,7 +38,7 @@ public static class VillageTaskObservations
                 case ETaskConditionType.ForgeAnyEquipment:
                 case ETaskConditionType.BuildEquipmentTimes:
                 case ETaskConditionType.TradeEquipmentTimes:
-                    saved ??= village.Snapshot().blacksmith;
+                    saved ??= village.CaptureEquipment();
                     counts = definition.TaskConditionType == ETaskConditionType.TradeEquipmentTimes
                         ? saved.sold : saved.forged;
                     value = counts.Values.Sum();

@@ -51,6 +51,10 @@ public sealed class TaskChapterRequested : IEvent
 /// <summary>Requests a reward claim for a completed task.</summary>
 public sealed class TaskClaimRequested : IEvent
 {
+    /// <summary>Whether this request originated from the chapter popup.</summary>
+    public bool fromChapter
+    { get; set; }
+
     /// <summary>Explicit issued task ID whose reward is requested.</summary>
     public int taskId
     { get; set; }
@@ -69,6 +73,10 @@ public sealed class TaskClaimed : IEvent
 {
     /// <summary>Requested task ID.</summary>
     public int taskId
+    { get; set; }
+
+    /// <summary>Whether the chapter page owns the reward feedback.</summary>
+    public bool fromChapter
     { get; set; }
 
     /// <summary>Claim result, including rejected or unavailable rewards.</summary>
@@ -134,3 +142,6 @@ public sealed class TaskPresentationCancelled : IEvent
     { get; set; }
 }
 
+
+/// <summary>Signals that the chapter bundle no longer covers an activation result.</summary>
+public sealed class ChapterRewardDismissed : IEvent { }

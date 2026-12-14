@@ -911,6 +911,13 @@ public sealed class HomeScene : MonoBehaviour
         return npcSelections[index].IsVisible();
     }
 
+    /// <summary>Faces the player toward the world anchor used by the talk bubble.</summary>
+    /// <param name="buildingId">Resident selected by the player.</param>
+    public void FaceResident(int buildingId)
+    {
+        player.Face(GetResident(buildingId).GetEntryPosition());
+    }
+
     /// <summary>Projects an original building entrance button independently of its title.</summary>
     /// <param name="buildingId">Original building configuration identity.</param>
     /// <returns>The screen position including camera depth.</returns>

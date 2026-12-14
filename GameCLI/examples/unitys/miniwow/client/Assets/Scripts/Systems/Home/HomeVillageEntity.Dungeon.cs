@@ -18,6 +18,10 @@ public sealed partial class HomeVillageEntity
     public long collectedTax
     { get { return state.tax.collectionReceipts.Values.Sum(); } }
 
+    /// <summary>Counts committed victories without copying encounter formations.</summary>
+    public long randomVictories
+    { get { return state.explore.randomEvents.Values.Sum(item => item.victories); } }
+
     /// <summary>Enforces one paid formation even after the runtime has been released.</summary>
     /// <returns>Whether an existing encounter still owns deployment.</returns>
     public bool HasPaidRandomAssembly()
@@ -72,7 +76,7 @@ public sealed partial class HomeVillageEntity
             return false;
 
         var definition = Config.Excel.exploreRandomEventConfig[current.defId];
-        var next = Snapshot();
+        var next = ActivityCandidate();
         for (int index = 0; index < definition.RewardItemIDs.Count; index++)
             Add(next, definition.RewardItemIDs[index], definition.RewardAmounts[index]);
 
@@ -92,7 +96,7 @@ public sealed partial class HomeVillageEntity
             || current.status != ExploreRandomEventStatus.Assembled || current.attemptId != attemptId)
             return false;
 
-        var next = Snapshot();
+        var next = ActivityCandidate();
         next.explore.randomEvents[eventId].status = ExploreRandomEventStatus.Available;
         Commit(next);
 
@@ -117,7 +121,7 @@ public sealed partial class HomeVillageEntity
             || IsInnServing(heroId) || IsHospitalServing(heroId) || IsGraveyardVisiting(heroId))
             return false;
 
-        var next = Snapshot();
+        var next = ActivityCandidate();
         if (!TaxEntity.SubmitHeroTax(next, heroId, receiptId))
             return false;
 
@@ -132,13 +136,22 @@ public sealed partial class HomeVillageEntity
     /// <returns>Whether player gold and the collection observation committed.</returns>
     public bool ReceiveTax(string receiptId, long amount)
     {
-        var next = Snapshot();
+        var next = ActivityCandidate();
         if (!TaxEntity.ReceiveTax(next, receiptId, amount, configuration.GoldID))
             return false;
 
         Commit(next);
 
         return true;
+    }
+
+    /// <summary>Reads detached map markers without copying historical room actions.</summary>
+    /// <returns>Current discovery and reward status for each map instance.</returns>
+    internal ExploreRandomEventSave[] CaptureMapEvents()
+    {
+        string json = JsonConvert.SerializeObject(state.explore.randomEvents.Values, activitySettings);
+
+        return JsonConvert.DeserializeObject<ExploreRandomEventSave[]>(json, activitySettings);
     }
 
     /// <summary>Commits the nonrefundable horn and frozen attempt at successful assembly.</summary>
@@ -210,7 +223,11 @@ public sealed partial class HomeVillageEntity
         Commit(next);
         report.taxRate = settled.taxRate;
         report.rewardCount = 0;
-        report.grantedRewards = settled.grantedRewards;
+        report.grantedRewards = settled.grantedRewards.Select(reward => new FightReward
+        {
+            itemId = reward.itemId,
+            amount = reward.amount
+        }).ToList();
         report.settlement = JsonConvert.DeserializeObject<FightSettlementContext>(
             JsonConvert.SerializeObject(settled.settlement));
 

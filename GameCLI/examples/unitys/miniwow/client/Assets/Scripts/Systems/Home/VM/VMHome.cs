@@ -75,6 +75,10 @@ public partial class VMHome : VM
     [Binding]
     ButtonClick taskClick;
 
+    /// <summary>Opens the chapter list from the original chapter plate.</summary>
+    [Binding]
+    ButtonClick chapterClick;
+
     /// <summary>Requests village chat.</summary>
     [Binding]
     ButtonClick chatClick;

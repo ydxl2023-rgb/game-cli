@@ -9657,6 +9657,191 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext347620 = 528273627;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-16068003-Context-3478-2-0
+        /// 医院算是撑起来了，可药柜空得像被洗劫过。没有药草，连最粗糙的治疗药水都调不出来。
+        /// </summary>
+        public const int LGCommonTextContext347820 = 1193582574;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16070003-Context-3480-2-0
+        /// 我恢复得差不多了。让我去村外找药草，医院不能就这么断药。
+        /// </summary>
+        public const int LGCommonTextContext348020 = 2090075344;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16076003-Context-3482-2-0
+        /// 旅店总算能开火了。带来美味小鱼，我就能炸出热乎的鱼排。
+        /// </summary>
+        public const int LGCommonTextContext348220 = 1442493252;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16076005-Context-3484-2-0
+        /// 英雄们出门探索会耗尽力气，吃饱了才走得远。等旅店生意做起来，我还能准备更贵、更顶饱的新菜。
+        /// </summary>
+        public const int LGCommonTextContext348420 = 1860596756;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-10609403-Context-3486-2-0
+        /// 我们的村庄升级之后，可以去招募更多的英雄了，
+        /// </summary>
+        public const int LGCommonTextContext348620 = 719690574;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16096003-Context-3488-2-0
+        /// 来了两个高手，这次我们一定能打赢！
+        /// </summary>
+        public const int LGCommonTextContext348820 = 963564992;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18000001-Context-3489-2-0
+        /// 第{0}章({1}/{2})
+        /// </summary>
+        public const int LGCommonTextContext348920 = 521549432;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18000002-Context-3490-2-0
+        /// 第{0}章
+        /// </summary>
+        public const int LGCommonTextContext349020 = 1596393389;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18000004-Context-3492-2-0
+        /// 领取
+        /// </summary>
+        public const int LGCommonTextContext349220 = 1403494853;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18000005-Context-3493-2-0
+        /// 已完成
+        /// </summary>
+        public const int LGCommonTextContext349320 = 656766503;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18000006-Context-3494-2-0
+        /// 完成上一章后解锁
+        /// </summary>
+        public const int LGCommonTextContext349420 = 793878221;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18000007-Context-3495-2-0
+        /// 章节任务
+        /// </summary>
+        public const int LGCommonTextContext349520 = 639717403;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18162254-Context-3496-2-0
+        /// 铁壁格伦碎片
+        /// </summary>
+        public const int LGCommonTextContext349620 = 1771422419;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18162255-Context-3497-2-0
+        /// 集齐30个碎片可招募铁壁格伦,招募后碎片可用于提升英雄星级
+        /// </summary>
+        public const int LGCommonTextContext349720 = 1797723325;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18240082-Context-3498-2-0
+        /// 决斗凭证
+        /// </summary>
+        public const int LGCommonTextContext349820 = 1472363371;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18240083-Context-3499-2-0
+        /// 决斗凭证，用于挑战用
+        /// </summary>
+        public const int LGCommonTextContext349920 = 1706348553;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18240084-Context-3500-2-0
+        /// 竞技代币
+        /// </summary>
+        public const int LGCommonTextContext350020 = 1175026967;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18240085-Context-3501-2-0
+        /// 竞技代币，可在竞技商店中购买道具
+        /// </summary>
+        public const int LGCommonTextContext350120 = 1914789489;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18240086-Context-3502-2-0
+        /// 天工凿
+        /// </summary>
+        public const int LGCommonTextContext350220 = 154617279;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18240087-Context-3503-2-0
+        /// 用于强化圣印时消耗，强化等级会自动继承在圣印部位上，不会随更换圣印丢失
+        /// </summary>
+        public const int LGCommonTextContext350320 = 492941165;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18252048-Context-3504-2-0
+        /// 邪能核心
+        /// </summary>
+        public const int LGCommonTextContext350420 = 1770367488;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18252049-Context-3505-2-0
+        /// 打造20级紫品图纸装备的通用材料，深渊魔物凝聚的邪能核心，散发着浓郁的黑暗能量，需击败深渊魔物才能获取。
+        /// </summary>
+        public const int LGCommonTextContext350520 = 247391614;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18480006-Context-3506-2-0
+        /// 稀有共鸣石
+        /// </summary>
+        public const int LGCommonTextContext350620 = 1483351965;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18480007-Context-3507-2-0
+        /// 可以消耗能量引起藏品共鸣，提升藏品属性
+        /// </summary>
+        public const int LGCommonTextContext350720 = 1570079523;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18520603-Context-3508-2-0
+        /// 图纸：用于打造20级紫品的盾战武器，暮光萦绕的华贵长剑。
+        /// </summary>
+        public const int LGCommonTextContext350820 = 2130821421;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18520623-Context-3509-2-0
+        /// 图纸：用于打造20级紫品的防具，灵纹缠绕的护身战衣。
+        /// </summary>
+        public const int LGCommonTextContext350920 = 450571204;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18520643-Context-3510-2-0
+        /// 图纸：用于打造20级紫品的饰品，秘法萦绕的玄妙指环。
+        /// </summary>
+        public const int LGCommonTextContext351020 = 1575004236;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18720823-Context-3511-2-0
+        /// 图纸：用于打造30级橙品的防具，熔岩凝铸的魔神战衣。
+        /// </summary>
+        public const int LGCommonTextContext351120 = 1050868553;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-19320204-Context-3512-2-0
+        /// 盾战圣印
+        /// </summary>
+        public const int LGCommonTextContext351220 = 1474867474;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-19340204-Context-3513-2-0
+        /// 盗贼圣印
+        /// </summary>
+        public const int LGCommonTextContext351320 = 796566271;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-19360204-Context-3514-2-0
+        /// 法师圣印
+        /// </summary>
+        public const int LGCommonTextContext351420 = 1285291236;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18000008-Context-3515-2-0
+        /// 最高星级和星级属性
+        /// </summary>
+        public const int LGCommonTextContext351520 = 255147715;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16078003-Context-3517-2-0
+        /// 针线还能用，手艺也还在。带来兽皮和蛛丝，我能缝出披风、护带和轻甲。英雄想走得更远，就得先穿得更结实。
+        /// </summary>
+        public const int LGCommonTextContext351720 = 2094371031;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16080003-Context-3519-2-0
+        /// 宝石碎了一地，可光还没灭。带来晶石和矿石，我能炼出戒指、项链和护符。别笑这些小玩意儿，它们能让英雄多活一场战斗。
+        /// </summary>
+        public const int LGCommonTextContext351920 = 143373966;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-17000001-Context-3520-2-0
+        /// 成功解锁
+        /// </summary>
+        public const int LGCommonTextContext352020 = 1474870725;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-17000002-Context-3521-2-0
+        /// 点击任意位置关闭
+        /// </summary>
+        public const int LGCommonTextContext352120 = 983902713;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-17001014-Context-3525-2-0
+        /// 材料副本
+        /// </summary>
+        public const int LGCommonTextContext352520 = 886645815;
+        /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1250101-Description-3-7-0
         /// 随机对一名敌人造成攻击*&lt;color=#206100&gt;100%&lt;/color&gt;的伤害，自身每拥有一层&lt;color=#206100&gt; &lt;a href=Buff_9&gt;坚固&lt;/a&gt; &lt;/color&gt;，该技能伤害提高&lt;color=#206100&gt;8%&lt;/color&gt;，冷却3回合
         /// </summary>

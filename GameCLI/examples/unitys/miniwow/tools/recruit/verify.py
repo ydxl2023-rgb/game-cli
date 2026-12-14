@@ -10,6 +10,15 @@ args = parser.parse_args()
 root = Path(__file__).resolve().parents[2]
 source = json.loads((Path(__file__).parent / 'configuration-source.json').read_text(encoding='utf8'))
 tables = {}
+raw_dialogues = json.loads((root / 'research/config-study/tables/tbconversation.json').read_bytes())
+completion_groups = {3034, 3035, 3038, 3047, 3048}
+completion_lines = [row for row in raw_dialogues if row['GroupID'] in completion_groups]
+assert len(completion_lines) == 6
+shop_order = next(row['TaskId'] for row in json.loads(
+    (root / 'research/config-study/tables/tbchaptertask.json').read_bytes()) if row['ID'] == 8)
+shop_steps = {61082: (60016, 3039), 61088: (60003, 3040)}
+shop_lines = [row for row in raw_dialogues if row['GroupID'] in {3039, 3040}]
+assert [line['ID'] for line in shop_lines] == [3039001, 3040001]
 representative_battles = {str(identity) for identity in range(101005, 101013)}
 random_battles = {str(row['TypeEffect']['BattleId']) for row in json.loads(
     (root / 'research/config-study/tables/tbadventurerandomevent.json').read_bytes())}
@@ -17,7 +26,9 @@ for sheet in source['sheets']:
     data = json.loads((args.output / 'json' / (sheet['name'] + 'Config.bytes')).read_text(encoding='utf8'))['data']
     tables[sheet['name']] = data
     historical_ids = {str(row[0]) for row in sheet['rows']}
-    additions = {'BattleEntry': representative_battles | random_battles, 'RecruitDialogue': {'304601'}}.get(sheet['name'], set())
+    additions = {'BattleEntry': representative_battles | random_battles,
+                 'RecruitStep': set(map(str, shop_steps)),
+                 'RecruitDialogue': {'304601'} | {str(row['ID']) for row in completion_lines + shop_lines}}.get(sheet['name'], set())
     if sheet['name'] == 'RecruitHero':
         growth = json.loads((args.output / 'json/HeroGrowthConfig.bytes').read_text(encoding='utf8'))['data']
         assert len(growth) == 57
@@ -38,6 +49,10 @@ for sheet in source['sheets']:
     for row in sheet['rows']:
         for column, value in zip(sheet['columns'],row):
             actual = data[str(row[0])][column[0]]
+            if sheet['name']=='RecruitDialogue' and column[0]=='PortraitPath':
+                original = next(line for line in raw_dialogues if line['ID']==row[0])
+                assert Path(value).stem.lower()==Path(original['CharacterImg']).name.lower()
+                value = 'Assets/Data/Widgets/Recruit/FullBody/' + Path(original['CharacterImg']).name.lower() + '.png'
             if column[1] == 'float':
                 assert math.isfinite(actual) and math.isclose(actual, value, rel_tol=1e-6, abs_tol=1e-5), (sheet['name'],row[0],column[0])
             else:
@@ -73,7 +88,40 @@ raw_guides = {row['ID']: row for row in json.loads(
 defeat_guide = raw_guides[raw_global['DefeatGuideConversation']]
 assert defeat_guide['ID'] == 8000006 and defeat_guide['Action'] == 'Conversation'
 assert defeat_guide['ActionParam'] == ['3046'] and defeat_guide['NextID'] == -1
-raw_dialogues = json.loads((root / 'research/config-study/tables/tbconversation.json').read_text(encoding='utf8'))
+chapter_ids = {task_id for chapter in json.loads(
+    (root / 'research/config-study/tables/tbchaptertask.json').read_bytes()) for task_id in chapter['TaskId']}
+triggered = set()
+for task in raw_tasks:
+    if task['TaskID'] in chapter_ids and task['GuideConversationID']:
+        guide = raw_guides[task['GuideConversationID']]
+        assert guide['Action'] == 'Conversation'
+        triggered.add(int(guide['ActionParam'][0]))
+        for key in ('GuideConversationID', 'GuideConversationDelayTime'):
+            assert tasks[str(task['TaskID'])][key] == task[key], (task['TaskID'], key)
+assert triggered == completion_groups
+for group in triggered:
+    assert [r['ID'] for r in tables['RecruitDialogue'].values() if r['GroupID'] == group] == [
+        r['ID'] for r in completion_lines if r['GroupID'] == group], ('conversation order', group)
+for identity, (building, group) in shop_steps.items():
+    task = next(row for row in raw_tasks if row['TaskID'] == identity)
+    assert task['NPCTalkID'] == group and task['FinishConditionType']['name'] == 'FinishTalk'
+    assert tasks[str(identity)]['NPCTalkID'] == group
+    assert tables['RecruitStep'][str(identity)] == dict(
+        ID=identity, Kind=1, BuildingID=building, RequiredTaskID=shop_order[shop_order.index(identity) - 1],
+        DialogueGroupID=group, HeroID=0, CostItemID=0, CostCount=0, AutoClaim=0, RequiredBuildingLevel=1)
+for line in completion_lines + shop_lines:
+    actual = tables['RecruitDialogue'][str(line['ID'])]
+    portrait = line['CharacterImg'].split('/')[-1] + '.png'
+    assert actual['GroupID'] == line['GroupID']
+    folder = 'Recruit/Portraits' if line in shop_lines else 'Recruit/FullBody'
+    assert actual['PortraitPath'] == 'Assets/Data/Widgets/' + folder + '/' + portrait.lower()
+    if line in shop_lines:
+        assert (root / 'client' / actual['PortraitPath']).read_bytes() == (
+            root / 'extracted-resources/assets/data/ui/fullbody' / portrait.lower()).read_bytes()
+    assert actual['Direction'] == line['Direction']
+    for key, raw_key in [('SpeakerTextID', 'CharacterName'), ('ContentTextID', 'Content')]:
+        context = str(texts[str(actual[key])]['Context'])
+        assert language.get(context, context) == line[raw_key], (line['ID'], key)
 defeat_dialogues = [row for row in raw_dialogues if row['GroupID'] == int(defeat_guide['ActionParam'][0])]
 assert [row['ID'] for row in defeat_dialogues] == [304601]
 original = defeat_dialogues[0]

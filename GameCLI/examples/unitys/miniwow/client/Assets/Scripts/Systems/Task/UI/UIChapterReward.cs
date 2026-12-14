@@ -1,0 +1,89 @@
+using System.Collections.Generic;
+using Oathx.Widget;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>Dismisses only the already committed chapter reward presentation.</summary>
+public sealed class ReqChapterRewardClose : UIRequestEvent { }
+
+/// <summary>Shows a single original Common reward popup without replaying the grant.</summary>
+[Config("Assets/Data/Widgets/Task/UIChapterReward.prefab", WidgetLayer.dialog, cacheWidget: false)]
+public sealed class UIChapterReward : UIWidget<VMChapterReward>
+{
+    /// <summary>Borrowed parent visibility and native screenshot ownership.</summary>
+    [SerializeField]
+    private GrowthPopupBackdrop backdrop;
+
+    /// <summary>Framework-owned item prototype and scrolling content.</summary>
+    [SerializeField]
+    private ScrollRect list;
+
+    /// <summary>Restores the exact parent before the page is released.</summary>
+    /// <param name="complete">Framework close continuation.</param>
+    public override void Close(System.Action complete)
+    {
+        backdrop.Release();
+
+        base.Close(complete);
+    }
+
+    /// <summary>Releases the screenshot on immediate close as well as animated dismissal.</summary>
+    public override void Deactive()
+    {
+        backdrop.Release();
+
+        base.Deactive();
+    }
+
+    /// <summary>Projects a committed nonempty item batch once per uncached popup.</summary>
+    /// <param name="rewards">Ordered accepted rewards from the claimed task.</param>
+    /// <param name="previous">Underlying popup with its own canvas, or null for a screen.</param>
+    /// <returns>Whether the original popup accepted the batch.</returns>
+    public bool Invalidate(IReadOnlyList<Config.TaskRewards> rewards, IWidget previous)
+    {
+        if (!vm || rewards.Count == 0)
+            return false;
+
+        var rows = new VList<VMChapterTaskReward>();
+        foreach (var reward in rewards)
+        {
+            rows.Add(UIChapterTaskReward.Create(reward));
+        }
+
+        if (!backdrop.Capture(previous))
+            return false;
+
+        ResizeList(rewards.Count);
+        vm.Rewards = rows;
+
+        return true;
+    }
+
+    /// <summary>Uses the original background click as the sole dismissal intention.</summary>
+    /// <returns>Whether the control was bound.</returns>
+    protected override bool Bind()
+    {
+        vm.CloseClick = Send<ReqChapterRewardClose>;
+
+        return true;
+    }
+
+    /// <summary>Applies the original list bounds and returns scrolling to the first reward.</summary>
+    /// <param name="count">Actual number of accepted items.</param>
+    private void ResizeList(int count)
+    {
+        var viewport = (RectTransform)list.transform;
+        var layout = list.content.GetComponent<GridLayoutGroup>();
+        var bounds = viewport.sizeDelta;
+        var cell = layout.cellSize;
+        int columns = Mathf.FloorToInt(bounds.x / cell.x);
+        int rows = Mathf.CeilToInt((float)count / columns);
+        float height = rows * cell.y;
+        viewport.sizeDelta = new Vector2(count < columns ? count * cell.x : bounds.x,
+            Mathf.Min(height, bounds.y));
+        list.content.sizeDelta = new Vector2(0f, height);
+        list.content.anchoredPosition = Vector2.zero;
+        list.vertical = height > bounds.y;
+        list.StopMovement();
+    }
+}

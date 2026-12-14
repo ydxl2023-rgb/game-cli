@@ -184,8 +184,7 @@ public sealed class HomeHospitalRuntime
     /// <returns>Whether a higher existing owner currently prevents this world projection.</returns>
     private bool IsBusy(HomeEntity home, BlacksmithEntity forge, HospitalVisitSave visit, bool gathering)
     {
-        if (gathering || home.village.CaptureDispatches().Any(hero => hero.heroId == visit.heroId
-            && hero.phase != ExploreDispatchPhase.Home))
+        if (gathering || home.village.IsDispatched(visit.heroId))
             return true;
 
         if (home.village.IsHospitalServing(visit.heroId))

@@ -1,0 +1,499 @@
+{
+  "round": "20261214-085013-round03",
+  "candidate": "e4d73ae1f641ccb6d964cf038d2e62f013f91d4c9732d6dae6c4c88bd94e58ba",
+  "count": 8252,
+  "drift": [],
+  "mirrors": {
+    "typed": true,
+    "completeNamespace": true,
+    "archive": true
+  },
+  "exactTyped": true,
+  "namespace": true,
+  "videos": {
+    "activation": {
+      "files": true,
+      "closed": "closed",
+      "decode": 0,
+      "frames": 300,
+      "ptsError": 0.01691,
+      "events": [
+        [
+          "TaskChapterPlate",
+          "TaskChapterPlate",
+          1.923,
+          true,
+          true
+        ],
+        [
+          "InspectClick",
+          "InspectClick",
+          3.9259,
+          true,
+          true
+        ],
+        [
+          "PreviewClose",
+          "PreviewClose",
+          5.216,
+          true,
+          true
+        ],
+        [
+          "ReceiveClick",
+          "ReceiveClick",
+          5.4316,
+          true,
+          true
+        ],
+        [
+          "CloseClick",
+          "CloseClick",
+          7.2996,
+          true,
+          true
+        ],
+        [
+          "CloseClick",
+          "CloseClick",
+          10.0498,
+          true,
+          true
+        ],
+        [
+          "BackClick",
+          "BackClick",
+          11.9641,
+          true,
+          true
+        ]
+      ]
+    },
+    "level": {
+      "files": true,
+      "closed": "closed",
+      "decode": 0,
+      "frames": 176,
+      "ptsError": 0.01207,
+      "events": [
+        [
+          "LeaderPlate",
+          "LeaderPlate",
+          1.9226,
+          true,
+          true
+        ],
+        [
+          "UpgradeClick",
+          "UpgradeClick",
+          2.095,
+          true,
+          true
+        ],
+        [
+          "ResultCloseClick",
+          "ResultCloseClick",
+          4.6722,
+          true,
+          true
+        ],
+        [
+          "CloseClick",
+          "CloseClick",
+          5.4625,
+          true,
+          true
+        ]
+      ]
+    },
+    "portrait": {
+      "files": true,
+      "closed": "closed",
+      "decode": 0,
+      "frames": 325,
+      "ptsError": 0.01492,
+      "events": [
+        [
+          "TaskChapterPlate",
+          "TaskChapterPlate",
+          1.9258,
+          true,
+          true
+        ],
+        [
+          "JumpClick",
+          "JumpClick",
+          2.8404,
+          true,
+          true
+        ],
+        [
+          "ContinueClick",
+          "ContinueClick",
+          9.4242,
+          true,
+          true
+        ],
+        [
+          "ContinueClick",
+          "ContinueClick",
+          12.806,
+          true,
+          true
+        ]
+      ]
+    },
+    "resume": {
+      "files": true,
+      "closed": "closed",
+      "decode": 0,
+      "frames": 127,
+      "ptsError": 0.01813,
+      "events": [
+        [
+          "ContinueClick",
+          "ContinueClick",
+          3.5925,
+          true,
+          true
+        ]
+      ]
+    }
+  },
+  "steps": {
+    "002-activation-start-tasks.json": {
+      "chapter": 6,
+      "tracked": 60753,
+      "status": "Completed",
+      "pending": null,
+      "groups": null,
+      "balances": {
+        "70001": 17408,
+        "76001": 12,
+        "76002": 10,
+        "30138": 0
+      },
+      "heroes138": 0,
+      "receiptTail": [
+        60651,
+        60644
+      ],
+      "tasks": [
+        {
+          "id": 60325,
+          "progress": 2,
+          "status": 2
+        },
+        {
+          "id": 60432,
+          "progress": 1,
+          "status": 2
+        },
+        {
+          "id": 60330,
+          "progress": 1,
+          "status": 2
+        },
+        {
+          "id": 60435,
+          "progress": 1,
+          "status": 2
+        },
+        {
+          "id": 60753,
+          "progress": 6,
+          "status": 1
+        },
+        {
+          "id": 60756,
+          "progress": 0,
+          "status": 0
+        }
+      ]
+    },
+    "014-activation-activated-tasks.json": {
+      "chapter": 6,
+      "tracked": 60754,
+      "status": "Active",
+      "pending": [],
+      "groups": [],
+      "balances": {
+        "70001": 17418,
+        "76001": 12,
+        "76002": 10,
+        "30138": 0
+      },
+      "heroes138": 1,
+      "receiptTail": [
+        60644,
+        60753
+      ],
+      "tasks": [
+        {
+          "id": 60753,
+          "progress": 6,
+          "status": 2
+        },
+        {
+          "id": 60756,
+          "progress": 0,
+          "status": 0
+        },
+        {
+          "id": 60325,
+          "progress": 2,
+          "status": 2
+        },
+        {
+          "id": 60432,
+          "progress": 1,
+          "status": 2
+        },
+        {
+          "id": 60330,
+          "progress": 1,
+          "status": 2
+        },
+        {
+          "id": 60435,
+          "progress": 1,
+          "status": 2
+        }
+      ]
+    },
+    "021-activation-after-tasks.json": {
+      "chapter": 6,
+      "tracked": 60754,
+      "status": "Active",
+      "pending": [],
+      "groups": [],
+      "balances": {
+        "70001": 17418,
+        "76001": 12,
+        "76002": 10,
+        "30138": 0
+      },
+      "heroes138": 1,
+      "receiptTail": [
+        60644,
+        60753
+      ],
+      "tasks": [
+        {
+          "id": 60753,
+          "progress": 6,
+          "status": 2
+        },
+        {
+          "id": 60756,
+          "progress": 0,
+          "status": 0
+        },
+        {
+          "id": 60325,
+          "progress": 2,
+          "status": 2
+        },
+        {
+          "id": 60432,
+          "progress": 1,
+          "status": 2
+        },
+        {
+          "id": 60330,
+          "progress": 1,
+          "status": 2
+        },
+        {
+          "id": 60435,
+          "progress": 1,
+          "status": 2
+        }
+      ]
+    },
+    "029-portrait-confirmation-tasks.json": {
+      "chapter": 4,
+      "tracked": 60432,
+      "status": "Completed",
+      "pending": [],
+      "groups": [],
+      "balances": {
+        "70001": 19910,
+        "76001": 0,
+        "76002": 10,
+        "30138": 0
+      },
+      "heroes138": 0,
+      "receiptTail": [
+        60329,
+        10010
+      ],
+      "tasks": [
+        {
+          "id": 60432,
+          "progress": 1,
+          "status": 1
+        },
+        {
+          "id": 60330,
+          "progress": 0,
+          "status": 0
+        },
+        {
+          "id": 60435,
+          "progress": 0,
+          "status": 0
+        },
+        {
+          "id": 60325,
+          "progress": 2,
+          "status": 2
+        }
+      ]
+    },
+    "031-interruption-start-tasks.json": {
+      "chapter": 3,
+      "tracked": 60325,
+      "status": "Active",
+      "pending": null,
+      "groups": null,
+      "balances": {
+        "70001": 21210,
+        "76001": 0,
+        "76002": 0,
+        "30138": 0
+      },
+      "heroes138": 0,
+      "receiptTail": [
+        60220,
+        60321
+      ],
+      "tasks": [
+        {
+          "id": 60325,
+          "progress": 1,
+          "status": 0
+        }
+      ]
+    },
+    "035-interruption-upgrade-tasks.json": {
+      "chapter": 3,
+      "tracked": 60325,
+      "status": "Completed",
+      "pending": [
+        60325
+      ],
+      "groups": [],
+      "balances": {
+        "70001": 20110,
+        "76001": 0,
+        "76002": 0,
+        "30138": 0
+      },
+      "heroes138": 0,
+      "receiptTail": [
+        60220,
+        60321
+      ],
+      "tasks": [
+        {
+          "id": 60325,
+          "progress": 2,
+          "status": 1
+        }
+      ]
+    },
+    "039-interruption-interrupted-tasks.json": {
+      "chapter": 3,
+      "tracked": 60325,
+      "status": "Completed",
+      "pending": [
+        60325
+      ],
+      "groups": [],
+      "balances": {
+        "70001": 20110,
+        "76001": 0,
+        "76002": 0,
+        "30138": 0
+      },
+      "heroes138": 0,
+      "receiptTail": [
+        60220,
+        60321
+      ],
+      "tasks": [
+        {
+          "id": 60325,
+          "progress": 2,
+          "status": 1
+        }
+      ]
+    },
+    "043-interruption-dialogue-tasks.json": {
+      "chapter": 3,
+      "tracked": 60325,
+      "status": "Completed",
+      "pending": [],
+      "groups": [
+        8026
+      ],
+      "balances": {
+        "70001": 20110,
+        "76001": 0,
+        "76002": 0,
+        "30138": 0
+      },
+      "heroes138": 0,
+      "receiptTail": [
+        60220,
+        60321
+      ],
+      "tasks": [
+        {
+          "id": 60325,
+          "progress": 2,
+          "status": 1
+        }
+      ]
+    },
+    "045-interruption-restart-tasks.json": {
+      "chapter": 3,
+      "tracked": 60325,
+      "status": "Completed",
+      "pending": [],
+      "groups": [
+        8026
+      ],
+      "balances": {
+        "70001": 20110,
+        "76001": 0,
+        "76002": 0,
+        "30138": 0
+      },
+      "heroes138": 0,
+      "receiptTail": [
+        60220,
+        60321
+      ],
+      "tasks": [
+        {
+          "id": 60325,
+          "progress": 2,
+          "status": 1
+        }
+      ]
+    }
+  },
+  "assets": {
+    "Assets/Data/Widgets/Recruit/FullBody/conversation_brother_1.png": true,
+    "Assets/Data/Widgets/Recruit/FullBody/conversation_doghouse_1.png": true,
+    "Assets/Data/Widgets/Recruit/FullBody/conversation_hero_20033.png": true,
+    "Assets/Data/Widgets/Recruit/Images/hub_bg_28.png": true,
+    "Assets/Data/Widgets/Recruit/FullBody/conversation_hero_20029.png": true,
+    "Assets/Data/Widgets/Recruit/FullBody/conversation_priest.png": true,
+    "Assets/Data/Widgets/Recruit/FullBody/conversation_hero_20025.png": true,
+    "Assets/Data/Widgets/Recruit/FullBody/conversation_forgingtable.png": true,
+    "Assets/Data/Widgets/Recruit/FullBody/conversation_hotel.png": true
+  }
+}

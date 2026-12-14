@@ -20,6 +20,12 @@ public sealed class TaskCollectionEntity : XEntity
     /// <summary>Task order copied from the current chapter definition.</summary>
     private readonly List<int> chapterTasks = new List<int>();
 
+    /// <summary>Groups acknowledged after the original NeedSave action succeeded.</summary>
+    private readonly HashSet<int> guideGroups = new HashSet<int>();
+
+    /// <summary>Task completions still awaiting their configured dialogue.</summary>
+    private readonly List<int> pendingDialogues = new List<int>();
+
     /// <summary>The current chapter, or zero before the first chapter is issued.</summary>
     public int chapterId
     { get; private set; }
@@ -32,24 +38,83 @@ public sealed class TaskCollectionEntity : XEntity
 
         string json = PlayerPrefs.GetString(storageKey);
         var saved = JsonConvert.DeserializeObject<TaskCollectionSave>(json);
-        OpenChapter(saved.chapterId);
-        foreach (var receipt in saved.tasks)
-        {
-            Dispatch(receipt.id);
-            tasks[receipt.id].Restore(receipt.progress, receipt.status, receipt.forgeBaseline, receipt.forgeCarry);
-        }
+        RestoreSnapshot(saved);
+    }
+
+    /// <summary>Rejects stale page actions after the chapter changes.</summary>
+    /// <param name="taskId">Issued identity bound to the clicked row.</param>
+    /// <returns>Whether this row still belongs to the active chapter.</returns>
+    public bool IsChapterTask(int taskId)
+    {
+        return chapterTasks.Contains(taskId);
+    }
+
+    /// <summary>Returns the original chapter list in reward, active and claimed order.</summary>
+    /// <returns>Stable order within each status follows the chapter array.</returns>
+    public IReadOnlyList<TaskEntity> GetChapterTasks()
+    {
+        return chapterTasks.Select(id => tasks[id]).OrderBy(task =>
+            task.status == TaskStatus.Completed ? 0 : task.status == TaskStatus.Active ? 1 : 2).ToArray();
+    }
+
+    /// <summary>Tests a durable group acknowledgement without starting presentation.</summary>
+    /// <param name="groupId">Original guide group.</param>
+    /// <returns>Whether the group has finished.</returns>
+    public bool HasGuideGroup(int groupId)
+    {
+        return guideGroups.Contains(groupId);
+    }
+
+    /// <summary>Commits the group and retires its pending requests in one task save.</summary>
+    /// <param name="groupId">Group of the successful checkpoint action.</param>
+    public void SaveGuideGroup(int groupId)
+    {
+        if (!guideGroups.Add(groupId))
+            return;
+
+        pendingDialogues.RemoveAll(id =>
+            Excel.taskGuideConfig[Excel.taskConfig[id].GuideConversationID].GroupID == groupId);
+        Save();
+    }
+
+    /// <summary>Schedules only newly completed chapter tasks with a real guide.</summary>
+    /// <param name="task">Task whose status just changed.</param>
+    /// <returns>Whether the caller should start its delay clock.</returns>
+    public bool QueueDialogue(TaskEntity task)
+    {
+        var row = task.configuration;
+        if (task.status != TaskStatus.Completed || !chapterTasks.Contains(row.ID)
+            || !Excel.taskGuideConfig.TryGetValue(row.GuideConversationID, out var guide)
+            || HasGuideGroup(guide.GroupID) || pendingDialogues.Contains(row.ID))
+            return false;
+
+        pendingDialogues.Add(row.ID);
+
+        return true;
+    }
+
+    /// <summary>Reads outstanding presentations without exposing a mutable collection.</summary>
+    /// <returns>Task identities in completion order.</returns>
+    public IReadOnlyList<int> GetPendingDialogues()
+    {
+        return pendingDialogues.ToArray();
     }
 
     /// <summary>Persists completed task transactions, including claim receipts.</summary>
     public void Save()
     {
-        var saved = new TaskCollectionSave { chapterId = chapterId };
+        var saved = new TaskCollectionSave {
+            chapterId = chapterId,
+            guideGroups = guideGroups,
+            pendingDialogues = pendingDialogues
+        };
+
         foreach (var task in tasks.Values)
         {
             saved.tasks.Add(new TaskReceipt {
                 id = task.configuration.ID,
                 progress = task.progress,
-                status = task.status,
+                status = task.status == TaskStatus.Claiming ? TaskStatus.Completed : task.status,
                 forgeBaseline = task.forgeBaseline,
                 forgeCarry = task.forgeCarry
             });
@@ -71,7 +136,7 @@ public sealed class TaskCollectionEntity : XEntity
                 || task.configuration.TaskConditionType != ETaskConditionType.ForgeAnyEquipment)
                 continue;
 
-            total ??= village.Snapshot().blacksmith.forged.Values.Sum();
+            total ??= village.CaptureEquipment().forged.Values.Sum();
             task.ActivateForge(total.Value);
         }
 
@@ -92,11 +157,23 @@ public sealed class TaskCollectionEntity : XEntity
         }
 
         var chapter = Excel.taskChapterConfig[id];
+        var settings = Excel.taskSettingConfig[TaskConfigurationIds.settings];
+        bool transferring = chapterTasks.Contains(settings.CapabilityRequiredTaskID)
+            && Excel.taskChapterConfig[chapterId].NextChapterID == id;
+        var issued = new HashSet<int>();
         var candidates = new Dictionary<int, TaskEntity>();
         foreach (int taskId in chapter.TaskIDs)
         {
+            if (!issued.Add(taskId))
+                throw new InvalidOperationException("Repeated task in chapter: " + taskId);
+
             if (tasks.ContainsKey(taskId))
+            {
+                if (transferring && !chapterTasks.Contains(taskId) && settings.CapabilityTaskIDs.Contains(taskId))
+                    continue;
+
                 throw new InvalidOperationException("A chapter cannot reissue a claimed task: " + taskId);
+            }
 
             candidates.Add(taskId, new TaskEntity(Excel.taskConfig[taskId]));
         }
@@ -127,7 +204,9 @@ public sealed class TaskCollectionEntity : XEntity
     /// <returns>Whether at least one previously unissued task was added.</returns>
     public bool DispatchCapabilities(Config.TaskSetting settings)
     {
-        if (!IsClaimed(settings.CapabilityRequiredTaskID))
+        if (!chapterTasks.Contains(settings.CapabilityRequiredTaskID)
+            || Excel.taskChapterConfig[chapterId].NextChapterID != 0
+            || !IsClaimed(settings.CapabilityRequiredTaskID))
             return false;
 
         bool changed = false;
@@ -174,21 +253,16 @@ public sealed class TaskCollectionEntity : XEntity
         var settings = Excel.taskSettingConfig[TaskConfigurationIds.settings];
         foreach (int id in settings.CapabilityTaskIDs)
         {
-            if (tasks.TryGetValue(id, out var representative)
+            if (!chapterTasks.Contains(id) && tasks.TryGetValue(id, out var representative)
                 && representative.status != TaskStatus.Claimed)
                 return representative;
         }
 
-        TaskEntity sideReward = null;
         foreach (var task in tasks.Values)
         {
-            if (task.status == TaskStatus.Completed && !chapterTasks.Contains(task.configuration.ID)
-                && (sideReward == null || task.configuration.ID < sideReward.configuration.ID))
-                sideReward = task;
+            if (task.status == TaskStatus.Completed && !chapterTasks.Contains(task.configuration.ID))
+                return task;
         }
-
-        if (sideReward != null)
-            return sideReward;
 
         foreach (int id in chapterTasks)
         {
@@ -234,17 +308,92 @@ public sealed class TaskCollectionEntity : XEntity
         foreach (TaskEntity task in tasks.Values)
             task.Destroy();
 
+        pendingDialogues.Clear();
+        guideGroups.Clear();
         tasks.Clear();
         chapterTasks.Clear();
         chapterId = 0;
 
         base.Destroy();
     }
+
+    /// <summary>Checks all receipts before exposing a new chapter to the running systems.</summary>
+    /// <param name="saved">Original deserialized record, including legacy optional fields.</param>
+    internal void RestoreSnapshot(TaskCollectionSave saved)
+    {
+        if (chapterId != 0 || tasks.Count != 0)
+            throw new InvalidOperationException("Cannot restore over an active task collection.");
+        if (saved?.tasks == null || saved.guideGroups == null || saved.pendingDialogues == null)
+            throw new InvalidOperationException("Incomplete task archive.");
+
+        var chapter = Excel.taskChapterConfig[saved.chapterId];
+        var restored = new Dictionary<int, TaskEntity>();
+        foreach (var receipt in saved.tasks)
+        {
+            var task = new TaskEntity(Excel.taskConfig[receipt.id]);
+            task.Restore(receipt.progress, receipt.status, receipt.forgeBaseline, receipt.forgeCarry);
+            restored.Add(receipt.id, task);
+        }
+
+        var pending = new HashSet<int>();
+        foreach (int id in saved.pendingDialogues)
+        {
+            if (!restored.TryGetValue(id, out var task) || task.status == TaskStatus.Active
+                || !Excel.taskGuideConfig.TryGetValue(task.configuration.GuideConversationID, out var guide)
+                || !guide.NeedSave || !pending.Add(id) || saved.guideGroups.Contains(guide.GroupID))
+                throw new InvalidOperationException("Invalid pending task dialogue: " + id);
+        }
+
+        var ordered = new Dictionary<int, TaskEntity>();
+        foreach (int id in chapter.TaskIDs)
+            ordered.Add(id, restored.TryGetValue(id, out var task) ? task : new TaskEntity(Excel.taskConfig[id]));
+
+        foreach (var pair in restored)
+        {
+            if (!ordered.ContainsKey(pair.Key))
+                ordered.Add(pair.Key, pair.Value);
+        }
+
+        foreach (var pair in ordered)
+            tasks.Add(pair.Key, pair.Value);
+
+        chapterId = saved.chapterId;
+        chapterTasks.AddRange(chapter.TaskIDs);
+        guideGroups.UnionWith(saved.guideGroups);
+        pendingDialogues.AddRange(saved.pendingDialogues);
+    }
+
+    /// <summary>Finishes acknowledgements interrupted after the economic receipt became durable.</summary>
+    /// <param name="village">Restored economy that owns committed reward identities.</param>
+    /// <returns>Whether the caller must persist a repaired task record.</returns>
+    internal bool ReconcileRewards(HomeVillageEntity village)
+    {
+        bool recovered = false;
+        foreach (var task in tasks.Values)
+        {
+            if (task.status == TaskStatus.Completed && village.HasTaskReceipt(task.configuration.ID))
+                recovered |= task.Claim(village) == TaskClaimResult.Claimed;
+        }
+
+        if (recovered)
+        {
+            AdvanceCompletedChapter();
+            DispatchCapabilities(Excel.taskSettingConfig[TaskConfigurationIds.settings]);
+        }
+
+        return recovered;
+    }
 }
 
 /// <summary>Local task collection persistence payload.</summary>
 public sealed class TaskCollectionSave
 {
+    /// <summary>Successful guide checkpoints. Legacy saves have no implied completions.</summary>
+    public HashSet<int> guideGroups { get; set; } = new HashSet<int>();
+
+    /// <summary>Interrupted dialogue requests retained across a claim or chapter change.</summary>
+    public List<int> pendingDialogues { get; set; } = new List<int>();
+
     /// <summary>The selected chapter.</summary>
     public int chapterId { get; set; }
 

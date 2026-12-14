@@ -37,6 +37,9 @@ public sealed class HomeInnRuntime
     public HomeInnRuntime(HomeScene context)
     {
         scene = context;
+        var view = scene.GetInnView();
+        if (view)
+            view.BindPurchaseFeedback(scene.GetPurchaseView());
     }
 
     /// <summary>Stops retired inn routes before another Home action installs its movement.</summary>
@@ -71,8 +74,7 @@ public sealed class HomeInnRuntime
                 continue;
 
             bool serving = home.village.IsInnServing(visit.heroId);
-            bool busy = gathering || home.village.CaptureDispatches().Any(hero => hero.heroId == visit.heroId
-                && hero.phase != ExploreDispatchPhase.Home);
+            bool busy = gathering || home.village.IsDispatched(visit.heroId);
             if (!serving)
                 busy |= forge.HasPurchase(visit.heroId)
                     || home.village.CapturePendingTaxes().Any(entry => entry.heroId == visit.heroId)

@@ -81,6 +81,12 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
     /// <summary>Success feedback continues independently after the purchasing route is removed.</summary>
     private readonly Dictionary<int, ResultVisual> results = new Dictionary<int, ResultVisual>();
 
+    /// <summary>Projected rectangles of visible sale artwork, including children outside the original root.</summary>
+    private readonly List<Rect> resultRects = new List<Rect>();
+
+    /// <summary>Reusable geometry buffer for the current bubble's images and labels.</summary>
+    private readonly List<Graphic> graphics = new List<Graphic>();
+
     /// <summary>Original static equipment presentation copied from the reviewed source configuration.</summary>
     [Serializable]
     private sealed class EquipmentVisual
@@ -250,9 +256,31 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
         Place((RectTransform)attributes.transform, visual.hero.position + Vector3.up * 2.4f);
     }
 
+    /// <summary>Checks even temporarily hidden speech against the current attribute or equipment artwork.</summary>
+    /// <param name="speech">Projected waiting caption on the same overlay canvas.</param>
+    /// <returns>Whether a visible sale graphic intersects a waiting graphic.</returns>
+    public bool OverlapsResult(HomeEquipmentPurchaseCaption speech)
+    {
+        if (resultRects.Count == 0)
+            return false;
+
+        speech.GetComponentsInChildren(true, graphics);
+        foreach (var graphic in graphics)
+        {
+            Rect rect = OverlayRect(graphic.rectTransform);
+            foreach (var result in resultRects)
+                if (rect.Overlaps(result, true))
+                    return true;
+        }
+
+        return false;
+    }
+
     /// <summary>Releases all effects when the existing Home owner is detached.</summary>
     public void Clear()
     {
+        resultRects.Clear();
+        graphics.Clear();
         foreach (var visual in visuals.Values)
         {
             visual.root.gameObject.SetActive(false);
@@ -324,9 +352,23 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
         return visual;
     }
 
+    /// <summary>Measures an axis-aligned overlay graphic after its authored scale and pivot are applied.</summary>
+    /// <param name="target">Actual graphic rectangle in the shared overlay.</param>
+    /// <returns>Opposite corners in overlay space, including mirrored images.</returns>
+    private static Rect OverlayRect(RectTransform target)
+    {
+        Rect rect = target.rect;
+        Vector3 min = target.TransformPoint(rect.min);
+        Vector3 max = target.TransformPoint(rect.max);
+
+        return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+    }
+
     /// <summary>Follows the existing hero during the complete original successful-feedback lifetime.</summary>
     private void LateUpdate()
     {
+        graphics.Clear();
+        resultRects.Clear();
         var finished = new List<int>();
         foreach (var entry in results)
         {
@@ -344,6 +386,11 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
             Vector3 point = visual.hero.position + Vector3.up * 2.4f;
             Place((RectTransform)visual.attributes.transform, point);
             Place((RectTransform)visual.equipment.transform, point);
+            var active = attributesVisible ? visual.attributes.transform : visual.equipment.transform;
+            active.GetComponentsInChildren(false, graphics);
+            foreach (var graphic in graphics)
+                if (graphic.isActiveAndEnabled)
+                    resultRects.Add(OverlayRect(graphic.rectTransform));
         }
         foreach (int heroId in finished)
             RemoveResult(heroId);

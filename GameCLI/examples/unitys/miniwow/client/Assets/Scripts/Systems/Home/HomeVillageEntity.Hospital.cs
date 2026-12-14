@@ -54,7 +54,7 @@ public sealed partial class HomeVillageEntity
         bool firstTreatment, out int producedProductId)
     {
         producedProductId = 0;
-        var next = Snapshot();
+        var next = ActivityCandidate();
         if (!hospital.Advance(next, this, tasks, DateTime.UtcNow.Ticks, busyHeroes, paused,
             firstTreatment, out int productId))
             return false;
@@ -72,7 +72,7 @@ public sealed partial class HomeVillageEntity
     /// <returns>Whether the route advanced or a treatment was atomically paid.</returns>
     public bool ArriveHospital(HospitalEntity hospital, TaskCollectionEntity tasks, HospitalHeroArrived arrival)
     {
-        var next = Snapshot();
+        var next = ActivityCandidate();
         if (!hospital.Arrive(next, this, tasks, arrival, DateTime.UtcNow.Ticks))
             return false;
 
@@ -91,7 +91,7 @@ public sealed partial class HomeVillageEntity
         if (buildings.Level(hospital.buildingId) <= 0 || !buildings.IsAvailable(hospital.buildingId, tasks))
             return false;
 
-        var next = Snapshot();
+        var next = ActivityCandidate();
         if (!hospital.SetAutomatic(next, enabled))
             return false;
 
@@ -107,7 +107,7 @@ public sealed partial class HomeVillageEntity
         if (state.hospital.workId == null)
             return false;
 
-        var next = Snapshot();
+        var next = ActivityCandidate();
         next.hospital.workId = null;
         next.hospital.workProductId = 0;
         next.hospital.workEndTicks = 0;
@@ -123,7 +123,7 @@ public sealed partial class HomeVillageEntity
     /// <returns>Whether unpaid ownership changed.</returns>
     public bool CancelHospital(HospitalEntity hospital, int heroId)
     {
-        var next = Snapshot();
+        var next = ActivityCandidate();
         if (!hospital.Cancel(next, heroId))
             return false;
 
@@ -137,7 +137,7 @@ public sealed partial class HomeVillageEntity
     /// <returns>Whether unpaid visits changed; paid services retain their deadline and receipt.</returns>
     public bool ReleaseUnpaidHospital(HospitalEntity hospital)
     {
-        var next = Snapshot();
+        var next = ActivityCandidate();
         if (!hospital.ReleaseUnpaid(next))
             return false;
 
@@ -157,7 +157,7 @@ public sealed partial class HomeVillageEntity
     public bool ExecuteHospital(HospitalEntity hospital, HospitalAction action, TaskCollectionEntity tasks,
         int productId = 0, int heroId = 0, bool firstTreatment = false)
     {
-        var next = Snapshot();
+        var next = ActivityCandidate();
         if (!hospital.Execute(action, next, this, tasks, productId, heroId, firstTreatment))
             return false;
 

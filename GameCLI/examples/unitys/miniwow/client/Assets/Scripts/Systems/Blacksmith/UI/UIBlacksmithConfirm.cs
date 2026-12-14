@@ -7,6 +7,10 @@ using UnityEngine.UI;
 [Config("Assets/Data/Widgets/Blacksmith/UIBlacksmithConfirm.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public sealed class UIBlacksmithConfirm : UIWidget<VMBlacksmithConfirm>
 {
+    /// <summary>Original forge button, disabled for sale confirmation.</summary>
+    [SerializeField]
+    private TaskGuideTarget guideTarget;
+
     /// <summary>Read-only recipe card layered above this confirmation.</summary>
     [SerializeField]
     private UIForgePreview equipmentPreview;
@@ -63,8 +67,9 @@ public sealed class UIBlacksmithConfirm : UIWidget<VMBlacksmithConfirm>
         vm.PopupTitle = CommonText.Get(action == BlacksmithAction.Forge
             ? Config.Excel.TEXT_BLACKSMITH_FORGE : Config.Excel.TEXT_BLACKSMITH_SELL);
         vm.ForgeVisible = action == BlacksmithAction.Forge;
+        guideTarget.Select(action == BlacksmithAction.Forge);
         vm.SaleVisible = action == BlacksmithAction.Sell;
-        var saved = village.Snapshot();
+        var saved = village.CaptureActivity();
         int recipeId = action == BlacksmithAction.Forge ? forge.selectedRecipe
             : saved.blacksmith.shelf.Single(item => item.id == forge.selectedEquipment).recipeId;
         var recipe = Config.Excel.blacksmithRecipeConfig[recipeId];

@@ -16,10 +16,13 @@ public static class TaskConfigurationIds
 }
 
 /// <summary>Coordinates task requests, entity rules and owned guide presentation through events.</summary>
-public sealed class TaskSystem : RuntimeSystem
+public sealed partial class TaskSystem : RuntimeSystem
 {
     /// <summary>Completions received before the announcement widget is ready.</summary>
     private readonly Queue<int> announcements = new Queue<int>();
+
+    /// <summary>Session deadlines for outstanding completion guides, independent of reward claims.</summary>
+    private readonly List<(int guideId, float due)> dialogues = new List<(int, float)>();
 
     /// <summary>Presentation execution owned by this installed system.</summary>
     private TaskGuideRunner guides;
@@ -37,6 +40,13 @@ public sealed class TaskSystem : RuntimeSystem
     /// <returns>Whether task installation succeeded.</returns>
     public override bool OnActive()
     {
+        Subscribe<ReqChapterTaskOpen>(OnChapterTaskOpen);
+        Subscribe<ReqChapterTaskClose>(OnChapterTaskClose);
+        Subscribe<ReqChapterTaskJump>(OnChapterTaskJump);
+        Subscribe<ReqChapterTaskClaim>(OnChapterTaskClaim);
+        Subscribe<ReqChapterRewardClose>(OnChapterRewardClose);
+        Subscribe<TaskChanged>(OnChapterTaskChanged);
+        Subscribe<HomeSessionClosing>(OnHomeClosing);
         Subscribe<TaskDispatchRequested>(OnDispatch);
         Subscribe<TaskChapterRequested>(OnChapter);
         Subscribe<TaskProgressReported>(OnProgress);
@@ -78,7 +88,8 @@ public sealed class TaskSystem : RuntimeSystem
             collection.Save();
 
         UISystem.GetSingleton().OpenWidget<UITaskFinish>(OnAnnouncementsOpened);
-        guides = new TaskGuideRunner(Config.Excel.taskGuideConfig);
+        guides = new TaskGuideRunner(Config.Excel.taskGuideConfig,
+            collection.HasGuideGroup, collection.SaveGuideGroup);
         guideClock = XCoroutine.Run(UpdateGuides());
 
         return true;
@@ -93,7 +104,9 @@ public sealed class TaskSystem : RuntimeSystem
             guideClock = null;
         }
 
+        CloseChapter();
         announcements.Clear();
+        dialogues.Clear();
         System.Type[] widgets = { typeof(UITaskFinish) };
         UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
         guides?.Clear();
@@ -128,6 +141,8 @@ public sealed class TaskSystem : RuntimeSystem
             try
             {
                 guides.Tick(Time.deltaTime);
+                if (guides.nodeId == 0 && dialogues.Count > 0 && rewards != null)
+                    StartDueDialogue();
             }
             catch (System.Exception exception)
             {
@@ -167,13 +182,24 @@ public sealed class TaskSystem : RuntimeSystem
     private void OnProgress(TaskProgressReported message)
     {
         var collection = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-        bool changed = false;
+        List<TaskEntity> changed = null;
         foreach (var task in collection.GetTasks())
         {
             if (!task.Apply(message))
                 continue;
 
-            changed = true;
+            changed ??= new List<TaskEntity>();
+            changed.Add(task);
+            if (collection.QueueDialogue(task))
+                ScheduleDialogue(task.configuration);
+        }
+
+        if (changed == null)
+            return;
+
+        collection.Save();
+        foreach (var task in changed)
+        {
             if (task.status == TaskStatus.Completed)
             {
                 var ui = UISystem.GetSingleton();
@@ -194,9 +220,6 @@ public sealed class TaskSystem : RuntimeSystem
 
             XPluginUtility.PostEvent(new TaskChanged { taskId = task.configuration.ID });
         }
-
-        if (changed)
-            collection.Save();
     }
 
     /// <summary>Runs the entity-owned reward transaction and reports its actual outcome.</summary>
@@ -219,10 +242,16 @@ public sealed class TaskSystem : RuntimeSystem
 
         if (issued)
             SaveIssuedTasks(collection);
-        else
+        else if (result == TaskClaimResult.Claimed)
             collection.Save();
 
-        XPluginUtility.PostEvent(new TaskClaimed { taskId = message.taskId, result = result });
+        XPluginUtility.PostEvent(new TaskClaimed {
+            taskId = message.taskId,
+            result = result,
+            fromChapter = message.fromChapter
+        });
+        if (message.fromChapter && result == TaskClaimResult.Claimed && task.configuration.Rewards.Count > 0)
+            ShowChapterReward(task.configuration);
         if (result == TaskClaimResult.Claimed)
             XPluginUtility.PostEvent(new TaskChanged { taskId = message.taskId });
     }
@@ -231,14 +260,51 @@ public sealed class TaskSystem : RuntimeSystem
     /// <param name="message">The integration registration.</param>
     private void OnRewardsRegistered(TaskRewardsRegistered message)
     {
+        dialogues.Clear();
         rewards = message.receiver;
         if (rewards is HomeVillageEntity village)
         {
             var collection = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-            if (collection.ActivateForgeTasks(village))
+            foreach (int id in collection.GetPendingDialogues())
+                ScheduleDialogue(Config.Excel.taskConfig[id]);
+
+            bool recovered = collection.ReconcileRewards(village);
+            if (collection.ActivateForgeTasks(village) || recovered)
                 collection.Save();
 
+            if (recovered)
+                XPluginUtility.PostEvent(new TaskChanged());
+
             VillageTaskObservations.ReportEquipment(village);
+        }
+    }
+
+    /// <summary>Converts the original completion delay from milliseconds to session time.</summary>
+    /// <param name="row">Newly completed or interrupted task.</param>
+    private void ScheduleDialogue(Config.Task row)
+    {
+        dialogues.Add((row.GuideConversationID, Time.time + row.GuideConversationDelayTime / 1000f));
+    }
+
+    /// <summary>Starts one due presentation. Cancellation leaves its durable request for the next session.</summary>
+    private void StartDueDialogue()
+    {
+        for (int i = 0; i < dialogues.Count; i++)
+        {
+            var request = dialogues[i];
+            if (request.due > Time.time)
+                continue;
+
+            var availability = new TaskDialogueAvailabilityRequested();
+            XPluginUtility.FireEvent(availability);
+            if (!availability.available || !availability.homeAvailable)
+                return;
+
+            dialogues.RemoveAt(i);
+            if (guides.Start(request.guideId))
+                guidedTaskId = 0;
+
+            return;
         }
     }
 
@@ -264,8 +330,8 @@ public sealed class TaskSystem : RuntimeSystem
         if (task.status != TaskStatus.Active)
             return;
 
-        guides.Start(task.configuration.GuideID);
-        guidedTaskId = message.taskId;
+        if (guides.Start(task.configuration.GuideID))
+            guidedTaskId = guides.nodeId == 0 ? 0 : message.taskId;
     }
 
     /// <summary>Cancels the selected guide without changing task progress.</summary>
@@ -280,8 +346,8 @@ public sealed class TaskSystem : RuntimeSystem
     /// <param name="message">Configured feature guide identity.</param>
     private void OnContextGuide(ContextGuideRequested message)
     {
-        guidedTaskId = 0;
-        guides.Start(message.guideId, message.sourceItemId);
+        if (guides.Start(message.guideId, message.sourceItemId))
+            guidedTaskId = 0;
     }
 
     /// <summary>Rechecks a condition following a business state change.</summary>

@@ -29,6 +29,10 @@ public sealed partial class UIBlacksmith
     /// <summary>Equipment instance currently inspected.</summary>
     private long detailId;
 
+    /// <summary>Original single-result deal target, excluded from shelf inspection.</summary>
+    [UnityEngine.SerializeField]
+    private TaskGuideTarget resultGuide;
+
     /// <summary>Current displayed lock state.</summary>
     private bool protectedItem;
 
@@ -69,6 +73,7 @@ public sealed partial class UIBlacksmith
     public void ShowDetail(BlacksmithEquipment item)
     {
         detailId = item.id;
+        resultGuide.Select(finishedItems?.Length == 1 && finishedItems[0].id == item.id && forgeFinish.activeSelf);
         protectedItem = item.locked;
         var recipe = Excel.blacksmithRecipeConfig[item.recipeId];
         detailHeading.color = qualityColors[recipe.Quality];

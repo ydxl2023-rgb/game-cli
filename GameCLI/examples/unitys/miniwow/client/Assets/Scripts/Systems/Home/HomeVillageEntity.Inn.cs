@@ -52,10 +52,11 @@ public sealed partial class HomeVillageEntity
         out int producedProductId)
     {
         producedProductId = 0;
-        if (!inn.Advance(state, this, tasks, DateTime.UtcNow.Ticks, busyHeroes, paused, out int productId))
+        var next = ActivityCandidate();
+        if (!inn.Advance(next, this, tasks, DateTime.UtcNow.Ticks, busyHeroes, paused, out int productId))
             return false;
 
-        Commit(state);
+        Commit(next);
         producedProductId = productId;
 
         return true;
@@ -68,7 +69,7 @@ public sealed partial class HomeVillageEntity
     /// <returns>Whether the route advanced or a meal was atomically paid.</returns>
     public bool ArriveInn(InnEntity inn, TaskCollectionEntity tasks, InnHeroArrived arrival)
     {
-        var next = Snapshot();
+        var next = ActivityCandidate();
         if (!inn.Arrive(next, this, tasks, arrival, DateTime.UtcNow.Ticks))
             return false;
 
@@ -87,7 +88,7 @@ public sealed partial class HomeVillageEntity
         if (buildings.Level(inn.buildingId) <= 0 || !buildings.IsAvailable(inn.buildingId, tasks))
             return false;
 
-        var next = Snapshot();
+        var next = ActivityCandidate();
         if (!inn.SetAutomatic(next, enabled))
             return false;
 
@@ -103,7 +104,7 @@ public sealed partial class HomeVillageEntity
         if (state.inn.workId == null)
             return false;
 
-        var next = Snapshot();
+        var next = ActivityCandidate();
         next.inn.workId = null;
         next.inn.workProductId = 0;
         next.inn.workEndTicks = 0;
@@ -119,7 +120,7 @@ public sealed partial class HomeVillageEntity
     /// <returns>Whether unpaid ownership changed.</returns>
     public bool CancelInn(InnEntity inn, int heroId)
     {
-        var next = Snapshot();
+        var next = ActivityCandidate();
         if (!inn.Cancel(next, heroId))
             return false;
 
@@ -140,7 +141,7 @@ public sealed partial class HomeVillageEntity
             || !buildings.IsAvailable(60017, tasks))
             return false;
 
-        var next = Snapshot();
+        var next = ActivityCandidate();
         next.innRevenue -= amount;
         next.inn.collectionReceipts.Add(receiptId, amount);
         Add(next, configuration.GoldID, amount);

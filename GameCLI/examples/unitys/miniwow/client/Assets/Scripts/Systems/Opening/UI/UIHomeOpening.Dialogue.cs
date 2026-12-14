@@ -44,12 +44,7 @@ public sealed partial class UIHomeOpening
     /// <returns>Owned text presentation operation.</returns>
     private IEnumerator RevealText()
     {
-        for (int count = 1; count <= fullText.Length; count++)
-        {
-            vm.Dialogue = fullText.Substring(0, count);
-
-            yield return new WaitForSecondsRealtime(characterInterval);
-        }
+        yield return ConversationReveal.Play(fullText, characterInterval, text => vm.Dialogue = text);
 
         dialogueArrow.SetActive(true);
         typing = null;

@@ -1,0 +1,97 @@
+{
+  "sheets": [
+    {
+      "file": "propRecruit.xlsx",
+      "sheet": "RecruitStep",
+      "fields": [],
+      "rows": [
+        {
+          "ID": 61082,
+          "Kind": 1,
+          "BuildingID": 60016,
+          "RequiredTaskID": 60980,
+          "DialogueGroupID": 3039,
+          "HeroID": 0,
+          "CostItemID": 0,
+          "CostCount": 0,
+          "AutoClaim": 0,
+          "RequiredBuildingLevel": 1
+        },
+        {
+          "ID": 61088,
+          "Kind": 1,
+          "BuildingID": 60003,
+          "RequiredTaskID": 60859,
+          "DialogueGroupID": 3040,
+          "HeroID": 0,
+          "CostItemID": 0,
+          "CostCount": 0,
+          "AutoClaim": 0,
+          "RequiredBuildingLevel": 1
+        }
+      ]
+    },
+    {
+      "file": "propRecruit.xlsx",
+      "sheet": "RecruitDialogue",
+      "fields": [],
+      "rows": [
+        {
+          "ID": 3039001,
+          "GroupID": 3039,
+          "SpeakerTextID": 16078002,
+          "ContentTextID": 16078003,
+          "PortraitPath": "Assets/Data/Widgets/Recruit/Portraits/conversation_tailor.png",
+          "Direction": 0
+        },
+        {
+          "ID": 3040001,
+          "GroupID": 3040,
+          "SpeakerTextID": 16080002,
+          "ContentTextID": 16080003,
+          "PortraitPath": "Assets/Data/Widgets/Recruit/Portraits/conversation_diningcar.png",
+          "Direction": 0
+        }
+      ]
+    },
+    {
+      "file": "propCommonText.xlsx",
+      "sheet": "CommonText",
+      "fields": [],
+      "rows": [
+        {
+          "ID": "TEXT_CONVERSATION_3039001_CHARACTERNAME",
+          "NumID": 16078002,
+          "Context": "裁缝"
+        },
+        {
+          "ID": "TEXT_CONVERSATION_3039001_CONTENT",
+          "NumID": 16078003,
+          "Context": "针线还能用，手艺也还在。带来兽皮和蛛丝，我能缝出披风、护带和轻甲。英雄想走得更远，就得先穿得更结实。"
+        },
+        {
+          "ID": "TEXT_CONVERSATION_3040001_CHARACTERNAME",
+          "NumID": 16080002,
+          "Context": "珠宝匠"
+        },
+        {
+          "ID": "TEXT_CONVERSATION_3040001_CONTENT",
+          "NumID": 16080003,
+          "Context": "宝石碎了一地，可光还没灭。带来晶石和矿石，我能炼出戒指、项链和护符。别笑这些小玩意儿，它们能让英雄多活一场战斗。"
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "source": "extracted-resources/assets/data/ui/fullbody/conversation_tailor.png",
+      "destination": "Assets/Data/Widgets/Recruit/Portraits/conversation_tailor.png",
+      "sha256": "d8c9c750c4b01b10acd9042dcb954798d4a7a0fdd8e3e197f8e1eeafcab9d754"
+    },
+    {
+      "source": "extracted-resources/assets/data/ui/fullbody/conversation_diningcar.png",
+      "destination": "Assets/Data/Widgets/Recruit/Portraits/conversation_diningcar.png",
+      "sha256": "3c65ef053410048c810417f78de1c1d14df13f8be0e6525a6822cb7a52d7b6b1"
+    }
+  ]
+}

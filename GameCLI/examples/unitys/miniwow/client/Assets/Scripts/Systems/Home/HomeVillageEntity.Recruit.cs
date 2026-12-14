@@ -10,7 +10,7 @@ public sealed partial class HomeVillageEntity
     /// <returns>Whether recruitment state changed and was persisted.</returns>
     public bool PrepareRecruitPool(RecruitEntity recruit, Config.RecruitStep step, long nowMilliseconds)
     {
-        var next = Snapshot();
+        var next = ActivityCandidate();
         if (!recruit.PrepareCallPool(next, step, nowMilliseconds))
             return false;
 
@@ -30,7 +30,7 @@ public sealed partial class HomeVillageEntity
     public bool RefreshRecruitPool(RecruitEntity recruit, Config.RecruitStep step, RecruitRefreshKind kind,
         string transactionId, long nowMilliseconds, bool suppressWarningToday = false)
     {
-        var next = Snapshot();
+        var next = ActivityCandidate();
         if (!recruit.RefreshCallPool(next, step, kind, transactionId, nowMilliseconds))
             return false;
 
@@ -49,7 +49,7 @@ public sealed partial class HomeVillageEntity
     /// <returns>Whether a new valid selection was persisted.</returns>
     public bool SetRecruitMultiply(RecruitEntity recruit, Config.RecruitStep step, int multiplier)
     {
-        var next = Snapshot();
+        var next = ActivityCandidate();
         if (!recruit.SetCallMultiply(next, step, multiplier))
             return false;
 
@@ -70,7 +70,7 @@ public sealed partial class HomeVillageEntity
     public bool ExecuteRecruitCall(RecruitEntity recruit, Config.RecruitStep step, TaskCollectionEntity tasks,
         string transactionId, int multiplier, bool useDiamond, long nowMilliseconds)
     {
-        var next = Snapshot();
+        var next = ActivityCandidate();
         if (!recruit.Call(next, step, tasks, transactionId, multiplier, useDiamond, nowMilliseconds))
             return false;
 

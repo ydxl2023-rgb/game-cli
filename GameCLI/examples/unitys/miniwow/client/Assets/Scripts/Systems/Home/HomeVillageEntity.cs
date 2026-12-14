@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Newtonsoft.Json;
+using Newtonsoft.Json.Serialization;
 using Oathx.Entity;
 using UnityEngine;
 
@@ -218,6 +219,98 @@ public sealed class HomeVillageSave
 /// <summary>Owns village transactions and persists their results before reporting task observations.</summary>
 public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
 {
+    /// <summary>Reuses JSON only for privately frozen reports replaced as a unit on the next battle.</summary>
+    private sealed class ArchiveWriter : JsonConverter
+    {
+        /// <summary>Reference keys distinguish different formations even for the same paid attempt.</summary>
+        private readonly System.Runtime.CompilerServices.ConditionalWeakTable<FightReport, string> reports =
+            new System.Runtime.CompilerServices.ConditionalWeakTable<FightReport, string>();
+
+        /// <summary>Restricts this writer to combat reports.</summary>
+        /// <param name="objectType">Declared property type.</param>
+        /// <returns>Whether the member stores a report.</returns>
+        public override bool CanConvert(Type objectType)
+        {
+            return objectType == typeof(FightReport);
+        }
+
+        /// <summary>Reads historical reports through the ordinary report contract.</summary>
+        /// <param name="reader">Incoming archive reader.</param>
+        /// <param name="objectType">Expected report type.</param>
+        /// <param name="existingValue">Current member value.</param>
+        /// <param name="serializer">Calling serializer.</param>
+        /// <returns>A newly deserialized report.</returns>
+        public override object ReadJson(JsonReader reader, Type objectType, object existingValue,
+            JsonSerializer serializer)
+        {
+            return serializer.Deserialize(reader, objectType);
+        }
+
+        /// <summary>Embeds the complete original JSON object without introducing save references.</summary>
+        /// <param name="writer">Current village document.</param>
+        /// <param name="value">Frozen historical report.</param>
+        /// <param name="serializer">Calling village serializer.</param>
+        public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer)
+        {
+            if (value == null)
+            {
+                writer.WriteNull();
+
+                return;
+            }
+
+            var report = (FightReport)value;
+            string json = reports.GetValue(report, item => JsonConvert.SerializeObject(item));
+
+            writer.WriteRawValue(json);
+        }
+    }
+
+    /// <summary>Separates historical reports from active gameplay without changing the stored schema.</summary>
+    private sealed class VillageResolver : DefaultContractResolver
+    {
+        /// <summary>Only persistent output includes the frozen archives.</summary>
+        private readonly ArchiveWriter archives;
+
+        /// <summary>Configures one reusable contract set.</summary>
+        /// <param name="writer">Archive writer, or null for activity views.</param>
+        public VillageResolver(ArchiveWriter writer)
+        {
+            archives = writer;
+        }
+
+        /// <summary>Keeps the standard contracts for active dispatches, including unfinished hunting.</summary>
+        /// <param name="member">Village data member.</param>
+        /// <param name="memberSerialization">Original JSON member policy.</param>
+        /// <returns>The requested village contract.</returns>
+        protected override JsonProperty CreateProperty(System.Reflection.MemberInfo member,
+            MemberSerialization memberSerialization)
+        {
+            var property = base.CreateProperty(member, memberSerialization);
+            if (member.DeclaringType == typeof(HomeVillageSave) && member.Name == nameof(HomeVillageSave.lastFight)
+                || member.DeclaringType == typeof(ExploreRandomEventSave)
+                && member.Name == nameof(ExploreRandomEventSave.assembly))
+            {
+                property.Ignored = archives == null;
+                property.Converter = archives;
+            }
+
+            return property;
+        }
+    }
+
+    /// <summary>Reuses reflection contracts across all activity projections.</summary>
+    private static readonly JsonSerializerSettings activitySettings = new JsonSerializerSettings
+    {
+        ContractResolver = new VillageResolver(null)
+    };
+
+    /// <summary>Writes full village documents while retaining no strong references to retired reports.</summary>
+    private static readonly JsonSerializerSettings saveSettings = new JsonSerializerSettings
+    {
+        ContractResolver = new VillageResolver(new ArchiveWriter())
+    };
+
     /// <summary>Current committed data, never exposed to callers.</summary>
     private HomeVillageSave state;
 
@@ -275,6 +368,10 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <summary>Committed service income awaiting collection, separate from player currency.</summary>
     public long hospitalStoredRevenue
     { get { return state.hospitalRevenue; } }
+
+    /// <summary>Committed meal revenue awaiting collection.</summary>
+    public long innStoredRevenue
+    { get { return state.innRevenue; } }
 
     /// <summary>Durable hospital collection observations for task restoration.</summary>
     public long hospitalCollectionCount
@@ -561,7 +658,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         if (!explore.NeedsDispatchUpdate(state, paused, now, busyHeroes))
             return false;
 
-        var next = Snapshot();
+        var next = ActivityCandidate();
         if (!explore.AdvanceDispatches(next, paused, now, busyHeroes))
             return false;
 
@@ -578,7 +675,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <returns>Whether the current dispatch accepted this arrival.</returns>
     public bool ArriveDispatch(ExploreEntity explore, int heroId, string dispatchId, ExploreDispatchPhase phase)
     {
-        var next = Snapshot();
+        var next = ActivityCandidate();
         if (!explore.ArriveDispatch(next, heroId, dispatchId, phase, DateTime.UtcNow.Ticks))
             return false;
 
@@ -799,7 +896,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         if (now < nextMarketTicks && now < nextQuotaTicks && !state.blacksmith.listings.Any(row => row.expires <= now))
             return false;
 
-        var next = Snapshot();
+        var next = ActivityCandidate();
         bool expired = BlacksmithEntity.Expire(next.blacksmith, now);
         if (!ShopEntity.Advance(next, now) && !expired)
             return false;
@@ -1129,7 +1226,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         if (action == BlacksmithAction.Sell && battleOccupied)
             return Config.Excel.TEXT_BLACKSMITH_BUSY;
 
-        var next = Snapshot();
+        var next = ActivityCandidate();
         int result = forge.Execute(action, next, tasks);
         if (result != 0)
             return result;
@@ -1148,7 +1245,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <returns>Zero for success or a localized rejection.</returns>
     public int ChangeEquipment(BlacksmithEntity forge, ReqEquipmentOperation request, long now)
     {
-        var next = Snapshot();
+        var next = ActivityCandidate();
         bool expired = BlacksmithEntity.Expire(next.blacksmith, now);
         int result = forge.Change(next, request, now);
         if (result == 0 || expired)
@@ -1174,7 +1271,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
             && dispatch.phase != ExploreDispatchPhase.Home))
             return Config.Excel.TEXT_BLACKSMITH_BUSY;
 
-        var next = Snapshot();
+        var next = ActivityCandidate();
         int result = forge.CompletePurchase(next, purchaseId);
         if (result != 0)
             return result;
@@ -1197,7 +1294,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
             || dispatch.phase == ExploreDispatchPhase.Suspended)
             return false;
 
-        var next = Snapshot();
+        var next = ActivityCandidate();
         if (!explore.RecallForPurchase(next, heroId))
             return false;
 
@@ -1237,6 +1334,8 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
                 .SingleOrDefault(result => result.AutoUseItemID > 0 && result.AutoUseItemID == reward.Id);
             if (activation != null)
                 RecruitEntity.ActivateReward(next, activation, reward.Num, definition.ID);
+            else if (Config.Excel.taskSettingConfig[TaskConfigurationIds.settings].AutoUseItemIDs.Contains(reward.Id))
+                return false;
             else
                 Add(next, reward.Id, reward.Num);
         }
@@ -1343,6 +1442,47 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     public bool HasResidentConversation(RecruitEntity recruit, int buildingId, TaskCollectionEntity tasks)
     {
         return recruit.FindStep(buildingId, state, tasks) != null;
+    }
+
+    /// <summary>Projects current gameplay without the last battle and frozen random encounter reports.</summary>
+    /// <returns>Detached activity data for readers that do not consume combat history.</returns>
+    internal HomeVillageSave CaptureActivity()
+    {
+        string json = JsonConvert.SerializeObject(state, activitySettings);
+
+        return JsonConvert.DeserializeObject<HomeVillageSave>(json, activitySettings);
+    }
+
+    /// <summary>Copies the equipment ledger independently of inventory and combat history.</summary>
+    /// <returns>Detached ownership, stock and receipts.</returns>
+    internal BlacksmithSave CaptureEquipment()
+    {
+        return JsonConvert.DeserializeObject<BlacksmithSave>(JsonConvert.SerializeObject(state.blacksmith));
+    }
+
+    /// <summary>Checks only world dispatch ownership, independent of legacy journeys.</summary>
+    /// <param name="heroId">Owned hero identity.</param>
+    /// <returns>Whether the hero is outside the Home dispatch phase.</returns>
+    internal bool IsDispatched(int heroId)
+    {
+        return state.explore.dispatches != null && state.explore.dispatches.TryGetValue(heroId, out var hero)
+            && hero.phase != ExploreDispatchPhase.Home;
+    }
+
+    /// <summary>Freezes route identities before arrival events can commit another village state.</summary>
+    /// <returns>World route values without mutable hunting records.</returns>
+    internal (int heroId, string dispatchId, ExploreDispatchPhase phase)[] CaptureRoutes()
+    {
+        var dispatches = state.explore.dispatches;
+        if (dispatches == null || dispatches.Count == 0)
+            return Array.Empty<(int, string, ExploreDispatchPhase)>();
+
+        var routes = new (int, string, ExploreDispatchPhase)[dispatches.Count];
+        int index = 0;
+        foreach (var hero in dispatches.Values)
+            routes[index++] = (hero.heroId, hero.dispatchId, hero.phase);
+
+        return routes;
     }
 
     /// <summary>Reads a personal balance from an isolated village transaction.</summary>
@@ -1480,6 +1620,21 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     }
 
 
+    /// <summary>Retains private frozen reports for operations that never edit combat history.</summary>
+    /// <returns>A candidate with independently owned mutable activity data.</returns>
+    private HomeVillageSave ActivityCandidate()
+    {
+        var next = CaptureActivity();
+        next.lastFight = state.lastFight;
+        if (state.explore.randomEvents != null)
+        {
+            foreach (var pair in state.explore.randomEvents)
+                next.explore.randomEvents[pair.Key].assembly = pair.Value.assembly;
+        }
+
+        return next;
+    }
+
     /// <summary>Persists costs and outputs together before publishing the new state.</summary>
     /// <param name="next">Fully calculated transaction candidate.</param>
     private void Commit(HomeVillageSave next)
@@ -1496,7 +1651,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
                 next.heroGoldById.Add(id, Config.Excel.recruitHeroConfig[id].InitialGold);
         }
 
-        PlayerPrefs.SetString(storageKey, JsonConvert.SerializeObject(next));
+        PlayerPrefs.SetString(storageKey, JsonConvert.SerializeObject(next, saveSettings));
         PlayerPrefs.Save();
         state = next;
         buildings.Restore(state.buildings);

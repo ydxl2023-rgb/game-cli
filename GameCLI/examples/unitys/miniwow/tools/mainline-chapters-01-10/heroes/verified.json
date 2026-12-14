@@ -1,0 +1,112 @@
+{
+  "scope": "Source, formal generated rows, asset hashes and native consumer readback only",
+  "inputs": {
+    "world.json": "91f8b3a3d080a8e476ec1b9bf268d935a1848c0117bf2ad25ff9d84abde6607b",
+    "ready.json": "7ed40b06de64758791312bbf9b5ca652fd8a0fdb627e1aaefdbb8f1e43fa47c7",
+    "representative-resources.json": "3d193b483cc17860e78c9f1f4ab1ff914d797ef6936bb8a21407395643775404",
+    "native.json": "982585c88016b6796cae1b035ce3e59d5dd53c2dbf3903401b335e86dfdf64b8"
+  },
+  "bundles": {
+    "assets_data_effects_prefabs_skill_e_skill_fs_pugong_fashe_1_e19419b375fc9cd44aaa7399d1fd6f20.bundle": "00b45d3bd5d85ce818f52819adab08f32fc63a8fc0aeab41287fb3c3d207ed33",
+    "assets_data_effects_prefabs_skill_e_skill_fs_pugong_zidan_1_e68f13b5097b18c65ea59e26fdeb4e73.bundle": "f730539dda5365b1661ba08e29396ddb18ec9845fb7c57e63e5f0c9ab3303d91",
+    "assets_data_spines_hero_20037_2b4ad15b8ec49b88557f8e0421494634.bundle": "8363a2cf272e25cfa599c188cd09ea04fc9bf0596714cda96c5e772536bf9968",
+    "assets_data_spines_hero_20041_fb7e375893207bf08f2993d6ba0ced53.bundle": "198c79341b6e950c244d2fe1620a2234ddc030b35d3235ab0adf0d216bd0c784"
+  },
+  "original": {
+    "hero": "37e0dec20ec43b788fc117e5e6d994685743940a63582b6e42b9c9778d5388db",
+    "herocalllevel": "aa3456a8c19bfdd6ff002d0e41c131d3458b87571545756d42443be1fa2c9b0d",
+    "herocallpool": "f1cd593d0782963c3522fe48c05f3b2e9f220b12ac42324d799ade6c38d422b1",
+    "heroskill": "bedda0e44ab59e8e994e98e88073c60159bab320090b2a2eedb51a6c9d330516",
+    "herostarmaptoskilllist": "d3ae9544582b1801ebe51cec685680d85ed1aa768c959f70b941a0ea54ff7d90",
+    "herolevel": "25bc86fd10d69e6bdab84ead6631dc7d2aa07ad4e3e7090bca6b4aefa6b57cf1",
+    "skillplay": "04030228038541827c2e0faec5dabb0ec802c5e959e645b8d641f7b6c86b6e38",
+    "chaptertask": "bc4ff281eb2d22572e273b187bc342a8b8bb6dc8686e644716f4ff3a19946102",
+    "task": "7d53a8e02a33ef2cc97bee2ab2cb8a26ba5208edf107d114531f5b108624a4a7"
+  },
+  "nativeConsumers": 39,
+  "rooms": [
+    "Assets/Data/Scenes/FirstBattle/map_0.prefab",
+    "Assets/Data/Scenes/FirstBattle/map_11.prefab",
+    "Assets/Data/Scenes/Battle/map_2.prefab",
+    "Assets/Data/Scenes/Battle/map_10.prefab",
+    "Assets/Data/Scenes/Battle/map_14.prefab"
+  ],
+  "geometry": [
+    {
+      "heroId": 137,
+      "displayHeight": 1.12350047,
+      "skeletonPath": "Assets/Data/Scenes/FirstBattle/hero_20037/Skeleton.asset",
+      "guid": "5df49acecffb9bd47960d6556c5fed4e"
+    },
+    {
+      "heroId": 141,
+      "displayHeight": 1.34074152,
+      "skeletonPath": "Assets/Data/Scenes/FirstBattle/hero_20041/Skeleton.asset",
+      "guid": "4dd21bfe97b447e459ffc005262f9b2f"
+    }
+  ],
+  "assets": {
+    "Assets/Data/Widgets/Common/Icons/hero_head_quality_1_native.png": "481157b174230cedd695e0a8ef52dd8dff679aa9d3d0289fca0790b7f7fcd397",
+    "Assets/Data/Widgets/Common/Icons/hero_head_20037_raw.png": "ff9a5be783c82b2b309ffc998102ff94a809db4ef712cc9a710f491c94fe3ae7",
+    "Assets/Data/Widgets/Common/Icons/hero_head_20037_native.png": "31812c1cb9b46ed6e6d8a4a6c766fe2c0bc5e34eecc23a220308b57bfdc70538",
+    "Assets/Data/Widgets/Common/Icons/hero_head_20041_raw.png": "ff4b7b073860f84daa42d292a8ed68da9847654454145880fd965c89d57a751b",
+    "Assets/Data/Widgets/Common/Icons/hero_head_20041_native.png": "80b29e90d7b8b3601e040e90c35456f0f770a1005a664bb28a380597c2f87dcc",
+    "Assets/Data/Widgets/Battle/Sounds/A_Sfx_Tree_Impact_01.wav": "56360ff947f1df047d8642128984aa91cc49f7c175d0b399df4b00b82943f247",
+    "Assets/Data/Widgets/Battle/RecoveredSkills/triangle_soft.png": "6020ab89ddc779833c81342193c076c00145f94ca0f5d4eb4709d8734c88d889",
+    "Assets/Data/Widgets/Battle/RecoveredSkills/snowflake2.png": "b00be872da4da6950ffce829c0676bb37b0c175e3f859485b742da452302ebef",
+    "Assets/Data/Widgets/Battle/RecoveredSkills/ef_tex_glow_04.png": "2a65bad350ba852641d25d788aaed267a98f248250a7f9e89852666a45581fdd",
+    "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_jan_baofengxue_1.png": "af614944100405b9a6752b82390ab60b318f9c3ba23dd60cf436c2b68437f330",
+    "Assets/Data/Widgets/Battle/RecoveredSkills/ef_tex_ray_04.png": "0741ca38005fc915c8f83378cc3f4e3542569790d6fd2c31d3ff4f88cdaf9ce6",
+    "Assets/Data/Widgets/Battle/RecoveredSkills/ETFX_Rocket2_8413737810256304754.obj": "0099991b77968f635fcb12850c588a774bbcffda6db9bb16a49366c67ac1ee3b",
+    "Assets/Data/Widgets/Battle/RecoveredSkills/ef_tex_glow_09.png": "d9fcbb447ea0cb3ff08d05bff39b565ff1325b317aaa5c72c3e6f80e4b059cf7",
+    "Assets/Data/Widgets/Battle/RecoveredSkills/ef_tex_smoke_sequence_2x2_03.png": "b4ada43929009079778182c3b6680daa1d71f97db32d89b175eb8662bf1e19f5",
+    "Assets/Data/Scenes/FirstBattle/hero_20037/hero_20037.png": "24ee175cdf76afcdad74e7ea72f1cfc38c8bd3c2bb9da9c51d61234d0fccc72b",
+    "Assets/Data/Scenes/FirstBattle/hero_20037/hero_20037.atlas.txt": "171c52423e8133d9fe72b6339a1cd26059911eae38baa5c98e77b1b8b443ad8e",
+    "Assets/Data/Scenes/FirstBattle/hero_20037/hero_20037.skel.bytes": "a7718f02844615f9ad94a1054dc341c6308b579b9d4e68f977a5dd642710adab",
+    "Assets/Data/Scenes/FirstBattle/hero_20041/hero_20041.png": "450ca5b91a6ca0bb985c5d2140ab44d7d6e94e98dc227024a13be3a043836175",
+    "Assets/Data/Scenes/FirstBattle/hero_20041/hero_20041.atlas.txt": "ee2638af07063ed9259f090d545cf7e667ac716d21fe56144d16668ca4dc2010",
+    "Assets/Data/Scenes/FirstBattle/hero_20041/hero_20041.skel.bytes": "a43e9b465bc8e565b3dc7381ac8d92b02b30399e73e0663811e11c05583a3369",
+    "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_fs_pugong_fashe_1.prefab": "8d3b4610361349274f179a7ace6ed8aeedc76fb62f2af5167f5a3a7b7aa8b429",
+    "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_fs_pugong_mingzhong_1.prefab": "f03b0216cc6c42c7a0709e28cc2d2e7574332ed873438e30faa86f0d2f3c3c8c",
+    "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_fs_pugong_zidan_1.prefab": "0449dca615ee099f76196d93562a8b8166850e1860caa01a9c3dd84e724ed005",
+    "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_ms_pugong_mingzhong_1.prefab": "e6efa761514af422e04e9328b69e537fbc3a51f151eb6e16d89d8d45ac0c91ac",
+    "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_ms_pugong_zidan_1.prefab": "97e29d2e6235a12b3b0d392c33f87b9e8bb569225bdaa555a7e442f307868f97",
+    "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_ms_shengguangshu_1.prefab": "06849a94aea1e65aee23153183a37d43c6e215be7f7c16c6134e2ee4118f1e24",
+    "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_ms_shengguangshu_shifa_1.prefab": "e33f010221727c015ffd458b6370654175cd3184d86e2cd9f85b090a6e73a2a2"
+  },
+  "tables": {
+    "RecruitHero": [
+      137,
+      141
+    ],
+    "HeroResource": [
+      137,
+      141
+    ],
+    "ExploreDispatchHero": [
+      137,
+      141
+    ],
+    "BlacksmithHero": [
+      137,
+      141
+    ],
+    "FightModel": [
+      137,
+      141
+    ],
+    "FightModelSkill": [
+      137,
+      141
+    ],
+    "FightPlay": [
+      30013,
+      2003701,
+      2004101
+    ],
+    "FightProjectile": [
+      30013,
+      2003701
+    ]
+  }
+}

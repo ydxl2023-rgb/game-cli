@@ -36,6 +36,20 @@ public sealed partial class HomeVillageEntity
         return true;
     }
 
+    /// <summary>Focuses the unlocked region for the guide without manufacturing a player selection.</summary>
+    /// <param name="explore">Owner of the saved unlocked set.</param>
+    /// <param name="areaId">Original guide destination. Locked regions leave the current area unchanged.</param>
+    public void FocusExploreArea(ExploreEntity explore, int areaId)
+    {
+        if (!explore.IsAreaUnlocked(state, areaId) || explore.ReadCurrentArea(state) == areaId
+            || !Config.Excel.exploreAreaConfig.ContainsKey(areaId))
+            return;
+
+        var next = Snapshot();
+        next.explore.currentAreaId = areaId;
+        Commit(next);
+    }
+
     /// <summary>Confirms a real region selection and recalls old world actors before a new departure.</summary>
     /// <param name="explore">Existing exploration rule owner.</param>
     /// <param name="areaId">Actually selected original region.</param>

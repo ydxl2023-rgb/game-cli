@@ -53,12 +53,26 @@ public sealed partial class BattleSystem
         });
 
         var victories = saved.explore.randomEvents.Values.Where(item => item.victories > 0);
+        foreach (var area in victories.GroupBy(item => item.areaId))
+        {
+            XPluginUtility.FireEvent(new TaskProgressReported
+            {
+                condition = Config.ETaskConditionType.AssembleAreaQualityRandomBoss,
+                param1 = area.Key,
+                param2 = 0,
+                value = area.Sum(item => item.victories)
+            });
+        }
+
         foreach (var group in victories.GroupBy(item => new
         {
             item.areaId,
             Config.Excel.exploreRandomEventConfig[item.defId].Quality
         }))
         {
+            if (group.Key.Quality == 0)
+                continue;
+
             XPluginUtility.FireEvent(new TaskProgressReported
             {
                 condition = Config.ETaskConditionType.AssembleAreaQualityRandomBoss,

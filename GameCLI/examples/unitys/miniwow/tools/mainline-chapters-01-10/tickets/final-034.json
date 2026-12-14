@@ -1,0 +1,87 @@
+{
+  "id": "MW-034",
+  "title": "接入裁缝与首饰及装备部位扩展",
+  "milestone": "M4",
+  "priority": "P1",
+  "sort_order": 8002,
+  "depends_on": [
+    "MW-033",
+    "MW-072",
+    "MW-075",
+    "MW-077"
+  ],
+  "original_task_ids": [
+    61082,
+    60859,
+    61088,
+    60869
+  ],
+  "definition": {
+    "id": "MW-034",
+    "scope": "沿用装备实例、库存和交易机制，接入防具/饰品入口、原作页面与对应配方；可配置验证绿武器人数和白品防具/饰品。",
+    "title": "接入裁缝与首饰及装备部位扩展",
+    "evidence": [
+      {
+        "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收",
+        "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md"
+      },
+      {
+        "kind": "章节原始顺序、目标与导航",
+        "path": "research/config-study/CHAPTER-EXPERIENCE.md"
+      },
+      {
+        "kind": "754项任务与43类条件全量归类",
+        "path": "tools/development-tasks/chapter-task-capabilities.csv"
+      }
+    ],
+    "priority": "P1",
+    "workKind": "capability-increment",
+    "dependsOn": [
+      "MW-033",
+      "MW-072",
+      "MW-075",
+      "MW-077"
+    ],
+    "milestone": "M4",
+    "sortOrder": 8002,
+    "acceptance": [
+      "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+      "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+      "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+      "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+      "武器/防具/饰品槽位不互相覆盖，职业与品质筛选、装备属性和任务人数一致。",
+      "2026-12-13门禁：072先完整收口随机副本/搜索/金币物资税等基础；未实现机制不得交给资源或配表。装备来源核实际持续材料及到账契约，章节所需资产按073就绪项验证；独立挂机基础074不在内容阶段首次开发。",
+      "2026-12-14门禁：075完成商店真实材料/币物供给后再验装备经济链。装备转售的列表、资格/期限/价格、实例归属及钱包交易明确归后继完整装备基础，规划时回查原方法/表并解决服务端缺口，不留资源铺量或章节配表，075通过不代表转售已实现。",
+      "2026-12-14门禁：077完整装备须补齐三槽/制造与一次性图纸、真实三店柜台、锁定分解/强化词条、转售及42属性消费者、ForgeAnyEquipment激活基线与四材限定补给；未实现机制不留资源或配表。原034/051按各自定义独立核收口，旧轮次及已验成果保留。"
+    ],
+    "deliverables": [
+      "能力范围与参考机制、产品差异记录",
+      "配置源表、原资源引用及代表性运行证据"
+    ],
+    "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。",
+    "firstRequired": {
+      "chapter": 8,
+      "position": 2
+    },
+    "initialStatus": "planned",
+    "openQuestions": [
+      "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+    ],
+    "originalTaskIds": [
+      61082,
+      60859,
+      61088,
+      60869
+    ],
+    "planningRevision": "2026-12-03-parallel",
+    "firstRequiredTaskId": 61082
+  },
+  "definition_sha256": "5e75229b754dd6a461db7308dad1c7344d7cfc6b2662f448de436e59dc918ea1",
+  "status": "blocked",
+  "assignee": null,
+  "progress_notes": "2026-12-14 已接入裁缝和珠宝匠原对话、立绘及三店气泡交互。见 tools/mainline-chapters-01-10/shops/。真实交易、穿戴人数、恢复和独立验收待核。\n2026-12-14 第八、十章两店对话、修建、升级、白绿交易、穿戴、钱包及重启正向专项通过。R3 两店成交反馈被补货气泡遮挡，负向用例未全覆盖，未签收。本批三轮已用完，不追加。详见 tools/mainline-chapters-01-10/independent/r3-media.md。",
+  "completion_evidence": [],
+  "created_at": "2026-12-03T10:55:03.227Z",
+  "definition_updated_at": "2026-12-14T04:40:53.997Z",
+  "progress_updated_at": "2026-12-14T11:37:54.323Z"
+}

@@ -7,9 +7,6 @@ using Oathx.Widget;
 /// <summary>Coordinates original area pages and covered-map handoff through existing Widget ownership.</summary>
 public sealed partial class ExploreSystem
 {
-    /// <summary>Accepted guide action owned until a real area selection or cancellation.</summary>
-    private TaskPresentationAction areaGuide;
-
     /// <summary>Opens the original map from its actual switch-map intention.</summary>
     /// <param name="message">Original map-switch request.</param>
     private void OnAreaOpen(ReqExploreAreaOpen message)
@@ -25,11 +22,6 @@ public sealed partial class ExploreSystem
         {
             if (widget)
                 widget.Invalidate(explore, home.village);
-            else if (areaGuide != null)
-            {
-                areaGuide.Complete(false);
-                areaGuide = null;
-            }
         });
     }
 
@@ -60,12 +52,6 @@ public sealed partial class ExploreSystem
         {
             ReportProgress();
             XPluginUtility.FireEvent(new HomeVillageChanged());
-        }
-        if (areaGuide != null && status == ExploreAreaSelectStatus.Applied
-            && message.areaId == checked((int)areaGuide.argument.AsNumber()))
-        {
-            areaGuide.Complete(true);
-            areaGuide = null;
         }
         if (!IsActive())
             return;
@@ -109,12 +95,6 @@ public sealed partial class ExploreSystem
     /// <param name="message">Actual original Back intention.</param>
     private void OnAreaClose(ReqExploreAreaClose message)
     {
-        if (areaGuide != null)
-        {
-            areaGuide.Complete(false);
-            areaGuide = null;
-        }
-
         System.Type[] widgets = new System.Type[]
         {
             typeof(UIExploreBigMap)
@@ -150,26 +130,14 @@ public sealed partial class ExploreSystem
             return;
         }
 
-        areaGuide = message.action;
         message.accepted = true;
-        OnAreaOpen(new ReqExploreAreaOpen());
-    }
 
-    /// <summary>Releases only the exact guide action that owns this area presentation.</summary>
-    /// <param name="message">Existing typed cancellation.</param>
-    private void OnAreaPresentationCancelled(TaskPresentationCancelled message)
-    {
-        if (!ReferenceEquals(areaGuide, message.action))
-            return;
-
-        areaGuide = null;
-
-        System.Type[] widgets = new System.Type[]
-        {
-            typeof(UIExploreBigMap)
-        };
-
-        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
+        int areaId = checked((int)message.action.argument.AsNumber());
+        home.village.InitializeExploreAreas(explore);
+        home.village.FocusExploreArea(explore, areaId);
+        message.action.Complete(true);
     }
 
     /// <summary>Refreshes actual unlocks while retaining the user's current drag position.</summary>
@@ -183,15 +151,9 @@ public sealed partial class ExploreSystem
         widget.Invalidate(explore, home.village);
     }
 
-    /// <summary>Releases owned area pages and an accepted guide handle when Home closes.</summary>
+    /// <summary>Releases owned area pages when Home closes.</summary>
     private void CloseAreaPages()
     {
-        if (areaGuide != null)
-        {
-            areaGuide.Complete(false);
-            areaGuide = null;
-        }
-
         System.Type[] widgets = new System.Type[]
         {
             typeof(UIExploreCloud),

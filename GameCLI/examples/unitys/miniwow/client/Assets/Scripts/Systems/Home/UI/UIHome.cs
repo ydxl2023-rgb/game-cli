@@ -6,6 +6,9 @@ using Oathx.Widget;
 using UnityEngine;
 using UnityEngine.UI;
 
+/// <summary>Requests the chapter list from the Home task plate.</summary>
+public sealed class ReqChapterTaskOpen : UIRequestEvent { }
+
 /// <summary>Requests the original village progression page.</summary>
 public sealed class ReqHomeSettlement : UIRequestEvent { }
 
@@ -51,6 +54,14 @@ public sealed class ReqHomeShortcut : UIRequestEvent
     /// <summary>Typed shortcut destination.</summary>
     public HomeShortcut route
     { get; set; }
+
+    /// <summary>Original task identity rendered on the button.</summary>
+    public int taskId
+    { get; set; }
+
+    /// <summary>State displayed when the user selected the task.</summary>
+    public TaskStatus taskStatus
+    { get; set; }
 }
 
 /// <summary>Announces a fixed shortcut destination without converting it to a text key.</summary>
@@ -77,6 +88,15 @@ public sealed class HomeEntryRequested : IEvent
 [Config("Assets/Data/Widgets/Home/UIHome.prefab", WidgetLayer.center, cacheWidget: false)]
 public sealed class UIHome : UIWidget<VMHome>
 {
+    /// <summary>Identity of the task bound during the last HUD refresh.</summary>
+    private int displayedTask;
+
+    /// <summary>Action represented by the current HUD appearance.</summary>
+    private TaskStatus displayedStatus;
+
+    /// <summary>Frame of the last HUD click, retained across synchronous binding refreshes.</summary>
+    private int taskClickFrame = -1;
+
     /// <summary>Original leader plate used to enter settlement progression.</summary>
     [SerializeField]
     private Button settlementButton;
@@ -92,6 +112,20 @@ public sealed class UIHome : UIWidget<VMHome>
     /// <summary>Existing task control revealed after the priest introduction.</summary>
     [SerializeField]
     private GameObject taskControl;
+
+    /// <summary>Nonblocking drag animation at the fixed joystick pivot.</summary>
+    [SerializeField]
+    private GameObject openingSwipe;
+
+    /// <summary>Nonblocking tap animation at the original task pivot.</summary>
+    [SerializeField]
+    private GameObject openingTap;
+
+    /// <summary>Last presented story boundary, so HUD refreshes preserve gesture dismissal.</summary>
+    private HomeOpeningPhase displayedOpening;
+
+    /// <summary>Realtime start of the original half-second dismissal delay.</summary>
+    private double fingerStarted;
 
     /// <summary>Ordered configuration IDs authored with this prefab; prevents silent art/intent mismatches.</summary>
     [SerializeField]
@@ -152,6 +186,27 @@ public sealed class UIHome : UIWidget<VMHome>
         rewards.CoverTaskRewards(covered);
     }
 
+    /// <summary>Replays the original joystick prompt on a first-rescue task click.</summary>
+    public void ShowOpeningSwipe()
+    {
+        openingSwipe.SetActive(false);
+        openingSwipe.SetActive(true);
+        fingerStarted = Time.realtimeSinceStartupAsDouble;
+    }
+
+    /// <summary>Accepts an actual swipe after the original dismissal delay.</summary>
+    public void OnOpeningSwipe()
+    {
+        if (openingSwipe.activeSelf && Time.realtimeSinceStartupAsDouble - fingerStarted > 0.5)
+            HideOpeningSwipe();
+    }
+
+    /// <summary>Stops the swipe when the player chooses the auction bubble.</summary>
+    public void HideOpeningSwipe()
+    {
+        openingSwipe.SetActive(false);
+    }
+
     /// <summary>Displays the authoritative selected task and opening HUD visibility.</summary>
     /// <param name="opening">The opening progress.</param>
     /// <param name="task">The currently tracked task.</param>
@@ -161,8 +216,21 @@ public sealed class UIHome : UIWidget<VMHome>
         foreach (GameObject item in openingHidden)
             item.SetActive(recruited);
 
+        displayedTask = task?.configuration.ID ?? 0;
+        displayedStatus = task?.status ?? TaskStatus.Active;
         taskControl.SetActive(task != null && opening.phase >= HomeOpeningPhase.CarryWater);
         taskCompleted.SetActive(task != null && task.status == TaskStatus.Completed);
+        if (displayedOpening != opening.phase)
+        {
+            displayedOpening = opening.phase;
+            HideOpeningSwipe();
+            openingTap.SetActive(opening.canClaim);
+            if (opening.canClaim)
+                fingerStarted = Time.realtimeSinceStartupAsDouble;
+            else if (opening.phase == HomeOpeningPhase.FetchWater)
+                ShowOpeningSwipe();
+        }
+
         if (task == null)
         {
             vm.TaskProgress = string.Empty;
@@ -302,6 +370,7 @@ public sealed class UIHome : UIWidget<VMHome>
         };
         vm.SettingsClick = OnSettingsClick;
         vm.TaskClick = OnTaskClick;
+        vm.ChapterClick = Send<ReqChapterTaskOpen>;
         vm.ChatClick = OnChatClick;
 
         return true;
@@ -321,12 +390,31 @@ public sealed class UIHome : UIWidget<VMHome>
         return Send(new ReqHomeShortcut { route = HomeShortcut.Settings });
     }
 
+    /// <summary>Dismisses the claim prompt on touch begin without consuming the press.</summary>
+    private void LateUpdate()
+    {
+        if (!openingTap.activeSelf || Time.realtimeSinceStartupAsDouble - fingerStarted <= 0.5)
+            return;
+
+        if (Input.GetMouseButtonDown(0) || (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began))
+            openingTap.SetActive(false);
+    }
+
     /// <summary>Submits the task shortcut.</summary>
     /// <param name="button">The clicked task button.</param>
     /// <returns>Whether the request was sent.</returns>
     private bool OnTaskClick(Button button)
     {
-        return Send(new ReqHomeShortcut { route = HomeShortcut.Task });
+        if (taskClickFrame == Time.frameCount)
+            return false;
+
+        taskClickFrame = Time.frameCount;
+
+        return Send(new ReqHomeShortcut {
+            route = HomeShortcut.Task,
+            taskId = displayedTask,
+            taskStatus = displayedStatus
+        });
     }
 
     /// <summary>Submits the chat shortcut.</summary>

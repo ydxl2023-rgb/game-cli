@@ -81,7 +81,6 @@ public sealed partial class ExploreSystem : RuntimeSystem
         Subscribe<ReqExploreRewardPreviewClose>(OnRewardPreviewClose);
         Subscribe<ReqExploreRewardPreviewItem>(OnRewardPreviewItem);
         Subscribe<TaskPresentationRequested>(OnAreaPresentation);
-        Subscribe<TaskPresentationCancelled>(OnAreaPresentationCancelled);
 
         return InstallExplore();
     }
@@ -278,7 +277,7 @@ public sealed partial class ExploreSystem : RuntimeSystem
         if (!home || !home.IsInitialized())
             return false;
 
-        var saved = home.village.Snapshot();
+        var saved = home.village.CaptureActivity();
         var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
         foreach (int areaId in Config.Excel.exploreLevelConfig.Values.Select(row => row.AreaID).Distinct())
         {

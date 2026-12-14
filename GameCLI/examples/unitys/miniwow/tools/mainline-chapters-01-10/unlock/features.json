@@ -1,0 +1,111 @@
+{
+  "sheets": [
+    {
+      "file": "propHomeBuilding.xlsx",
+      "sheet": "HomeFeature",
+      "fields": [
+        [
+          "ID",
+          "int"
+        ],
+        [
+          "RequiredTaskID",
+          "int"
+        ],
+        [
+          "NameTextID",
+          "int"
+        ],
+        [
+          "IconPath",
+          "string"
+        ]
+      ],
+      "rows": [
+        {
+          "ID": 1005,
+          "RequiredTaskID": 60329,
+          "NameTextID": 17001005,
+          "IconPath": "Assets/Data/Widgets/Home/Unlock/Function_4.png"
+        },
+        {
+          "ID": 1006,
+          "RequiredTaskID": 60972,
+          "NameTextID": 17001006,
+          "IconPath": "Assets/Data/Widgets/Home/Unlock/Function_5.png"
+        },
+        {
+          "ID": 1008,
+          "RequiredTaskID": 60972,
+          "NameTextID": 17001008,
+          "IconPath": "Assets/Data/Widgets/Home/Unlock/Function_21.png"
+        },
+        {
+          "ID": 1014,
+          "RequiredTaskID": 60432,
+          "NameTextID": 17001014,
+          "IconPath": "Assets/Data/Widgets/Home/Unlock/Function_15.png"
+        },
+        {
+          "ID": 1028,
+          "RequiredTaskID": 60756,
+          "NameTextID": 17001028,
+          "IconPath": "Assets/Data/Widgets/Home/Unlock/Function_1.png"
+        },
+        {
+          "ID": 1030,
+          "RequiredTaskID": 60217,
+          "NameTextID": 17001030,
+          "IconPath": "Assets/Data/Widgets/Home/Unlock/Function_24.png"
+        }
+      ]
+    },
+    {
+      "file": "propCommonText.xlsx",
+      "sheet": "CommonText",
+      "fields": [],
+      "rows": [
+        {
+          "ID": "TEXT_HOME_UNLOCK_TITLE",
+          "NumID": 17000001,
+          "Context": "成功解锁"
+        },
+        {
+          "ID": "TEXT_HOME_UNLOCK_DISMISS",
+          "NumID": 17000002,
+          "Context": "点击任意位置关闭"
+        },
+        {
+          "ID": "TEXT_HOME_UNLOCK_WEAPONSTORE",
+          "NumID": 17001005,
+          "Context": "铁匠铺"
+        },
+        {
+          "ID": "TEXT_HOME_UNLOCK_ACCESSORIESSTORE",
+          "NumID": 17001006,
+          "Context": "炼金商店"
+        },
+        {
+          "ID": "TEXT_HOME_UNLOCK_ARMOR",
+          "NumID": 17001008,
+          "Context": "裁缝店"
+        },
+        {
+          "ID": "TEXT_HOME_UNLOCK_RANDOMRALLY",
+          "NumID": 17001014,
+          "Context": "材料副本"
+        },
+        {
+          "ID": "TEXT_HOME_UNLOCK_EVENTLEVEL",
+          "NumID": 17001028,
+          "Context": "探索等级"
+        },
+        {
+          "ID": "TEXT_HOME_UNLOCK_HEROCALL",
+          "NumID": 17001030,
+          "Context": "招募"
+        }
+      ]
+    }
+  ]
+}

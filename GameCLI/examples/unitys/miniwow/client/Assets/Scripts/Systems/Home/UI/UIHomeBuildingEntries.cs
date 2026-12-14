@@ -17,6 +17,83 @@ public sealed class ReqHomeResidentVisit : UIRequestEvent
 [Config("Assets/Data/Widgets/Home/UIHomeBuildingEntries.prefab", WidgetLayer.background, cacheWidget: false)]
 public sealed class UIHomeBuildingEntries : UIWidget<VMHomeBuildingEntries>
 {
+    /// <summary>Original enter and talk states sharing the same physical shop button.</summary>
+    [System.Serializable]
+    private sealed class ShopEntrance
+    {
+        /// <summary>Original equipment shop.</summary>
+        [SerializeField]
+        private int buildingId;
+
+        /// <summary>Existing button graphic with its normal enter sprite.</summary>
+        [SerializeField]
+        private Image button;
+
+        /// <summary>Original talk graphic.</summary>
+        [SerializeField]
+        private Sprite talk;
+
+        /// <summary>Original static talk caption.</summary>
+        [SerializeField]
+        private GameObject caption;
+
+        /// <summary>Recovered navigation effect.</summary>
+        [SerializeField]
+        private GameObject arrow;
+
+        /// <summary>Switches the physical entrance without replacing its Metadata binding.</summary>
+        /// <param name="village">Current committed village.</param>
+        /// <param name="recruit">Resident conversation rules.</param>
+        /// <param name="tasks">Current chapter state.</param>
+        public void Refresh(HomeVillageEntity village, RecruitEntity recruit, TaskCollectionEntity tasks)
+        {
+            bool visible = village.HasResidentConversation(recruit, buildingId, tasks);
+            button.overrideSprite = visible ? talk : null;
+            button.rectTransform.sizeDelta = visible ? new Vector2(117f, 115.5f) : new Vector2(96f, 102f);
+            button.rectTransform.anchoredPosition = visible ? new Vector2(0f, 15.75f) : Vector2.zero;
+            caption.SetActive(visible);
+            if (!visible)
+                arrow.SetActive(false);
+        }
+
+        /// <summary>Highlights the actual talk button once the walking action arrives.</summary>
+        /// <param name="id">Requested resident.</param>
+        /// <param name="action">Current navigation intention.</param>
+        /// <returns>Whether this entrance can accept the talk click.</returns>
+        public bool Guide(int id, TaskPresentationAction action)
+        {
+            if (id != buildingId || !caption.activeSelf || action.status != TaskActionStatus.Running)
+                return false;
+
+            arrow.SetActive(true);
+
+            return true;
+        }
+
+        /// <summary>Applies the original talk presentation before dispatching the visit.</summary>
+        /// <param name="id">Clicked shop.</param>
+        /// <param name="world">Scene owning the player and entrance anchor.</param>
+        public void BeginTalk(int id, HomeScene world)
+        {
+            if (id != buildingId || !caption.activeSelf)
+                return;
+
+            world.FaceResident(id);
+            arrow.SetActive(false);
+        }
+
+        /// <summary>Retires the arrival arrow when the resident entrance leaves interaction range.</summary>
+        public void RefreshArrow()
+        {
+            if (arrow.activeSelf && !button.gameObject.activeInHierarchy)
+                arrow.SetActive(false);
+        }
+    }
+
+    /// <summary>Authored equipment entrances with original conversation states.</summary>
+    [SerializeField]
+    private ShopEntrance[] shopEntrances;
+
     /// <summary>Original per-building countdown projected from its actual world smoke operation.</summary>
     [System.Serializable]
     private sealed class BuildingConstructionPresentation
@@ -287,7 +364,7 @@ public sealed class UIHomeBuildingEntries : UIWidget<VMHomeBuildingEntries>
         var visits = village.CaptureInnVisits();
         vm.InnPeopleCount = string.Format(CommonText.Get(Config.Excel.TEXT_HOME_PATIENT_COUNT),
             visits.Count(visit => visit.phase == InnVisitPhase.GoingToRest || visit.phase == InnVisitPhase.Dining));
-        long innIncome = village.Snapshot().innRevenue;
+        long innIncome = village.innStoredRevenue;
         vm.InnRevenueCount = innIncome.ToString();
         innRevenueAvailable = innIncome > 0;
         taxAvailable = tasks.IsClaimed(Config.Excel.homeTaxSettingConfig[60020].RequiredTaskID);
@@ -297,6 +374,30 @@ public sealed class UIHomeBuildingEntries : UIWidget<VMHomeBuildingEntries>
             if (village.buildings.Level(buildingId) > 0 && village.buildings.IsAvailable(buildingId, tasks))
                 equipmentEntries.Add(buildingId);
         }
+    }
+
+    /// <summary>Refreshes the original enter or talk presentation from committed task state.</summary>
+    /// <param name="village">Current village and visible shops.</param>
+    /// <param name="recruit">Conversation owner.</param>
+    /// <param name="tasks">Current chapter tasks.</param>
+    public void InvalidateShopConversations(HomeVillageEntity village, RecruitEntity recruit,
+        TaskCollectionEntity tasks)
+    {
+        foreach (var entrance in shopEntrances)
+            entrance.Refresh(village, recruit, tasks);
+    }
+
+    /// <summary>Shows a guide arrow on the selected equipment shop after actual arrival.</summary>
+    /// <param name="buildingId">Requested resident.</param>
+    /// <param name="action">Navigation awaiting the actual conversation button.</param>
+    /// <returns>Whether the target talk button is ready.</returns>
+    public bool GuideShopConversation(int buildingId, TaskPresentationAction action)
+    {
+        foreach (var entrance in shopEntrances)
+            if (entrance.Guide(buildingId, action))
+                return true;
+
+        return false;
     }
 
     /// <summary>Shows a failed affordability check without changing the building.</summary>
@@ -383,6 +484,9 @@ public sealed class UIHomeBuildingEntries : UIWidget<VMHomeBuildingEntries>
         RefreshResidentEntry(forgeEntry, 60002, equipmentEntries.Contains(60002));
         RefreshResidentEntry(accessoriesEntry, 60003, equipmentEntries.Contains(60003));
         RefreshResidentEntry(armorEntry, 60016, equipmentEntries.Contains(60016));
+        foreach (var entrance in shopEntrances)
+            entrance.RefreshArrow();
+
         RefreshResidentEntry(hotelEntry, 60017, innAvailable);
         if (taxAvailable)
             RefreshResidentEntry(taxEntry, 60020);
@@ -461,7 +565,7 @@ public sealed class UIHomeBuildingEntries : UIWidget<VMHomeBuildingEntries>
     /// <returns>Whether the intention was sent.</returns>
     private bool OnForgeClick(Button button)
     {
-        return Send(new ReqHomeResidentVisit { buildingId = 60002 });
+        return VisitShop(60002);
     }
 
     /// <summary>Requests the original accessories-store building page.</summary>
@@ -469,7 +573,7 @@ public sealed class UIHomeBuildingEntries : UIWidget<VMHomeBuildingEntries>
     /// <returns>Whether the intention was sent.</returns>
     private bool OnAccessoriesClick(Button button)
     {
-        return Send(new ReqHomeResidentVisit { buildingId = 60003 });
+        return VisitShop(60003);
     }
 
     /// <summary>Requests the original armor-store building page.</summary>
@@ -477,7 +581,18 @@ public sealed class UIHomeBuildingEntries : UIWidget<VMHomeBuildingEntries>
     /// <returns>Whether the intention was sent.</returns>
     private bool OnArmorClick(Button button)
     {
-        return Send(new ReqHomeResidentVisit { buildingId = 60016 });
+        return VisitShop(60016);
+    }
+
+    /// <summary>Shows the immediate click response before opening a shop or its dialogue.</summary>
+    /// <param name="buildingId">Selected equipment shop.</param>
+    /// <returns>Whether the visit request was dispatched.</returns>
+    private bool VisitShop(int buildingId)
+    {
+        foreach (var entrance in shopEntrances)
+            entrance.BeginTalk(buildingId, scene);
+
+        return Send(new ReqHomeResidentVisit { buildingId = buildingId });
     }
 
     /// <summary>Requests the hotel interface.</summary>

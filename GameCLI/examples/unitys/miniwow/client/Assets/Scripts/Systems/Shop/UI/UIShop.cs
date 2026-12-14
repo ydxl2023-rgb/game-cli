@@ -135,8 +135,12 @@ public sealed class UIShop : UIWidget<VMShop>
             vm.Offers.Clear();
             foreach (int id in ids)
             {
-                var item = new VMShopOffer { offerId = id };
-                RefreshOffer(item, inventory, shop.IsTaskRelevant(task) ? task.configuration.Param1 : 0);
+                var item = new VMShopOffer {
+                    offerId = id,
+                    sourceIndex = vm.Offers.Count
+                };
+
+                RefreshOffer(item, inventory);
                 vm.Offers.Add(item);
             }
         }
@@ -146,7 +150,7 @@ public sealed class UIShop : UIWidget<VMShop>
             {
                 var item = vm.Offers[i];
                 item.offerId = ids[i];
-                RefreshOffer(item, inventory, shop.IsTaskRelevant(task) ? task.configuration.Param1 : 0);
+                RefreshOffer(item, inventory);
             }
         }
 
@@ -366,11 +370,9 @@ public sealed class UIShop : UIWidget<VMShop>
     /// <summary>Updates an existing card without recreating its binding.</summary>
     /// <param name="item">The existing card view model.</param>
     /// <param name="inventory">Committed inventory and usage.</param>
-    /// <param name="guideItemId">Item requested by the tracked task, or zero when unrelated.</param>
-    private void RefreshOffer(VMShopOffer item, HomeVillageEntity inventory, int guideItemId)
+    private void RefreshOffer(VMShopOffer item, HomeVillageEntity inventory)
     {
         var offer = Config.Excel.shopGoodsConfig[item.offerId];
-        item.isGuideTarget = offer.ItemID == guideItemId;
         item.Name = CommonText.Get(offer.NameTextID);
         item.ItemTier = string.Format(CommonText.Get(Config.Excel.TEXT_MARKET_TIER), offer.Tier * 10);
         if (item.Icon != offer.IconPath)

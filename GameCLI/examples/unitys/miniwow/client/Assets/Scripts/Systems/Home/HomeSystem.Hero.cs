@@ -5,6 +5,9 @@ using Oathx.Widget;
 /// <summary>Coordinates the roster with the existing Home session and its single transaction owner.</summary>
 public sealed partial class HomeSystem
 {
+    /// <summary>Guide waiting for the roster to bind its real data.</summary>
+    private TaskPresentationAction heroGuide;
+
     /// <summary>Opens the roster through the same loader as the other Home pages.</summary>
     /// <param name="message">Validated navigation destination.</param>
     private void OnHeroEntry(HomeEntryRequested message)
@@ -12,15 +15,46 @@ public sealed partial class HomeSystem
         if (message.route != HomeEntryRoute.Heroes)
             return;
 
-        UISystem.GetSingleton().OpenWidget<UIHero>(page =>
-        {
-            if (!page)
-                return;
+        UISystem.GetSingleton().OpenWidget<UIHero>(OnRosterOpened);
+    }
 
-            var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-            page.Invalidate(HeroCard.Capture(home.village));
-            XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10003, visible = true });
-        });
+    /// <summary>Routes an original HeroMainPage command through the Home destination rules.</summary>
+    /// <param name="action">Guide that owns this request until the page opens.</param>
+    private void OpenGuidedRoster(TaskPresentationAction action)
+    {
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var result = home.RequestRoute(HomeEntryRoute.Heroes);
+        if (result != HomeEntryResult.Allowed)
+        {
+            if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var overlay))
+                overlay.ShowFeedback(result);
+
+            action.Complete(false);
+
+            return;
+        }
+
+        heroGuide = action;
+        UISystem.GetSingleton().OpenWidget<UIHero>(OnRosterOpened);
+    }
+
+    /// <summary>Completes the guide only after the real roster is bound.</summary>
+    /// <param name="page">Loaded roster or a failed resource request.</param>
+    private void OnRosterOpened(UIHero page)
+    {
+        var action = heroGuide;
+        heroGuide = null;
+        if (!page)
+        {
+            action?.Complete(false);
+
+            return;
+        }
+
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        page.Invalidate(HeroCard.Capture(home.village));
+        XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10003, visible = true });
+        action?.Complete(true);
     }
 
     /// <summary>Returns to camp without mutating a preview.</summary>
@@ -51,6 +85,9 @@ public sealed partial class HomeSystem
     /// <summary>Cancels a pending open or immediately releases the roster.</summary>
     private void CloseHeroes()
     {
+        heroGuide?.Complete(false);
+        heroGuide = null;
+
         var widgets = new[] { typeof(UIHero) };
         UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
         if (facilityPages.Contains(10003))

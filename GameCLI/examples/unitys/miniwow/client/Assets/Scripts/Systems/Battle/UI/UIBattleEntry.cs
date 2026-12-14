@@ -99,6 +99,10 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
     [SerializeField]
     private BattleMapCellView mapCell;
 
+    /// <summary>Guide on the original map button shared by the region's fixed stages.</summary>
+    [SerializeField]
+    private TaskGuideTarget fixedGuide;
+
     /// <summary>Native six-slot roster presentation bound by the map authoring tool.</summary>
     [SerializeField]
     private BattleMapRosterView mapRoster;
@@ -198,6 +202,8 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
         bool fixedAvailable = Config.Excel.battleEntryConfig.Values.Any(row => row.AreaID == area.ID
             && row.Mode == (int)FightMode.Fixed);
         bool reactivated = fixedAvailable && !mapCell.gameObject.activeSelf;
+        fixedGuide.BindKey(fixedAvailable && area.BossIDs.Count > 0
+            ? $"Level/ExploreMapPage/BossLayer/{area.BossIDs[0]}/Button" : string.Empty);
         mapCell.gameObject.SetActive(fixedAvailable);
         if (reactivated)
             mapCell.Open();
@@ -248,9 +254,10 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
     {
         var visible = events.Where(item => item.areaId == displayedArea
             && item.status != ExploreRandomEventStatus.Claimed).ToArray();
-        randomEventCell.Show(visible.FirstOrDefault(), OnRandomEvent);
+        var mounted = new HashSet<int>();
+        randomEventCell.Show(visible.FirstOrDefault(), OnRandomEvent, mounted);
         for (int index = 0; index < additionalEvents.Length; index++)
-            additionalEvents[index].Show(visible.ElementAtOrDefault(index + 1), OnRandomEvent);
+            additionalEvents[index].Show(visible.ElementAtOrDefault(index + 1), OnRandomEvent, mounted);
 
         search.Refresh(visible, areaBackground.sprite, balance, deadline);
         if (!string.IsNullOrEmpty(displayedRandomEvent)
@@ -475,16 +482,20 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
         if (vm.Stages == null)
             vm.Stages = new VList<VMBattleStage>();
 
-        var definitions = Config.Excel.battleEntryConfig.Values.Where(row => row.AreaID == selected.AreaID
-            && row.Mode == (int)FightMode.Fixed).ToArray();
+        if (vm.Stages.Count > 0 && Config.Excel.battleEntryConfig[vm.Stages[0].stageId].AreaID != selected.AreaID)
+            vm.Stages.Clear();
+
+        var definitions = Config.Excel.exploreAreaConfig[selected.AreaID].BossIDs
+            .Where(id => Config.Excel.battleEntryConfig.ContainsKey(id))
+            .Select(id => Config.Excel.battleEntryConfig[id])
+            .Where(row => row.AreaID == selected.AreaID && row.Mode == (int)FightMode.Fixed).ToArray();
         for (int index = 0; index < definitions.Length; index++)
         {
             var definition = definitions[index];
             if (index >= vm.Stages.Count)
-                vm.Stages.Add(new VMBattleStage());
+                vm.Stages.Add(new VMBattleStage { stageId = definition.ID });
 
             var row = vm.Stages[index];
-            row.stageId = definition.ID;
             bool cleared = passedStages.Contains(definition.ID);
             bool locked = index > 0 && !passedStages.Contains(definitions[index - 1].ID);
             row.itemId = definition.DropTipItemID;

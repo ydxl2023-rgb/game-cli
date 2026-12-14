@@ -299,7 +299,7 @@ public sealed partial class BlacksmithEntity : XEntity
             return 1;
 
         var setting = Config.Excel.blacksmithSettingConfig[60002];
-        long maximum = Math.Min(setting.MaxQuantity, setting.MaximumItemCount - Stock(village.Snapshot()));
+        long maximum = Math.Min(setting.MaxQuantity, setting.MaximumItemCount - Stock(village.CaptureActivity()));
         var recipe = Config.Excel.blacksmithRecipeConfig[selectedRecipe];
         if (recipe.PaperID != 0)
             maximum = Math.Min(maximum, village.Count(recipe.PaperID));
@@ -350,7 +350,7 @@ public sealed partial class BlacksmithEntity : XEntity
         if (!village.heroes.Contains(heroId))
             return null;
 
-        return CaptureAttributes(village.Snapshot(), heroId);
+        return CaptureAttributes(village.CaptureActivity(), heroId);
     }
 
     /// <summary>Counts real equipped owners independently of equipment pieces and distinct slots.</summary>
@@ -369,7 +369,7 @@ public sealed partial class BlacksmithEntity : XEntity
     /// <returns>Owned heroes satisfying the actual configured equipment requirement.</returns>
     public int CountEquippedHeroes(HomeVillageEntity village, int tier, int quality, int slot)
     {
-        var saved = village.Snapshot().blacksmith;
+        var saved = village.CaptureEquipment();
 
         return village.heroes.GetHeroIds().Distinct().Count(id => saved.Worn(id).Any(item =>
         {
@@ -385,7 +385,7 @@ public sealed partial class BlacksmithEntity : XEntity
     /// <returns>Equipped pieces across all three slots.</returns>
     public int CountEquippedPieces(HomeVillageEntity village, int heroId)
     {
-        return village.heroes.Contains(heroId) ? village.Snapshot().blacksmith.Worn(heroId).Count() : 0;
+        return village.heroes.Contains(heroId) ? village.CaptureEquipment().Worn(heroId).Count() : 0;
     }
 
     /// <summary>Returns the actual distinct slot types without pretending one weapon occupies several parts.</summary>
@@ -397,7 +397,7 @@ public sealed partial class BlacksmithEntity : XEntity
         if (!village.heroes.Contains(heroId))
             return Array.Empty<int>();
 
-        var saved = village.Snapshot().blacksmith;
+        var saved = village.CaptureEquipment();
 
         return saved.Worn(heroId).Select(item => Config.Excel.blacksmithRecipeConfig[item.recipeId].Slot).ToArray();
     }

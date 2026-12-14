@@ -1,10 +1,15 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>Projects one actual discovery into the original native MapCell subtree.</summary>
 public sealed class BattleRandomMapCellView : MonoBehaviour
 {
+    /// <summary>Original clickable MapCell child carrying the displayed battle key.</summary>
+    [SerializeField]
+    private TaskGuideTarget eventGuide;
+
     /// <summary>Recovered native entrance and repeating idle animation clips.</summary>
     [SerializeField]
     private Animation motion;
@@ -63,9 +68,13 @@ public sealed class BattleRandomMapCellView : MonoBehaviour
     /// <summary>Projects one unhandled discovery without changing its business state.</summary>
     /// <param name="current">Actual current event, or null when no discovery exists.</param>
     /// <param name="selection">Parent Widget-owned selection callback.</param>
+    /// <param name="mounted">Battle keys already shown by earlier siblings in this refresh.</param>
     /// <returns>Whether an actual discovery was projected into the original cell.</returns>
-    internal bool Show(ExploreRandomEventSave current, Action<string> selection)
+    internal bool Show(ExploreRandomEventSave current, Action<string> selection, HashSet<int> mounted)
     {
+        if (current == null || eventId != current.eventId)
+            eventGuide.BindKey(string.Empty);
+
         gameObject.SetActive(current != null);
         if (current != null && eventId != current.eventId)
         {
@@ -79,6 +88,8 @@ public sealed class BattleRandomMapCellView : MonoBehaviour
             return false;
 
         var definition = Config.Excel.exploreRandomEventConfig[current.defId];
+        eventGuide.BindKey(mounted.Add(definition.BattleID)
+            ? $"Level/ExploreMapPage/BossLayer/{definition.BattleID}/Button" : string.Empty);
         int quality = definition.Quality;
         icon.sprite = eventIcons[Array.IndexOf(iconPaths, definition.IconPath)];
         qualityMarker.sprite = qualityMarkers[quality];

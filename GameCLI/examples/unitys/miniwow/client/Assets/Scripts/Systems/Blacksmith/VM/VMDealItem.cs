@@ -3,6 +3,10 @@ using Oathx.Widget;
 /// <summary>One reusable entry of the equipment exchange page.</summary>
 public partial class VMDealItem : VM
 {
+    /// <summary>Zero-based position in the filtered source list before UGUI creation.</summary>
+    public int sourceIndex
+    { get; set; }
+
     /// <summary>Stable source key for this row.</summary>
     public long identity
     { get; set; }

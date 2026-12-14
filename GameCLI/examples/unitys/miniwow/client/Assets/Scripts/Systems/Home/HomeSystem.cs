@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using Oathx.Core;
 using Oathx.Entity;
 using Oathx.Widget;
@@ -40,6 +41,9 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <summary>Current task-owned resident navigation awaiting movement and page readiness.</summary>
     private readonly HomeResidentGuide residentGuide = new HomeResidentGuide();
 
+    /// <summary>Unlocks awaiting dismissal of the chapter reward for this claim.</summary>
+    private Config.HomeFeature[] pendingFeatures;
+
     /// <summary>Starts the scene transition and registers the implemented intents.</summary>
     /// <returns>True when the transition has been requested.</returns>
     public override bool OnActive()
@@ -53,6 +57,8 @@ public sealed partial class HomeSystem : RuntimeSystem
         Subscribe<HomeOpeningOperationProgress>(OnOpeningOperationProgress);
         Subscribe<TaskChanged>(OnTaskChanged);
         Subscribe<TaskClaimed>(OnTaskClaimed);
+        Subscribe<ChapterRewardDismissed>(OnChapterRewardDismissed);
+        Subscribe<ReqFeatureUnlockClose>(OnFeatureUnlockClose);
         Subscribe<HomeRewardsGranted>(OnRewardsGranted);
         Subscribe<ReqHomeVillageAction>(OnVillageAction);
         Subscribe<HomeVillageChanged>(OnVillageChanged);
@@ -82,12 +88,13 @@ public sealed partial class HomeSystem : RuntimeSystem
         Subscribe<ReqHeroCompose>(OnHeroCompose);
         Subscribe<ReqHeroEquipment>(OnHeroEquipment);
         Subscribe<ReqHomeShortcut>(OnHomeShortcut);
+        Subscribe<TaskDialogueAvailabilityRequested>(OnDialogueAvailabilityRequested);
         Subscribe<TaskPresentationRequested>(OnTaskPresentation);
         Subscribe<TaskPresentationCancelled>(OnTaskPresentationCancelled);
         Subscribe<HomeResidentNavigationFinished>(residentGuide.OnResidentNavigationFinished);
         Subscribe<HomeFacilityOpened>(residentGuide.OnFacilityOpened);
         Subscribe<HomeResidentSystemReady>(residentGuide.OnResidentSystemReady);
-        Subscribe<HomeManualMovementStarted>(residentGuide.OnManualMovementStarted);
+        Subscribe<HomeManualMovementStarted>(OnManualMovementStarted);
         Subscribe<HomeResidentNavigationRequested>(OnResidentNavigationRequested);
         Subscribe<HomeResidentNavigationCancelled>(OnResidentNavigationCancelled);
         Subscribe<ReqHomeSettlement>(OnSettlement);
@@ -217,6 +224,15 @@ public sealed partial class HomeSystem : RuntimeSystem
     {
         if (request.route == HomeShortcut.Task)
         {
+            var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+            var task = tasks.GetTrackedTask();
+            if (task == null || task.configuration.ID != request.taskId || task.status != request.taskStatus)
+                return;
+
+            if (Config.Excel.villageTaskConfig.TryGetValue(request.taskId, out var step)
+                && (HomeVillageAction)step.Action == HomeVillageAction.Recruit)
+                return;
+
             OnOpeningClaim(new ReqHomeOpeningClaim());
 
             return;
@@ -246,6 +262,7 @@ public sealed partial class HomeSystem : RuntimeSystem
         XPluginUtility.FireEvent(new TaskGuideCancelled());
         XPluginUtility.FireEvent(new HomeSessionClosing());
         facilityPages.Clear();
+        pendingFeatures = null;
         XPluginUtility.FireEvent(new TaskRewardsRegistered { receiver = null });
         if (initialization != null)
         {
@@ -261,6 +278,7 @@ public sealed partial class HomeSystem : RuntimeSystem
             typeof(UIHomeRecruitEntry),
             typeof(UIHomeSettlement),
             typeof(UIHomeSettlementUpgrade),
+            typeof(UIFeatureUnlock),
         };
 
         UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
@@ -427,10 +445,22 @@ public sealed partial class HomeSystem : RuntimeSystem
             home.ShowFeedback(Config.Excel.TEXT_HOME_PENDING);
     }
 
-    /// <summary>Requests the original auction movement and rescue.</summary>
+    /// <summary>Dismisses the opening swipe and interrupts active resident guidance.</summary>
+    /// <param name="message">The player's actual movement gesture.</param>
+    private void OnManualMovementStarted(HomeManualMovementStarted message)
+    {
+        residentGuide.OnManualMovementStarted(message);
+        if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var home))
+            home.OnOpeningSwipe();
+    }
+
+    /// <summary>Requests movement and operation from the mounted world bubble.</summary>
     /// <param name="message">The rescue intention.</param>
     private void OnOpeningRescue(ReqHomeOpeningRescue message)
     {
+        if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var home))
+            home.HideOpeningSwipe();
+
         var runtime = GetRuntime();
         runtime.Rescue();
     }
@@ -447,10 +477,10 @@ public sealed partial class HomeSystem : RuntimeSystem
             return;
         }
 
-        if (entity.opening.fetchingWater || entity.opening.canOperate)
+        if (entity.opening.phase == HomeOpeningPhase.CarryWater)
         {
-            var runtime = GetRuntime();
-            runtime.Rescue();
+            if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var home))
+                home.ShowOpeningSwipe();
 
             return;
         }
@@ -481,6 +511,12 @@ public sealed partial class HomeSystem : RuntimeSystem
         {
             XPluginUtility.FireEvent(new TaskClaimRequested { taskId = task.configuration.ID });
         }
+        else if (task.configuration.GuideID != 0)
+        {
+            XPluginUtility.FireEvent(new TaskGuideRequested { taskId = task.configuration.ID });
+
+            return;
+        }
         else if (Config.Excel.villageTaskConfig.TryGetValue(task.configuration.ID, out var step)
             && ((HomeVillageAction)step.Action == HomeVillageAction.Repair
                 || (HomeVillageAction)step.Action == HomeVillageAction.Craft
@@ -490,23 +526,10 @@ public sealed partial class HomeSystem : RuntimeSystem
 
             return;
         }
-        else if (Config.Excel.villageTaskConfig.TryGetValue(task.configuration.ID, out var purchase)
-            && (HomeVillageAction)purchase.Action == HomeVillageAction.Purchase)
-        {
-            XPluginUtility.FireEvent(new TaskGuideRequested { taskId = task.configuration.ID });
-
-            return;
-        }
-        else if (village.Execute(task.configuration.ID, tasks))
+        else if (step != null && (HomeVillageAction)step.Action == HomeVillageAction.Recruit
+            && village.Execute(task.configuration.ID, tasks))
         {
             VillageTaskObservations.ReportProgress(village);
-        }
-        else if (!Config.Excel.villageTaskConfig.ContainsKey(task.configuration.ID)
-            && task.configuration.GuideID != 0)
-        {
-            XPluginUtility.FireEvent(new TaskGuideRequested { taskId = task.configuration.ID });
-
-            return;
         }
         else
         {
@@ -561,8 +584,28 @@ public sealed partial class HomeSystem : RuntimeSystem
 
         var ui = UISystem.GetSingleton();
         if (ui.TryGetWidget<UIHomeBuildingEntries>(out var entry))
+        {
             entry.Invalidate(entity.village, tasks);
+            RefreshShopConversations(entity.village, entry);
+        }
 
+    }
+
+    /// <summary>Projects the same resident eligibility used by actual world clicks.</summary>
+    /// <param name="village">Current committed village.</param>
+    /// <param name="entry">Live world entrances.</param>
+    private static void RefreshShopConversations(HomeVillageEntity village, UIHomeBuildingEntries entry)
+    {
+        var manager = XEntityManager.GetSingleton();
+        var recruit = manager.QueryEntity<RecruitEntity>();
+        if (!recruit)
+            return;
+
+        var tasks = manager.QueryEntity<TaskCollectionEntity>();
+        if (!tasks)
+            return;
+
+        entry.InvalidateShopConversations(village, recruit, tasks);
     }
 
     /// <summary>Updates transient countdown text without resetting scene input.</summary>
@@ -597,7 +640,11 @@ public sealed partial class HomeSystem : RuntimeSystem
     {
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         if (home && home.IsInitialized())
+        {
             VillageTaskObservations.ReportProgress(home.village);
+            if (UISystem.GetSingleton().TryGetWidget<UIHomeBuildingEntries>(out var entry))
+                RefreshShopConversations(home.village, entry);
+        }
 
         if (UISystem.GetSingleton().TryGetWidget<UIHomeOpening>(out _))
             RefreshOpening();
@@ -612,11 +659,58 @@ public sealed partial class HomeSystem : RuntimeSystem
 
         XPluginUtility.FireEvent(new HomeVillageChanged());
         var configuration = Config.Excel.taskConfig[message.taskId];
-        if (configuration.Rewards.Count == 0)
+        var features = Config.Excel.homeFeatureConfig.Values
+            .Where(row => row.RequiredTaskID == message.taskId).ToArray();
+        if (features.Length > 0)
+        {
+            if (message.fromChapter && configuration.Rewards.Count > 0)
+                pendingFeatures = features;
+            else
+                ShowFeatures(features);
+        }
+
+        if (message.fromChapter || configuration.Rewards.Count == 0)
             return;
 
         if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var overlay))
             overlay.PlayTaskRewards(configuration);
+    }
+
+    /// <summary>Shows newly unlocked facilities after the separate chapter bundle closes.</summary>
+    /// <param name="message">Confirmation that the reward surface has been released.</param>
+    private void OnChapterRewardDismissed(ChapterRewardDismissed message)
+    {
+        if (pendingFeatures == null)
+            return;
+
+        var features = pendingFeatures;
+        pendingFeatures = null;
+        ShowFeatures(features);
+    }
+
+    /// <summary>Opens one notification for all facilities unlocked by the same receipt.</summary>
+    /// <param name="features">Ordered entries from the local projection of the feature table.</param>
+    private static void ShowFeatures(Config.HomeFeature[] features)
+    {
+        UISystem.GetSingleton().OpenWidget<UIFeatureUnlock>(page =>
+        {
+            if (page && !page.Invalidate(features))
+                CloseFeatures();
+        });
+    }
+
+    /// <summary>Releases the backdrop without claiming a task again.</summary>
+    /// <param name="message">Background click from the active feature page.</param>
+    private void OnFeatureUnlockClose(ReqFeatureUnlockClose message)
+    {
+        CloseFeatures();
+    }
+
+    /// <summary>Releases the feature surface after dismissal or a failed capture.</summary>
+    private static void CloseFeatures()
+    {
+        System.Type[] widgets = { typeof(UIFeatureUnlock) };
+        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
     }
 
     /// <summary>Reuses the task reward presentation for actual dungeon and tax receipts.</summary>
@@ -697,10 +791,38 @@ public sealed partial class HomeSystem : RuntimeSystem
         XPluginUtility.FireEvent(new SystemActive { id = 10005, complete = new ShopOpenRequested() });
     }
 
+    /// <summary>Prevents dialogue playback behind a facility result that owns Home input.</summary>
+    /// <param name="message">Current availability query from the completion scheduler.</param>
+    private void OnDialogueAvailabilityRequested(TaskDialogueAvailabilityRequested message)
+    {
+        message.homeAvailable = facilityPages.Count == 0 && IsReady();
+    }
+
     /// <summary>Accepts configured navigation for implemented resident destinations.</summary>
     /// <param name="message">Task-owned presentation handle and numeric building identity.</param>
     private void OnTaskPresentation(TaskPresentationRequested message)
     {
+        if (message.action.operation == TaskPresentation.OpenUI
+            && message.action.argument.AsString() == "HeroMainPage")
+        {
+            message.accepted = true;
+            OpenGuidedRoster(message.action);
+
+            return;
+        }
+
+        if (message.action.operation == TaskPresentation.Tips)
+        {
+            message.accepted = true;
+            bool visible = UISystem.GetSingleton().TryGetWidget<UIHome>(out var overlay);
+            if (visible)
+                overlay.ShowFeedback(checked((int)message.action.argument.AsNumber()));
+
+            message.action.Complete(visible);
+
+            return;
+        }
+
         if (message.action.operation == TaskPresentation.ShowMain)
         {
             XPluginUtility.FireEvent(new HomeMainRequested());
@@ -757,6 +879,9 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <param name="message">Original guide cancellation.</param>
     private void OnTaskPresentationCancelled(TaskPresentationCancelled message)
     {
+        if (ReferenceEquals(heroGuide, message.action))
+            CloseHeroes();
+
         residentGuide.Cancel(message.action, GetRuntime());
     }
 

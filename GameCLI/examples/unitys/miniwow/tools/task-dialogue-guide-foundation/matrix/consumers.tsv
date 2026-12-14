@@ -1,0 +1,44 @@
+condition	owner	status	source_or_required_event	rule_or_gap
+AdventureEventTimes	066	已有	ExploreSystem saved.explore.counts	事件类型后累计，观察已提交结果
+AreaExploreLevelTo	066	已有	ExploreSystem level.Level	按区域当前探索等级，后续区域取决于资源
+AssembleAreaQualityRandomBoss	072/046	部分	BattleSystem.Search.ReportSearchProgress	按区域品质累计胜场，区域20品质0的任意聚合需补核
+AssembleHeroUpStar	070	已有	HomeVillageEntity.HeroProgressFor	已上阵英雄星级相对初星的差额
+AssembleRandomBossTimes	072	部分	BattleSystem.ReportProgress randomVictories	多章复用同一历史计数，逐次任务的激活时点待核
+AssembleTargetFixBossTimes	068	已有	BattleSystem saved.assemblies	按固定关卡已提交集结计数
+BuildingUpLevelTo	067	已有	VillageTaskObservations.ReportProgress	按建筑ID当前等级
+CampaignCompleteStage	049	外部	领地战役页面与挑战成功结算	关卡1
+ClearDesignatedDungeonChapter	043	外部	圣印塔逐层胜利页和通关收据	按层配置ID
+CumulativeAdventureSelectArea	066	已有	ExploreSystem saved.explore.areaSelections	按区域成功选择累计
+CumulativeBuildEquipmentConditionTimes	077	已有	VillageTaskObservations.ReportEquipment	BlacksmithEntity.CountEquipment 已制按三参数过滤
+CumulativeBuildItemTimes	064/065	已有	InnSystem / HospitalSystem	按产物ID累计已生产量
+CumulativeExpeditionRefreshTimes	072	已有	BattleSystem.Search.ReportSearchProgress	成功搜索购买收据数
+CumulativeItemPurchaseCount	075	已有	ShopSystem	按已购道具ID累计
+CumulativePVPTimes	042	外部	竞技场挑战页面和参战收据	历史累计
+CumulativeStatueUpGrade	045	外部	圣印强化页与成功扣料升级收据	历史累计
+CumulativeTradeEquipmentConditionTimes	077	已有	VillageTaskObservations.ReportEquipment	BlacksmithEntity.CountEquipment 已售按三参数过滤
+EquipHeroTimes	068	部分	BattleSystem.ReportProgress deployment.slots.Count	实际上阵人数，减员时须核回落
+FinishTalk	076	部分	HomeOpeningRuntime / RecruitSystem.ReportProgress	救火救援3、吹哨2、NPC11，后段NPC依赖真实建筑交互
+ForgeAnyEquipment	077/051	已有	TaskCollectionEntity + TaskEntity.GetObservedProgress	31处按激活后成功件数，含旧档carry
+GuildLevelTo	067	已有	VillageTaskObservations.ReportProgress	当前村庄等级
+HaveStatueNumber	044	外部	圣印装配页与有效装配清单	按参数筛选已装配数量
+HeroEquipmentLevel	077	已有	BlacksmithEntity.CountEquippedHeroes	按三参数统计当前装备人数
+HeroRecruitmentCount	070	已有	HomeVillageEntity.HeroProgressFor	按任务ID读取激活后taskCalls
+ItemPurchaseCount	075	已有	ShopSystem setting.FreeHornOfferID	免费商品购买成功记录
+ManorCheerOthersWinTimes	053	外部	助威链接入口与被助威者成功回执	独立次数，不能用自采集
+ManorGatherResourceTimes	048/049	外部	领地资源点页面与采集收据	参数[-1,0]，累计窗口待玩法核定
+ManorHasGatheredResource	048	外部	领地资源点和首次采集标记	真实成功采集
+ManorPlunderResourceTimes	050	外部	领地抢夺页和资源抢夺结算	独立次数
+MysticRealmCompleteStage	049	外部	秘境挑战页与胜利收据	难度1第1层
+OpenSystem	036/037	外部	TaskProxy.RequestOpenSystem	4 首充礼包，1 每日任务，需真实页面打开
+PVPTimes	042/053	外部	竞技场参战结算	独立任务次数，不能复用累计
+PassedBattleId	068	已有	BattleSystem saved.passedStages	按关卡ID通关，重复胜利不重复累计
+ReceiveBuildingGold	065	已有	HospitalSystem / HomeVillageEntity.ReceiveHospitalIncome	医院实收收据
+ReceiveFreeHero	070	已有	VillageTaskObservations.ReportProgress / RecruitSystem.ReportProgress	按免费英雄归属与完成收据
+ReceiveSevenDaySignReward	039	外部	七日签到页面和领奖收据	成功领取
+ReceiveTrialOfGrowthReward	040	外部	成长试炼页面和领奖收据	成功领取
+SweepDungeon	047	外部	圣印塔扫荡页面和结算	资格通过且完成扫荡
+TaxTime	072	部分	TaxSystem village.taxCollectionCount	真实税金领取，重复目标的激活时点待核
+TotalHeroRecruitmentCount	070	已有	HomeVillageEntity.HeroProgressFor	regularCount历史累计，免费英雄及奖励激活不递增
+TradeEquipmentTimes	077	已有	VillageTaskObservations.ReportEquipment / TaskEntity.GetObservedProgress	saved.sold按ConditionItems.Id去重，Num为0
+UpBlessTotalTimes	050	外部	领地祝福页面和升级成功收据	历史累计30次
+UseCostItem	064/065	已有	InnSystem / HospitalSystem	按实际建筑服务消耗

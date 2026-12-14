@@ -270,3 +270,16 @@ __pycache__/
 /tools/equipment-system/**/*.dll
 /tools/equipment-system/**/*.pdb
 /tools/equipment-system/**/*.rsp
+
+# MW-076 and MW-054 local CLI output. Keep source art, reports and evidence indexes.
+/tools/task-dialogue-guide-foundation/evidence/*.stdout
+/tools/task-dialogue-guide-foundation/evidence/refresh[0-9]*.json
+/tools/task-dialogue-guide-foundation/evidence/compile[0-9]*.json
+/tools/task-dialogue-guide-foundation/evidence/console[0-9]*.json
+/tools/mainline-chapters-01-10/opening/native.jsonl
+/tools/mainline-chapters-01-10/**/*.mp4
+/tools/mainline-chapters-01-10/**/runs/
+/tools/mainline-chapters-01-10/**/backups/
+# Keep final checks (10) and candidate manifests, omit intermediate scans.
+/tools/task-dialogue-guide-foundation/evidence/code[1-9].json
+/tools/task-dialogue-guide-foundation/evidence/architecture[1-9].json

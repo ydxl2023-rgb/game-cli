@@ -299,6 +299,7 @@ public sealed partial class UIBlacksmith
         bool fits, BlacksmithPurchase pending, long gold)
     {
         var row = index < vm.DealList.Count ? vm.DealList[index] : new VMDealItem();
+        row.sourceIndex = index;
         var recipe = Excel.blacksmithRecipeConfig[item.recipeId];
         row.identity = item.id;
         row.DealIcon = recipe.IconPath;

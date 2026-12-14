@@ -1,0 +1,97 @@
+{
+  "chapters": 114,
+  "positions": 754,
+  "conditions": 43,
+  "shapes": {
+    "EmptyCondition": 141,
+    "OneParamCondition": 512,
+    "ListParamCondition": 2,
+    "ThreeParamCondition": 71,
+    "TwoParamCondition": 28
+  },
+  "entries": 285,
+  "nodes": 1107,
+  "actions": {
+    "ShowMain": 10,
+    "SelectExploreArea": 1,
+    "OpenUI": 2,
+    "GuideFinger": 817,
+    "Navigation": 26,
+    "Wait": 245,
+    "Conversation": 5,
+    "Tips": 1
+  },
+  "needSave": [
+    8023001,
+    8024001,
+    8025001,
+    8026001,
+    8027001
+  ],
+  "positiveFailure": 0,
+  "conditionsUsed": {
+    "true": 1107
+  },
+  "items": 34,
+  "rewardSizes": {
+    "0": 4,
+    "1": 700,
+    "2": 48,
+    "7": 1,
+    "3": 1
+  },
+  "staticFingerMatches": 310,
+  "distinctFingerTargets": 151,
+  "taskUnlock": {
+    "SideTask": 6
+  },
+  "featureRows": 80,
+  "featureGuides": 0,
+  "triggerRows": 15,
+  "triggerOverlap": 0,
+  "conversationGroups": 53,
+  "lines": 61,
+  "extraImages": 3,
+  "contextEntries": {
+    "tbtask.JumpType": 280,
+    "tbtask.GuideConversationID": 5,
+    "tbbattlearea.JumpType": 14,
+    "tbbuilding.JumpType": 8,
+    "tbbuildinglevel.JumpType": 3,
+    "tbglobal.HotelGuideConversation": 1,
+    "tbglobal.HospitalGuideConversation": 1,
+    "tbglobal.ForgeGuideConversation": 1,
+    "tbglobal.DefeatGuideConversation": 1,
+    "tbglobal.GatherTipsGuideID": 1,
+    "tbitem.Jump": 5,
+    "nonchapter.JumpType": 44,
+    "nonchapter.GuideConversationID": 2,
+    "literal": 12,
+    "unconfirmed.tbglobal.LoginGuideConversation": 1,
+    "unconfirmed.tbglobal.ExploreGuideConversation": 1,
+    "unconfirmed.tbmanorglobal.WokerrCallGuideID": 1
+  },
+  "itemReferences": 194,
+  "allContextNodes": 1324,
+  "dangling": [
+    1028008
+  ],
+  "missingEntries": [
+    [
+      "nonchapter.JumpType",
+      3000001
+    ],
+    [
+      "nonchapter.JumpType",
+      4000001
+    ],
+    [
+      "nonchapter.GuideConversationID",
+      8000012
+    ],
+    [
+      "nonchapter.GuideConversationID",
+      8000013
+    ]
+  ]
+}

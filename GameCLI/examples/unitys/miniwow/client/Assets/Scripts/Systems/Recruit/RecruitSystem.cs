@@ -22,6 +22,18 @@ public sealed class RecruitActorArrived : IEvent
     { get; set; }
 }
 
+/// <summary>Queries the current owner before starting a delayed chapter conversation.</summary>
+public sealed class TaskDialogueAvailabilityRequested : IEvent
+{
+    /// <summary>Whether the current Home session has released foreground facility input.</summary>
+    public bool homeAvailable
+    { get; set; }
+
+    /// <summary>True only when the active presentation owner can open a conversation now.</summary>
+    public bool available
+    { get; set; }
+}
+
 /// <summary>Coordinates configured conversations, whistle playback and recruitment receipts.</summary>
 public sealed class RecruitSystem : RuntimeSystem
 {
@@ -65,12 +77,14 @@ public sealed class RecruitSystem : RuntimeSystem
         Subscribe<ReqRecruitCallMultiply>(OnCallMultiply);
         Subscribe<ReqRecruitCallRefresh>(OnCallRefresh);
         Subscribe<HomeVillageChanged>(OnVillageChanged);
+        Subscribe<TaskDialogueAvailabilityRequested>(OnDialogueAvailabilityRequested);
         Subscribe<TaskPresentationRequested>(OnPresentation);
         Subscribe<TaskPresentationCancelled>(OnPresentationCancelled);
         Subscribe<HomeResidentNavigationFinished>(OnNavigationFinished);
         Subscribe<HomeManualMovementStarted>(OnManualMovement);
         Subscribe<TaskChanged>(OnTaskChanged);
         Subscribe<TaskClaimed>(OnTaskClaimed);
+        Subscribe<ChapterRewardDismissed>(OnChapterRewardDismissed);
         Subscribe<ReqRecruitCloseHeroReward>(OnHeroRewardClose);
 
         return InstallRecruit();
@@ -147,7 +161,7 @@ public sealed class RecruitSystem : RuntimeSystem
 
         ReportProgress();
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        var saved = home.village.Snapshot();
+        var saved = home.village.CaptureActivity();
         if (saved.recruit.pendingHorn != 0 && dialogueAction == null && openingStep == null
             && !UISystem.GetSingleton().TryGetWidget<UIRecruit>(out _))
         {
@@ -183,7 +197,7 @@ public sealed class RecruitSystem : RuntimeSystem
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
-        var step = recruit.FindStep(buildingId, home.village.Snapshot(), tasks);
+        var step = recruit.FindStep(buildingId, home.village.CaptureActivity(), tasks);
         if (step == null)
             return;
 
@@ -214,18 +228,37 @@ public sealed class RecruitSystem : RuntimeSystem
         CloseRecruit();
     }
 
+    /// <summary>Leaves due chapter lines queued while recruitment or another dialogue owns the page.</summary>
+    /// <param name="message">Synchronous availability query from the task scheduler.</param>
+    private void OnDialogueAvailabilityRequested(TaskDialogueAvailabilityRequested message)
+    {
+        var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
+        message.available = CanOpenGuideDialogue(recruit);
+    }
+
+    /// <summary>Checks both pending interactions and ready pages that own the recruitment surface.</summary>
+    /// <param name="recruit">Selection owner for the active Home session.</param>
+    /// <returns>Whether a task dialogue can open without displacing an ongoing operation.</returns>
+    private bool CanOpenGuideDialogue(RecruitEntity recruit)
+    {
+        var ui = UISystem.GetSingleton();
+
+        return IsActive() && dialogueAction == null && openingStep == null && arrivalRequest == null
+            && navigation == null && recruit.selectedStep == 0
+            && !ui.TryGetWidget<UIRecruit>(out _) && !ui.TryGetWidget<UIRecruitCall>(out _)
+            && !ui.TryGetWidget<UIRecruitWhistle>(out _) && !ui.TryGetWidget<UIHeroReward>(out _);
+    }
+
     /// <summary>Displays a task-owned original conversation without selecting a recruitment operation.</summary>
     /// <param name="message">Guide action retaining completion and cancellation ownership.</param>
     private void OpenGuideDialogue(TaskPresentationRequested message)
     {
         int group = checked((int)message.action.argument.AsNumber());
-        var lines = Config.Excel.recruitDialogueConfig.Values.Where(row => row.GroupID == group)
-            .OrderBy(row => row.ID).ToArray();
+        var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
+        var lines = recruit.GetDialogueGroup(group).ToArray();
         var ui = UISystem.GetSingleton();
         message.accepted = true;
-        if (!IsActive() || lines.Length == 0 || dialogueAction != null || openingStep != null || arrivalRequest != null
-            || ui.TryGetWidget<UIRecruit>(out _) || ui.TryGetWidget<UIRecruitCall>(out _)
-            || ui.TryGetWidget<UIRecruitWhistle>(out _) || ui.TryGetWidget<UIHeroReward>(out _))
+        if (lines.Length == 0 || !CanOpenGuideDialogue(recruit))
         {
             message.action.Complete(false);
 
@@ -237,7 +270,8 @@ public sealed class RecruitSystem : RuntimeSystem
         dialogueLines = lines;
         dialogueIndex = 0;
         XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10010, visible = true });
-        ui.OpenWidget<UIRecruit>(OnDialogueOpened);
+        if (ReferenceEquals(dialogueAction, action))
+            ui.OpenWidget<UIRecruit>(OnDialogueOpened);
 
         /// <summary>Initializes only the still-owned dialogue after the framework finishes loading.</summary>
         /// <param name="widget">Existing conversation page with its authored typing and portrait bindings.</param>
@@ -272,7 +306,7 @@ public sealed class RecruitSystem : RuntimeSystem
         action.Complete(succeeded);
     }
 
-    /// <summary>Opens a conversation only after the player actually arrives.</summary>
+    /// <summary>Waits for the equipment resident's talk button or opens a direct story encounter.</summary>
     /// <param name="message">World route outcome.</param>
     private void OnNavigationFinished(HomeResidentNavigationFinished message)
     {
@@ -282,6 +316,14 @@ public sealed class RecruitSystem : RuntimeSystem
         if (!message.arrived)
         {
             CompleteNavigation(false);
+
+            return;
+        }
+
+        if (Config.Excel.blacksmithShopConfig.ContainsKey(message.buildingId))
+        {
+            CompleteNavigation(UISystem.GetSingleton().TryGetWidget<UIHomeBuildingEntries>(out var entries)
+                && entries.GuideShopConversation(message.buildingId, navigation));
 
             return;
         }
@@ -321,7 +363,7 @@ public sealed class RecruitSystem : RuntimeSystem
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
-        var step = recruit.FindStep(message.buildingId, home.village.Snapshot(), tasks);
+        var step = recruit.FindStep(message.buildingId, home.village.CaptureActivity(), tasks);
         if (step == null)
         {
             CompleteNavigation(false);
@@ -342,7 +384,7 @@ public sealed class RecruitSystem : RuntimeSystem
         }
 
         if ((RecruitStepKind)step.Kind == RecruitStepKind.Call
-            && home.village.Snapshot().recruit.regularCount > 0)
+            && home.village.CaptureActivity().recruit.regularCount > 0)
         {
             OpenCall(step);
             CompleteNavigation(true);
@@ -401,7 +443,7 @@ public sealed class RecruitSystem : RuntimeSystem
 
         var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        if (home.village.Snapshot().recruit.pendingHorn != 0)
+        if (home.village.CaptureActivity().recruit.pendingHorn != 0)
             widget.PlayMovie();
         else
             widget.Invalidate(recruit.GetDialogue());
@@ -592,7 +634,7 @@ public sealed class RecruitSystem : RuntimeSystem
             return;
 
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        var saved = home.village.Snapshot().recruit;
+        var saved = home.village.CaptureActivity().recruit;
         var ui = UISystem.GetSingleton();
         if (saved.pendingCallRuleVersion < 3 || !saved.pendingCallNewHero
             || !call.PresentsResult(saved.pendingCallReceipt)
@@ -631,7 +673,7 @@ public sealed class RecruitSystem : RuntimeSystem
         {
             int itemId = message.useDiamond ? Config.Excel.recruitCallSettingConfig[1].DiamondID : step.CostItemID;
             long cost = message.useDiamond
-                ? RecruitEntity.GetCallDiamondCost(home.village.Snapshot(), message.multiplier)
+                ? RecruitEntity.GetCallDiamondCost(home.village.CaptureActivity(), message.multiplier)
                 : step.CostCount * message.multiplier;
             bool insufficient = home.village.Count(itemId) < cost;
             int missing = message.useDiamond ? Config.Excel.TEXT_RECRUIT_DYNAMIC_DIAMONDS_MISSING
@@ -642,7 +684,7 @@ public sealed class RecruitSystem : RuntimeSystem
         }
 
         widget.Invalidate(home.village, recruit, step, home.Snapshot().profile.gem);
-        widget.PlayCalling(home.village.Snapshot().recruit.pendingCall, message.useDiamond);
+        widget.PlayCalling(home.village.CaptureActivity().recruit.pendingCall, message.useDiamond);
         ReportProgress();
         XPluginUtility.FireEvent(new HomeVillageChanged());
     }
@@ -666,7 +708,7 @@ public sealed class RecruitSystem : RuntimeSystem
             return;
 
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        var pending = home.village.Snapshot().recruit;
+        var pending = home.village.CaptureActivity().recruit;
         int before = pending.pendingCallLevelBefore;
         int after = pending.pendingCallLevelAfter;
         if (!home.village.AcknowledgeRecruitCall(message.transactionId))
@@ -757,9 +799,14 @@ public sealed class RecruitSystem : RuntimeSystem
     /// <param name="message">Actual task claim result.</param>
     private void OnTaskClaimed(TaskClaimed message)
     {
-        if (message.result != TaskClaimResult.Claimed)
-            return;
+        if (message.result == TaskClaimResult.Claimed && !message.fromChapter)
+            ShowHeroReward();
+    }
 
+    /// <summary>Resumes committed hero feedback after the chapter bundle closes.</summary>
+    /// <param name="message">Dismissal of the original reward popup.</param>
+    private void OnChapterRewardDismissed(ChapterRewardDismissed message)
+    {
         ShowHeroReward();
     }
 
@@ -767,7 +814,7 @@ public sealed class RecruitSystem : RuntimeSystem
     private void ShowHeroReward()
     {
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        var saved = home.village.Snapshot();
+        var saved = home.village.CaptureActivity();
         var ui = UISystem.GetSingleton();
         if (!IsActive() || saved.recruit.pendingRewards.Count == 0 || saved.recruit.pendingCall != 0
             || saved.recruit.pendingHorn != 0 || dialogueAction != null || openingStep != null
@@ -790,7 +837,7 @@ public sealed class RecruitSystem : RuntimeSystem
         if (widget)
         {
             var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-            var receipt = home.village.Snapshot().recruit.pendingRewards.FirstOrDefault();
+            var receipt = home.village.CaptureActivity().recruit.pendingRewards.FirstOrDefault();
             if (receipt != null)
                 widget.Invalidate(home.village, receipt);
         }
@@ -810,7 +857,7 @@ public sealed class RecruitSystem : RuntimeSystem
         if (!home.village.AcknowledgeHeroReward(message.taskId, message.itemId, message.callReceipt))
             return;
 
-        var next = home.village.Snapshot().recruit.pendingRewards.FirstOrDefault();
+        var next = home.village.CaptureActivity().recruit.pendingRewards.FirstOrDefault();
         if (next != null)
             widget.Invalidate(home.village, next);
         else
@@ -837,7 +884,7 @@ public sealed class RecruitSystem : RuntimeSystem
         if (!home || !home.IsInitialized())
             return false;
 
-        var saved = home.village.Snapshot();
+        var saved = home.village.CaptureActivity();
 
         var observation = new TaskProgressReported {
             condition = Config.ETaskConditionType.TotalHeroRecruitmentCount,
@@ -854,7 +901,7 @@ public sealed class RecruitSystem : RuntimeSystem
     {
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-        var saved = home.village.Snapshot();
+        var saved = home.village.CaptureActivity();
         ReportRegularCount();
         foreach (int id in saved.recruit.completed)
         {

@@ -3,6 +3,10 @@ using Oathx.Widget;
 /// <summary>Original ShopHeroDeal row projected from one actually owned hero.</summary>
 public partial class VMBlacksmithHero : VM
 {
+    /// <summary>Zero-based position in the filtered source list before UGUI creation.</summary>
+    public int sourceIndex
+    { get; set; }
+
     /// <summary>Owned identity submitted by the row's transaction button.</summary>
     public int heroId
     { get; set; }

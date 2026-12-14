@@ -124,7 +124,8 @@ public sealed partial class RecruitEntity : XEntity
         foreach (var step in Excel.recruitStepConfig.Values)
             if (step.BuildingID == buildingId && tasks.IsClaimed(step.RequiredTaskID)
                 && !saved.recruit.completed.Contains(step.ID) && HasRequiredBuilding(saved, step)
-                && tasks.IsActive(step.ID))
+                && tasks.IsActive(step.ID) && (!Excel.blacksmithShopConfig.ContainsKey(buildingId)
+                    || tasks.GetChapterTasks().FirstOrDefault()?.configuration.ID == step.ID))
                 return step;
 
         foreach (var step in Excel.recruitStepConfig.Values)
@@ -144,14 +145,21 @@ public sealed partial class RecruitEntity : XEntity
         dialogueIndex = 0;
     }
 
+    /// <summary>Filters the exported source rows in their original group sequence.</summary>
+    /// <param name="group">Configured conversation group.</param>
+    /// <returns>Matching lines in table order.</returns>
+    public IEnumerable<RecruitDialogue> GetDialogueGroup(int group)
+    {
+        return Excel.recruitDialogueConfig.Values.Where(row => row.GroupID == group);
+    }
+
     /// <summary>Reads the current original conversation row.</summary>
     /// <returns>The row currently displayed.</returns>
     public RecruitDialogue GetDialogue()
     {
         int group = Excel.recruitStepConfig[selectedStep].DialogueGroupID;
 
-        return Excel.recruitDialogueConfig.Values.Where(row => row.GroupID == group)
-            .OrderBy(row => row.ID).ElementAt(dialogueIndex);
+        return GetDialogueGroup(group).ElementAt(dialogueIndex);
     }
 
     /// <summary>Advances original dialogue without committing gameplay before the final line.</summary>
@@ -159,7 +167,7 @@ public sealed partial class RecruitEntity : XEntity
     public bool NextDialogue()
     {
         int group = Excel.recruitStepConfig[selectedStep].DialogueGroupID;
-        int count = Excel.recruitDialogueConfig.Values.Count(row => row.GroupID == group);
+        int count = GetDialogueGroup(group).Count();
         if (dialogueIndex + 1 >= count)
             return false;
 

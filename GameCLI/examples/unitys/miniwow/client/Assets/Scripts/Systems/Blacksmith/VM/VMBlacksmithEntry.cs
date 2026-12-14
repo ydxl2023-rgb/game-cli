@@ -3,6 +3,10 @@ using Oathx.Widget;
 /// <summary>Bindings for the forge presentation.</summary>
 public partial class VMBlacksmithEntry : VM
 {
+    /// <summary>Zero-based position in the filtered source list before UGUI creation.</summary>
+    public int sourceIndex
+    { get; set; }
+
     /// <summary>Recipe or equipment identity carried by this row.</summary>
     public long identity
     { get; set; }

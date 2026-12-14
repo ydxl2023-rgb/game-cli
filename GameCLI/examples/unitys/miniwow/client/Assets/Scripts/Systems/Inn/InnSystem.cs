@@ -336,7 +336,7 @@ public sealed class InnSystem : RuntimeSystem
             return;
 
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        long amount = home.village.Snapshot().innRevenue;
+        long amount = home.village.innStoredRevenue;
         if (incomeFlight != null || amount <= 0)
             return;
 

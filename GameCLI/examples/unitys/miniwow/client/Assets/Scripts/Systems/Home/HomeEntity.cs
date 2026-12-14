@@ -268,6 +268,16 @@ public sealed class HomeEntity : XEntity
         return HomeEntryResult.Allowed;
     }
 
+    /// <summary>Checks the same visibility and unlock rules for a guide as for a Home button.</summary>
+    /// <param name="destination">Typed destination requested by a guide.</param>
+    /// <returns>The current availability of the matching entry.</returns>
+    public HomeEntryResult RequestRoute(HomeEntryRoute destination)
+    {
+        var entry = state.entries.FirstOrDefault(item => item.route == destination && item.visible);
+
+        return entry == null ? HomeEntryResult.Invalid : RequestEntry(entry.id, out _);
+    }
+
     /// <summary>Atomically installs validated actor data into an empty town.</summary>
     /// <param name="spawns">Detached actor definitions supplied by scene authoring.</param>
     /// <returns>Whether every definition was valid and installed.</returns>

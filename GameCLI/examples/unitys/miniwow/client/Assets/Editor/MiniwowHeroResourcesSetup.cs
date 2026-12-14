@@ -39,11 +39,20 @@ public static class MiniwowHeroResourcesSetup
     /// <returns>Actual model geometry and saved prefab identities.</returns>
     public static string Build(bool dryRun)
     {
+        return Build(dryRun, source);
+    }
+
+    /// <summary>Imports a specific reviewed group of original assets.</summary>
+    /// <param name="dryRun">Check the source identities without changing assets.</param>
+    /// <param name="manifest">Source file selected by the explicit authoring operation.</param>
+    /// <returns>Verified source counts or native readback.</returns>
+    private static string Build(bool dryRun, string manifest)
+    {
         MiniwowAndroidBuildSetup.RequireIdentity();
         if (EditorApplication.isPlayingOrWillChangePlaymode)
             throw new InvalidOperationException("Hero resource authoring requires stopped edit mode.");
 
-        var input = JObject.Parse(File.ReadAllText(source));
+        var input = JObject.Parse(File.ReadAllText(manifest));
         var imports = input["models"].SelectMany(item => item["imports"])
             .Concat(input["effectImports"]["assets"]).Concat(input["recruitEffectImports"]["assets"])
             .Concat(input["audioImports"] ?? new JArray())
@@ -169,6 +178,13 @@ public static class MiniwowHeroResourcesSetup
         BindExploration(input);
         BindDeployment(input);
         BindWorld(input);
+        if (manifest != source)
+        {
+            BindPage("Assets/Data/Widgets/Hero/UIHero.prefab", "modelIds", "models", input);
+            BindPage("Assets/Data/Widgets/Recruit/UIRecruitCall.prefab", "modelIds", "models", input);
+            BindPage("Assets/Data/Widgets/Recruit/UIHeroReward.prefab", "heroIds", "skeletons", input);
+        }
+
         AssetDatabase.SaveAssets();
 
         return new JObject
@@ -191,6 +207,14 @@ public static class MiniwowHeroResourcesSetup
         File.Delete(request);
         try
         {
+            if (operation == "preview-mainline" || operation == "apply-mainline")
+            {
+                File.WriteAllText(response, Build(operation == "preview-mainline",
+                    "Library/GameCLI/MW054/heroes/representative-resources.json"));
+
+                return;
+            }
+
             if (operation != "preview" && operation != "apply")
                 throw new InvalidDataException(operation);
 
@@ -199,6 +223,35 @@ public static class MiniwowHeroResourcesSetup
         catch (Exception error)
         {
             File.WriteAllText(response, error.ToString());
+        }
+    }
+
+    /// <summary>Adds the reviewed hero skeletons without rebuilding the page or replacing existing identities.</summary>
+    /// <param name="path">Existing native page.</param>
+    /// <param name="ids">Serialized hero identities.</param>
+    /// <param name="models">Parallel skeleton references.</param>
+    /// <param name="input">Original business models.</param>
+    private static void BindPage(string path, string ids, string models, JObject input)
+    {
+        var root = PrefabUtility.LoadPrefabContents(path);
+        try
+        {
+            var owner = root.GetComponentsInChildren<Component>(true).Single(component => component
+                && new SerializedObject(component).FindProperty(ids) != null);
+            var data = new SerializedObject(owner);
+            foreach (int id in input["businessRepresentatives"].Values<int>())
+            {
+                int index = Key(data, ids, new[] { models }, id);
+                var row = input["models"].Single(item => (int)item["heroId"] == id);
+                data.FindProperty(models).GetArrayElementAtIndex(index).objectReferenceValue = Model(row);
+            }
+
+            data.ApplyModifiedPropertiesWithoutUndo();
+            PrefabUtility.SaveAsPrefabAsset(root, path);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
         }
     }
 

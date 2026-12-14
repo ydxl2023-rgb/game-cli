@@ -295,6 +295,7 @@ public sealed partial class UIHomeOpening : UIWidget<VMHomeOpening>
     private void PlayMovie()
     {
         movieRequested = true;
+        screen.color = Color.black;
         movie.prepareCompleted += OnPrepared;
         movie.loopPointReached += OnMovieFinished;
         movie.errorReceived += OnMovieError;
@@ -309,6 +310,7 @@ public sealed partial class UIHomeOpening : UIWidget<VMHomeOpening>
         movie.errorReceived -= OnMovieError;
         movie.Stop();
         music.Stop();
+        screen.color = Color.black;
         screen.texture = null;
         movieRequested = false;
     }
@@ -318,6 +320,9 @@ public sealed partial class UIHomeOpening : UIWidget<VMHomeOpening>
     private void OnPrepared(VideoPlayer player)
     {
         screen.texture = player.texture;
+        if (screen.texture)
+            screen.color = Color.white;
+
         if (openingData.phase != HomeOpeningPhase.Movie || vm.ConfirmVisible)
             return;
 

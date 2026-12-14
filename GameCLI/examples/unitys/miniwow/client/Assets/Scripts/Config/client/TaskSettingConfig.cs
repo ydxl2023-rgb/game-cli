@@ -31,6 +31,12 @@ namespace Config
         public List<int> CapabilityTaskIDs { get; private set; }
 
         /// <summary>
+        /// Original automatic-use task items
+        /// </summary>
+        [JsonProperty]
+        public List<int> AutoUseItemIDs { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (TaskSetting exists)

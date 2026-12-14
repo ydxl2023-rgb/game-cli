@@ -173,7 +173,7 @@ public sealed partial class UIBlacksmith : UIWidget<VMBlacksmith>
         if (!vm)
             return false;
 
-        var saved = village.Snapshot();
+        var saved = village.CaptureActivity();
         var setting = Config.Excel.blacksmithSettingConfig[60002];
         vm.Gold = village.Count(setting.RepairCurrencyID).ToString();
         vm.displayedLevel = village.buildings.Level(forge.buildingId);
@@ -212,6 +212,7 @@ public sealed partial class UIBlacksmith : UIWidget<VMBlacksmith>
             foreach (var recipe in forge.GetRecipes(village).Where(MatchesRecipe))
             {
                 var entry = CreateEntry(recipe, recipe.ID, false);
+                entry.sourceIndex = entries.Count;
                 if (recipe.PaperID != 0)
                     entry.Detail = ExploreNumberText.Format(village.Count(recipe.PaperID));
 
@@ -369,6 +370,7 @@ public sealed partial class UIBlacksmith : UIWidget<VMBlacksmith>
             int id = ids[index];
             var definition = Config.Excel.blacksmithHeroConfig[id];
             var row = index < vm.Heroes.Count ? vm.Heroes[index] : new VMBlacksmithHero();
+            row.sourceIndex = index;
             row.heroId = id;
             row.Head = definition.HeadIconPath;
             row.HeadFrame = definition.HeadFramePath;

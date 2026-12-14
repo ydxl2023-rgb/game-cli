@@ -24,21 +24,23 @@ public sealed class UIShopOffer : UIWidget<VMShopOffer>
         flight.Play(item, itemFrame.sprite);
     }
 
+    /// <summary>Withdraws the original offer index before list removal destroys the widget.</summary>
+    /// <param name="model">Released catalog cell.</param>
+    public override void Unref(VM model)
+    {
+        guideTarget.BindKey(string.Empty);
+
+        base.Unref(model);
+    }
+
     /// <summary>Binds the cell intention to its current view model.</summary>
     /// <returns>Whether the cell is ready.</returns>
     protected override bool Bind()
     {
         vm.SelectClick = OnSelectClick;
-        guideTarget.Select(vm.isGuideTarget);
+        guideTarget.BindKey("Shop/TradeMarketPage/SellItems/" + vm.sourceIndex + "/BuyBtn");
 
         return true;
-    }
-
-    /// <summary>Applies only the display selection projected by the parent catalog.</summary>
-    private void LateUpdate()
-    {
-        if (vm)
-            guideTarget.Select(vm.isGuideTarget);
     }
 
     /// <summary>Requests selection without executing a purchase.</summary>

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "MW-004",
+    "previous": "in_progress",
+    "note": "2026-12-14 MW-076 第4轮隔离验证真实收据补偿、奖励拒绝及重复确认。第5轮 60432 同帧两击实收 76001×30、76002×15，唯一收据。重入和异常仅单元或 IL，保留未验边界。 见 tools/task-dialogue-guide-foundation/DELIVERY.md、ROUNDS.md。",
+    "status": "in_progress",
+    "verified": true
+  },
+  {
+    "id": "MW-005",
+    "previous": "in_progress",
+    "note": "2026-12-14 MW-076 追加核验读档先校验再发布、真实收据幂等补偿、代表任务离线承接，8023 到 8027 实际确认并重启，档案镜像恢复通过。未做磁盘故障或强杀。 见 tools/task-dialogue-guide-foundation/DELIVERY.md、ROUNDS.md。",
+    "status": "in_progress",
+    "verified": true
+  },
+  {
+    "id": "MW-006",
+    "previous": "in_progress",
+    "note": "2026-12-14 MW-076 主城绑定任务身份和状态。第5轮 HUD 同帧防误触、正常后续前往、场景领奖、重启通过。独立范围外不代签。 见 tools/task-dialogue-guide-foundation/DELIVERY.md、ROUNDS.md。",
+    "status": "in_progress",
+    "verified": true
+  },
+  {
+    "id": "MW-008",
+    "previous": "in_progress",
+    "note": "2026-12-14 MW-076 第4轮通过真实 201001 发现手指、替换和遮罩帧核查；迟到处理、强弱策略另有单元证据，未签全量首章。 见 tools/task-dialogue-guide-foundation/DELIVERY.md、ROUNDS.md。",
+    "status": "in_progress",
+    "verified": true
+  },
+  {
+    "id": "MW-076",
+    "previous": "in_progress",
+    "note": "2026-12-14 MW-076 追加第4、5轮已结束。合并已安排基础用例通过，5个 NeedSave 实际确认并重启，双镜像恢复通过。16类条件延至13张玩法工单，46键含45外部关联及1原调用差异，62202指向矛盾，附图29/30缺件，动态覆盖边界见独立报告。全主线未签，额度用完。 见 tools/task-dialogue-guide-foundation/DELIVERY.md、ROUNDS.md。",
+    "status": "in_progress",
+    "verified": true
+  }
+]

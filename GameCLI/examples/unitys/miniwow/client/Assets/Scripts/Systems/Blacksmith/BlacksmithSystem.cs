@@ -351,7 +351,7 @@ public sealed class BlacksmithSystem : RuntimeSystem
         if (message.shelf)
         {
             var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-            var item = home.village.Snapshot().blacksmith.shelf.FirstOrDefault(row => row.id == message.identity);
+            var item = home.village.CaptureEquipment().shelf.FirstOrDefault(row => row.id == message.identity);
             if (item == null)
                 return;
 
@@ -481,7 +481,7 @@ public sealed class BlacksmithSystem : RuntimeSystem
                 page.ShowFeedback(feedback);
                 if (message.action == BlacksmithAction.Forge)
                 {
-                    var stock = home.village.Snapshot().blacksmith.shelf;
+                    var stock = home.village.CaptureEquipment().shelf;
                     page.PlayProduction(stock.Skip(stock.Count - count).ToArray(), entity.buildingId);
                 }
             }
@@ -490,7 +490,7 @@ public sealed class BlacksmithSystem : RuntimeSystem
         {
             if (message.action == BlacksmithAction.Forge && result == Config.Excel.TEXT_BLACKSMITH_NO_MATERIAL)
             {
-                var missing = entity.Quote(home.village.Snapshot(), out long price);
+                var missing = entity.Quote(home.village.CaptureActivity(), out long price);
                 if (missing.Count != 0)
                 {
                     confirmation.ShowSupply(entity, missing, price);

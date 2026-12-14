@@ -99,8 +99,10 @@ for key, text in [(claw['NameTextID'], claw_source['Name']), (claw['DescriptionT
 setting = table('TaskSetting')['1']
 assert setting['CapabilityRequiredTaskID'] == 60756
 assert setting['CapabilityTaskIDs'] == [60757, 60860, 60861, 60862, 60758]
-assert table('TaskChapter')['6']['NextChapterID'] == 0
-assert table('TaskChapter')['7']['NextChapterID'] == 0
+chapters = table('TaskChapter')
+assert chapters['6']['TaskIDs'][-1] == setting['CapabilityRequiredTaskID']
+assert chapters['7']['TaskIDs'] == [60972, *setting['CapabilityTaskIDs']]
+assert [chapters[str(i)]['NextChapterID'] for i in range(6, 11)] == [7, 8, 9, 10, 0]
 building = original('tbbuildinglevel')
 for identity in [60002002, 60018002]:
     row = table('HomeBuildingLevel')[str(identity)]
@@ -111,4 +113,4 @@ for identity in [60002002, 60018002]:
 print(json.dumps(dict(passed=True, levels=len(levels), supportedTransition='all original area-local next rows', originalGreenWaves=5,
                      gatheringOutput='three user-approved quantities of one',
                      horn='original cost/capacity/recovery; approved UTC+8 daily boundary',
-                     representativeTasks=5, chapterSevenEnabled=False)))
+                     representativeTasks=5, chapterSevenEnabled=True)))

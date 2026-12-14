@@ -1,0 +1,156 @@
+{
+  "ok": true,
+  "dryRun": true,
+  "pages": [
+    {
+      "path": "Assets/Data/Widgets/Home/UIHome.prefab",
+      "targets": [
+        {
+          "button": "LeaderPlate",
+          "key": "Main/MainPage/LeaderCom",
+          "enabled": true
+        },
+        {
+          "button": "OpenClick",
+          "key": "Main/MainPage/FunctionBtns/0",
+          "enabled": true
+        },
+        {
+          "button": "OpenClick",
+          "key": "Main/MainPage/ExploreBtn",
+          "enabled": true
+        },
+        {
+          "button": "OpenClick",
+          "key": "Main/MainPage/Tabs/0",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "path": "Assets/Data/Widgets/Hero/UIHero.prefab",
+      "targets": [
+        {
+          "button": "DeployClick",
+          "key": "Hero/DeployHeroPage/deployBtn",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "path": "Assets/Data/Widgets/Recruit/UIRecruitCall.prefab",
+      "targets": [
+        {
+          "button": "DrawClick",
+          "key": "Hero/HeroCallMainPage/firstCallBtn",
+          "enabled": true
+        },
+        {
+          "button": "AgainClick",
+          "key": "Hero/HeroCallMainPage/againCallBtn",
+          "enabled": true
+        }
+      ]
+    },
+    {
+      "path": "Assets/Data/Widgets/Inn/UIInn.prefab",
+      "targets": [
+        {
+          "button": "UpgradeClick",
+          "key": "Consumable/ConsumableShopPage/panel/upgradeBtn",
+          "enabled": true
+        },
+        {
+          "button": "CraftClick",
+          "key": "Consumable/ConsumableShopPage/materialList/0",
+          "enabled": true
+        },
+        {
+          "button": "Select",
+          "key": "Consumable/ConsumableShopPage/materialList/0",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Data/Widgets/Hospital/UIHospital.prefab",
+      "targets": [
+        {
+          "button": "UpgradeClick",
+          "key": "Consumable/ConsumableShopPage/panel/upgradeBtn",
+          "enabled": true
+        },
+        {
+          "button": "Select",
+          "key": "Consumable/ConsumableShopPage/materialList/0",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Data/Widgets/Common/Micros/UIShopOffer.prefab",
+      "targets": [
+        {
+          "button": "SelectClick",
+          "key": "Shop/TradeMarketPage/SellItems/0/BuyBtn",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Data/Widgets/Common/Micros/UIBlacksmithEntry.prefab",
+      "targets": [
+        {
+          "button": "SelectClick",
+          "key": "",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Data/Widgets/Common/Micros/UIBlacksmithHero.prefab",
+      "targets": [
+        {
+          "button": "DealClick",
+          "key": "",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Data/Widgets/Blacksmith/UIBlacksmithConfirm.prefab",
+      "targets": [
+        {
+          "button": "ConfirmClick",
+          "key": "Forge/ForgePage/forgeBtn",
+          "enabled": false
+        }
+      ]
+    },
+    {
+      "path": "Assets/Data/Widgets/Blacksmith/UIBlacksmith.prefab",
+      "targets": [
+        {
+          "button": "UpgradeClick",
+          "key": "Forge/EquipmentShopPage/panel/upgradeBtn",
+          "enabled": true
+        },
+        {
+          "button": "RecommendClick",
+          "key": "Forge/EquipmentShopPage/recommendCom",
+          "enabled": true
+        },
+        {
+          "button": "DealButton",
+          "key": "",
+          "enabled": false
+        },
+        {
+          "button": "DetailTrade",
+          "key": "Forge/ForgeFinishPage/com/dealBtn",
+          "enabled": false
+        }
+      ]
+    }
+  ]
+}

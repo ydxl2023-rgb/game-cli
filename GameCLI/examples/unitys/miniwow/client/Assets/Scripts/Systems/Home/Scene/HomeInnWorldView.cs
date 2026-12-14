@@ -3,8 +3,12 @@ using System.Linq;
 using UnityEngine;
 
 /// <summary>Displays original hero speech and stamina feedback from committed inn visits.</summary>
+[DefaultExecutionOrder(100)]
 public sealed class HomeInnWorldView : MonoBehaviour
 {
+    /// <summary>Current scene's sale feedback, projected before the inn resolves speech visibility.</summary>
+    private HomeEquipmentPurchaseView purchaseFeedback;
+
     /// <summary>Existing Home camera used by original world mounts.</summary>
     [SerializeField]
     private Camera sceneCamera;
@@ -67,6 +71,8 @@ public sealed class HomeInnWorldView : MonoBehaviour
         /// <summary>Original waiting speech.</summary>
         public HomeEquipmentPurchaseCaption speech;
 
+        /// <summary>Whether the current waiting reason has a line independent of temporary occlusion.</summary>
+        public bool waiting;
     }
 
     /// <summary>One original detached MoneyFloatCom with no authority over the next hero action.</summary>
@@ -88,6 +94,13 @@ public sealed class HomeInnWorldView : MonoBehaviour
         public float elapsed;
     }
 
+    /// <summary>Shares the existing projection of completed purchases across nearby heroes.</summary>
+    /// <param name="view">Scene-owned purchase presentation.</param>
+    public void BindPurchaseFeedback(HomeEquipmentPurchaseView view)
+    {
+        purchaseFeedback = view;
+    }
+
     /// <summary>Projects a detached visit without changing its state, wallet or inventory.</summary>
     /// <param name="visit">Authoritative current visit.</param>
     /// <param name="position">Actual existing hero feet position.</param>
@@ -107,11 +120,10 @@ public sealed class HomeInnWorldView : MonoBehaviour
             visuals.Add(visit.heroId, visual);
         }
 
-        bool waiting = visit.phase == InnVisitPhase.Waiting && visit.waitReason != InnWaitReason.None;
-        visual.speech.gameObject.SetActive(waiting);
-        if (waiting)
+        int textId = WaitText(visit.waitReason);
+        visual.waiting = visit.phase == InnVisitPhase.Waiting && textId != 0;
+        if (visual.waiting)
         {
-            int textId = WaitText(visit.waitReason);
             visual.speech.SetCaption(CommonText.Get(textId));
             Place((RectTransform)visual.speech.transform, position + Vector3.up * 2.4f);
         }
@@ -170,9 +182,16 @@ public sealed class HomeInnWorldView : MonoBehaviour
         floats.Clear();
     }
 
-    /// <summary>Advances original detached floats independently of the current hero action or visit.</summary>
+    /// <summary>Resolves speech after sale projection and advances independent detached floats.</summary>
     private void LateUpdate()
     {
+        foreach (var visit in visuals.Values)
+        {
+            bool visible = visit.waiting && (!purchaseFeedback || !purchaseFeedback.OverlapsResult(visit.speech));
+            if (visit.speech.gameObject.activeSelf != visible)
+                visit.speech.gameObject.SetActive(visible);
+        }
+
         for (int index = floats.Count - 1; index >= 0; index--)
         {
             var visual = floats[index];
@@ -233,7 +252,7 @@ public sealed class HomeInnWorldView : MonoBehaviour
 
     /// <summary>Chooses the original waiting statement corresponding to the actual rejected input.</summary>
     /// <param name="reason">Entity-owned reason.</param>
-    /// <returns>Stable common-language identity.</returns>
+    /// <returns>Original line, or zero when another action owns the hero or no line applies.</returns>
     private static int WaitText(InnWaitReason reason)
     {
         switch (reason)
@@ -247,7 +266,7 @@ public sealed class HomeInnWorldView : MonoBehaviour
             case InnWaitReason.NoGold:
                 return Config.Excel.TEXT_INN_WAIT_GOLD;
             default:
-                return Config.Excel.TEXT_INN_REST_UNAVAILABLE;
+                return 0;
         }
     }
 }

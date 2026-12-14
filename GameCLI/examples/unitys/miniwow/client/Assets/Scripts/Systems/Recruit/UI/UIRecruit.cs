@@ -35,6 +35,33 @@ public sealed class ReqRecruitCloseHeroReward : UIRequestEvent
 [Config("Assets/Data/Widgets/Recruit/UIRecruit.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public sealed class UIRecruit : UIWidget<VMRecruit>
 {
+    /// <summary>Illustration bound to an original conversation row, independent of its speaker.</summary>
+    [System.Serializable]
+    private sealed class Illustration
+    {
+        /// <summary>Stable source row that displays this illustration.</summary>
+        [SerializeField]
+        private int lineId;
+
+        /// <summary>Native image with the recovered Guide sprite.</summary>
+        [SerializeField]
+        private Image image;
+
+        /// <summary>Hides the previous illustration when the displayed line changes.</summary>
+        /// <param name="id">Current conversation row, or zero when leaving dialogue.</param>
+        public void Display(int id)
+        {
+            image.gameObject.SetActive(id == lineId);
+        }
+    }
+
+    /// <summary>Optional original illustrations in the conversation panel.</summary>
+    [SerializeField]
+    private Illustration[] illustrations = System.Array.Empty<Illustration>();
+
+    /// <summary>Earliest accepted next or skip input after opening the group.</summary>
+    private float inputAt;
+
     /// <summary>Authored decoder with the original video clip.</summary>
     [SerializeField]
     private VideoPlayer movie;
@@ -69,6 +96,7 @@ public sealed class UIRecruit : UIWidget<VMRecruit>
     public override void Deactive()
     {
         StopTyping();
+        fullText = null;
         StopMovie();
 
         base.Deactive();
@@ -89,6 +117,9 @@ public sealed class UIRecruit : UIWidget<VMRecruit>
     public void Invalidate(Config.RecruitDialogue row)
     {
         StopTyping();
+        if (fullText == null)
+            inputAt = Time.unscaledTime + 0.3f;
+
         vm.DialogueVisible = true;
         vm.MovieVisible = false;
         vm.RetryVisible = false;
@@ -96,8 +127,12 @@ public sealed class UIRecruit : UIWidget<VMRecruit>
         fullText = CommonText.Get(row.ContentTextID);
         vm.Dialogue = string.Empty;
         vm.Portrait = WidgetSpritePath.Resolve(row.PortraitPath);
-        portrait.anchoredPosition = new Vector2(row.Direction == 0 ? 247.5f : 832.5f,
-            portrait.anchoredPosition.y);
+        bool left = row.Direction == 0;
+        portrait.anchoredPosition = left ? new Vector2(247.5f, 751.5f) : new Vector2(822f, 753f);
+        portrait.localScale = new Vector3(left ? 1f : -1f, 1f, 1f);
+        foreach (var illustration in illustrations)
+            illustration.Display(row.ID);
+
         arrow.SetActive(false);
         skipButton.SetActive(true);
         typing = StartCoroutine(RevealText());
@@ -107,6 +142,9 @@ public sealed class UIRecruit : UIWidget<VMRecruit>
     public void ShowFailure()
     {
         StopTyping();
+        foreach (var illustration in illustrations)
+            illustration.Display(0);
+
         fullText = CommonText.Get(Config.Excel.TEXT_RECRUIT_MISSING);
         vm.Dialogue = fullText;
         arrow.SetActive(true);
@@ -142,12 +180,7 @@ public sealed class UIRecruit : UIWidget<VMRecruit>
     /// <returns>The page-owned presentation operation.</returns>
     private IEnumerator RevealText()
     {
-        for (int count = 1; count <= fullText.Length; count++)
-        {
-            vm.Dialogue = fullText.Substring(0, count);
-
-            yield return new WaitForSecondsRealtime(characterInterval);
-        }
+        yield return ConversationReveal.Play(fullText, characterInterval, text => vm.Dialogue = text);
 
         arrow.SetActive(true);
         typing = null;
@@ -167,6 +200,9 @@ public sealed class UIRecruit : UIWidget<VMRecruit>
     /// <returns>Whether this click was handled.</returns>
     private bool OnContinueClick(Button button)
     {
+        if (Time.unscaledTime < inputAt || !vm.DialogueVisible)
+            return false;
+
         if (typing != null)
         {
             StopTyping();
@@ -184,6 +220,9 @@ public sealed class UIRecruit : UIWidget<VMRecruit>
     /// <returns>Whether the intention was sent.</returns>
     private bool OnSkipClick(Button button)
     {
+        if (Time.unscaledTime < inputAt || !vm.DialogueVisible)
+            return false;
+
         return Send(new ReqRecruitContinue { skip = true });
     }
 
