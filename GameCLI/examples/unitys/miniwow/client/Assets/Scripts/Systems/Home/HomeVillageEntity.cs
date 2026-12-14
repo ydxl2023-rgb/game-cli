@@ -69,6 +69,10 @@ public sealed class HomeVillageSave
     public InnSave inn
     { get; set; }
 
+    /// <summary>Idle production shares the village save and never enters a hero wallet.</summary>
+    public IdleProductionSave idle
+    { get; set; } = new IdleProductionSave();
+
     /// <summary>Battle income, pending deliveries and collected village tax.</summary>
     public HomeTaxSave tax
     { get; set; } = new HomeTaxSave();
@@ -951,6 +955,13 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
                 settled.grantedRewards.Add(new FightReward { itemId = reward.itemId, amount = reward.amount });
             }
             next.passedStages.Add(settled.stageId);
+            if (Config.Excel.idleProductionConfig.ContainsKey(settled.stageId))
+            {
+                var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+                IdleProduction.Advance(next, tasks.IsClaimed(IdleProduction.settings.RequiredTaskID),
+                    DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+            }
+
             settled.rewardCount = firstRewards[0].amount;
         }
         if (settled.won)

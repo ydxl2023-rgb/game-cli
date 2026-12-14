@@ -1,0 +1,84 @@
+{
+  "inputSha256": "57e7d1eac0f0fbf719fef14bb8518408ec8366a4256cfdcf8158d6858304fb82",
+  "inputPassed": [
+    101001,
+    101002,
+    101003,
+    101004
+  ],
+  "task60212": {
+    "id": 60212,
+    "status": "Claimed",
+    "progress": 1
+  },
+  "rows": [
+    {
+      "name": "first",
+      "stageId": 101001,
+      "throughMs": 1797252673221,
+      "elapsedMs": 0,
+      "pending": 0,
+      "remainder": 0,
+      "receipts": {},
+      "gold": 23475,
+      "numerator": 0,
+      "receiveEnabled": null
+    },
+    {
+      "name": "opened",
+      "stageId": 101001,
+      "throughMs": 1797252675228,
+      "elapsedMs": 2007,
+      "pending": 22,
+      "remainder": 1080000,
+      "receipts": {},
+      "gold": 23475,
+      "numerator": 80280000,
+      "receiveEnabled": false
+    },
+    {
+      "name": "before",
+      "stageId": 101001,
+      "throughMs": 1797252683221,
+      "elapsedMs": 10000,
+      "pending": 111,
+      "remainder": 400000,
+      "receipts": {},
+      "gold": 23475,
+      "numerator": 400000000,
+      "receiveEnabled": true
+    },
+    {
+      "name": "after",
+      "stageId": 101001,
+      "throughMs": 1797252683860,
+      "elapsedMs": 0,
+      "pending": 0,
+      "remainder": 760000,
+      "receipts": {
+        "dfc78d323fcf4c70b0db39853d4b5e85": 118
+      },
+      "gold": 23593,
+      "numerator": 425560000,
+      "receiveEnabled": false
+    },
+    {
+      "name": "restarted",
+      "stageId": 101001,
+      "throughMs": 1797252715865,
+      "elapsedMs": 32005,
+      "pending": 355,
+      "remainder": 2960000,
+      "receipts": {
+        "dfc78d323fcf4c70b0db39853d4b5e85": 118
+      },
+      "gold": 23593,
+      "numerator": 1705760000,
+      "receiveEnabled": null
+    }
+  ],
+  "deltaKeys": [
+    "idle",
+    "items"
+  ]
+}

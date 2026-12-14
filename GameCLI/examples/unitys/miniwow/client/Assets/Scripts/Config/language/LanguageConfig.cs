@@ -9842,6 +9842,38 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext352520 = 886645815;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-92131081-Context-3528-2-0
+        /// 通关{0}产出提升
+        /// </summary>
+        public const int LGCommonTextContext352820 = 390918587;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92131082-Context-3529-2-0
+        /// 产出速度已达上限
+        /// </summary>
+        public const int LGCommonTextContext352920 = 1354524963;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92131083-Context-3530-2-0
+        /// 1. 所有英雄在地图活动中均会消耗活力获得各种随机材料奖励
+        /// 2. 英雄会在商店出售获得的材料,玩家可花费金币进行购买
+        /// 3. 跟着主线进度的推进,挂机奖励的金币效率会不断提升
+        /// 4.玩家离线时挂机奖励的金币也在累计,上限是16小时
+        /// 
+        /// </summary>
+        public const int LGCommonTextContext353020 = 1141836228;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-92131087-Context-3534-2-0
+        /// 1.所有英雄在地图活动中均会消耗活力
+        /// 获得各种随机材料奖励
+        /// 2.英雄会在商店出售获得的材料,
+        /// 玩家可花费金币进行购买
+        /// 3.跟着主线进度的推进,
+        /// 挂机奖励的金币效率会不断提升
+        /// 4.玩家离线时挂机奖励的金币也在累计,
+        /// 上限是16小时
+        /// 
+        /// </summary>
+        public const int LGCommonTextContext353420 = 1694371764;
+        /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1250101-Description-3-7-0
         /// 随机对一名敌人造成攻击*&lt;color=#206100&gt;100%&lt;/color&gt;的伤害，自身每拥有一层&lt;color=#206100&gt; &lt;a href=Buff_9&gt;坚固&lt;/a&gt; &lt;/color&gt;，该技能伤害提高&lt;color=#206100&gt;8%&lt;/color&gt;，冷却3回合
         /// </summary>
@@ -17127,6 +17159,451 @@ namespace Config
         /// 在金币商店进行一次购买
         /// </summary>
         public const int LGTaskName139920 = 1671509406;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-101001-UpTxt-3-4-0
+        /// 霍尔山「5.半山营地」
+        /// </summary>
+        public const int LGIdleProductionUpTxt340 = 1377235288;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-101005-UpTxt-4-4-0
+        /// 霍尔山「10.山腰废墟」
+        /// </summary>
+        public const int LGIdleProductionUpTxt440 = 1761322889;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-101010-UpTxt-5-4-0
+        /// 致命矿井「6.毒蛛矿层」
+        /// </summary>
+        public const int LGIdleProductionUpTxt540 = 353553028;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-102006-UpTxt-6-4-0
+        /// 致命矿井「12.矿底集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt640 = 607225357;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-102012-UpTxt-7-4-0
+        /// 月影湖「6.沼泽边哨」
+        /// </summary>
+        public const int LGIdleProductionUpTxt740 = 1120913711;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-103006-UpTxt-8-4-0
+        /// 月影湖「12.破网滩涂」
+        /// </summary>
+        public const int LGIdleProductionUpTxt840 = 2044981290;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-103012-UpTxt-9-4-0
+        /// 月影湖「18.潮声洞口」
+        /// </summary>
+        public const int LGIdleProductionUpTxt940 = 2125071308;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-103018-UpTxt-10-4-0
+        /// 月影湖「24.断舟码头」
+        /// </summary>
+        public const int LGIdleProductionUpTxt1040 = 690124062;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-103024-UpTxt-11-4-0
+        /// 月影湖「30.月湖集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt1140 = 1211098436;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-103030-UpTxt-12-4-0
+        /// 巨骸裂谷「6.苔石渡口」
+        /// </summary>
+        public const int LGIdleProductionUpTxt1240 = 952202286;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-104006-UpTxt-13-4-0
+        /// 巨骸裂谷「12.藤叶暗径」
+        /// </summary>
+        public const int LGIdleProductionUpTxt1340 = 335558687;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-104012-UpTxt-14-4-0
+        /// 巨骸裂谷「18.猎牙岗哨」
+        /// </summary>
+        public const int LGIdleProductionUpTxt1440 = 611512953;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-104018-UpTxt-15-4-0
+        /// 巨骸裂谷「24.骸骨洼地」
+        /// </summary>
+        public const int LGIdleProductionUpTxt1540 = 344683392;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-104024-UpTxt-16-4-0
+        /// 巨骸裂谷「30.巨骨集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt1640 = 1206839196;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-104030-UpTxt-17-4-0
+        /// 血色庭院「6.旧墓看台」
+        /// </summary>
+        public const int LGIdleProductionUpTxt1740 = 1666593032;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-105006-UpTxt-18-4-0
+        /// 血色庭院「12.破旗广场」
+        /// </summary>
+        public const int LGIdleProductionUpTxt1840 = 1168707961;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-105012-UpTxt-19-4-0
+        /// 血色庭院「18.烛火礼堂」
+        /// </summary>
+        public const int LGIdleProductionUpTxt1940 = 1559262649;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-105018-UpTxt-20-4-0
+        /// 血色庭院「24.猩红钟楼」
+        /// </summary>
+        public const int LGIdleProductionUpTxt2040 = 908113471;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-105024-UpTxt-21-4-0
+        /// 血色庭院「30.血色集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt2140 = 304410925;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-105030-UpTxt-22-4-0
+        /// 怒涛海崖「8.海难营地」
+        /// </summary>
+        public const int LGIdleProductionUpTxt2240 = 968666595;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-107008-UpTxt-23-4-0
+        /// 怒涛海崖「16.珊瑚残礁」
+        /// </summary>
+        public const int LGIdleProductionUpTxt2340 = 1676457635;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-107016-UpTxt-24-4-0
+        /// 怒涛海崖「24.悬藤木桥」
+        /// </summary>
+        public const int LGIdleProductionUpTxt2440 = 99113867;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-107024-UpTxt-25-4-0
+        /// 怒涛海崖「32.风蚀石林」
+        /// </summary>
+        public const int LGIdleProductionUpTxt2540 = 1092887471;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-107032-UpTxt-26-4-0
+        /// 怒涛海崖「40.风暴集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt2640 = 1927920275;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-107040-UpTxt-27-4-0
+        /// 赤沙荒原「8.沙暴哨卡」
+        /// </summary>
+        public const int LGIdleProductionUpTxt2740 = 1881651035;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-108008-UpTxt-28-4-0
+        /// 赤沙荒原「16.图腾石阵」
+        /// </summary>
+        public const int LGIdleProductionUpTxt2840 = 1386948003;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-108016-UpTxt-29-4-0
+        /// 赤沙荒原「24.兽栅残迹」
+        /// </summary>
+        public const int LGIdleProductionUpTxt2940 = 1187208433;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-108024-UpTxt-30-4-0
+        /// 赤沙荒原「32.炙阳石林」
+        /// </summary>
+        public const int LGIdleProductionUpTxt3040 = 2120522600;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-108032-UpTxt-31-4-0
+        /// 赤沙荒原「40.赤沙集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt3140 = 545819942;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-108040-UpTxt-32-4-0
+        /// 冰霜高地「8.深谷兽穴」
+        /// </summary>
+        public const int LGIdleProductionUpTxt3240 = 550393176;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-109008-UpTxt-33-4-0
+        /// 冰霜高地「16.雾凇哨口」
+        /// </summary>
+        public const int LGIdleProductionUpTxt3340 = 157897920;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-109016-UpTxt-34-4-0
+        /// 冰霜高地「24.悬索吊桥」
+        /// </summary>
+        public const int LGIdleProductionUpTxt3440 = 1627555960;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-109024-UpTxt-35-4-0
+        /// 冰霜高地「32.霜牙石丛」
+        /// </summary>
+        public const int LGIdleProductionUpTxt3540 = 1367738312;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-109032-UpTxt-36-4-0
+        /// 冰霜高地「40.冰霜集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt3640 = 1176754140;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-109040-UpTxt-37-4-0
+        /// 巨魔台地「8.颅骨栅墙」
+        /// </summary>
+        public const int LGIdleProductionUpTxt3740 = 1262393280;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-110008-UpTxt-38-4-0
+        /// 巨魔台地「16.囚笼围场」
+        /// </summary>
+        public const int LGIdleProductionUpTxt3840 = 1785210939;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-110016-UpTxt-39-4-0
+        /// 巨魔台地「24.龙牙陡阶」
+        /// </summary>
+        public const int LGIdleProductionUpTxt3940 = 1310683405;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-110024-UpTxt-40-4-0
+        /// 巨魔台地「32.哨卫石像」
+        /// </summary>
+        public const int LGIdleProductionUpTxt4040 = 1158861514;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-110032-UpTxt-41-4-0
+        /// 巨魔台地「40.台地集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt4140 = 1524586956;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-110040-UpTxt-42-4-0
+        /// 月影废墟「10.崖脚集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt4240 = 359275158;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-111010-UpTxt-43-4-0
+        /// 月影废墟「20.村寨集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt4340 = 304699021;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-111020-UpTxt-44-4-0
+        /// 月影废墟「30.龙骨集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt4440 = 864230457;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-111030-UpTxt-45-4-0
+        /// 月影废墟「40.台地集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt4540 = 808830581;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-111040-UpTxt-46-4-0
+        /// 月影废墟「50.台地集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt4640 = 419282633;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-111050-UpTxt-47-4-0
+        /// 断矛峡谷「10.崖脚集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt4740 = 1501971685;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-112010-UpTxt-48-4-0
+        /// 断矛峡谷「20.村寨集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt4840 = 1886223381;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-112020-UpTxt-49-4-0
+        /// 断矛峡谷「30.龙骨集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt4940 = 1395040015;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-112030-UpTxt-50-4-0
+        /// 断矛峡谷「40.台地集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt5040 = 1557550818;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-112040-UpTxt-51-4-0
+        /// 断矛峡谷「50.台地集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt5140 = 1951420088;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-112050-UpTxt-52-4-0
+        /// 黑铁堡垒「10.崖脚集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt5240 = 270914398;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-113010-UpTxt-53-4-0
+        /// 黑铁堡垒「20.村寨集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt5340 = 186512850;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-113020-UpTxt-54-4-0
+        /// 黑铁堡垒「30.龙骨集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt5440 = 2102243582;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-113030-UpTxt-55-4-0
+        /// 黑铁堡垒「40.台地集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt5540 = 1607330166;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-113040-UpTxt-56-4-0
+        /// 黑铁堡垒「50.台地集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt5640 = 902815506;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-113050-UpTxt-57-4-0
+        /// 迷雾群岛「10.崖脚集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt5740 = 1575453962;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-114010-UpTxt-58-4-0
+        /// 迷雾群岛「20.村寨集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt5840 = 532972774;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-114020-UpTxt-59-4-0
+        /// 迷雾群岛「30.龙骨集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt5940 = 553756864;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-114030-UpTxt-60-4-0
+        /// 迷雾群岛「40.台地集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt6040 = 400659027;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-114040-UpTxt-61-4-0
+        /// 迷雾群岛「50.台地集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt6140 = 406181129;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-114050-UpTxt-62-4-0
+        /// 龙骨荒丘「10.崖脚集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt6240 = 46009355;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-115010-UpTxt-63-4-0
+        /// 龙骨荒丘「20.村寨集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt6340 = 1853636639;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-115020-UpTxt-64-4-0
+        /// 龙骨荒丘「30.龙骨集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt6440 = 797144679;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-115030-UpTxt-65-4-0
+        /// 龙骨荒丘「40.台地集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt6540 = 1998695791;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-115040-UpTxt-66-4-0
+        /// 龙骨荒丘「50.台地集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt6640 = 334697503;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-115050-UpTxt-67-4-0
+        /// 风暴尖塔「10.崖脚集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt6740 = 1831174735;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-116010-UpTxt-68-4-0
+        /// 风暴尖塔「20.村寨集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt6840 = 1107410939;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-116020-UpTxt-69-4-0
+        /// 风暴尖塔「30.龙骨集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt6940 = 1011173597;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-116030-UpTxt-70-4-0
+        /// 风暴尖塔「40.台地集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt7040 = 1189676924;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-116040-UpTxt-71-4-0
+        /// 风暴尖塔「50.台地集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt7140 = 1899367074;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-116050-UpTxt-72-4-0
+        /// 熔火裂谷「10.崖脚集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt7240 = 1036756344;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-117010-UpTxt-73-4-0
+        /// 熔火裂谷「20.村寨集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt7340 = 507686616;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-117020-UpTxt-74-4-0
+        /// 熔火裂谷「30.龙骨集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt7440 = 2044921096;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-117030-UpTxt-75-4-0
+        /// 熔火裂谷「40.台地集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt7540 = 261279668;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-117040-UpTxt-76-4-0
+        /// 熔火裂谷「50.台地集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt7640 = 1863985212;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-117050-UpTxt-77-4-0
+        /// 永夜冰原「10.崖脚集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt7740 = 751627296;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-118010-UpTxt-78-4-0
+        /// 永夜冰原「20.村寨集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt7840 = 1836803776;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-118020-UpTxt-79-4-0
+        /// 永夜冰原「30.龙骨集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt7940 = 783378946;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-118030-UpTxt-80-4-0
+        /// 永夜冰原「40.台地集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt8040 = 1121560025;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-118040-UpTxt-81-4-0
+        /// 永夜冰原「50.台地集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt8140 = 518027975;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-118050-UpTxt-82-4-0
+        /// 星陨荒庭「10.崖脚集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt8240 = 967634585;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-119010-UpTxt-83-4-0
+        /// 星陨荒庭「20.村寨集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt8340 = 142694265;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-119020-UpTxt-84-4-0
+        /// 星陨荒庭「30.龙骨集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt8440 = 416883949;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-119030-UpTxt-85-4-0
+        /// 星陨荒庭「40.台地集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt8540 = 443089353;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-119040-UpTxt-86-4-0
+        /// 星陨荒庭「50.台地集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt8640 = 1047622477;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-119050-UpTxt-87-4-0
+        /// 世界之门「10.崖脚集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt8740 = 1441163201;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-120010-UpTxt-88-4-0
+        /// 世界之门「20.村寨集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt8840 = 981850668;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-120020-UpTxt-89-4-0
+        /// 世界之门「30.龙骨集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt8940 = 804651650;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-120030-UpTxt-90-4-0
+        /// 世界之门「40.台地集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt9040 = 1602075007;
+        /// <summary>
+        /// LG-IdleProductionConfig-IdleProduction-120040-UpTxt-91-4-0
+        /// 世界之门「50.台地集结」
+        /// </summary>
+        public const int LGIdleProductionUpTxt9140 = 1131340233;
         /// <summary>
         /// config data table
         /// </summary>

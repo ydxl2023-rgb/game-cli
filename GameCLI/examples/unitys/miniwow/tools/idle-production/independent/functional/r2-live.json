@@ -1,0 +1,220 @@
+{
+  "source": "57e7d1eac0f0fbf719fef14bb8518408ec8366a4256cfdcf8158d6858304fb82",
+  "chain": [
+    {
+      "name": "first",
+      "stageId": 101001,
+      "throughMs": 1797253325740,
+      "elapsedMs": 0,
+      "pending": 0,
+      "remainder": 0,
+      "receipts": {},
+      "gold": 23475,
+      "numerator": 0,
+      "receiveEnabled": null
+    },
+    {
+      "name": "opened",
+      "stageId": 101001,
+      "throughMs": 1797253327752,
+      "elapsedMs": 2012,
+      "pending": 22,
+      "remainder": 1280000,
+      "receipts": {},
+      "gold": 23475,
+      "numerator": 80480000,
+      "receiveEnabled": false
+    },
+    {
+      "name": "before",
+      "stageId": 101001,
+      "throughMs": 1797253335750,
+      "elapsedMs": 10010,
+      "pending": 111,
+      "remainder": 800000,
+      "receipts": {},
+      "gold": 23475,
+      "numerator": 400400000,
+      "receiveEnabled": true
+    },
+    {
+      "name": "after",
+      "stageId": 101001,
+      "throughMs": 1797253336367,
+      "elapsedMs": 0,
+      "pending": 0,
+      "remainder": 280000,
+      "receipts": {
+        "17e65013bcd94e8db6610d48372d237a": 118
+      },
+      "gold": 23593,
+      "numerator": 425080000,
+      "receiveEnabled": false
+    },
+    {
+      "name": "restarted",
+      "stageId": 101001,
+      "throughMs": 1797253369522,
+      "elapsedMs": 33155,
+      "pending": 368,
+      "remainder": 1680000,
+      "receipts": {
+        "17e65013bcd94e8db6610d48372d237a": 118
+      },
+      "gold": 23593,
+      "numerator": 1751280000,
+      "receiveEnabled": null
+    }
+  ],
+  "changed": [
+    "idle",
+    "items"
+  ],
+  "joint": {
+    "submitted": 17,
+    "materials": {
+      "76001": 5,
+      "76002": 4,
+      "76003": 4,
+      "76004": 4
+    },
+    "actual": {
+      "76001": 5,
+      "76002": 4,
+      "76003": 4,
+      "76004": 4
+    },
+    "token": "2c7d45fb006d40db81cea30f8d86e747",
+    "tax": 22,
+    "payment": 324,
+    "until": 30260,
+    "claimMs": 29248,
+    "post": {
+      "stageId": 101001,
+      "throughMs": 1797253427983,
+      "elapsedMs": 1012,
+      "pending": 12,
+      "remainder": 800000,
+      "receipts": {
+        "2c7d45fb006d40db81cea30f8d86e747": 324
+      }
+    },
+    "changed": [
+      "idle",
+      "tax",
+      "items"
+    ],
+    "gold": [
+      23475,
+      23821
+    ]
+  },
+  "cap": {
+    "dots": [
+      true,
+      false
+    ],
+    "changed": [
+      "growth",
+      "heroExperienceReceipts",
+      "inn",
+      "idle",
+      "explore",
+      "items"
+    ],
+    "deltas": {
+      "70001": 640000,
+      "77001": 1
+    },
+    "counts": [
+      {
+        "4": 10,
+        "3": 14,
+        "2": 6,
+        "1": 1
+      },
+      {
+        "4": 11,
+        "3": 14,
+        "2": 6,
+        "1": 2
+      }
+    ],
+    "post": {
+      "stageId": 101001,
+      "throughMs": 1797253473735,
+      "elapsedMs": 2006,
+      "pending": 22,
+      "remainder": 1040000,
+      "receipts": {
+        "bbe7a6f0976a4ecfb48681c6fc4cdba4": 640000
+      }
+    },
+    "screens": {
+      "h1920": {
+        "Duration": "16:00:00",
+        "IdleAmount": "64.0万",
+        "Upgrade": "通关霍尔山「5.半山营地」产出提升"
+      },
+      "h1920-info": {
+        "Duration": "16:00:00",
+        "IdleAmount": "64.0万",
+        "Upgrade": "通关霍尔山「5.半山营地」产出提升",
+        "InfoBody": "1.所有英雄在地图活动中均会消耗活力\n获得各种随机材料奖励\n2.英雄会在商店出售获得的材料,\n玩家可花费金币进行购买\n3.跟着主线进度的推进,\n挂机奖励的金币效率会不断提升\n4.玩家离线时挂机奖励的金币也在累计,\n上限是16小时\n"
+      },
+      "h2160": {
+        "Duration": "16:00:00",
+        "IdleAmount": "64.0万",
+        "Upgrade": "通关霍尔山「5.半山营地」产出提升"
+      },
+      "h2340": {
+        "Duration": "16:00:00",
+        "IdleAmount": "64.0万",
+        "Upgrade": "通关霍尔山「5.半山营地」产出提升"
+      },
+      "h2400": {
+        "Duration": "16:00:00",
+        "IdleAmount": "64.0万",
+        "Upgrade": "通关霍尔山「5.半山营地」产出提升"
+      },
+      "h2400-info": {
+        "Duration": "16:00:00",
+        "IdleAmount": "64.0万",
+        "Upgrade": "通关霍尔山「5.半山营地」产出提升",
+        "InfoBody": "1.所有英雄在地图活动中均会消耗活力\n获得各种随机材料奖励\n2.英雄会在商店出售获得的材料,\n玩家可花费金币进行购买\n3.跟着主线进度的推进,\n挂机奖励的金币效率会不断提升\n4.玩家离线时挂机奖励的金币也在累计,\n上限是16小时\n"
+      }
+    }
+  },
+  "restore": {
+    "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261214-130114Z-current-user-protected\\protection.json",
+    "typed": "c07176f33bac32adfe6448a37a7d252de474c6f005950f7c0b932e829b2580e5",
+    "complete": "405a4040df1d5680a525cd5cedab3babf81b57061fc3441bc3f0876c1f26b5bf",
+    "typedCount": 3,
+    "fullCount": 7,
+    "final": {
+      "action": "status",
+      "isPlaying": false,
+      "isPaused": false,
+      "isPlayingOrWillChangePlaymode": false,
+      "respondedAtUtc": "2026-12-14T13:04:36.9229758Z"
+    },
+    "console": 0
+  },
+  "results": {
+    "chain": {
+      "ok": true,
+      "seconds": 71.98517860006541
+    },
+    "combined": {
+      "ok": true,
+      "seconds": 60.36955669987947
+    },
+    "sizes": {
+      "ok": true,
+      "seconds": 44.90327139990404
+    }
+  },
+  "duration": {
+    "seconds": 202.13706990005448
+  }
+}

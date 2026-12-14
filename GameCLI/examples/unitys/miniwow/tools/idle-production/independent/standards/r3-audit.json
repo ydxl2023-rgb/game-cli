@@ -1,0 +1,58 @@
+{
+  "candidate": "3699f90f6064336b682c62d897a10d5ebb19df12c3c633fb9df2a72fb2a5d2a9",
+  "count": 61,
+  "mismatch": [],
+  "productChange": [
+    "client/Assets/Scripts/Systems/Tax/TaxSystem.cs"
+  ],
+  "inverseRestoresR2": true,
+  "code": {
+    "path": "client\\Library\\GameCLI\\IdleProduction\\code-r3.txt",
+    "sha256": "7cfa7d7e0cd769cb9a47742ef34b3e649cbf4db9dab46a7d0559ed43d21d5ebb",
+    "passed": true,
+    "sources": 394,
+    "changed": [
+      "Assets/Scripts/Systems/Tax/TaxSystem.cs"
+    ],
+    "issuesSameAsR2": true,
+    "issues": 11,
+    "limitations": [
+      "Syntax checks only; Unity compilation and business behavior are not verified.",
+      "Multiline initialized local boundaries, member spacing and return spacing are checked; other functional grouping, comment meaning, VM/entity null guards and framework lifecycle ownership require review.",
+      "Assets/Scripts/Config is the generated Excel directory and is excluded from project style checks; inspect excluded paths.",
+      "Only active default preprocessor branches and direct base-class declarations are analyzed.",
+      "OX031 checks owned asset filenames and C# type declarations with UNITY_EDITOR defined, including when --system is used. Known unseparated ticket prefixes MW/TASK/ISSUE/BUG/TICKET and separated ticket IDs are detected; other formats and semantic naming require review. Shader contents, third-party and generated sources are outside this naming check."
+    ]
+  },
+  "architecture": {
+    "path": "client\\Library\\GameCLI\\IdleProduction\\architecture-r3.txt",
+    "sha256": "ca27967e049fa85d2fc50dd681af710b6ec52020c892bd499fecc07a2f2145b5",
+    "passed": true,
+    "sources": 483,
+    "changed": [
+      "Assets/Scripts/Systems/Tax/TaxSystem.cs"
+    ],
+    "issuesSameAsR2": true,
+    "issues": 0,
+    "limitations": [
+      "Source-symbol analysis without Unity assemblies; compilation and runtime behavior require separate verification.",
+      "All handwritten Assets/Scripts sources supply context; Systems/<module> defines the enforced ownership boundary. Composition outside Systems is outside this rule.",
+      "Generated code, interface indirection and arbitrary reflection/dynamic dispatch are not fully covered. Only active default preprocessor branches are analyzed."
+    ]
+  },
+  "evidence": "client\\Library\\GameCLI\\MultiPartyBattle\\acceptance\\20261214-210704-party-074-r3",
+  "reviewed": {
+    "early-close.json": "79e4ced93e3d0c4a5706154e6bb373e425e744c9b2bb309ae27be6f8f9b1da53",
+    "cancel-console.json": "0aedf8bd1722247f3372e8f3c2f23d02aa398deb63eb3d27b3d76280dda0e5dd",
+    "cancel-before.json": "a605438fa99f201ced0da53d3f41e207b97673fa9d6bfe93997f4ba6cc47dba1",
+    "cancel-after.json": "214a40d1fba27dce7ebcb88e2ba6382fbd8257e29fa375007650acba00f9fc65"
+  },
+  "early": {
+    "ready": true,
+    "missing": true,
+    "returned": true,
+    "stillMissing": true,
+    "pages": 0
+  },
+  "errors": 0
+}

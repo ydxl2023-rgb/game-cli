@@ -2,6 +2,9 @@ using Oathx.Core;
 using Oathx.Entity;
 using Oathx.Widget;
 
+/// <summary>Reports a new visible second without triggering unrelated task observation.</summary>
+public sealed class IdleTimeChanged : IEvent { }
+
 /// <summary>Requests the tax page independently of its session delivery handler.</summary>
 public sealed class TaxOpenRequested : IEvent
 {
@@ -21,6 +24,7 @@ public sealed class TaxSystem : RuntimeSystem
     /// <returns>Whether handlers were installed.</returns>
     public override bool OnActive()
     {
+        Subscribe<ReqIncomeRewardClose>(OnIncomeRewardClose);
         Subscribe<TaxOpenRequested>(OnOpen);
         Subscribe<HomeHeroTaxArrived>(OnHeroTaxArrived);
         Subscribe<ReqHomeTaxReceive>(OnTaxReceive);
@@ -28,6 +32,8 @@ public sealed class TaxSystem : RuntimeSystem
         Subscribe<ReqHomeTaxReport>(OnTaxReport);
         Subscribe<ReqHomeTaxReportClose>(OnTaxReportClose);
         Subscribe<HomeVillageChanged>(OnVillageChanged);
+        Subscribe<IdleTimeChanged>(OnIdleTimeChanged);
+        Subscribe<TaskClaimed>(OnTaskClaimed);
         Subscribe<HomeReady>(OnHomeReady);
         Subscribe<HomeSessionClosing>(OnSessionClosing);
         Subscribe<HomeMainRequested>(OnMainRequested);
@@ -38,6 +44,7 @@ public sealed class TaxSystem : RuntimeSystem
     /// <summary>Releases page loading and subscriptions when the session owner stops.</summary>
     public override void OnDetive()
     {
+        UnityEngine.Application.focusChanged -= OnFocusChanged;
         UnsubscribeAll();
 
         CloseTax(false);
@@ -62,13 +69,62 @@ public sealed class TaxSystem : RuntimeSystem
     /// <param name="message">Ready Home notification.</param>
     private void OnHomeReady(HomeReady message)
     {
-        OnVillageChanged(new HomeVillageChanged());
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        UnityEngine.Application.focusChanged -= OnFocusChanged;
+        UnityEngine.Application.focusChanged += OnFocusChanged;
+        home.village.ReconcileIdle(tasks);
+        RefreshTaxPages(home.village);
+    }
+
+    /// <summary>Starts the window at the actual prerequisite claim.</summary>
+    /// <param name="message">Task receipt result.</param>
+    private void OnTaskClaimed(TaskClaimed message)
+    {
+        if (message.result != TaskClaimResult.Claimed || message.taskId != IdleProduction.settings.RequiredTaskID)
+            return;
+
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        home.village.ReconcileIdle(tasks);
+        RefreshTaxPages(home.village);
+    }
+
+    /// <summary>Retains the high water mark on focus loss.</summary>
+    /// <param name="focused">Whether the application has focus.</param>
+    private void OnFocusChanged(bool focused)
+    {
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (!home || !home.village)
+            return;
+
+        bool changed = home.village.UpdateIdle(!focused);
+        if (focused || changed)
+            XPluginUtility.FireEvent(new IdleTimeChanged());
+    }
+
+    /// <summary>Updates only the time and the controls dependent on it.</summary>
+    /// <param name="message">New visible second.</param>
+    private void OnIdleTimeChanged(IdleTimeChanged message)
+    {
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var ui = UISystem.GetSingleton();
+        if (ui.TryGetWidget<UIHomeTax>(out var income))
+            income.RefreshTime(home.village);
+
+        if (ui.TryGetWidget<UIHome>(out var main))
+            main.ShowIdleFull(home.village.idleFull);
     }
 
     /// <summary>Closes pages before normal Home resource cleanup.</summary>
     /// <param name="message">Normal session shutdown.</param>
     private void OnSessionClosing(HomeSessionClosing message)
     {
+        UnityEngine.Application.focusChanged -= OnFocusChanged;
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (home.village)
+            home.village.UpdateIdle(true);
+
         CloseTax(false);
     }
 
@@ -136,7 +192,7 @@ public sealed class TaxSystem : RuntimeSystem
 
     }
 
-    /// <summary>Collects actual submitted tax independently from the event reward and hero wallets.</summary>
+    /// <summary>Collects delivered tax and eligible idle production at one cutoff.</summary>
     /// <param name="message">Frozen displayed collection and its receipt.</param>
     private void OnTaxReceive(ReqHomeTaxReceive message)
     {
@@ -144,22 +200,45 @@ public sealed class TaxSystem : RuntimeSystem
         if (!home)
             return;
 
-        if (!home.village.ReceiveTax(message.receiptId, message.amount))
+        if (!UISystem.GetSingleton().TryGetWidget<UIHomeTax>(out var page) || !page.Owns(message.receiptId))
             return;
 
+        if (!home.village.ReceiveIncome(message.receiptId, message.amount, out long total))
+            return;
+
+        page.EndCollection();
         XPluginUtility.FireEvent(new HomeVillageChanged());
 
-        var rewards = new HomeReward[]
+        if (!IsActive())
+            return;
+
+        int goldId = home.village.configuration.GoldID;
+
+        UISystem.GetSingleton().OpenWidget<UIHomeTaxReward>(widget =>
         {
-            new HomeReward
+            if (widget)
             {
-                itemId = home.village.configuration.GoldID,
-                amount = message.amount
+                if (!widget.ShowIncome(goldId, total))
+                    CloseIncomeReward();
             }
+        });
+    }
+
+    /// <summary>Releases only the shared reward popup opened by the income action.</summary>
+    /// <param name="message">Actual dismissal from the common page.</param>
+    private void OnIncomeRewardClose(ReqIncomeRewardClose message)
+    {
+        CloseIncomeReward();
+    }
+
+    /// <summary>Cancels loading or closes the committed reward view.</summary>
+    private static void CloseIncomeReward()
+    {
+        System.Type[] widgets = new System.Type[] {
+            typeof(UIHomeTaxReward)
         };
 
-        XPluginUtility.FireEvent(new HomeRewardsGranted { rewards = rewards });
-
+        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
     }
 
     /// <summary>Opens daily deposits and historical tax records from the income page.</summary>
@@ -209,6 +288,7 @@ public sealed class TaxSystem : RuntimeSystem
     {
         System.Type[] widgets = new System.Type[]
         {
+            typeof(UIHomeTaxReward),
             typeof(UIHomeTaxReport),
             typeof(UIHomeTax)
         };
@@ -232,6 +312,9 @@ public sealed class TaxSystem : RuntimeSystem
         var ui = UISystem.GetSingleton();
         if (ui.TryGetWidget<UIHomeTax>(out var income))
             income.Invalidate(village);
+        if (ui.TryGetWidget<UIHome>(out var main))
+            main.ShowIdleFull(village.idleFull);
+
         if (ui.TryGetWidget<UIHomeTaxReport>(out var report))
             report.Invalidate(village);
     }

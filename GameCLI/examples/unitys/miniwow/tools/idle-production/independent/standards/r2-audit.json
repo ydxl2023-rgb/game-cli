@@ -1,0 +1,123 @@
+{
+  "code": {
+    "sha256": "eeaa0bdb15fd3879180714721de268892d2cf8cdfe33f57251dbdf0164ebf055",
+    "path": "client\\Library\\GameCLI\\IdleProduction\\code-r2.txt",
+    "sources": 394,
+    "passed": true,
+    "issues": [
+      {
+        "file": "Assets/Scripts/GamePlugin.cs",
+        "line": 359,
+        "rule": "OX020",
+        "severity": "review",
+        "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+      },
+      {
+        "file": "Assets/Scripts/GamePlugin.cs",
+        "line": 1,
+        "rule": "OX017",
+        "severity": "review",
+        "message": "Inactive preprocessor branches were not analyzed; inspect applicable Unity defines."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Actor/ActorEntity.cs",
+        "line": 253,
+        "rule": "OX020",
+        "severity": "review",
+        "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Battle/BattleEntryEntity.cs",
+        "line": 80,
+        "rule": "OX020",
+        "severity": "review",
+        "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Battle/BattleRandomMapCellView.cs",
+        "line": 87,
+        "rule": "OX020",
+        "severity": "review",
+        "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmith.Deal.cs",
+        "line": 222,
+        "rule": "OX020",
+        "severity": "review",
+        "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Explore/ExploreEntity.RandomEvent.cs",
+        "line": 13,
+        "rule": "OX020",
+        "severity": "review",
+        "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Hero/UI/UIHero.cs",
+        "line": 897,
+        "rule": "OX020",
+        "severity": "review",
+        "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/HomeEntity.cs",
+        "line": 286,
+        "rule": "OX020",
+        "severity": "review",
+        "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/Scene/HomeScene.cs",
+        "line": 407,
+        "rule": "OX020",
+        "severity": "review",
+        "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Task/TaskEntity.cs",
+        "line": 158,
+        "rule": "OX020",
+        "severity": "review",
+        "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+      }
+    ],
+    "limitations": [
+      "Syntax checks only; Unity compilation and business behavior are not verified.",
+      "Multiline initialized local boundaries, member spacing and return spacing are checked; other functional grouping, comment meaning, VM/entity null guards and framework lifecycle ownership require review.",
+      "Assets/Scripts/Config is the generated Excel directory and is excluded from project style checks; inspect excluded paths.",
+      "Only active default preprocessor branches and direct base-class declarations are analyzed.",
+      "OX031 checks owned asset filenames and C# type declarations with UNITY_EDITOR defined, including when --system is used. Known unseparated ticket prefixes MW/TASK/ISSUE/BUG/TICKET and separated ticket IDs are detected; other formats and semantic naming require review. Shader contents, third-party and generated sources are outside this naming check."
+    ]
+  },
+  "architecture": {
+    "sha256": "e6d52be85d45340f442128c981020f39ebd28f7b6d6081b1503449427c5d1141",
+    "path": "client\\Library\\GameCLI\\IdleProduction\\architecture-r2.txt",
+    "sources": 483,
+    "passed": true,
+    "issues": [],
+    "limitations": [
+      "Source-symbol analysis without Unity assemblies; compilation and runtime behavior require separate verification.",
+      "All handwritten Assets/Scripts sources supply context; Systems/<module> defines the enforced ownership boundary. Composition outside Systems is outside this rule.",
+      "Generated code, interface indirection and arbitrary reflection/dynamic dispatch are not fully covered. Only active default preprocessor branches are analyzed."
+    ]
+  },
+  "inspector": {
+    "sha256": "c74dbcc5b8a35d63e8485d84d4555ee2ca5cf4f0b27932a3c789eea1c4ca41d2",
+    "targets": [
+      "UIHomeTax",
+      "UIHomeTaxReward",
+      "UIHome"
+    ],
+    "ok": true
+  },
+  "export": {
+    "sha256": "be7cb88672b55dc4ab00295f01c2a8411989ed80c286a3d31d7d0c4326dd10cd"
+  },
+  "candidate": "b01a34a8f26bd9ed041c7ddcdeedd141984a0227e9d70fea09f277ca73422f5d",
+  "verifiedSourceRows": 90,
+  "images": 8,
+  "nodes": 9,
+  "texts": 7
+}

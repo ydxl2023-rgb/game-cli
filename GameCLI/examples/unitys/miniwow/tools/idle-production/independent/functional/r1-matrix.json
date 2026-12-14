@@ -1,0 +1,485 @@
+{
+  "kind": "synthetic in-memory calls against the compiled product",
+  "utc": "2026-12-14T12:50:58.7306507+00:00",
+  "elapsedMs": 535,
+  "hashes": {
+    "Oathx.Core.dll": "47B8940216DB868EA2A85AF019045A8A3375817E05B5231410B660EDA94EB9EA",
+    "Oathx.Entity.dll": "6F54FD5AAF50BACB85AC6A984F4DC2C383BA7E6A7A0CB7C16487CF5553BE1488",
+    "Assembly-CSharp.dll": "190AA7D0B89983E0C4BC9EDEA7AAA0622F8FF7AED38240E6769C9D57F21D2726",
+    "IdleSettingConfig.bytes": "14E1B652EB4C46A8EB10D5EC9B5EA2A56F3CBCB090DEE2E0ED35285BF6EB01D1",
+    "IdleProductionConfig.bytes": "3055A3B9FF22F95E175CCD3C8DFDA69E809E0E5ED75878A229C5419E94F3A6F3",
+    "TaskConfig.bytes": "BB1D98071F876B9457EFF1BFAA110C5EF872D9162022FBD62EE7B1A87A1B1BED"
+  },
+  "baseUnixMs": 1797263995000,
+  "cases": [
+    {
+      "name": "qualification-and-migration",
+      "checks": 27,
+      "samples": [
+        {
+          "step": "eligible after migration",
+          "stage": 101001,
+          "through": 1797264005001,
+          "elapsed": 10001,
+          "pending": 111,
+          "remainder": 440000,
+          "gold": 0,
+          "tax": 0,
+          "collections": 0,
+          "taxReceipts": 1,
+          "idleReceipts": 0
+        },
+        {
+          "step": "eligible first load",
+          "stage": 101005,
+          "through": 1797263995000,
+          "elapsed": 0,
+          "pending": 0,
+          "remainder": 0,
+          "gold": 0,
+          "tax": 0,
+          "collections": 0,
+          "taxReceipts": 0,
+          "idleReceipts": 0
+        },
+        {
+          "step": "real tier requirement model",
+          "stage": 101001,
+          "through": 1797352883888,
+          "elapsed": 0,
+          "pending": 0,
+          "remainder": 0,
+          "gold": 0,
+          "tax": 0,
+          "collections": 0,
+          "taxReceipts": 0,
+          "idleReceipts": 0
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "claimed-task-receipt",
+      "checks": 7,
+      "samples": [
+        {
+          "step": "Active",
+          "stage": 0,
+          "through": 0,
+          "elapsed": 0,
+          "pending": 0,
+          "remainder": 0,
+          "gold": 0,
+          "tax": 0,
+          "collections": 0,
+          "taxReceipts": 0,
+          "idleReceipts": 0
+        },
+        {
+          "step": "Completed",
+          "stage": 0,
+          "through": 0,
+          "elapsed": 0,
+          "pending": 0,
+          "remainder": 0,
+          "gold": 0,
+          "tax": 0,
+          "collections": 0,
+          "taxReceipts": 0,
+          "idleReceipts": 0
+        },
+        {
+          "step": "Claimed",
+          "stage": 101001,
+          "through": 1797263995000,
+          "elapsed": 0,
+          "pending": 0,
+          "remainder": 0,
+          "gold": 0,
+          "tax": 0,
+          "collections": 0,
+          "taxReceipts": 0,
+          "idleReceipts": 0
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "live-projections",
+      "checks": 35,
+      "samples": [],
+      "error": null
+    },
+    {
+      "name": "all-tiers",
+      "checks": 634,
+      "samples": [
+        {
+          "step": "one hour",
+          "stage": 101001,
+          "through": 1797267595000,
+          "elapsed": 3600000,
+          "pending": 40000,
+          "remainder": 0,
+          "gold": 0,
+          "tax": 0,
+          "collections": 0,
+          "taxReceipts": 0,
+          "idleReceipts": 0
+        },
+        {
+          "step": "one hour",
+          "stage": 112010,
+          "through": 1797267595000,
+          "elapsed": 3600000,
+          "pending": 62500,
+          "remainder": 0,
+          "gold": 0,
+          "tax": 0,
+          "collections": 0,
+          "taxReceipts": 0,
+          "idleReceipts": 0
+        },
+        {
+          "step": "one hour",
+          "stage": 120050,
+          "through": 1797267595000,
+          "elapsed": 3600000,
+          "pending": 84500,
+          "remainder": 0,
+          "gold": 0,
+          "tax": 0,
+          "collections": 0,
+          "taxReceipts": 0,
+          "idleReceipts": 0
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "controlled-order-permutation",
+      "checks": 5,
+      "samples": [
+        {
+          "step": "smaller ID wins",
+          "stage": 101001,
+          "through": 1797264006000,
+          "elapsed": 11000,
+          "pending": 123,
+          "remainder": 2700000,
+          "gold": 0,
+          "tax": 0,
+          "collections": 0,
+          "taxReceipts": 0,
+          "idleReceipts": 0
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "threshold-midnight-and-replay",
+      "checks": 46,
+      "samples": [
+        {
+          "step": "9999",
+          "stage": 101001,
+          "through": 1797264004999,
+          "elapsed": 9999,
+          "pending": 111,
+          "remainder": 360000,
+          "gold": 0,
+          "tax": 0,
+          "collections": 0,
+          "taxReceipts": 0,
+          "idleReceipts": 0
+        },
+        {
+          "step": "10000",
+          "stage": 101001,
+          "through": 1797264005000,
+          "elapsed": 0,
+          "pending": 0,
+          "remainder": 400000,
+          "gold": 111,
+          "tax": 0,
+          "collections": 0,
+          "taxReceipts": 0,
+          "idleReceipts": 1
+        },
+        {
+          "step": "late replay then new",
+          "stage": 101001,
+          "through": 1797264025000,
+          "elapsed": 0,
+          "pending": 0,
+          "remainder": 1200000,
+          "gold": 333,
+          "tax": 0,
+          "collections": 0,
+          "taxReceipts": 0,
+          "idleReceipts": 2
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "fraction-conservation",
+      "checks": 992,
+      "samples": [
+        {
+          "step": "99 receipts",
+          "stage": 101001,
+          "through": 1797264989950,
+          "elapsed": 0,
+          "pending": 0,
+          "remainder": 0,
+          "gold": 11055,
+          "tax": 0,
+          "collections": 0,
+          "taxReceipts": 0,
+          "idleReceipts": 99
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "backward-forward-and-restart",
+      "checks": 61,
+      "samples": [
+        {
+          "step": "resumed",
+          "stage": 101001,
+          "through": 1797264022500,
+          "elapsed": 0,
+          "pending": 0,
+          "remainder": 2000000,
+          "gold": 305,
+          "tax": 0,
+          "collections": 0,
+          "taxReceipts": 0,
+          "idleReceipts": 2
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "promotion-and-replay",
+      "checks": 24,
+      "samples": [
+        {
+          "step": "old and new rate",
+          "stage": 101005,
+          "through": 1797264018456,
+          "elapsed": 23456,
+          "pending": 262,
+          "remainder": 595500,
+          "gold": 0,
+          "tax": 0,
+          "collections": 0,
+          "taxReceipts": 0,
+          "idleReceipts": 0
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "cap-promotion-late-window",
+      "checks": 46,
+      "samples": [
+        {
+          "step": "cap minus one",
+          "stage": 101001,
+          "through": 1797321594999,
+          "elapsed": 57599999,
+          "pending": 639999,
+          "remainder": 3560000,
+          "gold": 0,
+          "tax": 0,
+          "collections": 0,
+          "taxReceipts": 0,
+          "idleReceipts": 0
+        },
+        {
+          "step": "full",
+          "stage": 101001,
+          "through": 1797321595000,
+          "elapsed": 57600000,
+          "pending": 640000,
+          "remainder": 0,
+          "gold": 0,
+          "tax": 0,
+          "collections": 0,
+          "taxReceipts": 0,
+          "idleReceipts": 0
+        },
+        {
+          "step": "full after final tier",
+          "stage": 120050,
+          "through": 1797436795000,
+          "elapsed": 57600000,
+          "pending": 640000,
+          "remainder": 0,
+          "gold": 0,
+          "tax": 0,
+          "collections": 0,
+          "taxReceipts": 0,
+          "idleReceipts": 0
+        },
+        {
+          "step": "new full window",
+          "stage": 120050,
+          "through": 1887263995000,
+          "elapsed": 0,
+          "pending": 0,
+          "remainder": 0,
+          "gold": 1992000,
+          "tax": 0,
+          "collections": 0,
+          "taxReceipts": 0,
+          "idleReceipts": 2
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "tax-alone-and-legacy",
+      "checks": 29,
+      "samples": [
+        {
+          "step": "legacy replay",
+          "stage": 101001,
+          "through": 1797264006000,
+          "elapsed": 0,
+          "pending": 0,
+          "remainder": 400000,
+          "gold": 171,
+          "tax": 0,
+          "collections": 2,
+          "taxReceipts": 2,
+          "idleReceipts": 1
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "early-tax-and-combined",
+      "checks": 55,
+      "samples": [
+        {
+          "step": "tax only 9999",
+          "stage": 101001,
+          "through": 1797264004999,
+          "elapsed": 9999,
+          "pending": 111,
+          "remainder": 360000,
+          "gold": 31,
+          "tax": 59,
+          "collections": 1,
+          "taxReceipts": 1,
+          "idleReceipts": 0
+        },
+        {
+          "step": "joint 10000",
+          "stage": 101001,
+          "through": 1797264005000,
+          "elapsed": 0,
+          "pending": 0,
+          "remainder": 400000,
+          "gold": 184,
+          "tax": 17,
+          "collections": 2,
+          "taxReceipts": 2,
+          "idleReceipts": 1
+        },
+        {
+          "step": "remaining balance",
+          "stage": 101001,
+          "through": 1797264016000,
+          "elapsed": 0,
+          "pending": 0,
+          "remainder": 1200000,
+          "gold": 323,
+          "tax": 0,
+          "collections": 3,
+          "taxReceipts": 3,
+          "idleReceipts": 2
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "invalid-overflow-and-retry",
+      "checks": 30,
+      "samples": [
+        {
+          "step": "rejected",
+          "stage": 101001,
+          "through": 1797264006000,
+          "elapsed": 11000,
+          "pending": 122,
+          "remainder": 800000,
+          "gold": 9223372036854775757,
+          "tax": 18,
+          "collections": 0,
+          "taxReceipts": 0,
+          "idleReceipts": 0
+        },
+        {
+          "step": "exact retry",
+          "stage": 101001,
+          "through": 1797264007000,
+          "elapsed": 0,
+          "pending": 0,
+          "remainder": 1200000,
+          "gold": 9007199254741144,
+          "tax": 0,
+          "collections": 1,
+          "taxReceipts": 1,
+          "idleReceipts": 1
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "receipt-sum-overflow",
+      "checks": 3,
+      "samples": [
+        {
+          "step": "total exceeds Int64",
+          "stage": 101001,
+          "through": 1797263995000,
+          "elapsed": 0,
+          "pending": 0,
+          "remainder": 0,
+          "gold": 0,
+          "tax": 9223372036854775807,
+          "collections": 0,
+          "taxReceipts": 0,
+          "idleReceipts": 0
+        }
+      ],
+      "error": null
+    },
+    {
+      "name": "existing-delivery-and-daily",
+      "checks": 29,
+      "samples": [
+        {
+          "step": "deposited and collected",
+          "stage": 101001,
+          "through": 1797264015000,
+          "elapsed": 0,
+          "pending": 0,
+          "remainder": 800000,
+          "gold": 244,
+          "tax": 0,
+          "collections": 1,
+          "taxReceipts": 1,
+          "idleReceipts": 2
+        }
+      ],
+      "error": null
+    }
+  ],
+  "failed": 0
+}

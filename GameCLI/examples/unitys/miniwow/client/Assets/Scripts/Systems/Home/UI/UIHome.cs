@@ -97,6 +97,10 @@ public sealed class UIHome : UIWidget<VMHome>
     /// <summary>Frame of the last HUD click, retained across synchronous binding refreshes.</summary>
     private int taskClickFrame = -1;
 
+    /// <summary>Original full-storage child of the exploration tab.</summary>
+    [SerializeField]
+    private GameObject idleFullDot;
+
     /// <summary>Original leader plate used to enter settlement progression.</summary>
     [SerializeField]
     private Button settlementButton;
@@ -353,6 +357,13 @@ public sealed class UIHome : UIWidget<VMHome>
                 ShowFeedback(Config.Excel.TEXT_HOME_PENDING);
                 break;
         }
+    }
+
+    /// <summary>Projects the original exploration red dot from the current production window.</summary>
+    /// <param name="visible">Whether the production cap is reached.</param>
+    public void ShowIdleFull(bool visible)
+    {
+        idleFullDot.SetActive(visible);
     }
 
     /// <summary>Binds fixed intentions exactly once.</summary>

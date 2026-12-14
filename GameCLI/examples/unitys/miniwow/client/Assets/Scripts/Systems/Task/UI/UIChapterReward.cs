@@ -8,7 +8,7 @@ public sealed class ReqChapterRewardClose : UIRequestEvent { }
 
 /// <summary>Shows a single original Common reward popup without replaying the grant.</summary>
 [Config("Assets/Data/Widgets/Task/UIChapterReward.prefab", WidgetLayer.dialog, cacheWidget: false)]
-public sealed class UIChapterReward : UIWidget<VMChapterReward>
+public class UIChapterReward : UIWidget<VMChapterReward>
 {
     /// <summary>Borrowed parent visibility and native screenshot ownership.</summary>
     [SerializeField]
@@ -64,6 +64,23 @@ public sealed class UIChapterReward : UIWidget<VMChapterReward>
     protected override bool Bind()
     {
         vm.CloseClick = Send<ReqChapterRewardClose>;
+
+        return true;
+    }
+
+    /// <summary>Shows the single combined income item using the original common reward page.</summary>
+    /// <param name="itemId">Village gold item.</param>
+    /// <param name="amount">Actual committed income.</param>
+    /// <returns>Whether the page accepted the grant.</returns>
+    protected bool ShowItem(int itemId, long amount)
+    {
+        if (!vm || amount <= 0 || !backdrop.Capture(null))
+            return false;
+
+        var rows = new VList<VMChapterTaskReward>();
+        rows.Add(UIChapterTaskReward.Create(itemId, amount));
+        ResizeList(1);
+        vm.Rewards = rows;
 
         return true;
     }

@@ -15,6 +15,34 @@ public partial class VMHomeTax : VM
     [Binding]
     ButtonClick reportClick;
 
+    /// <summary>Localized tax explanation.</summary>
+    [Binding(typeof(SyncText))]
+    string infoBody;
+
+    /// <summary>Pending whole gold.</summary>
+    [Binding(typeof(SyncText))]
+    string idleAmount;
+
+    /// <summary>Elapsed time capped at the configured limit.</summary>
+    [Binding(typeof(SyncText))]
+    string duration;
+
+    /// <summary>Original next stage or maximum rate message.</summary>
+    [Binding(typeof(SyncText))]
+    string upgrade;
+
+    /// <summary>Opens the original explanation.</summary>
+    [Binding]
+    ButtonClick infoClick;
+
+    /// <summary>Returns to income.</summary>
+    [Binding]
+    ButtonClick infoCloseClick;
+
+    /// <summary>Whether the explanation covers the income view.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool infoVisible;
+
     /// <summary>Current village tax configuration.</summary>
     [Binding(typeof(SyncText))]
     string rate;

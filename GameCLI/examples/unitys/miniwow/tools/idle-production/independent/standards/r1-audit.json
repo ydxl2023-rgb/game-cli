@@ -1,0 +1,38 @@
+{
+  "candidate": "5ee944d9f23403a0c6f13e70cc4ea95883f5f6c26a8a75a964b821eee8f99e6e",
+  "count": 55,
+  "mismatch": [],
+  "code": {
+    "path": "client\\Library\\GameCLI\\IdleProduction\\code-r1.txt",
+    "sha256": "3527077b6dd5434270fb2682890336e16556b129c83c492e3f809a124c4b062b",
+    "passed": true,
+    "issues": 11,
+    "project": "p-fac9bb57-0a72-4db3-9f48-7d42e95f37a3",
+    "sourceCount": 393,
+    "mismatchedSources": [],
+    "limitations": [
+      "Syntax checks only; Unity compilation and business behavior are not verified.",
+      "Multiline initialized local boundaries, member spacing and return spacing are checked; other functional grouping, comment meaning, VM/entity null guards and framework lifecycle ownership require review.",
+      "Assets/Scripts/Config is the generated Excel directory and is excluded from project style checks; inspect excluded paths.",
+      "Only active default preprocessor branches and direct base-class declarations are analyzed.",
+      "OX031 checks owned asset filenames and C# type declarations with UNITY_EDITOR defined, including when --system is used. Known unseparated ticket prefixes MW/TASK/ISSUE/BUG/TICKET and separated ticket IDs are detected; other formats and semantic naming require review. Shader contents, third-party and generated sources are outside this naming check."
+    ],
+    "offlineIssues": 19346
+  },
+  "architecture": {
+    "path": "client\\Library\\GameCLI\\IdleProduction\\architecture-r1.txt",
+    "sha256": "f787ff92486485a9980df98b206c7b0464226ecdf5ed6b69e814f0a481e65392",
+    "passed": true,
+    "issues": 0,
+    "project": "p-fac9bb57-0a72-4db3-9f48-7d42e95f37a3",
+    "sourceCount": 482,
+    "mismatchedSources": [],
+    "limitations": [
+      "Source-symbol analysis without Unity assemblies; compilation and runtime behavior require separate verification.",
+      "All handwritten Assets/Scripts sources supply context; Systems/<module> defines the enforced ownership boundary. Composition outside Systems is outside this rule.",
+      "Generated code, interface indirection and arbitrary reflection/dynamic dispatch are not fully covered. Only active default preprocessor branches are analyzed."
+    ],
+    "offlineIssues": 0
+  },
+  "toolError": "Optional automated CommonText and sprite tail aborted on numeric alias. No tool modification."
+}

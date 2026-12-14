@@ -6,6 +6,26 @@ using Newtonsoft.Json;
 /// <summary>Random encounters and tax use the existing village transaction boundary.</summary>
 public sealed partial class HomeVillageEntity
 {
+    /// <summary>Active production stage in source order.</summary>
+    public int idleStage
+    { get { return state.idle.stageId; } }
+
+    /// <summary>Effective duration of the current production window.</summary>
+    public long idleDuration
+    { get { return state.idle.elapsedMs; } }
+
+    /// <summary>Whole pending gold before the minimum-time check.</summary>
+    public long idleGold
+    { get { return state.idle.pending; } }
+
+    /// <summary>Whether the original explore tab should display the full-window notification.</summary>
+    public bool idleFull
+    { get { return idleDuration >= IdleProduction.settings.MaxSeconds * 1000L; } }
+
+    /// <summary>Whether a combined request would include production.</summary>
+    public bool idleAvailable
+    { get { return IdleProduction.Available(state.idle); } }
+
     /// <summary>Delivered tax available to the original tax page.</summary>
     public long taxBalance
     { get { return state.tax.balance; } }
@@ -130,14 +150,66 @@ public sealed partial class HomeVillageEntity
         return true;
     }
 
-    /// <summary>Collects delivered tax with a separate nonempty collection receipt.</summary>
-    /// <param name="receiptId">Unique request identity retained for repeated delivery.</param>
-    /// <param name="amount">Balance frozen by the actual receive button.</param>
-    /// <returns>Whether player gold and the collection observation committed.</returns>
+    /// <summary>Reconciles the initial load or a real prerequisite claim with fixed wins.</summary>
+    /// <param name="tasks">Current task receipts.</param>
+    public void ReconcileIdle(TaskCollectionEntity tasks)
+    {
+        if (!tasks.IsClaimed(IdleProduction.settings.RequiredTaskID))
+            return;
+
+        var next = ActivityCandidate();
+        if (IdleProduction.Advance(next, true, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()))
+            Commit(next);
+    }
+
+    /// <summary>Updates whole seconds in memory, persisting the cap or a lifecycle boundary.</summary>
+    /// <param name="save">Whether the session is being suspended or closed.</param>
+    /// <returns>Whether the displayed second changed.</returns>
+    public bool UpdateIdle(bool save)
+    {
+        if (idleStage == 0)
+            return false;
+
+        long now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        long before = idleDuration / 1000;
+        bool capped = idleFull;
+        if (save || !capped && now - state.idle.throughMs >= 1000 - idleDuration % 1000)
+            IdleProduction.Accrue(state.idle, now);
+
+        if (save || !capped && idleFull)
+            Commit(ActivityCandidate());
+
+        return idleDuration / 1000 != before;
+    }
+
+    /// <summary>Preserves the original tax-only contract for previously frozen tax receipts.</summary>
+    /// <param name="receiptId">Original tax request identity.</param>
+    /// <param name="amount">Previously frozen tax balance.</param>
+    /// <returns>Whether this tax-only request committed.</returns>
     public bool ReceiveTax(string receiptId, long amount)
     {
+        if (string.IsNullOrEmpty(receiptId) || state.idle.receipts.ContainsKey(receiptId))
+            return false;
+
         var next = ActivityCandidate();
         if (!TaxEntity.ReceiveTax(next, receiptId, amount, configuration.GoldID))
+            return false;
+
+        Commit(next);
+
+        return true;
+    }
+
+    /// <summary>Collects both eligible sources at a single synchronous cutoff.</summary>
+    /// <param name="receiptId">Unique request identity retained for repeated delivery.</param>
+    /// <param name="amount">Balance frozen by the actual receive button.</param>
+    /// <param name="total">Combined amount for the single reward presentation.</param>
+    /// <returns>Whether the collection committed.</returns>
+    public bool ReceiveIncome(string receiptId, long amount, out long total)
+    {
+        long now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        var next = ActivityCandidate();
+        if (!IdleProduction.Receive(next, receiptId, amount, configuration.GoldID, now, out total))
             return false;
 
         Commit(next);

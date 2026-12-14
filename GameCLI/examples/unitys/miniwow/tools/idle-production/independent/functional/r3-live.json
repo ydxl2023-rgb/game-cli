@@ -1,0 +1,238 @@
+{
+  "cancelBefore": {
+    "phase": "Login",
+    "loginPhase": "Ready",
+    "loginOpen": true,
+    "loginInstances": 1,
+    "loginInstance": -4896682,
+    "homeOpen": false,
+    "townReady": false,
+    "input": false,
+    "launchVisible": false,
+    "startVisible": true,
+    "failureVisible": false
+  },
+  "cancelAfter": {
+    "phase": "Login",
+    "loginPhase": "Ready",
+    "loginOpen": true,
+    "loginInstances": 1,
+    "loginInstance": -4896794,
+    "homeOpen": false,
+    "townReady": false,
+    "input": false,
+    "launchVisible": false,
+    "startVisible": true,
+    "failureVisible": false
+  },
+  "early": {
+    "ready": true,
+    "missing": true,
+    "returned": true,
+    "stillMissing": true,
+    "pages": 0
+  },
+  "events": [
+    [
+      "2026-12-14T13:07:04.698172+00:00",
+      "play",
+      true
+    ],
+    [
+      "2026-12-14T13:07:29.246224+00:00",
+      "VerifySystemEvent",
+      "[10012, true]",
+      "-1821291478"
+    ],
+    [
+      "2026-12-14T13:07:29.331518+00:00",
+      "IncomeReady",
+      "[]",
+      "True"
+    ],
+    [
+      "2026-12-14T13:07:29.656964+00:00",
+      "EarlyClosing",
+      "[]",
+      "{\"ready\":true,\"missing\":true,\"returned\":true,\"stillMissing\":true,\"pages\":0}"
+    ],
+    [
+      "2026-12-14T13:07:29.737593+00:00",
+      "VerifySystemEvent",
+      "[10012, false]",
+      "-1821291478"
+    ],
+    [
+      "2026-12-14T13:07:29.819776+00:00",
+      "CancelEntering",
+      "[false]",
+      "True"
+    ],
+    [
+      "2026-12-14T13:07:30.979747+00:00",
+      "stop",
+      true
+    ],
+    [
+      "2026-12-14T13:07:31.426897+00:00",
+      "play",
+      true
+    ],
+    [
+      "2026-12-14T13:08:02.635359+00:00",
+      "ClickButton",
+      "[\"TaxClick\"]",
+      "True"
+    ],
+    [
+      "2026-12-14T13:08:02.982043+00:00",
+      "ClickButton",
+      "[\"InfoClick\"]",
+      "True"
+    ],
+    [
+      "2026-12-14T13:08:03.799081+00:00",
+      "ClickButton",
+      "[\"InfoCloseClick\"]",
+      "True"
+    ],
+    [
+      "2026-12-14T13:08:10.353764+00:00",
+      "ClickButton",
+      "[\"ReceiveButton\"]",
+      "True"
+    ],
+    [
+      "2026-12-14T13:08:11.899992+00:00",
+      "ClickButton",
+      "[\"CloseClick\"]",
+      "True"
+    ],
+    [
+      "2026-12-14T13:08:12.064259+00:00",
+      "ClickButton",
+      "[\"ReportClick\"]",
+      "True"
+    ],
+    [
+      "2026-12-14T13:08:12.876605+00:00",
+      "ClickButton",
+      "[\"CloseClick\"]",
+      "True"
+    ],
+    [
+      "2026-12-14T13:08:13.639353+00:00",
+      "ClickButton",
+      "[\"CloseClick\"]",
+      "True"
+    ],
+    [
+      "2026-12-14T13:08:15.320683+00:00",
+      "stop",
+      true
+    ],
+    [
+      "2026-12-14T13:08:15.713547+00:00",
+      "play",
+      true
+    ],
+    [
+      "2026-12-14T13:08:45.499058+00:00",
+      "stop",
+      true
+    ]
+  ],
+  "rows": [
+    {
+      "name": "first",
+      "stageId": 101001,
+      "throughMs": 1797253679735,
+      "elapsedMs": 0,
+      "pending": 0,
+      "remainder": 0,
+      "receipts": {},
+      "gold": 23475,
+      "enabled": null
+    },
+    {
+      "name": "opened",
+      "stageId": 101001,
+      "throughMs": 1797253681741,
+      "elapsedMs": 2006,
+      "pending": 22,
+      "remainder": 1040000,
+      "receipts": {},
+      "gold": 23475,
+      "enabled": false
+    },
+    {
+      "name": "before",
+      "stageId": 101001,
+      "throughMs": 1797253689739,
+      "elapsedMs": 10004,
+      "pending": 111,
+      "remainder": 560000,
+      "receipts": {},
+      "gold": 23475,
+      "enabled": true
+    },
+    {
+      "name": "after",
+      "stageId": 101001,
+      "throughMs": 1797253690333,
+      "elapsedMs": 0,
+      "pending": 0,
+      "remainder": 2720000,
+      "receipts": {
+        "1f0b2c71026a48e48a728bdab98b3abd": 117
+      },
+      "gold": 23592,
+      "enabled": false
+    },
+    {
+      "name": "restarted",
+      "stageId": 101001,
+      "throughMs": 1797253723809,
+      "elapsedMs": 33476,
+      "pending": 372,
+      "remainder": 2560000,
+      "receipts": {
+        "1f0b2c71026a48e48a728bdab98b3abd": 117
+      },
+      "gold": 23592,
+      "enabled": null
+    }
+  ],
+  "changed": [
+    "idle",
+    "items"
+  ],
+  "restore": {
+    "source": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261214-130703Z-current-user-protected\\protection.json",
+    "typed": "c07176f33bac32adfe6448a37a7d252de474c6f005950f7c0b932e829b2580e5",
+    "complete": "405a4040df1d5680a525cd5cedab3babf81b57061fc3441bc3f0876c1f26b5bf",
+    "typedCount": 3,
+    "fullCount": 7,
+    "final": {
+      "action": "status",
+      "isPlaying": false,
+      "isPaused": false,
+      "isPlayingOrWillChangePlaymode": false,
+      "respondedAtUtc": "2026-12-14T13:08:46.1652666Z"
+    },
+    "console": 0
+  },
+  "results": {
+    "early": {
+      "ok": true,
+      "seconds": 2.02709240000695
+    },
+    "chain": {
+      "ok": true,
+      "seconds": 73.7472307998687
+    }
+  },
+  "duration": {
+    "seconds": 102.04481770005077
+  }
+}

@@ -241,6 +241,16 @@ public static class MiniwowExploreLevelSetup
         var targets = new[] { map.GetComponent<Metadata>(), level.GetComponent<Metadata>(),
             level.GetComponentsInChildren<UIExploreProbability>(true).First().GetComponent<Metadata>() };
         const string output = "Library/GameCLI/GrowthCapability/explore-projection-inspector.json";
+        return InspectMetadata(targets, output, dryRun);
+    }
+
+    /// <summary>Checks selected widgets using the installed Inspector and restores the previous selection.</summary>
+    /// <param name="targets">Native metadata from the caller's selected assets.</param>
+    /// <param name="output">Local report path.</param>
+    /// <param name="dryRun">Whether to report targets without opening an Inspector.</param>
+    /// <returns>Review targets and result path.</returns>
+    public static string InspectMetadata(Metadata[] targets, string output, bool dryRun)
+    {
         var result = new JObject { ["dryRun"] = dryRun, ["resultPath"] = output,
             ["targets"] = new JArray(targets.Select(target => target.name)) };
         if (dryRun)

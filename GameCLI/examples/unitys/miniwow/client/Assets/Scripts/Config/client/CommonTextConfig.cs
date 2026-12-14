@@ -3531,6 +3531,13 @@ namespace Config
         public const int TEXT_HOME_UNLOCK_RANDOMRALLY = 17001014;
         public const int TEXT_HOME_UNLOCK_EVENTLEVEL = 17001028;
         public const int TEXT_HOME_UNLOCK_HEROCALL = 17001030;
+        public const int TEXT_IDLE_UP = 92131081;
+        public const int TEXT_IDLE_MAX = 92131082;
+        public const int TEXT_IDLE_INFO = 92131083;
+        public const int TEXT_IDLE_TITLE = 92131084;
+        public const int TEXT_IDLE_WAN = 92131085;
+        public const int TEXT_IDLE_YI = 92131086;
+        public const int TEXT_IDLE_INFO_LAYOUT = 92131087;
         /// <summary>
         /// config CommonTextConfig table
         /// </summary>

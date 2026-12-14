@@ -315,6 +315,9 @@ public static class MiniwowDungeonTaxSetup
             bool dryRun = (bool?)request["dryRun"] ?? true;
             string result = operation == "projection" ? ExportHeroProjection()
                 : operation == "map" ? InstallMap(dryRun)
+                : operation == "idle-inspect" ? MiniwowIdleSetup.Inspect()
+                : operation == "idle-preview" ? MiniwowIdleSetup.Preview()
+                : operation == "idle-apply" ? MiniwowIdleSetup.Apply()
                 : operation == "tax-preview" ? MiniwowTaxSetup.Preview()
                 : operation == "tax-import" ? MiniwowTaxSetup.ImportAssets()
                 : operation == "tax-bind" ? MiniwowTaxSetup.BindScene()

@@ -102,6 +102,9 @@ public sealed class HomeVillageRuntime
     {
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var village = home.village;
+        if (village.UpdateIdle(false))
+            XPluginUtility.FireEvent(new IdleTimeChanged());
+
         inn.RetireRoutes(home);
         hospital.RetireRoutes(home);
         graveyard.RetireRoutes(home);
