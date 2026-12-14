@@ -17,7 +17,7 @@ public static class FenceBuilder
 {
     private const string folder = "Assets/Models/VillageFence/";
     private const string request = "Library/FenceBuilder.request";
-    private const string output = "../runs/20261214-fence/";
+    private const string output = "../runs/20261214-single-gate/";
     private static readonly StringBuilder log = new StringBuilder();
 
     static FenceBuilder()
@@ -51,7 +51,6 @@ public static class FenceBuilder
             var prefab = (GameObject)PrefabUtility.InstantiatePrefab(model, scene);
             var filter = prefab.GetComponentInChildren<MeshFilter>();
             var mesh = filter.sharedMesh;
-            log.AppendLine($"{root} {prefab.transform.localScale} {filter.transform.localToWorldMatrix} {mesh.vertexCount} {mesh.bounds} {filter.GetComponent<Renderer>().bounds} {mesh.isReadable} {mesh.subMeshCount}");
             UnityEngine.Object.DestroyImmediate(prefab);
 
             var asset = AssetDatabase.LoadAssetAtPath<GridMapAsset>("Assets/Data/Navigation/HomeGrid.asset");
@@ -73,16 +72,6 @@ public static class FenceBuilder
 
                 log.AppendLine("Saved Home and grid");
             }
-            log.AppendLine("    " + string.Concat(Enumerable.Range(-50,80).Select(x => Math.Abs(x)%10)));
-
-            for (int z = 60; z >= -22; z--)
-            {
-                log.Append($"{z,3} ");
-                for (int x = -50; x < 30; x++)
-                    log.Append(!map.IsWalkable(x+542,z+506) ? '#' : x%10==0 ? '|' : z%10==0 ? '-' : '.');
-
-                log.AppendLine();
-            }
         }
         catch (Exception error)
         {
@@ -97,7 +86,7 @@ public static class FenceBuilder
         }
     }
 
-    /// <summary>Build continuous runs along the treeline, leaving both approaches open.</summary>
+    /// <summary>Build continuous runs along the treeline, leaving only the forge approach open.</summary>
     private static void Build(Transform parent, Mesh source)
     {
         var previous = parent.Find("VillageFence");
@@ -119,18 +108,36 @@ public static class FenceBuilder
 
         RunFence(root, source, material, "NorthWest", new[]
         {
-            new Vector2(-27.5f, -12.5f), new Vector2(-38.5f, -12.5f),
-            new Vector2(-45.5f, -5.5f), new Vector2(-45.5f, 37.5f),
-            new Vector2(-30.5f, 52.5f), new Vector2(7.5f, 52.5f),
-            new Vector2(15.5f, 44.5f), new Vector2(15.5f, 38.5f),
-            new Vector2(12.5f, 35.5f), new Vector2(6.5f, 35.5f)
+            new Vector2(6.5f, 35.5f), new Vector2(7.5f, 38.5f), new Vector2(12.5f, 37.5f),
+            new Vector2(16.5f, 39.5f), new Vector2(15.5f, 43.5f), new Vector2(8.5f, 47.5f),
+            new Vector2(8.5f, 51.5f), new Vector2(6.5f, 53.5f), new Vector2(-1.5f, 53.5f),
+            new Vector2(-4.5f, 51.5f), new Vector2(-3.5f, 46.5f), new Vector2(-6.5f, 47.5f),
+            new Vector2(-16.5f, 46.5f), new Vector2(-19.5f, 49.5f), new Vector2(-18.5f, 57.5f),
+            new Vector2(-15.5f, 68.5f), new Vector2(-17.5f, 71.5f), new Vector2(-30.5f, 79.5f),
+            new Vector2(-38.5f, 79.5f), new Vector2(-48.5f, 77.5f), new Vector2(-52.5f, 74.5f),
+            new Vector2(-57.5f, 65.5f), new Vector2(-59.5f, 59.5f), new Vector2(-58.5f, 46.5f),
+            new Vector2(-56.5f, 43.5f), new Vector2(-48.5f, 38.5f), new Vector2(-45.5f, 34.5f),
+            new Vector2(-46.5f, 27.5f), new Vector2(-46.5f, 17.5f), new Vector2(-48.5f, 13.5f),
+            new Vector2(-56.5f, 12.5f), new Vector2(-60.5f, 15.5f), new Vector2(-65.5f, 17.5f),
+            new Vector2(-73.5f, 22.5f), new Vector2(-78.5f, 22.5f), new Vector2(-83.5f, 18.5f),
+            new Vector2(-88.5f, 10.5f), new Vector2(-89.5f, -0.5f), new Vector2(-86.5f, -13.5f),
+            new Vector2(-86.5f, -22.5f), new Vector2(-83.5f, -30.5f), new Vector2(-78.5f, -31.5f),
+            new Vector2(-69.5f, -32.5f), new Vector2(-64.5f, -30.5f), new Vector2(-58.5f, -23.5f),
+            new Vector2(-58.5f, -5.5f), new Vector2(-54.5f, -4.5f), new Vector2(-47.5f, -6.5f)
         });
         RunFence(root, source, material, "SouthEast", new[]
         {
-            new Vector2(6.5f, 28.5f), new Vector2(11.5f, 23.5f),
-            new Vector2(13.5f, 12.5f), new Vector2(13.5f, -6.5f),
-            new Vector2(1.5f, -18.5f), new Vector2(-15.5f, -18.5f),
-            new Vector2(-21.5f, -12.5f)
+            new Vector2(6.5f, 29.5f), new Vector2(13.5f, 22.5f), new Vector2(17.5f, 24.5f),
+            new Vector2(23.5f, 20.5f), new Vector2(21.5f, 16.5f), new Vector2(27.5f, 13.5f),
+            new Vector2(25.5f, 8.5f), new Vector2(21.5f, 8.5f), new Vector2(14.5f, 9.5f),
+            new Vector2(15.5f, 7.5f), new Vector2(21.5f, 5.5f), new Vector2(20.5f, 0.5f),
+            new Vector2(14.5f, -2.5f), new Vector2(13.5f, -7.5f), new Vector2(20.5f, -16.5f),
+            new Vector2(22.5f, -23.5f), new Vector2(20.5f, -28.5f), new Vector2(12.5f, -31.5f),
+            new Vector2(9.5f, -30.5f), new Vector2(2.5f, -24.5f), new Vector2(-7.5f, -21.5f),
+            new Vector2(-10.5f, -27.5f), new Vector2(-15.5f, -30.5f), new Vector2(-20.5f, -30.5f),
+            new Vector2(-27.5f, -28.5f), new Vector2(-34.5f, -32.5f), new Vector2(-39.5f, -32.5f),
+            new Vector2(-42.5f, -28.5f), new Vector2(-41.5f, -19.5f), new Vector2(-47.5f, -13.5f),
+            new Vector2(-47.5f, -6.5f)
         });
 
         Physics.SyncTransforms();
@@ -169,7 +176,7 @@ public static class FenceBuilder
 
         var countPanels = panels.Count;
         var cube = Resources.GetBuiltinResource<Mesh>("Cube.fbx");
-        foreach (var point in new[] { points.First(), points.Last() })
+        var point = points.First();
         {
             var foot = new Vector3(point.x, 0, point.y);
             AddTimber(panels, cube, foot, 0.9f, 0.42f, 1.8f);
@@ -188,7 +195,7 @@ public static class FenceBuilder
 
         combined.Clear();
         combined.CombineMeshes(panels.ToArray());
-        if (combined.vertexCount != countPanels * source.vertexCount + 8 * cube.vertexCount)
+        if (combined.vertexCount != countPanels * source.vertexCount + 4 * cube.vertexCount)
             throw new InvalidOperationException("Fence mesh incomplete");
 
         EditorUtility.SetDirty(combined);
@@ -207,17 +214,20 @@ public static class FenceBuilder
         panels.Add(new CombineInstance { mesh = cube, transform = Matrix4x4.TRS(foot + Vector3.up * center, Quaternion.identity, scale) });
     }
 
-    /// <summary>Flood the village with either or both openings temporarily sealed.</summary>
+    /// <summary>Check all configured routes and flood the interior with the forge gate sealed.</summary>
     private static void Verify(GridMap map)
     {
-        var starts = new[] { (-14,65), (22,58), (30,15), (20,-30), (-14,-38), (-52,-30), (-62,15), (-52,58) };
+        var config = File.ReadAllText("Assets/Data/Jsons/Excels/WorldSpawnConfig.bytes");
+        var groups = Newtonsoft.Json.Linq.JObject.Parse(config)["data"].Children<Newtonsoft.Json.Linq.JProperty>();
+        var starts = groups.SelectMany(group => Newtonsoft.Json.JsonConvert.DeserializeObject<int[][]>(
+            (string)group.Value["Points"])).Select(point => (point[0], point[1])).Distinct().ToArray();
         var service = new PathfinderService(map, new PathfinderOptions
         {
             algorithm = PathfinderAlgorithm.Partitioned,
             clusterSize = 32
         });
 
-        for (int mask = 0; mask < 3; mask++)
+        for (int mask = 0; mask < 2; mask++)
         {
             var queue = new System.Collections.Generic.Queue<(int,int)>();
             var seen = new System.Collections.Generic.HashSet<(int,int)>();
@@ -226,19 +236,16 @@ public static class FenceBuilder
             while (queue.Count > 0)
             {
                 var (x,z) = queue.Dequeue();
-                if (x < -70 || x > 40 || z < -45 || z > 75 || !map.IsWalkable(x+542,z+506))
+                if (x < -110 || x > 45 || z < -50 || z > 95 || !map.IsWalkable(x+542,z+506))
                     continue;
 
-                if ((mask & 1) == 0 && x == 6 && z >= 28 && z <= 35)
-                    continue;
-
-                if ((mask & 2) == 0 && z == -13 && x >= -28 && x <= -22)
+                if (mask == 0 && x == 6 && z >= 29 && z <= 35)
                     continue;
 
                 if (!seen.Add((x,z)))
                     continue;
 
-                if (mask == 0 && (x < -46 || x > 15 || z < -19 || z > 52))
+                if (mask == 0 && (x < -90 || x > 28 || z < -34 || z > 81))
                     throw new InvalidOperationException("Perimeter leak " + (x,z));
 
                 queue.Enqueue((x-1,z));
@@ -260,7 +267,10 @@ public static class FenceBuilder
             if (!service.TryFindPath(F64Vector3D.FromInt(x,0,z), F64Vector3D.FromFloat(-23.91f,0,14.11f), out var path))
                 throw new InvalidOperationException("No path from " + (x,z));
 
-            log.AppendLine((x,z) + " via " + string.Join(" ", path.points.Select(p => (p.X.Float,p.Z.Float))));
+            if (!path.points.Any(p => p.X.Float == 6.5f && p.Z.Float > 29.5f && p.Z.Float < 35.5f))
+                throw new InvalidOperationException("Route missed the forge gate " + (x,z));
+
+            log.AppendLine((x,z) + " via forge gate, cells " + path.points.Count);
         }
     }
 }
