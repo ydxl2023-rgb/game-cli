@@ -850,3 +850,7 @@ Skill16001新增三维冰雨，所有技能增加CastCondition，主角与怪物
 ### 2026-12-14 Home 双入口围栏 — self-tested
 
 旧工程 Art/Build/FBX/Props/Fence.fbx 的 78 段围栏合并为两个网格，共用棕色 URP 材质。HomeWorldGeometry/Decorations/VillageFence 下 15 个 HomeObstacle 碰撞体随 HomeGrid 烘焙。铁匠铺东侧和医院南侧各留一道常开门。8 个刷怪点分别验证单门连通、双门封闭与实际 A* 路径。独立测试档在 06:30 刷出 3 名怪物，重登后触发攻击命中帧。重建工具见 [FenceBuilder](../tools/home-ground/FenceBuilder.cs)，临时放入 Assets/Editor 后在 client/Library/FenceBuilder.request 写入 build，输出目录为 runs/20261214-fence。
+
+### 2026-12-14 Home 单门围栏 — self-tested
+
+按俯视标注外扩至西侧木桥、西北岩石和南侧树林。184 段栅栏仍合并为两个网格，只有铁匠铺旁 X=6.5、Z=29.5 至 35.5 开口。propWorldSpawn 两组的西侧和西北点移至 (-98,15)、(-68,58)。HomeGrid 重新烘焙，8 点路径均过此门，封门后全部隔离。独立档强制西侧出生并重登，观察到怪物经过门口并触发攻击命中。重建工具 [FenceBuilder](../tools/home-ground/FenceBuilder.cs) 输出到 runs/20261214-single-gate。
