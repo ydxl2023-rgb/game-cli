@@ -277,6 +277,61 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext5220 = 1744141422;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-78001-Context-53-2-0
+        /// 剩余天赋点：{0}
+        /// </summary>
+        public const int LGCommonTextContext5320 = 2057644082;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78002-Context-54-2-0
+        /// 该天赋暂未开放
+        /// </summary>
+        public const int LGCommonTextContext5420 = 1213219416;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78003-Context-55-2-0
+        /// 该天赋已满级
+        /// </summary>
+        public const int LGCommonTextContext5520 = 506541330;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78004-Context-56-2-0
+        /// 尚未满足解锁条件
+        /// </summary>
+        public const int LGCommonTextContext5620 = 1685683540;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78005-Context-57-2-0
+        /// 天赋点不足
+        /// </summary>
+        public const int LGCommonTextContext5720 = 61616354;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78006-Context-58-2-0
+        /// 操作未完成，请重新选择
+        /// </summary>
+        public const int LGCommonTextContext5820 = 758145680;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78007-Context-59-2-0
+        /// 重置将返还 {0} 点天赋点
+        /// </summary>
+        public const int LGCommonTextContext5920 = 187537186;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78008-Context-60-2-0
+        /// 确认重置
+        /// </summary>
+        public const int LGCommonTextContext6020 = 561666829;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78009-Context-61-2-0
+        /// 暂不重置
+        /// </summary>
+        public const int LGCommonTextContext6120 = 1802898627;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78010-Context-62-2-0
+        /// 尚未投入天赋点
+        /// </summary>
+        public const int LGCommonTextContext6220 = 926950328;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-78011-Context-63-2-0
+        /// 需投入 {0} 点天赋点
+        /// </summary>
+        public const int LGCommonTextContext6320 = 874126734;
+        /// <summary>
         /// LG-FacilityConfig-Facility-1-Name-3-2-0
         /// 旅店
         /// </summary>

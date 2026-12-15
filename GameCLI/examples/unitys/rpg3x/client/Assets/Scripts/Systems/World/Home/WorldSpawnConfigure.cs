@@ -58,6 +58,18 @@ public sealed class WorldSpawnCandidate
     public f64 detectionRadius
     { get; set; }
 
+    /// <summary>Respond to Home distress calls while on patrol.</summary>
+    public bool assistEnabled
+    { get; set; }
+
+    /// <summary>Maximum distance from a wounded recruit when accepting a call.</summary>
+    public f64 assistRadius
+    { get; set; }
+
+    /// <summary>Seconds to pursue a reported attacker after the last hit.</summary>
+    public f64 assistDuration
+    { get; set; }
+
     /// <summary>Fixed decision interval from the AI table.</summary>
     public f64 thinkTime
     { get; set; }

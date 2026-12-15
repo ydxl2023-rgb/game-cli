@@ -6,7 +6,7 @@ using Oathx.Sql;
 /// <summary>
 /// Owns local account and hero storage, schema creation and relational data access.
 /// </summary>
-public sealed class DataBaseService : IDisposable
+public sealed partial class DataBaseService : IDisposable
 {
     /// <summary>
     /// Lazily opened connection owned by this service.
@@ -796,7 +796,7 @@ public sealed class DataBaseService : IDisposable
         database = SqlDatabase.Open(databasePath);
         try
         {
-            if (database.schemaVersion > 12)
+            if (database.schemaVersion > 13)
                 throw new InvalidOperationException("Unsupported future local server schema.");
 
             database.Migrate(1, CreateSchema);
@@ -811,6 +811,7 @@ public sealed class DataBaseService : IDisposable
             database.Migrate(10, UpgradeMonsterArrival);
             database.Migrate(11, UpgradeRecruitment);
             database.Migrate(12, CreateProductionSchema);
+            database.Migrate(13, CreateBagSchema);
         }
         catch
         {
@@ -946,6 +947,9 @@ public sealed class DataBaseService : IDisposable
         foreach (var resource in data.resources)
             session.Execute("INSERT INTO master_resources VALUES(?,?)", resource.Key, resource.Value);
 
+        foreach (var item in data.bag.items)
+            InsertItem(session, item, null, 0);
+
         InsertChapters(session, data);
     }
 
@@ -975,36 +979,39 @@ public sealed class DataBaseService : IDisposable
         foreach (var pair in hero.talents)
             session.Execute("INSERT INTO hero_ranks VALUES(?,1,?,?)", hero.heroId, pair.Key, pair.Value);
         foreach (var pair in hero.equipment)
+            InsertItem(session, pair.Value, hero.heroId, pair.Key);
+    }
+
+    /// <summary>Store a typed instance in a hero slot or in the shared inventory.</summary>
+    private static void InsertItem(ISqlSession session, ItemData item, int? heroId, int part)
+    {
+        session.Execute("INSERT INTO hero_items VALUES(?,?,?,?,?,?,?,?,?,?)", item.guid, heroId, part,
+            item.propId, item.number, item.level, item.quality, item.apparel,
+            item.resolvePrice?.resourceId, item.resolvePrice?.number);
+        var groups = new[] { item.coreAttrs, item.mainAttrs, item.viceAttrs, item.backAttrs };
+        for (var group = 0; group < groups.Length; group++)
         {
-            var item = pair.Value;
-            session.Execute("INSERT INTO hero_items VALUES(?,?,?,?,?,?,?,?,?,?)", item.guid, hero.heroId, pair.Key,
-                item.propId, item.number, item.level, item.quality, item.apparel,
-                item.resolvePrice?.resourceId, item.resolvePrice?.number);
-            var groups = new[] { item.coreAttrs, item.mainAttrs, item.viceAttrs, item.backAttrs };
-            for (var group = 0; group < groups.Length; group++)
+            for (var index = 0; index < groups[group].Length; index++)
             {
-                for (var index = 0; index < groups[group].Length; index++)
-                {
-                    var value = groups[group][index];
-                    session.Execute("INSERT INTO item_attributes VALUES(?,?,?,?,?,?,?,?)", item.guid, group, index,
-                        value.attrId, (int)value.type, value.value.ToString(CultureInfo.InvariantCulture),
-                        value.entryId, value.effectType);
-                }
+                var value = groups[group][index];
+                session.Execute("INSERT INTO item_attributes VALUES(?,?,?,?,?,?,?,?)", item.guid, group, index,
+                    value.attrId, (int)value.type, value.value.ToString(CultureInfo.InvariantCulture),
+                    value.entryId, value.effectType);
             }
-            for (var index = 0; index < item.slotAttrs.Length; index++)
-            {
-                var value = item.slotAttrs[index];
-                session.Execute("INSERT INTO item_sockets VALUES(?,?,?,?)", item.guid, index, value.type, value.value);
-            }
-            for (var index = 0; index < item.skillAttrs.Length; index++)
-            {
-                var value = item.skillAttrs[index];
-                session.Execute("INSERT INTO item_skills VALUES(?,?,?,?,?)",
-                    item.guid, index, value.entryId, value.effectType, value.skillId);
-            }
-            foreach (var field in item.legacyFields)
-                session.Execute("INSERT INTO item_extensions VALUES(?,?,?)", item.guid, field.Key, field.Value);
         }
+        for (var index = 0; index < item.slotAttrs.Length; index++)
+        {
+            var value = item.slotAttrs[index];
+            session.Execute("INSERT INTO item_sockets VALUES(?,?,?,?)", item.guid, index, value.type, value.value);
+        }
+        for (var index = 0; index < item.skillAttrs.Length; index++)
+        {
+            var value = item.skillAttrs[index];
+            session.Execute("INSERT INTO item_skills VALUES(?,?,?,?,?)",
+                item.guid, index, value.entryId, value.effectType, value.skillId);
+        }
+        foreach (var field in item.legacyFields)
+            session.Execute("INSERT INTO item_extensions VALUES(?,?,?)", item.guid, field.Key, field.Value);
     }
 
     /// <summary>
@@ -1021,6 +1028,7 @@ public sealed class DataBaseService : IDisposable
             production = ReadProduction(session),
             unlockedFacilities = ReadFacilities(session),
             tasks = ReadTasks(session),
+            bag = ReadBag(session),
             homeWorld = ReadWorld(session),
             pid = Int(row, "pid"),
             vip = Int(row, "vip"),

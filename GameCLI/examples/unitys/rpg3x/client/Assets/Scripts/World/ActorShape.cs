@@ -576,12 +576,26 @@ namespace Oathx.Battle.Render
             transform.localScale = template.transform.localScale;
             heading = template.transform.localRotation;
             transform.SetLocalPositionAndRotation(Vector3.zero, heading);
+            ResetAnimator(template.animator.GetBool(ActorAnimationNames.fight));
+        }
+
+        /// <summary>Restore original materials, shadow and pose after a hero returns to life.</summary>
+        public void Revive()
+        {
+            bool armed = animator.GetBool(ActorAnimationNames.fight);
+            Recycle();
+            ResetAnimator(armed);
+        }
+
+        /// <summary>Enter a clean resting state with the current equipment.</summary>
+        /// <param name="armed">Whether the actor holds a drawn weapon.</param>
+        private void ResetAnimator(bool armed)
+        {
             model.SetActive(true);
             animator.enabled = true;
             animator.Rebind();
             animator.speed = 1f;
             SetLocomotion(0f);
-            bool armed = template.animator.GetBool(ActorAnimationNames.fight);
             SetAnimationBool(ActorAnimationNames.dead, false);
             SetAnimationBool(ActorAnimationNames.fight, armed);
             Play(armed ? ActorAnimationNames.fightState : ActorAnimationNames.idle);

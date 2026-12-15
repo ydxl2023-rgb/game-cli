@@ -3,7 +3,7 @@ using Oathx.Widget;
 /// <summary>Bindings for the original Home HUD.</summary>
 public partial class VMHome : VM
 {
-    /// <summary>Open the owned hero skill catalog.</summary>
+    /// <summary>Open the combined character window from the existing hero entry.</summary>
     [Binding]
     ButtonClick skillClick;
 

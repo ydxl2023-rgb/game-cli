@@ -94,7 +94,10 @@ namespace Oathx.Battle
         Hit,
 
         /// <summary>Authoritative health sample.</summary>
-        Health
+        Health,
+
+        /// <summary>Restore an existing fallen actor before its new pose is applied.</summary>
+        Revive
     }
 
     /// <summary>
@@ -284,6 +287,14 @@ namespace Oathx.Battle
         public static RenderCommand CreateDeath(int actorId)
         {
             return new RenderCommand(RenderOp.Death, actorId, default, default, default, null);
+        }
+
+        /// <summary>Reset death and dissolve presentation on an existing hero.</summary>
+        /// <param name="actorId">Returning hero identity.</param>
+        /// <returns>Ordered revival command.</returns>
+        public static RenderCommand CreateRevive(int actorId)
+        {
+            return new RenderCommand(RenderOp.Revive, actorId, default, default, default, null);
         }
 
         /// <summary>Capture a calendar update without an actor target.</summary>

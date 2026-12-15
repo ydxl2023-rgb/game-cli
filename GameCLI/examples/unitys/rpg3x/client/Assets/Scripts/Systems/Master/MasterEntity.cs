@@ -9,6 +9,41 @@ using Oathx.Entity;
 [Initialize]
 public sealed class MasterEntity : XEntity
 {
+    /// <summary>Inventory shared by every owned hero.</summary>
+    public BagEntity bag { get; } = new BagEntity();
+
+    /// <summary>Restore one committed talent tree without replacing other heroes.</summary>
+    /// <param name="response">Authoritative roster update.</param>
+    /// <returns>True when a newer revision was applied.</returns>
+    public bool ApplyTalent(TalentResponse response)
+    {
+        if (response.revision <= revision)
+            return false;
+
+        var hero = heros[response.hero.heroId];
+        hero.Restore(response.hero);
+        hero.dirty = false;
+        revision = response.revision;
+
+        return true;
+    }
+
+    /// <summary>Apply one server transaction without replacing the roster.</summary>
+    public bool ApplyBag(BagResponse response)
+    {
+        if (response.revision <= revision)
+            return false;
+
+        var hero = heros[response.hero.heroId];
+        hero.Restore(response.hero);
+        hero.dirty = false;
+        bag.Restore(response.bag);
+        resources = new Dictionary<int, long>(response.resources);
+        revision = response.revision;
+
+        return true;
+    }
+
     /// <summary>Server orders sorted by completion time.</summary>
     private List<ProductionData> production = new List<ProductionData>();
 
@@ -159,6 +194,7 @@ public sealed class MasterEntity : XEntity
         tasks.Apply(data.tasks);
         unlockedFacilities = new HashSet<int>(data.unlockedFacilities);
         homeWorld = data.homeWorld;
+        bag.Restore(data.bag);
         heros = nextHeros;
         resources = nextResources;
         chapters = nextChapters;
@@ -372,6 +408,7 @@ public sealed class MasterEntity : XEntity
     {
         return new MasterData
         {
+            bag = bag.Capture(),
             production = CopyOrders(production),
             tasks = tasks.Capture(),
             homeWorld = homeWorld,
@@ -393,6 +430,7 @@ public sealed class MasterEntity : XEntity
     /// </summary>
     public override void Destroy()
     {
+        bag.Clear();
         production.Clear();
         tasks.Destroy();
         unlockedFacilities.Clear();

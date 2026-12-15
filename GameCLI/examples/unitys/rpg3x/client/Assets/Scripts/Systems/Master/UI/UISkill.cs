@@ -108,6 +108,8 @@ public sealed class UISkill : UIWidget<VMSkill>
 /// <summary>Open skill learning.</summary>
 public sealed class ReqOpenSkill : UIRequestEvent
 {
+    /// <summary>Optional hero selected in the roster.</summary>
+    public int heroId;
 }
 
 /// <summary>Close skill learning.</summary>

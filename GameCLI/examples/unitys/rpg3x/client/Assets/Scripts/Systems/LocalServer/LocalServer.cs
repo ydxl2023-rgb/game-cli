@@ -78,6 +78,33 @@ public sealed class LocalServer : IDisposable
         database.Dispose();
     }
 
+    /// <summary>Resolve talent changes on the local server worker.</summary>
+    /// <param name="request">Requested action and target hero.</param>
+    [RpcOfflineCallLocal]
+    public void ChangeTalent(ReqChangeTalent request)
+    {
+        Enqueue(() =>
+        {
+            var error = ServerError.Unauthorized;
+            TalentResponse result = null;
+            if (!string.IsNullOrEmpty(sessionToken) && sessionToken == request.sessionToken)
+            {
+                try
+                {
+                    result = database.ChangeTalent(request);
+                    error = result != null ? ServerError.None : ServerError.InvalidRequest;
+                }
+                catch (Exception exception)
+                {
+                    ReportError(exception);
+                    error = ServerError.StorageFailure;
+                }
+            }
+
+            Reply(XRpcType.Tcp, nameof(ChangeTalent), (int)error, result ?? new TalentResponse());
+        });
+    }
+
     /// <summary>
     /// Resolve a local endpoint and issue a short-lived discovery grant.
     /// </summary>
@@ -262,6 +289,32 @@ public sealed class LocalServer : IDisposable
         Enqueue(() => ReplyTask(nameof(TaskInteract), request.sessionToken, () => database.InteractTask(request)));
     }
 
+    /// <summary>Resolve inventory changes on the local server worker.</summary>
+    [RpcOfflineCallLocal]
+    public void ChangeBag(ReqChangeBag request)
+    {
+        Enqueue(() =>
+        {
+            var error = ServerError.Unauthorized;
+            BagResponse result = null;
+            if (!string.IsNullOrEmpty(sessionToken) && sessionToken == request.sessionToken)
+            {
+                try
+                {
+                    result = database.ChangeBag(request);
+                    error = result != null ? ServerError.None : ServerError.InvalidRequest;
+                }
+                catch (Exception exception)
+                {
+                    ReportError(exception);
+                    error = ServerError.StorageFailure;
+                }
+            }
+
+            Reply(XRpcType.Tcp, nameof(ChangeBag), (int)error, result ?? new BagResponse());
+        });
+    }
+
     /// <summary>Receive a task reward after its condition has completed.</summary>
     /// <param name="request">Completed task and login session.</param>
     [RpcOfflineCallLocal]
@@ -363,6 +416,30 @@ public sealed class LocalServer : IDisposable
             data.heros.Add(hero);
             if (hero.unlocked)
                 data.mainHeroId = hero.heroId;
+        }
+
+        var gifts = Config.Excel.propConstById(Config.Excel.CONST_STARTER_BAG).Value;
+        var resource = int.Parse(Config.Excel.propConstById(Config.Excel.CONST_DISMANTLE_RESOURCE).Value);
+        foreach (var gift in Newtonsoft.Json.JsonConvert.DeserializeObject<int[][]>(gifts))
+        {
+            var config = Config.Excel.itemConfig[gift[0]];
+            var item = new ItemData
+            {
+                guid = Guid.NewGuid().ToString("N"),
+                propId = config.ID,
+                quality = config.Quality
+            };
+
+            if (config.PartType > 0)
+            {
+                item.mainAttrs = new[]
+                {
+                    new ItemAttribute { attrId = (int)UnitProperty.Defense, value = gift[1] }
+                };
+                item.resolvePrice = new ItemResource { resourceId = resource, number = config.Quality };
+            }
+
+            data.bag.items.Add(item);
         }
 
         if (data.mainHeroId == 0)

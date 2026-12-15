@@ -211,6 +211,9 @@ public sealed class HeroEntity : UnitEntity
                 avatar.armed = true;
             }
 
+            if (string.IsNullOrEmpty(item.Elements))
+                continue;
+
             var elements = JsonConvert.DeserializeObject<string[]>(item.Elements);
             if (item.BoneNogPoint == 0)
             {

@@ -104,6 +104,25 @@ namespace Oathx.Battle.Render
             paths.AddRange(battle.projectiles.Values.SelectMany(value => new[]
                 { value.fireEffectPath, value.hitEffectPath }).Where(value => !string.IsNullOrEmpty(value)));
 
+            yield return Assemble(avatar, parent, complete, failed, paths, battle, presentations, shadowPath);
+        }
+
+        /// <summary>Assemble an equipment preview without loading combat effects and audio.</summary>
+        public static Coroutine LoadPreview(UnitAvatar avatar, Transform parent,
+            Func<ActorShape, bool> complete, Action<Exception> failed)
+        {
+            var paths = new List<string> { avatar.overrideController };
+            paths.AddRange(avatar.attachments.Values.SelectMany(value => value));
+            var loading = Assemble(avatar, parent, complete, failed, paths, null, null, null);
+
+            return XCoroutine.Run(ReportLoadErrors(loading, failed));
+        }
+
+        /// <summary>Build a common skinned avatar and its attachment points.</summary>
+        private static IEnumerator Assemble(UnitAvatar avatar, Transform parent, Func<ActorShape, bool> complete,
+            Action<Exception> failed, List<string> paths, BattlePresentationCatalog battle,
+            SkillPresentationDefinition[] presentations, string shadowPath)
+        {
             var names = paths.Distinct().ToArray();
             Object[] resources = null;
             yield return XRes.LoadMutliAsync(names, values => resources = values);
@@ -146,10 +165,14 @@ namespace Oathx.Battle.Render
                 shape.transform.localPosition = Vector3.zero;
                 shape.transform.localRotation = Quaternion.identity;
                 shape.transform.localScale = Vector3.one * (float)avatar.scale;
-                shape.SetBattlePresentation(battle, assets);
+                if (battle != null)
+                    shape.SetBattlePresentation(battle, assets);
+
                 shape.SetAnimatorController((RuntimeAnimatorController)assets[avatar.overrideController]);
-                shape.SetSkillPresentations(presentations, assets);
-                if (!string.IsNullOrEmpty(avatar.dissolve))
+                if (presentations != null)
+                    shape.SetSkillPresentations(presentations, assets);
+
+                if (battle != null && !string.IsNullOrEmpty(avatar.dissolve))
                     shape.SetDissolve((Material)assets[avatar.dissolve]);
 
                 foreach (var attachment in avatar.attachments)
@@ -162,8 +185,11 @@ namespace Oathx.Battle.Render
                     }
                 }
 
-                var shadow = (GameObject)Object.Instantiate(assets[shadowPath], shape.transform, false);
-                shape.SetFootShadow(shadow.transform);
+                if (shadowPath != null)
+                {
+                    var shadow = (GameObject)Object.Instantiate(assets[shadowPath], shape.transform, false);
+                    shape.SetFootShadow(shadow.transform);
+                }
 
                 instance.SetActive(true);
                 shape.EnableAnimator(true);

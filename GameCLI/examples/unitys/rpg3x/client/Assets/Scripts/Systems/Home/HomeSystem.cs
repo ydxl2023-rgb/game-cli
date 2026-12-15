@@ -28,6 +28,8 @@ public sealed class HomeSystem : RuntimeSystem
         Subscribe<HomeReady>(OnHomeReady);
         Subscribe<HomeEntered>(OnHomeEntered);
         Subscribe<HeroSkillsChanged>(OnHeroSkillsChanged);
+        Subscribe<HeroTalentsChanged>(OnTalentsChanged);
+        Subscribe<HeroEquipmentChanged>(OnEquipmentChanged);
         Subscribe<ProductionChanged>(OnProductionChanged);
         Subscribe<TaskChanged>(OnTaskChanged);
         Subscribe<TaskGuideRequested>(OnTaskGuide);
@@ -210,6 +212,20 @@ public sealed class HomeSystem : RuntimeSystem
 
         return UISystem.GetSingleton().TryGetWidget<UIHome>(out var widget)
             && widget.ShowSkillFeedback("任务条件未满足，请确认目标、距离和所需资源。");
+    }
+
+    /// <summary>Apply the new tree after the current simulation batch.</summary>
+    /// <param name="result">Hero whose allocation changed.</param>
+    /// <returns>Whether the hero was queued.</returns>
+    private bool OnTalentsChanged(HeroTalentsChanged result)
+    {
+        return world != null && world.RefreshTalents(result.heroId);
+    }
+
+    /// <summary>Queue the outfit for application between simulation batches.</summary>
+    private bool OnEquipmentChanged(HeroEquipmentChanged result)
+    {
+        return world != null && world.RefreshEquipment(result.heroId);
     }
 
     /// <summary>Apply committed learned skills to the active world.</summary>

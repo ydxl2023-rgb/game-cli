@@ -23,15 +23,50 @@ public sealed partial class HomeVirtualWorld
         return invasionTarget.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero ? invasionTarget : null;
     }
 
-    /// <summary>Restore a destroyed village building without changing its task or unlock state.</summary>
+    /// <summary>Fixed simulation deadlines for buildings under construction.</summary>
+    private readonly List<(int id, long end, int ticks)> repairs = new List<(int, long, int)>();
+
+    /// <summary>Construction deadlines sampled only after the worker completes its batch.</summary>
+    public IReadOnlyList<(int id, long end, int ticks)> buildingRepairs => repairs;
+
+    /// <summary>Keep destroyed buildings out of combat until construction finishes.</summary>
     /// <param name="buildingId">Identity of the damaged scene building.</param>
     /// <returns>Whether the simulation accepted this repair.</returns>
     public bool RepairBuilding(int buildingId)
     {
         if (!TryFindActor(buildingId, out var value) || !(value is BuildingActor building)
-            || building.campId != campId || !deadActors.Remove(buildingId))
+            || building.campId != campId || !deadActors.Contains(buildingId)
+            || repairs.Any(item => item.id == buildingId))
             return false;
 
+        var setting = (HomeVirtualWorldConfigure)configure;
+        var duration = setting.buildings.First(item => item.buildingId == buildingId).repairDuration;
+        int ticks = Math.Max(1, f64.RoundToInt(duration / deltaTime));
+        repairs.Add((buildingId, currentTick + ticks, ticks));
+
+        return true;
+    }
+
+    /// <summary>Finish each due repair once on the simulation thread.</summary>
+    private void UpdateBuildingRepairs()
+    {
+        for (int i = repairs.Count - 1; i >= 0; i--)
+        {
+            var repair = repairs[i];
+            if (currentTick + 1 < repair.end)
+                continue;
+
+            repairs.RemoveAt(i);
+            RestoreBuilding(repair.id);
+        }
+    }
+
+    /// <summary>Restore health and refresh the shared siege objective.</summary>
+    /// <param name="buildingId">Building completing construction.</param>
+    private void RestoreBuilding(int buildingId)
+    {
+        deadActors.Remove(buildingId);
+        var building = FindActor(buildingId);
         var maximum = building.GetPropertyValue((int)UnitProperty.MaxHp);
         building.SetPropertyBaseValue((int)UnitProperty.Hp, maximum);
         EmitCommand(RenderCommand.CreateHealth(buildingId, maximum, maximum));
@@ -40,8 +75,6 @@ public sealed partial class HomeVirtualWorld
         var setting = (HomeVirtualWorldConfigure)configure;
         if (invasionTarget == null || invasionTarget.actorId != setting.invasionBuildingId)
             RefreshInvasionTarget(setting);
-
-        return true;
     }
 
     /// <summary>Install authored buildings before autonomous monsters.</summary>

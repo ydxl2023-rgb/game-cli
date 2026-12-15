@@ -56,6 +56,9 @@ namespace Config
         public const int SYSTEM_MASTER = 2;
         public const int SYSTEM_HOME = 3;
         public const int SYSTEM_TASK = 4;
+        public const int SYSTEM_BAG = 5;
+        public const int SYSTEM_EQUIPMENT = 6;
+        public const int SYSTEM_TALENT = 7;
         /// <summary>
         /// config FunctionSystemConfig table
         /// </summary>

@@ -50,6 +50,15 @@ public interface IRpcInterface
     [RpcClientCallServer(XRpcType.Tcp)]
     void StudySkill(ReqStudySkill request);
 
+    /// <summary>Commit one inventory operation.</summary>
+    [RpcClientCallServer(XRpcType.Tcp)]
+    void ChangeBag(ReqChangeBag request);
+
+    /// <summary>Spend one rank or refund the selected hero's tree.</summary>
+    /// <param name="request">Requested action and target hero.</param>
+    [RpcClientCallServer(XRpcType.Tcp)]
+    void ChangeTalent(ReqChangeTalent request);
+
 
 
 }
@@ -265,6 +274,10 @@ public sealed class LoginResponse
 /// </summary>
 public sealed class MasterData
 {
+    /// <summary>Shared inventory and installed packs.</summary>
+    public BagData bag
+    { get; set; } = new BagData();
+
     /// <summary>Pending orders in completion order.</summary>
     public List<ProductionData> production
     { get; set; } = new List<ProductionData>();
@@ -623,6 +636,112 @@ public sealed class ItemResource
     /// </summary>
     public int number
     { get; set; }
+}
+
+/// <summary>Actions validated against the server's inventory.</summary>
+public enum BagAction
+{
+    Wear,
+    WearBest,
+    Remove,
+    Resolve,
+    Expand
+}
+
+/// <summary>One authenticated talent operation.</summary>
+public sealed class ReqChangeTalent
+{
+    /// <summary>Current login token.</summary>
+    public string sessionToken
+    { get; set; }
+
+    /// <summary>Expected roster version.</summary>
+    public long revision
+    { get; set; }
+
+    /// <summary>Persistent hero identity.</summary>
+    public int heroId
+    { get; set; }
+
+    /// <summary>Configured talent to advance.</summary>
+    public int talentId
+    { get; set; }
+
+    /// <summary>Explicit refund of every allocated rank.</summary>
+    public bool reset
+    { get; set; }
+}
+
+/// <summary>Committed hero and roster version.</summary>
+public sealed class TalentResponse
+{
+    /// <summary>Updated roster version.</summary>
+    public long revision
+    { get; set; }
+
+    /// <summary>Complete updated hero.</summary>
+    public HeroData hero
+    { get; set; }
+}
+
+/// <summary>Instance identities only. The server determines prices and attributes.</summary>
+public sealed class ReqChangeBag
+{
+    /// <summary>Authenticated local session.</summary>
+    public string sessionToken
+    { get; set; }
+
+    /// <summary>Inventory transaction revision.</summary>
+    public long revision
+    { get; set; }
+
+    /// <summary>Persistent hero identity.</summary>
+    public int heroId
+    { get; set; }
+
+    /// <summary>Requested inventory operation.</summary>
+    public BagAction action
+    { get; set; }
+
+    /// <summary>Selected item identities.</summary>
+    public string[] items
+    { get; set; } = Array.Empty<string>();
+}
+
+/// <summary>Unworn items and installed capacity upgrades.</summary>
+public sealed class BagData
+{
+    /// <summary>Loose item instances.</summary>
+    public List<ItemData> items
+    { get; set; } = new List<ItemData>();
+
+    /// <summary>Installed capacity upgrades.</summary>
+    public List<ItemData> packs
+    { get; set; } = new List<ItemData>();
+}
+
+/// <summary>Atomic inventory and hero update.</summary>
+public sealed class BagResponse
+{
+    /// <summary>Whether Home needs to refresh the outfit.</summary>
+    public bool equipmentChanged
+    { get; set; }
+
+    /// <summary>Inventory transaction revision.</summary>
+    public long revision
+    { get; set; }
+
+    /// <summary>Selected hero snapshot.</summary>
+    public HeroData hero
+    { get; set; }
+
+    /// <summary>Shared inventory snapshot.</summary>
+    public BagData bag
+    { get; set; }
+
+    /// <summary>Committed resource balances.</summary>
+    public Dictionary<int, long> resources
+    { get; set; } = new Dictionary<int, long>();
 }
 
 /// <summary>

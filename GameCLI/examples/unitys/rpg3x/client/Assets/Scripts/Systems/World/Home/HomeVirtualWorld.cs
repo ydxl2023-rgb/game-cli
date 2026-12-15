@@ -266,6 +266,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         effectSources.Clear();
         charges.Clear();
         deadActors.Clear();
+        repairs.Clear();
         corpseExpiry.Clear();
         foreach (var unbind in monsterUnbind.Values)
             unbind();
@@ -287,6 +288,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     /// <param name="step">Configured fixed duration.</param>
     protected override void OnUpdate(f64 step)
     {
+        UpdateBuildingRepairs();
         clock.Update(step);
         eventRevision += scheduler.Update(clock.time.totalMinutes, ExecuteWorldEvent);
 
@@ -940,7 +942,8 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         if (monsterControls.ContainsKey(value.actorId))
         {
             navigation.RemoveAgent(value.actorId);
-            corpseExpiry.Add(value.actorId, currentTick + f64.CeilToInt(f64.FromInt(6) / deltaTime));
+            if (monsters.ContainsKey(value.actorId) || expeditionEnemies.Contains(value.actorId))
+                corpseExpiry.Add(value.actorId, currentTick + f64.CeilToInt(f64.FromInt(6) / deltaTime));
         }
     }
 

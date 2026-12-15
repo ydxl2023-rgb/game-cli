@@ -23,6 +23,9 @@ public sealed class NpcNameView : IDisposable
     /// <summary>Standing model height plus a small head clearance.</summary>
     private readonly float height;
 
+    /// <summary>Shared projection point for the NPC name and overhead interaction.</summary>
+    public Vector3 headPosition => target.position + Vector3.up * height;
+
     /// <summary>Create a caption with a stable screen-space text size.</summary>
     /// <param name="template">Authored caption prefab.</param>
     /// <param name="parent">Home HUD transform.</param>
@@ -59,7 +62,7 @@ public sealed class NpcNameView : IDisposable
     /// <summary>Follow the NPC and hide captions outside the view or before unlock.</summary>
     private void OnWillRenderCanvases()
     {
-        var point = camera.WorldToViewportPoint(target.position + Vector3.up * height);
+        var point = camera.WorldToViewportPoint(headPosition);
         bool visible = target.gameObject.activeInHierarchy && point.z > 0f
             && point.x >= 0f && point.x <= 1f && point.y >= 0f && point.y <= 1f;
         widget.SetActive(visible);
