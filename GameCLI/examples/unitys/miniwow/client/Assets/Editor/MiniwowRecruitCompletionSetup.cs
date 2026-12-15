@@ -91,6 +91,7 @@ public static class MiniwowRecruitCompletionSetup
             BindPortraits(frames, true);
             BindCallTask(frames, true);
             frames.ApplyModifiedPropertiesWithoutUndo();
+            InstallCandidateControls(root, true);
             NameRepeatedTargets(root);
             PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
         }
@@ -821,12 +822,349 @@ public static class MiniwowRecruitCompletionSetup
         return matched;
     }
 
+    /// <summary>Previews, authors or reads back only the normal recruitment candidate controls.</summary>
+    /// <param name="action">Explicit edit-mode operation.</param>
+    /// <returns>Native geometry and metadata verification for the authored popup.</returns>
+    private static string CandidatePreview(string action)
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        if (action != "preview" && action != "apply" && action != "verify")
+            throw new InvalidDataException(action);
+
+        bool apply = action == "apply";
+        var root = PrefabUtility.LoadPrefabContents(prefabPath);
+        try
+        {
+            if (action != "verify")
+                InstallCandidateControls(root, apply);
+
+            if (!CheckCandidateControls(root))
+                throw new InvalidDataException("Invalid candidate bubble or card geometry.");
+
+            if (apply)
+                PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+
+        if (apply)
+        {
+            Bind(nameof(UIRecruitCall), nameof(VMRecruitCall), "UIRecruitCall");
+            BindRepeatedTargets();
+        }
+
+        var asset = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+        var fields = new SerializedObject(asset.GetComponent<Oathx.Widget.Metadata>()).FindProperty("metadatas");
+        var bound = new JArray();
+        string[] required = { "firstCandidateClick", "secondCandidateClick", "thirdCandidateClick",
+            "candidatePreviewCloseClick", "candidatePreviewVisible", "heroVisible", "previewHero", "heroFrame",
+            "heroTrade", "heroName", "heroAttack", "heroArmor", "heroLife", "previewSkill0", "previewSkill1",
+            "previewSkill2", "previewLevel0", "previewLevel1", "previewLevel2", "previewSkill0Click",
+            "previewSkill1Click", "previewSkill2Click", "bubbleDismissClick", "linkDismissClick", "bubbleVisible",
+            "bubbleName", "bubbleIcon", "bubbleLevel", "bubbleDescription", "bubbleNext", "linkVisible",
+            "linkDescription" };
+        for (int index = 0; index < fields.arraySize; index++)
+        {
+            var entry = fields.GetArrayElementAtIndex(index);
+            string name = entry.FindPropertyRelative("name").stringValue;
+            var targets = entry.FindPropertyRelative("targets");
+            if (!required.Contains(name) || targets.arraySize != 1)
+                continue;
+
+            var target = targets.GetArrayElementAtIndex(0).objectReferenceValue;
+            if (target && target.name == char.ToUpperInvariant(name[0]) + name.Substring(1))
+                bound.Add(name);
+        }
+
+        bool matched = bound.Distinct().Count() == required.Length && CheckCandidateControls(asset)
+            && BindCandidateHeads(new SerializedObject(asset.GetComponent<UIRecruitCall>()), false, false);
+
+        return new JObject { ["ok"] = matched || action == "preview", ["mode"] = action,
+            ["matched"] = matched, ["expected"] = required.Length, ["bound"] = bound }.ToString();
+    }
+
+    /// <summary>Uses each adapted heroGraph origin plus the original CallHeroSpine hit rectangle.</summary>
+    /// <param name="root">Isolated, editable recruitment prefab.</param>
+    /// <param name="apply">Whether to import missing candidate head sprites.</param>
+    private static void InstallCandidateControls(GameObject root, bool apply)
+    {
+        for (int index = 0; index < 3; index++)
+        {
+            var body = (RectTransform)Find(root.transform, "CandidateBody" + index);
+            string name = new[] { "FirstCandidateClick", "SecondCandidateClick", "ThirdCandidateClick" }[index];
+            var card = (RectTransform)body.parent.Find(name);
+            if (!card)
+            {
+                card = Layer(body.parent, name);
+                Hit(card);
+            }
+
+            card.anchorMin = body.anchorMin;
+            card.anchorMax = body.anchorMax;
+            card.pivot = new Vector2(.5f, 1);
+            card.sizeDelta = new Vector2(223, 360) * scale;
+            card.anchoredPosition = body.anchoredPosition + Vector2.up * body.sizeDelta.y;
+        }
+
+        var layer = root.transform.Find("CandidatePreviewVisible");
+        if (!layer)
+        {
+            layer = Layer(root.transform, "CandidatePreviewVisible");
+            Hit(Layer(layer, "CandidatePreviewCloseClick"));
+            var source = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Data/Widgets/Task/UIChapterTask.prefab");
+            var bubble = Object.Instantiate(Find(source.transform, "HeroVisible"), layer, false);
+            bubble.name = "HeroVisible";
+        }
+
+        var tip = (RectTransform)layer.Find("HeroVisible");
+        var background = tip.GetComponent<Image>();
+        background.type = Image.Type.Sliced;
+        background.raycastTarget = true;
+        background.pixelsPerUnitMultiplier = 1f / scale;
+        var fields = new SerializedObject(root.GetComponent<UIRecruitCall>());
+        InstallSkillControls(layer, tip, fields);
+        if (!BindCandidateHeads(fields, apply, true))
+            throw new InvalidDataException("Candidate model identities are missing.");
+
+
+        fields.FindProperty("heroTip").objectReferenceValue = tip;
+        fields.FindProperty("heroArrow").objectReferenceValue = tip.Find("heroArrow");
+        fields.ApplyModifiedPropertiesWithoutUndo();
+        layer.gameObject.SetActive(false);
+    }
+
+    /// <summary>Reuses the actual hero-page skill and explanation components above the candidate.</summary>
+    /// <param name="layer">Candidate overlay.</param>
+    /// <param name="tip">Original hero detail.</param>
+    /// <param name="fields">Recruitment widget references.</param>
+    private static void InstallSkillControls(Transform layer, RectTransform tip, SerializedObject fields)
+    {
+        for (int index = 0; index < 3; index++)
+        {
+            var image = (RectTransform)tip.Find("PreviewSkill" + index);
+            string name = "PreviewSkill" + index + "Click";
+            var hit = (RectTransform)tip.Find(name);
+            if (!hit)
+            {
+                hit = Layer(tip, name);
+                Hit(hit);
+            }
+
+            hit.anchorMin = image.anchorMin;
+            hit.anchorMax = image.anchorMax;
+            hit.pivot = new Vector2(.5f, 1);
+            hit.sizeDelta = new Vector2(170, 180) * (.7f * scale);
+            hit.anchoredPosition = new Vector2(image.anchoredPosition.x, -377f * scale);
+        }
+
+        var source = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Data/Widgets/Hero/UIHero.prefab");
+        var skill = InstallBubble(layer, source.transform, "BubbleVisible", "BubbleDismissClick",
+            "SkillBubbleVisible", "skillArrow", .2f);
+        var link = InstallBubble(layer, source.transform, "LinkVisible", "LinkDismissClick",
+            "LanguageExplanation", "linkArrow", .24f);
+        MiniwowHeroPageSetup.BindSkillTitle(fields, skill, true);
+        fields.FindProperty("skillBubble").objectReferenceValue = skill;
+        fields.FindProperty("skillArrow").objectReferenceValue = skill.Find("skillArrow");
+        fields.FindProperty("linkBubble").objectReferenceValue = link;
+        fields.FindProperty("linkArrow").objectReferenceValue = link.Find("linkArrow");
+        fields.FindProperty("firstLevel").objectReferenceValue = skill.Find("InitialEffect").GetComponent<ScrollRect>();
+        fields.FindProperty("nextLevels").objectReferenceValue =
+            skill.Find("FollowingEffects").GetComponent<ScrollRect>();
+    }
+
+    /// <summary>Copies only one native panel and keeps its background button behind its contents.</summary>
+    /// <param name="parent">Owner of the candidate detail.</param>
+    /// <param name="source">Hero prefab containing both originals.</param>
+    /// <param name="layerName">Independent visibility binding.</param>
+    /// <param name="dismiss">Independent background binding.</param>
+    /// <param name="panelName">Source UIHero component.</param>
+    /// <param name="pointer">Source pointer child.</param>
+    /// <param name="pivot">Original pointer pivot converted to Unity coordinates.</param>
+    /// <returns>Installed content panel.</returns>
+    private static RectTransform InstallBubble(Transform parent, Transform source, string layerName, string dismiss,
+        string panelName, string pointer, float pivot)
+    {
+        var layer = parent.Find(layerName);
+        if (!layer)
+        {
+            layer = Layer(parent, layerName);
+            Hit(Layer(layer, dismiss));
+            var content = Object.Instantiate(Find(source, panelName), layer, false);
+            content.name = panelName;
+        }
+
+        var panel = (RectTransform)layer.Find(panelName);
+        var background = panel.GetComponent<Image>();
+        background.raycastTarget = true;
+        background.type = Image.Type.Sliced;
+        background.pixelsPerUnitMultiplier = 1f / scale;
+        var arrow = (RectTransform)panel.Find(pointer);
+        arrow.pivot = new Vector2(.5f, pivot);
+        arrow.localScale = new Vector3(1, -1, 1);
+        layer.gameObject.SetActive(false);
+
+        return panel;
+    }
+
+    /// <summary>Reuses full original heads and restores only missing sprites at their packed offsets.</summary>
+    /// <param name="fields">Actual candidate identities on this page.</param>
+    /// <param name="apply">Whether to import the missing images.</param>
+    /// <param name="stage">Whether to stage the serialized paths on the isolated prefab.</param>
+    /// <returns>Whether the original hero and loaded Sprite mapping is complete.</returns>
+    private static bool BindCandidateHeads(SerializedObject fields, bool apply, bool stage)
+    {
+        var heroes = JArray.Parse(File.ReadAllText("../research/config-study/tables/tbhero.json"))
+            .ToDictionary(hero => (int)hero["ID"]);
+        var catalog = JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/BlacksmithHeroConfig.bytes"))["data"];
+        var keys = fields.FindProperty("modelIds");
+        var heads = fields.FindProperty("candidateHeads");
+        if (stage)
+            heads.arraySize = keys.arraySize;
+
+        if (keys.arraySize == 0 || heads.arraySize != keys.arraySize)
+            return false;
+
+        for (int index = 0; index < keys.arraySize; index++)
+        {
+            int id = keys.GetArrayElementAtIndex(index).intValue;
+            string path = $"Assets/Data/Widgets/Common/Icons/RawHead{id}.png";
+            string existing = (string)catalog[id.ToString()]["HeadIconPath"];
+            if (!File.Exists(path) && !string.IsNullOrEmpty(existing))
+                path = existing;
+
+            string icon = Path.GetFileName((string)heroes[id]["HeadIcon"]);
+            string source = "../extracted-resources/fairygui/CharacterIcon/HeroHead/" + icon;
+            var metadata = JObject.Parse(File.ReadAllText(source + ".json"));
+            var dimensions = metadata["sprite"]["original_size"].ToObject<int[]>();
+            if ((string)metadata["crop_orientation"] != "upright" || !File.Exists(source + ".png"))
+                throw new InvalidDataException(source);
+
+            if (apply && !File.Exists(path))
+                ImportCandidateHead(source + ".png", path, dimensions, metadata["sprite"]["offset"].ToObject<int[]>());
+
+            if (stage)
+                heads.GetArrayElementAtIndex(index).stringValue = path;
+            else if (heads.GetArrayElementAtIndex(index).stringValue != path)
+                return false;
+
+            if (apply || !stage)
+            {
+                var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+                if (!sprite || sprite.rect.width != dimensions[0] || sprite.rect.height != dimensions[1])
+                    throw new InvalidDataException(path);
+            }
+        }
+
+        return true;
+    }
+
+    /// <summary>Restores the source canvas exactly, converting top-left atlas offsets to bottom-left texture rows.</summary>
+    /// <param name="source">Upright cropped character icon.</param>
+    /// <param name="path">Previously absent product address.</param>
+    /// <param name="size">Original untrimmed texture dimensions.</param>
+    /// <param name="offset">Source top-left crop origin.</param>
+    private static void ImportCandidateHead(string source, string path, int[] size, int[] offset)
+    {
+        var packed = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+        var image = new Texture2D(size[0], size[1], TextureFormat.RGBA32, false);
+        try
+        {
+            if (!packed.LoadImage(File.ReadAllBytes(source)))
+                throw new InvalidDataException(source);
+
+            image.SetPixels32(new Color32[image.width * image.height]);
+            image.SetPixels32(offset[0], size[1] - offset[1] - packed.height, packed.width, packed.height,
+                packed.GetPixels32());
+            image.Apply();
+            File.WriteAllBytes(path, image.EncodeToPNG());
+            AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Single;
+            importer.mipmapEnabled = false;
+            importer.alphaIsTransparency = true;
+            importer.SaveAndReimport();
+        }
+        finally
+        {
+            Object.DestroyImmediate(image);
+            Object.DestroyImmediate(packed);
+        }
+    }
+
+    /// <summary>Checks hit ownership, original bounds, six image targets and the serialized arrow.</summary>
+    /// <param name="root">Staged or saved native root.</param>
+    /// <returns>Whether the preview contract is complete.</returns>
+    private static bool CheckCandidateControls(GameObject root)
+    {
+        var layer = root.transform.Find("CandidatePreviewVisible");
+        if (!layer || !layer.Find("CandidatePreviewCloseClick").GetComponent<Button>())
+            return false;
+
+        var fields = new SerializedObject(root.GetComponent<UIRecruitCall>());
+        var tip = (RectTransform)layer.Find("HeroVisible");
+        if (!tip || tip.sizeDelta != new Vector2(501, 544) * scale
+            || !tip.Find("heroArrow") || fields.FindProperty("heroTip").objectReferenceValue != tip
+            || fields.FindProperty("heroArrow").objectReferenceValue != tip.Find("heroArrow")
+            || tip.GetComponent<Image>().type != Image.Type.Sliced)
+            return false;
+
+        var skill = (RectTransform)layer.Find("BubbleVisible/SkillBubbleVisible");
+        var link = (RectTransform)layer.Find("LinkVisible/LanguageExplanation");
+        if (!skill || !link || !tip.GetComponent<Image>().raycastTarget
+            || !skill.GetComponent<Image>().raycastTarget || !link.GetComponent<Image>().raycastTarget
+            || skill.sizeDelta != new Vector2(497, 484) * scale
+            || !layer.Find("BubbleVisible/BubbleDismissClick").GetComponent<Button>()
+            || !layer.Find("LinkVisible/LinkDismissClick").GetComponent<Button>()
+            || fields.FindProperty("skillBubble").objectReferenceValue != skill
+            || fields.FindProperty("linkBubble").objectReferenceValue != link
+            || fields.FindProperty("skillArrow").objectReferenceValue != skill.Find("skillArrow")
+            || fields.FindProperty("linkArrow").objectReferenceValue != link.Find("linkArrow"))
+            return false;
+
+        foreach (string field in new[] { "firstLevel", "nextLevels" })
+        {
+            var scroll = fields.FindProperty(field).objectReferenceValue as ScrollRect;
+            if (!scroll || !scroll.vertical || !scroll.content || !scroll.viewport
+                || scroll.transform != skill.Find(field == "firstLevel" ? "InitialEffect" : "FollowingEffects")
+                || !scroll.content.GetComponent<HeroDescriptionText>().raycastTarget)
+                return false;
+        }
+
+        foreach (string name in new[] { "PreviewHero", "HeroFrame", "HeroTrade", "PreviewSkill0", "PreviewSkill1",
+            "PreviewSkill2" })
+            if (!tip.Find(name).GetComponent<Image>())
+                return false;
+
+        for (int index = 0; index < 3; index++)
+        {
+            var hit = (RectTransform)tip.Find("PreviewSkill" + index + "Click");
+            if (!hit || !hit.GetComponent<Button>() || !hit.GetComponent<Image>().raycastTarget
+                || hit.sizeDelta != new Vector2(170, 180) * (.7f * scale))
+                return false;
+
+            var body = (RectTransform)Find(root.transform, "CandidateBody" + index);
+            string name = new[] { "FirstCandidateClick", "SecondCandidateClick", "ThirdCandidateClick" }[index];
+            var card = (RectTransform)body.parent.Find(name);
+            if (!card || !card.GetComponent<Button>() || !card.GetComponent<Image>().raycastTarget
+                || card.sizeDelta != new Vector2(223, 360) * scale || card.anchorMin != body.anchorMin
+                || card.anchoredPosition != body.anchoredPosition + Vector2.up * body.sizeDelta.y)
+                return false;
+        }
+
+        return true;
+    }
+
     /// <summary>Authors only after a project-local preview or apply request.</summary>
     private static void Poll()
     {
+        bool candidate = File.Exists(cache + "recruit-candidate.request");
         bool result = File.Exists(cache + "recruit-result.request");
         bool obtained = File.Exists(cache + "recruit-reward.request");
-        string operation = result ? "recruit-result" : obtained ? "recruit-reward" : "recruit-page";
+        string operation = candidate ? "recruit-candidate"
+            : result ? "recruit-result" : obtained ? "recruit-reward" : "recruit-page";
         string request = cache + operation + ".request";
         string response = cache + operation + ".response";
         if (!File.Exists(request) || EditorApplication.isCompiling || EditorApplication.isUpdating
@@ -837,6 +1175,13 @@ public static class MiniwowRecruitCompletionSetup
         File.Delete(request);
         try
         {
+            if (candidate)
+            {
+                File.WriteAllText(response, CandidatePreview(action));
+
+                return;
+            }
+
             if (action != "preview" && action != "apply")
                 throw new InvalidDataException(action);
 
@@ -1098,15 +1443,7 @@ public static class MiniwowRecruitCompletionSetup
         fields.FindProperty("nameLabels").arraySize = 3;
         fields.FindProperty("qualityNameColors").arraySize = 5;
 
-        Color32[] colors =
-        {
-            new Color32(255, 245, 228, 255),
-            new Color32(79, 236, 24, 255),
-            new Color32(1, 208, 255, 255),
-            new Color32(254, 78, 241, 255),
-            new Color32(255, 166, 39, 255)
-        };
-
+        var colors = MiniwowHeroPageSetup.titleColors;
         for (int index = 0; index < colors.Length; index++)
             fields.FindProperty("qualityNameColors").GetArrayElementAtIndex(index).colorValue = colors[index];
 

@@ -27,6 +27,9 @@ public sealed class BlacksmithSystem : RuntimeSystem
     /// <summary>Request owning the framework's current page load.</summary>
     private BlacksmithOpenRequested openingRequest;
 
+    /// <summary>Current formula press while its confirmation artwork is loading.</summary>
+    private ReqBlacksmithSelect pendingRecipe;
+
     /// <summary>Original configured frame wait before showing a committed construction result.</summary>
     private Coroutine resultDelay;
 
@@ -161,14 +164,26 @@ public sealed class BlacksmithSystem : RuntimeSystem
             return false;
 
         openingRequest = request;
-        XPluginUtility.FireEvent(new HomeFacilityPresentationChanged {
-            systemId = 10008,
-            buildingId = request.buildingId,
-            visible = true
-        });
-        ui.OpenWidget<UIBlacksmith>(OnLoaded);
+        WidgetSpritePath.Prepare(CatalogSprites(entity, villageHome.village), OnPrepared);
 
         return true;
+
+        /// <summary>Opens only the catalog still owned by the original request.</summary>
+        /// <param name="loaded">Whether all required images are available.</param>
+        void OnPrepared(bool loaded)
+        {
+            if (!ReferenceEquals(openingRequest, request))
+                return;
+
+            if (!loaded)
+            {
+                OnBlacksmithOpened(null, request);
+
+                return;
+            }
+
+            ui.OpenWidget<UIBlacksmith>(OnLoaded);
+        }
 
         /// <summary>Retains request identity until the framework completes.</summary>
         /// <param name="widget">Loaded page.</param>
@@ -176,6 +191,35 @@ public sealed class BlacksmithSystem : RuntimeSystem
         {
             OnBlacksmithOpened(widget, request);
         }
+    }
+
+    /// <summary>Collects actual recipe, shelf and recommendation art from the selected shop.</summary>
+    /// <param name="forge">Current shop selection.</param>
+    /// <param name="village">Live roster and inventory.</param>
+    /// <returns>Addresses consumed by the existing sprite bindings.</returns>
+    private static System.Collections.Generic.IEnumerable<string> CatalogSprites(BlacksmithEntity forge,
+        HomeVillageEntity village)
+    {
+        var saved = village.CaptureActivity();
+        var recipes = forge.GetRecipes(village);
+        var stock = saved.blacksmith.shelf.Where(item =>
+            Config.Excel.blacksmithRecipeConfig[item.recipeId].BuildingID == forge.buildingId).ToArray();
+        foreach (var recipe in recipes)
+        {
+            yield return recipe.PaperID == 0 ? recipe.IconPath : recipe.PaperIconPath;
+            yield return recipe.QualityFramePath;
+        }
+
+        foreach (var item in stock)
+        {
+            var recipe = Config.Excel.blacksmithRecipeConfig[item.recipeId];
+            yield return recipe.IconPath;
+            yield return recipe.QualityFramePath;
+        }
+
+        int hero = forge.Recommend(saved, village.heroes, stock, recipes, out _, out _);
+        if (hero != 0)
+            yield return Config.Excel.blacksmithHeroConfig[hero].HeadIconPath;
     }
 
     /// <summary>Completes only the page load owned by this request.</summary>
@@ -188,12 +232,14 @@ public sealed class BlacksmithSystem : RuntimeSystem
 
         openingRequest = null;
         if (widget)
+        {
             RefreshBlacksmith();
-        else
             XPluginUtility.FireEvent(new HomeFacilityPresentationChanged {
                 systemId = 10008,
-                visible = false
+                buildingId = request.buildingId,
+                visible = true
             });
+        }
 
         XPluginUtility.FireEvent(new HomeFacilityOpened {
             action = request.guide,
@@ -214,6 +260,9 @@ public sealed class BlacksmithSystem : RuntimeSystem
     /// <param name="message">Displayed input level captured by the actual original control.</param>
     private void OnUpgrade(ReqBlacksmithUpgrade message)
     {
+        if (pendingRecipe != null)
+            CloseConfirmation();
+
         var shop = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
         if (message.expectedLevel == 0)
         {
@@ -346,6 +395,12 @@ public sealed class BlacksmithSystem : RuntimeSystem
     /// <param name="message">Selected row.</param>
     private void OnSelect(ReqBlacksmithSelect message)
     {
+        if (!message.shelf && pendingRecipe != null && pendingRecipe.identity == message.identity)
+            return;
+
+        if (pendingRecipe != null)
+            CloseConfirmation();
+
         var entity = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
         entity.Cancel();
         if (message.shelf)
@@ -368,8 +423,52 @@ public sealed class BlacksmithSystem : RuntimeSystem
             return;
         }
 
-        entity.SelectRecipe(checked((int)message.identity));
-        OpenConfirmation();
+        int recipeId = checked((int)message.identity);
+        var recipe = Config.Excel.blacksmithRecipeConfig[recipeId];
+        var paths = Config.Excel.blacksmithCostConfig.Values.Where(cost => cost.RecipeID == recipeId)
+            .Select(cost => Config.Excel.blacksmithMaterialConfig[cost.ItemID].FullIconPath)
+            .Concat(new[] { recipe.IconPath, recipe.PaperIconPath, recipe.QualityFramePath });
+        pendingRecipe = message;
+        WidgetSpritePath.Prepare(paths, OnPrepared);
+
+        /// <summary>Opens only the selected formula still available in this catalog.</summary>
+        /// <param name="loaded">Whether all sprites in the confirmation are ready.</param>
+        void OnPrepared(bool loaded)
+        {
+            if (!ReferenceEquals(pendingRecipe, message))
+                return;
+
+            var ui = UISystem.GetSingleton();
+            if (!loaded || !IsActive() || !ui.TryGetWidget<UIBlacksmith>(out var catalog)
+                || !catalog.DisplaysRecipe(recipeId))
+            {
+                pendingRecipe = null;
+
+                return;
+            }
+
+            ui.OpenWidget<UIBlacksmithConfirm>(OnLoaded);
+        }
+
+        /// <summary>Retains request ownership until the native window has actually opened.</summary>
+        /// <param name="widget">Original confirmation page.</param>
+        void OnLoaded(UIBlacksmithConfirm widget)
+        {
+            if (!ReferenceEquals(pendingRecipe, message))
+                return;
+
+            pendingRecipe = null;
+            if (!widget || !UISystem.GetSingleton().TryGetWidget<UIBlacksmith>(out var catalog)
+                || !catalog.DisplaysRecipe(recipeId))
+            {
+                CloseConfirmation();
+
+                return;
+            }
+
+            entity.SelectRecipe(recipeId);
+            RefreshBlacksmith();
+        }
     }
 
     /// <summary>Accepts the owned buyer before showing equipment choices.</summary>
@@ -387,30 +486,6 @@ public sealed class BlacksmithSystem : RuntimeSystem
             page.ShowTradingShelf();
 
         RefreshBlacksmith();
-    }
-
-    /// <summary>Reuses an open confirmation instead of creating duplicate noncached pages.</summary>
-    /// <returns>Whether confirmation was requested.</returns>
-    private bool OpenConfirmation()
-    {
-        if (!IsActive())
-            return false;
-
-        var ui = UISystem.GetSingleton();
-        if (ui.TryGetWidget<UIBlacksmithConfirm>(out var widget))
-            OnConfirmationOpened(widget);
-        else
-            ui.OpenWidget<UIBlacksmithConfirm>(OnConfirmationOpened);
-
-        return true;
-    }
-
-    /// <summary>Projects the current pending transaction.</summary>
-    /// <param name="widget">Loaded confirmation.</param>
-    private void OnConfirmationOpened(UIBlacksmithConfirm widget)
-    {
-        if (widget)
-            RefreshBlacksmith();
     }
 
     /// <summary>Changes pending quantity without spending.</summary>
@@ -453,6 +528,13 @@ public sealed class BlacksmithSystem : RuntimeSystem
     private void OnAction(ReqBlacksmithAction message)
     {
         var shop = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
+        if (message.action == BlacksmithAction.Collect)
+        {
+            var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+            if (home.village.CaptureEquipment().Income(shop.buildingId) == 0)
+                return;
+        }
+
         if (message.action == BlacksmithAction.Repair)
         {
             XPluginUtility.FireEvent(new BuildingRepairOpenRequested { buildingId = shop.buildingId });
@@ -477,10 +559,21 @@ public sealed class BlacksmithSystem : RuntimeSystem
         var ui = UISystem.GetSingleton();
         if (action == BlacksmithAction.Sell)
         {
+            int feedbackId = result;
+            if (result == 0)
+            {
+                int buyer = entity.selectedHero == 0 ? home.village.hero.configurationId : entity.selectedHero;
+                feedbackId = Config.Excel.TEXT_BLACKSMITH_PURCHASING;
+                if (home.village.IsInnServing(buyer))
+                    feedbackId = Config.Excel.TEXT_BLACKSMITH_RESTING;
+                else if (home.village.IsHospitalServing(buyer))
+                    feedbackId = Config.Excel.TEXT_BLACKSMITH_HEALING;
+            }
+
             entity.Cancel();
             RefreshBlacksmith();
             if (ui.TryGetWidget<UIBlacksmith>(out var catalog))
-                catalog.ShowFeedback(result == 0 ? Config.Excel.TEXT_BLACKSMITH_PURCHASING : result);
+                catalog.ShowFeedback(feedbackId);
 
             return;
         }
@@ -604,6 +697,9 @@ public sealed class BlacksmithSystem : RuntimeSystem
     /// <param name="message">Page refresh intention.</param>
     private void OnRefresh(ReqBlacksmithRefresh message)
     {
+        if (pendingRecipe != null)
+            CloseConfirmation();
+
         RefreshBlacksmith();
     }
 
@@ -633,6 +729,7 @@ public sealed class BlacksmithSystem : RuntimeSystem
     /// <summary>Releases confirmation and its pending selection.</summary>
     private void CloseConfirmation()
     {
+        pendingRecipe = null;
         var entity = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
         entity.Cancel();
 
@@ -650,6 +747,7 @@ public sealed class BlacksmithSystem : RuntimeSystem
     private void CloseBlacksmith()
     {
         openingRequest = null;
+        pendingRecipe = null;
         if (resultDelay != null)
             XCoroutine.StopCoroutine(resultDelay);
 

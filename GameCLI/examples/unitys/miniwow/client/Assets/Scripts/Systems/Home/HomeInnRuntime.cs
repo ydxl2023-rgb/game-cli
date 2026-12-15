@@ -37,9 +37,6 @@ public sealed class HomeInnRuntime
     public HomeInnRuntime(HomeScene context)
     {
         scene = context;
-        var view = scene.GetInnView();
-        if (view)
-            view.BindPurchaseFeedback(scene.GetPurchaseView());
     }
 
     /// <summary>Stops retired inn routes before another Home action installs its movement.</summary>

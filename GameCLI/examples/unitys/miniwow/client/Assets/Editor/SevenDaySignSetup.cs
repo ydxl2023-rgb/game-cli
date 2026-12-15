@@ -643,6 +643,9 @@ public static class SevenDaySignSetup
             ("linkBubble", "LanguageExplanation"), ("linkArrow", "linkArrow") })
             Set(widget, pair.Item1, nodes.Single(node => node.name == pair.Item2));
 
+        var titleFields = new SerializedObject(widget);
+        MiniwowHeroPageSetup.BindSkillTitle(titleFields, nodes.Single(node => node.name == "SkillBubbleVisible"), true);
+        titleFields.ApplyModifiedPropertiesWithoutUndo();
         var skills = safe.Find("BubbleVisible");
         Set(widget, "descriptions", skills.GetComponentsInChildren<ScrollRect>(true));
         Set(widget, "links", skills.GetComponentsInChildren<HeroDescriptionText>(true));

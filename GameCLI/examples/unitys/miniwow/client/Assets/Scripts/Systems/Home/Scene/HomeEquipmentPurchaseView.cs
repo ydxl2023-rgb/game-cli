@@ -1,11 +1,12 @@
+using Oathx.Widget;
 using System.Collections.Generic;
 using System.Globalization;
 using System;
-using Oathx.Widget;
 using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>Projects original equipment purchase bubbles and coin motion without owning a transaction.</summary>
+[DefaultExecutionOrder(120)]
 public sealed class HomeEquipmentPurchaseView : MonoBehaviour
 {
     /// <summary>Scene camera already used by the existing Home presentation.</summary>
@@ -82,11 +83,8 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
     /// <summary>Success feedback continues independently after the purchasing route is removed.</summary>
     private readonly Dictionary<int, ResultVisual> results = new Dictionary<int, ResultVisual>();
 
-    /// <summary>Projected sale artwork followed by unobstructed waiting captions in this frame.</summary>
-    private readonly List<Rect> occupiedRects = new List<Rect>();
-
-    /// <summary>Reusable geometry buffer for the current bubble's images and labels.</summary>
-    private readonly List<Graphic> graphics = new List<Graphic>();
+    /// <summary>Completed sale feedback removed after the current projection pass.</summary>
+    private readonly List<int> finished = new List<int>();
 
     /// <summary>Original static equipment presentation copied from the reviewed source configuration.</summary>
     [Serializable]
@@ -108,6 +106,19 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
         public int stars;
     }
 
+    /// <summary>Persistent direction and local translation for one real transaction only.</summary>
+    private struct FeedbackOffset
+    {
+        /// <summary>Selected once at the first encounter with the shop.</summary>
+        public Vector2 side;
+
+        /// <summary>Shift still present on the child controls before animation sampling.</summary>
+        public Vector3 applied;
+
+        /// <summary>Previous visible offset retained across animation resets.</summary>
+        public Vector3 displayed;
+    }
+
     /// <summary>Presentation-only elapsed time and native handles for one successful sale.</summary>
     private sealed class ResultVisual
     {
@@ -119,6 +130,9 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
 
         /// <summary>Original equipment bubble displayed after the attribute stage.</summary>
         public HomeEquipmentPurchaseResult equipment;
+
+        /// <summary>Previous presentation-only child translation in the original mount's units.</summary>
+        public FeedbackOffset clearance;
 
         /// <summary>Elapsed successful-result display time, unrelated to transaction submission.</summary>
         public float elapsed;
@@ -138,6 +152,9 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
 
         /// <summary>Animated original building-income float.</summary>
         public HomeEquipmentPurchaseCaption money;
+
+        /// <summary>Previous presentation-only child translation in the original mount's units.</summary>
+        public FeedbackOffset clearance;
 
         /// <summary>Whether the world endpoints were captured at actual arrival.</summary>
         public bool arrived;
@@ -202,10 +219,8 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
             visual.money.SetCaption(price.ToString(price > 0 ? "+0" : "0", CultureInfo.InvariantCulture));
             var caption = (RectTransform)visual.money.transform;
             Place(caption, title + Vector3.up * .5f);
-            // Keep the original animated children clear of the entrance directly over the counter.
-            const float clearance = 150f;
-            bool leftFits = caption.position.x - 1.5f * clearance * caption.lossyScale.x >= Screen.safeArea.xMin;
-            caption.anchoredPosition += Vector2.right * (leftFits ? -clearance : clearance);
+            TranslateArt(caption, -visual.clearance.applied);
+            visual.clearance.applied = Vector3.zero;
             moneyAnimation.SampleAnimation(visual.money.gameObject, moneySeconds);
         }
     }
@@ -262,133 +277,9 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
         Place((RectTransform)attributes.transform, visual.hero.position + Vector3.up * 2.4f);
     }
 
-    /// <summary>Preserves the source anchor unless a foreground control covers the world entry.</summary>
-    /// <param name="mount">Projected world mount, reset from the scene every frame.</param>
-    /// <param name="button">Original interactive rectangle moving with its artwork.</param>
-    /// <returns>Whether the operation belongs to the visible viewport.</returns>
-    public bool PlaceEntry(RectTransform mount, RectTransform button)
-    {
-        Rect area = Screen.safeArea;
-        Rect source = OverlayRect(button);
-        // Leave a proportional margin for the artwork extending beyond the button face.
-        float inset = Mathf.Min(source.width, source.height) * .08f;
-        var safe = Rect.MinMaxRect(area.xMin + inset, area.yMin + inset, area.xMax - inset, area.yMax - inset);
-        if (!area.Overlaps(source))
-            return false;
-
-        if (safe.width >= source.width && safe.height >= source.height)
-            area = safe;
-
-        var target = source;
-        target.x = Mathf.Clamp(source.x, area.xMin, area.xMax - source.width);
-        target.y = Mathf.Clamp(source.y, area.yMin, area.yMax - source.height);
-        if (!Fits(target, area))
-        {
-            float distance = float.PositiveInfinity;
-            var origin = target.position;
-            var candidate = target;
-            foreach (var obstacle in occupiedRects)
-            {
-                candidate.position = new Vector2(obstacle.xMin - source.width, origin.y);
-                Consider(candidate);
-                candidate.x = obstacle.xMax;
-                Consider(candidate);
-                candidate.position = new Vector2(origin.x, obstacle.yMin - source.height);
-                Consider(candidate);
-                candidate.y = obstacle.yMax;
-                Consider(candidate);
-            }
-
-            // At a corner the header and the side rail can block both single-axis moves.
-            if (float.IsPositiveInfinity(distance))
-                foreach (var side in occupiedRects)
-                    foreach (var row in occupiedRects)
-                    {
-                        candidate.position = new Vector2(side.xMin - source.width, row.yMin - source.height);
-                        Consider(candidate);
-                        candidate.x = side.xMax;
-                        Consider(candidate);
-                        candidate.y = row.yMax;
-                        Consider(candidate);
-                        candidate.x = side.xMin - source.width;
-                        Consider(candidate);
-                    }
-
-            void Consider(Rect option)
-            {
-                float square = (option.position - source.position).sqrMagnitude;
-                if (square >= distance || !Fits(option, area))
-                    return;
-
-                target = option;
-                distance = square;
-            }
-        }
-
-        mount.position += (Vector3)(target.position - source.position);
-        occupiedRects.Add(target);
-
-        return true;
-    }
-
-    /// <summary>Reserves the entire speech only when it leaves sales and earlier captions readable.</summary>
-    /// <param name="speech">Projected waiting caption on the same overlay canvas.</param>
-    /// <returns>Whether this caption can appear at its original mount in this frame.</returns>
-    public bool TryReserveSpeech(HomeEquipmentPurchaseCaption speech)
-    {
-        var root = (RectTransform)speech.transform;
-        root.GetComponentsInChildren(true, graphics);
-        float left = root.position.x;
-        float right = left;
-        foreach (var part in graphics)
-        {
-            var bounds = OverlayRect(part.rectTransform);
-            left = Mathf.Min(left, bounds.xMin);
-            right = Mathf.Max(right, bounds.xMax);
-        }
-
-        // Respect the same world-space head clearance used by the original speaker.
-        float bottom = root.position.y;
-        float top = bottom + root.rect.height * root.lossyScale.y;
-        float lift = 0;
-        foreach (var actor in resultHeroPoints)
-        {
-            if (!actor || !actor.gameObject.activeInHierarchy)
-                continue;
-
-            var feet = sceneCamera.WorldToScreenPoint(actor.position);
-            var head = sceneCamera.WorldToScreenPoint(actor.position + Vector3.up * 2.4f);
-            float radius = (head.y - feet.y) * .25f;
-            if (feet.z > 0 && feet.y < top && head.x + radius > left && head.x - radius < right)
-                lift = Mathf.Max(lift, head.y - bottom);
-        }
-        root.position += Vector3.up * lift;
-
-        return TryReserveMarker(root);
-    }
-
-    /// <summary>Tests all drawn parts together, including icons extending beyond their container.</summary>
-    /// <param name="marker">Original passive marker at its current world projection.</param>
-    /// <returns>Whether the whole marker fits behind the live HUD.</returns>
-    public bool TryReserveMarker(RectTransform marker)
-    {
-        Rect area = Screen.safeArea;
-        marker.GetComponentsInChildren(true, graphics);
-        foreach (var graphic in graphics)
-            if (!Fits(OverlayRect(graphic.rectTransform), area))
-                return false;
-
-        foreach (var graphic in graphics)
-            occupiedRects.Add(OverlayRect(graphic.rectTransform));
-
-        return true;
-    }
-
     /// <summary>Releases all effects when the existing Home owner is detached.</summary>
     public void Clear()
     {
-        occupiedRects.Clear();
-        graphics.Clear();
         foreach (var visual in visuals.Values)
         {
             visual.root.gameObject.SetActive(false);
@@ -432,19 +323,6 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
         target.anchoredPosition = local;
     }
 
-    /// <summary>Measures an axis-aligned overlay graphic after its authored scale and pivot are applied.</summary>
-    /// <param name="target">Actual graphic rectangle in the shared overlay.</param>
-    /// <returns>Opposite corners in overlay space, including mirrored images.</returns>
-    internal static Rect OverlayRect(RectTransform target)
-    {
-        Rect rect = target.rect;
-        Vector3 min = target.TransformPoint(rect.min);
-        Vector3 max = target.TransformPoint(rect.max);
-
-        return Rect.MinMaxRect(Mathf.Min(min.x, max.x), Mathf.Min(min.y, max.y),
-            Mathf.Max(min.x, max.x), Mathf.Max(min.y, max.y));
-    }
-
     /// <summary>Creates native instances exclusively from the author's fixed serialized templates.</summary>
     /// <param name="heroId">Diagnostic identity of the existing hero.</param>
     /// <returns>Independent visual handles with no transaction or actor lookup.</returns>
@@ -473,31 +351,14 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
         return visual;
     }
 
-    /// <summary>Checks the current device bounds and the earlier, higher priority overlays.</summary>
-    /// <param name="rect">Screen rectangle being considered.</param>
-    /// <param name="area">Current screen safe area.</param>
-    /// <returns>Whether every edge is clear.</returns>
-    private bool Fits(Rect rect, Rect area)
-    {
-        if (rect.xMin < area.xMin || rect.xMax > area.xMax || rect.yMin < area.yMin || rect.yMax > area.yMax)
-            return false;
-
-        foreach (var occupied in occupiedRects)
-            if (rect.Overlaps(occupied))
-                return false;
-
-        return true;
-    }
-
     /// <summary>Follows the existing hero during the complete original successful-feedback lifetime.</summary>
     private void LateUpdate()
     {
-        graphics.Clear();
-        occupiedRects.Clear();
-        if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud) && hud.isActiveAndEnabled)
-            hud.CollectHudBounds(occupiedRects);
+        foreach (var visual in visuals.Values)
+            if (visual.money.gameObject.activeSelf)
+                ClearEntrance((RectTransform)visual.money.transform, true, ref visual.clearance);
 
-        var finished = new List<int>();
+        finished.Clear();
         foreach (var entry in results)
         {
             var visual = entry.Value;
@@ -512,13 +373,10 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
             visual.attributes.gameObject.SetActive(attributesVisible);
             visual.equipment.gameObject.SetActive(!attributesVisible);
             Vector3 point = visual.hero.position + Vector3.up * 2.4f;
-            Place((RectTransform)visual.attributes.transform, point);
-            Place((RectTransform)visual.equipment.transform, point);
             var active = attributesVisible ? visual.attributes.transform : visual.equipment.transform;
-            active.GetComponentsInChildren(false, graphics);
-            foreach (var graphic in graphics)
-                if (graphic.isActiveAndEnabled)
-                    occupiedRects.Add(OverlayRect(graphic.rectTransform));
+            Place((RectTransform)active, point);
+            if (!attributesVisible)
+                ClearEntrance((RectTransform)active, false, ref visual.clearance);
         }
         foreach (int heroId in finished)
             RemoveResult(heroId);
@@ -542,5 +400,82 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
     private void OnDisable()
     {
         Clear();
+    }
+
+    /// <summary>Separates local sale feedback from the active shop and activity buttons after projection.</summary>
+    /// <param name="root">Unchanged original title or hero mount.</param>
+    /// <param name="money">Keep the upward amount animation to one side of the shop.</param>
+    /// <param name="previous">Retained local child displacement for this instance.</param>
+    private static void ClearEntrance(RectTransform root, bool money, ref FeedbackOffset previous)
+    {
+        Vector2 min = root.TransformPoint(root.rect.min);
+        Vector2 max = root.TransformPoint(root.rect.max);
+        Vector2 old = root.TransformVector(previous.applied);
+        for (int index = 0; index < root.childCount; index++)
+        {
+            var child = (RectTransform)root.GetChild(index);
+            if (!child.gameObject.activeSelf)
+                continue;
+
+            Vector2 a = (Vector2)child.TransformPoint(child.rect.min) - old;
+            Vector2 b = (Vector2)child.TransformPoint(child.rect.max) - old;
+            min = Vector2.Min(min, Vector2.Min(a, b));
+            max = Vector2.Max(max, Vector2.Max(a, b));
+        }
+
+        Rect art = Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+        Vector2 origin = art.position;
+        var ui = UISystem.GetSingleton();
+        ui.TryGetWidget<UIHome>(out var hud);
+        if (ui.TryGetWidget<UIHomeBuildingEntries>(out var entries))
+        {
+            Rect shop = entries.ShopOverlap(art);
+            if (shop.width > 0)
+            {
+                if (previous.side == Vector2.zero)
+                {
+                    Rect above = art;
+                    above.y = shop.yMax;
+                    Rect left = art;
+                    left.x = shop.xMin - art.width;
+                    if (!money && (!hud || hud.ActivityClearance(above) == 0))
+                        previous.side = Vector2.up;
+                    else if (left.xMin >= 0 && (!hud || hud.ActivityClearance(left) == 0)
+                        || shop.xMax + art.width > Screen.width)
+                        previous.side = Vector2.left;
+                    else
+                        previous.side = Vector2.right;
+                }
+
+                if (previous.side == Vector2.up)
+                    art.y = shop.yMax;
+                else
+                    art.x = previous.side == Vector2.left ? shop.xMin - art.width : shop.xMax;
+            }
+        }
+        if (hud)
+            art.y -= hud.ActivityClearance(art);
+
+        Vector3 offset = root.InverseTransformVector(art.position - origin);
+        if (offset == Vector3.zero && previous.displayed != Vector3.zero)
+        {
+            float speed = Mathf.Max(root.rect.width, root.rect.height) / .2f;
+            offset = Vector3.MoveTowards(previous.displayed, Vector3.zero, speed * Time.unscaledDeltaTime);
+        }
+        TranslateArt(root, offset - previous.applied);
+        previous.applied = offset;
+        previous.displayed = offset;
+    }
+
+    /// <summary>Moves all direct artwork as one group, preserving the root, child order and original animation.</summary>
+    /// <param name="root">Original transaction mount.</param>
+    /// <param name="delta">Difference from the last applied local shift.</param>
+    private static void TranslateArt(RectTransform root, Vector3 delta)
+    {
+        if (delta == Vector3.zero)
+            return;
+
+        for (int index = 0; index < root.childCount; index++)
+            root.GetChild(index).localPosition += delta;
     }
 }

@@ -38,12 +38,16 @@ public static class MiniwowBlacksmithConfirmationSetup
             File.Delete(request);
             MiniwowAndroidBuildSetup.RequireIdentity();
             string response;
-            if (command.Length == 1 && command[0] == "preview")
+            if (command.Length == 1 && (command[0] == "quote-preview" || command[0] == "quote-verify"))
+                response = InspectQuote(command[0] == "quote-verify");
+            else if (command.Length == 2 && command[0] == "quote-apply")
+                response = ApplyQuote(command[1]);
+            else if (command.Length == 1 && command[0] == "preview")
                 response = Preview();
             else if (command.Length == 3 && command[0] == "apply")
                 response = ApplyLayout(command[1], command[2]);
             else
-                throw new InvalidDataException("Expected preview or apply with two reviewed hashes.");
+                throw new InvalidDataException("Expected preview, apply with two hashes, quote-preview, quote-apply with one hash or quote-verify.");
 
             var report = JObject.Parse(response);
             report["ok"] = true;
@@ -54,6 +58,63 @@ public static class MiniwowBlacksmithConfirmationSetup
         {
             File.WriteAllText(result, new JObject { ["ok"] = false, ["error"] = error.ToString() }.ToString());
         }
+    }
+
+    /// <summary>Authors the localized fixed title in the original upper plaque.</summary>
+    /// <param name="panel">Existing supply quote background.</param>
+    internal static void AddQuoteTitle(RectTransform panel)
+    {
+        var caption = MiniwowHeroPageSetup.Caption(Config.Excel.TEXT_TRADE_CONFIRM);
+        var title = MiniwowHeroPageSetup.Label(panel, "SupplyTitle", 120, 0, 370, 45, 32, caption);
+        Caption(title.rectTransform, 48, 0xffd900, 0x000000);
+    }
+
+    /// <summary>Reads the persisted quote without changing its button bindings.</summary>
+    /// <param name="verify">Require a single matching title.</param>
+    /// <returns>Reviewed asset hash and title placement.</returns>
+    private static string InspectQuote(bool verify)
+    {
+        var root = AssetDatabase.LoadAssetAtPath<GameObject>(pagePath);
+        var panel = root.GetComponentsInChildren<RectTransform>(true).Single(node => node.name == "Quote");
+        var title = panel.GetComponentsInChildren<Text>(true).SingleOrDefault(label => label.name == "SupplyTitle");
+        string expected = MiniwowHeroPageSetup.Caption(Config.Excel.TEXT_TRADE_CONFIRM);
+        bool matched = title && title.transform.parent == panel && title.text == expected && !title.raycastTarget
+            && title.rectTransform.anchoredPosition == new Vector2(457.5f, -33.75f)
+            && title.rectTransform.sizeDelta == new Vector2(555, 67.5f) && title.fontSize == 48;
+        if (string.IsNullOrEmpty(expected) || (verify && !matched))
+            throw new InvalidDataException("Missing or invalid supply quote title.");
+
+        return new JObject {
+            ["path"] = pagePath, ["sha256"] = Hash(pagePath), ["matched"] = matched,
+            ["expected"] = expected, ["text"] = title ? title.text : string.Empty
+        }.ToString();
+    }
+
+    /// <summary>Adds only the missing title to the reviewed native prefab.</summary>
+    /// <param name="expected">Reviewed SHA256 digest.</param>
+    /// <returns>Persisted verification.</returns>
+    private static string ApplyQuote(string expected)
+    {
+        if (Hash(pagePath) != expected)
+            throw new InvalidOperationException("Supply quote changed after preview.");
+
+        var root = PrefabUtility.LoadPrefabContents(pagePath);
+        try
+        {
+            var panel = root.GetComponentsInChildren<RectTransform>(true).Single(node => node.name == "Quote");
+            if (!panel.Find("SupplyTitle"))
+            {
+                AddQuoteTitle(panel);
+                if (!PrefabUtility.SaveAsPrefabAsset(root, pagePath))
+                    throw new IOException(pagePath);
+            }
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+
+        return InspectQuote(true);
     }
 
     /// <summary>Inspects the affected nodes and metadata without loading editable contents.</summary>

@@ -175,6 +175,55 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
     /// <summary>Transient checkbox selection, persisted only with an accepted abandon operation.</summary>
     private bool suppressWarningToday;
 
+    /// <summary>Original padded head sprite addresses in the same order as the candidate models.</summary>
+    [SerializeField]
+    private string[] candidateHeads;
+
+    /// <summary>Original CommonShowHeroBubble instance.</summary>
+    [SerializeField]
+    private RectTransform heroTip;
+
+    /// <summary>Bubble arrow anchored to the actual clicked candidate.</summary>
+    [SerializeField]
+    private RectTransform heroArrow;
+
+    /// <summary>Original skill detail panel above the candidate.</summary>
+    [SerializeField]
+    private RectTransform skillBubble;
+
+    /// <summary>Original quality gear of the displayed skill name.</summary>
+    [SerializeField]
+    private HeroSkillTitle skillTitle;
+
+    /// <summary>Pointer to the active skill icon.</summary>
+    [SerializeField]
+    private RectTransform skillArrow;
+
+    /// <summary>First effect viewport from the hero page.</summary>
+    [SerializeField]
+    private UnityEngine.UI.ScrollRect firstLevel;
+
+    /// <summary>Independent viewport for all later effects.</summary>
+    [SerializeField]
+    private UnityEngine.UI.ScrollRect nextLevels;
+
+    /// <summary>Original explanation panel above the skill.</summary>
+    [SerializeField]
+    private RectTransform linkBubble;
+
+    /// <summary>Pointer to the clicked description link.</summary>
+    [SerializeField]
+    private RectTransform linkArrow;
+
+    /// <summary>Hero whose prepared images and three skill slots are actually visible.</summary>
+    private int previewHeroId;
+
+    /// <summary>Configuration identities from the last painted cards, including unavailable candidates.</summary>
+    private int[] displayedCandidates = Array.Empty<int>();
+
+    /// <summary>Identity of the live preview request, released on close, result or pool change.</summary>
+    private object candidateRequest;
+
     /// <summary>Projects authoritative inventory, original candidates and the saved result.</summary>
     /// <param name="village">Actual shared inventory and hero ownership.</param>
     /// <param name="recruit">Rule owner supplying the current effective call probabilities.</param>
@@ -195,6 +244,7 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
         {
             vm.ResultVisible = false;
             vm.CallVisible = true;
+            ClosePopup();
             door.PlayReplacement(() => Invalidate(village, recruit, step, gems));
 
             return;
@@ -394,6 +444,12 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
         if (!vm)
             return false;
 
+        candidateRequest = null;
+        previewHeroId = 0;
+        vm.LinkVisible = false;
+        vm.BubbleVisible = false;
+        vm.HeroVisible = false;
+        vm.CandidatePreviewVisible = false;
         vm.RefreshPopupVisible = false;
         vm.LevelPopupVisible = false;
         vm.InfoPopupVisible = false;
@@ -427,6 +483,17 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
         vm.AbandonConfirmClick = button => Refresh(RecruitRefreshKind.Abandon);
         vm.AbandonWarningClick = button => ToggleAbandonWarning();
         vm.PopupCloseClick = button => ClosePopup();
+        vm.FirstCandidateClick = button => PreviewCandidate(0, button);
+        vm.SecondCandidateClick = button => PreviewCandidate(1, button);
+        vm.ThirdCandidateClick = button => PreviewCandidate(2, button);
+        vm.CandidatePreviewCloseClick = button => ClosePopup();
+        vm.PreviewSkill0Click = button => ShowSkill(0, button);
+        vm.PreviewSkill1Click = button => ShowSkill(1, button);
+        vm.PreviewSkill2Click = button => ShowSkill(2, button);
+        vm.BubbleDismissClick = button => HideBubble();
+        vm.LinkDismissClick = button => HideBubble();
+        firstLevel.content.GetComponent<HeroDescriptionText>().clicked = ShowDescriptionLink;
+        nextLevels.content.GetComponent<HeroDescriptionText>().clicked = ShowDescriptionLink;
 
         var rows = new List<VMRecruitLevelRow>();
         var upRows = new List<VMRecruitLevelRow>();
@@ -443,6 +510,214 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
         return true;
     }
 
+    /// <summary>Opens the original candidate bubble without starting a call or consuming an item.</summary>
+    /// <param name="index">Authored card slot.</param>
+    /// <param name="button">Clicked card whose projection anchors the bubble.</param>
+    /// <returns>Whether the visible candidate accepted a preview request.</returns>
+    private bool PreviewCandidate(int index, UnityEngine.UI.Button button)
+    {
+        if (!vm.CallVisible || vm.CallingVisible || vm.ResultVisible || calling.IsPlaying()
+            || door.isActiveAndEnabled || index >= displayedCandidates.Length || vm.CandidatePreviewVisible
+            || vm.RefreshPopupVisible || vm.LevelPopupVisible || vm.InfoPopupVisible || vm.AbandonPopupVisible
+            || vm.LevelUpPopupVisible || projection == null || projection.recruit.pendingCall != 0)
+            return false;
+
+        int id = displayedCandidates[index];
+        int modelIndex = Array.IndexOf(modelIds, id);
+        if (modelIndex < 0 || modelIndex >= candidateHeads.Length)
+            return false;
+
+        string head = candidateHeads[modelIndex];
+        var definition = Config.Excel.blacksmithHeroConfig[id];
+        var growth = Config.Excel.heroGrowthConfig[id];
+        var skills = HeroEntity.ReadSkills(id, growth.MaxStar).Select(key => Config.Excel.heroAbilityConfig[key])
+            .ToArray();
+        var request = new object();
+        candidateRequest = request;
+        vm.CandidatePreviewVisible = true;
+        WidgetSpritePath.Prepare(new[] { head, definition.HeadFramePath, definition.TradeIconPath,
+            skills[0].Icon, skills[1].Icon, skills[2].Icon }, OnPrepared);
+
+        return true;
+
+        /// <summary>Publishes only the still-open card after all six authored images have arrived.</summary>
+        /// <param name="loaded">Whether every required image is available.</param>
+        void OnPrepared(bool loaded)
+        {
+            if (!this || !vm || !isActiveAndEnabled || !ReferenceEquals(candidateRequest, request))
+                return;
+
+            if (!loaded || !button || !button.isActiveAndEnabled || door.isActiveAndEnabled || calling.IsPlaying())
+            {
+                ClosePopup();
+
+                return;
+            }
+
+            vm.HeroName = CommonText.Get(Config.Excel.recruitHeroConfig[id].NameTextID);
+            vm.HeroTrade = definition.TradeIconPath;
+            vm.HeroFrame = definition.HeadFramePath;
+            vm.PreviewHero = head;
+            vm.HeroAttack = string.Format(CommonText.Get(Config.Excel.TEXT_HERO_PAGE_ATTACK), growth.MaxAttribute[0]);
+            vm.HeroArmor = string.Format(CommonText.Get(Config.Excel.TEXT_HERO_PAGE_ARMOR), growth.MaxAttribute[1]);
+            vm.HeroLife = string.Format(CommonText.Get(Config.Excel.TEXT_HERO_PAGE_LIFE), growth.MaxAttribute[2]);
+            vm.PreviewSkill0 = skills[0].Icon;
+            vm.PreviewSkill1 = skills[1].Icon;
+            vm.PreviewSkill2 = skills[2].Icon;
+            string format = CommonText.Get(Config.Excel.TEXT_HERO_PAGE_SKILL_LEVEL);
+            vm.PreviewLevel0 = string.Format(format, skills[0].Level);
+            vm.PreviewLevel1 = string.Format(format, skills[1].Level);
+            vm.PreviewLevel2 = string.Format(format, skills[2].Level);
+            previewHeroId = id;
+            PlaceCandidate((RectTransform)button.transform);
+            vm.HeroVisible = true;
+        }
+    }
+
+    /// <summary>Applies the original 80-unit inset and up/down selection in the actual overlay viewport.</summary>
+    /// <param name="card">Full 223 by 360 candidate surface at the current display scale.</param>
+    private void PlaceCandidate(RectTransform card)
+    {
+        var viewport = (RectTransform)heroTip.parent;
+        var rect = card.rect;
+        Vector2 center = viewport.InverseTransformPoint(card.TransformPoint(rect.center));
+        bool above = center.y < viewport.rect.center.y;
+        float inset = rect.height * (80f / 360f);
+        float edge = above ? rect.yMax - inset : rect.yMin + inset;
+        Vector2 point = viewport.InverseTransformPoint(card.TransformPoint(new Vector2(rect.center.x, edge)));
+        PlaceBubble(heroTip, heroArrow, point, above);
+    }
+
+    /// <summary>Shows the tapped maximum-star slot using the real owner's learned versions.</summary>
+    /// <param name="index">Original zero-based list position.</param>
+    /// <param name="button">Actual CommonSkill hit rectangle.</param>
+    /// <returns>Whether the candidate owns an open skill bubble.</returns>
+    private bool ShowSkill(int index, UnityEngine.UI.Button button)
+    {
+        if (!vm.HeroVisible || vm.BubbleVisible || previewHeroId == 0)
+            return false;
+
+        int maxStar = Config.Excel.heroGrowthConfig[previewHeroId].MaxStar;
+        var skill = Config.Excel.heroAbilityConfig[HeroEntity.ReadSkills(previewHeroId, maxStar)[index]];
+        var versions = Enumerable.Range(1, maxStar).SelectMany(value => HeroEntity.ReadSkills(previewHeroId, value))
+            .Distinct().Select(id => Config.Excel.heroAbilityConfig[id]).Where(item => item.Slot == skill.Slot)
+            .OrderBy(item => item.Level).ToArray();
+        int star = projection.growth.TryGetValue(previewHeroId, out var progress) ? progress.star : 0;
+        int learned = star == 0 ? 0 : HeroEntity.ReadSkills(previewHeroId, star)
+            .Select(id => Config.Excel.heroAbilityConfig[id])
+            .FirstOrDefault(item => item.Slot == skill.Slot)?.Level ?? 0;
+
+        skillTitle.SetQuality(skill.Quality);
+        vm.BubbleName = Localized(skill.Name);
+        vm.BubbleLevel = string.Format(CommonText.Get(Config.Excel.TEXT_HERO_PAGE_SKILL_LEVEL), skill.Level);
+        vm.BubbleIcon = skill.Icon;
+        vm.BubbleDescription = VersionText(versions[0], star, learned);
+        vm.BubbleNext = string.Join("\n", versions.Skip(1).Select(item => VersionText(item, star, learned)));
+        vm.BubbleVisible = true;
+        firstLevel.StopMovement();
+        nextLevels.StopMovement();
+        firstLevel.content.anchoredPosition = Vector2.zero;
+        nextLevels.content.anchoredPosition = Vector2.zero;
+
+        var viewport = (RectTransform)skillBubble.parent;
+        var target = (RectTransform)button.transform;
+        Vector2 point = viewport.InverseTransformPoint(target.TransformPoint(new Vector2(target.rect.center.x,
+            target.rect.yMax)));
+        bool above = point.y + skillBubble.rect.height + skillArrow.rect.height <= viewport.rect.yMax;
+        if (!above)
+            point = viewport.InverseTransformPoint(target.TransformPoint(new Vector2(target.rect.center.x,
+                target.rect.yMin)));
+
+        PlaceBubble(skillBubble, skillArrow, point, above);
+
+        return true;
+    }
+
+    /// <summary>Uses the three original learned, available and locked description colors.</summary>
+    /// <param name="item">One version in the selected hero's chain.</param>
+    /// <param name="star">Real ownership star or zero for an unowned candidate.</param>
+    /// <param name="learned">Real learned version or zero.</param>
+    /// <returns>Localized rich text retaining the original anchors.</returns>
+    private static string VersionText(Config.HeroAbility item, int star, int learned)
+    {
+        string description = Localized(item.Description);
+        string color = learned >= item.Level ? "#5d4e32" : "#271f10";
+        if (star < item.UnlockStar)
+        {
+            color = "#968565";
+            description += "<color=#b00000>" + string.Format(CommonText.Get(Config.Excel.TEXT_HERO_PAGE_LOCKED_GATE),
+                item.UnlockStar) + "</color>";
+        }
+
+        string text = string.Format(CommonText.Get(Config.Excel.TEXT_HERO_PAGE_SKILL_DESC), item.Level, description);
+
+        return $"<color={color}>{text}</color>";
+    }
+
+    /// <summary>Resolves original skill and explanation language keys like the hero page.</summary>
+    /// <param name="value">Exported localized identity or existing literal.</param>
+    /// <returns>Configured language value.</returns>
+    private static string Localized(string value)
+    {
+        return int.TryParse(value, out int id) ? Config.Excel.propLanguageById(id) : value;
+    }
+
+    /// <summary>Opens the language explanation at the actual visible word without moving either scroll.</summary>
+    /// <param name="href">Original anchor key.</param>
+    /// <param name="point">Clicked glyph in screen coordinates.</param>
+    private void ShowDescriptionLink(string href, Vector2 point)
+    {
+        if (!vm.BubbleVisible || vm.LinkVisible)
+            return;
+
+        var row = Config.Excel.heroDescriptionLinkConfig.Values.FirstOrDefault(item => item.Href == href);
+        if (row == null)
+            return;
+
+        var viewport = (RectTransform)linkBubble.parent;
+        var canvas = viewport.GetComponentInParent<Canvas>();
+        var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(viewport, point, camera, out Vector2 local))
+            return;
+
+        vm.LinkDescription = Localized(row.Description);
+        vm.LinkVisible = true;
+        PlaceBubble(linkBubble, linkArrow, local,
+            local.y + linkBubble.rect.height + linkArrow.rect.height <= viewport.rect.yMax);
+    }
+
+    /// <summary>Dismisses only the topmost explanation or skill detail.</summary>
+    /// <returns>Whether the click dismissed a detail.</returns>
+    private bool HideBubble()
+    {
+        if (vm.LinkVisible)
+            vm.LinkVisible = false;
+        else if (vm.BubbleVisible)
+            vm.BubbleVisible = false;
+        else
+            return false;
+
+        return true;
+    }
+
+    /// <summary>Places each original arrow against the actual target in its own overlay.</summary>
+    /// <param name="panel">Centered bubble.</param>
+    /// <param name="arrow">Authored pointer.</param>
+    /// <param name="point">Anchor in the overlay viewport.</param>
+    /// <param name="above">Whether the bubble goes above the anchor.</param>
+    private static void PlaceBubble(RectTransform panel, RectTransform arrow, Vector2 point, bool above)
+    {
+        var viewport = (RectTransform)panel.parent;
+        float halfWidth = panel.rect.width * .5f;
+        float halfHeight = panel.rect.height * .5f;
+        float x = Mathf.Clamp(point.x, viewport.rect.xMin + halfWidth, viewport.rect.xMax - halfWidth);
+        float y = point.y + (above ? 1 : -1) * (arrow.rect.height + halfHeight);
+        panel.localPosition = new Vector3(x, Mathf.Clamp(y, viewport.rect.yMin + halfHeight,
+            viewport.rect.yMax - halfHeight), 0);
+        arrow.anchoredPosition = new Vector2(point.x - x, above ? -halfHeight : halfHeight);
+        arrow.localEulerAngles = new Vector3(0, 0, above ? 0 : 180);
+    }
+
     /// <summary>Projects only the three actual source identities without generating a replacement pool.</summary>
     /// <param name="identities">Current or paid-result frozen candidate identities.</param>
     /// <param name="saved">Detached authoritative result and ownership.</param>
@@ -452,6 +727,10 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
     private void SetCandidates(int[] identities, HomeVillageSave saved, RecruitEntity recruit,
         Config.RecruitStep step, bool result)
     {
+        if (candidateRequest != null && (result || !displayedCandidates.SequenceEqual(identities)))
+            ClosePopup();
+
+        displayedCandidates = identities;
         calling.SetCandidates(identities, portraitIds, revealSizes);
         vm.FirstCandidateVisible = identities.Length > 0;
         vm.SecondCandidateVisible = identities.Length > 1;

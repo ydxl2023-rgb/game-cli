@@ -171,6 +171,7 @@ public static class MiniwowForgeCatalogSetup
         var block = supply.gameObject.AddComponent<Image>();
         block.color = new Color(0, 0, 0, .6f);
         var panel = Panel(supply, "Quote", 610, 430, "common_bg_9");
+        MiniwowBlacksmithConfirmationSetup.AddQuoteTitle(panel);
         Label(panel, "SupplyLabel", 33, 45, 544, 220, 26, "", true);
         Action(panel, "SupplyCancel", "SupplyCancelName", 42, 298, 240, 91, "common_button_2");
         Action(panel, "SupplyConfirm", "SupplyConfirmName", 328, 298, 240, 91, "common_button_3");

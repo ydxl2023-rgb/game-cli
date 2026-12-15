@@ -390,7 +390,6 @@ public sealed class RecruitSystem : RuntimeSystem
             && home.village.CaptureActivity().recruit.regularCount > 0)
         {
             OpenCall(step);
-            CompleteNavigation(true);
 
             return;
         }
@@ -587,34 +586,42 @@ public sealed class RecruitSystem : RuntimeSystem
     /// <param name="step">Source-backed normal recruitment definition.</param>
     private void OpenCall(Config.RecruitStep step)
     {
-        if (!IsActive())
+        if (!IsActive() || openingStep != null)
             return;
 
+        openingStep = step;
         var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
         recruit.Select(step);
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         home.village.PrepareRecruitPool(recruit, step, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
-        XPluginUtility.FireEvent(new HomeFacilityPresentationChanged {
-            systemId = 10010,
-            visible = true,
-            hideMainUI = true
-        });
         UISystem.GetSingleton().OpenWidget<UIRecruitCall>(OnCallOpened);
-    }
 
-    /// <summary>Initializes the original call page only after its Widget and VM are ready.</summary>
-    /// <param name="widget">Loaded call page.</param>
-    private void OnCallOpened(UIRecruitCall widget)
-    {
-        if (widget)
+        /// <summary>Transfer the Home camera and HUD only when the selected page can render.</summary>
+        /// <param name="widget">Loaded call page or a failed resource request.</param>
+        void OnCallOpened(UIRecruitCall widget)
         {
-            var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-            var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
-            widget.Invalidate(home.village, recruit, Config.Excel.recruitStepConfig[recruit.selectedStep],
-                home.Snapshot().profile.gem);
+            if (!ReferenceEquals(openingStep, step))
+                return;
+
+            openingStep = null;
+            if (!widget)
+            {
+                CloseRecruit();
+                CompleteNavigation(false);
+
+                return;
+            }
+
+            widget.Invalidate(home.village, recruit, step, home.Snapshot().profile.gem);
             var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
             widget.InvalidateTask(tasks);
+            XPluginUtility.FireEvent(new HomeFacilityPresentationChanged {
+                systemId = 10010,
+                visible = true,
+                hideMainUI = true
+            });
             ShowCallHeroReward(widget);
+            CompleteNavigation(true);
         }
     }
 

@@ -634,8 +634,11 @@ public sealed partial class BlacksmithEntity : XEntity
                 return ReservePurchase(next);
             case BlacksmithAction.Collect:
                 next.items.TryGetValue(setting.RepairCurrencyID, out long current);
-                next.items[setting.RepairCurrencyID] = checked(current + next.blacksmith.Income(buildingId));
+                long income = next.blacksmith.Income(buildingId);
+                next.items[setting.RepairCurrencyID] = checked(current + income);
                 next.blacksmith.SetIncome(buildingId, 0);
+                if (income > 0)
+                    next.ObserveDaily(Config.ETaskConditionType.ReceiveBuildingGold, buildingId);
 
                 return 0;
             default:

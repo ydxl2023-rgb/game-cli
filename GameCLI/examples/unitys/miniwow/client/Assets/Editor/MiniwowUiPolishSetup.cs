@@ -12,6 +12,27 @@ public static class MiniwowUiPolishSetup
     /// <summary>Explicit editor authoring request path.</summary>
     private const string requestPath = "../tools/ui-polish/bind.request";
 
+    /// <summary>Explicit post-import review of all original sliced backgrounds.</summary>
+    private const string sliceRequest = "Library/GameCLI/Quality/slices-request.txt";
+
+    /// <summary>Isolated requests for the five reviewed sprite importers.</summary>
+    private const string borderRequest = "Library/GameCLI/Quality/borders-request.txt";
+
+    /// <summary>Readback of importer and native sprite borders.</summary>
+    private const string borderResult = "Library/GameCLI/Quality/borders-result.json";
+
+    /// <summary>Explicit edit-mode request for the common detail pointers.</summary>
+    private const string arrowRequest = "Library/GameCLI/Quality/arrows-request.txt";
+
+    /// <summary>Only these five manifest entries have confirmed missing source borders.</summary>
+    private static readonly string[] reviewedPaths = {
+        "Assets/Data/Widgets/Hospital/Resources/common_bg_13_2.png",
+        "Assets/Data/Widgets/Hospital/Resources/common_bg_6_6.png",
+        "Assets/Data/Widgets/Hospital/Resources/common_bg_5.png",
+        "Assets/Data/Widgets/Blacksmith/Images/common_bg_11.png",
+        "Assets/Data/Widgets/Blacksmith/Images/common_bg_6.png"
+    };
+
     /// <summary>Registers edit-mode authoring only for an explicit request.</summary>
     static MiniwowUiPolishSetup()
     {
@@ -389,8 +410,35 @@ public static class MiniwowUiPolishSetup
     /// <summary>Preserves gameplay prefab references while restoring original Home icon art.</summary>
     private static void Poll()
     {
-        if (!File.Exists(requestPath) || EditorApplication.isCompiling || EditorApplication.isUpdating
+        if (EditorApplication.isCompiling || EditorApplication.isUpdating
             || EditorApplication.isPlayingOrWillChangePlaymode)
+            return;
+
+        if (MiniwowEquipmentSetup.ReviewFeedback())
+            return;
+
+        if (File.Exists(arrowRequest))
+        {
+            ReviewArrows();
+
+            return;
+        }
+
+        if (File.Exists(sliceRequest))
+        {
+            ReviewSlices();
+
+            return;
+        }
+
+        if (File.Exists(borderRequest))
+        {
+            ReviewBorders();
+
+            return;
+        }
+
+        if (!File.Exists(requestPath))
             return;
 
         File.Delete(requestPath);
@@ -407,6 +455,252 @@ public static class MiniwowUiPolishSetup
                 new JObject { ["ok"] = false, ["error"] = exception.ToString() }.ToString());
             Debug.LogException(exception);
         }
+    }
+
+    /// <summary>Mirrors the source image around the authored pivot before runtime up/down rotation.</summary>
+    /// <param name="arrow">Original 40 by 22 pointer at the product scale.</param>
+    internal static void SetPreviewArrow(RectTransform arrow)
+    {
+        arrow.pivot = ArrowPivot(arrow.name);
+        arrow.localScale = new Vector3(1, -1, 1);
+    }
+
+    /// <summary>Converts the source's top-origin pivot accounting for the vertical geometry mirror.</summary>
+    /// <param name="name">Authored pointer role.</param>
+    /// <returns>Local pivot before mirroring.</returns>
+    private static Vector2 ArrowPivot(string name)
+    {
+        return new Vector2(.5f, name == "linkArrow" || name == "statArrow" ? .24f : .2f);
+    }
+
+    /// <summary>Checks the complete allowlist before saving any changed detail pointers.</summary>
+    private static void ReviewArrows()
+    {
+        string mode = File.ReadAllText(arrowRequest).Trim();
+        File.Delete(arrowRequest);
+        var rows = new JArray();
+        var result = new JObject { ["mode"] = mode, ["ok"] = false, ["rows"] = rows };
+        try
+        {
+            MiniwowAndroidBuildSetup.RequireIdentity();
+            if (mode != "preview" && mode != "apply" && mode != "verify")
+                throw new InvalidDataException(mode);
+
+            var targets = new[]
+            {
+                ("Task/UIChapterTask", 2), ("Recruit/UIRecruitCall", 1), ("DailyTask/UIDailyTask", 1),
+                ("Hospital/UIHospitalMaterialBubble", 1), ("Hero/UIHero", 4),
+                ("FirstRecharge/UIFirstRecharge", 5), ("GrowthTrial/UIGrowthTrial", 5),
+                ("SevenDaySign/UISevenDaySign", 5)
+            };
+            foreach (var (asset, count) in targets)
+            {
+                string path = "Assets/Data/Widgets/" + asset + ".prefab";
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                var arrows = PreviewArrows(prefab, count);
+                foreach (var arrow in arrows)
+                    rows.Add(new JObject
+                    {
+                        ["path"] = path, ["node"] = arrow.name, ["parent"] = arrow.parent.name,
+                        ["pivotY"] = arrow.pivot.y, ["scaleY"] = arrow.localScale.y,
+                        ["expectedPivotY"] = ArrowPivot(arrow.name).y, ["matched"] = MatchesArrow(arrow)
+                    });
+            }
+
+            result["before"] = rows.Count(row => !(bool)row["matched"]);
+            int remaining = 0;
+            foreach (var (asset, count) in targets)
+            {
+                string path = "Assets/Data/Widgets/" + asset + ".prefab";
+                if (mode == "apply" && rows.Any(row => (string)row["path"] == path && !(bool)row["matched"]))
+                {
+                    var root = PrefabUtility.LoadPrefabContents(path);
+                    try
+                    {
+                        foreach (var arrow in PreviewArrows(root, count))
+                            if (!MatchesArrow(arrow))
+                                SetPreviewArrow(arrow);
+
+                        if (!PrefabUtility.SaveAsPrefabAsset(root, path))
+                            throw new InvalidDataException(path);
+                    }
+                    finally
+                    {
+                        PrefabUtility.UnloadPrefabContents(root);
+                    }
+                }
+
+                var saved = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                remaining += PreviewArrows(saved, count).Count(arrow => !MatchesArrow(arrow));
+            }
+
+            result["after"] = remaining;
+            result["ok"] = mode == "preview" ? remaining == (int)result["before"] : remaining == 0;
+        }
+        catch (System.Exception error)
+        {
+            result["error"] = error.ToString();
+        }
+
+        File.WriteAllText("Library/GameCLI/Quality/arrows-result.json", result.ToString());
+    }
+
+    /// <summary>Limits native edits to the known source image, size and immediate parent roles.</summary>
+    /// <param name="root">Existing Widget prefab or its editable contents.</param>
+    /// <param name="count">Expected number of distinct pointer roles.</param>
+    /// <returns>Validated original pointers.</returns>
+    private static RectTransform[] PreviewArrows(GameObject root, int count)
+    {
+        var arrows = root.GetComponentsInChildren<Image>(true)
+            .Where(image => image.sprite && image.sprite.name == "common_bg_13_3")
+            .Select(image => image.rectTransform)
+            .Where(arrow => root.name != "UIRecruitCall" || arrow.name == "heroArrow").ToArray();
+        if (arrows.Length != count || arrows.Select(arrow => arrow.name).Distinct().Count() != count)
+            throw new InvalidDataException(root.name);
+
+        foreach (var arrow in arrows)
+        {
+            string role = arrow.parent.name + "/" + arrow.name;
+            if (arrow.sizeDelta != new Vector2(60, 33)
+                || (role != "HeroVisible/heroArrow" && role != "ItemVisible/itemArrow"
+                    && role != "SkillBubbleVisible/skillArrow" && role != "LanguageExplanation/linkArrow"
+                    && role != "StatBubbleVisible/statArrow" && role != "IngredientPanel/Arrow"
+                    && role != "ItemBubble/Arrow" && role != "Panel/Arrow"))
+                throw new InvalidDataException(root.name + "/" + role);
+        }
+
+        return arrows;
+    }
+
+    /// <summary>Checks the two source properties restored by the native pass.</summary>
+    /// <param name="arrow">Validated detail pointer.</param>
+    /// <returns>Whether both source properties match.</returns>
+    private static bool MatchesArrow(RectTransform arrow)
+    {
+        return arrow.pivot == ArrowPivot(arrow.name) && arrow.localScale == new Vector3(1, -1, 1);
+    }
+
+    /// <summary>Applies original scale grids to existing instances after import or regeneration.</summary>
+    private static void ReviewSlices()
+    {
+        string mode = File.ReadAllText(sliceRequest).Trim();
+        File.Delete(sliceRequest);
+        var result = new JObject { ["mode"] = mode, ["ok"] = false };
+        try
+        {
+            MiniwowAndroidBuildSetup.RequireIdentity();
+            if (mode != "preview" && mode != "apply" && mode != "verify")
+                throw new InvalidDataException(mode);
+
+            var source = JArray.Parse(File.ReadAllText("../tools/ui-polish/slice-borders.json"));
+            var borders = source.ToDictionary(row => (string)row["path"], row => row["border"]);
+            var changes = new JArray();
+            result["changes"] = changes;
+            var roots = new[] { "Assets/Data/Widgets" };
+            foreach (var guid in AssetDatabase.FindAssets("t:Prefab", roots))
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guid);
+                var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                if (!prefab || !prefab.GetComponentsInChildren<Image>(true).Any(NeedsSlice))
+                    continue;
+
+                var root = PrefabUtility.LoadPrefabContents(path);
+                try
+                {
+                    foreach (var image in root.GetComponentsInChildren<Image>(true).Where(NeedsSlice))
+                    {
+                        string asset = AssetDatabase.GetAssetPath(image.sprite);
+                        var border = borders[asset];
+                        if (image.sprite.border != new Vector4((float)border[0], (float)border[1],
+                            (float)border[2], (float)border[3]))
+                            throw new InvalidDataException(asset);
+
+                        changes.Add(new JObject { ["prefab"] = path, ["node"] = image.name, ["sprite"] = asset });
+                        image.type = Image.Type.Sliced;
+                        image.pixelsPerUnitMultiplier = 2f / 3f;
+                    }
+
+                    if (mode == "apply" && !PrefabUtility.SaveAsPrefabAsset(root, path))
+                        throw new InvalidDataException(path);
+                }
+                finally
+                {
+                    PrefabUtility.UnloadPrefabContents(root);
+                }
+            }
+
+            result["ok"] = mode != "verify" || changes.Count == 0;
+
+            bool NeedsSlice(Image image)
+            {
+                return image.type == Image.Type.Simple && image.sprite && image.sprite.border != Vector4.zero
+                    && borders.ContainsKey(AssetDatabase.GetAssetPath(image.sprite));
+            }
+        }
+        catch (System.Exception error)
+        {
+            result["error"] = error.ToString();
+        }
+
+        File.WriteAllText("Library/GameCLI/Quality/slices-result.json", result.ToString());
+    }
+
+    /// <summary>Previews, restores or verifies the selected imports without running full Home authoring.</summary>
+    private static void ReviewBorders()
+    {
+        string mode = File.ReadAllText(borderRequest).Trim();
+        File.Delete(borderRequest);
+        var result = new JObject { ["mode"] = mode, ["ok"] = false };
+        try
+        {
+            MiniwowAndroidBuildSetup.RequireIdentity();
+            if (mode != "preview" && mode != "apply" && mode != "verify")
+                throw new InvalidDataException("Expected preview, apply or verify.");
+
+            var rows = JArray.Parse(File.ReadAllText("../tools/ui-polish/slice-borders.json"));
+            var selected = reviewedPaths.Select(path => rows.Single(row => (string)row["path"] == path)).ToArray();
+            var details = new JArray();
+            result["sprites"] = details;
+            int changed = 0;
+            foreach (var row in selected)
+            {
+                string path = (string)row["path"];
+                var importer = AssetImporter.GetAtPath(path) as TextureImporter;
+                if (!importer || importer.textureType != TextureImporterType.Sprite
+                    || importer.spriteImportMode != SpriteImportMode.Single)
+                    throw new InvalidDataException(path);
+
+                var border = row["border"];
+                var expected = new Vector4((float)border[0], (float)border[1], (float)border[2], (float)border[3]);
+                var before = importer.spriteBorder;
+                if (mode == "apply" && before != expected)
+                {
+                    importer.spriteBorder = expected;
+                    importer.SaveAndReimport();
+                    importer = (TextureImporter)AssetImporter.GetAtPath(path);
+                    changed++;
+                }
+
+                var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+                bool matched = sprite && sprite.border == expected && importer.spriteBorder == expected;
+                details.Add(new JObject {
+                    ["path"] = path, ["guid"] = AssetDatabase.AssetPathToGUID(path),
+                    ["before"] = new JArray(before.x, before.y, before.z, before.w),
+                    ["expected"] = border, ["matched"] = matched
+                });
+                if (mode != "preview" && !matched)
+                    throw new InvalidDataException("Border readback failed for " + path);
+            }
+
+            result["changed"] = changed;
+            result["ok"] = true;
+        }
+        catch (System.Exception error)
+        {
+            result["error"] = error.ToString();
+        }
+
+        File.WriteAllText(borderResult, result.ToString());
     }
 
     /// <summary>Imports the original FGUI nine-slice rectangles for newly restored images.</summary>

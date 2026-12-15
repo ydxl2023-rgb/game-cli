@@ -55,6 +55,12 @@ namespace Config
         public string Description { get; private set; }
 
         /// <summary>
+        /// Quality
+        /// </summary>
+        [JsonProperty]
+        public int Quality { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (HeroAbility exists)

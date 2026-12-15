@@ -13,6 +13,27 @@ public sealed class UIGrowthTrialRow : UIWidget<VMGrowthTrialRow>
     [SerializeField]
     private RectTransform content;
 
+    /// <summary>Fits the bag between the live reward strip and the shared progress and action column.</summary>
+    /// <param name="bag">Original centered bag in the safe canvas.</param>
+    /// <param name="viewport">Clipped task area below the tab controls.</param>
+    /// <returns>Flight destination in world coordinates, preserved across the immediate row reorder.</returns>
+    public Vector3 BagDestination(RectTransform bag, RectTransform viewport)
+    {
+        var action = (RectTransform)guide.transform;
+        var last = (RectTransform)content.GetChild(vm.Rewards.Count - 1);
+        float left = last.TransformPoint(last.rect.max).x;
+        float right = action.TransformPoint(action.rect.min).x;
+        var center = bag.position;
+        var half = bag.TransformVector(bag.rect.size * .5f);
+        if (center.x + half.x > right && right - left >= half.x * 2)
+            center.x = (left + right) * .5f;
+
+        center.y = Mathf.Clamp(center.y, viewport.TransformPoint(viewport.rect.min).y + half.y,
+            viewport.TransformPoint(viewport.rect.max).y - half.y);
+
+        return center;
+    }
+
     /// <summary>Releases old guide registration immediately, before deferred destruction.</summary>
     /// <param name="refVM">Row being returned.</param>
     public override void Unref(VM refVM)

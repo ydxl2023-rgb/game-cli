@@ -239,6 +239,10 @@ public sealed class UIGrowthTrial : UIWidget<VMGrowthTrial>
     [SerializeField]
     private RectTransform skillBubble;
 
+    /// <summary>Original quality gear of the displayed skill name.</summary>
+    [SerializeField]
+    private HeroSkillTitle skillTitle;
+
     /// <summary>Hero skill pointer.</summary>
     [SerializeField]
     private RectTransform skillArrow;
@@ -373,10 +377,11 @@ public sealed class UIGrowthTrial : UIWidget<VMGrowthTrial>
             if (!row.vm || row.vm.taskId != taskId)
                 continue;
 
+            var destination = row.BagDestination((RectTransform)bag.transform, tasks.viewport);
             for (int i = 0; i < row.vm.Rewards.Count; i++)
             {
                 row.Images(i, out var icon, out var frame);
-                StartCoroutine(MoveReward(icon, frame, i == 0));
+                StartCoroutine(MoveReward(icon, frame, i == 0, destination));
             }
         }
     }
@@ -764,8 +769,9 @@ public sealed class UIGrowthTrial : UIWidget<VMGrowthTrial>
     /// <param name="source">Live reward image.</param>
     /// <param name="frame">Original quality plate.</param>
     /// <param name="points">Score target instead of bag.</param>
+    /// <param name="destination">Bag center sampled before sorting the delivered row.</param>
     /// <returns>Quartic flight and bag impact.</returns>
-    private IEnumerator MoveReward(Image source, Image frame, bool points)
+    private IEnumerator MoveReward(Image source, Image frame, bool points, Vector3 destination)
     {
         var flight = Instantiate(source, bag.transform.parent);
         flight.raycastTarget = false;
@@ -776,19 +782,25 @@ public sealed class UIGrowthTrial : UIWidget<VMGrowthTrial>
         rect.sizeDelta = frame.rectTransform.rect.size;
         var icon = Instantiate(source, rect);
         icon.raycastTarget = false;
+        icon.rectTransform.anchorMin = icon.rectTransform.anchorMax = icon.rectTransform.pivot = Vector2.one * .5f;
         icon.rectTransform.anchoredPosition = Vector2.zero;
         var target = points ? null : Instantiate(bag, bag.transform.parent);
         if (target)
+        {
+            target.transform.position = destination;
             target.gameObject.SetActive(true);
+        }
 
-        var origin = source.rectTransform.TransformPoint(source.rectTransform.rect.center);
+        var origin = frame.rectTransform.TransformPoint(frame.rectTransform.rect.center);
+        var unit = rect.parent.InverseTransformVector(frame.rectTransform.TransformVector(Vector3.right));
+        float startScale = unit.magnitude;
         var end = points ? scoreTarget.position : target.transform.position;
         float elapsed = 0;
         while (elapsed < .6f)
         {
             float t = Mathf.Pow(elapsed / .6f, 4);
             rect.position = Vector3.Lerp(origin, end, t);
-            rect.localScale = Vector3.one * Mathf.Lerp(1, points ? .3f : 0, t);
+            rect.localScale = Vector3.one * Mathf.Lerp(startScale, points ? .3f : 0, t);
             if (target)
                 target.alpha = Mathf.Clamp01(elapsed / .2f);
 
@@ -800,6 +812,7 @@ public sealed class UIGrowthTrial : UIWidget<VMGrowthTrial>
         if (points)
             yield break;
         bagEffect.SetActive(false);
+        bagEffect.transform.position = target.transform.position;
         bagEffect.SetActive(true);
         elapsed = 0;
         while (elapsed < .4f)
@@ -958,6 +971,7 @@ public sealed class UIGrowthTrial : UIWidget<VMGrowthTrial>
             .OrderBy(item => item.Level).ToArray();
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         int star = home.village.Snapshot().growth.TryGetValue(id, out var progress) ? progress.star : 0;
+        skillTitle.SetQuality(skill.Quality);
         vm.BubbleName = Localized(skill.Name);
         vm.BubbleIcon = skill.Icon;
         vm.BubbleLevel = string.Format(CommonText.Get(Excel.TEXT_HERO_PAGE_SKILL_LEVEL), skill.Level);
@@ -1011,13 +1025,14 @@ public sealed class UIGrowthTrial : UIWidget<VMGrowthTrial>
         float half = panel.rect.width * .5f;
         float rise = panel.rect.height * .5f;
         float x = Mathf.Clamp(local.x, frame.rect.xMin + half + 8f, frame.rect.xMax - half - 8f);
-        bool above = local.y + rise * 2f + 24f <= frame.rect.yMax;
-        float y = Mathf.Clamp(local.y + (above ? rise + 24f : -rise - 24f),
+        float distance = rise + arrow.rect.height;
+        bool above = local.y + rise + distance <= frame.rect.yMax;
+        float y = Mathf.Clamp(local.y + (above ? distance : -distance),
             frame.rect.yMin + rise + 8f, frame.rect.yMax - rise - 8f);
         panel.anchoredPosition = new Vector2(x, y);
         arrow.anchoredPosition = new Vector2(Mathf.Clamp(local.x - x, 35f - half, half - 35f),
-            above ? -rise - 6f : rise + 6f);
-        arrow.localScale = new Vector3(1, above ? 1 : -1, 1);
+            above ? -rise : rise);
+        arrow.localEulerAngles = new Vector3(0, 0, above ? 0 : 180);
     }
 
     /// <summary>Looks up the original href as a language key and anchors its explanation at the clicked word.</summary>

@@ -36,6 +36,19 @@ public sealed class UIDailyTask : UIWidget<VMDailyTask>
     [SerializeField]
     private GrowthPopupBackdrop backdrop;
 
+    /// <summary>Daily dismissal label excluded from the nested reward screenshot.</summary>
+    [SerializeField]
+    private Text closeHint;
+
+    /// <summary>Ownership spans both loading and active display of the shared reward.</summary>
+    private bool rewardReserved;
+
+    /// <summary>Only the current preview may bind after its sprites arrive.</summary>
+    private Action pendingPreview;
+
+    /// <summary>Suppresses repeated presses on the same pending target.</summary>
+    private Button previewTarget;
+
     /// <summary>Original progress fill.</summary>
     [SerializeField]
     private Image fill;
@@ -90,7 +103,14 @@ public sealed class UIDailyTask : UIWidget<VMDailyTask>
 
     /// <summary>Reserves the shared popup while this page's grant is loading or visible.</summary>
     public bool ownsReward
-    { get; internal set; }
+    {
+        get { return rewardReserved; }
+        internal set
+        {
+            rewardReserved = value;
+            closeHint.enabled = !value;
+        }
+    }
 
     /// <summary>Tests actual captured presentation.</summary>
     /// <returns>Whether a visible populated page can accept requests.</returns>
@@ -150,7 +170,7 @@ public sealed class UIDailyTask : UIWidget<VMDailyTask>
         int item = Excel.dailyStageConfig[stages[0]].ItemID;
         long score = village.Count(item);
         vm.Score = score.ToString();
-        vm.ScoreClick = button => ShowItem(item, button);
+        vm.ScoreClick = button => PreparePreview(button, new[] { item }, () => ShowItem(item, button));
         fill.fillAmount = Mathf.Clamp01((float)score / Excel.dailyStageConfig[stages.Last()].Threshold);
         for (int i = 0; i < boxes.Length; i++)
         {
@@ -170,14 +190,16 @@ public sealed class UIDailyTask : UIWidget<VMDailyTask>
             var rect = (RectTransform)button.transform;
             rect.sizeDelta = new Vector2(284, 260) * (big ? .45f : .375f);
             rect.anchoredPosition = new Vector2(135 + 488 / stages.Count * (i + 1) - 66, big ? -449 : -446) * 1.5f;
-            thresholds[i].text = stage.Threshold.ToString();
+            var threshold = thresholds[i];
+            threshold.text = stage.Threshold.ToString();
 
             button.onClick.AddListener(() =>
             {
                 if (available)
                     Send(new ReqDailyClaim { stage = stage.ID });
                 else
-                    ShowStage(stage, button);
+                    PreparePreview(button, stage.Rewards.Select(reward => reward.Id),
+                        () => ShowStage(stage, button, threshold.rectTransform));
             });
         }
 
@@ -203,7 +225,8 @@ public sealed class UIDailyTask : UIWidget<VMDailyTask>
             {
                 var slot = UIChapterTaskReward.Create(reward);
                 slot.InspectVisible = true;
-                slot.InspectClick = button => ShowItem(reward.Id, button);
+                slot.InspectClick = button => PreparePreview(button, new[] { reward.Id },
+                    () => ShowItem(reward.Id, button));
                 row.Rewards.Add(slot);
             }
 
@@ -226,6 +249,8 @@ public sealed class UIDailyTask : UIWidget<VMDailyTask>
     /// <summary>Dismisses the preview and releases nested bindings.</summary>
     private void HidePreview()
     {
+        pendingPreview = null;
+        previewTarget = null;
         foreach (var widget in preview)
         {
             if (widget.vm)
@@ -239,18 +264,52 @@ public sealed class UIDailyTask : UIWidget<VMDailyTask>
         dismiss.gameObject.SetActive(false);
     }
 
-    /// <summary>Displays the selected original item description.</summary>
-    /// <param name="id">Inventory identity.</param>
-    /// <returns>Whether the description opened.</returns>
-    /// <param name="button">Clicked item.</param>
-    private bool ShowItem(int id, Button button)
+    /// <summary>Uses the current item or chest's exact display rows before showing the bubble.</summary>
+    /// <param name="button">Live button in the current daily period.</param>
+    /// <param name="items">Identities displayed together.</param>
+    /// <param name="show">Original placement and binding for this selection.</param>
+    /// <returns>Whether the selection was accepted.</returns>
+    private bool PreparePreview(Button button, System.Collections.Generic.IEnumerable<int> items, Action show)
     {
-        var item = Excel.taskRewardDisplayConfig[id];
-        dismiss.gameObject.SetActive(true);
-        var home = Oathx.Entity.XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        if (!home)
+        if (ownsReward || previewTarget == button || day != HomeVillageSave.dailyDay)
             return false;
 
+        HidePreview();
+        previewTarget = button;
+        pendingPreview = show;
+        var paths = items.Select(id => Excel.taskRewardDisplayConfig[id])
+            .SelectMany(item => new[] { item.IconPath, item.QualityFramePath })
+            .Where(path => !string.IsNullOrEmpty(path));
+        WidgetSpritePath.Prepare(paths, OnPrepared);
+
+        return true;
+
+        /// <summary>Discards completions after a close, new selection or period refresh.</summary>
+        /// <param name="loaded">Whether all requested images can bind synchronously.</param>
+        void OnPrepared(bool loaded)
+        {
+            if (!ReferenceEquals(pendingPreview, show))
+                return;
+
+            pendingPreview = null;
+            previewTarget = null;
+            if (loaded && this && vm && isActiveAndEnabled && button && button.isActiveAndEnabled
+                && !ownsReward && day == HomeVillageSave.dailyDay)
+                show();
+        }
+    }
+
+    /// <summary>Displays the selected original item description.</summary>
+    /// <param name="id">Inventory identity.</param>
+    /// <param name="button">Clicked item.</param>
+    private void ShowItem(int id, Button button)
+    {
+        var item = Excel.taskRewardDisplayConfig[id];
+        var home = Oathx.Entity.XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (!home)
+            return;
+
+        dismiss.gameObject.SetActive(true);
         arrows[0].parent.gameObject.SetActive(true);
         arrows[1].parent.gameObject.SetActive(false);
         var icon = UIChapterTaskReward.Create(id, 1);
@@ -260,19 +319,36 @@ public sealed class UIDailyTask : UIWidget<VMDailyTask>
             + string.Format(CommonText.Get(Excel.TEXT_EXPLORE_ITEM_OWNED), home.village.Count(id));
         details[0].text = item.DescriptionTextID == 0 ? string.Empty : CommonText.Get(item.DescriptionTextID);
         UIChapterTask.PlacePreview(button, (RectTransform)arrows[0].parent, arrows[0]);
-
-        return true;
     }
 
     /// <summary>Displays the configured contents without receiving the box.</summary>
     /// <param name="stage">Pressed box.</param>
     /// <param name="button">Clicked chest.</param>
-    private void ShowStage(Config.DailyStage stage, Button button)
+    /// <param name="threshold">Visible score beneath this chest.</param>
+    private void ShowStage(Config.DailyStage stage, Button button, RectTransform threshold)
     {
         dismiss.gameObject.SetActive(true);
         arrows[0].parent.gameObject.SetActive(false);
         arrows[1].parent.gameObject.SetActive(true);
-        UIChapterTask.PlacePreview(button, (RectTransform)arrows[1].parent, arrows[1]);
+        var arrow = arrows[1];
+        var tip = (RectTransform)arrow.parent;
+        var viewport = (RectTransform)tip.parent;
+        UIChapterTask.PlacePreview(button, tip, arrow);
+        var position = tip.localPosition;
+        float margin = arrow.rect.width * .5f;
+        float inset = tip.rect.width * .5f + margin;
+        float center = Mathf.Clamp(position.x, viewport.rect.xMin + inset, viewport.rect.xMax - inset);
+        arrow.anchoredPosition += Vector2.right * (position.x - center);
+        position.x = center;
+        if (arrow.anchoredPosition.y > 0)
+        {
+            var bottom = threshold.TransformPoint(new Vector3(0, threshold.rect.yMin));
+            float clearance = viewport.InverseTransformPoint(bottom).y - arrow.rect.height;
+            position.y = Mathf.Clamp(clearance - tip.rect.height * .5f,
+                viewport.rect.yMin + tip.rect.height * .5f, position.y);
+        }
+
+        tip.localPosition = position;
         for (int i = 0; i < stage.Rewards.Count; i++)
         {
             var reward = stage.Rewards[i];

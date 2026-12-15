@@ -553,6 +553,9 @@ public static class GrowthTrialSetup
         Caption(action, "CommonItemJump", "jumpBtn");
         action.GetComponent<Text>().text = Local(18400027);
         jump.gameObject.SetActive(false);
+        var titleFields = new SerializedObject(widget);
+        MiniwowHeroPageSetup.BindSkillTitle(titleFields, nodes.Single(node => node.name == "SkillBubbleVisible"), true);
+        titleFields.ApplyModifiedPropertiesWithoutUndo();
         var skills = safe.Find("BubbleVisible");
         Set(widget, "descriptions", skills.GetComponentsInChildren<ScrollRect>(true));
         Set(widget, "links", skills.GetComponentsInChildren<HeroDescriptionText>(true));
@@ -735,6 +738,30 @@ public static class GrowthTrialSetup
         return scroll;
     }
 
+    /// <summary>Matches the original gray gear without disabling the explanation click.</summary>
+    /// <param name="button">Locked variant only.</param>
+    /// <param name="apply">Update an isolated prefab or a newly built control.</param>
+    /// <returns>Whether the artwork, outline and click surface match.</returns>
+    internal static bool LockAppearance(Button button, bool apply)
+    {
+        var material = AssetDatabase.LoadAssetAtPath<Material>("Assets/Data/Widgets/Explore/ExploreLevelGrayscale.mat");
+        if (!material || !material.shader || !material.HasProperty("_GrayPhase") || material.GetFloat("_GrayPhase") != 1)
+            throw new InvalidOperationException("Missing full grayscale UI material.");
+
+        var outline = button.GetComponentInChildren<Outline>(true);
+        if (apply)
+        {
+            button.image.color = Color.white;
+            button.image.material = material;
+            var stroke = outline.effectColor;
+            outline.effectColor = new Color(stroke.grayscale, stroke.grayscale, stroke.grayscale, stroke.a);
+        }
+
+        var color = outline.effectColor;
+        return button.image.material == material && button.image.color == Color.white
+            && color.r == color.g && color.g == color.b && button.image.raycastTarget && button.interactable;
+    }
+
     /// <summary>Build one reusable activity task and nested reward list.</summary>
     private static void Row(UIGrowthTrialRow widget)
     {
@@ -755,12 +782,11 @@ public static class GrowthTrialSetup
             string name = key == "GoBtn" ? "JumpVisible" : key == "LockBtn" ? "Locked" : "ReceiveVisible";
             var panel = Node(root, component, key, name);
             var button = Hit(Layer(panel, key), key == "GoBtn" ? "common_button_2" : "common_button_5");
-            if (key == "LockBtn")
-                button.image.color = Color.gray;
-
             var caption = Layer(button.transform, "ButtonTitle");
             Caption(caption, "CommonButtonBig", "title");
             caption.GetComponent<Text>().text = Local(key == "GoBtn" ? 18400027 : 18400026);
+            if (key == "LockBtn" && !LockAppearance(button, true))
+                throw new InvalidOperationException("Invalid growth trial lock button.");
             if (key == "GoBtn")
                 caption.GetComponent<Outline>().effectColor = new Color32(10, 74, 124, 255);
 
@@ -998,7 +1024,7 @@ public static class GrowthTrialSetup
     {
         var bag = Rect(safe, "BagImgCom", -110, -400, 82, 80);
         bag.anchorMin = bag.anchorMax = Vector2.right;
-        bag.pivot = Vector2.up;
+        bag.pivot = Vector2.one * .5f;
         bag.anchoredPosition = new Vector2(-110, 400) * unit;
         Paint(bag, "expl_button_6");
         Set(widget, "bag", bag.gameObject.AddComponent<CanvasGroup>());

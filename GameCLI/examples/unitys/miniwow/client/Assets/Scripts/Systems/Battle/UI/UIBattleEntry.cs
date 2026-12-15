@@ -80,6 +80,9 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
     [SerializeField]
     private BattleRandomMapCellView[] additionalEvents;
 
+    /// <summary>Clickable map faces in placement order, reused across animation frames.</summary>
+    private readonly List<Rect> occupiedFaces = new List<Rect>(5);
+
     /// <summary>Original button and modal page on the existing exploration map.</summary>
     [SerializeField]
     private BattleSearchView search;
@@ -584,10 +587,15 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
     /// <summary>Completes the initial boss reveal and preserves the task text-width relation.</summary>
     private void LateUpdate()
     {
-        float landscapeTop = mapRoster.LandscapeTop();
-        randomEventCell.ClearLandscape(landscapeTop);
+        var bounds = BattleRandomMapCellView.WorldBounds((RectTransform)transform);
+        bounds.yMin = Mathf.Max(bounds.yMin, mapRoster.LandscapeTop());
+        occupiedFaces.Clear();
+        mapRewards.ReservePreview(occupiedFaces);
+        if (fixedGuide.gameObject.activeInHierarchy)
+            occupiedFaces.Add(BattleRandomMapCellView.WorldBounds((RectTransform)fixedGuide.transform));
+        randomEventCell.Place(bounds, occupiedFaces);
         foreach (var cell in additionalEvents)
-            cell.ClearLandscape(landscapeTop);
+            cell.Place(bounds, occupiedFaces);
 
         if (revealStage && stageScroll.isActiveAndEnabled)
             RevealSelectedStage();

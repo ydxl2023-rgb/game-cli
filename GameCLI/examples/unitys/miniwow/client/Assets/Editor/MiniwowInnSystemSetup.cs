@@ -30,6 +30,9 @@ public static class MiniwowInnSystemSetup
     /// <summary>Original720-wide UI conversion to the established1080-wide canvas.</summary>
     private const float units = 1.5f;
 
+    /// <summary>MainPage draws BubbleLayer immediately before EntranceBubbleLayer.</summary>
+    private const int bubbleOrder = (int)WidgetLayer.background - 1;
+
     /// <summary>Original gold float animation identity.</summary>
     private const string incomeAnimation = "InnIncomeIn";
 
@@ -119,9 +122,9 @@ public static class MiniwowInnSystemSetup
             var speech = Template("OriginalInnChat", root, chat);
             Picture(speech, Child(chat, "BG"), "Assets/Data/Widgets/Opening/Story/common_bg_13.png");
             Picture(speech, Child(chat, "n32"), "Assets/Data/Widgets/Opening/Story/common_bg_13_1.png");
-            ConfigureChat(speech);
             var speechText = Caption(speech, Child(chat, "content"));
             var speechCaption = CaptionOwner(speech, speechText);
+            ConfigureChat(speech);
 
             var moneySource = Component(source, "MoneyFloatCom");
             var money = Template("OriginalInnIncome", root, moneySource);
@@ -182,17 +185,29 @@ public static class MiniwowInnSystemSetup
         }
     }
 
-    /// <summary>Previews, applies or verifies only the owned world-bubble canvas without rebuilding inn content.</summary>
+    /// <summary>Previews, applies or verifies one existing world-bubble canvas without rebuilding content.</summary>
     /// <param name="operation">Explicit world-layer-preview, world-layer-apply or world-layer-verify request.</param>
     /// <param name="expectedPlanSha256">Required immutable input identity for apply.</param>
-    /// <returns>Negative-before and actual saved/reloaded canvas, reference and screen-bound evidence.</returns>
-    public static string WorldLayer(string operation, string expectedPlanSha256 = null)
+    /// <param name="ownerType">Reviewed owner name, defaulting to the existing inn request.</param>
+    /// <returns>Saved and reloaded canvas, reference and screen-bound evidence.</returns>
+    public static string WorldLayer(string operation, string expectedPlanSha256 = null, string ownerType = null)
     {
-        return InspectWorldLayer<HomeInnWorldView>(operation, expectedPlanSha256);
+        switch (ownerType)
+        {
+            case null:
+            case nameof(HomeInnWorldView):
+                return InspectWorldLayer<HomeInnWorldView>(operation, expectedPlanSha256);
+            case nameof(HomeHospitalWorldView):
+                return InspectWorldLayer<HomeHospitalWorldView>(operation, expectedPlanSha256);
+            case nameof(HomeEquipmentPurchaseView):
+                return InspectWorldLayer<HomeEquipmentPurchaseView>(operation, expectedPlanSha256);
+            default:
+                throw new InvalidDataException("Unexpected Home bubble owner.");
+        }
     }
 
-    /// <summary>Uses the same native bubble layer and projection checks for both Home feedback owners.</summary>
-    /// <typeparam name="T">Scene-local owner with the shared speech, recovery and money bindings.</typeparam>
+    /// <summary>Uses the same native bubble layer and projection checks for each Home feedback owner.</summary>
+    /// <typeparam name="T">Scene-local owner of the world feedback templates.</typeparam>
     /// <param name="operation">Preview, apply or verify the existing owned projection.</param>
     /// <param name="expectedPlanSha256">Preview digest required for writes.</param>
     /// <returns>Identity, references, bounds and persisted native layer evidence.</returns>
@@ -250,6 +265,8 @@ public static class MiniwowInnSystemSetup
                 ["inputs"] = inputs,
                 ["sceneGUID"] = AssetDatabase.AssetPathToGUID(path),
                 ["before"] = before,
+                ["bubbleOrder"] = bubbleOrder,
+                ["entranceRuntimeOrder"] = (int)WidgetLayer.background,
                 ["headerRuntimeOrder"] = (int)WidgetLayer.center,
                 ["boundsContext"] = "Stopped Editor projection; active runtime geometry requires independent R"
             };
@@ -274,12 +291,13 @@ public static class MiniwowInnSystemSetup
             var after = WorldLayerSnapshot(view);
             var fields = new SerializedObject(view);
             var own = view.GetComponent<Canvas>();
-            var projection = fields.FindProperty("canvas").objectReferenceValue as Canvas;
+            var projection = view is HomeEquipmentPurchaseView
+                ? own : fields.FindProperty("canvas").objectReferenceValue as Canvas;
             var parent = view.transform.parent.GetComponentInParent<Canvas>();
-            if (!own || projection != own || !own.overrideSorting || own.sortingOrder != (int)WidgetLayer.background
+            if (!own || projection != own || !own.overrideSorting || own.sortingOrder != bubbleOrder
                 || own.sortingLayerID != parent.sortingLayerID || own.renderMode != parent.renderMode
-                || own.sortingOrder >= (int)WidgetLayer.center)
-                throw new InvalidDataException("The saved Home world canvas is not below the original Header layer.");
+                || own.sortingOrder >= (int)WidgetLayer.background)
+                throw new InvalidDataException("The saved Home world canvas must draw below EntranceBubbleLayer.");
             if (!JToken.DeepEquals(before["references"], after["references"])
                 || !JToken.DeepEquals(before["parentCanvas"], after["parentCanvas"])
                 || !JToken.DeepEquals(before["heroIds"], after["heroIds"])
@@ -453,7 +471,7 @@ public static class MiniwowInnSystemSetup
         return evidence.ToString();
     }
 
-    /// <summary>Maps only the owned BubbleLayer subtree below the Main Header while preserving its input parent.</summary>
+    /// <summary>Maps only the owned BubbleLayer subtree below the entrance buttons while preserving its input parent.</summary>
     /// <param name="view">Existing scene-local speech and original money presentation owner.</param>
     /// <param name="parent">Unchanged existing PlayerInputCanvas projection/input root.</param>
     internal static void ConfigureWorldLayer(MonoBehaviour view, Canvas parent)
@@ -467,7 +485,11 @@ public static class MiniwowInnSystemSetup
 
         canvas.overrideSorting = true;
         canvas.sortingLayerID = parent.sortingLayerID;
-        canvas.sortingOrder = (int)WidgetLayer.background;
+        canvas.sortingOrder = bubbleOrder;
+        // Purchase effects project directly into their overlay root without a separate camera binding.
+        if (view is HomeEquipmentPurchaseView)
+            return;
+
         var fields = new SerializedObject(view);
         Set(fields, "canvas", canvas);
         fields.ApplyModifiedPropertiesWithoutUndo();
@@ -482,6 +504,7 @@ public static class MiniwowInnSystemSetup
             || tip.GetComponent<Image>().sprite.name != "common_bg_13_1")
             throw new InvalidDataException("Expected the original Common/ChatCom geometry and unflipped sprite.");
 
+        BindWaitingArt(speech);
         speech.pivot = new Vector2(.52f, 0);
         tip.pivot = new Vector2(.5f, 1);
         tip.anchoredPosition = new Vector2(14 + 32 / 2, -50) * units;
@@ -952,6 +975,79 @@ public static class MiniwowInnSystemSetup
         return result.ToArray();
     }
 
+    /// <summary>Attaches only the two original waiting controls to the existing caption.</summary>
+    /// <param name="root">Verified hospital or inn chat root.</param>
+    private static void BindWaitingArt(RectTransform root)
+    {
+        var caption = root.GetComponent<HomeEquipmentPurchaseCaption>();
+        var background = (RectTransform)root.Find("BG");
+        var pointer = (RectTransform)root.Find("n32");
+        if (!caption || !background || !pointer || background.sizeDelta != new Vector2(267, 59) * units)
+            throw new InvalidDataException("Unexpected waiting art on " + root.name);
+
+        var fields = new SerializedObject(caption);
+        Set(fields, "waitingBackground", background);
+        Set(fields, "waitingPointer", pointer);
+        fields.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    /// <summary>Previews, binds and reopens exactly the two existing scene waiting templates.</summary>
+    /// <param name="operation">Stopped editor request.</param>
+    /// <param name="expected">Reviewed source scene digest for apply.</param>
+    /// <returns>Stable native references before and after the incremental change.</returns>
+    private static string WaitingLayout(string operation, string expected)
+    {
+        RequireStopped();
+        string path = AssetDatabase.GUIDToAssetPath("e16c68617223c404ca3f8004f6872337");
+        string sha = HashWorldLayer(File.ReadAllBytes(path));
+        if (BuildPipeline.isBuildingPlayer || UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path).isLoaded
+            || operation != "waiting-preview" && operation != "waiting-apply" && operation != "waiting-verify"
+            || operation == "waiting-apply" && expected != sha)
+            throw new InvalidOperationException("Requires the closed reviewed Home scene and a valid request.");
+
+        var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+        try
+        {
+            var roots = ChatRoots(scene);
+            if (scene.isDirty)
+                throw new InvalidOperationException("Home was dirty on open.");
+
+            var before = ChatSnapshot(roots);
+            foreach (var root in roots)
+                if (root.name == "OriginalHospitalChat" || root.name == "OriginalInnChat")
+                    BindWaitingArt(root);
+
+            var planned = ChatSnapshot(roots);
+            if (operation == "waiting-apply" && !JToken.DeepEquals(before, planned))
+            {
+                if (HashWorldLayer(File.ReadAllBytes(path)) != sha)
+                    throw new InvalidOperationException("Home changed during preparation.");
+
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene))
+                    throw new IOException("Could not save waiting bindings.");
+
+                EditorSceneManager.CloseScene(scene, true);
+                scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+            }
+
+            var persisted = operation == "waiting-apply" ? ChatSnapshot(ChatRoots(scene)) : before;
+            if (operation != "waiting-preview" && !JToken.DeepEquals(planned, persisted))
+                throw new InvalidDataException("Waiting references do not match the original.");
+
+            return new JObject {
+                ["ok"] = true, ["operation"] = operation, ["planSha256"] = sha, ["before"] = before,
+                ["planned"] = planned, ["persisted"] = persisted,
+                ["sceneSHA256"] = HashWorldLayer(File.ReadAllBytes(path))
+            }.ToString();
+        }
+        finally
+        {
+            if (scene.isLoaded)
+                EditorSceneManager.CloseScene(scene, true);
+        }
+    }
+
     /// <summary>Captures the actual mount and tip rectangles for preview and persisted verification.</summary>
     /// <param name="roots">Reviewed Home templates.</param>
     /// <returns>Stable scene object identities and the three authored properties.</returns>
@@ -970,6 +1066,15 @@ public static class MiniwowInnSystemSetup
                 continue;
 
             var row = snapshot[root.name];
+            if (root.name == "OriginalHospitalChat" || root.name == "OriginalInnChat")
+            {
+                var fields = new SerializedObject(root.GetComponent<HomeEquipmentPurchaseCaption>());
+                foreach (string key in new[] { "waitingBackground", "waitingPointer" })
+                {
+                    var value = fields.FindProperty(key).objectReferenceValue;
+                    row[key] = value ? GlobalObjectId.GetGlobalObjectIdSlow(value).targetObjectId.ToString() : "";
+                }
+            }
             row["tipId"] = GlobalObjectId.GetGlobalObjectIdSlow(tip).targetObjectId.ToString();
             row["tipPivot"] = new JArray(tip.pivot.x, tip.pivot.y);
             row["tipPosition"] = new JArray(tip.anchoredPosition.x, tip.anchoredPosition.y);
@@ -1192,7 +1297,8 @@ public static class MiniwowInnSystemSetup
         MaterialBounds(hint, new Rect(0, -65, 108, 62));
         MaterialBounds(background.rectTransform, new Rect(0, 0, 108, 54));
         background.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(folder + "common_bg_13_2.png");
-        background.type = Image.Type.Simple;
+        background.type = Image.Type.Sliced;
+        background.pixelsPerUnitMultiplier = 2f / 3f;
         background.raycastTarget = false;
         var tail = (RectTransform)hint.Find("MaterialTail");
         if (!tail)
@@ -1328,6 +1434,13 @@ public static class MiniwowInnSystemSetup
                 return;
             }
 
+            if (operation.StartsWith("waiting-", StringComparison.Ordinal))
+            {
+                File.WriteAllText(output, WaitingLayout(operation, (string)request["planSha256"]));
+
+                return;
+            }
+
             if (operation.StartsWith("speech-", StringComparison.Ordinal))
             {
                 File.WriteAllText(output, ChatLayout(operation, (string)request["planSha256"]));
@@ -1336,7 +1449,7 @@ public static class MiniwowInnSystemSetup
             }
 
             string result = operation.StartsWith("world-layer-", StringComparison.Ordinal)
-                ? WorldLayer(operation, (string)request["planSha256"])
+                ? WorldLayer(operation, (string)request["planSha256"], (string)request["ownerType"])
                 : operation == "page" ? InstallPage((bool)request["dryRun"]) : InstallWorld((bool)request["dryRun"]);
             File.WriteAllText(output, result);
         }
@@ -1362,7 +1475,8 @@ public static class MiniwowInnSystemSetup
         var fields = new SerializedObject(view);
         var parent = view.transform.parent.GetComponentInParent<Canvas>();
         var own = view.GetComponent<Canvas>();
-        var projection = fields.FindProperty("canvas").objectReferenceValue as Canvas;
+        bool purchase = view is HomeEquipmentPurchaseView;
+        var projection = purchase ? (own ? own : parent) : fields.FindProperty("canvas").objectReferenceValue as Canvas;
         var references = new JObject();
         var property = fields.GetIterator();
         while (property.NextVisible(true))
@@ -1372,15 +1486,18 @@ public static class MiniwowInnSystemSetup
                     ? GlobalObjectId.GetGlobalObjectIdSlow(property.objectReferenceValue).ToString() : null;
         }
 
-        var heroIds = fields.FindProperty("heroIds");
+        var heroIds = fields.FindProperty(purchase ? "resultHeroIds" : "heroIds");
         var ids = new JArray();
         for (int index = 0; index < heroIds.arraySize; index++)
             ids.Add(heroIds.GetArrayElementAtIndex(index).intValue);
 
         var bounds = new JObject { ["root"] = WorldLayerBounds((RectTransform)view.transform, projection) };
-        foreach (string name in new[] { "speechTemplate", "moneyTemplate", "recoveryTemplate" })
+        string[] templates = purchase
+            ? new[] { "attributesTemplate", "moneyTemplate", "resultTemplate", "coinTemplate" }
+            : new[] { "speechTemplate", "moneyTemplate", "recoveryTemplate" };
+        foreach (string name in templates)
         {
-            var caption = fields.FindProperty(name).objectReferenceValue as HomeEquipmentPurchaseCaption;
+            var caption = fields.FindProperty(name).objectReferenceValue as Component;
             bounds[name] = WorldLayerBounds((RectTransform)caption.transform, projection);
         }
 

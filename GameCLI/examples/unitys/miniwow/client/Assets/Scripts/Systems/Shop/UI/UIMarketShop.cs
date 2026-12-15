@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Linq;
-using Oathx.Bundle.Assets;
 using Oathx.Widget;
 using UnityEngine;
 using UnityEngine.UI;
@@ -30,17 +29,14 @@ public sealed class UIMarketShop : UIWidget<VMMarketShop>
     [SerializeField]
     private Image refreshBackground;
 
-    /// <summary>Tab currently requesting or displaying its component.</summary>
+    /// <summary>Tab currently displaying its component.</summary>
     private int tab;
 
-    /// <summary>Owns only the pending component callback during rapid tab switches.</summary>
-    private object pending;
+    /// <summary>Shared list template loaded once with the current catalog.</summary>
+    private GameObject template;
 
-    /// <summary>Component created from the current asynchronous request.</summary>
+    /// <summary>Component displaying the active tab.</summary>
     private UIMarketList page;
-
-    /// <summary>Latest projection while the body prefab is loading.</summary>
-    private VMMarketOffer[] waiting;
 
     /// <summary>Current confirmation transition, interruptible by cancellation.</summary>
     private Coroutine entrance;
@@ -51,7 +47,7 @@ public sealed class UIMarketShop : UIWidget<VMMarketShop>
     /// <param name="tasks">Claimed prerequisites.</param>
     public void Invalidate(ShopEntity shop, HomeVillageEntity inventory, TaskCollectionEntity tasks)
     {
-        if (!vm)
+        if (!vm || !template)
             return;
 
         var tabs = Config.Excel.shopShowConfig.Values.OrderBy(value => value.Order).ToArray();
@@ -107,10 +103,7 @@ public sealed class UIMarketShop : UIWidget<VMMarketShop>
                 shop.IsUnlocked(id, inventory, tasks), market, inventory)).ToArray();
         if (tab == show.ID)
         {
-            if (page)
-                page.Display(cards);
-            else
-                waiting = cards;
+            page.Display(cards);
 
             return;
         }
@@ -120,37 +113,17 @@ public sealed class UIMarketShop : UIWidget<VMMarketShop>
         vm.PromptPanel = false;
         vm.InfoPanel = false;
         tab = show.ID;
-        waiting = cards;
         pageHost.offsetMin = new Vector2(0f, (market ? 340f : 139f) * 1.5f);
-        var request = new object();
-        pending = request;
-
-        XRes.LoadAsync<GameObject>("Assets/Data/Widgets/Shop/UIMarketList.prefab", source =>
+        page = Instantiate(template, pageHost, false).GetComponent<UIMarketList>();
+        if (!page.Ref(new VMMarketList()))
         {
-            if (!this || !vm || !isActiveAndEnabled || !ReferenceEquals(request, pending) || page)
-                return;
+            ReleasePage();
+            Debug.LogError("Shop component could not bind its list.", this);
 
-            pending = null;
-            if (!(source is GameObject prefab))
-            {
-                tab = 0;
-                Debug.LogError("Shop component was not loaded.", this);
+            return;
+        }
 
-                return;
-            }
-
-            page = Instantiate(prefab, pageHost, false).GetComponent<UIMarketList>();
-            if (!page.Ref(new VMMarketList()))
-            {
-                ReleasePage();
-                Debug.LogError("Shop component could not bind its list.", this);
-
-                return;
-            }
-
-            page.Display(waiting);
-            waiting = null;
-        });
+        page.Display(cards);
     }
 
     /// <summary>Starts the receipt animation after the actual transaction.</summary>
@@ -194,6 +167,13 @@ public sealed class UIMarketShop : UIWidget<VMMarketShop>
         }
 
         base.Unref(model);
+    }
+
+    /// <summary>Attaches the catalog template before the first projection.</summary>
+    /// <param name="prefab">Loaded native UIMarketList asset shared by the two tabs.</param>
+    internal void SetTemplate(GameObject prefab)
+    {
+        template = prefab;
     }
 
     /// <summary>Connects the fixed controls once per window.</summary>
@@ -328,12 +308,10 @@ public sealed class UIMarketShop : UIWidget<VMMarketShop>
         entrance = null;
     }
 
-    /// <summary>Closes the previous component and invalidates its pending request.</summary>
+    /// <summary>Closes the previous component before binding the next tab.</summary>
     private void ReleasePage()
     {
         tab = 0;
-        pending = null;
-        waiting = null;
         if (page)
         {
             page.Unref(page.GetVM());

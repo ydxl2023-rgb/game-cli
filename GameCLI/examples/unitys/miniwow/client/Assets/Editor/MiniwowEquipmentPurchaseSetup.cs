@@ -157,6 +157,7 @@ public static class MiniwowEquipmentPurchaseSetup
             root.offsetMax = Vector2.zero;
             root.pivot = new Vector2(.5f, .5f);
             var view = root.gameObject.AddComponent<HomeEquipmentPurchaseView>();
+            MiniwowInnSystemSetup.ConfigureWorldLayer(view, canvas);
             var bubbleSource = Component(source, "GotoBuyEquipmentBubble");
             var bubble = Template("OriginalGotoBuyEquipmentBubble", root, bubbleSource);
             MiniwowInnSystemSetup.ConfigureMount(bubble);
@@ -270,7 +271,12 @@ public static class MiniwowEquipmentPurchaseSetup
         Directory.CreateDirectory(Path.GetDirectoryName(output));
         try
         {
-            File.WriteAllText(output, Install((bool)input["dryRun"]));
+            string operation = (string)input["operation"];
+            string result = operation != null && operation.StartsWith("world-layer-", StringComparison.Ordinal)
+                ? MiniwowInnSystemSetup.InspectWorldLayer<HomeEquipmentPurchaseView>(
+                    operation, (string)input["planSha256"])
+                : Install((bool)input["dryRun"]);
+            File.WriteAllText(output, result);
         }
         catch (Exception error)
         {

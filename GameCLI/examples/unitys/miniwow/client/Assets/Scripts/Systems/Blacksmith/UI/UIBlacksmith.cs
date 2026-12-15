@@ -278,17 +278,27 @@ public sealed partial class UIBlacksmith : UIWidget<VMBlacksmith>
         return true;
     }
 
+    /// <summary>Checks a pending confirmation against this page's current filtered catalog.</summary>
+    /// <param name="recipeId">Original formula identity.</param>
+    /// <returns>Whether the formula remains selectable.</returns>
+    public bool DisplaysRecipe(int recipeId)
+    {
+        return vm && tab == 0 && vm.Entries != null
+            && vm.Entries.Exists(row => !row.shelf && row.identity == recipeId);
+    }
+
     /// <summary>Selects the buyer's equipment tab for the caller's subsequent Invalidate.</summary>
     public void ShowTradingShelf()
     {
         ShowDeal();
     }
 
-    /// <summary>Displays a localized transaction result.</summary>
+    /// <summary>Shows a localized transaction result above the active tab for the original tip lifetime.</summary>
     /// <param name="textId">Configured feedback text.</param>
     public void ShowFeedback(int textId)
     {
-        vm.Feedback = CommonText.Get(textId);
+        vm.TransientFeedback = CommonText.Get(textId);
+        feedbackMotion.Play();
     }
 
     /// <summary>Shows only a rejected building upgrade through the original transient TipsBar.</summary>
@@ -299,8 +309,7 @@ public sealed partial class UIBlacksmith : UIWidget<VMBlacksmith>
         if (!vm)
             return false;
 
-        vm.TransientFeedback = CommonText.Get(BuildingPresentation.Rejection(status));
-        feedbackMotion.Play();
+        ShowFeedback(BuildingPresentation.Rejection(status));
 
         return true;
     }

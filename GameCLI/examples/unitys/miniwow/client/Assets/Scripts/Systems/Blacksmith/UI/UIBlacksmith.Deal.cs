@@ -382,8 +382,7 @@ public sealed partial class UIBlacksmith
         bool locked = buyerSnapshot.blacksmith.Owners(buyerSlot).TryGetValue(buyerId, out var old) && old.locked;
         if (gold < price || locked)
         {
-            vm.TransientFeedback = CommonText.Get(locked ? Excel.TEXT_EQUIPMENT_LOCKED : Excel.TEXT_BLACKSMITH_NO_GOLD);
-            feedbackMotion.Play();
+            ShowFeedback(locked ? Excel.TEXT_EQUIPMENT_LOCKED : Excel.TEXT_BLACKSMITH_NO_GOLD);
 
             return true;
         }

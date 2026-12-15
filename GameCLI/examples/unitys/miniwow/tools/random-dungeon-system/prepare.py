@@ -59,6 +59,12 @@ def template(name,i,**values):
     row.update(values)
     append(name,row)
 
+localized = {row['ID']: row['SimpleChinese'] for row in source('language')}
+
+def reward_name(reward):
+    name = items[reward['Id']]['Name']
+    return localized.get(name, name)
+
 pool, models, scenes, use_groups = set(),set(),set(),set()
 projected=[]
 for i,e in events.items():
@@ -72,7 +78,7 @@ for i,e in events.items():
     projected.append(dict(ID=i,MaterialItemIDs=[p['Id'] for p in materials],MaterialWeights=[p['Num'] for p in materials],
         BonusDraws=b['BattleDrop']['Num'],DropID=b['BattleDrop']['DropID'],ConsumerAvailable=int(i in (1,2,3,4))))
     title=label('RANDOM_STAGE_'+str(stage),b['BattleName'])
-    desc='、'.join(items[r['Id']]['Name']+'×'+str(r['Num']) for r in e['Reward'])
+    desc='、'.join(reward_name(r)+'×'+str(r['Num']) for r in e['Reward'])
     template('BattleEntry',201002,ID=stage,AreaID=area,RecommendPower=b['RecommendPower'],NameTextID=title,
         AreaTitleTextID=areas[area]['NameTextID'],DescriptionSourceTextID=label('RANDOM_REWARD_'+str(stage),
         '探索事件奖励：'+desc+'（胜利后手动领取）' if desc else '无额外事件奖励'))

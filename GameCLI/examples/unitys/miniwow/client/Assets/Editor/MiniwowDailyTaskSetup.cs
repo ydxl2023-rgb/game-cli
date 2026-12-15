@@ -16,6 +16,9 @@ public static class MiniwowDailyTaskSetup
     private const string folder = "Assets/Data/Widgets/DailyTask/";
     private const string reward = "Assets/Data/Widgets/Task/UIChapterTaskReward.prefab";
 
+    /// <summary>Original CommonShowRewardListCom arrow instance tint.</summary>
+    private static readonly Color32 stageTint = new Color32(237, 217, 144, 255);
+
     static MiniwowDailyTaskSetup()
     {
         EditorApplication.update += Poll;
@@ -31,13 +34,27 @@ public static class MiniwowDailyTaskSetup
         string mode = File.ReadAllText(request).Trim();
         File.Delete(request);
         bool surface = mode == "surface-preview" || mode == "surface-apply" || mode == "surface-verify";
-        string output = surface
+        bool activity = mode == "activity-preview" || mode == "activity-apply" || mode == "activity-verify";
+        bool detail = mode == "detail-preview" || mode == "detail-apply" || mode == "detail-verify";
+        string output = surface || activity || detail
             ? "Library/GameCLI/Continuous/daily-surface/" + mode + "-" + Guid.NewGuid().ToString("N") + ".json"
             : "Library/GameCLI/MW037/" + mode + ".json";
         Directory.CreateDirectory(Path.GetDirectoryName(output));
         try
         {
             MiniwowAndroidBuildSetup.RequireIdentity();
+            if (detail)
+            {
+                File.WriteAllText(output, RepairDetails(mode).ToString());
+                return;
+            }
+
+            if (activity)
+            {
+                File.WriteAllText(output, RepairActivity(mode).ToString());
+                return;
+            }
+
             if (surface)
             {
                 File.WriteAllText(output, RepairSurface(mode).ToString());
@@ -59,6 +76,137 @@ public static class MiniwowDailyTaskSetup
         {
             File.WriteAllText(output, new JObject { ["ok"] = false, ["error"] = error.ToString() }.ToString());
         }
+    }
+
+    /// <summary>Changes only the reward arrow tint and the original bag pivot.</summary>
+    /// <param name="mode">Explicit edit-mode preview, apply or verify request.</param>
+    /// <returns>Persistent state for the two independent targets.</returns>
+    private static JObject RepairDetails(string mode)
+    {
+        const string daily = folder + "UIDailyTask.prefab";
+        const string trial = "Assets/Data/Widgets/GrowthTrial/UIGrowthTrial.prefab";
+        bool preview = mode == "detail-preview";
+        bool arrowBefore = CheckArrow(AssetDatabase.LoadAssetAtPath<GameObject>(daily), false);
+        bool bagBefore = CheckBag(AssetDatabase.LoadAssetAtPath<GameObject>(trial), false);
+        if (mode != "detail-verify")
+        {
+            if (!arrowBefore)
+                Edit(daily, root =>
+                {
+                    if (!CheckArrow(root, true))
+                        throw new InvalidOperationException("Invalid daily reward arrow.");
+                }, preview, false);
+            if (!bagBefore)
+                Edit(trial, root =>
+                {
+                    if (!CheckBag(root, true))
+                        throw new InvalidOperationException("Invalid trial bag pivot.");
+                }, preview, false);
+        }
+
+        bool arrowAfter = CheckArrow(AssetDatabase.LoadAssetAtPath<GameObject>(daily), false);
+        bool bagAfter = CheckBag(AssetDatabase.LoadAssetAtPath<GameObject>(trial), false);
+
+        return new JObject {
+            ["mode"] = mode, ["arrowBefore"] = arrowBefore, ["bagBefore"] = bagBefore,
+            ["arrowAfter"] = arrowAfter, ["bagAfter"] = bagAfter,
+            ["ok"] = preview ? arrowBefore == arrowAfter && bagBefore == bagAfter : arrowAfter && bagAfter
+        };
+    }
+
+    /// <summary>Checks the bound stage arrow and leaves the item bubble unchanged.</summary>
+    /// <param name="root">Daily page asset or isolated contents.</param>
+    /// <param name="edit">Apply the tint only to the isolated instance.</param>
+    /// <returns>Whether the expected instance color was read back.</returns>
+    private static bool CheckArrow(GameObject root, bool edit)
+    {
+        var data = new SerializedObject(root.GetComponent<UIDailyTask>());
+        var arrow = (RectTransform)data.FindProperty("arrows").GetArrayElementAtIndex(1).objectReferenceValue;
+        var image = arrow.GetComponent<Image>();
+        if (arrow.parent.name != "RewardBubble" || image.raycastTarget
+            || AssetDatabase.GetAssetPath(image.sprite) != folder + "Images/common_icon_5_8.png")
+            throw new InvalidDataException("Unexpected stage arrow binding.");
+        if (edit)
+            image.color = stageTint;
+
+        return ((Color32)image.color).Equals(stageTint);
+    }
+
+    /// <summary>Restores pivot-as-anchor without moving the source impact target.</summary>
+    /// <param name="root">Trial page asset or isolated contents.</param>
+    /// <param name="edit">Apply the pivot only to isolated contents.</param>
+    /// <returns>Whether the bag and effect share their exact center.</returns>
+    private static bool CheckBag(GameObject root, bool edit)
+    {
+        var data = new SerializedObject(root.GetComponent<UIGrowthTrial>());
+        var bag = (RectTransform)((CanvasGroup)data.FindProperty("bag").objectReferenceValue).transform;
+        var impact = (RectTransform)((GameObject)data.FindProperty("bagEffect").objectReferenceValue).transform;
+        if (bag.parent != impact.parent || bag.anchorMin != impact.anchorMin || bag.anchorMax != impact.anchorMax
+            || bag.anchoredPosition != impact.anchoredPosition || impact.pivot != Vector2.one * .5f
+            || bag.sizeDelta != new Vector2(123, 120) || bag.anchoredPosition != new Vector2(-165, 600))
+            throw new InvalidDataException("Unexpected bag or impact geometry.");
+        if (edit)
+            bag.pivot = impact.pivot;
+
+        return bag.pivot == impact.pivot;
+    }
+
+    /// <summary>Previews or persists only the daily hint reference and the trial lock appearance.</summary>
+    /// <param name="mode">Explicit activity request from the editor operator.</param>
+    /// <returns>Persistent state before and after each operation.</returns>
+    private static JObject RepairActivity(string mode)
+    {
+        const string daily = folder + "UIDailyTask.prefab";
+        const string row = "Assets/Data/Widgets/GrowthTrial/UIGrowthTrialRow.prefab";
+        bool apply = mode == "activity-apply";
+        bool preview = mode == "activity-preview";
+        bool hintBefore = HasHint(AssetDatabase.LoadAssetAtPath<GameObject>(daily));
+        bool lockBefore = HasLock(AssetDatabase.LoadAssetAtPath<GameObject>(row));
+        if (apply || preview)
+        {
+            if (!hintBefore)
+                Edit(daily, root =>
+                {
+                    Set(root.GetComponent<UIDailyTask>(), "closeHint", root.transform.Find("Panel/Dismiss").GetComponent<Text>());
+                    if (!HasHint(root))
+                        throw new InvalidOperationException("Invalid daily dismissal hint.");
+                }, preview, false);
+
+            if (!lockBefore)
+                Edit(row, root =>
+                {
+                    if (!GrowthTrialSetup.LockAppearance(root.transform.Find("Locked/LockBtn").GetComponent<Button>(), true))
+                        throw new InvalidOperationException("Invalid trial lock appearance.");
+                }, preview, false);
+        }
+
+        bool hintAfter = HasHint(AssetDatabase.LoadAssetAtPath<GameObject>(daily));
+        bool lockAfter = HasLock(AssetDatabase.LoadAssetAtPath<GameObject>(row));
+
+        return new JObject {
+            ["mode"] = mode, ["hintBefore"] = hintBefore, ["lockBefore"] = lockBefore,
+            ["hintAfter"] = hintAfter, ["lockAfter"] = lockAfter,
+            ["ok"] = preview ? hintBefore == hintAfter && lockBefore == lockAfter : hintAfter && lockAfter
+        };
+    }
+
+    /// <summary>Checks the actual label, independently of the preview dismissal button.</summary>
+    /// <param name="root">Daily prefab root.</param>
+    /// <returns>Whether the hint reference is assigned and does not consume input.</returns>
+    private static bool HasHint(GameObject root)
+    {
+        var hint = root.transform.Find("Panel/Dismiss").GetComponent<Text>();
+        var page = new SerializedObject(root.GetComponent<UIDailyTask>());
+
+        return hint && !hint.raycastTarget && page.FindProperty("closeHint").objectReferenceValue == hint;
+    }
+
+    /// <summary>Checks the original locked variant without changing the ready variant.</summary>
+    /// <param name="root">Trial task prefab root.</param>
+    /// <returns>Whether the locked button uses grayscale and remains interactive.</returns>
+    private static bool HasLock(GameObject root)
+    {
+        return GrowthTrialSetup.LockAppearance(root.transform.Find("Locked/LockBtn").GetComponent<Button>(), false);
     }
 
     /// <summary>Checks the existing daily page and changes only its two root rendering components.</summary>
@@ -293,6 +441,7 @@ public static class MiniwowDailyTaskSetup
         Set(backdrop, "presentation", root.AddComponent<CanvasGroup>());
         Set(backdrop, "shade", close.rectTransform);
         Set(page, "backdrop", backdrop);
+        Set(page, "closeHint", panel.Find("Dismiss").GetComponent<Text>());
         var fill = panel.Find("ProgressFill").GetComponent<Image>();
         fill.type = Image.Type.Filled;
         fill.fillMethod = Image.FillMethod.Horizontal;
@@ -348,11 +497,17 @@ public static class MiniwowDailyTaskSetup
                 : "Assets/Data/Widgets/Common/Icons/common_bg_11_1.png");
             plate.type = Image.Type.Sliced;
             arrows[i] = Rect(tip, "Arrow", 60, 33);
-            arrows[i].pivot = new Vector2(.5f, 1);
+            if (i == 0)
+                MiniwowUiPolishSetup.SetPreviewArrow(arrows[i]);
+            else
+                arrows[i].pivot = new Vector2(.5f, 1);
+
             var pointer = arrows[i].gameObject.AddComponent<Image>();
             pointer.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(i == 0
                 ? "Assets/Data/Widgets/Explore/Preview/Images/common_bg_13_3.png"
                 : folder + "Images/common_icon_5_8.png");
+            if (i == 1)
+                pointer.color = stageTint;
             pointer.raycastTarget = false;
         }
 

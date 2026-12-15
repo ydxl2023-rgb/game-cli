@@ -740,6 +740,9 @@ public static class MiniwowFirstRechargeSetup
         Part(skills, "StatBubbleVisible").gameObject.SetActive(false);
         var skillBubble = Part(skills, "SkillBubbleVisible");
         skillBubble.gameObject.SetActive(true);
+        var titleFields = new SerializedObject(widget);
+        MiniwowHeroPageSetup.BindSkillTitle(titleFields, skillBubble, true);
+        titleFields.ApplyModifiedPropertiesWithoutUndo();
         Set(widget, "skillBubble", skillBubble);
         Set(widget, "skillArrow", Part(skills, "skillArrow"));
         Many(widget, "links", skills.GetComponentsInChildren<HeroDescriptionText>(true));

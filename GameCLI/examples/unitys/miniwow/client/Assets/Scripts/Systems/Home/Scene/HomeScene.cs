@@ -202,13 +202,18 @@ public sealed class HomeScene : MonoBehaviour
         return purchaseView;
     }
 
-    /// <summary>Keeps the projected building operation and its actual button together below the HUD.</summary>
+    /// <summary>Tests the original projected operation without moving it away from its building.</summary>
     /// <param name="mount">Original world projection in the building overlay.</param>
     /// <param name="button">Actual repair control inside the projected artwork.</param>
     /// <returns>Whether the operation projects into the viewport.</returns>
     public bool PlaceBuildingRepair(RectTransform mount, RectTransform button)
     {
-        return purchaseView.PlaceEntry(mount, button);
+        var viewport = new Rect(0, 0, Screen.width, Screen.height);
+        var bounds = button.rect;
+        Vector3 min = button.TransformPoint(bounds.min);
+        Vector3 max = button.TransformPoint(bounds.max);
+
+        return viewport.Contains(mount.position) || viewport.Overlaps(Rect.MinMaxRect(min.x, min.y, max.x, max.y));
     }
 
     /// <summary>Reads this scene's original hospital feedback attachment.</summary>

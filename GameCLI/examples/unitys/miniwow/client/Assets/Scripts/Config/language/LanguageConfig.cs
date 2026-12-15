@@ -6638,12 +6638,12 @@ namespace Config
         public const int LGCommonTextContext194720 = 154738460;
         /// <summary>
         /// LG-CommonTextConfig-CommonText-92130317-Context-1950-2-0
-        /// 探索事件奖励：永恒晶钻×20、Res_Coin×500（胜利后手动领取）
+        /// 探索事件奖励：永恒晶钻×20、金币×500（胜利后手动领取）
         /// </summary>
         public const int LGCommonTextContext195020 = 657411943;
         /// <summary>
         /// LG-CommonTextConfig-CommonText-92130320-Context-1953-2-0
-        /// 探索事件奖励：永恒晶钻×40、Res_Coin×1000（胜利后手动领取）
+        /// 探索事件奖励：永恒晶钻×40、金币×1000（胜利后手动领取）
         /// </summary>
         public const int LGCommonTextContext195320 = 605559040;
         /// <summary>
@@ -6653,7 +6653,7 @@ namespace Config
         public const int LGCommonTextContext195420 = 44655484;
         /// <summary>
         /// LG-CommonTextConfig-CommonText-92130322-Context-1955-2-0
-        /// 探索事件奖励：永恒晶钻×60、Res_Coin×2000（胜利后手动领取）
+        /// 探索事件奖励：永恒晶钻×60、金币×2000（胜利后手动领取）
         /// </summary>
         public const int LGCommonTextContext195520 = 373669756;
         /// <summary>
@@ -10191,6 +10191,16 @@ namespace Config
         /// 材料不足
         /// </summary>
         public const int LGCommonTextContext361320 = 69030376;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200121-Context-3614-2-0
+        /// 英雄正在休息，稍后会自动前往
+        /// </summary>
+        public const int LGCommonTextContext361420 = 1138702692;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-4200122-Context-3615-2-0
+        /// 英雄正在治疗，稍后会自动前往
+        /// </summary>
+        public const int LGCommonTextContext361520 = 1300820000;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1250101-Description-3-7-0
         /// 随机对一名敌人造成攻击*&lt;color=#206100&gt;100%&lt;/color&gt;的伤害，自身每拥有一层&lt;color=#206100&gt; &lt;a href=Buff_9&gt;坚固&lt;/a&gt; &lt;/color&gt;，该技能伤害提高&lt;color=#206100&gt;8%&lt;/color&gt;，冷却3回合

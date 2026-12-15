@@ -377,6 +377,7 @@ public static class MiniwowHospitalSystemSetup
             panelImage.type = Image.Type.Sliced;
             panelImage.raycastTarget = true;
             nodes["Arrow"].sizeDelta = new Vector2(40, 22) * units;
+            MiniwowUiPolishSetup.SetPreviewArrow(nodes["Arrow"]);
             var item = Child(bubble, "itemCom");
             Place(nodes["ItemCom"], item);
             Stretch(nodes["QualityFrame"]);

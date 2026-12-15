@@ -6,9 +6,6 @@ using UnityEngine;
 [DefaultExecutionOrder(110)]
 public sealed class HomeHospitalWorldView : MonoBehaviour
 {
-    /// <summary>Shared overlay geometry after sale and inn feedback have been projected.</summary>
-    private HomeEquipmentPurchaseView purchaseFeedback;
-
     /// <summary>Existing world camera used by the original hero mounts.</summary>
     [SerializeField]
     private Camera sceneCamera;
@@ -55,6 +52,9 @@ public sealed class HomeHospitalWorldView : MonoBehaviour
 
     /// <summary>Original waiting captions owned by their exact visit identities.</summary>
     private readonly Dictionary<int, VisitVisual> visuals = new Dictionary<int, VisitVisual>();
+
+    /// <summary>Reusable presentation order for actual waiting speakers.</summary>
+    private readonly List<HomeEquipmentPurchaseCaption> waitingRows = new List<HomeEquipmentPurchaseCaption>();
 
     /// <summary>Detached feedback retained independently of new actions and visits.</summary>
     private readonly List<FloatVisual> floats = new List<FloatVisual>();
@@ -104,13 +104,6 @@ public sealed class HomeHospitalWorldView : MonoBehaviour
         /// <summary>Elapsed feedback time, independent of the treatment deadline.</summary>
         public float elapsed
         { get; set; }
-    }
-
-    /// <summary>Shares the scene's existing projection with sales and inn visits.</summary>
-    /// <param name="view">Scene-owned purchase presentation.</param>
-    public void BindPurchaseFeedback(HomeEquipmentPurchaseView view)
-    {
-        purchaseFeedback = view;
     }
 
     /// <summary>Projects the current visit and original waiting statement without touching business state.</summary>
@@ -217,18 +210,21 @@ public sealed class HomeHospitalWorldView : MonoBehaviour
         floats.Clear();
     }
 
-    /// <summary>Restores waiting speech as soon as higher priority feedback clears the original mount.</summary>
+    /// <summary>Follows each waiting patient at the original chat mount.</summary>
     private void LateUpdate()
     {
+        waitingRows.Clear();
         foreach (var visit in visuals.Values)
         {
             if (visit.waiting)
                 Place((RectTransform)visit.speech.transform, visit.speechMount);
 
-            bool visible = visit.waiting && (!purchaseFeedback || purchaseFeedback.TryReserveSpeech(visit.speech));
-            if (visit.speech.gameObject.activeSelf != visible)
-                visit.speech.gameObject.SetActive(visible);
+            if (visit.speech.gameObject.activeSelf != visit.waiting)
+                visit.speech.gameObject.SetActive(visit.waiting);
+            visit.speech.CollectWaiting(waitingRows, visit.waiting,
+                sceneCamera.transform.InverseTransformDirection(visit.speechMount));
         }
+        speechTemplate.ArrangeWaiting(waitingRows);
     }
 
     /// <summary>Releases scene-local feedback when the original world canvas is disabled.</summary>

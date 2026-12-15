@@ -443,6 +443,41 @@ public sealed class UIHomeBuildingEntries : UIWidget<VMHomeBuildingEntries>
         return true;
     }
 
+    /// <summary>Finds a visible shop button intersecting the original transaction artwork.</summary>
+    /// <param name="art">Current overlay bounds including the actual caption width.</param>
+    /// <returns>The intersecting shop button or an empty rectangle.</returns>
+    internal Rect ShopOverlap(Rect art)
+    {
+        if (!isActiveAndEnabled)
+            return default;
+
+        Rect entry = ShopBounds(accessoriesEntry);
+        if (entry.width > 0 && art.Overlaps(entry))
+            return entry;
+        entry = ShopBounds(forgeEntry);
+        if (entry.width > 0 && art.Overlaps(entry))
+            return entry;
+        entry = ShopBounds(armorEntry);
+
+        return entry.width > 0 && art.Overlaps(entry) ? entry : default;
+    }
+
+    /// <summary>Finds the closest visible entrance or service marker crossing a projected ChatCom.</summary>
+    /// <param name="bounds">One speaker's current screen rectangle.</param>
+    /// <returns>Extents of the intersecting native controls only.</returns>
+    internal Rect WaitingOverlap(Rect bounds)
+    {
+        Rect obstacle = ShopOverlap(bounds);
+        IncludeMarker(bubble, bounds, ref obstacle);
+        IncludeMarker(hotelEntry, bounds, ref obstacle);
+        IncludeMarker(hospitalPeople, bounds, ref obstacle);
+        IncludeMarker(hospitalRevenue, bounds, ref obstacle);
+        IncludeMarker(innPeople, bounds, ref obstacle);
+        IncludeMarker(innRevenue, bounds, ref obstacle);
+
+        return obstacle;
+    }
+
     /// <summary>Binds the world entry intention.</summary>
     /// <returns>Whether the binding completed.</returns>
     protected override bool Bind()
@@ -492,7 +527,7 @@ public sealed class UIHomeBuildingEntries : UIWidget<VMHomeBuildingEntries>
         else
             taxEntry.gameObject.SetActive(false);
 
-        // Interactive entries take precedence over passive numbers, titles and waiting speech.
+        // Passive markers follow their own world mounts independently of the current entrance.
         RefreshHospitalMarkers();
         RefreshInnMarkers();
         RefreshResidentTitles();
@@ -514,8 +549,7 @@ public sealed class UIHomeBuildingEntries : UIWidget<VMHomeBuildingEntries>
         patientBubble.localScale = bubble.localScale;
         patientBubble.anchoredPosition = ToLocal(scene.ProjectOpeningPoint(
             scene.GetOpeningHeroPosition() + Vector3.up * 2.5f));
-        patientBubble.gameObject.SetActive(patientWaiting && !mapVisible && !facilityVisible
-            && scene.GetPurchaseView().TryReserveMarker(patientBubble));
+        patientBubble.gameObject.SetActive(patientWaiting && !mapVisible && !facilityVisible);
     }
 
     /// <summary>Projects untouchable world information while interactive entrances remain disabled.</summary>
@@ -526,10 +560,8 @@ public sealed class UIHomeBuildingEntries : UIWidget<VMHomeBuildingEntries>
         bool visible = available && built && !construction.activeSelf && !mapVisible && !facilityVisible;
         hospitalPeople.anchoredPosition = ToLocal(peopleScreen);
         hospitalRevenue.anchoredPosition = ToLocal(revenueScreen);
-        var overlay = scene.GetPurchaseView();
-        hospitalPeople.gameObject.SetActive(visible && peopleScreen.z > 0f && overlay.TryReserveMarker(hospitalPeople));
-        hospitalRevenue.gameObject.SetActive(visible && revenueAvailable && revenueScreen.z > 0f
-            && overlay.TryReserveMarker(hospitalRevenue));
+        hospitalPeople.gameObject.SetActive(visible && peopleScreen.z > 0f);
+        hospitalRevenue.gameObject.SetActive(visible && revenueAvailable && revenueScreen.z > 0f);
     }
 
     /// <summary>Projects the original inn occupancy and pending-income markers.</summary>
@@ -540,32 +572,28 @@ public sealed class UIHomeBuildingEntries : UIWidget<VMHomeBuildingEntries>
         bool visible = innAvailable && !mapVisible && !facilityVisible;
         innPeople.anchoredPosition = ToLocal(peopleScreen);
         innRevenue.anchoredPosition = ToLocal(revenueScreen);
-        var overlay = scene.GetPurchaseView();
-        innPeople.gameObject.SetActive(visible && peopleScreen.z > 0 && overlay.TryReserveMarker(innPeople));
-        innRevenue.gameObject.SetActive(visible && innRevenueAvailable && revenueScreen.z > 0
-            && overlay.TryReserveMarker(innRevenue));
+        innPeople.gameObject.SetActive(visible && peopleScreen.z > 0);
+        innRevenue.gameObject.SetActive(visible && innRevenueAvailable && revenueScreen.z > 0);
     }
 
     /// <summary>Tracks resident titles independently of hospital availability and proximity.</summary>
     private void RefreshResidentTitles()
     {
-        var overlay = scene.GetPurchaseView();
         bool visible = !mapVisible && !facilityVisible;
         Vector3 hospital = scene.GetHospitalTitleScreenPoint();
         buildingTitle.anchoredPosition = ToLocal(hospital);
-        buildingTitle.gameObject.SetActive(visible && hospital.z > 0f && overlay.TryReserveMarker(buildingTitle));
+        buildingTitle.gameObject.SetActive(visible && hospital.z > 0f);
 
         for (int index = 0; index < residentTitles.Length; index++)
         {
             var title = residentTitles[index];
-            // Several authored slots share a single title. Reserve only its final projected position.
+            // Several authored slots share a single title. Apply only its final projected position.
             if (System.Array.LastIndexOf(residentTitles, title) != index)
                 continue;
 
             Vector3 screen = scene.GetNpcTitleScreenPoint(index);
             title.anchoredPosition = ToLocal(screen);
-            title.gameObject.SetActive(visible && scene.IsNpcTitleVisible(index) && screen.z > 0f
-                && overlay.TryReserveMarker(title));
+            title.gameObject.SetActive(visible && scene.IsNpcTitleVisible(index) && screen.z > 0f);
         }
     }
 
@@ -636,8 +664,7 @@ public sealed class UIHomeBuildingEntries : UIWidget<VMHomeBuildingEntries>
     {
         Vector3 screen = scene.GetNpcEntryScreenPoint(buildingId);
         entry.anchoredPosition = ToLocal(screen);
-        entry.gameObject.SetActive(constructed && scene.IsNpcEntryVisible(buildingId) && screen.z > 0f
-            && scene.GetPurchaseView().PlaceEntry(entry, entry));
+        entry.gameObject.SetActive(constructed && scene.IsNpcEntryVisible(buildingId) && screen.z > 0f);
     }
 
     /// <summary>Converts a screen point into the full-stretch root's local coordinates.</summary>
@@ -791,5 +818,34 @@ public sealed class UIHomeBuildingEntries : UIWidget<VMHomeBuildingEntries>
             Destroy(graphic.gameObject);
 
         repairCoins.Clear();
+    }
+
+    /// <summary>Reads the currently projected native button after proximity and construction refresh.</summary>
+    /// <param name="entry">Authored shop entrance.</param>
+    /// <returns>Visible screen bounds.</returns>
+    private static Rect ShopBounds(RectTransform entry)
+    {
+        if (!entry.gameObject.activeInHierarchy)
+            return default;
+
+        Vector2 min = entry.TransformPoint(entry.rect.min);
+        Vector2 max = entry.TransformPoint(entry.rect.max);
+
+        return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+    }
+
+    /// <summary>Extends the crossing region only with markers intersecting this row.</summary>
+    /// <param name="marker">Bound live entrance or marker.</param>
+    /// <param name="bounds">Projected row.</param>
+    /// <param name="obstacle">Accumulated collision bounds.</param>
+    private static void IncludeMarker(RectTransform marker, Rect bounds, ref Rect obstacle)
+    {
+        Rect current = ShopBounds(marker);
+        if (current.width <= 0 || !current.Overlaps(bounds))
+            return;
+
+        obstacle = obstacle.width <= 0 ? current : Rect.MinMaxRect(Mathf.Min(obstacle.xMin, current.xMin),
+            Mathf.Min(obstacle.yMin, current.yMin), Mathf.Max(obstacle.xMax, current.xMax),
+            Mathf.Max(obstacle.yMax, current.yMax));
     }
 }

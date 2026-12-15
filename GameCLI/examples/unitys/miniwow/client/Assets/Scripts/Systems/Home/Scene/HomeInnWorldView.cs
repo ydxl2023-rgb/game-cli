@@ -6,9 +6,6 @@ using UnityEngine;
 [DefaultExecutionOrder(100)]
 public sealed class HomeInnWorldView : MonoBehaviour
 {
-    /// <summary>Current scene's sale feedback, projected before the inn resolves speech visibility.</summary>
-    private HomeEquipmentPurchaseView purchaseFeedback;
-
     /// <summary>Existing Home camera used by original world mounts.</summary>
     [SerializeField]
     private Camera sceneCamera;
@@ -59,6 +56,9 @@ public sealed class HomeInnWorldView : MonoBehaviour
     /// <summary>Actual presentation handles owned by each real hero identity.</summary>
     private readonly Dictionary<int, VisitVisual> visuals = new Dictionary<int, VisitVisual>();
 
+    /// <summary>Reusable presentation order for actual waiting speakers.</summary>
+    private readonly List<HomeEquipmentPurchaseCaption> waitingRows = new List<HomeEquipmentPurchaseCaption>();
+
     /// <summary>One scene-local visual with no economic or service authority.</summary>
     private sealed class VisitVisual
     {
@@ -95,13 +95,6 @@ public sealed class HomeInnWorldView : MonoBehaviour
 
         /// <summary>Elapsed presentation time, independent of service deadlines.</summary>
         public float elapsed;
-    }
-
-    /// <summary>Shares the existing projection of completed purchases across nearby heroes.</summary>
-    /// <param name="view">Scene-owned purchase presentation.</param>
-    public void BindPurchaseFeedback(HomeEquipmentPurchaseView view)
-    {
-        purchaseFeedback = view;
     }
 
     /// <summary>Projects a detached visit without changing its state, wallet or inventory.</summary>
@@ -186,18 +179,21 @@ public sealed class HomeInnWorldView : MonoBehaviour
         floats.Clear();
     }
 
-    /// <summary>Resolves speech after sale projection and advances independent detached floats.</summary>
+    /// <summary>Follows each waiting visitor and advances independent detached floats.</summary>
     private void LateUpdate()
     {
+        waitingRows.Clear();
         foreach (var visit in visuals.Values)
         {
             if (visit.waiting)
                 Place((RectTransform)visit.speech.transform, visit.speechMount);
 
-            bool visible = visit.waiting && (!purchaseFeedback || purchaseFeedback.TryReserveSpeech(visit.speech));
-            if (visit.speech.gameObject.activeSelf != visible)
-                visit.speech.gameObject.SetActive(visible);
+            if (visit.speech.gameObject.activeSelf != visit.waiting)
+                visit.speech.gameObject.SetActive(visit.waiting);
+            visit.speech.CollectWaiting(waitingRows, visit.waiting,
+                sceneCamera.transform.InverseTransformDirection(visit.speechMount));
         }
+        speechTemplate.ArrangeWaiting(waitingRows);
 
         for (int index = floats.Count - 1; index >= 0; index--)
         {

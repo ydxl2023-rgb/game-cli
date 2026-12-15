@@ -83,6 +83,10 @@ public sealed class UIFirstRecharge : UIWidget<VMFirstRecharge>
     [SerializeField]
     private RectTransform skillBubble;
 
+    /// <summary>Original quality gear of the displayed skill name.</summary>
+    [SerializeField]
+    private HeroSkillTitle skillTitle;
+
     /// <summary>Hero skill pointer.</summary>
     [SerializeField]
     private RectTransform skillArrow;
@@ -515,6 +519,7 @@ public sealed class UIFirstRecharge : UIWidget<VMFirstRecharge>
             .OrderBy(item => item.Level).ToArray();
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         int star = home.village.Snapshot().growth.TryGetValue(id, out var progress) ? progress.star : 0;
+        skillTitle.SetQuality(skill.Quality);
         vm.BubbleName = Localized(skill.Name);
         vm.BubbleIcon = skill.Icon;
         vm.BubbleLevel = string.Format(CommonText.Get(Excel.TEXT_HERO_PAGE_SKILL_LEVEL), skill.Level);
@@ -568,13 +573,14 @@ public sealed class UIFirstRecharge : UIWidget<VMFirstRecharge>
         float half = panel.rect.width * .5f;
         float rise = panel.rect.height * .5f;
         float x = Mathf.Clamp(local.x, frame.rect.xMin + half + 8f, frame.rect.xMax - half - 8f);
-        bool above = local.y + rise * 2f + 24f <= frame.rect.yMax;
-        float y = Mathf.Clamp(local.y + (above ? rise + 24f : -rise - 24f),
+        float distance = rise + arrow.rect.height;
+        bool above = local.y + rise + distance <= frame.rect.yMax;
+        float y = Mathf.Clamp(local.y + (above ? distance : -distance),
             frame.rect.yMin + rise + 8f, frame.rect.yMax - rise - 8f);
         panel.anchoredPosition = new Vector2(x, y);
         arrow.anchoredPosition = new Vector2(Mathf.Clamp(local.x - x, 35f - half, half - 35f),
-            above ? -rise - 6f : rise + 6f);
-        arrow.localScale = new Vector3(1, above ? 1 : -1, 1);
+            above ? -rise : rise);
+        arrow.localEulerAngles = new Vector3(0, 0, above ? 0 : 180);
     }
 
     /// <summary>Looks up the original href as a language key and anchors its explanation at the clicked word.</summary>

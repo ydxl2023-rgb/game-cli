@@ -35,32 +35,6 @@ public static class MiniwowFirstRechargeEntrySetup
         EditorApplication.update += OnUpdate;
     }
 
-    /// <summary>Handles one isolated validation or native save.</summary>
-    private static void OnUpdate()
-    {
-        const string request = "Library/FirstRechargeEntry.request";
-        if (EditorApplication.isCompiling || EditorApplication.isUpdating
-            || EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(request))
-            return;
-
-        string mode = File.ReadAllText(request).Trim();
-        File.Delete(request);
-        const string result = "Library/FirstRechargeEntry.json";
-        try
-        {
-            MiniwowAndroidBuildSetup.RequireIdentity();
-            if (mode != "dry-run" && mode != "apply")
-                throw new InvalidDataException(mode);
-
-            File.WriteAllText(result, Install(mode == "dry-run"));
-        }
-        catch (Exception error)
-        {
-            File.WriteAllText(result, new JObject { ["error"] = error.ToString() }.ToString());
-            Debug.LogException(error);
-        }
-    }
-
     /// <summary>Reconciles sibling order with the exported workbook and binds the actual click target.</summary>
     /// <param name="dryRun">Validate the isolated prefab without saving changes.</param>
     /// <returns>The entry identity, source animation and resulting binding order.</returns>
@@ -120,6 +94,91 @@ public static class MiniwowFirstRechargeEntrySetup
                 iconAnimation,
                 duration = animation.Duration,
                 index = owner.GetSiblingIndex()
+            });
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+    }
+
+    /// <summary>Handles one isolated validation or native save.</summary>
+    private static void OnUpdate()
+    {
+        const string request = "Library/FirstRechargeEntry.request";
+        if (EditorApplication.isCompiling || EditorApplication.isUpdating
+            || EditorApplication.isPlayingOrWillChangePlaymode || !File.Exists(request))
+            return;
+
+        string mode = File.ReadAllText(request).Trim();
+        File.Delete(request);
+        const string result = "Library/FirstRechargeEntry.json";
+        try
+        {
+            MiniwowAndroidBuildSetup.RequireIdentity();
+            if (mode == "title-preview" || mode == "title-apply" || mode == "title-verify")
+            {
+                File.WriteAllText(result, RepairTitle(mode));
+
+                return;
+            }
+
+            if (mode != "dry-run" && mode != "apply")
+                throw new InvalidDataException(mode);
+
+            File.WriteAllText(result, Install(mode == "dry-run"));
+        }
+        catch (Exception error)
+        {
+            File.WriteAllText(result, new JObject { ["error"] = error.ToString() }.ToString());
+            Debug.LogException(error);
+        }
+    }
+
+    /// <summary>Restores the original activity title stroke without rebuilding the live entry or its Spine.</summary>
+    /// <param name="mode">Isolated preview, explicit save or read-only verification.</param>
+    /// <returns>Native label identity and observed outline width.</returns>
+    private static string RepairTitle(string mode)
+    {
+        var root = PrefabUtility.LoadPrefabContents(homePath);
+        try
+        {
+            var owner = root.transform.Find("SafeArea/CampVisible/Entries/Entry104");
+            var title = owner.GetComponentsInChildren<Text>(true).Single(text => text.name == "Entry104Label");
+            var graphic = owner.GetComponentsInChildren<SkeletonGraphic>(true).Single();
+            if (AssetDatabase.GetAssetPath(graphic.skeletonDataAsset) != skeletonPath
+                || !graphic.startingLoop || graphic.startingAnimation != iconAnimation
+                || title.transform.parent != graphic.transform.parent.parent
+                || title.transform.GetSiblingIndex() <= graphic.transform.parent.GetSiblingIndex())
+                throw new InvalidDataException("Unexpected first recharge effect or title order.");
+
+            // Main/ActivityButton.title uses a two-unit black stroke at 720 design width.
+            var distance = new Vector2(3f, -3f);
+            var outline = title.GetComponent<Outline>();
+            if (mode != "title-verify")
+            {
+                if (!outline)
+                    outline = title.gameObject.AddComponent<Outline>();
+
+                outline.enabled = true;
+                outline.effectColor = Color.black;
+                outline.effectDistance = distance;
+                outline.useGraphicAlpha = true;
+            }
+
+            if (!outline || !outline.enabled || outline.effectColor != Color.black
+                || outline.effectDistance != distance || !outline.useGraphicAlpha || title.raycastTarget)
+                throw new InvalidDataException("Invalid first recharge label stroke.");
+
+            if (mode == "title-apply" && !PrefabUtility.SaveAsPrefabAsset(root, homePath))
+                throw new IOException("Could not save Home title.");
+
+            return JsonConvert.SerializeObject(new
+            {
+                mode,
+                count = title.GetComponents<Outline>().Length,
+                outlineWidth = outline.effectDistance.x,
+                label = title.name
             });
         }
         finally

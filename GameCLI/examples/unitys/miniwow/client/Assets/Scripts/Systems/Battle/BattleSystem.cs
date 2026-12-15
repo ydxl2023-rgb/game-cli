@@ -239,8 +239,27 @@ public sealed partial class BattleSystem : RuntimeSystem
         }
 
         openingRequest = message;
-        XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10011, visible = true });
-        UISystem.GetSingleton().OpenWidget<UIBattleEntry>(OnOpened);
+        var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
+        int areaId = explore.ReadCurrentArea(home.village.CaptureActivity());
+        WidgetSpritePath.Prepare(new[] { Config.Excel.exploreAreaConfig[areaId].MapPath }, OnPrepared);
+
+        /// <summary>Keep the village intact until the original area image can bind synchronously.</summary>
+        /// <param name="loaded">Whether the area texture is resident in the widget cache.</param>
+        void OnPrepared(bool loaded)
+        {
+            if (!ReferenceEquals(openingRequest, message))
+                return;
+
+            if (!loaded)
+            {
+                openingRequest = null;
+                message.guide?.Complete(false);
+
+                return;
+            }
+
+            UISystem.GetSingleton().OpenWidget<UIBattleEntry>(OnOpened);
+        }
 
         /// <summary>Accepts the page only while its opening intention remains owned.</summary>
         /// <param name="widget">Loaded first-stage entry.</param>
@@ -250,6 +269,8 @@ public sealed partial class BattleSystem : RuntimeSystem
                 return;
 
             openingRequest = null;
+            if (widget)
+                XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10011, visible = true });
             RefreshEntry(widget);
             message.guide?.Complete(widget);
             if (widget && message.showBossList)

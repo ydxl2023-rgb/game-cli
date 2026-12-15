@@ -242,6 +242,7 @@ public static class MiniwowBuildingRepairSetup
             var sourceRoot = AssetDatabase.LoadAssetAtPath<GameObject>(feedbackSource);
             var originalFeedback = sourceRoot.GetComponentInChildren<GrowthFeedbackMotion>(true);
             var feedback = UnityEngine.Object.Instantiate(originalFeedback, root, false);
+            MiniwowGrowthFeedbackSetup.CenterClone(feedback);
             feedback.gameObject.SetActive(false);
             var coin = Rect("CoinTemplate", root);
             coin.pivot = new Vector2(0, 1);

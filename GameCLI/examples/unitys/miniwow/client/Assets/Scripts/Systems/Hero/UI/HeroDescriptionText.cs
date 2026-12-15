@@ -5,6 +5,26 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
+/// <summary>Projects the original SkillDetailCom name gear independently of its localized text.</summary>
+[Serializable]
+public sealed class HeroSkillTitle
+{
+    /// <summary>Existing BubbleName target also updated by SyncText.</summary>
+    [SerializeField]
+    private Text caption;
+
+    /// <summary>Colors in the original quality controller's page order.</summary>
+    [SerializeField]
+    private Color[] colors;
+
+    /// <summary>Applies the selected skill version's one-based source quality.</summary>
+    /// <param name="quality">Original skill quality, independent of the hero and its current star.</param>
+    public void SetQuality(int quality)
+    {
+        caption.color = colors[quality - 1];
+    }
+}
+
 /// <summary>Preserves original language anchors and resolves clicks against rendered glyphs.</summary>
 public sealed class HeroDescriptionText : Text, IPointerDownHandler, IPointerClickHandler
 {

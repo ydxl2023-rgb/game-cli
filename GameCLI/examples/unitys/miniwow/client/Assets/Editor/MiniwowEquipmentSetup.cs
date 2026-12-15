@@ -19,6 +19,99 @@ public static class MiniwowEquipmentSetup
     /// <summary>Existing product font shared by the original recipe and buyer pages.</summary>
     private const string fontPath = "Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf";
 
+    /// <summary>Consumes only an explicit edit-mode request for the equipment list feedback.</summary>
+    /// <returns>Whether a request was consumed.</returns>
+    internal static bool ReviewFeedback()
+    {
+        const string request = "Library/GameCLI/Quality/forge-tip-request.txt";
+        if (!File.Exists(request))
+            return false;
+
+        string mode = File.ReadAllText(request).Trim();
+        File.Delete(request);
+        var result = new JObject { ["mode"] = mode, ["ok"] = false, ["path"] = pagePath };
+        try
+        {
+            MiniwowAndroidBuildSetup.RequireIdentity();
+            if (mode != "preview" && mode != "apply" && mode != "verify")
+                throw new InvalidDataException(mode);
+
+            var page = PrefabUtility.LoadPrefabContents(pagePath);
+            try
+            {
+                bool changed = PlaceFeedback(page, result, mode == "apply");
+                result["before"] = changed ? 1 : 0;
+                if (changed && mode == "apply")
+                {
+                    PrefabUtility.SaveAsPrefabAsset(page, pagePath, out bool saved);
+                    if (!saved)
+                        throw new InvalidDataException(pagePath);
+                }
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(page);
+            }
+
+            var asset = AssetDatabase.LoadAssetAtPath<GameObject>(pagePath);
+            result["after"] = PlaceFeedback(asset, result, false) ? 1 : 0;
+            result["ok"] = (int)result["after"] == (mode == "preview" ? (int)result["before"] : 0);
+        }
+        catch (Exception error)
+        {
+            result["error"] = error.ToString();
+        }
+
+        File.WriteAllText("Library/GameCLI/Quality/forge-tip-result.json", result.ToString());
+
+        return true;
+    }
+
+    /// <summary>Fits the complete original monotone entrance and exit above the first occupied row.</summary>
+    /// <param name="page">Existing equipment list.</param>
+    /// <param name="result">Measured bounds in canvas units below the top edge.</param>
+    /// <param name="apply">Whether to change the existing nonanimated parent.</param>
+    /// <returns>Whether the original placement required correction.</returns>
+    internal static bool PlaceFeedback(GameObject page, JObject result, bool apply)
+    {
+        var header = (RectTransform)page.transform.Find("Header");
+        var row = (RectTransform)page.transform.Find("Recommendation");
+        var bar = (RectTransform)page.transform.Find("GrowthFeedback/Bar");
+        if (header.anchorMax.y != 1 || header.pivot.y != 1 || row.anchorMax.y != 1 || row.pivot.y != 1
+            || bar.pivot.y != .5f || bar.rect.height <= 0 || header.offsetMin.y < row.offsetMax.y)
+            throw new InvalidDataException("Unexpected equipment list or feedback geometry.");
+
+        var clip = bar.GetComponent<Animator>().runtimeAnimatorController.animationClips
+            .Single(item => item.name == GrowthFeedbackAnimationNames.entrance);
+        var curves = AnimationUtility.GetCurveBindings(clip)
+            .Where(binding => binding.propertyName == "m_AnchoredPosition.y")
+            .Select(binding => AnimationUtility.GetEditorCurve(clip, binding)).ToArray();
+        if (curves.Length != 2 || curves.Any(curve => !curve.keys.Select(key => key.value)
+            .SequenceEqual(new[] { -57f, 0f, 0f, 135f })))
+            throw new InvalidDataException("Unexpected TipsBar movement.");
+
+        float half = bar.rect.height / 2;
+        float end = -header.offsetMax.y - 24;
+        float center = end - half + curves[0][0].value;
+        float start = center - half - curves[0][curves[0].length - 1].value;
+        if (start <= 0 || end >= -row.offsetMax.y)
+            throw new InvalidDataException("No free equipment feedback band.");
+
+        result["top"] = start;
+        result["bottom"] = end;
+        result["header"] = -header.offsetMax.y;
+        result["recommendation"] = -row.offsetMax.y;
+        bool changed = bar.anchorMin.y != 1 || bar.anchorMax.y != 1 || bar.anchoredPosition.y != -center;
+        if (changed && apply)
+        {
+            bar.anchorMin = new Vector2(bar.anchorMin.x, 1);
+            bar.anchorMax = new Vector2(bar.anchorMax.x, 1);
+            bar.anchoredPosition = new Vector2(bar.anchoredPosition.x, -center);
+        }
+
+        return changed;
+    }
+
     /// <summary>Checks or binds original masks, original row geometry and framework list ownership.</summary>
     /// <param name="dryRun">Whether to inspect every required node without saving any asset.</param>
     /// <returns>Structured native installation diagnostics.</returns>

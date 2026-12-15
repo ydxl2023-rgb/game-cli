@@ -91,7 +91,7 @@ public sealed class UIHomeRecruitEntry : UIWidget<VMHomeRecruitEntry>
             RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, point,
                 canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera, out var position);
             entry.anchoredPosition = position;
-            entry.gameObject.SetActive(scene.PlaceEntry(entry));
+            entry.gameObject.SetActive(true);
         }
     }
 

@@ -104,18 +104,77 @@ public sealed class BattleRandomMapCellView : MonoBehaviour
         return true;
     }
 
-    /// <summary>Keeps the actual clickable event face above the bottom landscape on shorter displays.</summary>
-    /// <param name="top">Top edge of the same canvas foreground.</param>
-    internal void ClearLandscape(float top)
+    /// <summary>Measures a map control in the same unrotated canvas as the landscape.</summary>
+    /// <param name="view">Map container or clickable control.</param>
+    /// <returns>World edges after canvas scaling.</returns>
+    internal static Rect WorldBounds(RectTransform view)
+    {
+        Vector2 min = view.TransformPoint(view.rect.min);
+        Vector2 max = view.TransformPoint(view.rect.max);
+
+        return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+    }
+
+    /// <summary>Restores the discovery point, then finds the nearest free button position above the landscape.</summary>
+    /// <param name="bounds">Visible map above the foreground.</param>
+    /// <param name="occupied">Previously placed map buttons in world coordinates.</param>
+    internal void Place(Rect bounds, List<Rect> occupied)
     {
         if (!isActiveAndEnabled || string.IsNullOrEmpty(eventId))
             return;
 
-        var button = (RectTransform)eventGuide.transform;
         marker.anchoredPosition = sourcePosition;
-        float bottom = button.TransformPoint(button.rect.min).y;
-        if (bottom < top)
-            marker.position += Vector3.up * (top - bottom);
+        var face = WorldBounds((RectTransform)eventGuide.transform);
+        var origin = face.position;
+        face.x = Mathf.Clamp(face.x, bounds.xMin, bounds.xMax - face.width);
+        face.y = Mathf.Clamp(face.y, bounds.yMin, bounds.yMax - face.height);
+        var best = face;
+        float distance = float.PositiveInfinity;
+
+        // Each nearest free coordinate is either the requested one or touches an occupied edge.
+        int count = occupied.Count * 2;
+        for (int x = 0; x <= count && distance > 0; x++)
+        {
+            var candidate = face;
+            if (x > 0)
+            {
+                var other = occupied[(x - 1) / 2];
+                candidate.x = x % 2 == 1 ? other.xMin - face.width : other.xMax;
+            }
+            if (candidate.xMin < bounds.xMin || candidate.xMax > bounds.xMax)
+                continue;
+
+            for (int y = 0; y <= count; y++)
+            {
+                candidate.y = face.y;
+                if (y > 0)
+                {
+                    var other = occupied[(y - 1) / 2];
+                    candidate.y = y % 2 == 1 ? other.yMin - face.height : other.yMax;
+                }
+                float delta = (candidate.position - face.position).sqrMagnitude;
+                if (delta >= distance || candidate.yMin < bounds.yMin || candidate.yMax > bounds.yMax)
+                    continue;
+
+                bool free = true;
+                foreach (var other in occupied)
+                    if (candidate.Overlaps(other))
+                    {
+                        free = false;
+                        break;
+                    }
+                if (!free)
+                    continue;
+
+                best = candidate;
+                distance = delta;
+                if (distance == 0)
+                    break;
+            }
+        }
+
+        marker.position += (Vector3)(best.position - origin);
+        occupied.Add(best);
     }
 
     /// <summary>Hands the original entrance to its looping icon movement at the native delay.</summary>

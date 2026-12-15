@@ -36,4 +36,20 @@ public sealed class BattleMapRewardView : MonoBehaviour
             tierLabels[index].text = string.Format(CommonText.Get(Config.Excel.TEXT_BATTLE_MAP_ITEM_LEVEL), tier * 10);
         }
     }
+
+    /// <summary>Reserves the animated drop list including the spaces between its three rows.</summary>
+    /// <param name="occupied">Map obstacles in world coordinates.</param>
+    internal void ReservePreview(List<Rect> occupied)
+    {
+        foreach (var frame in frames)
+        {
+            if (!frame.isActiveAndEnabled)
+                continue;
+
+            var list = (RectTransform)frame.rectTransform.parent.parent;
+            occupied.Add(BattleRandomMapCellView.WorldBounds(list));
+
+            return;
+        }
+    }
 }

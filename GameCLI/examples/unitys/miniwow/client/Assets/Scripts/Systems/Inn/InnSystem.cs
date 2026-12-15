@@ -198,7 +198,6 @@ public sealed class InnSystem : RuntimeSystem
         }
 
         openingRequest = request;
-        XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10007, visible = true });
 
         return UISystem.GetSingleton().OpenWidget<UIInn>(OnLoaded);
 
@@ -222,6 +221,7 @@ public sealed class InnSystem : RuntimeSystem
         if (widget)
         {
             RefreshInn();
+            XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10007, visible = true });
             XPluginUtility.FireEvent(new HomeFacilityOpened {
                 action = request.guide,
                 buildingId = 60017,

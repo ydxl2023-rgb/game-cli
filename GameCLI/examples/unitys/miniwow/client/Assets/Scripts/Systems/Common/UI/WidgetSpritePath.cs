@@ -1,4 +1,8 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using Oathx.Widget;
+using UnityEngine;
 
 /// <summary>Resolves the original relative settlement artwork address at the existing Sprite display boundary.</summary>
 public static class WidgetSpritePath
@@ -19,4 +23,34 @@ public static class WidgetSpritePath
 
         return path;
     }
+
+    /// <summary>Populates the existing UI cache before the first synchronous list binding.</summary>
+    /// <param name="paths">Sprite addresses used by the requested catalog.</param>
+    /// <param name="complete">Receives the aggregate load result, including joined requests.</param>
+    internal static void Prepare(IEnumerable<string> paths, Action<bool> complete)
+    {
+        var addresses = paths.Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+        int remaining = addresses.Length;
+        if (remaining == 0)
+        {
+            complete(true);
+
+            return;
+        }
+
+        bool loaded = true;
+        var manager = UIResourceManager.GetSingleton();
+        foreach (string address in addresses)
+            manager.LoadAsync<Sprite>(address, OnSprite);
+
+        /// <summary>Counts completions because an in-flight request may have multiple consumers.</summary>
+        /// <param name="value">Cached sprite or the loader's failure result.</param>
+        void OnSprite(UnityEngine.Object value)
+        {
+            loaded &= value is Sprite;
+            if (--remaining == 0)
+                complete(loaded);
+        }
+    }
+
 }

@@ -2221,6 +2221,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   label: {fileID: 340507305}
+  waitingBackground: {fileID: 0}
+  waitingPointer: {fileID: 0}
 --- !u!1 &82863084
 GameObject:
   m_ObjectHideFlags: 0
@@ -28238,6 +28240,7 @@ GameObject:
   - component: {fileID: 607102630}
   - component: {fileID: 607102631}
   - component: {fileID: 607102632}
+  - component: {fileID: 607102633}
   m_Layer: 0
   m_Name: EquipmentPurchasePresentation
   m_TagString: Untagged
@@ -29305,6 +29308,29 @@ CanvasGroup:
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
+--- !u!223 &607102633
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 607102629}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: -1
+  m_TargetDisplay: 0
 --- !u!1 &610790749
 GameObject:
   m_ObjectHideFlags: 0
@@ -35390,6 +35416,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   label: {fileID: 1753270419}
+  waitingBackground: {fileID: 1730399383}
+  waitingPointer: {fileID: 1692936569}
 --- !u!1 &651356235
 GameObject:
   m_ObjectHideFlags: 0
@@ -57325,7 +57353,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -1
   m_TargetDisplay: 0
 --- !u!1 &1026149366
 GameObject:
@@ -70159,6 +70187,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   label: {fileID: 1718167915}
+  waitingBackground: {fileID: 0}
+  waitingPointer: {fileID: 0}
 --- !u!1 &1337825925
 GameObject:
   m_ObjectHideFlags: 0
@@ -78744,6 +78774,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   label: {fileID: 938601271}
+  waitingBackground: {fileID: 1185389977}
+  waitingPointer: {fileID: 1277267027}
 --- !u!1 &1445548231
 GameObject:
   m_ObjectHideFlags: 0
@@ -93271,6 +93303,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   label: {fileID: 950903699}
+  waitingBackground: {fileID: 0}
+  waitingPointer: {fileID: 0}
 --- !u!1 &1715733339
 GameObject:
   m_ObjectHideFlags: 0
@@ -93804,6 +93838,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   label: {fileID: 665102594}
+  waitingBackground: {fileID: 0}
+  waitingPointer: {fileID: 0}
 --- !u!1 &1725074923
 GameObject:
   m_ObjectHideFlags: 0
@@ -94159,6 +94195,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   label: {fileID: 790697329}
+  waitingBackground: {fileID: 0}
+  waitingPointer: {fileID: 0}
 --- !u!1 &1731529177
 GameObject:
   m_ObjectHideFlags: 0
@@ -98252,7 +98290,7 @@ Canvas:
   m_AdditionalShaderChannelsFlag: 0
   m_UpdateRectTransformForStandalone: 0
   m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -1
   m_TargetDisplay: 0
 --- !u!1001 &1857562564
 PrefabInstance:
@@ -111345,6 +111383,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   label: {fileID: 902205113}
+  waitingBackground: {fileID: 0}
+  waitingPointer: {fileID: 0}
 --- !u!1 &2082597153
 GameObject:
   m_ObjectHideFlags: 0

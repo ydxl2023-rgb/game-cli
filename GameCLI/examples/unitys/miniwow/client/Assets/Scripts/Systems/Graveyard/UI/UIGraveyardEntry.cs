@@ -22,6 +22,9 @@ public sealed class UIGraveyardEntry : UIWidget<VMGraveyardEntry>
     /// <summary>Actual committed first-construction state.</summary>
     private bool built;
 
+    /// <summary>Last downward displacement of the complete plaque and its stretched button.</summary>
+    private float activityOffset;
+
     /// <summary>Releases scene and entity aliases when the actual Widget model is detached.</summary>
     /// <param name="value">Current model being released.</param>
     public override void Unref(VM value)
@@ -29,6 +32,7 @@ public sealed class UIGraveyardEntry : UIWidget<VMGraveyardEntry>
         if (!vm || !ReferenceEquals(vm, value))
             return;
 
+        activityOffset = 0;
         scene = null;
         home = null;
 
@@ -89,5 +93,17 @@ public sealed class UIGraveyardEntry : UIWidget<VMGraveyardEntry>
         // RepairClick stretches across EntryVisible. Keep the hit area and the price together.
         vm.EntryVisible = available && input && screen.z > 0 && (!built || nearby)
             && scene.PlaceBuildingRepair(bubble, bubble);
+        if (!built && available && input && screen.z > 0 && UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud))
+        {
+            Vector2 min = bubble.TransformPoint(bubble.rect.min);
+            Vector2 max = bubble.TransformPoint(bubble.rect.max);
+            float clearance = hud.ActivityClearance(Rect.MinMaxRect(min.x, min.y, max.x, max.y));
+            activityOffset = Mathf.Max(clearance, Mathf.MoveTowards(activityOffset, 0,
+                (max.y - min.y) * Time.unscaledDeltaTime / .2f));
+            if (activityOffset > 0)
+                bubble.position -= Vector3.up * activityOffset;
+        }
+        else
+            activityOffset = 0;
     }
 }

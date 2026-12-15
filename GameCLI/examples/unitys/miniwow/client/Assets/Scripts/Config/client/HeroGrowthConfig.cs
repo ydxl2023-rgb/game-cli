@@ -103,6 +103,12 @@ namespace Config
         public bool Limit { get; private set; }
 
         /// <summary>
+        /// MaxAttribute
+        /// </summary>
+        [JsonProperty]
+        public List<int> MaxAttribute { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (HeroGrowth exists)

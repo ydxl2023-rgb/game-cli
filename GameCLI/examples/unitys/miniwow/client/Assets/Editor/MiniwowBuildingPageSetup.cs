@@ -247,6 +247,9 @@ public static partial class MiniwowBuildingPageSetup
             var originalFields = original ? new SerializedObject(original) : null;
             var feedback = original ? originalFields.FindProperty("feedbackMotion").objectReferenceValue
                 : root.GetComponent<UIBuilding>().GetComponentInChildren<GrowthFeedbackMotion>(true);
+            if (original)
+                MiniwowGrowthFeedbackSetup.CenterClone((GrowthFeedbackMotion)feedback);
+
             var glow = root.GetComponentsInChildren<BuildingUpgradeEffect>(true)
                 .Single(effect => effect && effect.name == "UpgradeGlow");
             var commit = root.GetComponentsInChildren<BuildingUpgradeEffect>(true)

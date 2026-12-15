@@ -449,7 +449,6 @@ public sealed class HospitalSystem : RuntimeSystem
         if (!IsActive())
             return;
 
-        XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10006, visible = true });
         var ui = UISystem.GetSingleton();
         if (ui.TryGetWidget<UIHospital>(out var hospital))
             OnHospitalOpened(hospital);
@@ -467,6 +466,7 @@ public sealed class HospitalSystem : RuntimeSystem
             var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
             var hospital = XEntityManager.GetSingleton().QueryEntity<HospitalEntity>();
             widget.Invalidate(hospital, entity, tasks);
+            XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10006, visible = true });
             CompleteNavigation(true);
         }
         else

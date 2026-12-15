@@ -26,6 +26,9 @@ public sealed class ShopSystem : RuntimeSystem
     /// <summary>Current opening request retained only until the framework completes its page load.</summary>
     private ShopOpenRequested openingRequest;
 
+    /// <summary>Owns the catalog assets before the shell enters the framework's loading map.</summary>
+    private HomeEntryRequested marketRequest;
+
     /// <summary>Installs only this system's event subscriptions.</summary>
     /// <returns>Whether subscriptions were installed.</returns>
     public override bool OnActive()
@@ -125,24 +128,86 @@ public sealed class ShopSystem : RuntimeSystem
             return;
 
         var ui = UISystem.GetSingleton();
-        if (ui.TryGetWidget<UIMarketShop>(out _) || ui.TryGetWidget<UIShop>(out _) || openingRequest != null)
+        if (ui.TryGetWidget<UIMarketShop>(out _) || ui.TryGetWidget<UIShop>(out _)
+            || openingRequest != null || marketRequest != null)
             return;
 
         var entity = XEntityManager.GetSingleton().QueryEntity<ShopEntity>();
         var first = Config.Excel.shopShowConfig.Values.OrderBy(row => row.Order).First(row => row.Feature == 0);
         entity.ChangePage(first.ID, entity.tier);
-        XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10005, visible = true });
-        ui.OpenWidget<UIMarketShop>(OnMarketOpened);
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        marketRequest = message;
+        WidgetSpritePath.Prepare(MarketSprites(entity, home.village), OnPrepared);
+
+        /// <summary>Loads the shared list template once for both tabs.</summary>
+        /// <param name="loaded">Whether current catalog sprites are cached.</param>
+        void OnPrepared(bool loaded)
+        {
+            if (!ReferenceEquals(marketRequest, message))
+                return;
+
+            if (!loaded)
+            {
+                marketRequest = null;
+
+                return;
+            }
+
+            UIResourceManager.GetSingleton().LoadAsync<GameObject>(
+                "Assets/Data/Widgets/Shop/UIMarketList.prefab", OnList);
+        }
+
+        /// <summary>Hands the loaded template to the matching shell.</summary>
+        /// <param name="asset">Resolved list prefab.</param>
+        void OnList(Object asset)
+        {
+            if (!ReferenceEquals(marketRequest, message))
+                return;
+
+            if (!(asset is GameObject prefab))
+            {
+                marketRequest = null;
+
+                return;
+            }
+
+            XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10005, visible = true });
+
+            ui.OpenWidget<UIMarketShop>(widget =>
+            {
+                marketRequest = null;
+                if (widget)
+                {
+                    widget.SetTemplate(prefab);
+                    RefreshShop();
+                }
+                else
+                    XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10005, visible = false });
+            });
+        }
     }
 
-    /// <summary>Publishes contents only after the widget is ready.</summary>
-    /// <param name="widget">Loaded market screen.</param>
-    private void OnMarketOpened(UIMarketShop widget)
+    /// <summary>Includes currency and button sprites for the current group versions of both tabs.</summary>
+    /// <param name="shop">Catalog rule owner.</param>
+    /// <param name="inventory">Player level and offer eligibility.</param>
+    /// <returns>Configured art needed by market bindings.</returns>
+    private static System.Collections.Generic.IEnumerable<string> MarketSprites(ShopEntity shop,
+        HomeVillageEntity inventory)
     {
-        if (widget)
-            RefreshShop();
-        else
-            XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10005, visible = false });
+        foreach (var tab in Config.Excel.shopShowConfig.Values)
+        {
+            yield return tab.IconPath;
+            foreach (string icon in tab.ResourceIcons)
+                yield return icon;
+
+            foreach (int id in shop.GetOffers(tab.ID, inventory))
+            {
+                var row = Config.Excel.shopGoodsConfig[id];
+                yield return row.IconPath;
+                if (row.Prices.Count > 0)
+                    yield return row.CurrencyIconPath;
+            }
+        }
     }
 
     /// <summary>Switches only to a visible and unlocked shop.</summary>
@@ -291,21 +356,58 @@ public sealed class ShopSystem : RuntimeSystem
                 previous.Cancel();
         }
 
-        if (UISystem.GetSingleton().TryGetWidget<UIMarketShop>(out _))
+        if (marketRequest != null || UISystem.GetSingleton().TryGetWidget<UIMarketShop>(out _))
             CloseShop();
 
         entity.ChangePage((int)ShopCategory.AuctionHouse, tier);
         openingRequest = request;
-        XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10005, visible = true });
-        UISystem.GetSingleton().OpenWidget<UIShop>(OnLoaded);
+        WidgetSpritePath.Prepare(TradeSprites(entity, homeEntity.village), OnPrepared);
 
         return true;
+
+        /// <summary>Opens the trading floor only for the request still owning the guide.</summary>
+        /// <param name="loaded">Whether the current offer and listing artwork is ready.</param>
+        void OnPrepared(bool loaded)
+        {
+            if (!ReferenceEquals(openingRequest, request))
+                return;
+
+            if (!loaded)
+            {
+                OnShopOpened(null, request);
+
+                return;
+            }
+
+            XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10005, visible = true });
+            UISystem.GetSingleton().OpenWidget<UIShop>(OnLoaded);
+        }
 
         /// <summary>Retains the exact request through asynchronous resource completion.</summary>
         /// <param name="widget">Page supplied by the UI framework.</param>
         void OnLoaded(UIShop widget)
         {
             OnShopOpened(widget, request);
+        }
+    }
+
+    /// <summary>Collects current material offers and the visible resale inventory.</summary>
+    /// <param name="shop">Selected trade tier.</param>
+    /// <param name="inventory">Live seller and item data.</param>
+    /// <returns>Addresses shared with the trading cards.</returns>
+    private static System.Collections.Generic.IEnumerable<string> TradeSprites(ShopEntity shop,
+        HomeVillageEntity inventory)
+    {
+        foreach (int id in shop.GetOffers(shop.shopType, inventory, shop.tier))
+            yield return Config.Excel.shopGoodsConfig[id].IconPath;
+
+        foreach (var row in inventory.equipmentListings)
+        {
+            var item = Config.Excel.blacksmithRecipeConfig[row.item.recipeId];
+            yield return item.IconPath;
+            yield return item.QualityFramePath;
+            yield return Config.Excel.heroGrowthConfig[row.seller].Portrait;
+            yield return Config.Excel.blacksmithHeroConfig[row.seller].HeadFramePath;
         }
     }
 
@@ -581,6 +683,7 @@ public sealed class ShopSystem : RuntimeSystem
     /// <summary>Releases the complete trading presentation.</summary>
     private void CloseShop()
     {
+        marketRequest = null;
         openingRequest = null;
         var entity = XEntityManager.GetSingleton().QueryEntity<ShopEntity>();
         entity.Cancel();

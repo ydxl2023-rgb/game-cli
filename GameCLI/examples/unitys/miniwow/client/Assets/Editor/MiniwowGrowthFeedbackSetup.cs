@@ -448,12 +448,25 @@ public static class MiniwowGrowthFeedbackSetup
                 child.gameObject.layer = root.layer;
 
             tip.gameObject.SetActive(false);
+            if (widget is UIBlacksmith)
+                MiniwowEquipmentSetup.PlaceFeedback(root, new JObject(), true);
+
             PrefabUtility.SaveAsPrefabAsset(root, path);
         }
         finally
         {
             PrefabUtility.UnloadPrefabContents(root);
         }
+    }
+
+    /// <summary>Restores the shared source placement when cloning the equipment list for other pages.</summary>
+    /// <param name="feedback">Feedback cloned from the list.</param>
+    internal static void CenterClone(GrowthFeedbackMotion feedback)
+    {
+        var bar = (RectTransform)feedback.transform.Find("Bar");
+        bar.anchorMin = new Vector2(0, .5f);
+        bar.anchorMax = new Vector2(1, .5f);
+        bar.anchoredPosition = new Vector2(0, -.75f);
     }
 
     /// <summary>Creates one native rectangle owned by the reviewed page.</summary>

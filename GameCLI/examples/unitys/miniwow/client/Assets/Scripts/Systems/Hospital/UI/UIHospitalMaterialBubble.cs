@@ -122,7 +122,7 @@ public sealed class UIHospitalMaterialBubble : UIWidget<VMHospitalMaterialBubble
         panel.anchoredPosition = new Vector2(x, y);
         arrow.anchorMin = new Vector2(.5f, above ? 0 : 1);
         arrow.anchorMax = arrow.anchorMin;
-        arrow.anchoredPosition = new Vector2(point.x - x, (above ? -1 : 1) * edge * .5f);
-        arrow.localRotation = Quaternion.Euler(0, 0, above ? 180 : 0);
+        arrow.anchoredPosition = new Vector2(point.x - x, 0);
+        arrow.localRotation = Quaternion.Euler(0, 0, above ? 0 : 180);
     }
 }

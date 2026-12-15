@@ -306,4 +306,132 @@ public partial class VMRecruitCall : VM
     /// <summary>Actual pending checkbox selection before confirmation.</summary>
     [Binding(typeof(SyncVisible))]
     bool abandonWarningSelected;
+
+    /// <summary>Inspects the first displayed candidate.</summary>
+    [Binding]
+    ButtonClick firstCandidateClick;
+
+    /// <summary>Inspects the second displayed candidate.</summary>
+    [Binding]
+    ButtonClick secondCandidateClick;
+
+    /// <summary>Inspects the third displayed candidate.</summary>
+    [Binding]
+    ButtonClick thirdCandidateClick;
+
+    /// <summary>Closes the preview without dismissing the recruitment page.</summary>
+    [Binding]
+    ButtonClick candidatePreviewCloseClick;
+
+    /// <summary>Full-screen input ownership while inspecting one candidate.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool candidatePreviewVisible;
+
+    /// <summary>Loaded read-only candidate details.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool heroVisible;
+
+    /// <summary>Projected hero portrait.</summary>
+    [Binding(typeof(SyncSprite))]
+    string previewHero;
+
+    /// <summary>Original portrait quality frame.</summary>
+    [Binding(typeof(SyncSprite))]
+    string heroFrame;
+
+    /// <summary>Hero profession icon.</summary>
+    [Binding(typeof(SyncSprite))]
+    string heroTrade;
+
+    /// <summary>Hero character name.</summary>
+    [Binding(typeof(SyncText))]
+    string heroName;
+
+    /// <summary>Source maximum attack.</summary>
+    [Binding(typeof(SyncText))]
+    string heroAttack;
+
+    /// <summary>Source maximum armor.</summary>
+    [Binding(typeof(SyncText))]
+    string heroArmor;
+
+    /// <summary>Source maximum health.</summary>
+    [Binding(typeof(SyncText))]
+    string heroLife;
+
+    /// <summary>Maximum-star skill image in slot 0.</summary>
+    [Binding(typeof(SyncSprite))]
+    string previewSkill0;
+
+    /// <summary>Maximum-star skill level in slot 0.</summary>
+    [Binding(typeof(SyncText))]
+    string previewLevel0;
+
+    /// <summary>Maximum-star skill image in slot 1.</summary>
+    [Binding(typeof(SyncSprite))]
+    string previewSkill1;
+
+    /// <summary>Maximum-star skill level in slot 1.</summary>
+    [Binding(typeof(SyncText))]
+    string previewLevel1;
+
+    /// <summary>Maximum-star skill image in slot 2.</summary>
+    [Binding(typeof(SyncSprite))]
+    string previewSkill2;
+
+    /// <summary>Maximum-star skill level in slot 2.</summary>
+    [Binding(typeof(SyncText))]
+    string previewLevel2;
+
+    /// <summary>Opens the original skill in candidate slot 0.</summary>
+    [Binding]
+    ButtonClick previewSkill0Click;
+
+    /// <summary>Opens the original skill in candidate slot 1.</summary>
+    [Binding]
+    ButtonClick previewSkill1Click;
+
+    /// <summary>Opens the original skill in candidate slot 2.</summary>
+    [Binding]
+    ButtonClick previewSkill2Click;
+
+    /// <summary>Returns to the open candidate without changing the pool.</summary>
+    [Binding]
+    ButtonClick bubbleDismissClick;
+
+    /// <summary>Returns to the same skill and scroll positions.</summary>
+    [Binding]
+    ButtonClick linkDismissClick;
+
+    /// <summary>Owns input above the candidate while a skill is shown.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool bubbleVisible;
+
+    /// <summary>Name of the selected maximum-star version.</summary>
+    [Binding(typeof(SyncText))]
+    string bubbleName;
+
+    /// <summary>Original skill image.</summary>
+    [Binding(typeof(SyncSprite))]
+    string bubbleIcon;
+
+    /// <summary>Localized version caption.</summary>
+    [Binding(typeof(SyncText))]
+    string bubbleLevel;
+
+    /// <summary>Initial skill effect and its actual unlock gate.</summary>
+    [Binding(typeof(SyncText))]
+    string bubbleDescription;
+
+    /// <summary>Ordered later effects of the same skill.</summary>
+    [Binding(typeof(SyncText))]
+    string bubbleNext;
+
+    /// <summary>Owns input above the skill description.</summary>
+    [Binding(typeof(SyncVisible))]
+    bool linkVisible;
+
+    /// <summary>Original explanation of the tapped word.</summary>
+    [Binding(typeof(SyncText))]
+    string linkDescription;
 }

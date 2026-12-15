@@ -137,9 +137,6 @@ public sealed class UIHome : UIWidget<VMHome>
     [SerializeField]
     private GameObject[] openingHidden;
 
-    /// <summary>Live button geometry, including activity cells after the current list reflow.</summary>
-    private readonly List<Button> hudButtons = new List<Button>();
-
     /// <summary>Original highlighted background shown for a completed, unclaimed task.</summary>
     [SerializeField]
     private GameObject taskCompleted;
@@ -170,19 +167,11 @@ public sealed class UIHome : UIWidget<VMHome>
     [SerializeField]
     private HomeRewardView rewards;
 
-    /// <summary>Supplies foreground plates and active click areas for the lower world bubble layer.</summary>
-    /// <param name="bounds">Screen rectangles owned by the current frame's projection.</param>
-    public void CollectHudBounds(List<Rect> bounds)
-    {
-        foreach (var part in openingHidden)
-            if (part.activeInHierarchy && part.TryGetComponent<Graphic>(out var graphic) && graphic.enabled)
-                bounds.Add(HomeEquipmentPurchaseView.OverlayRect(graphic.rectTransform));
+    /// <summary>Visible activity cells relative to the authored guide button, in canvas units.</summary>
+    private readonly List<Vector2> activityCells = new List<Vector2>();
 
-        GetComponentsInChildren(false, hudButtons);
-        foreach (var button in hudButtons)
-            if (button.isActiveAndEnabled && button.transform != transform)
-                bounds.Add(HomeEquipmentPurchaseView.OverlayRect((RectTransform)button.transform));
-    }
+    /// <summary>Current grid displacement of the guide button, including locked states.</summary>
+    private Vector2 activityReference;
 
     /// <summary>Projects the original sign activity red dot from current eligibility.</summary>
     /// <param name="visible">Whether at least one eligible day is unclaimed.</param>
@@ -347,6 +336,7 @@ public sealed class UIHome : UIWidget<VMHome>
             vm.Entries = new VList<VMHomeEntry>(entries);
         }
 
+        activityCells.Clear();
         int activityIndex = 0;
         int functionIndex = 0;
 
@@ -362,7 +352,12 @@ public sealed class UIHome : UIWidget<VMHome>
 
             if (entry.group == nameof(HomeEntryGroup.Activity))
             {
-                presentation.Position = new Vector2((activityIndex % 3) * 132, -(activityIndex / 3) * 142);
+                Vector2 cell = new Vector2((activityIndex % 3) * 132, -(activityIndex / 3) * 142);
+                presentation.Position = cell;
+                if (entry.visible)
+                    activityCells.Add(cell);
+                if (entry.route == HomeEntryRoute.GrowthTrial)
+                    activityReference = cell;
                 if (entry.route == HomeEntryRoute.GrowthTrial)
                     growthTrialTarget.BindKey(entry.visible && entry.unlocked
                         ? "Main/MainPage/ActivityButtonListCom/Activities/" + activityIndex
@@ -455,6 +450,28 @@ public sealed class UIHome : UIWidget<VMHome>
     public void ShowIdleFull(bool visible)
     {
         idleFullDot.SetActive(visible);
+    }
+
+    /// <summary>Returns the downward clearance below overlapping live activity cells in overlay pixels.</summary>
+    /// <param name="bounds">Projected world artwork and hit rectangle.</param>
+    /// <returns>Zero outside the visible activity grid.</returns>
+    internal float ActivityClearance(Rect bounds)
+    {
+        if (!isActiveAndEnabled || !settlementButton.gameObject.activeInHierarchy)
+            return 0;
+
+        var target = (RectTransform)growthTrialTarget.transform;
+        float top = bounds.yMax;
+        foreach (var cell in activityCells)
+        {
+            Vector2 delta = cell - activityReference;
+            Vector2 min = target.TransformPoint(target.rect.min + delta);
+            Vector2 max = target.TransformPoint(target.rect.max + delta);
+            if (bounds.Overlaps(Rect.MinMaxRect(min.x, min.y, max.x, max.y)))
+                bounds.y -= bounds.yMax - min.y;
+        }
+
+        return top - bounds.yMax;
     }
 
     /// <summary>Binds fixed intentions exactly once.</summary>

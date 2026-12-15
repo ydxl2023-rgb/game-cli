@@ -27,6 +27,16 @@ public static class MiniwowHeroPageSetup
     /// <summary>Original FGUI units to product reference units.</summary>
     private const float scale = 1.5f;
 
+    /// <summary>Common name gear pages in their original order, including the unused first page.</summary>
+    internal static readonly Color32[] titleColors =
+    {
+        new Color32(255, 245, 228, 255),
+        new Color32(79, 236, 24, 255),
+        new Color32(1, 208, 255, 255),
+        new Color32(254, 78, 241, 255),
+        new Color32(255, 166, 39, 255)
+    };
+
     /// <summary>Receives explicit edit-mode requests using the existing building authoring convention.</summary>
     static MiniwowHeroPageSetup()
     {
@@ -243,6 +253,13 @@ public static class MiniwowHeroPageSetup
         File.Delete(request);
         try
         {
+            if (action == "title-preview" || action == "title-apply" || action == "title-verify")
+            {
+                File.WriteAllText(response, ReviewTitles(action));
+
+                return;
+            }
+
             if (action != "preview" && action != "apply")
                 throw new InvalidDataException(action);
 
@@ -252,6 +269,91 @@ public static class MiniwowHeroPageSetup
         {
             File.WriteAllText(response, error.ToString());
         }
+    }
+
+    /// <summary>Sets the original SkillDetailCom name face, black stroke and five quality pages.</summary>
+    /// <param name="fields">Widget owning the displayed skill.</param>
+    /// <param name="panel">Existing skill panel.</param>
+    /// <param name="apply">Whether to stage the authored values.</param>
+    /// <returns>Whether the widget references and visual settings match the original.</returns>
+    internal static bool BindSkillTitle(SerializedObject fields, Transform panel, bool apply)
+    {
+        var label = panel.Find("BubbleName").GetComponent<Text>();
+        var font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Data/Widgets/Common/Fonts/hanyijingkai.ttf");
+        var stroke = new Vector2(2, -2) * scale;
+        var outline = label.GetComponent<Outline>();
+        var title = fields.FindProperty("skillTitle");
+        var caption = title.FindPropertyRelative("caption");
+        var colors = title.FindPropertyRelative("colors");
+        if (!font || panel.name != "SkillBubbleVisible" || label.rectTransform.sizeDelta.x < 144 * scale)
+            throw new InvalidDataException("Missing SkillDetailCom title or font.");
+
+        if (apply)
+        {
+            label.font = font;
+            label.fontSize = label.resizeTextMaxSize = Mathf.RoundToInt(36 * scale);
+            if (!outline)
+                outline = label.gameObject.AddComponent<Outline>();
+
+            outline.effectColor = Color.black;
+            outline.effectDistance = stroke;
+            caption.objectReferenceValue = label;
+            colors.arraySize = titleColors.Length;
+            for (int index = 0; index < titleColors.Length; index++)
+                colors.GetArrayElementAtIndex(index).colorValue = titleColors[index];
+        }
+
+        return label.font == font && label.fontSize == 36 * scale && label.resizeTextMaxSize == label.fontSize
+            && outline && outline.effectColor == Color.black && outline.effectDistance == stroke
+            && caption.objectReferenceValue == label && colors.arraySize == titleColors.Length
+            && titleColors.Select((value, index) => colors.GetArrayElementAtIndex(index).colorValue == (Color)value)
+                .All(match => match);
+    }
+
+    /// <summary>Changes only the five existing consumers of the shared native skill panel.</summary>
+    /// <param name="action">Preview, apply or verify the isolated title repair.</param>
+    /// <returns>Before and reloaded state per widget.</returns>
+    private static string ReviewTitles(string action)
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        var rows = new JArray();
+        foreach (string page in new[] { "Hero/UIHero", "Recruit/UIRecruitCall", "FirstRecharge/UIFirstRecharge",
+            "GrowthTrial/UIGrowthTrial", "SevenDaySign/UISevenDaySign" })
+        {
+            string asset = "Assets/Data/Widgets/" + page + ".prefab";
+            var root = PrefabUtility.LoadPrefabContents(asset);
+            bool before;
+            try
+            {
+                var widget = root.GetComponents<MonoBehaviour>().Single(item => item.GetType().Name == root.name);
+                var fields = new SerializedObject(widget);
+                var panel = (Transform)fields.FindProperty("skillBubble").objectReferenceValue;
+                before = BindSkillTitle(fields, panel, false);
+                if (!before && action != "title-verify")
+                {
+                    if (!BindSkillTitle(fields, panel, true))
+                        throw new InvalidDataException(asset);
+
+                    fields.ApplyModifiedPropertiesWithoutUndo();
+                    if (action == "title-apply")
+                        PrefabUtility.SaveAsPrefabAsset(root, asset);
+                }
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+
+            var saved = AssetDatabase.LoadAssetAtPath<GameObject>(asset);
+            var owner = saved.GetComponents<MonoBehaviour>().Single(item => item.GetType().Name == saved.name);
+            var serialized = new SerializedObject(owner);
+            var bubble = (Transform)serialized.FindProperty("skillBubble").objectReferenceValue;
+            rows.Add(new JObject { ["path"] = asset, ["before"] = before,
+                ["matched"] = BindSkillTitle(serialized, bubble, false) });
+        }
+
+        return new JObject { ["mode"] = action, ["rows"] = rows,
+            ["ok"] = action == "title-preview" || rows.All(row => (bool)row["matched"]) }.ToString();
     }
 
     /// <summary>Adds actual skill-icon input to the original obtained page without replacing its existing art.</summary>
@@ -846,6 +948,7 @@ public static class MiniwowHeroPageSetup
         var panel = Bubble(layer, fields, "SkillBubbleVisible", "skillBubble", "skillArrow", 497, 484);
         Picture(panel, "BubbleIcon", 10, 5, 145, 153);
         Label(panel, "BubbleName", 160, 34, 307, 54, 31, "", true).alignment = TextAnchor.MiddleLeft;
+        BindSkillTitle(fields, panel, true);
         Label(panel, "BubbleLevel", 160, 94, 307, 40, 24, "", true).alignment = TextAnchor.MiddleLeft;
         var first = Box(panel, "InitialEffect", 30, 166, 438, 114);
         fields.FindProperty("firstLevel").objectReferenceValue = Description(first, "BubbleDescription");
@@ -882,6 +985,7 @@ public static class MiniwowHeroPageSetup
         image.type = Image.Type.Sliced;
         var arrow = Box(panel, pointer, 0, 0, 40, 22, .5f);
         arrow.anchorMin = arrow.anchorMax = new Vector2(.5f, .5f);
+        MiniwowUiPolishSetup.SetPreviewArrow(arrow);
         Paint(arrow, null).sprite = AssetDatabase.LoadAssetAtPath<Sprite>(common + "3.png");
         fields.FindProperty(surface).objectReferenceValue = panel;
         fields.FindProperty(pointer).objectReferenceValue = arrow;

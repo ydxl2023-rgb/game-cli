@@ -582,7 +582,7 @@ public static class MiniwowChapterTaskSetup
         Paint(tip, "common_bg_13_2").raycastTarget = true;
         var arrow = Rect(tip, prefix + "Arrow", 0, 0, 40, 22);
         arrow.anchorMin = arrow.anchorMax = Vector2.one * .5f;
-        arrow.pivot = new Vector2(.5f, 1);
+        MiniwowUiPolishSetup.SetPreviewArrow(arrow);
         Paint(arrow, "common_bg_13_3");
         Set(widget, prefix + "Tip", tip);
         Set(widget, prefix + "Arrow", arrow);
