@@ -3,7 +3,7 @@
 2026-12-13。完整范围和本次用户批准规则见[补齐计划](NEXT-HERO-COMPLETION-PLAN.md)，资源铺量单列[MW-071](HERO-RESOURCE-ROLLOUT-PLAN.md)。以下内容整体复制到同项目新会话执行。
 
 ```text
-继续 Miniwow 复刻，执行 MW-070：补齐英雄基础机制。直接完成实现、集成和独立整体验收。本次先补机制，MW-071的逐英雄资源铺量另列，不同时启动其他完整系统。
+继续 Miniwow 开发，执行 MW-070：补齐英雄基础机制。直接完成实现、集成和独立整体验收。本次先补机制，MW-071的逐英雄资源铺量另列，不同时启动其他完整系统。
 
 工程 D:/sv_client/game-cli/GameCLI；产品 examples/unitys/miniwow；唯一 Unity 为产品下 client。规划基线 5c5f169683c589ac7d577e80be03ddfeaff31ad4，包含英雄提交 e767aea1。先核实时工单、HEAD和工作区，保留用户修改，复用MW-069已交付合成/升星/技能属性/旧档/页面，不重做已通过部分。
 

@@ -1,5 +1,7 @@
 # MW-077 装备交付与独立验收记录
 
+**当前状态（2026-12-14用户确认结案）：MW-077功能已完成并提交，数据库同步为done，性能问题由独立专项继续处理。** 唯一明确功能阻断已在本文末追加修复并实测，状态依据见[STATUS.md](STATUS.md)。下文三轮历史裁定、原始独立签字和证据范围保留，不把历史失败改写为通过，也不补造新一轮整体签字；旧“停止/未提交”等描述按各自发生时点理解。
+
 仅涉及 examples/unitys/miniwow。正式源 [propBlacksmith.xlsx](../../config/propBlacksmith.xlsx)、[propCommonText.xlsx](../../config/propCommonText.xlsx) 由 [configure.py](configure.py) 暂存后安装，经 [统一导表](../town/export-scene-config.ps1) 生成类型、加载注册和数据。运行态使用正式表。原生装配通过 Editor 中的 MiniwowForgeResourcesSetup、MiniwowEquipmentPurchaseSetup、MiniwowHeroEquipmentSetup、MiniwowMarketSetup、MiniwowForgeCatalogSetup、MiniwowForgeDealSetup、MiniwowForgeProductionSetup 完成。原始依据见 [UI 解码](resources/source-ui.json)、[引用位置](resources/source-usage.json)、[资源映射](resources/manifest.json)、[柜台点](resources/world-points.json)。
 
 ## 机制和核查入口

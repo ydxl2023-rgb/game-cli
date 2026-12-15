@@ -24,9 +24,13 @@ chapters={r['ID']:r['TaskId'] for r in read(ROOT/'research/config-study/tables/t
 all_ids=[i for ids in chapters.values() for i in ids]
 tax_audit=runpy.run_path(str(TOOLS/'random-dungeon-system/acceptance/ledger.py'))
 assert len(all_ids)==len(set(all_ids))==63
+next_chapter=config('TaskChapter')['10']['NextChapterID']
+assert next_chapter in (0,11)
+if next_chapter:
+    assert config('TaskChapter')['11']['TaskIDs']==read(ROOT/'research/config-study/tables/tbchaptertask.json')[10]['TaskId']
 for c,ids in chapters.items():
     row=config('TaskChapter')[str(c)]
-    assert ids==row['TaskIDs'] and row['NextChapterID']==(c+1 if c<10 else 0)
+    assert ids==row['TaskIDs'] and row['NextChapterID']==(c+1 if c<10 else next_chapter)
 assert chapters[7][0]==60972 and chapters[10][-1]==61194
 ready={row['ID'] for row in config('HeroResource').values() if row['WorldReady'] and row['BattleReady']}
 dialogues=read(ROOT/'research/config-study/tables/tbconversation.json')
@@ -67,7 +71,7 @@ def roundtrip(data):
 
 def verify_prefix(data):
     tasks,s=roundtrip(data)
-    assert 6<=tasks['chapterId']<=10
+    assert 6<=tasks['chapterId']<=(14 if next_chapter else 10)
     claimed=[t['id'] for t in tasks['tasks'] if t['status']==2]
     for i in all_ids[:41]:
         assert claimed.count(i)==1,i
@@ -169,14 +173,28 @@ class Late(equip.EquipmentReview):
         self.home()
         self.mark('building-'+str(target))
 
+    def visible_task(self,i):
+        view=open_tasks(self)
+        for _ in range(10):
+            area=next(a['rect'] for a in view['areas'] if a['name']=='Tasks')
+            rect=next(r['rect'] for r in view['rows'] if r['id']==i)
+            if area[1]-1<=rect[1] and rect[3]<=area[3]+1:
+                return view
+            delta=-130 if rect[1]<area[1] else 130
+            wheel=self.note('task-wheel',self.call('Chapter076Observer','Scroll','Tasks',delta))
+            assert wheel.lower()=='true'
+            time.sleep(.55)
+            view=self.note('wheel-result',page(self))
+        raise RuntimeError('Timed out: chapter row '+str(i))
+
     def claim(self,i):
         with self.segment(f'claim-{i}'):
             before=self.observe()
             assert current(before,i)['status']=='Completed' and i not in before['save']['receipts']
-            view=open_tasks(self)
+            view=self.visible_task(i)
             assert any(t['id']==i and t['claim'] for t in view['rows'])
             popup(self,i)
-            if i==60972:
+            if i in (60972,61316,61420,61422):
                 self.wait(lambda:self.shown('UIFeatureUnlock'),'dual-shop unlock',25)
                 time.sleep(.85)
                 self.note('shop-unlocks',self.observe_page('UIFeatureUnlock'))
@@ -193,7 +211,7 @@ class Late(equip.EquipmentReview):
             self.note('claim-deltas',dict(task=i,rewards=expected,next=after['tracked']))
         task,s=self.mark(f'claimed-{i}')
         assert current(task,i)['status']==2 and s['receipts'].count(i)==1
-        if before['chapter']!=after['chapter'] or set(all_ids)<=set(t['id'] for t in task['tasks'] if t['status']==2):
+        if before['chapter']!=after['chapter'] or (not after['tracked'] and all(current(task,t)['status']==2 for t in all_ids)):
             self.login()
             self.full_restart()
             self.load_observer()
@@ -207,7 +225,7 @@ class Late(equip.EquipmentReview):
             assert self.observe()['tracked']==after['tracked']
 
     def jump(self,i):
-        view=open_tasks(self)
+        view=self.visible_task(i)
         assert any(t['id']==i and t['jump'] for t in view['rows'])
         press(self,'JumpClick',i)
         self.wait(lambda:not page(self)['chapter'],'leave chapter page',12)
@@ -228,7 +246,7 @@ class Late(equip.EquipmentReview):
                 if self.shown('UIHomeSettlement'):
                     self.form('UIHomeSettlement','CloseClick')
                 assert self.money()['settlementLevel']==4 and balance(s,70001)-balance(self.money(),70001)==3000
-            elif i==60757:
+            elif i in (60757,61307):
                 press(self,'Main/MainPage/ExploreBtn')
                 self.form('UIBattleEntry','ExploreLevelClick')
                 order=self.form('UIExploreLevel','UpgradeClick')
@@ -237,15 +255,15 @@ class Late(equip.EquipmentReview):
                 self.form('UIExploreLevelTips','CloseClick',True)
                 self.form('UIExploreLevel','CloseClick')
                 press(self,'CloseClick')
-                assert self.money()['explore']['areaLevels']['1']==2
+                assert self.money()['explore']['areaLevels']['1']==s['explore']['areaLevels']['1']+1
             else:
                 self.wait(lambda:self.shown('UIBlacksmith'),'guided equipment store',60)
                 self.note('upgrade-guide',page(self))
                 pointer=self.form('UIBlacksmith','UpgradeClick')
                 a,b=pointer['before'],pointer['after']
-                assert a['buildings'][str(shop)]==1 and b['buildings'][str(shop)]==2
+                assert a['buildings'][str(shop)]==s['buildings'][str(shop)] and b['buildings'][str(shop)]==s['buildings'][str(shop)]+1
                 assert balance(a,70001)-balance(b,70001)==1100
-                self.shop_result(shop,2,s)
+                self.shop_result(shop,s['buildings'][str(shop)]+1,s)
             self.home()
 
     def talk(self,i):
@@ -427,6 +445,30 @@ class Late(equip.EquipmentReview):
             press(self,'CloseClick')
             self.home()
 
+    def collect_income(self):
+        # The idle-production integration adds a second ledger and a separate popup.
+        # Read both sides of the actual receive pointer in the same frame.
+        self.current_case=f'{self.sequence:04}-income'
+        result=self.heroes.click('UIHomeTax','ReceiveButton')
+        before,taken=result['before'],result['after']
+        tax=taken['tax']['collectionReceipts']
+        token,=tax.keys()-before['tax']['collectionReceipts'].keys()
+        assert tax[token]==before['tax']['balance']>0
+        assert taken['tax']['collections']==before['tax']['collections']+1
+        idle=taken['idle']['receipts']
+        assert idle.keys()-before['idle']['receipts'].keys()<={token}
+        assert token not in before['idle']['receipts']
+        assert balance(taken,70001)-balance(before,70001)==tax[token]+idle.get(token,0)
+        self.note('claimed-tax',taken)
+        self.note('tax-ledger',dict(receipt=token,tax=tax[token],idle=idle.get(token,0),
+                                    accounts=tax_audit['accounts'](taken)))
+        self.wait(lambda:self.heroes.ready('UIHomeTaxReward','CloseClick'),'income reward',35)
+        self.heroes.page('UIHomeTaxReward')
+        time.sleep(.8)
+        self.heroes.close('UIHomeTaxReward')
+        self.heroes.close('UIHomeTax')
+        self.home()
+
     def dungeon(self,desired=2):
         if not available(self.money()):
             self.discover()
@@ -451,14 +493,7 @@ class Late(equip.EquipmentReview):
                 if not self.ready('TaxClick'):
                     self.walk_to(60020)
                 self.button('TaxClick')
-                before=self.money()
-                self.button('ReceiveButton')
-                self.wait(lambda:not self.money()['tax']['balance'],'tax hand claim',20)
-                taken=self.note('claimed-tax',self.money())
-                assert balance(taken,70001)-balance(before,70001)==before['tax']['balance']
-                assert taken['tax']['collections']==before['tax']['collections']+1
-                self.note('tax-ledger',tax_audit['accounts'](taken))
-                self.button('CloseClick')
+                self.collect_income()
             if report['won']:
                 definition=config('ExploreRandomEvent')[str(found[event]['defId'])]
                 before=self.money()
@@ -594,7 +629,7 @@ class Late(equip.EquipmentReview):
             costs={a['ItemID']:a['Amount'] for a in config('BlacksmithCost').values() if a['RecipeID']==recipe['ID']}
             missing={k:v-balance(s,k) for k,v in costs.items() if k not in (70001,76001) and balance(s,k)<v}
             if missing:
-                definition=self.dungeon(2 if quality else 1)
+                definition=self.dungeon(quality+1)
                 new=self.money()
                 gain={k:balance(new,k)-balance(s,k) for k in missing}
                 # Green encounters cannot drop white materials. Distinguish clearing a full map
@@ -746,10 +781,14 @@ class Late(equip.EquipmentReview):
             self.home()
             data=self.note('tracked',self.observe())
             i=data['tracked']
-            if not i:
+            if not i or (next_chapter and data['chapter']==next_chapter):
                 final,s=self.mark('terminal')
-                assert final['chapterId']==10 and all(current(final,t)['status']==2 for t in all_ids)
-                assert not set(ch['id'] for ch in final['tasks'])&set(config('TaskChapter')['11']['TaskIDs'])
+                assert final['chapterId']==(next_chapter or 10) and all(current(final,t)['status']==2 for t in all_ids)
+                expected=config('TaskChapter')['11']['TaskIDs']
+                if next_chapter:
+                    assert i in expected and all(current(final,t)['status']!=2 for t in expected)
+                else:
+                    assert not set(ch['id'] for ch in final['tasks'])&set(expected)
                 assert all(s['receipts'].count(t)==1 for t in all_ids if config('Task')[str(t)]['Rewards'])
                 return
             assert i in all_ids[41:],i
@@ -779,7 +818,7 @@ class Late(equip.EquipmentReview):
                 self.fixed()
             else:
                 raise AssertionError('60974 must inherit the six calls of 60753')
-def main():
+def main(session=Late,folder='MW054'):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--observer',type=Path,required=True)
     parser.add_argument('--checkpoint',type=Path,required=True)
@@ -800,12 +839,12 @@ def main():
     if not args.execute:
         return
     start=time.monotonic()
-    output=ROOT/'client/Library/GameCLI/MW054'/datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-late')
+    output=ROOT/'client/Library/GameCLI'/folder/datetime.now(timezone.utc).strftime('%Y%m%d-%H%M%S-late')
     output.mkdir(parents=True)
     print(output,flush=True)
     protected=Path(protect_current_user()['protection'])
     verify_original(protected)
-    r=Late(SimpleNamespace(mode='continuation',observer=dll,protection=protected),output)
+    r=session(SimpleNamespace(mode='continuation',observer=dll,protection=protected),output)
     r.save('source',dict(path=str(path),sha256=sha(path),origin=args.origin,observer=sha(dll),driver=sha(Path(__file__))))
     def cancel(sig,frame):
         raise KeyboardInterrupt(sig)

@@ -157,6 +157,7 @@ public sealed class HomeInnWorldView : MonoBehaviour
         if (!visuals.TryGetValue(heroId, out var visual))
             return;
 
+        visual.speech.gameObject.SetActive(false);
         Destroy(visual.speech.gameObject);
         visuals.Remove(heroId);
     }
@@ -187,7 +188,7 @@ public sealed class HomeInnWorldView : MonoBehaviour
     {
         foreach (var visit in visuals.Values)
         {
-            bool visible = visit.waiting && (!purchaseFeedback || !purchaseFeedback.OverlapsResult(visit.speech));
+            bool visible = visit.waiting && (!purchaseFeedback || purchaseFeedback.TryReserveSpeech(visit.speech));
             if (visit.speech.gameObject.activeSelf != visible)
                 visit.speech.gameObject.SetActive(visible);
         }

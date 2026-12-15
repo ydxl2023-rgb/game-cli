@@ -3,7 +3,7 @@
 2026-12-08。范围、原机制与两项用户批准规则见[NEXT-INN-SYSTEM-PLAN](NEXT-INN-SYSTEM-PLAN.md)。本文件是执行提示词，当前规划会话没有启动开发。整体复制下方代码块到同项目新会话。
 
 ```text
-继续Miniwow复刻。本次只完整交付“旅店系统”，对应MW-064；直接组织开发、集成和独立验收，不停在计划或自测。系统全部通过后结束，不自动开始探索或其他系统，也不批量配置章节。
+继续Miniwow开发。本次只完整交付“旅店系统”，对应MW-064；直接组织开发、集成和独立验收，不停在计划或自测。系统全部通过后结束，不自动开始探索或其他系统，也不批量配置章节。
 
 仓库：D:/sv_client/game-cli/GameCLI
 产品：D:/sv_client/game-cli/GameCLI/examples/unitys/miniwow

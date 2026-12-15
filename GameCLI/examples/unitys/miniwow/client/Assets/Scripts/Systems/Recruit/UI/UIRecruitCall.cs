@@ -176,7 +176,7 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
         poolSequence = saved.recruit.callPoolSequence;
         resultReceipt = saved.recruit.pendingCallReceipt;
         vm.CallVisible = !result || calling.IsPlaying();
-        vm.ResultVisible = result && !calling.IsPlaying();
+        RefreshResultVisibility();
         vm.CallingVisible = calling.IsPlaying();
         vm.Feedback = string.Empty;
         if (result)
@@ -257,8 +257,18 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
 
         vm.CallVisible = false;
         vm.CallingVisible = false;
-        vm.ResultVisible = true;
+        RefreshResultVisibility();
         Send(new ReqRecruitCallPresentationReady { transactionId = resultReceipt });
+    }
+
+    /// <summary>Keeps the result and its dismiss target hidden while the obtained-hero page owns input.</summary>
+    public void RefreshResultVisibility()
+    {
+        if (vm && projection != null)
+        {
+            vm.ResultVisible = projection.recruit.pendingCall != 0 && !calling.IsPlaying()
+                && !UISystem.GetSingleton().TryGetWidget<UIHeroReward>(out _);
+        }
     }
 
     /// <summary>Checks actual visible result ownership before an obtained-hero overlay is opened.</summary>

@@ -44,7 +44,7 @@ class Route(Late):
 
     def hit(self,name,identity=0,timeout=35):
         self.wait(lambda:self.ready(name,identity), 'top raycast '+name, timeout)
-        pointer = self.note('pointer-'+name,json.loads(self.call('Chapter076Observer','Pointer',name,identity,True)))
+        pointer = self.note('pointer-'+name.replace('/','-'),json.loads(self.call('Chapter076Observer','Pointer',name,identity,True)))
         assert pointer and pointer['accepted'] and pointer['stamp']>2**53
         self.marks.append(pointer)
         time.sleep(.26)
@@ -256,9 +256,21 @@ class Route(Late):
 
     def fixed(self, stage, gather_only=False):
         self.close()
-        self.hit('MapClick')
-        self.hit('StageClick')
-        self.select_stage(stage)
+        def page():
+            return json.loads(self.call('Chapter076Observer','Page'))
+        if page()['fingers']:
+            self.hit('Main/MainPage/ExploreBtn')
+            self.wait(lambda:page()['map'],'guided map ready',35)
+            self.hit('Level/ExploreMapPage/BossLayer/101001/Button')
+            index=table('ExploreArea')['1']['BossIDs'].index(stage)
+            self.hit('Level/BossListPage/List/'+str(index))
+            self.note('guided-stage',self.wait(lambda:v if (v:=page()) and not v['masks'] and
+                      any(row['stageId']==stage and row['Selected'] for row in v['stage'])
+                      else None,'selected guided stage',25))
+        else:
+            self.button('MapClick')
+            self.button('StageClick')
+            self.select_stage(stage)
         self.hit('GatherClick')
         gathering=self.note('gathered',self.wait(lambda:s if (b:=(s:=self.route()).get('departure')) and
                       b['interactable'] and b['hitOwnsCenter'] else None, 'real gathering '+str(stage),120))
@@ -528,9 +540,9 @@ class Route(Late):
         elif identity in (60432,10010):
             if not start['save']['buildings'].get('60002'):
                 self.jump(identity)
-                self.until(lambda s:self.ready('ConfirmClick') or self.ready('RepairClick'),
+                self.until(lambda s:self.ready('ConfirmClick'),
                            'forge repair control',('ForgeClick',))
-                self.hit('ConfirmClick' if self.ready('ConfirmClick') else 'RepairClick')
+                self.hit('ConfirmClick')
                 paid=self.until(lambda s:s['save']['buildings'].get('60002',0)==1,'real repair')
                 self.note('forge-repaired',paid)
                 setting=table('BlacksmithSetting')['60002']

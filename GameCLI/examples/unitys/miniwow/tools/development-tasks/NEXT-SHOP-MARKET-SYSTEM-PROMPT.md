@@ -3,7 +3,7 @@
 2026-12-14。复制以下全文到同项目新会话。详细依据、批准规则、范围与统一矩阵见[NEXT-SHOP-MARKET-SYSTEM-PLAN.md](NEXT-SHOP-MARKET-SYSTEM-PLAN.md)。
 
 ```text
-继续Miniwow复刻，执行MW-075：完整商店与集市基础系统。直接实施、集成和独立整体验收，本系统完成后停止。系统串行，不同时启动完整装备、挂机或英雄/副本资源铺量。
+继续Miniwow开发，执行MW-075：完整商店与集市基础系统。直接实施、集成和独立整体验收，本系统完成后停止。系统串行，不同时启动完整装备、挂机或英雄/副本资源铺量。
 
 工程D:/sv_client/game-cli/GameCLI；产品examples/unitys/miniwow；唯一Unity为产品下client。规划基线8d433269，MW-072已完成提交。先查实时工单/HEAD/用户修改，复用现ShopSystem/ShopEntity、HomeVillage原子经济与存档、067村庄及Goods输出、070招募、072号角/搜索/物资税。018仍in_progress、038 planned不代表全部商店从零开发；按实际代码及证据补缺，不能回滚用户成果。
 

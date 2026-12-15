@@ -81,8 +81,8 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
     /// <summary>Success feedback continues independently after the purchasing route is removed.</summary>
     private readonly Dictionary<int, ResultVisual> results = new Dictionary<int, ResultVisual>();
 
-    /// <summary>Projected rectangles of visible sale artwork, including children outside the original root.</summary>
-    private readonly List<Rect> resultRects = new List<Rect>();
+    /// <summary>Projected sale artwork followed by unobstructed waiting captions in this frame.</summary>
+    private readonly List<Rect> occupiedRects = new List<Rect>();
 
     /// <summary>Reusable geometry buffer for the current bubble's images and labels.</summary>
     private readonly List<Graphic> graphics = new List<Graphic>();
@@ -256,30 +256,34 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
         Place((RectTransform)attributes.transform, visual.hero.position + Vector3.up * 2.4f);
     }
 
-    /// <summary>Checks even temporarily hidden speech against the current attribute or equipment artwork.</summary>
+    /// <summary>Reserves the entire speech only when it leaves sales and earlier captions readable.</summary>
     /// <param name="speech">Projected waiting caption on the same overlay canvas.</param>
-    /// <returns>Whether a visible sale graphic intersects a waiting graphic.</returns>
-    public bool OverlapsResult(HomeEquipmentPurchaseCaption speech)
+    /// <returns>Whether this caption can appear at its original mount in this frame.</returns>
+    public bool TryReserveSpeech(HomeEquipmentPurchaseCaption speech)
     {
-        if (resultRects.Count == 0)
-            return false;
-
+        Rect area = Screen.safeArea;
         speech.GetComponentsInChildren(true, graphics);
         foreach (var graphic in graphics)
         {
             Rect rect = OverlayRect(graphic.rectTransform);
-            foreach (var result in resultRects)
-                if (rect.Overlaps(result, true))
-                    return true;
+            if (rect.xMin < area.xMin || rect.xMax > area.xMax || rect.yMin < area.yMin || rect.yMax > area.yMax)
+                return false;
+
+            foreach (var occupied in occupiedRects)
+                if (rect.Overlaps(occupied))
+                    return false;
         }
 
-        return false;
+        foreach (var graphic in graphics)
+            occupiedRects.Add(OverlayRect(graphic.rectTransform));
+
+        return true;
     }
 
     /// <summary>Releases all effects when the existing Home owner is detached.</summary>
     public void Clear()
     {
-        resultRects.Clear();
+        occupiedRects.Clear();
         graphics.Clear();
         foreach (var visual in visuals.Values)
         {
@@ -361,14 +365,15 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
         Vector3 min = target.TransformPoint(rect.min);
         Vector3 max = target.TransformPoint(rect.max);
 
-        return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+        return Rect.MinMaxRect(Mathf.Min(min.x, max.x), Mathf.Min(min.y, max.y),
+            Mathf.Max(min.x, max.x), Mathf.Max(min.y, max.y));
     }
 
     /// <summary>Follows the existing hero during the complete original successful-feedback lifetime.</summary>
     private void LateUpdate()
     {
         graphics.Clear();
-        resultRects.Clear();
+        occupiedRects.Clear();
         var finished = new List<int>();
         foreach (var entry in results)
         {
@@ -390,7 +395,7 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
             active.GetComponentsInChildren(false, graphics);
             foreach (var graphic in graphics)
                 if (graphic.isActiveAndEnabled)
-                    resultRects.Add(OverlayRect(graphic.rectTransform));
+                    occupiedRects.Add(OverlayRect(graphic.rectTransform));
         }
         foreach (int heroId in finished)
             RemoveResult(heroId);

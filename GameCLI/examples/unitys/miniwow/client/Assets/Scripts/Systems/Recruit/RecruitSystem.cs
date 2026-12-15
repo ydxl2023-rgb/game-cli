@@ -847,7 +847,12 @@ public sealed class RecruitSystem : RuntimeSystem
             var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
             var receipt = home.village.CaptureActivity().recruit.pendingRewards.FirstOrDefault();
             if (receipt != null)
+            {
+                if (UISystem.GetSingleton().TryGetWidget<UIRecruitCall>(out var call))
+                    call.RefreshResultVisibility();
+
                 widget.Invalidate(home.village, receipt);
+            }
         }
         else if (!UISystem.GetSingleton().TryGetWidget<UIRecruitCall>(out _))
             XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10010, visible = false });
@@ -875,7 +880,9 @@ public sealed class RecruitSystem : RuntimeSystem
             };
 
             ui.CloseWidget(widgets, immediate: true);
-            if (!ui.TryGetWidget<UIRecruitCall>(out _))
+            if (ui.TryGetWidget<UIRecruitCall>(out var call))
+                call.RefreshResultVisibility();
+            else
                 XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10010, visible = false });
         }
     }

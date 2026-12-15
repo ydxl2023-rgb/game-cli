@@ -3,7 +3,7 @@
 2026-12-13。整体复制以下内容到同项目新会话。[完整计划](NEXT-RANDOM-DUNGEON-SYSTEM-PLAN.md)、[重复资源计划](RANDOM-DUNGEON-RESOURCE-ROLLOUT-PLAN.md)、[独立挂机后继](IDLE-PRODUCTION-SYSTEM-PLAN.md)分别维护机制、资产及其他系统边界。
 
 ```text
-继续Miniwow复刻，执行MW-072：完整随机副本、搜索与税金基础系统。直接实施、集成和独立整体验收，完成本系统后停止。系统串行，不同时启动商店、装备、英雄资产铺量或挂机产出。
+继续Miniwow开发，执行MW-072：完整随机副本、搜索与税金基础系统。直接实施、集成和独立整体验收，完成本系统后停止。系统串行，不同时启动商店、装备、英雄资产铺量或挂机产出。
 
 工程：D:/sv_client/game-cli/GameCLI；产品：examples/unitys/miniwow；唯一Unity：产品下client。规划基线5ff2d964e，MW-070英雄基础已提交。先查实时工单、HEAD和用户修改，复用061普通副本税金、033绿色副本、066探索、068战斗、070英雄成果及合法检查点，不能重复开发或回滚用户成果。
 

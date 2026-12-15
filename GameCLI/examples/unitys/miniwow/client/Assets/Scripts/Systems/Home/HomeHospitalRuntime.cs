@@ -44,6 +44,9 @@ public sealed class HomeHospitalRuntime
     public HomeHospitalRuntime(HomeScene context)
     {
         scene = context;
+        var view = scene.GetHospitalView();
+        if (view)
+            view.BindPurchaseFeedback(scene.GetPurchaseView());
     }
 
     /// <summary>Retires obsolete low-priority movement before another action installs its own route.</summary>

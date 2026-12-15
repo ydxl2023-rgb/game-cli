@@ -55,7 +55,7 @@ settings = output('TaskSetting')
 assert len(settings) == 1 and settings['1']['ID'] == 1
 assert str(settings['1']['InitialChapterID']) in tables['TaskChapter']
 for chapter in tables['TaskChapter'].values():
-    expected = chapter['ID'] + 1 if 1 <= chapter['ID'] < 10 else 0
+    expected = chapter['ID'] + 1 if 1 <= chapter['ID'] < 14 else 0
     assert chapter['NextChapterID'] == expected, ('Unexpected chapter successor', chapter['ID'], expected)
 for name in tables:
     generated_code = (args.output / 'csharp/client' / (name + 'Config.cs')).read_text(encoding='utf-8-sig')

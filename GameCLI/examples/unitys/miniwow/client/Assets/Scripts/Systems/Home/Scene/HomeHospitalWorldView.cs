@@ -3,8 +3,12 @@ using System.Linq;
 using UnityEngine;
 
 /// <summary>Displays original hospital speech, income and independent health recovery feedback.</summary>
+[DefaultExecutionOrder(110)]
 public sealed class HomeHospitalWorldView : MonoBehaviour
 {
+    /// <summary>Shared overlay geometry after sale and inn feedback have been projected.</summary>
+    private HomeEquipmentPurchaseView purchaseFeedback;
+
     /// <summary>Existing world camera used by the original hero mounts.</summary>
     [SerializeField]
     private Camera sceneCamera;
@@ -69,6 +73,10 @@ public sealed class HomeHospitalWorldView : MonoBehaviour
         /// <summary>Native caption instance with an explicitly bound Text.</summary>
         public HomeEquipmentPurchaseCaption speech
         { get; set; }
+
+        /// <summary>Whether the visit still needs speech when its mount becomes clear.</summary>
+        public bool waiting
+        { get; set; }
     }
 
     /// <summary>One native original floating amount without service authority.</summary>
@@ -95,6 +103,13 @@ public sealed class HomeHospitalWorldView : MonoBehaviour
         { get; set; }
     }
 
+    /// <summary>Shares the scene's existing projection with sales and inn visits.</summary>
+    /// <param name="view">Scene-owned purchase presentation.</param>
+    public void BindPurchaseFeedback(HomeEquipmentPurchaseView view)
+    {
+        purchaseFeedback = view;
+    }
+
     /// <summary>Projects the current visit and original waiting statement without touching business state.</summary>
     /// <param name="visit">Detached authoritative visit.</param>
     /// <param name="position">Existing hero's actual feet position.</param>
@@ -113,9 +128,8 @@ public sealed class HomeHospitalWorldView : MonoBehaviour
             visuals.Add(visit.heroId, visual);
         }
 
-        bool waiting = visit.phase == HospitalVisitPhase.Waiting && visit.waitReason != HospitalWaitReason.None;
-        visual.speech.gameObject.SetActive(waiting);
-        if (waiting)
+        visual.waiting = visit.phase == HospitalVisitPhase.Waiting && visit.waitReason != HospitalWaitReason.None;
+        if (visual.waiting)
         {
             visual.speech.SetCaption(CommonText.Get(WaitText(visit.waitReason)));
             Place((RectTransform)visual.speech.transform, position + Vector3.up * 2.5f);
@@ -174,6 +188,7 @@ public sealed class HomeHospitalWorldView : MonoBehaviour
         if (!visuals.TryGetValue(heroId, out var visual))
             return;
 
+        visual.speech.gameObject.SetActive(false);
         Destroy(visual.speech.gameObject);
         visuals.Remove(heroId);
     }
@@ -197,6 +212,17 @@ public sealed class HomeHospitalWorldView : MonoBehaviour
             Destroy(visual.caption.gameObject);
 
         floats.Clear();
+    }
+
+    /// <summary>Restores waiting speech as soon as higher priority feedback clears the original mount.</summary>
+    private void LateUpdate()
+    {
+        foreach (var visit in visuals.Values)
+        {
+            bool visible = visit.waiting && (!purchaseFeedback || purchaseFeedback.TryReserveSpeech(visit.speech));
+            if (visit.speech.gameObject.activeSelf != visible)
+                visit.speech.gameObject.SetActive(visible);
+        }
     }
 
     /// <summary>Releases scene-local feedback when the original world canvas is disabled.</summary>
