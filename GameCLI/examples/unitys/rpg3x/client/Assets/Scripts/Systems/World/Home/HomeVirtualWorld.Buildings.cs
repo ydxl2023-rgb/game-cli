@@ -23,6 +23,27 @@ public sealed partial class HomeVirtualWorld
         return invasionTarget.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero ? invasionTarget : null;
     }
 
+    /// <summary>Restore a destroyed village building without changing its task or unlock state.</summary>
+    /// <param name="buildingId">Identity of the damaged scene building.</param>
+    /// <returns>Whether the simulation accepted this repair.</returns>
+    public bool RepairBuilding(int buildingId)
+    {
+        if (!TryFindActor(buildingId, out var value) || !(value is BuildingActor building)
+            || building.campId != campId || !deadActors.Remove(buildingId))
+            return false;
+
+        var maximum = building.GetPropertyValue((int)UnitProperty.MaxHp);
+        building.SetPropertyBaseValue((int)UnitProperty.Hp, maximum);
+        EmitCommand(RenderCommand.CreateHealth(buildingId, maximum, maximum));
+        eventRevision++;
+
+        var setting = (HomeVirtualWorldConfigure)configure;
+        if (invasionTarget == null || invasionTarget.actorId != setting.invasionBuildingId)
+            RefreshInvasionTarget(setting);
+
+        return true;
+    }
+
     /// <summary>Install authored buildings before autonomous monsters.</summary>
     /// <param name="setting">Detached scene definitions and saved state.</param>
     private void InstallBuildings(HomeVirtualWorldConfigure setting)
@@ -54,12 +75,17 @@ public sealed partial class HomeVirtualWorld
             return;
 
         var origin = GetActorPosition(center.actorId);
-        invasionTarget = setting.buildings.Where(item => item.campId == center.campId)
+        var next = setting.buildings.Where(item => item.campId == center.campId)
             .Select(item => (BuildingActor)FindActor(item.buildingId))
             .Where(value => value.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero)
             .OrderByDescending(value => value == center)
             .ThenBy(value => F64Vector3D.Distance(origin, value.ClosestPoint(origin)))
             .ThenBy(value => value.actorId).FirstOrDefault();
+
+        if (next != null && next == invasionTarget)
+            return;
+
+        invasionTarget = next;
 
         // With no buildings left, use the well ruins only as a rally point.
         PrepareInvasionFlow(setting, invasionTarget ?? center);

@@ -367,6 +367,16 @@ namespace Config
         /// </summary>
         public const int LGFacilityNpcName11180 = 1523496425;
         /// <summary>
+        /// LG-FacilityConfig-Facility-10-Name-12-2-0
+        /// 墓地
+        /// </summary>
+        public const int LGFacilityName1220 = 1589968562;
+        /// <summary>
+        /// LG-FacilityConfig-Facility-10-NpcName-12-18-0
+        /// 灵魂医者
+        /// </summary>
+        public const int LGFacilityNpcName12180 = 689411426;
+        /// <summary>
         /// LG-LegacyLanguageConfig-LegacyLanguage-10000-CN-3-3-0
         /// 你的游戏版本有更新, 更新包大小为 %s/MB 当前处于 %s, 点击确定进行更新
         /// </summary>

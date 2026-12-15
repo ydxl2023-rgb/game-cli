@@ -66,6 +66,9 @@ public sealed partial class HomeWorld
         CloseProduction();
         if (master.IsFacilityUnlocked(facilityId) && activity?.facilityId != facilityId)
         {
+            if (facility.Function == "SpiritHealer")
+                return ShowTaskFeedback("灵魂医者：英雄复活功能尚未开放");
+
             if (!Recipes(master, facilityId).Any())
                 return ShowTaskFeedback(name + "已解锁");
         }

@@ -10,6 +10,7 @@ using Oathx.Widget;
 using Oathx.Pathfinder;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 using UnityEngine.Rendering.Universal;
 
 /// <summary>
@@ -20,6 +21,12 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     /// <summary>Static building geometry detached from the loaded scene.</summary>
     public IReadOnlyList<WorldBuildingConfigure> buildings
     { get; private set; }
+
+    /// <summary>World input for restoring a destroyed building independently of facility tasks.</summary>
+    public Func<int, bool> buildingRepairRequested;
+
+    /// <summary>One projected action per destroyed building, including restored checkpoints.</summary>
+    private readonly Dictionary<int, Button> buildingRepairs = new Dictionary<int, Button>();
 
     /// <summary>Preloaded monster appearances cloned when spawn commands arrive.</summary>
     private readonly Dictionary<int, ActorShape> monsterTemplates = new Dictionary<int, ActorShape>();
@@ -173,6 +180,14 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
             repair.Dispose();
 
         facilityRepairs.Clear();
+        buildingRepairRequested = null;
+        foreach (var button in buildingRepairs.Values)
+        {
+            if (button)
+                UnityEngine.Object.Destroy(button.gameObject);
+        }
+
+        buildingRepairs.Clear();
         repairRequested = null;
         if (repairWidget)
             UnityEngine.Object.Destroy(repairWidget);
@@ -200,6 +215,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     public override void Update(float deltaTime, float interpolation)
     {
         base.Update(deltaTime, interpolation);
+        UpdateBuildingRepairs();
 
         if (state == DisplayWorldState.Running || state == DisplayWorldState.Ready)
         {
@@ -229,14 +245,66 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     public override void Apply(FightFrame frame)
     {
         base.Apply(frame);
-        if (frame.tick > 0)
+        foreach (var command in frame.commands)
         {
-            foreach (var command in frame.commands)
+            if (command.op == RenderOp.Death && Config.Excel.buildingConfig.ContainsKey(command.actorId))
+                buildingRepairs.TryAdd(command.actorId, null);
+
+            if (command.op == RenderOp.Health && command.health > f64.Zero
+                && buildingRepairs.Remove(command.actorId, out var button) && button)
+                UnityEngine.Object.Destroy(button.gameObject);
+
+            if (frame.tick > 0 && command.op == RenderOp.Spawn
+                && monsterTemplates.ContainsKey(Math.Abs(command.actorType))
+                && TryGetView(command.actorId, out var view))
+                PlayArrival(view.gameObject);
+        }
+    }
+
+    /// <summary>Keep repair actions attached to their buildings while the camera moves.</summary>
+    private void UpdateBuildingRepairs()
+    {
+        if (buildingRepairs.Count == 0 || !UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud))
+            return;
+
+        foreach (var building in buildings)
+        {
+            int id = building.buildingId;
+            if (!buildingRepairs.TryGetValue(id, out var button))
+                continue;
+
+            if (!button)
             {
-                if (command.op == RenderOp.Spawn && monsterTemplates.ContainsKey(Math.Abs(command.actorType))
-                    && TryGetView(command.actorId, out var view))
-                    PlayArrival(view.gameObject);
+                var template = repairWidgetTemplate.GetComponentInChildren<Button>(true);
+                button = UnityEngine.Object.Instantiate(template, hud.transform, false);
+                button.name = "BuildingRepair_" + id;
+                button.transform.localScale = Vector3.one * 0.72f;
+                var label = button.GetComponentInChildren<Text>(true);
+                label.font = hud.GetComponentInChildren<Text>(true).font;
+                var facility = Config.Excel.facilityConfig.Values.FirstOrDefault(value => value.BuildingId == id);
+                label.text = facility == null ? "修复" : "修复" + CommonText.GetConfigured(facility.Name);
+                button.onClick.AddListener(() =>
+                {
+                    if (button.interactable && buildingRepairRequested(id))
+                        button.interactable = false;
+                });
+
+                buildingRepairs[id] = button;
             }
+
+            var anchor = new Vector3(building.position.X.Float, building.max.Y.Float + 1f, building.position.Z.Float);
+            var screen = npcCamera.WorldToScreenPoint(anchor);
+            bool visible = state == DisplayWorldState.Running && !formationOpen && screen.z > 0f
+                && npcCamera.pixelRect.Contains(screen);
+            button.gameObject.SetActive(visible);
+            if (!visible)
+                continue;
+
+            var canvas = hud.GetComponentInParent<Canvas>();
+            var uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+            RectTransformUtility.ScreenPointToWorldPointInRectangle((RectTransform)hud.transform,
+                screen, uiCamera, out var point);
+            button.transform.position = point;
         }
     }
 

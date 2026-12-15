@@ -125,7 +125,7 @@ public sealed partial class HomeWorld : PlayWorld
     /// </summary>
     private float pointerTravel;
 
-    /// <summary>Consumed timeline occurrences since this Home instance started.</summary>
+    /// <summary>Last presented timeline and building revision.</summary>
     public int eventRevision
     {
         get
@@ -453,6 +453,20 @@ public sealed partial class HomeWorld : PlayWorld
         return true;
     }
 
+    /// <summary>Submit village repairs at the next simulation boundary.</summary>
+    /// <param name="buildingId">Destroyed building selected on the HUD.</param>
+    /// <returns>Whether the running world accepted the input.</returns>
+    private bool RequestBuildingRepair(int buildingId)
+    {
+        if (state != PlayWorldState.Fight)
+            return false;
+
+        var world = inputWorld;
+        battleThread.SendInput(() => world.RepairBuilding(buildingId));
+
+        return true;
+    }
+
     /// <summary>
     /// Begin presentation loading from the initialized out-of-battle hero.
     /// </summary>
@@ -462,6 +476,7 @@ public sealed partial class HomeWorld : PlayWorld
         weaponIndex = 0;
         presentation = new HomeDisplayWorld(hero.GetAvatar(), InstallLogic, BindControls);
         presentation.repairRequested = RepairFacility;
+        presentation.buildingRepairRequested = RequestBuildingRepair;
         displayWorld = presentation;
 
         presentation.failed += Fail;
