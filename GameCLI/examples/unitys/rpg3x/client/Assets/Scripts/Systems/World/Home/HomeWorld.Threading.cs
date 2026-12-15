@@ -75,6 +75,14 @@ public sealed partial class HomeWorld
         if (loadedWeapon != null)
             OnWeaponFrame();
 
+        var repairs = world.buildingRepairs;
+        for (int i = 0; i < repairs.Count; i++)
+        {
+            var repair = repairs[i];
+            float remaining = (repair.end - world.currentTick) * setting.deltaTime.Float;
+            presentation.ShowBuildingRepair(repair.id, remaining, (float)(repair.end - world.currentTick) / repair.ticks);
+        }
+
         AdvanceActivity();
         AdvanceExpedition();
         CaptureCheckpoint();

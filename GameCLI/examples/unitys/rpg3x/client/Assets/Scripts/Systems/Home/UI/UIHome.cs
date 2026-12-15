@@ -66,7 +66,7 @@ public sealed class UIHome : UIWidget<VMHome>
     protected override bool Bind()
     {
         vm.TaskClick = Send<ReqHomeTask>;
-        vm.SkillClick = Send<ReqOpenSkill>;
+        vm.SkillClick = Send<ReqOpenCharacter>;
 
         return true;
     }

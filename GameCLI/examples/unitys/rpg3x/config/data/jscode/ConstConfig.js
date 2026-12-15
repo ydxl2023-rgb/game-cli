@@ -55,6 +55,11 @@ CONST_FACILITY_REPAIR_WIDGET=90006
 CONST_FACILITY_NPC_NAME_WIDGET=90007
 CONST_FACILITY_NPC_ARRIVAL_EFFECT=90008
 CONST_DISASTER_FIRE_EFFECT=90009
+CONST_STARTER_BAG=90010
+CONST_DISMANTLE_RESOURCE=90011
+CONST_TALENT_INITIAL=90012
+CONST_TALENT_PER_LEVEL=90013
+CONST_TALENT_COST=90014
 
 
 propConstConfig = {
@@ -110,6 +115,11 @@ propConstConfig = {
 	[90006]:{ID:90006,NumID:90006,Value:"Assets/Data/Widgets/UIFacilityRepair.prefab",Version:"",MissingFields:"",LegacyAliases:""},
 	[90007]:{ID:90007,NumID:90007,Value:"Assets/Data/Widgets/FacilityNpcName/FacilityNpcName.prefab",Version:"",MissingFields:"",LegacyAliases:""},
 	[90008]:{ID:90008,NumID:90008,Value:"Assets/Data/Effects/NpcArrival/NpcArrival.prefab",Version:"",MissingFields:"",LegacyAliases:""},
-	[90009]:{ID:90009,NumID:90009,Value:"Assets/Data/Effects/Hailstorm/DisasterFire.prefab",Version:"",MissingFields:"",LegacyAliases:""}
+	[90009]:{ID:90009,NumID:90009,Value:"Assets/Data/Effects/Hailstorm/DisasterFire.prefab",Version:"",MissingFields:"",LegacyAliases:""},
+	[90010]:{ID:90010,NumID:90010,Value:"[[2000001,5],[2000007,8],[2000025,7],[2000115,6],[1000016,0]]"},
+	[90011]:{ID:90011,NumID:90011,Value:"1000002"},
+	[90012]:{ID:90012,NumID:90012,Value:"1"},
+	[90013]:{ID:90013,NumID:90013,Value:"1"},
+	[90014]:{ID:90014,NumID:90014,Value:"1"}
 
 }

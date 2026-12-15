@@ -195,11 +195,9 @@ public sealed partial class HomeVirtualWorld
         RebuildExpeditionRelations();
     }
 
-    /// <summary>Move a party member at a frame boundary and discard cross-battle effects.</summary>
-    /// <param name="member">Existing actor with its own input and skills.</param>
-    /// <param name="destination">Requested destination on the grid.</param>
-    /// <param name="returning">Whether to restore resources after the encounter.</param>
-    private void TransferMember(IActor member, F64Vector3D destination, bool returning)
+    /// <summary>Clear transient movement, effects and combat targets before relocating a hero.</summary>
+    /// <param name="member">Existing party actor.</param>
+    private void ResetMember(IActor member)
     {
         int id = member.actorId;
         member.InterruptSkill();
@@ -211,6 +209,16 @@ public sealed partial class HomeVirtualWorld
         effects.RemoveActor(member);
         monsterTargets.Remove(id);
         navigation.RemoveAgent(id);
+    }
+
+    /// <summary>Move a party member at a frame boundary and discard cross-battle effects.</summary>
+    /// <param name="member">Existing actor with its own input and skills.</param>
+    /// <param name="destination">Requested destination on the grid.</param>
+    /// <param name="returning">Whether to restore resources after the encounter.</param>
+    private void TransferMember(IActor member, F64Vector3D destination, bool returning)
+    {
+        int id = member.actorId;
+        ResetMember(member);
 
         if (returning)
         {
@@ -230,6 +238,15 @@ public sealed partial class HomeVirtualWorld
             throw new InvalidOperationException("No available Home return position.");
 
         navigation.RemoveAgent(int.MinValue);
+        PlaceMember(member, point);
+    }
+
+    /// <summary>Restore navigation and pose at a free party destination.</summary>
+    /// <param name="member">Hero moving between encounters or returning to life.</param>
+    /// <param name="point">Reserved walkable position.</param>
+    private void PlaceMember(IActor member, F64Vector3D point)
+    {
+        int id = member.actorId;
         navigation.AddAgent(id, point, member.GetPropertyValue((int)UnitProperty.Speed));
         SetActorPosition(id, point);
         EmitCommand(RenderCommand.CreatePose(id, point, F64Vector3D.Zero));

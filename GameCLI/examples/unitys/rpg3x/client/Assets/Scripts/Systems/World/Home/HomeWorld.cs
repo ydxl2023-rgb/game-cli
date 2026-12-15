@@ -60,6 +60,9 @@ public sealed partial class HomeWorld : PlayWorld
     /// </summary>
     private UIJoystick joystick;
 
+    /// <summary>Character and skill pages own input while displayed.</summary>
+    private bool menuVisible;
+
     /// <summary>
     /// Last observed input owner, used to stop obsolete navigation.
     /// </summary>
@@ -273,17 +276,40 @@ public sealed partial class HomeWorld : PlayWorld
             OnApplicationFocus(focused);
         }
 
-        ReadSkillInput();
-        ReadPointer();
+        var ui = UISystem.GetSingleton();
+        bool visible = ui.TryGetWidget<UICharacter>(out _) || ui.TryGetWidget<UISkill>(out _);
+        if (menuVisible != visible)
+        {
+            menuVisible = visible;
+            presentation.SetMenuVisible(visible);
+            joystick.Cancel();
+            pointerPressed = false;
+            if (keyboardMoving)
+            {
+                keyboardMoving = false;
+                StopMove();
+            }
+        }
+
+        if (!menuVisible)
+        {
+            ReadSkillInput();
+            ReadPointer();
+        }
+
         if (battleThread.ready)
         {
             battleThread.Complete();
+            ApplyEquipment();
+            ApplyTalents();
             UpdateFacilityInteraction();
             UpdateProduction();
             if (accumulated >= step)
             {
                 SynchronizeInput();
-                ReadDirectionalInput();
+                if (!menuVisible)
+                    ReadDirectionalInput();
+
                 if (loadedWeapon != null)
                     QueueDirection(F64Vector3D.Zero);
 
@@ -476,6 +502,7 @@ public sealed partial class HomeWorld : PlayWorld
         weaponIndex = 0;
         presentation = new HomeDisplayWorld(hero.GetAvatar(), InstallLogic, BindControls);
         presentation.repairRequested = RepairFacility;
+        presentation.reviveRequested = InteractFacility;
         presentation.buildingRepairRequested = RequestBuildingRepair;
         displayWorld = presentation;
 
@@ -647,8 +674,6 @@ public sealed partial class HomeWorld : PlayWorld
 
         shape.transform.gameObject.SetActive(false);
         loadedWeapon = shape;
-        logic.actor.InterruptSkill();
-        logic.StopMove();
 
         return true;
     }
@@ -692,8 +717,7 @@ public sealed partial class HomeWorld : PlayWorld
     {
         if (!Application.isFocused || previousInput is not AIMaster)
             return;
-        if (UISystem.GetSingleton().TryGetWidget<UISkill>(out _))
-            return;
+
         if (EventSystem.current && EventSystem.current.currentSelectedGameObject
             && EventSystem.current.currentSelectedGameObject.GetComponent<UnityEngine.UI.InputField>())
             return;

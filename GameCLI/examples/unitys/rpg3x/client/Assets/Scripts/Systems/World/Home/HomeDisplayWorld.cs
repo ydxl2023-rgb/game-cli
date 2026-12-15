@@ -28,6 +28,9 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     /// <summary>One projected action per destroyed building, including restored checkpoints.</summary>
     private readonly Dictionary<int, Button> buildingRepairs = new Dictionary<int, Button>();
 
+    /// <summary>Independent construction effects for simultaneous village repairs.</summary>
+    private readonly Dictionary<int, GameObject> constructionEffects = new Dictionary<int, GameObject>();
+
     /// <summary>Preloaded monster appearances cloned when spawn commands arrive.</summary>
     private readonly Dictionary<int, ActorShape> monsterTemplates = new Dictionary<int, ActorShape>();
 
@@ -188,6 +191,14 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         }
 
         buildingRepairs.Clear();
+        foreach (var effect in constructionEffects.Values)
+            UnityEngine.Object.Destroy(effect);
+
+        constructionEffects.Clear();
+        reviveRequested = null;
+        if (reviveButton)
+            UnityEngine.Object.Destroy(reviveButton.gameObject);
+
         repairRequested = null;
         if (repairWidget)
             UnityEngine.Object.Destroy(repairWidget);
@@ -216,6 +227,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     {
         base.Update(deltaTime, interpolation);
         UpdateBuildingRepairs();
+        UpdateRevivalButton();
 
         if (state == DisplayWorldState.Running || state == DisplayWorldState.Ready)
         {
@@ -247,18 +259,74 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         base.Apply(frame);
         foreach (var command in frame.commands)
         {
+            if (command.actorId == actorId && command.op == RenderOp.Death)
+                leaderFallen = true;
+
+            if (command.op == RenderOp.Revive)
+            {
+                if (command.actorId == actorId)
+                    leaderFallen = false;
+
+                if (TryGetView(command.actorId, out var heroView))
+                    PlayArrival(heroView.gameObject);
+            }
+
             if (command.op == RenderOp.Death && Config.Excel.buildingConfig.ContainsKey(command.actorId))
                 buildingRepairs.TryAdd(command.actorId, null);
 
             if (command.op == RenderOp.Health && command.health > f64.Zero
-                && buildingRepairs.Remove(command.actorId, out var button) && button)
-                UnityEngine.Object.Destroy(button.gameObject);
+                && buildingRepairs.Remove(command.actorId, out var button))
+            {
+                if (button)
+                    UnityEngine.Object.Destroy(button.gameObject);
+
+                if (constructionEffects.Remove(command.actorId, out var effect))
+                    UnityEngine.Object.Destroy(effect);
+            }
 
             if (frame.tick > 0 && command.op == RenderOp.Spawn
                 && monsterTemplates.ContainsKey(Math.Abs(command.actorType))
                 && TryGetView(command.actorId, out var view))
                 PlayArrival(view.gameObject);
         }
+    }
+
+    /// <summary>Use the facility's construction settings, or the shared unlock effect for standalone sites.</summary>
+    /// <param name="buildingId">Building being restored.</param>
+    /// <returns>Facility providing the construction duration and tools.</returns>
+    private static Config.Facility GetConstruction(int buildingId)
+    {
+        return Config.Excel.facilityConfig.Values
+            .Where(value => !string.IsNullOrEmpty(value.RepairModel))
+            .OrderByDescending(value => value.BuildingId == buildingId)
+            .ThenBy(value => value.ID)
+            .First();
+    }
+
+    /// <summary>Display the last committed simulation sample for a destroyed building.</summary>
+    /// <param name="buildingId">Building being restored.</param>
+    /// <param name="remaining">Seconds left.</param>
+    /// <param name="fraction">Fraction of construction time remaining.</param>
+    public void ShowBuildingRepair(int buildingId, float remaining, float fraction)
+    {
+        if (!buildingRepairs.TryGetValue(buildingId, out var button) || !button)
+            return;
+
+        if (!constructionEffects.ContainsKey(buildingId))
+        {
+            var building = buildings.First(value => value.buildingId == buildingId);
+            var bounds = new Bounds();
+            bounds.SetMinMax(new Vector3(building.min.X.Float, building.min.Y.Float, building.min.Z.Float),
+                new Vector3(building.max.X.Float, building.max.Y.Float, building.max.Z.Float));
+
+            // An intact roof obscures tools placed at ground level.
+            bounds.center += Vector3.up * (bounds.size.y * 0.35f);
+            var repair = facilityRepairs[GetConstruction(buildingId).ID];
+            var effect = repair.CreateConstruction(bounds, buildingId.ToString());
+            constructionEffects.Add(buildingId, effect);
+        }
+
+        ShowRepairCountdown(button, remaining, fraction);
     }
 
     /// <summary>Keep repair actions attached to their buildings while the camera moves.</summary>
@@ -275,19 +343,13 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
 
             if (!button)
             {
-                var template = repairWidgetTemplate.GetComponentInChildren<Button>(true);
+                var template = repairWidgetTemplate.transform.Find("RoundRepair").GetComponent<Button>();
                 button = UnityEngine.Object.Instantiate(template, hud.transform, false);
                 button.name = "BuildingRepair_" + id;
-                button.transform.localScale = Vector3.one * 0.72f;
                 var label = button.GetComponentInChildren<Text>(true);
                 label.font = hud.GetComponentInChildren<Text>(true).font;
-                var facility = Config.Excel.facilityConfig.Values.FirstOrDefault(value => value.BuildingId == id);
-                label.text = facility == null ? "修复" : "修复" + CommonText.GetConfigured(facility.Name);
-                button.onClick.AddListener(() =>
-                {
-                    if (button.interactable && buildingRepairRequested(id))
-                        button.interactable = false;
-                });
+
+                button.onClick.AddListener(() => buildingRepairRequested(id));
 
                 buildingRepairs[id] = button;
             }
@@ -300,12 +362,22 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
             if (!visible)
                 continue;
 
-            var canvas = hud.GetComponentInParent<Canvas>();
-            var uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
-            RectTransformUtility.ScreenPointToWorldPointInRectangle((RectTransform)hud.transform,
-                screen, uiCamera, out var point);
-            button.transform.position = point;
+            PositionFacilityButton(button, screen, repairOffsetY);
         }
+    }
+
+    /// <summary>Apply the authored vertical offset after projecting into the parent canvas.</summary>
+    /// <param name="button">Action above the building.</param>
+    /// <param name="screen">Projected building anchor in screen pixels.</param>
+    /// <param name="offsetY">Additional height in canvas units.</param>
+    private static void PositionFacilityButton(Button button, Vector2 screen, float offsetY)
+    {
+        var parent = (RectTransform)button.transform.parent;
+        var canvas = parent.GetComponentInParent<Canvas>();
+        var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, screen, camera, out var point);
+        button.transform.localPosition = new Vector3(point.x, point.y + offsetY, 0f);
     }
 
     /// <summary>Load a replacement appearance under the existing world owner.</summary>
@@ -380,6 +452,12 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     internal void ShowJoystick()
     {
         joystickRoot.SetActive(true);
+    }
+
+    /// <summary>Suppress the scene overlay while the roster or skill book owns input.</summary>
+    internal void SetMenuVisible(bool visible)
+    {
+        joystickRoot.SetActive(!visible);
     }
 
     /// <summary>Cancel any pending reveal before reassigning the model to another actor.</summary>
@@ -458,6 +536,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
             result.Add(new WorldBuildingConfigure
             {
                 buildingId = row.ID,
+                repairDuration = f64.FromFloat(GetConstruction(row.ID).RepairDuration),
                 campId = row.CampId,
                 position = new F64Vector3D(f64.FromFloat(bounds.center.x),
                     f64.FromFloat(bounds.min.y), f64.FromFloat(bounds.center.z)),

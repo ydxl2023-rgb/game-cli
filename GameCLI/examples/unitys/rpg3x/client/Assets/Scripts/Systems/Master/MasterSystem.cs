@@ -22,6 +22,7 @@ public sealed class MasterSystem : RuntimeSystem
         Subscribe<HomeLoadFailed>(OnCloseHome);
         Subscribe<ReturnToLogin>(OnCloseHome);
         Subscribe<HomeClosed>(OnClosed);
+        Subscribe<ReqOpenCharacter>(OnCharacter);
         Subscribe<ReqOpenSkill>(OnOpenSkill);
         Subscribe<ReqCloseSkill>(OnCloseSkill);
         Subscribe<ReqSelectSkillHero>(OnSelectSkillHero);
@@ -38,6 +39,7 @@ public sealed class MasterSystem : RuntimeSystem
         UnsubscribeAll();
 
         CloseSkills();
+        CloseCharacter();
     }
 
     /// <summary>Retain acknowledged world state after Home has released its scene.</summary>
@@ -83,6 +85,16 @@ public sealed class MasterSystem : RuntimeSystem
         return success;
     }
 
+    /// <summary>Open the shared character view without changing the controlled hero.</summary>
+    private bool OnCharacter(ReqOpenCharacter request)
+    {
+        return UISystem.GetSingleton().OpenWidget<UICharacter>(widget =>
+        {
+            if (widget)
+                widget.Show(XEntityManager.GetSingleton().QueryEntity<MasterEntity>());
+        });
+    }
+
     /// <summary>Open the skill catalog for the main hero.</summary>
     /// <param name="request">Home learning entry.</param>
     /// <returns>Whether loading was accepted.</returns>
@@ -94,7 +106,7 @@ public sealed class MasterSystem : RuntimeSystem
             {
                 var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
                 if (master)
-                    widget.Invalidate(master);
+                    widget.Invalidate(master, request.heroId);
             }
         });
     }
@@ -139,6 +151,14 @@ public sealed class MasterSystem : RuntimeSystem
         CloseSkills();
 
         return true;
+    }
+
+    /// <summary>Dispose the model preview when leaving Home.</summary>
+    public static void CloseCharacter()
+    {
+        System.Type[] widgets = { typeof(UITalent), typeof(UICharacter) };
+
+        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
     }
 
     /// <summary>Release the learning page and cancel pending loading.</summary>
@@ -224,6 +244,7 @@ public sealed class MasterSystem : RuntimeSystem
     private bool OnCloseHome(IEvent request)
     {
         CloseSkills();
+        CloseCharacter();
 
         XCoroutine.Run(CloseHome());
 

@@ -6,19 +6,43 @@ using Oathx.Behavior;
 /// <summary>Village duty for recruited heroes.</summary>
 public sealed partial class HomeVirtualWorld
 {
-    /// <summary>Report a verified hit on an unlocked NPC building.</summary>
-    /// <param name="source">Hostile actor that dealt damage.</param>
-    /// <param name="buildingId">Damaged building identity.</param>
-    private void AlertDefenders(IActor source, int buildingId)
+    /// <summary>Higher priority calls can interrupt an existing response.</summary>
+    private enum AssistPriority
     {
-        var posts = ((HomeVirtualWorldConfigure)configure).patrolPosts;
-        if (!posts.Any(post => post.buildingId == buildingId && IsFacilityUnlocked(post.facilityId)))
+        Building,
+        Defender,
+        Leader
+    }
+
+    /// <summary>Notify available village guards after a confirmed hostile hit.</summary>
+    /// <param name="source">Hostile actor that dealt damage.</param>
+    /// <param name="target">Surviving party member or unlocked patrol building.</param>
+    private void AlertDefenders(IActor source, IActor target)
+    {
+        if (IsExpeditionActor(source) || IsExpeditionActor(target))
+            return;
+
+        AssistPriority priority;
+        if (target == actor)
+            priority = AssistPriority.Leader;
+        else if (target is BuildingActor)
+        {
+            var posts = ((HomeVirtualWorldConfigure)configure).patrolPosts;
+            if (!posts.Any(post => post.buildingId == target.actorId && IsFacilityUnlocked(post.facilityId)))
+                return;
+
+            priority = AssistPriority.Building;
+        }
+        else if (defenders.ContainsValue(target.actorId))
+            priority = AssistPriority.Defender;
+        else
             return;
 
         foreach (int id in defenders.Values)
         {
-            if (!deadActors.Contains(id) && monsterControls.TryGetValue(id, out var control) && control.onDuty)
-                control.Respond(source, buildingId);
+            if (id != target.actorId && !deadActors.Contains(id) && monsterControls.TryGetValue(id, out var control)
+                && control.onDuty && control.candidate.assistEnabled)
+                control.Respond(source, target, priority);
         }
     }
 
@@ -33,11 +57,11 @@ public sealed partial class HomeVirtualWorld
         /// <summary>Priority enemy until the alarm expires.</summary>
         private IActor attacker;
 
-        /// <summary>Facility protected by this response.</summary>
-        private int protectedBuilding;
+        /// <summary>Hero or building protected by the current response.</summary>
+        private IActor protectedActor;
 
-        /// <summary>Last confirmed attack location, independent of subsequent enemy movement.</summary>
-        private F64Vector3D incident;
+        /// <summary>Priority of the current call.</summary>
+        private AssistPriority priority;
 
         /// <summary>Simulation tick at which an unconfirmed alarm expires.</summary>
         private long alarmExpiry;
@@ -46,36 +70,49 @@ public sealed partial class HomeVirtualWorld
         public void ResetGuard()
         {
             attacker = null;
+            protectedActor = null;
             entryTarget = null;
             entryRetry = f64.Zero;
             repath = f64.Zero;
             goal = null;
         }
 
-        /// <summary>Whether the reported siege still needs attention.</summary>
+        /// <summary>End the response when either participant dies, leaves Home or times out.</summary>
         private bool activeAlarm => attacker != null && world.currentTick < alarmExpiry
-            && !world.deadActors.Contains(protectedBuilding)
+            && !world.IsExpeditionActor(protectedActor) && !world.IsExpeditionActor(attacker)
+            && protectedActor.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero
             && world.TryFindActor(attacker.actorId, out var current) && current == attacker
             && attacker.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero;
 
-        /// <summary>Commit to one incident so simultaneous hits cannot reverse a route every frame.</summary>
-        /// <param name="source">Attacker seen by the building.</param>
-        /// <param name="buildingId">Damaged building.</param>
-        public void Respond(IActor source, int buildingId)
+        /// <summary>Keep the first equal-priority target and refresh confirmed repeated hits.</summary>
+        /// <param name="source">Enemy to intercept.</param>
+        /// <param name="target">Ally or building under attack.</param>
+        /// <param name="request">Priority of this call.</param>
+        public void Respond(IActor source, IActor target, AssistPriority request)
         {
+            if (request == AssistPriority.Defender)
+            {
+                var offset = world.GetActorPosition(owner.actorId) - world.GetActorPosition(target.actorId);
+                if (offset.X * offset.X + offset.Z * offset.Z > candidate.assistRadius * candidate.assistRadius)
+                    return;
+            }
+
+            if (activeAlarm && (request < priority || request == priority && attacker != source))
+                return;
+
             if (attacker != source)
             {
-                if (activeAlarm)
-                    return;
-
                 Stop();
                 ResetGuard();
+                if (owner.currentSkillExecution == null)
+                    owner.input.Reset();
+
                 attacker = source;
             }
 
-            protectedBuilding = buildingId;
-            incident = world.GetActorPosition(source.actorId);
-            alarmExpiry = world.currentTick + f64.CeilToInt(f64.FromInt(10) / world.deltaTime);
+            protectedActor = target;
+            priority = request;
+            alarmExpiry = world.currentTick + f64.CeilToInt(candidate.assistDuration / world.deltaTime);
         }
 
         /// <summary>Guards already selected their skill during the patrol decision.</summary>
@@ -102,6 +139,7 @@ public sealed partial class HomeVirtualWorld
             {
                 if (entryRetry <= f64.Zero)
                 {
+                    var incident = world.GetActorPosition(attacker.actorId);
                     entryRetry = f64.One;
                     bool stalled = F64Vector3D.Distance(position, entryPosition) <= f64.Ratio(1, 4);
                     entryPosition = position;

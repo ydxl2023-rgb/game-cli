@@ -32,6 +32,6 @@ Both tent and forge runtime probes PASS ALL: three buildings registered, melee a
 
 ## Home 战损修复
 
-当建筑生命值归零时，HomeDisplayWorld 根据 Death 命令显示独立的修复按钮，包含从存档还原的建筑。按钮复用 UIFacilityRepair 外观，点击后经 HomeWorld 和 BattleThread 输入队列交给 HomeVirtualWorld.RepairBuilding。逻辑仅接受己方已毁建筑，恢复最大生命，移除死亡标记并更新进攻目标。Health 命令恢复外观并移除按钮，事件版本触发原有 SaveWorld 检查点。修复免费，不需要靠近，不改变首次解锁任务、奖励或 NPC 进度。
+当建筑生命值归零时，HomeDisplayWorld 根据 Death 命令显示独立的修复按钮，包含从存档还原的建筑。按钮复用 UIFacilityRepair 外观，点击后经 HomeWorld 和 BattleThread 输入队列交给 HomeVirtualWorld.RepairBuilding。逻辑仅接受己方已毁建筑，同一栋建筑同时只能施工一次。点击后复用首次解锁的施工动画，按钮上的绿色扇形表示剩余时间。工期读取 propFacility 的 RepairDuration，没有独立修复模型的建筑使用 ID 最小的修复设施配置，当前为 3 秒。战斗逻辑按固定帧计时，到期恢复最大生命，移除死亡标记并更新进攻目标。战损施工中退出，重登后需重新点击修复。Health 命令恢复外观并移除按钮，事件版本触发原有 SaveWorld 检查点。修复免费，不需要靠近，不改变首次解锁任务、奖励或 NPC 进度。
 
 回归时在独立存档验证水井死亡、点击修复、重复请求、重新被毁、与火堆同时修复、进攻目标恢复及重登血量。测试记录见 runs/20261214-rebuild/result.txt。

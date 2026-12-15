@@ -49,6 +49,24 @@ namespace Config
         public string MissingFields { get; private set; }
 
         /// <summary>
+        /// 队友支援半径（单位）
+        /// </summary>
+        [JsonProperty]
+        public double AssistRadius { get; private set; }
+
+        /// <summary>
+        /// 支援警报持续时间（秒）
+        /// </summary>
+        [JsonProperty]
+        public double AssistDuration { get; private set; }
+
+        /// <summary>
+        /// 开启支援（1开启，0关闭）
+        /// </summary>
+        [JsonProperty]
+        public int AssistEnable { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (AI exists)

@@ -234,6 +234,9 @@ public static class WorldEventConfiguration
             skills = BuildSkills(unit, shape),
             thinkTime = ToFixed(ai.ThinkTime[0]),
             detectionRadius = ToFixed(ai.DetectionRadius),
+            assistEnabled = ai.AssistEnable != 0,
+            assistRadius = ToFixed(ai.AssistRadius),
+            assistDuration = ToFixed(ai.AssistDuration),
             properties = Enum.GetValues(typeof(UnitProperty)).Cast<UnitProperty>()
                 .ToDictionary(property => (int)property, property => ToFixed(unit.GetPropertyValue(property)))
         };

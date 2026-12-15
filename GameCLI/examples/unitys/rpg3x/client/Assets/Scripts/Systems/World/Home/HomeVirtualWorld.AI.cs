@@ -50,6 +50,51 @@ public sealed partial class HomeVirtualWorld
             && TryFindActor(id, out defender);
     }
 
+    /// <summary>Return fallen Home heroes to separate walkable cells beside the healer.</summary>
+    /// <param name="site">Configured healer position.</param>
+    /// <returns>Number of heroes returned to duty.</returns>
+    public int ReviveHeroes(F64Vector3D site)
+    {
+        if (expeditionParty.Count != 0)
+            return 0;
+
+        var occupied = new List<F64Vector3D> { site };
+        var heroes = defenders.OrderBy(pair => pair.Key).Select(pair => pair.Value).Prepend(actorId).ToArray();
+        foreach (int id in heroes)
+        {
+            if (!deadActors.Contains(id))
+                occupied.Add(GetActorPosition(id));
+        }
+
+        var inward = spawn - site;
+        var distance = F64Vector3D.Distance(site, spawn);
+        var offset = distance > f64.Zero ? f64.Ratio(5, 2) / distance : f64.Zero;
+        var approach = new F64Vector3D(site.X + inward.X * offset, site.Y, site.Z + inward.Z * offset);
+        int count = 0;
+        foreach (int id in heroes)
+        {
+            if (!deadActors.Contains(id) || !TryReserveMonsterSpawn(int.MinValue, approach, out var point, occupied, spawn))
+                continue;
+
+            navigation.RemoveAgent(int.MinValue);
+            var hero = FindActor(id);
+            ResetMember(hero);
+            deadActors.Remove(id);
+
+            var hp = hero.GetPropertyValue((int)UnitProperty.MaxHp);
+            hero.SetPropertyBaseValue((int)UnitProperty.Hp, hp);
+            hero.SetPropertyBaseValue((int)UnitProperty.Mp, hero.GetPropertyValue((int)UnitProperty.MaxMp));
+
+            EmitCommand(RenderCommand.CreateRevive(id));
+            PlaceMember(hero, point);
+            EmitCommand(RenderCommand.CreateHealth(id, hp, hp));
+            occupied.Add(point);
+            count++;
+        }
+
+        return count;
+    }
+
     /// <summary>Deploy an ally near its recruitment site without adding it to the invasion checkpoint.</summary>
     /// <param name="heroId">Persistent roster identity.</param>
     /// <param name="candidate">Character template with the recruit's own attributes and skills.</param>
@@ -102,9 +147,10 @@ public sealed partial class HomeVirtualWorld
     /// <param name="requested">Authored or saved position.</param>
     /// <param name="point">Reserved walkable cell center.</param>
     /// <param name="occupied">Keep recruits clear of the NPC, player and other defenders.</param>
+    /// <param name="reachableFrom">Require a path from this point when placing revived heroes.</param>
     /// <returns>Whether a free cell was reserved within thirty-two cells.</returns>
     private bool TryReserveMonsterSpawn(int reservationId, F64Vector3D requested, out F64Vector3D point,
-        List<F64Vector3D> occupied = null)
+        List<F64Vector3D> occupied = null, F64Vector3D? reachableFrom = null)
     {
         point = F64Vector3D.Zero;
         if (!navigation.TryWorldToCell(requested, out var origin))
@@ -122,8 +168,10 @@ public sealed partial class HomeVirtualWorld
                         continue;
 
                     navigation.TryGetAgentState(reservationId, out var state);
-                    if (occupied != null && occupied.Any(other =>
-                        F64Vector3D.Distance(state.position, other) < f64.Ratio(3, 2)))
+                    bool crowded = occupied != null && occupied.Any(other =>
+                        F64Vector3D.Distance(state.position, other) < f64.Ratio(3, 2));
+
+                    if (crowded || (reachableFrom.HasValue && !navigation.TryFindPath(reachableFrom.Value, state.position, out _)))
                     {
                         navigation.RemoveAgent(reservationId);
 
@@ -522,7 +570,7 @@ public sealed partial class HomeVirtualWorld
         public bool Select()
         {
             world.monsterTargets.Remove(owner.actorId);
-            var objective = GetPriorityTarget();
+            var objective = activeAlarm ? attacker : GetPriorityTarget();
 
             var entries = owner == world.actor
                 ? ((HomeVirtualWorldConfigure)world.configure).skills.Values
@@ -568,8 +616,7 @@ public sealed partial class HomeVirtualWorld
                     .Where(value => world.IsWithinDetection(owner, value))
                     .Where(value => !patient || value.GetPropertyValue((int)UnitProperty.Hp)
                         < value.GetPropertyValue((int)UnitProperty.MaxHp))
-                    .OrderByDescending(value => value == attacker)
-                    .ThenBy(value => patient ? value.GetPropertyValue((int)UnitProperty.Hp)
+                    .OrderBy(value => patient ? value.GetPropertyValue((int)UnitProperty.Hp)
                         : entry.targetType == 4 ? -Distance(value) : Distance(value))
                     .ThenBy(value => value.actorId).FirstOrDefault();
                 if (target == null)
@@ -600,7 +647,7 @@ public sealed partial class HomeVirtualWorld
         public BehaviorStatus Chase(f64 deltaTime)
         {
             var target = world.GetSkillTarget(owner);
-            if (onDuty && attacker != null && (!activeAlarm || !world.IsWithinDetection(owner, attacker)))
+            if (onDuty && attacker != null && (!activeAlarm || target != attacker || !world.IsWithinDetection(owner, attacker)))
                 return BehaviorStatus.Failure;
 
             if ((hatred != null || target is BuildingActor)

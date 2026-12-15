@@ -95,6 +95,17 @@ namespace Config
         public const int ITEM_MINOR_POTION = 77101;
         public const int ITEM_TASTY_FISH = 77011;
         public const int ITEM_FRIED_FISH = 77111;
+        public const int TALENT_POINTS = 78001;
+        public const int TALENT_NONE = 78002;
+        public const int TALENT_FULL = 78003;
+        public const int TALENT_LOCKED = 78004;
+        public const int TALENT_LACK = 78005;
+        public const int TALENT_RETRY = 78006;
+        public const int TALENT_CLEAR = 78007;
+        public const int TALENT_OK = 78008;
+        public const int TALENT_BACK = 78009;
+        public const int TALENT_EMPTY = 78010;
+        public const int TALENT_REQUIRE = 78011;
         /// <summary>
         /// config CommonTextConfig table
         /// </summary>
