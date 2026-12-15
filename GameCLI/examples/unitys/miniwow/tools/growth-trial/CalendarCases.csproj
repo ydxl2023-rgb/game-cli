@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="CalendarCases.cs" />
+    <Compile Include="../../client/Assets/Scripts/Systems/GrowthTrial/GrowthTrialSave.cs" />
+    <Compile Include="../../client/Assets/Scripts/Config/common/Excel.cs" />
+    <Compile Include="../../client/Assets/Scripts/Config/client/GrowthTrial*Config.cs;../../client/Assets/Scripts/Config/client/TaskConfig.cs;../../client/Assets/Scripts/Config/client/ExcelEnumDefine.cs" />
+    <Reference Include="Assembly-CSharp">
+      <HintPath>../../client/Library/ScriptAssemblies/Assembly-CSharp.dll</HintPath>
+      <Aliases>Product</Aliases>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>../../client/Library/PackageCache/com.unity.nuget.newtonsoft-json@3.2.1/Runtime/Newtonsoft.Json.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>
+

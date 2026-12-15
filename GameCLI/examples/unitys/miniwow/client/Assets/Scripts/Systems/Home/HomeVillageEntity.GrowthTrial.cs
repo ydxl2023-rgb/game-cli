@@ -1,0 +1,232 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Config;
+using Oathx.Entity;
+
+/// <summary>Co-locates the optional trial with the economy that owns its deliveries.</summary>
+public sealed partial class HomeVillageSave
+{
+    /// <summary>Absent on old profiles before the prerequisite receipt.</summary>
+    public GrowthTrialSave growthTrial { get; set; }
+
+    /// <summary>Anchors the non-repeating period in the chapter reward transaction.</summary>
+    /// <param name="taskId">Original task identity.</param>
+    internal void StartGrowthTrial(int taskId)
+    {
+        if (growthTrial != null || taskId != Excel.growthTrialSettingConfig[5].RequiredTaskID)
+            return;
+
+        long date = GrowthTrialSave.today;
+        growthTrial = new GrowthTrialSave { period = date };
+        growthTrial.Visit(date);
+    }
+
+    /// <summary>Records a real count only inside the activity window, even before its tab unlocks.</summary>
+    /// <param name="kind">Committed gameplay condition.</param>
+    internal void ObserveGrowthTrial(ETaskConditionType kind)
+    {
+        if (growthTrial == null)
+            return;
+
+        long date = GrowthTrialSave.today;
+        if (!growthTrial.IsValid() || !growthTrial.IsOpen(date, Excel.growthTrialSettingConfig[5].DurationDays))
+            return;
+
+        growthTrial.Visit(date);
+        growthTrial.Increment(kind);
+    }
+}
+
+/// <summary>Reuses the village snapshot and single durable commit for both protocol families.</summary>
+public sealed partial class HomeVillageEntity
+{
+    /// <summary>Only successful task deliveries count toward the chapter condition.</summary>
+    public int growthTrialCount
+    {
+        get
+        {
+            var saved = state.growthTrial;
+
+            return saved != null && state.receipts.Contains(Excel.growthTrialSettingConfig[5].RequiredTaskID)
+                && saved.IsValid() ? saved.tasks.Count : 0;
+        }
+    }
+
+    /// <summary>Resolves the original feature gate and calendar before exposing any activity state.</summary>
+    /// <param name="view">Detached activity response.</param>
+    /// <returns>Whether the gate and time window permit access.</returns>
+    public bool TryGetGrowthTrial(out GrowthTrialSnapshot view)
+    {
+        view = null;
+        var setting = Excel.growthTrialSettingConfig[5];
+        var saved = state.growthTrial;
+        if (saved == null || saved.pendingTasks != null || !saved.IsValid()
+            || !state.receipts.Contains(setting.RequiredTaskID))
+            return false;
+
+        var collection = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        if (!collection || !collection.IsClaimed(setting.RequiredTaskID))
+            return false;
+
+        long date = GrowthTrialSave.today;
+        if (date < saved.lastLogin || date < saved.period)
+            return false;
+
+        if (!saved.IsOpen(date, setting.DurationDays))
+        {
+            var expired = Snapshot();
+            expired.growthTrial.Seal(CaptureTrial(saved, setting.DurationDays, 0));
+            Commit(expired);
+
+            return false;
+        }
+
+        int day = (int)(date - saved.period + 1);
+        if (date > saved.lastLogin)
+        {
+            var next = Snapshot();
+            next.growthTrial.Visit(date);
+            Commit(next);
+            saved = state.growthTrial;
+        }
+
+        var end = new DateTime((saved.period + setting.DurationDays) * TimeSpan.TicksPerDay, DateTimeKind.Local);
+        long seconds = new DateTimeOffset(end).ToUnixTimeSeconds() - DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+        if (seconds <= 0)
+            return false;
+
+        view = CaptureTrial(saved, day, seconds);
+
+        return true;
+    }
+
+    /// <summary>Deposits the selected unlocked row and its exact receipt together.</summary>
+    /// <param name="period">Period shown by the requesting page.</param>
+    /// <param name="taskId">Original task identity.</param>
+    /// <returns>Whether a new row was granted.</returns>
+    public bool ReceiveGrowthTrial(long period, int taskId)
+    {
+        if (!TryGetGrowthTrial(out var view) || period != view.period
+            || !view.status.TryGetValue(taskId, out var status) || status != TaskStatus.Completed)
+            return false;
+
+        var rewards = Excel.taskConfig[taskId].Rewards.ToDictionary(item => item.Id, item => item.Num);
+        var next = Snapshot();
+        next.growthTrial.tasks.Add(taskId, rewards);
+
+        return CommitTrial(next, rewards);
+    }
+
+    /// <summary>Validates the original progress ID and highReward flag independently from task claims.</summary>
+    /// <param name="period">Period shown by the requesting page.</param>
+    /// <param name="id">Original progress identity.</param>
+    /// <param name="isEx">Whether the additional lane was requested.</param>
+    /// <param name="drops">Committed items on success.</param>
+    /// <returns>Whether a new milestone was granted.</returns>
+    public bool ClaimGrowthTrial(long period, int id, bool isEx, out Dictionary<int, long> drops)
+    {
+        drops = null;
+        if (!TryGetGrowthTrial(out var view) || period != view.period || !view.CanClaim(id, isEx))
+            return false;
+
+        var row = Excel.growthTrialProgressConfig[id];
+        var rewards = isEx ? row.HightRewards.ToDictionary(item => item.Id, item => item.Num)
+            : row.Rewards.ToDictionary(item => item.Id, item => item.Num);
+        var next = Snapshot();
+        var receipts = isEx ? next.growthTrial.extra : next.growthTrial.normal;
+        receipts.Add(id, rewards);
+        if (!CommitTrial(next, rewards))
+            return false;
+
+        drops = new Dictionary<int, long>(rewards);
+
+        return true;
+    }
+
+    /// <summary>Uses issued task conditions and the same equipped-owner query as the chapter observer.</summary>
+    /// <param name="saved">Current period ledger.</param>
+    /// <param name="day">One-based event day.</param>
+    /// <param name="seconds">Remaining time, zero for settlement.</param>
+    /// <returns>A detached response for the requested day.</returns>
+    private GrowthTrialSnapshot CaptureTrial(GrowthTrialSave saved, int day, long seconds)
+    {
+        var setting = Excel.growthTrialSettingConfig[5];
+
+        var view = new GrowthTrialSnapshot {
+            period = saved.period, day = day, seconds = seconds, score = Count(setting.ScoreItemID),
+            normal = new HashSet<int>(saved.normal.Keys), extra = new HashSet<int>(saved.extra.Keys)
+        };
+
+        HomeVillageSave next = null;
+        foreach (int index in setting.DayIDs)
+        {
+            if (index > day)
+                continue;
+
+            foreach (int id in Excel.growthTrialTaskConfig[index].TaskIDs)
+            {
+                var row = Excel.taskConfig[id];
+                var task = new TaskEntity(row);
+                saved.counts.TryGetValue(row.TaskConditionType, out long value);
+                if (row.TaskConditionType == ETaskConditionType.HeroEquipmentLevel)
+                {
+                    if (saved.equipped.Contains(id))
+                        value = row.FinishValue;
+                    else if (seconds > 0)
+                    {
+                        var smith = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
+                        if (smith)
+                            value = smith.CountEquippedHeroes(this, row.Param1, row.Param2, row.Param3);
+
+                        if (value >= row.FinishValue)
+                        {
+                            next ??= Snapshot();
+                            next.growthTrial.equipped.Add(id);
+                        }
+                    }
+                }
+
+                task.Apply(new TaskProgressReported {
+                    condition = row.TaskConditionType, value = value,
+                    param1 = row.Param1, param2 = row.Param2, param3 = row.Param3
+                });
+
+                view.values.Add(id, task.progress);
+                view.status.Add(id, saved.tasks.ContainsKey(id) ? TaskStatus.Claimed : task.status);
+            }
+        }
+
+        if (next != null)
+            Commit(next);
+
+        return view;
+    }
+
+    /// <summary>Rejects unsupported effects and overflow before publishing any detached balance.</summary>
+    /// <param name="next">Detached village candidate.</param>
+    /// <param name="rewards">Item quantities by ID.</param>
+    /// <returns>Whether the full transaction succeeded.</returns>
+    private bool CommitTrial(HomeVillageSave next, Dictionary<int, long> rewards)
+    {
+        if (rewards.Count == 0)
+            return false;
+
+        foreach (var pair in rewards)
+        {
+            if (!Excel.growthTrialItemConfig.TryGetValue(pair.Key, out var item) || item.AutoUse
+                || !Excel.taskRewardDisplayConfig.ContainsKey(pair.Key) || pair.Value <= 0
+                || Count(pair.Key) > long.MaxValue - pair.Value)
+                return false;
+
+            Add(next, pair.Key, pair.Value);
+        }
+
+        if (!next.growthTrial.IsOpen(GrowthTrialSave.today, Excel.growthTrialSettingConfig[5].DurationDays))
+            return false;
+
+        Commit(next);
+
+        return true;
+    }
+}

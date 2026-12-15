@@ -257,6 +257,7 @@ public sealed partial class HomeVillageEntity
         {
             next.items[definition.CostItemID] -= definition.CostAmount;
             accepted.assemblies.Add(report.attemptId);
+            next.ObserveGrowthTrial(Config.ETaskConditionType.AssembleRandomBossTimes);
             next.ObserveDaily(Config.ETaskConditionType.AssembleRandomBossTimes);
             accepted.attemptId = report.attemptId;
             accepted.status = ExploreRandomEventStatus.Assembled;

@@ -233,12 +233,28 @@ public sealed class TaskGuideRunner
         {
             var parameter = arguments.count == 0 ? default : arguments[0];
             ITaskAction presentation = operation == TaskPresentation.GuideFinger
-                ? new TaskFingerAction(parameter.AsString(), definitions[nodeId].TaskGuideType == ETaskGuideType.Strong)
+                ? new TaskFingerAction(FingerTarget(parameter.AsString()),
+                    definitions[nodeId].TaskGuideType == ETaskGuideType.Strong)
                 : new TaskPresentationAction(operation, parameter, sourceItemId);
             SelectAction(presentation);
 
             return default;
         }, parameters);
+    }
+
+    /// <summary>Resolve dynamic slot changes by the destination control of the configured guide.</summary>
+    /// <param name="path">Source guide control path.</param>
+    /// <returns>Live destination path or the unchanged source path.</returns>
+    private string FingerTarget(string path)
+    {
+        if (!path.StartsWith("Main/MainPage/ActivityButtonListCom/Activities/", StringComparison.Ordinal)
+            || !definitions.TryGetValue(definitions[nodeId].NextID, out var next)
+            || next.ActionExpression != "GuideFinger(\"Activity/TaskActivityPage/Tasks/0/GetBtn\")")
+            return path;
+
+        var home = Oathx.Entity.XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+
+        return home && home.IsInitialized() ? home.ActivityTarget(HomeEntryRoute.GrowthTrial) : string.Empty;
     }
 
     /// <summary>Creates the built-in wait action.</summary>

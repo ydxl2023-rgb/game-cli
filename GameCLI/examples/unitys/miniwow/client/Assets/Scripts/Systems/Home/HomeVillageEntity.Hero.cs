@@ -87,7 +87,10 @@ public sealed partial class HomeVillageEntity
         if (previous == 0)
             next.recruit.heroes.Add(heroId);
         else
+        {
             next.growth[heroId].star = target;
+            next.ObserveGrowthTrial(ETaskConditionType.HeroBreakthrougCount);
+        }
 
         var receipt = new HeroReceipt {
             star = target,

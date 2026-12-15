@@ -248,6 +248,26 @@ public sealed class HomeEntity : XEntity
         return snapshot;
     }
 
+    /// <summary>Resolves the visible activity slot from the same ordered entries used by UIHome.</summary>
+    /// <param name="route">Configured activity destination.</param>
+    /// <returns>The live activity path or an empty string.</returns>
+    public string ActivityTarget(HomeEntryRoute route)
+    {
+        int index = 0;
+        foreach (var entry in state.entries)
+        {
+            if (!entry.visible || entry.group != nameof(HomeEntryGroup.Activity))
+                continue;
+
+            if (entry.route == route && entry.unlocked)
+                return "Main/MainPage/ActivityButtonListCom/Activities/" + index;
+
+            index++;
+        }
+
+        return string.Empty;
+    }
+
     /// <summary>Rechecks visibility and unlock state at click time.</summary>
     /// <param name="id">Stable entry identifier.</param>
     /// <param name="route">Allowed destination, or None when rejected.</param>

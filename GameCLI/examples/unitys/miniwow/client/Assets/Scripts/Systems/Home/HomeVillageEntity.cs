@@ -1355,6 +1355,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
 
         next.questValue = checked(next.questValue + definition.QuestValue);
         next.receipts.Add(definition.ID);
+        next.StartGrowthTrial(definition.ID);
         Commit(next);
 
         return true;

@@ -103,6 +103,14 @@ public sealed class UIHome : UIWidget<VMHome>
     [SerializeField]
     private TaskGuideTarget sevenDaySignTarget;
 
+    /// <summary>Live trial button.</summary>
+    [SerializeField]
+    private TaskGuideTarget growthTrialTarget;
+
+    /// <summary>Notification owned by the activity.</summary>
+    [SerializeField]
+    private GameObject growthTrialRedDot;
+
     /// <summary>Actual hit targets sharing the historical first function slot.</summary>
     [SerializeField]
     private TaskGuideTarget dailyTarget;
@@ -164,6 +172,13 @@ public sealed class UIHome : UIWidget<VMHome>
     public void ShowSevenDaySignDot(bool visible)
     {
         sevenDaySignRedDot.SetActive(visible);
+    }
+
+    /// <summary>Shows eligible trial tasks or score boxes.</summary>
+    /// <param name="visible">Whether rewards are available.</param>
+    public void ShowGrowthTrialDot(bool visible)
+    {
+        growthTrialRedDot.SetActive(visible);
     }
 
     /// <summary>Updates the daily notification without changing access.</summary>
@@ -331,6 +346,10 @@ public sealed class UIHome : UIWidget<VMHome>
             if (entry.group == nameof(HomeEntryGroup.Activity))
             {
                 presentation.Position = new Vector2((activityIndex % 3) * 132, -(activityIndex / 3) * 142);
+                if (entry.route == HomeEntryRoute.GrowthTrial)
+                    growthTrialTarget.BindKey(entry.visible && entry.unlocked
+                        ? "Main/MainPage/ActivityButtonListCom/Activities/" + activityIndex
+                        : string.Empty);
                 if (entry.route == HomeEntryRoute.SevenDayLogin)
                     sevenDaySignTarget.BindKey(entry.visible && entry.unlocked
                         ? "Main/MainPage/ActivityButtonListCom/Activities/" + activityIndex

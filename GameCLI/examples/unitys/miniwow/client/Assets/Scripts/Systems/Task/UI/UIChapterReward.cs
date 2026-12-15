@@ -9,6 +9,9 @@ public sealed class ReqChapterRewardClose : UIRequestEvent { }
 /// <summary>Dismisses a daily grant without triggering chapter follow-up events.</summary>
 public sealed class ReqDailyRewardClose : UIRequestEvent { }
 
+/// <summary>Dismisses only the trial milestone reward overlay.</summary>
+public sealed class ReqGrowthTrialRewardClose : UIRequestEvent { }
+
 /// <summary>Shows a single original Common reward popup without replaying the grant.</summary>
 [Config("Assets/Data/Widgets/Task/UIChapterReward.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public class UIChapterReward : UIWidget<VMChapterReward>
@@ -26,6 +29,9 @@ public class UIChapterReward : UIWidget<VMChapterReward>
 
     /// <summary>Optional owner of the sign reward detail branches.</summary>
     private UISevenDaySign signPage;
+
+    /// <summary>Source of the borrowed trial item details.</summary>
+    private UIGrowthTrial trialPage;
 
     /// <summary>Restores the exact parent before the page is released.</summary>
     /// <param name="complete">Framework close continuation.</param>
@@ -83,6 +89,33 @@ public class UIChapterReward : UIWidget<VMChapterReward>
 
         dismiss = Send<ReqDailyRewardClose>;
 
+        ResizeList(rows.Count);
+        vm.Rewards = rows;
+
+        return true;
+    }
+
+    /// <summary>Uses the common backdrop and the trial item details.</summary>
+    /// <param name="rewards">Item quantities by ID.</param>
+    /// <param name="previous">Owning trial page.</param>
+    /// <returns>Whether the committed rewards are visible.</returns>
+    public bool ShowTrial(IReadOnlyDictionary<int, long> rewards, UIGrowthTrial previous)
+    {
+        if (!vm || rewards.Count == 0 || !backdrop.Capture(previous))
+            return false;
+
+        trialPage = previous;
+        var rows = new VList<VMChapterTaskReward>();
+        foreach (var pair in rewards)
+        {
+            var row = UIChapterTaskReward.Create(pair.Key, pair.Value);
+            row.InspectVisible = true;
+            row.InspectClick = button => trialPage && backdrop.IsReady()
+                && trialPage.InspectReward(transform, pair.Key, button);
+            rows.Add(row);
+        }
+
+        dismiss = Send<ReqGrowthTrialRewardClose>;
         ResizeList(rows.Count);
         vm.Rewards = rows;
 
@@ -150,6 +183,12 @@ public class UIChapterReward : UIWidget<VMChapterReward>
         {
             signPage.RestoreRewardDetails();
             signPage = null;
+        }
+
+        if (trialPage)
+        {
+            trialPage.RestoreRewardDetails();
+            trialPage = null;
         }
 
         backdrop.Release();

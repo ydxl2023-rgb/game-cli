@@ -9979,6 +9979,214 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext356020 = 2024152935;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400001-Context-3562-2-0
+        /// 活动规则
+        /// </summary>
+        public const int LGCommonTextContext356220 = 1873878700;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400002-Context-3563-2-0
+        /// 1. 活动前5天，每天会解锁3种类型的任务；
+        /// 2. 活动期间完成每条任务即可获得积分奖励和道具奖励；
+        /// 3. 累计积分可领取积分进度奖励，充值金额达到后可额外解锁每档积分进度奖励中的传说级英雄碎片；
+        /// 4. 活动结束后，未领取的奖励将通过邮件发送。
+        /// </summary>
+        public const int LGCommonTextContext356320 = 302129504;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400003-Context-3564-2-0
+        /// 充值可获得更多的奖励
+        /// </summary>
+        public const int LGCommonTextContext356420 = 562644956;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400004-Context-3565-2-0
+        /// 每日登录
+        /// </summary>
+        public const int LGCommonTextContext356520 = 1379753392;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400005-Context-3566-2-0
+        /// 圣印之塔
+        /// </summary>
+        public const int LGCommonTextContext356620 = 713443964;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400006-Context-3567-2-0
+        /// 资源采集
+        /// </summary>
+        public const int LGCommonTextContext356720 = 197661928;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400008-Context-3569-2-0
+        /// 领地等级
+        /// </summary>
+        public const int LGCommonTextContext356920 = 1979754280;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400009-Context-3570-2-0
+        /// 竞技场
+        /// </summary>
+        public const int LGCommonTextContext357020 = 887756447;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400010-Context-3571-2-0
+        /// 藏品等级
+        /// </summary>
+        public const int LGCommonTextContext357120 = 580173982;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400011-Context-3572-2-0
+        /// 藏品品质
+        /// </summary>
+        public const int LGCommonTextContext357220 = 377482334;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400012-Context-3573-2-0
+        /// 圣印替换
+        /// </summary>
+        public const int LGCommonTextContext357320 = 1540190902;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400013-Context-3574-2-0
+        /// 资源抢夺
+        /// </summary>
+        public const int LGCommonTextContext357420 = 2123577598;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400015-Context-3576-2-0
+        /// 英雄升星
+        /// </summary>
+        public const int LGCommonTextContext357620 = 1881138862;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400016-Context-3577-2-0
+        /// 英雄装备
+        /// </summary>
+        public const int LGCommonTextContext357720 = 1408994790;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400017-Context-3578-2-0
+        /// 集结通关
+        /// </summary>
+        public const int LGCommonTextContext357820 = 661110414;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400018-Context-3579-2-0
+        /// 佣兵升级
+        /// </summary>
+        public const int LGCommonTextContext357920 = 1532816958;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400019-Context-3580-2-0
+        /// 活动
+        /// </summary>
+        public const int LGCommonTextContext358020 = 1394260019;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400020-Context-3581-2-0
+        /// 完成任务可获得
+        /// </summary>
+        public const int LGCommonTextContext358120 = 1232356616;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400021-Context-3582-2-0
+        /// 天数
+        /// </summary>
+        public const int LGCommonTextContext358220 = 1996287444;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400022-Context-3583-2-0
+        /// 本日可获取积分
+        /// </summary>
+        public const int LGCommonTextContext358320 = 2033635296;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400024-Context-3585-2-0
+        /// 活动第{0}日即可解锁当前任务
+        /// </summary>
+        public const int LGCommonTextContext358520 = 1544516688;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400025-Context-3586-2-0
+        /// 已领取
+        /// </summary>
+        public const int LGCommonTextContext358620 = 697348932;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400028-Context-3589-2-0
+        /// 任务目标尚未达成！
+        /// </summary>
+        public const int LGCommonTextContext358920 = 1008521144;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400029-Context-3590-2-0
+        /// 积分奖励
+        /// </summary>
+        public const int LGCommonTextContext359020 = 1509995111;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400030-Context-3591-2-0
+        /// 充值可获得更多的奖励（已充：&lt;color=#ff2b2b&gt;{0}元&lt;/color&gt;）
+        /// </summary>
+        public const int LGCommonTextContext359120 = 1307970250;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400031-Context-3592-2-0
+        /// 充值{0}元
+        /// </summary>
+        public const int LGCommonTextContext359220 = 396780706;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400032-Context-3593-2-0
+        /// 积分{0}可领取 ({1}/{0})
+        /// </summary>
+        public const int LGCommonTextContext359320 = 1362980098;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400033-Context-3594-2-0
+        /// 活动已过期
+        /// </summary>
+        public const int LGCommonTextContext359420 = 1090094698;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400034-Context-3595-2-0
+        /// 成长试炼
+        /// </summary>
+        public const int LGCommonTextContext359520 = 1498363706;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400040-Context-3596-2-0
+        /// 史诗万能碎片
+        /// </summary>
+        public const int LGCommonTextContext359620 = 1074267318;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400041-Context-3597-2-0
+        /// 史诗英雄升星时，可使用史诗万能碎片替代英雄碎片
+        /// </summary>
+        public const int LGCommonTextContext359720 = 741784240;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400042-Context-3598-2-0
+        /// 佣兵经验
+        /// </summary>
+        public const int LGCommonTextContext359820 = 1400662;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400043-Context-3599-2-0
+        /// 用于提升佣兵等级的道具，可在秘境中获取
+        /// </summary>
+        public const int LGCommonTextContext359920 = 1878691972;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400044-Context-3600-2-0
+        /// 成长试炼积分
+        /// </summary>
+        public const int LGCommonTextContext360020 = 1505782228;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400045-Context-3601-2-0
+        /// 累计成长试炼积分可领取活动进度宝箱奖励
+        /// </summary>
+        public const int LGCommonTextContext360120 = 1437547906;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400048-Context-3604-2-0
+        /// 木材
+        /// </summary>
+        public const int LGCommonTextContext360420 = 907454132;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400049-Context-3605-2-0
+        /// 升级领地的核心资源，领地采集获取
+        /// </summary>
+        public const int LGCommonTextContext360520 = 2080492578;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400050-Context-3606-2-0
+        /// 圣光骑士碎片
+        /// </summary>
+        public const int LGCommonTextContext360620 = 1723299741;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400051-Context-3607-2-0
+        /// 集齐10个碎片可招募圣光骑士,招募后碎片可用于提升英雄星级
+        /// </summary>
+        public const int LGCommonTextContext360720 = 1825103819;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400052-Context-3608-2-0
+        /// 强袭牧师碎片
+        /// </summary>
+        public const int LGCommonTextContext360820 = 1873251789;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18400053-Context-3609-2-0
+        /// 集齐10个碎片可招募强袭牧师,招募后碎片可用于提升英雄星级
+        /// </summary>
+        public const int LGCommonTextContext360920 = 1094393647;
+        /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1250101-Description-3-7-0
         /// 随机对一名敌人造成攻击*&lt;color=#206100&gt;100%&lt;/color&gt;的伤害，自身每拥有一层&lt;color=#206100&gt; &lt;a href=Buff_9&gt;坚固&lt;/a&gt; &lt;/color&gt;，该技能伤害提高&lt;color=#206100&gt;8%&lt;/color&gt;，冷却3回合
         /// </summary>
@@ -16360,11 +16568,6 @@ namespace Config
         /// </summary>
         public const int LGTaskDescription116030 = 579809684;
         /// <summary>
-        /// LG-TaskConfig-Task-70005-Name-1164-2-0
-        /// 成长试炼
-        /// </summary>
-        public const int LGTaskName116420 = 2047629112;
-        /// <summary>
         /// LG-TaskConfig-Task-70006-Name-1165-2-0
         /// 邮件
         /// </summary>
@@ -16374,11 +16577,6 @@ namespace Config
         /// 试炼
         /// </summary>
         public const int LGTaskName116620 = 1485927800;
-        /// <summary>
-        /// LG-TaskConfig-Task-70008-Name-1167-2-0
-        /// 竞技场
-        /// </summary>
-        public const int LGTaskName116720 = 783229190;
         /// <summary>
         /// LG-TaskConfig-Task-70009-Name-1168-2-0
         /// 府邸

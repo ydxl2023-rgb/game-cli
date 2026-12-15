@@ -1,0 +1,540 @@
+{
+  "prefabs": [
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/UIGrowthTrial.prefab",
+      "guid": "bac1e6bc2165a7a44ba82262f07e4f95",
+      "sha256": "22bc8b160deeb65fdcf205a7928189214b43bd55e4f359b4f19fa5fab8011d10",
+      "bindings": 54,
+      "localComponents": 54,
+      "serializedLocalIds": 122
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/UIGrowthTrialRow.prefab",
+      "guid": "fa02d94c3e9615c42973604a47c9febe",
+      "sha256": "2d99f4f2987834175baea179ebdb5281be50740520b55c7eb2e424ed1c30a508",
+      "bindings": 10,
+      "localComponents": 10,
+      "serializedLocalIds": 2
+    }
+  ],
+  "images": [
+    {
+      "key": "common_bg_6_8",
+      "path": "Assets/Data/Widgets/Common/Icons/common_bg_6_8.png",
+      "guid": "f3802129d2ac43a4a9c82151940ed05c",
+      "sha256": "be58b989e3302d6c5071ab422a14347d3fdf3c50e46942e583fd1e5785da80f4"
+    },
+    {
+      "key": "small_time",
+      "path": "Assets/Data/Widgets/Common/Icons/small_time.png",
+      "guid": "039060b9adb87a040a80b1f12bb9a853",
+      "sha256": "ef326bd71649d12ad0982eac0f56c6c823e54fdaf2490b1525c7baa7f0344d0d"
+    },
+    {
+      "key": "common_bg_18",
+      "path": "Assets/Data/Widgets/Common/Icons/common_bg_18.png",
+      "guid": "6859b92cfeffcd548abe742d7c06ae69",
+      "sha256": "ad68a365237192b95cd602033f5bd8693f4f57f152f0ee6725ba99dd438e7144"
+    },
+    {
+      "key": "common_bg_8_0",
+      "path": "Assets/Data/Widgets/Common/Icons/common_bg_8_0.png",
+      "guid": "fca1e4e8b1a215f43a114bafc477e530",
+      "sha256": "6ceaadfc027277f18f7f81307dc9c4b4bf086502f15910d40440b34e564a66a1"
+    },
+    {
+      "key": "common_bg_11_0",
+      "path": "Assets/Data/Widgets/Common/Icons/common_bg_11_0.png",
+      "guid": "3e485d11c96b7d7489a3c8a15ffeeff9",
+      "sha256": "c420f19c6a71e2eb2e6481cdeec3d3773d76fb3657f47d14ca2c0ae21650aeac"
+    },
+    {
+      "key": "common_line_1",
+      "path": "Assets/Data/Widgets/Common/Icons/common_line_1.png",
+      "guid": "92a5ecc13cc09494394849cd0a39c334",
+      "sha256": "4d3fff622d0ac8abd515738661b82085de28c842153137677c44abafc5a2d843"
+    },
+    {
+      "key": "common_bg_6_7",
+      "path": "Assets/Data/Widgets/Common/Icons/common_bg_6_7.png",
+      "guid": "9b6249cbf2b53774dbb2244bf2bfed6d",
+      "sha256": "e01f28a6085d6eba3d73e147234c98e162de915066038dce5296a72487c9562f"
+    },
+    {
+      "key": "common_line_2",
+      "path": "Assets/Data/Widgets/Common/Icons/common_line_2.png",
+      "guid": "9204c21b97b54414797570c3c3b4f3ee",
+      "sha256": "38423c52fc8993df6bec2ed0d798478b49d5aa870d2cbfd73b0a4b779a248c41"
+    },
+    {
+      "key": "common_bg_9_2",
+      "path": "Assets/Data/Widgets/Common/Icons/common_bg_9_2.png",
+      "guid": "a953743c3e11a584aacfb893f54c323f",
+      "sha256": "8a9b7606c3137fd7540aeb9cdc87c82279592cb69d7d6181c9676854d8672ae3"
+    },
+    {
+      "key": "hub_bg_7",
+      "path": "Assets/Data/Widgets/GrowthTrial/Images/hub_bg_7.png",
+      "guid": "8bfc99a345a7d5849b4d3bba45b6ed45",
+      "sha256": "a868d7989c9158df1aea69358d183ed6f2587b1eaf0ec8a39dd8eb47ca012e16"
+    },
+    {
+      "key": "common_bg_11",
+      "path": "Assets/Data/Widgets/Common/Icons/common_bg_11.png",
+      "guid": "a16e63169ca061d4890742b6f54de5d1",
+      "sha256": "a5e99be93f4a144836426e84aa7845e67c28922bd0a37a303d3a06d0d70c71be"
+    },
+    {
+      "key": "mail_bg_1",
+      "path": "Assets/Data/Widgets/GrowthTrial/Images/mail_bg_1.png",
+      "guid": "fd2a96a065438a146b33ebf8c64615e1",
+      "sha256": "5e8a7f9e97784e9b44f3c12e02d56b692a4eba7a6dd5058001b819c7090dce47"
+    },
+    {
+      "key": "common_bg_11_2",
+      "path": "Assets/Data/Widgets/Common/Icons/common_bg_11_2.png",
+      "guid": "934bc5f4c07be4342bd9d967a002c48a",
+      "sha256": "35b69871ff9480b070b24627657477a0624822828bf86526c6d3358736c9aa9d"
+    },
+    {
+      "key": "act_bg_10",
+      "path": "Assets/Data/Widgets/GrowthTrial/Images/act_bg_10.png",
+      "guid": "d5932bc3a3c92e04f8fa97ba58c7935c",
+      "sha256": "c5dc80e34d08cab7e957502170b6a3e6394003fff594b9ba64915a553f4f5384"
+    },
+    {
+      "key": "common_line_6",
+      "path": "Assets/Data/Widgets/Common/Icons/common_line_6.png",
+      "guid": "6d67ad459b888dc4d84c221b3b7d675f",
+      "sha256": "f5af4a62710887861b6188df1bb751f934b90f6a333eb1940efe7253101055b2"
+    },
+    {
+      "key": "common_title_28",
+      "path": "Assets/Data/Widgets/Common/Icons/common_title_28.png",
+      "guid": "cdea65ecf4daef54ba5763ca614159b3",
+      "sha256": "6f9bc2a6bee44c3e26c735feb59076974349dc14c288a25f92a67ce71d66499e"
+    },
+    {
+      "key": "common_icon_16",
+      "path": "Assets/Data/Widgets/Common/Icons/Common_common_icon_16.png",
+      "guid": "74b5246007dc9e54b96b47f66f8d9716",
+      "sha256": "1d17419b1d4cb346517216a4f3c64eab34312162eb3b68abbff84f5b77a5717a"
+    },
+    {
+      "key": "act_bg_4",
+      "path": "Assets/Data/Widgets/GrowthTrial/Images/act_bg_4.png",
+      "guid": "eb1083339b3dca040af466cd422da342",
+      "sha256": "5a6bb6d10a77ee5041e0c5ea482461e8bad33bf29ff3981ae9ad35a40a3f3e92"
+    },
+    {
+      "key": "act_bg_5",
+      "path": "Assets/Data/Widgets/GrowthTrial/Images/act_bg_5.png",
+      "guid": "08fc2987b26d7c147b5aaa6e662777e4",
+      "sha256": "4f7545665734f73297d3b2ed0d3a5e519007919cad6e11cc9d91b72982f9601f"
+    },
+    {
+      "key": "Chest_icon_5",
+      "path": "Assets/Data/Widgets/GrowthTrial/Images/Chest_icon_5.png",
+      "guid": "5591798462fcd9c4f955b21a1b394a94",
+      "sha256": "222193363d6c922ecfc7443aea7eafff1ea7fe1b8743b2d302fc9287d6c5980e"
+    },
+    {
+      "key": "Chest_icon_5_0",
+      "path": "Assets/Data/Widgets/GrowthTrial/Images/Chest_icon_5_0.png",
+      "guid": "725e97fd711ac0f439e9bf88a4a60b94",
+      "sha256": "fc1bad5ccff46501702eafe623636d9e072530ce868d907dd7ad3b7e911dd119"
+    },
+    {
+      "key": "common_bg_5",
+      "path": "Assets/Data/Widgets/Common/Icons/common_bg_5.png",
+      "guid": "8f3666635c4551f499b01616dffc9b0f",
+      "sha256": "bf416ccfe97e4e07f34fe82723ff6909f18140ffb42fe089ef2f128806d41ce3"
+    },
+    {
+      "key": "act_bg_9",
+      "path": "Assets/Data/Widgets/GrowthTrial/Images/act_bg_9.png",
+      "guid": "0473d814ae3d6bd4db9fdd86445199f9",
+      "sha256": "df0b88cee86caf777ef0d42214a3d48afc77211822bf09831108ee318b2d98dc"
+    },
+    {
+      "key": "act_bg_7",
+      "path": "Assets/Data/Widgets/GrowthTrial/Images/act_bg_7.png",
+      "guid": "f826b2d40a26b9047bc149bb4e45a0ce",
+      "sha256": "9ef8ba5b913865aa019062cebdf8e68e424a308a83887aa6d2008a1099c69cf6"
+    },
+    {
+      "key": "act_icon_3",
+      "path": "Assets/Data/Widgets/GrowthTrial/Images/act_icon_3.png",
+      "guid": "0c5d5de595cb80244aa6c397c957ff99",
+      "sha256": "c81487d9c71dc23afb77ab9ff6dd0f99ca015a6a8e5d083d27a3e18ae9acab7b"
+    },
+    {
+      "key": "act_title_3",
+      "path": "Assets/Data/Widgets/GrowthTrial/Images/act_title_3.png",
+      "guid": "58e7b29ae50b01d4d8a15a2c219f1b6f",
+      "sha256": "d187e3a25844a21d0b594439eddfcda02ef9105359a74a2720d697cd62c076c3"
+    },
+    {
+      "key": "act_title_2",
+      "path": "Assets/Data/Widgets/GrowthTrial/Images/act_title_2.png",
+      "guid": "6709e85c7fa7c12449c722793a774b9d",
+      "sha256": "3bc5070dfeef2e2d61f59b7348d3efe5cdde2e56140e3f6f2b3c3c0c8e2778fb"
+    },
+    {
+      "key": "act_title_1",
+      "path": "Assets/Data/Widgets/GrowthTrial/Images/act_title_1.png",
+      "guid": "9d653bcea61c7814b955089e8cc8c529",
+      "sha256": "6fca0cc932398c1a34d9571e1c3edf60a7c59c1d4620459904efa11681f4fde4"
+    },
+    {
+      "key": "common_icon_1_3",
+      "path": "Assets/Data/Widgets/Common/Icons/common_icon_1_3.png",
+      "guid": "1cba9536d9f89fb42b33ef63fb67f525",
+      "sha256": "8c0b516910b16eeeacacd1260fb273a1de65231ebcdfdededcad637f2f224e2d"
+    },
+    {
+      "key": "common_title_26",
+      "path": "Assets/Data/Widgets/Common/Icons/common_title_26.png",
+      "guid": "e0df22624c750a84086e4d48425f0141",
+      "sha256": "d8b13b074c68a1c880cf8ab9bff3d7c0ff454d9e0df0c769388e91ff58b3b7ef"
+    },
+    {
+      "key": "common_title_26_0",
+      "path": "Assets/Data/Widgets/Common/Icons/common_title_26_0.png",
+      "guid": "c96ad8f5ce2789e4caabef9a00bcd8b0",
+      "sha256": "f997129ec605d93c41614757b9a42e59e8b64e168abb1a83ff34f82ea9f01d9b"
+    },
+    {
+      "key": "common_title_26_1",
+      "path": "Assets/Data/Widgets/Common/Icons/common_title_26_1.png",
+      "guid": "2f7e8584de9e14f49a14a763c239b3f6",
+      "sha256": "0645d8b5445ec0e4b99dfc5b35f70d36224fa22368e77723b4abccccb190462f"
+    },
+    {
+      "key": "act_bg_8",
+      "path": "Assets/Data/Widgets/GrowthTrial/Images/act_bg_8.png",
+      "guid": "409e0852e2af3b34e8a87c9d90921524",
+      "sha256": "31d1b68eafc42b601ee5b776f96c79910996a5f81a62f319faaf4a4057173d47"
+    },
+    {
+      "key": "act_bg_3",
+      "path": "Assets/Data/Widgets/GrowthTrial/Images/act_bg_3.png",
+      "guid": "d0370ddbf6f1c544ba3f046364749c0f",
+      "sha256": "1230a555f3f1e1c36a942da857ec634bef16413c18a9779110c15d91825de82d"
+    },
+    {
+      "key": "act_icon_2",
+      "path": "Assets/Data/Widgets/GrowthTrial/Images/act_icon_2.png",
+      "guid": "8b269ead5948dda489a1edd7f9a5aa67",
+      "sha256": "1d661770ee9a4acd2ed60bc2ea7fe5a548dc236a0af1eac03b9573169ceb26bf"
+    },
+    {
+      "key": "act_icon_1",
+      "path": "Assets/Data/Widgets/GrowthTrial/Images/act_icon_1.png",
+      "guid": "1ba491c8d24cfa5469a4fc7dbe615ce6",
+      "sha256": "15992aa7ff85d86809bbe40fcbdc5cf77298cff1cef218bc9d59da1c1921bff3"
+    },
+    {
+      "key": "common_bg_6",
+      "path": "Assets/Data/Widgets/Common/Icons/common_bg_6.png",
+      "guid": "c237df5237ac920438a1f35abe6c2a6b",
+      "sha256": "420ea8848e3841c63e83bc46f1ca6ea1e07633df9281ba9bffd5b374f887aa42"
+    },
+    {
+      "key": "common_bg_9_1",
+      "path": "Assets/Data/Widgets/Common/Icons/common_bg_9_1.png",
+      "guid": "d45f3f8d50044e14ea6ec1deaeeceade",
+      "sha256": "b977135b97ca5e1ddae0de6bb5e177ae87798fd9cbf42711ee7623d5205faeca"
+    },
+    {
+      "key": "common_title_21",
+      "path": "Assets/Data/Widgets/Common/Icons/common_title_21.png",
+      "guid": "d2ceabfc06de4634e8f4734af80d4abf",
+      "sha256": "10f5e1acecd1681e454c31b2d7b2a1fbd64b56a1639814b05885cb15d834d4a5"
+    },
+    {
+      "key": "common_bg_9",
+      "path": "Assets/Data/Widgets/Common/Icons/common_bg_9.png",
+      "guid": "e493e0cd7000f2a4b8651dd57e7cf8bb",
+      "sha256": "8a07e8732866174a72a9eafea6fffc86b50e26daed79ef27141a8e90f4e7cc32"
+    },
+    {
+      "key": "common_button_1",
+      "path": "Assets/Data/Widgets/Common/Icons/common_button_1.png",
+      "guid": "ffe649650d62e10458e9ef41db56c94a",
+      "sha256": "3ea53ac214b2e24077f2cff04bf8d34d57d8383abfcd6bd4a930bb2ab9c87253"
+    },
+    {
+      "key": "expl_button_6",
+      "path": "Assets/Data/Widgets/Common/Icons/expl_button_6.png",
+      "guid": "73701c2b5fe0ed640a46e5206b598303",
+      "sha256": "e21e7be007d7d2c10993fae820da60f78bf5f88f9cc62037003c2ffb64098b2a"
+    },
+    {
+      "key": "common_bg_6_6",
+      "path": "Assets/Data/Widgets/Common/Icons/common_bg_6_6.png",
+      "guid": "51e8e1ca10480fa4facc52799db80615",
+      "sha256": "29aa4e5cc4a41c439c6c1e8b6b6fa5214cfeb722d17f9542d914f9172ee6203a"
+    },
+    {
+      "key": "common_button_2",
+      "path": "Assets/Data/Widgets/Common/Icons/common_button_2.png",
+      "guid": "11ba014e5a3e38f4cbfe8e210236fd6d",
+      "sha256": "08512cf1c69e578084b50f0e1eee71baf7b09c1ae1af1c51ff36e9926479c91a"
+    },
+    {
+      "key": "common_button_5",
+      "path": "Assets/Data/Widgets/Common/Icons/common_button_5.png",
+      "guid": "4fce37f4c332f0b43b9370a41d867351",
+      "sha256": "17d1e3cb3e55ddf756b727524b95efd7730f8d8999b9d3a4e158c25b7e82785e"
+    },
+    {
+      "key": "common_button_7",
+      "path": "Assets/Data/Widgets/Common/Icons/common_button_7.png",
+      "guid": "300cd00054e366c45a5b918a9b4b11a6",
+      "sha256": "bb1c9b5e6a62b62ede3f3c12c365a0d94d9d7e4b87f9e34a5b1364c42441cfb9"
+    },
+    {
+      "key": "common_button_10_6",
+      "path": "Assets/Data/Widgets/Common/Icons/common_button_10_6.png",
+      "guid": "4e09d1dfe1ab5614ead30d6b1e355243",
+      "sha256": "7369a322f4e6e34233e85385a1a1e31b463176b9530d0f5a94ed3d9bb52c7b10"
+    },
+    {
+      "key": "Common_act_button_1",
+      "path": "Assets/Data/Widgets/Common/Icons/Common_act_button_1.png",
+      "guid": "e00da557845c55443bc1ff6abc0e2974",
+      "sha256": "b35c6e4bb64d1b47945423dacb6fd21e8b5306f9f7341633b5b6954e38d5fd8e"
+    },
+    {
+      "key": "act_button_1",
+      "path": "Assets/Data/Widgets/GrowthTrial/Images/act_button_1.png",
+      "guid": "dadbf57e69993f94287e479e9ef402de",
+      "sha256": "a72fec9fc89243c27291fa674060dc37403d371cc65d3ead01533ec5128b9b12"
+    },
+    {
+      "key": "act_bg_2",
+      "path": "Assets/Data/Widgets/GrowthTrial/Images/act_bg_2.png",
+      "guid": "1f6c20a5674f3d7448d7b5992327f975",
+      "sha256": "f248008e4f41ad683a75186d895fa17027f1c771782f2f150fed8a473303a1d2"
+    },
+    {
+      "key": "act_bg_1",
+      "path": "Assets/Data/Widgets/GrowthTrial/Images/act_bg_1.png",
+      "guid": "a3194d6cf0ef6894484c57536adfd130",
+      "sha256": "fb7e77074084b8f3000cfa7cdcfaeed5056e96732645bdf88e3e4be9610a1aec"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Images/hero_head_20056.png",
+      "guid": "126775d4f031adc4dade7688a3c76414",
+      "sha256": "1ed1f21f7cc0616526bdb7d0eb173e9c91f9277b779ce3177c6e6c8019fe22ca"
+    }
+  ],
+  "effects": [
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/1Add_mat.mat",
+      "guid": "6fcab62af645d9c4aa29a33a93920a24",
+      "sha256": "89c5b63b08cc9abc062f5f2c37ff1ea688e854ad33ff653c9b964a8eda5d0819"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/circlestretchy.png",
+      "guid": "ed322351dc089cd428e0173ecedac193",
+      "sha256": "257b03633b8c3522e2ff83bc060c02e5e588c7f4606f2a921ac17a3b6be4fece"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/circlestretchy_AB.mat",
+      "guid": "249b2b0f6b0d1974dbfafd273c5d9098",
+      "sha256": "ece902375b4492b90a07c765d84ca2b73235edc04ac1954b37e1e4a94dc3f393"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/cloud02.png",
+      "guid": "d91d8816d17a5914a858530123ffaf61",
+      "sha256": "c639a06b51e87ae3631fd7dfeb9b526ca413d4ca5cbdf394fa315cab46947534"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/Default-ParticleSystem.mat",
+      "guid": "02dea62471502e94692f1acf0619af45",
+      "sha256": "a6574b7f6ea47814fa5465c6b3068767ac2f068ebdb3d886da0b0619ed603529"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/Default-ParticleSystem.png",
+      "guid": "6717b79ec0a090c40ab6dea9ec14b97f",
+      "sha256": "e4a1e48db3c80dd59299f848ab733640d8527e15b0ed9848e8e746cb27dec332"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/e_ui_baoxiang_guangxiao_1.prefab",
+      "guid": "7cf88a55952d8b349aa2040e6e8ce64e",
+      "sha256": "1333248d894cfb8d0384b878e9cb45854a5ee30f3e132830c42750153f907a5f"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/e_ui_daoju_saoguang_1.prefab",
+      "guid": "66c9fae2b1ee366438def0d471da83fc",
+      "sha256": "07605e2704e04b95fc86a1c086f697020afe839c6662fd7877bea9654d549a98"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/e_ui_jiangli_saoguang_1.mat",
+      "guid": "60bf6da0578122e4dae04a598f3cbcce",
+      "sha256": "1a8227045e3dc32e4e5fd9de31cec27a1fc82d55eb922eecd82ddf88d1c9229e"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/e_ui_jiangli_saoguang_1.png",
+      "guid": "8b9d2f3448e25194ca866fa68e4dec0b",
+      "sha256": "fd617c73263f9147ccfa15e37509dbb397ed06679d531f377690eae32847db38"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/e_ui_kelingqu_saoguang_1.prefab",
+      "guid": "420c1f60c32f04a459fc2dc554db2dcf",
+      "sha256": "d98140d921e89d9d8547e00e35489590ddf14779b1f271e58f9841d01cf7c782"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/e_ui_syw_1.png",
+      "guid": "42d0277fb73ff1149a9a9ec1af8d3a68",
+      "sha256": "e592696aaa7684038c1f70e90648e2484baae80a8828cc956560fe27883dd0c9"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/e_ui_wuping_huode_1.prefab",
+      "guid": "5468adb216180f7498f6a46a7a6a5afd",
+      "sha256": "0304f886f7c6949c8b64914d38d87478d71fea2afcaa8f6097710195d455ce55"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/ef_huan_01_-84513236572138818.obj",
+      "guid": "4da8eb2c5f36f4c4cbe22dca8f9f990e",
+      "sha256": "6a3900aebae85b2c7ea1b1d0f48c176c3a1dd67a6b0bfe46f35a721cbd13853a"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/ef_mat_aperture_19.mat",
+      "guid": "e379f46d7dbc2b94bb2a51f7ae66d30d",
+      "sha256": "6b271497614daa2a7227e70e866f1a1d2845fd4cb56c5cd882b248e94a14d57a"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/ef_mat_aperture_29.mat",
+      "guid": "8f01631090a2dc44b91e0f392abe1044",
+      "sha256": "81796b5114a792a3b29be69456160b15647ec73ca89a841d7387702d20c1bda6"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/ef_mat_glow_11.mat",
+      "guid": "95b38b4babf30b2468aec286b80a09b2",
+      "sha256": "aefb6d8e8ed9c9f67447bbee8312488fa32d8300772f0b28e5be4e7dc93137a8"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/ef_mat_object_3.mat",
+      "guid": "9bf385ba45da7b34a8794949dbc76f86",
+      "sha256": "47ad10dc031d4bcf47f681dff3e48e296b7979882d35dadd6faa89ed45fc20de"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/ef_tex_aperture_01.png",
+      "guid": "e016fd0c9f46a5a4183d5c4bbde9b2ae",
+      "sha256": "6392ee672c642aa2cf15e4681128293a6c407fc527ee986228a04824a93e1bcb"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/ef_tex_glow_04.png",
+      "guid": "b5c3aa5ff5b5f254cbeeeb890f737683",
+      "sha256": "2a65bad350ba852641d25d788aaed267a98f248250a7f9e89852666a45581fdd"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/ef_tex_noise_01.png",
+      "guid": "d6a838441d43d564f8dd12b74d3fb0a3",
+      "sha256": "358fc7bdd3b227c6256205bf9ddb0d2bb7a6bf741f2b8f333f56c14ed124f6db"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/ef_tex_noise_04.png",
+      "guid": "bf4f1a39a2ec8284487ed8b289796c63",
+      "sha256": "dd29674152333dfa9bcf1f58fe67bc13601cc0b6e4b6b069f07d3c9920b54159"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/ef_tex_object_03.png",
+      "guid": "d47ec4ba1bbd11042be62fadd84317a0",
+      "sha256": "930474b8e297826411a219f09a3771be19593d9ef956836b4c188bd2583c06b2"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/ef_tex_strike_04.png",
+      "guid": "6b70895cb302d2d4db3b1d67eeac7410",
+      "sha256": "42ffc23424c1b0f5a0d8e92f91f7bc719ebebbbde8b1f58f9b7e423126353871"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/glow_09.png",
+      "guid": "3e2c5e821c9cdfb47abc7511cd8b2934",
+      "sha256": "c6cc8546e3ea8bcdae1fdc85e25d6eaaf0f3ac22ff3e835a91a68b818b6a33bb"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/mat_daoju_saoguang_01.mat",
+      "guid": "0401c19b509c7c74d8484ab371748087",
+      "sha256": "6bcb7f1b875f3ebc11ea33a1ba793e5e483a705e5977299d72a019064b4bb9f9"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/mat_daoju_saoguang_02.mat",
+      "guid": "62b9629f59763484682f7fc8fcc377ec",
+      "sha256": "7918dcdb9fcce2ada71cd7e8807941184048e34030ddcb74a07e5d4e6205fc00"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/Plane002_2293249239844536665.obj",
+      "guid": "d85513e1473f079458332abdea6f26cc",
+      "sha256": "e7da33344e6f18c4d8c5f7bcad42e4ac0bc352df2aa300af5f3f7267a3e76709"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/ring_ADD.mat",
+      "guid": "9acc2cae1df2d3d418d289118b5ed3c3",
+      "sha256": "44372e659ef5cc68474a562fcd8d2e01c24e602719ba1c52f41714827c64f85f"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/sprite_flare01.png",
+      "guid": "3392871f91c8f74458b636f7d66b17c7",
+      "sha256": "b5ffe3570a01b5e11f8e3ae131108d4991059b45b8264cd0edb7898db353e049"
+    },
+    {
+      "path": "Assets/Data/Widgets/GrowthTrial/Effects/trail_02.png",
+      "guid": "bc8b6a245dba3064baff6276609ff944",
+      "sha256": "011a233bed356d161a255df959451e0c608355bb4ce10c6d608169707d0f91e5"
+    }
+  ],
+  "items": [
+    {
+      "item": 70020,
+      "path": "Assets/Data/Widgets/Common/Icons/icon_samll_item_shard_3.png",
+      "guid": "bccd15b597b4ff2478e7d9369f645bdc",
+      "sha256": "e13c4fcdfcf63f37ec12bbc04e1434f95f2fc6691f29f7a658ee913f166beaae"
+    },
+    {
+      "item": 70062,
+      "path": "Assets/Data/Widgets/Common/Icons/big_expwater.png",
+      "guid": "c4bd865abef53504d9aba385d2d28825",
+      "sha256": "c8c84195d0ddc1bb669616609053b04a79d33d0d74aee27c840531a39f44e6fe"
+    },
+    {
+      "item": 83001,
+      "path": "Assets/Data/Widgets/Common/Icons/big_jifen_2.png",
+      "guid": "2143d6925a51a02418e7123cf221b1dc",
+      "sha256": "910287c8ac3c5104e8f5c3058aa1d57893bdb78b9822795e6947156610819128"
+    },
+    {
+      "item": 83028,
+      "path": "Assets/Data/Widgets/Common/Icons/big_sxcard.png",
+      "guid": "951cb6dc93ebccd42a1d77575ac15527",
+      "sha256": "042aaf70feff47d4a11dab4d117aa092f122521255f35d1b6c609eba9f5863ec"
+    },
+    {
+      "item": 83031,
+      "path": "Assets/Data/Widgets/Common/Icons/big_wood_1.png",
+      "guid": "9954107666af62a46b8775ccb4c4727a",
+      "sha256": "504e86e6832b339955b8d529a2cafccd69e6423fdb7ec5dd63c5b70e6ecb4ccf"
+    },
+    {
+      "item": 31145,
+      "path": "Assets/Data/Widgets/Common/Icons/icon_samll_item_3120045.png",
+      "guid": "4fba78d508d97574881750d5be9c401d",
+      "sha256": "40dc0c34b5fc197331cd1c81b3d7c4addf8cd63813d8c6c8026e2b0f73feddaa"
+    },
+    {
+      "item": 31156,
+      "path": "Assets/Data/Widgets/Common/Icons/icon_samll_item_3120056.png",
+      "guid": "3fe1116b251877d44a569548eb236bd2",
+      "sha256": "871c54f17b96deb9aaeb8d4d23e75ae22a29b7c1c8f3419329e4c67c6acb5877"
+    },
+    {
+      "item": 30156,
+      "path": "Assets/Data/Widgets/Common/Icons/icon_samll_item_3020056.png",
+      "guid": "f604e4fea5cada34bb84f7c447109571",
+      "sha256": "f05ee3dba5b69e8d5497aa831810134b6b9984ae6c80f75c4c8bac41a376723e"
+    }
+  ]
+}

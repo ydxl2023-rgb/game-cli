@@ -65,6 +65,14 @@ public static class VillageTaskObservations
     /// <param name="village">Authoritative village state.</param>
     public static void ReportProgress(HomeVillageEntity village)
     {
+        if (village.growthTrialCount > 0)
+        {
+            XPluginUtility.FireEvent(new TaskProgressReported {
+                condition = ETaskConditionType.ReceiveTrialOfGrowthReward,
+                value = village.growthTrialCount
+            });
+        }
+
         int receivedDays = village.sevenDaySignCount;
         if (receivedDays > 0)
         {

@@ -54,6 +54,16 @@ public static class SevenDaySignSetup
         try
         {
             MiniwowAndroidBuildSetup.RequireIdentity();
+            if (mode == "trial-dry-run" || mode == "trial")
+            {
+                preview = mode == "trial-dry-run";
+                source = JObject.Parse(File.ReadAllText(input + "original.json"));
+                Edit("Assets/Data/Widgets/Home/UIHome.prefab", root => Activity(root, HomeEntryRoute.GrowthTrial));
+                Edit("Assets/Data/Widgets/Home/UIFeatureUnlock.prefab", Unlock);
+                File.WriteAllText(result, JsonConvert.SerializeObject(new { ok = true, mode }));
+                return;
+            }
+
             if (mode == "details-dry-run" || mode == "details")
             {
                 preview = mode == "details-dry-run";
@@ -685,24 +695,33 @@ public static class SevenDaySignSetup
     /// <summary>Bind the live identity rather than a fixed sibling index.</summary>
     private static void Entry(GameObject root)
     {
+        Activity(root, HomeEntryRoute.SevenDayLogin);
+    }
+
+    /// <summary>Both source activities use the same marker, layout and guide control.</summary>
+    private static void Activity(GameObject root, HomeEntryRoute route)
+    {
+        bool trial = route == HomeEntryRoute.GrowthTrial;
+        string prefix = trial ? "growthTrial" : "sevenDaySign";
+        string name = trial ? "TrialRedDot" : "SignRedDot";
         var home = root.GetComponent<UIHome>();
         var entries = root.transform.Find("SafeArea/CampVisible/Entries");
         var snapshot = JsonConvert.DeserializeObject<HomeSnapshot>(File.ReadAllText("Assets/Data/Config/Home.json"));
-        int id = snapshot.entries.Single(row => row.route == HomeEntryRoute.SevenDayLogin).id;
+        int id = snapshot.entries.Single(row => row.route == route).id;
         var owner = entries.Find("Entry" + id);
         var fields = owner.GetComponent<Metadata>().metadatas;
         var button = (Button)fields.Single(field => field.name == "openClick").components.Single();
         if (!button.targetGraphic.raycastTarget || !button.interactable)
-            throw new InvalidDataException("The sign entry must be a live button.");
+            throw new InvalidDataException("The activity entry must be a live button.");
 
-        var target = Guide(button, "Main/MainPage/ActivityButtonListCom/Activities/2");
+        var target = Guide(button, "Main/MainPage/ActivityButtonListCom/Activities/" + (trial ? 3 : 2));
         target.enabled = false;
-        Set(home, "sevenDaySignTarget", target);
+        Set(home, prefix + "Target", target);
         var icon = button.transform.Find(owner.name + "Icon");
-        var dot = icon.Find("SignRedDot");
+        var dot = icon.Find(name);
         if (!dot)
         {
-            dot = Rect(icon, "SignRedDot", 0, 0, 0, 0);
+            dot = Rect(icon, name, 0, 0, 0, 0);
             Paint((RectTransform)dot, "common_icon_12");
         }
 
@@ -711,7 +730,7 @@ public static class SevenDaySignSetup
         dotRect.anchorMax = new Vector2(1, 1f - 2f / 84);
         dotRect.offsetMin = dotRect.offsetMax = Vector2.zero;
         dot.gameObject.SetActive(false);
-        Set(home, "sevenDaySignRedDot", dot.gameObject);
+        Set(home, prefix + "RedDot", dot.gameObject);
     }
 
     /// <summary>Update both feature catalog arrays together after the official table export.</summary>
