@@ -310,7 +310,7 @@ public static class MiniwowStoryDetailsSetup
             var binding = new SerializedObject(root.GetComponent<UIHomeBuildingEntries>());
             var patient = Move(source, root.transform, "PatientBubble");
             Slice(patient.GetComponent<Image>(), new Vector4(17f, 23f, 19f, 18f), 1.5f);
-            patient.pivot = new Vector2(0.52f, 0f);
+            MiniwowInnSystemSetup.ConfigurePatient(patient);
             patient.anchorMin = new Vector2(0.5f, 0.5f);
             patient.anchorMax = patient.anchorMin;
             binding.FindProperty("patientBubble").objectReferenceValue = patient;

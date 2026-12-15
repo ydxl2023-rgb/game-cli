@@ -90,11 +90,11 @@ public sealed class HomeHospitalRuntime
             int actorId = visit.heroId == home.village.configuration.HeroID
                 ? home.village.configuration.ActorID : Config.Excel.recruitHeroConfig[visit.heroId].ActorID;
             var actor = home.FindActor(actorId);
-            if (!actor)
-                continue;
-
-            if (IsBusy(home, forge, visit, gathering))
+            bool waiting = visit.phase == HospitalVisitPhase.Waiting;
+            if (!actor || IsBusy(home, forge, visit, gathering)
+                || (waiting && visit.waitReason == HospitalWaitReason.Busy))
             {
+                routes.Remove(visit.heroId);
                 if (view)
                     view.Remove(visit.heroId);
 
@@ -121,20 +121,22 @@ public sealed class HomeHospitalRuntime
                 continue;
             }
 
-            if (view)
+            // Only an actor at HealingWaitPoint can resume a persisted queue caption.
+            if (view && !waiting)
                 view.Present(visit, actor.position);
-            if (visit.phase != HospitalVisitPhase.GoingToWait
+            if (!waiting && visit.phase != HospitalVisitPhase.GoingToWait
                 && visit.phase != HospitalVisitPhase.GoingToHealing)
                 continue;
 
             if (!routes.TryGetValue(visit.heroId, out var route))
             {
                 var corners = scene.CalculateHospitalPatientRoute(actor.position,
-                    visit.phase == HospitalVisitPhase.GoingToWait);
+                    waiting || visit.phase == HospitalVisitPhase.GoingToWait);
                 if (corners.Length == 0 || !actor.FollowRoute(corners, 1f,
                     Config.Excel.exploreDispatchSettingConfig[1].WorldHeroMoveSpeed))
                 {
-                    Arrived(visit, false);
+                    if (!waiting)
+                        Arrived(visit, false);
 
                     continue;
                 }
@@ -150,11 +152,29 @@ public sealed class HomeHospitalRuntime
                 routes.Add(visit.heroId, route);
             }
 
-            if (actor.phase == ActorPhase.Waiting && (actor.position - route.destination).sqrMagnitude <= .04f)
+            bool reached = actor.phase == ActorPhase.Waiting
+                && (actor.position - route.destination).sqrMagnitude <= .04f;
+            if (waiting)
             {
-                routes.Remove(visit.heroId);
-                Arrived(visit, true);
+                if (view && reached)
+                    view.Present(visit, actor.position);
+                else if (view)
+                    view.Remove(visit.heroId);
+
+                if (!reached && actor.phase == ActorPhase.Waiting)
+                    routes.Remove(visit.heroId);
+
+                continue;
             }
+
+            if (!reached)
+                continue;
+
+            if (visit.phase == HospitalVisitPhase.GoingToWait)
+                route.phase = HospitalVisitPhase.Waiting;
+            else
+                routes.Remove(visit.heroId);
+            Arrived(visit, true);
         }
 
         if (view)
@@ -207,7 +227,7 @@ public sealed class HomeHospitalRuntime
             return;
 
         var actor = home.FindActor(route.actorId);
-        if (actor)
+        if (actor && (route.phase != HospitalVisitPhase.Waiting || actor.phase == ActorPhase.Moving))
             actor.FollowRoute(new[] { actor.position });
 
         routes.Remove(heroId);

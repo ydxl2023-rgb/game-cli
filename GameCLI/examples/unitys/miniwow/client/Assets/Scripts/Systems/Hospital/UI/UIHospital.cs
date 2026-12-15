@@ -389,7 +389,7 @@ public sealed class UIHospital : UIWidget<VMHospital>
         }
     }
 
-    /// <summary>Projects actual paid patients and named waiting reasons without changing services.</summary>
+    /// <summary>Projects active treatment only. Queue speech belongs to each hero in the town.</summary>
     /// <param name="state">One committed village snapshot.</param>
     private void RefreshPatients(HomeVillageSave state)
     {
@@ -403,31 +403,7 @@ public sealed class UIHospital : UIWidget<VMHospital>
 
         foreach (VMHospitalPatient patient in vm.Patients)
             patient.Body = Config.Excel.blacksmithHeroConfig[patient.heroId].BodyIconPath;
-        vm.WaitingStatus = string.Join("\n", state.hospital.visits.Values
-            .Where(visit => visit.phase == HospitalVisitPhase.Waiting && visit.waitReason != HospitalWaitReason.None)
-            .Select(visit => string.Format(CommonText.Get(Config.Excel.TEXT_HOSPITAL_WAIT_HERO),
-                CommonText.Get(Config.Excel.blacksmithHeroConfig[visit.heroId].NameTextID),
-                CommonText.Get(WaitText(visit.waitReason)))));
-    }
-
-    /// <summary>Chooses the localized reason from the authoritative service decision.</summary>
-    /// <param name="reason">Current waiting reason.</param>
-    /// <returns>Stable common-language identity.</returns>
-    private static int WaitText(HospitalWaitReason reason)
-    {
-        switch (reason)
-        {
-            case HospitalWaitReason.Full:
-                return Config.Excel.TEXT_HOSPITAL_WAIT_FULL;
-            case HospitalWaitReason.NoMedicine:
-                return Config.Excel.TEXT_HOSPITAL_WAIT_MEDICINE;
-            case HospitalWaitReason.NoGold:
-                return Config.Excel.TEXT_HOSPITAL_WAIT_GOLD;
-            case HospitalWaitReason.Busy:
-                return Config.Excel.TEXT_HOSPITAL_WAIT_BUSY;
-            default:
-                return Config.Excel.TEXT_HOSPITAL_WAIT_LOCKED;
-        }
+        vm.WaitingStatus = string.Empty;
     }
 
     /// <summary>Projects the selected original medicine detail.</summary>

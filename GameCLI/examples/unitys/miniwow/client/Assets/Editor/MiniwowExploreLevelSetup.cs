@@ -74,6 +74,81 @@ public static class MiniwowExploreLevelSetup
         return evidence.ToString();
     }
 
+    /// <summary>Bind the maximum-level variant on the existing popup without rebuilding other controls.</summary>
+    /// <param name="dryRun">Whether to validate references without saving the popup.</param>
+    /// <returns>Existing binding state for the affected popup.</returns>
+    public static string RepairMaximum(bool dryRun)
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        const string path = folder + "UIExploreLevel.prefab";
+        var root = PrefabUtility.LoadPrefabContents(path);
+        try
+        {
+            bool matched = BindMaximum(root, !dryRun);
+            if (!dryRun && !matched && !PrefabUtility.SaveAsPrefabAsset(root, path))
+                throw new IOException(path);
+
+            return new JObject { ["ok"] = true, ["dryRun"] = dryRun, ["path"] = path,
+                ["alreadyMatched"] = matched }.ToString();
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+    }
+
+    /// <summary>Resolve the source IsMax badge and the five original max controller image gears.</summary>
+    /// <param name="root">Native UIExploreLevel popup.</param>
+    /// <param name="apply">Whether to persist the resolved references on the widget.</param>
+    /// <returns>Whether all serialized references were already correct.</returns>
+    private static bool BindMaximum(GameObject root, bool apply)
+    {
+        var canvas = root.transform.Find("SafeArea/SourceCanvas");
+        var badge = (RectTransform)canvas.Find("SourceCurrent");
+        var rows = canvas.Find("Probabilities");
+        if (!badge || rows.childCount != 5)
+            throw new InvalidDataException("Expected CurrentLevel and five quality rows.");
+
+        var fields = new SerializedObject(root.GetComponent<UIExploreLevel>());
+        var current = fields.FindProperty("currentBadge");
+        if (current.objectReferenceValue != badge)
+            current.objectReferenceValue = badge;
+
+        var labels = fields.FindProperty("currentProbabilities");
+        var backgrounds = fields.FindProperty("probabilityBackgrounds");
+        var variants = fields.FindProperty("maximumBackgrounds");
+        foreach (var property in new[] { labels, backgrounds, variants })
+            if (property.arraySize != rows.childCount)
+                property.arraySize = rows.childCount;
+
+        for (int i = 0; i < rows.childCount; i++)
+        {
+            var row = rows.GetChild(i);
+            var label = (RectTransform)row.Find("CurrentProbability");
+            var image = row.Find("Backing").GetComponent<Image>();
+            string art = "zhaomu_bg_" + (17 + i);
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(folder + "Images/" + art + "_0.png");
+            if (!label || !image.sprite || image.sprite.name != art || !sprite || sprite.border == Vector4.zero)
+                throw new InvalidDataException("Missing or mismatched Level quality artwork " + art);
+
+            var textField = labels.GetArrayElementAtIndex(i);
+            var imageField = backgrounds.GetArrayElementAtIndex(i);
+            var spriteField = variants.GetArrayElementAtIndex(i);
+            if (textField.objectReferenceValue != label)
+                textField.objectReferenceValue = label;
+            if (imageField.objectReferenceValue != image)
+                imageField.objectReferenceValue = image;
+            if (spriteField.objectReferenceValue != sprite)
+                spriteField.objectReferenceValue = sprite;
+        }
+
+        bool matched = !fields.hasModifiedProperties;
+        if (apply && !matched)
+            fields.ApplyModifiedPropertiesWithoutUndo();
+
+        return matched;
+    }
+
     /// <summary>Repairs original controller colors while preserving Metadata and layout.</summary>
     /// <param name="dryRun">Whether to inspect original-state differences without saving assets.</param>
     /// <returns>Before and expected source-art identities for the exact affected native controls.</returns>
@@ -527,6 +602,7 @@ public static class MiniwowExploreLevelSetup
             message.alignment = TextAnchor.MiddleCenter;
             message.fontSize = 28;
             message.text = string.Empty;
+            BindMaximum(root, true);
             Save(root, "UIExploreLevel");
         }
         finally

@@ -302,6 +302,8 @@ public static class MiniwowGrowthBattleSetup
             bool dryRun = (bool)input["dryRun"];
             string scope = (string)input["scope"];
             string response = scope == "explore" ? MiniwowExploreLevelSetup.Install(dryRun)
+                : scope == "explore-max" ? MiniwowExploreLevelSetup.RepairMaximum(dryRun)
+                : scope == "stage-markers" ? MiniwowBattleStageListSetup.RepairMarkers(dryRun)
                 : scope == "explore-colors" ? MiniwowExploreLevelSetup.RepairColors(dryRun)
                 : scope == "explore-items" ? MiniwowExploreLevelSetup.RepairItemStyles(dryRun)
                 : scope == "explore-projection" ? MiniwowExploreLevelSetup.RepairProjection(dryRun)

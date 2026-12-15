@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.UI;
 
-/// <summary>Displays accepted settlement rewards, frozen party statistics and the real task ribbon.</summary>
+/// <summary>Displays accepted settlement rewards and frozen party statistics.</summary>
 public sealed class BattleOutcomeView : MonoBehaviour
 {
     /// <summary>Original random-dungeon result page with independent member and drop lists.</summary>
@@ -144,11 +144,8 @@ public sealed class BattleOutcomeView : MonoBehaviour
     [SerializeField]
     private Image outcomeBackdrop;
 
-    /// <summary>Task ribbon entrance elapsed time.</summary>
+    /// <summary>Result backdrop entrance elapsed time.</summary>
     private float outcomeTime;
-
-    /// <summary>Whether a real completed task is available for the ribbon.</summary>
-    private bool questCompleted;
 
     /// <summary>Reward caption for this battle presentation.</summary>
     [SerializeField]
@@ -364,8 +361,7 @@ public sealed class BattleOutcomeView : MonoBehaviour
 
     /// <summary>Displays the settled encounter and granted items.</summary>
     /// <param name="report">Frozen encounter and settlement data.</param>
-    /// <param name="task">Actual issued task after the accepted settlement.</param>
-    internal void ShowOutcome(FightReport report, TaskEntity task)
+    internal void ShowOutcome(FightReport report)
     {
         deployedReport = report;
         randomResult = report.mode == FightMode.Random;
@@ -408,11 +404,8 @@ public sealed class BattleOutcomeView : MonoBehaviour
         questIcon.SetActive(false);
         questCheck.SetActive(false);
         questBadge.gameObject.SetActive(false);
-        questCompleted = task != null && task.status == TaskStatus.Completed;
-        clearTask.text = task == null ? string.Empty
-            : Config.Excel.propLanguageById(int.Parse(task.configuration.Description));
+        questRibbon.gameObject.SetActive(false);
         outcomeTime = 0;
-        questRibbon.gameObject.SetActive(questCompleted);
         TickOutcome(0);
         rewardCaption.text = CommonText.Get(Config.Excel.TEXT_FIGHT_CLEAR_REWARD);
         resultStage.text = report.settlement == null
@@ -441,7 +434,7 @@ public sealed class BattleOutcomeView : MonoBehaviour
         }
     }
 
-    /// <summary>Advances the actual completion notice without changing task or reward data.</summary>
+    /// <summary>Advances the result backdrop without changing task or reward data.</summary>
     /// <param name="delta">Elapsed presentation time.</param>
     internal void TickOutcome(float delta)
     {
@@ -450,29 +443,6 @@ public sealed class BattleOutcomeView : MonoBehaviour
 
         outcomeTime += delta;
         SetOpacity(outcomeBackdrop, .9f * QuadOut(Mathf.Clamp01(outcomeTime / .20833334f)));
-        if (!questCompleted)
-            return;
-
-        float entrance = Mathf.Clamp01(outcomeTime / .375f);
-        float expand = BackOut(entrance);
-        float exit = Mathf.Clamp01((outcomeTime - 2.25f) / .25f);
-        questRibbon.localScale = new Vector3(Mathf.Lerp(.1f / .55f, 1, expand)
-            * (1 - .2f * BackIn(exit)), 1, 1);
-        SetOpacity(questRibbon.GetComponent<Image>(), 1 - QuadOut(exit));
-        float iconAlpha = QuadOut(Mathf.Clamp01((outcomeTime - .2916667f) / .20833334f));
-        questBadge.gameObject.SetActive(true);
-        questIcon.SetActive(true);
-        clearTask.gameObject.SetActive(true);
-        questCheck.SetActive(true);
-        SetOpacity(questBadge, iconAlpha * (1 - QuadOut(exit)));
-        SetOpacity(questIcon.GetComponent<Image>(), iconAlpha
-            * (1 - QuadOut(Mathf.Clamp01((outcomeTime - 2.1666667f) / .125f))));
-        SetOpacity(clearTask, QuadOut(Mathf.Clamp01((outcomeTime - .375f) / .20833334f))
-            * (1 - QuadOut(exit)));
-        float check = Mathf.Clamp01((outcomeTime - .5416667f) / .20833334f);
-        questCheck.transform.localScale = Vector3.one * Mathf.Max(0, BackOut(check));
-        SetOpacity(questCheck.GetComponent<Image>(),
-            1 - QuadOut(Mathf.Clamp01((outcomeTime - 2.1666667f) / .125f)));
     }
 
     /// <summary>Shows the current frozen team's actual final statistics.</summary>
@@ -522,33 +492,12 @@ public sealed class BattleOutcomeView : MonoBehaviour
         return trade == 0 ? 0 : trade == 4 ? 2 : 1;
     }
 
-    /// <summary>Evaluates FairyGUI's authored BackOut easing.</summary>
-    /// <param name="progress">Normalized source progress.</param>
-    /// <returns>The eased transition scale.</returns>
-    private static float BackOut(float progress)
-    {
-        float shifted = progress - 1;
-        const float overshoot = 1.70158f;
-
-        return 1 + (overshoot + 1) * shifted * shifted * shifted + overshoot * shifted * shifted;
-    }
-
-    /// <summary>Evaluates the source ease type five used by head entrances and opacity tracks.</summary>
+    /// <summary>Evaluates the source ease type five used by the backdrop opacity track.</summary>
     /// <param name="progress">Clamped track progress.</param>
     /// <returns>The original quadratic deceleration.</returns>
     private static float QuadOut(float progress)
     {
         return progress * (2 - progress);
-    }
-
-    /// <summary>Evaluates the source ease type twenty-five used by the quest ribbon exit scale.</summary>
-    /// <param name="progress">Clamped track progress.</param>
-    /// <returns>The original backward anticipation curve.</returns>
-    private static float BackIn(float progress)
-    {
-        const float overshoot = 1.70158f;
-
-        return progress * progress * ((overshoot + 1) * progress - overshoot);
     }
 
     /// <summary>Applies opacity without changing an authored tint.</summary>

@@ -9,6 +9,18 @@ public sealed class UIBattleStage : UIWidget<VMBattleStage>
     [SerializeField]
     private TaskGuideTarget selectGuide;
 
+    /// <summary>Latest-stage background below the original new marker.</summary>
+    [SerializeField]
+    private Image latestBacking;
+
+    /// <summary>Original row label shared between selected, available and dim states.</summary>
+    [SerializeField]
+    private Text stageTitle;
+
+    /// <summary>Edge contrast for the dark completed and locked plates.</summary>
+    [SerializeField]
+    private Outline titleOutline;
+
     /// <summary>Retires the guide when a removed row is awaiting deferred destruction.</summary>
     /// <param name="refVM">List element being detached.</param>
     public override void Unref(VM refVM)
@@ -33,6 +45,22 @@ public sealed class UIBattleStage : UIWidget<VMBattleStage>
         vm.SpecialClick = OnSpecial;
 
         return true;
+    }
+
+    /// <summary>Applies the source state colors and keeps the newest marker above the selected artwork.</summary>
+    /// <param name="sender">Current stage model.</param>
+    /// <param name="propertyIndex">Metadata property index.</param>
+    /// <param name="propertyName">Bound stage field.</param>
+    /// <param name="newValue">Updated field value.</param>
+    protected override void OnPropertyChanaged(object sender, int propertyIndex, string propertyName, object newValue)
+    {
+        base.OnPropertyChanaged(sender, propertyIndex, propertyName, newValue);
+
+        latestBacking.enabled = !vm.Selected;
+        bool dim = !vm.Selected && !vm.Latest;
+        titleOutline.enabled = dim;
+        stageTitle.color = dim ? new Color32(255, 245, 217, 255)
+            : vm.Latest ? new Color32(152, 60, 7, 255) : new Color32(39, 32, 17, 255);
     }
 
     /// <summary>Requests inspection through the existing entry qualification boundary.</summary>

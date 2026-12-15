@@ -15,6 +15,7 @@ public sealed class ReqHomeResidentVisit : UIRequestEvent
 
 /// <summary>Projects the original repair or enter bubble onto its authored scene anchor.</summary>
 [Config("Assets/Data/Widgets/Home/UIHomeBuildingEntries.prefab", WidgetLayer.background, cacheWidget: false)]
+[DefaultExecutionOrder(60)]
 public sealed class UIHomeBuildingEntries : UIWidget<VMHomeBuildingEntries>
 {
     /// <summary>Original enter and talk states sharing the same physical shop button.</summary>
@@ -469,14 +470,12 @@ public sealed class UIHomeBuildingEntries : UIWidget<VMHomeBuildingEntries>
             : scene.GetBuildingRepairBubbleScreenPoint(60018);
         bool nearby = scene.AcceptsInput() && scene.IsPlayerAtHospital();
         bool visible = available && scene.CanContinueBuildingRepair() && screen.z > 0f;
-        vm.EntryVisible = visible && (!built || nearby);
+        bubble.anchoredPosition = ToLocal(screen);
+        var root = (RectTransform)transform;
+        bubble.localScale = Vector3.one * Mathf.Min(root.rect.width / 1080f, root.rect.height / 2340f);
+        vm.EntryVisible = visible && (!built || nearby)
+            && scene.PlaceBuildingRepair(bubble, built ? bubble : (RectTransform)entryButton.transform);
         scene.ShowHospitalSelection(visible && nearby);
-        Vector3 titleScreen = scene.GetHospitalTitleScreenPoint();
-        buildingTitle.gameObject.SetActive(!mapVisible && !facilityVisible && titleScreen.z > 0f);
-        buildingTitle.anchoredPosition = ToLocal(titleScreen);
-        RefreshHospitalMarkers();
-        RefreshInnMarkers();
-        RefreshResidentTitles();
         foreach (var presentation in growthConstructions)
             presentation.Refresh(this, scene);
 
@@ -492,6 +491,12 @@ public sealed class UIHomeBuildingEntries : UIWidget<VMHomeBuildingEntries>
             RefreshResidentEntry(taxEntry, 60020);
         else
             taxEntry.gameObject.SetActive(false);
+
+        // Interactive entries take precedence over passive numbers, titles and waiting speech.
+        RefreshHospitalMarkers();
+        RefreshInnMarkers();
+        RefreshResidentTitles();
+
         if (!scene.CanContinueBuildingRepair() && flight != null)
         {
             StopCoroutine(flight);
@@ -503,16 +508,14 @@ public sealed class UIHomeBuildingEntries : UIWidget<VMHomeBuildingEntries>
             entryButton.interactable = true;
         }
 
-        bubble.anchoredPosition = ToLocal(screen);
-        var root = (RectTransform)transform;
-        bubble.localScale = Vector3.one * Mathf.Min(root.rect.width / 1080f, root.rect.height / 2340f);
         var progress = (RectTransform)construction.transform;
         progress.localScale = bubble.localScale;
         progress.anchoredPosition = ToLocal(scene.GetBuildingConstructionScreenPoint(60018));
         patientBubble.localScale = bubble.localScale;
-        patientBubble.gameObject.SetActive(patientWaiting && !mapVisible && !facilityVisible);
         patientBubble.anchoredPosition = ToLocal(scene.ProjectOpeningPoint(
             scene.GetOpeningHeroPosition() + Vector3.up * 2.5f));
+        patientBubble.gameObject.SetActive(patientWaiting && !mapVisible && !facilityVisible
+            && scene.GetPurchaseView().TryReserveMarker(patientBubble));
     }
 
     /// <summary>Projects untouchable world information while interactive entrances remain disabled.</summary>
@@ -521,10 +524,12 @@ public sealed class UIHomeBuildingEntries : UIWidget<VMHomeBuildingEntries>
         Vector3 peopleScreen = scene.GetHospitalPeopleScreenPoint(false);
         Vector3 revenueScreen = scene.GetHospitalPeopleScreenPoint(true);
         bool visible = available && built && !construction.activeSelf && !mapVisible && !facilityVisible;
-        hospitalPeople.gameObject.SetActive(visible && peopleScreen.z > 0f);
-        hospitalRevenue.gameObject.SetActive(visible && revenueAvailable && revenueScreen.z > 0f);
         hospitalPeople.anchoredPosition = ToLocal(peopleScreen);
         hospitalRevenue.anchoredPosition = ToLocal(revenueScreen);
+        var overlay = scene.GetPurchaseView();
+        hospitalPeople.gameObject.SetActive(visible && peopleScreen.z > 0f && overlay.TryReserveMarker(hospitalPeople));
+        hospitalRevenue.gameObject.SetActive(visible && revenueAvailable && revenueScreen.z > 0f
+            && overlay.TryReserveMarker(hospitalRevenue));
     }
 
     /// <summary>Projects the original inn occupancy and pending-income markers.</summary>
@@ -533,22 +538,34 @@ public sealed class UIHomeBuildingEntries : UIWidget<VMHomeBuildingEntries>
         Vector3 peopleScreen = scene.GetInnPeopleScreenPoint(false);
         Vector3 revenueScreen = scene.GetInnPeopleScreenPoint(true);
         bool visible = innAvailable && !mapVisible && !facilityVisible;
-        innPeople.gameObject.SetActive(visible && peopleScreen.z > 0);
-        innRevenue.gameObject.SetActive(visible && innRevenueAvailable && revenueScreen.z > 0);
         innPeople.anchoredPosition = ToLocal(peopleScreen);
         innRevenue.anchoredPosition = ToLocal(revenueScreen);
+        var overlay = scene.GetPurchaseView();
+        innPeople.gameObject.SetActive(visible && peopleScreen.z > 0 && overlay.TryReserveMarker(innPeople));
+        innRevenue.gameObject.SetActive(visible && innRevenueAvailable && revenueScreen.z > 0
+            && overlay.TryReserveMarker(innRevenue));
     }
 
     /// <summary>Tracks resident titles independently of hospital availability and proximity.</summary>
     private void RefreshResidentTitles()
     {
+        var overlay = scene.GetPurchaseView();
+        bool visible = !mapVisible && !facilityVisible;
+        Vector3 hospital = scene.GetHospitalTitleScreenPoint();
+        buildingTitle.anchoredPosition = ToLocal(hospital);
+        buildingTitle.gameObject.SetActive(visible && hospital.z > 0f && overlay.TryReserveMarker(buildingTitle));
+
         for (int index = 0; index < residentTitles.Length; index++)
         {
-            Vector3 screen = scene.GetNpcTitleScreenPoint(index);
             var title = residentTitles[index];
-            title.gameObject.SetActive(!mapVisible && !facilityVisible
-                && scene.IsNpcTitleVisible(index) && screen.z > 0f);
+            // Several authored slots share a single title. Reserve only its final projected position.
+            if (System.Array.LastIndexOf(residentTitles, title) != index)
+                continue;
+
+            Vector3 screen = scene.GetNpcTitleScreenPoint(index);
             title.anchoredPosition = ToLocal(screen);
+            title.gameObject.SetActive(visible && scene.IsNpcTitleVisible(index) && screen.z > 0f
+                && overlay.TryReserveMarker(title));
         }
     }
 
@@ -618,8 +635,9 @@ public sealed class UIHomeBuildingEntries : UIWidget<VMHomeBuildingEntries>
     private void RefreshResidentEntry(RectTransform entry, int buildingId, bool constructed = true)
     {
         Vector3 screen = scene.GetNpcEntryScreenPoint(buildingId);
-        entry.gameObject.SetActive(constructed && scene.IsNpcEntryVisible(buildingId) && screen.z > 0f);
         entry.anchoredPosition = ToLocal(screen);
+        entry.gameObject.SetActive(constructed && scene.IsNpcEntryVisible(buildingId) && screen.z > 0f
+            && scene.GetPurchaseView().PlaceEntry(entry, entry));
     }
 
     /// <summary>Converts a screen point into the full-stretch root's local coordinates.</summary>

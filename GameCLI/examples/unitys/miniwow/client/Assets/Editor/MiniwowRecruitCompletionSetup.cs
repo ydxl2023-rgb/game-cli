@@ -83,6 +83,14 @@ public static class MiniwowRecruitCompletionSetup
                 Layer(root.transform, "RecruitCompletionLayout").gameObject.SetActive(false);
             }
             UpgradeCandidatePresentation(root);
+            var frames = new SerializedObject(root.GetComponent<UIRecruitCall>());
+            BindPoolModels(frames, true);
+            BindCandidateNames(frames, true);
+            BindCallControls(frames, true);
+            BindDoor(root, true);
+            BindPortraits(frames, true);
+            BindCallTask(frames, true);
+            frames.ApplyModifiedPropertiesWithoutUndo();
             NameRepeatedTargets(root);
             PrefabUtility.SaveAsPrefabAsset(root, prefabPath);
         }
@@ -230,11 +238,597 @@ public static class MiniwowRecruitCompletionSetup
         return result.ToString();
     }
 
+    /// <summary>Binds the source result quality and small stars without rebuilding the recruitment page.</summary>
+    /// <param name="dryRun">Whether to inspect the native prefab without saving it.</param>
+    /// <returns>Actual references before and after the scoped authoring operation.</returns>
+    public static string BuildResult(bool dryRun)
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling
+            || EditorApplication.isUpdating || BuildPipeline.isBuildingPlayer)
+            throw new InvalidOperationException("Result authoring requires an idle stopped Editor.");
+
+        // Common/u8iy2f has an empty tier at index zero. Owned heroes start at tier one.
+        var assets = JObject.Parse(File.ReadAllText("../tools/hero-system/ui/hero-assets.json"));
+        var paths = assets["stars"].Skip(1).Select(name =>
+            "Assets/Data/Widgets/Hero/Images/" + (string)name + ".png").ToArray();
+        var icons = paths.Select(path => AssetDatabase.LoadAssetAtPath<Sprite>(path)).ToArray();
+        if (icons.Length != 8 || icons.Any(icon => !icon) || icons.Distinct().Count() != icons.Length)
+            throw new InvalidDataException("Missing original star tier sprites.");
+
+        string guid = AssetDatabase.AssetPathToGUID(prefabPath);
+        var root = PrefabUtility.LoadPrefabContents(prefabPath);
+        bool matched;
+        try
+        {
+            matched = BindResult(root, icons, false);
+            if (!dryRun && !matched)
+            {
+                BindResult(root, icons, true);
+                if (!BindResult(root, icons, false))
+                    throw new InvalidDataException("Recruitment result bindings did not match before save.");
+
+                PrefabUtility.SaveAsPrefabAsset(root, prefabPath, out bool saved);
+                if (!saved)
+                    throw new IOException("Could not save the recruitment result bindings.");
+            }
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+
+        var persisted = AssetDatabase.LoadAssetAtPath<GameObject>(prefabPath);
+        bool ready = BindResult(persisted, icons, false);
+        if (AssetDatabase.AssetPathToGUID(prefabPath) != guid || (!dryRun && !ready))
+            throw new InvalidDataException("Saved recruitment result identity or bindings changed.");
+
+        return new JObject
+        {
+            ["ok"] = true,
+            ["preview"] = dryRun,
+            ["guid"] = guid,
+            ["alreadyBound"] = matched,
+            ["persisted"] = ready,
+            ["tierPaths"] = new JArray(paths),
+            ["starCount"] = persisted.transform.Find("ResultVisible").Cast<Transform>()
+                .Count(node => node.name.StartsWith("Result_Star", StringComparison.Ordinal))
+        }.ToString();
+    }
+
+    /// <summary>Restores the foreground name's original typeface and black stroke over the side posts.</summary>
+    /// <param name="fields">Page containing the three authored text references.</param>
+    /// <param name="apply">Whether to update the native text components.</param>
+    /// <returns>Whether all three names match the source controller.</returns>
+    private static bool BindCandidateNames(SerializedObject fields, bool apply)
+    {
+        var font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Data/Widgets/Common/Fonts/hanyijingkai.ttf");
+        var names = fields.FindProperty("nameLabels");
+        if (!font || names.arraySize != 3)
+            throw new InvalidDataException("Missing CallHeroSpine name assets.");
+
+        var stroke = new Vector2(2, -2) * scale;
+        for (int index = 0; index < names.arraySize; index++)
+        {
+            var label = (Text)names.GetArrayElementAtIndex(index).objectReferenceValue;
+            var outline = label.GetComponent<UnityEngine.UI.Outline>();
+            if (apply)
+            {
+                label.font = font;
+                if (!outline)
+                    outline = label.gameObject.AddComponent<UnityEngine.UI.Outline>();
+                outline.effectColor = Color.black;
+                outline.effectDistance = stroke;
+            }
+            if (label.font != font || !outline || outline.effectColor != Color.black
+                || outline.effectDistance != stroke || label.fontSize != 24 * scale)
+                return false;
+        }
+
+        return true;
+    }
+
+    /// <summary>Places the original door above the actors and all action groups, below the task strip.</summary>
+    /// <param name="root">Existing formal page with its independent native controls.</param>
+    /// <param name="apply">Whether this is the authoring pass.</param>
+    /// <returns>Whether both draw order and input ownership survived serialization.</returns>
+    private static bool BindDoor(GameObject root, bool apply)
+    {
+        var call = root.transform.Find("CallVisible");
+        var graphic = (RectTransform)call.Find("Call_doorGraph");
+        var mask = (RectTransform)call.Find("DoorInputMask");
+        var door = new SerializedObject(graphic.GetComponent<RecruitCallDoor>());
+        var fading = door.FindProperty("fading");
+        string[] parts = { "Call_invalidLabel_n10", "ExpireText", "InfoClick" };
+        string[] tasks = { "TaskBacking", "RecruitTask_n41", "RecruitTask_title", "TaskCheck", "TaskText" };
+        // The outer opening spans the canvas width. The inner wood panel stretches down
+        // from just below the level bar to the top of the navigation strip.
+        var panel = (RectTransform)call.Find("Call_n6");
+        var minimum = new Vector2(0, panel.anchorMin.y);
+        var maximum = new Vector2(1, panel.anchorMax.y);
+        var size = new Vector2(0, panel.sizeDelta.y + 60);
+        var position = new Vector2(0, panel.anchoredPosition.y);
+        if (apply)
+        {
+            graphic.SetAsLastSibling();
+            mask.SetAsLastSibling();
+            mask.anchorMin = minimum;
+            mask.anchorMax = maximum;
+            mask.sizeDelta = size;
+            mask.anchoredPosition = position;
+            foreach (string name in tasks)
+                call.Find(name).SetAsLastSibling();
+
+            fading.arraySize = parts.Length;
+        }
+
+        bool matches = graphic.GetSiblingIndex() > call.Find("ThirdCandidateVisible").GetSiblingIndex()
+            && mask.GetSiblingIndex() == graphic.GetSiblingIndex() + 1
+            && mask.anchorMin == minimum && mask.anchorMax == maximum && mask.sizeDelta == size
+            && mask.anchoredPosition == position && mask.GetComponent<Image>().raycastTarget
+            && fading.arraySize == parts.Length;
+        for (int index = 0; index < parts.Length; index++)
+        {
+            var part = call.Find(parts[index]).GetComponent<Graphic>();
+            if (!part)
+                throw new InvalidDataException("Missing recruitment transition target " + parts[index]);
+            if (apply)
+                fading.GetArrayElementAtIndex(index).objectReferenceValue = part;
+            else if (index >= fading.arraySize || fading.GetArrayElementAtIndex(index).objectReferenceValue != part)
+                matches = false;
+        }
+
+        if (apply)
+            door.ApplyModifiedPropertiesWithoutUndo();
+
+        return matches;
+    }
+
+    /// <summary>Restores HeroCallMainPage state groups and original control typography.</summary>
+    /// <param name="fields">Recruitment widget being authored.</param>
+    /// <param name="apply">Whether to update the loaded prefab contents.</param>
+    /// <returns>Whether the persisted controls match the source.</returns>
+    private static bool BindCallControls(SerializedObject fields, bool apply)
+    {
+        var root = ((UIRecruitCall)fields.targetObject).transform;
+        var call = root.Find("CallVisible");
+        var first = call.Find("FirstDrawVisible");
+        var again = call.Find("AgainDrawVisible");
+        var change = call.Find("ChangeVisible");
+        var whistle = Find(call, "CallCostIcon");
+        var cost = first.Find("Cost").GetComponent<Text>();
+        var discount = again.Find("AgainCost").GetComponent<Text>();
+        var refresh = (RectTransform)call.Find("RefreshVisible/RefreshClick");
+        var refreshPosition = new Vector2((542 + 71 - 720) * scale, refresh.anchoredPosition.y);
+        var caption = (RectTransform)refresh.Find("Call_refreshBtn_n31");
+        var captionPosition = new Vector2(18 + 54 - 142, 60 - 7 - 18) * scale;
+        var popup = root.Find("RefreshPopupVisible");
+        var freeCount = popup.Find("FreeRefreshText").GetComponent<Text>();
+        var surface = popup.Find("freeBtn_back").GetComponent<Image>();
+        var button = popup.Find("FreeRefreshClick").GetComponent<Button>();
+        var gray = AssetDatabase.LoadAssetAtPath<Material>("Assets/Data/Widgets/Explore/ExploreLevelGrayscale.mat");
+        if (!surface || !button || !gray)
+            throw new InvalidDataException("Missing native refresh controls or grayscale.");
+        var buttonField = fields.FindProperty("freeRefreshButton");
+        var surfaceField = fields.FindProperty("freeRefreshSurface");
+        var grayField = fields.FindProperty("exhaustedRefreshMaterial");
+        var countField = fields.FindProperty("whistlePrice");
+        var priceField = fields.FindProperty("diamondPrice");
+        if (apply)
+        {
+            if (whistle.parent != first)
+                Move(whistle, first);
+            countField.objectReferenceValue = cost;
+            priceField.objectReferenceValue = discount;
+            refresh.anchoredPosition = refreshPosition;
+            caption.anchoredPosition = captionPosition;
+            freeCount.horizontalOverflow = HorizontalWrapMode.Overflow;
+            buttonField.objectReferenceValue = button;
+            surfaceField.objectReferenceValue = surface;
+            grayField.objectReferenceValue = gray;
+        }
+
+        bool matched = caption.anchoredPosition == captionPosition && buttonField.objectReferenceValue == button
+            && surfaceField.objectReferenceValue == surface && grayField.objectReferenceValue == gray
+            && freeCount.horizontalOverflow == HorizontalWrapMode.Overflow
+            && whistle.parent == first && countField.objectReferenceValue == cost
+            && priceField.objectReferenceValue == discount && refresh.anchoredPosition == refreshPosition;
+        var title = AssetDatabase.LoadAssetAtPath<Font>("Assets/Data/Widgets/Common/Fonts/hanyijingkai.ttf");
+        var body = AssetDatabase.LoadAssetAtPath<Font>("Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf");
+        var orange = new Color32(153, 78, 5, 255);
+        var shadow = new Color32(37, 26, 10, 255);
+        matched &= CallLabel(first, "Call_firstCallBtn_n29", title, orange, apply);
+        matched &= CallLabel(again, "n40", title, orange, apply);
+        matched &= CallLabel(change, "n46", title, new Color32(73, 105, 3, 255), apply);
+        matched &= CallLabel(refresh, "Call_refreshBtn_n31", title, new Color32(89, 56, 29, 255), apply);
+        matched &= CallLabel(call, "MultipleText", title, Color.black, apply);
+        matched &= CallLabel(first, "Cost", body, Color.black, apply);
+        matched &= CallLabel(again, "AgainCost", body, Color.black, apply);
+        matched &= CallLabel(again, "OriginalCost", body, Color.black, apply);
+        matched &= CallLabel(call, "LevelText", body, shadow, apply);
+        matched &= CallLabel(call, "ExperienceText", body, shadow, apply);
+        matched &= CallLabel(call, "ExpireText", body, shadow, apply, 1);
+        foreach (string ordinal in new[] { "First", "Second", "Third" })
+            matched &= CallLabel(call, ordinal + "Probability", title, new Color32(68, 41, 33, 255), apply);
+
+        matched &= CallLabel(root.Find("ResultVisible"), "ResultName", title, Color.black, apply);
+        matched &= CallLabel(root.Find("ResultVisible"), "ResultFragmentText", body, new Color32(15, 46, 4, 255), apply);
+        matched &= CallLabel(popup, "PaidRefreshCost", title, new Color32(157, 83, 11, 255), apply);
+        matched &= CallLabel(popup, "n5", title, Color.black, apply);
+
+        return matched;
+    }
+
+    /// <summary>Converts original strokes into native canvas units without changing VM text ownership.</summary>
+    /// <param name="root">Authored owner.</param>
+    /// <param name="node">Existing native label.</param>
+    /// <param name="font">Original typeface.</param>
+    /// <param name="color">Original stroke color.</param>
+    /// <param name="apply">Whether to author the native components.</param>
+    /// <param name="width">Source stroke width before canvas conversion.</param>
+    /// <returns>Whether the source style is persisted.</returns>
+    private static bool CallLabel(Transform root, string node, Font font, Color color, bool apply, float width = 2)
+    {
+        var label = Find(root, node).GetComponent<Text>();
+        var stroke = label.GetComponent<UnityEngine.UI.Outline>();
+        var distance = new Vector2(width, -width) * scale;
+        if (!font || !label)
+            throw new InvalidDataException("Missing recruitment label or typeface " + node);
+        if (apply)
+        {
+            label.font = font;
+            label.horizontalOverflow = HorizontalWrapMode.Overflow;
+            if (!stroke)
+                stroke = label.gameObject.AddComponent<UnityEngine.UI.Outline>();
+            stroke.effectColor = color;
+            stroke.effectDistance = distance;
+        }
+
+        return label.font == font && label.horizontalOverflow == HorizontalWrapMode.Overflow
+            && stroke && stroke.effectColor == color && stroke.effectDistance == distance;
+    }
+
+    /// <summary>Installs each candidate's own source model, without granting combat or deployment eligibility.</summary>
+    /// <param name="fields">Recruitment page to inspect or update.</param>
+    /// <param name="apply">Whether missing native skeleton assets may be authored.</param>
+    /// <returns>Whether all pool models and idle animations are bound.</returns>
+    private static bool BindPoolModels(SerializedObject fields, bool apply)
+    {
+        var paths = JObject.Parse(File.ReadAllText("../tools/continuous-01-14/results/recruit-assets.json"))["heroes"];
+        var rows = JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/RecruitCallPoolConfig.bytes"));
+        var ids = rows["data"].Children<JProperty>().Select(row => (int)row.Value["HeroID"])
+            .Distinct().OrderBy(id => id).ToArray();
+        var keys = fields.FindProperty("modelIds");
+        var models = fields.FindProperty("models");
+        if (apply)
+            keys.arraySize = models.arraySize = ids.Length;
+        else if (keys.arraySize != ids.Length || models.arraySize != ids.Length)
+            return false;
+
+        for (int index = 0; index < ids.Length; index++)
+        {
+            var row = paths[ids[index].ToString()];
+            string name = (string)row["model"];
+            string directory = (string)row["path"];
+            string path = directory + "/Skeleton.asset";
+            var model = AssetDatabase.LoadAssetAtPath<SkeletonDataAsset>(path);
+            if (!model && apply && directory == "Assets/Data/Scenes/Town/Spine/" + name)
+                model = MiniwowTownSetup.ImportSkeleton(name);
+
+            string texturePath = directory + "/" + name + ".png";
+            string materialPath = directory + "/Skeleton.mat";
+            var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(texturePath);
+            var material = AssetDatabase.LoadAssetAtPath<Material>(materialPath);
+            if (!texture || !material)
+                throw new InvalidDataException("Missing recruit atlas page " + texturePath);
+
+            if (apply && (material.mainTexture != texture || EditorUtility.IsDirty(material)
+                || !AssetDatabase.GetDependencies(materialPath, false).Contains(texturePath)))
+            {
+                material.mainTexture = texture;
+                EditorUtility.SetDirty(material);
+                AssetDatabase.SaveAssetIfDirty(material);
+            }
+            if (material.mainTexture != texture || EditorUtility.IsDirty(material)
+                || !AssetDatabase.GetDependencies(materialPath, false).Contains(texturePath))
+                return false;
+
+            if (!model || AssetDatabase.GetAssetPath(model) != path
+                || model.GetSkeletonData(false).FindAnimation(ActorAnimationNames.idle) == null)
+                throw new InvalidDataException("Invalid recruit idle model " + path);
+
+            var key = keys.GetArrayElementAtIndex(index);
+            var item = models.GetArrayElementAtIndex(index);
+            if (apply)
+            {
+                key.intValue = ids[index];
+                item.objectReferenceValue = model;
+            }
+            else if (key.intValue != ids[index] || item.objectReferenceValue != model)
+                return false;
+        }
+
+        return true;
+    }
+
+    /// <summary>Projects untrimmed body sprites onto the common idle baseline and the original reveal loader.</summary>
+    /// <param name="fields">Recruitment page being authored or verified.</param>
+    /// <param name="apply">Whether to write the measured rectangles.</param>
+    /// <returns>Whether the serialized geometry matches the source art.</returns>
+    private static bool BindPortraits(SerializedObject fields, bool apply)
+    {
+        var assets = JObject.Parse(File.ReadAllText("../tools/hero-system/ui/hero-assets.json"));
+        var sprites = assets["assets"].ToDictionary(row => (string)row["path"]);
+        var heroes = JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/HeroGrowthConfig.bytes"))
+            ["data"].Children<JProperty>().Select(row => row.Value).OrderBy(row => (int)row["ID"]).ToArray();
+        var identities = fields.FindProperty("portraitIds");
+        var frames = fields.FindProperty("portraitFrames");
+        var reveals = fields.FindProperty("revealSizes");
+        if (apply)
+            identities.arraySize = frames.arraySize = reveals.arraySize = heroes.Length;
+        else if (identities.arraySize != heroes.Length || frames.arraySize != heroes.Length
+            || reveals.arraySize != heroes.Length)
+            return false;
+
+        for (int index = 0; index < heroes.Length; index++)
+        {
+            var hero = heroes[index];
+            var sprite = sprites[(string)hero["BodyPortrait"]];
+            var bounds = sprite["offset"].Values<int>().ToArray();
+            var size = sprite["originalSize"].Values<int>().ToArray();
+            float width = bounds[2] - bounds[0];
+            float height = bounds[3] - bounds[1];
+            if (width <= 0 || height <= 0 || size[0] < bounds[2] || size[1] < bounds[3])
+                throw new InvalidDataException((string)hero["BodyPortrait"]);
+
+            // 1080 design pixels. Idle art spans about 260 px and the feet sit 8 px above heroGraph.
+            // CandidateBody is centered at 111.5 source units, heroGraph at 109.
+            float ratio = Mathf.Min(260f / height, 300f / width);
+            var frame = new Rect((size[0] - bounds[0] - bounds[2]) * .5f * ratio - 2.5f * scale,
+                8f - (size[1] - bounds[3]) * ratio, size[0] * ratio, size[1] * ratio);
+            var reveal = new Vector2(size[0], size[1]) * (.7f * scale);
+            var id = identities.GetArrayElementAtIndex(index);
+            var body = frames.GetArrayElementAtIndex(index);
+            var card = reveals.GetArrayElementAtIndex(index);
+            if (apply)
+            {
+                id.intValue = (int)hero["ID"];
+                body.rectValue = frame;
+                card.vector2Value = reveal;
+            }
+            else if (id.intValue != (int)hero["ID"] || body.rectValue != frame || card.vector2Value != reveal)
+                return false;
+        }
+
+        return true;
+    }
+
+    /// <summary>Keeps the flattened Horn task strip above the countdown without moving its neighbours.</summary>
+    /// <param name="fields">Recruitment widget bindings in the current prefab.</param>
+    /// <param name="apply">Whether to persist the native positions and visibility references.</param>
+    /// <returns>Whether every element is already aligned and bound.</returns>
+    private static bool BindCallTask(SerializedObject fields, bool apply)
+    {
+        var call = ((UIRecruitCall)fields.targetObject).transform.Find("CallVisible");
+        var clock = (RectTransform)call.Find("ExpireText");
+        var backing = (RectTransform)call.Find("TaskBacking");
+        var bubble = (RectTransform)call.Find("Call_n37");
+        float bottom = clock.anchoredPosition.y + clock.rect.yMax + 2 * scale;
+        // Within the strip's x range the original 426x158 speech sprite ends at row 134.
+        float limit = bubble.anchoredPosition.y + bubble.rect.yMax - 134 * scale;
+        if (bottom + backing.rect.height > limit || backing.rect.width > bubble.anchoredPosition.x
+            + bubble.rect.xMin + 272 * scale || backing.rect.height != 70 * scale)
+            throw new InvalidDataException("Horn task strip no longer fits between the speech and countdown.");
+
+        var parts = fields.FindProperty("taskParts");
+        string[] names = { "TaskBacking", "RecruitTask_n41", "RecruitTask_title", "TaskText", "TaskCheck" };
+        bool matched = parts.arraySize == names.Length - 1;
+        if (apply)
+            parts.arraySize = names.Length - 1;
+
+        float shift = bottom - (backing.anchoredPosition.y + backing.rect.yMin);
+        for (int index = 0; index < names.Length; index++)
+        {
+            var rect = (RectTransform)call.Find(names[index]);
+            if (rect.anchorMin.y != clock.anchorMin.y || rect.anchorMax.y != clock.anchorMax.y)
+                throw new InvalidDataException("Mismatched Horn task and countdown anchors.");
+
+            if (!Mathf.Approximately(shift, 0))
+            {
+                matched = false;
+                if (apply)
+                    rect.anchoredPosition += Vector2.up * shift;
+            }
+            if (index == names.Length - 1)
+            {
+                if (fields.FindProperty("taskCheck").objectReferenceValue != rect.gameObject)
+                    throw new InvalidDataException("Missing completed Horn task check.");
+            }
+            else if (apply)
+                parts.GetArrayElementAtIndex(index).objectReferenceValue = rect.gameObject;
+            else if (index >= parts.arraySize || parts.GetArrayElementAtIndex(index).objectReferenceValue
+                != rect.gameObject)
+                matched = false;
+        }
+
+        return matched;
+    }
+
+    /// <summary>Restores HeroCallMainPage button overrides and the instance-specific RewardPanel title.</summary>
+    /// <param name="root">Loaded recruitment page.</param>
+    /// <param name="apply">Whether to persist the original art and pivot correction.</param>
+    /// <returns>Whether all three overrides and the badge anchors match.</returns>
+    private static bool BindCallArt(Transform root, bool apply)
+    {
+        const string path = "Assets/Data/Widgets/Recruit/Completion/common_title_14_9.png";
+        var title = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+        if (!title && apply)
+        {
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Single;
+            importer.mipmapEnabled = false;
+            importer.alphaIsTransparency = true;
+            importer.SaveAndReimport();
+            title = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+        }
+
+        var result = root.Find("ResultVisible");
+        var header = result.Find("ResultTitle") as RectTransform;
+        if (!header && apply)
+        {
+            header = Box(result, "ResultTitle", 278.5f, 534.1f, 163, 42, true);
+            header.anchorMin = header.anchorMax = Vector2.one * .5f;
+            header.anchoredPosition = new Vector2(0, 337.35f);
+            header.SetSiblingIndex(result.Find("ResultCloseClick").GetSiblingIndex());
+            var image = header.gameObject.AddComponent<Image>();
+            image.sprite = title;
+            image.raycastTarget = false;
+        }
+
+        bool matched = header && title && header.GetComponent<Image>().sprite == title
+            && !header.GetComponent<Image>().raycastTarget;
+        var call = root.Find("CallVisible");
+        foreach (string name in new[] { "LevelClick", "InfoClick" })
+        {
+            var image = Find(call, name).GetComponent<Image>();
+            string icon = name == "LevelClick" ? "common_button_10_6" : "common_button_10";
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Data/Widgets/Common/Icons/" + icon + ".png");
+            if (apply)
+            {
+                image.sprite = sprite;
+                image.color = Color.white;
+            }
+
+            matched &= sprite && image.sprite == sprite && image.color == Color.white && image.raycastTarget;
+        }
+
+        // lvLabel is authored with pivotAsAnchor. Keep the tick below the bar on the shorter canvas.
+        var badge = (RectTransform)Find(call, "Call_lvLabel_n3");
+        var level = (RectTransform)Find(call, "LevelText");
+        var info = (RectTransform)Find(call, "InfoClick");
+        var help = new Vector2(210, 298.5f);
+        var center = new Vector2(87, 242.5f);
+        var text = center + new Vector2(.75f, -4.5f);
+        if (apply)
+        {
+            info.anchoredPosition = help;
+            badge.anchoredPosition = center;
+            level.anchoredPosition = text;
+        }
+
+        matched &= info.anchoredPosition == help && badge.anchoredPosition == center && level.anchoredPosition == text;
+        foreach (string ordinal in new[] { "First", "Second", "Third" })
+        {
+            var marker = (RectTransform)Find(call, ordinal + "UnavailableVisible");
+            var chance = (RectTransform)Find(call, ordinal + "Probability");
+            var position = chance.anchoredPosition + new Vector2(-40.5f, 455);
+            var size = new Vector3(.7f, .7f, 1);
+            if (apply)
+            {
+                marker.anchoredPosition = position;
+                marker.localScale = size;
+            }
+
+            matched &= marker.anchoredPosition == position && marker.localScale == size;
+        }
+
+        return matched;
+    }
+
+    /// <summary>Checks or installs the three untouchable cells of the original left-aligned result list.</summary>
+    /// <param name="root">Existing recruitment prefab root.</param>
+    /// <param name="icons">Original nonempty tiers in controller order.</param>
+    /// <param name="apply">Whether to bind the existing label and populate missing cells.</param>
+    /// <returns>Whether every reference and cell already matched on entry.</returns>
+    private static bool BindResult(GameObject root, Sprite[] icons, bool apply)
+    {
+        var page = root.transform.Find("ResultVisible");
+        var label = page.Find("ResultName").GetComponent<Text>();
+        var close = page.Find("ResultCloseClick");
+        var first = page.Find("Result_Star0_icon").GetComponent<Image>();
+        var fields = new SerializedObject(root.GetComponent<UIRecruitCall>());
+        var nameField = fields.FindProperty("resultNameLabel");
+        var stars = fields.FindProperty("resultStars");
+        var tiers = fields.FindProperty("resultStarIcons");
+        const int cells = 3;
+        if (!label || !close || !first || fields.FindProperty("qualityNameColors").arraySize != 5
+            || first.rectTransform.sizeDelta != Vector2.one * (40 * scale)
+            || first.transform.GetSiblingIndex() >= close.GetSiblingIndex())
+            throw new InvalidDataException("Unexpected result page geometry or quality palette.");
+
+        bool matched = nameField.objectReferenceValue == label && stars.arraySize == cells
+            && tiers.arraySize == icons.Length;
+        matched &= BindPortraits(fields, apply);
+        matched &= BindPoolModels(fields, apply);
+        matched &= BindCandidateNames(fields, apply);
+        matched &= BindCallControls(fields, apply);
+        matched &= BindDoor(root, apply);
+        matched &= BindCallArt(root.transform, apply);
+        matched &= BindCallTask(fields, apply);
+        if (apply)
+        {
+            nameField.objectReferenceValue = label;
+            stars.arraySize = cells;
+            tiers.arraySize = icons.Length;
+        }
+        for (int index = 0; index < icons.Length; index++)
+        {
+            if (apply)
+                tiers.GetArrayElementAtIndex(index).objectReferenceValue = icons[index];
+            else if (index >= tiers.arraySize
+                || tiers.GetArrayElementAtIndex(index).objectReferenceValue != icons[index])
+                matched = false;
+        }
+
+        for (int index = 0; index < cells; index++)
+        {
+            string cell = "Result_Star" + index + "_icon";
+            var node = page.Cast<Transform>().SingleOrDefault(child => child.name == cell);
+            if (!node && !apply)
+            {
+                matched = false;
+                continue;
+            }
+            if (!node)
+            {
+                node = Object.Instantiate(first.gameObject, page, false).transform;
+                node.name = cell;
+                node.SetSiblingIndex(first.transform.GetSiblingIndex() + index);
+            }
+
+            var image = node.GetComponent<Image>();
+            if (!image || node.GetSiblingIndex() >= close.GetSiblingIndex())
+                throw new InvalidDataException("Invalid star cell " + cell);
+
+            // HeroCallResultPage.starList uses a 40-unit cell and 11-unit column gap.
+            var position = first.rectTransform.anchoredPosition + Vector2.right * (index * 51 * scale);
+            if (apply)
+            {
+                image.rectTransform.anchoredPosition = position;
+                image.raycastTarget = false;
+                node.gameObject.SetActive(index == 0);
+                stars.GetArrayElementAtIndex(index).objectReferenceValue = image;
+            }
+            else if (index >= stars.arraySize || stars.GetArrayElementAtIndex(index).objectReferenceValue != image
+                || image.raycastTarget || image.rectTransform.anchoredPosition != position
+                || node.gameObject.activeSelf != (index == 0))
+                matched = false;
+        }
+        if (apply)
+            fields.ApplyModifiedPropertiesWithoutUndo();
+
+        return matched;
+    }
+
     /// <summary>Authors only after a project-local preview or apply request.</summary>
     private static void Poll()
     {
+        bool result = File.Exists(cache + "recruit-result.request");
         bool obtained = File.Exists(cache + "recruit-reward.request");
-        string request = cache + (obtained ? "recruit-reward.request" : "recruit-page.request");
+        string operation = result ? "recruit-result" : obtained ? "recruit-reward" : "recruit-page";
+        string request = cache + operation + ".request";
+        string response = cache + operation + ".response";
         if (!File.Exists(request) || EditorApplication.isCompiling || EditorApplication.isUpdating
             || EditorApplication.isPlayingOrWillChangePlaymode)
             return;
@@ -246,13 +840,13 @@ public static class MiniwowRecruitCompletionSetup
             if (action != "preview" && action != "apply")
                 throw new InvalidDataException(action);
 
-            File.WriteAllText(cache + (obtained ? "recruit-reward.response" : "recruit-page.response"),
-                obtained ? BuildObtained(action == "preview") : Build(action == "preview"));
+            bool preview = action == "preview";
+            File.WriteAllText(response, result ? BuildResult(preview)
+                : obtained ? BuildObtained(preview) : Build(preview));
         }
         catch (Exception error)
         {
-            File.WriteAllText(cache + (obtained ? "recruit-reward.response" : "recruit-page.response"),
-                error.ToString());
+            File.WriteAllText(response, error.ToString());
         }
     }
 

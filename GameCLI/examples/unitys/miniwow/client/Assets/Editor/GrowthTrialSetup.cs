@@ -54,6 +54,15 @@ public static class GrowthTrialSetup
         try
         {
             MiniwowAndroidBuildSetup.RequireIdentity();
+            if (mode == "header-dry-run" || mode == "header-apply")
+            {
+                source = JObject.Parse(File.ReadAllText(input + "original.json"));
+                UpdateHeader(mode == "header-apply");
+                File.WriteAllText(result, JsonConvert.SerializeObject(new { ok = true, mode, page, images = 4 }));
+
+                return;
+            }
+
             if (mode != "dry-run" && mode != "apply")
                 throw new InvalidDataException(mode);
 
@@ -394,6 +403,50 @@ public static class GrowthTrialSetup
         return source["components"][component]["children"].Single(row => (string)row["name"] == key);
     }
 
+    /// <summary>Update only the four source graphics on the existing trial page, retaining bindings and assets.</summary>
+    /// <param name="save">Save the page after all graphics have been resolved.</param>
+    private static void UpdateHeader(bool save)
+    {
+        var root = PrefabUtility.LoadPrefabContents(page);
+        try
+        {
+            var header = root.transform.Find("SafeArea/TaskActivityPage");
+            var box = header.Find("ActivityScoreCom/ScoreClick");
+            ApplyHeaderImage(header.Find("n7").GetComponent<Image>(), Child("TaskActivityPage", "n7"));
+            ApplyHeaderImage(box.Find("n16").GetComponent<Image>(), Child("ScoreBox", "n16"));
+            ApplyHeaderImage(box.Find("n22").GetComponent<Image>(), Child("ScoreBox", "n22"));
+            ApplyHeaderImage(box.Find("Ready/n15").GetComponent<Image>(), Child("ScoreBox", "n15"));
+
+            if (save && !PrefabUtility.SaveAsPrefabAsset(root, page))
+                throw new IOException(page);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+    }
+
+    /// <summary>Preserve the original tint and mirror scaled chest art inside its own bounds.</summary>
+    /// <param name="image">Trial timer backing, score backing or chest sprite.</param>
+    /// <param name="row">Decoded FairyGUI image record.</param>
+    private static void ApplyHeaderImage(Image image, JToken row)
+    {
+        if (row["imageColor"] != null)
+        {
+            Color tint = ColorOf(row["imageColor"]);
+            tint.a *= (float)row["alpha"];
+            image.color = tint;
+        }
+
+        if ((int)row["flip"] == 1)
+        {
+            var rect = image.rectTransform;
+            rect.pivot = Vector2.one;
+            rect.anchoredPosition = new Vector2((float)row["x"], -(float)row["y"]) * unit;
+            rect.localScale = new Vector3(-(float)row["scale"][0], (float)row["scale"][1], 1);
+        }
+    }
+
     /// <summary>Restore the original font, color and controller-specific outline.</summary>
     private static void Caption(RectTransform rect, string component, string key)
     {
@@ -610,7 +663,12 @@ public static class GrowthTrialSetup
             rect.localScale = new Vector3((flip & 1) == 0 ? 1 : -1, (flip & 2) == 0 ? 1 : -1, 1);
 
         if ((int)row["kind"] == 0)
-            Paint(rect, (string)row["sourceName"]);
+        {
+            var image = Paint(rect, (string)row["sourceName"]);
+            if (component == "TaskActivityPage" && key == "n7" ||
+                component == "ScoreBox" && (key == "n16" || key == "n22" || key == "n15"))
+                ApplyHeaderImage(image, row);
+        }
 
         if ((int)row["kind"] == 6)
             Caption(rect, component, key);

@@ -16,6 +16,7 @@ public static class BuildingRepairAnimationNames
 }
 
 /// <summary>Projects the original unbuilt operation onto Bubble plus its original world offset.</summary>
+[DefaultExecutionOrder(50)]
 public sealed class UIBuildingRepairBubble : UIWidget<VMBuildingRepairBubble>
 {
     /// <summary>Explicit Home scene binding, supplied by the actual world owner.</summary>
@@ -142,7 +143,8 @@ public sealed class UIBuildingRepairBubble : UIWidget<VMBuildingRepairBubble>
             (screen.y / Screen.height - .5f) * parent.rect.height);
         bool finishing = motion.IsPlaying(BuildingRepairAnimationNames.bubbleFinish);
         bool available = busy || finishing ? scene.CanContinueBuildingRepair() : scene.AcceptsInput();
-        vm.Visible = (eligible || busy || finishing) && !covered && screen.z > 0 && available;
+        vm.Visible = (eligible || busy || finishing) && !covered && screen.z > 0 && available
+            && scene.PlaceBuildingRepair(rectangle, (RectTransform)repairButton.transform);
     }
 
     /// <summary>Requests the original affordability check and real route before any flight.</summary>

@@ -114,6 +114,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   scroll: {fileID: 77814866436385517}
+  battleScrollOffset: 103.75
 --- !u!114 &8417391263649348381
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -152,6 +153,8 @@ MonoBehaviour:
   - target: {fileID: 6894762327043663596}
     minimum: {x: 0, y: 0}
     maximum: {x: 1, y: 1}
+    includeBottomInset: 0
+  fullScreenRegions: []
 --- !u!1 &1364608020967020252
 GameObject:
   m_ObjectHideFlags: 0

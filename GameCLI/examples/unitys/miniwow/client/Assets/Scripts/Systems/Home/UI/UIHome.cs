@@ -137,6 +137,9 @@ public sealed class UIHome : UIWidget<VMHome>
     [SerializeField]
     private GameObject[] openingHidden;
 
+    /// <summary>Live button geometry, including activity cells after the current list reflow.</summary>
+    private readonly List<Button> hudButtons = new List<Button>();
+
     /// <summary>Original highlighted background shown for a completed, unclaimed task.</summary>
     [SerializeField]
     private GameObject taskCompleted;
@@ -166,6 +169,20 @@ public sealed class UIHome : UIWidget<VMHome>
     /// <summary>Home-owned world reward scatter, independent of opening story lifetime.</summary>
     [SerializeField]
     private HomeRewardView rewards;
+
+    /// <summary>Supplies foreground plates and active click areas for the lower world bubble layer.</summary>
+    /// <param name="bounds">Screen rectangles owned by the current frame's projection.</param>
+    public void CollectHudBounds(List<Rect> bounds)
+    {
+        foreach (var part in openingHidden)
+            if (part.activeInHierarchy && part.TryGetComponent<Graphic>(out var graphic) && graphic.enabled)
+                bounds.Add(HomeEquipmentPurchaseView.OverlayRect(graphic.rectTransform));
+
+        GetComponentsInChildren(false, hudButtons);
+        foreach (var button in hudButtons)
+            if (button.isActiveAndEnabled && button.transform != transform)
+                bounds.Add(HomeEquipmentPurchaseView.OverlayRect((RectTransform)button.transform));
+    }
 
     /// <summary>Projects the original sign activity red dot from current eligibility.</summary>
     /// <param name="visible">Whether at least one eligible day is unclaimed.</param>

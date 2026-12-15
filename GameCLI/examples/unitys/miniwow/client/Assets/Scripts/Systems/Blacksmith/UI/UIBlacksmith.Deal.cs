@@ -41,6 +41,13 @@ public sealed partial class UIBlacksmith
     /// <summary>Reservation submitted through this buyer page.</summary>
     private long dealRequest;
 
+    /// <summary>Suppresses the second title and close button while the confirmation covers this list.</summary>
+    /// <param name="covered">Whether the sale confirmation is displayed.</param>
+    public void SetDealCovered(bool covered)
+    {
+        dealPanel.gameObject.SetActive(!covered);
+    }
+
     /// <summary>Resolves original quality and equipment type names for all detail modes.</summary>
     /// <param name="recipe">Equipment definition.</param>
     /// <returns>Localized quality and slot.</returns>

@@ -151,6 +151,8 @@ public sealed class RecruitSystem : RuntimeSystem
     /// <param name="message">Closing session.</param>
     private void OnSessionClosing(HomeSessionClosing message)
     {
+        var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
+        recruit.ReleasePoolView();
         UninstallRecruit();
     }
 
@@ -611,7 +613,7 @@ public sealed class RecruitSystem : RuntimeSystem
             widget.Invalidate(home.village, recruit, Config.Excel.recruitStepConfig[recruit.selectedStep],
                 home.Snapshot().profile.gem);
             var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-            widget.InvalidateTask(tasks.GetTrackedTask());
+            widget.InvalidateTask(tasks);
             ShowCallHeroReward(widget);
         }
     }
@@ -637,9 +639,7 @@ public sealed class RecruitSystem : RuntimeSystem
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var saved = home.village.CaptureActivity().recruit;
         var ui = UISystem.GetSingleton();
-        if (saved.pendingCallRuleVersion < 3 || !saved.pendingCallNewHero
-            || !call.PresentsResult(saved.pendingCallReceipt)
-            || !saved.pendingRewards.Any(result => result.callReceipt == saved.pendingCallReceipt)
+        if (!saved.HasPendingCallReward() || !call.PresentsResult(saved.pendingCallReceipt)
             || ui.TryGetWidget<UIHeroReward>(out _))
             return;
 
@@ -655,7 +655,7 @@ public sealed class RecruitSystem : RuntimeSystem
             return;
 
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-        widget.InvalidateTask(tasks.GetTrackedTask());
+        widget.InvalidateTask(tasks);
     }
 
     /// <summary>Commits one configured normal call before any result presentation.</summary>
@@ -719,7 +719,7 @@ public sealed class RecruitSystem : RuntimeSystem
         home.village.PrepareRecruitPool(recruit, Config.Excel.recruitStepConfig[recruit.selectedStep],
             DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
         widget.Invalidate(home.village, recruit, Config.Excel.recruitStepConfig[recruit.selectedStep],
-            home.Snapshot().profile.gem);
+            home.Snapshot().profile.gem, true);
         widget.ShowLevelUp(before, after);
     }
 
@@ -759,7 +759,7 @@ public sealed class RecruitSystem : RuntimeSystem
         }
 
         widget.ClosePopup();
-        widget.Invalidate(home.village, recruit, step, home.Snapshot().profile.gem);
+        widget.Invalidate(home.village, recruit, step, home.Snapshot().profile.gem, true);
         XPluginUtility.FireEvent(new HomeVillageChanged());
     }
 

@@ -586,7 +586,23 @@ public static class MiniwowGraveyardSetup
             .Single(row => (string)row["target"] == "name")["value"];
         if (name == "Seconds")
             caption = ReadText(Config.Excel.TEXT_GRAVEYARD_REVIVE_TIME_CAPTION);
-        Label("StatCaption", root, Child(original, "name"), caption);
+        var label = Label("StatCaption", root, Child(original, "name"), caption);
+        if (name == "Seconds")
+            FitSeconds(label);
+    }
+
+    /// <summary>Fits the clarified local seconds unit on the original single-line stat plate.</summary>
+    /// <param name="caption">Localized CdSec caption on the upgrade result.</param>
+    private static void FitSeconds(Text caption)
+    {
+        var plate = (RectTransform)caption.transform.parent.Find("StatNameBacking");
+        var rect = caption.rectTransform;
+        rect.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, plate.rect.width - 12);
+        caption.horizontalOverflow = HorizontalWrapMode.Wrap;
+        caption.verticalOverflow = VerticalWrapMode.Truncate;
+        caption.resizeTextMinSize = 24;
+        caption.resizeTextMaxSize = caption.fontSize;
+        caption.resizeTextForBestFit = true;
     }
 
     /// <summary>Clarifies the original CdSec statistic without rebuilding the accepted overlay.</summary>
@@ -606,6 +622,8 @@ public static class MiniwowGraveyardSetup
                 ["path"] = path,
                 ["dryRun"] = dryRun,
                 ["before"] = caption.text,
+                ["width"] = caption.rectTransform.rect.width,
+                ["fitted"] = caption.resizeTextForBestFit,
                 ["after"] = expected,
                 ["commonTextId"] = Config.Excel.TEXT_GRAVEYARD_REVIVE_TIME_CAPTION,
                 ["numericBindingPreserved"] = "Seconds = current.ReviveSeconds",
@@ -614,6 +632,7 @@ public static class MiniwowGraveyardSetup
             if (!dryRun)
             {
                 caption.text = expected;
+                FitSeconds(caption);
                 PrefabUtility.SaveAsPrefabAsset(root, path);
                 AssetDatabase.SaveAssets();
             }

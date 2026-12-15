@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 /// <summary>Projects original recruitment bubbles over scene entities.</summary>
 [Config("Assets/Data/Widgets/Home/UIHomeRecruitEntry.prefab", WidgetLayer.background, cacheWidget: false)]
+[DefaultExecutionOrder(58)]
 public sealed class UIHomeRecruitEntry : UIWidget<VMHomeRecruitEntry>
 {
     /// <summary>Brother, horn and the two original introductory hero bubbles.</summary>
@@ -78,14 +79,19 @@ public sealed class UIHomeRecruitEntry : UIWidget<VMHomeRecruitEntry>
             bool visible = home.village.CanShowRecruitWorldEntry(recruit, steps[index], index < 2, tasks, home);
 
             Vector3 point = scene.GetScreenPoint(index);
-            bubbles[index].gameObject.SetActive(visible && point.z > 0);
-            if (!visible)
-                continue;
+            var entry = bubbles[index];
+            if (!visible || point.z <= 0)
+            {
+                entry.gameObject.SetActive(false);
 
-            var parent = (RectTransform)bubbles[index].parent;
+                continue;
+            }
+
+            var parent = (RectTransform)entry.parent;
             RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, point,
                 canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera, out var position);
-            bubbles[index].anchoredPosition = position;
+            entry.anchoredPosition = position;
+            entry.gameObject.SetActive(scene.PlaceEntry(entry));
         }
     }
 

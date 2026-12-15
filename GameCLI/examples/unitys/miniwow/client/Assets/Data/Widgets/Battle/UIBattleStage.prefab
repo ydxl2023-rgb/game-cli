@@ -326,8 +326,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 398138784318467795}
-  - {fileID: 3818709485140670809}
   - {fileID: 3268939718430198948}
+  - {fileID: 3818709485140670809}
   - {fileID: 6833071265732970753}
   - {fileID: 8231839859758831691}
   - {fileID: 6640305891100459363}
@@ -353,6 +353,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   selectGuide: {fileID: 8290290006468614837}
+  latestBacking: {fileID: 1727554278026849374}
+  stageTitle: {fileID: 4574241654981330713}
+  titleOutline: {fileID: 5064435432114675449}
 --- !u!114 &8661137369646005723
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -485,7 +488,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 576, y: -46.5}
+  m_AnchoredPosition: {x: 624, y: -46.5}
   m_SizeDelta: {x: 82.5, y: 82.5}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &5031284656989127635
@@ -560,7 +563,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 592.5, y: -52.5}
+  m_AnchoredPosition: {x: 640.5, y: -52.5}
   m_SizeDelta: {x: 50.25, y: 73.5}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &7148090771487619669
@@ -988,6 +991,7 @@ GameObject:
   - component: {fileID: 5347591216171136989}
   - component: {fileID: 4574241654981330713}
   - component: {fileID: 4041404188252988594}
+  - component: {fileID: 5064435432114675449}
   m_Layer: 5
   m_Name: StageTitle
   m_TagString: Untagged
@@ -1070,6 +1074,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_HorizontalFit: 2
   m_VerticalFit: 0
+--- !u!114 &5064435432114675449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5162358367006076390}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EffectColor: {r: 0.15294118, g: 0.1254902, b: 0.06666667, a: 1}
+  m_EffectDistance: {x: 2, y: -2}
+  m_UseGraphicAlpha: 1
 --- !u!1 &5832108017414657020
 GameObject:
   m_ObjectHideFlags: 0
@@ -1329,7 +1348,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 571.5, y: -63}
+  m_AnchoredPosition: {x: 619.5, y: -63}
   m_SizeDelta: {x: 93, y: 49.5}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &1325007298034453915

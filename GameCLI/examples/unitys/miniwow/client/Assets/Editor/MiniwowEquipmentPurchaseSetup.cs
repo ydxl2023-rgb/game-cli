@@ -159,6 +159,7 @@ public static class MiniwowEquipmentPurchaseSetup
             var view = root.gameObject.AddComponent<HomeEquipmentPurchaseView>();
             var bubbleSource = Component(source, "GotoBuyEquipmentBubble");
             var bubble = Template("OriginalGotoBuyEquipmentBubble", root, bubbleSource);
+            MiniwowInnSystemSetup.ConfigureMount(bubble);
             Picture(bubble, Child(bubbleSource, "n0"), outputPath + "Images/shop_bg_8.png");
             Picture(bubble, Child(bubbleSource, "n2"), outputPath + "Images/shop_icon_10.png");
 
@@ -167,6 +168,7 @@ public static class MiniwowEquipmentPurchaseSetup
             Picture(coin, Child(coinSource, "icon"), "Assets/Data/Widgets/Common/Icons/big_gold.png");
 
             var money = Template("OriginalMoneyFloatCom", root, moneySource);
+            MiniwowInnSystemSetup.ConfigureMount(money);
             var targets = new Dictionary<string, RectTransform>();
             foreach (string name in new[] { "n8", "n0", "n9", "n10" })
                 targets.Add(name, Picture(money, Child(moneySource, name),
@@ -389,6 +391,7 @@ public static class MiniwowEquipmentPurchaseSetup
             }
 
             var glyph = (RectTransform)page.Find("n2/OriginalPixels");
+            MiniwowInnSystemSetup.ConfigureMount(page);
             glyph.GetComponent<Image>().sprite = sprite;
             glyph.anchorMin = Vector2.zero;
             glyph.anchorMax = Vector2.one;
@@ -646,6 +649,7 @@ public static class MiniwowEquipmentPurchaseSetup
     {
         var original = Component(source, "BuyEquipmentBubble");
         var bubble = Template("OriginalBuyEquipmentBubble", root, original);
+        MiniwowInnSystemSetup.ConfigureMount(bubble);
         var backdrop = Picture(bubble, Child(original, "n1"),
             "Assets/Data/Widgets/Opening/Story/common_bg_13.png");
         Picture(bubble, Child(original, "n2"), outputPath + "Images/common_bg_13_1_flipped.png");

@@ -119,11 +119,13 @@ public static class MiniwowInnSystemSetup
             var speech = Template("OriginalInnChat", root, chat);
             Picture(speech, Child(chat, "BG"), "Assets/Data/Widgets/Opening/Story/common_bg_13.png");
             Picture(speech, Child(chat, "n32"), "Assets/Data/Widgets/Opening/Story/common_bg_13_1.png");
+            ConfigureChat(speech);
             var speechText = Caption(speech, Child(chat, "content"));
             var speechCaption = CaptionOwner(speech, speechText);
 
             var moneySource = Component(source, "MoneyFloatCom");
             var money = Template("OriginalInnIncome", root, moneySource);
+            ConfigureMount(money);
             var moneyTargets = new Dictionary<string, RectTransform>();
             foreach (string name in new[] { "n8", "n0", "n9", "n10" })
                 moneyTargets.Add(name, Picture(money, Child(moneySource, name),
@@ -135,6 +137,7 @@ public static class MiniwowInnSystemSetup
             var moneyClip = SaveClip(incomeAnimation, moneySource, sourceIncomeTransition, moneyTargets, money);
 
             var recovery = Template("OriginalInnPower", root, moneySource);
+            ConfigureMount(recovery);
             var powerIcon = Picture(recovery, Child(moneySource, "n6"), innFolder + "Resources/Function_25.png");
             var powerAmount = Caption(recovery, Child(moneySource, "value"));
             var powerTargets = new Dictionary<string, RectTransform>
@@ -185,15 +188,29 @@ public static class MiniwowInnSystemSetup
     /// <returns>Negative-before and actual saved/reloaded canvas, reference and screen-bound evidence.</returns>
     public static string WorldLayer(string operation, string expectedPlanSha256 = null)
     {
+        return InspectWorldLayer<HomeInnWorldView>(operation, expectedPlanSha256);
+    }
+
+    /// <summary>Uses the same native bubble layer and projection checks for both Home feedback owners.</summary>
+    /// <typeparam name="T">Scene-local owner with the shared speech, recovery and money bindings.</typeparam>
+    /// <param name="operation">Preview, apply or verify the existing owned projection.</param>
+    /// <param name="expectedPlanSha256">Preview digest required for writes.</param>
+    /// <returns>Identity, references, bounds and persisted native layer evidence.</returns>
+    internal static string InspectWorldLayer<T>(string operation, string expectedPlanSha256 = null)
+        where T : MonoBehaviour
+    {
         RequireStopped();
+        if (BuildPipeline.isBuildingPlayer)
+            throw new InvalidOperationException("Home feedback authoring requires an idle Editor.");
+
         if (operation != "world-layer-preview" && operation != "world-layer-apply"
             && operation != "world-layer-verify")
-            throw new InvalidDataException("Unknown scoped inn world-layer operation.");
+            throw new InvalidDataException("Unknown scoped Home world-layer operation.");
 
         string path = (string)JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/SceneConfig.bytes"))
             ["data"]["10002"]["Path"];
         string startup = EditorBuildSettings.scenes.First(entry => entry.enabled).path;
-        var inputs = new JObject();
+        var inputs = new JObject { ["ownerType"] = typeof(T).Name };
         foreach (string file in new[] { path, path + ".meta", startup,
             "ProjectSettings/EditorBuildSettings.asset", "Assets/Editor/MiniwowInnSystemSetup.cs",
             "Assets/Data/Widgets/Home/UIHome.prefab", "Assets/Data/Jsons/Excels/SceneConfig.bytes",
@@ -208,7 +225,7 @@ public static class MiniwowInnSystemSetup
 
         string plan = HashWorldLayer(Encoding.UTF8.GetBytes(inputs.ToString(Formatting.None)));
         if (operation == "world-layer-apply" && plan != expectedPlanSha256)
-            throw new InvalidOperationException("An inn world-layer input changed after preview.");
+            throw new InvalidOperationException("A Home world-layer input changed after preview.");
 
         var scene = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path);
         bool opened = !scene.isLoaded;
@@ -219,10 +236,10 @@ public static class MiniwowInnSystemSetup
         try
         {
             if (scene.isDirty)
-                throw new InvalidOperationException("Scoped inn world-layer inspection requires a clean Home scene.");
+                throw new InvalidOperationException("Scoped Home world-layer inspection requires a clean Home scene.");
 
             var view = scene.GetRootGameObjects()
-                .SelectMany(root => root.GetComponentsInChildren<HomeInnWorldView>(true)).Single();
+                .SelectMany(root => root.GetComponentsInChildren<T>(true)).Single();
             var before = WorldLayerSnapshot(view);
 
             var result = new JObject
@@ -244,12 +261,14 @@ public static class MiniwowInnSystemSetup
             {
                 ConfigureWorldLayer(view, view.transform.parent.GetComponentInParent<Canvas>());
                 EditorSceneManager.MarkSceneDirty(scene);
-                EditorSceneManager.SaveScene(scene);
+                if (!EditorSceneManager.SaveScene(scene))
+                    throw new IOException("Home world layer could not be saved.");
+
                 result["afterSave"] = WorldLayerSnapshot(view);
                 EditorSceneManager.CloseScene(scene, true);
                 scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
                 view = scene.GetRootGameObjects()
-                    .SelectMany(root => root.GetComponentsInChildren<HomeInnWorldView>(true)).Single();
+                    .SelectMany(root => root.GetComponentsInChildren<T>(true)).Single();
             }
 
             var after = WorldLayerSnapshot(view);
@@ -260,7 +279,7 @@ public static class MiniwowInnSystemSetup
             if (!own || projection != own || !own.overrideSorting || own.sortingOrder != (int)WidgetLayer.background
                 || own.sortingLayerID != parent.sortingLayerID || own.renderMode != parent.renderMode
                 || own.sortingOrder >= (int)WidgetLayer.center)
-                throw new InvalidDataException("The saved inn world canvas is not below the original Header layer.");
+                throw new InvalidDataException("The saved Home world canvas is not below the original Header layer.");
             if (!JToken.DeepEquals(before["references"], after["references"])
                 || !JToken.DeepEquals(before["parentCanvas"], after["parentCanvas"])
                 || !JToken.DeepEquals(before["heroIds"], after["heroIds"])
@@ -281,7 +300,7 @@ public static class MiniwowInnSystemSetup
             }
 
             if (AssetDatabase.AssetPathToGUID(path) != (string)result["sceneGUID"])
-                throw new InvalidDataException("Scoped inn world-layer authoring changed the existing scene GUID.");
+                throw new InvalidDataException("Scoped Home world-layer authoring changed the existing scene GUID.");
 
             result["afterReload"] = after;
             result["sceneSHA256"] = HashWorldLayer(File.ReadAllBytes(path));
@@ -413,6 +432,7 @@ public static class MiniwowInnSystemSetup
             BuildDiner(source, diners);
             BuildHeroSelector(root.transform, nodes, source);
             BindUpgradeEffects(root, nodes);
+            ConfigureServiceLabels(root);
             nodes["Information"].SetAsLastSibling();
             PrefabUtility.SaveAsPrefabAsset(root, path);
         }
@@ -430,6 +450,74 @@ public static class MiniwowInnSystemSetup
         AssetDatabase.SaveAssets();
 
         return evidence.ToString();
+    }
+
+    /// <summary>Maps only the owned BubbleLayer subtree below the Main Header while preserving its input parent.</summary>
+    /// <param name="view">Existing scene-local speech and original money presentation owner.</param>
+    /// <param name="parent">Unchanged existing PlayerInputCanvas projection/input root.</param>
+    internal static void ConfigureWorldLayer(MonoBehaviour view, Canvas parent)
+    {
+        if (parent.renderMode != RenderMode.ScreenSpaceOverlay || parent.sortingLayerID != 0)
+            throw new InvalidDataException("The reviewed Home input canvas must retain Overlay/Default layer.");
+
+        var canvas = view.GetComponent<Canvas>();
+        if (!canvas)
+            canvas = view.gameObject.AddComponent<Canvas>();
+
+        canvas.overrideSorting = true;
+        canvas.sortingLayerID = parent.sortingLayerID;
+        canvas.sortingOrder = (int)WidgetLayer.background;
+        var fields = new SerializedObject(view);
+        Set(fields, "canvas", canvas);
+        fields.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    /// <summary>Maps Common/ChatCom block zero and the horizontally flipped n32 image into Unity coordinates.</summary>
+    /// <param name="speech">The authored hospital or inn speech root, excluding currency and recovery floats.</param>
+    internal static void ConfigureChat(RectTransform speech)
+    {
+        var tip = (RectTransform)speech.Find("n32");
+        if (speech.sizeDelta != new Vector2(88, 69) * units || !tip || tip.sizeDelta != new Vector2(32, 18) * units
+            || tip.GetComponent<Image>().sprite.name != "common_bg_13_1")
+            throw new InvalidDataException("Expected the original Common/ChatCom geometry and unflipped sprite.");
+
+        speech.pivot = new Vector2(.52f, 0);
+        tip.pivot = new Vector2(.5f, 1);
+        tip.anchoredPosition = new Vector2(14 + 32 / 2, -50) * units;
+        tip.localScale = new Vector3(-1, 1, 1);
+    }
+
+    /// <summary>Restores the original Building component's block-zero anchor on a world-mounted template.</summary>
+    /// <param name="root">Original purchase, result or MoneyFloatCom root.</param>
+    internal static void ConfigureMount(RectTransform root)
+    {
+        if (root.sizeDelta == new Vector2(67, 64) * units && root.name.StartsWith("OriginalGotoBuyEquipmentBubble"))
+            root.pivot = Vector2.zero;
+        else if (root.sizeDelta == new Vector2(66, 59) * units && root.name == "OriginalBuyEquipmentBubble")
+            root.pivot = new Vector2(.5f, 0);
+        else if (root.sizeDelta == new Vector2(112, 35) * units
+            && (root.name == "OriginalInnIncome" || root.name == "OriginalInnPower"
+                || root.name == "OriginalMoneyFloatCom" || root.name == "OriginalHospitalHealth"
+                || root.name == "OriginalHospitalIncome"))
+            root.pivot = new Vector2(.5f, 0);
+        else
+            throw new InvalidDataException("Unknown original Home mount: " + root.name);
+    }
+
+    /// <summary>Projects the original component anchor into the opening patient's flattened BG rectangle.</summary>
+    /// <param name="patient">Patient background carrying both the tail and caption.</param>
+    internal static void ConfigurePatient(RectTransform patient)
+    {
+        var tail = (RectTransform)patient.Find("PatientTail");
+        if (patient.name != "PatientBubble" || !tail || tail.sizeDelta != new Vector2(32, 18) * units
+            || tail.GetComponent<Image>().sprite.name != "common_bg_13_1")
+            throw new InvalidDataException("Unexpected opening patient bubble.");
+
+        // The original 88x69 component has a 267x59 background at (0,0), with its origin below the background.
+        patient.sizeDelta = new Vector2(267, 59) * units;
+        patient.pivot = new Vector2(88f * .52f / 267, 1 - 69f / 59);
+        tail.anchoredPosition = new Vector2(30 * units, 0);
+        tail.localScale = new Vector3(-1, 1, 1);
     }
 
     /// <summary>Builds a native list using the current SyncScrollRect template and content contract.</summary>
@@ -821,6 +909,302 @@ public static class MiniwowInnSystemSetup
         importer.SaveAndReimport();
     }
 
+    /// <summary>Reads the actual serialized caption and purchase owners without changing other scene objects.</summary>
+    /// <param name="scene">Additively opened official Home scene.</param>
+    /// <returns>All reviewed speech, purchase and float roots.</returns>
+    private static RectTransform[] ChatRoots(UnityEngine.SceneManagement.Scene scene)
+    {
+        var roots = scene.GetRootGameObjects();
+
+        var owners = new MonoBehaviour[] {
+            roots.SelectMany(root => root.GetComponentsInChildren<HomeInnWorldView>(true)).Single(),
+            roots.SelectMany(root => root.GetComponentsInChildren<HomeHospitalWorldView>(true)).Single()
+        };
+
+        var names = new[] { "OriginalInnChat", "OriginalHospitalChat" };
+        var result = new List<RectTransform>();
+        for (int index = 0; index < owners.Length; index++)
+        {
+            var field = new SerializedObject(owners[index]).FindProperty("speechTemplate");
+            var speech = (HomeEquipmentPurchaseCaption)field.objectReferenceValue;
+            if (!speech || speech.name != names[index] || speech.transform.parent != owners[index].transform
+                || speech.gameObject.activeSelf || PrefabUtility.IsPartOfPrefabInstance(speech))
+                throw new InvalidDataException("Unexpected Home speech ownership: " + names[index]);
+            result.Add((RectTransform)speech.transform);
+            var fields = new SerializedObject(owners[index]);
+            foreach (string key in new[] { "moneyTemplate", "recoveryTemplate" })
+                result.Add((RectTransform)((Component)fields.FindProperty(key).objectReferenceValue).transform);
+        }
+
+        var purchase = roots.SelectMany(root => root.GetComponentsInChildren<HomeEquipmentPurchaseView>(true)).Single();
+        var bindings = new SerializedObject(purchase);
+        foreach (string key in new[] { "moneyTemplate", "resultTemplate" })
+            result.Add((RectTransform)((Component)bindings.FindProperty(key).objectReferenceValue).transform);
+        var bubbles = bindings.FindProperty("bubbleTemplates");
+        for (int index = 0; index < bubbles.arraySize; index++)
+            result.Add((RectTransform)bubbles.GetArrayElementAtIndex(index).objectReferenceValue);
+        if (result.Distinct().Count() != 11 || result.Count != 11 || result.Any(rect => !rect
+            || rect.gameObject.scene != scene || rect.gameObject.activeSelf
+            || PrefabUtility.IsPartOfPrefabInstance(rect)))
+            throw new InvalidDataException("Unexpected active, shared or external Home templates.");
+
+        return result.ToArray();
+    }
+
+    /// <summary>Captures the actual mount and tip rectangles for preview and persisted verification.</summary>
+    /// <param name="roots">Reviewed Home templates.</param>
+    /// <returns>Stable scene object identities and the three authored properties.</returns>
+    private static JObject ChatSnapshot(RectTransform[] roots)
+    {
+        var snapshot = new JObject();
+        foreach (var root in roots)
+        {
+            var tip = (RectTransform)root.Find(root.name == "PatientBubble" ? "PatientTail" : "n32");
+            snapshot[root.name] = new JObject {
+                ["rootId"] = GlobalObjectId.GetGlobalObjectIdSlow(root).targetObjectId.ToString(),
+                ["pivot"] = new JArray(root.pivot.x, root.pivot.y),
+                ["size"] = new JArray(root.sizeDelta.x, root.sizeDelta.y)
+            };
+            if (!tip)
+                continue;
+
+            var row = snapshot[root.name];
+            row["tipId"] = GlobalObjectId.GetGlobalObjectIdSlow(tip).targetObjectId.ToString();
+            row["tipPivot"] = new JArray(tip.pivot.x, tip.pivot.y);
+            row["tipPosition"] = new JArray(tip.anchoredPosition.x, tip.anchoredPosition.y);
+            row["tipScale"] = new JArray(tip.localScale.x, tip.localScale.y, tip.localScale.z);
+        }
+
+        return snapshot;
+    }
+
+    /// <summary>Checks each native save against every line outside the reviewed rectangles.</summary>
+    /// <param name="before">Reviewed disk contents before the native save.</param>
+    /// <param name="after">Native scene contents after the save.</param>
+    /// <param name="snapshot">Allowed root and tip object identities.</param>
+    private static void CheckChatScope(string[] before, string[] after, JObject snapshot)
+    {
+        if (before.Length != after.Length)
+            throw new InvalidDataException("Home object structure changed during the speech save.");
+
+        string block = string.Empty;
+        for (int index = 0; index < before.Length; index++)
+        {
+            if (before[index].StartsWith("--- !u!", StringComparison.Ordinal))
+                block = before[index];
+            if (before[index] == after[index])
+                continue;
+
+            bool allowed = snapshot.Properties().Any(row =>
+                (block == "--- !u!224 &" + (string)row.Value["rootId"]
+                    && (before[index].StartsWith("  m_Pivot:")
+                        || row.Name == "PatientBubble" && before[index].StartsWith("  m_SizeDelta:")))
+                || (block == "--- !u!224 &" + (string)row.Value["tipId"]
+                    && (before[index].StartsWith("  m_Pivot:") || before[index].StartsWith("  m_LocalScale:")
+                        || before[index].StartsWith("  m_AnchoredPosition:"))));
+            if (!allowed)
+                throw new InvalidDataException("Unexpected Home change at line " + (index + 1));
+        }
+    }
+
+    /// <summary>Reads only the patient rectangle referenced by the active building entries widget.</summary>
+    /// <param name="prefab">Loaded building entries asset or isolated contents.</param>
+    /// <returns>Actual flattened patient speech root.</returns>
+    private static RectTransform PatientRoot(GameObject prefab)
+    {
+        var fields = new SerializedObject(prefab.GetComponent<UIHomeBuildingEntries>());
+
+        return (RectTransform)fields.FindProperty("patientBubble").objectReferenceValue;
+    }
+
+    /// <summary>Previews, applies or verifies the reviewed Home mounts and opening patient prefab.</summary>
+    /// <param name="operation">Explicit speech-preview, speech-apply or speech-verify command.</param>
+    /// <param name="expected">Reviewed Home digest required for an apply.</param>
+    /// <returns>Readbacks from the reviewed scene and the native reload.</returns>
+    private static string ChatLayout(string operation, string expected)
+    {
+        RequireStopped();
+        string path = (string)JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/SceneConfig.bytes"))
+            ["data"]["10002"]["Path"];
+        if (BuildPipeline.isBuildingPlayer || UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path).isLoaded
+            || AssetDatabase.AssetPathToGUID(path) != "e16c68617223c404ca3f8004f6872337")
+            throw new InvalidOperationException("Requires the closed official Home scene and an idle editor.");
+        if (operation != "speech-preview" && operation != "speech-verify" && operation != "speech-apply")
+            throw new InvalidDataException("Unknown speech request.");
+
+        string entries = AssetDatabase.GUIDToAssetPath("12d9c39ef2501f240b1ec87f12a0ab23");
+        string sha = HashWorldLayer(File.ReadAllBytes(path));
+        string prefabSha = HashWorldLayer(File.ReadAllBytes(entries));
+        string plan = HashWorldLayer(Encoding.UTF8.GetBytes(sha + prefabSha));
+        if (operation == "speech-apply" && expected != plan)
+            throw new InvalidOperationException("Home changed since the reviewed preview.");
+        var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+        try
+        {
+            if (scene.isDirty)
+                throw new InvalidOperationException("Home was dirty on open.");
+
+            var roots = ChatRoots(scene);
+            var before = ChatSnapshot(roots);
+            foreach (var root in roots)
+            {
+                if (root.name == "OriginalHospitalChat" || root.name == "OriginalInnChat")
+                    ConfigureChat(root);
+                else
+                    ConfigureMount(root);
+            }
+
+            var planned = ChatSnapshot(roots);
+            var patient = PatientRoot(AssetDatabase.LoadAssetAtPath<GameObject>(entries));
+            var patientBefore = ChatSnapshot(new[] { patient });
+            var contents = PrefabUtility.LoadPrefabContents(entries);
+            JObject patientPlan;
+            try
+            {
+                var instance = PatientRoot(contents);
+                ConfigurePatient(instance);
+                patientPlan = ChatSnapshot(new[] { instance });
+                foreach (string key in new[] { "rootId", "tipId" })
+                    patientPlan[patient.name][key] = patientBefore[patient.name][key].DeepClone();
+
+                if (operation == "speech-apply" && !JToken.DeepEquals(patientBefore, patientPlan))
+                {
+                    var original = File.ReadAllLines(entries);
+                    if (HashWorldLayer(File.ReadAllBytes(path)) != sha
+                        || HashWorldLayer(File.ReadAllBytes(entries)) != prefabSha
+                        || !PrefabUtility.SaveAsPrefabAsset(contents, entries))
+                        throw new IOException("Patient prefab changed or could not be saved.");
+                    CheckChatScope(original, File.ReadAllLines(entries), patientPlan);
+                }
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(contents);
+            }
+
+            if (operation == "speech-apply" && !JToken.DeepEquals(before, planned))
+            {
+                var original = File.ReadAllLines(path);
+                if (HashWorldLayer(File.ReadAllBytes(path)) != sha)
+                    throw new InvalidOperationException("Home changed during preparation.");
+
+                EditorSceneManager.MarkSceneDirty(scene);
+                if (!EditorSceneManager.SaveScene(scene))
+                    throw new IOException("Could not save Home speech geometry.");
+                CheckChatScope(original, File.ReadAllLines(path), planned);
+                EditorSceneManager.CloseScene(scene, true);
+                scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+            }
+
+            var persisted = operation == "speech-preview" ? before : ChatSnapshot(ChatRoots(scene));
+            var patientAfter = ChatSnapshot(new[] { PatientRoot(AssetDatabase.LoadAssetAtPath<GameObject>(entries)) });
+            if (operation != "speech-preview" && !JToken.DeepEquals(patientAfter, patientPlan))
+                throw new InvalidDataException("Persisted patient template does not match the reviewed layout.");
+            if (operation == "speech-verify" && !JToken.DeepEquals(before, planned)
+                || operation == "speech-apply" && !JToken.DeepEquals(persisted, planned))
+                throw new InvalidDataException("Persisted speech geometry does not match the original.");
+
+            return new JObject {
+                ["ok"] = true, ["operation"] = operation, ["planSha256"] = plan, ["before"] = before,
+                ["patientBefore"] = patientBefore, ["patientPlanned"] = patientPlan, ["patientAfter"] = patientAfter,
+                ["prefabSHA256"] = HashWorldLayer(File.ReadAllBytes(entries)),
+                ["planned"] = planned, ["persisted"] = persisted,
+                ["sceneSHA256"] = HashWorldLayer(File.ReadAllBytes(path))
+            }.ToString();
+        }
+        finally
+        {
+            if (scene.isLoaded)
+                EditorSceneManager.CloseScene(scene, true);
+        }
+    }
+
+    /// <summary>Restores ConsumableShopPage n51 and upgradeEffect using the same native text bindings.</summary>
+    /// <param name="root">Hospital or inn prefab contents.</param>
+    internal static void ConfigureServiceLabels(GameObject root)
+    {
+        var labels = root.GetComponentsInChildren<Text>(true);
+        var hint = labels.Single(label => label.name == "CraftHint");
+        hint.fontSize = 30;
+        hint.color = new Color32(96, 39, 6, 255);
+        var effect = labels.Single(label => label.name == "UpgradeHint");
+        effect.fontSize = 33;
+        effect.color = new Color32(44, 34, 23, 255);
+        var outline = effect.GetComponent<Outline>() ?? effect.gameObject.AddComponent<Outline>();
+        outline.effectColor = new Color32(177, 147, 112, 255);
+        outline.effectDistance = new Vector2(units, -units);
+        if (root.GetComponent<UIHospital>())
+            root.GetComponentsInChildren<ScrollRect>(true).Single(list => list.name == "WaitingFeedback")
+                .gameObject.SetActive(false);
+    }
+
+    /// <summary>Reads back the original caption styles and the obsolete hospital queue overlay.</summary>
+    /// <param name="root">Native page loaded from disk or isolated prefab contents.</param>
+    /// <returns>Serialized state used for the scoped comparison.</returns>
+    private static JObject ServiceLabelState(GameObject root)
+    {
+        var labels = root.GetComponentsInChildren<Text>(true);
+        var hint = labels.Single(label => label.name == "CraftHint");
+        var effect = labels.Single(label => label.name == "UpgradeHint");
+        var outline = effect.GetComponent<Outline>();
+        var queue = root.GetComponentsInChildren<ScrollRect>(true).SingleOrDefault(list => list.name == "WaitingFeedback");
+
+        return new JObject
+        {
+            ["hint"] = new JArray(hint.fontSize, ColorUtility.ToHtmlStringRGBA(hint.color)),
+            ["upgrade"] = new JArray(effect.fontSize, ColorUtility.ToHtmlStringRGBA(effect.color)),
+            ["stroke"] = outline ? new JArray(ColorUtility.ToHtmlStringRGBA(outline.effectColor),
+                outline.effectDistance.x, outline.effectDistance.y) : new JArray(),
+            ["queueVisible"] = queue && queue.gameObject.activeSelf
+        };
+    }
+
+    /// <summary>Previews, writes or verifies just the two service pages against their combined digest.</summary>
+    /// <param name="operation">Explicit labels-preview, labels-apply or labels-verify.</param>
+    /// <param name="expected">Combined preview digest required before either write.</param>
+    /// <returns>Before, proposed and persisted styles for each native page.</returns>
+    private static string ServiceLabels(string operation, string expected)
+    {
+        RequireStopped();
+        if (operation != "labels-preview" && operation != "labels-apply" && operation != "labels-verify")
+            throw new InvalidDataException("Unknown service label operation.");
+
+        string[] paths = { innFolder + "UIInn.prefab", "Assets/Data/Widgets/Hospital/UIHospital.prefab" };
+        string plan = HashWorldLayer(Encoding.UTF8.GetBytes(string.Concat(paths.Select(path =>
+            HashWorldLayer(File.ReadAllBytes(path))))));
+        if (operation == "labels-apply" && plan != expected)
+            throw new InvalidDataException("Service page changed after preview.");
+
+        var report = new JObject { ["planSha256"] = plan, ["operation"] = operation };
+        foreach (string path in paths)
+        {
+            var root = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                var before = ServiceLabelState(root);
+                ConfigureServiceLabels(root);
+                var proposed = ServiceLabelState(root);
+                if (operation == "labels-apply" && !JToken.DeepEquals(before, proposed)
+                    && !PrefabUtility.SaveAsPrefabAsset(root, path))
+                    throw new IOException("Failed to save " + path);
+
+                var after = ServiceLabelState(AssetDatabase.LoadAssetAtPath<GameObject>(path));
+                if (operation != "labels-preview" && !JToken.DeepEquals(after, proposed))
+                    throw new InvalidDataException("Service labels did not match " + path);
+
+                report[path] = new JObject { ["before"] = before, ["proposed"] = proposed, ["after"] = after };
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
+        report["ok"] = true;
+
+        return report.ToString();
+    }
+
     /// <summary>Consumes a serialized authoring request when the integrating agent owns the stopped Editor.</summary>
     private static void OnUpdate()
     {
@@ -835,6 +1219,20 @@ public static class MiniwowInnSystemSetup
         try
         {
             string operation = (string)request["operation"];
+            if (operation.StartsWith("labels-", StringComparison.Ordinal))
+            {
+                File.WriteAllText(output, ServiceLabels(operation, (string)request["planSha256"]));
+
+                return;
+            }
+
+            if (operation.StartsWith("speech-", StringComparison.Ordinal))
+            {
+                File.WriteAllText(output, ChatLayout(operation, (string)request["planSha256"]));
+
+                return;
+            }
+
             string result = operation.StartsWith("world-layer-", StringComparison.Ordinal)
                 ? WorldLayer(operation, (string)request["planSha256"])
                 : operation == "page" ? InstallPage((bool)request["dryRun"]) : InstallWorld((bool)request["dryRun"]);
@@ -853,30 +1251,10 @@ public static class MiniwowInnSystemSetup
         }
     }
 
-    /// <summary>Maps only the inn-owned BubbleLayer subtree below the Main Header while preserving its input parent.</summary>
-    /// <param name="view">Existing scene-local speech and original money presentation owner.</param>
-    /// <param name="parent">Unchanged existing PlayerInputCanvas projection/input root.</param>
-    private static void ConfigureWorldLayer(HomeInnWorldView view, Canvas parent)
-    {
-        if (parent.renderMode != RenderMode.ScreenSpaceOverlay || parent.sortingLayerID != 0)
-            throw new InvalidDataException("The reviewed Home input canvas must retain Overlay/Default layer.");
-
-        var canvas = view.GetComponent<Canvas>();
-        if (!canvas)
-            canvas = view.gameObject.AddComponent<Canvas>();
-
-        canvas.overrideSorting = true;
-        canvas.sortingLayerID = parent.sortingLayerID;
-        canvas.sortingOrder = (int)WidgetLayer.background;
-        var fields = new SerializedObject(view);
-        Set(fields, "canvas", canvas);
-        fields.ApplyModifiedPropertiesWithoutUndo();
-    }
-
     /// <summary>Records actual native render ownership, required references and unclamped screen coordinates.</summary>
-    /// <param name="view">The single existing inn world presentation.</param>
+    /// <param name="view">The single existing feedback presentation for this owner.</param>
     /// <returns>Read-only state suitable for before/save/reload comparison.</returns>
-    private static JObject WorldLayerSnapshot(HomeInnWorldView view)
+    private static JObject WorldLayerSnapshot(MonoBehaviour view)
     {
         Canvas.ForceUpdateCanvases();
         var fields = new SerializedObject(view);

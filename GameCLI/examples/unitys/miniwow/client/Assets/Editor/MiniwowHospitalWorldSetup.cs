@@ -123,13 +123,16 @@ public static class MiniwowHospitalWorldSetup
                 view = root.gameObject.AddComponent<HomeHospitalWorldView>();
 
             var speech = CloneTemplate(root, speechSource, "OriginalHospitalChat");
+            MiniwowInnSystemSetup.ConfigureChat((RectTransform)speech.transform);
             var money = CloneTemplate(root, moneySource, "OriginalHospitalIncome");
             var health = CloneTemplate(root, healthSource, "OriginalHospitalHealth");
+            MiniwowInnSystemSetup.ConfigureMount((RectTransform)money.transform);
+            MiniwowInnSystemSetup.ConfigureMount((RectTransform)health.transform);
             var healthLoader = health.GetComponentsInChildren<Image>(true).Single(image => image.name == "n6");
             healthLoader.sprite = sprite;
+            MiniwowInnSystemSetup.ConfigureWorldLayer(view, canvas);
             var fields = new SerializedObject(view);
             Set(fields, "sceneCamera", homeFields.FindProperty("sceneCamera").objectReferenceValue);
-            Set(fields, "canvas", canvas);
             Set(fields, "speechTemplate", speech);
             Set(fields, "moneyTemplate", money);
             Set(fields, "moneyAnimation", moneyClip);
@@ -179,6 +182,20 @@ public static class MiniwowHospitalWorldSetup
         }
     }
 
+    /// <summary>Repairs only the hospital feedback projection without rebuilding the scene templates.</summary>
+    /// <param name="dryRun">Whether to return native bindings without saving the scene.</param>
+    /// <returns>Preview or save and reload evidence from the shared Home layer checks.</returns>
+    public static string WorldLayer(bool dryRun)
+    {
+        string preview = MiniwowInnSystemSetup.InspectWorldLayer<HomeHospitalWorldView>("world-layer-preview");
+        if (dryRun)
+            return preview;
+
+        string digest = (string)JObject.Parse(preview)["planSha256"];
+
+        return MiniwowInnSystemSetup.InspectWorldLayer<HomeHospitalWorldView>("world-layer-apply", digest);
+    }
+
     /// <summary>Configures only an existing feedback root, leaving the shared input canvas and joystick untouched.</summary>
     /// <param name="owner">Existing hospital, inn or equipment feedback root.</param>
     /// <returns>The native noninteractive world feedback visibility group.</returns>
@@ -208,7 +225,16 @@ public static class MiniwowHospitalWorldSetup
         Directory.CreateDirectory(Path.GetDirectoryName(output));
         try
         {
-            File.WriteAllText(output, Install((bool)request["dryRun"]));
+            bool dryRun = (bool)request["dryRun"];
+            string operation = (string)request["operation"];
+            if (operation == "world-layer")
+                File.WriteAllText(output, WorldLayer(dryRun));
+            else if (operation == "result-header")
+                File.WriteAllText(output, MiniwowUiAdaptationSetup.ResultHeader(dryRun));
+            else if (operation == null || operation == "install")
+                File.WriteAllText(output, Install(dryRun));
+            else
+                throw new InvalidDataException("Unknown native presentation operation: " + operation);
         }
         catch (Exception error)
         {

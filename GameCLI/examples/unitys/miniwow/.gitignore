@@ -299,3 +299,17 @@ __pycache__/
 # Staging copies rebuilt by tools/first-recharge/visual/recover.py.
 /tools/first-recharge/visual/extracted-resources/
 /tools/first-recharge/visual/client/
+
+# Continuous chapter verification keeps only source, reports and evidence indexes.
+/tools/continuous-01-14/**/runs/
+/tools/continuous-01-14/**/backups/
+/tools/continuous-01-14/**/checkpoints/
+/tools/continuous-01-14/**/recordings-*/
+/tools/continuous-01-14/**/cache/
+/tools/continuous-01-14/**/*.mp4
+/tools/continuous-01-14/**/*.jsonl
+/tools/continuous-01-14/**/*-preferences.json
+/tools/continuous-01-14/**/typed-*.json
+/tools/continuous-01-14/**/native-*.json
+/tools/continuous-01-14/**/*.dll
+/tools/continuous-01-14/**/*.pdb

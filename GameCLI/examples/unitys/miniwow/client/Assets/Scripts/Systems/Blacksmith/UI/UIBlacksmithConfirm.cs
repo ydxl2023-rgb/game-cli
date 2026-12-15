@@ -15,6 +15,14 @@ public sealed class UIBlacksmithConfirm : UIWidget<VMBlacksmithConfirm>
     [SerializeField]
     private UIForgePreview equipmentPreview;
 
+    /// <summary>Shared result frame, icon and caption in the source two-column layout.</summary>
+    [SerializeField]
+    private RectTransform[] resultParts;
+
+    /// <summary>Authored horizontal centers for the forge result and standalone sale item.</summary>
+    [SerializeField]
+    private Vector2 resultCenters;
+
     /// <summary>Latest projected formula for the single product click binding.</summary>
     private Config.BlacksmithRecipe previewRecipe;
 
@@ -69,6 +77,13 @@ public sealed class UIBlacksmithConfirm : UIWidget<VMBlacksmithConfirm>
         vm.ForgeVisible = action == BlacksmithAction.Forge;
         guideTarget.Select(action == BlacksmithAction.Forge);
         vm.SaleVisible = action == BlacksmithAction.Sell;
+        float center = action == BlacksmithAction.Sell ? resultCenters.y : resultCenters.x;
+        foreach (var part in resultParts)
+        {
+            var position = part.anchoredPosition;
+            position.x = center + (part.pivot.x - .5f) * part.rect.width;
+            part.anchoredPosition = position;
+        }
         var saved = village.CaptureActivity();
         int recipeId = action == BlacksmithAction.Forge ? forge.selectedRecipe
             : saved.blacksmith.shelf.Single(item => item.id == forge.selectedEquipment).recipeId;
@@ -86,8 +101,8 @@ public sealed class UIBlacksmithConfirm : UIWidget<VMBlacksmithConfirm>
         quantitySlider.minValue = 1;
         quantitySlider.maxValue = Config.Excel.blacksmithSettingConfig[60002].MaxQuantity;
         quantitySlider.SetValueWithoutNotify(displayedQuantity);
-        vm.ConfirmText = action == BlacksmithAction.Forge ? CommonText.Get(Config.Excel.TEXT_BLACKSMITH_CONFIRM)
-            : string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_SELL_CONFIRM), recipe.Price);
+        vm.ConfirmText = CommonText.Get(action == BlacksmithAction.Forge
+            ? Config.Excel.TEXT_BLACKSMITH_FORGE : Config.Excel.TEXT_FORGE_DEAL_TRADE);
         vm.Cost = action == BlacksmithAction.Forge ? string.Join("\n",
             Config.Excel.blacksmithCostConfig.Values.Where(row => row.RecipeID == recipeId).Select(row =>
                 string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_COST),
@@ -174,7 +189,7 @@ public sealed class UIBlacksmithConfirm : UIWidget<VMBlacksmithConfirm>
     {
         if (action == BlacksmithAction.Forge && textId == Config.Excel.TEXT_BLACKSMITH_NO_MATERIAL)
         {
-            vm.TransientFeedback = CommonText.Get(textId);
+            vm.TransientFeedback = CommonText.Get(Config.Excel.TEXT_FORGE_MATERIAL_SHORTAGE);
             feedbackMotion.Play();
         }
         else

@@ -58,6 +58,22 @@ public sealed class UIExploreLevel : UIWidget<VMExploreLevel>
     [SerializeField]
     private GrowthPopupBackdrop backdrop;
 
+    /// <summary>CurrentLevel group controlled by the source IsMax page.</summary>
+    [SerializeField]
+    private RectTransform currentBadge;
+
+    /// <summary>Original prob1 labels in the authored quality order.</summary>
+    [SerializeField]
+    private RectTransform[] currentProbabilities;
+
+    /// <summary>Two-column n5 art retained as the default sprite on each row.</summary>
+    [SerializeField]
+    private Image[] probabilityBackgrounds;
+
+    /// <summary>Single-column n8 variants selected by the original max controller.</summary>
+    [SerializeField]
+    private Sprite[] maximumBackgrounds;
+
     /// <summary>Original current row frozen by the current real button projection.</summary>
     private int currentId;
 
@@ -114,6 +130,7 @@ public sealed class UIExploreLevel : UIWidget<VMExploreLevel>
         vm.NextLevelVisible = next != null;
         vm.UpgradeVisible = next != null;
         vm.MaxVisible = next == null;
+        ApplyMaximum(next == null);
         vm.CostIcon = Config.Excel.homeBuildingItemConfig[current.CostItemID].IconPath;
         vm.CostFrame = Config.Excel.homeBuildingItemConfig[current.CostItemID].QualityFramePath;
         long balance = village.Count(current.CostItemID);
@@ -177,6 +194,24 @@ public sealed class UIExploreLevel : UIWidget<VMExploreLevel>
         vm.MaxClick = button => ShowFeedback(ExploreUpgradeStatus.MaxLevel);
 
         return true;
+    }
+
+    /// <summary>Applies the Level package IsMax and max position gears in native canvas units.</summary>
+    /// <param name="maximum">Whether the configured next level is absent.</param>
+    private void ApplyMaximum(bool maximum)
+    {
+        var badgePosition = currentBadge.anchoredPosition;
+        badgePosition.x = (maximum ? 360 : 229) * 1.5f;
+        currentBadge.anchoredPosition = badgePosition;
+        for (int i = 0; i < currentProbabilities.Length; i++)
+        {
+            var position = currentProbabilities[i].anchoredPosition;
+            // The source gear positions refer to the left edge of a 160-unit label.
+            position.x = ((maximum ? 163 : 63) + 80) * 1.5f;
+            currentProbabilities[i].anchoredPosition = position;
+            probabilityBackgrounds[i].overrideSprite = maximum ? maximumBackgrounds[i] : null;
+            probabilityBackgrounds[i].type = maximum ? Image.Type.Sliced : Image.Type.Simple;
+        }
     }
 
     /// <summary>Freezes the current projection for the transaction's duplicate/stale check.</summary>

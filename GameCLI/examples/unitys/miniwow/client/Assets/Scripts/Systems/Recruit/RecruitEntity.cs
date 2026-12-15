@@ -100,12 +100,23 @@ public sealed partial class RecruitSave
     /// <summary>Distinguishes a valid zero random state from an old save without a stream.</summary>
     public bool randomInitialized
     { get; set; }
+
+    /// <summary>Checks the durable presentation queue without recreating legacy or acknowledged rewards.</summary>
+    /// <returns>Whether the current paid result still owns a new-hero presentation.</returns>
+    internal bool HasPendingCallReward()
+    {
+        return pendingCallNewHero && !string.IsNullOrEmpty(pendingCallReceipt)
+            && pendingRewards.Any(result => result.callReceipt == pendingCallReceipt);
+    }
 }
 
 /// <summary>Owns interaction selection and atomic recruitment rules.</summary>
 [Initialize(InstallType.Startup, true)]
 public sealed partial class RecruitEntity : XEntity
 {
+    /// <summary>Last pool presented in this Home session, the offline first-view equivalent.</summary>
+    private long viewedPool = -1;
+
     /// <summary>Selected conversation, or zero when no page owns a selection.</summary>
     public int selectedStep
     { get; private set; }
@@ -113,6 +124,23 @@ public sealed partial class RecruitEntity : XEntity
     /// <summary>Current row within the selected original dialogue group.</summary>
     public int dialogueIndex
     { get; private set; }
+
+    /// <summary>Forgets the presentation cursor only when Home releases its entire session.</summary>
+    public void ReleasePoolView()
+    {
+        viewedPool = -1;
+    }
+
+    /// <summary>Records a presented generation without modifying the saved draw or its receipt.</summary>
+    /// <param name="sequence">Current locally generated pool.</param>
+    /// <returns>Whether the current generation has just become visible for the first time.</returns>
+    public bool PresentPool(long sequence)
+    {
+        bool first = viewedPool != sequence;
+        viewedPool = sequence;
+
+        return first;
+    }
 
     /// <summary>Finds the eligible interaction for a building without hardcoding task IDs.</summary>
     /// <param name="buildingId">Original resident identity.</param>
@@ -373,7 +401,7 @@ public sealed partial class RecruitEntity : XEntity
         if (owned)
             next.items[result.ChipID] = pieces + fragments;
         else
-            next.recruit.heroes.Add(heroId);
+            AddCallHero(next.recruit, heroId, transactionId);
 
         foreach (var task in tasks.GetTasks())
         {

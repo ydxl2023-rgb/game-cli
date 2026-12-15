@@ -81,6 +81,10 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
     [SerializeField]
     private GameObject taskCheck;
 
+    /// <summary>Original task strip elements sharing the Horn building visibility rule.</summary>
+    [SerializeField]
+    private GameObject[] taskParts;
+
     /// <summary>Durable result identity associated with the current projection.</summary>
     private string resultReceipt;
 
@@ -100,6 +104,18 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
     [SerializeField]
     private UnityEngine.UI.Image[] candidatePortraits;
 
+    /// <summary>Configuration keys for the authored body illustration frames.</summary>
+    [SerializeField]
+    private int[] portraitIds;
+
+    /// <summary>Untrimmed image rectangles relative to the original heroGraph foot point.</summary>
+    [SerializeField]
+    private Rect[] portraitFrames;
+
+    /// <summary>Original BodyIcon sizes at the calling loader's authored scale.</summary>
+    [SerializeField]
+    private Vector2[] revealSizes;
+
     /// <summary>Original summon door reused for accepted candidate replacements.</summary>
     [SerializeField]
     private RecruitCallDoor door;
@@ -111,6 +127,38 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
     /// <summary>Original name colors ordered by source hero quality.</summary>
     [SerializeField]
     private Color[] qualityNameColors;
+
+    /// <summary>Result text whose tint follows the same quality controller as the candidates.</summary>
+    [SerializeField]
+    private UnityEngine.UI.Text resultNameLabel;
+
+    /// <summary>Whistle count on the first draw, colored from the actual inventory.</summary>
+    [SerializeField]
+    private UnityEngine.UI.Text whistlePrice;
+
+    /// <summary>Discounted diamond price shown only while continuing the same pool.</summary>
+    [SerializeField]
+    private UnityEngine.UI.Text diamondPrice;
+
+    /// <summary>Original free refresh hit target disabled when no daily attempts remain.</summary>
+    [SerializeField]
+    private UnityEngine.UI.Button freeRefreshButton;
+
+    /// <summary>Authored free refresh surface, separate from the transparent click area.</summary>
+    [SerializeField]
+    private UnityEngine.UI.Image freeRefreshSurface;
+
+    /// <summary>Canvas-compatible grayscale material for the exhausted daily allowance.</summary>
+    [SerializeField]
+    private Material exhaustedRefreshMaterial;
+
+    /// <summary>Left-aligned small stars in the original call result list.</summary>
+    [SerializeField]
+    private UnityEngine.UI.Image[] resultStars;
+
+    /// <summary>Original nonempty small-star tiers in controller order.</summary>
+    [SerializeField]
+    private Sprite[] resultStarIcons;
 
     /// <summary>Latest detached projection used for local popup presentation.</summary>
     private HomeVillageSave projection;
@@ -124,9 +172,6 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
     /// <summary>Whether the latest projection is in the continuation state.</summary>
     private bool continuation;
 
-    /// <summary>Actual frozen pool generation displayed by the page.</summary>
-    private long poolSequence;
-
     /// <summary>Transient checkbox selection, persisted only with an accepted abandon operation.</summary>
     private bool suppressWarningToday;
 
@@ -135,12 +180,30 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
     /// <param name="recruit">Rule owner supplying the current effective call probabilities.</param>
     /// <param name="step">Source-backed first-call rule.</param>
     /// <param name="gems">Current product Home premium-currency balance.</param>
-    public void Invalidate(HomeVillageEntity village, RecruitEntity recruit, Config.RecruitStep step, long gems)
+    /// <param name="replace">Whether an accepted refresh or result dismissal requested a new full pool.</param>
+    public void Invalidate(HomeVillageEntity village, RecruitEntity recruit, Config.RecruitStep step, long gems,
+        bool replace = false)
     {
         if (!vm)
             return;
 
         var saved = village.Snapshot();
+        bool opening = projection == null;
+        bool full = saved.recruit.pendingCall == 0 && saved.recruit.callDrawn.Count == 0;
+        if (replace && full && projection != null
+            && projection.recruit.callPoolSequence != saved.recruit.callPoolSequence)
+        {
+            vm.ResultVisible = false;
+            vm.CallVisible = true;
+            door.PlayReplacement(() => Invalidate(village, recruit, step, gems));
+
+            return;
+        }
+
+        if (door.WaitingForSwap())
+            return;
+
+        bool first = recruit.PresentPool(saved.recruit.callPoolSequence);
         projection = saved;
         callStep = step;
         var candidateIds = RecruitEntity.GetCallCandidates(saved, step);
@@ -155,10 +218,14 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
         vm.AgainDrawVisible = continuation;
         vm.ChangeVisible = continuation;
         vm.MultipleVisible = dynamic && !continuation;
-        vm.RefreshVisible = dynamic;
+        vm.RefreshVisible = dynamic && !continuation;
         vm.MultipleText = string.Format(CommonText.Get(Config.Excel.TEXT_RECRUIT_DYNAMIC_MULTIPLE), multiplier);
         vm.CandidateMultipleVisible = multiplier > 1;
-        vm.AgainCost = RecruitEntity.GetCallDiamondCost(saved, multiplier).ToString();
+        long price = RecruitEntity.GetCallDiamondCost(saved, multiplier);
+        vm.AgainCost = price.ToString();
+        whistlePrice.color = village.Count(step.CostItemID) >= step.CostCount * multiplier ? Color.white : Color.red;
+        diamondPrice.color = village.Count(Config.Excel.recruitCallSettingConfig[1].DiamondID) >= price
+            ? new Color(.31f, .925f, .094f) : Color.red;
         vm.OriginalCost = (Config.Excel.recruitCallSettingConfig[1].WhistleDiamondPrice * multiplier).ToString();
         int level = Math.Max(1, saved.recruit.callLevel);
         var levelRow = Config.Excel.recruitCallLevelConfig[level];
@@ -170,14 +237,13 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
         if (!calling.IsPlaying())
             SetCandidates(candidateIds, saved, recruit, step, result);
 
-        if (poolSequence > 0 && poolSequence != saved.recruit.callPoolSequence && !result)
-            door.PlayReplacement();
-
-        poolSequence = saved.recruit.callPoolSequence;
         resultReceipt = saved.recruit.pendingCallReceipt;
         vm.CallVisible = !result || calling.IsPlaying();
         RefreshResultVisibility();
         vm.CallingVisible = calling.IsPlaying();
+        if (opening)
+            door.Show(first && full);
+
         vm.Feedback = string.Empty;
         if (result)
         {
@@ -186,6 +252,16 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
             var growth = Config.Excel.heroGrowthConfig[hero.ID];
             vm.ResultPortrait = growth.BodyPortrait;
             int star = HeroEntity.ReadStar(saved, hero.ID);
+            resultNameLabel.color = qualityNameColors[growth.Quality];
+            int count = (star - 1) % 3 + 1;
+            int tier = (star - 1) / 3;
+            for (int index = 0; index < resultStars.Length; index++)
+            {
+                var image = resultStars[index];
+                image.sprite = resultStarIcons[tier];
+                image.gameObject.SetActive(index < count);
+            }
+
             var starRow = Config.Excel.heroStarConfig[growth.StarGroup * 1000 + star];
             long pieces = village.Count(growth.ChipID);
             vm.ResultPieces = string.Format(CommonText.Get(Config.Excel.TEXT_RECRUIT_PIECES),
@@ -279,17 +355,23 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
         return vm && vm.ResultVisible && !calling.IsPlaying() && resultReceipt == transactionId;
     }
 
-    /// <summary>Projects the real task using the same format as existing resident pages.</summary>
-    /// <param name="task">Authoritative currently tracked task.</param>
-    public void InvalidateTask(TaskEntity task)
+    /// <summary>Shows the first completed or active chapter task only when it belongs to the Horn.</summary>
+    /// <param name="tasks">Current chapter in claimable, active and claimed order.</param>
+    public void InvalidateTask(TaskCollectionEntity tasks)
     {
         if (!vm)
             return;
 
-        bool complete = task != null && task.status == TaskStatus.Completed;
+        var task = tasks.GetChapterTasks().FirstOrDefault(row =>
+            row.status == TaskStatus.Completed || row.status == TaskStatus.Active);
+        bool relevant = task != null && task.configuration.TaskBuildingType == Config.ETaskBuildingType.Horn;
+        foreach (var part in taskParts)
+            part.SetActive(relevant);
+
+        bool complete = relevant && task.status == TaskStatus.Completed;
         taskBacking.sprite = complete ? completedTaskBacking : incompleteTaskBacking;
         taskCheck.SetActive(complete);
-        vm.TaskText = task == null ? string.Empty
+        vm.TaskText = !relevant ? string.Empty
             : string.Format(CommonText.Get(Config.Excel.TEXT_OPENING_TASK),
                 Config.Excel.propLanguageById(int.Parse(task.configuration.Description)),
                 task.progress, task.configuration.FinishValue);
@@ -332,14 +414,14 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
 
         vm.CloseClick = Send<ReqRecruitCallClose>;
         vm.ResultCloseClick = AcknowledgeResult;
-        vm.MultipleClick = ToggleMultiple;
-        vm.LevelClick = button => ShowLevels();
-        vm.InfoClick = button => ShowInfo();
+        vm.MultipleClick = button => !door.isActiveAndEnabled && ToggleMultiple(button);
+        vm.LevelClick = button => !door.isActiveAndEnabled && ShowLevels();
+        vm.InfoClick = button => !door.isActiveAndEnabled && ShowInfo();
         vm.CallingSkipClick = SkipCalling;
-        vm.DrawClick = button => Call(false);
-        vm.AgainClick = button => Call(true);
-        vm.ChangeClick = button => ShowAbandon();
-        vm.RefreshClick = button => ShowRefresh();
+        vm.DrawClick = button => !door.isActiveAndEnabled && Call(false);
+        vm.AgainClick = button => !door.isActiveAndEnabled && Call(true);
+        vm.ChangeClick = button => !door.isActiveAndEnabled && ShowAbandon();
+        vm.RefreshClick = button => !door.isActiveAndEnabled && ShowRefresh();
         vm.FreeRefreshClick = button => Refresh(RecruitRefreshKind.Free);
         vm.PaidRefreshClick = button => Refresh(RecruitRefreshKind.Paid);
         vm.AbandonConfirmClick = button => Refresh(RecruitRefreshKind.Abandon);
@@ -370,7 +452,7 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
     private void SetCandidates(int[] identities, HomeVillageSave saved, RecruitEntity recruit,
         Config.RecruitStep step, bool result)
     {
-        calling.SetCandidates(identities);
+        calling.SetCandidates(identities, portraitIds, revealSizes);
         vm.FirstCandidateVisible = identities.Length > 0;
         vm.SecondCandidateVisible = identities.Length > 1;
         vm.ThirdCandidateVisible = identities.Length > 2;
@@ -427,6 +509,11 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
         if (installed < 0)
         {
             actor.gameObject.SetActive(false);
+            var frame = portraitFrames[Array.IndexOf(portraitIds, heroId)];
+            var picture = candidatePortraits[index].rectTransform;
+            picture.anchorMin = picture.anchorMax = new Vector2(.5f, 0);
+            picture.sizeDelta = frame.size;
+            picture.anchoredPosition = frame.position;
 
             return false;
         }
@@ -506,13 +593,20 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
     /// <returns>Whether the popup was displayed.</returns>
     private bool ShowRefresh()
     {
-        if (!RecruitEntity.IsDynamicCall(projection, callStep) || calling.IsPlaying())
+        if (continuation || !RecruitEntity.IsDynamicCall(projection, callStep) || calling.IsPlaying())
             return false;
 
         ClosePopup();
+        int count = projection.recruit.callFreeRefreshes;
+        freeRefreshButton.interactable = count > 0;
+        freeRefreshSurface.material = count > 0 ? null : exhaustedRefreshMaterial;
+        string color = count > 0 ? "#4fec18" : "#ff0000";
         vm.FreeRefreshText = string.Format(CommonText.Get(Config.Excel.TEXT_RECRUIT_DYNAMIC_FREE),
-            projection.recruit.callFreeRefreshes);
-        vm.PaidRefreshCost = Config.Excel.recruitCallSettingConfig[1].RefreshDiamondCount.ToString();
+            $"<color={color}>{count}</color>");
+        var setting = Config.Excel.recruitCallSettingConfig[1];
+        projection.items.TryGetValue(setting.DiamondID, out long diamonds);
+        string priceColor = diamonds >= setting.RefreshDiamondCount ? "#ffffff" : "#ff0000";
+        vm.PaidRefreshCost = $"<color={priceColor}>{setting.RefreshDiamondCount}</color>";
         vm.RefreshPopupVisible = true;
 
         return true;

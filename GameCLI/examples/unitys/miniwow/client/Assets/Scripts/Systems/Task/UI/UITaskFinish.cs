@@ -11,6 +11,10 @@ public sealed class UITaskFinish : UIWidget<VMTaskFinish>
     [SerializeField]
     private GameObject scroll;
 
+    /// <summary>Safe-top adjustment preserving the original gap above the compact battle result title.</summary>
+    [SerializeField]
+    private float battleScrollOffset;
+
     /// <summary>Committed task announcements waiting for their presentation turn.</summary>
     private readonly Queue<int> pending = new Queue<int>();
 
@@ -56,10 +60,20 @@ public sealed class UITaskFinish : UIWidget<VMTaskFinish>
         {
             var config = Config.Excel.taskConfig[pending.Dequeue()];
             yield return new WaitForSecondsRealtime(config.TipsDelayTime / 1000f);
+            // Sign input is reserved before the asynchronous reward page becomes a live widget.
+            var ui = UISystem.GetSingleton();
+            while (ui.TryGetWidget<UIChapterTask>(out _) || ui.TryGetWidget<UIChapterReward>(out _)
+                || (ui.TryGetWidget<UISevenDaySign>(out var sign) && !sign.HasInput()))
+                yield return null;
+
             vm.Title = Config.Excel.propLanguageById(int.Parse(config.Description));
+            var rectangle = (RectTransform)scroll.transform;
+            rectangle.anchoredPosition = config.TaskConditionType == Config.ETaskConditionType.PassedBattleId
+                ? Vector2.up * battleScrollOffset : Vector2.zero;
             scroll.SetActive(true);
             yield return new WaitForSecondsRealtime(2.5f);
             scroll.SetActive(false);
+            rectangle.anchoredPosition = Vector2.zero;
         }
 
         playback = null;

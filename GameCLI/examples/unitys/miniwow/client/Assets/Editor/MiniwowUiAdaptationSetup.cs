@@ -43,6 +43,87 @@ public static class MiniwowUiAdaptationSetup
         EditorApplication.update += Poll;
     }
 
+    /// <summary>Retains the source scroll-to-seal spacing on the compact result layout.</summary>
+    /// <param name="dryRun">Whether to inspect original bindings without writing the task prefab.</param>
+    /// <returns>Native scroll, header and saved offset evidence in the 1080-wide canvas.</returns>
+    public static string ResultHeader(bool dryRun)
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling
+            || EditorApplication.isUpdating || BuildPipeline.isBuildingPlayer)
+            throw new InvalidOperationException("Result authoring requires the exclusive stopped Editor.");
+
+        const string path = "Assets/Data/Widgets/Task/UITaskFinish.prefab";
+        const string battlePath = "Assets/Data/Widgets/Battle/UIBattlePassage.prefab";
+        var battle = AssetDatabase.LoadAssetAtPath<GameObject>(battlePath);
+        var outcome = battle.transform.Find("OutcomeDetails");
+        var seal = (RectTransform)outcome.Find("HeaderLayout/GroupSeal");
+        var ribbon = (RectTransform)outcome.Find("HeaderLayout/TitleRibbon");
+        int padding = outcome.GetComponent<VerticalLayoutGroup>().padding.top;
+        float sealTop = padding - seal.anchoredPosition.y - seal.rect.height * .5f;
+        float ribbonTop = padding - ribbon.anchoredPosition.y - ribbon.rect.height * .5f;
+        var root = PrefabUtility.LoadPrefabContents(path);
+        try
+        {
+            var fields = new SerializedObject(root.GetComponent<UITaskFinish>());
+            var scroll = (RectTransform)root.transform.Find("Scroll");
+            var plate = (RectTransform)scroll.Find("ScrollBackground");
+            if (fields.FindProperty("scroll").objectReferenceValue != scroll.gameObject
+                || !scroll.GetComponent<Animator>().runtimeAnimatorController
+                || scroll.anchoredPosition != Vector2.zero || !root.GetComponent<SafeAreaLayout>()
+                || root.GetComponentsInChildren<Graphic>(true).Any(graphic => graphic.raycastTarget))
+                throw new InvalidDataException("The reviewed task scroll bindings or input settings changed.");
+
+            // GroupBattleOverviewPage GroupSeal begins at 280. TaskFinishTips n0 scales around its centre.
+            const float units = 1080f / 720f;
+            const float originalBottom = (41f + 253f * .5f * (1f + .55f)) * units;
+            const float gap = 280f * units - originalBottom;
+            float bottom = -plate.anchoredPosition.y + plate.rect.height * .5f;
+            float offset = bottom + gap - sealTop;
+            float top = bottom - plate.rect.height - offset;
+            if (top < 0 || bottom - offset >= ribbonTop || offset < 0)
+                throw new InvalidDataException("The scroll would leave the safe area or overlap the result header.");
+
+            var property = fields.FindProperty("battleScrollOffset");
+            float previous = property.floatValue;
+            if (!dryRun && !Mathf.Approximately(previous, offset))
+            {
+                property.floatValue = offset;
+                fields.ApplyModifiedPropertiesWithoutUndo();
+                PrefabUtility.SaveAsPrefabAsset(root, path, out bool saved);
+                if (!saved)
+                    throw new IOException("Failed to save the task completion scroll.");
+            }
+
+            var persisted = AssetDatabase.LoadAssetAtPath<GameObject>(path).GetComponent<UITaskFinish>();
+            float actual = new SerializedObject(persisted).FindProperty("battleScrollOffset").floatValue;
+            if (!dryRun && !Mathf.Approximately(actual, offset))
+                throw new InvalidDataException("Task scroll offset did not persist.");
+
+            return new JObject
+            {
+                ["ok"] = true,
+                ["dryRun"] = dryRun,
+                ["asset"] = path,
+                ["guid"] = AssetDatabase.AssetPathToGUID(path),
+                ["headerGuid"] = AssetDatabase.AssetPathToGUID(battlePath),
+                ["sealTop"] = sealTop,
+                ["ribbonTop"] = ribbonTop,
+                ["normalBottom"] = bottom,
+                ["battleTop"] = top,
+                ["battleBottom"] = bottom - offset,
+                ["sourceGap"] = gap,
+                ["previousOffset"] = previous,
+                ["expectedOffset"] = offset,
+                ["persistedOffset"] = actual
+            }.ToString();
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+    }
+
     /// <summary>Executes diagnostic requests without disturbing the open scene or player storage.</summary>
     private static void Poll()
     {

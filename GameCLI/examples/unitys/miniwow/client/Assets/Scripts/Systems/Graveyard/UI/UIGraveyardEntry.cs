@@ -3,6 +3,7 @@ using UnityEngine;
 
 /// <summary>Projects the original floating entrance through the existing scene and Widget ownership.</summary>
 [Config("Assets/Data/Widgets/Graveyard/UIGraveyardEntry.prefab", WidgetLayer.background, cacheWidget: false)]
+[DefaultExecutionOrder(55)]
 public sealed class UIGraveyardEntry : UIWidget<VMGraveyardEntry>
 {
     /// <summary>Original floating entry rectangle bound by native authoring.</summary>
@@ -82,9 +83,11 @@ public sealed class UIGraveyardEntry : UIWidget<VMGraveyardEntry>
         Vector3 screen = view.GetEntryScreenPoint();
         bool input = scene.AcceptsInput();
         bool nearby = scene.IsPlayerAtGraveyard();
-        vm.EntryVisible = available && input && screen.z > 0 && (!built || nearby);
         var root = (RectTransform)transform;
         bubble.anchoredPosition = new Vector2((screen.x / Screen.width - .5f) * root.rect.width,
             (screen.y / Screen.height - .5f) * root.rect.height);
+        // RepairClick stretches across EntryVisible. Keep the hit area and the price together.
+        vm.EntryVisible = available && input && screen.z > 0 && (!built || nearby)
+            && scene.PlaceBuildingRepair(bubble, bubble);
     }
 }

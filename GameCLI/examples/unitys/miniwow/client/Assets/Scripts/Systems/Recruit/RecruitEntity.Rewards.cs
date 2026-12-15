@@ -24,8 +24,7 @@ public sealed partial class RecruitEntity
         if (next.recruit.pendingCall == 0 || receiptId != next.recruit.pendingCallReceipt)
             return false;
 
-        if (next.recruit.pendingCallRuleVersion >= 3 && next.recruit.pendingCallNewHero
-            && next.recruit.pendingRewards.Any(result => result.callReceipt == receiptId))
+        if (next.recruit.HasPendingCallReward())
             return false;
 
         next.recruit.pendingCall = 0;
@@ -83,6 +82,21 @@ public sealed partial class RecruitEntity
         var hero = Config.Excel.heroGrowthConfig[row.HeroID];
         ActivateHero(next, hero.ID, row.ItemID, row.ItemNum, hero.ChipID, hero.TranslateChip,
             0, "SevenDaySign/" + row.NeedDay);
+    }
+
+    /// <summary>Commits ownership and its independent presentation in the same paid-call candidate.</summary>
+    /// <param name="saved">Recruitment state in the detached village candidate.</param>
+    /// <param name="heroId">Previously unowned hero selected by the call.</param>
+    /// <param name="transactionId">Stable identity of this paid result.</param>
+    private static void AddCallHero(RecruitSave saved, int heroId, string transactionId)
+    {
+        saved.heroes.Add(heroId);
+        saved.pendingRewards.Add(new HeroRewardReceipt
+        {
+            heroId = heroId,
+            newHero = true,
+            callReceipt = transactionId
+        });
     }
 
     /// <summary>Applies ownership and duplicate fragments before queuing the actual result.</summary>

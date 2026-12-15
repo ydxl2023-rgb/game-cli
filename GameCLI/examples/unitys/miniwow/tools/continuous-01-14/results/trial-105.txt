@@ -1,0 +1,31 @@
+import sys
+sys.path.insert(0,'assisted')
+from flow import *
+src=ROOT/'assisted/20261215-070714-02693c75/checkpoints/00012.json'
+sha='87f7347849911ebec7a46bf1d5a068c3b6152949bc2590792ae166fbe32b7f14'
+checked_restore(src.parents[1])
+assert digest(src)==digest(src.with_name('00011.json'))==sha
+t,s=roundtrip(read(src))
+assert current(t,61423)['status']==0 and not paid(s) and not s['growthTrial']['tasks']
+assert config('GrowthTrialSetting')['5']['EntryID']==105
+class TrialEntry105(Assisted):
+    def enter(self,path):
+        super().enter(path)
+        self.home()
+        with self.segment('trial-105'):
+            self.jump(61423)
+            v=self.note('actual-slot',self.progress())
+            key,=v['guideKeys']
+            assert key.startswith('Main/MainPage/ActivityButtonListCom/Activities/')
+            assert v['fingers']==['OpenClick']
+            self.pointer('OpenClick',owner='UIHomeEntry',identity=105,guide=key)
+            self.pointer('GetBtn',owner='UIGrowthTrialRow',identity=90001,guide='Activity/TaskActivityPage/Tasks/0/GetBtn')
+            self.wait(lambda:current(self.progress(),61423)['status']=='Completed','trial task',25)
+            _,h=self.mark('trial-first')
+            assert list(h['growthTrial']['tasks'])==['90001'] and 61423 not in h['receipts']
+            assert all(balance(h,k)-balance(s,k)==q for k,q in [(83001,2),(70008,100),(81001,10)])
+            self.wait(lambda:self.progress()['top']=='UIGrowthTrial','trial top',15)
+            self.pointer('CloseClick',owner='UIGrowthTrial')
+            self.home()
+assert verify('T3')=='productANew'
+execute(TrialEntry105,'assisted','productANew',src,sha)

@@ -2207,7 +2207,7 @@ RectTransform:
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 168, y: 52.5}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &81956519
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7468,7 +7468,7 @@ RectTransform:
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100.5, y: 96}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 0, y: 0}
 --- !u!1 &101449448
 GameObject:
   m_ObjectHideFlags: 0
@@ -35376,7 +35376,7 @@ RectTransform:
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 132, y: 103.5}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 0.52, y: 0}
 --- !u!114 &647842041
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -57229,6 +57229,7 @@ GameObject:
   - component: {fileID: 1024284037}
   - component: {fileID: 1024284038}
   - component: {fileID: 1024284039}
+  - component: {fileID: 1024284040}
   m_Layer: 0
   m_Name: HospitalWorldPresentation
   m_TagString: Untagged
@@ -57271,7 +57272,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   sceneCamera: {fileID: 450782334}
-  canvas: {fileID: 587668657}
+  canvas: {fileID: 1024284040}
   speechTemplate: {fileID: 647842041}
   recoveryTemplate: {fileID: 1712061099}
   recoveryAnimation: {fileID: 7400000, guid: 93a43bd138ce9ff4fb60c43a1689d157, type: 2}
@@ -57303,6 +57304,29 @@ CanvasGroup:
   m_Interactable: 0
   m_BlocksRaycasts: 0
   m_IgnoreParentGroups: 0
+--- !u!223 &1024284040
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1024284036}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
 --- !u!1 &1026149366
 GameObject:
   m_ObjectHideFlags: 0
@@ -62073,7 +62097,7 @@ RectTransform:
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100.5, y: 96}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 0, y: 0}
 --- !u!1 &1226400495
 GameObject:
   m_ObjectHideFlags: 0
@@ -63470,16 +63494,16 @@ RectTransform:
   m_GameObject: {fileID: 1277267026}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: -1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1444979792}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 21, y: -75}
+  m_AnchoredPosition: {x: 45, y: -75}
   m_SizeDelta: {x: 48, y: 27}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1277267028
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -70121,7 +70145,7 @@ RectTransform:
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 168, y: 52.5}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1333809912
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -78706,7 +78730,7 @@ RectTransform:
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 132, y: 103.5}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 0.52, y: 0}
 --- !u!114 &1444979793
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -82804,7 +82828,7 @@ RectTransform:
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 99, y: 88.5}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1576069953
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -92128,16 +92152,16 @@ RectTransform:
   m_GameObject: {fileID: 1692936568}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: -1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 647842040}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 21, y: -75}
+  m_AnchoredPosition: {x: 45, y: -75}
   m_SizeDelta: {x: 48, y: 27}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1692936570
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -93233,7 +93257,7 @@ RectTransform:
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 168, y: 52.5}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1712061099
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -93766,7 +93790,7 @@ RectTransform:
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 168, y: 52.5}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &1724184420
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -97196,7 +97220,7 @@ RectTransform:
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100.5, y: 96}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 0, y: 0}
 --- !u!1 &1832855852
 GameObject:
   m_ObjectHideFlags: 0
@@ -111307,7 +111331,7 @@ RectTransform:
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 168, y: 52.5}
-  m_Pivot: {x: 0, y: 1}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &2079701515
 MonoBehaviour:
   m_ObjectHideFlags: 0

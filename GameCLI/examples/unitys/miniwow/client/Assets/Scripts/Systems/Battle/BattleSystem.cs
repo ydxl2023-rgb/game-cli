@@ -562,11 +562,8 @@ public sealed partial class BattleSystem : RuntimeSystem
         if (committed)
             XPluginUtility.FireEvent(new HomeVillageChanged());
 
-        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-        var definition = Config.Excel.battleEntryConfig[completed.stageId];
-        var task = tasks.GetTasks()
-            .FirstOrDefault(item => item.configuration.ID == definition.TutorialTaskID);
-        runtime.PresentSettlement(completed, task);
+        // TaskSystem owns the one-shot completion scroll, including delayed and queued notices.
+        runtime.PresentSettlement(completed);
         if (committed && completed.settlement != null && completed.settlement.firstFailed
             && completed.settlement.defeatGuideId > 0)
             XPluginUtility.FireEvent(new ContextGuideRequested { guideId = completed.settlement.defeatGuideId });

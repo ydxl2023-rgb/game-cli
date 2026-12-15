@@ -311,8 +311,7 @@ public sealed class FightRuntime : GameRuntime
 
     /// <summary>Displays the accepted settlement after its owning entity has committed it.</summary>
     /// <param name="settled">Detached report returned from the settlement transaction.</param>
-    /// <param name="task">Current task state after completion was reported.</param>
-    public void PresentSettlement(FightReport settled, TaskEntity task)
+    public void PresentSettlement(FightReport settled)
     {
         if (!finished || settled.attemptId != report.attemptId)
             throw new System.InvalidOperationException("Settlement does not belong to the completed battle.");
@@ -324,7 +323,7 @@ public sealed class FightRuntime : GameRuntime
         }).ToList();
         report.settlement = Newtonsoft.Json.JsonConvert.DeserializeObject<FightSettlementContext>(
             Newtonsoft.Json.JsonConvert.SerializeObject(settled.settlement));
-        screen.ShowResult(settled.Capture(), task);
+        screen.ShowResult(settled.Capture());
     }
 
     /// <summary>Notifies the town camera after the active deployment reaches its ready state.</summary>

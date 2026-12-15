@@ -14,3 +14,7 @@
 # Preserve generated configuration and verbatim reference source snapshots.
 /client/Assets/Scripts/Config/** whitespace=-blank-at-eol
 /research/chapter-two-original/calling/source-evidence/** whitespace=-blank-at-eol
+
+# Frozen verification manifests hash raw script bytes, including their line endings.
+/tools/continuous-01-14/**/*.py -text whitespace=cr-at-eol
+/tools/continuous-01-14/**/*.cs -text whitespace=cr-at-eol

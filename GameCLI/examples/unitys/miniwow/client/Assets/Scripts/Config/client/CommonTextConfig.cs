@@ -3616,6 +3616,7 @@ namespace Config
         public const int TEXT_GROWTH_TRIAL_ITEM_30156 = 18400054;
         public const int TEXT_GROWTH_TRIAL_RECRUIT = 18400056;
         public const int TEXT_GROWTH_TRIAL_SOURCE = 18400057;
+        public const int TEXT_FORGE_MATERIAL_SHORTAGE = 4200120;
         /// <summary>
         /// config CommonTextConfig table
         /// </summary>

@@ -40,7 +40,7 @@ public sealed class BattlePassageView : MonoBehaviour
     [SerializeField]
     private BattleFightHud fightHud;
 
-    /// <summary>Accepted settlement and task-ribbon presentation.</summary>
+    /// <summary>Accepted settlement presentation.</summary>
     [SerializeField]
     private BattleOutcomeView outcomeView;
 
@@ -177,14 +177,13 @@ public sealed class BattlePassageView : MonoBehaviour
 
     /// <summary>Displays only the result already accepted by the settlement owner.</summary>
     /// <param name="report">Accepted settlement report.</param>
-    /// <param name="task">Actual current task.</param>
-    internal void ShowOutcome(FightReport report, TaskEntity task)
+    internal void ShowOutcome(FightReport report)
     {
         fightHud.Hide();
-        outcomeView.ShowOutcome(report, task);
+        outcomeView.ShowOutcome(report);
     }
 
-    /// <summary>Advances the accepted-result ribbon on its existing independent clock.</summary>
+    /// <summary>Advances the result backdrop on its existing independent clock.</summary>
     /// <param name="delta">Presentation delta.</param>
     internal void TickOutcome(float delta)
     {

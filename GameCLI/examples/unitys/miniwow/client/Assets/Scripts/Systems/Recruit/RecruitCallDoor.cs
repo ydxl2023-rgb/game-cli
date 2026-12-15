@@ -20,51 +20,120 @@ public sealed class RecruitCallDoor : MonoBehaviour
     [SerializeField]
     private GameObject inputMask;
 
-    /// <summary>Owned source entrance timeline.</summary>
-    private Coroutine reveal;
+    /// <summary>Source invalidLabel and information controls animated during a pool replacement.</summary>
+    [SerializeField]
+    private UnityEngine.UI.Graphic[] fading;
 
-    /// <summary>Replays the original full door when an accepted refresh replaces the candidate pool.</summary>
-    public void PlayReplacement()
+    /// <summary>Projection scheduled for the instant the two door leaves are closed.</summary>
+    private System.Action swap;
+
+    /// <summary>Whether repeated village notifications must wait until the door closes.</summary>
+    /// <returns>True while the previous projection is still visible.</returns>
+    public bool WaitingForSwap()
+    {
+        return swap != null;
+    }
+
+    /// <summary>Plays only the opening half for a first view of the pool.</summary>
+    /// <param name="first">Whether the pool is new to this session.</param>
+    public void Show(bool first)
+    {
+        inputMask.SetActive(first);
+        gameObject.SetActive(first);
+        if (first)
+            Play(.5f);
+    }
+
+    /// <summary>Starts a full closure and schedules the already committed pool projection.</summary>
+    /// <param name="refresh">Projection using the latest durable village state.</param>
+    public void PlayReplacement(System.Action refresh)
     {
         gameObject.SetActive(true);
-        if (reveal != null)
-            StopCoroutine(reveal);
-
         inputMask.SetActive(true);
-        graphic.Initialize(false);
-        var track = graphic.AnimationState.SetAnimation(0, RecruitCallDoorAnimationNames.entrance, false);
-        reveal = StartCoroutine(Reveal(track.Animation.Duration));
+        swap = refresh;
+        Play(0);
     }
 
-    /// <summary>Starts the source first-view entrance rather than leaving its closed setup pose on screen.</summary>
-    private void OnEnable()
-    {
-        inputMask.SetActive(true);
-        graphic.Initialize(false);
-        var track = graphic.AnimationState.SetAnimation(0, RecruitCallDoorAnimationNames.entrance, false);
-        track.TrackTime = .5f;
-        reveal = StartCoroutine(Reveal(Mathf.Max(0, track.Animation.Duration - .5f)));
-    }
-
-    /// <summary>Cancels only this visible page's door timer.</summary>
+    /// <summary>Releases pending work and restores the two source transition targets on close.</summary>
     private void OnDisable()
     {
-        if (reveal != null)
-            StopCoroutine(reveal);
-
-        reveal = null;
+        swap = null;
         inputMask.SetActive(false);
+        Fade(1);
     }
 
-    /// <summary>Hides the completed original entrance and releases its source input mask.</summary>
-    /// <param name="seconds">Remaining duration of the recovered animation.</param>
-    /// <returns>The page-owned presentation operation.</returns>
-    private IEnumerator Reveal(float seconds)
+    /// <summary>Follows the same stretching doorway that blocks input, including the lower action row.</summary>
+    private void FitDoor()
     {
-        yield return new WaitForSecondsRealtime(seconds);
+        var bounds = (RectTransform)inputMask.transform;
+        // The outer mesh includes transparent bevels. In the closed pose the inner wood spans
+        // 432 source units vertically and the two side extensions cover at least 864 horizontally.
+        float scale = Mathf.Max(bounds.rect.width / 864f, bounds.rect.height / 432f);
+        graphic.rectTransform.localPosition = bounds.localPosition;
+        graphic.rectTransform.localScale = Vector3.one * scale;
+    }
 
-        reveal = null;
-        inputMask.SetActive(false);
+    /// <summary>Recompute the cover if the viewport changes while this track is active.</summary>
+    private void OnRectTransformDimensionsChange()
+    {
+        if (graphic && inputMask && isActiveAndEnabled)
+            FitDoor();
+    }
+
+    /// <summary>Samples the original Spine track immediately to prevent a frame of setup pose.</summary>
+    /// <param name="offset">Original track position in seconds.</param>
+    private void Play(float offset)
+    {
+        StopAllCoroutines();
+        FitDoor();
+        graphic.Initialize(false);
+        graphic.UpdateTiming = UpdateTiming.ManualUpdate;
+        graphic.AnimationState.ClearTracks();
+        graphic.Skeleton.SetToSetupPose();
+        var track = graphic.AnimationState.SetAnimation(0, RecruitCallDoorAnimationNames.entrance, false);
+        track.TrackTime = offset;
+        graphic.Update(0);
+        StartCoroutine(Reveal(track, offset == 0));
+    }
+
+    /// <summary>Applies the source alpha without writing the configured label colors.</summary>
+    /// <param name="alpha">Interpolated opacity of the invalid timer and info graphic.</param>
+    private void Fade(float alpha)
+    {
+        foreach (var part in fading)
+            part.canvasRenderer.SetAlpha(alpha);
+    }
+
+    /// <summary>Follows the rendered Spine time through closure and the original QuadOut fades.</summary>
+    /// <param name="track">Live, non-looping door track.</param>
+    /// <param name="replacement">Whether the complete transition was requested.</param>
+    /// <returns>Frame-by-frame presentation until the original track ends.</returns>
+    private IEnumerator Reveal(Spine.TrackEntry track, bool replacement)
+    {
+        while (true)
+        {
+            float elapsed = track.TrackTime;
+            if (replacement)
+            {
+                float outTime = 1 - Mathf.Clamp01(elapsed / .125f);
+                float inTime = 1 - Mathf.Clamp01((elapsed - 1.125f) / .125f);
+                Fade(outTime * outTime + 1 - inTime * inTime);
+                if (swap != null && elapsed >= .5f)
+                {
+                    var refresh = swap;
+                    swap = null;
+                    refresh();
+                }
+            }
+
+            if (elapsed >= track.Animation.Duration)
+                break;
+
+            yield return null;
+            // Never skip the short closing keys after the save or a costly skeleton upload.
+            graphic.Update(Mathf.Min(Time.deltaTime, 1f / 24f));
+        }
+
         gameObject.SetActive(false);
     }
 }

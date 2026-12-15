@@ -608,7 +608,10 @@ public sealed class BlacksmithSystem : RuntimeSystem
 
         if ((entity.selectedRecipe != 0 || entity.selectedEquipment != 0)
             && ui.TryGetWidget<UIBlacksmithConfirm>(out var confirmation))
-            confirmation.Invalidate(entity, home.village);
+        {
+            if (confirmation.Invalidate(entity, home.village) && page)
+                page.SetDealCovered(entity.selectedEquipment != 0);
+        }
     }
 
     /// <summary>Releases confirmation and its pending selection.</summary>
@@ -621,7 +624,10 @@ public sealed class BlacksmithSystem : RuntimeSystem
             typeof(UIBlacksmithConfirm)
         };
 
-        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
+        var ui = UISystem.GetSingleton();
+        ui.CloseWidget(widgets, immediate: true);
+        if (ui.TryGetWidget<UIBlacksmith>(out var page))
+            page.SetDealCovered(false);
     }
 
     /// <summary>Releases all presentation and scene-input ownership.</summary>

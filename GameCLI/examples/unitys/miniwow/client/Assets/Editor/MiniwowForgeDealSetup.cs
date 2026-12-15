@@ -64,6 +64,7 @@ public static class MiniwowForgeDealSetup
             Header(panel, fields);
             var row = Stock(panel);
             var option = Filters(panel);
+            MiniwowBlacksmithConfirmationSetup.StyleDeal(panel);
             Legend(owner);
             paths["DealItem"] = AnimationUtility.CalculateTransformPath(row, root.transform);
             paths["DealOption"] = AnimationUtility.CalculateTransformPath(option, root.transform);

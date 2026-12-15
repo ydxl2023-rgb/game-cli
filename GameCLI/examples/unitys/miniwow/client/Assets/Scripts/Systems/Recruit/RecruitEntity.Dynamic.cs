@@ -368,15 +368,7 @@ public sealed partial class RecruitEntity
         if (fragments > 0)
             next.items[hero.ChipID] = pieces + fragments;
         if (!owned)
-        {
-            saved.heroes.Add(heroId);
-            saved.pendingRewards.Add(new HeroRewardReceipt
-            {
-                heroId = heroId,
-                newHero = true,
-                callReceipt = transactionId
-            });
-        }
+            AddCallHero(saved, heroId, transactionId);
 
         RecordCallTaskProgress(next, tasks);
         AddCallExperience(saved, multiplier);

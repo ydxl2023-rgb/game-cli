@@ -96,7 +96,7 @@ public sealed class RecruitCallingView : MonoBehaviour
     /// <summary>Authored three-candidate card positions retained for count-controller changes.</summary>
     private Vector3[] cardPositions;
 
-    /// <summary>Authored body-image positions retained independently of the background cards.</summary>
+    /// <summary>Authored bottom centers, independent of each first-pool image's height.</summary>
     private Vector3[] portraitPositions;
 
     /// <summary>Isolated effect stage using the existing transparent UI camera mechanism.</summary>
@@ -132,7 +132,9 @@ public sealed class RecruitCallingView : MonoBehaviour
 
     /// <summary>Uses only the identities frozen by the actual current pool or paid result.</summary>
     /// <param name="candidates">Available source identities in their frozen order.</param>
-    public void SetCandidates(int[] candidates)
+    /// <param name="portraitIds">Hero keys for the original untrimmed body images.</param>
+    /// <param name="revealSizes">Matching image dimensions at the source loader scale.</param>
+    public void SetCandidates(int[] candidates, int[] portraitIds, Vector2[] revealSizes)
     {
         if (sequence != null)
             return;
@@ -141,7 +143,8 @@ public sealed class RecruitCallingView : MonoBehaviour
         if (cardPositions == null)
         {
             cardPositions = pivots.Select(pivot => pivot.parent.localPosition).ToArray();
-            portraitPositions = illustrations.Select(portrait => portrait.transform.localPosition).ToArray();
+            portraitPositions = illustrations.Select(portrait => portrait.transform.localPosition
+                - Vector3.up * (portrait.rectTransform.sizeDelta.y * .5f)).ToArray();
         }
 
         for (int index = 0; index < illustrations.Length; index++)
@@ -152,7 +155,14 @@ public sealed class RecruitCallingView : MonoBehaviour
             Vector3 offset = heroIds.Length == 3 || index >= shortPoolOffsets.Length
                 ? Vector3.zero : (Vector3)shortPoolOffsets[index];
             pivots[index].parent.localPosition = cardPositions[index] + offset;
-            illustrations[index].transform.localPosition = portraitPositions[index] + offset;
+            var picture = illustrations[index].rectTransform;
+            picture.localPosition = portraitPositions[index] + offset;
+            if (visible)
+            {
+                var size = revealSizes[Array.IndexOf(portraitIds, heroIds[index])];
+                picture.sizeDelta = size;
+                picture.localPosition += Vector3.up * (size.y * .5f);
+            }
         }
 
         if (!mainQualityIdentities.SequenceEqual(candidates))

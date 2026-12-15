@@ -132,7 +132,7 @@ public sealed class HomeHospitalWorldView : MonoBehaviour
         if (visual.waiting)
         {
             visual.speech.SetCaption(CommonText.Get(WaitText(visit.waitReason)));
-            Place((RectTransform)visual.speech.transform, position + Vector3.up * 2.5f);
+            Place((RectTransform)visual.speech.transform, position + Vector3.up * 2.4f);
         }
 
         if (visual.phase == HospitalVisitPhase.GoingToHealing

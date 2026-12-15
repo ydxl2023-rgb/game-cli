@@ -1,5 +1,15 @@
 # 铁匠系统接入（2026-11-27）
 
+## 2026-12-15 交易与打造展示复核
+
+原片 shops-sales 071114 的 26.480 秒可见两层标题、两个关闭键、偏右的孤立商品和与售价重复的按钮文案。原作 `research/code-study/managed/decompiled/HotUpdate/Zombie/UIEquipmentDealView.cs` 第 346–375 行里的 `OnClickDealBtn` 核对英雄钱包后直接请求 `DealWithHero`，回调关闭交易页。未找到单独出售确认获批的依据。`../equipment-purchase/MECHANISMS.md` 第 11 行的“关确认窗口”不能证明原作有第二次确认。本次按展示范围保留本地额外确认、防重与预约机制，流程差异仍待处理。
+
+核对 `../equipment-system/resources/source-ui.json` 和同目录 `manifest.json` 的 Forge、Common 组件及导入路径。两页标题使用 CommonPopupBig 黄字黑描边，按本地九宫格标题条的实际中心放置。DealButton 保留 common_button_5_0 和白字绿描边，词条筛选与空状态依各自源组件。MaxButton 恢复 common_button_11 及边界 28、33、36、26。CommonButtonBig 沿用本地黄色底图 common_button_3，对应颜色控制器第 1 页白字橙描边，补货取消采用蓝色第 0 页。打造用已有文本 30608，出售按钮用 4200113，售价与英雄钱包仅在账目区展示。出售时沿用本地确认版式，结果居中并隐藏下层交易面板，取消时恢复。
+
+沿用 development 的 `Systems/Shop/UI/UIShop.cs` 序列化节点显隐、目标包 `UIWidget<T>.Bind` 与 `UISystem.TryGetWidget<T>`、`CloseWidget(Type[], ..., immediate)`。本地交易列表保留原 VM、监听、滚动与请求路径。源码索引检查提示已有漂移，依据本机实际方法核对，未刷新基线。
+
+仅在正确工程的停止播放状态执行 `MiniwowBlacksmithConfirmationSetup.Preview()`，再用返回的 `sha256` 与 `shopSha256` 依次调用 `ApplyLayout(confirmationHash, shopHash)`。需独立复验交易取消与重入、连点、单笔扣费、打造双栏及预览、最大数量、缺料补货与不同屏幕下的标题和按钮。
+
 2026-12-07纠正：下文“本地确认后直接完成交易、未接英雄走柜台”的首版描述是历史实现缺口，不是用户批准的流程差异。用户现明确不得简化原作流程；本次按原DealWithHero→GotoBuyEquipment→到达后购买/反馈/清理补回，交付与独立验收见`../equipment-purchase/`。历史证据保留，不能再用旧账本通过声明走柜台流程已通过。
 
 ## 交付范围与原作依据

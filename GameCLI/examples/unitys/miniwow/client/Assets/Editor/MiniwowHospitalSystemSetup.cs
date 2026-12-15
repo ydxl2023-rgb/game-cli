@@ -307,6 +307,7 @@ public static class MiniwowHospitalSystemSetup
             feedbackBounds.offsetMin = new Vector2((float)floor["waitingLeft"], 8);
             feedbackBounds.offsetMax = new Vector2(-35, 100);
 
+            MiniwowInnSystemSetup.ConfigureServiceLabels(root);
             nodes["Information"].SetAsLastSibling();
             PrefabUtility.SaveAsPrefabAsset(root, path);
         }

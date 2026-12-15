@@ -10,6 +10,7 @@ using UnityEngine.UI;
 using Object = UnityEngine.Object;
 
 /// <summary>Promotes the original fixed-boss rows into the existing framework scroll-list mechanism.</summary>
+[InitializeOnLoad]
 public static class MiniwowBattleStageListSetup
 {
     /// <summary>Existing native page whose identity remains stable.</summary>
@@ -20,6 +21,12 @@ public static class MiniwowBattleStageListSetup
 
     /// <summary>Original package geometry and exact source-to-native image mappings.</summary>
     private const string sourcePath = "../tools/next-capability-batch/a/ui/original-stage-list.json";
+
+    /// <summary>Registers the explicit scoped detail-page authoring request.</summary>
+    static MiniwowBattleStageListSetup()
+    {
+        EditorApplication.update += Poll;
+    }
 
     /// <summary>Plans or applies the reusable original boss list without changing game state.</summary>
     /// <param name="dryRun">Whether only source and target identities are inspected.</param>
@@ -87,6 +94,7 @@ public static class MiniwowBattleStageListSetup
             var existing = stage.Cast<Transform>().FirstOrDefault(node => node.name == "Stages");
             if (!existing)
                 BuildList(stage, source);
+            ConfigureDetails(root, true);
 
             var description = root.GetComponentsInChildren<Text>(true)
                 .Single(node => node.name == "DropTipDescription" || node.name == "DropTipText");
@@ -105,6 +113,30 @@ public static class MiniwowBattleStageListSetup
         AssetDatabase.SaveAssets();
 
         return report.ToString();
+    }
+
+    /// <summary>Moves the original state artwork clear of localized auto-width boss names.</summary>
+    /// <param name="dryRun">Whether to inspect the row without saving it.</param>
+    /// <returns>Recorded name and state of the three status markers before this operation.</returns>
+    public static string RepairMarkers(bool dryRun)
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        var root = PrefabUtility.LoadPrefabContents(rowPath);
+        try
+        {
+            var title = RecordedTitle(root, typeof(VMBattleStage));
+            var source = JObject.Parse(File.ReadAllText(sourcePath));
+            bool matched = PositionMarkers(root.transform, source, !dryRun);
+            if (!dryRun && !matched && !PrefabUtility.SaveAsPrefabAsset(root, rowPath))
+                throw new IOException(rowPath);
+
+            return new JObject { ["ok"] = true, ["dryRun"] = dryRun, ["path"] = rowPath,
+                ["title"] = title.name, ["alreadyMatched"] = matched }.ToString();
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
     }
 
     /// <summary>Renames only recorded row titles while preserving the original page title binding identity.</summary>
@@ -179,6 +211,172 @@ public static class MiniwowBattleStageListSetup
         AssetDatabase.SaveAssets();
 
         return report.ToString();
+    }
+
+    /// <summary>Reads or updates the original recommendation group and binds the current native list.</summary>
+    /// <param name="root">Loaded battle entry page.</param>
+    /// <param name="apply">Whether to apply the reviewed positions and list reference.</param>
+    /// <returns>Current layout and correct binding status.</returns>
+    private static JObject ConfigureDetails(GameObject root, bool apply)
+    {
+        var nodes = root.GetComponentsInChildren<RectTransform>(true);
+        var list = nodes.Single(node => node.name == "Stages").GetComponent<ScrollRect>();
+        if (!list || !list.content || !list.viewport || !list.vertical || list.content.pivot.y != 1)
+            throw new InvalidDataException("Unexpected stage list geometry.");
+
+        var fields = new SerializedObject(root.GetComponent<UIBattleEntry>());
+        var binding = fields.FindProperty("stageScroll");
+        if (apply)
+        {
+            binding.objectReferenceValue = list;
+            fields.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        bool matched = binding.objectReferenceValue == list;
+        var report = new JObject { ["bound"] = matched };
+        string[] names = { "Power", "RecommendPowerIcon", "PowerNumber" };
+        float[] positions = { 7.5f, 95.25f, 182.25f };
+        for (int index = 0; index < names.Length; index++)
+        {
+            var target = nodes.Single(node => node.name == names[index]);
+            if (target.parent != list.transform.parent)
+                throw new InvalidDataException("Unexpected recommendation parent.");
+            if (apply)
+                target.anchoredPosition = new Vector2(positions[index], target.anchoredPosition.y);
+            matched &= Mathf.Approximately(target.anchoredPosition.x, positions[index]);
+            report[target.name] = new JArray(target.anchoredPosition.x, target.anchoredPosition.y);
+        }
+        report["matched"] = matched;
+
+        return report;
+    }
+
+    /// <summary>Restores the source marker order while retaining the two existing visibility bindings.</summary>
+    /// <param name="root">Stage prefab or inherited live template.</param>
+    /// <param name="apply">Whether to install the reviewed bindings and title contrast.</param>
+    /// <returns>Persisted title, backing and marker order evidence.</returns>
+    private static JObject ConfigureStage(GameObject root, bool apply)
+    {
+        var selected = root.transform.Find("Selected");
+        var latest = root.transform.Find("Latest");
+        var marker = latest.Find("LatestMarker");
+        var backing = latest.Find("LatestBacking").GetComponent<Image>();
+        var title = root.transform.Find("StageTitle").GetComponent<Text>();
+        var outline = title.GetComponent<Outline>();
+        var fields = new SerializedObject(root.GetComponent<UIBattleStage>());
+        if (apply)
+        {
+            if (selected.GetSiblingIndex() > latest.GetSiblingIndex())
+                selected.SetSiblingIndex(latest.GetSiblingIndex());
+            if (!outline)
+                outline = title.gameObject.AddComponent<Outline>();
+            outline.effectColor = new Color32(39, 32, 17, 255);
+            outline.effectDistance = new Vector2(2f, -2f);
+            fields.FindProperty("latestBacking").objectReferenceValue = backing;
+            fields.FindProperty("stageTitle").objectReferenceValue = title;
+            fields.FindProperty("titleOutline").objectReferenceValue = outline;
+            fields.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        bool matched = outline && selected.GetSiblingIndex() < latest.GetSiblingIndex()
+            && marker.GetSiblingIndex() > backing.transform.GetSiblingIndex()
+            && fields.FindProperty("latestBacking").objectReferenceValue == backing
+            && fields.FindProperty("stageTitle").objectReferenceValue == title
+            && fields.FindProperty("titleOutline").objectReferenceValue == outline;
+
+        return new JObject {
+            ["selected"] = selected.GetSiblingIndex(), ["latest"] = latest.GetSiblingIndex(),
+            ["matched"] = matched, ["outline"] = outline != null
+        };
+    }
+
+    /// <summary>Handles one guarded detail-page or row request without regenerating Metadata.</summary>
+    private static void Poll()
+    {
+        const string request = "Library/GameCLI/battle-detail-request.txt";
+        const string result = "Library/GameCLI/battle-detail-result.json";
+        if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling
+            || EditorApplication.isUpdating || BuildPipeline.isBuildingPlayer || !File.Exists(request))
+            return;
+
+        try
+        {
+            var command = File.ReadAllText(request).Trim().Split(' ');
+            File.Delete(request);
+            MiniwowAndroidBuildSetup.RequireIdentity();
+            string operation = command[0];
+            bool row = operation.StartsWith("row-", StringComparison.Ordinal);
+            if (row)
+                command[0] = operation.Substring(4);
+            string path = row ? rowPath : page;
+            string sha = Hash(path);
+            Func<GameObject, bool, JObject> inspect = ConfigureDetails;
+            if (row)
+                inspect = ConfigureStage;
+            var before = inspect(AssetDatabase.LoadAssetAtPath<GameObject>(path), false);
+            if (command.Length == 2 && command[0] == "apply" && command[1] == sha)
+            {
+                var contents = PrefabUtility.LoadPrefabContents(path);
+                try
+                {
+                    var planned = inspect(contents, true);
+                    if (!(bool)planned["matched"] || Hash(path) != sha
+                        || !PrefabUtility.SaveAsPrefabAsset(contents, path))
+                        throw new IOException("Battle layout changed or failed to save.");
+                }
+                finally
+                {
+                    PrefabUtility.UnloadPrefabContents(contents);
+                }
+            }
+            else if (command.Length != 1 || command[0] != "preview" && command[0] != "verify")
+                throw new InvalidDataException("Expected preview, verify or apply with reviewed page digest.");
+
+            var after = inspect(AssetDatabase.LoadAssetAtPath<GameObject>(path), false);
+
+            var report = new JObject {
+                ["ok"] = command[0] == "preview" || (bool)after["matched"], ["operation"] = operation,
+                ["before"] = before, ["after"] = after, ["sha256"] = Hash(path)
+            };
+
+            if (row && command[0] == "verify")
+            {
+                var template = AssetDatabase.LoadAssetAtPath<GameObject>(page)
+                    .GetComponentsInChildren<UIBattleStage>(true).Single();
+                report["template"] = ConfigureStage(template.gameObject, false);
+                report["ok"] = (bool)after["matched"] && (bool)report["template"]["matched"];
+            }
+
+            File.WriteAllText(result, report.ToString());
+        }
+        catch (Exception error)
+        {
+            File.WriteAllText(result, new JObject { ["ok"] = false, ["error"] = error.ToString() }.ToString());
+        }
+    }
+
+    /// <summary>Reserve space for the widest localized title while retaining the source marker offsets.</summary>
+    /// <param name="root">Reusable BossListCom row.</param>
+    /// <param name="source">Decoded Level package.</param>
+    /// <param name="apply">Whether to update the native positions.</param>
+    /// <returns>Whether all original markers already occupied the reserved column.</returns>
+    private static bool PositionMarkers(Transform root, JObject source, bool apply)
+    {
+        var markers = new[] { ("Cleared", "n30"), ("Locked", "n26"), ("Latest/LatestMarker", "n28") };
+        bool matched = true;
+        foreach (var (path, name) in markers)
+        {
+            var rect = (RectTransform)root.Find(path);
+            var node = source["row"]["children"].Single(child => (string)child["name"] == name);
+            var position = rect.anchoredPosition;
+            // Title center 285 plus 115 half-width. The first status starts at 413 inside the 511-wide art.
+            position.x = ((float)node["x"] + 32) * 1.5f;
+            matched &= rect.anchoredPosition == position;
+            if (apply)
+                rect.anchoredPosition = position;
+        }
+
+        return matched;
     }
 
     /// <summary>Checks original page, binding inputs and any existing single-template list before asset writes.</summary>
@@ -318,6 +516,7 @@ public static class MiniwowBattleStageListSetup
             Image(selected, "SelectionFrame", nodes.Single(node => (string)node["name"] == "n23"), source);
             Image(root.transform, "Cleared", nodes.Single(node => (string)node["name"] == "n30"), source);
             Image(root.transform, "Locked", nodes.Single(node => (string)node["name"] == "n26"), source);
+            PositionMarkers(root.transform, source, true);
             var label = Object.Instantiate(fontSource.gameObject, root.transform);
             label.name = "StageTitle";
             var titleRect = label.GetComponent<RectTransform>();
@@ -348,6 +547,7 @@ public static class MiniwowBattleStageListSetup
             Place(icon.GetComponent<RectTransform>(), new Vector2(94.5f, 94.5f), new Vector2(10.5f, -11.625f));
             icon.GetComponent<Image>().raycastTarget = false;
             Image(special, "SpecialArrow", nodes.Single(node => (string)node["name"] == "n25"), source);
+            ConfigureStage(root, true);
             PrefabUtility.SaveAsPrefabAsset(root, rowPath);
         }
         finally

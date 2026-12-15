@@ -22,6 +22,14 @@ public sealed class HomeRecruitScene : MonoBehaviour
         return GetComponent<HomeScene>().AcceptsInput();
     }
 
+    /// <summary>Reserves the actual recruitment button before the passive Home markers are projected.</summary>
+    /// <param name="entry">Current projected button and its caption.</param>
+    /// <returns>Whether the original projection intersects the viewport.</returns>
+    public bool PlaceEntry(RectTransform entry)
+    {
+        return GetComponent<HomeScene>().GetPurchaseView().PlaceEntry(entry, entry);
+    }
+
     /// <summary>Projects an original scene mount or recruited hero into screen coordinates.</summary>
     /// <param name="index">Brother, horn, Kai or Toby slot.</param>
     /// <returns>Screen position including visibility depth.</returns>

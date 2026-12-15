@@ -68,6 +68,15 @@ public static class MiniwowMarketSetup
         bindings = new JArray();
         try
         {
+            if (command == "labels-preview" || command == "labels-apply")
+            {
+                MiniwowAndroidBuildSetup.RequireIdentity();
+                result["alreadyMatched"] = RepairLabels(command == "labels-apply");
+                result["ok"] = true;
+
+                return;
+            }
+
             if (command != "preview" && command != "apply" && command != "resale")
                 throw new InvalidOperationException(command);
 
@@ -94,6 +103,99 @@ public static class MiniwowMarketSetup
             borders = null;
             bindings = null;
         }
+    }
+
+    /// <summary>Repair the existing market and forge label components without rebuilding their widget trees.</summary>
+    /// <param name="apply">Whether to persist changed native components.</param>
+    /// <returns>Whether all target labels already matched on disk.</returns>
+    private static bool RepairLabels(bool apply)
+    {
+        var paths = new[] { folder + "UIMarketOffer.prefab",
+            "Assets/Data/Widgets/Common/Micros/UIBlacksmithMaterial.prefab",
+            "Assets/Data/Widgets/Blacksmith/UIBlacksmithConfirm.prefab",
+            "Assets/Data/Widgets/Blacksmith/UIBlacksmith.prefab" };
+        var title = Asset<Font>("Assets/Data/Widgets/Common/Fonts/hanyijingkai.ttf");
+        var body = Asset<Font>("Assets/Data/Widgets/Common/Fonts/fangzhenglanting.ttf");
+        bool matched = true;
+        foreach (string path in paths)
+        {
+            var root = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                var canvas = (RectTransform)root.transform;
+                bool changed = false;
+                switch (root.name)
+                {
+                    case "UIMarketOffer":
+                        var name = Find(canvas, "ItemName");
+                        // Leave a gap below the canopy and above the item starting at source y=46.
+                        var center = new Vector2(name.anchoredPosition.x, -27 * unit);
+                        changed = name.anchoredPosition != center;
+                        name.anchoredPosition = center;
+                        changed |= StyleLabel(name, body, 36, 0xfff5e4, 0x251a0a, 2);
+                        changed |= StyleLabel(Find(canvas, "SoldText"), title, 39, 0xffe4ad, 0x422718, 3);
+                        break;
+                    case "UIBlacksmithMaterial":
+                        // The original have/need rich text keeps its green or red foreground.
+                        changed = StyleLabel(Find(canvas, "Amount"), body, 30, 0xfff5e4, 0x21170e, 2);
+                        break;
+                    case "UIBlacksmithConfirm":
+                        changed = StyleLabel(Find(canvas, "MaximumLabel"), title, 39, 0xfdf1d0, 0x45270f, 3);
+                        changed |= StyleLabel(Find(canvas, "ConfirmText"), title, 69, 0xffffff, 0x723604, 3);
+                        break;
+                    case "UIBlacksmith":
+                        changed = StyleLabel(Find(canvas, "RewardHeading"), title, 54, 0xffedac, 0x723604, 3);
+                        changed |= StyleLabel(Find(canvas, "ExchangeCaption"), title, 38, 0xffffff, 0x45270f, 3);
+                        break;
+                    default:
+                        throw new InvalidDataException(path);
+                }
+
+                matched &= !changed;
+                bindings.Add(new JObject { ["path"] = path, ["changed"] = changed });
+                if (apply && changed && !PrefabUtility.SaveAsPrefabAsset(root, path))
+                    throw new IOException(path);
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
+        return matched;
+    }
+
+    /// <summary>Use the installed typefaces and native outline while keeping Metadata and displayed text intact.</summary>
+    /// <param name="node">Authored text rectangle.</param>
+    /// <param name="font">Original installed font.</param>
+    /// <param name="size">Largest canvas point size.</param>
+    /// <param name="foreground">Label RGB.</param>
+    /// <param name="stroke">Outline RGB.</param>
+    /// <param name="width">Native stroke distance.</param>
+    /// <returns>Whether a serialized value differed before the repair.</returns>
+    private static bool StyleLabel(RectTransform node, Font font, int size, int foreground, int stroke, int width)
+    {
+        var text = node.GetComponent<Text>();
+        var outline = node.GetComponent<Outline>();
+        var color = new Color32((byte)(foreground >> 16), (byte)(foreground >> 8), (byte)foreground, 255);
+        var border = new Color32((byte)(stroke >> 16), (byte)(stroke >> 8), (byte)stroke, 255);
+        var distance = new Vector2(width, -width);
+        bool changed = !outline || outline.effectDistance != distance || outline.effectColor != (Color)border
+            || text.font != font || text.fontSize != size || text.color != (Color)color
+            || !text.resizeTextForBestFit || text.resizeTextMaxSize != size || text.resizeTextMinSize != size * 2 / 3;
+        if (!outline)
+            outline = node.gameObject.AddComponent<Outline>();
+
+        outline.effectColor = border;
+        outline.effectDistance = distance;
+        text.font = font;
+        text.color = color;
+        text.fontSize = size;
+        text.resizeTextForBestFit = true;
+        text.resizeTextMaxSize = size;
+        text.resizeTextMinSize = size * 2 / 3;
+
+        return changed;
     }
 
     /// <summary>Uses decoded components and installed sprites without reimporting assets.</summary>

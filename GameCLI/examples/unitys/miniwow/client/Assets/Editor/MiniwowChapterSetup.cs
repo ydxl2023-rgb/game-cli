@@ -115,8 +115,9 @@ public static class MiniwowChapterSetup
         container.anchorMax = probability.anchorMax;
         container.pivot = Vector2.up;
         container.sizeDelta = new Vector2(120f, 120f);
-        // Source probability center (111,342); marker top-left (72,-6), both scaled by 1.5.
-        container.anchoredPosition = probability.anchoredPosition + new Vector2(-58.5f, 522f);
+        // Keep the source tick below the level bar on the shortened canvas.
+        container.localScale = new Vector3(.7f, .7f, 1);
+        container.anchoredPosition = probability.anchoredPosition + new Vector2(-40.5f, 455);
         container.SetSiblingIndex(probability.GetSiblingIndex() + 1);
         string[] names = { "SourceCallBackground", "SourceCallCheck" };
         string[] images = { "common_bg_4", "common_icon_4_0" };

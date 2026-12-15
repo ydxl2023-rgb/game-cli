@@ -272,8 +272,7 @@ public sealed class UIFight : UIWidget<VMFight>
 
     /// <summary>Displays the final team overview.</summary>
     /// <param name="report">Calculated local combat result.</param>
-    /// <param name="task">Actual issued task after the accepted settlement.</param>
-    internal void ShowResult(FightReport report, TaskEntity task)
+    internal void ShowResult(FightReport report)
     {
         indicators.Clear();
         int textId = report.won ? Config.Excel.TEXT_FIGHT_WIN : Config.Excel.TEXT_FIGHT_LOSS;
@@ -283,7 +282,7 @@ public sealed class UIFight : UIWidget<VMFight>
         resultUnderlay.SetActive(true);
         overview.SetActive(report.mode != FightMode.Random);
         title.text = string.Empty;
-        passage.ShowOutcome(report, task);
+        passage.ShowOutcome(report);
         for (int i = 0; i < outcomes.Length; i++)
         {
             var actions = report.formation[i].encounters.SelectMany(room => room.rounds)

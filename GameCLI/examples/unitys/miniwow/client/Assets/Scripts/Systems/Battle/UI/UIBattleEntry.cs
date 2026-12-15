@@ -150,6 +150,13 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
     /// <summary>Configuration key of the visible stage.</summary>
     private int displayedStage;
 
+    /// <summary>Original boss list, populated in VM order by SyncScrollRect.</summary>
+    [SerializeField]
+    private ScrollRect stageScroll;
+
+    /// <summary>One reveal after activating the detail page, independent of later list input.</summary>
+    private bool revealStage;
+
     /// <summary>Actual selected region, independent from the available fixed-battle consumers.</summary>
     private int displayedArea;
 
@@ -375,6 +382,7 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
 
         vm.MapVisible = true;
         vm.MapControlsVisible = !visible;
+        revealStage = visible && !stageScroll.isActiveAndEnabled;
         vm.StageVisible = visible;
     }
 
@@ -543,9 +551,42 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
         return Config.Excel.blacksmithMaterialConfig[id].IconPath;
     }
 
-    /// <summary>Preserves the source task text-width relation independently of viewport positioning.</summary>
+    /// <summary>Reveals the selected boss once using the laid-out native row and the current viewport.</summary>
+    private void RevealSelectedStage()
+    {
+        var content = stageScroll.content;
+        if (vm.Stages == null || content.childCount != vm.Stages.Count)
+            return;
+
+        revealStage = false;
+        stageScroll.StopMovement();
+        LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+        var viewport = stageScroll.viewport;
+        float range = content.rect.height - viewport.rect.height;
+        if (range <= 0)
+            return;
+
+        for (int index = 0; index < vm.Stages.Count; index++)
+        {
+            if (vm.Stages[index].stageId != displayedStage)
+                continue;
+
+            var row = (RectTransform)content.GetChild(index);
+            float top = content.InverseTransformPoint(row.TransformPoint(row.rect.max)).y;
+            float bottom = content.InverseTransformPoint(row.TransformPoint(row.rect.min)).y;
+            float offset = Mathf.Clamp(content.anchoredPosition.y, -bottom - viewport.rect.height, -top);
+            stageScroll.verticalNormalizedPosition = 1 - Mathf.Clamp01(offset / range);
+
+            return;
+        }
+    }
+
+    /// <summary>Completes the initial boss reveal and preserves the task text-width relation.</summary>
     private void LateUpdate()
     {
+        if (revealStage && stageScroll.isActiveAndEnabled)
+            RevealSelectedStage();
+
         if (pendingAreaView != 0 && areaBackground.sprite
             && areaBackground.sprite.name == System.IO.Path.GetFileNameWithoutExtension(
                 Config.Excel.exploreAreaConfig[pendingAreaView].MapPath)

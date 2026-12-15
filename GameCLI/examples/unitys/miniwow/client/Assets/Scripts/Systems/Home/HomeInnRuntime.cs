@@ -70,9 +70,6 @@ public sealed class HomeInnRuntime
             int actorId = visit.heroId == home.village.configuration.HeroID
                 ? home.village.configuration.ActorID : Config.Excel.recruitHeroConfig[visit.heroId].ActorID;
             var actor = home.FindActor(actorId);
-            if (!actor)
-                continue;
-
             bool serving = home.village.IsInnServing(visit.heroId);
             bool busy = gathering || home.village.IsDispatched(visit.heroId);
             if (!serving)
@@ -81,7 +78,8 @@ public sealed class HomeInnRuntime
                     || home.village.CaptureHospitalVisits().Any(patient => patient.heroId == visit.heroId
                         && patient.phase != HospitalVisitPhase.Complete);
 
-            if (busy)
+            bool waiting = visit.phase == InnVisitPhase.Waiting;
+            if (!actor || busy || (waiting && visit.waitReason == InnWaitReason.Busy))
             {
                 routes.Remove(visit.heroId);
                 if (view)
@@ -103,14 +101,17 @@ public sealed class HomeInnRuntime
 
                 continue;
             }
-            if (view)
+
+            // A saved queue entry can outlive the scene or a higher-priority hero action.
+            if (view && !waiting)
                 view.Present(visit, actor.position, elapsed);
-            if (visit.phase != InnVisitPhase.GoingToWait && visit.phase != InnVisitPhase.GoingToRest)
+            if (!waiting && visit.phase != InnVisitPhase.GoingToWait && visit.phase != InnVisitPhase.GoingToRest)
                 continue;
 
             if (!routes.TryGetValue(visit.heroId, out var route))
             {
-                var corners = scene.CalculateInnRoute(actor.position, visit.phase == InnVisitPhase.GoingToWait);
+                var corners = scene.CalculateInnRoute(actor.position,
+                    waiting || visit.phase == InnVisitPhase.GoingToWait);
                 if (corners.Length == 0 || !actor.FollowRoute(corners, 1f,
                     Config.Excel.exploreDispatchSettingConfig[1].WorldHeroMoveSpeed))
                     continue;
@@ -126,11 +127,29 @@ public sealed class HomeInnRuntime
                 routes.Add(visit.heroId, route);
             }
 
-            if (actor.phase == ActorPhase.Waiting && (actor.position - route.destination).sqrMagnitude <= .04f)
+            bool reached = actor.phase == ActorPhase.Waiting
+                && (actor.position - route.destination).sqrMagnitude <= .04f;
+            if (waiting)
             {
-                Arrived(visit);
-                routes.Remove(visit.heroId);
+                if (view && reached)
+                    view.Present(visit, actor.position, elapsed);
+                else if (view)
+                    view.Remove(visit.heroId);
+
+                if (!reached && actor.phase == ActorPhase.Waiting)
+                    routes.Remove(visit.heroId);
+
+                continue;
             }
+
+            if (!reached)
+                continue;
+
+            if (visit.phase == InnVisitPhase.GoingToWait)
+                route.phase = InnVisitPhase.Waiting;
+            else
+                routes.Remove(visit.heroId);
+            Arrived(visit);
         }
 
         if (view)
@@ -159,7 +178,7 @@ public sealed class HomeInnRuntime
             return;
 
         var actor = home.FindActor(route.actorId);
-        if (actor)
+        if (actor && (route.phase != InnVisitPhase.Waiting || actor.phase == ActorPhase.Moving))
             actor.FollowRoute(new[] { actor.position });
 
         routes.Remove(heroId);

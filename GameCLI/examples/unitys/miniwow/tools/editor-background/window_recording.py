@@ -28,7 +28,22 @@ def sha(path):
     return digest.hexdigest()
 
 
-def window_state(pid, require_drawable=True):
+def select_window(windows, pid, bound=None):
+    """Only a verified recording can retain its original target through auxiliary Editor dialogs."""
+    if bound is not None:
+        matches=[w for w in windows if w['hwnd']==bound['hwnd'] and w['pid']==pid==bound['pid']]
+        if len(matches)!=1 or matches[0]['clientSize']!=bound['clientSize']:
+            raise RuntimeError('Original Editor window or geometry lost')
+        selected=matches[0]
+        if len(windows)>1:
+            selected=dict(selected, auxiliary=[w['hwnd'] for w in windows if w['hwnd']!=bound['hwnd']])
+        return selected
+    if len(windows)!=1:
+        raise RuntimeError("Window recording requires one visible main Editor window: " + str(windows))
+    return windows[0]
+
+
+def window_state(pid, require_drawable=True, bound=None):
     """Read the unique visible, unowned Editor window without changing focus or layout."""
     native = ctypes.WinDLL("user32", use_last_error=True)
     native.SetProcessDPIAware()
@@ -59,9 +74,7 @@ def window_state(pid, require_drawable=True):
         return True
 
     native.EnumWindows(collect, 0)
-    if len(windows) != 1:
-        raise RuntimeError("Window recording requires one visible main Editor window: " + str(windows))
-    state = windows[0]
+    state = select_window(windows, pid, bound)
     if require_drawable and (state["minimized"] or min(state["clientSize"]) <= 0):
         raise RuntimeError("Editor is minimized or has no drawable client area; no recording started.")
     return state
@@ -163,7 +176,7 @@ class WindowRecording:
         self.stop_requested = None
 
     def start(self):
-        self.initial = window_state(self.pid)
+        self.initial = window_state(self.pid, bound=getattr(self, "previous_window", None))
         width, height = self.initial["clientSize"]
         if self.region is None:
             raise ValueError("A verified game region is required; full-window recording is disabled.")
@@ -236,7 +249,8 @@ class WindowRecording:
     def _observe_geometry(self):
         sample = {"observedUnix": time.time()}
         try:
-            sample["window"] = window_state(self.pid, require_drawable=False)
+            sample["window"] = window_state(self.pid, require_drawable=False,
+                                            bound=self.initial if getattr(self, "retain_target", False) else None)
             if self.game_view is not None and not sample["window"]["minimized"]:
                 sample["gameView"] = game_view_state(self.pid, sample["window"])
         except Exception as error:
@@ -292,7 +306,8 @@ class WindowRecording:
                 # Foreground/title changes and a replacement child HWND do not move the capture.
                 changed = any(sample["window"][key] != previous["window"][key]
                               for key in ("hwnd", "clientSize", "minimized"))
-                if changed or sample.get("gameView") != previous.get("gameView"):
+                if (changed or sample.get("gameView") != previous.get("gameView")
+                        or sample["window"].get("auxiliary") != previous["window"].get("auxiliary")):
                     self._geometry_event("continued", previous, sample,
                                          "Capture bounds and Game View viewport remain valid.")
                 previous = sample

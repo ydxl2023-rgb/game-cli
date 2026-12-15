@@ -8,10 +8,53 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>Maintains only the existing forge confirmation's transaction presentation and binding targets.</summary>
+[InitializeOnLoad]
 public static class MiniwowBlacksmithConfirmationSetup
 {
     /// <summary>Existing noncached confirmation page retained by the transaction system.</summary>
     private const string pagePath = "Assets/Data/Widgets/Blacksmith/UIBlacksmithConfirm.prefab";
+
+    /// <summary>Existing shop with the embedded buyer list.</summary>
+    private const string shopPath = "Assets/Data/Widgets/Blacksmith/UIBlacksmith.prefab";
+
+    /// <summary>Registers the stopped-editor layout request handler.</summary>
+    static MiniwowBlacksmithConfirmationSetup()
+    {
+        EditorApplication.update += Poll;
+    }
+
+    /// <summary>Consumes one explicit preview or hash-guarded layout request outside play mode.</summary>
+    private static void Poll()
+    {
+        const string request = "Library/GameCLI/EquipmentSystem/blacksmith-layout-request.txt";
+        const string result = "Library/GameCLI/EquipmentSystem/blacksmith-layout-result.json";
+        if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling
+            || EditorApplication.isUpdating || !File.Exists(request))
+            return;
+
+        try
+        {
+            string[] command = File.ReadAllText(request).Trim().Split(' ');
+            File.Delete(request);
+            MiniwowAndroidBuildSetup.RequireIdentity();
+            string response;
+            if (command.Length == 1 && command[0] == "preview")
+                response = Preview();
+            else if (command.Length == 3 && command[0] == "apply")
+                response = ApplyLayout(command[1], command[2]);
+            else
+                throw new InvalidDataException("Expected preview or apply with two reviewed hashes.");
+
+            var report = JObject.Parse(response);
+            report["ok"] = true;
+            report["action"] = command[0];
+            File.WriteAllText(result, report.ToString());
+        }
+        catch (Exception error)
+        {
+            File.WriteAllText(result, new JObject { ["ok"] = false, ["error"] = error.ToString() }.ToString());
+        }
+    }
 
     /// <summary>Inspects the affected nodes and metadata without loading editable contents.</summary>
     /// <returns>The current page hash, relevant geometry and binding target names.</returns>
@@ -41,10 +84,47 @@ public static class MiniwowBlacksmithConfirmationSetup
             ["path"] = pagePath,
             ["guid"] = AssetDatabase.AssetPathToGUID(pagePath),
             ["sha256"] = Hash(pagePath),
+            ["shopSha256"] = Hash(shopPath),
             ["affected"] = rows,
             ["newTargets"] = new JArray("ForgeVisible", "SaleVisible"),
             ["newBindings"] = new JArray("popupTitle:SyncText", "forgeVisible:SyncVisible", "saleVisible:SyncVisible")
         }.ToString();
+    }
+
+    /// <summary>Repairs both existing layouts without rebuilding the list or changing metadata targets.</summary>
+    /// <param name="confirmationHash">Reviewed confirmation hash.</param>
+    /// <param name="shopHash">Reviewed shop hash.</param>
+    /// <returns>Persisted hashes and confirmation details.</returns>
+    public static string ApplyLayout(string confirmationHash, string shopHash)
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        if (EditorApplication.isPlayingOrWillChangePlaymode || Hash(pagePath) != confirmationHash
+            || Hash(shopPath) != shopHash)
+            throw new InvalidOperationException("Stopped editor and both reviewed prefab hashes required.");
+
+        var shop = PrefabUtility.LoadPrefabContents(shopPath);
+        try
+        {
+            var confirmation = PrefabUtility.LoadPrefabContents(pagePath);
+            try
+            {
+                StyleDeal(shop.GetComponentsInChildren<RectTransform>(true).Single(node => node.name == "DealPanel"));
+                StyleConfirmation(confirmation);
+                if (!PrefabUtility.SaveAsPrefabAsset(confirmation, pagePath)
+                    || !PrefabUtility.SaveAsPrefabAsset(shop, shopPath))
+                    throw new InvalidOperationException("Failed to persist blacksmith layouts.");
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(confirmation);
+            }
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(shop);
+        }
+
+        return Preview();
     }
 
     /// <summary>Applies only the reviewed confirmation changes while retaining every original resource and control.</summary>
@@ -108,6 +188,88 @@ public static class MiniwowBlacksmithConfirmationSetup
         label.verticalOverflow = VerticalWrapMode.Truncate;
         forge.gameObject.SetActive(true);
         sale.gameObject.SetActive(false);
+        StyleConfirmation(root);
+    }
+
+    /// <summary>Stores the two original result centers and styles the shared forge and sale controls.</summary>
+    /// <param name="root">Confirmation page contents.</param>
+    private static void StyleConfirmation(GameObject root)
+    {
+        var nodes = root.GetComponentsInChildren<RectTransform>(true).ToDictionary(node => node.name);
+        var fields = new SerializedObject(root.GetComponent<UIBlacksmithConfirm>());
+        var parts = fields.FindProperty("resultParts");
+        string[] names = { "ResultFrame", "EquipmentIcon", "Title" };
+        parts.arraySize = names.Length;
+        for (int index = 0; index < names.Length; index++)
+            parts.GetArrayElementAtIndex(index).objectReferenceValue = nodes[names[index]];
+        var frame = nodes["ResultFrame"];
+        var panel = nodes["Panel"];
+        fields.FindProperty("resultCenters").vector2Value = new Vector2(
+            frame.anchoredPosition.x + frame.rect.center.x, panel.anchoredPosition.x + panel.rect.center.x);
+        fields.ApplyModifiedPropertiesWithoutUndo();
+
+        var title = nodes["PopupTitle"];
+        title.anchoredPosition = new Vector2(title.anchoredPosition.x, panel.anchoredPosition.y - 1.5f);
+        Caption(title, 54, 0xffd900, 0x000000);
+        var maximum = nodes["MaximumClick"].GetComponent<Image>();
+        maximum.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(
+            "Assets/Data/Widgets/Shop/Resources/Images/Common/common_button_11.png");
+        if (!maximum.sprite || maximum.sprite.border == Vector4.zero)
+            throw new InvalidOperationException("Missing original sliced MaxButton.");
+        maximum.type = Image.Type.Sliced;
+        nodes["MaximumLabel"].anchoredPosition = new Vector2(0, 7.5f);
+        Caption(nodes["MaximumLabel"], 39, 0xfdf1d0, 0x59381d);
+        nodes["ConfirmText"].sizeDelta = new Vector2(315, 93);
+        Caption(nodes["ConfirmText"], 69, 0xffffff, 0x9d530b);
+        if (nodes.TryGetValue("SupplyConfirmName", out var buy))
+        {
+            Caption(buy, 48, 0xffffff, 0x9d530b);
+            Caption(nodes["SupplyCancelName"], 48, 0xffffff, 0x0a4a7c);
+        }
+    }
+
+    /// <summary>Restores the source popup, affix selector and stock action styles at the native 1.5 scale.</summary>
+    /// <param name="panel">Existing buyer popup.</param>
+    internal static void StyleDeal(RectTransform panel)
+    {
+        var nodes = panel.GetComponentsInChildren<Text>(true).ToDictionary(label => label.name, label => label.rectTransform);
+        var header = nodes["DealHeader"];
+        header.anchoredPosition = new Vector2(header.anchoredPosition.x, -38.25f);
+        Caption(header, 54, 0xffd900, 0x000000);
+        Caption(nodes["DealBuyer"], 45, 0xfff8e5, 0x261a0d);
+        Caption(nodes["DealPower"], 48, 0xfedc3e, 0x261a0d);
+        Caption(nodes["DealBare"], 58, 0xfff8e5, 0x261a0d);
+        Caption(nodes["ExchangeCaption"], 38, 0xffffff, 0x4d6c08);
+        Caption(nodes["DealOptionName"], 33, 0x602706, 0xc4a16f);
+        Caption(nodes["DealSelected"], 33, 0x602706);
+        Caption(nodes["ToggleHint"], 30, 0x602706);
+        Caption(nodes["JumpCaption"], 60, 0x216101, 0xba9b78);
+        Caption(nodes["EmptyHint"], 45, 0x684f33, 0xd1ba8d);
+    }
+
+    /// <summary>Uses the source Kai face and matches the caption stroke to the actual button skin.</summary>
+    /// <param name="node">Existing text rectangle.</param>
+    /// <param name="size">Maximum native font size.</param>
+    /// <param name="color">RGB foreground.</param>
+    /// <param name="stroke">Optional RGB outline.</param>
+    private static void Caption(RectTransform node, int size, int color, int stroke = -1)
+    {
+        var text = node.GetComponent<Text>();
+        text.font = AssetDatabase.LoadAssetAtPath<Font>("Assets/Data/Widgets/Common/Fonts/hanyijingkai.ttf");
+        if (!text.font)
+            throw new InvalidOperationException("Missing HanYiJingKai.");
+        text.fontSize = size;
+        text.resizeTextForBestFit = true;
+        text.resizeTextMinSize = size * 2 / 3;
+        text.resizeTextMaxSize = size;
+        text.color = new Color32((byte)(color >> 16), (byte)(color >> 8), (byte)color, 255);
+        if (stroke < 0)
+            return;
+
+        if (!node.TryGetComponent<Outline>(out var outline))
+            outline = node.gameObject.AddComponent<Outline>();
+        outline.effectColor = new Color32((byte)(stroke >> 16), (byte)(stroke >> 8), (byte)stroke, 255);
+        outline.effectDistance = new Vector2(3, -3);
     }
 
     /// <summary>Creates a transparent full-page state target without shifting any existing anchored child.</summary>

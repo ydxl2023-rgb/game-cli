@@ -1,5 +1,13 @@
 # 成长试炼 UI 机制、输入和资源
 
+## 2026-12-15 试炼页宝箱和底板校正
+
+旧辅助录像 `071511-5a02107a` 第一段 F368（15.340 秒）中，宝箱遮住积分刻度和日期，倒计时为浅黄字压白底。核对本地 Activity、Common 的 FUI 哈希与 `original.json` 一致。原作 `UITaskActivityView.OnInitialize` 绑定 `ScoreBoxBtn` 与 `Time`，`RefreshScoreProgress` 切换普通和可领态，`RefreshTime` 刷新文本。产品保留 `UIGrowthTrial.RefreshScore` 和现有时间绑定。
+
+原版坐标中，积分条横向范围为 40～565，按钮左边为 569。原 `ScoreBox.n22` 和 `n15` 同时包含 0.5 倍缩放和水平镜像。此前制作器用负单位缩放覆盖原比例，图像从左上角向左展开。现用右上轴心和负半倍横向缩放，左边界保持 569，右边界为 711。普通、可领两态的下边界分别为 618、630，日期按钮起点为 634。换算到产品坐标仍统一乘 1.5。倒计时底板 `TaskActivityPage.n7` 与积分底板 `ScoreBox.n16` 使用原黑色和 0.5、0.7 透明度。
+
+制作沿用 development 的 `ShopVisualRepair.Apply` 所用 `PrefabUtility.LoadPrefabContents`、`SaveAsPrefabAsset` 和 `finally` 卸载机制。源码漂移检查显示 `stale`，已重读该参考方法，未刷新共享基线。产品在现有 `GrowthTrialSetup` 加入 `header-dry-run` 与 `header-apply` 两个请求值，仍从 `client/Library/GrowthTrial.request` 读取，检查同目录 `GrowthTrial.json` 的 `ok`、`mode` 和 `images=4`。仅处理现有页面这四个图层，沿用原点击区域、资源和绑定。常规整页制作也使用相同换算。静态尺寸检查不能替代运行验收，需核对两个宝箱状态及倒计时实拍。
+
 ## 版本和来源
 
 原包版本以研究目录 DefaultPackage_106.202611191278.bytes 为准。开发输入 [original.json](original.json) 由 [layout.py](layout.py) 调用既有 decode_ui 与 opening.audit_original_ui，从 Activity、Common 等原包解出控件、控制器、覆盖、坐标、列表、文字和九宫格。Activity FUI 的 SHA256 为 d963b8f9b829adea96da0b20e0eadbee7e8f9752d24f323b3cea6308a52ee4c5。TaskActivityPage 为 g8lmuvcn/xgzxf，TaskCom 为 xgzx19，ActivityScorePage 为 ic9l1d，ActivityScoreRewardCell 为 ic9l1f。21 个直接涉及的组件均未读到自定义过渡。按钮输入、定时刷新、飞行和特效另有实际代码。
