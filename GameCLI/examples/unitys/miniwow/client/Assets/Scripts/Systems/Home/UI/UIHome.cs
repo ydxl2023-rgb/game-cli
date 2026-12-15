@@ -95,6 +95,14 @@ public sealed class UIHome : UIWidget<VMHome>
     [SerializeField]
     private GameObject dailyDot;
 
+    /// <summary>Claim notification on the live sign activity entry.</summary>
+    [SerializeField]
+    private GameObject sevenDaySignRedDot;
+
+    /// <summary>Rebinds to the actual visible activity list position.</summary>
+    [SerializeField]
+    private TaskGuideTarget sevenDaySignTarget;
+
     /// <summary>Actual hit targets sharing the historical first function slot.</summary>
     [SerializeField]
     private TaskGuideTarget dailyTarget;
@@ -150,6 +158,13 @@ public sealed class UIHome : UIWidget<VMHome>
     /// <summary>Home-owned world reward scatter, independent of opening story lifetime.</summary>
     [SerializeField]
     private HomeRewardView rewards;
+
+    /// <summary>Projects the original sign activity red dot from current eligibility.</summary>
+    /// <param name="visible">Whether at least one eligible day is unclaimed.</param>
+    public void ShowSevenDaySignDot(bool visible)
+    {
+        sevenDaySignRedDot.SetActive(visible);
+    }
 
     /// <summary>Updates the daily notification without changing access.</summary>
     /// <param name="visible">Any currently claimable row or stage.</param>
@@ -316,6 +331,10 @@ public sealed class UIHome : UIWidget<VMHome>
             if (entry.group == nameof(HomeEntryGroup.Activity))
             {
                 presentation.Position = new Vector2((activityIndex % 3) * 132, -(activityIndex / 3) * 142);
+                if (entry.route == HomeEntryRoute.SevenDayLogin)
+                    sevenDaySignTarget.BindKey(entry.visible && entry.unlocked
+                        ? "Main/MainPage/ActivityButtonListCom/Activities/" + activityIndex
+                        : string.Empty);
                 if (entry.visible)
                     activityIndex++;
             }

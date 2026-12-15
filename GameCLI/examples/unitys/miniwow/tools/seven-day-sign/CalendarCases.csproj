@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="CalendarCases.cs" />
+    <Compile Include="../../client/Assets/Scripts/Systems/SevenDaySign/SevenDaySignSave.cs" />
+    <Compile Include="../../client/Assets/Scripts/Config/common/Excel.cs" />
+    <Compile Include="../../client/Assets/Scripts/Config/client/SevenDaySignDayConfig.cs" />
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>../../client/Library/PackageCache/com.unity.nuget.newtonsoft-json@3.2.1/Runtime/Newtonsoft.Json.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

@@ -19,6 +19,7 @@ public sealed class FirstRechargeSystem : RuntimeSystem
         Subscribe<HomeSessionClosing>(OnHomeClosing);
         Subscribe<TaskClaimed>(OnTaskClaimed);
         Subscribe<ReqFeatureUnlockClose>(OnFeatureClosed);
+        Subscribe<SevenDaySignClosed>(OnSignClosed);
         Subscribe<HomeEntryRequested>(OnEntry);
         Subscribe<ReqFirstRechargeClose>(OnClose);
         Subscribe<ReqFirstRechargePay>(OnPay);
@@ -61,6 +62,14 @@ public sealed class FirstRechargeSystem : RuntimeSystem
     /// <summary>Continues the automatic popup queue after feature dismissal.</summary>
     /// <param name="message">Announcement dismissal.</param>
     private void OnFeatureClosed(ReqFeatureUnlockClose message)
+    {
+        if (IsOpen())
+            ShowPopup();
+    }
+
+    /// <summary>Resumes the source popup order after the preceding sign page.</summary>
+    /// <param name="message">The sign page has returned input to Home.</param>
+    private void OnSignClosed(SevenDaySignClosed message)
     {
         if (IsOpen())
             ShowPopup();
@@ -119,7 +128,8 @@ public sealed class FirstRechargeSystem : RuntimeSystem
     private void ShowPopup()
     {
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        if (home && home.IsInitialized() && home.village.CanShowFirstRecharge())
+        if (home && home.IsInitialized() && home.village.CanShowFirstRecharge()
+            && !home.village.CanShowSevenDaySign() && !UISystem.GetSingleton().TryGetWidget<UISevenDaySign>(out _))
             Open(false);
     }
 

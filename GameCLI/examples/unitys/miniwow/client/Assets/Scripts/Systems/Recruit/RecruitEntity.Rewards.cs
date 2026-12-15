@@ -11,26 +11,8 @@ public sealed partial class RecruitEntity
     /// <param name="taskId">Task receipt committed by the caller with the complete batch.</param>
     public static void ActivateReward(HomeVillageSave next, Config.RecruitResult result, long amount, int taskId)
     {
-        if (amount <= 0 || result.AutoUseItemID <= 0 || result.ChipID <= 0 || result.DuplicateFragments <= 0
-            || !Config.Excel.recruitHeroConfig.ContainsKey(result.ID)
-            || !Config.Excel.blacksmithHeroConfig.ContainsKey(result.ID))
-            throw new InvalidOperationException("Hero activation reward configuration is incomplete.");
-
-        bool owned = next.heroId == result.ID || next.recruit.heroes.Contains(result.ID);
-        long duplicates = amount - (owned ? 0 : 1);
-        long fragments = checked(duplicates * result.DuplicateFragments);
-        next.items.TryGetValue(result.ChipID, out long pieces);
-        next.items[result.ChipID] = checked(pieces + fragments);
-        if (!owned)
-            next.recruit.heroes.Add(result.ID);
-
-        next.recruit.pendingRewards.Add(new HeroRewardReceipt {
-            taskId = taskId,
-            itemId = result.AutoUseItemID,
-            heroId = result.ID,
-            newHero = !owned,
-            fragments = fragments
-        });
+        ActivateHero(next, result.ID, result.AutoUseItemID, amount, result.ChipID, result.DuplicateFragments,
+            taskId, string.Empty);
     }
 
     /// <summary>Acknowledges the matching paid-call result inside the village candidate.</summary>
@@ -93,4 +75,48 @@ public sealed partial class RecruitEntity
         return true;
     }
 
+    /// <summary>Resolves sign-in activation independently of the recruitable draw pool.</summary>
+    /// <param name="next">Detached village candidate.</param>
+    /// <param name="row">Original item effect and day identity.</param>
+    internal static void ActivateSignReward(HomeVillageSave next, Config.SevenDaySignDay row)
+    {
+        var hero = Config.Excel.heroGrowthConfig[row.HeroID];
+        ActivateHero(next, hero.ID, row.ItemID, row.ItemNum, hero.ChipID, hero.TranslateChip,
+            0, "SevenDaySign/" + row.NeedDay);
+    }
+
+    /// <summary>Applies ownership and duplicate fragments before queuing the actual result.</summary>
+    /// <param name="next">Detached village candidate.</param>
+    /// <param name="heroId">Hero to activate.</param>
+    /// <param name="itemId">Original automatic item.</param>
+    /// <param name="amount">Units deposited together.</param>
+    /// <param name="chipId">Hero-specific fragment.</param>
+    /// <param name="duplicateFragments">Conversion rate per duplicate.</param>
+    /// <param name="taskId">Source task or zero for an activity.</param>
+    /// <param name="receipt">Stable presentation identity outside the chapter task ledger.</param>
+    private static void ActivateHero(HomeVillageSave next, int heroId, int itemId, long amount, int chipId,
+        int duplicateFragments, int taskId, string receipt)
+    {
+        if (amount <= 0 || itemId <= 0 || chipId <= 0 || duplicateFragments <= 0
+            || !Config.Excel.recruitHeroConfig.ContainsKey(heroId)
+            || !Config.Excel.blacksmithHeroConfig.ContainsKey(heroId))
+            throw new InvalidOperationException("Hero activation reward configuration is incomplete.");
+
+        bool owned = next.heroId == heroId || next.recruit.heroes.Contains(heroId);
+        long duplicates = amount - (owned ? 0 : 1);
+        long fragments = checked(duplicates * duplicateFragments);
+        next.items.TryGetValue(chipId, out long pieces);
+        next.items[chipId] = checked(pieces + fragments);
+        if (!owned)
+            next.recruit.heroes.Add(heroId);
+
+        next.recruit.pendingRewards.Add(new HeroRewardReceipt {
+            taskId = taskId,
+            callReceipt = receipt,
+            itemId = itemId,
+            heroId = heroId,
+            newHero = !owned,
+            fragments = fragments
+        });
+    }
 }

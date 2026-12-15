@@ -9964,6 +9964,21 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext355620 = 56412015;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-17001018-Context-3557-2-0
+        /// 七日签到
+        /// </summary>
+        public const int LGCommonTextContext355720 = 1610232934;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18000302-Context-3559-2-0
+        /// 明日可领取
+        /// </summary>
+        public const int LGCommonTextContext355920 = 1060867486;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18000303-Context-3560-2-0
+        /// 奖励已全部领取
+        /// </summary>
+        public const int LGCommonTextContext356020 = 2024152935;
+        /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1250101-Description-3-7-0
         /// 随机对一名敌人造成攻击*&lt;color=#206100&gt;100%&lt;/color&gt;的伤害，自身每拥有一层&lt;color=#206100&gt; &lt;a href=Buff_9&gt;坚固&lt;/a&gt; &lt;/color&gt;，该技能伤害提高&lt;color=#206100&gt;8%&lt;/color&gt;，冷却3回合
         /// </summary>
@@ -16344,11 +16359,6 @@ namespace Config
         /// {0}个章节任务后解锁
         /// </summary>
         public const int LGTaskDescription116030 = 579809684;
-        /// <summary>
-        /// LG-TaskConfig-Task-70004-Name-1163-2-0
-        /// 七日签到
-        /// </summary>
-        public const int LGTaskName116320 = 1027538014;
         /// <summary>
         /// LG-TaskConfig-Task-70005-Name-1164-2-0
         /// 成长试炼

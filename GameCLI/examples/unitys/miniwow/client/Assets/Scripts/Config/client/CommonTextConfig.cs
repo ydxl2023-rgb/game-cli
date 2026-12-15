@@ -3560,6 +3560,11 @@ namespace Config
         public const int TEXT_DAILY_TIME = 18000201;
         public const int TEXT_DAILY_SCORE = 18000202;
         public const int TEXT_DAILY_SCORE_DESC = 18000203;
+        public const int TEXT_SEVEN_DAY_SIGN_FEATURE = 17001018;
+        public const int TEXT_SEVEN_DAY_SIGN_DAY = 18000301;
+        public const int TEXT_SEVEN_DAY_SIGN_WAIT = 18000302;
+        public const int TEXT_SEVEN_DAY_SIGN_COMPLETE = 18000303;
+        public const int TEXT_SEVEN_DAY_SIGN_GET = 18000304;
         /// <summary>
         /// config CommonTextConfig table
         /// </summary>

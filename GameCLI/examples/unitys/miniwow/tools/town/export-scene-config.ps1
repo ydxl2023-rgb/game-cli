@@ -16,6 +16,7 @@ Copy-Item -LiteralPath "$root/config/propScene.xlsx" -Destination "$inputDirecto
 Copy-Item -LiteralPath "$root/config/propActor.xlsx" -Destination "$inputDirectory/propActor.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propFunctionSystem.xlsx" -Destination "$inputDirectory/propFunctionSystem.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propCommonText.xlsx" -Destination "$inputDirectory/propCommonText.xlsx" -Force
+Copy-Item -LiteralPath "$root/config/propSevenDaySign.xlsx" -Destination "$inputDirectory/propSevenDaySign.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propDaily.xlsx" -Destination "$inputDirectory/propDaily.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propTask.xlsx" -Destination "$inputDirectory/propTask.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propHomeBuilding.xlsx" -Destination "$inputDirectory/propHomeBuilding.xlsx" -Force
@@ -84,7 +85,7 @@ foreach ($file in @('client/SceneConfig.cs', 'client/ActorConfig.cs', 'client/Fu
     Copy-Item -LiteralPath "$outputDirectory/csharp/$file" -Destination $target -Force
 }
 $destination = "$root/client/Assets/Data/Jsons/Excels"
-foreach ($name in @('DailyPool', 'DailyStage', 'DailySetting', 'FirstRecharge', 'FirstRechargeSetting', 'HeroGrowth', 'HeroStat', 'HeroLevel', 'HeroStar', 'HeroSkillMap', 'HeroAbility', 'HeroGrowthSetting', 'HeroDescriptionLink', 'HeroResource', 'RecruitCallLevel', 'RecruitCallPool', 'RecruitCallQuality', 'RecruitCallSetting', 'RecruitStep', 'RecruitDialogue', 'RecruitHero', 'RecruitResult', 'BattleEntry', 'FightLane', 'FightRule', 'FightWave', 'FightModel', 'FightPlay', 'HomeSettlement', 'HomeFeature', 'ExploreRandomEvent', 'ExploreSearch', 'ExploreLevel', 'ExploreHornSetting', 'ExploreArea', 'ExploreStage', 'HomeGraveyardSetting', 'HomeTaxSetting', 'IdleProduction', 'IdleSetting', 'HomeBuildingFormula', 'FightSkill', 'FightSkillEffect', 'FightBuff', 'FightModelSkill', 'FightBuffPlay', 'FightBuffShow', 'FightSettlement', 'FightFailureTip', 'FightProjectile')) {
+foreach ($name in @('SevenDaySignDay', 'SevenDaySignSetting', 'DailyPool', 'DailyStage', 'DailySetting', 'FirstRecharge', 'FirstRechargeSetting', 'HeroGrowth', 'HeroStat', 'HeroLevel', 'HeroStar', 'HeroSkillMap', 'HeroAbility', 'HeroGrowthSetting', 'HeroDescriptionLink', 'HeroResource', 'RecruitCallLevel', 'RecruitCallPool', 'RecruitCallQuality', 'RecruitCallSetting', 'RecruitStep', 'RecruitDialogue', 'RecruitHero', 'RecruitResult', 'BattleEntry', 'FightLane', 'FightRule', 'FightWave', 'FightModel', 'FightPlay', 'HomeSettlement', 'HomeFeature', 'ExploreRandomEvent', 'ExploreSearch', 'ExploreLevel', 'ExploreHornSetting', 'ExploreArea', 'ExploreStage', 'HomeGraveyardSetting', 'HomeTaxSetting', 'IdleProduction', 'IdleSetting', 'HomeBuildingFormula', 'FightSkill', 'FightSkillEffect', 'FightBuff', 'FightModelSkill', 'FightBuffPlay', 'FightBuffShow', 'FightSettlement', 'FightFailureTip', 'FightProjectile')) {
     Copy-Item -LiteralPath "$outputDirectory/csharp/client/${name}Config.cs" -Destination "$root/client/Assets/Scripts/Config/client/${name}Config.cs" -Force
     Copy-Item -LiteralPath "$outputDirectory/json/${name}Config.bytes" -Destination "$destination/${name}Config.bytes" -Force
 }

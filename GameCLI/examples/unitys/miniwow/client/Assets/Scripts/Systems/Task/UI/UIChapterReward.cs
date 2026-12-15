@@ -21,11 +21,17 @@ public class UIChapterReward : UIWidget<VMChapterReward>
     [SerializeField]
     private ScrollRect list;
 
+    /// <summary>Routes the single bound click to the owner of the committed grant.</summary>
+    private ButtonClick dismiss;
+
+    /// <summary>Optional owner of the sign reward detail branches.</summary>
+    private UISevenDaySign signPage;
+
     /// <summary>Restores the exact parent before the page is released.</summary>
     /// <param name="complete">Framework close continuation.</param>
     public override void Close(System.Action complete)
     {
-        backdrop.Release();
+        ReleasePresentation();
 
         base.Close(complete);
     }
@@ -33,7 +39,7 @@ public class UIChapterReward : UIWidget<VMChapterReward>
     /// <summary>Releases the screenshot on immediate close as well as animated dismissal.</summary>
     public override void Deactive()
     {
-        backdrop.Release();
+        ReleasePresentation();
 
         base.Deactive();
     }
@@ -75,8 +81,35 @@ public class UIChapterReward : UIWidget<VMChapterReward>
         foreach (var reward in rewards)
             rows.Add(UIChapterTaskReward.Create(reward.Key, reward.Value));
 
-        vm.CloseClick = Send<ReqDailyRewardClose>;
+        dismiss = Send<ReqDailyRewardClose>;
 
+        ResizeList(rows.Count);
+        vm.Rewards = rows;
+
+        return true;
+    }
+
+    /// <summary>Shows the ordered sign batch without merging repeated item identities.</summary>
+    /// <param name="rewards">Actual committed drops in response order.</param>
+    /// <param name="previous">Page restored when this popup closes.</param>
+    /// <returns>Whether the borrowed canvas and display rows are ready.</returns>
+    public bool ShowSevenDaySign(IReadOnlyList<SevenDaySignReward> rewards, UISevenDaySign previous)
+    {
+        if (!vm || rewards.Count == 0 || !backdrop.Capture(previous))
+            return false;
+
+        var rows = new VList<VMChapterTaskReward>();
+        signPage = previous;
+        foreach (var reward in rewards)
+        {
+            var row = UIChapterTaskReward.Create(reward.itemId, reward.itemNum);
+            row.InspectVisible = true;
+            row.InspectClick = button => signPage && backdrop.IsReady()
+                && signPage.InspectReward(transform, reward.itemId, button);
+            rows.Add(row);
+        }
+
+        dismiss = Send<ReqSevenDaySignRewardClose>;
         ResizeList(rows.Count);
         vm.Rewards = rows;
 
@@ -87,7 +120,8 @@ public class UIChapterReward : UIWidget<VMChapterReward>
     /// <returns>Whether the control was bound.</returns>
     protected override bool Bind()
     {
-        vm.CloseClick = Send<ReqChapterRewardClose>;
+        dismiss = Send<ReqChapterRewardClose>;
+        vm.CloseClick = button => dismiss(button);
 
         return true;
     }
@@ -107,6 +141,18 @@ public class UIChapterReward : UIWidget<VMChapterReward>
         vm.Rewards = rows;
 
         return true;
+    }
+
+    /// <summary>Returns the borrowed sign detail branches before re-enabling the previous canvas.</summary>
+    private void ReleasePresentation()
+    {
+        if (signPage)
+        {
+            signPage.RestoreRewardDetails();
+            signPage = null;
+        }
+
+        backdrop.Release();
     }
 
     /// <summary>Applies the original list bounds and returns scrolling to the first reward.</summary>

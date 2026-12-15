@@ -85,6 +85,7 @@ public sealed class RecruitSystem : RuntimeSystem
         Subscribe<TaskChanged>(OnTaskChanged);
         Subscribe<TaskClaimed>(OnTaskClaimed);
         Subscribe<ChapterRewardDismissed>(OnChapterRewardDismissed);
+        Subscribe<SevenDaySignRewardDismissed>(OnSevenDaySignRewardDismissed);
         Subscribe<ReqRecruitCloseHeroReward>(OnHeroRewardClose);
 
         return InstallRecruit();
@@ -801,6 +802,13 @@ public sealed class RecruitSystem : RuntimeSystem
     {
         if (message.result == TaskClaimResult.Claimed && !message.fromChapter)
             ShowHeroReward();
+    }
+
+    /// <summary>Resumes committed hero feedback after the sign-in bundle closes.</summary>
+    /// <param name="message">Dismissal of the activity reward page.</param>
+    private void OnSevenDaySignRewardDismissed(SevenDaySignRewardDismissed message)
+    {
+        ShowHeroReward();
     }
 
     /// <summary>Resumes committed hero feedback after the chapter bundle closes.</summary>

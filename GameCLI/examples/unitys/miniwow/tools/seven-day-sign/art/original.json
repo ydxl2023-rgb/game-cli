@@ -1,0 +1,4507 @@
+{
+  "packages": {
+    "Activity": {
+      "path": "extracted-resources\\assets\\data\\ui\\atlas\\activity\\activity_fui.bytes",
+      "sha256": "d963b8f9b829adea96da0b20e0eadbee7e8f9752d24f323b3cea6308a52ee4c5"
+    },
+    "Common": {
+      "path": "extracted-resources\\assets\\data\\ui\\atlas\\common\\common_fui.bytes",
+      "sha256": "0224d5e27c5834aa0f0c72c6d5aeb031e75a800137bfc93734bae16229838202"
+    },
+    "Main": {
+      "path": "extracted-resources\\assets\\data\\ui\\atlas\\main\\main_fui.bytes",
+      "sha256": "af11117d9e7d9e92566ae7724989bba9e5c92fed569cbd751dd3026526c6cf5d"
+    },
+    "CommonIcon": {
+      "path": "extracted-resources\\assets\\data\\ui\\atlas\\commonicon\\commonicon_fui.bytes",
+      "sha256": "dc7e3a8f552482bea6985151c909cc7ace122b236fa511c0fd5e4273190cb83e"
+    },
+    "FunctionIcon": {
+      "path": "extracted-resources\\assets\\data\\ui\\atlas\\functionicon\\functionicon_fui.bytes",
+      "sha256": "d0d412eebf7c7a9656a798667361de784d2b0039579974713dbc3bff60244bc6"
+    }
+  },
+  "components": {
+    "SevenDayMiddleCom": {
+      "package": "g8lmuvcn",
+      "id": "m407b",
+      "name": "SevenDayMiddleCom",
+      "width": 139,
+      "height": 189,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 0,
+          "source": "m4075",
+          "package": "g8lmuvcn",
+          "id": "n9_m407",
+          "name": "n9",
+          "x": 0,
+          "y": 0,
+          "sourceName": "sevenday_bg_4",
+          "sourceSize": [
+            139,
+            189
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 1,
+              "pages": [
+                "0"
+              ]
+            },
+            {
+              "kind": 3,
+              "controller": 0
+            }
+          ],
+          "look": {
+            "3": {
+              "alpha": 0.699999988079071,
+              "rotation": 0.0,
+              "gray": 0,
+              "touchable": 0
+            }
+          }
+        },
+        {
+          "kind": 0,
+          "source": "m4076",
+          "package": "g8lmuvcn",
+          "id": "n12_m407",
+          "name": "n12",
+          "x": 0,
+          "y": 0,
+          "sourceName": "sevenday_bg_5",
+          "sourceSize": [
+            139,
+            189
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 1,
+              "pages": [
+                "1"
+              ]
+            },
+            {
+              "kind": 3,
+              "controller": 0
+            }
+          ],
+          "look": {
+            "3": {
+              "alpha": 0.699999988079071,
+              "rotation": 0.0,
+              "gray": 0,
+              "touchable": 0
+            }
+          }
+        },
+        {
+          "kind": 9,
+          "source": "lhvtbk33wt",
+          "package": "g1d8o2bx",
+          "id": "n10_m407",
+          "name": "Item",
+          "x": 22,
+          "y": 32,
+          "sourceName": "CommonItem",
+          "sourceSize": [
+            154,
+            157
+          ],
+          "scale": [
+            0.6000000238418579,
+            0.6000000238418579
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 2,
+              "pages": [
+                "0"
+              ]
+            },
+            {
+              "kind": 3,
+              "controller": 0
+            }
+          ],
+          "overrides": [],
+          "look": {
+            "3": {
+              "alpha": 0.699999988079071,
+              "rotation": 0.0,
+              "gray": 0,
+              "touchable": 1
+            }
+          }
+        },
+        {
+          "kind": 9,
+          "source": "p6hibk348j",
+          "package": "g1d8o2bx",
+          "id": "n15_m407",
+          "name": "HeroHead",
+          "x": 16,
+          "y": 27,
+          "sourceName": "HeroHead",
+          "sourceSize": [
+            160,
+            160
+          ],
+          "scale": [
+            0.6499999761581421,
+            0.6499999761581421
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 2,
+              "pages": [
+                "1"
+              ]
+            },
+            {
+              "kind": 3,
+              "controller": 0
+            }
+          ],
+          "overrides": [],
+          "look": {
+            "3": {
+              "alpha": 0.699999988079071,
+              "rotation": 0.0,
+              "gray": 0,
+              "touchable": 1
+            }
+          }
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g8lmuvcn",
+          "id": "n11_m407",
+          "name": "Time",
+          "x": 41,
+          "y": 146,
+          "size": [
+            54,
+            29
+          ],
+          "pivot": [
+            0.5,
+            0.0,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 20,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                106,
+                74,
+                39,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": [
+            {
+              "kind": 3,
+              "controller": 0
+            }
+          ],
+          "look": {
+            "3": {
+              "alpha": 0.699999988079071,
+              "rotation": 0.0,
+              "gray": 0,
+              "touchable": 0
+            }
+          }
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g8lmuvcn",
+          "id": "n16_mm2s",
+          "name": "GetBtn",
+          "x": 0,
+          "y": 0,
+          "size": [
+            139,
+            189
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": null,
+            "align": 0,
+            "vertical": 0,
+            "fill": 0,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 0,
+          "source": "m4078",
+          "package": "g8lmuvcn",
+          "id": "n14_m407",
+          "name": "n14",
+          "x": 0,
+          "y": 0,
+          "sourceName": "sevenday_bg_7",
+          "sourceSize": [
+            139,
+            189
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 0,
+          "source": "tapbbk34ae",
+          "package": "g1d8o2bx",
+          "id": "n13_m407",
+          "name": "n13",
+          "x": 45,
+          "y": 59,
+          "sourceName": "common_icon_4_0",
+          "sourceSize": [
+            47,
+            39
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 3,
+          "source": null,
+          "package": "g8lmuvcn",
+          "id": "n17_958s",
+          "name": "Effect",
+          "x": 68,
+          "y": 93,
+          "size": [
+            2,
+            2
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        }
+      ],
+      "controllers": [
+        {
+          "name": "State",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              "未领取"
+            ],
+            [
+              "1",
+              "可领取"
+            ],
+            [
+              "2",
+              "已领取"
+            ],
+            [
+              "3",
+              "未解锁"
+            ]
+          ]
+        },
+        {
+          "name": "Type",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              "普通"
+            ],
+            [
+              "1",
+              "高级"
+            ]
+          ]
+        },
+        {
+          "name": "ItemType",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              "道具"
+            ],
+            [
+              "1",
+              "英雄"
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    "SevenDayBigCom": {
+      "package": "g8lmuvcn",
+      "id": "m407c",
+      "name": "SevenDayBigCom",
+      "width": 153,
+      "height": 391,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 0,
+          "source": "m4077",
+          "package": "g8lmuvcn",
+          "id": "n13_m407",
+          "name": "n13",
+          "x": 0,
+          "y": 0,
+          "sourceName": "sevenday_bg_6",
+          "sourceSize": [
+            153,
+            391
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 3,
+              "controller": 0
+            }
+          ],
+          "look": {
+            "3": {
+              "alpha": 0.699999988079071,
+              "rotation": 0.0,
+              "gray": 0,
+              "touchable": 0
+            }
+          }
+        },
+        {
+          "kind": 9,
+          "source": "lhvtbk33wt",
+          "package": "g1d8o2bx",
+          "id": "n22_ixpt",
+          "name": "Item",
+          "x": 23,
+          "y": 128,
+          "sourceName": "CommonItem",
+          "sourceSize": [
+            154,
+            157
+          ],
+          "scale": [
+            0.699999988079071,
+            0.699999988079071
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 1,
+              "pages": [
+                "1"
+              ]
+            },
+            {
+              "kind": 3,
+              "controller": 0
+            }
+          ],
+          "overrides": [],
+          "look": {
+            "3": {
+              "alpha": 0.699999988079071,
+              "rotation": 0.0,
+              "gray": 0,
+              "touchable": 1
+            }
+          }
+        },
+        {
+          "kind": 9,
+          "source": "p6hibk348j",
+          "package": "g1d8o2bx",
+          "id": "n18_mm2s",
+          "name": "HeroHead",
+          "x": 12,
+          "y": 119,
+          "sourceName": "HeroHead",
+          "sourceSize": [
+            160,
+            160
+          ],
+          "scale": [
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 1,
+              "pages": [
+                "0"
+              ]
+            },
+            {
+              "kind": 3,
+              "controller": 0
+            }
+          ],
+          "overrides": [],
+          "look": {
+            "3": {
+              "alpha": 0.699999988079071,
+              "rotation": 0.0,
+              "gray": 0,
+              "touchable": 1
+            }
+          }
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g8lmuvcn",
+          "id": "n15_m407",
+          "name": "Time",
+          "x": 50,
+          "y": 349,
+          "size": [
+            57,
+            29
+          ],
+          "pivot": [
+            0.5,
+            0.0,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 20,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                106,
+                74,
+                39,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": [
+            {
+              "kind": 3,
+              "controller": 0
+            }
+          ],
+          "look": {
+            "3": {
+              "alpha": 0.699999988079071,
+              "rotation": 0.0,
+              "gray": 0,
+              "touchable": 0
+            }
+          }
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g8lmuvcn",
+          "id": "n20_mm2s",
+          "name": "GetBtn",
+          "x": 0,
+          "y": 0,
+          "size": [
+            153,
+            391
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": null,
+            "align": 0,
+            "vertical": 0,
+            "fill": 0,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 0,
+          "source": "m4078",
+          "package": "g8lmuvcn",
+          "id": "n16_m407",
+          "name": "n16",
+          "x": 0,
+          "y": 10,
+          "sourceName": "sevenday_bg_7",
+          "sourceSize": [
+            139,
+            189
+          ],
+          "size": [
+            153,
+            381
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 0,
+          "source": "tapbbk34ae",
+          "package": "g1d8o2bx",
+          "id": "n17_m407",
+          "name": "n17",
+          "x": 56,
+          "y": 163,
+          "sourceName": "common_icon_4_0",
+          "sourceSize": [
+            47,
+            39
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 3,
+          "source": null,
+          "package": "g8lmuvcn",
+          "id": "n21_958s",
+          "name": "Effect",
+          "x": 75,
+          "y": 184,
+          "size": [
+            2,
+            2
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        }
+      ],
+      "controllers": [
+        {
+          "name": "State",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              "未领取"
+            ],
+            [
+              "1",
+              "可领取"
+            ],
+            [
+              "2",
+              "已领取"
+            ],
+            [
+              "3",
+              "未解锁"
+            ]
+          ]
+        },
+        {
+          "name": "Type",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              "英雄"
+            ],
+            [
+              "1",
+              "道具"
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    "SevenDayHeroDetailButton": {
+      "package": "g8lmuvcn",
+      "id": "mm2se",
+      "name": "SevenDayHeroDetailButton",
+      "width": 174,
+      "height": 262,
+      "extension": 12,
+      "children": [],
+      "controllers": [],
+      "transitions": [],
+      "relations": []
+    },
+    "SignSevenDayPage": {
+      "package": "g8lmuvcn",
+      "id": "m4070",
+      "name": "SignSevenDayPage",
+      "width": 720,
+      "height": 1560,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 9,
+          "source": "103u3d7",
+          "package": "g1d8o2bx",
+          "id": "n0_m407",
+          "name": "BlurBG",
+          "x": 0,
+          "y": 0,
+          "sourceName": "BlurBlackBG",
+          "sourceSize": [
+            720,
+            1560
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": [],
+          "overrides": []
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g8lmuvcn",
+          "id": "n26_mm2s",
+          "name": "Block",
+          "x": 14,
+          "y": 236,
+          "size": [
+            694,
+            974
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": null,
+            "align": 0,
+            "vertical": 0,
+            "fill": 0,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "m4072",
+          "package": "g8lmuvcn",
+          "id": "n1_m407",
+          "name": "n1",
+          "x": 14,
+          "y": 240,
+          "sourceName": "sevenday_bg_1",
+          "sourceSize": [
+            692,
+            635
+          ],
+          "size": [
+            692,
+            974
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "m4074",
+          "package": "g8lmuvcn",
+          "id": "n3_m407",
+          "name": "n3",
+          "x": 227,
+          "y": 234,
+          "sourceName": "sevenday_bg_3",
+          "sourceSize": [
+            473,
+            346
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 1,
+              "pages": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 0,
+          "source": "mm2sd",
+          "package": "g8lmuvcn",
+          "id": "n25_mm2s",
+          "name": "n25",
+          "x": 236,
+          "y": 218,
+          "sourceName": "sevenday_bg_3_0",
+          "sourceSize": [
+            421,
+            360
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 1,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 0,
+          "source": "m4073",
+          "package": "g8lmuvcn",
+          "id": "n2_m407",
+          "name": "n2",
+          "x": 62,
+          "y": 350,
+          "sourceName": "sevenday_bg_2",
+          "sourceSize": [
+            329,
+            194
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "m4079",
+          "package": "g8lmuvcn",
+          "id": "n4_m407",
+          "name": "n4",
+          "x": 504,
+          "y": 476,
+          "sourceName": "card_5_0",
+          "sourceSize": [
+            235,
+            112
+          ],
+          "scale": [
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "m407a",
+          "package": "g8lmuvcn",
+          "id": "n6_m407",
+          "name": "n6",
+          "x": 178,
+          "y": 528,
+          "sourceName": "hub_bg_1_0",
+          "sourceSize": [
+            173,
+            48
+          ],
+          "size": [
+            240,
+            48
+          ],
+          "scale": [
+            0.8999999761581421,
+            0.8999999761581421
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "kzmrbk34jg",
+          "package": "g1d8o2bx",
+          "id": "n23_mm2s",
+          "name": "TradeIcon",
+          "x": 154,
+          "y": 525,
+          "sourceName": "HeroTrade",
+          "sourceSize": [
+            50,
+            49
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": [],
+          "overrides": []
+        },
+        {
+          "kind": 9,
+          "source": "stj74y",
+          "package": "g1d8o2bx",
+          "id": "n7_m407",
+          "name": "TipsBtn",
+          "x": 380,
+          "y": 527,
+          "sourceName": "CommonButton",
+          "sourceSize": [
+            200,
+            100
+          ],
+          "size": [
+            44,
+            47
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": [],
+          "overrides": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g8lmuvcn",
+          "id": "n8_m407",
+          "name": "HeroName",
+          "x": 210,
+          "y": 528,
+          "size": [
+            116,
+            39
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 28,
+            "color": [
+              255,
+              251,
+              236,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "mm2se",
+          "package": "g8lmuvcn",
+          "id": "n22_m407",
+          "name": "HeroDetailBtn",
+          "x": 432,
+          "y": 243,
+          "sourceName": "SevenDayHeroDetailButton",
+          "sourceSize": [
+            174,
+            262
+          ],
+          "pivot": [
+            0.0,
+            -0.5,
+            true
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": [],
+          "overrides": []
+        },
+        {
+          "kind": 9,
+          "source": "m407c",
+          "package": "g8lmuvcn",
+          "id": "n13_m407",
+          "name": "Day7Com",
+          "x": 498,
+          "y": 578,
+          "sourceName": "SevenDayBigCom",
+          "sourceSize": [
+            153,
+            391
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": [],
+          "overrides": []
+        },
+        {
+          "kind": 10,
+          "source": null,
+          "package": "g8lmuvcn",
+          "id": "n16_m407",
+          "name": "DayComs",
+          "x": 70,
+          "y": 587,
+          "size": [
+            428,
+            382
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "listLayout": {
+            "layout": 2,
+            "selection": 0,
+            "align": 0,
+            "vertical": 0,
+            "lineGap": 5,
+            "columnGap": 4,
+            "lineCount": 0,
+            "columnCount": 0,
+            "autoResize": false
+          },
+          "template": "ui://g8lmuvcnm407b",
+          "listItems": [
+            {
+              "url": null,
+              "title": null,
+              "selectedTitle": null,
+              "icon": null,
+              "selectedIcon": null,
+              "name": null
+            },
+            {
+              "url": null,
+              "title": null,
+              "selectedTitle": null,
+              "icon": null,
+              "selectedIcon": null,
+              "name": null
+            },
+            {
+              "url": null,
+              "title": null,
+              "selectedTitle": null,
+              "icon": null,
+              "selectedIcon": null,
+              "name": null
+            },
+            {
+              "url": null,
+              "title": null,
+              "selectedTitle": null,
+              "icon": null,
+              "selectedIcon": null,
+              "name": null
+            },
+            {
+              "url": null,
+              "title": null,
+              "selectedTitle": null,
+              "icon": null,
+              "selectedIcon": null,
+              "name": null
+            },
+            {
+              "url": null,
+              "title": null,
+              "selectedTitle": null,
+              "icon": null,
+              "selectedIcon": null,
+              "name": null
+            }
+          ],
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "lhvtbk33ws",
+          "package": "g1d8o2bx",
+          "id": "n17_m407",
+          "name": "GetBtn",
+          "x": 221,
+          "y": 997,
+          "sourceName": "CommonButtonBig",
+          "sourceSize": [
+            280,
+            111
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0"
+              ]
+            }
+          ],
+          "overrides": [
+            [
+              "color",
+              "7"
+            ]
+          ]
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g8lmuvcn",
+          "id": "n20_m407",
+          "name": "n20",
+          "x": 308,
+          "y": 1020,
+          "size": [
+            104,
+            29
+          ],
+          "pivot": [
+            0.5,
+            0.0,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 20,
+            "color": [
+              234,
+              218,
+              193,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": "明日可领取",
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g8lmuvcn",
+          "id": "n24_mm2s",
+          "name": "n24",
+          "x": 253,
+          "y": 1030,
+          "size": [
+            214,
+            42
+          ],
+          "pivot": [
+            0.5,
+            0.0,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 30,
+            "color": [
+              234,
+              218,
+              193,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": "奖励已全部领取",
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "2"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g8lmuvcn",
+          "id": "n21_m407",
+          "name": "Time",
+          "x": 291,
+          "y": 1044,
+          "size": [
+            138,
+            42
+          ],
+          "pivot": [
+            0.5,
+            0.0,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 30,
+            "color": [
+              234,
+              218,
+              193,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "stj74y",
+          "package": "g1d8o2bx",
+          "id": "n18_m407",
+          "name": "CloseBtn",
+          "x": 340,
+          "y": 1158,
+          "sourceName": "CommonButton",
+          "sourceSize": [
+            200,
+            100
+          ],
+          "size": [
+            39,
+            40
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": [],
+          "overrides": []
+        },
+        {
+          "kind": 3,
+          "source": null,
+          "package": "g8lmuvcn",
+          "id": "n27_e6db",
+          "name": "Effect",
+          "x": 360,
+          "y": 780,
+          "size": [
+            0,
+            0
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": []
+        },
+        {
+          "kind": 5,
+          "source": null,
+          "package": "g8lmuvcn",
+          "id": "n19_m407",
+          "name": "n19",
+          "x": 14,
+          "y": 218,
+          "size": [
+            725,
+            996
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": []
+        }
+      ],
+      "controllers": [
+        {
+          "name": "State",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              "可领取"
+            ],
+            [
+              "1",
+              "未解锁"
+            ],
+            [
+              "2",
+              "已全部领取"
+            ]
+          ]
+        },
+        {
+          "name": "Type",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              "第二天奖励"
+            ],
+            [
+              "1",
+              "第七天奖励"
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    "HeroHeadMask": {
+      "package": "g1d8o2bx",
+      "id": "mm2sbk34q5",
+      "name": "HeroHeadMask",
+      "width": 226,
+      "height": 226,
+      "extension": 11,
+      "children": [
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n49_ih3s",
+          "name": "icon",
+          "x": 0,
+          "y": 0,
+          "size": [
+            226,
+            226
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": null,
+            "align": 0,
+            "vertical": 0,
+            "fill": 5,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "mm2sbk34q4",
+          "package": "g1d8o2bx",
+          "id": "n51_mm2s",
+          "name": "n51",
+          "x": 0,
+          "y": 0,
+          "sourceName": "hero_head_01",
+          "sourceSize": [
+            226,
+            226
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "flip": 0,
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": []
+    },
+    "BagImgCom": {
+      "package": "g1d8o2bx",
+      "id": "109kbbk34qc",
+      "name": "BagImgCom",
+      "width": 82,
+      "height": 80,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 0,
+          "source": "109kbbk34qb",
+          "package": "g1d8o2bx",
+          "id": "n0_109kb",
+          "name": "n0",
+          "x": 0,
+          "y": 0,
+          "sourceName": "expl_button_6",
+          "sourceSize": [
+            82,
+            80
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": []
+        }
+      ],
+      "controllers": [],
+      "transitions": [],
+      "relations": []
+    },
+    "CommonButtonBig": {
+      "package": "g1d8o2bx",
+      "id": "lhvtbk33ws",
+      "name": "CommonButtonBig",
+      "width": 280,
+      "height": 111,
+      "extension": 12,
+      "children": [
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n8_eegh",
+          "name": "back",
+          "x": 0,
+          "y": 0,
+          "size": [
+            280,
+            111
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": "ui://g1d8o2bxq2mybk340g",
+            "align": 0,
+            "vertical": 0,
+            "fill": 4,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": [
+            {
+              "kind": 7,
+              "controller": 1,
+              "values": {
+                "0": "ui://g1d8o2bxq2mybk340g",
+                "1": "ui://g1d8o2bxq2mybk3407",
+                "2": "ui://g1d8o2bxq2mybk3408",
+                "7": "ui://g1d8o2bxq2mybk3409",
+                "3": "ui://g1d8o2bxq2mybk340a"
+              },
+              "default": null
+            }
+          ]
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n4_i0tz",
+          "name": "title",
+          "x": 139,
+          "y": 50,
+          "size": [
+            210,
+            62
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            true
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": "HanYiJingKai",
+            "size": 46,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 1,
+            "vertical": 1,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 3,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                10,
+                74,
+                124,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": "确定",
+          "gears": [
+            {
+              "kind": 1,
+              "controller": 2
+            },
+            {
+              "kind": 4,
+              "controller": 1,
+              "values": {
+                "0": [
+                  [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  [
+                    10,
+                    74,
+                    124,
+                    255
+                  ]
+                ],
+                "1": [
+                  [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  [
+                    157,
+                    83,
+                    11,
+                    255
+                  ]
+                ],
+                "2": [
+                  [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  [
+                    125,
+                    18,
+                    18,
+                    255
+                  ]
+                ],
+                "7": [
+                  [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  [
+                    77,
+                    108,
+                    8,
+                    255
+                  ]
+                ],
+                "3": [
+                  [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  [
+                    106,
+                    105,
+                    96,
+                    255
+                  ]
+                ]
+              },
+              "default": null
+            },
+            {
+              "kind": 9,
+              "controller": 2
+            }
+          ]
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n9_eegh",
+          "name": "icon",
+          "x": 107,
+          "y": 56,
+          "size": [
+            38,
+            38
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": 3,
+              "kinds": [
+                [
+                  0,
+                  false
+                ],
+                [
+                  7,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": null,
+            "align": 1,
+            "vertical": 1,
+            "fill": 4,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n10_eegh",
+          "name": "num",
+          "x": 149,
+          "y": 55,
+          "size": [
+            22,
+            39
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": null,
+            "size": 28,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 1,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                10,
+                74,
+                124,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 3,
+              "pages": [
+                "1"
+              ]
+            },
+            {
+              "kind": 4,
+              "controller": 1,
+              "values": {
+                "0": [
+                  [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  [
+                    10,
+                    74,
+                    124,
+                    255
+                  ]
+                ],
+                "1": [
+                  [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  [
+                    157,
+                    83,
+                    11,
+                    255
+                  ]
+                ],
+                "2": [
+                  [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  [
+                    125,
+                    18,
+                    18,
+                    255
+                  ]
+                ],
+                "7": [
+                  [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  [
+                    77,
+                    108,
+                    8,
+                    255
+                  ]
+                ],
+                "3": [
+                  [
+                    255,
+                    255,
+                    255,
+                    255
+                  ],
+                  [
+                    106,
+                    105,
+                    96,
+                    255
+                  ]
+                ]
+              },
+              "default": null
+            }
+          ]
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n13_z1wp",
+          "name": "numRed",
+          "x": 149,
+          "y": 55,
+          "size": [
+            22,
+            39
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "textFormat": {
+            "font": null,
+            "size": 28,
+            "color": [
+              255,
+              43,
+              43,
+              255
+            ],
+            "align": 1,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                125,
+                18,
+                18,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 3,
+              "pages": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 5,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n12_nve5",
+          "name": "n12",
+          "x": 107,
+          "y": 55,
+          "size": [
+            64,
+            39
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 2,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              "up"
+            ],
+            [
+              "1",
+              "down"
+            ]
+          ]
+        },
+        {
+          "name": "color",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              "蓝"
+            ],
+            [
+              "1",
+              "黄"
+            ],
+            [
+              "2",
+              "红"
+            ],
+            [
+              "7",
+              "绿"
+            ],
+            [
+              "3",
+              "灰"
+            ]
+          ]
+        },
+        {
+          "name": "line",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              "单行"
+            ],
+            [
+              "1",
+              "两行"
+            ]
+          ]
+        },
+        {
+          "name": "enough",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              "不够"
+            ],
+            [
+              "1",
+              "够"
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    "CommonItem": {
+      "package": "g1d8o2bx",
+      "id": "lhvtbk33wt",
+      "name": "CommonItem",
+      "width": 154,
+      "height": 157,
+      "extension": 11,
+      "children": [
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n0_j83y",
+          "name": "border",
+          "x": 0,
+          "y": 0,
+          "size": [
+            154,
+            157
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": "ui://g1d8o2bxppaebk343k",
+            "align": 0,
+            "vertical": 0,
+            "fill": 0,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": [
+            {
+              "kind": 7,
+              "controller": 0,
+              "values": {
+                "0": "ui://g1d8o2bxppaebk343k",
+                "1": "ui://g1d8o2bxppaebk343l",
+                "2": "ui://g1d8o2bxppaebk343m",
+                "3": "ui://g1d8o2bxppaebk343n",
+                "4": "ui://g1d8o2bxppaebk343j",
+                "8": "ui://g1d8o2bxbby8bk34cc",
+                "13": "ui://g1d8o2bxpwm21geiuxk",
+                "14": "ui://g1d8o2bxpwm21geiuxj"
+              },
+              "default": null
+            }
+          ]
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n1_j83y",
+          "name": "icon",
+          "x": 0,
+          "y": 0,
+          "size": [
+            154,
+            157
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": null,
+            "align": 1,
+            "vertical": 1,
+            "fill": 1,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": []
+        },
+        {
+          "kind": 0,
+          "source": "bwitbk3439",
+          "package": "g1d8o2bx",
+          "id": "n24_lncz",
+          "name": "n24",
+          "x": 79,
+          "y": 107,
+          "sourceName": "common_bg_20",
+          "sourceSize": [
+            62,
+            35
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 1,
+              "pages": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 10,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n27_zp4o",
+          "name": "starList",
+          "x": -3,
+          "y": 111,
+          "size": [
+            160,
+            36
+          ],
+          "scale": [
+            0.800000011920929,
+            0.800000011920929
+          ],
+          "pivot": [
+            0.5,
+            0.5,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "listLayout": {
+            "layout": 1,
+            "selection": 0,
+            "align": 1,
+            "vertical": 1,
+            "lineGap": 0,
+            "columnGap": -18,
+            "lineCount": 0,
+            "columnCount": 0,
+            "autoResize": false
+          },
+          "template": "ui://g1d8o2bxu8iy2f",
+          "listItems": [],
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n2_j83y",
+          "name": "title",
+          "x": 140,
+          "y": 124,
+          "size": [
+            126,
+            46
+          ],
+          "pivot": [
+            1.0,
+            0.5,
+            true
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 30,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 2,
+            "vertical": 1,
+            "lineSpacing": 0,
+            "letterSpacing": 0,
+            "ubb": true,
+            "auto": 3,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": true,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 1,
+              "pages": [
+                "0"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n20_ppae",
+          "name": "tag",
+          "x": 5,
+          "y": 5,
+          "size": [
+            48,
+            48
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": null,
+            "align": 0,
+            "vertical": 0,
+            "fill": 4,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": [
+            {
+              "kind": 7,
+              "controller": 2,
+              "values": {
+                "1": "ui://p5rgfp2dppaebk343i"
+              },
+              "default": null
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "jg5i1geiv1c",
+          "package": "g1d8o2bx",
+          "id": "n29_jg5i",
+          "name": "eggStar",
+          "x": -8,
+          "y": 0,
+          "sourceName": "EggStar",
+          "sourceSize": [
+            69,
+            42
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": [],
+          "overrides": []
+        },
+        {
+          "kind": 9,
+          "source": "oyj41geiuwn",
+          "package": "g1d8o2bx",
+          "id": "n25_zp4o",
+          "name": "tierLabel",
+          "x": -8,
+          "y": 0,
+          "sourceName": "ItemTier",
+          "sourceSize": [
+            69,
+            42
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "gears": [],
+          "overrides": []
+        },
+        {
+          "kind": 0,
+          "source": "h87wbk34qc",
+          "package": "g1d8o2bx",
+          "id": "n21_avt3",
+          "name": "n21",
+          "x": -8,
+          "y": 108,
+          "sourceName": "relic_bg_17",
+          "sourceSize": [
+            64,
+            29
+          ],
+          "scale": [
+            1.25,
+            1.25
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "flip": 0,
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 3,
+              "pages": [
+                "1"
+              ]
+            }
+          ]
+        },
+        {
+          "kind": 3,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n22_i4w2",
+          "name": "effect",
+          "x": 77,
+          "y": 81,
+          "size": [
+            0,
+            0
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "gears": []
+        },
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n28_siqp",
+          "name": "tagLoader",
+          "x": 67,
+          "y": 20,
+          "size": [
+            69,
+            37
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": null,
+            "align": 1,
+            "vertical": 1,
+            "fill": 1,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": []
+        }
+      ],
+      "controllers": [
+        {
+          "name": "quality",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ],
+            [
+              "2",
+              ""
+            ],
+            [
+              "3",
+              ""
+            ],
+            [
+              "4",
+              ""
+            ],
+            [
+              "8",
+              ""
+            ],
+            [
+              "13",
+              ""
+            ],
+            [
+              "14",
+              ""
+            ]
+          ]
+        },
+        {
+          "name": "num",
+          "autoRadio": false,
+          "pages": [
+            [
+              "1",
+              "不显示"
+            ],
+            [
+              "0",
+              "显示"
+            ]
+          ]
+        },
+        {
+          "name": "tag",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ]
+          ]
+        },
+        {
+          "name": "Turn",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              "未转化"
+            ],
+            [
+              "1",
+              "已转化"
+            ]
+          ]
+        }
+      ],
+      "transitions": [
+        {
+          "name": "anim",
+          "options": 4,
+          "auto": false,
+          "times": 1,
+          "delay": 0.0,
+          "items": [
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 0,
+              "name": "border",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                0.5600000023841858,
+                1.0
+              ],
+              "to": [
+                1.350000023841858,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 1,
+              "name": "icon",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                0.5600000023841858,
+                1.0
+              ],
+              "to": [
+                1.350000023841858,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 5,
+              "name": "tag",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                1.0,
+                1.0
+              ],
+              "to": [
+                1.0,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 8,
+              "name": "n21",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                1.25,
+                1.25
+              ],
+              "to": [
+                1.25,
+                1.25
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.0,
+              "target": 4,
+              "name": "title",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                1.0,
+                1.0
+              ],
+              "to": [
+                1.0,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 0,
+              "time": 0.0,
+              "target": 5,
+              "name": "tag",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": {
+                "xEnabled": true,
+                "yEnabled": true,
+                "x": 30.0,
+                "y": 8.0,
+                "percent": false
+              },
+              "to": {
+                "xEnabled": true,
+                "yEnabled": true,
+                "x": -18.0,
+                "y": 8.0,
+                "percent": false
+              },
+              "path": []
+            },
+            {
+              "kind": 0,
+              "time": 0.0,
+              "target": 8,
+              "name": "n21",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": 24.0,
+                "y": 0.0,
+                "percent": false
+              },
+              "to": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": -33.0,
+                "y": 0.0,
+                "percent": false
+              },
+              "path": []
+            },
+            {
+              "kind": 0,
+              "time": 0.0,
+              "target": 4,
+              "name": "title",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": 112.0,
+                "y": 0.0,
+                "percent": false
+              },
+              "to": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": 163.0,
+                "y": 0.0,
+                "percent": false
+              },
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.13333334028720856,
+              "target": 0,
+              "name": "border",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                1.350000023841858,
+                1.0
+              ],
+              "to": [
+                0.8999999761581421,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.13333334028720856,
+              "target": 1,
+              "name": "icon",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                1.350000023841858,
+                1.0
+              ],
+              "to": [
+                0.8999999761581421,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.13333334028720856,
+              "target": 5,
+              "name": "tag",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                1.0,
+                1.0
+              ],
+              "to": [
+                1.0,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.13333334028720856,
+              "target": 8,
+              "name": "n21",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                1.25,
+                1.25
+              ],
+              "to": [
+                1.25,
+                1.25
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.13333334028720856,
+              "target": 4,
+              "name": "title",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                1.0,
+                1.0
+              ],
+              "to": [
+                1.0,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 0,
+              "time": 0.13333334028720856,
+              "target": 5,
+              "name": "tag",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": {
+                "xEnabled": true,
+                "yEnabled": true,
+                "x": -18.0,
+                "y": 8.0,
+                "percent": false
+              },
+              "to": {
+                "xEnabled": true,
+                "yEnabled": true,
+                "x": 9.0,
+                "y": 8.0,
+                "percent": false
+              },
+              "path": []
+            },
+            {
+              "kind": 0,
+              "time": 0.13333334028720856,
+              "target": 8,
+              "name": "n21",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": -33.0,
+                "y": 0.0,
+                "percent": false
+              },
+              "to": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": -1.0,
+                "y": 0.0,
+                "percent": false
+              },
+              "path": []
+            },
+            {
+              "kind": 0,
+              "time": 0.13333334028720856,
+              "target": 4,
+              "name": "title",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": 163.0,
+                "y": 0.0,
+                "percent": false
+              },
+              "to": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": 134.0,
+                "y": 0.0,
+                "percent": false
+              },
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.2666666805744171,
+              "target": 0,
+              "name": "border",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                0.8999999761581421,
+                1.0
+              ],
+              "to": [
+                1.0,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.2666666805744171,
+              "target": 1,
+              "name": "icon",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                0.8999999761581421,
+                1.0
+              ],
+              "to": [
+                1.0,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.2666666805744171,
+              "target": 5,
+              "name": "tag",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                1.0,
+                1.0
+              ],
+              "to": [
+                1.0,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.2666666805744171,
+              "target": 8,
+              "name": "n21",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                1.25,
+                1.25
+              ],
+              "to": [
+                1.25,
+                1.25
+              ],
+              "path": []
+            },
+            {
+              "kind": 2,
+              "time": 0.2666666805744171,
+              "target": 4,
+              "name": "title",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": [
+                1.0,
+                1.0
+              ],
+              "to": [
+                1.0,
+                1.0
+              ],
+              "path": []
+            },
+            {
+              "kind": 0,
+              "time": 0.2666666805744171,
+              "target": 5,
+              "name": "tag",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": {
+                "xEnabled": true,
+                "yEnabled": true,
+                "x": 9.0,
+                "y": 8.0,
+                "percent": false
+              },
+              "to": {
+                "xEnabled": true,
+                "yEnabled": true,
+                "x": 4.0,
+                "y": 8.0,
+                "percent": false
+              },
+              "path": []
+            },
+            {
+              "kind": 0,
+              "time": 0.2666666805744171,
+              "target": 8,
+              "name": "n21",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": -1.0,
+                "y": 0.0,
+                "percent": false
+              },
+              "to": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": -8.0,
+                "y": 0.0,
+                "percent": false
+              },
+              "path": []
+            },
+            {
+              "kind": 0,
+              "time": 0.2666666805744171,
+              "target": 4,
+              "name": "title",
+              "label": null,
+              "duration": 0.13333334028720856,
+              "ease": 5,
+              "repeat": 0,
+              "yoyo": false,
+              "endLabel": null,
+              "from": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": 134.0,
+                "y": 0.0,
+                "percent": false
+              },
+              "to": {
+                "xEnabled": true,
+                "yEnabled": false,
+                "x": 140.0,
+                "y": 0.0,
+                "percent": false
+              },
+              "path": []
+            }
+          ]
+        }
+      ],
+      "relations": []
+    },
+    "HeroHead": {
+      "package": "g1d8o2bx",
+      "id": "p6hibk348j",
+      "name": "HeroHead",
+      "width": 160,
+      "height": 160,
+      "extension": 11,
+      "children": [
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n48_ih3s",
+          "name": "n0",
+          "x": 0,
+          "y": 0,
+          "size": [
+            160,
+            160
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": "ui://g1d8o2bxiefhbk33vr",
+            "align": 0,
+            "vertical": 0,
+            "fill": 4,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": [
+            {
+              "kind": 7,
+              "controller": 0,
+              "values": {
+                "1": "ui://g1d8o2bxiefhbk33vr",
+                "3": "ui://g1d8o2bxkafbbk34ce",
+                "4": "ui://g1d8o2bxkafbbk34cf",
+                "6": "ui://g1d8o2bxfqx3bk34iv"
+              },
+              "default": "ui://g1d8o2bxq2mybk33zz"
+            }
+          ]
+        },
+        {
+          "kind": 9,
+          "source": "mm2sbk34q5",
+          "package": "g1d8o2bx",
+          "id": "n49_ih3s",
+          "name": "icon",
+          "x": -33,
+          "y": -34,
+          "sourceName": "HeroHeadMask",
+          "sourceSize": [
+            226,
+            226
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  true
+                ],
+                [
+                  15,
+                  true
+                ],
+                [
+                  3,
+                  false
+                ],
+                [
+                  10,
+                  false
+                ]
+              ]
+            }
+          ],
+          "gears": [],
+          "overrides": []
+        }
+      ],
+      "controllers": [
+        {
+          "name": "quality",
+          "autoRadio": false,
+          "pages": [
+            [
+              "1",
+              ""
+            ],
+            [
+              "2",
+              ""
+            ],
+            [
+              "3",
+              ""
+            ],
+            [
+              "4",
+              ""
+            ],
+            [
+              "6",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    "RedDot": {
+      "package": "g1d8o2bx",
+      "id": "ppaebk343s",
+      "name": "RedDot",
+      "width": 27,
+      "height": 28,
+      "extension": 0,
+      "children": [
+        {
+          "kind": 4,
+          "source": null,
+          "package": "g1d8o2bx",
+          "id": "n0_ppae",
+          "name": "n0",
+          "x": 0,
+          "y": 0,
+          "size": [
+            27,
+            28
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": false,
+          "gray": false,
+          "relations": [
+            {
+              "target": -1,
+              "kinds": [
+                [
+                  14,
+                  false
+                ],
+                [
+                  15,
+                  false
+                ]
+              ]
+            }
+          ],
+          "loader": {
+            "url": "ui://g1d8o2bxppaebk343r",
+            "align": 0,
+            "vertical": 0,
+            "fill": 0,
+            "shrink": false,
+            "auto": true
+          },
+          "gears": [
+            {
+              "kind": 0,
+              "controller": 0,
+              "pages": [
+                "0"
+              ]
+            }
+          ]
+        }
+      ],
+      "controllers": [
+        {
+          "name": "hide",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              ""
+            ],
+            [
+              "1",
+              ""
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    },
+    "ActivityButton": {
+      "package": "1pyb9685",
+      "id": "m672bk34eq",
+      "name": "ActivityButton",
+      "width": 84,
+      "height": 84,
+      "extension": 12,
+      "children": [
+        {
+          "kind": 4,
+          "source": null,
+          "package": "1pyb9685",
+          "id": "n0_m672",
+          "name": "icon",
+          "x": 0,
+          "y": 0,
+          "size": [
+            84,
+            84
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "loader": {
+            "url": "ui://1pyb9685m672bk34eo",
+            "align": 0,
+            "vertical": 0,
+            "fill": 4,
+            "shrink": false,
+            "auto": false
+          },
+          "gears": []
+        },
+        {
+          "kind": 3,
+          "source": null,
+          "package": "1pyb9685",
+          "id": "n3_czhj",
+          "name": "effect",
+          "x": 42,
+          "y": 42,
+          "size": [
+            0,
+            0
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "1pyb9685",
+          "id": "n2_m672",
+          "name": "title",
+          "x": 18,
+          "y": 52,
+          "size": [
+            48,
+            32
+          ],
+          "pivot": [
+            0.5,
+            0.0,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 22,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": []
+        },
+        {
+          "kind": 9,
+          "source": "ppaebk343s",
+          "package": "g1d8o2bx",
+          "id": "n1_m672",
+          "name": "RedDot",
+          "x": 57,
+          "y": 2,
+          "sourceName": "RedDot",
+          "sourceSize": [
+            27,
+            28
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "gears": [],
+          "overrides": []
+        },
+        {
+          "kind": 6,
+          "source": null,
+          "package": "1pyb9685",
+          "id": "n4_dcu8",
+          "name": "time",
+          "x": 18,
+          "y": 53,
+          "size": [
+            48,
+            32
+          ],
+          "pivot": [
+            0.5,
+            0.0,
+            false
+          ],
+          "alpha": 1.0,
+          "rotation": 0.0,
+          "visible": true,
+          "touchable": true,
+          "gray": false,
+          "relations": [],
+          "textFormat": {
+            "font": null,
+            "size": 22,
+            "color": [
+              255,
+              255,
+              255,
+              255
+            ],
+            "align": 0,
+            "vertical": 0,
+            "lineSpacing": 3,
+            "letterSpacing": 0,
+            "ubb": false,
+            "auto": 1,
+            "underline": false,
+            "italic": false,
+            "bold": false,
+            "single": false,
+            "outline": [
+              [
+                0,
+                0,
+                0,
+                255
+              ],
+              2.0
+            ]
+          },
+          "text": null,
+          "gears": []
+        }
+      ],
+      "controllers": [
+        {
+          "name": "button",
+          "autoRadio": false,
+          "pages": [
+            [
+              "0",
+              "up"
+            ],
+            [
+              "1",
+              "down"
+            ]
+          ]
+        }
+      ],
+      "transitions": [],
+      "relations": []
+    }
+  },
+  "images": {
+    "sevenday_bg_1": {
+      "source": "extracted-resources/fairygui/Activity/images/sevenday_bg_1.png",
+      "destination": "Assets/Data/Widgets/SevenDaySign/Images/sevenday_bg_1.png",
+      "sha256": "d0bec1e8b63936480ab727195782ebb7012a6a8b6a4b5b28ef6428c496de740c",
+      "package": "g8lmuvcn",
+      "item": "m4072",
+      "border": [
+        330,
+        244,
+        317,
+        378
+      ],
+      "sprite": {
+        "item_id": "m4072",
+        "atlas_id": "atlas100",
+        "rect": [
+          0,
+          673,
+          692,
+          635
+        ],
+        "rotated": false,
+        "offset": [
+          0,
+          0
+        ],
+        "original_size": [
+          692,
+          635
+        ]
+      },
+      "existingSha": null
+    },
+    "sevenday_bg_2": {
+      "source": "extracted-resources/fairygui/Activity/images/sevenday_bg_2.png",
+      "destination": "Assets/Data/Widgets/SevenDaySign/Images/sevenday_bg_2.png",
+      "sha256": "5fbf83685ded3280e80f928e545f1f915af496c4b9c64f74d23252ddb99f446b",
+      "package": "g8lmuvcn",
+      "item": "m4073",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sprite": {
+        "item_id": "m4073",
+        "atlas_id": "atlas100",
+        "rect": [
+          1706,
+          1602,
+          329,
+          194
+        ],
+        "rotated": false,
+        "offset": [
+          0,
+          0
+        ],
+        "original_size": [
+          329,
+          194
+        ]
+      },
+      "existingSha": null
+    },
+    "sevenday_bg_3": {
+      "source": "extracted-resources/fairygui/Activity/images/sevenday_bg_3.png",
+      "destination": "Assets/Data/Widgets/SevenDaySign/Images/sevenday_bg_3.png",
+      "sha256": "3f3cac6bee2cfcfe55305e8a0be8ef72c8361738e3ae14b528a6b82a0468d50c",
+      "package": "g8lmuvcn",
+      "item": "m4074",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sprite": {
+        "item_id": "m4074",
+        "atlas_id": "atlas100",
+        "rect": [
+          1422,
+          389,
+          473,
+          346
+        ],
+        "rotated": false,
+        "offset": [
+          0,
+          0
+        ],
+        "original_size": [
+          473,
+          346
+        ]
+      },
+      "existingSha": null
+    },
+    "sevenday_bg_4": {
+      "source": "extracted-resources/fairygui/Activity/images/sevenday_bg_4.png",
+      "destination": "Assets/Data/Widgets/SevenDaySign/Images/sevenday_bg_4.png",
+      "sha256": "e9a5f0cf7f21fd981d5f6c04706b0790b048b09c601611c221e128b32109bd8c",
+      "package": "g8lmuvcn",
+      "item": "m4075",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sprite": {
+        "item_id": "m4075",
+        "atlas_id": "atlas0",
+        "rect": [
+          141,
+          728,
+          139,
+          189
+        ],
+        "rotated": false,
+        "offset": [
+          0,
+          0
+        ],
+        "original_size": [
+          139,
+          189
+        ]
+      },
+      "existingSha": null
+    },
+    "sevenday_bg_5": {
+      "source": "extracted-resources/fairygui/Activity/images/sevenday_bg_5.png",
+      "destination": "Assets/Data/Widgets/SevenDaySign/Images/sevenday_bg_5.png",
+      "sha256": "42b46cf704077b93f9825d78b6d027155b2668aaabe3759be5a23451fcf20f43",
+      "package": "g8lmuvcn",
+      "item": "m4076",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sprite": {
+        "item_id": "m4076",
+        "atlas_id": "atlas0",
+        "rect": [
+          144,
+          537,
+          139,
+          189
+        ],
+        "rotated": false,
+        "offset": [
+          0,
+          0
+        ],
+        "original_size": [
+          139,
+          189
+        ]
+      },
+      "existingSha": null
+    },
+    "sevenday_bg_6": {
+      "source": "extracted-resources/fairygui/Activity/images/sevenday_bg_6.png",
+      "destination": "Assets/Data/Widgets/SevenDaySign/Images/sevenday_bg_6.png",
+      "sha256": "30339eb308d98514004ae2232e60d95e768d21a17b98cbca24d0ae0f85fb8538",
+      "package": "g8lmuvcn",
+      "item": "m4077",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sprite": {
+        "item_id": "m4077",
+        "atlas_id": "atlas0",
+        "rect": [
+          363,
+          364,
+          153,
+          391
+        ],
+        "rotated": false,
+        "offset": [
+          0,
+          0
+        ],
+        "original_size": [
+          153,
+          391
+        ]
+      },
+      "existingSha": null
+    },
+    "sevenday_bg_7": {
+      "source": "extracted-resources/fairygui/Activity/images/sevenday_bg_7.png",
+      "destination": "Assets/Data/Widgets/SevenDaySign/Images/sevenday_bg_7.png",
+      "sha256": "b5de2de707f631c2717cb0d3f6772792a3e56a50b52dfb6f4f48c58313dd07cf",
+      "package": "g8lmuvcn",
+      "item": "m4078",
+      "border": [
+        59,
+        90,
+        59,
+        86
+      ],
+      "sprite": {
+        "item_id": "m4078",
+        "atlas_id": "atlas0",
+        "rect": [
+          0,
+          550,
+          139,
+          189
+        ],
+        "rotated": false,
+        "offset": [
+          0,
+          0
+        ],
+        "original_size": [
+          139,
+          189
+        ]
+      },
+      "existingSha": null
+    },
+    "card_5_0": {
+      "source": "extracted-resources/fairygui/Activity/images/card_5_0.png",
+      "destination": "Assets/Data/Widgets/SevenDaySign/Images/card_5_0.png",
+      "sha256": "e42ae929477efed29ca3cdea48a33f35ffda289f313c60683b706c147f203330",
+      "package": "g8lmuvcn",
+      "item": "m4079",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sprite": {
+        "item_id": "m4079",
+        "atlas_id": "atlas0",
+        "rect": [
+          255,
+          250,
+          235,
+          112
+        ],
+        "rotated": false,
+        "offset": [
+          0,
+          0
+        ],
+        "original_size": [
+          235,
+          112
+        ]
+      },
+      "existingSha": null
+    },
+    "hub_bg_1_0": {
+      "source": "extracted-resources/fairygui/Activity/images/hub_bg_1_0.png",
+      "destination": "Assets/Data/Widgets/SevenDaySign/Images/hub_bg_1_0.png",
+      "sha256": "8a29715f8b1fe266ee764544eaefeaa8a7608c44d3c8360ac9e6c9d09a1754d3",
+      "package": "g8lmuvcn",
+      "item": "m407a",
+      "border": [
+        138,
+        12,
+        29,
+        12
+      ],
+      "sprite": {
+        "item_id": "m407a",
+        "atlas_id": "atlas0",
+        "rect": [
+          828,
+          85,
+          173,
+          48
+        ],
+        "rotated": false,
+        "offset": [
+          0,
+          0
+        ],
+        "original_size": [
+          173,
+          48
+        ]
+      },
+      "existingSha": null
+    },
+    "common_button_5": {
+      "source": "extracted-resources/fairygui/Common/images/common_button_5.png",
+      "destination": "Assets/Data/Widgets/Common/Icons/Common_common_button_5.png",
+      "sha256": "eab5ff22cd6507515a1f7d9aea4e748977a62bf4d2dada4c09fc0a328b78a756",
+      "package": "g1d8o2bx",
+      "item": "q2mybk3409",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sprite": {
+        "item_id": "q2mybk3409",
+        "atlas_id": "atlas100",
+        "rect": [
+          1763,
+          1353,
+          280,
+          111
+        ],
+        "rotated": false,
+        "offset": [
+          0,
+          0
+        ],
+        "original_size": [
+          280,
+          111
+        ]
+      },
+      "existingSha": null
+    },
+    "common_button_1_0": {
+      "source": "extracted-resources/fairygui/Common/images/common_button_1_0.png",
+      "destination": "Assets/Data/Widgets/Common/Icons/common_button_1_0.png",
+      "sha256": "2c1afe747bfb621c2cf182b10fa73a18716b02c76024e31a6585c25a9a0196c7",
+      "package": "g1d8o2bx",
+      "item": "fa6qbk34ki",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sprite": {
+        "item_id": "fa6qbk34ki",
+        "atlas_id": "atlas0",
+        "rect": [
+          2004,
+          1088,
+          39,
+          40
+        ],
+        "rotated": false,
+        "offset": [
+          0,
+          0
+        ],
+        "original_size": [
+          39,
+          40
+        ]
+      },
+      "existingSha": null
+    },
+    "common_button_10": {
+      "source": "extracted-resources/fairygui/Common/images/common_button_10.png",
+      "destination": "Assets/Data/Widgets/Common/Icons/common_button_10.png",
+      "sha256": "c24906f95a2741fac5f60399e53f2dea365a494cc187de7d8ba08116e92e0528",
+      "package": "g1d8o2bx",
+      "item": "bwitbk343a",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sprite": {
+        "item_id": "bwitbk343a",
+        "atlas_id": "atlas0",
+        "rect": [
+          1030,
+          1117,
+          44,
+          47
+        ],
+        "rotated": false,
+        "offset": [
+          0,
+          0
+        ],
+        "original_size": [
+          44,
+          47
+        ]
+      },
+      "existingSha": null
+    },
+    "common_icon_4_0": {
+      "source": "extracted-resources/fairygui/Common/images/common_icon_4_0.png",
+      "destination": "Assets/Data/Widgets/Common/Icons/common_icon_4_0.png",
+      "sha256": "c1ca84ee338d61f85d9fd272e766d3710628a677e1d8468e38e620bdd74bc174",
+      "package": "g1d8o2bx",
+      "item": "tapbbk34ae",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sprite": {
+        "item_id": "tapbbk34ae",
+        "atlas_id": "atlas0",
+        "rect": [
+          764,
+          1269,
+          47,
+          39
+        ],
+        "rotated": false,
+        "offset": [
+          0,
+          0
+        ],
+        "original_size": [
+          47,
+          39
+        ]
+      },
+      "existingSha": null
+    },
+    "common_icon_12": {
+      "source": "extracted-resources/fairygui/Common/images/common_icon_12.png",
+      "destination": "Assets/Data/Widgets/Common/Icons/Common_common_icon_12.png",
+      "sha256": "59584c27101b249ab0f452ba92ff7f1115d4717d97a9c7ff6e3ca01de2b07313",
+      "package": "g1d8o2bx",
+      "item": "ppaebk343r",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sprite": {
+        "item_id": "ppaebk343r",
+        "atlas_id": "atlas0",
+        "rect": [
+          821,
+          1081,
+          27,
+          28
+        ],
+        "rotated": false,
+        "offset": [
+          0,
+          0
+        ],
+        "original_size": [
+          27,
+          28
+        ]
+      },
+      "existingSha": null
+    },
+    "common_bg_20": {
+      "source": "extracted-resources/fairygui/Common/images/common_bg_20.png",
+      "destination": "Assets/Data/Widgets/Common/Icons/Common_common_bg_20.png",
+      "sha256": "3580a0a74d7f9dc33e58c56227a5a7d0c2dc441ef088161c85d279c84c3e8648",
+      "package": "g1d8o2bx",
+      "item": "bwitbk3439",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sprite": {
+        "item_id": "bwitbk3439",
+        "atlas_id": "atlas0",
+        "rect": [
+          1106,
+          493,
+          62,
+          35
+        ],
+        "rotated": false,
+        "offset": [
+          0,
+          0
+        ],
+        "original_size": [
+          62,
+          35
+        ]
+      },
+      "existingSha": null
+    },
+    "hero_head_01": {
+      "source": "extracted-resources/fairygui/Common/images/hero_head_01.png",
+      "destination": "Assets/Data/Widgets/Common/Icons/hero_head_01.png",
+      "sha256": "38f66fbb0b499e15cad49a06606c9c72d489827f80142a18365b5bae06399bbf",
+      "package": "g1d8o2bx",
+      "item": "mm2sbk34q4",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sprite": {
+        "item_id": "mm2sbk34q4",
+        "atlas_id": "atlas_mm2sbk34q4",
+        "rect": [
+          0,
+          0,
+          120,
+          114
+        ],
+        "rotated": false,
+        "offset": [
+          53,
+          57
+        ],
+        "original_size": [
+          226,
+          226
+        ]
+      },
+      "existingSha": null
+    },
+    "expl_button_6": {
+      "source": "extracted-resources/fairygui/Common/images/expl_button_6.png",
+      "destination": "Assets/Data/Widgets/Common/Icons/expl_button_6.png",
+      "sha256": "e21e7be007d7d2c10993fae820da60f78bf5f88f9cc62037003c2ffb64098b2a",
+      "package": "g1d8o2bx",
+      "item": "109kbbk34qb",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sprite": {
+        "item_id": "109kbbk34qb",
+        "atlas_id": "atlas0",
+        "rect": [
+          212,
+          1009,
+          82,
+          80
+        ],
+        "rotated": false,
+        "offset": [
+          0,
+          0
+        ],
+        "original_size": [
+          82,
+          80
+        ]
+      },
+      "existingSha": null
+    },
+    "hub_button_29": {
+      "source": "extracted-resources/fairygui/Main/icons/hub_button_29.png",
+      "destination": "Assets/Data/Widgets/Common/Icons/Main_hub_button_29.png",
+      "sha256": "68ab2e48b85e20ab9e22af04173ff6be21bad18669f365222a0bbd24cf977c91",
+      "package": "1pyb9685",
+      "item": "mm2sbk34ew",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sprite": {
+        "item_id": "mm2sbk34ew",
+        "atlas_id": "atlas0",
+        "rect": [
+          1483,
+          400,
+          80,
+          84
+        ],
+        "rotated": false,
+        "offset": [
+          4,
+          0
+        ],
+        "original_size": [
+          84,
+          84
+        ]
+      },
+      "existingSha": "435569a1430621bdec55186a947a5cae18ef833b6f185c7ba95b3dad6cb4ac5f"
+    },
+    "Function_7": {
+      "source": "extracted-resources/fairygui/FunctionIcon/FunctionIcon/Function_7.png",
+      "destination": "Assets/Data/Widgets/Home/Unlock/Function_7.png",
+      "sha256": "69e0369493243a90c6ad166b1f78ca0a696204c694252a9281be35475840fd6b",
+      "package": "14pwp6qn",
+      "item": "sz18l",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sprite": {
+        "item_id": "sz18l",
+        "atlas_id": "atlas0",
+        "rect": [
+          556,
+          763,
+          72,
+          80
+        ],
+        "rotated": false,
+        "offset": [
+          7,
+          7
+        ],
+        "original_size": [
+          86,
+          92
+        ]
+      },
+      "existingSha": null
+    },
+    "icon_samll_item_3020045": {
+      "source": "extracted-resources/fairygui/CommonIcon/icon_samll_item_3020045.png",
+      "destination": "Assets/Data/Widgets/Common/Icons/icon_samll_item_3020045.png",
+      "sha256": "15868178bc24569829a2c624c1b4d06ce4f8784e99b31fc9ac0bd267ebbd53b9",
+      "package": "p5rgfp2d",
+      "item": "q63lbk34hh",
+      "border": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "sprite": {
+        "item_id": "q63lbk34hh",
+        "atlas_id": "atlas0",
+        "rect": [
+          0,
+          858,
+          120,
+          121
+        ],
+        "rotated": false,
+        "offset": [
+          17,
+          16
+        ],
+        "original_size": [
+          154,
+          157
+        ]
+      },
+      "existingSha": null
+    }
+  }
+}

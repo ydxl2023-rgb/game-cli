@@ -65,6 +65,15 @@ public static class VillageTaskObservations
     /// <param name="village">Authoritative village state.</param>
     public static void ReportProgress(HomeVillageEntity village)
     {
+        int receivedDays = village.sevenDaySignCount;
+        if (receivedDays > 0)
+        {
+            XPluginUtility.FireEvent(new TaskProgressReported {
+                condition = ETaskConditionType.ReceiveSevenDaySignReward,
+                value = receivedDays
+            });
+        }
+
         var settlement = new TaskProgressReported {
             condition = Config.ETaskConditionType.GuildLevelTo,
             value = village.settlementLevel
