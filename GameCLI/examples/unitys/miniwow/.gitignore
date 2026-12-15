@@ -283,3 +283,19 @@ __pycache__/
 # Keep final checks (10) and candidate manifests, omit intermediate scans.
 /tools/task-dialogue-guide-foundation/evidence/code[1-9].json
 /tools/task-dialogue-guide-foundation/evidence/architecture[1-9].json
+
+# MW-036 and MW-037 local recordings, save mirrors and observer outputs.
+/tools/first-recharge/**/runs/
+/tools/first-recharge/**/backups/
+/tools/first-recharge/**/*.mp4
+/tools/first-recharge/**/*.dll
+/tools/first-recharge/**/*.pdb
+/tools/daily-tasks/**/runs/
+/tools/daily-tasks/**/backups/
+/tools/daily-tasks/**/*.mp4
+/tools/daily-tasks/**/*.dll
+/tools/daily-tasks/**/*.pdb
+
+# Staging copies rebuilt by tools/first-recharge/visual/recover.py.
+/tools/first-recharge/visual/extracted-resources/
+/tools/first-recharge/visual/client/

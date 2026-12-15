@@ -381,6 +381,7 @@ public sealed partial class RecruitEntity
         RecordCallTaskProgress(next, tasks);
         AddCallExperience(saved, multiplier);
         saved.regularCount++;
+        next.ObserveDaily(Config.ETaskConditionType.HeroRecruitmentCount);
         saved.callDrawn.Add(heroId);
         saved.pendingCall = heroId;
         saved.pendingCallReceipt = transactionId;

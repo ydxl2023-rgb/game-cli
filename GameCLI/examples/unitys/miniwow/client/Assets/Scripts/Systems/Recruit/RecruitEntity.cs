@@ -389,6 +389,7 @@ public sealed partial class RecruitEntity : XEntity
         }
 
         next.recruit.regularCount++;
+        next.ObserveDaily(Config.ETaskConditionType.HeroRecruitmentCount);
         next.recruit.pendingCall = heroId;
         next.recruit.pendingCallReceipt = transactionId;
         next.recruit.pendingCallNewHero = !owned;

@@ -91,6 +91,18 @@ public sealed class UIHome : UIWidget<VMHome>
     /// <summary>Identity of the task bound during the last HUD refresh.</summary>
     private int displayedTask;
 
+    /// <summary>Daily function notification in the existing Home entry.</summary>
+    [SerializeField]
+    private GameObject dailyDot;
+
+    /// <summary>Actual hit targets sharing the historical first function slot.</summary>
+    [SerializeField]
+    private TaskGuideTarget dailyTarget;
+
+    /// <summary>Existing market guide restored after the marketplace unlock.</summary>
+    [SerializeField]
+    private TaskGuideTarget marketTarget;
+
     /// <summary>Action represented by the current HUD appearance.</summary>
     private TaskStatus displayedStatus;
 
@@ -138,6 +150,21 @@ public sealed class UIHome : UIWidget<VMHome>
     /// <summary>Home-owned world reward scatter, independent of opening story lifetime.</summary>
     [SerializeField]
     private HomeRewardView rewards;
+
+    /// <summary>Updates the daily notification without changing access.</summary>
+    /// <param name="visible">Any currently claimable row or stage.</param>
+    public void ShowDailyDot(bool visible)
+    {
+        dailyDot.SetActive(visible);
+    }
+
+    /// <summary>Chooses the current first function without rebinding the activity list.</summary>
+    /// <param name="dailyFirst">Whether the market feature is still pending.</param>
+    public void SelectDailyTarget(bool dailyFirst)
+    {
+        dailyTarget.Select(dailyFirst);
+        marketTarget.Select(!dailyFirst);
+    }
 
     /// <summary>Resets transient page presentation on activation.</summary>
     /// <returns>Whether the page became active.</returns>
@@ -294,7 +321,16 @@ public sealed class UIHome : UIWidget<VMHome>
             }
             else if (entry.group == nameof(HomeEntryGroup.Function))
             {
-                presentation.Position = new Vector2(0, -functionIndex * 112);
+                int slot = functionIndex;
+                if (dailyTarget.enabled)
+                {
+                    if (entry.route == HomeEntryRoute.Task)
+                        slot = 0;
+                    else if (entry.route == HomeEntryRoute.Market)
+                        slot = 1;
+                }
+
+                presentation.Position = new Vector2(0, -slot * 112);
                 if (entry.visible)
                     functionIndex++;
             }

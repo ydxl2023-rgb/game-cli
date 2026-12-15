@@ -3538,6 +3538,28 @@ namespace Config
         public const int TEXT_IDLE_WAN = 92131085;
         public const int TEXT_IDLE_YI = 92131086;
         public const int TEXT_IDLE_INFO_LAYOUT = 92131087;
+        public const int TEXT_FIRST_RECHARGE_FEATURE = 17001043;
+        public const int TEXT_FIRST_RECHARGE_DAY = 18000010;
+        public const int TEXT_FIRST_RECHARGE_PRICE = 18000011;
+        public const int TEXT_FIRST_RECHARGE_TIER = 18000012;
+        public const int TEXT_FIRST_RECHARGE_BASE = 18000013;
+        public const int TEXT_FIRST_RECHARGE_EXTRA = 18000014;
+        public const int TEXT_FIRST_RECHARGE_UNKNOWN = 18000015;
+        public const int TEXT_FIRST_RECHARGE_ATTACK = 18000016;
+        public const int TEXT_FIRST_RECHARGE_ARMOR = 18000017;
+        public const int TEXT_FIRST_RECHARGE_LIFE = 18000018;
+        public const int TEXT_TASK_ITEM_70021_NAME = 18240042;
+        public const int TEXT_TASK_ITEM_70021_DESC = 18240043;
+        public const int TEXT_TASK_ITEM_59002_NAME = 18218004;
+        public const int TEXT_TASK_ITEM_59002_DESC = 18218005;
+        public const int TEXT_TASK_ITEM_55006_NAME = 18210012;
+        public const int TEXT_TASK_ITEM_55006_DESC = 18210013;
+        public const int TEXT_FIRST_RECHARGE_TIER_LABEL = 18000019;
+        public const int TEXT_FIRST_RECHARGE_DISMISS = 18000020;
+        public const int TEXT_DAILY_FEATURE = 17001019;
+        public const int TEXT_DAILY_TIME = 18000201;
+        public const int TEXT_DAILY_SCORE = 18000202;
+        public const int TEXT_DAILY_SCORE_DESC = 18000203;
         /// <summary>
         /// config CommonTextConfig table
         /// </summary>

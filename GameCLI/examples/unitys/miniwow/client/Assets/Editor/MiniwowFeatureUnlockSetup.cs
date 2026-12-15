@@ -42,6 +42,33 @@ public static class MiniwowFeatureUnlockSetup
         EditorApplication.update += OnUpdate;
     }
 
+    /// <summary>Pairs each configured feature with its icon, allowing several features to share one sprite.</summary>
+    /// <param name="fields">Isolated unlock widget bindings.</param>
+    /// <param name="features">Exported feature rows in workbook order.</param>
+    /// <param name="skipAssets">Whether the original artwork is still awaiting import.</param>
+    internal static void BindFeatureCatalog(SerializedObject fields, JObject features, bool skipAssets)
+    {
+        var sprites = fields.FindProperty("sprites");
+        var ids = fields.FindProperty("featureIds");
+        sprites.arraySize = features.Count;
+        ids.arraySize = features.Count;
+        int index = 0;
+        foreach (var row in features.Properties())
+        {
+            ids.GetArrayElementAtIndex(index).intValue = (int)row.Value["ID"];
+            if (!skipAssets)
+            {
+                var sprite = AssetDatabase.LoadAssetAtPath<Sprite>((string)row.Value["IconPath"]);
+                if (!sprite)
+                    throw new InvalidDataException(row.Name);
+
+                sprites.GetArrayElementAtIndex(index).objectReferenceValue = sprite;
+            }
+
+            index++;
+        }
+    }
+
     /// <summary>Consumes a single validated preview or write request.</summary>
     private static void OnUpdate()
     {
@@ -74,11 +101,15 @@ public static class MiniwowFeatureUnlockSetup
         var config = File.ReadAllText("Assets/Data/Jsons/Excels/HomeFeatureConfig.bytes");
         var features = (JObject)JObject.Parse(config)["data"];
         var icons = images.Properties().Where(row => (int)row.Value["feature"] != 0).ToArray();
-        if (features.Count != 6 || icons.Length != features.Count || images.Count != 13)
+        if (icons.Length != 6 || features.Count < icons.Length || images.Count != 13)
             throw new InvalidDataException(inputs);
 
         foreach (var row in icons)
             if ((string)features[(string)row.Value["feature"]]["IconPath"] != (string)row.Value["target"])
+                throw new InvalidDataException(row.Name);
+
+        foreach (var row in features.Properties())
+            if (!icons.Any(icon => (string)icon.Value["target"] == (string)row.Value["IconPath"]))
                 throw new InvalidDataException(row.Name);
 
         foreach (var row in images.Properties())
@@ -123,17 +154,7 @@ public static class MiniwowFeatureUnlockSetup
                     BindLabels(graphic, source["item"], images, fields, dryRun);
             }
 
-            var sprites = fields.FindProperty("sprites");
-            var ids = fields.FindProperty("featureIds");
-            sprites.arraySize = icons.Length;
-            ids.arraySize = icons.Length;
-            for (int index = 0; index < icons.Length; index++)
-            {
-                ids.GetArrayElementAtIndex(index).intValue = (int)icons[index].Value["feature"];
-                if (!dryRun)
-                    sprites.GetArrayElementAtIndex(index).objectReferenceValue =
-                        AssetDatabase.LoadAssetAtPath<Sprite>((string)icons[index].Value["target"]);
-            }
+            BindFeatureCatalog(fields, features, dryRun);
 
             var animation = canvas.gameObject.AddComponent<Animation>();
             animation.playAutomatically = false;

@@ -1,0 +1,386 @@
+{
+  "uiName": "UIDailyTask",
+  "referenceResolution": {
+    "width": 1080,
+    "height": 2340
+  },
+  "nodes": [
+    {
+      "id": "Snapshot",
+      "name": "Snapshot",
+      "element": "container",
+      "rect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1080.0,
+        "height": 2340.0
+      },
+      "style": {
+        "sprite": "",
+        "color": "#FFFFFF00",
+        "imageType": "Simple"
+      },
+      "children": []
+    },
+    {
+      "id": "CloseClick",
+      "name": "CloseClick",
+      "element": "button",
+      "rect": {
+        "x": 0.0,
+        "y": 0.0,
+        "width": 1080.0,
+        "height": 2340.0
+      },
+      "style": {
+        "sprite": "",
+        "color": "#FFFFFF00",
+        "imageType": "Simple"
+      },
+      "children": []
+    },
+    {
+      "id": "common_bg_9_5",
+      "name": "common_bg_9_5",
+      "element": "image",
+      "rect": {
+        "x": 60.0,
+        "y": 403.5,
+        "width": 955.5,
+        "height": 1509.0
+      },
+      "style": {
+        "sprite": "common_bg_9_5",
+        "color": "#FFFFFFFF",
+        "imageType": "Sliced"
+      },
+      "children": []
+    },
+    {
+      "id": "csb_bg_6",
+      "name": "csb_bg_6",
+      "element": "image",
+      "rect": {
+        "x": 3.0,
+        "y": 355.5,
+        "width": 1071.0,
+        "height": 66.0
+      },
+      "style": {
+        "sprite": "csb_bg_6",
+        "color": "#FFFFFFFF",
+        "imageType": "Simple"
+      },
+      "children": []
+    },
+    {
+      "id": "dt_bg_1",
+      "name": "dt_bg_1",
+      "element": "image",
+      "rect": {
+        "x": 96.0,
+        "y": 426.0,
+        "width": 890.1000148057938,
+        "height": 321.21000534296036
+      },
+      "style": {
+        "sprite": "dt_bg_1",
+        "color": "#FFFFFFFF",
+        "imageType": "Simple"
+      },
+      "children": []
+    },
+    {
+      "id": "common_bg_6_8",
+      "name": "common_bg_6_8",
+      "element": "image",
+      "rect": {
+        "x": 96.0,
+        "y": 426.0,
+        "width": 417.6000062227249,
+        "height": 55.2000008225441
+      },
+      "style": {
+        "sprite": "common_bg_6_8",
+        "color": "#FFFFFFFF",
+        "imageType": "Sliced"
+      },
+      "children": []
+    },
+    {
+      "id": "small_time",
+      "name": "small_time",
+      "element": "image",
+      "rect": {
+        "x": 103.5,
+        "y": 421.5,
+        "width": 57.600000858306885,
+        "height": 57.600000858306885
+      },
+      "style": {
+        "sprite": "small_time",
+        "color": "#FFFFFFFF",
+        "imageType": "Simple"
+      },
+      "children": []
+    },
+    {
+      "id": "common_bg_5",
+      "name": "common_bg_5",
+      "element": "image",
+      "rect": {
+        "x": 106.5,
+        "y": 843.0,
+        "width": 104.40000414848328,
+        "height": 33.300001323223114
+      },
+      "style": {
+        "sprite": "common_bg_5",
+        "color": "#FFFFFFFF",
+        "imageType": "Sliced"
+      },
+      "children": []
+    },
+    {
+      "id": "common_bg_8_0",
+      "name": "common_bg_8_0",
+      "element": "image",
+      "rect": {
+        "x": 99.0,
+        "y": 886.5,
+        "width": 882.0,
+        "height": 982.5
+      },
+      "style": {
+        "sprite": "common_bg_8_0",
+        "color": "#FFFFFFFF",
+        "imageType": "Sliced"
+      },
+      "children": []
+    },
+    {
+      "id": "Track",
+      "name": "Track",
+      "element": "image",
+      "rect": {
+        "x": 145.5,
+        "y": 807.0,
+        "width": 825.0,
+        "height": 33.0
+      },
+      "style": {
+        "sprite": "dt_bg_4",
+        "color": "#FFFFFFFF",
+        "imageType": "Simple"
+      },
+      "children": []
+    },
+    {
+      "id": "ProgressFill",
+      "name": "ProgressFill",
+      "element": "image",
+      "rect": {
+        "x": 148.5,
+        "y": 810.0,
+        "width": 819.0,
+        "height": 27.0
+      },
+      "style": {
+        "sprite": "dt_bg_5",
+        "color": "#FFFFFFFF",
+        "imageType": "Simple"
+      },
+      "children": []
+    },
+    {
+      "id": "ScoreClick",
+      "name": "ScoreClick",
+      "element": "button",
+      "rect": {
+        "x": 79.5,
+        "y": 723.0,
+        "width": 162.0,
+        "height": 165.0
+      },
+      "style": {
+        "sprite": "big_dt",
+        "color": "#FFFFFFFF",
+        "imageType": "Simple"
+      },
+      "children": []
+    },
+    {
+      "id": "Score",
+      "name": "Score",
+      "element": "text",
+      "rect": {
+        "x": 106.5,
+        "y": 838.5,
+        "width": 105.0,
+        "height": 43.5
+      },
+      "style": {
+        "sprite": "",
+        "color": "#FFFFFF00",
+        "imageType": "Simple"
+      },
+      "children": []
+    },
+    {
+      "id": "RefreshTime",
+      "name": "RefreshTime",
+      "element": "text",
+      "rect": {
+        "x": 166.5,
+        "y": 433.5,
+        "width": 405.0,
+        "height": 39.0
+      },
+      "style": {
+        "sprite": "",
+        "color": "#FFFFFF00",
+        "imageType": "Simple"
+      },
+      "children": []
+    },
+    {
+      "id": "Tasks",
+      "name": "Tasks",
+      "element": "container",
+      "rect": {
+        "x": 109.5,
+        "y": 901.5,
+        "width": 859.5,
+        "height": 961.5
+      },
+      "style": {
+        "sprite": "",
+        "color": "#FFFFFF00",
+        "imageType": "Simple"
+      },
+      "children": []
+    },
+    {
+      "id": "Dismiss",
+      "name": "Dismiss",
+      "element": "text",
+      "rect": {
+        "x": 345.0,
+        "y": 2085.0,
+        "width": 390.0,
+        "height": 51.0
+      },
+      "style": {
+        "sprite": "",
+        "color": "#FFFFFF00",
+        "imageType": "Simple"
+      },
+      "children": []
+    },
+    {
+      "id": "Box0",
+      "name": "Box0",
+      "element": "button",
+      "rect": {
+        "x": 202.5,
+        "y": 748.5,
+        "width": 120.0,
+        "height": 111.0
+      },
+      "style": {
+        "sprite": "Chest_icon_2",
+        "color": "#FFFFFFFF",
+        "imageType": "Simple"
+      },
+      "children": [
+        {
+          "id": "Threshold0",
+          "name": "Threshold0",
+          "element": "text",
+          "rect": {
+            "x": 202.5,
+            "y": 852.0,
+            "width": 120.0,
+            "height": 43.5
+          },
+          "style": {
+            "sprite": "",
+            "color": "#FFFFFF00",
+            "imageType": "Simple"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "Box1",
+      "name": "Box1",
+      "element": "button",
+      "rect": {
+        "x": 202.5,
+        "y": 748.5,
+        "width": 120.0,
+        "height": 111.0
+      },
+      "style": {
+        "sprite": "Chest_icon_2",
+        "color": "#FFFFFFFF",
+        "imageType": "Simple"
+      },
+      "children": [
+        {
+          "id": "Threshold1",
+          "name": "Threshold1",
+          "element": "text",
+          "rect": {
+            "x": 202.5,
+            "y": 852.0,
+            "width": 120.0,
+            "height": 43.5
+          },
+          "style": {
+            "sprite": "",
+            "color": "#FFFFFF00",
+            "imageType": "Simple"
+          },
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "Box2",
+      "name": "Box2",
+      "element": "button",
+      "rect": {
+        "x": 202.5,
+        "y": 748.5,
+        "width": 120.0,
+        "height": 111.0
+      },
+      "style": {
+        "sprite": "Chest_icon_2",
+        "color": "#FFFFFFFF",
+        "imageType": "Simple"
+      },
+      "children": [
+        {
+          "id": "Threshold2",
+          "name": "Threshold2",
+          "element": "text",
+          "rect": {
+            "x": 202.5,
+            "y": 852.0,
+            "width": 120.0,
+            "height": 43.5
+          },
+          "style": {
+            "sprite": "",
+            "color": "#FFFFFF00",
+            "imageType": "Simple"
+          },
+          "children": []
+        }
+      ]
+    }
+  ]
+}

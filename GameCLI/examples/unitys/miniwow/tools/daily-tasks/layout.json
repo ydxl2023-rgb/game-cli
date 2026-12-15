@@ -1,0 +1,1821 @@
+{
+  "FundTaskMainPage": {
+    "package": "sozyngbc",
+    "id": "kj8x11",
+    "name": "FundTaskMainPage",
+    "width": 720,
+    "height": 1560,
+    "extension": 0,
+    "children": [
+      {
+        "kind": 9,
+        "source": "103u3d7",
+        "package": "g1d8o2bx",
+        "id": "n2_kj8x",
+        "name": "bg",
+        "x": 0,
+        "y": 1,
+        "sourceName": "BlurBlackBG",
+        "sourceSize": [
+          720,
+          1560
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": false,
+        "gray": false,
+        "relations": [
+          {
+            "target": -1,
+            "kinds": [
+              [
+                14,
+                false
+              ],
+              [
+                15,
+                false
+              ]
+            ]
+          }
+        ],
+        "gears": []
+      },
+      {
+        "kind": 9,
+        "source": "k27qbk34py",
+        "package": "g1d8o2bx",
+        "id": "n29_kj8x",
+        "name": "taskBtn",
+        "x": 138,
+        "y": 1271,
+        "sourceName": "CommonWindowTabButton",
+        "sourceSize": [
+          181,
+          75
+        ],
+        "size": [
+          220,
+          75
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [
+          {
+            "target": -1,
+            "kinds": [
+              [
+                3,
+                false
+              ],
+              [
+                10,
+                false
+              ]
+            ]
+          }
+        ],
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 2,
+            "pages": [
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 9,
+        "source": "k27qbk34py",
+        "package": "g1d8o2bx",
+        "id": "n28_kj8x",
+        "name": "passBtn",
+        "x": 364,
+        "y": 1271,
+        "sourceName": "CommonWindowTabButton",
+        "sourceSize": [
+          181,
+          75
+        ],
+        "size": [
+          220,
+          75
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [
+          {
+            "target": -1,
+            "kinds": [
+              [
+                3,
+                false
+              ],
+              [
+                10,
+                false
+              ]
+            ]
+          }
+        ],
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 2,
+            "pages": [
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 0,
+        "source": "h87w1geiuut",
+        "package": "g1d8o2bx",
+        "id": "n31_kj8x",
+        "name": "n31",
+        "x": 40,
+        "y": 269,
+        "sourceName": "common_bg_9_5",
+        "sourceSize": [
+          300,
+          300
+        ],
+        "size": [
+          637,
+          1006
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [
+          {
+            "target": -1,
+            "kinds": [
+              [
+                3,
+                false
+              ],
+              [
+                10,
+                false
+              ]
+            ]
+          }
+        ],
+        "flip": 0,
+        "gears": []
+      },
+      {
+        "kind": 0,
+        "source": "kj8x1g",
+        "package": "sozyngbc",
+        "id": "n32_kj8x",
+        "name": "n32",
+        "x": 2,
+        "y": 237,
+        "sourceName": "csb_bg_6",
+        "sourceSize": [
+          714,
+          44
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [
+          {
+            "target": -1,
+            "kinds": [
+              [
+                3,
+                false
+              ],
+              [
+                10,
+                false
+              ]
+            ]
+          }
+        ],
+        "flip": 0,
+        "gears": []
+      },
+      {
+        "kind": 9,
+        "source": "kj8x1n",
+        "package": "sozyngbc",
+        "id": "n1_kj8x",
+        "name": "pass",
+        "x": 3,
+        "y": 238,
+        "sourceName": "FundTaskPassPage",
+        "sourceSize": [
+          720,
+          1047
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [
+          {
+            "target": -1,
+            "kinds": [
+              [
+                3,
+                false
+              ],
+              [
+                10,
+                false
+              ]
+            ]
+          }
+        ],
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 1,
+            "pages": [
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 9,
+        "source": "xl2o1h",
+        "package": "sozyngbc",
+        "id": "n34_7y8u",
+        "name": "task",
+        "x": 0,
+        "y": 276,
+        "sourceName": "DailyTaskType2Page",
+        "sourceSize": [
+          720,
+          1560
+        ],
+        "size": [
+          720,
+          986
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [
+          {
+            "target": -1,
+            "kinds": [
+              [
+                3,
+                false
+              ],
+              [
+                10,
+                false
+              ]
+            ]
+          }
+        ],
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 1,
+            "pages": [
+              "1"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 6,
+        "source": null,
+        "package": "sozyngbc",
+        "id": "n35_7y8u",
+        "name": "n35",
+        "x": 249,
+        "y": 1390,
+        "size": [
+          220,
+          34
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [
+          {
+            "target": -1,
+            "kinds": [
+              [
+                3,
+                false
+              ],
+              [
+                10,
+                false
+              ]
+            ]
+          }
+        ],
+        "textFormat": {
+          "font": null,
+          "size": 24,
+          "color": [
+            183,
+            178,
+            167,
+            255
+          ],
+          "align": 0,
+          "vertical": 0,
+          "lineSpacing": 3,
+          "letterSpacing": 0,
+          "ubb": false,
+          "auto": 1,
+          "underline": false,
+          "italic": false,
+          "bold": false,
+          "single": false,
+          "outline": [
+            [
+              0,
+              0,
+              0,
+              255
+            ],
+            2.0
+          ]
+        },
+        "text": "点击任意处关闭界面",
+        "gears": []
+      }
+    ],
+    "controllers": [
+      {
+        "name": "status",
+        "autoRadio": false,
+        "pages": [
+          [
+            "0",
+            "未购买"
+          ],
+          [
+            "1",
+            "购买进阶战令"
+          ],
+          [
+            "2",
+            "购买豪华战令"
+          ],
+          [
+            "3",
+            "全部购买"
+          ]
+        ]
+      },
+      {
+        "name": "model",
+        "autoRadio": false,
+        "pages": [
+          [
+            "0",
+            "战令"
+          ],
+          [
+            "1",
+            "任务"
+          ]
+        ]
+      },
+      {
+        "name": "open",
+        "autoRadio": false,
+        "pages": [
+          [
+            "0",
+            "开启"
+          ],
+          [
+            "1",
+            "未开启"
+          ]
+        ]
+      }
+    ],
+    "transitions": [],
+    "relations": []
+  },
+  "DailyTaskType2Page": {
+    "package": "sozyngbc",
+    "id": "xl2o1h",
+    "name": "DailyTaskType2Page",
+    "width": 720,
+    "height": 1560,
+    "extension": 0,
+    "children": [
+      {
+        "kind": 0,
+        "source": "pzdz2j",
+        "package": "sozyngbc",
+        "id": "n38_7y8u",
+        "name": "n38",
+        "x": 64,
+        "y": 8,
+        "sourceName": "dt_bg_1",
+        "sourceSize": [
+          690,
+          249
+        ],
+        "scale": [
+          0.8600000143051147,
+          0.8600000143051147
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": []
+      },
+      {
+        "kind": 0,
+        "source": "ih3sbk34gc",
+        "package": "g1d8o2bx",
+        "id": "n4_k27q",
+        "name": "n4",
+        "x": 64,
+        "y": 8,
+        "sourceName": "common_bg_6_8",
+        "sourceSize": [
+          73,
+          46
+        ],
+        "size": [
+          348,
+          46
+        ],
+        "scale": [
+          0.800000011920929,
+          0.800000011920929
+        ],
+        "alpha": 0.5979999899864197,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "imageColor": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "flip": 0,
+        "gears": []
+      },
+      {
+        "kind": 0,
+        "source": "nl42bk34jx",
+        "package": "p5rgfp2d",
+        "id": "n5_k27q",
+        "name": "n5",
+        "x": 69,
+        "y": 5,
+        "sourceName": "small_time",
+        "sourceSize": [
+          48,
+          48
+        ],
+        "scale": [
+          0.800000011920929,
+          0.800000011920929
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": []
+      },
+      {
+        "kind": 6,
+        "source": null,
+        "package": "sozyngbc",
+        "id": "n6_k27q",
+        "name": "RefreshTime",
+        "x": 111,
+        "y": 13,
+        "size": [
+          162,
+          26
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "textFormat": {
+          "font": null,
+          "size": 18,
+          "color": [
+            229,
+            211,
+            182,
+            255
+          ],
+          "align": 0,
+          "vertical": 0,
+          "lineSpacing": 3,
+          "letterSpacing": 0,
+          "ubb": false,
+          "auto": 1,
+          "underline": false,
+          "italic": false,
+          "bold": false,
+          "single": false,
+          "outline": [
+            [
+              44,
+              33,
+              25,
+              255
+            ],
+            2.0
+          ]
+        },
+        "text": null,
+        "gears": []
+      },
+      {
+        "kind": 9,
+        "source": "7y8u28",
+        "package": "sozyngbc",
+        "id": "n37_7y8u",
+        "name": "ProgressBar",
+        "x": 97,
+        "y": 262,
+        "sourceName": "DailyTaskProgressBar",
+        "sourceSize": [
+          550,
+          22
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "gears": []
+      },
+      {
+        "kind": 4,
+        "source": null,
+        "package": "sozyngbc",
+        "id": "n9_k27q",
+        "name": "ScoreBtn",
+        "x": 107,
+        "y": 261,
+        "size": [
+          154,
+          157
+        ],
+        "scale": [
+          0.699999988079071,
+          0.699999988079071
+        ],
+        "pivot": [
+          0.5,
+          0.5,
+          true
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "loader": {
+          "url": "ui://sozyngbcpzdz2e",
+          "align": 0,
+          "vertical": 0,
+          "fill": 4,
+          "shrink": false,
+          "auto": false
+        },
+        "gears": []
+      },
+      {
+        "kind": 0,
+        "source": "q2mybk3400",
+        "package": "g1d8o2bx",
+        "id": "n12_k27q",
+        "name": "n12",
+        "x": 71,
+        "y": 286,
+        "sourceName": "common_bg_5",
+        "sourceSize": [
+          93,
+          37
+        ],
+        "size": [
+          116,
+          37
+        ],
+        "scale": [
+          0.6000000238418579,
+          0.6000000238418579
+        ],
+        "alpha": 0.8500000238418579,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "imageColor": [
+          0,
+          0,
+          0,
+          255
+        ],
+        "flip": 0,
+        "gears": []
+      },
+      {
+        "kind": 6,
+        "source": null,
+        "package": "sozyngbc",
+        "id": "n13_k27q",
+        "name": "Score",
+        "x": 90,
+        "y": 283,
+        "size": [
+          30,
+          29
+        ],
+        "pivot": [
+          0.5,
+          0.0,
+          false
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "textFormat": {
+          "font": null,
+          "size": 20,
+          "color": [
+            255,
+            217,
+            0,
+            255
+          ],
+          "align": 0,
+          "vertical": 0,
+          "lineSpacing": 3,
+          "letterSpacing": 0,
+          "ubb": false,
+          "auto": 1,
+          "underline": false,
+          "italic": false,
+          "bold": false,
+          "single": false,
+          "outline": [
+            [
+              28,
+              20,
+              13,
+              255
+            ],
+            2.0
+          ]
+        },
+        "text": null,
+        "gears": []
+      },
+      {
+        "kind": 10,
+        "source": null,
+        "package": "sozyngbc",
+        "id": "n21_k27q",
+        "name": "Boxes",
+        "x": 135,
+        "y": 223,
+        "size": [
+          488,
+          74
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "listLayout": {
+          "layout": 1,
+          "selection": 0,
+          "align": 0,
+          "vertical": 0,
+          "lineGap": 0,
+          "columnGap": -39,
+          "lineCount": 0,
+          "columnCount": 0,
+          "autoResize": true
+        },
+        "template": "ui://sozyngbcpzdz2c",
+        "listItems": [],
+        "gears": []
+      },
+      {
+        "kind": 0,
+        "source": "a1zxbk34cy",
+        "package": "g1d8o2bx",
+        "id": "n22_k27q",
+        "name": "n22",
+        "x": 66,
+        "y": 315,
+        "sourceName": "common_bg_8_0",
+        "sourceSize": [
+          100,
+          100
+        ],
+        "size": [
+          588,
+          655
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": []
+      },
+      {
+        "kind": 10,
+        "source": null,
+        "package": "sozyngbc",
+        "id": "n34_k27q",
+        "name": "Tasks",
+        "x": 73,
+        "y": 325,
+        "size": [
+          573,
+          641
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "listLayout": {
+          "layout": 0,
+          "selection": 0,
+          "align": 0,
+          "vertical": 0,
+          "lineGap": 3,
+          "columnGap": 0,
+          "lineCount": 0,
+          "columnCount": 0,
+          "autoResize": true
+        },
+        "template": "ui://sozyngbcpzdz2d",
+        "listItems": [],
+        "gears": []
+      }
+    ],
+    "controllers": [
+      {
+        "name": "Tabs",
+        "autoRadio": false,
+        "pages": [
+          [
+            "0",
+            "日常任务"
+          ],
+          [
+            "1",
+            "周常任务"
+          ],
+          [
+            "2",
+            "成就奖励"
+          ]
+        ]
+      }
+    ],
+    "transitions": [],
+    "relations": []
+  },
+  "DailyTaskCom": {
+    "package": "sozyngbc",
+    "id": "pzdz2d",
+    "name": "DailyTaskCom",
+    "width": 681,
+    "height": 188,
+    "extension": 0,
+    "children": [
+      {
+        "kind": 0,
+        "source": "lhvtbk33wv",
+        "package": "g1d8o2bx",
+        "id": "n33_k27q",
+        "name": "n33",
+        "x": 0,
+        "y": 0,
+        "sourceName": "common_bg_11",
+        "sourceSize": [
+          168,
+          127
+        ],
+        "size": [
+          681,
+          188
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [
+          {
+            "target": -1,
+            "kinds": [
+              [
+                14,
+                false
+              ]
+            ]
+          }
+        ],
+        "flip": 0,
+        "gears": []
+      },
+      {
+        "kind": 0,
+        "source": "pzdz2k",
+        "package": "sozyngbc",
+        "id": "n24_k27q",
+        "name": "n24",
+        "x": 13,
+        "y": 8,
+        "sourceName": "mail_bg_1",
+        "sourceSize": [
+          503,
+          50
+        ],
+        "size": [
+          662,
+          50
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [
+          {
+            "target": -1,
+            "kinds": [
+              [
+                14,
+                false
+              ]
+            ]
+          }
+        ],
+        "flip": 0,
+        "gears": []
+      },
+      {
+        "kind": 6,
+        "source": null,
+        "package": "sozyngbc",
+        "id": "n23_k27q",
+        "name": "Title1",
+        "x": 27,
+        "y": 13,
+        "size": [
+          163,
+          36
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "textFormat": {
+          "font": "HanYiJingKai",
+          "size": 26,
+          "color": [
+            79,
+            236,
+            24,
+            255
+          ],
+          "align": 0,
+          "vertical": 0,
+          "lineSpacing": 3,
+          "letterSpacing": 0,
+          "ubb": false,
+          "auto": 1,
+          "underline": false,
+          "italic": false,
+          "bold": false,
+          "single": false,
+          "outline": [
+            [
+              14,
+              54,
+              0,
+              255
+            ],
+            2.0
+          ]
+        },
+        "text": null,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 0,
+            "pages": [
+              "1"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 6,
+        "source": null,
+        "package": "sozyngbc",
+        "id": "n31_k27q",
+        "name": "Title2",
+        "x": 27,
+        "y": 13,
+        "size": [
+          163,
+          36
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "textFormat": {
+          "font": "HanYiJingKai",
+          "size": 26,
+          "color": [
+            255,
+            245,
+            228,
+            255
+          ],
+          "align": 0,
+          "vertical": 0,
+          "lineSpacing": 3,
+          "letterSpacing": 0,
+          "ubb": false,
+          "auto": 1,
+          "underline": false,
+          "italic": false,
+          "bold": false,
+          "single": false,
+          "outline": [
+            [
+              113,
+              86,
+              54,
+              255
+            ],
+            2.0
+          ]
+        },
+        "text": null,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 0,
+            "pages": [
+              "0",
+              "2"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 6,
+        "source": null,
+        "package": "sozyngbc",
+        "id": "n25_k27q",
+        "name": "Progress1",
+        "x": 579,
+        "y": 13,
+        "size": [
+          71,
+          36
+        ],
+        "pivot": [
+          1.0,
+          0.0,
+          false
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [
+          {
+            "target": -1,
+            "kinds": [
+              [
+                2,
+                false
+              ]
+            ]
+          }
+        ],
+        "textFormat": {
+          "font": "HanYiJingKai",
+          "size": 26,
+          "color": [
+            79,
+            236,
+            24,
+            255
+          ],
+          "align": 0,
+          "vertical": 0,
+          "lineSpacing": 3,
+          "letterSpacing": 0,
+          "ubb": false,
+          "auto": 1,
+          "underline": false,
+          "italic": false,
+          "bold": false,
+          "single": false,
+          "outline": [
+            [
+              14,
+              54,
+              0,
+              255
+            ],
+            2.0
+          ]
+        },
+        "text": null,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 0,
+            "pages": [
+              "1"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 6,
+        "source": null,
+        "package": "sozyngbc",
+        "id": "n32_k27q",
+        "name": "Progress2",
+        "x": 579,
+        "y": 13,
+        "size": [
+          71,
+          36
+        ],
+        "pivot": [
+          1.0,
+          0.0,
+          false
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [
+          {
+            "target": -1,
+            "kinds": [
+              [
+                2,
+                false
+              ]
+            ]
+          }
+        ],
+        "textFormat": {
+          "font": "HanYiJingKai",
+          "size": 26,
+          "color": [
+            255,
+            245,
+            228,
+            255
+          ],
+          "align": 0,
+          "vertical": 0,
+          "lineSpacing": 3,
+          "letterSpacing": 0,
+          "ubb": false,
+          "auto": 1,
+          "underline": false,
+          "italic": false,
+          "bold": false,
+          "single": false,
+          "outline": [
+            [
+              113,
+              86,
+              54,
+              255
+            ],
+            2.0
+          ]
+        },
+        "text": null,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 0,
+            "pages": [
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 10,
+        "source": null,
+        "package": "sozyngbc",
+        "id": "n26_k27q",
+        "name": "Rewards",
+        "x": 33,
+        "y": 71,
+        "size": [
+          719,
+          163
+        ],
+        "scale": [
+          0.6000000238418579,
+          0.6000000238418579
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [
+          {
+            "target": -1,
+            "kinds": [
+              [
+                14,
+                false
+              ],
+              [
+                19,
+                false
+              ]
+            ]
+          }
+        ],
+        "listLayout": {
+          "layout": 1,
+          "selection": 0,
+          "align": 0,
+          "vertical": 0,
+          "lineGap": 0,
+          "columnGap": 16,
+          "lineCount": 0,
+          "columnCount": 0,
+          "autoResize": true
+        },
+        "template": "ui://g1d8o2bxlhvtbk33wt",
+        "listItems": [],
+        "gears": []
+      },
+      {
+        "kind": 9,
+        "source": "lhvtbk33ws",
+        "package": "g1d8o2bx",
+        "id": "n27_k27q",
+        "name": "GotoBtn",
+        "x": 468,
+        "y": 69,
+        "sourceName": "CommonButtonBig",
+        "sourceSize": [
+          280,
+          111
+        ],
+        "size": [
+          210,
+          111
+        ],
+        "scale": [
+          0.75,
+          0.75
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [
+          {
+            "target": -1,
+            "kinds": [
+              [
+                2,
+                false
+              ]
+            ]
+          }
+        ],
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 0,
+            "pages": [
+              "0"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 9,
+        "source": "lhvtbk33ws",
+        "package": "g1d8o2bx",
+        "id": "n28_k27q",
+        "name": "GetBtn",
+        "x": 468,
+        "y": 69,
+        "sourceName": "CommonButtonBig",
+        "sourceSize": [
+          280,
+          111
+        ],
+        "size": [
+          210,
+          111
+        ],
+        "scale": [
+          0.75,
+          0.75
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [
+          {
+            "target": -1,
+            "kinds": [
+              [
+                2,
+                false
+              ]
+            ]
+          }
+        ],
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 0,
+            "pages": [
+              "1"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 0,
+        "source": "ih3sbk34gn",
+        "package": "g1d8o2bx",
+        "id": "n29_k27q",
+        "name": "n29",
+        "x": 536,
+        "y": 84,
+        "sourceName": "common_bg_11_2",
+        "sourceSize": [
+          71,
+          69
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [
+          {
+            "target": -1,
+            "kinds": [
+              [
+                2,
+                false
+              ]
+            ]
+          }
+        ],
+        "imageColor": [
+          192,
+          144,
+          107,
+          255
+        ],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 0,
+            "pages": [
+              "2"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 6,
+        "source": null,
+        "package": "sozyngbc",
+        "id": "n30_k27q",
+        "name": "n30",
+        "x": 526,
+        "y": 97,
+        "size": [
+          88,
+          39
+        ],
+        "pivot": [
+          0.5,
+          0.0,
+          false
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [
+          {
+            "target": -1,
+            "kinds": [
+              [
+                2,
+                false
+              ]
+            ]
+          }
+        ],
+        "textFormat": {
+          "font": "HanYiJingKai",
+          "size": 28,
+          "color": [
+            139,
+            87,
+            62,
+            255
+          ],
+          "align": 0,
+          "vertical": 0,
+          "lineSpacing": 3,
+          "letterSpacing": 0,
+          "ubb": false,
+          "auto": 1,
+          "underline": false,
+          "italic": false,
+          "bold": false,
+          "single": false,
+          "outline": [
+            [
+              200,
+              177,
+              132,
+              255
+            ],
+            2.0
+          ]
+        },
+        "text": "已领取",
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 0,
+            "pages": [
+              "2"
+            ]
+          }
+        ]
+      }
+    ],
+    "controllers": [
+      {
+        "name": "State",
+        "autoRadio": false,
+        "pages": [
+          [
+            "0",
+            "未完成"
+          ],
+          [
+            "1",
+            "可领取"
+          ],
+          [
+            "2",
+            "已领取"
+          ]
+        ]
+      }
+    ],
+    "transitions": [],
+    "relations": []
+  },
+  "DailyTaskProgressBar": {
+    "package": "sozyngbc",
+    "id": "7y8u28",
+    "name": "DailyTaskProgressBar",
+    "width": 550,
+    "height": 22,
+    "extension": 14,
+    "children": [
+      {
+        "kind": 0,
+        "source": "7y8u29",
+        "package": "sozyngbc",
+        "id": "n10_k27q",
+        "name": "n10",
+        "x": 0,
+        "y": 0,
+        "sourceName": "dt_bg_4",
+        "sourceSize": [
+          529,
+          31
+        ],
+        "size": [
+          550,
+          22
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": []
+      },
+      {
+        "kind": 0,
+        "source": "7y8u2a",
+        "package": "sozyngbc",
+        "id": "n11_k27q",
+        "name": "bar",
+        "x": 2,
+        "y": 2,
+        "sourceName": "dt_bg_5",
+        "sourceSize": [
+          105,
+          27
+        ],
+        "size": [
+          546,
+          18
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": []
+      }
+    ],
+    "controllers": [],
+    "transitions": [],
+    "relations": []
+  },
+  "DailyRewardBox": {
+    "package": "sozyngbc",
+    "id": "pzdz2c",
+    "name": "DailyRewardBox",
+    "width": 148,
+    "height": 197,
+    "extension": 0,
+    "children": [
+      {
+        "kind": 3,
+        "source": null,
+        "package": "sozyngbc",
+        "id": "n21_j5g4",
+        "name": "Effect0",
+        "x": 77,
+        "y": 78,
+        "size": [
+          2,
+          2
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 1,
+            "pages": [
+              "1"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 9,
+        "source": "stj74y",
+        "package": "g1d8o2bx",
+        "id": "n14_k27q",
+        "name": "SmallBoxBtn",
+        "x": -66,
+        "y": -53,
+        "sourceName": "CommonButton",
+        "sourceSize": [
+          200,
+          100
+        ],
+        "size": [
+          284,
+          260
+        ],
+        "scale": [
+          0.25,
+          0.25
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": true,
+        "relations": [],
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 0,
+            "pages": [
+              "0"
+            ]
+          },
+          {
+            "kind": 3,
+            "controller": 1
+          },
+          {
+            "kind": 7,
+            "controller": 1,
+            "values": {
+              "0": "ui://sozyngbcpzdz2f",
+              "1": "ui://sozyngbcpzdz2f",
+              "2": "ui://sozyngbcpzdz2g"
+            },
+            "default": null
+          }
+        ]
+      },
+      {
+        "kind": 9,
+        "source": "stj74y",
+        "package": "g1d8o2bx",
+        "id": "n19_k27q",
+        "name": "BigBoxBtn",
+        "x": -66,
+        "y": -50,
+        "sourceName": "CommonButton",
+        "sourceSize": [
+          200,
+          100
+        ],
+        "size": [
+          284,
+          260
+        ],
+        "scale": [
+          0.30000001192092896,
+          0.30000001192092896
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": true,
+        "relations": [],
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 0,
+            "pages": [
+              "1"
+            ]
+          },
+          {
+            "kind": 3,
+            "controller": 1
+          },
+          {
+            "kind": 7,
+            "controller": 1,
+            "values": {
+              "0": "ui://sozyngbcpzdz2h",
+              "1": "ui://sozyngbcpzdz2h",
+              "2": "ui://sozyngbcpzdz2i"
+            },
+            "default": null
+          }
+        ]
+      },
+      {
+        "kind": 3,
+        "source": null,
+        "package": "sozyngbc",
+        "id": "n22_j5g4",
+        "name": "Effect1",
+        "x": 77,
+        "y": 78,
+        "size": [
+          2,
+          2
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 1,
+            "pages": [
+              "1"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 0,
+        "source": "q2mybk340e",
+        "package": "g1d8o2bx",
+        "id": "n15_k27q",
+        "name": "n15",
+        "x": 78,
+        "y": 73,
+        "sourceName": "common_icon_4",
+        "sourceSize": [
+          37,
+          31
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "flip": 0,
+        "gears": [
+          {
+            "kind": 0,
+            "controller": 1,
+            "pages": [
+              "2"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": 6,
+        "source": null,
+        "package": "sozyngbc",
+        "id": "n18_k27q",
+        "name": "Score",
+        "x": 62,
+        "y": 95,
+        "size": [
+          30,
+          29
+        ],
+        "pivot": [
+          0.5,
+          0.0,
+          false
+        ],
+        "alpha": 1.0,
+        "rotation": 0.0,
+        "visible": true,
+        "touchable": true,
+        "gray": false,
+        "relations": [],
+        "textFormat": {
+          "font": null,
+          "size": 20,
+          "color": [
+            255,
+            255,
+            255,
+            255
+          ],
+          "align": 0,
+          "vertical": 0,
+          "lineSpacing": 3,
+          "letterSpacing": 0,
+          "ubb": false,
+          "auto": 1,
+          "underline": false,
+          "italic": false,
+          "bold": false,
+          "single": false,
+          "outline": [
+            [
+              44,
+              33,
+              25,
+              255
+            ],
+            2.0
+          ]
+        },
+        "text": null,
+        "gears": []
+      }
+    ],
+    "controllers": [
+      {
+        "name": "Type",
+        "autoRadio": false,
+        "pages": [
+          [
+            "0",
+            "小箱子"
+          ],
+          [
+            "1",
+            "大箱子"
+          ]
+        ]
+      },
+      {
+        "name": "State",
+        "autoRadio": false,
+        "pages": [
+          [
+            "0",
+            "未完成"
+          ],
+          [
+            "1",
+            "可领取"
+          ],
+          [
+            "2",
+            "已领取"
+          ]
+        ]
+      }
+    ],
+    "transitions": [],
+    "relations": []
+  }
+}

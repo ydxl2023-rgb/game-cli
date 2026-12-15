@@ -35,7 +35,7 @@ public enum HeroRecoveryPhase
 }
 
 /// <summary>Atomic local save for village costs, results and reward receipts.</summary>
-public sealed class HomeVillageSave
+public sealed partial class HomeVillageSave
 {
     /// <summary>Growth keyed by the same identities as ownership and actual health.</summary>
     public Dictionary<int, HeroProgress> growth
@@ -446,6 +446,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         {
             state.items.Add(configuration.GoldID, initialGold);
             state.fixedFailureSeen = false;
+            state.createdDay = HomeVillageSave.dailyDay;
         }
 
         bool failureMigrated = !state.fixedFailureSeen.HasValue && state.lastFight != null
@@ -1006,6 +1007,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         next.hospitalRevenue -= amount;
         next.hospitalCollections = checked(next.hospitalCollections + 1);
         next.hospital.collectionReceipts.Add(receiptId, amount);
+        next.ObserveDaily(Config.ETaskConditionType.ReceiveBuildingGold, buildingId);
 
         Commit(next);
 

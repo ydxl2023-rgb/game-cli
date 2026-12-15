@@ -144,6 +144,7 @@ public sealed partial class HomeVillageEntity
         var next = ActivityCandidate();
         next.innRevenue -= amount;
         next.inn.collectionReceipts.Add(receiptId, amount);
+        next.ObserveDaily(Config.ETaskConditionType.ReceiveBuildingGold, 60017);
         Add(next, configuration.GoldID, amount);
         Commit(next);
 

@@ -9874,6 +9874,96 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext353420 = 1694371764;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-17001043-Context-3535-2-0
+        /// 首充入口
+        /// </summary>
+        public const int LGCommonTextContext353520 = 1151860202;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18000010-Context-3536-2-0
+        /// 第{0}天
+        /// </summary>
+        public const int LGCommonTextContext353620 = 1332835743;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18000012-Context-3538-2-0
+        /// {0}阶
+        /// </summary>
+        public const int LGCommonTextContext353820 = 1645029611;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18000014-Context-3540-2-0
+        /// 附加属性
+        /// </summary>
+        public const int LGCommonTextContext354020 = 208328510;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18000016-Context-3542-2-0
+        /// 法师攻击
+        /// </summary>
+        public const int LGCommonTextContext354220 = 182932538;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18000017-Context-3543-2-0
+        /// 法师护甲
+        /// </summary>
+        public const int LGCommonTextContext354320 = 2055475540;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18000018-Context-3544-2-0
+        /// 法师生命
+        /// </summary>
+        public const int LGCommonTextContext354420 = 1467060054;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18240042-Context-3545-2-0
+        /// 传说万能碎片
+        /// </summary>
+        public const int LGCommonTextContext354520 = 110722506;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18240043-Context-3546-2-0
+        /// 传说英雄升星时，可使用传说万能碎片替代英雄碎片
+        /// </summary>
+        public const int LGCommonTextContext354620 = 1418679570;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18218004-Context-3547-2-0
+        /// 宠物饲料
+        /// </summary>
+        public const int LGCommonTextContext354720 = 610937023;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18218005-Context-3548-2-0
+        /// 宠物升级所需的道具
+        /// </summary>
+        public const int LGCommonTextContext354820 = 445004735;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18210012-Context-3549-2-0
+        /// 6星传说宠物蛋
+        /// </summary>
+        public const int LGCommonTextContext354920 = 527886884;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18210013-Context-3550-2-0
+        /// 6星宠物蛋，使用后可获得星级必定为6星的随机传说品质宠物
+        /// </summary>
+        public const int LGCommonTextContext355020 = 2087931211;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18000019-Context-3551-2-0
+        /// 品阶:
+        /// </summary>
+        public const int LGCommonTextContext355120 = 624681313;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-17001019-Context-3553-2-0
+        /// 日常任务
+        /// </summary>
+        public const int LGCommonTextContext355320 = 1825565475;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18000201-Context-3554-2-0
+        /// 下次刷新:{0}
+        /// </summary>
+        public const int LGCommonTextContext355420 = 1815648135;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18000202-Context-3555-2-0
+        /// 活跃积分
+        /// </summary>
+        public const int LGCommonTextContext355520 = 756816255;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18000203-Context-3556-2-0
+        /// 用于领取日常任务宝箱奖励，完成日常任务可获得
+        /// </summary>
+        public const int LGCommonTextContext355620 = 56412015;
+        /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1250101-Description-3-7-0
         /// 随机对一名敌人造成攻击*&lt;color=#206100&gt;100%&lt;/color&gt;的伤害，自身每拥有一层&lt;color=#206100&gt; &lt;a href=Buff_9&gt;坚固&lt;/a&gt; &lt;/color&gt;，该技能伤害提高&lt;color=#206100&gt;8%&lt;/color&gt;，冷却3回合
         /// </summary>
@@ -16254,11 +16344,6 @@ namespace Config
         /// {0}个章节任务后解锁
         /// </summary>
         public const int LGTaskDescription116030 = 579809684;
-        /// <summary>
-        /// LG-TaskConfig-Task-70003-Name-1162-2-0
-        /// 日常任务
-        /// </summary>
-        public const int LGTaskName116220 = 300290736;
         /// <summary>
         /// LG-TaskConfig-Task-70004-Name-1163-2-0
         /// 七日签到

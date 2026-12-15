@@ -97,6 +97,26 @@ public sealed class UIChapterTask : UIWidget<VMChapterTask>
         return true;
     }
 
+    /// <summary>Aligns the arrow with the real reward rectangle, as in the original common-item preview.</summary>
+    /// <param name="button">Current reward button.</param>
+    /// <param name="tip">Selected content panel.</param>
+    /// <param name="arrow">Arrow inside the panel.</param>
+    internal static void PlacePreview(Button button, RectTransform tip, RectTransform arrow)
+    {
+        var viewport = (RectTransform)tip.parent;
+        var corners = new Vector3[4];
+        ((RectTransform)button.transform).GetWorldCorners(corners);
+        Vector2 bottom = viewport.InverseTransformPoint((corners[0] + corners[3]) * .5f);
+        Vector2 top = viewport.InverseTransformPoint((corners[1] + corners[2]) * .5f);
+        bool above = (top.y + bottom.y) * .5f < viewport.rect.center.y;
+        float x = Mathf.Clamp(top.x, viewport.rect.xMin + tip.rect.width / 2, viewport.rect.xMax - tip.rect.width / 2);
+        float half = tip.rect.height * .5f;
+        float y = above ? top.y + 33 + half : bottom.y - 33 - half;
+        tip.localPosition = new Vector3(x, Mathf.Clamp(y, viewport.rect.yMin + half, viewport.rect.yMax - half), 0);
+        arrow.anchoredPosition = new Vector2(top.x - x, above ? -half : half);
+        arrow.localEulerAngles = new Vector3(0, 0, above ? 0 : 180);
+    }
+
     /// <summary>Installs one list subscription per scroll view and the real back action.</summary>
     /// <returns>Whether the page is bound.</returns>
     protected override bool Bind()
@@ -272,25 +292,5 @@ public sealed class UIChapterTask : UIWidget<VMChapterTask>
         vm.PreviewLevel0 = string.Format(format, skills[0].Level);
         vm.PreviewLevel1 = string.Format(format, skills[1].Level);
         vm.PreviewLevel2 = string.Format(format, skills[2].Level);
-    }
-
-    /// <summary>Aligns the arrow with the real reward rectangle, as in the original common-item preview.</summary>
-    /// <param name="button">Current reward button.</param>
-    /// <param name="tip">Selected content panel.</param>
-    /// <param name="arrow">Arrow inside the panel.</param>
-    private static void PlacePreview(Button button, RectTransform tip, RectTransform arrow)
-    {
-        var viewport = (RectTransform)tip.parent;
-        var corners = new Vector3[4];
-        ((RectTransform)button.transform).GetWorldCorners(corners);
-        Vector2 bottom = viewport.InverseTransformPoint((corners[0] + corners[3]) * .5f);
-        Vector2 top = viewport.InverseTransformPoint((corners[1] + corners[2]) * .5f);
-        bool above = (top.y + bottom.y) * .5f < viewport.rect.center.y;
-        float x = Mathf.Clamp(top.x, viewport.rect.xMin + tip.rect.width / 2, viewport.rect.xMax - tip.rect.width / 2);
-        float half = tip.rect.height * .5f;
-        float y = above ? top.y + 33 + half : bottom.y - 33 - half;
-        tip.localPosition = new Vector3(x, Mathf.Clamp(y, viewport.rect.yMin + half, viewport.rect.yMax - half), 0);
-        arrow.anchoredPosition = new Vector2(top.x - x, above ? -half : half);
-        arrow.localEulerAngles = new Vector3(0, 0, above ? 0 : 180);
     }
 }

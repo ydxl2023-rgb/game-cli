@@ -210,7 +210,8 @@ public sealed partial class HomeSystem : RuntimeSystem
 
                 return;
             }
-            if (route == HomeEntryRoute.Heroes || route == HomeEntryRoute.Market)
+            if (route == HomeEntryRoute.Heroes || route == HomeEntryRoute.Market
+                || route == HomeEntryRoute.Task || route == HomeEntryRoute.FirstPurchase)
                 return;
         }
 

@@ -6,6 +6,9 @@ using UnityEngine.UI;
 /// <summary>Dismisses only the already committed chapter reward presentation.</summary>
 public sealed class ReqChapterRewardClose : UIRequestEvent { }
 
+/// <summary>Dismisses a daily grant without triggering chapter follow-up events.</summary>
+public sealed class ReqDailyRewardClose : UIRequestEvent { }
+
 /// <summary>Shows a single original Common reward popup without replaying the grant.</summary>
 [Config("Assets/Data/Widgets/Task/UIChapterReward.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public class UIChapterReward : UIWidget<VMChapterReward>
@@ -54,6 +57,27 @@ public class UIChapterReward : UIWidget<VMChapterReward>
             return false;
 
         ResizeList(rewards.Count);
+        vm.Rewards = rows;
+
+        return true;
+    }
+
+    /// <summary>Shows the exact committed daily batch.</summary>
+    /// <param name="rewards">Granted inventory deltas.</param>
+    /// <param name="previous">Underlying daily popup.</param>
+    /// <returns>Whether the backdrop and items were accepted.</returns>
+    public bool ShowDaily(IReadOnlyDictionary<int, long> rewards, IWidget previous)
+    {
+        if (!vm || rewards.Count == 0 || !backdrop.Capture(previous))
+            return false;
+
+        var rows = new VList<VMChapterTaskReward>();
+        foreach (var reward in rewards)
+            rows.Add(UIChapterTaskReward.Create(reward.Key, reward.Value));
+
+        vm.CloseClick = Send<ReqDailyRewardClose>;
+
+        ResizeList(rows.Count);
         vm.Rewards = rows;
 
         return true;

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "sourceSha256": "5a91e9c24d27e08d2c31dcce7fce75583fb6aff4ec9ad2daf2bacbd5069398ab",
+  "sourceSha256": "c3afcceb8cf1915713b21a6d96a4b6a3638ae32fa00b0c87bf144e99168de404",
   "entries": [
     {
       "id": 101,
@@ -10,6 +10,15 @@
       "visible": true,
       "unlocked": true,
       "route": "Shop"
+    },
+    {
+      "id": 104,
+      "group": "Activity",
+      "labelId": "home.first",
+      "icon": null,
+      "visible": false,
+      "unlocked": true,
+      "route": "FirstPurchase"
     },
     {
       "id": 102,
@@ -28,15 +37,6 @@
       "visible": true,
       "unlocked": true,
       "route": "OpeningSprint"
-    },
-    {
-      "id": 104,
-      "group": "Activity",
-      "labelId": "home.first",
-      "icon": "",
-      "visible": false,
-      "unlocked": true,
-      "route": "FirstPurchase"
     },
     {
       "id": 105,
@@ -61,8 +61,8 @@
       "group": "Function",
       "labelId": "home.tasks",
       "icon": "hub_button_20",
-      "visible": true,
-      "unlocked": true,
+      "visible": false,
+      "unlocked": false,
       "route": "Task"
     },
     {
