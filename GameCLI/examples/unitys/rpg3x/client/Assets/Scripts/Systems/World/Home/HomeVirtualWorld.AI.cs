@@ -603,7 +603,8 @@ public sealed partial class HomeVirtualWorld
             if (onDuty && attacker != null && (!activeAlarm || !world.IsWithinDetection(owner, attacker)))
                 return BehaviorStatus.Failure;
 
-            if (hatred != null && GetPriorityTarget() is IActor priority && priority != target)
+            if ((hatred != null || target is BuildingActor)
+                && GetPriorityTarget() is IActor priority && priority != target)
             {
                 repath = f64.Zero;
                 entryDistance = f64.Zero;

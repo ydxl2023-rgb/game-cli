@@ -27,7 +27,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     public WorldEventScheduler scheduler
     { get; private set; }
 
-    /// <summary>Number of consumed occurrences in this session.</summary>
+    /// <summary>Revision of timeline events and building state changes for saving.</summary>
     public int eventRevision
     { get; private set; }
 
@@ -914,6 +914,9 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
 
         if (navigation.TryGetAgentState(value.actorId, out _))
             navigation.StopAgentImmediately(value.actorId);
+
+        if (value is BuildingActor)
+            eventRevision++;
 
         if (value == invasionTarget)
             RefreshInvasionTarget((HomeVirtualWorldConfigure)configure);
