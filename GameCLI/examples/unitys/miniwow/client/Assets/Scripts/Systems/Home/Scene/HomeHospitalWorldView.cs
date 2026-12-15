@@ -70,6 +70,9 @@ public sealed class HomeHospitalWorldView : MonoBehaviour
         public HospitalVisitPhase phase
         { get; set; }
 
+        /// <summary>Original world mount before resolving nearby hero silhouettes.</summary>
+        public Vector3 speechMount { get; set; }
+
         /// <summary>Native caption instance with an explicitly bound Text.</summary>
         public HomeEquipmentPurchaseCaption speech
         { get; set; }
@@ -132,7 +135,7 @@ public sealed class HomeHospitalWorldView : MonoBehaviour
         if (visual.waiting)
         {
             visual.speech.SetCaption(CommonText.Get(WaitText(visit.waitReason)));
-            Place((RectTransform)visual.speech.transform, position + Vector3.up * 2.4f);
+            visual.speechMount = position + Vector3.up * 2.4f;
         }
 
         if (visual.phase == HospitalVisitPhase.GoingToHealing
@@ -219,6 +222,9 @@ public sealed class HomeHospitalWorldView : MonoBehaviour
     {
         foreach (var visit in visuals.Values)
         {
+            if (visit.waiting)
+                Place((RectTransform)visit.speech.transform, visit.speechMount);
+
             bool visible = visit.waiting && (!purchaseFeedback || purchaseFeedback.TryReserveSpeech(visit.speech));
             if (visit.speech.gameObject.activeSelf != visible)
                 visit.speech.gameObject.SetActive(visible);

@@ -584,6 +584,11 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
     /// <summary>Completes the initial boss reveal and preserves the task text-width relation.</summary>
     private void LateUpdate()
     {
+        float landscapeTop = mapRoster.LandscapeTop();
+        randomEventCell.ClearLandscape(landscapeTop);
+        foreach (var cell in additionalEvents)
+            cell.ClearLandscape(landscapeTop);
+
         if (revealStage && stageScroll.isActiveAndEnabled)
             RevealSelectedStage();
 

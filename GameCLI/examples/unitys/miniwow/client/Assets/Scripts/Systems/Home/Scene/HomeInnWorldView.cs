@@ -68,6 +68,9 @@ public sealed class HomeInnWorldView : MonoBehaviour
         /// <summary>Last projected phase; existing paid records do not replay the original payment.</summary>
         public InnVisitPhase phase;
 
+        /// <summary>Original world mount before resolving nearby hero silhouettes.</summary>
+        public Vector3 speechMount { get; set; }
+
         /// <summary>Original waiting speech.</summary>
         public HomeEquipmentPurchaseCaption speech;
 
@@ -125,7 +128,7 @@ public sealed class HomeInnWorldView : MonoBehaviour
         if (visual.waiting)
         {
             visual.speech.SetCaption(CommonText.Get(textId));
-            Place((RectTransform)visual.speech.transform, position + Vector3.up * 2.4f);
+            visual.speechMount = position + Vector3.up * 2.4f;
         }
 
         if (visual.phase == InnVisitPhase.GoingToRest && visit.phase == InnVisitPhase.Dining
@@ -188,6 +191,9 @@ public sealed class HomeInnWorldView : MonoBehaviour
     {
         foreach (var visit in visuals.Values)
         {
+            if (visit.waiting)
+                Place((RectTransform)visit.speech.transform, visit.speechMount);
+
             bool visible = visit.waiting && (!purchaseFeedback || purchaseFeedback.TryReserveSpeech(visit.speech));
             if (visit.speech.gameObject.activeSelf != visible)
                 visit.speech.gameObject.SetActive(visible);

@@ -200,7 +200,12 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
         if (moneyVisible)
         {
             visual.money.SetCaption(price.ToString(price > 0 ? "+0" : "0", CultureInfo.InvariantCulture));
-            Place((RectTransform)visual.money.transform, title + Vector3.up * .5f);
+            var caption = (RectTransform)visual.money.transform;
+            Place(caption, title + Vector3.up * .5f);
+            // Keep the original animated children clear of the entrance directly over the counter.
+            const float clearance = 150f;
+            bool leftFits = caption.position.x - 1.5f * clearance * caption.lossyScale.x >= Screen.safeArea.xMin;
+            caption.anchoredPosition += Vector2.right * (leftFits ? -clearance : clearance);
             moneyAnimation.SampleAnimation(visual.money.gameObject, moneySeconds);
         }
     }
@@ -265,8 +270,14 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
     {
         Rect area = Screen.safeArea;
         Rect source = OverlayRect(button);
+        // Leave a proportional margin for the artwork extending beyond the button face.
+        float inset = Mathf.Min(source.width, source.height) * .08f;
+        var safe = Rect.MinMaxRect(area.xMin + inset, area.yMin + inset, area.xMax - inset, area.yMax - inset);
         if (!area.Overlaps(source))
             return false;
+
+        if (safe.width >= source.width && safe.height >= source.height)
+            area = safe;
 
         var target = source;
         target.x = Mathf.Clamp(source.x, area.xMin, area.xMax - source.width);
@@ -325,7 +336,35 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
     /// <returns>Whether this caption can appear at its original mount in this frame.</returns>
     public bool TryReserveSpeech(HomeEquipmentPurchaseCaption speech)
     {
-        return TryReserveMarker((RectTransform)speech.transform);
+        var root = (RectTransform)speech.transform;
+        root.GetComponentsInChildren(true, graphics);
+        float left = root.position.x;
+        float right = left;
+        foreach (var part in graphics)
+        {
+            var bounds = OverlayRect(part.rectTransform);
+            left = Mathf.Min(left, bounds.xMin);
+            right = Mathf.Max(right, bounds.xMax);
+        }
+
+        // Respect the same world-space head clearance used by the original speaker.
+        float bottom = root.position.y;
+        float top = bottom + root.rect.height * root.lossyScale.y;
+        float lift = 0;
+        foreach (var actor in resultHeroPoints)
+        {
+            if (!actor || !actor.gameObject.activeInHierarchy)
+                continue;
+
+            var feet = sceneCamera.WorldToScreenPoint(actor.position);
+            var head = sceneCamera.WorldToScreenPoint(actor.position + Vector3.up * 2.4f);
+            float radius = (head.y - feet.y) * .25f;
+            if (feet.z > 0 && feet.y < top && head.x + radius > left && head.x - radius < right)
+                lift = Mathf.Max(lift, head.y - bottom);
+        }
+        root.position += Vector3.up * lift;
+
+        return TryReserveMarker(root);
     }
 
     /// <summary>Tests all drawn parts together, including icons extending beyond their container.</summary>

@@ -83,7 +83,7 @@ public sealed class HomeEquipmentPurchaseRuntime
             {
                 if (routes.ContainsKey(order.heroId))
                     Remove(home, order.heroId);
-                forge.CancelPurchase(order.purchaseId);
+                Fail(forge, order, Config.Excel.TEXT_BLACKSMITH_BUSY);
 
                 continue;
             }
@@ -155,10 +155,20 @@ public sealed class HomeEquipmentPurchaseRuntime
             }
 
             var buyer = home.FindActor(route.actorId);
-            if (!buyer)
+            var counter = scene.GetPurchaseView();
+            if (!buyer || !counter || buyer.phase == ActorPhase.Stopped
+                || (buyer.phase == ActorPhase.Waiting && (buyer.position - route.destination).sqrMagnitude >= .04f)
+                || (route.arrived && buyer.phase != ActorPhase.Waiting))
             {
                 Remove(home, order.heroId);
-                Fail(forge, order, Config.Excel.TEXT_BLACKSMITH_COUNTER_UNAVAILABLE);
+                if (order.committed)
+                {
+                    forge.CancelPurchase(order.purchaseId);
+                    XPluginUtility.FireEvent(new HomeVillageChanged());
+                }
+                else
+                    Fail(forge, order, Config.Excel.TEXT_BLACKSMITH_COUNTER_UNAVAILABLE);
+
                 continue;
             }
 
@@ -172,7 +182,7 @@ public sealed class HomeEquipmentPurchaseRuntime
             else if (route.arrived)
                 route.arrivedSeconds += elapsed;
 
-            scene.GetPurchaseView().Present(order.heroId, buyer.position, !route.arrived,
+            counter.Present(order.heroId, buyer.position, !route.arrived,
                 route.arrivedSeconds, order.price, recipe.Slot, title);
             if (!route.arrived)
                 continue;
@@ -190,7 +200,7 @@ public sealed class HomeEquipmentPurchaseRuntime
                 }
 
                 var after = forge.CaptureAttributes(home.village, order.heroId);
-                scene.GetPurchaseView().Complete(order.heroId, order.recipeId, before, after);
+                counter.Complete(order.heroId, order.recipeId, before, after);
                 XPluginUtility.FireEvent(new BlacksmithPurchaseFinished
                 {
                     purchaseId = order.purchaseId,
@@ -203,6 +213,7 @@ public sealed class HomeEquipmentPurchaseRuntime
             {
                 forge.CancelPurchase(order.purchaseId);
                 Remove(home, order.heroId);
+                XPluginUtility.FireEvent(new HomeVillageChanged());
             }
         }
     }
@@ -225,7 +236,7 @@ public sealed class HomeEquipmentPurchaseRuntime
     {
         var route = routes[heroId];
         var actor = home.FindActor(route.actorId);
-        if (actor)
+        if (actor && !route.arrived && actor.phase == ActorPhase.Moving)
             actor.FollowRoute(new[] { actor.position });
 
         routes.Remove(heroId);

@@ -235,8 +235,12 @@ public sealed class DailyTaskSystem : RuntimeSystem
         if (rewards.Count == 0)
             return;
 
+        page.ownsReward = true;
         page.Invalidate(home.village);
         XPluginUtility.FireEvent(new HomeVillageChanged());
+
+        if (!page || !page.ownsReward)
+            return;
 
         ui.OpenWidget<UIChapterReward>(popup =>
         {
@@ -257,12 +261,18 @@ public sealed class DailyTaskSystem : RuntimeSystem
     /// <summary>Dismisses only the shared reward layer.</summary>
     private static void CloseReward()
     {
+        var ui = UISystem.GetSingleton();
+        if (!ui.TryGetWidget<UIDailyTask>(out var page) || !page.ownsReward)
+            return;
+
+        page.ownsReward = false;
+
         System.Type[] widgets = new System.Type[]
         {
             typeof(UIChapterReward)
         };
 
-        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
+        ui.CloseWidget(widgets, immediate: true);
     }
 
     /// <summary>Dismisses the popup.</summary>
@@ -301,26 +311,13 @@ public sealed class DailyTaskSystem : RuntimeSystem
         }
 
         var ui = UISystem.GetSingleton();
-        bool visible = ui.TryGetWidget<UIDailyTask>(out _);
+        bool visible = ui.TryGetWidget<UIDailyTask>(out var page);
+        if (visible && page.ownsReward)
+            CloseReward();
+
+        System.Type[] widgets = { typeof(UIDailyTask) };
+        ui.CloseWidget(widgets, immediate: true);
         if (visible)
-        {
-            System.Type[] widgets = new System.Type[]
-            {
-                typeof(UIChapterReward),
-                typeof(UIDailyTask)
-            };
-
-            ui.CloseWidget(widgets, immediate: true);
             XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10016, visible = false });
-        }
-        else
-        {
-            System.Type[] widgets = new System.Type[]
-            {
-                typeof(UIDailyTask)
-            };
-
-            ui.CloseWidget(widgets, immediate: true);
-        }
     }
 }

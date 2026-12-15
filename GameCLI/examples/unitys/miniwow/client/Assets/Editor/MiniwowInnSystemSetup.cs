@@ -433,6 +433,7 @@ public static class MiniwowInnSystemSetup
             BuildHeroSelector(root.transform, nodes, source);
             BindUpgradeEffects(root, nodes);
             ConfigureServiceLabels(root);
+            ConfigureMaterialHint(root);
             nodes["Information"].SetAsLastSibling();
             PrefabUtility.SaveAsPrefabAsset(root, path);
         }
@@ -1159,6 +1160,94 @@ public static class MiniwowInnSystemSetup
         };
     }
 
+    /// <summary>Positions a BubbleLabel part in the original top-left coordinate space.</summary>
+    /// <param name="part">Native label, background or tail.</param>
+    /// <param name="bounds">Decoded source rectangle.</param>
+    private static void MaterialBounds(RectTransform part, Rect bounds)
+    {
+        part.anchorMin = part.anchorMax = Vector2.up;
+        part.pivot = new Vector2(.5f, .5f);
+        part.sizeDelta = bounds.size * units;
+        part.anchoredPosition = new Vector2(bounds.center.x, -bounds.center.y) * units;
+    }
+
+    /// <summary>Restores Consumable/Material.bubble without changing the Select hit area.</summary>
+    /// <param name="root">Existing page or standalone hospital material template.</param>
+    internal static void ConfigureMaterialHint(GameObject root)
+    {
+        if (!root.GetComponent<UIHospitalItem>())
+        {
+            var viewport = root.GetComponentsInChildren<ScrollRect>(true).Single(row => row.name == "Materials").viewport;
+            // Retain horizontal clipping and allow the original 65-unit overhang above the material.
+            viewport.GetComponent<RectMask2D>().padding = new Vector4(0, 0, 0, -80 * units);
+            if (root.GetComponent<UIHospital>())
+                return;
+        }
+
+        var hint = root.GetComponentsInChildren<RectTransform>(true)
+            .Single(node => node.name == "Shortage" && node.childCount > 0);
+        var background = hint.GetComponentInChildren<Image>(true);
+        var label = hint.GetComponentInChildren<Text>(true);
+        const string folder = "Assets/Data/Widgets/Hospital/Resources/";
+        MaterialBounds(hint, new Rect(0, -65, 108, 62));
+        MaterialBounds(background.rectTransform, new Rect(0, 0, 108, 54));
+        background.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(folder + "common_bg_13_2.png");
+        background.type = Image.Type.Simple;
+        background.raycastTarget = false;
+        var tail = (RectTransform)hint.Find("MaterialTail");
+        if (!tail)
+            tail = Rect("MaterialTail", hint);
+
+        MaterialBounds(tail, new Rect(43, 50, 22, 12));
+        tail.localScale = new Vector3(1, -1, 1);
+        var image = tail.GetComponent<Image>() ?? tail.gameObject.AddComponent<Image>();
+        image.sprite = AssetDatabase.LoadAssetAtPath<Sprite>(folder + "common_bg_13_3.png");
+        image.raycastTarget = false;
+        if (!image.sprite || !background.sprite)
+            throw new InvalidDataException("Missing original material hint artwork.");
+
+        MaterialBounds(label.rectTransform, new Rect(12, 11, 84, 29));
+        label.text = ReadText(Config.Excel.TEXT_MATERIAL_SOURCES);
+        label.color = Color.black;
+        label.fontSize = 30;
+        label.alignment = TextAnchor.MiddleCenter;
+        label.horizontalOverflow = HorizontalWrapMode.Overflow;
+        label.verticalOverflow = VerticalWrapMode.Overflow;
+        label.raycastTarget = false;
+        var outline = label.GetComponent<Outline>();
+        if (outline)
+            outline.enabled = false;
+    }
+
+    /// <summary>Records the original material hint and its independent mask for reload comparisons.</summary>
+    /// <param name="root">Current page or material asset.</param>
+    /// <returns>Native values that distinguish the old chat overlay from BubbleLabel.</returns>
+    private static JObject MaterialState(GameObject root)
+    {
+        var state = new JObject();
+        if (!root.GetComponent<UIHospitalItem>())
+        {
+            var viewport = root.GetComponentsInChildren<ScrollRect>(true).Single(row => row.name == "Materials").viewport;
+            state["top"] = viewport.GetComponent<RectMask2D>().padding.w;
+            if (root.GetComponent<UIHospital>())
+                return state;
+        }
+
+        var hint = root.GetComponentsInChildren<RectTransform>(true)
+            .Single(node => node.name == "Shortage" && node.childCount > 0);
+        var label = hint.GetComponentInChildren<Text>(true);
+        state["title"] = label.text;
+        state["size"] = label.fontSize;
+        foreach (var child in hint.GetComponentsInChildren<RectTransform>(true))
+        {
+            var image = child.GetComponent<Image>();
+            state[child.name] = new JArray(child.anchoredPosition.x, child.anchoredPosition.y,
+                child.sizeDelta.x, child.sizeDelta.y, child.localScale.y, image && image.sprite ? image.sprite.name : "");
+        }
+
+        return state;
+    }
+
     /// <summary>Previews, writes or verifies just the two service pages against their combined digest.</summary>
     /// <param name="operation">Explicit labels-preview, labels-apply or labels-verify.</param>
     /// <param name="expected">Combined preview digest required before either write.</param>
@@ -1166,29 +1255,41 @@ public static class MiniwowInnSystemSetup
     private static string ServiceLabels(string operation, string expected)
     {
         RequireStopped();
+        bool material = operation.StartsWith("material-", StringComparison.Ordinal);
+        if (material)
+            operation = operation.Replace("material-", "labels-");
+
         if (operation != "labels-preview" && operation != "labels-apply" && operation != "labels-verify")
             throw new InvalidDataException("Unknown service label operation.");
 
         string[] paths = { innFolder + "UIInn.prefab", "Assets/Data/Widgets/Hospital/UIHospital.prefab" };
+        if (material)
+            paths = new[] { "Assets/Data/Widgets/Hospital/Parts/UIHospitalMaterial.prefab", paths[0], paths[1] };
+
+        Func<GameObject, JObject> capture = material ? MaterialState : ServiceLabelState;
         string plan = HashWorldLayer(Encoding.UTF8.GetBytes(string.Concat(paths.Select(path =>
             HashWorldLayer(File.ReadAllBytes(path))))));
         if (operation == "labels-apply" && plan != expected)
             throw new InvalidDataException("Service page changed after preview.");
 
-        var report = new JObject { ["planSha256"] = plan, ["operation"] = operation };
+        var report = new JObject { ["planSha256"] = plan, ["operation"] = material ? operation.Replace("labels-", "material-") : operation };
         foreach (string path in paths)
         {
             var root = PrefabUtility.LoadPrefabContents(path);
             try
             {
-                var before = ServiceLabelState(root);
-                ConfigureServiceLabels(root);
-                var proposed = ServiceLabelState(root);
+                var before = capture(root);
+                if (material)
+                    ConfigureMaterialHint(root);
+                else
+                    ConfigureServiceLabels(root);
+
+                var proposed = capture(root);
                 if (operation == "labels-apply" && !JToken.DeepEquals(before, proposed)
                     && !PrefabUtility.SaveAsPrefabAsset(root, path))
                     throw new IOException("Failed to save " + path);
 
-                var after = ServiceLabelState(AssetDatabase.LoadAssetAtPath<GameObject>(path));
+                var after = capture(AssetDatabase.LoadAssetAtPath<GameObject>(path));
                 if (operation != "labels-preview" && !JToken.DeepEquals(after, proposed))
                     throw new InvalidDataException("Service labels did not match " + path);
 
@@ -1219,7 +1320,8 @@ public static class MiniwowInnSystemSetup
         try
         {
             string operation = (string)request["operation"];
-            if (operation.StartsWith("labels-", StringComparison.Ordinal))
+            if (operation.StartsWith("labels-", StringComparison.Ordinal)
+                || operation.StartsWith("material-", StringComparison.Ordinal))
             {
                 File.WriteAllText(output, ServiceLabels(operation, (string)request["planSha256"]));
 

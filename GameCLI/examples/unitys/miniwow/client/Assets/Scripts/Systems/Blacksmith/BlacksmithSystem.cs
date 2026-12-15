@@ -342,7 +342,7 @@ public sealed class BlacksmithSystem : RuntimeSystem
         CloseBlacksmith();
     }
 
-    /// <summary>Selects a recipe or shelf identity and opens explicit confirmation.</summary>
+    /// <summary>Confirms production quantities but reserves a chosen buyer's deal immediately.</summary>
     /// <param name="message">Selected row.</param>
     private void OnSelect(ReqBlacksmithSelect message)
     {
@@ -352,10 +352,10 @@ public sealed class BlacksmithSystem : RuntimeSystem
         {
             var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
             var item = home.village.CaptureEquipment().shelf.FirstOrDefault(row => row.id == message.identity);
-            if (item == null)
+            if (item == null || !UISystem.GetSingleton().TryGetWidget<UIBlacksmith>(out var page))
                 return;
 
-            if (!message.trade && UISystem.GetSingleton().TryGetWidget<UIBlacksmith>(out var page))
+            if (!message.trade)
             {
                 page.ShowDetail(item);
 
@@ -363,10 +363,12 @@ public sealed class BlacksmithSystem : RuntimeSystem
             }
 
             entity.SelectEquipment(message.identity);
-        }
-        else
-            entity.SelectRecipe(checked((int)message.identity));
+            ExecuteAction(BlacksmithAction.Sell);
 
+            return;
+        }
+
+        entity.SelectRecipe(checked((int)message.identity));
         OpenConfirmation();
     }
 
@@ -458,28 +460,42 @@ public sealed class BlacksmithSystem : RuntimeSystem
             return;
         }
 
+        if (message.action != BlacksmithAction.Sell)
+            ExecuteAction(message.action);
+    }
+
+    /// <summary>Submits the exact selection to the village transaction owner once.</summary>
+    /// <param name="action">Operation requested by the active shop page.</param>
+    private void ExecuteAction(BlacksmithAction action)
+    {
         var entity = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         bool battleOccupied = RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>();
         int count = entity.quantity;
-        int result = home.village.ExecuteBlacksmith(entity, message.action, tasks, battleOccupied);
+        int result = home.village.ExecuteBlacksmith(entity, action, tasks, battleOccupied);
         var ui = UISystem.GetSingleton();
+        if (action == BlacksmithAction.Sell)
+        {
+            entity.Cancel();
+            RefreshBlacksmith();
+            if (ui.TryGetWidget<UIBlacksmith>(out var catalog))
+                catalog.ShowFeedback(result == 0 ? Config.Excel.TEXT_BLACKSMITH_PURCHASING : result);
+
+            return;
+        }
+
         if (result == 0)
         {
             CloseConfirmation();
-            if (message.action == BlacksmithAction.Sell)
-                RefreshBlacksmith();
-            else
-                XPluginUtility.FireEvent(new HomeVillageChanged());
+            XPluginUtility.FireEvent(new HomeVillageChanged());
 
-            int feedback = message.action == BlacksmithAction.Forge ? Config.Excel.TEXT_BLACKSMITH_SUCCESS
-                : message.action == BlacksmithAction.Sell ? Config.Excel.TEXT_BLACKSMITH_PURCHASING
-                : message.action == BlacksmithAction.Repair ? Config.Excel.TEXT_BLACKSMITH_REPAIRED : 0;
+            int feedback = action == BlacksmithAction.Forge ? Config.Excel.TEXT_BLACKSMITH_SUCCESS
+                : action == BlacksmithAction.Repair ? Config.Excel.TEXT_BLACKSMITH_REPAIRED : 0;
             if (feedback != 0 && ui.TryGetWidget<UIBlacksmith>(out var page))
             {
                 page.ShowFeedback(feedback);
-                if (message.action == BlacksmithAction.Forge)
+                if (action == BlacksmithAction.Forge)
                 {
                     var stock = home.village.CaptureEquipment().shelf;
                     page.PlayProduction(stock.Skip(stock.Count - count).ToArray(), entity.buildingId);
@@ -488,7 +504,7 @@ public sealed class BlacksmithSystem : RuntimeSystem
         }
         else if (ui.TryGetWidget<UIBlacksmithConfirm>(out var confirmation))
         {
-            if (message.action == BlacksmithAction.Forge && result == Config.Excel.TEXT_BLACKSMITH_NO_MATERIAL)
+            if (action == BlacksmithAction.Forge && result == Config.Excel.TEXT_BLACKSMITH_NO_MATERIAL)
             {
                 var missing = entity.Quote(home.village.CaptureActivity(), out long price);
                 if (missing.Count != 0)

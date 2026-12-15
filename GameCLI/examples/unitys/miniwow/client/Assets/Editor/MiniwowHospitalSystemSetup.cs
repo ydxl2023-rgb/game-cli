@@ -308,6 +308,7 @@ public static class MiniwowHospitalSystemSetup
             feedbackBounds.offsetMax = new Vector2(-35, 100);
 
             MiniwowInnSystemSetup.ConfigureServiceLabels(root);
+            MiniwowInnSystemSetup.ConfigureMaterialHint(root);
             nodes["Information"].SetAsLastSibling();
             PrefabUtility.SaveAsPrefabAsset(root, path);
         }
@@ -683,6 +684,9 @@ public static class MiniwowHospitalSystemSetup
                 graphic.raycastTarget = graphic.name == "Select";
 
             nodes["Selection"].gameObject.SetActive(false);
+            if (material)
+                MiniwowInnSystemSetup.ConfigureMaterialHint(root);
+
             nodes["Shortage"].gameObject.SetActive(false);
             PrefabUtility.SaveAsPrefabAsset(root, path);
         }

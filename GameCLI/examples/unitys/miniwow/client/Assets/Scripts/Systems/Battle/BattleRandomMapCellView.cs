@@ -55,6 +55,9 @@ public sealed class BattleRandomMapCellView : MonoBehaviour
     /// <summary>Displayed actual event identity, independent from the reusable battle definition.</summary>
     private string eventId;
 
+    /// <summary>Unmodified original event position before short-screen adaptation.</summary>
+    private Vector2 sourcePosition;
+
     /// <summary>Parent Widget-owned event-selection intention.</summary>
     private Action<string> selected;
 
@@ -93,11 +96,26 @@ public sealed class BattleRandomMapCellView : MonoBehaviour
         int quality = definition.Quality;
         icon.sprite = eventIcons[Array.IndexOf(iconPaths, definition.IconPath)];
         qualityMarker.sprite = qualityMarkers[quality];
-        marker.anchoredPosition = new Vector2(current.x, -current.y) * units;
+        sourcePosition = new Vector2(current.x, -current.y) * units;
+        marker.anchoredPosition = sourcePosition;
         foreach (var item in completed)
             item.SetActive(current.status == ExploreRandomEventStatus.Reward);
 
         return true;
+    }
+
+    /// <summary>Keeps the actual clickable event face above the bottom landscape on shorter displays.</summary>
+    /// <param name="top">Top edge of the same canvas foreground.</param>
+    internal void ClearLandscape(float top)
+    {
+        if (!isActiveAndEnabled || string.IsNullOrEmpty(eventId))
+            return;
+
+        var button = (RectTransform)eventGuide.transform;
+        marker.anchoredPosition = sourcePosition;
+        float bottom = button.TransformPoint(button.rect.min).y;
+        if (bottom < top)
+            marker.position += Vector3.up * (top - bottom);
     }
 
     /// <summary>Hands the original entrance to its looping icon movement at the native delay.</summary>

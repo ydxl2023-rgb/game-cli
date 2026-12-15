@@ -30,10 +30,20 @@ public static class MiniwowDailyTaskSetup
 
         string mode = File.ReadAllText(request).Trim();
         File.Delete(request);
-        string output = "Library/GameCLI/MW037/" + mode + ".json";
+        bool surface = mode == "surface-preview" || mode == "surface-apply" || mode == "surface-verify";
+        string output = surface
+            ? "Library/GameCLI/Continuous/daily-surface/" + mode + "-" + Guid.NewGuid().ToString("N") + ".json"
+            : "Library/GameCLI/MW037/" + mode + ".json";
+        Directory.CreateDirectory(Path.GetDirectoryName(output));
         try
         {
             MiniwowAndroidBuildSetup.RequireIdentity();
+            if (surface)
+            {
+                File.WriteAllText(output, RepairSurface(mode).ToString());
+                return;
+            }
+
             bool dry = mode == "dry-run";
             if (!dry && mode != "apply")
                 throw new InvalidOperationException(mode);
@@ -51,7 +61,62 @@ public static class MiniwowDailyTaskSetup
         }
     }
 
-    private static void Edit(string path, Action<GameObject> build, bool dry)
+    /// <summary>Checks the existing daily page and changes only its two root rendering components.</summary>
+    /// <param name="mode">Explicit preview, apply or readback request.</param>
+    /// <returns>Root component counts before and after the operation, read from the persistent prefab.</returns>
+    private static JObject RepairSurface(string mode)
+    {
+        const string path = folder + "UIDailyTask.prefab";
+        var root = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+        if (!root || !root.GetComponent<UIDailyTask>() || !root.GetComponent<GrowthPopupBackdrop>()
+            || !root.GetComponent<CanvasGroup>())
+            throw new InvalidOperationException("Unexpected daily prefab: " + path);
+
+        bool matched = HasSurface(root);
+        var result = new JObject {
+            ["mode"] = mode, ["path"] = path, ["alreadyMatched"] = matched,
+            ["canvasBefore"] = root.GetComponents<Canvas>().Length,
+            ["raycasterBefore"] = root.GetComponents<GraphicRaycaster>().Length
+        };
+        bool apply = mode == "surface-apply";
+        if (!matched && mode != "surface-verify")
+            Edit(path, AddSurface, !apply, false);
+
+        root = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+        result["saved"] = apply && !matched;
+        result["canvasAfter"] = root.GetComponents<Canvas>().Length;
+        result["raycasterAfter"] = root.GetComponents<GraphicRaycaster>().Length;
+        result["ok"] = mode == "surface-preview" ? HasSurface(root) == matched : HasSurface(root);
+
+        return result;
+    }
+
+    /// <summary>Checks the parent components borrowed by GrowthPopupBackdrop.Capture.</summary>
+    /// <param name="root">Root of the daily activity page.</param>
+    /// <returns>Whether both components exist once and accept normal presentation.</returns>
+    private static bool HasSurface(GameObject root)
+    {
+        var canvases = root.GetComponents<Canvas>();
+        var raycasters = root.GetComponents<GraphicRaycaster>();
+
+        return canvases.Length == 1 && canvases[0].enabled
+            && raycasters.Length == 1 && raycasters[0].enabled;
+    }
+
+    /// <summary>Mirrors the sign and trial page roots without replacing any existing components.</summary>
+    /// <param name="root">Isolated prefab contents.</param>
+    private static void AddSurface(GameObject root)
+    {
+        if (!root.GetComponent<Canvas>())
+            root.AddComponent<Canvas>();
+        if (!root.GetComponent<GraphicRaycaster>())
+            root.AddComponent<GraphicRaycaster>();
+
+        if (!HasSurface(root))
+            throw new InvalidOperationException("Daily canvas or raycaster is disabled or duplicated.");
+    }
+
+    private static void Edit(string path, Action<GameObject> build, bool dry, bool metadata = true)
     {
         var root = PrefabUtility.LoadPrefabContents(path);
         try
@@ -65,7 +130,7 @@ public static class MiniwowDailyTaskSetup
             PrefabUtility.UnloadPrefabContents(root);
         }
 
-        if (dry || !path.StartsWith(folder))
+        if (dry || !metadata || !path.StartsWith(folder))
             return;
 
         var name = Path.GetFileNameWithoutExtension(path);
@@ -202,6 +267,7 @@ public static class MiniwowDailyTaskSetup
     private static void Page(GameObject root)
     {
         var page = root.AddComponent<UIDailyTask>();
+        AddSurface(root);
         var rect = (RectTransform)root.transform;
         Stretch(rect);
         var panel = Rect(rect, "Panel", 1080, 2340);

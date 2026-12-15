@@ -52,6 +52,16 @@ public sealed class UITaskFinish : UIWidget<VMTaskFinish>
         return true;
     }
 
+    /// <summary>Keeps activity headers and reward captures clear until the owning page closes.</summary>
+    /// <param name="ui">Current widget owner.</param>
+    /// <returns>Whether a modal needs the unobstructed screen, including its screenshot frame.</returns>
+    private static bool IsCovered(UISystem ui)
+    {
+        return ui.TryGetWidget<UIChapterTask>(out _) || ui.TryGetWidget<UIChapterReward>(out _)
+            || ui.TryGetWidget<UISevenDaySign>(out _) || ui.TryGetWidget<UIGrowthTrial>(out _)
+            || ui.TryGetWidget<UIDailyTask>(out _);
+    }
+
     /// <summary>Plays each original scroll transition once.</summary>
     /// <returns>The owned presentation sequence.</returns>
     private IEnumerator PlayAnnouncements()
@@ -60,10 +70,8 @@ public sealed class UITaskFinish : UIWidget<VMTaskFinish>
         {
             var config = Config.Excel.taskConfig[pending.Dequeue()];
             yield return new WaitForSecondsRealtime(config.TipsDelayTime / 1000f);
-            // Sign input is reserved before the asynchronous reward page becomes a live widget.
             var ui = UISystem.GetSingleton();
-            while (ui.TryGetWidget<UIChapterTask>(out _) || ui.TryGetWidget<UIChapterReward>(out _)
-                || (ui.TryGetWidget<UISevenDaySign>(out var sign) && !sign.HasInput()))
+            while (IsCovered(ui))
                 yield return null;
 
             vm.Title = Config.Excel.propLanguageById(int.Parse(config.Description));
@@ -71,7 +79,25 @@ public sealed class UITaskFinish : UIWidget<VMTaskFinish>
             rectangle.anchoredPosition = config.TaskConditionType == Config.ETaskConditionType.PassedBattleId
                 ? Vector2.up * battleScrollOffset : Vector2.zero;
             scroll.SetActive(true);
-            yield return new WaitForSecondsRealtime(2.5f);
+            var animator = scroll.GetComponent<Animator>();
+            float remaining = 2.5f;
+            while (remaining > 0)
+            {
+                yield return null;
+                if (IsCovered(ui))
+                {
+                    // Preserve this transition while a later popup captures and displays its backdrop.
+                    animator.keepAnimatorStateOnDisable = true;
+                    scroll.SetActive(false);
+                    while (IsCovered(ui))
+                        yield return null;
+
+                    scroll.SetActive(true);
+                    animator.keepAnimatorStateOnDisable = false;
+                }
+                else
+                    remaining -= Time.unscaledDeltaTime;
+            }
             scroll.SetActive(false);
             rectangle.anchoredPosition = Vector2.zero;
         }

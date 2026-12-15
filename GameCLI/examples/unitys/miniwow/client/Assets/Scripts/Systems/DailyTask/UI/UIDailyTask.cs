@@ -88,11 +88,15 @@ public sealed class UIDailyTask : UIWidget<VMDailyTask>
     public long day
     { get; private set; }
 
+    /// <summary>Reserves the shared popup while this page's grant is loading or visible.</summary>
+    public bool ownsReward
+    { get; internal set; }
+
     /// <summary>Tests actual captured presentation.</summary>
     /// <returns>Whether a visible populated page can accept requests.</returns>
     public bool Presented()
     {
-        if (!vm || !backdrop.IsReady() || !isActiveAndEnabled || vm.Tasks.Count == 0
+        if (ownsReward || !vm || !backdrop.IsReady() || !isActiveAndEnabled || vm.Tasks.Count == 0
             || content.childCount != vm.Tasks.Count)
             return false;
 

@@ -365,12 +365,12 @@ public sealed partial class UIBlacksmith
         return item != null && equipmentPreview.Inspect(buyerSnapshot, buyerId, item);
     }
 
-    /// <summary>Opens the original confirmation for a buyable piece.</summary>
+    /// <summary>Requests a reservation for the piece chosen on this buyer's page.</summary>
     /// <param name="row">Bound stock entry.</param>
     /// <returns>Whether the control was handled.</returns>
     private bool RequestDeal(VMDealItem row)
     {
-        if (!row.DealReady)
+        if (!vm || !vm.DealPage || !row.DealReady)
             return false;
 
         var item = buyerSnapshot.blacksmith.shelf.FirstOrDefault(piece => piece.id == row.identity);

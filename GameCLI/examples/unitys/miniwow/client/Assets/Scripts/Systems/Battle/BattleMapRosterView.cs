@@ -109,6 +109,15 @@ public sealed class BattleMapRosterView : MonoBehaviour
         return eventDetail && eventDetail.IsAreaReady(area);
     }
 
+    /// <summary>Projects the top edge of the bottom-anchored event landscape.</summary>
+    /// <returns>Foreground boundary in the shared map canvas.</returns>
+    internal float LandscapeTop()
+    {
+        var area = (RectTransform)eventDetail.transform;
+
+        return area.TransformPoint(area.rect.max).y;
+    }
+
     /// <summary>Refreshes the visible roster without changing hero ownership or battle selection.</summary>
     /// <param name="roster">Actual persistent owned hero appearances.</param>
     /// <param name="current">Detached actually exploring heroes.</param>

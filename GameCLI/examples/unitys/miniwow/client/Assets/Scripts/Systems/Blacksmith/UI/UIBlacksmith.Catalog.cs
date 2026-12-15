@@ -337,10 +337,9 @@ public sealed partial class UIBlacksmith
         });
         vm.DetailTrade = button =>
         {
-            long id = detailId;
             CloseDetail();
 
-            return Send(new ReqBlacksmithSelect { identity = id, shelf = true, trade = true });
+            return SelectTab(2);
         };
         vm.BatchOpen = button =>
         {
@@ -391,15 +390,10 @@ public sealed partial class UIBlacksmith
         };
         vm.RecommendClick = button =>
         {
-            long instance = recommendedItem;
-            if (instance != 0)
-                Send(new ReqBlacksmithSelectHero { heroId = recommendedHero });
+            if (recommendedItem != 0)
+                return Send(new ReqBlacksmithSelectHero { heroId = recommendedHero });
 
-            return Send(new ReqBlacksmithSelect {
-                identity = instance != 0 ? instance : recommendedRecipe,
-                shelf = instance != 0,
-                trade = true
-            });
+            return Send(new ReqBlacksmithSelect { identity = recommendedRecipe });
         };
     }
 }
