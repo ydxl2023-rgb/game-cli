@@ -86,7 +86,7 @@ public static class MiniwowInnSetup
             pageBackground.anchorMax = Vector2.one;
             pageBackground.offsetMin = Vector2.zero;
             pageBackground.offsetMax = Vector2.zero;
-            foreach (string name in new[] { "RestVisible", "RepairVisible", "Energy" })
+            foreach (string name in new[] { "RepairVisible", "Energy" })
             {
                 var rect = (RectTransform)nodes[name];
                 var node = definition.SelectTokens("$..name").Single(item => (string)item == name).Parent.Parent;
@@ -108,7 +108,7 @@ public static class MiniwowInnSetup
             foreach (string name in new[] { "Gem", "TaskText" })
                 nodes[name].GetComponent<Text>().color = new Color32(247, 231, 196, 255);
 
-            foreach (string name in new[] { "RestLabel", "RepairCost", "ClaimLabel" })
+            foreach (string name in new[] { "RepairCost", "ClaimLabel" })
                 nodes[name].GetComponent<Text>().color = new Color32(57, 43, 32, 255);
 
             foreach (var image in root.GetComponentsInChildren<Image>(true))

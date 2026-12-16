@@ -15,10 +15,6 @@ public partial class VMInn : VM
     [Binding]
     ButtonClick craftClick;
 
-    /// <summary>Presentation binding for restClick.</summary>
-    [Binding]
-    ButtonClick restClick;
-
     /// <summary>Presentation binding for title.</summary>
     [Binding(typeof(SyncText))]
     string title;
@@ -99,10 +95,6 @@ public partial class VMInn : VM
     [Binding(typeof(SyncVisible))]
     bool emptyVisible;
 
-    /// <summary>Presentation binding for meal availability.</summary>
-    [Binding(typeof(SyncVisible))]
-    bool restVisible;
-
     /// <summary>Presentation binding for the dining hero.</summary>
     [Binding(typeof(SyncVisible))]
     bool patient;
@@ -135,10 +127,6 @@ public partial class VMInn : VM
     [Binding(typeof(SyncScrollRect))]
     VList<VMInnDiner> diners;
 
-    /// <summary>Owned hero identities for the existing manual arrange adaptation.</summary>
-    [Binding(typeof(SyncScrollRect))]
-    VList<VMInnHero> heroes;
-
     /// <summary>Persistent automatic production choice.</summary>
     [Binding(typeof(SyncText))]
     string automatic;
@@ -146,14 +134,6 @@ public partial class VMInn : VM
     /// <summary>Opens the original automatic production switch.</summary>
     [Binding]
     ButtonClick autoClick;
-
-    /// <summary>Closes only the manual service selector.</summary>
-    [Binding]
-    ButtonClick heroesCloseClick;
-
-    /// <summary>Whether the local manual service selector is shown.</summary>
-    [Binding(typeof(SyncVisible))]
-    bool heroesVisible;
 
     /// <summary>Actual material artwork for the committed batch flight.</summary>
     [Binding(typeof(SyncSprite))]

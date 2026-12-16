@@ -56,9 +56,6 @@ public sealed class HomeInnWorldView : MonoBehaviour
     /// <summary>Actual presentation handles owned by each real hero identity.</summary>
     private readonly Dictionary<int, VisitVisual> visuals = new Dictionary<int, VisitVisual>();
 
-    /// <summary>Reusable presentation order for actual waiting speakers.</summary>
-    private readonly List<HomeEquipmentPurchaseCaption> waitingRows = new List<HomeEquipmentPurchaseCaption>();
-
     /// <summary>One scene-local visual with no economic or service authority.</summary>
     private sealed class VisitVisual
     {
@@ -182,18 +179,12 @@ public sealed class HomeInnWorldView : MonoBehaviour
     /// <summary>Follows each waiting visitor and advances independent detached floats.</summary>
     private void LateUpdate()
     {
-        waitingRows.Clear();
         foreach (var visit in visuals.Values)
         {
-            if (visit.waiting)
-                Place((RectTransform)visit.speech.transform, visit.speechMount);
-
-            if (visit.speech.gameObject.activeSelf != visit.waiting)
-                visit.speech.gameObject.SetActive(visit.waiting);
-            visit.speech.CollectWaiting(waitingRows, visit.waiting,
-                sceneCamera.transform.InverseTransformDirection(visit.speechMount));
+            bool visible = visit.waiting && Place((RectTransform)visit.speech.transform, visit.speechMount);
+            if (visit.speech.gameObject.activeSelf != visible)
+                visit.speech.gameObject.SetActive(visible);
         }
-        speechTemplate.ArrangeWaiting(waitingRows);
 
         for (int index = floats.Count - 1; index >= 0; index--)
         {
@@ -245,12 +236,15 @@ public sealed class HomeInnWorldView : MonoBehaviour
     /// <summary>Projects original world mounts into the existing Home canvas.</summary>
     /// <param name="target">Scene-owned visual root.</param>
     /// <param name="point">Original world mount.</param>
-    private void Place(RectTransform target, Vector3 point)
+    /// <returns>Whether the projected mount is in front of the camera and inside its viewport.</returns>
+    private bool Place(RectTransform target, Vector3 point)
     {
         Vector3 screen = sceneCamera.WorldToScreenPoint(point);
         RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)transform, screen,
             canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera, out var local);
         target.anchoredPosition = local;
+
+        return screen.z > 0 && sceneCamera.pixelRect.Contains(screen);
     }
 
     /// <summary>Chooses the original waiting statement corresponding to the actual rejected input.</summary>

@@ -84,6 +84,24 @@ public sealed partial class RecruitEntity
             0, "SevenDaySign/" + row.NeedDay);
     }
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+    /// <summary>Shares ownership and duplicate conversion while the gift popup presents the reward.</summary>
+    /// <param name="next">Detached village snapshot.</param>
+    /// <param name="heroId">Configured hero.</param>
+    /// <param name="itemId">Activation item.</param>
+    /// <param name="amount">Granted units.</param>
+    /// <returns>Number of fragments awarded for an already owned hero.</returns>
+    internal static long ActivateFirstGift(HomeVillageSave next, int heroId, int itemId, long amount)
+    {
+        var hero = Config.Excel.heroGrowthConfig[heroId];
+        next.items.TryGetValue(hero.ChipID, out long before);
+        ActivateHero(next, hero.ID, itemId, amount, hero.ChipID, hero.TranslateChip, 0, string.Empty,
+            queuePresentation: false);
+
+        return next.items[hero.ChipID] - before;
+    }
+#endif
+
     /// <summary>Commits ownership and its independent presentation in the same paid-call candidate.</summary>
     /// <param name="saved">Recruitment state in the detached village candidate.</param>
     /// <param name="heroId">Previously unowned hero selected by the call.</param>
@@ -108,8 +126,9 @@ public sealed partial class RecruitEntity
     /// <param name="duplicateFragments">Conversion rate per duplicate.</param>
     /// <param name="taskId">Source task or zero for an activity.</param>
     /// <param name="receipt">Stable presentation identity outside the chapter task ledger.</param>
+    /// <param name="queuePresentation">Whether a separate hero page owns the reveal.</param>
     private static void ActivateHero(HomeVillageSave next, int heroId, int itemId, long amount, int chipId,
-        int duplicateFragments, int taskId, string receipt)
+        int duplicateFragments, int taskId, string receipt, bool queuePresentation = true)
     {
         if (amount <= 0 || itemId <= 0 || chipId <= 0 || duplicateFragments <= 0
             || !Config.Excel.recruitHeroConfig.ContainsKey(heroId)
@@ -123,6 +142,9 @@ public sealed partial class RecruitEntity
         next.items[chipId] = checked(pieces + fragments);
         if (!owned)
             next.recruit.heroes.Add(heroId);
+
+        if (!queuePresentation)
+            return;
 
         next.recruit.pendingRewards.Add(new HeroRewardReceipt {
             taskId = taskId,

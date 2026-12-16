@@ -168,7 +168,9 @@ public static class MiniwowDungeonTaxSetup
                 var renderer = transform.gameObject.AddComponent<MeshRenderer>();
                 renderer.sharedMaterial = material;
                 var state = node["components"].Single(component => (string)component["type"] == "MeshRenderer")["renderState"];
-                renderer.sortingOrder = (int)state["m_SortingOrder"];
+                // GroupBattleController.PreLoad moves zero-order room layers behind both actor rows.
+                int order = (int)state["m_SortingOrder"];
+                renderer.sortingOrder = order == 0 ? -100 : order;
                 renderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                 renderer.receiveShadows = false;
             }

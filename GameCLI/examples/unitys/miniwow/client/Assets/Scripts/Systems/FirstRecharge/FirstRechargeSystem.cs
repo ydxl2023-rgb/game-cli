@@ -23,6 +23,7 @@ public sealed class FirstRechargeSystem : RuntimeSystem
         Subscribe<HomeEntryRequested>(OnEntry);
         Subscribe<ReqFirstRechargeClose>(OnClose);
         Subscribe<ReqFirstRechargePay>(OnPay);
+        Subscribe<ReqFirstGiftClose>(OnGiftClose);
 
         return true;
     }
@@ -91,12 +92,57 @@ public sealed class FirstRechargeSystem : RuntimeSystem
         Close();
     }
 
-    /// <summary>Provides the existing unavailable feedback without issuing a transaction.</summary>
-    /// <param name="message">Price button intention.</param>
+    /// <summary>Whether this page owns the shared reward popup or its loading request.</summary>
+    private bool ownsGift;
+
+    /// <summary>Claims a local development reward without creating a payment or paid status.</summary>
+    /// <param name="message">Offer button intention.</param>
     private void OnPay(ReqFirstRechargePay message)
     {
-        if (UISystem.GetSingleton().TryGetWidget<UIFirstRecharge>(out var page))
-            page.ShowPending();
+        var ui = UISystem.GetSingleton();
+        if (ownsGift || !IsOpen() || !ui.TryGetWidget<UIFirstRecharge>(out var page))
+            return;
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (!home || !home.IsInitialized() || ui.TryGetWidget<UIChapterReward>(out _))
+            return;
+
+        if (!home.village.TryReceiveFirstGift(page.giftDay, out var rewards))
+        {
+            page.RefreshGift();
+
+            return;
+        }
+
+        page.RefreshGift();
+        ownsGift = true;
+        if (!ui.OpenWidget<UIChapterReward>(popup =>
+        {
+            if (!popup || !page || !popup.ShowActivityItems(rewards, page, true))
+                CloseGift();
+        }))
+            CloseGift();
+#else
+        page.ShowPending();
+#endif
+    }
+
+    /// <summary>Returns to the selected tab without replaying the grant.</summary>
+    /// <param name="message">Reward dismissal.</param>
+    private void OnGiftClose(ReqFirstGiftClose message)
+    {
+        CloseGift();
+    }
+
+    /// <summary>Releases only this activity's pending or visible reward.</summary>
+    private void CloseGift()
+    {
+        if (!ownsGift)
+            return;
+
+        ownsGift = false;
+        UISystem.GetSingleton().CloseWidget(new[] { typeof(UIChapterReward) }, immediate: true);
     }
 
     /// <summary>Checks the actual claim instead of chapter number or completed progress.</summary>
@@ -155,6 +201,9 @@ public sealed class FirstRechargeSystem : RuntimeSystem
             }
 
             XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10015, visible = true });
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            page.ShowGifts(home.village.FirstGiftDate);
+#endif
             presentation = XCoroutine.Run(Observe(page, manual));
         });
     }
@@ -202,6 +251,7 @@ public sealed class FirstRechargeSystem : RuntimeSystem
     /// <summary>Cancels observation, releases the managed widget and returns input to its owner.</summary>
     private void Close()
     {
+        CloseGift();
         if (presentation != null)
         {
             XCoroutine.StopCoroutine(presentation);

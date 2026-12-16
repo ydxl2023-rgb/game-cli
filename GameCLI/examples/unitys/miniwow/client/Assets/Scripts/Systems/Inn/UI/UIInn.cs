@@ -23,27 +23,11 @@ public sealed class ReqInnCraft : UIRequestEvent
     { get; set; }
 }
 
-/// <summary>Requests an unpaid visit by an owned hero.</summary>
-public sealed class ReqInnRest : UIRequestEvent
-{
-    /// <summary>Actual visitor; zero selects the primary hero.</summary>
-    public int heroId
-    { get; set; }
-}
-
 /// <summary>Requests the persistent automatic production choice.</summary>
 public sealed class ReqInnAuto : UIRequestEvent
 {
     /// <summary>Desired switch value.</summary>
     public bool enabled
-    { get; set; }
-}
-
-/// <summary>Cancels only one hero's unpaid waiting.</summary>
-public sealed class ReqInnCancelRest : UIRequestEvent
-{
-    /// <summary>Actual waiting visitor.</summary>
-    public int heroId
     { get; set; }
 }
 
@@ -152,7 +136,6 @@ public sealed class UIInn : UIWidget<VMInn>
         presentation.InvalidateUpgrade(village, tasks, level);
         vm.RepairVisible = levelNumber == 0;
         vm.BusinessVisible = levelNumber > 0;
-        vm.RestVisible = levelNumber > 0;
         vm.Patient = false;
         var task = tasks.GetTrackedTask();
         bool relevant = task != null && task.configuration.TaskBuildingType == Config.ETaskBuildingType.Hotel;
@@ -171,7 +154,7 @@ public sealed class UIInn : UIWidget<VMInn>
         vm.AutoSelected = automatic;
         vm.Automatic = CommonText.Get(automatic ? Config.Excel.TEXT_INN_AUTO_ON : Config.Excel.TEXT_INN_AUTO_OFF);
         RefreshRecipes(services, village);
-        RefreshHeroes(home, state);
+        RefreshDiners(state);
         RefreshDetail(selected, village);
         RefreshTimers(village);
     }
@@ -184,13 +167,6 @@ public sealed class UIInn : UIWidget<VMInn>
             return;
 
         long now = DateTime.UtcNow.Ticks;
-        for (int index = 0; index < vm.Heroes.Count; index++)
-        {
-            var hero = vm.Heroes[index];
-            if (village.TryGetInnVisitTiming(hero.heroId, out var phase, out _, out long endTicks)
-                && phase == InnVisitPhase.Dining)
-                RefreshHeroTimer(hero, phase, endTicks, now);
-        }
         for (int index = 0; index < vm.Diners.Count; index++)
         {
             var diner = vm.Diners[index];
@@ -257,14 +233,11 @@ public sealed class UIInn : UIWidget<VMInn>
         vm.CloseClick = Send<ReqInnClose>;
         vm.RepairClick = Send<ReqInnRepair>;
         vm.CraftClick = OnLegacyCraft;
-        vm.RestClick = OnHeroes;
         vm.ClaimClick = Send<ReqInnClaim>;
         vm.AutoClick = OnAutomatic;
-        vm.HeroesCloseClick = OnHeroesClose;
         vm.Products = new VList<VMInnItem>();
         vm.Materials = new VList<VMInnItem>();
         vm.Diners = new VList<VMInnDiner>();
-        vm.Heroes = new VList<VMInnHero>();
         presentation.BindActions(OnUpgradeGo, OnUpgrade);
         flyingMaterial.gameObject.SetActive(false);
 
@@ -341,21 +314,10 @@ public sealed class UIInn : UIWidget<VMInn>
         }
     }
 
-    /// <summary>Projects world-ready choices while retaining existing visits and actual paid room occupants.</summary>
-    /// <param name="home">Existing hero owner.</param>
+    /// <summary>Projects only actual paid occupants of the original dining room.</summary>
     /// <param name="state">One committed snapshot.</param>
-    private void RefreshHeroes(HomeEntity home, HomeVillageSave state)
+    private void RefreshDiners(HomeVillageSave state)
     {
-        int[] ids = home.village.heroes.GetHeroIds().Where(id => HeroResources.WorldReady(id)
-            || state.inn.visits.TryGetValue(id, out var visit) && visit.phase != InnVisitPhase.Complete).ToArray();
-        for (int index = vm.Heroes.Count - 1; index >= 0; index--)
-            if (!ids.Contains(vm.Heroes[index].heroId))
-                vm.Heroes.RemoveAt(index);
-
-        foreach (int id in ids)
-            if (!vm.Heroes.Exists(item => item.heroId == id))
-                vm.Heroes.Add(new VMInnHero { heroId = id });
-
         for (int index = vm.Diners.Count - 1; index >= 0; index--)
             if (!state.inn.visits.TryGetValue(vm.Diners[index].heroId, out var visit)
                 || visit.phase != InnVisitPhase.Dining)
@@ -364,56 +326,8 @@ public sealed class UIInn : UIWidget<VMInn>
             if (!vm.Diners.Exists(item => item.heroId == visit.heroId))
                 vm.Diners.Add(new VMInnDiner { heroId = visit.heroId });
 
-        foreach (VMInnHero hero in vm.Heroes)
-            RefreshHero(hero, state);
         foreach (VMInnDiner hero in vm.Diners)
             hero.Body = Config.Excel.blacksmithHeroConfig[hero.heroId].BodyIconPath;
-    }
-
-    /// <summary>Updates one hero's own wallet, power units and paid deadline.</summary>
-    /// <param name="hero">Existing bound model.</param>
-    /// <param name="state">Committed snapshot.</param>
-    private static void RefreshHero(VMInnHero hero, HomeVillageSave state)
-    {
-        var definition = Config.Excel.blacksmithHeroConfig[hero.heroId];
-        string name = CommonText.Get(definition.NameTextID);
-        int power = InnEntity.ReadPower(state, hero.heroId, out int capacity);
-        hero.HeroHead = definition.HeadIconPath;
-        hero.HeroIdentity = string.Format(CommonText.Get(Config.Excel.TEXT_INN_HERO_STATUS),
-            name, power, capacity, HomeVillageEntity.ReadHeroGold(state, hero.heroId));
-        state.inn.visits.TryGetValue(hero.heroId, out var visit);
-        bool active = visit != null && visit.phase != InnVisitPhase.Complete;
-        hero.HeroRestVisible = !active && power < capacity;
-        hero.HeroCancelVisible = active
-            && (visit.phase == InnVisitPhase.GoingToWait || visit.phase == InnVisitPhase.Waiting
-                || visit.phase == InnVisitPhase.GoingToRest);
-        if (!active)
-            hero.HeroStatus = string.Empty;
-        else if (visit.phase != InnVisitPhase.Dining)
-            RefreshHeroTimer(hero, visit.phase, visit.endTicks, DateTime.UtcNow.Ticks);
-    }
-
-    /// <summary>Formats only one existing hero row's current service clock.</summary>
-    /// <param name="hero">Existing bound hero row.</param>
-    /// <param name="phase">Current service stage.</param>
-    /// <param name="endTicks">Frozen paid deadline.</param>
-    /// <param name="now">One page refresh's UTC time.</param>
-    private static void RefreshHeroTimer(VMInnHero hero, InnVisitPhase phase, long endTicks, long now)
-    {
-        if (phase == InnVisitPhase.Complete)
-        {
-            hero.HeroStatus = string.Empty;
-
-            return;
-        }
-
-        string name = CommonText.Get(Config.Excel.blacksmithHeroConfig[hero.heroId].NameTextID);
-        double seconds = Math.Max(0, (endTicks - now) / (double)TimeSpan.TicksPerSecond);
-        int textId = phase == InnVisitPhase.GoingToRest ? Config.Excel.TEXT_INN_SERVICE_TO_REST
-            : phase == InnVisitPhase.Dining ? Config.Excel.TEXT_INN_SERVICE_DINING
-            : phase == InnVisitPhase.Leaving ? Config.Excel.TEXT_INN_SERVICE_LEAVING
-            : Config.Excel.TEXT_INN_SERVICE_WAIT;
-        hero.HeroStatus = string.Format(CommonText.Get(textId), name, seconds);
     }
 
     /// <summary>Projects original selected-food details.</summary>
@@ -470,26 +384,6 @@ public sealed class UIInn : UIWidget<VMInn>
     private bool OnAutomatic(Button button)
     {
         return Send(new ReqInnAuto { enabled = !automatic });
-    }
-
-    /// <summary>Opens the existing manual adaptation's owned-hero selector.</summary>
-    /// <param name="button">Arrange control.</param>
-    /// <returns>Whether the selector opened.</returns>
-    private bool OnHeroes(Button button)
-    {
-        vm.HeroesVisible = true;
-
-        return true;
-    }
-
-    /// <summary>Closes the selector without canceling actual services.</summary>
-    /// <param name="button">Selector close.</param>
-    /// <returns>Whether the selector closed.</returns>
-    private bool OnHeroesClose(Button button)
-    {
-        vm.HeroesVisible = false;
-
-        return true;
     }
 
     /// <summary>Displays approved post-commit production and original raw-material flight.</summary>

@@ -428,6 +428,11 @@ public static class MiniwowPrebattleSetup
             targets.GetArrayElementAtIndex(target).objectReferenceValue =
                 resident.FindPropertyRelative("occupant").objectReferenceValue;
         }
+
+        var keeper = opening.gameObject.scene.GetRootGameObjects()
+            .SelectMany(root => root.GetComponentsInChildren<Transform>(true))
+            .Single(node => node.name == "NPC_doghouse");
+        MiniwowRecruitSetup.BindKeeperVisibility(targets, keeper.gameObject);
     }
 
     /// <summary>Converts the former marker to the recovered original navigation-line component.</summary>

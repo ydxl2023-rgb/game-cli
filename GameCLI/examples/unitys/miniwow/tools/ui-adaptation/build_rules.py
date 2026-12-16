@@ -114,9 +114,6 @@ for source_asset in audit:
                 product.update(position=[27, -302], size=[1020, -922])
                 r = edit(prefix + "ProductPanel/ProductsVisible")
                 r.update(anchorMin=[.5, 1], anchorMax=[.5, 1], position=[0, -182])
-                r = edit("RestVisible")
-                r.update(path="Header/RestVisible", anchorMin=[0, 1], anchorMax=[0, 1],
-                         pivot=[0, 1], position=[345, -8], size=[300, 64])
                 r = edit("ProductDetails")
                 r.update(path=prefix + "ProductPanel/ProductDetails", anchorMin=[0, 0], anchorMax=[1, 0],
                          pivot=[0, 1], position=[0, -15], size=[0, 175])
@@ -323,9 +320,8 @@ for source_asset in audit:
             safe_region("Overview")
 
     if name == "UIInn":
-        # These now inherit their parent's safe-area mapping instead of applying it twice.
+        # Details inherit the product panel. Ignore the obsolete selector in older inventories.
         safe = [path for path in safe if path not in {"ProductDetails", "RestVisible"}]
-        safe.append("HeroesVisible/HeroPanel")
 
     rules.append({"asset": asset["asset"], "rectangles": [
         {k: row[k] for k in ["path", "anchorMin", "anchorMax", "pivot", "position", "size"]}

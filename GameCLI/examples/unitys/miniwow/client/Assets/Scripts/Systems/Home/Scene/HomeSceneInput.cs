@@ -81,10 +81,13 @@ public sealed class HomeSceneInput : MonoBehaviour
         return true;
     }
 
-    /// <summary>Changes pointer permission and always releases the previous captured gesture.</summary>
+    /// <summary>Releases the pointer on input transitions and preserves a drag through repeated HUD refreshes.</summary>
     /// <param name="value">Whether the current Home presentation accepts input.</param>
     public void SetInputEnabled(bool value)
     {
+        if (value && inputEnabled && gestureActive)
+            return;
+
         CancelPointer();
         inputEnabled = value;
         if (joystick)
@@ -95,6 +98,9 @@ public sealed class HomeSceneInput : MonoBehaviour
     /// <param name="value">Whether the active repair presentation releases movement.</param>
     public void SetRepairInputEnabled(bool value)
     {
+        if (value && repairInputEnabled && gestureActive)
+            return;
+
         CancelPointer();
         repairInputEnabled = value;
         if (joystick)

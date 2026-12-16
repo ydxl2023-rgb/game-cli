@@ -247,7 +247,7 @@ for index,(name,item) in enumerate(zip(['DeployTab','HeroesTabClick','PetsTabCli
  x=177+index*172.5;y=1714.5
  children=emit(*getcomponent('CommonPageTabButton'),name,x,y,controllers={'button':1 if index==0 else 0,'lock':1 if index==2 else 0})
  children=[n for n in children if n['element']!='Text']
- children.append(text(name+'Label',x+9,y+108,157.5,54,39,item['title'],'#FFFFFF' if index==0 else '#D3C29C'))
+ children.append(text(name+'Label',x+9,y+108,157.5,54,39,item['title'],'#FFFFFF' if index==0 else '#D3C29C',align='center'))
  if item['icon']:
   # Retain original loader scale-match-width and center/bottom alignment.
   meta=META[(item['icon'][5:13],item['icon'][13:])][1];w,h=meta['sprite']['original_size'];factor=90/w

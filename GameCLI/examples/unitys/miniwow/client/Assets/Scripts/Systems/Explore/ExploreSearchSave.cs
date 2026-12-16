@@ -3,6 +3,10 @@ using System.Collections.Generic;
 /// <summary>Durable local random discovery clock and independent paid request history.</summary>
 public sealed class ExploreSearchSave
 {
+    /// <summary>Records the one-time unlock check independently of the recurring calendar.</summary>
+    public bool firstDiscoveryChecked
+    { get; set; }
+
     /// <summary>Most recent consumed schedule boundary in UTC ticks.</summary>
     public long lastRefreshTicks
     { get; set; }

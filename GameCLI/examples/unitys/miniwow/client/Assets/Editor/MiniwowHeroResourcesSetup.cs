@@ -207,6 +207,21 @@ public static class MiniwowHeroResourcesSetup
         File.Delete(request);
         try
         {
+            if (operation == "bind-owned")
+            {
+                File.WriteAllText(response, BindOwnedHeroes());
+
+                return;
+            }
+
+            if (operation == "preview-owned" || operation == "apply-owned")
+            {
+                File.WriteAllText(response, Build(operation == "preview-owned",
+                    "Library/GameCLI/Dec16Gifts/hero135.json"));
+
+                return;
+            }
+
             if (operation == "preview-mainline" || operation == "apply-mainline")
             {
                 File.WriteAllText(response, Build(operation == "preview-mainline",
@@ -224,6 +239,43 @@ public static class MiniwowHeroResourcesSetup
         {
             File.WriteAllText(response, error.ToString());
         }
+    }
+
+    /// <summary>Connects already installed battle models to the roster and world consumers.</summary>
+    /// <returns>Actual native bindings read back from all affected resources.</returns>
+    private static string BindOwnedHeroes()
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        var input = JObject.Parse(File.ReadAllText("../tools/hero-system/completion/representative-resources.json"));
+        var deployment = JArray.Parse(File.ReadAllText("../tools/hero-system/completion/owned-deployment.json"));
+        int[] ids = deployment.Select(row => (int)row["heroId"]).ToArray();
+        input["businessRepresentatives"] = new JArray(ids);
+        input["deployment"] = deployment;
+        input["models"] = new JArray(input["models"].Where(row => ids.Contains((int)row["heroId"])));
+        foreach (var row in deployment)
+        {
+            foreach (string field in new[] { "half", "body", "frame", "ribbon" })
+            {
+                if (!AssetDatabase.LoadAssetAtPath<Sprite>((string)row[field]))
+                    throw new InvalidDataException((string)row[field]);
+            }
+        }
+
+        BindWorld(input);
+        BindDeployment(input);
+        BindMapRoster(input);
+        BindExploration(input);
+        BindPage("Assets/Data/Widgets/Hero/UIHero.prefab", "modelIds", "models", input);
+        BindPage("Assets/Data/Widgets/Recruit/UIRecruitCall.prefab", "modelIds", "models", input);
+        BindPage("Assets/Data/Widgets/Recruit/UIHeroReward.prefab", "heroIds", "skeletons", input);
+        AssetDatabase.SaveAssets();
+        var rooms = AssetDatabase.FindAssets("t:Prefab", new[]
+        {
+            "Assets/Data/Scenes/FirstBattle", "Assets/Data/Scenes/Battle"
+        }).Select(AssetDatabase.GUIDToAssetPath).Where(path =>
+            AssetDatabase.LoadAssetAtPath<GameObject>(path).GetComponent<BattleLaneView>()).ToArray();
+
+        return new JObject { ["ok"] = true, ["consumerBindings"] = ReadConsumerBindings(input, rooms) }.ToString();
     }
 
     /// <summary>Adds the reviewed hero skeletons without rebuilding the page or replacing existing identities.</summary>

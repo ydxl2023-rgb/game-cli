@@ -273,7 +273,7 @@ public static partial class CompletionReviewObserver
         if (owner == "Inn")
             return JsonConvert.SerializeObject(new
             {
-                rows = Object.FindObjectsOfType<UIInnHero>(true).Where(row => row.vm)
+                rows = Object.FindObjectsOfType<UIInnDiner>(true).Where(row => row.vm)
                     .Select(row => ServiceRow(row, row.vm.heroId)),
                 selected = Object.FindObjectsOfType<UIInn>().Select(page => page.GetInstanceID())
             });

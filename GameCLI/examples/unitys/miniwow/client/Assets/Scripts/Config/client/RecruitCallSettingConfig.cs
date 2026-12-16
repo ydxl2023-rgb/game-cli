@@ -79,6 +79,12 @@ namespace Config
         public int InvalidSeconds { get; private set; }
 
         /// <summary>
+        /// AutoDeployedHeroes
+        /// </summary>
+        [JsonProperty]
+        public int AutoDeployedHeroes { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (RecruitCallSetting exists)

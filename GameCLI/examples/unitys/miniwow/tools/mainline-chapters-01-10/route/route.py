@@ -513,11 +513,6 @@ class Route(Late):
             self.jump(identity)
             self.craft_card(identity)
         elif identity==60110:
-            if not self.ready('RestClick'):
-                self.jump(identity)
-            self.hit('RestClick')
-            self.hit('HeroRestClick',start['save']['heroId'])
-            self.hit('HeroesCloseClick')
             self.note('first-meal',self.until(lambda s:task(s,identity)['status']=='Completed',
                                               'actual first meal consumed',(),95))
         elif identity in (60104,60105):

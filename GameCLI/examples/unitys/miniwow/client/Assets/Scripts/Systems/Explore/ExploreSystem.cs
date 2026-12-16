@@ -4,6 +4,14 @@ using Oathx.Core;
 using Oathx.Entity;
 using UnityEngine;
 
+/// <summary>Reports a committed introductory departure or its restoration before the event resolves.</summary>
+public sealed class ExploreJourneyStarted : IEvent
+{
+    /// <summary>Observation condition from the original journey definition.</summary>
+    public int eventType
+    { get; set; }
+}
+
 /// <summary>Reports actual arrival of the excursion's world actor.</summary>
 public sealed class ExploreWorldArrived : IEvent
 {
@@ -149,6 +157,13 @@ public sealed partial class ExploreSystem : RuntimeSystem
         home.village.InitializeExploreAreas(explore);
 
         ReportProgress();
+        var phase = home.village.exploration;
+        if (phase == ExplorePhase.Leaving || phase == ExplorePhase.Traveling || phase == ExplorePhase.Executing)
+        {
+            var definition = Config.Excel.exploreJourneyConfig[home.village.journeyId];
+            XPluginUtility.FireEvent(new ExploreJourneyStarted { eventType = definition.EventType });
+        }
+
         BeginExplore();
         clock = XCoroutine.Run(UpdateExplore());
 
@@ -196,6 +211,7 @@ public sealed partial class ExploreSystem : RuntimeSystem
             if (!home.village.BeginExplore(explore, definition))
                 continue;
 
+            XPluginUtility.FireEvent(new ExploreJourneyStarted { eventType = definition.EventType });
             XPluginUtility.FireEvent(new HomeVillageChanged());
 
             return;

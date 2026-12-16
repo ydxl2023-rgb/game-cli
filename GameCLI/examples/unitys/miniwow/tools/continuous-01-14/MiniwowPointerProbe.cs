@@ -472,9 +472,6 @@ public sealed class MiniwowPointerProbe
                 case "MaterialClick":
                     matchedTask |= model is VMBlacksmithMaterial material && material.itemId == task;
                     break;
-                case "HeroRestClick":
-                    matchedTask |= model is VMInnHero hero && hero.heroId == task;
-                    break;
                 default:
                     matchedTask |= model is VMChapterTaskRow row && row.taskId == task;
                     break;
@@ -502,7 +499,6 @@ public sealed class MiniwowPointerProbe
             case VMBlacksmithHero buyer: return buyer.heroId;
             case VMDealItem item: return item.identity;
             case VMForgeStock stock: return stock.identity;
-            case VMInnHero hero: return hero.heroId;
             case VMHospitalItem product: return product.productId;
             default: return null;
         }

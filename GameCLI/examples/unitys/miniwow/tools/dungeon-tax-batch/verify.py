@@ -53,6 +53,6 @@ assert table('FightRule')['201001']['WinsNeeded'] == 2
 levels = {row['ID']: row for row in source('tbguildlevel')}
 assert all(row['Tax'] == levels[row['ID']]['Tax'] for row in table('HomeSettlement').values())
 assert table('HomeTaxSetting')['60020']['RequiredTaskID'] == 60101
-assert table('RecruitHero')['138']['InitialGold'] == 0
+assert table('RecruitHero')['138']['InitialGold'] == source('tbglobal')[0]['HeroInitialGold']
 print(json.dumps(dict(passed=True, originalGold=[5, 15], waves=5, bossWave=False,
                      eventReward=[20, 500], taxes=[20, 21, 22], unknownDropPreview=False)))

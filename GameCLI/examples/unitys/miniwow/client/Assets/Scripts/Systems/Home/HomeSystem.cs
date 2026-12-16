@@ -48,6 +48,9 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <returns>True when the transition has been requested.</returns>
     public override bool OnActive()
     {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        Subscribe<ReqHomeGm>(OnHomeGm);
+#endif
         Subscribe<ReqEquipmentOperation>(OnEquipmentOperation);
         Subscribe<ReqHomeOpeningContinue>(OnOpeningContinue);
         Subscribe<ReqHomeOpeningRescue>(OnOpeningRescue);
@@ -743,6 +746,9 @@ public sealed partial class HomeSystem : RuntimeSystem
             && Config.Excel.villageTaskConfig.TryGetValue(task.configuration.ID, out var step)
             && (HomeVillageAction)step.Action == HomeVillageAction.Recruit;
         villagePanel |= facilityPages.Count > 0;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        villagePanel |= home && home.IsGmOpen();
+#endif
         runtime.SetInputEnabled(!villagePanel && (opening.fetchingWater || opening.canOperate
             || opening.phase == HomeOpeningPhase.AwaitRecruit));
         RefreshVillage();

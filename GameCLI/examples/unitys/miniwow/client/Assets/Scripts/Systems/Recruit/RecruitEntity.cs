@@ -101,6 +101,14 @@ public sealed partial class RecruitSave
     public bool randomInitialized
     { get; set; }
 
+    /// <summary>Distinguishes a completed draw from a temporarily zero chance during a guaranteed call.</summary>
+    /// <param name="heroId">Displayed candidate identity.</param>
+    /// <returns>Whether the current pool has already awarded this candidate.</returns>
+    internal bool WasCallDrawn(int heroId)
+    {
+        return callCandidates.Count > 0 ? callDrawn.Contains(heroId) : regularCount > 0 && heroes.Contains(heroId);
+    }
+
     /// <summary>Checks the durable presentation queue without recreating legacy or acknowledged rewards.</summary>
     /// <returns>Whether the current paid result still owns a new-hero presentation.</returns>
     internal bool HasPendingCallReward()

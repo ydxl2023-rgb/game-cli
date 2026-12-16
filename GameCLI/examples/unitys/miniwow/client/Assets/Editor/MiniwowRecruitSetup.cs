@@ -105,12 +105,58 @@ public static class MiniwowRecruitSetup
         }
     }
 
+    /// <summary>Restores the authored Spine resident independently of the horn interaction building.</summary>
+    /// <param name="nodes">Recovered home hierarchy, including inactive residents.</param>
+    private static void BindGryphonKeeper(Transform[] nodes)
+    {
+        var keeper = nodes.Single(node => node.name == "NPC_doghouse").gameObject;
+        var source = JObject.Parse(File.ReadAllText(
+            "../extracted-resources/assets/data/spines/npc_doghouse/npc_doghouse_skeletondata.asset.json"));
+        var data = MiniwowTownSetup.ImportSkeleton("npc_doghouse");
+        data.scale = (float)source["scale"];
+        data.Clear();
+        EditorUtility.SetDirty(data);
+        if (data.GetSkeletonData(false).FindAnimation(ActorAnimationNames.idle) == null)
+            throw new InvalidDataException("Missing gryphon keeper idle animation.");
+
+        var animation = keeper.GetComponent<SkeletonAnimation>();
+        if (!animation)
+            animation = SkeletonAnimation.AddToGameObject(keeper, data);
+
+        animation.skeletonDataAsset = data;
+        animation.Initialize(true);
+        animation.loop = true;
+        animation.AnimationName = ActorAnimationNames.idle;
+        EditorUtility.SetDirty(animation);
+
+        var opening = nodes.Select(node => node.GetComponent<HomeOpeningScene>()).Single(item => item);
+        var fields = new SerializedObject(opening);
+        BindKeeperVisibility(fields.FindProperty("villageResidents"), keeper);
+        fields.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    /// <summary>Includes the separately mounted keeper when the opening sequence reveals the village.</summary>
+    /// <param name="residents">Village visibility targets.</param>
+    /// <param name="keeper">Original keeper mount.</param>
+    internal static void BindKeeperVisibility(SerializedProperty residents, GameObject keeper)
+    {
+        for (int index = 0; index < residents.arraySize; index++)
+        {
+            if (residents.GetArrayElementAtIndex(index).objectReferenceValue == keeper)
+                return;
+        }
+
+        int target = residents.arraySize++;
+        residents.GetArrayElementAtIndex(target).objectReferenceValue = keeper;
+    }
+
     /// <summary>Binds original recruitment entrances by building identity while retaining other residents.</summary>
     /// <param name="nodes">Existing scene hierarchy.</param>
     /// <param name="selections">Shared native navigation binding array.</param>
     /// <returns>The two original entrance mounts used by recruitment presentation.</returns>
     private static Transform[] BindEntrances(Transform[] nodes, SerializedProperty selections)
     {
+        BindGryphonKeeper(nodes);
         var entrances = new Transform[2];
         string[] buildings = { "Bro_60021", "Horn_60004" };
         int[] ids = { 60021, 60004 };

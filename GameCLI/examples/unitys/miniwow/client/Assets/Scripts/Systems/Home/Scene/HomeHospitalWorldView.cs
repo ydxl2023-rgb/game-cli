@@ -53,9 +53,6 @@ public sealed class HomeHospitalWorldView : MonoBehaviour
     /// <summary>Original waiting captions owned by their exact visit identities.</summary>
     private readonly Dictionary<int, VisitVisual> visuals = new Dictionary<int, VisitVisual>();
 
-    /// <summary>Reusable presentation order for actual waiting speakers.</summary>
-    private readonly List<HomeEquipmentPurchaseCaption> waitingRows = new List<HomeEquipmentPurchaseCaption>();
-
     /// <summary>Detached feedback retained independently of new actions and visits.</summary>
     private readonly List<FloatVisual> floats = new List<FloatVisual>();
 
@@ -213,18 +210,12 @@ public sealed class HomeHospitalWorldView : MonoBehaviour
     /// <summary>Follows each waiting patient at the original chat mount.</summary>
     private void LateUpdate()
     {
-        waitingRows.Clear();
         foreach (var visit in visuals.Values)
         {
-            if (visit.waiting)
-                Place((RectTransform)visit.speech.transform, visit.speechMount);
-
-            if (visit.speech.gameObject.activeSelf != visit.waiting)
-                visit.speech.gameObject.SetActive(visit.waiting);
-            visit.speech.CollectWaiting(waitingRows, visit.waiting,
-                sceneCamera.transform.InverseTransformDirection(visit.speechMount));
+            bool visible = visit.waiting && Place((RectTransform)visit.speech.transform, visit.speechMount);
+            if (visit.speech.gameObject.activeSelf != visible)
+                visit.speech.gameObject.SetActive(visible);
         }
-        speechTemplate.ArrangeWaiting(waitingRows);
     }
 
     /// <summary>Releases scene-local feedback when the original world canvas is disabled.</summary>
@@ -262,12 +253,15 @@ public sealed class HomeHospitalWorldView : MonoBehaviour
     /// <summary>Projects an original world mount into the existing canvas without discovering UI paths.</summary>
     /// <param name="target">Scene-owned original caption.</param>
     /// <param name="point">Actual world mount.</param>
-    private void Place(RectTransform target, Vector3 point)
+    /// <returns>Whether the projected mount is in front of the camera and inside its viewport.</returns>
+    private bool Place(RectTransform target, Vector3 point)
     {
         Vector3 screen = sceneCamera.WorldToScreenPoint(point);
         RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)transform, screen,
             canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera, out var local);
         target.anchoredPosition = local;
+
+        return screen.z > 0 && sceneCamera.pixelRect.Contains(screen);
     }
 
     /// <summary>Maps actual wait reasons to the original hospital statements in CommonText.</summary>

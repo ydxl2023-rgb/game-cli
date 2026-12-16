@@ -742,14 +742,15 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
             var growth = Config.Excel.heroGrowthConfig[id];
             float probability = recruit.GetCallProbability(saved, step, id);
             string name = CommonText.Get(hero.NameTextID);
-            string chance = FormatProbability(probability);
+            bool drawn = saved.recruit.WasCallDrawn(id);
+            string chance = drawn ? string.Empty : FormatProbability(probability);
             if (index == 0)
             {
                 vm.FirstName = name;
                 vm.FirstPortrait = growth.BodyPortrait;
                 vm.FirstTradeIcon = Config.Excel.blacksmithHeroConfig[id].TradeIconPath;
                 vm.FirstProbability = chance;
-                vm.FirstUnavailableVisible = probability <= 0;
+                vm.FirstUnavailableVisible = drawn;
             }
             else if (index == 1)
             {
@@ -757,7 +758,7 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
                 vm.SecondPortrait = growth.BodyPortrait;
                 vm.SecondTradeIcon = Config.Excel.blacksmithHeroConfig[id].TradeIconPath;
                 vm.SecondProbability = chance;
-                vm.SecondUnavailableVisible = probability <= 0;
+                vm.SecondUnavailableVisible = drawn;
             }
             else
             {
@@ -765,7 +766,7 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
                 vm.ThirdPortrait = growth.BodyPortrait;
                 vm.ThirdTradeIcon = Config.Excel.blacksmithHeroConfig[id].TradeIconPath;
                 vm.ThirdProbability = chance;
-                vm.ThirdUnavailableVisible = probability <= 0;
+                vm.ThirdUnavailableVisible = drawn;
             }
 
             candidatePortraits[index].color = Color.white;
@@ -949,12 +950,9 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
 
     /// <summary>Formats the source rounded basis-point probability without deciding the recruitment rule.</summary>
     /// <param name="fraction">Effective probability supplied by the rule owner.</param>
-    /// <returns>The source two-decimal percentage, or no text for the source unavailable state.</returns>
+    /// <returns>The source two-decimal percentage, including zero for undrawn candidates.</returns>
     private static string FormatProbability(float fraction)
     {
-        if (fraction <= 0)
-            return string.Empty;
-
         double basisPoints = System.Math.Round(fraction * 10000d);
 
         return (basisPoints / 100d).ToString("F2") + "%";

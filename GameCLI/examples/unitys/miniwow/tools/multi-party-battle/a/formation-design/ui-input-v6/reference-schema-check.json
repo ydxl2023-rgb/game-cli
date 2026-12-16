@@ -17,7 +17,12 @@
         "width": 1080,
         "height": 1920
       },
-      "nodesUnchanged": true
+      "nodesUnchanged": false,
+      "centeredLabels": [
+        "DeployTabLabel",
+        "HeroesTabClickLabel",
+        "PetsTabClickLabel"
+      ]
     },
     {
       "file": "UIBattleDeploymentHero.json",
@@ -35,7 +40,8 @@
         "width": 231,
         "height": 397.5
       },
-      "nodesUnchanged": true
+      "nodesUnchanged": true,
+      "centeredLabels": []
     },
     {
       "file": "UIBattleDeploymentSlot.json",
@@ -53,9 +59,10 @@
         "width": 199.5,
         "height": 175.5
       },
-      "nodesUnchanged": true
+      "nodesUnchanged": true,
+      "centeredLabels": []
     }
   ],
-  "preserved": "All nodes/root rects, materials, all59 source objects/10reuse/49new resources, bindings and business inputs unchanged.",
+  "preserved": "All node rects, materials, all59 source objects/10reuse/49new resources, bindings and business inputs unchanged.",
   "targetApi": "UnityCliWebVisualUguiPrefabService.WebVisualResolution.width/height are int. BuildPrefab stretches root with zero sizeDelta; native BindCell restores authored float dimensions from nodes[0].rect."
 }

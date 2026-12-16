@@ -68,6 +68,7 @@ seen = set()
 recruit = openpyxl.load_workbook(config / 'propRecruit.xlsx')
 roster = recruit['RecruitHero']
 existing = {r[0] for r in roster.values}
+initial_gold = table('global')[0]['HeroInitialGold']
 items = {row['Id']: row for row in table('item')}
 for h in heroes:
     identity = h['ID']
@@ -75,7 +76,7 @@ for h in heroes:
         'Sort ChipID GeneralFragment UnlockChip TranslateChip InitStar MaxStar StarGroup LevelGroup MaxLevel'.split()] +
         [icon(h['HalfIcon']), icon(h['BodyIcon']), icon(items[h['ChipID']]['Icon']), h['Limit']])
     if identity not in existing:
-        roster.append([identity,0,0,900000+identity,None,None,0,0,0,0,0,0,100,0])
+        roster.append([identity,0,0,900000+identity,None,None,0,0,0,0,0,0,100,initial_gold])
     for star in range(1, h['MaxStar'] + 1):
         ids = maps[identity][str(star)]
         mapping.append([identity*1000+star,identity,star,vector(ids)])

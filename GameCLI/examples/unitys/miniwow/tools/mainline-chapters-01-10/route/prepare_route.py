@@ -30,18 +30,6 @@ def build(label):
                  TOOLS/'growth-capability-batch/acceptance/GrowthReviewObserver.cs',
                  TOOLS/'random-dungeon-system/TaxDeliveryObserver.cs'):
         (stage/path.name).write_bytes(path.read_bytes())
-    # Resolve the same UIInnHero binding as InnReviewObserver.ClickHero, keeping the native raycast.
-    chapter=stage/'Chapter076Observer.cs'
-    code=chapter.read_text(encoding='utf-8-sig')
-    needle='if (id!=0 && name=="MaterialClick")'
-    assert code.count(needle)==1
-    code=code.replace(needle,'''if (id!=0 && name=="HeroRestClick")
-            {
-                var cell=button.GetComponentInParent<UIInnHero>();
-                if(!cell || !cell.vm || cell.vm.heroId!=id)continue;
-            }
-            else '''+needle)
-    chapter.write_text(code,encoding='utf8')
     dll = gear.compile_observer.build(label+'-route')
     data = json.loads(dll.with_name('compile.json').read_bytes())
     dll.with_name('review.json').write_text(json.dumps({

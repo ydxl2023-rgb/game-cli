@@ -15,7 +15,7 @@ public sealed partial class ExploreEntity
         if (!saved.receipts.Contains(Config.Excel.exploreSearchConfig[1].RequiredTaskID))
             return false;
 
-        return events.search == null || events.search.nextRefreshTicks <= now
+        return events.search == null || !events.search.firstDiscoveryChecked || events.search.nextRefreshTicks <= now
             || events.randomEvents.Values.Any(item => item.IsExpired(now));
     }
 
@@ -50,6 +50,17 @@ public sealed partial class ExploreEntity
                 }
             }
             search.lastRefreshTicks = boundary;
+        }
+
+        if (!search.firstDiscoveryChecked)
+        {
+            int area = Config.Excel.exploreAreaConfig.Keys.Min();
+            if (events.randomEvents.Count == 0 && search.automatic.Count == 0
+                && search.purchases.Count == 0 && search.retired.Count == 0
+                && ReadLevel(next, area)?.Level == 1)
+                DiscoverRandomEvent(next, area, now);
+
+            search.firstDiscoveryChecked = true;
         }
 
         foreach (var item in events.randomEvents.Values.Where(item => item.IsExpired(now)).ToArray())

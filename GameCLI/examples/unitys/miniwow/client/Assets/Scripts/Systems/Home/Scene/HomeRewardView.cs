@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Oathx.Widget;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -62,6 +63,9 @@ public sealed class HomeRewardView : MonoBehaviour
     /// <param name="rewards">Actual inventory rewards already committed by their rule owner.</param>
     public void PlayRewards(HomeReward[] rewards)
     {
+        if (rewards.Length == 0)
+            return;
+
         pendingRewards.Enqueue(rewards.Select(reward => new HomeReward
         {
             itemId = reward.itemId,
@@ -107,21 +111,67 @@ public sealed class HomeRewardView : MonoBehaviour
                 yield return null;
 
             var rewards = pendingRewards.Dequeue();
-            if (rewards.Length == 0)
-                continue;
+            var sprites = new Sprite[rewards.Length];
+            var names = new int[rewards.Length];
+            int loading = 0;
+            for (int index = 0; index < rewards.Length; index++)
+            {
+                int itemId = rewards[index].itemId;
+                string path;
+                if (Config.Excel.homeBuildingItemConfig.TryGetValue(itemId, out var item))
+                {
+                    names[index] = item.NameTextID;
+                    path = item.IconPath;
+                }
+                else if (Config.Excel.taskRewardDisplayConfig.TryGetValue(itemId, out var display))
+                {
+                    names[index] = display.NameTextID;
+                    path = display.IconPath;
+                }
+                else
+                {
+                    Debug.LogError("Missing Home reward display for item " + itemId);
+                    continue;
+                }
+
+                int slot = System.Array.IndexOf(rewardItemIds, itemId);
+                if (slot >= 0 && slot < rewardSprites.Length && rewardSprites[slot])
+                {
+                    sprites[index] = rewardSprites[slot];
+                    continue;
+                }
+
+                // Late chapter rewards can exist in the item catalog without a prebound Home sprite.
+                if (string.IsNullOrEmpty(path))
+                {
+                    Debug.LogError("Missing Home reward icon path for item " + itemId);
+                    continue;
+                }
+
+                int targetIndex = index;
+                loading++;
+                UIResourceManager.GetSingleton().LoadAsync<Sprite>(path, loaded =>
+                {
+                    sprites[targetIndex] = loaded as Sprite;
+                    loading--;
+                });
+            }
+
+            while (loading > 0 || rewardsCovered)
+                yield return null;
 
             var icons = new List<Image>();
             var ends = new List<Vector3>();
             var positions = new List<Vector3>();
             Vector3 origin = scene.GetOpeningPlayerPosition();
             var captions = new List<Text>();
-            foreach (var reward in rewards)
+            for (int row = 0; row < rewards.Length; row++)
             {
-                int slot = System.Array.IndexOf(rewardItemIds, reward.itemId);
-                for (int index = 0; index < System.Math.Min(6, reward.amount); index++)
+                var reward = rewards[row];
+                for (int index = 0; sprites[row] && index < System.Math.Min(6, reward.amount); index++)
                 {
                     var icon = Instantiate(rewardIcon, rewardRoot);
-                    icon.sprite = rewardSprites[slot];
+                    icon.sprite = sprites[row];
                     icon.gameObject.SetActive(true);
                     rewardInstances.Add(icon.gameObject);
                     icons.Add(icon);
@@ -130,9 +180,11 @@ public sealed class HomeRewardView : MonoBehaviour
                     positions.Add(origin + Vector3.up * 1.5f);
                 }
 
+                if (names[row] == 0)
+                    continue;
+
                 var caption = Instantiate(rewardCaption, rewardRoot);
-                var item = Config.Excel.homeBuildingItemConfig[reward.itemId];
-                caption.text = CommonText.Get(item.NameTextID) + "+" + reward.amount;
+                caption.text = CommonText.Get(names[row]) + "+" + reward.amount;
                 rewardInstances.Add(caption.gameObject);
                 captions.Add(caption);
             }

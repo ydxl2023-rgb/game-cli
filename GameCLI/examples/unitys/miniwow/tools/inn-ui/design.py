@@ -28,12 +28,11 @@ for n in root['children']:
  else: retained.append(n)
 retained.append(node('BusinessVisible','Container',0,0,1080,1920,business))
 retained.append(node('RepairVisible','Container',100,950,880,400,[label('RepairHint',30512,130,970,820,100),node('RepairClick','Button',240,1130,600,110,[label('RepairCost',0,240,1130,600,110)])]))
-retained.append(node('RestVisible','Container',230,1300,620,100,[node('RestClick','Button',230,1300,620,100,[label('RestLabel',30507,230,1300,620,100)])]))
 # Keep foreground controls after the business panel in draw order.
 root['children']=retained
 for n in traverse(root):
  if n['name'] in ['Gem','TaskText']: n['text']['color']='#F7E7C4'
- if n['name'] in ['RestLabel','RepairCost','ClaimLabel']: n['text']['color']='#392B20'
+ if n['name'] in ['RepairCost','ClaimLabel']: n['text']['color']='#392B20'
 manifest=json.loads((ROOT/'tools/hospital-ui/UIHospital.materials.json').read_text())
 manifest['uiName']='UIInn'
 imports=[]
@@ -43,7 +42,7 @@ for a in manifest['assets']:
   a['id']='ApMaterial_1';a['file']='../../extracted-resources/fairygui/CommonIcon/ApMaterial_1.png';a['path']='Assets/Data/Widgets/Common/Icons/ApMaterial_1.png'
  if a['id']=='HpItem_1':
   a['id']='ApItem_1';a['file']='../../extracted-resources/fairygui/CommonIcon/ApItem_1.png';a['path']='Assets/Data/Widgets/Common/Icons/ApItem_1.png'
- if a['id']=='common_bg_11': a['usedBy']+=['RepairClick','RestClick']
+ if a['id']=='common_bg_11': a['usedBy']+=['RepairClick']
 for asset in manifest['assets']:
  if asset['id']=='cons_bg_7': asset['usedBy']=[n for n in asset['usedBy'] if n!='ClaimClick']
 # Capacity icon is inherited from the shared consumable layout.

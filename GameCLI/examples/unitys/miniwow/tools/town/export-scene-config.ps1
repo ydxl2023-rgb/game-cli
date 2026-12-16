@@ -1,4 +1,8 @@
-param([string]$LanguageChanges = "$PSScriptRoot/../blacksmith-ui/language-changes.json")
+param(
+    [string]$LanguageChanges = "$PSScriptRoot/../blacksmith-ui/language-changes.json",
+    [switch]$HeroRosterOnly,
+    [switch]$HeroRosterWithBattle
+)
 
 $ErrorActionPreference = 'Stop'
 $root = [IO.Path]::GetFullPath("$PSScriptRoot/../..")
@@ -80,6 +84,25 @@ if ($LASTEXITCODE -ne 0) { throw 'Complete building and village growth source fi
 if ($LASTEXITCODE -ne 0) { throw 'Complete battle source and generated schema fidelity failed.' }
 $table = Get-Content -Raw "$outputDirectory/json/SceneConfig.bytes" | ConvertFrom-Json
 if (!$table.data.'10001'.Path -or !$table.data.'10002'.Path) { throw 'Required scene entries are missing.' }
+if ($HeroRosterOnly -or $HeroRosterWithBattle) {
+    # An existing hero's scene binding changes data only. Require the installed schemas to match.
+    $roster = @('RecruitHero', 'HeroResource', 'ExploreDispatchHero')
+    if ($HeroRosterWithBattle) {
+        $roster += @('BlacksmithHero', 'FightModel', 'FightModelSkill', 'FightPlay', 'FightProjectile')
+    }
+    foreach ($name in $roster) {
+        $source = Get-Content -Raw -LiteralPath "$outputDirectory/csharp/client/${name}Config.cs"
+        $installed = Get-Content -Raw -LiteralPath "$root/client/Assets/Scripts/Config/client/${name}Config.cs"
+        if ($source.Replace("`r`n", "`n") -cne $installed.Replace("`r`n", "`n")) {
+            throw "Generated $name schema changed. A full export is required."
+        }
+    }
+    foreach ($name in $roster) {
+        Copy-Item -LiteralPath "$outputDirectory/json/${name}Config.bytes" -Destination "$root/client/Assets/Data/Jsons/Excels" -Force
+    }
+    Write-Output "Validated the full scene export and installed only $($roster.Count) hero roster tables."
+    return
+}
 foreach ($file in @('client/SceneConfig.cs', 'client/ActorConfig.cs', 'client/FunctionSystemConfig.cs', 'client/CommonTextConfig.cs', 'client/TaskConfig.cs', 'client/TaskChapterConfig.cs', 'client/TaskUnlockConfig.cs', 'client/TaskGuideConfig.cs', 'client/TaskSettingConfig.cs', 'client/TaskRewardDisplayConfig.cs', 'client/HomeInnSettingConfig.cs', 'client/HomeHospitalSettingConfig.cs', 'client/HomeBuildingConfig.cs', 'client/HomeBuildingLevelConfig.cs', 'client/HomeBuildingCostConfig.cs', 'client/HomeBuildingConditionConfig.cs', 'client/HomeBuildingGoodsConfig.cs', 'client/HomeBuildingItemConfig.cs', 'client/VillageSettingConfig.cs', 'client/VillageTaskConfig.cs', 'client/HomeOpeningConfig.cs', 'client/OpeningDialogueConfig.cs', 'client/OpeningRescueConfig.cs', 'client/ExcelEnumDefine.cs', 'language/LanguageConfig.cs', 'common/Excel.cs')) {
     $target = "$root/client/Assets/Scripts/Config/$file"
     New-Item -ItemType Directory -Force -Path (Split-Path $target) | Out-Null

@@ -43,6 +43,7 @@ for row in read('tbconversation'):
                       [content,'TEXT_RECRUIT_DIALOGUE_' + str(row['ID']),row['Content']]])
 sheet('RecruitDialogue', [['ID','int'],['GroupID','int'],['SpeakerTextID','int'],['ContentTextID','int'],
     ['PortraitPath','string'],['Direction','int']], dialogues)
+initial_gold = read('tbglobal')[0]['HeroInitialGold']
 hero_rows = []
 for hero_id, actor, task, end in [(129,6,60113,[-24.15,35.3,38.49]),(133,7,60114,[-25.37,35.3,40.38])]:
     hero = heroes[hero_id]
@@ -51,7 +52,7 @@ for hero_id, actor, task, end in [(129,6,60113,[-24.15,35.3,38.49]),(133,7,60114
     languages.append([text_id,'TEXT_RECRUIT_HERO_' + str(hero_id),hero['Name']])
     hero_rows.append([hero_id,actor,task,text_id,model,
         'Assets/Data/Scenes/Town/Spine/' + model + '/Skeleton.asset',
-        -29.77,35.3,44.71,*end,100,500000])
+        -29.77,35.3,44.71,*end,100,initial_gold])
 sheet('RecruitHero', [['ID','int'],['ActorID','int'],['TaskID','int'],['NameTextID','int'],['Model','string'],
     ['SkeletonPath','string'],['StartX','float'],['StartY','float'],['StartZ','float'],
     ['EndX','float'],['EndY','float'],['EndZ','float'],['InitialHealthPercent','int'],['InitialGold','int']], hero_rows)
@@ -63,7 +64,7 @@ for hero_id in read('tbglobal')[0]['HeroCallFirst']['Pool']:
     # No introductory world actor is created for a normal-call candidate.
     hero_rows.append([hero_id,0,60219,text_id,model,
         'Assets/Data/Scenes/Town/Spine/' + model + '/Skeleton.asset',
-        0,0,0,0,0,0,100,500000])
+        0,0,0,0,0,0,100,initial_gold])
 battle = next(row for row in read('tbbattle') if row['ID'] == 101001)
 area = next(row for row in read('tbbattlearea') if row['ID'] == battle['AreaId'])
 feature = next(row for row in read('tbfeatureunlock') if row['ID']['value'] == 1011)

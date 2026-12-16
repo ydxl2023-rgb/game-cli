@@ -12,7 +12,10 @@ using Excel = Config.Excel;
 /// <summary>Dismisses the unpaid activity without changing entitlement.</summary>
 public sealed class ReqFirstRechargeClose : UIRequestEvent { }
 
-/// <summary>Requests feedback for an unavailable purchase.</summary>
+/// <summary>Dismisses the local first gift reward popup.</summary>
+public sealed class ReqFirstGiftClose : UIRequestEvent { }
+
+/// <summary>Activates the displayed offer button.</summary>
 public sealed class ReqFirstRechargePay : UIRequestEvent { }
 
 /// <summary>Source FirstChargePage in its unlocked activity, unpaid profile.</summary>
@@ -125,6 +128,9 @@ public sealed class UIFirstRecharge : UIWidget<VMFirstRecharge>
         foreach (var text in links)
             text.clicked = null;
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        giftDate = null;
+#endif
         readDay = null;
         featured = null;
         base.Unref(refVM);
@@ -197,6 +203,32 @@ public sealed class UIFirstRecharge : UIWidget<VMFirstRecharge>
 
         return true;
     }
+
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+    /// <summary>Local development gift calendar, released with the page.</summary>
+    private Func<int, DateTime?> giftDate;
+
+    /// <summary>Reads the selected one-based reward tab.</summary>
+    public int giftDay { get; private set; }
+
+    /// <summary>Shows the earliest unclaimed gift when opening the development page.</summary>
+    /// <param name="calendar">Read-only profile calendar.</param>
+    public void ShowGifts(Func<int, DateTime?> calendar)
+    {
+        giftDate = calendar;
+        int day = Enumerable.Range(1, days.Length).FirstOrDefault(index => calendar(index).HasValue);
+        SelectDay(day > 0 ? day - 1 : 0);
+    }
+
+    /// <summary>Updates the selected gift after a claim or a tab change.</summary>
+    public void RefreshGift()
+    {
+        var date = giftDate(giftDay);
+        vm.Price = !date.HasValue ? CommonText.Get(Excel.TEXT_GROWTH_TRIAL_RECEIVED)
+            : date.Value <= DateTime.Today ? CommonText.Get(Excel.TEXT_SEVEN_DAY_SIGN_GET)
+            : date.Value.ToString("MM.dd");
+    }
+#endif
 
     /// <summary>Reports that purchases are unavailable without simulating payment.</summary>
     public void ShowPending()
@@ -341,6 +373,11 @@ public sealed class UIFirstRecharge : UIWidget<VMFirstRecharge>
         if (rewards.Count == 0 || rewards.Count > icons.Length)
             return false;
 
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        giftDay = index + 1;
+        if (giftDate != null)
+            RefreshGift();
+#endif
         var overlay = (RectTransform)selected[index].transform;
         for (int i = 0; i < selected.Length; i++)
         {

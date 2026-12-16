@@ -37,9 +37,9 @@ source = {
     "sourceFiles": {},
     "limitations": ["Static recovered client/config evidence; no original server task or activation implementation.",
                     "Only initial-star skill1380101 is executable; recommended skill1380102/03 remain locked.",
-                    "InitialGold138 remains 0 pending proof of an existing approved new-hero personal-wallet rule."]
+                    "InitialGold138 follows the offline HeroInitialGold rule, not a verified server grant."]
 }
-for name in ["tbhero", "tbherostarmaptoskilllist", "tbherolevel", "tbheroskill", "tbheroskilleffect",
+for name in ["tbglobal", "tbhero", "tbherostarmaptoskilllist", "tbherolevel", "tbheroskill", "tbheroskilleffect",
              "tbitem", "tbtask", "tbshop", "tbshopshow"]:
     source["sourceFiles"][name] = hashlib.sha256((TABLES / (name + ".json")).read_bytes()).hexdigest()
 (HERE / "source-evidence.json").write_text(json.dumps(source, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -82,7 +82,7 @@ for result in resultRows:
 recruit = {"ID": 138, "ActorID": 0, "TaskID": 0, "NameTextID": 307138, "Model": "hero_20038",
            "SkeletonPath": "Assets/Data/Scenes/FirstBattle/hero_20038/Skeleton.asset",
            "StartX": 0, "StartY": 0, "StartZ": 0, "EndX": 0, "EndY": 0, "EndZ": 0,
-           "InitialHealthPercent": 100, "InitialGold": 0}
+           "InitialHealthPercent": 100, "InitialGold": table("tbglobal")[0]["HeroInitialGold"]}
 model = {"ID": 138, "AttackPlayID": hero["AttackPlayId"], "SkillPlayID": 2003801,
          "SkillID": 1380101, "SkillTargetCount": 3, "SkillRounds": 3, "InitialSkillRound": 0,
          "SkillDamageBps": 6500, "SkillHits": 1, "SkillHeals": False, "SkillAddAttack": False,

@@ -31,13 +31,14 @@ for sheet in source['sheets']:
                  'RecruitDialogue': {'304601'} | {str(row['ID']) for row in completion_lines + shop_lines}}.get(sheet['name'], set())
     if sheet['name'] == 'RecruitHero':
         growth = json.loads((args.output / 'json/HeroGrowthConfig.bytes').read_text(encoding='utf8'))['data']
-        assert len(growth) == 57
+        initial_gold = json.loads((root / 'research/config-study/tables/tbglobal.json').read_bytes())[0]['HeroInitialGold']
+        assert len(growth) == 57 and all(row['InitialGold'] == initial_gold for row in data.values())
         additions = set(growth) - historical_ids
         readiness = json.loads((args.output / 'json/HeroResourceConfig.bytes').read_bytes())['data']
         assert set(readiness) == set(growth)
         for identity in additions:
             row = data[identity]
-            assert row['TaskID'] == row['InitialGold'] == 0 and row['InitialHealthPercent'] == 100
+            assert row['TaskID'] == 0 and row['InitialHealthPercent'] == 100
             if row['ActorID']:
                 assert readiness[identity]['WorldReady'] and row['ActorID'] > 0
                 assert row['Model'] and row['SkeletonPath'], ('world binding', identity)
@@ -151,10 +152,10 @@ for row in tables['RecruitStep'].values():
         assert row['CostItemID'] == native['HeroCallBase']['NeedItem']
         assert row['CostCount'] == native['HeroCallBase']['NeedNum']
 results = json.loads((args.output / 'json/RecruitResultConfig.bytes').read_text(encoding='utf8'))['data']
-heroes = {row['ID']: row for row in json.loads((root / 'research/config-study/tables/tbhero.json').read_text())}
-stars = {row['ID']: row for row in json.loads((root / 'research/config-study/tables/tbherostar.json').read_text())}
+heroes = {row['ID']: row for row in json.loads((root / 'research/config-study/tables/tbhero.json').read_bytes())}
+stars = {row['ID']: row for row in json.loads((root / 'research/config-study/tables/tbherostar.json').read_bytes())}
 assert set(results) == {'143', '127', '139', '138'}
-items = {row['Id']: row for row in json.loads((root / 'research/config-study/tables/tbitem.json').read_text())}
+items = {row['Id']: row for row in json.loads((root / 'research/config-study/tables/tbitem.json').read_bytes())}
 for row in results.values():
     hero = heroes[row['ID']]
     assert row['InitialStar'] == hero['InitStar'] == 1

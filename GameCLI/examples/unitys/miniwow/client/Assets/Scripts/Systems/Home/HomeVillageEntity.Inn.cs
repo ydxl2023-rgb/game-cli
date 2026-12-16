@@ -114,21 +114,6 @@ public sealed partial class HomeVillageEntity
         return true;
     }
 
-    /// <summary>Releases an unpaid visit without cancelling paid recovery.</summary>
-    /// <param name="inn">Inn rule owner.</param>
-    /// <param name="heroId">Actual visitor.</param>
-    /// <returns>Whether unpaid ownership changed.</returns>
-    public bool CancelInn(InnEntity inn, int heroId)
-    {
-        var next = ActivityCandidate();
-        if (!inn.Cancel(next, heroId))
-            return false;
-
-        Commit(next);
-
-        return true;
-    }
-
     /// <summary>Transfers frozen service income once after its original world presentation.</summary>
     /// <param name="receiptId">Exact completed collection identity.</param>
     /// <param name="amount">Amount frozen before the income flight.</param>

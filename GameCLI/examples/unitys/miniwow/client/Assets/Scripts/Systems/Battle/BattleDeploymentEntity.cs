@@ -164,9 +164,10 @@ public sealed class BattleDeploymentEntity
     /// <param name="roster">Authoritative owned collection.</param>
     /// <param name="heroId">Clicked owned hero identity.</param>
     /// <param name="deploy">True to deploy, false to remove.</param>
+    /// <param name="automatic">Recruitment fills the shortest lane without moving current members.</param>
     /// <returns>Applied only when the caller must commit once.</returns>
     public static BattleDeploymentStatus Execute(HomeVillageSave saved, HeroCollectionEntity roster,
-        int heroId, bool deploy)
+        int heroId, bool deploy, bool automatic = false)
     {
         if (!roster.Contains(heroId))
             return BattleDeploymentStatus.MissingHero;
@@ -191,8 +192,11 @@ public sealed class BattleDeploymentEntity
             if (candidate.slots.Count >= Capacity(saved))
                 return BattleDeploymentStatus.Capacity;
 
-            int lane = Enumerable.Range(1, laneCount)
-                .FirstOrDefault(number => candidate.slots.Count(row => row.lane == number) < laneCapacity);
+            var lanes = Enumerable.Range(1, laneCount);
+            if (automatic)
+                lanes = lanes.OrderBy(number => candidate.slots.Count(row => row.lane == number));
+
+            int lane = lanes.FirstOrDefault(number => candidate.slots.Count(row => row.lane == number) < laneCapacity);
             if (lane == 0)
                 return BattleDeploymentStatus.Capacity;
 

@@ -332,7 +332,7 @@ public static class MiniwowInnSystemSetup
         }
     }
 
-    /// <summary>Validates or installs native list and manual-selector additions in the existing inn prefab.</summary>
+    /// <summary>Validates or installs native recipe and dining-room lists in the existing inn prefab.</summary>
     /// <param name="dryRun">Whether to report only.</param>
     /// <returns>Native page authoring evidence.</returns>
     public static string InstallPage(bool dryRun)
@@ -367,7 +367,7 @@ public static class MiniwowInnSystemSetup
             ["heroAreaAnchorMax"] = new JArray(areaMax.x, areaMax.y),
             ["heroNativePivot"] = new JArray((float)Component(source, "ShopHero")["pivot"][0],
                 1 - (float)Component(source, "ShopHero")["pivot"][1]),
-            ["localManualSelector"] = "Owned hero selection extends the previously approved arrange-hero input."
+            ["automaticDining"] = true
         };
         if (dryRun)
             return evidence.ToString();
@@ -378,7 +378,7 @@ public static class MiniwowInnSystemSetup
         {
             var nodes = root.GetComponentsInChildren<RectTransform>(true)
                 .GroupBy(node => node.name).ToDictionary(group => group.Key, group => group.First());
-            foreach (string addition in new[] { "Products", "Materials", "Diners", "HeroesVisible" })
+            foreach (string addition in new[] { "Products", "Materials", "Diners", "HeroesVisible", "RestVisible" })
                 if (nodes.TryGetValue(addition, out var old))
                     Object.DestroyImmediate(old.gameObject);
 
@@ -412,13 +412,7 @@ public static class MiniwowInnSystemSetup
             TopLeft(name, 20, 12, 950, 45);
             TopLeft(nodes["Detail"], 20, 58, 950, 110);
 
-            var arrange = nodes["RestVisible"];
-            arrange.SetParent(nodes["Header"], false);
-            TopLeft(arrange, 345, 8, 300, 64);
-            var arrangeButton = nodes["RestClick"];
-            Stretch(arrangeButton);
-            Stretch(nodes["RestLabel"]);
-            nodes["RestLabel"].GetComponent<Text>().fontSize = 25;
+            nodes["CraftHint"].anchoredPosition = new Vector2(0, 232.5f);
             var automatic = nodes.ContainsKey("AutoClick") ? nodes["AutoClick"] : nodes["AutoCraftClick"];
             automatic.name = "AutoClick";
             automatic.GetComponent<Button>().interactable = true;
@@ -448,7 +442,6 @@ public static class MiniwowInnSystemSetup
             dinerBounds.offsetMin = Vector2.zero;
             dinerBounds.offsetMax = Vector2.zero;
             BuildDiner(source, diners);
-            BuildHeroSelector(root.transform, nodes, source);
             BindUpgradeEffects(root, nodes);
             ConfigureServiceLabels(root);
             ConfigureMaterialHint(root);
@@ -464,7 +457,6 @@ public static class MiniwowInnSystemSetup
         Generate(path, "UIInnItem", "VMInnItem",
             "UIInn/BusinessVisible/MaterialPanel/Materials/Viewport/MaterialTemplate");
         Generate(path, "UIInnDiner", "VMInnDiner", "UIInn/Room/Diners/Viewport/DinerTemplate");
-        Generate(path, "UIInnHero", "VMInnHero", "UIInn/HeroesVisible/HeroPanel/Heroes/Viewport/HeroTemplate");
         Generate(path, "UIInn", "VMInn", null);
         AssetDatabase.SaveAssets();
 
@@ -689,81 +681,6 @@ public static class MiniwowInnSystemSetup
         countdown.name = "Countdown";
         Stretch(countdown.rectTransform);
         countdown.alignment = TextAnchor.MiddleCenter;
-        root.gameObject.SetActive(false);
-    }
-
-    /// <summary>Creates the owned-hero selector for the existing explicit manual-service adaptation.</summary>
-    /// <param name="parent">Existing inn page.</param>
-    /// <param name="nodes">Existing native original page controls.</param>
-    /// <param name="source">Reviewed original components.</param>
-    private static void BuildHeroSelector(Transform parent, Dictionary<string, RectTransform> nodes, JToken source)
-    {
-        var root = Rect("HeroesVisible", parent);
-        Stretch(root);
-        var shade = root.gameObject.AddComponent<Image>();
-        shade.color = new Color(0, 0, 0, .65f);
-        var panel = Rect("HeroPanel", root);
-        panel.sizeDelta = new Vector2(1000, 1250);
-        var surface = panel.gameObject.AddComponent<Image>();
-        surface.sprite = nodes["InfoPanel"].GetComponent<Image>().sprite;
-        surface.type = Image.Type.Sliced;
-        var title = Object.Instantiate(nodes["RestLabel"], panel, false);
-        title.name = "HeroSelectorTitle";
-        TopLeft(title, 40, 30, 920, 70);
-        title.GetComponent<Text>().fontSize = 38;
-        var close = Object.Instantiate(nodes["CloseClick"], panel, false);
-        close.name = "HeroesCloseClick";
-        TopLeft(close, 30, 1120, 110, 95);
-        var heroes = Scroll("Heroes", panel, false);
-        var bounds = heroes.GetComponent<RectTransform>();
-        Stretch(bounds);
-        bounds.offsetMin = new Vector2(35, 140);
-        bounds.offsetMax = new Vector2(-35, -125);
-        var content = heroes.content;
-        content.anchorMin = Vector2.up;
-        content.anchorMax = Vector2.one;
-        content.pivot = Vector2.up;
-        content.sizeDelta = Vector2.zero;
-        var layout = content.gameObject.AddComponent<VerticalLayoutGroup>();
-        layout.spacing = 15;
-        layout.childControlHeight = false;
-        layout.childControlWidth = true;
-        layout.childForceExpandHeight = false;
-        var fitter = content.gameObject.AddComponent<ContentSizeFitter>();
-        fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-        var template = Rect("HeroTemplate", heroes.viewport);
-        template.sizeDelta = new Vector2(900, 180);
-        template.gameObject.AddComponent<UIInnHero>();
-        var background = template.gameObject.AddComponent<Image>();
-        background.sprite = nodes["ProductDetails"].GetComponent<Image>().sprite;
-        background.type = Image.Type.Sliced;
-        background.raycastTarget = false;
-        var head = Rect("HeroHead", template).gameObject.AddComponent<Image>();
-        TopLeft(head.rectTransform, 10, 30, 110, 110);
-        head.preserveAspect = true;
-        head.raycastTarget = false;
-        var identity = Object.Instantiate(nodes["Detail"], template, false);
-        identity.name = "HeroIdentity";
-        TopLeft(identity, 140, 15, 730, 70);
-        identity.GetComponent<Text>().fontSize = 25;
-        var status = Object.Instantiate(nodes["Detail"], template, false);
-        status.name = "HeroStatus";
-        TopLeft(status, 140, 85, 420, 80);
-        status.GetComponent<Text>().fontSize = 24;
-        foreach (bool cancel in new[] { false, true })
-        {
-            var group = Rect(cancel ? "HeroCancelVisible" : "HeroRestVisible", template);
-            TopLeft(group, 570, 95, 285, 65);
-            var action = Object.Instantiate(nodes["RestClick"], group, false);
-            action.name = cancel ? "HeroCancelClick" : "HeroRestClick";
-            Stretch(action);
-            var caption = action.GetComponentInChildren<Text>(true);
-            caption.name = cancel ? "CancelLabel" : "ArrangeLabel";
-            caption.text = cancel ? ReadText(Config.Excel.TEXT_INN_CANCEL)
-                : nodes["RestLabel"].GetComponent<Text>().text;
-            caption.fontSize = 24;
-        }
-        template.gameObject.SetActive(false);
         root.gameObject.SetActive(false);
     }
 

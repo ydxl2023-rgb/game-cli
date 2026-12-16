@@ -86,7 +86,7 @@ public sealed class HomeEntryRequested : IEvent
 
 /// <summary>Projects Home snapshots into the original MainPage-inspired portrait UI.</summary>
 [Config("Assets/Data/Widgets/Home/UIHome.prefab", WidgetLayer.center, cacheWidget: false)]
-public sealed class UIHome : UIWidget<VMHome>
+public sealed partial class UIHome : UIWidget<VMHome>
 {
     /// <summary>Identity of the task bound during the last HUD refresh.</summary>
     private int displayedTask;
@@ -219,6 +219,9 @@ public sealed class UIHome : UIWidget<VMHome>
     /// <param name="model">The model being released.</param>
     public override void Unref(VM model)
     {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        UnbindGm();
+#endif
         settlementButton.onClick.RemoveListener(OnSettlementClick);
         rewards.Clear();
 
@@ -478,6 +481,9 @@ public sealed class UIHome : UIWidget<VMHome>
     /// <returns>Whether fixed button intentions were bound.</returns>
     protected override bool Bind()
     {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        BindGm();
+#endif
         settlementButton.onClick.AddListener(OnSettlementClick);
         vm.MapClick = Send<ReqHomeMap>;
         vm.ReturnClick = Send<ReqHomeCamp>;

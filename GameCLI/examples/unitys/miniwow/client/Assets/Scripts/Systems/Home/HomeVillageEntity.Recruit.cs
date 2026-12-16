@@ -74,12 +74,15 @@ public sealed partial class HomeVillageEntity
         if (!recruit.Call(next, step, tasks, transactionId, multiplier, useDiamond, nowMilliseconds))
             return false;
 
-        if (state.recruit.regularCount == 0 && next.recruit.pendingCallNewHero)
+        // Older configuration bundles only supported the guaranteed first call.
+        int limit = Config.Excel.recruitCallSettingConfig[1].AutoDeployedHeroes;
+        bool autoDeploy = limit > 0 ? heroes.count < limit : state.recruit.regularCount == 0;
+        if (next.recruit.pendingCallNewHero && autoDeploy)
         {
             var roster = new HeroCollectionEntity(next);
             try
             {
-                BattleDeploymentEntity.Execute(next, roster, next.recruit.pendingCall, true);
+                BattleDeploymentEntity.Execute(next, roster, next.recruit.pendingCall, true, automatic: true);
             }
             finally
             {

@@ -689,7 +689,7 @@ public static class MiniwowUiAdaptationSetup
         if (page.EndsWith("UIFight")) return new[] { "battle", "gather", "result", "statistics" };
         if (page.EndsWith("UIBattlePassage")) return new[] { "gather", "result", "statistics", "loading" };
         if (page.EndsWith("UIBattleEntry")) return new[] { "map", "stage" };
-        if (page.EndsWith("UIInn")) return new[] { "main", "empty", "details", "rest", "repair", "information" };
+        if (page.EndsWith("UIInn")) return new[] { "main", "empty", "details", "repair", "information" };
         if (page.EndsWith("UIHospital")) return new[] { "main", "empty", "details", "information" };
         if (page.EndsWith("UIBlacksmith")) return new[] { "catalog", "heroes" };
         if (page.EndsWith("UIRecruit")) return new[] { "dialogue", "movie" };
@@ -800,7 +800,6 @@ public static class MiniwowUiAdaptationSetup
             {
                 repair.gameObject.SetActive(variant == "repair");
                 nodes["BusinessVisible"].gameObject.SetActive(variant != "repair");
-                nodes["RestVisible"].gameObject.SetActive(variant == "rest");
             }
         }
         if (page.EndsWith("UITaskFinish")) nodes["Scroll"].gameObject.SetActive(true);

@@ -1194,13 +1194,12 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <param name="action">Requested transaction.</param>
     /// <param name="tasks">Current task prerequisites.</param>
     /// <param name="productId">Actual unlocked food identity.</param>
-    /// <param name="heroId">Actual visitor identity.</param>
     /// <returns>Whether the transaction committed.</returns>
     public bool ExecuteInn(InnEntity inn, InnAction action, TaskCollectionEntity tasks,
-        int productId = 0, int heroId = 0)
+        int productId = 0)
     {
         var next = Snapshot();
-        if (!inn.Execute(action, next, this, tasks, productId, heroId))
+        if (!inn.Execute(action, next, this, tasks, productId))
             return false;
 
         Commit(next);

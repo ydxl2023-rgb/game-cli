@@ -28,9 +28,7 @@ public sealed class InnSystem : RuntimeSystem
         Subscribe<HomeMainRequested>(OnMainRequested);
         Subscribe<ReqInnRepair>(OnRepair);
         Subscribe<ReqInnCraft>(OnCraft);
-        Subscribe<ReqInnRest>(OnRest);
         Subscribe<ReqInnAuto>(OnAutomatic);
-        Subscribe<ReqInnCancelRest>(OnCancelRest);
         Subscribe<InnHeroArrived>(OnHeroArrived);
         Subscribe<InnIncomeEntered>(OnIncomeEntered);
         Subscribe<InnIncomePresentationFinished>(OnIncomePresentationFinished);
@@ -279,16 +277,19 @@ public sealed class InnSystem : RuntimeSystem
     /// <param name="message">Material click intention.</param>
     private void OnCraft(ReqInnCraft message)
     {
-        Execute(InnAction.Craft, Config.Excel.TEXT_INN_CRAFTED, Config.Excel.TEXT_INN_NO_MATERIAL,
-            message.productId);
-    }
+        if (!UISystem.GetSingleton().TryGetWidget<UIInn>(out var widget))
+            return;
 
-    /// <summary>Starts a paid meal without directly completing recovery.</summary>
-    /// <param name="message">Owned hero meal intention.</param>
-    private void OnRest(ReqInnRest message)
-    {
-        Execute(InnAction.Rest, Config.Excel.TEXT_INN_REST, Config.Excel.TEXT_INN_REST_UNAVAILABLE,
-            heroId: message.heroId);
+        var inn = XEntityManager.GetSingleton().QueryEntity<InnEntity>();
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        bool committed = home.village.ExecuteInn(inn, InnAction.Craft, tasks, message.productId);
+        if (committed)
+            XPluginUtility.FireEvent(new HomeVillageChanged());
+
+        widget.ShowFeedback(committed ? Config.Excel.TEXT_INN_CRAFTED : Config.Excel.TEXT_INN_NO_MATERIAL);
+        if (committed)
+            widget.PlayProduction(message.productId, manual: true);
     }
 
     /// <summary>Changes the persistent production switch independently of page closure.</summary>
@@ -299,16 +300,6 @@ public sealed class InnSystem : RuntimeSystem
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         if (home.village.SetInnAutomatic(inn, message.enabled, tasks))
-            XPluginUtility.FireEvent(new HomeVillageChanged());
-    }
-
-    /// <summary>Cancels only an unpaid current visit.</summary>
-    /// <param name="message">Actual visitor selected by the page.</param>
-    private void OnCancelRest(ReqInnCancelRest message)
-    {
-        var inn = XEntityManager.GetSingleton().QueryEntity<InnEntity>();
-        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        if (home.village.CancelInn(inn, message.heroId))
             XPluginUtility.FireEvent(new HomeVillageChanged());
     }
 
@@ -371,32 +362,6 @@ public sealed class InnSystem : RuntimeSystem
                 amount = request.amount
             });
         }
-    }
-
-    /// <summary>Commits through the shared atomic owner and refreshes presentation.</summary>
-    /// <param name="action">Typed inn operation.</param>
-    /// <param name="successText">Localized success response.</param>
-    /// <param name="failureText">Localized unavailable response.</param>
-    /// <param name="productId">Actual recipe identity, or zero for the historical first recipe.</param>
-    /// <param name="heroId">Actual visitor identity, or zero for the primary hero.</param>
-    /// <returns>Whether the requested business transaction committed.</returns>
-    private bool Execute(InnAction action, int successText, int failureText, int productId = 0, int heroId = 0)
-    {
-        if (!UISystem.GetSingleton().TryGetWidget<UIInn>(out var widget))
-            return false;
-
-        var inn = XEntityManager.GetSingleton().QueryEntity<InnEntity>();
-        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-        bool committed = home.village.ExecuteInn(inn, action, tasks, productId, heroId);
-        if (committed)
-            XPluginUtility.FireEvent(new HomeVillageChanged());
-
-        widget.ShowFeedback(committed ? successText : failureText);
-        if (committed && action == InnAction.Craft)
-            widget.PlayProduction(productId, manual: true);
-
-        return committed;
     }
 
     /// <summary>Refreshes after any shared wallet or inventory transaction.</summary>

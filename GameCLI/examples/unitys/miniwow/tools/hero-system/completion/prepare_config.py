@@ -26,6 +26,10 @@ def plan():
     def add(file, name, fields, rows):
         result.append(dict(file=file, sheet=name, fields=fields, rows=rows))
 
+    # Use the same opening wallet for every first ownership, including activation rewards.
+    add('propRecruit.xlsx', 'RecruitHero', [('ID', 'int'), ('InitialGold', 'int')],
+        [dict(ID=row['ID'], InitialGold=global_row['HeroInitialGold'])
+         for row in read_sheet('propRecruit.xlsx', 'RecruitHero')])
     fields = [('ID', 'int'), ('NeedExp', 'int'), ('PoolIDs', 'List<int>'), ('Weights', 'List<int>')]
     add('propRecruit.xlsx', 'RecruitCallLevel', fields,
         [dict(ID=row['ID'], NeedExp=row['NeedExp'], PoolIDs=[r['Id'] for r in row['Drop']],
@@ -42,7 +46,8 @@ def plan():
                    DiamondID=global_row['DiamondId'], WhistleDiamondPrice=item['Price'],
                    SecondDiscount=again['SecondDiscount'], ThirdDiscount=again['ThirdDiscount'],
                    FreeRefreshTimes=refresh['FreeRefreshTimes'], RefreshDiamondCount=refresh['RefreshNeedDiamondNum'],
-                   SystemRefreshTimes=refresh['SystemRefreshTimes'], InvalidSeconds=refresh['InvalidTime'])
+                   SystemRefreshTimes=refresh['SystemRefreshTimes'], InvalidSeconds=refresh['InvalidTime'],
+                   AutoDeployedHeroes=global_row['AutoDeployedHeroes'])
     add('propRecruit.xlsx', 'RecruitCallSetting', [(key, 'int') for key in setting], [setting])
     setting = dict(ID=1, HuntingExperienceVersion=1, ZeroMonsterExperience=global_row['HeroExpAddValue1'],
                    NeedBuildingVillageType=60023)
@@ -89,9 +94,11 @@ def plan():
     if 'Limit' not in dict(fields):
         fields.append(('Limit', 'bool'))
     add('propHero.xlsx', 'HeroGrowth', fields, rows)
-    ready = {125, 127, 129, 133, 138, 139, 143, 145}
-    add('propHero.xlsx', 'HeroResource', [('ID', 'int'), ('BattleReady', 'bool'), ('WorldReady', 'bool')],
-        [dict(ID=identity, BattleReady=identity in ready, WorldReady=identity in ready) for identity in heroes])
+    # Native world and battle bindings are reviewed independently in each roster import.
+    # A general combat or economy refresh must preserve the installed readiness flags.
+    resources = read_sheet('propHero.xlsx', 'HeroResource')
+    assert {row['ID'] for row in resources} == set(heroes)
+    add('propHero.xlsx', 'HeroResource', field_schema('propHero.xlsx', 'HeroResource'), resources)
     labels = {
         'EXPIRE': '可招募英雄将在<color=#4fec18>{0}</color>后自动刷新',
         'MULTIPLE': '{0}倍', 'FREE': '刷新次数：{0}', 'CURRENT': '当前等级：{0}', 'NEXT': '下一等级：{0}',

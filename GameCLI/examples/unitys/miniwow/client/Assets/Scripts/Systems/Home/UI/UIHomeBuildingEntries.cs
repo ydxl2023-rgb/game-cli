@@ -462,22 +462,6 @@ public sealed class UIHomeBuildingEntries : UIWidget<VMHomeBuildingEntries>
         return entry.width > 0 && art.Overlaps(entry) ? entry : default;
     }
 
-    /// <summary>Finds the closest visible entrance or service marker crossing a projected ChatCom.</summary>
-    /// <param name="bounds">One speaker's current screen rectangle.</param>
-    /// <returns>Extents of the intersecting native controls only.</returns>
-    internal Rect WaitingOverlap(Rect bounds)
-    {
-        Rect obstacle = ShopOverlap(bounds);
-        IncludeMarker(bubble, bounds, ref obstacle);
-        IncludeMarker(hotelEntry, bounds, ref obstacle);
-        IncludeMarker(hospitalPeople, bounds, ref obstacle);
-        IncludeMarker(hospitalRevenue, bounds, ref obstacle);
-        IncludeMarker(innPeople, bounds, ref obstacle);
-        IncludeMarker(innRevenue, bounds, ref obstacle);
-
-        return obstacle;
-    }
-
     /// <summary>Binds the world entry intention.</summary>
     /// <returns>Whether the binding completed.</returns>
     protected override bool Bind()
@@ -832,20 +816,5 @@ public sealed class UIHomeBuildingEntries : UIWidget<VMHomeBuildingEntries>
         Vector2 max = entry.TransformPoint(entry.rect.max);
 
         return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
-    }
-
-    /// <summary>Extends the crossing region only with markers intersecting this row.</summary>
-    /// <param name="marker">Bound live entrance or marker.</param>
-    /// <param name="bounds">Projected row.</param>
-    /// <param name="obstacle">Accumulated collision bounds.</param>
-    private static void IncludeMarker(RectTransform marker, Rect bounds, ref Rect obstacle)
-    {
-        Rect current = ShopBounds(marker);
-        if (current.width <= 0 || !current.Overlaps(bounds))
-            return;
-
-        obstacle = obstacle.width <= 0 ? current : Rect.MinMaxRect(Mathf.Min(obstacle.xMin, current.xMin),
-            Mathf.Min(obstacle.yMin, current.yMin), Mathf.Max(obstacle.xMax, current.xMax),
-            Mathf.Max(obstacle.yMax, current.yMax));
     }
 }

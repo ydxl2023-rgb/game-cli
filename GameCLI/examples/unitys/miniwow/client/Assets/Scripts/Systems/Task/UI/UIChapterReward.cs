@@ -80,14 +80,39 @@ public class UIChapterReward : UIWidget<VMChapterReward>
     /// <returns>Whether the backdrop and items were accepted.</returns>
     public bool ShowDaily(IReadOnlyDictionary<int, long> rewards, IWidget previous)
     {
+        return ShowActivityItems(rewards, previous, false);
+    }
+
+    /// <summary>Displays an already committed item grant with activity-specific dismissal.</summary>
+    /// <param name="rewards">Accepted item quantities.</param>
+    /// <param name="previous">Owning activity.</param>
+    /// <param name="firstGift">Whether the local first gift owns the reward.</param>
+    /// <returns>Whether the popup accepted its contents.</returns>
+    public bool ShowActivityItems(IReadOnlyDictionary<int, long> rewards, IWidget previous, bool firstGift)
+    {
         if (!vm || rewards.Count == 0 || !backdrop.Capture(previous))
             return false;
 
         var rows = new VList<VMChapterTaskReward>();
         foreach (var reward in rewards)
-            rows.Add(UIChapterTaskReward.Create(reward.Key, reward.Value));
+        {
+            var settings = Config.Excel.firstRechargeSettingConfig[1];
+            if (firstGift && reward.Key == Config.Excel.heroGrowthConfig[settings.HeroID].ChipID)
+            {
+                var hero = Config.Excel.heroGrowthConfig[settings.HeroID];
+                var item = Config.Excel.firstRechargeConfig[1].Rewards[0];
+                var row = UIChapterTaskReward.Create(item.Id, reward.Value);
+                row.Icon = hero.ChipIcon;
+                rows.Add(row);
+            }
+            else
+                rows.Add(UIChapterTaskReward.Create(reward.Key, reward.Value));
+        }
 
-        dismiss = Send<ReqDailyRewardClose>;
+        if (firstGift)
+            dismiss = Send<ReqFirstGiftClose>;
+        else
+            dismiss = Send<ReqDailyRewardClose>;
 
         ResizeList(rows.Count);
         vm.Rewards = rows;

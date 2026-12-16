@@ -124,9 +124,7 @@ public enum InnAction
     /// <summary>Constructs the inn.</summary>
     Repair,
     /// <summary>Immediately commits a manual production batch.</summary>
-    Craft,
-    /// <summary>Requests a real visit, without payment.</summary>
-    Rest
+    Craft
 }
 
 /// <summary>Owns inn rules within the village save, without a separate wallet or clock.</summary>
@@ -234,19 +232,15 @@ public sealed class InnEntity : XEntity
     /// <param name="village">Current projections.</param>
     /// <param name="tasks">Current feature prerequisites.</param>
     /// <param name="productId">Stable recipe identity; zero selects the historical first recipe.</param>
-    /// <param name="heroId">Actual visitor; zero selects the primary hero.</param>
     /// <returns>Whether a valid business change was made.</returns>
     internal bool Execute(InnAction action, HomeVillageSave next, HomeVillageEntity village,
-        TaskCollectionEntity tasks, int productId = 0, int heroId = 0)
+        TaskCollectionEntity tasks, int productId = 0)
     {
         if (!village.buildings.IsAvailable(buildingId, tasks))
             return false;
 
         if (action == InnAction.Repair)
             return village.buildings.Construct(next, buildingId);
-
-        if (action == InnAction.Rest)
-            return Request(next, heroId == 0 ? next.heroId : heroId);
 
         if (village.buildings.Level(buildingId) == 0)
             return false;
@@ -260,31 +254,6 @@ public sealed class InnEntity : XEntity
         }
 
         return false;
-    }
-
-    /// <summary>Accepts a deficient owned hero without charging before actual arrival.</summary>
-    /// <param name="next">Detached candidate.</param>
-    /// <param name="heroId">Actual service owner.</param>
-    /// <returns>Whether a new visit was accepted.</returns>
-    internal bool Request(HomeVillageSave next, int heroId)
-    {
-        if (heroId <= 0 || heroId != next.heroId && !next.recruit.heroes.Contains(heroId)
-            || !HeroResources.WorldReady(heroId) || !CanVisit(next, heroId)
-            || next.explore.IsAway(heroId) || ReadPower(next, heroId, out int capacity) >= capacity
-            || next.inn.visits.TryGetValue(heroId, out var previous) && previous.phase != InnVisitPhase.Complete)
-            return false;
-
-        var visit = new InnVisitSave
-        {
-            visitId = Guid.NewGuid().ToString("N"),
-            heroId = heroId,
-            phase = InnVisitPhase.GoingToWait,
-            powerCapacity = capacity
-        };
-
-        next.inn.visits[heroId] = visit;
-
-        return true;
     }
 
     /// <summary>Accepts only the actual current world route's arrival.</summary>
@@ -385,6 +354,10 @@ public sealed class InnEntity : XEntity
             changed = true;
         }
 
+        // The tutorial precedes regular dispatch, so its returning hero has no dispatch row yet.
+        if (!paused && IsFirstMeal(next, tasks))
+            changed |= Request(next, next.heroId);
+
         if (!paused && next.explore.dispatches != null)
         {
             foreach (int heroId in next.explore.dispatches.Keys)
@@ -424,21 +397,6 @@ public sealed class InnEntity : XEntity
         return changed;
     }
 
-    /// <summary>Stops an unpaid visit, leaving paid service and its receipts intact.</summary>
-    /// <param name="next">Detached village.</param>
-    /// <param name="heroId">Visitor selected by its actual identity.</param>
-    /// <returns>Whether unpaid ownership was released.</returns>
-    internal bool Cancel(HomeVillageSave next, int heroId)
-    {
-        if (!next.inn.visits.TryGetValue(heroId, out var visit) || visit.phase == InnVisitPhase.Dining
-            || visit.phase == InnVisitPhase.Leaving || visit.phase == InnVisitPhase.Complete)
-            return false;
-
-        visit.phase = InnVisitPhase.Complete;
-
-        return true;
-    }
-
     /// <summary>Switches production without charging an uncommitted batch.</summary>
     /// <param name="next">Detached village.</param>
     /// <param name="enabled">Persistent desired switch.</param>
@@ -452,6 +410,47 @@ public sealed class InnEntity : XEntity
         next.inn.workId = null;
         next.inn.workProductId = 0;
         next.inn.workEndTicks = 0;
+
+        return true;
+    }
+
+    /// <summary>Matches the original GotoRest exception for the active introductory meal.</summary>
+    /// <param name="next">Detached candidate.</param>
+    /// <param name="tasks">Current main task owner.</param>
+    /// <returns>Whether the primary hero should eat before ordinary dispatch becomes available.</returns>
+    private static bool IsFirstMeal(HomeVillageSave next, TaskCollectionEntity tasks)
+    {
+        if (next.innMeals != 0 || next.heroId <= 0)
+            return false;
+
+        var task = tasks.GetTrackedTask();
+
+        return task != null && task.status == TaskStatus.Active && task.configuration.ID == 60110;
+    }
+
+    /// <summary>Queues an eligible automatic visitor without charging before actual arrival.</summary>
+    /// <param name="next">Detached candidate.</param>
+    /// <param name="heroId">Actual service owner.</param>
+    /// <returns>Whether a new visit was accepted.</returns>
+    private static bool Request(HomeVillageSave next, int heroId)
+    {
+        if (heroId <= 0 || heroId != next.heroId && !next.recruit.heroes.Contains(heroId)
+            || !HeroResources.WorldReady(heroId) || !CanVisit(next, heroId)
+            || next.explore.IsAway(heroId)
+            || next.inn.visits.TryGetValue(heroId, out var previous) && previous.phase != InnVisitPhase.Complete)
+            return false;
+
+        ReadPower(next, heroId, out int capacity);
+
+        var visit = new InnVisitSave
+        {
+            visitId = Guid.NewGuid().ToString("N"),
+            heroId = heroId,
+            phase = InnVisitPhase.GoingToWait,
+            powerCapacity = capacity
+        };
+
+        next.inn.visits[heroId] = visit;
 
         return true;
     }
@@ -472,7 +471,8 @@ public sealed class InnEntity : XEntity
             return InnWaitReason.Locked;
 
         if (!CanVisit(next, visit.heroId) || next.explore.IsAway(visit.heroId)
-            || ReadPower(next, visit.heroId, out int capacity) >= capacity
+            || (ReadPower(next, visit.heroId, out int capacity) >= capacity
+                && !(visit.heroId == next.heroId && IsFirstMeal(next, tasks)))
             || HospitalEntity.IsVisiting(next, visit.heroId))
             return InnWaitReason.Busy;
 

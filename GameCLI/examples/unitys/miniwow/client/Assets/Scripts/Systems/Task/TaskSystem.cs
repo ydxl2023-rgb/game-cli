@@ -36,6 +36,9 @@ public sealed partial class TaskSystem : RuntimeSystem
     /// <summary>The task whose guide is currently selected.</summary>
     private int guidedTaskId;
 
+    /// <summary>Introductory journey awaiting the Home task guide after the previous conversation.</summary>
+    private int pendingJourneyEvent;
+
     /// <summary>Subscribes to task intentions and installs the owned runtime work.</summary>
     /// <returns>Whether task installation succeeded.</returns>
     public override bool OnActive()
@@ -52,6 +55,8 @@ public sealed partial class TaskSystem : RuntimeSystem
         Subscribe<TaskProgressReported>(OnProgress);
         Subscribe<TaskClaimRequested>(OnClaim);
         Subscribe<TaskRewardsRegistered>(OnRewardsRegistered);
+        Subscribe<ExploreJourneyStarted>(OnJourneyStarted);
+        Subscribe<BattleEntryOpenRequested>(OnMapRequested);
         Subscribe<TaskGuideRequested>(OnGuide);
         Subscribe<ContextGuideRequested>(OnContextGuide);
         Subscribe<TaskGuideCancelled>(OnGuideCancelled);
@@ -111,6 +116,7 @@ public sealed partial class TaskSystem : RuntimeSystem
         UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
         guides?.Clear();
         guides = null;
+        pendingJourneyEvent = 0;
         rewards = null;
         guidedTaskId = 0;
     }
@@ -141,8 +147,13 @@ public sealed partial class TaskSystem : RuntimeSystem
             try
             {
                 guides.Tick(Time.deltaTime);
-                if (guides.nodeId == 0 && dialogues.Count > 0 && rewards != null)
+                if (guides.nodeId != 0 || rewards == null)
+                    continue;
+
+                if (dialogues.Count > 0)
                     StartDueDialogue();
+                else if (pendingJourneyEvent != 0)
+                    StartJourneyGuide();
             }
             catch (System.Exception exception)
             {
@@ -321,6 +332,41 @@ public sealed partial class TaskSystem : RuntimeSystem
             VillageTaskObservations.ReportEquipment(village);
     }
 
+    /// <summary>Queues a single hint per actual departure, independent of recurring village refreshes.</summary>
+    /// <param name="message">Introductory journey that just began or resumed.</param>
+    private void OnJourneyStarted(ExploreJourneyStarted message)
+    {
+        pendingJourneyEvent = message.eventType;
+    }
+
+    /// <summary>Retires the hint when the player opens exploration before presentation becomes available.</summary>
+    /// <param name="message">Request to view exploration.</param>
+    private void OnMapRequested(BattleEntryOpenRequested message)
+    {
+        pendingJourneyEvent = 0;
+    }
+
+    /// <summary>Shows the configured weak finger only while the player is tracking this live observation.</summary>
+    private void StartJourneyGuide()
+    {
+        var collection = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        var task = collection.GetTrackedTask();
+        if (task == null || task.status != TaskStatus.Active
+            || task.configuration.TaskBuildingType != Config.ETaskBuildingType.Explore
+            || task.configuration.TaskConditionType != Config.ETaskConditionType.AdventureEventTimes
+            || task.configuration.Param1 != pendingJourneyEvent || task.configuration.GuideID == 0)
+        {
+            pendingJourneyEvent = 0;
+
+            return;
+        }
+
+        var availability = new TaskDialogueAvailabilityRequested();
+        XPluginUtility.FireEvent(availability);
+        if (availability.available && availability.homeAvailable)
+            OnGuide(new TaskGuideRequested { taskId = task.configuration.ID });
+    }
+
     /// <summary>Starts only the requested active task's configured guide.</summary>
     /// <param name="message">The task selected for guidance.</param>
     private void OnGuide(TaskGuideRequested message)
@@ -330,6 +376,7 @@ public sealed partial class TaskSystem : RuntimeSystem
         if (task.status != TaskStatus.Active)
             return;
 
+        pendingJourneyEvent = 0;
         if (guides.Start(task.configuration.GuideID))
             guidedTaskId = guides.nodeId == 0 ? 0 : message.taskId;
     }
@@ -338,6 +385,7 @@ public sealed partial class TaskSystem : RuntimeSystem
     /// <param name="message">The explicit cancellation request.</param>
     private void OnGuideCancelled(TaskGuideCancelled message)
     {
+        pendingJourneyEvent = 0;
         guides.Cancel();
         guidedTaskId = 0;
     }

@@ -213,30 +213,45 @@ public sealed class UIBattleDeployment : UIWidget<VMBattleDeployment>
                 || Config.Excel.blacksmithHeroConfig[id].Trade == (int)filter))
             .ToDictionary(id => id, id => BlacksmithEntity.CaptureAttributes(saved, id).power);
         int[] ids = powers.Keys.OrderByDescending(id => powers[id]).ThenBy(id => id).ToArray();
-        if (!Enumerable.Range(0, vm.Heroes.Count).Select(index => vm.Heroes[index].heroId).SequenceEqual(ids))
+        bool rebuild = vm.Heroes.Count != ids.Length;
+        for (int index = 0; !rebuild && index < ids.Length; index++)
         {
-            vm.Heroes.Clear();
-            foreach (int id in ids)
-                vm.Heroes.Add(new VMBattleDeploymentHero { heroId = id });
+            int id = ids[index];
+            var current = vm.Heroes[index];
+            rebuild = current.heroId != id || current.Power != powers[id].ToString()
+                || current.Level != village.heroes.Find(id).level.ToString();
         }
 
-        foreach (VMBattleDeploymentHero row in vm.Heroes)
+        if (rebuild)
+            vm.Heroes.Clear();
+
+        for (int index = 0; index < ids.Length; index++)
         {
-            int appearance = Appearance(row.heroId);
-            var definition = Config.Excel.blacksmithHeroConfig[row.heroId];
-            var owned = village.heroes.Find(row.heroId);
-            row.Half = halfPaths[appearance];
-            row.CardFrame = cardFramePaths[appearance];
-            row.NameBacking = nameBackingPaths[appearance];
-            row.TradeIcon = definition.TradeIconPath;
-            row.NameText = CommonText.Get(definition.NameTextID);
-            row.Power = powers[row.heroId].ToString();
-            row.Level = owned.level.ToString();
+            int id = ids[index];
+            var owned = village.heroes.Find(id);
+            var row = rebuild ? new VMBattleDeploymentHero { heroId = id } : vm.Heroes[index];
+            if (rebuild)
+            {
+                int appearance = Appearance(id);
+                var definition = Config.Excel.blacksmithHeroConfig[id];
+                row.Half = halfPaths[appearance];
+                row.CardFrame = cardFramePaths[appearance];
+                row.NameBacking = nameBackingPaths[appearance];
+                row.TradeIcon = definition.TradeIconPath;
+                row.NameText = CommonText.Get(definition.NameTextID);
+                row.Power = powers[id].ToString();
+                row.Level = owned.level.ToString();
+            }
+
             int stars = (owned.star - 1) % 3 + 1;
             row.FirstStar = stars >= 1;
             row.SecondStar = stars >= 2;
             row.ThirdStar = stars >= 3;
-            row.Selected = deployed.Contains(row.heroId);
+            row.Selected = deployed.Contains(id);
+
+            // Add can bind immediately. Seed every replay value before the first cell subscribes.
+            if (rebuild)
+                vm.Heroes.Add(row);
         }
     }
 

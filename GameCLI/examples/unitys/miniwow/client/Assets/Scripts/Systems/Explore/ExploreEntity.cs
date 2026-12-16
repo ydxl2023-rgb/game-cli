@@ -80,7 +80,7 @@ public sealed class ExploreSave
     public Dictionary<string, ExploreRandomEventSave> randomEvents
     { get; set; } = new Dictionary<string, ExploreRandomEventSave>();
 
-    /// <summary>First eligible tick initializes the local calendar without generating a free batch.</summary>
+    /// <summary>The first eligible tick checks for a tutorial discovery and initializes the recurring calendar.</summary>
     [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
     public ExploreSearchSave search
     { get; set; }
