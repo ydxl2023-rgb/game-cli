@@ -729,7 +729,7 @@ public static class MiniwowArenaSetup
             var blur = At(panel, "BlurBG");
             blur.SetParent(layer, false);
             blur.SetAsFirstSibling();
-            Stretch(blur);
+            Add("backdrops", Stretch(blur));
         }
 
         if (name == "PlayModePage" || name == "PvPRankPage" || name == "PvPArenaShopPage"
@@ -779,6 +779,18 @@ public static class MiniwowArenaSetup
         }
 
         Stretch(panel);
+        if (name == "PvPRankPage" || name == "PvPArenaShopPage")
+        {
+            Add("headers", At(panel, "n4"));
+            Add("footers", At(panel, name == "PvPRankPage" ? "n39" : "n2"));
+        }
+        else if (name == "PvPArenaAdjustPage" || name == "PvPArenaPreparePage")
+        {
+            Add("headers", At(panel, name == "PvPArenaAdjustPage" ? "n29" : "n26"));
+            Add("footers", At(panel, "n0"));
+            if (name == "PvPArenaAdjustPage")
+                Add("footers", At(panel, "n30"));
+        }
     }
 
     /// <summary>Read numeric IDs and reference paths as serialized native assets.</summary>
@@ -873,7 +885,7 @@ public static class MiniwowArenaSetup
         projection.FindProperty("pixelsPerUnit").floatValue = 2 * 156 * unit;
         projection.FindProperty("stagePosition").vector3Value = new Vector3(19000, 11000, 0);
         projection.ApplyModifiedPropertiesWithoutUndo();
-        var safe = Layer(root, "SafeArea");
+        var safe = Add("safeArea", Layer(root, "SafeArea"));
         safe.gameObject.AddComponent<ViewportSafeArea>();
         Trial(Page(safe, "PlayModePage"));
         Rank(Page(safe, "PvPRankPage"));
@@ -1125,7 +1137,7 @@ public static class MiniwowArenaSetup
     /// <summary>Wire the native battle projection and both aggregate bars.</summary>
     private static void Battle(RectTransform panel)
     {
-        var ground = Layer(panel.parent, "Background");
+        var ground = Add("backdrops", Layer(panel.parent, "Background"));
         Paint(ground, "jjc_bg_6");
         ground.SetAsFirstSibling();
         var layer = Layer(panel.parent, "Playback");
@@ -1319,7 +1331,16 @@ public static class MiniwowArenaSetup
         foreach (string key in new[] { "selfPower", "enemyName", "enemyPower", "selfPoint", "enemyPoint" })
             Add("statPlayers", Label(panel, key));
 
-        foreach (string key in new[] { "n3","n4","selfHead","n5","selfName","n7","selfPower","n9","selfPoint",
+        Add("statBackgrounds", At(panel, "n3").gameObject);
+        Add("statBackgrounds", At(panel, "n4").gameObject);
+        var badge = At(panel, "n5");
+        Add("statBadges", badge.GetComponent<Image>());
+        Add("statBadges", At(panel, "n13").GetComponent<Image>());
+        var gear = controls[badge]["gears"][0];
+        Add("statBadgeArt", Art((string)data["urls"][(string)gear["default"]]));
+        Add("statBadgeArt", Art((string)data["urls"][(string)gear["values"]["1"]]));
+
+        foreach (string key in new[] { "selfHead","n5","selfName","n7","selfPower","n9","selfPoint",
             "enemyHead","n13","enemyName","n15","enemyPower","n17","enemyPoint","totalList" })
             Add("totals", At(panel, key).gameObject);
 
@@ -1334,7 +1355,13 @@ public static class MiniwowArenaSetup
             foreach (string key in new[] { "bar1", "bar2" })
             {
                 Add("statTotals", Label(row, key + "/num"));
-                Bar(row, key + "/bar", "totalBars");
+                var fill = Bar(row, key + "/bar", "totalBars");
+                if (i == 0 && key == "bar1")
+                {
+                    var color = controls[fill.transform]["gears"][0];
+                    Add("statFillArt", Art((string)data["urls"][(string)color["values"]["0"]]));
+                    Add("statFillArt", Art((string)data["urls"][(string)color["default"]]));
+                }
             }
         }
 

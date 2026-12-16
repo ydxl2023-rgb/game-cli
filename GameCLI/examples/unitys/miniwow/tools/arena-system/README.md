@@ -1,5 +1,7 @@
 # MW-042 本地竞技场
 
+**最新状态**　[第三轮](FINAL-REVIEW.md)后用户追加的一次[定向复验](ROUNDS.md)已结束。统计胜负与购票遮挡已修复并通过。随后单独修复的[长屏安全区](independent/media-Insets.md)已通过背景和遮罩检查。运行中由短屏切至长屏时榜单有留白，整体仍未通过。
+
 **后续更新**　用户已批准接通至 15-2。当前入口、存档和实战验证见 [ACCESS.md](ACCESS.md)。下文第 14 章止点为原 R1、R2 冻结时状态。
 
 本目录以 Miniwow 产品路径为基准。[轮次和证据](ROUNDS.md)统一计数。[原作独立基准](independent/BASELINE.md)与[哈希及节点](independent/original.json)由验收方建立。开发依据分别保存在[配置](config/README.md)、[界面](ui/README.md)、[战斗](battle/README.md)。原始竞技场录像缺失，原版动态参考来自客户端方法、FairyGUI 转场、Spine 动作和粒子资源。登录及主城样片只能证明实拍范围。

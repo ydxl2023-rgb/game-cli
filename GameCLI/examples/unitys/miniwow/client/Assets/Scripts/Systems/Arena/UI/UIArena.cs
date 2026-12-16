@@ -299,6 +299,22 @@ public sealed class UIArena : UIWidget<VMArena>
     [SerializeField]
     private Image[] totalBars;
 
+    /// <summary>Mirrored overview backgrounds in original win controller order.</summary>
+    [SerializeField]
+    private GameObject[] statBackgrounds;
+
+    /// <summary>Self and opponent outcome images.</summary>
+    [SerializeField]
+    private Image[] statBadges;
+
+    /// <summary>Victory and defeat sprites from the original badge gear.</summary>
+    [SerializeField]
+    private Sprite[] statBadgeArt;
+
+    /// <summary>Winning and losing progress bar fills.</summary>
+    [SerializeField]
+    private Sprite[] statFillArt;
+
     /// <summary>Authored health.</summary>
     [SerializeField]
     private Image[] health;
@@ -511,6 +527,28 @@ public sealed class UIArena : UIWidget<VMArena>
     [SerializeField]
     private ScrollRect awardScroll;
 
+    /// <summary>Foreground rectangle managed by ViewportSafeArea.</summary>
+    [SerializeField]
+    private RectTransform safeArea;
+
+    /// <summary>Modal curtains and battle scenery with viewport-sized parents.</summary>
+    [SerializeField]
+    private RectTransform[] backdrops;
+
+    /// <summary>Fixed-height artwork attached to the upper edge.</summary>
+    [SerializeField]
+    private RectTransform[] headers;
+
+    /// <summary>Lower artwork including the stretchable formation panels.</summary>
+    [SerializeField]
+    private RectTransform[] footers;
+
+    /// <summary>Last normalized foreground bounds.</summary>
+    private Rect foreground;
+
+    /// <summary>Last safe height in canvas units.</summary>
+    private float safeHeight;
+
     /// <summary>Authored dialogs.</summary>
     [SerializeField]
     private RectTransform[] dialogs;
@@ -638,8 +676,7 @@ public sealed class UIArena : UIWidget<VMArena>
         foreach (var page in pages)
             page.SetActive(false);
 
-        foreach (var panel in dialogs)
-            Fit(panel);
+        LayoutBackgrounds();
 
         Balances(village);
         vm.TrialSummary = state.rank < 0 ? CommonText.Get(Excel.TEXT_ARENA_UNRANKED)
@@ -810,6 +847,34 @@ public sealed class UIArena : UIWidget<VMArena>
             int slot = i;
             buttons[i].onClick.AddListener(() => click(slot));
         }
+    }
+
+    /// <summary>Project the screen edges into safe coordinates without moving controls or inner seams.</summary>
+    private void LayoutBackgrounds()
+    {
+        var area = new Rect(safeArea.anchorMin, safeArea.anchorMax - safeArea.anchorMin);
+        float height = safeArea.rect.height;
+        if (area.width <= 0 || area.height <= 0 || height <= 0 || (foreground == area && safeHeight == height))
+            return;
+
+        foreground = area;
+        safeHeight = height;
+        var lower = new Vector2(-area.xMin / area.width, -area.yMin / area.height);
+        var upper = new Vector2((1 - area.xMin) / area.width, (1 - area.yMin) / area.height);
+        foreach (var background in backdrops)
+        {
+            background.anchorMin = lower;
+            background.anchorMax = upper;
+        }
+
+        foreach (var header in headers)
+            header.anchorMax = new Vector2(0, upper.y);
+
+        foreach (var footer in footers)
+            footer.anchorMin = new Vector2(0, lower.y);
+
+        foreach (var panel in dialogs)
+            Fit(panel);
     }
 
     /// <summary>Keep popup controls inside the actual safe area at both height limits.</summary>
@@ -1096,6 +1161,8 @@ public sealed class UIArena : UIWidget<VMArena>
             NameOf(Excel.arenaItemConfig[rule.CostItemID].Name));
         vm.PurchaseLeft = Format(Excel.TEXT_ARENA_LEFT, rule.DayBuyLimit - state.purchased);
         vm.PurchaseCost = rule.CostItemNum.ToString();
+
+        notice.gameObject.SetActive(false);
 
         return Show(Screen.Buy);
     }
@@ -1442,6 +1509,14 @@ public sealed class UIArena : UIWidget<VMArena>
         side = 0;
         metric = 0;
         Heads(4, record.uid);
+        for (int i = 0; i < statBadges.Length; i++)
+        {
+            int outcome = (i == 0) == record.won ? 0 : 1;
+            statBadges[i].sprite = statBadgeArt[outcome];
+            for (int j = i; j < totalBars.Length; j += statBadges.Length)
+                totalBars[j].sprite = statFillArt[outcome];
+        }
+
         var pathData = record.report.formation[0];
         statPlayers[0].text = pathData.GetMembers().Sum(member => (long)member.power).ToString();
         statPlayers[1].text = NameOf(Robot(record.uid).Name);
@@ -1470,6 +1545,8 @@ public sealed class UIArena : UIWidget<VMArena>
     /// <param name="tab">Overview or detail.</param>
     private void Tab(int tab)
     {
+        statBackgrounds[0].SetActive(tab == 0 && statistics.won);
+        statBackgrounds[1].SetActive(tab == 0 && !statistics.won);
         foreach (var node in totals)
             node.SetActive(tab == 0);
         foreach (var node in details)
@@ -1559,6 +1636,7 @@ public sealed class UIArena : UIWidget<VMArena>
         if (state == null || !vm)
             return;
 
+        LayoutBackgrounds();
         var now = DateTime.Now;
         long sample = now.Ticks / TimeSpan.TicksPerSecond;
         if (sample == second)

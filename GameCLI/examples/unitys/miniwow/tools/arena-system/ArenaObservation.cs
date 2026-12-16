@@ -12,6 +12,49 @@ using Config;
 /// <summary>External observer. All positive combat checks run on detached objects without a live unlock.</summary>
 public static class ArenaObservation
 {
+    /// <summary>Apply optional preview insets to the live arena and read back its rendered controls.</summary>
+    public static string Presentation(bool inset)
+    {
+        var arena = UnityEngine.Object.FindObjectsOfType<UIArena>().Single();
+        var safe = arena.GetComponentInChildren<ViewportSafeArea>();
+        if (inset)
+        {
+            safe.Apply(new Rect(0, 64f / Screen.height, 1, 1 - 160f / Screen.height));
+            Canvas.ForceUpdateCanvases();
+        }
+
+        var rect = (RectTransform)safe.transform;
+        object Field(string name) => typeof(UIArena).GetField(name, BindingFlags.NonPublic | BindingFlags.Instance).GetValue(arena);
+        string[] Art(string name) => ((Image[])Field(name)).Select(image => image.sprite.name).ToArray();
+
+        var canvas = rect.GetComponentInParent<Canvas>().rootCanvas;
+        var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+        object Bounds(RectTransform node)
+        {
+            var corners = new Vector3[4];
+            node.GetWorldCorners(corners);
+            var min = RectTransformUtility.WorldToScreenPoint(camera, corners[0]);
+            var max = RectTransformUtility.WorldToScreenPoint(camera, corners[2]);
+
+            return new { node.name, parent = node.parent.name, left = min.x, right = max.x, bottom = min.y, top = max.y };
+        }
+
+        object[] Active(string name) => ((RectTransform[])Field(name))
+            .Where(node => node.gameObject.activeInHierarchy).Select(Bounds).ToArray();
+
+        return JsonConvert.SerializeObject(new {
+            backdrops = Active("backdrops"), headers = Active("headers"), footers = Active("footers"),
+            masks = arena.GetComponentsInChildren<RectMask2D>().Select(mask => Bounds((RectTransform)mask.transform)),
+            rows = arena.GetComponentsInChildren<UIArenaRank>().Where(row => row.vm)
+                .Select(row => new { row.vm.Position, row.vm.Player, bounds = Bounds((RectTransform)row.transform) }),
+            Screen.width, Screen.height, bottom = rect.anchorMin.y * Screen.height,
+            top = (1 - rect.anchorMax.y) * Screen.height,
+            backgrounds = ((GameObject[])Field("statBackgrounds")).Select(node => node.activeInHierarchy),
+            badges = Art("statBadges"), fills = Art("totalBars"),
+            notice = ((ArenaNotice)Field("notice")).gameObject.activeInHierarchy
+        });
+    }
+
     /// <summary>Read the actual imported objects without creating a player, opening a widget or changing assets.</summary>
     public static string Native()
     {

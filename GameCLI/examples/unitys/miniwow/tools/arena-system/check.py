@@ -13,12 +13,43 @@ from continuous import Continuous
 import prepare_route
 
 
-def build(label):
+def build(label, arena_rows=False):
     prepare_route.build(label)
     stage = LEGACY / 'cache' / (label + '-sources')
     sources = [BASE / 'MiniwowPointerProbe.cs', BASE / 'MiniwowProgressProbe.cs', HERE / 'ArenaObservation.cs']
     for source in sources:
         (stage / source.name).write_bytes(source.read_bytes())
+    if arena_rows:
+        # Only the staged observer is extended. Exact UI rows still pass the shared raycast gate.
+        probe = stage / 'MiniwowPointerProbe.cs'
+        code = probe.read_text(encoding='utf-8-sig')
+        anchor = '        bool matchedOwner = string.IsNullOrEmpty(owner) && identity == 0;'
+        assert code.count(anchor) == 1
+        probe.write_text(code.replace(anchor, '''        string field = request.Value<string>("arenaField");
+        if (field != null)
+        {
+            var arena = button.GetComponentInParent<UIArena>();
+            if (!arena || !(field == "goodsButtons" || field == "offerButtons" || field == "rewardTabs"
+                || field == "statTabs" || field == "sideButtons" || field == "metricButtons"))
+                return false;
+
+            if (Read<Button[]>(arena, field).ElementAtOrDefault(request.Value<int>("slot")) != button)
+                return false;
+        }
+        if (request.Value<bool>("leadingHero"))
+        {
+            var hero = button.GetComponentInParent<UIArenaHero>();
+            if (!hero || !hero.vm)
+                return false;
+
+            var first = UnityEngine.Object.FindObjectsOfType<UIArenaHero>()
+                .OrderByDescending(item => item.transform.position.y).ThenBy(item => item.transform.position.x).First();
+            if (first != hero)
+                return false;
+
+            result["hero"] = hero.vm.heroId;
+        }
+''' + anchor), encoding='utf8')
     dll = prepare_route.gear.compile_observer.build(label + 'New-route')
     data = read(dll.with_name('compile.json'))
     with dll.with_name('review.json').open('x') as out:
@@ -108,8 +139,8 @@ class Locked(Continuous):
 if __name__ == '__main__':
     mode, label = sys.argv[1:]
     assert __debug__ and label.isalnum()
-    if mode == 'build':
-        build(label)
+    if mode in ('build', 'build-rows'):
+        build(label, mode == 'build-rows')
     else:
         assert mode in ('preflight', 'R1', 'R2', 'R3')
         execute(Locked, 'arena-' + mode, label + 'New')
