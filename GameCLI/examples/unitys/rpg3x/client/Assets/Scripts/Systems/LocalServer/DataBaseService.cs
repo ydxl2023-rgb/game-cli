@@ -796,7 +796,7 @@ public sealed partial class DataBaseService : IDisposable
         database = SqlDatabase.Open(databasePath);
         try
         {
-            if (database.schemaVersion > 13)
+            if (database.schemaVersion > 14)
                 throw new InvalidOperationException("Unsupported future local server schema.");
 
             database.Migrate(1, CreateSchema);
@@ -812,6 +812,7 @@ public sealed partial class DataBaseService : IDisposable
             database.Migrate(11, UpgradeRecruitment);
             database.Migrate(12, CreateProductionSchema);
             database.Migrate(13, CreateBagSchema);
+            database.Migrate(14, UpgradeTalentTrees);
         }
         catch
         {

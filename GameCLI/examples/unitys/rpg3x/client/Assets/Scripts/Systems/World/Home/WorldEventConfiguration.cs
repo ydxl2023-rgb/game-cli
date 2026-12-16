@@ -197,6 +197,7 @@ public static class WorldEventConfiguration
             skillType = definition.Type,
             effects = stages,
             damageRate = ToFixed(attributes.DamageRate),
+            manaRate = ManaRate(attributes.Cost),
             passives = Newtonsoft.Json.Linq.JArray.Parse(
                 string.IsNullOrEmpty(attributes.Passives) ? "[]" : attributes.Passives),
             value = BattleEffectConfiguration.Formula(
@@ -286,6 +287,24 @@ public static class WorldEventConfiguration
     /// <summary>Quantize configuration numbers at the application boundary.</summary>
     /// <param name="value">Authored number.</param>
     /// <returns>Deterministic fixed-point number.</returns>
+    private static f64 ManaRate(string cost)
+    {
+        if (string.IsNullOrEmpty(cost))
+            return f64.Zero;
+
+        foreach (var entry in Newtonsoft.Json.Linq.JArray.Parse(cost))
+        {
+            if ((string)entry[0] == "Attr" && (int)entry[1] == (int)UnitProperty.Mp)
+            {
+                var formula = (string)entry[2];
+                if (formula.StartsWith("return <MAXMP> * ", System.StringComparison.Ordinal))
+                    return ExpressionFixed.Parse(formula.Substring(formula.IndexOf('*') + 1).Trim());
+            }
+        }
+
+        return f64.Zero;
+    }
+
     private static f64 ToFixed(double value)
     {
         return ExpressionFixed.Parse(value.ToString("R", CultureInfo.InvariantCulture));

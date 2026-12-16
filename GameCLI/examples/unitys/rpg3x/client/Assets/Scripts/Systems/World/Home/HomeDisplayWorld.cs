@@ -346,7 +346,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
                 var template = repairWidgetTemplate.transform.Find("RoundRepair").GetComponent<Button>();
                 button = UnityEngine.Object.Instantiate(template, hud.transform, false);
                 button.name = "BuildingRepair_" + id;
-                var label = button.GetComponentInChildren<Text>(true);
+                var label = ActionLabel(button);
                 label.font = hud.GetComponentInChildren<Text>(true).font;
 
                 button.onClick.AddListener(() => buildingRepairRequested(id));

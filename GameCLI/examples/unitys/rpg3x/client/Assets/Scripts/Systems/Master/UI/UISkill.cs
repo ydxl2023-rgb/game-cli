@@ -1,85 +1,102 @@
 using System.Linq;
+using Config;
 using Oathx.Widget;
 using UnityEngine;
+using UnityEngine.UI;
 
-/// <summary>Displays learned skills and sends learning intentions.</summary>
+/// <summary>Scrollable skill rows and a fixed learning panel.</summary>
 [Config("Assets/Data/Widgets/Skill/UISkill.prefab", WidgetLayer.topmost, cacheWidget: false)]
 public sealed class UISkill : UIWidget<VMSkill>
 {
-    /// <summary>Original unlearned skill background effect.</summary>
     [SerializeField]
-    private Material unlearnedMaterial;
+    private HeroBook book;
 
-    /// <summary>Persistent identities corresponding to the hero list.</summary>
-    private int[] heroIds;
+    [SerializeField]
+    private Button row;
 
-    /// <summary>Hero currently shown in the learning page.</summary>
+    [SerializeField]
+    private Text caption;
+
+    [SerializeField]
+    private Text progress;
+
+    private int selected;
+
+    /// <summary>Roster selection independent of the Home actor.</summary>
     public int selectedHeroId
     { get; private set; }
 
-    /// <summary>Refresh the selected hero and learning list.</summary>
-    /// <param name="entity">Player roster.</param>
-    /// <param name="heroId">Hero to select, or zero to preserve selection.</param>
-    /// <returns>Whether the page was refreshed.</returns>
+    /// <summary>Refresh the committed hero and keep the scroll position after learning.</summary>
     public bool Invalidate(MasterEntity entity, int heroId = 0)
     {
         if (!vm)
             return false;
 
-        selectedHeroId = heroId != 0 ? heroId : selectedHeroId != 0 ? selectedHeroId : entity.mainHeroId;
-        var hero = entity.GetHero(selectedHeroId);
+        int id = heroId != 0 ? heroId : selectedHeroId != 0 ? selectedHeroId : entity.mainHeroId;
+        var hero = entity.GetHero(id);
         if (!hero)
             return false;
 
-        var roster = entity.GetUnlockHeros();
-        heroIds = roster.Select(value => value.heroId).ToArray();
-        var heros = new VList<VMSkillHero>();
-        foreach (var entry in roster)
+        var character = Excel.characterConfig[hero.configurationId];
+        var list = character.SkillList;
+        var content = (RectTransform)row.transform.parent;
+        if (selectedHeroId != id)
         {
-            heros.Add(new VMSkillHero
-            {
-                Portrait = "Assets/Data/Widgets/Skill/Icons/"
-                    + (string.IsNullOrEmpty(Config.Excel.characterConfig[entry.configurationId].HeadUrl)
-                        ? "common_empty" : System.IO.Path.GetFileName(
-                            Config.Excel.characterConfig[entry.configurationId].HeadUrl)) + ".png",
-                Scale = Vector3.one * (entry.heroId == selectedHeroId ? 1.1f : 1f)
-            });
+            selected = list.First();
+            selectedHeroId = id;
+            content.anchoredPosition = Vector2.zero;
         }
 
-        vm.Heros = heros;
-        var skills = new VList<VMSkillEntry>();
-        foreach (var id in Config.Excel.characterConfig[hero.configurationId].SkillList)
-        {
-            var config = Config.Excel.skillConfig[id];
-            var learned = hero.TryGetSkill(id, out var skill);
-            var level = learned ? skill.level : 0;
-            var attr = Config.Excel.skillAttrConfig[config.Attr * 100 + (learned ? level : 1)];
-            var maximum = Config.Excel.skillAttrConfig.Values.Count(value => value.GroupId == config.Attr);
-            var currentHeroId = hero.heroId;
-            var currentSkillId = id;
+        book.Roster(entity, id, entry => Send(new ReqSelectSkillHero { heroId = entry.heroId }));
+        caption.text = CommonText.Get(Excel.BOOK_HERO,
+            CommonText.GetLegacy(character.Name), hero.level);
+        progress.text = CommonText.Get(Excel.BOOK_KNOWN, list.Count(value => hero.TryGetSkill(value, out _)), list.Count());
+        content.sizeDelta = new Vector2(content.sizeDelta.x, list.Count() * 166 - 10);
 
-            skills.Add(new VMSkillEntry
+        int index = 0;
+        foreach (int key in list)
+        {
+            var config = Excel.skillConfig[key];
+            var learned = hero.TryGetSkill(key, out var skill);
+            int rank = learned ? skill.level : 0;
+            var attr = Excel.skillAttrConfig[config.Attr * 100 + Mathf.Max(1, rank)];
+            var button = HeroBook.Cell(row, index++);
+            var name = CommonText.GetLegacy(config.Name);
+            string distance = attr.MaxCastDistance > 0
+                ? CommonText.Get(Excel.BOOK_RANGE, attr.MaxCastDistance) : CommonText.Get(Excel.BOOK_SELF);
+
+            button.image.color = key == selected ? new Color32(255, 225, 149, 255) : new Color32(255, 249, 235, 200);
+            button.transform.Find("Icon").GetComponent<Image>().sprite = book.Icon(config.Icon);
+            button.transform.Find("Name").GetComponent<Text>().text = name;
+            button.transform.Find("Stats").GetComponent<Text>().text = CommonText.Get(Excel.BOOK_CD, attr.cd, distance);
+            var state = button.transform.Find("State").GetComponent<Text>();
+            state.text = CommonText.Get(learned ? Excel.BOOK_LEARNED : Excel.BOOK_AVAILABLE);
+            state.color = learned ? new Color32(139, 98, 62, 255) : new Color32(71, 121, 28, 255);
+            button.onClick.AddListener(() =>
             {
-                SkillName = CommonText.Get(Config.Excel.SKILL_NAME_LEVEL, level, maximum,
-                    CommonText.GetLegacy(config.Name)),
-                Description = attr.Desc == 0 ? string.Empty : CommonText.GetLegacy(attr.Desc),
-                Icon = "Assets/Data/Widgets/Skill/Icons/" + (string.IsNullOrEmpty(config.Icon)
-                    ? "common_empty" : System.IO.Path.GetFileName(config.Icon)) + ".png",
-                LearnVisible = !learned,
-                LearnedVisible = learned,
-                BackgroundMaterial = learned ? UnityEngine.UI.Graphic.defaultGraphicMaterial : unlearnedMaterial,
-                LearnClick = sender => Send(new ReqLearnSkill { heroId = currentHeroId, skillId = currentSkillId })
+                selected = key;
+                Invalidate(entity, id);
             });
+
+            if (selected != key)
+                continue;
+
+            int max = Excel.skillAttrConfig.Values.Count(value => value.GroupId == config.Attr);
+            book.Describe(Excel.BOOK_SKILL, name, CommonText.Get(Excel.BOOK_LEVEL, rank, max),
+                CommonText.GetLegacy(attr.Desc), CommonText.Get(config.CastCondition == "Staff"
+                    ? Excel.BOOK_STAFF : Excel.BOOK_FREE), learned ? Excel.BOOK_LEARNED : Excel.BOOK_STUDY,
+                learned ? null : () => Send(new ReqLearnSkill { heroId = id, skillId = key }));
         }
 
-        vm.Skills = skills;
+        for (int i = index + 1; i < content.childCount; i++)
+            content.GetChild(i).gameObject.SetActive(false);
+
+        vm.ResultText = string.Empty;
 
         return true;
     }
 
-    /// <summary>Display the result of a learning request.</summary>
-    /// <param name="textId">Configured feedback text.</param>
-    /// <returns>Whether the message was displayed.</returns>
+    /// <summary>Display the server result.</summary>
     public bool ShowResult(int textId)
     {
         if (!vm)
@@ -90,22 +107,17 @@ public sealed class UISkill : UIWidget<VMSkill>
         return true;
     }
 
-    /// <summary>Bind page actions.</summary>
-    /// <returns>True after binding.</returns>
+    /// <summary>Close the independent skill page.</summary>
     protected override bool Bind()
     {
-        MetadataSyncFactory.GetSingleton().Register(nameof(SyncMaterial), new SyncMaterial());
-
         vm.CloseClick = Send<ReqCloseSkill>;
-        vm.HeroClick = (sender, index) => Send(new ReqSelectSkillHero { heroId = heroIds[index] });
-        vm.HeroTemplate = false;
-        vm.SkillTemplate = false;
 
         return true;
     }
 }
 
 /// <summary>Open skill learning.</summary>
+
 public sealed class ReqOpenSkill : UIRequestEvent
 {
     /// <summary>Optional hero selected in the roster.</summary>

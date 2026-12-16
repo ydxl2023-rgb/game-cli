@@ -51,7 +51,12 @@ public sealed partial class HomeWorld
             var candidate = WorldEventConfiguration.BuildCombatant(recruit, shape);
 
             if (logic.DeployDefender(recruit.heroId, candidate, point))
+            {
+                if (logic.TryGetDefender(recruit.heroId, out var ally))
+                    logic.InstallTalents(ally, recruit.Capture().talents);
+
                 QueueWornOutfit(recruit);
+            }
         }
     }
 }

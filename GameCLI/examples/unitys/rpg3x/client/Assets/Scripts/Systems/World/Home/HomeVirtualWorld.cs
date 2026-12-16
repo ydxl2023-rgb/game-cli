@@ -239,6 +239,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
                 EndEnvironmentSkill(execution.executionId, true);
         }
 
+        ClearTalents(removed.actorId);
         effects?.RemoveActor(removed);
         monsters.Remove(removed.actorId);
         corpseExpiry.Remove(removed.actorId);
@@ -272,6 +273,11 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
             unbind();
 
         monsterUnbind.Clear();
+        beastOwners.Clear();
+        training.Clear();
+        talentBuffs.Clear();
+        talentSpeeds.Clear();
+        zones.Clear();
         monsterControls.Clear();
         defenders.Clear();
         expeditionParty.Clear();
@@ -353,6 +359,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         masterAI.Update(step);
 
         effects.Update(step);
+        UpdateTraining(step);
         PublishDeath(actor);
         foreach (int id in monsterControls.Keys)
             PublishDeath(FindActor(id));
@@ -563,6 +570,9 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         var skill = (ActorSkill)owned;
         if (!MeetsSkillCondition(skill, playerWeapon))
             return SkillCastResult.ConditionNotMet;
+
+        if (!force && Stat(actor, UnitProperty.Mp) < ManaCost(actor, GetCombatSkill(actor, skillId)))
+            return SkillCastResult.Unavailable;
 
         if (!skill.isEnabled || (!force && skill.isPassive))
             return SkillCastResult.Unavailable;
@@ -833,6 +843,8 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         effects = new BattleEffectRuntime(new HomeEffectHost(this), (int)UnitProperty.Hp,
             (int)UnitProperty.MaxHp, (int)UnitProperty.Mp, (int)UnitProperty.MaxMp, (uint)fightId);
         effects.hit += OnEffectHit;
+        effects.areaHit += AreaTalent;
+        effects.chainEnded += FinishHealing;
     }
 
     /// <summary>Publish calendar state through the existing frame channel.</summary>
@@ -847,6 +859,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     /// <param name="caster">Owner of this skill execution.</param>
     private void BeginSkillEffects(IActor caster, SkillExecution execution)
     {
+        CastTalents(caster, execution);
         long source = effects.AllocateSourceId();
         effectSources.Add((caster.actorId, execution.executionId), source);
         if (charges.TryGetValue(caster.actorId, out var charge))
@@ -914,6 +927,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         if (value.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero || !deadActors.Add(value.actorId))
             return;
 
+        OnTalentDeath(value);
         if (navigation.TryGetAgentState(value.actorId, out _))
             navigation.StopAgentImmediately(value.actorId);
 

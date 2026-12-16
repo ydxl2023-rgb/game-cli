@@ -159,6 +159,10 @@ public sealed class WorldSkillConfigure
     public BattleSkillEffects effects
     { get; set; }
 
+    /// <summary>Fraction of maximum mana charged by the authored cost expression.</summary>
+    public f64 manaRate
+    { get; set; }
+
     /// <summary>Damage multiplier percentage.</summary>
     public f64 damageRate
     { get; set; }
