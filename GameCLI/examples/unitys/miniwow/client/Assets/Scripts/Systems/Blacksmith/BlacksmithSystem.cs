@@ -200,7 +200,7 @@ public sealed class BlacksmithSystem : RuntimeSystem
     private static System.Collections.Generic.IEnumerable<string> CatalogSprites(BlacksmithEntity forge,
         HomeVillageEntity village)
     {
-        var saved = village.CaptureActivity();
+        var saved = village.CaptureEquipmentView();
         var recipes = forge.GetRecipes(village);
         var stock = saved.blacksmith.shelf.Where(item =>
             Config.Excel.blacksmithRecipeConfig[item.recipeId].BuildingID == forge.buildingId).ToArray();

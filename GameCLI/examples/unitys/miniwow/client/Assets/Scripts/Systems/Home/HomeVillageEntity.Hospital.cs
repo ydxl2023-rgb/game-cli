@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using Newtonsoft.Json;
 
 /// <summary>Hospital operations persist through the existing village save owner.</summary>
@@ -164,5 +165,17 @@ public sealed partial class HomeVillageEntity
         Commit(next);
 
         return true;
+    }
+
+    /// <summary>Reads the hospital controls and active patient order from one committed state.</summary>
+    /// <param name="automatic">Whether automatic production is enabled.</param>
+    /// <returns>Hero identities currently receiving treatment.</returns>
+    internal int[] CaptureHealingPatients(out bool automatic)
+    {
+        var hospital = state.hospital;
+        automatic = hospital.automatic;
+
+        return hospital.visits.Values.Where(visit => visit.phase == HospitalVisitPhase.Healing)
+            .Select(visit => visit.heroId).ToArray();
     }
 }

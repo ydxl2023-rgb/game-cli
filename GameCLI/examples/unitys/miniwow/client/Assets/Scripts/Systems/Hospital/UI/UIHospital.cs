@@ -144,7 +144,7 @@ public sealed class UIHospital : UIWidget<VMHospital>
             return;
 
         var village = home.village;
-        var state = village.Snapshot();
+        var patients = village.CaptureHealingPatients(out automatic);
         var services = hospital.CaptureServices(village);
         int levelNumber = village.buildings.Level(hospital.buildingId);
         var level = Config.Excel.homeBuildingLevelConfig[hospital.buildingId * 1000 + Math.Max(1, levelNumber)];
@@ -160,7 +160,6 @@ public sealed class UIHospital : UIWidget<VMHospital>
         vm.Gold = village.Count(village.configuration.GoldID).ToString();
         presentation.Invalidate(level.ID, services.Sum(service => village.Count(service.productId)), selected.price);
         presentation.InvalidateUpgrade(village, tasks, level);
-        automatic = state.hospital.automatic;
         vm.AutoSelected = automatic;
         vm.Automatic = CommonText.Get(automatic
             ? Config.Excel.TEXT_HOSPITAL_AUTO_ON : Config.Excel.TEXT_HOSPITAL_AUTO_OFF);
@@ -173,7 +172,7 @@ public sealed class UIHospital : UIWidget<VMHospital>
                 task.progress, task.configuration.FinishValue) : string.Empty;
         vm.ClaimVisible = relevant && task.status == TaskStatus.Completed;
         RefreshRecipes(services, village);
-        RefreshPatients(state);
+        RefreshPatients(patients);
         RefreshDetail(selected, village);
         ShowTreatment(village);
     }
@@ -390,16 +389,15 @@ public sealed class UIHospital : UIWidget<VMHospital>
     }
 
     /// <summary>Projects active treatment only. Queue speech belongs to each hero in the town.</summary>
-    /// <param name="state">One committed village snapshot.</param>
-    private void RefreshPatients(HomeVillageSave state)
+    /// <param name="patients">Current healing identities in visit order.</param>
+    private void RefreshPatients(int[] patients)
     {
         for (int index = vm.Patients.Count - 1; index >= 0; index--)
-            if (!state.hospital.visits.TryGetValue(vm.Patients[index].heroId, out var visit)
-                || visit.phase != HospitalVisitPhase.Healing)
+            if (!patients.Contains(vm.Patients[index].heroId))
                 vm.Patients.RemoveAt(index);
-        foreach (var visit in state.hospital.visits.Values.Where(item => item.phase == HospitalVisitPhase.Healing))
-            if (!vm.Patients.Exists(item => item.heroId == visit.heroId))
-                vm.Patients.Add(new VMHospitalPatient { heroId = visit.heroId });
+        foreach (int id in patients)
+            if (!vm.Patients.Exists(item => item.heroId == id))
+                vm.Patients.Add(new VMHospitalPatient { heroId = id });
 
         foreach (VMHospitalPatient patient in vm.Patients)
             patient.Body = Config.Excel.blacksmithHeroConfig[patient.heroId].BodyIconPath;

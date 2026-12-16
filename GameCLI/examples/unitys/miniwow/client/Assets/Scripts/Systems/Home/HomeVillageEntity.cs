@@ -1002,7 +1002,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
             || amount <= 0 || amount > state.hospitalRevenue)
             return false;
 
-        var next = Snapshot();
+        var next = ActivityCandidate();
         Add(next, configuration.GoldID, amount);
         next.hospitalRevenue -= amount;
         next.hospitalCollections = checked(next.hospitalCollections + 1);
@@ -1465,6 +1465,28 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         string json = JsonConvert.SerializeObject(state, activitySettings);
 
         return JsonConvert.DeserializeObject<HomeVillageSave>(json, activitySettings);
+    }
+
+    /// <summary>Captures detached catalog and buyer inputs without unrelated village history.</summary>
+    /// <returns>Page-only data for recommendations, power previews and wallet displays.</returns>
+    internal HomeVillageSave CaptureEquipmentView()
+    {
+        return new HomeVillageSave
+        {
+            deployment = BattleDeploymentEntity.Capture(state, heroes),
+            blacksmith = CaptureEquipment(),
+            heroId = state.heroId,
+            heroGold = state.heroGold,
+            heroGoldById = state.heroGoldById == null ? new Dictionary<int, long>()
+                : new Dictionary<int, long>(state.heroGoldById),
+            recruit = new RecruitSave { heroes = new HashSet<int>(state.recruit.heroes) },
+            growth = state.growth.ToDictionary(pair => pair.Key, pair => new HeroProgress
+            {
+                level = pair.Value.level,
+                star = pair.Value.star,
+                exp = pair.Value.exp
+            })
+        };
     }
 
     /// <summary>Copies the equipment ledger independently of inventory and combat history.</summary>

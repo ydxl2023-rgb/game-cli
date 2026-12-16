@@ -173,7 +173,7 @@ public sealed partial class UIBlacksmith : UIWidget<VMBlacksmith>
         if (!vm)
             return false;
 
-        var saved = village.CaptureActivity();
+        var saved = village.CaptureEquipmentView();
         var setting = Config.Excel.blacksmithSettingConfig[60002];
         vm.Gold = village.Count(setting.RepairCurrencyID).ToString();
         vm.displayedLevel = village.buildings.Level(forge.buildingId);
@@ -273,7 +273,8 @@ public sealed partial class UIBlacksmith : UIWidget<VMBlacksmith>
         buyerId = forge.selectedHero;
         RefreshDeal(forge, saved);
         vm.GatheringNote = gathering;
-        RefreshHeroes(forge, village, saved);
+        if (vm.HeroVisible || gathering)
+            RefreshHeroes(forge, village, saved);
 
         return true;
     }

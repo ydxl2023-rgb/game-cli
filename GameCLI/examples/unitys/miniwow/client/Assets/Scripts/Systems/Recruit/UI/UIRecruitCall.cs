@@ -236,7 +236,7 @@ public sealed class UIRecruitCall : UIWidget<VMRecruitCall>
         if (!vm)
             return;
 
-        var saved = village.Snapshot();
+        var saved = village.CaptureActivity();
         bool opening = projection == null;
         bool full = saved.recruit.pendingCall == 0 && saved.recruit.callDrawn.Count == 0;
         if (replace && full && projection != null
