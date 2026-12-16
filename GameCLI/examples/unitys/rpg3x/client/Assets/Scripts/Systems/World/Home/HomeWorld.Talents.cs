@@ -26,6 +26,8 @@ public sealed partial class HomeWorld
     /// <param name="actor">Deployed combat actor.</param>
     private void ApplyHeroProperties(HeroEntity entity, IActor actor)
     {
+        logic.InstallTalents(actor, entity.Capture().talents);
+
         foreach (UnitProperty property in Enum.GetValues(typeof(UnitProperty)))
         {
             if (property != UnitProperty.Hp && property != UnitProperty.Mp

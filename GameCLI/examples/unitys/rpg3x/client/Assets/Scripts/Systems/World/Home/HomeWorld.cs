@@ -172,6 +172,7 @@ public sealed partial class HomeWorld : PlayWorld
         sampleHeight = logic.position.Y.Float;
         logic.actor.SetInput(new AIMaster(logic.actor));
         previousInput = logic.actor.input;
+        logic.InstallTalents(logic.actor, hero.Capture().talents);
 
         RefreshDefenders();
         CaptureCheckpoint();

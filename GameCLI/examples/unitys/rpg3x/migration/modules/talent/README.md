@@ -1,17 +1,31 @@
-# 英雄天赋
+# 英雄技能与天赋
 
-角色页右侧红色 UC_WORKSHOP 打开当前选中英雄的天赋页，左侧蓝色按钮仍为技能。关闭后保留英雄选择。
+[五职业三系设计](CLASSIC-TALENTS.md) · [版式参考](hero-book.html)
 
-## 来源和规则
+## 界面
 
-- 旧工程 Resources/Widgets/UITalent、Msic/TalentSlot 保留 28 个槽位、连线、底板与按钮。复用 Skill/Icons，圆角裁剪和等级字宽适配 1080×1920。
-- 对照 UI/UITalentPage.lua、Entity/XUnitEntity.lua、Common/XCondition.lua。propCharacter.Talents 可为稀疏映射或列表，TalentLinks 仅连接外观。propTalent.Condition 当前使用 AND、属性大于等于，属性 8 为等级，56 按已投入点数计算。propTalentAttr 按 AttrId × 100 + 等级取当前效果。
-- 新增点数规则由 propConst 中 CONST_TALENT_INITIAL、CONST_TALENT_PER_LEVEL、CONST_TALENT_COST 控制，均默认为 1。余额按初始值加升级所得减去已投入计算。重置二次确认后按当前配置退还。修改价格会影响已有存档的计算。
-- TalentSystem 通过 Rpc.ChangeTalent 调用 LocalServer。DataBaseService 在同一事务校验英雄、版本、条件与上限，写回 hero_ranks 和 revision。HeroEntity 恢复属性，独有的 AddSkill 随等级写入或移除。Home 在模拟批次之间刷新，保留当前生命、魔法和武器。
-- 11001 至 11017 缺少对应的等级效果，显示灰色和横线，点击提示未开放且不消耗点数。没有给该组代填其他职业的效果。
+英雄页左侧 UC_COLLECT 打开 UISkill，右侧 UC_WORKSHOP 打开 UITalent。两个预制各自保留业务入口，复用 HeroBook 的左侧头像和底部详情。技能页为纵向滚动的横条列表，天赋页顶部直接切换当前职业的三个分支。背景 A 使用 Honey 材质和原 Paper 底图，白色内容区单独保留。
 
-## 编辑器自测
+每个职业的 Tree 图集按 5 列 9 行排列。propTalent.Icon 选择图集，Condition 第五项指定从左上开始的零基格号。Skills 图集按 sprite 切分，已有技能沿用原图标。天赋附带的状态沿用来源节点的标识，无单独的 BUFF 栏。
 
-在独立临时数据库登录，打开英雄、红色天赋按钮。学习盾牌专精后确认格挡同步，取消再确认重置。学习嘲讽后检查 11009 的授予，切换英雄、重开、重置后检查撤回。重新读取 SQL 登录结果。验证过期版本、点数不足、越级及跨职业请求被拒。测试库调整为 19 级后逐级解锁 17 节点，校验 11 个技能、重置返还 19 点。
+## 加点和存档
 
-证据保存在 runs/20261215-talent。未逐个验证被动触发、其他分辨率、独立 Player 和独立验收。全工程 code、architecture 检查仍存在错误，详见运行目录中的报告。
+- propCharacter.Talents 按每系 28 个位置分组，保留空格。每系 15 节点、44 级，五职业共 225 个节点、660 条等级记录。
+- propTalent.Condition 依次为分支、前层投入门槛、前置节点、分支文本、图集格号。前置节点至少 1 级。其他分支不参与门槛计算。
+- 当前沿用 1 级给 1 点，每级再给 1 点，最多 51 点，三系共用。初始值、升级增量、单级消耗使用 propConst 的 CONST_TALENT_INITIAL、CONST_TALENT_PER_LEVEL、CONST_TALENT_COST。离线试配器的 10 级开放方案仅作比较。
+- TalentSystem 调用 Rpc.ChangeTalent。DataBaseService 在事务中校验所属英雄、版本、条件与等级，写回 hero_ranks 和 revision。重置需要二次确认。
+- 数据库第 14 版升级前复制 hero_ranks 到 hero_ranks_v13。旧树退点，仅收回旧天赋独有的技能。已学普通技能和初始技能保留。旧版配置仍用于识别这些授予关系。
+
+## 战斗接入
+
+propTalentAttr 的记录键为 AttrId × 100 + 等级。Attr 交给角色属性计算，Talent 标识对应 HomeVirtualWorld.Talents 中同 ID 的响应。新增触发规则仍需实现逻辑方法，改说明文字不会自动改战斗数值。天赋提供被动加成、已有技能增强和按条件自动发动的能力。
+
+HomeWorld 在逻辑线程批次之间同步主角与守卫的等级快照。命中前计算单次 TalentHit，结算后按施法、伤害、治疗、死亡、救援等事件触发。TalentBuff 按来源与目标区分叠层、持续时间和护盾。重置清理来源的临时效果、地面区域和战兽。
+
+冰霜风暴学习寒潮后，在目标初始位置分三段结算，间隔半秒、半径 3 米、每段最多 6 人。猎人战兽暂用现有 28015 模型。12001 保持免费，12002 至 12005 的基础消耗按每次最大法力 1% 配置，节矢每级降低 8%。
+
+## 回归
+
+使用隔离数据库打开英雄页，检查技能学习、三系切换、加点、重登、重置和独立技能保留。逐系检查完整等级、文案和最高层门槛。检查不同职业命中或治疗加成、流血、护盾、冰缚、战兽和旧存档升级。战斗抽样不能覆盖所有节点组合。
+
+本次探针、运行记录和 1080×1920 预览位于 runs/20261215-talent/book。批处理测试副本中将等待帧末的三个启动协程改为等待下一帧。预览从实际运行的界面克隆至独立相机，灰色为测试背景。

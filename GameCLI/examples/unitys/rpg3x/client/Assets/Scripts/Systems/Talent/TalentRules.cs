@@ -31,7 +31,7 @@ public static class TalentRules
         int initial = int.Parse(Excel.propConstById(Excel.CONST_TALENT_INITIAL).Value);
         int perLevel = int.Parse(Excel.propConstById(Excel.CONST_TALENT_PER_LEVEL).Value);
 
-        return initial + (hero.level - 1) * perLevel - Spent(hero);
+        return System.Math.Min(51, initial + (hero.level - 1) * perLevel) - Spent(hero);
     }
 
     /// <summary>Only consecutive configured ranks are learnable.</summary>
@@ -47,33 +47,52 @@ public static class TalentRules
         return rank;
     }
 
-    /// <summary>Legacy AND groups compare level or allocated points with a minimum.</summary>
+    /// <summary>Check a prerequisite and the invested ranks in earlier tiers.</summary>
     /// <param name="hero">Current hero snapshot.</param>
     /// <param name="id">Configuration or persistent identity for the requested operation.</param>
     /// <returns>Whether all requirements are satisfied.</returns>
     public static bool Unlocked(HeroData hero, int id)
     {
-        var group = JArray.Parse(Excel.talentConfig[id].Condition);
-        if ((int)group[0] != 0)
-            return false;
+        return Requirement(hero, id) == null;
+    }
 
-        foreach (var test in group[1])
+    /// <summary>Only earlier tiers in the same branch contribute to its gate.</summary>
+    public static string Requirement(HeroData hero, int id)
+    {
+        var rule = Rule(id);
+        if (rule[2] != 0 && !hero.talents.TryGetValue(rule[2], out _))
+            return CommonText.Get(Excel.TALENT_NONE);
+
+        if (rule[2] != 0 && hero.talents[rule[2]] == 0)
+            return CommonText.Get(Excel.BOOK_PRE, CommonText.Get(Excel.talentConfig[rule[2]].Name));
+
+        if (Invested(hero, rule[0], rule[1]) < rule[1])
+            return CommonText.Get(Excel.BOOK_NEED, rule[1]);
+
+        return null;
+    }
+
+    /// <summary>Branch, tier, prerequisite, title and atlas cell.</summary>
+    public static int[] Rule(int id)
+    {
+        return Newtonsoft.Json.JsonConvert.DeserializeObject<int[]>(Excel.talentConfig[id].Condition);
+    }
+
+    /// <summary>Sum ranks in one specialization.</summary>
+    public static int Invested(HeroData hero, int branch, int threshold = int.MaxValue)
+    {
+        int count = 0;
+        foreach (var entry in hero.talents)
         {
-            if ((string)test[0] != "Attr" || (int)test[2] != 4)
-                return false;
+            if (entry.Value == 0)
+                continue;
 
-            int value = (UnitProperty)(int)test[1] switch
-            {
-                UnitProperty.Level => hero.level,
-                UnitProperty.Talent => Spent(hero),
-                _ => -1
-            };
-
-            if (value < (int)test[3])
-                return false;
+            var rule = Rule(entry.Key);
+            if (rule[0] == branch && rule[1] < threshold)
+                count += entry.Value;
         }
 
-        return true;
+        return count;
     }
 
     /// <summary>Return the display reason for an unavailable rank, or zero.</summary>

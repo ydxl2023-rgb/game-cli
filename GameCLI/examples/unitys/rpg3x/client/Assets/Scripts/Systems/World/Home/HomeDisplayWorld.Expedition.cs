@@ -33,19 +33,19 @@ public sealed partial class HomeDisplayWorld
         var selected = heroes.Take(size).Select(value => value.heroId).ToList();
         var labels = new Dictionary<int, Text>();
         var buttons = new Dictionary<int, Button>();
-        var launch = VisitButton(formation, "Depart", new Vector2(115, -98), new Vector2(458, 120));
-        var cancel = VisitButton(formation, "CancelFormation", new Vector2(-246, -98), new Vector2(212, 120));
-        cancel.GetComponentInChildren<Text>().text = "取消";
+        var launch = VisitButton(formation, "Depart", new Vector2(160, -146), "Expedition");
+        var cancel = VisitButton(formation, "CancelFormation", new Vector2(-160, -146), "Dismiss");
+        ActionLabel(cancel).text = "取消";
         cancel.onClick.AddListener(CloseFormation);
         launch.onClick.AddListener(() => depart(selected.ToArray()));
 
         for (int i = 0; i < heroes.Length; i++)
         {
             int id = heroes[i].heroId;
-            var position = new Vector2((i % 3 - 1) * 306, 65 + i / 3 * 150);
-            var button = VisitButton(formation, "Companion_" + id, position, new Vector2(292, 138));
+            var position = new Vector2((i % 3 - 1) * 306, 65 + i / 3 * 210);
+            var button = VisitButton(formation, "Companion_" + id, position, "Companion");
             buttons.Add(id, button);
-            labels.Add(id, button.GetComponentInChildren<Text>());
+            labels.Add(id, ActionLabel(button));
 
             button.onClick.AddListener(() =>
             {
@@ -70,12 +70,12 @@ public sealed partial class HomeDisplayWorld
                 int slot = selected.IndexOf(hero.heroId);
                 string name = TaskParameters.Read(hero.recruitTaskId).heroName;
                 buttons[hero.heroId].image.color = slot < 0 ? new Color(0.65f, 0.65f, 0.65f) : Color.white;
-                labels[hero.heroId].color = slot < 0 ? Color.white : new Color(0.24f, 0.11f, 0.04f);
+                labels[hero.heroId].color = slot < 0 ? Color.white : new Color(1f, 0.9f, 0.45f);
                 labels[hero.heroId].text = name + (slot < 0 ? "\n留守" : "\n出战 " + (slot + 1));
             }
 
             launch.interactable = selected.Count == size;
-            launch.GetComponentInChildren<Text>().text = $"补给就绪  出征 {selected.Count}/{size}";
+            ActionLabel(launch).text = $"补给就绪  出征 {selected.Count}/{size}";
         }
     }
 
@@ -86,9 +86,9 @@ public sealed partial class HomeDisplayWorld
     {
         CloseFormation();
         formation = CreateVisit("ExpeditionCombat", 0.81f);
-        var button = VisitButton(formation, "Retreat", Vector2.zero, new Vector2(360, 106));
+        var button = VisitButton(formation, "Retreat", Vector2.zero, "Dismiss");
         button.onClick.AddListener(() => retreat());
-        retreatLabel = button.GetComponentInChildren<Text>();
+        retreatLabel = ActionLabel(button);
         remaining = -1;
         UpdateRemaining(count);
     }

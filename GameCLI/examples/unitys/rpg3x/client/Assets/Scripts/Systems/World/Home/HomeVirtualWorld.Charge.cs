@@ -23,6 +23,9 @@ public sealed partial class HomeVirtualWorld
         var move = commands[0];
         var origin = GetActorPosition(caster.actorId);
         var range = move.radius > f64.Zero ? f64.Min(skill.maxDistance, move.radius) : skill.maxDistance;
+        if (skill.skillId == 11008 && training.TryGetValue(caster.actorId, out var talents))
+            range *= f64.One + f64.Ratio(talents[20003], 10);
+
         if (!monsterTargets.TryGetValue(caster.actorId, out var target))
         {
             target = caster.enemies.Where(value => value.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero
@@ -101,6 +104,7 @@ public sealed partial class HomeVirtualWorld
             }
 
             StopCharge(caster);
+            ChargeArrived(caster);
             var execution = caster.currentSkillExecution;
             var commands = GetCombatSkill(caster, execution.skillId).effects.momentarys;
             var source = effectSources[(caster.actorId, execution.executionId)];

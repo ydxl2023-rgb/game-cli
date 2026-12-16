@@ -593,6 +593,12 @@ namespace Oathx.Battle
         /// <summary>hit owned by this effect instance.</summary>
         public event Action<IActor, IActor, int, f64> hit;
 
+        /// <summary>Area pulse ordinal and pulse count for source-specific effects.</summary>
+        public event Action<IActor, IActor, int, int, int> areaHit;
+
+        /// <summary>Resolve talents after all original chain recipients.</summary>
+        public event Action<IActor> chainEnded;
+
         /// <summary>BattleEffectRuntime through the owning world.</summary>
         /// <param name="owner">owner input.</param>
         /// <param name="health">health input.</param>
@@ -972,6 +978,8 @@ namespace Oathx.Battle
                                 BattleVisualKind.Effect);
                     }
 
+                    chainEnded?.Invoke(caster);
+
                     return Visual(entity, caster, sourceId, effect, BattleVisualKind.Chain, chain);
                 case BattleEffectKind.UVChain:
                     return Visual(entity, caster, sourceId, effect, BattleVisualKind.Chain);
@@ -1350,12 +1358,17 @@ namespace Oathx.Battle
             var center = host.GetPosition(anchor);
             var count = effect.duration <= f64.Zero ? 1 : Math.Max(1,
                 f64.FloorToInt(effect.duration / effect.interval));
+            int ordinal = 0;
             Action pulse = () =>
             {
+                ordinal++;
                 foreach (var target in Select(anchor, caster, BattleEffectTarget.Enemy, f64.Zero))
                 {
                     if (F64Vector3D.Distance(center, host.GetTargetPosition(center, target)) <= effect.radius)
+                    {
                         hit?.Invoke(caster, target, skill, f64.One / f64.FromInt(count));
+                        areaHit?.Invoke(caster, target, skill, ordinal, count);
+                    }
                 }
             };
 

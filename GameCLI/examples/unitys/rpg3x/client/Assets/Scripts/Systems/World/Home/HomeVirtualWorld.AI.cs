@@ -394,6 +394,26 @@ public sealed partial class HomeVirtualWorld
             ? new[] { target }
             : skill.skillType == 2 ? caster.friends.Concat(new[] { caster }) : caster.enemies;
         int remaining = Math.Max(1, skill.checkCount);
+        if (training.TryGetValue(caster.actorId, out var talents))
+        {
+            if (skill.skill.skillId == 13003)
+                remaining += talents[23105];
+            if (skill.skill.skillId == 11002 && talents[20110] > 0)
+                remaining = Math.Max(3, remaining);
+            if (skill.skill.skillId == 12005 && talents[24215] > 0)
+                remaining = Math.Max(3, remaining);
+        }
+        if (skill.skill.skillId == 14003 && talents?[21207] > 0 && talents.First(14003, executionId))
+        {
+            BeginStorm(caster, target, skill, executionId, entry);
+
+            return;
+        }
+
+        var range = AttackRange(caster, skill.skill);
+        int hits = 0;
+        var swept = skill.skill.skillId == 11002 && talents?[20110] > 0 ? new List<IActor>() : null;
+
         foreach (var receiver in targets.OrderBy(value => value.actorId))
         {
             if (receiver.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
@@ -401,7 +421,7 @@ public sealed partial class HomeVirtualWorld
 
             var delta = GetTargetPoint(origin, receiver) - origin;
             var distance = delta.X * delta.X + delta.Z * delta.Z;
-            if (distance > skill.skill.maxDistance * skill.skill.maxDistance
+            if (distance > range * range
                 || skill.checkType == 7 && distance < skill.skill.minDistance * skill.skill.minDistance)
                 continue;
 
@@ -413,11 +433,33 @@ public sealed partial class HomeVirtualWorld
                     continue;
             }
 
-            ApplyDamage(caster, receiver, skill, executionId, entry);
+            if (ApplyDamage(caster, receiver, skill, executionId, entry))
+            {
+                hits++;
+                swept?.Add(receiver);
+            }
+
             remaining--;
             if (remaining == 0)
                 break;
         }
+
+        if (swept != null && hits >= 3)
+        {
+            foreach (var unit in swept)
+                Modify(caster, unit, 20110, 4, UnitProperty.Attack, -4 * talents[20110], true);
+        }
+
+        if (skill.skill.skillId == 13003 && hits >= 2 && talents?[23115] > 0 && Aura(caster, 23111) != null)
+            Give(caster, caster, 23107, 6, default, 3);
+    }
+
+    private f64 AttackRange(IActor owner, ActorSkill skill)
+    {
+        if ((skill.skillId / 1000 == 11 || skill.skillId / 1000 == 13) && Aura(owner, 20114) != null)
+            return skill.maxDistance + f64.Ratio(training[owner.actorId][20114], 2);
+
+        return skill.maxDistance;
     }
 
     /// <summary>Instance-local decisions owned by one autonomous actor.</summary>
@@ -481,6 +523,24 @@ public sealed partial class HomeVirtualWorld
         /// <summary>Only defenders patrol before combat. Invaders select their objective immediately.</summary>
         public BehaviorStatus Approach(f64 deltaTime)
         {
+            if (world.beastOwners.TryGetValue(owner.actorId, out var master))
+            {
+                if (world.monsterTargets.TryGetValue(master.actorId, out var victim)
+                    && Stat(victim, UnitProperty.Hp) > f64.Zero)
+                    return BehaviorStatus.Success;
+
+                entryRetry -= deltaTime;
+                if (world.InRadius(owner, master, 2))
+                    Stop();
+                else if (entryRetry <= f64.Zero)
+                {
+                    entryRetry = f64.Ratio(1, 2);
+                    world.navigation.TrySetDestination(owner.actorId, world.GetActorPosition(master.actorId));
+                }
+
+                return BehaviorStatus.Running;
+            }
+
             if (onDuty)
                 return Guard(deltaTime);
 
@@ -536,6 +596,11 @@ public sealed partial class HomeVirtualWorld
         /// <returns>The highest threat in sight or the default siege objective.</returns>
         private IActor GetPriorityTarget()
         {
+            var taunt = world.Aura(owner, 20207);
+            if (taunt != null && !world.IsLeader(owner) && world.TryFindActor(taunt.casterActorId, out var challenger)
+                && Stat(challenger, UnitProperty.Hp) > f64.Zero)
+                return challenger;
+
             if (hatred == null)
                 return world.GetInvasionTarget(owner);
 
@@ -562,6 +627,15 @@ public sealed partial class HomeVirtualWorld
                 }
             }
 
+            if (target != null && world.training.TryGetValue(target.actorId, out var rogue) && rogue[23207] > 0
+                && target.friends.Any(x => x is MasterActor && x != target && Stat(x, UnitProperty.Hp) > f64.Zero
+                    && world.InRadius(target, x, 8)) && world.Ready(rogue, 23207, 15 - 2 * rogue[23208]))
+            {
+                AddHatred(target, -highest * f64.Ratio(35, 100));
+
+                return GetPriorityTarget();
+            }
+
             return target ?? world.GetInvasionTarget(owner);
         }
 
@@ -571,6 +645,8 @@ public sealed partial class HomeVirtualWorld
         {
             world.monsterTargets.Remove(owner.actorId);
             var objective = activeAlarm ? attacker : GetPriorityTarget();
+            if (world.beastOwners.TryGetValue(owner.actorId, out var master))
+                world.monsterTargets.TryGetValue(master.actorId, out objective);
 
             var entries = owner == world.actor
                 ? ((HomeVirtualWorldConfigure)world.configure).skills.Values
@@ -589,6 +665,9 @@ public sealed partial class HomeVirtualWorld
                 if (!skill.autoCast || skill.targetMode == SkillTargetMode.Point
                     || !skill.isEnabled || skill.isPassive || skill.timeline == null
                     || skill.remainingCooldown > f64.Zero)
+                    continue;
+
+                if (entry.manaRate > f64.Zero && Stat(owner, UnitProperty.Mp) < world.ManaCost(owner, entry))
                     continue;
 
                 if (objective != null)
@@ -637,7 +716,9 @@ public sealed partial class HomeVirtualWorld
         {
             var target = world.GetSkillTarget(owner);
 
-            return target != null && Distance(target) <= selected.maxDistance * selected.maxDistance
+            var range = world.AttackRange(owner, selected);
+
+            return target != null && Distance(target) <= range * range
                 && Distance(target) >= selected.minDistance * selected.minDistance;
         }
 
@@ -734,6 +815,8 @@ public sealed partial class HomeVirtualWorld
                         return BehaviorStatus.Failure;
 
                     goal = cell;
+                    if (activeAlarm && target == attacker)
+                        world.BeginRescue(owner, target);
                 }
             }
 

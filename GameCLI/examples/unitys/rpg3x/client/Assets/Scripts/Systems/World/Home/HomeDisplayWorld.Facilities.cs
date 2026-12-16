@@ -47,17 +47,14 @@ public sealed partial class HomeDisplayWorld
     /// <summary>World-owned overlay instance parented under the Home HUD.</summary>
     private GameObject repairWidget;
 
-    /// <summary>Rectangular prompt for actions with longer captions.</summary>
-    private Button taskButton;
-
-    /// <summary>Text for task actions such as casting and production.</summary>
-    private Text taskLabel;
-
     /// <summary>Round repair action shared with destroyed buildings.</summary>
     private Button repairButton;
 
     /// <summary>Label showing the configured building and resource costs.</summary>
     private Text repairLabel;
+
+    /// <summary>Last action rendered on the shared facility button.</summary>
+    private string displayedAction;
 
     /// <summary>Facility currently represented by the button.</summary>
     private int repairTarget;
@@ -208,13 +205,15 @@ public sealed partial class HomeDisplayWorld
     /// <param name="facilityId">Nearby repair target, or zero to hide.</param>
     /// <param name="available">Whether a protocol request can be submitted.</param>
     /// <param name="camera">Current world camera.</param>
+    /// <param name="action">Task condition or current interaction stage.</param>
     /// <param name="caption">Optional task action replacing the repair label.</param>
-    public void ShowRepairPrompt(int facilityId, bool available, Camera camera, string caption = null)
+    public void ShowRepairPrompt(int facilityId, bool available, Camera camera, string action, string caption)
     {
         if (constructingFacility != 0 && !formationOpen)
         {
             facilityId = constructingFacility;
             caption = null;
+            action = "RepairFacility";
         }
 
         repairTarget = facilityId;
@@ -229,15 +228,12 @@ public sealed partial class HomeDisplayWorld
             {
                 repairWidget = UnityEngine.Object.Instantiate(repairWidgetTemplate, hud.transform, false);
                 repairWidget.name = "FacilityRepairWidget";
-                taskButton = repairWidget.transform.Find("RepairButton").GetComponent<Button>();
-                taskLabel = taskButton.GetComponentInChildren<Text>(true);
-                taskLabel.font = hud.GetComponentInChildren<Text>(true).font;
-                taskButton.onClick.AddListener(OnRepairClicked);
-
                 repairButton = repairWidget.transform.Find("RoundRepair").GetComponent<Button>();
-                repairLabel = repairButton.GetComponentInChildren<Text>(true);
-                repairLabel.font = taskLabel.font;
+                repairButton.gameObject.SetActive(true);
+                repairLabel = ActionLabel(repairButton);
+                repairLabel.font = hud.GetComponentInChildren<Text>(true).font;
                 repairButton.onClick.AddListener(OnRepairClicked);
+                displayedAction = null;
             }
 
             var facility = Config.Excel.facilityConfig[facilityId];
@@ -245,31 +241,74 @@ public sealed partial class HomeDisplayWorld
             var screen = camera.WorldToScreenPoint(new Vector3(bounds.center.x,
                 bounds.max.y + facility.RepairButtonHeight, bounds.center.z));
             repairWidget.SetActive(screen.z > 0f && state == DisplayWorldState.Running);
-            var button = caption == null ? repairButton : taskButton;
-            var label = caption == null ? repairLabel : taskLabel;
-            repairButton.gameObject.SetActive(caption == null);
-            taskButton.gameObject.SetActive(caption != null);
 
-            PositionFacilityButton(button, screen, caption == null ? repairOffsetY : 0f);
+            if (displayedAction != action)
+            {
+                ShowActionIcon(repairButton, action);
+                displayedAction = action;
+            }
+
+            PositionFacilityButton(repairButton, screen, repairOffsetY);
             if (constructingFacility != 0)
             {
                 var repair = facilityRepairs[constructingFacility];
-                ShowRepairCountdown(button, repair.remaining, repair.remaining / repair.duration);
+                ShowRepairCountdown(repairButton, repair.remaining, repair.remaining / repair.duration);
 
                 return;
             }
 
-            button.interactable = available;
-            label.text = caption ?? "修复";
+            repairButton.interactable = available;
+            repairLabel.text = caption ?? "修复";
 
             var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
             var task = master.tasks.GetCurrentTask();
             if (task != null && master.tasks.GetStatus(task.taskId) == TaskStatus.Active)
             {
                 foreach (var cost in TaskParameters.Read(task.taskId).costs)
-                    label.text += "\n" + CommonText.Get(cost.id) + " " + cost.number;
+                    repairLabel.text += "\n" + CommonText.Get(cost.id) + " " + cost.number;
             }
         }
+    }
+
+    /// <summary>Bind the current activity to its cell in the three-column facility atlas.</summary>
+    /// <param name="button">Shared circular action template.</param>
+    /// <param name="action">Task condition or presentation stage, independent of localized text.</param>
+    private static void ShowActionIcon(Button button, string action)
+    {
+        int cell = action switch
+        {
+            "Clear" => 0,
+            "RescueHero" => 1,
+            "ReceiveFreeHero" or "RecruitWorker" or "Companion" => 2,
+            "PurchaseItem" => 3,
+            "ProduceItem" or "UnlockFacility" => 4,
+            "TreatHero" => 5,
+            "Expedition" => 6,
+            "UseFood" => 7,
+            "CallGryphon" => 8,
+            _ => -1
+        };
+
+        var root = button.transform;
+        root.Find("Icon").gameObject.SetActive(action == "RepairFacility");
+        root.Find("StaffIcon").gameObject.SetActive(action == "SwitchStaff");
+        root.Find("HailIcon").gameObject.SetActive(action == "CastHail");
+        var glyph = root.Find("ActionIcon").GetComponent<Text>();
+        glyph.gameObject.SetActive(cell < 0 && action != "RepairFacility" && action != "SwitchStaff" && action != "CastHail");
+        glyph.text = action == "Dismiss" ? "×" : "»";
+
+        var icon = root.Find("ActivityIcon").GetComponent<RawImage>();
+        icon.gameObject.SetActive(cell >= 0);
+        if (cell >= 0)
+            icon.uvRect = new Rect(cell % 3 / 3f, (2 - cell / 3) / 3f, 1f / 3f, 1f / 3f);
+    }
+
+    /// <summary>Resolve the caption independently of the action glyph.</summary>
+    /// <param name="button">Round facility action.</param>
+    /// <returns>Caption below the icon.</returns>
+    private static Text ActionLabel(Button button)
+    {
+        return button.transform.Find("RepairLabel").GetComponent<Text>();
     }
 
     /// <summary>Drain the green radial mask while keeping the hammer visible.</summary>
@@ -282,7 +321,7 @@ public sealed partial class HomeDisplayWorld
         var mask = button.transform.Find("RepairMask").GetComponent<Image>();
         mask.enabled = true;
         mask.fillAmount = fraction;
-        button.GetComponentInChildren<Text>(true).text = Mathf.Max(1, Mathf.CeilToInt(remaining)) + "s";
+        ActionLabel(button).text = Mathf.Max(1, Mathf.CeilToInt(remaining)) + "s";
     }
 
     /// <summary>Preload NPCs before Home becomes interactive and bind their authored locations.</summary>

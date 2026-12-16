@@ -1,161 +1,182 @@
 using System.Collections.Generic;
 using Config;
-using Newtonsoft.Json;
+using Oathx.Entity;
 using Oathx.Widget;
+using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>Original four-column talent tree for the selected roster entry.</summary>
-[Config("Assets/Data/Widgets/Talent/UITalent.prefab", WidgetLayer.dialog, cacheWidget: false)]
+/// <summary>One hero's three specializations share the same point budget.</summary>
+[Config("Assets/Data/Widgets/Talent/UITalent.prefab", WidgetLayer.topmost, cacheWidget: false)]
 public sealed class UITalent : UIWidget<VMTalent>
 {
-    /// <summary>One-based configuration positions stored in numerical order.</summary>
-    public UITalentSlot[] slots;
+    [SerializeField]
+    private HeroBook book;
 
-    /// <summary>Original reset label.</summary>
-    public Text resetLabel;
+    [SerializeField]
+    private Button[] tabs;
 
-    /// <summary>Original close label.</summary>
-    public Text closeLabel;
+    [SerializeField]
+    private Button[] cells;
 
-    /// <summary>Displayed hero snapshot.</summary>
+    [SerializeField]
+    private Sprite activeTab;
+
+    [SerializeField]
+    private Sprite normalTab;
+
+    [SerializeField]
+    private Texture2D[] sheets;
+
+    [SerializeField]
+    private Button reset;
+
     private HeroData hero;
-
-    /// <summary>Position to talent identity.</summary>
-    private Dictionary<int, int> tree;
-
-    /// <summary>Localized text from the original footer.</summary>
-    private string resetText;
-
-    /// <summary>Original return button label.</summary>
-    private string closeText;
-
-    /// <summary>Confirm a refund using the existing two buttons.</summary>
+    private Dictionary<int, int> slots;
+    private int branch;
+    private int selected;
     private bool confirming;
 
-    /// <summary>Build only the configured nodes and visual links.</summary>
-    /// <param name="entry">Selected hero.</param>
+    /// <summary>Open the first branch of an unlocked hero.</summary>
     public void Show(HeroEntity entry)
     {
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        book.Roster(master, entry.heroId, Show);
+        slots = entry.GetTalentSlots();
         hero = entry.Capture();
-        tree = entry.GetTalentSlots();
-        foreach (var slot in slots)
-            slot.gameObject.SetActive(false);
 
-        foreach (var pair in tree)
-        {
-            var slot = slots[pair.Key - 1];
-            slot.gameObject.SetActive(true);
-            slot.BindTalent(pair.Value, () => Learn(pair.Value));
-        }
-
-        var links = Excel.characterConfig[hero.configurationId].TalentLinks;
-        if (!string.IsNullOrEmpty(links))
-        {
-            foreach (var link in JsonConvert.DeserializeObject<int[][]>(links))
-                slots[link[0] - 1].Link(slots[link[1] - 1]);
-        }
-
-        Refresh(hero);
+        SelectBranch(0);
     }
 
-    /// <summary>Refresh every prerequisite after a server reply.</summary>
-    /// <param name="data">Committed hero snapshot.</param>
+    /// <summary>Ignore replies for another roster selection.</summary>
     public void Refresh(HeroData data)
     {
-        if (data.heroId != hero.heroId)
-            return;
-
-        hero = data;
-        foreach (var pair in tree)
-            slots[pair.Key - 1].Refresh(hero, pair.Value);
-
-        Confirm(false);
+        if (data.heroId == hero.heroId)
+        {
+            hero = data;
+            Draw();
+        }
     }
 
-    /// <summary>Explain a rejected request in the point label.</summary>
-    /// <param name="message">Localized feedback key.</param>
-    /// <param name="args">Formatting arguments.</param>
-    /// <returns>False because the action was not applied.</returns>
+    /// <summary>Show server errors until the next selection.</summary>
     public bool Feedback(int message, params object[] args)
     {
-        CancelInvoke(nameof(ShowPoints));
         vm.Points = CommonText.Get(message, args);
-
-        Invoke(nameof(ShowPoints), 2f);
 
         return false;
     }
 
-    /// <summary>Bind the original footer.</summary>
-    /// <returns>True when the action was accepted.</returns>
+    /// <summary>Use the existing request path for both allocation and reset.</summary>
     protected override bool Bind()
     {
-        resetText = resetLabel.text;
-        closeText = closeLabel.text;
-        vm.CloseClick = button => confirming ? Confirm(false) : Send(new ReqCloseTalent());
-        vm.ResetClick = button => confirming ? Submit(0, true) : Confirm(true);
+        vm.CloseClick = Send<ReqCloseTalent>;
+        vm.ResetClick = button => Confirm();
 
-        return true;
-    }
-
-    /// <summary>Preview the refundable points before sending a reset.</summary>
-    /// <param name="active">Whether to show refund confirmation.</param>
-    /// <returns>True when the action was accepted.</returns>
-    private bool Confirm(bool active)
-    {
-        if (active && TalentRules.Spent(hero) == 0)
-            return Feedback(Excel.TALENT_EMPTY);
-
-        CancelInvoke(nameof(ShowPoints));
-        confirming = active;
-        resetLabel.text = active ? CommonText.Get(Excel.TALENT_OK) : resetText;
-        closeLabel.text = active ? CommonText.Get(Excel.TALENT_BACK) : closeText;
-        if (active)
-            vm.Points = CommonText.Get(Excel.TALENT_CLEAR, TalentRules.Spent(hero));
-        else
-            ShowPoints();
-
-        return true;
-    }
-
-    /// <summary>Learn a single configured rank.</summary>
-    /// <param name="id">Configuration or persistent identity for the requested operation.</param>
-    private void Learn(int id)
-    {
-        if (confirming)
-            Confirm(false);
-
-        int error = TalentRules.Check(hero, id);
-        if (error == Excel.TALENT_LOCKED)
+        for (int i = 0; i < tabs.Length; i++)
         {
-            var group = Newtonsoft.Json.Linq.JArray.Parse(Excel.talentConfig[id].Condition);
-            var condition = group[1][0];
-            if ((int)condition[1] == (int)UnitProperty.Talent)
-            {
-                Feedback(Excel.TALENT_REQUIRE, (int)condition[3]);
-
-                return;
-            }
+            int index = i;
+            tabs[i].onClick.AddListener(() => SelectBranch(index));
         }
 
-        if (error == 0)
-            Submit(id, false);
-        else
-            Feedback(error);
+        for (int i = 0; i < cells.Length; i++)
+        {
+            int index = i;
+            cells[i].onClick.AddListener(() =>
+            {
+                selected = slots[branch * cells.Length + index + 1];
+                Draw();
+            });
+        }
+
+        return true;
     }
 
-    /// <summary>Send the intention without changing local ranks.</summary>
-    /// <param name="id">Configuration or persistent identity for the requested operation.</param>
-    /// <param name="reset">Whether to refund all ranks.</param>
-    /// <returns>True when the action was accepted.</returns>
-    private bool Submit(int id, bool reset)
+    /// <summary>Branch slots use the original four by seven layout.</summary>
+    private void SelectBranch(int index)
     {
-        return Send(new ReqAllocateTalent { heroId = hero.heroId, talentId = id, reset = reset });
+        branch = index;
+        selected = slots[branch * cells.Length + 1];
+
+        Draw();
     }
 
-    /// <summary>Restore the point balance.</summary>
-    private void ShowPoints()
+    /// <summary>Render ranks, local requirements and the next effect from the same snapshot.</summary>
+    private void Draw()
     {
-        vm.Points = CommonText.Get(Excel.TALENT_POINTS, TalentRules.Remaining(hero));
+        confirming = false;
+        int spent = TalentRules.Spent(hero);
+        int balance = TalentRules.Remaining(hero);
+        vm.Points = CommonText.Get(Excel.BOOK_POINTS, balance, spent + balance);
+        reset.interactable = spent > 0;
+        reset.GetComponentInChildren<Text>().text = CommonText.Get(Excel.BOOK_RESET);
+
+        for (int i = 0; i < tabs.Length; i++)
+        {
+            int first = slots[i * cells.Length + 1];
+            var name = CommonText.Get(TalentRules.Rule(first)[3]);
+            tabs[i].image.sprite = i == branch ? activeTab : normalTab;
+            tabs[i].GetComponentInChildren<Text>().text = name + " " + TalentRules.Invested(hero, i);
+        }
+
+        foreach (var cell in cells)
+            cell.gameObject.SetActive(false);
+
+        foreach (var pair in slots)
+        {
+            int index = pair.Key - 1 - branch * cells.Length;
+            if (index < 0 || index >= cells.Length)
+                continue;
+
+            var button = cells[index];
+            int id = pair.Value;
+            var config = Excel.talentConfig[id];
+            int tile = TalentRules.Rule(id)[4];
+            var icon = button.transform.Find("Icon").GetComponent<RawImage>();
+
+            button.gameObject.SetActive(true);
+            button.image.color = id == selected ? new Color32(255, 184, 38, 255) : new Color32(117, 76, 41, 255);
+            icon.texture = System.Array.Find(sheets, value => value.name == config.Icon);
+            icon.uvRect = new Rect((tile % 5 + .04f) / 5, (8 - tile / 5 + .04f) / 9, .92f / 5, .92f / 9);
+            icon.color = TalentRules.Unlocked(hero, id) ? Color.white : Color.gray;
+            button.transform.Find("Name").GetComponent<Text>().text = CommonText.Get(config.Name);
+            button.transform.Find("Rank/Text").GetComponent<Text>().text = hero.talents[id] + "/" + TalentRules.Limit(id);
+        }
+
+        int rank = hero.talents[selected];
+        int max = TalentRules.Limit(selected);
+        var node = Excel.talentConfig[selected];
+        var attr = Excel.talentAttrConfig[node.AttrId * 100 + Mathf.Min(rank + 1, max)];
+        string message = TalentRules.Requirement(hero, selected);
+        int error = TalentRules.Check(hero, selected);
+        int label = rank == max ? Excel.BOOK_FULL : rank == 0 ? Excel.BOOK_LEARN : Excel.BOOK_UP;
+
+        book.Describe(Excel.BOOK_TALENT, CommonText.Get(node.Name), CommonText.Get(Excel.BOOK_LEVEL, rank, max),
+            CommonText.Get(rank == max ? Excel.BOOK_NOW : Excel.BOOK_NEXT, CommonText.GetConfigured(attr.Prompt)),
+            message ?? (error == 0 ? CommonText.Get(Excel.BOOK_COST, TalentRules.cost) : CommonText.Get(error)),
+            label, error == 0 ? () => Submit(false) : null);
+    }
+
+    /// <summary>Require a second explicit action before refunding all branches.</summary>
+    private bool Confirm()
+    {
+        if (confirming)
+            return Submit(true);
+
+        confirming = true;
+        reset.GetComponentInChildren<Text>().text = CommonText.Get(Excel.BOOK_CONFIRM);
+        book.Describe(Excel.BOOK_TALENT, CommonText.Get(Excel.BOOK_RESET), string.Empty,
+            CommonText.Get(Excel.BOOK_REFUND, TalentRules.Spent(hero)), string.Empty, Excel.BOOK_CANCEL, Draw);
+
+        return true;
+    }
+
+    /// <summary>Send the selected rank or the full refund request.</summary>
+    private bool Submit(bool refund)
+    {
+        return Send(new ReqAllocateTalent
+        {
+            heroId = hero.heroId,
+            talentId = refund ? 0 : selected,
+            reset = refund
+        });
     }
 }

@@ -360,6 +360,8 @@ public sealed partial class HomeWorld
         var task = master.tasks.GetCurrentTask();
         int facilityId = 0;
         string caption = null;
+        string action = "RepairFacility";
+
         if (activity != null)
         {
             if (IsNearFacility(Config.Excel.facilityConfig[activity.facilityId]))
@@ -367,6 +369,7 @@ public sealed partial class HomeWorld
 
             bool clearing = activity.clearSeconds > 0
                 && (activeTaskId == 0 || workTime < f64.FromInt(activity.clearSeconds));
+            action = clearing ? "Clear" : Config.Excel.taskConfig[task.taskId].Condition;
             caption = CommonText.GetConfigured(clearing ? activity.clearCaption : activity.caption);
             if (activeTaskId != 0)
             {
@@ -382,13 +385,16 @@ public sealed partial class HomeWorld
                 facilityId = facility.ID;
 
             if (Config.Excel.taskConfig[task.taskId].Condition == "ExtinguishFire")
-                caption = CommonText.Get(GetWeaponCondition() == Oathx.Battle.SkillCastCondition.Staff
-                    ? Config.Excel.FIRE_CAST : Config.Excel.FIRE_SWITCH_STAFF);
+            {
+                bool ready = GetWeaponCondition() == SkillCastCondition.Staff;
+                action = ready ? "CastHail" : "SwitchStaff";
+                caption = CommonText.Get(ready ? Config.Excel.FIRE_CAST : Config.Excel.FIRE_SWITCH_STAFF);
+            }
         }
 
         presentation?.ShowRepairPrompt(presentation.formationOpen ? 0 : facilityId,
             requestedRepair == 0 && weaponLoading == null && activeTaskId == 0
-            && logic.actor.currentSkillExecution == null, cameraView, caption);
+            && logic.actor.currentSkillExecution == null, cameraView, action, caption);
     }
 
     /// <summary>Check the current logical position against the configured interaction radius.</summary>
