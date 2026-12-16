@@ -20,6 +20,9 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Visible rescue site, or zero after treatment.</summary>
     private int rescueSite;
 
+    /// <summary>Pose to restore when a rescue continues after sunrise.</summary>
+    private bool patientRescued;
+
     /// <summary>Temporary wooden obstruction owned by the current site.</summary>
     private GameObject rescueDebris;
 
@@ -50,10 +53,9 @@ public sealed partial class HomeDisplayWorld
 
         var patient = patients[facilityId];
         patient.transform.gameObject.SetActive(true);
-        patient.SetAnimationBool(ActorAnimationNames.dead, !rescued);
-        patient.SetAnimationBool("stun", rescued);
-        patient.Play(rescued ? "Stun" : ActorAnimationNames.deadState);
-        patient.EnableAnimator(state == DisplayWorldState.Running);
+        patientRescued = rescued;
+        if (daytimeNpcs.activeSelf)
+            ApplyPatientPose();
 
         if (!cleared && !rescued)
         {
@@ -62,6 +64,16 @@ public sealed partial class HomeDisplayWorld
 
             rescueDebris.transform.position = patient.transform.position;
         }
+    }
+
+    /// <summary>Apply the current rescue stage to the visible patient.</summary>
+    private void ApplyPatientPose()
+    {
+        var patient = patients[rescueSite];
+        patient.SetAnimationBool(ActorAnimationNames.dead, !patientRescued);
+        patient.SetAnimationBool("stun", patientRescued);
+        patient.Play(patientRescued ? "Stun" : ActorAnimationNames.deadState);
+        patient.EnableAnimator(state == DisplayWorldState.Running);
     }
 
     /// <summary>Load the unarmed appearance supplied by each rescue recruitment task.</summary>
@@ -81,7 +93,7 @@ public sealed partial class HomeDisplayWorld
             appearance.overrideController = Config.Excel.characterConfig[recruit.heroConfigId].OverrideController;
             appearance.armed = false;
             appearance.dissolve = null;
-            yield return ActorShapeFactory.LoadAsync(appearance, root.transform, shape =>
+            yield return ActorShapeFactory.LoadAsync(appearance, daytimeNpcs.transform, shape =>
             {
                 if (state != DisplayWorldState.Loading)
                     return false;

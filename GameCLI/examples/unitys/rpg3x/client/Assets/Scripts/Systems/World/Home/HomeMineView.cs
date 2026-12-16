@@ -65,9 +65,14 @@ public sealed class HomeMineView : MonoBehaviour
     }
 
     /// <summary>Play the work clips without driving simulation from the animator.</summary>
-    public void Present(HomeMiner.Sample miner, float interpolation, float deltaTime)
+    /// <param name="miner">Latest simulation sample.</param>
+    /// <param name="interpolation">Progress between movement samples.</param>
+    /// <param name="deltaTime">Elapsed presentation time.</param>
+    /// <param name="resting">Hide the worker and ore in transit during the night.</param>
+    public void Present(HomeMiner.Sample miner, float interpolation, float deltaTime, bool resting)
     {
-        if (action != miner.phase)
+        var phase = resting ? HomeMiner.Phase.Hidden : miner.phase;
+        if (action != phase)
         {
             if (cargo.transform.parent == transform)
             {
@@ -77,7 +82,7 @@ public sealed class HomeMineView : MonoBehaviour
                 cargo.transform.localScale = packScale;
             }
 
-            action = miner.phase;
+            action = phase;
             worker.gameObject.SetActive(action != HomeMiner.Phase.Hidden);
             cargo.SetActive(action == HomeMiner.Phase.Carry || action == HomeMiner.Phase.Unload);
 

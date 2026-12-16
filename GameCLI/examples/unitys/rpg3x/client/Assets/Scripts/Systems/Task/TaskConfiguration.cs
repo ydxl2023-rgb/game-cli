@@ -53,6 +53,25 @@ public sealed class TaskParameters
     public int duration
     { get; set; }
 
+    /// <summary>Active work seconds per delivery.</summary>
+    public int productionSeconds
+    { get; set; }
+
+    /// <summary>Currency and quantity per delivery.</summary>
+    public TaskResource output
+    { get; set; }
+
+    /// <summary>Find the recruitment task assigned to a facility function.</summary>
+    /// <param name="function">Configured facility function.</param>
+    /// <returns>Recruitment identity and work parameters.</returns>
+    public static (int id, TaskParameters job) Worker(string function)
+    {
+        return Config.Excel.taskChapterConfig.Values.SelectMany(chapter => chapter.TaskIDs)
+            .Where(id => Config.Excel.taskConfig[id].Condition == "RecruitWorker")
+            .Select(id => (id, job: Read(id)))
+            .Single(value => Config.Excel.facilityConfig[value.job.facilityId].Function == function);
+    }
+
     /// <summary>Action button caption.</summary>
     public string caption
     { get; set; }

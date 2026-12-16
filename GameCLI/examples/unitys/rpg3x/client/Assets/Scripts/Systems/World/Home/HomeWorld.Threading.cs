@@ -1,5 +1,6 @@
 using System;
 using Oathx.Battle;
+using Oathx.Widget;
 using Oathx.Battle.Maths;
 
 /// <summary>Host integration at fixed step boundaries.</summary>
@@ -74,6 +75,14 @@ public sealed partial class HomeWorld
 
         if (loadedWeapon != null)
             OnWeaponFrame();
+
+        if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud))
+        {
+            int enemyId = 0;
+            var target = departure == null ? null : world.GetOpponent(presentation.recentOpponent, out enemyId);
+
+            hud.ShowCombat(world.actor, target, weaponPreviews[weaponIndex].skillCharacterId, enemyId);
+        }
 
         var repairs = world.buildingRepairs;
         for (int i = 0; i < repairs.Count; i++)

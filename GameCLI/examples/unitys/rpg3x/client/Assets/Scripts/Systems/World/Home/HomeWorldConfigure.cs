@@ -5,6 +5,24 @@ using Oathx.Battle;
 /// </summary>
 public sealed class HomeWorldConfigure : WorldConfigure
 {
+    /// <summary>Healing distance in Unity units from the authored spring.</summary>
+    public double springRadius { get; set; }
+
+    /// <summary>Shared village patrol speed in Unity units per second.</summary>
+    public double walkSpeed { get; set; }
+
+    /// <summary>Maximum health recovered per second, in percent.</summary>
+    public int springHealPercent { get; set; }
+
+    /// <summary>Retreat strictly below this percentage.</summary>
+    public int springRetreatPercent { get; set; }
+
+    /// <summary>Resume combat or patrol at this percentage.</summary>
+    public int springResumePercent { get; set; }
+
+    /// <summary>Percentage of maximum health restored to recruited heroes on revival.</summary>
+    public int heroRevivePercent { get; set; }
+
     /// <summary>Real minutes consumed by one full game day.</summary>
     public double realMinutesPerDay
     { get; set; }

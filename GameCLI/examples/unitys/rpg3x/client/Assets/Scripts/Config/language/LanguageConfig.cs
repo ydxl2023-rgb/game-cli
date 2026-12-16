@@ -147,6 +147,11 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext2320 = 1789045257;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-1019-Context-24-2-0
+        /// 村长 ID {0}
+        /// </summary>
+        public const int LGCommonTextContext2420 = 1750491457;
+        /// <summary>
         /// LG-CommonTextConfig-CommonText-1020-Context-25-2-0
         /// 等级 {0}/{1}
         /// </summary>
@@ -332,6 +337,1381 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext6320 = 874126734;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-79000-Context-64-2-0
+        /// 英雄技能
+        /// </summary>
+        public const int LGCommonTextContext6420 = 1901364898;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79001-Context-65-2-0
+        /// 英雄天赋
+        /// </summary>
+        public const int LGCommonTextContext6520 = 1324927164;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79002-Context-66-2-0
+        /// 已学 {0} / {1}
+        /// </summary>
+        public const int LGCommonTextContext6620 = 973180602;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79003-Context-67-2-0
+        /// {0} · {1} 级
+        /// </summary>
+        public const int LGCommonTextContext6720 = 1457227248;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79004-Context-68-2-0
+        /// 冷却 {0} 秒　·　{1}
+        /// </summary>
+        public const int LGCommonTextContext6820 = 2052433906;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79005-Context-69-2-0
+        /// 距离 {0} 米
+        /// </summary>
+        public const int LGCommonTextContext6920 = 1381574012;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79006-Context-70-2-0
+        /// 自身
+        /// </summary>
+        public const int LGCommonTextContext7020 = 721448665;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79008-Context-72-2-0
+        /// 可学习
+        /// </summary>
+        public const int LGCommonTextContext7220 = 515188001;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79009-Context-73-2-0
+        /// 学习技能
+        /// </summary>
+        public const int LGCommonTextContext7320 = 1309349291;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79010-Context-74-2-0
+        /// 等级 {0} / {1}
+        /// </summary>
+        public const int LGCommonTextContext7420 = 313362316;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79011-Context-75-2-0
+        /// 施放需要法杖
+        /// </summary>
+        public const int LGCommonTextContext7520 = 1663723998;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79012-Context-76-2-0
+        /// 技能学习不消耗天赋点
+        /// </summary>
+        public const int LGCommonTextContext7620 = 1868354204;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79013-Context-77-2-0
+        /// 剩余天赋点　{0} / {1}
+        /// </summary>
+        public const int LGCommonTextContext7720 = 1906967650;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79014-Context-78-2-0
+        /// 重置三系
+        /// </summary>
+        public const int LGCommonTextContext7820 = 1344559532;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79015-Context-79-2-0
+        /// 学习天赋
+        /// </summary>
+        public const int LGCommonTextContext7920 = 1893491590;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79016-Context-80-2-0
+        /// 提升等级
+        /// </summary>
+        public const int LGCommonTextContext8020 = 790145377;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79017-Context-81-2-0
+        /// 已满级
+        /// </summary>
+        public const int LGCommonTextContext8120 = 484297343;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79018-Context-82-2-0
+        /// 需要先学习{0}
+        /// </summary>
+        public const int LGCommonTextContext8220 = 906573273;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79019-Context-83-2-0
+        /// 本系前几层需投入 {0} 点
+        /// </summary>
+        public const int LGCommonTextContext8320 = 553572091;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79020-Context-84-2-0
+        /// 消耗 {0} 点天赋点
+        /// </summary>
+        public const int LGCommonTextContext8420 = 1509342386;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79021-Context-85-2-0
+        /// 下一级　{0}
+        /// </summary>
+        public const int LGCommonTextContext8520 = 1511466852;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79022-Context-86-2-0
+        /// 当前　{0}
+        /// </summary>
+        public const int LGCommonTextContext8620 = 1646673002;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79024-Context-88-2-0
+        /// 取消
+        /// </summary>
+        public const int LGCommonTextContext8820 = 672179546;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79025-Context-89-2-0
+        /// 10 级开放天赋
+        /// </summary>
+        public const int LGCommonTextContext8920 = 906367948;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79026-Context-90-2-0
+        /// 已达上限
+        /// </summary>
+        public const int LGCommonTextContext9020 = 1207021937;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79027-Context-91-2-0
+        /// 重置后返还 {0} 点，保留普通技能。
+        /// </summary>
+        public const int LGCommonTextContext9120 = 1324433663;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79100-Context-92-2-0
+        /// 战士
+        /// </summary>
+        public const int LGCommonTextContext9220 = 1360382126;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79110-Context-93-2-0
+        /// 武器
+        /// </summary>
+        public const int LGCommonTextContext9320 = 902994138;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80000-Context-94-2-0
+        /// 锋刃
+        /// </summary>
+        public const int LGCommonTextContext9420 = 494807013;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80001-Context-95-2-0
+        /// 撕裂
+        /// </summary>
+        public const int LGCommonTextContext9520 = 1676799531;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80002-Context-96-2-0
+        /// 长驱
+        /// </summary>
+        public const int LGCommonTextContext9620 = 1520309177;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80003-Context-97-2-0
+        /// 熟练
+        /// </summary>
+        public const int LGCommonTextContext9720 = 949092955;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80004-Context-98-2-0
+        /// 踏阵
+        /// </summary>
+        public const int LGCommonTextContext9820 = 1963738245;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80005-Context-99-2-0
+        /// 锐意
+        /// </summary>
+        public const int LGCommonTextContext9920 = 372759859;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80006-Context-100-2-0
+        /// 破甲击
+        /// </summary>
+        public const int LGCommonTextContext10020 = 1372138145;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80007-Context-101-2-0
+        /// 裂隙
+        /// </summary>
+        public const int LGCommonTextContext10120 = 1425097657;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80008-Context-102-2-0
+        /// 乘隙
+        /// </summary>
+        public const int LGCommonTextContext10220 = 83041961;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80009-Context-103-2-0
+        /// 放血
+        /// </summary>
+        public const int LGCommonTextContext10320 = 1585464889;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80010-Context-104-2-0
+        /// 横扫追击
+        /// </summary>
+        public const int LGCommonTextContext10420 = 1023497174;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80011-Context-105-2-0
+        /// 余震
+        /// </summary>
+        public const int LGCommonTextContext10520 = 1594741886;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80012-Context-106-2-0
+        /// 处决
+        /// </summary>
+        public const int LGCommonTextContext10620 = 991561562;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80013-Context-107-2-0
+        /// 追击
+        /// </summary>
+        public const int LGCommonTextContext10720 = 988068618;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80014-Context-108-2-0
+        /// 断阵重击
+        /// </summary>
+        public const int LGCommonTextContext10820 = 2087660774;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79111-Context-109-2-0
+        /// 狂怒
+        /// </summary>
+        public const int LGCommonTextContext10920 = 802832245;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80015-Context-110-2-0
+        /// 凶猛
+        /// </summary>
+        public const int LGCommonTextContext11020 = 118673484;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80016-Context-111-2-0
+        /// 热血
+        /// </summary>
+        public const int LGCommonTextContext11120 = 385887862;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80017-Context-112-2-0
+        /// 疾奔
+        /// </summary>
+        public const int LGCommonTextContext11220 = 940785004;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80018-Context-113-2-0
+        /// 重拳
+        /// </summary>
+        public const int LGCommonTextContext11320 = 803782242;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80019-Context-114-2-0
+        /// 止痛
+        /// </summary>
+        public const int LGCommonTextContext11420 = 874386148;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80020-Context-115-2-0
+        /// 双击
+        /// </summary>
+        public const int LGCommonTextContext11520 = 1555782175;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80021-Context-116-2-0
+        /// 狂热
+        /// </summary>
+        public const int LGCommonTextContext11620 = 672887993;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80022-Context-117-2-0
+        /// 持久
+        /// </summary>
+        public const int LGCommonTextContext11720 = 1714194703;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80023-Context-118-2-0
+        /// 血性
+        /// </summary>
+        public const int LGCommonTextContext11820 = 180645597;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80024-Context-119-2-0
+        /// 震慑
+        /// </summary>
+        public const int LGCommonTextContext11920 = 826761959;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80025-Context-120-2-0
+        /// 饮血
+        /// </summary>
+        public const int LGCommonTextContext12020 = 1256624996;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80026-Context-121-2-0
+        /// 饥渴
+        /// </summary>
+        public const int LGCommonTextContext12120 = 334561594;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80027-Context-122-2-0
+        /// 失控
+        /// </summary>
+        public const int LGCommonTextContext12220 = 1868670296;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80028-Context-123-2-0
+        /// 追猎
+        /// </summary>
+        public const int LGCommonTextContext12320 = 1033906410;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80029-Context-124-2-0
+        /// 血战到底
+        /// </summary>
+        public const int LGCommonTextContext12420 = 1158167692;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79112-Context-125-2-0
+        /// 防护
+        /// </summary>
+        public const int LGCommonTextContext12520 = 483483418;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80030-Context-126-2-0
+        /// 盾牌专精
+        /// </summary>
+        public const int LGCommonTextContext12620 = 1773043252;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80031-Context-127-2-0
+        /// 坚甲
+        /// </summary>
+        public const int LGCommonTextContext12720 = 853778048;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80032-Context-128-2-0
+        /// 稳步
+        /// </summary>
+        public const int LGCommonTextContext12820 = 1227170484;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80033-Context-129-2-0
+        /// 预知
+        /// </summary>
+        public const int LGCommonTextContext12920 = 486744424;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80034-Context-130-2-0
+        /// 守卫
+        /// </summary>
+        public const int LGCommonTextContext13020 = 1420580711;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80035-Context-131-2-0
+        /// 威慑
+        /// </summary>
+        public const int LGCommonTextContext13120 = 603414031;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80036-Context-132-2-0
+        /// 迎敌嘲讽
+        /// </summary>
+        public const int LGCommonTextContext13220 = 1191386511;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80037-Context-133-2-0
+        /// 喝令
+        /// </summary>
+        public const int LGCommonTextContext13320 = 191615687;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80038-Context-134-2-0
+        /// 盾缘
+        /// </summary>
+        public const int LGCommonTextContext13420 = 1573031223;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80039-Context-135-2-0
+        /// 厚甲
+        /// </summary>
+        public const int LGCommonTextContext13520 = 993743583;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80040-Context-136-2-0
+        /// 盾墙
+        /// </summary>
+        public const int LGCommonTextContext13620 = 1546504082;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80041-Context-137-2-0
+        /// 坚壁
+        /// </summary>
+        public const int LGCommonTextContext13720 = 1838156522;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80042-Context-138-2-0
+        /// 卫城
+        /// </summary>
+        public const int LGCommonTextContext13820 = 739373102;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80043-Context-139-2-0
+        /// 守护本能
+        /// </summary>
+        public const int LGCommonTextContext13920 = 1701175110;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80044-Context-140-2-0
+        /// 不破防线
+        /// </summary>
+        public const int LGCommonTextContext14020 = 1310271207;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79101-Context-141-2-0
+        /// 法师
+        /// </summary>
+        public const int LGCommonTextContext14120 = 204630912;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79113-Context-142-2-0
+        /// 奥术
+        /// </summary>
+        public const int LGCommonTextContext14220 = 1370023458;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80045-Context-143-2-0
+        /// 奥术智慧
+        /// </summary>
+        public const int LGCommonTextContext14320 = 1010819517;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80046-Context-144-2-0
+        /// 冥思
+        /// </summary>
+        public const int LGCommonTextContext14420 = 289683133;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80047-Context-145-2-0
+        /// 精准施法
+        /// </summary>
+        public const int LGCommonTextContext14520 = 152426229;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80048-Context-146-2-0
+        /// 节能施法
+        /// </summary>
+        public const int LGCommonTextContext14620 = 1890408813;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80049-Context-147-2-0
+        /// 折跃
+        /// </summary>
+        public const int LGCommonTextContext14720 = 1299930005;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80050-Context-148-2-0
+        /// 凝神
+        /// </summary>
+        public const int LGCommonTextContext14820 = 1306601226;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80051-Context-149-2-0
+        /// 法力回响
+        /// </summary>
+        public const int LGCommonTextContext14920 = 1184163458;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80052-Context-150-2-0
+        /// 蓄势
+        /// </summary>
+        public const int LGCommonTextContext15020 = 1803823125;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80053-Context-151-2-0
+        /// 魔力屏障
+        /// </summary>
+        public const int LGCommonTextContext15120 = 1778269985;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80054-Context-152-2-0
+        /// 聚能
+        /// </summary>
+        public const int LGCommonTextContext15220 = 1228704929;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80055-Context-153-2-0
+        /// 奥术复写
+        /// </summary>
+        public const int LGCommonTextContext15320 = 1671156893;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80056-Context-154-2-0
+        /// 深印
+        /// </summary>
+        public const int LGCommonTextContext15420 = 1019022973;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80057-Context-155-2-0
+        /// 充能
+        /// </summary>
+        public const int LGCommonTextContext15520 = 689815313;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80058-Context-156-2-0
+        /// 灵巧咏唱
+        /// </summary>
+        public const int LGCommonTextContext15620 = 917132225;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80059-Context-157-2-0
+        /// 时序涌动
+        /// </summary>
+        public const int LGCommonTextContext15720 = 1704647685;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79114-Context-158-2-0
+        /// 火焰
+        /// </summary>
+        public const int LGCommonTextContext15820 = 1226634840;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80060-Context-159-2-0
+        /// 炽热
+        /// </summary>
+        public const int LGCommonTextContext15920 = 326818619;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80061-Context-160-2-0
+        /// 火花
+        /// </summary>
+        public const int LGCommonTextContext16020 = 1078673384;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80062-Context-161-2-0
+        /// 余温
+        /// </summary>
+        public const int LGCommonTextContext16120 = 1183781446;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80063-Context-162-2-0
+        /// 焦土
+        /// </summary>
+        public const int LGCommonTextContext16220 = 1025659292;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80064-Context-163-2-0
+        /// 热浪
+        /// </summary>
+        public const int LGCommonTextContext16320 = 2005247646;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80065-Context-164-2-0
+        /// 烈焰亲和
+        /// </summary>
+        public const int LGCommonTextContext16420 = 1223433720;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80066-Context-165-2-0
+        /// 引燃
+        /// </summary>
+        public const int LGCommonTextContext16520 = 957760726;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80067-Context-166-2-0
+        /// 添柴
+        /// </summary>
+        public const int LGCommonTextContext16620 = 1545109060;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80068-Context-167-2-0
+        /// 熔解
+        /// </summary>
+        public const int LGCommonTextContext16720 = 1968312686;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80069-Context-168-2-0
+        /// 灼痛
+        /// </summary>
+        public const int LGCommonTextContext16820 = 1441775816;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80070-Context-169-2-0
+        /// 火种
+        /// </summary>
+        public const int LGCommonTextContext16920 = 2099179649;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80071-Context-170-2-0
+        /// 风助火势
+        /// </summary>
+        public const int LGCommonTextContext17020 = 443751568;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80072-Context-171-2-0
+        /// 流星
+        /// </summary>
+        public const int LGCommonTextContext17120 = 2083067654;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80073-Context-172-2-0
+        /// 爆燃
+        /// </summary>
+        public const int LGCommonTextContext17220 = 332326704;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80074-Context-173-2-0
+        /// 红莲天坠
+        /// </summary>
+        public const int LGCommonTextContext17320 = 870058250;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79115-Context-174-2-0
+        /// 冰霜
+        /// </summary>
+        public const int LGCommonTextContext17420 = 1815798801;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80075-Context-175-2-0
+        /// 冰晶
+        /// </summary>
+        public const int LGCommonTextContext17520 = 1922771715;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80076-Context-176-2-0
+        /// 寒甲
+        /// </summary>
+        public const int LGCommonTextContext17620 = 1040422059;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80077-Context-177-2-0
+        /// 冷静
+        /// </summary>
+        public const int LGCommonTextContext17720 = 1558023811;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80078-Context-178-2-0
+        /// 寒意
+        /// </summary>
+        public const int LGCommonTextContext17820 = 1836037739;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80079-Context-179-2-0
+        /// 冰步
+        /// </summary>
+        public const int LGCommonTextContext17920 = 1650792107;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80080-Context-180-2-0
+        /// 霜刃
+        /// </summary>
+        public const int LGCommonTextContext18020 = 1767737587;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80081-Context-181-2-0
+        /// 寒潮
+        /// </summary>
+        public const int LGCommonTextContext18120 = 1917438259;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80082-Context-182-2-0
+        /// 长冬
+        /// </summary>
+        public const int LGCommonTextContext18220 = 1781492927;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80083-Context-183-2-0
+        /// 碎冰
+        /// </summary>
+        public const int LGCommonTextContext18320 = 695744119;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80084-Context-184-2-0
+        /// 冻土
+        /// </summary>
+        public const int LGCommonTextContext18420 = 754917987;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80085-Context-185-2-0
+        /// 冰缚
+        /// </summary>
+        public const int LGCommonTextContext18520 = 1454334323;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80086-Context-186-2-0
+        /// 寒锁
+        /// </summary>
+        public const int LGCommonTextContext18620 = 1929948983;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80087-Context-187-2-0
+        /// 雪崩
+        /// </summary>
+        public const int LGCommonTextContext18720 = 2075089167;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80088-Context-188-2-0
+        /// 冰盾
+        /// </summary>
+        public const int LGCommonTextContext18820 = 735702163;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80089-Context-189-2-0
+        /// 极寒领域
+        /// </summary>
+        public const int LGCommonTextContext18920 = 2067181299;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79102-Context-190-2-0
+        /// 牧师
+        /// </summary>
+        public const int LGCommonTextContext19020 = 2058009971;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79116-Context-191-2-0
+        /// 戒律
+        /// </summary>
+        public const int LGCommonTextContext19120 = 594947029;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80090-Context-192-2-0
+        /// 坚定
+        /// </summary>
+        public const int LGCommonTextContext19220 = 90325141;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80091-Context-193-2-0
+        /// 专注
+        /// </summary>
+        public const int LGCommonTextContext19320 = 615510545;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80092-Context-194-2-0
+        /// 韧性
+        /// </summary>
+        public const int LGCommonTextContext19420 = 163470505;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80093-Context-195-2-0
+        /// 坚心
+        /// </summary>
+        public const int LGCommonTextContext19520 = 2045729829;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80094-Context-196-2-0
+        /// 灵感
+        /// </summary>
+        public const int LGCommonTextContext19620 = 1103941485;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80095-Context-197-2-0
+        /// 庇护
+        /// </summary>
+        public const int LGCommonTextContext19720 = 1611377057;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80096-Context-198-2-0
+        /// 光盾
+        /// </summary>
+        public const int LGCommonTextContext19820 = 1050475161;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80097-Context-199-2-0
+        /// 厚盾
+        /// </summary>
+        public const int LGCommonTextContext19920 = 458459101;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80098-Context-200-2-0
+        /// 沉着
+        /// </summary>
+        public const int LGCommonTextContext20020 = 409544255;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80099-Context-201-2-0
+        /// 净化
+        /// </summary>
+        public const int LGCommonTextContext20120 = 806800823;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80100-Context-202-2-0
+        /// 借时
+        /// </summary>
+        public const int LGCommonTextContext20220 = 599787187;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80101-Context-203-2-0
+        /// 回收
+        /// </summary>
+        public const int LGCommonTextContext20320 = 185701171;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80102-Context-204-2-0
+        /// 坚定意志
+        /// </summary>
+        public const int LGCommonTextContext20420 = 1215155075;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80103-Context-205-2-0
+        /// 急援
+        /// </summary>
+        public const int LGCommonTextContext20520 = 199338107;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80104-Context-206-2-0
+        /// 圣域
+        /// </summary>
+        public const int LGCommonTextContext20620 = 708093587;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79117-Context-207-2-0
+        /// 神圣
+        /// </summary>
+        public const int LGCommonTextContext20720 = 198651992;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80105-Context-208-2-0
+        /// 圣光研习
+        /// </summary>
+        public const int LGCommonTextContext20820 = 844059346;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80106-Context-209-2-0
+        /// 慈悲
+        /// </summary>
+        public const int LGCommonTextContext20920 = 1940844136;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80107-Context-210-2-0
+        /// 宁神
+        /// </summary>
+        public const int LGCommonTextContext21020 = 43490285;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80108-Context-211-2-0
+        /// 圣心
+        /// </summary>
+        public const int LGCommonTextContext21120 = 2041472559;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80109-Context-212-2-0
+        /// 安抚
+        /// </summary>
+        public const int LGCommonTextContext21220 = 1913396345;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80110-Context-213-2-0
+        /// 祝福
+        /// </summary>
+        public const int LGCommonTextContext21320 = 127119444;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80111-Context-214-2-0
+        /// 愈合
+        /// </summary>
+        public const int LGCommonTextContext21420 = 253854738;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80112-Context-215-2-0
+        /// 春泉
+        /// </summary>
+        public const int LGCommonTextContext21520 = 223721672;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80113-Context-216-2-0
+        /// 守望
+        /// </summary>
+        public const int LGCommonTextContext21620 = 582515858;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80114-Context-217-2-0
+        /// 余晖
+        /// </summary>
+        public const int LGCommonTextContext21720 = 1460311172;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80115-Context-218-2-0
+        /// 光之接力
+        /// </summary>
+        public const int LGCommonTextContext21820 = 1546568322;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80116-Context-219-2-0
+        /// 长明
+        /// </summary>
+        public const int LGCommonTextContext21920 = 71859024;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80117-Context-220-2-0
+        /// 仁心
+        /// </summary>
+        public const int LGCommonTextContext22020 = 371567083;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80118-Context-221-2-0
+        /// 复苏
+        /// </summary>
+        public const int LGCommonTextContext22120 = 1631487789;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80119-Context-222-2-0
+        /// 黎明祷言
+        /// </summary>
+        public const int LGCommonTextContext22220 = 2044215387;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79118-Context-223-2-0
+        /// 暗影
+        /// </summary>
+        public const int LGCommonTextContext22320 = 2121909547;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80120-Context-224-2-0
+        /// 幽影
+        /// </summary>
+        public const int LGCommonTextContext22420 = 1660848125;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80121-Context-225-2-0
+        /// 侵蚀
+        /// </summary>
+        public const int LGCommonTextContext22520 = 256986953;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80122-Context-226-2-0
+        /// 暗幕
+        /// </summary>
+        public const int LGCommonTextContext22620 = 522793361;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80123-Context-227-2-0
+        /// 暗言
+        /// </summary>
+        public const int LGCommonTextContext22720 = 1745112989;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80124-Context-228-2-0
+        /// 汲取
+        /// </summary>
+        public const int LGCommonTextContext22820 = 774446893;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80125-Context-229-2-0
+        /// 迟滞
+        /// </summary>
+        public const int LGCommonTextContext22920 = 938389969;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80126-Context-230-2-0
+        /// 苦痛
+        /// </summary>
+        public const int LGCommonTextContext23020 = 662394438;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80127-Context-231-2-0
+        /// 深伤
+        /// </summary>
+        public const int LGCommonTextContext23120 = 927622326;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80128-Context-232-2-0
+        /// 衰弱
+        /// </summary>
+        public const int LGCommonTextContext23220 = 1355184186;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80129-Context-233-2-0
+        /// 光暗轮转
+        /// </summary>
+        public const int LGCommonTextContext23320 = 1879399354;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80130-Context-234-2-0
+        /// 赎罪
+        /// </summary>
+        public const int LGCommonTextContext23420 = 1499937;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80131-Context-235-2-0
+        /// 转化
+        /// </summary>
+        public const int LGCommonTextContext23520 = 1381642641;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80132-Context-236-2-0
+        /// 暗潮
+        /// </summary>
+        public const int LGCommonTextContext23620 = 1073179753;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80133-Context-237-2-0
+        /// 回光
+        /// </summary>
+        public const int LGCommonTextContext23720 = 1064593929;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80134-Context-238-2-0
+        /// 暮色协定
+        /// </summary>
+        public const int LGCommonTextContext23820 = 727206985;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79103-Context-239-2-0
+        /// 盗贼
+        /// </summary>
+        public const int LGCommonTextContext23920 = 1706659260;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79119-Context-240-2-0
+        /// 刺杀
+        /// </summary>
+        public const int LGCommonTextContext24020 = 1168959107;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80135-Context-241-2-0
+        /// 精准
+        /// </summary>
+        public const int LGCommonTextContext24120 = 1361650586;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80136-Context-242-2-0
+        /// 匕首专精
+        /// </summary>
+        public const int LGCommonTextContext24220 = 1831234518;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80138-Context-244-2-0
+        /// 割裂
+        /// </summary>
+        public const int LGCommonTextContext24420 = 1500288914;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80139-Context-245-2-0
+        /// 冷血
+        /// </summary>
+        public const int LGCommonTextContext24520 = 2101976658;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80140-Context-246-2-0
+        /// 毒理
+        /// </summary>
+        public const int LGCommonTextContext24620 = 435030991;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80141-Context-247-2-0
+        /// 淬毒
+        /// </summary>
+        public const int LGCommonTextContext24720 = 767458063;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80142-Context-248-2-0
+        /// 剧毒
+        /// </summary>
+        public const int LGCommonTextContext24820 = 1325524527;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80143-Context-249-2-0
+        /// 嗅血
+        /// </summary>
+        public const int LGCommonTextContext24920 = 304748591;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80144-Context-250-2-0
+        /// 封喉
+        /// </summary>
+        public const int LGCommonTextContext25020 = 1761112216;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80145-Context-251-2-0
+        /// 毒爆
+        /// </summary>
+        public const int LGCommonTextContext25120 = 1332174564;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80146-Context-252-2-0
+        /// 催化
+        /// </summary>
+        public const int LGCommonTextContext25220 = 468094832;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80147-Context-253-2-0
+        /// 绝杀
+        /// </summary>
+        public const int LGCommonTextContext25320 = 1861198124;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80148-Context-254-2-0
+        /// 夺命
+        /// </summary>
+        public const int LGCommonTextContext25420 = 902451160;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80149-Context-255-2-0
+        /// 致命配方
+        /// </summary>
+        public const int LGCommonTextContext25520 = 884453708;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79120-Context-256-2-0
+        /// 战斗
+        /// </summary>
+        public const int LGCommonTextContext25620 = 1029454860;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80150-Context-257-2-0
+        /// 双刃
+        /// </summary>
+        public const int LGCommonTextContext25720 = 128127792;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80151-Context-258-2-0
+        /// 灵巧
+        /// </summary>
+        public const int LGCommonTextContext25820 = 1446772574;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80152-Context-259-2-0
+        /// 招架
+        /// </summary>
+        public const int LGCommonTextContext25920 = 1325286340;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80153-Context-260-2-0
+        /// 猛攻
+        /// </summary>
+        public const int LGCommonTextContext26020 = 27012639;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80154-Context-261-2-0
+        /// 剑舞
+        /// </summary>
+        public const int LGCommonTextContext26120 = 1845767697;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80155-Context-262-2-0
+        /// 熟手
+        /// </summary>
+        public const int LGCommonTextContext26220 = 2023110135;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80156-Context-263-2-0
+        /// 连击
+        /// </summary>
+        public const int LGCommonTextContext26320 = 809759197;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80157-Context-264-2-0
+        /// 双重打击
+        /// </summary>
+        public const int LGCommonTextContext26420 = 1170990607;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80158-Context-265-2-0
+        /// 强袭
+        /// </summary>
+        public const int LGCommonTextContext26520 = 1573469305;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80159-Context-266-2-0
+        /// 破绽
+        /// </summary>
+        public const int LGCommonTextContext26620 = 910301239;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80160-Context-267-2-0
+        /// 剑刃乱舞
+        /// </summary>
+        public const int LGCommonTextContext26720 = 253672716;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80161-Context-268-2-0
+        /// 横斩
+        /// </summary>
+        public const int LGCommonTextContext26820 = 990558858;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80162-Context-269-2-0
+        /// 战意
+        /// </summary>
+        public const int LGCommonTextContext26920 = 1635175108;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80163-Context-270-2-0
+        /// 余势
+        /// </summary>
+        public const int LGCommonTextContext27020 = 1569351429;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80164-Context-271-2-0
+        /// 无尽剑舞
+        /// </summary>
+        public const int LGCommonTextContext27120 = 201141091;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79121-Context-272-2-0
+        /// 敏锐
+        /// </summary>
+        public const int LGCommonTextContext27220 = 1205185861;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80165-Context-273-2-0
+        /// 先手
+        /// </summary>
+        public const int LGCommonTextContext27320 = 2104734286;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80166-Context-274-2-0
+        /// 轻足
+        /// </summary>
+        public const int LGCommonTextContext27420 = 583422122;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80167-Context-275-2-0
+        /// 隐匿
+        /// </summary>
+        public const int LGCommonTextContext27520 = 521134106;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80168-Context-276-2-0
+        /// 闪身
+        /// </summary>
+        public const int LGCommonTextContext27620 = 1152792206;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80169-Context-277-2-0
+        /// 扰乱
+        /// </summary>
+        public const int LGCommonTextContext27720 = 233596838;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80170-Context-278-2-0
+        /// 伺机
+        /// </summary>
+        public const int LGCommonTextContext27820 = 1619098013;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80171-Context-279-2-0
+        /// 佯攻
+        /// </summary>
+        public const int LGCommonTextContext27920 = 905532589;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80172-Context-280-2-0
+        /// 克制
+        /// </summary>
+        public const int LGCommonTextContext28020 = 55711980;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80173-Context-281-2-0
+        /// 背袭
+        /// </summary>
+        public const int LGCommonTextContext28120 = 1782314500;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80174-Context-282-2-0
+        /// 脱身
+        /// </summary>
+        public const int LGCommonTextContext28220 = 475514516;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80175-Context-283-2-0
+        /// 暗影步
+        /// </summary>
+        public const int LGCommonTextContext28320 = 2030227844;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80176-Context-284-2-0
+        /// 奇袭
+        /// </summary>
+        public const int LGCommonTextContext28420 = 423126260;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80177-Context-285-2-0
+        /// 解围
+        /// </summary>
+        public const int LGCommonTextContext28520 = 685324572;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80178-Context-286-2-0
+        /// 换影
+        /// </summary>
+        public const int LGCommonTextContext28620 = 879248396;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80179-Context-287-2-0
+        /// 暗影接力
+        /// </summary>
+        public const int LGCommonTextContext28720 = 433655356;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79104-Context-288-2-0
+        /// 猎人
+        /// </summary>
+        public const int LGCommonTextContext28820 = 1273153369;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79122-Context-289-2-0
+        /// 野兽控制
+        /// </summary>
+        public const int LGCommonTextContext28920 = 648001886;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80180-Context-290-2-0
+        /// 野性耐力
+        /// </summary>
+        public const int LGCommonTextContext29020 = 212164668;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80181-Context-291-2-0
+        /// 荒野追猎
+        /// </summary>
+        public const int LGCommonTextContext29120 = 1483076280;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80182-Context-292-2-0
+        /// 野外生存
+        /// </summary>
+        public const int LGCommonTextContext29220 = 1772174284;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80183-Context-293-2-0
+        /// 共猎
+        /// </summary>
+        public const int LGCommonTextContext29320 = 1554801728;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80184-Context-294-2-0
+        /// 厚皮
+        /// </summary>
+        public const int LGCommonTextContext29420 = 87014484;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80185-Context-295-2-0
+        /// 野性本能
+        /// </summary>
+        public const int LGCommonTextContext29520 = 910707560;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80186-Context-296-2-0
+        /// 战兽伙伴
+        /// </summary>
+        public const int LGCommonTextContext29620 = 707544324;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80187-Context-297-2-0
+        /// 驯养
+        /// </summary>
+        public const int LGCommonTextContext29720 = 1532012608;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80188-Context-298-2-0
+        /// 利爪
+        /// </summary>
+        public const int LGCommonTextContext29820 = 43020108;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80189-Context-299-2-0
+        /// 舔舐伤口
+        /// </summary>
+        public const int LGCommonTextContext29920 = 49706728;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80190-Context-300-2-0
+        /// 护主
+        /// </summary>
+        public const int LGCommonTextContext30020 = 671931555;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80191-Context-301-2-0
+        /// 忠诚
+        /// </summary>
+        public const int LGCommonTextContext30120 = 1451511387;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80192-Context-302-2-0
+        /// 默契
+        /// </summary>
+        public const int LGCommonTextContext30220 = 2085321783;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80193-Context-303-2-0
+        /// 不离不弃
+        /// </summary>
+        public const int LGCommonTextContext30320 = 1910629639;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80194-Context-304-2-0
+        /// 兽王怒号
+        /// </summary>
+        public const int LGCommonTextContext30420 = 371366667;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79123-Context-305-2-0
+        /// 射击
+        /// </summary>
+        public const int LGCommonTextContext30520 = 2085665530;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80195-Context-306-2-0
+        /// 鹰眼
+        /// </summary>
+        public const int LGCommonTextContext30620 = 675729926;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80196-Context-307-2-0
+        /// 稳弦
+        /// </summary>
+        public const int LGCommonTextContext30720 = 1310501516;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80197-Context-308-2-0
+        /// 节矢
+        /// </summary>
+        public const int LGCommonTextContext30820 = 1030944830;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80198-Context-309-2-0
+        /// 致命瞄准
+        /// </summary>
+        public const int LGCommonTextContext30920 = 1827406936;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80199-Context-310-2-0
+        /// 静步
+        /// </summary>
+        public const int LGCommonTextContext31020 = 141397437;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80200-Context-311-2-0
+        /// 穿甲箭
+        /// </summary>
+        public const int LGCommonTextContext31120 = 2072087885;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80201-Context-312-2-0
+        /// 猎物标记
+        /// </summary>
+        public const int LGCommonTextContext31220 = 1265222579;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80202-Context-313-2-0
+        /// 锁定
+        /// </summary>
+        public const int LGCommonTextContext31320 = 184160837;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80203-Context-314-2-0
+        /// 瞄准要害
+        /// </summary>
+        public const int LGCommonTextContext31420 = 1960396087;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80205-Context-316-2-0
+        /// 报靶
+        /// </summary>
+        public const int LGCommonTextContext31620 = 1025204579;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80206-Context-317-2-0
+        /// 集火
+        /// </summary>
+        public const int LGCommonTextContext31720 = 1784708493;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80207-Context-318-2-0
+        /// 致命一矢
+        /// </summary>
+        public const int LGCommonTextContext31820 = 1595352159;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80209-Context-320-2-0
+        /// 百步穿杨
+        /// </summary>
+        public const int LGCommonTextContext32020 = 417433782;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-79124-Context-321-2-0
+        /// 生存
+        /// </summary>
+        public const int LGCommonTextContext32120 = 1852968781;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80210-Context-322-2-0
+        /// 倒刺箭
+        /// </summary>
+        public const int LGCommonTextContext32220 = 1109357214;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80211-Context-323-2-0
+        /// 轻装
+        /// </summary>
+        public const int LGCommonTextContext32320 = 837430410;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80212-Context-324-2-0
+        /// 警戒
+        /// </summary>
+        public const int LGCommonTextContext32420 = 1969027174;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80213-Context-325-2-0
+        /// 绊足
+        /// </summary>
+        public const int LGCommonTextContext32520 = 373306106;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80214-Context-326-2-0
+        /// 撤步
+        /// </summary>
+        public const int LGCommonTextContext32620 = 305452758;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80215-Context-327-2-0
+        /// 散射
+        /// </summary>
+        public const int LGCommonTextContext32720 = 1215553194;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80216-Context-328-2-0
+        /// 冰霜陷阱
+        /// </summary>
+        public const int LGCommonTextContext32820 = 2081349630;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80217-Context-329-2-0
+        /// 深寒
+        /// </summary>
+        public const int LGCommonTextContext32920 = 1622868282;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80218-Context-330-2-0
+        /// 穿林
+        /// </summary>
+        public const int LGCommonTextContext33020 = 1395991309;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80219-Context-331-2-0
+        /// 猎网
+        /// </summary>
+        public const int LGCommonTextContext33120 = 1842127437;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80220-Context-332-2-0
+        /// 爆炸陷阱
+        /// </summary>
+        public const int LGCommonTextContext33220 = 1893769448;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80221-Context-333-2-0
+        /// 火药
+        /// </summary>
+        public const int LGCommonTextContext33320 = 781201800;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80222-Context-334-2-0
+        /// 哨兵
+        /// </summary>
+        public const int LGCommonTextContext33420 = 1841171804;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80223-Context-335-2-0
+        /// 预设
+        /// </summary>
+        public const int LGCommonTextContext33520 = 1439527804;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80224-Context-336-2-0
+        /// 封锁线
+        /// </summary>
+        public const int LGCommonTextContext33620 = 2145768008;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70002-Context-337-2-0
+        /// 木材
+        /// </summary>
+        public const int LGCommonTextContext33720 = 1901745240;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-70008-Context-338-2-0
+        /// 钻石
+        /// </summary>
+        public const int LGCommonTextContext33820 = 1042329783;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80300-Context-339-2-0
+        /// 村长
+        /// </summary>
+        public const int LGCommonTextContext33920 = 606145616;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80301-Context-340-2-0
+        /// 村长带队，选择同行英雄
+        /// </summary>
+        public const int LGCommonTextContext34020 = 1478582715;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80302-Context-341-2-0
+        /// 出征 {0}/{1}
+        /// </summary>
+        public const int LGCommonTextContext34120 = 827066981;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80303-Context-342-2-0
+        /// 已复活 {0} 名队员
+        /// </summary>
+        public const int LGCommonTextContext34220 = 348260695;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-80304-Context-343-2-0
+        /// 当前没有可复活的队员
+        /// </summary>
+        public const int LGCommonTextContext34320 = 138661077;
+        /// <summary>
         /// LG-FacilityConfig-Facility-1-Name-3-2-0
         /// 旅店
         /// </summary>
@@ -387,11 +1767,6 @@ namespace Config
         /// </summary>
         public const int LGFacilityName820 = 540929920;
         /// <summary>
-        /// LG-FacilityConfig-Facility-6-NpcName-8-18-0
-        /// 村民
-        /// </summary>
-        public const int LGFacilityNpcName8180 = 674190676;
-        /// <summary>
         /// LG-FacilityConfig-Facility-7-Name-9-2-0
         /// 珠宝店
         /// </summary>
@@ -431,6 +1806,21 @@ namespace Config
         /// 灵魂医者
         /// </summary>
         public const int LGFacilityNpcName12180 = 689411426;
+        /// <summary>
+        /// LG-FacilityConfig-Facility-11-Name-13-2-0
+        /// 伐木场
+        /// </summary>
+        public const int LGFacilityName1320 = 71915634;
+        /// <summary>
+        /// LG-FacilityConfig-Facility-11-NpcName-13-18-0
+        /// 伐木工
+        /// </summary>
+        public const int LGFacilityNpcName13180 = 2117329748;
+        /// <summary>
+        /// LG-FacilityConfig-Facility-12-Name-14-2-0
+        /// 银行
+        /// </summary>
+        public const int LGFacilityName1420 = 279068414;
         /// <summary>
         /// LG-LegacyLanguageConfig-LegacyLanguage-10000-CN-3-3-0
         /// 你的游戏版本有更新, 更新包大小为 %s/MB 当前处于 %s, 点击确定进行更新
@@ -571,11 +1961,6 @@ namespace Config
         /// 确定
         /// </summary>
         public const int LGLegacyLanguageCN1930 = 2067292605;
-        /// <summary>
-        /// LG-LegacyLanguageConfig-LegacyLanguage-10017-CN-20-3-0
-        /// 取消
-        /// </summary>
-        public const int LGLegacyLanguageCN2030 = 296019950;
         /// <summary>
         /// LG-LegacyLanguageConfig-LegacyLanguage-10018-CN-21-3-0
         /// 已存在
@@ -832,16 +2217,6 @@ namespace Config
         /// </summary>
         public const int LGLegacyLanguageEN12220 = 2019576900;
         /// <summary>
-        /// LG-LegacyLanguageConfig-LegacyLanguage-30000-EN-123-2-0
-        /// 盾牌专精
-        /// </summary>
-        public const int LGLegacyLanguageEN12320 = 1058865933;
-        /// <summary>
-        /// LG-LegacyLanguageConfig-LegacyLanguage-30001-EN-124-2-0
-        /// 预知
-        /// </summary>
-        public const int LGLegacyLanguageEN12420 = 1096644201;
-        /// <summary>
         /// LG-LegacyLanguageConfig-LegacyLanguage-30002-EN-125-2-0
         /// 强化体格
         /// </summary>
@@ -991,11 +2366,6 @@ namespace Config
         /// 强力的攻击，使近战攻击所造成的伤害提高10点
         /// </summary>
         public const int LGLegacyLanguageEN15220 = 1058836503;
-        /// <summary>
-        /// LG-LegacyLanguageConfig-LegacyLanguage-40013-EN-153-2-0
-        /// 射击
-        /// </summary>
-        public const int LGLegacyLanguageEN15320 = 119906013;
         /// <summary>
         /// LG-LegacyLanguageConfig-LegacyLanguage-40014-EN-154-2-0
         /// 瞄准射击
@@ -1257,11 +2627,6 @@ namespace Config
         /// </summary>
         public const int LGLegacyLanguageEN21120 = 802186549;
         /// <summary>
-        /// LG-LegacyLanguageConfig-LegacyLanguage-60002-EN-212-2-0
-        /// 钻石
-        /// </summary>
-        public const int LGLegacyLanguageEN21220 = 778077279;
-        /// <summary>
         /// LG-LegacyLanguageConfig-LegacyLanguage-60003-EN-213-2-0
         /// 腰带
         /// </summary>
@@ -1322,11 +2687,6 @@ namespace Config
         /// </summary>
         public const int LGLegacyLanguageEN22420 = 1458328435;
         /// <summary>
-        /// LG-LegacyLanguageConfig-LegacyLanguage-60014-CN-224-3-0
-        /// 武器
-        /// </summary>
-        public const int LGLegacyLanguageCN22430 = 1786240630;
-        /// <summary>
         /// LG-LegacyLanguageConfig-LegacyLanguage-60015-EN-225-2-0
         /// 副手
         /// </summary>
@@ -1341,31 +2701,6 @@ namespace Config
         /// 饰品
         /// </summary>
         public const int LGLegacyLanguageEN22720 = 1813418109;
-        /// <summary>
-        /// LG-LegacyLanguageConfig-LegacyLanguage-60018-CN-228-3-0
-        /// 战士
-        /// </summary>
-        public const int LGLegacyLanguageCN22830 = 310852710;
-        /// <summary>
-        /// LG-LegacyLanguageConfig-LegacyLanguage-60019-CN-229-3-0
-        /// 猎人
-        /// </summary>
-        public const int LGLegacyLanguageCN22930 = 1815855976;
-        /// <summary>
-        /// LG-LegacyLanguageConfig-LegacyLanguage-60020-CN-230-3-0
-        /// 盗贼
-        /// </summary>
-        public const int LGLegacyLanguageCN23030 = 475540546;
-        /// <summary>
-        /// LG-LegacyLanguageConfig-LegacyLanguage-60021-CN-231-3-0
-        /// 法师
-        /// </summary>
-        public const int LGLegacyLanguageCN23130 = 1319824780;
-        /// <summary>
-        /// LG-LegacyLanguageConfig-LegacyLanguage-60022-CN-232-3-0
-        /// 牧师
-        /// </summary>
-        public const int LGLegacyLanguageCN23230 = 353866358;
         /// <summary>
         /// LG-LegacyLanguageConfig-LegacyLanguage-60023-EN-233-2-0
         /// 精英关卡
@@ -1837,6 +3172,3246 @@ namespace Config
         /// </summary>
         public const int LGLoginServerName1420 = 2090455522;
         /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2000101-Prompt-22-6-0
+        /// 英勇攻击增伤3%
+        /// </summary>
+        public const int LGTalentAttrPrompt2260 = 693598955;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2000102-Prompt-23-6-0
+        /// 英勇攻击增伤6%
+        /// </summary>
+        public const int LGTalentAttrPrompt2360 = 1319418417;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2000103-Prompt-24-6-0
+        /// 英勇攻击增伤9%
+        /// </summary>
+        public const int LGTalentAttrPrompt2460 = 1912088815;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2000104-Prompt-25-6-0
+        /// 英勇攻击增伤12%
+        /// </summary>
+        public const int LGTalentAttrPrompt2560 = 99239449;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2000105-Prompt-26-6-0
+        /// 英勇攻击增伤15%
+        /// </summary>
+        public const int LGTalentAttrPrompt2660 = 679842987;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2000201-Prompt-27-6-0
+        /// 横扫附加5秒流血，每秒造成攻击力3%的伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt2760 = 1308731997;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2000202-Prompt-28-6-0
+        /// 横扫附加5秒流血，每秒造成攻击力6%的伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt2860 = 1254823873;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2000203-Prompt-29-6-0
+        /// 横扫附加5秒流血，每秒造成攻击力9%的伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt2960 = 1619931897;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2000301-Prompt-30-6-0
+        /// 冲锋距离增加10%，不扩大索敌
+        /// </summary>
+        public const int LGTalentAttrPrompt3060 = 1714465182;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2000302-Prompt-31-6-0
+        /// 冲锋距离增加20%，不扩大索敌
+        /// </summary>
+        public const int LGTalentAttrPrompt3160 = 1904733360;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2000401-Prompt-32-6-0
+        /// 命中率增加2点
+        /// </summary>
+        public const int LGTalentAttrPrompt3260 = 1563557381;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2000402-Prompt-33-6-0
+        /// 命中率增加4点
+        /// </summary>
+        public const int LGTalentAttrPrompt3360 = 456399463;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2000403-Prompt-34-6-0
+        /// 命中率增加6点
+        /// </summary>
+        public const int LGTalentAttrPrompt3460 = 1254655125;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2000501-Prompt-35-6-0
+        /// 冲锋后4秒内下一次横扫增伤15%
+        /// </summary>
+        public const int LGTalentAttrPrompt3560 = 1606103439;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2000502-Prompt-36-6-0
+        /// 冲锋后4秒内下一次横扫增伤30%
+        /// </summary>
+        public const int LGTalentAttrPrompt3660 = 1225284967;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2000601-Prompt-37-6-0
+        /// 对生命高于70%的敌人增伤3%
+        /// </summary>
+        public const int LGTalentAttrPrompt3760 = 825605020;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2000602-Prompt-38-6-0
+        /// 对生命高于70%的敌人增伤6%
+        /// </summary>
+        public const int LGTalentAttrPrompt3860 = 1456394216;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2000603-Prompt-39-6-0
+        /// 对生命高于70%的敌人增伤9%
+        /// </summary>
+        public const int LGTalentAttrPrompt3960 = 465607876;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2000604-Prompt-40-6-0
+        /// 对生命高于70%的敌人增伤12%
+        /// </summary>
+        public const int LGTalentAttrPrompt4060 = 249821597;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2000605-Prompt-41-6-0
+        /// 对生命高于70%的敌人增伤15%
+        /// </summary>
+        public const int LGTalentAttrPrompt4160 = 2012239849;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2000701-Prompt-42-6-0
+        /// 英勇攻击降低目标防御12%，持续6秒，冷却8秒
+        /// </summary>
+        public const int LGTalentAttrPrompt4260 = 1237393211;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2000801-Prompt-43-6-0
+        /// 破甲击额外降低3%防御
+        /// </summary>
+        public const int LGTalentAttrPrompt4360 = 1946436025;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2000802-Prompt-44-6-0
+        /// 破甲击额外降低6%防御
+        /// </summary>
+        public const int LGTalentAttrPrompt4460 = 649795873;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2000803-Prompt-45-6-0
+        /// 破甲击额外降低9%防御
+        /// </summary>
+        public const int LGTalentAttrPrompt4560 = 1178585269;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2000901-Prompt-46-6-0
+        /// 对破甲目标增伤3%
+        /// </summary>
+        public const int LGTalentAttrPrompt4660 = 1131598985;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2000902-Prompt-47-6-0
+        /// 对破甲目标增伤6%
+        /// </summary>
+        public const int LGTalentAttrPrompt4760 = 582831559;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2000903-Prompt-48-6-0
+        /// 对破甲目标增伤9%
+        /// </summary>
+        public const int LGTalentAttrPrompt4860 = 1115217301;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2000904-Prompt-49-6-0
+        /// 对破甲目标增伤12%
+        /// </summary>
+        public const int LGTalentAttrPrompt4960 = 1839119631;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2000905-Prompt-50-6-0
+        /// 对破甲目标增伤15%
+        /// </summary>
+        public const int LGTalentAttrPrompt5060 = 570749414;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2001001-Prompt-51-6-0
+        /// 流血延长1秒
+        /// </summary>
+        public const int LGTalentAttrPrompt5160 = 659722715;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2001002-Prompt-52-6-0
+        /// 流血延长2秒
+        /// </summary>
+        public const int LGTalentAttrPrompt5260 = 972959687;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2001003-Prompt-53-6-0
+        /// 流血延长3秒
+        /// </summary>
+        public const int LGTalentAttrPrompt5360 = 653832815;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2001101-Prompt-54-6-0
+        /// 每10秒，单体近战命中向3米内另一名敌人复制50%实伤
+        /// </summary>
+        public const int LGTalentAttrPrompt5460 = 1126390711;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2001201-Prompt-55-6-0
+        /// 横扫追击复制比例增加10点
+        /// </summary>
+        public const int LGTalentAttrPrompt5560 = 1012298033;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2001202-Prompt-56-6-0
+        /// 横扫追击复制比例增加20点
+        /// </summary>
+        public const int LGTalentAttrPrompt5660 = 583728005;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2001203-Prompt-57-6-0
+        /// 横扫追击复制比例增加30点
+        /// </summary>
+        public const int LGTalentAttrPrompt5760 = 1269668885;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2001301-Prompt-58-6-0
+        /// 斩杀对低于30%生命目标附加攻击力12%的伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt5860 = 1182169213;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2001302-Prompt-59-6-0
+        /// 斩杀对低于30%生命目标附加攻击力24%的伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt5960 = 1892330315;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2001303-Prompt-60-6-0
+        /// 斩杀对低于30%生命目标附加攻击力36%的伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt6060 = 178412548;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2001304-Prompt-61-6-0
+        /// 斩杀对低于30%生命目标附加攻击力48%的伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt6160 = 1696985150;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2001305-Prompt-62-6-0
+        /// 斩杀对低于30%生命目标附加攻击力60%的伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt6260 = 1645727648;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2001401-Prompt-63-6-0
+        /// 斩杀击败敌人后冲锋剩余冷却减少3秒
+        /// </summary>
+        public const int LGTalentAttrPrompt6360 = 1633142998;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2001402-Prompt-64-6-0
+        /// 斩杀击败敌人后冲锋剩余冷却减少6秒
+        /// </summary>
+        public const int LGTalentAttrPrompt6460 = 545313458;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2001501-Prompt-65-6-0
+        /// 破甲击追加160%攻击伤害，目标低于30%生命时结算并清除本人剩余流血
+        /// </summary>
+        public const int LGTalentAttrPrompt6560 = 1420540135;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2010101-Prompt-66-6-0
+        /// 近战暴击率增加1点
+        /// </summary>
+        public const int LGTalentAttrPrompt6660 = 780175048;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2010102-Prompt-67-6-0
+        /// 近战暴击率增加2点
+        /// </summary>
+        public const int LGTalentAttrPrompt6760 = 1416257718;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2010103-Prompt-68-6-0
+        /// 近战暴击率增加3点
+        /// </summary>
+        public const int LGTalentAttrPrompt6860 = 2050659348;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2010104-Prompt-69-6-0
+        /// 近战暴击率增加4点
+        /// </summary>
+        public const int LGTalentAttrPrompt6960 = 1044737822;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2010105-Prompt-70-6-0
+        /// 近战暴击率增加5点
+        /// </summary>
+        public const int LGTalentAttrPrompt7060 = 1519069867;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2010201-Prompt-71-6-0
+        /// 受直接伤害后攻击提高3%，持续4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt7160 = 1225804293;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2010202-Prompt-72-6-0
+        /// 受直接伤害后攻击提高6%，持续4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt7260 = 2118642973;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2010203-Prompt-73-6-0
+        /// 受直接伤害后攻击提高9%，持续4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt7360 = 1671803249;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2010301-Prompt-74-6-0
+        /// 击杀后移动速度提高10%，持续3秒
+        /// </summary>
+        public const int LGTalentAttrPrompt7460 = 319644157;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2010302-Prompt-75-6-0
+        /// 击杀后移动速度提高20%，持续3秒
+        /// </summary>
+        public const int LGTalentAttrPrompt7560 = 1115353399;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2010401-Prompt-76-6-0
+        /// 近战暴击倍率增加8点
+        /// </summary>
+        public const int LGTalentAttrPrompt7660 = 679104054;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2010402-Prompt-77-6-0
+        /// 近战暴击倍率增加16点
+        /// </summary>
+        public const int LGTalentAttrPrompt7760 = 1704517808;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2010403-Prompt-78-6-0
+        /// 近战暴击倍率增加24点
+        /// </summary>
+        public const int LGTalentAttrPrompt7860 = 217825670;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2010501-Prompt-79-6-0
+        /// 生命低于40%时受到直接伤害降低5%
+        /// </summary>
+        public const int LGTalentAttrPrompt7960 = 842384480;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2010502-Prompt-80-6-0
+        /// 生命低于40%时受到直接伤害降低10%
+        /// </summary>
+        public const int LGTalentAttrPrompt8060 = 523417093;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2010601-Prompt-81-6-0
+        /// 英勇攻击有4%概率追加40%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt8160 = 1389406810;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2010602-Prompt-82-6-0
+        /// 英勇攻击有8%概率追加40%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt8260 = 942881054;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2010603-Prompt-83-6-0
+        /// 英勇攻击有12%概率追加40%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt8360 = 556337626;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2010604-Prompt-84-6-0
+        /// 英勇攻击有16%概率追加40%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt8460 = 1636143846;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2010605-Prompt-85-6-0
+        /// 英勇攻击有20%概率追加40%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt8560 = 1273655546;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2010701-Prompt-86-6-0
+        /// 近战命中叠加1层狂热，每层增加3%攻击，最多5层，5秒未命中清空
+        /// </summary>
+        public const int LGTalentAttrPrompt8660 = 1265450404;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2010801-Prompt-87-6-0
+        /// 狂热保留时间延长1秒
+        /// </summary>
+        public const int LGTalentAttrPrompt8760 = 262986418;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2010802-Prompt-88-6-0
+        /// 狂热保留时间延长2秒
+        /// </summary>
+        public const int LGTalentAttrPrompt8860 = 1192289082;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2010803-Prompt-89-6-0
+        /// 狂热保留时间延长3秒
+        /// </summary>
+        public const int LGTalentAttrPrompt8960 = 1432822662;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2010901-Prompt-90-6-0
+        /// 每秒首次受击有10%概率使下一击增伤20%
+        /// </summary>
+        public const int LGTalentAttrPrompt9060 = 1195183953;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2010902-Prompt-91-6-0
+        /// 每秒首次受击有20%概率使下一击增伤20%
+        /// </summary>
+        public const int LGTalentAttrPrompt9160 = 523483039;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2010903-Prompt-92-6-0
+        /// 每秒首次受击有30%概率使下一击增伤20%
+        /// </summary>
+        public const int LGTalentAttrPrompt9260 = 478150925;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2010904-Prompt-93-6-0
+        /// 每秒首次受击有40%概率使下一击增伤20%
+        /// </summary>
+        public const int LGTalentAttrPrompt9360 = 1439192151;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2010905-Prompt-94-6-0
+        /// 每秒首次受击有50%概率使下一击增伤20%
+        /// </summary>
+        public const int LGTalentAttrPrompt9460 = 1886696193;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2011001-Prompt-95-6-0
+        /// 横扫命中至少3人使其攻击降低4%，持续4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt9560 = 1811391596;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2011002-Prompt-96-6-0
+        /// 横扫命中至少3人使其攻击降低8%，持续4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt9660 = 1153893808;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2011003-Prompt-97-6-0
+        /// 横扫命中至少3人使其攻击降低12%，持续4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt9760 = 2001649704;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2011101-Prompt-98-6-0
+        /// 满层后下一次近战命中消耗5层狂热，追加80%攻击伤害，回复自身5%最大生命
+        /// </summary>
+        public const int LGTalentAttrPrompt9860 = 1041610304;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2011201-Prompt-99-6-0
+        /// 饮血额外恢复1%最大生命
+        /// </summary>
+        public const int LGTalentAttrPrompt9960 = 21431946;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2011202-Prompt-100-6-0
+        /// 饮血额外恢复2%最大生命
+        /// </summary>
+        public const int LGTalentAttrPrompt10060 = 525073708;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2011203-Prompt-101-6-0
+        /// 饮血额外恢复3%最大生命
+        /// </summary>
+        public const int LGTalentAttrPrompt10160 = 1821719150;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2011301-Prompt-102-6-0
+        /// 低于半血时近战增伤4%
+        /// </summary>
+        public const int LGTalentAttrPrompt10260 = 549970508;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2011302-Prompt-103-6-0
+        /// 低于半血时近战增伤8%
+        /// </summary>
+        public const int LGTalentAttrPrompt10360 = 1432629152;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2011303-Prompt-104-6-0
+        /// 低于半血时近战增伤12%
+        /// </summary>
+        public const int LGTalentAttrPrompt10460 = 690339104;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2011304-Prompt-105-6-0
+        /// 低于半血时近战增伤16%
+        /// </summary>
+        public const int LGTalentAttrPrompt10560 = 2002424908;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2011305-Prompt-106-6-0
+        /// 低于半血时近战增伤20%
+        /// </summary>
+        public const int LGTalentAttrPrompt10660 = 244354420;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2011401-Prompt-107-6-0
+        /// 击杀后4秒内下一次近战距离增加0.5米
+        /// </summary>
+        public const int LGTalentAttrPrompt10760 = 2110537096;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2011402-Prompt-108-6-0
+        /// 击杀后4秒内下一次近战距离增加1米
+        /// </summary>
+        public const int LGTalentAttrPrompt10860 = 192654790;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2011501-Prompt-109-6-0
+        /// 饮血后狂暴6秒，攻击提高20%，近战额外获得1层狂热，冷却20秒
+        /// </summary>
+        public const int LGTalentAttrPrompt10960 = 1482088643;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2020101-Prompt-110-6-0
+        /// 持盾格挡率增加2点
+        /// </summary>
+        public const int LGTalentAttrPrompt11060 = 423135525;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2020102-Prompt-111-6-0
+        /// 持盾格挡率增加4点
+        /// </summary>
+        public const int LGTalentAttrPrompt11160 = 988286545;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2020103-Prompt-112-6-0
+        /// 持盾格挡率增加6点
+        /// </summary>
+        public const int LGTalentAttrPrompt11260 = 2106528569;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2020104-Prompt-113-6-0
+        /// 持盾格挡率增加8点
+        /// </summary>
+        public const int LGTalentAttrPrompt11360 = 786103285;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2020105-Prompt-114-6-0
+        /// 持盾格挡率增加10点
+        /// </summary>
+        public const int LGTalentAttrPrompt11460 = 1781155365;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2020201-Prompt-115-6-0
+        /// 防御提高5%
+        /// </summary>
+        public const int LGTalentAttrPrompt11560 = 687396109;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2020202-Prompt-116-6-0
+        /// 防御提高10%
+        /// </summary>
+        public const int LGTalentAttrPrompt11660 = 1260668851;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2020203-Prompt-117-6-0
+        /// 防御提高15%
+        /// </summary>
+        public const int LGTalentAttrPrompt11760 = 1314413621;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2020301-Prompt-118-6-0
+        /// 受到减速的时间缩短15%
+        /// </summary>
+        public const int LGTalentAttrPrompt11860 = 2014895691;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2020302-Prompt-119-6-0
+        /// 受到减速的时间缩短30%
+        /// </summary>
+        public const int LGTalentAttrPrompt11960 = 1757780619;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2020401-Prompt-120-6-0
+        /// 闪避率增加2点
+        /// </summary>
+        public const int LGTalentAttrPrompt12060 = 1484261763;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2020402-Prompt-121-6-0
+        /// 闪避率增加4点
+        /// </summary>
+        public const int LGTalentAttrPrompt12160 = 344374235;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2020403-Prompt-122-6-0
+        /// 闪避率增加6点
+        /// </summary>
+        public const int LGTalentAttrPrompt12260 = 710383463;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2020501-Prompt-123-6-0
+        /// 友方建筑4米内减伤5%
+        /// </summary>
+        public const int LGTalentAttrPrompt12360 = 50019731;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2020502-Prompt-124-6-0
+        /// 友方建筑4米内减伤10%
+        /// </summary>
+        public const int LGTalentAttrPrompt12460 = 1817945649;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2020601-Prompt-125-6-0
+        /// 近战伤害仇恨提高10%
+        /// </summary>
+        public const int LGTalentAttrPrompt12560 = 756725638;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2020602-Prompt-126-6-0
+        /// 近战伤害仇恨提高20%
+        /// </summary>
+        public const int LGTalentAttrPrompt12660 = 601713644;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2020603-Prompt-127-6-0
+        /// 近战伤害仇恨提高30%
+        /// </summary>
+        public const int LGTalentAttrPrompt12760 = 1562709738;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2020604-Prompt-128-6-0
+        /// 近战伤害仇恨提高40%
+        /// </summary>
+        public const int LGTalentAttrPrompt12860 = 95397428;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2020605-Prompt-129-6-0
+        /// 近战伤害仇恨提高50%
+        /// </summary>
+        public const int LGTalentAttrPrompt12960 = 167275430;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2020701-Prompt-130-6-0
+        /// 冲锋抵达后嘲讽3米内最多3名普通敌人3秒，冷却12秒
+        /// </summary>
+        public const int LGTalentAttrPrompt13060 = 641723645;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2020801-Prompt-131-6-0
+        /// 嘲讽半径增加0.5米
+        /// </summary>
+        public const int LGTalentAttrPrompt13160 = 610996245;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2020802-Prompt-132-6-0
+        /// 嘲讽半径增加1米
+        /// </summary>
+        public const int LGTalentAttrPrompt13260 = 78454363;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2020803-Prompt-133-6-0
+        /// 嘲讽半径增加1.5米
+        /// </summary>
+        public const int LGTalentAttrPrompt13360 = 639262725;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2020901-Prompt-134-6-0
+        /// 持盾格挡后反击3米内的攻击者，造成12%攻击伤害，冷却2秒
+        /// </summary>
+        public const int LGTalentAttrPrompt13460 = 1719950027;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2020902-Prompt-135-6-0
+        /// 持盾格挡后反击3米内的攻击者，造成24%攻击伤害，冷却2秒
+        /// </summary>
+        public const int LGTalentAttrPrompt13560 = 75219027;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2020903-Prompt-136-6-0
+        /// 持盾格挡后反击3米内的攻击者，造成36%攻击伤害，冷却2秒
+        /// </summary>
+        public const int LGTalentAttrPrompt13660 = 985804423;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2020904-Prompt-137-6-0
+        /// 持盾格挡后反击3米内的攻击者，造成48%攻击伤害，冷却2秒
+        /// </summary>
+        public const int LGTalentAttrPrompt13760 = 1136366471;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2020905-Prompt-138-6-0
+        /// 持盾格挡后反击3米内的攻击者，造成60%攻击伤害，冷却2秒
+        /// </summary>
+        public const int LGTalentAttrPrompt13860 = 1692576195;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2021001-Prompt-139-6-0
+        /// 最大生命提高4%
+        /// </summary>
+        public const int LGTalentAttrPrompt13960 = 655075522;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2021002-Prompt-140-6-0
+        /// 最大生命提高8%
+        /// </summary>
+        public const int LGTalentAttrPrompt14060 = 190061493;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2021003-Prompt-141-6-0
+        /// 最大生命提高12%
+        /// </summary>
+        public const int LGTalentAttrPrompt14160 = 193893955;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2021101-Prompt-142-6-0
+        /// 持盾且生命跌破40%时获得20%最大生命护盾，持续6秒，冷却30秒
+        /// </summary>
+        public const int LGTalentAttrPrompt14260 = 88356617;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2021201-Prompt-143-6-0
+        /// 盾墙额外吸收3%最大生命的伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt14360 = 1573366905;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2021202-Prompt-144-6-0
+        /// 盾墙额外吸收6%最大生命的伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt14460 = 1788952671;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2021203-Prompt-145-6-0
+        /// 盾墙额外吸收9%最大生命的伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt14560 = 1428269405;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2021301-Prompt-146-6-0
+        /// 4米内建筑减伤3%，同类取最高
+        /// </summary>
+        public const int LGTalentAttrPrompt14660 = 1595160035;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2021302-Prompt-147-6-0
+        /// 4米内建筑减伤6%，同类取最高
+        /// </summary>
+        public const int LGTalentAttrPrompt14760 = 1333303375;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2021303-Prompt-148-6-0
+        /// 4米内建筑减伤9%，同类取最高
+        /// </summary>
+        public const int LGTalentAttrPrompt14860 = 1612884763;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2021304-Prompt-149-6-0
+        /// 4米内建筑减伤12%，同类取最高
+        /// </summary>
+        public const int LGTalentAttrPrompt14960 = 350186959;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2021305-Prompt-150-6-0
+        /// 4米内建筑减伤15%，同类取最高
+        /// </summary>
+        public const int LGTalentAttrPrompt15060 = 749952348;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2021401-Prompt-151-6-0
+        /// 6米内建筑受击使冲锋剩余冷却减少1秒，冷却6秒
+        /// </summary>
+        public const int LGTalentAttrPrompt15160 = 496454124;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2021402-Prompt-152-6-0
+        /// 6米内建筑受击使冲锋剩余冷却减少2秒，冷却6秒
+        /// </summary>
+        public const int LGTalentAttrPrompt15260 = 593861274;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2021501-Prompt-153-6-0
+        /// 盾墙触发时嘲讽4米内最多5个普通敌人3秒，并为范围内建筑和其他英雄减伤30%，持续6秒
+        /// </summary>
+        public const int LGTalentAttrPrompt15360 = 1386837375;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2100101-Prompt-154-6-0
+        /// 智力提高2%
+        /// </summary>
+        public const int LGTalentAttrPrompt15460 = 1534927120;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2100102-Prompt-155-6-0
+        /// 智力提高4%
+        /// </summary>
+        public const int LGTalentAttrPrompt15560 = 641029240;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2100103-Prompt-156-6-0
+        /// 智力提高6%
+        /// </summary>
+        public const int LGTalentAttrPrompt15660 = 25903632;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2100104-Prompt-157-6-0
+        /// 智力提高8%
+        /// </summary>
+        public const int LGTalentAttrPrompt15760 = 1841075296;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2100105-Prompt-158-6-0
+        /// 智力提高10%
+        /// </summary>
+        public const int LGTalentAttrPrompt15860 = 1790582080;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2100201-Prompt-159-6-0
+        /// 最大法力提高5%
+        /// </summary>
+        public const int LGTalentAttrPrompt15960 = 691097708;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2100202-Prompt-160-6-0
+        /// 最大法力提高10%
+        /// </summary>
+        public const int LGTalentAttrPrompt16060 = 1121483723;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2100203-Prompt-161-6-0
+        /// 最大法力提高15%
+        /// </summary>
+        public const int LGTalentAttrPrompt16160 = 1784217145;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2100301-Prompt-162-6-0
+        /// 法术命中率增加2点
+        /// </summary>
+        public const int LGTalentAttrPrompt16260 = 498220927;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2100302-Prompt-163-6-0
+        /// 法术命中率增加4点
+        /// </summary>
+        public const int LGTalentAttrPrompt16360 = 1156448411;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2100401-Prompt-164-6-0
+        /// 伤害法术消耗降低4%
+        /// </summary>
+        public const int LGTalentAttrPrompt16460 = 1005752790;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2100402-Prompt-165-6-0
+        /// 伤害法术消耗降低8%
+        /// </summary>
+        public const int LGTalentAttrPrompt16560 = 1699256114;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2100403-Prompt-166-6-0
+        /// 伤害法术消耗降低12%
+        /// </summary>
+        public const int LGTalentAttrPrompt16660 = 1208213614;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2100501-Prompt-167-6-0
+        /// 瞬移术冷却缩短1秒
+        /// </summary>
+        public const int LGTalentAttrPrompt16760 = 1403785062;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2100502-Prompt-168-6-0
+        /// 瞬移术冷却缩短2秒
+        /// </summary>
+        public const int LGTalentAttrPrompt16860 = 1239459324;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2100601-Prompt-169-6-0
+        /// 法力高于70%时法术增伤3%
+        /// </summary>
+        public const int LGTalentAttrPrompt16960 = 1059330343;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2100602-Prompt-170-6-0
+        /// 法力高于70%时法术增伤6%
+        /// </summary>
+        public const int LGTalentAttrPrompt17060 = 1783345874;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2100603-Prompt-171-6-0
+        /// 法力高于70%时法术增伤9%
+        /// </summary>
+        public const int LGTalentAttrPrompt17160 = 2041051124;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2100604-Prompt-172-6-0
+        /// 法力高于70%时法术增伤12%
+        /// </summary>
+        public const int LGTalentAttrPrompt17260 = 1033719446;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2100605-Prompt-173-6-0
+        /// 法力高于70%时法术增伤15%
+        /// </summary>
+        public const int LGTalentAttrPrompt17360 = 350078364;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2100701-Prompt-174-6-0
+        /// 累计消耗20%最大法力后，下一次伤害法术免费，最多储存1次
+        /// </summary>
+        public const int LGTalentAttrPrompt17460 = 298978408;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2100801-Prompt-175-6-0
+        /// 消耗回响时恢复2%最大法力
+        /// </summary>
+        public const int LGTalentAttrPrompt17560 = 370395372;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2100802-Prompt-176-6-0
+        /// 消耗回响时恢复4%最大法力
+        /// </summary>
+        public const int LGTalentAttrPrompt17660 = 590844274;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2100803-Prompt-177-6-0
+        /// 消耗回响时恢复6%最大法力
+        /// </summary>
+        public const int LGTalentAttrPrompt17760 = 72613184;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2100901-Prompt-178-6-0
+        /// 生命跌破40%时获得4%最大法力护盾，持续5秒，冷却20秒
+        /// </summary>
+        public const int LGTalentAttrPrompt17860 = 976196102;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2100902-Prompt-179-6-0
+        /// 生命跌破40%时获得8%最大法力护盾，持续5秒，冷却20秒
+        /// </summary>
+        public const int LGTalentAttrPrompt17960 = 794844570;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2100903-Prompt-180-6-0
+        /// 生命跌破40%时获得12%最大法力护盾，持续5秒，冷却20秒
+        /// </summary>
+        public const int LGTalentAttrPrompt18060 = 1501778363;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2100904-Prompt-181-6-0
+        /// 生命跌破40%时获得16%最大法力护盾，持续5秒，冷却20秒
+        /// </summary>
+        public const int LGTalentAttrPrompt18160 = 499379127;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2100905-Prompt-182-6-0
+        /// 生命跌破40%时获得20%最大法力护盾，持续5秒，冷却20秒
+        /// </summary>
+        public const int LGTalentAttrPrompt18260 = 223276627;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2101001-Prompt-183-6-0
+        /// 站定2秒后法术暴击率增加2点，移动清除
+        /// </summary>
+        public const int LGTalentAttrPrompt18360 = 1906581718;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2101002-Prompt-184-6-0
+        /// 站定2秒后法术暴击率增加4点，移动清除
+        /// </summary>
+        public const int LGTalentAttrPrompt18460 = 2023586308;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2101003-Prompt-185-6-0
+        /// 站定2秒后法术暴击率增加6点，移动清除
+        /// </summary>
+        public const int LGTalentAttrPrompt18560 = 278422670;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2101101-Prompt-186-6-0
+        /// 每第4次非引导单体伤害法术命中追加50%实伤，每次施法限计一次
+        /// </summary>
+        public const int LGTalentAttrPrompt18660 = 1811726132;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2101201-Prompt-187-6-0
+        /// 复写比例增加10点
+        /// </summary>
+        public const int LGTalentAttrPrompt18760 = 1351250808;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2101202-Prompt-188-6-0
+        /// 复写比例增加20点
+        /// </summary>
+        public const int LGTalentAttrPrompt18860 = 561809494;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2101203-Prompt-189-6-0
+        /// 复写比例增加30点
+        /// </summary>
+        public const int LGTalentAttrPrompt18960 = 1910661128;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2101301-Prompt-190-6-0
+        /// 法力低于35%时自然回蓝提高12%
+        /// </summary>
+        public const int LGTalentAttrPrompt19060 = 1929218517;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2101302-Prompt-191-6-0
+        /// 法力低于35%时自然回蓝提高24%
+        /// </summary>
+        public const int LGTalentAttrPrompt19160 = 493889857;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2101303-Prompt-192-6-0
+        /// 法力低于35%时自然回蓝提高36%
+        /// </summary>
+        public const int LGTalentAttrPrompt19260 = 753778297;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2101304-Prompt-193-6-0
+        /// 法力低于35%时自然回蓝提高48%
+        /// </summary>
+        public const int LGTalentAttrPrompt19360 = 1983914373;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2101305-Prompt-194-6-0
+        /// 法力低于35%时自然回蓝提高60%
+        /// </summary>
+        public const int LGTalentAttrPrompt19460 = 1791405925;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2101401-Prompt-195-6-0
+        /// 瞬移后4秒内下一次伤害法术增伤10%
+        /// </summary>
+        public const int LGTalentAttrPrompt19560 = 1599097185;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2101402-Prompt-196-6-0
+        /// 瞬移后4秒内下一次伤害法术增伤20%
+        /// </summary>
+        public const int LGTalentAttrPrompt19660 = 794068919;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2101501-Prompt-197-6-0
+        /// 消耗回响时使其他伤害法术剩余冷却减少2秒，下一次符合条件的法术必触发复写并重置计数，冷却12秒
+        /// </summary>
+        public const int LGTalentAttrPrompt19760 = 1706265502;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2110101-Prompt-198-6-0
+        /// 火球术直接伤害提高4%
+        /// </summary>
+        public const int LGTalentAttrPrompt19860 = 1235200805;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2110102-Prompt-199-6-0
+        /// 火球术直接伤害提高8%
+        /// </summary>
+        public const int LGTalentAttrPrompt19960 = 1966556497;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2110103-Prompt-200-6-0
+        /// 火球术直接伤害提高12%
+        /// </summary>
+        public const int LGTalentAttrPrompt20060 = 476762555;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2110104-Prompt-201-6-0
+        /// 火球术直接伤害提高16%
+        /// </summary>
+        public const int LGTalentAttrPrompt20160 = 796640059;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2110105-Prompt-202-6-0
+        /// 火球术直接伤害提高20%
+        /// </summary>
+        public const int LGTalentAttrPrompt20260 = 2039430111;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2110201-Prompt-203-6-0
+        /// 火焰直接暴击率增加2点
+        /// </summary>
+        public const int LGTalentAttrPrompt20360 = 2059524219;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2110202-Prompt-204-6-0
+        /// 火焰直接暴击率增加4点
+        /// </summary>
+        public const int LGTalentAttrPrompt20460 = 2073090949;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2110203-Prompt-205-6-0
+        /// 火焰直接暴击率增加6点
+        /// </summary>
+        public const int LGTalentAttrPrompt20560 = 630262403;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2110301-Prompt-206-6-0
+        /// 火球术击杀后恢复2%最大法力
+        /// </summary>
+        public const int LGTalentAttrPrompt20660 = 422361653;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2110302-Prompt-207-6-0
+        /// 火球术击杀后恢复4%最大法力
+        /// </summary>
+        public const int LGTalentAttrPrompt20760 = 1496638465;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2110401-Prompt-208-6-0
+        /// 火雨每跳伤害提高5%
+        /// </summary>
+        public const int LGTalentAttrPrompt20860 = 524788392;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2110402-Prompt-209-6-0
+        /// 火雨每跳伤害提高10%
+        /// </summary>
+        public const int LGTalentAttrPrompt20960 = 418853460;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2110403-Prompt-210-6-0
+        /// 火雨每跳伤害提高15%
+        /// </summary>
+        public const int LGTalentAttrPrompt21060 = 1176255719;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2110501-Prompt-211-6-0
+        /// 火球术溅射2米内另一名敌人，造成12%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt21160 = 1177328891;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2110502-Prompt-212-6-0
+        /// 火球术溅射2米内另一名敌人，造成24%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt21260 = 232192277;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2110601-Prompt-213-6-0
+        /// 火焰法术消耗降低3%
+        /// </summary>
+        public const int LGTalentAttrPrompt21360 = 927212058;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2110602-Prompt-214-6-0
+        /// 火焰法术消耗降低6%
+        /// </summary>
+        public const int LGTalentAttrPrompt21460 = 47557556;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2110603-Prompt-215-6-0
+        /// 火焰法术消耗降低9%
+        /// </summary>
+        public const int LGTalentAttrPrompt21560 = 1807030278;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2110604-Prompt-216-6-0
+        /// 火焰法术消耗降低12%
+        /// </summary>
+        public const int LGTalentAttrPrompt21660 = 1968839300;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2110605-Prompt-217-6-0
+        /// 火焰法术消耗降低15%
+        /// </summary>
+        public const int LGTalentAttrPrompt21760 = 382400738;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2110701-Prompt-218-6-0
+        /// 火球术使目标灼烧4秒，每秒造成12%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt21860 = 2100265714;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2110801-Prompt-219-6-0
+        /// 引燃每跳追加3%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt21960 = 1238765518;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2110802-Prompt-220-6-0
+        /// 引燃每跳追加6%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt22060 = 1707107209;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2110803-Prompt-221-6-0
+        /// 引燃每跳追加9%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt22160 = 225493063;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2110901-Prompt-222-6-0
+        /// 火焰直接命中使目标火抗降低2点，持续5秒
+        /// </summary>
+        public const int LGTalentAttrPrompt22260 = 1857914873;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2110902-Prompt-223-6-0
+        /// 火焰直接命中使目标火抗降低4点，持续5秒
+        /// </summary>
+        public const int LGTalentAttrPrompt22360 = 1503880949;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2110903-Prompt-224-6-0
+        /// 火焰直接命中使目标火抗降低6点，持续5秒
+        /// </summary>
+        public const int LGTalentAttrPrompt22460 = 417225093;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2110904-Prompt-225-6-0
+        /// 火焰直接命中使目标火抗降低8点，持续5秒
+        /// </summary>
+        public const int LGTalentAttrPrompt22560 = 1362096017;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2110905-Prompt-226-6-0
+        /// 火焰直接命中使目标火抗降低10点，持续5秒
+        /// </summary>
+        public const int LGTalentAttrPrompt22660 = 1589976865;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2111001-Prompt-227-6-0
+        /// 对持续受伤目标的火球术直接伤害提高5%
+        /// </summary>
+        public const int LGTalentAttrPrompt22760 = 526565416;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2111002-Prompt-228-6-0
+        /// 对持续受伤目标的火球术直接伤害提高10%
+        /// </summary>
+        public const int LGTalentAttrPrompt22860 = 2117538306;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2111003-Prompt-229-6-0
+        /// 对持续受伤目标的火球术直接伤害提高15%
+        /// </summary>
+        public const int LGTalentAttrPrompt22960 = 2020945020;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2111101-Prompt-230-6-0
+        /// 火球术命中本人灼烧目标，向3米内最多2个未灼烧目标复制剩余灼烧，冷却3秒
+        /// </summary>
+        public const int LGTalentAttrPrompt23060 = 1614165845;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2111201-Prompt-231-6-0
+        /// 扩散距离增加0.5米
+        /// </summary>
+        public const int LGTalentAttrPrompt23160 = 196939645;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2111202-Prompt-232-6-0
+        /// 扩散距离增加1米
+        /// </summary>
+        public const int LGTalentAttrPrompt23260 = 1634135271;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2111203-Prompt-233-6-0
+        /// 扩散距离增加1.5米
+        /// </summary>
+        public const int LGTalentAttrPrompt23360 = 874366385;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2111301-Prompt-234-6-0
+        /// 火雨对灼烧目标增伤5%
+        /// </summary>
+        public const int LGTalentAttrPrompt23460 = 1082675947;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2111302-Prompt-235-6-0
+        /// 火雨对灼烧目标增伤10%
+        /// </summary>
+        public const int LGTalentAttrPrompt23560 = 1824409799;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2111303-Prompt-236-6-0
+        /// 火雨对灼烧目标增伤15%
+        /// </summary>
+        public const int LGTalentAttrPrompt23660 = 479233211;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2111304-Prompt-237-6-0
+        /// 火雨对灼烧目标增伤20%
+        /// </summary>
+        public const int LGTalentAttrPrompt23760 = 1034037095;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2111305-Prompt-238-6-0
+        /// 火雨对灼烧目标增伤25%
+        /// </summary>
+        public const int LGTalentAttrPrompt23860 = 9166331;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2111401-Prompt-239-6-0
+        /// 灼烧目标死亡时对3米内最多4个敌人造成30%攻击伤害，冷却2秒
+        /// </summary>
+        public const int LGTalentAttrPrompt23960 = 1157581175;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2111402-Prompt-240-6-0
+        /// 灼烧目标死亡时对3米内最多4个敌人造成60%攻击伤害，冷却2秒
+        /// </summary>
+        public const int LGTalentAttrPrompt24060 = 933856280;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2111501-Prompt-241-6-0
+        /// 火雨首跳引燃最多6人，末跳结算并移除本人的剩余灼烧。提前中断没有末跳
+        /// </summary>
+        public const int LGTalentAttrPrompt24160 = 1584016685;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2120101-Prompt-242-6-0
+        /// 冰霜风暴增伤4%
+        /// </summary>
+        public const int LGTalentAttrPrompt24260 = 1885468828;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2120102-Prompt-243-6-0
+        /// 冰霜风暴增伤8%
+        /// </summary>
+        public const int LGTalentAttrPrompt24360 = 1515912828;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2120103-Prompt-244-6-0
+        /// 冰霜风暴增伤12%
+        /// </summary>
+        public const int LGTalentAttrPrompt24460 = 1396806684;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2120104-Prompt-245-6-0
+        /// 冰霜风暴增伤16%
+        /// </summary>
+        public const int LGTalentAttrPrompt24560 = 1117414140;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2120105-Prompt-246-6-0
+        /// 冰霜风暴增伤20%
+        /// </summary>
+        public const int LGTalentAttrPrompt24660 = 110184580;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2120201-Prompt-247-6-0
+        /// 受到近战攻击后令攻击者减速8%，持续2秒
+        /// </summary>
+        public const int LGTalentAttrPrompt24760 = 2109821728;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2120202-Prompt-248-6-0
+        /// 受到近战攻击后令攻击者减速16%，持续2秒
+        /// </summary>
+        public const int LGTalentAttrPrompt24860 = 924218466;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2120203-Prompt-249-6-0
+        /// 受到近战攻击后令攻击者减速24%，持续2秒
+        /// </summary>
+        public const int LGTalentAttrPrompt24960 = 1128419956;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2120301-Prompt-250-6-0
+        /// 冰霜风暴消耗降低10%
+        /// </summary>
+        public const int LGTalentAttrPrompt25060 = 1240976773;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2120302-Prompt-251-6-0
+        /// 冰霜风暴消耗降低20%
+        /// </summary>
+        public const int LGTalentAttrPrompt25160 = 990038269;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2120401-Prompt-252-6-0
+        /// 对移动受限的目标直接增伤4%
+        /// </summary>
+        public const int LGTalentAttrPrompt25260 = 24098336;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2120402-Prompt-253-6-0
+        /// 对移动受限的目标直接增伤8%
+        /// </summary>
+        public const int LGTalentAttrPrompt25360 = 255838312;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2120403-Prompt-254-6-0
+        /// 对移动受限的目标直接增伤12%
+        /// </summary>
+        public const int LGTalentAttrPrompt25460 = 587073088;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2120501-Prompt-255-6-0
+        /// 瞬移后获得6%最大生命护盾，持续4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt25560 = 311769076;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2120502-Prompt-256-6-0
+        /// 瞬移后获得12%最大生命护盾，持续4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt25660 = 1628065006;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2120601-Prompt-257-6-0
+        /// 冰霜暴击率增加1点
+        /// </summary>
+        public const int LGTalentAttrPrompt25760 = 2067622649;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2120602-Prompt-258-6-0
+        /// 冰霜暴击率增加2点
+        /// </summary>
+        public const int LGTalentAttrPrompt25860 = 1042771155;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2120603-Prompt-259-6-0
+        /// 冰霜暴击率增加3点
+        /// </summary>
+        public const int LGTalentAttrPrompt25960 = 841563713;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2120604-Prompt-260-6-0
+        /// 冰霜暴击率增加4点
+        /// </summary>
+        public const int LGTalentAttrPrompt26060 = 339088322;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2120605-Prompt-261-6-0
+        /// 冰霜暴击率增加5点
+        /// </summary>
+        public const int LGTalentAttrPrompt26160 = 478838988;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2120701-Prompt-262-6-0
+        /// 冰霜风暴首次命中每名敌人令其减速30%，持续3秒
+        /// </summary>
+        public const int LGTalentAttrPrompt26260 = 776800184;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2120801-Prompt-263-6-0
+        /// 寒潮延长0.5秒
+        /// </summary>
+        public const int LGTalentAttrPrompt26360 = 1405154300;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2120802-Prompt-264-6-0
+        /// 寒潮延长1秒
+        /// </summary>
+        public const int LGTalentAttrPrompt26460 = 1236470326;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2120803-Prompt-265-6-0
+        /// 寒潮延长1.5秒
+        /// </summary>
+        public const int LGTalentAttrPrompt26560 = 351502032;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2120901-Prompt-266-6-0
+        /// 电击术命中减速目标追加10%攻击伤害，冷却3秒
+        /// </summary>
+        public const int LGTalentAttrPrompt26660 = 1827591554;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2120902-Prompt-267-6-0
+        /// 电击术命中减速目标追加20%攻击伤害，冷却3秒
+        /// </summary>
+        public const int LGTalentAttrPrompt26760 = 754287742;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2120903-Prompt-268-6-0
+        /// 电击术命中减速目标追加30%攻击伤害，冷却3秒
+        /// </summary>
+        public const int LGTalentAttrPrompt26860 = 1590771722;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2120904-Prompt-269-6-0
+        /// 电击术命中减速目标追加40%攻击伤害，冷却3秒
+        /// </summary>
+        public const int LGTalentAttrPrompt26960 = 703414086;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2120905-Prompt-270-6-0
+        /// 电击术命中减速目标追加50%攻击伤害，冷却3秒
+        /// </summary>
+        public const int LGTalentAttrPrompt27060 = 2119378665;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2121001-Prompt-271-6-0
+        /// 风暴结束留下半径3米霜地1秒，减速25%
+        /// </summary>
+        public const int LGTalentAttrPrompt27160 = 1335307424;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2121002-Prompt-272-6-0
+        /// 风暴结束留下半径3米霜地2秒，减速25%
+        /// </summary>
+        public const int LGTalentAttrPrompt27260 = 1421346890;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2121003-Prompt-273-6-0
+        /// 风暴结束留下半径3米霜地3秒，减速25%
+        /// </summary>
+        public const int LGTalentAttrPrompt27360 = 654801264;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2121101-Prompt-274-6-0
+        /// 同次风暴第3次命中同一敌人时定身1秒，每目标一次，首领改为减速15%
+        /// </summary>
+        public const int LGTalentAttrPrompt27460 = 483101506;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2121201-Prompt-275-6-0
+        /// 定身延长0.2秒
+        /// </summary>
+        public const int LGTalentAttrPrompt27560 = 47506586;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2121202-Prompt-276-6-0
+        /// 定身延长0.4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt27660 = 629466980;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2121203-Prompt-277-6-0
+        /// 定身延长0.6秒
+        /// </summary>
+        public const int LGTalentAttrPrompt27760 = 1387948106;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2121301-Prompt-278-6-0
+        /// 风暴命中至少3人返还本次冷却的5%，每次施法限一次
+        /// </summary>
+        public const int LGTalentAttrPrompt27860 = 908927988;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2121302-Prompt-279-6-0
+        /// 风暴命中至少3人返还本次冷却的10%，每次施法限一次
+        /// </summary>
+        public const int LGTalentAttrPrompt27960 = 1260473920;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2121303-Prompt-280-6-0
+        /// 风暴命中至少3人返还本次冷却的15%，每次施法限一次
+        /// </summary>
+        public const int LGTalentAttrPrompt28060 = 147128653;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2121304-Prompt-281-6-0
+        /// 风暴命中至少3人返还本次冷却的20%，每次施法限一次
+        /// </summary>
+        public const int LGTalentAttrPrompt28160 = 1737315217;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2121305-Prompt-282-6-0
+        /// 风暴命中至少3人返还本次冷却的25%，每次施法限一次
+        /// </summary>
+        public const int LGTalentAttrPrompt28260 = 820516345;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2121401-Prompt-283-6-0
+        /// 生命跌破30%时获得10%最大生命护盾，持续5秒，冷却25秒
+        /// </summary>
+        public const int LGTalentAttrPrompt28360 = 476026261;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2121402-Prompt-284-6-0
+        /// 生命跌破30%时获得20%最大生命护盾，持续5秒，冷却25秒
+        /// </summary>
+        public const int LGTalentAttrPrompt28460 = 1702922255;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2121501-Prompt-285-6-0
+        /// 冰缚首次触发时生成4米冰环5秒，圈内敌人减速40%，受到远程直接伤害提高12%，冷却15秒
+        /// </summary>
+        public const int LGTalentAttrPrompt28560 = 1797636418;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2200101-Prompt-286-6-0
+        /// 最大法力提高3%
+        /// </summary>
+        public const int LGTalentAttrPrompt28660 = 2098030951;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2200102-Prompt-287-6-0
+        /// 最大法力提高6%
+        /// </summary>
+        public const int LGTalentAttrPrompt28760 = 233855767;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2200103-Prompt-288-6-0
+        /// 最大法力提高9%
+        /// </summary>
+        public const int LGTalentAttrPrompt28860 = 1728747395;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2200104-Prompt-289-6-0
+        /// 最大法力提高12%
+        /// </summary>
+        public const int LGTalentAttrPrompt28960 = 1870086755;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2200201-Prompt-291-6-0
+        /// 治疗法术耗蓝降低4%
+        /// </summary>
+        public const int LGTalentAttrPrompt29160 = 743152760;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2200202-Prompt-292-6-0
+        /// 治疗法术耗蓝降低8%
+        /// </summary>
+        public const int LGTalentAttrPrompt29260 = 1109692714;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2200203-Prompt-293-6-0
+        /// 治疗法术耗蓝降低12%
+        /// </summary>
+        public const int LGTalentAttrPrompt29360 = 2106328104;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2200301-Prompt-294-6-0
+        /// 受到暴击伤害降低10%
+        /// </summary>
+        public const int LGTalentAttrPrompt29460 = 373782146;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2200302-Prompt-295-6-0
+        /// 受到暴击伤害降低20%
+        /// </summary>
+        public const int LGTalentAttrPrompt29560 = 1375267178;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2200401-Prompt-296-6-0
+        /// 精神提高4%
+        /// </summary>
+        public const int LGTalentAttrPrompt29660 = 2072666547;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2200402-Prompt-297-6-0
+        /// 精神提高8%
+        /// </summary>
+        public const int LGTalentAttrPrompt29760 = 1965291275;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2200403-Prompt-298-6-0
+        /// 精神提高12%
+        /// </summary>
+        public const int LGTalentAttrPrompt29860 = 655172351;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2200501-Prompt-299-6-0
+        /// 治疗暴击后恢复2%最大法力，冷却5秒
+        /// </summary>
+        public const int LGTalentAttrPrompt29960 = 1471887587;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2200502-Prompt-300-6-0
+        /// 治疗暴击后恢复4%最大法力，冷却5秒
+        /// </summary>
+        public const int LGTalentAttrPrompt30060 = 1711445365;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2200601-Prompt-301-6-0
+        /// 受治疗目标防御提高3%，持续4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt30160 = 1801307386;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2200602-Prompt-302-6-0
+        /// 受治疗目标防御提高6%，持续4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt30260 = 1523973860;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2200603-Prompt-303-6-0
+        /// 受治疗目标防御提高9%，持续4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt30360 = 1253461318;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2200604-Prompt-304-6-0
+        /// 受治疗目标防御提高12%，持续4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt30460 = 1197860884;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2200605-Prompt-305-6-0
+        /// 受治疗目标防御提高15%，持续4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt30560 = 1901503330;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2200701-Prompt-306-6-0
+        /// 治疗术附加目标最大生命8%的护盾，持续6秒，每目标冷却8秒
+        /// </summary>
+        public const int LGTalentAttrPrompt30660 = 1281800294;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2200801-Prompt-307-6-0
+        /// 光盾额外吸收目标最大生命2%的伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt30760 = 979409246;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2200802-Prompt-308-6-0
+        /// 光盾额外吸收目标最大生命4%的伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt30860 = 1663905680;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2200803-Prompt-309-6-0
+        /// 光盾额外吸收目标最大生命6%的伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt30960 = 1782916830;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2200901-Prompt-310-6-0
+        /// 治疗仇恨降低8%
+        /// </summary>
+        public const int LGTalentAttrPrompt31060 = 1207393067;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2200902-Prompt-311-6-0
+        /// 治疗仇恨降低16%
+        /// </summary>
+        public const int LGTalentAttrPrompt31160 = 1329021495;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2200903-Prompt-312-6-0
+        /// 治疗仇恨降低24%
+        /// </summary>
+        public const int LGTalentAttrPrompt31260 = 2038608087;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2200904-Prompt-313-6-0
+        /// 治疗仇恨降低32%
+        /// </summary>
+        public const int LGTalentAttrPrompt31360 = 1208388147;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2200905-Prompt-314-6-0
+        /// 治疗仇恨降低40%
+        /// </summary>
+        public const int LGTalentAttrPrompt31460 = 696108019;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2201001-Prompt-315-6-0
+        /// 生命输送首目标减速剩余时间缩短25%
+        /// </summary>
+        public const int LGTalentAttrPrompt31560 = 482983218;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2201002-Prompt-316-6-0
+        /// 生命输送首目标减速剩余时间缩短50%
+        /// </summary>
+        public const int LGTalentAttrPrompt31660 = 697900508;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2201003-Prompt-317-6-0
+        /// 生命输送首目标减速剩余时间缩短75%
+        /// </summary>
+        public const int LGTalentAttrPrompt31760 = 1582016862;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2201101-Prompt-318-6-0
+        /// 光盾破裂后6秒内下一次治疗术冷却缩短3秒，冷却10秒
+        /// </summary>
+        public const int LGTalentAttrPrompt31860 = 2059563528;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2201201-Prompt-319-6-0
+        /// 光盾破裂恢复施法者2%最大法力
+        /// </summary>
+        public const int LGTalentAttrPrompt31960 = 318376388;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2201202-Prompt-320-6-0
+        /// 光盾破裂恢复施法者4%最大法力
+        /// </summary>
+        public const int LGTalentAttrPrompt32060 = 803303607;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2201203-Prompt-321-6-0
+        /// 光盾破裂恢复施法者6%最大法力
+        /// </summary>
+        public const int LGTalentAttrPrompt32160 = 13816937;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2201301-Prompt-322-6-0
+        /// 有盾目标受到本人治疗提高4%
+        /// </summary>
+        public const int LGTalentAttrPrompt32260 = 1516977499;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2201302-Prompt-323-6-0
+        /// 有盾目标受到本人治疗提高8%
+        /// </summary>
+        public const int LGTalentAttrPrompt32360 = 1039746315;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2201303-Prompt-324-6-0
+        /// 有盾目标受到本人治疗提高12%
+        /// </summary>
+        public const int LGTalentAttrPrompt32460 = 609835307;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2201304-Prompt-325-6-0
+        /// 有盾目标受到本人治疗提高16%
+        /// </summary>
+        public const int LGTalentAttrPrompt32560 = 200026491;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2201305-Prompt-326-6-0
+        /// 有盾目标受到本人治疗提高20%
+        /// </summary>
+        public const int LGTalentAttrPrompt32660 = 2045183531;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2201401-Prompt-327-6-0
+        /// 8米内其他英雄生命跌破20%时获得其最大生命10%的护盾4秒，冷却25秒
+        /// </summary>
+        public const int LGTalentAttrPrompt32760 = 677486563;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2201402-Prompt-328-6-0
+        /// 8米内其他英雄生命跌破20%时获得其最大生命20%的护盾4秒，冷却25秒
+        /// </summary>
+        public const int LGTalentAttrPrompt32860 = 1796215845;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2201501-Prompt-329-6-0
+        /// 光盾被打破后生成半径4米庇护区6秒，友方英雄及建筑减伤20%，冷却22秒
+        /// </summary>
+        public const int LGTalentAttrPrompt32960 = 407581640;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2210101-Prompt-330-6-0
+        /// 治疗术治疗量提高4%
+        /// </summary>
+        public const int LGTalentAttrPrompt33060 = 38798816;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2210102-Prompt-331-6-0
+        /// 治疗术治疗量提高8%
+        /// </summary>
+        public const int LGTalentAttrPrompt33160 = 355963444;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2210103-Prompt-332-6-0
+        /// 治疗术治疗量提高12%
+        /// </summary>
+        public const int LGTalentAttrPrompt33260 = 1168977896;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2210104-Prompt-333-6-0
+        /// 治疗术治疗量提高16%
+        /// </summary>
+        public const int LGTalentAttrPrompt33360 = 1129706420;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2210105-Prompt-334-6-0
+        /// 治疗术治疗量提高20%
+        /// </summary>
+        public const int LGTalentAttrPrompt33460 = 1866608440;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2210201-Prompt-335-6-0
+        /// 治疗低于35%生命的英雄时治疗量提高8%
+        /// </summary>
+        public const int LGTalentAttrPrompt33560 = 978051320;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2210202-Prompt-336-6-0
+        /// 治疗低于35%生命的英雄时治疗量提高16%
+        /// </summary>
+        public const int LGTalentAttrPrompt33660 = 950238882;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2210203-Prompt-337-6-0
+        /// 治疗低于35%生命的英雄时治疗量提高24%
+        /// </summary>
+        public const int LGTalentAttrPrompt33760 = 1941592404;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2210301-Prompt-338-6-0
+        /// 生命输送消耗降低8%
+        /// </summary>
+        public const int LGTalentAttrPrompt33860 = 1452500502;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2210302-Prompt-339-6-0
+        /// 生命输送消耗降低16%
+        /// </summary>
+        public const int LGTalentAttrPrompt33960 = 510006262;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2210401-Prompt-340-6-0
+        /// 治疗暴击率增加2点
+        /// </summary>
+        public const int LGTalentAttrPrompt34060 = 897690062;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2210402-Prompt-341-6-0
+        /// 治疗暴击率增加4点
+        /// </summary>
+        public const int LGTalentAttrPrompt34160 = 390716750;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2210403-Prompt-342-6-0
+        /// 治疗暴击率增加6点
+        /// </summary>
+        public const int LGTalentAttrPrompt34260 = 2118459134;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2210501-Prompt-343-6-0
+        /// 治疗术令目标减伤5%，持续3秒
+        /// </summary>
+        public const int LGTalentAttrPrompt34360 = 233032602;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2210502-Prompt-344-6-0
+        /// 治疗术令目标减伤10%，持续3秒
+        /// </summary>
+        public const int LGTalentAttrPrompt34460 = 1253154308;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2210601-Prompt-345-6-0
+        /// 生命输送每跳治疗提高3%
+        /// </summary>
+        public const int LGTalentAttrPrompt34560 = 811558559;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2210602-Prompt-346-6-0
+        /// 生命输送每跳治疗提高6%
+        /// </summary>
+        public const int LGTalentAttrPrompt34660 = 1672966321;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2210603-Prompt-347-6-0
+        /// 生命输送每跳治疗提高9%
+        /// </summary>
+        public const int LGTalentAttrPrompt34760 = 865904687;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2210604-Prompt-348-6-0
+        /// 生命输送每跳治疗提高12%
+        /// </summary>
+        public const int LGTalentAttrPrompt34860 = 711570565;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2210605-Prompt-349-6-0
+        /// 生命输送每跳治疗提高15%
+        /// </summary>
+        public const int LGTalentAttrPrompt34960 = 457338127;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2210701-Prompt-350-6-0
+        /// 治疗术有效治疗量的24%在4秒内分4次追加，重复刷新
+        /// </summary>
+        public const int LGTalentAttrPrompt35060 = 1978516828;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2210801-Prompt-351-6-0
+        /// 愈合总治疗比例增加6点
+        /// </summary>
+        public const int LGTalentAttrPrompt35160 = 1396753452;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2210802-Prompt-352-6-0
+        /// 愈合总治疗比例增加12点
+        /// </summary>
+        public const int LGTalentAttrPrompt35260 = 1958886942;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2210803-Prompt-353-6-0
+        /// 愈合总治疗比例增加18点
+        /// </summary>
+        public const int LGTalentAttrPrompt35360 = 645958224;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2210901-Prompt-354-6-0
+        /// 治疗其他英雄时治疗术效果提高3%
+        /// </summary>
+        public const int LGTalentAttrPrompt35460 = 585801938;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2210902-Prompt-355-6-0
+        /// 治疗其他英雄时治疗术效果提高6%
+        /// </summary>
+        public const int LGTalentAttrPrompt35560 = 623647218;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2210903-Prompt-356-6-0
+        /// 治疗其他英雄时治疗术效果提高9%
+        /// </summary>
+        public const int LGTalentAttrPrompt35660 = 246159354;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2210904-Prompt-357-6-0
+        /// 治疗其他英雄时治疗术效果提高12%
+        /// </summary>
+        public const int LGTalentAttrPrompt35760 = 2146006210;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2210905-Prompt-358-6-0
+        /// 治疗其他英雄时治疗术效果提高15%
+        /// </summary>
+        public const int LGTalentAttrPrompt35860 = 690020650;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2211001-Prompt-359-6-0
+        /// 过量治疗的10%转为护盾，上限为目标最大生命10%，持续5秒
+        /// </summary>
+        public const int LGTalentAttrPrompt35960 = 1018471507;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2211002-Prompt-360-6-0
+        /// 过量治疗的20%转为护盾，上限为目标最大生命10%，持续5秒
+        /// </summary>
+        public const int LGTalentAttrPrompt36060 = 1102046000;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2211003-Prompt-361-6-0
+        /// 过量治疗的30%转为护盾，上限为目标最大生命10%，持续5秒
+        /// </summary>
+        public const int LGTalentAttrPrompt36160 = 1135981694;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2211101-Prompt-362-6-0
+        /// 生命输送额外跳跃1次，治疗量为上一跳65%，优先未命中的缺血英雄
+        /// </summary>
+        public const int LGTalentAttrPrompt36260 = 1348706400;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2211201-Prompt-363-6-0
+        /// 额外一跳比例增加8点
+        /// </summary>
+        public const int LGTalentAttrPrompt36360 = 1593597704;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2211202-Prompt-364-6-0
+        /// 额外一跳比例增加16点
+        /// </summary>
+        public const int LGTalentAttrPrompt36460 = 62592882;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2211203-Prompt-365-6-0
+        /// 额外一跳比例增加24点
+        /// </summary>
+        public const int LGTalentAttrPrompt36560 = 847344064;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2211301-Prompt-366-6-0
+        /// 8米内至少2名英雄低于半血时治疗提高4%
+        /// </summary>
+        public const int LGTalentAttrPrompt36660 = 479224050;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2211302-Prompt-367-6-0
+        /// 8米内至少2名英雄低于半血时治疗提高8%
+        /// </summary>
+        public const int LGTalentAttrPrompt36760 = 1162238558;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2211303-Prompt-368-6-0
+        /// 8米内至少2名英雄低于半血时治疗提高12%
+        /// </summary>
+        public const int LGTalentAttrPrompt36860 = 122530878;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2211304-Prompt-369-6-0
+        /// 8米内至少2名英雄低于半血时治疗提高16%
+        /// </summary>
+        public const int LGTalentAttrPrompt36960 = 1332827010;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2211305-Prompt-370-6-0
+        /// 8米内至少2名英雄低于半血时治疗提高20%
+        /// </summary>
+        public const int LGTalentAttrPrompt37060 = 955291497;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2211401-Prompt-371-6-0
+        /// 生命输送有效治疗至少3人时返还本次耗蓝15%
+        /// </summary>
+        public const int LGTalentAttrPrompt37160 = 1445944945;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2211402-Prompt-372-6-0
+        /// 生命输送有效治疗至少3人时返还本次耗蓝30%
+        /// </summary>
+        public const int LGTalentAttrPrompt37260 = 1121097627;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2211501-Prompt-373-6-0
+        /// 8米内至少2名英雄低于40%生命时，为最多5名存活英雄各恢复18%最大生命，冷却45秒
+        /// </summary>
+        public const int LGTalentAttrPrompt37360 = 2023061642;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2220101-Prompt-374-6-0
+        /// 毒球术直接增伤4%
+        /// </summary>
+        public const int LGTalentAttrPrompt37460 = 839605391;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2220102-Prompt-375-6-0
+        /// 毒球术直接增伤8%
+        /// </summary>
+        public const int LGTalentAttrPrompt37560 = 140142931;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2220103-Prompt-376-6-0
+        /// 毒球术直接增伤12%
+        /// </summary>
+        public const int LGTalentAttrPrompt37660 = 2146149955;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2220104-Prompt-377-6-0
+        /// 毒球术直接增伤16%
+        /// </summary>
+        public const int LGTalentAttrPrompt37760 = 512957407;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2220105-Prompt-378-6-0
+        /// 毒球术直接增伤20%
+        /// </summary>
+        public const int LGTalentAttrPrompt37860 = 968713095;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2220201-Prompt-379-6-0
+        /// 毒球术降低目标暗抗3点，持续5秒
+        /// </summary>
+        public const int LGTalentAttrPrompt37960 = 1057176535;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2220202-Prompt-380-6-0
+        /// 毒球术降低目标暗抗6点，持续5秒
+        /// </summary>
+        public const int LGTalentAttrPrompt38060 = 207937928;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2220203-Prompt-381-6-0
+        /// 毒球术降低目标暗抗9点，持续5秒
+        /// </summary>
+        public const int LGTalentAttrPrompt38160 = 129615558;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2220301-Prompt-382-6-0
+        /// 伤害仇恨降低10%
+        /// </summary>
+        public const int LGTalentAttrPrompt38260 = 2050824680;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2220302-Prompt-383-6-0
+        /// 伤害仇恨降低20%
+        /// </summary>
+        public const int LGTalentAttrPrompt38360 = 1018112936;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2220401-Prompt-384-6-0
+        /// 毒球术暴击率增加2点
+        /// </summary>
+        public const int LGTalentAttrPrompt38460 = 646965937;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2220402-Prompt-385-6-0
+        /// 毒球术暴击率增加4点
+        /// </summary>
+        public const int LGTalentAttrPrompt38560 = 666834529;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2220403-Prompt-386-6-0
+        /// 毒球术暴击率增加6点
+        /// </summary>
+        public const int LGTalentAttrPrompt38660 = 1869136213;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2220501-Prompt-387-6-0
+        /// 毒球术命中恢复1%最大法力，冷却3秒
+        /// </summary>
+        public const int LGTalentAttrPrompt38760 = 1740344561;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2220502-Prompt-388-6-0
+        /// 毒球术命中恢复2%最大法力，冷却3秒
+        /// </summary>
+        public const int LGTalentAttrPrompt38860 = 1232431515;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2220601-Prompt-389-6-0
+        /// 毒球术减速4%，持续2秒
+        /// </summary>
+        public const int LGTalentAttrPrompt38960 = 94861168;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2220602-Prompt-390-6-0
+        /// 毒球术减速8%，持续2秒
+        /// </summary>
+        public const int LGTalentAttrPrompt39060 = 1792941153;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2220603-Prompt-391-6-0
+        /// 毒球术减速12%，持续2秒
+        /// </summary>
+        public const int LGTalentAttrPrompt39160 = 1680200811;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2220604-Prompt-392-6-0
+        /// 毒球术减速16%，持续2秒
+        /// </summary>
+        public const int LGTalentAttrPrompt39260 = 1352541145;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2220605-Prompt-393-6-0
+        /// 毒球术减速20%，持续2秒
+        /// </summary>
+        public const int LGTalentAttrPrompt39360 = 1229143807;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2220701-Prompt-394-6-0
+        /// 毒球术附加5秒暗影伤害，每秒造成9%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt39460 = 669813155;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2220801-Prompt-395-6-0
+        /// 苦痛每跳增加2%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt39560 = 737446451;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2220802-Prompt-396-6-0
+        /// 苦痛每跳增加4%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt39660 = 1681461141;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2220803-Prompt-397-6-0
+        /// 苦痛每跳增加6%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt39760 = 1958628291;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2220901-Prompt-398-6-0
+        /// 毒球术使敌人对建筑和英雄伤害降低2%，持续4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt39860 = 1874732317;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2220902-Prompt-399-6-0
+        /// 毒球术使敌人对建筑和英雄伤害降低4%，持续4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt39960 = 1677263469;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2220903-Prompt-400-6-0
+        /// 毒球术使敌人对建筑和英雄伤害降低6%，持续4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt40060 = 68107479;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2220904-Prompt-401-6-0
+        /// 毒球术使敌人对建筑和英雄伤害降低8%，持续4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt40160 = 93031515;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2220905-Prompt-402-6-0
+        /// 毒球术使敌人对建筑和英雄伤害降低10%，持续4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt40260 = 827493843;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2221001-Prompt-403-6-0
+        /// 毒球术命中后6秒内下一次治疗术耗蓝降低10%
+        /// </summary>
+        public const int LGTalentAttrPrompt40360 = 1900568578;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2221002-Prompt-404-6-0
+        /// 毒球术命中后6秒内下一次治疗术耗蓝降低20%
+        /// </summary>
+        public const int LGTalentAttrPrompt40460 = 125980808;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2221003-Prompt-405-6-0
+        /// 毒球术命中后6秒内下一次治疗术耗蓝降低30%
+        /// </summary>
+        public const int LGTalentAttrPrompt40560 = 1763182726;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2221101-Prompt-406-6-0
+        /// 毒球术直接实伤的25%治疗8米内生命比例最低的英雄，单次上限为目标最大生命5%
+        /// </summary>
+        public const int LGTalentAttrPrompt40660 = 1798170428;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2221201-Prompt-407-6-0
+        /// 赎罪转化比例增加5点，上限不变
+        /// </summary>
+        public const int LGTalentAttrPrompt40760 = 1682539856;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2221202-Prompt-408-6-0
+        /// 赎罪转化比例增加10点，上限不变
+        /// </summary>
+        public const int LGTalentAttrPrompt40860 = 878516846;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2221203-Prompt-409-6-0
+        /// 赎罪转化比例增加15点，上限不变
+        /// </summary>
+        public const int LGTalentAttrPrompt40960 = 1786662164;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2221301-Prompt-410-6-0
+        /// 毒球术对本人苦痛目标增伤4%
+        /// </summary>
+        public const int LGTalentAttrPrompt41060 = 1912858865;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2221302-Prompt-411-6-0
+        /// 毒球术对本人苦痛目标增伤8%
+        /// </summary>
+        public const int LGTalentAttrPrompt41160 = 333072541;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2221303-Prompt-412-6-0
+        /// 毒球术对本人苦痛目标增伤12%
+        /// </summary>
+        public const int LGTalentAttrPrompt41260 = 13502593;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2221304-Prompt-413-6-0
+        /// 毒球术对本人苦痛目标增伤16%
+        /// </summary>
+        public const int LGTalentAttrPrompt41360 = 1924337045;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2221305-Prompt-414-6-0
+        /// 毒球术对本人苦痛目标增伤20%
+        /// </summary>
+        public const int LGTalentAttrPrompt41460 = 1456098641;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2221401-Prompt-415-6-0
+        /// 苦痛目标死亡时，6米内生命比例最低的2名英雄各恢复3%最大生命，冷却6秒
+        /// </summary>
+        public const int LGTalentAttrPrompt41560 = 506029357;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2221402-Prompt-416-6-0
+        /// 苦痛目标死亡时，6米内生命比例最低的2名英雄各恢复6%最大生命，冷却6秒
+        /// </summary>
+        public const int LGTalentAttrPrompt41660 = 1572700019;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2221501-Prompt-417-6-0
+        /// 苦痛每跳也触发15%转化的赎罪，毒球术直接命中的赎罪额外治疗第2名英雄，治疗量减半
+        /// </summary>
+        public const int LGTalentAttrPrompt41760 = 733858782;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2300101-Prompt-418-6-0
+        /// 双剑刺杀命中率增加2点
+        /// </summary>
+        public const int LGTalentAttrPrompt41860 = 1241202453;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2300102-Prompt-419-6-0
+        /// 双剑刺杀命中率增加4点
+        /// </summary>
+        public const int LGTalentAttrPrompt41960 = 796935841;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2300103-Prompt-420-6-0
+        /// 双剑刺杀命中率增加6点
+        /// </summary>
+        public const int LGTalentAttrPrompt42060 = 638512552;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2300104-Prompt-421-6-0
+        /// 双剑刺杀命中率增加8点
+        /// </summary>
+        public const int LGTalentAttrPrompt42160 = 361810524;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2300105-Prompt-422-6-0
+        /// 双剑刺杀命中率增加10点
+        /// </summary>
+        public const int LGTalentAttrPrompt42260 = 1123850072;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2300201-Prompt-423-6-0
+        /// 双剑刺杀增伤5%
+        /// </summary>
+        public const int LGTalentAttrPrompt42360 = 631881664;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2300202-Prompt-424-6-0
+        /// 双剑刺杀增伤10%
+        /// </summary>
+        public const int LGTalentAttrPrompt42460 = 883549798;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2300203-Prompt-425-6-0
+        /// 双剑刺杀增伤15%
+        /// </summary>
+        public const int LGTalentAttrPrompt42560 = 106624092;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2300301-Prompt-426-6-0
+        /// 追击低于30%生命敌人时移速提高10%
+        /// </summary>
+        public const int LGTalentAttrPrompt42660 = 2078340306;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2300302-Prompt-427-6-0
+        /// 追击低于30%生命敌人时移速提高20%
+        /// </summary>
+        public const int LGTalentAttrPrompt42760 = 208800954;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2300401-Prompt-428-6-0
+        /// 绞喉附加6秒流血，每秒造成3%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt42860 = 996220559;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2300402-Prompt-429-6-0
+        /// 绞喉附加6秒流血，每秒造成6%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt42960 = 25300519;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2300403-Prompt-430-6-0
+        /// 绞喉附加6秒流血，每秒造成9%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt43060 = 1581581496;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2300501-Prompt-431-6-0
+        /// 怒斩对低于30%生命目标增伤15%
+        /// </summary>
+        public const int LGTalentAttrPrompt43160 = 828346152;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2300502-Prompt-432-6-0
+        /// 怒斩对低于30%生命目标增伤30%
+        /// </summary>
+        public const int LGTalentAttrPrompt43260 = 66795910;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2300701-Prompt-438-6-0
+        /// 乱砍直接命中叠1层毒，最多3层，每层每秒造成5%攻击伤害，持续5秒
+        /// </summary>
+        public const int LGTalentAttrPrompt43860 = 1847578969;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2300801-Prompt-439-6-0
+        /// 每层毒每跳增加1%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt43960 = 910927217;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2300802-Prompt-440-6-0
+        /// 每层毒每跳增加2%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt44060 = 1219243230;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2300803-Prompt-441-6-0
+        /// 每层毒每跳增加3%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt44160 = 1957321276;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2300901-Prompt-442-6-0
+        /// 对流血或中毒目标直接增伤3%
+        /// </summary>
+        public const int LGTalentAttrPrompt44260 = 442373666;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2300902-Prompt-443-6-0
+        /// 对流血或中毒目标直接增伤6%
+        /// </summary>
+        public const int LGTalentAttrPrompt44360 = 2091247898;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2300903-Prompt-444-6-0
+        /// 对流血或中毒目标直接增伤9%
+        /// </summary>
+        public const int LGTalentAttrPrompt44460 = 767006842;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2300904-Prompt-445-6-0
+        /// 对流血或中毒目标直接增伤12%
+        /// </summary>
+        public const int LGTalentAttrPrompt44560 = 1589923322;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2300905-Prompt-446-6-0
+        /// 对流血或中毒目标直接增伤15%
+        /// </summary>
+        public const int LGTalentAttrPrompt44660 = 12476586;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2301001-Prompt-447-6-0
+        /// 绞喉降低目标受治疗量15%，持续5秒
+        /// </summary>
+        public const int LGTalentAttrPrompt44760 = 782180059;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2301002-Prompt-448-6-0
+        /// 绞喉降低目标受治疗量30%，持续5秒
+        /// </summary>
+        public const int LGTalentAttrPrompt44860 = 1019661145;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2301003-Prompt-449-6-0
+        /// 绞喉降低目标受治疗量45%，持续5秒
+        /// </summary>
+        public const int LGTalentAttrPrompt44960 = 2128559843;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2301101-Prompt-450-6-0
+        /// 双剑刺杀消耗本人全部毒层，每层追加30%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt45060 = 1445983406;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2301201-Prompt-451-6-0
+        /// 毒爆每层增加6%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt45160 = 253094114;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2301202-Prompt-452-6-0
+        /// 毒爆每层增加12%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt45260 = 2108179552;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2301203-Prompt-453-6-0
+        /// 毒爆每层增加18%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt45360 = 1930727026;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2301301-Prompt-454-6-0
+        /// 对低于25%生命敌人的近战暴击倍率增加8点
+        /// </summary>
+        public const int LGTalentAttrPrompt45460 = 2033017176;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2301302-Prompt-455-6-0
+        /// 对低于25%生命敌人的近战暴击倍率增加16点
+        /// </summary>
+        public const int LGTalentAttrPrompt45560 = 1395562480;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2301303-Prompt-456-6-0
+        /// 对低于25%生命敌人的近战暴击倍率增加24点
+        /// </summary>
+        public const int LGTalentAttrPrompt45660 = 976234716;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2301304-Prompt-457-6-0
+        /// 对低于25%生命敌人的近战暴击倍率增加32点
+        /// </summary>
+        public const int LGTalentAttrPrompt45760 = 369929012;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2301305-Prompt-458-6-0
+        /// 对低于25%生命敌人的近战暴击倍率增加40点
+        /// </summary>
+        public const int LGTalentAttrPrompt45860 = 229416976;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2301401-Prompt-459-6-0
+        /// 击杀后双剑刺杀剩余冷却减少2秒
+        /// </summary>
+        public const int LGTalentAttrPrompt45960 = 1093362304;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2301402-Prompt-460-6-0
+        /// 击杀后双剑刺杀剩余冷却减少4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt46060 = 1497637663;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2301501-Prompt-461-6-0
+        /// 满层毒爆后保留1层毒，目标低于30%生命时追加120%攻击伤害，附伤冷却6秒
+        /// </summary>
+        public const int LGTalentAttrPrompt46160 = 523822370;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2310101-Prompt-462-6-0
+        /// 乱砍增伤4%
+        /// </summary>
+        public const int LGTalentAttrPrompt46260 = 1141136277;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2310102-Prompt-463-6-0
+        /// 乱砍增伤8%
+        /// </summary>
+        public const int LGTalentAttrPrompt46360 = 195476901;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2310103-Prompt-464-6-0
+        /// 乱砍增伤12%
+        /// </summary>
+        public const int LGTalentAttrPrompt46460 = 770003417;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2310104-Prompt-465-6-0
+        /// 乱砍增伤16%
+        /// </summary>
+        public const int LGTalentAttrPrompt46560 = 797140729;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2310105-Prompt-466-6-0
+        /// 乱砍增伤20%
+        /// </summary>
+        public const int LGTalentAttrPrompt46660 = 1137897741;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2310301-Prompt-470-6-0
+        /// 被近战命中时有5%概率减免本次一半伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt47060 = 376228912;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2310302-Prompt-471-6-0
+        /// 被近战命中时有10%概率减免本次一半伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt47160 = 269341888;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2310401-Prompt-472-6-0
+        /// 猛击增伤6%
+        /// </summary>
+        public const int LGTalentAttrPrompt47260 = 175019157;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2310402-Prompt-473-6-0
+        /// 猛击增伤12%
+        /// </summary>
+        public const int LGTalentAttrPrompt47360 = 1839502149;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2310403-Prompt-474-6-0
+        /// 猛击增伤18%
+        /// </summary>
+        public const int LGTalentAttrPrompt47460 = 988189041;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2310501-Prompt-475-6-0
+        /// 狂风斩最大命中数增加1
+        /// </summary>
+        public const int LGTalentAttrPrompt47560 = 268683901;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2310502-Prompt-476-6-0
+        /// 狂风斩最大命中数增加2
+        /// </summary>
+        public const int LGTalentAttrPrompt47660 = 2071975843;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2310601-Prompt-477-6-0
+        /// 近战命中率增加1点
+        /// </summary>
+        public const int LGTalentAttrPrompt47760 = 598214776;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2310602-Prompt-478-6-0
+        /// 近战命中率增加2点
+        /// </summary>
+        public const int LGTalentAttrPrompt47860 = 541140294;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2310603-Prompt-479-6-0
+        /// 近战命中率增加3点
+        /// </summary>
+        public const int LGTalentAttrPrompt47960 = 1734451220;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2310604-Prompt-480-6-0
+        /// 近战命中率增加4点
+        /// </summary>
+        public const int LGTalentAttrPrompt48060 = 494296931;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2310605-Prompt-481-6-0
+        /// 近战命中率增加5点
+        /// </summary>
+        public const int LGTalentAttrPrompt48160 = 724630413;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2310701-Prompt-482-6-0
+        /// 乱砍每次施放命中得1点连击，最多3点。双剑刺杀命中消耗全部，每点增伤15%，脱战6秒清空
+        /// </summary>
+        public const int LGTalentAttrPrompt48260 = 620601165;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2310801-Prompt-483-6-0
+        /// 乱砍每次首次暴击有30%概率额外获得1点连击
+        /// </summary>
+        public const int LGTalentAttrPrompt48360 = 723850801;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2310802-Prompt-484-6-0
+        /// 乱砍每次首次暴击有60%概率额外获得1点连击
+        /// </summary>
+        public const int LGTalentAttrPrompt48460 = 721413647;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2310803-Prompt-485-6-0
+        /// 乱砍每次首次暴击有90%概率额外获得1点连击
+        /// </summary>
+        public const int LGTalentAttrPrompt48560 = 583300673;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2310901-Prompt-486-6-0
+        /// 狂风斩增伤4%
+        /// </summary>
+        public const int LGTalentAttrPrompt48660 = 1334885503;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2310902-Prompt-487-6-0
+        /// 狂风斩增伤8%
+        /// </summary>
+        public const int LGTalentAttrPrompt48760 = 1701086531;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2310903-Prompt-488-6-0
+        /// 狂风斩增伤12%
+        /// </summary>
+        public const int LGTalentAttrPrompt48860 = 1621779499;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2310904-Prompt-489-6-0
+        /// 狂风斩增伤16%
+        /// </summary>
+        public const int LGTalentAttrPrompt48960 = 1025256663;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2310905-Prompt-490-6-0
+        /// 狂风斩增伤20%
+        /// </summary>
+        public const int LGTalentAttrPrompt49060 = 1413157664;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2311001-Prompt-491-6-0
+        /// 猛击后4秒内下一次双剑刺杀对该目标增伤8%
+        /// </summary>
+        public const int LGTalentAttrPrompt49160 = 1405848593;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2311002-Prompt-492-6-0
+        /// 猛击后4秒内下一次双剑刺杀对该目标增伤16%
+        /// </summary>
+        public const int LGTalentAttrPrompt49260 = 1459895727;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2311003-Prompt-493-6-0
+        /// 猛击后4秒内下一次双剑刺杀对该目标增伤24%
+        /// </summary>
+        public const int LGTalentAttrPrompt49360 = 1526406245;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2311101-Prompt-494-6-0
+        /// 消耗3点连击后5秒内，单体近战命中向3米内另一敌人复制35%实伤，冷却10秒
+        /// </summary>
+        public const int LGTalentAttrPrompt49460 = 1883805475;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2311201-Prompt-495-6-0
+        /// 乱舞复制比例增加5点
+        /// </summary>
+        public const int LGTalentAttrPrompt49560 = 1181910827;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2311202-Prompt-496-6-0
+        /// 乱舞复制比例增加10点
+        /// </summary>
+        public const int LGTalentAttrPrompt49660 = 1284385825;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2311203-Prompt-497-6-0
+        /// 乱舞复制比例增加15点
+        /// </summary>
+        public const int LGTalentAttrPrompt49760 = 1490362319;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2311301-Prompt-498-6-0
+        /// 连续命中同一目标3次时攻击提高3%，持续5秒，不叠加
+        /// </summary>
+        public const int LGTalentAttrPrompt49860 = 1999794741;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2311302-Prompt-499-6-0
+        /// 连续命中同一目标3次时攻击提高6%，持续5秒，不叠加
+        /// </summary>
+        public const int LGTalentAttrPrompt49960 = 913707361;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2311303-Prompt-500-6-0
+        /// 连续命中同一目标3次时攻击提高9%，持续5秒，不叠加
+        /// </summary>
+        public const int LGTalentAttrPrompt50060 = 500054797;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2311304-Prompt-501-6-0
+        /// 连续命中同一目标3次时攻击提高12%，持续5秒，不叠加
+        /// </summary>
+        public const int LGTalentAttrPrompt50160 = 1522314813;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2311305-Prompt-502-6-0
+        /// 连续命中同一目标3次时攻击提高15%，持续5秒，不叠加
+        /// </summary>
+        public const int LGTalentAttrPrompt50260 = 1700334389;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2311401-Prompt-503-6-0
+        /// 消耗3点连击有50%概率返还1点，冷却6秒
+        /// </summary>
+        public const int LGTalentAttrPrompt50360 = 721733389;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2311402-Prompt-504-6-0
+        /// 消耗3点连击有100%概率返还1点，冷却6秒
+        /// </summary>
+        public const int LGTalentAttrPrompt50460 = 2015398579;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2311501-Prompt-505-6-0
+        /// 乱舞额外波及1人，期间狂风斩每次命中至少2人可获得1点连击
+        /// </summary>
+        public const int LGTalentAttrPrompt50560 = 624343866;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2320101-Prompt-506-6-0
+        /// 对每名敌人首次近战直接伤害提高6%，同目标冷却10秒
+        /// </summary>
+        public const int LGTalentAttrPrompt50660 = 1009865803;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2320102-Prompt-507-6-0
+        /// 对每名敌人首次近战直接伤害提高12%，同目标冷却10秒
+        /// </summary>
+        public const int LGTalentAttrPrompt50760 = 646318375;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2320103-Prompt-508-6-0
+        /// 对每名敌人首次近战直接伤害提高18%，同目标冷却10秒
+        /// </summary>
+        public const int LGTalentAttrPrompt50860 = 423429603;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2320104-Prompt-509-6-0
+        /// 对每名敌人首次近战直接伤害提高24%，同目标冷却10秒
+        /// </summary>
+        public const int LGTalentAttrPrompt50960 = 1207419487;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2320105-Prompt-510-6-0
+        /// 对每名敌人首次近战直接伤害提高30%，同目标冷却10秒
+        /// </summary>
+        public const int LGTalentAttrPrompt51060 = 2019645460;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2320201-Prompt-511-6-0
+        /// 追击速度提高5%，不影响手动移动
+        /// </summary>
+        public const int LGTalentAttrPrompt51160 = 1956843272;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2320202-Prompt-512-6-0
+        /// 追击速度提高10%，不影响手动移动
+        /// </summary>
+        public const int LGTalentAttrPrompt51260 = 1777055494;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2320203-Prompt-513-6-0
+        /// 追击速度提高15%，不影响手动移动
+        /// </summary>
+        public const int LGTalentAttrPrompt51360 = 244571140;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2320301-Prompt-514-6-0
+        /// 直接伤害仇恨降低12%
+        /// </summary>
+        public const int LGTalentAttrPrompt51460 = 149153058;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2320302-Prompt-515-6-0
+        /// 直接伤害仇恨降低24%
+        /// </summary>
+        public const int LGTalentAttrPrompt51560 = 1835974286;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2320401-Prompt-516-6-0
+        /// 闪避后4秒内下一次近战增伤8%
+        /// </summary>
+        public const int LGTalentAttrPrompt51660 = 611497047;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2320402-Prompt-517-6-0
+        /// 闪避后4秒内下一次近战增伤16%
+        /// </summary>
+        public const int LGTalentAttrPrompt51760 = 95022555;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2320403-Prompt-518-6-0
+        /// 闪避后4秒内下一次近战增伤24%
+        /// </summary>
+        public const int LGTalentAttrPrompt51860 = 863436543;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2320501-Prompt-519-6-0
+        /// 攻击正在追击其他英雄的敌人增伤6%
+        /// </summary>
+        public const int LGTalentAttrPrompt51960 = 733347983;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2320502-Prompt-520-6-0
+        /// 攻击正在追击其他英雄的敌人增伤12%
+        /// </summary>
+        public const int LGTalentAttrPrompt52060 = 1947222672;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2320601-Prompt-521-6-0
+        /// 对生命高于70%的目标暴击率增加2点
+        /// </summary>
+        public const int LGTalentAttrPrompt52160 = 2077028891;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2320602-Prompt-522-6-0
+        /// 对生命高于70%的目标暴击率增加4点
+        /// </summary>
+        public const int LGTalentAttrPrompt52260 = 767741521;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2320603-Prompt-523-6-0
+        /// 对生命高于70%的目标暴击率增加6点
+        /// </summary>
+        public const int LGTalentAttrPrompt52360 = 404806859;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2320604-Prompt-524-6-0
+        /// 对生命高于70%的目标暴击率增加8点
+        /// </summary>
+        public const int LGTalentAttrPrompt52460 = 824381557;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2320605-Prompt-525-6-0
+        /// 对生命高于70%的目标暴击率增加10点
+        /// </summary>
+        public const int LGTalentAttrPrompt52560 = 778710843;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2320701-Prompt-526-6-0
+        /// 仇恨第一且附近有其他存活英雄时，在该敌人上的仇恨降低35%，冷却15秒
+        /// </summary>
+        public const int LGTalentAttrPrompt52660 = 1985225979;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2320801-Prompt-527-6-0
+        /// 佯攻冷却缩短2秒
+        /// </summary>
+        public const int LGTalentAttrPrompt52760 = 1183618771;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2320802-Prompt-528-6-0
+        /// 佯攻冷却缩短4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt52860 = 1515801297;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2320803-Prompt-529-6-0
+        /// 佯攻冷却缩短6秒
+        /// </summary>
+        public const int LGTalentAttrPrompt52960 = 1137875663;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2320901-Prompt-530-6-0
+        /// 位于目标背后120度扇区时直接增伤5%
+        /// </summary>
+        public const int LGTalentAttrPrompt53060 = 443536002;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2320902-Prompt-531-6-0
+        /// 位于目标背后120度扇区时直接增伤10%
+        /// </summary>
+        public const int LGTalentAttrPrompt53160 = 67761606;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2320903-Prompt-532-6-0
+        /// 位于目标背后120度扇区时直接增伤15%
+        /// </summary>
+        public const int LGTalentAttrPrompt53260 = 2065912602;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2320904-Prompt-533-6-0
+        /// 位于目标背后120度扇区时直接增伤20%
+        /// </summary>
+        public const int LGTalentAttrPrompt53360 = 1730256350;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2320905-Prompt-534-6-0
+        /// 位于目标背后120度扇区时直接增伤25%
+        /// </summary>
+        public const int LGTalentAttrPrompt53460 = 941865394;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2321001-Prompt-535-6-0
+        /// 生命跌破30%时闪避率增加8点，持续4秒，冷却25秒
+        /// </summary>
+        public const int LGTalentAttrPrompt53560 = 1330890619;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2321002-Prompt-536-6-0
+        /// 生命跌破30%时闪避率增加16点，持续4秒，冷却25秒
+        /// </summary>
+        public const int LGTalentAttrPrompt53660 = 2077064681;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2321003-Prompt-537-6-0
+        /// 生命跌破30%时闪避率增加24点，持续4秒，冷却25秒
+        /// </summary>
+        public const int LGTalentAttrPrompt53760 = 1358056131;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2321101-Prompt-538-6-0
+        /// 自动救援时沿合法路径快速接近攻击队友的敌人，最多5米，冷却12秒。手动输入立即取消
+        /// </summary>
+        public const int LGTalentAttrPrompt53860 = 2005766433;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2321201-Prompt-539-6-0
+        /// 暗影步抵达后3秒内下一次近战增伤10%
+        /// </summary>
+        public const int LGTalentAttrPrompt53960 = 1228066341;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2321202-Prompt-540-6-0
+        /// 暗影步抵达后3秒内下一次近战增伤20%
+        /// </summary>
+        public const int LGTalentAttrPrompt54060 = 1731969170;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2321203-Prompt-541-6-0
+        /// 暗影步抵达后3秒内下一次近战增伤30%
+        /// </summary>
+        public const int LGTalentAttrPrompt54160 = 1943493556;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2321301-Prompt-542-6-0
+        /// 命中正在伤害友军的目标使其伤害降低2%，持续3秒
+        /// </summary>
+        public const int LGTalentAttrPrompt54260 = 1645731514;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2321302-Prompt-543-6-0
+        /// 命中正在伤害友军的目标使其伤害降低4%，持续3秒
+        /// </summary>
+        public const int LGTalentAttrPrompt54360 = 545766562;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2321303-Prompt-544-6-0
+        /// 命中正在伤害友军的目标使其伤害降低6%，持续3秒
+        /// </summary>
+        public const int LGTalentAttrPrompt54460 = 1883636342;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2321304-Prompt-545-6-0
+        /// 命中正在伤害友军的目标使其伤害降低8%，持续3秒
+        /// </summary>
+        public const int LGTalentAttrPrompt54560 = 1253459038;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2321305-Prompt-546-6-0
+        /// 命中正在伤害友军的目标使其伤害降低10%，持续3秒
+        /// </summary>
+        public const int LGTalentAttrPrompt54660 = 600690770;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2321401-Prompt-547-6-0
+        /// 击杀后暗影步剩余冷却减少3秒
+        /// </summary>
+        public const int LGTalentAttrPrompt54760 = 604223794;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2321402-Prompt-548-6-0
+        /// 击杀后暗影步剩余冷却减少6秒
+        /// </summary>
+        public const int LGTalentAttrPrompt54860 = 1825615096;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2321501-Prompt-549-6-0
+        /// 击杀后6秒内下一次双剑刺杀追加120%攻击伤害，本次攻击不产生仇恨，冷却10秒
+        /// </summary>
+        public const int LGTalentAttrPrompt54960 = 1081294681;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2400101-Prompt-550-6-0
+        /// 猎人及战兽最大生命提高3%
+        /// </summary>
+        public const int LGTalentAttrPrompt55060 = 2092819663;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2400102-Prompt-551-6-0
+        /// 猎人及战兽最大生命提高6%
+        /// </summary>
+        public const int LGTalentAttrPrompt55160 = 1329515071;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2400103-Prompt-552-6-0
+        /// 猎人及战兽最大生命提高9%
+        /// </summary>
+        public const int LGTalentAttrPrompt55260 = 2026958147;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2400104-Prompt-553-6-0
+        /// 猎人及战兽最大生命提高12%
+        /// </summary>
+        public const int LGTalentAttrPrompt55360 = 472406923;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2400105-Prompt-554-6-0
+        /// 猎人及战兽最大生命提高15%
+        /// </summary>
+        public const int LGTalentAttrPrompt55460 = 1998650279;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2400201-Prompt-555-6-0
+        /// 猎人及战兽追击速度提高4%
+        /// </summary>
+        public const int LGTalentAttrPrompt55560 = 888585859;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2400202-Prompt-556-6-0
+        /// 猎人及战兽追击速度提高8%
+        /// </summary>
+        public const int LGTalentAttrPrompt55660 = 518308761;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2400203-Prompt-557-6-0
+        /// 猎人及战兽追击速度提高12%
+        /// </summary>
+        public const int LGTalentAttrPrompt55760 = 1738944651;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2400301-Prompt-558-6-0
+        /// 猎人持续伤害减免10%
+        /// </summary>
+        public const int LGTalentAttrPrompt55860 = 658922593;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2400302-Prompt-559-6-0
+        /// 猎人持续伤害减免20%
+        /// </summary>
+        public const int LGTalentAttrPrompt55960 = 1756797077;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2400401-Prompt-560-6-0
+        /// 射击命中后猎人及战兽对该目标增伤3%，持续4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt56060 = 536912353;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2400402-Prompt-561-6-0
+        /// 射击命中后猎人及战兽对该目标增伤6%，持续4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt56160 = 676903789;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2400403-Prompt-562-6-0
+        /// 射击命中后猎人及战兽对该目标增伤9%，持续4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt56260 = 728519661;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2400501-Prompt-563-6-0
+        /// 猎人和战兽防御提高6%
+        /// </summary>
+        public const int LGTalentAttrPrompt56360 = 660457901;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2400502-Prompt-564-6-0
+        /// 猎人和战兽防御提高12%
+        /// </summary>
+        public const int LGTalentAttrPrompt56460 = 2108641371;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2400601-Prompt-565-6-0
+        /// 猎人及战兽直接暴击率增加1点
+        /// </summary>
+        public const int LGTalentAttrPrompt56560 = 1050428976;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2400602-Prompt-566-6-0
+        /// 猎人及战兽直接暴击率增加2点
+        /// </summary>
+        public const int LGTalentAttrPrompt56660 = 262929470;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2400603-Prompt-567-6-0
+        /// 猎人及战兽直接暴击率增加3点
+        /// </summary>
+        public const int LGTalentAttrPrompt56760 = 1586706796;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2400604-Prompt-568-6-0
+        /// 猎人及战兽直接暴击率增加4点
+        /// </summary>
+        public const int LGTalentAttrPrompt56860 = 2086695966;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2400605-Prompt-569-6-0
+        /// 猎人及战兽直接暴击率增加5点
+        /// </summary>
+        public const int LGTalentAttrPrompt56960 = 550758328;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2400701-Prompt-570-6-0
+        /// 召唤1只守卫兽，继承主人45%最大生命、35%攻击、60%防御，跟随并攻击主人目标，死亡30秒后重返，仅持弓有效
+        /// </summary>
+        public const int LGTalentAttrPrompt57060 = 1017420591;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2400801-Prompt-571-6-0
+        /// 战兽最大生命继承比例增加5点
+        /// </summary>
+        public const int LGTalentAttrPrompt57160 = 1914866027;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2400802-Prompt-572-6-0
+        /// 战兽最大生命继承比例增加10点
+        /// </summary>
+        public const int LGTalentAttrPrompt57260 = 894202929;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2400803-Prompt-573-6-0
+        /// 战兽最大生命继承比例增加15点
+        /// </summary>
+        public const int LGTalentAttrPrompt57360 = 790326539;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2400901-Prompt-574-6-0
+        /// 战兽普攻增伤6%
+        /// </summary>
+        public const int LGTalentAttrPrompt57460 = 298842449;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2400902-Prompt-575-6-0
+        /// 战兽普攻增伤12%
+        /// </summary>
+        public const int LGTalentAttrPrompt57560 = 777549485;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2400903-Prompt-576-6-0
+        /// 战兽普攻增伤18%
+        /// </summary>
+        public const int LGTalentAttrPrompt57660 = 1881709293;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2400904-Prompt-577-6-0
+        /// 战兽普攻增伤24%
+        /// </summary>
+        public const int LGTalentAttrPrompt57760 = 421839209;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2400905-Prompt-578-6-0
+        /// 战兽普攻增伤30%
+        /// </summary>
+        public const int LGTalentAttrPrompt57860 = 621324753;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2401001-Prompt-579-6-0
+        /// 战兽脱战后每秒回复3%最大生命
+        /// </summary>
+        public const int LGTalentAttrPrompt57960 = 601258304;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2401002-Prompt-580-6-0
+        /// 战兽脱战后每秒回复6%最大生命
+        /// </summary>
+        public const int LGTalentAttrPrompt58060 = 1040740915;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2401003-Prompt-581-6-0
+        /// 战兽脱战后每秒回复9%最大生命
+        /// </summary>
+        public const int LGTalentAttrPrompt58160 = 1328976401;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2401101-Prompt-582-6-0
+        /// 主人遭近战攻击时战兽嘲讽攻击者3秒并获得自身最大生命15%护盾4秒，冷却12秒
+        /// </summary>
+        public const int LGTalentAttrPrompt58260 = 896580575;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2401201-Prompt-583-6-0
+        /// 护主冷却缩短1秒
+        /// </summary>
+        public const int LGTalentAttrPrompt58360 = 850556507;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2401202-Prompt-584-6-0
+        /// 护主冷却缩短2秒
+        /// </summary>
+        public const int LGTalentAttrPrompt58460 = 1789746825;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2401203-Prompt-585-6-0
+        /// 护主冷却缩短3秒
+        /// </summary>
+        public const int LGTalentAttrPrompt58560 = 1342112375;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2401301-Prompt-586-6-0
+        /// 战兽命中后主人对同一目标下一发射击增伤4%，保留4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt58660 = 1940563685;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2401302-Prompt-587-6-0
+        /// 战兽命中后主人对同一目标下一发射击增伤8%，保留4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt58760 = 1428082309;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2401303-Prompt-588-6-0
+        /// 战兽命中后主人对同一目标下一发射击增伤12%，保留4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt58860 = 903591005;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2401304-Prompt-589-6-0
+        /// 战兽命中后主人对同一目标下一发射击增伤16%，保留4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt58960 = 1348257533;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2401305-Prompt-590-6-0
+        /// 战兽命中后主人对同一目标下一发射击增伤20%，保留4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt59060 = 31758026;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2401401-Prompt-591-6-0
+        /// 战兽重返时间缩短5秒
+        /// </summary>
+        public const int LGTalentAttrPrompt59160 = 1950284742;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2401402-Prompt-592-6-0
+        /// 战兽重返时间缩短10秒
+        /// </summary>
+        public const int LGTalentAttrPrompt59260 = 1109261804;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2401501-Prompt-593-6-0
+        /// 主人与战兽连续命中同一目标共6次后，双方增伤30%，战兽免疫控制，持续8秒，冷却30秒
+        /// </summary>
+        public const int LGTalentAttrPrompt59360 = 446118317;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2410101-Prompt-594-6-0
+        /// 远程命中率增加1点，不扩大索敌
+        /// </summary>
+        public const int LGTalentAttrPrompt59460 = 23238266;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2410102-Prompt-595-6-0
+        /// 远程命中率增加2点，不扩大索敌
+        /// </summary>
+        public const int LGTalentAttrPrompt59560 = 1944518662;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2410103-Prompt-596-6-0
+        /// 远程命中率增加3点，不扩大索敌
+        /// </summary>
+        public const int LGTalentAttrPrompt59660 = 844881402;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2410104-Prompt-597-6-0
+        /// 远程命中率增加4点，不扩大索敌
+        /// </summary>
+        public const int LGTalentAttrPrompt59760 = 1671770438;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2410105-Prompt-598-6-0
+        /// 远程命中率增加5点，不扩大索敌
+        /// </summary>
+        public const int LGTalentAttrPrompt59860 = 1618168186;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2410201-Prompt-599-6-0
+        /// 瞄准射击增伤5%
+        /// </summary>
+        public const int LGTalentAttrPrompt59960 = 1347446570;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2410202-Prompt-600-6-0
+        /// 瞄准射击增伤10%
+        /// </summary>
+        public const int LGTalentAttrPrompt60060 = 1050873454;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2410203-Prompt-601-6-0
+        /// 瞄准射击增伤15%
+        /// </summary>
+        public const int LGTalentAttrPrompt60160 = 2114257376;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2410301-Prompt-602-6-0
+        /// 射击类技能耗蓝降低8%
+        /// </summary>
+        public const int LGTalentAttrPrompt60260 = 371554794;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2410302-Prompt-603-6-0
+        /// 射击类技能耗蓝降低16%
+        /// </summary>
+        public const int LGTalentAttrPrompt60360 = 1003640174;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2410401-Prompt-604-6-0
+        /// 远程暴击率增加2点
+        /// </summary>
+        public const int LGTalentAttrPrompt60460 = 1494604859;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2410402-Prompt-605-6-0
+        /// 远程暴击率增加4点
+        /// </summary>
+        public const int LGTalentAttrPrompt60560 = 1839231199;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2410403-Prompt-606-6-0
+        /// 远程暴击率增加6点
+        /// </summary>
+        public const int LGTalentAttrPrompt60660 = 487054083;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2410501-Prompt-607-6-0
+        /// 站定1.5秒后远程直接增伤6%，移动清除
+        /// </summary>
+        public const int LGTalentAttrPrompt60760 = 664163339;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2410502-Prompt-608-6-0
+        /// 站定1.5秒后远程直接增伤12%，移动清除
+        /// </summary>
+        public const int LGTalentAttrPrompt60860 = 7314285;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2410601-Prompt-609-6-0
+        /// 射击忽略目标3%防御
+        /// </summary>
+        public const int LGTalentAttrPrompt60960 = 1103937170;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2410602-Prompt-610-6-0
+        /// 射击忽略目标6%防御
+        /// </summary>
+        public const int LGTalentAttrPrompt61060 = 1894083735;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2410603-Prompt-611-6-0
+        /// 射击忽略目标9%防御
+        /// </summary>
+        public const int LGTalentAttrPrompt61160 = 166837509;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2410604-Prompt-612-6-0
+        /// 射击忽略目标12%防御
+        /// </summary>
+        public const int LGTalentAttrPrompt61260 = 466558483;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2410605-Prompt-613-6-0
+        /// 射击忽略目标15%防御
+        /// </summary>
+        public const int LGTalentAttrPrompt61360 = 1724041277;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2410701-Prompt-614-6-0
+        /// 射击首次命中标记目标8秒，自身对其直接增伤12%。同时仅标记1人
+        /// </summary>
+        public const int LGTalentAttrPrompt61460 = 792386649;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2410801-Prompt-615-6-0
+        /// 标记持续时间延长2秒
+        /// </summary>
+        public const int LGTalentAttrPrompt61560 = 1128484021;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2410802-Prompt-616-6-0
+        /// 标记持续时间延长4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt61660 = 1726468927;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2410803-Prompt-617-6-0
+        /// 标记持续时间延长6秒
+        /// </summary>
+        public const int LGTalentAttrPrompt61760 = 1660842705;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2410901-Prompt-618-6-0
+        /// 瞄准射击对标记目标暴击率增加4点
+        /// </summary>
+        public const int LGTalentAttrPrompt61860 = 1056712019;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2410902-Prompt-619-6-0
+        /// 瞄准射击对标记目标暴击率增加8点
+        /// </summary>
+        public const int LGTalentAttrPrompt61960 = 1143961071;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2410903-Prompt-620-6-0
+        /// 瞄准射击对标记目标暴击率增加12点
+        /// </summary>
+        public const int LGTalentAttrPrompt62060 = 1794766510;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2410904-Prompt-621-6-0
+        /// 瞄准射击对标记目标暴击率增加16点
+        /// </summary>
+        public const int LGTalentAttrPrompt62160 = 534016154;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2410905-Prompt-622-6-0
+        /// 瞄准射击对标记目标暴击率增加20点
+        /// </summary>
+        public const int LGTalentAttrPrompt62260 = 595773006;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2411001-Prompt-623-6-0
+        /// 凝神射击命中后瞄准射击剩余冷却减少1秒，每次施放限一次
+        /// </summary>
+        public const int LGTalentAttrPrompt62360 = 96373711;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2411002-Prompt-624-6-0
+        /// 凝神射击命中后瞄准射击剩余冷却减少2秒，每次施放限一次
+        /// </summary>
+        public const int LGTalentAttrPrompt62460 = 850223425;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2411003-Prompt-625-6-0
+        /// 凝神射击命中后瞄准射击剩余冷却减少3秒，每次施放限一次
+        /// </summary>
+        public const int LGTalentAttrPrompt62560 = 708804119;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2411101-Prompt-626-6-0
+        /// 其他友方英雄对标记目标直接增伤8%，同类不叠加
+        /// </summary>
+        public const int LGTalentAttrPrompt62660 = 474911025;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2411201-Prompt-627-6-0
+        /// 报靶增伤比例增加2点
+        /// </summary>
+        public const int LGTalentAttrPrompt62760 = 1386193021;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2411202-Prompt-628-6-0
+        /// 报靶增伤比例增加4点
+        /// </summary>
+        public const int LGTalentAttrPrompt62860 = 1782520447;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2411203-Prompt-629-6-0
+        /// 报靶增伤比例增加6点
+        /// </summary>
+        public const int LGTalentAttrPrompt62960 = 2117723661;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2411301-Prompt-630-6-0
+        /// 瞄准射击对低于30%生命敌人追加15%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt63060 = 431953776;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2411302-Prompt-631-6-0
+        /// 瞄准射击对低于30%生命敌人追加30%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt63160 = 669255028;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2411303-Prompt-632-6-0
+        /// 瞄准射击对低于30%生命敌人追加45%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt63260 = 1208048812;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2411304-Prompt-633-6-0
+        /// 瞄准射击对低于30%生命敌人追加60%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt63360 = 355892080;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2411305-Prompt-634-6-0
+        /// 瞄准射击对低于30%生命敌人追加75%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt63460 = 1472268048;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2411401-Prompt-635-6-0
+        /// 标记目标死亡时将剩余标记转给3米内最近的合法目标，冷却4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt63560 = 1364560340;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2411402-Prompt-636-6-0
+        /// 标记目标死亡时将剩余标记转给6米内最近的合法目标，冷却4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt63660 = 1443485646;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2411501-Prompt-637-6-0
+        /// 每第4次直接射击命中追加追踪箭造成110%攻击伤害。对标记目标再弹向4米内另一敌人，伤害减半
+        /// </summary>
+        public const int LGTalentAttrPrompt63760 = 526250199;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2420101-Prompt-638-6-0
+        /// 一箭穿心减速5%，持续3秒，同目标冷却5秒
+        /// </summary>
+        public const int LGTalentAttrPrompt63860 = 1500569958;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2420102-Prompt-639-6-0
+        /// 一箭穿心减速10%，持续3秒，同目标冷却5秒
+        /// </summary>
+        public const int LGTalentAttrPrompt63960 = 560853670;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2420103-Prompt-640-6-0
+        /// 一箭穿心减速15%，持续3秒，同目标冷却5秒
+        /// </summary>
+        public const int LGTalentAttrPrompt64060 = 230967463;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2420104-Prompt-641-6-0
+        /// 一箭穿心减速20%，持续3秒，同目标冷却5秒
+        /// </summary>
+        public const int LGTalentAttrPrompt64160 = 1486464279;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2420105-Prompt-642-6-0
+        /// 一箭穿心减速25%，持续3秒，同目标冷却5秒
+        /// </summary>
+        public const int LGTalentAttrPrompt64260 = 1679265971;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2420301-Prompt-646-6-0
+        /// 对正在攻击建筑的敌人直接射击增伤8%
+        /// </summary>
+        public const int LGTalentAttrPrompt64660 = 62658825;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2420302-Prompt-647-6-0
+        /// 对正在攻击建筑的敌人直接射击增伤16%
+        /// </summary>
+        public const int LGTalentAttrPrompt64760 = 2019303277;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2420401-Prompt-648-6-0
+        /// 对减速目标射击增伤5%
+        /// </summary>
+        public const int LGTalentAttrPrompt64860 = 1547643140;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2420402-Prompt-649-6-0
+        /// 对减速目标射击增伤10%
+        /// </summary>
+        public const int LGTalentAttrPrompt64960 = 135377624;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2420403-Prompt-650-6-0
+        /// 对减速目标射击增伤15%
+        /// </summary>
+        public const int LGTalentAttrPrompt65060 = 1921985227;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2420501-Prompt-651-6-0
+        /// 敌人进入2米内时自身移速提高10%，持续3秒，冷却10秒
+        /// </summary>
+        public const int LGTalentAttrPrompt65160 = 1027694015;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2420502-Prompt-652-6-0
+        /// 敌人进入2米内时自身移速提高20%，持续3秒，冷却10秒
+        /// </summary>
+        public const int LGTalentAttrPrompt65260 = 1353217065;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2420601-Prompt-653-6-0
+        /// 乱箭飞舞增伤4%
+        /// </summary>
+        public const int LGTalentAttrPrompt65360 = 1728389182;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2420602-Prompt-654-6-0
+        /// 乱箭飞舞增伤8%
+        /// </summary>
+        public const int LGTalentAttrPrompt65460 = 1942128704;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2420603-Prompt-655-6-0
+        /// 乱箭飞舞增伤12%
+        /// </summary>
+        public const int LGTalentAttrPrompt65560 = 13182650;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2420604-Prompt-656-6-0
+        /// 乱箭飞舞增伤16%
+        /// </summary>
+        public const int LGTalentAttrPrompt65660 = 262937688;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2420605-Prompt-657-6-0
+        /// 乱箭飞舞增伤20%
+        /// </summary>
+        public const int LGTalentAttrPrompt65760 = 1728785446;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2420701-Prompt-658-6-0
+        /// 首名进入自身6米内的敌人在脚下触发半径3米陷阱，区域减速30%，持续5秒，冷却16秒
+        /// </summary>
+        public const int LGTalentAttrPrompt65860 = 544753862;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2420801-Prompt-659-6-0
+        /// 陷阱减速幅度增加5点
+        /// </summary>
+        public const int LGTalentAttrPrompt65960 = 82503778;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2420802-Prompt-660-6-0
+        /// 陷阱减速幅度增加10点
+        /// </summary>
+        public const int LGTalentAttrPrompt66060 = 328133685;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2420803-Prompt-661-6-0
+        /// 陷阱减速幅度增加15点
+        /// </summary>
+        public const int LGTalentAttrPrompt66160 = 1350591091;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2420901-Prompt-662-6-0
+        /// 一箭穿心额外穿透1人，追加首目标实伤的15%，不能穿越场景阻挡
+        /// </summary>
+        public const int LGTalentAttrPrompt66260 = 87199317;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2420902-Prompt-663-6-0
+        /// 一箭穿心额外穿透1人，追加首目标实伤的30%，不能穿越场景阻挡
+        /// </summary>
+        public const int LGTalentAttrPrompt66360 = 715354289;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2420903-Prompt-664-6-0
+        /// 一箭穿心额外穿透1人，追加首目标实伤的45%，不能穿越场景阻挡
+        /// </summary>
+        public const int LGTalentAttrPrompt66460 = 542119113;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2420904-Prompt-665-6-0
+        /// 一箭穿心额外穿透1人，追加首目标实伤的60%，不能穿越场景阻挡
+        /// </summary>
+        public const int LGTalentAttrPrompt66560 = 1928923749;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2420905-Prompt-666-6-0
+        /// 一箭穿心额外穿透1人，追加首目标实伤的75%，不能穿越场景阻挡
+        /// </summary>
+        public const int LGTalentAttrPrompt66660 = 945694493;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2421001-Prompt-667-6-0
+        /// 一箭穿心对已减速敌人定身0.4秒，首领免疫，冷却8秒
+        /// </summary>
+        public const int LGTalentAttrPrompt66760 = 727596188;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2421002-Prompt-668-6-0
+        /// 一箭穿心对已减速敌人定身0.8秒，首领免疫，冷却8秒
+        /// </summary>
+        public const int LGTalentAttrPrompt66860 = 306225654;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2421003-Prompt-669-6-0
+        /// 一箭穿心对已减速敌人定身1.2秒，首领免疫，冷却8秒
+        /// </summary>
+        public const int LGTalentAttrPrompt66960 = 882731768;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2421101-Prompt-670-6-0
+        /// 冰霜陷阱结束时对圈内最多5人造成100%攻击的火焰伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt67060 = 1067334561;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2421201-Prompt-671-6-0
+        /// 爆炸陷阱追加20%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt67160 = 940514617;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2421202-Prompt-672-6-0
+        /// 爆炸陷阱追加40%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt67260 = 1047379043;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2421203-Prompt-673-6-0
+        /// 爆炸陷阱追加60%攻击伤害
+        /// </summary>
+        public const int LGTalentAttrPrompt67360 = 337754733;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2421301-Prompt-674-6-0
+        /// 4米内友方建筑受击时远程直接增伤4%，持续5秒
+        /// </summary>
+        public const int LGTalentAttrPrompt67460 = 1639922871;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2421302-Prompt-675-6-0
+        /// 4米内友方建筑受击时远程直接增伤8%，持续5秒
+        /// </summary>
+        public const int LGTalentAttrPrompt67560 = 1012799083;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2421303-Prompt-676-6-0
+        /// 4米内友方建筑受击时远程直接增伤12%，持续5秒
+        /// </summary>
+        public const int LGTalentAttrPrompt67660 = 469203743;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2421304-Prompt-677-6-0
+        /// 4米内友方建筑受击时远程直接增伤16%，持续5秒
+        /// </summary>
+        public const int LGTalentAttrPrompt67760 = 2077867859;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2421305-Prompt-678-6-0
+        /// 4米内友方建筑受击时远程直接增伤20%，持续5秒
+        /// </summary>
+        public const int LGTalentAttrPrompt67860 = 838580679;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2421401-Prompt-679-6-0
+        /// 冰霜陷阱冷却缩短2秒
+        /// </summary>
+        public const int LGTalentAttrPrompt67960 = 1532390555;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2421402-Prompt-680-6-0
+        /// 冰霜陷阱冷却缩短4秒
+        /// </summary>
+        public const int LGTalentAttrPrompt68060 = 1473875044;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2421501-Prompt-681-6-0
+        /// 乱箭飞舞命中至少3名不同敌人时，在首个命中点生成额外冰霜陷阱，可爆炸，不消耗常规陷阱冷却，冷却18秒
+        /// </summary>
+        public const int LGTalentAttrPrompt68160 = 54006881;
+        /// <summary>
         /// LG-TaskConfig-Task-60001-Description-3-3-0
         /// 打水去交易行救火
         /// </summary>
@@ -1983,12 +6558,12 @@ namespace Config
         public const int LGTaskDescription3130 = 1635522824;
         /// <summary>
         /// LG-TaskConfig-Task-59005-Description-32-3-0
-        /// 清理横梁，救出受困的加伦
+        /// 清理旅店横梁，救出加伦
         /// </summary>
         public const int LGTaskDescription3230 = 1509253564;
         /// <summary>
         /// LG-TaskConfig-Task-59006-Description-33-3-0
-        /// 招募受伤的石盾加伦
+        /// 在旅店招募战士加伦
         /// </summary>
         public const int LGTaskDescription3330 = 1085755500;
         /// <summary>
@@ -2003,7 +6578,7 @@ namespace Config
         public const int LGTaskDescription3530 = 1720305976;
         /// <summary>
         /// LG-TaskConfig-Task-59009-Description-36-3-0
-        /// 使用微效药剂治疗加伦
+        /// 回旅店用药剂治疗加伦
         /// </summary>
         public const int LGTaskDescription3630 = 437546580;
         /// <summary>
@@ -2027,6 +6602,16 @@ namespace Config
         /// </summary>
         public const int LGTaskDescription4030 = 186146708;
         /// <summary>
+        /// LG-TaskConfig-Task-59014-Description-41-3-0
+        /// 在商店招募盗贼影刃凯
+        /// </summary>
+        public const int LGTaskDescription4130 = 706263940;
+        /// <summary>
+        /// LG-TaskConfig-Task-59015-Description-42-3-0
+        /// 在狮鹫处招募猎人托比
+        /// </summary>
+        public const int LGTaskDescription4230 = 855169856;
+        /// <summary>
         /// LG-TaskConfig-Task-59016-Description-43-3-0
         /// 在狮鹫处编队，前往村外消灭入侵者
         /// </summary>
@@ -2041,6 +6626,21 @@ namespace Config
         /// 招募矿工，开始采金
         /// </summary>
         public const int LGTaskDescription4530 = 184410423;
+        /// <summary>
+        /// LG-TaskConfig-Task-59018-Description-46-3-0
+        /// 招募伐木工，开始采集木材
+        /// </summary>
+        public const int LGTaskDescription4630 = 292743357;
+        /// <summary>
+        /// LG-TaskConfig-Task-59019-Description-47-3-0
+        /// 前往医院招募牧师伊芙
+        /// </summary>
+        public const int LGTaskDescription4730 = 8066971;
+        /// <summary>
+        /// LG-TaskConfig-Task-59020-Description-48-3-0
+        /// 前往旅店招募法师莉娜
+        /// </summary>
+        public const int LGTaskDescription4830 = 1234061874;
         /// <summary>
         /// config data table
         /// </summary>

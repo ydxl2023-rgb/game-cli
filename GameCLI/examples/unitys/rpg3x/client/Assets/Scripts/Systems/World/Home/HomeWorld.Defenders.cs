@@ -25,7 +25,8 @@ public sealed partial class HomeWorld
                         QueueWornOutfit(entry);
                 }
 
-                ShowTaskFeedback(count > 0 ? $"已复活 {count} 位英雄" : "当前没有可复活的英雄");
+                ShowTaskFeedback(count > 0 ? CommonText.Get(Config.Excel.HOME_TEAM_REVIVED, count)
+                    : CommonText.Get(Config.Excel.HOME_TEAM_NO_DEAD));
             });
         });
 

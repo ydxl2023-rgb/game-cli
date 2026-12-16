@@ -58,6 +58,10 @@ public sealed class WorldSpawnCandidate
     public f64 detectionRadius
     { get; set; }
 
+    /// <summary>Distance at which a returning companion resumes autonomous combat.</summary>
+    public f64 followRadius
+    { get; set; }
+
     /// <summary>Respond to Home distress calls while on patrol.</summary>
     public bool assistEnabled
     { get; set; }

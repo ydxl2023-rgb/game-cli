@@ -29,6 +29,9 @@ public sealed partial class HomeVirtualWorld
     private bool ApplyDamage(IActor caster, IActor target, WorldSkillConfigure skill,
         long executionId = 0, SkillFrameEvent entry = default, int portions = 1)
     {
+        if (skill.skillType == 2 && target is BuildingActor)
+            return false;
+
         if (target.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
             return false;
 
@@ -36,6 +39,12 @@ public sealed partial class HomeVirtualWorld
             : monsterControls.TryGetValue(target.actorId, out var control) && control.candidate.canBlock;
         var previousMp = target.TryGetProperty((int)UnitProperty.Mp, out var mp) ? mp.finalValue : f64.Zero;
         int id = skill.skill.skillId;
+        if (skill.skillType != 2 && caster.campId != target.campId)
+        {
+            Engage(caster);
+            Engage(target);
+        }
+
         var shield = Stat(target, UnitProperty.Shield);
         var talent = PrepareHit(caster, target, id, skill.skillType == 2);
         var result = BattleDamage.Apply(caster, target, skill.damageRate / f64.FromInt(portions),

@@ -379,6 +379,13 @@ namespace Config
         public const int BOOK_NODE_24213 = 80222;
         public const int BOOK_NODE_24214 = 80223;
         public const int BOOK_NODE_24215 = 80224;
+        public const int RESOURCE_WOOD = 70002;
+        public const int RESOURCE_DIAMOND = 70008;
+        public const int HOME_CHIEF = 80300;
+        public const int HOME_CHIEF_FORMATION = 80301;
+        public const int HOME_HERO_DEPLOY = 80302;
+        public const int HOME_TEAM_REVIVED = 80303;
+        public const int HOME_TEAM_NO_DEAD = 80304;
         /// <summary>
         /// config CommonTextConfig table
         /// </summary>

@@ -17,6 +17,9 @@ namespace Oathx.Battle.Render
         /// <summary>Complete model's shared palette materials.</summary>
         private readonly Material[] materials;
 
+        /// <summary>Per-renderer window emission shares the damage tint block.</summary>
+        private readonly MaterialPropertyBlock windows = new MaterialPropertyBlock();
+
         /// <summary>Normalized construction appearance loaded with the world.</summary>
         private readonly GameObject effectTemplate;
 
@@ -132,6 +135,19 @@ namespace Oathx.Battle.Render
                 var effects = filter.transform.Find("BuildingEffects");
                 ambient = Object.Instantiate(template.gameObject, effects ? effects : filter.transform, false);
             }
+        }
+
+        /// <summary>Light only the masked panes of a completed, standing building.</summary>
+        /// <param name="lit">Whether the building has power at night.</param>
+        public void SetWindowLight(bool lit)
+        {
+            var material = materials[0];
+            if (!isComplete || !material.IsKeywordEnabled("_EMISSION"))
+                return;
+
+            renderer.GetPropertyBlock(windows, 0);
+            windows.SetColor("_EmissionColor", lit ? material.GetColor("_EmissionColor") : Color.black);
+            renderer.SetPropertyBlock(windows, 0);
         }
 
         /// <summary>Keep particle and tool animation clocks aligned with world pause.</summary>

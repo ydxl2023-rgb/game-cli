@@ -208,6 +208,7 @@ public sealed partial class HomeVirtualWorld
 
         effects.RemoveActor(member);
         monsterTargets.Remove(id);
+        combatUntil.Remove(id);
         navigation.RemoveAgent(id);
     }
 
@@ -248,6 +249,7 @@ public sealed partial class HomeVirtualWorld
     {
         int id = member.actorId;
         navigation.AddAgent(id, point, member.GetPropertyValue((int)UnitProperty.Speed));
+        navigation.SetPassingGroup(id, campId);
         SetActorPosition(id, point);
         EmitCommand(RenderCommand.CreatePose(id, point, F64Vector3D.Zero));
         EmitCommand(RenderCommand.CreateLocomotion(id, f64.Zero));

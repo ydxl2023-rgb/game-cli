@@ -17,6 +17,27 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     /// <summary>Actors whose terminal presentation has already been published.</summary>
     private readonly HashSet<int> deadActors = new HashSet<int>();
 
+    /// <summary>Building that must remain standing for the worker to produce.</summary>
+    private int millId;
+
+    /// <summary>Fixed time per delivery, zero until recruitment.</summary>
+    private long lumberPeriodRaw;
+
+    /// <summary>Accumulated active work, including partial deliveries.</summary>
+    private long lumberWorkRaw;
+
+    /// <summary>Whether the mill can accept a worker and produce wood.</summary>
+    public bool millOperational => !deadActors.Contains(millId);
+
+    /// <summary>Apply the committed recruitment state.</summary>
+    /// <param name="buildingId">Mill actor identity.</param>
+    /// <param name="seconds">Seconds per delivery or zero while inactive.</param>
+    public void SetLumberWork(int buildingId, int seconds)
+    {
+        millId = buildingId;
+        lumberPeriodRaw = f64.FromInt(seconds).Raw;
+    }
+
     /// <summary>Logical corpse removal ticks, independent of rendered animation callbacks.</summary>
     private readonly Dictionary<int, long> corpseExpiry = new Dictionary<int, long>();
 
@@ -162,6 +183,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     protected override void OnStartup()
     {
         var setting = (HomeVirtualWorldConfigure)configure;
+        lumberWorkRaw = setting.checkpoint?.lumberWorkRaw ?? 0;
         clock = new WorldClock(setting.time, f64.FromRaw(setting.checkpoint?.elapsedRaw ?? 0));
         clock.minuteChanged += PublishTime;
         EmitCommand(RenderCommand.CreateWorldTime(clock.time));
@@ -188,6 +210,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         if (!navigation.TryAddAgent(actorId, spawn, speed))
             throw new InvalidOperationException("Configured Home spawn is not walkable.");
 
+        navigation.SetPassingGroup(actorId, campId);
         navigation.TryGetAgentState(actorId, out var initial);
         position = initial.position;
 
@@ -204,12 +227,13 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         EmitCommand(RenderCommand.CreatePose(actorId, position, facing));
         EmitCommand(RenderCommand.CreateLocomotion(actorId, f64.Zero));
         InstallBuildings(setting);
+        InstallSpring(setting);
         miner = new HomeMiner(navigation, setting.minePoint, setting.forgePoint);
         InstallWorldEvents(setting);
         var control = new MonsterControl(this, actor, null);
         masterAI = MonsterBehavior.Create(actor, control.CanAct,
             () => actor.currentSkillExecution != null, control.Select, control.InRange,
-            control.Chase, control.Cast, control.Stop);
+            control.Chase, control.Cast, control.Stop, control.Approach);
     }
 
     /// <summary>
@@ -246,6 +270,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         deadActors.Remove(removed.actorId);
         monsterControls.Remove(removed.actorId);
         monsterTargets.Remove(removed.actorId);
+        combatUntil.Remove(removed.actorId);
         navigation?.RemoveAgent(removed.actorId);
         RebuildExpeditionRelations();
         if (removed.actorId != actorId)
@@ -267,6 +292,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         effectSources.Clear();
         charges.Clear();
         deadActors.Clear();
+        combatUntil.Clear();
         repairs.Clear();
         corpseExpiry.Clear();
         foreach (var unbind in monsterUnbind.Values)
@@ -280,6 +306,9 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         zones.Clear();
         monsterControls.Clear();
         defenders.Clear();
+        patrolTrail.Clear();
+        patrolLeader = 0;
+        patrolIndex = 0;
         expeditionParty.Clear();
         expeditionEnemies.Clear();
         monsterTargets.Clear();
@@ -296,6 +325,16 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     {
         UpdateBuildingRepairs();
         clock.Update(step);
+
+        if (lumberPeriodRaw > 0 && millOperational)
+        {
+            long previous = lumberWorkRaw / lumberPeriodRaw;
+            lumberWorkRaw += step.Raw;
+
+            if (lumberWorkRaw / lumberPeriodRaw != previous)
+                eventRevision++;
+        }
+
         eventRevision += scheduler.Update(clock.time.totalMinutes, ExecuteWorldEvent);
 
         if (actor == null)
@@ -345,7 +384,8 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
             movementGoal = null;
 
         int skillId = 0;
-        bool requested = actor.input is AIMaster skillInput && skillInput.TryTakeSkill(out skillId);
+        bool requested = actor.currentSkillExecution == null && actor.input is AIMaster skillInput
+            && skillInput.TryTakeSkill(out skillId);
         if (requested)
         {
             masterAI.enabled = false;
@@ -360,6 +400,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
 
         effects.Update(step);
         UpdateTraining(step);
+        HealAtSpring();
         PublishDeath(actor);
         foreach (int id in monsterControls.Keys)
             PublishDeath(FindActor(id));
@@ -423,6 +464,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         {
             worldId = fightId,
             elapsedRaw = clock.elapsedSeconds.Raw,
+            lumberWorkRaw = lumberWorkRaw,
             spawnRandomState = spawnRandom.state,
             damageRandomState = damageRandom.state,
             events = scheduler.Capture().Select(value => new WorldEventCheckpoint
@@ -500,6 +542,16 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
             return;
         }
 
+        // Preserve the active timeline and consume the last learned shortcut before the next AI decision.
+        if (actor.currentSkillExecution != null && !point.HasValue && !IsChanneling()
+            && actor.TryGetSkill(id, out var queued) && queued.isEnabled && !queued.isPassive
+            && queued.remainingCooldown <= f64.Zero)
+        {
+            manual.RequestSkill(id);
+
+            return;
+        }
+
         if (actor.currentSkillExecution != null || (point.HasValue && !SetEnvironmentTarget(id, point.Value)))
         {
             skillRequested?.Invoke(id, SkillCastResult.Unavailable);
@@ -553,6 +605,9 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     /// <returns>The activation result without consuming cooldown on rejection.</returns>
     public SkillCastResult TryCastSkill(int skillId, bool force = false)
     {
+        if (skillId == chargeSkillId && InCombat(actor))
+            return SkillCastResult.Unavailable;
+
         if (!PrepareEnvironmentCast(skillId))
             return SkillCastResult.Unavailable;
 
@@ -864,6 +919,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         effectSources.Add((caster.actorId, execution.executionId), source);
         if (charges.TryGetValue(caster.actorId, out var charge))
         {
+            Engage(caster);
             effects.SetTarget(caster, charge.target);
 
             return;
@@ -872,6 +928,9 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         var target = GetSkillTarget(caster);
         effects.SetTarget(caster, target);
         var definition = GetCombatSkill(caster, execution.skillId);
+        if (target != null && target.campId != caster.campId && definition.skillType != 2)
+            Engage(caster);
+
         BattleEffect.Execute(effects, target, caster, source, execution.skillId, definition.effects.momentarys);
     }
 
@@ -928,6 +987,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
             return;
 
         OnTalentDeath(value);
+        combatUntil.Remove(value.actorId);
         if (navigation.TryGetAgentState(value.actorId, out _))
             navigation.StopAgentImmediately(value.actorId);
 

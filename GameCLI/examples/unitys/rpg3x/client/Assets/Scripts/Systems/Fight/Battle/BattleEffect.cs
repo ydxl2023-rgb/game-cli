@@ -957,7 +957,7 @@ namespace Oathx.Battle
                 case BattleEffectKind.AOE:
                     return Area(entity ?? caster, caster, sourceId, skillId, effect);
                 case BattleEffectKind.HealChain:
-                    if (entity == null || caster == null || effect.count <= 0 || hit == null)
+                    if (entity == null || entity is BuildingActor || caster == null || effect.count <= 0 || hit == null)
                         return false;
 
                     var chain = new List<IActor> { caster };
@@ -967,7 +967,7 @@ namespace Oathx.Battle
                     chain.AddRange(entity.friends.Where(value => !chain.Contains(value)
                         && Alive(value) && value.GetPropertyValue(hp) < value.GetPropertyValue(maxHp))
                         .OrderBy(value => value.actorId));
-                    chain = chain.Where(Alive).Take(effect.count).ToList();
+                    chain = chain.Where(CanHeal).Take(effect.count).ToList();
                     foreach (var target in chain)
                     {
                         Heal(target, caster, effect.value);
@@ -980,7 +980,7 @@ namespace Oathx.Battle
 
                     chainEnded?.Invoke(caster);
 
-                    return Visual(entity, caster, sourceId, effect, BattleVisualKind.Chain, chain);
+                    return chain.Count < 2 || Visual(entity, caster, sourceId, effect, BattleVisualKind.Chain, chain);
                 case BattleEffectKind.UVChain:
                     return Visual(entity, caster, sourceId, effect, BattleVisualKind.Chain);
                 case BattleEffectKind.Play:
@@ -1082,7 +1082,8 @@ namespace Oathx.Battle
                     break;
                 case BattleEffectTarget.Patient:
                     candidates = new[] { caster }.Concat(caster.friends)
-                        .Where(value => value.GetPropertyValue(hp) < value.GetPropertyValue(maxHp));
+                        .Where(value => !(value is BuildingActor)
+                            && value.GetPropertyValue(hp) < value.GetPropertyValue(maxHp));
                     break;
                 case BattleEffectTarget.Hatred:
                     candidates = new[] { GetHostility(caster) ?? Redirect(entity, caster) };
@@ -1115,6 +1116,14 @@ namespace Oathx.Battle
             return result;
         }
 
+        /// <summary>Only living characters can receive healing. Buildings require repairs.</summary>
+        /// <param name="actor">Candidate recipient.</param>
+        /// <returns>Whether the actor can receive healing.</returns>
+        private bool CanHeal(IActor actor)
+        {
+            return !(actor is BuildingActor) && Alive(actor);
+        }
+
         /// <summary>Apply a bounded health change.</summary>
         /// <param name="entity">entity input.</param>
         /// <param name="caster">caster input.</param>
@@ -1122,7 +1131,7 @@ namespace Oathx.Battle
         /// <returns>Computed operation result.</returns>
         private bool Heal(IActor entity, IActor caster, string expression)
         {
-            if (!Alive(entity))
+            if (!CanHeal(entity))
                 return false;
 
             var health = entity.GetPropertyValue(hp);

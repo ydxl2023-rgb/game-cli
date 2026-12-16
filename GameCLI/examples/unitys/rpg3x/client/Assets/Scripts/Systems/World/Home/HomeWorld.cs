@@ -323,9 +323,14 @@ public sealed partial class HomeWorld : PlayWorld
             }
         }
 
-        var interpolation = (float)Math.Min(1, sampleTime / step);
+        // The worker publishes this frame's submitted steps on the next render update.
+        // Sample at the matching input boundary so the view never runs ahead of its poses.
+        double renderTime = setting.threadMode == BattleThreadMode.MultiThread ? sampleTime - deltaTime : sampleTime;
+        float interpolation = Mathf.Clamp01((float)(renderTime / step));
+
         displayWorld.Update(deltaTime, interpolation);
-        presentation.goldMine.Present(minerSample, interpolation, deltaTime);
+        presentation.goldMine.Present(minerSample, interpolation, deltaTime,
+            displayWorld.worldTime.phase == WorldDayPhase.Night);
 
         if (presentation.showNavigation)
         {
@@ -501,7 +506,7 @@ public sealed partial class HomeWorld : PlayWorld
     {
         weaponPreviews = HomeWeaponPreview.Create(hero);
         weaponIndex = 0;
-        presentation = new HomeDisplayWorld(hero.GetAvatar(), InstallLogic, BindControls);
+        presentation = new HomeDisplayWorld(weaponPreviews[weaponIndex].avatar, InstallLogic, BindControls);
         presentation.repairRequested = RepairFacility;
         presentation.reviveRequested = InteractFacility;
         presentation.buildingRepairRequested = RequestBuildingRepair;
@@ -525,10 +530,17 @@ public sealed partial class HomeWorld : PlayWorld
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
 
         var posts = Config.Excel.facilityConfig.Values.Where(value => value.NpcCharacterId > 0)
-            .OrderBy(value => value.ID)
             .Select(value => (facilityId: value.ID, buildingId: value.BuildingId,
                 point: new F64Vector3D(f64.FromFloat(value.X), f64.FromFloat(value.Y), f64.FromFloat(value.Z))))
             .ToArray();
+
+        if (posts.Length > 1)
+        {
+            var center = posts.Aggregate(F64Vector3D.Zero, (sum, post) => sum + post.point) / f64.FromInt(posts.Length);
+            posts = posts.OrderBy(post => f64.Atan2(post.point.X - center.X, post.point.Z - center.Z))
+                .ThenBy(post => post.facilityId)
+                .ToArray();
+        }
 
         var configuration = new HomeVirtualWorldConfigure
         {
@@ -554,10 +566,18 @@ public sealed partial class HomeWorld : PlayWorld
             buildings = presentation.buildings.ToArray(),
             repairObstacles = presentation.repairObstacles.Where(pair => !master.IsFacilityUnlocked(pair.Key))
                 .ToDictionary(pair => pair.Key, pair => pair.Value),
+            springCenter = presentation.springCenter,
+            springRadius = ToFixed(setting.springRadius),
+            walkSpeed = ToFixed(setting.walkSpeed),
+            springInterval = setting.tickRate,
+            springHealPercent = setting.springHealPercent,
+            springRetreatPercent = setting.springRetreatPercent,
+            springResumePercent = setting.springResumePercent,
+            heroRevivePercent = setting.heroRevivePercent,
             minePoint = presentation.goldMine.minePoint,
             forgePoint = presentation.goldMine.forgePoint,
             patrolPosts = posts,
-            invasionBuildingId = Config.Excel.facilityConfig.Values.Single(value => value.Function == "Well").BuildingId,
+            invasionBuildingId = presentation.springBuildingId,
             map = map,
             spawn = F64Vector3D.FromRaw(ToFixed(setting.spawnX).Raw, 0, ToFixed(setting.spawnZ).Raw),
             speed = ToFixed(hero.GetPropertyValue(UnitProperty.Speed))
@@ -582,6 +602,7 @@ public sealed partial class HomeWorld : PlayWorld
         logic.skillRequested += (id, result) => battleThread.Dispatch(() => OnSkillRequested(id, result));
         inputWorld = logic;
         stopInput = logic.StopMove;
+        logic.springHealed += id => battleThread.Dispatch(() => presentation.ShowSpringHealing(id));
         logic.Startup(configuration);
         logic.SetPlayerWeapon(GetWeaponCondition());
         logic.environmentStarted += (id, center) =>

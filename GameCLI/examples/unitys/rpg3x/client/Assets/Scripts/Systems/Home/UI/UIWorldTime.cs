@@ -1,10 +1,37 @@
 using Oathx.Battle;
 using Oathx.Widget;
+using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>Reusable display of the logical world calendar.</summary>
 [Config("Assets/Data/Widgets/Home/UIWorldTime.prefab", WidgetLayer.center, cacheWidget: false)]
 public sealed class UIWorldTime : UIWidget<VMWorldTime>
 {
+    /// <summary>Clock and date container.</summary>
+    [SerializeField]
+    private GameObject panel;
+
+    /// <summary>Visible clock area reserved for the Home HUD.</summary>
+    internal RectTransform clockArea => (RectTransform)panel.transform;
+
+    /// <summary>Day, dusk and night symbols.</summary>
+    [SerializeField]
+    private Image phaseIcon;
+
+    /// <summary>Clock art in calendar order.</summary>
+    [SerializeField]
+    private Sprite[] phases;
+
+    /// <summary>Calendar and hour format from the prefab.</summary>
+    [SerializeField]
+    private Text format;
+
+    /// <summary>Keep time progressing while the combat HUD is visible.</summary>
+    public void SetVisible(bool visible)
+    {
+        panel.SetActive(visible);
+    }
+
     /// <summary>Show the logical calendar without advancing time in the UI.</summary>
     /// <param name="value">Immutable world time sample.</param>
     /// <returns>Whether the HUD accepted the sample.</returns>
@@ -20,16 +47,11 @@ public sealed class UIWorldTime : UIWidget<VMWorldTime>
             WorldSeason.Autumn => Config.Excel.HOME_SEASON_AUTUMN,
             _ => Config.Excel.HOME_SEASON_WINTER
         };
-        int phase = value.phase switch
-        {
-            WorldDayPhase.Day => Config.Excel.HOME_PHASE_DAY,
-            WorldDayPhase.Dusk => Config.Excel.HOME_PHASE_DUSK,
-            _ => Config.Excel.HOME_PHASE_NIGHT
-        };
-        vm.WorldTimeText = CommonText.Get(Config.Excel.HOME_WORLD_TIME, value.year, value.month,
-            value.day, value.hour, value.minute, CommonText.Get(season), CommonText.Get(phase));
+
+        phaseIcon.sprite = phases[(int)value.phase];
+        vm.WorldTimeText = string.Format(format.text, value.year, value.month, value.day,
+            value.hour, value.minute, CommonText.Get(season));
 
         return true;
     }
-
 }

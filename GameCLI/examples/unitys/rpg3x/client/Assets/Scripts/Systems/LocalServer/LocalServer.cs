@@ -225,7 +225,7 @@ public sealed class LocalServer : IDisposable
         {
             try
             {
-                database.SaveWorld(request.checkpoint);
+                response.balance = database.SaveWorld(request.checkpoint);
                 response.worldId = request.checkpoint.worldId;
                 response.checkpoint = request.checkpoint;
                 error = ServerError.None;

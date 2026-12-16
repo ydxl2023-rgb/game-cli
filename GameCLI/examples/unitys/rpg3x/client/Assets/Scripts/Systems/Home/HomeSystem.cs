@@ -136,6 +136,7 @@ public sealed class HomeSystem : RuntimeSystem
             if (widget && IsActive())
             {
                 var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+                widget.cast = world.RequestSkillSlot;
                 widget.Invalidate(master);
 
                 UISystem.GetSingleton().OpenWidget<UIWorldTime>(clock =>

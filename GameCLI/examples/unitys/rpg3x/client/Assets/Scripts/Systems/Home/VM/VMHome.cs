@@ -35,9 +35,9 @@ public partial class VMHome : VM
     [Binding(typeof(SyncText))]
     string diamondText;
 
-    /// <summary>Home hornText binding.</summary>
+    /// <summary>Home woodText binding.</summary>
     [Binding(typeof(SyncText))]
-    string hornText;
+    string woodText;
 
     /// <summary>Home playerName binding.</summary>
     [Binding(typeof(SyncText))]

@@ -235,6 +235,7 @@ public static class WorldEventConfiguration
             skills = BuildSkills(unit, shape),
             thinkTime = ToFixed(ai.ThinkTime[0]),
             detectionRadius = ToFixed(ai.DetectionRadius),
+            followRadius = ToFixed(ai.FollowRadius),
             assistEnabled = ai.AssistEnable != 0,
             assistRadius = ToFixed(ai.AssistRadius),
             assistDuration = ToFixed(ai.AssistDuration),
@@ -255,8 +256,11 @@ public static class WorldEventConfiguration
         return skills.Select(id =>
         {
             int level = hero != null && hero.TryGetSkill(id, out var learned) ? learned.level : 1;
-            var authored = shape.skillPresentations.Single(
-                value => value.animation == Config.Excel.skillConfig[id].Clip);
+            var clip = Config.Excel.skillConfig[id].Clip;
+            if (string.IsNullOrEmpty(clip))
+                return BuildSkill(id, level, null, shape.battlePresentation);
+
+            var authored = shape.skillPresentations.Single(value => value.animation == clip);
             var timeline = new SkillTimeline(ToFixed(authored.duration), authored.events.Select(value =>
                 new SkillFrameEvent(ToFixed(value.time), value.kind, value.dataId, value.checkType)));
 

@@ -19,9 +19,9 @@ public sealed class HomeWeaponPreview
     public int skillCharacterId
     { get; private set; }
 
-    /// <summary>Build the equipped appearance followed by distinct configured Boy01 stances.</summary>
+    /// <summary>Build the unarmed, equipped and alternate stances without changing inventory.</summary>
     /// <param name="hero">Hero whose body equipment remains unchanged.</param>
-    /// <returns>Current appearance first, then controller-ordered weapon previews.</returns>
+    /// <returns>Unarmed stance first, then the equipped and alternate weapon previews.</returns>
     public static IReadOnlyList<HomeWeaponPreview> Create(HeroEntity hero)
     {
         var current = hero.GetAvatar();
@@ -65,7 +65,7 @@ public sealed class HomeWeaponPreview
         {
             if (controllers.Add(candidate.overrideController))
             {
-                result.Add(new HomeWeaponPreview
+                result.Insert(candidate.armed ? result.Count : 0, new HomeWeaponPreview
                 {
                     name = Path.GetFileNameWithoutExtension(candidate.overrideController),
                     avatar = candidate,

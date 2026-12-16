@@ -100,11 +100,11 @@ public sealed partial class HomeVirtualWorld
         RefreshInvasionTarget(setting);
     }
 
-    /// <summary>Prefer the well, then the closest surviving building to its footprint.</summary>
+    /// <summary>Prefer the spring, then the closest surviving building to its footprint.</summary>
     /// <param name="setting">Home building and wave definitions.</param>
     private void RefreshInvasionTarget(HomeVirtualWorldConfigure setting)
     {
-        if (!TryFindActor(setting.invasionBuildingId, out var well) || !(well is BuildingActor center))
+        if (!TryFindActor(setting.invasionBuildingId, out var spring) || !(spring is BuildingActor center))
             return;
 
         var origin = GetActorPosition(center.actorId);
@@ -120,7 +120,7 @@ public sealed partial class HomeVirtualWorld
 
         invasionTarget = next;
 
-        // With no buildings left, use the well ruins only as a rally point.
+        // With no buildings left, use the spring ruins only as a rally point.
         PrepareInvasionFlow(setting, invasionTarget ?? center);
     }
 
