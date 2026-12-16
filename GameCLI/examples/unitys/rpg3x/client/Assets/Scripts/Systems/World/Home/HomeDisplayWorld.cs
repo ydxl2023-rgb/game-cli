@@ -18,6 +18,28 @@ using UnityEngine.Rendering.Universal;
 /// </summary>
 public sealed partial class HomeDisplayWorld : DisplayWorld
 {
+    /// <summary>Building table identity of the bound spring.</summary>
+    public int springBuildingId
+    { get; private set; }
+
+    /// <summary>Capture the spring ground position before starting the battle thread.</summary>
+    public F64Vector3D springCenter
+    {
+        get
+        {
+            var point = sceneBindings.springCenter;
+
+            return F64Vector3D.FromFloat(point.x, 0, point.z);
+        }
+    }
+
+    /// <summary>Emit a short pulse only for an ally that actually gained health.</summary>
+    public void ShowSpringHealing(int id)
+    {
+        if (TryGetView(id, out var view))
+            sceneBindings.ShowSpringHealing(view.position);
+    }
+
     /// <summary>Static building geometry detached from the loaded scene.</summary>
     public IReadOnlyList<WorldBuildingConfigure> buildings
     { get; private set; }
@@ -47,6 +69,15 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     /// Actor whose initial presentation is required.
     /// </summary>
     private int actorId;
+
+    /// <summary>Last opponent in a confirmed hit involving the leader.</summary>
+    private int opponentId;
+
+    /// <summary>Presentation time of the most recent exchange.</summary>
+    private float lastHit;
+
+    /// <summary>Keep the combat controls during short gaps between attacks.</summary>
+    public int recentOpponent => Time.time - lastHit < 4f ? opponentId : 0;
 
     /// <summary>
     /// Owned scene request.
@@ -95,6 +126,9 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     /// Owned controls root.
     /// </summary>
     private GameObject joystickRoot;
+
+    /// <summary>Interactive pad on the separate joystick canvas.</summary>
+    private RectTransform joystickPad;
 
     /// <summary>
     /// Cameras temporarily disabled by this owner.
@@ -243,7 +277,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
             UpdateNpcArrivals(deltaTime);
             foreach (var npc in facilityNpcs.Values)
             {
-                if (npc.transform.gameObject.activeSelf)
+                if (npc.transform.gameObject.activeInHierarchy)
                     npc.Update(deltaTime, interpolation);
             }
         }
@@ -259,24 +293,25 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         base.Apply(frame);
         foreach (var command in frame.commands)
         {
-            if (command.actorId == actorId && command.op == RenderOp.Death)
-                leaderFallen = true;
-
-            if (command.op == RenderOp.Revive)
+            if (command.op == RenderOp.Hit && (command.actorId == actorId || command.sourceActorId == actorId))
             {
-                if (command.actorId == actorId)
-                    leaderFallen = false;
-
-                if (TryGetView(command.actorId, out var heroView))
-                    PlayArrival(heroView.gameObject);
+                opponentId = command.actorId == actorId ? command.sourceActorId : command.actorId;
+                lastHit = Time.time;
             }
 
+            if (command.op == RenderOp.Revive && TryGetView(command.actorId, out var heroView))
+                PlayArrival(heroView.gameObject);
+
             if (command.op == RenderOp.Death && Config.Excel.buildingConfig.ContainsKey(command.actorId))
+            {
                 buildingRepairs.TryAdd(command.actorId, null);
+                RefreshWindowLights();
+            }
 
             if (command.op == RenderOp.Health && command.health > f64.Zero
                 && buildingRepairs.Remove(command.actorId, out var button))
             {
+                RefreshWindowLights();
                 if (button)
                     UnityEngine.Object.Destroy(button.gameObject);
 
@@ -348,6 +383,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
                 button.name = "BuildingRepair_" + id;
                 var label = ActionLabel(button);
                 label.font = hud.GetComponentInChildren<Text>(true).font;
+                button.transform.SetAsFirstSibling();
 
                 button.onClick.AddListener(() => buildingRepairRequested(id));
 
@@ -356,28 +392,29 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
 
             var anchor = new Vector3(building.position.X.Float, building.max.Y.Float + 1f, building.position.Z.Float);
             var screen = npcCamera.WorldToScreenPoint(anchor);
-            bool visible = state == DisplayWorldState.Running && !formationOpen && screen.z > 0f
-                && npcCamera.pixelRect.Contains(screen);
-            button.gameObject.SetActive(visible);
-            if (!visible)
-                continue;
-
-            PositionFacilityButton(button, screen, repairOffsetY);
+            PositionFacilityButton(hud, button, screen, repairOffsetY);
         }
     }
 
     /// <summary>Apply the authored vertical offset after projecting into the parent canvas.</summary>
+    /// <param name="hud">Foreground controls with input priority.</param>
     /// <param name="button">Action above the building.</param>
     /// <param name="screen">Projected building anchor in screen pixels.</param>
     /// <param name="offsetY">Additional height in canvas units.</param>
-    private static void PositionFacilityButton(Button button, Vector2 screen, float offsetY)
+    private void PositionFacilityButton(UIHome hud, Button button, Vector3 screen, float offsetY)
     {
-        var parent = (RectTransform)button.transform.parent;
+        var rect = (RectTransform)button.transform;
+        var parent = (RectTransform)rect.parent;
         var canvas = parent.GetComponentInParent<Canvas>();
         var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
 
         RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, screen, camera, out var point);
-        button.transform.localPosition = new Vector3(point.x, point.y + offsetY, 0f);
+        rect.localPosition = new Vector3(point.x, point.y + offsetY, 0f);
+
+        bool visible = state == DisplayWorldState.Running && !formationOpen
+            && screen.z > 0f && npcCamera.pixelRect.Contains(screen) && hud.CanShowMarker(rect, joystickPad);
+
+        button.gameObject.SetActive(visible);
     }
 
     /// <summary>Load a replacement appearance under the existing world owner.</summary>
@@ -433,6 +470,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         if (!joystick)
             throw new InvalidOperationException("Home joystick binding is missing.");
 
+        joystickPad = (RectTransform)joystick.transform;
         ActorShapeFactory.LoadAsync(avatar, root.transform, shape =>
         {
             if (state != DisplayWorldState.Loading)
@@ -489,6 +527,17 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     protected override void OnWorldTimeChanged(WorldTime value)
     {
         daylight?.SetTime(value);
+        bool visible = value.phase != WorldDayPhase.Night;
+        if (daytimeNpcs.activeSelf != visible)
+        {
+            RefreshWindowLights();
+            sceneBindings.SetStreetLights(!visible);
+            daytimeNpcs.SetActive(visible);
+            lumberjack.SetActive(visible && lumberjackHired);
+            if (visible && rescueSite != 0)
+                ApplyPatientPose();
+        }
+
         if (UISystem.GetSingleton().TryGetWidget<UIWorldTime>(out var widget))
             widget.ShowWorldTime(value);
     }
@@ -528,6 +577,9 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
             var parts = row.ScenePath.Split(new[] { '/' }, 2);
             var sceneRoot = scene.GetRootGameObjects().Single(value => value.name == parts[0]).transform;
             var target = parts.Length == 1 ? sceneRoot : sceneRoot.Find(parts[1]);
+            if (target == sceneBindings.springBuilding)
+                springBuildingId = row.ID;
+
             var renderers = target.GetComponentsInChildren<MeshRenderer>(true);
             var bounds = renderers[0].bounds;
             foreach (var renderer in renderers)

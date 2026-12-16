@@ -19,13 +19,37 @@ public sealed class HomeVirtualWorldConfigure : WorldConfigure
     public WorldEventConfigure[] events
     { get; set; } = System.Array.Empty<WorldEventConfigure>();
 
-    /// <summary>Village patrol stops in facility order.</summary>
+    /// <summary>Village NPC stops in clockwise order.</summary>
     public (int facilityId, int buildingId, F64Vector3D point)[] patrolPosts
     { get; set; } = System.Array.Empty<(int, int, F64Vector3D)>();
 
     /// <summary>Building targeted by Home invasion waves.</summary>
     public int invasionBuildingId
     { get; set; }
+
+    /// <summary>Ground center of the spring healing area.</summary>
+    public F64Vector3D springCenter { get; set; }
+
+    /// <summary>Radius of the recovery area.</summary>
+    public f64 springRadius { get; set; }
+
+    /// <summary>Shared village patrol speed in Unity units per second.</summary>
+    public f64 walkSpeed { get; set; }
+
+    /// <summary>Fixed steps between restorative pulses.</summary>
+    public int springInterval { get; set; }
+
+    /// <summary>Maximum health restored per pulse in percent.</summary>
+    public int springHealPercent { get; set; }
+
+    /// <summary>Retreat threshold in percent.</summary>
+    public int springRetreatPercent { get; set; }
+
+    /// <summary>Release threshold in percent.</summary>
+    public int springResumePercent { get; set; }
+
+    /// <summary>Percentage of maximum health restored to recruited heroes on revival.</summary>
+    public int heroRevivePercent { get; set; }
 
     /// <summary>Worker contact cell at the exposed ore seam.</summary>
     public F64Vector3D minePoint { get; set; }

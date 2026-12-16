@@ -320,6 +320,13 @@ public sealed class MasterEntity : XEntity
         return GetHeros().Where(hero => !hero.unlocked).ToArray();
     }
 
+    /// <summary>Apply a server-confirmed resource total.</summary>
+    /// <param name="balance">Absolute balance after production.</param>
+    public void ApplyBalance(TaskResource balance)
+    {
+        resources[balance.id] = balance.number;
+    }
+
     /// <summary>
     /// Read a player resource quantity.
     /// </summary>
@@ -478,6 +485,7 @@ public sealed class MasterEntity : XEntity
         {
             worldId = source.worldId,
             elapsedRaw = source.elapsedRaw,
+            lumberWorkRaw = source.lumberWorkRaw,
             damageRandomState = source.damageRandomState,
             spawnRandomState = source.spawnRandomState
         };

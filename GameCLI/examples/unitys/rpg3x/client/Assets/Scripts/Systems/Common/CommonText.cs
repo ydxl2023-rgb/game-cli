@@ -6,6 +6,18 @@ using Config;
 /// </summary>
 public static class CommonText
 {
+    /// <summary>Identify the village chief by instance, even when a recruit shares the same class.</summary>
+    /// <param name="master">Owner of the roster.</param>
+    /// <param name="hero">Selected character.</param>
+    /// <returns>Village title or recruited class name.</returns>
+    public static string RoleName(MasterEntity master, HeroEntity hero)
+    {
+        if (hero.heroId == master.mainHeroId)
+            return Get(Excel.HOME_CHIEF);
+
+        return GetLegacy(Excel.characterConfig[hero.configurationId].Name);
+    }
+
     /// <summary>Resolve a configuration string exported as a language identity or literal text.</summary>
     /// <param name="text">Exported configuration text.</param>
     /// <returns>Localized display text.</returns>

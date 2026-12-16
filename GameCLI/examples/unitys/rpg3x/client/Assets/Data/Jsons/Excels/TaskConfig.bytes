@@ -298,7 +298,7 @@
     "62001": {
       "ID": 62001,
       "NumID": 62001,
-      "Order": 10,
+      "Order": 1,
       "Description": "2026846462",
       "Condition": "RepairFacility",
       "Target": 1,
@@ -315,7 +315,7 @@
     "62002": {
       "ID": 62002,
       "NumID": 62002,
-      "Order": 1,
+      "Order": 2,
       "Description": "665873440",
       "Condition": "RepairFacility",
       "Target": 1,
@@ -332,7 +332,7 @@
     "62003": {
       "ID": 62003,
       "NumID": 62003,
-      "Order": 2,
+      "Order": 4,
       "Description": "44454194",
       "Condition": "RepairFacility",
       "Target": 1,
@@ -349,7 +349,7 @@
     "62004": {
       "ID": 62004,
       "NumID": 62004,
-      "Order": 6,
+      "Order": 13,
       "Description": "626268568",
       "Condition": "InteractFacility",
       "Target": 1,
@@ -366,7 +366,7 @@
     "62005": {
       "ID": 62005,
       "NumID": 62005,
-      "Order": 15,
+      "Order": 17,
       "Description": "1419580622",
       "Condition": "RepairFacility",
       "Target": 1,
@@ -383,7 +383,7 @@
     "62006": {
       "ID": 62006,
       "NumID": 62006,
-      "Order": 18,
+      "Order": 21,
       "Description": "2124648096",
       "Condition": "RepairFacility",
       "Target": 1,
@@ -400,7 +400,7 @@
     "62007": {
       "ID": 62007,
       "NumID": 62007,
-      "Order": 19,
+      "Order": 22,
       "Description": "199323482",
       "Condition": "RepairFacility",
       "Target": 1,
@@ -441,7 +441,7 @@
     "59003": {
       "ID": 59003,
       "NumID": 59003,
-      "Order": 3,
+      "Order": 4,
       "Description": "2090139936",
       "Condition": "ExtinguishFire",
       "Target": 1,
@@ -453,7 +453,7 @@
     "59004": {
       "ID": 59004,
       "NumID": 59004,
-      "Order": 4,
+      "Order": 3,
       "Description": "1635522824",
       "Condition": "ExtinguishFire",
       "Target": 1,
@@ -469,7 +469,7 @@
       "Description": "1509253564",
       "Condition": "RescueHero",
       "Target": 1,
-      "Parameters": "{\"facilityId\":2,\"caption\":\"\\u6551\\u51fa\\u52a0\\u4f26\",\"duration\":1,\"costs\":[],\"clearSeconds\":3,\"clearCaption\":\"\\u6e05\\u7406\\u6a2a\\u6881\",\"heroConfigId\":10001,\"heroName\":\"\\u77f3\\u76fe\\u52a0\\u4f26\",\"rescueTaskId\":59005,\"recruitTaskId\":59006}",
+      "Parameters": "{\"facilityId\":1,\"caption\":\"\\u6551\\u51fa\\u52a0\\u4f26\",\"duration\":1,\"costs\":[],\"clearSeconds\":3,\"clearCaption\":\"\\u6e05\\u7406\\u6a2a\\u6881\",\"heroConfigId\":10001,\"heroName\":\"\\u77f3\\u76fe\\u52a0\\u4f26\",\"rescueTaskId\":59005,\"recruitTaskId\":59006}",
       "GuideID": 0,
       "Rewards": [],
       "AutoReceive": 1
@@ -481,7 +481,7 @@
       "Description": "1085755500",
       "Condition": "ReceiveFreeHero",
       "Target": 1,
-      "Parameters": "{\"facilityId\":2,\"caption\":\"\\u62db\\u52df\\u52a0\\u4f26\",\"duration\":0,\"costs\":[],\"heroConfigId\":10001,\"heroName\":\"\\u77f3\\u76fe\\u52a0\\u4f26\",\"rescueTaskId\":59005,\"recruitTaskId\":59006}",
+      "Parameters": "{\"facilityId\":1,\"caption\":\"\\u62db\\u52df\\u52a0\\u4f26\",\"duration\":0,\"costs\":[],\"heroConfigId\":10001,\"heroName\":\"\\u77f3\\u76fe\\u52a0\\u4f26\",\"rescueTaskId\":59005,\"recruitTaskId\":59006}",
       "GuideID": 0,
       "Rewards": [
         {
@@ -494,7 +494,7 @@
     "59007": {
       "ID": 59007,
       "NumID": 59007,
-      "Order": 3,
+      "Order": 6,
       "Description": "1972120720",
       "Condition": "PurchaseItem",
       "Target": 1,
@@ -511,7 +511,7 @@
     "59008": {
       "ID": 59008,
       "NumID": 59008,
-      "Order": 4,
+      "Order": 7,
       "Description": "1720305976",
       "Condition": "ProduceItem",
       "Target": 1,
@@ -528,11 +528,11 @@
     "59009": {
       "ID": 59009,
       "NumID": 59009,
-      "Order": 5,
+      "Order": 8,
       "Description": "437546580",
       "Condition": "TreatHero",
       "Target": 1,
-      "Parameters": "{\"facilityId\":2,\"caption\":\"\\u6cbb\\u7597\\u52a0\\u4f26\",\"duration\":2,\"costs\":[{\"id\":77101,\"number\":1}],\"heroConfigId\":10001,\"heroName\":\"\\u77f3\\u76fe\\u52a0\\u4f26\",\"rescueTaskId\":59005,\"recruitTaskId\":59006}",
+      "Parameters": "{\"facilityId\":1,\"caption\":\"\\u6cbb\\u7597\\u52a0\\u4f26\",\"duration\":2,\"costs\":[{\"id\":77101,\"number\":1}],\"heroConfigId\":10001,\"heroName\":\"\\u77f3\\u76fe\\u52a0\\u4f26\",\"rescueTaskId\":59005,\"recruitTaskId\":59006}",
       "GuideID": 0,
       "Rewards": [],
       "AutoReceive": 1
@@ -540,7 +540,7 @@
     "59010": {
       "ID": 59010,
       "NumID": 59010,
-      "Order": 11,
+      "Order": 10,
       "Description": "991187061",
       "Condition": "PurchaseItem",
       "Target": 1,
@@ -557,7 +557,7 @@
     "59011": {
       "ID": 59011,
       "NumID": 59011,
-      "Order": 12,
+      "Order": 11,
       "Description": "686205585",
       "Condition": "ProduceItem",
       "Target": 1,
@@ -574,7 +574,7 @@
     "59012": {
       "ID": 59012,
       "NumID": 59012,
-      "Order": 13,
+      "Order": 12,
       "Description": "1814318337",
       "Condition": "UseFood",
       "Target": 1,
@@ -586,7 +586,7 @@
     "59013": {
       "ID": 59013,
       "NumID": 59013,
-      "Order": 7,
+      "Order": 14,
       "Description": "186146708",
       "Condition": "CallGryphon",
       "Target": 1,
@@ -598,11 +598,11 @@
     "59014": {
       "ID": 59014,
       "NumID": 59014,
-      "Order": 8,
-      "Description": "352205968",
+      "Order": 5,
+      "Description": "706263940",
       "Condition": "ReceiveFreeHero",
       "Target": 1,
-      "Parameters": "{\"facilityId\":4,\"caption\":\"\\u62db\\u52df\\u5f71\\u5203\\u51ef\",\"duration\":0,\"costs\":[],\"heroConfigId\":10004,\"heroName\":\"\\u5f71\\u5203\\u51ef\",\"rescueTaskId\":0,\"recruitTaskId\":59014}",
+      "Parameters": "{\"facilityId\":3,\"caption\":\"\\u62db\\u52df\\u5f71\\u5203\\u51ef\",\"duration\":0,\"costs\":[],\"heroConfigId\":10004,\"heroName\":\"\\u5f71\\u5203\\u51ef\",\"rescueTaskId\":0,\"recruitTaskId\":59014}",
       "GuideID": 0,
       "Rewards": [],
       "AutoReceive": 1
@@ -610,8 +610,8 @@
     "59015": {
       "ID": 59015,
       "NumID": 59015,
-      "Order": 9,
-      "Description": "976223176",
+      "Order": 15,
+      "Description": "855169856",
       "Condition": "ReceiveFreeHero",
       "Target": 1,
       "Parameters": "{\"facilityId\":4,\"caption\":\"\\u62db\\u52df\\u5feb\\u67aa\\u6258\\u6bd4\",\"duration\":0,\"costs\":[],\"heroConfigId\":10005,\"heroName\":\"\\u5feb\\u67aa\\u6258\\u6bd4\",\"rescueTaskId\":0,\"recruitTaskId\":59015}",
@@ -622,11 +622,11 @@
     "59016": {
       "ID": 59016,
       "NumID": 59016,
-      "Order": 14,
+      "Order": 16,
       "Description": "1268881632",
       "Condition": "Expedition",
       "Target": 1,
-      "Parameters": "{\"facilityId\":4,\"title\":\"\\u9996\\u6b21\\u51fa\\u5f81\",\"caption\":\"\\u51fa\\u5f81\",\"groupId\":1,\"partySize\":2,\"supplyTaskId\":59012,\"costs\":[]}",
+      "Parameters": "{\"facilityId\":4,\"title\":\"\\u9996\\u6b21\\u51fa\\u5f81\",\"caption\":\"\\u51fa\\u5f81\",\"groupId\":1,\"partySize\":5,\"supplyTaskId\":59012,\"costs\":[]}",
       "GuideID": 0,
       "Rewards": [
         {
@@ -639,7 +639,7 @@
     "62008": {
       "ID": 62008,
       "NumID": 62008,
-      "Order": 16,
+      "Order": 18,
       "Description": "2084779766",
       "Condition": "UnlockFacility",
       "Target": 1,
@@ -651,11 +651,47 @@
     "59017": {
       "ID": 59017,
       "NumID": 59017,
-      "Order": 17,
+      "Order": 19,
       "Description": "184410423",
       "Condition": "RecruitWorker",
       "Target": 1,
       "Parameters": "{\"facilityId\":9,\"costs\":[],\"caption\":\"\\u62db\\u52df\\u77ff\\u5de5\",\"duration\":1,\"requiredFacilityId\":5}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1
+    },
+    "59018": {
+      "ID": 59018,
+      "NumID": 59018,
+      "Order": 20,
+      "Description": "292743357",
+      "Condition": "RecruitWorker",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":11,\"costs\":[],\"caption\":\"\\u62db\\u52df\\u4f10\\u6728\\u5de5\",\"duration\":1,\"productionSeconds\":10,\"output\":{\"id\":70002,\"number\":1}}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1
+    },
+    "59019": {
+      "ID": 59019,
+      "NumID": 59019,
+      "Order": 3,
+      "Description": "8066971",
+      "Condition": "ReceiveFreeHero",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":2,\"caption\":\"\\u62db\\u52df\\u7267\\u5e08\",\"duration\":0,\"costs\":[],\"heroConfigId\":10003,\"heroName\":\"\\u7267\\u5e08\\u4f0a\\u8299\",\"rescueTaskId\":0,\"recruitTaskId\":59019}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1
+    },
+    "59020": {
+      "ID": 59020,
+      "NumID": 59020,
+      "Order": 9,
+      "Description": "1234061874",
+      "Condition": "ReceiveFreeHero",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":1,\"caption\":\"\\u62db\\u52df\\u6cd5\\u5e08\",\"duration\":0,\"costs\":[],\"heroConfigId\":10002,\"heroName\":\"\\u6cd5\\u5e08\\u8389\\u5a1c\",\"rescueTaskId\":0,\"recruitTaskId\":59020}",
       "GuideID": 0,
       "Rewards": [],
       "AutoReceive": 1

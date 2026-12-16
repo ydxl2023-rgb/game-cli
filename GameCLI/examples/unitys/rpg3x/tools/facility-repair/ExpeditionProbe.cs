@@ -60,6 +60,12 @@ public static class ExpeditionProbe
         db.Login(XEntityManager.GetSingleton().QueryEntity<LoginEntity>().accountId,1,factory);
         var sql=(ISqlDatabase)typeof(DataBaseService).GetField("database",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(db);
         sql.Execute("UPDATE master_tasks SET progress=1,claimed=1 WHERE task_id BETWEEN 59001 AND 59004");
+        if ((long)sql.Scalar("SELECT claimed FROM master_tasks WHERE task_id=59019")==0)
+        {
+            var hospital=Config.Excel.facilityConfig[TaskParameters.Read(59019).facilityId];
+            Require(db.InteractTask(new ReqTaskInteract{taskId=59019,facilityId=hospital.ID,
+                xRaw=f64.FromFloat(hospital.X).Raw,zRaw=f64.FromFloat(hospital.Z).Raw})!=null,"recruit priest in prior save");
+        }
         XNetRpc.BindSession(XRpcType.Http,new XLocalSession(server));XNetRpc.BindSession(XRpcType.Tcp,new XLocalSession(server));Login();
         deadline=Time.realtimeSinceStartup+90;
         while((!UnityEngine.Object.FindObjectOfType<UIHome>()||UnityEngine.Object.FindObjectOfType<UILogin>())&&Time.realtimeSinceStartup<deadline)yield return null;
@@ -80,13 +86,15 @@ public static class ExpeditionProbe
         var prompt=GameObject.Find("FacilityRepairWidget").GetComponentInChildren<Button>();
         Require(prompt.interactable,"navigation to gryphon "+prompt.GetComponentInChildren<Text>().text);
         var start=logic.position;
-        int[] heroes=new[]{59006,59014,59015}.Select(id=>master.GetRecruitedHero(id).heroId).ToArray();
-        var request=new ReqTaskInteract{taskId=59016,facilityId=4,xRaw=start.X.Raw,zRaw=start.Z.Raw,heroIds=heroes.Take(2).ToArray()};
+        int[] heroes=new[]{59006,59014,59015,59019}.Select(id=>master.GetRecruitedHero(id).heroId).ToArray();
+        var request=new ReqTaskInteract{taskId=59016,facilityId=4,xRaw=start.X.Raw,zRaw=start.Z.Raw,heroIds=heroes};
         Require(db.InteractTask(request)==null,"reject unfinished wave");
         request.defeatedCount=Config.Excel.worldSpawnConfig[1].Count;
-        request.heroIds=new[]{heroes[0],heroes[0]};
+        request.heroIds=new[]{heroes[0],heroes[0],heroes[2],heroes[3]};
         Require(db.InteractTask(request)==null,"reject duplicate hero");
         request.heroIds=heroes.Skip(1).ToArray();
+        Require(db.InteractTask(request)==null,"reject incomplete team");
+        request.heroIds=heroes;
         for(int trial=0;trial<3;trial++)
         {
             if(!prompt.isActiveAndEnabled)
@@ -101,8 +109,8 @@ public static class ExpeditionProbe
             var remove=GameObject.Find("Companion_"+heroes[0]).GetComponentInChildren<Button>();
             remove.onClick.Invoke();
             Require(!launch.interactable,"incomplete formation disabled");
-            GameObject.Find("Companion_"+heroes[2]).GetComponentInChildren<Button>().onClick.Invoke();
-            Require(launch.interactable,"swap companion");
+            remove.onClick.Invoke();
+            Require(launch.interactable,"full party");
             if(trial==0)ScreenCapture.CaptureScreenshot(output+"formation.png");
             yield return new WaitForSecondsRealtime(0.25f);
             launch.onClick.Invoke();
@@ -114,7 +122,7 @@ public static class ExpeditionProbe
             {
                 Require(logic.TryGetDefender(heroId,out var guard),"living companion "+heroId);
                 var distance=F64Vector3D.Distance(field,logic.GetActorPosition(guard.actorId));
-                Require((distance<f64.FromInt(8))==(heroId!=heroes[0]),"party placement "+heroId);
+                Require(distance<f64.FromInt(8),"party placement "+heroId);
             }
             if(trial==0)
                 GameObject.Find("Retreat").GetComponentInChildren<Button>().onClick.Invoke();

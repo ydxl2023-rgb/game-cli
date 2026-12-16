@@ -906,6 +906,10 @@ public sealed class ReqSaveWorld
 /// <summary>Acknowledgment identifying the committed world.</summary>
 public sealed class SaveWorldResponse
 {
+    /// <summary>Committed currency total when a worker made a delivery.</summary>
+    public TaskResource balance
+    { get; set; }
+
     /// <summary>Committed state returned only after the database transaction succeeds.</summary>
     public HomeWorldCheckpoint checkpoint
     { get; set; }
@@ -933,6 +937,10 @@ public sealed class HomeWorldCheckpoint
 
     /// <summary>Exact fixed-point elapsed simulation seconds.</summary>
     public long elapsedRaw
+    { get; set; }
+
+    /// <summary>Fixed-point seconds worked by the lumberjack.</summary>
+    public long lumberWorkRaw
     { get; set; }
 
     /// <summary>Consumed event occurrences retained across world reloads.</summary>

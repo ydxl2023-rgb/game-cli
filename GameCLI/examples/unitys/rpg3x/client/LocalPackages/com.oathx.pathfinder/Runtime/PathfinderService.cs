@@ -605,6 +605,14 @@ namespace Oathx.Pathfinder
             agents[id].SetSpeed(speed);
         }
 
+        /// <summary>Allow faster agents to pass slower members of the same group.</summary>
+        /// <param name="id">Registered agent identity.</param>
+        /// <param name="group">Shared group identity, or zero to disable passing.</param>
+        public void SetPassingGroup(int id, int group)
+        {
+            agents[id].passingGroup = group;
+        }
+
         /// <summary>Cancel navigation immediately without snapping the agent to a cell center.</summary>
         /// <param name="id">Registered agent identity.</param>
         public void StopAgentImmediately(int id)

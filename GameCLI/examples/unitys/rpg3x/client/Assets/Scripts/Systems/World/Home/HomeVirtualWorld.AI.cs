@@ -9,6 +9,27 @@ using Oathx.Battle.Maths;
 /// <summary>Actor-specific AI targets and logical skill presentation.</summary>
 public sealed partial class HomeVirtualWorld
 {
+    /// <summary>Resolve the leader's active opponent during a completed step.</summary>
+    public IActor GetOpponent(int attacker, out int characterId)
+    {
+        characterId = 0;
+
+        if (actor.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
+            return null;
+
+        if (!monsterTargets.TryGetValue(actor.actorId, out var target) && attacker != 0)
+            TryFindActor(attacker, out target);
+
+        if (target == null || target.campId == actor.campId
+            || target.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero
+            || !monsterControls.TryGetValue(target.actorId, out var control))
+            return null;
+
+        characterId = control.candidate.characterId;
+
+        return target;
+    }
+
     /// <summary>Scratch destinations shared by sequential AI decisions on the simulation thread.</summary>
     private readonly List<F64Vector3D> entryCandidates = new List<F64Vector3D>(64);
 
@@ -81,13 +102,19 @@ public sealed partial class HomeVirtualWorld
             ResetMember(hero);
             deadActors.Remove(id);
 
-            var hp = hero.GetPropertyValue((int)UnitProperty.MaxHp);
+            var maxHp = Stat(hero, UnitProperty.MaxHp);
+            var hp = hero == actor ? maxHp
+                : Percent(hero, ((HomeVirtualWorldConfigure)configure).heroRevivePercent, UnitProperty.MaxHp);
+
             hero.SetPropertyBaseValue((int)UnitProperty.Hp, hp);
             hero.SetPropertyBaseValue((int)UnitProperty.Mp, hero.GetPropertyValue((int)UnitProperty.MaxMp));
 
             EmitCommand(RenderCommand.CreateRevive(id));
             PlaceMember(hero, point);
-            EmitCommand(RenderCommand.CreateHealth(id, hp, hp));
+            EmitCommand(RenderCommand.CreateHealth(id, hp, maxHp));
+            if (hero != actor)
+                monsterControls[id].BeginRecovery();
+
             occupied.Add(point);
             count++;
         }
@@ -134,8 +161,9 @@ public sealed partial class HomeVirtualWorld
             defender.AddProperty(property.Key, property.Value);
 
         InstallCombatAI(defender, candidate);
+        navigation.SetPassingGroup(defender.actorId, campId);
         monsterControls[defender.actorId].hasEnteredVillage = true;
-        monsterControls[defender.actorId].patrolIndex = defenders.Count * 3;
+        monsterControls[defender.actorId].isDefender = true;
         defenders.Add(heroId, defender.actorId);
         RebuildExpeditionRelations();
 
@@ -191,14 +219,18 @@ public sealed partial class HomeVirtualWorld
     /// <summary>Apply the configured planar detection radius before selecting a target.</summary>
     /// <param name="source">Searching actor.</param>
     /// <param name="target">Candidate actor or building.</param>
+    /// <param name="skill">Optional skill with its own engagement range.</param>
     /// <returns>Whether the candidate is inside this actor's detection area.</returns>
-    private bool IsWithinDetection(IActor source, IActor target)
+    private bool IsWithinDetection(IActor source, IActor target, ActorSkill skill = null)
     {
         if (expeditionParty.Count > 0 && IsExpeditionActor(source) != IsExpeditionActor(target))
             return false;
 
         var radius = source == actor ? ((HomeVirtualWorldConfigure)configure).detectionRadius
             : monsterControls[source.actorId].candidate.detectionRadius;
+        if (skill?.skillId == chargeSkillId)
+            radius = f64.Max(radius, AttackRange(source, skill));
+
         var origin = GetActorPosition(source.actorId);
         var offset = GetTargetPoint(origin, target) - origin;
 
@@ -207,26 +239,28 @@ public sealed partial class HomeVirtualWorld
 
     /// <summary>Read the target selected by AI, retaining manual untargeted casting.</summary>
     /// <param name="caster">Skill owner.</param>
+    /// <param name="selected">Pending skill before its execution starts.</param>
     /// <returns>Selected live target.</returns>
-    private IActor GetSkillTarget(IActor caster)
+    private IActor GetSkillTarget(IActor caster, ActorSkill selected = null)
     {
         var definition = caster.currentSkillExecution == null ? null
             : GetCombatSkill(caster, caster.currentSkillExecution.skillId);
         if (definition?.targetType == 0)
             return caster;
 
-        if (monsterTargets.TryGetValue(caster.actorId, out var target))
+        if (monsterTargets.TryGetValue(caster.actorId, out var target)
+            && !(definition?.skillType == 2 && target is BuildingActor))
             return TryFindActor(target.actorId, out var current) && ReferenceEquals(current, target)
                 && target.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero
                 && (target == GetInvasionTarget(caster)
-                    || IsWithinDetection(caster, target)) ? target : null;
+                    || IsWithinDetection(caster, target, selected ?? definition?.skill)) ? target : null;
 
         IEnumerable<IActor> candidates = caster.enemies;
         if (definition?.skillType == 2)
             candidates = caster.friends.Concat(new[] { caster }).Where(value => !(value is BuildingActor));
 
         return candidates.Where(value => value.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero
-                && IsWithinDetection(caster, value))
+                && IsWithinDetection(caster, value, selected ?? definition?.skill))
             .OrderBy(value => definition?.skillType == 2 ? value.GetPropertyValue((int)UnitProperty.Hp)
                 : F64Vector3D.Distance(GetActorPosition(caster.actorId),
                     GetTargetPoint(GetActorPosition(caster.actorId), value)))
@@ -349,17 +383,35 @@ public sealed partial class HomeVirtualWorld
         if (publish)
             monsterMoves.Clear();
 
+        int rank = 0;
         foreach (var control in monsterControls.Values.OrderBy(item => item.owner.actorId))
         {
             var owner = control.owner;
             if (!control.CanAct() || !(owner.input is AIInput input) || !input.agent.enabled)
             {
                 control.Stop();
+                control.patrolRequested = false;
                 owner.InterruptSkill();
+            }
+            else if (!publish && control.patrolRequested && control.onDuty)
+            {
+                if (rank == 0)
+                    RecordPatrol(owner.actorId);
+
+                navigation.SetAgentSpeed(owner.actorId, walkSpeed);
+                control.March(rank++);
             }
 
             if (!publish || !navigation.TryGetAgentState(owner.actorId, out var sample))
                 continue;
+
+            bool walking = control.patrolRequested;
+            if (walking)
+            {
+                control.patrolRequested = false;
+                talentSpeeds.TryGetValue(owner.actorId, out int ratio);
+                SetTalentSpeed(owner.actorId, ratio);
+            }
 
             var previous = GetActorPosition(owner.actorId);
             var delta = sample.position - previous;
@@ -368,9 +420,13 @@ public sealed partial class HomeVirtualWorld
 
             monsterMoves.Add(new FightInput(owner.actorId, delta.X, delta.Z));
             EmitCommand(RenderCommand.CreatePose(owner.actorId, sample.position, control.facing));
+            var speed = walking ? walkSpeed : owner.GetPropertyValue((int)UnitProperty.Speed);
             EmitCommand(RenderCommand.CreateLocomotion(owner.actorId,
-                delta == F64Vector3D.Zero ? f64.Zero : owner.GetPropertyValue((int)UnitProperty.Speed)));
+                delta == F64Vector3D.Zero ? f64.Zero : speed, walking));
         }
+
+        if (!publish && rank == 0)
+            patrolLeader = 0;
     }
 
     /// <summary>Apply direct strikes only for authored normal attack frames.</summary>
@@ -416,6 +472,9 @@ public sealed partial class HomeVirtualWorld
 
         foreach (var receiver in targets.OrderBy(value => value.actorId))
         {
+            if (skill.skillType == 2 && receiver is BuildingActor)
+                continue;
+
             if (receiver.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
                 continue;
 
@@ -454,8 +513,15 @@ public sealed partial class HomeVirtualWorld
             Give(caster, caster, 23107, 6, default, 3);
     }
 
+    /// <summary>Apply charge talents and melee reach bonuses to their respective skills.</summary>
+    /// <param name="owner">Casting actor.</param>
+    /// <param name="skill">Skill being evaluated.</param>
+    /// <returns>Maximum casting distance in world units.</returns>
     private f64 AttackRange(IActor owner, ActorSkill skill)
     {
+        if (skill.skillId == chargeSkillId && training.TryGetValue(owner.actorId, out var talents))
+            return skill.maxDistance * (f64.One + f64.Ratio(talents[20003], 10));
+
         if ((skill.skillId / 1000 == 11 || skill.skillId / 1000 == 13) && Aura(owner, 20114) != null)
             return skill.maxDistance + f64.Ratio(training[owner.actorId][20114], 2);
 
@@ -523,6 +589,12 @@ public sealed partial class HomeVirtualWorld
         /// <summary>Only defenders patrol before combat. Invaders select their objective immediately.</summary>
         public BehaviorStatus Approach(f64 deltaTime)
         {
+            if (RecoverAtSpring())
+                return BehaviorStatus.Running;
+
+            if (owner == world.actor)
+                return BehaviorStatus.Success;
+
             if (world.beastOwners.TryGetValue(owner.actorId, out var master))
             {
                 if (world.monsterTargets.TryGetValue(master.actorId, out var victim)
@@ -540,6 +612,9 @@ public sealed partial class HomeVirtualWorld
 
                 return BehaviorStatus.Running;
             }
+
+            if (Regroup(deltaTime))
+                return BehaviorStatus.Running;
 
             if (onDuty)
                 return Guard(deltaTime);
@@ -559,8 +634,8 @@ public sealed partial class HomeVirtualWorld
                 return BehaviorStatus.Running;
 
             var setting = (HomeVirtualWorldConfigure)world.configure;
-            if (world.TryFindActor(setting.invasionBuildingId, out var well)
-                && Distance(well) > f64.FromInt(9) && world.navigation.TryFollowFlow(owner.actorId))
+            if (world.TryFindActor(setting.invasionBuildingId, out var spring)
+                && Distance(spring) > f64.FromInt(9) && world.navigation.TryFollowFlow(owner.actorId))
                 return BehaviorStatus.Running;
 
             return BehaviorStatus.Success;
@@ -651,14 +726,20 @@ public sealed partial class HomeVirtualWorld
             var entries = owner == world.actor
                 ? ((HomeVirtualWorldConfigure)world.configure).skills.Values
                     .Where(value => owner.TryGetSkill(value.skill.skillId, out var learned) && learned.isEnabled)
-                    .OrderBy(value => value.skill.cooldown).ThenBy(value => value.skill.skillId)
-                : candidate.skills.OrderByDescending(value => value.priority)
+                    .OrderByDescending(value => value.skill.skillId == chargeSkillId)
+                    .ThenBy(value => value.skill.cooldown).ThenBy(value => value.skill.skillId)
+                : candidate.skills.OrderByDescending(value => value.skillType == 2)
+                    .ThenByDescending(value => owner is MasterActor && value.skill.skillId == chargeSkillId)
+                    .ThenByDescending(value => value.priority)
                     .ThenBy(value => value.skill.cooldown).ThenBy(value => value.skill.skillId);
             foreach (var entry in entries)
             {
                 owner.TryGetSkill(entry.skill.skillId, out var owned);
                 var skill = (ActorSkill)owned;
                 var weapon = owner == world.actor ? world.playerWeapon : candidate.weaponCondition;
+                if (skill.skillId == chargeSkillId && world.InCombat(owner))
+                    continue;
+
                 if (!MeetsSkillCondition(skill, weapon))
                     continue;
 
@@ -670,9 +751,12 @@ public sealed partial class HomeVirtualWorld
                 if (entry.manaRate > f64.Zero && Stat(owner, UnitProperty.Mp) < world.ManaCost(owner, entry))
                     continue;
 
-                if (objective != null)
+                if (objective != null && entry.skillType != 2)
                 {
-                    if (entry.targetType == 0 || entry.targetType == 5 || entry.targetType == 9 || entry.skillType == 2)
+                    if (entry.targetType == 0 || entry.targetType == 5 || entry.targetType == 9)
+                        continue;
+
+                    if (TooCloseToCharge(entry, objective))
                         continue;
 
                     selected = skill;
@@ -689,16 +773,16 @@ public sealed partial class HomeVirtualWorld
                 else if (entry.targetType == 10)
                     targets = owner.enemies.Concat(owner.friends).Concat(new[] { owner });
 
-                bool patient = entry.targetType == 9;
+                bool patient = entry.skillType == 2 || entry.targetType == 9;
                 var target = targets.Where(value => world.TryFindActor(value.actorId, out var current)
                         && ReferenceEquals(current, value) && value.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero)
-                    .Where(value => world.IsWithinDetection(owner, value))
-                    .Where(value => !patient || value.GetPropertyValue((int)UnitProperty.Hp)
-                        < value.GetPropertyValue((int)UnitProperty.MaxHp))
-                    .OrderBy(value => patient ? value.GetPropertyValue((int)UnitProperty.Hp)
+                    .Where(value => world.IsWithinDetection(owner, value, skill))
+                    .Where(value => !patient || (!(value is BuildingActor)
+                        && Stat(value, UnitProperty.Hp) < Stat(value, UnitProperty.MaxHp)))
+                    .OrderBy(value => patient ? Stat(value, UnitProperty.Hp) / Stat(value, UnitProperty.MaxHp)
                         : entry.targetType == 4 ? -Distance(value) : Distance(value))
                     .ThenBy(value => value.actorId).FirstOrDefault();
-                if (target == null)
+                if (target == null || TooCloseToCharge(entry, target))
                     continue;
 
                 selected = skill;
@@ -710,11 +794,24 @@ public sealed partial class HomeVirtualWorld
             return false;
         }
 
+        /// <summary>Use a charge to close a gap, never back away to create one.</summary>
+        private bool TooCloseToCharge(WorldSkillConfigure entry, IActor target)
+        {
+            var minimum = entry.skill.minDistance;
+            if (minimum <= f64.Zero || !(owner is MasterActor))
+                return false;
+
+            var commands = entry.effects.momentarys;
+
+            return commands.Count > 0 && commands[0].kind == BattleEffectKind.Path
+                && Distance(target) < minimum * minimum;
+        }
+
         /// <summary>Check both minimum and maximum casting distance.</summary>
         /// <returns>Whether the selected target is inside casting range.</returns>
         public bool InRange()
         {
-            var target = world.GetSkillTarget(owner);
+            var target = world.GetSkillTarget(owner, selected);
 
             var range = world.AttackRange(owner, selected);
 
@@ -727,8 +824,12 @@ public sealed partial class HomeVirtualWorld
         /// <returns>Current pursuit status.</returns>
         public BehaviorStatus Chase(f64 deltaTime)
         {
-            var target = world.GetSkillTarget(owner);
-            if (onDuty && attacker != null && (!activeAlarm || target != attacker || !world.IsWithinDetection(owner, attacker)))
+            if (NeedsSpring() || BeyondLeash())
+                return BehaviorStatus.Failure;
+
+            var target = world.GetSkillTarget(owner, selected);
+            if (onDuty && attacker != null && target?.campId != owner.campId
+                && (!activeAlarm || target != attacker || !world.IsWithinDetection(owner, attacker, selected)))
                 return BehaviorStatus.Failure;
 
             if ((hatred != null || target is BuildingActor)
@@ -744,8 +845,26 @@ public sealed partial class HomeVirtualWorld
             if (target == null)
                 return BehaviorStatus.Failure;
 
+            if (target.campId != owner.campId && world.InCombat(owner))
+            {
+                world.Engage(owner);
+                if (selected.skillId == chargeSkillId)
+                {
+                    Stop();
+
+                    return BehaviorStatus.Failure;
+                }
+            }
+
             if (InRange())
                 return BehaviorStatus.Success;
+
+            if (selected.minDistance > f64.Zero && TooCloseToCharge(world.GetCombatSkill(owner, selected.skillId), target))
+            {
+                Stop();
+
+                return BehaviorStatus.Failure;
+            }
 
             repath -= deltaTime;
             if (repath <= f64.Zero)
@@ -809,9 +928,20 @@ public sealed partial class HomeVirtualWorld
                     return BehaviorStatus.Failure;
 
                 bool changed = !goal.HasValue || goal.Value.x != cell.x || goal.Value.z != cell.z;
-                if (changed || !world.navigation.HasDestination(owner.actorId))
+                bool needsRoute = changed || !world.navigation.HasDestination(owner.actorId);
+                if (owner is MasterActor)
                 {
-                    if (!world.navigation.TrySetDestination(owner.actorId, cell))
+                    var position = world.GetActorPosition(owner.actorId);
+                    bool stalled = position == entryPosition;
+                    entryPosition = position;
+
+                    if (!needsRoute && stalled)
+                        TryMeleePosition(target, cell);
+                }
+
+                if (needsRoute)
+                {
+                    if (!TryMeleePosition(target, cell) && !world.navigation.TrySetDestination(owner.actorId, cell))
                         return BehaviorStatus.Failure;
 
                     goal = cell;
@@ -823,12 +953,47 @@ public sealed partial class HomeVirtualWorld
             return BehaviorStatus.Running;
         }
 
+        /// <summary>Route a melee hero to a reachable attack cell around the occupied target.</summary>
+        private bool TryMeleePosition(IActor target, GridCell cell)
+        {
+            if (!(owner is MasterActor) || target is BuildingActor || selected.minDistance > f64.Zero)
+                return false;
+
+            var range = world.AttackRange(owner, selected);
+            int radius = f64.CeilToInt(range / world.map.cellSize);
+            if (radius > 3)
+                return false;
+
+            var center = world.GetActorPosition(target.actorId);
+            var points = world.entryCandidates;
+            points.Clear();
+
+            for (int z = cell.z - radius; z <= cell.z + radius; z++)
+            {
+                for (int x = cell.x - radius; x <= cell.x + radius; x++)
+                {
+                    if ((x == cell.x && z == cell.z) || !world.map.IsWalkable(x, z))
+                        continue;
+
+                    var point = world.navigation.GetCellCenter(x, z);
+                    var delta = point - center;
+                    if (delta.X * delta.X + delta.Z * delta.Z <= range * range)
+                        points.Add(point);
+                }
+            }
+
+            return world.navigation.TryApproach(owner.actorId, points);
+        }
+
         /// <summary>Stop movement and begin the selected logical skill.</summary>
         /// <returns>Whether the skill began successfully.</returns>
         public BehaviorStatus Cast()
         {
             Stop();
-            if (!InRange() || world.effects.HasStatus(owner, silenceStatus))
+            if (selected.skillId == chargeSkillId && world.InCombat(owner))
+                return BehaviorStatus.Failure;
+
+            if (NeedsSpring() || BeyondLeash() || !InRange() || world.effects.HasStatus(owner, silenceStatus))
                 return BehaviorStatus.Failure;
 
             var weapon = owner == world.actor ? world.playerWeapon : candidate.weaponCondition;
@@ -839,9 +1004,11 @@ public sealed partial class HomeVirtualWorld
             if (world.monsters.ContainsKey(owner.actorId))
                 hasEnteredVillage = true;
 
-            facing = world.GetTargetPoint(world.GetActorPosition(owner.actorId), world.GetSkillTarget(owner))
-                - world.GetActorPosition(owner.actorId);
-            world.EmitCommand(RenderCommand.CreatePose(owner.actorId, world.GetActorPosition(owner.actorId), facing));
+            // Navigation has advanced, but VirtualWorld commits positions after actor updates.
+            world.navigation.TryGetAgentState(owner.actorId, out var sample);
+            facing = world.GetTargetPoint(sample.position, world.GetSkillTarget(owner, selected)) - sample.position;
+            world.EmitCommand(RenderCommand.CreatePose(owner.actorId, sample.position, facing));
+
             if (owner == world.actor)
             {
                 world.facing = facing;
@@ -863,7 +1030,12 @@ public sealed partial class HomeVirtualWorld
         }
 
         /// <summary>Find a free patrol or defense position beside a village NPC.</summary>
-        private bool TryFindEntry(F64Vector3D position, F64Vector3D location, out F64Vector3D point)
+        /// <param name="position">Current position of the moving actor.</param>
+        /// <param name="location">Center of the approach area.</param>
+        /// <param name="point">Reachable free approach point.</param>
+        /// <param name="spacing">Offset in world units from the center.</param>
+        /// <returns>Whether a free approach exists.</returns>
+        private bool TryFindEntry(F64Vector3D position, F64Vector3D location, out F64Vector3D point, int spacing = 2)
         {
             var points = world.entryCandidates;
             points.Clear();
@@ -872,8 +1044,8 @@ public sealed partial class HomeVirtualWorld
                 if (cell == 4)
                     continue;
 
-                points.Add(location + new F64Vector3D(f64.FromInt((cell % 3 - 1) * 2),
-                    f64.Zero, f64.FromInt((cell / 3 - 1) * 2)));
+                points.Add(location + new F64Vector3D(f64.FromInt((cell % 3 - 1) * spacing),
+                    f64.Zero, f64.FromInt((cell / 3 - 1) * spacing)));
             }
 
             bool found = world.navigation.TryFindNearestFree(position, points, out int best, out _, out _);

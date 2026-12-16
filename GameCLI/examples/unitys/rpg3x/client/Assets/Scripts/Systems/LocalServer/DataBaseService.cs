@@ -13,6 +13,9 @@ public sealed partial class DataBaseService : IDisposable
     /// </summary>
     private ISqlDatabase database;
 
+    /// <summary>Configured recruitment and output for this session.</summary>
+    private (int id, TaskParameters job) lumber;
+
     /// <summary>
     /// Persistent database location.
     /// </summary>
@@ -61,6 +64,7 @@ public sealed partial class DataBaseService : IDisposable
             throw new ArgumentOutOfRangeException(nameof(serverId));
 
         EnsureStorage(createMaster);
+        lumber = TaskParameters.Worker("LumberMill");
 
         var normalized = identity.ToString("N");
 
@@ -129,21 +133,24 @@ public sealed partial class DataBaseService : IDisposable
 
     /// <summary>Atomically store clock, event receipts and surviving monsters.</summary>
     /// <param name="checkpoint">Complete state after a logical tick.</param>
-    public void SaveWorld(HomeWorldCheckpoint checkpoint)
+    /// <returns>New currency balance when a delivery was committed.</returns>
+    public TaskResource SaveWorld(HomeWorldCheckpoint checkpoint)
     {
         if (checkpoint.worldId <= 0 || checkpoint.elapsedRaw < 0)
             throw new ArgumentOutOfRangeException(nameof(checkpoint));
 
-        database.Transaction(session =>
+        return database.Transaction(session =>
         {
+            var balance = SettleLumber(session, checkpoint);
+
             session.Execute("DELETE FROM world_events WHERE world_id=?", checkpoint.worldId);
             session.Execute("DELETE FROM world_monsters WHERE world_id=?", checkpoint.worldId);
             session.Execute("DELETE FROM world_buildings WHERE world_id=?", checkpoint.worldId);
             session.Execute("INSERT OR REPLACE INTO world_clock"
-                + "(world_id,elapsed_raw,spawn_random_state,damage_random_state)"
-                + " VALUES(?,?,?,?)",
+                + "(world_id,elapsed_raw,spawn_random_state,damage_random_state,lumber_work_raw)"
+                + " VALUES(?,?,?,?,?)",
                 checkpoint.worldId, checkpoint.elapsedRaw, (long)checkpoint.spawnRandomState,
-                (long)checkpoint.damageRandomState);
+                (long)checkpoint.damageRandomState, checkpoint.lumberWorkRaw);
             foreach (var value in checkpoint.events)
                 session.Execute("INSERT INTO world_events VALUES(?,?,?,?)", checkpoint.worldId,
                     value.eventId, value.lastMinute, value.completed);
@@ -156,7 +163,41 @@ public sealed partial class DataBaseService : IDisposable
                 session.Execute("INSERT INTO world_monsters VALUES(?,?,?,?,?,?,?,?,?)", checkpoint.worldId,
                     value.actorId, value.characterId, value.campId, value.xRaw, value.yRaw, value.zRaw, value.hpRaw,
                     value.hasEnteredVillage);
+
+            return balance;
         });
+    }
+
+    /// <summary>Pay only newly completed periods in the same transaction as their checkpoint.</summary>
+    /// <param name="session">Active save transaction.</param>
+    /// <param name="checkpoint">Completed simulation step.</param>
+    /// <returns>Absolute balance after delivery, or null during partial work.</returns>
+    private TaskResource SettleLumber(ISqlSession session, HomeWorldCheckpoint checkpoint)
+    {
+        var row = session.Query("SELECT elapsed_raw,lumber_work_raw FROM world_clock WHERE world_id=?",
+            checkpoint.worldId).FirstOrDefault();
+        long previous = row?.GetInt64("lumber_work_raw") ?? 0;
+        long elapsed = row?.GetInt64("elapsed_raw") ?? 0;
+
+        if (checkpoint.lumberWorkRaw < previous || checkpoint.lumberWorkRaw - previous > checkpoint.elapsedRaw - elapsed)
+            throw new InvalidOperationException("Invalid mill work interval.");
+
+        if (checkpoint.lumberWorkRaw == previous)
+            return null;
+
+        if ((long)session.Scalar("SELECT count(*) FROM master_tasks WHERE task_id=? AND claimed=1", lumber.id) == 0)
+            throw new InvalidOperationException("Lumberjack has not been recruited.");
+
+        long period = Oathx.Battle.Maths.f64.FromInt(lumber.job.productionSeconds).Raw;
+        long deliveries = checkpoint.lumberWorkRaw / period - previous / period;
+
+        if (deliveries == 0)
+            return null;
+
+        var output = lumber.job.output;
+        long balance = AddResource(session, output.id, checked(deliveries * output.number));
+
+        return new TaskResource { id = output.id, number = balance };
     }
 
     /// <summary>Learn a skill once while preserving any existing rank.</summary>
@@ -539,11 +580,15 @@ public sealed partial class DataBaseService : IDisposable
     /// <param name="session">Active transaction.</param>
     /// <param name="id">Resource identity.</param>
     /// <param name="quantity">Credited quantity.</param>
-    private static void AddResource(ISqlSession session, int id, long quantity)
+    /// <returns>New balance.</returns>
+    private static long AddResource(ISqlSession session, int id, long quantity)
     {
         var rows = session.Query("SELECT number FROM master_resources WHERE prop_id=?", id);
         long previous = rows.Count == 0 ? 0 : rows[0].GetInt64("number");
-        session.Execute("INSERT OR REPLACE INTO master_resources VALUES(?,?)", id, checked(previous + quantity));
+        long balance = checked(previous + quantity);
+        session.Execute("INSERT OR REPLACE INTO master_resources VALUES(?,?)", id, balance);
+
+        return balance;
     }
 
     /// <summary>Read all outstanding orders by delivery time.</summary>
@@ -655,6 +700,7 @@ public sealed partial class DataBaseService : IDisposable
         {
             worldId = Int(row, "world_id"),
             elapsedRaw = row.GetInt64("elapsed_raw"),
+            lumberWorkRaw = row.GetInt64("lumber_work_raw"),
             damageRandomState = checked((uint)row.GetInt64("damage_random_state")),
             spawnRandomState = checked((uint)row.GetInt64("spawn_random_state"))
         };
@@ -796,7 +842,7 @@ public sealed partial class DataBaseService : IDisposable
         database = SqlDatabase.Open(databasePath);
         try
         {
-            if (database.schemaVersion > 14)
+            if (database.schemaVersion > 15)
                 throw new InvalidOperationException("Unsupported future local server schema.");
 
             database.Migrate(1, CreateSchema);
@@ -813,6 +859,10 @@ public sealed partial class DataBaseService : IDisposable
             database.Migrate(12, CreateProductionSchema);
             database.Migrate(13, CreateBagSchema);
             database.Migrate(14, UpgradeTalentTrees);
+            database.Migrate(15, session =>
+            {
+                session.Execute("ALTER TABLE world_clock ADD COLUMN lumber_work_raw INTEGER NOT NULL DEFAULT 0");
+            });
         }
         catch
         {

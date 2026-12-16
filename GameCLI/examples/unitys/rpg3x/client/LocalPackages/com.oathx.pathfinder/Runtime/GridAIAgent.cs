@@ -10,7 +10,10 @@ namespace Oathx.Pathfinder
         private readonly GridMap grid;
 
         /// <summary>World units travelled per simulation second.</summary>
-        private f64 movementSpeed;
+        internal f64 movementSpeed { get; private set; }
+
+        /// <summary>Nonzero group of agents allowed to pass slower members.</summary>
+        internal int passingGroup { get; set; }
 
         /// <summary>Accepted route.</summary>
         private GridPath route;

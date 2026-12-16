@@ -49,7 +49,7 @@ public sealed class UISkill : UIWidget<VMSkill>
 
         book.Roster(entity, id, entry => Send(new ReqSelectSkillHero { heroId = entry.heroId }));
         caption.text = CommonText.Get(Excel.BOOK_HERO,
-            CommonText.GetLegacy(character.Name), hero.level);
+            CommonText.RoleName(entity, hero), hero.level);
         progress.text = CommonText.Get(Excel.BOOK_KNOWN, list.Count(value => hero.TryGetSkill(value, out _)), list.Count());
         content.sizeDelta = new Vector2(content.sizeDelta.x, list.Count() * 166 - 10);
 

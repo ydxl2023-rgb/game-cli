@@ -69,7 +69,7 @@ public sealed class HeroBook : MonoBehaviour
 
             button.image.color = selected == hero.heroId ? new Color32(85, 42, 25, 245) : Color.clear;
             button.transform.Find("Mask/Face").GetComponent<Image>().sprite = Icon(config.HeadUrl);
-            button.GetComponentInChildren<Text>().text = CommonText.GetLegacy(config.Name);
+            button.GetComponentInChildren<Text>().text = CommonText.RoleName(master, hero);
             button.onClick.AddListener(() => choose(hero));
         }
 

@@ -228,7 +228,7 @@ namespace Oathx.Battle.Render
                     shape.Sample(new Vector3(cmd.position.X.Float, cmd.position.Y.Float, cmd.position.Z.Float),
                         new Vector3(cmd.direction.X.Float, cmd.direction.Y.Float, cmd.direction.Z.Float));
                 else if (cmd.op == RenderOp.Locomotion)
-                    shape.SetLocomotion(cmd.speed.Float);
+                    shape.SetLocomotion(cmd.speed.Float, cmd.walking);
                 else if (cmd.op == RenderOp.PlayAnimation)
                 {
                     if (cmd.executionId != 0)

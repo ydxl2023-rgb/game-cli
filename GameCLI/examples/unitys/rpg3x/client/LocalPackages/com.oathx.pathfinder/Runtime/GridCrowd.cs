@@ -323,9 +323,9 @@ namespace Oathx.Pathfinder
             {
                 var entry = pair.Value;
                 entry.retry -= deltaTime;
-                swept.Add((pair.Key, entry.agent.cellX, entry.agent.cellZ,
-                    entry.moving ? entry.next.x : entry.agent.cellX,
-                    entry.moving ? entry.next.z : entry.agent.cellZ));
+                var start = ReservationStart(entry);
+                swept.Add((pair.Key, start.x, start.z,
+                    entry.moving ? entry.next.x : start.x, entry.moving ? entry.next.z : start.z));
             }
             ScheduleSearches(ref searchBudget);
             foreach (var pair in entries)
@@ -454,6 +454,10 @@ namespace Oathx.Pathfinder
                         if (entry.following && TryAlternateStep(pair.Key, entry, x, z))
                             continue;
 
+                        if (!entry.following && entry.agent.passingGroup != 0 && searchBudget > 0
+                            && entry.waiting == f64.Zero && TryPass(entry, next, ref searchBudget))
+                            continue;
+
                         waitCount++;
                         entry.waiting += deltaTime;
                         if (entry.waiting >= f64.Ratio(1, 2))
@@ -462,7 +466,8 @@ namespace Oathx.Pathfinder
                             bool queued = entry.following && Free(pair.Key, x, z, next.x, next.z, false, true);
                             if (queued && entry.waiting < f64.FromInt(2))
                                 break;
-                            if (!queued && searchBudget > 0 && TryDetour(entry, ref searchBudget))
+                            if (!queued && searchBudget > 0 && !HeadOn(x, z, next)
+                                && TryDetour(entry, ref searchBudget))
                                 break;
 
                             for (int direction = 0; direction < 4; direction++)
@@ -617,6 +622,75 @@ namespace Oathx.Pathfinder
             return TryRouteAround(entry, new GridCell(x, z));
         }
 
+        /// <summary>Opposing walkers sidestep before both searches select the same bypass.</summary>
+        /// <param name="x">Current column.</param>
+        /// <param name="z">Current row.</param>
+        /// <param name="next">Blocked step.</param>
+        /// <returns>Whether the occupant intends to step into this agent's cell.</returns>
+        private bool HeadOn(int x, int z, GridCell next)
+        {
+            foreach (var other in entries.Values)
+            {
+                if (other.moving || other.agent.cellX != next.x || other.agent.cellZ != next.z
+                    || !other.active || other.route == null || other.index >= other.route.cells.Count)
+                    continue;
+
+                var step = other.route.cells[other.index];
+
+                return step.x == x && step.z == z;
+            }
+
+            return false;
+        }
+
+        /// <summary>Plan around a slower teammate and its next few cells on the first blocked step.</summary>
+        /// <param name="entry">Waiting follower.</param>
+        /// <param name="next">Blocked route cell.</param>
+        /// <param name="budget">Shared search allowance for this tick.</param>
+        /// <returns>Whether a side route was installed.</returns>
+        private bool TryPass(Entry entry, GridCell next, ref int budget)
+        {
+            int dx = next.x - entry.agent.cellX;
+            int dz = next.z - entry.agent.cellZ;
+            foreach (var other in entries.Values)
+            {
+                if (!other.moving || other.agent.passingGroup != entry.agent.passingGroup
+                    || other.agent.movementSpeed >= entry.agent.movementSpeed)
+                    continue;
+
+                var start = ReservationStart(other);
+                if (start.x != next.x || start.z != next.z
+                    || dx * (other.next.x - start.x) + dz * (other.next.z - start.z) <= 0)
+                    continue;
+
+                int x = entry.agent.cellX;
+                int z = entry.agent.cellZ;
+                if (!obstacles.CanTraverse(x, z, x - dz, z + dx)
+                    && !obstacles.CanTraverse(x, z, x + dz, z - dx))
+                    return false;
+
+                // Keep a parallel lane until the slower agent's reserved shortcut is behind us.
+                CollectOccupied(entry);
+                int end = Math.Min(entry.index + 16, entry.route.cells.Count - 1);
+                for (int i = entry.index; i < end; i++)
+                {
+                    var cell = entry.route.cells[i];
+                    occupiedCells.Add(cell.z * map.width + cell.x);
+                }
+
+                if (end == entry.index)
+                    return false;
+
+                // Pursuit can target an occupied cell. Free still checks every actual step.
+                occupiedCells.Remove(entry.goal.z * map.width + entry.goal.x);
+                budget--;
+
+                return TryRouteAround(entry, entry.goal);
+            }
+
+            return false;
+        }
+
         /// <summary>Route around stationary units before falling back to a local sidestep.</summary>
         private bool TryDetour(Entry entry, ref int budget)
         {
@@ -694,7 +768,8 @@ namespace Oathx.Pathfinder
             f64 cost = start.x != next.x && start.z != next.z ? f64.FromRaw(6074000999L) : f64.One;
             var segment = new GridPath(PathStatus.Success, cells, points, cost, 0);
             bool continuous = !shortcut && entry.agent.position != points[0]
-                && GridPathSmoother.CanShortcut(map, obstacles, start, next, wallClearance, true);
+                && (InsideReservedEdge(entry.agent.position, points[0], points[1])
+                    || GridPathSmoother.CanShortcut(map, obstacles, start, next, wallClearance, true));
             if (shortcut || continuous)
                 entry.agent.SetReservedSegment(segment);
             else
@@ -702,6 +777,28 @@ namespace Oathx.Pathfinder
             swept.Add((id, start.x, start.z, next.x, next.z));
             entry.next = next;
             entry.moving = true;
+        }
+
+        /// <summary>Resume inside the validated adjacent edge without stepping backward to its start.</summary>
+        private static bool InsideReservedEdge(F64Vector3D position, F64Vector3D start, F64Vector3D end)
+        {
+            return position.RawY == start.RawY && start.RawY == end.RawY
+                && position.RawX >= Math.Min(start.RawX, end.RawX) && position.RawX <= Math.Max(start.RawX, end.RawX)
+                && position.RawZ >= Math.Min(start.RawZ, end.RawZ) && position.RawZ <= Math.Max(start.RawZ, end.RawZ);
+        }
+
+        /// <summary>Release the walked part of a shortcut while reserving the entire remaining segment.</summary>
+        /// <param name="entry">Agent holding the reservation.</param>
+        /// <returns>First cell still occupied by this movement.</returns>
+        private GridCell ReservationStart(Entry entry)
+        {
+            int x = entry.agent.cellX;
+            int z = entry.agent.cellZ;
+            if (entry.moving && (Math.Abs(entry.next.x - x) > 1 || Math.Abs(entry.next.z - z) > 1)
+                && map.TryWorldToCell(entry.agent.position, out int column, out int row))
+                return new GridCell(column, row);
+
+            return new GridCell(x, z);
         }
 
         /// <summary>Check whether a segment bounding box avoids all other agent reservations.</summary>
@@ -730,8 +827,9 @@ namespace Oathx.Pathfinder
                     continue;
 
                 var other = pair.Value;
-                int ox = other.agent.cellX;
-                int oz = other.agent.cellZ;
+                var start = ReservationStart(other);
+                int ox = start.x;
+                int oz = start.z;
                 int tx = other.moving ? other.next.x : ox;
                 int tz = other.moving ? other.next.z : oz;
                 if (Math.Max(x, nx) >= Math.Min(ox, tx) && Math.Min(x, nx) <= Math.Max(ox, tx) &&

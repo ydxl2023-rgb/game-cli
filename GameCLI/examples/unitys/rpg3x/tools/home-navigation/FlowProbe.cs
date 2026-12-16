@@ -114,15 +114,15 @@ public static class FlowProbe
         runner.Complete();
         var group = config.spawnGroups.First(v => v.id == 1);
         var all = group.candidates;
-        var well = config.invasionBuildingId;
+        var spring = config.invasionBuildingId;
         var log = output + "result.txt";
-        Require(well == 99998, "well configured");
+        Require(Config.Excel.buildingConfig[spring].ScenePath == "HomeWorldGeometry/Buildings/LifeSpring", "life spring configured");
         foreach (var c in all)
             File.AppendAllText(log, c.characterId + " " + string.Join(" ", c.skills.Select(x => x.skill.skillId + "/" + x.targetType + "/" + x.skill.maxDistance.Float)) + "\n");
         CheckGrid();
         runner.Complete();
         Require(nav.flowReady, "Home flow loaded");
-        var building = (BuildingActor)logic.FindActor(well);
+        var building = (BuildingActor)logic.FindActor(spring);
         typeof(HomeVirtualWorld).GetMethod("CollectBuildingPositions", flags).Invoke(logic, new object[] { building, f64.Zero, f64.FromInt(2) });
         var positions = ((System.Collections.Generic.List<F64Vector3D>)typeof(HomeVirtualWorld).GetField("entryCandidates", flags).GetValue(logic)).ToArray();
         var goals = positions.Select(p =>
@@ -199,7 +199,7 @@ public static class FlowProbe
         var targets = (System.Collections.Generic.Dictionary<int, IActor>)typeof(HomeVirtualWorld).GetField("monsterTargets", flags).GetValue(logic);
         Require(ids.Count == 5, "five classes");
         foreach (int id in ids)
-            Require(targets.TryGetValue(id, out var t) && t.actorId == well && nav.HasDestination(id), "route to well " + id);
+            Require(targets.TryGetValue(id, out var t) && t.actorId == spring && nav.HasDestination(id), "route to spring " + id);
         var initial = ids.Select(i => logic.GetActorPosition(i)).ToArray();
         yield return new WaitForSecondsRealtime(2);
         runner.Complete();
@@ -218,7 +218,7 @@ public static class FlowProbe
         runner = (BattleThread)typeof(PlayWorld).GetProperty("battleThread", flags).GetValue(next);
         runner.Complete();
         var active = (System.Collections.Generic.Dictionary<int, IActor>)typeof(HomeVirtualWorld).GetField("monsterTargets", flags).GetValue(sim);
-        Require(next != world && ids.All(id => active.TryGetValue(id, out var found) && found.actorId == well), "relogin targets");
+        Require(next != world && ids.All(id => active.TryGetValue(id, out var found) && found.actorId == spring), "relogin targets");
         runner.SendInput(() =>
         {
             foreach (var id in ids)
@@ -228,7 +228,7 @@ public static class FlowProbe
                 m.SetPropertyBaseValue((int)UnitProperty.Hp, f64.FromInt(500000));
             }
         });
-        var hp = sim.FindActor(well).GetPropertyValue((int)UnitProperty.Hp);
+        var hp = sim.FindActor(spring).GetPropertyValue((int)UnitProperty.Hp);
         var hits = new System.Collections.Generic.HashSet<int>();
         var damagedBy = new System.Collections.Generic.HashSet<(int monster, int hero)>();
         int wrong = 0, retaliation = 0;
@@ -239,7 +239,7 @@ public static class FlowProbe
 
             if (!ids.Contains(src))
                 return;
-            if (dst == well)
+            if (dst == spring)
                 hits.Add(src);
             else if (damagedBy.Contains((src, dst)))
             {
@@ -258,14 +258,14 @@ public static class FlowProbe
         {
             yield return new WaitForSecondsRealtime(1);
             runner.Complete();
-            File.AppendAllText(log, i + " hp=" + sim.FindActor(well).GetPropertyValue((int)UnitProperty.Hp).Float + " hits=" + string.Join(",", hits) + " other=" + wrong + " retaliation=" + retaliation + " " + string.Join(" ", sim.CaptureWorld().monsters.Select(m => m.actorId + "@" + f64.FromRaw(m.xRaw).Float + "," + f64.FromRaw(m.zRaw).Float)) + "\n");
-            if ((hits.Count > 0 && retaliation > 0) || sim.FindActor(well).GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
+            File.AppendAllText(log, i + " hp=" + sim.FindActor(spring).GetPropertyValue((int)UnitProperty.Hp).Float + " hits=" + string.Join(",", hits) + " other=" + wrong + " retaliation=" + retaliation + " " + string.Join(" ", sim.CaptureWorld().monsters.Select(m => m.actorId + "@" + f64.FromRaw(m.xRaw).Float + "," + f64.FromRaw(m.zRaw).Float)) + "\n");
+            if ((hits.Count > 0 && retaliation > 0) || sim.FindActor(spring).GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
                 break;
         }
 
         Time.timeScale = 1;
         Require(wrong == 0 && retaliation > 0, "only retaliate against own attackers " + retaliation + " wrong " + wrong);
-        Require(hits.Count > 0 && sim.FindActor(well).GetPropertyValue((int)UnitProperty.Hp) < hp, "actual damage to well");
+        Require(hits.Count > 0 && sim.FindActor(spring).GetPropertyValue((int)UnitProperty.Hp) < hp, "actual damage to spring");
         hud = UnityEngine.Object.FindObjectOfType<UIHome>();
         XPluginUtility.FireEvent(new ReturnToLogin());
         while (hud || !UnityEngine.Object.FindObjectOfType<UILogin>())

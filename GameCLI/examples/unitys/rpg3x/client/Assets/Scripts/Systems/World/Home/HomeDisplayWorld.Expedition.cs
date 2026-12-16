@@ -39,10 +39,13 @@ public sealed partial class HomeDisplayWorld
         cancel.onClick.AddListener(CloseFormation);
         launch.onClick.AddListener(() => depart(selected.ToArray()));
 
+        int columns = heroes.Length == 4 ? 2 : 3;
         for (int i = 0; i < heroes.Length; i++)
         {
             int id = heroes[i].heroId;
-            var position = new Vector2((i % 3 - 1) * 306, 65 + i / 3 * 210);
+            int rowSize = Math.Min(columns, heroes.Length - i / columns * columns);
+            float x = (i % columns - (rowSize - 1) * 0.5f) * 306;
+            var position = new Vector2(x, 65 + i / columns * 210);
             var button = VisitButton(formation, "Companion_" + id, position, "Companion");
             buttons.Add(id, button);
             labels.Add(id, ActionLabel(button));
@@ -75,7 +78,7 @@ public sealed partial class HomeDisplayWorld
             }
 
             launch.interactable = selected.Count == size;
-            ActionLabel(launch).text = $"补给就绪  出征 {selected.Count}/{size}";
+            ActionLabel(launch).text = CommonText.Get(Config.Excel.HOME_HERO_DEPLOY, selected.Count, size);
         }
     }
 

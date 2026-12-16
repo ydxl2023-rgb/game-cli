@@ -59,6 +59,14 @@ public sealed class MasterSystem : RuntimeSystem
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         master.homeWorld = response.checkpoint;
 
+        if (response.balance != null)
+        {
+            master.ApplyBalance(response.balance);
+
+            if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var widget))
+                widget.RefreshCurrencies(master);
+        }
+
         return true;
     }
 

@@ -102,19 +102,22 @@ public sealed partial class HomeWorld
         return ShowTaskFeedback("暂时无法到达" + name);
     }
 
-    /// <summary>Restore the worker only from a committed recruitment and an open mine.</summary>
-    private void RefreshMining(MasterEntity master)
+    /// <summary>Restore workers from committed recruitment and facility access.</summary>
+    private void RefreshWorkers(MasterEntity master)
     {
-        var task = Config.Excel.taskChapterConfig.Values.SelectMany(chapter => chapter.TaskIDs)
-            .Select(id => Config.Excel.taskConfig[id]).Single(value => value.Condition == "RecruitWorker"
-                && Config.Excel.facilityConfig[TaskParameters.Read(value.ID).facilityId].Function == "GoldMine");
-        var job = TaskParameters.Read(task.ID);
+        var (taskId, job) = TaskParameters.Worker("GoldMine");
         var forge = Config.Excel.facilityConfig[job.requiredFacilityId];
         bool open = master.IsFacilityUnlocked(job.facilityId);
         presentation.goldMine.SetOpen(open, master.IsFacilityUnlocked(forge.ID));
         logic.miner.destinationId = forge.BuildingId;
         logic.miner.recruited = open && master.IsFacilityUnlocked(forge.ID)
-            && master.tasks.GetStatus(task.ID) == TaskStatus.Claimed;
+            && master.tasks.GetStatus(taskId) == TaskStatus.Claimed;
+
+        var (recruitId, mill) = TaskParameters.Worker("LumberMill");
+        bool hired = master.IsFacilityUnlocked(mill.facilityId)
+            && master.tasks.GetStatus(recruitId) == TaskStatus.Claimed;
+        logic.SetLumberWork(Config.Excel.facilityConfig[mill.facilityId].BuildingId, hired ? mill.productionSeconds : 0);
+        presentation.SetLumberjack(hired);
     }
 
     /// <summary>Apply committed facility visibility without changing the battle building health.</summary>
@@ -124,7 +127,7 @@ public sealed partial class HomeWorld
         presentation?.RefreshFacilities();
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         logic?.SetUnlockedFacilities(master.GetUnlockedFacilities());
-        RefreshMining(master);
+        RefreshWorkers(master);
         activeTaskId = 0;
         var task = master.tasks.GetCurrentTask();
         var condition = task == null ? null : Config.Excel.taskConfig[task.taskId].Condition;
@@ -306,6 +309,9 @@ public sealed partial class HomeWorld
             return false;
 
         var facility = Config.Excel.facilityConfig[pendingFacility];
+        if (facility.Function == "LumberMill" && !logic.millOperational)
+            return false;
+
         var position = logic.position;
         float x = position.X.Float - facility.X;
         float z = position.Z.Float - facility.Z;

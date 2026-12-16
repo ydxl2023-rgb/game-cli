@@ -17,6 +17,12 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Preloaded NPCs indexed by facility identity.</summary>
     private readonly Dictionary<int, ActorShape> facilityNpcs = new Dictionary<int, ActorShape>();
 
+    /// <summary>Hide daytime NPCs together without changing their unlock and arrival states.</summary>
+    private GameObject daytimeNpcs;
+
+    /// <summary>Recruitment survives the mill worker's nightly absence.</summary>
+    private bool lumberjackHired;
+
     /// <summary>Captions following the configured facility NPCs.</summary>
     private readonly Dictionary<int, NpcNameView> npcNames = new Dictionary<int, NpcNameView>();
 
@@ -65,6 +71,9 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Work site whose moving worker replaces a stationary vendor.</summary>
     private Config.Facility mineFacility;
 
+    /// <summary>Worker attached to the intact mill.</summary>
+    private GameObject lumberjack;
+
     /// <summary>World input boundary for clicking the repair button.</summary>
     public Func<int, bool> repairRequested;
 
@@ -76,9 +85,6 @@ public sealed partial class HomeDisplayWorld
 
     /// <summary>Shared resurrection action above the healer.</summary>
     private Button reviveButton;
-
-    /// <summary>Keep resurrection accessible when the fallen leader cannot approach the healer.</summary>
-    private bool leaderFallen;
 
     /// <summary>Show NPCs only after the server has committed their facility unlock.</summary>
     /// <param name="animate">Play construction for newly committed repairs.</param>
@@ -116,6 +122,16 @@ public sealed partial class HomeDisplayWorld
 
             npc.SetActive(unlocked);
         }
+
+        RefreshWindowLights();
+    }
+
+    /// <summary>Show the recruited worker only during daylight and dusk.</summary>
+    /// <param name="hired">Current recruitment state.</param>
+    public void SetLumberjack(bool hired)
+    {
+        lumberjackHired = hired;
+        lumberjack.SetActive(hired && daytimeNpcs.activeSelf);
     }
 
     /// <summary>Resume NPC animation with the presentation clock.</summary>
@@ -183,7 +199,7 @@ public sealed partial class HomeDisplayWorld
 
             var npc = shape.transform;
             var bounds = new Bounds(npc.position + Vector3.up, new Vector3(1.2f, 2f, 1.2f));
-            if (npc.gameObject.activeSelf && bounds.IntersectRay(ray, out distance) && distance < nearest)
+            if (npc.gameObject.activeInHierarchy && bounds.IntersectRay(ray, out distance) && distance < nearest)
             {
                 facilityId = pair.Key;
                 nearest = distance;
@@ -194,7 +210,7 @@ public sealed partial class HomeDisplayWorld
         {
             var patient = patients[rescueSite].transform;
             var area = new Bounds(patient.position + Vector3.up * 0.7f, new Vector3(1.6f, 1.8f, 1.6f));
-            if (area.IntersectRay(ray, out var distance) && distance < nearest)
+            if (patient.gameObject.activeInHierarchy && area.IntersectRay(ray, out var distance) && distance < nearest)
                 facilityId = rescueSite;
         }
 
@@ -232,6 +248,7 @@ public sealed partial class HomeDisplayWorld
                 repairButton.gameObject.SetActive(true);
                 repairLabel = ActionLabel(repairButton);
                 repairLabel.font = hud.GetComponentInChildren<Text>(true).font;
+                repairWidget.transform.SetAsFirstSibling();
                 repairButton.onClick.AddListener(OnRepairClicked);
                 displayedAction = null;
             }
@@ -248,7 +265,7 @@ public sealed partial class HomeDisplayWorld
                 displayedAction = action;
             }
 
-            PositionFacilityButton(repairButton, screen, repairOffsetY);
+            PositionFacilityButton(hud, repairButton, screen, repairOffsetY);
             if (constructingFacility != 0)
             {
                 var repair = facilityRepairs[constructingFacility];
@@ -267,6 +284,17 @@ public sealed partial class HomeDisplayWorld
                 foreach (var cost in TaskParameters.Read(task.taskId).costs)
                     repairLabel.text += "\n" + CommonText.Get(cost.id) + " " + cost.number;
             }
+        }
+    }
+
+    /// <summary>Refresh the repaired models on daylight and building state changes.</summary>
+    private void RefreshWindowLights()
+    {
+        bool night = worldTime.phase == Oathx.Battle.WorldDayPhase.Night;
+        foreach (var pair in facilityRepairs)
+        {
+            int id = Config.Excel.facilityConfig[pair.Key].BuildingId;
+            pair.Value.SetWindowLight(night && !buildingRepairs.ContainsKey(id));
         }
     }
 
@@ -331,6 +359,9 @@ public sealed partial class HomeDisplayWorld
     private IEnumerator PrepareFacilities(Camera camera, GridMap map)
     {
         npcCamera = camera;
+        daytimeNpcs = new GameObject("DaytimeNpcs");
+        daytimeNpcs.transform.SetParent(root.transform, false);
+
         var namePath = Config.Excel.propConstById(Config.Excel.CONST_FACILITY_NPC_NAME_WIDGET).Value;
         yield return XRes.LoadAsync<GameObject>(namePath, value => npcNameTemplate = (GameObject)value);
         if (state != DisplayWorldState.Loading)
@@ -395,6 +426,11 @@ public sealed partial class HomeDisplayWorld
             {
                 if (facility.Function == "GoldMine")
                     mineFacility = facility;
+                else if (facility.Function == "LumberMill")
+                {
+                    lumberjack = target.Find("Intact/Lumberjack").gameObject;
+                    lumberjack.SetActive(false);
+                }
 
                 continue;
             }
@@ -407,7 +443,10 @@ public sealed partial class HomeDisplayWorld
             appearance.overrideController = Config.Excel.characterConfig[facility.NpcCharacterId].OverrideController;
             appearance.armed = false;
             appearance.dissolve = null;
-            yield return ActorShapeFactory.LoadAsync(appearance, root.transform, shape =>
+            bool nightShift = facility.Function == "Recruit" || facility.Function == "Heal"
+                || facility.Function == "SpiritHealer";
+            var parent = nightShift ? root.transform : daytimeNpcs.transform;
+            yield return ActorShapeFactory.LoadAsync(appearance, parent, shape =>
             {
                 if (state != DisplayWorldState.Loading)
                     return false;
@@ -484,7 +523,12 @@ public sealed partial class HomeDisplayWorld
                         }
                     }
 
-                    PlayArrival(facilityNpcs[pair.Key].transform.gameObject);
+                    RefreshWindowLights();
+                    var npc = facilityNpcs[pair.Key].transform;
+                    if (npc.parent.gameObject.activeInHierarchy)
+                        PlayArrival(npc.gameObject);
+                    else
+                        npc.gameObject.SetActive(true);
                 }
             }
         }
@@ -517,36 +561,31 @@ public sealed partial class HomeDisplayWorld
         }
     }
 
-    /// <summary>Track the nameplate and keep an off-screen recovery action for a fallen leader.</summary>
+    /// <summary>Keep the revival action attached to the visible spirit healer.</summary>
     private void UpdateRevivalButton()
     {
-        if (!npcNames.TryGetValue(healerId, out var name))
+        if (!npcNames.TryGetValue(healerId, out var name) || !UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud))
             return;
 
         if (!reviveButton)
         {
-            if (!UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud))
-                return;
-
             var template = repairWidgetTemplate.transform.Find("RoundRevive").GetComponent<Button>();
             reviveButton = UnityEngine.Object.Instantiate(template, hud.transform, false);
             reviveButton.name = "SpiritRevive";
             reviveButton.GetComponentInChildren<Text>(true).font = hud.GetComponentInChildren<Text>(true).font;
+            reviveButton.transform.SetAsFirstSibling();
             reviveButton.onClick.AddListener(() => reviveRequested(healerId));
         }
 
-        var screen = npcCamera.WorldToScreenPoint(name.headPosition);
-        var rect = (RectTransform)reviveButton.transform;
-        var parent = (RectTransform)rect.parent;
-        PositionFacilityButton(reviveButton, screen, rect.rect.height);
-        var point = rect.localPosition;
-        bool visible = screen.z > 0f && Mathf.Abs(point.x - parent.rect.center.x) < parent.rect.width * 0.5f - 60f
-            && Mathf.Abs(point.y - parent.rect.center.y) < parent.rect.height * 0.5f - 80f;
-        if (!visible && leaderFallen)
-            rect.localPosition = parent.rect.center + Vector2.up * (parent.rect.height * 0.18f);
-
-        reviveButton.gameObject.SetActive(state == DisplayWorldState.Running && !formationOpen
-            && facilityNpcs[healerId].transform.gameObject.activeInHierarchy && (visible || leaderFallen));
+        if (!facilityNpcs[healerId].transform.gameObject.activeInHierarchy)
+        {
+            reviveButton.gameObject.SetActive(false);
+        }
+        else
+        {
+            var screen = npcCamera.WorldToScreenPoint(name.headPosition);
+            PositionFacilityButton(hud, reviveButton, screen, ((RectTransform)reviveButton.transform).rect.height);
+        }
     }
 
     /// <summary>Create captions after the HUD is ready and follow visible NPCs.</summary>

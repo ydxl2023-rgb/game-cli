@@ -21,6 +21,9 @@ namespace Oathx.Battle.Render
         /// </summary>
         public const string run = "run";
 
+        /// <summary>Walk cycle shared by the hero weapon controllers.</summary>
+        public const string walk = "walk";
+
         /// <summary>
         /// Speed threshold used by the original controller's locomotion transitions.
         /// </summary>
@@ -288,8 +291,9 @@ namespace Oathx.Battle.Render
         /// <summary>Enter the original death state after logical skill cleanup.</summary>
         public virtual void PlayDeath()
         {
+            previous = current;
+            model.SetActive(true);
             SetLocomotion(0f);
-            animator.SetBool("walk", false);
             animator.SetBool("block", false);
             animator.SetBool("stun", false);
             animator.speed = 1f;
@@ -508,12 +512,15 @@ namespace Oathx.Battle.Render
         /// Change locomotion without restarting its state.
         /// </summary>
         /// <param name="speed">Continuous animator speed parameter.</param>
-        public void SetLocomotion(float speed)
+        /// <param name="walk">Select the walk cycle instead of running.</param>
+        public void SetLocomotion(float speed, bool walk = false)
         {
             if (animator)
             {
-                animator.SetFloat(ActorAnimationNames.speed, speed);
-                animator.SetBool(ActorAnimationNames.run, speed > ActorAnimationNames.movingSpeed);
+                // The legacy controller uses speed as a Run transition condition.
+                animator.SetFloat(ActorAnimationNames.speed, walk ? 0f : speed);
+                animator.SetBool(ActorAnimationNames.run, !walk && speed > ActorAnimationNames.movingSpeed);
+                animator.SetBool(ActorAnimationNames.walk, walk && speed > 0f);
             }
         }
 

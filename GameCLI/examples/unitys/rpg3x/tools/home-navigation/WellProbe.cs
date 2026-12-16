@@ -114,9 +114,9 @@ public static class WellProbe
         runner.Complete();
         var group = config.spawnGroups.First(v => v.id == 1);
         var all = group.candidates;
-        var well = config.invasionBuildingId;
+        var spring = config.invasionBuildingId;
         var log = output + "result.txt";
-        Require(well == 99998, "well configured");
+        Require(Config.Excel.buildingConfig[spring].ScenePath == "HomeWorldGeometry/Buildings/LifeSpring", "life spring configured");
         foreach (var c in all)
             File.AppendAllText(log, c.characterId + " " + string.Join(" ", c.skills.Select(x => x.skill.skillId + "/" + x.targetType + "/" + x.skill.maxDistance.Float)) + "\n");
         var ids = new System.Collections.Generic.List<int>();
@@ -149,7 +149,7 @@ public static class WellProbe
         var targets = (System.Collections.Generic.Dictionary<int, IActor>)typeof(HomeVirtualWorld).GetField("monsterTargets", flags).GetValue(logic);
         Require(ids.Count == 5, "five classes");
         foreach (int id in ids)
-            Require(targets.TryGetValue(id, out var t) && t.actorId == well && nav.HasDestination(id), "route to well " + id);
+            Require(targets.TryGetValue(id, out var t) && t.actorId == spring && nav.HasDestination(id), "route to spring " + id);
         var initial = ids.Select(i => logic.GetActorPosition(i)).ToArray();
         yield return new WaitForSecondsRealtime(2);
         runner.Complete();
@@ -175,7 +175,7 @@ public static class WellProbe
             add.Invoke(control, new object[] { player, f64.FromInt(10) });
             add.Invoke(control, new object[] { guard, f64.FromInt(15) });
             Require(choose.Invoke(control, null) == guard, "higher threat wins");
-            Require(((IActor)choose.Invoke(controls[ids[1]], null)).actorId == well, "independent threat");
+            Require(((IActor)choose.Invoke(controls[ids[1]], null)).actorId == spring, "independent threat");
             add.Invoke(control, new object[] { player, f64.FromInt(5) });
             Require(((IActor)choose.Invoke(control, null)).actorId == Math.Min(player.actorId, guard.actorId), "stable tie");
             add.Invoke(control, new object[] { player, f64.One });
@@ -184,7 +184,7 @@ public static class WellProbe
             Require(choose.Invoke(control, null) == guard, "lost contact");
             move.Invoke(logic, new object[] { player.actorId, center });
             guard.SetPropertyBaseValue((int)UnitProperty.Hp, f64.Zero);
-            Require(((IActor)choose.Invoke(control, null)).actorId == well, "dead target and cleared contact");
+            Require(((IActor)choose.Invoke(control, null)).actorId == spring, "dead target and cleared contact");
             guard.SetPropertyBaseValue((int)UnitProperty.Hp, life);
             move.Invoke(logic, new object[] { guard.actorId, post });
             move.Invoke(logic, new object[] { ids[0], origin });
@@ -205,7 +205,7 @@ public static class WellProbe
         runner = (BattleThread)typeof(PlayWorld).GetProperty("battleThread", flags).GetValue(next);
         runner.Complete();
         var active = (System.Collections.Generic.Dictionary<int, IActor>)typeof(HomeVirtualWorld).GetField("monsterTargets", flags).GetValue(sim);
-        Require(next != world && ids.All(id => active.TryGetValue(id, out var found) && found.actorId == well), "relogin targets");
+        Require(next != world && ids.All(id => active.TryGetValue(id, out var found) && found.actorId == spring), "relogin targets");
         runner.SendInput(() =>
         {
             foreach (var id in ids)
@@ -215,7 +215,7 @@ public static class WellProbe
                 m.SetPropertyBaseValue((int)UnitProperty.Hp, f64.FromInt(500000));
             }
         });
-        var hp = sim.FindActor(well).GetPropertyValue((int)UnitProperty.Hp);
+        var hp = sim.FindActor(spring).GetPropertyValue((int)UnitProperty.Hp);
         var hits = new System.Collections.Generic.HashSet<int>();
         var damagedBy = new System.Collections.Generic.HashSet<(int monster, int hero)>();
         int wrong = 0, retaliation = 0;
@@ -226,7 +226,7 @@ public static class WellProbe
 
             if (!ids.Contains(src))
                 return;
-            if (dst == well)
+            if (dst == spring)
                 hits.Add(src);
             else if (damagedBy.Contains((src, dst)))
             {
@@ -245,14 +245,14 @@ public static class WellProbe
         {
             yield return new WaitForSecondsRealtime(1);
             runner.Complete();
-            File.AppendAllText(log, i + " hp=" + sim.FindActor(well).GetPropertyValue((int)UnitProperty.Hp).Float + " hits=" + string.Join(",", hits) + " other=" + wrong + " retaliation=" + retaliation + " " + string.Join(" ", sim.CaptureWorld().monsters.Select(m => m.actorId + "@" + f64.FromRaw(m.xRaw).Float + "," + f64.FromRaw(m.zRaw).Float)) + "\n");
-            if ((hits.Count > 0 && retaliation > 0) || sim.FindActor(well).GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
+            File.AppendAllText(log, i + " hp=" + sim.FindActor(spring).GetPropertyValue((int)UnitProperty.Hp).Float + " hits=" + string.Join(",", hits) + " other=" + wrong + " retaliation=" + retaliation + " " + string.Join(" ", sim.CaptureWorld().monsters.Select(m => m.actorId + "@" + f64.FromRaw(m.xRaw).Float + "," + f64.FromRaw(m.zRaw).Float)) + "\n");
+            if ((hits.Count > 0 && retaliation > 0) || sim.FindActor(spring).GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
                 break;
         }
 
         Time.timeScale = 1;
         Require(wrong == 0 && retaliation > 0, "only retaliate against own attackers " + retaliation + " wrong " + wrong);
-        Require(hits.Count > 0 && sim.FindActor(well).GetPropertyValue((int)UnitProperty.Hp) < hp, "actual damage to well");
+        Require(hits.Count > 0 && sim.FindActor(spring).GetPropertyValue((int)UnitProperty.Hp) < hp, "actual damage to spring");
         hud = UnityEngine.Object.FindObjectOfType<UIHome>();
         XPluginUtility.FireEvent(new ReturnToLogin());
         while (hud || !UnityEngine.Object.FindObjectOfType<UILogin>())

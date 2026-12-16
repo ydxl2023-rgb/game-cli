@@ -103,13 +103,13 @@ namespace Oathx.Battle.Render
                     var instance = EffectPool.GetSingleton().Attach(prefab, visual.root.transform);
                     var settings = instance.GetComponent<LegacyEffectSettings>();
                     bool follow = effect.follow == 1 && !(settings && settings.forceUnfollow);
+                    if (follow)
+                        visual.root.transform.SetParent(bone, false);
+
                     instance.transform.SetPositionAndRotation(bone.position,
                         effect.follow == 1 ? bone.rotation
                             : findShape(command.targetActorId).GetBoneNogPoint("6").rotation);
                     instance.transform.Rotate(prefab.transform.rotation.eulerAngles);
-                    if (follow)
-                        visual.root.transform.SetParent(bone, false);
-                    instance.transform.SetParent(visual.root.transform, true);
                     instance.transform.localScale = prefab.transform.localScale;
                     if (effect.follow != 1)
                         instance.transform.Translate(prefab.transform.position, Space.World);
@@ -143,18 +143,21 @@ namespace Oathx.Battle.Render
                     break;
                 case BattleVisualKind.Chain:
                     visual.chain = catalog.chains[command.path];
-                    var chain = EffectPool.GetSingleton().Attach((GameObject)resources[visual.chain.path], visual.root.transform);
+                    var chain = EffectPool.GetSingleton().Attach((GameObject)resources[visual.chain.path],
+                        visual.root.transform);
                     visual.line = chain.GetComponentInChildren<LineRenderer>(true);
                     visual.line.useWorldSpace = true;
                     if (command.mode == 1 && command.actorIds.Length > 1)
                         visual.duration *= command.actorIds.Length - 1;
                     if (!string.IsNullOrEmpty(visual.chain.hitEffectPath))
                     {
-                        var hit = EffectPool.GetSingleton().Attach((GameObject)resources[visual.chain.hitEffectPath], visual.root.transform);
+                        var hit = EffectPool.GetSingleton().Attach((GameObject)resources[visual.chain.hitEffectPath],
+                            visual.root.transform);
                         visual.hit = hit.transform;
-                        hit.transform.position = Bone(command.targetActorId, command.targetBone).position
-                            + new Vector3(visual.chain.offsetX, visual.chain.offsetY, visual.chain.offsetZ);
                     }
+
+                    UpdateChain(visual);
+
                     break;
                 case BattleVisualKind.Skin:
                     visual.skin = catalog.skins[command.path];
@@ -328,18 +331,18 @@ namespace Oathx.Battle.Render
             var points = new List<Vector3>();
             if (command.actorIds != null && command.actorIds.Length > 1)
             {
+                int first = 0;
+                int endIndex = command.actorIds.Length;
                 if (command.mode == 1 && command.duration.Float > 0f)
                 {
-                    int segment = Mathf.Min((int)(visual.elapsed / command.duration.Float),
-                        command.actorIds.Length - 2);
-                    points.Add(Bone(command.actorIds[segment], command.targetBone).position + ToVector(command.offset));
-                    points.Add(Bone(command.actorIds[segment + 1], command.targetBone).position
-                        + ToVector(command.offset));
+                    first = Mathf.Min((int)(visual.elapsed / command.duration.Float), endIndex - 2);
+                    endIndex = first + 2;
                 }
-                else
+
+                for (int i = first; i < endIndex; i++)
                 {
-                    foreach (int actorId in command.actorIds)
-                        points.Add(Bone(actorId, command.targetBone).position + ToVector(command.offset));
+                    int bone = i == 0 ? command.sourceBone : command.targetBone;
+                    points.Add(Bone(command.actorIds[i], bone).position + ToVector(command.offset));
                 }
             }
             else
@@ -350,7 +353,7 @@ namespace Oathx.Battle.Render
                 points.Add(end);
             }
             if (visual.hit)
-                visual.hit.position = Bone(command.targetActorId, command.targetBone).position
+                visual.hit.position = points[points.Count - 1]
                     + new Vector3(visual.chain.offsetX, visual.chain.offsetY, visual.chain.offsetZ);
             visual.line.positionCount = points.Count;
             visual.line.SetPositions(points.Select(value => value + Vector3.up * visual.chain.yOffset).ToArray());
