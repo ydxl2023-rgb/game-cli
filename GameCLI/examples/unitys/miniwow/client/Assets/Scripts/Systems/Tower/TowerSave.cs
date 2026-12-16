@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Config;
 using Newtonsoft.Json;
 
-/// <summary>One unequipped seal in this village, with the receipt that issued it.</summary>
+/// <summary>One seal in this village, with the receipt that issued it.</summary>
 public sealed class TotemInstance
 {
     /// <summary>Stable owner-local identity, independent of the definition.</summary>
@@ -18,7 +18,15 @@ public sealed class TotemInstance
     public string receipt
     { get; set; }
 
-    /// <summary>Zero until a hero actually equips this instance.</summary>
+    /// <summary>Village slot ownership, independent of any individual hero.</summary>
+    public bool inStatue
+    { get; set; }
+
+    /// <summary>Persisted rolls in promotion order.</summary>
+    public List<StatueAffix> attrList
+    { get; set; } = new List<StatueAffix>();
+
+    /// <summary>Legacy field retained for older profiles.</summary>
     public int heroId
     { get; set; }
 }

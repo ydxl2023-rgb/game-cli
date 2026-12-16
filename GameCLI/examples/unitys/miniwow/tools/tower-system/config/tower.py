@@ -172,9 +172,13 @@ def rewards(items, language, rows, setting):
         require(r['Name'].endswith('+1') == bool(r['Quality'] % 2), 'quality', r['ID'])
         if r['Quality'] % 2 == 0:
             pools.setdefault((item['Tier'], item['Quality']['value']), []).append(r['ID'])
+        refund, = r['Disassembly']
+        cost = r['PromotionCost']
         seals.append(dict(**copy(r, 'ID Name TotemType Tier Quality Slot AddNum'), ItemID=item['Id'],
                           Part=r['Part']['value'], IconPath=icon(r['Icon']), **attributes(r),
-                          RandomIDs=[x['Id'] for x in r['AttrRandom']], RandomWeights=[x['Num'] for x in r['AttrRandom']]))
+                          RandomIDs=[x['Id'] for x in r['AttrRandom']], RandomWeights=[x['Num'] for x in r['AttrRandom']],
+                          NextID=r['NextId'], MaxQuality=r['MaxQuality'], PromotionItemID=cost['Id'],
+                          PromotionAmount=cost['Num'], DisassemblyItemID=refund['Id'], DisassemblyAmount=refund['Num']))
     require(len(grants) == len(definitions) == len(seals) == 1600, 'seal coverage')
     drops = []
     by_id = keyed(seals)
@@ -191,13 +195,15 @@ def rewards(items, language, rows, setting):
         if row['NextRewardItemID']:
             used.add(row['NextRewardItemID'])
     catalog = []
-    for key in sorted(used):
+    # Keep existing item positions stable for e2cs localization. Append the promotion material.
+    for key in [*sorted(used), *sorted({s['PromotionItemID'] for s in seals} - used)]:
         i = items[key]
         effect = i['UseEffect']
         require(effect['$type'] in ('Zombie.Table.item.GiveTotemEffect', 'Zombie.Table.item.NoEffect'),
                 'unsupported grant', key)
         catalog.append(dict(ID=key, Name=language.get(i['Name'], i['Name']), IconPath=icon(i['Icon']),
-                            SmallIconPath=icon(i['SmallIcon']), Tier=i['Tier'], Quality=i['Quality']['value'],
+                            SmallIconPath=icon(i['Icon'] if i['SmallIcon']=='ui://Common/Statue_Item_1'
+                                               else i['SmallIcon']), Tier=i['Tier'], Quality=i['Quality']['value'],
                             DefID=effect.get('DefId', 0), Amount=effect.get('Num', 0), AutoUse=int(i['AutoUse'])))
     return seals, drops, catalog
 

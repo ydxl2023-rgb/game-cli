@@ -59,7 +59,7 @@ public sealed partial class HomeVillageSave
                 receipt = receipt
             };
 
-            if (!totems.TryAdd(seal.id, seal))
+            if (!FillAffixes(seal) || !totems.TryAdd(seal.id, seal))
                 return false;
         }
 
@@ -135,6 +135,13 @@ public sealed partial class HomeVillageEntity
             id = item.id,
             defId = item.defId,
             heroId = item.heroId,
+            inStatue = item.inStatue,
+            attrList = item.attrList.Select(attr => new StatueAffix
+            {
+                defId = attr.defId,
+                value = attr.value,
+                quality = attr.quality
+            }).ToList(),
             receipt = item.receipt
         }).ToArray();
     }

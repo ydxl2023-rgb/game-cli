@@ -223,7 +223,7 @@ public sealed partial class HomeSystem : RuntimeSystem
             }
             if (route == HomeEntryRoute.Heroes || route == HomeEntryRoute.Market
                 || route == HomeEntryRoute.Task || route == HomeEntryRoute.FirstPurchase
-                || route == HomeEntryRoute.PlayMode
+                || route == HomeEntryRoute.PlayMode || route == HomeEntryRoute.Mansion
                 || route == HomeEntryRoute.SevenDayLogin || route == HomeEntryRoute.GrowthTrial)
                 return;
         }

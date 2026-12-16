@@ -10469,6 +10469,66 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext367220 = 370619850;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-18512005-Context-3678-2-0
+        /// 暂无可强化部位
+        /// </summary>
+        public const int LGCommonTextContext367820 = 2061748234;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18512006-Context-3679-2-0
+        /// 请先选择圣印
+        /// </summary>
+        public const int LGCommonTextContext367920 = 894386482;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18512007-Context-3680-2-0
+        /// 操作未完成
+        /// </summary>
+        public const int LGCommonTextContext368020 = 1843858439;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18512012-Context-3685-2-0
+        /// 已达最高品质
+        /// </summary>
+        public const int LGCommonTextContext368520 = 1099955562;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18512013-Context-3686-2-0
+        /// 当前: {0}级
+        /// </summary>
+        public const int LGCommonTextContext368620 = 1316618506;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18512014-Context-3687-2-0
+        /// 下一级: {0}级
+        /// </summary>
+        public const int LGCommonTextContext368720 = 118688394;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18512015-Context-3688-2-0
+        /// 已选择：{0}/100
+        /// </summary>
+        public const int LGCommonTextContext368820 = 1123516354;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18512016-Context-3689-2-0
+        /// [强化]{0}
+        /// </summary>
+        public const int LGCommonTextContext368920 = 2091974202;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18512017-Context-3690-2-0
+        /// 选择的圣印数量达到最大
+        /// </summary>
+        public const int LGCommonTextContext369020 = 1789111753;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18512018-Context-3691-2-0
+        /// 暂无圣印
+        /// </summary>
+        public const int LGCommonTextContext369120 = 1115033213;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-17001020-Context-3692-2-0
+        /// 府邸
+        /// </summary>
+        public const int LGCommonTextContext369220 = 403436381;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-17001021-Context-3693-2-0
+        /// 圣印
+        /// </summary>
+        public const int LGCommonTextContext369320 = 1820581403;
+        /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1250101-Description-3-7-0
         /// 随机对一名敌人造成攻击*&lt;color=#206100&gt;100%&lt;/color&gt;的伤害，自身每拥有一层&lt;color=#206100&gt; &lt;a href=Buff_9&gt;坚固&lt;/a&gt; &lt;/color&gt;，该技能伤害提高&lt;color=#206100&gt;8%&lt;/color&gt;，冷却3回合
         /// </summary>
@@ -12289,6 +12349,66 @@ namespace Config
         /// 家园
         /// </summary>
         public const int LGSceneName420 = 341408041;
+        /// <summary>
+        /// LG-StatueAttributeConfig-StatueAttribute-4300-Name-3-3-0
+        /// 盾战攻击
+        /// </summary>
+        public const int LGStatueAttributeName330 = 1344183425;
+        /// <summary>
+        /// LG-StatueAttributeConfig-StatueAttribute-4301-Name-4-3-0
+        /// 盾战生命
+        /// </summary>
+        public const int LGStatueAttributeName430 = 920408953;
+        /// <summary>
+        /// LG-StatueAttributeConfig-StatueAttribute-4307-Name-5-3-0
+        /// 盾战护甲
+        /// </summary>
+        public const int LGStatueAttributeName530 = 1757687436;
+        /// <summary>
+        /// LG-StatueAttributeConfig-StatueAttribute-4400-Name-6-3-0
+        /// 牧师攻击
+        /// </summary>
+        public const int LGStatueAttributeName630 = 1332366525;
+        /// <summary>
+        /// LG-StatueAttributeConfig-StatueAttribute-4401-Name-7-3-0
+        /// 牧师生命
+        /// </summary>
+        public const int LGStatueAttributeName730 = 1537910399;
+        /// <summary>
+        /// LG-StatueAttributeConfig-StatueAttribute-4407-Name-8-3-0
+        /// 牧师护甲
+        /// </summary>
+        public const int LGStatueAttributeName830 = 1135013944;
+        /// <summary>
+        /// LG-StatueAttributeConfig-StatueAttribute-4600-Name-12-3-0
+        /// 猎人攻击
+        /// </summary>
+        public const int LGStatueAttributeName1230 = 924679718;
+        /// <summary>
+        /// LG-StatueAttributeConfig-StatueAttribute-4601-Name-13-3-0
+        /// 猎人生命
+        /// </summary>
+        public const int LGStatueAttributeName1330 = 1385926246;
+        /// <summary>
+        /// LG-StatueAttributeConfig-StatueAttribute-4607-Name-14-3-0
+        /// 猎人护甲
+        /// </summary>
+        public const int LGStatueAttributeName1430 = 456212697;
+        /// <summary>
+        /// LG-StatueAttributeConfig-StatueAttribute-4700-Name-15-3-0
+        /// 盗贼攻击
+        /// </summary>
+        public const int LGStatueAttributeName1530 = 1963135412;
+        /// <summary>
+        /// LG-StatueAttributeConfig-StatueAttribute-4701-Name-16-3-0
+        /// 盗贼生命
+        /// </summary>
+        public const int LGStatueAttributeName1630 = 1399472762;
+        /// <summary>
+        /// LG-StatueAttributeConfig-StatueAttribute-4707-Name-17-3-0
+        /// 盗贼护甲
+        /// </summary>
+        public const int LGStatueAttributeName1730 = 661247563;
         /// <summary>
         /// LG-TaskConfig-Task-10001-Name-3-2-0
         /// 登陆
@@ -16854,11 +16974,6 @@ namespace Config
         /// 邮件
         /// </summary>
         public const int LGTaskName116520 = 796849906;
-        /// <summary>
-        /// LG-TaskConfig-Task-70009-Name-1168-2-0
-        /// 府邸
-        /// </summary>
-        public const int LGTaskName116820 = 201102256;
         /// <summary>
         /// LG-TaskConfig-Task-70010-Name-1169-2-0
         /// 领主圣印
@@ -25364,6 +25479,11 @@ namespace Config
         /// 牧师圣印+1
         /// </summary>
         public const int LGTowerItemName140110 = 1637623170;
+        /// <summary>
+        /// LG-TowerItemConfig-TowerItem-70044-Name-1720-1-0
+        /// 祝圣精粹
+        /// </summary>
+        public const int LGTowerItemName172010 = 1318819656;
         /// <summary>
         /// LG-IdleProductionConfig-IdleProduction-101001-UpTxt-3-4-0
         /// 霍尔山「5.半山营地」

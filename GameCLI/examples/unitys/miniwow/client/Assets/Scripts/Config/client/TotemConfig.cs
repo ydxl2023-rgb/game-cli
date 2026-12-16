@@ -91,6 +91,42 @@ namespace Config
         public List<int> RandomWeights { get; private set; }
 
         /// <summary>
+        /// NextID
+        /// </summary>
+        [JsonProperty]
+        public int NextID { get; private set; }
+
+        /// <summary>
+        /// MaxQuality
+        /// </summary>
+        [JsonProperty]
+        public int MaxQuality { get; private set; }
+
+        /// <summary>
+        /// PromotionItemID
+        /// </summary>
+        [JsonProperty]
+        public int PromotionItemID { get; private set; }
+
+        /// <summary>
+        /// PromotionAmount
+        /// </summary>
+        [JsonProperty]
+        public int PromotionAmount { get; private set; }
+
+        /// <summary>
+        /// DisassemblyItemID
+        /// </summary>
+        [JsonProperty]
+        public int DisassemblyItemID { get; private set; }
+
+        /// <summary>
+        /// DisassemblyAmount
+        /// </summary>
+        [JsonProperty]
+        public int DisassemblyAmount { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (Totem exists)

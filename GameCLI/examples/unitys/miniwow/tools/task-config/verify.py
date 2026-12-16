@@ -91,9 +91,7 @@ for original in source('tbchaptertask'):
     assert tables['TaskChapter'][str(original['ID'])]['ID'] == original['ID']
     expected_tasks = original['TaskId']
     if original['ID'] == 15:
-        # Approved staged end of the live chain. Keep all original task definitions.
         assert expected_tasks == [61501, 61502, 61506, 61507, 61505]
-        expected_tasks = expected_tasks[:4]
     assert tables['TaskChapter'][str(original['ID'])]['TaskIDs'] == expected_tasks
 
 for original in source('tbtaskunlock'):
@@ -152,7 +150,7 @@ for row in tables['TaskGuide'].values():
     for field in ['NextID','FailureNextID']: ref(row['ID'],field,row[field],'TaskGuide')
 
 report = {'counts':{name:len(rows) for name,rows in tables.items()},
-          'activeChapterPrefix':{'chapter':15,'issued':[61501,61502,61506,61507],'deferred':[61505]},
+          'activeChapterPrefix':{'chapter':15,'issued':tables['TaskChapter']['15']['TaskIDs'],'deferred':[]},
           'sourceFieldRoundTrip':'passed except actions verified by expression runner','enumValuesUnique':True,
           'retiredTipLanguageKeys':retired_language,'existingNonTipLanguagePreserved':True,
           'unresolvedInternalReferences':missing,

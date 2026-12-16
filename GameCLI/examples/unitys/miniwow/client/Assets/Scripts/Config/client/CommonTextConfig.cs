@@ -3677,6 +3677,26 @@ namespace Config
         public const int TEXT_TOWER_INFO = 18511018;
         public const int TEXT_TOWER_LOCK = 18511019;
         public const int TEXT_TOWER_TITLE = 18511020;
+        public const int TEXT_STATUE_LEVEL = 18512001;
+        public const int TEXT_STATUE_TIER = 18512002;
+        public const int TEXT_STATUE_FULL = 18512003;
+        public const int TEXT_STATUE_LACK = 18512004;
+        public const int TEXT_STATUE_EMPTY = 18512005;
+        public const int TEXT_STATUE_SELECT = 18512006;
+        public const int TEXT_STATUE_FAILED = 18512007;
+        public const int TEXT_STATUE_PLUS = 18512008;
+        public const int TEXT_STATUE_PROGRESS = 18512009;
+        public const int TEXT_STATUE_GAIN = 18512010;
+        public const int TEXT_STATUE_LEVEL_UP = 18512011;
+        public const int TEXT_STATUE_UPPER = 18512012;
+        public const int TEXT_STATUE_CURRENT = 18512013;
+        public const int TEXT_STATUE_NEXT = 18512014;
+        public const int TEXT_STATUE_CHOSEN = 18512015;
+        public const int TEXT_STATUE_STAT = 18512016;
+        public const int TEXT_STATUE_LIMIT = 18512017;
+        public const int TEXT_STATUE_BLANK = 18512018;
+        public const int TEXT_STATUE_FEATURE_ESTATE = 17001020;
+        public const int TEXT_STATUE_FEATURE_STATUE = 17001021;
         /// <summary>
         /// config CommonTextConfig table
         /// </summary>

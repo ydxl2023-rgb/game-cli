@@ -179,7 +179,8 @@ public sealed class UIChapterTask : UIWidget<VMChapterTask>
             {
                 var entry = UIChapterTaskReward.Create(reward);
                 var display = Excel.taskRewardDisplayConfig[reward.Id];
-                entry.InspectVisible = display.ShowType != 19;
+                entry.InspectVisible = display.ShowType != 19 || Excel.towerItemConfig.TryGetValue(reward.Id,
+                    out var seal) && seal.DefID > 0;
                 entry.InspectClick = button => ShowPreview(display, button);
                 row.Rewards.Add(entry);
             }
@@ -246,6 +247,13 @@ public sealed class UIChapterTask : UIWidget<VMChapterTask>
     {
         if (!vm || !button || !button.isActiveAndEnabled)
             return false;
+
+        if (Excel.towerItemConfig.TryGetValue(item.ID, out var seal) && seal.DefID > 0)
+        {
+            vm.PreviewVisible = false;
+
+            return Send(new ReqStatuePreview { defId = seal.DefID });
+        }
 
         bool hero = item.ShowType == 14;
         vm.ItemVisible = !hero;

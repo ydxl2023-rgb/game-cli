@@ -127,7 +127,8 @@ public sealed class TaskEntity : XEntity
 
         long observed = GetObservedProgress(observation);
         long next = Math.Min(observed, configuration.FinishValue);
-        bool current = observation.condition == ETaskConditionType.HeroEquipmentLevel
+        bool current = observation.condition == ETaskConditionType.HaveStatueNumber
+            || observation.condition == ETaskConditionType.HeroEquipmentLevel
             || observation.condition == ETaskConditionType.EquipHeroTimes;
         if (next == progress || (next < progress && !current))
             return false;

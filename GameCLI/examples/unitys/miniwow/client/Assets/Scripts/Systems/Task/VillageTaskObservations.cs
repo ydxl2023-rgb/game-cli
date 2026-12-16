@@ -105,6 +105,23 @@ public static class VillageTaskObservations
         foreach (var task in tasks.GetTasks())
         {
             var condition = task.configuration.TaskConditionType;
+            if (task.status == TaskStatus.Active && (condition == ETaskConditionType.HaveStatueNumber
+                || condition == ETaskConditionType.CumulativeStatueUpGrade))
+            {
+                var statue = new TaskProgressReported
+                {
+                    taskId = task.configuration.ID,
+                    condition = condition,
+                    param1 = task.configuration.Param1,
+                    param2 = task.configuration.Param2,
+                    value = village.StatueProgressFor(task.configuration)
+                };
+
+                XPluginUtility.FireEvent(statue);
+
+                continue;
+            }
+
             if (task.status == TaskStatus.Active && (condition == ETaskConditionType.ClearDesignatedDungeonChapter
                 || condition == ETaskConditionType.SweepDungeon))
             {

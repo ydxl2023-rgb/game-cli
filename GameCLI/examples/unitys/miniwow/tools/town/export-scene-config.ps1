@@ -33,6 +33,7 @@ Copy-Item -LiteralPath "$root/config/propExploreDispatch.xlsx" -Destination "$in
 Copy-Item -LiteralPath "$root/config/propFight.xlsx" -Destination "$inputDirectory/propFight.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propArena.xlsx" -Destination "$inputDirectory/propArena.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propTower.xlsx" -Destination "$inputDirectory/propTower.xlsx" -Force
+Copy-Item -LiteralPath "$root/config/propStatue.xlsx" -Destination "$inputDirectory/propStatue.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propRecruit.xlsx" -Destination "$inputDirectory/propRecruit.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propRecruitResult.xlsx" -Destination "$inputDirectory/propRecruitResult.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propOpening.xlsx" -Destination "$inputDirectory/propOpening.xlsx" -Force
@@ -88,6 +89,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Complete battle source and generated schema fi
 if ($LASTEXITCODE -ne 0) { throw 'Arena configuration does not match the source or hero references.' }
 & python -X utf8 "$root/tools/tower-system/config/tower.py" --verify $outputDirectory
 if ($LASTEXITCODE -ne 0) { throw 'Tower configuration does not match the source, drops or hero references.' }
+& python -X utf8 "$root/tools/statue-system/config/statue.py" --verify $outputDirectory
+if ($LASTEXITCODE -ne 0) { throw 'Statue projection or chapter integration failed.' }
 $table = Get-Content -Raw "$outputDirectory/json/SceneConfig.bytes" | ConvertFrom-Json
 if (!$table.data.'10001'.Path -or !$table.data.'10002'.Path) { throw 'Required scene entries are missing.' }
 if ($HeroRosterOnly -or $HeroRosterWithBattle) {
@@ -116,7 +119,8 @@ foreach ($file in @('client/SceneConfig.cs', 'client/ActorConfig.cs', 'client/Fu
 }
 $destination = "$root/client/Assets/Data/Jsons/Excels"
 foreach ($name in @('TowerSetting', 'TowerFloor', 'TowerHero', 'TowerAttribute',
-                     'TowerChapter', 'TowerDrop', 'TowerItem', 'Totem')) {
+                     'TowerChapter', 'TowerDrop', 'TowerItem', 'Totem',
+                     'StatuePart', 'StatueAttribute', 'StatueAttributeLib')) {
     Copy-Item -LiteralPath "$outputDirectory/csharp/client/${name}Config.cs" -Destination "$root/client/Assets/Scripts/Config/client" -Force
     Copy-Item -LiteralPath "$outputDirectory/json/${name}Config.bytes" -Destination $destination -Force
 }

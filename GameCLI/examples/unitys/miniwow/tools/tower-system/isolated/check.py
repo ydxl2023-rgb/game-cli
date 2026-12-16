@@ -24,14 +24,14 @@ context = context.replace('CaptureAttributes(HomeVillageSave save,int id)=>save.
                           'CaptureAttributes(HomeVillageSave save,int id)=>Probe.Loadout(id,save.level,save.tier);')
 tables = ['ArenaRobot', 'ArenaRobotHero', 'ArenaSetting', 'ArenaAttribute', 'HeroSkillMap', 'HeroLevel',
           'HeroResource', 'Task', 'TowerFloor', 'TowerSetting', 'TowerHero', 'TowerAttribute', 'TowerDrop',
-          'TowerItem', 'Totem', 'TaskSetting', 'RecruitResult', 'BlacksmithEnhance']
+          'TowerItem', 'Totem', 'StatuePart', 'StatueAttributeLib', 'HomeFeature', 'TaskSetting', 'RecruitResult', 'BlacksmithEnhance']
 for name in tables:
     key = name[0].lower() + name[1:] + 'Config'
     context = context.replace('static Excel() {', f'''static Excel() {{
  {key}=JsonConvert.DeserializeObject<{name}Config>(File.ReadAllText("Assets/Data/Jsons/Excels/{name}Config.bytes")).data;''')
 for rel in [f'Config/client/{name}Config.cs' for name in tables] + [
         'Config/client/ExcelEnumDefine.cs', 'Systems/Battle/FightResolver.Arena.cs',
-        'Systems/Tower/TowerSave.cs', 'Systems/Home/HomeVillageEntity.Tower.cs']:
+        'Systems/Tower/TowerSave.cs', 'Systems/Home/HomeVillageEntity.Statue.cs', 'Systems/Home/HomeVillageEntity.Tower.cs']:
     path = CLIENT / 'Assets/Scripts' / rel
     project = project.replace('</ItemGroup>', f'<Compile Include="{path.as_posix()}" />\n</ItemGroup>')
 prefix = (ARENA / 'Test.cs').read_text().split('    static void Main()')[0]
@@ -52,7 +52,7 @@ result = subprocess.run(['dotnet', 'run', '--project', str(STAGE / 'Probe.csproj
 print(result.stdout.decode('utf8', errors='replace'))
 result.check_returncode()
 sources = [CLIENT / 'Assets/Scripts/Systems' / file for file in (
-    'Home/HomeVillageEntity.cs', 'Home/HomeVillageEntity.Tower.cs', 'Tower/TowerSave.cs',
+    'Home/HomeVillageEntity.Statue.cs', 'Home/HomeVillageEntity.cs', 'Home/HomeVillageEntity.Tower.cs', 'Tower/TowerSave.cs',
     'Battle/FightResolver.cs', 'Battle/FightResolver.Arena.cs', 'Battle/FightResolver.Mechanics.cs',
     'Battle/FightRuleSnapshot.cs', 'Battle/FightReport.cs')]
 sources.extend([HERE / 'Cases.cs', HERE / 'check.py'])

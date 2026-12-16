@@ -3,6 +3,10 @@ using Oathx.Widget;
 /// <summary>Bound controls and dynamic labels for the original tower pages.</summary>
 public partial class VMTower : VM
 {
+    /// <summary>One entry for each committed seal, including duplicates.</summary>
+    [Binding(typeof(SyncScrollRect))]
+    VList<VMStatueItem> sweptSeals;
+
     /// <summary>Handle the Exit control.</summary>
     [Binding]
     ButtonClick exitClick;

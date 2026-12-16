@@ -39,6 +39,8 @@ public sealed class TaskCollectionEntity : XEntity
         string json = PlayerPrefs.GetString(storageKey);
         var saved = JsonConvert.DeserializeObject<TaskCollectionSave>(json);
         RestoreSnapshot(saved);
+        if (tasks.Count != saved.tasks.Count)
+            Save();
     }
 
     /// <summary>Rejects stale page actions after the chapter changes.</summary>

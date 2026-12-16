@@ -103,7 +103,7 @@ chapters = table('TaskChapter')
 assert chapters['6']['TaskIDs'][-1] == setting['CapabilityRequiredTaskID']
 assert chapters['7']['TaskIDs'] == [60972, *setting['CapabilityTaskIDs']]
 assert [chapters[str(i)]['NextChapterID'] for i in range(6, 16)] == [7, 8, 9, 10, 11, 12, 13, 14, 15, 0]
-assert chapters['15']['TaskIDs'] == [61501, 61502, 61506, 61507]
+assert chapters['15']['TaskIDs'] == [61501, 61502, 61506, 61507, 61505]
 building = original('tbbuildinglevel')
 for identity in [60002002, 60018002]:
     row = table('HomeBuildingLevel')[str(identity)]

@@ -606,7 +606,11 @@ public static partial class MiniwowArenaSetup
         grid.childForceExpandWidth = grid.childForceExpandHeight = false;
         grid.spacing = 24 * unit;
         for (int i = 0; i < 4; i++)
-            TowerItem(Row(rewards, "CommonItem", i, 0, 0));
+        {
+            var row = Row(rewards, "CommonItem", i, 0, 0);
+            TowerItem(row);
+            Add("resultItems", Click(row, "", "ResultItem" + i));
+        }
 
         for (int i = 0; i < data["jumps"].Count(); i++)
         {
@@ -648,7 +652,7 @@ public static partial class MiniwowArenaSetup
         }
     }
 
-    /// <summary>Reuse the common scrolling reward presentation for grouped paid sweep receipts.</summary>
+    /// <summary>Use one inspectable row for every instance in the paid sweep.</summary>
     /// <param name="panel">RewardPage content.</param>
     private static void TowerDrops(RectTransform panel)
     {
@@ -659,10 +663,6 @@ public static partial class MiniwowArenaSetup
         var scroll = Add("dropScroll", Scroll(At(panel, "itemList"), null, 154, 157, 0, 0, 4));
         var grid = scroll.content.GetComponent<GridLayoutGroup>();
         grid.childAlignment = TextAnchor.UpperCenter;
-        var drops = Table("TowerDrop");
-        int capacity = Table("TowerFloor").Values().Max(row =>
-            row["DropItemIDs"].Sum(id => drops[id.ToString()]["DefIDs"].Count()));
-        for (int i = 0; i < capacity; i++)
-            TowerItem(Row(scroll.content, "CommonItem", i, 0, 0));
+        StatueSweepRows(scroll);
     }
 }

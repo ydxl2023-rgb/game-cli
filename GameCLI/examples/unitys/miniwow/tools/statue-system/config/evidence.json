@@ -1,0 +1,86 @@
+{
+  "before": {
+    "propTower.xlsx": "93c9cf16e200e69ffb28e8d78136220e41b0e8e7011f1dc23f02fed31925a245",
+    "propStatue.xlsx": null,
+    "propTask.xlsx": "be28ffb227aa70515d7134596bbe9086f2e114dfbb7677b54ca0d566fa3d8cc4",
+    "propFunctionSystem.xlsx": "5139b8b282fdc5e1a86976da869fcb496a007b153be1b3ed2efb3502ec411c1a",
+    "propHomeBuilding.xlsx": "74de4ad93108228d7be339272deafd99de6a27d60a847d5cacd7f60fd2867bba",
+    "propCommonText.xlsx": "50379cb56bd509e91628ff4a315c17828075bac91da5afd2391a77fa9016fb13"
+  },
+  "counts": {
+    "StatuePart": 2000,
+    "StatueAttribute": 15,
+    "StatueAttributeLib": 300,
+    "Totem": 1600,
+    "HomeFeature": 2,
+    "CommonText": 20,
+    "FunctionSystem": 1,
+    "TowerItem": 1
+  },
+  "chapter": [
+    61501,
+    61502,
+    61506,
+    61507,
+    61505
+  ],
+  "change": true,
+  "provider": {
+    "Provider.cs": "33a3ae551ebecfbaca08c4d7171b2d7dc79e2b40f7ec527edaf2e8a2b26ada21",
+    "UnityCliExcelService.cs": "09028c0b661314976f408dc7778c71d5fc2643411ee48ab5fd1750a6bf1680d0",
+    "UnityCliBridgeRequest.cs": "d6fb2f39593f720e85ddf0edbd5e5817e26e8d837ef033fffb9a0d1cdfdf3f9b",
+    "UnityCliBridgeDtos.cs": "bd272f890b0464a167989c03fec6db74b60d7f72908d0e52e715e7e666dcf503"
+  },
+  "after": {
+    "propCommonText.xlsx": "82e98ca404294ae321b535b577fc0b125d1169d77c17cf815f91d6ca9c073d1c",
+    "propFunctionSystem.xlsx": "50831e9d126d21eb272dc3f2854f7cfe90b8ceab1db23f1eefbcfb7504c7bee2",
+    "propHomeBuilding.xlsx": "b8244ed82ff7f37a21fe7e2c84a8d279a198117a301a953a8df3c974b307f6e0",
+    "propStatue.xlsx": "11f5b87227790b056ac46e8508ee6a1164b0a19e44657c241e19b905e3332b57",
+    "propTask.xlsx": "a663c37a34dca4034b905faa354c2e8583a4dbcc373e242f60e15c32a8617341",
+    "propTower.xlsx": "97a6ff5d999c9333dc3c42e3e066b87b9ce6df29b295e2353c3ca1d4f7b72007"
+  },
+  "path": "client/Library/GameCLI/StatueSystem/config/20261216-182035-398900",
+  "dryRun": 3940,
+  "apply": 3940,
+  "output": {
+    "StatuePartConfig.bytes": "0915077b96b44fbb0f5a234ce69ea80350e607be47d010dccb3e000e663e31ad",
+    "StatueAttributeConfig.bytes": "2197f1df524b7b311bd8ace6d3f58b2fbda70db6fb3f82670b9bb76cc28cddff",
+    "StatueAttributeLibConfig.bytes": "034e21f304aa2a7a9530ce1c53272821792b3333cb5e00fffa2aa2b6165c8a6e",
+    "TotemConfig.bytes": "752d61d51659858ceeb1c6af0420ce3cf748602613986b72279fa1db5ec00bb6",
+    "TowerItemConfig.bytes": "120a6bac989cfffff4ba4ed4f79b460a82300346aff91ef57f8e2d6d2e3061f4",
+    "TaskConfig.bytes": "a480814f65af5e7e7d79ccdf23f04085810caf81900660f41dcb20e2e9e18d7b",
+    "TaskChapterConfig.bytes": "beb19632ff779344052223c6538ffc8aafde9cf5398015167d57e97e69835ad5",
+    "HomeFeatureConfig.bytes": "f4bba7997a4afadd402053869312fbeb250e90c7fd689a04424c7f5570eea8ba",
+    "CommonTextConfig.bytes": "5fa33d3203bac6c3c15e5120682dc479416cb7b3f983d5e54a1cd30f87a52577",
+    "FunctionSystemConfig.bytes": "588a02fc2a2faf7919c1ae9c876c95a1d15ab0bf9077886ddeb1b1c9558071ac",
+    "LanguageConfig.bytes": "08ae48fc9cb367160285b754bbf090dab8e2ab3feee7949df3231a1258a6696e",
+    "StatuePartConfig.cs": "9bffac2928b53eb2384f34916a1ed9eff6f42d2b617c31bb6a7318c688a2f40b",
+    "StatueAttributeConfig.cs": "471a44908351a7dfdbf543ba9c889d297508bfeedfc38186e9754c42112c5a2c",
+    "StatueAttributeLibConfig.cs": "c6565557e8e6b282a1c32be584f31f59f242a837f59ca1ceb59a15c70bf12316",
+    "TotemConfig.cs": "cc3311e0a606989df0885cc8e254508bbbd29c208d0d4f3e5590d7682a052d8b",
+    "TowerItemConfig.cs": "14ce2e4bf32f7d2ae0aed2135025ad10ce51a2967bbf80ed9b7e2602df291ea4",
+    "TaskConfig.cs": "1359b4f5b0ef1cfc723df561efc616d19a8b554026b564d9e1275380a8c3e01c",
+    "TaskChapterConfig.cs": "8889674a0d6733aba3b69051665bf76087086937210cd20247abe0644fbe93e3",
+    "HomeFeatureConfig.cs": "90c899a292bc4c5e53f9f42ce2e617e5bb71221e6c2dba055340ac1a1a7d3c2b",
+    "CommonTextConfig.cs": "f7b100e1dbbce26f6532e1d5db9758505e74bf959d1adfd8c1f90ed1e5b30a36",
+    "FunctionSystemConfig.cs": "da4859170bb0c0eb165adc50e5226ce465e37f765e31cd358ca779bd0b3c0147"
+  },
+  "source": {
+    "tbtotem": "774f81ecae3f05a8536ec680dcc7429bd66a5c3b821716fb302ee30e6bdc095f",
+    "tbstatuepart": "dd60611206fadbc95e3e4b5bf2df15626bf9f49e7d8c9039fd5f8991e359eb05",
+    "tbtotemattributelib": "81cdac038928e78891a77febde311a593ecced1c6fdd98bf5d9b561b28254c2f",
+    "tbtotemrune": "ecf103cf5494843d15e8af9d2c03cb8406d31c199eec144e4e09c39623b9a825",
+    "tbtotemenergyattribute": "df5d0d0ddc557d940749f5286823eb70918c9f3f984f712925d1b5655175f23c",
+    "tbitem": "23f16c6cf10d4aab341180a641de1807ace6a64a4045ede20e2cc6ef41d7ebbd",
+    "tbattribute": "ea32516bc682351262a2ed8591a9c4e1b0bfb124a1146d4b20932a94e0152823",
+    "tbtotalattribute": "2930bd9393087daa788615479d57db48806187cdc4d4d09f8f77f6eaae31b683",
+    "tbfeatureunlock": "2e3f27639a352290a2007d12c49b5aa8a05acff1f833a41225a2a7088c57f06e",
+    "tbchaptertask": "bc4ff281eb2d22572e273b187bc342a8b8bb6dc8686e644716f4ff3a19946102",
+    "tbtask": "7d53a8e02a33ef2cc97bee2ab2cb8a26ba5208edf107d114531f5b108624a4a7",
+    "tbtaskunlock": "854be923146684f3c236b6c81cf574ec4ea13f4d244fbd97361e44c932f2b9eb",
+    "tbguidetask": "5c87361943f9ba492b45424995180b6d088758d601e1af0c0700d44f87ede5c4",
+    "tbglobal": "2f5c4cecdce81447ee7fc25b226f02be0e5c4054e3fa76f156337d9aae570368",
+    "tblanguage": "bab68ca07af5008d687e1b53e24ca14ccbd6c353f2a2c08ff0bdb72c5c4fdbc4",
+    "tbturfwarpersonbox": "cef1292fba19c76d24a7c5df3e3ae46ac9c13f4cf58229d57fae647d3eee024b"
+  }
+}

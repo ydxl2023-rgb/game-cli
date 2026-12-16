@@ -591,12 +591,36 @@ public sealed partial class BlacksmithEntity : XEntity
             }
         }
 
-        result.equipmentAttack = HeroEntity.ReadBase(heroId, level, star, 4100, attack + Bonus(4100), Bonus(4112))
-            - result.baseAttack;
-        result.equipmentHealth = HeroEntity.ReadBase(heroId, level, star, 4101, health + Bonus(4101), Bonus(4113))
-            - result.baseHealth;
-        result.equipmentArmor = HeroEntity.ReadBase(heroId, level, star, 4107, armor + Bonus(4107), Bonus(4114))
-            - result.baseArmor;
+        // Apply trade-specific fixed values before the existing star and equipment percentage calculation.
+        int trade = Config.Excel.blacksmithHeroConfig[heroId].Trade;
+        foreach (var attribute in HomeVillageEntity.StatueAttributes(village))
+        {
+            var row = Config.Excel.statueAttributeConfig[attribute.id];
+            if (row.Trade != trade)
+                continue;
+
+            switch (row.BaseID)
+            {
+                case 4100:
+                    attack = checked(attack + attribute.value);
+                    break;
+                case 4101:
+                    health = checked(health + attribute.value);
+                    break;
+                case 4107:
+                    armor = checked(armor + attribute.value);
+                    break;
+                default:
+                    throw new InvalidOperationException($"Unsupported statue attribute {attribute.id}.");
+            }
+        }
+
+        result.equipmentAttack = HeroEntity.ReadBase(heroId, level, star, 4100,
+            checked(attack + Bonus(4100)), Bonus(4112)) - result.baseAttack;
+        result.equipmentHealth = HeroEntity.ReadBase(heroId, level, star, 4101,
+            checked(health + Bonus(4101)), Bonus(4113)) - result.baseHealth;
+        result.equipmentArmor = HeroEntity.ReadBase(heroId, level, star, 4107,
+            checked(armor + Bonus(4107)), Bonus(4114)) - result.baseArmor;
 
         var rule = Config.Excel.fightRuleConfig[Config.Excel.exploreDispatchSettingConfig[1].HuntingRuleID];
         result.power = FightResolver.NormalizeHero(result, rule, out _, out _, out _);

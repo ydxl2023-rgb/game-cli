@@ -218,6 +218,13 @@ public sealed class UITower : UIWidget<VMTower>
     [SerializeField]
     private Image[] slotIcons;
 
+    /// <summary>Victory item controls, in the same order as the result list.</summary>
+    [SerializeField]
+    private Button[] resultItems;
+
+    /// <summary>Reset on each result, including unused cells.</summary>
+    private readonly int[] resultDefinitions = new int[4];
+
     /// <summary>Original slot frames.</summary>
     [SerializeField]
     private Image[] slotFrames;
@@ -520,7 +527,7 @@ public sealed class UITower : UIWidget<VMTower>
                 Result();
                 break;
             case TowerCommand.Sweep:
-                Rewards(true);
+                SweepRewards(village);
                 Show(Page.Drops);
                 break;
             case TowerCommand.Quit:
@@ -563,12 +570,20 @@ public sealed class UITower : UIWidget<VMTower>
         vm.ContinueClick = button => state.currentId == 0 ? Return(false) : Request(TowerCommand.Challenge);
         vm.InspectClick = button => Inspect();
         vm.CloseStatsClick = button => Show(Page.Stats, false);
+        vm.SweptSeals = new VList<VMStatueItem>();
         vm.CloseDropsClick = button => Show(Page.Drops, false);
         vm.Roster = new VList<VMArenaHero>();
 
         Connect(filterButtons, Filter);
         Connect(removeButtons, index => Toggle(team[index]));
         Connect(statButtons, Metric);
+
+        Connect(resultItems, index =>
+        {
+            if (resultDefinitions[index] > 0)
+                Send(new ReqStatuePreview { defId = resultDefinitions[index] });
+        });
+
         Connect(jumpButtons, index => Request(TowerCommand.Close, jumpIds[index]));
         slider.onValueChanged.AddListener(Price);
 
@@ -775,6 +790,13 @@ public sealed class UITower : UIWidget<VMTower>
         if (index > 0 && index < 12)
             cell = cell.parent;
 
+        if (index >= 18)
+        {
+            int definition = id == 0 ? 0 : Excel.towerItemConfig[id].DefID;
+            resultDefinitions[index - 18] = definition;
+            resultItems[index - 18].targetGraphic.raycastTarget = definition > 0;
+        }
+
         cell.gameObject.SetActive(id != 0);
         if (id == 0)
             return;
@@ -789,11 +811,10 @@ public sealed class UITower : UIWidget<VMTower>
     }
 
     /// <summary>Project the committed grant, never the floor preview, into the reward display.</summary>
-    /// <param name="sweep">Whether to use the common reward list.</param>
-    private void Rewards(bool sweep)
+    private void Rewards()
     {
-        int start = sweep ? 22 : 18;
-        int end = sweep ? slotIcons.Length : 22;
+        int start = 18;
+        int end = 22;
         var ordered = state.rewards.OrderByDescending(pair =>
         {
             int tier = Excel.towerItemConfig[pair.Key].Tier;
@@ -806,12 +827,36 @@ public sealed class UITower : UIWidget<VMTower>
 
         for (int i = start; i < end; i++)
             Slot(i, 0, "");
+    }
 
-        if (sweep)
+    /// <summary>Keep paid sweep instances distinct even when their definition IDs match.</summary>
+    /// <param name="village">Current owner of the committed sweep receipt.</param>
+    private void SweepRewards(HomeVillageEntity village)
+    {
+        string receipt = "sweep:" + state.clearedId + ":" + state.revision;
+        var rows = new VList<VMStatueItem>();
+        var items = village.ReadTotems().Where(item => item.receipt == receipt)
+            .OrderByDescending(item => Excel.totemConfig[item.defId].Tier)
+            .ThenByDescending(item => Excel.totemConfig[item.defId].Quality);
+        foreach (var item in items)
         {
-            dropScroll.StopMovement();
-            dropScroll.verticalNormalizedPosition = 1;
+            var seal = Excel.totemConfig[item.defId];
+            rows.Add(new VMStatueItem
+            {
+                instanceId = item.id,
+                target = "",
+                Badge = false,
+                Selected = false,
+                SealIcon = seal.IconPath,
+                SealBorder = "Assets/Data/Widgets/Common/Icons/" + borders[seal.Quality / 2].name + ".png",
+                Tier = Format(Excel.TEXT_STATUE_TIER, seal.Tier),
+                ChooseClick = button => Send(new ReqStatuePreview { defId = item.defId, instanceId = item.id })
+            });
         }
+
+        vm.SweptSeals = rows;
+        dropScroll.StopMovement();
+        dropScroll.verticalNormalizedPosition = 1;
     }
 
     /// <summary>Project current and upcoming opponents, the historical layer and previews.</summary>
@@ -1112,7 +1157,7 @@ public sealed class UITower : UIWidget<VMTower>
             resultTitles[i].sprite = state.won ? winArt[i] : loseArt[i];
 
         if (state.won)
-            Rewards(false);
+            Rewards();
 
         Show(Page.Result);
     }

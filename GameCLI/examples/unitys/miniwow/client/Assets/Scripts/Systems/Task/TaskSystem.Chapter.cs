@@ -72,7 +72,7 @@ public sealed partial class TaskSystem
 
         UISystem.GetSingleton().OpenWidget<UIChapterReward>(page =>
         {
-            if (!page || !page.Invalidate(row.Rewards, null))
+            if (!page || !page.Invalidate(row.Rewards, null, row.ID))
             {
                 CloseChapterReward();
                 XPluginUtility.PostEvent(new ChapterRewardDismissed());

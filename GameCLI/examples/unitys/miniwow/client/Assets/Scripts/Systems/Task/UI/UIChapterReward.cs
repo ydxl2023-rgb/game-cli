@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using System.Linq;
+using Oathx.Entity;
 using Oathx.Widget;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,6 +10,9 @@ public sealed class ReqChapterRewardClose : UIRequestEvent { }
 
 /// <summary>Dismisses a daily grant without triggering chapter follow-up events.</summary>
 public sealed class ReqDailyRewardClose : UIRequestEvent { }
+
+/// <summary>Dismisses only the committed salvage rewards.</summary>
+public sealed class ReqStatueRewardClose : UIRequestEvent { }
 
 /// <summary>Dismisses only the trial milestone reward overlay.</summary>
 public sealed class ReqGrowthTrialRewardClose : UIRequestEvent { }
@@ -33,6 +38,18 @@ public class UIChapterReward : UIWidget<VMChapterReward>
     /// <summary>Source of the borrowed trial item details.</summary>
     private UIGrowthTrial trialPage;
 
+    /// <summary>Owner of the salvage reward detail.</summary>
+    private UIStatue statuePage;
+
+    /// <summary>Whether this popup belongs to the mansion.</summary>
+    public bool statueReward
+    {
+        get
+        {
+            return statuePage;
+        }
+    }
+
     /// <summary>Restores the exact parent before the page is released.</summary>
     /// <param name="complete">Framework close continuation.</param>
     public override void Close(System.Action complete)
@@ -53,8 +70,9 @@ public class UIChapterReward : UIWidget<VMChapterReward>
     /// <summary>Projects a committed nonempty item batch once per uncached popup.</summary>
     /// <param name="rewards">Ordered accepted rewards from the claimed task.</param>
     /// <param name="previous">Underlying popup with its own canvas, or null for a screen.</param>
+    /// <param name="taskId">Committed task receipt, if issued by a chapter task.</param>
     /// <returns>Whether the original popup accepted the batch.</returns>
-    public bool Invalidate(IReadOnlyList<Config.TaskRewards> rewards, IWidget previous)
+    public bool Invalidate(IReadOnlyList<Config.TaskRewards> rewards, IWidget previous, int taskId = 0)
     {
         if (!vm || rewards.Count == 0)
             return false;
@@ -62,7 +80,21 @@ public class UIChapterReward : UIWidget<VMChapterReward>
         var rows = new VList<VMChapterTaskReward>();
         foreach (var reward in rewards)
         {
-            rows.Add(UIChapterTaskReward.Create(reward));
+            var row = UIChapterTaskReward.Create(reward);
+            if (taskId > 0 && Config.Excel.towerItemConfig.TryGetValue(reward.Id, out var item) && item.DefID > 0)
+            {
+                var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+                var seal = home.village.ReadTotems().FirstOrDefault(value =>
+                    value.receipt == "task:" + taskId && value.defId == item.DefID);
+                if (seal != null)
+                {
+                    row.InspectVisible = true;
+                    row.InspectClick = button => backdrop.IsReady()
+                        && Send(new ReqStatuePreview { defId = seal.defId, instanceId = seal.id });
+                }
+            }
+
+            rows.Add(row);
         }
 
         if (!backdrop.Capture(previous))
@@ -147,6 +179,34 @@ public class UIChapterReward : UIWidget<VMChapterReward>
         return true;
     }
 
+    /// <summary>Uses the common backdrop and the statue item details.</summary>
+    /// <param name="rewards">Item quantities by ID.</param>
+    /// <param name="previous">Owning statue page.</param>
+    /// <returns>Whether the committed rewards are visible.</returns>
+    public bool ShowStatue(IReadOnlyDictionary<int, long> rewards, UIStatue previous)
+    {
+        // The mansion shares the layer canvas. Its input is covered by the reward shield.
+        if (!vm || rewards.Count == 0 || !backdrop.Capture(null))
+            return false;
+
+        statuePage = previous;
+        var rows = new VList<VMChapterTaskReward>();
+        foreach (var pair in rewards)
+        {
+            var row = UIChapterTaskReward.Create(pair.Key, pair.Value);
+            row.InspectVisible = true;
+            row.InspectClick = button => statuePage && backdrop.IsReady()
+                && statuePage.InspectReward(transform, pair.Key, button);
+            rows.Add(row);
+        }
+
+        dismiss = Send<ReqStatueRewardClose>;
+        ResizeList(rows.Count);
+        vm.Rewards = rows;
+
+        return true;
+    }
+
     /// <summary>Shows the ordered sign batch without merging repeated item identities.</summary>
     /// <param name="rewards">Actual committed drops in response order.</param>
     /// <param name="previous">Page restored when this popup closes.</param>
@@ -214,6 +274,12 @@ public class UIChapterReward : UIWidget<VMChapterReward>
         {
             trialPage.RestoreRewardDetails();
             trialPage = null;
+        }
+
+        if (statuePage)
+        {
+            statuePage.RestoreRewardDetails();
+            statuePage = null;
         }
 
         backdrop.Release();

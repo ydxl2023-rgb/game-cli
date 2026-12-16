@@ -23,12 +23,15 @@ public sealed class UIChapterTaskReward : UIWidget<VMChapterTaskReward>
             ? string.Format(CommonText.Get(Excel.TEXT_BATTLE_MAP_ITEM_LEVEL), item.Tier * 10)
             : string.Empty;
 
+        if (Excel.towerItemConfig.TryGetValue(itemId, out var seal) && seal.DefID > 0)
+            tier = string.Format(CommonText.Get(Excel.TEXT_STATUE_TIER), seal.Tier);
+
         return new VMChapterTaskReward {
             Icon = item.IconPath,
             Frame = item.QualityFramePath,
             FrameVisible = !string.IsNullOrEmpty(item.QualityFramePath),
             Amount = ExploreNumberText.Format(amount),
-            TierVisible = item.Tier > 0,
+            TierVisible = !string.IsNullOrEmpty(tier),
             Tier = tier,
             StarOneVisible = item.Star >= 1,
             StarTwoVisible = item.Star >= 2,

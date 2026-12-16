@@ -457,6 +457,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         if (failureMigrated)
             state.fixedFailureSeen = true;
 
+        bool statueMigrated = state.RestoreStatues();
         bool growthMigrated = HeroEntity.InitializeGrowth(state, true);
         bool healthMigrated = HeroEntity.MigrateHealth(state);
         bool growthAdvanced = HeroEntity.AdvanceEarnedExperience(state);
@@ -465,7 +466,8 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         bool shopChanged = ShopEntity.Advance(state, now);
         buildings = new BuildingEntity(state.buildings);
         heroes = new HeroCollectionEntity(state);
-        if (growthMigrated || healthMigrated || growthAdvanced || areasInitialized || failureMigrated || shopChanged)
+        if (statueMigrated || growthMigrated || healthMigrated || growthAdvanced || areasInitialized
+            || failureMigrated || shopChanged)
             Commit(state);
 
         if (state.graveyard == null)
@@ -1484,6 +1486,8 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         {
             deployment = BattleDeploymentEntity.Capture(state, heroes),
             blacksmith = CaptureEquipment(),
+            totems = ReadTotems().Where(item => item.inStatue).ToDictionary(item => item.id),
+            statueParts = new Dictionary<int, int>(state.statueParts),
             heroId = state.heroId,
             heroGold = state.heroGold,
             heroGoldById = state.heroGoldById == null ? new Dictionary<int, long>()
