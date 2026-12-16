@@ -201,6 +201,14 @@ public sealed partial class HomeSystem : RuntimeSystem
         var entity = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
 
         HomeEntryResult result = entity.RequestEntry(request.entryId, out HomeEntryRoute route);
+        if (route == HomeEntryRoute.PlayMode && result == HomeEntryResult.Locked)
+        {
+            if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var home))
+                home.ShowTrialLock();
+
+            return;
+        }
+
         if (result == HomeEntryResult.Allowed)
         {
             XPluginUtility.PostEvent(new HomeEntryRequested {
@@ -215,6 +223,7 @@ public sealed partial class HomeSystem : RuntimeSystem
             }
             if (route == HomeEntryRoute.Heroes || route == HomeEntryRoute.Market
                 || route == HomeEntryRoute.Task || route == HomeEntryRoute.FirstPurchase
+                || route == HomeEntryRoute.PlayMode
                 || route == HomeEntryRoute.SevenDayLogin || route == HomeEntryRoute.GrowthTrial)
                 return;
         }

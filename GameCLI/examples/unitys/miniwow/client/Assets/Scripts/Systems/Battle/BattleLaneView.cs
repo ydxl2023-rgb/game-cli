@@ -344,7 +344,10 @@ public sealed class BattleLaneView : MonoBehaviour
     private bool finished;
 
     /// <summary>Lane presentation multiplier, independent of any one actor's recorded frozen animation.</summary>
-    private int playbackSpeed = 1;
+    private float playbackSpeed = 1;
+
+    /// <summary>Present only on a single-encounter arena camera owned by the duel page.</summary>
+    private ArenaBattlePlayback arena;
 
     /// <summary>Whether the source exit has reached its route-result notification.</summary>
     private bool outcomeReady;
@@ -439,7 +442,7 @@ public sealed class BattleLaneView : MonoBehaviour
             foreach (var participant in formation.encounters.First(room => room.waveId == wave).enemies)
                 if (bossInstances.Contains(participant.instanceId))
                     bossHealthChanged(participant.health, MaximumHealth(participant, false), true);
-        encounterChanged(EncounterIndex());
+        encounterChanged?.Invoke(EncounterIndex());
     }
 
     /// <summary>Connects the camera and initializes combatants.</summary>
@@ -508,7 +511,7 @@ public sealed class BattleLaneView : MonoBehaviour
     /// <param name="dt">Elapsed playback time.</param>
     /// <param name="elapsed">Frame time in seconds.</param>
     /// <param name="speed">Playback multiplier.</param>
-    public void Tick(float elapsed, int speed)
+    public void Tick(float elapsed, float speed)
     {
         if (closed)
             return;
@@ -561,6 +564,11 @@ public sealed class BattleLaneView : MonoBehaviour
 
             return;
         }
+        if (arena && (cursor == 0 || actions[cursor - 1].round != action.round))
+            arena.BeginRound(action.round);
+        if (closed)
+            return;
+
         playing = action;
         striker = actors[action.casterId];
         choreography = action.playback;
@@ -598,10 +606,26 @@ public sealed class BattleLaneView : MonoBehaviour
         AdvanceAction(0);
     }
 
+    /// <summary>Binds arena-only playback and health updates before spawning either team.</summary>
+    /// <param name="owner">Page owning this presentation, without settlement authority.</param>
+    internal void BindArena(ArenaBattlePlayback owner)
+    {
+        arena = owner;
+    }
+
+    /// <summary>Maintains the original arena camera's horizontal field over portrait aspect changes.</summary>
+    /// <param name="aspect">Current width divided by height.</param>
+    internal void ResizeArena(float aspect)
+    {
+        laneCamera.orthographicSize = 4.4f / aspect;
+
+        ResizeViewport(aspect);
+    }
+
     /// <summary>Propagates the source speed notification before any later skeleton or tween update.</summary>
     /// <param name="speed">Current local battle multiplier.</param>
     /// <returns>Whether this current owner accepted the synchronous speed notification.</returns>
-    internal bool SetPlaybackSpeed(int speed)
+    internal bool SetPlaybackSpeed(float speed)
     {
         if (closed)
             return false;
@@ -625,6 +649,7 @@ public sealed class BattleLaneView : MonoBehaviour
     internal void Close()
     {
         closed = true;
+        arena = null;
         encounterChanged = null;
         outcomeAvailable = null;
         bossHealthChanged = null;
@@ -761,7 +786,10 @@ public sealed class BattleLaneView : MonoBehaviour
         if (cursor == actions.Length || actions[cursor].waveId != wave)
         {
             roomPause = 0;
-            CompleteEncounter(targetDied);
+            if (arena)
+                finished = true;
+            else
+                CompleteEncounter(targetDied);
         }
     }
 
@@ -1128,7 +1156,7 @@ public sealed class BattleLaneView : MonoBehaviour
             if (impact.revival == null)
                 Play(victim, BattleLaneAnimationNames.idle, true);
         }
-        if (died && allied)
+        if (died && (allied || arena))
             Play(victim, death, false);
         else if (direct && number < 0 && change.blocked != true && victim != striker && change.health > 0)
             Play(victim, BattleLaneAnimationNames.hit, false);
@@ -1146,6 +1174,8 @@ public sealed class BattleLaneView : MonoBehaviour
         }
         if (allied)
             alliedHealth[change.instanceId] = change.health;
+        if (arena && change.delta != 0)
+            arena.ApplyHealth(allied, change.delta);
         if (victim == hero)
             heroHealth = change.health;
         if (change.buffs != null)
@@ -1178,7 +1208,7 @@ public sealed class BattleLaneView : MonoBehaviour
             Play(victim, BattleLaneAnimationNames.idle, true);
             victim.timeScale = playbackSpeed;
         }
-        if (died && !allied)
+        if (died && !allied && !arena)
         {
             if (bossInstances.Contains(change.instanceId))
             {
@@ -1360,7 +1390,7 @@ public sealed class BattleLaneView : MonoBehaviour
         bool elite = !isHero && (participant.isElite ?? legacyElites[modelIndex]);
 
         return indicators.ShowHealth(laneCamera, surface, Root(actor), textPoints[index], participant,
-            MaximumHealth(participant, isHero), isHero, elite);
+            MaximumHealth(participant, isHero), isHero && !arena, elite);
     }
 
     /// <summary>Attaches only ordinary and elite enemy components; Boss uses its large HUD exclusively.</summary>
@@ -1481,7 +1511,7 @@ public sealed class BattleLaneView : MonoBehaviour
     private void BeginEntrance(float bossBirthLength)
     {
         bool first = cursor == 0;
-        movementDuration = first ? 2f : 1.5f;
+        movementDuration = arena ? Config.Excel.arenaSettingConfig[1].WalkSeconds : first ? 2f : 1.5f;
         enterTime = movementDuration;
         var sequence = DOTween.Sequence().SetTarget(this);
         sequence.timeScale = playbackSpeed;
@@ -1542,7 +1572,7 @@ public sealed class BattleLaneView : MonoBehaviour
                     Play(enemy, BattleLaneAnimationNames.idle, true);
         });
 
-        sequence.AppendInterval(first ? 1f : .5f);
+        sequence.AppendInterval(arena ? Config.Excel.arenaSettingConfig[1].WaitSeconds : first ? 1f : .5f);
         roomPause = sequence.Duration(false) - movementDuration;
     }
 

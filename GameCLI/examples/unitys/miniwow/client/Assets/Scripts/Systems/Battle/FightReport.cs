@@ -13,7 +13,10 @@ public enum FightMode
     Random,
 
     /// <summary>One exploration hunting event without dungeon rewards or tax.</summary>
-    Hunting
+    Hunting,
+
+    /// <summary>One paid offline duel with no dungeon settlement or exploration mutation.</summary>
+    Arena
 }
 
 /// <summary>Persistent outcome and ordered HP changes for one local attempt.</summary>

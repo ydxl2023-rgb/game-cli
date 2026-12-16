@@ -88,6 +88,10 @@ public sealed class HomeEntryRequested : IEvent
 [Config("Assets/Data/Widgets/Home/UIHome.prefab", WidgetLayer.center, cacheWidget: false)]
 public sealed partial class UIHome : UIWidget<VMHome>
 {
+    /// <summary>Transient original Trial lock message.</summary>
+    [SerializeField]
+    private ArenaNotice trialNotice;
+
     /// <summary>Identity of the task bound during the last HUD refresh.</summary>
     private int displayedTask;
 
@@ -210,6 +214,7 @@ public sealed partial class UIHome : UIWidget<VMHome>
             return false;
 
         ShowMap(false);
+        trialNotice.gameObject.SetActive(false);
         vm.FeedbackVisible = false;
 
         return true;
@@ -420,6 +425,12 @@ public sealed partial class UIHome : UIWidget<VMHome>
     {
         vm.FeedbackText = CommonText.Get(textId);
         vm.FeedbackVisible = true;
+    }
+
+    /// <summary>Present the Trial requirement without opening the persistent facility dialog.</summary>
+    public void ShowTrialLock()
+    {
+        trialNotice.Show(Config.Excel.TEXT_ARENA_LOCK);
     }
 
     /// <summary>Hides camp controls while a facility uses the town camera.</summary>

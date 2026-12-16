@@ -3619,6 +3619,42 @@ namespace Config
         public const int TEXT_FORGE_MATERIAL_SHORTAGE = 4200120;
         public const int TEXT_BLACKSMITH_RESTING = 4200121;
         public const int TEXT_BLACKSMITH_HEALING = 4200122;
+        public const int TEXT_ARENA_TITLE = 18500001;
+        public const int TEXT_ARENA_TRIAL = 18500002;
+        public const int TEXT_ARENA_LOCK = 18500003;
+        public const int TEXT_ARENA_UNRANKED = 18500004;
+        public const int TEXT_ARENA_RANK = 18500005;
+        public const int TEXT_ARENA_SUMMARY = 18500006;
+        public const int TEXT_ARENA_WIN = 18500007;
+        public const int TEXT_ARENA_ROBOT = 18500008;
+        public const int TEXT_ARENA_TICKET = 18500009;
+        public const int TEXT_ARENA_FULL = 18500010;
+        public const int TEXT_ARENA_BUY = 18500011;
+        public const int TEXT_ARENA_LEFT = 18500012;
+        public const int TEXT_ARENA_FAIL = 18500013;
+        public const int TEXT_ARENA_LOCKED = 18500014;
+        public const int TEXT_ARENA_LIMIT = 18500015;
+        public const int TEXT_ARENA_EMPTY = 18500016;
+        public const int TEXT_ARENA_SUCCESS = 18500017;
+        public const int TEXT_ARENA_DEFEAT = 18500018;
+        public const int TEXT_ARENA_BEST = 18500019;
+        public const int TEXT_ARENA_DAY = 18500020;
+        public const int TEXT_ARENA_WEEK = 18500021;
+        public const int TEXT_ARENA_RANGE = 18500022;
+        public const int TEXT_ARENA_SHOP = 18500023;
+        public const int TEXT_ARENA_ME = 18500024;
+        public const int TEXT_ARENA_MORE = 18500025;
+        public const int TEXT_ARENA_ROUND = 18500026;
+        public const int TEXT_ARENA_RETRY = 18500027;
+        public const int TEXT_ARENA_TOWER = 18500028;
+        public const int TEXT_ARENA_ITEM_190002 = 18500029;
+        public const int TEXT_ARENA_DESC_190002 = 18500030;
+        public const int TEXT_ARENA_SHORT = 18500031;
+        public const int TEXT_ARENA_SOLD = 18500032;
+        public const int TEXT_ARENA_STALE = 18500033;
+        public const int TEXT_ARENA_PENDING = 18500034;
+        public const int TEXT_CONVERSATION_3049001_CHARACTERNAME = 16098002;
+        public const int TEXT_CONVERSATION_3049001_CONTENT = 16098003;
         /// <summary>
         /// config CommonTextConfig table
         /// </summary>

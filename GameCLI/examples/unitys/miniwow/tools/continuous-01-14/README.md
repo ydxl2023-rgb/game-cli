@@ -1,5 +1,9 @@
 # 连续验证工具
 
+## 进入主城前先处理自动首充页
+
+登录、换档、Stop → Play、解锁弹窗关闭、签到退出后，先按[首充页处理步骤](INPUT.md#首充页挡住主城输入)检查顶层页面。旧入口在 enter 内直接等 input，遮挡时会先超时，后面的 home 即使有关闭逻辑也执行不到。复用 History.close_first，禁止靠重启、改日期、领开发礼包或延长超时绕过。
+
 工作目录为本目录。使用最新 pwsh.exe 和 python -X utf8 -B，保留断言。上批交付目录只读。外部观察器通过既有 UnityCLI 反射端点加载，不安装到 Assets。原片、完整快照、CLI 及本地候选均在 client/Library/GameCLI/Continuous。每次实跑由同一操作者独占，原始证据不上传。
 
 ## 入口

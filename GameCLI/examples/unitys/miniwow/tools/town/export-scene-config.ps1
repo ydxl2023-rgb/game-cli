@@ -31,6 +31,7 @@ Copy-Item -LiteralPath "$root/config/propVillage.xlsx" -Destination "$inputDirec
 Copy-Item -LiteralPath "$root/config/propExplore.xlsx" -Destination "$inputDirectory/propExplore.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propExploreDispatch.xlsx" -Destination "$inputDirectory/propExploreDispatch.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propFight.xlsx" -Destination "$inputDirectory/propFight.xlsx" -Force
+Copy-Item -LiteralPath "$root/config/propArena.xlsx" -Destination "$inputDirectory/propArena.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propRecruit.xlsx" -Destination "$inputDirectory/propRecruit.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propRecruitResult.xlsx" -Destination "$inputDirectory/propRecruitResult.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propOpening.xlsx" -Destination "$inputDirectory/propOpening.xlsx" -Force
@@ -82,6 +83,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Complete building and village growth source fi
     --plan "$root/tools/battle-system/config/revive-playback/revive-playback-source-delta.json" `
     --output "$workspace/battle-complete-source-validation.json"
 if ($LASTEXITCODE -ne 0) { throw 'Complete battle source and generated schema fidelity failed.' }
+& python -X utf8 "$root/tools/arena-system/config/arena.py" --verify $outputDirectory
+if ($LASTEXITCODE -ne 0) { throw 'Arena configuration does not match the source or hero references.' }
 $table = Get-Content -Raw "$outputDirectory/json/SceneConfig.bytes" | ConvertFrom-Json
 if (!$table.data.'10001'.Path -or !$table.data.'10002'.Path) { throw 'Required scene entries are missing.' }
 if ($HeroRosterOnly -or $HeroRosterWithBattle) {
@@ -109,6 +112,11 @@ foreach ($file in @('client/SceneConfig.cs', 'client/ActorConfig.cs', 'client/Fu
     Copy-Item -LiteralPath "$outputDirectory/csharp/$file" -Destination $target -Force
 }
 $destination = "$root/client/Assets/Data/Jsons/Excels"
+foreach ($name in @('ArenaSetting', 'ArenaRobot', 'ArenaRobotHero', 'ArenaAttribute',
+                     'ArenaHistoryReward', 'ArenaRankReward', 'ArenaShop', 'ArenaItem')) {
+    Copy-Item -LiteralPath "$outputDirectory/csharp/client/${name}Config.cs" -Destination "$root/client/Assets/Scripts/Config/client" -Force
+    Copy-Item -LiteralPath "$outputDirectory/json/${name}Config.bytes" -Destination $destination -Force
+}
 foreach ($name in @('GrowthTrialSetting', 'GrowthTrialTask', 'GrowthTrialProgress', 'GrowthTrialGroup', 'GrowthTrialItem', 'SevenDaySignDay', 'SevenDaySignSetting', 'DailyPool', 'DailyStage', 'DailySetting', 'FirstRecharge', 'FirstRechargeSetting', 'HeroGrowth', 'HeroStat', 'HeroLevel', 'HeroStar', 'HeroSkillMap', 'HeroAbility', 'HeroGrowthSetting', 'HeroDescriptionLink', 'HeroResource', 'RecruitCallLevel', 'RecruitCallPool', 'RecruitCallQuality', 'RecruitCallSetting', 'RecruitStep', 'RecruitDialogue', 'RecruitHero', 'RecruitResult', 'BattleEntry', 'FightLane', 'FightRule', 'FightWave', 'FightModel', 'FightPlay', 'HomeSettlement', 'HomeFeature', 'ExploreRandomEvent', 'ExploreSearch', 'ExploreLevel', 'ExploreHornSetting', 'ExploreArea', 'ExploreStage', 'HomeGraveyardSetting', 'HomeTaxSetting', 'IdleProduction', 'IdleSetting', 'HomeBuildingFormula', 'FightSkill', 'FightSkillEffect', 'FightBuff', 'FightModelSkill', 'FightBuffPlay', 'FightBuffShow', 'FightSettlement', 'FightFailureTip', 'FightProjectile')) {
     Copy-Item -LiteralPath "$outputDirectory/csharp/client/${name}Config.cs" -Destination "$root/client/Assets/Scripts/Config/client/${name}Config.cs" -Force
     Copy-Item -LiteralPath "$outputDirectory/json/${name}Config.bytes" -Destination "$destination/${name}Config.bytes" -Force

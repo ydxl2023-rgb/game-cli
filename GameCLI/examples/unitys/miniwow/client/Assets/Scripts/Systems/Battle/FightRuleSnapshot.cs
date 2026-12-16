@@ -111,6 +111,27 @@ internal sealed class FightRuleSnapshot
         FreezeLearnedSkills();
     }
 
+    /// <summary>Captures both sides of an immediate duel without loading stage waves or rewards.</summary>
+    /// <param name="calculation">Shared numerical normalization and skill rules.</param>
+    /// <param name="owned">Current player attributes in confirmed deployment order.</param>
+    internal FightRuleSnapshot(Config.FightRule calculation, BlacksmithAttributes[] owned)
+    {
+        mode = FightMode.Arena;
+        rule = calculation;
+        models = Config.Excel.fightModelConfig;
+        plays = Config.Excel.fightPlayConfig;
+        projectiles = Config.Excel.fightProjectileConfig;
+        skills = Config.Excel.fightSkillConfig;
+        skillEffects = Config.Excel.fightSkillEffectConfig;
+        buffs = Config.Excel.fightBuffConfig;
+        modelSkills = Config.Excel.fightModelSkillConfig;
+        buffPlays = Config.Excel.fightBuffPlayConfig;
+        buffShows = Config.Excel.fightBuffShowConfig;
+        attributes = Copy(owned.ToDictionary(row => row.heroId, row => row));
+
+        FreezeLearnedSkills();
+    }
+
     /// <summary>Captures the existing v3 rule and original models for a single exploration encounter.</summary>
     /// <param name="definition">Actual original exploration event.</param>
     /// <param name="owned">The event owner's real original-unit attributes.</param>
@@ -210,7 +231,8 @@ internal sealed class FightRuleSnapshot
         if (rule.Version == 3 && attributes.Keys.Any(NeedsSkillEffects))
             FreezeMechanics();
 
-        if (modelSkills.Count == 0)
+        // Arena mirrors can have different stars. Each instance carries its own learned set.
+        if (mode == FightMode.Arena || modelSkills.Count == 0)
             return;
 
         foreach (var hero in attributes.Values)

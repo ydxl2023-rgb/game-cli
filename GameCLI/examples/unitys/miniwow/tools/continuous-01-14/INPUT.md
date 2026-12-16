@@ -1,5 +1,18 @@
 # 外部指针观察器
 
+## 首充页挡住主城输入
+
+适用于目标是进入主城的验证。首充展示、购买、取消或引导本身是待验内容时，保留原页面并按对应用例验收。
+
+1. **先判顶层，再等输入**。完成最新全档双镜像保护、启动录制后，在每次加载观察器后调用 MiniwowProgressProbe.Read，读 top、input、chapter、buttons。也在解锁提示或签到关闭后复查。不要等到 enter 返回才开始判断。旧的 Timed.enter 和 DirectLogin.enter 内部都可能先等待 input，遇到遮挡就会超时。
+2. **确认是自动弹窗**。核对本次没有主动打开首充，top 为 UIFirstRecharge、可见 ChargeClick，等待页面稳定。只用只读等待重试查询。复用 [History.close_first](../mainline-chapters-11-14/history.py)，在有效录制内由 GrowthReviewObserver.Click 命中 UIFirstRecharge 的 CloseClick，使用背景归一化坐标 (0.04, 0.04)。只点一次并核 accepted、页面释放。ChargeClick 是识别线索，点击会触发业务。出现其他页面先辨认，不向未知遮罩发送通用关闭。
+3. **再确认主城**。重新读取顶层、input、当前目标身份和首射线，确认任务栏或下一目标确实可点。未派发、派发结果不明和已派发未关闭分别记录，保留截图、原片 PTS 和完整快照，不重发不明操作。每次重启、换档重新判定，不能把之前关闭过的布尔值当成本次证据。
+4. **核账与恢复**。允许出现真实的 firstRechargePopupDay 展示回执。单纯自动展示与关闭不应增加礼包、手动打开任务进度或付费权益。检查原输入与实际收据，异常也走既有封片、停用、全档及原生命名空间逐值和哈希恢复。禁止改档、调时、删除日标记、点击领取或屏蔽产品弹窗。
+
+[FirstRechargeSystem](../../client/Assets/Scripts/Systems/FirstRecharge/FirstRechargeSystem.cs) 在 HomeReady、解锁关闭和 SevenDaySignClosed 后检查 ShowPopup，签到有优先权。资格由 FirstRechargeSetting 的 FeatureID 1043 对应 61194 领取决定。当前 [CanShowFirstRecharge](../../client/Assets/Scripts/Systems/Home/HomeVillageEntity.FirstRecharge.cs) 比较本地日期的日号，开发版礼包全领时另有判断。同一旧档在不同日期重新载入会重复触发，不能只判断章节、运行次数或沿用昨天的结果。
+
+MW-042 于 2026-12-16 验证。原片与恢复记录在本机 client/Library/GameCLI/Continuous/arena-preflight。074236-8b6c2b17 等待 45 秒失败，原片显示首充页。074506-ee439b3c 走 [Locked.enter](../arena-system/check.py) 识别并复用真实关闭按钮，完成 61201 手领、完整重启与试炼锁定点击，两次均精确恢复。
+
 使用同目录 `build.py` 把 [MiniwowPointerProbe.cs](MiniwowPointerProbe.cs) 与旧观察器一起编译到隔离目录。原始 SHA256 为 `4321972edca126c30802c056d28fa95a6eb9d1c296996da02e93424fdfb51bea`。不向 Assets 或 Player 写入探针。操作者必须先完成当次全档保护和录制准备，重启后重新装载对应的 DLL。
 
 ## 调用与解释

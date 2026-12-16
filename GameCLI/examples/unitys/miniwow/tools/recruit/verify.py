@@ -18,6 +18,8 @@ shop_order = next(row['TaskId'] for row in json.loads(
     (root / 'research/config-study/tables/tbchaptertask.json').read_bytes()) if row['ID'] == 8)
 shop_steps = {61082: (60016, 3039), 61088: (60003, 3040)}
 shop_lines = [row for row in raw_dialogues if row['GroupID'] in {3039, 3040}]
+arena_lines = [row for row in raw_dialogues if row['GroupID'] == 3049]
+assert [line['ID'] for line in arena_lines] == [3049001]
 assert [line['ID'] for line in shop_lines] == [3039001, 3040001]
 representative_battles = {str(identity) for identity in range(101005, 101013)}
 random_battles = {str(row['TypeEffect']['BattleId']) for row in json.loads(
@@ -27,8 +29,8 @@ for sheet in source['sheets']:
     tables[sheet['name']] = data
     historical_ids = {str(row[0]) for row in sheet['rows']}
     additions = {'BattleEntry': representative_battles | random_battles,
-                 'RecruitStep': set(map(str, shop_steps)),
-                 'RecruitDialogue': {'304601'} | {str(row['ID']) for row in completion_lines + shop_lines}}.get(sheet['name'], set())
+                 'RecruitStep': set(map(str, shop_steps)) | {'61501'},
+                 'RecruitDialogue': {'304601'} | {str(row['ID']) for row in completion_lines + shop_lines + arena_lines}}.get(sheet['name'], set())
     if sheet['name'] == 'RecruitHero':
         growth = json.loads((args.output / 'json/HeroGrowthConfig.bytes').read_text(encoding='utf8'))['data']
         initial_gold = json.loads((root / 'research/config-study/tables/tbglobal.json').read_bytes())[0]['HeroInitialGold']
@@ -110,7 +112,11 @@ for identity, (building, group) in shop_steps.items():
     assert tables['RecruitStep'][str(identity)] == dict(
         ID=identity, Kind=1, BuildingID=building, RequiredTaskID=shop_order[shop_order.index(identity) - 1],
         DialogueGroupID=group, HeroID=0, CostItemID=0, CostCount=0, AutoClaim=0, RequiredBuildingLevel=1)
-for line in completion_lines + shop_lines:
+assert tasks['61501']['NPCTalkID'] == 3049 and tasks['61501']['GuideID'] == 1000040
+assert tables['RecruitStep']['61501'] == dict(
+    ID=61501, Kind=1, BuildingID=60021, RequiredTaskID=60321, DialogueGroupID=3049,
+    HeroID=0, CostItemID=0, CostCount=0, AutoClaim=0, RequiredBuildingLevel=0)
+for line in completion_lines + shop_lines + arena_lines:
     actual = tables['RecruitDialogue'][str(line['ID'])]
     portrait = line['CharacterImg'].split('/')[-1] + '.png'
     assert actual['GroupID'] == line['GroupID']

@@ -232,6 +232,11 @@ public sealed class HomeEntity : XEntity
     {
         state.profile.gold = village.Count(village.configuration.GoldID);
         state.profile.gem = village.Count(village.configuration.GemID);
+        foreach (var entry in state.entries)
+        {
+            if (entry.route == HomeEntryRoute.PlayMode)
+                entry.unlocked = village.arenaUnlocked;
+        }
     }
 
     /// <summary>Returns an independent snapshot so presentation cannot mutate owned state.</summary>
@@ -279,6 +284,13 @@ public sealed class HomeEntity : XEntity
         var entry = state.entries.FirstOrDefault(item => item.id == id);
         if (entry == null || !entry.visible)
             return HomeEntryResult.Invalid;
+
+        if (entry.route == HomeEntryRoute.PlayMode)
+        {
+            route = entry.route;
+
+            return village.arenaUnlocked ? HomeEntryResult.Allowed : HomeEntryResult.Locked;
+        }
 
         if (!entry.unlocked)
             return HomeEntryResult.Locked;

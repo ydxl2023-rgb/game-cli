@@ -1,0 +1,1950 @@
+{
+ "sha256": {
+  "research/code-study/managed/decompiled/HotUpdate/Zombie/ArenaBattleController.cs": "08ce219103d97cfe56c423b3095511a9df994ee44df007eeec0d1ea90d46a65d",
+  "research/code-study/managed/decompiled/HotUpdate/Zombie/PvPArenaProxy.cs": "6773286453cd9957434e5b855d590738303bc0006d4178b2491add716a1d4b31",
+  "research/code-study/managed/decompiled/HotUpdate/Zombie/UIPvPArenaAdjustView.cs": "07f1b4425cb1b675b4b08bcd3b6610f8dff4ee4171ebec9b76ccb2d53c9017ec",
+  "research/code-study/managed/decompiled/HotUpdate/Zombie/UIPvPArenaBattleView.cs": "1456a2e26bbab8645060cfc87631a095f26144e01929ba4b7dc5caacd635d2f2",
+  "research/code-study/managed/decompiled/HotUpdate/Zombie/UIPvPArenaBuyCountView.cs": "c379d2119f63813a261b0881d418f5bc07406252f44cac5a31706fdbe43ce118",
+  "research/code-study/managed/decompiled/HotUpdate/Zombie/UIPvPArenaChallengeView.cs": "8504ad714572ba665028c283ba3ac800f0865bdbeebf9ceccfb8aec168aa41c9",
+  "research/code-study/managed/decompiled/HotUpdate/Zombie/UIPvPArenaPlayerBubble.cs": "749b34ad9077a451e5855f70931461854a789c4de9f8618c44d7e1ba5346cbba",
+  "research/code-study/managed/decompiled/HotUpdate/Zombie/UIPvPArenaPrepareView.cs": "79528f5726dc6c40f22ae07413f34e46a020abc423388842d2180058de3e294a",
+  "research/code-study/managed/decompiled/HotUpdate/Zombie/UIPvPArenaRecordView.cs": "158b6f7f7a8f61d6c7c4d6d79c3157241e49623450e3ccf3245be28329d1d011",
+  "research/code-study/managed/decompiled/HotUpdate/Zombie/UIPvPArenaResultView.cs": "a3f453720e2090eaddfde121e65d8e1a5ca966dc020e2b712fe8001cdd944a2e",
+  "research/code-study/managed/decompiled/HotUpdate/Zombie/UIPvPArenaRewardView.cs": "5bbdc375a5d8d002eaf61a570be7db5ef16e548db4552047bc1e777eca1b8f55",
+  "research/code-study/managed/decompiled/HotUpdate/Zombie/UIPvPArenaShopView.cs": "37dc417b4790cf83a20e80e72b2c8f63dcf2bd9c6fd5c0403b70127002771e58",
+  "research/code-study/managed/decompiled/HotUpdate/Zombie/UIPvPArenaStatisticView.cs": "3493711788eb8a076be2f794efb9a1b70cccb02381e8516f873056dea9b00541",
+  "research/code-study/managed/decompiled/HotUpdate/Zombie/UIPvPArenaUpRankView.cs": "4fca17a5a81af1a9a4f52d25ba922c6d5bbbd06018f49ee838c2cda3ad6699ca",
+  "research/code-study/managed/decompiled/HotUpdate/Zombie/UIPlayModeView.cs": "42427d6e0a6ee5e7891bbd5c1f24ddfa87bc1bf61d82b5a9ea2a6666206bd8a6",
+  "research/code-study/managed/decompiled/HotUpdate/Zombie/UIPvPRankView.cs": "ad40baabfc22fcabbf8fef0945ffacc68232913ff8ca692de03932a9acefea7d",
+  "research/code-study/managed/decompiled/HotUpdate/Zombie/UIShopBuyView.cs": "afcc6ce8cab86e85af2d0a0092e8637dcd99f4b18e7cf1787c8030ed8fa2d52e",
+  "research/code-study/managed/decompiled/HotUpdate/Zombie/UIMainView.cs": "823b796d011a18cea0f3964dc62076046dadbd00163e3b783c74b32448236bdf",
+  "research/code-study/managed/decompiled/HotUpdate/Zombie/UIMainTabsCom.cs": "ce7bf3f9037a6a1b91774425e8339fc2d0b314d5045c93e7808da0cea51ac143",
+  "research/code-study/managed/decompiled/HotUpdate/Zombie/TaskProxy.cs": "f3ef4ff6f5a0a011f13215588b9e9e97bddddce147fc52a9a186383b682cc2b9",
+  "research/code-study/managed/decompiled/HotUpdate/Zombie/PlayerProxy.cs": "e6c8691c968e57d31c813cd53d75aa24cd1b1498a5917cf504de0de7e77d1c6e",
+  "research/code-study/managed/decompiled/HotUpdate/Zombie/UIUtils.cs": "58cfd98ebcbaa0de8716d2422710567e5eba80ef4a0a2e6fd7fb2db467fad03a",
+  "research/code-study/managed/decompiled/HotUpdate/Zombie/UIGuideFingerView.cs": "9020fd131dcce1852835bf9ccdb1ca1122e66a0ca52d599e2f037420e44276d8",
+  "research/code-study/managed/decompiled/HotUpdate/GuideManager.cs": "dc1b53ed602cfb97b60f8298ed447308e263dfd2159c72466049a94cd3a44866",
+  "research/code-study/managed/decompiled/HotUpdate/Battle/BattleUtility.cs": "702c4592570c27d0fb2c189d5f9196feb79d1c9781deb6e91a2a054967eae42f",
+  "research/code-study/managed/decompiled/HotUpdate/Battle/CharacterTeam.cs": "54133ab1c247b9f61f2c74d03e0d822b757b4b0ce1c01a68d2e9cef7264fe736",
+  "research/code-study/managed/decompiled/HotUpdate/zfoocs/PvpRankBuyCountRequest.cs": "8f1bb646576b8d7d20f8ab45a1d041744792e2c0a933f32bccbcc5cf98e54caf",
+  "research/code-study/managed/decompiled/HotUpdate/zfoocs/PvpRankBuyCountResponse.cs": "f443518718c287ced64ee07a8ac7bc6958d128977d30188b42f32ebef018772c",
+  "research/code-study/managed/decompiled/HotUpdate/zfoocs/PvpRankChallengeListRequest.cs": "dd68c23edd13933dbc10cbf00f690a2caa3669ba38810e35d2e6bf329e0be214",
+  "research/code-study/managed/decompiled/HotUpdate/zfoocs/PvpRankChallengeListResponse.cs": "e5bada139b45ab0628d97d4e53f66cb9718bcc005918cab961780fa53ccb96b8",
+  "research/code-study/managed/decompiled/HotUpdate/zfoocs/PvpRankChallengeRequest.cs": "65dcec5081a7c64c54716bec67e7077fdf849bd02d4b493fad328bbdf1401b12",
+  "research/code-study/managed/decompiled/HotUpdate/zfoocs/PvpRankChallengeResponse.cs": "ee7adf3ac7c850d85471f3b300f8b0833c93a5cc6cfd81ce792ec7711d54ca61",
+  "research/code-study/managed/decompiled/HotUpdate/zfoocs/PvpRankChallengeViewRequest.cs": "8b7163c7cf8235c864cb7446ce7cf6d6a211f7e57403698d89f5d55ff1087d9e",
+  "research/code-study/managed/decompiled/HotUpdate/zfoocs/PvpRankChallengeViewResponse.cs": "1f79a4654ae8fbf76ab881ed7e8f4a78fa9ae3b094d88c43f88abee1055b2955",
+  "research/code-study/managed/decompiled/HotUpdate/zfoocs/PvpRankCountRequest.cs": "adc6f56ebc6c088e39b2fa6635d8b40832995e817c005fb099bc18314cfc543c",
+  "research/code-study/managed/decompiled/HotUpdate/zfoocs/PvpRankCountResponse.cs": "6d0d64ade643aec052661385c0718ceb01d46a6ebeae514e0f73f4d0a1246873",
+  "research/code-study/managed/decompiled/HotUpdate/zfoocs/PvpRankHeroViewRequest.cs": "928612f34be903420ee0b18efda11bd3c8f084fe30e71b0f7c5f7ce03237b700",
+  "research/code-study/managed/decompiled/HotUpdate/zfoocs/PvpRankHeroViewResponse.cs": "d6a7ec151b91ccdc941fef55952ced4a23d482b858c9794331ac23d8586debfe",
+  "research/code-study/managed/decompiled/HotUpdate/zfoocs/PvpRankRecordListRequest.cs": "ecb90f5a2dd928105c87ad4ac5015a6981f2b9f4ff50403548a9e58d96f7dff1",
+  "research/code-study/managed/decompiled/HotUpdate/zfoocs/PvpRankRecordListResponse.cs": "ed2295ff2835466ebec7791cb78928f4f01e5c27511df72f18d2c163e226b889",
+  "research/code-study/managed/decompiled/HotUpdate/zfoocs/PvpRankRefreshListRequest.cs": "b7a68f0f87b081225524a3a1e95f9c12b779c0a8ac8997a48d3e7cd8d28702c1",
+  "research/code-study/managed/decompiled/HotUpdate/zfoocs/PvpRankRefreshListResponse.cs": "93f58d60770f93727372018f3100151b47a91ec0d672923fdc358c12d0242cfb",
+  "research/code-study/managed/decompiled/HotUpdate/zfoocs/PvpRankRequest.cs": "35df9bea34fce6a2f34ef745dcc340058b07d256e23fcdd4f27c76d16dded36d",
+  "research/code-study/managed/decompiled/HotUpdate/zfoocs/PvpRankResponse.cs": "e3311b52e39b7d5e8d3c1762202a6af378f42f82cdc7f28302a43d11d1f07eb2",
+  "research/code-study/managed/decompiled/HotUpdate/zfoocs/PvpRankSetHeroRequest.cs": "a2d808dccff932f76c18f2c2cede9c1d5fe024d934b149f00aef6526f524cd5f",
+  "research/code-study/managed/decompiled/HotUpdate/zfoocs/PvpRankSetHeroResponse.cs": "8a7668c69047b20fa2bd463ce7e66b06cda2ea9f0628019e1a735b43e6017582",
+  "research/code-study/managed/decompiled/HotUpdate/zfoocs/PvpRankViewVideoRequest.cs": "fa9f01b230ecfe5ab0629eb72df809830f5be210ca5f2e0850d587d78dbe57ba",
+  "research/code-study/managed/decompiled/HotUpdate/zfoocs/PvpRankViewVideoResponse.cs": "a0609da0a9f4090425fc89c611d304be327a56a7d9497a2edb82c3fb9b8baa1b",
+  "research/config-study/tables/tbrankpvprobot.json": "0f81d60b52a37f091a0b7c80a879a45257980c096a047ef135e29e36200d5445",
+  "research/config-study/tables/tbrankpvprobothero.json": "94b03b67d33ccddfcb6b098ae0c6ea4c2b1f50ba8c5f99c5defce808f46c800a",
+  "research/config-study/tables/tbrankpvpreward.json": "bd8ce22fcc7ba77b17c5c0cc15af44e1d0dd3044ccbff5a31c6081cd8015f889",
+  "research/config-study/tables/tbrank.json": "e193a99b5b70aa7596c7bce3cf0a10a5032427800c800a31944247107c3bed53",
+  "research/config-study/tables/tbtask.json": "7d53a8e02a33ef2cc97bee2ab2cb8a26ba5208edf107d114531f5b108624a4a7",
+  "research/config-study/tables/tbchaptertask.json": "bc4ff281eb2d22572e273b187bc342a8b8bb6dc8686e644716f4ff3a19946102",
+  "research/config-study/tables/tbguidetask.json": "5c87361943f9ba492b45424995180b6d088758d601e1af0c0700d44f87ede5c4",
+  "research/config-study/tables/tbglobal.json": "2f5c4cecdce81447ee7fc25b226f02be0e5c4054e3fa76f156337d9aae570368",
+  "research/config-study/tables/tbhero.json": "37e0dec20ec43b788fc117e5e6d994685743940a63582b6e42b9c9778d5388db",
+  "research/config-study/tables/tbitem.json": "23f16c6cf10d4aab341180a641de1807ace6a64a4045ede20e2cc6ef41d7ebbd",
+  "research/config-study/tables/tbshop.json": "b7a59d1a0a4639a77e092eddbea5647ee8e2f3a53c2fedd3ba6d9cb7476c29bf",
+  "research/config-study/tables/tblanguage.json": "bab68ca07af5008d687e1b53e24ca14ccbd6c353f2a2c08ff0bdb72c5c4fdbc4",
+  "research/config-study/tables/tbplaymode.json": "356b65267f55e3d0bf6740f12c7dc120f3626cdaa013a3d83b049ffa10111195",
+  "research/config-study/tables/tbfeatureunlock.json": "2e3f27639a352290a2007d12c49b5aa8a05acff1f833a41225a2a7088c57f06e",
+  "client/Library/GameCLI/ArenaSource/extracted-resources/assets/data/ui/atlas/playmode/playmode_fui.bytes": "c4a1f24412e36cc2f2f60e9fdf9e3a0a0891689404df4fc4defd86723b0d5c53",
+  "client/Library/GameCLI/ArenaSource/extracted-resources/assets/data/ui/atlas/pvparena/pvparena_fui.bytes": "fe2771e78410a533aa08768d32c54d397502f407f22a214763cd96f04e75e3c3",
+  "client/Library/GameCLI/ArenaSource/jjc_bg_6.png": "b5d4914747a607076ec899e542beffcf31f7664192d76df3c4b9b35b4bda1345",
+  "client/Library/GameCLI/ArenaSource/extracted-resources/assets/data/ui/atlas/playmode/playmode_atlas0.png": "f8280b32bf25ac6381e1a823c536d41fc83068c11c26e5316d27461675f2622b",
+  "client/Library/GameCLI/ArenaSource/extracted-resources/assets/data/ui/atlas/pvparena/pvparena_atlas0.png": "aa476315b5fba8231c2817de9104e520d994a3cbc0168d3f8f349148eb36d0de",
+  "client/Library/GameCLI/ArenaSource/extracted-resources/assets/data/ui/atlas/pvparena/pvparena_atlas0_1.png": "4af95259e262a8e5f1403adf125c9130ec7069aa20d5ca2ead255f020f58e7aa",
+  "client/Library/GameCLI/Continuous/cache106/assets_data_ui_atlas_playmode_4563300cbf92ff5081f18aa4a9425fd5.bundle": "83d157f8f97cd1ba4bda5195ea6bb5eaa28ddd5334334c2356514fea27fd201f",
+  "client/Library/GameCLI/Continuous/cache106/assets_data_ui_atlas_pvparena_eab26e9a95a337e23b306f4300d48e2d.bundle": "257ba39cefbfc400f0784211f6a9bf9b99e4ce0251a57ffbc5cb5eb9f926ee13",
+  "client/Library/GameCLI/Continuous/cache106/assets_data_ui_background_jjc_bg_6_4a22ca58dbd502079e6341d52585f4d2.bundle": "d401f4895777477f88b3e258354ef869fcd2c495869e13e6a577aac6aeb42957"
+ },
+ "componentsFromDecodedSource": {
+  "PlayBanner": [
+   668,
+   229,
+   {
+    "n2": [
+     7,
+     6,
+     [
+      661,
+      223
+     ],
+     "common_bg_11"
+    ],
+    "icon": [
+     20,
+     16,
+     [
+      635,
+      198
+     ],
+     null
+    ],
+    "n14": [
+     7,
+     6,
+     [
+      661,
+      223
+     ],
+     "common_bg_10_0"
+    ],
+    "n6": [
+     20,
+     52,
+     [
+      280,
+      50
+     ],
+     "wanfa_bg_6"
+    ],
+    "desc": [
+     25,
+     66,
+     [
+      230,
+      32
+     ],
+     null
+    ],
+    "rewardList": [
+     25,
+     127,
+     [
+      591,
+      158
+     ],
+     null
+    ],
+    "n3": [
+     0,
+     0,
+     null,
+     "hub_title_1"
+    ],
+    "n5": [
+     149,
+     23,
+     null,
+     "common_line_5"
+    ],
+    "title": [
+     42,
+     10,
+     [
+      124,
+      42
+     ],
+     null
+    ],
+    "enterBtn": [
+     487,
+     127,
+     null,
+     "EnterButton"
+    ],
+    "n11": [
+     527,
+     158,
+     [
+      117,
+      36
+     ],
+     null
+    ],
+    "n12": [
+     11,
+     90,
+     [
+      654,
+      51
+     ],
+     "common_bg_6_2"
+    ],
+    "lockTxt": [
+     212,
+     95,
+     [
+      252,
+      36
+     ],
+     null
+    ]
+   }
+  ],
+  "PlayModePage": [
+   720,
+   1560,
+   {
+    "BlurBG": [
+     0,
+     0,
+     null,
+     "BlurBlackBG"
+    ],
+    "n0": [
+     157,
+     99,
+     null,
+     "common_title_25"
+    ],
+    "n1": [
+     322,
+     104,
+     [
+      76,
+      49
+     ],
+     null
+    ],
+    "list": [
+     7,
+     182,
+     [
+      700,
+      1209
+     ],
+     null
+    ],
+    "backBtn": [
+     2,
+     1440,
+     null,
+     "BackButton"
+    ]
+   }
+  ],
+  "PvPArenaChallengePage": [
+   720,
+   1560,
+   {
+    "BlurBG": [
+     0,
+     0,
+     null,
+     "BlurBlackBG"
+    ],
+    "panel": [
+     22,
+     171,
+     [
+      676,
+      1275
+     ],
+     "CommonPopupBig"
+    ],
+    "resBtn": [
+     71,
+     263,
+     null,
+     "ArenaRes"
+    ],
+    "n7": [
+     62,
+     319,
+     [
+      596,
+      715
+     ],
+     "common_bg_8_0"
+    ],
+    "playerList": [
+     72,
+     328,
+     [
+      578,
+      701
+     ],
+     null
+    ],
+    "refreshIcon": [
+     311,
+     1125,
+     [
+      38,
+      38
+     ],
+     null
+    ],
+    "refreshValue": [
+     356,
+     1129,
+     [
+      58,
+      32
+     ],
+     null
+    ],
+    "refreshBtn": [
+     220,
+     1172,
+     null,
+     "CommonButtonBig"
+    ],
+    "n24": [
+     22,
+     171,
+     [
+      676,
+      1275
+     ],
+     null
+    ]
+   }
+  ],
+  "PvPArenaPreparePage": [
+   720,
+   1560,
+   {
+    "n26": [
+     -180,
+     0,
+     null,
+     "jjc_bg_6_1"
+    ],
+    "n0": [
+     0,
+     685,
+     [
+      720,
+      875
+     ],
+     "common_bg_9_0"
+    ],
+    "backBtn": [
+     20,
+     1424,
+     null,
+     "BackButton"
+    ],
+    "challengeBtn": [
+     188,
+     1396,
+     null,
+     "ChallengeButton"
+    ],
+    "tradeList": [
+     19,
+     1247,
+     [
+      501,
+      100
+     ],
+     null
+    ],
+    "downBtn": [
+     552,
+     1270,
+     null,
+     "DownButton"
+    ],
+    "n8": [
+     21,
+     715,
+     [
+      677,
+      539
+     ],
+     "common_bg_8"
+    ],
+    "heroList": [
+     37,
+     730,
+     [
+      657,
+      518
+     ],
+     null
+    ],
+    "enemyHero_1": [
+     420,
+     317,
+     [
+      100,
+      100
+     ],
+     null
+    ],
+    "enemyHero_3": [
+     537,
+     317,
+     [
+      100,
+      100
+     ],
+     null
+    ],
+    "enemyHero_0": [
+     358,
+     388,
+     [
+      100,
+      100
+     ],
+     null
+    ],
+    "enemyHero_2": [
+     478,
+     388,
+     [
+      100,
+      100
+     ],
+     null
+    ],
+    "enemyHero_4": [
+     596,
+     388,
+     [
+      100,
+      100
+     ],
+     null
+    ],
+    "enemy": [
+     358,
+     317,
+     [
+      338,
+      171
+     ],
+     null
+    ],
+    "selfHero_1": [
+     221,
+     456,
+     [
+      100,
+      100
+     ],
+     null
+    ],
+    "selfHero_3": [
+     104,
+     456,
+     [
+      100,
+      100
+     ],
+     null
+    ],
+    "selfHero_0": [
+     280,
+     527,
+     [
+      100,
+      100
+     ],
+     null
+    ],
+    "selfHero_2": [
+     162,
+     527,
+     [
+      100,
+      100
+     ],
+     null
+    ],
+    "selfHero_4": [
+     42,
+     527,
+     [
+      100,
+      100
+     ],
+     null
+    ],
+    "self": [
+     42,
+     456,
+     [
+      338,
+      171
+     ],
+     null
+    ],
+    "enemyPlayer": [
+     353,
+     161,
+     null,
+     "PlayerLabel_1"
+    ],
+    "selfPlayer": [
+     -11,
+     611,
+     null,
+     "PlayerLabel_2"
+    ]
+   }
+  ],
+  "PvPArenaAdjustPage": [
+   720,
+   1560,
+   {
+    "n29": [
+     -180,
+     0,
+     [
+      1080,
+      700
+     ],
+     null
+    ],
+    "selfHero_1": [
+     400,
+     198,
+     null,
+     "HeroGraph"
+    ],
+    "selfHero_3": [
+     223,
+     198,
+     null,
+     "HeroGraph"
+    ],
+    "selfHero_0": [
+     474,
+     345,
+     null,
+     "HeroGraph"
+    ],
+    "selfHero_2": [
+     310,
+     345,
+     null,
+     "HeroGraph"
+    ],
+    "selfHero_4": [
+     127,
+     345,
+     null,
+     "HeroGraph"
+    ],
+    "powerLabel": [
+     164,
+     80,
+     null,
+     "MyPowerLabel"
+    ],
+    "n0": [
+     0,
+     685,
+     [
+      720,
+      875
+     ],
+     "common_bg_18"
+    ],
+    "n8": [
+     21,
+     807,
+     [
+      677,
+      636
+     ],
+     "common_bg_8"
+    ],
+    "tradeList": [
+     19,
+     703,
+     [
+      501,
+      100
+     ],
+     null
+    ],
+    "downBtn": [
+     552,
+     726,
+     null,
+     "DownButton"
+    ],
+    "heroList": [
+     37,
+     809,
+     [
+      657,
+      612
+     ],
+     null
+    ],
+    "n30": [
+     2,
+     1421,
+     [
+      720,
+      141
+     ],
+     "common_bg_16"
+    ],
+    "backBtn": [
+     21,
+     1454,
+     [
+      81,
+      67
+     ],
+     "BackButton"
+    ],
+    "saveBtn": [
+     221,
+     1431,
+     null,
+     "CommonButtonBig"
+    ]
+   }
+  ],
+  "PvPArenaBattlePage": [
+   720,
+   1560,
+   {
+    "battleLabel": [
+     157,
+     99,
+     null,
+     "BattleLabel"
+    ],
+    "n9": [
+     -60,
+     1236,
+     [
+      406,
+      145
+     ],
+     "common_bg_26_3"
+    ],
+    "n10": [
+     374,
+     1236,
+     [
+      406,
+      145
+     ],
+     "common_bg_26_3"
+    ],
+    "selfHead": [
+     -3,
+     1199,
+     null,
+     "PlayerHead"
+    ],
+    "selfName": [
+     142,
+     1271,
+     [
+      124,
+      34
+     ],
+     null
+    ],
+    "selfHpBar": [
+     0,
+     1339,
+     null,
+     "HpBarSelf"
+    ],
+    "enemyHead": [
+     563,
+     1199,
+     null,
+     "PlayerHead"
+    ],
+    "enemyName": [
+     457,
+     1271,
+     [
+      124,
+      34
+     ],
+     null
+    ],
+    "enemyHpBar": [
+     374,
+     1339,
+     null,
+     "HpBarEnemy"
+    ],
+    "jumpBtn": [
+     471,
+     1402,
+     [
+      82,
+      80
+     ],
+     "CommonButton"
+    ],
+    "speedBtn": [
+     585,
+     1402,
+     null,
+     "SpeedButton"
+    ]
+   }
+  ],
+  "PvPArenaResultPage": [
+   720,
+   1560,
+   {
+    "BlurBG": [
+     0,
+     0,
+     null,
+     "BlurBlackBG"
+    ],
+    "n0": [
+     1,
+     241,
+     [
+      717,
+      298
+     ],
+     null
+    ],
+    "n1": [
+     0,
+     567,
+     [
+      720,
+      604
+     ],
+     "common_bg_26"
+    ],
+    "n2": [
+     0,
+     567,
+     [
+      720,
+      283
+     ],
+     null
+    ],
+    "n3": [
+     0,
+     493,
+     [
+      720,
+      125
+     ],
+     null
+    ],
+    "n4": [
+     278,
+     517,
+     [
+      163,
+      43
+     ],
+     null
+    ],
+    "n5": [
+     128,
+     454,
+     null,
+     "common_title_14_1"
+    ],
+    "selfHead": [
+     91,
+     624,
+     null,
+     "PlayerHead"
+    ],
+    "selfName": [
+     111,
+     770,
+     [
+      124,
+      34
+     ],
+     null
+    ],
+    "n23": [
+     102,
+     808,
+     [
+      34,
+      34
+     ],
+     "small_jjjf"
+    ],
+    "selfPoints": [
+     140,
+     807,
+     [
+      59,
+      34
+     ],
+     null
+    ],
+    "enemyHead": [
+     471,
+     624,
+     null,
+     "PlayerHead"
+    ],
+    "enemyName": [
+     491,
+     770,
+     [
+      124,
+      34
+     ],
+     null
+    ],
+    "n25": [
+     480,
+     808,
+     [
+      34,
+      34
+     ],
+     "small_jjjf"
+    ],
+    "enemyPoints": [
+     518,
+     808,
+     [
+      59,
+      34
+     ],
+     null
+    ],
+    "n10": [
+     275,
+     637,
+     null,
+     "jjc_icon_6"
+    ],
+    "n16": [
+     155,
+     877,
+     null,
+     "common_line_2"
+    ],
+    "n17": [
+     489,
+     877,
+     null,
+     "common_line_2"
+    ],
+    "rankTxt": [
+     252,
+     862,
+     [
+      216,
+      42
+     ],
+     null
+    ],
+    "n21": [
+     155,
+     862,
+     [
+      410,
+      42
+     ],
+     null
+    ],
+    "n18": [
+     97,
+     917,
+     [
+      526,
+      59
+     ],
+     "common_bg_26_3"
+    ],
+    "n19": [
+     298,
+     921,
+     [
+      124,
+      42
+     ],
+     null
+    ],
+    "rewardList": [
+     -84,
+     982,
+     [
+      888,
+      170
+     ],
+     null
+    ],
+    "n27": [
+     -84,
+     624,
+     [
+      888,
+      528
+     ],
+     null
+    ],
+    "statisticBtn": [
+     633,
+     619,
+     [
+      44,
+      47
+     ],
+     "CommonButton"
+    ]
+   }
+  ],
+  "PvPArenaUpRankPage": [
+   720,
+   1560,
+   {
+    "BlurBG": [
+     0,
+     0,
+     null,
+     "BlurBlackBG"
+    ],
+    "n15": [
+     0,
+     512,
+     null,
+     "RewardPanel"
+    ],
+    "n6": [
+     169,
+     636,
+     null,
+     "common_line_2"
+    ],
+    "n7": [
+     476,
+     636,
+     null,
+     "common_line_2"
+    ],
+    "n8": [
+     268,
+     621,
+     [
+      184,
+      42
+     ],
+     null
+    ],
+    "rewardList": [
+     -83,
+     678,
+     [
+      888,
+      180
+     ],
+     null
+    ],
+    "n11": [
+     74,
+     890,
+     [
+      571,
+      37
+     ],
+     "common_bg_5"
+    ],
+    "rankTxt": [
+     232,
+     890,
+     [
+      256,
+      34
+     ],
+     null
+    ],
+    "n14": [
+     -83,
+     621,
+     [
+      888,
+      306
+     ],
+     null
+    ],
+    "n12": [
+     250,
+     1331,
+     [
+      220,
+      34
+     ],
+     null
+    ]
+   }
+  ],
+  "PvPRankPage": [
+   720,
+   1560,
+   {
+    "n4": [
+     -180,
+     0,
+     null,
+     "champ_bg_7"
+    ],
+    "n5": [
+     296,
+     -17,
+     null,
+     "jjc_title_1"
+    ],
+    "n6": [
+     109,
+     -17,
+     null,
+     "jjc_title_2"
+    ],
+    "n7": [
+     483,
+     -17,
+     null,
+     "jjc_title_3"
+    ],
+    "n40": [
+     0,
+     579,
+     [
+      720,
+      843
+     ],
+     "common_bg_18"
+    ],
+    "n39": [
+     0,
+     1421,
+     [
+      720,
+      139
+     ],
+     "hub_bg_7"
+    ],
+    "resList": [
+     26,
+     111,
+     [
+      566,
+      48
+     ],
+     null
+    ],
+    "player_2": [
+     438,
+     239,
+     null,
+     "RankPlayer"
+    ],
+    "player_1": [
+     64,
+     239,
+     null,
+     "RankPlayer"
+    ],
+    "player_0": [
+     250,
+     209,
+     null,
+     "RankPlayer"
+    ],
+    "n9": [
+     23,
+     606,
+     [
+      675,
+      580
+     ],
+     "common_bg_8_0"
+    ],
+    "playerList": [
+     32,
+     613,
+     [
+      657,
+      571
+     ],
+     null
+    ],
+    "myRank": [
+     30,
+     1188,
+     [
+      246,
+      49
+     ],
+     null
+    ],
+    "n21": [
+     292,
+     1204,
+     null,
+     "common_icon_19"
+    ],
+    "myPower": [
+     331,
+     1199,
+     [
+      185,
+      34
+     ],
+     null
+    ],
+    "n23": [
+     546,
+     1196,
+     [
+      38,
+      38
+     ],
+     "small_jjjf"
+    ],
+    "myPoints": [
+     588,
+     1198,
+     [
+      126,
+      34
+     ],
+     null
+    ],
+    "n26": [
+     23,
+     1244,
+     [
+      675,
+      158
+     ],
+     "common_bg_11_1"
+    ],
+    "myHeroList": [
+     55,
+     1256,
+     [
+      630,
+      135
+     ],
+     null
+    ],
+    "backBtn": [
+     2,
+     1441,
+     null,
+     "BackButton"
+    ],
+    "challengeBtn": [
+     188,
+     1424,
+     null,
+     "ChallengeButton"
+    ],
+    "adjustBtn": [
+     568,
+     1432,
+     [
+      106,
+      107
+     ],
+     "CommonButton"
+    ],
+    "rankBtn": [
+     623,
+     228,
+     [
+      82,
+      89
+     ],
+     "CommonButton"
+    ],
+    "recordBtn": [
+     623,
+     348,
+     [
+      82,
+      89
+     ],
+     "CommonButton"
+    ],
+    "shopBtn": [
+     623,
+     469,
+     [
+      82,
+      89
+     ],
+     "CommonButton"
+    ]
+   }
+  ],
+  "PvPArenaBuyCountPage": [
+   720,
+   1560,
+   {
+    "BlurBG": [
+     0,
+     0,
+     null,
+     "BlurBlackBG"
+    ],
+    "n1": [
+     44,
+     584,
+     [
+      632,
+      393
+     ],
+     "common_bg_15"
+    ],
+    "n2": [
+     211,
+     621,
+     null,
+     "common_line_2"
+    ],
+    "n3": [
+     433,
+     621,
+     null,
+     "common_line_2"
+    ],
+    "n4": [
+     66,
+     660,
+     [
+      587,
+      3
+     ],
+     "common_line_1"
+    ],
+    "n10": [
+     297,
+     600,
+     [
+      127,
+      51
+     ],
+     null
+    ],
+    "desc": [
+     183,
+     729,
+     [
+      353,
+      34
+     ],
+     null
+    ],
+    "count": [
+     302,
+     805,
+     [
+      114,
+      29
+     ],
+     null
+    ],
+    "btn": [
+     218,
+     827,
+     null,
+     "CommonButtonBig"
+    ],
+    "n9": [
+     44,
+     584,
+     [
+      632,
+      393
+     ],
+     null
+    ]
+   }
+  ],
+  "PvPArenaRecordPage": [
+   720,
+   1560,
+   {
+    "BlurBG": [
+     0,
+     0,
+     null,
+     "BlurBlackBG"
+    ],
+    "panel": [
+     23,
+     171,
+     [
+      676,
+      1275
+     ],
+     "CommonPopupBig"
+    ],
+    "n2": [
+     62,
+     278,
+     [
+      596,
+      968
+     ],
+     "common_bg_8_0"
+    ],
+    "list": [
+     71,
+     287,
+     [
+      582,
+      953
+     ],
+     null
+    ],
+    "n14": [
+     23,
+     171,
+     [
+      676,
+      1275
+     ],
+     null
+    ]
+   }
+  ],
+  "PvPArenaStatisticPage": [
+   720,
+   1560,
+   {
+    "BlurBG": [
+     0,
+     0,
+     null,
+     "BlurBlackBG"
+    ],
+    "n25": [
+     148,
+     1144,
+     [
+      424,
+      80
+     ],
+     null
+    ],
+    "n1": [
+     21,
+     354,
+     [
+      677,
+      811
+     ],
+     "CommonPopupMiddle"
+    ],
+    "closeBtn": [
+     320,
+     1238,
+     null,
+     "CloseButton"
+    ],
+    "n3": [
+     117,
+     461,
+     null,
+     "jjc_bg_7"
+    ],
+    "n4": [
+     117,
+     461,
+     null,
+     "jjc_bg_7"
+    ],
+    "selfHead": [
+     99,
+     431,
+     null,
+     "PlayerHead"
+    ],
+    "n5": [
+     228,
+     484,
+     [
+      120,
+      68
+     ],
+     null
+    ],
+    "selfName": [
+     135,
+     570,
+     [
+      213,
+      32
+     ],
+     null
+    ],
+    "n7": [
+     134,
+     604,
+     null,
+     "common_icon_19"
+    ],
+    "selfPower": [
+     166,
+     604,
+     [
+      75,
+      29
+     ],
+     null
+    ],
+    "n9": [
+     276,
+     602,
+     null,
+     "small_jjjf"
+    ],
+    "selfPoint": [
+     311,
+     605,
+     [
+      40,
+      29
+     ],
+     null
+    ],
+    "enemyHead": [
+     463,
+     431,
+     null,
+     "PlayerHead"
+    ],
+    "n13": [
+     372,
+     484,
+     [
+      120,
+      68
+     ],
+     null
+    ],
+    "enemyName": [
+     372,
+     570,
+     [
+      213,
+      32
+     ],
+     null
+    ],
+    "n15": [
+     479,
+     604,
+     null,
+     "common_icon_19"
+    ],
+    "enemyPower": [
+     510,
+     605,
+     [
+      75,
+      29
+     ],
+     null
+    ],
+    "n17": [
+     372,
+     602,
+     null,
+     "small_jjjf"
+    ],
+    "enemyPoint": [
+     407,
+     605,
+     [
+      40,
+      29
+     ],
+     null
+    ],
+    "totalList": [
+     130,
+     686,
+     [
+      473,
+      358
+     ],
+     null
+    ],
+    "total": [
+     99,
+     431,
+     [
+      524,
+      613
+     ],
+     null
+    ],
+    "n27": [
+     115,
+     437,
+     [
+      492,
+      582
+     ],
+     "common_bg_6"
+    ],
+    "n28": [
+     120,
+     501,
+     [
+      481,
+      3
+     ],
+     "common_line_1"
+    ],
+    "typeList": [
+     120,
+     442,
+     [
+      479,
+      51
+     ],
+     null
+    ],
+    "heroList": [
+     136,
+     513,
+     [
+      454,
+      502
+     ],
+     null
+    ],
+    "n39": [
+     179,
+     1037,
+     [
+      362,
+      50
+     ],
+     "common_title_24"
+    ],
+    "selfBtn": [
+     179,
+     1037,
+     null,
+     "StatisticButton2"
+    ],
+    "enemyBtn": [
+     360,
+     1037,
+     null,
+     "StatisticButton2"
+    ],
+    "detail": [
+     115,
+     437,
+     [
+      492,
+      650
+     ],
+     null
+    ],
+    "n44": [
+     21,
+     354,
+     [
+      677,
+      969
+     ],
+     null
+    ]
+   }
+  ],
+  "PvPArenaShopPage": [
+   720,
+   1560,
+   {
+    "n4": [
+     -180,
+     0,
+     null,
+     "jjc_bg_1"
+    ],
+    "n5": [
+     383,
+     88,
+     null,
+     "Conversation_ordertask"
+    ],
+    "n18": [
+     157,
+     99,
+     null,
+     "common_title_25"
+    ],
+    "n19": [
+     286,
+     103,
+     [
+      148,
+      49
+     ],
+     null
+    ],
+    "n7": [
+     0,
+     440,
+     [
+      720,
+      915
+     ],
+     "common_bg_6_2"
+    ],
+    "n6": [
+     -180,
+     382,
+     null,
+     "jjc_title_7"
+    ],
+    "n2": [
+     0,
+     1349,
+     [
+      720,
+      211
+     ],
+     "common_bg_17"
+    ],
+    "backBtn": [
+     20,
+     1424,
+     null,
+     "BackButton"
+    ],
+    "resList": [
+     24,
+     185,
+     [
+      416,
+      51
+     ],
+     null
+    ],
+    "goodList": [
+     0,
+     473,
+     [
+      720,
+      875
+     ],
+     null
+    ],
+    "bagImg": [
+     611,
+     1111,
+     null,
+     "expl_button_6"
+    ]
+   }
+  ],
+  "PvPArenaRewardPage": [
+   720,
+   1560,
+   {
+    "BlurBG": [
+     0,
+     0,
+     null,
+     "BlurBlackBG"
+    ],
+    "n1": [
+     22,
+     171,
+     [
+      676,
+      1179
+     ],
+     "common_bg_9"
+    ],
+    "title": [
+     286,
+     189,
+     [
+      148,
+      49
+     ],
+     null
+    ],
+    "n14": [
+     62,
+     278,
+     [
+      596,
+      969
+     ],
+     "common_bg_8_0"
+    ],
+    "closeBtn": [
+     320,
+     1435,
+     [
+      80,
+      85
+     ],
+     "CommonButton"
+    ],
+    "tabList": [
+     171,
+     1341,
+     [
+      377,
+      83
+     ],
+     null
+    ],
+    "rankList": [
+     71,
+     287,
+     [
+      581,
+      957
+     ],
+     null
+    ],
+    "tips": [
+     223,
+     1271,
+     [
+      274,
+      29
+     ],
+     null
+    ],
+    "n15": [
+     22,
+     171,
+     [
+      676,
+      1349
+     ],
+     null
+    ]
+   }
+  ],
+  "MainPage": [
+   720,
+   1560,
+   {
+    "Tabs": [
+     130,
+     1426,
+     [
+      463,
+      135
+     ],
+     null
+    ]
+   }
+  ],
+  "ShopBuyPage": [
+   720,
+   1560,
+   {
+    "BlurBG": [
+     0,
+     0,
+     null,
+     "BlurBlackBG"
+    ],
+    "panel": [
+     21,
+     437,
+     [
+      677,
+      681
+     ],
+     "CommonPopupMiddle"
+    ],
+    "n2": [
+     109,
+     527,
+     [
+      502,
+      204
+     ],
+     "common_bg_6"
+    ],
+    "nameTxt": [
+     270,
+     527,
+     [
+      64,
+      42
+     ],
+     null
+    ],
+    "descTxt": [
+     269,
+     567,
+     [
+      333,
+      112
+     ],
+     null
+    ],
+    "itemCom": [
+     113,
+     518,
+     null,
+     "CommonItem"
+    ],
+    "n14": [
+     252,
+     680,
+     [
+      220,
+      37
+     ],
+     "common_bg_5"
+    ],
+    "n6": [
+     262,
+     676,
+     [
+      64,
+      42
+     ],
+     null
+    ],
+    "numTxt": [
+     336,
+     676,
+     [
+      126,
+      42
+     ],
+     null
+    ],
+    "numSlider": [
+     179,
+     762,
+     [
+      367,
+      24
+     ],
+     "CommonSlider"
+    ],
+    "subBtn": [
+     114,
+     741,
+     [
+      62,
+      65
+     ],
+     "CommonButton2"
+    ],
+    "addBtn": [
+     549,
+     741,
+     [
+      62,
+      65
+     ],
+     "CommonButton2"
+    ],
+    "n17": [
+     109,
+     818,
+     [
+      503,
+      69
+     ],
+     "common_bg_6"
+    ],
+    "numList": [
+     106,
+     827,
+     [
+      509,
+      52
+     ],
+     null
+    ],
+    "buyBtn": [
+     220,
+     916,
+     null,
+     "CommonButtonBig"
+    ],
+    "closeBtn": [
+     320,
+     1118,
+     null,
+     "CloseButton"
+    ],
+    "n12": [
+     21,
+     437,
+     [
+      677,
+      766
+     ],
+     null
+    ]
+   }
+  ]
+ },
+ "potentialFirstResults": {
+  "998": {
+   "534": 0
+  },
+  "1030": {
+   "443": 58,
+   "444": 57,
+   "445": 56,
+   "446": 55,
+   "447": 54,
+   "448": 53,
+   "449": 52,
+   "450": 51,
+   "451": 50,
+   "452": 49,
+   "453": 48,
+   "454": 47,
+   "455": 46,
+   "456": 45
+  },
+  "1200": {
+   "1": 950,
+   "2": 940,
+   "3": 930,
+   "4": 920,
+   "5": 910,
+   "6": 900,
+   "7": 890,
+   "8": 880,
+   "9": 870,
+   "10": 860,
+   "11": 850,
+   "12": 840,
+   "13": 830,
+   "14": 820
+  },
+  "1201": {
+   "1": 950
+  }
+ }
+}

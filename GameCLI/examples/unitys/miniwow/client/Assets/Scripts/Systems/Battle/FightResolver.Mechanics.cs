@@ -116,9 +116,12 @@ public static partial class FightResolver
                 continue;
 
             var model = inputs.modelSkills[actor.participant.modelId];
+            IEnumerable<int> learned = inputs.mode == FightMode.Arena
+                ? actor.participant.skillIds : model.SkillIDs;
+
             actor.mechanics = new MechanicsState
             {
-                skills = model.SkillIDs.Select(id => inputs.skills[id]).OrderBy(skill => skill.Order)
+                skills = learned.Select(id => inputs.skills[id]).OrderBy(skill => skill.Order)
                     .ThenBy(skill => skill.ID).ToArray()
             };
 
@@ -235,7 +238,7 @@ public static partial class FightResolver
             lane = lane,
             waveId = waveId,
             inputs = inputs,
-            enemyDivisor = inputs.mode == FightMode.Hunting ? 1
+            enemyDivisor = inputs.mode == FightMode.Hunting || inputs.mode == FightMode.Arena ? 1
                 : inputs.waves.Single(wave => wave.ID == waveId).DamageDivisor,
             random = random
         };
@@ -1251,7 +1254,10 @@ public static partial class FightResolver
     /// <returns>Opening equipment contribution in the configured units.</returns>
     private static int EquipmentBonus(Combatant owner, FightAttribute id, MechanicsTurn turn)
     {
-        return turn.inputs.bonuses.TryGetValue(owner.participant.ownedHeroId, out var values)
+        int key = turn.inputs.mode == FightMode.Arena && owner.participant.instanceId < 0
+            ? owner.participant.instanceId : owner.participant.ownedHeroId;
+
+        return turn.inputs.bonuses.TryGetValue(key, out var values)
             && values.TryGetValue((int)id, out int amount) ? amount : 0;
     }
 

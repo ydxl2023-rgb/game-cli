@@ -1,0 +1,825 @@
+{
+  "kind": "MW-042 developer isolation only",
+  "hashes": {
+    "client/Assets/Scripts/Systems/Battle/ArenaBattlePlayback.cs": "43c2651a942ae2cc9a4c16a9c197e5add5232ce6964e5f29ff3bf3a71efc739a",
+    "client/Assets/Scripts/Systems/Battle/ArenaBattleStatistics.cs": "6d8f13e6d2cb133c12be0b8391f935102955c612b1ac95b4bb0fdf99d482c3e0",
+    "client/Assets/Scripts/Systems/Battle/BattleLaneView.cs": "93bda8ae47e6791c26dc1a629df2ee20a0a6b10356ffff3c3a833b62d0b331df",
+    "client/Assets/Scripts/Systems/Battle/FightResolver.Arena.cs": "5c46f53e2b0d89d3f2aea35e1cd7fc1cbb97fe290e38d9e1a361867a4e2a6ec6",
+    "client/Assets/Scripts/Systems/Battle/FightResolver.Mechanics.cs": "290b548ab2569823891531cc0850bb9e9841e8a0ba89828e53867705d98f17c3",
+    "client/Assets/Scripts/Systems/Battle/FightRuleSnapshot.cs": "9798734721af5209007ad66d2563abfd8ff3994094049250612ac89fcab3d5a9",
+    "client/Assets/Scripts/Systems/Battle/FightReport.cs": "9aeec5d9d5faa43cb263f9204ecdb2c80d2ee89c2270424af2969be28cbccc10",
+    "client/Assets/Editor/ArenaBattleSetup.cs": "06f6dd937f980fcd784778117be6431776a9618afe0a40b9444fa014f165b80e",
+    "config/propFight.xlsx": "627fc2879aff2deaf7d77a493c0153ea7ded5b7d90e98c3f5fef5726b419c28d",
+    "client/Assets/Data/Scenes/FirstBattle/map_0.prefab": "32befdb8c59e45aff9058be2dc8034c6de8d6a1d01b7ab52da7ea132ffc5584d",
+    "client/Assets/Data/Jsons/Excels/FightModelConfig.bytes": "9a87e405f1077d7fd393fe2a9d104ea0b844ca6c95e5efe33ef6a74fbe3c8772",
+    "client/Assets/Data/Jsons/Excels/FightModelSkillConfig.bytes": "eec9f6cccac6c4a34247ae59ffaa60584bffd79f87d272ce0ab802466f55eaf1",
+    "client/Assets/Data/Jsons/Excels/FightPlayConfig.bytes": "4bc6f6bd3cf72f0eabc63d1eca5325142d895fa00c27d426e3c5420c2f166e80",
+    "client/Assets/Data/Jsons/Excels/FightProjectileConfig.bytes": "b0d34e9545c3868627dee5be61da7b850992e4a4cb789f697ab1bc3d8f626b2b",
+    "client/Assets/Data/Jsons/Excels/FightRuleConfig.bytes": "5baadbc0f881ff2fc512165bb469aeac498681eb0b4b428b45bfae74b9bd8336",
+    "client/Assets/Data/Jsons/Excels/ArenaRobotConfig.bytes": "f42a0a7c4b002229670a2244cfe0a8cffedffc5e7490a3e949c9ca2eccfd996c",
+    "client/Assets/Data/Jsons/Excels/ArenaRobotHeroConfig.bytes": "cdfd1d75743a83930834e033c5dbc0a35d731b071b1ddd5eda1358b7141b08bc",
+    "client/Assets/Data/Jsons/Excels/HeroSkillMapConfig.bytes": "1c7b54c332d528b757ccd4d26582fb6a027333e553f16bf7cff40b457f6fc903",
+    "client/Assets/Data/Jsons/Excels/ArenaAttributeConfig.bytes": "260c29ab8494faba7f7cbe9ccb7f2b5060592e7b9c8cb433176655db73c37d14",
+    "client/Assets/Data/Jsons/Excels/ArenaSettingConfig.bytes": "f94ddee0d2662ee2403074733940dee16c4623bd671b70319c825a05ca9c7f03",
+    "client/Library/GameCLI/ArenaSystem/battle/first-plan.json": "1072e61e6855b815aa063ade9425152dda8aa07d50228313c22166d8cabc169d",
+    "client/Library/GameCLI/ArenaSystem/battle/assets.json": "4eae642ad1765a044a2a509e110827940132ddfe6d9276782eb5e1a4d1f42308",
+    "client/Library/GameCLI/ArenaSystem/battle/effects-source.json": "ea3a88ac690b798ca22d7ee50436181fffbc2077ed1b71b8407de041849b7949",
+    "client/Library/GameCLI/ArenaSystem/battle/effects-imports.json": "4b4b73a4c245153629586265a8c65bacf60a8e629bd30950570046822719c6f4",
+    "client/Library/GameCLI/ArenaSystem/battle/isolated-run.txt": "9f8aae79a0b8239c76c3ee2e1ad36dbdff40b8f17a8bb65c37067d08b06a2812",
+    "client/Library/GameCLI/ArenaSystem/battle/spine/bounds.json": "0666936778d762b04061b538c050fd059ca61aa1405ddd90296ecc9f9e4658a2",
+    "client/Library/GameCLI/ArenaSystem/battle/check-spine.log": "a52d86389d89df570f91441ec989cee4d041ec67c247d57c4d3bf19a82d148ec",
+    "tools/arena-system/battle/check.py": "9158c423b48321474ec59dd16831c272f0c6b56ec47dd2cb8ac0f44d68a5b35a",
+    "tools/arena-system/battle/Test.cs": "c6692ba1fbe73d16c0a588ce8952b83d4e05cbb85bccc69b63e836ce25bc4908",
+    "tools/arena-system/battle/geometry.py": "fcb530a1ada2b8cb3593b756a555c17c213ed6380970be58bcc907d7e0119813",
+    "tools/arena-system/battle/prepare.py": "19e5e22a1f00df775e9660f4ea4958bee24f2dbdcf809fbfa2a69b74f8ace40e"
+  },
+  "run": {
+    "serial": 1053,
+    "wins": 363,
+    "losses": 690,
+    "actions": 34233,
+    "captures": 12,
+    "maxSize": 136072,
+    "mirrors": 159,
+    "models": 29,
+    "allBuffs": [
+      "skill/e_skill_aess_shengdun_1",
+      "skill/e_skill_aess_shengguanghudun_1",
+      "skill/e_skill_lr_chaoyuanbaotou_1",
+      "skill/e_skill_jan_baofengxue_beiji_1",
+      "skill/e_skill_monster_28_buff"
+    ],
+    "allPlays": [
+      20001,
+      30012,
+      2004902,
+      30015,
+      30017,
+      2002901,
+      2003101,
+      2002501,
+      2003901,
+      2004301,
+      2002801,
+      2004401,
+      2003301,
+      2004901,
+      30018,
+      2005002,
+      2005202,
+      2005302,
+      2005201,
+      2005301,
+      2004201,
+      2004702,
+      30014,
+      2003801,
+      2005102,
+      2004802,
+      2005101,
+      2004801,
+      2004701,
+      2003401,
+      2004602,
+      2002601,
+      30016,
+      2003201,
+      2004001,
+      2004502,
+      2002701,
+      2004501,
+      2003001,
+      2005001,
+      2004601,
+      2003701,
+      30013,
+      2003601,
+      2004101,
+      2003501
+    ]
+  },
+  "scene": {
+    "scene": "assets_data_scenes_common_21560e2ab855c3b77b1498d9249be8aa.bundle",
+    "sceneSha256": "5425447a5981636ab9f262b570902028f67c5806ead9b60469edd0b082824fa0",
+    "roots": {
+      "ArenaBattleScene": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "Camera": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": -10.0
+      },
+      "room": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 5.0
+      },
+      "team_0": {
+        "x": -0.699999988079071,
+        "y": 0.3499999940395355,
+        "z": 0.0
+      },
+      "team_1": {
+        "x": 0.699999988079071,
+        "y": 0.3499999940395355,
+        "z": 0.0
+      }
+    }
+  },
+  "models": [
+    {
+      "id": 125,
+      "skeleton": "Assets/Data/Scenes/Town/Spine/hero_20025/Skeleton.asset",
+      "pathID": "1477347314255525128",
+      "bundle": "assets_data_spines_hero_20025_183e173e400b2fe2663a36759d5e6714.bundle",
+      "bundleSha256": "0e1938a7278ded721b2a23f148dd6fbd5245d8de1f3a2c0eb83049c33ac18361",
+      "binarySha256": "6c91fc1fa99f93f4c8b221bad2d37b2cf380b2f2c9ca5852b8a0275c11d41ca6",
+      "meshHeight": 1.2832449460583688,
+      "textY": 1.399999976158142
+    },
+    {
+      "id": 126,
+      "skeleton": "Assets/Data/Scenes/Town/Spine/hero_20026/Skeleton.asset",
+      "pathID": "-605009974999063235",
+      "bundle": "assets_data_spines_hero_20026_ea16f4dc7e443dc0ec019004844f37bb.bundle",
+      "bundleSha256": "35e194b41c9210edf9f5f892610fac488e8ff9d94cb5eb1791bee5e4f237038a",
+      "binarySha256": "468498dec2fe539a330f7b3787ce48fe7a59b0848979e3ea17f57d7aca8ed0b2",
+      "meshHeight": 1.3276722,
+      "textY": 1.399999976158142
+    },
+    {
+      "id": 127,
+      "skeleton": "Assets/Data/Scenes/Town/Spine/hero_20027/Skeleton.asset",
+      "pathID": "-5745482197738705719",
+      "bundle": "assets_data_spines_hero_20027_60fba9186546b70e65c64fd0a98c5b00.bundle",
+      "bundleSha256": "94ab9c0b8d1f33fa699639bf973916f0e54924282462b3ffafdb7958495463e7",
+      "binarySha256": "3bba3728589e95d718fcdc6dcb099f390056e496604dfd3a5ef6fd27545e2e14",
+      "meshHeight": 1.2900971,
+      "textY": 1.399999976158142
+    },
+    {
+      "id": 128,
+      "skeleton": "Assets/Data/Scenes/Town/Spine/hero_20028/Skeleton.asset",
+      "pathID": "-6821287770073007514",
+      "bundle": "assets_data_spines_hero_20028_0f5d2a39a1f38db3560663adfd8f28b6.bundle",
+      "bundleSha256": "d7ff6289060392a6a24b9be6f3b61e77fb692c4a6fe18f6afe0b5d86988d8795",
+      "binarySha256": "00329a680601dce09e025476f869bc17de65d4b12baeaac3dce6d29e8c7c77ef",
+      "meshHeight": 1.3144051,
+      "textY": 1.399999976158142
+    },
+    {
+      "id": 129,
+      "skeleton": "Assets/Data/Scenes/Town/Spine/hero_20029/Skeleton.asset",
+      "pathID": "-4162844673472356716",
+      "bundle": "assets_data_spines_hero_20029_63257e0374b3c224da006ac877c26067.bundle",
+      "bundleSha256": "0b29607e09ea7246e7a099a0d8a367527a94f518cd301c5d05d34d8e235d04c3",
+      "binarySha256": "cab8e47e23fce8432b4cc4556c4188eea0637e162d2ab4001255e98441d94927",
+      "meshHeight": 1.3154848,
+      "textY": 1.399999976158142
+    },
+    {
+      "id": 130,
+      "skeleton": "Assets/Data/Scenes/Town/Spine/hero_20030/Skeleton.asset",
+      "pathID": "-4894903115923657527",
+      "bundle": "assets_data_spines_hero_20030_9efdc52ba32c121d9ba51ee8216e9646.bundle",
+      "bundleSha256": "f5aad05d5cf45cad62b54ef838ed5e92d82b18b8e3eb73c2fd6b43431c7c4425",
+      "binarySha256": "787f0865476a9e8d39aef2276f445059038b2d45d3830d4285783906d0eebebb",
+      "meshHeight": 1.2748822,
+      "textY": 1.399999976158142
+    },
+    {
+      "id": 131,
+      "skeleton": "Assets/Data/Scenes/Town/Spine/hero_20031/Skeleton.asset",
+      "pathID": "6367940536472664989",
+      "bundle": "assets_data_spines_hero_20031_ff8381d78bf6e0e8a783a52e13c71d3f.bundle",
+      "bundleSha256": "cd695be45169e39403c443bfca613b5a7b4467ea41f44403c30a0c709b68b872",
+      "binarySha256": "b435fc547852c4e5704f6565e4b1819c398d34e6b1d4446c9aaee0cf44ab7dab",
+      "meshHeight": 1.338448,
+      "textY": 1.399999976158142
+    },
+    {
+      "id": 132,
+      "skeleton": "Assets/Data/Scenes/FirstBattle/hero_20032/Skeleton.asset",
+      "pathID": "5740855957301021912",
+      "bundle": "assets_data_spines_hero_20032_3cffc5b388bfaf9bd59aef12c26fa5c5.bundle",
+      "bundleSha256": "77abd35029b14d9f7b9fd02c0e12c508064245417d573d42505e05e44f29dabe",
+      "binarySha256": "13fe129a2955d6616026cdc984fc610d231cd02a13e54ed11998c69a5cee79b7",
+      "meshHeight": 1.3360558,
+      "textY": 1.399999976158142
+    },
+    {
+      "id": 133,
+      "skeleton": "Assets/Data/Scenes/Town/Spine/hero_20033/Skeleton.asset",
+      "pathID": "4588093243440262747",
+      "bundle": "assets_data_spines_hero_20033_e62c3394df386aeb9a1ccfb008533dac.bundle",
+      "bundleSha256": "e93bc2d9ea98a3d54aba89f9a407e08fbfd71a5114c15fbf77ac1f4394d2021f",
+      "binarySha256": "02a50159855b503a237c4d1a1dc2ad55b60f63e4ad069835510bcfc713796210",
+      "meshHeight": 1.2238617,
+      "textY": 1.399999976158142
+    },
+    {
+      "id": 134,
+      "skeleton": "Assets/Data/Scenes/Town/Spine/hero_20034/Skeleton.asset",
+      "pathID": "7705525074226095739",
+      "bundle": "assets_data_spines_hero_20034_52d352c9db36f24f0c9299d7b2bd6c36.bundle",
+      "bundleSha256": "4882ac44acc67deb56cc5448bbc3f2cb1f8b43f7e8d78c4a69153f2f4319f9e2",
+      "binarySha256": "15a8c7ed606dea76ec685d002e9523ee886ff2a3b9917261438a8712e9d7d499",
+      "meshHeight": 1.2314513,
+      "textY": 1.399999976158142
+    },
+    {
+      "id": 135,
+      "skeleton": "Assets/Data/Scenes/FirstBattle/hero_20035/Skeleton.asset",
+      "pathID": "-784276388935967038",
+      "bundle": "assets_data_spines_hero_20035_d73ee9c6b6eff0b56a609419ca78b2a8.bundle",
+      "bundleSha256": "703e38a3968b73433507c51f6c8b9d6d035bff3408fdd75106ede8ae8d3ef9d8",
+      "binarySha256": "8c4d56288e8a843f363fa9e1474bab23a2a911483168927eb98dbcffc6680a1c",
+      "meshHeight": 1.328955,
+      "textY": 1.399999976158142
+    },
+    {
+      "id": 136,
+      "skeleton": "Assets/Data/Scenes/Town/Spine/hero_20036/Skeleton.asset",
+      "pathID": "2785825342053694267",
+      "bundle": "assets_data_spines_hero_20036_d5473c19c2b690bd50a66d25caba78da.bundle",
+      "bundleSha256": "616df42fed0527f8f340b62e585b5dbd5023219814bb5e14f71ea7e3f88aa976",
+      "binarySha256": "ebaf7841a4c6c39b997544dcd0bbb709f06a7e075511cd7ecd6576dc86081b6b",
+      "meshHeight": 1.2539654,
+      "textY": 1.399999976158142
+    },
+    {
+      "id": 137,
+      "skeleton": "Assets/Data/Scenes/FirstBattle/hero_20037/Skeleton.asset",
+      "pathID": "-30599817631387381",
+      "bundle": "assets_data_spines_hero_20037_2b4ad15b8ec49b88557f8e0421494634.bundle",
+      "bundleSha256": "8363a2cf272e25cfa599c188cd09ea04fc9bf0596714cda96c5e772536bf9968",
+      "binarySha256": "a7718f02844615f9ad94a1054dc341c6308b579b9d4e68f977a5dd642710adab",
+      "meshHeight": 1.1235003,
+      "textY": 1.399999976158142
+    },
+    {
+      "id": 138,
+      "skeleton": "Assets/Data/Scenes/FirstBattle/hero_20038/Skeleton.asset",
+      "pathID": "6854301170700366116",
+      "bundle": "assets_data_spines_hero_20038_1897c4257fc875742a7deb14615bd037.bundle",
+      "bundleSha256": "08367577142682d8f5cf69af43e813a1a883b9dd97d697e282a63fb0ad64817c",
+      "binarySha256": "983df530486b103f75e046e3301ab734670fbdd4a8f5a3833f6a69ee4587b2ee",
+      "meshHeight": 1.146225,
+      "textY": 1.399999976158142
+    },
+    {
+      "id": 139,
+      "skeleton": "Assets/Data/Scenes/Town/Spine/hero_20039/Skeleton.asset",
+      "pathID": "-2803186667905289137",
+      "bundle": "assets_data_spines_hero_20039_9d81f54741db2f607f4e2cf2196c5299.bundle",
+      "bundleSha256": "80a195da94791709b4122eb1fa1eb21d235c40fb9332c1117cd9f4bfc3acab20",
+      "binarySha256": "2afaa147b36926a9c212cca63502da07a6223e5d95a48aa6190b876dc81f385d",
+      "meshHeight": 1.1567117,
+      "textY": 1.399999976158142
+    },
+    {
+      "id": 140,
+      "skeleton": "Assets/Data/Scenes/Town/Spine/hero_20040/Skeleton.asset",
+      "pathID": "5505832442274335447",
+      "bundle": "assets_data_spines_hero_20040_d672b72a0dbd975a001fcdb5f12caf35.bundle",
+      "bundleSha256": "0a6dab287435fd48982f09649a9952f7c4a5de0ad318492bda5abf6f2decd885",
+      "binarySha256": "9db35bd199a3dd7cbdb5266f728b2a0577dbf27ea085f41c71956d0d34af5b9f",
+      "meshHeight": 1.2873585,
+      "textY": 1.399999976158142
+    },
+    {
+      "id": 141,
+      "skeleton": "Assets/Data/Scenes/FirstBattle/hero_20041/Skeleton.asset",
+      "pathID": "-734941775223762119",
+      "bundle": "assets_data_spines_hero_20041_fb7e375893207bf08f2993d6ba0ced53.bundle",
+      "bundleSha256": "198c79341b6e950c244d2fe1620a2234ddc030b35d3235ab0adf0d216bd0c784",
+      "binarySha256": "a43e9b465bc8e565b3dc7381ac8d92b02b30399e73e0663811e11c05583a3369",
+      "meshHeight": 1.3407416,
+      "textY": 1.399999976158142
+    },
+    {
+      "id": 142,
+      "skeleton": "Assets/Data/Scenes/Town/Spine/hero_20042/Skeleton.asset",
+      "pathID": "761547499298868667",
+      "bundle": "assets_data_spines_hero_20042_2edfaa6cb021f1dd1f46da580872ecc7.bundle",
+      "bundleSha256": "497d8bc64f2d9efb119e7ee2616c0b7ed8602ab7320a8e110497426562c9c5d1",
+      "binarySha256": "fa366c2f1d39604f825ad876a2c21a1eb346d3ece4181abd77c16cc0a8708e8f",
+      "meshHeight": 1.2266836,
+      "textY": 1.399999976158142
+    },
+    {
+      "id": 143,
+      "skeleton": "Assets/Data/Scenes/Town/Spine/hero_20043/Skeleton.asset",
+      "pathID": "-8694192695658000223",
+      "bundle": "assets_data_spines_hero_20043_64a74f239d60bc2090956f0608e32715.bundle",
+      "bundleSha256": "6e26d5bf486633fdeed4ff9947ddae7d98c420365f1bc13c384de13310aa7758",
+      "binarySha256": "69554a35872e10905df54d2b67b7cc79c3f43d8a7166029c6445b7d365cbe2df",
+      "meshHeight": 1.1670485,
+      "textY": 1.399999976158142
+    },
+    {
+      "id": 144,
+      "skeleton": "Assets/Data/Scenes/Town/Spine/hero_20044/Skeleton.asset",
+      "pathID": "3278220459093495869",
+      "bundle": "assets_data_spines_hero_20044_1f0fd1f2fbab8dc52506336babade8e9.bundle",
+      "bundleSha256": "2883ab1fb767dc0bf02fe7d80fc9c612e4c9cb30cf14a2018c2862f66d515ad5",
+      "binarySha256": "7cc45f5ae3ad8564197ab56615dd90d8f699ea875752805188f022eda39f0356",
+      "meshHeight": 1.1132612,
+      "textY": 1.399999976158142
+    },
+    {
+      "id": 145,
+      "skeleton": "Assets/Data/Scenes/FirstBattle/hero_20045/Skeleton.asset",
+      "pathID": "-8997506161477219113",
+      "bundle": "assets_data_spines_hero_20045_101683fd518f756324123acb32e813c5.bundle",
+      "bundleSha256": "010dd853c7969f35722ea9d6c2701196b15e5b873e301a6eda86b8a876e5bfb5",
+      "binarySha256": "5dd118cdfb3c468cf1e92d7ab5b484ce7c7fa02da2ff42838341be827ff54707",
+      "meshHeight": 1.2461455,
+      "textY": 1.399999976158142
+    },
+    {
+      "id": 146,
+      "skeleton": "Assets/Data/Scenes/FirstBattle/hero_20046/Skeleton.asset",
+      "pathID": "1633460457135551328",
+      "bundle": "assets_data_spines_hero_20046_551176c6e29e24816a8ac5b6f809ce97.bundle",
+      "bundleSha256": "10aa5497cbe5c435a0e2afe6fd0caaca180154732b7936eb3633bd5e3ea7e977",
+      "binarySha256": "d2e7929a112150e93efe977738b2d0327c43f87b172590e2ab5f32012b8ae379",
+      "meshHeight": 1.408413,
+      "textY": 1.399999976158142
+    },
+    {
+      "id": 147,
+      "skeleton": "Assets/Data/Scenes/Town/Spine/hero_20047/Skeleton.asset",
+      "pathID": "4388405531673975271",
+      "bundle": "assets_data_spines_hero_20047_124f18d2deb32bf953e5d4d6feb03fa7.bundle",
+      "bundleSha256": "8536b345184411e3dfab3b3e59d9242bc4b5ab764479c01a6dd5bc52fdbda2a8",
+      "binarySha256": "fb4e812372e4d062ccde9943f6bc9da024b8103ffcef3162cb37caa89f08675e",
+      "meshHeight": 1.1906945,
+      "textY": 1.399999976158142
+    },
+    {
+      "id": 148,
+      "skeleton": "Assets/Data/Scenes/Town/Spine/hero_20048/Skeleton.asset",
+      "pathID": "2037618079852791759",
+      "bundle": "assets_data_spines_hero_20048_57ea3c5ed23765831629e180168123a0.bundle",
+      "bundleSha256": "a818aa9f7b71001f5a364170eff2c8fd2c99a9eccd90910068bf821df00dde9b",
+      "binarySha256": "5624e084abea914e098b80619b20398297f1b4193c9aa1dcb26ed81bd5770bce",
+      "meshHeight": 1.7652977,
+      "textY": 1.399999976158142
+    },
+    {
+      "id": 149,
+      "skeleton": "Assets/Data/Scenes/FirstBattle/hero_20049/Skeleton.asset",
+      "pathID": "-1899776093757147963",
+      "bundle": "assets_data_spines_hero_20049_b8a65faa5719cb83846e0b3cc8328a65.bundle",
+      "bundleSha256": "47e19e6ce64ff665f11e9573d46f4bb50e38d73fbb664f0aeba495199704f1cc",
+      "binarySha256": "691a80e0037077b77803d2b3fedcb0a6067123400f0119be202231d2549de80f",
+      "meshHeight": 1.1309623,
+      "textY": 1.399999976158142
+    },
+    {
+      "id": 150,
+      "skeleton": "Assets/Data/Scenes/FirstBattle/hero_20050/Skeleton.asset",
+      "pathID": "2539135530069167816",
+      "bundle": "assets_data_spines_hero_20050_07cc9d889618e4a26ea8c186e4ca6429.bundle",
+      "bundleSha256": "eb66a901fca3f6b387a13ac7ff15b2c336bf21119ba36aadbc95e145a5e3fa26",
+      "binarySha256": "dd890c8feca24a43df011af3af96e95408c07b5b2a808be4c73f270370e73ab9",
+      "meshHeight": 1.3915582,
+      "textY": 1.399999976158142
+    },
+    {
+      "id": 151,
+      "skeleton": "Assets/Data/Scenes/FirstBattle/hero_20051/Skeleton.asset",
+      "pathID": "4284520971279180329",
+      "bundle": "assets_data_spines_hero_20051_6c096801ae51aa3cbb31b33e3f24e773.bundle",
+      "bundleSha256": "213214412bbb3ea2404ed776bff04d06a201b46272cfaf63439bc45ebb805d92",
+      "binarySha256": "b0438053f483eae9de35c0000fb4f9799dc2772079cff3c14e45b9111896f35c",
+      "meshHeight": 1.4231994,
+      "textY": 1.399999976158142
+    },
+    {
+      "id": 152,
+      "skeleton": "Assets/Data/Scenes/FirstBattle/hero_20052/Skeleton.asset",
+      "pathID": "5518014571215607224",
+      "bundle": "assets_data_spines_hero_20052_8d520b1ed9d00c0662d0a186852fcdcd.bundle",
+      "bundleSha256": "9f62324b5e1548013c0c59f85ca7204bbe1b8d662c231cdd7975c2cba9963625",
+      "binarySha256": "14ac4f1e82e180eadf780cfffd2636b4f93591bfae1edb9b696871c7cb93dcf5",
+      "meshHeight": 1.4287238,
+      "textY": 1.399999976158142
+    },
+    {
+      "id": 153,
+      "skeleton": "Assets/Data/Scenes/FirstBattle/hero_20053/Skeleton.asset",
+      "pathID": "701548407696249171",
+      "bundle": "assets_data_spines_hero_20053_135e290c8db54c8527bed4ef7122e40f.bundle",
+      "bundleSha256": "468fc51ba40fee835c579ae6773fee6f064e0510d10396f33dbeff28ae963d3e",
+      "binarySha256": "3593b4107d7c172ac851ebe0d11a95be8cd95b94645b8ea1279e00c6adc91294",
+      "meshHeight": 1.2694968,
+      "textY": 1.399999976158142
+    }
+  ],
+  "paths": {
+    "skill/e_skill_fs_pugong_zidan_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_fs_pugong_zidan_1.prefab",
+    "skill/e_skill_se_shandianlian_beiji_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_se_shandianlian_beiji_1.prefab",
+    "ef_yx_1_attack_hit": "Assets/Data/Scenes/FirstBattle/Effects/ef_yx_1_attack_hit.prefab",
+    "skill/e_skill_wsr_zhiliao_shifa_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_wsr_zhiliao_shifa_1.prefab",
+    "skill/e_skill_ms_pugong_mingzhong_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_ms_pugong_mingzhong_1.prefab",
+    "skill/e_skill_mfla_guangyu_mingzhong_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_mfla_guangyu_mingzhong_1.prefab",
+    "skill/e_skill_fs_duxi_zidan_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_fs_duxi_zidan_1.prefab",
+    "skill/e_skill_lr_pugong_kaihuo_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_lr_pugong_kaihuo_1.prefab",
+    "skill/e_skill_dz_pugong_shifang_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_dz_pugong_shifang_1.prefab",
+    "skill/e_skill_dz_pugong_mingzhong_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_dz_pugong_mingzhong_1.prefab",
+    "skill/e_skill_fs_aoshu_mingzhong_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_fs_aoshu_mingzhong_1.prefab",
+    "skill/e_skill_aess_shengchui_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_aess_shengchui_1.prefab",
+    "skill/e_skill_jan_bingzhui_mingzhong_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_jan_bingzhui_mingzhong_1.prefab",
+    "skill/e_skill_xh_jianyu_shifa_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_xh_jianyu_shifa_1.prefab",
+    "skill/e_skill_fs_duxi_mingzhong_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_fs_duxi_mingzhong_1.prefab",
+    "skill/e_skill_mfla_guangyu_shifa_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_mfla_guangyu_shifa_1.prefab",
+    "skill/e_skill_se_shandianlian_shifa_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_se_shandianlian_shifa_1.prefab",
+    "skill/e_skill_xt_zhanzhenjianta_shifa_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_xt_zhanzhenjianta_shifa_1.prefab",
+    "skill/e_skill_mfla_pugong_mingzhong_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_mfla_pugong_mingzhong_1.prefab",
+    "skill/e_skill_mfla_pugong_feixing_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_mfla_pugong_feixing_1.prefab",
+    "skill/e_skill_se_shandianlian_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_se_shandianlian_1.prefab",
+    "skill/e_skill_jan_bingzhui_zidan_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_jan_bingzhui_zidan_1.prefab",
+    "skill/e_skill_fs_aoshu_zidan_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_fs_aoshu_zidan_1.prefab",
+    "skill/e_skill_xh_pugong_mingzhong_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_xh_pugong_mingzhong_1.prefab",
+    "skill/e_skill_lr_huoqiang_kaihuo_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_lr_huoqiang_kaihuo_1.prefab",
+    "skill/e_skill_jan_baofengxue_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_jan_baofengxue_1.prefab",
+    "ef_yx_1_attack": "Assets/Data/Scenes/FirstBattle/Effects/ef_yx_1_attack.prefab",
+    "skill/e_skill_ms_shengguangshu_shifa_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_ms_shengguangshu_shifa_1.prefab",
+    "skill/e_skill_lr_pugong_mingzhong_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_lr_pugong_mingzhong_1.prefab",
+    "skill/e_skill_xh_jianyu_mingzhong_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_xh_jianyu_mingzhong_1.prefab",
+    "skill/e_skill_fs_huoxipugong_fashe_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_fs_huoxipugong_fashe_1.prefab",
+    "skill/e_skill_lr_huoqiang_zidan_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_lr_huoqiang_zidan_1.prefab",
+    "skill/e_skill_fs_pugong_mingzhong_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_fs_pugong_mingzhong_1.prefab",
+    "skill/e_skill_fs_pugong_fashe_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_fs_pugong_fashe_1.prefab",
+    "skill/e_skill_lr_huoqiang_mingzhong_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_lr_huoqiang_mingzhong_1.prefab",
+    "skill/e_skill_ms_pugong_zidan_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_ms_pugong_zidan_1.prefab",
+    "skill/e_skill_fs_huoxipugong_zidan_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_fs_huoxipugong_zidan_1.prefab",
+    "skill/e_skill_qxz_shanxiandaji_shifa_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_qxz_shanxiandaji_shifa_1.prefab",
+    "skill/e_skill_js_fenshen_mingzhong_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_js_fenshen_mingzhong_1.prefab",
+    "skill/e_skill_ms_shengguangshu_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_ms_shengguangshu_1.prefab",
+    "skill/e_skill_fs_huoxipugong_mingzhong_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_fs_huoxipugong_mingzhong_1.prefab",
+    "skill/e_skill_lr_pugong_zidan_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_lr_pugong_zidan_1.prefab",
+    "skill/e_skill_xh_pugong_feixing_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_xh_pugong_feixing_1.prefab",
+    "skill/e_skill_js_fenshen_shifa_1": "Assets/Data/Widgets/Battle/RecoveredSkills/e_skill_js_fenshen_shifa_1.prefab"
+  },
+  "plays": [
+    {
+      "id": 20001,
+      "casts": [
+        "ef_yx_1_attack"
+      ],
+      "hit": "ef_yx_1_attack_hit",
+      "bullet": null
+    },
+    {
+      "id": 30012,
+      "casts": [
+        "skill/e_skill_dz_pugong_shifang_1"
+      ],
+      "hit": "skill/e_skill_dz_pugong_mingzhong_1",
+      "bullet": null
+    },
+    {
+      "id": 30013,
+      "casts": [
+        "skill/e_skill_fs_pugong_fashe_1"
+      ],
+      "hit": "skill/e_skill_fs_pugong_mingzhong_1",
+      "bullet": "skill/e_skill_fs_pugong_zidan_1"
+    },
+    {
+      "id": 30014,
+      "casts": [
+        "skill/e_skill_fs_huoxipugong_fashe_1"
+      ],
+      "hit": "skill/e_skill_fs_huoxipugong_mingzhong_1",
+      "bullet": "skill/e_skill_fs_huoxipugong_zidan_1"
+    },
+    {
+      "id": 30015,
+      "casts": [],
+      "hit": "skill/e_skill_fs_aoshu_mingzhong_1",
+      "bullet": "skill/e_skill_fs_aoshu_zidan_1"
+    },
+    {
+      "id": 30016,
+      "casts": [],
+      "hit": "skill/e_skill_fs_duxi_mingzhong_1",
+      "bullet": "skill/e_skill_fs_duxi_zidan_1"
+    },
+    {
+      "id": 30017,
+      "casts": [],
+      "hit": "skill/e_skill_ms_pugong_mingzhong_1",
+      "bullet": "skill/e_skill_ms_pugong_zidan_1"
+    },
+    {
+      "id": 30018,
+      "casts": [
+        "skill/e_skill_lr_huoqiang_kaihuo_1"
+      ],
+      "hit": "skill/e_skill_lr_huoqiang_mingzhong_1",
+      "bullet": "skill/e_skill_lr_huoqiang_zidan_1"
+    },
+    {
+      "id": 2002501,
+      "casts": [
+        "ef_yx_1_attack"
+      ],
+      "hit": "ef_yx_1_attack_hit",
+      "bullet": null
+    },
+    {
+      "id": 2002601,
+      "casts": [
+        "ef_yx_1_attack"
+      ],
+      "hit": "ef_yx_1_attack_hit",
+      "bullet": null
+    },
+    {
+      "id": 2002701,
+      "casts": [],
+      "hit": null,
+      "bullet": null
+    },
+    {
+      "id": 2002801,
+      "casts": [
+        "ef_yx_1_attack"
+      ],
+      "hit": "ef_yx_1_attack_hit",
+      "bullet": null
+    },
+    {
+      "id": 2002901,
+      "casts": [
+        "skill/e_skill_qxz_shanxiandaji_shifa_1"
+      ],
+      "hit": null,
+      "bullet": null
+    },
+    {
+      "id": 2003001,
+      "casts": [
+        "skill/e_skill_dz_pugong_shifang_1"
+      ],
+      "hit": "skill/e_skill_dz_pugong_mingzhong_1",
+      "bullet": null
+    },
+    {
+      "id": 2003101,
+      "casts": [
+        "skill/e_skill_dz_pugong_shifang_1"
+      ],
+      "hit": "skill/e_skill_dz_pugong_mingzhong_1",
+      "bullet": null
+    },
+    {
+      "id": 2003201,
+      "casts": [
+        "skill/e_skill_dz_pugong_shifang_1",
+        "skill/e_skill_dz_pugong_shifang_1"
+      ],
+      "hit": "skill/e_skill_dz_pugong_mingzhong_1",
+      "bullet": null
+    },
+    {
+      "id": 2003301,
+      "casts": [
+        "skill/e_skill_lr_huoqiang_kaihuo_1"
+      ],
+      "hit": "skill/e_skill_lr_huoqiang_mingzhong_1",
+      "bullet": "skill/e_skill_lr_huoqiang_zidan_1"
+    },
+    {
+      "id": 2003401,
+      "casts": [
+        "skill/e_skill_lr_huoqiang_kaihuo_1"
+      ],
+      "hit": "skill/e_skill_lr_huoqiang_mingzhong_1",
+      "bullet": "skill/e_skill_lr_huoqiang_zidan_1"
+    },
+    {
+      "id": 2003501,
+      "casts": [
+        "skill/e_skill_lr_huoqiang_kaihuo_1"
+      ],
+      "hit": "skill/e_skill_lr_huoqiang_mingzhong_1",
+      "bullet": "skill/e_skill_lr_huoqiang_zidan_1"
+    },
+    {
+      "id": 2003601,
+      "casts": [
+        "skill/e_skill_lr_huoqiang_kaihuo_1"
+      ],
+      "hit": "skill/e_skill_lr_huoqiang_mingzhong_1",
+      "bullet": "skill/e_skill_lr_huoqiang_zidan_1"
+    },
+    {
+      "id": 2003701,
+      "casts": [
+        "skill/e_skill_fs_pugong_fashe_1"
+      ],
+      "hit": "skill/e_skill_fs_pugong_mingzhong_1",
+      "bullet": "skill/e_skill_fs_pugong_zidan_1"
+    },
+    {
+      "id": 2003801,
+      "casts": [
+        "skill/e_skill_fs_huoxipugong_fashe_1"
+      ],
+      "hit": "skill/e_skill_fs_pugong_mingzhong_1",
+      "bullet": "skill/e_skill_fs_huoxipugong_zidan_1"
+    },
+    {
+      "id": 2003901,
+      "casts": [],
+      "hit": "skill/e_skill_fs_aoshu_mingzhong_1",
+      "bullet": "skill/e_skill_fs_aoshu_zidan_1"
+    },
+    {
+      "id": 2004001,
+      "casts": [],
+      "hit": "skill/e_skill_fs_duxi_mingzhong_1",
+      "bullet": "skill/e_skill_fs_duxi_zidan_1"
+    },
+    {
+      "id": 2004101,
+      "casts": [
+        "skill/e_skill_ms_shengguangshu_shifa_1"
+      ],
+      "hit": "skill/e_skill_ms_shengguangshu_1",
+      "bullet": null
+    },
+    {
+      "id": 2004201,
+      "casts": [
+        "skill/e_skill_ms_shengguangshu_shifa_1"
+      ],
+      "hit": "skill/e_skill_ms_shengguangshu_1",
+      "bullet": null
+    },
+    {
+      "id": 2004301,
+      "casts": [
+        "skill/e_skill_ms_shengguangshu_shifa_1"
+      ],
+      "hit": "skill/e_skill_ms_shengguangshu_1",
+      "bullet": null
+    },
+    {
+      "id": 2004401,
+      "casts": [
+        "skill/e_skill_ms_shengguangshu_shifa_1"
+      ],
+      "hit": "skill/e_skill_ms_shengguangshu_1",
+      "bullet": null
+    },
+    {
+      "id": 2004501,
+      "casts": [],
+      "hit": null,
+      "bullet": null
+    },
+    {
+      "id": 2004502,
+      "casts": [],
+      "hit": "skill/e_skill_aess_shengchui_1",
+      "bullet": null
+    },
+    {
+      "id": 2004601,
+      "casts": [],
+      "hit": null,
+      "bullet": "skill/e_skill_jan_baofengxue_1"
+    },
+    {
+      "id": 2004602,
+      "casts": [],
+      "hit": "skill/e_skill_jan_bingzhui_mingzhong_1",
+      "bullet": "skill/e_skill_jan_bingzhui_zidan_1"
+    },
+    {
+      "id": 2004701,
+      "casts": [
+        "skill/e_skill_lr_pugong_kaihuo_1"
+      ],
+      "hit": "skill/e_skill_lr_pugong_mingzhong_1",
+      "bullet": "skill/e_skill_lr_pugong_zidan_1"
+    },
+    {
+      "id": 2004702,
+      "casts": [
+        "skill/e_skill_lr_huoqiang_kaihuo_1"
+      ],
+      "hit": "skill/e_skill_lr_huoqiang_mingzhong_1",
+      "bullet": "skill/e_skill_lr_huoqiang_zidan_1"
+    },
+    {
+      "id": 2004801,
+      "casts": [
+        "skill/e_skill_wsr_zhiliao_shifa_1"
+      ],
+      "hit": "skill/e_skill_ms_shengguangshu_1",
+      "bullet": null
+    },
+    {
+      "id": 2004802,
+      "casts": [
+        "ef_yx_1_attack"
+      ],
+      "hit": "ef_yx_1_attack_hit",
+      "bullet": null
+    },
+    {
+      "id": 2004901,
+      "casts": [
+        "skill/e_skill_xh_jianyu_shifa_1"
+      ],
+      "hit": null,
+      "bullet": "skill/e_skill_xh_jianyu_mingzhong_1"
+    },
+    {
+      "id": 2004902,
+      "casts": [],
+      "hit": "skill/e_skill_xh_pugong_mingzhong_1",
+      "bullet": "skill/e_skill_xh_pugong_feixing_1"
+    },
+    {
+      "id": 2005001,
+      "casts": [
+        "skill/e_skill_mfla_guangyu_shifa_1"
+      ],
+      "hit": "skill/e_skill_mfla_guangyu_mingzhong_1",
+      "bullet": null
+    },
+    {
+      "id": 2005002,
+      "casts": [],
+      "hit": "skill/e_skill_mfla_pugong_mingzhong_1",
+      "bullet": "skill/e_skill_mfla_pugong_feixing_1"
+    },
+    {
+      "id": 2005101,
+      "casts": [
+        "skill/e_skill_xt_zhanzhenjianta_shifa_1"
+      ],
+      "hit": "skill/e_skill_xt_zhanzhenjianta_shifa_1",
+      "bullet": null
+    },
+    {
+      "id": 2005102,
+      "casts": [
+        "ef_yx_1_attack"
+      ],
+      "hit": "ef_yx_1_attack_hit",
+      "bullet": null
+    },
+    {
+      "id": 2005103,
+      "casts": [
+        "skill/e_skill_ms_shengguangshu_shifa_1"
+      ],
+      "hit": null,
+      "bullet": null
+    },
+    {
+      "id": 2005201,
+      "casts": [
+        "skill/e_skill_js_fenshen_shifa_1"
+      ],
+      "hit": "skill/e_skill_js_fenshen_mingzhong_1",
+      "bullet": null
+    },
+    {
+      "id": 2005202,
+      "casts": [
+        "ef_yx_1_attack"
+      ],
+      "hit": "ef_yx_1_attack_hit",
+      "bullet": null
+    },
+    {
+      "id": 2005301,
+      "casts": [
+        "skill/e_skill_se_shandianlian_shifa_1"
+      ],
+      "hit": "skill/e_skill_se_shandianlian_beiji_1",
+      "bullet": "skill/e_skill_se_shandianlian_1"
+    },
+    {
+      "id": 2005302,
+      "casts": [
+        "ef_yx_1_attack"
+      ],
+      "hit": "ef_yx_1_attack_hit",
+      "bullet": null
+    }
+  ]
+}

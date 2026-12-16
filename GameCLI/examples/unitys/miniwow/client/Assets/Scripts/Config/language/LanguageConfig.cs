@@ -42,6 +42,56 @@ namespace Config
     public sealed partial class Excel
     {
         /// <summary>
+        /// LG-ArenaRobotConfig-ArenaRobot-1-Name-3-1-0
+        /// 竞技场守卫
+        /// </summary>
+        public const int LGArenaRobotName310 = 1477020811;
+        /// <summary>
+        /// LG-ArenaItemConfig-ArenaItem-70001-Name-3-1-0
+        /// 金币
+        /// </summary>
+        public const int LGArenaItemName310 = 1724988236;
+        /// <summary>
+        /// LG-ArenaItemConfig-ArenaItem-70008-Name-4-1-0
+        /// 永恒晶钻
+        /// </summary>
+        public const int LGArenaItemName410 = 1259093480;
+        /// <summary>
+        /// LG-ArenaItemConfig-ArenaItem-70041-Name-5-1-0
+        /// 决斗凭证
+        /// </summary>
+        public const int LGArenaItemName510 = 45863938;
+        /// <summary>
+        /// LG-ArenaItemConfig-ArenaItem-70042-Name-6-1-0
+        /// 竞技代币
+        /// </summary>
+        public const int LGArenaItemName610 = 595931536;
+        /// <summary>
+        /// LG-ArenaItemConfig-ArenaItem-81001-Name-7-1-0
+        /// 狮鹫哨
+        /// </summary>
+        public const int LGArenaItemName710 = 1197805632;
+        /// <summary>
+        /// LG-ArenaItemConfig-ArenaItem-83008-Name-8-1-0
+        /// 副本号角
+        /// </summary>
+        public const int LGArenaItemName810 = 798418170;
+        /// <summary>
+        /// LG-ArenaItemConfig-ArenaItem-190002-Name-9-1-0
+        /// 史诗共鸣石
+        /// </summary>
+        public const int LGArenaItemName910 = 375226206;
+        /// <summary>
+        /// LG-ArenaItemConfig-ArenaItem-190003-Name-10-1-0
+        /// 稀有共鸣石
+        /// </summary>
+        public const int LGArenaItemName1010 = 1707512595;
+        /// <summary>
+        /// LG-ArenaItemConfig-ArenaItem-190004-Name-11-1-0
+        /// 藏品卷轴
+        /// </summary>
+        public const int LGArenaItemName1110 = 1113289733;
+        /// <summary>
         /// LG-CommonTextConfig-CommonText-10001-Context-3-2-0
         /// 该入口尚未解锁
         /// </summary>
@@ -335,11 +385,6 @@ namespace Config
         /// 医院
         /// </summary>
         public const int LGCommonTextContext6220 = 898224172;
-        /// <summary>
-        /// LG-CommonTextConfig-CommonText-240002-Context-64-2-0
-        /// 金币
-        /// </summary>
-        public const int LGCommonTextContext6420 = 865851244;
         /// <summary>
         /// LG-CommonTextConfig-CommonText-240003-Context-65-2-0
         /// 英雄们常用的货币
@@ -2418,11 +2463,6 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext59220 = 716505044;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-262002-Context-594-2-0
-        /// 狮鹫哨
-        /// </summary>
-        public const int LGCommonTextContext59420 = 1970302732;
-        /// <summary>
         /// LG-CommonTextConfig-CommonText-16066004-Context-596-2-0
         /// 本次招募未能完成，请确认当前招募状态后重试。
         /// </summary>
@@ -2533,11 +2573,6 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext62120 = 2114284225;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-16066014-Context-623-2-0
-        /// 副本号角
-        /// </summary>
-        public const int LGCommonTextContext62320 = 2025511417;
-        /// <summary>
         /// LG-CommonTextConfig-CommonText-16066015-Context-624-2-0
         /// 在探索地图中的副本玩法中使用，用于发起副本集结时消耗
         /// </summary>
@@ -2547,11 +2582,6 @@ namespace Config
         /// 别灰心。营火还小，留不住太多人。等斯坦恩村重新站稳脚跟，会有更多人愿意为它拔剑。
         /// </summary>
         public const int LGCommonTextContext62620 = 149823255;
-        /// <summary>
-        /// LG-CommonTextConfig-CommonText-240016-Context-627-2-0
-        /// 永恒晶钻
-        /// </summary>
-        public const int LGCommonTextContext62720 = 1628363822;
         /// <summary>
         /// LG-CommonTextConfig-CommonText-240017-Context-628-2-0
         /// 萃取永恒之井最纯净的奥术能量凝结而成，稀有资源
@@ -8347,11 +8377,6 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext264320 = 670015782;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-92131049-Context-2682-2-0
-        /// 藏品卷轴
-        /// </summary>
-        public const int LGCommonTextContext268220 = 2108956279;
-        /// <summary>
         /// LG-CommonTextConfig-CommonText-92131050-Context-2683-2-0
         /// 用于在藏品寻宝中搜寻藏品时消耗。
         /// </summary>
@@ -9727,20 +9752,10 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext349720 = 1797723325;
         /// <summary>
-        /// LG-CommonTextConfig-CommonText-18240082-Context-3498-2-0
-        /// 决斗凭证
-        /// </summary>
-        public const int LGCommonTextContext349820 = 1472363371;
-        /// <summary>
         /// LG-CommonTextConfig-CommonText-18240083-Context-3499-2-0
         /// 决斗凭证，用于挑战用
         /// </summary>
         public const int LGCommonTextContext349920 = 1706348553;
-        /// <summary>
-        /// LG-CommonTextConfig-CommonText-18240084-Context-3500-2-0
-        /// 竞技代币
-        /// </summary>
-        public const int LGCommonTextContext350020 = 1175026967;
         /// <summary>
         /// LG-CommonTextConfig-CommonText-18240085-Context-3501-2-0
         /// 竞技代币，可在竞技商店中购买道具
@@ -9766,11 +9781,6 @@ namespace Config
         /// 打造20级紫品图纸装备的通用材料，深渊魔物凝聚的邪能核心，散发着浓郁的黑暗能量，需击败深渊魔物才能获取。
         /// </summary>
         public const int LGCommonTextContext350520 = 247391614;
-        /// <summary>
-        /// LG-CommonTextConfig-CommonText-18480006-Context-3506-2-0
-        /// 稀有共鸣石
-        /// </summary>
-        public const int LGCommonTextContext350620 = 1483351965;
         /// <summary>
         /// LG-CommonTextConfig-CommonText-18480007-Context-3507-2-0
         /// 可以消耗能量引起藏品共鸣，提升藏品属性
@@ -10201,6 +10211,163 @@ namespace Config
         /// 英雄正在治疗，稍后会自动前往
         /// </summary>
         public const int LGCommonTextContext361520 = 1300820000;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18500002-Context-3617-2-0
+        /// 试炼
+        /// </summary>
+        public const int LGCommonTextContext361720 = 1745281617;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18500003-Context-3618-2-0
+        /// 完成章节任务15-1
+        /// </summary>
+        public const int LGCommonTextContext361820 = 1175270613;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18500004-Context-3619-2-0
+        /// 未上榜
+        /// </summary>
+        public const int LGCommonTextContext361920 = 97564617;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18500005-Context-3620-2-0
+        /// 我的排名: {0}
+        /// </summary>
+        public const int LGCommonTextContext362020 = 338084456;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18500006-Context-3621-2-0
+        /// 排名:{0}名   {1}
+        /// </summary>
+        public const int LGCommonTextContext362120 = 502205228;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18500007-Context-3622-2-0
+        /// 胜利+{0}
+        /// </summary>
+        public const int LGCommonTextContext362220 = 217058072;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18500008-Context-3623-2-0
+        /// 机器人无法查看
+        /// </summary>
+        public const int LGCommonTextContext362320 = 1100327116;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18500009-Context-3624-2-0
+        /// 挑战次数不足
+        /// </summary>
+        public const int LGCommonTextContext362420 = 1449131984;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18500010-Context-3625-2-0
+        /// 次数已满
+        /// </summary>
+        public const int LGCommonTextContext362520 = 268644613;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18500011-Context-3626-2-0
+        /// 是否消耗{0}{1}购买决斗凭证
+        /// </summary>
+        public const int LGCommonTextContext362620 = 1105025809;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18500012-Context-3627-2-0
+        /// 剩余次数: {0}
+        /// </summary>
+        public const int LGCommonTextContext362720 = 270614357;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18500013-Context-3628-2-0
+        /// 操作失败，请检查余额、次数或刷新后重试
+        /// </summary>
+        public const int LGCommonTextContext362820 = 951072017;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18500014-Context-3629-2-0
+        /// 竞技场结算时间,不能进行战斗
+        /// </summary>
+        public const int LGCommonTextContext362920 = 68966349;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18500015-Context-3630-2-0
+        /// 今日购买次数已达上限
+        /// </summary>
+        public const int LGCommonTextContext363020 = 2027074030;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18500016-Context-3631-2-0
+        /// 请选择英雄
+        /// </summary>
+        public const int LGCommonTextContext363120 = 1054415622;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18500017-Context-3632-2-0
+        /// 挑战成功
+        /// </summary>
+        public const int LGCommonTextContext363220 = 2072739190;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18500018-Context-3633-2-0
+        /// 挑战失败
+        /// </summary>
+        public const int LGCommonTextContext363320 = 1810135070;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18500019-Context-3634-2-0
+        /// 历史排名提升 {0} +{1}
+        /// </summary>
+        public const int LGCommonTextContext363420 = 1506288510;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18500020-Context-3635-2-0
+        /// 每日奖励将在{0}后发放
+        /// 每日结算前十分钟无法进行挑战
+        /// </summary>
+        public const int LGCommonTextContext363520 = 348565781;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18500021-Context-3636-2-0
+        /// 排名奖励将在{0}后发放
+        /// 每日结算前十分钟无法进行挑战
+        /// </summary>
+        public const int LGCommonTextContext363620 = 1860064889;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18500022-Context-3637-2-0
+        /// 第{0}~{1}名
+        /// </summary>
+        public const int LGCommonTextContext363720 = 10249821;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18500023-Context-3638-2-0
+        /// 剩余兑换: {0}
+        /// </summary>
+        public const int LGCommonTextContext363820 = 973866033;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18500024-Context-3639-2-0
+        /// 我
+        /// </summary>
+        public const int LGCommonTextContext363920 = 185514149;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18500025-Context-3640-2-0
+        /// 敬请期待
+        /// </summary>
+        public const int LGCommonTextContext364020 = 1039028680;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18500026-Context-3641-2-0
+        /// {0}回合
+        /// </summary>
+        public const int LGCommonTextContext364120 = 135624972;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18500027-Context-3642-2-0
+        /// 战报播放失败，请重新进入
+        /// </summary>
+        public const int LGCommonTextContext364220 = 993567720;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18500030-Context-3645-2-0
+        /// 更稀有的共鸣石，藏品共鸣等级达到一定阶段后，引起共鸣需要此类共鸣石
+        /// </summary>
+        public const int LGCommonTextContext364520 = 1360326601;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18500031-Context-3646-2-0
+        /// 道具不足
+        /// </summary>
+        public const int LGCommonTextContext364620 = 448136309;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18500033-Context-3648-2-0
+        /// 竞技场数据已更新，请重新确认
+        /// </summary>
+        public const int LGCommonTextContext364820 = 1217938109;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18500034-Context-3649-2-0
+        /// 请先完成当前战斗结算
+        /// </summary>
+        public const int LGCommonTextContext364920 = 946662761;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16098003-Context-3651-2-0
+        /// 我们终于抵达西部旷野。这里聚集着来自各地的强大村落，商路与战旗遍布荒原。想在这片土地立足，光靠勇气远远不够。
+        /// </summary>
+        public const int LGCommonTextContext365120 = 440550274;
         /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1250101-Description-3-7-0
         /// 随机对一名敌人造成攻击*&lt;color=#206100&gt;100%&lt;/color&gt;的伤害，自身每拥有一层&lt;color=#206100&gt; &lt;a href=Buff_9&gt;坚固&lt;/a&gt; &lt;/color&gt;，该技能伤害提高&lt;color=#206100&gt;8%&lt;/color&gt;，冷却3回合
@@ -16587,11 +16754,6 @@ namespace Config
         /// 邮件
         /// </summary>
         public const int LGTaskName116520 = 796849906;
-        /// <summary>
-        /// LG-TaskConfig-Task-70007-Name-1166-2-0
-        /// 试炼
-        /// </summary>
-        public const int LGTaskName116620 = 1485927800;
         /// <summary>
         /// LG-TaskConfig-Task-70009-Name-1168-2-0
         /// 府邸

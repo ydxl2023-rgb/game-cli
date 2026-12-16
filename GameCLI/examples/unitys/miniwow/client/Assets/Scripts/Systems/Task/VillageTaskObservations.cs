@@ -105,6 +105,18 @@ public static class VillageTaskObservations
         foreach (var task in tasks.GetTasks())
         {
             var condition = task.configuration.TaskConditionType;
+            if (task.status == TaskStatus.Active && (condition == ETaskConditionType.CumulativePVPTimes
+                || condition == ETaskConditionType.PVPTimes))
+            {
+                XPluginUtility.FireEvent(new TaskProgressReported {
+                    taskId = task.configuration.ID,
+                    condition = condition,
+                    value = village.ArenaProgressFor(task.configuration)
+                });
+
+                continue;
+            }
+
             if (task.status != TaskStatus.Active || condition != Config.ETaskConditionType.HeroRecruitmentCount
                 && condition != Config.ETaskConditionType.TotalHeroRecruitmentCount
                 && condition != Config.ETaskConditionType.AssembleHeroUpStar)

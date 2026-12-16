@@ -55,7 +55,7 @@ settings = output('TaskSetting')
 assert len(settings) == 1 and settings['1']['ID'] == 1
 assert str(settings['1']['InitialChapterID']) in tables['TaskChapter']
 for chapter in tables['TaskChapter'].values():
-    expected = chapter['ID'] + 1 if 1 <= chapter['ID'] < 14 else 0
+    expected = chapter['ID'] + 1 if 1 <= chapter['ID'] < 15 else 0
     assert chapter['NextChapterID'] == expected, ('Unexpected chapter successor', chapter['ID'], expected)
 for name in tables:
     generated_code = (args.output / 'csharp/client' / (name + 'Config.cs')).read_text(encoding='utf-8-sig')
@@ -89,7 +89,12 @@ for original in source('tbtask'):
 
 for original in source('tbchaptertask'):
     assert tables['TaskChapter'][str(original['ID'])]['ID'] == original['ID']
-    assert tables['TaskChapter'][str(original['ID'])]['TaskIDs'] == original['TaskId']
+    expected_tasks = original['TaskId']
+    if original['ID'] == 15:
+        # Approved staged end of the live chain. Keep all original task definitions.
+        assert expected_tasks == [61501, 61502, 61506, 61507, 61505]
+        expected_tasks = expected_tasks[:2]
+    assert tables['TaskChapter'][str(original['ID'])]['TaskIDs'] == expected_tasks
 
 for original in source('tbtaskunlock'):
     row = tables['TaskUnlock'][str(original['ID'])]
@@ -147,6 +152,7 @@ for row in tables['TaskGuide'].values():
     for field in ['NextID','FailureNextID']: ref(row['ID'],field,row[field],'TaskGuide')
 
 report = {'counts':{name:len(rows) for name,rows in tables.items()},
+          'activeChapterPrefix':{'chapter':15,'issued':[61501,61502],'deferred':[61506,61507,61505]},
           'sourceFieldRoundTrip':'passed except actions verified by expression runner','enumValuesUnique':True,
           'retiredTipLanguageKeys':retired_language,'existingNonTipLanguagePreserved':True,
           'unresolvedInternalReferences':missing,

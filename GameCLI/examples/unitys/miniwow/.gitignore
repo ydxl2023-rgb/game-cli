@@ -333,3 +333,23 @@ __pycache__/
 /tools/quality-01-14/**/*.dll
 /tools/quality-01-14/**/*.pdb
 /tools/quality-01-14/**/*.exe
+
+# Local art delivery exports and generated previews.
+/outputs/
+
+# Arena verification keeps scripts and evidence indexes, never player data or recordings.
+/tools/arena-system/**/runs/
+/tools/arena-system/**/backups/
+/tools/arena-system/**/checkpoints/
+/tools/arena-system/**/recordings-*/
+/tools/arena-system/**/cache/
+/tools/arena-system/**/__pycache__/
+/tools/arena-system/**/*.mp4
+/tools/arena-system/**/*.jsonl
+/tools/arena-system/**/*.log
+/tools/arena-system/**/*-preferences.json
+/tools/arena-system/**/typed-*.json
+/tools/arena-system/**/native-*.json
+/tools/arena-system/**/user-ready.json
+/tools/arena-system/**/access-input.json
+/tools/arena-system/**/claimed-access.json
