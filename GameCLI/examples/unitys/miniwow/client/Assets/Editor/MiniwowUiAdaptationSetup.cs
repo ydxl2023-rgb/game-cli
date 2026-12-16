@@ -138,6 +138,15 @@ public static class MiniwowUiAdaptationSetup
             MiniwowAndroidBuildSetup.RequireIdentity();
             Directory.CreateDirectory(evidencePath);
             if (operation == "audit") Audit();
+            else if (operation == "home-header")
+            {
+                const string prefix = "../../client/Library/GameCLI/HomeHeader/";
+                Directory.CreateDirectory(evidencePath + prefix);
+                ApplyLayouts(true, false, new[] { "UIHome" }, prefix);
+                ApplyLayouts(false, false, new[] { "UIHome" }, prefix);
+                RenderPages("home-header");
+                RenderPages("home-header-safe");
+            }
             else if (operation == "before" || operation == "after" || operation == "after-safe") RenderPages(operation);
             else if (operation == "dry-run" || operation == "apply") ApplyLayouts(operation == "dry-run");
             else if (operation == "inn-dry-run" || operation == "inn-apply")
@@ -408,6 +417,14 @@ public static class MiniwowUiAdaptationSetup
                     }
                     serialized.ApplyModifiedPropertiesWithoutUndo();
                 }
+                if (rule["topBackground"] != null)
+                {
+                    var header = nodes[(string)rule["topBackground"]];
+                    var viewport = header.GetComponentInParent<ViewportSafeArea>(true);
+                    var binding = new SerializedObject(viewport);
+                    binding.FindProperty("topBackground").objectReferenceValue = header;
+                    binding.ApplyModifiedPropertiesWithoutUndo();
+                }
                 if (!dryRun && (rule["rectangles"].Count() > 0 || regions.Length > 0))
                     PrefabUtility.SaveAsPrefabAsset(root, path);
 
@@ -562,11 +579,13 @@ public static class MiniwowUiAdaptationSetup
     /// <param name="phase">Evidence subdirectory identifying the asset state.</param>
     private static void RenderPages(string phase)
     {
-        string directory = evidencePath + phase + "/";
+        bool homeHeader = phase.StartsWith("home-header");
+        string directory = (homeHeader ? "Library/GameCLI/HomeHeader/" : evidencePath) + phase + "/";
         Directory.CreateDirectory(directory);
         var report = new JArray();
         foreach (string page in pages)
         {
+            if (homeHeader && page != "Home/UIHome") continue;
             if (phase.StartsWith("repair-") && !repairNames.Contains(Path.GetFileName(page))) continue;
             foreach (string variant in Variants(page))
             {
@@ -609,7 +628,12 @@ public static class MiniwowUiAdaptationSetup
                     Canvas.ForceUpdateCanvases();
                     Rect safeArea = phase.EndsWith("-safe")
                         ? new Rect(0, 64f / height, 1, (height - 160f) / height) : new Rect(0, 0, 1, 1);
+                    if (homeHeader && phase.EndsWith("-safe"))
+                        safeArea = new Rect(0, 64f / height, 1, (height - 150f) / height);
+
                     PreparePreview(instance, page, variant, safeArea);
+                    if (homeHeader)
+                        instance.transform.Find("SafeArea/CampVisible/GmOpen").gameObject.SetActive(true);
                     Canvas.ForceUpdateCanvases();
                     camera.Render();
                     RenderTexture.active = target;
@@ -709,12 +733,7 @@ public static class MiniwowUiAdaptationSetup
             .ToDictionary(item => AnimationUtility.CalculateTransformPath(item, root.transform));
         foreach (var safe in root.GetComponentsInChildren<SafeAreaLayout>(true)) safe.Apply(safeArea);
         foreach (var safe in root.GetComponentsInChildren<ViewportSafeArea>(true))
-        {
-            var rectangle = (RectTransform)safe.transform;
-            rectangle.anchorMin = safeArea.min;
-            rectangle.anchorMax = safeArea.max;
-            rectangle.offsetMin = rectangle.offsetMax = Vector2.zero;
-        }
+            safe.Apply(safeArea);
         foreach (var image in root.GetComponentsInChildren<RawImage>(true))
             if (!image.texture) image.enabled = false;
         if (page.EndsWith("UIBattleEntry"))

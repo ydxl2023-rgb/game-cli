@@ -330,6 +330,9 @@ for source_asset in audit:
     rules[-1].update(coverAspectRatios=aspects, fullScreenRegions=full_screen, separateBackdrops=separate,
                      disabledGraphics=disabled, bottomBleedRegions=bottom_bleed, labelParents=label_parents)
 
+    if name == "UIHome":
+        rules[-1]["topBackground"] = "SafeArea/CampVisible/Header"
+
 if arguments.asset:
     existing = json.loads((HERE / "layout-rules.json").read_text(encoding="utf-8"))
     for rule in existing:
