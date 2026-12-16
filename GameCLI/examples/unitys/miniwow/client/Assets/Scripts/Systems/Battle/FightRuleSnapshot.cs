@@ -114,9 +114,10 @@ internal sealed class FightRuleSnapshot
     /// <summary>Captures both sides of an immediate duel without loading stage waves or rewards.</summary>
     /// <param name="calculation">Shared numerical normalization and skill rules.</param>
     /// <param name="owned">Current player attributes in confirmed deployment order.</param>
-    internal FightRuleSnapshot(Config.FightRule calculation, BlacksmithAttributes[] owned)
+    /// <param name="duelMode">Source roster owning the opposing side.</param>
+    internal FightRuleSnapshot(Config.FightRule calculation, BlacksmithAttributes[] owned, FightMode duelMode)
     {
-        mode = FightMode.Arena;
+        mode = duelMode;
         rule = calculation;
         models = Config.Excel.fightModelConfig;
         plays = Config.Excel.fightPlayConfig;
@@ -232,7 +233,7 @@ internal sealed class FightRuleSnapshot
             FreezeMechanics();
 
         // Arena mirrors can have different stars. Each instance carries its own learned set.
-        if (mode == FightMode.Arena || modelSkills.Count == 0)
+        if (mode == FightMode.Arena || mode == FightMode.Tower || modelSkills.Count == 0)
             return;
 
         foreach (var hero in attributes.Values)

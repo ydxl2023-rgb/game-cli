@@ -5688,6 +5688,36 @@
       "RewardItemIDs": [],
       "RewardAmounts": [],
       "OrderVersion": 5
+    },
+    "102001": {
+      "ID": 102001,
+      "Version": 4,
+      "WinsNeeded": 2,
+      "RewardItemID": 70047,
+      "RewardAmount": 2,
+      "ExtraRewardItemID": 70008,
+      "ExtraRewardAmount": 100,
+      "HealthInput": 576,
+      "HealthOutput": 100,
+      "AttackInput": 60,
+      "AttackOutput": 20,
+      "ArmorInput": 576,
+      "ArmorOutput": 100,
+      "ArmorDenominator": 100,
+      "BasisPoints": 10000,
+      "MaxRounds": 100,
+      "BlockDamageBps": 5000,
+      "RegularRewardPolicy": 0,
+      "RoomPath": "Assets/Data/Scenes/Battle/map_1.prefab",
+      "RewardItemIDs": [
+        70047,
+        70008
+      ],
+      "RewardAmounts": [
+        2,
+        100
+      ],
+      "OrderVersion": 5
     }
   }
 }

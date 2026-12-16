@@ -32,6 +32,7 @@ Copy-Item -LiteralPath "$root/config/propExplore.xlsx" -Destination "$inputDirec
 Copy-Item -LiteralPath "$root/config/propExploreDispatch.xlsx" -Destination "$inputDirectory/propExploreDispatch.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propFight.xlsx" -Destination "$inputDirectory/propFight.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propArena.xlsx" -Destination "$inputDirectory/propArena.xlsx" -Force
+Copy-Item -LiteralPath "$root/config/propTower.xlsx" -Destination "$inputDirectory/propTower.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propRecruit.xlsx" -Destination "$inputDirectory/propRecruit.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propRecruitResult.xlsx" -Destination "$inputDirectory/propRecruitResult.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propOpening.xlsx" -Destination "$inputDirectory/propOpening.xlsx" -Force
@@ -85,6 +86,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Complete building and village growth source fi
 if ($LASTEXITCODE -ne 0) { throw 'Complete battle source and generated schema fidelity failed.' }
 & python -X utf8 "$root/tools/arena-system/config/arena.py" --verify $outputDirectory
 if ($LASTEXITCODE -ne 0) { throw 'Arena configuration does not match the source or hero references.' }
+& python -X utf8 "$root/tools/tower-system/config/tower.py" --verify $outputDirectory
+if ($LASTEXITCODE -ne 0) { throw 'Tower configuration does not match the source, drops or hero references.' }
 $table = Get-Content -Raw "$outputDirectory/json/SceneConfig.bytes" | ConvertFrom-Json
 if (!$table.data.'10001'.Path -or !$table.data.'10002'.Path) { throw 'Required scene entries are missing.' }
 if ($HeroRosterOnly -or $HeroRosterWithBattle) {
@@ -112,6 +115,11 @@ foreach ($file in @('client/SceneConfig.cs', 'client/ActorConfig.cs', 'client/Fu
     Copy-Item -LiteralPath "$outputDirectory/csharp/$file" -Destination $target -Force
 }
 $destination = "$root/client/Assets/Data/Jsons/Excels"
+foreach ($name in @('TowerSetting', 'TowerFloor', 'TowerHero', 'TowerAttribute',
+                     'TowerChapter', 'TowerDrop', 'TowerItem', 'Totem')) {
+    Copy-Item -LiteralPath "$outputDirectory/csharp/client/${name}Config.cs" -Destination "$root/client/Assets/Scripts/Config/client" -Force
+    Copy-Item -LiteralPath "$outputDirectory/json/${name}Config.bytes" -Destination $destination -Force
+}
 foreach ($name in @('ArenaSetting', 'ArenaRobot', 'ArenaRobotHero', 'ArenaAttribute',
                      'ArenaHistoryReward', 'ArenaRankReward', 'ArenaShop', 'ArenaItem')) {
     Copy-Item -LiteralPath "$outputDirectory/csharp/client/${name}Config.cs" -Destination "$root/client/Assets/Scripts/Config/client" -Force

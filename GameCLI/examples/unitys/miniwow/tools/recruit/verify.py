@@ -28,7 +28,7 @@ for sheet in source['sheets']:
     data = json.loads((args.output / 'json' / (sheet['name'] + 'Config.bytes')).read_text(encoding='utf8'))['data']
     tables[sheet['name']] = data
     historical_ids = {str(row[0]) for row in sheet['rows']}
-    additions = {'BattleEntry': representative_battles | random_battles,
+    additions = {'BattleEntry': representative_battles | random_battles | {'102001'},
                  'RecruitStep': set(map(str, shop_steps)) | {'61501'},
                  'RecruitDialogue': {'304601'} | {str(row['ID']) for row in completion_lines + shop_lines + arena_lines}}.get(sheet['name'], set())
     if sheet['name'] == 'RecruitHero':
@@ -84,6 +84,20 @@ for identity in sorted(representative_battles, key=int):
     expected['NameTextID'] = actual['NameTextID']
     for field, value in expected.items():
         assert actual[field] == value, ('representative battle source mismatch', identity, field, value, actual[field])
+mine = tables['BattleEntry']['102001']
+original = raw_battles[mine['ID']]
+area = next(row for row in json.loads((root / 'research/config-study/tables/tbbattlearea.json').read_bytes())
+            if row['ID'] == original['AreaId'])
+assert area['Boss'][0] == mine['ID'] == tasks['61506']['Param1']
+assert mine['TutorialTaskID'] == 61506 and mine['Mode'] == 0
+assert mine['AreaID'] == area['ID'] and mine['RecommendPower'] == original['RecommendPower']
+assert mine['RequiredTaskID'] == base_entry['RequiredTaskID']
+assert mine['PreviewItemIDs'] == [row['Id'] for row in area['RewardPreview']]
+assert mine['DescriptionSourceTextID'] == 0 and not area['AreaDescNPC']
+for field, expected in [('DescriptionTextID',area['AreaDesc']),('AreaTitleTextID',area['Name']),
+                        ('NameTextID',original['BattleName']),('TitleTextID',original['SceneName'])]:
+    context = texts[str(mine[field])]['Context']
+    assert language.get(context, context) == expected, (field, expected)
 # Original GuideManager.StartGuide reads TbGuideTask; its defeat entry opens conversation 3046.
 raw_global = json.loads((root / 'research/config-study/tables/tbglobal.json').read_text(encoding='utf8'))[0]
 raw_guides = {row['ID']: row for row in json.loads(

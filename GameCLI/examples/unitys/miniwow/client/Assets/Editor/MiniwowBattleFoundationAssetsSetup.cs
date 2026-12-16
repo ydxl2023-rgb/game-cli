@@ -479,6 +479,13 @@ public static partial class MiniwowBattleFoundationAssetsSetup
             result["operation"] = operation;
             switch (operation)
             {
+                case "mine-timeline":
+                    result["result"] = BindMineTimeline();
+                    break;
+                case "mine-plan":
+                case "mine-apply":
+                    result["result"] = InstallMine(operation == "mine-plan");
+                    break;
                 case "random-area2-mask":
                     result["result"] = RestoreAreaMask();
                     break;

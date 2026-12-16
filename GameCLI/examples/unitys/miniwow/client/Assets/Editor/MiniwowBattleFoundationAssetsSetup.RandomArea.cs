@@ -10,6 +10,110 @@ using Object = UnityEngine.Object;
 /// <summary>Installs the original second-area random encounter with the existing native room authoring.</summary>
 public static partial class MiniwowBattleFoundationAssetsSetup
 {
+    /// <summary>Appends the first mine room using the installed second-area families and the original boss.</summary>
+    /// <param name="dryRun">Validate dependencies before any native asset edits.</param>
+    /// <returns>Room identity and original monster bindings.</returns>
+    private static JObject InstallMine(bool dryRun)
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        const string folder = "Library/GameCLI/TowerSystem/mine/";
+        var source = JObject.Parse(File.ReadAllText(folder + "room-source.json"));
+        var bindings = JObject.Parse(File.ReadAllText(folder + "bindings.json"));
+        var particles = JArray.Parse(File.ReadAllText(folder + "effects-source.json"));
+        string path = (string)source["rooms"].Single()["destination"];
+        var boss = bindings["models"].Single(row => (bool)row["isBoss"]);
+        if (path != "Assets/Data/Scenes/Battle/map_1.prefab" || bindings["models"].Count() != 8
+            || bindings["plays"].Count() != 2 || particles.Count != 3)
+            throw new InvalidDataException("Unexpected mine source selection.");
+
+        foreach (var asset in bindings["imports"])
+        {
+            VerifyHash((string)asset["source"], (string)asset["sha256"]);
+            if (File.Exists((string)asset["destination"]))
+                VerifyHash((string)asset["destination"], (string)asset["sha256"]);
+        }
+        var shader = Shader.Find("Miniwow/SourceBattleParticle");
+        if (!shader || ShaderUtil.ShaderHasError(shader))
+            throw new InvalidDataException("Mine effect shader is unavailable.");
+
+        if (!dryRun)
+        {
+            ImportInputs(bindings, false);
+            CreateEffects(particles);
+            var skeleton = MiniwowBattleSceneSetup.ImportModel((string)boss["model"]);
+            if (Math.Abs(skeleton.scale - (float)boss["skeletonScale"]) > .000001f
+                || skeleton.GetSkeletonData(false).FindAnimation(BattleLaneAnimationNames.birth) == null)
+                throw new InvalidDataException("Mine boss skeleton mismatch.");
+
+            CreateScenery(source, bindings);
+            BindRandomArea(path, bindings);
+            BindMineTimeline();
+            BindPage(source);
+            AssetDatabase.SaveAssets();
+        }
+
+        return new JObject
+        {
+            ["room"] = path,
+            ["dryRun"] = dryRun,
+            ["guid"] = AssetDatabase.AssetPathToGUID(path),
+            ["models"] = new JArray(bindings["models"].Select(row => (int)row["id"]))
+        };
+    }
+
+    /// <summary>Installs the original named casts consumed by the mine actor's animation timeline.</summary>
+    /// <returns>The resource keys checked against the room's native cast effects.</returns>
+    private static JObject BindMineTimeline()
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        const string path = "Assets/Data/Scenes/Battle/map_1.prefab";
+        const string input = "Library/GameCLI/TowerSystem/mine/bindings.json";
+        var bindings = JObject.Parse(File.ReadAllText(input));
+        var root = PrefabUtility.LoadPrefabContents(path);
+        try
+        {
+            var data = new SerializedObject(root.GetComponent<BattleLaneEffects>());
+            var identities = data.FindProperty("sourceEffectKeys");
+            var casts = data.FindProperty("sourceCastEffects");
+            var keys = data.FindProperty("sourceParticleKeys");
+            var prefabs = data.FindProperty("sourceParticlePrefabs");
+            if (keys.arraySize != prefabs.arraySize || identities.arraySize != casts.arraySize)
+                throw new InvalidDataException("Inconsistent mine effect catalog.");
+
+            var installed = new JArray();
+            foreach (var play in bindings["plays"])
+            {
+                string key = (string)play["cast"];
+                var prefab = Effect(key);
+                int slot = Find(identities, (int)play["id"]);
+                if (!prefab || slot < 0 || casts.GetArrayElementAtIndex(slot).objectReferenceValue != prefab)
+                    throw new InvalidDataException("Unexpected mine cast for " + key);
+
+                int index = Enumerable.Range(0, keys.arraySize)
+                    .Where(i => keys.GetArrayElementAtIndex(i).stringValue == key).DefaultIfEmpty(-1).Single();
+                if (index < 0)
+                {
+                    index = keys.arraySize++;
+                    keys.GetArrayElementAtIndex(index).stringValue = key;
+                    prefabs.arraySize = keys.arraySize;
+                    prefabs.GetArrayElementAtIndex(index).objectReferenceValue = prefab;
+                }
+                if (prefabs.GetArrayElementAtIndex(index).objectReferenceValue != prefab)
+                    throw new InvalidDataException("Conflicting named mine particle " + key);
+
+                installed.Add(key);
+            }
+            if (data.ApplyModifiedPropertiesWithoutUndo())
+                PrefabUtility.SaveAsPrefabAsset(root, path);
+
+            return new JObject { ["room"] = path, ["casts"] = installed };
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+    }
+
     /// <summary>Checks the exact staged inputs before changing native assets.</summary>
     /// <param name="dryRun">Only verify source availability when true.</param>
     /// <returns>Selected room, enemy identities and source effect keys.</returns>

@@ -15,7 +15,7 @@ using Object = UnityEngine.Object;
 
 /// <summary>Rebuild the supplied trial and arena packages with the product's native prefab pipeline.</summary>
 [InitializeOnLoad]
-public static class MiniwowArenaSetup
+public static partial class MiniwowArenaSetup
 {
     /// <summary>Native product widgets.</summary>
     private const string folder = "Assets/Data/Widgets/Arena/";
@@ -42,6 +42,7 @@ public static class MiniwowArenaSetup
     static MiniwowArenaSetup()
     {
         EditorApplication.update += Poll;
+        EditorApplication.update += PollTower;
     }
 
     /// <summary>Protect the active player and preserve an independent result.</summary>
@@ -208,15 +209,16 @@ public static class MiniwowArenaSetup
     }
 
     /// <summary>Serialize one disposable preview and verify both official metadata passes.</summary>
-    private static void Build<T>(string suffix, Action<RectTransform> author) where T : Component
+    private static void Build<T>(string suffix, Action<RectTransform> author,
+        string system = "Arena", string output = work) where T : Component
     {
         slots.Clear();
         controls.Clear();
         var scene = EditorSceneManager.NewPreviewScene();
         try
         {
-            string name = "UIArena" + suffix;
-            string path = folder + name + ".prefab";
+            string name = "UI" + system + suffix;
+            string path = "Assets/Data/Widgets/" + system + "/" + name + ".prefab";
             var root = Rect(null, name, 0, 0, 720, 1560);
             UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(root.gameObject, scene);
             var component = root.gameObject.AddComponent<T>();
@@ -248,8 +250,8 @@ public static class MiniwowArenaSetup
             foreach (bool dry in new[] { true, false })
             {
                 var response = JObject.FromObject(WidgetMetadataPrefabGenerator.Generate(path, name,
-                    "VMArena" + suffix, dry));
-                File.WriteAllText(work + name + "-" + dry + ".json", response.ToString());
+                    "VM" + system + suffix, dry));
+                File.WriteAllText(output + name + "-" + dry + ".json", response.ToString());
                 if (!(bool)response["ok"])
                     throw new InvalidDataException(response.ToString());
             }
@@ -426,7 +428,7 @@ public static class MiniwowArenaSetup
                 || key == "CommonButtonBig" && (id == "num" || id == "numRed" || id == "icon")
                 || key == "CommonWindowTabButton" && (id == "n10" || id == "n8")
                 || key == "HeroMainCom" && new[] { "n43", "n41", "pieceBar", "red", "n3" }.Contains(id)
-                || key == "TradeSelectButton" && id == "n3" || child == "RedDot" || key == "CommonRes" && id == "plus")
+                || key == "TradeSelectButton" && id == "n3" || child == "RedDot" || key == "CommonRes" && id == "plus" && data["flame"] == null)
                 continue;
 
             if (key == "PlayBanner" && row["gears"].Any(g => (int)g["kind"] == 0
@@ -498,9 +500,9 @@ public static class MiniwowArenaSetup
                 var values = row["override"];
                 string text = values == null ? null : (string)values[0];
                 string art = values == null ? null : (string)values[values.Count() == 2 ? 1 : 2];
-                if (child == "CommonPopupBig")
+                if (child == "CommonPopupBig" && data["flame"] == null)
                     text = key == "PvPArenaRecordPage" ? "战斗记录" : "选择对手";
-                if (child == "CommonPopupMiddle")
+                if (child == "CommonPopupMiddle" && data["flame"] == null)
                     text = key == "ShopBuyPage" ? "购买" : "战斗统计";
 
                 Draw(node, child, text, art);
@@ -938,7 +940,7 @@ public static class MiniwowArenaSetup
         return data["components"][component]["children"].Single(row => (string)row["name"] == key)["textFormat"];
     }
 
-    /// <summary>Recover the original five banners, leaving the tower locked.</summary>
+    /// <summary>Recover the five trial banners including both tower states.</summary>
     private static void Trial(RectTransform panel)
     {
         Click(panel, "backBtn", "TrialExit");
@@ -957,7 +959,13 @@ public static class MiniwowArenaSetup
                     Add("previewIcons", ItemIcon(icons, j, 170 * j, 0));
             }
             else if (i == 1)
+            {
                 Label(item, "lockTxt").text = "完成章节任务15-3";
+                var original = data;
+                data = JObject.Parse(File.ReadAllText(towerSource));
+                TowerBanner(item);
+                data = original;
+            }
             else
                 Add("moreButtons", Click(item));
         }

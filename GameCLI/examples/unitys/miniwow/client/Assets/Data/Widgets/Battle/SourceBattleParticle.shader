@@ -1,4 +1,4 @@
-// Port of original UberParticleShader programs 1, 2, 7, 20, 23, 95 and 145.
+// Port of original UberParticleShader programs 1, 2, 7, 20, 23, 24, 95, 110 and 145.
 // Exact GLSL, material identities and keyword matches: b/source-skill-shader-v10.
 Shader "Miniwow/SourceBattleParticle"
 {
@@ -9,6 +9,7 @@ Shader "Miniwow/SourceBattleParticle"
         _UVNoiseTex ("UV noise texture", 2D) = "gray" {}
         [HDR] _AddColor ("Tint", Color) = (1,1,1,1)
         [HDR] _AddColor2 ("Mask tint", Color) = (1,1,1,1)
+        _MaskRotate ("Mask degrees and angular velocity", Vector) = (0,0,0,0)
         _MainRotate ("Initial degrees and angular velocity", Vector) = (0,0,0,0)
         _UVNoiseAni ("Noise tiling and scrolling", Vector) = (1,1,0,0)
         _ClipBox ("World clip offset and scale", Vector) = (0,0,0,0)
@@ -48,6 +49,7 @@ Shader "Miniwow/SourceBattleParticle"
             #pragma vertex Vert
             #pragma fragment Frag
             #pragma shader_feature_local __ MAINROTATION
+            #pragma shader_feature_local __ MASKONEROTATION
             #pragma shader_feature_local __ MAINUVCLAMP
             #pragma shader_feature_local __ MAINUVCUSTOM
             #pragma shader_feature_local __ POWERCUSTOM
@@ -61,7 +63,7 @@ Shader "Miniwow/SourceBattleParticle"
             sampler2D _MainTex, _Tex2, _UVNoiseTex;
             float4 _MainTex_ST, _Tex2_ST;
             half4 _AddColor, _AddColor2;
-            float4 _MainRotate, _UVNoiseAni, _ClipBox;
+            float4 _MainRotate, _MaskRotate, _UVNoiseAni, _ClipBox;
             float _UVNoiseIntensity, _MaskPower, _IsGenerateAlpha;
 
             struct Input
@@ -99,7 +101,17 @@ Shader "Miniwow/SourceBattleParticle"
                 #if defined(MAINUVCUSTOM)
                     output.uv += input.uv.zw;
                 #endif
-                output.mask = input.uv.xy * _Tex2_ST.xy + _Tex2_ST.zw;
+                half2 maskUV = input.uv.xy;
+                #if defined(MASKONEROTATION)
+                    // Program 110 rotates the mask around the cell center before texture scale and offset.
+                    float maskAngle = _Time.y * _MaskRotate.y + _MaskRotate.x * 0.0174520072;
+                    float maskCos = cos(maskAngle);
+                    float maskSin = sin(maskAngle);
+                    half2 maskCenter = maskUV - 0.5;
+                    maskUV = half2(dot(float2(maskCos, -maskSin), maskCenter),
+                        dot(float2(maskSin, maskCos), maskCenter)) + 0.5;
+                #endif
+                output.mask = maskUV * _Tex2_ST.xy + _Tex2_ST.zw;
                 output.custom = input.custom;
                 output.clip = mul(unity_ObjectToWorld, input.vertex).xy * _ClipBox.zw + _ClipBox.xy;
                 output.color = input.color;

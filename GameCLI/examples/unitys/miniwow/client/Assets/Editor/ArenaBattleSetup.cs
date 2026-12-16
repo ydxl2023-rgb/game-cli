@@ -13,15 +13,27 @@ using Object = UnityEngine.Object;
 public static class ArenaBattleSetup
 {
     /// <summary>Decoded local v106 bundles and verified source dependencies.</summary>
-    private const string work = "Library/GameCLI/ArenaSystem/battle/";
+    private const string arenaWork = "Library/GameCLI/ArenaSystem/battle/";
 
     /// <summary>Dedicated camera prefab, distinct from the dungeon template.</summary>
-    private const string roomPath = "Assets/Data/Widgets/Arena/ArenaBattleScene.prefab";
+    private const string arenaRoom = "Assets/Data/Widgets/Arena/ArenaBattleScene.prefab";
 
     /// <summary>Connects the page to the existing battle camera, skill assets and projection mechanisms.</summary>
     /// <param name="layer">Transparent full-width viewport above the arena background.</param>
     /// <returns>The component owning playback on this page.</returns>
     public static ArenaBattlePlayback Build(RectTransform layer)
+    {
+        return BuildDuel(layer, arenaWork, arenaRoom);
+    }
+
+    /// <summary>Builds a native camera from the specified original scene and its own manifest.</summary>
+    /// <param name="layer">Page projection owner.</param>
+    /// <param name="work">Validated asset staging location.</param>
+    /// <param name="roomPath">Destination camera prefab.</param>
+    /// <param name="configure">Mode-specific room effects.</param>
+    /// <returns>Bound report playback.</returns>
+    internal static ArenaBattlePlayback BuildDuel(RectTransform layer, string work, string roomPath,
+        Action<SerializedObject> configure = null)
     {
         MiniwowAndroidBuildSetup.RequireIdentity();
         if (EditorApplication.isPlayingOrWillChangePlaymode)
@@ -33,8 +45,8 @@ public static class ArenaBattleSetup
         var lane = (BattleLaneView)template.FindProperty("room").objectReferenceValue;
         var original = (BattleNumberPresenter)template.FindProperty("indicators").objectReferenceValue;
 
-        ImportAssets(manifest);
-        var scene = BuildRoom(lane, manifest);
+        ImportAssets(manifest, work);
+        var scene = BuildRoom(lane, manifest, roomPath, configure);
         var surface = layer.gameObject.AddComponent<RawImage>();
         surface.enabled = false;
         surface.raycastTarget = false;
@@ -65,7 +77,8 @@ public static class ArenaBattleSetup
 
     /// <summary>Imports missing original files after checking both staging and any existing destinations.</summary>
     /// <param name="manifest">Exact local bundle projection from the preparation tool.</param>
-    private static void ImportAssets(JObject manifest)
+    /// <param name="work">Source staging directory.</param>
+    private static void ImportAssets(JObject manifest, string work)
     {
         var dependencies = JObject.Parse(File.ReadAllText(work + "effects-imports.json"));
         var imports = dependencies["assets"].Concat(manifest["actorImports"]).ToArray();
@@ -123,7 +136,10 @@ public static class ArenaBattleSetup
     /// <param name="source">Reviewed lane template referenced by the actual battle page.</param>
     /// <param name="manifest">Exact arena positions, model mounts and skill references.</param>
     /// <returns>Saved arena camera owner.</returns>
-    private static BattleLaneView BuildRoom(BattleLaneView source, JObject manifest)
+    /// <param name="roomPath">Mode-specific prefab destination.</param>
+    /// <param name="configure">Optional additions for the current mode.</param>
+    private static BattleLaneView BuildRoom(BattleLaneView source, JObject manifest, string roomPath,
+        Action<SerializedObject> configure)
     {
         var root = PrefabUtility.LoadPrefabContents(AssetDatabase.GetAssetPath(source.gameObject));
         try
@@ -148,7 +164,9 @@ public static class ArenaBattleSetup
 
             BindModels(binding, (JArray)manifest["models"]);
             binding.ApplyModifiedPropertiesWithoutUndo();
-            BindEffects(new SerializedObject(root.GetComponent<BattleLaneEffects>()), manifest);
+            var effects = new SerializedObject(root.GetComponent<BattleLaneEffects>());
+            BindEffects(effects, manifest);
+            configure?.Invoke(effects);
             var saved = PrefabUtility.SaveAsPrefabAsset(root, roomPath);
             if (!saved)
                 throw new InvalidDataException(roomPath);

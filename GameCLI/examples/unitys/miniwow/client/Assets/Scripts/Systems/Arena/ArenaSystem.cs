@@ -12,6 +12,7 @@ public sealed class ArenaSystem : RuntimeSystem
         Subscribe<HomeReady>(OnReady);
         Subscribe<HomeSessionClosing>(OnClosing);
         Subscribe<HomeEntryRequested>(OnEntry);
+        Subscribe<HomeFacilityPresentationChanged>(OnPresentation);
         Subscribe<ReqArena>(OnRequest);
 
         return true;
@@ -23,6 +24,14 @@ public sealed class ArenaSystem : RuntimeSystem
         UnsubscribeAll();
 
         Close();
+    }
+
+    /// <summary>Keep the trial page covering Home until the tower has a bound first frame.</summary>
+    /// <param name="message">Committed facility visibility.</param>
+    private void OnPresentation(HomeFacilityPresentationChanged message)
+    {
+        if (message.visible && message.systemId == 10020 && UISystem.GetSingleton().TryGetWidget<UIArena>(out _))
+            Close();
     }
 
     /// <summary>Settle elapsed periods and resume an acknowledged report without rerunning combat.</summary>

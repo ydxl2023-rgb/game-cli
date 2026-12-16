@@ -51,6 +51,10 @@ public sealed class ArenaBattlePlayback : MonoBehaviour
     /// <summary>Defender's displayed total after applied effects.</summary>
     private long defenseHealth;
 
+    /// <summary>Selects the source choreography for the active report.</summary>
+    internal bool tower
+    { get; private set; }
+
     /// <summary>Publishes attacker and defender health fractions at the recorded impact time.</summary>
     public event Action<float, float> healthChanged;
 
@@ -62,10 +66,11 @@ public sealed class ArenaBattlePlayback : MonoBehaviour
     /// <returns>Whether a playable camera and both complete teams were created.</returns>
     public bool Play(FightReport report, bool speedup, Action<int> onRound, Action onComplete)
     {
-        if (lane || report.mode != FightMode.Arena || report.formation.Count != 1
+        if (lane || report.mode != FightMode.Arena && report.mode != FightMode.Tower || report.formation.Count != 1
             || !room || !indicators || !surface)
             return false;
 
+        tower = report.mode == FightMode.Tower;
         var path = report.formation[0];
         if (path.encounters.Count != 1 || !path.encounters[0].rounds.Any(turn => turn.actions.Count > 0))
             return false;
@@ -111,7 +116,8 @@ public sealed class ArenaBattlePlayback : MonoBehaviour
     /// <param name="speedup">Whether the source speed button is selected.</param>
     public void SetSpeed(bool speedup)
     {
-        speed = speedup ? Config.Excel.arenaSettingConfig[1].Speedup : 1f;
+        speed = !speedup ? 1f : tower ? Config.Excel.towerSettingConfig[1].Speedup
+            : Config.Excel.arenaSettingConfig[1].Speedup;
 
         if (lane)
             lane.SetPlaybackSpeed(speed);
@@ -143,7 +149,8 @@ public sealed class ArenaBattlePlayback : MonoBehaviour
     /// <param name="round">Current round, or zero at initialization.</param>
     internal void BeginRound(int round)
     {
-        roundChanged?.Invoke(Config.Excel.arenaSettingConfig[1].MaxRound - round);
+        int limit = tower ? Config.Excel.towerSettingConfig[1].MaxRound : Config.Excel.arenaSettingConfig[1].MaxRound;
+        roundChanged?.Invoke(limit - round);
     }
 
     /// <summary>Updates the team total only when the recorded HP mutation becomes visible.</summary>

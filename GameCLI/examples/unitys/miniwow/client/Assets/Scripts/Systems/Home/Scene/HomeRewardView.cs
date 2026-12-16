@@ -150,6 +150,7 @@ public sealed class HomeRewardView : MonoBehaviour
 
                 int targetIndex = index;
                 loading++;
+
                 UIResourceManager.GetSingleton().LoadAsync<Sprite>(path, loaded =>
                 {
                     sprites[targetIndex] = loaded as Sprite;

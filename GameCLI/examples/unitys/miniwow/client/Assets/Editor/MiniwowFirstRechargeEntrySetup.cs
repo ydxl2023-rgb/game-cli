@@ -190,7 +190,7 @@ public static class MiniwowFirstRechargeEntrySetup
     /// <summary>Updates only the two parallel catalogs on the existing feature notice.</summary>
     /// <param name="dryRun">Whether to discard the isolated prefab after validation.</param>
     /// <returns>Number of feature identities with a resolved icon.</returns>
-    private static int BindUnlocks(bool dryRun)
+    internal static int BindUnlocks(bool dryRun)
     {
         const string path = "Assets/Data/Widgets/Home/UIFeatureUnlock.prefab";
         var config = File.ReadAllText("Assets/Data/Jsons/Excels/HomeFeatureConfig.bytes");

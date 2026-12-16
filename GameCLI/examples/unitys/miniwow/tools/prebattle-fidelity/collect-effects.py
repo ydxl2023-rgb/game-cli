@@ -17,6 +17,8 @@ parser.add_argument('--folder', default='Assets/Data/Scenes/Home/Opening/Recover
 parser.add_argument('--evidence-prefix')
 parser.add_argument('--mesh-identity-paths', action='store_true',
                     help='Retain distinct original mesh PathIDs when source objects share a name.')
+parser.add_argument('--dependency-bundle', type=Path, action='append', default=[],
+                    help='Additional source bundle containing an externally referenced asset.')
 parser.add_argument('--bundle-directory', type=Path, help='Additional verified original bundle directory.')
 parser.add_argument('--output-root', type=Path, help='Isolated output root; source lookup still uses this product.')
 parser.add_argument('--reference-root', type=Path, help='Read original bundles from this explicit product root.')
@@ -35,11 +37,12 @@ if args.names:
     names = tuple(args.names)
 search_paths = [args.bundle_directory, download] if args.bundle_directory else [download]
 bundles = [next(path for directory in search_paths
-                for path in directory.glob('assets_data_effects_prefabs_' + name.replace('/', '_') + '_*.bundle'))
+                for path in directory.glob('assets_data_effects_prefabs_' + name.replace('/', '_').replace(' ', '_') + '_*.bundle'))
            for name in names]
 for name in ('materials', 'models', 'textures'):
     matches = list(cache.glob('assets_data_effects_' + name + '_*.bundle'))
     bundles.append(matches[0] if matches else next(download.glob('assets_data_effects_' + name + '_*.bundle')))
+bundles.extend(args.dependency_bundle)
 environment = UnityPy.load(*map(str, bundles))
 imports = {}
 

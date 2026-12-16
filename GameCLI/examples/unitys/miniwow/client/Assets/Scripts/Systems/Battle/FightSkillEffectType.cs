@@ -423,6 +423,12 @@ internal enum FightAttribute
     /// <summary>Percentage applied to critical resistance rating.</summary>
     CriticalResistanceBonus = 10029,
 
+    /// <summary>Percentage applied to hit rating.</summary>
+    HitRatingBonus = 10031,
+
+    /// <summary>Percentage applied to evasion rating.</summary>
+    EvasionRatingBonus = 10032,
+
     /// <summary>Outgoing periodic damage bonus.</summary>
     PeriodicDamage = 10079,
 

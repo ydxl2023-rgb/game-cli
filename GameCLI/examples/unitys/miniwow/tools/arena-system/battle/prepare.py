@@ -18,9 +18,9 @@ def write(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf8')
 
 
-def prepare():
+def prepare(roster='rankpvprobothero', room='arenabattlescene', dependencies=()):
     WORK.mkdir(exist_ok=True, parents=True)
-    robots = original('rankpvprobothero')
+    robots = original(roster)
     heroes = original('hero')
     maps = exported('HeroSkillMap')
     skills = exported('FightSkill')
@@ -31,6 +31,11 @@ def prepare():
     enabled = {key for key,row in exported('HeroResource').items() if row['BattleReady']}
     selected = {skill for row in robots.values() for skill in maps[row['Hero']*1000+row['Star']]['Skills']}
     selected.update(skill for row in maps.values() if row['HeroID'] in enabled for skill in row['Skills'])
+    # Resolve delegated skills before indexing particle timelines and projectiles.
+    delegated = {target for key in selected if skills[key]['TargetType'] == 20
+                 for target in skills[key]['TargetIDs']}
+    assert all(skills[key]['TargetType'] != 20 for key in delegated)
+    selected.update(delegated)
     play_ids = {skills[key]['PlayID'] for key in selected}
     play_ids.update(heroes[key]['AttackPlayId'] for key in ids|enabled)
     play_ids.update(heroes[key]['RebirthPlayId'] for key in ids|enabled)
@@ -114,16 +119,20 @@ def prepare():
                       for p in (ROOT/'client/Assets/Data/Scenes/FirstBattle/Effects').glob('*.prefab')})
     paths = {n:installed.get(Path(n).name, DEST+'/'+Path(n).name+'.prefab') for n in names}
     extra = sorted(n for n in paths if not (ROOT/'client'/paths[n]).exists())
+    if not extra and not (WORK/'effects-source.json').exists():
+        write(WORK/'effects-source.json', [])
+        write(WORK/'effects-imports.json', {'assets': []})
     if extra:
+        dependency_args = [arg for path in dependencies for arg in ('--dependency-bundle', str(path))]
         subprocess.run([sys.executable, str(ROOT/'tools/prebattle-fidelity/collect-effects.py'), *extra,
-          '--folder', DEST, '--mesh-identity-paths', '--bundle-directory', str(CACHE),
+          '--folder', DEST, '--mesh-identity-paths', '--bundle-directory', str(CACHE), *dependency_args,
           '--output-root',str(WORK/'staging'),'--evidence-prefix', str(WORK/'effects')], check=True)
         imports = json.loads((WORK/'effects-imports.json').read_bytes())
         for asset in imports['assets']:
             current = ROOT/'client'/asset['destination']
             assert not current.exists() or digest(current)==asset['sha256'],current
     scene = next(CACHE.glob('assets_data_scenes_common_*.bundle'))
-    nodes = native(scene, 'assets/data/scenes/common/arenabattlescene.prefab')['nodes']
+    nodes = native(scene, f'assets/data/scenes/common/{room}.prefab')['nodes']
     write(WORK/'assets.json', dict(models=geometry, actorImports=actor_imports, plays=bindings, paths=paths, scene=scene.name,
           sceneSha256=digest(scene), roots={n['name']:n['position'] for n in nodes}))
     print(len(geometry), len(play_ids), len(extra), flush=True)

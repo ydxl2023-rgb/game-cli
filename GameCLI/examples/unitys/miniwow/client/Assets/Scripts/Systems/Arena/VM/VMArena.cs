@@ -254,4 +254,16 @@ public partial class VMArena : VM
     /// <summary>Arena defense roster rows.</summary>
     [Binding(typeof(SyncScrollRect))]
     VList<VMArenaHero> defenseRoster;
+
+    /// <summary>Trial entry for the unlocked tower.</summary>
+    [Binding]
+    ButtonClick towerEnterClick;
+
+    /// <summary>Current layer or final completion label.</summary>
+    [Binding(typeof(SyncText))]
+    string towerSummary;
+
+    /// <summary>Live tower key balance.</summary>
+    [Binding(typeof(SyncText))]
+    string towerKeys;
 }

@@ -214,6 +214,8 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
         bool reactivated = fixedAvailable && !mapCell.gameObject.activeSelf;
         fixedGuide.BindKey(fixedAvailable && area.BossIDs.Count > 0
             ? $"Level/ExploreMapPage/BossLayer/{area.BossIDs[0]}/Button" : string.Empty);
+        if (fixedAvailable)
+            ((RectTransform)mapCell.transform).anchoredPosition = new Vector2(area.FixedBossX, -area.FixedBossY) * 1.5f;
         mapCell.gameObject.SetActive(fixedAvailable);
         if (reactivated)
             mapCell.Open();
@@ -336,7 +338,8 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
         vm.Description = CommonText.Get(definition.DescriptionTextID);
         vm.Power = string.Format(CommonText.Get(Config.Excel.TEXT_BATTLE_ENTRY_POWER), string.Empty);
         vm.PowerNumber = definition.RecommendPower.ToString();
-        vm.DescriptionSource = CommonText.Get(definition.DescriptionSourceTextID);
+        vm.DescriptionSource = definition.DescriptionSourceTextID > 0
+            ? CommonText.Get(definition.DescriptionSourceTextID) : string.Empty;
         vm.Feedback = string.Empty;
     }
 

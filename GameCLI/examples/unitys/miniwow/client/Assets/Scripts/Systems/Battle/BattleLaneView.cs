@@ -479,7 +479,8 @@ public sealed class BattleLaneView : MonoBehaviour
         {
             var member = members[slot];
             alliedPositions.Add(member.instanceId, positions[slot]);
-            alliedActors.Add(member.instanceId, Spawn(models[slot], positions[slot] - Vector3.right * 5f,
+            alliedActors.Add(member.instanceId, Spawn(models[slot],
+                positions[slot] - Vector3.right * (arena && arena.tower ? 1.5f : 5f),
                 member.modelId, facingRight: true));
             alliedHealth.Add(member.instanceId, member.health);
         }
@@ -786,7 +787,9 @@ public sealed class BattleLaneView : MonoBehaviour
         if (cursor == actions.Length || actions[cursor].waveId != wave)
         {
             roomPause = 0;
-            if (arena)
+            if (arena && arena.tower)
+                CompleteEncounter(false);
+            else if (arena)
                 finished = true;
             else
                 CompleteEncounter(targetDied);
@@ -946,6 +949,32 @@ public sealed class BattleLaneView : MonoBehaviour
         if (targetDied)
             sequence.AppendInterval(.5f);
         bool wonEncounter = cursor == actions.Length ? Survived() : alliedHealth.Values.Any(value => value > 0);
+        if (arena && arena.tower)
+        {
+            if (wonEncounter)
+            {
+                effects.PlaySound("ChestOpen or room clear", 1f);
+                PlayAllies(BattleLaneAnimationNames.jump, false);
+                float duration = 0;
+                foreach (var member in alliedActors)
+                {
+                    if (alliedHealth[member.Key] <= 0)
+                        continue;
+
+                    var animation = member.Value.Skeleton.Data.FindAnimation(BattleLaneAnimationNames.jump);
+                    if (animation != null)
+                        duration = Mathf.Max(duration, animation.Duration);
+                }
+
+                sequence.AppendInterval(duration);
+            }
+
+            sequence.AppendInterval(1f);
+            sequence.AppendCallback(() => finished = true);
+
+            return;
+        }
+
         if (wonEncounter)
         {
             sequence.AppendCallback(() => FadeHeroHealth(0, .5f));
@@ -1477,7 +1506,7 @@ public sealed class BattleLaneView : MonoBehaviour
         for (int i = 0; i < definition.enemies.Length; i++)
         {
             int model = System.Array.IndexOf(monsterIds,definition.enemies[i].modelId);
-            var position = enemyStandingPositions[i] + Vector3.right * 5f;
+            var position = enemyStandingPositions[i] + Vector3.right * (arena && arena.tower ? 1.5f : 5f);
             var actor = Spawn(monsterModels[model], position, definition.enemies[i].modelId, facingRight: false);
             actor.timeScale = playbackSpeed;
             enemies.Add(actor);
@@ -1511,7 +1540,8 @@ public sealed class BattleLaneView : MonoBehaviour
     private void BeginEntrance(float bossBirthLength)
     {
         bool first = cursor == 0;
-        movementDuration = arena ? Config.Excel.arenaSettingConfig[1].WalkSeconds : first ? 2f : 1.5f;
+        movementDuration = arena && arena.tower ? Config.Excel.towerSettingConfig[1].WalkSeconds
+            : arena ? Config.Excel.arenaSettingConfig[1].WalkSeconds : first ? 2f : 1.5f;
         enterTime = movementDuration;
         var sequence = DOTween.Sequence().SetTarget(this);
         sequence.timeScale = playbackSpeed;
@@ -1572,7 +1602,8 @@ public sealed class BattleLaneView : MonoBehaviour
                     Play(enemy, BattleLaneAnimationNames.idle, true);
         });
 
-        sequence.AppendInterval(arena ? Config.Excel.arenaSettingConfig[1].WaitSeconds : first ? 1f : .5f);
+        sequence.AppendInterval(arena && arena.tower ? Config.Excel.towerSettingConfig[1].WaitSeconds
+            : arena ? Config.Excel.arenaSettingConfig[1].WaitSeconds : first ? 1f : .5f);
         roomPause = sequence.Duration(false) - movementDuration;
     }
 

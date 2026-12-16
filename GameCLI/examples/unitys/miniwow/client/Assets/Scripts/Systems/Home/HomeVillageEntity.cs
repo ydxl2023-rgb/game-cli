@@ -1349,6 +1349,11 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
                 .SingleOrDefault(result => result.AutoUseItemID > 0 && result.AutoUseItemID == reward.Id);
             if (activation != null)
                 RecruitEntity.ActivateReward(next, activation, reward.Num, definition.ID);
+            else if (Config.Excel.towerItemConfig.TryGetValue(reward.Id, out var seal) && seal.DefID > 0)
+            {
+                if (!next.GiveTotems(seal, reward.Num, "task:" + definition.ID))
+                    return false;
+            }
             else if (Config.Excel.taskSettingConfig[TaskConfigurationIds.settings].AutoUseItemIDs.Contains(reward.Id))
                 return false;
             else
@@ -1359,6 +1364,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         next.receipts.Add(definition.ID);
         next.StartGrowthTrial(definition.ID);
         next.StartArena(definition.ID);
+        next.StartTower(definition.ID);
         Commit(next);
 
         return true;

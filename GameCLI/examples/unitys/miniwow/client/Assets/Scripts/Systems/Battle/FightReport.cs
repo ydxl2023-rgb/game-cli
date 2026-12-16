@@ -16,7 +16,10 @@ public enum FightMode
     Hunting,
 
     /// <summary>One paid offline duel with no dungeon settlement or exploration mutation.</summary>
-    Arena
+    Arena,
+
+    /// <summary>Free challenge with deferred settlement against a configured tower floor.</summary>
+    Tower
 }
 
 /// <summary>Persistent outcome and ordered HP changes for one local attempt.</summary>

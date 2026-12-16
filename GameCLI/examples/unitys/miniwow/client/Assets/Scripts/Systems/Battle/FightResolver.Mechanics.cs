@@ -116,7 +116,7 @@ public static partial class FightResolver
                 continue;
 
             var model = inputs.modelSkills[actor.participant.modelId];
-            IEnumerable<int> learned = inputs.mode == FightMode.Arena
+            IEnumerable<int> learned = inputs.mode == FightMode.Arena || inputs.mode == FightMode.Tower
                 ? actor.participant.skillIds : model.SkillIDs;
 
             actor.mechanics = new MechanicsState
@@ -238,7 +238,8 @@ public static partial class FightResolver
             lane = lane,
             waveId = waveId,
             inputs = inputs,
-            enemyDivisor = inputs.mode == FightMode.Hunting || inputs.mode == FightMode.Arena ? 1
+            enemyDivisor = inputs.mode == FightMode.Hunting || inputs.mode == FightMode.Arena
+                || inputs.mode == FightMode.Tower ? 1
                 : inputs.waves.Single(wave => wave.ID == waveId).DamageDivisor,
             random = random
         };
@@ -1254,7 +1255,8 @@ public static partial class FightResolver
     /// <returns>Opening equipment contribution in the configured units.</returns>
     private static int EquipmentBonus(Combatant owner, FightAttribute id, MechanicsTurn turn)
     {
-        int key = turn.inputs.mode == FightMode.Arena && owner.participant.instanceId < 0
+        int key = (turn.inputs.mode == FightMode.Arena || turn.inputs.mode == FightMode.Tower)
+            && owner.participant.instanceId < 0
             ? owner.participant.instanceId : owner.participant.ownedHeroId;
 
         return turn.inputs.bonuses.TryGetValue(key, out var values)

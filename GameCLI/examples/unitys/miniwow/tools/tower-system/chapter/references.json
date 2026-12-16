@@ -1,0 +1,586 @@
+{
+  "room": {
+    "container": "assets/data/models/room/map_1.prefab",
+    "cab": "CAB-e41b3ed289630a6e36617ff06162c663",
+    "pathId": "-8259444103636846156",
+    "rawSha256": "b8adaf27d0fd61327c7031b4e197672792a333955e36a6e63ee964d8d1930bbc"
+  },
+  "guid": "8712d5ca4bead4c4691e7f9fe52a60e2",
+  "sizes": {
+    "sourceParticleKeys": 19,
+    "soundKeys": 1,
+    "monsterIds": 117,
+    "textModelIds": 124,
+    "nativeModelIds": 124,
+    "sourceEffectKeys": 55
+  },
+  "roomBundles": [
+    {
+      "name": "assets_data_models_room_1f784f05c2a5d9f6ab0f664b90332c36.bundle",
+      "sha256": "dd87d1504c1cccc8cdde1d0aa9ff1d59f6ca0644d2fab47a4f4321445636e1f6"
+    },
+    {
+      "name": "assets_data_models_room_material_57a8ca212bc066b0abaa28944e6af372.bundle",
+      "sha256": "ac0582048c018034579c343d735a4628e44c2483a87e145348f85ce9290e8939"
+    },
+    {
+      "name": "assets_data_models_room_mesh_07194afbe3b0de88ae3c1970d2278619.bundle",
+      "sha256": "ae0c67cb787c7b270db9de0d7fa4dffbcf44a14f7cee95b6d67d987b1dd2fa69"
+    },
+    {
+      "name": "assets_data_models_room_textures_46ee476e3c6e3138363d5bf028fbad98.bundle",
+      "sha256": "ad4dcaa572ada1dff6f63aedbcac44ad8353f50e062aed29e5325fbaeb7cfda5"
+    }
+  ],
+  "effectBundles": [
+    {
+      "name": "assets_data_effects_prefabs_skill_e_skill_monster_11_attack_5b79cdc0e669ea6f79037900efac3f91.bundle",
+      "sha256": "ce7952c144a1f530057fe911e58d6f2c0e7b9b8176be2bff534796452a9d2db0"
+    },
+    {
+      "name": "assets_data_effects_prefabs_skill_e_skill_monster_11_skill_7af4254cca0a90373f291c973043a935.bundle",
+      "sha256": "6d9ac4d0e261783a238450d723dabd5e522ddcafed8c29d3550bad464b183876"
+    },
+    {
+      "name": "assets_data_effects_prefabs_skill_e_skill_monster_11_skill_hit_460ea2e85ac61910822a0e7ce055899c.bundle",
+      "sha256": "c83db509c94666fb9d52c4853bad1359a165360a903e1c9592e75cfef06aa860"
+    },
+    {
+      "name": "assets_data_effects_materials_4c548da07963adee33bab49b55095dc8.bundle",
+      "sha256": "8c732d746afa2d5188f32c92ed13bc5962a3f654fe9afd6ae21d07397a678ea3"
+    },
+    {
+      "name": "assets_data_effects_models_4429e3efcca0bcfa724454acb4c6e38e.bundle",
+      "sha256": "70939070abce2eec0661bb5939df80cc8d291369c355c72616f8d76994b57861"
+    },
+    {
+      "name": "assets_data_effects_textures_3206021219891521a3bb7c8ce3ee37af.bundle",
+      "sha256": "8ad366700be44cb1d3cea43820d20dc952edb99d6e791a2e2014a4f65d8849de"
+    }
+  ],
+  "models": [
+    {
+      "id": 30106,
+      "model": "moster_53_lang",
+      "aliasFromModelId": 30190,
+      "mesh": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "components": [
+          {
+            "type": "MeshRenderer",
+            "tree": {
+              "m_SortingOrder": 0
+            }
+          }
+        ]
+      },
+      "skeletonScale": 0.0125,
+      "displayHeight": 0.89502716,
+      "text": {
+        "x": 0.03799999877810478,
+        "y": 1.0,
+        "z": 0.0
+      },
+      "center": {
+        "x": 0.029999999329447746,
+        "y": 0.3700000047683716,
+        "z": 0.0
+      },
+      "foot": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "up": {
+        "x": 0.3499999940395355,
+        "y": 0.3199999928474426,
+        "z": 0.0
+      },
+      "column": 1,
+      "isElite": false,
+      "isBoss": false,
+      "monsterQuality": {
+        "value": 0,
+        "name": "Normal"
+      }
+    },
+    {
+      "id": 30107,
+      "model": "moster_9_daocaoren",
+      "aliasFromModelId": 30191,
+      "mesh": {
+        "position": {
+          "x": 0.03999999910593033,
+          "y": -0.019999999552965164,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "components": [
+          {
+            "type": "MeshRenderer",
+            "tree": {
+              "m_SortingOrder": 0
+            }
+          }
+        ]
+      },
+      "skeletonScale": 0.01,
+      "displayHeight": 1.4631176,
+      "text": {
+        "x": 0.035999998450279236,
+        "y": 1.5700000524520874,
+        "z": 0.0
+      },
+      "center": {
+        "x": 0.032999999821186066,
+        "y": 0.7360000014305115,
+        "z": 0.0
+      },
+      "foot": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "up": {
+        "x": 0.054999999701976776,
+        "y": 1.25600004196167,
+        "z": 0.0
+      },
+      "column": 2,
+      "isElite": false,
+      "isBoss": false,
+      "monsterQuality": {
+        "value": 0,
+        "name": "Normal"
+      }
+    },
+    {
+      "id": 30108,
+      "model": "moster_26_dongquanmingxiao",
+      "aliasFromModelId": 30192,
+      "mesh": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 0.6499999761581421,
+          "y": 0.6499999761581421,
+          "z": 0.6499999761581421
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "components": [
+          {
+            "type": "MeshRenderer",
+            "tree": {
+              "m_SortingOrder": 0
+            }
+          }
+        ]
+      },
+      "skeletonScale": 0.01,
+      "displayHeight": 0.9090421266565323,
+      "text": {
+        "x": 0.03799999877810478,
+        "y": 1.2100000381469727,
+        "z": 0.0
+      },
+      "center": {
+        "x": 0.04699999839067459,
+        "y": 0.4020000100135803,
+        "z": 0.0
+      },
+      "foot": {
+        "x": 0.29100000858306885,
+        "y": 0.4180000126361847,
+        "z": 0.0
+      },
+      "up": {
+        "x": 0.30399999022483826,
+        "y": 1.0700000524520874,
+        "z": 0.0
+      },
+      "column": 1,
+      "isElite": false,
+      "isBoss": false,
+      "monsterQuality": {
+        "value": 0,
+        "name": "Normal"
+      }
+    },
+    {
+      "id": 30109,
+      "model": "moster_7_goutouren",
+      "aliasFromModelId": 30193,
+      "mesh": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "components": [
+          {
+            "type": "MeshRenderer",
+            "tree": {
+              "m_SortingOrder": 0
+            }
+          }
+        ]
+      },
+      "skeletonScale": 0.01,
+      "displayHeight": 1.1761183,
+      "text": {
+        "x": 0.1599999964237213,
+        "y": 1.2999999523162842,
+        "z": 0.0
+      },
+      "center": {
+        "x": 0.054999999701976776,
+        "y": 0.4699999988079071,
+        "z": 0.0
+      },
+      "foot": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "up": {
+        "x": 0.13699999451637268,
+        "y": 0.6019999980926514,
+        "z": 0.0
+      },
+      "column": 1,
+      "isElite": false,
+      "isBoss": false,
+      "monsterQuality": {
+        "value": 0,
+        "name": "Normal"
+      }
+    },
+    {
+      "id": 30110,
+      "model": "moster_8_goutouren",
+      "aliasFromModelId": 30194,
+      "mesh": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "components": [
+          {
+            "type": "MeshRenderer",
+            "tree": {
+              "m_SortingOrder": 0
+            }
+          }
+        ]
+      },
+      "skeletonScale": 0.01,
+      "displayHeight": 1.1661781,
+      "text": {
+        "x": -0.012000000104308128,
+        "y": 1.2999999523162842,
+        "z": 0.0
+      },
+      "center": {
+        "x": 0.0560000017285347,
+        "y": 0.43799999356269836,
+        "z": 0.0
+      },
+      "foot": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "up": {
+        "x": 0.12399999797344208,
+        "y": 0.6129999756813049,
+        "z": 0.0
+      },
+      "column": 2,
+      "isElite": false,
+      "isBoss": false,
+      "monsterQuality": {
+        "value": 0,
+        "name": "Normal"
+      }
+    },
+    {
+      "id": 30111,
+      "model": "moster_38_difeiyadaozei",
+      "aliasFromModelId": 30195,
+      "mesh": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "components": [
+          {
+            "type": "MeshRenderer",
+            "tree": {
+              "m_SortingOrder": 0
+            }
+          }
+        ]
+      },
+      "skeletonScale": 0.01,
+      "displayHeight": 1.0957919,
+      "text": {
+        "x": 0.0,
+        "y": 1.2999999523162842,
+        "z": 0.0
+      },
+      "center": {
+        "x": 0.0,
+        "y": 0.4950000047683716,
+        "z": 0.0
+      },
+      "foot": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "up": {
+        "x": 0.0,
+        "y": 0.9259999990463257,
+        "z": 0.0
+      },
+      "column": 0,
+      "isElite": true,
+      "isBoss": false,
+      "monsterQuality": {
+        "value": 1,
+        "name": "Elite"
+      }
+    },
+    {
+      "id": 30112,
+      "model": "moster_39_difeiyafashi",
+      "aliasFromModelId": 30196,
+      "mesh": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "components": [
+          {
+            "type": "MeshRenderer",
+            "tree": {
+              "m_SortingOrder": 0
+            }
+          }
+        ]
+      },
+      "skeletonScale": 0.01,
+      "displayHeight": 1.0248734,
+      "text": {
+        "x": 0.0,
+        "y": 1.2999999523162842,
+        "z": 0.0
+      },
+      "center": {
+        "x": 0.0,
+        "y": 0.4950000047683716,
+        "z": 0.0
+      },
+      "foot": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "up": {
+        "x": 0.0,
+        "y": 0.9259999990463257,
+        "z": 0.0
+      },
+      "column": 1,
+      "isElite": true,
+      "isBoss": false,
+      "monsterQuality": {
+        "value": 1,
+        "name": "Elite"
+      }
+    },
+    {
+      "id": 50013,
+      "model": "moster_11_shouling",
+      "aliasFromModelId": 0,
+      "mesh": {
+        "position": {
+          "x": 0.0,
+          "y": 0.0,
+          "z": 0.0
+        },
+        "scale": {
+          "x": 1.0,
+          "y": 1.0,
+          "z": 1.0
+        },
+        "rotation": {
+          "x": -0.0,
+          "y": -0.0,
+          "z": -0.0,
+          "w": 1.0
+        },
+        "components": [
+          {
+            "type": "MeshRenderer",
+            "tree": {
+              "m_SortingOrder": 0
+            }
+          }
+        ]
+      },
+      "skeletonScale": 0.01,
+      "displayHeight": 2.0543964,
+      "text": {
+        "x": 0.06400000303983688,
+        "y": 2.0399999618530273,
+        "z": 0.0
+      },
+      "center": {
+        "x": 0.024000000208616257,
+        "y": 0.8059999942779541,
+        "z": 0.0
+      },
+      "foot": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+      },
+      "up": {
+        "x": 0.006000000052154064,
+        "y": 1.36899995803833,
+        "z": 0.0
+      },
+      "column": 0,
+      "isElite": false,
+      "isBoss": true
+    }
+  ],
+  "plays": [
+    {
+      "id": 80003,
+      "cast": "skill/e_skill_monster_11_attack",
+      "hit": "ef_pre_gw_daoguang_hit_01",
+      "bullet": ""
+    },
+    {
+      "id": 8000002,
+      "cast": "skill/e_skill_monster_11_skill",
+      "hit": "skill/e_skill_monster_11_skill_hit",
+      "bullet": ""
+    }
+  ],
+  "shaderPrograms": [
+    1,
+    24,
+    110
+  ],
+  "imports": [
+    {
+      "path": "Assets/Data/Scenes/FirstBattle/moster_11_shouling/moster_11_shouling.png",
+      "sha256": "e47346c0fe72a85aae90f602c14427b7b3fbd229a3aef33b824caa51448d3b3a"
+    },
+    {
+      "path": "Assets/Data/Scenes/FirstBattle/moster_11_shouling/moster_11_shouling.atlas.txt",
+      "sha256": "22b57bdd20e65c392dfca8ca35b9a14d812b1bf44a9daa8c13cd6e0267d1177b"
+    },
+    {
+      "path": "Assets/Data/Scenes/FirstBattle/moster_11_shouling/moster_11_shouling.skel.bytes",
+      "sha256": "ff594a325c66e320a78824eda1b60b44e7ce01f08b7e870db59b72b45fdb3d64"
+    },
+    {
+      "path": "Assets/Data/Scenes/Battle/Dependencies/battle-4_-3035764226713996163.png",
+      "sha256": "7b9b2802a1bebf23f60efbf11a7f34d90c5f4dd5280b32ac4efda06b320c6e52"
+    },
+    {
+      "path": "Assets/Data/Widgets/Battle/RecoveredSkills/ef_tex_fire_sequence_4x4_14.png",
+      "sha256": "c3cfa85251d040e346603160f16e40f2cd5a6f1b81fcc54010823161b7bd10c7"
+    },
+    {
+      "path": "Assets/Data/Widgets/Battle/RecoveredSkills/sprite_sickle02.png",
+      "sha256": "4bb0c2f7c98878127f54a85552aedd71c170410e4cefccb6812e3d20c572bc92"
+    }
+  ],
+  "positions": 24,
+  "scope": "Static serialized references, source identity and task projection only"
+}

@@ -639,6 +639,14 @@ public sealed class UIArena : UIWidget<VMArena>
     /// <summary>Current exchange motion.</summary>
     private Coroutine flying;
 
+    /// <summary>Original locked and available layouts of banner one.</summary>
+    [SerializeField]
+    private GameObject[] towerBanners;
+
+    /// <summary>Icon and count hidden after the final victory.</summary>
+    [SerializeField]
+    private GameObject towerBalance;
+
     /// <summary>Stop outstanding animations and release the battle renderer.</summary>
     public override void Deactive()
     {
@@ -682,7 +690,11 @@ public sealed class UIArena : UIWidget<VMArena>
         vm.TrialSummary = state.rank < 0 ? CommonText.Get(Excel.TEXT_ARENA_UNRANKED)
             : Format(Excel.TEXT_ARENA_SUMMARY, state.rank, state.points);
         if (state.pending == 0)
+        {
+            TrialTower(village);
+
             return Show(Screen.Trial);
+        }
 
         current = state.records.First(r => r.id == state.pending);
         Ranking();
@@ -773,6 +785,7 @@ public sealed class UIArena : UIWidget<VMArena>
     {
         vm.TrialExitClick = button => Request(ArenaCommand.Close);
         vm.EnterClick = button => Ranking();
+        vm.TowerEnterClick = button => Send(new ReqTowerOpen());
         vm.RankExitClick = button => Request(ArenaCommand.Close);
         vm.ChallengeClick = button => Offers();
         vm.DefenseClick = button => Formation(0);
@@ -835,6 +848,23 @@ public sealed class UIArena : UIWidget<VMArena>
         playback.healthChanged += Health;
 
         return true;
+    }
+
+    /// <summary>Show the live tower banner in the original second position.</summary>
+    /// <param name="village">Owner of feature access and regenerated keys.</param>
+    private void TrialTower(HomeVillageEntity village)
+    {
+        var tower = village.towerUnlocked ? village.ReadTower() : null;
+        towerBanners[0].SetActive(tower == null);
+        towerBanners[1].SetActive(tower != null);
+        if (tower == null)
+            return;
+
+        var rule = Excel.towerSettingConfig[1];
+        towerBalance.SetActive(tower.currentId != 0);
+        vm.TowerSummary = tower.currentId == 0 ? CommonText.Get(Excel.TEXT_TOWER_MAX)
+            : Format(Excel.TEXT_TOWER_CURRENT, Excel.towerFloorConfig[tower.currentId].Layer);
+        vm.TowerKeys = $"{village.Count(rule.KeyItemID)}/{rule.Limit}";
     }
 
     /// <summary>Listen on the stable fixed positions, reading their current data at click time.</summary>

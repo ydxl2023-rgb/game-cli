@@ -20,9 +20,9 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def movie_clips():
+def movie_clips(path=None):
     """Read only original package data using UIPackage's documented MovieClip layout."""
-    path = ROOT / "extracted-resources/assets/data/ui/atlas/level/level_fui.bytes"
+    path = path or ROOT / "extracted-resources/assets/data/ui/atlas/level/level_fui.bytes"
     reader = Reader(path.read_bytes())
     if reader.read("I") != 0x46475549:
         raise ValueError("Not a native FGUI package")

@@ -3655,6 +3655,28 @@ namespace Config
         public const int TEXT_ARENA_PENDING = 18500034;
         public const int TEXT_CONVERSATION_3049001_CHARACTERNAME = 16098002;
         public const int TEXT_CONVERSATION_3049001_CONTENT = 16098003;
+        public const int TEXT_TOWER_FEATURE = 18510001;
+        public const int TEXT_BATTLE_AREA_DESCRIPTION_2 = 18510002;
+        public const int TEXT_TOWER_CURRENT = 18511001;
+        public const int TEXT_TOWER_MAX = 18511002;
+        public const int TEXT_TOWER_LAYER = 18511003;
+        public const int TEXT_TOWER_NEXT = 18511004;
+        public const int TEXT_TOWER_BUY = 18511005;
+        public const int TEXT_TOWER_FULL = 18511006;
+        public const int TEXT_TOWER_TIME = 18511007;
+        public const int TEXT_TOWER_POWER = 18511008;
+        public const int TEXT_TOWER_QUICK = 18511009;
+        public const int TEXT_TOWER_CLEAR = 18511010;
+        public const int TEXT_TOWER_EMPTY = 18511011;
+        public const int TEXT_TOWER_KEY = 18511012;
+        public const int TEXT_TOWER_LIMIT = 18511013;
+        public const int TEXT_TOWER_COST = 18511014;
+        public const int TEXT_TOWER_RETRY = 18511015;
+        public const int TEXT_TOWER_ROUND = 18511016;
+        public const int TEXT_TOWER_FIRST = 18511017;
+        public const int TEXT_TOWER_INFO = 18511018;
+        public const int TEXT_TOWER_LOCK = 18511019;
+        public const int TEXT_TOWER_TITLE = 18511020;
         /// <summary>
         /// config CommonTextConfig table
         /// </summary>

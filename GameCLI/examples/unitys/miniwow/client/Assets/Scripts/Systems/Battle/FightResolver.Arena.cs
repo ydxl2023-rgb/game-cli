@@ -16,11 +16,49 @@ public static partial class FightResolver
         int robotId)
     {
         var setting = Excel.arenaSettingConfig[1];
-        if (string.IsNullOrEmpty(attemptId) || heroes.Length == 0 || heroes.Length > setting.TeamSize
+        if (!Excel.arenaRobotConfig.TryGetValue(robotId, out var robot))
+            return null;
+
+        return ResolveTeams(attemptId, heroes, attributes, robotId, robot.Heros, FightMode.Arena,
+            setting.TeamSize, setting.FightRuleID, setting.ActionGap, setting.MaxRound);
+    }
+
+    /// <summary>Resolves one tower floor without consuming a ticket or a stage reward.</summary>
+    /// <param name="attemptId">Persisted transaction identity.</param>
+    /// <param name="heroes">Actual ordered owners.</param>
+    /// <param name="attributes">Equipment captured for those owners.</param>
+    /// <param name="floorId">Current challenge.</param>
+    /// <returns>Detached actions or null for an invalid roster.</returns>
+    public static FightReport ResolveTower(string attemptId, HeroEntity[] heroes, BlacksmithAttributes[] attributes,
+        int floorId)
+    {
+        var setting = Excel.towerSettingConfig[1];
+        if (!Excel.towerFloorConfig.TryGetValue(floorId, out var floor))
+            return null;
+
+        return ResolveTeams(attemptId, heroes, attributes, floorId, floor.Heros, FightMode.Tower,
+            setting.TeamSize, setting.FightRuleID, setting.ActionGap, setting.MaxRound);
+    }
+
+    /// <summary>Freezes both sides and runs the existing single encounter resolver.</summary>
+    /// <param name="attemptId">Durable battle identity.</param>
+    /// <param name="heroes">Player owners.</param>
+    /// <param name="attributes">Equipment snapshot.</param>
+    /// <param name="definition">Original opponent or floor.</param>
+    /// <param name="roster">Ordered defender rows.</param>
+    /// <param name="mode">Owner of the roster and rules.</param>
+    /// <param name="size">Maximum team size.</param>
+    /// <param name="ruleId">Normalization and skill rules.</param>
+    /// <param name="gap">Playback spacing.</param>
+    /// <param name="limit">Maximum rounds.</param>
+    /// <returns>One complete duel.</returns>
+    private static FightReport ResolveTeams(string attemptId, HeroEntity[] heroes, BlacksmithAttributes[] attributes,
+        int definition, List<int> roster, FightMode mode, int size, int ruleId, float gap, int limit)
+    {
+        if (string.IsNullOrEmpty(attemptId) || heroes.Length == 0 || heroes.Length > size
             || heroes.Length != attributes.Length || heroes.Any(hero => !hero)
             || attributes.Any(row => row == null || row.skillIds == null || row.baseHealth <= 0)
-            || !Excel.arenaRobotConfig.TryGetValue(robotId, out var robot)
-            || robot.Heros.Count == 0 || robot.Heros.Count > setting.TeamSize)
+            || roster.Count == 0 || roster.Count > size)
             return null;
 
         var ids = heroes.Select(hero => hero.configurationId).ToArray();
@@ -28,48 +66,49 @@ public static partial class FightResolver
             || !ids.SequenceEqual(attributes.Select(row => row.heroId)))
             return null;
 
-        var inputs = new FightRuleSnapshot(Excel.fightRuleConfig[setting.FightRuleID], attributes);
-        var allies = heroes.Select((hero, index) => CreateAlly(hero, index, ids, inputs))
-            .OrderByDescending(actor => actor.participant.level).ToArray();
+        var inputs = new FightRuleSnapshot(Excel.fightRuleConfig[ruleId], attributes, mode);
+        var allies = heroes.Select((hero, index) => CreateAlly(hero, index, ids, inputs)).ToArray();
+        if (mode == FightMode.Arena)
+            allies = allies.OrderByDescending(actor => actor.participant.level).ToArray();
         foreach (var actor in allies)
         {
             actor.health = actor.participant.maxHealth.Value;
             actor.participant.health = actor.health;
         }
 
-        var enemies = new Combatant[robot.Heros.Count];
+        var enemies = new Combatant[roster.Count];
         for (int slot = 0; slot < enemies.Length; slot++)
         {
-            enemies[slot] = CreateGuard(robot.Heros[slot], slot, inputs);
+            enemies[slot] = CreateGuard(roster[slot], slot, inputs);
             if (enemies[slot] == null)
                 return null;
         }
 
         var lane = new FightLane
         {
-            id = robotId,
+            id = definition,
             number = 1,
             displayOrder = 1,
-            actionGap = setting.ActionGap,
+            actionGap = gap,
             members = allies.Select(actor => actor.participant).ToList()
         };
 
         var encounter = new FightEncounter
         {
-            waveId = robotId,
+            waveId = definition,
             enemies = enemies.Select(actor => actor.participant).ToArray()
         };
 
         lane.encounters.Add(encounter);
-        ResolveDuel(attemptId, allies, enemies, lane, encounter, inputs);
+        ResolveDuel(attemptId, allies, enemies, lane, encounter, inputs, limit);
         bool won = allies.Any(actor => actor.health > 0) && enemies.All(actor => actor.health <= 0);
         lane.won = won;
 
         return new FightReport
         {
             attemptId = attemptId,
-            mode = FightMode.Arena,
-            defId = robotId,
+            mode = mode,
+            defId = definition,
             ruleVersion = inputs.rule.Version,
             orderVersion = inputs.rule.OrderVersion,
             formatVersion = 6,
@@ -87,20 +126,32 @@ public static partial class FightResolver
     /// <returns>One instance with its own learned skills, or null for an unusable original row.</returns>
     private static Combatant CreateGuard(int id, int slot, FightRuleSnapshot inputs)
     {
-        if (!Excel.arenaRobotHeroConfig.TryGetValue(id, out var row)
-            || row.AttributeIDs.Count != row.AttributeValues.Count
-            || !inputs.models.TryGetValue(row.Hero, out var model)
-            || !Excel.heroSkillMapConfig.ContainsKey(row.Hero * 1000 + row.Star))
+        bool tower = inputs.mode == FightMode.Tower;
+        var defender = tower ? Excel.towerHeroConfig[id] : null;
+        var guard = tower ? null : Excel.arenaRobotHeroConfig[id];
+        int hero = defender?.Hero ?? guard.Hero;
+        int level = defender?.Lv ?? guard.Lv;
+        int star = defender?.Star ?? guard.Star;
+        var keys = defender?.AttributeIDs ?? guard.AttributeIDs;
+        var amounts = defender?.AttributeValues ?? guard.AttributeValues;
+        if (keys.Count != amounts.Count || !inputs.models.TryGetValue(hero, out var model)
+            || !Excel.heroSkillMapConfig.ContainsKey(hero * 1000 + star))
             return null;
 
         var values = new Dictionary<int, int>();
-        for (int index = 0; index < row.AttributeIDs.Count; index++)
+        for (int index = 0; index < keys.Count; index++)
         {
-            if (!Excel.arenaAttributeConfig.TryGetValue(row.AttributeIDs[index], out var attribute)
-                || values.ContainsKey(attribute.TypeID))
+            int key = keys[index];
+            int type = tower ? Excel.towerAttributeConfig[key].TypeID : Excel.arenaAttributeConfig[key].TypeID;
+            if (!values.TryAdd(type, amounts[index]))
                 return null;
+        }
 
-            values.Add(attribute.TypeID, row.AttributeValues[index]);
+        if (tower)
+        {
+            ApplyTowerRating(values, FightAttribute.HitRating, FightAttribute.HitRatingBonus, inputs.rule.BasisPoints);
+            ApplyTowerRating(values, FightAttribute.EvasionRating, FightAttribute.EvasionRatingBonus,
+                inputs.rule.BasisPoints);
         }
 
         if (!values.TryGetValue((int)FightAttribute.Attack, out int attack)
@@ -111,13 +162,13 @@ public static partial class FightResolver
 
         var source = new BlacksmithAttributes
         {
-            heroId = row.Hero,
-            level = row.Lv,
-            star = row.Star,
+            heroId = hero,
+            level = level,
+            star = star,
             baseAttack = attack,
             baseHealth = health,
             baseArmor = armor,
-            skillIds = HeroEntity.ReadSkills(row.Hero, row.Star)
+            skillIds = HeroEntity.ReadSkills(hero, star)
         };
 
         NormalizeHero(source, inputs.rule, out int maximum, out int damage, out int defense);
@@ -126,7 +177,7 @@ public static partial class FightResolver
         {
             instanceId = -(slot + 1),
             slot = slot + 1,
-            modelId = row.Hero,
+            modelId = hero,
             health = maximum,
             maxHealth = maximum,
             attack = damage,
@@ -135,10 +186,10 @@ public static partial class FightResolver
         };
 
         var actor = CompleteCombatant(member, model, inputs);
-        member.level = row.Lv;
-        member.star = row.Star;
+        member.level = level;
+        member.star = star;
         member.speed = speed;
-        member.power = row.Power;
+        member.power = defender?.Power ?? guard.Power;
 
         // The robot table already provides absolute stats. Do not add star percentages a second time.
         values.Remove((int)FightAttribute.AttackBonus);
@@ -148,6 +199,18 @@ public static partial class FightResolver
         return actor;
     }
 
+    /// <summary>Applies the tower enemy rating multiplier once, before chance checks.</summary>
+    /// <param name="values">Original absolute ratings and percentage bonuses.</param>
+    /// <param name="rating">Rating key.</param>
+    /// <param name="bonus">Original rating modifier.</param>
+    /// <param name="basis">Percentage denominator.</param>
+    private static void ApplyTowerRating(Dictionary<int, int> values, FightAttribute rating,
+        FightAttribute bonus, int basis)
+    {
+        if (values.TryGetValue((int)rating, out int amount) && values.TryGetValue((int)bonus, out int modifier))
+            values[(int)rating] = checked((int)((long)amount * (basis + modifier) / basis));
+    }
+
     /// <summary>Runs one encounter with the shared action-order, skill, reaction and state engine.</summary>
     /// <param name="attempt">Receipt used for the same deterministic target-selection stream as other battles.</param>
     /// <param name="allies">Independent attack instances.</param>
@@ -155,15 +218,15 @@ public static partial class FightResolver
     /// <param name="lane">Arena formation without dungeon rewards.</param>
     /// <param name="encounter">Ordered output for both live viewing and replay.</param>
     /// <param name="inputs">Read-only rules and this attempt's modifiers.</param>
+    /// <param name="limit">Maximum rounds for this mode.</param>
     private static void ResolveDuel(string attempt, Combatant[] allies, Combatant[] enemies, FightLane lane,
-        FightEncounter encounter, FightRuleSnapshot inputs)
+        FightEncounter encounter, FightRuleSnapshot inputs, int limit)
     {
         uint stream = 2166136261u;
         foreach (char value in attempt)
             stream = unchecked((stream ^ value) * 16777619u);
 
         int wave = encounter.waveId;
-        int limit = Excel.arenaSettingConfig[1].MaxRound;
         for (int index = 0; index < limit && allies.Any(actor => actor.health > 0)
             && enemies.Any(actor => actor.health > 0); index++)
         {
