@@ -77,6 +77,7 @@ public sealed partial class ExploreEntity
     {
         var settings = Config.Excel.exploreSearchConfig[1];
         if (string.IsNullOrEmpty(requestId) || !next.receipts.Contains(settings.RequiredTaskID)
+            || !next.receipts.Contains(Config.Excel.homeFeatureConfig[settings.FeatureID].RequiredTaskID)
             || areaId != ReadCurrentArea(next) || !IsAreaUnlocked(next, areaId)
             || next.explore.search != null && next.explore.search.purchases.ContainsKey(requestId))
             return ExploreSearchStatus.Unavailable;

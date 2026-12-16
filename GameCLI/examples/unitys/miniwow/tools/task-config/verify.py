@@ -55,7 +55,7 @@ settings = output('TaskSetting')
 assert len(settings) == 1 and settings['1']['ID'] == 1
 assert str(settings['1']['InitialChapterID']) in tables['TaskChapter']
 for chapter in tables['TaskChapter'].values():
-    expected = chapter['ID'] + 1 if 1 <= chapter['ID'] < 15 else 0
+    expected = chapter['ID'] + 1 if 1 <= chapter['ID'] < 26 else 0
     assert chapter['NextChapterID'] == expected, ('Unexpected chapter successor', chapter['ID'], expected)
 for name in tables:
     generated_code = (args.output / 'csharp/client' / (name + 'Config.cs')).read_text(encoding='utf-8-sig')
@@ -75,7 +75,12 @@ for original in source('tbtask'):
     for field in ['FinishValue','ShowTips','QuestValue','NPCTalkID','Priority','TipsDelayTime',
                   'GuideConversationDelayTime','GuideConversationID']:
         assert row[field] == original[field], (row['ID'], field)
-    assert row['GuideID'] == original['JumpType']
+    expected_guide = original['JumpType']
+    if original['TaskID'] == 62202:
+        # Approved MW-055 navigation correction. Keep the original Pet guide intact.
+        assert expected_guide == 1026001
+        expected_guide = 1031001
+    assert row['GuideID'] == expected_guide
     assert pairs(row['Rewards']) == pairs(original['Reward'])
     for field, source_field, numeric in [('TaskConditionType','FinishConditionType','SourceConditionType'),
                                        ('TaskBuildingType','BuildingType','SourceBuildingType')]:
@@ -150,8 +155,9 @@ for row in tables['TaskGuide'].values():
     for field in ['NextID','FailureNextID']: ref(row['ID'],field,row[field],'TaskGuide')
 
 report = {'counts':{name:len(rows) for name,rows in tables.items()},
-          'activeChapterPrefix':{'chapter':15,'issued':tables['TaskChapter']['15']['TaskIDs'],'deferred':[]},
-          'sourceFieldRoundTrip':'passed except actions verified by expression runner','enumValuesUnique':True,
+          'activeChapterPrefix':{'chapter':26,'issued':tables['TaskChapter']['26']['TaskIDs'],'deferred':[]},
+          'approvedGuideOverrides':{'62202':[1026001,1031001]},
+          'sourceFieldRoundTrip':'passed with approved guide override, actions verified by expression runner','enumValuesUnique':True,
           'retiredTipLanguageKeys':retired_language,'existingNonTipLanguagePreserved':True,
           'unresolvedInternalReferences':missing,
           'outputHashes':{p.name:hashlib.sha256(p.read_bytes()).hexdigest()

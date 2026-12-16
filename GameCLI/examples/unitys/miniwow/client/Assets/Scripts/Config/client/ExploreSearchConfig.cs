@@ -49,6 +49,12 @@ namespace Config
         public int RequiredTaskID { get; private set; }
 
         /// <summary>
+        /// FeatureID
+        /// </summary>
+        [JsonProperty]
+        public int FeatureID { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (ExploreSearch exists)

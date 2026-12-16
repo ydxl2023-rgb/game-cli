@@ -1,4 +1,4 @@
-// Port of original UberParticleShader programs 1, 2, 7, 20, 23, 24, 95, 110 and 145.
+// Port of original UberParticleShader programs 1, 2, 4, 7, 10, 20, 23, 24, 95, 110, 145 and 146.
 // Exact GLSL, material identities and keyword matches: b/source-skill-shader-v10.
 Shader "Miniwow/SourceBattleParticle"
 {
@@ -11,6 +11,7 @@ Shader "Miniwow/SourceBattleParticle"
         [HDR] _AddColor2 ("Mask tint", Color) = (1,1,1,1)
         _MaskRotate ("Mask degrees and angular velocity", Vector) = (0,0,0,0)
         _MainRotate ("Initial degrees and angular velocity", Vector) = (0,0,0,0)
+        _Ani ("Main UV motion", Vector) = (0,0,0,0)
         _UVNoiseAni ("Noise tiling and scrolling", Vector) = (1,1,0,0)
         _ClipBox ("World clip offset and scale", Vector) = (0,0,0,0)
         _UVNoiseIntensity ("Noise intensity", Float) = 0
@@ -51,6 +52,7 @@ Shader "Miniwow/SourceBattleParticle"
             #pragma shader_feature_local __ MAINROTATION
             #pragma shader_feature_local __ MASKONEROTATION
             #pragma shader_feature_local __ MAINUVCLAMP
+            #pragma shader_feature_local __ MAINUVANI
             #pragma shader_feature_local __ MAINUVCUSTOM
             #pragma shader_feature_local __ POWERCUSTOM
             #pragma shader_feature_local __ UVNOISEONE
@@ -63,7 +65,7 @@ Shader "Miniwow/SourceBattleParticle"
             sampler2D _MainTex, _Tex2, _UVNoiseTex;
             float4 _MainTex_ST, _Tex2_ST;
             half4 _AddColor, _AddColor2;
-            float4 _MainRotate, _MaskRotate, _UVNoiseAni, _ClipBox;
+            float4 _Ani, _MainRotate, _MaskRotate, _UVNoiseAni, _ClipBox;
             float _UVNoiseIntensity, _MaskPower, _IsGenerateAlpha;
 
             struct Input
@@ -98,6 +100,9 @@ Shader "Miniwow/SourceBattleParticle"
                         dot(float2(sine, cosine), centered)) + half2(0.5, 0.5);
                 #endif
                 output.uv = uv * _MainTex_ST.xy + _MainTex_ST.zw;
+                #if defined(MAINUVANI)
+                    output.uv += frac(_Time.yy * _Ani.zw);
+                #endif
                 #if defined(MAINUVCUSTOM)
                     output.uv += input.uv.zw;
                 #endif

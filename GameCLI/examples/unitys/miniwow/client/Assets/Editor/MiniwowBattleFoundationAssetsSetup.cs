@@ -479,6 +479,10 @@ public static partial class MiniwowBattleFoundationAssetsSetup
             result["operation"] = operation;
             switch (operation)
             {
+                case "mine-expansion-plan":
+                case "mine-expansion-apply":
+                    result["result"] = InstallMineExpansion(operation == "mine-expansion-plan");
+                    break;
                 case "mine-timeline":
                     result["result"] = BindMineTimeline();
                     break;

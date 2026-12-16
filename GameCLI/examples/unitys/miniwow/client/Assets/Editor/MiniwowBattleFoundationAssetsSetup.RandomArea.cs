@@ -10,6 +10,94 @@ using Object = UnityEngine.Object;
 /// <summary>Installs the original second-area random encounter with the existing native room authoring.</summary>
 public static partial class MiniwowBattleFoundationAssetsSetup
 {
+    /// <summary>Expands the mine rooms and area two previews from decoded stage and monster bindings.</summary>
+    /// <param name="dryRun">Check decoded inputs and the original resources without editing assets.</param>
+    /// <returns>Identities of the added encounters and the native rooms.</returns>
+    private static JObject InstallMineExpansion(bool dryRun)
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        const string folder = "Library/GameCLI/MineExpansion/";
+        var source = JObject.Parse(File.ReadAllText(folder + "room-source.json"));
+        var bindings = JObject.Parse(File.ReadAllText(folder + "bindings.json"));
+        var particles = JArray.Parse(File.ReadAllText(folder + "effects-source.json"));
+        var rooms = (JObject)bindings["rooms"];
+        const string featurePath = "Assets/Data/Jsons/Excels/HomeFeatureConfig.bytes";
+        var features = (JObject)JObject.Parse(File.ReadAllText(featurePath))["data"];
+        if (rooms.Properties().Sum(row => row.Value.Count()) != 109 || bindings["previews"].Count() != 3
+            || source["rooms"].Count() != 2 || particles.Count != 5 || features["1029"] == null)
+            throw new InvalidDataException("Unexpected mine or search source selection.");
+
+        foreach (var asset in bindings["imports"])
+        {
+            VerifyHash((string)asset["source"], (string)asset["sha256"]);
+            if (File.Exists((string)asset["destination"]))
+                VerifyHash((string)asset["destination"], (string)asset["sha256"]);
+        }
+        var shader = Shader.Find("Miniwow/SourceBattleParticle");
+        if (!shader || ShaderUtil.ShaderHasError(shader))
+            throw new InvalidDataException("Mine effect shader is unavailable.");
+
+        const string unlock = "Assets/Data/Widgets/Home/UIFeatureUnlock.prefab";
+        var root = PrefabUtility.LoadPrefabContents(unlock);
+        try
+        {
+            var fields = new SerializedObject(root.GetComponent<UIFeatureUnlock>());
+            MiniwowFeatureUnlockSetup.BindFeatureCatalog(fields, features, false);
+            if (!dryRun && fields.ApplyModifiedPropertiesWithoutUndo())
+                PrefabUtility.SaveAsPrefabAsset(root, unlock);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+
+        var results = new JObject();
+        if (!dryRun)
+        {
+            ImportInputs(bindings, false);
+            CreateEffects(particles);
+            CreateScenery(source, bindings);
+        }
+
+        foreach (var room in rooms.Properties())
+        {
+            string path = "Assets/Data/Scenes/Battle/" + room.Name + ".prefab";
+            bool captain = room.Value.Any(row => (bool)row["isBoss"] && (int)row["aliasFromModelId"] == 0);
+            var catalog = new JObject
+            {
+                ["models"] = room.Value,
+                ["plays"] = captain ? bindings["plays"] : new JArray()
+            };
+
+            if (!dryRun)
+            {
+                BindRandomArea(path, catalog);
+                if (captain)
+                    BindMineTimeline(path, catalog);
+            }
+            results[room.Name] = new JObject
+            {
+                ["guid"] = AssetDatabase.AssetPathToGUID(path),
+                ["identities"] = new JArray(room.Value.Select(row => (int)row["id"]))
+            };
+        }
+
+        if (!dryRun)
+        {
+            foreach (JObject preview in bindings["previews"])
+                BindAreaEntrance(preview);
+            BindPage(source);
+            AssetDatabase.SaveAssets();
+        }
+
+        return new JObject
+        {
+            ["dryRun"] = dryRun,
+            ["rooms"] = results,
+            ["previews"] = bindings["previews"]
+        };
+    }
+
     /// <summary>Appends the first mine room using the installed second-area families and the original boss.</summary>
     /// <param name="dryRun">Validate dependencies before any native asset edits.</param>
     /// <returns>Room identity and original monster bindings.</returns>
@@ -69,6 +157,15 @@ public static partial class MiniwowBattleFoundationAssetsSetup
         const string path = "Assets/Data/Scenes/Battle/map_1.prefab";
         const string input = "Library/GameCLI/TowerSystem/mine/bindings.json";
         var bindings = JObject.Parse(File.ReadAllText(input));
+        return BindMineTimeline(path, bindings);
+    }
+
+    /// <summary>Checks and binds named cast keys for an authored mine room.</summary>
+    /// <param name="path">Persistent room prefab.</param>
+    /// <param name="bindings">Source plays used by the new boss.</param>
+    /// <returns>The installed cast names.</returns>
+    private static JObject BindMineTimeline(string path, JObject bindings)
+    {
         var root = PrefabUtility.LoadPrefabContents(path);
         try
         {
@@ -264,7 +361,8 @@ public static partial class MiniwowBattleFoundationAssetsSetup
             var fields = new SerializedObject(entry);
             var ids = fields.FindProperty("previewStageIds");
             var previews = fields.FindProperty("qualityPreviews");
-            int index = Find(ids, 202001);
+            int stage = (int?)bindings["stage"] ?? 202001;
+            int index = Find(ids, stage);
             if (ids.arraySize != previews.arraySize || Find(ids, 201001) < 0)
                 throw new InvalidDataException("Base random entrance previews are not ready.");
 
@@ -275,13 +373,14 @@ public static partial class MiniwowBattleFoundationAssetsSetup
                 index = ids.arraySize++;
                 previews.arraySize = ids.arraySize;
                 var copy = Object.Instantiate(original, original.transform.parent);
-                ids.GetArrayElementAtIndex(index).intValue = 202001;
+                ids.GetArrayElementAtIndex(index).intValue = stage;
                 previews.GetArrayElementAtIndex(index).objectReferenceValue = copy.gameObject;
             }
             var target = (GameObject)previews.GetArrayElementAtIndex(index).objectReferenceValue;
             var preview = target.GetComponent<SkeletonGraphic>();
             preview.name = "PreviewMonster" + (int)bindings["preview"];
-            preview.skeletonDataAsset = MiniwowBattleSceneSetup.ImportModel((string)bindings["models"][0]["model"]);
+            string model = (string)bindings["model"] ?? (string)bindings["models"][0]["model"];
+            preview.skeletonDataAsset = MiniwowBattleSceneSetup.ImportModel(model);
             preview.Initialize(true);
             preview.transform.localPosition = original.transform.localPosition + Vector3.up * (float)bindings["offset"];
             preview.transform.localScale = original.transform.localScale * (float)bindings["scale"];

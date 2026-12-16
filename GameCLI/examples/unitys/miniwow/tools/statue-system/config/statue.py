@@ -149,7 +149,7 @@ def verify(output, installed):
                 require(v == expected, name, row["ID"], k, v, expected)
 
     chapter = read("TaskChapter")["15"]
-    require(chapter["TaskIDs"] == CHAPTER and not chapter["NextChapterID"], "chapter order")
+    require(chapter["TaskIDs"] == CHAPTER and chapter["NextChapterID"] == 16, "chapter order")
     tasks = read("Task")
     catalogue = read("TowerItem")
     require(catalogue[str(material["ID"])]["IconPath"] == material["IconPath"], "promotion icon")
@@ -160,7 +160,7 @@ def verify(output, installed):
         require(dict(Id=item, Num=1) in tasks[str(task)]["Rewards"] and grant["DefID"] == seal and
                 grant["AutoUse"] == grant["Amount"] == grant["Quality"] == 1, "grant", task)
     require(tasks["61505"]["Rewards"] == [dict(Id=70001, Num=10)], "reward")
-    for key, target, guide in [(61505, 1, 1031001), (62002, 2, 1031001), (62202, 3, 1026001),
+    for key, target, guide in [(61505, 1, 1031001), (62002, 2, 1031001), (62202, 3, 1031001),
                                (61802, 1, 1027001), (62402, 2, 1027001)]:
         t = tasks[str(key)]
         require(t["FinishValue"] == target and t["GuideID"] == guide, key, t)

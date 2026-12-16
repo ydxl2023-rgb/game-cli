@@ -3697,6 +3697,7 @@ namespace Config
         public const int TEXT_STATUE_BLANK = 18512018;
         public const int TEXT_STATUE_FEATURE_ESTATE = 17001020;
         public const int TEXT_STATUE_FEATURE_STATUE = 17001021;
+        public const int TEXT_EVENT_REFRESH_FEATURE = 17001029;
         /// <summary>
         /// config CommonTextConfig table
         /// </summary>

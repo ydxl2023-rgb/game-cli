@@ -87,7 +87,7 @@ def check_room():
 
 def check_tasks():
     chapter=table('TaskChapter')['15']
-    assert chapter['NextChapterID']==0 and chapter['TaskIDs']==[61501,61502,61506,61507,61505]
+    assert chapter['NextChapterID']==16 and chapter['TaskIDs']==[61501,61502,61506,61507,61505]
     task=table('Task')
     assert '61505' in task
     feature=table('HomeFeature')['1040']

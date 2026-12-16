@@ -202,7 +202,7 @@ def verify(directory, skip_resources, baseline):
                                   CostItemID=battle["BattleGroupCost"]["Id"], CostAmount=battle["BattleGroupCost"]["Num"],
                                   RewardItemIDs=[item["Id"] for item in row["Reward"]],
                                   RewardAmounts=[item["Num"] for item in row["Reward"]],
-                                  ConsumerAvailable=row["ID"] in (1, 2, 3, 4), RequiredTaskID=60432), ("discovery", row["ID"]))
+                                  ConsumerAvailable=row["ID"] in (1, 2, 3, 4, 5, 6, 7), RequiredTaskID=60432), ("discovery", row["ID"]))
         if actual["ConsumerAvailable"]:
             assert str(actual["BattleID"]) in data["BattleEntry"]
         resources.add(actual["IconPath"])

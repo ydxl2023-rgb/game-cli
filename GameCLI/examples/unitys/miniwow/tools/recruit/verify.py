@@ -28,7 +28,7 @@ for sheet in source['sheets']:
     data = json.loads((args.output / 'json' / (sheet['name'] + 'Config.bytes')).read_text(encoding='utf8'))['data']
     tables[sheet['name']] = data
     historical_ids = {str(row[0]) for row in sheet['rows']}
-    additions = {'BattleEntry': representative_battles | random_battles | {'102001'},
+    additions = {'BattleEntry': representative_battles | random_battles | {str(i) for i in range(102001, 102013)},
                  'RecruitStep': set(map(str, shop_steps)) | {'61501'},
                  'RecruitDialogue': {'304601'} | {str(row['ID']) for row in completion_lines + shop_lines + arena_lines}}.get(sheet['name'], set())
     if sheet['name'] == 'RecruitHero':
@@ -98,6 +98,18 @@ for field, expected in [('DescriptionTextID',area['AreaDesc']),('AreaTitleTextID
                         ('NameTextID',original['BattleName']),('TitleTextID',original['SceneName'])]:
     context = texts[str(mine[field])]['Context']
     assert language.get(context, context) == expected, (field, expected)
+assert area['Boss'] == list(range(102001, 102013))
+for stage in area['Boss']:
+    entry = tables['BattleEntry'][str(stage)]
+    original = raw_battles[stage]
+    task = tasks[str(entry['TutorialTaskID'])]
+    assert task['Param1'] == stage and entry['Mode'] == 0
+    assert entry['AreaID'] == original['AreaId'] == area['ID']
+    assert entry['RecommendPower'] == original['RecommendPower']
+    assert entry['DropTipItemID'] == original['DropTips']
+    for field, expected in [('NameTextID', original['BattleName']), ('TitleTextID', original['SceneName'])]:
+        context = texts[str(entry[field])]['Context']
+        assert language.get(context, context) == expected, (stage, field, expected)
 # Original GuideManager.StartGuide reads TbGuideTask; its defeat entry opens conversation 3046.
 raw_global = json.loads((root / 'research/config-study/tables/tbglobal.json').read_text(encoding='utf8'))[0]
 raw_guides = {row['ID']: row for row in json.loads(

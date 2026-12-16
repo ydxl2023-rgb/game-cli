@@ -12,6 +12,10 @@ public sealed partial class HomeVillageEntity
     /// <returns>Next UTC deadline or zero before unlock.</returns>
     public long SearchDeadline()
     {
+        var settings = Config.Excel.exploreSearchConfig[1];
+        if (!HasTaskReceipt(Config.Excel.homeFeatureConfig[settings.FeatureID].RequiredTaskID))
+            return 0;
+
         return state.explore.search?.nextRefreshTicks ?? 0;
     }
 
