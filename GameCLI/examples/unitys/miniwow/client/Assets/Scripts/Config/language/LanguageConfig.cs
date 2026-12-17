@@ -11346,6 +11346,271 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext388320 = 2030848525;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-16100007-Context-3885-2-0
+        /// 埋骨林地终年弥漫死气，无数探险者将宝藏埋入地下后再未归来。穿过这片林地，我们将真正踏出边境，见识这片世界更广阔的模样。
+        /// </summary>
+        public const int LGCommonTextContext388520 = 184238467;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372055-Context-3886-2-0
+        /// 1.环谷入口
+        /// </summary>
+        public const int LGCommonTextContext388620 = 2077488541;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372056-Context-3887-2-0
+        /// 2.蕨林小径
+        /// </summary>
+        public const int LGCommonTextContext388720 = 1083251317;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372057-Context-3888-2-0
+        /// 3.兽痕泥坡
+        /// </summary>
+        public const int LGCommonTextContext388820 = 1326379069;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372059-Context-3889-2-0
+        /// 5.碎骨浅滩
+        /// </summary>
+        public const int LGCommonTextContext388920 = 390545404;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372060-Context-3890-2-0
+        /// 6.苔石渡口
+        /// </summary>
+        public const int LGCommonTextContext389020 = 1572975662;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372061-Context-3891-2-0
+        /// 7.巨叶营地
+        /// </summary>
+        public const int LGCommonTextContext389120 = 70483792;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372063-Context-3892-2-0
+        /// 9.蛮兽岔路
+        /// </summary>
+        public const int LGCommonTextContext389220 = 1689791215;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372064-Context-3893-2-0
+        /// 10.环谷集结
+        /// </summary>
+        public const int LGCommonTextContext389320 = 308519223;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372065-Context-3894-2-0
+        /// 11.雨林旧道
+        /// </summary>
+        public const int LGCommonTextContext389420 = 1709809651;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372067-Context-3895-2-0
+        /// 13.迅猛兽巢
+        /// </summary>
+        public const int LGCommonTextContext389520 = 136235954;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372068-Context-3896-2-0
+        /// 14.原始树墙
+        /// </summary>
+        public const int LGCommonTextContext389620 = 1589202860;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372069-Context-3897-2-0
+        /// 15.兽骨栅栏
+        /// </summary>
+        public const int LGCommonTextContext389720 = 1848977194;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372071-Context-3898-2-0
+        /// 17.绿雾湿坡
+        /// </summary>
+        public const int LGCommonTextContext389820 = 1128935880;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372072-Context-3899-2-0
+        /// 18.猎牙岗哨
+        /// </summary>
+        public const int LGCommonTextContext389920 = 1028037400;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372073-Context-3900-2-0
+        /// 19.古林咆哮
+        /// </summary>
+        public const int LGCommonTextContext390020 = 69671744;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372075-Context-3901-2-0
+        /// 21.巨骨荒道
+        /// </summary>
+        public const int LGCommonTextContext390120 = 1592991921;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372076-Context-3902-2-0
+        /// 22.断牙石坡
+        /// </summary>
+        public const int LGCommonTextContext390220 = 963304311;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372077-Context-3903-2-0
+        /// 23.白骨拱门
+        /// </summary>
+        public const int LGCommonTextContext390320 = 1274838165;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372078-Context-3904-2-0
+        /// 24.骸骨洼地
+        /// </summary>
+        public const int LGCommonTextContext390420 = 1801536783;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372079-Context-3905-2-0
+        /// 25.裂齿营盘
+        /// </summary>
+        public const int LGCommonTextContext390520 = 1949129017;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372080-Context-3906-2-0
+        /// 26.兽脊小径
+        /// </summary>
+        public const int LGCommonTextContext390620 = 1071102644;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372081-Context-3907-2-0
+        /// 27.骨刺林口
+        /// </summary>
+        public const int LGCommonTextContext390720 = 837961046;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372082-Context-3908-2-0
+        /// 28.巨兽残骸
+        /// </summary>
+        public const int LGCommonTextContext390820 = 2112386620;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372083-Context-3909-2-0
+        /// 29.骸原深处
+        /// </summary>
+        public const int LGCommonTextContext390920 = 1015921610;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372085-Context-3910-2-0
+        /// 1.埋骨林口
+        /// </summary>
+        public const int LGCommonTextContext391020 = 865720734;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372086-Context-3911-2-0
+        /// 2.枯骨小径
+        /// </summary>
+        public const int LGCommonTextContext391120 = 1360939234;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372087-Context-3912-2-0
+        /// 3.断碑墓园
+        /// </summary>
+        public const int LGCommonTextContext391220 = 1390558762;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372089-Context-3913-2-0
+        /// 5.血烛路标
+        /// </summary>
+        public const int LGCommonTextContext391320 = 1439442447;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372090-Context-3914-2-0
+        /// 6.旧墓看台
+        /// </summary>
+        public const int LGCommonTextContext391420 = 401630904;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372091-Context-3915-2-0
+        /// 7.腐土回廊
+        /// </summary>
+        public const int LGCommonTextContext391520 = 1860807326;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372093-Context-3916-2-0
+        /// 9.林地钟声
+        /// </summary>
+        public const int LGCommonTextContext391620 = 289639177;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372094-Context-3917-2-0
+        /// 10.埋骨集结
+        /// </summary>
+        public const int LGCommonTextContext391720 = 374751925;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372095-Context-3918-2-0
+        /// 11.血色前庭
+        /// </summary>
+        public const int LGCommonTextContext391820 = 1926688113;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372097-Context-3919-2-0
+        /// 13.红烛长廊
+        /// </summary>
+        public const int LGCommonTextContext391920 = 1031467160;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372098-Context-3920-2-0
+        /// 14.忏悔石阶
+        /// </summary>
+        public const int LGCommonTextContext392020 = 603988467;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372099-Context-3921-2-0
+        /// 15.修士侧厅
+        /// </summary>
+        public const int LGCommonTextContext392120 = 1036203197;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372101-Context-3922-2-0
+        /// 17.锁链回廊
+        /// </summary>
+        public const int LGCommonTextContext392220 = 326198202;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372102-Context-3923-2-0
+        /// 18.烛火礼堂
+        /// </summary>
+        public const int LGCommonTextContext392320 = 36409786;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372103-Context-3924-2-0
+        /// 19.审判门厅
+        /// </summary>
+        public const int LGCommonTextContext392420 = 150194458;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372105-Context-3925-2-0
+        /// 21.地下圣堂
+        /// </summary>
+        public const int LGCommonTextContext392520 = 331417695;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372106-Context-3926-2-0
+        /// 22.血纹祭室
+        /// </summary>
+        public const int LGCommonTextContext392620 = 783579037;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372107-Context-3927-2-0
+        /// 23.低语书库
+        /// </summary>
+        public const int LGCommonTextContext392720 = 1292009667;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372109-Context-3928-2-0
+        /// 25.圣火祭坛
+        /// </summary>
+        public const int LGCommonTextContext392820 = 1357298332;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372110-Context-3929-2-0
+        /// 26.女祭司庭
+        /// </summary>
+        public const int LGCommonTextContext392920 = 1432828121;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372111-Context-3930-2-0
+        /// 27.血誓石环
+        /// </summary>
+        public const int LGCommonTextContext393020 = 1841759930;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372113-Context-3931-2-0
+        /// 29.终祷祭台
+        /// </summary>
+        public const int LGCommonTextContext393120 = 1326322547;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372115-Context-3932-2-0
+        /// 1.灰脊入口
+        /// </summary>
+        public const int LGCommonTextContext393220 = 98649344;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372116-Context-3933-2-0
+        /// 2.焦土矿道
+        /// </summary>
+        public const int LGCommonTextContext393320 = 60348812;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372117-Context-3934-2-0
+        /// 3.炭渣坡地
+        /// </summary>
+        public const int LGCommonTextContext393420 = 255173368;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372119-Context-3935-2-0
+        /// 5.兽人采掘场
+        /// </summary>
+        public const int LGCommonTextContext393520 = 670701753;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372120-Context-3936-2-0
+        /// 6.断梁矿架
+        /// </summary>
+        public const int LGCommonTextContext393620 = 432261388;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372121-Context-3937-2-0
+        /// 7.独眼岩窟
+        /// </summary>
+        public const int LGCommonTextContext393720 = 1447744798;
+        /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1250101-Description-3-7-0
         /// 随机对一名敌人造成攻击*&lt;color=#206100&gt;100%&lt;/color&gt;的伤害，自身每拥有一层&lt;color=#206100&gt; &lt;a href=Buff_9&gt;坚固&lt;/a&gt; &lt;/color&gt;，该技能伤害提高&lt;color=#206100&gt;8%&lt;/color&gt;，冷却3回合
         /// </summary>

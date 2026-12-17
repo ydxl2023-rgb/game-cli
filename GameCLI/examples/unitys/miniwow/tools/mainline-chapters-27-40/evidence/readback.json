@@ -1,0 +1,102 @@
+{
+  "id": "MW-056",
+  "status": "blocked",
+  "depends_on": [
+    "MW-055",
+    "MW-070",
+    "MW-072",
+    "MW-076",
+    "MW-077"
+  ],
+  "definition_sha256": "f86a17f197b9e486fe5c558223f01232dc03b0c7d1fdff5b6d7232f28daae3f7",
+  "progress_updated_at": "2026-12-17T12:15:21.392Z",
+  "appended": [
+    "tools/mainline-chapters-27-40/DELIVERY.md",
+    "tools/mainline-chapters-27-40/ROUNDS.md",
+    "tools/mainline-chapters-27-40/SOURCES.md",
+    "tools/mainline-chapters-27-40/evidence/delivery.csv",
+    "tools/mainline-chapters-27-40/evidence/new.csv",
+    "tools/mainline-chapters-27-40/evidence/sessions.csv",
+    "tools/mainline-chapters-27-40/evidence/events.csv",
+    "tools/mainline-chapters-27-40/evidence/battles.csv",
+    "tools/mainline-chapters-27-40/evidence/deliveries.csv",
+    "tools/mainline-chapters-27-40/evidence/supplements.json",
+    "tools/mainline-chapters-27-40/evidence/segments.csv",
+    "tools/mainline-chapters-27-40/evidence/clips.csv",
+    "tools/mainline-chapters-27-40/evidence/cli.csv",
+    "tools/mainline-chapters-27-40/independent/restore/history.csv",
+    "tools/mainline-chapters-27-40/independent/restore/R1.md",
+    "tools/mainline-chapters-27-40/independent/restore/R2.md",
+    "tools/mainline-chapters-27-40/independent/restore/R3.md",
+    "tools/mainline-chapters-27-40/independent/restore/terminal.txt",
+    "tools/mainline-chapters-27-40/independent/media/R1-sample.md",
+    "tools/mainline-chapters-27-40/independent/media/R2.md",
+    "tools/mainline-chapters-27-40/independent/media/R3.md"
+  ],
+  "note": "2026-12-17 MW-056 集中验收 3/3 结束。第27～40章正式配置145/145，旧78项复核，历史辅助同链自62908已领档实领新增67/67，逐项唯一到账。按用户授权补资源、高稀有满级满星及装备、非目标前置。实打固定31关含16目标，塔71/145/175，另37关与102层只补前置。11笔独立采集。按抽测范围功能、交易、迁移、恢复、代表画面独立通过，未签自然全链。40章4/4，63825后完整重启326收据无追踪，未派41。末点MW056-R3B/20261217-120105-602e7a8b/checkpoints/00061.json SHA256 1f4320af9be0c08f9f23d77af349f2c377453a764f0c8aec3e59964208ec85c4。13次精确恢复，停止未暂停。保留63501原文参数冲突、末章入口隐藏无法独立重开、短帧及历史全局代码3错与架构9处未覆盖。直接依赖MW-055仍blocked，整单未签收。未实施41章。",
+  "check": {
+    "table": "miniwow_resources.development_tasks",
+    "count": 78,
+    "missing": [],
+    "changed": [],
+    "dangling": [],
+    "counts": [
+      {
+        "milestone": "M0",
+        "status": "in_progress",
+        "count": 4
+      },
+      {
+        "milestone": "M0",
+        "status": "planned",
+        "count": 4
+      },
+      {
+        "milestone": "M1",
+        "status": "done",
+        "count": 2
+      },
+      {
+        "milestone": "M1",
+        "status": "in_progress",
+        "count": 2
+      },
+      {
+        "milestone": "M1",
+        "status": "review",
+        "count": 3
+      },
+      {
+        "milestone": "M2",
+        "status": "done",
+        "count": 9
+      },
+      {
+        "milestone": "M2",
+        "status": "review",
+        "count": 1
+      },
+      {
+        "milestone": "M3",
+        "status": "done",
+        "count": 11
+      },
+      {
+        "milestone": "M4",
+        "status": "blocked",
+        "count": 11
+      },
+      {
+        "milestone": "M4",
+        "status": "done",
+        "count": 24
+      },
+      {
+        "milestone": "M4",
+        "status": "planned",
+        "count": 7
+      }
+    ]
+  },
+  "ready": false
+}

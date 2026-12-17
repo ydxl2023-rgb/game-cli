@@ -10,7 +10,7 @@ def git(*args):
     return subprocess.check_output(['git', *args]).decode('utf-8')
 
 label = sys.argv[1]
-assert label in ('R1','R2','R3','R4','R5','R6','R7','R8','R9','R10')
+assert label in ('R1','R2','R3','R4','R5','R6','R7','R8','R9','R10','R11','R12')
 paths = git('ls-files', '-mo', '--exclude-standard', '-z', '--', 'client/Assets', 'config',
             'tools/mainline-chapters-15-26', 'tools/explore-system/configuration/verify_export.py', 'tools/statue-system', 'tools/tower-system', 'tools/arena-system/battle/prepare.py',
             'tools/prebattle-fidelity/collect-effects.py', 'tools/recruit/verify.py', 'tools/task-config',

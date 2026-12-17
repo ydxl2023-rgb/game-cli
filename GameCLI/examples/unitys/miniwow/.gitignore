@@ -389,3 +389,15 @@ __pycache__/
 /tools/manor-plunder-cheer/**/*preferences.json
 /tools/manor-plunder-cheer/**/typed-*.json
 /tools/manor-plunder-cheer/**/native-*.json
+
+# Chapters 27-40 keep review summaries and hashes, never local saves or recordings.
+/tools/mainline-chapters-27-40/**/runs/
+/tools/mainline-chapters-27-40/**/cache/
+/tools/mainline-chapters-27-40/**/backups/
+/tools/mainline-chapters-27-40/**/checkpoints/
+/tools/mainline-chapters-27-40/**/recordings-*/
+/tools/mainline-chapters-27-40/**/*.mp4
+/tools/mainline-chapters-27-40/**/*.jsonl
+/tools/mainline-chapters-27-40/**/*preferences.json
+/tools/mainline-chapters-27-40/**/typed-*.json
+/tools/mainline-chapters-27-40/**/native-*.json

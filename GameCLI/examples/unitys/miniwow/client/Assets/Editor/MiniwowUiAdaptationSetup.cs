@@ -124,6 +124,56 @@ public static class MiniwowUiAdaptationSetup
         }
     }
 
+    /// <summary>Applies the stage feedback clearance and single-line recruitment percentages.</summary>
+    /// <param name="operation">Explicit preview or write request.</param>
+    private static void RepairReadability(string operation)
+    {
+        var result = new JObject();
+        foreach (string page in new[] { "Battle/UIBattleEntry", "Recruit/UIRecruitCall" })
+        {
+            string path = "Assets/Data/Widgets/" + page + ".prefab";
+            var root = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                if (page == "Battle/UIBattleEntry")
+                {
+                    var message = (RectTransform)root.transform.Find("Feedback");
+                    var back = (RectTransform)root.transform.Find("StageVisible/StageBackClick");
+                    float top = back.anchoredPosition.y + back.rect.yMax;
+                    float center = top + 18f - message.rect.yMin;
+                    result["previousY"] = message.anchoredPosition.y;
+                    result["feedbackY"] = center;
+                    message.anchoredPosition = new Vector2(message.anchoredPosition.x, center);
+                }
+                else
+                {
+                    var rows = root.transform.Find("LevelUpPopupVisible/LevelUpRows");
+                    if (rows.childCount != 4)
+                        throw new InvalidDataException("Unexpected recruitment upgrade row count.");
+
+                    result["wrapping"] = rows.GetComponentsInChildren<Text>(true).Count(text =>
+                        (text.name == "Current" || text.name == "Difference")
+                        && text.horizontalOverflow == HorizontalWrapMode.Wrap);
+                    foreach (Transform row in rows)
+                        MiniwowRecruitCompletionSetup.FitUpgradeRow(row);
+                }
+
+                if (operation == "readability-apply")
+                {
+                    PrefabUtility.SaveAsPrefabAsset(root, path, out bool saved);
+                    if (!saved)
+                        throw new IOException(path);
+                }
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
+        File.WriteAllText("Library/" + operation + ".json", result.ToString());
+    }
+
     /// <summary>Executes diagnostic requests without disturbing the open scene or player storage.</summary>
     private static void Poll()
     {
@@ -137,7 +187,9 @@ public static class MiniwowUiAdaptationSetup
         {
             MiniwowAndroidBuildSetup.RequireIdentity();
             Directory.CreateDirectory(evidencePath);
-            if (operation == "audit") Audit();
+            if (operation == "readability-preview" || operation == "readability-apply")
+                RepairReadability(operation);
+            else if (operation == "audit") Audit();
             else if (operation == "home-header")
             {
                 const string prefix = "../../client/Library/GameCLI/HomeHeader/";

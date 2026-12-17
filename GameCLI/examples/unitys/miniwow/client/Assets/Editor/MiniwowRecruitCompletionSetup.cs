@@ -1418,7 +1418,21 @@ public static class MiniwowRecruitCompletionSetup
             bool upgrade = source == "HeroCallLvUpItem";
             RenameWithin(row, upgrade ? "title" : "prob1", "Current");
             RenameWithin(row, upgrade ? "prob" : "prob2", upgrade ? "Difference" : "Next");
+            if (upgrade)
+                FitUpgradeRow(row);
+
             Label(row, upgrade ? "Next" : "Difference", 0, 0, 1, 1, 1).gameObject.SetActive(false);
+        }
+    }
+
+    /// <summary>Keeps percentages on one line within the original probability columns.</summary>
+    /// <param name="row">Original upgrade row with the renamed metadata targets.</param>
+    internal static void FitUpgradeRow(Transform row)
+    {
+        foreach (string column in new[] { "Current", "Difference" })
+        {
+            var text = Find(row, column).GetComponent<Text>();
+            text.horizontalOverflow = HorizontalWrapMode.Overflow;
         }
     }
 

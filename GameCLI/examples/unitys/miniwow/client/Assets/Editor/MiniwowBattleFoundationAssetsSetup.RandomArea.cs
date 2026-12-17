@@ -14,20 +14,35 @@ public static partial class MiniwowBattleFoundationAssetsSetup
     /// <param name="dryRun">Check decoded inputs and the original resources without editing assets.</param>
     /// <param name="lake">Use the third area source selection instead of the second area mine.</param>
     /// <param name="completion">Append lake stages seven through thirty and the remaining random previews.</param>
+    /// <param name="chapterBattles">Install chapter encounters through area six stage eight.</param>
     /// <returns>Identities of the added encounters and the native rooms.</returns>
-    private static JObject InstallAreaExpansion(bool dryRun, bool lake, bool completion = false)
+    private static JObject InstallAreaExpansion(bool dryRun, bool lake, bool completion = false,
+        bool chapterBattles = false)
     {
         MiniwowAndroidBuildSetup.RequireIdentity();
         string folder = lake ? "Library/GameCLI/LakeExpansion/" : "Library/GameCLI/MineExpansion/";
         if (completion)
             folder = "Library/GameCLI/LakeCompletion/";
 
+        if (chapterBattles)
+            folder = "Library/GameCLI/ChapterBattles/";
+
         var source = JObject.Parse(File.ReadAllText(folder + "room-source.json"));
         var bindings = JObject.Parse(File.ReadAllText(folder + "bindings.json"));
         var particles = JArray.Parse(File.ReadAllText(folder + "effects-source.json"));
         var rooms = (JObject)bindings["rooms"];
         int identities = rooms.Properties().Sum(row => row.Value.Count());
-        if (completion)
+        if (chapterBattles)
+        {
+            int[] previews = { 204001, 204002, 204003, 204004, 204005, 205001, 205002, 205003, 205004,
+                205005, 206001, 206002, 206004 };
+            var maps = rooms.Properties().Select(room => "Assets/Data/Scenes/Battle/" + room.Name + ".prefab");
+            if (identities != 635 || !bindings["previews"].Values<int>("stage").SequenceEqual(previews)
+                || rooms.Count != 10 || !source["rooms"].Values<string>("destination").SequenceEqual(maps)
+                || particles.Count != 13 || bindings["plays"].Count() != 31)
+                throw new InvalidDataException("Unexpected chapter battle source selection.");
+        }
+        else if (completion)
         {
             var previews = bindings["previews"].Select(row => (int)row["stage"]);
             if (identities != 213 || !previews.SequenceEqual(new[] { 203002, 203003, 203005 })
@@ -72,6 +87,9 @@ public static partial class MiniwowBattleFoundationAssetsSetup
             string path = "Assets/Data/Scenes/Battle/" + room.Name + ".prefab";
             bool hasBoss = room.Value.Any(row => (bool)row["isBoss"] && (int)row["aliasFromModelId"] == 0);
             var plays = bindings["plays"].Where(play => hasBoss || (bool?)play["boss"] == false);
+            if (chapterBattles)
+                plays = plays.Where(play => play["rooms"].Values<string>().Contains(room.Name));
+
             var catalog = new JObject
             {
                 ["models"] = room.Value,
@@ -83,7 +101,9 @@ public static partial class MiniwowBattleFoundationAssetsSetup
                 BindRandomArea(path, catalog);
                 if (hasBoss)
                 {
-                    if (lake)
+                    if (chapterBattles)
+                        catalog["plays"] = new JArray(plays.Where(play => !string.IsNullOrEmpty((string)play["cast"])));
+                    else if (lake)
                         catalog["plays"] = new JArray(plays.Where(play => (bool)play["boss"]));
 
                     BindMineTimeline(path, catalog);

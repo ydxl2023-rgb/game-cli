@@ -1,0 +1,113 @@
+{
+  "Home": {
+    "file": "check-1797512861132-Home.json",
+    "sha256": "0e740e1721c5e77d255da647cdd75f70a1b54bf630bebc602566898b72f7a436",
+    "status": "passed",
+    "statistics": {
+      "files": 77,
+      "lines": 19257,
+      "blankLines": 3180,
+      "commentLines": 3300,
+      "members": 1773,
+      "documentedMembers": 1773,
+      "blankLineRate": 0.16513475619255336,
+      "commentLineRate": 0.17136625642623463,
+      "documentedMemberRate": 1
+    },
+    "findings": 13
+  },
+  "Task": {
+    "file": "check-1797512861132-Task.json",
+    "sha256": "2771da582fc672a76852e8baed7d21e93e61f4525a3c1bcb1511d2e9aad5aecf",
+    "status": "passed",
+    "statistics": {
+      "files": 26,
+      "lines": 4190,
+      "blankLines": 690,
+      "commentLines": 699,
+      "members": 441,
+      "documentedMembers": 441,
+      "blankLineRate": 0.16467780429594273,
+      "commentLineRate": 0.1668257756563246,
+      "documentedMemberRate": 1
+    },
+    "findings": 3
+  },
+  "Statue": {
+    "file": "check-1797512861132-Statue.json",
+    "sha256": "f04326386465d7f1cb3ca3ffb19681146082cc1cd6fea8b4c1d2215a7bcc5e53",
+    "status": "passed",
+    "statistics": {
+      "files": 9,
+      "lines": 2516,
+      "blankLines": 424,
+      "commentLines": 413,
+      "members": 280,
+      "documentedMembers": 280,
+      "blankLineRate": 0.1685214626391097,
+      "commentLineRate": 0.16414944356120828,
+      "documentedMemberRate": 1
+    },
+    "findings": 2
+  },
+  "architecture": {
+    "file": "check-1797512861132-architecture.json",
+    "sha256": "c4cb745459bd926712923ac99831eca11f8511f3bb3ffe8917b24e971a8c4e8d",
+    "status": "incomplete",
+    "statistics": {
+      "files": 661,
+      "systems": 22
+    },
+    "findings": 9
+  },
+  "profiles": [
+    {
+      "symbols": [],
+      "statistics": {
+        "files": 661,
+        "systems": 22
+      },
+      "issues": []
+    },
+    {
+      "symbols": [
+        "UNITY_EDITOR"
+      ],
+      "statistics": {
+        "files": 661,
+        "systems": 22
+      },
+      "issues": []
+    },
+    {
+      "symbols": [
+        "DEVELOPMENT_BUILD"
+      ],
+      "statistics": {
+        "files": 661,
+        "systems": 22
+      },
+      "issues": []
+    }
+  ],
+  "raw": {
+    "before.json": "640562ccf93b2e36be7c74cf8fc091e097c5d4d62c8df191bb0cad5c0dc88f26",
+    "applied.json": "640562ccf93b2e36be7c74cf8fc091e097c5d4d62c8df191bb0cad5c0dc88f26",
+    "after.json": "7cc12e1075da418b5b5c8e2d4acdc3df0068fe4b275fb20c6bbf72a59063968d",
+    "drift.txt": "c13348833854e01eaa152744975527cb34d22d36ba1d225cced8fccfe21a4a3c",
+    "compile.json": "9dba6fb050a4f801225b38e0a6b5075bfc8cae30f5968b2f5bdb1a49f43fabb6",
+    "console.json": "ffd724ee7e8b8b2b2b183a522a9a894548d87ba9b28449ee2a527691a39c309c",
+    "build.log": "3fc6d7124b356e94342d197ee65008c3c52eb8c94e620de95035cc88f512b645",
+    "run.log": "00f8e9850c1228ab0e810f2d6f1984972edf682740503eb911c52b1f048290e4",
+    "run2.log": "fe04c60ed3c235fc810749a71c4b19cf7776f058f5b565a8d16ba780fac35db3",
+    "cold.log": "a27bbe3352eac2e4ebe525b4c2ea4144d4d4c0a2d3bcdc1065cdc06daf772d81",
+    "v2-compile.json": "d60242f7eb86af59082ce540f7ea82fe5ca24054c1c56818fba084b996c05eae",
+    "v2-console.json": "60fd40958db7ad2201eff61cadd27d7e96b036b3828e29857a3ddef534c2bd9c",
+    "build3.log": "f1cd3d4af70d024eed955deb6abad46c7f5585670e8274112875e2ad8aebc008",
+    "checks.log": "36cda03d4ccd79edc171a414ea73cda35013826a173120e2c1cae75a8c88930f",
+    "profiles.log": "a6d1ee13f9ae5becf0b035794682eb711b12366a4137d4befd23c0d2a6bc0c97",
+    "symbols.json": "190bf8aedbf6f91361e7a2e4e5fe3dfbc6119f02bb703034618635a8d742d892",
+    "editor.json": "4babdd381a73c83cb0c9acb28d6249b6311d8fb3008f83fc2f0cb7b21b80a729",
+    "end-console.json": "195bec0316d0660ce7e4fe02a4dc01be5d519b1bd07879e3b8b5692c0dcf1670"
+  }
+}

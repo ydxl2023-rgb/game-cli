@@ -92,6 +92,7 @@ public sealed partial class TaskSystem : RuntimeSystem
         if (changed)
             collection.Save();
 
+        PrepareChapterRewards(collection);
         UISystem.GetSingleton().OpenWidget<UITaskFinish>(OnAnnouncementsOpened);
         guides = new TaskGuideRunner(Config.Excel.taskGuideConfig,
             collection.HasGuideGroup, collection.SaveGuideGroup);
@@ -328,6 +329,7 @@ public sealed partial class TaskSystem : RuntimeSystem
             collection.ActivateForgeTasks(village);
 
         collection.Save();
+        PrepareChapterRewards(collection);
         if (village != null)
             VillageTaskObservations.ReportEquipment(village);
     }
@@ -377,7 +379,7 @@ public sealed partial class TaskSystem : RuntimeSystem
             return;
 
         pendingJourneyEvent = 0;
-        if (guides.Start(task.configuration.GuideID))
+        if (guides.Start(task.configuration.GuideID, task: task.configuration))
             guidedTaskId = guides.nodeId == 0 ? 0 : message.taskId;
     }
 

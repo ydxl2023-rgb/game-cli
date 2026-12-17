@@ -56,7 +56,7 @@ assert len(settings) == 1 and settings['1']['ID'] == 1
 assert str(settings['1']['InitialChapterID']) in tables['TaskChapter']
 release = read(ROOT/'tools/task-config/chapter-release.json')
 terminal = release['chapter']
-assert (terminal, release['count']) in ((27, 2), (28, 10), (28, 11), (33, 5))
+assert (terminal, release['count']) in ((27, 2), (28, 10), (28, 11), (33, 5), (40, 4))
 deferred = []
 for chapter in tables['TaskChapter'].values():
     expected = chapter['ID'] + 1 if 1 <= chapter['ID'] < terminal else 0
@@ -105,6 +105,8 @@ for original in source('tbchaptertask'):
         assert expected_tasks == list(range(62801, 62816))
     if original['ID'] == 33:
         assert expected_tasks[:6] == [63301, 63302, 63011, 63012, 62908, 63303]
+    if original['ID'] == 40:
+        assert expected_tasks == [63822, 63823, 63824, 63825]
     if original['ID'] == terminal:
         count = release['count']
         expected_tasks, deferred = expected_tasks[:count], expected_tasks[count:]

@@ -1,0 +1,90 @@
+{
+  "id": "MW-056",
+  "status": "blocked",
+  "definition_sha256": "f86a17f197b9e486fe5c558223f01232dc03b0c7d1fdff5b6d7232f28daae3f7",
+  "depends_on": [
+    "MW-055",
+    "MW-070",
+    "MW-072",
+    "MW-076",
+    "MW-077"
+  ],
+  "progress_updated_at": "2026-12-17T12:36:37.648Z",
+  "note": "2026-12-17 用户追加一轮，MW-056 4/4 结束。原145项实领和R3B/00061末点不变。仅9个展示专项，六次晋升和三店各核一次升级，0战斗0领奖。全局代码3错归零，24 review。架构默认9项条件分支仍incomplete，同一分析器按正式、编辑器、开发三组补查661文件22系统，均0问题。9次精确恢复，Console 0错误。独立抽测章节图标9/9、晋升换盾与完整结果6/6、三店换档3/3通过。63506、63806首次进入村庄各一帧暂空，保留未过。 任务完成淡入符合原作，气泡按已确认原位允许重叠。保留63501原文冲突、已领末章无入口重开、MW-055前置阻断。未开启41章。",
+  "appended": [
+    "tools/mainline-chapters-27-40/R4.md",
+    "tools/mainline-chapters-27-40/candidates/R4.json",
+    "tools/mainline-chapters-27-40/evidence/R4.csv",
+    "tools/mainline-chapters-27-40/evidence/R4-checks.json",
+    "tools/mainline-chapters-27-40/evidence/finish056.txt",
+    "tools/mainline-chapters-27-40/independent/restore/R4.md",
+    "tools/mainline-chapters-27-40/independent/restore/R4-side.csv",
+    "tools/mainline-chapters-27-40/independent/restore/R4-static.txt",
+    "tools/mainline-chapters-27-40/independent/media/R4.md"
+  ],
+  "check": {
+    "table": "miniwow_resources.development_tasks",
+    "count": 78,
+    "missing": [],
+    "changed": [],
+    "dangling": [],
+    "counts": [
+      {
+        "milestone": "M0",
+        "status": "in_progress",
+        "count": 4
+      },
+      {
+        "milestone": "M0",
+        "status": "planned",
+        "count": 4
+      },
+      {
+        "milestone": "M1",
+        "status": "done",
+        "count": 2
+      },
+      {
+        "milestone": "M1",
+        "status": "in_progress",
+        "count": 2
+      },
+      {
+        "milestone": "M1",
+        "status": "review",
+        "count": 3
+      },
+      {
+        "milestone": "M2",
+        "status": "done",
+        "count": 9
+      },
+      {
+        "milestone": "M2",
+        "status": "review",
+        "count": 1
+      },
+      {
+        "milestone": "M3",
+        "status": "done",
+        "count": 11
+      },
+      {
+        "milestone": "M4",
+        "status": "blocked",
+        "count": 11
+      },
+      {
+        "milestone": "M4",
+        "status": "done",
+        "count": 24
+      },
+      {
+        "milestone": "M4",
+        "status": "planned",
+        "count": 7
+      }
+    ]
+  },
+  "ready": false
+}

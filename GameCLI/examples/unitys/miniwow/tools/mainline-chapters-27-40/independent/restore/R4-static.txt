@@ -1,0 +1,24 @@
+overlay 359
+change client/Assets/Scripts/Common/ViewportSafeArea.cs
+change client/Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs
+change client/Assets/Scripts/Systems/FirstRecharge/FirstRechargeSystem.cs
+change client/Assets/Scripts/Systems/Home/UI/UIHomeSettlement.cs
+change client/Assets/Scripts/Systems/Task/TaskSystem.Chapter.cs
+change client/Assets/Scripts/Systems/Task/TaskSystem.cs
+change tools/mainline-chapters-27-40/freeze.py
+change tools/mainline-chapters-27-40/route/presentation056.py
+change tools/mainline-chapters-27-40/symbols.mjs
+code passed Counter({('OX020', 'review'): 14, ('OX017', 'review'): 10})
+Assets/Scripts/Systems/FirstRecharge/FirstRechargeSystem.cs 2 0e2fc18f8e66 3b758f6383bb 3b758f6383bb
+Assets/Scripts/Systems/FirstRecharge/UI/UIFirstRecharge.cs 3 e85cdfc4e008 c59e4c5ea240 c59e4c5ea240
+Assets/Scripts/Systems/Home/HomeSystem.cs 2 2d8c82207a3b 35a93c3a6a9d 35a93c3a6a9d
+Assets/Scripts/Systems/Home/HomeSystem.Gm.cs 1 7d5f78eee23e e5b2cc23051d e5b2cc23051d
+Assets/Scripts/Systems/Home/HomeVillageEntity.FirstRecharge.cs 2 9abbcbb30871 c9e2360b11cc c9e2360b11cc
+Assets/Scripts/Systems/Home/HomeVillageEntity.Gm.cs 1 904ce3809938 8201cf2c7f74 8201cf2c7f74
+Assets/Scripts/Systems/Home/UI/UIHome.cs 2 7371732b6d6d 77d4c79028df 77d4c79028df
+Assets/Scripts/Systems/Home/UI/UIHome.Gm.cs 2 b507888c0e17 14d8b784d831 14d8b784d831
+Assets/Scripts/Systems/Recruit/RecruitEntity.Rewards.cs 1 2128de371634 04f54e8e7584 04f54e8e7584
+guards 16 profiles 3
+reward sprites 38 missing 0 []
+shop sprites 143 missing 0 []
+settlement sprites 55 missing 0 []

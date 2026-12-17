@@ -1,0 +1,146 @@
+﻿chapter,position,task,description,condition,shape,p1,p2,p3,target,guideChain,rewards,consumer,talk,autoUse,reuse,basis
+27,1,62701,与兄弟对话,FinishTalk,EmptyCondition,0,0,0,1,1000040,70001x10,RecruitSystem.ReportProgress,3050,,manor-resource-system/DELIVERY.md,历史辅助
+27,2,62702,去领地采集1次资源,ManorHasGatheredResource,EmptyCondition,0,0,0,1,1058001 1058002 1058003 1058004 1058005 1058006 1058007,81001x3,HomeVillageEntity.ManorProgressFor,0,,manor-resource-system/DELIVERY.md,历史辅助
+27,3,62703,累计招募次数,TotalHeroRecruitmentCount,EmptyCondition,0,0,0,27,1000003,70001x10,RecruitSystem.ReportProgress,0,,manor-mystic-realm/DELIVERY.md,历史辅助
+27,4,62704,通关月影湖1.雾沼入口,PassedBattleId,OneParamCondition,103001,0,0,1,1004097 1004098 1004099 1004100,70001x10000,BattleSystem.ReportPassed,0,,manor-mystic-realm/DELIVERY.md,历史辅助
+27,5,62705,升级铁匠铺到7级,BuildingUpLevelTo,OneParamCondition,60002,0,0,7,1023001 1023002,70001x10000,VillageTaskObservations.ReportProgress,0,,manor-mystic-realm/DELIVERY.md,历史辅助
+27,6,62706,升级裁缝铺到7级,BuildingUpLevelTo,OneParamCondition,60016,0,0,7,1023003 1023004,70001x10000,VillageTaskObservations.ReportProgress,0,,manor-mystic-realm/DELIVERY.md,历史辅助
+27,7,62707,升级炼金商店到7级,BuildingUpLevelTo,OneParamCondition,60003,0,0,7,1023005 1023006,70001x10,VillageTaskObservations.ReportProgress,0,,manor-mystic-realm/DELIVERY.md,历史辅助
+27,8,62708,通关月影湖4.荧火浅滩,PassedBattleId,OneParamCondition,103004,0,0,1,1004101 1004102 1004103 1004104,70001x10,BattleSystem.ReportPassed,0,,manor-mystic-realm/DELIVERY.md,历史辅助
+28,1,62801,提升幽暗沼泽探索等级,AreaExploreLevelTo,OneParamCondition,3,0,0,2,1039001 1039002 1039003,83008x1 83009x5,ExploreSystem.ReportProgress,0,,manor-mystic-realm/DELIVERY.md,历史辅助
+28,2,62802,完成任意一次副本,AssembleRandomBossTimes,EmptyCondition,0,0,0,1,1040022 1040023 1040024,70001x10,BattleSystem.ReportProgress,0,,manor-mystic-realm/DELIVERY.md,历史辅助
+28,3,62803,使村庄等级达到中级村庄II,GuildLevelTo,EmptyCondition,0,0,0,8,1006001 1006002 1006003,70001x10,VillageTaskObservations.ReportProgress,0,,manor-mystic-realm/DELIVERY.md,历史辅助
+28,4,62804,安排13名英雄入驻村庄,EquipHeroTimes,EmptyCondition,0,0,0,13,1003001 1003002,70001x10,BattleSystem.ReportProgress,0,,manor-mystic-realm/DELIVERY.md,历史辅助
+28,5,62805,装备至少30级武器人数,HeroEquipmentLevel,ThreeParamCondition,3,0,1,2,1000001,70001x10,BlacksmithEntity.CountEquippedHeroes,0,,manor-mystic-realm/DELIVERY.md,历史辅助
+28,6,62806,装备至少30级防具人数,HeroEquipmentLevel,ThreeParamCondition,3,0,0,2,1000015,70001x10,BlacksmithEntity.CountEquippedHeroes,0,,manor-mystic-realm/DELIVERY.md,历史辅助
+28,7,62807,装备至少30级饰品人数,HeroEquipmentLevel,ThreeParamCondition,3,0,2,2,1000002,70001x10,BlacksmithEntity.CountEquippedHeroes,0,,manor-mystic-realm/DELIVERY.md,历史辅助
+28,8,62808,通关月影湖6.沼泽边哨,PassedBattleId,OneParamCondition,103006,0,0,1,1004105 1004106 1004107 1004108,70001x10,BattleSystem.ReportPassed,0,,manor-mystic-realm/DELIVERY.md,历史辅助
+28,9,62809,在领地采集1次资源,ManorGatherResourceTimes,TwoParamCondition,-1,0,0,1,1071001 1071002,70001x10,HomeVillageEntity.ManorProgressFor,0,,manor-mystic-realm/DELIVERY.md,历史辅助
+28,10,62810,探索领地秘境难度1第1层,MysticRealmCompleteStage,OneParamCondition,1,0,0,1,1059001 1059002 1059003 1059004 1059005 1059006,70001x10,HomeVillageEntity.ManorProgressFor,0,,manor-mystic-realm/DELIVERY.md,历史辅助
+28,11,62811,挑战领地战役关卡1,CampaignCompleteStage,OneParamCondition,1,0,0,1,1060001 1060002 1060003 1060004 1060005 1060006,70001x10,HomeVillageEntity.ManorProgressFor,0,,manor-campaign/DELIVERY.md,历史辅助
+28,12,62812,装备至少30级武器人数,HeroEquipmentLevel,ThreeParamCondition,3,0,1,3,1000001,70001x10,BlacksmithEntity.CountEquippedHeroes,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+28,13,62813,装备至少30级防具人数,HeroEquipmentLevel,ThreeParamCondition,3,0,0,3,1000015,70001x10,BlacksmithEntity.CountEquippedHeroes,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+28,14,62814,装备至少30级饰品人数,HeroEquipmentLevel,ThreeParamCondition,3,0,2,3,1000002,70001x10,BlacksmithEntity.CountEquippedHeroes,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+28,15,62815,通关月影湖8.灰藤岔路,PassedBattleId,OneParamCondition,103008,0,0,1,1004109 1004110 1004111 1004112,70001x10,BattleSystem.ReportPassed,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+29,1,62901,提升幽暗沼泽探索等级,AreaExploreLevelTo,OneParamCondition,3,0,0,3,1039001 1039002 1039003,83008x1 83009x5,ExploreSystem.ReportProgress,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+29,2,62902,完成任意一次副本,AssembleRandomBossTimes,EmptyCondition,0,0,0,1,1040025 1040026 1040027,70001x10000,BattleSystem.ReportProgress,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+29,3,62903,升级铁匠铺到8级,BuildingUpLevelTo,OneParamCondition,60002,0,0,8,1023001 1023002,70001x10000,VillageTaskObservations.ReportProgress,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+29,4,62904,升级裁缝铺到8级,BuildingUpLevelTo,OneParamCondition,60016,0,0,8,1023003 1023004,70001x10000,VillageTaskObservations.ReportProgress,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+29,5,62905,升级炼金商店到8级,BuildingUpLevelTo,OneParamCondition,60003,0,0,8,1023005 1023006,70001x10,VillageTaskObservations.ReportProgress,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+29,6,62906,通关月影湖10.雾沼集结,PassedBattleId,OneParamCondition,103010,0,0,1,1004113 1004114 1004115 1004116,70001x10,BattleSystem.ReportPassed,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+29,7,62909,装备至少30级绿品武器人数,HeroEquipmentLevel,ThreeParamCondition,3,1,1,2,1000001,70001x10,BlacksmithEntity.CountEquippedHeroes,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+29,8,62910,装备至少30级绿品防具人数,HeroEquipmentLevel,ThreeParamCondition,3,1,0,2,1000015,70001x10,BlacksmithEntity.CountEquippedHeroes,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+29,9,62911,装备至少30级绿品饰品人数,HeroEquipmentLevel,ThreeParamCondition,3,1,2,2,1000002,70001x10,BlacksmithEntity.CountEquippedHeroes,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+29,10,62912,通关月影湖12.破网滩涂,PassedBattleId,OneParamCondition,103012,0,0,1,1004117 1004118 1004119 1004120,70001x10,BattleSystem.ReportPassed,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+30,1,63001,提升幽暗沼泽探索等级,AreaExploreLevelTo,OneParamCondition,3,0,0,4,1039001 1039002 1039003,83009x5,ExploreSystem.ReportProgress,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+30,2,63002,完成30级橙色稀有度副本,AssembleAreaQualityRandomBoss,TwoParamCondition,3,4,0,1,1040031 1040032 1040033,76039x12 76041x4 310411x1,BattleSystem.ReportSearchProgress,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+30,3,63003,装备至少30级橙品装备人数,HeroEquipmentLevel,ThreeParamCondition,3,4,-1,1,1000015,70001x10,BlacksmithEntity.CountEquippedHeroes,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+30,4,63004,完成任意一次副本,AssembleRandomBossTimes,EmptyCondition,0,0,0,1,1040022 1040023 1040024,70001x10,BattleSystem.ReportProgress,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+30,5,63005,使村庄等级达到中级村庄III,GuildLevelTo,EmptyCondition,0,0,0,9,1006001 1006002 1006003,70001x10,VillageTaskObservations.ReportProgress,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+30,6,63006,安排14名英雄入驻村庄,EquipHeroTimes,EmptyCondition,0,0,0,14,1003001 1003002,70001x10,BattleSystem.ReportProgress,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+30,7,63007,装备至少30级绿品武器人数,HeroEquipmentLevel,ThreeParamCondition,3,1,1,3,1000001,70001x10,BlacksmithEntity.CountEquippedHeroes,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+30,8,63008,装备至少30级绿品防具人数,HeroEquipmentLevel,ThreeParamCondition,3,1,0,3,1000015,70001x10,BlacksmithEntity.CountEquippedHeroes,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+30,9,63009,装备至少30级绿品饰品人数,HeroEquipmentLevel,ThreeParamCondition,3,1,2,3,1000002,70001x10,BlacksmithEntity.CountEquippedHeroes,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+30,10,63010,通关月影湖14.泡沫水洼,PassedBattleId,OneParamCondition,103014,0,0,1,1004121 1004122 1004123 1004124,70001x10,BattleSystem.ReportPassed,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+30,11,63014,装备至少30级绿品武器人数,HeroEquipmentLevel,ThreeParamCondition,3,1,1,5,1000001,70001x10,BlacksmithEntity.CountEquippedHeroes,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+30,12,63015,装备至少30级绿品防具人数,HeroEquipmentLevel,ThreeParamCondition,3,1,0,5,1000015,70001x10,BlacksmithEntity.CountEquippedHeroes,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+30,13,63016,装备至少30级绿品饰品人数,HeroEquipmentLevel,ThreeParamCondition,3,1,2,5,1000002,70001x10,BlacksmithEntity.CountEquippedHeroes,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+30,14,63017,通关月影湖16.乱鳞巢穴,PassedBattleId,OneParamCondition,103016,0,0,1,1004125 1004126 1004127 1004128,70001x10,BattleSystem.ReportPassed,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+31,1,63101,提升幽暗沼泽探索等级,AreaExploreLevelTo,OneParamCondition,3,0,0,5,1039001 1039002 1039003,83008x1 83009x5,ExploreSystem.ReportProgress,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+31,2,63102,完成任意一次副本,AssembleRandomBossTimes,EmptyCondition,0,0,0,1,1040028 1040029 1040030,70001x10000,BattleSystem.ReportProgress,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+31,3,63103,升级铁匠铺到9级,BuildingUpLevelTo,OneParamCondition,60002,0,0,9,1023001 1023002,70001x10000,VillageTaskObservations.ReportProgress,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+31,4,63104,升级裁缝铺到9级,BuildingUpLevelTo,OneParamCondition,60016,0,0,9,1023003 1023004,70001x10000,VillageTaskObservations.ReportProgress,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+31,5,63105,升级炼金商店到9级,BuildingUpLevelTo,OneParamCondition,60003,0,0,9,1023005 1023006,70001x10,VillageTaskObservations.ReportProgress,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+31,6,63106,通关月影湖18.潮声洞口,PassedBattleId,OneParamCondition,103018,0,0,1,1004129 1004130 1004131 1004132,83008x1,BattleSystem.ReportPassed,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+31,7,63107,完成任意一次副本,AssembleRandomBossTimes,EmptyCondition,0,0,0,1,1040028 1040029 1040030,70001x10,BattleSystem.ReportProgress,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+31,8,63108,装备至少30级蓝品武器人数,HeroEquipmentLevel,ThreeParamCondition,3,2,1,2,1000001,70001x10,BlacksmithEntity.CountEquippedHeroes,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+31,9,63109,装备至少30级蓝品防具人数,HeroEquipmentLevel,ThreeParamCondition,3,2,0,2,1000015,70001x10,BlacksmithEntity.CountEquippedHeroes,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+31,10,63110,装备至少30级蓝品饰品人数,HeroEquipmentLevel,ThreeParamCondition,3,2,2,2,1000002,70001x10,BlacksmithEntity.CountEquippedHeroes,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+31,11,63111,通关月影湖20.鱼人集结,PassedBattleId,OneParamCondition,103020,0,0,1,1004133 1004134 1004135 1004136,70001x10,BattleSystem.ReportPassed,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+32,1,63201,提升幽暗沼泽探索等级,AreaExploreLevelTo,OneParamCondition,3,0,0,6,1039001 1039002 1039003,83009x5,ExploreSystem.ReportProgress,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+32,2,63202,使村庄等级达到高级村庄,GuildLevelTo,EmptyCondition,0,0,0,10,1006001 1006002 1006003,70001x10,VillageTaskObservations.ReportProgress,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+32,3,63203,安排15名英雄入驻村庄,EquipHeroTimes,EmptyCondition,0,0,0,15,1003001 1003002,70001x10,BattleSystem.ReportProgress,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+32,4,63204,装备至少30级蓝品武器人数,HeroEquipmentLevel,ThreeParamCondition,3,2,1,3,1000001,70001x10,BlacksmithEntity.CountEquippedHeroes,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+32,5,63205,装备至少30级蓝品防具人数,HeroEquipmentLevel,ThreeParamCondition,3,2,0,3,1000015,70001x10,BlacksmithEntity.CountEquippedHeroes,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+32,6,63206,装备至少30级蓝品饰品人数,HeroEquipmentLevel,ThreeParamCondition,3,2,2,3,1000002,70001x10,BlacksmithEntity.CountEquippedHeroes,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+32,7,63207,通关月影湖24.断舟码头,PassedBattleId,OneParamCondition,103024,0,0,1,1004137 1004138 1004139 1004140,83008x1,BattleSystem.ReportPassed,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+32,8,63208,完成任意一次副本,AssembleRandomBossTimes,EmptyCondition,0,0,0,1,1040028 1040029 1040030,70001x10,BattleSystem.ReportProgress,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+32,9,63209,装备至少30级蓝品武器人数,HeroEquipmentLevel,ThreeParamCondition,3,2,1,5,1000001,70001x10,BlacksmithEntity.CountEquippedHeroes,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+32,10,63210,装备至少30级蓝品防具人数,HeroEquipmentLevel,ThreeParamCondition,3,2,0,5,1000015,70001x10,BlacksmithEntity.CountEquippedHeroes,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+32,11,63211,装备至少30级蓝品饰品人数,HeroEquipmentLevel,ThreeParamCondition,3,2,2,5,1000002,70001x10,BlacksmithEntity.CountEquippedHeroes,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+32,12,63212,通关月影湖30.月湖集结,PassedBattleId,OneParamCondition,103030,0,0,1,1004141 1004142 1004143 1004144,70001x10,BattleSystem.ReportPassed,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+32,13,63213,切换地图到环形山脉,CumulativeAdventureSelectArea,OneParamCondition,4,0,0,1,1011001 1011002 1011003 1011004 1011005,70001x10000,ExploreSystem.ReportProgress,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+32,14,63214,升级旅店到31级,BuildingUpLevelTo,OneParamCondition,60017,0,0,31,1005001 1005002,70001x10000,VillageTaskObservations.ReportProgress,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+32,15,63215,升级医院到31级,BuildingUpLevelTo,OneParamCondition,60018,0,0,31,1005003 1005004,70001x10,VillageTaskObservations.ReportProgress,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+33,1,63301,与兄弟对话,FinishTalk,EmptyCondition,0,0,0,1,1000040,70001x20000,RecruitSystem.ReportProgress,3051,,manor-plunder-cheer/PROGRESS.md,历史辅助
+33,2,63302,在领地升级30次祝福,UpBlessTotalTimes,EmptyCondition,0,0,0,30,1061001 1061002 1061003 1061004 1061005,70001x20000 190004x1,HomeVillageEntity.ManorProgressFor,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+33,3,63011,在领地采集1次资源,ManorGatherResourceTimes,TwoParamCondition,-1,0,0,1,1071001 1071002,70001x10 190004x10,HomeVillageEntity.ManorProgressFor,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+33,4,63012,通关圣印之塔70层,ClearDesignatedDungeonChapter,OneParamCondition,10070,0,0,1,1035006 1035007 1035008 1035009,190003x30,HomeVillageEntity.TowerProgressFor,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+33,5,62908,领地抢夺1次资源,ManorPlunderResourceTimes,EmptyCondition,0,0,0,1,9014001 9014002 9014003 9014004 9014005 9014006,70001x10,HomeVillageEntity.ManorProgressFor,0,,manor-plunder-cheer/PROGRESS.md,历史辅助
+33,6,63303,升级铁匠铺到10级,BuildingUpLevelTo,OneParamCondition,60002,0,0,10,1023001 1023002,70001x20000,VillageTaskObservations.ReportProgress,0,,,待核实领
+33,7,63304,升级裁缝铺到10级,BuildingUpLevelTo,OneParamCondition,60016,0,0,10,1023003 1023004,70001x20000,VillageTaskObservations.ReportProgress,0,,,待核实领
+33,8,63305,升级炼金商店到10级,BuildingUpLevelTo,OneParamCondition,60003,0,0,10,1023005 1023006,70001x10,VillageTaskObservations.ReportProgress,0,,,待核实领
+33,9,63306,通关巨骸裂谷4.古木哨点,PassedBattleId,OneParamCondition,104004,0,0,1,1004145 1004146 1004147 1004148,190004x5,BattleSystem.ReportPassed,0,,,待核实领
+33,10,63307,使村庄等级达到高级村庄II,GuildLevelTo,EmptyCondition,0,0,0,11,1006001 1006002 1006003,70001x10,VillageTaskObservations.ReportProgress,0,,,待核实领
+33,11,63308,提升环形山脉探索等级,AreaExploreLevelTo,OneParamCondition,4,0,0,2,1039001 1039002 1039003,83009x5,ExploreSystem.ReportProgress,0,,,待核实领
+33,12,62907,在领地采集1次资源,ManorGatherResourceTimes,TwoParamCondition,-1,0,0,1,1071001 1071002,70001x5000 190003x10,HomeVillageEntity.ManorProgressFor,0,,,待核实领
+33,13,63309,通关巨骸裂谷8.暴龙足迹,PassedBattleId,OneParamCondition,104008,0,0,1,1004149 1004150 1004151 1004152,190004x5,BattleSystem.ReportPassed,0,,,待核实领
+34,1,63401,提升环形山脉探索等级,AreaExploreLevelTo,OneParamCondition,4,0,0,3,1039001 1039002 1039003,70001x20000 83009x5,ExploreSystem.ReportProgress,0,,,待核实领
+34,2,63402,升级铁匠铺到11级,BuildingUpLevelTo,OneParamCondition,60002,0,0,11,1023001 1023002,70001x20000,VillageTaskObservations.ReportProgress,0,,,待核实领
+34,3,63403,升级裁缝铺到11级,BuildingUpLevelTo,OneParamCondition,60016,0,0,11,1023003 1023004,70001x20000,VillageTaskObservations.ReportProgress,0,,,待核实领
+34,4,63404,升级炼金商店到11级,BuildingUpLevelTo,OneParamCondition,60003,0,0,11,1023005 1023006,70001x10,VillageTaskObservations.ReportProgress,0,,,待核实领
+34,5,63499,领取副本税金分红,TaxTime,EmptyCondition,0,0,0,1,1025001 1025002,70001x5000 190003x10,TaxSystem,0,,,待核实领
+34,6,63405,通关巨骸裂谷12.藤叶暗径,PassedBattleId,OneParamCondition,104012,0,0,1,1004153 1004154 1004155 1004156,70001x10,BattleSystem.ReportPassed,0,,,待核实领
+34,7,63406,使村庄等级达到高级村庄III,GuildLevelTo,EmptyCondition,0,0,0,12,1006001 1006002 1006003,70001x10,VillageTaskObservations.ReportProgress,0,,,待核实领
+34,8,63407,提升环形山脉探索等级,AreaExploreLevelTo,OneParamCondition,4,0,0,4,1039001 1039002 1039003,70001x10 83009x5,ExploreSystem.ReportProgress,0,,,待核实领
+34,9,63408,通关巨骸裂谷16.沉木营地,PassedBattleId,OneParamCondition,104016,0,0,1,1004157 1004158 1004159 1004160,70001x10,BattleSystem.ReportPassed,0,,,待核实领
+35,1,63501,提升幽暗沼泽探索等级,AreaExploreLevelTo,OneParamCondition,4,0,0,5,1039001 1039002 1039003,70001x20000,ExploreSystem.ReportProgress,0,,,待核实领
+35,2,63502,升级铁匠铺到12级,BuildingUpLevelTo,OneParamCondition,60002,0,0,12,1023001 1023002,70001x20000,VillageTaskObservations.ReportProgress,0,,,待核实领
+35,3,63503,升级裁缝铺到12级,BuildingUpLevelTo,OneParamCondition,60016,0,0,12,1023003 1023004,70001x20000,VillageTaskObservations.ReportProgress,0,,,待核实领
+35,4,63504,升级炼金商店到12级,BuildingUpLevelTo,OneParamCondition,60003,0,0,12,1023005 1023006,70001x10,VillageTaskObservations.ReportProgress,0,,,待核实领
+35,5,63505,通关巨骸裂谷20.雨林集结,PassedBattleId,OneParamCondition,104020,0,0,1,1004161 1004162 1004163 1004164,70001x10,BattleSystem.ReportPassed,0,,,待核实领
+35,6,63506,使村庄等级达到高级村庄IV,GuildLevelTo,EmptyCondition,0,0,0,13,1006001 1006002 1006003,70001x10,VillageTaskObservations.ReportProgress,0,,,待核实领
+35,7,63507,提升环形山脉探索等级,AreaExploreLevelTo,OneParamCondition,4,0,0,6,1039001 1039002 1039003,70001x10 83009x5,ExploreSystem.ReportProgress,0,,,待核实领
+35,8,63508,通关巨骸裂谷30.巨骨集结,PassedBattleId,OneParamCondition,104030,0,0,1,1004165 1004166 1004167 1004168,70001x10,BattleSystem.ReportPassed,0,,,待核实领
+35,9,63509,切换地图到埋骨林地,CumulativeAdventureSelectArea,OneParamCondition,5,0,0,1,1012001 1012002 1012003 1012004 1012005,70001x20000,ExploreSystem.ReportProgress,0,,,待核实领
+35,10,63510,升级旅店到41级,BuildingUpLevelTo,OneParamCondition,60017,0,0,41,1005001 1005002,70001x20000,VillageTaskObservations.ReportProgress,0,,,待核实领
+35,11,63511,升级医院到41级,BuildingUpLevelTo,OneParamCondition,60018,0,0,41,1005003 1005004,70001x10,VillageTaskObservations.ReportProgress,0,,,待核实领
+36,1,63601,与兄弟对话,FinishTalk,EmptyCondition,0,0,0,1,1000040,70001x40000,RecruitSystem.ReportProgress,3052,,,待核实领
+36,2,63602,升级铁匠铺到13级,BuildingUpLevelTo,OneParamCondition,60002,0,0,13,1023001 1023002,70001x40000,VillageTaskObservations.ReportProgress,0,,,待核实领
+36,3,63603,升级裁缝铺到13级,BuildingUpLevelTo,OneParamCondition,60016,0,0,13,1023003 1023004,70001x40000,VillageTaskObservations.ReportProgress,0,,,待核实领
+36,4,63604,升级炼金商店到13级,BuildingUpLevelTo,OneParamCondition,60003,0,0,13,1023005 1023006,70001x10,VillageTaskObservations.ReportProgress,0,,,待核实领
+36,5,63605,通关血色庭院4.乌鸦栅门,PassedBattleId,OneParamCondition,105004,0,0,1,1004169 1004170 1004171 1004172,70001x10,BattleSystem.ReportPassed,0,,,待核实领
+36,6,63606,使村庄等级达到高级村庄V,GuildLevelTo,EmptyCondition,0,0,0,14,1006001 1006002 1006003,70001x10,VillageTaskObservations.ReportProgress,0,,,待核实领
+36,7,63607,提升埋骨林地探索等级,AreaExploreLevelTo,OneParamCondition,5,0,0,2,1039001 1039002 1039003,70001x10 83009x5,ExploreSystem.ReportProgress,0,,,待核实领
+36,8,63608,通关血色庭院8.白骨岗哨,PassedBattleId,OneParamCondition,105008,0,0,1,1004173 1004174 1004175 1004176,70001x10,BattleSystem.ReportPassed,0,,,待核实领
+37,1,63701,提升埋骨林地探索等级,AreaExploreLevelTo,OneParamCondition,5,0,0,3,1039001 1039002 1039003,70001x40000 83009x5,ExploreSystem.ReportProgress,0,,,待核实领
+37,2,63702,升级铁匠铺到14级,BuildingUpLevelTo,OneParamCondition,60002,0,0,14,1023001 1023002,70001x40000,VillageTaskObservations.ReportProgress,0,,,待核实领
+37,3,63703,升级裁缝铺到14级,BuildingUpLevelTo,OneParamCondition,60016,0,0,14,1023003 1023004,70001x40000,VillageTaskObservations.ReportProgress,0,,,待核实领
+37,4,63704,升级炼金商店到14级,BuildingUpLevelTo,OneParamCondition,60003,0,0,14,1023005 1023006,70001x10,VillageTaskObservations.ReportProgress,0,,,待核实领
+37,5,63705,通关血色庭院12.破旗广场,PassedBattleId,OneParamCondition,105012,0,0,1,1004177 1004178 1004179 1004180,70001x10,BattleSystem.ReportPassed,0,,,待核实领
+37,6,63706,使村庄等级达到高级村庄VI,GuildLevelTo,EmptyCondition,0,0,0,15,1006001 1006002 1006003,70001x10,VillageTaskObservations.ReportProgress,0,,,待核实领
+37,7,63707,提升埋骨林地探索等级,AreaExploreLevelTo,OneParamCondition,5,0,0,4,1039001 1039002 1039003,70001x10 83009x5,ExploreSystem.ReportProgress,0,,,待核实领
+37,8,63708,通关血色庭院16.圣像残庭,PassedBattleId,OneParamCondition,105016,0,0,1,1004181 1004182 1004183 1004184,70001x10,BattleSystem.ReportPassed,0,,,待核实领
+38,1,63801,提升埋骨林地探索等级,AreaExploreLevelTo,OneParamCondition,5,0,0,5,1039001 1039002 1039003,70001x40000,ExploreSystem.ReportProgress,0,,,待核实领
+38,2,63802,升级铁匠铺到15级,BuildingUpLevelTo,OneParamCondition,60002,0,0,15,1023001 1023002,70001x40000,VillageTaskObservations.ReportProgress,0,,,待核实领
+38,3,63803,升级裁缝铺到15级,BuildingUpLevelTo,OneParamCondition,60016,0,0,15,1023003 1023004,70001x40000,VillageTaskObservations.ReportProgress,0,,,待核实领
+38,4,63804,升级炼金商店到15级,BuildingUpLevelTo,OneParamCondition,60003,0,0,15,1023005 1023006,70001x10,VillageTaskObservations.ReportProgress,0,,,待核实领
+38,5,63805,通关血色庭院20.庭院集结,PassedBattleId,OneParamCondition,105020,0,0,1,1004185 1004186 1004187 1004188,70001x10,BattleSystem.ReportPassed,0,,,待核实领
+38,6,63806,使村庄等级达到高级村庄VII,GuildLevelTo,EmptyCondition,0,0,0,16,1006001 1006002 1006003,70001x10,VillageTaskObservations.ReportProgress,0,,,待核实领
+38,7,63807,提升埋骨林地探索等级,AreaExploreLevelTo,OneParamCondition,5,0,0,6,1039001 1039002 1039003,70001x10 83009x5,ExploreSystem.ReportProgress,0,,,待核实领
+38,8,63808,通关圣印之塔145层,ClearDesignatedDungeonChapter,OneParamCondition,10145,0,0,1,1035006 1035007 1035008 1035009,70001x10000,HomeVillageEntity.TowerProgressFor,0,,,待核实领
+38,9,63811,在领地采集5次资源,ManorGatherResourceTimes,TwoParamCondition,-1,0,0,5,1071001 1071002,70001x10000,HomeVillageEntity.ManorProgressFor,0,,,待核实领
+38,10,63812,通关血色庭院24.猩红钟楼,PassedBattleId,OneParamCondition,105024,0,0,1,1004189 1004190 1004191 1004192,70001x10000,BattleSystem.ReportPassed,0,,,待核实领
+38,11,63813,提升埋骨林地探索等级到7级,AreaExploreLevelTo,OneParamCondition,5,0,0,7,1039001 1039002 1039003,70001x10000,ExploreSystem.ReportProgress,0,,,待核实领
+39,1,63814,通关血色庭院28.暗仪回声,PassedBattleId,OneParamCondition,105028,0,0,1,1004193 1004194 1004195 1004196,70001x10000,BattleSystem.ReportPassed,0,,,待核实领
+39,2,63815,提升埋骨林地探索等级到8级,AreaExploreLevelTo,OneParamCondition,5,0,0,8,1039001 1039002 1039003,70001x10000,ExploreSystem.ReportProgress,0,,,待核实领
+39,3,63816,通关血色庭院30.血色集结,PassedBattleId,OneParamCondition,105030,0,0,1,1004197 1004198 1004199 1004200,70001x10000,BattleSystem.ReportPassed,0,,,待核实领
+39,4,63817,切换地图到灰烬矿脊,CumulativeAdventureSelectArea,OneParamCondition,6,0,0,1,1012006 1012007 1012008 1012009 1012010,70001x10000,ExploreSystem.ReportProgress,0,,,待核实领
+39,5,63818,通关圣印之塔175层,ClearDesignatedDungeonChapter,OneParamCondition,10175,0,0,1,1035006 1035007 1035008 1035009,70001x10000,HomeVillageEntity.TowerProgressFor,0,,,待核实领
+39,6,63819,升级旅店到51级,BuildingUpLevelTo,OneParamCondition,60017,0,0,51,1005001 1005002,70001x10000,VillageTaskObservations.ReportProgress,0,,,待核实领
+39,7,63820,升级医院到51级,BuildingUpLevelTo,OneParamCondition,60018,0,0,51,1005003 1005004,70001x10000,VillageTaskObservations.ReportProgress,0,,,待核实领
+39,8,63821,在领地采集5次资源,ManorGatherResourceTimes,TwoParamCondition,-1,0,0,5,1071001 1071002,70001x10000,HomeVillageEntity.ManorProgressFor,0,,,待核实领
+40,1,63822,通关焚骨矿窟4.饿狼岩口,PassedBattleId,OneParamCondition,106004,0,0,1,1004201 1004202 1004203 1004204,70001x10000,BattleSystem.ReportPassed,0,,,待核实领
+40,2,63823,提升灰烬矿脊探索等级到2级,AreaExploreLevelTo,OneParamCondition,6,0,0,2,1039001 1039002 1039003,70001x10000,ExploreSystem.ReportProgress,0,,,待核实领
+40,3,63824,通关焚骨矿窟8.蛛巢矿窟,PassedBattleId,OneParamCondition,106008,0,0,1,1004205 1004206 1004207 1004208,70001x10000,BattleSystem.ReportPassed,0,,,待核实领
+40,4,63825,提升灰烬矿脊探索等级到3级,AreaExploreLevelTo,OneParamCondition,6,0,0,3,1039001 1039002 1039003,70001x10000,ExploreSystem.ReportProgress,0,,,待核实领

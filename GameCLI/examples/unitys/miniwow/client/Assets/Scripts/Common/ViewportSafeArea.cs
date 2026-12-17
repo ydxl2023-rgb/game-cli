@@ -17,6 +17,31 @@ public sealed class ViewportSafeArea : MonoBehaviour
     /// <summary>Last observed physical screen size.</summary>
     private Vector2Int previousSize;
 
+    /// <summary>Insets controls while extending the header to the physical viewport edges.</summary>
+    /// <param name="area">Normalized foreground rectangle, shared by runtime and Editor previews.</param>
+    public void Apply(Rect area)
+    {
+        if (area.width <= 0 || area.height <= 0)
+            return;
+
+        if (!target)
+            target = GetComponent<RectTransform>();
+
+        target.anchorMin = area.min;
+        target.anchorMax = area.max;
+        target.offsetMin = Vector2.zero;
+        target.offsetMax = Vector2.zero;
+        if (!topBackground)
+            return;
+
+        // Express the full screen in the stretched parent. Keep the authored lower edge in place.
+        float bottom = topBackground.offsetMin.y;
+        topBackground.anchorMin = new Vector2(-area.xMin / area.width, 1);
+        topBackground.anchorMax = new Vector2((1 - area.xMin) / area.width, (1 - area.yMin) / area.height);
+        topBackground.offsetMin = new Vector2(0, bottom);
+        topBackground.offsetMax = Vector2.zero;
+    }
+
     /// <summary>Initializes the component's own transform and applies current insets.</summary>
     private void OnEnable()
     {
@@ -41,30 +66,5 @@ public sealed class ViewportSafeArea : MonoBehaviour
 
         Apply(new Rect(previousArea.xMin / Screen.width, previousArea.yMin / Screen.height,
             previousArea.width / Screen.width, previousArea.height / Screen.height));
-    }
-
-    /// <summary>Insets controls while extending the header to the physical viewport edges.</summary>
-    /// <param name="area">Normalized foreground rectangle, shared by runtime and Editor previews.</param>
-    public void Apply(Rect area)
-    {
-        if (area.width <= 0 || area.height <= 0)
-            return;
-
-        if (!target)
-            target = GetComponent<RectTransform>();
-
-        target.anchorMin = area.min;
-        target.anchorMax = area.max;
-        target.offsetMin = Vector2.zero;
-        target.offsetMax = Vector2.zero;
-        if (!topBackground)
-            return;
-
-        // Express the full screen in the stretched parent. Keep the authored lower edge in place.
-        float bottom = topBackground.offsetMin.y;
-        topBackground.anchorMin = new Vector2(-area.xMin / area.width, 1);
-        topBackground.anchorMax = new Vector2((1 - area.xMin) / area.width, (1 - area.yMin) / area.height);
-        topBackground.offsetMin = new Vector2(0, bottom);
-        topBackground.offsetMax = Vector2.zero;
     }
 }

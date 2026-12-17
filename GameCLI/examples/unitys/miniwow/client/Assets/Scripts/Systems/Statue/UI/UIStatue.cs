@@ -880,10 +880,7 @@ public sealed class UIStatue : UIWidget<VMStatue>
         lists[0].StopMovement();
         lists[0].content.anchoredPosition = Vector2.zero;
         int kind = filters[0].value;
-        var rows = inventory.Where(item => !item.inStatue && (kind == 0 || Definition(item).Part == kind))
-            .OrderByDescending(item => Definition(item).Tier).ThenByDescending(item => Definition(item).Quality)
-            .ThenBy(item => Definition(item).Part);
-        foreach (var item in rows)
+        foreach (var item in HomeVillageEntity.StatueBag(inventory, kind))
             list.Add(Row(item, false, list.Count));
 
         vm.Empty = list.Count == 0;

@@ -591,7 +591,7 @@ public sealed partial class HomeSystem : RuntimeSystem
         entity.RefreshVillageResources();
         Refresh();
         if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var home))
-            home.InvalidateOpening(entity.opening, tasks.GetTrackedTask(), entity.village.initialRecruitmentComplete);
+            home.InvalidateOpening(entity.opening, tasks, entity.village.initialRecruitmentComplete);
 
         if (entity.opening.phase == HomeOpeningPhase.AwaitRecruit
             && UISystem.GetSingleton().TryGetWidget<UIHomeOpening>(out var overlay))
@@ -749,7 +749,7 @@ public sealed partial class HomeSystem : RuntimeSystem
             overlay.Invalidate(opening, task);
 
         if (ui.TryGetWidget<UIHome>(out var home))
-            home.InvalidateOpening(opening, task, entity.village.initialRecruitmentComplete);
+            home.InvalidateOpening(opening, tasks, entity.village.initialRecruitmentComplete);
 
         var runtime = GetRuntime();
         bool villagePanel = task != null && opening.phase == HomeOpeningPhase.AwaitRecruit

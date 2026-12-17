@@ -11,6 +11,9 @@ public sealed class FirstRechargeSystem : RuntimeSystem
     /// <summary>Observation waiting for the loaded page to finish its entrance.</summary>
     private Coroutine presentation;
 
+    /// <summary>Whether this page owns the shared reward popup or its loading request.</summary>
+    private bool ownsGift;
+
     /// <summary>Listens to committed unlocks and actual Home entry requests.</summary>
     /// <returns>Whether subscriptions were installed.</returns>
     public override bool OnActive()
@@ -32,6 +35,7 @@ public sealed class FirstRechargeSystem : RuntimeSystem
     public override void OnDetive()
     {
         UnsubscribeAll();
+
         Close();
     }
 
@@ -92,9 +96,6 @@ public sealed class FirstRechargeSystem : RuntimeSystem
         Close();
     }
 
-    /// <summary>Whether this page owns the shared reward popup or its loading request.</summary>
-    private bool ownsGift;
-
     /// <summary>Claims a local development reward without creating a payment or paid status.</summary>
     /// <param name="message">Offer button intention.</param>
     private void OnPay(ReqFirstRechargePay message)
@@ -142,7 +143,13 @@ public sealed class FirstRechargeSystem : RuntimeSystem
             return;
 
         ownsGift = false;
-        UISystem.GetSingleton().CloseWidget(new[] { typeof(UIChapterReward) }, immediate: true);
+
+        System.Type[] widgets = new System.Type[]
+        {
+            typeof(UIChapterReward)
+        };
+
+        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
     }
 
     /// <summary>Checks the actual claim instead of chapter number or completed progress.</summary>

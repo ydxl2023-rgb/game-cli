@@ -288,16 +288,19 @@ public sealed partial class UIHome : UIWidget<VMHome>
 
     /// <summary>Displays the authoritative selected task and opening HUD visibility.</summary>
     /// <param name="opening">The opening progress.</param>
-    /// <param name="task">The currently tracked task.</param>
+    /// <param name="tasks">Current chapter and tracking state.</param>
     /// <param name="recruited">Whether the initial recruitment presentation has completed.</param>
-    public void InvalidateOpening(HomeOpening opening, TaskEntity task, bool recruited)
+    public void InvalidateOpening(HomeOpening opening, TaskCollectionEntity tasks, bool recruited)
     {
         foreach (GameObject item in openingHidden)
             item.SetActive(recruited);
 
+        var task = tasks.GetTrackedTask();
+        bool finished = task == null && Config.Excel.taskChapterConfig.TryGetValue(tasks.chapterId, out var chapter)
+            && chapter.NextChapterID == 0 && chapter.TaskIDs.Count > 0 && chapter.TaskIDs.All(tasks.IsClaimed);
         displayedTask = task?.configuration.ID ?? 0;
         displayedStatus = task?.status ?? TaskStatus.Active;
-        taskControl.SetActive(task != null && opening.phase >= HomeOpeningPhase.CarryWater);
+        taskControl.SetActive((task != null || finished) && opening.phase >= HomeOpeningPhase.CarryWater);
         taskCompleted.SetActive(task != null && task.status == TaskStatus.Completed);
         if (displayedOpening != opening.phase)
         {
@@ -312,8 +315,10 @@ public sealed partial class UIHome : UIWidget<VMHome>
 
         if (task == null)
         {
-            vm.TaskProgress = string.Empty;
-            vm.TaskChapter = string.Empty;
+            vm.TaskProgress = finished ? CommonText.Get(Config.Excel.TEXT_TASK_CHAPTER_DONE) : string.Empty;
+            vm.TaskChapter = finished
+                ? string.Format(CommonText.Get(Config.Excel.TEXT_TASK_CHAPTER_LABEL), tasks.chapterId)
+                : string.Empty;
 
             return;
         }
@@ -556,6 +561,8 @@ public sealed partial class UIHome : UIWidget<VMHome>
             return false;
 
         taskClickFrame = Time.frameCount;
+        if (displayedTask == 0)
+            return Send(new ReqChapterTaskOpen());
 
         return Send(new ReqHomeShortcut {
             route = HomeShortcut.Task,

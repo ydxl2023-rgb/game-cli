@@ -1,0 +1,68 @@
+﻿chapter,position,task,condition,parameter,target,R5 state,real UI operation or prerequisite,cost item,cost,first-clear exploration income,task rewards on manual claim
+33,6,63303,BuildingUpLevelTo,60002,10,operation required,60002 levels 10..10,70001,19600,,70001x20000
+33,7,63304,BuildingUpLevelTo,60016,10,operation required,60016 levels 10..10,70001,19600,,70001x20000
+33,8,63305,BuildingUpLevelTo,60003,10,operation required,60003 levels 10..10,70001,19600,,70001x10
+33,9,63306,PassedBattleId,104004,1,operation required,"first clears 104001..104004, 4 attempts minimum",,0,104004 -> 83006x1,190004x5
+33,10,63307,GuildLevelTo,0,11,operation required,village level 11 after 104004,70001,24500,,70001x10
+33,11,63308,AreaExploreLevelTo,4,2,operation required,area 4 level 2,83006,1,,83009x5
+33,12,62907,ManorGatherResourceTimes,-1,1,operation required,1 new delivery receipts after chapter activation,,0,,70001x5000 190003x10
+33,13,63309,PassedBattleId,104008,1,operation required,"first clears 104005..104008, 4 attempts minimum",,0,104008 -> 83006x1,190004x5
+34,1,63401,AreaExploreLevelTo,4,3,operation required,area 4 level 3,83006,1,,70001x20000 83009x5
+34,2,63402,BuildingUpLevelTo,60002,11,operation required,60002 levels 11..11,70001,19600,,70001x20000
+34,3,63403,BuildingUpLevelTo,60016,11,operation required,60016 levels 11..11,70001,19600,,70001x20000
+34,4,63404,BuildingUpLevelTo,60003,11,operation required,60003 levels 11..11,70001,19600,,70001x10
+34,5,63499,TaxTime,0,1,"historical condition met, check dispatch","claim when completed, verify separate dungeon and idle ledgers",,0,,70001x5000 190003x10
+34,6,63405,PassedBattleId,104012,1,operation required,"first clears 104009..104012, 4 attempts minimum",,0,104012 -> 83006x1,70001x10
+34,7,63406,GuildLevelTo,0,12,operation required,village level 12 after 104012,70001,32000,,70001x10
+34,8,63407,AreaExploreLevelTo,4,4,operation required,area 4 level 4,83006,1,,70001x10 83009x5
+34,9,63408,PassedBattleId,104016,1,operation required,"first clears 104013..104016, 4 attempts minimum",,0,104016 -> 83006x1,70001x10
+35,1,63501,AreaExploreLevelTo,4,5,operation required,area 4 level 5,83006,1,,70001x20000
+35,2,63502,BuildingUpLevelTo,60002,12,operation required,60002 levels 12..12,70001,19600,,70001x20000
+35,3,63503,BuildingUpLevelTo,60016,12,operation required,60016 levels 12..12,70001,19600,,70001x20000
+35,4,63504,BuildingUpLevelTo,60003,12,operation required,60003 levels 12..12,70001,19600,,70001x10
+35,5,63505,PassedBattleId,104020,1,operation required,"first clears 104017..104020, 4 attempts minimum",,0,104020 -> 83006x1,70001x10
+35,6,63506,GuildLevelTo,0,13,operation required,village level 13 after 104020,70001,40500,,70001x10
+35,7,63507,AreaExploreLevelTo,4,6,operation required,area 4 level 6,83006,1,,70001x10 83009x5
+35,8,63508,PassedBattleId,104030,1,operation required,"first clears 104021..104030, 10 attempts minimum",,0,104024 -> 83006x1 104028 -> 83006x1,70001x10
+35,9,63509,CumulativeAdventureSelectArea,5,1,operation required,select area 5 after 104030,,0,,70001x20000
+35,10,63510,BuildingUpLevelTo,60017,41,operation required,60017 levels 32..41,70001,54890,,70001x20000
+35,11,63511,BuildingUpLevelTo,60018,41,operation required,60018 levels 32..41,70001,54890,,70001x10
+36,1,63601,FinishTalk,0,1,operation required,"navigate to 60021, conversation 3052001, finish",,0,,70001x40000
+36,2,63602,BuildingUpLevelTo,60002,13,operation required,60002 levels 13..13,70001,37800,,70001x40000
+36,3,63603,BuildingUpLevelTo,60016,13,operation required,60016 levels 13..13,70001,37800,,70001x40000
+36,4,63604,BuildingUpLevelTo,60003,13,operation required,60003 levels 13..13,70001,37800,,70001x10
+36,5,63605,PassedBattleId,105004,1,operation required,"first clears 105001..105004, 4 attempts minimum",,0,105004 -> 83007x1,70001x10
+36,6,63606,GuildLevelTo,0,14,operation required,village level 14 after 105004,70001,50000,,70001x10
+36,7,63607,AreaExploreLevelTo,5,2,operation required,area 5 level 2,83007,1,,70001x10 83009x5
+36,8,63608,PassedBattleId,105008,1,operation required,"first clears 105005..105008, 4 attempts minimum",,0,105008 -> 83007x1,70001x10
+37,1,63701,AreaExploreLevelTo,5,3,operation required,area 5 level 3,83007,1,,70001x40000 83009x5
+37,2,63702,BuildingUpLevelTo,60002,14,operation required,60002 levels 14..14,70001,37800,,70001x40000
+37,3,63703,BuildingUpLevelTo,60016,14,operation required,60016 levels 14..14,70001,37800,,70001x40000
+37,4,63704,BuildingUpLevelTo,60003,14,operation required,60003 levels 14..14,70001,37800,,70001x10
+37,5,63705,PassedBattleId,105012,1,operation required,"first clears 105009..105012, 4 attempts minimum",,0,105012 -> 83007x1,70001x10
+37,6,63706,GuildLevelTo,0,15,operation required,village level 15 after 105012,70001,60000,,70001x10
+37,7,63707,AreaExploreLevelTo,5,4,operation required,area 5 level 4,83007,1,,70001x10 83009x5
+37,8,63708,PassedBattleId,105016,1,operation required,"first clears 105013..105016, 4 attempts minimum",,0,105016 -> 83007x1,70001x10
+38,1,63801,AreaExploreLevelTo,5,5,operation required,area 5 level 5,83007,1,,70001x40000
+38,2,63802,BuildingUpLevelTo,60002,15,operation required,60002 levels 15..15,70001,37800,,70001x40000
+38,3,63803,BuildingUpLevelTo,60016,15,operation required,60016 levels 15..15,70001,37800,,70001x40000
+38,4,63804,BuildingUpLevelTo,60003,15,operation required,60003 levels 15..15,70001,37800,,70001x10
+38,5,63805,PassedBattleId,105020,1,operation required,"first clears 105017..105020, 4 attempts minimum",,0,105020 -> 83007x1,70001x10
+38,6,63806,GuildLevelTo,0,16,operation required,village level 16 after 105020,70001,70000,,70001x10
+38,7,63807,AreaExploreLevelTo,5,6,operation required,area 5 level 6,83007,1,,70001x10 83009x5
+38,8,63808,ClearDesignatedDungeonChapter,10145,1,operation required,"clear 10071..10145, 15 five-floor segments",,0,,70001x10000
+38,9,63811,ManorGatherResourceTimes,-1,5,operation required,5 new delivery receipts after chapter activation,,0,,70001x10000
+38,10,63812,PassedBattleId,105024,1,operation required,"first clears 105021..105024, 4 attempts minimum",,0,105024 -> 83007x1,70001x10000
+38,11,63813,AreaExploreLevelTo,5,7,operation required,area 5 level 7,83007,1,,70001x10000
+39,1,63814,PassedBattleId,105028,1,operation required,"first clears 105025..105028, 4 attempts minimum",,0,105028 -> 83007x1,70001x10000
+39,2,63815,AreaExploreLevelTo,5,8,operation required,area 5 level 8,83007,1,,70001x10000
+39,3,63816,PassedBattleId,105030,1,operation required,"first clears 105029..105030, 2 attempts minimum",,0,,70001x10000
+39,4,63817,CumulativeAdventureSelectArea,6,1,operation required,select area 6 after 105030,,0,,70001x10000
+39,5,63818,ClearDesignatedDungeonChapter,10175,1,operation required,"clear 10146..10175, 6 five-floor segments",,0,,70001x10000
+39,6,63819,BuildingUpLevelTo,60017,51,operation required,60017 levels 42..51,70001,96310,,70001x10000
+39,7,63820,BuildingUpLevelTo,60018,51,operation required,60018 levels 42..51,70001,96310,,70001x10000
+39,8,63821,ManorGatherResourceTimes,-1,5,operation required,5 new delivery receipts after chapter activation,,0,,70001x10000
+40,1,63822,PassedBattleId,106004,1,operation required,"first clears 106001..106004, 4 attempts minimum",,0,106004 -> 83101x1,70001x10000
+40,2,63823,AreaExploreLevelTo,6,2,operation required,area 6 level 2,83101,1,,70001x10000
+40,3,63824,PassedBattleId,106008,1,operation required,"first clears 106005..106008, 4 attempts minimum",,0,106008 -> 83101x1,70001x10000
+40,4,63825,AreaExploreLevelTo,6,3,operation required,area 6 level 3,83101,1,,70001x10000

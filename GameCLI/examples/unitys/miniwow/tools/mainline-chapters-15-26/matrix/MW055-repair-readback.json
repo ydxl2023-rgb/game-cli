@@ -1,0 +1,93 @@
+{
+  "id": "MW-055",
+  "status": "blocked",
+  "definition_sha256": "d1d2b5e5a733e0dc739726fe5bb8eb4861858371df148d6b6f195acd4f272f6c",
+  "depends_on": [
+    "MW-078",
+    "MW-070",
+    "MW-072",
+    "MW-076",
+    "MW-077"
+  ],
+  "progress_updated_at": "2026-12-17T13:18:49.899Z",
+  "note": "2026-12-17 MW-055 R11/R12 用户限定仅修055并保留前置阻断。62202按授权动态指向首枚能增加合格部位的圣印，实点五步2/3→3/3。62608地图回城、61712集结拒绝、招募概率和两处换章图标通过。R5两笔、R6十四笔共16项漏片从待领副本补验，未并账，原88项唯一收据不变。24次隔离恢复，三次同Play换档状态残留已排除并用独立Play补齐。Task、Statue、Home代码通过，架构默认incomplete，三组条件编译补查无问题。保留MW-078、自然经济、042及046关联未验项与历史战斗动态边界。未重跑主线或开新章。",
+  "appended": [
+    "tools/mainline-chapters-15-26/REPAIRS.md",
+    "tools/mainline-chapters-15-26/candidates/R11.json",
+    "tools/mainline-chapters-15-26/candidates/R12.json",
+    "tools/mainline-chapters-15-26/matrix/MW055-repairs.csv",
+    "tools/mainline-chapters-15-26/matrix/MW055-repair-checks.json",
+    "tools/mainline-chapters-15-26/independent/restore-R11.md",
+    "tools/mainline-chapters-15-26/independent/restore-R12.md",
+    "tools/mainline-chapters-15-26/independent/media-R11.md",
+    "tools/mainline-chapters-15-26/independent/media-R12.md",
+    "tools/mainline-chapters-15-26/supplement.py",
+    "tools/mainline-chapters-15-26/repair.py",
+    "tools/mainline-chapters-15-26/matrix/MW055-cold.py"
+  ],
+  "check": {
+    "table": "miniwow_resources.development_tasks",
+    "count": 78,
+    "missing": [],
+    "changed": [],
+    "dangling": [],
+    "counts": [
+      {
+        "milestone": "M0",
+        "status": "in_progress",
+        "count": 4
+      },
+      {
+        "milestone": "M0",
+        "status": "planned",
+        "count": 4
+      },
+      {
+        "milestone": "M1",
+        "status": "done",
+        "count": 2
+      },
+      {
+        "milestone": "M1",
+        "status": "in_progress",
+        "count": 2
+      },
+      {
+        "milestone": "M1",
+        "status": "review",
+        "count": 3
+      },
+      {
+        "milestone": "M2",
+        "status": "done",
+        "count": 9
+      },
+      {
+        "milestone": "M2",
+        "status": "review",
+        "count": 1
+      },
+      {
+        "milestone": "M3",
+        "status": "done",
+        "count": 11
+      },
+      {
+        "milestone": "M4",
+        "status": "blocked",
+        "count": 11
+      },
+      {
+        "milestone": "M4",
+        "status": "done",
+        "count": 24
+      },
+      {
+        "milestone": "M4",
+        "status": "planned",
+        "count": 7
+      }
+    ]
+  },
+  "ready": false
+}

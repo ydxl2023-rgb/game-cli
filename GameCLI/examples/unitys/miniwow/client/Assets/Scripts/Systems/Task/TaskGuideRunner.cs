@@ -58,6 +58,9 @@ public sealed class TaskGuideRunner
     /// <summary>Item carried through this guide's show-main and navigate steps.</summary>
     private int sourceItemId;
 
+    /// <summary>Task configuration for the active guide, absent for contextual hints.</summary>
+    private Config.Task sourceTask;
+
     /// <summary>The current guide ID, or zero after the chain ends.</summary>
     public int nodeId
     { get; private set; }
@@ -93,8 +96,9 @@ public sealed class TaskGuideRunner
     /// <summary>Starts a guide after canceling the previous owned action.</summary>
     /// <param name="id">Guide ID; zero means no configured guide.</param>
     /// <param name="itemId">Requested source item, or zero for other guide chains.</param>
+    /// <param name="task">Task that requested this chain, if any.</param>
     /// <returns>Whether the request replaced or explicitly cleared the previous guide.</returns>
-    public bool Start(int id, int itemId = 0)
+    public bool Start(int id, int itemId = 0, Config.Task task = null)
     {
         if (id == 0)
         {
@@ -112,6 +116,7 @@ public sealed class TaskGuideRunner
 
         nodeId = definition.ID;
         sourceItemId = itemId;
+        sourceTask = task;
 
         Retry();
 
@@ -175,7 +180,10 @@ public sealed class TaskGuideRunner
         action = null;
         nodeId = next > 0 && next != nodeId && definitions.ContainsKey(next) ? next : 0;
         if (nodeId == 0)
+        {
             sourceItemId = 0;
+            sourceTask = null;
+        }
 
         Retry();
     }
@@ -207,6 +215,7 @@ public sealed class TaskGuideRunner
         action = null;
         nodeId = 0;
         sourceItemId = 0;
+        sourceTask = null;
 
         // The owner can shut down between an acknowledged button or dialogue and the next frame.
         if (previous?.status == TaskActionStatus.Succeeded && definitions[previousId].NeedSave)
@@ -247,6 +256,14 @@ public sealed class TaskGuideRunner
     /// <returns>Live destination path or the unchanged source path.</returns>
     private string FingerTarget(string path)
     {
+        const string bag = "Lord/LordMainPage/StatueMainCom/StatueEquipAndRuneCom/Bags/";
+        if (path == bag + "0" && sourceTask?.TaskConditionType == ETaskConditionType.HaveStatueNumber)
+        {
+            var owner = Oathx.Entity.XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+
+            return owner && owner.IsInitialized() ? bag + owner.village.StatueGuideIndex(sourceTask) : path;
+        }
+
         if (!path.StartsWith("Main/MainPage/ActivityButtonListCom/Activities/", StringComparison.Ordinal)
             || !definitions.TryGetValue(definitions[nodeId].NextID, out var next)
             || next.ActionExpression != "GuideFinger(\"Activity/TaskActivityPage/Tasks/0/GetBtn\")")

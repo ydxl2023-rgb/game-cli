@@ -210,6 +210,18 @@ public sealed class BlacksmithSystem : RuntimeSystem
             yield return recipe.QualityFramePath;
         }
 
+        // The upgrade refreshes the shelf before the result overlay captures it.
+        int level = village.buildings.Level(forge.buildingId);
+        foreach (int id in village.buildings.GetAddedNormalFormula(forge.buildingId, level, level + 1))
+        {
+            yield return Config.Excel.homeBuildingFormulaConfig[id].IconPath;
+            if (Config.Excel.blacksmithRecipeConfig.TryGetValue(id, out var recipe))
+            {
+                yield return recipe.IconPath;
+                yield return recipe.QualityFramePath;
+            }
+        }
+
         foreach (var item in stock)
         {
             var recipe = Config.Excel.blacksmithRecipeConfig[item.recipeId];

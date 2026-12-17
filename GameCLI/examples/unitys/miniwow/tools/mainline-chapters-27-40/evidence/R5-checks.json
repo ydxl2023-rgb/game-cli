@@ -1,0 +1,401 @@
+{
+  "Home": {
+    "raw": "check-1797511720392-Home.json",
+    "sha256": "74fcdb5e6078be15c2caebf0f0aff70a0ed707d1dde97a907802345a0ecf7125",
+    "status": "passed",
+    "statistics": {
+      "files": 77,
+      "lines": 19210,
+      "blankLines": 3174,
+      "commentLines": 3289,
+      "members": 1770,
+      "documentedMembers": 1770,
+      "blankLineRate": 0.16522644456012495,
+      "commentLineRate": 0.17121290994273816,
+      "documentedMemberRate": 1
+    },
+    "issues": [
+      {
+        "file": "Assets/Scripts/Systems/Home/HomeEntity.cs",
+        "line": 336,
+        "rule": "OX020",
+        "severity": "review",
+        "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/HomeSystem.cs",
+        "line": 1,
+        "rule": "OX017",
+        "severity": "review",
+        "message": "Inactive preprocessor branches were not analyzed; inspect applicable Unity defines."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/HomeSystem.Gm.cs",
+        "line": 1,
+        "rule": "OX017",
+        "severity": "review",
+        "message": "Inactive preprocessor branches were not analyzed; inspect applicable Unity defines."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/HomeVillageEntity.Campaign.cs",
+        "line": 190,
+        "rule": "OX020",
+        "severity": "review",
+        "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/HomeVillageEntity.FirstRecharge.cs",
+        "line": 1,
+        "rule": "OX017",
+        "severity": "review",
+        "message": "Inactive preprocessor branches were not analyzed; inspect applicable Unity defines."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/HomeVillageEntity.Gm.cs",
+        "line": 1,
+        "rule": "OX017",
+        "severity": "review",
+        "message": "Inactive preprocessor branches were not analyzed; inspect applicable Unity defines."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/HomeVillageEntity.Statue.cs",
+        "line": 294,
+        "rule": "OX020",
+        "severity": "review",
+        "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/HomeVillageEntity.Tower.cs",
+        "line": 217,
+        "rule": "OX020",
+        "severity": "review",
+        "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/Scene/HomeScene.cs",
+        "line": 421,
+        "rule": "OX020",
+        "severity": "review",
+        "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/UI/UIHome.cs",
+        "line": 1,
+        "rule": "OX017",
+        "severity": "review",
+        "message": "Inactive preprocessor branches were not analyzed; inspect applicable Unity defines."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/UI/UIHome.Gm.cs",
+        "line": 1,
+        "rule": "OX017",
+        "severity": "review",
+        "message": "Inactive preprocessor branches were not analyzed; inspect applicable Unity defines."
+      },
+      {
+        "file": "Assets/Scripts/GamePlugin.cs",
+        "line": 360,
+        "rule": "OX020",
+        "severity": "review",
+        "message": "Verify null has a defined outcome here; remove guards that mask an invalid required parameter."
+      },
+      {
+        "file": "Assets/Scripts/GamePlugin.cs",
+        "line": 1,
+        "rule": "OX017",
+        "severity": "review",
+        "message": "Inactive preprocessor branches were not analyzed; inspect applicable Unity defines."
+      }
+    ]
+  },
+  "architecture": {
+    "raw": "check-1797511720392-architecture.json",
+    "sha256": "1f2147c0e3625cb9e27599a5c114b265a6f0b35c093b53d5a2599e6066c71dde",
+    "status": "incomplete",
+    "statistics": {
+      "files": 661,
+      "systems": 22
+    },
+    "issues": [
+      {
+        "file": "Assets/Scripts/Systems/FirstRecharge/FirstRechargeSystem.cs",
+        "line": 1,
+        "rule": "OXA_CONDITIONAL",
+        "severity": "error",
+        "message": "Inactive conditional code requires checking with the target build symbols."
+      },
+      {
+        "file": "Assets/Scripts/Systems/FirstRecharge/UI/UIFirstRecharge.cs",
+        "line": 1,
+        "rule": "OXA_CONDITIONAL",
+        "severity": "error",
+        "message": "Inactive conditional code requires checking with the target build symbols."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/HomeSystem.cs",
+        "line": 1,
+        "rule": "OXA_CONDITIONAL",
+        "severity": "error",
+        "message": "Inactive conditional code requires checking with the target build symbols."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/HomeSystem.Gm.cs",
+        "line": 42,
+        "rule": "OXA_CONDITIONAL",
+        "severity": "error",
+        "message": "Inactive conditional code requires checking with the target build symbols."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/HomeVillageEntity.FirstRecharge.cs",
+        "line": 1,
+        "rule": "OXA_CONDITIONAL",
+        "severity": "error",
+        "message": "Inactive conditional code requires checking with the target build symbols."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/HomeVillageEntity.Gm.cs",
+        "line": 108,
+        "rule": "OXA_CONDITIONAL",
+        "severity": "error",
+        "message": "Inactive conditional code requires checking with the target build symbols."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/UI/UIHome.cs",
+        "line": 1,
+        "rule": "OXA_CONDITIONAL",
+        "severity": "error",
+        "message": "Inactive conditional code requires checking with the target build symbols."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/UI/UIHome.Gm.cs",
+        "line": 1,
+        "rule": "OXA_CONDITIONAL",
+        "severity": "error",
+        "message": "Inactive conditional code requires checking with the target build symbols."
+      },
+      {
+        "file": "Assets/Scripts/Systems/Recruit/RecruitEntity.Rewards.cs",
+        "line": 1,
+        "rule": "OXA_CONDITIONAL",
+        "severity": "error",
+        "message": "Inactive conditional code requires checking with the target build symbols."
+      }
+    ]
+  },
+  "symbols": {
+    "analyzer": "295dc655c836decd21e7066ea5d3c97eeab86b06f60d8c172ab7b1810c0d56ae",
+    "source": "347c8d745ef14b7e80f48792b9bfce88fb193a451468630da8e10091d49ed87c",
+    "profiles": [
+      {
+        "symbols": [],
+        "changes": [
+          {
+            "file": "Assets/Scripts/Systems/FirstRecharge/FirstRechargeSystem.cs",
+            "guards": 2,
+            "original": "7f016343a1ce9586f59df483df558b18349a4488ddde7df5ef4e0b25109937b4",
+            "projected": "0e2fc18f8e6621b6b3e8429ae03544517ca349c596fc502689e875393fb82aca"
+          },
+          {
+            "file": "Assets/Scripts/Systems/FirstRecharge/UI/UIFirstRecharge.cs",
+            "guards": 3,
+            "original": "c19f22c802226d2dca7b4ecf07fb4b3c9fb77187422dcb112d69276979ca508c",
+            "projected": "e85cdfc4e008ce520c8e250052dc22409f5fe635db169626389950615600209e"
+          },
+          {
+            "file": "Assets/Scripts/Systems/Home/HomeSystem.cs",
+            "guards": 2,
+            "original": "98c3cfe22fec985a1d82b444e9accc88f4f3a34f68584896fa0c80a59abc49d8",
+            "projected": "713bc452b37c5b779f799a8d86bccb8fa35dce7b479e52fb3901f08cf408502f"
+          },
+          {
+            "file": "Assets/Scripts/Systems/Home/HomeSystem.Gm.cs",
+            "guards": 1,
+            "original": "e4f64976d58bf8505590ccbba8d7b1bf17909d03a627545931a4459262971f16",
+            "projected": "7d5f78eee23e367522cdc575533ac355c148ef8e6985f4d8bc50ec8ae66b5e8e"
+          },
+          {
+            "file": "Assets/Scripts/Systems/Home/HomeVillageEntity.FirstRecharge.cs",
+            "guards": 2,
+            "original": "9eecb15143bc553cfb426c84651985a41b11648f17bd42bc0a3ac082adf59aad",
+            "projected": "9abbcbb30871b499d3b895650930b64409b3c5a97cff65f58dc74dfe2682043e"
+          },
+          {
+            "file": "Assets/Scripts/Systems/Home/HomeVillageEntity.Gm.cs",
+            "guards": 1,
+            "original": "81a11df9b239c3e98215fe28b876073823761e467db8d919ce559fc4b5161ca4",
+            "projected": "904ce3809938864f52933f52db52077e9eaae0a1df34f1ca412f2f8d7ce3918e"
+          },
+          {
+            "file": "Assets/Scripts/Systems/Home/UI/UIHome.cs",
+            "guards": 2,
+            "original": "41229163cb6793af7122bd8e6e4ac553e804a6a2d2f0cdbbaeb8dce136037bc0",
+            "projected": "28dce27cee1b5fa783134a3eead99fd2dfc580c4e37c15995f1da2b804afa1e7"
+          },
+          {
+            "file": "Assets/Scripts/Systems/Home/UI/UIHome.Gm.cs",
+            "guards": 2,
+            "original": "7e63233e4119380a4e349f3b1cbdc9eb3bbcb576ea614e91ea4f28d1b5553893",
+            "projected": "b507888c0e1789b6477fc6fff6d36b781fabdc96d0d590ec004a86032cecc1c2"
+          },
+          {
+            "file": "Assets/Scripts/Systems/Recruit/RecruitEntity.Rewards.cs",
+            "guards": 1,
+            "original": "fa88e12d71549d1c024b585d0a0e3f1f5be67c6873c504e8cb020d413d0e3e43",
+            "projected": "2128de37163498db9ce7f955aad2acd36511a2e552b20723409cbe8739ad1976"
+          }
+        ],
+        "policy": "oathx-architecture/1",
+        "issues": [],
+        "statistics": {
+          "files": 661,
+          "systems": 22
+        }
+      },
+      {
+        "symbols": [
+          "UNITY_EDITOR"
+        ],
+        "changes": [
+          {
+            "file": "Assets/Scripts/Systems/FirstRecharge/FirstRechargeSystem.cs",
+            "guards": 2,
+            "original": "7f016343a1ce9586f59df483df558b18349a4488ddde7df5ef4e0b25109937b4",
+            "projected": "3b758f6383bbb893a22a99f94206d77735b5da529b72088aceb93e7ca7c045b6"
+          },
+          {
+            "file": "Assets/Scripts/Systems/FirstRecharge/UI/UIFirstRecharge.cs",
+            "guards": 3,
+            "original": "c19f22c802226d2dca7b4ecf07fb4b3c9fb77187422dcb112d69276979ca508c",
+            "projected": "c59e4c5ea240ce65b291ad053e86ccbef2a31b7a8da42f2dd1bebc7c1391c7f7"
+          },
+          {
+            "file": "Assets/Scripts/Systems/Home/HomeSystem.cs",
+            "guards": 2,
+            "original": "98c3cfe22fec985a1d82b444e9accc88f4f3a34f68584896fa0c80a59abc49d8",
+            "projected": "6c71a31470e24e36ec37551f6772904b7b5cdd775a4c5cdf57626187dedadaa9"
+          },
+          {
+            "file": "Assets/Scripts/Systems/Home/HomeSystem.Gm.cs",
+            "guards": 1,
+            "original": "e4f64976d58bf8505590ccbba8d7b1bf17909d03a627545931a4459262971f16",
+            "projected": "e5b2cc23051dd6c7a58d0b4066e60d0fab53ce3d89b71ab06c5a6220b04fb8dc"
+          },
+          {
+            "file": "Assets/Scripts/Systems/Home/HomeVillageEntity.FirstRecharge.cs",
+            "guards": 2,
+            "original": "9eecb15143bc553cfb426c84651985a41b11648f17bd42bc0a3ac082adf59aad",
+            "projected": "c9e2360b11cce340a40f1c3bea2a9c230798a2fc6179595a6d4510e12708839e"
+          },
+          {
+            "file": "Assets/Scripts/Systems/Home/HomeVillageEntity.Gm.cs",
+            "guards": 1,
+            "original": "81a11df9b239c3e98215fe28b876073823761e467db8d919ce559fc4b5161ca4",
+            "projected": "8201cf2c7f7496b14034ef31d79db90d923dd66ddbbaf47c576ad9cc6f44d9df"
+          },
+          {
+            "file": "Assets/Scripts/Systems/Home/UI/UIHome.cs",
+            "guards": 2,
+            "original": "41229163cb6793af7122bd8e6e4ac553e804a6a2d2f0cdbbaeb8dce136037bc0",
+            "projected": "9eb79db6993445fc8c274fc79244793839f1877ee85a85985c91484f2a022cfe"
+          },
+          {
+            "file": "Assets/Scripts/Systems/Home/UI/UIHome.Gm.cs",
+            "guards": 2,
+            "original": "7e63233e4119380a4e349f3b1cbdc9eb3bbcb576ea614e91ea4f28d1b5553893",
+            "projected": "14d8b784d8310b6c53ef40f16d7ffc0a4d8affe23fd89915e449d1f05f194e84"
+          },
+          {
+            "file": "Assets/Scripts/Systems/Recruit/RecruitEntity.Rewards.cs",
+            "guards": 1,
+            "original": "fa88e12d71549d1c024b585d0a0e3f1f5be67c6873c504e8cb020d413d0e3e43",
+            "projected": "04f54e8e75843c691bd4351cf4008610a20e84ea28ac50212a9fb870045190a1"
+          }
+        ],
+        "policy": "oathx-architecture/1",
+        "issues": [],
+        "statistics": {
+          "files": 661,
+          "systems": 22
+        }
+      },
+      {
+        "symbols": [
+          "DEVELOPMENT_BUILD"
+        ],
+        "changes": [
+          {
+            "file": "Assets/Scripts/Systems/FirstRecharge/FirstRechargeSystem.cs",
+            "guards": 2,
+            "original": "7f016343a1ce9586f59df483df558b18349a4488ddde7df5ef4e0b25109937b4",
+            "projected": "3b758f6383bbb893a22a99f94206d77735b5da529b72088aceb93e7ca7c045b6"
+          },
+          {
+            "file": "Assets/Scripts/Systems/FirstRecharge/UI/UIFirstRecharge.cs",
+            "guards": 3,
+            "original": "c19f22c802226d2dca7b4ecf07fb4b3c9fb77187422dcb112d69276979ca508c",
+            "projected": "c59e4c5ea240ce65b291ad053e86ccbef2a31b7a8da42f2dd1bebc7c1391c7f7"
+          },
+          {
+            "file": "Assets/Scripts/Systems/Home/HomeSystem.cs",
+            "guards": 2,
+            "original": "98c3cfe22fec985a1d82b444e9accc88f4f3a34f68584896fa0c80a59abc49d8",
+            "projected": "6c71a31470e24e36ec37551f6772904b7b5cdd775a4c5cdf57626187dedadaa9"
+          },
+          {
+            "file": "Assets/Scripts/Systems/Home/HomeSystem.Gm.cs",
+            "guards": 1,
+            "original": "e4f64976d58bf8505590ccbba8d7b1bf17909d03a627545931a4459262971f16",
+            "projected": "e5b2cc23051dd6c7a58d0b4066e60d0fab53ce3d89b71ab06c5a6220b04fb8dc"
+          },
+          {
+            "file": "Assets/Scripts/Systems/Home/HomeVillageEntity.FirstRecharge.cs",
+            "guards": 2,
+            "original": "9eecb15143bc553cfb426c84651985a41b11648f17bd42bc0a3ac082adf59aad",
+            "projected": "c9e2360b11cce340a40f1c3bea2a9c230798a2fc6179595a6d4510e12708839e"
+          },
+          {
+            "file": "Assets/Scripts/Systems/Home/HomeVillageEntity.Gm.cs",
+            "guards": 1,
+            "original": "81a11df9b239c3e98215fe28b876073823761e467db8d919ce559fc4b5161ca4",
+            "projected": "8201cf2c7f7496b14034ef31d79db90d923dd66ddbbaf47c576ad9cc6f44d9df"
+          },
+          {
+            "file": "Assets/Scripts/Systems/Home/UI/UIHome.cs",
+            "guards": 2,
+            "original": "41229163cb6793af7122bd8e6e4ac553e804a6a2d2f0cdbbaeb8dce136037bc0",
+            "projected": "9eb79db6993445fc8c274fc79244793839f1877ee85a85985c91484f2a022cfe"
+          },
+          {
+            "file": "Assets/Scripts/Systems/Home/UI/UIHome.Gm.cs",
+            "guards": 2,
+            "original": "7e63233e4119380a4e349f3b1cbdc9eb3bbcb576ea614e91ea4f28d1b5553893",
+            "projected": "14d8b784d8310b6c53ef40f16d7ffc0a4d8affe23fd89915e449d1f05f194e84"
+          },
+          {
+            "file": "Assets/Scripts/Systems/Recruit/RecruitEntity.Rewards.cs",
+            "guards": 1,
+            "original": "fa88e12d71549d1c024b585d0a0e3f1f5be67c6873c504e8cb020d413d0e3e43",
+            "projected": "04f54e8e75843c691bd4351cf4008610a20e84ea28ac50212a9fb870045190a1"
+          }
+        ],
+        "policy": "oathx-architecture/1",
+        "issues": [],
+        "statistics": {
+          "files": 661,
+          "systems": 22
+        }
+      }
+    ]
+  },
+  "evidence": {
+    "symbols.json": "1737f10ec04b75491a53550156c4b33788b957adcdb7e2cfb61fab7c938c90d2",
+    "compile.json": "0f1be606a2d48535e12b20647ee11200c396152d940bdd7dcbae68877b64b696",
+    "console.json": "42b5021ac9b90d6beabb355863565deb6e74e74d6c571bfc8bc0bd19409f2895",
+    "build.log": "a642c8427881bc860c2cbc0529057420ca5c38b6c06e5c8461f03f683f9199ca",
+    "reopen.log": "5b8d7143cb54e4a748ade1dbcb852f91d004ebaa8e97822afdc29cd1af234255",
+    "drift.txt": "c13348833854e01eaa152744975527cb34d22d36ba1d225cced8fccfe21a4a3c",
+    "checks.log": "8b0be509cf75eb1caac752d2f490263190a1288aea3b6d4250a5641855798a3f",
+    "final-editor.json": "06d98c81117f025240474a14e64d953a538781c1b652ebeeb35ba9959d30ce5e",
+    "final-console.json": "bc6046865cdc7fa85a946fbb9b4f41b085c2381018c3e3260d1e802d4e26ea24"
+  }
+}

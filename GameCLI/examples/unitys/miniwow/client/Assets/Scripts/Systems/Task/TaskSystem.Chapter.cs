@@ -1,3 +1,4 @@
+using System.Linq;
 using Oathx.Core;
 using Oathx.Entity;
 using Oathx.Widget;
@@ -5,6 +6,27 @@ using Oathx.Widget;
 /// <summary>Owns the chapter page, its return path and the original popup reward channel.</summary>
 public sealed partial class TaskSystem
 {
+    /// <summary>Warms current and next chapter artwork before the list changes.</summary>
+    /// <param name="collection">Restored or newly issued chapter.</param>
+    private static void PrepareChapterRewards(TaskCollectionEntity collection)
+    {
+        var tasks = collection.GetChapterTasks().Select(task => task.configuration);
+        if (Config.Excel.taskChapterConfig.TryGetValue(collection.chapterId, out var chapter)
+            && chapter.NextChapterID != 0
+            && Config.Excel.taskChapterConfig.TryGetValue(chapter.NextChapterID, out var next))
+            tasks = tasks.Concat(next.TaskIDs.Select(id => Config.Excel.taskConfig[id]));
+
+        var items = tasks.SelectMany(task => task.Rewards)
+            .Select(reward => Config.Excel.taskRewardDisplayConfig[reward.Id]);
+        var paths = items.SelectMany(item => new[] { item.IconPath, item.QualityFramePath });
+
+        WidgetSpritePath.Prepare(paths.Where(path => !string.IsNullOrEmpty(path)), loaded =>
+        {
+            if (!loaded)
+                UnityEngine.Debug.LogWarning("Chapter reward artwork will be requested again on display.");
+        });
+    }
+
     /// <summary>Opens the list from the separate chapter plate.</summary>
     /// <param name="message">Home button intent.</param>
     private void OnChapterTaskOpen(ReqChapterTaskOpen message)

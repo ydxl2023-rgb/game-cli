@@ -22,6 +22,37 @@ public sealed class UIHomeSettlement : UIWidget<VMHomeSettlement>
     /// <summary>The level represented by the current confirmation view.</summary>
     private int displayedLevel;
 
+    /// <summary>Loads the visible rank and benefit sprites before the first frame.</summary>
+    /// <param name="level">Committed village level.</param>
+    /// <param name="complete">Receives the combined sprite load result.</param>
+    public static void Prepare(int level, System.Action<bool> complete)
+    {
+        if (!Config.Excel.homeSettlementConfig.TryGetValue(level, out var current))
+        {
+            complete(true);
+
+            return;
+        }
+
+        var paths = new System.Collections.Generic.List<string>
+        {
+            current.RankPath, current.RankLevelPath, current.NamePath,
+            current.Benefit1Path, current.Benefit2Path
+        };
+
+        if (current.Benefit3TextID != 0)
+            paths.Add(current.Benefit3Path);
+
+        if (Config.Excel.homeSettlementConfig.TryGetValue(level + 1, out var next))
+        {
+            paths.Add(next.RankPath);
+            paths.Add(next.RankLevelPath);
+            paths.Add(next.NamePath);
+        }
+
+        WidgetSpritePath.Prepare(paths.Where(path => !string.IsNullOrEmpty(path)), complete);
+    }
+
     /// <summary>Projects the committed village level and its configured preview.</summary>
     /// <param name="village">Committed village data.</param>
     /// <param name="tasks">Actual task receipts.</param>
@@ -71,6 +102,18 @@ public sealed class UIHomeSettlement : UIWidget<VMHomeSettlement>
                 ? Config.Excel.TEXT_BUILDING_CONFIGURATION_MISSING : Config.Excel.TEXT_BUILDING_MAXIMUM);
         if (!vm.NextVisible)
             return true;
+
+        // A promotion projects the following shield while the result is entering.
+        if (allowUpgrade && Config.Excel.homeSettlementConfig.TryGetValue(next.ID + 1, out var preview))
+        {
+            var paths = new[] { preview.RankPath, preview.RankLevelPath, preview.NamePath };
+
+            WidgetSpritePath.Prepare(paths.Where(path => !string.IsNullOrEmpty(path)), loaded =>
+            {
+                if (!loaded)
+                    Debug.LogWarning("Settlement preview art will be requested again on promotion.");
+            });
+        }
 
         vm.NextRank = next.RankPath;
         vm.NextLevel = next.RankLevelPath;

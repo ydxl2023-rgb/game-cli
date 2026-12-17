@@ -48,11 +48,30 @@ public sealed partial class HomeSystem
     /// <param name="message">Village title click.</param>
     private void OnSettlement(ReqHomeSettlement message)
     {
-        if (!IsActive())
+        if (!IsActive() || facilityPages.Contains(10003))
+            return;
+
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (!home || !home.IsInitialized())
             return;
 
         XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10003, visible = true });
-        UISystem.GetSingleton().OpenWidget<UIHomeSettlement>(OnSettlementOpened);
+
+        UIHomeSettlement.Prepare(home.village.settlementLevel, loaded =>
+        {
+            if (!IsActive() || !facilityPages.Contains(10003)
+                || home != XEntityManager.GetSingleton().QueryEntity<HomeEntity>())
+                return;
+
+            if (!loaded)
+            {
+                OnSettlementOpened(null);
+
+                return;
+            }
+
+            UISystem.GetSingleton().OpenWidget<UIHomeSettlement>(OnSettlementOpened);
+        });
     }
 
     /// <summary>Projects authoritative data after page loading completes.</summary>

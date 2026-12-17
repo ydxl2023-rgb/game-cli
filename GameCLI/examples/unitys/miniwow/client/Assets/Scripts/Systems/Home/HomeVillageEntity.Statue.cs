@@ -327,7 +327,54 @@ public sealed partial class HomeVillageEntity
             return state.statueUpgrades;
 
         return state.totems.Values.Where(item => item.inStatue).Select(item => Excel.totemConfig[item.defId])
-            .Count(row => row.Tier >= task.Param1 && row.Quality / 2 >= task.Param2);
+            .Count(row => CountsForStatue(row, task));
+    }
+
+    /// <summary>Finds the first bag entry that adds a qualifying equipped part.</summary>
+    /// <param name="task">Active seal count requirement.</param>
+    /// <returns>Zero-based bag index, falling back to the original first slot.</returns>
+    internal int StatueGuideIndex(Config.Task task)
+    {
+        var counted = new HashSet<int>();
+        foreach (var item in state.totems.Values)
+        {
+            var seal = Excel.totemConfig[item.defId];
+            if (item.inStatue && CountsForStatue(seal, task))
+                counted.Add(seal.Part);
+        }
+
+        int index = 0;
+        foreach (var item in StatueBag(state.totems.Values, 0))
+        {
+            var seal = Excel.totemConfig[item.defId];
+            if (!counted.Contains(seal.Part) && CountsForStatue(seal, task))
+                return index;
+
+            index++;
+        }
+
+        return 0;
+    }
+
+    /// <summary>Projects unequipped seals in the source bag order with stable acquisition ties.</summary>
+    /// <param name="inventory">Current seal instances.</param>
+    /// <param name="kind">Part filter, or zero for all parts.</param>
+    /// <returns>Ordered instances without changing inventory.</returns>
+    internal static IEnumerable<TotemInstance> StatueBag(IEnumerable<TotemInstance> inventory, int kind)
+    {
+        return inventory.Where(item => !item.inStatue && (kind == 0 || Excel.totemConfig[item.defId].Part == kind))
+            .OrderByDescending(item => Excel.totemConfig[item.defId].Tier)
+            .ThenByDescending(item => Excel.totemConfig[item.defId].Quality)
+            .ThenBy(item => Excel.totemConfig[item.defId].Part).ThenBy(item => item.id);
+    }
+
+    /// <summary>Tests the same tier and quality thresholds for guidance and observation.</summary>
+    /// <param name="seal">Seal definition.</param>
+    /// <param name="task">Configured requirement.</param>
+    /// <returns>Whether this seal counts when equipped.</returns>
+    private static bool CountsForStatue(Config.Totem seal, Config.Task task)
+    {
+        return seal.Tier >= task.Param1 && seal.Quality / 2 >= task.Param2;
     }
 
     /// <summary>Checks both sides of the durable claim.</summary>
