@@ -10,6 +10,12 @@ public sealed partial class HomeWorld
     /// <summary>Coalesce updates by hero until the worker finishes.</summary>
     private readonly HashSet<int> pendingTalents = new HashSet<int>();
 
+    /// <summary>Hero identities with updated experience or level.</summary>
+    private readonly HashSet<int> pendingProgress = new HashSet<int>();
+
+    /// <summary>Highest acknowledged invasion kill awaiting the next simulation boundary.</summary>
+    private long confirmedKills;
+
     /// <summary>Skills installed by talents on each deployed defender.</summary>
     private readonly Dictionary<int, HashSet<int>> defenderGrants = new Dictionary<int, HashSet<int>>();
 
@@ -21,13 +27,57 @@ public sealed partial class HomeWorld
         return pendingTalents.Add(id);
     }
 
+    /// <summary>Coalesce kill receipts while battle is processing a batch.</summary>
+    /// <param name="receipt">Durable checkpoint and affected party.</param>
+    /// <returns>True when queued.</returns>
+    public bool QueueProgress(HomeKillsSettled receipt)
+    {
+        confirmedKills = Math.Max(confirmedKills, receipt.count);
+        foreach (var item in receipt.rewards.heroes)
+            pendingProgress.Add(item.heroId);
+
+        return true;
+    }
+
+    /// <summary>Update base stats without resetting current health, buffs, skills or animation.</summary>
+    private void ApplyProgress()
+    {
+        if (confirmedKills == 0)
+            return;
+
+        logic.ConfirmKills(confirmedKills);
+        confirmedKills = 0;
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        foreach (var id in pendingProgress)
+        {
+            var entity = master.GetHero(id);
+            var unit = logic.actor;
+            if (id != hero.heroId && !logic.TryGetDefender(id, out unit))
+                continue;
+
+            if (unit.GetPropertyValue((int)UnitProperty.Level).Float != entity.level)
+                UpdateBaseValues(entity, unit);
+            else
+                unit.SetPropertyBaseValue((int)UnitProperty.Experience, ToFixed(entity.experience));
+        }
+
+        pendingProgress.Clear();
+    }
+
     /// <summary>Preserve resource pools and active modifiers.</summary>
     /// <param name="entity">Source of calculated hero attributes.</param>
     /// <param name="actor">Deployed combat actor.</param>
     private void ApplyHeroProperties(HeroEntity entity, IActor actor)
     {
         logic.InstallTalents(actor, entity.Capture().talents);
+        UpdateBaseValues(entity, actor);
+    }
 
+    /// <summary>Refresh persistent properties while retaining active modifiers.</summary>
+    /// <param name="entity">Committed roster member.</param>
+    /// <param name="actor">Deployed actor.</param>
+    private static void UpdateBaseValues(HeroEntity entity, IActor actor)
+    {
         foreach (UnitProperty property in Enum.GetValues(typeof(UnitProperty)))
         {
             if (property != UnitProperty.Hp && property != UnitProperty.Mp

@@ -519,6 +519,13 @@ namespace Oathx.Battle
 
             if (ReferenceEquals(currentSkillExecution, execution) && execution.elapsed >= execution.timeline.duration)
             {
+                if (execution.contactGrace > f64.Zero)
+                {
+                    execution.contactGrace -= deltaTime;
+
+                    return;
+                }
+
                 currentSkillExecution = null;
                 skillEnded?.Invoke(execution.executionId, false);
             }

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using Oathx.Widget;
@@ -9,6 +10,10 @@ using UnityEngine.UI;
 [Config("Assets/Data/Widgets/Home/UIHome.prefab", WidgetLayer.center, cacheWidget: false)]
 public sealed class UIHome : UIWidget<VMHome>
 {
+    /// <summary>Authored mail page using the same canvas as the Home controls.</summary>
+    [SerializeField]
+    internal UIMail mailTemplate;
+
     /// <summary>Village controls hidden during combat.</summary>
     [SerializeField]
     private GameObject village;
@@ -89,6 +94,101 @@ public sealed class UIHome : UIWidget<VMHome>
     private readonly System.Collections.Generic.List<Rect> occupied = new System.Collections.Generic.List<Rect>();
 
     private int layoutFrame = -1;
+
+    /// <summary>Envelope atlas region shared with the pickup animation.</summary>
+    internal RawImage mailIcon { get; private set; }
+
+    /// <summary>Read collected letters without returning to the mailbox.</summary>
+    public System.Func<bool> openMail { private get; set; }
+
+    /// <summary>Show only committed gains, including bag overflow and level changes.</summary>
+    /// <param name="player">Updated player.</param>
+    /// <param name="rewards">Server receipt.</param>
+    /// <param name="promoted">Heroes that gained levels.</param>
+    public void ShowRewards(MasterEntity player, KillRewards rewards, List<int> promoted)
+    {
+        RefreshCurrencies(player);
+        level.text = player.GetHero(player.mainHeroId).level.ToString(CultureInfo.InvariantCulture);
+        var text = $"金币 +{rewards.gold}";
+        if (rewards.heroes.Count > 0)
+        {
+            long gain = rewards.heroes[0].gained;
+            text += rewards.heroes.All(entry => entry.gained == gain)
+                ? $"   每人经验 +{gain}" : $"   队伍经验 +{rewards.heroes.Sum(entry => entry.gained)}";
+        }
+
+        if (rewards.items.Count == 1)
+            text += "   获得" + CommonText.GetLegacy(Config.Excel.itemConfig[rewards.items[0]].Name);
+        else if (rewards.items.Count > 1)
+            text += $"   装备 ×{rewards.items.Count}";
+
+        if (rewards.overflow > 0)
+            text += $"   背包已满，含折价 {rewards.overflow} 金币";
+
+        if (promoted.Count == 1)
+        {
+            var hero = player.GetHero(promoted[0]);
+            var name = hero.heroId == player.mainHeroId ? "村长"
+                : CommonText.GetLegacy(Config.Excel.characterConfig[hero.configurationId].Name);
+            text += $"   {name}升至 {hero.level} 级";
+        }
+        else if (promoted.Count > 1)
+            text += $"   {promoted.Count} 人升级";
+
+        ShowSkillFeedback(text);
+    }
+
+    /// <summary>Present the village panel skin with the selected service title.</summary>
+    /// <param name="service">Service identifier.</param>
+    /// <param name="caption">Localized title.</param>
+    /// <param name="message">Optional empty state.</param>
+    /// <param name="close">Dismiss the visit when the player taps outside an action.</param>
+    /// <returns>Modal root for the service controls.</returns>
+    internal GameObject CreateNpcVisit(string service, string caption, System.Action close, string message = null)
+    {
+        var panel = new GameObject("NpcVisit_" + service, typeof(RectTransform), typeof(Image));
+        var mask = (RectTransform)panel.transform;
+        mask.SetParent(transform, false);
+        mask.anchorMin = Vector2.zero;
+        mask.anchorMax = Vector2.one;
+        mask.offsetMin = mask.offsetMax = Vector2.zero;
+        panel.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.42f);
+
+        var dismiss = panel.AddComponent<Button>();
+        dismiss.transition = Selectable.Transition.None;
+        dismiss.navigation = new Navigation { mode = Navigation.Mode.None };
+        dismiss.onClick.AddListener(() => close());
+
+        var frame = new GameObject("Window", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        frame.transform.SetParent(mask, false);
+        frame.rectTransform.sizeDelta = new Vector2(900, 760);
+        var skin = facilities.transform.parent.GetComponent<Image>();
+        frame.sprite = skin.sprite;
+        frame.type = skin.type;
+        frame.color = skin.color;
+
+        var title = Instantiate(facilities, frame.transform, false);
+        title.name = "Title";
+        title.rectTransform.anchorMin = title.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+        title.rectTransform.sizeDelta = new Vector2(820, 90);
+        title.rectTransform.anchoredPosition = new Vector2(0, 304);
+        title.alignment = TextAnchor.MiddleCenter;
+        title.resizeTextForBestFit = false;
+        title.fontSize = 44;
+        title.text = caption;
+        title.gameObject.SetActive(true);
+
+        if (!string.IsNullOrEmpty(message))
+        {
+            var body = Instantiate(title, frame.transform, false);
+            body.name = "Message";
+            body.rectTransform.anchoredPosition = Vector2.zero;
+            body.fontSize = 32;
+            body.text = message;
+        }
+
+        return panel;
+    }
 
     /// <summary>Hide the entire action, including its caption, when it would overlap a HUD control.</summary>
     internal bool CanShowMarker(RectTransform marker, RectTransform joystick)
@@ -319,7 +419,20 @@ public sealed class UIHome : UIWidget<VMHome>
         more.onClick.AddListener(() => overflow.SetActive(!overflow.activeSelf));
 
         foreach (var button in pending)
-            button.onClick.AddListener(() => ShowSkillFeedback(unavailable.text));
+        {
+            if (button.name == "邮件")
+            {
+                mailIcon = button.GetComponentInChildren<RawImage>(true);
+
+                button.onClick.AddListener(() =>
+                {
+                    overflow.SetActive(false);
+                    openMail();
+                });
+            }
+            else
+                button.onClick.AddListener(() => ShowSkillFeedback(unavailable.text));
+        }
 
         for (int i = 0; i < skills.Length; i++)
         {

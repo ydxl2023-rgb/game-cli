@@ -56,6 +56,70 @@ public sealed class HomeSceneBindings : MonoBehaviour
     [SerializeField]
     private Light[] streetLights;
 
+    /// <summary>Independent office facade and its night window mask.</summary>
+    [SerializeField]
+    private MeshRenderer officeWindows;
+
+    /// <summary>Walkable approach outside the office door.</summary>
+    [SerializeField]
+    private Transform officeVisit;
+
+    /// <summary>Physical mailbox beside the office.</summary>
+    [SerializeField]
+    private Transform villageMailbox;
+
+    /// <summary>Destination for the HUD mail shortcut.</summary>
+    public Vector3 mailboxDestination
+    {
+        get { return villageMailbox.Find("VisitPoint").position; }
+    }
+
+    /// <summary>Anchor above the box for the read action.</summary>
+    public Vector3 mailAnchor
+    {
+        get { return villageMailbox.Find("MailAnchor").position; }
+    }
+
+    /// <summary>Horizontal distance to the box, independent of office door access.</summary>
+    /// <param name="chief">Village chief ground position.</param>
+    /// <returns>Squared distance to the mailbox post.</returns>
+    public float MailDistanceSquared(Vector2 chief)
+    {
+        var mail = villageMailbox.position;
+
+        return (chief - new Vector2(mail.x, mail.z)).sqrMagnitude;
+    }
+
+    /// <summary>Accept visitors at the door or the mailbox.</summary>
+    /// <param name="chief">Chief position on the ground plane.</param>
+    /// <returns>Whether the chief can read mail.</returns>
+    public bool NearOffice(Vector2 chief)
+    {
+        var door = officeVisit.position;
+
+        return (chief - new Vector2(door.x, door.z)).sqrMagnitude <= 4f
+            || MailDistanceSquared(chief) <= 6.25f;
+    }
+
+    /// <summary>Route the selected prop to its own walkable approach.</summary>
+    /// <param name="ray">Pointer ray from the Home camera.</param>
+    /// <param name="approach">Mailbox approach resolved against the current grid.</param>
+    /// <param name="destination">Walkable arrival position.</param>
+    /// <returns>Whether an office object was selected.</returns>
+    public bool TryGetOfficeDestination(Ray ray, Vector3 approach, out Vector3 destination)
+    {
+        if (villageMailbox.GetComponent<BoxCollider>().Raycast(ray, out _, 1000f))
+        {
+            destination = approach;
+
+            return true;
+        }
+
+        destination = officeVisit.position;
+
+        return officeVisit.parent.GetComponent<BoxCollider>().Raycast(ray, out _, 1000f);
+    }
+
     /// <summary>Switch the glass and its pool of light together at sunset and sunrise.</summary>
     /// <param name="night">Whether the village is in its night phase.</param>
     public void SetStreetLights(bool night)
@@ -70,6 +134,10 @@ public sealed class HomeSceneBindings : MonoBehaviour
             mesh.SetPropertyBlock(properties);
             lamp.enabled = night;
         }
+
+        officeWindows.GetPropertyBlock(properties, 0);
+        properties.SetColor("_EmissionColor", night ? officeWindows.sharedMaterial.GetColor("_EmissionColor") : Color.black);
+        officeWindows.SetPropertyBlock(properties, 0);
     }
 
     /// <summary>Two rising marks starting beside the affected character.</summary>

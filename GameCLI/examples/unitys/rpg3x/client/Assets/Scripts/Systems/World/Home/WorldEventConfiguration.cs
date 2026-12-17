@@ -253,7 +253,14 @@ public static class WorldEventConfiguration
         var hero = unit as HeroEntity;
         var skills = Config.Excel.characterConfig[unit.configurationId].Skills;
 
-        return skills.Select(id =>
+        // Guard reactions are encounter skills and do not change saved hero skill lists.
+        if (hero != null && skills.Contains(HomeVirtualWorld.chargeSkillId))
+            return skills.Concat(new[] { HomeVirtualWorld.interveneId, HomeVirtualWorld.tauntId })
+                .Select(CreateSkill).ToArray();
+
+        return skills.Select(CreateSkill).ToArray();
+
+        WorldSkillConfigure CreateSkill(int id)
         {
             int level = hero != null && hero.TryGetSkill(id, out var learned) ? learned.level : 1;
             var clip = Config.Excel.skillConfig[id].Clip;
@@ -265,7 +272,7 @@ public static class WorldEventConfiguration
                 new SkillFrameEvent(ToFixed(value.time), value.kind, value.dataId, value.checkType)));
 
             return BuildSkill(id, level, timeline, shape.battlePresentation);
-        }).ToArray();
+        }
     }
 
     /// <summary>Initializes monster attributes using the shared original unit rules.</summary>

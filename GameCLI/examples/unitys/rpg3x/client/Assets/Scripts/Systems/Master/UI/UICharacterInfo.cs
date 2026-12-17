@@ -68,6 +68,22 @@ public sealed class UICharacterInfo : MonoBehaviour
         foreach (var pair in portraits)
             pair.Value.vm.Scale = Vector3.one * (pair.Key == entity.heroId ? 1.1f : 1f);
 
+        ShowStats(entity);
+
+        for (int i = 0; i < slots.Length; i++)
+        {
+            hero.equipment.TryGetValue(i + 1, out var item);
+            bool empty = item == null || EquipmentSystem.IsDefault(hero, item);
+            page.Present(slots[i], empty ? null : item, true);
+        }
+
+        model.Apply(entity.GetAvatar());
+    }
+
+    /// <summary>Refresh growth values without reloading equipment or the preview.</summary>
+    /// <param name="entity">Selected hero.</param>
+    public void ShowStats(HeroEntity entity)
+    {
         level.text = entity.level.ToString();
         for (int i = 0; i < properties.Length; i++)
         {
@@ -79,15 +95,6 @@ public sealed class UICharacterInfo : MonoBehaviour
         }
 
         radar.Show(entity);
-
-        for (int i = 0; i < slots.Length; i++)
-        {
-            hero.equipment.TryGetValue(i + 1, out var item);
-            bool empty = item == null || EquipmentSystem.IsDefault(hero, item);
-            page.Present(slots[i], empty ? null : item, true);
-        }
-
-        model.Apply(entity.GetAvatar());
     }
 
     /// <summary>Display labels shared by the character and item detail panes.</summary>

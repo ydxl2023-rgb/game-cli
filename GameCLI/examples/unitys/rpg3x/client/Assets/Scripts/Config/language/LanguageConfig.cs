@@ -3112,6 +3112,11 @@ namespace Config
         /// </summary>
         public const int LGLegacyLanguageCN32030 = 1897781019;
         /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-49003-CN-321-3-0
+        /// 援护
+        /// </summary>
+        public const int LGLegacyLanguageCN32130 = 1966327043;
+        /// <summary>
         /// LG-LoginServerConfig-LoginServer-1-Name-3-2-0
         /// 1 区 · 本地演示
         /// </summary>

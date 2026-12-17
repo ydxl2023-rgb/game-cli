@@ -132,6 +132,9 @@ public sealed partial class HomeVirtualWorld
         /// <summary>Priority enemy until the alarm expires.</summary>
         private IActor attacker;
 
+        /// <summary>Only a confirmed hit on a different hero requests an interception.</summary>
+        private bool rescuePending;
+
         /// <summary>Hero or building protected by the current response.</summary>
         private IActor protectedActor;
 
@@ -154,6 +157,7 @@ public sealed partial class HomeVirtualWorld
             patrolRank = -1;
             regrouping = false;
             nextScan = 0;
+            rescuePending = false;
             attacker = null;
             protectedActor = null;
             entryTarget = null;
@@ -198,6 +202,7 @@ public sealed partial class HomeVirtualWorld
                 attacker = source;
             }
 
+            rescuePending = target is MasterActor && target != owner && owner.TryGetSkill(interveneId, out _);
             protectedActor = target;
             priority = request;
             alarmExpiry = world.currentTick + f64.CeilToInt(candidate.assistDuration / world.deltaTime);
@@ -391,11 +396,30 @@ public sealed partial class HomeVirtualWorld
             alarmExpiry = nextScan + f64.CeilToInt(candidate.assistDuration / world.deltaTime);
         }
 
+        /// <summary>Intercept the particular monster that injured another hero.</summary>
+        /// <param name="skill">The owned interception skill.</param>
+        /// <returns>Whether the response can reach its attacker this tick.</returns>
+        private bool CanIntervene(out ActorSkill skill)
+        {
+            skill = null;
+            if (!rescuePending || !activeAlarm || !onDuty || !world.monsters.ContainsKey(attacker.actorId)
+                || !owner.TryGetSkill(interveneId, out var owned) || !(owned is ActorSkill reaction)
+                || !reaction.autoCast || !reaction.isEnabled || reaction.remainingCooldown > f64.Zero
+                || world.effects.HasStatus(owner, silenceStatus))
+                return false;
+
+            skill = reaction;
+            var distance = Distance(attacker);
+
+            return distance >= skill.minDistance * skill.minDistance
+                && distance <= skill.maxDistance * skill.maxDistance;
+        }
+
         /// <summary>Let a ready charge intercept the alarm target before entering normal attack range.</summary>
         /// <returns>Whether the guard can select a skill against the attacker.</returns>
         private bool CanEngageAttacker()
         {
-            if (world.IsWithinDetection(owner, attacker))
+            if (CanIntervene(out _) || world.IsWithinDetection(owner, attacker))
                 return true;
 
             return owner.TryGetSkill(chargeSkillId, out var skill) && skill is ActorSkill charge
