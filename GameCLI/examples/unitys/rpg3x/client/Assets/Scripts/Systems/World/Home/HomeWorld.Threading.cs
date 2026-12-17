@@ -22,7 +22,10 @@ public sealed partial class HomeWorld
     public HomeWorldCheckpoint checkpoint { get; private set; }
 
     /// <summary>Last miner sample available while the next step runs.</summary>
-    private HomeMiner.Sample minerSample;
+    private HomeWorker.Sample minerSample;
+
+    /// <summary>Completed lumber route sample for the presentation thread.</summary>
+    private HomeWorker.Sample lumberSample;
 
     /// <summary>Cached command without Unity references.</summary>
     private Action stopInput;
@@ -66,6 +69,7 @@ public sealed partial class HomeWorld
         var world = logic;
         sampleHeight = world.position.Y.Float;
         minerSample = world.miner.Capture();
+        lumberSample = world.lumberjack.Capture();
         sampleTime = Math.Max(0, sampleTime - steps * setting.deltaTime.Double);
         if (presentation.showNavigation)
             world.CopyMovePath(pathPoints);

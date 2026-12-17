@@ -129,7 +129,7 @@ public static class MineProbe
         var worker=mine.transform.Find("GoldWorker");
         var animator=worker.GetComponentInChildren<Animator>(true);
         var cargo=worker.GetComponentsInChildren<Transform>(true).Single(t=>t.name=="GoldCargo");
-        var previous=HomeMiner.Phase.Hidden;
+        var previous=HomeWorker.Phase.Hidden;
         var start=Time.realtimeSinceStartup;
         var light=new GameObject("ValidationSun").AddComponent<Light>();
         light.type=LightType.Directional;
@@ -147,7 +147,7 @@ public static class MineProbe
                 File.AppendAllText(output+"progress.txt",phase+" "+worker.position+" "+cargo.gameObject.activeSelf+" "+logic.miner.deliveries+" "+animator.GetCurrentAnimatorStateInfo(0).normalizedTime+"\n");
                 nextLog=Time.realtimeSinceStartup+2;
                 if(previous!=phase)
-                    capture=Time.realtimeSinceStartup+(phase==HomeMiner.Phase.Unload ? 0.86f:0.35f);
+                    capture=Time.realtimeSinceStartup+(phase==HomeWorker.Phase.Unload ? 0.86f:0.35f);
                 previous=phase;
             }
             if(capture>0 && Time.realtimeSinceStartup>=capture && logic.miner.deliveries==0)
@@ -156,9 +156,9 @@ public static class MineProbe
                 var camera=new GameObject("Preview").AddComponent<Camera>();
                 camera.enabled=false;
                 camera.orthographic=true;
-                camera.orthographicSize=phase==HomeMiner.Phase.Carry ? 4.5f:7.5f;
+                camera.orthographicSize=phase==HomeWorker.Phase.Carry ? 4.5f:7.5f;
                 camera.transform.rotation=Quaternion.Euler(32,-135,0);
-                var center=phase==HomeMiner.Phase.Mining ? new Vector3(11.5f,1,20.5f):worker.position+Vector3.up*0.9f;
+                var center=phase==HomeWorker.Phase.Mining ? new Vector3(11.5f,1,20.5f):worker.position+Vector3.up*0.9f;
                 camera.transform.position=center-camera.transform.forward*35;
                 var rt=RenderTexture.GetTemporary(720,540,24);
                 camera.targetTexture=rt;

@@ -20,9 +20,6 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Hide daytime NPCs together without changing their unlock and arrival states.</summary>
     private GameObject daytimeNpcs;
 
-    /// <summary>Recruitment survives the mill worker's nightly absence.</summary>
-    private bool lumberjackHired;
-
     /// <summary>Captions following the configured facility NPCs.</summary>
     private readonly Dictionary<int, NpcNameView> npcNames = new Dictionary<int, NpcNameView>();
 
@@ -72,7 +69,7 @@ public sealed partial class HomeDisplayWorld
     private Config.Facility mineFacility;
 
     /// <summary>Worker attached to the intact mill.</summary>
-    private GameObject lumberjack;
+    public HomeLumberView lumberMill { get; private set; }
 
     /// <summary>World input boundary for clicking the repair button.</summary>
     public Func<int, bool> repairRequested;
@@ -124,14 +121,6 @@ public sealed partial class HomeDisplayWorld
         }
 
         RefreshWindowLights();
-    }
-
-    /// <summary>Show the recruited worker only during daylight and dusk.</summary>
-    /// <param name="hired">Current recruitment state.</param>
-    public void SetLumberjack(bool hired)
-    {
-        lumberjackHired = hired;
-        lumberjack.SetActive(hired && daytimeNpcs.activeSelf);
     }
 
     /// <summary>Resume NPC animation with the presentation clock.</summary>
@@ -428,8 +417,8 @@ public sealed partial class HomeDisplayWorld
                     mineFacility = facility;
                 else if (facility.Function == "LumberMill")
                 {
-                    lumberjack = target.Find("Intact/Lumberjack").gameObject;
-                    lumberjack.SetActive(false);
+                    lumberMill = new HomeLumberView(target.Find("Intact/Lumberjack"), sceneBindings.harvestPoints,
+                        new Vector3(facility.X, 0f, facility.Z));
                 }
 
                 continue;

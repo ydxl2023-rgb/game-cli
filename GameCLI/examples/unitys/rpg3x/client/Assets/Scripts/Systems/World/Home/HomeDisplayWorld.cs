@@ -122,6 +122,9 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     /// <summary>Scene lighting driven only by received world time.</summary>
     private HomeDaylight daylight;
 
+    /// <summary>Seasonal precipitation and snow cover for this scene.</summary>
+    private HomeWeather weather;
+
     /// <summary>
     /// Owned controls root.
     /// </summary>
@@ -240,6 +243,8 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         repairWidget = null;
         gridView?.Dispose();
         gridView = null;
+        weather?.Dispose();
+        weather = null;
         daylight?.Dispose();
         daylight = null;
 
@@ -272,6 +277,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         if (state == DisplayWorldState.Running)
         {
             daylight?.Update(deltaTime);
+            weather?.Update(deltaTime, worldTime);
             UpdateFacilityRepairs(deltaTime);
             UpdateFireEffects(deltaTime);
             UpdateNpcArrivals(deltaTime);
@@ -527,13 +533,13 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     protected override void OnWorldTimeChanged(WorldTime value)
     {
         daylight?.SetTime(value);
+        weather?.SetTime(value);
         bool visible = value.phase != WorldDayPhase.Night;
         if (daytimeNpcs.activeSelf != visible)
         {
             RefreshWindowLights();
             sceneBindings.SetStreetLights(!visible);
             daytimeNpcs.SetActive(visible);
-            lumberjack.SetActive(visible && lumberjackHired);
             if (visible && rescueSite != 0)
                 ApplyPatientPose();
         }
@@ -741,6 +747,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
 
             daylight = new HomeDaylight(sun, (HomeWorldConfigure)configure);
             controller.ResetView();
+            weather = new HomeWeather(controller.transform, ((HomeWorldConfigure)configure).weather);
             var homeListener = controller.GetComponent<AudioListener>();
             if (homeListener)
                 homeListener.enabled = true;

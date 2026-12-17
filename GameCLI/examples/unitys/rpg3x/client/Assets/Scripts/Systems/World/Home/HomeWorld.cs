@@ -169,6 +169,7 @@ public sealed partial class HomeWorld : PlayWorld
     protected override bool OnFightEnter()
     {
         minerSample = logic.miner.Capture();
+        lumberSample = logic.lumberjack.Capture();
         sampleHeight = logic.position.Y.Float;
         logic.actor.SetInput(new AIMaster(logic.actor));
         previousInput = logic.actor.input;
@@ -329,8 +330,9 @@ public sealed partial class HomeWorld : PlayWorld
         float interpolation = Mathf.Clamp01((float)(renderTime / step));
 
         displayWorld.Update(deltaTime, interpolation);
-        presentation.goldMine.Present(minerSample, interpolation, deltaTime,
-            displayWorld.worldTime.phase == WorldDayPhase.Night);
+        bool resting = displayWorld.worldTime.phase == WorldDayPhase.Night;
+        presentation.goldMine.Present(minerSample, interpolation, deltaTime, resting);
+        presentation.lumberMill.Present(lumberSample, interpolation, deltaTime, resting);
 
         if (presentation.showNavigation)
         {
@@ -574,6 +576,8 @@ public sealed partial class HomeWorld : PlayWorld
             springRetreatPercent = setting.springRetreatPercent,
             springResumePercent = setting.springResumePercent,
             heroRevivePercent = setting.heroRevivePercent,
+            timberPoints = presentation.lumberMill.timberPoints,
+            millPoint = presentation.lumberMill.millPoint,
             minePoint = presentation.goldMine.minePoint,
             forgePoint = presentation.goldMine.forgePoint,
             patrolPosts = posts,

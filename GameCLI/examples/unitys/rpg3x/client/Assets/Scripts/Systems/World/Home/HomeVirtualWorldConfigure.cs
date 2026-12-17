@@ -57,6 +57,12 @@ public sealed class HomeVirtualWorldConfigure : WorldConfigure
     /// <summary>Worker contact cell at the forge bin.</summary>
     public F64Vector3D forgePoint { get; set; }
 
+    /// <summary>Ordered approach cells for renewable trees.</summary>
+    public F64Vector3D[] timberPoints { get; set; } = System.Array.Empty<F64Vector3D>();
+
+    /// <summary>Delivery cell at the mill entrance.</summary>
+    public F64Vector3D millPoint { get; set; }
+
     /// <summary>Detached spawn groups.</summary>
     public WorldSpawnConfigure[] spawnGroups
     { get; set; } = System.Array.Empty<WorldSpawnConfigure>();

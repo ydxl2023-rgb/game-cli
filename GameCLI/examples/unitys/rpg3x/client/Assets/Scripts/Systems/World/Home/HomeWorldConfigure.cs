@@ -23,6 +23,9 @@ public sealed class HomeWorldConfigure : WorldConfigure
     /// <summary>Percentage of maximum health restored to recruited heroes on revival.</summary>
     public int heroRevivePercent { get; set; }
 
+    /// <summary>Daily precipitation windows sampled against the logical calendar.</summary>
+    public HomeWeatherPeriod[] weather { get; set; } = System.Array.Empty<HomeWeatherPeriod>();
+
     /// <summary>Real minutes consumed by one full game day.</summary>
     public double realMinutesPerDay
     { get; set; }

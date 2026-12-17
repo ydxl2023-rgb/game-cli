@@ -93,7 +93,10 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     private PathfinderService navigation;
 
     /// <summary>Noncombat worker using the same Home navigation layer.</summary>
-    public HomeMiner miner { get; private set; }
+    public HomeWorker miner { get; private set; }
+
+    /// <summary>Worker returning wood to the mill on the shared navigation grid.</summary>
+    public HomeWorker lumberjack { get; private set; }
 
     /// <summary>
     /// Registered local actor identity.
@@ -228,7 +231,8 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         EmitCommand(RenderCommand.CreateLocomotion(actorId, f64.Zero));
         InstallBuildings(setting);
         InstallSpring(setting);
-        miner = new HomeMiner(navigation, setting.minePoint, setting.forgePoint);
+        miner = new HomeWorker(navigation, -61007, new[] { setting.minePoint }, setting.forgePoint, false);
+        lumberjack = new HomeWorker(navigation, -61008, setting.timberPoints, setting.millPoint, true);
         InstallWorldEvents(setting);
         var control = new MonsterControl(this, actor, null);
         masterAI = MonsterBehavior.Create(actor, control.CanAct,
@@ -326,15 +330,6 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         UpdateBuildingRepairs();
         clock.Update(step);
 
-        if (lumberPeriodRaw > 0 && millOperational)
-        {
-            long previous = lumberWorkRaw / lumberPeriodRaw;
-            lumberWorkRaw += step.Raw;
-
-            if (lumberWorkRaw / lumberPeriodRaw != previous)
-                eventRevision++;
-        }
-
         eventRevision += scheduler.Update(clock.time.totalMinutes, ExecuteWorldEvent);
 
         if (actor == null)
@@ -422,6 +417,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         navigation.Update(step, 4);
         UpdateCharges();
         UpdateMonsters(true);
+        UpdateLumber(step);
         miner.Update(step, miner.recruited && !deadActors.Contains(miner.destinationId));
         UpdateEffectMovement();
         navigation.TryGetAgentState(actorId, out var navigationState);
@@ -454,6 +450,29 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         spawnRandom = random;
 
         return true;
+    }
+
+    /// <summary>Advance at most one tick of work and cross a payment boundary only on delivery.</summary>
+    /// <param name="step">Fixed simulation interval.</param>
+    private void UpdateLumber(f64 step)
+    {
+        if (lumberPeriodRaw == 0 || !millOperational)
+        {
+            lumberjack.Update(step, false);
+
+            return;
+        }
+
+        long left = lumberPeriodRaw - lumberWorkRaw % lumberPeriodRaw;
+        int delivered = lumberjack.deliveries;
+        lumberjack.Update(step, true, left <= step.Raw);
+        if (lumberjack.deliveries != delivered)
+        {
+            lumberWorkRaw += left;
+            eventRevision++;
+        }
+        else if (lumberjack.phase != HomeWorker.Phase.Hidden)
+            lumberWorkRaw += Math.Min(step.Raw, left - 1);
     }
 
     /// <summary>Capture time, consumed events and living monsters as one checkpoint.</summary>

@@ -38,7 +38,7 @@ public sealed class HomeMineView : MonoBehaviour
     private Vector3 packOffset;
 
     /// <summary>Last observed animation phase.</summary>
-    private HomeMiner.Phase action;
+    private HomeWorker.Phase action;
 
     /// <summary>Number of represented loads in the bin.</summary>
     private int visibleLoads;
@@ -69,9 +69,9 @@ public sealed class HomeMineView : MonoBehaviour
     /// <param name="interpolation">Progress between movement samples.</param>
     /// <param name="deltaTime">Elapsed presentation time.</param>
     /// <param name="resting">Hide the worker and ore in transit during the night.</param>
-    public void Present(HomeMiner.Sample miner, float interpolation, float deltaTime, bool resting)
+    public void Present(HomeWorker.Sample miner, float interpolation, float deltaTime, bool resting)
     {
-        var phase = resting ? HomeMiner.Phase.Hidden : miner.phase;
+        var phase = resting ? HomeWorker.Phase.Hidden : miner.phase;
         if (action != phase)
         {
             if (cargo.transform.parent == transform)
@@ -83,8 +83,8 @@ public sealed class HomeMineView : MonoBehaviour
             }
 
             action = phase;
-            worker.gameObject.SetActive(action != HomeMiner.Phase.Hidden);
-            cargo.SetActive(action == HomeMiner.Phase.Carry || action == HomeMiner.Phase.Unload);
+            worker.gameObject.SetActive(action != HomeWorker.Phase.Hidden);
+            cargo.SetActive(action == HomeWorker.Phase.Carry || action == HomeWorker.Phase.Unload);
 
             if (worker.gameObject.activeSelf)
                 animator.CrossFadeInFixedTime(action.ToString(), 0.09f, 0, 0);
@@ -95,14 +95,14 @@ public sealed class HomeMineView : MonoBehaviour
             var from = new Vector3(miner.previous.X.Float, 0, miner.previous.Z.Float);
             var to = new Vector3(miner.position.X.Float, 0, miner.position.Z.Float);
             worker.position = Vector3.Lerp(from, to, interpolation);
-            var rotation = action == HomeMiner.Phase.Unload ? drop.rotation : seam.rotation;
+            var rotation = action == HomeWorker.Phase.Unload ? drop.rotation : seam.rotation;
 
-            if (action == HomeMiner.Phase.Carry || action == HomeMiner.Phase.Walk)
+            if (action == HomeWorker.Phase.Carry || action == HomeWorker.Phase.Walk)
                 rotation = from == to ? worker.rotation : Quaternion.LookRotation(to - from);
 
             worker.rotation = Quaternion.RotateTowards(worker.rotation, rotation, 540 * deltaTime);
 
-            if (action == HomeMiner.Phase.Unload)
+            if (action == HomeWorker.Phase.Unload)
                 Transfer(miner.unloadProgress.Float);
         }
 
