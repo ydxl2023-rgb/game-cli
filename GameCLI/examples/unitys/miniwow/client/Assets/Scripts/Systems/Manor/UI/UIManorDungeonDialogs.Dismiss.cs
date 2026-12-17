@@ -53,7 +53,7 @@ public sealed partial class UIManorDungeonDialogs
         }
         else if (page == MysticPage.Recall)
         {
-            var point = manor.points.First(p => p.workers.Contains(selectedWorker.id));
+            var point = manor.queues.First(p => p.workers.Contains(selectedWorker.id));
             fireLabels[2].text = CommonText.Get(Excel.TEXT_MYSTIC_FIRE_RECALL);
             StartCoroutine(RecallTime(point.endTime));
         }
@@ -90,7 +90,7 @@ public sealed partial class UIManorDungeonDialogs
     private bool ChooseWorker(ManorWorkerState person, bool inspect)
     {
         selectedWorker = person;
-        bool assigned = snapshot.manor.points.Any(point => point.workers.Contains(person.id));
+        bool assigned = snapshot.manor.queues.Any(point => point.workers.Contains(person.id));
         Invalidate(snapshot, inspect ? MysticPage.Inspect : assigned ? MysticPage.Recall : MysticPage.Dismiss, target);
 
         return true;

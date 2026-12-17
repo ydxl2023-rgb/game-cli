@@ -1,0 +1,3977 @@
+{
+ "bundle": {
+  "assets_data_spines_lingdi_dafeika_1_*": {
+   "file": "assets_data_spines_lingdi_dafeika_1_7e9049965a09bb20359598efcf03224e.bundle",
+   "sha256": "28118a579788b5a6b3a23a09f852d569411283044e809e592f10880aa04766de"
+  }
+ },
+ "components": {
+  "ManorLootPage": {
+   "package": "ceg30ch8",
+   "id": "yrqm7d",
+   "name": "ManorLootPage",
+   "width": 720,
+   "height": 1560,
+   "extension": 0,
+   "children": [
+    {
+     "kind": 9,
+     "source": "103u3d7",
+     "package": "g1d8o2bx",
+     "id": "n0_yrqm",
+     "name": "BlurBG",
+     "x": 0,
+     "y": 0,
+     "sourceName": "BlurBlackBG",
+     "sourceSize": [
+      720,
+      1560
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [
+      {
+       "target": -1,
+       "kinds": [
+        [
+         14,
+         false
+        ],
+        [
+         15,
+         false
+        ]
+       ]
+      }
+     ],
+     "gears": [],
+     "controllers": {},
+     "properties": []
+    },
+    {
+     "kind": 9,
+     "source": "nq541geiuz7",
+     "package": "g1d8o2bx",
+     "id": "n1_yrqm",
+     "name": "n1",
+     "x": 22,
+     "y": 191,
+     "sourceName": "CommonPopupBig_2",
+     "sourceSize": [
+      676,
+      985
+     ],
+     "size": [
+      676,
+      1276
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [
+      {
+       "target": -1,
+       "kinds": [
+        [
+         3,
+         false
+        ],
+        [
+         10,
+         false
+        ]
+       ]
+      }
+     ],
+     "gears": [],
+     "controllers": {},
+     "properties": [
+      [
+       "title",
+       0,
+       "抢夺"
+      ]
+     ]
+    },
+    {
+     "kind": 9,
+     "source": "rlx91geiuw6",
+     "package": "g1d8o2bx",
+     "id": "n2_yrqm",
+     "name": "closeBtn",
+     "x": 331,
+     "y": 1377,
+     "sourceName": "CloseButton",
+     "sourceSize": [
+      80,
+      85
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [
+      {
+       "target": -1,
+       "kinds": [
+        [
+         3,
+         false
+        ],
+        [
+         10,
+         false
+        ]
+       ]
+      }
+     ],
+     "gears": [],
+     "controllers": {},
+     "properties": []
+    },
+    {
+     "kind": 9,
+     "source": "yrqm7m",
+     "package": "ceg30ch8",
+     "id": "n3_yrqm",
+     "name": "scrollCom",
+     "x": 61,
+     "y": 290,
+     "sourceName": "LootScrollCom",
+     "sourceSize": [
+      598,
+      1029
+     ],
+     "size": [
+      598,
+      1029
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [
+      {
+       "target": -1,
+       "kinds": [
+        [
+         3,
+         false
+        ],
+        [
+         10,
+         false
+        ]
+       ]
+      }
+     ],
+     "gears": [],
+     "controllers": {},
+     "properties": []
+    }
+   ],
+   "controllers": [],
+   "transitions": [],
+   "relations": []
+  },
+  "LootScrollCom": {
+   "package": "ceg30ch8",
+   "id": "yrqm7m",
+   "name": "LootScrollCom",
+   "width": 598,
+   "height": 1029,
+   "extension": 0,
+   "children": [
+    {
+     "kind": 9,
+     "source": "yrqm7k",
+     "package": "ceg30ch8",
+     "id": "n3_yrqm",
+     "name": "neighborCom",
+     "x": 0,
+     "y": 0,
+     "sourceName": "LootNeighbor",
+     "sourceSize": [
+      598,
+      535
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "gears": [],
+     "controllers": {},
+     "properties": []
+    },
+    {
+     "kind": 9,
+     "source": "yrqm7l",
+     "package": "ceg30ch8",
+     "id": "n21_yrqm",
+     "name": "enemyCom",
+     "x": 0,
+     "y": 545,
+     "sourceName": "LootEnemy",
+     "sourceSize": [
+      598,
+      535
+     ],
+     "size": [
+      598,
+      535
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "gears": [],
+     "controllers": {},
+     "properties": []
+    }
+   ],
+   "controllers": [],
+   "transitions": [],
+   "relations": []
+  },
+  "LootNeighbor": {
+   "package": "ceg30ch8",
+   "id": "yrqm7k",
+   "name": "LootNeighbor",
+   "width": 598,
+   "height": 535,
+   "extension": 0,
+   "children": [
+    {
+     "kind": 0,
+     "source": "q2mybk3401",
+     "package": "g1d8o2bx",
+     "id": "n3_yrqm",
+     "name": "n3",
+     "x": 0,
+     "y": 0,
+     "sourceName": "common_bg_6",
+     "sourceSize": [
+      68,
+      68
+     ],
+     "size": [
+      598,
+      535
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [
+      {
+       "target": -1,
+       "kinds": [
+        [
+         15,
+         false
+        ]
+       ]
+      }
+     ],
+     "imageColor": [
+      152,
+      181,
+      120,
+      255
+     ],
+     "flip": 0,
+     "gears": []
+    },
+    {
+     "kind": 0,
+     "source": "kafbbk34cg",
+     "package": "g1d8o2bx",
+     "id": "n4_yrqm",
+     "name": "n4",
+     "x": 7,
+     "y": 7,
+     "sourceName": "common_bg_6_6",
+     "sourceSize": [
+      50,
+      50
+     ],
+     "size": [
+      584,
+      62
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "imageColor": [
+      97,
+      143,
+      79,
+      255
+     ],
+     "flip": 0,
+     "gears": []
+    },
+    {
+     "kind": 6,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n5_yrqm",
+     "name": "n5",
+     "x": 19,
+     "y": 15,
+     "size": [
+      124,
+      42
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "textFormat": {
+      "font": "HanYiJingKai",
+      "size": 30,
+      "color": [
+       255,
+       250,
+       226,
+       255
+      ],
+      "align": 0,
+      "vertical": 0,
+      "lineSpacing": 3,
+      "letterSpacing": 0,
+      "ubb": false,
+      "auto": 1,
+      "underline": false,
+      "italic": false,
+      "bold": false,
+      "single": false,
+      "outline": [
+       [
+        57,
+        82,
+        38,
+        255
+       ],
+       2.0
+      ]
+     },
+     "text": "相邻领地",
+     "gears": []
+    },
+    {
+     "kind": 0,
+     "source": "q2mybk340h",
+     "package": "g1d8o2bx",
+     "id": "n6_yrqm",
+     "name": "n6",
+     "x": 144,
+     "y": 30,
+     "sourceName": "common_line_2",
+     "sourceSize": [
+      76,
+      16
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "imageColor": [
+      125,
+      162,
+      100,
+      255
+     ],
+     "flip": 0,
+     "gears": []
+    },
+    {
+     "kind": 6,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n7_yrqm",
+     "name": "timeTxt",
+     "x": 222,
+     "y": 23,
+     "size": [
+      215,
+      29
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "textFormat": {
+      "font": null,
+      "size": 20,
+      "color": [
+       255,
+       250,
+       226,
+       255
+      ],
+      "align": 2,
+      "vertical": 1,
+      "lineSpacing": 3,
+      "letterSpacing": 0,
+      "ubb": false,
+      "auto": 0,
+      "underline": false,
+      "italic": false,
+      "bold": false,
+      "single": false,
+      "outline": [
+       [
+        57,
+        82,
+        38,
+        255
+       ],
+       2.0
+      ]
+     },
+     "text": null,
+     "gears": []
+    },
+    {
+     "kind": 9,
+     "source": "l2h553",
+     "package": "ceg30ch8",
+     "id": "n8_yrqm",
+     "name": "refreshBtn",
+     "x": 485,
+     "y": 9,
+     "sourceName": "Button_1",
+     "sourceSize": [
+      144,
+      60
+     ],
+     "size": [
+      92,
+      60
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "gears": [],
+     "controllers": {},
+     "properties": [],
+     "override": [
+      "刷新",
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "kind": 10,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n20_yrqm",
+     "name": "playerList",
+     "x": 7,
+     "y": 76,
+     "size": [
+      588,
+      455
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "listLayout": {
+      "layout": 0,
+      "selection": 0,
+      "align": 0,
+      "vertical": 0,
+      "lineGap": 7,
+      "columnGap": 0,
+      "lineCount": 0,
+      "columnCount": 0,
+      "autoResize": false
+     },
+     "template": "ui://ceg30ch8yrqm7j",
+     "listItems": [],
+     "gears": []
+    }
+   ],
+   "controllers": [],
+   "transitions": [],
+   "relations": []
+  },
+  "LootListCom": {
+   "package": "ceg30ch8",
+   "id": "yrqm7j",
+   "name": "LootListCom",
+   "width": 584,
+   "height": 146,
+   "extension": 0,
+   "children": [
+    {
+     "kind": 0,
+     "source": "ih3sbk34gl",
+     "package": "g1d8o2bx",
+     "id": "n9_yrqm",
+     "name": "n9",
+     "x": 0,
+     "y": 0,
+     "sourceName": "common_bg_11_0",
+     "sourceSize": [
+      124,
+      98
+     ],
+     "size": [
+      584,
+      146
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "flip": 0,
+     "gears": []
+    },
+    {
+     "kind": 9,
+     "source": "raa1bk34ip",
+     "package": "g1d8o2bx",
+     "id": "n10_yrqm",
+     "name": "head",
+     "x": -11,
+     "y": -8,
+     "sourceName": "PlayerHead",
+     "sourceSize": [
+      160,
+      160
+     ],
+     "scale": [
+      0.6499999761581421,
+      0.6499999761581421
+     ],
+     "pivot": [
+      0.5,
+      0.5,
+      false
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": false,
+     "gray": false,
+     "relations": [],
+     "gears": [],
+     "controllers": {},
+     "properties": []
+    },
+    {
+     "kind": 6,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n11_yrqm",
+     "name": "name",
+     "x": 128,
+     "y": 17,
+     "size": [
+      116,
+      32
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "textFormat": {
+      "font": null,
+      "size": 22,
+      "color": [
+       39,
+       19,
+       12,
+       255
+      ],
+      "align": 0,
+      "vertical": 0,
+      "lineSpacing": 3,
+      "letterSpacing": 0,
+      "ubb": false,
+      "auto": 1,
+      "underline": false,
+      "italic": false,
+      "bold": false,
+      "single": false
+     },
+     "text": null,
+     "gears": []
+    },
+    {
+     "kind": 10,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n16_yrqm",
+     "name": "resList",
+     "x": 130,
+     "y": 53,
+     "size": [
+      302,
+      74
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": false,
+     "gray": false,
+     "relations": [],
+     "listLayout": {
+      "layout": 1,
+      "selection": 0,
+      "align": 0,
+      "vertical": 0,
+      "lineGap": 0,
+      "columnGap": 5,
+      "lineCount": 0,
+      "columnCount": 0,
+      "autoResize": false
+     },
+     "template": "ui://ceg30ch8yrqm7f",
+     "listItems": [],
+     "gears": []
+    },
+    {
+     "kind": 9,
+     "source": "ckq3bk34pt",
+     "package": "g1d8o2bx",
+     "id": "n17_yrqm",
+     "name": "goBtn",
+     "x": 399,
+     "y": 19,
+     "sourceName": "CommonButtonMiddle",
+     "sourceSize": [
+      211,
+      112
+     ],
+     "scale": [
+      0.6000000238418579,
+      0.6000000238418579
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "gears": [],
+     "controllers": {
+      "color": "1"
+     },
+     "properties": [],
+     "override": [
+      "前往",
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "kind": 9,
+     "source": "yrqm7i",
+     "package": "ceg30ch8",
+     "id": "n18_yrqm",
+     "name": "topBtn",
+     "x": 0,
+     "y": 0,
+     "sourceName": "TopButton",
+     "sourceSize": [
+      68,
+      30
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "gears": [],
+     "controllers": {},
+     "properties": []
+    },
+    {
+     "kind": 0,
+     "source": "ohua97",
+     "package": "ceg30ch8",
+     "id": "n25_ohua",
+     "name": "n25",
+     "x": 526,
+     "y": 0,
+     "sourceName": "newterr_title_19",
+     "sourceSize": [
+      58,
+      58
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "flip": 0,
+     "gears": []
+    },
+    {
+     "kind": 0,
+     "source": "ohua9b",
+     "package": "ceg30ch8",
+     "id": "n27_ohua",
+     "name": "n27",
+     "x": 552,
+     "y": -9,
+     "sourceName": "newterr_icon_55",
+     "sourceSize": [
+      45,
+      46
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "flip": 0,
+     "gears": []
+    },
+    {
+     "kind": 5,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n28_ohua",
+     "name": "n28",
+     "x": 526,
+     "y": -9,
+     "size": [
+      71,
+      67
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "gears": [
+      {
+       "kind": 0,
+       "controller": 0,
+       "pages": [
+        "1"
+       ]
+      }
+     ]
+    }
+   ],
+   "controllers": [
+    {
+     "name": "in",
+     "autoRadio": false,
+     "pages": [
+      [
+       "0",
+       ""
+      ],
+      [
+       "1",
+       ""
+      ]
+     ]
+    }
+   ],
+   "transitions": [],
+   "relations": []
+  },
+  "ResCom": {
+   "package": "ceg30ch8",
+   "id": "yrqm7f",
+   "name": "ResCom",
+   "width": 46,
+   "height": 73,
+   "extension": 11,
+   "children": [
+    {
+     "kind": 4,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n15_yrqm",
+     "name": "border",
+     "x": 0,
+     "y": 0,
+     "size": [
+      46,
+      46
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": false,
+     "gray": false,
+     "relations": [],
+     "loader": {
+      "url": "ui://g1d8o2bxppaebk343k",
+      "align": 1,
+      "vertical": 1,
+      "fill": 1,
+      "shrink": false,
+      "auto": false
+     },
+     "gears": [
+      {
+       "kind": 7,
+       "controller": 0,
+       "values": {
+        "0": "ui://g1d8o2bxppaebk343k",
+        "1": "ui://g1d8o2bxppaebk343l",
+        "2": "ui://g1d8o2bxppaebk343m",
+        "3": "ui://g1d8o2bxppaebk343n",
+        "4": "ui://g1d8o2bxppaebk343j",
+        "8": "ui://g1d8o2bxbby8bk34cc",
+        "13": "ui://g1d8o2bxpwm21geiuxk",
+        "14": "ui://g1d8o2bxpwm21geiuxj"
+       },
+       "default": null
+      }
+     ]
+    },
+    {
+     "kind": 4,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n13_yrqm",
+     "name": "icon",
+     "x": 0,
+     "y": 0,
+     "size": [
+      46,
+      46
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": false,
+     "gray": false,
+     "relations": [],
+     "loader": {
+      "url": null,
+      "align": 1,
+      "vertical": 1,
+      "fill": 1,
+      "shrink": false,
+      "auto": false
+     },
+     "gears": []
+    },
+    {
+     "kind": 6,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n14_yrqm",
+     "name": "title",
+     "x": 8,
+     "y": 49,
+     "size": [
+      30,
+      24
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "textFormat": {
+      "font": null,
+      "size": 16,
+      "color": [
+       39,
+       19,
+       12,
+       255
+      ],
+      "align": 0,
+      "vertical": 0,
+      "lineSpacing": 3,
+      "letterSpacing": 0,
+      "ubb": false,
+      "auto": 1,
+      "underline": false,
+      "italic": false,
+      "bold": false,
+      "single": false
+     },
+     "text": "5级",
+     "gears": []
+    }
+   ],
+   "controllers": [
+    {
+     "name": "quality",
+     "autoRadio": false,
+     "pages": [
+      [
+       "0",
+       ""
+      ],
+      [
+       "1",
+       ""
+      ],
+      [
+       "2",
+       ""
+      ],
+      [
+       "3",
+       ""
+      ],
+      [
+       "4",
+       ""
+      ],
+      [
+       "8",
+       ""
+      ],
+      [
+       "13",
+       ""
+      ],
+      [
+       "14",
+       ""
+      ]
+     ]
+    }
+   ],
+   "transitions": [],
+   "relations": []
+  },
+  "TopButton": {
+   "package": "ceg30ch8",
+   "id": "yrqm7i",
+   "name": "TopButton",
+   "width": 68,
+   "height": 30,
+   "extension": 12,
+   "children": [
+    {
+     "kind": 0,
+     "source": "j3e972",
+     "package": "ceg30ch8",
+     "id": "n18_yrqm",
+     "name": "n18",
+     "x": 0,
+     "y": 0,
+     "sourceName": "newterr_title_11",
+     "sourceSize": [
+      68,
+      30
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "flip": 0,
+     "gears": [
+      {
+       "kind": 0,
+       "controller": 0,
+       "pages": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": 0,
+     "source": "j3e973",
+     "package": "ceg30ch8",
+     "id": "n19_yrqm",
+     "name": "n19",
+     "x": 0,
+     "y": 0,
+     "sourceName": "newterr_title_12",
+     "sourceSize": [
+      68,
+      30
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "flip": 0,
+     "gears": [
+      {
+       "kind": 0,
+       "controller": 0,
+       "pages": [
+        "0"
+       ]
+      }
+     ]
+    }
+   ],
+   "controllers": [
+    {
+     "name": "select",
+     "autoRadio": false,
+     "pages": [
+      [
+       "0",
+       ""
+      ],
+      [
+       "1",
+       ""
+      ]
+     ]
+    }
+   ],
+   "transitions": [],
+   "relations": []
+  },
+  "LootEnemy": {
+   "package": "ceg30ch8",
+   "id": "yrqm7l",
+   "name": "LootEnemy",
+   "width": 598,
+   "height": 535,
+   "extension": 0,
+   "children": [
+    {
+     "kind": 0,
+     "source": "q2mybk3401",
+     "package": "g1d8o2bx",
+     "id": "n3_yrqm",
+     "name": "n3",
+     "x": 0,
+     "y": 0,
+     "sourceName": "common_bg_6",
+     "sourceSize": [
+      68,
+      68
+     ],
+     "size": [
+      598,
+      535
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [
+      {
+       "target": -1,
+       "kinds": [
+        [
+         15,
+         false
+        ]
+       ]
+      }
+     ],
+     "imageColor": [
+      221,
+      171,
+      100,
+      255
+     ],
+     "flip": 0,
+     "gears": []
+    },
+    {
+     "kind": 0,
+     "source": "kafbbk34cg",
+     "package": "g1d8o2bx",
+     "id": "n4_yrqm",
+     "name": "n4",
+     "x": 7,
+     "y": 7,
+     "sourceName": "common_bg_6_6",
+     "sourceSize": [
+      50,
+      50
+     ],
+     "size": [
+      584,
+      62
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "imageColor": [
+      177,
+      121,
+      62,
+      255
+     ],
+     "flip": 0,
+     "gears": []
+    },
+    {
+     "kind": 6,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n5_yrqm",
+     "name": "n5",
+     "x": 19,
+     "y": 15,
+     "size": [
+      124,
+      42
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "textFormat": {
+      "font": "HanYiJingKai",
+      "size": 30,
+      "color": [
+       255,
+       250,
+       226,
+       255
+      ],
+      "align": 0,
+      "vertical": 0,
+      "lineSpacing": 3,
+      "letterSpacing": 0,
+      "ubb": false,
+      "auto": 1,
+      "underline": false,
+      "italic": false,
+      "bold": false,
+      "single": false,
+      "outline": [
+       [
+        89,
+        60,
+        30,
+        255
+       ],
+       2.0
+      ]
+     },
+     "text": "仇人领地",
+     "gears": []
+    },
+    {
+     "kind": 0,
+     "source": "q2mybk340h",
+     "package": "g1d8o2bx",
+     "id": "n6_yrqm",
+     "name": "n6",
+     "x": 144,
+     "y": 30,
+     "sourceName": "common_line_2",
+     "sourceSize": [
+      76,
+      16
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "imageColor": [
+      208,
+      152,
+      82,
+      255
+     ],
+     "flip": 0,
+     "gears": []
+    },
+    {
+     "kind": 6,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n21_yrqm",
+     "name": "numTxt",
+     "x": 536,
+     "y": 19,
+     "size": [
+      42,
+      34
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "textFormat": {
+      "font": null,
+      "size": 24,
+      "color": [
+       255,
+       250,
+       226,
+       255
+      ],
+      "align": 0,
+      "vertical": 0,
+      "lineSpacing": 3,
+      "letterSpacing": 0,
+      "ubb": false,
+      "auto": 1,
+      "underline": false,
+      "italic": false,
+      "bold": false,
+      "single": false,
+      "outline": [
+       [
+        89,
+        60,
+        30,
+        255
+       ],
+       2.0
+      ]
+     },
+     "text": null,
+     "gears": []
+    },
+    {
+     "kind": 10,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n20_yrqm",
+     "name": "playerList",
+     "x": 7,
+     "y": 76,
+     "size": [
+      588,
+      455
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "listLayout": {
+      "layout": 0,
+      "selection": 0,
+      "align": 0,
+      "vertical": 0,
+      "lineGap": 7,
+      "columnGap": 0,
+      "lineCount": 0,
+      "columnCount": 0,
+      "autoResize": false
+     },
+     "template": "ui://ceg30ch8yrqm7j",
+     "listItems": [],
+     "gears": []
+    },
+    {
+     "kind": 6,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n22_yrqm",
+     "name": "numTxt",
+     "x": 476,
+     "y": 23,
+     "size": [
+      50,
+      29
+     ],
+     "pivot": [
+      1.0,
+      0.0,
+      false
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "textFormat": {
+      "font": null,
+      "size": 20,
+      "color": [
+       245,
+       219,
+       178,
+       255
+      ],
+      "align": 0,
+      "vertical": 0,
+      "lineSpacing": 3,
+      "letterSpacing": 0,
+      "ubb": false,
+      "auto": 1,
+      "underline": false,
+      "italic": false,
+      "bold": false,
+      "single": false,
+      "outline": [
+       [
+        89,
+        60,
+        30,
+        255
+       ],
+       2.0
+      ]
+     },
+     "text": "置顶:",
+     "gears": []
+    }
+   ],
+   "controllers": [],
+   "transitions": [],
+   "relations": [
+    {
+     "target": 5,
+     "kinds": [
+      [
+       15,
+       false
+      ]
+     ]
+    }
+   ]
+  },
+  "ManorCollectHelpPage": {
+   "package": "ceg30ch8",
+   "id": "vj4z8v",
+   "name": "ManorCollectHelpPage",
+   "width": 720,
+   "height": 1560,
+   "extension": 0,
+   "children": [
+    {
+     "kind": 9,
+     "source": "103u3d7",
+     "package": "g1d8o2bx",
+     "id": "n17_qpha",
+     "name": "BlurBG",
+     "x": 0,
+     "y": 0,
+     "sourceName": "BlurBlackBG",
+     "sourceSize": [
+      720,
+      1560
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [
+      {
+       "target": -1,
+       "kinds": [
+        [
+         14,
+         false
+        ],
+        [
+         15,
+         false
+        ]
+       ]
+      }
+     ],
+     "gears": [],
+     "controllers": {},
+     "properties": []
+    },
+    {
+     "kind": 0,
+     "source": "q2mybk33zy",
+     "package": "g1d8o2bx",
+     "id": "n10_of3p",
+     "name": "n10",
+     "x": 45,
+     "y": 584,
+     "sourceName": "common_bg_15",
+     "sourceSize": [
+      146,
+      146
+     ],
+     "size": [
+      631,
+      393
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "flip": 0,
+     "gears": []
+    },
+    {
+     "kind": 0,
+     "source": "q2mybk340h",
+     "package": "g1d8o2bx",
+     "id": "n18_7v5l",
+     "name": "n18",
+     "x": 212,
+     "y": 622,
+     "sourceName": "common_line_2",
+     "sourceSize": [
+      76,
+      16
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "imageColor": [
+      72,
+      69,
+      64,
+      255
+     ],
+     "flip": 1,
+     "gears": []
+    },
+    {
+     "kind": 0,
+     "source": "q2mybk340h",
+     "package": "g1d8o2bx",
+     "id": "n19_7v5l",
+     "name": "n19",
+     "x": 434,
+     "y": 622,
+     "sourceName": "common_line_2",
+     "sourceSize": [
+      76,
+      16
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "imageColor": [
+      72,
+      69,
+      64,
+      255
+     ],
+     "flip": 0,
+     "gears": []
+    },
+    {
+     "kind": 0,
+     "source": "q2mybk340f",
+     "package": "g1d8o2bx",
+     "id": "n20_7v5l",
+     "name": "n20",
+     "x": 67,
+     "y": 660,
+     "sourceName": "common_line_1",
+     "sourceSize": [
+      103,
+      3
+     ],
+     "size": [
+      587,
+      3
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "imageColor": [
+      72,
+      69,
+      64,
+      255
+     ],
+     "flip": 0,
+     "gears": []
+    },
+    {
+     "kind": 6,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n4_j83y",
+     "name": "title",
+     "x": 322,
+     "y": 600,
+     "size": [
+      76,
+      49
+     ],
+     "pivot": [
+      0.5,
+      0.5,
+      false
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "textFormat": {
+      "font": "HanYiJingKai",
+      "size": 36,
+      "color": [
+       255,
+       217,
+       0,
+       255
+      ],
+      "align": 1,
+      "vertical": 1,
+      "lineSpacing": 3,
+      "letterSpacing": 0,
+      "ubb": false,
+      "auto": 1,
+      "underline": false,
+      "italic": false,
+      "bold": false,
+      "single": false,
+      "outline": [
+       [
+        0,
+        0,
+        0,
+        255
+       ],
+       1.0
+      ]
+     },
+     "text": "提示",
+     "gears": []
+    },
+    {
+     "kind": 7,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n5_j83y",
+     "name": "content",
+     "x": 116,
+     "y": 681,
+     "size": [
+      488,
+      128
+     ],
+     "pivot": [
+      0.5,
+      0.5,
+      false
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "textFormat": {
+      "font": "FangZhengLanTing",
+      "size": 24,
+      "color": [
+       227,
+       215,
+       182,
+       255
+      ],
+      "align": 1,
+      "vertical": 1,
+      "lineSpacing": 3,
+      "letterSpacing": 0,
+      "ubb": true,
+      "auto": 0,
+      "underline": false,
+      "italic": false,
+      "bold": false,
+      "single": false
+     },
+     "text": "当前正在战斗，是否退出？",
+     "gears": []
+    },
+    {
+     "kind": 9,
+     "source": "lhvtbk33ws",
+     "package": "g1d8o2bx",
+     "id": "n9_j83y",
+     "name": "cancelBtn",
+     "x": 214,
+     "y": 880,
+     "sourceName": "CommonButtonBig",
+     "sourceSize": [
+      280,
+      111
+     ],
+     "scale": [
+      0.8500000238418579,
+      0.8500000238418579
+     ],
+     "pivot": [
+      0.5,
+      0.5,
+      true
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "gears": [],
+     "controllers": {
+      "color": "2"
+     },
+     "properties": [],
+     "override": [
+      "取消",
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "kind": 9,
+     "source": "lhvtbk33ws",
+     "package": "g1d8o2bx",
+     "id": "n16_o0mc",
+     "name": "confirmBtn",
+     "x": 507,
+     "y": 881,
+     "sourceName": "CommonButtonBig",
+     "sourceSize": [
+      280,
+      111
+     ],
+     "scale": [
+      0.8500000238418579,
+      0.8500000238418579
+     ],
+     "pivot": [
+      0.5,
+      0.5,
+      true
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "gears": [],
+     "controllers": {
+      "color": "1"
+     },
+     "properties": [],
+     "override": [
+      "确定",
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "kind": 5,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n13_of3p",
+     "name": "group",
+     "x": 45,
+     "y": 584,
+     "size": [
+      631,
+      393
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [
+      {
+       "target": -1,
+       "kinds": [
+        [
+         3,
+         false
+        ],
+        [
+         10,
+         false
+        ]
+       ]
+      }
+     ],
+     "gears": []
+    }
+   ],
+   "controllers": [],
+   "transitions": [
+    {
+     "name": "in",
+     "options": 0,
+     "auto": false,
+     "times": 1,
+     "delay": 0.0,
+     "items": [
+      {
+       "kind": 4,
+       "time": 0.0,
+       "target": 9,
+       "name": "group",
+       "label": null,
+       "duration": 0.25,
+       "ease": 5,
+       "repeat": 0,
+       "yoyo": false,
+       "endLabel": null,
+       "from": 0.0,
+       "to": 1.0,
+       "path": []
+      },
+      {
+       "kind": 0,
+       "time": 0.0,
+       "target": 9,
+       "name": "group",
+       "label": null,
+       "duration": 0.5,
+       "ease": 26,
+       "repeat": 0,
+       "yoyo": false,
+       "endLabel": null,
+       "from": {
+        "xEnabled": false,
+        "yEnabled": true,
+        "x": 0.0,
+        "y": 591.0,
+        "percent": false
+       },
+       "to": {
+        "xEnabled": false,
+        "yEnabled": true,
+        "x": 0.0,
+        "y": 541.0,
+        "percent": false
+       },
+       "path": []
+      }
+     ]
+    }
+   ],
+   "relations": []
+  },
+  "ManorCheckPage": {
+   "package": "ceg30ch8",
+   "id": "l2h55n",
+   "name": "ManorCheckPage",
+   "width": 720,
+   "height": 1560,
+   "extension": 0,
+   "children": [
+    {
+     "kind": 9,
+     "source": "103u3d7",
+     "package": "g1d8o2bx",
+     "id": "n0_l2h5",
+     "name": "BlurBG",
+     "x": 0,
+     "y": 0,
+     "sourceName": "BlurBlackBG",
+     "sourceSize": [
+      720,
+      1560
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [
+      {
+       "target": -1,
+       "kinds": [
+        [
+         14,
+         false
+        ],
+        [
+         15,
+         false
+        ]
+       ]
+      }
+     ],
+     "gears": [],
+     "controllers": {},
+     "properties": []
+    },
+    {
+     "kind": 9,
+     "source": "q4ovbk34az",
+     "package": "g1d8o2bx",
+     "id": "n1_l2h5",
+     "name": "resCom",
+     "x": 31,
+     "y": 186,
+     "sourceName": "CommonRes",
+     "sourceSize": [
+      146,
+      48
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "gears": [],
+     "controllers": {},
+     "properties": []
+    },
+    {
+     "kind": 9,
+     "source": "ih3sbk34gt",
+     "package": "g1d8o2bx",
+     "id": "n2_l2h5",
+     "name": "panel",
+     "x": 21,
+     "y": 553,
+     "sourceName": "CommonPopupMiddle",
+     "sourceSize": [
+      677,
+      730
+     ],
+     "size": [
+      677,
+      497
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "gears": [],
+     "controllers": {},
+     "properties": [
+      [
+       "title",
+       0,
+       "打飞卡"
+      ]
+     ]
+    },
+    {
+     "kind": 0,
+     "source": "kafbbk34cg",
+     "package": "g1d8o2bx",
+     "id": "n3_l2h5",
+     "name": "n3",
+     "x": 109,
+     "y": 637,
+     "sourceName": "common_bg_6_6",
+     "sourceSize": [
+      50,
+      50
+     ],
+     "size": [
+      503,
+      190
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "imageColor": [
+      181,
+      152,
+      101,
+      255
+     ],
+     "flip": 0,
+     "gears": []
+    },
+    {
+     "kind": 0,
+     "source": "nve5bk34a0",
+     "package": "g1d8o2bx",
+     "id": "n4_l2h5",
+     "name": "n4",
+     "x": 109,
+     "y": 637,
+     "sourceName": "common_bg_6_4",
+     "sourceSize": [
+      40,
+      40
+     ],
+     "size": [
+      503,
+      49
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "imageColor": [
+      146,
+      117,
+      73,
+      255
+     ],
+     "flip": 0,
+     "gears": []
+    },
+    {
+     "kind": 0,
+     "source": "lhvtbk33wz",
+     "package": "g1d8o2bx",
+     "id": "n5_l2h5",
+     "name": "n5",
+     "x": 128,
+     "y": 655,
+     "sourceName": "common_bg_10",
+     "sourceSize": [
+      14,
+      14
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "imageColor": [
+      181,
+      152,
+      101,
+      255
+     ],
+     "flip": 0,
+     "gears": []
+    },
+    {
+     "kind": 6,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n6_l2h5",
+     "name": "nameTxt",
+     "x": 155,
+     "y": 642,
+     "size": [
+      148,
+      34
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "textFormat": {
+      "font": "HanYiJingKai",
+      "size": 24,
+      "color": [
+       255,
+       241,
+       214,
+       255
+      ],
+      "align": 1,
+      "vertical": 0,
+      "lineSpacing": 3,
+      "letterSpacing": 0,
+      "ubb": false,
+      "auto": 1,
+      "underline": false,
+      "italic": false,
+      "bold": false,
+      "single": false,
+      "outline": [
+       [
+        96,
+        70,
+        31,
+        255
+       ],
+       2.0
+      ]
+     },
+     "text": "将抢夺者打飞",
+     "gears": []
+    },
+    {
+     "kind": 7,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n7_l2h5",
+     "name": "descTxt",
+     "x": 132,
+     "y": 691,
+     "size": [
+      460,
+      123
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "textFormat": {
+      "font": null,
+      "size": 22,
+      "color": [
+       39,
+       19,
+       12,
+       255
+      ],
+      "align": 0,
+      "vertical": 1,
+      "lineSpacing": 3,
+      "letterSpacing": 0,
+      "ubb": true,
+      "auto": 0,
+      "underline": false,
+      "italic": false,
+      "bold": false,
+      "single": false
+     },
+     "text": "打飞后获得3分钟保护时间，对手激活助威护盾后不能打飞",
+     "gears": []
+    },
+    {
+     "kind": 9,
+     "source": "lhvtbk33ws",
+     "package": "g1d8o2bx",
+     "id": "n8_l2h5",
+     "name": "useBtn",
+     "x": 220,
+     "y": 862,
+     "sourceName": "CommonButtonBig",
+     "sourceSize": [
+      280,
+      111
+     ],
+     "scale": [
+      0.800000011920929,
+      0.800000011920929
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "gears": [],
+     "controllers": {
+      "color": "7"
+     },
+     "properties": [],
+     "override": [
+      "使用",
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "kind": 9,
+     "source": "rlx91geiuw6",
+     "package": "g1d8o2bx",
+     "id": "n9_l2h5",
+     "name": "closeBtn",
+     "x": 320,
+     "y": 1050,
+     "sourceName": "CloseButton",
+     "sourceSize": [
+      80,
+      85
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "gears": [],
+     "controllers": {},
+     "properties": []
+    },
+    {
+     "kind": 5,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n10_l2h5",
+     "name": "n10",
+     "x": 21,
+     "y": 553,
+     "size": [
+      677,
+      582
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [
+      {
+       "target": -1,
+       "kinds": [
+        [
+         3,
+         false
+        ],
+        [
+         10,
+         false
+        ]
+       ]
+      }
+     ],
+     "gears": []
+    }
+   ],
+   "controllers": [],
+   "transitions": [],
+   "relations": []
+  },
+  "ManorPowerCardPage": {
+   "package": "ceg30ch8",
+   "id": "ihsh79",
+   "name": "ManorPowerCardPage",
+   "width": 720,
+   "height": 1560,
+   "extension": 0,
+   "children": [
+    {
+     "kind": 9,
+     "source": "103u3d7",
+     "package": "g1d8o2bx",
+     "id": "n0_ihsh",
+     "name": "BlurBG",
+     "x": 0,
+     "y": 0,
+     "sourceName": "BlurBlackBG",
+     "sourceSize": [
+      720,
+      1560
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [
+      {
+       "target": -1,
+       "kinds": [
+        [
+         14,
+         false
+        ],
+        [
+         15,
+         false
+        ]
+       ]
+      }
+     ],
+     "gears": [],
+     "controllers": {},
+     "properties": []
+    },
+    {
+     "kind": 9,
+     "source": "ih3sbk34gt",
+     "package": "g1d8o2bx",
+     "id": "n1_ihsh",
+     "name": "panel",
+     "x": 21,
+     "y": 436,
+     "sourceName": "CommonPopupMiddle",
+     "sourceSize": [
+      677,
+      730
+     ],
+     "size": [
+      677,
+      683
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "gears": [],
+     "controllers": {},
+     "properties": [
+      [
+       "title",
+       0,
+       "战力卡"
+      ]
+     ]
+    },
+    {
+     "kind": 9,
+     "source": "rlx91geiuw6",
+     "package": "g1d8o2bx",
+     "id": "n2_ihsh",
+     "name": "closeBtn",
+     "x": 320,
+     "y": 1118,
+     "sourceName": "CloseButton",
+     "sourceSize": [
+      80,
+      85
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "gears": [],
+     "controllers": {},
+     "properties": []
+    },
+    {
+     "kind": 9,
+     "source": "lhvtbk33wt",
+     "package": "g1d8o2bx",
+     "id": "n3_ihsh",
+     "name": "itemCom",
+     "x": 283,
+     "y": 541,
+     "sourceName": "CommonItem",
+     "sourceSize": [
+      154,
+      157
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": false,
+     "gray": false,
+     "relations": [],
+     "gears": [],
+     "controllers": {},
+     "properties": []
+    },
+    {
+     "kind": 0,
+     "source": "tapbbk34ah",
+     "package": "g1d8o2bx",
+     "id": "n4_ihsh",
+     "name": "n4",
+     "x": 184,
+     "y": 517,
+     "sourceName": "common_bg_26_1",
+     "sourceSize": [
+      81,
+      207
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "imageColor": [
+      222,
+      194,
+      146,
+      255
+     ],
+     "flip": 0,
+     "gears": []
+    },
+    {
+     "kind": 0,
+     "source": "tapbbk34ah",
+     "package": "g1d8o2bx",
+     "id": "n5_ihsh",
+     "name": "n5",
+     "x": 455,
+     "y": 518,
+     "sourceName": "common_bg_26_1",
+     "sourceSize": [
+      81,
+      207
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "imageColor": [
+      222,
+      194,
+      146,
+      255
+     ],
+     "flip": 1,
+     "gears": []
+    },
+    {
+     "kind": 6,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n6_ihsh",
+     "name": "powerTxt",
+     "x": 267,
+     "y": 711,
+     "size": [
+      188,
+      34
+     ],
+     "pivot": [
+      0.5,
+      0.0,
+      false
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "textFormat": {
+      "font": null,
+      "size": 24,
+      "color": [
+       255,
+       239,
+       211,
+       255
+      ],
+      "align": 0,
+      "vertical": 0,
+      "lineSpacing": 3,
+      "letterSpacing": 0,
+      "ubb": false,
+      "auto": 1,
+      "underline": false,
+      "italic": false,
+      "bold": false,
+      "single": false,
+      "outline": [
+       [
+        125,
+        99,
+        53,
+        255
+       ],
+       2.0
+      ]
+     },
+     "text": null,
+     "gears": []
+    },
+    {
+     "kind": 9,
+     "source": "ihsh7b",
+     "package": "ceg30ch8",
+     "id": "n9_ihsh",
+     "name": "countBar",
+     "x": 155,
+     "y": 766,
+     "sourceName": "ResCountBar",
+     "sourceSize": [
+      414,
+      65
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "gears": [],
+     "controllers": {},
+     "properties": []
+    },
+    {
+     "kind": 9,
+     "source": "lhvtbk33ws",
+     "package": "g1d8o2bx",
+     "id": "n11_ihsh",
+     "name": "useBtn",
+     "x": 220,
+     "y": 899,
+     "sourceName": "CommonButtonBig",
+     "sourceSize": [
+      280,
+      111
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "gears": [],
+     "controllers": {
+      "color": "7"
+     },
+     "properties": [],
+     "override": [
+      "使用",
+      null,
+      null,
+      null
+     ]
+    },
+    {
+     "kind": 6,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n12_ihsh",
+     "name": "n12",
+     "x": 303,
+     "y": 864,
+     "size": [
+      55,
+      32
+     ],
+     "pivot": [
+      1.0,
+      0.0,
+      false
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "textFormat": {
+      "font": null,
+      "size": 22,
+      "color": [
+       39,
+       19,
+       12,
+       255
+      ],
+      "align": 2,
+      "vertical": 0,
+      "lineSpacing": 3,
+      "letterSpacing": 0,
+      "ubb": false,
+      "auto": 1,
+      "underline": false,
+      "italic": false,
+      "bold": false,
+      "single": false
+     },
+     "text": "现有:",
+     "gears": []
+    },
+    {
+     "kind": 4,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n13_ihsh",
+     "name": "costIcon",
+     "x": 356,
+     "y": 865,
+     "size": [
+      29,
+      29
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": false,
+     "gray": false,
+     "relations": [],
+     "loader": {
+      "url": null,
+      "align": 0,
+      "vertical": 0,
+      "fill": 1,
+      "shrink": false,
+      "auto": false
+     },
+     "gears": []
+    },
+    {
+     "kind": 6,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n14_ihsh",
+     "name": "costTxt",
+     "x": 387,
+     "y": 864,
+     "size": [
+      32,
+      32
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "textFormat": {
+      "font": null,
+      "size": 22,
+      "color": [
+       39,
+       19,
+       12,
+       255
+      ],
+      "align": 2,
+      "vertical": 0,
+      "lineSpacing": 3,
+      "letterSpacing": 0,
+      "ubb": false,
+      "auto": 1,
+      "underline": false,
+      "italic": false,
+      "bold": false,
+      "single": false
+     },
+     "text": null,
+     "gears": []
+    },
+    {
+     "kind": 5,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n15_ihsh",
+     "name": "n15",
+     "x": 21,
+     "y": 436,
+     "size": [
+      677,
+      767
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [
+      {
+       "target": -1,
+       "kinds": [
+        [
+         3,
+         false
+        ],
+        [
+         10,
+         false
+        ]
+       ]
+      }
+     ],
+     "gears": []
+    }
+   ],
+   "controllers": [],
+   "transitions": [],
+   "relations": []
+  },
+  "ManorLogPage": {
+   "package": "ceg30ch8",
+   "id": "ihsh77",
+   "name": "ManorLogPage",
+   "width": 720,
+   "height": 1560,
+   "extension": 0,
+   "children": [
+    {
+     "kind": 9,
+     "source": "103u3d7",
+     "package": "g1d8o2bx",
+     "id": "n0_ihsh",
+     "name": "BlurBG",
+     "x": 0,
+     "y": 0,
+     "sourceName": "BlurBlackBG",
+     "sourceSize": [
+      720,
+      1560
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [
+      {
+       "target": -1,
+       "kinds": [
+        [
+         14,
+         false
+        ],
+        [
+         15,
+         false
+        ]
+       ]
+      }
+     ],
+     "gears": [],
+     "controllers": {},
+     "properties": []
+    },
+    {
+     "kind": 9,
+     "source": "nq541geiuz7",
+     "package": "g1d8o2bx",
+     "id": "n1_ihsh",
+     "name": "panel",
+     "x": 22,
+     "y": 321,
+     "sourceName": "CommonPopupBig_2",
+     "sourceSize": [
+      676,
+      985
+     ],
+     "size": [
+      676,
+      1015
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "gears": [],
+     "controllers": {},
+     "properties": [
+      [
+       "title",
+       0,
+       "消息"
+      ]
+     ]
+    },
+    {
+     "kind": 0,
+     "source": "a1zxbk34cy",
+     "package": "g1d8o2bx",
+     "id": "n2_ihsh",
+     "name": "n2",
+     "x": 64,
+     "y": 418,
+     "sourceName": "common_bg_8_0",
+     "sourceSize": [
+      100,
+      100
+     ],
+     "size": [
+      593,
+      750
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "flip": 0,
+     "gears": []
+    },
+    {
+     "kind": 10,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n9_ihsh",
+     "name": "list",
+     "x": 73,
+     "y": 427,
+     "size": [
+      583,
+      739
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "listLayout": {
+      "layout": 0,
+      "selection": 0,
+      "align": 0,
+      "vertical": 0,
+      "lineGap": 7,
+      "columnGap": 0,
+      "lineCount": 0,
+      "columnCount": 0,
+      "autoResize": true
+     },
+     "template": "ui://ceg30ch8ihsh78",
+     "listItems": [],
+     "gears": []
+    },
+    {
+     "kind": 6,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n10_ihsh",
+     "name": "n10",
+     "x": 260,
+     "y": 1175,
+     "size": [
+      199,
+      29
+     ],
+     "pivot": [
+      0.5,
+      0.0,
+      false
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "textFormat": {
+      "font": null,
+      "size": 20,
+      "color": [
+       110,
+       79,
+       42,
+       255
+      ],
+      "align": 0,
+      "vertical": 0,
+      "lineSpacing": 7,
+      "letterSpacing": 0,
+      "ubb": false,
+      "auto": 1,
+      "underline": false,
+      "italic": false,
+      "bold": false,
+      "single": false
+     },
+     "text": "*仅保留最近30条数据",
+     "gears": []
+    },
+    {
+     "kind": 9,
+     "source": "rlx91geiuw6",
+     "package": "g1d8o2bx",
+     "id": "n12_q0gw",
+     "name": "closeBtn",
+     "x": 320,
+     "y": 1243,
+     "sourceName": "CloseButton",
+     "sourceSize": [
+      80,
+      85
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "gears": [],
+     "controllers": {},
+     "properties": []
+    },
+    {
+     "kind": 5,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n11_ihsh",
+     "name": "n11",
+     "x": 22,
+     "y": 321,
+     "size": [
+      676,
+      1015
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [
+      {
+       "target": -1,
+       "kinds": [
+        [
+         3,
+         false
+        ],
+        [
+         10,
+         false
+        ]
+       ]
+      }
+     ],
+     "gears": []
+    }
+   ],
+   "controllers": [],
+   "transitions": [],
+   "relations": []
+  },
+  "LogCell": {
+   "package": "ceg30ch8",
+   "id": "ihsh78",
+   "name": "LogCell",
+   "width": 575,
+   "height": 154,
+   "extension": 0,
+   "children": [
+    {
+     "kind": 0,
+     "source": "ih3sbk34gl",
+     "package": "g1d8o2bx",
+     "id": "n3_ihsh",
+     "name": "n3",
+     "x": 0,
+     "y": 0,
+     "sourceName": "common_bg_11_0",
+     "sourceSize": [
+      124,
+      98
+     ],
+     "size": [
+      575,
+      154
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "flip": 0,
+     "gears": []
+    },
+    {
+     "kind": 9,
+     "source": "raa1bk34ip",
+     "package": "g1d8o2bx",
+     "id": "n4_ihsh",
+     "name": "playerHead",
+     "x": 21,
+     "y": 13,
+     "sourceName": "PlayerHead",
+     "sourceSize": [
+      160,
+      160
+     ],
+     "scale": [
+      0.6000000238418579,
+      0.6000000238418579
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "gears": [
+      {
+       "kind": 0,
+       "controller": 0,
+       "pages": [
+        "0"
+       ]
+      }
+     ],
+     "controllers": {},
+     "properties": []
+    },
+    {
+     "kind": 6,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n5_ihsh",
+     "name": "playerName",
+     "x": 10,
+     "y": 103,
+     "size": [
+      117,
+      26
+     ],
+     "pivot": [
+      0.5,
+      0.0,
+      false
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "textFormat": {
+      "font": null,
+      "size": 18,
+      "color": [
+       39,
+       19,
+       12,
+       255
+      ],
+      "align": 0,
+      "vertical": 0,
+      "lineSpacing": 3,
+      "letterSpacing": 0,
+      "ubb": false,
+      "auto": 1,
+      "underline": false,
+      "italic": false,
+      "bold": false,
+      "single": false
+     },
+     "text": null,
+     "gears": [
+      {
+       "kind": 0,
+       "controller": 0,
+       "pages": [
+        "0"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": 4,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n13_q0gw",
+     "name": "caseIcon",
+     "x": 30,
+     "y": 33,
+     "size": [
+      78,
+      70
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": false,
+     "gray": false,
+     "relations": [],
+     "loader": {
+      "url": "ui://ceg30ch8mix02p",
+      "align": 0,
+      "vertical": 0,
+      "fill": 0,
+      "shrink": false,
+      "auto": false
+     },
+     "gears": [
+      {
+       "kind": 0,
+       "controller": 0,
+       "pages": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": 4,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n10_ihsh",
+     "name": "resIcon",
+     "x": 30,
+     "y": 21,
+     "size": [
+      154,
+      157
+     ],
+     "scale": [
+      0.5,
+      0.5
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": false,
+     "gray": false,
+     "relations": [],
+     "loader": {
+      "url": null,
+      "align": 1,
+      "vertical": 1,
+      "fill": 1,
+      "shrink": false,
+      "auto": false
+     },
+     "gears": [
+      {
+       "kind": 0,
+       "controller": 0,
+       "pages": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": 0,
+     "source": "lnczbk34ck",
+     "package": "g1d8o2bx",
+     "id": "n11_ihsh",
+     "name": "n11",
+     "x": 26,
+     "y": 94,
+     "sourceName": "common_title_20",
+     "sourceSize": [
+      78,
+      29
+     ],
+     "size": [
+      84,
+      29
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "flip": 0,
+     "gears": [
+      {
+       "kind": 0,
+       "controller": 0,
+       "pages": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": 6,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n12_ihsh",
+     "name": "resLevel",
+     "x": 51,
+     "y": 93,
+     "size": [
+      33,
+      26
+     ],
+     "pivot": [
+      0.5,
+      0.5,
+      false
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "textFormat": {
+      "font": null,
+      "size": 18,
+      "color": [
+       255,
+       255,
+       255,
+       255
+      ],
+      "align": 0,
+      "vertical": 0,
+      "lineSpacing": 3,
+      "letterSpacing": 0,
+      "ubb": false,
+      "auto": 1,
+      "underline": false,
+      "italic": false,
+      "bold": false,
+      "single": false
+     },
+     "text": null,
+     "gears": [
+      {
+       "kind": 0,
+       "controller": 0,
+       "pages": [
+        "1"
+       ]
+      }
+     ]
+    },
+    {
+     "kind": 6,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n6_ihsh",
+     "name": "title",
+     "x": 128,
+     "y": 21,
+     "size": [
+      124,
+      42
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "textFormat": {
+      "font": "HanYiJingKai",
+      "size": 30,
+      "color": [
+       32,
+       97,
+       0,
+       255
+      ],
+      "align": 0,
+      "vertical": 0,
+      "lineSpacing": 3,
+      "letterSpacing": 0,
+      "ubb": false,
+      "auto": 1,
+      "underline": false,
+      "italic": false,
+      "bold": false,
+      "single": false
+     },
+     "text": null,
+     "gears": []
+    },
+    {
+     "kind": 6,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n7_ihsh",
+     "name": "desc",
+     "x": 127,
+     "y": 70,
+     "size": [
+      370,
+      65
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "textFormat": {
+      "font": null,
+      "size": 20,
+      "color": [
+       96,
+       39,
+       6,
+       255
+      ],
+      "align": 0,
+      "vertical": 0,
+      "lineSpacing": 7,
+      "letterSpacing": 0,
+      "ubb": true,
+      "auto": 0,
+      "underline": false,
+      "italic": false,
+      "bold": false,
+      "single": false
+     },
+     "text": null,
+     "gears": []
+    },
+    {
+     "kind": 6,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n8_ihsh",
+     "name": "time",
+     "x": 523,
+     "y": 8,
+     "size": [
+      40,
+      26
+     ],
+     "pivot": [
+      1.0,
+      0.0,
+      false
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "textFormat": {
+      "font": null,
+      "size": 18,
+      "color": [
+       32,
+       97,
+       0,
+       255
+      ],
+      "align": 0,
+      "vertical": 0,
+      "lineSpacing": 7,
+      "letterSpacing": 0,
+      "ubb": false,
+      "auto": 1,
+      "underline": false,
+      "italic": false,
+      "bold": false,
+      "single": false
+     },
+     "text": null,
+     "gears": []
+    },
+    {
+     "kind": 9,
+     "source": "fsvg1geiuwd",
+     "package": "g1d8o2bx",
+     "id": "n14_v8d8",
+     "name": "jumpBtn",
+     "x": 502,
+     "y": 53,
+     "sourceName": "CommonButton2",
+     "sourceSize": [
+      100,
+      100
+     ],
+     "size": [
+      50,
+      65
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [],
+     "gears": [],
+     "controllers": {},
+     "properties": [],
+     "override": [
+      null,
+      null,
+      "ui://ceg30ch8i2nvag",
+      null
+     ]
+    }
+   ],
+   "controllers": [
+    {
+     "name": "type",
+     "autoRadio": false,
+     "pages": [
+      [
+       "0",
+       "玩家"
+      ],
+      [
+       "1",
+       "资源"
+      ]
+     ]
+    }
+   ],
+   "transitions": [],
+   "relations": []
+  },
+  "ManorCardAnimPage": {
+   "package": "ceg30ch8",
+   "id": "8wwl8q",
+   "name": "ManorCardAnimPage",
+   "width": 720,
+   "height": 1560,
+   "extension": 0,
+   "children": [
+    {
+     "kind": 3,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n0_8wwl",
+     "name": "bg",
+     "x": 0,
+     "y": 0,
+     "size": [
+      720,
+      1560
+     ],
+     "alpha": 0.5,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": true,
+     "gray": false,
+     "relations": [
+      {
+       "target": -1,
+       "kinds": [
+        [
+         14,
+         false
+        ],
+        [
+         15,
+         false
+        ]
+       ]
+      }
+     ],
+     "gears": []
+    },
+    {
+     "kind": 3,
+     "source": null,
+     "package": "ceg30ch8",
+     "id": "n4_m72w",
+     "name": "graph",
+     "x": 360,
+     "y": 869,
+     "size": [
+      0,
+      0
+     ],
+     "pivot": [
+      0.5,
+      0.5,
+      false
+     ],
+     "alpha": 1.0,
+     "rotation": 0.0,
+     "visible": true,
+     "touchable": false,
+     "gray": false,
+     "relations": [
+      {
+       "target": -1,
+       "kinds": [
+        [
+         3,
+         false
+        ],
+        [
+         10,
+         false
+        ]
+       ]
+      }
+     ],
+     "gears": []
+    }
+   ],
+   "controllers": [
+    {
+     "name": "type",
+     "autoRadio": false,
+     "pages": [
+      [
+       "0",
+       ""
+      ],
+      [
+       "1",
+       ""
+      ],
+      [
+       "2",
+       ""
+      ],
+      [
+       "3",
+       ""
+      ]
+     ]
+    }
+   ],
+   "transitions": [
+    {
+     "name": "anim",
+     "options": 0,
+     "auto": false,
+     "times": 1,
+     "delay": 0.0,
+     "items": [
+      {
+       "kind": 8,
+       "time": 0.0,
+       "target": 0,
+       "name": "bg",
+       "label": null,
+       "value": true
+      },
+      {
+       "kind": 8,
+       "time": 2.0,
+       "target": 0,
+       "name": "bg",
+       "label": null,
+       "value": true
+      }
+     ]
+    }
+   ],
+   "relations": []
+  }
+ },
+ "images": {
+  "newterr_title_11": {
+   "item_id": "j3e972",
+   "atlas_id": "atlas0",
+   "rect": [
+    990,
+    650,
+    68,
+    30
+   ],
+   "rotated": false,
+   "offset": [
+    0,
+    0
+   ],
+   "original_size": [
+    68,
+    30
+   ],
+   "src": "tools/manor-resource-system/ui/cache/extracted-resources/assets/data/ui/atlas/manor/manor_atlas0.png",
+   "destination": "Assets/Data/Widgets/Manor/Images/newterr_title_11.png",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "package": "manor"
+  },
+  "newterr_title_12": {
+   "item_id": "j3e973",
+   "atlas_id": "atlas0",
+   "rect": [
+    1975,
+    1054,
+    68,
+    30
+   ],
+   "rotated": false,
+   "offset": [
+    0,
+    0
+   ],
+   "original_size": [
+    68,
+    30
+   ],
+   "src": "tools/manor-resource-system/ui/cache/extracted-resources/assets/data/ui/atlas/manor/manor_atlas0.png",
+   "destination": "Assets/Data/Widgets/Manor/Images/newterr_title_12.png",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "package": "manor"
+  },
+  "newterr_title_19": {
+   "item_id": "ohua97",
+   "atlas_id": "atlas0",
+   "rect": [
+    1695,
+    1484,
+    58,
+    58
+   ],
+   "rotated": false,
+   "offset": [
+    0,
+    0
+   ],
+   "original_size": [
+    58,
+    58
+   ],
+   "src": "tools/manor-resource-system/ui/cache/extracted-resources/assets/data/ui/atlas/manor/manor_atlas0.png",
+   "destination": "Assets/Data/Widgets/Manor/Images/newterr_title_19.png",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "package": "manor"
+  },
+  "newterr_icon_55": {
+   "item_id": "ohua9b",
+   "atlas_id": "atlas0",
+   "rect": [
+    1994,
+    1407,
+    45,
+    46
+   ],
+   "rotated": false,
+   "offset": [
+    0,
+    0
+   ],
+   "original_size": [
+    45,
+    46
+   ],
+   "src": "tools/manor-resource-system/ui/cache/extracted-resources/assets/data/ui/atlas/manor/manor_atlas0.png",
+   "destination": "Assets/Data/Widgets/Manor/Images/newterr_icon_55.png",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "package": "manor"
+  },
+  "newterr_icon_8": {
+   "item_id": "mix02e",
+   "atlas_id": "atlas0",
+   "rect": [
+    1628,
+    1467,
+    65,
+    63
+   ],
+   "rotated": false,
+   "offset": [
+    0,
+    0
+   ],
+   "original_size": [
+    65,
+    63
+   ],
+   "src": "tools/manor-resource-system/ui/cache/extracted-resources/assets/data/ui/atlas/manor/manor_atlas0.png",
+   "destination": "Assets/Data/Widgets/Manor/Images/newterr_icon_8.png",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "package": "manor"
+  },
+  "big_dj": {
+   "item_id": "axf51geiv3g",
+   "atlas_id": "atlas0",
+   "rect": [
+    1364,
+    123,
+    121,
+    121
+   ],
+   "rotated": false,
+   "offset": [
+    16,
+    16
+   ],
+   "original_size": [
+    154,
+    157
+   ],
+   "src": "extracted-resources/assets/data/ui/atlas/commonicon/commonicon_atlas0.png",
+   "destination": "Assets/Data/Widgets/Common/Icons/big_dj.png",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "package": "commonicon"
+  },
+  "big_yr": {
+   "item_id": "axf51geiv3h",
+   "atlas_id": "atlas0",
+   "rect": [
+    1241,
+    123,
+    121,
+    121
+   ],
+   "rotated": false,
+   "offset": [
+    16,
+    16
+   ],
+   "original_size": [
+    154,
+    157
+   ],
+   "src": "extracted-resources/assets/data/ui/atlas/commonicon/commonicon_atlas0.png",
+   "destination": "Assets/Data/Widgets/Common/Icons/big_yr.png",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "package": "commonicon"
+  },
+  "big_dj_2": {
+   "item_id": "q7cz1geiv6r",
+   "atlas_id": "atlas0",
+   "rect": [
+    1604,
+    322,
+    108,
+    128
+   ],
+   "rotated": false,
+   "offset": [
+    18,
+    14
+   ],
+   "original_size": [
+    154,
+    157
+   ],
+   "src": "extracted-resources/assets/data/ui/atlas/commonicon/commonicon_atlas0.png",
+   "destination": "Assets/Data/Widgets/Common/Icons/big_dj_2.png",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "package": "commonicon"
+  },
+  "big_yr_2": {
+   "item_id": "q7cz1geiv6s",
+   "atlas_id": "atlas0",
+   "rect": [
+    864,
+    731,
+    116,
+    123
+   ],
+   "rotated": false,
+   "offset": [
+    14,
+    16
+   ],
+   "original_size": [
+    154,
+    157
+   ],
+   "src": "extracted-resources/assets/data/ui/atlas/commonicon/commonicon_atlas0.png",
+   "destination": "Assets/Data/Widgets/Common/Icons/big_yr_2.png",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "package": "commonicon"
+  },
+  "small_powercard": {
+   "item_id": "ub041geiv1o",
+   "atlas_id": "atlas100",
+   "rect": [
+    0,
+    954,
+    48,
+    48
+   ],
+   "rotated": false,
+   "offset": [
+    0,
+    0
+   ],
+   "original_size": [
+    48,
+    48
+   ],
+   "src": "extracted-resources/assets/data/ui/atlas/commonicon/commonicon_atlas0_1.png",
+   "destination": "Assets/Data/Widgets/Common/Icons/small_powercard.png",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "package": "commonicon"
+  },
+  "small_dacard": {
+   "item_id": "ub041geiv1t",
+   "atlas_id": "atlas100",
+   "rect": [
+    1216,
+    588,
+    47,
+    48
+   ],
+   "rotated": false,
+   "offset": [
+    1,
+    0
+   ],
+   "original_size": [
+    48,
+    48
+   ],
+   "src": "extracted-resources/assets/data/ui/atlas/commonicon/commonicon_atlas0_1.png",
+   "destination": "Assets/Data/Widgets/Common/Icons/small_dacard.png",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "package": "commonicon"
+  },
+  "big_zlcard": {
+   "item_id": "ub041geiv1u",
+   "atlas_id": "atlas0",
+   "rect": [
+    945,
+    1620,
+    110,
+    110
+   ],
+   "rotated": false,
+   "offset": [
+    24,
+    21
+   ],
+   "original_size": [
+    154,
+    157
+   ],
+   "src": "extracted-resources/assets/data/ui/atlas/commonicon/commonicon_atlas0.png",
+   "destination": "Assets/Data/Widgets/Common/Icons/big_zlcard.png",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "package": "commonicon"
+  },
+  "big_dacard": {
+   "item_id": "ub041geiv20",
+   "atlas_id": "atlas0",
+   "rect": [
+    721,
+    1899,
+    110,
+    110
+   ],
+   "rotated": false,
+   "offset": [
+    24,
+    21
+   ],
+   "original_size": [
+    154,
+    157
+   ],
+   "src": "extracted-resources/assets/data/ui/atlas/commonicon/commonicon_atlas0.png",
+   "destination": "Assets/Data/Widgets/Common/Icons/big_dacard.png",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "package": "commonicon"
+  },
+  "big_powercard": {
+   "item_id": "ub041geiv28",
+   "atlas_id": "atlas0",
+   "rect": [
+    945,
+    1836,
+    110,
+    110
+   ],
+   "rotated": false,
+   "offset": [
+    24,
+    21
+   ],
+   "original_size": [
+    154,
+    157
+   ],
+   "src": "extracted-resources/assets/data/ui/atlas/commonicon/commonicon_atlas0.png",
+   "destination": "Assets/Data/Widgets/Common/Icons/big_powercard.png",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "package": "commonicon"
+  },
+  "small_zlcard": {
+   "item_id": "ub041geiv2f",
+   "atlas_id": "atlas100",
+   "rect": [
+    1066,
+    547,
+    48,
+    48
+   ],
+   "rotated": false,
+   "offset": [
+    0,
+    0
+   ],
+   "original_size": [
+    48,
+    48
+   ],
+   "src": "extracted-resources/assets/data/ui/atlas/commonicon/commonicon_atlas0_1.png",
+   "destination": "Assets/Data/Widgets/Common/Icons/small_zlcard.png",
+   "border": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "package": "commonicon"
+  }
+ },
+ "urls": {
+  "ui://Manor/newterr_icon_8": "newterr_icon_8",
+  "ui://Manor/ManorLootPage": "ManorLootPage",
+  "ui://ceg30ch8yrqm7m": "LootScrollCom",
+  "ui://ceg30ch8yrqm7k": "LootNeighbor",
+  "ui://ceg30ch8yrqm7j": "LootListCom",
+  "ui://ceg30ch8yrqm7f": "ResCom",
+  "ui://ceg30ch8yrqm7i": "TopButton",
+  "ui://ceg30ch8j3e972": "newterr_title_11",
+  "ui://ceg30ch8j3e973": "newterr_title_12",
+  "ui://ceg30ch8ohua97": "newterr_title_19",
+  "ui://ceg30ch8ohua9b": "newterr_icon_55",
+  "ui://ceg30ch8yrqm7l": "LootEnemy",
+  "ui://Manor/ManorCollectHelpPage": "ManorCollectHelpPage",
+  "ui://Manor/ManorCheckPage": "ManorCheckPage",
+  "ui://Manor/ManorPowerCardPage": "ManorPowerCardPage",
+  "ui://Manor/ManorLogPage": "ManorLogPage",
+  "ui://ceg30ch8ihsh78": "LogCell",
+  "ui://Manor/ManorCardAnimPage": "ManorCardAnimPage",
+  "ui://CommonIcon/big_dj": "big_dj",
+  "ui://CommonIcon/big_dj_2": "big_dj_2",
+  "ui://CommonIcon/big_yr": "big_yr",
+  "ui://CommonIcon/big_yr_2": "big_yr_2",
+  "ui://CommonIcon/big_powercard": "big_powercard",
+  "ui://CommonIcon/small_powercard": "small_powercard",
+  "ui://CommonIcon/big_dacard": "big_dacard",
+  "ui://CommonIcon/small_dacard": "small_dacard",
+  "ui://CommonIcon/big_zlcard": "big_zlcard",
+  "ui://CommonIcon/small_zlcard": "small_zlcard"
+ },
+ "previews": {
+  "big_wood_1": "big_wood_1",
+  "big_wood_2": "big_wood_2",
+  "big_wood_3": "big_wood_3",
+  "big_djcard": "big_dj",
+  "big_yrcard": "big_yr",
+  "big_yunshi1": "big_yunshi1",
+  "big_yunshi2": "big_yunshi2",
+  "big_yunshi3": "big_yunshi3",
+  "big_yunshi4": "big_yunshi4",
+  "big_yunshi5": "big_yunshi5",
+  "big_meat": "big_meat",
+  "big_sjbox_1": "big_sjbox_1",
+  "big_sjbox_2": "big_sjbox_2",
+  "big_sjbox_3": "big_sjbox_3",
+  "big_leaf_1": "big_leaf_1",
+  "big_leaf_2": "big_leaf_2",
+  "big_leaf_3": "big_leaf_3",
+  "big_pinecone_1": "big_pinecone_1",
+  "big_pinecone_2": "big_pinecone_2",
+  "big_pinecone_3": "big_pinecone_3",
+  "big_bone_1": "big_bone_1",
+  "big_bone_2": "big_bone_2",
+  "big_bone_3": "big_bone_3",
+  "big_shell_1": "big_shell_1",
+  "big_shell_2": "big_shell_2",
+  "big_shell_3": "big_shell_3",
+  "big_antler_1": "big_antler_1",
+  "big_antler_2": "big_antler_2",
+  "big_antler_3": "big_antler_3",
+  "big_bsbox_1": "big_bsbox_1",
+  "big_bsbox_2": "big_bsbox_2",
+  "big_bsbox_3": "big_bsbox_3",
+  "big_stone_1": "big_stone_1",
+  "big_stone_2": "big_stone_2",
+  "big_stone_3": "big_stone_3"
+ }
+}

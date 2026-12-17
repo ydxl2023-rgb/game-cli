@@ -27,7 +27,8 @@ public sealed partial class HomeVillageEntity
             && task.TaskConditionShape == ETaskConditionShape.OneParamCondition)
             return state.mysticRealm.completed.TryGetValue(task.Param1, out int level) ? level : 0;
 
-        return IsAnyManorGather(task) && manor.activeCounts.TryGetValue(task.ID, out long count) ? count : 0;
+        return (IsAnyManorGather(task) || IsManorContest(task))
+            && manor.activeCounts.TryGetValue(task.ID, out long count) ? count : 0;
     }
 
     /// <summary>Counts a paid resource point once, irrespective of worker and item quantities.</summary>
@@ -36,13 +37,32 @@ public sealed partial class HomeVillageEntity
     {
         var manor = next.manor;
         manor.gathered = checked(manor.gathered + 1);
+        RecordManorTask(manor, ETaskConditionType.ManorGatherResourceTimes);
+    }
+
+    /// <summary>Only event conditions with no filters consume contest outcomes.</summary>
+    /// <param name="task">Original task definition.</param>
+    /// <returns>Whether a contest result can progress this task.</returns>
+    private static bool IsManorContest(Config.Task task)
+    {
+        return task.TaskConditionShape == ETaskConditionShape.EmptyCondition
+            && (task.TaskConditionType == ETaskConditionType.ManorPlunderResourceTimes
+                || task.TaskConditionType == ETaskConditionType.ManorCheerOthersWinTimes);
+    }
+
+    /// <summary>Keep each activation baseline inside the village settlement.</summary>
+    /// <param name="manor">Candidate receiving the result.</param>
+    /// <param name="type">Successful action for this player.</param>
+    private static void RecordManorTask(ManorSave manor, ETaskConditionType type)
+    {
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         if (!tasks)
             return;
 
         foreach (var task in tasks.GetTasks())
         {
-            if (task.status != TaskStatus.Active || !IsAnyManorGather(task.configuration))
+            if (task.status != TaskStatus.Active || task.configuration.TaskConditionType != type
+                || !IsAnyManorGather(task.configuration) && !IsManorContest(task.configuration))
                 continue;
 
             if (!manor.activeCounts.TryGetValue(task.configuration.ID, out long count))

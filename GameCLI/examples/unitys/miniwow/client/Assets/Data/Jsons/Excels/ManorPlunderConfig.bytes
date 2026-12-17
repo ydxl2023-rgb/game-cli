@@ -1,0 +1,71 @@
+{
+  "name": "manorPlunderConfig",
+  "data": {
+    "1": {
+      "ID": 1,
+      "DiamondId": 70008,
+      "KickPrice": 60,
+      "InsertPrice": 45,
+      "PowerPrice": 30,
+      "LootOpenLevelLimit": 2,
+      "StrangerRange": 8,
+      "SearchTimes": 300000,
+      "TopEnemyQuantitativeLimitation": 3,
+      "EnemyExpired": 259200000,
+      "RecordMax": 30,
+      "BattleCardRate": 1000,
+      "BattleCardLimit": 5,
+      "HelpLimitTime": 3600,
+      "ResHelpMax": 50,
+      "HelperLimit": 5,
+      "KickCardProtect": 180,
+      "InsertCardProtect": 30,
+      "InsertNoProtectTime": 180,
+      "InsertCardRestLimit": 10,
+      "KickCardRestLimit": 10,
+      "PowerCard": 83023,
+      "KickCard": 83024,
+      "InsertCard": 83025,
+      "ResChallengeDuration": 180,
+      "ResChallengeDefaultPosition": 5000,
+      "StrangerMins": [
+        -2,
+        -2,
+        -5
+      ],
+      "StrangerMaxs": [
+        2,
+        2,
+        -1
+      ],
+      "RobMins": [
+        -9999,
+        -5,
+        0,
+        6,
+        11,
+        16
+      ],
+      "RobMaxs": [
+        -6,
+        0,
+        5,
+        10,
+        15,
+        9999
+      ],
+      "RobRates": [
+        1000,
+        0,
+        0,
+        -1500,
+        -4000,
+        -7000
+      ],
+      "NoDiffYieldTypes": [
+        1,
+        4
+      ]
+    }
+  }
+}

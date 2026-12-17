@@ -11131,6 +11131,221 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext383420 = 562920299;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-16100005-Context-3839-2-0
+        /// 巨骸裂谷横贯整座山脉，远古巨兽的遗骨至今仍埋藏其中。把这些遗物都收进藏品，一件都不能落下。
+        /// </summary>
+        public const int LGCommonTextContext383920 = 1589546298;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16100100-Context-3840-2-0
+        /// 本地领主{0}
+        /// </summary>
+        public const int LGCommonTextContext384020 = 1140862690;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16100101-Context-3841-2-0
+        /// 是否助威{0}？
+        /// </summary>
+        public const int LGCommonTextContext384120 = 1275023044;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16100102-Context-3842-2-0
+        /// 邀请已失效
+        /// </summary>
+        public const int LGCommonTextContext384220 = 962031314;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16100103-Context-3843-2-0
+        /// 抢夺
+        /// </summary>
+        public const int LGCommonTextContext384320 = 79136840;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16100104-Context-3844-2-0
+        /// 防守
+        /// </summary>
+        public const int LGCommonTextContext384420 = 377723594;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16100105-Context-3845-2-0
+        /// 助威{0}
+        /// </summary>
+        public const int LGCommonTextContext384520 = 303406732;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16100106-Context-3846-2-0
+        /// {0}获胜，获得{1}×{2}
+        /// </summary>
+        public const int LGCommonTextContext384620 = 2110195610;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16100107-Context-3847-2-0
+        /// 领地达到{0}级开启抢夺
+        /// </summary>
+        public const int LGCommonTextContext384720 = 891033048;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16100108-Context-3848-2-0
+        /// 已发送本地助威邀请
+        /// </summary>
+        public const int LGCommonTextContext384820 = 1677456626;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16100109-Context-3849-2-0
+        /// 保护中 {0}
+        /// </summary>
+        public const int LGCommonTextContext384920 = 354146292;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16100110-Context-3850-2-0
+        /// 僵持中
+        /// </summary>
+        public const int LGCommonTextContext385020 = 465259776;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16100112-Context-3852-2-0
+        /// 返回我的领地
+        /// </summary>
+        public const int LGCommonTextContext385220 = 279919128;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16100113-Context-3853-2-0
+        /// 插队
+        /// </summary>
+        public const int LGCommonTextContext385320 = 340929046;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16100114-Context-3854-2-0
+        /// 当前无法参与该争夺
+        /// </summary>
+        public const int LGCommonTextContext385420 = 2061443400;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16100115-Context-3855-2-0
+        /// 资源状态已变化，请重新选择
+        /// </summary>
+        public const int LGCommonTextContext385520 = 1016970546;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16100116-Context-3856-2-0
+        /// 收益{0:+0.##;-0.##;0}%
+        /// </summary>
+        public const int LGCommonTextContext385620 = 1334957392;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16100117-Context-3857-2-0
+        /// 助威保护中
+        /// </summary>
+        public const int LGCommonTextContext385720 = 64453838;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16100118-Context-3858-2-0
+        /// 可置顶{0}人
+        /// </summary>
+        public const int LGCommonTextContext385820 = 69215600;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16100119-Context-3859-2-0
+        /// {0}的领地
+        /// </summary>
+        public const int LGCommonTextContext385920 = 332389442;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16100120-Context-3860-2-0
+        /// 抢夺成功
+        /// </summary>
+        public const int LGCommonTextContext386020 = 219688338;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16100121-Context-3861-2-0
+        /// 抢夺失败
+        /// </summary>
+        public const int LGCommonTextContext386120 = 924546476;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16100122-Context-3862-2-0
+        /// 助威胜利
+        /// </summary>
+        public const int LGCommonTextContext386220 = 1272633018;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16100123-Context-3863-2-0
+        /// 助威失败
+        /// </summary>
+        public const int LGCommonTextContext386320 = 105439752;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-371007-Context-3864-2-0
+        /// 7.苔石渡口
+        /// </summary>
+        public const int LGCommonTextContext386420 = 1979410529;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-371009-Context-3865-2-0
+        /// 9.低语芦荡
+        /// </summary>
+        public const int LGCommonTextContext386520 = 850744408;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-371011-Context-3866-2-0
+        /// 11.鱼人脚印
+        /// </summary>
+        public const int LGCommonTextContext386620 = 845672142;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-371013-Context-3867-2-0
+        /// 13.鳞爪营地
+        /// </summary>
+        public const int LGCommonTextContext386720 = 2004779523;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-371015-Context-3868-2-0
+        /// 15.腐鱼祭盆
+        /// </summary>
+        public const int LGCommonTextContext386820 = 677507608;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-371017-Context-3869-2-0
+        /// 17.鱼骨栅栏
+        /// </summary>
+        public const int LGCommonTextContext386920 = 1010409929;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-371019-Context-3870-2-0
+        /// 19.怒鳞岗哨
+        /// </summary>
+        public const int LGCommonTextContext387020 = 1129808513;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-371021-Context-3871-2-0
+        /// 21.月影湖畔
+        /// </summary>
+        public const int LGCommonTextContext387120 = 1214997347;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-371022-Context-3872-2-0
+        /// 22.冷月水径
+        /// </summary>
+        public const int LGCommonTextContext387220 = 2115755209;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-371023-Context-3873-2-0
+        /// 23.银雾浅桥
+        /// </summary>
+        public const int LGCommonTextContext387320 = 988092291;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-371025-Context-3874-2-0
+        /// 25.湖边残营
+        /// </summary>
+        public const int LGCommonTextContext387420 = 247073976;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-371026-Context-3875-2-0
+        /// 26.月痕石滩
+        /// </summary>
+        public const int LGCommonTextContext387520 = 754506400;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-371027-Context-3876-2-0
+        /// 27.沉木渡桥
+        /// </summary>
+        public const int LGCommonTextContext387620 = 1298323752;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-371028-Context-3877-2-0
+        /// 28.蓝光湖湾
+        /// </summary>
+        public const int LGCommonTextContext387720 = 1588035896;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-371029-Context-3878-2-0
+        /// 29.湖雾哨点
+        /// </summary>
+        public const int LGCommonTextContext387820 = 508577096;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16100125-Context-3880-2-0
+        /// 是否花费{0}钻石购买一张{1}？
+        /// </summary>
+        public const int LGCommonTextContext388020 = 1589783725;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16100126-Context-3881-2-0
+        /// 使用
+        /// </summary>
+        public const int LGCommonTextContext388120 = 321191409;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16100127-Context-3882-2-0
+        /// 道具卡
+        /// </summary>
+        public const int LGCommonTextContext388220 = 2135811713;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-16100128-Context-3883-2-0
+        /// 获得{0}×1
+        /// </summary>
+        public const int LGCommonTextContext388320 = 2030848525;
+        /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1250101-Description-3-7-0
         /// 随机对一名敌人造成攻击*&lt;color=#206100&gt;100%&lt;/color&gt;的伤害，自身每拥有一层&lt;color=#206100&gt; &lt;a href=Buff_9&gt;坚固&lt;/a&gt; &lt;/color&gt;，该技能伤害提高&lt;color=#206100&gt;8%&lt;/color&gt;，冷却3回合
         /// </summary>
@@ -17968,135 +18183,165 @@ namespace Config
         /// </summary>
         public const int LGManorFunctionName510 = 229947862;
         /// <summary>
-        /// LG-ManorItemConfig-ManorItem-70064-Name-6-1-0
+        /// LG-ManorItemConfig-ManorItem-70064-Name-6-2-0
         /// 食物
         /// </summary>
-        public const int LGManorItemName610 = 760547752;
+        public const int LGManorItemName620 = 1551777289;
         /// <summary>
-        /// LG-ManorItemConfig-ManorItem-83032-Name-9-1-0
+        /// LG-ManorItemConfig-ManorItem-83023-Description-7-1-0
+        /// 领地中上阵时增加己方佣兵总战力10%，每个资源最多使用5张
+        /// </summary>
+        public const int LGManorItemDescription710 = 1722161303;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-83023-Name-7-2-0
+        /// 战力卡
+        /// </summary>
+        public const int LGManorItemName720 = 901721771;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-83024-Description-8-1-0
+        /// 领地中踢飞抢夺自己资源的其他玩家，并获得3分钟的保护时间；助威人数达到5人激活助威保护的玩家无法被踢飞
+        /// </summary>
+        public const int LGManorItemDescription810 = 1098229823;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-83024-Name-8-2-0
+        /// 踢飞卡
+        /// </summary>
+        public const int LGManorItemName820 = 626458713;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-83025-Description-9-1-0
+        /// 领地中抢占他人正在抢夺的资源，并获得30秒的保护时间；助威人数达到5人激活助威保护的玩家无法被插队
+        /// </summary>
+        public const int LGManorItemDescription910 = 2140769431;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-83025-Name-9-2-0
+        /// 插队卡
+        /// </summary>
+        public const int LGManorItemName920 = 985373219;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-83032-Name-12-2-0
         /// 中级木材
         /// </summary>
-        public const int LGManorItemName910 = 75814934;
+        public const int LGManorItemName1220 = 1635507939;
         /// <summary>
-        /// LG-ManorItemConfig-ManorItem-83033-Name-10-1-0
+        /// LG-ManorItemConfig-ManorItem-83033-Name-13-2-0
         /// 高级木材
         /// </summary>
-        public const int LGManorItemName1010 = 610946987;
+        public const int LGManorItemName1320 = 1520713747;
         /// <summary>
-        /// LG-ManorItemConfig-ManorItem-83035-Name-11-1-0
+        /// LG-ManorItemConfig-ManorItem-83035-Name-14-2-0
         /// 疲劳药水
         /// </summary>
-        public const int LGManorItemName1110 = 2113733202;
+        public const int LGManorItemName1420 = 1275761096;
         /// <summary>
-        /// LG-ManorItemConfig-ManorItem-83038-Name-12-1-0
+        /// LG-ManorItemConfig-ManorItem-83038-Name-15-2-0
         /// 枫叶
         /// </summary>
-        public const int LGManorItemName1210 = 1734304408;
+        public const int LGManorItemName1520 = 871779780;
         /// <summary>
-        /// LG-ManorItemConfig-ManorItem-83039-Name-13-1-0
+        /// LG-ManorItemConfig-ManorItem-83039-Name-16-2-0
         /// 中级枫叶
         /// </summary>
-        public const int LGManorItemName1310 = 776137576;
+        public const int LGManorItemName1620 = 1499291170;
         /// <summary>
-        /// LG-ManorItemConfig-ManorItem-83040-Name-14-1-0
+        /// LG-ManorItemConfig-ManorItem-83040-Name-17-2-0
         /// 高级枫叶
         /// </summary>
-        public const int LGManorItemName1410 = 881305849;
+        public const int LGManorItemName1720 = 260859649;
         /// <summary>
-        /// LG-ManorItemConfig-ManorItem-83041-Name-15-1-0
+        /// LG-ManorItemConfig-ManorItem-83041-Name-18-2-0
         /// 松果
         /// </summary>
-        public const int LGManorItemName1510 = 283575417;
+        public const int LGManorItemName1820 = 715783935;
         /// <summary>
-        /// LG-ManorItemConfig-ManorItem-83042-Name-16-1-0
+        /// LG-ManorItemConfig-ManorItem-83042-Name-19-2-0
         /// 中级松果
         /// </summary>
-        public const int LGManorItemName1610 = 880432665;
+        public const int LGManorItemName1920 = 1130031421;
         /// <summary>
-        /// LG-ManorItemConfig-ManorItem-83043-Name-17-1-0
+        /// LG-ManorItemConfig-ManorItem-83043-Name-20-2-0
         /// 高级松果
         /// </summary>
-        public const int LGManorItemName1710 = 1514238505;
+        public const int LGManorItemName2020 = 759039490;
         /// <summary>
-        /// LG-ManorItemConfig-ManorItem-83044-Name-18-1-0
+        /// LG-ManorItemConfig-ManorItem-83044-Name-21-2-0
         /// 贝壳
         /// </summary>
-        public const int LGManorItemName1810 = 90021633;
+        public const int LGManorItemName2120 = 669148956;
         /// <summary>
-        /// LG-ManorItemConfig-ManorItem-83045-Name-19-1-0
+        /// LG-ManorItemConfig-ManorItem-83045-Name-22-2-0
         /// 中级贝壳
         /// </summary>
-        public const int LGManorItemName1910 = 207857169;
+        public const int LGManorItemName2220 = 2124384466;
         /// <summary>
-        /// LG-ManorItemConfig-ManorItem-83046-Name-20-1-0
+        /// LG-ManorItemConfig-ManorItem-83046-Name-23-2-0
         /// 高级贝壳
         /// </summary>
-        public const int LGManorItemName2010 = 807833384;
+        public const int LGManorItemName2320 = 149098016;
         /// <summary>
-        /// LG-ManorItemConfig-ManorItem-83047-Name-21-1-0
+        /// LG-ManorItemConfig-ManorItem-83047-Name-24-2-0
         /// 兽骨
         /// </summary>
-        public const int LGManorItemName2110 = 1464423624;
+        public const int LGManorItemName2420 = 2028692226;
         /// <summary>
-        /// LG-ManorItemConfig-ManorItem-83048-Name-22-1-0
+        /// LG-ManorItemConfig-ManorItem-83048-Name-25-2-0
         /// 中级兽骨
         /// </summary>
-        public const int LGManorItemName2210 = 1652856112;
+        public const int LGManorItemName2520 = 994434268;
         /// <summary>
-        /// LG-ManorItemConfig-ManorItem-83049-Name-23-1-0
+        /// LG-ManorItemConfig-ManorItem-83049-Name-26-2-0
         /// 高级兽骨
         /// </summary>
-        public const int LGManorItemName2310 = 1141524808;
+        public const int LGManorItemName2620 = 1705793410;
         /// <summary>
-        /// LG-ManorItemConfig-ManorItem-83051-Name-24-1-0
+        /// LG-ManorItemConfig-ManorItem-83051-Name-27-2-0
         /// 微光石
         /// </summary>
-        public const int LGManorItemName2410 = 1595785912;
+        public const int LGManorItemName2720 = 937050544;
         /// <summary>
-        /// LG-ManorItemConfig-ManorItem-83052-Name-25-1-0
+        /// LG-ManorItemConfig-ManorItem-83052-Name-28-2-0
         /// 流星石
         /// </summary>
-        public const int LGManorItemName2510 = 1991384514;
+        public const int LGManorItemName2820 = 48632032;
         /// <summary>
-        /// LG-ManorItemConfig-ManorItem-83053-Name-26-1-0
+        /// LG-ManorItemConfig-ManorItem-83053-Name-29-2-0
         /// 月亮石
         /// </summary>
-        public const int LGManorItemName2610 = 1029288284;
+        public const int LGManorItemName2920 = 945356440;
         /// <summary>
-        /// LG-ManorItemConfig-ManorItem-83056-Name-27-1-0
+        /// LG-ManorItemConfig-ManorItem-83056-Name-30-2-0
         /// 鹿角
         /// </summary>
-        public const int LGManorItemName2710 = 131139368;
+        public const int LGManorItemName3020 = 1195875033;
         /// <summary>
-        /// LG-ManorItemConfig-ManorItem-83057-Name-28-1-0
+        /// LG-ManorItemConfig-ManorItem-83057-Name-31-2-0
         /// 中级鹿角
         /// </summary>
-        public const int LGManorItemName2810 = 1653430794;
+        public const int LGManorItemName3120 = 2071690853;
         /// <summary>
-        /// LG-ManorItemConfig-ManorItem-83058-Name-29-1-0
+        /// LG-ManorItemConfig-ManorItem-83058-Name-32-2-0
         /// 高级鹿角
         /// </summary>
-        public const int LGManorItemName2910 = 176992780;
+        public const int LGManorItemName3220 = 559847893;
         /// <summary>
-        /// LG-ManorItemConfig-ManorItem-83116-Name-30-1-0
+        /// LG-ManorItemConfig-ManorItem-83116-Name-33-2-0
         /// 石料
         /// </summary>
-        public const int LGManorItemName3010 = 1195672391;
+        public const int LGManorItemName3320 = 426177967;
         /// <summary>
-        /// LG-ManorItemConfig-ManorItem-83117-Name-31-1-0
+        /// LG-ManorItemConfig-ManorItem-83117-Name-34-2-0
         /// 中级石料
         /// </summary>
-        public const int LGManorItemName3110 = 2114054267;
+        public const int LGManorItemName3420 = 1009842357;
         /// <summary>
-        /// LG-ManorItemConfig-ManorItem-83118-Name-32-1-0
+        /// LG-ManorItemConfig-ManorItem-83118-Name-35-2-0
         /// 高级石料
         /// </summary>
-        public const int LGManorItemName3210 = 1631347771;
+        public const int LGManorItemName3520 = 1259926679;
         /// <summary>
-        /// LG-ManorItemConfig-ManorItem-84001-Name-33-1-0
+        /// LG-ManorItemConfig-ManorItem-84001-Name-36-2-0
         /// 木材刷新卡
         /// </summary>
-        public const int LGManorItemName3310 = 1654250038;
+        public const int LGManorItemName3620 = 1328631444;
         /// <summary>
         /// LG-ManorCampaignConfig-ManorCampaign-1-Name-3-2-0
         /// 战役1-1
@@ -20602,11 +20847,6 @@ namespace Config
         /// 秘境卷轴
         /// </summary>
         public const int LGManorCampaignItemName610 = 1420801405;
-        /// <summary>
-        /// LG-ManorCampaignItemConfig-ManorCampaignItem-83023-Name-7-1-0
-        /// 战力卡
-        /// </summary>
-        public const int LGManorCampaignItemName710 = 837869530;
         /// <summary>
         /// LG-ManorCampaignItemConfig-ManorCampaignItem-83027-Name-8-1-0
         /// 宣战卡
@@ -33152,16 +33392,6 @@ namespace Config
         /// 秘境行动力
         /// </summary>
         public const int LGMysticRealmItemName710 = 826437508;
-        /// <summary>
-        /// LG-MysticRealmItemConfig-MysticRealmItem-83024-Name-9-1-0
-        /// 踢飞卡
-        /// </summary>
-        public const int LGMysticRealmItemName910 = 1208341751;
-        /// <summary>
-        /// LG-MysticRealmItemConfig-MysticRealmItem-83025-Name-10-1-0
-        /// 插队卡
-        /// </summary>
-        public const int LGMysticRealmItemName1010 = 1376688740;
         /// <summary>
         /// LG-MysticRealmBattleConfig-MysticRealmBattle-2000001-Name-3-2-0
         /// 解救佣兵

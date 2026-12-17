@@ -20,8 +20,8 @@ shop_steps = {61082: (60016, 3039), 61088: (60003, 3040)}
 shop_lines = [row for row in raw_dialogues if row['GroupID'] in {3039, 3040}]
 arena_lines = [row for row in raw_dialogues if row['GroupID'] == 3049]
 assert [line['ID'] for line in arena_lines] == [3049001]
-manor_lines = [row for row in raw_dialogues if row['GroupID'] == 3050]
-assert [line['ID'] for line in manor_lines] == [3050001]
+manor_lines = [row for row in raw_dialogues if row['GroupID'] in {3050, 3051}]
+assert [line['ID'] for line in manor_lines] == [3050001, 3051001]
 assert [line['ID'] for line in shop_lines] == [3039001, 3040001]
 representative_battles = {str(identity) for identity in range(101005, 101013)}
 random_battles = {str(row['TypeEffect']['BattleId']) for row in json.loads(
@@ -31,8 +31,8 @@ for sheet in source['sheets']:
     tables[sheet['name']] = data
     historical_ids = {str(row[0]) for row in sheet['rows']}
     additions = {'BattleEntry': representative_battles | random_battles | {str(i) for i in range(102001, 102013)}
-                 | {str(i) for i in range(103001, 103007)},
-                 'RecruitStep': set(map(str, shop_steps)) | {'61501', '62701'},
+                 | {str(i) for i in range(103001, 103031)},
+                 'RecruitStep': set(map(str, shop_steps)) | {'61501', '62701', '63301'},
                  'RecruitDialogue': {'304601'} | {str(row['ID']) for row in completion_lines + shop_lines + arena_lines + manor_lines}}.get(sheet['name'], set())
     if sheet['name'] == 'RecruitHero':
         growth = json.loads((args.output / 'json/HeroGrowthConfig.bytes').read_text(encoding='utf8'))['data']
@@ -113,6 +113,18 @@ for stage in area['Boss']:
     for field, expected in [('NameTextID', original['BattleName']), ('TitleTextID', original['SceneName'])]:
         context = texts[str(entry[field])]['Context']
         assert language.get(context, context) == expected, (stage, field, expected)
+lake_goals = {r['FinishConditionValues']['Param1']: r['TaskID'] for r in raw_tasks
+              if r['FinishConditionType']['name'] == 'PassedBattleId'}
+for stage in range(103001, 103031):
+    entry = tables['BattleEntry'][str(stage)]
+    original = raw_battles[stage]
+    assert entry['AreaID'] == original['AreaId'] == 3 and entry['Mode'] == 0
+    assert entry['TutorialTaskID'] == lake_goals.get(stage, 0)
+    assert entry['RecommendPower'] == original['RecommendPower']
+    assert entry['DropTipItemID'] == original['DropTips']
+    for field, expected in [('NameTextID', original['BattleName']), ('TitleTextID', original['SceneName'])]:
+        context = texts[str(entry[field])]['Context']
+        assert language.get(context, context) == expected, (stage, field, expected)
 # Original GuideManager.StartGuide reads TbGuideTask; its defeat entry opens conversation 3046.
 raw_global = json.loads((root / 'research/config-study/tables/tbglobal.json').read_text(encoding='utf8'))[0]
 raw_guides = {row['ID']: row for row in json.loads(
@@ -148,6 +160,10 @@ assert tables['RecruitStep']['61501'] == dict(
 assert tasks['62701']['NPCTalkID'] == 3050 and tasks['62701']['GuideID'] == 1000040
 assert tables['RecruitStep']['62701'] == dict(
     ID=62701, Kind=1, BuildingID=60021, RequiredTaskID=61501, DialogueGroupID=3050,
+    HeroID=0, CostItemID=0, CostCount=0, AutoClaim=0, RequiredBuildingLevel=0)
+assert tasks['63301']['NPCTalkID'] == 3051 and tasks['63301']['GuideID'] == 1000040
+assert tables['RecruitStep']['63301'] == dict(
+    ID=63301, Kind=1, BuildingID=60021, RequiredTaskID=62701, DialogueGroupID=3051,
     HeroID=0, CostItemID=0, CostCount=0, AutoClaim=0, RequiredBuildingLevel=0)
 for line in completion_lines + shop_lines + arena_lines + manor_lines:
     actual = tables['RecruitDialogue'][str(line['ID'])]

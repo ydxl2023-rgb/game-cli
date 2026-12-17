@@ -26,9 +26,7 @@ public sealed partial class ManorSystem : RuntimeSystem
         Subscribe<ReqManorCampaign>(OnCampaign);
         Subscribe<ReqManorExplore>(OnMysticRealm);
         Subscribe<ReqManorClose>(OnClose);
-        Subscribe<ReqManorPreview>(OnPreview);
-        Subscribe<ReqManorDispatch>(OnDispatch);
-        Subscribe<ReqManorRecall>(OnRecall);
+        Subscribe<ReqManorContest>(OnContest);
         Subscribe<ReqManorRefresh>(OnRefresh);
         Subscribe<ReqManorUpgrade>(OnUpgrade);
         Subscribe<ReqManorBless>(OnBless);
@@ -156,43 +154,11 @@ public sealed partial class ManorSystem : RuntimeSystem
         });
     }
 
-    /// <summary>Route the Preview request against the current profile.</summary>
-    /// <param name="e">Action from the mounted page.</param>
-    private void OnPreview(ReqManorPreview e)
+    /// <summary>Revalidate the quoted territory, point and worker selection.</summary>
+    /// <param name="e">Detached visitor request.</param>
+    private void OnContest(ReqManorContest e)
     {
-        OnRequest(new ReqManor
-        {
-            command = ManorCommand.Preview,
-            revision = e.revision,
-            index = e.index,
-            workers = e.workers
-        });
-    }
-
-    /// <summary>Route the Dispatch request against the current profile.</summary>
-    /// <param name="e">Action from the mounted page.</param>
-    private void OnDispatch(ReqManorDispatch e)
-    {
-        OnRequest(new ReqManor
-        {
-            command = ManorCommand.Dispatch,
-            revision = e.revision,
-            index = e.index,
-            workers = e.workers
-        });
-    }
-
-    /// <summary>Route the Recall request against the current profile.</summary>
-    /// <param name="e">Action from the mounted page.</param>
-    private void OnRecall(ReqManorRecall e)
-    {
-        OnRequest(new ReqManor
-        {
-            command = ManorCommand.Recall,
-            revision = e.revision,
-            index = e.index,
-            workers = e.workers
-        });
+        OnRequest(e.offer);
     }
 
     /// <summary>Route the Refresh request against the current profile.</summary>

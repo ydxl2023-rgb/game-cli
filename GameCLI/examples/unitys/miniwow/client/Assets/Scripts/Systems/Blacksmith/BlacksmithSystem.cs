@@ -587,12 +587,13 @@ public sealed class BlacksmithSystem : RuntimeSystem
                 : action == BlacksmithAction.Repair ? Config.Excel.TEXT_BLACKSMITH_REPAIRED : 0;
             if (feedback != 0 && ui.TryGetWidget<UIBlacksmith>(out var page))
             {
-                page.ShowFeedback(feedback);
                 if (action == BlacksmithAction.Forge)
                 {
                     var stock = home.village.CaptureEquipment().shelf;
                     page.PlayProduction(stock.Skip(stock.Count - count).ToArray(), entity.buildingId);
                 }
+                else
+                    page.ShowFeedback(feedback);
             }
         }
         else if (ui.TryGetWidget<UIBlacksmithConfirm>(out var confirmation))

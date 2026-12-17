@@ -1,0 +1,117 @@
+ok 1 no prior claim
+ok 2 economic receipt alone cannot open
+ok 3 login alone does not create territory
+ok 4 create once
+ok 5 template and count
+ok 6 authored positions
+ok 7 detached view
+ok 8 no empty, duplicate, missing or excess workers
+ok 9 preview has no side effects
+ok 10 same quote and submitted deadline
+ok 11 stale revision and occupied worker
+ok 12 active worker cannot train
+ok 13 no reward on dispatch
+ok 14 JSON reloaded into a new in-memory owner
+ok 15 clock rollback
+ok 16 one worker recalled
+ok 17 nonparticipant recall rejected
+ok 18 whole queue recalled
+ok 19 progress frozen after recall
+ok 20 reassign same slot
+ok 21 free refresh preserves moving queue
+ok 22 old target and unavailable refresh
+ok 23 not yet delivered
+ok 24 recall at deadline rejected
+ok 25 discard candidate on simulated write failure
+ok 26 retry delivers once
+ok 27 income within original bounds
+ok 28 first flag, active baseline, mismatched and claimed filters
+ok 29 JSON reloaded into a new in-memory owner
+ok 30 late replay cannot duplicate
+ok 31 ack clears feedback only
+ok 32 dispatch after worker release
+ok 33 JSON reloaded into a new in-memory owner
+ok 34 ten-day gap and batch settlement
+ok 35 rollover no additional delivery
+ok 36 missing second material leaves currency intact
+ok 37 level one, stale retry
+ok 38 first common modifiers
+ok 39 level two consumes both
+ok 40 JSON reloaded into a new in-memory owner
+ok 41 totals independent across snapshots
+ok 42 view agrees without stacking
+ok 43 empty wallet rejects
+ok 44 missing secondary manor cost
+ok 45 old timber card blocks change without charging
+ok 46 consume old card
+ok 47 territory level two
+ok 48 paid refresh
+ok 49 special wood refresh
+ok 50 train idle worker
+ok 51 population purchase
+ok 52 JSON reloaded into a new in-memory owner
+ok 53 independent owner, resource and worker identities
+ok 54 initial raid and two unresolved invitations
+ok 55 pin by identity and stale duplicate
+ok 56 refresh cooldown and unknown pin
+ok 57 countermeasure needs inventory
+ok 58 one confirmed card debited; no implicit use
+ok 59 kick clears attackers and applies protection
+ok 60 defense opposes a real raider
+ok 61 aid request allocates an independent worker
+ok 62 manor refresh cannot remove a contest
+ok 63 defense settles as collection only
+ok 64 unopposed attack cannot debit player inventory
+ok 65 offline settlement never initiates attacks and expires enemies
+ok 66 refresh after cooldown
+ok 67 preview validates both rosters without reservation
+ok 68 reject wrong territory and stale resource
+ok 69 write failure preserves owner, queue and ledger
+ok 70 plunder dispatch is not delivery
+ok 71 cross-territory worker lock and one raid per owner
+ok 72 pre-activation raid has no retroactive observation
+ok 73 activating later does not replay prior receipts
+ok 74 preview validates both rosters without reservation
+ok 75 reject wrong territory and stale resource
+ok 76 write failure preserves owner, queue and ledger
+ok 77 plunder dispatch is not delivery
+ok 78 cross-territory worker lock and one raid per owner
+ok 79 one confirmed card debited; no implicit use
+ok 80 power card cap
+ok 81 adjusting an active queue quotes but never spends a card
+ok 82 repeat preview and cancel retain the whole ledger
+ok 83 only confirmed team adjustment charges once
+ok 84 JSON reloaded into a new in-memory owner
+ok 85 fresh unpaid retry cannot stack after restart
+ok 86 unchanged boosted team cannot restart the clock
+ok 87 recall freezes position and releases both workers
+ok 88 reassign without rerolling reserved resource
+ok 89 JSON reloaded into a new in-memory owner
+ok 90 deadline wins over recall and duplicate request
+ok 91 one settlement, conservation and independent observations
+ok 92 JSON reloaded into a new in-memory owner
+ok 93 restart and rollback cannot repeat payment
+ok 94 cancelled invitation and preview are inert
+ok 95 reject self and excess help workers
+ok 96 reject altered invitation
+ok 97 aid commits exactly one idle worker
+ok 98 duplicate new revision rejected
+ok 99 recall aid before settlement
+ok 100 expired or settled invitation cannot rejoin
+ok 101 one confirmed card debited; no implicit use
+ok 102 insertion displaces raider and invalidates invitations
+ok 103 level 2 natural prerequisites within the isolated inventory
+ok 104 level 3 natural prerequisites within the isolated inventory
+ok 105 level 4 natural prerequisites within the isolated inventory
+ok 106 level 5 natural prerequisites within the isolated inventory
+ok 107 level 6 natural prerequisites within the isolated inventory
+ok 108 level 7 natural prerequisites within the isolated inventory
+ok 109 actual aid win/loss paths after JSON restart (8/1, stalled 0)
+ok 110 three distinct aid wins persisted on one isolated observer
+ok 111 legacy pending total restores once with neutral rate
+ok 112 JSON reloaded into a new in-memory owner
+ok 113 same item distinct rates persist and equal rates coalesce
+ok 114 one acknowledgement clears both projections only
+ok 115 JSON reloaded into a new in-memory owner
+ok 116 cleared feedback stays clear after reload
+Final total 116 isolated assertions. No Unity, user data or chapter issuance.

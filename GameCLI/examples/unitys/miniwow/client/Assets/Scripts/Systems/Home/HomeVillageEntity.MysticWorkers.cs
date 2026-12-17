@@ -40,24 +40,15 @@ public sealed partial class HomeVillageEntity
                 + roster[run.cells[index].workerId].PersonNum <= land.population)
                 return false;
 
-            var point = land.points.Find(p => p.workers.Contains(worker.id));
+            var point = ManorPoints(land).FirstOrDefault(p => p.workers.Contains(worker.id));
             if (point != null)
             {
-                if (point.endTime <= now)
+                if (now < land.now || point.endTime > 0 && point.endTime <= now
+                    || !RecallManorTeam(point, new System.Collections.Generic.List<long> { worker.id }))
                     return false;
 
-                point.workers.Remove(worker.id);
-                if (point.workers.Count > 0)
-                {
-                    if (!AssignManor(land, point, point.workers, now))
-                        return false;
-                }
-                else
-                {
-                    point.position = ManorDistance(point, now);
-                    point.startTime = point.endTime = 0;
-                    point.speed = 0;
-                }
+                MoveManorPoint(land, point, now);
+                land.now = now;
             }
 
             int quality = roster[worker.defId].Quality;

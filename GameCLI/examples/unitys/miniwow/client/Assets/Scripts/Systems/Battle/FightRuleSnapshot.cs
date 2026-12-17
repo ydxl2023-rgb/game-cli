@@ -92,7 +92,8 @@ internal sealed class FightRuleSnapshot
     /// <summary>Capture the same wave inputs for a dungeon or a manor encounter.</summary>
     /// <param name="stageId">Original battle identity.</param>
     /// <param name="classification">Owning settlement system.</param>
-    private FightRuleSnapshot(int stageId, FightMode classification)
+    /// <param name="party">Owned participants for a fixed lineup, if supplied.</param>
+    private FightRuleSnapshot(int stageId, FightMode classification, BlacksmithAttributes[] party = null)
     {
         mode = classification;
         rule = Copy(Config.Excel.fightRuleConfig[stageId]);
@@ -100,7 +101,13 @@ internal sealed class FightRuleSnapshot
             .OrderBy(row => row.Lane).ToArray());
         waves = Copy(Config.Excel.fightWaveConfig.Values.Where(row => row.StageID == stageId)
             .OrderBy(row => row.Wave).ToArray());
-        models = Copy(Config.Excel.fightModelConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
+        // Fixed stages can only rearrange the captured party against the three authored lineups.
+        var roster = mode == FightMode.Fixed && party != null
+            ? new HashSet<int>(waves.SelectMany(row => row.Monsters.Concat(row.MiddleMonsters)
+                .Concat(row.LowerMonsters)).Concat(party.Select(hero => hero.heroId)))
+            : null;
+        models = Copy(Config.Excel.fightModelConfig.Where(pair => roster == null || roster.Contains(pair.Key))
+            .ToDictionary(pair => pair.Key, pair => pair.Value));
         plays = Copy(Config.Excel.fightPlayConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
         if (rule.Version >= 4)
             FreezeMechanics();
@@ -123,7 +130,8 @@ internal sealed class FightRuleSnapshot
     /// <summary>Freezes owned attribute inputs without retaining caller-owned arrays or equipment identities.</summary>
     /// <param name="stageId">Selected configured stage.</param>
     /// <param name="owned">Detached original-unit attribute inputs.</param>
-    internal FightRuleSnapshot(int stageId, BlacksmithAttributes[] owned) : this(stageId)
+    internal FightRuleSnapshot(int stageId, BlacksmithAttributes[] owned)
+        : this(stageId, (FightMode)Config.Excel.battleEntryConfig[stageId].Mode, owned)
     {
         attributes = Copy(owned.ToDictionary(row => row.heroId, row => row));
         FreezeLearnedSkills();
@@ -273,7 +281,8 @@ internal sealed class FightRuleSnapshot
         skills = Copy(Config.Excel.fightSkillConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
         skillEffects = Copy(Config.Excel.fightSkillEffectConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
         buffs = Copy(Config.Excel.fightBuffConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
-        modelSkills = Copy(Config.Excel.fightModelSkillConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
+        modelSkills = Copy(Config.Excel.fightModelSkillConfig.Where(pair => mode != FightMode.Fixed
+            || models.ContainsKey(pair.Key)).ToDictionary(pair => pair.Key, pair => pair.Value));
         buffPlays = Copy(Config.Excel.fightBuffPlayConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
         buffShows = Copy(Config.Excel.fightBuffShowConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
     }

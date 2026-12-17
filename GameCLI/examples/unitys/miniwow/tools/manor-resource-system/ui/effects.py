@@ -91,7 +91,7 @@ def animation():
         if name not in ["xian_"+str(i) for i in range(6)]:
             continue
         lane = []
-        for i in (0, 2):
+        for i in range(3):
             line = node.m_Children[i].read()
             controller = line.m_GameObject.read().m_Component[1].component.read().m_Controller.read_typetree()
             dots = []

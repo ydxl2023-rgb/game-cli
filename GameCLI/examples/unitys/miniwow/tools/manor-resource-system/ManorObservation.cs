@@ -73,6 +73,8 @@ public static class ManorObservation
                     value = Measure(v)
                 }).ToArray() : null,
             pages = page ? ReadField<GameObject[]>(page, "pages").Select(p => p.activeInHierarchy).ToArray() : null,
+            attackTotal = page ? ReadField<Text[]>(page, "plunderLabels")[12].text : null,
+            defenseTotal = page ? ReadField<Text[]>(page, "labels")[9].text : null,
             selection = page ? ReadField<System.Collections.Generic.List<long>>(page, "selection").ToArray() : null,
             buttons = page ? page.GetComponentsInChildren<Button>().Select(b =>
                 describe.Invoke(null, new object[] { b })).ToArray() : null,

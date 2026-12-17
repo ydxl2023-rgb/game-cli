@@ -36,7 +36,8 @@ public sealed partial class HomeVillageEntity
 
         if (current.level > 0 && now < current.nextSpawn && now - current.now < 60000
             && current.day == ManorDay(now)
-            && current.points.All(p => p.endTime == 0 || p.endTime > now) && !enter)
+            && !enter && current.rivals.All(r => r.nextSpawn > now)
+            && ManorPoints(current).All(p => p.endTime == 0 || p.endTime > now))
             return false;
 
         var next = ActivityCandidate();
@@ -48,29 +49,30 @@ public sealed partial class HomeVillageEntity
 
         long cutoff = Math.Min(now, land.now + setup.StopRefreshOfflineTime * 1000L);
         int before = land.points.Count;
-        var completed = land.points.Where(p => p.endTime > 0 && p.endTime <= now)
+        var completed = ManorPoints(land).Where(p => p.endTime > 0 && p.endTime <= now)
             .OrderBy(p => p.endTime).ThenBy(p => p.id).ToArray();
         foreach (var point in completed)
         {
-            RefillManor(land, Math.Min(cutoff, point.endTime - 1), random);
-            AdvanceManorDay(land, point.endTime);
-            DeliverManor(next, point, random);
+            AdvanceTerritories(land, point.endTime, Math.Min(cutoff, point.endTime - 1), random);
+            if (DeliverManor(next, point, random))
+                deliveries?.Add(point.defId);
         }
 
-        RefillManor(land, cutoff, random);
-        if (land.nextSpawn <= now)
-            land.nextSpawn = now + setup.ResAutoRefresh * 1000L;
+        AdvanceTerritories(land, now, cutoff, random);
+        if (enter && land.level >= Excel.manorPlunderConfig[1].LootOpenLevelLimit)
+        {
+            if (land.neighborIds.Count == 0)
+                SearchManor(land, now, random);
 
-        AdvanceManorDay(land, now);
+            StartManorRaids(land, now, random);
+        }
+
         if (before != land.points.Count || land.day != current.day || land.level != current.level)
             land.revision++;
 
         land.now = now;
         bool changed = current.revision != land.revision;
         Commit(next);
-
-        if (deliveries != null)
-            deliveries.AddRange(completed.Select(p => p.defId));
 
         return changed;
     }
@@ -84,14 +86,25 @@ public sealed partial class HomeVillageEntity
         var attributes = Excel.manorGlobalConfig[1].AuraAttrs;
         var totals = Excel.manorAuraConfig[land.auraLevel].Totals;
         now = Math.Max(now, land.now);
-        foreach (var point in land.points)
+        foreach (var point in ManorPoints(land))
         {
+            if (point.owner > 1 && point.attacker != 1)
+                point.yieldRate = ManorYield(land, point.defId);
+
             point.position = ManorDistance(point, now);
             point.startTime = now;
         }
 
         return new ManorView
         {
+            rivals = land.rivals,
+            searchAt = land.searchAt,
+            neighbors = land.neighborIds.Select(id => land.rivals.Find(r => r.uid == id)).ToList(),
+            enemies = land.rivals.Where(r => IsManorEnemy(r, now))
+                .OrderByDescending(r => r.star).ThenByDescending(r => r.time).ToList(),
+            queues = ManorPoints(land).Where(p => p.workers.Count > 0).ToList(),
+            invitations = ManorInvitations(land, now).ToList(),
+            results = land.results,
             campaignId = campaignStage,
             campaignReward = state.campaign.victories.Keys.Any(id => !state.campaign.claimed.Contains(id)),
             bossCleared = state.campaign.victories.ContainsKey(Excel.manorLevelConfig[land.level].BossLevelLimit),
@@ -105,6 +118,7 @@ public sealed partial class HomeVillageEntity
             attrs = attributes.Select((id, i) => (id, i)).ToDictionary(pair => pair.id, pair => (long)totals[pair.i]),
             items = new Dictionary<int, long>(state.items),
             rewards = land.rewards,
+            grants = land.grants,
             points = land.points.OrderBy(p => p.index).ToList(),
             workers = land.workers,
             freeAt = land.freeAt,
@@ -125,59 +139,75 @@ public sealed partial class HomeVillageEntity
     internal bool ApplyManor(ReqManor request, long now, out long previewEnd)
     {
         previewEnd = 0;
+        request.preview = null;
         if (!manorUnlocked || state.manor.level == 0 || state.manor.revision != request.revision
-            || now < state.manor.now || state.manor.points.Any(p => p.endTime > 0 && p.endTime <= now))
+            || now < state.manor.now || ManorPoints(state.manor).Any(p => p.endTime > 0 && p.endTime <= now))
             return false;
 
         var next = ActivityCandidate();
         var land = next.manor;
         var setup = Excel.manorGlobalConfig[1];
         var level = Excel.manorLevelConfig[land.level];
-        bool targetsPoint = request.command == ManorCommand.Preview || request.command == ManorCommand.Dispatch
-            || request.command == ManorCommand.Recall;
-        var point = targetsPoint ? land.points.Find(p => p.index == request.index) : null;
         var workers = request.workers ?? new List<long>();
+        ManorPoint point = null;
         AdvanceManorDay(land, now);
         switch (request.command)
         {
+            case ManorCommand.Search:
+                var settings = Excel.manorPlunderConfig[1];
+                if (land.level < settings.LootOpenLevelLimit || request.quantity < 0 || request.quantity > 1
+                    || request.quantity == 1 && now < land.searchAt)
+                    return false;
+
+                var random = new Random();
+                if (land.neighborIds.Count == 0 || request.quantity == 1)
+                    SearchManor(land, now, random);
+
+                StartManorRaids(land, now, random);
+                break;
+            case ManorCommand.BuyCard:
+                var shop = Excel.manorPlunderConfig[1];
+                int item = request.quantity;
+                int price = item == shop.KickCard ? shop.KickPrice : item == shop.InsertCard ? shop.InsertPrice
+                    : item == shop.PowerCard ? shop.PowerPrice : 0;
+                if (price <= 0 || item != shop.PowerCard && land.level < shop.LootOpenLevelLimit
+                    || !SpendManor(next, shop.DiamondId, price))
+                    return false;
+
+                Add(next, item, 1);
+                break;
+            case ManorCommand.Star:
+                var enemy = land.rivals.Find(r => r.uid == request.uid && IsManorEnemy(r, now));
+                if (enemy == null || !enemy.star && land.rivals.Count(r => r.star && IsManorEnemy(r, now))
+                    >= Excel.manorPlunderConfig[1].TopEnemyQuantitativeLimitation)
+                    return false;
+
+                enemy.star = !enemy.star;
+                break;
             case ManorCommand.Preview:
             case ManorCommand.Dispatch:
-                if (point != null && point.workers.Count > 0 && request.command == ManorCommand.Dispatch)
-                {
-                    if (workers.Count == 0)
-                        goto case ManorCommand.Recall;
-                    if (workers.Count == point.workers.Count && point.workers.All(workers.Contains))
-                        return true;
-                }
+            case ManorCommand.Recall:
+            case ManorCommand.Kick:
+            case ManorCommand.Invite:
+                point = ManorPoints(land).FirstOrDefault(p => p.owner == request.uid && p.index == request.index
+                    && (p.id == request.resourceId || request.resourceId == 0 && request.uid == 1));
+                if (point != null && request.command == ManorCommand.Dispatch && point.helpTarget == 0
+                    && request.helpTarget == 0 && !request.insert && request.cardNum == 0
+                    && workers.Count > 0 && workers.Count == point.workers.Count && point.workers.All(workers.Contains))
+                    return true;
 
-                if (point == null || !AssignManor(land, point, workers, now))
+                if (point == null || !ChangeManorTeam(next, point, request, workers, now))
                     return false;
 
                 previewEnd = point.endTime;
                 if (request.command == ManorCommand.Preview)
-                    return true;
-                break;
-            case ManorCommand.Recall:
-                if (point == null || point.endTime == 0 || workers.Count > 1)
-                    return false;
-
-                if (workers.Count == 1)
                 {
-                    if (!point.workers.Remove(workers[0]))
-                        return false;
+                    request.preview = point;
 
-                    if (point.workers.Count > 0)
-                    {
-                        if (!AssignManor(land, point, point.workers, now))
-                            return false;
-                        break;
-                    }
+                    return true;
                 }
 
-                point.position = ManorDistance(point, now);
-                point.workers.Clear();
-                point.startTime = point.endTime = 0;
-                point.speed = 0;
+                ReserveManorDrop(point, new Random());
                 break;
             case ManorCommand.Refresh:
                 if (!RefreshManor(next, request.refresh, now))
@@ -228,6 +258,7 @@ public sealed partial class HomeVillageEntity
                     return false;
 
                 land.rewards.Clear();
+                land.grants.Clear();
                 break;
             default:
                 return false;
@@ -236,7 +267,8 @@ public sealed partial class HomeVillageEntity
         land.now = now;
         int detail = request.command == ManorCommand.Refresh ? (int)request.refresh : request.quantity;
         land.receipts.Add(++land.revision,
-            $"{request.command}/{now}/{point?.id}/{detail}/{land.level}/{land.auraLevel}");
+            $"{request.command}/{now}/{point?.id}/{detail}/{land.level}/{land.auraLevel}/"
+            + $"{request.uid}/{request.helpTarget}/{request.cardNum}/{request.insert}");
         Commit(next);
 
         return true;
@@ -245,7 +277,7 @@ public sealed partial class HomeVillageEntity
     /// <summary>Stone is the original resource enum for timber.</summary>
     /// <param name="land">Current level and credited production.</param>
     /// <returns>Percentage applied to the timber weight before drawing.</returns>
-    internal static int ManorWoodRate(ManorSave land)
+    internal static int ManorWoodRate(ManorTerritory land)
     {
         var global = Excel.manorGlobalConfig[1];
         if (land.level <= global.StoneOutputLvLimit)
@@ -318,7 +350,7 @@ public sealed partial class HomeVillageEntity
     /// <param name="land">Territory in the current candidate.</param>
     /// <param name="random">Local draw source.</param>
     /// <param name="wood">Whether to use the guaranteed wood pool.</param>
-    private static void FillManorSlot(ManorSave land, Random random, bool wood)
+    private static void FillManorSlot(ManorTerritory land, Random random, bool wood)
     {
         var level = Excel.manorLevelConfig[land.level];
         var setup = Excel.manorGlobalConfig[1];
@@ -358,7 +390,7 @@ public sealed partial class HomeVillageEntity
     /// <summary>Update fatigue at the event's own date before advancing to today's date.</summary>
     /// <param name="land">Territory in the current candidate.</param>
     /// <param name="time">Event time in Unix milliseconds.</param>
-    private static void AdvanceManorDay(ManorSave land, long time)
+    private static void AdvanceManorDay(ManorTerritory land, long time)
     {
         int day = ManorDay(time);
         if (day > land.day)
@@ -369,35 +401,11 @@ public sealed partial class HomeVillageEntity
         }
     }
 
-    /// <summary>Commit one instance once, including its task observation and unacknowledged result.</summary>
-    /// <param name="next">Uncommitted village transaction.</param>
-    /// <param name="point">Resource instance in this candidate.</param>
-    /// <param name="random">Local draw source.</param>
-    private static void DeliverManor(HomeVillageSave next, ManorPoint point, Random random)
-    {
-        var land = next.manor;
-        var definition = Excel.manorResourceConfig[point.defId];
-        int slot = random.Next(definition.DropItemIDs.Count);
-        int id = definition.DropItemIDs[slot];
-        int count = random.Next(definition.DropMins[slot], definition.DropMaxs[slot] + 1);
-        Add(next, id, count);
-        var global = Excel.manorGlobalConfig[1];
-        if (land.level > global.StoneOutputLvLimit && global.WoodItems.Contains(id))
-            land.woodOutput = checked(land.woodOutput + count);
-
-        land.rewards.TryGetValue(id, out long previous);
-        land.rewards[id] = checked(previous + count);
-        land.points.Remove(point);
-        land.fatigue += Excel.manorGlobalConfig[1].Fatigue;
-        land.receipts.Add(++land.revision, $"Delivery/{point.id}/{point.endTime}/{id}/{count}");
-        RecordManorGather(next);
-    }
-
     /// <summary>Advance vacant slots only while the offline refresh window remains open.</summary>
     /// <param name="land">Territory in the current candidate.</param>
     /// <param name="cutoff">Last eligible refill instant.</param>
     /// <param name="random">Local draw source.</param>
-    private static void RefillManor(ManorSave land, long cutoff, Random random)
+    private static void RefillManor(ManorTerritory land, long cutoff, Random random)
     {
         var setup = Excel.manorGlobalConfig[1];
         long period = setup.ResAutoRefresh * 1000L;
@@ -417,36 +425,7 @@ public sealed partial class HomeVillageEntity
     /// <returns>Distance left to the home endpoint.</returns>
     private static double ManorDistance(ManorPoint point, long now)
     {
-        return Math.Max(0, point.position - point.speed * Math.Max(0, now - point.startTime) / 1000d);
-    }
-
-    /// <summary>Compute a preview or submit the same selection on a detached candidate.</summary>
-    /// <param name="land">Territory in the current candidate.</param>
-    /// <param name="point">Resource instance in this candidate.</param>
-    /// <param name="selected">Requested worker identities.</param>
-    /// <param name="now">Current Unix milliseconds.</param>
-    /// <returns>Whether every requested worker can serve.</returns>
-    private static bool AssignManor(ManorSave land, ManorPoint point, List<long> selected, long now)
-    {
-        var resource = Excel.manorResourceConfig[point.defId];
-        if (selected.Count == 0 || selected.Count > resource.MaxWorkerCount
-            || selected.Distinct().Count() != selected.Count || point.endTime != 0 && point.endTime <= now)
-            return false;
-
-        var roster = land.workers.Where(w => selected.Contains(w.id)).ToList();
-        if (roster.Count != selected.Count || land.points.Any(p => p != point && p.workers.Any(selected.Contains)))
-            return false;
-
-        var setup = Excel.manorGlobalConfig[1];
-        int band = setup.FatigueThresholds.FindLastIndex(n => n <= land.fatigue);
-        double rate = roster.Sum(w => w.power) * 60d / resource.SpeedWeight * setup.FatigueRates[band] / 100;
-        point.position = ManorDistance(point, now);
-        point.speed = Math.Max(setup.SpeedMin, Math.Min(setup.SpeedMax, rate));
-        point.startTime = now;
-        point.endTime = now + (long)Math.Ceiling(point.position * 1000 / point.speed);
-        point.workers = new List<long>(selected);
-
-        return true;
+        return Math.Min(10000, Math.Max(0, point.position - point.speed * Math.Max(0, now - point.startTime) / 1000d));
     }
 
     /// <summary>Price the next paid refresh independently of free or special cards.</summary>
@@ -502,7 +481,7 @@ public sealed partial class HomeVillageEntity
     {
         var setup = Excel.manorGlobalConfig[1];
         var land = next.manor;
-        if (land.points.Count(p => p.endTime != 0) >= setup.ResMax)
+        if (land.points.Count(p => p.workers.Count > 0 || p.attacker > 0 || p.protectUntil > now) >= setup.ResMax)
             return false;
 
         switch (mode)
@@ -527,7 +506,7 @@ public sealed partial class HomeVillageEntity
                 return false;
         }
 
-        land.points.RemoveAll(p => p.endTime == 0);
+        land.points.RemoveAll(p => p.workers.Count == 0 && p.attacker == 0 && p.protectUntil <= now);
         var random = new Random();
         FillManorSlot(land, random, mode == ManorRefresh.Timber);
         while (land.points.Count < setup.ResMax)
@@ -553,7 +532,7 @@ public sealed partial class HomeVillageEntity
     private static bool TrainManor(HomeVillageSave next, List<long> workers)
     {
         var land = next.manor;
-        if (workers.Count != 1 || land.points.Any(p => p.workers.Contains(workers[0])))
+        if (workers.Count != 1 || ManorPoints(land).Any(p => p.workers.Contains(workers[0])))
             return false;
 
         var worker = land.workers.Find(w => w.id == workers[0]);

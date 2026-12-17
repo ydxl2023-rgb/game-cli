@@ -142,6 +142,8 @@ public static class VillageTaskObservations
                 || condition == ETaskConditionType.CampaignCompleteStage
                 || condition == ETaskConditionType.MysticRealmCompleteStage
                 || condition == ETaskConditionType.ManorGatherResourceTimes
+                || condition == ETaskConditionType.ManorPlunderResourceTimes
+                || condition == ETaskConditionType.ManorCheerOthersWinTimes
                 || condition == ETaskConditionType.UpBlessTotalTimes))
             {
                 XPluginUtility.FireEvent(new TaskProgressReported {

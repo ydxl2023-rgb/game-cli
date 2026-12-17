@@ -18,51 +18,11 @@ public sealed class ReqManorClose : UIRequestEvent
 {
 }
 
-/// <summary>Request the manor Preview action.</summary>
-public sealed class ReqManorPreview : UIRequestEvent
+/// <summary>A quoted operation against a particular territory and resource.</summary>
+public sealed class ReqManorContest : UIRequestEvent
 {
-    /// <summary>Selected revision.</summary>
-    public long revision
-    { get; set; }
-
-    /// <summary>Selected index.</summary>
-    public int index
-    { get; set; }
-
-    /// <summary>Selected workers.</summary>
-    public List<long> workers
-    { get; set; }
-}
-
-/// <summary>Request the manor Dispatch action.</summary>
-public sealed class ReqManorDispatch : UIRequestEvent
-{
-    /// <summary>Selected revision.</summary>
-    public long revision
-    { get; set; }
-
-    /// <summary>Selected index.</summary>
-    public int index
-    { get; set; }
-
-    /// <summary>Selected workers.</summary>
-    public List<long> workers
-    { get; set; }
-}
-
-/// <summary>Request the manor Recall action.</summary>
-public sealed class ReqManorRecall : UIRequestEvent
-{
-    /// <summary>Selected revision.</summary>
-    public long revision
-    { get; set; }
-
-    /// <summary>Selected index.</summary>
-    public int index
-    { get; set; }
-
-    /// <summary>Selected workers.</summary>
-    public List<long> workers
+    /// <summary>Identity and price displayed to the player.</summary>
+    public ReqManor offer
     { get; set; }
 }
 
@@ -139,6 +99,9 @@ public static class ManorAnimationNames
 {
     /// <summary>Carry toward the owner.</summary>
     public const string forward = "walk_f";
+
+    /// <summary>Carry toward the raider.</summary>
+    public const string backward = "walk_b";
 }
 
 /// <summary>Project the manor snapshot without advancing the economy from a render callback.</summary>
@@ -179,7 +142,17 @@ public sealed partial class UIManor : UIWidget<VMManor>
         /// <summary>Reward page.</summary>
         Reward,
         /// <summary>Confirm a population purchase.</summary>
-        Purchase
+        Purchase,
+        /// <summary>Neighbor and enemy selection.</summary>
+        Loot,
+        /// <summary>Incoming invitation.</summary>
+        CollectHelp,
+        /// <summary>Confirm a countermeasure.</summary>
+        Check,
+        /// <summary>Quote a strength boost.</summary>
+        PowerCard,
+        /// <summary>Settlement history.</summary>
+        Log
     }
 
     /// <summary>Full width return bar below the blessing panel.</summary>
@@ -270,10 +243,6 @@ public sealed partial class UIManor : UIWidget<VMManor>
     [SerializeField]
     private Text[] defenderPower;
 
-    /// <summary>Level indicated by the original queue badge.</summary>
-    [SerializeField]
-    private Text[] queueLevels;
-
     /// <summary>Fraction of the last configured fatigue threshold.</summary>
     [SerializeField]
     private Image fatigueBar;
@@ -297,22 +266,6 @@ public sealed partial class UIManor : UIWidget<VMManor>
     /// <summary>Source reward cell size and column count.</summary>
     [SerializeField]
     private GridLayoutGroup rewardGrid;
-
-    /// <summary>Queue row controls.</summary>
-    [SerializeField]
-    private Button[] recalls;
-
-    /// <summary>Committed queue row labels.</summary>
-    [SerializeField]
-    private Text[] queueNames;
-
-    /// <summary>Queue arrival labels.</summary>
-    [SerializeField]
-    private Text[] queueTimes;
-
-    /// <summary>Queue row images.</summary>
-    [SerializeField]
-    private Image[] queueIcons;
 
     /// <summary>Reusable content labels.</summary>
     [SerializeField]
@@ -345,14 +298,6 @@ public sealed partial class UIManor : UIWidget<VMManor>
     /// <summary>Upgrade material icons.</summary>
     [SerializeField]
     private Image[] costIcons;
-
-    /// <summary>Received item quantities.</summary>
-    [SerializeField]
-    private Text[] grants;
-
-    /// <summary>Received item images.</summary>
-    [SerializeField]
-    private Image[] grantIcons;
 
     /// <summary>Available resource quantities.</summary>
     [SerializeField]
@@ -422,8 +367,8 @@ public sealed partial class UIManor : UIWidget<VMManor>
     /// <summary>Worker inspected in the roster.</summary>
     private long inspected;
 
-    /// <summary>Quoted travel milliseconds per remaining position unit.</summary>
-    private double previewRate;
+    /// <summary>Estimated arrival in Unix milliseconds.</summary>
+    private long previewDeadline;
 
     /// <summary>Only the latest refusal may clear the current notice.</summary>
     private int noticeGeneration;
@@ -435,13 +380,16 @@ public sealed partial class UIManor : UIWidget<VMManor>
     public override void Deactive()
     {
         StopAllCoroutines();
+        UnbindQueueRows();
         UnbindLevelInfo();
+        foreach (var button in plunderButtons)
+            button.onClick.RemoveAllListeners();
         ResetManorEffects();
         state = null;
         selection.Clear();
         campaignButton.onClick.RemoveListener(OnCampaignClick);
         mysticButton.onClick.RemoveListener(OnMysticClick);
-        foreach (var button in dismiss.Concat(actions).Concat(locations).Concat(recalls).Concat(fatigueButtons))
+        foreach (var button in dismiss.Concat(actions).Concat(locations).Concat(fatigueButtons))
             button.onClick.RemoveAllListeners();
 
         base.Deactive();
@@ -461,6 +409,8 @@ public sealed partial class UIManor : UIWidget<VMManor>
         bool changed = state == null || view.revision != state.revision;
         PrepareManorEffects(view);
         state = view;
+        if (visiting != 1 && !view.rivals.Any(r => r.uid == visiting))
+            visiting = 1;
         campaignTitle.text = UIManorCampaignStage.Localize(Excel.manorCampaignConfig[view.campaignId].Name);
         campaignBadge.SetActive(view.campaignReward);
         received = Time.unscaledTimeAsDouble;
@@ -470,7 +420,8 @@ public sealed partial class UIManor : UIWidget<VMManor>
             {
                 Hide(Page.Detail);
                 Hide(Page.Workers);
-                Hide(Page.Recall);
+                Hide(Page.Check);
+                Hide(Page.PowerCard);
             }
 
             Refresh();
@@ -500,13 +451,33 @@ public sealed partial class UIManor : UIWidget<VMManor>
 
         switch (request.command)
         {
+            case ManorCommand.Search:
+                RefreshRivals();
+                Show(Page.Loot);
+                break;
+            case ManorCommand.Invite:
+                StartCoroutine(Feedback(CommonText.Get(Excel.TEXT_PLUNDER_SENT)));
+                break;
+            case ManorCommand.BuyCard:
+                Purchased(request.quantity);
+                break;
+            case ManorCommand.Kick:
+                PlayKick();
+                Hide(Page.Check);
+                Hide(Page.Detail);
+                break;
             case ManorCommand.Preview:
-                double position = Point()?.position ?? 0;
-                previewRate = position > 0 ? (view.previewEnd - view.now) / position : 0;
-                previewBacking.SetActive(previewRate > 0);
-                labels[6].text = Duration(view.previewEnd - view.now);
+                previewDeadline = view.previewEnd > view.now ? view.previewEnd : 0;
+                previewBacking.SetActive(true);
+                labels[6].text = Remaining(request.preview, view.now);
+                ProjectTeams(request.preview);
+                plunderObjects[12].SetActive(request.preview.speed < 0);
+                plunderObjects[13].SetActive(request.preview.speed > 0);
                 break;
             case ManorCommand.Dispatch:
+                if (request.insert)
+                    PlayKick(true);
+
                 Hide(Page.Workers);
                 Hide(Page.Detail);
                 break;
@@ -514,7 +485,7 @@ public sealed partial class UIManor : UIWidget<VMManor>
                 Hide(Page.Recall);
                 if (request.workers.Count == 1 && pages[(int)Page.Workers].activeSelf)
                 {
-                    int limit = Excel.manorResourceConfig[Point().defId].MaxWorkerCount;
+                    int limit = Capacity(Point());
                     if (selection.Count < limit && !selection.Contains(request.workers[0]))
                         selection.Add(request.workers[0]);
 
@@ -541,6 +512,7 @@ public sealed partial class UIManor : UIWidget<VMManor>
     protected override bool Bind()
     {
         BindLevelInfo();
+        BindPlunder();
         for (int i = 0; i < fatigueButtons.Length; ++i)
         {
             int index = i;
@@ -551,7 +523,7 @@ public sealed partial class UIManor : UIWidget<VMManor>
 
         vm.Workers = new VList<VMManorWorker>();
         vm.Roster = new VList<VMManorWorker>();
-        vm.LeaveClick = button => Submit(ManorCommand.Close);
+        vm.LeaveClick = button => visiting == 1 ? Submit(ManorCommand.Close) : Visit(1);
         vm.AuraClick = button => Show(Page.Aura);
         vm.DefendClick = button => Choose();
         vm.QuickClick = button => Quick();
@@ -567,7 +539,6 @@ public sealed partial class UIManor : UIWidget<VMManor>
         {
             int index = i;
             locations[i].onClick.AddListener(() => OpenPoint(index, Page.Detail));
-            recalls[i].onClick.AddListener(() => OpenPoint(index, Page.Recall));
         }
 
         actions[0].onClick.AddListener(() => Show(Page.Queue));
@@ -624,7 +595,7 @@ public sealed partial class UIManor : UIWidget<VMManor>
     /// <returns>Current point or null when retired.</returns>
     private ManorPoint Point()
     {
-        return state.points.FirstOrDefault(p => p.id == pointId);
+        return VisiblePoints(state).FirstOrDefault(p => p.id == pointId);
     }
 
     /// <summary>Pass a detached offer to the business owner.</summary>
@@ -639,34 +610,12 @@ public sealed partial class UIManor : UIWidget<VMManor>
             case ManorCommand.Close:
                 return Send(new ReqManorClose());
             case ManorCommand.Preview:
-                return Send(new ReqManorPreview
-                {
-                    revision = state.revision,
-                    index = Point()?.index ?? -1,
-                    workers = selection.ToList()
-                });
             case ManorCommand.Dispatch:
-                return Send(new ReqManorDispatch
-                {
-                    revision = state.revision,
-                    index = Point()?.index ?? -1,
-                    workers = selection.ToList()
-                });
+                return Contest(command, Point());
             case ManorCommand.Recall:
-                var target = state.points.FirstOrDefault(p => p.id == recallPoint);
-                if (target == null || target.endTime == 0)
-                    return false;
+                var target = state.queues.FirstOrDefault(p => p.owner == recallOwner && p.id == recallPoint);
 
-                var recalled = new List<long>();
-                if (recallWorker != 0)
-                    recalled.Add(recallWorker);
-
-                return Send(new ReqManorRecall
-                {
-                    revision = state.revision,
-                    index = target.index,
-                    workers = recalled
-                });
+                return target != null && Contest(command, target);
             case ManorCommand.Refresh:
                 return Send(new ReqManorRefresh
                 {
@@ -766,17 +715,28 @@ public sealed partial class UIManor : UIWidget<VMManor>
     /// <param name="page">Original screen.</param>
     private void OpenPoint(int index, Page page)
     {
-        var point = state.points.FirstOrDefault(p => p.index == index);
+        var point = page == Page.Recall ? state.queues.ElementAtOrDefault(index)
+            : VisiblePoints(state).FirstOrDefault(p => p.index == index);
         if (point != null)
         {
-            pointId = point.id;
             if (page == Page.Recall)
             {
+                recallOwner = point.owner;
                 recallPoint = point.id;
                 recallWorker = 0;
                 labels[13].text = CommonText.Get(Excel.TEXT_MANOR_RECALL);
+                Show(page);
+
+                return;
             }
 
+            pointId = point.id;
+            invitation = null;
+            inserting = false;
+            cards = 0;
+            plunderObjects[8].SetActive(false);
+            plunderObjects[9].SetActive(false);
+            Detail(point);
             var row = Excel.manorResourceConfig[point.defId];
             icons[0].sprite = icons[1].sprite = Art(row.Icon);
             labels[1].text = Local(row.Name);
@@ -820,7 +780,7 @@ public sealed partial class UIManor : UIWidget<VMManor>
         if (point == null)
             return false;
 
-        int limit = Excel.manorResourceConfig[point.defId].MaxWorkerCount;
+        int limit = Capacity(point);
         var picked = Sorted().Where(w => !Busy(w.id)).Take(limit).Select(w => w.id).ToList();
         selection.Clear();
         selection.AddRange(picked);
@@ -832,15 +792,19 @@ public sealed partial class UIManor : UIWidget<VMManor>
     /// <summary>Reserve no inventory during selection.</summary>
     private void Preview()
     {
-        var row = Excel.manorResourceConfig[Point().defId];
-        labels[4].text = Format(Excel.TEXT_MANOR_LIMIT, selection.Count, row.MaxWorkerCount);
+        Detail(Point());
+        labels[4].text = Format(Excel.TEXT_MANOR_LIMIT, selection.Count, Capacity(Point()));
         labels[5].text = Format(Excel.TEXT_MANOR_FREE,
             state.workers.Count(w => !Busy(w.id) && !selection.Contains(w.id)));
         previewBacking.SetActive(false);
-        previewRate = 0;
+        previewDeadline = 0;
+        plunderObjects[12].SetActive(false);
+        plunderObjects[13].SetActive(false);
         labels[6].text = "";
         labels[8].text = Format(Excel.TEXT_MANOR_TOTAL, state.workers.Count);
-        labels[9].text = state.workers.Where(w => selection.Contains(w.id)).Sum(w => w.power).ToString();
+        if (invitation == null && visiting == 1)
+            labels[9].text = state.workers.Where(w => selection.Contains(w.id)).Sum(w => w.power).ToString();
+
         for (int i = 0; i < party.Length; ++i)
         {
             party[i].enabled = i < selection.Count;
@@ -861,7 +825,7 @@ public sealed partial class UIManor : UIWidget<VMManor>
     /// <param name="id">Stable identifier.</param>
     private bool Busy(long id)
     {
-        return state.points.Any(p => p.id != pointId && p.workers.Contains(id));
+        return state.queues.Any(p => (p.owner != visiting || p.id != pointId) && p.workers.Contains(id));
     }
 
     /// <summary>Order selected, free and engaged workers by original power.</summary>
@@ -889,7 +853,8 @@ public sealed partial class UIManor : UIWidget<VMManor>
                 FrameArt = "Assets/Data/Widgets/Common/Icons/" + frames[cfg.Quality].name + ".png",
                 Power = worker.power.ToString(),
                 Selected = !bag && selection.Contains(worker.id),
-                Busy = state.points.Any(p => (bag || p.id != pointId) && p.workers.Contains(worker.id)),
+                Busy = state.queues.Any(p => (bag || p.owner != visiting || p.id != pointId)
+                    && p.workers.Contains(worker.id)),
                 ChooseClick = button => Pick(worker.id, bag)
             });
         }
@@ -915,8 +880,9 @@ public sealed partial class UIManor : UIWidget<VMManor>
 
         if (Busy(id))
         {
-            var job = state.points.First(p => p.workers.Contains(id));
+            var job = state.queues.First(p => p.workers.Contains(id));
             recallPoint = job.id;
+            recallOwner = job.owner;
             recallWorker = id;
             labels[13].text = Format(Excel.TEXT_MANOR_SINGLE, Local(Excel.manorResourceConfig[job.defId].Name));
 
@@ -925,7 +891,7 @@ public sealed partial class UIManor : UIWidget<VMManor>
 
         if (!selection.Remove(id))
         {
-            if (selection.Count >= Excel.manorResourceConfig[point.defId].MaxWorkerCount)
+            if (selection.Count >= Capacity(point))
             {
                 StartCoroutine(Feedback(CommonText.Get(Excel.TEXT_MANOR_WORKER_MAX)));
 
@@ -959,7 +925,7 @@ public sealed partial class UIManor : UIWidget<VMManor>
         labels[32].color = canTrain && Count(Excel.manorGlobalConfig[1].WokerExpItem) < state.trainCosts[inspected]
             ? Color.red : Color.white;
         labels[33].text = state.nextPowers.TryGetValue(inspected, out int power) && canTrain ? power.ToString() : "-";
-        actions[13].interactable = canTrain && !state.points.Any(p => p.workers.Contains(inspected));
+        actions[13].interactable = canTrain && !state.queues.Any(p => p.workers.Contains(inspected));
     }
 
     /// <summary>Apply the original presentation to the refreshed inventory.</summary>
@@ -968,7 +934,7 @@ public sealed partial class UIManor : UIWidget<VMManor>
         var global = Excel.manorGlobalConfig[1];
         labels[0].text = Format(Excel.TEXT_MANOR_LEVEL, state.level);
         labels[10].text = Format(Excel.TEXT_MANOR_FREE, state.workers.Count(w =>
-            !state.points.Any(p => p.workers.Contains(w.id))));
+            !state.queues.Any(p => p.workers.Contains(w.id))));
         labels[11].text = Format(Excel.TEXT_MANOR_TOTAL, state.workers.Count);
         int maximum = global.FatigueThresholds.Last();
         labels[12].text = Format(Excel.TEXT_MANOR_TIRED, state.fatigue, maximum);
@@ -977,7 +943,7 @@ public sealed partial class UIManor : UIWidget<VMManor>
         for (int i = 0; i < fatigueMarkers.Length; ++i)
             fatigueMarkers[i].SetActive(current == i);
 
-        if (recallPoint != 0 && !state.points.Any(p => p.id == recallPoint && p.endTime > 0))
+        if (recallPoint != 0 && !state.queues.Any(p => p.owner == recallOwner && p.id == recallPoint))
             Hide(Page.Recall);
 
         RefreshMode(superRefresh);
@@ -995,54 +961,20 @@ public sealed partial class UIManor : UIWidget<VMManor>
         if (pages[(int)Page.Worker].activeSelf)
             Inspect();
 
-        for (int i = 0; i < locations.Length; ++i)
-        {
-            var p = state.points.FirstOrDefault(point => point.index == i);
-            locations[i].gameObject.SetActive(p != null);
-            bool active = p != null && p.workers.Count > 0;
-            recalls[i].transform.parent.gameObject.SetActive(active);
-            defenderPower[i].transform.parent.gameObject.SetActive(active);
-            carriers[i].gameObject.SetActive(active);
-            times[i].transform.parent.gameObject.SetActive(active);
-            if (p == null)
-                continue;
+        RefreshTerritory();
 
-            var def = Excel.manorResourceConfig[p.defId];
-            resources[i].sprite = queueIcons[i].sprite = Art(def.Icon);
-            levels[i].text = Format(Excel.TEXT_MANOR_LEVEL, def.Level);
-            queueNames[i].text = CommonText.Get(Excel.TEXT_MANOR_YOURS);
-            queueLevels[i].text = levels[i].text;
-            if (active)
+        vm.GrantRows.Clear();
+        foreach (var grant in state.grants)
+        {
+            vm.GrantRows.Add(new VMManorGrant
             {
-                defenderPower[i].text = state.workers.Where(w => p.workers.Contains(w.id)).Sum(w => w.power).ToString();
-                int worker = state.workers.First(w => w.id == p.workers[0]).defId;
-                string model = Excel.manorWorkerConfig[worker].Model.Split('/')[0];
-                var skeleton = models.FirstOrDefault(value => value.skeletonJSON.name == model + ".skel");
-                carriers[i].gameObject.SetActive(skeleton != null);
-                if (skeleton && carriers[i].skeletonDataAsset != skeleton)
-                {
-                    carriers[i].skeletonDataAsset = skeleton;
-                    carriers[i].Initialize(true);
-                    carriers[i].AnimationState.SetAnimation(0, ManorAnimationNames.forward, true);
-                }
-            }
+                Amount = grant.amount.ToString(),
+                Ratio = grant.ratio == 0 ? string.Empty : Format(Excel.TEXT_PLUNDER_BONUS, grant.ratio / 100f),
+                MaterialIcon = Item(grant.itemId)
+            });
         }
 
-        int index = 0;
-        foreach (var pair in state.rewards)
-        {
-            if (index == grants.Length)
-                break;
-
-            grants[index].transform.parent.gameObject.SetActive(true);
-            grants[index].text = pair.Value.ToString();
-            grantIcons[index++].sprite = Item(pair.Key);
-        }
-
-        ResizeRewards(index);
-        while (index < grants.Length)
-            grants[index++].transform.parent.gameObject.SetActive(false);
-
+        ResizeRewards(vm.GrantRows.Count);
         Growth();
         Blessing();
     }
@@ -1277,15 +1209,14 @@ public sealed partial class UIManor : UIWidget<VMManor>
         actions[7].gameObject.SetActive(superRefresh);
         icons[4].transform.parent.gameObject.SetActive(!superRefresh && !free);
         icons[5].transform.parent.gameObject.SetActive(superRefresh);
-        foreach (var point in state.points)
+        TickContest(now);
+        foreach (var point in VisiblePoints(state))
         {
             int i = point.index;
-            if (point.id == recallPoint)
-                labels[29].text = Format(Excel.TEXT_MANOR_REMAIN, Duration(point.endTime - now));
 
             double remaining = Math.Max(0, point.position - point.speed * elapsed);
-            if (point.id == pointId && pages[(int)Page.Workers].activeSelf && previewRate > 0)
-                labels[6].text = Duration((long)Math.Round(remaining * previewRate));
+            if (point.id == pointId && pages[(int)Page.Workers].activeSelf && previewDeadline > 0)
+                labels[6].text = Duration((long)previewDeadline - now);
 
             float t = Mathf.Clamp01((float)(remaining / 10000));
             var a = paths[2 * i];
@@ -1293,8 +1224,8 @@ public sealed partial class UIManor : UIWidget<VMManor>
             var node = (RectTransform)locations[i].transform;
             node.anchoredPosition = Vector2.Lerp(a.anchoredPosition, b.anchoredPosition, t);
             node.localScale = Vector3.Lerp(a.localScale, b.localScale, t);
-            if (point.workers.Count > 0)
-                times[i].text = queueTimes[i].text = Duration(point.endTime - now);
+            if (point.attackPower > 0 || point.defendPower > 0 || point.workers.Count > 0)
+                times[i].text = Remaining(point, now);
         }
     }
 

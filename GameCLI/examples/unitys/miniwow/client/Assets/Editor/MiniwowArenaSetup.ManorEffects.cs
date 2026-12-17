@@ -176,7 +176,7 @@ public static partial class MiniwowArenaSetup
     /// <summary>Recreate both local gathering path light patterns from the scene.</summary>
     /// <param name="scene">Source camera projection.</param>
     /// <param name="index">Scene slot.</param>
-    /// <param name="mode">Neutral or moving toward the owner.</param>
+    /// <param name="mode">Neutral, attacker or defender direction.</param>
     /// <param name="ratio">Scene units to UI design pixels.</param>
     private static void ManorLights(RectTransform scene, int index, int mode, float ratio)
     {
@@ -227,6 +227,7 @@ public static partial class MiniwowArenaSetup
         {
             ManorLights(scene, i, 0, ratio);
             ManorLights(scene, i, 1, ratio);
+            ManorLights(scene, i, 2, ratio);
             var target = ((Component)slots["locations"][i]).transform;
             var box = At(target, "case");
             var item = At(target, "res");

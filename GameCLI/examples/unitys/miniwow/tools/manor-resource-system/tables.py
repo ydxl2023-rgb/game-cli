@@ -138,6 +138,29 @@ def auras(order):
     return rows
 
 
+def plunder():
+    row, = source("manorglobal")
+    ranges = [row["Stranger"+key] for key in ("First", "Second", "Third")]
+    rates = sorted(row["RobLowDecay"]+row["RobHighBonus"], key=lambda v: v["Min"])
+    shop = {r["Id"]: r for r in source("shop")}
+    prices = dict(DiamondId=source("global")[0]["DiamondId"])
+    for name in ("Kick", "Insert", "Power"):
+        offer = row[name+"GoodId"]
+        goods = shop[offer["Id"]]
+        price, = goods["Price"]
+        require(goods["Goods"]["Id"] == row[name+"Card"] and goods["Goods"]["Num"] == 1
+                and not goods["Limit"] and price["Id"] == prices["DiamondId"]
+                and offer["Price"] == price["Num"], name)
+        prices[name+"Price"] = price["Num"]
+    return dict(ID=1, **prices, **fields(row, "LootOpenLevelLimit StrangerRange SearchTimes TopEnemyQuantitativeLimitation "
+                               "EnemyExpired RecordMax BattleCardRate BattleCardLimit HelpLimitTime ResHelpMax "
+                               "HelperLimit KickCardProtect InsertCardProtect InsertNoProtectTime InsertCardRestLimit "
+                               "KickCardRestLimit PowerCard KickCard InsertCard ResChallengeDuration ResChallengeDefaultPosition"),
+                StrangerMins=values(ranges, "Min"), StrangerMaxs=values(ranges, "Max"),
+                RobMins=values(rates, "Min"), RobMaxs=values(rates, "Max"), RobRates=values(rates, "Value"),
+                NoDiffYieldTypes=values(row["NoDiffYieldTypes"], "value"))
+
+
 def tables():
     g = settings()
     points, levels = resources()
@@ -160,14 +183,17 @@ def tables():
     used.update(values(roster, "RewardItemID") + values(quality, "BreakItemID"))
     items = {i["Id"]: i for i in source("item")}
     language = {r["ID"]: r["SimpleChinese"] for r in source("language")}
+    settings_row = plunder()
+    used.update(settings_row[k] for k in ("PowerCard", "KickCard", "InsertCard"))
     catalog = []
     for key in sorted(used):
         item = items[key]
-        catalog.append(dict(ID=key, Name=language.get(item["Name"], item["Name"]), Icon=item["Icon"],
+        desc = item.get("Desc", "")
+        catalog.append(dict(ID=key, Description=language.get(desc, desc) if key in (83023,83024,83025) else "", Name=language.get(item["Name"], item["Name"]), Icon=item["Icon"],
                             SmallIcon=item["SmallIcon"], Quality=item["Quality"]["value"]))
     result = dict(ManorGlobal=[g], ManorLevel=levels, ManorResource=points, ManorWorker=roster,
                   ManorWorkerQuality=quality, ManorWorkerFetter=fetters, ManorFunction=functions,
-                  ManorAura=aura, ManorItem=catalog)
+                  ManorAura=aura, ManorItem=catalog, ManorPlunder=[settings_row])
     for name, rows in result.items():
         require(len(rows) == len(set(values(rows, "ID"))), name, "duplicate keys")
         for row in rows:

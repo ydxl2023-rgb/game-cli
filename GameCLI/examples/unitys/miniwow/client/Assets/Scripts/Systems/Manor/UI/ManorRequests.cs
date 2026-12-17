@@ -35,14 +35,52 @@ public enum ManorCommand
     /// <summary>Train operation.</summary>
     Train,
     /// <summary>BuyPopulation operation.</summary>
-    BuyPopulation
+    BuyPopulation,
+    /// <summary>Read or refresh the local neighborhood.</summary>
+    Search,
+    /// <summary>Pin or unpin an opponent.</summary>
+    Star,
+    /// <summary>Offer a real hauling queue to eligible local helpers.</summary>
+    Invite,
+    /// <summary>Remove a raider with a kick card.</summary>
+    Kick,
+    /// <summary>Confirm one diamond purchase independently from card use.</summary>
+    BuyCard
 }
 
 /// <summary>One request for the state displayed at the time of the click.</summary>
 public sealed class ReqManor
 {
+    /// <summary>Detached projected team, available only on a successful preview.</summary>
+    public ManorPoint preview
+    { get; internal set; }
+
     /// <summary>Player decision.</summary>
     public ManorCommand command
+    { get; set; }
+
+    /// <summary>Territory owner or opponent identity.</summary>
+    public long uid
+    { get; set; } = 1;
+
+    /// <summary>Stable resource identity.</summary>
+    public long resourceId
+    { get; set; }
+
+    /// <summary>Optional invitation beneficiary.</summary>
+    public long helpTarget
+    { get; set; }
+
+    /// <summary>Original invitation timestamp.</summary>
+    public long shareTime
+    { get; set; }
+
+    /// <summary>Whether to displace the current attacker.</summary>
+    public bool insert
+    { get; set; }
+
+    /// <summary>Additional power cards.</summary>
+    public int cardNum
     { get; set; }
 
     /// <summary>Expected revision.</summary>

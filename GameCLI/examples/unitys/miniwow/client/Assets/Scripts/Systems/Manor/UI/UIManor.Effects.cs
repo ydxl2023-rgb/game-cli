@@ -76,11 +76,12 @@ public sealed partial class UIManor
         deliveryLoops ??= new Coroutine[locations.Length];
         for (int i = 0; i < locations.Length; i++)
         {
-            var before = previousManor?.points.FirstOrDefault(p => p.index == i);
-            var current = state.points.FirstOrDefault(p => p.index == i);
-            bool working = current != null && current.workers.Count > 0;
-            laneLights[2 * i].SetActive(!working);
-            laneLights[2 * i + 1].SetActive(working);
+            var before = VisiblePoints(previousManor)?.FirstOrDefault(p => p.index == i);
+            var current = VisiblePoints(state).FirstOrDefault(p => p.index == i);
+            int direction = current == null || current.speed == 0 ? 0 : current.speed < 0 ? 1 : 2;
+            for (int mode = 0; mode < 3; ++mode)
+                laneLights[3 * i + mode].SetActive(mode == direction);
+
             if (before?.id == current?.id)
                 continue;
 
@@ -93,7 +94,8 @@ public sealed partial class UIManor
             deliveredIcons[i].transform.parent.gameObject.SetActive(false);
             spawnEffects[i].gameObject.SetActive(false);
             if (before != null && before.endTime > 0 && before.endTime <= state.now &&
-                state.gathered > previousManor.gathered)
+                (before.owner == 1 && before.attacker == 0 && before.workers.Count > 0
+                    || state.results.Any(r => r.owner == before.owner && r.resourceId == before.id && r.winner == 1)))
             {
                 deliveredIcons[i].sprite = Art(Excel.manorResourceConfig[before.defId].Icon);
                 deliveryLoops[i] = StartCoroutine(DeliverResource(i));

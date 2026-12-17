@@ -135,6 +135,17 @@ for t in ('manorworkers','manorresource','manorclothes','manorfunction'):
 materials={n['Id'] for row in table('aura') for n in row['UpgradeNeed']}
 materials.update(n['ItemID'] for row in table('manorresource') for n in row['DropItemNum'])
 materials.update([83028,70001,81001,83035,70062,70064,84001])
+plunder='--plunder' in sys.argv
+if plunder:
+    link('ui://Manor/newterr_icon_8')
+    for page in ('ManorLootPage','ManorCollectHelpPage','ManorCheckPage','ManorPowerCardPage',
+                 'ManorLogPage','ManorCardAnimPage'):
+        link('ui://Manor/'+page)
+        assert page in components
+    materials.update([83023,83024,83025])
+    for row in table('manorresource'):
+        link(row['LootIcon'])
+        link(row['SpecialIcon'])
 for row in table('item'):
     if row['Id'] in materials:
         link(row['Icon'])
@@ -200,7 +211,10 @@ for i in range(6):
     assert 'start' in line and 'end' in line
     lines.append(line)
 models=[]
-for row in table('manorworkers'):
+workers=table('manorworkers')
+if plunder:
+    workers.append(dict(Model='lingdi_dafeika_1',ID=83024))
+for row in workers:
     name=row['Model'].split('/')[0]
     env=original('assets_data_spines_'+name+'_*')
     out=tmp/'models'/name
@@ -213,7 +227,8 @@ for row in table('manorworkers'):
         elif obj.type.name=='Texture2D':
             obj.read().image.save(out/(obj.peek_name()+'.png'))
     assert (out/(name+'.png')).exists()
-    assert b'walk_f' in (out/(name+'.skel.bytes')).read_bytes(),name
+    clips=(b'cam_a',b'cam_b') if name=='lingdi_dafeika_1' else (b'walk_f',)
+    assert all(clip in (out/(name+'.skel.bytes')).read_bytes() for clip in clips),name
     models.append(dict(id=row['ID'],name=name))
 attrs={r['ID']:r['AttributeType']['value'] for r in table('attribute')}
 types={r['ID']['value']:r['DataType']['name'] for r in table('totalattribute')}
@@ -221,5 +236,15 @@ percent=[k for k in table('global')[0]['AuraAttrs'] if types[attrs[k]]=='Percent
 assert not unresolved
 result=dict(bundle=bundle,packages=ui.PACKAGES,components=components,urls=urls,images=images,lines=lines,
             models=models,orthographicSize=camera['orthographic size'],percent=percent)
-(here/'source.json').write_text(json.dumps(result,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
+if plunder:
+    original_data=json.loads((here/'source.json').read_text(encoding='utf-8'))
+    result={section:{key:value for key,value in result[section].items() if key not in original_data[section]}
+            for section in ('bundle','components','images','urls')}
+    result['previews']={urls[row['Icon']]:urls[row['LootIcon'] or row['Icon']] for row in table('manorresource')}
+    assert all(result['previews'][urls[r['Icon']]]==urls[r['LootIcon'] or r['Icon']] for r in table('manorresource'))
+    output=here.parents[1]/'manor-plunder-cheer/ui/source.json'
+    output.parent.mkdir(parents=True,exist_ok=True)
+else:
+    output=here/'source.json'
+output.write_text(json.dumps(result,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
 print(len(components),len(images),len(lines),len(models))

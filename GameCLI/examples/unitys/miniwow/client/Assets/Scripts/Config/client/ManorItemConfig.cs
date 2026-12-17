@@ -13,6 +13,12 @@ namespace Config
         public int ID { get; private set; }
 
         /// <summary>
+        /// Description
+        /// </summary>
+        [JsonProperty]
+        public string Description { get; private set; }
+
+        /// <summary>
         /// Name
         /// </summary>
         [JsonProperty]

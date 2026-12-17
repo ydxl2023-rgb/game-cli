@@ -41,11 +41,35 @@ anchor = '        bool matchedOwner = string.IsNullOrEmpty(owner) && identity ==
 key = '            case VMHomeEntry entry: return entry.entryId;'
 assert code.count(anchor) == code.count(key) == 1
 code = code.replace(key, key + '\n            case VMManorWorker worker: return worker.identity;')
+if label.startswith("Plunder"):
+    # Hauling points move continuously. Keep the same root and raycast surface, allow
+    # translation within a small fraction of its bounds over the 80 ms observation.
+    start=code.index("        if (hitId != surface")
+    end=code.index("        {",start)
+    code=code[:start]+"""        bool hauling = selected.GetComponentInParent<UIManor>() && selected.name.StartsWith("res_");
+        float tolerance = hauling ? Mathf.Max(.5f, Mathf.Min(bounds.width, bounds.height) * .15f) : .5f;
+        if (hitId != surface || (geometry.min - bounds.min).sqrMagnitude > tolerance * tolerance
+            || (geometry.max - bounds.max).sqrMagnitude > tolerance * tolerance)
+"""+code[end:]
+    code = code.replace(key, key + """
+            case VMManorRival rival: return rival.uid;
+            case VMManorQueue job: return job.resourceId;
+            case VMHeroCard heroCard: return heroCard.heroId;""")
+    code = code.replace(anchor, """        if (owner == "UIManorRival")
+        {
+            var row = button.GetComponentsInParent<IWidget>().Select(w => w.GetVM())
+                .OfType<VMManorRival>().FirstOrDefault();
+            if (row == null || (row.sourceIndex < 0) != (button.name == "TopClick")
+                || request["neighborIndex"] != null && row.sourceIndex != request.Value<int>("neighborIndex"))
+                return false;
+        }
+""" + anchor)
 code = code.replace(anchor, '''        string field = request.Value<string>("manorField");
         if (field != null)
         {
             var page = button.GetComponentInParent<UIManor>();
-            if (!page || !(field == "locations" || field == "actions" || field == "dismiss" || field == "recalls")
+            if (!page || !(field == "locations" || field == "actions" || field == "dismiss" || field == "recalls"
+                || field == "plunderButtons")
                 || Read<Button[]>(page, field).ElementAtOrDefault(request.Value<int>("slot")) != button)
                 return false;
         }

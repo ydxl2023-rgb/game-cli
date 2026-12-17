@@ -13,17 +13,36 @@ public static partial class MiniwowBattleFoundationAssetsSetup
     /// <summary>Expands the mine or lake rooms and random previews from decoded stage and monster bindings.</summary>
     /// <param name="dryRun">Check decoded inputs and the original resources without editing assets.</param>
     /// <param name="lake">Use the third area source selection instead of the second area mine.</param>
+    /// <param name="completion">Append lake stages seven through thirty and the remaining random previews.</param>
     /// <returns>Identities of the added encounters and the native rooms.</returns>
-    private static JObject InstallAreaExpansion(bool dryRun, bool lake)
+    private static JObject InstallAreaExpansion(bool dryRun, bool lake, bool completion = false)
     {
         MiniwowAndroidBuildSetup.RequireIdentity();
         string folder = lake ? "Library/GameCLI/LakeExpansion/" : "Library/GameCLI/MineExpansion/";
+        if (completion)
+            folder = "Library/GameCLI/LakeCompletion/";
+
         var source = JObject.Parse(File.ReadAllText(folder + "room-source.json"));
         var bindings = JObject.Parse(File.ReadAllText(folder + "bindings.json"));
         var particles = JArray.Parse(File.ReadAllText(folder + "effects-source.json"));
         var rooms = (JObject)bindings["rooms"];
         int identities = rooms.Properties().Sum(row => row.Value.Count());
-        if (identities != (lake ? 62 : 109) || bindings["previews"].Count() != (lake ? 2 : 3)
+        if (completion)
+        {
+            var previews = bindings["previews"].Select(row => (int)row["stage"]);
+            if (identities != 213 || !previews.SequenceEqual(new[] { 203002, 203003, 203005 })
+                || (string)source["rooms"].Single()["destination"] != "Assets/Data/Scenes/Battle/map_19.prefab"
+                || particles.Count != 4 || rooms.Properties().Count() != 4)
+                throw new InvalidDataException("Unexpected lake stage or preview selection.");
+
+            foreach (string room in new[] { "map_16", "map_17", "map_18" })
+            {
+                var prefab = Required<GameObject>("Assets/Data/Scenes/Battle/" + room + ".prefab");
+                if (!prefab.GetComponent<BattleLaneView>())
+                    throw new InvalidDataException("Missing lake lane in " + room);
+            }
+        }
+        else if (identities != (lake ? 62 : 109) || bindings["previews"].Count() != (lake ? 2 : 3)
             || source["rooms"].Count() != (lake ? 3 : 2) || particles.Count != (lake ? 4 : 5))
             throw new InvalidDataException("Unexpected area source selection.");
 

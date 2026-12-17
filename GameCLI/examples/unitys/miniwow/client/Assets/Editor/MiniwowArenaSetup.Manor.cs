@@ -43,6 +43,7 @@ public static partial class MiniwowArenaSetup
 
             preview = mode == "dry-run";
             data = JObject.Parse(File.ReadAllText(manorSource + "source.json"));
+            data.Merge(JObject.Parse(File.ReadAllText("../tools/manor-plunder-cheer/ui/source.json")));
             const string dungeonSource = "../tools/manor-mystic-realm/ui/source.json";
             var dungeon = JObject.Parse(File.ReadAllText(dungeonSource));
             data["images"]["newterr_icon_11"] = dungeon["images"]["newterr_icon_11"];
@@ -52,6 +53,11 @@ public static partial class MiniwowArenaSetup
             Import();
             ImportManorEffects();
             Build<UIManorWorker>("Worker", ManorCard, "Manor", manorWork);
+            Build<UIManorRival>("Rival", ManorRival, "Manor", manorWork);
+            Build<UIManorLog>("Log", ManorLog, "Manor", manorWork);
+            Build<UIManorHelper>("Helper", ManorHelper, "Manor", manorWork);
+            Build<UIManorQueue>("Queue", ManorJob, "Manor", manorWork);
+            Build<UIManorGrant>("Grant", ManorGrant, "Manor", manorWork);
             Build<UIManor>("", ManorScreen, "Manor", manorWork);
             ManorEntry();
             if (!preview)
@@ -161,10 +167,11 @@ public static partial class MiniwowArenaSetup
         return notice;
     }
 
-    /// <summary>Prepare the configured starting worker with the shared native Spine importer.</summary>
-    private static void ManorModel()
+    /// <summary>Prepare an original skeleton with the shared native Spine importer.</summary>
+    /// <param name="name">Decoded skeleton name.</param>
+    /// <returns>Imported asset, or null during preflight.</returns>
+    private static SkeletonDataAsset ManorModel(string name)
     {
-        string name = (string)data["models"][0]["name"];
         string source = manorSource + "cache/models/" + name + "/";
         string target = "Assets/Data/Scenes/Town/Spine/" + name + "/";
         foreach (string ext in new[] { ".atlas.txt", ".skel.bytes", ".png" })
@@ -183,7 +190,7 @@ public static partial class MiniwowArenaSetup
         if (!preview)
             AssetDatabase.Refresh(ImportAssetOptions.ForceSynchronousImport);
 
-        Add("models", preview ? null : MiniwowTownSetup.ImportSkeleton(name));
+        return preview ? null : MiniwowTownSetup.ImportSkeleton(name);
     }
 
     /// <summary>Author one recyclable worker with the original quality and state images.</summary>
@@ -292,6 +299,7 @@ public static partial class MiniwowArenaSetup
             const float skeletonRatio = .0009f / .01f;
             actor.transform.localScale = Vector3.one * ratio * unit * skeletonRatio / 100;
             actor.gameObject.SetActive(false);
+            ManorAttacker(target, ratio, actor);
             Draw(target, "ManorResourceCom");
             StatueHide(target, "attackerHead", "defenderHead/n8", "defenderHead/protect");
             ManorPortrait(At(target, "defenderHead/head"));
@@ -318,7 +326,7 @@ public static partial class MiniwowArenaSetup
         foreach (var image in ((JObject)data["images"]).Properties())
             Add("artwork", Art(image.Name));
 
-        ManorModel();
+        Add("models", ManorModel((string)data["models"][0]["name"]));
         var worker = data["components"]["WorkerCom"];
         var gear = worker["children"][0]["gears"][0];
         foreach (var item in worker["controllers"][0]["pages"])
@@ -352,7 +360,7 @@ public static partial class MiniwowArenaSetup
         Guide(Add("campaignButton", Click(war)), "Manor/ManorMainPage/warLevelBtn");
         Add("campaignTitle", Label(war, "title"));
         Add("campaignBadge", StatueBadge(war, 199, 130));
-        StatueHide(main, "airplaneCom", "holderBtn", "lootBtn", "chatBtn", "visitorList",
+        StatueHide(main, "airplaneCom", "holderBtn", "chatBtn", "visitorList",
             "viewHead", "n0", "n2", "n3", "n4", "n5", "lvCom/n32", "lvCom/n33", "carryBtn/n27");
         ManorPortrait(At(main, "lvCom/head"));
         ManorPortrait(At(dispatch, "defendPlayerCom/head"));
@@ -363,7 +371,7 @@ public static partial class MiniwowArenaSetup
 
         string[] bottom =
         {
-            "n18", "n22", "leftFuncList", "rightFuncList", "backBtn", "lvCom", "refreshBtn", "carryBtn"
+            "n18", "n22", "leftFuncList", "rightFuncList", "backBtn", "lvCom", "refreshBtn", "carryBtn", "lootBtn"
         };
 
         foreach (string key in bottom)
@@ -467,6 +475,7 @@ public static partial class MiniwowArenaSetup
         ManorBalance(main, 4);
         ManorBalance(aura, 2);
         ManorBubble(aura);
+        ManorPlunder(safe, main, detail, dispatch);
         Add("actions", Click(purchase, "btnCancel"));
         Add("actions", Click(purchase, "btnConfirm"));
         ManorRefreshTabs(refresh);
@@ -560,20 +569,53 @@ public static partial class MiniwowArenaSetup
             Add("fatigueButtons", Click(marker));
         }
 
-        var list = Scroll(At(panel, "list"), null, 584, 194, 0, 8, 1);
-        for (int i = 0; i < 6; ++i)
+        var list = At(panel, "list");
+        list.name = "QueueRows";
+        ManorRowTemplate(Scroll(list, null, 584, 194, 0, 8, 1), "Queue");
+    }
+
+    /// <summary>Place an inactive prototype under the SyncScrollRect viewport.</summary>
+    /// <param name="list">Owning scroll view.</param>
+    /// <param name="suffix">Row widget suffix.</param>
+    private static void ManorRowTemplate(ScrollRect list, string suffix)
+    {
+        if (preview)
+            return;
+
+        string path = "Assets/Data/Widgets/Manor/UIManor" + suffix + ".prefab";
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+        var item = (GameObject)PrefabUtility.InstantiatePrefab(prefab, list.viewport);
+        item.SetActive(false);
+    }
+
+    /// <summary>Bind a single queue job to the original attack and defense controls.</summary>
+    /// <param name="row">Widget root.</param>
+    private static void ManorJob(RectTransform row)
+    {
+        row.sizeDelta = new Vector2(584, 194) * unit;
+        Draw(row, "QueueCom");
+        var ribbon = data["components"]["QueueCom"]["children"].First(c => (string)c["name"] == "n29");
+        var gear = ribbon["gears"][0];
+        Add("ribbonArt", Art((string)data["urls"][(string)gear["default"]]));
+        Add("ribbonArt", Art((string)data["urls"][(string)gear["values"]["1"]]));
+        Add("ribbon", Paint(At(row, "n29")));
+        Add("visit", Click(row, "goBtn", "VisitClick").gameObject);
+        Label(row, "recallBtn/title").text = ManorText(Config.Excel.TEXT_MANOR_CALL);
+        Click(row, "recallBtn", "RecallClick");
+        Label(row, "nameTxt", "TerritoryTitle");
+        Label(row, "lvTxt", "ResourceLevel");
+        Label(row, "timeTxt", "Remaining");
+        At(row, "resIcon").name = "ResourceIcon";
+        Add("arrows", At(row, "n45").gameObject);
+        Add("arrows", At(row, "n46").gameObject);
+        foreach (string side in new[] { "attackCom/", "defendCom/" })
         {
-            var row = Row(list.content, "QueueCom", i, 0, 0);
-            StatueHide(row, "attackCom/head", "attackCom/name", "defendCom/n40", "defendCom/n41",
-                "defendCom/n42", "n46", "goBtn");
-            ManorPortrait(At(row, "defendCom/head"));
-            Label(row, "defendCom/name").text = ManorText(Config.Excel.TEXT_MANOR_OWNER);
-            Add("queueLevels", Label(row, "lvTxt"));
-            Add("queueNames", Label(row, "nameTxt"));
-            Add("queueTimes", Label(row, "timeTxt"));
-            Add("queueIcons", Paint(At(row, "resIcon")));
-            Label(row, "recallBtn/title").text = ManorText(Config.Excel.TEXT_MANOR_CALL);
-            Add("recalls", Click(row, "recallBtn", "Recall" + i));
+            ManorPortrait(At(row, side + "head"));
+            var name = Add("players", Label(row, side + "name"));
+            name.horizontalOverflow = HorizontalWrapMode.Wrap;
+            name.resizeTextForBestFit = true;
+            foreach (string part in new[] { "head", "n40", "n41", "n42" })
+                Add("parts", At(row, side + part).gameObject);
         }
     }
 
@@ -683,17 +725,34 @@ public static partial class MiniwowArenaSetup
     /// <param name="panel">Original collection summary.</param>
     private static void ManorGrants(RectTransform panel)
     {
+        // RewardPanel is instanced at height 939 instead of the source component's 478.
+        Label(panel, "n1").color = Color.white;
+        var background = At(panel, "n15/n15");
+        background.sizeDelta += Vector2.up * 461 * unit;
+        background.anchoredPosition -= Vector2.up * 230.5f * unit;
         var list = Add("rewardList", Scroll(At(panel, "itemList"), null, 148, 148, 0, 0, 4));
         Add("rewardViewport", list.viewport.GetComponent<Image>());
         Add("rewardGrid", list.content.GetComponent<GridLayoutGroup>());
-        for (int i = 0; i < 24; ++i)
-        {
-            var row = Row(list.content, "RewardItem", i, 0, 0);
-            StatueHide(row, "n2", "ratio");
-            Add("grantIcons", Paint(At(row, "item/icon")));
-            var label = Rect(row, "Amount", 10, 105, 135, 34);
-            Add("grants", Caption(label, Style("WorkerCom", "title"), ""));
-        }
+        list.name = "GrantRows";
+        ManorRowTemplate(list, "Grant");
+    }
+
+    /// <summary>Bind a delivered stack using the source item and multiplier placement.</summary>
+    /// <param name="row">Widget root.</param>
+    private static void ManorGrant(RectTransform row)
+    {
+        row.sizeDelta = new Vector2(148, 148) * unit;
+        Draw(row, "RewardItem");
+        StatueHide(row, "n2");
+        var rate = Label(row, "ratio", "Ratio");
+        rate.rectTransform.sizeDelta = new Vector2(135, 36) * unit;
+        rate.rectTransform.anchoredPosition = new Vector2(74, -25) * unit;
+        rate.alignment = TextAnchor.MiddleCenter;
+        rate.resizeTextForBestFit = true;
+        At(row, "item/icon").name = "MaterialIcon";
+        var label = Rect(row, "Amount", 10, 105, 135, 34);
+        var amount = Caption(label, Style("WorkerCom", "title"), "");
+        amount.alignment = TextAnchor.MiddleCenter;
     }
 
     /// <summary>Populate the actual local portrait from the same source as UIHome.</summary>
@@ -711,7 +770,8 @@ public static partial class MiniwowArenaSetup
     private static RectTransform ManorFunctions(RectTransform main)
     {
         var entries = Table("ManorFunction").Properties().Select(p => p.Value)
-            .Where(row => (int)row["ID"] == 0 || (int)row["ID"] == 4 || (int)row["ID"] == 5).ToArray();
+            .Where(row => (int)row["ID"] == 0 || (int)row["ID"] == 1
+                || (int)row["ID"] == 4 || (int)row["ID"] == 5).ToArray();
         RectTransform worker = null;
         foreach (int side in new[] { 0, 1 })
         {
@@ -739,6 +799,8 @@ public static partial class MiniwowArenaSetup
                     Add("badge", StatueBadge(node, 50, 0));
                     Guide(Click(node, "", "AuraClick"), "Manor/ManorMainPage/" + listName + "/" + i);
                 }
+                else if ((int)cfg["ID"] == 1)
+                    node.name = "LogButton";
                 else if ((int)cfg["ID"] == 4)
                 {
                     var hunt = Add("mysticButton", Click(node));

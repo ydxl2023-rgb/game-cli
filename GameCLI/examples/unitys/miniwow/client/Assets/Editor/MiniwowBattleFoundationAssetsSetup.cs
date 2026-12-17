@@ -487,6 +487,10 @@ public static partial class MiniwowBattleFoundationAssetsSetup
                 case "lake-expansion-apply":
                     result["result"] = InstallAreaExpansion(operation == "lake-expansion-plan", true);
                     break;
+                case "lake-completion-plan":
+                case "lake-completion-apply":
+                    result["result"] = InstallAreaExpansion(operation == "lake-completion-plan", true, true);
+                    break;
                 case "mine-expansion-plan":
                 case "mine-expansion-apply":
                     result["result"] = InstallAreaExpansion(operation == "mine-expansion-plan", false);

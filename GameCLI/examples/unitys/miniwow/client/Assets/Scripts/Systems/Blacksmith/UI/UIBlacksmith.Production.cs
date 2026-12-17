@@ -113,9 +113,13 @@ public sealed partial class UIBlacksmith
         }
 
         forgingProgress.fillAmount = 1;
+
+        yield return new WaitForEndOfFrame();
+
         npc.gameObject.SetActive(false);
         forging.SetActive(false);
         forgeFinish.SetActive(true);
+        ShowFeedback(Config.Excel.TEXT_BLACKSMITH_SUCCESS);
         for (int index = 0; index < finishedItems.Length; index++)
         {
             var item = finishedItems[index];

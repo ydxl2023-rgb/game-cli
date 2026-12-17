@@ -105,7 +105,16 @@ class Continuous(Timed):
                 self.media.check()
                 if not self.media.active or self.media.active[0].process.pid!=pid:
                     raise RuntimeError('Recording changed while awaiting dispatch')
-                result=probe('Poll',key)
+                try:
+                    result=probe('Poll',key)
+                except RuntimeError as error:
+                    # Poll is read-only. Keep the original request and recording deadline.
+                    if 'The operation was canceled' not in str(error) or time.monotonic()>=deadline:
+                        raise
+                    self.journal('actions',pollCancelled=key)
+                    continue
+                if result.get('id')!=key:
+                    raise RuntimeError(('different pointer request',key))
         except BaseException:
             self.journal('actions',unknown=key)
             try:

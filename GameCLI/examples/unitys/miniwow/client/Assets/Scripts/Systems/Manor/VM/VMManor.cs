@@ -34,4 +34,32 @@ public partial class VMManor : VM
     /// <summary>Permanent roster.</summary>
     [Binding(typeof(SyncScrollRect))]
     VList<VMManorWorker> roster;
+
+    /// <summary>Source list for neighbors.</summary>
+    [Binding(typeof(SyncScrollRect))]
+    VList<VMManorRival> neighbors;
+
+    /// <summary>Source list for enemies.</summary>
+    [Binding(typeof(SyncScrollRect))]
+    VList<VMManorRival> enemies;
+
+    /// <summary>Source list for logs.</summary>
+    [Binding(typeof(SyncScrollRect))]
+    VList<VMManorLog> logs;
+
+    /// <summary>Source list for attackHelpers.</summary>
+    [Binding(typeof(SyncScrollRect))]
+    VList<VMManorHelper> attackHelpers;
+
+    /// <summary>Source list for defendHelpers.</summary>
+    [Binding(typeof(SyncScrollRect))]
+    VList<VMManorHelper> defendHelpers;
+
+    /// <summary>Jobs across all territories.</summary>
+    [Binding(typeof(SyncScrollRect))]
+    VList<VMManorQueue> queueRows;
+
+    /// <summary>Every pending delivery stack.</summary>
+    [Binding(typeof(SyncScrollRect))]
+    VList<VMManorGrant> grantRows;
 }

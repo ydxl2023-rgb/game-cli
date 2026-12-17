@@ -549,13 +549,7 @@ public sealed partial class BattleSystem : RuntimeSystem
             return;
         }
 
-        System.Type[] widgets = new System.Type[] {
-            typeof(UIBattleEntry),
-            typeof(UIBattleDeployment)
-        };
-
-        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
-        manager.CreateRuntime<FightRuntime>().Prepare(report);
+        manager.CreateRuntime<FightRuntime>().PrepareLocal(report);
     }
 
     /// <summary>Commits the accepted report and publishes victory.</summary>

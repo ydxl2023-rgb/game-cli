@@ -101,6 +101,9 @@ public sealed class FightRuntime : GameRuntime
                     return;
                 }
                 screen.Assemble(report, Cancel, OnGatheringReady, gatheringScene);
+                // Retain the stage list until the gathering presentation owns the frame.
+                System.Type[] widgets = { typeof(UIBattleEntry), typeof(UIBattleDeployment) };
+                UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
                 if (assemblyOnly)
                     screen.Passage().LimitToAssembly();
             }
@@ -199,11 +202,7 @@ public sealed class FightRuntime : GameRuntime
     /// <param name="battle">Calculated attempt.</param>
     public void Prepare(FightReport battle)
     {
-        report = battle.CapturePlayback();
-        report.inputs = battle.inputs?.Capture();
-        deployment = new BattleDeploymentEntity(report);
-        var definition = Config.Excel.battleEntryConfig[report.stageId];
-        assemblyOnly = report.formation.All(lane => lane.encounters.Count == 0);
+        PreparePlayback(battle, battle.inputs?.Capture());
     }
 
     /// <summary>Receives the current Home scene's camera and detached gathering points.</summary>
@@ -324,6 +323,27 @@ public sealed class FightRuntime : GameRuntime
         report.settlement = Newtonsoft.Json.JsonConvert.DeserializeObject<FightSettlementContext>(
             Newtonsoft.Json.JsonConvert.SerializeObject(settled.settlement));
         screen.ShowResult(settled.Capture());
+    }
+
+    /// <summary>Transfer the freshly resolved rules before any other consumer sees the attempt.</summary>
+    /// <param name="battle">Unpublished result owned solely by the gathering request.</param>
+    internal void PrepareLocal(FightReport battle)
+    {
+        var inputs = battle.inputs;
+        battle.inputs = null;
+        PreparePlayback(battle, inputs);
+    }
+
+    /// <summary>Bind the detached playback and the private rules for deployment changes.</summary>
+    /// <param name="battle">Original report including legacy choreography if applicable.</param>
+    /// <param name="inputs">Rules owned by this runtime, absent on persisted replays.</param>
+    private void PreparePlayback(FightReport battle, FightRuleSnapshot inputs)
+    {
+        report = battle.CapturePlayback();
+        report.inputs = inputs;
+        deployment = new BattleDeploymentEntity(report);
+        var definition = Config.Excel.battleEntryConfig[report.stageId];
+        assemblyOnly = report.formation.All(lane => lane.encounters.Count == 0);
     }
 
     /// <summary>Notifies the town camera after the active deployment reaches its ready state.</summary>
