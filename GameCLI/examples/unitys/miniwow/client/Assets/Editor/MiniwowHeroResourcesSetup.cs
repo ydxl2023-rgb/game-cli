@@ -105,8 +105,13 @@ public static class MiniwowHeroResourcesSetup
         var geometries = new JArray();
         foreach (var model in input["models"])
         {
-            var asset = MiniwowBattleSceneSetup.ImportModel((string)model["name"]);
-            asset.scale = (float)model["skeletonScale"];
+            bool reuse = model["nativePath"] != null;
+            var asset = reuse ? Model(model) : MiniwowBattleSceneSetup.ImportModel((string)model["name"]);
+            if (!asset || reuse && !Mathf.Approximately(asset.scale, (float)model["skeletonScale"]))
+                throw new InvalidDataException("Missing or incompatible native hero skeleton " + model["name"]);
+
+            if (!reuse)
+                asset.scale = (float)model["skeletonScale"];
             asset.Clear();
             var skeleton = new Skeleton(asset.GetSkeletonData(false));
             skeleton.SetToSetupPose();
@@ -125,7 +130,8 @@ public static class MiniwowHeroResourcesSetup
                 ["skeletonPath"] = AssetDatabase.GetAssetPath(asset),
                 ["guid"] = AssetDatabase.AssetPathToGUID(AssetDatabase.GetAssetPath(asset))
             });
-            EditorUtility.SetDirty(asset);
+            if (!reuse)
+                EditorUtility.SetDirty(asset);
         }
 
         foreach (var original in JArray.Parse(File.ReadAllText((string)input["effectSource"])))
@@ -170,6 +176,9 @@ public static class MiniwowHeroResourcesSetup
         }).Select(AssetDatabase.GUIDToAssetPath).Where(path =>
             AssetDatabase.LoadAssetAtPath<GameObject>(path).GetComponent<BattleLaneView>()).ToArray();
 
+        if (input["arenaRoom"] != null)
+            rooms = rooms.Append((string)input["arenaRoom"]).Distinct().ToArray();
+
         foreach (string path in rooms)
             BindRoom(path, input);
 
@@ -207,6 +216,14 @@ public static class MiniwowHeroResourcesSetup
         File.Delete(request);
         try
         {
+            if (operation == "preview-roster" || operation == "apply-roster")
+            {
+                File.WriteAllText(response, Build(operation == "preview-roster",
+                    "Library/GameCLI/MW049Heroes/representative-resources.json"));
+
+                return;
+            }
+
             if (operation == "bind-owned")
             {
                 File.WriteAllText(response, BindOwnedHeroes());
@@ -948,7 +965,7 @@ public static class MiniwowHeroResourcesSetup
     /// <returns>The original skeleton asset.</returns>
     private static SkeletonDataAsset Model(JToken row)
     {
-        return AssetDatabase.LoadAssetAtPath<SkeletonDataAsset>(
+        return AssetDatabase.LoadAssetAtPath<SkeletonDataAsset>((string)row["nativePath"] ??
             "Assets/Data/Scenes/FirstBattle/" + (string)row["name"] + "/Skeleton.asset");
     }
 

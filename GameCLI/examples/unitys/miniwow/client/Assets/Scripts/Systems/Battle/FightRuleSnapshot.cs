@@ -85,9 +85,16 @@ internal sealed class FightRuleSnapshot
 
     /// <summary>Copies the current product configuration exactly once at match creation.</summary>
     /// <param name="stageId">Requested stage.</param>
-    internal FightRuleSnapshot(int stageId)
+    internal FightRuleSnapshot(int stageId) : this(stageId, (FightMode)Config.Excel.battleEntryConfig[stageId].Mode)
     {
-        mode = (FightMode)Config.Excel.battleEntryConfig[stageId].Mode;
+    }
+
+    /// <summary>Capture the same wave inputs for a dungeon or a manor encounter.</summary>
+    /// <param name="stageId">Original battle identity.</param>
+    /// <param name="classification">Owning settlement system.</param>
+    private FightRuleSnapshot(int stageId, FightMode classification)
+    {
+        mode = classification;
         rule = Copy(Config.Excel.fightRuleConfig[stageId]);
         lanes = Copy(Config.Excel.fightLaneConfig.Values.Where(row => row.StageID == stageId)
             .OrderBy(row => row.Lane).ToArray());
@@ -98,8 +105,19 @@ internal sealed class FightRuleSnapshot
         if (rule.Version >= 4)
             FreezeMechanics();
 
-        if (mode == FightMode.Random)
+        if (mode == FightMode.Random || mode == FightMode.MysticRealm)
             FreezeRandomWaves();
+    }
+
+    /// <summary>Freeze a realm battle without installing an ordinary dungeon entry.</summary>
+    /// <param name="battle">Configured realm battle.</param>
+    /// <param name="owned">Original hero attributes in deployment order.</param>
+    internal FightRuleSnapshot(Config.MysticRealmBattle battle, BlacksmithAttributes[] owned)
+        : this(battle.ID, FightMode.MysticRealm)
+    {
+        defId = battle.ID;
+        attributes = Copy(owned.ToDictionary(row => row.heroId, row => row));
+        FreezeLearnedSkills();
     }
 
     /// <summary>Freezes owned attribute inputs without retaining caller-owned arrays or equipment identities.</summary>

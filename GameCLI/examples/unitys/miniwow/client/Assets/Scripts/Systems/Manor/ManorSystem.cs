@@ -7,7 +7,7 @@ using Oathx.Widget;
 using UnityEngine;
 
 /// <summary>Coordinates the World entrance and runs delivery independently of the page lifetime.</summary>
-public sealed class ManorSystem : RuntimeSystem
+public sealed partial class ManorSystem : RuntimeSystem
 {
     /// <summary>Temporary list of new completions for one clock step.</summary>
     private readonly List<int> deliveries = new List<int>();
@@ -22,6 +22,7 @@ public sealed class ManorSystem : RuntimeSystem
         Subscribe<HomeReady>(OnHomeReady);
         Subscribe<HomeSessionClosing>(OnClosing);
         Subscribe<HomeEntryRequested>(OnEntry);
+        Subscribe<ReqManorExplore>(OnMysticRealm);
         Subscribe<ReqManorClose>(OnClose);
         Subscribe<ReqManorPreview>(OnPreview);
         Subscribe<ReqManorDispatch>(OnDispatch);
@@ -316,6 +317,10 @@ public sealed class ManorSystem : RuntimeSystem
 
         System.Type[] widgets = new System.Type[]
         {
+            typeof(UIManorDungeonDialogs),
+            typeof(UIManorDungeonSelectStage),
+            typeof(UIManorDungeonMain),
+            typeof(UIManorDungeonStart),
             typeof(UIManor)
         };
 

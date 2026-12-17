@@ -43,6 +43,9 @@ public static partial class MiniwowArenaSetup
 
             preview = mode == "dry-run";
             data = JObject.Parse(File.ReadAllText(manorSource + "source.json"));
+            const string dungeonSource = "../tools/manor-mystic-realm/ui/source.json";
+            var dungeon = JObject.Parse(File.ReadAllText(dungeonSource));
+            data["images"]["newterr_icon_11"] = dungeon["images"]["newterr_icon_11"];
             data["flame"] = false;
             data["texts"] = Table("CommonText");
             data["language"] = Table("Language");
@@ -698,7 +701,7 @@ public static partial class MiniwowArenaSetup
     private static RectTransform ManorFunctions(RectTransform main)
     {
         var entries = Table("ManorFunction").Properties().Select(p => p.Value)
-            .Where(row => (int)row["ID"] == 0 || (int)row["ID"] == 5).ToArray();
+            .Where(row => (int)row["ID"] == 0 || (int)row["ID"] == 4 || (int)row["ID"] == 5).ToArray();
         RectTransform worker = null;
         foreach (int side in new[] { 0, 1 })
         {
@@ -725,6 +728,11 @@ public static partial class MiniwowArenaSetup
                 {
                     Add("badge", StatueBadge(node, 50, 0));
                     Guide(Click(node, "", "AuraClick"), "Manor/ManorMainPage/" + listName + "/" + i);
+                }
+                else if ((int)cfg["ID"] == 4)
+                {
+                    var hunt = Add("mysticButton", Click(node));
+                    Guide(hunt, "Manor/ManorMainPage/" + listName + "/" + i);
                 }
                 else
                     worker = node;

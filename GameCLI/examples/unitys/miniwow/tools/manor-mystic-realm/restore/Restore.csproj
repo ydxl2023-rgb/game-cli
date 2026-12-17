@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Sources>../../../client/Assets/Scripts</Sources>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(MSBuildSDKsPath)/../Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Compile Include="$(Sources)/Config/common/Excel.cs" />
+    <Compile Include="$(Sources)/Config/client/ExcelEnumDefine.cs" />
+    <Compile Include="$(Sources)/Config/client/TaskConfig.cs" />
+    <Compile Include="$(Sources)/Config/client/TaskGuideConfig.cs" />
+    <Compile Include="$(Sources)/Config/client/TaskSettingConfig.cs" />
+    <Compile Include="$(Sources)/Config/client/TaskChapterConfig.cs" />
+    <Compile Include="$(Sources)/Systems/Common/Utility/StorageKey.cs" />
+    <Compile Include="$(Sources)/Systems/Task/TaskCollectionEntity.cs" />
+    <Compile Include="$(Sources)/Systems/Task/TaskEntity.cs" />
+  </ItemGroup>
+</Project>

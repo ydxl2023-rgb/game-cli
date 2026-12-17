@@ -11,10 +11,6 @@ from cases import viewport, purchase, use_offer
 BASE=ROOT/'client/Library/GameCLI'
 ORIGINAL=BASE/'MW054/20261214-105718-late/0975-terminal-natural-preferences.json'
 HASH='9f539c30778cb496936e23d2e4ad54b134128c2fe7eef98ea21346ea72f8f697'
-assert digest(ORIGINAL)==HASH
-original,old=roundtrip(read(ORIGINAL))
-assert original['chapterId']==10 and all(current(original,i)['status']==2 for i in all_ids)
-
 MIGRATED=BASE/'MW078/history/20261215-033003-late/0008-interrupted-natural-preferences.json'
 POST_HASH='e9e666e8a0c7305d0b7491cb3351238bb209b3c4877180f9733cbfcc1396b1ca'
 assert digest(MIGRATED)==POST_HASH
@@ -134,6 +130,9 @@ class History(Late):
         self.mark('draw')
 
     def play(self):
+        assert digest(ORIGINAL)==HASH
+        original,old=roundtrip(read(ORIGINAL))
+        assert original['chapterId']==10 and all(current(original,i)['status']==2 for i in all_ids)
         self.misses=0
         self.home()
         tasks,s=self.mark('migrated')

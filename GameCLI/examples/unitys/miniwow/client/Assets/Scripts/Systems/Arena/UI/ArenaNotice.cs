@@ -19,7 +19,14 @@ public sealed class ArenaNotice : MonoBehaviour
     /// <param name="key">Common text alias.</param>
     public void Show(int key)
     {
-        caption.text = CommonText.Get(key);
+        Show(CommonText.Get(key));
+    }
+
+    /// <summary>Present a message that already contains its localized arguments.</summary>
+    /// <param name="message">Localized text.</param>
+    public void Show(string message)
+    {
+        caption.text = message;
         origin = Time.unscaledTime;
         gameObject.SetActive(true);
         Animate(0);

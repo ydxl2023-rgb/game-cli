@@ -227,6 +227,16 @@ public static class MiniwowOpeningEffectsSetup
                 continue;
 
             string path = (string)sources[index]["path"];
+            if ((bool?)sources[index]["reuseSprite"] == true)
+            {
+                var sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+                if (!sprite)
+                    throw new InvalidDataException("Missing shared particle sprite " + path);
+
+                sheet.SetSprite(index, sprite);
+                continue;
+            }
+
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = SpriteImportMode.Single;
@@ -277,6 +287,10 @@ public static class MiniwowOpeningEffectsSetup
 
         string path = destination + "/" + (string)data["m_Name"] + ".mat";
         var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+        bool reuse = (bool?)source["reuseDependencies"] == true;
+        if (reuse && material)
+            return material;
+
         if (!material)
         {
             material = new Material(shader);
@@ -284,10 +298,21 @@ public static class MiniwowOpeningEffectsSetup
             AssetDatabase.CreateAsset(material, path);
         }
 
-        if (standard || battle)
+        if (reuse && battle && !standard)
+            MiniwowBattleProjectileShaderSetup.Route(material, data);
+        else if (standard || battle)
             material.shader = shader;
 
         var properties = data["m_SavedProperties"];
+        if (reuse)
+        {
+            foreach (var pair in properties["m_Ints"])
+            {
+                if (material.HasProperty((string)pair[0]))
+                    material.SetInt((string)pair[0], (int)pair[1]);
+            }
+        }
+
         foreach (var pair in properties["m_Floats"])
         {
             string key = (string)pair[0];
@@ -308,10 +333,14 @@ public static class MiniwowOpeningEffectsSetup
                 continue;
 
             string texturePath = (string)texture.Value;
-            var importer = (TextureImporter)AssetImporter.GetAtPath(texturePath);
-            importer.textureType = TextureImporterType.Default;
-            importer.alphaIsTransparency = true;
-            importer.SaveAndReimport();
+            if (!reuse)
+            {
+                var importer = (TextureImporter)AssetImporter.GetAtPath(texturePath);
+                importer.textureType = TextureImporterType.Default;
+                importer.alphaIsTransparency = true;
+                importer.SaveAndReimport();
+            }
+
             material.SetTexture(texture.Name, AssetDatabase.LoadAssetAtPath<Texture2D>(texturePath));
             var reference = properties["m_TexEnvs"].Single(pair => (string)pair[0] == texture.Name)[1];
             material.SetTextureScale(texture.Name, reference["m_Scale"].ToObject<Vector2>());
@@ -325,7 +354,9 @@ public static class MiniwowOpeningEffectsSetup
             material.SetFloat("_AlphaBlendDst", additive ? 1f : 10f);
         }
 
-        material.shaderKeywords = data["m_ValidKeywords"].Values<string>().ToArray();
+        if (!reuse || standard || !battle)
+            material.shaderKeywords = data["m_ValidKeywords"].Values<string>().ToArray();
+
         material.renderQueue = (int)data["m_CustomRenderQueue"];
         EditorUtility.SetDirty(material);
 

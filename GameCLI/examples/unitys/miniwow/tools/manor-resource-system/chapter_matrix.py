@@ -23,7 +23,11 @@ guides = config('TaskGuide')
 projection = config('HomeFeature')
 manor = config('ManorGlobal')['1']
 assert __debug__ and chapters['26']['NextChapterID'] == 27
-assert chapters['27']['TaskIDs'] == [62701,62702] and chapters['27']['NextChapterID'] == 0
+if chapters['27']['NextChapterID'] == 28:
+    assert chapters['27']['TaskIDs'] == list(range(62701,62709))
+    assert chapters['28']['TaskIDs'] == list(range(62801,62811)) and chapters['28']['NextChapterID'] == 0
+else:
+    assert chapters['27']['TaskIDs'] == [62701,62702] and chapters['27']['NextChapterID'] == 0
 assert [r['ID'] for r in projection.values() if r['RequiredTaskID']==62701] == [1058]
 assert manor['UnlockTaskID']==manor['AuraUnlockTaskID']==62701
 assert config('RecruitStep')['62701']['DialogueGroupID']==tasks['62701']['NPCTalkID']==3050

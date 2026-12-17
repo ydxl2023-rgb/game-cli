@@ -479,9 +479,17 @@ public static partial class MiniwowBattleFoundationAssetsSetup
             result["operation"] = operation;
             switch (operation)
             {
+                case "mystic-battle-plan":
+                case "mystic-battle-apply":
+                    result["result"] = InstallMysticBattle(operation == "mystic-battle-plan");
+                    break;
+                case "lake-expansion-plan":
+                case "lake-expansion-apply":
+                    result["result"] = InstallAreaExpansion(operation == "lake-expansion-plan", true);
+                    break;
                 case "mine-expansion-plan":
                 case "mine-expansion-apply":
-                    result["result"] = InstallMineExpansion(operation == "mine-expansion-plan");
+                    result["result"] = InstallAreaExpansion(operation == "mine-expansion-plan", false);
                     break;
                 case "mine-timeline":
                     result["result"] = BindMineTimeline();
@@ -729,6 +737,9 @@ public static partial class MiniwowBattleFoundationAssetsSetup
             var root = MiniwowOpeningEffectsSetup.CreateEffect(source);
             try
             {
+                if (source["originalParticle"] != null)
+                    MiniwowBattleProjectileShaderSetup.ApplyOriginalStreams(root, (string)source["originalParticle"]);
+
                 PrefabUtility.SaveAsPrefabAsset(root, path);
             }
             finally
@@ -1232,6 +1243,14 @@ public static partial class MiniwowBattleFoundationAssetsSetup
         var values = data.FindProperty(field);
         var source = values.GetArrayElementAtIndex(Find(data.FindProperty(keys), alias));
         var target = values.GetArrayElementAtIndex(index);
+        CopyEntry(source, target);
+    }
+
+    /// <summary>Copies a parallel native field after the source and destination slots have been resolved.</summary>
+    /// <param name="source">The existing model payload.</param>
+    /// <param name="target">The matching field for the new monster identity.</param>
+    private static void CopyEntry(SerializedProperty source, SerializedProperty target)
+    {
         switch (source.propertyType)
         {
             case SerializedPropertyType.ObjectReference:

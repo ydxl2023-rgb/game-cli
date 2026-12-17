@@ -10807,6 +10807,255 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext376520 = 464172063;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541001-Context-3766-2-0
+        /// 今日剩余进入次数：&lt;color=#{0}&gt;{1}&lt;/color&gt;
+        /// </summary>
+        public const int LGCommonTextContext376620 = 1738436890;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541002-Context-3767-2-0
+        /// 难度&lt;color=#ffd900&gt;{0}~{1}&lt;/color&gt;可解救佣兵
+        /// </summary>
+        public const int LGCommonTextContext376720 = 1586296550;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541003-Context-3768-2-0
+        /// 获取时成长值 &lt;color=#2dee07&gt;+{0}%&lt;/color&gt;
+        /// </summary>
+        public const int LGCommonTextContext376820 = 1747531658;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541004-Context-3769-2-0
+        /// {0}：第{1}层
+        /// </summary>
+        public const int LGCommonTextContext376920 = 89264350;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541005-Context-3770-2-0
+        /// {0}未解锁
+        /// </summary>
+        public const int LGCommonTextContext377020 = 1305812913;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541006-Context-3771-2-0
+        /// 秘境已无法进入
+        /// </summary>
+        public const int LGCommonTextContext377120 = 1955733801;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541007-Context-3772-2-0
+        /// 本次进度:{0} 第{1}层
+        /// </summary>
+        public const int LGCommonTextContext377220 = 701081105;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541008-Context-3773-2-0
+        /// 共解救{0}名 &lt;color=#ffbc43&gt;佣兵&lt;/color&gt;    消耗行动力:&lt;color=#ffbc43&gt;{1}&lt;/color&gt;
+        /// </summary>
+        public const int LGCommonTextContext377320 = 1911798905;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541009-Context-3774-2-0
+        /// 行动力不足
+        /// </summary>
+        public const int LGCommonTextContext377420 = 759330113;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541010-Context-3775-2-0
+        /// 打算结束本次秘境？
+        /// </summary>
+        public const int LGCommonTextContext377520 = 1527308708;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541011-Context-3776-2-0
+        /// 暂时离开
+        /// </summary>
+        public const int LGCommonTextContext377620 = 642215580;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541012-Context-3777-2-0
+        /// 结束秘境
+        /// </summary>
+        public const int LGCommonTextContext377720 = 1659566500;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541013-Context-3778-2-0
+        /// 行动力已耗尽，是否结束探险？
+        /// </summary>
+        public const int LGCommonTextContext377820 = 1205697228;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541014-Context-3779-2-0
+        /// 结束探险
+        /// </summary>
+        public const int LGCommonTextContext377920 = 572449476;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541016-Context-3781-2-0
+        /// 秘境
+        /// </summary>
+        public const int LGCommonTextContext378120 = 1891593257;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541018-Context-3783-2-0
+        /// 操作失败，请检查秘境状态和资源
+        /// </summary>
+        public const int LGCommonTextContext378320 = 1615936897;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541019-Context-3784-2-0
+        /// 记录失效倒计时：{0}
+        /// </summary>
+        public const int LGCommonTextContext378420 = 377536353;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541022-Context-3787-2-0
+        /// 远古秘境埋藏着失落文明的秘密，无数佣兵曾踏入其中寻找宝藏，却被困于机关与守护者之间。深入秘境，解开谜团，救出失散的佣兵。越深入秘境，能挖掘到更珍贵的奖励。
+        /// </summary>
+        public const int LGCommonTextContext378720 = 1767326398;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541023-Context-3788-2-0
+        /// 秘境进入次数将在每日00:00刷新
+        /// </summary>
+        public const int LGCommonTextContext378820 = 48689210;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541024-Context-3789-2-0
+        /// 秘境说明
+        /// </summary>
+        public const int LGCommonTextContext378920 = 570763174;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541025-Context-3790-2-0
+        /// 玩法简要
+        /// 秘境分为100难度，每个难度有若干层，进入过新的难度后，下次探索可从该难度开始游戏。
+        /// 进入秘境探索，并向更深层级推进，发现更珍贵的宝物和更高品质受困的佣兵。
+        /// 点击相邻地块进行移动，每次移动都会获得一定的储备经验，并消耗3点行动力。
+        /// 探索获得的佣兵经验将随难度的提高而提高。
+        /// 每天可以免费进入2次，进入次数每日0点重置（秘境卷轴不会消失）。
+        /// 玩家需手动结束单次游戏（或暂时离开），在玩法内且未主动结算时，重置进入次数时不会影响探索进度。
+        /// 可使用扫荡快速完成一次秘境探险，并使用已保存的探险记录获得道具奖励，扫荡同样消耗秘境次数（或秘境卷轴）。
+        /// 每次探险完成后可选择记录该次探险，用于之后扫荡。 
+        /// 扫荡奖励不会记录该次探险的一些特殊道具。
+        /// 佣兵解救与战斗
+        /// 在秘境内发现受困的佣时触发佣兵事件，选择进入解救战斗，立即消耗部分行动力，消耗的行动力及战斗难度会根据玩家所在阶段和佣兵品质决定。
+        /// 如果战斗失败，不返还消耗的行动力，该佣兵不会消失。
+        /// 战斗胜利后，可以选择招募佣兵或离开，招募将使佣兵添加到领地玩法的佣兵列表内，离开该层后佣兵消失。
+        /// 解救不同品质的佣兵需要消耗的行动力不同：
+        /// 普通的：10行动力
+        /// 优秀的：20行动力
+        /// 稀有的：30行动力
+        /// 史诗的：40行动力
+        /// 传说的：50行动力
+        /// </summary>
+        public const int LGCommonTextContext379020 = 1098690305;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-371002-Context-3791-2-0
+        /// 2.腐叶小径
+        /// </summary>
+        public const int LGCommonTextContext379120 = 861796369;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-371003-Context-3792-2-0
+        /// 3.湿木栈道
+        /// </summary>
+        public const int LGCommonTextContext379220 = 1274914913;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-371005-Context-3793-2-0
+        /// 5.泥潭营火
+        /// </summary>
+        public const int LGCommonTextContext379320 = 904390244;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541026-Context-3794-2-0
+        /// 当前进度：{0} 层级{1}
+        /// </summary>
+        public const int LGCommonTextContext379420 = 862214282;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541027-Context-3795-2-0
+        /// 解救{0}名 &lt;color=#27130c&gt;佣兵&lt;/color&gt;     消耗行动力：&lt;color=#27130c&gt;{1}&lt;/color&gt;
+        /// </summary>
+        public const int LGCommonTextContext379520 = 1485785516;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541028-Context-3796-2-0
+        /// 记录已失效
+        /// </summary>
+        public const int LGCommonTextContext379620 = 1422126666;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541029-Context-3797-2-0
+        /// &lt;color=#ffc954&gt;{0}&lt;/color&gt;后失效
+        /// </summary>
+        public const int LGCommonTextContext379720 = 1853861400;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541030-Context-3798-2-0
+        /// 我方战力: &lt;color=#ffffff&gt; &lt;size=45&gt;{0}&lt;/size&gt; &lt;/color&gt;
+        /// </summary>
+        public const int LGCommonTextContext379820 = 332390423;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541031-Context-3799-2-0
+        /// 推荐战力: {0}
+        /// </summary>
+        public const int LGCommonTextContext379920 = 1325443333;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541033-Context-3801-2-0
+        /// 确认是否覆盖？
+        /// </summary>
+        public const int LGCommonTextContext380120 = 1804076171;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541034-Context-3802-2-0
+        /// 枯竭的魔力突然回流，行动力恢复（&lt;color=#2dee07&gt;+{0}&lt;/color&gt;）
+        /// </summary>
+        public const int LGCommonTextContext380220 = 1252520029;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541035-Context-3803-2-0
+        /// 秘境中危机重重，一不小心踩到了陷阱，行动力扣除（&lt;color=#ff0000&gt;-{0}&lt;/color&gt;）
+        /// </summary>
+        public const int LGCommonTextContext380320 = 816253455;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541036-Context-3804-2-0
+        /// 意外之喜，你发现了一个宝箱，打开获得了一些&lt;color=#2dee07&gt;{0}&lt;/color&gt;
+        /// </summary>
+        public const int LGCommonTextContext380420 = 2033761517;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541037-Context-3805-2-0
+        /// 隐约听到有人呼救，循声赶去，发现有人需要帮助（&lt;color=#2dee07&gt;触发佣兵事件&lt;/color&gt;）
+        /// </summary>
+        public const int LGCommonTextContext380520 = 1686122931;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541038-Context-3806-2-0
+        /// 扫荡说明
+        /// </summary>
+        public const int LGCommonTextContext380620 = 679942765;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541039-Context-3807-2-0
+        /// （解救失败消耗的体力不累计）
+        /// 扫荡会根据保存的佣兵数量刷新出相同数量的待解救佣兵。
+        /// 扫荡随机的佣兵品质与解救的层数有关，该层数可出现的佣兵扫荡也能刷新出来。
+        /// 可使用保存的体力或救赎徽记（1次扫荡只能使用1次）解救扫荡刷新出来的佣兵。
+        /// 覆盖记录后，扫荡奖励和佣兵数量重置，记录将被替换成最新记录。
+        /// （例如：从1阶段1层解救了2个白佣兵，消耗20体力；1阶10层解救了2个蓝佣兵，消耗40体力。保存本次记录后扫荡，可从1阶1层按照佣兵出现概率随机2个佣兵，1阶10层按照佣兵出现概率随机2个佣兵，可使用最多60点体力进行解救。）
+        /// </summary>
+        public const int LGCommonTextContext380720 = 1982127615;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541040-Context-3808-2-0
+        /// 剩余人口不足，招募当前工人还需要遣散{0}人口
+        /// </summary>
+        public const int LGCommonTextContext380820 = 313434510;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541041-Context-3809-2-0
+        /// 还需释放{0}个人口
+        /// </summary>
+        public const int LGCommonTextContext380920 = 1741520496;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541042-Context-3810-2-0
+        /// 释放&lt;color=#ffa627&gt;{0}&lt;/color&gt;，将获得&lt;color=#ffa627&gt;{1}&lt;/color&gt;点储备经验
+        /// </summary>
+        public const int LGCommonTextContext381020 = 1802273349;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541043-Context-3811-2-0
+        /// 该佣兵正在采集，是否召回？
+        /// </summary>
+        public const int LGCommonTextContext381120 = 1585453427;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541044-Context-3812-2-0
+        /// 救赎徽记不足
+        /// </summary>
+        public const int LGCommonTextContext381220 = 1454676701;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541045-Context-3813-2-0
+        /// 今日次数不足且没有秘境道具
+        /// </summary>
+        public const int LGCommonTextContext381320 = 626283343;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541046-Context-3814-2-0
+        /// 扫荡记录已失效
+        /// </summary>
+        public const int LGCommonTextContext381420 = 1555435381;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18541048-Context-3816-2-0
+        /// 每队至少上阵一个英雄
+        /// </summary>
+        public const int LGCommonTextContext381620 = 344538381;
+        /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1250101-Description-3-7-0
         /// 随机对一名敌人造成攻击*&lt;color=#206100&gt;100%&lt;/color&gt;的伤害，自身每拥有一层&lt;color=#206100&gt; &lt;a href=Buff_9&gt;坚固&lt;/a&gt; &lt;/color&gt;，该技能伤害提高&lt;color=#206100&gt;8%&lt;/color&gt;，冷却3回合
         /// </summary>
@@ -17644,11 +17893,6 @@ namespace Config
         /// </summary>
         public const int LGManorFunctionName510 = 229947862;
         /// <summary>
-        /// LG-ManorFunctionConfig-ManorFunction-4-Name-6-1-0
-        /// 秘境
-        /// </summary>
-        public const int LGManorFunctionName610 = 238211605;
-        /// <summary>
         /// LG-ManorItemConfig-ManorItem-70064-Name-6-1-0
         /// 食物
         /// </summary>
@@ -17778,6 +18022,12551 @@ namespace Config
         /// 木材刷新卡
         /// </summary>
         public const int LGManorItemName3310 = 1654250038;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-1-Name-3-1-0
+        /// 难度1
+        /// </summary>
+        public const int LGMysticRealmMainName310 = 807717475;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-2-Name-4-1-0
+        /// 难度2
+        /// </summary>
+        public const int LGMysticRealmMainName410 = 737361225;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-3-Name-5-1-0
+        /// 难度3
+        /// </summary>
+        public const int LGMysticRealmMainName510 = 1339626515;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-4-Name-6-1-0
+        /// 难度4
+        /// </summary>
+        public const int LGMysticRealmMainName610 = 1036952637;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-5-Name-7-1-0
+        /// 难度5
+        /// </summary>
+        public const int LGMysticRealmMainName710 = 1520372403;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-6-Name-8-1-0
+        /// 难度6
+        /// </summary>
+        public const int LGMysticRealmMainName810 = 1514199065;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-7-Name-9-1-0
+        /// 难度7
+        /// </summary>
+        public const int LGMysticRealmMainName910 = 835284243;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-8-Name-10-1-0
+        /// 难度8
+        /// </summary>
+        public const int LGMysticRealmMainName1010 = 1925102450;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-9-Name-11-1-0
+        /// 难度9
+        /// </summary>
+        public const int LGMysticRealmMainName1110 = 1707627442;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-10-Name-12-1-0
+        /// 难度10
+        /// </summary>
+        public const int LGMysticRealmMainName1210 = 1189392207;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-11-Name-13-1-0
+        /// 难度11
+        /// </summary>
+        public const int LGMysticRealmMainName1310 = 591661775;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-12-Name-14-1-0
+        /// 难度12
+        /// </summary>
+        public const int LGMysticRealmMainName1410 = 490844795;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-13-Name-15-1-0
+        /// 难度13
+        /// </summary>
+        public const int LGMysticRealmMainName1510 = 1485421771;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-14-Name-16-1-0
+        /// 难度14
+        /// </summary>
+        public const int LGMysticRealmMainName1610 = 764856431;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-15-Name-17-1-0
+        /// 难度15
+        /// </summary>
+        public const int LGMysticRealmMainName1710 = 882691967;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-16-Name-18-1-0
+        /// 难度16
+        /// </summary>
+        public const int LGMysticRealmMainName1810 = 525163075;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-17-Name-19-1-0
+        /// 难度17
+        /// </summary>
+        public const int LGMysticRealmMainName1910 = 611974867;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-18-Name-20-1-0
+        /// 难度18
+        /// </summary>
+        public const int LGMysticRealmMainName2010 = 599193982;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-19-Name-21-1-0
+        /// 难度19
+        /// </summary>
+        public const int LGMysticRealmMainName2110 = 2004845334;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-20-Name-22-1-0
+        /// 难度20
+        /// </summary>
+        public const int LGMysticRealmMainName2210 = 907485139;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-21-Name-23-1-0
+        /// 难度21
+        /// </summary>
+        public const int LGMysticRealmMainName2310 = 784155675;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-22-Name-24-1-0
+        /// 难度22
+        /// </summary>
+        public const int LGMysticRealmMainName2410 = 1081716651;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-23-Name-25-1-0
+        /// 难度23
+        /// </summary>
+        public const int LGMysticRealmMainName2510 = 2075103211;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-24-Name-26-1-0
+        /// 难度24
+        /// </summary>
+        public const int LGMysticRealmMainName2610 = 1773866235;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-25-Name-27-1-0
+        /// 难度25
+        /// </summary>
+        public const int LGMysticRealmMainName2710 = 1905217139;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-26-Name-28-1-0
+        /// 难度26
+        /// </summary>
+        public const int LGMysticRealmMainName2810 = 729766451;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-27-Name-29-1-0
+        /// 难度27
+        /// </summary>
+        public const int LGMysticRealmMainName2910 = 1269726931;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-28-Name-30-1-0
+        /// 难度28
+        /// </summary>
+        public const int LGMysticRealmMainName3010 = 1118809596;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-29-Name-31-1-0
+        /// 难度29
+        /// </summary>
+        public const int LGMysticRealmMainName3110 = 905151576;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-30-Name-32-1-0
+        /// 难度30
+        /// </summary>
+        public const int LGMysticRealmMainName3210 = 114258783;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-31-Name-33-1-0
+        /// 难度31
+        /// </summary>
+        public const int LGMysticRealmMainName3310 = 1275987563;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-32-Name-34-1-0
+        /// 难度32
+        /// </summary>
+        public const int LGMysticRealmMainName3410 = 1717587795;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-33-Name-35-1-0
+        /// 难度33
+        /// </summary>
+        public const int LGMysticRealmMainName3510 = 1877319151;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-34-Name-36-1-0
+        /// 难度34
+        /// </summary>
+        public const int LGMysticRealmMainName3610 = 980570759;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-35-Name-37-1-0
+        /// 难度35
+        /// </summary>
+        public const int LGMysticRealmMainName3710 = 358257259;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-36-Name-38-1-0
+        /// 难度36
+        /// </summary>
+        public const int LGMysticRealmMainName3810 = 1539003331;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-37-Name-39-1-0
+        /// 难度37
+        /// </summary>
+        public const int LGMysticRealmMainName3910 = 953569351;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-38-Name-40-1-0
+        /// 难度38
+        /// </summary>
+        public const int LGMysticRealmMainName4010 = 716607866;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-39-Name-41-1-0
+        /// 难度39
+        /// </summary>
+        public const int LGMysticRealmMainName4110 = 959691230;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-40-Name-42-1-0
+        /// 难度40
+        /// </summary>
+        public const int LGMysticRealmMainName4210 = 1636332899;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-41-Name-43-1-0
+        /// 难度41
+        /// </summary>
+        public const int LGMysticRealmMainName4310 = 1633312415;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-42-Name-44-1-0
+        /// 难度42
+        /// </summary>
+        public const int LGMysticRealmMainName4410 = 2134214299;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-43-Name-45-1-0
+        /// 难度43
+        /// </summary>
+        public const int LGMysticRealmMainName4510 = 2116766567;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-44-Name-46-1-0
+        /// 难度44
+        /// </summary>
+        public const int LGMysticRealmMainName4610 = 993871723;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-45-Name-47-1-0
+        /// 难度45
+        /// </summary>
+        public const int LGMysticRealmMainName4710 = 1811453519;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-46-Name-48-1-0
+        /// 难度46
+        /// </summary>
+        public const int LGMysticRealmMainName4810 = 157117443;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-47-Name-49-1-0
+        /// 难度47
+        /// </summary>
+        public const int LGMysticRealmMainName4910 = 592647239;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-48-Name-50-1-0
+        /// 难度48
+        /// </summary>
+        public const int LGMysticRealmMainName5010 = 1181516108;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-49-Name-51-1-0
+        /// 难度49
+        /// </summary>
+        public const int LGMysticRealmMainName5110 = 993783740;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-50-Name-52-1-0
+        /// 难度50
+        /// </summary>
+        public const int LGMysticRealmMainName5210 = 646113735;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-51-Name-53-1-0
+        /// 难度51
+        /// </summary>
+        public const int LGMysticRealmMainName5310 = 1498072079;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-52-Name-54-1-0
+        /// 难度52
+        /// </summary>
+        public const int LGMysticRealmMainName5410 = 1855305675;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-53-Name-55-1-0
+        /// 难度53
+        /// </summary>
+        public const int LGMysticRealmMainName5510 = 941491995;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-54-Name-56-1-0
+        /// 难度54
+        /// </summary>
+        public const int LGMysticRealmMainName5610 = 84208359;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-55-Name-57-1-0
+        /// 难度55
+        /// </summary>
+        public const int LGMysticRealmMainName5710 = 2007841391;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-56-Name-58-1-0
+        /// 难度56
+        /// </summary>
+        public const int LGMysticRealmMainName5810 = 518136067;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-57-Name-59-1-0
+        /// 难度57
+        /// </summary>
+        public const int LGMysticRealmMainName5910 = 70370995;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-58-Name-60-1-0
+        /// 难度58
+        /// </summary>
+        public const int LGMysticRealmMainName6010 = 1119313702;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-59-Name-61-1-0
+        /// 难度59
+        /// </summary>
+        public const int LGMysticRealmMainName6110 = 1969384774;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-60-Name-62-1-0
+        /// 难度60
+        /// </summary>
+        public const int LGMysticRealmMainName6210 = 819836691;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-61-Name-63-1-0
+        /// 难度61
+        /// </summary>
+        public const int LGMysticRealmMainName6310 = 883136883;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-62-Name-64-1-0
+        /// 难度62
+        /// </summary>
+        public const int LGMysticRealmMainName6410 = 295596347;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-63-Name-65-1-0
+        /// 难度63
+        /// </summary>
+        public const int LGMysticRealmMainName6510 = 2119278491;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-64-Name-66-1-0
+        /// 难度64
+        /// </summary>
+        public const int LGMysticRealmMainName6610 = 896312939;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-65-Name-67-1-0
+        /// 难度65
+        /// </summary>
+        public const int LGMysticRealmMainName6710 = 368667243;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-66-Name-68-1-0
+        /// 难度66
+        /// </summary>
+        public const int LGMysticRealmMainName6810 = 478333459;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-67-Name-69-1-0
+        /// 难度67
+        /// </summary>
+        public const int LGMysticRealmMainName6910 = 1142415987;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-68-Name-70-1-0
+        /// 难度68
+        /// </summary>
+        public const int LGMysticRealmMainName7010 = 774035084;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-69-Name-71-1-0
+        /// 难度69
+        /// </summary>
+        public const int LGMysticRealmMainName7110 = 267693600;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-70-Name-72-1-0
+        /// 难度70
+        /// </summary>
+        public const int LGMysticRealmMainName7210 = 1177491527;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-71-Name-73-1-0
+        /// 难度71
+        /// </summary>
+        public const int LGMysticRealmMainName7310 = 1482588211;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-72-Name-74-1-0
+        /// 难度72
+        /// </summary>
+        public const int LGMysticRealmMainName7410 = 1803674739;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-73-Name-75-1-0
+        /// 难度73
+        /// </summary>
+        public const int LGMysticRealmMainName7510 = 2054120007;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-74-Name-76-1-0
+        /// 难度74
+        /// </summary>
+        public const int LGMysticRealmMainName7610 = 1585184895;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-75-Name-77-1-0
+        /// 难度75
+        /// </summary>
+        public const int LGMysticRealmMainName7710 = 239256227;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-76-Name-78-1-0
+        /// 难度76
+        /// </summary>
+        public const int LGMysticRealmMainName7810 = 515531331;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-77-Name-79-1-0
+        /// 难度77
+        /// </summary>
+        public const int LGMysticRealmMainName7910 = 90089055;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-78-Name-80-1-0
+        /// 难度78
+        /// </summary>
+        public const int LGMysticRealmMainName8010 = 1233607194;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-79-Name-81-1-0
+        /// 难度79
+        /// </summary>
+        public const int LGMysticRealmMainName8110 = 1218917422;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-80-Name-82-1-0
+        /// 难度80
+        /// </summary>
+        public const int LGMysticRealmMainName8210 = 322306179;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-81-Name-83-1-0
+        /// 难度81
+        /// </summary>
+        public const int LGMysticRealmMainName8310 = 82350991;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-82-Name-84-1-0
+        /// 难度82
+        /// </summary>
+        public const int LGMysticRealmMainName8410 = 1573533947;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-83-Name-85-1-0
+        /// 难度83
+        /// </summary>
+        public const int LGMysticRealmMainName8510 = 550027535;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-84-Name-86-1-0
+        /// 难度84
+        /// </summary>
+        public const int LGMysticRealmMainName8610 = 1136831531;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-85-Name-87-1-0
+        /// 难度85
+        /// </summary>
+        public const int LGMysticRealmMainName8710 = 13693119;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-86-Name-88-1-0
+        /// 难度86
+        /// </summary>
+        public const int LGMysticRealmMainName8810 = 333425667;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-87-Name-89-1-0
+        /// 难度87
+        /// </summary>
+        public const int LGMysticRealmMainName8910 = 2013623647;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-88-Name-90-1-0
+        /// 难度88
+        /// </summary>
+        public const int LGMysticRealmMainName9010 = 557624732;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-89-Name-91-1-0
+        /// 难度89
+        /// </summary>
+        public const int LGMysticRealmMainName9110 = 1070217948;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-90-Name-92-1-0
+        /// 难度90
+        /// </summary>
+        public const int LGMysticRealmMainName9210 = 2142701487;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-91-Name-93-1-0
+        /// 难度91
+        /// </summary>
+        public const int LGMysticRealmMainName9310 = 1397662191;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-92-Name-94-1-0
+        /// 难度92
+        /// </summary>
+        public const int LGMysticRealmMainName9410 = 1098154683;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-93-Name-95-1-0
+        /// 难度93
+        /// </summary>
+        public const int LGMysticRealmMainName9510 = 443902139;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-94-Name-96-1-0
+        /// 难度94
+        /// </summary>
+        public const int LGMysticRealmMainName9610 = 2038051759;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-95-Name-97-1-0
+        /// 难度95
+        /// </summary>
+        public const int LGMysticRealmMainName9710 = 1565026159;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-96-Name-98-1-0
+        /// 难度96
+        /// </summary>
+        public const int LGMysticRealmMainName9810 = 1932492019;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-97-Name-99-1-0
+        /// 难度97
+        /// </summary>
+        public const int LGMysticRealmMainName9910 = 1613110131;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-98-Name-100-1-0
+        /// 难度98
+        /// </summary>
+        public const int LGMysticRealmMainName10010 = 1667495449;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-99-Name-101-1-0
+        /// 难度99
+        /// </summary>
+        public const int LGMysticRealmMainName10110 = 1367699159;
+        /// <summary>
+        /// LG-MysticRealmMainConfig-MysticRealmMain-100-Name-102-1-0
+        /// 难度100
+        /// </summary>
+        public const int LGMysticRealmMainName10210 = 543982355;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-1-Title-3-1-0
+        /// 战歌残营
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle310 = 1213441420;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-1-Desc-3-2-0
+        /// 战歌残营的正门半堵，倒旗压着横木，鼓声却从侧门传来。你要绕入查看，还是先挪开挡路的东西？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc320 = 444797860;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-1-Name1-3-3-0
+        /// 抬起营门横木
+        /// </summary>
+        public const int LGMysticRealmChoiceName1330 = 1504860350;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-1-Result1-3-4-0
+        /// 横木牵动绊索，落石接连砸下，你费力躲闪才脱身。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult1340 = 621294249;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-1-Name2-3-5-0
+        /// 循着鼓声入营
+        /// </summary>
+        public const int LGMysticRealmChoiceName2350 = 1004862841;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-1-Result2-3-6-0
+        /// 鼓声来自风推鼓槌，鼓架下面留着一批封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult2360 = 1245541474;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-1-Name3-3-7-0
+        /// 扶起倒伏战旗
+        /// </summary>
+        public const int LGMysticRealmChoiceName3370 = 1577776760;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-1-Result3-3-8-0
+        /// 战旗带起营内遮布，守营佣兵现身，需战斗获胜后才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult3380 = 2061017867;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-2-Title-4-1-0
+        /// 断旗荒原
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle410 = 1116246744;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-2-Desc-4-2-0
+        /// 断旗荒原的脚印在残旗旁分开，风正抹去痕迹，堵塞的泉槽又传来回声。你先循迹试探，还是查那处回声？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc420 = 1555078242;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-2-Name1-4-3-0
+        /// 朝远处吹声口哨
+        /// </summary>
+        public const int LGMysticRealmChoiceName1430 = 1257906706;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-2-Result1-4-4-0
+        /// 一名藏在坡后的佣兵回应了口哨，需战斗获胜后才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult1440 = 509558597;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-2-Name2-4-5-0
+        /// 修复路边泉眼
+        /// </summary>
+        public const int LGMysticRealmChoiceName2450 = 368828757;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-2-Result2-4-6-0
+        /// 泉眼下封着高压气囊，修补时突然喷发，耗去你不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult2460 = 1299739502;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-2-Name3-4-7-0
+        /// 把断旗埋回土中
+        /// </summary>
+        public const int LGMysticRealmChoiceName3470 = 1106255532;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-2-Result3-4-8-0
+        /// 掩埋断旗时，旗杆下露出封好的军需包，里面的物资尚未受潮。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult3480 = 1520072695;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-3-Title-5-1-0
+        /// 裂斧战场
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle510 = 1762711508;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-3-Desc-5-2-0
+        /// 裂斧战场中央，两柄战斧卡住石槽，绳索通向土坡。天色渐暗，你得选一种办法打开通路。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc520 = 1087681860;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-3-Name1-5-3-0
+        /// 将双斧转向相对
+        /// </summary>
+        public const int LGMysticRealmChoiceName1530 = 1853048666;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-3-Result1-5-4-0
+        /// 石槽里的旧阵重新接通，柔和的力量让你恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult1540 = 1866622813;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-3-Name2-5-5-0
+        /// 拔出左侧斧柄
+        /// </summary>
+        public const int LGMysticRealmChoiceName2550 = 1070900429;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-3-Result2-5-6-0
+        /// 斧柄带起埋藏的油布包，里面的物资仍保存完好。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult2560 = 1898067670;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-3-Name3-5-7-0
+        /// 解开土坡绳结
+        /// </summary>
+        public const int LGMysticRealmChoiceName3570 = 1921531740;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-3-Result3-5-8-0
+        /// 绳结原是配重扣，松脱后土坡滑落，迫使你全力攀逃。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult3580 = 533614183;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-4-Title-6-1-0
+        /// 赤牙哨站
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle610 = 85215184;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-4-Desc-6-2-0
+        /// 赤牙哨站正门无人应答，阁楼和灯下木板先后响起敲击。你先追查哪处声音，还是试着调整孤灯？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc620 = 1815643478;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-4-Name1-6-3-0
+        /// 掀开灯下木板
+        /// </summary>
+        public const int LGMysticRealmChoiceName1630 = 1821406190;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-4-Result1-6-4-0
+        /// 木板下通向警戒室，佣兵持盾现身，需战斗获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult1640 = 1804837369;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-4-Name2-6-5-0
+        /// 遮住孤灯片刻
+        /// </summary>
+        public const int LGMysticRealmChoiceName2650 = 55584889;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-4-Result2-6-6-0
+        /// 灯火一暗，哨站的暗哨机关误认有敌袭，弹出的弩矢让你狼狈躲闪，损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult2660 = 682161698;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-4-Name3-6-7-0
+        /// 登上狭窄阁楼
+        /// </summary>
+        public const int LGMysticRealmChoiceName3670 = 1464691400;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-4-Result3-6-8-0
+        /// 阁楼留着一只旧军需箱，你收起了里面完好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult3680 = 570245179;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-5-Title-7-1-0
+        /// 荒狼战垒
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle710 = 2132019300;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-5-Desc-7-2-0
+        /// 荒狼战垒的门帘被绳索绷紧，脚印却绕着门前石桩打转。你要直接掀帘，还是先用铁片与脚印试探？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc720 = 76158436;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-5-Name1-7-3-0
+        /// 依照脚印绕桩
+        /// </summary>
+        public const int LGMysticRealmChoiceName1730 = 656333502;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-5-Result1-7-4-0
+        /// 步伐唤醒了石桩的古老祝祷，旅途积累的疲劳逐渐消退。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult1740 = 974178297;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-5-Name2-7-5-0
+        /// 敲响门边铁片
+        /// </summary>
+        public const int LGMysticRealmChoiceName2750 = 516914617;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-5-Result2-7-6-0
+        /// 铁片的响声震开门旁暗格，一包预留给巡哨的物资滑了出来。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult2760 = 2013672146;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-5-Name3-7-7-0
+        /// 掀起兽皮门帘
+        /// </summary>
+        public const int LGMysticRealmChoiceName3770 = 97577136;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-5-Result3-7-8-0
+        /// 帘后的弹索突然收紧，你挣脱缠绕时消耗了大量体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult3780 = 1829643379;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-6-Title-8-1-0
+        /// 铁拳营寨
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle810 = 1712703672;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-6-Desc-8-2-0
+        /// 铁拳营寨的吊门只开一半，绞盘还在回转，灶下木匣又不断碰响。你先试门轴、查木匣，还是动绞盘？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc820 = 949921538;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-6-Name1-8-3-0
+        /// 拍打门轴铁环
+        /// </summary>
+        public const int LGMysticRealmChoiceName1830 = 976018218;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-6-Result1-8-4-0
+        /// 铁环打开门边传物格，你取出了里面封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult1840 = 427970797;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-6-Name2-8-5-0
+        /// 抽出灶下木匣
+        /// </summary>
+        public const int LGMysticRealmChoiceName2850 = 1305109853;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-6-Result2-8-6-0
+        /// 木匣牵开营寨隔帘，佣兵现身，需先赢下战斗，才能接受招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult2860 = 1676227398;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-6-Name3-8-7-0
+        /// 扳动吊门绞盘
+        /// </summary>
+        public const int LGMysticRealmChoiceName3870 = 92028332;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-6-Result3-8-8-0
+        /// 锈蚀齿轮骤然倒转，你被迫死死拉住绞盘，体力不断流失。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult3880 = 47383543;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-7-Title-9-1-0
+        /// 狂角营地
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle910 = 2073717612;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-7-Desc-9-2-0
+        /// 狂角营地的篝火已经熄灭，号角却仍在自行转动。牛皮帐篷被从内缝死，你会如何处理？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc920 = 110959524;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-7-Name1-9-3-0
+        /// 拨开营火灰烬
+        /// </summary>
+        public const int LGMysticRealmChoiceName1930 = 955310594;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-7-Result1-9-4-0
+        /// 灰下的火星骤然窜起，你急忙扑灭蔓延的火苗，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult1940 = 1529108309;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-7-Name2-9-5-0
+        /// 沿帐篷缝线敲击
+        /// </summary>
+        public const int LGMysticRealmChoiceName2950 = 316256997;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-7-Result2-9-6-0
+        /// 缝线内藏着薄木夹层，敲击后扣件松开，露出一批裹紧的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult2960 = 755810142;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-7-Name3-9-7-0
+        /// 把号角倒放石上
+        /// </summary>
+        public const int LGMysticRealmChoiceName3970 = 201128764;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-7-Result3-9-8-0
+        /// 角口撞响石板，引出巡营佣兵，需战斗获胜后才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult3980 = 1778397319;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-8-Title-10-1-0
+        /// 兽牙石堡
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle1010 = 542470405;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-8-Desc-10-2-0
+        /// 兽牙石堡的大门被石块封住，只剩小窗和墙脚窄缝能探入。窗边细绳还在晃动，你准备怎样查明堡内情况？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc1020 = 2037304545;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-8-Name1-10-3-0
+        /// 查看墙脚窄缝
+        /// </summary>
+        public const int LGMysticRealmChoiceName11030 = 750562799;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-8-Result1-10-4-0
+        /// 窄缝通向旧储藏间，你从倒塌的石架后取出了一包物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult11040 = 888574160;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-8-Name2-10-5-0
+        /// 朝堡内报出名号
+        /// </summary>
+        public const int LGMysticRealmChoiceName21050 = 2051892494;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-8-Result2-10-6-0
+        /// 堡内佣兵现身应答，坚持以战斗检验来客；获胜后才可以招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult21060 = 1350046733;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-8-Name3-10-7-0
+        /// 轻拉窗边细绳
+        /// </summary>
+        public const int LGMysticRealmChoiceName31070 = 1128538553;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-8-Result3-10-8-0
+        /// 细绳拴着窗外配重，拉动后重石撞破窗框，你勉强闪开，耗去不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult31080 = 88579482;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-9-Title-11-1-0
+        /// 旷野战痕
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle1110 = 367713943;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-9-Desc-11-2-0
+        /// 旷野战痕中的翻车挡住近路，车轮自行转动，底下铁链越绷越紧。你先查车板、拆轮，还是解开铁链？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc1120 = 123048229;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-9-Name1-11-3-0
+        /// 敲击战车侧板
+        /// </summary>
+        public const int LGMysticRealmChoiceName11130 = 306574385;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-9-Result1-11-4-0
+        /// 车后的佣兵误将你当成追兵，需赢下战斗后才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult11140 = 1410834894;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-9-Name2-11-5-0
+        /// 拆下转动的车轮
+        /// </summary>
+        public const int LGMysticRealmChoiceName21150 = 1990598472;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-9-Result2-11-6-0
+        /// 车轴内藏着封好的物资筒，取下车轮后正好露了出来。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult21160 = 630091123;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-9-Name3-11-7-0
+        /// 抽出车底铁链
+        /// </summary>
+        public const int LGMysticRealmChoiceName31170 = 87469059;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-9-Result3-11-8-0
+        /// 铁链松脱使车体倾覆，你拼力撑住车架才及时逃开。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult31180 = 982136168;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-10-Title-12-1-0
+        /// 旧战图腾
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle1210 = 1009796474;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-10-Desc-12-2-0
+        /// 旧战图腾倾斜着压住小径，刻痕和倒扣皮鼓却各指一边。你要先扶正图腾，还是用石子或鼓声辨认布置？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc1220 = 1892442796;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-10-Name1-12-3-0
+        /// 顺着刻痕摆放石子
+        /// </summary>
+        public const int LGMysticRealmChoiceName11230 = 402494568;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-10-Result1-12-4-0
+        /// 石子与刻痕吻合，图腾底座移开，露出先前封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult11240 = 648105147;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-10-Name2-12-5-0
+        /// 扶正倾斜图腾
+        /// </summary>
+        public const int LGMysticRealmChoiceName21250 = 1160351537;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-10-Result2-12-6-0
+        /// 地基里的弹石被图腾牵动，你连续闪避飞石，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult21260 = 83833190;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-10-Name3-12-7-0
+        /// 敲响残存皮鼓
+        /// </summary>
+        public const int LGMysticRealmChoiceName31270 = 1847897062;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-10-Result3-12-8-0
+        /// 鼓声平息了紊乱图腾纹，散出的暖意恢复了你的体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult31280 = 669356145;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-11-Title-13-1-0
+        /// 苍野战场
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle1310 = 125048700;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-11-Desc-13-2-0
+        /// 苍野战场的沙尘正逼近，路口悬盾挡住视线，盾影却始终不动。你要借影辨路，还是先拆动盾牌与绳结？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc1320 = 1597145416;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-11-Name1-13-3-0
+        /// 站到盾影正中
+        /// </summary>
+        public const int LGMysticRealmChoiceName11330 = 501949842;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-11-Result1-13-4-0
+        /// 盾影圈出了尚存的祝祷阵，踏入后，你的体力逐渐恢复。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult11340 = 1215720681;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-11-Name2-13-5-0
+        /// 翻转悬着的盾牌
+        /// </summary>
+        public const int LGMysticRealmChoiceName21350 = 1303468811;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-11-Result2-13-6-0
+        /// 盾背夹着防水皮袋，其中留有一批可用物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult21360 = 1206568212;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-11-Name3-13-7-0
+        /// 剪断枯枝间的绳子
+        /// </summary>
+        public const int LGMysticRealmChoiceName31370 = 1920199184;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-11-Result3-13-8-0
+        /// 绳子连着地下的翻板，你陷入松土，费了很大力气才爬出。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult31380 = 843158999;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-12-Title-14-1-0
+        /// 怒角哨塔
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle1410 = 2119618610;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-12-Desc-14-2-0
+        /// 怒角哨塔的警铃没有舌锤，塔下摆着一排倒扣的木桶，顶层有人影一闪而过。你如何接近？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc1420 = 1230031176;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-12-Name1-14-3-0
+        /// 依次翻开木桶
+        /// </summary>
+        public const int LGMysticRealmChoiceName11430 = 168120972;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-12-Result1-14-4-0
+        /// 桶后的佣兵不再隐藏，只有赢下战斗后，才可以尝试招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult11440 = 797985959;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-12-Name2-14-5-0
+        /// 用石子轻敲塔窗
+        /// </summary>
+        public const int LGMysticRealmChoiceName21450 = 1957023169;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-12-Result2-14-6-0
+        /// 窗边旧传物架被敲动，送下一袋保存完好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult21460 = 1128781382;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-12-Name3-14-7-0
+        /// 把断绳系回铃架
+        /// </summary>
+        public const int LGMysticRealmChoiceName31470 = 1579981570;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-12-Result3-14-8-0
+        /// 绳索重新绷紧时扯动了旧铃架，横梁迎面倒下，你翻滚避让，损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult31480 = 5455093;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-13-Title-15-1-0
+        /// 荒原军垒
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle1510 = 165665744;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-13-Desc-15-2-0
+        /// 荒原军垒的缺口是最近入口，脚印却绕向墙后，旗绳又一直垂进井沿。你会抄近路，还是先查两条线索？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc1520 = 691124676;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-13-Name1-15-3-0
+        /// 跳进围墙缺口
+        /// </summary>
+        public const int LGMysticRealmChoiceName11530 = 734259658;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-13-Result1-15-4-0
+        /// 缺口下是伪装的松沙坑，你挣扎攀爬，消耗了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult11540 = 2019691329;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-13-Name2-15-5-0
+        /// 将旗绳移离井沿
+        /// </summary>
+        public const int LGMysticRealmChoiceName21550 = 793733071;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-13-Result2-15-6-0
+        /// 旗绳拉开了井壁的小挡板，里面卡着一袋用油布密封的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult21560 = 537872088;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-13-Name3-15-7-0
+        /// 沿墙根绕向背面
+        /// </summary>
+        public const int LGMysticRealmChoiceName31570 = 851431848;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-13-Result3-15-8-0
+        /// 墙后的佣兵在旁戒备，只有先赢下战斗才能招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult31580 = 521504031;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-14-Title-16-1-0
+        /// 赤岩营火
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle1610 = 1904012890;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-14-Desc-16-2-0
+        /// 赤岩营火还留着余温，石圈外的三块红岩却冷得反常。天快黑了，你要追查哪处异常？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc1620 = 2060515236;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-14-Name1-16-3-0
+        /// 重新点燃石圈
+        /// </summary>
+        public const int LGMysticRealmChoiceName11630 = 797191648;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-14-Result1-16-4-0
+        /// 岩缝里的火油被引燃，你忙着截断火路，体力迅速消耗。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult11640 = 1641722419;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-14-Name2-16-5-0
+        /// 搬开最小的红岩
+        /// </summary>
+        public const int LGMysticRealmChoiceName21650 = 963475401;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-14-Result2-16-6-0
+        /// 石下压着撤营时遗落的包裹，你收起了里面的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult21660 = 1719111206;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-14-Name3-16-7-0
+        /// 对营火讲出暗号
+        /// </summary>
+        public const int LGMysticRealmChoiceName31670 = 1150775190;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-14-Result3-16-8-0
+        /// 一名佣兵从岩后现身，想与他谈招募，需先在战斗中获胜。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult31680 = 969964433;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-15-Title-17-1-0
+        /// 兽魂石碑
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle1710 = 554630956;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-15-Desc-17-2-0
+        /// 兽魂石碑挡住窄路，长影延向侧坡，碑后铃响与碑脚新土都像留下的记号。你选绕行，还是先动碑边布置？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc1720 = 1458242024;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-15-Name1-17-3-0
+        /// 挖开碑脚新土
+        /// </summary>
+        public const int LGMysticRealmChoiceName11730 = 577382770;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-15-Result1-17-4-0
+        /// 你碰松了压着的石层，碎石滑下，迫使你费力支撑并撤离。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult11740 = 2003958609;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-15-Name2-17-5-0
+        /// 顺着长影走过去
+        /// </summary>
+        public const int LGMysticRealmChoiceName21750 = 549079411;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-15-Result2-17-6-0
+        /// 长影指向一块浅埋石板，板下留着祭礼后收存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult21760 = 1099934684;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-15-Name3-17-7-0
+        /// 把铃铛移到碑前
+        /// </summary>
+        public const int LGMysticRealmChoiceName31770 = 1610706416;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-15-Result3-17-8-0
+        /// 清音让紊乱的碑纹安静下来，散出的力量恢复了你的体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult31780 = 1016573903;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-16-Title-18-1-0
+        /// 先祖石阵
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle1810 = 1598208450;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-16-Desc-18-2-0
+        /// 先祖石阵的圆石被搬到阵外，倒扣陶罐压着刻痕，反向标记又绕着石阵。你先循迹、翻罐，还是移回圆石？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc1820 = 772620312;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-16-Name1-18-3-0
+        /// 将圆石移回缺口
+        /// </summary>
+        public const int LGMysticRealmChoiceName11830 = 646186092;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-16-Result1-18-4-0
+        /// 圆石压下机关，石阵中喷出一圈碎砂，你护住面部退出，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult11840 = 1514757703;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-16-Name2-18-5-0
+        /// 按照反向标记行走
+        /// </summary>
+        public const int LGMysticRealmChoiceName21850 = 1981278425;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-16-Result2-18-6-0
+        /// 标记引你找到石阵外的藏袋，袋中物资仍然完好。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult21860 = 1858627622;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-16-Name3-18-7-0
+        /// 翻开阵中陶罐
+        /// </summary>
+        public const int LGMysticRealmChoiceName31870 = 1681849626;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-16-Result3-18-8-0
+        /// 罐底的警戒细线被牵动，佣兵现身，需战斗获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult31880 = 61789421;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-17-Title-19-1-0
+        /// 巨角圣地
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle1910 = 91269240;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-17-Desc-19-2-0
+        /// 巨角圣地的高台挡住下坡路，台后有呼喊，号角塞满泥沙，绳结却刚被重打。你先回应，还是拆查器物？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc1920 = 270649100;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-17-Name1-19-3-0
+        /// 清理巨角内壁
+        /// </summary>
+        public const int LGMysticRealmChoiceName11930 = 1088989530;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-17-Result1-19-4-0
+        /// 角内的滚石失去阻挡，你一边躲避一边后退，耗费了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult11940 = 754208297;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-17-Name2-19-5-0
+        /// 拆开新打的绳结
+        /// </summary>
+        public const int LGMysticRealmChoiceName21950 = 1042358911;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-17-Result2-19-6-0
+        /// 绳结固定着悬在台底的物资包，你将它稳稳拉了上来。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult21960 = 1471737096;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-17-Name3-19-7-0
+        /// 走向平台背后
+        /// </summary>
+        public const int LGMysticRealmChoiceName31970 = 2113676856;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-17-Result3-19-8-0
+        /// 平台后的佣兵正在警戒，需赢下眼前的战斗后才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult31980 = 279289975;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-18-Title-20-1-0
+        /// 灵角祭坛
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle2010 = 798415015;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-18-Desc-20-2-0
+        /// 灵角祭坛的石碟卡住下行台阶，底盘压着小铃，侧壁还有空响。你先转碟、抬底盘，还是从空响处探查？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc2020 = 1575122965;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-18-Name1-20-3-0
+        /// 轻叩祭坛侧壁
+        /// </summary>
+        public const int LGMysticRealmChoiceName12030 = 247690113;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-18-Result1-20-4-0
+        /// 侧洞里的佣兵被声音惊动，需战斗获胜后才能招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult12040 = 1072485722;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-18-Name2-20-5-0
+        /// 将石碟逆向转开
+        /// </summary>
+        public const int LGMysticRealmChoiceName22050 = 1777182376;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-18-Result2-20-6-0
+        /// 石碟逆转后抬起一角，底下的小仓中保存着可用的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult22060 = 706281831;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-18-Name3-20-7-0
+        /// 抬起压铃的底盘
+        /// </summary>
+        public const int LGMysticRealmChoiceName32070 = 402574175;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-18-Result3-20-8-0
+        /// 底盘牵起四周绊索，你挣脱时被迫耗费了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult32080 = 912189480;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-19-Title-21-1-0
+        /// 图腾古林
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle2110 = 775951873;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-19-Desc-21-2-0
+        /// 图腾古林的雾正吞没来路，兽纹指向林外，枝头布条却朝另一边，树洞又总对着你。你先相信哪条线索？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc2120 = 703937889;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-19-Name1-21-3-0
+        /// 沿兽纹转身行走
+        /// </summary>
+        public const int LGMysticRealmChoiceName12130 = 738917323;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-19-Result1-21-4-0
+        /// 兽纹引你走入地脉交汇处，清新气息逐渐恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult12140 = 1263399904;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-19-Name2-21-5-0
+        /// 伸手探入侧面树洞
+        /// </summary>
+        public const int LGMysticRealmChoiceName22150 = 28398922;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-19-Result2-21-6-0
+        /// 树洞深处塞着防潮包，里面的物资仍可以使用。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult22160 = 401586413;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-19-Name3-21-7-0
+        /// 解开枝头的布条
+        /// </summary>
+        public const int LGMysticRealmChoiceName32170 = 1249664825;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-19-Result3-21-8-0
+        /// 布条维系着一片倒伏枝架，突然落下的藤枝让你疲于挣脱。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult32180 = 1816492390;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-20-Title-22-1-0
+        /// 祖灵石碑
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle2210 = 843974008;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-20-Desc-22-2-0
+        /// 祖灵石碑旁的蜡印尚未凝固，石碑背面却覆着多年苔痕。有人改动过这里，你会如何追查？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc2220 = 133871048;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-20-Name1-22-3-0
+        /// 依照苔痕描出圆环
+        /// </summary>
+        public const int LGMysticRealmChoiceName12230 = 785946222;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-20-Result1-22-4-0
+        /// 描出的圆环接通了残破符阵，冲击将你掀离碑前，损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult12240 = 21824697;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-20-Name2-22-5-0
+        /// 揭开尚软的蜡印
+        /// </summary>
+        public const int LGMysticRealmChoiceName22250 = 1787399431;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-20-Result2-22-6-0
+        /// 蜡印遮住一格暗槽，你从中取出了一份封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult22260 = 19361716;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-20-Name3-22-7-0
+        /// 绕到石碑背面
+        /// </summary>
+        public const int LGMysticRealmChoiceName32270 = 534081552;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-20-Result3-22-8-0
+        /// 一名佣兵正守在碑后，他要求先赢下战斗，再决定招募之事。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult32280 = 429844771;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-21-Title-23-1-0
+        /// 青藤圣环
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle2310 = 237983754;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-21-Desc-23-2-0
+        /// 青藤圣环正在合拢，悬石与铜铃都牵着藤蔓。你要借器物试着松开环口，还是直接剪断最粗的青藤？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc2320 = 1564450204;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-21-Name1-23-3-0
+        /// 将石片转向月光
+        /// </summary>
+        public const int LGMysticRealmChoiceName12330 = 1185550840;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-21-Result1-23-4-0
+        /// 石片把月色导入藤环，柔和的气息缓解了你的疲劳。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult12340 = 1802378887;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-21-Name2-23-5-0
+        /// 摇动外圈铜铃
+        /// </summary>
+        public const int LGMysticRealmChoiceName22350 = 93927185;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-21-Result2-23-6-0
+        /// 铜铃震落藤叶，露出外圈石柱上的藏物孔，里面存着一小包物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult22360 = 1609480570;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-21-Name3-23-7-0
+        /// 剪断最粗的青藤
+        /// </summary>
+        public const int LGMysticRealmChoiceName32370 = 1303931298;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-21-Result3-23-8-0
+        /// 青藤骤然回弹，整片枝条向你卷来，挣脱它们耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult32380 = 1144250353;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-22-Title-24-1-0
+        /// 迁徙古道
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle2410 = 1772909008;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-22-Desc-24-2-0
+        /// 迁徙古道的车辙在泥地里分叉，一只行囊挂在树梢，路旁的石标却朝着相反方向。你如何判断？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc2420 = 1306319616;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-22-Name1-24-3-0
+        /// 用长枝拨下行囊
+        /// </summary>
+        public const int LGMysticRealmChoiceName12430 = 710145034;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-22-Result1-24-4-0
+        /// 行囊落地惊动了路边佣兵，需先赢下战斗，才能尝试招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult12440 = 1507373453;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-22-Name2-24-5-0
+        /// 沿反向石标绕行
+        /// </summary>
+        public const int LGMysticRealmChoiceName22450 = 1733662655;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-22-Result2-24-6-0
+        /// 石标背后藏着未运走的物资包，你将其从草丛中取出。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult22460 = 877527692;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-22-Name3-24-7-0
+        /// 踏上最新的车辙
+        /// </summary>
+        public const int LGMysticRealmChoiceName32470 = 1860714308;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-22-Result3-24-8-0
+        /// 新车辙通往软泥洼，你费力推开陷住双腿的淤泥才得以离开。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult32480 = 393897007;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-23-Title-25-1-0
+        /// 大地祈坛
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle2510 = 2125073950;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-23-Desc-25-2-0
+        /// 大地祈坛的石钵震得台阶落砂，细沙汇进石缝，旧水池却没有动静。你先查台阶、疏沙，还是修整水池？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc2520 = 1055724892;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-23-Name1-25-3-0
+        /// 修复坛边水池
+        /// </summary>
+        public const int LGMysticRealmChoiceName12530 = 1573085512;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-23-Result1-25-4-0
+        /// 池壁原是泄压口，堵上后气浪掀起石钵，闪避耗去了你的体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult12540 = 1918744071;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-23-Name2-25-5-0
+        /// 把细沙扫入石缝
+        /// </summary>
+        public const int LGMysticRealmChoiceName22550 = 2011870925;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-23-Result2-25-6-0
+        /// 细沙滑入石缝，卡住的底板随之弹开，你找到了封在坛下的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult22560 = 243908758;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-23-Name3-25-7-0
+        /// 敲击回声最响的台阶
+        /// </summary>
+        public const int LGMysticRealmChoiceName32570 = 1569976818;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-23-Result3-25-8-0
+        /// 暗阶后的佣兵推门而出，需战斗获胜后才能招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult32580 = 502010865;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-24-Title-26-1-0
+        /// 古木祭场
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle2610 = 1557397472;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-24-Desc-26-2-0
+        /// 古木祭场的树根封住直路，石桌压着银线，脚印绕向树后新熄的火堆。你先挪桌、拉线，还是循迹绕行？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc2620 = 639707656;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-24-Name1-26-3-0
+        /// 跟着脚印绕树
+        /// </summary>
+        public const int LGMysticRealmChoiceName12630 = 1358392374;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-24-Result1-26-4-0
+        /// 树后的佣兵举起武器试探你，需赢下战斗后才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult12640 = 1733362017;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-24-Name2-26-5-0
+        /// 把石桌移开半步
+        /// </summary>
+        public const int LGMysticRealmChoiceName22650 = 1932902215;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-24-Result2-26-6-0
+        /// 石桌下的暗柜露了出来，你取得了封存在里面的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult22660 = 1120315548;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-24-Name3-26-7-0
+        /// 拉出桌下银线
+        /// </summary>
+        public const int LGMysticRealmChoiceName32670 = 1148754800;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-24-Result3-26-8-0
+        /// 银线牵动桌脚暗弩，你急忙侧身避开连射的短箭，耗去不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult32680 = 858782227;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-25-Title-27-1-0
+        /// 荒野牧场
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle2710 = 1101685514;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-25-Desc-27-2-0
+        /// 荒野牧场的栅栏被顶开，空棚铃绳仍在晃，石磨下又有敲击。你先确认棚内情况，还是检查磨底和铃绳？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc2720 = 2062677972;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-25-Name1-27-3-0
+        /// 检查石磨底部
+        /// </summary>
+        public const int LGMysticRealmChoiceName12730 = 370670736;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-25-Result1-27-4-0
+        /// 石磨压住了牧人封存的物资包，你将包裹取了出来。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult12740 = 777260039;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-25-Name2-27-5-0
+        /// 牵动棚外铃绳
+        /// </summary>
+        public const int LGMysticRealmChoiceName22750 = 1974603753;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-25-Result2-27-6-0
+        /// 铃绳牵倒了松脱的栅栏，你为躲开围压消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult22760 = 2021648658;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-25-Name3-27-7-0
+        /// 朝空棚喊一声
+        /// </summary>
+        public const int LGMysticRealmChoiceName32770 = 1671878906;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-25-Result3-27-8-0
+        /// 棚内佣兵走出与你对峙，招募他需要先赢下这场战斗。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult32780 = 570097105;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-26-Title-28-1-0
+        /// 月泉圣地
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle2810 = 1001953400;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-26-Desc-28-2-0
+        /// 月泉圣地的水面没有倒影，岸边的石镜却映出另一片天空。夜色正浓，你决定怎样辨别虚实？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc2820 = 1770039136;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-26-Name1-28-3-0
+        /// 将石镜翻向地面
+        /// </summary>
+        public const int LGMysticRealmChoiceName12830 = 1928197018;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-26-Result1-28-4-0
+        /// 镜光照亮被遮住的泉纹，舒缓的力量让你恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult12840 = 890567229;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-26-Name2-28-5-0
+        /// 走到石镜背后
+        /// </summary>
+        public const int LGMysticRealmChoiceName22850 = 1922705167;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-26-Result2-28-6-0
+        /// 石镜背面刻着一处暗扣，按开后，镜座里露出密封的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult22860 = 225196372;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-26-Name3-28-7-0
+        /// 修复月泉出水口
+        /// </summary>
+        public const int LGMysticRealmChoiceName32870 = 711495676;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-26-Result3-28-8-0
+        /// 出口下是破裂的寒流阵，触动后冷雾翻涌，你费力挣脱才离开。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult32880 = 842691431;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-27-Title-29-1-0
+        /// 风语古树
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle2910 = 1589521350;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-27-Desc-29-2-0
+        /// 风语古树的根土隆起挡路，空枝反复敲打树干，枝叶又逆风摆动。你先查枝与树声，还是扒开根土？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc2920 = 1957564084;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-27-Name1-29-3-0
+        /// 拆开敲击的空枝
+        /// </summary>
+        public const int LGMysticRealmChoiceName12930 = 1068327840;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-27-Result1-29-4-0
+        /// 空枝里藏着密封的旅行物资，你取下了其中的包裹。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult12940 = 462672807;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-27-Name2-29-5-0
+        /// 扒开颤动的根土
+        /// </summary>
+        public const int LGMysticRealmChoiceName22950 = 1113087725;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-27-Result2-29-6-0
+        /// 交错树根突然收拢，你拼力抽身，耗去了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult22960 = 1035666902;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-27-Name3-29-7-0
+        /// 贴近树干低声应答
+        /// </summary>
+        public const int LGMysticRealmChoiceName32970 = 942347082;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-27-Result3-29-8-0
+        /// 你的声音与树腔回响相合，送来的清风恢复了你的体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult32980 = 676447441;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-28-Title-30-1-0
+        /// 绿藤谷地
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle3010 = 1412001691;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-28-Desc-30-2-0
+        /// 绿藤谷地的藤桥垂下半截，桥板留着新记号，下面石滩另有响声。你要搭回藤桥，还是沿桥板与石滩探路？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc3020 = 2114588523;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-28-Name1-30-3-0
+        /// 将垂下的藤桥搭回
+        /// </summary>
+        public const int LGMysticRealmChoiceName13030 = 2001502921;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-28-Result1-30-4-0
+        /// 藤桥受力时断开，桥端猛然回甩，你抓住岸边藤根才站稳，损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult13040 = 873516546;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-28-Name2-30-5-0
+        /// 翻转带记号的桥板
+        /// </summary>
+        public const int LGMysticRealmChoiceName23050 = 334777152;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-28-Result2-30-6-0
+        /// 桥板背后绑着防水物资袋，你解下了里面的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult23060 = 1792473791;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-28-Name3-30-7-0
+        /// 沿石滩向声源靠近
+        /// </summary>
+        public const int LGMysticRealmChoiceName33070 = 70913183;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-28-Result3-30-8-0
+        /// 石后佣兵在旁戒备，需在战斗中获胜后才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult33080 = 1547233464;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-29-Title-31-1-0
+        /// 自然石环
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle3110 = 712666749;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-29-Desc-31-2-0
+        /// 自然石环旁的岔路被落叶遮住，木杖和松动石牌各朝一边。你先查看两件路标，还是按异色落叶辨认去向？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc3120 = 1616241235;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-29-Name1-31-3-0
+        /// 拿起环心木杖
+        /// </summary>
+        public const int LGMysticRealmChoiceName13130 = 1324912819;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-29-Result1-31-4-0
+        /// 持杖守候的佣兵从石后走出，战斗获胜后才可招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult13140 = 922305544;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-29-Name2-31-5-0
+        /// 把异色落叶铺成一线
+        /// </summary>
+        public const int LGMysticRealmChoiceName23150 = 1475428546;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-29-Result2-31-6-0
+        /// 叶片排成的线指向环外土穴，拨开浮土后，你取出埋藏的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult23160 = 378854117;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-29-Name3-31-7-0
+        /// 推开松动石牌
+        /// </summary>
+        public const int LGMysticRealmChoiceName33170 = 1150564809;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-29-Result3-31-8-0
+        /// 石牌后的压石失去支撑，你用力闪开滚落碎石，体力有所消耗。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult33180 = 392941702;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-30-Title-32-1-0
+        /// 星叶林坡
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle3210 = 914116682;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-30-Desc-32-2-0
+        /// 星叶林坡的叶光不断变换，一条布带挂在高枝，坡顶和坡下都出现了相同的足印。你决定先往哪里？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc3220 = 1516093580;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-30-Name1-32-3-0
+        /// 踩住最亮的叶片
+        /// </summary>
+        public const int LGMysticRealmChoiceName13230 = 1655833604;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-30-Result1-32-4-0
+        /// 发亮叶片盖着滑动根网，你跌入坡沟，攀回道路耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult13240 = 1436459343;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-30-Name2-32-5-0
+        /// 勾下枝头布带
+        /// </summary>
+        public const int LGMysticRealmChoiceName23250 = 2021836101;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-30-Result2-32-6-0
+        /// 布带连着警戒铃，坡后佣兵现身，需战斗获胜后才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult23260 = 925561018;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-30-Name3-32-7-0
+        /// 沿足印折向坡下
+        /// </summary>
+        public const int LGMysticRealmChoiceName33270 = 417960930;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-30-Result3-32-8-0
+        /// 坡下的空营地留着封好的物资，你整理后将其收起。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult33280 = 522796853;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-31-Title-33-1-0
+        /// 铜齿车间
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle3310 = 883821124;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-31-Desc-33-2-0
+        /// 铜齿车间的停机仍在倒数，两个转盘互相咬住，侧门传来咳嗽。你先查门后，还是改动转盘与计时器？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc3320 = 316569860;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-31-Name1-33-3-0
+        /// 拉开计时器外壳
+        /// </summary>
+        public const int LGMysticRealmChoiceName13330 = 564138742;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-31-Result1-33-4-0
+        /// 壳内的发条骤然弹开，你忙着压住失控机械，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult13340 = 1470680117;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-31-Name2-33-5-0
+        /// 沿咳嗽声推开侧门
+        /// </summary>
+        public const int LGMysticRealmChoiceName23350 = 1971558391;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-31-Result2-33-6-0
+        /// 侧门后的旧风箱发出像咳嗽的杂音，风箱旁整齐放着一批物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult23360 = 593561680;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-31-Name3-33-7-0
+        /// 将小转盘拨回原位
+        /// </summary>
+        public const int LGMysticRealmChoiceName33370 = 999935796;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-31-Result3-33-8-0
+        /// 转盘接通通风装置，舒适的暖气让你恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult33380 = 302018435;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-32-Title-34-1-0
+        /// 蒸汽商路
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle3410 = 497000362;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-32-Desc-34-2-0
+        /// 蒸汽商路的吊闸堵住路面，路边信号杆指向岔口，地下管道还在低声鸣响。你打算如何通行？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc3420 = 365158240;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-32-Name1-34-3-0
+        /// 按回松脱的管道栓
+        /// </summary>
+        public const int LGMysticRealmChoiceName13430 = 1962495824;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-32-Result1-34-4-0
+        /// 管道栓卡进错误的位置，滚烫蒸汽迎面喷出，你匆忙撤开，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult13440 = 1817781763;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-32-Name2-34-5-0
+        /// 检查信号杆底座
+        /// </summary>
+        public const int LGMysticRealmChoiceName23450 = 650191085;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-32-Result2-34-6-0
+        /// 底座暗格里放着商队遗留的物资，你将它们取出。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult23460 = 177764594;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-32-Name3-34-7-0
+        /// 绕过吊闸进入岔口
+        /// </summary>
+        public const int LGMysticRealmChoiceName33470 = 189211414;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-32-Result3-34-8-0
+        /// 岔口的护路佣兵现身示意，需战斗获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult33480 = 122509841;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-33-Title-35-1-0
+        /// 齿轮仓库
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle3510 = 1136723872;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-33-Desc-35-2-0
+        /// 齿轮仓库的货架自行滑动，门边留着半枚手印，一只铁轮卡在轨道中央。你准备先查哪处？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc3520 = 1841324264;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-33-Name1-35-3-0
+        /// 转动轨道中央铁轮
+        /// </summary>
+        public const int LGMysticRealmChoiceName13530 = 1104587350;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-33-Result1-35-4-0
+        /// 轨道移开了值守隔板，佣兵现身，需先赢下战斗，才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult13540 = 1344763093;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-33-Name2-35-5-0
+        /// 跨过滑动货架
+        /// </summary>
+        public const int LGMysticRealmChoiceName23550 = 965701971;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-33-Result2-35-6-0
+        /// 你的落脚使轨道反向滑移，躲避倾倒的货架消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult23560 = 1050941596;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-33-Name3-35-7-0
+        /// 对着货架报数
+        /// </summary>
+        public const int LGMysticRealmChoiceName33570 = 1333594692;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-33-Result3-35-8-0
+        /// 旧仓储装置按报数打开暗柜，你取到了其中的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult33580 = 1125615667;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-34-Title-36-1-0
+        /// 爆破工坊
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle3610 = 575211634;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-34-Desc-36-2-0
+        /// 爆破工坊里引线通向三个方向，桌上的砂漏即将流尽，门框内却夹着一只皮手套。你如何处置？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc3620 = 377092316;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-34-Name1-36-3-0
+        /// 剪断桌边短引线
+        /// </summary>
+        public const int LGMysticRealmChoiceName13630 = 1287034764;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-34-Result1-36-4-0
+        /// 短引线连着压缩气筒，剪断后气浪猛冲，闪避耗去了你的体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult13640 = 463751175;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-34-Name2-36-5-0
+        /// 将砂漏横放桌上
+        /// </summary>
+        public const int LGMysticRealmChoiceName23650 = 1731052269;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-34-Result2-36-6-0
+        /// 砂漏横放后压住桌面暗扣，抽屉悄然开启，里面装着工坊留存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult23660 = 651796618;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-34-Name3-36-7-0
+        /// 拽出门框手套
+        /// </summary>
+        public const int LGMysticRealmChoiceName33670 = 1858180594;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-34-Result3-36-8-0
+        /// 手套引出了守在侧室的佣兵，战斗获胜后，才可招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult33680 = 1462489125;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-35-Title-37-1-0
+        /// 火花实验室
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle3710 = 559975372;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-35-Desc-37-2-0
+        /// 火花实验室的玻璃罐开始互相放电，铜线却断在墙边，纸风车仍转个不停。你先动外侧器物，还是揭罐查看？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc3720 = 1648583572;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-35-Name1-37-3-0
+        /// 揭开最亮的玻璃罐
+        /// </summary>
+        public const int LGMysticRealmChoiceName13730 = 588607206;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-35-Result1-37-4-0
+        /// 罐中的火花失去约束，你忙着扑灭四散电火，体力被不断消耗。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult13740 = 1354824493;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-35-Name2-37-5-0
+        /// 拆下转动的纸风车
+        /// </summary>
+        public const int LGMysticRealmChoiceName23750 = 2008826687;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-35-Result2-37-6-0
+        /// 风车轴中封着一小包实验物资，你取下了仍可使用的部分。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult23760 = 2040567944;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-35-Name3-37-7-0
+        /// 把断开的铜线搭回
+        /// </summary>
+        public const int LGMysticRealmChoiceName33770 = 2714724;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-35-Result3-37-8-0
+        /// 稳定下来的能量沿导线流过，柔和的暖意使你恢复体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult33780 = 1434763467;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-36-Title-38-1-0
+        /// 废弃车厂
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle3810 = 626474850;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-36-Desc-38-2-0
+        /// 废弃车厂的空车堵着岔口，车厢里有敲击，车底与车顶的划痕方向相反。你先听声，还是按划痕检查车体？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc3820 = 475858024;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-36-Name1-38-3-0
+        /// 掀开车厢帆布
+        /// </summary>
+        public const int LGMysticRealmChoiceName13830 = 553109056;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-36-Result1-38-4-0
+        /// 帆布下的佣兵以武器试探来客，需战斗获胜后才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult13840 = 226312691;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-36-Name2-38-5-0
+        /// 顺着车底划痕摸索
+        /// </summary>
+        public const int LGMysticRealmChoiceName23850 = 1598196885;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-36-Result2-38-6-0
+        /// 你找到了嵌在车底的暗匣，里面的物资还没有受损。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult23860 = 2017777410;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-36-Name3-38-7-0
+        /// 推动车顶的活板
+        /// </summary>
+        public const int LGMysticRealmChoiceName33870 = 125125454;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-36-Result3-38-8-0
+        /// 活板下的弹簧突然断裂，整块车顶向内塌落，你撑身逃开，损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult33880 = 1652396905;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-37-Title-39-1-0
+        /// 锈铁码头
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle3910 = 42224144;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-37-Desc-39-2-0
+        /// 锈铁码头的缆绳绷得笔直，空吊钩却在向岸上摆动。潮声盖过木桩后的细响，你如何靠近？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc3920 = 900958928;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-37-Name1-39-3-0
+        /// 踩上绷紧的缆绳
+        /// </summary>
+        public const int LGMysticRealmChoiceName13930 = 461278774;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-37-Result1-39-4-0
+        /// 锈蚀缆扣忽然崩开，你为稳住身形连续攀抓，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult13940 = 1719838285;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-37-Name2-39-5-0
+        /// 顺势转动空吊钩
+        /// </summary>
+        public const int LGMysticRealmChoiceName23950 = 1971747091;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-37-Result2-39-6-0
+        /// 吊钩撞响码头警钟，引来佣兵，需战斗获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult23960 = 1926512636;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-37-Name3-39-7-0
+        /// 敲打最外侧木桩
+        /// </summary>
+        public const int LGMysticRealmChoiceName33970 = 405738548;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-37-Result3-39-8-0
+        /// 外侧木桩的空心夹层被敲松，里面塞着一卷防潮物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult33980 = 192695435;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-38-Title-40-1-0
+        /// 机械残站
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle4010 = 613906059;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-38-Desc-40-2-0
+        /// 机械残站的闸门卡住去路，票箱还在滴答作响，导轨一直伸进暗处。你先查箱、循轨，还是直接扳开闸门？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc4020 = 1391333737;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-38-Name1-40-3-0
+        /// 抽出票箱内胆
+        /// </summary>
+        public const int LGMysticRealmChoiceName14030 = 1481177993;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-38-Result1-40-4-0
+        /// 内胆夹层装着站务留下的物资，你将它们完整取出。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult14040 = 1240372186;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-38-Name2-40-5-0
+        /// 沿导轨敲出节奏
+        /// </summary>
+        public const int LGMysticRealmChoiceName24050 = 1153362096;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-38-Result2-40-6-0
+        /// 暗处巡守的佣兵循声出现，需战斗获胜后才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult24060 = 1106283207;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-38-Name3-40-7-0
+        /// 扳开闸门锁扣
+        /// </summary>
+        public const int LGMysticRealmChoiceName34070 = 1500044039;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-38-Result3-40-8-0
+        /// 锁扣弹开后闸门突然落下，你拼力钻出，消耗了大量体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult34080 = 971154408;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-39-Title-41-1-0
+        /// 奇巧工棚
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle4110 = 484411797;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-39-Desc-41-2-0
+        /// 奇巧工棚的门轴缠着细线，木鸟只有一只逆风摆动，棚后还有脚步。你先找人问清，还是动木鸟与门线？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc4120 = 1579534993;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-39-Name1-41-3-0
+        /// 绕到工棚后侧
+        /// </summary>
+        public const int LGMysticRealmChoiceName14130 = 1138803931;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-39-Result1-41-4-0
+        /// 工棚背后藏着装卸小门，门后的箱架上还有尚未搬走的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult14140 = 1011768744;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-39-Name2-41-5-0
+        /// 解开门轴细线
+        /// </summary>
+        public const int LGMysticRealmChoiceName24150 = 1508376602;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-39-Result2-41-6-0
+        /// 细线扯动了成排弹簧，接连弹出的木杆让你疲于躲避。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult24160 = 899868053;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-39-Name3-41-7-0
+        /// 调转逆摆木鸟
+        /// </summary>
+        public const int LGMysticRealmChoiceName34170 = 626082233;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-39-Result3-41-8-0
+        /// 木鸟牵动清风装置，凉爽气流驱散了你的疲惫，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult34180 = 2069808686;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-40-Title-42-1-0
+        /// 蒸汽驿站
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle4210 = 1537929092;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-40-Desc-42-2-0
+        /// 蒸汽驿站的时钟停在半刻，柜台铜牌仍然温热，门外的车铃却一直响着。你如何查明这里的变化？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc4220 = 990730176;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-40-Name1-42-3-0
+        /// 翻开柜台铜牌
+        /// </summary>
+        public const int LGMysticRealmChoiceName14230 = 406513334;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-40-Result1-42-4-0
+        /// 铜牌响动引出后屋佣兵，需先赢下战斗，才能接受招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult14240 = 604749897;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-40-Name2-42-5-0
+        /// 到门外按住车铃
+        /// </summary>
+        public const int LGMysticRealmChoiceName24250 = 1807824751;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-40-Result2-42-6-0
+        /// 铃架下的活动格松开，你找到了里面封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult24260 = 1279458116;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-40-Name3-42-7-0
+        /// 将时钟拨过半刻
+        /// </summary>
+        public const int LGMysticRealmChoiceName34270 = 894179240;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-40-Result3-42-8-0
+        /// 时钟带动了失修的报时锤，碎铜和木屑迎头落下，你躲避时损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult34280 = 1536874307;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-41-Title-43-1-0
+        /// 齿轮矿场
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle4310 = 694725158;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-41-Desc-43-2-0
+        /// 齿轮矿场的升降笼卡在半空，井口踏板还在下沉，栏杆上却系着新布条。你先循布条喊话，还是查笼与踏板？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc4320 = 107341944;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-41-Name1-43-3-0
+        /// 顺着布条向井内喊话
+        /// </summary>
+        public const int LGMysticRealmChoiceName14330 = 1939960568;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-41-Result1-43-4-0
+        /// 井边的佣兵应声而出，只有在战斗中获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult14340 = 1954581583;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-41-Name2-43-5-0
+        /// 打开升降笼侧扣
+        /// </summary>
+        public const int LGMysticRealmChoiceName24350 = 1998734257;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-41-Result2-43-6-0
+        /// 侧扣松开了底部夹层，露出工人封存的一包物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult24360 = 879631810;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-41-Name3-43-7-0
+        /// 压下井口踏板
+        /// </summary>
+        public const int LGMysticRealmChoiceName34370 = 19778914;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-41-Result3-43-8-0
+        /// 踏板带动错位齿轮，你被拉向井沿，奋力挣脱才得以离开。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult34380 = 857821865;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-42-Title-44-1-0
+        /// 火油工坊
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle4410 = 1379499252;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-42-Desc-44-2-0
+        /// 火油工坊的油面映着陌生人影，壁炉却早已熄灭，屋角的一排阀门仍在轻颤。你如何判断异常来源？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc4420 = 435189736;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-42-Name1-44-3-0
+        /// 站到人影映照的位置
+        /// </summary>
+        public const int LGMysticRealmChoiceName14430 = 1615796050;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-42-Result1-44-4-0
+        /// 那道人影原来是挂在墙上的旧围裙，脚边暗格里藏着一批工坊物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult14440 = 723904285;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-42-Name2-44-5-0
+        /// 按顺序拧回阀门
+        /// </summary>
+        public const int LGMysticRealmChoiceName24450 = 1311599015;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-42-Result2-44-6-0
+        /// 阀门声引来巡查佣兵，只有战斗获胜后，才可向他发出招募邀请。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult24460 = 1919163164;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-42-Name3-44-7-0
+        /// 重新点亮旧壁炉
+        /// </summary>
+        public const int LGMysticRealmChoiceName34470 = 2135037196;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-42-Result3-44-8-0
+        /// 暗管内的积油突然窜燃，你急忙截断火势，消耗了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult34480 = 294323711;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-43-Title-45-1-0
+        /// 机械仓房
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle4510 = 1269244610;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-43-Desc-45-2-0
+        /// 机械仓房的推车挤住通道，地面箭头却指向封墙，轮间还夹着铜哨。你先移车，还是借箭头与铜哨试探？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc4520 = 1392268576;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-43-Name1-45-3-0
+        /// 对着铜哨轻吹一口气
+        /// </summary>
+        public const int LGMysticRealmChoiceName14530 = 1019244712;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-43-Result1-45-4-0
+        /// 哨音唤醒了墙内的调息装置，舒缓气流使你恢复体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult14540 = 435746863;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-43-Name2-45-5-0
+        /// 移开最窄的推车
+        /// </summary>
+        public const int LGMysticRealmChoiceName24550 = 1791922093;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-43-Result2-45-6-0
+        /// 车底压着密封物资袋，移开车架后，你把它取了出来。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult24560 = 487007774;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-43-Name3-45-7-0
+        /// 沿箭头推压墙面
+        /// </summary>
+        public const int LGMysticRealmChoiceName34570 = 2096883074;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-43-Result3-45-8-0
+        /// 假墙后的重锤骤然落下，你连续闪身避开，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult34580 = 46213497;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-44-Title-46-1-0
+        /// 废铁营地
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle4610 = 1981529236;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-44-Desc-46-2-0
+        /// 废铁营地的铁堆围住空凳，通道只留一个缺口，凳下铁板连着帐后细绳。你先查凳与帐，还是接上铁圈？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc4620 = 435852928;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-44-Name1-46-3-0
+        /// 在空凳旁敲击铁片
+        /// </summary>
+        public const int LGMysticRealmChoiceName14630 = 2125450766;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-44-Result1-46-4-0
+        /// 帐后的佣兵循声露面，想招募他，须先赢下这场战斗。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult14640 = 361018993;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-44-Name2-46-5-0
+        /// 把圆圈缺口接上
+        /// </summary>
+        public const int LGMysticRealmChoiceName24650 = 1329777983;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-44-Result2-46-6-0
+        /// 圆圈接合后启动了废弃磁轮，周围铁片骤然飞起，你避开锋刃，耗去不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult24660 = 790602348;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-44-Name3-46-7-0
+        /// 翻开凳脚下的铁板
+        /// </summary>
+        public const int LGMysticRealmChoiceName34670 = 238486600;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-44-Result3-46-8-0
+        /// 铁板盖住了防潮物资箱，你将里面的物资收好。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult34680 = 774890083;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-45-Title-47-1-0
+        /// 蒸汽车库
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle4710 = 1954371294;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-45-Desc-47-2-0
+        /// 蒸汽车库的车门被吊在梁上，轮轴还在发颤，检修沟里有敲击。你要先回敲试探，还是动梁结与轮轴？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc4720 = 152466168;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-45-Name1-47-3-0
+        /// 拨动发颤的轮轴
+        /// </summary>
+        public const int LGMysticRealmChoiceName14730 = 1436351568;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-45-Result1-47-4-0
+        /// 轮轴突然转动，带起松散链条，你为脱身消耗了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult14740 = 1567148703;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-45-Name2-47-5-0
+        /// 沿检修沟回敲两声
+        /// </summary>
+        public const int LGMysticRealmChoiceName24750 = 732875625;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-45-Result2-47-6-0
+        /// 回敲的振动使检修沟侧板松脱，板后露出一箱备用物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult24760 = 1669744970;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-45-Name3-47-7-0
+        /// 卸下横梁上的结扣
+        /// </summary>
+        public const int LGMysticRealmChoiceName34770 = 746946954;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-45-Result3-47-8-0
+        /// 结扣松开了被挡的散热板，适温蒸汽缓解了疲劳，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult34780 = 73524905;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-46-Title-48-1-0
+        /// 熔炉余火
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle4810 = 128989332;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-46-Desc-48-2-0
+        /// 熔炉余火映出两扇紧闭炉门，冷铁卡在炉钳间，灰里又留着新字。你先抽铁、叩墙，还是拨开积灰？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc4820 = 1816652696;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-46-Name1-48-3-0
+        /// 拨开炉底积灰
+        /// </summary>
+        public const int LGMysticRealmChoiceName14830 = 1900055234;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-46-Result1-48-4-0
+        /// 积灰下的余火猛然回窜，你忙着躲避并压住火势，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult14840 = 1308502797;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-46-Name2-48-5-0
+        /// 抽出夹着的冷铁
+        /// </summary>
+        public const int LGMysticRealmChoiceName24850 = 596140343;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-46-Result2-48-6-0
+        /// 冷铁带出了炉侧暗匣，你找到了其中封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult24860 = 99300260;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-46-Name3-48-7-0
+        /// 轻敲写字的墙面
+        /// </summary>
+        public const int LGMysticRealmChoiceName34870 = 1510964980;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-46-Result3-48-8-0
+        /// 墙后佣兵推门现身，只有赢下战斗后才接受招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult34880 = 383747239;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-47-Title-49-1-0
+        /// 铁锤工坊
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle4910 = 1263685730;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-47-Desc-49-2-0
+        /// 铁锤工坊的锤架悬着不落，地面凹槽被铁屑填满，墙角的护臂却在轻轻晃动。你决定先动哪处？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc4920 = 2101170656;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-47-Name1-49-3-0
+        /// 扫开地上铁屑
+        /// </summary>
+        public const int LGMysticRealmChoiceName14930 = 3987776;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-47-Result1-49-4-0
+        /// 铁屑遮着通往侧间的石阶，佣兵现身，需战斗获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult14940 = 1867785295;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-47-Name2-49-5-0
+        /// 拿起墙角护臂
+        /// </summary>
+        public const int LGMysticRealmChoiceName24950 = 1045885549;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-47-Result2-49-6-0
+        /// 护臂下面压着一张领料单，按单上的标记，你从墙角取到了留存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult24960 = 36675422;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-47-Name3-49-7-0
+        /// 松开悬锤固定销
+        /// </summary>
+        public const int LGMysticRealmChoiceName34970 = 1561164970;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-47-Result3-49-8-0
+        /// 锤架骤然下坠，你用尽力气躲开冲击，体力受到了消耗。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult34980 = 593381993;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-48-Title-50-1-0
+        /// 深岩矿坑
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle5010 = 195639943;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-48-Desc-50-2-0
+        /// 深岩矿坑的车轨在岔口中断，敲击声不断换位，岩缝却一直透光。你要跟着声音走，还是先查车斗和岩缝？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc5020 = 1965353155;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-48-Name1-50-3-0
+        /// 将岩缝前的铁片挪开
+        /// </summary>
+        public const int LGMysticRealmChoiceName15030 = 1816885265;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-48-Result1-50-4-0
+        /// 铁片一移开，失去支撑的岩块接连滚落，你贴着岩壁脱身，损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult15040 = 760987954;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-48-Name2-50-5-0
+        /// 循着敲击进入支洞
+        /// </summary>
+        public const int LGMysticRealmChoiceName25050 = 887496296;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-48-Result2-50-6-0
+        /// 支洞中的佣兵举灯现身戒备，赢下战斗后，才可尝试招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult25060 = 40083503;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-48-Name3-50-7-0
+        /// 翻查断轨旁的车斗
+        /// </summary>
+        public const int LGMysticRealmChoiceName35070 = 217718519;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-48-Result3-50-8-0
+        /// 车斗夹板里留有防潮物资，你从碎石间把它们取出。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult35080 = 652529336;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-49-Title-51-1-0
+        /// 山岩堡垒
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle5110 = 1116503513;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-49-Desc-51-2-0
+        /// 山岩堡垒的正门被新砌矮墙挡住，墙后有铁靴声，门缝卡着木楔。你会翻墙试探，还是从门边寻找突破？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc5120 = 1269758159;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-49-Name1-51-3-0
+        /// 沿石门边缘攀爬
+        /// </summary>
+        public const int LGMysticRealmChoiceName15130 = 1164782515;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-49-Result1-51-4-0
+        /// 松动的攀石接连脱落，你拼命寻找支点，耗去了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult15140 = 1938196336;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-49-Name2-51-5-0
+        /// 抽出门缝木楔
+        /// </summary>
+        public const int LGMysticRealmChoiceName25150 = 1155372930;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-49-Result2-51-6-0
+        /// 木楔撑住的暗柜显露出来，柜内仍放着一批物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult25160 = 1963127181;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-49-Name3-51-7-0
+        /// 翻过侧面矮墙
+        /// </summary>
+        public const int LGMysticRealmChoiceName35170 = 25238345;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-49-Result3-51-8-0
+        /// 墙后的佣兵出现在落脚处，需先赢下战斗，才能谈及招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult35180 = 237525982;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-50-Title-52-1-0
+        /// 黑铁长廊
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle5210 = 782125818;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-50-Desc-52-2-0
+        /// 黑铁长廊的地砖冷热不一，廊尾有甲片声，旁侧泉池又突然断流。你先沿砖试行，还是查看声源与泉池？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc5220 = 505157076;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-50-Name1-52-3-0
+        /// 修复铜管旁的泉池
+        /// </summary>
+        public const int LGMysticRealmChoiceName15230 = 1825473792;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-50-Result1-52-4-0
+        /// 修补堵住了泄压缝，高温水汽突然喷出，闪避消耗了你的体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult15240 = 68627443;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-50-Name2-52-5-0
+        /// 走向响动的甲片
+        /// </summary>
+        public const int LGMysticRealmChoiceName25250 = 1284611049;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-50-Result2-52-6-0
+        /// 响动来自风吹的悬甲，甲片后遮着一个壁龛，里面存着矿工的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult25260 = 453531262;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-50-Name3-52-7-0
+        /// 依照冷热交替落脚
+        /// </summary>
+        public const int LGMysticRealmChoiceName35270 = 439122694;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-50-Result3-52-8-0
+        /// 你的脚步接通了地砖调息阵，平缓的暖流使体力得到恢复。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult35280 = 316808193;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-51-Title-53-1-0
+        /// 炉心遗址
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle5310 = 658291316;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-51-Desc-53-2-0
+        /// 炉心遗址的风门突然合拢，你夹在炉壁与转轮之间。身后的窄风道还能容人通过，也许可以先挪动转轮。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc5320 = 1400244744;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-51-Name1-53-3-0
+        /// 推开正面风门
+        /// </summary>
+        public const int LGMysticRealmChoiceName15330 = 526091834;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-51-Result1-53-4-0
+        /// 风门后积蓄的热浪迎面扑来，你连退数步，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult15340 = 1097268081;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-51-Name2-53-5-0
+        /// 从窄风道侧身退开
+        /// </summary>
+        public const int LGMysticRealmChoiceName25350 = 1540809651;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-51-Result2-53-6-0
+        /// 你退入炉壁夹层，发现检修人员封存的物资，顺手将其带出。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult25360 = 306396828;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-51-Name3-53-7-0
+        /// 压稳不停转动的轮盘
+        /// </summary>
+        public const int LGMysticRealmChoiceName35370 = 621578560;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-51-Result3-53-8-0
+        /// 轮盘疏通了调温管路，适温气流让你的体力逐渐恢复。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult35380 = 1879516567;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-52-Title-54-1-0
+        /// 石锤大厅
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle5410 = 1567402330;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-52-Desc-54-2-0
+        /// 石锤大厅的旧语不断回响，石像却始终闭口，锤影又缺了一截。你先回应声音，还是用石锤和脚步补上影子？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc5420 = 913575160;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-52-Name1-54-3-0
+        /// 用旧语回应大厅
+        /// </summary>
+        public const int LGMysticRealmChoiceName15430 = 1326013092;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-52-Result1-54-4-0
+        /// 旧语让石像旁的暗柜转开，你拿到了柜中的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult15440 = 330686223;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-52-Name2-54-5-0
+        /// 沿锤影补走一步
+        /// </summary>
+        public const int LGMysticRealmChoiceName25450 = 1533439641;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-52-Result2-54-6-0
+        /// 你补走的那一步踩中沉陷石砖，侧墙的石槌突然扫过，避让耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult25460 = 1346143278;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-52-Name3-54-7-0
+        /// 将石锤移出影子
+        /// </summary>
+        public const int LGMysticRealmChoiceName35470 = 1160842466;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-52-Result3-54-8-0
+        /// 石锤声引来守厅佣兵，需先赢下战斗，才能向他发出招募邀请。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult35480 = 1407769173;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-53-Title-55-1-0
+        /// 断裂矿道
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle5510 = 1918176528;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-53-Desc-55-2-0
+        /// 断裂矿道的支柱正在松脱。墙边的窄缝、斜倒的木梁和封住的侧洞，都可能成为你离开这里的突破口。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc5520 = 1960642004;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-53-Name1-55-3-0
+        /// 敲击侧洞的封板
+        /// </summary>
+        public const int LGMysticRealmChoiceName15530 = 1237417026;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-53-Result1-55-4-0
+        /// 侧洞中的佣兵破板现身，需先赢下战斗，才能招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult15540 = 1406718761;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-53-Name2-55-5-0
+        /// 将斜倒木梁重新竖起
+        /// </summary>
+        public const int LGMysticRealmChoiceName25550 = 1373532583;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-53-Result2-55-6-0
+        /// 木梁撑住顶板后，遮住的旧货柜显露出来，里面的物资仍能使用。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult25560 = 1587152512;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-53-Name3-55-7-0
+        /// 沿墙边窄缝挤过去
+        /// </summary>
+        public const int LGMysticRealmChoiceName35570 = 2059031368;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-53-Result3-55-8-0
+        /// 碎石不断堵住窄缝，你费力推挤，消耗了大量体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult35580 = 1162652703;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-54-Title-56-1-0
+        /// 古锻圣堂
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle5610 = 1866049034;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-54-Desc-56-2-0
+        /// 古锻圣堂的铁砧上留着未完工的圆环，门边铭文要求来客完成旧仪式，却没有写出具体步骤。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc5620 = 1944160108;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-54-Name1-56-3-0
+        /// 修复冷却泉池
+        /// </summary>
+        public const int LGMysticRealmChoiceName15630 = 666132472;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-54-Result1-56-4-0
+        /// 池底冷却阵突然逆转，蒸汽猛地冲出，迫使你耗力躲避。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult15640 = 1108447307;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-54-Name2-56-5-0
+        /// 把圆环放回砧槽
+        /// </summary>
+        public const int LGMysticRealmChoiceName25650 = 1351611041;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-54-Result2-56-6-0
+        /// 圆环恰好开启铁砧下的夹柜，你取出了其中的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult25660 = 1617037502;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-54-Name3-56-7-0
+        /// 推开刻字的侧门
+        /// </summary>
+        public const int LGMysticRealmChoiceName35670 = 936369030;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-54-Result3-56-8-0
+        /// 守堂佣兵持锤现身戒备，只有赢下战斗后才会接受招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult35680 = 330331633;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-55-Title-57-1-0
+        /// 岩壁工坊
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle5710 = 575125252;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-55-Desc-57-2-0
+        /// 岩壁工坊的吊架摇摇欲坠，一件围裙被钉在石门上，通风口却挂着与风向相反的布条。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc5720 = 710803320;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-55-Name1-57-3-0
+        /// 扯开通风口布条
+        /// </summary>
+        public const int LGMysticRealmChoiceName15730 = 600240890;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-55-Result1-57-4-0
+        /// 被堵住的暖气缓缓流出，舒缓了你的疲劳，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult15740 = 1184815289;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-55-Name2-57-5-0
+        /// 推开钉着围裙的石门
+        /// </summary>
+        public const int LGMysticRealmChoiceName25750 = 1763013403;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-55-Result2-57-6-0
+        /// 围裙后的石门通向储料间，废弃料架底层还留着包装完好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult25760 = 808499108;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-55-Name3-57-7-0
+        /// 拉紧摇晃吊架的绳子
+        /// </summary>
+        public const int LGMysticRealmChoiceName35770 = 1991572496;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-55-Result3-57-8-0
+        /// 绳子连着断裂的配重，重物拖着你向前，挣脱耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult35780 = 788926463;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-56-Title-58-1-0
+        /// 秘银矿道
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle5810 = 1565517370;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-56-Desc-58-2-0
+        /// 秘银矿道的亮纹突然熄灭，轨边木匣与岔口铜牌同时作响。你要先查木匣，还是用铜牌与敲击确认去向？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc5820 = 536461496;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-56-Name1-58-3-0
+        /// 把铜牌贴上熄灭亮纹
+        /// </summary>
+        public const int LGMysticRealmChoiceName15830 = 157648500;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-56-Result1-58-4-0
+        /// 铜牌触发失控的引导纹，电弧沿轨道窜来，你抽身避开，损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult15840 = 1586849183;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-56-Name2-58-5-0
+        /// 转动轨边木匣
+        /// </summary>
+        public const int LGMysticRealmChoiceName25850 = 276109121;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-56-Result2-58-6-0
+        /// 匣底的旋锁随之打开，露出了尚未运走的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult25860 = 195591838;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-56-Name3-58-7-0
+        /// 朝岔口回敲三声
+        /// </summary>
+        public const int LGMysticRealmChoiceName35870 = 2064294794;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-56-Result3-58-8-0
+        /// 设下响声的佣兵现身，想招募他，需先赢下这场战斗。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult35880 = 960293917;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-57-Title-59-1-0
+        /// 熔火大厅
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle5910 = 31470600;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-57-Desc-59-2-0
+        /// 熔火大厅的旧门正在下降，门缝透出一只手套，旁边的灰槽与黑色拉杆都能触及。你来不及逐一试遍。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc5920 = 1566311276;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-57-Name1-59-3-0
+        /// 按住门缝中的手套
+        /// </summary>
+        public const int LGMysticRealmChoiceName15930 = 1977435778;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-57-Result1-59-4-0
+        /// 门后的佣兵走出与你对峙，需战斗获胜后才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult15940 = 241481601;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-57-Name2-59-5-0
+        /// 掏开门旁灰槽
+        /// </summary>
+        public const int LGMysticRealmChoiceName25950 = 1755512103;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-57-Result2-59-6-0
+        /// 灰槽里埋着防火物资盒，你取出了里面完好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult25960 = 1391467936;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-57-Name3-59-7-0
+        /// 拉动黑色拉杆
+        /// </summary>
+        public const int LGMysticRealmChoiceName35970 = 137324520;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-57-Result3-59-8-0
+        /// 拉杆引来熔炉的灼热回风，你拼力退开，体力有所消耗。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult35980 = 627478471;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-58-Title-60-1-0
+        /// 石匠遗城
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle6010 = 1115309399;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-58-Desc-60-2-0
+        /// 石匠遗城的石像与门上刻字指向相反，旧井又不停震动。你要信手势、信文字，还是先查井边异动？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc6020 = 84010509;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-58-Name1-60-3-0
+        /// 背对城门报出名字
+        /// </summary>
+        public const int LGMysticRealmChoiceName16030 = 1642392905;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-58-Result1-60-4-0
+        /// 伏在城墙后的佣兵现身，需先战斗获胜，才能谈招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult16040 = 195309218;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-58-Name2-60-5-0
+        /// 沿石像手势移开地砖
+        /// </summary>
+        public const int LGMysticRealmChoiceName26050 = 2050541648;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-58-Result2-60-6-0
+        /// 石像所指的地砖下是一处小仓，你搬出了其中封好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult26060 = 221802351;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-58-Name3-60-7-0
+        /// 修复旧井引水槽
+        /// </summary>
+        public const int LGMysticRealmChoiceName36070 = 1022389007;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-58-Result3-60-8-0
+        /// 引水槽的承重石已经断裂，修补时突然塌落，避让耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult36080 = 1264948136;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-59-Title-61-1-0
+        /// 铁砧圣所
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle6110 = 1015613129;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-59-Desc-61-2-0
+        /// 铁砧圣所的铁砧被倒扣，钟座铜销落在旁边，木轴还在轻颤。你先翻砧、归销，还是转动木轴？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc6120 = 969159985;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-59-Name1-61-3-0
+        /// 扳动祭钟下的木轴
+        /// </summary>
+        public const int LGMysticRealmChoiceName16130 = 707835619;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-59-Result1-61-4-0
+        /// 木轴使钟架突然侧倾，你撑住落下的横杆，耗去了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult16140 = 1657977176;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-59-Name2-61-5-0
+        /// 翻正倒扣铁砧
+        /// </summary>
+        public const int LGMysticRealmChoiceName26150 = 348788258;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-59-Result2-61-6-0
+        /// 铁砧压着的油布包露出，你收起了工匠留下的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult26160 = 435545541;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-59-Name3-61-7-0
+        /// 将铜销插回钟座
+        /// </summary>
+        public const int LGMysticRealmChoiceName36170 = 1596683833;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-59-Result3-61-8-0
+        /// 钟声带起了残存的祝祷，悠长回响使你的体力得到恢复。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult36180 = 1496770710;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-60-Title-62-1-0
+        /// 山脉工厅
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle6210 = 1176523440;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-60-Desc-62-2-0
+        /// 山脉工厅的石桌上写着半句争执，桌腿被垫高，壁炉和后门都留下了来回走动的痕迹。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc6220 = 656829128;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-60-Name1-62-3-0
+        /// 将壁炉挡板推回原位
+        /// </summary>
+        public const int LGMysticRealmChoiceName16230 = 2054760918;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-60-Result1-62-4-0
+        /// 挡板封住了仅存的泄压口，炉内热气骤然冲出，你翻身躲开，耗去不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult16240 = 897174081;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-60-Name2-62-5-0
+        /// 照着半句话念下去
+        /// </summary>
+        public const int LGMysticRealmChoiceName26250 = 892526255;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-60-Result2-62-6-0
+        /// 工厅的旧传物柜应声开启，你取出了一份完好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult26260 = 1953051548;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-60-Name3-62-7-0
+        /// 抽出桌腿下的垫板
+        /// </summary>
+        public const int LGMysticRealmChoiceName36270 = 1925003232;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-60-Result3-62-8-0
+        /// 抽板声惊动了后门佣兵，需战斗获胜后，才能尝试招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult36280 = 1915112739;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-61-Title-63-1-0
+        /// 银盾遗誓
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle6310 = 1547718186;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-61-Desc-63-2-0
+        /// 银盾遗誓只刻到半句，盾脚摆着一枚新石子，盾后却有磨剑声。你先找人问清，还是改动石子与悬盾？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc6320 = 530181284;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-61-Name1-63-3-0
+        /// 绕到盾后说明来意
+        /// </summary>
+        public const int LGMysticRealmChoiceName16330 = 923653584;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-61-Result1-63-4-0
+        /// 盾后藏着誓约物资柜，你报明来意，柜上的封扣自行松开，露出可取用的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult16340 = 1648992447;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-61-Name2-63-5-0
+        /// 用力取下悬盾
+        /// </summary>
+        public const int LGMysticRealmChoiceName26350 = 736872489;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-61-Result2-63-6-0
+        /// 盾架牵动四周锁链，你挣脱缠绕和坠物，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult26360 = 1588529234;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-61-Name3-63-7-0
+        /// 把新石子摆回誓文缺口
+        /// </summary>
+        public const int LGMysticRealmChoiceName36370 = 1000358882;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-61-Result3-63-8-0
+        /// 石子补全了守护印记，舒缓的光芒让你恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult36380 = 1055646721;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-62-Title-64-1-0
+        /// 圣徽殿堂
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle6410 = 1017677968;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-62-Desc-64-2-0
+        /// 圣徽殿堂的两枚徽记互相重叠，门边只有一个凹槽，帷幕后的人却说两种摆法都错了。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc6420 = 1116256176;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-62-Name1-64-3-0
+        /// 请帷幕后的人现身
+        /// </summary>
+        public const int LGMysticRealmChoiceName16430 = 713206562;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-62-Result1-64-4-0
+        /// 守殿佣兵掀开帷幕，需战斗获胜后才能尝试招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult16440 = 1140405397;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-62-Name2-64-5-0
+        /// 将两枚徽记错开
+        /// </summary>
+        public const int LGMysticRealmChoiceName26450 = 143738455;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-62-Result2-64-6-0
+        /// 错开的徽记露出桌面暗扣，你打开了封存物资的夹层。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult26460 = 1483255124;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-62-Name3-64-7-0
+        /// 把徽记压进凹槽
+        /// </summary>
+        public const int LGMysticRealmChoiceName36470 = 2060610756;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-62-Result3-64-8-0
+        /// 凹槽中的弹片骤然绷紧，你被迫用力抵住回弹，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult36480 = 49694607;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-63-Title-65-1-0
+        /// 守誓古堡
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle6510 = 159849446;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-63-Desc-65-2-0
+        /// 守誓古堡的门卫席空着，记事板却刚添一笔。你听见楼上传来问话，墙边的旧誓石也在微微发亮。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc6520 = 1431256652;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-63-Name1-65-3-0
+        /// 登楼回应那句问话
+        /// </summary>
+        public const int LGMysticRealmChoiceName16530 = 1395987712;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-63-Result1-65-4-0
+        /// 楼上的佣兵要求实战验明来意，战斗获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult16540 = 1882800239;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-63-Name2-65-5-0
+        /// 挪开门卫席前的长凳
+        /// </summary>
+        public const int LGMysticRealmChoiceName26550 = 2047146629;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-63-Result2-65-6-0
+        /// 凳脚拉开暗藏的翻板，你费力攀住门框，才没有陷入坑中。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult26560 = 2093986462;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-63-Name3-65-7-0
+        /// 将记事板放在誓石上
+        /// </summary>
+        public const int LGMysticRealmChoiceName36570 = 1451522418;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-63-Result3-65-8-0
+        /// 记事板贴合誓石的凹面，侧面的石匣缓缓开启，里面备有守誓者的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult36580 = 831872881;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-64-Title-66-1-0
+        /// 晨光圣所
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle6610 = 243372312;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-64-Desc-66-2-0
+        /// 晨光圣所的窗影指向紧闭的木柜，可外面尚未日出。讲台背面还有敲门声，等待你选择调查方向。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc6620 = 2128192152;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-64-Name1-66-3-0
+        /// 沿窗影打开木柜
+        /// </summary>
+        public const int LGMysticRealmChoiceName16630 = 205144670;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-64-Result1-66-4-0
+        /// 木柜后传来回应，守堂佣兵现身，需先赢下战斗，才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult16640 = 1028982473;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-64-Name2-66-5-0
+        /// 敲回讲台后的木门
+        /// </summary>
+        public const int LGMysticRealmChoiceName26650 = 1892069327;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-64-Result2-66-6-0
+        /// 门侧推来一只封好的物资袋，你将它接住收好。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult26660 = 116169284;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-64-Name3-66-7-0
+        /// 把窗前纱布拉平
+        /// </summary>
+        public const int LGMysticRealmChoiceName36670 = 1192391280;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-64-Result3-66-8-0
+        /// 纱布牵住了窗框配重，拉平时旧窗整片倾倒，你撑住边框脱身，损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult36680 = 1669452419;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-65-Title-67-1-0
+        /// 荣耀长廊
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle6710 = 1915638874;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-65-Desc-67-2-0
+        /// 荣耀长廊的红毯突然向深处滑动，末端空画框却透出烛光。你要先顺光查看，还是查毯角或拉住红毯？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc6720 = 146232636;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-65-Name1-67-3-0
+        /// 拉住红毯向后扯
+        /// </summary>
+        public const int LGMysticRealmChoiceName16730 = 1659933544;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-65-Result1-67-4-0
+        /// 整条红毯牵下了松动的挂架，你忙着闪避，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult16740 = 2075287039;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-65-Name2-67-5-0
+        /// 查看被拉动的毯边
+        /// </summary>
+        public const int LGMysticRealmChoiceName26750 = 1171678561;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-65-Result2-67-6-0
+        /// 毯角带开了地面暗盖，下面存着一批完好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult26760 = 1416051530;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-65-Name3-67-7-0
+        /// 掀开末端画框
+        /// </summary>
+        public const int LGMysticRealmChoiceName36770 = 1839766922;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-65-Result3-67-8-0
+        /// 框后的佣兵提剑出现，招募他必须先赢下眼前的战斗。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult36780 = 691267441;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-66-Title-68-1-0
+        /// 白银祭坛
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle6810 = 2048880840;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-66-Desc-68-2-0
+        /// 白银祭坛上的烛台明暗交替，石阶里传出靴跟声，坛沿的银槽却结着薄灰。你准备怎样打破僵局？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc6820 = 541801696;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-66-Name1-68-3-0
+        /// 扶起最亮的烛台
+        /// </summary>
+        public const int LGMysticRealmChoiceName16830 = 230485794;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-66-Result1-68-4-0
+        /// 烛台连接着扭紧的弹簧，回弹的支架迫使你耗力闪躲。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult16840 = 1694702773;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-66-Name2-68-5-0
+        /// 扫净坛沿银槽
+        /// </summary>
+        public const int LGMysticRealmChoiceName26850 = 1007107191;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-66-Result2-68-6-0
+        /// 银槽里的祝祷纹路接通了，温柔光流让你的体力恢复。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult26860 = 1283507468;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-66-Name3-68-7-0
+        /// 叩响空心石阶
+        /// </summary>
+        public const int LGMysticRealmChoiceName36870 = 134618060;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-66-Result3-68-8-0
+        /// 回声引出了石阶中的空腔，掀开薄石后，你找到了一袋祭坛物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult36880 = 180507927;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-67-Title-69-1-0
+        /// 圣印高台
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle6910 = 477089502;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-67-Desc-69-2-0
+        /// 圣印高台的阶梯逐段转开，一块旧布压着地面铭文。若想穿过高台，你得选准脚下第一步。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc6920 = 440601684;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-67-Name1-69-3-0
+        /// 照铭文转动台边圆盘
+        /// </summary>
+        public const int LGMysticRealmChoiceName16930 = 1178156584;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-67-Result1-69-4-0
+        /// 圆盘让残阵稳定下来，环绕的暖意恢复了你的体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult16940 = 874704895;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-67-Name2-69-5-0
+        /// 揭起遮字旧布
+        /// </summary>
+        public const int LGMysticRealmChoiceName26950 = 1519020885;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-67-Result2-69-6-0
+        /// 布下绑着一只密封小匣，你从中拿到了一批物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult26960 = 215869806;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-67-Name3-69-7-0
+        /// 沿转动台阶向上走
+        /// </summary>
+        public const int LGMysticRealmChoiceName36970 = 112349722;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-67-Result3-69-8-0
+        /// 台阶忽然反转，你连续攀抓支撑，消耗了大量体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult36980 = 571582817;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-68-Title-70-1-0
+        /// 守护石室
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle7010 = 2020905635;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-68-Desc-70-2-0
+        /// 守护石室的门从里面插着，铜镜映出的却是门外。屋内的布包、镜架和屏风都像刚被人碰过。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc7020 = 1046116443;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-68-Name1-70-3-0
+        /// 把铜镜转向门缝
+        /// </summary>
+        public const int LGMysticRealmChoiceName17030 = 1004675873;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-68-Result1-70-4-0
+        /// 镜光触发门内残存的防御阵，光束接连扫来，你闪避时耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult17040 = 1548918874;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-68-Name2-70-5-0
+        /// 翻开镜前布包
+        /// </summary>
+        public const int LGMysticRealmChoiceName27050 = 40237912;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-68-Result2-70-6-0
+        /// 布包内封着守卫撤离时留下的物资，你将其收好。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult27060 = 673203479;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-68-Name3-70-7-0
+        /// 绕过屋角屏风
+        /// </summary>
+        public const int LGMysticRealmChoiceName37070 = 473539871;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-68-Result3-70-8-0
+        /// 屏风后的佣兵举盾相迎，需先赢下战斗，才能招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult37080 = 1358512648;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-69-Title-71-1-0
+        /// 光辉圣厅
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle7110 = 1203549549;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-69-Desc-71-2-0
+        /// 光辉圣厅的门正在合上，手铃沿长桌滚向桌心圆纹。你先把铃放稳、追查滚动原因，还是拉住门扇？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc7120 = 1044000075;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-69-Name1-71-3-0
+        /// 拉开快要合拢的门
+        /// </summary>
+        public const int LGMysticRealmChoiceName17130 = 267549019;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-69-Result1-71-4-0
+        /// 门后配重猛地坠下，你奋力拉住门扇才脱身，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult17140 = 87087312;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-69-Name2-71-5-0
+        /// 把手铃放上桌心圆纹
+        /// </summary>
+        public const int LGMysticRealmChoiceName27150 = 1654203562;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-69-Result2-71-6-0
+        /// 手铃压住桌心机关，桌侧抽屉滑开，露出圣厅保存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult27160 = 310132077;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-69-Name3-71-7-0
+        /// 截住滚动的手铃
+        /// </summary>
+        public const int LGMysticRealmChoiceName37170 = 272791865;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-69-Result3-71-8-0
+        /// 桌后的佣兵不再隐藏，需战斗获胜后才能与他谈招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult37180 = 1715173478;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-70-Title-72-1-0
+        /// 誓约回廊
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle7210 = 30746378;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-70-Desc-72-2-0
+        /// 誓约回廊的石像各朝一边，一张新纸塞进了旧誓牌，侧门的门槛则比别处干净。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc7220 = 1492384340;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-70-Name1-72-3-0
+        /// 抽出誓牌后的纸页
+        /// </summary>
+        public const int LGMysticRealmChoiceName17230 = 2099439028;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-70-Result1-72-4-0
+        /// 纸页带出夹层中的封袋，你找到了里面可用的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult17240 = 171508383;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-70-Name2-72-5-0
+        /// 转动背向门口的石像
+        /// </summary>
+        public const int LGMysticRealmChoiceName27250 = 2032532373;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-70-Result2-72-6-0
+        /// 石像压着的滚轴突然滑开，你用力稳住身形，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult27260 = 1699237098;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-70-Name3-72-7-0
+        /// 跨过干净的门槛
+        /// </summary>
+        public const int LGMysticRealmChoiceName37270 = 2012609930;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-70-Result3-72-8-0
+        /// 侧室佣兵在旁戒备，必须战斗获胜后才能招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult37280 = 1538428509;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-71-Title-73-1-0
+        /// 黎明圣塔
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle7310 = 1826881452;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-71-Desc-73-2-0
+        /// 黎明圣塔的内梯缺了一阶，窗外绳梯仍在晃，塔钟却提前鸣响。你先攀外梯、查看钟纹，还是跨过断阶？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc7320 = 1903471788;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-71-Name1-73-3-0
+        /// 攀上窗边绳梯
+        /// </summary>
+        public const int LGMysticRealmChoiceName17330 = 526153638;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-71-Result1-73-4-0
+        /// 你来到藏着清泉槽的平台，短暂歇息后，体力得到恢复。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult17340 = 2121805221;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-71-Name2-73-5-0
+        /// 把钟下铜片推回槽中
+        /// </summary>
+        public const int LGMysticRealmChoiceName27350 = 698196519;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-71-Result2-73-6-0
+        /// 铜片归槽后解开钟座暗锁，你从后方储物格中取出了物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult27360 = 1141636320;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-71-Name3-73-7-0
+        /// 跨过楼梯空隙
+        /// </summary>
+        public const int LGMysticRealmChoiceName37370 = 573541116;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-71-Result3-73-8-0
+        /// 空隙两侧的木阶一起翻转，你拼力攀住扶手，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult37380 = 814675083;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-72-Title-74-1-0
+        /// 圣光庭院
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle7410 = 1782711986;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-72-Desc-74-2-0
+        /// 圣光庭院的石径被木板挡住，亭帘逆风飘动，石灯却照着围墙。你要移板前行，还是借帘子与灯光找路？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc7420 = 1192642992;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-72-Name1-74-3-0
+        /// 走入逆风飘帘的亭中
+        /// </summary>
+        public const int LGMysticRealmChoiceName17430 = 1641534784;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-72-Result1-74-4-0
+        /// 亭里佣兵持剑等候，需先赢下战斗，才能尝试招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult17440 = 62800483;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-72-Name2-74-5-0
+        /// 移开花坛木板
+        /// </summary>
+        public const int LGMysticRealmChoiceName27450 = 1771029405;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-72-Result2-74-6-0
+        /// 木板下的防潮物资包露出，你取出了仍然完好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult27460 = 1021232562;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-72-Name3-74-7-0
+        /// 将石灯转向亭子
+        /// </summary>
+        public const int LGMysticRealmChoiceName37470 = 2095450046;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-72-Result3-74-8-0
+        /// 石灯转动时拖断地底锁链，亭边石柱随之坍下，你躲闪不及，损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult37480 = 628501545;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-73-Title-75-1-0
+        /// 骑士墓园
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle7510 = 1513667280;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-73-Desc-75-2-0
+        /// 骑士墓园里一块新立的木牌挡住旧碑，远处的披风时隐时现。谁在改动这些记号，又为何不肯露面？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc7520 = 1647595360;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-73-Name1-75-3-0
+        /// 挪动被挡住的旧碑
+        /// </summary>
+        public const int LGMysticRealmChoiceName17530 = 625946294;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-73-Result1-75-4-0
+        /// 碑下的松土向内塌陷，你费力攀回地面，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult17540 = 610626565;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-73-Name2-75-5-0
+        /// 把新木牌翻到背面
+        /// </summary>
+        public const int LGMysticRealmChoiceName27550 = 1068127443;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-73-Result2-75-6-0
+        /// 背面绑着密封物资袋，你解下了里面的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult27560 = 48690220;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-73-Name3-75-7-0
+        /// 追向披风消失的小径
+        /// </summary>
+        public const int LGMysticRealmChoiceName37570 = 35236732;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-73-Result3-75-8-0
+        /// 小径尽头的佣兵转身迎战，获胜后，才能尝试招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult37580 = 1228457851;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-74-Title-76-1-0
+        /// 银翼哨所
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle7610 = 122884818;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-74-Desc-76-2-0
+        /// 银翼哨所的风向旗朝下垂着，屋顶却传来拍翼声。地面的羽纹石盘和阁楼窗都能触及。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc7620 = 1751180436;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-74-Name1-76-3-0
+        /// 轻敲阁楼窗框
+        /// </summary>
+        public const int LGMysticRealmChoiceName17630 = 1318330428;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-74-Result1-76-4-0
+        /// 窗内的佣兵露出身形，只有赢下战斗后才会接受招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult17640 = 1647948119;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-74-Name2-76-5-0
+        /// 把羽纹石盘朝向风口
+        /// </summary>
+        public const int LGMysticRealmChoiceName27650 = 1181229821;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-74-Result2-76-6-0
+        /// 风穿过羽纹石盘，吹开哨所侧面的薄木盖，盖后藏着一包物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult27660 = 1607650874;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-74-Name3-76-7-0
+        /// 顺旗绳攀上屋顶
+        /// </summary>
+        public const int LGMysticRealmChoiceName37670 = 2100418890;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-74-Result3-76-8-0
+        /// 固定旗绳的铁钩突然滑脱，你挣扎寻找落脚点，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult37680 = 2092888989;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-75-Title-77-1-0
+        /// 誓言长桥
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle7710 = 977266820;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-75-Desc-77-2-0
+        /// 誓言长桥的桥心拴着一只旧箱，石柱上的誓文被擦去半行。两岸都在起雾，你必须尽快作出决定。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc7720 = 2100309804;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-75-Name1-77-3-0
+        /// 转开桥心旧箱的底板
+        /// </summary>
+        public const int LGMysticRealmChoiceName17730 = 521611798;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-75-Result1-77-4-0
+        /// 底板后是一层密封物资，你取出了未被潮气损坏的部分。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult17740 = 1591519389;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-75-Name2-77-5-0
+        /// 拽住护栏向雾里探身
+        /// </summary>
+        public const int LGMysticRealmChoiceName27750 = 1958083183;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-75-Result2-77-6-0
+        /// 松动护栏带着桥板翻起，你拼力稳住脚步，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult27760 = 2038525976;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-75-Name3-77-7-0
+        /// 用炭灰补出残缺誓文
+        /// </summary>
+        public const int LGMysticRealmChoiceName37770 = 1828895196;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-75-Result3-77-8-0
+        /// 完整誓文唤起桥柱的旧阵，暖光使你的体力得到恢复。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult37780 = 1167245667;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-76-Title-78-1-0
+        /// 幽影密室
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle7810 = 2004201450;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-76-Desc-78-2-0
+        /// 幽影密室多出的影子停在门前，指着桌下不肯离开，三盏空灯却各照一边。你先回应它，还是查桌与灯？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc7820 = 1206436600;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-76-Name1-78-3-0
+        /// 转动离影子最近的灯
+        /// </summary>
+        public const int LGMysticRealmChoiceName17830 = 1348786160;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-76-Result1-78-4-0
+        /// 灯座转向影子时触发暗门弩机，细箭擦身而过，你急退中损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult17840 = 1463574195;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-76-Name2-78-5-0
+        /// 伸手探向桌下
+        /// </summary>
+        public const int LGMysticRealmChoiceName27850 = 411133061;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-76-Result2-78-6-0
+        /// 桌底藏着一只薄匣，你找到了封存在里面的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult27860 = 643412002;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-76-Name3-78-7-0
+        /// 对多出的影子说话
+        /// </summary>
+        public const int LGMysticRealmChoiceName37870 = 404427862;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-76-Result3-78-8-0
+        /// 暗处的佣兵放下遮光布现身，需战斗获胜后才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult37880 = 1149684737;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-77-Title-79-1-0
+        /// 暗纹祭坛
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle7910 = 166317888;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-77-Desc-79-2-0
+        /// 暗纹祭坛的纹路正一寸寸消失，坛侧的帷布鼓起，脚边的石碗又在自行转动。你要先干预哪处？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc7920 = 1953956104;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-77-Name1-79-3-0
+        /// 将石碗倒扣在缺纹处
+        /// </summary>
+        public const int LGMysticRealmChoiceName17930 = 525560950;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-77-Result1-79-4-0
+        /// 倒扣的石碗压平缺纹，祭坛侧壁开出一只暗匣，里面存着封装的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult17940 = 1144353277;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-77-Name2-79-5-0
+        /// 掀起祭坛侧帷布
+        /// </summary>
+        public const int LGMysticRealmChoiceName27950 = 1397970931;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-77-Result2-79-6-0
+        /// 布后佣兵持刃戒备，需先赢下战斗，才能招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult27960 = 248297804;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-77-Name3-79-7-0
+        /// 用指尖重描消失的纹路
+        /// </summary>
+        public const int LGMysticRealmChoiceName37970 = 256797676;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-77-Result3-79-8-0
+        /// 失控暗纹沿地面追来，你连连退避，消耗了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult37980 = 334122067;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-78-Title-80-1-0
+        /// 黑曜秘库
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle8010 = 1175650995;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-78-Desc-80-2-0
+        /// 黑曜秘库的钥匙孔被蜡封住，库门却没有锁。墙边的脚印止于一只空底座，显然有人留下了另一种入口。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc8020 = 865805257;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-78-Name1-80-3-0
+        /// 揭下钥匙孔蜡封
+        /// </summary>
+        public const int LGMysticRealmChoiceName18030 = 406324129;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-78-Result1-80-4-0
+        /// 揭封声触动门内警铃，佣兵现身，需先赢下战斗，才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult18040 = 1973667298;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-78-Name2-80-5-0
+        /// 踏上墙边空底座
+        /// </summary>
+        public const int LGMysticRealmChoiceName28050 = 1348847000;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-78-Result2-80-6-0
+        /// 底座压开墙内藏柜，你取出了封存在里面的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult28060 = 1409132447;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-78-Name3-80-7-0
+        /// 推开没有锁的库门
+        /// </summary>
+        public const int LGMysticRealmChoiceName38070 = 658862055;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-78-Result3-80-8-0
+        /// 门轴牵动地面的翻石，你被困在倾斜石板间，脱身耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult38080 = 310829128;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-79-Title-81-1-0
+        /// 暮影回廊
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle8110 = 1862028949;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-79-Desc-81-2-0
+        /// 暮影回廊的帘门反复合拢，帘后脚步始终不动，灯影又越拉越长。你先查帘后，还是动灯架和廊尾铜盘？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc8120 = 170186705;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-79-Name1-81-3-0
+        /// 抬起廊边的长灯架
+        /// </summary>
+        public const int LGMysticRealmChoiceName18130 = 1593310691;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-79-Result1-81-4-0
+        /// 灯架后的紧绳骤然回弹，你忙着躲开缠绕，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult18140 = 182425504;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-79-Name2-81-5-0
+        /// 走到不动的脚步声旁
+        /// </summary>
+        public const int LGMysticRealmChoiceName28150 = 1062592146;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-79-Result2-81-6-0
+        /// 不动的脚步声来自被风敲击的靴扣，靴旁的行囊中还留着物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult28160 = 1259261469;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-79-Name3-81-7-0
+        /// 擦去铜盘正中的灰
+        /// </summary>
+        public const int LGMysticRealmChoiceName38170 = 263942329;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-79-Result3-81-8-0
+        /// 铜盘将散乱魔力重新汇拢，平和暖流使你恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult38180 = 86297326;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-80-Title-82-1-0
+        /// 禁忌书室
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle8210 = 973594100;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-80-Desc-82-2-0
+        /// 禁忌书室的索引指向空书格，桌下有微光，屏风后又传来轻叹。你要按索引拆查，还是先确认另外两处动静？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc8220 = 1124147952;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-80-Name1-82-3-0
+        /// 绕到屏风后方
+        /// </summary>
+        public const int LGMysticRealmChoiceName18230 = 2084210638;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-80-Result1-82-4-0
+        /// 屏风后的佣兵抬头迎战，战斗获胜后，才可招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult18240 = 522899985;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-80-Name2-82-5-0
+        /// 抽出索引对应的空格板
+        /// </summary>
+        public const int LGMysticRealmChoiceName28250 = 2051481271;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-80-Result2-82-6-0
+        /// 空格内藏着封好的物资袋，你将其从书架夹层中取出。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult28260 = 1429954812;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-80-Name3-82-7-0
+        /// 俯身查看桌下微光
+        /// </summary>
+        public const int LGMysticRealmChoiceName38270 = 52190040;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-80-Result3-82-8-0
+        /// 桌下微光是暗弩上的瞄准晶片，你俯身时机关骤响，避开弩箭耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult38280 = 410157107;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-81-Title-83-1-0
+        /// 影魂圣坛
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle8310 = 1366841246;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-81-Desc-83-2-0
+        /// 影魂圣坛的倒影比你的动作慢一步，祭布下的器物轻响，坛边的锁链却没有系在任何东西上。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc8320 = 1133729192;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-81-Name1-83-3-0
+        /// 揭开轻响处的祭布
+        /// </summary>
+        public const int LGMysticRealmChoiceName18330 = 1561598816;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-81-Result1-83-4-0
+        /// 祭布带开内层帷幕，守坛佣兵现身，需战斗获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult18340 = 761620615;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-81-Name2-83-5-0
+        /// 拉动悬空锁链
+        /// </summary>
+        public const int LGMysticRealmChoiceName28350 = 55785129;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-81-Result2-83-6-0
+        /// 锁链升起坛底暗匣，你取出了匣内保存完好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult28360 = 1731463850;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-81-Name3-83-7-0
+        /// 踏进迟缓倒影之中
+        /// </summary>
+        public const int LGMysticRealmChoiceName38370 = 845564530;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-81-Result3-83-8-0
+        /// 倒影卷起紊乱气流，你费力挣脱牵扯，消耗了大量体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult38380 = 900003449;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-82-Title-84-1-0
+        /// 黑雾庭院
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle8410 = 127399388;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-82-Desc-84-2-0
+        /// 黑雾庭院的出口被雾盖住，墙后敲击模仿着你的脚步，井边灯笼却亮着。你先回应，还是查灯笼与引水池？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc8420 = 95392712;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-82-Name1-84-3-0
+        /// 修复井边引水池
+        /// </summary>
+        public const int LGMysticRealmChoiceName18430 = 1821895082;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-82-Result1-84-4-0
+        /// 池底封着的浊气突然涌出，你顶着气流撤退，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult18440 = 1948002373;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-82-Name2-84-5-0
+        /// 朝墙后停步呼喊
+        /// </summary>
+        public const int LGMysticRealmChoiceName28450 = 1397883407;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-82-Result2-84-6-0
+        /// 藏在墙后的佣兵应声露面，需战斗获胜后才能招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult28460 = 162410292;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-82-Name3-84-7-0
+        /// 将灯笼提到篱墙缺口
+        /// </summary>
+        public const int LGMysticRealmChoiceName38470 = 2070484844;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-82-Result3-84-8-0
+        /// 灯笼照出了篱墙后的柜锁，你打开藏柜，取出了里面防潮封好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult38480 = 1564923295;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-83-Title-85-1-0
+        /// 幽暗法堂
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle8510 = 1566548530;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-83-Desc-85-2-0
+        /// 幽暗法堂的座椅全朝空墙，墙上新墨与讲台划痕却指向相反位置。毯角刚被掀过，你先改椅、查毯还是触墨？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc8520 = 1670491352;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-83-Name1-85-3-0
+        /// 触碰墙上的新墨迹
+        /// </summary>
+        public const int LGMysticRealmChoiceName18530 = 1709488272;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-83-Result1-85-4-0
+        /// 墨迹将散乱法力牵向你，你拼力抽身，体力受到了消耗。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult18540 = 239071111;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-83-Name2-85-5-0
+        /// 掀开翘起的地毯角
+        /// </summary>
+        public const int LGMysticRealmChoiceName28550 = 1533465829;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-83-Result2-85-6-0
+        /// 地毯下面藏着封存包裹，你收好了其中尚可使用的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult28560 = 1892438374;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-83-Name3-85-7-0
+        /// 将座椅转向讲台
+        /// </summary>
+        public const int LGMysticRealmChoiceName38570 = 1362510754;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-83-Result3-85-8-0
+        /// 椅脚拼合了地面的调息阵，缓慢流转的力量恢复了你的体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult38580 = 915137081;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-84-Title-86-1-0
+        /// 夜幕秘室
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle8610 = 2041598916;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-84-Desc-86-2-0
+        /// 夜幕秘室的窗被涂黑，偏有一块光斑照进来；隔帘有呼吸，床板刚被撬过。你先查人声、床底，还是试探光斑？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc8620 = 115581104;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-84-Name1-86-3-0
+        /// 把窗前铜杯放入光斑
+        /// </summary>
+        public const int LGMysticRealmChoiceName18630 = 539145158;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-84-Result1-86-4-0
+        /// 铜杯聚拢光斑，过热的杯底引爆了桌下符阵，你仓促后撤，损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult18640 = 1463307609;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-84-Name2-86-5-0
+        /// 翻起床脚木板
+        /// </summary>
+        public const int LGMysticRealmChoiceName28650 = 374014855;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-84-Result2-86-6-0
+        /// 木板下的包裹没有受潮，你从中取出了一批物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult28660 = 490013828;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-84-Name3-86-7-0
+        /// 拉开隔帘的一角
+        /// </summary>
+        public const int LGMysticRealmChoiceName38670 = 1247732600;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-84-Result3-86-8-0
+        /// 帘后的佣兵举起武器，需先赢下战斗，才能尝试招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult38680 = 27026835;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-85-Title-87-1-0
+        /// 暗潮遗宫
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle8710 = 1924833750;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-85-Desc-87-2-0
+        /// 暗潮遗宫的水正倒流上台阶，石盘刻度又不断下降，墙缝还夹着布角。你要先动石盘与布角，还是涉水过去？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc8720 = 1861691816;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-85-Name1-87-3-0
+        /// 跨入倒流的浅水
+        /// </summary>
+        public const int LGMysticRealmChoiceName18730 = 879517144;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-85-Result1-87-4-0
+        /// 暗流忽然卷住双腿，你费力抓住石阶，消耗了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult18740 = 1622942935;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-85-Name2-87-5-0
+        /// 拉住墙缝中的布角
+        /// </summary>
+        public const int LGMysticRealmChoiceName28750 = 1766460929;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-85-Result2-87-6-0
+        /// 布角连着塞在墙内的油布袋，轻轻拉出后，里面是一批未拆封的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult28760 = 2112580178;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-85-Name3-87-7-0
+        /// 将石盘转回原刻度
+        /// </summary>
+        public const int LGMysticRealmChoiceName38770 = 1043757466;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-85-Result3-87-8-0
+        /// 逆流逐渐平息，水中符石泛出的暖意恢复了你的体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult38780 = 1567806329;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-86-Title-88-1-0
+        /// 迷雾密室
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle8810 = 87068652;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-86-Desc-88-2-0
+        /// 迷雾密室的足迹与沙盘画出不同路线，门后又响起半句口令。你先核对沙盘、补上口令，还是沿足迹试门？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc8820 = 1671370136;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-86-Name1-88-3-0
+        /// 补上口令最后一词
+        /// </summary>
+        public const int LGMysticRealmChoiceName18830 = 1835656202;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-86-Result1-88-4-0
+        /// 门后的佣兵现身验证来客，需赢下战斗后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult18840 = 2113046661;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-86-Name2-88-5-0
+        /// 照足迹推开木门
+        /// </summary>
+        public const int LGMysticRealmChoiceName28850 = 2021598287;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-86-Result2-88-6-0
+        /// 两组足迹掩着绊索，你触发了落网，费力挣脱才得以离开。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult28860 = 1679559372;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-86-Name3-88-7-0
+        /// 翻开沙盘的侧面挡板
+        /// </summary>
+        public const int LGMysticRealmChoiceName38870 = 540287284;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-86-Result3-88-8-0
+        /// 挡板后封存着一袋物资，你将它从细沙中取出。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult38880 = 2127344743;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-87-Title-89-1-0
+        /// 黑羽祭坛
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle8910 = 483313810;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-87-Desc-89-2-0
+        /// 黑羽祭坛上的羽毛无风旋转，坛脚传来短促哨音，祭台后面的薄纱又在缓缓下落。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc8920 = 1995931560;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-87-Name1-89-3-0
+        /// 抓住缓缓下落的薄纱
+        /// </summary>
+        public const int LGMysticRealmChoiceName18930 = 201206040;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-87-Result1-89-4-0
+        /// 纱角连着沉重石坠，你被拖得踉跄，挣脱耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult18940 = 1041030231;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-87-Name2-89-5-0
+        /// 让一片黑羽落回石槽
+        /// </summary>
+        public const int LGMysticRealmChoiceName28950 = 102762165;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-87-Result2-89-6-0
+        /// 黑羽压入石槽，祭坛底部的窄匣随之打开，露出一排整齐的物资包。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult28960 = 1161503510;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-87-Name3-89-7-0
+        /// 朝哨音方向回吹一声
+        /// </summary>
+        public const int LGMysticRealmChoiceName38970 = 1184571050;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-87-Result3-89-8-0
+        /// 守坛佣兵听到回应现身，需战斗获胜后才能招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult38980 = 1088644873;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-88-Title-90-1-0
+        /// 虚影长廊
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle9010 = 500417927;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-88-Desc-90-2-0
+        /// 虚影长廊的回声让你分不清前后，浮木盒与无影人却始终停在原处。你先查两处不动的东西，还是循声退回？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc9020 = 1823821955;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-88-Name1-90-3-0
+        /// 退回脚步声重合的位置
+        /// </summary>
+        public const int LGMysticRealmChoiceName19030 = 580521465;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-88-Result1-90-4-0
+        /// 脚步重合处藏着翻转地板，你刚停下便滑落暗槽，攀回地面耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult19040 = 224745482;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-88-Name2-90-5-0
+        /// 用灯柄压住浮起木盒
+        /// </summary>
+        public const int LGMysticRealmChoiceName29050 = 1470726272;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-88-Result2-90-6-0
+        /// 木盒卡在升降暗架上，稳住后，你取出了其中的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult29060 = 970599511;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-88-Name3-90-7-0
+        /// 向没有影子的人靠近
+        /// </summary>
+        public const int LGMysticRealmChoiceName39070 = 1722173687;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-88-Result3-90-8-0
+        /// 遮光帷幕后站着一名佣兵，需先赢下战斗，才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult39080 = 1693955448;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-89-Title-91-1-0
+        /// 幽夜石室
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle9110 = 453044961;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-89-Desc-91-2-0
+        /// 幽夜石室的反扣门牌突然移动，石凳跟着让出一道缝，敲击却从墙内传来。你先回敲、查缝，还是翻正门牌？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc9120 = 351391919;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-89-Name1-91-3-0
+        /// 对墙内敲回相同节奏
+        /// </summary>
+        public const int LGMysticRealmChoiceName19130 = 1178298091;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-89-Result1-91-4-0
+        /// 墙内佣兵移开暗门，只有战斗获胜后才接受你的招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult19140 = 712370776;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-89-Name2-91-5-0
+        /// 检查挪动后的石凳脚
+        /// </summary>
+        public const int LGMysticRealmChoiceName29150 = 479171402;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-89-Result2-91-6-0
+        /// 凳脚露出了暗盖，你取出了盖下保存完好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult29160 = 2076059525;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-89-Name3-91-7-0
+        /// 将反扣门牌翻正
+        /// </summary>
+        public const int LGMysticRealmChoiceName39170 = 1161547817;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-89-Result3-91-8-0
+        /// 门牌扯开了暗藏配重，落下的石板迫使你耗力闪避。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult39180 = 2053448638;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-90-Title-92-1-0
+        /// 暗月秘殿
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle9210 = 1675624490;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-90-Desc-92-2-0
+        /// 暗月秘殿的圆窗只映出半轮月，地面缺纹逐渐向门口延伸，披风后的呼吸声却始终平稳。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc9220 = 1186251532;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-90-Name1-92-3-0
+        /// 走向挂披风的壁龛
+        /// </summary>
+        public const int LGMysticRealmChoiceName19230 = 598349704;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-90-Result1-92-4-0
+        /// 壁龛后藏着温和泉气，你停步缓解疲劳，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult19240 = 1573703659;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-90-Name2-92-5-0
+        /// 移动圆窗前的半圆石片
+        /// </summary>
+        public const int LGMysticRealmChoiceName29250 = 150097377;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-90-Result2-92-6-0
+        /// 半圆石片移开窗下封盖，壁龛内放着一批旧日巡守留下的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult29260 = 921689542;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-90-Name3-92-7-0
+        /// 顺着缺纹走到门口
+        /// </summary>
+        public const int LGMysticRealmChoiceName39270 = 331576166;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-90-Result3-92-8-0
+        /// 缺纹牵起地面翻石，你奋力跃过石缝，消耗了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult39280 = 2059097921;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-91-Title-93-1-0
+        /// 盗影旧账
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle9310 = 145114588;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-91-Desc-93-2-0
+        /// 盗影旧账的批注一处要求照日期，一处要求倒序，关键账页还被细针别住。你先查针扣，还是按某条批注整理？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc9320 = 262849768;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-91-Name1-93-3-0
+        /// 按日期拉开桌边抽屉
+        /// </summary>
+        public const int LGMysticRealmChoiceName19330 = 2061707378;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-91-Result1-93-4-0
+        /// 抽屉底的弹簧网突然弹出，你忙着挣脱缠绕，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult19340 = 125749017;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-91-Name2-93-5-0
+        /// 抽出固定账页的细针
+        /// </summary>
+        public const int LGMysticRealmChoiceName29350 = 1184796379;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-91-Result2-93-6-0
+        /// 细针连着桌底暗袋，你取出了夹在里面的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult29360 = 1327595828;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-91-Name3-93-7-0
+        /// 将三页旧账倒序叠放
+        /// </summary>
+        public const int LGMysticRealmChoiceName39370 = 395988704;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-91-Result3-93-8-0
+        /// 纸背的调息符纹拼合起来，缓慢释放的暖意使体力恢复。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult39380 = 1817904439;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-92-Title-94-1-0
+        /// 黑巷密门
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle9410 = 1885710834;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-92-Desc-94-2-0
+        /// 黑巷密门没有把手，门旁的砖上却画着笑脸。巷里传来轻咳，排水沟中的铜片又被摆成了一列。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc9420 = 560831272;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-92-Name1-94-3-0
+        /// 按铜片顺序轻敲门板
+        /// </summary>
+        public const int LGMysticRealmChoiceName19430 = 1266862476;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-92-Result1-94-4-0
+        /// 敲击顺序触发了门后的警戒装置，铁刺从门缝弹出，你退避时损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult19440 = 685551495;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-92-Name2-94-5-0
+        /// 抽出笑脸下的松砖
+        /// </summary>
+        public const int LGMysticRealmChoiceName29450 = 661229041;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-92-Result2-94-6-0
+        /// 砖后藏着防潮封袋，你收起了里面可用的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult29460 = 186907126;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-92-Name3-94-7-0
+        /// 朝咳嗽处报出暗号
+        /// </summary>
+        public const int LGMysticRealmChoiceName39470 = 1055016562;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-92-Result3-94-8-0
+        /// 一名佣兵从门后现身，需先赢下战斗，才可尝试招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult39480 = 319797541;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-93-Title-95-1-0
+        /// 影刃藏窟
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle9510 = 1015743168;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-93-Desc-95-2-0
+        /// 影刃藏窟的三把钝刀牵着彩线挡住入口，洞内人声问你找路还是找人。你先回应人声，还是改动刀线探路？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc9520 = 2014669700;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-93-Name1-95-3-0
+        /// 拔出最靠外的钝刀
+        /// </summary>
+        public const int LGMysticRealmChoiceName19530 = 1481674778;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-93-Result1-95-4-0
+        /// 刀身带起绷紧的暗索，你费力避开回弹，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult19540 = 503312561;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-93-Name2-95-5-0
+        /// 把白线绕回刀柄
+        /// </summary>
+        public const int LGMysticRealmChoiceName29550 = 1867678799;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-93-Result2-95-6-0
+        /// 白线绕紧后拉开了刀架底层，藏在里面的物资并未被人取走。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult29560 = 603215032;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-93-Name3-95-7-0
+        /// 循着问话走入内窟
+        /// </summary>
+        public const int LGMysticRealmChoiceName39570 = 2147053176;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-93-Result3-95-8-0
+        /// 内窟佣兵抽刀迎战，获胜后才可以招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult39580 = 1774553295;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-94-Title-96-1-0
+        /// 暗线驿站
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle9610 = 1884808954;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-94-Desc-96-2-0
+        /// 暗线驿站的信筒已被调换，脚步声指向门帘，隔板又传来敲击。你要先查滚动信筒，还是相信某一处声响？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc9620 = 1030665348;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-94-Name1-96-3-0
+        /// 敲响靠墙的隔板
+        /// </summary>
+        public const int LGMysticRealmChoiceName19630 = 2040421280;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-94-Result1-96-4-0
+        /// 隔板后的佣兵走出试探你，需战斗获胜后才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult19640 = 1919419907;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-94-Name2-96-5-0
+        /// 截住滚动的空筒
+        /// </summary>
+        public const int LGMysticRealmChoiceName29650 = 1638602489;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-94-Result2-96-6-0
+        /// 筒内另有夹层，你从中取出了一份封存物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult29660 = 548342246;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-94-Name3-96-7-0
+        /// 跟着屋内脚步穿过门帘
+        /// </summary>
+        public const int LGMysticRealmChoiceName39670 = 1825953862;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-94-Result3-96-8-0
+        /// 脚步是摆锤敲出的假声，你撞入绳网，挣脱时消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult39680 = 1588639889;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-95-Title-97-1-0
+        /// 无声小巷
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle9710 = 195782828;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-95-Desc-97-2-0
+        /// 无声小巷里听不见任何回响，只有一片铜叶贴着墙移动。巷尾的破帘轻动，地砖却比四周低了半寸。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc9720 = 825846136;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-95-Name1-97-3-0
+        /// 拨开巷尾破帘
+        /// </summary>
+        public const int LGMysticRealmChoiceName19730 = 1563214610;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-95-Result1-97-4-0
+        /// 帘后的清泉槽流着细水，你稍作休整，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult19740 = 1336321025;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-95-Name2-97-5-0
+        /// 将铜叶按回墙上缺纹
+        /// </summary>
+        public const int LGMysticRealmChoiceName29750 = 1185862915;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-95-Result2-97-6-0
+        /// 铜叶嵌回缺纹，墙上松砖外翻，露出巷中旧据点保存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult29760 = 636210716;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-95-Name3-97-7-0
+        /// 试着踩实低陷地砖
+        /// </summary>
+        public const int LGMysticRealmChoiceName39770 = 1193289232;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-95-Result3-97-8-0
+        /// 地砖忽然侧翻，你拼力撑住两侧墙面，耗去了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult39780 = 118945599;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-96-Title-98-1-0
+        /// 隐秘据点
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle9810 = 403681410;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-96-Desc-98-2-0
+        /// 隐秘据点的书架挡住侧门，桌上半圈与椅下划痕像是开启提示，架后却有人踱步。你先试布置，还是查声源？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc9820 = 26380648;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-96-Name1-98-3-0
+        /// 补上桌面的最后一笔
+        /// </summary>
+        public const int LGMysticRealmChoiceName19830 = 545350156;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-96-Result1-98-4-0
+        /// 最后一笔接通了桌内禁制，尖锐震波冲向四周，你护头退开，耗去不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult19840 = 1691269479;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-96-Name2-98-5-0
+        /// 移开靠窗椅子的坐板
+        /// </summary>
+        public const int LGMysticRealmChoiceName29850 = 1586277737;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-96-Result2-98-6-0
+        /// 坐板下塞着密封物资袋，你取出了保存完好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult29860 = 224683702;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-96-Name3-98-7-0
+        /// 推开传来脚步的书架
+        /// </summary>
+        public const int LGMysticRealmChoiceName39870 = 1799013786;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-96-Result3-98-8-0
+        /// 架后的佣兵摆出战斗架势，获胜后才可尝试招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult39880 = 702516717;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-97-Title-99-1-0
+        /// 黑羽密室
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle9910 = 2135801080;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-97-Desc-99-2-0
+        /// 黑羽密室的羽箭指向空墙，面具还留着温度，地板下又响了一声。你先敲墙确认，还是检查刚被碰过的两处？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc9920 = 247018268;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-97-Name1-99-3-0
+        /// 拿起桌边面具
+        /// </summary>
+        public const int LGMysticRealmChoiceName19930 = 1705519146;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-97-Result1-99-4-0
+        /// 面具下藏着开启薄匣的扣片，你取得了匣内物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult19940 = 1432478265;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-97-Name2-99-5-0
+        /// 对着空墙轻叩三下
+        /// </summary>
+        public const int LGMysticRealmChoiceName29950 = 1537507103;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-97-Result2-99-6-0
+        /// 暗墙后的佣兵现身，需在战斗中获胜后才能招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult29960 = 1717372424;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-97-Name3-99-7-0
+        /// 掀开响动处的地板
+        /// </summary>
+        public const int LGMysticRealmChoiceName39970 = 95934360;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-97-Result3-99-8-0
+        /// 地板上的配重骤然移位，你被迫撑住翻板，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult39980 = 166886071;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-98-Title-100-1-0
+        /// 潜行暗道
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle10010 = 1141670074;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-98-Desc-100-2-0
+        /// 潜行暗道的油灯全被朝内转过，脚印在路口突然中断。你发现灯架下露出轮轴，旁边的墙还留着指痕。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc10020 = 192787866;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-98-Name1-100-3-0
+        /// 沿指痕推开侧墙
+        /// </summary>
+        public const int LGMysticRealmChoiceName110030 = 2120260536;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-98-Result1-100-4-0
+        /// 侧墙里的佣兵提灯迎战，获胜之后才可尝试招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult110040 = 1115811003;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-98-Name2-100-5-0
+        /// 转动灯架下的轮轴
+        /// </summary>
+        public const int LGMysticRealmChoiceName210050 = 1319900427;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-98-Result2-100-6-0
+        /// 轮轴放松了承重绳，顶棚碎块落下，躲避消耗了你的体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult210060 = 821523588;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-98-Name3-100-7-0
+        /// 将油灯转向来路
+        /// </summary>
+        public const int LGMysticRealmChoiceName310070 = 893679590;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-98-Result3-100-8-0
+        /// 油灯映出后墙的暗记，你循着标记打开窄柜，收起了柜中的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult310080 = 447464129;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-99-Title-101-1-0
+        /// 旧城暗门
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle10110 = 1738000646;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-99-Desc-101-2-0
+        /// 旧城暗门比墙面低了一截，门前小车上插着半枚铜签。巡夜铃声逐渐接近，你得尽快选一种开门方式。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc10120 = 1271575760;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-99-Name1-101-3-0
+        /// 推着小车撞向门板
+        /// </summary>
+        public const int LGMysticRealmChoiceName110130 = 811124064;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-99-Result1-101-4-0
+        /// 小车撞散了松动支架，你急忙避开落木，消耗了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult110140 = 29729875;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-99-Name2-101-5-0
+        /// 把铜签插进门边缺口
+        /// </summary>
+        public const int LGMysticRealmChoiceName210150 = 204025139;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-99-Result2-101-6-0
+        /// 铜签开启了门侧暗柜，你取出了柜中存放的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult210160 = 975374076;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-99-Name3-101-7-0
+        /// 沿门框轻敲一圈
+        /// </summary>
+        public const int LGMysticRealmChoiceName310170 = 782427734;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-99-Result3-101-8-0
+        /// 回响唤起了门上的旧护符，暖意流过四肢，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult310180 = 637248305;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-100-Title-102-1-0
+        /// 夜行藏所
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle10210 = 1831568756;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-100-Desc-102-2-0
+        /// 夜行藏所的床铺刚被卷起，天窗边挂着细绳，一张倒放的木凳挡在暗门前。你准备怎样探明里面的情况？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc10220 = 1259412356;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-100-Name1-102-3-0
+        /// 拉下天窗边的细绳
+        /// </summary>
+        public const int LGMysticRealmChoiceName110230 = 2096320678;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-100-Result1-102-4-0
+        /// 细绳拴着松动的天窗，窗板与碎瓦一同砸下，你避到床后，损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult110240 = 1209945441;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-100-Name2-102-5-0
+        /// 展开卷起的床铺
+        /// </summary>
+        public const int LGMysticRealmChoiceName210250 = 1487613401;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-100-Result2-102-6-0
+        /// 卷布带动了侧门铃索，警戒佣兵现身，需先赢下战斗，才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult210260 = 435905362;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-100-Name3-102-7-0
+        /// 移开凳子敲响暗门
+        /// </summary>
+        public const int LGMysticRealmChoiceName310270 = 965392816;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-100-Result3-102-8-0
+        /// 暗门旁的传物格滑开，你拿到了一袋封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult310280 = 736605891;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-101-Title-103-1-0
+        /// 灰鼠街巷
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle10310 = 1118554176;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-101-Desc-103-2-0
+        /// 灰鼠街巷的箭头指向一堵墙，墙内鼠叫，陶罐又在轻晃。你先敲墙问讯，还是移动陶罐、推墙探查？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc10320 = 1604261846;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-101-Name1-103-3-0
+        /// 跟着箭头推压砖墙
+        /// </summary>
+        public const int LGMysticRealmChoiceName110330 = 379282926;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-101-Result1-103-4-0
+        /// 砖墙后松脱的沙袋倾下，你费力拨开阻挡，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult110340 = 1347505145;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-101-Name2-103-5-0
+        /// 对墙内轻拍两下
+        /// </summary>
+        public const int LGMysticRealmChoiceName210350 = 1760028001;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-101-Result2-103-6-0
+        /// 墙内回响的是空心货格，轻拍使封板松动，格中的物资重新显露。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult210360 = 939519562;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-101-Name3-103-7-0
+        /// 把陶罐转到缺口朝外
+        /// </summary>
+        public const int LGMysticRealmChoiceName310370 = 142540832;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-101-Result3-103-8-0
+        /// 罐口对准了旧通气阵，温和气流让你恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult310380 = 685256915;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-102-Title-104-1-0
+        /// 密令仓房
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle10410 = 1829988844;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-102-Desc-104-2-0
+        /// 密令仓房的封条上盖着两个相反的印记，门里传出拆箱声。你拿不准该先动封条，还是查清声源。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc10420 = 1033603124;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-102-Name1-104-3-0
+        /// 朝门里念出印记名称
+        /// </summary>
+        public const int LGMysticRealmChoiceName110430 = 662813266;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-102-Result1-104-4-0
+        /// 仓内佣兵现身核验你的实力，战斗获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult110440 = 603788517;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-102-Name2-104-5-0
+        /// 揭开印记重叠的封条
+        /// </summary>
+        public const int LGMysticRealmChoiceName210450 = 397042941;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-102-Result2-104-6-0
+        /// 封条带开了门侧的薄柜，你找到了柜中封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult210460 = 142312406;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-102-Name3-104-7-0
+        /// 从门顶气窗翻入
+        /// </summary>
+        public const int LGMysticRealmChoiceName310470 = 1665148836;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-102-Result3-104-8-0
+        /// 气窗框已经松脱，你被迫悬住身体寻找支点，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult310480 = 173829935;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-103-Title-105-1-0
+        /// 暗锁地窖
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle10510 = 505270072;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-103-Desc-105-2-0
+        /// 暗锁地窖的锁虽没扣住，门槛却擦得发亮，墙内还有呼吸声。你先查隔板与铃绳，还是直接跨过门槛？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc10520 = 397901914;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-103-Name1-105-3-0
+        /// 把小铃挂回门钩
+        /// </summary>
+        public const int LGMysticRealmChoiceName110530 = 793042034;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-103-Result1-105-4-0
+        /// 小铃的重量拉开地窖暗柜，柜中装着一批干燥完好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult110540 = 1812389653;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-103-Name2-105-5-0
+        /// 推开传来呼吸声的隔板
+        /// </summary>
+        public const int LGMysticRealmChoiceName210550 = 316540573;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-103-Result2-105-6-0
+        /// 隔板后佣兵持刃相迎，需先赢下战斗，才能招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult210560 = 1306197158;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-103-Name3-105-7-0
+        /// 直接跨过发亮门槛
+        /// </summary>
+        public const int LGMysticRealmChoiceName310570 = 1388984540;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-103-Result3-105-8-0
+        /// 门槛上的油蜡让你滑入斜坡，费力爬回时消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult310580 = 1045170871;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-104-Title-106-1-0
+        /// 影行小径
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle10610 = 1117045452;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-104-Desc-106-2-0
+        /// 影行小径的足迹时断时续，短杖停在断印处，尽头披风又像在招手。你先查杖、照足迹走，还是靠近披风？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc10620 = 349290468;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-104-Name1-106-3-0
+        /// 照消失的脚印停走交替
+        /// </summary>
+        public const int LGMysticRealmChoiceName110630 = 178953414;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-104-Result1-106-4-0
+        /// 脚印将你引入猎网，绳索骤然收紧，你割断网线挣脱，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult110640 = 378752305;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-104-Name2-106-5-0
+        /// 向披风所在之处靠近
+        /// </summary>
+        public const int LGMysticRealmChoiceName210650 = 520336569;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-104-Result2-106-6-0
+        /// 披风下的佣兵露出身形，需战斗获胜后才能接受招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult210660 = 596391810;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-104-Name3-106-7-0
+        /// 拿起树旁短杖
+        /// </summary>
+        public const int LGMysticRealmChoiceName310670 = 1051200296;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-104-Result3-106-8-0
+        /// 杖身套着的木壳脱落，里面封着一小份物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult310680 = 1657562411;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-105-Title-107-1-0
+        /// 黑市后巷
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle10710 = 1343327840;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-105-Desc-107-2-0
+        /// 黑市后巷挂着闭门牌，屋内却在讨价，窗帘和沟盖也刚动过。你先隔窗搭话、查沟盖，还是移开门牌？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc10720 = 50744894;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-105-Name1-107-3-0
+        /// 掀开微动的地沟盖
+        /// </summary>
+        public const int LGMysticRealmChoiceName110730 = 1821027006;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-105-Result1-107-4-0
+        /// 盖下吊着防水封袋，你取出了袋中完好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult110740 = 55574201;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-105-Name2-107-5-0
+        /// 移开巷口木牌
+        /// </summary>
+        public const int LGMysticRealmChoiceName210750 = 350293937;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-105-Result2-107-6-0
+        /// 木牌连着巷顶的落网，你挣脱缠绕，耗费了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult210760 = 365902570;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-105-Name3-107-7-0
+        /// 隔窗回应屋内声音
+        /// </summary>
+        public const int LGMysticRealmChoiceName310770 = 1854902920;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-105-Result3-107-8-0
+        /// 一名佣兵掀帘现身，想招募他，必须先赢下眼前战斗。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult310780 = 402686475;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-106-Title-108-1-0
+        /// 星辉高塔
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle10810 = 2132569396;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-106-Desc-108-2-0
+        /// 星辉高塔的星图缺了一星，地上银线正在缩短，楼上镜片还在响。你先补查星图，还是登楼查看镜架？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc10820 = 262021684;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-106-Name1-108-3-0
+        /// 把银线接到空星位
+        /// </summary>
+        public const int LGMysticRealmChoiceName110830 = 1658812458;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-106-Result1-108-4-0
+        /// 星图重新聚拢平稳能量，柔和光辉恢复了你的体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult110840 = 1041522221;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-106-Name2-108-5-0
+        /// 循镜片响声登楼
+        /// </summary>
+        public const int LGMysticRealmChoiceName210850 = 818077013;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-106-Result2-108-6-0
+        /// 镜片的响声来自楼上松动的储物柜，你扶住柜门，取出了里面的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult210860 = 1946295838;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-106-Name3-108-7-0
+        /// 将最大的镜片转向窗外
+        /// </summary>
+        public const int LGMysticRealmChoiceName310870 = 365522004;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-106-Result3-108-8-0
+        /// 镜片汇聚的乱流骤然外泄，你拼力退避，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult310880 = 1177819199;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-107-Title-109-1-0
+        /// 秘法残楼
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle10910 = 195929528;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-107-Desc-109-2-0
+        /// 秘法残楼的楼梯通向半截空墙，一本合着的册子浮在窗边。墙上留言说，真正的门没有门框。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc10920 = 134775946;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-107-Name1-109-3-0
+        /// 沿空墙画出一个圆
+        /// </summary>
+        public const int LGMysticRealmChoiceName110930 = 1751572522;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-107-Result1-109-4-0
+        /// 圆纹开启了墙内旧藏格，你取出了其中的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult110940 = 102928061;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-107-Name2-109-5-0
+        /// 把浮册拉回窗台
+        /// </summary>
+        public const int LGMysticRealmChoiceName210950 = 1666872757;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-107-Result2-109-6-0
+        /// 浮册压住了紊乱的残阵，柔和能量帮助你恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult210960 = 349191022;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-107-Name3-109-7-0
+        /// 穿过没有门框的裂口
+        /// </summary>
+        public const int LGMysticRealmChoiceName310970 = 116220796;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-107-Result3-109-8-0
+        /// 裂口里的乱流推挤身体，你费力挣脱，消耗了大量体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult310980 = 473702647;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-108-Title-110-1-0
+        /// 水晶大厅
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle11010 = 568419303;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-108-Desc-110-2-0
+        /// 水晶大厅的晶柱映出不同去路，唯有一串脚印走向无影角落。你要循迹确认，还是先改动晶柱和中央铜盘？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc11020 = 619814839;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-108-Name1-110-3-0
+        /// 将最近的晶柱转开半圈
+        /// </summary>
+        public const int LGMysticRealmChoiceName111030 = 1220243217;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-108-Result1-110-4-0
+        /// 晶柱转过半圈后能量倒灌，碎晶四散飞溅，你挡住面部撤离，损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult111040 = 2128927738;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-108-Name2-110-5-0
+        /// 沿脚印走入角落
+        /// </summary>
+        public const int LGMysticRealmChoiceName211050 = 186521726;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-108-Result2-110-6-0
+        /// 角落里的佣兵撤下遮光幕，需战斗获胜后才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult211060 = 198454913;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-108-Name3-110-7-0
+        /// 把铜盘翻到刻字的一面
+        /// </summary>
+        public const int LGMysticRealmChoiceName311070 = 1950366319;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-108-Result3-110-8-0
+        /// 铜盘暗槽中的物资包露出，你将其完整取了下来。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult311080 = 1929642312;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-109-Title-111-1-0
+        /// 奥术回廊
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle11110 = 2068103135;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-109-Desc-111-2-0
+        /// 奥术回廊的门号不断变化，问候声从几扇门后传来，只有铜环始终不动。你先回应、扣环，还是追着门号试门？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc11120 = 442363257;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-109-Name1-111-3-0
+        /// 回应最先传来的问候
+        /// </summary>
+        public const int LGMysticRealmChoiceName111130 = 141890149;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-109-Result1-111-4-0
+        /// 门后的佣兵现身试探你，需先赢下战斗，才能谈招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult111140 = 352523510;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-109-Name2-111-5-0
+        /// 追着门号推开最近的门
+        /// </summary>
+        public const int LGMysticRealmChoiceName211150 = 1363944514;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-109-Result2-111-6-0
+        /// 门后的反转气流将你卷回廊中，稳住脚步耗去了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult211160 = 1777398341;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-109-Name3-111-7-0
+        /// 将不动的铜环扣入墙槽
+        /// </summary>
+        public const int LGMysticRealmChoiceName311170 = 1862843427;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-109-Result3-111-8-0
+        /// 铜环扣入墙槽，回廊的小型补给格自动开启，里面留着可用的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult311180 = 288881316;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-110-Title-112-1-0
+        /// 魔纹书库
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle11210 = 615896268;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-110-Desc-112-2-0
+        /// 魔纹书库的书架互相移位，一枚书签被留在半空。桌上只有一句批注：别让最后一列合拢。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc11220 = 1059513210;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-110-Name1-112-3-0
+        /// 穿过最后一列书架
+        /// </summary>
+        public const int LGMysticRealmChoiceName111230 = 259146086;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-110-Result1-112-4-0
+        /// 守库佣兵在架后现身，需战斗获胜后，才可尝试招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult111240 = 1155465389;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-110-Name2-112-5-0
+        /// 取下半空中的书签
+        /// </summary>
+        public const int LGMysticRealmChoiceName211250 = 192640121;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-110-Result2-112-6-0
+        /// 书签系着架顶藏袋，你从中拿到了一批封好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult211260 = 204489126;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-110-Name3-112-7-0
+        /// 用肩膀撑住移动书架
+        /// </summary>
+        public const int LGMysticRealmChoiceName311270 = 1916330772;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-110-Result3-112-8-0
+        /// 书架的力道远超预料，你用尽力气推回架体，体力受到消耗。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult311280 = 1574651739;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-111-Title-113-1-0
+        /// 星辰观台
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle11310 = 1009096396;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-111-Desc-113-2-0
+        /// 星辰观台的望筒锁在朝地的位置，镜盖刻着另一片星空，楼下扶绳还在晃。你先调镜盖、查楼下，还是转筒？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc11320 = 1858754892;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-111-Name1-113-3-0
+        /// 将镜盖扣回望筒
+        /// </summary>
+        public const int LGMysticRealmChoiceName111330 = 1722907290;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-111-Result1-113-4-0
+        /// 镜盖上的卡榫与望筒底座吻合，暗格随即弹出，里面收着一包观测物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult111340 = 1002656281;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-111-Name2-113-5-0
+        /// 顺着扶绳下到阶梯后
+        /// </summary>
+        public const int LGMysticRealmChoiceName211350 = 891591581;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-111-Result2-113-6-0
+        /// 阶梯后的佣兵转身迎战，获胜后，才能尝试招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult211360 = 721130442;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-111-Name3-113-7-0
+        /// 将望筒转向天顶
+        /// </summary>
+        public const int LGMysticRealmChoiceName311370 = 675355384;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-111-Result3-113-8-0
+        /// 底座的配重失去平衡，你奋力稳住倾倒镜架，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult311380 = 1322514855;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-112-Title-114-1-0
+        /// 秘能实验
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle11410 = 826982776;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-112-Desc-114-2-0
+        /// 秘能实验的仪器在空屋里重复同一声报数，桌边封袋不断鼓起，隔墙却有人故意报出另一个数字。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc11420 = 1010210506;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-112-Name1-114-3-0
+        /// 按住鼓起的封袋
+        /// </summary>
+        public const int LGMysticRealmChoiceName111430 = 1705562062;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-112-Result1-114-4-0
+        /// 袋内只是被挤压的物资包，你打开外袋后将其收好。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult111440 = 1160291173;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-112-Name2-114-5-0
+        /// 对隔墙报出自己的数字
+        /// </summary>
+        public const int LGMysticRealmChoiceName211450 = 1578018729;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-112-Result2-114-6-0
+        /// 墙后佣兵推门现身，需先赢下战斗，才能尝试招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult211460 = 805372406;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-112-Name3-114-7-0
+        /// 将计数轮拨回起点
+        /// </summary>
+        public const int LGMysticRealmChoiceName311470 = 841674220;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-112-Result3-114-8-0
+        /// 计数轮归零后启动了过载试验，闪光与气浪把你逼退，耗去不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult311480 = 1895693939;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-113-Title-115-1-0
+        /// 元素法阵
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle11510 = 611078560;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-113-Desc-115-2-0
+        /// 元素法阵的近路要穿过暗角，木杖卡住阵边石缝，残缺脚印却绕向后侧。你先查杖、循迹，还是入阵？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc11520 = 290381904;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-113-Name1-115-3-0
+        /// 抽出石缝中的木杖
+        /// </summary>
+        public const int LGMysticRealmChoiceName111530 = 1274750354;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-113-Result1-115-4-0
+        /// 抽杖的响动引来守阵佣兵，需战斗获胜后，才可尝试招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult111540 = 1777917281;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-113-Name2-115-5-0
+        /// 沿残留脚印绕到阵后
+        /// </summary>
+        public const int LGMysticRealmChoiceName211550 = 860178397;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-113-Result2-115-6-0
+        /// 阵后的空营地留着密封物资，你将它们完整收好。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult211560 = 96174922;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-113-Name3-115-7-0
+        /// 直接踩进熄灭的一角
+        /// </summary>
+        public const int LGMysticRealmChoiceName311570 = 1395683952;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-113-Result3-115-8-0
+        /// 失衡元素从脚下翻涌而起，你拼力跃离，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult311580 = 1267618367;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-114-Title-116-1-0
+        /// 法术庭院
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle11610 = 1171147908;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-114-Desc-116-2-0
+        /// 法术庭院的扫帚只扫门前一砖，石像又反复转来挡路，藤墙后有人问你姓名。你先回应，还是改动两件器物？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc11620 = 918160026;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-114-Name1-116-3-0
+        /// 扶正不停转动的石像
+        /// </summary>
+        public const int LGMysticRealmChoiceName111630 = 896643846;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-114-Result1-116-4-0
+        /// 石像压住的乱流突然冲出，你抵住冲击撤退，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult111640 = 812668725;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-114-Name2-116-5-0
+        /// 将扫帚靠回亭柱
+        /// </summary>
+        public const int LGMysticRealmChoiceName211650 = 1103519961;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-114-Result2-116-6-0
+        /// 扫帚停住了紊乱的小阵，亭中清气让你的体力逐渐恢复。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult211660 = 1584056686;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-114-Name3-116-7-0
+        /// 隔着藤墙报出名号
+        /// </summary>
+        public const int LGMysticRealmChoiceName311670 = 1629868980;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-114-Result3-116-8-0
+        /// 藤墙后的传声管弹出一张取物牌，你按牌上的位置，从亭旁领到了封好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult311680 = 1494062611;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-115-Title-117-1-0
+        /// 奥能石室
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle11710 = 857324228;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-115-Desc-117-2-0
+        /// 奥能石室的圆石悬在桌上，桌脚刻着“先放下”的字样。可地上的凹槽并不比圆石更大。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc11720 = 1473001228;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-115-Name1-117-3-0
+        /// 将圆石放入地面凹槽
+        /// </summary>
+        public const int LGMysticRealmChoiceName111730 = 870197970;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-115-Result1-117-4-0
+        /// 圆石缩小并与槽纹接合，柔和能量帮助你恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult111740 = 1474625913;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-115-Name2-117-5-0
+        /// 查看桌脚刻字的背面
+        /// </summary>
+        public const int LGMysticRealmChoiceName211750 = 1640409205;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-115-Result2-117-6-0
+        /// 字板后是一只薄夹柜，你从柜中取出了一批物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult211760 = 1203455114;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-115-Name3-117-7-0
+        /// 用双手托住悬石上抬
+        /// </summary>
+        public const int LGMysticRealmChoiceName311770 = 372761040;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-115-Result3-117-8-0
+        /// 悬石反而骤然下压，你拼力支撑后才脱身，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult311780 = 1852646599;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-116-Title-118-1-0
+        /// 符文高塔
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle11810 = 1995237640;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-116-Desc-118-2-0
+        /// 符文高塔的阶梯符号每隔几步便反向，顶层有敲窗声，门口沙箱却被倒扣。你先信窗声，还是查沙箱与符号？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc11820 = 1579376650;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-116-Name1-118-3-0
+        /// 登上敲窗的那层平台
+        /// </summary>
+        public const int LGMysticRealmChoiceName111830 = 1888399022;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-116-Result1-118-4-0
+        /// 平台佣兵提杖迎战，获胜后才可尝试招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult111840 = 657929997;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-116-Name2-118-5-0
+        /// 翻开倒放的沙箱
+        /// </summary>
+        public const int LGMysticRealmChoiceName211850 = 310886649;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-116-Result2-118-6-0
+        /// 箱底夹着未被细沙损坏的物资，你把它们取了出来。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult211860 = 2123414430;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-116-Name3-118-7-0
+        /// 将门边符号倒着读一遍
+        /// </summary>
+        public const int LGMysticRealmChoiceName311870 = 980798524;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-116-Result3-118-8-0
+        /// 倒读的符号成了错误口令，门边符文炸成碎光，你躲避时损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult311880 = 1670084091;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-117-Title-119-1-0
+        /// 星界平台
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle11910 = 1672969648;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-117-Desc-119-2-0
+        /// 星界平台的边缘漂浮着半截台阶，中央的指针始终背向你。来路正在变淡，脚边还有一段松开的绳扣。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc11920 = 1188443144;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-117-Name1-119-3-0
+        /// 踏上漂浮的半截台阶
+        /// </summary>
+        public const int LGMysticRealmChoiceName111930 = 963848458;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-117-Result1-119-4-0
+        /// 台阶骤然翻转，你抓紧边缘才稳住身体，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult111940 = 317715041;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-117-Name2-119-5-0
+        /// 将松开的绳扣系回石环
+        /// </summary>
+        public const int LGMysticRealmChoiceName211950 = 801478581;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-117-Result2-119-6-0
+        /// 绳扣系牢后吊起了石环下的小篮，篮中的物资被油布妥善包着。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult211960 = 323664698;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-117-Name3-119-7-0
+        /// 循指针背面绕行
+        /// </summary>
+        public const int LGMysticRealmChoiceName311970 = 488644648;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-117-Result3-119-8-0
+        /// 平台背后的佣兵现身，需先赢下战斗，才会接受招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult311980 = 1823022687;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-118-Title-120-1-0
+        /// 晶核工坊
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle12010 = 1017151753;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-118-Desc-120-2-0
+        /// 晶核工坊的晶核只有外壳在转，工台下不断传出碰撞声。一只厚手套被压在分流杆旁，你先动什么？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc12020 = 71676307;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-118-Name1-120-3-0
+        /// 拿起分流杆旁的手套
+        /// </summary>
+        public const int LGMysticRealmChoiceName112030 = 463759927;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-118-Result1-120-4-0
+        /// 工台后的佣兵走出来试探你，需战斗获胜后才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult112040 = 1470066676;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-118-Name2-120-5-0
+        /// 掀开工台下的挡板
+        /// </summary>
+        public const int LGMysticRealmChoiceName212050 = 883441776;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-118-Result2-120-6-0
+        /// 碰撞声来自松动的物资匣，你稳住匣子后取出了物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult212060 = 81951431;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-118-Name3-120-7-0
+        /// 把转动的晶核外壳按住
+        /// </summary>
+        public const int LGMysticRealmChoiceName312070 = 505629197;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-118-Result3-120-8-0
+        /// 外壳蓄积的力道反冲而来，你奋力抽身，耗去了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult312080 = 1917831106;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-119-Title-121-1-0
+        /// 魔导长廊
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle12110 = 1709277905;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-119-Desc-121-2-0
+        /// 魔导长廊的灯接连熄灭，前方门缝仍亮，招呼声却从身后传来。你先回应、调整灯罩，还是查看门缝？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc12120 = 2067664709;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-119-Name1-121-3-0
+        /// 伸手探入发光门缝
+        /// </summary>
+        public const int LGMysticRealmChoiceName112130 = 854118035;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-119-Result1-121-4-0
+        /// 门后蓄着强劲乱流，你被推得连连后退，体力受到消耗。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult112140 = 1528154384;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-119-Name2-121-5-0
+        /// 回头回应那句提醒
+        /// </summary>
+        public const int LGMysticRealmChoiceName212150 = 1033439716;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-119-Result2-121-6-0
+        /// 提醒来自一只回声匣，匣下刻着储物标记，你据此找到了廊边藏柜里的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult212160 = 787588787;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-119-Name3-121-7-0
+        /// 将廊边灯罩反向扣合
+        /// </summary>
+        public const int LGMysticRealmChoiceName312170 = 68961825;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-119-Result3-121-8-0
+        /// 灯罩导正了游离魔力，稳定的光流让你恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult312180 = 1221836566;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-120-Title-122-1-0
+        /// 元素书塔
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle12210 = 1541587036;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-120-Desc-122-2-0
+        /// 元素书塔的台阶交替升落，四本书各指一条路，羽笔又卡着扶手。你先查书与羽笔，还是问一问上层门后？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc12220 = 210867112;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-120-Name1-122-3-0
+        /// 将四本书合成一叠
+        /// </summary>
+        public const int LGMysticRealmChoiceName112230 = 245497618;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-120-Result1-122-4-0
+        /// 四本书叠合后压住试验阵眼，失衡的元素冲击桌面，你撤开时耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult112240 = 1085231909;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-120-Name2-122-5-0
+        /// 敲响书塔上层的隔门
+        /// </summary>
+        public const int LGMysticRealmChoiceName212250 = 1721410289;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-120-Result2-122-6-0
+        /// 隔门旁旧传物格转开，你收起了其中封好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult212260 = 1912206802;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-120-Name3-122-7-0
+        /// 拔出扶手上的羽笔
+        /// </summary>
+        public const int LGMysticRealmChoiceName312270 = 818346540;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-120-Result3-122-8-0
+        /// 羽笔牵动扶手铃索，守塔佣兵循声现身，需战斗获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult312280 = 920575863;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-121-Title-123-1-0
+        /// 沉眠地窟
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle12310 = 1773326804;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-121-Desc-123-2-0
+        /// 沉眠地窟里忽然响起清醒的脚步，入口的旧布无风飘起，深处石门却正缓缓下沉。你先赶往哪一处？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc12320 = 1600196386;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-121-Name1-123-3-0
+        /// 解下入口旧布
+        /// </summary>
+        public const int LGMysticRealmChoiceName112330 = 1500300310;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-121-Result1-123-4-0
+        /// 旧布包着一只防潮物资筒，你取出了其中保存完好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult112340 = 831230137;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-121-Name2-123-5-0
+        /// 跟上深处的脚步声
+        /// </summary>
+        public const int LGMysticRealmChoiceName212350 = 882424877;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-121-Result2-123-6-0
+        /// 巡守佣兵停步迎战，只有获胜后才能与他谈招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult212360 = 542325494;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-121-Name3-123-7-0
+        /// 抢在石门落下前穿过
+        /// </summary>
+        public const int LGMysticRealmChoiceName312370 = 221271688;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-121-Result3-123-8-0
+        /// 石门压碎地面的松石，你费力翻滚逃离，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult312380 = 2143607667;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-122-Title-124-1-0
+        /// 封印石门
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle12410 = 832045148;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-122-Desc-124-2-0
+        /// 封印石门上有一块刚被擦亮的铭牌，门边石柱正在轻颤。柱后的声音让你报出名字，门上的锁却已打开。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc12420 = 697324336;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-122-Name1-124-3-0
+        /// 推开已经解锁的石门
+        /// </summary>
+        public const int LGMysticRealmChoiceName112430 = 1512025110;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-122-Result1-124-4-0
+        /// 失衡石门向内猛倾，你拼力抵住门沿，消耗了大量体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult112440 = 518986913;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-122-Name2-124-5-0
+        /// 把铭牌按回门心缺口
+        /// </summary>
+        public const int LGMysticRealmChoiceName212450 = 1180791533;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-122-Result2-124-6-0
+        /// 铭牌复位解除了门心暗锁，石门侧面的补给舱打开，里面的物资可供取用。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult212460 = 215840926;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-122-Name3-124-7-0
+        /// 朝石柱后说明来意
+        /// </summary>
+        public const int LGMysticRealmChoiceName312470 = 1212244744;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-122-Result3-124-8-0
+        /// 守门佣兵现身戒备，需战斗获胜后，才能接受你的招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult312480 = 953742667;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-123-Title-125-1-0
+        /// 地下王庭
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle12510 = 73649844;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-123-Desc-125-2-0
+        /// 地下王庭的排水口被木盒堵住，积水逼近圆形空地，座椅却全被移到一边。你先移盒、查圆心，还是搬回椅子？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc12520 = 1992221310;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-123-Name1-125-3-0
+        /// 将圆心的石片摆正
+        /// </summary>
+        public const int LGMysticRealmChoiceName112530 = 142005314;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-123-Result1-125-4-0
+        /// 地脉水流重新穿过圆纹，舒缓气息让你的体力得到恢复。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult112540 = 1486301901;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-123-Name2-125-5-0
+        /// 把木盒移离排水口
+        /// </summary>
+        public const int LGMysticRealmChoiceName212550 = 1848360657;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-123-Result2-125-6-0
+        /// 盒中封着王庭遗留的物资，你将它们从积水边带走。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult212560 = 2142040618;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-123-Name3-125-7-0
+        /// 将座椅推回原位
+        /// </summary>
+        public const int LGMysticRealmChoiceName312570 = 1790659916;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-123-Result3-125-8-0
+        /// 椅脚扯住地毯下的绊索，你被落网困住，挣脱耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult312580 = 2025795423;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-124-Title-126-1-0
+        /// 遗忘通道
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle12610 = 1977553004;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-124-Desc-126-2-0
+        /// 遗忘通道的路标写着你的来向，墙里的回声却称前方才是出口。路牌、帘门和石槽间没有其他提示。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc12620 = 1659934120;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-124-Name1-126-3-0
+        /// 清开石槽中的碎砂
+        /// </summary>
+        public const int LGMysticRealmChoiceName112630 = 1106580946;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-124-Result1-126-4-0
+        /// 碎砂下的压板失去阻挡，墙内重锤横扫通道，你匍匐避过，损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult112640 = 718481253;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-124-Name2-126-5-0
+        /// 推开传出回声的帘门
+        /// </summary>
+        public const int LGMysticRealmChoiceName212650 = 270834169;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-124-Result2-126-6-0
+        /// 回声来自帘后的旧传声管，旁边藏着一批封存物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult212660 = 891301866;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-124-Name3-126-7-0
+        /// 将路牌从支架上抽下
+        /// </summary>
+        public const int LGMysticRealmChoiceName312670 = 289617556;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-124-Result3-126-8-0
+        /// 路牌带动墙后的警戒扣，佣兵现身，需先赢下战斗，才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult312680 = 675637503;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-125-Title-127-1-0
+        /// 黑岩深渊
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle12710 = 2054963332;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-125-Desc-127-2-0
+        /// 黑岩深渊的桥头被铁链拦住，岩壁灯影下有敲击声。你先回应、固定晃灯，还是直接解开桥链？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc12720 = 1530447594;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-125-Name1-127-3-0
+        /// 将晃灯固定在岩钩上
+        /// </summary>
+        public const int LGMysticRealmChoiceName112730 = 1778835230;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-125-Result1-127-4-0
+        /// 灯光唤醒岩面的调息纹，温和力量让你恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult112740 = 2056180113;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-125-Name2-127-5-0
+        /// 拉开锁桥铁链的扣环
+        /// </summary>
+        public const int LGMysticRealmChoiceName212750 = 1226761037;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-125-Result2-127-6-0
+        /// 扣环松开后桥身猛然下坠，你拼力攀回岩边，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult212760 = 1801625910;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-125-Name3-127-7-0
+        /// 沿岩壁回应敲击声
+        /// </summary>
+        public const int LGMysticRealmChoiceName312770 = 1583664072;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-125-Result3-127-8-0
+        /// 岩壁的回声暴露了封闭货洞，拨开遮石后，你找到了旧矿道的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult312780 = 1490531347;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-126-Title-128-1-0
+        /// 失落墓室
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle12810 = 879816492;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-126-Desc-128-2-0
+        /// 失落墓室的石桌上摆着一只空杯，杯口对着半开的侧门。有人在门后挪动石块，桌腿又压着布角。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc12820 = 865615392;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-126-Name1-128-3-0
+        /// 走入挪动石块的侧门
+        /// </summary>
+        public const int LGMysticRealmChoiceName112830 = 1364423118;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-126-Result1-128-4-0
+        /// 侧室佣兵举盾相迎，需战斗获胜后才能尝试招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult112840 = 88578409;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-126-Name2-128-5-0
+        /// 抽出桌腿下的布角
+        /// </summary>
+        public const int LGMysticRealmChoiceName212850 = 995374429;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-126-Result2-128-6-0
+        /// 布角连着封好的物资包，你将它完整拖出了石桌。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult212860 = 1716258894;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-126-Name3-128-7-0
+        /// 端起石桌上的空杯
+        /// </summary>
+        public const int LGMysticRealmChoiceName312870 = 1865941864;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-126-Result3-128-8-0
+        /// 杯底牵动暗扣，石桌旁的翻板张开，你费力攀回地面才脱身。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult312880 = 1797991787;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-127-Title-129-1-0
+        /// 古王陵寝
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle12910 = 1010666180;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-127-Desc-129-2-0
+        /// 古王陵寝的正门沉重难推，新脚印却绕向侧廊，石狮缺眼，铜铃又被布裹住。你先循迹，还是改动门边布置？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc12920 = 1320213790;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-127-Name1-129-3-0
+        /// 拆去铜铃外的布条
+        /// </summary>
+        public const int LGMysticRealmChoiceName112930 = 1746946466;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-127-Result1-129-4-0
+        /// 布条压着的弹片猛然弹起，你忙着避开回弹，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult112940 = 915644525;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-127-Name2-129-5-0
+        /// 把石狮的松眼石推回
+        /// </summary>
+        public const int LGMysticRealmChoiceName212950 = 1288102569;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-127-Result2-129-6-0
+        /// 眼石推回后松开狮座暗扣，座下并无墓道，只有一批密封的守陵物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult212960 = 1872066162;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-127-Name3-129-7-0
+        /// 沿新脚印走向侧廊
+        /// </summary>
+        public const int LGMysticRealmChoiceName312970 = 1728891732;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-127-Result3-129-8-0
+        /// 侧廊佣兵现身戒备，只有赢下战斗后，才可以招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult312980 = 1552793927;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-128-Title-130-1-0
+        /// 幽暗矿洞
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle13010 = 1246918783;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-128-Desc-130-2-0
+        /// 幽暗矿洞的矿车留在斜坡上，一面铜镜却对着洞壁。远处有人来回踱步，每次都停在同一块石头旁。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc13020 = 143832203;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-128-Name1-130-3-0
+        /// 走到反复停步的石头旁
+        /// </summary>
+        public const int LGMysticRealmChoiceName113030 = 1301850093;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-128-Result1-130-4-0
+        /// 石后的佣兵转身迎战，获胜后才能尝试招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult113040 = 1168393294;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-128-Name2-130-5-0
+        /// 卸下斜坡矿车的侧板
+        /// </summary>
+        public const int LGMysticRealmChoiceName213050 = 127767078;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-128-Result2-130-6-0
+        /// 侧板内层封着旧物资包，你取出了其中仍可使用的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult213060 = 1933586161;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-128-Name3-130-7-0
+        /// 把铜镜转向洞口
+        /// </summary>
+        public const int LGMysticRealmChoiceName313070 = 1748946363;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-128-Result3-130-8-0
+        /// 镜光惊动洞顶残存的警戒符，碎石接连落下，你抢到岩台旁，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult313080 = 1537418172;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-129-Title-131-1-0
+        /// 破碎回廊
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle13110 = 233159843;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-129-Desc-131-2-0
+        /// 破碎回廊的两截地面正在错开，一只长箱横在裂缝旁，另一侧的人影向你打了个难辨的手势。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc13120 = 1092568565;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-129-Name1-131-3-0
+        /// 跃向正在错开的地面
+        /// </summary>
+        public const int LGMysticRealmChoiceName113130 = 665771805;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-129-Result1-131-4-0
+        /// 落脚石板突然滑移，你费力抓住断沿，消耗了大量体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult113140 = 396629670;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-129-Name2-131-5-0
+        /// 拉回裂缝旁的长箱
+        /// </summary>
+        public const int LGMysticRealmChoiceName213150 = 1694132062;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-129-Result2-131-6-0
+        /// 长箱里装着防潮物资，你将它们从裂缝边带了出来。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult213160 = 1839525329;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-129-Name3-131-7-0
+        /// 向对面人影报出名号
+        /// </summary>
+        public const int LGMysticRealmChoiceName313170 = 1602961179;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-129-Result3-131-8-0
+        /// 对面的佣兵走出暗处，需先赢下战斗，才能尝试招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult313180 = 863716724;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-130-Title-132-1-0
+        /// 元素裂穴
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle13210 = 1662612108;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-130-Desc-132-2-0
+        /// 元素裂穴一半吐雾、一半落砂，中间的石盘不断转动。你听见裂壁后有脚步，却看不见进入的缝隙。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc13220 = 1404464554;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-130-Name1-132-3-0
+        /// 把石盘转到雾砂交界
+        /// </summary>
+        public const int LGMysticRealmChoiceName113230 = 546944922;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-130-Result1-132-4-0
+        /// 交错元素在石盘上平衡下来，柔和能量使你的体力恢复。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult113240 = 228502681;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-130-Name2-132-5-0
+        /// 朝裂壁后轻敲石块
+        /// </summary>
+        public const int LGMysticRealmChoiceName213250 = 261580385;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-130-Result2-132-6-0
+        /// 敲击让裂壁后的空腔传来回音，你移开薄石，取出了藏在其中的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult213260 = 338121206;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-130-Name3-132-7-0
+        /// 从落砂一侧挤入裂穴
+        /// </summary>
+        public const int LGMysticRealmChoiceName313270 = 1734631408;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-130-Result3-132-8-0
+        /// 松砂突然加速下泄，你奋力攀回原处，耗去了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult313280 = 264037215;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-131-Title-133-1-0
+        /// 远古神殿
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle13310 = 1948199992;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-131-Desc-133-2-0
+        /// 远古神殿的柱文要求翻正祭桌，门边刻字却让你遮住眼纹，两者彼此矛盾。你先查桌底，还是依某种提示行动？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc13320 = 286451812;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-131-Name1-133-3-0
+        /// 将最靠近的祭桌翻正
+        /// </summary>
+        public const int LGMysticRealmChoiceName113330 = 1542226922;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-131-Result1-133-4-0
+        /// 祭桌牵动失衡石柱，倾落的碎块逼得你连连闪避，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult113340 = 1254188433;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-131-Name2-133-5-0
+        /// 查看倒置祭桌的夹层
+        /// </summary>
+        public const int LGMysticRealmChoiceName213350 = 466815785;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-131-Result2-133-6-0
+        /// 桌底夹层存着密封物资，你取出了保存完好的部分。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult213360 = 1332404134;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-131-Name3-133-7-0
+        /// 让手中石片遮住眼纹
+        /// </summary>
+        public const int LGMysticRealmChoiceName313370 = 108675024;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-131-Result3-133-8-0
+        /// 石片补齐旧阵的空位，平静暖流帮助你恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult313380 = 232355031;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-132-Title-134-1-0
+        /// 废墟宫殿
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle13410 = 752116808;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-132-Desc-134-2-0
+        /// 废墟宫殿的地毯卷出一条窄路，路尾帘子轻动，窗边铜杯又不停转。你先循路查帘，还是展开地毯、稳住杯子？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc13420 = 1295036298;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-132-Name1-134-3-0
+        /// 倒扣窗边的铜杯
+        /// </summary>
+        public const int LGMysticRealmChoiceName113430 = 1448137250;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-132-Result1-134-4-0
+        /// 铜杯倒扣时触发桌沿绊索，窗上铁框猛然坠下，你闪避中损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult113440 = 171360881;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-132-Name2-134-5-0
+        /// 展开地毯最厚的一段
+        /// </summary>
+        public const int LGMysticRealmChoiceName213450 = 71629393;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-132-Result2-134-6-0
+        /// 毯中夹着封好的物资包，你解开绳扣将其收好。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult213460 = 941303350;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-132-Name3-134-7-0
+        /// 顺窄路走到帘后
+        /// </summary>
+        public const int LGMysticRealmChoiceName313470 = 591267624;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-132-Result3-134-8-0
+        /// 帘后佣兵举剑试探你，需先赢下战斗，才能招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult313480 = 1306050999;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-133-Title-135-1-0
+        /// 沉没遗城
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle13510 = 1877453644;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-133-Desc-135-2-0
+        /// 沉没遗城的门廊不断传来干燥脚步，门外却已涨水，旧泉池和水闸都在震动。你先喊话，还是查两处水路？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc13520 = 1489049512;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-133-Name1-135-3-0
+        /// 将撬杆从水闸上取下
+        /// </summary>
+        public const int LGMysticRealmChoiceName113530 = 930560082;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-133-Result1-135-4-0
+        /// 撬杆被取下后露出水闸旁的维修格，格中封存着一小批物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult113540 = 1261360217;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-133-Name2-135-5-0
+        /// 朝干燥的门廊喊话
+        /// </summary>
+        public const int LGMysticRealmChoiceName213550 = 1206890969;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-133-Result2-135-6-0
+        /// 门廊里的佣兵现身迎战，获胜后，才可尝试招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult213560 = 278769974;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-133-Name3-135-7-0
+        /// 修复岸边旧泉池
+        /// </summary>
+        public const int LGMysticRealmChoiceName313570 = 524220264;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-133-Result3-135-8-0
+        /// 池底薄石被水压冲开，你忙着避开泥水和碎石，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult313580 = 918780287;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-134-Title-136-1-0
+        /// 断裂王座
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle13610 = 1189669748;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-134-Desc-136-2-0
+        /// 断裂王座的扶手被一根铁杆撑着，座后的人影一动不动。地上的碎毯又像盖住了什么，你打算先查哪里？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc13620 = 1044694394;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-134-Name1-136-3-0
+        /// 拔出扶手下的铁杆
+        /// </summary>
+        public const int LGMysticRealmChoiceName113630 = 850742370;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-134-Result1-136-4-0
+        /// 失去支撑的石座侧倾，你拼力躲开碎石，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult113640 = 1642065017;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-134-Name2-136-5-0
+        /// 卷起座前碎毯
+        /// </summary>
+        public const int LGMysticRealmChoiceName213650 = 1062997009;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-134-Result2-136-6-0
+        /// 碎毯下的防潮物资袋露出，你将里面的物资取走。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult213660 = 972694686;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-134-Name3-136-7-0
+        /// 走到王座后面
+        /// </summary>
+        public const int LGMysticRealmChoiceName313670 = 510373272;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-134-Result3-136-8-0
+        /// 座后佣兵收起伪装现身，只有赢下战斗后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult313680 = 433338687;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-135-Title-137-1-0
+        /// 荒废圣堂
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle13710 = 1470510632;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-135-Desc-137-2-0
+        /// 荒废圣堂的长椅围着石砖，钟绳打结，讲台后有人呼唤。你先到台后问清，还是改动钟绳与石砖？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc13720 = 1186564324;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-135-Name1-137-3-0
+        /// 走向讲台说明来意
+        /// </summary>
+        public const int LGMysticRealmChoiceName113730 = 250600642;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-135-Result1-137-4-0
+        /// 讲台下的留言板指向侧门储物间，你依照指引找到了仍能使用的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult113740 = 855591457;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-135-Name2-137-5-0
+        /// 把钟绳绕到侧面铁钩
+        /// </summary>
+        public const int LGMysticRealmChoiceName213750 = 537429545;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-135-Result2-137-6-0
+        /// 钟绳绕上铁钩后拉开通气盖，温和暖流缓解疲劳，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult213760 = 2035636862;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-135-Name3-137-7-0
+        /// 翻开围圈中央的石砖
+        /// </summary>
+        public const int LGMysticRealmChoiceName313770 = 208158856;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-135-Result3-137-8-0
+        /// 砖下的绊索牵落一片横架，你费力闪避，耗去了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult313780 = 1569397447;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-136-Title-138-1-0
+        /// 集结遗碑
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle13810 = 493206920;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-136-Desc-138-2-0
+        /// 集结遗碑上的名册被纸条遮住，纸条只写着一个日期。碑旁的石盘与帐后脚步声同时停了下来。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc13820 = 521471546;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-136-Name1-138-3-0
+        /// 转动碑旁石盘一圈
+        /// </summary>
+        public const int LGMysticRealmChoiceName113830 = 1136700154;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-136-Result1-138-4-0
+        /// 石盘拖动了断裂的配重轴，碑旁的石块纷纷倾倒，你跳开时耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult113840 = 757863489;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-136-Name2-138-5-0
+        /// 朝帐后念出那个日期
+        /// </summary>
+        public const int LGMysticRealmChoiceName213850 = 593244609;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-136-Result2-138-6-0
+        /// 帐边的旧传物柜应声开启，你拿到了一包完好物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult213860 = 1187727742;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-136-Name3-138-7-0
+        /// 揭下名册上的纸条
+        /// </summary>
+        public const int LGMysticRealmChoiceName313870 = 249973968;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-136-Result3-138-8-0
+        /// 纸条牵响隐蔽的小铃，佣兵现身，需战斗获胜后，才能接受招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult313880 = 642417175;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-137-Title-139-1-0
+        /// 旧约营火
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle13910 = 867039476;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-137-Desc-139-2-0
+        /// 旧约营火只摆两只空碗，火架却挂着三枚铜牌，缺席者的座位仍温热。你先查碗、敲牌，还是把多出的牌卸下？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc13920 = 1518447440;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-137-Name1-139-3-0
+        /// 把第三枚铜牌投入余烬
+        /// </summary>
+        public const int LGMysticRealmChoiceName113930 = 1937631530;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-137-Result1-139-4-0
+        /// 铜牌触发火架的弹索，四散的炭灰逼得你耗力躲避。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult113940 = 822408089;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-137-Name2-139-5-0
+        /// 敲响最外侧铜牌
+        /// </summary>
+        public const int LGMysticRealmChoiceName213950 = 2005114329;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-137-Result2-139-6-0
+        /// 岩后的佣兵返回营火边，需先赢下战斗，才能接受招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult213960 = 1303915966;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-137-Name3-139-7-0
+        /// 翻过靠火的空碗
+        /// </summary>
+        public const int LGMysticRealmChoiceName313970 = 159497776;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-137-Result3-139-8-0
+        /// 碗底压着储物格的扣片，你据此打开座下夹箱，取出了封存物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult313980 = 1764007215;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-138-Title-140-1-0
+        /// 远征营地
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle14010 = 1796628989;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-138-Desc-140-2-0
+        /// 远征营地的地图被画了两次来路，指挥帐的门没有系紧。一排倒扣头盔挡在地图与帐门之间。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc14020 = 1070256559;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-138-Name1-140-3-0
+        /// 到指挥帐前报到
+        /// </summary>
+        public const int LGMysticRealmChoiceName114030 = 957850583;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-138-Result1-140-4-0
+        /// 帐内佣兵持剑试探来意，只有战斗获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult114040 = 2456996;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-138-Name2-140-5-0
+        /// 把地图沿重线折起
+        /// </summary>
+        public const int LGMysticRealmChoiceName214050 = 890346948;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-138-Result2-140-6-0
+        /// 折起的地图拼出营地补给点，你从指挥帐地板下取出了封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult214060 = 280531035;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-138-Name3-140-7-0
+        /// 依次掀起倒扣头盔
+        /// </summary>
+        public const int LGMysticRealmChoiceName314070 = 1507268557;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-138-Result3-140-8-0
+        /// 头盔间连着细索，落下的支架迫使你连续闪避，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult314080 = 1610043730;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-139-Title-141-1-0
+        /// 冒险驿站
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle14110 = 1155029905;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-139-Desc-141-2-0
+        /// 冒险驿站挂着“稍后再来”，柜上半封信还没写完，窗后有光，门外车轴却在响。你先查信，还是追查两处异动？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc14120 = 555658513;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-139-Name1-141-3-0
+        /// 将窗前的挡光板推开
+        /// </summary>
+        public const int LGMysticRealmChoiceName114130 = 911295479;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-139-Result1-141-4-0
+        /// 窗后调息石释放出柔光，照过身体后，体力渐渐恢复。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult114140 = 1360227052;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-139-Name2-141-5-0
+        /// 转动门外的车轴
+        /// </summary>
+        public const int LGMysticRealmChoiceName214150 = 340288156;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-139-Result2-141-6-0
+        /// 失衡车架骤然倾倒，你全力避开滚木，耗去了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult214160 = 661759755;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-139-Name3-141-7-0
+        /// 翻开信纸下的账板
+        /// </summary>
+        public const int LGMysticRealmChoiceName314170 = 581029085;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-139-Result3-141-8-0
+        /// 账板后压着封好的物资，你整理后将它们收了起来。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult314180 = 1233502906;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-140-Title-142-1-0
+        /// 任务大厅
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle14210 = 1633368348;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-140-Desc-142-2-0
+        /// 任务大厅的告示被长钉钉穿，桌后的人只露出披风，门边风叶却逆转。你先打招呼，还是从告示和风叶入手？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc14220 = 496571620;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-140-Name1-142-3-0
+        /// 向披风后的人递出问候
+        /// </summary>
+        public const int LGMysticRealmChoiceName114230 = 403064182;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-140-Result1-142-4-0
+        /// 桌后佣兵起身迎战，需在战斗中获胜后，才能尝试招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult114240 = 1485642273;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-140-Name2-142-5-0
+        /// 拔出告示上的长钉
+        /// </summary>
+        public const int LGMysticRealmChoiceName214250 = 1568947241;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-140-Result2-142-6-0
+        /// 长钉松开了告示板暗盖，你从中取出一批封存物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult214260 = 1676273994;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-140-Name3-142-7-0
+        /// 将门边风叶反向拨动
+        /// </summary>
+        public const int LGMysticRealmChoiceName314270 = 1410250888;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-140-Result3-142-8-0
+        /// 反向风叶带动失修的齿轮，外壳碎片突然弹出，你躲到门侧，损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult314280 = 847695979;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-141-Title-143-1-0
+        /// 悬赏木牌
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle14310 = 207329976;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-141-Desc-143-2-0
+        /// 悬赏木牌上的头像被人涂去一半，牌后留有新鞋印。旁边石灯忽明忽暗，钉子上还吊着一只小铃。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc14320 = 1565993230;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-141-Name1-143-3-0
+        /// 将石灯罩扣到地面圆纹上
+        /// </summary>
+        public const int LGMysticRealmChoiceName114330 = 1643793750;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-141-Result1-143-4-0
+        /// 灯罩稳定了散乱符纹，溢出的暖流恢复了你的体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult114340 = 488091209;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-141-Name2-143-5-0
+        /// 沿鞋印绕到木牌后面
+        /// </summary>
+        public const int LGMysticRealmChoiceName214350 = 1895901569;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-141-Result2-143-6-0
+        /// 木牌背后钉着悬赏交付匣，遗留的封包里装着尚未领走的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult214360 = 398466778;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-141-Name3-143-7-0
+        /// 拉下钉子上的小铃
+        /// </summary>
+        public const int LGMysticRealmChoiceName314370 = 2075924328;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-141-Result3-143-8-0
+        /// 铃绳扯落上方木架，你忙着避开落板，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult314380 = 1475802531;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-142-Title-144-1-0
+        /// 失联小队
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle14410 = 582105212;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-142-Desc-144-2-0
+        /// 失联小队留下的营帐被折成箭头，箭头所指却是一块巨石。营地另一端传来三声短促敲击。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc14420 = 281284756;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-142-Name1-144-3-0
+        /// 推开箭头所指的巨石
+        /// </summary>
+        public const int LGMysticRealmChoiceName114430 = 632659330;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-142-Result1-144-4-0
+        /// 巨石后的松土接连滑落，你费力抽身撤退，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult114440 = 529177877;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-142-Name2-144-5-0
+        /// 打开折起的营帐角
+        /// </summary>
+        public const int LGMysticRealmChoiceName214450 = 2100051797;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-142-Result2-144-6-0
+        /// 帐角里裹着未受潮的物资，你把它们从夹布中取出。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult214460 = 489260998;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-142-Name3-144-7-0
+        /// 回应三声短促敲击
+        /// </summary>
+        public const int LGMysticRealmChoiceName314470 = 1823399964;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-142-Result3-144-8-0
+        /// 藏在石后的佣兵露面，需战斗获胜后才能尝试招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult314480 = 730758823;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-143-Title-145-1-0
+        /// 英雄营火
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle14510 = 824520224;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-143-Desc-145-2-0
+        /// 英雄营火的故事讲到一半便没了声音，杯子仍摆在空座前。帐帘和柴堆都在轻动，仿佛听众还未散去。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc14520 = 2145846466;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-143-Name1-145-3-0
+        /// 把空座前的杯子倒扣
+        /// </summary>
+        public const int LGMysticRealmChoiceName114530 = 178883490;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-143-Result1-145-4-0
+        /// 杯子碰响石面，帐内佣兵走出迎战，获胜后才可尝试招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult114540 = 1298880093;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-143-Name2-145-5-0
+        /// 接着讲完那句故事
+        /// </summary>
+        public const int LGMysticRealmChoiceName214550 = 693622093;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-143-Result2-145-6-0
+        /// 故事最后一句恰是补给柜的口令，营火旁木箱的锁扣打开，里面存着旅途物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult214560 = 1114671094;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-143-Name3-145-7-0
+        /// 翻动最上层的柴堆
+        /// </summary>
+        public const int LGMysticRealmChoiceName314570 = 177182796;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-143-Result3-145-8-0
+        /// 未熄的火星被骤然扬起，你忙着压住火苗，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult314580 = 650817999;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-144-Title-146-1-0
+        /// 远行营帐
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle14610 = 869182196;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-144-Desc-146-2-0
+        /// 远行营帐的撑杆上刻着三种路标，行囊被吊在帐顶。帘口有人留下新结，又没有彻底系紧。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc14620 = 2102787636;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-144-Name1-146-3-0
+        /// 把撑杆旋到最后一道刻纹
+        /// </summary>
+        public const int LGMysticRealmChoiceName114630 = 559366630;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-144-Result1-146-4-0
+        /// 撑杆转到末端时脱离卡座，帐顶整片压下，你撑着帆布钻出，耗去不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult114640 = 111802753;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-144-Name2-146-5-0
+        /// 取下帐顶行囊
+        /// </summary>
+        public const int LGMysticRealmChoiceName214650 = 107454521;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-144-Result2-146-6-0
+        /// 行囊里的物资被油布包好，你取出了仍可使用的部分。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult214660 = 546251802;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-144-Name3-146-7-0
+        /// 解开帘口的新结
+        /// </summary>
+        public const int LGMysticRealmChoiceName314670 = 951922176;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-144-Result3-146-8-0
+        /// 帘后佣兵起身相迎，需战斗获胜后，才能招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult314680 = 1004662099;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-145-Title-147-1-0
+        /// 探索营地
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle14710 = 564190936;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-145-Desc-147-2-0
+        /// 探索营地的路标石被搬离土坑，地图又被铁锅盖住，帐内人影始终背对你。你先询问来意，还是查地图与路标？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc14720 = 599977526;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-145-Name1-147-3-0
+        /// 向帐内人影说明来意
+        /// </summary>
+        public const int LGMysticRealmChoiceName114730 = 1899787238;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-145-Result1-147-4-0
+        /// 佣兵转身举起武器，只有先赢下战斗，才可以招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult114740 = 687979161;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-145-Name2-147-5-0
+        /// 把标记石搬回土坑
+        /// </summary>
+        public const int LGMysticRealmChoiceName214750 = 1463672417;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-145-Result2-147-6-0
+        /// 土坑下面的承重板塌陷，你费力攀回硬地，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult214760 = 118601642;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-145-Name3-147-7-0
+        /// 移开扣住地图的铁锅
+        /// </summary>
+        public const int LGMysticRealmChoiceName314770 = 618665456;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-145-Result3-147-8-0
+        /// 锅下藏着密封物资包，你解开外布将它收好。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult314780 = 948680811;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-146-Title-148-1-0
+        /// 旅团驻地
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle14810 = 1837672116;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-146-Desc-148-2-0
+        /// 旅团驻地的车队号牌被颠倒挂起，一辆篷车传出敲击，篝火架下的铜片又在不停转动。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc14820 = 1467800740;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-146-Name1-148-3-0
+        /// 拉开颠倒号牌的挂绳
+        /// </summary>
+        public const int LGMysticRealmChoiceName114830 = 2143833578;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-146-Result1-148-4-0
+        /// 挂绳牵动了倾斜货架，你拼力退避，消耗了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult114840 = 1804409645;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-146-Name2-148-5-0
+        /// 将转动铜片按进架槽
+        /// </summary>
+        public const int LGMysticRealmChoiceName214850 = 1486857341;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-146-Result2-148-6-0
+        /// 铜片接上了营火暖阵，柔和的力量使你的体力恢复。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult214860 = 1441353918;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-146-Name3-148-7-0
+        /// 敲回篷车上的节奏
+        /// </summary>
+        public const int LGMysticRealmChoiceName314870 = 1112821276;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-146-Result3-148-8-0
+        /// 敲击使篷车内的松扣弹开，车厢侧面露出装满备用物资的夹仓。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult314880 = 64651847;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-147-Title-149-1-0
+        /// 佣兵营房
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle14910 = 1442223408;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-147-Desc-149-2-0
+        /// 佣兵营房无人应门，三只木凳又横挡在门内，窗边有布，灶口还冒着气。你先查凳、移布，还是从灶口探入？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc14920 = 413134274;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-147-Name1-149-3-0
+        /// 从低矮灶口探身进去
+        /// </summary>
+        public const int LGMysticRealmChoiceName114930 = 532815306;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-147-Result1-149-4-0
+        /// 灶口里积攒的热气突然回冲，你费力退开，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult114940 = 67538229;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-147-Name2-149-5-0
+        /// 抽出横放木凳的坐板
+        /// </summary>
+        public const int LGMysticRealmChoiceName214950 = 700030069;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-147-Result2-149-6-0
+        /// 坐板下夹着封袋，你收好了其中保存完好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult214960 = 1740479854;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-147-Name3-149-7-0
+        /// 将窗边布帘推开
+        /// </summary>
+        public const int LGMysticRealmChoiceName314970 = 788372764;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-147-Result3-149-8-0
+        /// 窗光照亮了灶边调息石，温暖气息让你的体力得到恢复。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult314980 = 1477319871;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-148-Title-150-1-0
+        /// 边境营火
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle15010 = 1947083167;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-148-Desc-150-2-0
+        /// 边境营火外的脚印分成两排，一排进入暗处，一排绕着空箱。守夜木偶的头却朝你缓缓转来。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc15020 = 105104423;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-148-Name1-150-3-0
+        /// 走向暗处报出名字
+        /// </summary>
+        public const int LGMysticRealmChoiceName115030 = 752034033;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-148-Result1-150-4-0
+        /// 暗处有人将一份封好的物资递给你，你把它收了起来。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult115040 = 939627242;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-148-Name2-150-5-0
+        /// 把空箱侧板翻起
+        /// </summary>
+        public const int LGMysticRealmChoiceName215050 = 1647796094;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-148-Result2-150-6-0
+        /// 箱后的佣兵结束警戒现身，需先赢下战斗，才能与他谈招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult215060 = 1691151881;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-148-Name3-150-7-0
+        /// 让木偶面向营火
+        /// </summary>
+        public const int LGMysticRealmChoiceName315070 = 1580639767;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-148-Result3-150-8-0
+        /// 木偶转向营火后扯动脚底引线，火堆骤然喷出灼热火星，你退避时损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult315080 = 2138970112;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-149-Title-151-1-0
+        /// 冒险公会
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle15110 = 1155679527;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-149-Desc-151-2-0
+        /// 冒险公会的报名册刚被翻过，柜后无人，后屋却有擦剑声，槽纹也刚落灰。你先问人，还是检查石槽与灯架？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc15120 = 867181665;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-149-Name1-151-3-0
+        /// 到后屋询问册上姓名
+        /// </summary>
+        public const int LGMysticRealmChoiceName115130 = 1971907101;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-149-Result1-151-4-0
+        /// 后屋佣兵持剑迎战，赢下战斗之后，才可尝试招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult115140 = 825511446;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-149-Name2-151-5-0
+        /// 搬动墙边高灯架
+        /// </summary>
+        public const int LGMysticRealmChoiceName215150 = 1853011986;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-149-Result2-151-6-0
+        /// 灯架的配重绳已经磨断，你费力避开倾倒灯座，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult215160 = 471390981;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-149-Name3-151-7-0
+        /// 扫去地面石槽的新灰
+        /// </summary>
+        public const int LGMysticRealmChoiceName315170 = 2109102651;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-149-Result3-151-8-0
+        /// 新灰下遮着储物槽盖，清理后便能打开，里面的物资保持着原来的封装。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult315180 = 1369146052;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-150-Title-152-1-0
+        /// 集结石台
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle15210 = 1061741332;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-150-Desc-152-2-0
+        /// 集结石台中央空着一个位置，旁边的木牌写着“来者留名”。背风处有人翻身，台下则有沉闷碰撞声。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc15220 = 162053538;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-150-Name1-152-3-0
+        /// 踩入中央空着的位置
+        /// </summary>
+        public const int LGMysticRealmChoiceName115230 = 707800278;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-150-Result1-152-4-0
+        /// 台面隐藏的翻石突然错开，你奋力跃回原处，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult115240 = 1597381653;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-150-Name2-152-5-0
+        /// 在木牌旁报出名号
+        /// </summary>
+        public const int LGMysticRealmChoiceName215250 = 1985319465;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-150-Result2-152-6-0
+        /// 木牌后的旧传物装置转动，送出了一份封好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult215260 = 2071575926;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-150-Name3-152-7-0
+        /// 拉出石台下的活动木板
+        /// </summary>
+        public const int LGMysticRealmChoiceName315270 = 1164240964;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-150-Result3-152-8-0
+        /// 木板牵响警戒细线，台后佣兵现身，需战斗获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult315280 = 1816136627;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-151-Title-153-1-0
+        /// 风暴山口
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle15310 = 1359163228;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-151-Desc-153-2-0
+        /// 风暴山口的风忽然转向，石缝里吹出哨音，崖边披风仍朝原来的方向飘动。你得决定从哪里绕过风口。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc15320 = 1515675436;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-151-Name1-153-3-0
+        /// 侧身穿过背风石缝
+        /// </summary>
+        public const int LGMysticRealmChoiceName115330 = 418712970;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-151-Result1-153-4-0
+        /// 背风石缝里藏着旧行囊，里面用皮革裹好的物资还很完整。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult115340 = 360602249;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-151-Name2-153-5-0
+        /// 拉住崖边的旧绳
+        /// </summary>
+        public const int LGMysticRealmChoiceName215350 = 74789109;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-151-Result2-153-6-0
+        /// 绳端铁钩突然脱开，你拼力攀回岩面，耗去了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult215360 = 1850088378;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-151-Name3-153-7-0
+        /// 向飘动披风的岩台靠近
+        /// </summary>
+        public const int LGMysticRealmChoiceName315370 = 753380528;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-151-Result3-153-8-0
+        /// 岩台佣兵举起武器试探你，需战斗获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult315380 = 1556891743;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-152-Title-154-1-0
+        /// 寒霜峡谷
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle15410 = 696971216;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-152-Desc-154-2-0
+        /// 寒霜峡谷的冰面下有一串气泡，谷壁挂着一只翻转的皮袋，另一侧却传来铁器刮冰声。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc15420 = 1014762530;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-152-Name1-154-3-0
+        /// 朝刮冰声所在处喊话
+        /// </summary>
+        public const int LGMysticRealmChoiceName115430 = 557642998;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-152-Result1-154-4-0
+        /// 谷壁后的佣兵转身迎战，只有战斗获胜后，才能尝试招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult115440 = 1426606645;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-152-Name2-154-5-0
+        /// 勾下谷壁上的皮袋
+        /// </summary>
+        public const int LGMysticRealmChoiceName215450 = 876897929;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-152-Result2-154-6-0
+        /// 皮袋被冰壳护住，你取出了其中干燥的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult215460 = 313464902;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-152-Name3-154-7-0
+        /// 沿气泡方向拨开浮冰
+        /// </summary>
+        public const int LGMysticRealmChoiceName315470 = 869288116;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-152-Result3-154-8-0
+        /// 气泡来自冰下的泄压裂口，浮冰一动便猛然翻起，你攀回岸边，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult315480 = 382096899;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-153-Title-155-1-0
+        /// 赤岩荒原
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle15510 = 225925416;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-153-Desc-155-2-0
+        /// 赤岩荒原的热气映出两条近路，旧路标被反插，岩后又有人停步。你先询问、拔标，还是踏上眼前的路？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc15520 = 897518320;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-153-Name1-155-3-0
+        /// 朝岩后人影走去
+        /// </summary>
+        public const int LGMysticRealmChoiceName115530 = 917659042;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-153-Result1-155-4-0
+        /// 岩后的佣兵现身戒备，只有战斗获胜后才可招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult115540 = 1937464225;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-153-Name2-155-5-0
+        /// 拔起背向的旧路标
+        /// </summary>
+        public const int LGMysticRealmChoiceName215550 = 2070126509;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-153-Result2-155-6-0
+        /// 路标下绑着防沙物资筒，你取出了封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult215560 = 2122273378;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-153-Name3-155-7-0
+        /// 踏上热气中的近路
+        /// </summary>
+        public const int LGMysticRealmChoiceName315570 = 988926600;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-153-Result3-155-8-0
+        /// 热气掩住了松软砂坡，你费力攀回坚地，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult315580 = 1864857319;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-154-Title-156-1-0
+        /// 黑石山道
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle15610 = 421380268;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-154-Desc-156-2-0
+        /// 黑石山道被一辆空车堵住，车下传来不规律的敲击。山壁缝里伸出半根铜管，脚边的碎石又不断滑动。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc15620 = 1808150434;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-154-Name1-156-3-0
+        /// 把铜管从岩缝中抽开
+        /// </summary>
+        public const int LGMysticRealmChoiceName115630 = 1658423910;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-154-Result1-156-4-0
+        /// 岩内温泉重新透气，涌出的暖流恢复了你的体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult115640 = 787573885;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-154-Name2-156-5-0
+        /// 绕到空车另一侧
+        /// </summary>
+        public const int LGMysticRealmChoiceName215650 = 99372505;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-154-Result2-156-6-0
+        /// 空车另一侧有一排隐蔽侧箱，你打开没有上锁的一只，取出了里面的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult215660 = 1373320302;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-154-Name3-156-7-0
+        /// 从滑石堆上跨过去
+        /// </summary>
+        public const int LGMysticRealmChoiceName315670 = 1984937108;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-154-Result3-156-8-0
+        /// 碎石在脚下接连下滑，你用力抓住岩边，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult315680 = 2074434667;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-155-Title-157-1-0
+        /// 迷雾森林
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle15710 = 1139839236;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-155-Desc-157-2-0
+        /// 迷雾森林的路绳绕回原点，铃声却不断向前移动，树洞还露着旧布。你先追铃，还是检查树洞与路绳结点？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc15720 = 1787798396;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-155-Name1-157-3-0
+        /// 追赶前方的铃声
+        /// </summary>
+        public const int LGMysticRealmChoiceName115730 = 2053165522;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-155-Result1-157-4-0
+        /// 铃声把你引向缠绕的根网，脱身时消耗了大量体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult115740 = 1534899705;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-155-Name2-157-5-0
+        /// 抽出树洞里的旧布
+        /// </summary>
+        public const int LGMysticRealmChoiceName215750 = 1428981549;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-155-Result2-157-6-0
+        /// 旧布包着防潮物资，你把它们从干燥树洞中取出。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult215760 = 1515643434;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-155-Name3-157-7-0
+        /// 顺着路绳回到结点
+        /// </summary>
+        public const int LGMysticRealmChoiceName315770 = 489247496;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-155-Result3-157-8-0
+        /// 结点旁藏着林间清泉，你停步饮用，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult315780 = 91671039;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-156-Title-158-1-0
+        /// 荒芜丘陵
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle15810 = 1568596272;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-156-Desc-158-2-0
+        /// 荒芜丘陵的风车只剩一片叶，坡下的人用石子敲着地面，风车脚边的小门又被从外面插住。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc15820 = 157073138;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-156-Name1-158-3-0
+        /// 抽开风车小门的插销
+        /// </summary>
+        public const int LGMysticRealmChoiceName115830 = 97868806;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-156-Result1-158-4-0
+        /// 小门后露出警戒中的佣兵，需先赢下战斗，才能尝试招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult115840 = 632177965;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-156-Name2-158-5-0
+        /// 下坡回应敲石声
+        /// </summary>
+        public const int LGMysticRealmChoiceName215850 = 1052060841;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-156-Result2-158-6-0
+        /// 坡下的人递来一只封袋，你收起了其中可用的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult215860 = 1866536222;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-156-Name3-158-7-0
+        /// 将单片风叶转向低处
+        /// </summary>
+        public const int LGMysticRealmChoiceName315870 = 458019476;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-156-Result3-158-8-0
+        /// 风叶转向低处时牵动了锈蚀轴承，断裂叶片甩向地面，你急避中损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult315880 = 2133923611;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-157-Title-159-1-0
+        /// 幽静湖畔
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle15910 = 2035788168;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-157-Desc-159-2-0
+        /// 幽静湖畔的浮桥被空桶卡住，芦苇里有咳声，岸边旧池水位却起落不停。你先问人，还是处理木桶与水池？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc15920 = 713950744;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-157-Name1-159-3-0
+        /// 走向发出轻咳的芦苇
+        /// </summary>
+        public const int LGMysticRealmChoiceName115930 = 1950406378;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-157-Result1-159-4-0
+        /// 苇丛中的佣兵现身戒备，需战斗获胜后才能招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult115940 = 585354609;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-157-Name2-159-5-0
+        /// 把卡桥空桶推向岸边
+        /// </summary>
+        public const int LGMysticRealmChoiceName215950 = 1536121973;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-157-Result2-159-6-0
+        /// 空桶推回岸边后，桥下被挡住的物资匣露了出来，里面并未进水。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult215960 = 1378760162;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-157-Name3-159-7-0
+        /// 修复岸边旧池
+        /// </summary>
+        public const int LGMysticRealmChoiceName315970 = 1737225264;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-157-Result3-159-8-0
+        /// 池沿在水压下突然垮塌，你奋力躲开泥石，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult315980 = 462173271;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-158-Title-160-1-0
+        /// 烈焰山谷
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle16010 = 453401953;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-158-Desc-160-2-0
+        /// 烈焰山谷的焦木透着亮光，旧脚印绕向谷口，岩台铁牌又正往下滑。你先拦牌、循迹，还是劈开焦木查看？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc16020 = 767987755;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-158-Name1-160-3-0
+        /// 沿新脚印走向谷口
+        /// </summary>
+        public const int LGMysticRealmChoiceName116030 = 934576727;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-158-Result1-160-4-0
+        /// 谷口佣兵持刃现身，需先赢下战斗，才能与他谈招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult116040 = 227229228;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-158-Name2-160-5-0
+        /// 截住滑动的铁牌
+        /// </summary>
+        public const int LGMysticRealmChoiceName216050 = 781262064;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-158-Result2-160-6-0
+        /// 铁牌拉出了岩台暗匣，你从匣中取到一批物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult216060 = 887331143;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-158-Name3-160-7-0
+        /// 劈开透光的焦木
+        /// </summary>
+        public const int LGMysticRealmChoiceName316070 = 979488813;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-158-Result3-160-8-0
+        /// 木下积热骤然喷出，你为避开热浪连退数步，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult316080 = 1446842698;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-159-Title-161-1-0
+        /// 冰封洞穴
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle16110 = 619428113;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-159-Desc-161-2-0
+        /// 冰封洞穴的冰壁映出一团晃动的火，火下的脚印却通向暗处。入口石块已开始结冰，你不能久留。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc16120 = 2093784469;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-159-Name1-161-3-0
+        /// 移动入口最大的石块
+        /// </summary>
+        public const int LGMysticRealmChoiceName116130 = 631706131;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-159-Result1-161-4-0
+        /// 石块带动冰层滑落，你忙着抵住落冰、寻找出口，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult116140 = 1087746576;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-159-Name2-161-5-0
+        /// 拨开映火处的薄冰
+        /// </summary>
+        public const int LGMysticRealmChoiceName216150 = 1746148012;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-159-Result2-161-6-0
+        /// 冰后是一股暖泉，温热泉气使你的体力得到恢复。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult216160 = 1307075091;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-159-Name3-161-7-0
+        /// 循脚印走入暗处
+        /// </summary>
+        public const int LGMysticRealmChoiceName316170 = 240654185;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-159-Result3-161-8-0
+        /// 脚印止于一处废弃壁龛，龛中行囊里的物资被厚皮革包裹，尚可取用。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult316180 = 637822462;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-160-Title-162-1-0
+        /// 碧蓝海岸
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle16210 = 255157092;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-160-Desc-162-2-0
+        /// 碧蓝海岸的空舟挡在浅滩，缆绳卡进礁缝，礁后小旗却像在招手。你先查舟、理绳，还是走向旗后的人？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc16220 = 1495115760;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-160-Name1-162-3-0
+        /// 朝小旗所在处靠近
+        /// </summary>
+        public const int LGMysticRealmChoiceName116230 = 422359066;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-160-Result1-162-4-0
+        /// 礁后的佣兵现身试探你，需战斗获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult116240 = 1743792893;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-160-Name2-162-5-0
+        /// 掀开空舟内的活动坐板
+        /// </summary>
+        public const int LGMysticRealmChoiceName216250 = 873710545;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-160-Result2-162-6-0
+        /// 坐板下封着防水物资包，你取出了没有受潮的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult216260 = 1046412298;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-160-Name3-162-7-0
+        /// 将缆绳从礁缝中拉开
+        /// </summary>
+        public const int LGMysticRealmChoiceName316270 = 1376624364;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-160-Result3-162-8-0
+        /// 缆绳松开了礁缝中的沉重锚钩，锚链猛然扫来，你跳开时耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult316280 = 1953671671;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-161-Title-163-1-0
+        /// 灰烬荒野
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle16310 = 595538468;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-161-Desc-163-2-0
+        /// 灰烬荒野的灰面留下三道拖痕，一截立杆还带着余温。远处有人摇铃，却没有声音传到这里。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc16320 = 179062466;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-161-Name1-163-3-0
+        /// 拔出仍温热的立杆
+        /// </summary>
+        public const int LGMysticRealmChoiceName116330 = 1927872478;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-161-Result1-163-4-0
+        /// 立杆拴着埋在灰下的封袋，你取到了其中物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult116340 = 210019161;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-161-Name2-163-5-0
+        /// 顺最深的拖痕穿过去
+        /// </summary>
+        public const int LGMysticRealmChoiceName216350 = 805251509;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-161-Result2-163-6-0
+        /// 拖痕下是松塌的灰坑，你拼力撑出坑沿，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult216360 = 700308718;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-161-Name3-163-7-0
+        /// 向无声摇铃的人走去
+        /// </summary>
+        public const int LGMysticRealmChoiceName316370 = 638315120;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-161-Result3-163-8-0
+        /// 摇铃佣兵转身迎战，获胜后才可以尝试招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult316380 = 981079123;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-162-Title-164-1-0
+        /// 青石河谷
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle16410 = 2043167052;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-162-Desc-164-2-0
+        /// 青石河谷的水车逆流而转，岸边鞋印止于布帘前。一块青石压着细绳，正在被河水慢慢推移。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc16420 = 1820573400;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-162-Name1-164-3-0
+        /// 把水车转回原方向
+        /// </summary>
+        public const int LGMysticRealmChoiceName116430 = 1413273022;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-162-Result1-164-4-0
+        /// 水车声引来一名巡谷佣兵，需战斗获胜后，才能接受招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult116440 = 679952585;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-162-Name2-164-5-0
+        /// 拽住青石下的细绳
+        /// </summary>
+        public const int LGMysticRealmChoiceName216450 = 1608382741;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-162-Result2-164-6-0
+        /// 细绳牵动河边旧网，你被网索缠住，脱身耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult216460 = 1702813390;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-162-Name3-164-7-0
+        /// 走到布帘前轻咳一声
+        /// </summary>
+        public const int LGMysticRealmChoiceName316470 = 1224402760;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-162-Result3-164-8-0
+        /// 布帘后的轻响来自风吹的木夹，帘下箱中还留着河谷巡守的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult316480 = 481308635;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-163-Title-165-1-0
+        /// 白雾山林
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle16510 = 1990666196;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-163-Desc-165-2-0
+        /// 白雾山林的木铃在前方引路，树梢布包却挂在岔口，半露踏石指向侧面。你会追铃，还是先核对另外两处？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc16520 = 1752821550;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-163-Name1-165-3-0
+        /// 把半露踏石移开一点
+        /// </summary>
+        public const int LGMysticRealmChoiceName116530 = 1041415058;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-163-Result1-165-4-0
+        /// 石下的细泉泛起清光，短暂休息后，你恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult116540 = 1168451557;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-163-Name2-165-5-0
+        /// 沿木铃声直接穿林
+        /// </summary>
+        public const int LGMysticRealmChoiceName216550 = 1126947113;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-163-Result2-165-6-0
+        /// 你撞上铃绳后的倒枝，连续攀越阻挡，消耗了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult216560 = 641219746;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-163-Name3-165-7-0
+        /// 用树枝拨下高处布包
+        /// </summary>
+        public const int LGMysticRealmChoiceName316570 = 1982760540;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-163-Result3-165-8-0
+        /// 布包外层被枝叶护住，你收起了里面完好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult316580 = 2144532455;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-164-Title-166-1-0
+        /// 裂谷深处
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle16610 = 10846628;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-164-Desc-166-2-0
+        /// 裂谷深处的木桥只剩一半，桥侧铜片不停拍打石壁。另一岸的帽子露出片刻，又缩回岩后。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc16620 = 487337824;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-164-Name1-166-3-0
+        /// 朝另一岸报出名号
+        /// </summary>
+        public const int LGMysticRealmChoiceName116630 = 1136970890;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-164-Result1-166-4-0
+        /// 岩后佣兵走上桥头，需战斗获胜后才会接受你的招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult116640 = 118636493;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-164-Name2-166-5-0
+        /// 取下拍打石壁的铜片
+        /// </summary>
+        public const int LGMysticRealmChoiceName216650 = 2041011513;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-164-Result2-166-6-0
+        /// 铜片盖住了藏物石槽，你从中取出一份封好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult216660 = 1407874834;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-164-Name3-166-7-0
+        /// 沿桥侧窄缝绕行
+        /// </summary>
+        public const int LGMysticRealmChoiceName316670 = 2131984500;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-164-Result3-166-8-0
+        /// 桥侧窄缝的边缘突然崩落，你抓住桥索攀回踏板，损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult316680 = 696569183;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-165-Title-167-1-0
+        /// 风痕高地
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle16710 = 423093908;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-165-Desc-167-2-0
+        /// 风痕高地的石堆摆成弯曲箭头，箭头背后有一顶新帐。风正吹散路边细砂，你要先抓住哪条线索？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc16720 = 1394984298;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-165-Name1-167-3-0
+        /// 沿弯曲箭头走到背坡
+        /// </summary>
+        public const int LGMysticRealmChoiceName116730 = 682916598;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-165-Result1-167-4-0
+        /// 背坡藏着避风泉眼，你稍作停留，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult116740 = 1704365585;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-165-Name2-167-5-0
+        /// 到新帐前拍打帐杆
+        /// </summary>
+        public const int LGMysticRealmChoiceName216750 = 58524613;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-165-Result2-167-6-0
+        /// 帐杆一震，挂在内侧的物资袋便落了下来，封口上的旧营印依然完好。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult216760 = 1094437886;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-165-Name3-167-7-0
+        /// 掀开箭头最前端的石块
+        /// </summary>
+        public const int LGMysticRealmChoiceName316770 = 982888160;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-165-Result3-167-8-0
+        /// 石块松动后引下整片碎坡，你费力闪避，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult316780 = 218623251;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-166-Title-168-1-0
+        /// 破碎城墙
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle16810 = 1946480860;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-166-Desc-168-2-0
+        /// 破碎城墙的缺口被木板挡住，墙边吊着空篮，门洞里传来两声铁靴落地声。你准备从哪里进入？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc16820 = 1318439816;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-166-Name1-168-3-0
+        /// 走向响起铁靴声的门洞
+        /// </summary>
+        public const int LGMysticRealmChoiceName116830 = 1117799862;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-166-Result1-168-4-0
+        /// 门洞佣兵举盾现身，需战斗获胜后，才能尝试招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult116840 = 1155566993;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-166-Name2-168-5-0
+        /// 推开缺口前的木板
+        /// </summary>
+        public const int LGMysticRealmChoiceName216850 = 774970949;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-166-Result2-168-6-0
+        /// 木板撑着的碎砖突然倾落，你拼力退开，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult216860 = 349903678;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-166-Name3-168-7-0
+        /// 拉起城墙边的空篮
+        /// </summary>
+        public const int LGMysticRealmChoiceName316870 = 136589960;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-166-Result3-168-8-0
+        /// 篮底夹着薄物资盒，你打开后取出了里面的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult316880 = 376306171;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-167-Title-169-1-0
+        /// 沉没街区
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle16910 = 1896371204;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-167-Desc-169-2-0
+        /// 沉没街区的积水盖住门槛，阁楼脚步与水面涟漪却对不上，浮木又刻着路标。你先查木、登楼，还是涉入巷口？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc16920 = 2098338638;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-167-Name1-169-3-0
+        /// 踏进没有涟漪的巷口
+        /// </summary>
+        public const int LGMysticRealmChoiceName116930 = 388996530;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-167-Result1-169-4-0
+        /// 巷底淤泥突然陷落，你费力抓住窗沿，耗去了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult116940 = 216171877;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-167-Name2-169-5-0
+        /// 把刻字木板翻到背面
+        /// </summary>
+        public const int LGMysticRealmChoiceName216950 = 696387329;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-167-Result2-169-6-0
+        /// 木板背面画着仓位标记，你照着标记打开巷旁的暗匣，取出了防水封装的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult216960 = 1947616554;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-167-Name3-169-7-0
+        /// 攀到传来脚步的阁楼
+        /// </summary>
+        public const int LGMysticRealmChoiceName316970 = 1270247012;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-167-Result3-169-8-0
+        /// 阁楼佣兵持剑相迎，需先赢下战斗，才能招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult316980 = 2054782031;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-168-Title-170-1-0
+        /// 风蚀石门
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle17010 = 805518663;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-168-Desc-170-2-0
+        /// 风蚀石门没有打开的痕迹，门楣小罐却刚被动过，门后口哨只吹半声。你先回应，还是检查小罐与断柱圆片？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc17020 = 1455504083;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-168-Name1-170-3-0
+        /// 向门后接上半声口哨
+        /// </summary>
+        public const int LGMysticRealmChoiceName117030 = 204484853;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-168-Result1-170-4-0
+        /// 门后佣兵循声现身，战斗获胜后，才可以尝试招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult117040 = 2056595014;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-168-Name2-170-5-0
+        /// 取下门楣上的小罐
+        /// </summary>
+        public const int LGMysticRealmChoiceName217050 = 1754252902;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-168-Result2-170-6-0
+        /// 罐中用蜡封着旅行物资，你打开封口后将其收好。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult217060 = 978374633;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-168-Name3-170-7-0
+        /// 将断柱上的圆片换个方向
+        /// </summary>
+        public const int LGMysticRealmChoiceName317070 = 1893284283;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-168-Result3-170-8-0
+        /// 圆片转向时解除了断柱的支撑，柱头滚落坡面，你翻身避过，耗去不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult317080 = 961012508;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-169-Title-171-1-0
+        /// 倒塌宫殿
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle17110 = 572775347;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-169-Desc-171-2-0
+        /// 倒塌宫殿的长帘仍挂在断梁上，帘后映出一截剑影。一只木柜压在梁底，支撑石又开始轻微晃动。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc17120 = 611346069;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-169-Name1-171-3-0
+        /// 搬动梁底的支撑石
+        /// </summary>
+        public const int LGMysticRealmChoiceName117130 = 1094960773;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-169-Result1-171-4-0
+        /// 断梁失去支点突然下压，你奋力闪出，耗去了大量体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult117140 = 801682854;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-169-Name2-171-5-0
+        /// 从断梁下拖出木柜
+        /// </summary>
+        public const int LGMysticRealmChoiceName217150 = 1795519686;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-169-Result2-171-6-0
+        /// 柜中物资被厚布护住，你取出了没有损坏的部分。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult217160 = 2015152201;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-169-Name3-171-7-0
+        /// 掀开映出剑影的长帘
+        /// </summary>
+        public const int LGMysticRealmChoiceName317170 = 234208739;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-169-Result3-171-8-0
+        /// 帘后佣兵举剑迎战，获胜后才可以尝试招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult317180 = 1268769908;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-170-Title-172-1-0
+        /// 遗忘庭院
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle17210 = 670317828;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-170-Desc-172-2-0
+        /// 遗忘庭院的路牌催你“回来”，门后笑声却在招呼向前，新杯还摆在桌上。你先回应，还是查新杯与池边松砖？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc17220 = 1549913122;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-170-Name1-172-3-0
+        /// 掀起池边松动的砖
+        /// </summary>
+        public const int LGMysticRealmChoiceName117230 = 1512943746;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-170-Result1-172-4-0
+        /// 砖后压着的枯枝架突然倒下，你忙着挣脱，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult117240 = 488519913;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-170-Name2-172-5-0
+        /// 把新杯移到桌面圆印上
+        /// </summary>
+        public const int LGMysticRealmChoiceName217250 = 1003635873;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-170-Result2-172-6-0
+        /// 杯中的清水泛起暖光，你饮下一口，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult217260 = 1014291558;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-170-Name3-172-7-0
+        /// 回应门后的轻笑
+        /// </summary>
+        public const int LGMysticRealmChoiceName317270 = 2054957496;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-170-Result3-172-8-0
+        /// 门后的笑声原来是旧录声器，器座下压着一只装有物资的封袋。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult317280 = 626716975;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-171-Title-173-1-0
+        /// 远古石桥
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle17310 = 1990198048;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-171-Desc-173-2-0
+        /// 远古石桥的雾正在封住对岸，桥墩空响，白布挂在护栏外。你先查布与桥墩，还是踩过桥心凸起的石块？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc17320 = 1893635044;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-171-Name1-173-3-0
+        /// 沿桥墩空响处探到侧面
+        /// </summary>
+        public const int LGMysticRealmChoiceName117330 = 1411004282;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-171-Result1-173-4-0
+        /// 桥下石缝流出清泉，你短暂歇脚，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult117340 = 1672750065;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-171-Name2-173-5-0
+        /// 解下护栏外的白布
+        /// </summary>
+        public const int LGMysticRealmChoiceName217350 = 560357465;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-171-Result2-173-6-0
+        /// 白布包着防水封袋，你从中取得一批物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult217360 = 968302494;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-171-Name3-173-7-0
+        /// 踩上桥心微凸的石块
+        /// </summary>
+        public const int LGMysticRealmChoiceName317370 = 2068273832;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-171-Result3-173-8-0
+        /// 微凸石块牵动翻板，你拼力抓住护栏，耗去了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult317380 = 634730911;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-172-Title-174-1-0
+        /// 失落花园
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle17410 = 320530576;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-172-Desc-174-2-0
+        /// 失落花园的花全朝向一只空花盆，篱墙后却有人剪枝。石径尽头的薄门半开，门上还挂着新的布结。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc17420 = 32493042;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-172-Name1-174-3-0
+        /// 走向剪枝声所在处
+        /// </summary>
+        public const int LGMysticRealmChoiceName117430 = 22028530;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-172-Result1-174-4-0
+        /// 修枝的园丁递来一份封存物资，随后又转身忙起手中活计。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult117440 = 132057817;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-172-Name2-174-5-0
+        /// 将薄门上的布结解开
+        /// </summary>
+        public const int LGMysticRealmChoiceName217450 = 1242014401;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-172-Result2-174-6-0
+        /// 布结松开后，门框中的短弩误触发射，你躲在花架后才脱身，损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult217460 = 1631410342;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-172-Name3-174-7-0
+        /// 翻过中央空花盆
+        /// </summary>
+        public const int LGMysticRealmChoiceName317470 = 1811176888;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-172-Result3-174-8-0
+        /// 花盆碰响地砖，篱后佣兵现身，需先赢下战斗，才能招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult317480 = 1078387151;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-173-Title-175-1-0
+        /// 古老圣塔
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle17510 = 217701916;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-173-Desc-175-2-0
+        /// 古老圣塔的阶梯积满旧尘，塔顶却亮着新灯，井边长绳又不断缩短。你先登塔，还是先动井盘与长绳？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc17520 = 976401288;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-173-Name1-175-3-0
+        /// 沿阶梯登向塔顶灯光
+        /// </summary>
+        public const int LGMysticRealmChoiceName117530 = 1946420930;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-173-Result1-175-4-0
+        /// 塔顶佣兵提灯迎战，需在战斗中获胜后，才能尝试招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult117540 = 392682121;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-173-Name2-175-5-0
+        /// 把缺角圆盘转向井边
+        /// </summary>
+        public const int LGMysticRealmChoiceName217550 = 1035733009;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-173-Result2-175-6-0
+        /// 缺角圆盘将井边的暗纹拼合，你打开对应石匣，找到了塔卫留存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult217560 = 1120582470;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-173-Name3-175-7-0
+        /// 拉住正在缩短的长绳
+        /// </summary>
+        public const int LGMysticRealmChoiceName317570 = 1387718752;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-173-Result3-175-8-0
+        /// 长绳后连着滑落的配重，你拼力松脱绳圈，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult317580 = 1033157111;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-174-Title-176-1-0
+        /// 残破王座
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle17610 = 420425356;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-174-Desc-176-2-0
+        /// 残破王座前放着一枚倒立印章，座后的披风拖在地上。石座每震动一下，扶手边的碎屑就多一层。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc17620 = 1348328338;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-174-Name1-176-3-0
+        /// 扶稳正在震动的扶手
+        /// </summary>
+        public const int LGMysticRealmChoiceName117630 = 2107525546;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-174-Result1-176-4-0
+        /// 扶手带着石片突然断开，你忙着抵住坠物，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult117640 = 115990681;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-174-Name2-176-5-0
+        /// 绕到拖着披风的座后
+        /// </summary>
+        public const int LGMysticRealmChoiceName217650 = 1581039585;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-174-Result2-176-6-0
+        /// 座后佣兵持盾现身，需先赢下战斗，才能接受招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult217660 = 371741118;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-174-Name3-176-7-0
+        /// 拿起倒立的印章
+        /// </summary>
+        public const int LGMysticRealmChoiceName317670 = 490430912;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-174-Result3-176-8-0
+        /// 印章压住了物资匣扣片，你打开了座前暗匣。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult317680 = 1020876063;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-175-Title-177-1-0
+        /// 边境城门
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle17710 = 445129264;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-175-Desc-177-2-0
+        /// 边境城门的门闩已经拆下，守门席却还摆着热杯。门内有一声轻咳，门外旧泉池的石盖又歪向一旁。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc17720 = 798428052;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-175-Name1-177-3-0
+        /// 修复城门外旧泉池
+        /// </summary>
+        public const int LGMysticRealmChoiceName117730 = 684122850;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-175-Result1-177-4-0
+        /// 歪斜石盖牵动破损闸板，水流猛冲而出，你费力躲开才脱身。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult117740 = 1347639121;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-175-Name2-177-5-0
+        /// 朝门内询问值守姓名
+        /// </summary>
+        public const int LGMysticRealmChoiceName217750 = 2108404425;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-175-Result2-177-6-0
+        /// 门内的旧传声筒只剩回音，筒旁的值守柜内仍放着尚未领走的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult217760 = 623525302;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-175-Name3-177-7-0
+        /// 将热杯放回守门席凹槽
+        /// </summary>
+        public const int LGMysticRealmChoiceName317770 = 1308925728;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-175-Result3-177-8-0
+        /// 凹槽里的暖纹与杯底接通，温和力量让体力逐渐恢复。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult317780 = 404961231;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-176-Title-178-1-0
+        /// 旧日广场
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle17810 = 1045457120;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-176-Desc-178-2-0
+        /// 旧日广场的告示柱被反转，台阶敲击像在等你回声，干喷池又有微光。你先回应，还是查柱底与铜片？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc17820 = 1521532978;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-176-Name1-178-3-0
+        /// 将柱顶铜片对准喷池
+        /// </summary>
+        public const int LGMysticRealmChoiceName117830 = 1713299770;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-176-Result1-178-4-0
+        /// 铜片反光引动喷池的高压装置，水柱将碎石掀起，你避让时耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult117840 = 554748793;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-176-Name2-178-5-0
+        /// 翻开告示柱底部的木挡
+        /// </summary>
+        public const int LGMysticRealmChoiceName217850 = 1066562817;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-176-Result2-178-6-0
+        /// 挡板后留着防潮物资，你从积尘中把它们取出。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult217860 = 1453425438;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-176-Name3-178-7-0
+        /// 照着靴尖节奏回敲
+        /// </summary>
+        public const int LGMysticRealmChoiceName317870 = 57956432;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-176-Result3-178-8-0
+        /// 台阶佣兵起身试探你，需战斗获胜后，才能招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult317880 = 702736671;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-177-Title-179-1-0
+        /// 荒城街道
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle17910 = 642396340;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-177-Desc-179-2-0
+        /// 荒城街道上的窗户同时合了一次，路边空车却留着新鲜轮印。车后站着人影，路牌被绳子悬在半空。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc17920 = 537149440;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-177-Name1-179-3-0
+        /// 拉下悬起的路牌
+        /// </summary>
+        public const int LGMysticRealmChoiceName117930 = 842831594;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-177-Result1-179-4-0
+        /// 绳子牵倒了屋檐旧架，你全力避开落木，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult117940 = 553624409;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-177-Name2-179-5-0
+        /// 走向空车后的人影
+        /// </summary>
+        public const int LGMysticRealmChoiceName217950 = 1348015969;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-177-Result2-179-6-0
+        /// 车后佣兵举刃现身，需先赢下战斗，才可尝试招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult217960 = 831117182;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-177-Name3-179-7-0
+        /// 掀开空车底部的油布
+        /// </summary>
+        public const int LGMysticRealmChoiceName317970 = 719713848;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-177-Result3-179-8-0
+        /// 油布下封着一份物资，你取出了仍然完好的部分。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult317980 = 2096532471;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-178-Title-180-1-0
+        /// 废弃驿站
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle18010 = 38713453;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-178-Desc-180-2-0
+        /// 废弃驿站的门画着睁眼，门内影子却躲在床后，墙边铜管又被木塞堵住。你先询问，还是开门、拔塞试探？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc18020 = 1435444719;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-178-Name1-180-3-0
+        /// 朝床铺后的影子问话
+        /// </summary>
+        public const int LGMysticRealmChoiceName118030 = 1190111319;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-178-Result1-180-4-0
+        /// 床后佣兵现身验证来客，只有战斗获胜后才接受招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult118040 = 911571404;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-178-Name2-180-5-0
+        /// 拔下墙边铜管木塞
+        /// </summary>
+        public const int LGMysticRealmChoiceName218050 = 885111516;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-178-Result2-180-6-0
+        /// 木塞拔出后滑下一张维修便签，你按便签所记的位置，取到了墙柜里的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult218060 = 1655417219;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-178-Name3-180-7-0
+        /// 用力推开睁眼门板
+        /// </summary>
+        public const int LGMysticRealmChoiceName318070 = 408857805;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-178-Result3-180-8-0
+        /// 门板后的横木弹起，你连续闪身避开，耗去了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult318080 = 809866826;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-179-Title-181-1-0
+        /// 商旅大道
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle18110 = 1595508497;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-179-Desc-181-2-0
+        /// 商旅大道的车辙绕回路口，木箱占着圆心，路绳一端系进石缝。你先查箱、沿绳绕路，还是直接把绳抽出？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc18120 = 931502985;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-179-Name1-181-3-0
+        /// 顺路绳走向低矮石坡
+        /// </summary>
+        public const int LGMysticRealmChoiceName118130 = 1213926655;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-179-Result1-181-4-0
+        /// 石坡后的清泉流入浅槽，你停步饮用，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult118140 = 1696156260;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-179-Name2-181-5-0
+        /// 抽出石缝里的路绳
+        /// </summary>
+        public const int LGMysticRealmChoiceName218150 = 1131664004;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-179-Result2-181-6-0
+        /// 路绳扯动松散石堆，你急忙闪避落石，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult218160 = 301138187;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-179-Name3-181-7-0
+        /// 把圆心木箱翻过来
+        /// </summary>
+        public const int LGMysticRealmChoiceName318170 = 951227133;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-179-Result3-181-8-0
+        /// 箱内夹着防潮包，你拿到了商旅遗留的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult318180 = 1538217082;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-180-Title-182-1-0
+        /// 王国旧路
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle18210 = 1465292260;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-180-Desc-182-2-0
+        /// 王国旧路的里程碑被蒙住半面，一面旧盾卡在树杈。碑后传来铠甲轻响，似乎有人等着问你的来处。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc18220 = 820243252;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-180-Name1-182-3-0
+        /// 扫去里程碑底部落叶
+        /// </summary>
+        public const int LGMysticRealmChoiceName118230 = 63341414;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-180-Result1-182-4-0
+        /// 落叶下压着绷紧的兽夹，你拨动枯枝时夹钳骤合，抽身避开仍损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult118240 = 1033420049;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-180-Name2-182-5-0
+        /// 取下树杈间的旧盾
+        /// </summary>
+        public const int LGMysticRealmChoiceName218250 = 332586553;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-180-Result2-182-6-0
+        /// 盾上的短铃引来巡路佣兵，需战斗获胜后，才可尝试招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult218260 = 786967874;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-180-Name3-182-7-0
+        /// 绕碑说明自己的来路
+        /// </summary>
+        public const int LGMysticRealmChoiceName318270 = 205227600;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-180-Result3-182-8-0
+        /// 守路人听完来意，递给你一只装有物资的封袋。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult318280 = 1691812307;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-181-Title-183-1-0
+        /// 月光圣林
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle18310 = 1085233424;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-181-Desc-183-2-0
+        /// 月光圣林的月影被枝条截断，石环银叶正下沉，树后又传来模仿鸟叫的声音。你先回应，还是动枝条与银叶？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc18320 = 82331782;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-181-Name1-183-3-0
+        /// 回应树后的夜鸟叫声
+        /// </summary>
+        public const int LGMysticRealmChoiceName118330 = 746805182;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-181-Result1-183-4-0
+        /// 夜鸟叫声来自树后的旧哨笛，笛下藏着巡林物资袋，封绳尚未腐朽。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult118340 = 1403170409;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-181-Name2-183-5-0
+        /// 剪开截断月影的枝条
+        /// </summary>
+        public const int LGMysticRealmChoiceName218350 = 1213544033;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-181-Result2-183-6-0
+        /// 枝条带起相连的藤网，你挣脱缠绕，消耗了大量体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult218360 = 1859395642;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-181-Name3-183-7-0
+        /// 将银叶移回石环边缘
+        /// </summary>
+        public const int LGMysticRealmChoiceName318370 = 248349232;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-181-Result3-183-8-0
+        /// 两段月纹重新相连，洒下的暖光恢复了你的体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult318380 = 754214595;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-182-Title-184-1-0
+        /// 银叶古林
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle18410 = 1145565516;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-182-Desc-184-2-0
+        /// 银叶古林里，一头小鹿对着树洞不肯前行，洞边有新刻的划痕。你听见树后传来笑声，却没有看到人。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc18420 = 345862948;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-182-Name1-184-3-0
+        /// 拨开挡路的银叶枝
+        /// </summary>
+        public const int LGMysticRealmChoiceName118430 = 950611842;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-182-Result1-184-4-0
+        /// 银叶枝后缠着紧绳，你引下倒枝，费力钻出才得以离开。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult118440 = 54325333;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-182-Name2-184-5-0
+        /// 查看小鹿停步的树洞
+        /// </summary>
+        public const int LGMysticRealmChoiceName218450 = 852712093;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-182-Result2-184-6-0
+        /// 树洞中塞着密封物资包，你从枝叶后把它取出。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult218460 = 1496556358;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-182-Name3-184-7-0
+        /// 朝树后问清笑声来意
+        /// </summary>
+        public const int LGMysticRealmChoiceName318470 = 816318276;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-182-Result3-184-8-0
+        /// 树后佣兵现身试探你，只有战斗获胜后，才能招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult318480 = 671068143;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-183-Title-185-1-0
+        /// 翠羽花谷
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle18510 = 2070255640;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-183-Desc-185-2-0
+        /// 翠羽花谷的花瓣遮住谷口，木偶仍在摆手，旧泉边藤架又向下弯。你先动木偶、查石后，还是修整花泉？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc18520 = 894922746;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-183-Name1-185-3-0
+        /// 修复藤架旁的花泉
+        /// </summary>
+        public const int LGMysticRealmChoiceName118530 = 550434866;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-183-Result1-185-4-0
+        /// 藤架下的泉闸已经破裂，水压冲散碎石，你忙着避让，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult118540 = 117080661;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-183-Name2-185-5-0
+        /// 绕到花瓣悬起的石后
+        /// </summary>
+        public const int LGMysticRealmChoiceName218550 = 2064621885;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-183-Result2-185-6-0
+        /// 石后佣兵持杖现身，需先赢下战斗，才能向他发出招募邀请。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult218560 = 1554356710;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-183-Name3-185-7-0
+        /// 把木偶手臂放低
+        /// </summary>
+        public const int LGMysticRealmChoiceName318570 = 329565212;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-183-Result3-185-8-0
+        /// 木偶放低手臂，掌中的铜扣落进石槽，花架下的小仓随即打开，露出物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult318580 = 1497345527;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-184-Title-186-1-0
+        /// 星露湖畔
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle18610 = 311233756;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-184-Desc-186-2-0
+        /// 星露湖畔的叶片围着一只空杯打转，岸边的皮袋半浸在水里。一只鞋印从芦苇深处伸到你的脚边。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc18620 = 1574850852;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-184-Name1-186-3-0
+        /// 沿鞋印走进芦苇
+        /// </summary>
+        public const int LGMysticRealmChoiceName118630 = 328517174;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-184-Result1-186-4-0
+        /// 芦苇中的佣兵举刃现身，需战斗获胜后才能接受招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult118640 = 1416603473;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-184-Name2-186-5-0
+        /// 把岸边皮袋提上来
+        /// </summary>
+        public const int LGMysticRealmChoiceName218650 = 168807529;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-184-Result2-186-6-0
+        /// 皮袋内层依然干燥，你取出了里面封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult218660 = 1756634706;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-184-Name3-186-7-0
+        /// 将空杯倒扣在浮叶中央
+        /// </summary>
+        public const int LGMysticRealmChoiceName318670 = 130299016;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-184-Result3-186-8-0
+        /// 浮叶遮着水中的牵网线，铜杯一压便使网绳收紧，你挣开湿网，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult318680 = 396991163;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-185-Title-187-1-0
+        /// 风语庭院
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle18710 = 1133816720;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-185-Desc-187-2-0
+        /// 风语庭院的风铃响后，亭帘随即合拢，花盆木签却指向别处。你先查帘、取签，还是再摇风铃试一次？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc18720 = 2025018638;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-185-Name1-187-3-0
+        /// 抽出花盆里的木签
+        /// </summary>
+        public const int LGMysticRealmChoiceName118730 = 1741545742;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-185-Result1-187-4-0
+        /// 木签系着埋在盆底的封袋，你拿到了其中物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult118740 = 1220894393;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-185-Name2-187-5-0
+        /// 走到刚合拢的帘后
+        /// </summary>
+        public const int LGMysticRealmChoiceName218750 = 814549313;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-185-Result2-187-6-0
+        /// 帘后佣兵提剑迎战，获胜后才可尝试招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult218760 = 613972490;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-185-Name3-187-7-0
+        /// 连续摇动院门风铃
+        /// </summary>
+        public const int LGMysticRealmChoiceName318770 = 1987598808;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-185-Result3-187-8-0
+        /// 风铃扯动失衡的枝架，你忙着躲避落枝，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult318780 = 1568006667;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-186-Title-188-1-0
+        /// 梦境花园
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle18810 = 2108496612;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-186-Desc-188-2-0
+        /// 梦境花园的路每走一步就换个方向，只有一朵闭合的花没动。篱墙后的人让你停下来，先说出自己的名字。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc18820 = 1882860628;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-186-Name1-188-3-0
+        /// 停步朝篱墙报出名字
+        /// </summary>
+        public const int LGMysticRealmChoiceName118830 = 175919914;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-186-Result1-188-4-0
+        /// 篱墙旁的名牌感应到回应，墙脚取物格缓缓开启，里面的物资仍保存完好。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult118840 = 360185005;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-186-Name2-188-5-0
+        /// 继续走向最亮的那条路
+        /// </summary>
+        public const int LGMysticRealmChoiceName218850 = 1278653013;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-186-Result2-188-6-0
+        /// 流转幻影将你引入缠根间，你费力挣脱，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult218860 = 1479277182;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-186-Name3-188-7-0
+        /// 把闭合花朵轻轻转开
+        /// </summary>
+        public const int LGMysticRealmChoiceName318870 = 1563623348;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-186-Result3-188-8-0
+        /// 花影散去，守园佣兵露出身形，需先赢下战斗，才能接受招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult318880 = 1130674335;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-187-Title-189-1-0
+        /// 翡翠小径
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle18910 = 843572440;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-187-Desc-189-2-0
+        /// 翡翠小径的石线引你回头，枝上竹筒却指向前方，叶堆还反复鼓起。你先查竹筒、沿石线退回，还是揭叶？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc18920 = 1804158122;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-187-Name1-189-3-0
+        /// 沿逆向石线退回几步
+        /// </summary>
+        public const int LGMysticRealmChoiceName118930 = 1545418682;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-187-Result1-189-4-0
+        /// 你走入隐蔽的林泉旁，清新泉气让你恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult118940 = 1139571997;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-187-Name2-189-5-0
+        /// 取下枝上的空竹
+        /// </summary>
+        public const int LGMysticRealmChoiceName218950 = 1625404741;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-187-Result2-189-6-0
+        /// 竹筒内另有封层，你从中取出一份旅行物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult218960 = 1879391998;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-187-Name3-189-7-0
+        /// 掀开不断鼓起的落叶
+        /// </summary>
+        public const int LGMysticRealmChoiceName318970 = 1802600972;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-187-Result3-189-8-0
+        /// 叶下的弹藤骤然绷起，你拼力扯开藤圈，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult318980 = 1663742807;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-188-Title-190-1-0
+        /// 月影溪谷
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle19010 = 647194679;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-188-Desc-190-2-0
+        /// 月影溪谷的水声来自干岸，溪中踏石留有新鞋印，枝头布包又快被风吹落。你先循迹、取包，还是查那处水声？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc19020 = 105791879;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-188-Name1-190-3-0
+        /// 顺踏石脚印向岸边绕行
+        /// </summary>
+        public const int LGMysticRealmChoiceName119030 = 1989294481;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-188-Result1-190-4-0
+        /// 岸后的佣兵举盾现身，需先赢下战斗，才能接受招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult119040 = 1729749322;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-188-Name2-190-5-0
+        /// 将树枝上的布包取下
+        /// </summary>
+        public const int LGMysticRealmChoiceName219050 = 72288734;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-188-Result2-190-6-0
+        /// 布包内的物资被多层油布护住，你取出了完好的部分。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult219060 = 1636504145;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-188-Name3-190-7-0
+        /// 扒开干岸传出水声的细砂
+        /// </summary>
+        public const int LGMysticRealmChoiceName319070 = 595565583;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-188-Result3-190-8-0
+        /// 细砂下是空洞而非泉眼，你一脚陷入松土，攀出坍塌坑壁时损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult319080 = 1640042552;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-189-Title-191-1-0
+        /// 晨露林间
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle19110 = 586000399;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-189-Desc-191-2-0
+        /// 晨露林间的露珠没有落向地面，而是沿草叶向树根汇聚。树后传来短促口哨，近处一根倒枝还在轻晃。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc19120 = 1070682889;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-189-Name1-191-3-0
+        /// 把倒枝放到露珠交汇处
+        /// </summary>
+        public const int LGMysticRealmChoiceName119130 = 1000257813;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-189-Result1-191-4-0
+        /// 枝上露水聚成清流，你短暂休整，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult119140 = 1258264710;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-189-Name2-191-5-0
+        /// 朝口哨声回应一下
+        /// </summary>
+        public const int LGMysticRealmChoiceName219150 = 490300418;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-189-Result2-191-6-0
+        /// 回声暴露了树根后藏物孔，拨开落叶后，你取到了封在孔内的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult219160 = 1685884117;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-189-Name3-191-7-0
+        /// 扒开交错的树根
+        /// </summary>
+        public const int LGMysticRealmChoiceName319170 = 706143443;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-189-Result3-191-8-0
+        /// 紧绷根系猛地反弹，你奋力抽开手脚，消耗了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult319180 = 1297955508;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-190-Title-192-1-0
+        /// 古树回廊
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle19210 = 1700156844;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-190-Desc-192-2-0
+        /// 古树回廊的树洞被板封住，板上半句话像是暗号，廊尾有人接念，藤环却在收紧。你先接话、抽板，还是拉藤？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc19220 = 1470151130;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-190-Name1-192-3-0
+        /// 抓住正在收紧的藤环
+        /// </summary>
+        public const int LGMysticRealmChoiceName119230 = 674571238;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-190-Result1-192-4-0
+        /// 藤环带着枝网突然回卷，你费力挣脱，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult119240 = 254257965;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-190-Name2-192-5-0
+        /// 将木板上的话接着念完
+        /// </summary>
+        public const int LGMysticRealmChoiceName219250 = 1877596505;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-190-Result2-192-6-0
+        /// 廊尾佣兵现身迎战，获胜后才能与他谈招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult219260 = 581414502;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-190-Name3-192-7-0
+        /// 抽开封洞木板的一角
+        /// </summary>
+        public const int LGMysticRealmChoiceName319270 = 184272276;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-190-Result3-192-8-0
+        /// 树洞里存着防潮物资，你取出了没有损坏的部分。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult319280 = 1490256475;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-191-Title-193-1-0
+        /// 星叶林地
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle19310 = 775460972;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-191-Desc-193-2-0
+        /// 星叶林地的叶光圈出一片空地，中央陶碗倒放着，树后却传来有人擦拭皮甲的声音。你会如何接近？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc19320 = 171549564;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-191-Name1-193-3-0
+        /// 跨过叶光围出的外圈
+        /// </summary>
+        public const int LGMysticRealmChoiceName119330 = 649508874;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-191-Result1-193-4-0
+        /// 外圈的细藤被你的脚步绷紧，你挣脱缠绕，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult119340 = 1206036553;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-191-Name2-193-5-0
+        /// 把空地上的陶碗翻正
+        /// </summary>
+        public const int LGMysticRealmChoiceName219350 = 253691261;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-191-Result2-193-6-0
+        /// 陶碗翻正后露出底部暗记，你循着记号，在邻近树洞中找到一包物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult219360 = 1213374778;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-191-Name3-193-7-0
+        /// 走向擦甲声所在的树后
+        /// </summary>
+        public const int LGMysticRealmChoiceName319370 = 247343192;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-191-Result3-193-8-0
+        /// 树后佣兵提盾相迎，需先赢下战斗，才能尝试招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult319380 = 878219879;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-192-Title-194-1-0
+        /// 绿影圣坛
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle19410 = 112774664;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-192-Desc-194-2-0
+        /// 绿影圣坛的祭布隔住去路，布后人影清晰，石壁却在吐冷雾，苔中石碟正露出一角。你先查哪处布置？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc19420 = 31916090;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-192-Name1-194-3-0
+        /// 绕到祭布另一侧
+        /// </summary>
+        public const int LGMysticRealmChoiceName119430 = 217511902;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-192-Result1-194-4-0
+        /// 祭布后佣兵持杖现身，需战斗获胜后，才能接受招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult119440 = 1988293589;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-192-Name2-194-5-0
+        /// 拉出苔里的石碟
+        /// </summary>
+        public const int LGMysticRealmChoiceName219450 = 86010537;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-192-Result2-194-6-0
+        /// 碟下压着封好的物资袋，你取出了其中完好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult219460 = 1731876390;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-192-Name3-194-7-0
+        /// 将石碟缺口贴向石壁细缝
+        /// </summary>
+        public const int LGMysticRealmChoiceName319470 = 1175203388;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-192-Result3-194-8-0
+        /// 石碟导入了细缝中的残余能量，坛前骤然爆出气浪，你后退时耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult319480 = 1233921955;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-193-Title-195-1-0
+        /// 风帆港湾
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle19510 = 186085136;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-193-Desc-195-2-0
+        /// 风帆港湾的帆布挡住栈桥，帆后手势催你绕开，桥下旧桶却碰响不停。你先查帆后、拉桶，还是翻过横杆？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc19520 = 1173998976;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-193-Name1-195-3-0
+        /// 走到帆布后看清手势
+        /// </summary>
+        public const int LGMysticRealmChoiceName119530 = 511705554;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-193-Result1-195-4-0
+        /// 帆后佣兵举刃试探你，需先赢下战斗，才能尝试招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult119540 = 1053680145;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-193-Name2-195-5-0
+        /// 将碰响的旧桶拉上岸
+        /// </summary>
+        public const int LGMysticRealmChoiceName219550 = 1729782845;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-193-Result2-195-6-0
+        /// 桶里还藏着一层防水物资，你取出了未被浸湿的部分。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult219560 = 650122170;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-193-Name3-195-7-0
+        /// 翻过帆布横杆
+        /// </summary>
+        public const int LGMysticRealmChoiceName319570 = 1133553232;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-193-Result3-195-8-0
+        /// 横杆上的缆扣突然滑开，你拼力抓住帆角，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult319580 = 500848783;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-194-Title-196-1-0
+        /// 潮汐码头
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle19610 = 1337775844;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-194-Desc-196-2-0
+        /// 潮汐码头的刻度牌还在上涨，岸边却已经退潮。船棚里传来轻咳，缆绳下的一块石片正在转动。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc19620 = 730499898;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-194-Name1-196-3-0
+        /// 进入发出轻咳的船棚
+        /// </summary>
+        public const int LGMysticRealmChoiceName119630 = 468782614;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-194-Result1-196-4-0
+        /// 声响来自棚内颤动的泉管，你饮下清泉，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult119640 = 1364642517;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-194-Name2-196-5-0
+        /// 按住缆绳下的转动石片
+        /// </summary>
+        public const int LGMysticRealmChoiceName219650 = 415630313;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-194-Result2-196-6-0
+        /// 石片停转后打开缆绳旁的舱盖，小舱里堆着干燥封好的码头物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult219660 = 615382142;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-194-Name3-196-7-0
+        /// 沿刻度牌登上外侧浮台
+        /// </summary>
+        public const int LGMysticRealmChoiceName319670 = 204066052;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-194-Result3-196-8-0
+        /// 浮台配重失衡突然下沉，你奋力爬回岸边，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult319680 = 1684131187;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-195-Title-197-1-0
+        /// 迷雾海湾
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle19710 = 1603896436;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-195-Desc-197-2-0
+        /// 迷雾海湾的浮标像在报路，旧锚链却通向看不清的水下，礁旁罐子又刚被移过。你先查罐、转标，还是循链？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc19720 = 290251372;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-195-Name1-197-3-0
+        /// 顺着旧锚链往水边探身
+        /// </summary>
+        public const int LGMysticRealmChoiceName119730 = 1190889234;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-195-Result1-197-4-0
+        /// 锚链忽然被暗流拉紧，你费力稳住身体，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult119740 = 817832313;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-195-Name2-197-5-0
+        /// 打开礁旁封口罐
+        /// </summary>
+        public const int LGMysticRealmChoiceName219750 = 1091749621;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-195-Result2-197-6-0
+        /// 罐里用蜡封着物资，你取出了仍然完好的部分。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult219760 = 1463911786;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-195-Name3-197-7-0
+        /// 将浮标上的铜片转向岸边
+        /// </summary>
+        public const int LGMysticRealmChoiceName319770 = 953528880;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-195-Result3-197-8-0
+        /// 铜片接通了旧泉阵，潮雾间的清气使你的体力得到恢复。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult319780 = 1858293863;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-196-Title-198-1-0
+        /// 蓝潮灯塔
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle19810 = 1323241976;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-196-Desc-198-2-0
+        /// 蓝潮灯塔的灯架卡住半圈，楼梯绳结尚未系完，塔底木柜又有轻响。你先登楼、查柜，还是转过灯架卡点？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc19820 = 724763546;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-196-Name1-198-3-0
+        /// 移开塔底木柜的背板
+        /// </summary>
+        public const int LGMysticRealmChoiceName119830 = 898151038;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-196-Result1-198-4-0
+        /// 轻响来自松动的物资盒，你将盒中物资收好。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult119840 = 1026825421;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-196-Name2-198-5-0
+        /// 把灯架拨过停住的刻度
+        /// </summary>
+        public const int LGMysticRealmChoiceName219850 = 413240393;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-196-Result2-198-6-0
+        /// 灯架越过刻度便触发断轴，沉重灯罩迎头坠落，你避到塔壁旁，损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult219860 = 917183998;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-196-Name3-198-7-0
+        /// 登上带新绳结的楼梯
+        /// </summary>
+        public const int LGMysticRealmChoiceName319870 = 759142220;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-196-Result3-198-8-0
+        /// 塔顶佣兵提灯相迎，需先赢下战斗，才能接受招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult319880 = 1222167355;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-197-Title-199-1-0
+        /// 沉船海岸
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle19910 = 127868032;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-197-Desc-199-2-0
+        /// 沉船海岸的破舱里传来脚步，斜桅杆上挂着铜环，船边的水洞却正一口口吐出气泡。你怎样登船？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc19920 = 334219592;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-197-Name1-199-3-0
+        /// 踩着斜桅杆翻上甲板
+        /// </summary>
+        public const int LGMysticRealmChoiceName119930 = 169328570;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-197-Result1-199-4-0
+        /// 桅杆突然折向一旁，你费力攀住残绳，耗去了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult119940 = 993939905;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-197-Name2-199-5-0
+        /// 把桅杆铜环移到水洞上方
+        /// </summary>
+        public const int LGMysticRealmChoiceName219950 = 1114981797;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-197-Result2-199-6-0
+        /// 铜环拉起藏在水洞上方的暗盖，桅杆底部的防潮物资仓显露出来。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult219960 = 1074564938;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-197-Name3-199-7-0
+        /// 从破舱侧窗递声问候
+        /// </summary>
+        public const int LGMysticRealmChoiceName319970 = 10152712;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-197-Result3-199-8-0
+        /// 舱内佣兵举刃现身，需战斗获胜后，才能尝试招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult319980 = 667895023;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-198-Title-200-1-0
+        /// 远航船坞
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle20010 = 999355250;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-198-Desc-200-2-0
+        /// 远航船坞的倒船挡住通道，船架轮轴已松动，架后却仍有人走动。你先询问，还是查看船板与轮轴？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc20020 = 1152719520;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-198-Name1-200-3-0
+        /// 走到船架后询问来意
+        /// </summary>
+        public const int LGMysticRealmChoiceName120030 = 733480984;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-198-Result1-200-4-0
+        /// 架后佣兵持盾走出，只有战斗获胜后，才可尝试招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult120040 = 735204051;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-198-Name2-200-5-0
+        /// 掀开倒船船尾的盖板
+        /// </summary>
+        public const int LGMysticRealmChoiceName220050 = 1937301371;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-198-Result2-200-6-0
+        /// 盖板里层藏着防水物资，你取出了保存完好的部分。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult220060 = 328283532;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-198-Name3-200-7-0
+        /// 用力扳回松动轮轴
+        /// </summary>
+        public const int LGMysticRealmChoiceName320070 = 359829446;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-198-Result3-200-8-0
+        /// 轮轴带动沉重船架滑移，你拼力撤开身体，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult320080 = 531361417;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-199-Title-201-1-0
+        /// 海风驿站
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle20110 = 1169832270;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-199-Desc-201-2-0
+        /// 海风驿站的门被一只空杯顶住，屋内挂帘缓缓转动。柜台后有人让你别关门，廊下风叶却停得笔直。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc20120 = 356235782;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-199-Name1-201-3-0
+        /// 将空杯放到廊下风叶旁
+        /// </summary>
+        public const int LGMysticRealmChoiceName120130 = 1137272616;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-199-Result1-201-4-0
+        /// 风叶引出旧泉阵的清气，你短暂歇脚，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult120140 = 1773109491;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-199-Name2-201-5-0
+        /// 绕过挂帘走向柜台后
+        /// </summary>
+        public const int LGMysticRealmChoiceName220150 = 1393847947;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-199-Result2-201-6-0
+        /// 柜台后没有店主，只有一批未拆封的驿站物资，你收起了其中仍能使用的部分。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult220160 = 116431596;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-199-Name3-201-7-0
+        /// 挪开空杯关上驿站门
+        /// </summary>
+        public const int LGMysticRealmChoiceName320170 = 1054778782;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-199-Result3-201-8-0
+        /// 门扇牵动断裂横梁，你急忙躲开落木，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult320180 = 998604881;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-200-Title-202-1-0
+        /// 珊瑚港口
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle20210 = 678561020;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-200-Desc-202-2-0
+        /// 珊瑚港口的石阶被退潮露出，阶边网袋仍滴着水。一只铜哨放在空岗亭里，亭后的影子却没有动。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc20220 = 1892753046;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-200-Name1-202-3-0
+        /// 将阶底的扁石转向海面
+        /// </summary>
+        public const int LGMysticRealmChoiceName120230 = 1306223894;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-200-Result1-202-4-0
+        /// 扁石牵动石阶底部的锁杆，侧面旧闸骤然落下，你闪身退出，耗去不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult120240 = 1107201801;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-200-Name2-202-5-0
+        /// 提起石阶旁的网袋
+        /// </summary>
+        public const int LGMysticRealmChoiceName220250 = 375930585;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-200-Result2-202-6-0
+        /// 网袋里面套着防水封包，你收起了其中的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult220260 = 2130092906;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-200-Name3-202-7-0
+        /// 朝空岗亭吹响铜哨
+        /// </summary>
+        public const int LGMysticRealmChoiceName320270 = 1891825600;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-200-Result3-202-8-0
+        /// 亭后的佣兵转身现身，需先赢下战斗，才能接受招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult320280 = 1114765435;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-201-Title-203-1-0
+        /// 孤岛灯塔
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle20310 = 482319864;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-201-Desc-203-2-0
+        /// 孤岛灯塔的门随风摆动，油罐被人挪开，灯室敲击像在等回应。你先稳住门、推回罐，还是照节奏回敲？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc20320 = 1038112448;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-201-Name1-203-3-0
+        /// 推回偏移的储油罐
+        /// </summary>
+        public const int LGMysticRealmChoiceName120330 = 1507200070;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-201-Result1-203-4-0
+        /// 油罐后暗门打开，守塔佣兵持刃现身，需战斗获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult120340 = 134698185;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-201-Name2-203-5-0
+        /// 照着灯室节奏回敲
+        /// </summary>
+        public const int LGMysticRealmChoiceName220350 = 643141321;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-201-Result2-203-6-0
+        /// 敲击震开了灯架暗扣，你从夹层中取出一包封存物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult220360 = 233920426;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-201-Name3-203-7-0
+        /// 按住转动的灯室门
+        /// </summary>
+        public const int LGMysticRealmChoiceName320370 = 1824769752;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-201-Result3-203-8-0
+        /// 门轴里的配重突然脱落，你被迫用力支撑，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult320380 = 1659488291;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-202-Title-204-1-0
+        /// 海盗旧港
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle20410 = 819336836;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-202-Desc-204-2-0
+        /// 海盗旧港的黑旗挂反了，旗杆下是一张被钉住的海图。船坞阴影中传来水声，船头却挡着去路。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc20420 = 734435098;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-202-Name1-204-3-0
+        /// 扯下倒挂的黑旗
+        /// </summary>
+        public const int LGMysticRealmChoiceName120430 = 1413579210;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-202-Result1-204-4-0
+        /// 黑旗带开舱顶遮布，里面的佣兵现身，需战斗获胜后才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult120440 = 1649091589;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-202-Name2-204-5-0
+        /// 退到船坞阴影里
+        /// </summary>
+        public const int LGMysticRealmChoiceName220450 = 308836645;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-202-Result2-204-6-0
+        /// 船坞阴影中堆着防水油布，掀开后，下面是一批没来得及运走的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult220460 = 1294984230;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-202-Name3-204-7-0
+        /// 按海图绕过旧船船头
+        /// </summary>
+        public const int LGMysticRealmChoiceName320470 = 2064909404;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-202-Result3-204-8-0
+        /// 船头残绳绊住脚步，你费力穿过交错绳网，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult320480 = 42090511;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-203-Title-205-1-0
+        /// 王城旧街
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle20510 = 1798678688;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-203-Desc-205-2-0
+        /// 王城旧街的门牌全写同一姓氏，楼上纸团却给出旧口令，巷口铜像又不断转身。你先信口令，还是查铜像指向？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc20520 = 102769808;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-203-Name1-205-3-0
+        /// 跟随铜像转动的方向
+        /// </summary>
+        public const int LGMysticRealmChoiceName120530 = 1541370130;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-203-Result1-205-4-0
+        /// 铜像的牵引线绷起低处绳索，你为脱身消耗了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult120540 = 317326749;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-203-Name2-205-5-0
+        /// 绕到铜像原先朝向的巷子
+        /// </summary>
+        public const int LGMysticRealmChoiceName220550 = 195434413;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-203-Result2-205-6-0
+        /// 巷底还流着清泉，你停步缓解疲劳，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult220560 = 119939870;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-203-Name3-205-7-0
+        /// 隔门报出纸上的旧口令
+        /// </summary>
+        public const int LGMysticRealmChoiceName320570 = 1111987900;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-203-Result3-205-8-0
+        /// 门内滑出一只封好的包裹，你取得了里面的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult320580 = 1637708751;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-204-Title-206-1-0
+        /// 白石广场
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle20610 = 938904116;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-204-Desc-206-2-0
+        /// 白石广场的椅脚箭头指着石板，喷池回声却来自另一边，披风下又压着布角。你先查箭头、布角，还是回应？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc20620 = 352840238;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-204-Name1-206-3-0
+        /// 抽开椅脚箭头所指的石板
+        /// </summary>
+        public const int LGMysticRealmChoiceName120630 = 894992886;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-204-Result1-206-4-0
+        /// 石板后通向守岗暗室，佣兵走出迎战，获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult120640 = 2083707273;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-204-Name2-206-5-0
+        /// 拉开披风下的布角
+        /// </summary>
+        public const int LGMysticRealmChoiceName220650 = 1107820441;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-204-Result2-206-6-0
+        /// 布角裹着防潮物资袋，你收起了里面保存完好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult220660 = 1883017386;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-204-Name3-206-7-0
+        /// 朝喷池里回说一句话
+        /// </summary>
+        public const int LGMysticRealmChoiceName320670 = 593600280;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-204-Result3-206-8-0
+        /// 回声惊动了池中警戒装置，尖锐水束夹着碎片喷出，你躲避时损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult320680 = 100752275;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-205-Title-207-1-0
+        /// 边境城堡
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle20710 = 1732364488;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-205-Desc-207-2-0
+        /// 边境城堡的换岗牌比钟声早翻了一次，城门却只开一条缝。窗边倒悬着铜牌，门侧木箱仍在轻响。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc20720 = 749866648;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-205-Name1-207-3-0
+        /// 敲响门侧轻响的木箱
+        /// </summary>
+        public const int LGMysticRealmChoiceName120730 = 583452966;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-205-Result1-207-4-0
+        /// 木箱里绷紧的弹簧突然弹出，你忙着避让，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult120740 = 425784937;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-205-Name2-207-5-0
+        /// 翻正窗边倒悬铜牌
+        /// </summary>
+        public const int LGMysticRealmChoiceName220750 = 511528265;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-205-Result2-207-6-0
+        /// 铜牌翻正后显出城堡补给柜的开启顺序，你依照指引取到了柜中的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult220760 = 699691530;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-205-Name3-207-7-0
+        /// 从门缝侧身退到外廊
+        /// </summary>
+        public const int LGMysticRealmChoiceName320770 = 554696816;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-205-Result3-207-8-0
+        /// 外廊石槽留有清泉，你稍作休整，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult320780 = 649866651;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-206-Title-208-1-0
+        /// 皇家庭院
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle20810 = 742209644;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-206-Desc-208-2-0
+        /// 皇家庭院的木偶管家端着空盘，要求你把“送错的东西”放回去。地上只有旧手帕、铜钥匙和断掉的枝条。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc20820 = 200547642;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-206-Name1-208-3-0
+        /// 把断枝放回花架
+        /// </summary>
+        public const int LGMysticRealmChoiceName120830 = 2128145058;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-206-Result1-208-4-0
+        /// 断枝撑动失衡花架，倒下的藤条把你缠住，挣脱耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult120840 = 2065973357;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-206-Name2-208-5-0
+        /// 把旧手帕放上空盘
+        /// </summary>
+        public const int LGMysticRealmChoiceName220850 = 1319051485;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-206-Result2-208-6-0
+        /// 木偶打开腹部小柜，交出了一份封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult220860 = 193793646;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-206-Name3-208-7-0
+        /// 将铜钥匙插进木偶底座
+        /// </summary>
+        public const int LGMysticRealmChoiceName320870 = 339666220;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-206-Result3-208-8-0
+        /// 底座打开一旁暗门，庭院佣兵现身迎战，获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult320880 = 1768472959;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-207-Title-209-1-0
+        /// 骑士大道
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle20910 = 1898577808;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-207-Desc-209-2-0
+        /// 骑士大道的盾架正向路中倾斜，石缝被小旗堵住，岗亭又传来碰响。你先扶架、抽旗，还是进亭查明声源？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc20920 = 1568025608;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-207-Name1-209-3-0
+        /// 推正最靠近的盾架
+        /// </summary>
+        public const int LGMysticRealmChoiceName120930 = 320826858;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-207-Result1-209-4-0
+        /// 盾架后藏着一道小门，守路佣兵现身，需战斗获胜后才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult120940 = 1085889253;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-207-Name2-209-5-0
+        /// 走进发出碰响的空岗亭
+        /// </summary>
+        public const int LGMysticRealmChoiceName220950 = 778368069;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-207-Result2-209-6-0
+        /// 碰响来自松动的悬架，你撞落横杆，费力躲开才得以离开。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult220960 = 747218790;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-207-Name3-209-7-0
+        /// 把小旗从石缝中抽走
+        /// </summary>
+        public const int LGMysticRealmChoiceName320970 = 1266756156;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-207-Result3-209-8-0
+        /// 小旗抽走后露出一条窄扣，拉开路边石座，你找到了旧岗亭留下的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult320980 = 212889583;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-208-Title-210-1-0
+        /// 旧城区门
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle21010 = 131425503;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-208-Desc-210-2-0
+        /// 旧城区门的敲门暗号刻在门外，门内却不断传来同样的回应。门缝伸出一根羽毛，砖脚又被水浸湿。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc21020 = 1460339605;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-208-Name1-210-3-0
+        /// 拨开浸水砖脚旁的落叶
+        /// </summary>
+        public const int LGMysticRealmChoiceName121030 = 1599614001;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-208-Result1-210-4-0
+        /// 落叶盖住了墙脚绊索，拨动时门边铁片接连射出，你后撤中耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult121040 = 110528146;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-208-Name2-210-5-0
+        /// 对门内敲出最后半句暗号
+        /// </summary>
+        public const int LGMysticRealmChoiceName221050 = 355022574;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-208-Result2-210-6-0
+        /// 门侧的传物格滑开，露出一包完整封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult221060 = 2120681033;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-208-Name3-210-7-0
+        /// 把门缝羽毛轻轻抽出
+        /// </summary>
+        public const int LGMysticRealmChoiceName321070 = 781477711;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-208-Result3-210-8-0
+        /// 羽毛带开窥视窗，佣兵走出迎战，只有获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult321080 = 1111913968;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-209-Title-211-1-0
+        /// 晨曦广场
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle21110 = 1605025319;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-209-Desc-211-2-0
+        /// 晨曦广场的报时木鸟叼着一枚铜环，告示柱下铺着新布，喷池边的石雕却多出一只手。你先改动什么？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc21120 = 1893237143;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-209-Name1-211-3-0
+        /// 搬动石雕多出的手掌
+        /// </summary>
+        public const int LGMysticRealmChoiceName121130 = 1449321517;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-209-Result1-211-4-0
+        /// 手掌是失衡配重的一端，你被倒下的石架逼得耗力闪避。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult121140 = 1106438806;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-209-Name2-211-5-0
+        /// 在告示柱前照旧礼致意
+        /// </summary>
+        public const int LGMysticRealmChoiceName221150 = 2106865082;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-209-Result2-211-6-0
+        /// 柱内的旧传物装置被触动，送出一份尚可使用的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult221160 = 1999663861;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-209-Name3-211-7-0
+        /// 取下木鸟叼着的铜环
+        /// </summary>
+        public const int LGMysticRealmChoiceName321170 = 425149003;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-209-Result3-211-8-0
+        /// 铜环牵开柱后暗窗，佣兵现身试探你，需战斗获胜后才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult321180 = 1418535044;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-210-Title-212-1-0
+        /// 贸易集市
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle21210 = 1573593396;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-210-Desc-212-2-0
+        /// 贸易集市的摊位全挂着同一张价签，一张空凳挡在布棚前。你听见棚内有人喊错了你的名字。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc21220 = 852755460;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-210-Name1-212-3-0
+        /// 把价签翻到空白的一面
+        /// </summary>
+        public const int LGMysticRealmChoiceName121230 = 2089189670;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-210-Result1-212-4-0
+        /// 价签背后的调息纹与棚架相接，温和气流恢复了你的体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult121240 = 94173237;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-210-Name2-212-5-0
+        /// 朝棚里回应那个错名字
+        /// </summary>
+        public const int LGMysticRealmChoiceName221250 = 106858345;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-210-Result2-212-6-0
+        /// 回应惊动了拴在棚顶的鸣索，落下的绳网让你耗力挣脱。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult221260 = 21125118;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-210-Name3-212-7-0
+        /// 移开挡在布棚前的空凳
+        /// </summary>
+        public const int LGMysticRealmChoiceName321270 = 2032688084;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-210-Result3-212-8-0
+        /// 空凳移开后显出棚下储物仓的把手，仓中留着摊主密封的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult321280 = 341769747;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-211-Title-213-1-0
+        /// 北境关隘
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle21310 = 620960132;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-211-Desc-213-2-0
+        /// 北境关隘的登记册缺了末页，门后却催你回答来处，风墙正向门口合拢。你先回答、绕到墙侧，还是拉门链？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc21320 = 634045350;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-211-Name1-213-3-0
+        /// 照册上的旧地名回答
+        /// </summary>
+        public const int LGMysticRealmChoiceName121330 = 1060810386;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-211-Result1-213-4-0
+        /// 守门窗推来一只封袋，你取出了留存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult121340 = 1844889497;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-211-Name2-213-5-0
+        /// 拉开门上结霜的短链
+        /// </summary>
+        public const int LGMysticRealmChoiceName221350 = 530513445;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-211-Result2-213-6-0
+        /// 短链拽落一片冻紧的木架，你费力躲开，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult221360 = 1183627962;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-211-Name3-213-7-0
+        /// 退到合拢风墙的侧后方
+        /// </summary>
+        public const int LGMysticRealmChoiceName321370 = 995901136;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-211-Result3-213-8-0
+        /// 风墙后藏着温泉气口，适温暖流让你恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult321380 = 1730950695;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-212-Title-214-1-0
+        /// 银月城门
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle21410 = 719763760;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-212-Desc-214-2-0
+        /// 银月城门的月纹被布遮住一角，门边长弓被倒着挂起。布后有人轻笑，石槽中的圆片又正不断转动。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc21420 = 1179803328;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-212-Name1-214-3-0
+        /// 取下倒挂的长弓
+        /// </summary>
+        public const int LGMysticRealmChoiceName121430 = 1688299718;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-212-Result1-214-4-0
+        /// 长弓触动暗扣，门后佣兵现身，需战斗获胜后才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult121440 = 704896981;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-212-Name2-214-5-0
+        /// 回应布后的那声轻笑
+        /// </summary>
+        public const int LGMysticRealmChoiceName221450 = 557429009;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-212-Result2-214-6-0
+        /// 布后的传物板随回应转开，你拿到一份封好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult221460 = 1127525302;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-212-Name3-214-7-0
+        /// 把转动圆片移到月纹缺口
+        /// </summary>
+        public const int LGMysticRealmChoiceName321470 = 858667204;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-212-Result3-214-8-0
+        /// 圆片嵌入月纹后启动了破损警戒阵，光刃沿门框扫过，你避让时损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult321480 = 1818275619;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-213-Title-215-1-0
+        /// 圣歌礼堂
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle21510 = 1587975272;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-213-Desc-215-2-0
+        /// 圣歌礼堂的琴声只奏半句，琴盖却被从外扣住。侧廊响起脚步，墙边旧泉台上的铜环正在松开。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc21520 = 57007406;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-213-Name1-215-3-0
+        /// 合紧微颤的琴盖
+        /// </summary>
+        public const int LGMysticRealmChoiceName121530 = 864669474;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-213-Result1-215-4-0
+        /// 琴声停后，台下佣兵走出迎战，获胜之后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult121540 = 677302185;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-213-Name2-215-5-0
+        /// 顺着脚步声退向侧廊
+        /// </summary>
+        public const int LGMysticRealmChoiceName221550 = 972010557;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-213-Result2-215-6-0
+        /// 侧廊尽头是一处废弃备品柜，柜内保存着供礼堂日常使用的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult221560 = 381076642;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-213-Name3-215-7-0
+        /// 修复旧泉台上的铜环
+        /// </summary>
+        public const int LGMysticRealmChoiceName321570 = 2092154848;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-213-Result3-215-8-0
+        /// 松动铜环连着破损水闸，积压水流突然喷出，闪避耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult321580 = 361357847;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-214-Title-216-1-0
+        /// 晨祷圣殿
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle21610 = 1830023660;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-214-Desc-216-2-0
+        /// 晨祷圣殿的祷词被写反了，跪凳上留着半截蜡印，讲台后的人影却跟着钟声不断改变位置。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc21620 = 1188050724;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-214-Name1-216-3-0
+        /// 追着移动人影跨过跪凳
+        /// </summary>
+        public const int LGMysticRealmChoiceName121630 = 1486495846;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-214-Result1-216-4-0
+        /// 跪凳底的旧网绳突然绷起，你挣脱缠绕，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult121640 = 651796621;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-214-Name2-216-5-0
+        /// 按反序读完墙上祷词
+        /// </summary>
+        public const int LGMysticRealmChoiceName221650 = 436996233;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-214-Result2-216-6-0
+        /// 最后一个音节开启了讲台暗格，你取出了其中的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult221660 = 1531045750;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-214-Name3-216-7-0
+        /// 抽出跪凳上的蜡印
+        /// </summary>
+        public const int LGMysticRealmChoiceName321670 = 2095330004;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-214-Result3-216-8-0
+        /// 蜡印带开隔间木门，佣兵持盾现身，需战斗获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult321680 = 760391099;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-215-Title-217-1-0
+        /// 光辉祭厅
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle21710 = 180989996;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-215-Desc-217-2-0
+        /// 光辉祭厅的镜光折向三处，无盖木盒放在光点旁，门边披风却没有影子。你先查披风，还是调整盒与镜？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc21720 = 2030646766;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-215-Name1-217-3-0
+        /// 走到没有影子的披风旁
+        /// </summary>
+        public const int LGMysticRealmChoiceName121730 = 459759834;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-215-Result1-217-4-0
+        /// 披风挂在松动支杆上，你拉倒横架，费力闪出才得以离开。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult121740 = 1580648281;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-215-Name2-217-5-0
+        /// 转开门边的那枚镜片
+        /// </summary>
+        public const int LGMysticRealmChoiceName221750 = 81221869;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-215-Result2-217-6-0
+        /// 镜片转开后照出门柱上的暗扣，按下便开启小型储物格，里面放着物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult221760 = 1680377402;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-215-Name3-217-7-0
+        /// 把无盖木盒倒扣在光点上
+        /// </summary>
+        public const int LGMysticRealmChoiceName321770 = 1897834040;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-215-Result3-217-8-0
+        /// 盒底的清水纹吸住散乱光流，平和力量恢复了你的体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult321780 = 1562364391;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-216-Title-218-1-0
+        /// 祝福长廊
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle21810 = 1024405696;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-216-Desc-218-2-0
+        /// 祝福长廊两端都有人低声念词，中央长凳被移出一尺。凳下的木板与墙上的铜牌之间连着细线。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc21820 = 1226763864;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-216-Name1-218-3-0
+        /// 抽出长凳下的木板
+        /// </summary>
+        public const int LGMysticRealmChoiceName121830 = 1270333350;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-216-Result1-218-4-0
+        /// 木板牵动隔帘，藏身佣兵现身迎战，获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult121840 = 547630173;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-216-Name2-218-5-0
+        /// 朝左端接念最后一词
+        /// </summary>
+        public const int LGMysticRealmChoiceName221850 = 278063713;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-216-Result2-218-6-0
+        /// 铜牌后的传物格应声打开，你收起了里面的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult221860 = 1774909854;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-216-Name3-218-7-0
+        /// 把长凳轻轻推回原位
+        /// </summary>
+        public const int LGMysticRealmChoiceName321870 = 730338804;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-216-Result3-218-8-0
+        /// 长凳归位时压下松动地板，廊顶的旧灯架猛然落下，你躲闪时耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult321880 = 1659365867;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-217-Title-219-1-0
+        /// 圣泉庭院
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle21910 = 29268072;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-217-Desc-219-2-0
+        /// 圣泉庭院的泉水绕墙而过，池心却一直干着，门边三根闸绳只有一根有新手印。你先拉绳、查墙，还是开泉口？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc21920 = 1162667558;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-217-Name1-219-3-0
+        /// 恢复池心的出泉口
+        /// </summary>
+        public const int LGMysticRealmChoiceName121930 = 952878234;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-217-Result1-219-4-0
+        /// 池底旧阵已失控，激流挟着碎石喷出，你耗力避开才脱身。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult121940 = 2128809449;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-217-Name2-219-5-0
+        /// 沿流动泉水敲响墙面
+        /// </summary>
+        public const int LGMysticRealmChoiceName221950 = 1438731957;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-217-Result2-219-6-0
+        /// 空心墙板应声松开，你从里面取出一份封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult221960 = 2130261906;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-217-Name3-219-7-0
+        /// 拉住留有手印的闸绳
+        /// </summary>
+        public const int LGMysticRealmChoiceName321970 = 1313240504;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-217-Result3-219-8-0
+        /// 闸绳拉开值守隔门，佣兵现身，需战斗获胜后才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult321980 = 1194107511;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-218-Title-220-1-0
+        /// 誓约圣坛
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle22010 = 699008897;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-218-Desc-220-2-0
+        /// 誓约圣坛上的誓带被剪去一角，坛下的人影让你把它接回去。地上的铜剪和木扣却朝着相反方向摆放。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc22020 = 1247694301;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-218-Name1-220-3-0
+        /// 答应人影并接合断带
+        /// </summary>
+        public const int LGMysticRealmChoiceName122030 = 872068903;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-218-Result1-220-4-0
+        /// 断带牵起坛边细索，落网突然罩下，挣脱耗去了你的体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult122040 = 541188332;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-218-Name2-220-5-0
+        /// 把誓带末端压在木扣下
+        /// </summary>
+        public const int LGMysticRealmChoiceName222050 = 1942025232;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-218-Result2-220-6-0
+        /// 誓带压住木扣，祭坛侧边匣盖缓缓开启，匣内留着守坛者封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult222060 = 637261359;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-218-Name3-220-7-0
+        /// 捡起指向坛后的铜剪
+        /// </summary>
+        public const int LGMysticRealmChoiceName322070 = 1606782109;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-218-Result3-220-8-0
+        /// 铜剪扯开遮布，坛后佣兵现身，需先赢下战斗，才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult322080 = 1008817322;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-219-Title-221-1-0
+        /// 白羽神殿
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle22110 = 1444144857;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-219-Desc-221-2-0
+        /// 白羽神殿的石鹤挡着入口，敲杯声从殿里传来，窗格又缺了一片。你先回应敲击、补窗，还是推开石鹤？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc22120 = 346476935;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-219-Name1-221-3-0
+        /// 把一片白羽插入空窗格
+        /// </summary>
+        public const int LGMysticRealmChoiceName122130 = 468131291;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-219-Result1-221-4-0
+        /// 窗格的旧泉纹重新透光，清新气息帮助你恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult122140 = 1983594848;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-219-Name2-221-5-0
+        /// 照着敲杯声轻叩石鹤
+        /// </summary>
+        public const int LGMysticRealmChoiceName222150 = 1401202524;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-219-Result2-221-6-0
+        /// 石鹤腹部的暗格滑开，你拿到一份封好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult222160 = 1881414387;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-219-Name3-221-7-0
+        /// 推开挡路的石鹤
+        /// </summary>
+        public const int LGMysticRealmChoiceName322170 = 174261993;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-219-Result3-221-8-0
+        /// 石鹤拖动门前翻板，你费力抓住门框，消耗了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult322180 = 32175142;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-220-Title-222-1-0
+        /// 祈愿石室
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle22210 = 518433680;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-220-Desc-222-2-0
+        /// 祈愿石室的凳上纸条不许人代许愿，台盘倒扣，门边布袋又刚被放下。你先查盘、收起纸条，还是坐到原处？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc22220 = 1521634138;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-220-Name1-222-3-0
+        /// 坐到纸条原先放置的位置
+        /// </summary>
+        public const int LGMysticRealmChoiceName122230 = 1391493566;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-220-Result1-222-4-0
+        /// 石座下方的旧承轴突然断裂，你随着座面跌入浅槽，爬起时损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult122240 = 1976004729;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-220-Name2-222-5-0
+        /// 把纸条放回门边布袋
+        /// </summary>
+        public const int LGMysticRealmChoiceName222250 = 1057708837;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-220-Result2-222-6-0
+        /// 布袋里另有夹层，你发现了其中封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult222260 = 729308902;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-220-Name3-222-7-0
+        /// 将石台小盘翻回正面
+        /// </summary>
+        public const int LGMysticRealmChoiceName322270 = 573835328;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-220-Result3-222-8-0
+        /// 小盘接动暗门锁扣，室内佣兵现身，需战斗获胜后才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult322280 = 1719699747;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-221-Title-223-1-0
+        /// 圣典藏馆
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle22310 = 1047826104;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-221-Desc-223-2-0
+        /// 圣典藏馆的索引指向一本空书，走廊里又响起同一句朗读。门正在自行合拢，你不能一直站在书架前。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc22320 = 349247236;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-221-Name1-223-3-0
+        /// 跟着走廊朗读声念下去
+        /// </summary>
+        public const int LGMysticRealmChoiceName122330 = 524282506;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-221-Result1-223-4-0
+        /// 声音触发了紊乱回响阵，你费力抵住震荡，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult122340 = 569339301;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-221-Name2-223-5-0
+        /// 合上索引指向的空书
+        /// </summary>
+        public const int LGMysticRealmChoiceName222350 = 1353847257;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-221-Result2-223-6-0
+        /// 空书合拢时书脊弹出一张仓单，你按标记打开侧柜，取出仍可使用的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult222360 = 22402;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-221-Name3-223-7-0
+        /// 退到合拢门扇的后侧
+        /// </summary>
+        public const int LGMysticRealmChoiceName322370 = 1148626196;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-221-Result3-223-8-0
+        /// 后侧小室留有清泉，你短暂歇脚，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult322380 = 604206887;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-222-Title-224-1-0
+        /// 圣钟高塔
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle22410 = 1799993144;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-222-Desc-224-2-0
+        /// 圣钟高塔的钟面与墙上刻度对不上，塔内又催你报时，钟锤却被拆到梯口。你先报时、挂锤，还是按住刻度？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc22420 = 1306943422;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-222-Name1-224-3-0
+        /// 把敲钟锤挂回侧架
+        /// </summary>
+        public const int LGMysticRealmChoiceName122430 = 529348466;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-222-Result1-224-4-0
+        /// 锤架牵开内层隔门，佣兵持盾现身，需战斗获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult122440 = 1095921509;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-222-Name2-224-5-0
+        /// 照倒装钟面报出时刻
+        /// </summary>
+        public const int LGMysticRealmChoiceName222450 = 79516945;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-222-Result2-224-6-0
+        /// 报时机关打开墙边小柜，你拿到了柜内封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult222460 = 721350258;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-222-Name3-224-7-0
+        /// 按住移动的墙上刻度
+        /// </summary>
+        public const int LGMysticRealmChoiceName322470 = 428250316;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-222-Result3-224-8-0
+        /// 刻度连着沉重钟坠，你奋力松开被拽住的手，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult322480 = 667261271;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-223-Title-225-1-0
+        /// 符文学院
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle22510 = 1905137424;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-223-Desc-225-2-0
+        /// 符文学院的练习板写着三个互相矛盾的答案，粉笔在桌上滚动。门后的人让你先把题目擦掉。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc22520 = 939434724;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-223-Name1-225-3-0
+        /// 照板上最亮的答案描画
+        /// </summary>
+        public const int LGMysticRealmChoiceName122530 = 1227783878;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-223-Result1-225-4-0
+        /// 错误符纹骤然扩散，你费力退离冲击，消耗了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult122540 = 14662217;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-223-Name2-225-5-0
+        /// 拾起滚到桌边的粉笔
+        /// </summary>
+        public const int LGMysticRealmChoiceName222550 = 552193613;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-223-Result2-225-6-0
+        /// 粉笔触动检验阵，门后佣兵现身，需战斗获胜后才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult222560 = 144923478;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-223-Name3-225-7-0
+        /// 擦去练习板正中的题目
+        /// </summary>
+        public const int LGMysticRealmChoiceName322570 = 234105128;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-223-Result3-225-8-0
+        /// 擦去题目后，练习板下露出学徒仓格的暗号，你据此领到了预存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult322580 = 280647635;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-224-Title-226-1-0
+        /// 奥术讲堂
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle22610 = 1015526064;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-224-Desc-226-2-0
+        /// 奥术讲堂的讲台正在自行点名，座位却全是空的。一只墨水瓶倒扣在末排，窗边的木牌又被风吹翻。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc22620 = 1853960586;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-224-Name1-226-3-0
+        /// 将窗边木牌翻向室内
+        /// </summary>
+        public const int LGMysticRealmChoiceName122630 = 647312398;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-224-Result1-226-4-0
+        /// 木牌翻向室内时触发测试禁制，连续的奥术弹将你逼退，耗去不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult122640 = 1987342681;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-224-Name2-226-5-0
+        /// 回应讲台叫出的旧名字
+        /// </summary>
+        public const int LGMysticRealmChoiceName222650 = 1560125421;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-224-Result2-226-6-0
+        /// 点名装置送出一只封袋，你取到了袋里的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult222660 = 1117180142;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-224-Name3-226-7-0
+        /// 扶起末排倒扣的墨水瓶
+        /// </summary>
+        public const int LGMysticRealmChoiceName322670 = 1603089320;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-224-Result3-226-8-0
+        /// 瓶底牵开座后暗门，佣兵现身迎战，获胜之后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult322680 = 1640983003;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-225-Title-227-1-0
+        /// 元素塔楼
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle22710 = 788052296;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-225-Desc-227-2-0
+        /// 元素塔楼的楼层号变成颜色，木匣堵住台阶，墙内声音又催你报出首色。你先回答、移匣，还是按亮色登阶？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc22720 = 1374489860;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-225-Name1-227-3-0
+        /// 走上最后亮起的台阶
+        /// </summary>
+        public const int LGMysticRealmChoiceName122730 = 254055874;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-225-Result1-227-4-0
+        /// 台阶卷出交错乱流，你拼力稳住脚步，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult122740 = 1093661;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-225-Name2-227-5-0
+        /// 照颜色次序回应墙内声音
+        /// </summary>
+        public const int LGMysticRealmChoiceName222750 = 1011468249;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-225-Result2-227-6-0
+        /// 塔内传物格随回答开启，你拿到了封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult222760 = 2145632082;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-225-Name3-227-7-0
+        /// 搬开挡在台阶上的木匣
+        /// </summary>
+        public const int LGMysticRealmChoiceName322770 = 112367348;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-225-Result3-227-8-0
+        /// 木匣后通向值守间，佣兵现身，需先赢下战斗，才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult322780 = 852473623;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-226-Title-228-1-0
+        /// 魔导庭院
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle22810 = 1094102456;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-226-Desc-228-2-0
+        /// 魔导庭院的石像撑伞挡住小路，雨珠却逆着坡滚向伞下，伞骨短绳又在轻晃。你先收伞、取绳，还是跟着雨珠？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc22820 = 429176470;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-226-Name1-228-3-0
+        /// 将石像手里的伞收起
+        /// </summary>
+        public const int LGMysticRealmChoiceName122830 = 1683063626;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-226-Result1-228-4-0
+        /// 伞骨失控回弹，卷起的枝绳将你缠住，挣脱耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult122840 = 1133166925;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-226-Name2-228-5-0
+        /// 取下伞骨上的短绳
+        /// </summary>
+        public const int LGMysticRealmChoiceName222850 = 1676549793;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-226-Result2-228-6-0
+        /// 短绳拉开亭后遮帘，佣兵持杖现身，需战斗获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult222860 = 355980930;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-226-Name3-228-7-0
+        /// 跟着雨点退到伞下
+        /// </summary>
+        public const int LGMysticRealmChoiceName322870 = 1867082764;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-226-Result3-228-8-0
+        /// 伞下的石台留着一袋防潮物资，雨点只打湿外层伞布，袋中仍然干燥。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult322880 = 1832105879;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-227-Title-229-1-0
+        /// 水晶实验室
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle22910 = 231282464;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-227-Desc-229-2-0
+        /// 水晶实验室的标签全贴反了，一只无色瓶被铜环托起。记录板让你先敲桌面，别急着揭开瓶盖。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc22920 = 1152146052;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-227-Name1-229-3-0
+        /// 把托瓶铜环转向窗边
+        /// </summary>
+        public const int LGMysticRealmChoiceName122930 = 1152837766;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-227-Result1-229-4-0
+        /// 铜环把散乱晶光导成暖流，让你的体力得到恢复。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult122940 = 710990985;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-227-Name2-229-5-0
+        /// 按记录板敲响桌面
+        /// </summary>
+        public const int LGMysticRealmChoiceName222950 = 2133841029;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-227-Result2-229-6-0
+        /// 桌边的物资抽屉应声打开，你取出了其中的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult222960 = 1939208254;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-227-Name3-229-7-0
+        /// 揭开无色瓶的瓶盖
+        /// </summary>
+        public const int LGMysticRealmChoiceName322970 = 228682032;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-227-Result3-229-8-0
+        /// 压缩气流猛地冲出，你连续退避，消耗了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult322980 = 770842267;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-228-Title-230-1-0
+        /// 法师藏书塔
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle23010 = 1805589187;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-228-Desc-230-2-0
+        /// 法师藏书塔的书脊朝内，书签却伸向窗外。楼上响起一声轻笑，桌边的封口罐又像藏着另一种回音。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc23020 = 438909609;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-228-Name1-230-3-0
+        /// 把封口罐放到桌心
+        /// </summary>
+        public const int LGMysticRealmChoiceName123030 = 78536329;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-228-Result1-230-4-0
+        /// 封口罐压下桌心的试验机关，积蓄的气压震开罐盖，你撤开时损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult123040 = 1053072754;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-228-Name2-230-5-0
+        /// 朝楼上接一句问候
+        /// </summary>
+        public const int LGMysticRealmChoiceName223050 = 994905594;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-228-Result2-230-6-0
+        /// 阁楼垂下一只封好的物资袋，你将其接住收好。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult223060 = 1109823861;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-228-Name3-230-7-0
+        /// 抽出伸向窗外的书签
+        /// </summary>
+        public const int LGMysticRealmChoiceName323070 = 1983130271;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-228-Result3-230-8-0
+        /// 书签牵动旋转书架，守塔佣兵现身，需战斗获胜后才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult323080 = 2127788936;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-229-Title-231-1-0
+        /// 星象观台
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle23110 = 1805052279;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-229-Desc-231-2-0
+        /// 星象观台的星盘比夜空多出一圈，脚边卷尺自动缩回。一只杯子挂在栏外，台下的人始终不肯抬头。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc23120 = 806822859;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-229-Name1-231-3-0
+        /// 沿星盘多出的外圈走动
+        /// </summary>
+        public const int LGMysticRealmChoiceName123130 = 160509953;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-229-Result1-231-4-0
+        /// 外圈的活动石板突然倾斜，你费力攀回，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult123140 = 475636146;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-229-Name2-231-5-0
+        /// 截住正在回缩的卷尺
+        /// </summary>
+        public const int LGMysticRealmChoiceName223150 = 999591642;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-229-Result2-231-6-0
+        /// 卷尺带回一只挂在栏外的小匣，打开后，里面是观台备用的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult223160 = 76935837;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-229-Name3-231-7-0
+        /// 走到栏外杯子对应的下层
+        /// </summary>
+        public const int LGMysticRealmChoiceName323170 = 932939111;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-229-Result3-231-8-0
+        /// 下层石槽盛着清泉，你稍作停留，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult323180 = 443999928;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-230-Title-232-1-0
+        /// 秘术回廊
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle23210 = 9862888;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-230-Desc-232-2-0
+        /// 秘术回廊的门缝塞着三种布条，廊尾的声音却只问一条路。墙上的铜扣随着你的脚步逐一亮起。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc23220 = 1858232860;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-230-Name1-232-3-0
+        /// 朝廊尾报出自己的来路
+        /// </summary>
+        public const int LGMysticRealmChoiceName123230 = 562655198;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-230-Result1-232-4-0
+        /// 墙边传物格随回应滑开，你取出了里面封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult123240 = 458950421;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-230-Name2-232-5-0
+        /// 抽出三条布带打成一结
+        /// </summary>
+        public const int LGMysticRealmChoiceName223250 = 770438573;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-230-Result2-232-6-0
+        /// 布带与门后弹索缠在一起，回弹绳网让你耗力挣脱。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult223260 = 1523706194;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-230-Name3-232-7-0
+        /// 摘下最先亮起的铜扣
+        /// </summary>
+        public const int LGMysticRealmChoiceName323270 = 722428460;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-230-Result3-232-8-0
+        /// 铜扣牵开暗墙，佣兵现身迎战，需获胜后才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult323280 = 1851493779;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-231-Title-233-1-0
+        /// 魔法温室
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle23310 = 2131523140;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-231-Desc-233-2-0
+        /// 魔法温室的倒挂花盆挡住出口，木鸟叼着帘绳，门上却让你先回应鸟叫。你先照做、拉帘，还是扶正花盆？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc23320 = 1942042206;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-231-Name1-233-3-0
+        /// 拉直垂下的帘绳
+        /// </summary>
+        public const int LGMysticRealmChoiceName123330 = 650551014;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-231-Result1-233-4-0
+        /// 帘后佣兵撤去遮挡现身，需战斗获胜后，才能接受招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult123340 = 1557178949;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-231-Name2-233-5-0
+        /// 照木鸟的叫声回应
+        /// </summary>
+        public const int LGMysticRealmChoiceName223350 = 513744205;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-231-Result2-233-6-0
+        /// 木鸟应声抬起翅膀，翼下抽屉滑开，露出温室封装好的物资包。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult223360 = 907699674;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-231-Name3-233-7-0
+        /// 扶正最亮的花盆
+        /// </summary>
+        public const int LGMysticRealmChoiceName323370 = 1683324164;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-231-Result3-233-8-0
+        /// 花盆里的弹藤突然窜起，你费力扯开藤圈，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult323380 = 1949470579;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-232-Title-234-1-0
+        /// 灵能研究所
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle23410 = 165151356;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-232-Desc-234-2-0
+        /// 灵能研究所的记录器不断重复“未到”，椅背却留着手温。隔间门忽开忽合，地面圆片又少了一块。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc23420 = 640542160;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-232-Name1-234-3-0
+        /// 将椅背铜片补进地面圆纹
+        /// </summary>
+        public const int LGMysticRealmChoiceName123430 = 1787889878;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-232-Result1-234-4-0
+        /// 铜片补全了失控的测试回路，椅旁爆出电弧，你迅速退离，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult123440 = 635223645;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-232-Name2-234-5-0
+        /// 朝记录器报出“已到”
+        /// </summary>
+        public const int LGMysticRealmChoiceName223450 = 1953926621;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-232-Result2-234-6-0
+        /// 记录器开启旧传物口，送出一包保存完好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult223460 = 1025426034;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-232-Name3-234-7-0
+        /// 按住隔间门的木楔
+        /// </summary>
+        public const int LGMysticRealmChoiceName323470 = 1338120052;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-232-Result3-234-8-0
+        /// 门后的佣兵现身与你对峙，需先赢下战斗，才能招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult323480 = 1984795931;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-233-Title-235-1-0
+        /// 巨兽巢穴
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle23510 = 1342384944;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-233-Desc-235-2-0
+        /// 巨兽巢穴的入口挂着一串空铃，里面传来的呼吸声时断时续。一根木桩顶着岩壁，桩旁露出半只皮袋。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc23520 = 1821148494;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-233-Name1-235-3-0
+        /// 拖出木桩旁的半只皮袋
+        /// </summary>
+        public const int LGMysticRealmChoiceName123530 = 44087022;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-233-Result1-235-4-0
+        /// 皮袋下半截被石缝护住，你取出了封好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult123540 = 546785133;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-233-Name2-235-5-0
+        /// 推倒顶着岩壁的木桩
+        /// </summary>
+        public const int LGMysticRealmChoiceName223550 = 968904429;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-233-Result2-235-6-0
+        /// 失去支撑的碎岩接连滑落，你拼力闪开，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult223560 = 617129338;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-233-Name3-235-7-0
+        /// 拔起挂空铃的短杆
+        /// </summary>
+        public const int LGMysticRealmChoiceName323570 = 621474460;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-233-Result3-235-8-0
+        /// 铃杆带开岩后遮皮，藏身佣兵现身，需战斗获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult323580 = 115658555;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-234-Title-236-1-0
+        /// 荒兽洞窟
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle23610 = 1223708784;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-234-Desc-236-2-0
+        /// 荒兽洞窟里的草窝被铺成通道，一块平石挡在深处。洞顶悬着干藤，洞外的脚印却没有一双走出来。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc23620 = 1961570596;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-234-Name1-236-3-0
+        /// 顺着脚印退到洞外背坡
+        /// </summary>
+        public const int LGMysticRealmChoiceName123630 = 891378502;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-234-Result1-236-4-0
+        /// 背坡凹处流着清泉，你短暂休整，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult123640 = 2109622805;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-234-Name2-236-5-0
+        /// 挪开挡住草道的平石
+        /// </summary>
+        public const int LGMysticRealmChoiceName223650 = 725962285;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-234-Result2-236-6-0
+        /// 平石下压着一条旧猎路的取物牌，你依照牌上标记找到草丛中封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult223660 = 1650433930;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-234-Name3-236-7-0
+        /// 拉动洞顶垂下的干藤
+        /// </summary>
+        public const int LGMysticRealmChoiceName323670 = 152411924;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-234-Result3-236-8-0
+        /// 干藤连着松动顶石，落石逼得你连续避让，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult323680 = 2115673171;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-235-Title-237-1-0
+        /// 野牙山洞
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle23710 = 1912326260;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-235-Desc-237-2-0
+        /// 野牙山洞的划痕指向窄洞，口哨却像从身后传来，草窝旧锅又刚被动过。你先回应、查锅，还是循痕入洞？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc23720 = 78193630;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-235-Name1-237-3-0
+        /// 沿新划痕挤入窄洞
+        /// </summary>
+        public const int LGMysticRealmChoiceName123730 = 656819566;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-235-Result1-237-4-0
+        /// 窄洞中的碎石突然松脱，你费力撑开阻挡，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult123740 = 1451376709;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-235-Name2-237-5-0
+        /// 朝身后的回声应一声
+        /// </summary>
+        public const int LGMysticRealmChoiceName223750 = 1277121997;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-235-Result2-237-6-0
+        /// 回声震松洞口的藏物板，你取出了板后封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult223760 = 2032074866;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-235-Name3-237-7-0
+        /// 翻开草窝旁的旧锅
+        /// </summary>
+        public const int LGMysticRealmChoiceName323770 = 482877228;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-235-Result3-237-8-0
+        /// 锅下压着渗水泉口，你稍作歇息，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult323780 = 1939323251;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-236-Title-238-1-0
+        /// 风暴兽穴
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle23810 = 1099247660;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-236-Desc-238-2-0
+        /// 风暴兽穴的风声被旧兽皮截断，皮边露出金属扣，另一侧石缝里夹着白布。你要从哪边探进去？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc23820 = 977264832;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-236-Name1-238-3-0
+        /// 解开旧兽皮上的金属扣
+        /// </summary>
+        public const int LGMysticRealmChoiceName123830 = 382888174;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-236-Result1-238-4-0
+        /// 兽皮后的佣兵现身迎战，获胜后才可以尝试招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult123840 = 835908941;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-236-Name2-238-5-0
+        /// 把石缝中的白布抽出来
+        /// </summary>
+        public const int LGMysticRealmChoiceName223850 = 1293828173;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-236-Result2-238-6-0
+        /// 石缝白布裹着密封物资，你解开外布，将保存完好的物资收起。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult223860 = 725757946;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-236-Name3-238-7-0
+        /// 绕向风声忽然变小的侧穴
+        /// </summary>
+        public const int LGMysticRealmChoiceName323870 = 1079304892;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-236-Result3-238-8-0
+        /// 侧穴的静风处藏着塌陷落坑，你踩破薄土后攀住岩沿，脱身损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult323880 = 244045819;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-237-Title-239-1-0
+        /// 岩壁巢群
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle23910 = 2137314744;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-237-Desc-239-2-0
+        /// 岩壁巢群的长枝横跨洞口，一只木环独自在摇，来路细沙又快被风吹散。你先扶环、退回，还是踏枝过去？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc23920 = 307243406;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-237-Name1-239-3-0
+        /// 扶住正在摇动的木环
+        /// </summary>
+        public const int LGMysticRealmChoiceName123930 = 1796954822;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-237-Result1-239-4-0
+        /// 木环拉开洞口遮板，佣兵持刃现身，需战斗获胜后才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult123940 = 750058445;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-237-Name2-239-5-0
+        /// 沿来路细沙退向低处
+        /// </summary>
+        public const int LGMysticRealmChoiceName223950 = 1116707437;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-237-Result2-239-6-0
+        /// 低处细沙掩着一只密封旧包，你拂去沙粒，收起了包中的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult223960 = 2121724386;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-237-Name3-239-7-0
+        /// 踩着洞间长枝横穿
+        /// </summary>
+        public const int LGMysticRealmChoiceName323970 = 944876516;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-237-Result3-239-8-0
+        /// 长枝突然断开，你拼力攀住岩面，耗去了大量体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult323980 = 1830182859;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-238-Title-240-1-0
+        /// 幽林兽径
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle24010 = 1619607233;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-238-Desc-240-2-0
+        /// 幽林兽径的铃声突然消失，路边一块布盖着新土。树枝上的草环正轻轻转动，似乎在指示另一条走法。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc24020 = 1700426665;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-238-Name1-240-3-0
+        /// 朝铃声消失处轻拍双手
+        /// </summary>
+        public const int LGMysticRealmChoiceName124030 = 71512723;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-238-Result1-240-4-0
+        /// 震动使树边藏袋滑落，你从袋中取到了可用物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult124040 = 2029898952;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-238-Name2-240-5-0
+        /// 拨开新土上的布角
+        /// </summary>
+        public const int LGMysticRealmChoiceName224050 = 1361436872;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-238-Result2-240-6-0
+        /// 布后岩缝中的佣兵现身，需先赢下战斗，才能接受招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult224060 = 739791215;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-238-Name3-240-7-0
+        /// 照着草环方向钻入灌木
+        /// </summary>
+        public const int LGMysticRealmChoiceName324070 = 860186801;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-238-Result3-240-8-0
+        /// 草环牵着低处藤索，你被细藤绊住，挣脱耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult324080 = 1174059470;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-239-Title-241-1-0
+        /// 寒谷巢穴
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle24110 = 183472453;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-239-Desc-241-2-0
+        /// 寒谷巢穴的入口冰锥朝里弯曲，一段皮绳连向洞内。你的呼吸刚变重，岩后便有人同步吹起口哨。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc24120 = 1148776843;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-239-Name1-241-3-0
+        /// 侧身避开冰锥进入浅洞
+        /// </summary>
+        public const int LGMysticRealmChoiceName124130 = 1566358811;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-239-Result1-241-4-0
+        /// 浅洞石槽里冒着暖泉，你停下来歇息，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult124140 = 257017192;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-239-Name2-241-5-0
+        /// 解开洞口皮绳的绳结
+        /// </summary>
+        public const int LGMysticRealmChoiceName224150 = 1898396952;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-239-Result2-241-6-0
+        /// 皮绳解开后垂下一个裹紧的旧袋，里面存着可供旅人使用的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult224160 = 1018169479;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-239-Name3-241-7-0
+        /// 回应岩后同步的口哨
+        /// </summary>
+        public const int LGMysticRealmChoiceName324170 = 389312057;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-239-Result3-241-8-0
+        /// 口哨激起失衡回响，冰屑接连落下，躲避耗去了你的体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult324180 = 1672085678;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-240-Title-242-1-0
+        /// 赤岩洞口
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle24210 = 1458597124;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-240-Desc-242-2-0
+        /// 赤岩洞口的红砂铺出一条弯路，路边铁片不断相碰。深处一截木柄缓缓缩回，像在等你伸手截住。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc24220 = 1971920214;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-240-Name1-242-3-0
+        /// 抓住缓缓缩回的木柄
+        /// </summary>
+        public const int LGMysticRealmChoiceName124230 = 78358694;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-240-Result1-242-4-0
+        /// 木柄连着隐蔽遮板，佣兵现身迎战，需获胜后才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult124240 = 2088641753;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-240-Name2-242-5-0
+        /// 敲回铁片相碰的节奏
+        /// </summary>
+        public const int LGMysticRealmChoiceName224250 = 1134117961;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-240-Result2-242-6-0
+        /// 岩壁藏匣应声滑开，你拿到了一份密封物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult224260 = 1858222258;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-240-Name3-242-7-0
+        /// 沿弯曲红砂绕到背风处
+        /// </summary>
+        public const int LGMysticRealmChoiceName324270 = 340873144;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-240-Result3-242-8-0
+        /// 红砂下面埋着绊索，背风处的捕兽网骤然弹起，你挣脱时耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult324280 = 1098485555;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-241-Title-243-1-0
+        /// 黑藤深处
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle24310 = 321559008;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-241-Desc-243-2-0
+        /// 黑藤深处的衣角像被人新挂上去，空篮一摆，叶堆便跟着鼓起。你先查衣角、敲篮，还是揭开叶下布置？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc24320 = 892811272;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-241-Name1-243-3-0
+        /// 踩住不断鼓起的叶堆
+        /// </summary>
+        public const int LGMysticRealmChoiceName124330 = 1896378974;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-241-Result1-243-4-0
+        /// 叶下细藤骤然卷住双腿，你费力挣脱，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult124340 = 540859257;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-241-Name2-243-5-0
+        /// 轻敲空篮底部
+        /// </summary>
+        public const int LGMysticRealmChoiceName224350 = 646785817;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-241-Result2-243-6-0
+        /// 篮底夹层随敲击松开，你取出了其中封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult224360 = 1414325434;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-241-Name3-243-7-0
+        /// 拨开藤上挂着的衣角
+        /// </summary>
+        public const int LGMysticRealmChoiceName324370 = 434209584;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-241-Result3-243-8-0
+        /// 衣角后的佣兵撤下伪装现身，需战斗获胜后，才能尝试招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult324380 = 874462739;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-242-Title-244-1-0
+        /// 荒野裂口
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle24410 = 1343207044;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-242-Desc-244-2-0
+        /// 荒野裂口边插着一面白旗，旗绳伸进岩缝，另一侧旧水槽正在漏沙。风大起来，白旗渐渐遮住来路。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc24420 = 1620120050;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-242-Name1-244-3-0
+        /// 把白旗从旗杆上取下
+        /// </summary>
+        public const int LGMysticRealmChoiceName124430 = 623183594;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-242-Result1-244-4-0
+        /// 旗布牵开岩侧暗帘，佣兵现身，需先赢下战斗，才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult124440 = 781421781;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-242-Name2-244-5-0
+        /// 沿被遮住的来路退下石坡
+        /// </summary>
+        public const int LGMysticRealmChoiceName224450 = 1737510893;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-242-Result2-244-6-0
+        /// 石坡下的旧路边留有避难小仓，你拨开遮挡的树枝，取出了仓内物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult224460 = 1583788950;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-242-Name3-244-7-0
+        /// 修复裂口旁的旧泉槽
+        /// </summary>
+        public const int LGMysticRealmChoiceName324470 = 666388228;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-242-Result3-244-8-0
+        /// 水槽后的承重砂层突然泄落，你拼力抽身，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult324480 = 2079160327;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-243-Title-245-1-0
+        /// 流浪营火
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle24510 = 1163545800;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-243-Desc-245-2-0
+        /// 流浪营火只剩一圈热石，锅架上挂着空杯，旁边的人偶却对每一阵风点头。你想知道谁刚离开这里。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc24520 = 278547856;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-243-Name1-245-3-0
+        /// 把最热的石头移到外圈
+        /// </summary>
+        public const int LGMysticRealmChoiceName124530 = 1449550818;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-243-Result1-245-4-0
+        /// 石下压住的暖泉气口露出，温和水汽让你恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult124540 = 1965630933;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-243-Name2-245-5-0
+        /// 照人偶点头的节奏敲杯
+        /// </summary>
+        public const int LGMysticRealmChoiceName224550 = 1864272029;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-243-Result2-245-6-0
+        /// 杯底连着藏袋细绳，你从石圈后拉出了一份物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult224560 = 2036421150;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-243-Name3-245-7-0
+        /// 重新架起歪斜锅架
+        /// </summary>
+        public const int LGMysticRealmChoiceName324570 = 1216311756;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-243-Result3-245-8-0
+        /// 锅架牵动紧绷的弹索，你忙着避开回弹，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult324580 = 1429950519;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-244-Title-246-1-0
+        /// 遗忘路标
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle24610 = 1663688028;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-244-Desc-246-2-0
+        /// 遗忘路标的字已刮去大半，木桩新铃与折枝却朝向不同，桩底石块又刚被重垒。你先查桩、摘铃，还是循枝？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc24620 = 851763550;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-244-Name1-246-3-0
+        /// 转动系铃木桩的顶帽
+        /// </summary>
+        public const int LGMysticRealmChoiceName124630 = 392615862;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-244-Result1-246-4-0
+        /// 顶帽牵开坡后遮挡，佣兵现身迎战，获胜之后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult124640 = 2144295305;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-244-Name2-246-5-0
+        /// 将新铃摘下放到石堆上
+        /// </summary>
+        public const int LGMysticRealmChoiceName224650 = 401428313;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-244-Result2-246-6-0
+        /// 铃绳带出了石间的封袋，你收起了里面的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult224660 = 1214188146;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-244-Name3-246-7-0
+        /// 沿折枝方向绕到低处
+        /// </summary>
+        public const int LGMysticRealmChoiceName324670 = 211218704;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-244-Result3-246-8-0
+        /// 折枝将你引到一处松软陷坑，土层突然滑落，你抓着树根爬出，损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult324680 = 267513675;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-245-Title-247-1-0
+        /// 孤独石碑
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle24710 = 890323824;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-245-Desc-247-2-0
+        /// 孤独石碑前的两杯只有一杯没有倒影，另一杯的影子伸到碑后，干草又响了一声。你先查杯、循影，还是翻草？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc24720 = 61697088;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-245-Name1-247-3-0
+        /// 拿起没有倒影的杯子
+        /// </summary>
+        public const int LGMysticRealmChoiceName124730 = 1528113214;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-245-Result1-247-4-0
+        /// 杯底刻着碑座的开启记号，你转开对应石钮，找到了里面封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult124740 = 2095805737;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-245-Name2-247-5-0
+        /// 顺着杯影走到碑后背坡
+        /// </summary>
+        public const int LGMysticRealmChoiceName224750 = 92256169;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-245-Result2-247-6-0
+        /// 背坡小泉藏在草根间，你停步饮用，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult224760 = 118947274;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-245-Name3-247-7-0
+        /// 掀开传出响声的干草
+        /// </summary>
+        public const int LGMysticRealmChoiceName324770 = 1128191752;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-245-Result3-247-8-0
+        /// 草下的弹弓支架突然弹起，你费力避开绳索，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult324780 = 941460475;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-246-Title-248-1-0
+        /// 破旧马车
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle24810 = 787277020;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-246-Desc-248-2-0
+        /// 破旧马车的一扇窗被新布遮住，车夫木偶只会摇头。车轮正一点点下陷，你得在车体歪倒前查清情况。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc24820 = 464339170;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-246-Name1-248-3-0
+        /// 抬起正在下陷的车轮
+        /// </summary>
+        public const int LGMysticRealmChoiceName124830 = 136514066;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-246-Result1-248-4-0
+        /// 车架突然侧压，你拼力撑住后撤开身体，耗去了大量体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult124840 = 1366055437;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-246-Name2-248-5-0
+        /// 朝木偶报出车门旧编号
+        /// </summary>
+        public const int LGMysticRealmChoiceName224850 = 1182299093;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-246-Result2-248-6-0
+        /// 木偶拉开侧面储物格，你拿到了一包封存物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult224860 = 417448718;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-246-Name3-248-7-0
+        /// 取下遮窗的新布
+        /// </summary>
+        public const int LGMysticRealmChoiceName324870 = 297030180;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-246-Result3-248-8-0
+        /// 车内佣兵现身迎战，获胜后才能尝试招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult324880 = 84271335;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-247-Title-249-1-0
+        /// 荒野木屋
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle24910 = 912025096;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-247-Desc-249-2-0
+        /// 荒野木屋的门已向外敞开，屋内却还在敲门，窗下木箱又挡住视线。你先回应、翻箱，还是绕到屋后查水声？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc24920 = 215434936;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-247-Name1-249-3-0
+        /// 绕到屋后查看滴水声
+        /// </summary>
+        public const int LGMysticRealmChoiceName124930 = 1015680266;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-247-Result1-249-4-0
+        /// 滴水声来自屋檐下的漏桶，桶后遮着一个干燥储柜，柜中留有物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult124940 = 151248973;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-247-Name2-249-5-0
+        /// 照屋内节奏敲响门板
+        /// </summary>
+        public const int LGMysticRealmChoiceName224950 = 876185573;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-247-Result2-249-6-0
+        /// 门板后的弹索被声音牵动，落网罩下，你费力挣脱才脱身。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult224960 = 2057286646;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-247-Name3-249-7-0
+        /// 把无盖木箱翻过来
+        /// </summary>
+        public const int LGMysticRealmChoiceName324970 = 527361084;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-247-Result3-249-8-0
+        /// 木箱牵开地面隔板，藏身佣兵现身，需战斗获胜后才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult324980 = 2082317031;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-248-Title-250-1-0
+        /// 旧日观台
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle25010 = 1204665207;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-248-Desc-250-2-0
+        /// 旧日观台的望镜对着石地，扶手上的纸条只写着“看背面”。背坡传来金属轻响，一根立杆又被倒插着。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc25020 = 1172060421;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-248-Name1-250-3-0
+        /// 翻转望镜下的活动底板
+        /// </summary>
+        public const int LGMysticRealmChoiceName125030 = 827130065;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-248-Result1-250-4-0
+        /// 底板后的佣兵不再藏身，需先赢下战斗，才能接受招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult125040 = 1022058610;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-248-Name2-250-5-0
+        /// 向背坡轻响处问一声
+        /// </summary>
+        public const int LGMysticRealmChoiceName225050 = 213845198;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-248-Result2-250-6-0
+        /// 坡后滑来一只封好的物资筒，你将里面的物资收好。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult225060 = 833028097;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-248-Name3-250-7-0
+        /// 把倒插立杆抽离地面
+        /// </summary>
+        public const int LGMysticRealmChoiceName325070 = 711121911;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-248-Result3-250-8-0
+        /// 立杆一离地，岗台下方的拉索便失去阻挡，碎木迎面弹出，你急避中耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult325080 = 453816376;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-249-Title-251-1-0
+        /// 神秘井口
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle25110 = 1648805855;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-249-Desc-251-2-0
+        /// 神秘井口的绳桶悬住不动，敲击从桶内传来，井沿新绳连着铜环，回水池也断了流。你先解绳、回敲，还是修池？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc25120 = 1640265615;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-249-Name1-251-3-0
+        /// 修复井沿的回水池
+        /// </summary>
+        public const int LGMysticRealmChoiceName125130 = 1154335509;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-249-Result1-251-4-0
+        /// 池下旧闸突然塌落，你奋力避开崩出的泥石，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult125140 = 1337056886;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-249-Name2-251-5-0
+        /// 朝绳桶敲回相同节奏
+        /// </summary>
+        public const int LGMysticRealmChoiceName225150 = 2016750778;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-249-Result2-251-6-0
+        /// 桶底夹层随震动打开，你取出了里面封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult225160 = 1479076245;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-249-Name3-251-7-0
+        /// 解开铜环上的新绳
+        /// </summary>
+        public const int LGMysticRealmChoiceName325170 = 1908571667;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-249-Result3-251-8-0
+        /// 新绳牵开井旁暗门，佣兵持刃现身，需战斗获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult325180 = 2049281924;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-250-Title-252-1-0
+        /// 废弃岗楼
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle25210 = 1962205372;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-250-Desc-252-2-0
+        /// 废弃岗楼的观察孔被木片塞住，楼外吊着半截旗杆。楼上有人踏了两下，门边的小铃却只响一次。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc25220 = 684497156;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-250-Name1-252-3-0
+        /// 退到旗杆投影的墙角
+        /// </summary>
+        public const int LGMysticRealmChoiceName125230 = 406519414;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-250-Result1-252-4-0
+        /// 墙角旧泉槽仍流着清水，你短暂休整，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult125240 = 831003149;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-250-Name2-252-5-0
+        /// 拔出观察孔里的木片
+        /// </summary>
+        public const int LGMysticRealmChoiceName225250 = 2042985945;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-250-Result2-252-6-0
+        /// 木片拔出后，观察孔旁的暗匣松开，里面放着守楼人留下的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult225260 = 2021484222;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-250-Name3-252-7-0
+        /// 回应楼上那两下踏步
+        /// </summary>
+        public const int LGMysticRealmChoiceName325270 = 1885431780;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-250-Result3-252-8-0
+        /// 你的脚步触动松动楼板，攀住门框才稳住身体，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult325280 = 326800571;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-251-Title-253-1-0
+        /// 断桥彼端
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle25310 = 2033907140;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-251-Desc-253-2-0
+        /// 断桥彼端挂着一只空筐，桥头纸条说别拉绳，桥尾木牌却让你先拉一下。溪水正慢慢淹过最低的踏石。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc25320 = 635981342;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-251-Name1-253-3-0
+        /// 把两端绳子同时绷紧
+        /// </summary>
+        public const int LGMysticRealmChoiceName125330 = 2029856306;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-251-Result1-253-4-0
+        /// 腐朽桥架突然断落，你拼力攀住岸边，消耗了大量体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult125340 = 1886189353;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-251-Name2-253-5-0
+        /// 照木牌指示轻拉一次绳
+        /// </summary>
+        public const int LGMysticRealmChoiceName225350 = 614733805;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-251-Result2-253-6-0
+        /// 空筐底部的夹层滑开，你从中取出了一包密封物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult225360 = 728534890;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-251-Name3-253-7-0
+        /// 沿最低踏石退向侧岸
+        /// </summary>
+        public const int LGMysticRealmChoiceName325370 = 845916664;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-251-Result3-253-8-0
+        /// 侧岸石壁流出温暖细泉，你稍作停留，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult325380 = 1489851039;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-252-Title-254-1-0
+        /// 隐秘花园
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle25410 = 1578808760;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-252-Desc-254-2-0
+        /// 隐秘花园的木门敞开，门后却挂着“请敲门”。一只空鸟笼压住门侧枝条，园内的人影始终没有转身。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc25420 = 975685320;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-252-Name1-254-3-0
+        /// 抬起压枝的空鸟笼
+        /// </summary>
+        public const int LGMysticRealmChoiceName125430 = 1514061086;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-252-Result1-254-4-0
+        /// 枝后帘门随之打开，佣兵现身，需先赢下战斗，才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult125440 = 221732357;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-252-Name2-254-5-0
+        /// 绕向人影没有注视的石径
+        /// </summary>
+        public const int LGMysticRealmChoiceName225450 = 1777200673;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-252-Result2-254-6-0
+        /// 石径通向灌木遮住的旧兽夹，你险些踩入夹口，抽身绕开时损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult225460 = 1124553286;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-252-Name3-254-7-0
+        /// 按木牌提示敲响门框
+        /// </summary>
+        public const int LGMysticRealmChoiceName325470 = 1892584220;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-252-Result3-254-8-0
+        /// 门框里的薄抽屉滑出，你拿到了其中封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult325480 = 941691475;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-253-Title-255-1-0
+        /// 远古龙巢
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle25510 = 1584352336;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-253-Desc-255-2-0
+        /// 远古龙巢的巢口被一块巨鳞遮住，鳞后有细碎响动。旧泉槽旁挂着长绳，绳子却正往巢里一点点收紧。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc25520 = 288209454;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-253-Name1-255-3-0
+        /// 松开长绳退向外侧石坡
+        /// </summary>
+        public const int LGMysticRealmChoiceName125530 = 947869874;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-253-Result1-255-4-0
+        /// 外侧石坡留有远行者的弃包，封好的内袋中还保存着一批物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult125540 = 935410169;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-253-Name2-255-5-0
+        /// 修复巢边旧泉槽
+        /// </summary>
+        public const int LGMysticRealmChoiceName225550 = 2129208237;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-253-Result2-255-6-0
+        /// 泉槽压着的砂层突然滑落，你费力躲开石屑，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult225560 = 990649290;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-253-Name3-255-7-0
+        /// 将遮口巨鳞挪开半步
+        /// </summary>
+        public const int LGMysticRealmChoiceName325570 = 630767384;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-253-Result3-255-8-0
+        /// 鳞后的佣兵持盾现身，只有战斗获胜后，才能尝试招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult325580 = 1840506703;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-254-Title-256-1-0
+        /// 巨兽山谷
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle25610 = 2116291956;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-254-Desc-256-2-0
+        /// 巨兽山谷的回声比喊声先响，一面小旗卡在石隙。谷底的草堆被压得很平，显然有人刚从这里经过。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc25620 = 1421296852;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-254-Name1-256-3-0
+        /// 横穿压平的谷底草堆
+        /// </summary>
+        public const int LGMysticRealmChoiceName125630 = 1868682374;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-254-Result1-256-4-0
+        /// 草下的旧套索猛然收紧，你费力挣脱，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult125640 = 1199390117;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-254-Name2-256-5-0
+        /// 朝山谷喊出回声里的词
+        /// </summary>
+        public const int LGMysticRealmChoiceName225650 = 2010317801;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-254-Result2-256-6-0
+        /// 震动使石壁藏袋落下，你从袋里取出了一批物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult225660 = 1132964742;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-254-Name3-256-7-0
+        /// 抽出卡在石隙的小旗
+        /// </summary>
+        public const int LGMysticRealmChoiceName325670 = 203234580;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-254-Result3-256-8-0
+        /// 小旗拉开了谷侧遮皮，佣兵现身，需战斗获胜后才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult325680 = 984611875;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-255-Title-257-1-0
+        /// 苍鳞遗迹
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle25710 = 472270044;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-255-Desc-257-2-0
+        /// 苍鳞遗迹的鳞纹有一处朝向相反，石缝里露着短杖。柱后的呼吸声很近，你却始终绕不到它的正面。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc25720 = 892284006;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-255-Name1-257-3-0
+        /// 按逆向鳞纹绕行一圈
+        /// </summary>
+        public const int LGMysticRealmChoiceName125730 = 604626506;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-255-Result1-257-4-0
+        /// 你走到遗迹的清泉口，泉气缓解了疲劳，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult125740 = 287997561;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-255-Name2-257-5-0
+        /// 朝柱后的呼吸声拍手
+        /// </summary>
+        public const int LGMysticRealmChoiceName225750 = 1688778837;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-255-Result2-257-6-0
+        /// 拍手激起石柱回响，松动碎块接连落下，躲避耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult225760 = 334652442;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-255-Name3-257-7-0
+        /// 取出石缝里的短杖
+        /// </summary>
+        public const int LGMysticRealmChoiceName325770 = 1605353024;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-255-Result3-257-8-0
+        /// 短杖带出了石缝里的皮绳，绳后拴着一个小型储物匣，匣内是完好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult325780 = 1375267327;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-256-Title-258-1-0
+        /// 烈翼高原
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle25810 = 1501013624;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-256-Desc-258-2-0
+        /// 烈翼高原的风帆被撕去半面，一只铜筒反复敲击立杆。坡后的脚印忽然消失，风声也在此处变了调。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc25820 = 431959024;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-256-Name1-258-3-0
+        /// 退到风声变调的背坡
+        /// </summary>
+        public const int LGMysticRealmChoiceName125830 = 1193173646;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-256-Result1-258-4-0
+        /// 背坡风声变调是因为碎岩正在剥落，岩块接连砸下，你贴地躲避，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult125840 = 568054237;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-256-Name2-258-5-0
+        /// 解下只剩半面的风帆
+        /// </summary>
+        public const int LGMysticRealmChoiceName225850 = 537942209;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-256-Result2-258-6-0
+        /// 风帆后佣兵结束藏身，需先赢下战斗，才能接受招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult225860 = 1540576094;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-256-Name3-258-7-0
+        /// 照铜筒节奏敲击立杆
+        /// </summary>
+        public const int LGMysticRealmChoiceName325870 = 822706140;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-256-Result3-258-8-0
+        /// 立杆内的藏物匣应声打开，你取得了封好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult325880 = 994854859;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-257-Title-259-1-0
+        /// 古兽祭坛
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle25910 = 538592928;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-257-Desc-259-2-0
+        /// 古兽祭坛的兽纹被石片盖住，台下布帘留着新折痕。远处有沉重回声，祭坛边的小木鼓又在轻颤。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc25920 = 246257238;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-257-Name1-259-3-0
+        /// 翻开盖住兽纹的石片
+        /// </summary>
+        public const int LGMysticRealmChoiceName125930 = 990681050;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-257-Result1-259-4-0
+        /// 石片带开台下暗门，佣兵持刃现身，需战斗获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult125940 = 1347027177;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-257-Name2-259-5-0
+        /// 在木鼓上敲出相同回声
+        /// </summary>
+        public const int LGMysticRealmChoiceName225950 = 707917621;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-257-Result2-259-6-0
+        /// 鼓座里的薄匣滑出，你取到了其中封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult225960 = 970628874;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-257-Name3-259-7-0
+        /// 猛地扯开台下布帘
+        /// </summary>
+        public const int LGMysticRealmChoiceName325970 = 1183592096;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-257-Result3-259-8-0
+        /// 帘绳牵落松动石坠，你连续闪身避开，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult325980 = 94243935;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-258-Title-260-1-0
+        /// 荒古石窟
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle26010 = 126128153;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-258-Desc-260-2-0
+        /// 荒古石窟的三只石碗都朝着洞壁，一顶帽子扣住洞边木盒。深处水声忽断忽续，来路已有细砂落下。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc26020 = 1420438477;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-258-Name1-260-3-0
+        /// 将三只石碗全部转向洞口
+        /// </summary>
+        public const int LGMysticRealmChoiceName126030 = 181137895;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-258-Result1-260-4-0
+        /// 石碗牵开旧支架，顶层碎砂滑落，你费力避让，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult126040 = 667737204;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-258-Name2-260-5-0
+        /// 沿水声断开的间隙向旁侧走
+        /// </summary>
+        public const int LGMysticRealmChoiceName226050 = 1047079120;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-258-Result2-260-6-0
+        /// 水声中断处露出干燥侧龛，你伸手取出了龛中用兽皮裹住的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult226060 = 173256959;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-258-Name3-260-7-0
+        /// 拿开木盒上的旧帽子
+        /// </summary>
+        public const int LGMysticRealmChoiceName326070 = 672530557;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-258-Result3-260-8-0
+        /// 取帽时，木盒下的警戒铃被触动，藏身佣兵现身；需战斗获胜后才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult326080 = 578422850;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-259-Title-261-1-0
+        /// 巨爪峡谷
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle26110 = 2089797385;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-259-Desc-261-2-0
+        /// 巨爪峡谷的踏石被推成两列，一只木哨挂在横枝上。峡底引水池的石盖歪了，水却没有从缺口流出。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc26120 = 1854057295;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-259-Name1-261-3-0
+        /// 修复峡底引水池
+        /// </summary>
+        public const int LGMysticRealmChoiceName126130 = 1159116555;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-259-Result1-261-4-0
+        /// 池盖下蓄着高压气流，修补时突然冲出，耗去了你的体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult126140 = 269130144;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-259-Name2-261-5-0
+        /// 朝木哨吹出一声短音
+        /// </summary>
+        public const int LGMysticRealmChoiceName226150 = 210253652;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-259-Result2-261-6-0
+        /// 哨音震开枝上的藏物筒，你取出了封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult226160 = 63668275;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-259-Name3-261-7-0
+        /// 沿内侧踏石走到背岩后
+        /// </summary>
+        public const int LGMysticRealmChoiceName326170 = 1442914305;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-259-Result3-261-8-0
+        /// 背岩后藏着温泉细流，舒适暖意恢复了你的体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult326180 = 2071311630;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-260-Title-262-1-0
+        /// 龙息荒原
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle26210 = 2121685360;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-260-Desc-262-2-0
+        /// 龙息荒原的热风遮住正路，两串鞋印在铜片旁分开，中央陶罐又被倒扣。你先查铜片、问讯，还是翻罐探查？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc26220 = 1733512146;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-260-Name1-262-3-0
+        /// 把没有积灰的陶罐翻正
+        /// </summary>
+        public const int LGMysticRealmChoiceName126230 = 1069033726;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-260-Result1-262-4-0
+        /// 陶罐底部压着火种陷阱，翻动时热灰猛然喷出，你躲开火星，损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult126240 = 1307292489;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-260-Name2-262-5-0
+        /// 向两道鞋印交汇处轻敲地面
+        /// </summary>
+        public const int LGMysticRealmChoiceName226250 = 1420598061;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-260-Result2-262-6-0
+        /// 松动的地面暗盖被敲开，你找到了其中保存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult226260 = 402035190;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-260-Name3-262-7-0
+        /// 压住被热风推移的铜片
+        /// </summary>
+        public const int LGMysticRealmChoiceName326270 = 140516968;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-260-Result3-262-8-0
+        /// 铜片挡住的暗沟露出藏身佣兵，需先赢下战斗，才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult326280 = 681542523;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-261-Title-263-1-0
+        /// 鳞岩洞窟
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle26310 = 171848576;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-261-Desc-263-2-0
+        /// 鳞岩洞窟的层层石片压窄去路，一根木柄露在外面，洞内敲击与风声互相遮盖。你先推柄、回应，还是侧退？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc26320 = 85853924;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-261-Name1-263-3-0
+        /// 沿急风的反方向侧身退开
+        /// </summary>
+        public const int LGMysticRealmChoiceName126330 = 25595866;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-261-Result1-263-4-0
+        /// 急风反向的岩缝后是一处避风旧窝，窝内还留着旅人储存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult126340 = 1365513981;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-261-Name2-263-5-0
+        /// 照洞内节奏连敲两下
+        /// </summary>
+        public const int LGMysticRealmChoiceName226350 = 1226501929;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-261-Result2-263-6-0
+        /// 敲击震松了上层鳞石，你费力躲开碎片，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult226360 = 1319911970;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-261-Name3-263-7-0
+        /// 将伸出的木柄推回去
+        /// </summary>
+        public const int LGMysticRealmChoiceName326370 = 1172369348;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-261-Result3-263-8-0
+        /// 木柄拉开鳞石间的遮板，佣兵现身，需战斗获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult326380 = 101490095;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-262-Title-264-1-0
+        /// 兽王遗冢
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle26410 = 781015616;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-262-Desc-264-2-0
+        /// 兽王遗冢的木牌没有署名，只留下一个手势。门侧甲片被摆成箭头，箭头尽头却是一块沉重盖石。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc26420 = 198535006;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-262-Name1-264-3-0
+        /// 拨开摆成箭头的甲片
+        /// </summary>
+        public const int LGMysticRealmChoiceName126430 = 1003424930;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-262-Result1-264-4-0
+        /// 甲片下的铃索被触动，佣兵现身迎战，获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult126440 = 1129946389;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-262-Name2-264-5-0
+        /// 照木牌手势朝门后示意
+        /// </summary>
+        public const int LGMysticRealmChoiceName226450 = 1534439297;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-262-Result2-264-6-0
+        /// 门侧的传物板转开，你取得了一份封存物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult226460 = 790281242;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-262-Name3-264-7-0
+        /// 抬起箭头尽头的盖石
+        /// </summary>
+        public const int LGMysticRealmChoiceName326470 = 1993800580;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-262-Result3-264-8-0
+        /// 盖石后的松土连片坍下，你费力爬回，消耗了大量体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult326480 = 703560655;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-263-Title-265-1-0
+        /// 边境哨塔
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle26510 = 1752635896;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-263-Desc-265-2-0
+        /// 边境哨塔的人隔门问你接班还是问路，旗子却被挂到下层，手套留在上窗。你先回答，还是查旗绳与手套？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc26520 = 679901516;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-263-Name1-265-3-0
+        /// 回答“先让我看看来路”
+        /// </summary>
+        public const int LGMysticRealmChoiceName126530 = 1086864702;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-263-Result1-265-4-0
+        /// 门后的人指向侧道，你在清泉槽旁稍作歇息，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult126540 = 1785917305;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-263-Name2-265-5-0
+        /// 取下上层窗边的手套
+        /// </summary>
+        public const int LGMysticRealmChoiceName226550 = 745047837;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-263-Result2-265-6-0
+        /// 手套里夹着取物木牌，你按上面的标记打开窗下侧柜，拿到了哨塔物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult226560 = 874422726;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-263-Name3-265-7-0
+        /// 拉紧下层旗子的绳头
+        /// </summary>
+        public const int LGMysticRealmChoiceName326570 = 1340786944;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-263-Result3-265-8-0
+        /// 旗绳带动失衡吊架，你忙着避开落木，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult326580 = 1883088547;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-264-Title-266-1-0
+        /// 铁壁关隘
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle26610 = 1027314432;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-264-Desc-266-2-0
+        /// 铁壁关隘的铁门被留出一掌宽，门内传来报数声。地面圆盘缺了一块，旁边长凳正好压着同样形状的铜片。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc26620 = 1454368354;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-264-Name1-266-3-0
+        /// 把长凳移离门边
+        /// </summary>
+        public const int LGMysticRealmChoiceName126630 = 915743902;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-264-Result1-266-4-0
+        /// 凳后遮挡的佣兵站起迎战，获胜后才能尝试招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult126640 = 2089343161;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-264-Name2-266-5-0
+        /// 接着门内报数往下念
+        /// </summary>
+        public const int LGMysticRealmChoiceName226650 = 802796373;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-264-Result2-266-6-0
+        /// 门侧的旧传物口打开，你取出了一包封存物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult226660 = 1221909166;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-264-Name3-266-7-0
+        /// 将长凳下铜片摆进圆盘
+        /// </summary>
+        public const int LGMysticRealmChoiceName326670 = 1443206896;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-264-Result3-266-8-0
+        /// 铜片落进圆盘时启动了失修警铃，旁边配重骤然砸落，你翻身避过，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult326680 = 1148123027;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-265-Title-267-1-0
+        /// 先锋营地
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle26710 = 201324208;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-265-Desc-267-2-0
+        /// 先锋营地的地图被折成方盒，桌边灯罩倒放着。指挥帐里没有回答，帐外的鼓却刚刚响了一声。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc26720 = 1326894420;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-265-Name1-267-3-0
+        /// 将倒放灯罩扣回灯架
+        /// </summary>
+        public const int LGMysticRealmChoiceName126730 = 1846306530;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-265-Result1-267-4-0
+        /// 灯架牵动帐内挂帘，佣兵现身，需先赢下战斗，才能接受招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult126740 = 1705172277;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-265-Name2-267-5-0
+        /// 对帐外鼓声回拍一下
+        /// </summary>
+        public const int LGMysticRealmChoiceName226750 = 1628409689;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-265-Result2-267-6-0
+        /// 鼓座底的封袋随震动滑出，你收好了里面的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult226760 = 1513258434;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-265-Name3-267-7-0
+        /// 拆开折成盒形的地图
+        /// </summary>
+        public const int LGMysticRealmChoiceName326770 = 861134292;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-265-Result3-267-8-0
+        /// 折叠地图压着弹片扣，拆开后细索弹出，你费力挣脱，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult326780 = 1040371295;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-266-Title-268-1-0
+        /// 守望堡垒
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle26810 = 178165712;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-266-Desc-268-2-0
+        /// 守望堡垒的警钟被布包住，门缝里夹着半块木牌。外墙小路积着浅水，守门窗后又传来反复的叹息。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc26820 = 247367142;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-266-Name1-268-3-0
+        /// 模仿窗后的叹息声
+        /// </summary>
+        public const int LGMysticRealmChoiceName126830 = 1968580202;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-266-Result1-268-4-0
+        /// 声音触动旧警戒索，绳网突然落下，你费力挣脱才脱身。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult126840 = 209774445;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-266-Name2-268-5-0
+        /// 从外墙积水小路绕行
+        /// </summary>
+        public const int LGMysticRealmChoiceName226850 = 630955361;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-266-Result2-268-6-0
+        /// 积水小路通往外墙储物门，门后高架上的物资没有受潮，你取走了可用的部分。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult226860 = 243352826;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-266-Name3-268-7-0
+        /// 抽出门缝中的半块木牌
+        /// </summary>
+        public const int LGMysticRealmChoiceName326870 = 1009283764;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-266-Result3-268-8-0
+        /// 木牌带开守门隔窗，佣兵持盾现身，需战斗获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult326880 = 545587647;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-267-Title-269-1-0
+        /// 烽火高台
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle26910 = 582059512;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-267-Desc-269-2-0
+        /// 烽火高台的烟只冒到一半便散开，台边空锅留着新指印。高处有人吹了口哨，又马上按住了声音。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc26920 = 1668162108;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-267-Name1-269-3-0
+        /// 将空锅移到烟柱旁
+        /// </summary>
+        public const int LGMysticRealmChoiceName126930 = 876926478;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-267-Result1-269-4-0
+        /// 锅底接通了高台调息纹，舒缓气流使你的体力恢复。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult126940 = 1405292169;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-267-Name2-269-5-0
+        /// 朝高处回吹相同口哨
+        /// </summary>
+        public const int LGMysticRealmChoiceName226950 = 2142400165;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-267-Result2-269-6-0
+        /// 高台滑下一只封好的物资筒，你取出了筒内物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult226960 = 483348830;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-267-Name3-269-7-0
+        /// 翻动半燃的烽火柴堆
+        /// </summary>
+        public const int LGMysticRealmChoiceName326970 = 331158808;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-267-Result3-269-8-0
+        /// 积热在柴堆中骤然窜起，你忙着压住火势，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult326980 = 852346395;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-268-Title-270-1-0
+        /// 远征军站
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle27010 = 87686067;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-268-Desc-270-2-0
+        /// 远征军站的值日牌还停在昨日，木偶传令兵不停伸手。屋后脚印通向暗室，门边的滚筒又刚被拧松。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc27020 = 1843178289;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-268-Name1-270-3-0
+        /// 循屋后脚印绕到背廊
+        /// </summary>
+        public const int LGMysticRealmChoiceName127030 = 263989689;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-268-Result1-270-4-0
+        /// 背廊脚印旁的木板已被蛀空，你踩上后跌入浅沟，攀回时损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult127040 = 1878142226;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-268-Name2-270-5-0
+        /// 向木偶报出值日牌日期
+        /// </summary>
+        public const int LGMysticRealmChoiceName227050 = 120509458;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-268-Result2-270-6-0
+        /// 木偶打开手边夹柜，你取到了保存完好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult227060 = 155846453;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-268-Name3-270-7-0
+        /// 把滚筒上的木扣取下
+        /// </summary>
+        public const int LGMysticRealmChoiceName327070 = 669494167;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-268-Result3-270-8-0
+        /// 木扣放开了暗室门闩，佣兵现身，需战斗获胜后，才能尝试招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult327080 = 98730800;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-269-Title-271-1-0
+        /// 北境军营
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle27110 = 376587663;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-269-Desc-271-2-0
+        /// 北境军营的帐绳被重新打结，营地泉池的石盖正在发颤。守夜木板上留着一句话：先把倒扣的杯子翻开。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc27120 = 1568372347;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-269-Name1-271-3-0
+        /// 沿帐绳绕到避风侧
+        /// </summary>
+        public const int LGMysticRealmChoiceName127130 = 1464069857;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-269-Result1-271-4-0
+        /// 帐后暖泉的气流尚存，你停步缓解疲劳，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult127140 = 1482005594;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-269-Name2-271-5-0
+        /// 翻开守夜板旁的杯子
+        /// </summary>
+        public const int LGMysticRealmChoiceName227150 = 1343205850;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-269-Result2-271-6-0
+        /// 杯底压着守夜柜的铜扣，你用它打开床边窄柜，取出了封好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult227160 = 1919028269;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-269-Name3-271-7-0
+        /// 修复营地泉池
+        /// </summary>
+        public const int LGMysticRealmChoiceName327170 = 1515893127;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-269-Result3-271-8-0
+        /// 池盖下的旧闸已损坏，水流带着石屑猛冲而出，闪避耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult327180 = 1354921104;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-270-Title-272-1-0
+        /// 战备仓库
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle27210 = 438194680;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-270-Desc-272-2-0
+        /// 战备仓库的清单把最后一项涂黑，货架后传来敲钉声。一只空木箱横在门口，箱底还伸出一截皮带。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc27220 = 1900019900;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-270-Name1-272-3-0
+        /// 把空箱底的皮带抽出
+        /// </summary>
+        public const int LGMysticRealmChoiceName127230 = 885529022;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-270-Result1-272-4-0
+        /// 皮带拉开货架隔帘，佣兵现身，需战斗获胜后才能接受招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult127240 = 504886445;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-270-Name2-272-5-0
+        /// 走向货架后的敲钉声
+        /// </summary>
+        public const int LGMysticRealmChoiceName227250 = 562862229;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-270-Result2-272-6-0
+        /// 声音来自松脱的摆锤，你触动落架，躲避耗去了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult227260 = 421610794;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-270-Name3-272-7-0
+        /// 念出清单未被涂黑的部分
+        /// </summary>
+        public const int LGMysticRealmChoiceName327270 = 866766380;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-270-Result3-272-8-0
+        /// 仓内旧传物装置转动，将一份封存物资送到门边。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult327280 = 579982203;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-271-Title-273-1-0
+        /// 巡逻古道
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle27310 = 2073327252;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-271-Desc-273-2-0
+        /// 巡逻古道的巡牌倒插在树洞里，铃声却从另一边传来。树边一片浅水没有倒影，路口的脚印又突然变浅。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc27320 = 594392198;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-271-Name1-273-3-0
+        /// 取出倒插的巡牌
+        /// </summary>
+        public const int LGMysticRealmChoiceName127330 = 1819473774;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-271-Result1-273-4-0
+        /// 巡牌牵动树后警戒绳，佣兵现身，需先赢下战斗，才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult127340 = 857399133;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-271-Name2-273-5-0
+        /// 沿变浅的脚印退向树后
+        /// </summary>
+        public const int LGMysticRealmChoiceName227350 = 1773574517;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-271-Result2-273-6-0
+        /// 脚印尽头的树后藏着巡逻行囊，你检查封口后，收起其中尚可使用的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult227360 = 255356282;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-271-Name3-273-7-0
+        /// 循铃声跨过无影浅水
+        /// </summary>
+        public const int LGMysticRealmChoiceName327370 = 2026807204;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-271-Result3-273-8-0
+        /// 水下是松软泥坑，你费力攀回路边，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult327380 = 207040115;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-272-Title-274-1-0
+        /// 旌旗长坡
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle27410 = 1505691340;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-272-Desc-274-2-0
+        /// 旌旗长坡的旗杆排成半圈，坡顶的人始终不出声。坡脚石片上写着一句旧口令，旗绳却都朝同一处收紧。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc27420 = 1306510200;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-272-Name1-274-3-0
+        /// 松开最外侧旗杆的绳扣
+        /// </summary>
+        public const int LGMysticRealmChoiceName127430 = 1600999134;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-272-Result1-274-4-0
+        /// 旗布落下，露出警戒佣兵，需战斗获胜后，才能接受招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult127440 = 1438410061;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-272-Name2-274-5-0
+        /// 朝坡顶喊出旧口令
+        /// </summary>
+        public const int LGMysticRealmChoiceName227450 = 348555269;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-272-Result2-274-6-0
+        /// 坡顶滚下一只密封物资筒，你将里面的物资收好。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult227460 = 586405018;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-272-Name3-274-7-0
+        /// 把石片挪到半圈缺口
+        /// </summary>
+        public const int LGMysticRealmChoiceName327470 = 1503912572;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-272-Result3-274-8-0
+        /// 石片补入缺口后转开了边坡暗闸，积石滚落脚边，你跃开时耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult327480 = 1320210731;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-273-Title-275-1-0
+        /// 幽深城窟
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle27510 = 1379666184;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-273-Desc-275-2-0
+        /// 幽深城窟的街牌指向头顶，地毯却铺到墙脚铜杯旁，杯后又传来呼吸声。你先查毯、敲杯，还是按路牌登梯？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc27520 = 1144905566;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-273-Name1-275-3-0
+        /// 将地毯末端卷起半尺
+        /// </summary>
+        public const int LGMysticRealmChoiceName127530 = 1215053958;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-273-Result1-275-4-0
+        /// 毯后的佣兵不再隐藏，需先赢下战斗，才能尝试招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult127540 = 623511109;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-273-Name2-275-5-0
+        /// 沿街牌所指的断梯向上
+        /// </summary>
+        public const int LGMysticRealmChoiceName227550 = 316117021;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-273-Result2-275-6-0
+        /// 断梯顶端骤然松脱，你拼力攀回墙侧，耗去了大量体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult227560 = 1836080594;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-273-Name3-275-7-0
+        /// 轻敲墙边铜杯的杯沿
+        /// </summary>
+        public const int LGMysticRealmChoiceName327570 = 1231106924;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-273-Result3-275-8-0
+        /// 杯沿震动了藏物暗扣，你取出一份封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult327580 = 577017339;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-274-Title-276-1-0
+        /// 地下街区
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle27610 = 1228510976;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-274-Desc-276-2-0
+        /// 地下街区的灯只照着空椅背，一只面具挂在门旁。巷口水声正逐渐变大，门里的人却让你先别回头。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc27620 = 559775076;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-274-Name1-276-3-0
+        /// 退到巷口水声较轻的侧道
+        /// </summary>
+        public const int LGMysticRealmChoiceName127630 = 1979162246;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-274-Result1-276-4-0
+        /// 侧道里有一眼清泉，你短暂休整，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult127640 = 21046653;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-274-Name2-276-5-0
+        /// 取下门边悬挂的面具
+        /// </summary>
+        public const int LGMysticRealmChoiceName227650 = 1920256197;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-274-Result2-276-6-0
+        /// 面具背后刻着墙柜的锁位，你照着转开暗扣，柜中物资露了出来。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult227660 = 25569426;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-274-Name3-276-7-0
+        /// 照门内提醒继续向前
+        /// </summary>
+        public const int LGMysticRealmChoiceName327670 = 1108370164;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-274-Result3-276-8-0
+        /// 前方低垂的细索缠住你，你费力挣脱，消耗了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult327680 = 947060811;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-275-Title-277-1-0
+        /// 遗落城邦
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle27710 = 657799876;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-275-Desc-277-2-0
+        /// 遗落城邦的旧报时器仍会问候，广场泉台却被石片堵住。报时器旁一根长杆挂着披风，正在慢慢下沉。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc27720 = 2107553014;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-275-Name1-277-3-0
+        /// 沿下沉长杆的背面绕行
+        /// </summary>
+        public const int LGMysticRealmChoiceName127730 = 1510915270;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-275-Result1-277-4-0
+        /// 长杆后的小泉仍在流动，你停步饮用，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult127740 = 209787437;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-275-Name2-277-5-0
+        /// 朝旧报时器回应问候
+        /// </summary>
+        public const int LGMysticRealmChoiceName227750 = 465714853;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-275-Result2-277-6-0
+        /// 报时器转出一只小柜，你拿到了其中保存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult227760 = 1123200946;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-275-Name3-277-7-0
+        /// 修复广场泉台
+        /// </summary>
+        public const int LGMysticRealmChoiceName327770 = 110662892;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-275-Result3-277-8-0
+        /// 堵石后积压的气浪突然冲开，你忙着闪避，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult327780 = 345462675;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-276-Title-278-1-0
+        /// 黑岩街巷
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle27810 = 1665803644;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-276-Desc-278-2-0
+        /// 黑岩街巷的招牌被翻到背面，窗台铜盘不断转动。背街传来靴声，墙脚纸条却说只许敲门、不许开门。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc27820 = 752711464;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-276-Name1-278-3-0
+        /// 将转动铜盘拿离窗台
+        /// </summary>
+        public const int LGMysticRealmChoiceName127830 = 133480886;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-276-Result1-278-4-0
+        /// 铜盘松开窗后暗扣，佣兵现身迎战，获胜之后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult127840 = 613028733;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-276-Name2-278-5-0
+        /// 照纸条轻敲两次门框
+        /// </summary>
+        public const int LGMysticRealmChoiceName227850 = 170895925;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-276-Result2-278-6-0
+        /// 门侧的传物格滑开，你取到了封好的物资包。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult227860 = 1338947042;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-276-Name3-278-7-0
+        /// 绕向背街靴声消失的地方
+        /// </summary>
+        public const int LGMysticRealmChoiceName327870 = 440808804;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-276-Result3-278-8-0
+        /// 背街的靴声来自风推空木架，架旁藏着绷紧绊索，你避开弹起的短刺，损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult327880 = 83982283;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-277-Title-279-1-0
+        /// 石门城区
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle27910 = 1130033424;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-277-Desc-279-2-0
+        /// 石门城区的木盘只有三枚相同扣子，墙后却追问少了哪枚，门外旧墙又挡着路。你先查扣、绕墙，还是直接回答？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc27920 = 474440414;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-277-Name1-279-3-0
+        /// 沿旧墙外侧绕过门洞
+        /// </summary>
+        public const int LGMysticRealmChoiceName127930 = 396596126;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-277-Result1-279-4-0
+        /// 旧墙外侧有一处封住的供给孔，你移开薄盖，取出了里头密封的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult127940 = 29532997;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-277-Name2-279-5-0
+        /// 回答墙后“一个也没少”
+        /// </summary>
+        public const int LGMysticRealmChoiceName227950 = 460008861;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-277-Result2-279-6-0
+        /// 回答惊动了旧声控索阵，落下的网绳让你费力挣脱。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult227960 = 1541721274;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-277-Name3-279-7-0
+        /// 把木盘最边上的扣子拿起
+        /// </summary>
+        public const int LGMysticRealmChoiceName327970 = 1866242868;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-277-Result3-279-8-0
+        /// 扣子带起暗门细线，佣兵持盾现身，需战斗获胜后才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult327980 = 530340971;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-278-Title-280-1-0
+        /// 深层王城
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle28010 = 396848249;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-278-Desc-280-2-0
+        /// 深层王城的王印被倒挂在门边，侍从木偶不断鞠躬。长桌下的脚步刚停，桌上的空匣又慢慢合拢。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc28020 = 1310715153;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-278-Name1-280-3-0
+        /// 将倒挂王印翻向正面
+        /// </summary>
+        public const int LGMysticRealmChoiceName128030 = 1021931195;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-278-Result1-280-4-0
+        /// 王印牵开桌下配重，坠落的木架迫使你耗力闪避。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult128040 = 905171880;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-278-Name2-280-5-0
+        /// 拦住正在合拢的空匣
+        /// </summary>
+        public const int LGMysticRealmChoiceName228050 = 1896249384;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-278-Result2-280-6-0
+        /// 匣盖连着桌后遮帘，佣兵现身，需先赢下战斗，才能接受招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult228060 = 475690447;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-278-Name3-280-7-0
+        /// 向侍从木偶回礼
+        /// </summary>
+        public const int LGMysticRealmChoiceName328070 = 1419329081;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-278-Result3-280-8-0
+        /// 木偶转开身侧夹柜，你拿到了里面封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult328080 = 59671630;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-279-Title-281-1-0
+        /// 暗河通路
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle28110 = 760439357;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-279-Desc-281-2-0
+        /// 暗河通路的摆渡铃挂在岸上，河中却没有船影。一块旧木板压着石缝，远处水声忽然盖过了脚步。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc28120 = 1481217323;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-279-Name1-281-3-0
+        /// 沿盖过脚步的水声侧退
+        /// </summary>
+        public const int LGMysticRealmChoiceName128130 = 672931467;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-279-Result1-281-4-0
+        /// 侧岸岩窝里涌出温泉，你短暂休整，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult128140 = 1563909560;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-279-Name2-281-5-0
+        /// 移开压着石缝的旧木板
+        /// </summary>
+        public const int LGMysticRealmChoiceName228150 = 146671464;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-279-Result2-281-6-0
+        /// 木板移开后露出石缝中的窄柜，柜内物资被抬高摆放，没有被河水浸湿。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult228160 = 1489050847;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-279-Name3-281-7-0
+        /// 向河面摇响摆渡铃
+        /// </summary>
+        public const int LGMysticRealmChoiceName328170 = 323415617;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-279-Result3-281-8-0
+        /// 铃绳拉松岸边旧网，缠下来的网索让你费力脱身。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult328180 = 687292118;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-280-Title-282-1-0
+        /// 岩窟大厅
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle28210 = 1122969804;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-280-Desc-282-2-0
+        /// 岩窟大厅的石桌全被推到墙边，一只木碗独自放在中央。柱后的敲击在等你回应，地面圆纹又少了一段。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc28220 = 761349382;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-280-Name1-282-3-0
+        /// 将中央木碗挪到圆纹缺口
+        /// </summary>
+        public const int LGMysticRealmChoiceName128230 = 1909327686;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-280-Result1-282-4-0
+        /// 木碗压住圆纹缺口，石桌下的旧弩架误触启动，你伏身闪过，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult128240 = 1234741977;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-280-Name2-282-5-0
+        /// 照柱后节奏回敲石桌
+        /// </summary>
+        public const int LGMysticRealmChoiceName228250 = 1945290345;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-280-Result2-282-6-0
+        /// 石桌内的旧藏柜应声松开，你取出了完好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult228260 = 515999098;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-280-Name3-282-7-0
+        /// 翻开靠墙石桌的侧板
+        /// </summary>
+        public const int LGMysticRealmChoiceName328270 = 1846349680;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-280-Result3-282-8-0
+        /// 侧板后的佣兵持刃现身，需先赢下战斗，才能尝试招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult328280 = 1242305611;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-281-Title-283-1-0
+        /// 地底广场
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle28310 = 607765128;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-281-Desc-283-2-0
+        /// 地底广场的报时铜人没有指针，脚下却刻着今天的日期。远处人影比你先停步，铜人背后的斗篷又轻晃了一下。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc28320 = 1146086208;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-281-Name1-283-3-0
+        /// 取下铜人背后的斗篷
+        /// </summary>
+        public const int LGMysticRealmChoiceName128330 = 1010741462;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-281-Result1-283-4-0
+        /// 斗篷后的佣兵露出身形，需战斗获胜后，才能接受你的招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult128340 = 2039701449;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-281-Name2-283-5-0
+        /// 朝铜人念出脚下日期
+        /// </summary>
+        public const int LGMysticRealmChoiceName228350 = 1611457961;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-281-Result2-283-6-0
+        /// 铜人开启身侧储物格，你收起了里面封好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult228360 = 1884165866;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-281-Name3-283-7-0
+        /// 踩上日期旁的凸起石片
+        /// </summary>
+        public const int LGMysticRealmChoiceName328370 = 1160551080;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-281-Result3-283-8-0
+        /// 石片放开了翻板扣，你费力攀住边沿，耗去了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult328380 = 1162250083;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-282-Title-284-1-0
+        /// 沉岩宫殿
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle28410 = 1432424004;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-282-Desc-284-2-0
+        /// 沉岩宫殿的泉台被帘隔开，敲击与滴水声交错，新披风又压在石座下。你先抽衣、辨声绕行，还是修整泉台？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc28420 = 1501461850;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-282-Name1-284-3-0
+        /// 修复帘后的宫内泉台
+        /// </summary>
+        public const int LGMysticRealmChoiceName128430 = 1942402682;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-282-Result1-284-4-0
+        /// 泉台旧闸突然反冲，激流推倒碎石，你费力避开才得以离开。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult128440 = 80325509;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-282-Name2-284-5-0
+        /// 沿两种声音错开的间隙退向侧廊
+        /// </summary>
+        public const int LGMysticRealmChoiceName228450 = 855320613;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-282-Result2-284-6-0
+        /// 侧廊的两道回声在储物门前分开，你推门查看，找到了旧宫保存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult228460 = 2128459622;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-282-Name3-284-7-0
+        /// 拉出石座下的新披风
+        /// </summary>
+        public const int LGMysticRealmChoiceName328470 = 1794581212;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-282-Result3-284-8-0
+        /// 披风牵开座后隔门，佣兵现身，需先赢下战斗，才能招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult328480 = 1180405023;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-283-Title-285-1-0
+        /// 任务石厅
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle28510 = 772323264;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-283-Desc-285-2-0
+        /// 任务石厅的石板让你“先回答，再翻页”，可上面没有问题。帘后的人不肯重复，桌边烛台又刚被动过。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc28520 = 137412560;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-283-Name1-285-3-0
+        /// 把烛台放回桌面旧印
+        /// </summary>
+        public const int LGMysticRealmChoiceName128530 = 136387842;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-283-Result1-285-4-0
+        /// 桌面的调息纹重新接通，柔和暖意恢复了你的体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult128540 = 1525994781;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-283-Name2-285-5-0
+        /// 直接翻开空白石板
+        /// </summary>
+        public const int LGMysticRealmChoiceName228550 = 966671677;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-283-Result2-285-6-0
+        /// 石板牵动沉重配块，你费力撑开下压的桌架，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult228560 = 1532623006;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-283-Name3-285-7-0
+        /// 朝帘后报出自己的来意
+        /// </summary>
+        public const int LGMysticRealmChoiceName328570 = 424763852;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-283-Result3-285-8-0
+        /// 石板下的传物口打开，你取到了封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult328580 = 1842065583;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-284-Title-286-1-0
+        /// 佣兵大厅
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle28610 = 126525828;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-284-Desc-286-2-0
+        /// 佣兵大厅的座位牌被调换，武器架旁的空凳却留着手温。柜台后有人让你先看凳底，而不是牌上的名字。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc28620 = 1673925646;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-284-Name1-286-3-0
+        /// 翻起武器架旁的凳底
+        /// </summary>
+        public const int LGMysticRealmChoiceName128630 = 1697113462;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-284-Result1-286-4-0
+        /// 凳底暗扣拉开侧门，一名佣兵现身，需战斗获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult128640 = 323565481;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-284-Name2-286-5-0
+        /// 退到柜台另一侧的窄廊
+        /// </summary>
+        public const int LGMysticRealmChoiceName228650 = 1705925913;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-284-Result2-286-6-0
+        /// 窄廊内的地砖突然下陷，柜台后的配重横扫而来，你匆忙躲开，损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult228660 = 1768748634;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-284-Name3-286-7-0
+        /// 照座位牌念出旧称号
+        /// </summary>
+        public const int LGMysticRealmChoiceName328670 = 1065097928;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-284-Result3-286-8-0
+        /// 柜台传物格滑出，你从中取出一份封好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult328680 = 227887683;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-285-Title-287-1-0
+        /// 远征记录
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle28710 = 565365400;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-285-Desc-287-2-0
+        /// 远征记录被撕去最后一页，余下纸张却刚添了折痕。卷轴筒堵着窗孔，帐后的人正重复念着同一天的日期。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc28720 = 320047992;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-285-Name1-287-3-0
+        /// 跟着帐后声音重复日期
+        /// </summary>
+        public const int LGMysticRealmChoiceName128730 = 1274401942;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-285-Result1-287-4-0
+        /// 回声惊动了旧警戒机关，绳网突然收紧，你耗力挣脱才脱身。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult128740 = 1899065721;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-285-Name2-287-5-0
+        /// 取下窗孔里的卷轴筒
+        /// </summary>
+        public const int LGMysticRealmChoiceName228750 = 1629063673;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-285-Result2-287-6-0
+        /// 卷轴筒中留着营地存货单，你对照标记打开地板暗仓，取出尚未领走的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult228760 = 2107196154;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-285-Name3-287-7-0
+        /// 按折痕将余下纸张叠合
+        /// </summary>
+        public const int LGMysticRealmChoiceName328770 = 532410624;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-285-Result3-287-8-0
+        /// 纸背的调息纹拼合起来，暖意流过身体，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult328780 = 532491723;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-286-Title-288-1-0
+        /// 探索协会
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle28810 = 706020476;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-286-Desc-288-2-0
+        /// 探索协会的验印木偶只敲桌、不说话，一张空白凭条挡在抽屉前。侧门的挂绳却在人未靠近时轻轻摆动。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc28820 = 1554160730;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-286-Name1-288-3-0
+        /// 将侧门挂绳移回门钩
+        /// </summary>
+        public const int LGMysticRealmChoiceName128830 = 639909090;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-286-Result1-288-4-0
+        /// 挂绳带开门内遮帘，佣兵现身迎战，获胜之后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult128840 = 1294785341;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-286-Name2-288-5-0
+        /// 在空白凭条上按下手印
+        /// </summary>
+        public const int LGMysticRealmChoiceName228850 = 34830621;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-286-Result2-288-6-0
+        /// 木偶收起凭条，打开抽屉，露出一份封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult228860 = 541690462;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-286-Name3-288-7-0
+        /// 照木偶节奏连续敲桌
+        /// </summary>
+        public const int LGMysticRealmChoiceName328870 = 998913900;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-286-Result3-288-8-0
+        /// 桌内失衡发条突然弹开，你费力避让，消耗了不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult328880 = 1395096335;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-287-Title-289-1-0
+        /// 赏金长廊
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle28910 = 1322254928;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-287-Desc-289-2-0
+        /// 赏金长廊的画像遮住几扇小门，名字从廊尾反复传来，墙绳又在收紧。你先退入门廊，还是回应、截绳试探？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc28920 = 1134408792;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-287-Name1-289-3-0
+        /// 回应被反复念出的名字
+        /// </summary>
+        public const int LGMysticRealmChoiceName128930 = 1488387082;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-287-Result1-289-4-0
+        /// 回声触动高处的落网扣，你被网索罩住，挣脱耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult128940 = 1451235525;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-287-Name2-289-5-0
+        /// 截住墙脚正在缩短的长绳
+        /// </summary>
+        public const int LGMysticRealmChoiceName228950 = 1348892389;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-287-Result2-289-6-0
+        /// 长绳拉开尽头挂帘，佣兵现身对峙；需先赢下战斗，才能接受招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult228960 = 419514070;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-287-Name3-289-7-0
+        /// 退到壁灯没有照到的门廊
+        /// </summary>
+        public const int LGMysticRealmChoiceName328970 = 1464211164;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-287-Result3-289-8-0
+        /// 暗门廊里没有追兵，墙边旧货柜中仍存着封口完好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult328980 = 1308777039;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-288-Title-290-1-0
+        /// 任务告示
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle29010 = 1299274063;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-288-Desc-290-2-0
+        /// 任务告示的字被贴到背面，告示柱里传出敲击。柱旁石凳夹着纸角，另一端的小门却没有门闩。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc29020 = 127469989;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-288-Name1-290-3-0
+        /// 推开没有门闩的小门
+        /// </summary>
+        public const int LGMysticRealmChoiceName129030 = 651694721;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-288-Result1-290-4-0
+        /// 门内佣兵举盾相迎，需战斗获胜后，才能尝试招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult129040 = 1090169474;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-288-Name2-290-5-0
+        /// 照柱内节奏回敲三下
+        /// </summary>
+        public const int LGMysticRealmChoiceName229050 = 1689423518;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-288-Result2-290-6-0
+        /// 告示柱的暗格应声转开，你取到了其中封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult229060 = 1301593465;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-288-Name3-290-7-0
+        /// 把石凳下纸角压入槽口
+        /// </summary>
+        public const int LGMysticRealmChoiceName329070 = 1668491423;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-288-Result3-290-8-0
+        /// 纸角压入槽口后牵动凳下机括，藏针从侧板射出，你闪到柱后，耗去不少体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult329080 = 1895578464;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-289-Title-291-1-0
+        /// 旅者驿馆
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle29110 = 725910359;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-289-Desc-291-2-0
+        /// 旅者驿馆的木偶店主反复递来空盘，房门上的布牌却刚被翻过。桌边杯子留着水印，盘底还垫着一根短棍。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc29120 = 232853975;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-289-Name1-291-3-0
+        /// 抽出空盘底下的短棍
+        /// </summary>
+        public const int LGMysticRealmChoiceName129130 = 1523286429;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-289-Result1-291-4-0
+        /// 短棍松开侧室门扣，佣兵现身，需先赢下战斗，才能尝试招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult129140 = 478294358;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-289-Name2-291-5-0
+        /// 把空盘递回木偶手中
+        /// </summary>
+        public const int LGMysticRealmChoiceName229150 = 300017818;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-289-Result2-291-6-0
+        /// 木偶转开柜台夹层，你拿到了里面保存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult229160 = 2140136565;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-289-Name3-291-7-0
+        /// 取下刚翻过的房门布牌
+        /// </summary>
+        public const int LGMysticRealmChoiceName329170 = 306591035;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-289-Result3-291-8-0
+        /// 布牌牵动门后弹索，回卷的细绳将你缠住，挣脱耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult329180 = 842929284;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-290-Title-292-1-0
+        /// 冒险集市
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle29210 = 156878292;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-290-Desc-292-2-0
+        /// 冒险集市的讨价声来自一只空喇叭，棚边披风压着转轴。地上铜片被排成圈，圈口却朝着来路。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc29220 = 462211140;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-290-Name1-292-3-0
+        /// 对着空喇叭还一句价
+        /// </summary>
+        public const int LGMysticRealmChoiceName129230 = 1738310998;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-290-Result1-292-4-0
+        /// 喇叭回声启动了旧摆锤，你连续闪避，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult129240 = 1156663989;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-290-Name2-292-5-0
+        /// 顺铜片圈口退到来路一侧
+        /// </summary>
+        public const int LGMysticRealmChoiceName229250 = 405149881;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-290-Result2-292-6-0
+        /// 侧棚后留着清泉小槽，你短暂休整，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult229260 = 2054452158;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-290-Name3-292-7-0
+        /// 搬开压着转轴的披风
+        /// </summary>
+        public const int LGMysticRealmChoiceName329270 = 1310564132;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-290-Result3-292-8-0
+        /// 披风移开后，转轴带出一只小型货匣，匣内的物资仍保持封装。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult329280 = 2089247155;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-291-Title-293-1-0
+        /// 炼金工坊
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle29310 = 571232772;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-291-Desc-293-2-0
+        /// 炼金工坊的标签让你“先听再动”，空瓶里果然传出轻响。工台清泉的流速忽快忽慢，盖板又正在被顶起。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc29320 = 63715110;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-291-Name1-293-3-0
+        /// 修复工台旁的清泉
+        /// </summary>
+        public const int LGMysticRealmChoiceName129330 = 438372162;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-291-Result1-293-4-0
+        /// 不稳定药气被重新压入管道，猛然喷发后，你耗力退避才脱身。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult129340 = 717314585;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-291-Name2-293-5-0
+        /// 照空瓶节奏轻敲瓶底
+        /// </summary>
+        public const int LGMysticRealmChoiceName229350 = 1397489445;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-291-Result2-293-6-0
+        /// 瓶底暗扣打开工台储物格，你取出了封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult229360 = 260068154;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-291-Name3-293-7-0
+        /// 将浮起盖板移到侧面
+        /// </summary>
+        public const int LGMysticRealmChoiceName329370 = 1862877136;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-291-Result3-293-8-0
+        /// 盖板露出了调息泉纹，清柔气息使你的体力得到恢复。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult329380 = 721769975;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-292-Title-294-1-0
+        /// 符文工坊
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle29410 = 821147264;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-292-Desc-294-2-0
+        /// 符文工坊的印章自行滚动，学徒木偶把空盒推到你面前。柜门夹着新手套，墙上的光纹还差最后一笔。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc29420 = 2089470336;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-292-Name1-294-3-0
+        /// 用印章补上墙纹的末笔
+        /// </summary>
+        public const int LGMysticRealmChoiceName129430 = 458421078;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-292-Result1-294-4-0
+        /// 印章补全了不稳定的符纹，工台骤然爆出震波，你扶墙站稳，损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult129440 = 510720405;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-292-Name2-294-5-0
+        /// 把空盒推回学徒木偶手中
+        /// </summary>
+        public const int LGMysticRealmChoiceName229450 = 386842289;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-292-Result2-294-6-0
+        /// 木偶打开工台夹柜，你拿到了保存完好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult229460 = 729333622;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-292-Name3-294-7-0
+        /// 取下柜门夹着的手套
+        /// </summary>
+        public const int LGMysticRealmChoiceName329470 = 862942868;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-292-Result3-294-8-0
+        /// 柜门后的佣兵露出身形，需先赢下战斗，才能尝试招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult329480 = 1520817635;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-293-Title-295-1-0
+        /// 机械学院
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle29510 = 1983571192;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-293-Desc-295-2-0
+        /// 机械学院的点名器叫错了课程，门前旋钮不停回转。长椅后传来脚步，出口又被一架空推车挡住。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc29520 = 71981150;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-293-Name1-295-3-0
+        /// 按住门前回转的旋钮
+        /// </summary>
+        public const int LGMysticRealmChoiceName129530 = 2119752914;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-293-Result1-295-4-0
+        /// 旋钮打开值守隔门，佣兵持盾现身，需战斗获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult129540 = 1201303737;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-293-Name2-295-5-0
+        /// 沿出口侧面绕过空推车
+        /// </summary>
+        public const int LGMysticRealmChoiceName229550 = 1036581197;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-293-Result2-295-6-0
+        /// 空推车后藏着备用储物间，门锁已经松脱，里面还有一批学院物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult229560 = 634655602;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-293-Name3-295-7-0
+        /// 纠正点名器叫出的课程
+        /// </summary>
+        public const int LGMysticRealmChoiceName329570 = 977131728;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-293-Result3-295-8-0
+        /// 点名器误触了旧弹簧装置，跳起的木杆迫使你耗力闪避。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult329580 = 220527783;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-294-Title-296-1-0
+        /// 炼金实验
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle29610 = 10253100;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-294-Desc-296-2-0
+        /// 炼金实验的记录牌让你等结果，木偶却催你翻杯，门缝布条还在轻晃。你要拒绝催促、查看布条，还是照做？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc29620 = 1751743220;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-294-Name1-296-3-0
+        /// 对木偶摇头并移开空杯
+        /// </summary>
+        public const int LGMysticRealmChoiceName129630 = 1057276230;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-294-Result1-296-4-0
+        /// 你移开空杯，木偶随即收回催促手势，打开夹柜，露出封存的实验物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult129640 = 562524589;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-294-Name2-296-5-0
+        /// 按木偶示意翻转空杯
+        /// </summary>
+        public const int LGMysticRealmChoiceName229650 = 1198911657;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-294-Result2-296-6-0
+        /// 杯底引出失控气泡，连串喷流逼得你耗力闪避。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult229660 = 1435285990;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-294-Name3-296-7-0
+        /// 抽出门缝里的长布条
+        /// </summary>
+        public const int LGMysticRealmChoiceName329670 = 1611501684;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-294-Result3-296-8-0
+        /// 布条拉开了内室挂帘，佣兵现身，需战斗获胜后，才能尝试招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult329680 = 2125716379;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-295-Title-297-1-0
+        /// 魔导车间
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle29710 = 1613915900;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-295-Desc-297-2-0
+        /// 魔导车间的零件木偶伸出两只空手，背后却挂着三枚铜扣。侧门传来轻咳，地上的推车又缓缓向外滑动。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc29720 = 979831886;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-295-Name1-297-3-0
+        /// 将中间铜扣放进木偶左手
+        /// </summary>
+        public const int LGMysticRealmChoiceName129730 = 1630484634;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-295-Result1-297-4-0
+        /// 木偶开启了调温气阀，温和暖流让你的体力逐渐恢复。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult129740 = 1310765353;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-295-Name2-297-5-0
+        /// 将最边上的铜扣轻轻抽出
+        /// </summary>
+        public const int LGMysticRealmChoiceName229750 = 75299309;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-295-Result2-297-6-0
+        /// 铜扣抽出后松开了柜边暗闩，狭长物资格缓缓弹出，里面装着备用物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult229760 = 1635258794;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-295-Name3-297-7-0
+        /// 追上向外滑动的推车
+        /// </summary>
+        public const int LGMysticRealmChoiceName329770 = 921075192;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-295-Result3-297-8-0
+        /// 推车拖着松开的链条，你被绊进轮架，脱身耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult329780 = 2116249655;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-296-Title-298-1-0
+        /// 工匠大厅
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle29810 = 1116480272;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-296-Desc-298-2-0
+        /// 工匠大厅的木槌每隔片刻敲一下，工匠木偶却一直闭着眼。皮围裙挂在侧壁，炉边铜板又在轻微发热。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc29820 = 116369272;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-296-Name1-298-3-0
+        /// 把发热铜板移到炉旁凹槽
+        /// </summary>
+        public const int LGMysticRealmChoiceName129830 = 495264598;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-296-Result1-298-4-0
+        /// 发热铜板引燃了凹槽内的油垢，火舌突然窜起，你扑灭衣角火星，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult129840 = 1765772589;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-296-Name2-298-5-0
+        /// 取下侧壁上的皮围裙
+        /// </summary>
+        public const int LGMysticRealmChoiceName229850 = 1954908305;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-296-Result2-298-6-0
+        /// 围裙后的佣兵持锤现身，需战斗获胜后，才能尝试招募他。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult229860 = 684085966;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-296-Name3-298-7-0
+        /// 敲回木槌声的最后一拍
+        /// </summary>
+        public const int LGMysticRealmChoiceName329870 = 108662852;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-296-Result3-298-8-0
+        /// 木偶打开身旁储物柜，你拿到了一份封好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult329880 = 71684059;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-297-Title-299-1-0
+        /// 秘银实验室
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle29910 = 1654478200;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-297-Desc-299-2-0
+        /// 秘银实验室的秤盘始终悬空，一块布压着计量册。柜内有人轻敲两下，册边的短线也跟着轻轻一抖。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc29920 = 858876806;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-297-Name1-299-3-0
+        /// 把悬空秤盘压到桌面
+        /// </summary>
+        public const int LGMysticRealmChoiceName129930 = 465444762;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-297-Result1-299-4-0
+        /// 失衡秤杆突然回弹，你忙着避开拉紧的细线，消耗了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult129940 = 1846145865;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-297-Name2-299-5-0
+        /// 朝柜内轻敲回两下
+        /// </summary>
+        public const int LGMysticRealmChoiceName229950 = 182681333;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-297-Result2-299-6-0
+        /// 柜侧的薄抽屉滑开，你取得了里面封存的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult229960 = 1812227074;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-297-Name3-299-7-0
+        /// 抽出压着计量册的布
+        /// </summary>
+        public const int LGMysticRealmChoiceName329970 = 1569137192;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-297-Result3-299-8-0
+        /// 布角带开柜后隔帘，佣兵现身，需先赢下战斗，才能尝试招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult329980 = 14760103;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-298-Title-300-1-0
+        /// 元素工坊
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle30010 = 148459292;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-298-Desc-300-2-0
+        /// 元素工坊的水池不流向出口，旁边木轮却越转越快。室内有人留下话，让你先把倒扣的盆翻开。
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc30020 = 1020802140;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-298-Name1-300-3-0
+        /// 翻开水池旁倒扣的木盆
+        /// </summary>
+        public const int LGMysticRealmChoiceName130030 = 603523790;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-298-Result1-300-4-0
+        /// 盆下铃索被放开，佣兵现身迎战，获胜后才可招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult130040 = 706610745;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-298-Name2-300-5-0
+        /// 从加速木轮旁向侧门退开
+        /// </summary>
+        public const int LGMysticRealmChoiceName230050 = 2124888929;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-298-Result2-300-6-0
+        /// 侧门外是车间的安全货台，高架上的物资并未被失控木轮波及，你将其收起。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult230060 = 920526314;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-298-Name3-300-7-0
+        /// 修复元素水池的出口
+        /// </summary>
+        public const int LGMysticRealmChoiceName330070 = 213199928;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-298-Result3-300-8-0
+        /// 池内失衡水阵猛地反冲，你拼力避开冲流，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult330080 = 242985195;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-299-Title-301-1-0
+        /// 研究高塔
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle30110 = 1655845096;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-299-Desc-301-2-0
+        /// 研究高塔的木偶催你交回答案，却只给一张带箭头的空纸，水珠与门刻又在变化。你先翻纸，还是查两处异动？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc30120 = 1254722030;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-299-Name1-301-3-0
+        /// 把悬着的水珠引入桌上石槽
+        /// </summary>
+        public const int LGMysticRealmChoiceName130130 = 105978134;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-299-Result1-301-4-0
+        /// 水珠汇成温和泉流，你稍作歇息，恢复了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult130140 = 1702621425;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-299-Name2-301-5-0
+        /// 照箭头把空纸翻到背面
+        /// </summary>
+        public const int LGMysticRealmChoiceName230150 = 1887503689;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-299-Result2-301-6-0
+        /// 木偶开启脚边储物格，你拿到了保存完好的物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult230160 = 233855810;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-299-Name3-301-7-0
+        /// 用手按住门上缩短的刻度
+        /// </summary>
+        public const int LGMysticRealmChoiceName330170 = 346846792;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-299-Result3-301-8-0
+        /// 刻度后的配重猛然下坠，你奋力松手后撤，耗去了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult330180 = 958038491;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-300-Title-302-1-0
+        /// 创造工场
+        /// </summary>
+        public const int LGMysticRealmChoiceTitle30210 = 1468154072;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-300-Desc-302-2-0
+        /// 创造工场的木偶递来短杆后便停住动作，侧门被空框挡着，槽中铜叶仍转动。你先归还短杆，还是挑框、压铜叶？
+        /// </summary>
+        public const int LGMysticRealmChoiceDesc30220 = 904889024;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-300-Name1-302-3-0
+        /// 用短杆挑起地上的空框
+        /// </summary>
+        public const int LGMysticRealmChoiceName130230 = 559182694;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-300-Result1-302-4-0
+        /// 空框带开侧门挂帘，佣兵持刃现身，需先赢下战斗，才能接受招募。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult130240 = 937692153;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-300-Name2-302-5-0
+        /// 把短杆放回木偶掌心
+        /// </summary>
+        public const int LGMysticRealmChoiceName230250 = 333490201;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-300-Result2-302-6-0
+        /// 木偶打开工台的夹层，交出了一份封存物资。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult230260 = 1554109130;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-300-Name3-302-7-0
+        /// 用短杆压住圆槽里的铜叶
+        /// </summary>
+        public const int LGMysticRealmChoiceName330270 = 1974913240;
+        /// <summary>
+        /// LG-MysticRealmChoiceConfig-MysticRealmChoice-300-Result3-302-8-0
+        /// 短杆压住铜叶后启动了故障夹具，铁臂骤然合拢，你撤手后退，损失了体力。
+        /// </summary>
+        public const int LGMysticRealmChoiceResult330280 = 941803507;
+        /// <summary>
+        /// LG-MysticRealmItemConfig-MysticRealmItem-70063-Name-4-1-0
+        /// 救赎徽记
+        /// </summary>
+        public const int LGMysticRealmItemName410 = 509606573;
+        /// <summary>
+        /// LG-MysticRealmItemConfig-MysticRealmItem-70065-Name-5-1-0
+        /// 商队指南
+        /// </summary>
+        public const int LGMysticRealmItemName510 = 1949473664;
+        /// <summary>
+        /// LG-MysticRealmItemConfig-MysticRealmItem-70069-Name-6-1-0
+        /// 秘境卷轴
+        /// </summary>
+        public const int LGMysticRealmItemName610 = 2092405309;
+        /// <summary>
+        /// LG-MysticRealmItemConfig-MysticRealmItem-70070-Name-7-1-0
+        /// 秘境行动力
+        /// </summary>
+        public const int LGMysticRealmItemName710 = 826437508;
+        /// <summary>
+        /// LG-MysticRealmItemConfig-MysticRealmItem-83023-Name-8-1-0
+        /// 战力卡
+        /// </summary>
+        public const int LGMysticRealmItemName810 = 1213681355;
+        /// <summary>
+        /// LG-MysticRealmItemConfig-MysticRealmItem-83024-Name-9-1-0
+        /// 踢飞卡
+        /// </summary>
+        public const int LGMysticRealmItemName910 = 1208341751;
+        /// <summary>
+        /// LG-MysticRealmItemConfig-MysticRealmItem-83025-Name-10-1-0
+        /// 插队卡
+        /// </summary>
+        public const int LGMysticRealmItemName1010 = 1376688740;
+        /// <summary>
+        /// LG-MysticRealmBattleConfig-MysticRealmBattle-2000001-Name-3-2-0
+        /// 解救佣兵
+        /// </summary>
+        public const int LGMysticRealmBattleName320 = 88136500;
+        /// <summary>
+        /// LG-MysticRealmBattleConfig-MysticRealmBattle-2000004-Name-6-2-0
+        /// 秘境守卫
+        /// </summary>
+        public const int LGMysticRealmBattleName620 = 1943508850;
         /// <summary>
         /// LG-SceneConfig-Scene-10001-Name-3-2-0
         /// 登录

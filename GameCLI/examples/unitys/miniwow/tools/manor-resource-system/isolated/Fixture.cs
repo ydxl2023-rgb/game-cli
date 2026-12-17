@@ -22,6 +22,13 @@ namespace Config
             manorItemConfig = Load<ManorItem>();
             dailySettingConfig = Load<DailySetting>();
             taskConfig = Load<Task>();
+            mysticRealmGlobalConfig = Load<MysticRealmGlobal>();
+            mysticRealmMainConfig = Load<MysticRealmMain>();
+            mysticRealmSceneConfig = Load<MysticRealmScene>();
+            mysticRealmFixLayoutConfig = Load<MysticRealmFixLayout>();
+            mysticRealmWorkerConfig = Load<MysticRealmWorker>();
+            mysticRealmResourceConfig = Load<MysticRealmResource>();
+            mysticRealmChoiceConfig = Load<MysticRealmChoice>();
         }
 
         private static Dictionary<int,T> Load<T>()
@@ -97,4 +104,14 @@ public sealed partial class HomeVillageEntity
             throw new InvalidOperationException();
         next.items[id] = checked(next.items.GetValueOrDefault(id) + amount);
     }
+}
+
+
+// The transaction fixture does not simulate combat or UI rendering.
+public class HeroCard { }
+public class FightReport { }
+public class UIRequestEvent { }
+public sealed partial class HomeVillageEntity
+{
+    private long Count(int id) => state.items.GetValueOrDefault(id);
 }

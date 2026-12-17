@@ -5,9 +5,11 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from mw076_preflight import ROOT,main,runner
 
 INPUT=ROOT/'client/Library/GameCLI/MultiPartyBattle/acceptance/20261206-184623-party-dungeon-natural/237-60753-before-real-receipt-natural-preferences.json'
-assert hashlib.sha256(INPUT.read_bytes()).hexdigest().upper()=='9DB4C403DCC049EE5A1D6087ABD00011424025F3AEE748526123CF7EEEA5F51B'
+
 
 def enter(r,path,observer):
+    if path == INPUT:
+        assert hashlib.sha256(INPUT.read_bytes()).hexdigest().upper()=='9DB4C403DCC049EE5A1D6087ABD00011424025F3AEE748526123CF7EEEA5F51B'
     r.arguments.observer=ROOT/'client/Library/GameCLI/MW076'/observer/'HeroReview.dll'
     r.login()
     r.call('MiniwowPrebattleProbe','RestoreUser',str(path))
@@ -37,6 +39,7 @@ def viewport(r,height,safe):
     return result
 
 def branch(r):
+
     enter(r,INPUT,'observer2')
     r.note('pending',r.observe())
     with r.video('chapter-branch',True):

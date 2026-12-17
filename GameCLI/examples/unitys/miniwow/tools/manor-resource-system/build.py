@@ -17,6 +17,26 @@ for source in sources:
     (stage/source.name).write_bytes(source.read_bytes())
 probe = stage/sources[0].name
 code = probe.read_text(encoding='utf-8-sig')
+if label.startswith("Mystic"):
+    anchor = '        bool matchedOwner = string.IsNullOrEmpty(owner) && identity == 0;'
+    assert code.count(anchor) == 1
+    code = code.replace(anchor, """        if (request["dismissRow"] != null)
+        {
+            var widgets = button.GetComponentsInParent<IWidget>();
+            var row = widgets.Select(w => w.GetVM()).OfType<VMManorDungeonDismiss>().FirstOrDefault();
+            var host = widgets.Select(w => w.GetVM()).OfType<VMManorDungeonDialogs>().FirstOrDefault();
+            int selected = request.Value<int>("dismissRow");
+            if (row == null || host == null || selected < 0 || selected >= host.Dismissals.Count
+                || !ReferenceEquals(host.Dismissals[selected], row))
+                return false;
+        }
+        if (request["realmGrid"] != null)
+        {
+            var map = button.GetComponentInParent<UIManorDungeonMain>();
+            if (!map || Read<Button[]>(map, "grids").ElementAtOrDefault(request.Value<int>("realmGrid")) != button)
+                return false;
+        }
+""" + anchor)
 anchor = '        bool matchedOwner = string.IsNullOrEmpty(owner) && identity == 0;'
 key = '            case VMHomeEntry entry: return entry.entryId;'
 assert code.count(anchor) == code.count(key) == 1

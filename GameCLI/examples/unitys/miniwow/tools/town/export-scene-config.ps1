@@ -34,6 +34,7 @@ Copy-Item -LiteralPath "$root/config/propFight.xlsx" -Destination "$inputDirecto
 Copy-Item -LiteralPath "$root/config/propArena.xlsx" -Destination "$inputDirectory/propArena.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propTower.xlsx" -Destination "$inputDirectory/propTower.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propManor.xlsx" -Destination "$inputDirectory/propManor.xlsx" -Force
+Copy-Item -LiteralPath "$root/config/propMysticRealm.xlsx" -Destination "$inputDirectory/propMysticRealm.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propStatue.xlsx" -Destination "$inputDirectory/propStatue.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propRecruit.xlsx" -Destination "$inputDirectory/propRecruit.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propRecruitResult.xlsx" -Destination "$inputDirectory/propRecruitResult.xlsx" -Force
@@ -94,6 +95,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Tower configuration does not match the source,
 if ($LASTEXITCODE -ne 0) { throw 'Statue projection or chapter integration failed.' }
 & python -X utf8 "$root/tools/manor-resource-system/tables.py" --verify "$outputDirectory"
 if ($LASTEXITCODE -ne 0) { throw 'Manor projection failed.' }
+& python -X utf8 "$root/tools/manor-mystic-realm/tables.py" --verify "$outputDirectory"
+if ($LASTEXITCODE -ne 0) { throw 'Mystic realm projection failed.' }
 $table = Get-Content -Raw "$outputDirectory/json/SceneConfig.bytes" | ConvertFrom-Json
 if (!$table.data.'10001'.Path -or !$table.data.'10002'.Path) { throw 'Required scene entries are missing.' }
 if ($HeroRosterOnly -or $HeroRosterWithBattle) {
@@ -125,7 +128,10 @@ foreach ($name in @('TowerSetting', 'TowerFloor', 'TowerHero', 'TowerAttribute',
                      'TowerChapter', 'TowerDrop', 'TowerItem', 'Totem',
                      'StatuePart', 'StatueAttribute', 'StatueAttributeLib',
                      'ManorGlobal', 'ManorLevel', 'ManorResource', 'ManorWorker', 'ManorWorkerQuality',
-                     'ManorWorkerFetter', 'ManorFunction', 'ManorAura', 'ManorItem')) {
+                     'ManorWorkerFetter', 'ManorFunction', 'ManorAura', 'ManorItem',
+                     'MysticRealmGlobal', 'MysticRealmMain', 'MysticRealmScene', 'MysticRealmFixLayout',
+                     'MysticRealmRandomLayout', 'MysticRealmResource', 'MysticRealmChoice', 'MysticRealmWorker',
+                     'MysticRealmWorkerPreview', 'MysticRealmItem', 'MysticRealmBattle')) {
     Copy-Item -LiteralPath "$outputDirectory/csharp/client/${name}Config.cs" -Destination "$root/client/Assets/Scripts/Config/client" -Force
     Copy-Item -LiteralPath "$outputDirectory/json/${name}Config.bytes" -Destination $destination -Force
 }

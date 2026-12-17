@@ -19,7 +19,10 @@ public enum FightMode
     Arena,
 
     /// <summary>Free challenge with deferred settlement against a configured tower floor.</summary>
-    Tower
+    Tower,
+
+    /// <summary>Three simultaneous realm lanes with independent exploration settlement.</summary>
+    MysticRealm
 }
 
 /// <summary>Persistent outcome and ordered HP changes for one local attempt.</summary>

@@ -1,0 +1,85 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: e_skill_common_attack_81
+  m_Shader: {fileID: 4800000, guid: de87f1abba1306d49a4978c1d04cd2e3, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - COLORALPHADISSOLVE
+  - DISSOLVE
+  - MAINUVCLAMP
+  - MAINUVCUSTOM
+  - MASKALPHACHANNEL
+  - UISTENCILCUT
+  - _MASKCOUNT_ONE
+  - _RIMLIGHT_NONE
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _DissolveSrc:
+        m_Texture: {fileID: 2800000, guid: 2271f5c8b05e56943a31fc4e9a3a33d3, type: 3}
+        m_Scale: {x: 0.43, y: 0.41}
+        m_Offset: {x: -0.11, y: 0.18}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 793d8acf7b493054380ceee4c5e74363, type: 3}
+        m_Scale: {x: 0.8, y: 1}
+        m_Offset: {x: 0.26, y: -0.11}
+    - _Tex2:
+        m_Texture: {fileID: 2800000, guid: 6175d448849a1a9419a846f9929f6a3d, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Tex3:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _UVNoiseTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _Amount: -0.08
+    - _BlendModeDst: 10
+    - _BlendModeSrc: 5
+    - _CullMode: 0
+    - _DissolveScale: 0
+    - _IsDisAlphaChannel: 0
+    - _IsGenerateAlpha: 0
+    - _IsSoftDissolve: 1
+    - _MaskPower: 2
+    - _StartAmount: 0.082
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _UVNoiseIntensity: 0
+    - _ZTestMode: 4
+    - _ZWriteMode: 0
+    m_Colors:
+    - _AddColor: {r: 1, g: 1, b: 1, a: 1}
+    - _AddColor2: {r: 1, g: 1, b: 1, a: 1}
+    - _AddColor3: {r: 1, g: 1, b: 1, a: 1}
+    - _Ani: {r: 1, g: 1, b: 0, a: 0}
+    - _ClipBox: {r: 0, g: 0, b: 0, a: 0}
+    - _ColorAnimate: {r: 1, g: 1, b: 1, a: 1}
+    - _DissColor: {r: 1, g: 1, b: 1, a: 1}
+    - _MainRotate: {r: 0, g: 0, b: 0, a: 0}
+    - _MaskRotate: {r: 0, g: 0, b: 0, a: 0}
+    - _UVNoiseAni: {r: 1, g: 1, b: 0, a: 0}
+  m_BuildTextureStacks: []

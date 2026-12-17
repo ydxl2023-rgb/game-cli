@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Sources>../../../client/Assets/Scripts</Sources>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(MSBuildSDKsPath)/../Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Compile Include="$(Sources)/Config/common/Excel.cs" />
+    <Compile Include="$(Sources)/Config/client/ExcelEnumDefine.cs" />
+    <Compile Include="$(Sources)/Config/client/TaskConfig.cs" />
+    <Compile Include="$(Sources)/Config/client/TaskGuideConfig.cs" />
+    <Compile Include="$(Sources)/Config/client/TaskSettingConfig.cs" />
+    <Compile Include="$(Sources)/Config/client/TaskChapterConfig.cs" />
+    <Compile Include="$(Sources)/Systems/Common/Utility/StorageKey.cs" />
+    <Compile Include="$(Sources)/Systems/Task/TaskCollectionEntity.cs" />
+    <Compile Include="$(Sources)/Systems/Task/TaskEntity.cs" />
+    <Compile Include="$(Sources)/Config/client/BlacksmithHeroConfig.cs" />
+    <Compile Include="$(Sources)/Config/client/BlacksmithShopConfig.cs" />
+    <Compile Include="$(Sources)/Config/client/HeroGrowthConfig.cs" />
+    <Compile Include="$(Sources)/Config/client/RecruitCallLevelConfig.cs" />
+    <Compile Include="$(Sources)/Config/client/RecruitCallPoolConfig.cs" />
+    <Compile Include="$(Sources)/Config/client/RecruitCallQualityConfig.cs" />
+    <Compile Include="$(Sources)/Config/client/RecruitCallSettingConfig.cs" />
+    <Compile Include="$(Sources)/Config/client/RecruitDialogueConfig.cs" />
+    <Compile Include="$(Sources)/Config/client/RecruitHeroConfig.cs" />
+    <Compile Include="$(Sources)/Config/client/RecruitResultConfig.cs" />
+    <Compile Include="$(Sources)/Config/client/RecruitStepConfig.cs" />
+    <Compile Include="$(Sources)/Config/client/VillageSettingConfig.cs" />
+    <Compile Include="$(Sources)/Config/client/SevenDaySignDayConfig.cs" />
+    <Compile Include="$(Sources)/Systems/Recruit/RecruitEntity.cs" />
+    <Compile Include="$(Sources)/Systems/Recruit/RecruitEntity.Dynamic.cs" />
+    <Compile Include="$(Sources)/Systems/Recruit/RecruitEntity.Rewards.cs" />
+  </ItemGroup>
+</Project>
+
+

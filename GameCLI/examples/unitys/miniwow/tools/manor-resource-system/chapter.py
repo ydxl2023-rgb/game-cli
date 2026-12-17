@@ -53,10 +53,16 @@ sheets = [
 ]
 before = {r['ID']: r for r in read_sheet('propTask.xlsx', 'TaskChapter')}
 assert before[26]['TaskIDs'] == encode(chapters[26]) and before[26]['NextChapterID'] in (0, 27)
-assert before[27]['NextChapterID'] == 0
-assert before[27]['TaskIDs'] == encode(chapter[:2]) or (
-    before[27]['TaskIDs'] == encode(chapter) and before[26]['NextChapterID'] == 0)
-if args.open:
+extended = before[27]['NextChapterID'] == 28
+if extended:
+    assert chapters[28] == list(range(62801,62816))
+    assert before[26]['NextChapterID'] == 27 and before[27]['TaskIDs'] == encode(chapter)
+    assert before[28]['TaskIDs'] == encode(chapters[28][:10]) and before[28]['NextChapterID'] == 0
+else:
+    assert before[27]['NextChapterID'] == 0
+    assert before[27]['TaskIDs'] == encode(chapter[:2]) or (
+        before[27]['TaskIDs'] == encode(chapter) and before[26]['NextChapterID'] == 0)
+if args.open and not extended:
     sheets.append(dict(file='propTask.xlsx', sheet='TaskChapter', fields=[],
                        rows=[dict(ID=27, TaskIDs=chapter[:2]), dict(ID=26, NextChapterID=27)]))
 if args.apply or args.open:

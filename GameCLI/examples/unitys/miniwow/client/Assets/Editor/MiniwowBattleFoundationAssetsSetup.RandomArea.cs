@@ -10,22 +10,22 @@ using Object = UnityEngine.Object;
 /// <summary>Installs the original second-area random encounter with the existing native room authoring.</summary>
 public static partial class MiniwowBattleFoundationAssetsSetup
 {
-    /// <summary>Expands the mine rooms and area two previews from decoded stage and monster bindings.</summary>
+    /// <summary>Expands the mine or lake rooms and random previews from decoded stage and monster bindings.</summary>
     /// <param name="dryRun">Check decoded inputs and the original resources without editing assets.</param>
+    /// <param name="lake">Use the third area source selection instead of the second area mine.</param>
     /// <returns>Identities of the added encounters and the native rooms.</returns>
-    private static JObject InstallMineExpansion(bool dryRun)
+    private static JObject InstallAreaExpansion(bool dryRun, bool lake)
     {
         MiniwowAndroidBuildSetup.RequireIdentity();
-        const string folder = "Library/GameCLI/MineExpansion/";
+        string folder = lake ? "Library/GameCLI/LakeExpansion/" : "Library/GameCLI/MineExpansion/";
         var source = JObject.Parse(File.ReadAllText(folder + "room-source.json"));
         var bindings = JObject.Parse(File.ReadAllText(folder + "bindings.json"));
         var particles = JArray.Parse(File.ReadAllText(folder + "effects-source.json"));
         var rooms = (JObject)bindings["rooms"];
-        const string featurePath = "Assets/Data/Jsons/Excels/HomeFeatureConfig.bytes";
-        var features = (JObject)JObject.Parse(File.ReadAllText(featurePath))["data"];
-        if (rooms.Properties().Sum(row => row.Value.Count()) != 109 || bindings["previews"].Count() != 3
-            || source["rooms"].Count() != 2 || particles.Count != 5 || features["1029"] == null)
-            throw new InvalidDataException("Unexpected mine or search source selection.");
+        int identities = rooms.Properties().Sum(row => row.Value.Count());
+        if (identities != (lake ? 62 : 109) || bindings["previews"].Count() != (lake ? 2 : 3)
+            || source["rooms"].Count() != (lake ? 3 : 2) || particles.Count != (lake ? 4 : 5))
+            throw new InvalidDataException("Unexpected area source selection.");
 
         foreach (var asset in bindings["imports"])
         {
@@ -35,21 +35,10 @@ public static partial class MiniwowBattleFoundationAssetsSetup
         }
         var shader = Shader.Find("Miniwow/SourceBattleParticle");
         if (!shader || ShaderUtil.ShaderHasError(shader))
-            throw new InvalidDataException("Mine effect shader is unavailable.");
+            throw new InvalidDataException("Battle effect shader is unavailable.");
 
-        const string unlock = "Assets/Data/Widgets/Home/UIFeatureUnlock.prefab";
-        var root = PrefabUtility.LoadPrefabContents(unlock);
-        try
-        {
-            var fields = new SerializedObject(root.GetComponent<UIFeatureUnlock>());
-            MiniwowFeatureUnlockSetup.BindFeatureCatalog(fields, features, false);
-            if (!dryRun && fields.ApplyModifiedPropertiesWithoutUndo())
-                PrefabUtility.SaveAsPrefabAsset(root, unlock);
-        }
-        finally
-        {
-            PrefabUtility.UnloadPrefabContents(root);
-        }
+        if (!lake)
+            BindMineSearchFeature(dryRun);
 
         var results = new JObject();
         if (!dryRun)
@@ -62,18 +51,24 @@ public static partial class MiniwowBattleFoundationAssetsSetup
         foreach (var room in rooms.Properties())
         {
             string path = "Assets/Data/Scenes/Battle/" + room.Name + ".prefab";
-            bool captain = room.Value.Any(row => (bool)row["isBoss"] && (int)row["aliasFromModelId"] == 0);
+            bool hasBoss = room.Value.Any(row => (bool)row["isBoss"] && (int)row["aliasFromModelId"] == 0);
+            var plays = bindings["plays"].Where(play => hasBoss || (bool?)play["boss"] == false);
             var catalog = new JObject
             {
                 ["models"] = room.Value,
-                ["plays"] = captain ? bindings["plays"] : new JArray()
+                ["plays"] = new JArray(plays)
             };
 
             if (!dryRun)
             {
                 BindRandomArea(path, catalog);
-                if (captain)
+                if (hasBoss)
+                {
+                    if (lake)
+                        catalog["plays"] = new JArray(plays.Where(play => (bool)play["boss"]));
+
                     BindMineTimeline(path, catalog);
+                }
             }
             results[room.Name] = new JObject
             {
@@ -96,6 +91,30 @@ public static partial class MiniwowBattleFoundationAssetsSetup
             ["rooms"] = results,
             ["previews"] = bindings["previews"]
         };
+    }
+
+    /// <summary>Updates the mine search feature independently of lake room installation.</summary>
+    /// <param name="dryRun">Validate feature dependencies without saving.</param>
+    private static void BindMineSearchFeature(bool dryRun)
+    {
+        const string featurePath = "Assets/Data/Jsons/Excels/HomeFeatureConfig.bytes";
+        var features = (JObject)JObject.Parse(File.ReadAllText(featurePath))["data"];
+        if (features["1029"] == null)
+            throw new InvalidDataException("Missing mine search feature.");
+
+        const string unlock = "Assets/Data/Widgets/Home/UIFeatureUnlock.prefab";
+        var root = PrefabUtility.LoadPrefabContents(unlock);
+        try
+        {
+            var fields = new SerializedObject(root.GetComponent<UIFeatureUnlock>());
+            MiniwowFeatureUnlockSetup.BindFeatureCatalog(fields, features, false);
+            if (!dryRun && fields.ApplyModifiedPropertiesWithoutUndo())
+                PrefabUtility.SaveAsPrefabAsset(root, unlock);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
     }
 
     /// <summary>Appends the first mine room using the installed second-area families and the original boss.</summary>
@@ -319,7 +338,12 @@ public static partial class MiniwowBattleFoundationAssetsSetup
                 int index = Key(data, "sourceEffectKeys",
                     new[] { "sourceCastEffects", "sourceHitEffects", "sourceProjectileEffects" }, (int)play["id"]);
                 SetEffect(data, "sourceCastEffects", index, (string)play["cast"]);
-                SetEffect(data, "sourceHitEffects", index, (string)play["hit"]);
+                if (play["hitPath"] == null)
+                    SetEffect(data, "sourceHitEffects", index, (string)play["hit"]);
+                else
+                    data.FindProperty("sourceHitEffects").GetArrayElementAtIndex(index).objectReferenceValue =
+                        Required<GameObject>((string)play["hitPath"]);
+
                 SetEffect(data, "sourceProjectileEffects", index, (string)play["bullet"]);
             }
             CheckAreaCatalog(data, "nativeModelIds", "nativeMeshPositions", "nativeMeshScales",

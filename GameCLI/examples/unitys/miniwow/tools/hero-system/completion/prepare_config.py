@@ -15,6 +15,24 @@ def source(name):
     return json.loads((ROOT / 'research/config-study/tables' / (name + '.json')).read_bytes())
 
 
+def ordinary_pool():
+    """Keep original IDs and use the existing quality group for each additional hero."""
+    rows = [dict(ID=row['ID'], PoolID=row['PoolId'], HeroID=row['HeroId'], Probability=row['Probability'],
+                 NeedActive=row['NeedActive'], WishWeight=row['WishWeight']) for row in source('tbherocallpool')]
+    quality = {row['ID']: row['HeroQuality']['value'] for row in source('tbhero')}
+    assigned = {r['HeroID'] for r in rows}
+    assert len(rows) == len(assigned) == 41 and len(quality) == 57
+    serial = max(r['ID'] for r in rows)
+    for hero in sorted(quality.keys() - assigned):
+        profile, = {(r['PoolID'], r['Probability'], r['NeedActive'], r['WishWeight'])
+                    for r in rows if quality[r['HeroID']] == quality[hero]}
+        pool, weight, gated, wish = profile
+        assert not gated and weight > 0
+        serial += 1
+        rows.append(dict(ID=serial, PoolID=pool, HeroID=hero, Probability=weight, NeedActive=gated, WishWeight=wish))
+    return rows
+
+
 def plan():
     global_row = source('tbglobal')[0]
     base = global_row['HeroCallBase']
@@ -36,9 +54,7 @@ def plan():
               Weights=[r['Num'] for r in row['Drop']]) for row in source('tbherocalllevel')])
     fields = [(key, kind) for key, kind in [('ID', 'int'), ('PoolID', 'int'), ('HeroID', 'int'),
               ('Probability', 'int'), ('NeedActive', 'bool'), ('WishWeight', 'int')]]
-    add('propRecruit.xlsx', 'RecruitCallPool', fields,
-        [dict(ID=row['ID'], PoolID=row['PoolId'], HeroID=row['HeroId'], Probability=row['Probability'],
-              NeedActive=row['NeedActive'], WishWeight=row['WishWeight']) for row in source('tbherocallpool')])
+    add('propRecruit.xlsx', 'RecruitCallPool', fields, ordinary_pool())
     add('propRecruit.xlsx', 'RecruitCallQuality', [('ID', 'int'), ('Weight', 'int')],
         [dict(ID=i, Weight=global_row['HeroCallQualityWeight'][key])
          for i, key in enumerate(['Elite', 'Rare', 'Epic', 'Legendary', 'Star'])])

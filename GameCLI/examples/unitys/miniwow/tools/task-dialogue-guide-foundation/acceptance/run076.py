@@ -8,11 +8,6 @@ MID=ARCH/'20261206-184623-party-dungeon-natural'
 EDGE=MID/'159-hero133-actual-equipment-natural-preferences.json'
 LAST=MID/'334-60756-before-real-receipt-natural-preferences.json'
 LEVEL=ARCH/'20261205-170702-party-chapter3-natural/60321-claimed-natural-preferences.json'
-for src,digest in [(EDGE,'36880869688f1e8357d01fd7dbe1267a5f8019ce0fff842a8dd0748e78326c4c'),
-    (LAST,'a7c3cd9eba5c614a0ff78033ee8c120854b896c872a54a129650b78caa043497'),
-    (LEVEL,'46d02407ad8d3ae3436d83a8d66f8f4a983b41edebe695aae727038b7806debf')]:
-    assert hashlib.sha256(src.read_bytes()).hexdigest()==digest
-
 def snapshot(r,label):
     data=r.note(label,r.observe())
     archive=json.loads(r.call('MiniwowChapterProbe','CapturePreferences'))
@@ -264,11 +259,17 @@ def portrait(r):
 
 STAGE=MID/'164-60435-claimed-natural-preferences.json'
 FORGE=MID/'134-60431-claimed-natural-preferences.json'
-assert hashlib.sha256(STAGE.read_bytes()).hexdigest().upper()=='D6918A8007CD8581EF43E20CBFA52A9B55F498ED3215931B18F18527869C6D42'
-assert hashlib.sha256(FORGE.read_bytes()).hexdigest().upper()=='0CCEE7779148DD53B803522279CBB182EC236DDA463F6EE26F2FF4ADDF886F53'
+
+
 CASES=[('activation',INPUT,activation),('portrait',SOURCE,portrait),('interruption',LEVEL,dialogue)]
 
 def batch(r):
+    assert hashlib.sha256(FORGE.read_bytes()).hexdigest().upper()=='0CCEE7779148DD53B803522279CBB182EC236DDA463F6EE26F2FF4ADDF886F53'
+    assert hashlib.sha256(STAGE.read_bytes()).hexdigest().upper()=='D6918A8007CD8581EF43E20CBFA52A9B55F498ED3215931B18F18527869C6D42'
+    for src,digest in [(EDGE,'36880869688f1e8357d01fd7dbe1267a5f8019ce0fff842a8dd0748e78326c4c'),
+        (LAST,'a7c3cd9eba5c614a0ff78033ee8c120854b896c872a54a129650b78caa043497'),
+        (LEVEL,'46d02407ad8d3ae3436d83a8d66f8f4a983b41edebe695aae727038b7806debf')]:
+        assert hashlib.sha256(src.read_bytes()).hexdigest()==digest
     result={}
     for group,path,case in CASES:
         r.group=group

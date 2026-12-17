@@ -209,6 +209,10 @@ public sealed partial class UIManor : UIWidget<VMManor>
     [SerializeField]
     private Button[] actions;
 
+    /// <summary>Hunt entry at the original right-hand function list position.</summary>
+    [SerializeField]
+    private Button mysticButton;
+
     /// <summary>Stable source positions.</summary>
     [SerializeField]
     private Button[] locations;
@@ -418,6 +422,7 @@ public sealed partial class UIManor : UIWidget<VMManor>
         ResetManorEffects();
         state = null;
         selection.Clear();
+        mysticButton.onClick.RemoveListener(OnMysticClick);
         foreach (var button in dismiss.Concat(actions).Concat(locations).Concat(recalls).Concat(fatigueButtons))
             button.onClick.RemoveAllListeners();
 
@@ -569,9 +574,16 @@ public sealed partial class UIManor : UIWidget<VMManor>
         actions[21].onClick.AddListener(() => Submit(ManorCommand.BuyPopulation));
         actions[22].onClick.AddListener(() => RefreshMode(false));
         actions[23].onClick.AddListener(() => RefreshMode(true));
+        mysticButton.onClick.AddListener(OnMysticClick);
         notice.gameObject.SetActive(false);
 
         return Show(Page.Main);
+    }
+
+    /// <summary>Open the realm entrance without starting or charging for a run.</summary>
+    private void OnMysticClick()
+    {
+        Send(new ReqManorExplore { page = MysticPage.Manor, control = MysticControl.Hunt });
     }
 
     /// <summary>Update presentation only.</summary>
@@ -1349,4 +1361,236 @@ public sealed partial class UIManor : UIWidget<VMManor>
         labels[36].text = Count(id).ToString();
         icons[7].sprite = Item(id);
     }
+}
+
+/// <summary>Destination of a realm interaction.</summary>
+public enum MysticPage
+{
+    /// <summary>Backpack.</summary>
+    Backpack = 0,
+
+    /// <summary>Battle.</summary>
+    Battle = 1,
+
+    /// <summary>BattleEnd.</summary>
+    BattleEnd = 2,
+
+    /// <summary>ConfirmSave.</summary>
+    ConfirmSave = 3,
+
+    /// <summary>Decision.</summary>
+    Decision = 4,
+
+    /// <summary>Deploy.</summary>
+    Deploy = 5,
+
+    /// <summary>Detail.</summary>
+    Detail = 6,
+
+    /// <summary>Dismiss.</summary>
+    Dismiss = 7,
+
+    /// <summary>Exhausted.</summary>
+    Exhausted = 8,
+
+    /// <summary>Exit.</summary>
+    Exit = 9,
+
+    /// <summary>Fire.</summary>
+    Fire = 10,
+
+    /// <summary>FireList.</summary>
+    FireList = 11,
+
+    /// <summary>GameplayTips.</summary>
+    GameplayTips = 12,
+
+    /// <summary>Info.</summary>
+    Info = 13,
+
+    /// <summary>Inspect.</summary>
+    Inspect = 14,
+
+    /// <summary>Main.</summary>
+    Main = 15,
+
+    /// <summary>Manor.</summary>
+    Manor = 16,
+
+    /// <summary>NextLevel.</summary>
+    NextLevel = 17,
+
+    /// <summary>Overview.</summary>
+    Overview = 18,
+
+    /// <summary>Recall.</summary>
+    Recall = 19,
+
+    /// <summary>RecordInfo.</summary>
+    RecordInfo = 20,
+
+    /// <summary>Recruit.</summary>
+    Recruit = 21,
+
+    /// <summary>SelectStage.</summary>
+    SelectStage = 22,
+
+    /// <summary>Start.</summary>
+    Start = 23,
+
+    /// <summary>Sweep.</summary>
+    Sweep = 24,
+
+    /// <summary>SweepEmptyRecord.</summary>
+    SweepEmptyRecord = 25,
+
+    /// <summary>SweepRecord.</summary>
+    SweepRecord = 26,
+
+    /// <summary>SweepResult.</summary>
+    SweepResult = 27,
+
+    /// <summary>SweepWorker.</summary>
+    SweepWorker = 28,
+
+    /// <summary>TriggerEvent.</summary>
+    TriggerEvent = 29,
+
+    /// <summary>WorkerEvent.</summary>
+    WorkerEvent = 30,
+
+    /// <summary>WorkerPreview.</summary>
+    WorkerPreview = 31
+}
+
+/// <summary>Operations exposed by the authored buttons.</summary>
+public enum MysticControl
+{
+    /// <summary>Arrived.</summary>
+    Arrived = 0,
+
+    /// <summary>BackBtn.</summary>
+    BackBtn = 1,
+
+    /// <summary>BattleBtn.</summary>
+    BattleBtn = 2,
+
+    /// <summary>Bg.</summary>
+    Bg = 3,
+
+    /// <summary>BlockBtn.</summary>
+    BlockBtn = 4,
+
+    /// <summary>CancelBtn.</summary>
+    CancelBtn = 5,
+
+    /// <summary>CheckResBtn.</summary>
+    CheckResBtn = 6,
+
+    /// <summary>ChoiceBtn.</summary>
+    ChoiceBtn = 7,
+
+    /// <summary>CloseBtn.</summary>
+    CloseBtn = 8,
+
+    /// <summary>ConfirmBtn.</summary>
+    ConfirmBtn = 9,
+
+    /// <summary>ContinueBtn.</summary>
+    ContinueBtn = 10,
+
+    /// <summary>CoverBtn.</summary>
+    CoverBtn = 11,
+
+    /// <summary>DeployBtn.</summary>
+    DeployBtn = 12,
+
+    /// <summary>DetailBtn.</summary>
+    DetailBtn = 13,
+
+    /// <summary>EndBtn.</summary>
+    EndBtn = 14,
+
+    /// <summary>EnterBtn.</summary>
+    EnterBtn = 15,
+
+    /// <summary>ExitBtn.</summary>
+    ExitBtn = 16,
+
+    /// <summary>FightBtn.</summary>
+    FightBtn = 17,
+
+    /// <summary>Finished.</summary>
+    Finished = 18,
+
+    /// <summary>FireBtn.</summary>
+    FireBtn = 19,
+
+    /// <summary>FreeBtn.</summary>
+    FreeBtn = 20,
+
+    /// <summary>Grids.</summary>
+    Grids = 21,
+
+    /// <summary>Hunt.</summary>
+    Hunt = 22,
+
+    /// <summary>JumpBtn.</summary>
+    JumpBtn = 23,
+
+    /// <summary>KnowBtn.</summary>
+    KnowBtn = 24,
+
+    /// <summary>RecordBtn.</summary>
+    RecordBtn = 25,
+
+    /// <summary>RecruitBtn.</summary>
+    RecruitBtn = 26,
+
+    /// <summary>SaveBtn.</summary>
+    SaveBtn = 27,
+
+    /// <summary>SpeedBtn.</summary>
+    SpeedBtn = 28,
+
+    /// <summary>SweepBtn.</summary>
+    SweepBtn = 29,
+
+    /// <summary>TipsBtn.</summary>
+    TipsBtn = 30,
+
+    /// <summary>WorkerTipsBtn.</summary>
+    WorkerTipsBtn = 31
+}
+
+/// <summary>A widget action bound to its displayed revision.</summary>
+public sealed class ReqManorExplore : UIRequestEvent
+{
+    /// <summary>Confirmed permanent worker identity.</summary>
+    public long workerId
+    { get; set; }
+
+    /// <summary>Observed assignment revision for a confirmed recall.</summary>
+    public long manorRevision
+    { get; set; }
+
+    /// <summary>Confirmed ordered team slots.</summary>
+    public int[][] teams
+    { get; set; }
+
+    /// <summary>Source page.</summary>
+    public MysticPage page
+    { get; set; }
+
+    /// <summary>Original component name.</summary>
+    public MysticControl control
+    { get; set; }
+
+    /// <summary>Zero based selection.</summary>
+    public int index
+    { get; set; }
+
+    /// <summary>Observed realm revision.</summary>
+    public long revision
+    { get; set; }
 }

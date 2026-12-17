@@ -30,7 +30,8 @@ for sheet in source['sheets']:
     data = json.loads((args.output / 'json' / (sheet['name'] + 'Config.bytes')).read_text(encoding='utf8'))['data']
     tables[sheet['name']] = data
     historical_ids = {str(row[0]) for row in sheet['rows']}
-    additions = {'BattleEntry': representative_battles | random_battles | {str(i) for i in range(102001, 102013)},
+    additions = {'BattleEntry': representative_battles | random_battles | {str(i) for i in range(102001, 102013)}
+                 | {str(i) for i in range(103001, 103007)},
                  'RecruitStep': set(map(str, shop_steps)) | {'61501', '62701'},
                  'RecruitDialogue': {'304601'} | {str(row['ID']) for row in completion_lines + shop_lines + arena_lines + manor_lines}}.get(sheet['name'], set())
     if sheet['name'] == 'RecruitHero':

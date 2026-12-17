@@ -90,7 +90,11 @@ for index, (n, pos, i) in enumerate(positions):
     chapter = chapters[n]['TaskId']
     edge = n+1
     if n == 26:
-        assert et[27]['TaskIDs'] == chapters[27]['TaskId'][:2] and not et[27]['NextChapterID']
+        if et[27]['NextChapterID'] == 28:
+            assert et[27]['TaskIDs'] == chapters[27]['TaskId']
+            assert et[28]['TaskIDs'] == chapters[28]['TaskId'][:10] and not et[28]['NextChapterID']
+        else:
+            assert et[27]['TaskIDs'] == chapters[27]['TaskId'][:2] and not et[27]['NextChapterID']
     assert ec[n][1][2] == '{' + ','.join(map(str, chapter)) + '}' and ec[n][1][3] == edge
     t, c, e = tasks[i], caps[index], exported[i]
     line, x = excel[i]

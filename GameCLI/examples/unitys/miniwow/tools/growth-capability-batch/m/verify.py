@@ -102,9 +102,16 @@ assert setting['CapabilityTaskIDs'] == [60757, 60860, 60861, 60862, 60758]
 chapters = table('TaskChapter')
 assert chapters['6']['TaskIDs'][-1] == setting['CapabilityRequiredTaskID']
 assert chapters['7']['TaskIDs'] == [60972, *setting['CapabilityTaskIDs']]
-terminal = 27
+release = json.loads((ROOT/'tools/task-config/chapter-release.json').read_bytes())
+terminal = release['chapter']
+assert (terminal, release['count']) in ((27, 2), (28, 10))
 assert [chapters[str(i)]['NextChapterID'] for i in range(6, terminal+1)] == [*range(7, terminal+1), 0]
-assert chapters['27']['TaskIDs'] == [62701, 62702]
+source = original('tbchaptertask')
+assert source[27]['TaskId'] == list(range(62701,62709))
+assert source[28]['TaskId'] == list(range(62801,62816))
+for n in (27,28):
+    expected = source[n]['TaskId']
+    assert chapters[str(n)]['TaskIDs'] == (expected[:release['count']] if n == terminal else expected)
 assert chapters['15']['TaskIDs'] == [61501, 61502, 61506, 61507, 61505]
 building = original('tbbuildinglevel')
 for identity in [60002002, 60018002]:

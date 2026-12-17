@@ -365,3 +365,15 @@ __pycache__/
 /tools/mainline-chapters-15-26/**/*preferences.json
 /tools/mainline-chapters-15-26/**/typed-*.json
 /tools/mainline-chapters-15-26/**/native-*.json
+
+# Mystic realm verification keeps reports and hashes, never local saves or captures.
+/tools/manor-mystic-realm/**/runs/
+/tools/manor-mystic-realm/**/cache/
+/tools/manor-mystic-realm/**/backups/
+/tools/manor-mystic-realm/**/checkpoints/
+/tools/manor-mystic-realm/**/recordings-*/
+/tools/manor-mystic-realm/**/*.mp4
+/tools/manor-mystic-realm/**/*.jsonl
+/tools/manor-mystic-realm/**/*preferences.json
+/tools/manor-mystic-realm/**/typed-*.json
+/tools/manor-mystic-realm/**/native-*.json

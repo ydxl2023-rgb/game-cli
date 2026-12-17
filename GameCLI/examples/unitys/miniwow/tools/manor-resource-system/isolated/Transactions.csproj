@@ -14,6 +14,10 @@
     <Compile Include="$(Sources)/Config/client/TaskConfig.cs" />
     <Compile Include="$(Sources)/Config/client/Manor*Config.cs" />
     <Compile Include="$(Sources)/Systems/Manor/ManorSave.cs" />
+    <Compile Include="$(Sources)/Systems/Manor/MysticRealmSave.cs" />
+    <Compile Include="$(Sources)/Config/client/MysticRealm*Config.cs" />
+    <Compile Include="$(Sources)/Systems/Home/HomeVillageEntity.MysticRealm.cs" />
+    <Compile Include="$(Sources)/Systems/Home/HomeVillageEntity.MysticMap.cs" />
     <Compile Include="$(Sources)/Systems/Home/HomeVillageEntity.Manor*.cs" />
   </ItemGroup>
 </Project>
