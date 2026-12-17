@@ -104,7 +104,7 @@ assert chapters['6']['TaskIDs'][-1] == setting['CapabilityRequiredTaskID']
 assert chapters['7']['TaskIDs'] == [60972, *setting['CapabilityTaskIDs']]
 release = json.loads((ROOT/'tools/task-config/chapter-release.json').read_bytes())
 terminal = release['chapter']
-assert (terminal, release['count']) in ((27, 2), (28, 10))
+assert (terminal, release['count']) in ((27, 2), (28, 10), (28, 11))
 assert [chapters[str(i)]['NextChapterID'] for i in range(6, terminal+1)] == [*range(7, terminal+1), 0]
 source = original('tbchaptertask')
 assert source[27]['TaskId'] == list(range(62701,62709))

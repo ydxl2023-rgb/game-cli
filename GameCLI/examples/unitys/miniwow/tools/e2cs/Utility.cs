@@ -1049,6 +1049,11 @@ prop{1} = {{
                     int value = (int)TryParseNumber(excelSheet, refDataCell);
                     prInfo.SetValue(inst, value);
                 }
+                else if (dataType.HasFlag(DataType.Long))
+                {
+                    long value = checked((long)TryParseNumber(excelSheet, refDataCell));
+                    prInfo.SetValue(inst, value);
+                }
                 else if (dataType.HasFlag(DataType.Float))
                 {
                     float value = (float)TryParseNumber(excelSheet, refDataCell);

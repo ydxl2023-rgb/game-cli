@@ -11056,6 +11056,81 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext381620 = 344538381;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-18542001-Context-3817-2-0
+        /// 助力次数：{0}/{1}
+        /// </summary>
+        public const int LGCommonTextContext381720 = 2062873810;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18542002-Context-3818-2-0
+        /// 人口上限+{0}
+        /// </summary>
+        public const int LGCommonTextContext381820 = 502644520;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18542003-Context-3819-2-0
+        /// 当前关卡：{0}
+        /// </summary>
+        public const int LGCommonTextContext381920 = 196239594;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18542004-Context-3820-2-0
+        /// 合计击杀数:  &lt;color={0}&gt;{1}&lt;/color&gt;/{2}
+        /// </summary>
+        public const int LGCommonTextContext382020 = 1739736701;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18542005-Context-3821-2-0
+        /// 是否确认离开队伍？
+        /// </summary>
+        public const int LGCommonTextContext382120 = 1439557347;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18542006-Context-3822-2-0
+        /// 离线模式暂不支持邀请
+        /// </summary>
+        public const int LGCommonTextContext382220 = 1989321801;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18542007-Context-3823-2-0
+        /// 剩余{0}回合
+        /// </summary>
+        public const int LGCommonTextContext382320 = 578218435;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18542008-Context-3824-2-0
+        /// 击杀数: {0}
+        /// </summary>
+        public const int LGCommonTextContext382420 = 1593460573;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18542010-Context-3826-2-0
+        /// 操作失败，请检查战役状态、阵容及奖励记录
+        /// </summary>
+        public const int LGCommonTextContext382620 = 1989356856;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18542011-Context-3827-2-0
+        /// 暂无已上阵英雄
+        /// </summary>
+        public const int LGCommonTextContext382720 = 1250231230;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18542013-Context-3829-2-0
+        /// 组队挑战确认超时
+        /// </summary>
+        public const int LGCommonTextContext382920 = 1063792878;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18542014-Context-3830-2-0
+        /// 战报已失效
+        /// </summary>
+        public const int LGCommonTextContext383020 = 1382505347;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18542015-Context-3831-2-0
+        /// 阵容不可用，请重新布阵
+        /// </summary>
+        public const int LGCommonTextContext383120 = 482437801;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18542016-Context-3832-2-0
+        /// 关卡未解锁
+        /// </summary>
+        public const int LGCommonTextContext383220 = 1324870831;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18542018-Context-3834-2-0
+        /// {0}  击杀数: {1}
+        /// </summary>
+        public const int LGCommonTextContext383420 = 562920299;
+        /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1250101-Description-3-7-0
         /// 随机对一名敌人造成攻击*&lt;color=#206100&gt;100%&lt;/color&gt;的伤害，自身每拥有一层&lt;color=#206100&gt; &lt;a href=Buff_9&gt;坚固&lt;/a&gt; &lt;/color&gt;，该技能伤害提高&lt;color=#206100&gt;8%&lt;/color&gt;，冷却3回合
         /// </summary>
@@ -18022,6 +18097,2546 @@ namespace Config
         /// 木材刷新卡
         /// </summary>
         public const int LGManorItemName3310 = 1654250038;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-1-Name-3-2-0
+        /// 战役1-1
+        /// </summary>
+        public const int LGManorCampaignName320 = 242046886;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-2-Name-4-2-0
+        /// 战役1-2
+        /// </summary>
+        public const int LGManorCampaignName420 = 1446644992;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-3-Name-5-2-0
+        /// 战役1-3
+        /// </summary>
+        public const int LGManorCampaignName520 = 1950424502;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-4-Name-6-2-0
+        /// 战役1-4
+        /// </summary>
+        public const int LGManorCampaignName620 = 976210900;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-5-Name-7-2-0
+        /// 困难战役1
+        /// </summary>
+        public const int LGManorCampaignName720 = 979345110;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-6-Name-8-2-0
+        /// 战役2-1
+        /// </summary>
+        public const int LGManorCampaignName820 = 30888800;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-7-Name-9-2-0
+        /// 战役2-2
+        /// </summary>
+        public const int LGManorCampaignName920 = 662553414;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-8-Name-10-2-0
+        /// 战役2-3
+        /// </summary>
+        public const int LGManorCampaignName1020 = 1573833407;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-9-Name-11-2-0
+        /// 战役2-4
+        /// </summary>
+        public const int LGManorCampaignName1120 = 295466303;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-10-Name-12-2-0
+        /// 困难战役2
+        /// </summary>
+        public const int LGManorCampaignName1220 = 1735423122;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-11-Name-13-2-0
+        /// 战役3-1
+        /// </summary>
+        public const int LGManorCampaignName1320 = 476524498;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-12-Name-14-2-0
+        /// 战役3-2
+        /// </summary>
+        public const int LGManorCampaignName1420 = 195537118;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-13-Name-15-2-0
+        /// 战役3-3
+        /// </summary>
+        public const int LGManorCampaignName1520 = 1627726798;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-14-Name-16-2-0
+        /// 战役3-4
+        /// </summary>
+        public const int LGManorCampaignName1620 = 717453714;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-15-Name-17-2-0
+        /// 困难战役3
+        /// </summary>
+        public const int LGManorCampaignName1720 = 3384130;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-16-Name-18-2-0
+        /// 战役4-1
+        /// </summary>
+        public const int LGManorCampaignName1820 = 523200086;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-17-Name-19-2-0
+        /// 战役4-2
+        /// </summary>
+        public const int LGManorCampaignName1920 = 68882790;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-18-Name-20-2-0
+        /// 战役4-3
+        /// </summary>
+        public const int LGManorCampaignName2020 = 1385897499;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-19-Name-21-2-0
+        /// 战役4-4
+        /// </summary>
+        public const int LGManorCampaignName2120 = 809423603;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-20-Name-22-2-0
+        /// 困难战役4
+        /// </summary>
+        public const int LGManorCampaignName2220 = 607653078;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-21-Name-23-2-0
+        /// 战役5-1
+        /// </summary>
+        public const int LGManorCampaignName2320 = 1470549662;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-22-Name-24-2-0
+        /// 战役5-2
+        /// </summary>
+        public const int LGManorCampaignName2420 = 326480686;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-23-Name-25-2-0
+        /// 战役5-3
+        /// </summary>
+        public const int LGManorCampaignName2520 = 1102532174;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-24-Name-26-2-0
+        /// 战役5-4
+        /// </summary>
+        public const int LGManorCampaignName2620 = 1072415358;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-25-Name-27-2-0
+        /// 困难战役5
+        /// </summary>
+        public const int LGManorCampaignName2720 = 1292312918;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-26-Name-28-2-0
+        /// 战役6-1
+        /// </summary>
+        public const int LGManorCampaignName2820 = 900331334;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-27-Name-29-2-0
+        /// 战役6-2
+        /// </summary>
+        public const int LGManorCampaignName2920 = 389687206;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-28-Name-30-2-0
+        /// 战役6-3
+        /// </summary>
+        public const int LGManorCampaignName3020 = 1450340293;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-29-Name-31-2-0
+        /// 战役6-4
+        /// </summary>
+        public const int LGManorCampaignName3120 = 408503457;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-30-Name-32-2-0
+        /// 困难战役6
+        /// </summary>
+        public const int LGManorCampaignName3220 = 802948898;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-31-Name-33-2-0
+        /// 战役7-1
+        /// </summary>
+        public const int LGManorCampaignName3320 = 1248664878;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-32-Name-34-2-0
+        /// 战役7-2
+        /// </summary>
+        public const int LGManorCampaignName3420 = 276557814;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-33-Name-35-2-0
+        /// 战役7-3
+        /// </summary>
+        public const int LGManorCampaignName3520 = 1533278450;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-34-Name-36-2-0
+        /// 战役7-4
+        /// </summary>
+        public const int LGManorCampaignName3620 = 1734399882;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-35-Name-37-2-0
+        /// 困难战役7
+        /// </summary>
+        public const int LGManorCampaignName3720 = 1635413230;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-36-Name-38-2-0
+        /// 战役8-1
+        /// </summary>
+        public const int LGManorCampaignName3820 = 1304493974;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-37-Name-39-2-0
+        /// 战役8-2
+        /// </summary>
+        public const int LGManorCampaignName3920 = 257224058;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-38-Name-40-2-0
+        /// 战役8-3
+        /// </summary>
+        public const int LGManorCampaignName4020 = 240718167;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-39-Name-41-2-0
+        /// 战役8-4
+        /// </summary>
+        public const int LGManorCampaignName4120 = 328623963;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-40-Name-42-2-0
+        /// 困难战役8
+        /// </summary>
+        public const int LGManorCampaignName4220 = 587627558;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-41-Name-43-2-0
+        /// 战役9-1
+        /// </summary>
+        public const int LGManorCampaignName4320 = 1762872674;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-42-Name-44-2-0
+        /// 战役9-2
+        /// </summary>
+        public const int LGManorCampaignName4420 = 1097127262;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-43-Name-45-2-0
+        /// 战役9-3
+        /// </summary>
+        public const int LGManorCampaignName4520 = 552148010;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-44-Name-46-2-0
+        /// 战役9-4
+        /// </summary>
+        public const int LGManorCampaignName4620 = 1955596142;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-45-Name-47-2-0
+        /// 困难战役9
+        /// </summary>
+        public const int LGManorCampaignName4720 = 633032178;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-46-Name-48-2-0
+        /// 战役10-1
+        /// </summary>
+        public const int LGManorCampaignName4820 = 1827739990;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-47-Name-49-2-0
+        /// 战役10-2
+        /// </summary>
+        public const int LGManorCampaignName4920 = 35349370;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-48-Name-50-2-0
+        /// 战役10-3
+        /// </summary>
+        public const int LGManorCampaignName5020 = 1929650453;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-49-Name-51-2-0
+        /// 战役10-4
+        /// </summary>
+        public const int LGManorCampaignName5120 = 66224965;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-50-Name-52-2-0
+        /// 困难战役10
+        /// </summary>
+        public const int LGManorCampaignName5220 = 976324042;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-51-Name-53-2-0
+        /// 战役11-1
+        /// </summary>
+        public const int LGManorCampaignName5320 = 778152658;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-52-Name-54-2-0
+        /// 战役11-2
+        /// </summary>
+        public const int LGManorCampaignName5420 = 1308740622;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-53-Name-55-2-0
+        /// 战役11-3
+        /// </summary>
+        public const int LGManorCampaignName5520 = 811259230;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-54-Name-56-2-0
+        /// 战役11-4
+        /// </summary>
+        public const int LGManorCampaignName5620 = 611589642;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-55-Name-57-2-0
+        /// 困难战役11
+        /// </summary>
+        public const int LGManorCampaignName5720 = 1888393650;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-56-Name-58-2-0
+        /// 战役12-1
+        /// </summary>
+        public const int LGManorCampaignName5820 = 1547060662;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-57-Name-59-2-0
+        /// 战役12-2
+        /// </summary>
+        public const int LGManorCampaignName5920 = 174584646;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-58-Name-60-2-0
+        /// 战役12-3
+        /// </summary>
+        public const int LGManorCampaignName6020 = 774749187;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-59-Name-61-2-0
+        /// 战役12-4
+        /// </summary>
+        public const int LGManorCampaignName6120 = 2057711363;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-60-Name-62-2-0
+        /// 困难战役12
+        /// </summary>
+        public const int LGManorCampaignName6220 = 255579414;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-61-Name-63-2-0
+        /// 战役13-1
+        /// </summary>
+        public const int LGManorCampaignName6320 = 2032062486;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-62-Name-64-2-0
+        /// 战役13-2
+        /// </summary>
+        public const int LGManorCampaignName6420 = 1921775422;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-63-Name-65-2-0
+        /// 战役13-3
+        /// </summary>
+        public const int LGManorCampaignName6520 = 1177056478;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-64-Name-66-2-0
+        /// 战役13-4
+        /// </summary>
+        public const int LGManorCampaignName6620 = 299445934;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-65-Name-67-2-0
+        /// 困难战役13
+        /// </summary>
+        public const int LGManorCampaignName6720 = 1560058350;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-66-Name-68-2-0
+        /// 战役14-1
+        /// </summary>
+        public const int LGManorCampaignName6820 = 185038630;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-67-Name-69-2-0
+        /// 战役14-2
+        /// </summary>
+        public const int LGManorCampaignName6920 = 265958118;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-68-Name-70-2-0
+        /// 战役14-3
+        /// </summary>
+        public const int LGManorCampaignName7020 = 1934771189;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-69-Name-71-2-0
+        /// 战役14-4
+        /// </summary>
+        public const int LGManorCampaignName7120 = 165384329;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-70-Name-72-2-0
+        /// 困难战役14
+        /// </summary>
+        public const int LGManorCampaignName7220 = 1453385994;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-71-Name-73-2-0
+        /// 战役15-1
+        /// </summary>
+        public const int LGManorCampaignName7320 = 1416733430;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-72-Name-74-2-0
+        /// 战役15-2
+        /// </summary>
+        public const int LGManorCampaignName7420 = 212778742;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-73-Name-75-2-0
+        /// 战役15-3
+        /// </summary>
+        public const int LGManorCampaignName7520 = 2047600618;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-74-Name-76-2-0
+        /// 战役15-4
+        /// </summary>
+        public const int LGManorCampaignName7620 = 749671298;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-75-Name-77-2-0
+        /// 困难战役15
+        /// </summary>
+        public const int LGManorCampaignName7720 = 355246118;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-76-Name-78-2-0
+        /// 战役16-1
+        /// </summary>
+        public const int LGManorCampaignName7820 = 1937378358;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-77-Name-79-2-0
+        /// 战役16-2
+        /// </summary>
+        public const int LGManorCampaignName7920 = 1321034898;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-78-Name-80-2-0
+        /// 战役16-3
+        /// </summary>
+        public const int LGManorCampaignName8020 = 1305712455;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-79-Name-81-2-0
+        /// 战役16-4
+        /// </summary>
+        public const int LGManorCampaignName8120 = 306288763;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-80-Name-82-2-0
+        /// 困难战役16
+        /// </summary>
+        public const int LGManorCampaignName8220 = 1067446822;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-81-Name-83-2-0
+        /// 战役17-1
+        /// </summary>
+        public const int LGManorCampaignName8320 = 423108594;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-82-Name-84-2-0
+        /// 战役17-2
+        /// </summary>
+        public const int LGManorCampaignName8420 = 1302699710;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-83-Name-85-2-0
+        /// 战役17-3
+        /// </summary>
+        public const int LGManorCampaignName8520 = 200999250;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-84-Name-86-2-0
+        /// 战役17-4
+        /// </summary>
+        public const int LGManorCampaignName8620 = 488127790;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-85-Name-87-2-0
+        /// 困难战役17
+        /// </summary>
+        public const int LGManorCampaignName8720 = 212986146;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-86-Name-88-2-0
+        /// 战役18-1
+        /// </summary>
+        public const int LGManorCampaignName8820 = 2030559542;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-87-Name-89-2-0
+        /// 战役18-2
+        /// </summary>
+        public const int LGManorCampaignName8920 = 576260530;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-88-Name-90-2-0
+        /// 战役18-3
+        /// </summary>
+        public const int LGManorCampaignName9020 = 1524708517;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-89-Name-91-2-0
+        /// 战役18-4
+        /// </summary>
+        public const int LGManorCampaignName9120 = 700272805;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-90-Name-92-2-0
+        /// 困难战役18
+        /// </summary>
+        public const int LGManorCampaignName9220 = 1684270130;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-91-Name-93-2-0
+        /// 战役19-1
+        /// </summary>
+        public const int LGManorCampaignName9320 = 1629486770;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-92-Name-94-2-0
+        /// 战役19-2
+        /// </summary>
+        public const int LGManorCampaignName9420 = 1605783454;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-93-Name-95-2-0
+        /// 战役19-3
+        /// </summary>
+        public const int LGManorCampaignName9520 = 638651038;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-94-Name-96-2-0
+        /// 战役19-4
+        /// </summary>
+        public const int LGManorCampaignName9620 = 534935634;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-95-Name-97-2-0
+        /// 困难战役19
+        /// </summary>
+        public const int LGManorCampaignName9720 = 1503400466;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-96-Name-98-2-0
+        /// 战役20-1
+        /// </summary>
+        public const int LGManorCampaignName9820 = 1825492070;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-97-Name-99-2-0
+        /// 战役20-2
+        /// </summary>
+        public const int LGManorCampaignName9920 = 1450944838;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-98-Name-100-2-0
+        /// 战役20-3
+        /// </summary>
+        public const int LGManorCampaignName10020 = 159308448;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-99-Name-101-2-0
+        /// 战役20-4
+        /// </summary>
+        public const int LGManorCampaignName10120 = 651836394;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-100-Name-102-2-0
+        /// 困难战役20
+        /// </summary>
+        public const int LGManorCampaignName10220 = 16878838;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-101-Name-103-2-0
+        /// 战役21-1
+        /// </summary>
+        public const int LGManorCampaignName10320 = 276369380;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-102-Name-104-2-0
+        /// 战役21-2
+        /// </summary>
+        public const int LGManorCampaignName10420 = 1070394870;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-103-Name-105-2-0
+        /// 战役21-3
+        /// </summary>
+        public const int LGManorCampaignName10520 = 1828558280;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-104-Name-106-2-0
+        /// 战役21-4
+        /// </summary>
+        public const int LGManorCampaignName10620 = 1365579878;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-105-Name-107-2-0
+        /// 困难战役21
+        /// </summary>
+        public const int LGManorCampaignName10720 = 120244588;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-106-Name-108-2-0
+        /// 战役22-1
+        /// </summary>
+        public const int LGManorCampaignName10820 = 1652142662;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-107-Name-109-2-0
+        /// 战役22-2
+        /// </summary>
+        public const int LGManorCampaignName10920 = 1670488728;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-108-Name-110-2-0
+        /// 战役22-3
+        /// </summary>
+        public const int LGManorCampaignName11020 = 261572501;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-109-Name-111-2-0
+        /// 战役22-4
+        /// </summary>
+        public const int LGManorCampaignName11120 = 652822139;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-110-Name-112-2-0
+        /// 困难战役22
+        /// </summary>
+        public const int LGManorCampaignName11220 = 1853366140;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-111-Name-113-2-0
+        /// 战役23-1
+        /// </summary>
+        public const int LGManorCampaignName11320 = 544012010;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-112-Name-114-2-0
+        /// 战役23-2
+        /// </summary>
+        public const int LGManorCampaignName11420 = 1651573548;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-113-Name-115-2-0
+        /// 战役23-3
+        /// </summary>
+        public const int LGManorCampaignName11520 = 1783044110;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-114-Name-116-2-0
+        /// 战役23-4
+        /// </summary>
+        public const int LGManorCampaignName11620 = 38961012;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-115-Name-117-2-0
+        /// 困难战役23
+        /// </summary>
+        public const int LGManorCampaignName11720 = 567630018;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-116-Name-118-2-0
+        /// 战役24-1
+        /// </summary>
+        public const int LGManorCampaignName11820 = 1914227284;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-117-Name-119-2-0
+        /// 战役24-2
+        /// </summary>
+        public const int LGManorCampaignName11920 = 106860270;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-118-Name-120-2-0
+        /// 战役24-3
+        /// </summary>
+        public const int LGManorCampaignName12020 = 878046613;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-119-Name-121-2-0
+        /// 战役24-4
+        /// </summary>
+        public const int LGManorCampaignName12120 = 1536703179;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-120-Name-122-2-0
+        /// 困难战役24
+        /// </summary>
+        public const int LGManorCampaignName12220 = 340484738;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-121-Name-123-2-0
+        /// 战役25-1
+        /// </summary>
+        public const int LGManorCampaignName12320 = 879081824;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-122-Name-124-2-0
+        /// 战役25-2
+        /// </summary>
+        public const int LGManorCampaignName12420 = 1573316330;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-123-Name-125-2-0
+        /// 战役25-3
+        /// </summary>
+        public const int LGManorCampaignName12520 = 1677477692;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-124-Name-126-2-0
+        /// 战役25-4
+        /// </summary>
+        public const int LGManorCampaignName12620 = 802840338;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-125-Name-127-2-0
+        /// 困难战役25
+        /// </summary>
+        public const int LGManorCampaignName12720 = 2094003176;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-126-Name-128-2-0
+        /// 战役26-1
+        /// </summary>
+        public const int LGManorCampaignName12820 = 1339482602;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-127-Name-129-2-0
+        /// 战役26-2
+        /// </summary>
+        public const int LGManorCampaignName12920 = 70437068;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-128-Name-130-2-0
+        /// 战役26-3
+        /// </summary>
+        public const int LGManorCampaignName13020 = 2137122417;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-129-Name-131-2-0
+        /// 战役26-4
+        /// </summary>
+        public const int LGManorCampaignName13120 = 1390784487;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-130-Name-132-2-0
+        /// 困难战役26
+        /// </summary>
+        public const int LGManorCampaignName13220 = 57908596;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-131-Name-133-2-0
+        /// 战役27-1
+        /// </summary>
+        public const int LGManorCampaignName13320 = 214727698;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-132-Name-134-2-0
+        /// 战役27-2
+        /// </summary>
+        public const int LGManorCampaignName13420 = 220683780;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-133-Name-135-2-0
+        /// 战役27-3
+        /// </summary>
+        public const int LGManorCampaignName13520 = 90009238;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-134-Name-136-2-0
+        /// 战役27-4
+        /// </summary>
+        public const int LGManorCampaignName13620 = 1645030012;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-135-Name-137-2-0
+        /// 困难战役27
+        /// </summary>
+        public const int LGManorCampaignName13720 = 1755731146;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-136-Name-138-2-0
+        /// 战役28-1
+        /// </summary>
+        public const int LGManorCampaignName13820 = 1027032492;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-137-Name-139-2-0
+        /// 战役28-2
+        /// </summary>
+        public const int LGManorCampaignName13920 = 1637007750;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-138-Name-140-2-0
+        /// 战役28-3
+        /// </summary>
+        public const int LGManorCampaignName14020 = 1531886049;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-139-Name-141-2-0
+        /// 战役28-4
+        /// </summary>
+        public const int LGManorCampaignName14120 = 1033448711;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-140-Name-142-2-0
+        /// 困难战役28
+        /// </summary>
+        public const int LGManorCampaignName14220 = 2129219886;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-141-Name-143-2-0
+        /// 战役29-1
+        /// </summary>
+        public const int LGManorCampaignName14320 = 766818348;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-142-Name-144-2-0
+        /// 战役29-2
+        /// </summary>
+        public const int LGManorCampaignName14420 = 1859448174;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-143-Name-145-2-0
+        /// 战役29-3
+        /// </summary>
+        public const int LGManorCampaignName14520 = 1229081088;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-144-Name-146-2-0
+        /// 战役29-4
+        /// </summary>
+        public const int LGManorCampaignName14620 = 579534782;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-145-Name-147-2-0
+        /// 困难战役29
+        /// </summary>
+        public const int LGManorCampaignName14720 = 1685973876;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-146-Name-148-2-0
+        /// 战役30-1
+        /// </summary>
+        public const int LGManorCampaignName14820 = 300129230;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-147-Name-149-2-0
+        /// 战役30-2
+        /// </summary>
+        public const int LGManorCampaignName14920 = 1651632832;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-148-Name-150-2-0
+        /// 战役30-3
+        /// </summary>
+        public const int LGManorCampaignName15020 = 1272902109;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-149-Name-151-2-0
+        /// 战役30-4
+        /// </summary>
+        public const int LGManorCampaignName15120 = 959825971;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-150-Name-152-2-0
+        /// 困难战役30
+        /// </summary>
+        public const int LGManorCampaignName15220 = 554494132;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-151-Name-153-2-0
+        /// 战役31-1
+        /// </summary>
+        public const int LGManorCampaignName15320 = 125119426;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-152-Name-154-2-0
+        /// 战役31-2
+        /// </summary>
+        public const int LGManorCampaignName15420 = 44221012;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-153-Name-155-2-0
+        /// 战役31-3
+        /// </summary>
+        public const int LGManorCampaignName15520 = 2022443302;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-154-Name-156-2-0
+        /// 战役31-4
+        /// </summary>
+        public const int LGManorCampaignName15620 = 963082252;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-155-Name-157-2-0
+        /// 困难战役31
+        /// </summary>
+        public const int LGManorCampaignName15720 = 1108803866;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-156-Name-158-2-0
+        /// 战役32-1
+        /// </summary>
+        public const int LGManorCampaignName15820 = 171702476;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-157-Name-159-2-0
+        /// 战役32-2
+        /// </summary>
+        public const int LGManorCampaignName15920 = 1328375030;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-158-Name-160-2-0
+        /// 战役32-3
+        /// </summary>
+        public const int LGManorCampaignName16020 = 969769789;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-159-Name-161-2-0
+        /// 战役32-4
+        /// </summary>
+        public const int LGManorCampaignName16120 = 265178867;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-160-Name-162-2-0
+        /// 困难战役32
+        /// </summary>
+        public const int LGManorCampaignName16220 = 1111969426;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-161-Name-163-2-0
+        /// 战役33-1
+        /// </summary>
+        public const int LGManorCampaignName16320 = 1819517776;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-162-Name-164-2-0
+        /// 战役33-2
+        /// </summary>
+        public const int LGManorCampaignName16420 = 230365338;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-163-Name-165-2-0
+        /// 战役33-3
+        /// </summary>
+        public const int LGManorCampaignName16520 = 398227900;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-164-Name-166-2-0
+        /// 战役33-4
+        /// </summary>
+        public const int LGManorCampaignName16620 = 675224546;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-165-Name-167-2-0
+        /// 困难战役33
+        /// </summary>
+        public const int LGManorCampaignName16720 = 1411635032;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-166-Name-168-2-0
+        /// 战役34-1
+        /// </summary>
+        public const int LGManorCampaignName16820 = 444127706;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-167-Name-169-2-0
+        /// 战役34-2
+        /// </summary>
+        public const int LGManorCampaignName16920 = 311783340;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-168-Name-170-2-0
+        /// 战役34-3
+        /// </summary>
+        public const int LGManorCampaignName17020 = 2110280993;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-169-Name-171-2-0
+        /// 战役34-4
+        /// </summary>
+        public const int LGManorCampaignName17120 = 1151658967;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-170-Name-172-2-0
+        /// 困难战役34
+        /// </summary>
+        public const int LGManorCampaignName17220 = 1220227996;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-171-Name-173-2-0
+        /// 战役35-1
+        /// </summary>
+        public const int LGManorCampaignName17320 = 1146681674;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-172-Name-174-2-0
+        /// 战役35-2
+        /// </summary>
+        public const int LGManorCampaignName17420 = 1780449020;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-173-Name-175-2-0
+        /// 战役35-3
+        /// </summary>
+        public const int LGManorCampaignName17520 = 529849806;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-174-Name-176-2-0
+        /// 战役35-4
+        /// </summary>
+        public const int LGManorCampaignName17620 = 1641396964;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-175-Name-177-2-0
+        /// 困难战役35
+        /// </summary>
+        public const int LGManorCampaignName17720 = 1174042562;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-176-Name-178-2-0
+        /// 战役36-1
+        /// </summary>
+        public const int LGManorCampaignName17820 = 1928838388;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-177-Name-179-2-0
+        /// 战役36-2
+        /// </summary>
+        public const int LGManorCampaignName17920 = 95333838;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-178-Name-180-2-0
+        /// 战役36-3
+        /// </summary>
+        public const int LGManorCampaignName18020 = 1612143361;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-179-Name-181-2-0
+        /// 战役36-4
+        /// </summary>
+        public const int LGManorCampaignName18120 = 120364279;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-180-Name-182-2-0
+        /// 困难战役36
+        /// </summary>
+        public const int LGManorCampaignName18220 = 533613446;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-181-Name-183-2-0
+        /// 战役37-1
+        /// </summary>
+        public const int LGManorCampaignName18320 = 1555934516;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-182-Name-184-2-0
+        /// 战役37-2
+        /// </summary>
+        public const int LGManorCampaignName18420 = 1410886502;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-183-Name-185-2-0
+        /// 战役37-3
+        /// </summary>
+        public const int LGManorCampaignName18520 = 1503362392;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-184-Name-186-2-0
+        /// 战役37-4
+        /// </summary>
+        public const int LGManorCampaignName18620 = 2089110102;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-185-Name-187-2-0
+        /// 困难战役37
+        /// </summary>
+        public const int LGManorCampaignName18720 = 1801192636;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-186-Name-188-2-0
+        /// 战役38-1
+        /// </summary>
+        public const int LGManorCampaignName18820 = 675828566;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-187-Name-189-2-0
+        /// 战役38-2
+        /// </summary>
+        public const int LGManorCampaignName18920 = 224272104;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-188-Name-190-2-0
+        /// 战役38-3
+        /// </summary>
+        public const int LGManorCampaignName19020 = 814924805;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-189-Name-191-2-0
+        /// 战役38-4
+        /// </summary>
+        public const int LGManorCampaignName19120 = 1579012331;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-190-Name-192-2-0
+        /// 困难战役38
+        /// </summary>
+        public const int LGManorCampaignName19220 = 1035705612;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-191-Name-193-2-0
+        /// 战役39-1
+        /// </summary>
+        public const int LGManorCampaignName19320 = 1515059866;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-192-Name-194-2-0
+        /// 战役39-2
+        /// </summary>
+        public const int LGManorCampaignName19420 = 1117037244;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-193-Name-195-2-0
+        /// 战役39-3
+        /// </summary>
+        public const int LGManorCampaignName19520 = 429914206;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-194-Name-196-2-0
+        /// 战役39-4
+        /// </summary>
+        public const int LGManorCampaignName19620 = 1704521860;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-195-Name-197-2-0
+        /// 困难战役39
+        /// </summary>
+        public const int LGManorCampaignName19720 = 111900946;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-196-Name-198-2-0
+        /// 战役40-1
+        /// </summary>
+        public const int LGManorCampaignName19820 = 811353316;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-197-Name-199-2-0
+        /// 战役40-2
+        /// </summary>
+        public const int LGManorCampaignName19920 = 203611294;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-198-Name-200-2-0
+        /// 战役40-3
+        /// </summary>
+        public const int LGManorCampaignName20020 = 1919399506;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-199-Name-201-2-0
+        /// 战役40-4
+        /// </summary>
+        public const int LGManorCampaignName20120 = 53171892;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-200-Name-202-2-0
+        /// 困难战役40
+        /// </summary>
+        public const int LGManorCampaignName20220 = 1018223244;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-201-Name-203-2-0
+        /// 战役41-1
+        /// </summary>
+        public const int LGManorCampaignName20320 = 599144842;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-202-Name-204-2-0
+        /// 战役41-2
+        /// </summary>
+        public const int LGManorCampaignName20420 = 1522732160;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-203-Name-205-2-0
+        /// 战役41-3
+        /// </summary>
+        public const int LGManorCampaignName20520 = 1945097578;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-204-Name-206-2-0
+        /// 战役41-4
+        /// </summary>
+        public const int LGManorCampaignName20620 = 1662846724;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-205-Name-207-2-0
+        /// 困难战役41
+        /// </summary>
+        public const int LGManorCampaignName20720 = 170157826;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-206-Name-208-2-0
+        /// 战役42-1
+        /// </summary>
+        public const int LGManorCampaignName20820 = 2078957424;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-207-Name-209-2-0
+        /// 战役42-2
+        /// </summary>
+        public const int LGManorCampaignName20920 = 292552354;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-208-Name-210-2-0
+        /// 战役42-3
+        /// </summary>
+        public const int LGManorCampaignName21020 = 663227295;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-209-Name-211-2-0
+        /// 战役42-4
+        /// </summary>
+        public const int LGManorCampaignName21120 = 942002381;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-210-Name-212-2-0
+        /// 困难战役42
+        /// </summary>
+        public const int LGManorCampaignName21220 = 253172042;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-211-Name-213-2-0
+        /// 战役43-1
+        /// </summary>
+        public const int LGManorCampaignName21320 = 271347392;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-212-Name-214-2-0
+        /// 战役43-2
+        /// </summary>
+        public const int LGManorCampaignName21420 = 2010302294;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-213-Name-215-2-0
+        /// 战役43-3
+        /// </summary>
+        public const int LGManorCampaignName21520 = 1277200856;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-214-Name-216-2-0
+        /// 战役43-4
+        /// </summary>
+        public const int LGManorCampaignName21620 = 345443650;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-215-Name-217-2-0
+        /// 困难战役43
+        /// </summary>
+        public const int LGManorCampaignName21720 = 1871238400;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-216-Name-218-2-0
+        /// 战役44-1
+        /// </summary>
+        public const int LGManorCampaignName21820 = 121620294;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-217-Name-219-2-0
+        /// 战役44-2
+        /// </summary>
+        public const int LGManorCampaignName21920 = 103845224;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-218-Name-220-2-0
+        /// 战役44-3
+        /// </summary>
+        public const int LGManorCampaignName22020 = 596481411;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-219-Name-221-2-0
+        /// 战役44-4
+        /// </summary>
+        public const int LGManorCampaignName22120 = 1583147545;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-220-Name-222-2-0
+        /// 困难战役44
+        /// </summary>
+        public const int LGManorCampaignName22220 = 1081998192;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-221-Name-223-2-0
+        /// 战役45-1
+        /// </summary>
+        public const int LGManorCampaignName22320 = 1913249254;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-222-Name-224-2-0
+        /// 战役45-2
+        /// </summary>
+        public const int LGManorCampaignName22420 = 963474196;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-223-Name-225-2-0
+        /// 战役45-3
+        /// </summary>
+        public const int LGManorCampaignName22520 = 2052433974;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-224-Name-226-2-0
+        /// 战役45-4
+        /// </summary>
+        public const int LGManorCampaignName22620 = 1436456784;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-225-Name-227-2-0
+        /// 困难战役45
+        /// </summary>
+        public const int LGManorCampaignName22720 = 1984628182;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-226-Name-228-2-0
+        /// 战役46-1
+        /// </summary>
+        public const int LGManorCampaignName22820 = 631633276;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-227-Name-229-2-0
+        /// 战役46-2
+        /// </summary>
+        public const int LGManorCampaignName22920 = 697498630;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-228-Name-230-2-0
+        /// 战役46-3
+        /// </summary>
+        public const int LGManorCampaignName23020 = 1284259731;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-229-Name-231-2-0
+        /// 战役46-4
+        /// </summary>
+        public const int LGManorCampaignName23120 = 1609148057;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-230-Name-232-2-0
+        /// 困难战役46
+        /// </summary>
+        public const int LGManorCampaignName23220 = 2095888578;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-231-Name-233-2-0
+        /// 战役47-1
+        /// </summary>
+        public const int LGManorCampaignName23320 = 1464223088;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-232-Name-234-2-0
+        /// 战役47-2
+        /// </summary>
+        public const int LGManorCampaignName23420 = 135484982;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-233-Name-235-2-0
+        /// 战役47-3
+        /// </summary>
+        public const int LGManorCampaignName23520 = 894782160;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-234-Name-236-2-0
+        /// 战役47-4
+        /// </summary>
+        public const int LGManorCampaignName23620 = 1259533938;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-235-Name-237-2-0
+        /// 困难战役47
+        /// </summary>
+        public const int LGManorCampaignName23720 = 965167096;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-236-Name-238-2-0
+        /// 战役48-1
+        /// </summary>
+        public const int LGManorCampaignName23820 = 1690594670;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-237-Name-239-2-0
+        /// 战役48-2
+        /// </summary>
+        public const int LGManorCampaignName23920 = 1501873800;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-238-Name-240-2-0
+        /// 战役48-3
+        /// </summary>
+        public const int LGManorCampaignName24020 = 668287431;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-239-Name-241-2-0
+        /// 战役48-4
+        /// </summary>
+        public const int LGManorCampaignName24120 = 1885107317;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-240-Name-242-2-0
+        /// 困难战役48
+        /// </summary>
+        public const int LGManorCampaignName24220 = 130907844;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-241-Name-243-2-0
+        /// 战役49-1
+        /// </summary>
+        public const int LGManorCampaignName24320 = 1121451010;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-242-Name-244-2-0
+        /// 战役49-2
+        /// </summary>
+        public const int LGManorCampaignName24420 = 1642059856;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-243-Name-245-2-0
+        /// 战役49-3
+        /// </summary>
+        public const int LGManorCampaignName24520 = 1121987562;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-244-Name-246-2-0
+        /// 战役49-4
+        /// </summary>
+        public const int LGManorCampaignName24620 = 1563186972;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-245-Name-247-2-0
+        /// 困难战役49
+        /// </summary>
+        public const int LGManorCampaignName24720 = 690625402;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-246-Name-248-2-0
+        /// 战役50-1
+        /// </summary>
+        public const int LGManorCampaignName24820 = 1897348176;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-247-Name-249-2-0
+        /// 战役50-2
+        /// </summary>
+        public const int LGManorCampaignName24920 = 690102514;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-248-Name-250-2-0
+        /// 战役50-3
+        /// </summary>
+        public const int LGManorCampaignName25020 = 1054387399;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-249-Name-251-2-0
+        /// 战役50-4
+        /// </summary>
+        public const int LGManorCampaignName25120 = 222042677;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-250-Name-252-2-0
+        /// 困难战役50
+        /// </summary>
+        public const int LGManorCampaignName25220 = 388683850;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-251-Name-253-2-0
+        /// 战役51-1
+        /// </summary>
+        public const int LGManorCampaignName25320 = 917038416;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-252-Name-254-2-0
+        /// 战役51-2
+        /// </summary>
+        public const int LGManorCampaignName25420 = 919939054;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-253-Name-255-2-0
+        /// 战役51-3
+        /// </summary>
+        public const int LGManorCampaignName25520 = 833733456;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-254-Name-256-2-0
+        /// 战役51-4
+        /// </summary>
+        public const int LGManorCampaignName25620 = 2065264658;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-255-Name-257-2-0
+        /// 困难战役51
+        /// </summary>
+        public const int LGManorCampaignName25720 = 203786528;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-256-Name-258-2-0
+        /// 战役52-1
+        /// </summary>
+        public const int LGManorCampaignName25820 = 1889433070;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-257-Name-259-2-0
+        /// 战役52-2
+        /// </summary>
+        public const int LGManorCampaignName25920 = 991225808;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-258-Name-260-2-0
+        /// 战役52-3
+        /// </summary>
+        public const int LGManorCampaignName26020 = 1240939699;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-259-Name-261-2-0
+        /// 战役52-4
+        /// </summary>
+        public const int LGManorCampaignName26120 = 1996057849;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-260-Name-262-2-0
+        /// 困难战役52
+        /// </summary>
+        public const int LGManorCampaignName26220 = 1248070080;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-261-Name-263-2-0
+        /// 战役53-1
+        /// </summary>
+        public const int LGManorCampaignName26320 = 1379244422;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-262-Name-264-2-0
+        /// 战役53-2
+        /// </summary>
+        public const int LGManorCampaignName26420 = 1317372044;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-263-Name-265-2-0
+        /// 战役53-3
+        /// </summary>
+        public const int LGManorCampaignName26520 = 1072093710;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-264-Name-266-2-0
+        /// 战役53-4
+        /// </summary>
+        public const int LGManorCampaignName26620 = 528431408;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-265-Name-267-2-0
+        /// 困难战役53
+        /// </summary>
+        public const int LGManorCampaignName26720 = 668547334;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-266-Name-268-2-0
+        /// 战役54-1
+        /// </summary>
+        public const int LGManorCampaignName26820 = 1344352004;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-267-Name-269-2-0
+        /// 战役54-2
+        /// </summary>
+        public const int LGManorCampaignName26920 = 1541389934;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-268-Name-270-2-0
+        /// 战役54-3
+        /// </summary>
+        public const int LGManorCampaignName27020 = 860701267;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-269-Name-271-2-0
+        /// 战役54-4
+        /// </summary>
+        public const int LGManorCampaignName27120 = 1466460233;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-270-Name-272-2-0
+        /// 困难战役54
+        /// </summary>
+        public const int LGManorCampaignName27220 = 1227663922;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-271-Name-273-2-0
+        /// 战役55-1
+        /// </summary>
+        public const int LGManorCampaignName27320 = 313531360;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-272-Name-274-2-0
+        /// 战役55-2
+        /// </summary>
+        public const int LGManorCampaignName27420 = 1827560030;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-273-Name-275-2-0
+        /// 战役55-3
+        /// </summary>
+        public const int LGManorCampaignName27520 = 783774440;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-274-Name-276-2-0
+        /// 战役55-4
+        /// </summary>
+        public const int LGManorCampaignName27620 = 775676258;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-275-Name-277-2-0
+        /// 困难战役55
+        /// </summary>
+        public const int LGManorCampaignName27720 = 216112552;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-276-Name-278-2-0
+        /// 战役56-1
+        /// </summary>
+        public const int LGManorCampaignName27820 = 300000694;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-277-Name-279-2-0
+        /// 战役56-2
+        /// </summary>
+        public const int LGManorCampaignName27920 = 91298432;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-278-Name-280-2-0
+        /// 战役56-3
+        /// </summary>
+        public const int LGManorCampaignName28020 = 1801990415;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-279-Name-281-2-0
+        /// 战役56-4
+        /// </summary>
+        public const int LGManorCampaignName28120 = 32770333;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-280-Name-282-2-0
+        /// 困难战役56
+        /// </summary>
+        public const int LGManorCampaignName28220 = 2014045196;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-281-Name-283-2-0
+        /// 战役57-1
+        /// </summary>
+        public const int LGManorCampaignName28320 = 1565851370;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-282-Name-284-2-0
+        /// 战役57-2
+        /// </summary>
+        public const int LGManorCampaignName28420 = 926905968;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-283-Name-285-2-0
+        /// 战役57-3
+        /// </summary>
+        public const int LGManorCampaignName28520 = 2138664234;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-284-Name-286-2-0
+        /// 战役57-4
+        /// </summary>
+        public const int LGManorCampaignName28620 = 196090500;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-285-Name-287-2-0
+        /// 困难战役57
+        /// </summary>
+        public const int LGManorCampaignName28720 = 638397634;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-286-Name-288-2-0
+        /// 战役58-1
+        /// </summary>
+        public const int LGManorCampaignName28820 = 1795758064;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-287-Name-289-2-0
+        /// 战役58-2
+        /// </summary>
+        public const int LGManorCampaignName28920 = 1715143154;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-288-Name-290-2-0
+        /// 战役58-3
+        /// </summary>
+        public const int LGManorCampaignName29020 = 1810215007;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-289-Name-291-2-0
+        /// 战役58-4
+        /// </summary>
+        public const int LGManorCampaignName29120 = 1527814061;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-290-Name-292-2-0
+        /// 困难战役58
+        /// </summary>
+        public const int LGManorCampaignName29220 = 1619414218;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-291-Name-293-2-0
+        /// 战役59-1
+        /// </summary>
+        public const int LGManorCampaignName29320 = 1926524144;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-292-Name-294-2-0
+        /// 战役59-2
+        /// </summary>
+        public const int LGManorCampaignName29420 = 1883555062;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-293-Name-295-2-0
+        /// 战役59-3
+        /// </summary>
+        public const int LGManorCampaignName29520 = 1043808216;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-294-Name-296-2-0
+        /// 战役59-4
+        /// </summary>
+        public const int LGManorCampaignName29620 = 1127174738;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-295-Name-297-2-0
+        /// 困难战役59
+        /// </summary>
+        public const int LGManorCampaignName29720 = 1618132416;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-296-Name-298-2-0
+        /// 战役60-1
+        /// </summary>
+        public const int LGManorCampaignName29820 = 526498374;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-297-Name-299-2-0
+        /// 战役60-2
+        /// </summary>
+        public const int LGManorCampaignName29920 = 848749992;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-298-Name-300-2-0
+        /// 战役60-3
+        /// </summary>
+        public const int LGManorCampaignName30020 = 1429941006;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-299-Name-301-2-0
+        /// 战役60-4
+        /// </summary>
+        public const int LGManorCampaignName30120 = 1775022684;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-300-Name-302-2-0
+        /// 困难战役60
+        /// </summary>
+        public const int LGManorCampaignName30220 = 1898080778;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-301-Name-303-2-0
+        /// 战役61-1
+        /// </summary>
+        public const int LGManorCampaignName30320 = 1622437020;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-302-Name-304-2-0
+        /// 战役61-2
+        /// </summary>
+        public const int LGManorCampaignName30420 = 2000703850;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-303-Name-305-2-0
+        /// 战役61-3
+        /// </summary>
+        public const int LGManorCampaignName30520 = 412586768;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-304-Name-306-2-0
+        /// 战役61-4
+        /// </summary>
+        public const int LGManorCampaignName30620 = 2067587458;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-305-Name-307-2-0
+        /// 困难战役61
+        /// </summary>
+        public const int LGManorCampaignName30720 = 392988948;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-306-Name-308-2-0
+        /// 战役62-1
+        /// </summary>
+        public const int LGManorCampaignName30820 = 2085906082;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-307-Name-309-2-0
+        /// 战役62-2
+        /// </summary>
+        public const int LGManorCampaignName30920 = 1016086272;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-308-Name-310-2-0
+        /// 战役62-3
+        /// </summary>
+        public const int LGManorCampaignName31020 = 2023045641;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-309-Name-311-2-0
+        /// 战役62-4
+        /// </summary>
+        public const int LGManorCampaignName31120 = 1854166771;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-310-Name-312-2-0
+        /// 困难战役62
+        /// </summary>
+        public const int LGManorCampaignName31220 = 1624276096;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-311-Name-313-2-0
+        /// 战役63-1
+        /// </summary>
+        public const int LGManorCampaignName31320 = 976612354;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-312-Name-314-2-0
+        /// 战役63-2
+        /// </summary>
+        public const int LGManorCampaignName31420 = 1305015016;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-313-Name-315-2-0
+        /// 战役63-3
+        /// </summary>
+        public const int LGManorCampaignName31520 = 1016252398;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-314-Name-316-2-0
+        /// 战役63-4
+        /// </summary>
+        public const int LGManorCampaignName31620 = 583194712;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-315-Name-317-2-0
+        /// 困难战役63
+        /// </summary>
+        public const int LGManorCampaignName31720 = 1838274322;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-316-Name-318-2-0
+        /// 战役64-1
+        /// </summary>
+        public const int LGManorCampaignName31820 = 560548416;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-317-Name-319-2-0
+        /// 战役64-2
+        /// </summary>
+        public const int LGManorCampaignName31920 = 393253654;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-318-Name-320-2-0
+        /// 战役64-3
+        /// </summary>
+        public const int LGManorCampaignName32020 = 1412739497;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-319-Name-321-2-0
+        /// 战役64-4
+        /// </summary>
+        public const int LGManorCampaignName32120 = 1445058259;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-320-Name-322-2-0
+        /// 困难战役64
+        /// </summary>
+        public const int LGManorCampaignName32220 = 1445544454;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-321-Name-323-2-0
+        /// 战役65-1
+        /// </summary>
+        public const int LGManorCampaignName32320 = 201741904;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-322-Name-324-2-0
+        /// 战役65-2
+        /// </summary>
+        public const int LGManorCampaignName32420 = 305948302;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-323-Name-325-2-0
+        /// 战役65-3
+        /// </summary>
+        public const int LGManorCampaignName32520 = 9365020;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-324-Name-326-2-0
+        /// 战役65-4
+        /// </summary>
+        public const int LGManorCampaignName32620 = 1165520526;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-325-Name-327-2-0
+        /// 困难战役65
+        /// </summary>
+        public const int LGManorCampaignName32720 = 1428853032;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-326-Name-328-2-0
+        /// 战役66-1
+        /// </summary>
+        public const int LGManorCampaignName32820 = 1681837878;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-327-Name-329-2-0
+        /// 战役66-2
+        /// </summary>
+        public const int LGManorCampaignName32920 = 1979033692;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-328-Name-330-2-0
+        /// 战役66-3
+        /// </summary>
+        public const int LGManorCampaignName33020 = 876344453;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-329-Name-331-2-0
+        /// 战役66-4
+        /// </summary>
+        public const int LGManorCampaignName33120 = 1220530663;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-330-Name-332-2-0
+        /// 困难战役66
+        /// </summary>
+        public const int LGManorCampaignName33220 = 855422888;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-331-Name-333-2-0
+        /// 战役67-1
+        /// </summary>
+        public const int LGManorCampaignName33320 = 2074077218;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-332-Name-334-2-0
+        /// 战役67-2
+        /// </summary>
+        public const int LGManorCampaignName33420 = 873343952;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-333-Name-335-2-0
+        /// 战役67-3
+        /// </summary>
+        public const int LGManorCampaignName33520 = 536272350;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-334-Name-336-2-0
+        /// 战役67-4
+        /// </summary>
+        public const int LGManorCampaignName33620 = 1814744976;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-335-Name-337-2-0
+        /// 困难战役67
+        /// </summary>
+        public const int LGManorCampaignName33720 = 1486203314;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-336-Name-338-2-0
+        /// 战役68-1
+        /// </summary>
+        public const int LGManorCampaignName33820 = 486256040;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-337-Name-339-2-0
+        /// 战役68-2
+        /// </summary>
+        public const int LGManorCampaignName33920 = 764715910;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-338-Name-340-2-0
+        /// 战役68-3
+        /// </summary>
+        public const int LGManorCampaignName34020 = 841077853;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-339-Name-341-2-0
+        /// 战役68-4
+        /// </summary>
+        public const int LGManorCampaignName34120 = 738392871;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-340-Name-342-2-0
+        /// 困难战役68
+        /// </summary>
+        public const int LGManorCampaignName34220 = 1694397794;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-341-Name-343-2-0
+        /// 战役69-1
+        /// </summary>
+        public const int LGManorCampaignName34320 = 460977900;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-342-Name-344-2-0
+        /// 战役69-2
+        /// </summary>
+        public const int LGManorCampaignName34420 = 1746075330;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-343-Name-345-2-0
+        /// 战役69-3
+        /// </summary>
+        public const int LGManorCampaignName34520 = 1607803088;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-344-Name-346-2-0
+        /// 战役69-4
+        /// </summary>
+        public const int LGManorCampaignName34620 = 2146556746;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-345-Name-347-2-0
+        /// 困难战役69
+        /// </summary>
+        public const int LGManorCampaignName34720 = 1345281444;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-346-Name-348-2-0
+        /// 战役70-1
+        /// </summary>
+        public const int LGManorCampaignName34820 = 938565498;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-347-Name-349-2-0
+        /// 战役70-2
+        /// </summary>
+        public const int LGManorCampaignName34920 = 1631480160;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-348-Name-350-2-0
+        /// 战役70-3
+        /// </summary>
+        public const int LGManorCampaignName35020 = 1796724193;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-349-Name-351-2-0
+        /// 战役70-4
+        /// </summary>
+        public const int LGManorCampaignName35120 = 2031887747;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-350-Name-352-2-0
+        /// 困难战役70
+        /// </summary>
+        public const int LGManorCampaignName35220 = 1562830072;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-351-Name-353-2-0
+        /// 战役71-1
+        /// </summary>
+        public const int LGManorCampaignName35320 = 56427234;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-352-Name-354-2-0
+        /// 战役71-2
+        /// </summary>
+        public const int LGManorCampaignName35420 = 478444528;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-353-Name-355-2-0
+        /// 战役71-3
+        /// </summary>
+        public const int LGManorCampaignName35520 = 369781198;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-354-Name-356-2-0
+        /// 战役71-4
+        /// </summary>
+        public const int LGManorCampaignName35620 = 721160272;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-355-Name-357-2-0
+        /// 困难战役71
+        /// </summary>
+        public const int LGManorCampaignName35720 = 646405218;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-356-Name-358-2-0
+        /// 战役72-1
+        /// </summary>
+        public const int LGManorCampaignName35820 = 1567040888;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-357-Name-359-2-0
+        /// 战役72-2
+        /// </summary>
+        public const int LGManorCampaignName35920 = 666850342;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-358-Name-360-2-0
+        /// 战役72-3
+        /// </summary>
+        public const int LGManorCampaignName36020 = 243860305;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-359-Name-361-2-0
+        /// 战役72-4
+        /// </summary>
+        public const int LGManorCampaignName36120 = 533458339;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-360-Name-362-2-0
+        /// 困难战役72
+        /// </summary>
+        public const int LGManorCampaignName36220 = 1514696710;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-361-Name-363-2-0
+        /// 战役73-1
+        /// </summary>
+        public const int LGManorCampaignName36320 = 615446632;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-362-Name-364-2-0
+        /// 战役73-2
+        /// </summary>
+        public const int LGManorCampaignName36420 = 785377102;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-363-Name-365-2-0
+        /// 战役73-3
+        /// </summary>
+        public const int LGManorCampaignName36520 = 1509336708;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-364-Name-366-2-0
+        /// 战役73-4
+        /// </summary>
+        public const int LGManorCampaignName36620 = 877146558;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-365-Name-367-2-0
+        /// 困难战役73
+        /// </summary>
+        public const int LGManorCampaignName36720 = 998653888;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-366-Name-368-2-0
+        /// 战役74-1
+        /// </summary>
+        public const int LGManorCampaignName36820 = 1610387750;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-367-Name-369-2-0
+        /// 战役74-2
+        /// </summary>
+        public const int LGManorCampaignName36920 = 1921585908;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-368-Name-370-2-0
+        /// 战役74-3
+        /// </summary>
+        public const int LGManorCampaignName37020 = 1734480149;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-369-Name-371-2-0
+        /// 战役74-4
+        /// </summary>
+        public const int LGManorCampaignName37120 = 1998314127;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-370-Name-372-2-0
+        /// 困难战役74
+        /// </summary>
+        public const int LGManorCampaignName37220 = 327598288;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-371-Name-373-2-0
+        /// 战役75-1
+        /// </summary>
+        public const int LGManorCampaignName37320 = 96051746;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-372-Name-374-2-0
+        /// 战役75-2
+        /// </summary>
+        public const int LGManorCampaignName37420 = 1416150824;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-373-Name-375-2-0
+        /// 战役75-3
+        /// </summary>
+        public const int LGManorCampaignName37520 = 1248887774;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-374-Name-376-2-0
+        /// 战役75-4
+        /// </summary>
+        public const int LGManorCampaignName37620 = 782361944;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-375-Name-377-2-0
+        /// 困难战役75
+        /// </summary>
+        public const int LGManorCampaignName37720 = 653173090;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-376-Name-378-2-0
+        /// 战役76-1
+        /// </summary>
+        public const int LGManorCampaignName37820 = 1462528560;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-377-Name-379-2-0
+        /// 战役76-2
+        /// </summary>
+        public const int LGManorCampaignName37920 = 555547830;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-378-Name-380-2-0
+        /// 战役76-3
+        /// </summary>
+        public const int LGManorCampaignName38020 = 970856317;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-379-Name-381-2-0
+        /// 战役76-4
+        /// </summary>
+        public const int LGManorCampaignName38120 = 725022511;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-380-Name-382-2-0
+        /// 困难战役76
+        /// </summary>
+        public const int LGManorCampaignName38220 = 1781844778;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-381-Name-383-2-0
+        /// 战役77-1
+        /// </summary>
+        public const int LGManorCampaignName38320 = 771977996;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-382-Name-384-2-0
+        /// 战役77-2
+        /// </summary>
+        public const int LGManorCampaignName38420 = 2017112218;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-383-Name-385-2-0
+        /// 战役77-3
+        /// </summary>
+        public const int LGManorCampaignName38520 = 1747504960;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-384-Name-386-2-0
+        /// 战役77-4
+        /// </summary>
+        public const int LGManorCampaignName38620 = 483505330;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-385-Name-387-2-0
+        /// 困难战役77
+        /// </summary>
+        public const int LGManorCampaignName38720 = 546994692;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-386-Name-388-2-0
+        /// 战役78-1
+        /// </summary>
+        public const int LGManorCampaignName38820 = 1666605058;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-387-Name-389-2-0
+        /// 战役78-2
+        /// </summary>
+        public const int LGManorCampaignName38920 = 957534768;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-388-Name-390-2-0
+        /// 战役78-3
+        /// </summary>
+        public const int LGManorCampaignName39020 = 930470345;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-389-Name-391-2-0
+        /// 战役78-4
+        /// </summary>
+        public const int LGManorCampaignName39120 = 1479860259;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-390-Name-392-2-0
+        /// 困难战役78
+        /// </summary>
+        public const int LGManorCampaignName39220 = 991006912;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-391-Name-393-2-0
+        /// 战役79-1
+        /// </summary>
+        public const int LGManorCampaignName39320 = 242334098;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-392-Name-394-2-0
+        /// 战役79-2
+        /// </summary>
+        public const int LGManorCampaignName39420 = 796843432;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-393-Name-395-2-0
+        /// 战役79-3
+        /// </summary>
+        public const int LGManorCampaignName39520 = 381169646;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-394-Name-396-2-0
+        /// 战役79-4
+        /// </summary>
+        public const int LGManorCampaignName39620 = 1676318104;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-395-Name-397-2-0
+        /// 困难战役79
+        /// </summary>
+        public const int LGManorCampaignName39720 = 805338002;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-396-Name-398-2-0
+        /// 战役80-1
+        /// </summary>
+        public const int LGManorCampaignName39820 = 1065194304;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-397-Name-399-2-0
+        /// 战役80-2
+        /// </summary>
+        public const int LGManorCampaignName39920 = 419093926;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-398-Name-400-2-0
+        /// 战役80-3
+        /// </summary>
+        public const int LGManorCampaignName40020 = 141106634;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-399-Name-401-2-0
+        /// 战役80-4
+        /// </summary>
+        public const int LGManorCampaignName40120 = 1110139192;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-400-Name-402-2-0
+        /// 困难战役80
+        /// </summary>
+        public const int LGManorCampaignName40220 = 425771868;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-401-Name-403-2-0
+        /// 战役81-1
+        /// </summary>
+        public const int LGManorCampaignName40320 = 65798342;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-402-Name-404-2-0
+        /// 战役81-2
+        /// </summary>
+        public const int LGManorCampaignName40420 = 1092917488;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-403-Name-405-2-0
+        /// 战役81-3
+        /// </summary>
+        public const int LGManorCampaignName40520 = 236912174;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-404-Name-406-2-0
+        /// 战役81-4
+        /// </summary>
+        public const int LGManorCampaignName40620 = 1885840052;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-405-Name-407-2-0
+        /// 困难战役81
+        /// </summary>
+        public const int LGManorCampaignName40720 = 101687030;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-406-Name-408-2-0
+        /// 战役82-1
+        /// </summary>
+        public const int LGManorCampaignName40820 = 1051833408;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-407-Name-409-2-0
+        /// 战役82-2
+        /// </summary>
+        public const int LGManorCampaignName40920 = 1820067742;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-408-Name-410-2-0
+        /// 战役82-3
+        /// </summary>
+        public const int LGManorCampaignName41020 = 1915507759;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-409-Name-411-2-0
+        /// 战役82-4
+        /// </summary>
+        public const int LGManorCampaignName41120 = 1670426441;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-410-Name-412-2-0
+        /// 困难战役82
+        /// </summary>
+        public const int LGManorCampaignName41220 = 1681488546;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-411-Name-413-2-0
+        /// 战役83-1
+        /// </summary>
+        public const int LGManorCampaignName41320 = 199231004;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-412-Name-414-2-0
+        /// 战役83-2
+        /// </summary>
+        public const int LGManorCampaignName41420 = 24572686;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-413-Name-415-2-0
+        /// 战役83-3
+        /// </summary>
+        public const int LGManorCampaignName41520 = 2084016716;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-414-Name-416-2-0
+        /// 战役83-4
+        /// </summary>
+        public const int LGManorCampaignName41620 = 135497922;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-415-Name-417-2-0
+        /// 困难战役83
+        /// </summary>
+        public const int LGManorCampaignName41720 = 1257687388;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-416-Name-418-2-0
+        /// 战役84-1
+        /// </summary>
+        public const int LGManorCampaignName41820 = 1128963638;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-417-Name-419-2-0
+        /// 战役84-2
+        /// </summary>
+        public const int LGManorCampaignName41920 = 1563308;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-418-Name-420-2-0
+        /// 战役84-3
+        /// </summary>
+        public const int LGManorCampaignName42020 = 1142469355;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-419-Name-421-2-0
+        /// 战役84-4
+        /// </summary>
+        public const int LGManorCampaignName42120 = 1655224229;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-420-Name-422-2-0
+        /// 困难战役84
+        /// </summary>
+        public const int LGManorCampaignName42220 = 1099984016;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-421-Name-423-2-0
+        /// 战役85-1
+        /// </summary>
+        public const int LGManorCampaignName42320 = 1244020578;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-422-Name-424-2-0
+        /// 战役85-2
+        /// </summary>
+        public const int LGManorCampaignName42420 = 1318403476;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-423-Name-425-2-0
+        /// 战役85-3
+        /// </summary>
+        public const int LGManorCampaignName42520 = 336220394;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-424-Name-426-2-0
+        /// 战役85-4
+        /// </summary>
+        public const int LGManorCampaignName42620 = 32972944;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-425-Name-427-2-0
+        /// 困难战役85
+        /// </summary>
+        public const int LGManorCampaignName42720 = 210770026;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-426-Name-428-2-0
+        /// 战役86-1
+        /// </summary>
+        public const int LGManorCampaignName42820 = 1597182108;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-427-Name-429-2-0
+        /// 战役86-2
+        /// </summary>
+        public const int LGManorCampaignName42920 = 1799419042;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-428-Name-430-2-0
+        /// 战役86-3
+        /// </summary>
+        public const int LGManorCampaignName43020 = 963492659;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-429-Name-431-2-0
+        /// 战役86-4
+        /// </summary>
+        public const int LGManorCampaignName43120 = 745810517;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-430-Name-432-2-0
+        /// 困难战役86
+        /// </summary>
+        public const int LGManorCampaignName43220 = 1974619594;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-431-Name-433-2-0
+        /// 战役87-1
+        /// </summary>
+        public const int LGManorCampaignName43320 = 1753743916;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-432-Name-434-2-0
+        /// 战役87-2
+        /// </summary>
+        public const int LGManorCampaignName43420 = 2139466702;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-433-Name-435-2-0
+        /// 战役87-3
+        /// </summary>
+        public const int LGManorCampaignName43520 = 385988868;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-434-Name-436-2-0
+        /// 战役87-4
+        /// </summary>
+        public const int LGManorCampaignName43620 = 663158722;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-435-Name-437-2-0
+        /// 困难战役87
+        /// </summary>
+        public const int LGManorCampaignName43720 = 596177412;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-436-Name-438-2-0
+        /// 战役88-1
+        /// </summary>
+        public const int LGManorCampaignName43820 = 1702512990;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-437-Name-439-2-0
+        /// 战役88-2
+        /// </summary>
+        public const int LGManorCampaignName43920 = 155050204;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-438-Name-440-2-0
+        /// 战役88-3
+        /// </summary>
+        public const int LGManorCampaignName44020 = 901178543;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-439-Name-441-2-0
+        /// 战役88-4
+        /// </summary>
+        public const int LGManorCampaignName44120 = 1587182553;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-440-Name-442-2-0
+        /// 困难战役88
+        /// </summary>
+        public const int LGManorCampaignName44220 = 1115595780;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-441-Name-443-2-0
+        /// 战役89-1
+        /// </summary>
+        public const int LGManorCampaignName44320 = 474103062;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-442-Name-444-2-0
+        /// 战役89-2
+        /// </summary>
+        public const int LGManorCampaignName44420 = 801944688;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-443-Name-445-2-0
+        /// 战役89-3
+        /// </summary>
+        public const int LGManorCampaignName44520 = 1296416166;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-444-Name-446-2-0
+        /// 战役89-4
+        /// </summary>
+        public const int LGManorCampaignName44620 = 484471932;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-445-Name-447-2-0
+        /// 困难战役89
+        /// </summary>
+        public const int LGManorCampaignName44720 = 1423080278;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-446-Name-448-2-0
+        /// 战役90-1
+        /// </summary>
+        public const int LGManorCampaignName44820 = 1067135888;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-447-Name-449-2-0
+        /// 战役90-2
+        /// </summary>
+        public const int LGManorCampaignName44920 = 352885094;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-448-Name-450-2-0
+        /// 战役90-3
+        /// </summary>
+        public const int LGManorCampaignName45020 = 584857607;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-449-Name-451-2-0
+        /// 战役90-4
+        /// </summary>
+        public const int LGManorCampaignName45120 = 60702473;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-450-Name-452-2-0
+        /// 困难战役90
+        /// </summary>
+        public const int LGManorCampaignName45220 = 1229471394;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-451-Name-453-2-0
+        /// 战役91-1
+        /// </summary>
+        public const int LGManorCampaignName45320 = 342863060;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-452-Name-454-2-0
+        /// 战役91-2
+        /// </summary>
+        public const int LGManorCampaignName45420 = 209523766;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-453-Name-455-2-0
+        /// 战役91-3
+        /// </summary>
+        public const int LGManorCampaignName45520 = 1107025148;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-454-Name-456-2-0
+        /// 战役91-4
+        /// </summary>
+        public const int LGManorCampaignName45620 = 1721285346;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-455-Name-457-2-0
+        /// 困难战役91
+        /// </summary>
+        public const int LGManorCampaignName45720 = 1627887268;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-456-Name-458-2-0
+        /// 战役92-1
+        /// </summary>
+        public const int LGManorCampaignName45820 = 370331806;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-457-Name-459-2-0
+        /// 战役92-2
+        /// </summary>
+        public const int LGManorCampaignName45920 = 950638108;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-458-Name-460-2-0
+        /// 战役92-3
+        /// </summary>
+        public const int LGManorCampaignName46020 = 1840064203;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-459-Name-461-2-0
+        /// 战役92-4
+        /// </summary>
+        public const int LGManorCampaignName46120 = 1580472221;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-460-Name-462-2-0
+        /// 困难战役92
+        /// </summary>
+        public const int LGManorCampaignName46220 = 1222697680;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-461-Name-463-2-0
+        /// 战役93-1
+        /// </summary>
+        public const int LGManorCampaignName46320 = 1386993210;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-462-Name-464-2-0
+        /// 战役93-2
+        /// </summary>
+        public const int LGManorCampaignName46420 = 1773061116;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-463-Name-465-2-0
+        /// 战役93-3
+        /// </summary>
+        public const int LGManorCampaignName46520 = 1421516890;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-464-Name-466-2-0
+        /// 战役93-4
+        /// </summary>
+        public const int LGManorCampaignName46620 = 1131485280;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-465-Name-467-2-0
+        /// 困难战役93
+        /// </summary>
+        public const int LGManorCampaignName46720 = 1358134946;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-466-Name-468-2-0
+        /// 战役94-1
+        /// </summary>
+        public const int LGManorCampaignName46820 = 38673172;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-467-Name-469-2-0
+        /// 战役94-2
+        /// </summary>
+        public const int LGManorCampaignName46920 = 1465196514;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-468-Name-470-2-0
+        /// 战役94-3
+        /// </summary>
+        public const int LGManorCampaignName47020 = 1496155107;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-469-Name-471-2-0
+        /// 战役94-4
+        /// </summary>
+        public const int LGManorCampaignName47120 = 705693053;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-470-Name-472-2-0
+        /// 困难战役94
+        /// </summary>
+        public const int LGManorCampaignName47220 = 2099797690;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-471-Name-473-2-0
+        /// 战役95-1
+        /// </summary>
+        public const int LGManorCampaignName47320 = 175879924;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-472-Name-474-2-0
+        /// 战役95-2
+        /// </summary>
+        public const int LGManorCampaignName47420 = 2101848326;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-473-Name-475-2-0
+        /// 战役95-3
+        /// </summary>
+        public const int LGManorCampaignName47520 = 1870716164;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-474-Name-476-2-0
+        /// 战役95-4
+        /// </summary>
+        public const int LGManorCampaignName47620 = 73701762;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-475-Name-477-2-0
+        /// 困难战役95
+        /// </summary>
+        public const int LGManorCampaignName47720 = 1878930668;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-476-Name-478-2-0
+        /// 战役96-1
+        /// </summary>
+        public const int LGManorCampaignName47820 = 37938534;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-477-Name-479-2-0
+        /// 战役96-2
+        /// </summary>
+        public const int LGManorCampaignName47920 = 644236076;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-478-Name-480-2-0
+        /// 战役96-3
+        /// </summary>
+        public const int LGManorCampaignName48020 = 105476855;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-479-Name-481-2-0
+        /// 战役96-4
+        /// </summary>
+        public const int LGManorCampaignName48120 = 344674009;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-480-Name-482-2-0
+        /// 困难战役96
+        /// </summary>
+        public const int LGManorCampaignName48220 = 1472022300;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-481-Name-483-2-0
+        /// 战役97-1
+        /// </summary>
+        public const int LGManorCampaignName48320 = 1452711510;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-482-Name-484-2-0
+        /// 战役97-2
+        /// </summary>
+        public const int LGManorCampaignName48420 = 566890528;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-483-Name-485-2-0
+        /// 战役97-3
+        /// </summary>
+        public const int LGManorCampaignName48520 = 1968129582;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-484-Name-486-2-0
+        /// 战役97-4
+        /// </summary>
+        public const int LGManorCampaignName48620 = 1907198580;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-485-Name-487-2-0
+        /// 困难战役97
+        /// </summary>
+        public const int LGManorCampaignName48720 = 141589878;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-486-Name-488-2-0
+        /// 战役98-1
+        /// </summary>
+        public const int LGManorCampaignName48820 = 21489216;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-487-Name-489-2-0
+        /// 战役98-2
+        /// </summary>
+        public const int LGManorCampaignName48920 = 1294216382;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-488-Name-490-2-0
+        /// 战役98-3
+        /// </summary>
+        public const int LGManorCampaignName49020 = 136665647;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-489-Name-491-2-0
+        /// 战役98-4
+        /// </summary>
+        public const int LGManorCampaignName49120 = 1237869177;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-490-Name-492-2-0
+        /// 困难战役98
+        /// </summary>
+        public const int LGManorCampaignName49220 = 1925222578;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-491-Name-493-2-0
+        /// 战役99-1
+        /// </summary>
+        public const int LGManorCampaignName49320 = 1263262988;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-492-Name-494-2-0
+        /// 战役99-2
+        /// </summary>
+        public const int LGManorCampaignName49420 = 578269118;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-493-Name-495-2-0
+        /// 战役99-3
+        /// </summary>
+        public const int LGManorCampaignName49520 = 102511228;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-494-Name-496-2-0
+        /// 战役99-4
+        /// </summary>
+        public const int LGManorCampaignName49620 = 1851648754;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-495-Name-497-2-0
+        /// 困难战役99
+        /// </summary>
+        public const int LGManorCampaignName49720 = 1826008412;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-496-Name-498-2-0
+        /// 战役100-1
+        /// </summary>
+        public const int LGManorCampaignName49820 = 165632406;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-497-Name-499-2-0
+        /// 战役100-2
+        /// </summary>
+        public const int LGManorCampaignName49920 = 945190236;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-498-Name-500-2-0
+        /// 战役100-3
+        /// </summary>
+        public const int LGManorCampaignName50020 = 930079510;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-499-Name-501-2-0
+        /// 战役100-4
+        /// </summary>
+        public const int LGManorCampaignName50120 = 1258467816;
+        /// <summary>
+        /// LG-ManorCampaignConfig-ManorCampaign-500-Name-502-2-0
+        /// 困难战役100
+        /// </summary>
+        public const int LGManorCampaignName50220 = 1649510662;
+        /// <summary>
+        /// LG-ManorCampaignItemConfig-ManorCampaignItem-70069-Name-6-1-0
+        /// 秘境卷轴
+        /// </summary>
+        public const int LGManorCampaignItemName610 = 1420801405;
+        /// <summary>
+        /// LG-ManorCampaignItemConfig-ManorCampaignItem-83023-Name-7-1-0
+        /// 战力卡
+        /// </summary>
+        public const int LGManorCampaignItemName710 = 837869530;
+        /// <summary>
+        /// LG-ManorCampaignItemConfig-ManorCampaignItem-83027-Name-8-1-0
+        /// 宣战卡
+        /// </summary>
+        public const int LGManorCampaignItemName810 = 1621207047;
+        /// <summary>
+        /// LG-ManorCampaignItemConfig-ManorCampaignItem-83030-Name-9-1-0
+        /// 刷新券
+        /// </summary>
+        public const int LGManorCampaignItemName910 = 444977820;
+        /// <summary>
+        /// LG-ManorCampaignAttributeConfig-ManorCampaignAttribute-200004-Name-3-2-0
+        /// 自己领地中的佣兵总战力+
+        /// </summary>
+        public const int LGManorCampaignAttributeName320 = 910769291;
+        /// <summary>
+        /// LG-ManorCampaignAttributeConfig-ManorCampaignAttribute-200006-Name-4-2-0
+        /// 他人领地中的佣兵总战力+
+        /// </summary>
+        public const int LGManorCampaignAttributeName420 = 1805584972;
+        /// <summary>
+        /// LG-ManorCampaignAttributeConfig-ManorCampaignAttribute-200016-Name-5-2-0
+        /// 佣兵出战战力+
+        /// </summary>
+        public const int LGManorCampaignAttributeName520 = 96887772;
+        /// <summary>
+        /// LG-ManorCampaignAttributeConfig-ManorCampaignAttribute-200017-Name-6-2-0
+        /// 佣兵助战战力+
+        /// </summary>
+        public const int LGManorCampaignAttributeName620 = 368555784;
         /// <summary>
         /// LG-MysticRealmMainConfig-MysticRealmMain-1-Name-3-1-0
         /// 难度1
@@ -30533,20 +33148,10 @@ namespace Config
         /// </summary>
         public const int LGMysticRealmItemName510 = 1949473664;
         /// <summary>
-        /// LG-MysticRealmItemConfig-MysticRealmItem-70069-Name-6-1-0
-        /// 秘境卷轴
-        /// </summary>
-        public const int LGMysticRealmItemName610 = 2092405309;
-        /// <summary>
         /// LG-MysticRealmItemConfig-MysticRealmItem-70070-Name-7-1-0
         /// 秘境行动力
         /// </summary>
         public const int LGMysticRealmItemName710 = 826437508;
-        /// <summary>
-        /// LG-MysticRealmItemConfig-MysticRealmItem-83023-Name-8-1-0
-        /// 战力卡
-        /// </summary>
-        public const int LGMysticRealmItemName810 = 1213681355;
         /// <summary>
         /// LG-MysticRealmItemConfig-MysticRealmItem-83024-Name-9-1-0
         /// 踢飞卡

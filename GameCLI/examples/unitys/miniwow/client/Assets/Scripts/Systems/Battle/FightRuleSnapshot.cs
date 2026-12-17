@@ -251,7 +251,8 @@ internal sealed class FightRuleSnapshot
             FreezeMechanics();
 
         // Arena mirrors can have different stars. Each instance carries its own learned set.
-        if (mode == FightMode.Arena || mode == FightMode.Tower || modelSkills.Count == 0)
+        if (mode == FightMode.Arena || mode == FightMode.Tower || mode == FightMode.ManorCampaign
+            || modelSkills.Count == 0)
             return;
 
         foreach (var hero in attributes.Values)

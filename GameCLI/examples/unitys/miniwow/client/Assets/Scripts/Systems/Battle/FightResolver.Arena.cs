@@ -226,8 +226,24 @@ public static partial class FightResolver
         foreach (char value in attempt)
             stream = unchecked((stream ^ value) * 16777619u);
 
+        ResolveEncounter(allies, enemies, lane, encounter, inputs, 0, limit, ref stream);
+        ClearMechanics(allies, enemies, encounter.rounds.Last(), lane, encounter.waveId, inputs, ref stream);
+    }
+
+    /// <summary>Run one opponent formation within the owner's total round budget.</summary>
+    /// <param name="allies">Living state carried between encounters.</param>
+    /// <param name="enemies">Current opponents only.</param>
+    /// <param name="lane">Owning team.</param>
+    /// <param name="encounter">Destination for ordered rounds and effects.</param>
+    /// <param name="inputs">Confirmed skills and modifiers.</param>
+    /// <param name="spent">Number of rounds completed by previous waves.</param>
+    /// <param name="limit">Maximum rounds for this team.</param>
+    /// <param name="stream">Random stream owned by this attempt.</param>
+    private static void ResolveEncounter(Combatant[] allies, Combatant[] enemies, FightLane lane,
+        FightEncounter encounter, FightRuleSnapshot inputs, int spent, int limit, ref uint stream)
+    {
         int wave = encounter.waveId;
-        for (int index = 0; index < limit && allies.Any(actor => actor.health > 0)
+        for (int index = spent; index < limit && allies.Any(actor => actor.health > 0)
             && enemies.Any(actor => actor.health > 0); index++)
         {
             var round = new FightRound { number = index + 1 };
@@ -242,7 +258,5 @@ public static partial class FightResolver
                     TakeTurn(actor, own, other, round, lane, wave, 1, inputs, false, ref stream);
             }
         }
-
-        ClearMechanics(allies, enemies, encounter.rounds.Last(), lane, wave, inputs, ref stream);
     }
 }

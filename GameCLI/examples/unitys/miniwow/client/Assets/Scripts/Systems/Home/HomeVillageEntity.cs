@@ -291,7 +291,8 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
             MemberSerialization memberSerialization)
         {
             var property = base.CreateProperty(member, memberSerialization);
-            if (member.DeclaringType == typeof(ArenaRecord) && member.Name == "archive")
+            if ((member.DeclaringType == typeof(ArenaRecord) || member.DeclaringType == typeof(CampaignRecord))
+                && member.Name == "archive")
                 property.Ignored = archives == null;
 
             if (member.DeclaringType == typeof(HomeVillageSave) && member.Name == nameof(HomeVillageSave.lastFight)
@@ -1676,6 +1677,9 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     {
         var next = CaptureActivity();
         next.lastFight = state.lastFight;
+        for (int i = 0; i < next.campaign.records.Count; i++)
+            next.campaign.records[i].RetainArchive(state.campaign.records[i]);
+
         if (next.arena != null)
         {
             for (int i = 0; i < next.arena.records.Count; i++)

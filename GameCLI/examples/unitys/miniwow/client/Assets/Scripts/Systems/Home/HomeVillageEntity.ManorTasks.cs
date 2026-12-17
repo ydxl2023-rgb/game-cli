@@ -19,6 +19,10 @@ public sealed partial class HomeVillageEntity
         if (task.TaskConditionType == ETaskConditionType.UpBlessTotalTimes)
             return manor.auraLevel;
 
+        if (task.TaskConditionType == ETaskConditionType.CampaignCompleteStage
+            && task.TaskConditionShape == ETaskConditionShape.OneParamCondition)
+            return state.campaign.victories.ContainsKey(task.Param1) ? 1 : 0;
+
         if (task.TaskConditionType == ETaskConditionType.MysticRealmCompleteStage
             && task.TaskConditionShape == ETaskConditionShape.OneParamCondition)
             return state.mysticRealm.completed.TryGetValue(task.Param1, out int level) ? level : 0;

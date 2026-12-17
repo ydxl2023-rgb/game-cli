@@ -151,6 +151,15 @@ public sealed class ManorSave
 /// <summary>Detached projection at a specific clock instant.</summary>
 public sealed class ManorView
 {
+    /// <summary>Current campaign destination.</summary>
+    public int campaignId { get; set; }
+
+    /// <summary>Whether a cleared stage has an unclaimed grant.</summary>
+    public bool campaignReward { get; set; }
+
+    /// <summary>Whether the current level prerequisite is satisfied.</summary>
+    public bool bossCleared { get; set; }
+
     /// <summary>Number of population purchases made to date.</summary>
     public int purchased
     { get; set; }

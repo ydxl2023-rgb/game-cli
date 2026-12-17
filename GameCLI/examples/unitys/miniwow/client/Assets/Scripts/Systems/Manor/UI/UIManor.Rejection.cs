@@ -33,7 +33,7 @@ public sealed partial class UIManor
             if (Count(level.NeedItem2ID) < level.NeedAmount2)
                 return MissingMaterial(level.NeedItem2ID, level.NeedItem2ID);
 
-            if (level.BossLevelLimit > 0)
+            if (level.BossLevelLimit > 0 && !state.bossCleared)
                 return Format(Excel.TEXT_MANOR_BOSS, level.BossLevelLimit);
 
             if (next.SuperCard != level.SuperCard && Count(level.SuperCard) > 0)

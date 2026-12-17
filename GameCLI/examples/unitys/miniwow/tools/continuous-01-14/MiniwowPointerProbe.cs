@@ -488,6 +488,8 @@ public sealed class MiniwowPointerProbe
     {
         switch (model)
         {
+            case VMManorCampaignStage campaign: return campaign.stageId;
+            case VMArenaHero hero: return hero.heroId;
             case VMShopOffer offer: return offer.offerId;
             case VMMarketOffer market: return market.offerId;
             case VMHomeEntry entry: return entry.entryId;

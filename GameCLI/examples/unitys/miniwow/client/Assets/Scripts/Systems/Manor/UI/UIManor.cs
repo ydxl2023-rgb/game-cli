@@ -8,6 +8,11 @@ using UnityEngine;
 using UnityEngine.UI;
 using Excel = Config.Excel;
 
+/// <summary>Open the local captain's campaign list.</summary>
+public sealed class ReqManorCampaignOpen : UIRequestEvent
+{
+}
+
 /// <summary>Request the manor Close action.</summary>
 public sealed class ReqManorClose : UIRequestEvent
 {
@@ -212,6 +217,18 @@ public sealed partial class UIManor : UIWidget<VMManor>
     /// <summary>Hunt entry at the original right-hand function list position.</summary>
     [SerializeField]
     private Button mysticButton;
+
+    /// <summary>Stage entry projected from WarPoint.</summary>
+    [SerializeField]
+    private Button campaignButton;
+
+    /// <summary>Current stage on the territory scene.</summary>
+    [SerializeField]
+    private Text campaignTitle;
+
+    /// <summary>Unclaimed stage rewards.</summary>
+    [SerializeField]
+    private GameObject campaignBadge;
 
     /// <summary>Stable source positions.</summary>
     [SerializeField]
@@ -422,6 +439,7 @@ public sealed partial class UIManor : UIWidget<VMManor>
         ResetManorEffects();
         state = null;
         selection.Clear();
+        campaignButton.onClick.RemoveListener(OnCampaignClick);
         mysticButton.onClick.RemoveListener(OnMysticClick);
         foreach (var button in dismiss.Concat(actions).Concat(locations).Concat(recalls).Concat(fatigueButtons))
             button.onClick.RemoveAllListeners();
@@ -443,6 +461,8 @@ public sealed partial class UIManor : UIWidget<VMManor>
         bool changed = state == null || view.revision != state.revision;
         PrepareManorEffects(view);
         state = view;
+        campaignTitle.text = UIManorCampaignStage.Localize(Excel.manorCampaignConfig[view.campaignId].Name);
+        campaignBadge.SetActive(view.campaignReward);
         received = Time.unscaledTimeAsDouble;
         if (changed)
         {
@@ -574,10 +594,17 @@ public sealed partial class UIManor : UIWidget<VMManor>
         actions[21].onClick.AddListener(() => Submit(ManorCommand.BuyPopulation));
         actions[22].onClick.AddListener(() => RefreshMode(false));
         actions[23].onClick.AddListener(() => RefreshMode(true));
+        campaignButton.onClick.AddListener(OnCampaignClick);
         mysticButton.onClick.AddListener(OnMysticClick);
         notice.gameObject.SetActive(false);
 
         return Show(Page.Main);
+    }
+
+    /// <summary>Pass the territory button through the shared request sender.</summary>
+    private void OnCampaignClick()
+    {
+        Send(new ReqManorCampaignOpen());
     }
 
     /// <summary>Open the realm entrance without starting or charging for a run.</summary>

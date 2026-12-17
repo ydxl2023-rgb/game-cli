@@ -1,0 +1,18 @@
+﻿chapter,position,task,description,condition,shape,p1,p2,p3,target,guideChain,rewards
+27,3,62703,累计招募次数,TotalHeroRecruitmentCount,EmptyCondition,0,0,0,27,1000003,70001x10
+27,4,62704,通关月影湖1.雾沼入口,PassedBattleId,OneParamCondition,103001,0,0,1,1004097 1004098 1004099 1004100,70001x10000
+27,5,62705,升级铁匠铺到7级,BuildingUpLevelTo,OneParamCondition,60002,0,0,7,1023001 1023002,70001x10000
+27,6,62706,升级裁缝铺到7级,BuildingUpLevelTo,OneParamCondition,60016,0,0,7,1023003 1023004,70001x10000
+27,7,62707,升级炼金商店到7级,BuildingUpLevelTo,OneParamCondition,60003,0,0,7,1023005 1023006,70001x10
+27,8,62708,通关月影湖4.荧火浅滩,PassedBattleId,OneParamCondition,103004,0,0,1,1004101 1004102 1004103 1004104,70001x10
+28,1,62801,提升幽暗沼泽探索等级,AreaExploreLevelTo,OneParamCondition,3,0,0,2,1039001 1039002 1039003,83008x1 83009x5
+28,2,62802,完成任意一次副本,AssembleRandomBossTimes,EmptyCondition,0,0,0,1,1040022 1040023 1040024,70001x10
+28,3,62803,使村庄等级达到中级村庄II,GuildLevelTo,EmptyCondition,0,0,0,8,1006001 1006002 1006003,70001x10
+28,4,62804,安排13名英雄入驻村庄,EquipHeroTimes,EmptyCondition,0,0,0,13,1003001 1003002,70001x10
+28,5,62805,装备至少30级武器人数,HeroEquipmentLevel,ThreeParamCondition,3,0,1,2,1000001,70001x10
+28,6,62806,装备至少30级防具人数,HeroEquipmentLevel,ThreeParamCondition,3,0,0,2,1000015,70001x10
+28,7,62807,装备至少30级饰品人数,HeroEquipmentLevel,ThreeParamCondition,3,0,2,2,1000002,70001x10
+28,8,62808,通关月影湖6.沼泽边哨,PassedBattleId,OneParamCondition,103006,0,0,1,1004105 1004106 1004107 1004108,70001x10
+28,9,62809,在领地采集1次资源,ManorGatherResourceTimes,TwoParamCondition,-1,0,0,1,1071001 1071002,70001x10
+28,10,62810,探索领地秘境难度1第1层,MysticRealmCompleteStage,OneParamCondition,1,0,0,1,1059001 1059002 1059003 1059004 1059005 1059006,70001x10
+28,11,62811,挑战领地战役关卡1,CampaignCompleteStage,OneParamCondition,1,0,0,1,1060001 1060002 1060003 1060004 1060005 1060006,70001x10

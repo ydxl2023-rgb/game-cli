@@ -22,7 +22,10 @@ public enum FightMode
     Tower,
 
     /// <summary>Three simultaneous realm lanes with independent exploration settlement.</summary>
-    MysticRealm
+    MysticRealm,
+
+    /// <summary>One manor campaign attempt with a shared kill target across waves.</summary>
+    ManorCampaign
 }
 
 /// <summary>Persistent outcome and ordered HP changes for one local attempt.</summary>
@@ -59,6 +62,14 @@ public sealed class FightReport
     /// <summary>Original room resource frozen for this attempt; absent from legacy reports.</summary>
     [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
     public string roomPath { get; set; }
+
+    /// <summary>Original campaign kill target retained for replay after a balance update.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public int? campaignGoal { get; set; }
+
+    /// <summary>Shared campaign round budget at confirmation.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public int? campaignRounds { get; set; }
 
     /// <summary>Selected stage configuration ID.</summary>
     public int stageId { get; set; }

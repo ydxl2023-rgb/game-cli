@@ -117,6 +117,7 @@ public static partial class FightResolver
 
             var model = inputs.modelSkills[actor.participant.modelId];
             IEnumerable<int> learned = inputs.mode == FightMode.Arena || inputs.mode == FightMode.Tower
+                || inputs.mode == FightMode.ManorCampaign && actor.participant.ownedHeroId > 0
                 ? actor.participant.skillIds : model.SkillIDs;
 
             actor.mechanics = new MechanicsState
@@ -239,7 +240,7 @@ public static partial class FightResolver
             waveId = waveId,
             inputs = inputs,
             enemyDivisor = inputs.mode == FightMode.Hunting || inputs.mode == FightMode.Arena
-                || inputs.mode == FightMode.Tower ? 1
+                || inputs.mode == FightMode.Tower || inputs.mode == FightMode.ManorCampaign ? 1
                 : inputs.waves.Single(wave => wave.ID == waveId).DamageDivisor,
             random = random
         };

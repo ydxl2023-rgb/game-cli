@@ -64,6 +64,13 @@ public sealed class TaskGuideTarget : MonoBehaviour
             enabled = false;
             targetKey = key;
         }
+        else if (isActiveAndEnabled && !string.IsNullOrEmpty(key))
+        {
+            // SyncClick.UnSync removes all listeners on a recycled cell, including this observer.
+            var click = GetComponent<Button>().onClick;
+            click.RemoveListener(OnClicked);
+            click.AddListener(OnClicked);
+        }
 
         Select(!string.IsNullOrEmpty(key));
     }

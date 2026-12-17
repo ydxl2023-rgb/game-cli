@@ -349,6 +349,9 @@ public sealed class BattleLaneView : MonoBehaviour
     /// <summary>Present only on a single-encounter arena camera owned by the duel page.</summary>
     private ArenaBattlePlayback arena;
 
+    /// <summary>Receives campaign round and death updates only during campaign playback.</summary>
+    private ManorCampaignPlayback campaign;
+
     /// <summary>Whether the source exit has reached its route-result notification.</summary>
     private bool outcomeReady;
 
@@ -567,6 +570,8 @@ public sealed class BattleLaneView : MonoBehaviour
         }
         if (arena && (cursor == 0 || actions[cursor - 1].round != action.round))
             arena.BeginRound(action.round);
+        if (campaign && (cursor == 0 || actions[cursor - 1].round != action.round))
+            campaign.BeginRound(action.round);
         if (closed)
             return;
 
@@ -614,6 +619,26 @@ public sealed class BattleLaneView : MonoBehaviour
         arena = owner;
     }
 
+    /// <summary>Mount the stage's exploration scenery behind the same live actor camera.</summary>
+    /// <param name="owner">Observer for this viewing only.</param>
+    /// <param name="background">Native map selected by the original room key.</param>
+    internal void BindCampaign(ManorCampaignPlayback owner, GameObject background)
+    {
+        campaign = owner;
+        rooms.gameObject.SetActive(false);
+        var scenery = Instantiate(background, transform, false);
+        var layers = scenery.GetComponentsInChildren<Renderer>();
+        var bounds = layers[0].bounds;
+        foreach (var layer in layers)
+        {
+            bounds.Encapsulate(layer.bounds);
+            if (layer.sortingOrder == 0)
+                layer.sortingOrder = -100;
+        }
+
+        scenery.transform.position += Vector3.right * (laneCamera.transform.position.x - bounds.center.x);
+    }
+
     /// <summary>Maintains the original arena camera's horizontal field over portrait aspect changes.</summary>
     /// <param name="aspect">Current width divided by height.</param>
     internal void ResizeArena(float aspect)
@@ -651,6 +676,7 @@ public sealed class BattleLaneView : MonoBehaviour
     {
         closed = true;
         arena = null;
+        campaign = null;
         encounterChanged = null;
         outcomeAvailable = null;
         bossHealthChanged = null;
@@ -946,6 +972,24 @@ public sealed class BattleLaneView : MonoBehaviour
                 roomSequence = null;
         });
 
+        if (campaign)
+        {
+            if (cursor < actions.Length || Survived())
+                sequence.AppendInterval(.2f);
+
+            if (cursor < actions.Length)
+                sequence.AppendCallback(() => StartWave(actions[cursor].waveId));
+            else
+            {
+                sequence.AppendInterval(.4f);
+                sequence.AppendCallback(() => outcomeReady = true);
+                sequence.AppendInterval(1f);
+                sequence.AppendCallback(() => finished = true);
+            }
+
+            return;
+        }
+
         if (targetDied)
             sequence.AppendInterval(.5f);
         bool wonEncounter = cursor == actions.Length ? Survived() : alliedHealth.Values.Any(value => value > 0);
@@ -1178,6 +1222,9 @@ public sealed class BattleLaneView : MonoBehaviour
         int number = change.delta + (!impact.kind.HasValue || impact.kind == FightEffectKind.Damage
             ? Mathf.Min(0, change.shieldDelta ?? 0) : 0);
         bool died = change.health == 0 && deadInstances.Add(change.instanceId);
+        if (campaign && died && !allied)
+            campaign.RecordKill();
+
         bool revived = change.health > 0 && deadInstances.Remove(change.instanceId);
         if (revived)
         {
@@ -1514,7 +1561,7 @@ public sealed class BattleLaneView : MonoBehaviour
             modelKeys.Add(participant.instanceId, participant.modelId);
             actors.Add(participant.instanceId, actor);
             maxima.Add(participant.instanceId, MaximumHealth(participant, false));
-            Play(actor, cursor == 0 ? run : BattleLaneAnimationNames.idle, true);
+            Play(actor, cursor == 0 || campaign ? run : BattleLaneAnimationNames.idle, true);
             if (bossInstances.Contains(participant.instanceId))
             {
                 bossHealthChanged?.Invoke(participant.health, MaximumHealth(participant, false), true);
@@ -1528,8 +1575,12 @@ public sealed class BattleLaneView : MonoBehaviour
         if (indicators)
             AttachEnemyHealth();
         encounterChanged?.Invoke(EncounterIndex());
-        PlayAllies(run, true);
-        FadeHeroHealth(0, .3f);
+        if (!campaign || cursor == 0)
+        {
+            PlayAllies(run, true);
+            FadeHeroHealth(0, .3f);
+        }
+
         BeginEntrance(bossBirthLength);
 
         striker = null;
@@ -1562,7 +1613,7 @@ public sealed class BattleLaneView : MonoBehaviour
                 sequence.Join(Root(member.Value).DOLocalMoveX(alliedPositions[member.Key].x, movementDuration)
                     .SetEase(Ease.Linear));
         }
-        else
+        else if (!campaign)
         {
             sequence.Join(rooms.DOLocalMoveX(rooms.localPosition.x - 5f, movementDuration).SetEase(Ease.Linear));
             for (int index = 1; index < parallax.Length; index++)
@@ -1597,7 +1648,7 @@ public sealed class BattleLaneView : MonoBehaviour
             foreach (var bar in enemyBars)
                 if (bar)
                     bar.Fade(1, .3f);
-            if (first)
+            if (first || campaign)
                 foreach (var enemy in enemies)
                     Play(enemy, BattleLaneAnimationNames.idle, true);
         });

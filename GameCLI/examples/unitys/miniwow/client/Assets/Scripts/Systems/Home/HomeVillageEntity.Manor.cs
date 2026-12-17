@@ -92,6 +92,9 @@ public sealed partial class HomeVillageEntity
 
         return new ManorView
         {
+            campaignId = campaignStage,
+            campaignReward = state.campaign.victories.Keys.Any(id => !state.campaign.claimed.Contains(id)),
+            bossCleared = state.campaign.victories.ContainsKey(Excel.manorLevelConfig[land.level].BossLevelLimit),
             purchased = land.purchased,
             trainCosts = land.workers.ToDictionary(w => w.id, ManorTrainingCost),
             nextPowers = land.workers.ToDictionary(w => w.id,
@@ -181,7 +184,8 @@ public sealed partial class HomeVillageEntity
                     return false;
                 break;
             case ManorCommand.Upgrade:
-                if (level.BossLevelLimit > 0 || !Excel.manorLevelConfig.TryGetValue(land.level + 1, out var targetLevel)
+                if (level.BossLevelLimit > 0 && !next.campaign.victories.ContainsKey(level.BossLevelLimit)
+                    || !Excel.manorLevelConfig.TryGetValue(land.level + 1, out var targetLevel)
                     || (targetLevel.SuperCard != level.SuperCard
                         && next.items.TryGetValue(level.SuperCard, out var cards) && cards > 0)
                     || !SpendManor(next, level.NeedItemIDs, level.NeedAmounts)

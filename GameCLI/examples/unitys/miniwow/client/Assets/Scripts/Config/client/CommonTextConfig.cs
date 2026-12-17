@@ -3820,6 +3820,27 @@ namespace Config
         public const int TEXT_MYSTIC_NO_RECORD = 18541046;
         public const int TEXT_MYSTIC_FULL_TEAM = 18541047;
         public const int TEXT_MYSTIC_EMPTY_TEAM = 18541048;
+        public const int TEXT_CAMPAIGN_HELP = 18542001;
+        public const int TEXT_CAMPAIGN_POP = 18542002;
+        public const int TEXT_CAMPAIGN_CURRENT = 18542003;
+        public const int TEXT_CAMPAIGN_TOTAL = 18542004;
+        public const int TEXT_CAMPAIGN_LEAVE = 18542005;
+        public const int TEXT_CAMPAIGN_OFFLINE = 18542006;
+        public const int TEXT_CAMPAIGN_ROUNDS = 18542007;
+        public const int TEXT_CAMPAIGN_KILLS = 18542008;
+        public const int TEXT_CAMPAIGN_TEAM = 18542009;
+        public const int TEXT_CAMPAIGN_REJECT = 18542010;
+        public const int TEXT_CAMPAIGN_NODEPLOY = 18542011;
+        public const int TEXT_CAMPAIGN_EMPTY = 18542012;
+        public const int TEXT_CAMPAIGN_TIMEOUT = 18542013;
+        public const int TEXT_CAMPAIGN_EXPIRED = 18542014;
+        public const int TEXT_CAMPAIGN_INVALID = 18542015;
+        public const int TEXT_CAMPAIGN_LOCKED = 18542016;
+        public const int TEXT_CAMPAIGN_LEVEL = 18542017;
+        public const int TEXT_CAMPAIGN_RECORD = 18542018;
+        public const int TEXT_CAMPAIGN_BONUS = 18542019;
+        public const int TEXT_CAMPAIGN_PERSONAL = 18542020;
+        public const int TEXT_CAMPAIGN_LIMIT = 18542021;
         /// <summary>
         /// config CommonTextConfig table
         /// </summary>

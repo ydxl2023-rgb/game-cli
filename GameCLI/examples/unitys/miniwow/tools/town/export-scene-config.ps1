@@ -35,6 +35,7 @@ Copy-Item -LiteralPath "$root/config/propArena.xlsx" -Destination "$inputDirecto
 Copy-Item -LiteralPath "$root/config/propTower.xlsx" -Destination "$inputDirectory/propTower.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propManor.xlsx" -Destination "$inputDirectory/propManor.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propMysticRealm.xlsx" -Destination "$inputDirectory/propMysticRealm.xlsx" -Force
+Copy-Item -LiteralPath "$root/config/propManorCampaign.xlsx" -Destination "$inputDirectory/propManorCampaign.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propStatue.xlsx" -Destination "$inputDirectory/propStatue.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propRecruit.xlsx" -Destination "$inputDirectory/propRecruit.xlsx" -Force
 Copy-Item -LiteralPath "$root/config/propRecruitResult.xlsx" -Destination "$inputDirectory/propRecruitResult.xlsx" -Force
@@ -97,6 +98,8 @@ if ($LASTEXITCODE -ne 0) { throw 'Statue projection or chapter integration faile
 if ($LASTEXITCODE -ne 0) { throw 'Manor projection failed.' }
 & python -X utf8 "$root/tools/manor-mystic-realm/tables.py" --verify "$outputDirectory"
 if ($LASTEXITCODE -ne 0) { throw 'Mystic realm projection failed.' }
+& python -X utf8 "$root/tools/manor-campaign/tables/prepare_campaign.py" --verify "$outputDirectory"
+if ($LASTEXITCODE -ne 0) { throw 'Manor campaign projection failed.' }
 $table = Get-Content -Raw "$outputDirectory/json/SceneConfig.bytes" | ConvertFrom-Json
 if (!$table.data.'10001'.Path -or !$table.data.'10002'.Path) { throw 'Required scene entries are missing.' }
 if ($HeroRosterOnly -or $HeroRosterWithBattle) {
@@ -129,6 +132,7 @@ foreach ($name in @('TowerSetting', 'TowerFloor', 'TowerHero', 'TowerAttribute',
                      'StatuePart', 'StatueAttribute', 'StatueAttributeLib',
                      'ManorGlobal', 'ManorLevel', 'ManorResource', 'ManorWorker', 'ManorWorkerQuality',
                      'ManorWorkerFetter', 'ManorFunction', 'ManorAura', 'ManorItem',
+                     'ManorCampaignGlobal', 'ManorCampaign', 'ManorCampaignItem', 'ManorCampaignAttribute',
                      'MysticRealmGlobal', 'MysticRealmMain', 'MysticRealmScene', 'MysticRealmFixLayout',
                      'MysticRealmRandomLayout', 'MysticRealmResource', 'MysticRealmChoice', 'MysticRealmWorker',
                      'MysticRealmWorkerPreview', 'MysticRealmItem', 'MysticRealmBattle')) {

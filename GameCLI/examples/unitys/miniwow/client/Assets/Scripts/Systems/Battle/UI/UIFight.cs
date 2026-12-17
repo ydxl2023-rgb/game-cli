@@ -185,6 +185,9 @@ public sealed class UIFight : UIWidget<VMFight>
     /// <returns>Room template bound in the HUD prefab.</returns>
     internal BattleLaneView GetRoom(FightReport report)
     {
+        if (report.mode == FightMode.ManorCampaign)
+            return room;
+
         if (!string.IsNullOrEmpty(report.roomPath))
         {
             int index = System.Array.IndexOf(roomPaths, report.roomPath);

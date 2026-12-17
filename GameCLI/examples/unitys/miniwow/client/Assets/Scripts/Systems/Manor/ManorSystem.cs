@@ -22,6 +22,8 @@ public sealed partial class ManorSystem : RuntimeSystem
         Subscribe<HomeReady>(OnHomeReady);
         Subscribe<HomeSessionClosing>(OnClosing);
         Subscribe<HomeEntryRequested>(OnEntry);
+        Subscribe<ReqManorCampaignOpen>(OnCampaignOpen);
+        Subscribe<ReqManorCampaign>(OnCampaign);
         Subscribe<ReqManorExplore>(OnMysticRealm);
         Subscribe<ReqManorClose>(OnClose);
         Subscribe<ReqManorPreview>(OnPreview);
@@ -69,6 +71,7 @@ public sealed partial class ManorSystem : RuntimeSystem
         {
             var village = home.village;
             long now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+            UpdateCampaign(home, now);
             if (Advance(village, now))
             {
                 NotifyManor(village);
@@ -317,6 +320,7 @@ public sealed partial class ManorSystem : RuntimeSystem
 
         System.Type[] widgets = new System.Type[]
         {
+            typeof(UIManorCampaign),
             typeof(UIManorDungeonDialogs),
             typeof(UIManorDungeonSelectStage),
             typeof(UIManorDungeonMain),

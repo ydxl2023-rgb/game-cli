@@ -139,6 +139,7 @@ public static class VillageTaskObservations
             }
 
             if (task.status == TaskStatus.Active && (condition == ETaskConditionType.ManorHasGatheredResource
+                || condition == ETaskConditionType.CampaignCompleteStage
                 || condition == ETaskConditionType.MysticRealmCompleteStage
                 || condition == ETaskConditionType.ManorGatherResourceTimes
                 || condition == ETaskConditionType.UpBlessTotalTimes))

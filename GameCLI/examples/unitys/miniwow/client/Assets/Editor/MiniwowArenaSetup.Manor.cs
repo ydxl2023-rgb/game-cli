@@ -342,7 +342,17 @@ public static partial class MiniwowArenaSetup
         var reward = ManorPage(safe, "ManorRewardPage");
         var purchase = ManorPage(safe, "CommonCheckBox");
         ManorScene(main);
-        StatueHide(main, "warLevelBtn", "airplaneCom", "holderBtn", "lootBtn", "chatBtn", "visitorList",
+        var war = At(main, "warLevelBtn");
+        war.SetParent(At(main, "sceneCom"), false);
+        war.SetAsLastSibling();
+        war.anchorMin = war.anchorMax = Vector2.one * .5f;
+        war.pivot = Vector2.one * .5f;
+        war.anchoredPosition = Vector2.down * (3.48f - .01f) * 780 / (float)data["orthographicSize"] * unit;
+        StatueHide(war, "n50", "n51");
+        Guide(Add("campaignButton", Click(war)), "Manor/ManorMainPage/warLevelBtn");
+        Add("campaignTitle", Label(war, "title"));
+        Add("campaignBadge", StatueBadge(war, 199, 130));
+        StatueHide(main, "airplaneCom", "holderBtn", "lootBtn", "chatBtn", "visitorList",
             "viewHead", "n0", "n2", "n3", "n4", "n5", "lvCom/n32", "lvCom/n33", "carryBtn/n27");
         ManorPortrait(At(main, "lvCom/head"));
         ManorPortrait(At(dispatch, "defendPlayerCom/head"));
