@@ -17,6 +17,21 @@ public sealed partial class HomeWorld
     /// <summary>Remaining time shown on the next delivery.</summary>
     private int productionSeconds;
 
+    /// <summary>Visit the selected NPC at a completed simulation boundary.</summary>
+    private void UpdateNpcVisit()
+    {
+        var position = logic.position;
+        int selected = presentation.UpdateNpcPrompt(new UnityEngine.Vector2(position.X.Float, position.Z.Float),
+            !menuVisible && departure == null && logic.actor.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero);
+        if (selected != 0)
+        {
+            pendingFacility = 0;
+            StopMove();
+            var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+            OpenProduction(master, selected);
+        }
+    }
+
     /// <summary>Find recipes unlocked through the tutorial.</summary>
     /// <param name="master">Current player roster.</param>
     /// <param name="facilityId">Visited facility.</param>
@@ -42,7 +57,8 @@ public sealed partial class HomeWorld
     {
         productionSite = facilityId;
         productionRevision = -1;
-        presentation.ShowRecipes(Recipes(master, facilityId).ToArray(), OrderRecipe, CloseProduction);
+        presentation.ShowRecipes(Config.Excel.facilityConfig[facilityId], Recipes(master, facilityId).ToArray(),
+            OrderRecipe, CloseProduction);
         UpdateProduction();
 
         return true;
@@ -87,7 +103,8 @@ public sealed partial class HomeWorld
         if (productionSite == 0)
             return;
 
-        if (!IsNearFacility(Config.Excel.facilityConfig[productionSite])
+        var facility = Config.Excel.facilityConfig[productionSite];
+        if (!IsNearFacility(facility) || (facility.NpcCharacterId != 0 && !presentation.CanVisit(facility))
             || logic.actor.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
         {
             CloseProduction();

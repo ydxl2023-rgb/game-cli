@@ -8,6 +8,9 @@ using Oathx.Pathfinder;
 /// </summary>
 public sealed class HomeVirtualWorldConfigure : WorldConfigure
 {
+    /// <summary>Persistent player identity, distinct from the combat actor ID.</summary>
+    public int chiefHeroId { get; set; }
+
     /// <summary>Per-facility debris still present on entry.</summary>
     public Dictionary<int, GridCell[]> repairObstacles { get; set; } = new Dictionary<int, GridCell[]>();
 

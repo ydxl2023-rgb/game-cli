@@ -880,6 +880,38 @@
       "AutoCast": 0,
       "CastMode": "Channel",
       "TargetMode": "Point"
+    },
+    "11020": {
+      "ID": 11020,
+      "Name": 49003,
+      "Type": 1,
+      "Attr": 11020,
+      "Clip": "Charge",
+      "Priority": 12,
+      "Icon": "ui/sprites/skills/icon_skill_warrior08",
+      "Version": "",
+      "MissingFields": "Version",
+      "CastCondition": "Any",
+      "EnvironmentEffect": "",
+      "AutoCast": 1,
+      "CastMode": "Instant",
+      "TargetMode": "Actor"
+    },
+    "11021": {
+      "ID": 11021,
+      "Name": 30003,
+      "Type": 1,
+      "Attr": 11021,
+      "Clip": "",
+      "Priority": 12,
+      "Icon": "ui/sprites/skills/icon_skill_caofeng01",
+      "Version": "",
+      "MissingFields": "Clip,Version",
+      "CastCondition": "Any",
+      "EnvironmentEffect": "",
+      "AutoCast": 1,
+      "CastMode": "Instant",
+      "TargetMode": "Actor"
     }
   }
 }

@@ -122,6 +122,9 @@ namespace Oathx.Battle
         public f64 speed
         { get; internal set; }
 
+        /// <summary>Extra simulation time allowed for a pending contact after the final frame.</summary>
+        public f64 contactGrace { get; set; }
+
         /// <summary>Next event index.</summary>
         public int nextIndex
         { get; internal set; }

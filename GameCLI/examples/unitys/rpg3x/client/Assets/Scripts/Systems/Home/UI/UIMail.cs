@@ -1,0 +1,442 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Oathx.Battle;
+using Oathx.Widget;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>Village ledger embedded in UIHome. All transactions are submitted by HomeSystem.</summary>
+public sealed class UIMail : MonoBehaviour
+{
+    /// <summary>Portrait reference frame.</summary>
+    [SerializeField]
+    private RectTransform book;
+
+    /// <summary>Outside tap target.</summary>
+    [SerializeField]
+    private Button dismiss;
+
+    /// <summary>Title close control.</summary>
+    [SerializeField]
+    private Button close;
+
+    /// <summary>Navigate to the physical mailbox.</summary>
+    [SerializeField]
+    private Button pickup;
+
+    /// <summary>Commit the displayed choice.</summary>
+    [SerializeField]
+    private Button confirm;
+
+    /// <summary>Pending, working and completed pages.</summary>
+    [SerializeField]
+    private Button[] tabs;
+
+    /// <summary>Reusable letter controls.</summary>
+    [SerializeField]
+    private Button[] rows;
+
+    /// <summary>Decision controls for the active letter.</summary>
+    [SerializeField]
+    private Button[] choices;
+
+    /// <summary>Subject labels in the list.</summary>
+    [SerializeField]
+    private Text[] captions;
+
+    /// <summary>Sender and quote labels.</summary>
+    [SerializeField]
+    private Text[] senders;
+
+    /// <summary>Delivery timestamps.</summary>
+    [SerializeField]
+    private Text[] times;
+
+    /// <summary>Decision captions.</summary>
+    [SerializeField]
+    private Text[] actions;
+
+    /// <summary>Net resource previews.</summary>
+    [SerializeField]
+    private Text[] amounts;
+
+    /// <summary>Selected choice indicators.</summary>
+    [SerializeField]
+    private Image[] dots;
+
+    /// <summary>Letter artwork slots.</summary>
+    [SerializeField]
+    private RawImage[] pictures;
+
+    /// <summary>Illustrations indexed by letter type.</summary>
+    [SerializeField]
+    private Texture[] icons;
+
+    /// <summary>Committed coin balance.</summary>
+    [SerializeField]
+    private Text gold;
+
+    /// <summary>Committed timber balance.</summary>
+    [SerializeField]
+    private Text wood;
+
+    /// <summary>Village calendar heading.</summary>
+    [SerializeField]
+    private Text date;
+
+    /// <summary>Selected page label.</summary>
+    [SerializeField]
+    private Text heading;
+
+    /// <summary>Number of visible letters.</summary>
+    [SerializeField]
+    private Text count;
+
+    /// <summary>Active request heading.</summary>
+    [SerializeField]
+    private Text subject;
+
+    /// <summary>Letter or receipt text.</summary>
+    [SerializeField]
+    private Text body;
+
+    /// <summary>Relevant stock and reserve.</summary>
+    [SerializeField]
+    private Text stock;
+
+    /// <summary>Cost warnings and approval feedback.</summary>
+    [SerializeField]
+    private Text hint;
+
+    /// <summary>Pending request count.</summary>
+    [SerializeField]
+    private Text badge;
+
+    /// <summary>Status of the selected receipt.</summary>
+    [SerializeField]
+    private Text outcome;
+
+    /// <summary>Clipped letter list.</summary>
+    [SerializeField]
+    private ScrollRect scroll;
+
+    /// <summary>Subject by letter type.</summary>
+    private static readonly string[] titles =
+    { "", "欢迎来到村庄", "商队求购木材", "铁匠铺补充炉芯", "加固村口栅栏"
+    };
+
+    /// <summary>Sender by letter type.</summary>
+    private static readonly string[] authors = { "", "旅店老板", "商人", "铁匠", "护卫" };
+
+    /// <summary>Compact descriptions for the list.</summary>
+    private static readonly string[] summaries = { "", "欢迎信", "每份 3 金币", "需 30 金币", "需 8 木材" };
+
+    /// <summary>Original text by letter type.</summary>
+    private static readonly string[] messages =
+    {
+        "", "村长，靠近办公室门口的邮箱即可收信。\n点击主界面「邮件」，随时查看和批示。",
+        "村长，商队想买20份木材，每份3金币。\n修栅栏得留20份，您看卖多少合适？",
+        "村长，炉芯快用完了。商队带来了新货，\n花30金币就能补足，您看要买吗？",
+        "村长，村口有几处栅栏松动了。\n拨8份木材，我们今晚就能把缺口补上。"
+    };
+
+    /// <summary>Available decisions in server order.</summary>
+    private static readonly string[][] options =
+    {
+        null, null, new[] { "全部卖出", "只卖余量", "拒绝交易" },
+        new[] { "采购炉芯", "暂缓采购" }, new[] { "立即加固", "维持巡逻" }
+    };
+
+    /// <summary>Captions in stage order.</summary>
+    private static readonly string[] pages = { "", "待批来信", "执行进度", "办结回执" };
+
+    /// <summary>Default text colour.</summary>
+    private static readonly Color brown = new Color32(109, 61, 33, 255);
+
+    /// <summary>Positive resource or selection colour.</summary>
+    private static readonly Color green = new Color32(65, 119, 18, 255);
+
+    /// <summary>Selected row background.</summary>
+    private static readonly Color yellow = new Color32(255, 234, 173, 255);
+
+    /// <summary>Inactive row colour.</summary>
+    private static readonly Color paper = new Color32(255, 248, 236, 255);
+
+    /// <summary>Current village inventory.</summary>
+    private MasterEntity master;
+
+    /// <summary>Home shortcut indicator.</summary>
+    private Text hudBadge;
+
+    /// <summary>Authenticated request handler.</summary>
+    private Action<MailAction, VillageLetter, int, long> send;
+
+    /// <summary>Latest server snapshot.</summary>
+    private List<VillageMailData> letters = new List<VillageMailData>();
+
+    /// <summary>Letters on the active page.</summary>
+    private readonly List<VillageMailData> visible = new List<VillageMailData>();
+
+    /// <summary>Selected workflow stage.</summary>
+    private MailStage stage;
+
+    /// <summary>Current request identity.</summary>
+    private VillageLetter selected;
+
+    /// <summary>Decision awaiting a server reply.</summary>
+    private VillageLetter submitted;
+
+    /// <summary>One-based choice index.</summary>
+    private int option;
+
+    /// <summary>Exact timber change shown in the preview.</summary>
+    private long quantity;
+
+    /// <summary>Uncollected letters in the physical box.</summary>
+    public bool awaitingPickup { get; private set; }
+
+    /// <summary>Next scheduled completion in Unix seconds.</summary>
+    public long due { get; private set; }
+
+    /// <summary>Install one set of listeners for the lifetime of the HUD.</summary>
+    /// <param name="hud">Current Home controls.</param>
+    /// <param name="player">Current player inventory.</param>
+    /// <param name="request">Authenticated request or request callback.</param>
+    /// <param name="walk">Navigate to the mailbox.</param>
+    public void Bind(UIHome hud, MasterEntity player, Action<MailAction, VillageLetter, int, long> request, Action walk)
+    {
+        master = player;
+        send = request;
+        var marker = Instantiate(badge.transform.parent.gameObject, hud.mailIcon.transform.parent, false);
+        marker.name = "MailCount";
+        var rect = (RectTransform)marker.transform;
+        rect.anchorMin = rect.anchorMax = new Vector2(1f, 1f);
+        rect.anchoredPosition = new Vector2(-10f, -16f);
+        hudBadge = marker.GetComponentInChildren<Text>(true);
+        marker.SetActive(false);
+        close.onClick.AddListener(Close);
+        dismiss.onClick.AddListener(Close);
+        confirm.onClick.AddListener(Approve);
+
+        pickup.onClick.AddListener(() =>
+        {
+            Close();
+            walk();
+        });
+
+        for (int i = 0; i < tabs.Length; i++)
+        {
+            int index = i;
+            tabs[i].onClick.AddListener(() => Switch((MailStage)(index + 1)));
+            choices[i].onClick.AddListener(() => Preview(index + 1));
+        }
+
+        for (int i = 0; i < rows.Length; i++)
+        {
+            int index = i;
+            rows[i].onClick.AddListener(() => Select(visible[index]));
+        }
+    }
+
+    /// <summary>Send a single collection request on arrival.</summary>
+    public void Collect()
+    {
+        send(MailAction.Collect, default, 0, 0);
+    }
+
+    /// <summary>Clear the in-flight decision on transport failure.</summary>
+    public void Reject()
+    {
+        submitted = default;
+        if (gameObject.activeSelf)
+            Draw();
+    }
+
+    /// <summary>Commit the authoritative inbox and keep the viewed letter selected.</summary>
+    /// <param name="response">Authoritative mail snapshot.</param>
+    public void Refresh(VillageMailResponse response)
+    {
+        letters = response.letters;
+        awaitingPickup = letters.Any(item => item.stage == MailStage.Delivered);
+        due = letters.Where(item => item.stage == MailStage.Working).Select(item => item.due).DefaultIfEmpty().Min();
+        int pending = letters.Count(item => item.stage == MailStage.Pending);
+        badge.text = pending.ToString();
+        badge.transform.parent.gameObject.SetActive(pending > 0);
+        hudBadge.text = pending > 0 ? badge.text : "!";
+        hudBadge.transform.parent.gameObject.SetActive(pending > 0 || awaitingPickup);
+        var settled = letters.Find(item => item.id == submitted && item.stage != MailStage.Pending);
+        if (settled != null || !string.IsNullOrEmpty(response.error))
+            submitted = default;
+
+        if (gameObject.activeSelf)
+        {
+            if (stage == MailStage.Working
+                && letters.Any(item => item.id == selected && item.stage == MailStage.Receipt))
+                stage = MailStage.Receipt;
+
+            if (settled != null)
+            {
+                selected = settled.id;
+                stage = settled.stage;
+            }
+
+            Draw();
+            if (!string.IsNullOrEmpty(response.error))
+            {
+                hint.color = Color.red;
+                hint.text = response.error;
+            }
+        }
+    }
+
+    /// <summary>Open the highest-priority available page without seeking a world target.</summary>
+    /// <param name="time">Village calendar.</param>
+    public void Show(WorldTime time)
+    {
+        gameObject.SetActive(true);
+        transform.SetAsLastSibling();
+        if (UISystem.GetSingleton().TryGetWidget<UIWorldTime>(out var clock))
+            clock.clockArea.gameObject.SetActive(false);
+
+        var area = ((RectTransform)transform).rect;
+        book.localScale = Vector3.one * Mathf.Min(area.width / 1080f, area.height / 1920f);
+        date.text = $"{time.month}月{time.day}日  {time.hour:00}:{time.minute:00}";
+        var first = letters.Where(item => item.stage != MailStage.Delivered)
+            .OrderBy(item => item.stage).FirstOrDefault();
+        Switch(first?.stage ?? MailStage.Pending);
+    }
+
+    /// <summary>Dismiss without submitting the selected option.</summary>
+    public void Close()
+    {
+        gameObject.SetActive(false);
+        if (UISystem.GetSingleton().TryGetWidget<UIWorldTime>(out var clock))
+            clock.clockArea.gameObject.SetActive(true);
+    }
+
+    /// <summary>Reset selection and scrolling on page changes.</summary>
+    /// <param name="page">Target workflow stage.</param>
+    private void Switch(MailStage page)
+    {
+        stage = page;
+        selected = default;
+        scroll.content.anchoredPosition = Vector2.zero;
+        Draw();
+    }
+
+    /// <summary>Refresh balances and reusable rows.</summary>
+    private void Draw()
+    {
+        gold.text = master.GetResourceValue(70001).ToString();
+        wood.text = master.GetResourceValue(Config.Excel.RESOURCE_WOOD).ToString();
+        pickup.gameObject.SetActive(awaitingPickup);
+        heading.text = pages[(int)stage];
+        visible.Clear();
+        visible.AddRange(letters.Where(item => item.stage == stage).OrderByDescending(item => item.due));
+        count.text = $"共 {visible.Count} 封";
+        for (int i = 0; i < tabs.Length; i++)
+            tabs[i].image.color = i + 1 == (int)stage ? new Color32(98, 45, 16, 255) : new Color32(115, 62, 36, 130);
+
+        scroll.content.sizeDelta = new Vector2(0f, visible.Count * 164f);
+        for (int i = 0; i < rows.Length; i++)
+        {
+            rows[i].transform.parent.gameObject.SetActive(i < visible.Count);
+            if (i >= visible.Count)
+                continue;
+
+            var entry = visible[i];
+            int id = (int)entry.id;
+            captions[i].text = titles[id];
+            senders[i].text = authors[id] + " · " + (entry.option == 0 ? summaries[id] : options[id][entry.option - 1]);
+            times[i].text = $"{entry.sent / 60 % 24:00}:{entry.sent % 60:00}";
+            pictures[i].texture = icons[id - 1];
+        }
+
+        Select(visible.Find(item => item.id == selected) ?? visible.FirstOrDefault());
+    }
+
+    /// <summary>Read a letter without committing a decision.</summary>
+    /// <param name="entry">Selected letter or empty page.</param>
+    private void Select(VillageMailData entry)
+    {
+        bool pending = entry != null && stage == MailStage.Pending;
+        for (int i = 0; i < visible.Count; i++)
+            rows[i].image.color = visible[i] == entry ? yellow : paper;
+
+        foreach (var button in choices)
+            button.gameObject.SetActive(false);
+
+        confirm.gameObject.SetActive(pending);
+        stock.transform.parent.gameObject.SetActive(pending);
+        hint.text = "";
+        outcome.text = "";
+        int id = (int)(entry?.id ?? default);
+        subject.text = entry == null ? "暂无" + heading.text : titles[id];
+        body.text = entry == null ? (awaitingPickup ? "办公室门口有新信，点击上方「前往收件」。" : "有新消息时，村民会寄信给您。") : messages[id];
+        if (pending)
+        {
+            if (selected != entry.id)
+                option = entry.id == VillageLetter.Timber ? 2 : 1;
+
+            selected = entry.id;
+            Preview(option);
+        }
+        else if (entry != null)
+        {
+            selected = entry.id;
+            if (entry.option != 0)
+            {
+                string result = entry.wood == 0 && entry.gold == 0 ? "库存不变"
+                    : $"木材 {entry.wood:+0;-0;0}　金币 {entry.gold:+0;-0;0}";
+                body.text = $"村长批示「{options[id][entry.option - 1]}」。\n{result}";
+                outcome.text = stage == MailStage.Working ? "正在办理" : "已办结";
+            }
+            else
+                outcome.text = "旅店老板";
+        }
+    }
+
+    /// <summary>Preview current stock and the resulting trade.</summary>
+    /// <param name="index">One-based decision index.</param>
+    private void Preview(int index)
+    {
+        option = index;
+        long timber = master.GetResourceValue(Config.Excel.RESOURCE_WOOD);
+        long coins = master.GetResourceValue(70001);
+        long locked = master.GetTaskReserve(Config.Excel.RESOURCE_WOOD);
+        long lockedGold = master.GetTaskReserve(70001);
+        bool buying = selected == VillageLetter.Furnace;
+        stock.text = buying ? $"现有金币  {coins}　　　 主线预留  {lockedGold}"
+            : $"现有木材  {timber}　　　 " + (selected == VillageLetter.Timber ? "修缮建议储备  20" : $"主线预留  {locked}");
+        var labels = options[(int)selected];
+        for (int i = 0; i < labels.Length; i++)
+        {
+            choices[i].gameObject.SetActive(true);
+            dots[i].color = index == i + 1 ? green : Color.clear;
+            actions[i].text = labels[i];
+            bool valid = MailTerms.Quote(selected, i + 1, timber, locked, out long logs, out long change);
+            amounts[i].text = logs == 0 && change == 0 ? "库存不变" : buying ? $"金币 {coins} → {coins + change}"
+                : $"木材 {timber} → {timber + logs}" + (change > 0 ? $"  <color=#437613>+{change} 金币</color>" : "");
+            if (index != i + 1)
+                continue;
+
+            quantity = logs;
+            bool enough = valid && (logs >= 0 || timber + logs >= locked)
+                && (change >= 0 || coins + change >= lockedGold);
+            bool shortage = selected == VillageLetter.Timber && timber + logs < MailTerms.reserve;
+            confirm.interactable = enough && submitted == default;
+            hint.color = enough && !shortage ? green : new Color32(178, 55, 28, 255);
+            hint.text = !enough ? "可用资源不足或已预留" : shortage ? $"修缮还差 {20 - timber - logs} 木材"
+                : selected == VillageLetter.Timber ? "修缮储备充足" : logs == 0 && change == 0 ? "暂不动用库存" : "批示后立即拨付";
+        }
+    }
+
+    /// <summary>Keep the approval disabled until the reply.</summary>
+    private void Approve()
+    {
+        submitted = selected;
+        confirm.interactable = false;
+        send(MailAction.Approve, selected, option, quantity);
+    }
+}

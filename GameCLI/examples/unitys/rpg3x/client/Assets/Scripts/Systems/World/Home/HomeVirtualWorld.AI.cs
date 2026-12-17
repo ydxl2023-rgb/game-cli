@@ -228,7 +228,7 @@ public sealed partial class HomeVirtualWorld
 
         var radius = source == actor ? ((HomeVirtualWorldConfigure)configure).detectionRadius
             : monsterControls[source.actorId].candidate.detectionRadius;
-        if (skill?.skillId == chargeSkillId)
+        if (skill?.skillId == chargeSkillId || skill?.skillId == interveneId)
             radius = f64.Max(radius, AttackRange(source, skill));
 
         var origin = GetActorPosition(source.actorId);
@@ -667,10 +667,38 @@ public sealed partial class HomeVirtualWorld
             return damage;
         }
 
+        /// <summary>Match the leading live hero and add an attack-scaled margin.</summary>
+        /// <param name="guard">Hero claiming this monster.</param>
+        /// <param name="multiplier">Bonus in units of attack power.</param>
+        public void TakeLead(IActor guard, int multiplier)
+        {
+            var highest = f64.Zero;
+            var own = f64.Zero;
+            if (hatred != null)
+            {
+                foreach (var entry in hatred)
+                {
+                    if (entry.hero == guard)
+                        own = entry.damage;
+                    else if (Stat(entry.hero, UnitProperty.Hp) > f64.Zero && world.IsWithinDetection(owner, entry.hero))
+                        highest = f64.Max(highest, entry.damage);
+                }
+            }
+
+            var bonus = f64.Max(f64.One, Stat(guard, UnitProperty.Attack)) * f64.FromInt(multiplier);
+            AddHatred(guard, f64.Max(f64.Zero, highest - own) + bonus);
+        }
+
         /// <summary>Drop lost contacts and break equal damage by stable actor ID.</summary>
         /// <returns>The highest threat in sight or the default siege objective.</returns>
         private IActor GetPriorityTarget()
         {
+            var forced = world.effects.GetHostility(owner);
+            if (forced != null && forced.campId != owner.campId && Stat(forced, UnitProperty.Hp) > f64.Zero
+                && world.TryFindActor(forced.actorId, out var currentGuard) && currentGuard == forced
+                && world.IsWithinDetection(owner, forced))
+                return forced;
+
             var taunt = world.Aura(owner, 20207);
             if (taunt != null && !world.IsLeader(owner) && world.TryFindActor(taunt.casterActorId, out var challenger)
                 && Stat(challenger, UnitProperty.Hp) > f64.Zero)
@@ -723,6 +751,17 @@ public sealed partial class HomeVirtualWorld
             if (world.beastOwners.TryGetValue(owner.actorId, out var master))
                 world.monsterTargets.TryGetValue(master.actorId, out objective);
 
+            if (CanIntervene(out var rescue))
+            {
+                selected = rescue;
+                world.monsterTargets[owner.actorId] = attacker;
+
+                return true;
+            }
+
+            if (rescuePending && activeAlarm && world.Challenge(owner, attacker))
+                rescuePending = false;
+
             var entries = owner == world.actor
                 ? ((HomeVirtualWorldConfigure)world.configure).skills.Values
                     .Where(value => owner.TryGetSkill(value.skill.skillId, out var learned) && learned.isEnabled)
@@ -734,6 +773,9 @@ public sealed partial class HomeVirtualWorld
                     .ThenBy(value => value.skill.cooldown).ThenBy(value => value.skill.skillId);
             foreach (var entry in entries)
             {
+                if (entry.skill.skillId == interveneId || entry.skill.skillId == tauntId)
+                    continue;
+
                 owner.TryGetSkill(entry.skill.skillId, out var owned);
                 var skill = (ActorSkill)owned;
                 var weapon = owner == world.actor ? world.playerWeapon : candidate.weaponCondition;
@@ -1017,8 +1059,16 @@ public sealed partial class HomeVirtualWorld
                     ? BehaviorStatus.Success : BehaviorStatus.Failure;
             }
 
-            return world.StartCombatSkill(owner, selected)
-                ? BehaviorStatus.Success : BehaviorStatus.Failure;
+            if (selected.skillId == interveneId && !CanIntervene(out _))
+                return BehaviorStatus.Failure;
+
+            if (!world.StartCombatSkill(owner, selected))
+                return BehaviorStatus.Failure;
+
+            if (selected.skillId == interveneId)
+                rescuePending = false;
+
+            return BehaviorStatus.Success;
         }
 
         /// <summary>Cancel the active navigation route.</summary>

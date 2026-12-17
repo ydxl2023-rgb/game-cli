@@ -59,6 +59,24 @@ public sealed class MasterSystem : RuntimeSystem
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         master.homeWorld = response.checkpoint;
 
+        var rewards = response.rewards;
+        if (rewards != null && rewards.revision > master.revision)
+        {
+            var promoted = master.ApplyRewards(rewards);
+            XPluginUtility.FireEvent(new HomeKillsSettled
+            {
+                count = response.checkpoint.killCount,
+                rewards = rewards
+            });
+
+            var ui = UISystem.GetSingleton();
+            if (ui.TryGetWidget<UICharacter>(out var page))
+                page.RefreshProgress(rewards);
+
+            if (ui.TryGetWidget<UIHome>(out var hud))
+                hud.ShowRewards(master, rewards, promoted);
+        }
+
         if (response.balance != null)
         {
             master.ApplyBalance(response.balance);
@@ -307,4 +325,14 @@ public sealed class MasterSystem : RuntimeSystem
     {
         return typeof(MasterSystem).Assembly.GetType(Config.Excel.propFunctionSystemById(id).ClassType, true);
     }
+}
+
+/// <summary>Confirmed kill receipt for the Home simulation.</summary>
+public sealed class HomeKillsSettled : IEvent
+{
+    /// <summary>Last durable kill number.</summary>
+    public long count;
+
+    /// <summary>Progress to publish to deployed heroes.</summary>
+    public KillRewards rewards;
 }

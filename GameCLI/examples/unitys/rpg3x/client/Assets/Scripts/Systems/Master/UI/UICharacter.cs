@@ -34,6 +34,24 @@ public sealed class UICharacter : UIWidget<VMCharacter>
     /// <summary>Last submitted action.</summary>
     private BagAction operation;
 
+    /// <summary>Keep the selected hero and preview while new rewards arrive.</summary>
+    /// <param name="rewards">Server-owned gains.</param>
+    public void RefreshProgress(KillRewards rewards)
+    {
+        var entity = master.GetHero(hero.heroId);
+        if (hero.level != entity.level)
+        {
+            hero = entity.Capture();
+            info.ShowStats(entity);
+        }
+
+        if (rewards.bag != null)
+            inventory.Show(master.bag);
+
+        if (!IsInvoking(nameof(ClearResult)))
+            ClearResult();
+    }
+
     /// <summary>Update only the hero whose tree was edited.</summary>
     /// <param name="id">Configuration or persistent identity for the requested operation.</param>
     public void RefreshTalent(int id)
@@ -84,7 +102,7 @@ public sealed class UICharacter : UIWidget<VMCharacter>
         info.Show(entity, hero, this);
         inventory.Show(master.bag);
         detail.SetActive(false);
-        vm.Status = string.Empty;
+        ClearResult();
     }
 
     /// <summary>Apply the shared slot bindings to worn, loose and pack instances.</summary>
@@ -191,10 +209,13 @@ public sealed class UICharacter : UIWidget<VMCharacter>
         Invoke(nameof(ClearResult), 1.5f);
     }
 
-    /// <summary>Clear the transient operation result.</summary>
+    /// <summary>Restore the current hero's progress after temporary action feedback.</summary>
     private void ClearResult()
     {
-        vm.Status = string.Empty;
+        var entity = master.GetHero(hero.heroId);
+        int key = Config.Excel.characterConfig[entity.configurationId].Attr + entity.level;
+        vm.Status = Config.Excel.attrConfig.ContainsKey(key + 1)
+            ? $"经验  {entity.experience} / {Config.Excel.attrConfig[key].MaxExp}" : "已达满级";
     }
 }
 

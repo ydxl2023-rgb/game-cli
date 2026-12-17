@@ -56,7 +56,7 @@ public sealed partial class HomeVirtualWorld
         if (result.hpChange < f64.Zero && !result.dead && caster is MasterActor
             && caster.campId != target.campId && monsters.ContainsKey(target.actorId))
         {
-            int threat = 100;
+            int threat = caster.TryGetSkill(tauntId, out _) ? 200 : 100;
             if (training.TryGetValue(caster.actorId, out var owner))
             {
                 threat += owner[20206] * 10 - owner[22203] * 10 - owner[23203] * 12;

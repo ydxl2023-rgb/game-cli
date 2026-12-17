@@ -566,7 +566,7 @@ public sealed partial class HomeDisplayWorld
             reviveButton.onClick.AddListener(() => reviveRequested(healerId));
         }
 
-        if (!facilityNpcs[healerId].transform.gameObject.activeInHierarchy)
+        if (nearbyNpc == healerId || visit || !facilityNpcs[healerId].transform.gameObject.activeInHierarchy)
         {
             reviveButton.gameObject.SetActive(false);
         }

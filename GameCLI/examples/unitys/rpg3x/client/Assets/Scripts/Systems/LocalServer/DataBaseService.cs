@@ -133,8 +133,8 @@ public sealed partial class DataBaseService : IDisposable
 
     /// <summary>Atomically store clock, event receipts and surviving monsters.</summary>
     /// <param name="checkpoint">Complete state after a logical tick.</param>
-    /// <returns>New currency balance when a delivery was committed.</returns>
-    public TaskResource SaveWorld(HomeWorldCheckpoint checkpoint)
+    /// <returns>Committed production and battle settlement.</returns>
+    public SaveWorldResponse SaveWorld(HomeWorldCheckpoint checkpoint)
     {
         if (checkpoint.worldId <= 0 || checkpoint.elapsedRaw < 0)
             throw new ArgumentOutOfRangeException(nameof(checkpoint));
@@ -142,15 +142,16 @@ public sealed partial class DataBaseService : IDisposable
         return database.Transaction(session =>
         {
             var balance = SettleLumber(session, checkpoint);
+            var rewards = SettleKills(session, checkpoint);
 
             session.Execute("DELETE FROM world_events WHERE world_id=?", checkpoint.worldId);
             session.Execute("DELETE FROM world_monsters WHERE world_id=?", checkpoint.worldId);
             session.Execute("DELETE FROM world_buildings WHERE world_id=?", checkpoint.worldId);
             session.Execute("INSERT OR REPLACE INTO world_clock"
-                + "(world_id,elapsed_raw,spawn_random_state,damage_random_state,lumber_work_raw)"
-                + " VALUES(?,?,?,?,?)",
+                + "(world_id,elapsed_raw,spawn_random_state,damage_random_state,lumber_work_raw,kill_count)"
+                + " VALUES(?,?,?,?,?,?)",
                 checkpoint.worldId, checkpoint.elapsedRaw, (long)checkpoint.spawnRandomState,
-                (long)checkpoint.damageRandomState, checkpoint.lumberWorkRaw);
+                (long)checkpoint.damageRandomState, checkpoint.lumberWorkRaw, checkpoint.killCount);
             foreach (var value in checkpoint.events)
                 session.Execute("INSERT INTO world_events VALUES(?,?,?,?)", checkpoint.worldId,
                     value.eventId, value.lastMinute, value.completed);
@@ -164,7 +165,13 @@ public sealed partial class DataBaseService : IDisposable
                     value.actorId, value.characterId, value.campId, value.xRaw, value.yRaw, value.zRaw, value.hpRaw,
                     value.hasEnteredVillage);
 
-            return balance;
+            return new SaveWorldResponse
+            {
+                worldId = checkpoint.worldId,
+                checkpoint = checkpoint,
+                balance = balance,
+                rewards = rewards
+            };
         });
     }
 
@@ -701,6 +708,7 @@ public sealed partial class DataBaseService : IDisposable
             worldId = Int(row, "world_id"),
             elapsedRaw = row.GetInt64("elapsed_raw"),
             lumberWorkRaw = row.GetInt64("lumber_work_raw"),
+            killCount = row.GetInt64("kill_count"),
             damageRandomState = checked((uint)row.GetInt64("damage_random_state")),
             spawnRandomState = checked((uint)row.GetInt64("spawn_random_state"))
         };
@@ -842,7 +850,7 @@ public sealed partial class DataBaseService : IDisposable
         database = SqlDatabase.Open(databasePath);
         try
         {
-            if (database.schemaVersion > 15)
+            if (database.schemaVersion > 17)
                 throw new InvalidOperationException("Unsupported future local server schema.");
 
             database.Migrate(1, CreateSchema);
@@ -863,6 +871,11 @@ public sealed partial class DataBaseService : IDisposable
             {
                 session.Execute("ALTER TABLE world_clock ADD COLUMN lumber_work_raw INTEGER NOT NULL DEFAULT 0");
             });
+            database.Migrate(16, session =>
+            {
+                session.Execute("ALTER TABLE world_clock ADD COLUMN kill_count INTEGER NOT NULL DEFAULT 0");
+            });
+            database.Migrate(17, CreateMail);
         }
         catch
         {

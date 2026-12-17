@@ -9,7 +9,7 @@ using Oathx.Rpc;
 /// <summary>
 /// Implements local protocols and posts replies through the shared RPC entry.
 /// </summary>
-public sealed class LocalServer : IDisposable
+public sealed partial class LocalServer : IDisposable
 {
     /// <summary>
     /// Server-owned persistence service.
@@ -225,9 +225,7 @@ public sealed class LocalServer : IDisposable
         {
             try
             {
-                response.balance = database.SaveWorld(request.checkpoint);
-                response.worldId = request.checkpoint.worldId;
-                response.checkpoint = request.checkpoint;
+                response = database.SaveWorld(request.checkpoint);
                 error = ServerError.None;
             }
             catch (Exception exception)
@@ -287,6 +285,33 @@ public sealed class LocalServer : IDisposable
     public void TaskInteract(ReqTaskInteract request)
     {
         Enqueue(() => ReplyTask(nameof(TaskInteract), request.sessionToken, () => database.InteractTask(request)));
+    }
+
+    /// <summary>Process authenticated mail on the local server worker.</summary>
+    /// <param name="request">Mailbox operation and session token.</param>
+    [RpcOfflineCallLocal]
+    public void VillageMail(ReqVillageMail request)
+    {
+        Enqueue(() =>
+        {
+            var error = ServerError.Unauthorized;
+            VillageMailResponse result = null;
+            if (!string.IsNullOrEmpty(sessionToken) && sessionToken == request.sessionToken)
+            {
+                try
+                {
+                    result = database.VillageMail(request);
+                    error = result != null ? ServerError.None : ServerError.InvalidRequest;
+                }
+                catch (Exception exception)
+                {
+                    ReportError(exception);
+                    error = ServerError.StorageFailure;
+                }
+            }
+
+            Reply(XRpcType.Tcp, nameof(VillageMail), (int)error, result ?? new VillageMailResponse());
+        });
     }
 
     /// <summary>Resolve inventory changes on the local server worker.</summary>

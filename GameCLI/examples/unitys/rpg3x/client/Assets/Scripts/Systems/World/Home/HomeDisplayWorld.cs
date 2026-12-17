@@ -188,6 +188,9 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     /// </summary>
     protected override void OnShutdown()
     {
+        guardFlashes.Clear();
+        UnityEngine.Object.Destroy(guardMesh);
+        UnityEngine.Object.Destroy(guardMaterial);
         installLogic = null;
         bindControls = null;
         ShapePool.GetSingleton().Clear();
@@ -232,6 +235,13 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
             UnityEngine.Object.Destroy(effect);
 
         constructionEffects.Clear();
+        CloseOffice();
+        if (letter)
+            UnityEngine.Object.Destroy(letter.gameObject);
+
+        if (npcEntrance)
+            UnityEngine.Object.Destroy(npcEntrance.gameObject);
+
         reviveRequested = null;
         if (reviveButton)
             UnityEngine.Object.Destroy(reviveButton.gameObject);
@@ -266,6 +276,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     {
         base.Update(deltaTime, interpolation);
         UpdateBuildingRepairs();
+        DrawNpcPrompt();
         UpdateRevivalButton();
 
         if (state == DisplayWorldState.Running || state == DisplayWorldState.Ready)
@@ -276,6 +287,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
 
         if (state == DisplayWorldState.Running)
         {
+            UpdateGuardFlashes(deltaTime);
             daylight?.Update(deltaTime);
             weather?.Update(deltaTime, worldTime);
             UpdateFacilityRepairs(deltaTime);
@@ -289,7 +301,11 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         }
 
         if (state == DisplayWorldState.Running && TryGetView(actorId, out var view))
+        {
             gridView?.Update(view.position, showNavigation);
+            if (letter && letter.gameObject.activeSelf)
+                AdvanceLetter(deltaTime, view.position);
+        }
     }
 
     /// <summary>Show arrivals for newly spawned monsters after their complete pose is applied.</summary>
@@ -465,6 +481,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
             throw new InvalidOperationException("Home presentation assets are missing.");
 
         sceneBindings = bindings;
+        sceneBindings.SetStreetLights(false);
         camera.GetComponent<Camera>().GetUniversalAdditionalCameraData().requiresColorTexture = true;
 
         root = new GameObject("HomeActors");
@@ -646,6 +663,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         }
 
         var map = navigation.CreateMap();
+        PrepareMailbox(map);
         gridView = new HomeGridView(map, root.transform);
         gridView.Update(hero.transform.position, showNavigation);
         PrepareBuildings();

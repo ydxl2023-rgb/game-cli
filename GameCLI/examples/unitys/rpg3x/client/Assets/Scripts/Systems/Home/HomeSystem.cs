@@ -9,7 +9,7 @@ using UnityEngine;
 /// <summary>
 /// Owns only the application-facing Home world handle.
 /// </summary>
-public sealed class HomeSystem : RuntimeSystem
+public sealed partial class HomeSystem : RuntimeSystem
 {
     /// <summary>
     /// World retained until asynchronous close completes.
@@ -28,6 +28,7 @@ public sealed class HomeSystem : RuntimeSystem
         Subscribe<HomeReady>(OnHomeReady);
         Subscribe<HomeEntered>(OnHomeEntered);
         Subscribe<HeroSkillsChanged>(OnHeroSkillsChanged);
+        Subscribe<HomeKillsSettled>(OnKillsSettled);
         Subscribe<HeroTalentsChanged>(OnTalentsChanged);
         Subscribe<HeroEquipmentChanged>(OnEquipmentChanged);
         Subscribe<ProductionChanged>(OnProductionChanged);
@@ -45,6 +46,7 @@ public sealed class HomeSystem : RuntimeSystem
     public override void OnDetive()
     {
         UnsubscribeAll();
+        mail = null;
         UninstallHome();
     }
 
@@ -55,6 +57,7 @@ public sealed class HomeSystem : RuntimeSystem
     public override void Update(float deltaTime)
     {
         world?.Update(deltaTime);
+        UpdateMail(deltaTime);
         if (world != null && world.state == PlayWorldState.Fight && world.checkpoint != submitted)
             SaveCheckpoint(world.checkpoint);
     }
@@ -99,6 +102,14 @@ public sealed class HomeSystem : RuntimeSystem
         world?.Shutdown();
     }
 
+    /// <summary>Forward the receipt to the simulation at its next completed frame.</summary>
+    /// <param name="receipt">Settled kill batch.</param>
+    /// <returns>Whether the world accepted the receipt.</returns>
+    private bool OnKillsSettled(HomeKillsSettled receipt)
+    {
+        return world != null && world.QueueProgress(receipt);
+    }
+
     /// <summary>Persist a complete simulation boundary through the shared RPC entry.</summary>
     /// <param name="checkpoint">Completed simulation snapshot.</param>
     /// <returns>Whether a checkpoint was available to send.</returns>
@@ -137,6 +148,8 @@ public sealed class HomeSystem : RuntimeSystem
             {
                 var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
                 widget.cast = world.RequestSkillSlot;
+                widget.openMail = world.OpenMail;
+                InstallMail(widget, master);
                 widget.Invalidate(master);
 
                 UISystem.GetSingleton().OpenWidget<UIWorldTime>(clock =>
@@ -181,6 +194,8 @@ public sealed class HomeSystem : RuntimeSystem
     {
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         world?.RefreshFacilities();
+        if (mail)
+            SendMail(MailAction.Sync);
 
         if (!UISystem.GetSingleton().TryGetWidget<UIHome>(out var widget))
             return false;

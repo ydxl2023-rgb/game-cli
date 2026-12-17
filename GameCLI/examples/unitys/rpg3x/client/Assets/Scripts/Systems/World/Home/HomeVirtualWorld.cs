@@ -26,6 +26,12 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     /// <summary>Accumulated active work, including partial deliveries.</summary>
     private long lumberWorkRaw;
 
+    /// <summary>Home kills retained until the server commits the corresponding checkpoint.</summary>
+    private readonly List<HomeKill> pendingKills = new List<HomeKill>();
+
+    /// <summary>Persistent sequence independent of reusable actor IDs.</summary>
+    private long killCount;
+
     /// <summary>Whether the mill can accept a worker and produce wood.</summary>
     public bool millOperational => !deadActors.Contains(millId);
 
@@ -168,6 +174,15 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     /// <summary>Reports a consumed skill request to the application bridge.</summary>
     public event Action<int, SkillCastResult> skillRequested;
 
+    /// <summary>Discard only the acknowledged prefix while newer kills may still be in flight.</summary>
+    /// <param name="count">Committed sequence number.</param>
+    public void ConfirmKills(long count)
+    {
+        long received = count - (killCount - pendingKills.Count);
+        if (received > 0 && count <= killCount)
+            pendingKills.RemoveRange(0, (int)received);
+    }
+
     /// <summary>Remove expired monster corpses at a completed simulation boundary.</summary>
     /// <param name="step">Configured fixed duration.</param>
     public override void Update(f64 step)
@@ -186,6 +201,8 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     protected override void OnStartup()
     {
         var setting = (HomeVirtualWorldConfigure)configure;
+        killCount = setting.checkpoint?.killCount ?? 0;
+        pendingKills.Clear();
         lumberWorkRaw = setting.checkpoint?.lumberWorkRaw ?? 0;
         clock = new WorldClock(setting.time, f64.FromRaw(setting.checkpoint?.elapsedRaw ?? 0));
         clock.minuteChanged += PublishTime;
@@ -484,6 +501,8 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
             worldId = fightId,
             elapsedRaw = clock.elapsedSeconds.Raw,
             lumberWorkRaw = lumberWorkRaw,
+            killCount = killCount,
+            kills = pendingKills.ToList(),
             spawnRandomState = spawnRandom.state,
             damageRandomState = damageRandom.state,
             events = scheduler.Capture().Select(value => new WorldEventCheckpoint
@@ -1005,6 +1024,9 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         if (value.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero || !deadActors.Add(value.actorId))
             return;
 
+        if (monsters.TryGetValue(value.actorId, out int monsterId))
+            RecordKill(monsterId);
+
         OnTalentDeath(value);
         combatUntil.Remove(value.actorId);
         if (navigation.TryGetAgentState(value.actorId, out _))
@@ -1038,6 +1060,27 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
             if (monsters.ContainsKey(value.actorId) || expeditionEnemies.Contains(value.actorId))
                 corpseExpiry.Add(value.actorId, currentTick + f64.CeilToInt(f64.FromInt(6) / deltaTime));
         }
+    }
+
+    /// <summary>Freeze the party before another frame can revive or deploy a hero.</summary>
+    /// <param name="monsterId">Defeated invasion template.</param>
+    private void RecordKill(int monsterId)
+    {
+        var members = new List<int>();
+        if (!IsExpeditionActor(actor) && Stat(actor, UnitProperty.Hp) > f64.Zero)
+            members.Add(((HomeVirtualWorldConfigure)configure).chiefHeroId);
+
+        foreach (var pair in defenders)
+        {
+            if (TryGetDefender(pair.Key, out var guard) && !IsExpeditionActor(guard)
+                && Stat(guard, UnitProperty.Hp) > f64.Zero)
+                members.Add(pair.Key);
+        }
+
+        members.Sort();
+        pendingKills.Add(new HomeKill { characterId = monsterId, heroIds = members.ToArray() });
+        killCount++;
+        eventRevision++;
     }
 
     /// <summary>Restore ordinary movement after an effect route ends.</summary>

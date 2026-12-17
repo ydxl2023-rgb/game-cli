@@ -9,6 +9,11 @@ using Oathx.Rpc;
 [RpcInterface]
 public interface IRpcInterface
 {
+    /// <summary>Sync, collect or approve village letters.</summary>
+    /// <param name="request">Authenticated mailbox operation.</param>
+    [RpcClientCallServer(XRpcType.Tcp)]
+    void VillageMail(ReqVillageMail request);
+
     /// <summary>Persist the completed local world frame.</summary>
     /// <param name="request">Authorized complete checkpoint.</param>
     [RpcClientCallServer(XRpcType.Tcp)]
@@ -774,6 +779,108 @@ public sealed class ChapterData
     { get; set; } = 1;
 }
 
+/// <summary>One permanent letter per introductory village request.</summary>
+public enum VillageLetter
+{
+    Welcome = 1,
+    Timber,
+    Furnace,
+    Fence
+}
+
+/// <summary>Mailbox lifecycle controlled by the server.</summary>
+public enum MailStage
+{
+    Delivered,
+    Pending,
+    Working,
+    Receipt
+}
+
+/// <summary>One explicit action per request.</summary>
+public enum MailAction
+{
+    Sync,
+    Collect,
+    Approve
+}
+
+/// <summary>Authenticated village correspondence.</summary>
+public sealed class ReqVillageMail
+{
+    /// <summary>Current login authorization.</summary>
+    public string sessionToken
+    { get; set; }
+
+    /// <summary>Village calendar minute used for the delivery stamp.</summary>
+    public long villageMinute
+    { get; set; }
+
+    /// <summary>Operation requested by the village chief.</summary>
+    public MailAction action
+    { get; set; }
+
+    /// <summary>Unique introductory letter identity.</summary>
+    public VillageLetter id
+    { get; set; }
+
+    /// <summary>One-based decision or zero before approval.</summary>
+    public int option
+    { get; set; }
+
+    /// <summary>Exact signed timber change shown to the player.</summary>
+    public long quantity
+    { get; set; }
+}
+
+/// <summary>Committed request and settlement record.</summary>
+public sealed class VillageMailData
+{
+    /// <summary>Unique introductory letter identity.</summary>
+    public VillageLetter id
+    { get; set; }
+
+    /// <summary>Last committed workflow stage.</summary>
+    public MailStage stage
+    { get; set; }
+
+    /// <summary>Village minute at delivery.</summary>
+    public long sent
+    { get; set; }
+
+    /// <summary>Scheduled real completion time in Unix seconds.</summary>
+    public long due
+    { get; set; }
+
+    /// <summary>One-based decision or zero before approval.</summary>
+    public int option
+    { get; set; }
+
+    /// <summary>Committed timber change.</summary>
+    public long wood
+    { get; set; }
+
+    /// <summary>Committed coin change.</summary>
+    public long gold
+    { get; set; }
+}
+
+/// <summary>Mailbox and resource snapshot from a single transaction.</summary>
+public sealed class VillageMailResponse
+{
+    /// <summary>Correspondence in delivery order.</summary>
+    public List<VillageMailData> letters
+    { get; set; } = new List<VillageMailData>();
+
+    /// <summary>Absolute resource balances.</summary>
+    public List<TaskResource> balances
+    { get; set; } = new List<TaskResource>();
+
+    /// <summary>Reason for a rejected decision.</summary>
+    public string error
+    { get; set; }
+}
+
 /// <summary>Task progress persisted independently from its presentation.</summary>
 public sealed class TaskData
 {
@@ -906,6 +1013,9 @@ public sealed class ReqSaveWorld
 /// <summary>Acknowledgment identifying the committed world.</summary>
 public sealed class SaveWorldResponse
 {
+    /// <summary>Newly settled kills, omitted on ordinary and repeated saves.</summary>
+    public KillRewards rewards { get; set; }
+
     /// <summary>Committed currency total when a worker made a delivery.</summary>
     public TaskResource balance
     { get; set; }
@@ -923,6 +1033,12 @@ public sealed class SaveWorldResponse
 /// <summary>Atomic snapshot of world time, event progress and surviving monsters.</summary>
 public sealed class HomeWorldCheckpoint
 {
+    /// <summary>Monotonic count of defeated Home invaders.</summary>
+    public long killCount { get; set; }
+
+    /// <summary>Unacknowledged tail ending at killCount, in simulation order.</summary>
+    public List<HomeKill> kills { get; set; } = new List<HomeKill>();
+
     /// <summary>Deterministic damage random stream retained across login.</summary>
     public uint damageRandomState
     { get; set; }
@@ -1102,4 +1218,55 @@ public sealed class ReqTaskInteract
     /// <summary>Authenticated session.</summary>
     public string sessionToken
     { get; set; }
+}
+
+/// <summary>One enemy death and the living Home party at that simulation step.</summary>
+public sealed class HomeKill
+{
+    /// <summary>Monster configuration, never an item or award amount.</summary>
+    public int characterId { get; set; }
+
+    /// <summary>Persistent hero identities, including the village chief.</summary>
+    public int[] heroIds { get; set; }
+}
+
+/// <summary>Absolute progression and actual gain after applying level caps.</summary>
+public sealed class HeroProgress
+{
+    /// <summary>Roster identity.</summary>
+    public int heroId { get; set; }
+
+    /// <summary>Resulting level.</summary>
+    public int level { get; set; }
+
+    /// <summary>Remaining experience.</summary>
+    public long experience { get; set; }
+
+    /// <summary>Experience credited this settlement.</summary>
+    public long gained { get; set; }
+}
+
+/// <summary>Authoritative changes from the same transaction as the Home checkpoint.</summary>
+public sealed class KillRewards
+{
+    /// <summary>Player revision after settlement.</summary>
+    public long revision { get; set; }
+
+    /// <summary>Gold balance including overflow compensation.</summary>
+    public TaskResource balance { get; set; }
+
+    /// <summary>Gold received.</summary>
+    public int gold { get; set; }
+
+    /// <summary>Gold granted instead of excess gear.</summary>
+    public int overflow { get; set; }
+
+    /// <summary>Only included if items were added.</summary>
+    public BagData bag { get; set; }
+
+    /// <summary>New equipment definitions for feedback.</summary>
+    public List<int> items { get; set; } = new List<int>();
+
+    /// <summary>Progress for heroes who earned experience.</summary>
+    public List<HeroProgress> heroes { get; set; } = new List<HeroProgress>();
 }

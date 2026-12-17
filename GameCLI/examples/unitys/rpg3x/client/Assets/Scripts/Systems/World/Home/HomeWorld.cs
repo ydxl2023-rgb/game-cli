@@ -279,7 +279,8 @@ public sealed partial class HomeWorld : PlayWorld
         }
 
         var ui = UISystem.GetSingleton();
-        bool visible = ui.TryGetWidget<UICharacter>(out _) || ui.TryGetWidget<UISkill>(out _);
+        bool visible = presentation.officeOpen || productionSite != 0
+            || ui.TryGetWidget<UICharacter>(out _) || ui.TryGetWidget<UISkill>(out _);
         if (menuVisible != visible)
         {
             menuVisible = visible;
@@ -302,10 +303,12 @@ public sealed partial class HomeWorld : PlayWorld
         if (battleThread.ready)
         {
             battleThread.Complete();
+            ApplyProgress();
             ApplyEquipment();
             ApplyTalents();
             UpdateFacilityInteraction();
             UpdateProduction();
+            UpdateNpcVisit();
             if (accumulated >= step)
             {
                 SynchronizeInput();
@@ -378,6 +381,34 @@ public sealed partial class HomeWorld : PlayWorld
             OnWeaponLoaded, OnWeaponLoadFailed);
 
         return true;
+    }
+
+    /// <summary>Read collected letters anywhere in the village.</summary>
+    /// <returns>Whether the inbox opened.</returns>
+    public bool OpenMail()
+    {
+        if (menuVisible || presentation.officeOpen || !presentation.inbox)
+            return false;
+
+        pendingFacility = 0;
+        StopMove();
+        presentation.OpenOffice();
+
+        return true;
+    }
+
+    /// <summary>Use the entrance selected by the player.</summary>
+    /// <param name="destination">Entrance selected on the map.</param>
+    /// <returns>Whether the route or inbox was accepted.</returns>
+    private bool VisitOffice(Vector3 destination)
+    {
+        if (menuVisible || presentation.officeOpen)
+            return false;
+
+        if (presentation.nearOffice)
+            return OpenMail();
+
+        return RequestMove(destination);
     }
 
     /// <summary>
@@ -564,6 +595,7 @@ public sealed partial class HomeWorld : PlayWorld
             },
             events = WorldEventConfiguration.BuildEvents(setting.fightId),
             spawnGroups = WorldEventConfiguration.BuildSpawnGroups(presentation.GetMonsterTemplate),
+            chiefHeroId = master.mainHeroId,
             checkpoint = master.homeWorld,
             buildings = presentation.buildings.ToArray(),
             repairObstacles = presentation.repairObstacles.Where(pair => !master.IsFacilityUnlocked(pair.Key))
@@ -606,6 +638,8 @@ public sealed partial class HomeWorld : PlayWorld
         logic.skillRequested += (id, result) => battleThread.Dispatch(() => OnSkillRequested(id, result));
         inputWorld = logic;
         stopInput = logic.StopMove;
+        logic.guardVisual += (source, target, skill) =>
+            battleThread.Dispatch(() => presentation.ShowGuardAction(source, target, skill));
         logic.springHealed += id => battleThread.Dispatch(() => presentation.ShowSpringHealing(id));
         logic.Startup(configuration);
         logic.SetPlayerWeapon(GetWeaponCondition());
@@ -876,7 +910,9 @@ public sealed partial class HomeWorld : PlayWorld
         {
             var plane = new Plane(Vector3.up, new Vector3(0f, sampleHeight, 0f));
             var ray = cameraView.ScreenPointToRay(point);
-            if (presentation.TryGetFacility(ray, out var facilityId))
+            if (presentation.TryGetOfficeDestination(ray, out var destination))
+                VisitOffice(destination);
+            else if (presentation.TryGetFacility(ray, out var facilityId))
                 InteractFacility(facilityId);
             else if (plane.Raycast(ray, out var distance))
             {

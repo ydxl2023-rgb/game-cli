@@ -614,7 +614,9 @@ namespace Oathx.Battle.Render
         /// <summary>Destroy the owned model and private controller.</summary>
         public virtual void Dispose()
         {
-            Recycle();
+            if (model)
+                Recycle();
+
             foreach (var clip in skillClips)
                 UnityEngine.Object.Destroy(clip);
             UnityEngine.Object.Destroy(skillController);

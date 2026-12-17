@@ -1124,7 +1124,7 @@ public sealed partial class HomeVirtualWorld
             .Where(x => monsters.ContainsKey(x.actorId)).Take(limit))
         {
             Give(source, enemy, 20207, 3);
-            monsterControls[enemy.actorId].AddHatred(source, f64.One);
+            monsterControls[enemy.actorId].TakeLead(source, 2);
         }
     }
 

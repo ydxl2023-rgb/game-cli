@@ -12,6 +12,30 @@ public sealed class MasterEntity : XEntity
     /// <summary>Inventory shared by every owned hero.</summary>
     public BagEntity bag { get; } = new BagEntity();
 
+    /// <summary>Merge one committed kill batch without replacing existing hero handles.</summary>
+    /// <param name="rewards">Absolute totals from the local server.</param>
+    /// <returns>Hero identities that advanced in level.</returns>
+    public List<int> ApplyRewards(KillRewards rewards)
+    {
+        var promoted = new List<int>();
+        foreach (var progress in rewards.heroes)
+        {
+            var hero = heros[progress.heroId];
+            if (hero.level < progress.level)
+                promoted.Add(hero.heroId);
+
+            hero.ApplyProgress(progress);
+        }
+
+        if (rewards.bag != null)
+            bag.Restore(rewards.bag);
+
+        ApplyBalance(rewards.balance);
+        revision = rewards.revision;
+
+        return promoted;
+    }
+
     /// <summary>Restore one committed talent tree without replacing other heroes.</summary>
     /// <param name="response">Authoritative roster update.</param>
     /// <returns>True when a newer revision was applied.</returns>
@@ -486,6 +510,7 @@ public sealed class MasterEntity : XEntity
             worldId = source.worldId,
             elapsedRaw = source.elapsedRaw,
             lumberWorkRaw = source.lumberWorkRaw,
+            killCount = source.killCount,
             damageRandomState = source.damageRandomState,
             spawnRandomState = source.spawnRandomState
         };
