@@ -12,6 +12,16 @@ public sealed class HomeSceneBindings : MonoBehaviour
     [SerializeField]
     private GridMapAsset navigationAsset;
 
+    /// <summary>Ordered reusable chopping anchors, each facing its own tree trunk.</summary>
+    [SerializeField]
+    private Transform[] timberPoints;
+
+    /// <summary>Tree positions and facing directions sampled at Home startup.</summary>
+    public Transform[] harvestPoints
+    {
+        get { return timberPoints; }
+    }
+
     /// <summary>
     /// Authored joystick template.
     /// </summary>

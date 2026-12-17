@@ -117,7 +117,6 @@ public sealed partial class HomeWorld
         bool hired = master.IsFacilityUnlocked(mill.facilityId)
             && master.tasks.GetStatus(recruitId) == TaskStatus.Claimed;
         logic.SetLumberWork(Config.Excel.facilityConfig[mill.facilityId].BuildingId, hired ? mill.productionSeconds : 0);
-        presentation.SetLumberjack(hired);
     }
 
     /// <summary>Apply committed facility visibility without changing the battle building health.</summary>
