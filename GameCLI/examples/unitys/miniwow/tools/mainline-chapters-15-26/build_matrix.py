@@ -88,7 +88,9 @@ history = {
 rows, reward_rows, guide_rows = [], {}, {}
 for index, (n, pos, i) in enumerate(positions):
     chapter = chapters[n]['TaskId']
-    edge = n+1 if n < 26 else 0
+    edge = n+1
+    if n == 26:
+        assert et[27]['TaskIDs'] == chapters[27]['TaskId'][:2] and not et[27]['NextChapterID']
     assert ec[n][1][2] == '{' + ','.join(map(str, chapter)) + '}' and ec[n][1][3] == edge
     t, c, e = tasks[i], caps[index], exported[i]
     line, x = excel[i]

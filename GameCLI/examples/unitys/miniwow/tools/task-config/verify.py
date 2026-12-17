@@ -54,8 +54,10 @@ tables = {name: output(name) for name in ['Task','TaskChapter','TaskUnlock','Tas
 settings = output('TaskSetting')
 assert len(settings) == 1 and settings['1']['ID'] == 1
 assert str(settings['1']['InitialChapterID']) in tables['TaskChapter']
+terminal = 27
+deferred = []
 for chapter in tables['TaskChapter'].values():
-    expected = chapter['ID'] + 1 if 1 <= chapter['ID'] < 26 else 0
+    expected = chapter['ID'] + 1 if 1 <= chapter['ID'] < terminal else 0
     assert chapter['NextChapterID'] == expected, ('Unexpected chapter successor', chapter['ID'], expected)
 for name in tables:
     generated_code = (args.output / 'csharp/client' / (name + 'Config.cs')).read_text(encoding='utf-8-sig')
@@ -95,6 +97,9 @@ for original in source('tbtask'):
 for original in source('tbchaptertask'):
     assert tables['TaskChapter'][str(original['ID'])]['ID'] == original['ID']
     expected_tasks = original['TaskId']
+    if original['ID'] == 27:
+        assert expected_tasks == [62701, 62702, 62703, 62704, 62705, 62706, 62707, 62708]
+        expected_tasks, deferred = expected_tasks[:2], expected_tasks[2:]
     if original['ID'] == 15:
         assert expected_tasks == [61501, 61502, 61506, 61507, 61505]
     assert tables['TaskChapter'][str(original['ID'])]['TaskIDs'] == expected_tasks
@@ -155,7 +160,7 @@ for row in tables['TaskGuide'].values():
     for field in ['NextID','FailureNextID']: ref(row['ID'],field,row[field],'TaskGuide')
 
 report = {'counts':{name:len(rows) for name,rows in tables.items()},
-          'activeChapterPrefix':{'chapter':26,'issued':tables['TaskChapter']['26']['TaskIDs'],'deferred':[]},
+          'activeChapterPrefix':{'chapter':terminal,'issued':tables['TaskChapter'][str(terminal)]['TaskIDs'],'deferred':deferred},
           'approvedGuideOverrides':{'62202':[1026001,1031001]},
           'sourceFieldRoundTrip':'passed with approved guide override, actions verified by expression runner','enumValuesUnique':True,
           'retiredTipLanguageKeys':retired_language,'existingNonTipLanguagePreserved':True,

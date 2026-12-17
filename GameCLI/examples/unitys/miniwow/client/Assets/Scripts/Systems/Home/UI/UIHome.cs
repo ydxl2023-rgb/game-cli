@@ -88,6 +88,10 @@ public sealed class HomeEntryRequested : IEvent
 [Config("Assets/Data/Widgets/Home/UIHome.prefab", WidgetLayer.center, cacheWidget: false)]
 public sealed partial class UIHome : UIWidget<VMHome>
 {
+    /// <summary>Resource completion notice owned by this page.</summary>
+    [SerializeField]
+    private ManorDeliveryNotice deliveryNotice;
+
     /// <summary>Transient original Trial lock message.</summary>
     [SerializeField]
     private ArenaNotice trialNotice;
@@ -425,6 +429,13 @@ public sealed partial class UIHome : UIWidget<VMHome>
     {
         vm.FeedbackText = CommonText.Get(textId);
         vm.FeedbackVisible = true;
+    }
+
+    /// <summary>Present a committed delivery without altering the reward queue.</summary>
+    /// <param name="defId">Original resource definition.</param>
+    public void ShowDelivery(int defId)
+    {
+        deliveryNotice.Show(defId);
     }
 
     /// <summary>Present the Trial requirement without opening the persistent facility dialog.</summary>

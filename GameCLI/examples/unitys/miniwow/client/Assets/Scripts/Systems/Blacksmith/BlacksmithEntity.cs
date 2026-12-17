@@ -572,6 +572,9 @@ public sealed partial class BlacksmithEntity : XEntity
             baseArmor = HeroEntity.ReadBase(heroId, level, star, 4107)
         };
 
+        if (village.manor.auraLevel > 0)
+            HomeVillageEntity.AddAuraModifiers(village, result.modifiers);
+
         result.equipment = village.blacksmith.Worn(heroId).ToArray();
         result.equipmentIds = result.equipment.Select(item => item.id).ToArray();
         int attack = 0;
@@ -777,7 +780,7 @@ internal enum BlacksmithTrade
 /// <summary>Detached original-unit battle input derived from committed ownership, never a second saved truth.</summary>
 public sealed class BlacksmithAttributes
 {
-    /// <summary>Summed affix values by attribute ID.</summary>
+    /// <summary>Summed affix and common Aura values by original attribute ID.</summary>
     public Dictionary<int, int> modifiers
     { get; set; } = new Dictionary<int, int>();
 

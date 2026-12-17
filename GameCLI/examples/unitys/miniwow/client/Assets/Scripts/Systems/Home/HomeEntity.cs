@@ -238,6 +238,8 @@ public sealed class HomeEntity : XEntity
                 entry.unlocked = village.arenaUnlocked;
             else if (entry.route == HomeEntryRoute.Mansion)
                 entry.unlocked = village.estateUnlocked;
+            else if (entry.route == HomeEntryRoute.World)
+                entry.unlocked = village.manorUnlocked;
         }
     }
 
@@ -299,6 +301,13 @@ public sealed class HomeEntity : XEntity
             route = entry.route;
 
             return village.estateUnlocked ? HomeEntryResult.Allowed : HomeEntryResult.Locked;
+        }
+
+        if (entry.route == HomeEntryRoute.World)
+        {
+            route = entry.route;
+
+            return village.manorUnlocked ? HomeEntryResult.Allowed : HomeEntryResult.Locked;
         }
 
         if (!entry.unlocked)

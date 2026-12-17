@@ -1488,6 +1488,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
             blacksmith = CaptureEquipment(),
             totems = ReadTotems().Where(item => item.inStatue).ToDictionary(item => item.id),
             statueParts = new Dictionary<int, int>(state.statueParts),
+            manor = new ManorSave { auraLevel = state.manor.auraLevel },
             heroId = state.heroId,
             heroGold = state.heroGold,
             heroGoldById = state.heroGoldById == null ? new Dictionary<int, long>()

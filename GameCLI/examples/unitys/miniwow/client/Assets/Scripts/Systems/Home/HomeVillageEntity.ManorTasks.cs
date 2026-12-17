@@ -1,0 +1,55 @@
+using Config;
+using Oathx.Entity;
+
+/// <summary>Shares the inventory transaction with the tasks earned by gathering.</summary>
+public sealed partial class HomeVillageEntity
+{
+    /// <summary>Reads committed lifetime observations or the count earned since issuance.</summary>
+    /// <param name="task">Issued mainline condition.</param>
+    /// <returns>Absolute progress replayable after a missed notification.</returns>
+    internal long ManorProgressFor(Config.Task task)
+    {
+        var manor = state.manor;
+        if (manor == null)
+            return 0;
+
+        if (task.TaskConditionType == ETaskConditionType.ManorHasGatheredResource)
+            return manor.gathered > 0 ? 1 : 0;
+
+        if (task.TaskConditionType == ETaskConditionType.UpBlessTotalTimes)
+            return manor.auraLevel;
+
+        return IsAnyManorGather(task) && manor.activeCounts.TryGetValue(task.ID, out long count) ? count : 0;
+    }
+
+    /// <summary>Counts a paid resource point once, irrespective of worker and item quantities.</summary>
+    /// <param name="next">Uncommitted candidate containing the same receipt and inventory credit.</param>
+    private static void RecordManorGather(HomeVillageSave next)
+    {
+        var manor = next.manor;
+        manor.gathered = checked(manor.gathered + 1);
+        var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        if (!tasks)
+            return;
+
+        foreach (var task in tasks.GetTasks())
+        {
+            if (task.status != TaskStatus.Active || !IsAnyManorGather(task.configuration))
+                continue;
+
+            if (!manor.activeCounts.TryGetValue(task.configuration.ID, out long count))
+                count = task.progress;
+            manor.activeCounts[task.configuration.ID] = checked(count + 1);
+        }
+    }
+
+    /// <summary>Accepts only the wildcard filter used by the recovered mainline definitions.</summary>
+    /// <param name="task">Original two-parameter condition.</param>
+    /// <returns>Whether this task counts successful gathering of any resource.</returns>
+    private static bool IsAnyManorGather(Config.Task task)
+    {
+        return task.TaskConditionType == ETaskConditionType.ManorGatherResourceTimes
+            && task.TaskConditionShape == ETaskConditionShape.TwoParamCondition
+            && task.Param1 == -1 && task.Param2 == 0;
+    }
+}

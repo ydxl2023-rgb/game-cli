@@ -138,6 +138,21 @@ public static class VillageTaskObservations
                 continue;
             }
 
+            if (task.status == TaskStatus.Active && (condition == ETaskConditionType.ManorHasGatheredResource
+                || condition == ETaskConditionType.ManorGatherResourceTimes
+                || condition == ETaskConditionType.UpBlessTotalTimes))
+            {
+                XPluginUtility.FireEvent(new TaskProgressReported {
+                    taskId = task.configuration.ID,
+                    condition = condition,
+                    param1 = task.configuration.Param1,
+                    param2 = task.configuration.Param2,
+                    value = village.ManorProgressFor(task.configuration)
+                });
+
+                continue;
+            }
+
             if (task.status == TaskStatus.Active && (condition == ETaskConditionType.CumulativePVPTimes
                 || condition == ETaskConditionType.PVPTimes))
             {

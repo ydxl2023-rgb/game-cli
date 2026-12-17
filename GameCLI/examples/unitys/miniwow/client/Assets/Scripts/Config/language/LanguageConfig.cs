@@ -10534,6 +10534,279 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext369420 = 1678102490;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-16100003-Context-3696-2-0
+        /// 月影湖的哀嚎愈发频繁。传闻湖底沉睡着远古遗迹，失落的祝福与珍贵藏品不断重现。如今各方势力都盯上了这里，我想我们也该行动了。
+        /// </summary>
+        public const int LGCommonTextContext369620 = 1364208321;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-17001058-Context-3697-2-0
+        /// 领地入口
+        /// </summary>
+        public const int LGCommonTextContext369720 = 1753863091;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531001-Context-3698-2-0
+        /// 采集
+        /// </summary>
+        public const int LGCommonTextContext369820 = 340685095;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531002-Context-3699-2-0
+        /// 调整阵容
+        /// </summary>
+        public const int LGCommonTextContext369920 = 1991618019;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531003-Context-3700-2-0
+        /// 闲: {0}
+        /// </summary>
+        public const int LGCommonTextContext370020 = 1043735527;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531004-Context-3701-2-0
+        /// 总: {0}
+        /// </summary>
+        public const int LGCommonTextContext370120 = 341239183;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531005-Context-3702-2-0
+        /// 上阵佣兵上限: {0}/{1}
+        /// </summary>
+        public const int LGCommonTextContext370220 = 949983683;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531007-Context-3704-2-0
+        /// 召回该资源的所有佣兵吗?
+        /// </summary>
+        public const int LGCommonTextContext370420 = 1167424239;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531008-Context-3705-2-0
+        /// 疲劳值: {0}
+        /// </summary>
+        public const int LGCommonTextContext370520 = 2115827623;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531009-Context-3706-2-0
+        /// 刷新闲置资源点
+        /// </summary>
+        public const int LGCommonTextContext370620 = 689057155;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531010-Context-3707-2-0
+        /// 采集中
+        /// </summary>
+        public const int LGCommonTextContext370720 = 2917226;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531012-Context-3709-2-0
+        /// 资源详情
+        /// </summary>
+        public const int LGCommonTextContext370920 = 1648366134;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531013-Context-3710-2-0
+        /// 搬运队列
+        /// </summary>
+        public const int LGCommonTextContext371020 = 612940449;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531014-Context-3711-2-0
+        /// 领地升级
+        /// </summary>
+        public const int LGCommonTextContext371120 = 1051600525;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531015-Context-3712-2-0
+        /// 资源刷新
+        /// </summary>
+        public const int LGCommonTextContext371220 = 1831441597;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531016-Context-3713-2-0
+        /// 召回
+        /// </summary>
+        public const int LGCommonTextContext371320 = 1677103481;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531017-Context-3714-2-0
+        /// 恢复疲劳
+        /// </summary>
+        public const int LGCommonTextContext371420 = 774759961;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531018-Context-3715-2-0
+        /// 佣兵
+        /// </summary>
+        public const int LGCommonTextContext371520 = 974023069;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531019-Context-3716-2-0
+        /// 操作失败，请检查可用资源和佣兵状态
+        /// </summary>
+        public const int LGCommonTextContext371620 = 143469037;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531020-Context-3717-2-0
+        /// 领地达到{0}级解锁
+        /// </summary>
+        public const int LGCommonTextContext371720 = 181367710;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531021-Context-3718-2-0
+        /// 等级详情
+        /// </summary>
+        public const int LGCommonTextContext371820 = 1387405082;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531022-Context-3719-2-0
+        /// 人口购买次数
+        /// </summary>
+        public const int LGCommonTextContext371920 = 701629914;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531023-Context-3720-2-0
+        /// 佣兵等级上限
+        /// </summary>
+        public const int LGCommonTextContext372020 = 2130035183;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531025-Context-3722-2-0
+        /// 人口增加
+        /// </summary>
+        public const int LGCommonTextContext372220 = 980358299;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531026-Context-3723-2-0
+        /// 领地
+        /// </summary>
+        public const int LGCommonTextContext372320 = 613275563;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531028-Context-3725-2-0
+        /// 关闭
+        /// </summary>
+        public const int LGCommonTextContext372520 = 918925031;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531029-Context-3726-2-0
+        /// 消耗: {0} × {1}
+        /// </summary>
+        public const int LGCommonTextContext372620 = 601211067;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531040-Context-3737-2-0
+        /// • 升级领地可提升人口购买次数上限
+        /// </summary>
+        public const int LGCommonTextContext373720 = 1153663650;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531041-Context-3738-2-0
+        /// • 提高刷新资源的等级上限;
+        /// • 刷新等级区间:(资源上限等级-2)至(资源上限等级)
+        /// • 等级越高的资源,获得材料数量越多;
+        /// </summary>
+        public const int LGCommonTextContext373820 = 161210174;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531042-Context-3739-2-0
+        /// 减少疲劳: {0}
+        /// </summary>
+        public const int LGCommonTextContext373920 = 1720191814;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531043-Context-3740-2-0
+        /// 当前疲劳: {0}
+        /// </summary>
+        public const int LGCommonTextContext374020 = 34198735;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531044-Context-3741-2-0
+        /// 至少使用一个药水
+        /// </summary>
+        public const int LGCommonTextContext374120 = 422692151;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531045-Context-3742-2-0
+        /// 该佣兵正在自己的领地采集{0}，是否召回并选择？
+        /// </summary>
+        public const int LGCommonTextContext374220 = 1641686427;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531046-Context-3743-2-0
+        /// 剩余时间: {0}
+        /// </summary>
+        public const int LGCommonTextContext374320 = 1716110323;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531047-Context-3744-2-0
+        /// 占用人口：{0}
+        /// </summary>
+        public const int LGCommonTextContext374420 = 717433047;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531048-Context-3745-2-0
+        /// 成长：{0}
+        /// </summary>
+        public const int LGCommonTextContext374520 = 1895830335;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531049-Context-3746-2-0
+        /// 上阵战力：{0}
+        /// </summary>
+        public const int LGCommonTextContext374620 = 1645127691;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531051-Context-3748-2-0
+        /// 消耗{0}{1}购买一个人口
+        /// </summary>
+        public const int LGCommonTextContext374820 = 1225037422;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531052-Context-3749-2-0
+        /// 已购买{0}次
+        /// </summary>
+        public const int LGCommonTextContext374920 = 1994632998;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531053-Context-3750-2-0
+        /// 佣兵数量达到上限
+        /// </summary>
+        public const int LGCommonTextContext375020 = 1178720705;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531054-Context-3751-2-0
+        /// 刷新将会删除所有没采集的资源并且将领地内的资源补满
+        /// </summary>
+        public const int LGCommonTextContext375120 = 728535565;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531055-Context-3752-2-0
+        /// 使用木材刷新卡，至少刷新出1个木材资源且等级有概率+1
+        /// </summary>
+        public const int LGCommonTextContext375220 = 968135805;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531056-Context-3753-2-0
+        /// 购买已达上限，请提升领地等级
+        /// </summary>
+        public const int LGCommonTextContext375320 = 1194447081;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531057-Context-3754-2-0
+        /// &lt;color=#a506bd&gt;{0}&lt;/color&gt;采集完成！
+        /// </summary>
+        public const int LGCommonTextContext375420 = 1871260121;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531058-Context-3755-2-0
+        /// • 领地10级后,有概率刷出装扮宝箱资源;
+        /// </summary>
+        public const int LGCommonTextContext375520 = 1621117245;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531059-Context-3756-2-0
+        /// 当前还有{0}张待使用木材刷新卡
+        /// 需要全部使用后才可升级
+        /// </summary>
+        public const int LGCommonTextContext375620 = 682640621;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531060-Context-3757-2-0
+        /// 正常
+        /// </summary>
+        public const int LGCommonTextContext375720 = 204245990;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531061-Context-3758-2-0
+        /// 概率增加{0}%
+        /// </summary>
+        public const int LGCommonTextContext375820 = 502122226;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531062-Context-3759-2-0
+        /// 概率降低{0}%
+        /// </summary>
+        public const int LGCommonTextContext375920 = 821001906;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531063-Context-3760-2-0
+        /// 你的领地
+        /// </summary>
+        public const int LGCommonTextContext376020 = 1824033191;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531064-Context-3761-2-0
+        /// 采集速度为: {0}%
+        /// </summary>
+        public const int LGCommonTextContext376120 = 1910469319;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531065-Context-3762-2-0
+        /// 疲劳：{0}/{1}
+        /// </summary>
+        public const int LGCommonTextContext376220 = 737469891;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531067-Context-3764-2-0
+        /// {0}不足，请前往领地采集资源
+        /// </summary>
+        public const int LGCommonTextContext376420 = 1822837439;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18531068-Context-3765-2-0
+        /// 领地战役达到{0}关后可升级
+        /// </summary>
+        public const int LGCommonTextContext376520 = 464172063;
+        /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1250101-Description-3-7-0
         /// 随机对一名敌人造成攻击*&lt;color=#206100&gt;100%&lt;/color&gt;的伤害，自身每拥有一层&lt;color=#206100&gt; &lt;a href=Buff_9&gt;坚固&lt;/a&gt; &lt;/color&gt;，该技能伤害提高&lt;color=#206100&gt;8%&lt;/color&gt;，冷却3回合
         /// </summary>
@@ -12344,6 +12617,5167 @@ namespace Config
         /// 护甲提升10%，最多叠加5层
         /// </summary>
         public const int LGHeroDescriptionLinkDescription1520 = 934680749;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12001-Name-3-1-0
+        /// 1级木材
+        /// </summary>
+        public const int LGManorResourceName310 = 1838923048;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12001-Desc-3-2-0
+        /// 采集完成后可获得8-12个木材
+        /// </summary>
+        public const int LGManorResourceDesc320 = 1447730743;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12002-Name-4-1-0
+        /// 2级木材
+        /// </summary>
+        public const int LGManorResourceName410 = 966873894;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12002-Desc-4-2-0
+        /// 采集完成后可获得12-18个木材
+        /// </summary>
+        public const int LGManorResourceDesc420 = 1244081357;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12003-Name-5-1-0
+        /// 3级木材
+        /// </summary>
+        public const int LGManorResourceName510 = 346963460;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12003-Desc-5-2-0
+        /// 采集完成后可获得21-31个木材
+        /// </summary>
+        public const int LGManorResourceDesc520 = 1484024051;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12004-Name-6-1-0
+        /// 4级木材
+        /// </summary>
+        public const int LGManorResourceName610 = 786179590;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12004-Desc-6-2-0
+        /// 采集完成后可获得35-53个木材,8-12个中
+        /// 级木材
+        /// </summary>
+        public const int LGManorResourceDesc620 = 670050349;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12005-Name-7-1-0
+        /// 5级木材
+        /// </summary>
+        public const int LGManorResourceName710 = 345577328;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12005-Desc-7-2-0
+        /// 采集完成后可获得48-72个木材,12-18个中
+        /// 级木材
+        /// </summary>
+        public const int LGManorResourceDesc720 = 1186084063;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12006-Name-8-1-0
+        /// 6级木材
+        /// </summary>
+        public const int LGManorResourceName810 = 1942393390;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12006-Desc-8-2-0
+        /// 采集完成后可获得68-102个木材,21-31个中
+        /// 级木材
+        /// </summary>
+        public const int LGManorResourceDesc820 = 1824248965;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12007-Name-9-1-0
+        /// 7级木材
+        /// </summary>
+        public const int LGManorResourceName910 = 1975922484;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12007-Desc-9-2-0
+        /// 采集完成后可获得86-130个木材,35-53个中
+        /// 级木材,8-12个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc920 = 1652273923;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12008-Name-10-1-0
+        /// 8级木材
+        /// </summary>
+        public const int LGManorResourceName1010 = 544398987;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12008-Desc-10-2-0
+        /// 采集完成后可获得106-158个木材,48-72个中
+        /// 级木材,12-18个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc1020 = 289694000;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12009-Name-11-1-0
+        /// 9级木材
+        /// </summary>
+        public const int LGManorResourceName1110 = 1296661403;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12009-Desc-11-2-0
+        /// 采集完成后可获得134-200个木材,68-102个中
+        /// 级木材,21-31个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc1120 = 811370788;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12010-Name-12-1-0
+        /// 10级木材
+        /// </summary>
+        public const int LGManorResourceName1210 = 1624125036;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12010-Desc-12-2-0
+        /// 采集完成后可获得153-229个木材,86-130个中
+        /// 级木材,35-53个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc1220 = 1449567627;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12011-Name-13-1-0
+        /// 11级木材
+        /// </summary>
+        public const int LGManorResourceName1310 = 221680684;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12011-Desc-13-2-0
+        /// 采集完成后可获得171-257个木材,106-158个中
+        /// 级木材,48-72个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc1320 = 62054959;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12012-Name-14-1-0
+        /// 12级木材
+        /// </summary>
+        public const int LGManorResourceName1410 = 2039202312;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12012-Desc-14-2-0
+        /// 采集完成后可获得186-280个木材,134-200个中
+        /// 级木材,68-102个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc1420 = 1030493927;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12013-Name-15-1-0
+        /// 13级木材
+        /// </summary>
+        public const int LGManorResourceName1510 = 1337914776;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12013-Desc-15-2-0
+        /// 采集完成后可获得199-299个木材,153-229个中
+        /// 级木材,86-130个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc1520 = 1233689803;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12014-Name-16-1-0
+        /// 14级木材
+        /// </summary>
+        public const int LGManorResourceName1610 = 1222168348;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12014-Desc-16-2-0
+        /// 采集完成后可获得231-347个木材,171-257个中
+        /// 级木材,106-158个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc1620 = 712152715;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12015-Name-17-1-0
+        /// 15级木材
+        /// </summary>
+        public const int LGManorResourceName1710 = 117030956;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12015-Desc-17-2-0
+        /// 采集完成后可获得266-398个木材,186-280个中
+        /// 级木材,134-200个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc1720 = 1886688231;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12016-Name-18-1-0
+        /// 16级木材
+        /// </summary>
+        public const int LGManorResourceName1810 = 1978530976;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12016-Desc-18-2-0
+        /// 采集完成后可获得302-454个木材,199-299个中
+        /// 级木材,153-229个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc1820 = 1945501023;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12017-Name-19-1-0
+        /// 17级木材
+        /// </summary>
+        public const int LGManorResourceName1910 = 1681157776;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12017-Desc-19-2-0
+        /// 采集完成后可获得342-512个木材,231-347个中
+        /// 级木材,171-257个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc1920 = 1165743019;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12018-Name-20-1-0
+        /// 18级木材
+        /// </summary>
+        public const int LGManorResourceName2010 = 121635497;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12018-Desc-20-2-0
+        /// 采集完成后可获得383-575个木材,266-398个中
+        /// 级木材,186-280个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc2020 = 1814370798;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12019-Name-21-1-0
+        /// 19级木材
+        /// </summary>
+        public const int LGManorResourceName2110 = 1434234417;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12019-Desc-21-2-0
+        /// 采集完成后可获得427-641个木材,302-454个中
+        /// 级木材,199-299个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc2120 = 2035190146;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12020-Name-22-1-0
+        /// 20级木材
+        /// </summary>
+        public const int LGManorResourceName2210 = 663617192;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12020-Desc-22-2-0
+        /// 采集完成后可获得474-710个木材,342-512个中
+        /// 级木材,231-347个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc2220 = 1740232495;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12021-Name-23-1-0
+        /// 21级木材
+        /// </summary>
+        public const int LGManorResourceName2310 = 1739942432;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12021-Desc-23-2-0
+        /// 采集完成后可获得522-784个木材,383-575个中
+        /// 级木材,266-398个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc2320 = 2108690139;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12022-Name-24-1-0
+        /// 22级木材
+        /// </summary>
+        public const int LGManorResourceName2410 = 936386264;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12022-Desc-24-2-0
+        /// 采集完成后可获得574-860个木材,427-641个中
+        /// 级木材,302-454个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc2420 = 1860252975;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12023-Name-25-1-0
+        /// 23级木材
+        /// </summary>
+        public const int LGManorResourceName2510 = 1649529208;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12023-Desc-25-2-0
+        /// 采集完成后可获得627-941个木材,474-710个中
+        /// 级木材,342-512个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc2520 = 238933363;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12024-Name-26-1-0
+        /// 24级木材
+        /// </summary>
+        public const int LGManorResourceName2610 = 707378720;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12024-Desc-26-2-0
+        /// 采集完成后可获得683-1025个木材,522-784个中
+        /// 级木材,383-575个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc2620 = 1483939111;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12025-Name-27-1-0
+        /// 25级木材
+        /// </summary>
+        public const int LGManorResourceName2710 = 91033928;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12025-Desc-27-2-0
+        /// 采集完成后可获得742-1112个木材,574-860个中
+        /// 级木材,427-641个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc2720 = 103345339;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12026-Name-28-1-0
+        /// 26级木材
+        /// </summary>
+        public const int LGManorResourceName2810 = 1726984752;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12026-Desc-28-2-0
+        /// 采集完成后可获得802-1204个木材,627-941个中
+        /// 级木材,474-710个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc2820 = 182491895;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12027-Name-29-1-0
+        /// 27级木材
+        /// </summary>
+        public const int LGManorResourceName2910 = 383606992;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12027-Desc-29-2-0
+        /// 采集完成后可获得866-1298个木材,683-1025个中
+        /// 级木材,522-784个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc2920 = 1007712931;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12028-Name-30-1-0
+        /// 28级木材
+        /// </summary>
+        public const int LGManorResourceName3010 = 733934347;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12028-Desc-30-2-0
+        /// 采集完成后可获得931-1397个木材,742-1112个中
+        /// 级木材,574-860个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc3020 = 1506186304;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12029-Name-31-1-0
+        /// 29级木材
+        /// </summary>
+        public const int LGManorResourceName3110 = 3374799;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12029-Desc-31-2-0
+        /// 采集完成后可获得999-1499个木材,802-1204个中
+        /// 级木材,627-941个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc3120 = 248713688;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12030-Name-32-1-0
+        /// 30级木材
+        /// </summary>
+        public const int LGManorResourceName3210 = 1911874796;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12030-Desc-32-2-0
+        /// 采集完成后可获得1070-1604个木材,866-1298个中
+        /// 级木材,683-1025个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc3220 = 402174899;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12031-Name-33-1-0
+        /// 31级木材
+        /// </summary>
+        public const int LGManorResourceName3310 = 1635717792;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12031-Desc-33-2-0
+        /// 采集完成后可获得1142-1714个木材,931-1397个中
+        /// 级木材,742-1112个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc3320 = 1610976859;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12032-Name-34-1-0
+        /// 32级木材
+        /// </summary>
+        public const int LGManorResourceName3410 = 1265552824;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12032-Desc-34-2-0
+        /// 采集完成后可获得1218-1826个木材,999-1499个中
+        /// 级木材,802-1204个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc3420 = 2139805711;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12033-Name-35-1-0
+        /// 33级木材
+        /// </summary>
+        public const int LGManorResourceName3510 = 1847167356;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12033-Desc-35-2-0
+        /// 采集完成后可获得1295-1943个木材,1070-1604个中
+        /// 级木材,866-1298个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc3520 = 1789800759;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12034-Name-36-1-0
+        /// 34级木材
+        /// </summary>
+        public const int LGManorResourceName3610 = 1653637868;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12034-Desc-36-2-0
+        /// 采集完成后可获得1375-2063个木材,1142-1714个中
+        /// 级木材,931-1397个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc3620 = 477852515;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12035-Name-37-1-0
+        /// 35级木材
+        /// </summary>
+        public const int LGManorResourceName3710 = 1172039832;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12035-Desc-37-2-0
+        /// 采集完成后可获得1455-2183个木材,1218-1826个中
+        /// 级木材,999-1499个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc3720 = 197102635;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12036-Name-38-1-0
+        /// 36级木材
+        /// </summary>
+        public const int LGManorResourceName3810 = 470667584;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12036-Desc-38-2-0
+        /// 采集完成后可获得1540-2310个木材,1295-1943个中
+        /// 级木材,1070-1604个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc3820 = 200615591;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12037-Name-39-1-0
+        /// 37级木材
+        /// </summary>
+        public const int LGManorResourceName3910 = 930849948;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12037-Desc-39-2-0
+        /// 采集完成后可获得1630-2444个木材,1375-2063个中
+        /// 级木材,1142-1714个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc3920 = 1732595087;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12038-Name-40-1-0
+        /// 38级木材
+        /// </summary>
+        public const int LGManorResourceName4010 = 1291092957;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12038-Desc-40-2-0
+        /// 采集完成后可获得1717-2576个木材,1455-2183个中
+        /// 级木材,1218-1826个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc4020 = 769006338;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12039-Name-41-1-0
+        /// 39级木材
+        /// </summary>
+        public const int LGManorResourceName4110 = 702007929;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12039-Desc-41-2-0
+        /// 采集完成后可获得1809-2714个木材,1540-2310个中
+        /// 级木材,1295-1943个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc4120 = 1710703834;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12040-Name-42-1-0
+        /// 40级木材
+        /// </summary>
+        public const int LGManorResourceName4210 = 1674599776;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-12040-Desc-42-2-0
+        /// 采集完成后可获得1906-2858个木材,1630-2444个中
+        /// 级木材,1375-2063个高级木材
+        /// </summary>
+        public const int LGManorResourceDesc4220 = 1791221783;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-14000-Name-43-1-0
+        /// 咕噜.加戏
+        /// </summary>
+        public const int LGManorResourceName4310 = 1552072065;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-14000-Desc-43-2-0
+        /// 让我给你变个戏法吧
+        /// </summary>
+        public const int LGManorResourceDesc4320 = 1221392146;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-14001-Name-44-1-0
+        /// 咕噜.砸场
+        /// </summary>
+        public const int LGManorResourceName4410 = 685330347;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-14001-Desc-44-2-0
+        /// 我是来砸场子的
+        /// </summary>
+        public const int LGManorResourceDesc4420 = 1871603736;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19001-Name-84-1-0
+        /// 1级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName8410 = 1303996774;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19001-Desc-84-2-0
+        /// 采集完成后可获得8-12个微光石
+        /// </summary>
+        public const int LGManorResourceDesc8420 = 1878560093;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19002-Name-85-1-0
+        /// 2级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName8510 = 1980846424;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19002-Desc-85-2-0
+        /// 采集完成后可获得12-18个微光石
+        /// </summary>
+        public const int LGManorResourceDesc8520 = 548251243;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19003-Name-86-1-0
+        /// 3级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName8610 = 1201363354;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19003-Desc-86-2-0
+        /// 采集完成后可获得21-31个微光石
+        /// </summary>
+        public const int LGManorResourceDesc8620 = 1913777561;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19004-Name-87-1-0
+        /// 4级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName8710 = 1525252040;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19004-Desc-87-2-0
+        /// 采集完成后可获得35-53个微光石,8-12个
+        /// 流星石
+        /// </summary>
+        public const int LGManorResourceDesc8720 = 241371283;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19005-Name-88-1-0
+        /// 5级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName8810 = 1392835374;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19005-Desc-88-2-0
+        /// 采集完成后可获得48-72个微光石,12-18个
+        /// 流星石
+        /// </summary>
+        public const int LGManorResourceDesc8820 = 908062549;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19006-Name-89-1-0
+        /// 6级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName8910 = 745843152;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19006-Desc-89-2-0
+        /// 采集完成后可获得68-102个微光石,21-31个
+        /// 流星石
+        /// </summary>
+        public const int LGManorResourceDesc8920 = 1689659243;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19007-Name-90-1-0
+        /// 7级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName9010 = 1961446177;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19007-Desc-90-2-0
+        /// 采集完成后可获得86-130个微光石,35-53个
+        /// 流星石,8-12个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc9020 = 531178886;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19008-Name-91-1-0
+        /// 8级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName9110 = 1388396415;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19008-Desc-91-2-0
+        /// 采集完成后可获得106-158个微光石,48-72个
+        /// 流星石,12-18个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc9120 = 2058040320;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19009-Name-92-1-0
+        /// 9级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName9210 = 617506813;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19009-Desc-92-2-0
+        /// 采集完成后可获得134-200个微光石,68-102个
+        /// 流星石,21-31个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc9220 = 836257978;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19010-Name-93-1-0
+        /// 10级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName9310 = 1200867628;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19010-Desc-93-2-0
+        /// 采集完成后可获得153-229个微光石,86-130个
+        /// 流星石,35-53个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc9320 = 901084079;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19011-Name-94-1-0
+        /// 11级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName9410 = 411874598;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19011-Desc-94-2-0
+        /// 采集完成后可获得171-257个微光石,106-158个
+        /// 流星石,48-72个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc9420 = 1382447773;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19012-Name-95-1-0
+        /// 12级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName9510 = 722915384;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19012-Desc-95-2-0
+        /// 采集完成后可获得186-280个微光石,134-200个
+        /// 流星石,68-102个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc9520 = 1664998859;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19013-Name-96-1-0
+        /// 13级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName9610 = 1135879366;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19013-Desc-96-2-0
+        /// 采集完成后可获得199-299个微光石,153-229个
+        /// 流星石,86-130个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc9620 = 1315320677;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19014-Name-97-1-0
+        /// 14级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName9710 = 1796915788;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19014-Desc-97-2-0
+        /// 采集完成后可获得231-347个微光石,171-257个
+        /// 流星石,106-158个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc9720 = 1900986727;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19015-Name-98-1-0
+        /// 15级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName9810 = 1625781726;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19015-Desc-98-2-0
+        /// 采集完成后可获得266-398个微光石,186-280个
+        /// 流星石,134-200个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc9820 = 638018789;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19016-Name-99-1-0
+        /// 16级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName9910 = 1365610496;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19016-Desc-99-2-0
+        /// 采集完成后可获得302-454个微光石,199-299个
+        /// 流星石,153-229个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc9920 = 746055867;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19017-Name-100-1-0
+        /// 17级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName10010 = 1187552870;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19017-Desc-100-2-0
+        /// 采集完成后可获得342-512个微光石,231-347个
+        /// 流星石,171-257个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc10020 = 1565679541;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19018-Name-101-1-0
+        /// 18级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName10110 = 586287766;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19018-Desc-101-2-0
+        /// 采集完成后可获得383-575个微光石,266-398个
+        /// 流星石,186-280个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc10120 = 1200874589;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19019-Name-102-1-0
+        /// 19级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName10210 = 254228978;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19019-Desc-102-2-0
+        /// 采集完成后可获得427-641个微光石,302-454个
+        /// 流星石,199-299个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc10220 = 2134065185;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19020-Name-103-1-0
+        /// 20级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName10310 = 2017049357;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19020-Desc-103-2-0
+        /// 采集完成后可获得474-710个微光石,342-512个
+        /// 流星石,231-347个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc10320 = 647277014;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19021-Name-104-1-0
+        /// 21级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName10410 = 172444261;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19021-Desc-104-2-0
+        /// 采集完成后可获得522-784个微光石,383-575个
+        /// 流星石,266-398个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc10420 = 1384191710;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19022-Name-105-1-0
+        /// 22级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName10510 = 1638093873;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19022-Desc-105-2-0
+        /// 采集完成后可获得574-860个微光石,427-641个
+        /// 流星石,302-454个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc10520 = 1588400730;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19023-Name-106-1-0
+        /// 23级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName10610 = 1156416945;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19023-Desc-106-2-0
+        /// 采集完成后可获得627-941个微光石,474-710个
+        /// 流星石,342-512个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc10620 = 1115994306;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19024-Name-107-1-0
+        /// 24级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName10710 = 1311787445;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19024-Desc-107-2-0
+        /// 采集完成后可获得683-1025个微光石,522-784个
+        /// 流星石,383-575个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc10720 = 1241243710;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19025-Name-108-1-0
+        /// 25级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName10810 = 1964318733;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19025-Desc-108-2-0
+        /// 采集完成后可获得742-1112个微光石,574-860个
+        /// 流星石,427-641个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc10820 = 1496891606;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19026-Name-109-1-0
+        /// 26级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName10910 = 1131469169;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19026-Desc-109-2-0
+        /// 采集完成后可获得802-1204个微光石,627-941个
+        /// 流星石,474-710个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc10920 = 1325274762;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19027-Name-110-1-0
+        /// 27级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName11010 = 1221556014;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19027-Desc-110-2-0
+        /// 采集完成后可获得866-1298个微光石,683-1025个
+        /// 流星石,522-784个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc11020 = 686730641;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19028-Name-111-1-0
+        /// 28级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName11110 = 884925438;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19028-Desc-111-2-0
+        /// 采集完成后可获得931-1397个微光石,742-1112个
+        /// 流星石,574-860个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc11120 = 1632862073;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19029-Name-112-1-0
+        /// 29级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName11210 = 123117274;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19029-Desc-112-2-0
+        /// 采集完成后可获得999-1499个微光石,802-1204个
+        /// 流星石,627-941个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc11220 = 1077574421;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19030-Name-113-1-0
+        /// 30级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName11310 = 1073991627;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19030-Desc-113-2-0
+        /// 采集完成后可获得1070-1604个微光石,866-1298个
+        /// 流星石,683-1025个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc11320 = 6385976;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19031-Name-114-1-0
+        /// 31级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName11410 = 2060202303;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19031-Desc-114-2-0
+        /// 采集完成后可获得1142-1714个微光石,931-1397个
+        /// 流星石,742-1112个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc11420 = 50386188;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19032-Name-115-1-0
+        /// 32级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName11510 = 1775051863;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19032-Desc-115-2-0
+        /// 采集完成后可获得1218-1826个微光石,999-1499个
+        /// 流星石,802-1204个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc11520 = 1308525572;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19033-Name-116-1-0
+        /// 33级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName11610 = 265195971;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19033-Desc-116-2-0
+        /// 采集完成后可获得1295-1943个微光石,1070-1604个
+        /// 流星石,866-1298个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc11620 = 1546741936;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19034-Name-117-1-0
+        /// 34级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName11710 = 1047042227;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19034-Desc-117-2-0
+        /// 采集完成后可获得1375-2063个微光石,1142-1714个
+        /// 流星石,931-1397个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc11720 = 498703864;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19035-Name-118-1-0
+        /// 35级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName11810 = 1334420863;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19035-Desc-118-2-0
+        /// 采集完成后可获得1455-2183个微光石,1218-1826个
+        /// 流星石,999-1499个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc11820 = 1097019604;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19036-Name-119-1-0
+        /// 36级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName11910 = 619218247;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19036-Desc-119-2-0
+        /// 采集完成后可获得1540-2310个微光石,1295-1943个
+        /// 流星石,1070-1604个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc11920 = 1644003964;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19037-Name-120-1-0
+        /// 37级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName12010 = 359686202;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19037-Desc-120-2-0
+        /// 采集完成后可获得1630-2444个微光石,1375-2063个
+        /// 流星石,1142-1714个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc12020 = 1932897689;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19038-Name-121-1-0
+        /// 38级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName12110 = 37553234;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19038-Desc-121-2-0
+        /// 采集完成后可获得1717-2576个微光石,1455-2183个
+        /// 流星石,1218-1826个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc12120 = 379736081;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19039-Name-122-1-0
+        /// 39级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName12210 = 208514430;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19039-Desc-122-2-0
+        /// 采集完成后可获得1809-2714个微光石,1540-2310个
+        /// 流星石,1295-1943个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc12220 = 1152297789;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19040-Name-123-1-0
+        /// 40级陨石矿物
+        /// </summary>
+        public const int LGManorResourceName12310 = 683526705;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-19040-Desc-123-2-0
+        /// 采集完成后可获得1906-2858个微光石,1630-2444个
+        /// 流星石,1375-2063个月亮石
+        /// </summary>
+        public const int LGManorResourceDesc12320 = 2335050;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30001-Name-124-1-0
+        /// 1级食物
+        /// </summary>
+        public const int LGManorResourceName12410 = 874574360;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30001-Desc-124-2-0
+        /// 采集完成后可获得1-2个食物
+        /// </summary>
+        public const int LGManorResourceDesc12420 = 1950679463;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30002-Name-125-1-0
+        /// 2级食物
+        /// </summary>
+        public const int LGManorResourceName12510 = 393751552;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30002-Desc-125-2-0
+        /// 采集完成后可获得2-3个食物
+        /// </summary>
+        public const int LGManorResourceDesc12520 = 163223383;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30003-Name-126-1-0
+        /// 3级食物
+        /// </summary>
+        public const int LGManorResourceName12610 = 64451664;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30003-Desc-126-2-0
+        /// 采集完成后可获得3-4个食物
+        /// </summary>
+        public const int LGManorResourceDesc12620 = 1876987911;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30004-Name-127-1-0
+        /// 4级食物
+        /// </summary>
+        public const int LGManorResourceName12710 = 622426640;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30004-Desc-127-2-0
+        /// 采集完成后可获得4-6个食物
+        /// </summary>
+        public const int LGManorResourceDesc12720 = 571966727;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30005-Name-128-1-0
+        /// 5级食物
+        /// </summary>
+        public const int LGManorResourceName12810 = 446377688;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30005-Desc-128-2-0
+        /// 采集完成后可获得5-8个食物
+        /// </summary>
+        public const int LGManorResourceDesc12820 = 1663399063;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30006-Name-129-1-0
+        /// 6级食物
+        /// </summary>
+        public const int LGManorResourceName12910 = 1422522160;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30006-Desc-129-2-0
+        /// 采集完成后可获得6-10个食物
+        /// </summary>
+        public const int LGManorResourceDesc12920 = 5326503;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30007-Name-130-1-0
+        /// 7级食物
+        /// </summary>
+        public const int LGManorResourceName13010 = 2109676291;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30007-Desc-130-2-0
+        /// 采集完成后可获得7-11个食物
+        /// </summary>
+        public const int LGManorResourceDesc13020 = 1066532328;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30008-Name-131-1-0
+        /// 8级食物
+        /// </summary>
+        public const int LGManorResourceName13110 = 2000727295;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30008-Desc-131-2-0
+        /// 采集完成后可获得8-13个食物
+        /// </summary>
+        public const int LGManorResourceDesc13120 = 1172295860;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30009-Name-132-1-0
+        /// 9级食物
+        /// </summary>
+        public const int LGManorResourceName13210 = 356689779;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30009-Desc-132-2-0
+        /// 采集完成后可获得10-16个食物
+        /// </summary>
+        public const int LGManorResourceDesc13220 = 454912448;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30010-Name-133-1-0
+        /// 10级食物
+        /// </summary>
+        public const int LGManorResourceName13310 = 554296814;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30010-Desc-133-2-0
+        /// 采集完成后可获得12-19个食物
+        /// </summary>
+        public const int LGManorResourceDesc13320 = 1235692329;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30011-Name-134-1-0
+        /// 11级食物
+        /// </summary>
+        public const int LGManorResourceName13410 = 1576616834;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30011-Desc-134-2-0
+        /// 采集完成后可获得14-22个食物
+        /// </summary>
+        public const int LGManorResourceDesc13420 = 1519957365;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30012-Name-135-1-0
+        /// 12级食物
+        /// </summary>
+        public const int LGManorResourceName13510 = 411573318;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30012-Desc-135-2-0
+        /// 采集完成后可获得16-25个食物
+        /// </summary>
+        public const int LGManorResourceDesc13520 = 1298315281;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30013-Name-136-1-0
+        /// 13级食物
+        /// </summary>
+        public const int LGManorResourceName13610 = 2192154;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30013-Desc-136-2-0
+        /// 采集完成后可获得18-28个食物
+        /// </summary>
+        public const int LGManorResourceDesc13620 = 537336269;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30014-Name-137-1-0
+        /// 14级食物
+        /// </summary>
+        public const int LGManorResourceName13710 = 1676207206;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30014-Desc-137-2-0
+        /// 采集完成后可获得21-32个食物
+        /// </summary>
+        public const int LGManorResourceDesc13720 = 2034966137;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30015-Name-138-1-0
+        /// 15级食物
+        /// </summary>
+        public const int LGManorResourceName13810 = 698892162;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30015-Desc-138-2-0
+        /// 采集完成后可获得24-36个食物
+        /// </summary>
+        public const int LGManorResourceDesc13820 = 1107036189;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30016-Name-139-1-0
+        /// 16级食物
+        /// </summary>
+        public const int LGManorResourceName13910 = 467029582;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30016-Desc-139-2-0
+        /// 采集完成后可获得26-40个食物
+        /// </summary>
+        public const int LGManorResourceDesc13920 = 1864670897;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30017-Name-140-1-0
+        /// 17级食物
+        /// </summary>
+        public const int LGManorResourceName14010 = 901525035;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30017-Desc-140-2-0
+        /// 采集完成后可获得29-45个食物
+        /// </summary>
+        public const int LGManorResourceDesc14020 = 1198020996;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30018-Name-141-1-0
+        /// 18级食物
+        /// </summary>
+        public const int LGManorResourceName14110 = 2001632055;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30018-Desc-141-2-0
+        /// 采集完成后可获得33-50个食物
+        /// </summary>
+        public const int LGManorResourceDesc14120 = 690814720;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30019-Name-142-1-0
+        /// 19级食物
+        /// </summary>
+        public const int LGManorResourceName14210 = 754359435;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30019-Desc-142-2-0
+        /// 采集完成后可获得37-56个食物
+        /// </summary>
+        public const int LGManorResourceDesc14220 = 695344868;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30020-Name-143-1-0
+        /// 20级食物
+        /// </summary>
+        public const int LGManorResourceName14310 = 1484702112;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30020-Desc-143-2-0
+        /// 采集完成后可获得41-62个食物
+        /// </summary>
+        public const int LGManorResourceDesc14320 = 1195213919;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30021-Name-144-1-0
+        /// 21级食物
+        /// </summary>
+        public const int LGManorResourceName14410 = 1980288056;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30021-Desc-144-2-0
+        /// 采集完成后可获得46-69个食物
+        /// </summary>
+        public const int LGManorResourceDesc14420 = 607560431;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30022-Name-145-1-0
+        /// 22级食物
+        /// </summary>
+        public const int LGManorResourceName14510 = 1031345088;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30022-Desc-145-2-0
+        /// 采集完成后可获得51-77个食物
+        /// </summary>
+        public const int LGManorResourceDesc14520 = 1175399759;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30023-Name-146-1-0
+        /// 23级食物
+        /// </summary>
+        public const int LGManorResourceName14610 = 2126156192;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30023-Desc-146-2-0
+        /// 采集完成后可获得57-86个食物
+        /// </summary>
+        public const int LGManorResourceDesc14620 = 154311791;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30024-Name-147-1-0
+        /// 24级食物
+        /// </summary>
+        public const int LGManorResourceName14710 = 999126288;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30024-Desc-147-2-0
+        /// 采集完成后可获得64-96个食物
+        /// </summary>
+        public const int LGManorResourceDesc14720 = 234470767;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30025-Name-148-1-0
+        /// 25级食物
+        /// </summary>
+        public const int LGManorResourceName14810 = 658062664;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30025-Desc-148-2-0
+        /// 采集完成后可获得71-107个食物
+        /// </summary>
+        public const int LGManorResourceDesc14820 = 628319551;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30026-Name-149-1-0
+        /// 26级食物
+        /// </summary>
+        public const int LGManorResourceName14910 = 984951696;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30026-Desc-149-2-0
+        /// 采集完成后可获得79-119个食物
+        /// </summary>
+        public const int LGManorResourceDesc14920 = 1699620895;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30027-Name-150-1-0
+        /// 27级食物
+        /// </summary>
+        public const int LGManorResourceName15010 = 2133706019;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30027-Desc-150-2-0
+        /// 采集完成后可获得88-133个食物
+        /// </summary>
+        public const int LGManorResourceDesc15020 = 778363552;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30028-Name-151-1-0
+        /// 28级食物
+        /// </summary>
+        public const int LGManorResourceName15110 = 417927263;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30028-Desc-151-2-0
+        /// 采集完成后可获得96-146个食物
+        /// </summary>
+        public const int LGManorResourceDesc15120 = 322612652;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30029-Name-152-1-0
+        /// 29级食物
+        /// </summary>
+        public const int LGManorResourceName15210 = 1707355795;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30029-Desc-152-2-0
+        /// 采集完成后可获得106-159个食物
+        /// </summary>
+        public const int LGManorResourceDesc15220 = 619431720;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30030-Name-153-1-0
+        /// 30级食物
+        /// </summary>
+        public const int LGManorResourceName15310 = 1523551778;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30030-Desc-153-2-0
+        /// 采集完成后可获得116-174个食物
+        /// </summary>
+        public const int LGManorResourceDesc15320 = 780773741;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30031-Name-154-1-0
+        /// 31级食物
+        /// </summary>
+        public const int LGManorResourceName15410 = 225083182;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30031-Desc-154-2-0
+        /// 采集完成后可获得127-191个食物
+        /// </summary>
+        public const int LGManorResourceDesc15420 = 870339665;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30032-Name-155-1-0
+        /// 32级食物
+        /// </summary>
+        public const int LGManorResourceName15510 = 1127444290;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30032-Desc-155-2-0
+        /// 采集完成后可获得140-210个食物
+        /// </summary>
+        public const int LGManorResourceDesc15520 = 579198445;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30033-Name-156-1-0
+        /// 33级食物
+        /// </summary>
+        public const int LGManorResourceName15610 = 1043910022;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30033-Desc-156-2-0
+        /// 采集完成后可获得154-231个食物
+        /// </summary>
+        public const int LGManorResourceDesc15620 = 1752614473;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30034-Name-157-1-0
+        /// 34级食物
+        /// </summary>
+        public const int LGManorResourceName15710 = 1461816186;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30034-Desc-157-2-0
+        /// 采集完成后可获得169-254个食物
+        /// </summary>
+        public const int LGManorResourceDesc15720 = 1272811501;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30035-Name-158-1-0
+        /// 35级食物
+        /// </summary>
+        public const int LGManorResourceName15810 = 1958180030;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30035-Desc-158-2-0
+        /// 采集完成后可获得186-280个食物
+        /// </summary>
+        public const int LGManorResourceDesc15820 = 302705033;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30036-Name-159-1-0
+        /// 36级食物
+        /// </summary>
+        public const int LGManorResourceName15910 = 1293038698;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30036-Desc-159-2-0
+        /// 采集完成后可获得205-308个食物
+        /// </summary>
+        public const int LGManorResourceDesc15920 = 743846845;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30037-Name-160-1-0
+        /// 37级食物
+        /// </summary>
+        public const int LGManorResourceName16010 = 1359308611;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30037-Desc-160-2-0
+        /// 采集完成后可获得232-348个食物
+        /// </summary>
+        public const int LGManorResourceDesc16020 = 1244093004;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30038-Name-161-1-0
+        /// 38级食物
+        /// </summary>
+        public const int LGManorResourceName16110 = 2101620191;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30038-Desc-161-2-0
+        /// 采集完成后可获得263-392个食物
+        /// </summary>
+        public const int LGManorResourceDesc16120 = 15644688;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30039-Name-162-1-0
+        /// 39级食物
+        /// </summary>
+        public const int LGManorResourceName16210 = 1225218003;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30039-Desc-162-2-0
+        /// 采集完成后可获得298-443个食物
+        /// </summary>
+        public const int LGManorResourceDesc16220 = 539822780;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30040-Name-163-1-0
+        /// 40级食物
+        /// </summary>
+        public const int LGManorResourceName16310 = 503679696;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-30040-Desc-163-2-0
+        /// 采集完成后可获得337-500个食物
+        /// </summary>
+        public const int LGManorResourceDesc16320 = 1274861183;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90001-Name-164-1-0
+        /// 1级随机资源
+        /// </summary>
+        public const int LGManorResourceName16410 = 644031634;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90001-Desc-164-2-0
+        /// 采集完成后获得8-12随机资源
+        /// </summary>
+        public const int LGManorResourceDesc16420 = 770725761;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90002-Name-165-1-0
+        /// 2级随机资源
+        /// </summary>
+        public const int LGManorResourceName16510 = 2104796134;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90002-Desc-165-2-0
+        /// 采集完成后获得12-18随机资源
+        /// </summary>
+        public const int LGManorResourceDesc16520 = 882065893;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90003-Name-166-1-0
+        /// 3级随机资源
+        /// </summary>
+        public const int LGManorResourceName16610 = 995675962;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90003-Desc-166-2-0
+        /// 采集完成后获得21-31随机资源
+        /// </summary>
+        public const int LGManorResourceDesc16620 = 2097730721;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90004-Name-167-1-0
+        /// 4级随机资源
+        /// </summary>
+        public const int LGManorResourceName16710 = 1794035190;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90004-Desc-167-2-0
+        /// 采集完成后获得8-53随机资源*2
+        /// </summary>
+        public const int LGManorResourceDesc16720 = 1515343429;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90005-Name-168-1-0
+        /// 5级随机资源
+        /// </summary>
+        public const int LGManorResourceName16810 = 567981250;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90005-Desc-168-2-0
+        /// 采集完成后获得12-72随机资源*2
+        /// </summary>
+        public const int LGManorResourceDesc16820 = 1899860561;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90006-Name-169-1-0
+        /// 6级随机资源
+        /// </summary>
+        public const int LGManorResourceName16910 = 615005390;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90006-Desc-169-2-0
+        /// 采集完成后获得21-102随机资源*2
+        /// </summary>
+        public const int LGManorResourceDesc16920 = 1176613277;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90007-Name-170-1-0
+        /// 7级随机资源
+        /// </summary>
+        public const int LGManorResourceName17010 = 1084721809;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90007-Desc-170-2-0
+        /// 采集完成后获得8-130随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc17020 = 1917778718;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90008-Name-171-1-0
+        /// 8级随机资源
+        /// </summary>
+        public const int LGManorResourceName17110 = 1214125249;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90008-Desc-171-2-0
+        /// 采集完成后获得12-158随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc17120 = 1557309894;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90009-Name-172-1-0
+        /// 9级随机资源
+        /// </summary>
+        public const int LGManorResourceName17210 = 65155377;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90009-Desc-172-2-0
+        /// 采集完成后获得21-200随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc17220 = 1632352630;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90010-Name-173-1-0
+        /// 10级随机资源
+        /// </summary>
+        public const int LGManorResourceName17310 = 1812964716;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90010-Desc-173-2-0
+        /// 采集完成后获得35-229随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc17320 = 1170050743;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90011-Name-174-1-0
+        /// 11级随机资源
+        /// </summary>
+        public const int LGManorResourceName17410 = 170553740;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90011-Desc-174-2-0
+        /// 采集完成后获得48-257随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc17420 = 196310087;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90012-Name-175-1-0
+        /// 12级随机资源
+        /// </summary>
+        public const int LGManorResourceName17510 = 751343876;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90012-Desc-175-2-0
+        /// 采集完成后获得68-280随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc17520 = 298631199;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90013-Name-176-1-0
+        /// 13级随机资源
+        /// </summary>
+        public const int LGManorResourceName17610 = 1876309332;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90013-Desc-176-2-0
+        /// 采集完成后获得86-299随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc17620 = 1446987695;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90014-Name-177-1-0
+        /// 14级随机资源
+        /// </summary>
+        public const int LGManorResourceName17710 = 775582364;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90014-Desc-177-2-0
+        /// 采集完成后获得106-347随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc17720 = 133103103;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90015-Name-178-1-0
+        /// 15级随机资源
+        /// </summary>
+        public const int LGManorResourceName17810 = 771866908;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90015-Desc-178-2-0
+        /// 采集完成后获得134-398随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc17820 = 1210767487;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90016-Name-179-1-0
+        /// 16级随机资源
+        /// </summary>
+        public const int LGManorResourceName17910 = 597095412;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90016-Desc-179-2-0
+        /// 采集完成后获得153-454随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc17920 = 166530791;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90017-Name-180-1-0
+        /// 17级随机资源
+        /// </summary>
+        public const int LGManorResourceName18010 = 916707133;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90017-Desc-180-2-0
+        /// 采集完成后获得171-512随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc18020 = 1406763030;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90018-Name-181-1-0
+        /// 18级随机资源
+        /// </summary>
+        public const int LGManorResourceName18110 = 622421173;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90018-Desc-181-2-0
+        /// 采集完成后获得186-575随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc18120 = 1452989350;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90019-Name-182-1-0
+        /// 19级随机资源
+        /// </summary>
+        public const int LGManorResourceName18210 = 330657877;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90019-Desc-182-2-0
+        /// 采集完成后获得199-641随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc18220 = 443016766;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90020-Name-183-1-0
+        /// 20级随机资源
+        /// </summary>
+        public const int LGManorResourceName18310 = 2011575470;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90020-Desc-183-2-0
+        /// 采集完成后获得231-710随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc18320 = 2004319893;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90021-Name-184-1-0
+        /// 21级随机资源
+        /// </summary>
+        public const int LGManorResourceName18410 = 485619650;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90021-Desc-184-2-0
+        /// 采集完成后获得266-784随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc18420 = 2014687289;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90022-Name-185-1-0
+        /// 22级随机资源
+        /// </summary>
+        public const int LGManorResourceName18510 = 509997446;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90022-Desc-185-2-0
+        /// 采集完成后获得302-860随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc18520 = 1478170669;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90023-Name-186-1-0
+        /// 23级随机资源
+        /// </summary>
+        public const int LGManorResourceName18610 = 1962128058;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90023-Desc-186-2-0
+        /// 采集完成后获得342-941随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc18620 = 688515913;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90024-Name-187-1-0
+        /// 24级随机资源
+        /// </summary>
+        public const int LGManorResourceName18710 = 379555158;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90024-Desc-187-2-0
+        /// 采集完成后获得383-1025随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc18720 = 1788323245;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90025-Name-188-1-0
+        /// 25级随机资源
+        /// </summary>
+        public const int LGManorResourceName18810 = 90570818;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90025-Desc-188-2-0
+        /// 采集完成后获得427-1112随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc18820 = 651680265;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90026-Name-189-1-0
+        /// 26级随机资源
+        /// </summary>
+        public const int LGManorResourceName18910 = 1014213550;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90026-Desc-189-2-0
+        /// 采集完成后获得474-1204随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc18920 = 2004413813;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90027-Name-190-1-0
+        /// 27级随机资源
+        /// </summary>
+        public const int LGManorResourceName19010 = 1629494945;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90027-Desc-190-2-0
+        /// 采集完成后获得522-1298随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc19020 = 125584534;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90028-Name-191-1-0
+        /// 28级随机资源
+        /// </summary>
+        public const int LGManorResourceName19110 = 1551153409;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90028-Desc-191-2-0
+        /// 采集完成后获得574-1397随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc19120 = 1473287054;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90029-Name-192-1-0
+        /// 29级随机资源
+        /// </summary>
+        public const int LGManorResourceName19210 = 1860153217;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90029-Desc-192-2-0
+        /// 采集完成后获得627-1499随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc19220 = 717235054;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90030-Name-193-1-0
+        /// 30级随机资源
+        /// </summary>
+        public const int LGManorResourceName19310 = 1205120920;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90030-Desc-193-2-0
+        /// 采集完成后获得683-1604随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc19320 = 1185775843;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90031-Name-194-1-0
+        /// 31级随机资源
+        /// </summary>
+        public const int LGManorResourceName19410 = 1348962176;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90031-Desc-194-2-0
+        /// 采集完成后获得742-1714随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc19420 = 247403563;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90032-Name-195-1-0
+        /// 32级随机资源
+        /// </summary>
+        public const int LGManorResourceName19510 = 466753640;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90032-Desc-195-2-0
+        /// 采集完成后获得802-1826随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc19520 = 204856707;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90033-Name-196-1-0
+        /// 33级随机资源
+        /// </summary>
+        public const int LGManorResourceName19610 = 1876106984;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90033-Desc-196-2-0
+        /// 采集完成后获得866-1943随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc19620 = 1062835475;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90034-Name-197-1-0
+        /// 34级随机资源
+        /// </summary>
+        public const int LGManorResourceName19710 = 934632792;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90034-Desc-197-2-0
+        /// 采集完成后获得931-2063随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc19720 = 430298379;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90035-Name-198-1-0
+        /// 35级随机资源
+        /// </summary>
+        public const int LGManorResourceName19810 = 1428035760;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90035-Desc-198-2-0
+        /// 采集完成后获得999-2183随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc19820 = 337506963;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90036-Name-199-1-0
+        /// 36级随机资源
+        /// </summary>
+        public const int LGManorResourceName19910 = 644568616;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90036-Desc-199-2-0
+        /// 采集完成后获得1070-2310随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc19920 = 337818923;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90037-Name-200-1-0
+        /// 37级随机资源
+        /// </summary>
+        public const int LGManorResourceName20010 = 933094222;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90037-Desc-200-2-0
+        /// 采集完成后获得1142-2444随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc20020 = 1227493477;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90038-Name-201-1-0
+        /// 38级随机资源
+        /// </summary>
+        public const int LGManorResourceName20110 = 1838353290;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90038-Desc-201-2-0
+        /// 采集完成后获得1218-2576随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc20120 = 840957145;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90039-Name-202-1-0
+        /// 39级随机资源
+        /// </summary>
+        public const int LGManorResourceName20210 = 819935102;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90039-Desc-202-2-0
+        /// 采集完成后获得1295-2714随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc20220 = 313213349;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90040-Name-203-1-0
+        /// 40级随机资源
+        /// </summary>
+        public const int LGManorResourceName20310 = 977706053;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-90040-Desc-203-2-0
+        /// 采集完成后获得1375-2858随机资源*3
+        /// </summary>
+        public const int LGManorResourceDesc20320 = 1048203854;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91001-Name-204-1-0
+        /// 1级枫叶
+        /// </summary>
+        public const int LGManorResourceName20410 = 2082444582;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91001-Desc-204-2-0
+        /// 采集完成后可获得8-12个枫叶
+        /// </summary>
+        public const int LGManorResourceDesc20420 = 704666045;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91002-Name-205-1-0
+        /// 2级枫叶
+        /// </summary>
+        public const int LGManorResourceName20510 = 1756959518;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91002-Desc-205-2-0
+        /// 采集完成后可获得12-18个枫叶
+        /// </summary>
+        public const int LGManorResourceDesc20520 = 454550869;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91003-Name-206-1-0
+        /// 3级枫叶
+        /// </summary>
+        public const int LGManorResourceName20610 = 979372090;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91003-Desc-206-2-0
+        /// 采集完成后可获得21-31个枫叶
+        /// </summary>
+        public const int LGManorResourceDesc20620 = 1493739993;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91004-Name-207-1-0
+        /// 4级枫叶
+        /// </summary>
+        public const int LGManorResourceName20710 = 1710957506;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91004-Desc-207-2-0
+        /// 采集完成后可获得35-53个枫叶,8-12个中
+        /// 级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc20720 = 1038358633;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91005-Name-208-1-0
+        /// 5级枫叶
+        /// </summary>
+        public const int LGManorResourceName20810 = 2026290470;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91005-Desc-208-2-0
+        /// 采集完成后可获得48-72个枫叶,12-18个中
+        /// 级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc20820 = 1468055549;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91006-Name-209-1-0
+        /// 6级枫叶
+        /// </summary>
+        public const int LGManorResourceName20910 = 943181182;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91006-Desc-209-2-0
+        /// 采集完成后可获得68-102个枫叶,21-31个中
+        /// 级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc20920 = 1582121973;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91007-Name-210-1-0
+        /// 7级枫叶
+        /// </summary>
+        public const int LGManorResourceName21010 = 1350304409;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91007-Desc-210-2-0
+        /// 采集完成后可获得86-130个枫叶,35-53个中
+        /// 级枫叶,8-12个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc21020 = 1526063118;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91008-Name-211-1-0
+        /// 8级枫叶
+        /// </summary>
+        public const int LGManorResourceName21110 = 1641493677;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91008-Desc-211-2-0
+        /// 采集完成后可获得106-158个枫叶,48-72个中
+        /// 级枫叶,12-18个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc21120 = 1647569306;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91009-Name-212-1-0
+        /// 9级枫叶
+        /// </summary>
+        public const int LGManorResourceName21210 = 1261539229;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91009-Desc-212-2-0
+        /// 采集完成后可获得134-200个枫叶,68-102个中
+        /// 级枫叶,21-31个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc21220 = 800257914;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91010-Name-213-1-0
+        /// 10级枫叶
+        /// </summary>
+        public const int LGManorResourceName21310 = 1291698444;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91010-Desc-213-2-0
+        /// 采集完成后可获得153-229个枫叶,86-130个中
+        /// 级枫叶,35-53个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc21320 = 1109316399;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91011-Name-214-1-0
+        /// 11级枫叶
+        /// </summary>
+        public const int LGManorResourceName21410 = 1294269444;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91011-Desc-214-2-0
+        /// 采集完成后可获得171-257个枫叶,106-158个中
+        /// 级枫叶,48-72个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc21420 = 254109079;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91012-Name-215-1-0
+        /// 12级枫叶
+        /// </summary>
+        public const int LGManorResourceName21510 = 383508920;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91012-Desc-215-2-0
+        /// 采集完成后可获得186-280个枫叶,134-200个中
+        /// 级枫叶,68-102个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc21520 = 1418929643;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91013-Name-216-1-0
+        /// 13级枫叶
+        /// </summary>
+        public const int LGManorResourceName21610 = 1050229992;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91013-Desc-216-2-0
+        /// 采集完成后可获得199-299个枫叶,153-229个中
+        /// 级枫叶,86-130个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc21620 = 1932139467;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91014-Name-217-1-0
+        /// 14级枫叶
+        /// </summary>
+        public const int LGManorResourceName21710 = 227431716;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91014-Desc-217-2-0
+        /// 采集完成后可获得231-347个枫叶,171-257个中
+        /// 级枫叶,106-158个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc21720 = 1858329935;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91015-Name-218-1-0
+        /// 15级枫叶
+        /// </summary>
+        public const int LGManorResourceName21810 = 692349100;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91015-Desc-218-2-0
+        /// 采集完成后可获得266-398个枫叶,186-280个中
+        /// 级枫叶,134-200个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc21820 = 1647903991;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91016-Name-219-1-0
+        /// 16级枫叶
+        /// </summary>
+        public const int LGManorResourceName21910 = 1942165304;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91016-Desc-219-2-0
+        /// 采集完成后可获得302-454个枫叶,199-299个中
+        /// 级枫叶,153-229个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc21920 = 1375543843;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91017-Name-220-1-0
+        /// 17级枫叶
+        /// </summary>
+        public const int LGManorResourceName22010 = 59190197;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91017-Desc-220-2-0
+        /// 采集完成后可获得342-512个枫叶,231-347个中
+        /// 级枫叶,171-257个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc22020 = 353222470;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91018-Name-221-1-0
+        /// 18级枫叶
+        /// </summary>
+        public const int LGManorResourceName22110 = 1521167089;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91018-Desc-221-2-0
+        /// 采集完成后可获得383-575个枫叶,266-398个中
+        /// 级枫叶,186-280个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc22120 = 1087459938;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91019-Name-222-1-0
+        /// 19级枫叶
+        /// </summary>
+        public const int LGManorResourceName22210 = 627354313;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91019-Desc-222-2-0
+        /// 采集完成后可获得427-641个枫叶,302-454个中
+        /// 级枫叶,199-299个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc22220 = 2130286634;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91020-Name-223-1-0
+        /// 20级枫叶
+        /// </summary>
+        public const int LGManorResourceName22310 = 1898971438;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91020-Desc-223-2-0
+        /// 采集完成后可获得474-710个枫叶,342-512个中
+        /// 级枫叶,231-347个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc22320 = 1622380821;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91021-Name-224-1-0
+        /// 21级枫叶
+        /// </summary>
+        public const int LGManorResourceName22410 = 855349226;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91021-Desc-224-2-0
+        /// 采集完成后可获得522-784个枫叶,383-575个中
+        /// 级枫叶,266-398个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc22420 = 1803507737;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91022-Name-225-1-0
+        /// 22级枫叶
+        /// </summary>
+        public const int LGManorResourceName22510 = 1729567922;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91022-Desc-225-2-0
+        /// 采集完成后可获得574-860个枫叶,427-641个中
+        /// 级枫叶,302-454个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc22520 = 236482169;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91023-Name-226-1-0
+        /// 23级枫叶
+        /// </summary>
+        public const int LGManorResourceName22610 = 473947654;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91023-Desc-226-2-0
+        /// 采集完成后可获得627-941个枫叶,474-710个中
+        /// 级枫叶,342-512个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc22620 = 1529725037;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91024-Name-227-1-0
+        /// 24级枫叶
+        /// </summary>
+        public const int LGManorResourceName22710 = 1351378798;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91024-Desc-227-2-0
+        /// 采集完成后可获得683-1025个枫叶,522-784个中
+        /// 级枫叶,383-575个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc22720 = 1027017861;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91025-Name-228-1-0
+        /// 25级枫叶
+        /// </summary>
+        public const int LGManorResourceName22810 = 1877710674;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91025-Desc-228-2-0
+        /// 采集完成后可获得742-1112个枫叶,574-860个中
+        /// 级枫叶,427-641个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc22820 = 759320305;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91026-Name-229-1-0
+        /// 26级枫叶
+        /// </summary>
+        public const int LGManorResourceName22910 = 837033418;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91026-Desc-229-2-0
+        /// 采集完成后可获得802-1204个枫叶,627-941个中
+        /// 级枫叶,474-710个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc22920 = 1685040529;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91027-Name-230-1-0
+        /// 27级枫叶
+        /// </summary>
+        public const int LGManorResourceName23010 = 476225229;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91027-Desc-230-2-0
+        /// 采集完成后可获得866-1298个枫叶,683-1025个中
+        /// 级枫叶,522-784个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc23020 = 697584794;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91028-Name-231-1-0
+        /// 28级枫叶
+        /// </summary>
+        public const int LGManorResourceName23110 = 699354337;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91028-Desc-231-2-0
+        /// 采集完成后可获得931-1397个枫叶,742-1112个中
+        /// 级枫叶,574-860个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc23120 = 964579630;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91029-Name-232-1-0
+        /// 29级枫叶
+        /// </summary>
+        public const int LGManorResourceName23210 = 166940329;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91029-Desc-232-2-0
+        /// 采集完成后可获得999-1499个枫叶,802-1204个中
+        /// 级枫叶,627-941个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc23220 = 1782428398;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91030-Name-233-1-0
+        /// 30级枫叶
+        /// </summary>
+        public const int LGManorResourceName23310 = 145403972;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91030-Desc-233-2-0
+        /// 采集完成后可获得1070-1604个枫叶,866-1298个中
+        /// 级枫叶,683-1025个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc23320 = 32243751;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91031-Name-234-1-0
+        /// 31级枫叶
+        /// </summary>
+        public const int LGManorResourceName23410 = 826356852;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91031-Desc-234-2-0
+        /// 采集完成后可获得1142-1714个枫叶,931-1397个中
+        /// 级枫叶,742-1112个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc23420 = 68192559;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91032-Name-235-1-0
+        /// 32级枫叶
+        /// </summary>
+        public const int LGManorResourceName23510 = 1126008280;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91032-Desc-235-2-0
+        /// 采集完成后可获得1218-1826个枫叶,999-1499个中
+        /// 级枫叶,802-1204个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc23520 = 1884190331;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91033-Name-236-1-0
+        /// 33级枫叶
+        /// </summary>
+        public const int LGManorResourceName23610 = 1220249760;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91033-Desc-236-2-0
+        /// 采集完成后可获得1295-1943个枫叶,1070-1604个中
+        /// 级枫叶,866-1298个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc23620 = 1444876139;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91034-Name-237-1-0
+        /// 34级枫叶
+        /// </summary>
+        public const int LGManorResourceName23710 = 591935956;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91034-Desc-237-2-0
+        /// 采集完成后可获得1375-2063个枫叶,1142-1714个中
+        /// 级枫叶,931-1397个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc23720 = 1392542927;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91035-Name-238-1-0
+        /// 35级枫叶
+        /// </summary>
+        public const int LGManorResourceName23810 = 1933645236;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91035-Desc-238-2-0
+        /// 采集完成后可获得1455-2183个枫叶,1218-1826个中
+        /// 级枫叶,999-1499个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc23820 = 1753264167;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91036-Name-239-1-0
+        /// 36级枫叶
+        /// </summary>
+        public const int LGManorResourceName23910 = 1440108864;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91036-Desc-239-2-0
+        /// 采集完成后可获得1540-2310个枫叶,1295-1943个中
+        /// 级枫叶,1070-1604个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc23920 = 2057494891;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91037-Name-240-1-0
+        /// 37级枫叶
+        /// </summary>
+        public const int LGManorResourceName24010 = 1357715057;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91037-Desc-240-2-0
+        /// 采集完成后可获得1630-2444个枫叶,1375-2063个中
+        /// 级枫叶,1142-1714个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc24020 = 1604873626;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91038-Name-241-1-0
+        /// 38级枫叶
+        /// </summary>
+        public const int LGManorResourceName24110 = 733216341;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91038-Desc-241-2-0
+        /// 采集完成后可获得1717-2576个枫叶,1455-2183个中
+        /// 级枫叶,1218-1826个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc24120 = 1200605358;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91039-Name-242-1-0
+        /// 39级枫叶
+        /// </summary>
+        public const int LGManorResourceName24210 = 682680421;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91039-Desc-242-2-0
+        /// 采集完成后可获得1809-2714个枫叶,1540-2310个中
+        /// 级枫叶,1295-1943个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc24220 = 138251950;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91040-Name-243-1-0
+        /// 40级枫叶
+        /// </summary>
+        public const int LGManorResourceName24310 = 172371106;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-91040-Desc-243-2-0
+        /// 采集完成后可获得1906-2858个枫叶,1630-2444个中
+        /// 级枫叶,1375-2063个高级枫叶
+        /// </summary>
+        public const int LGManorResourceDesc24320 = 536529361;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92001-Name-244-1-0
+        /// 1级松果
+        /// </summary>
+        public const int LGManorResourceName24410 = 245378227;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92001-Desc-244-2-0
+        /// 采集完成后可获得8-12个松果
+        /// </summary>
+        public const int LGManorResourceDesc24420 = 1077880116;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92002-Name-245-1-0
+        /// 2级松果
+        /// </summary>
+        public const int LGManorResourceName24510 = 165087935;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92002-Desc-245-2-0
+        /// 采集完成后可获得12-18个松果
+        /// </summary>
+        public const int LGManorResourceDesc24520 = 1596264104;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92003-Name-246-1-0
+        /// 3级松果
+        /// </summary>
+        public const int LGManorResourceName24610 = 9388147;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92003-Desc-246-2-0
+        /// 采集完成后可获得21-31个松果
+        /// </summary>
+        public const int LGManorResourceDesc24620 = 2017522940;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92004-Name-247-1-0
+        /// 4级松果
+        /// </summary>
+        public const int LGManorResourceName24710 = 1891603599;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92004-Desc-247-2-0
+        /// 采集完成后可获得35-53个松果,8-12个中
+        /// 级松果
+        /// </summary>
+        public const int LGManorResourceDesc24720 = 1318578424;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92005-Name-248-1-0
+        /// 5级松果
+        /// </summary>
+        public const int LGManorResourceName24810 = 238504051;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92005-Desc-248-2-0
+        /// 采集完成后可获得48-72个松果,12-18个中
+        /// 级松果
+        /// </summary>
+        public const int LGManorResourceDesc24820 = 928684708;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92006-Name-249-1-0
+        /// 6级松果
+        /// </summary>
+        public const int LGManorResourceName24910 = 264915399;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92006-Desc-249-2-0
+        /// 采集完成后可获得68-102个松果,21-31个中
+        /// 级松果
+        /// </summary>
+        public const int LGManorResourceDesc24920 = 1712735936;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92007-Name-250-1-0
+        /// 7级松果
+        /// </summary>
+        public const int LGManorResourceName25010 = 1940880524;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92007-Desc-250-2-0
+        /// 采集完成后可获得86-130个松果,35-53个中
+        /// 级松果,8-12个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc25020 = 1067782687;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92008-Name-251-1-0
+        /// 8级松果
+        /// </summary>
+        public const int LGManorResourceName25110 = 1239615348;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92008-Desc-251-2-0
+        /// 采集完成后可获得106-158个松果,48-72个中
+        /// 级松果,12-18个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc25120 = 1668609783;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92009-Name-252-1-0
+        /// 9级松果
+        /// </summary>
+        public const int LGManorResourceName25210 = 1153535012;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92009-Desc-252-2-0
+        /// 采集完成后可获得134-200个松果,68-102个中
+        /// 级松果,21-31个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc25220 = 1671188719;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92010-Name-253-1-0
+        /// 10级松果
+        /// </summary>
+        public const int LGManorResourceName25310 = 1541609397;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92010-Desc-253-2-0
+        /// 采集完成后可获得153-229个松果,86-130个中
+        /// 级松果,35-53个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc25320 = 967472402;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92011-Name-254-1-0
+        /// 11级松果
+        /// </summary>
+        public const int LGManorResourceName25410 = 1409327141;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92011-Desc-254-2-0
+        /// 采集完成后可获得171-257个松果,106-158个中
+        /// 级松果,48-72个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc25420 = 1889170970;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92012-Name-255-1-0
+        /// 12级松果
+        /// </summary>
+        public const int LGManorResourceName25510 = 1517417853;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92012-Desc-255-2-0
+        /// 采集完成后可获得186-280个松果,134-200个中
+        /// 级松果,68-102个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc25520 = 64676458;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92013-Name-256-1-0
+        /// 13级松果
+        /// </summary>
+        public const int LGManorResourceName25610 = 1049661453;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92013-Desc-256-2-0
+        /// 采集完成后可获得199-299个松果,153-229个中
+        /// 级松果,86-130个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc25620 = 796546818;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92014-Name-257-1-0
+        /// 14级松果
+        /// </summary>
+        public const int LGManorResourceName25710 = 389875749;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92014-Desc-257-2-0
+        /// 采集完成后可获得231-347个松果,171-257个中
+        /// 级松果,106-158个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc25720 = 708813354;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92015-Name-258-1-0
+        /// 15级松果
+        /// </summary>
+        public const int LGManorResourceName25810 = 794200933;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92015-Desc-258-2-0
+        /// 采集完成后可获得266-398个松果,186-280个中
+        /// 级松果,134-200个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc25820 = 644388530;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92016-Name-259-1-0
+        /// 16级松果
+        /// </summary>
+        public const int LGManorResourceName25910 = 788326269;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92016-Desc-259-2-0
+        /// 采集完成后可获得302-454个松果,199-299个中
+        /// 级松果,153-229个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc25920 = 1809758594;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92017-Name-260-1-0
+        /// 17级松果
+        /// </summary>
+        public const int LGManorResourceName26010 = 1999076036;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92017-Desc-260-2-0
+        /// 采集完成后可获得342-512个松果,231-347个中
+        /// 级松果,171-257个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc26020 = 1412805379;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92018-Name-261-1-0
+        /// 18级松果
+        /// </summary>
+        public const int LGManorResourceName26110 = 790063612;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92018-Desc-261-2-0
+        /// 采集完成后可获得383-575个松果,266-398个中
+        /// 级松果,186-280个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc26120 = 468320339;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92019-Name-262-1-0
+        /// 19级松果
+        /// </summary>
+        public const int LGManorResourceName26210 = 183981668;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92019-Desc-262-2-0
+        /// 采集完成后可获得427-641个松果,302-454个中
+        /// 级松果,199-299个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc26220 = 162289235;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92020-Name-263-1-0
+        /// 20级松果
+        /// </summary>
+        public const int LGManorResourceName26310 = 512312287;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92020-Desc-263-2-0
+        /// 采集完成后可获得474-710个松果,342-512个中
+        /// 级松果,231-347个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc26320 = 626426152;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92021-Name-264-1-0
+        /// 21级松果
+        /// </summary>
+        public const int LGManorResourceName26410 = 530073795;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92021-Desc-264-2-0
+        /// 采集完成后可获得522-784个松果,383-575个中
+        /// 级松果,266-398个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc26420 = 1302851036;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92022-Name-265-1-0
+        /// 22级松果
+        /// </summary>
+        public const int LGManorResourceName26510 = 1906648159;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92022-Desc-265-2-0
+        /// 采集完成后可获得574-860个松果,427-641个中
+        /// 级松果,302-454个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc26520 = 470403128;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92023-Name-266-1-0
+        /// 23级松果
+        /// </summary>
+        public const int LGManorResourceName26610 = 751077147;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92023-Desc-266-2-0
+        /// 采集完成后可获得627-941个松果,474-710个中
+        /// 级松果,342-512个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc26620 = 1035238076;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92024-Name-267-1-0
+        /// 24级松果
+        /// </summary>
+        public const int LGManorResourceName26710 = 1610958495;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92024-Desc-267-2-0
+        /// 采集完成后可获得683-1025个松果,522-784个中
+        /// 级松果,383-575个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc26720 = 1117635416;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92025-Name-268-1-0
+        /// 25级松果
+        /// </summary>
+        public const int LGManorResourceName26810 = 1816247179;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92025-Desc-268-2-0
+        /// 采集完成后可获得742-1112个松果,574-860个中
+        /// 级松果,427-641个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc26820 = 273347860;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92026-Name-269-1-0
+        /// 26级松果
+        /// </summary>
+        public const int LGManorResourceName26910 = 1046191743;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92026-Desc-269-2-0
+        /// 采集完成后可获得802-1204个松果,627-941个中
+        /// 级松果,474-710个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc26920 = 2067226872;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92027-Name-270-1-0
+        /// 27级松果
+        /// </summary>
+        public const int LGManorResourceName27010 = 650198764;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92027-Desc-270-2-0
+        /// 采集完成后可获得866-1298个松果,683-1025个中
+        /// 级松果,522-784个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc27020 = 868392103;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92028-Name-271-1-0
+        /// 28级松果
+        /// </summary>
+        public const int LGManorResourceName27110 = 1038666796;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92028-Desc-271-2-0
+        /// 采集完成后可获得931-1397个松果,742-1112个中
+        /// 级松果,574-860个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc27120 = 1737831439;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92029-Name-272-1-0
+        /// 29级松果
+        /// </summary>
+        public const int LGManorResourceName27210 = 492459236;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92029-Desc-272-2-0
+        /// 采集完成后可获得999-1499个松果,802-1204个中
+        /// 级松果,627-941个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc27220 = 1442816551;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92030-Name-273-1-0
+        /// 30级松果
+        /// </summary>
+        public const int LGManorResourceName27310 = 968749145;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92030-Desc-273-2-0
+        /// 采集完成后可获得1070-1604个松果,866-1298个中
+        /// 级松果,683-1025个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc27320 = 1583938774;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92031-Name-274-1-0
+        /// 31级松果
+        /// </summary>
+        public const int LGManorResourceName27410 = 895552457;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92031-Desc-274-2-0
+        /// 采集完成后可获得1142-1714个松果,931-1397个中
+        /// 级松果,742-1112个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc27420 = 325716774;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92032-Name-275-1-0
+        /// 32级松果
+        /// </summary>
+        public const int LGManorResourceName27510 = 1993704737;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92032-Desc-275-2-0
+        /// 采集完成后可获得1218-1826个松果,999-1499个中
+        /// 级松果,802-1204个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc27520 = 869426542;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92033-Name-276-1-0
+        /// 33级松果
+        /// </summary>
+        public const int LGManorResourceName27610 = 8264009;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92033-Desc-276-2-0
+        /// 采集完成后可获得1295-1943个松果,1070-1604个中
+        /// 级松果,866-1298个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc27620 = 745881110;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92034-Name-277-1-0
+        /// 34级松果
+        /// </summary>
+        public const int LGManorResourceName27710 = 1850032641;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92034-Desc-277-2-0
+        /// 采集完成后可获得1375-2063个松果,1142-1714个中
+        /// 级松果,931-1397个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc27720 = 565601158;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92035-Name-278-1-0
+        /// 35级松果
+        /// </summary>
+        public const int LGManorResourceName27810 = 1868377473;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92035-Desc-278-2-0
+        /// 采集完成后可获得1455-2183个松果,1218-1826个中
+        /// 级松果,999-1499个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc27820 = 1248604454;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92036-Name-279-1-0
+        /// 36级松果
+        /// </summary>
+        public const int LGManorResourceName27910 = 881536841;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92036-Desc-279-2-0
+        /// 采集完成后可获得1540-2310个松果,1295-1943个中
+        /// 级松果,1070-1604个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc27920 = 606030638;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92037-Name-280-1-0
+        /// 37级松果
+        /// </summary>
+        public const int LGManorResourceName28010 = 1211762812;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92037-Desc-280-2-0
+        /// 采集完成后可获得1630-2444个松果,1375-2063个中
+        /// 级松果,1142-1714个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc28020 = 1333560635;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92038-Name-281-1-0
+        /// 38级松果
+        /// </summary>
+        public const int LGManorResourceName28110 = 520681748;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92038-Desc-281-2-0
+        /// 采集完成后可获得1717-2576个松果,1455-2183个中
+        /// 级松果,1218-1826个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc28120 = 125600315;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92039-Name-282-1-0
+        /// 39级松果
+        /// </summary>
+        public const int LGManorResourceName28210 = 680752004;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92039-Desc-282-2-0
+        /// 采集完成后可获得1809-2714个松果,1540-2310个中
+        /// 级松果,1295-1943个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc28220 = 1804309155;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92040-Name-283-1-0
+        /// 40级松果
+        /// </summary>
+        public const int LGManorResourceName28310 = 204433103;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-92040-Desc-283-2-0
+        /// 采集完成后可获得1906-2858个松果,1630-2444个中
+        /// 级松果,1375-2063个高级松果
+        /// </summary>
+        public const int LGManorResourceDesc28320 = 1512407592;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93001-Name-284-1-0
+        /// 1级兽骨
+        /// </summary>
+        public const int LGManorResourceName28410 = 376925852;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93001-Desc-284-2-0
+        /// 采集完成后可获得8-12个兽骨
+        /// </summary>
+        public const int LGManorResourceDesc28420 = 1131457611;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93002-Name-285-1-0
+        /// 2级兽骨
+        /// </summary>
+        public const int LGManorResourceName28510 = 530659032;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93002-Desc-285-2-0
+        /// 采集完成后可获得12-18个兽骨
+        /// </summary>
+        public const int LGManorResourceDesc28520 = 2122477127;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93003-Name-286-1-0
+        /// 3级兽骨
+        /// </summary>
+        public const int LGManorResourceName28610 = 1597491176;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93003-Desc-286-2-0
+        /// 采集完成后可获得21-31个兽骨
+        /// </summary>
+        public const int LGManorResourceDesc28620 = 634718191;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93004-Name-287-1-0
+        /// 4级兽骨
+        /// </summary>
+        public const int LGManorResourceName28710 = 1720446300;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93004-Desc-287-2-0
+        /// 采集完成后可获得35-53个兽骨,8-12个中
+        /// 级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc28720 = 1656545243;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93005-Name-288-1-0
+        /// 5级兽骨
+        /// </summary>
+        public const int LGManorResourceName28810 = 1227883956;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93005-Desc-288-2-0
+        /// 采集完成后可获得48-72个兽骨,12-18个中
+        /// 级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc28820 = 116358195;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93006-Name-289-1-0
+        /// 6级兽骨
+        /// </summary>
+        public const int LGManorResourceName28910 = 1570854296;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93006-Desc-289-2-0
+        /// 采集完成后可获得68-102个兽骨,21-31个中
+        /// 级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc28920 = 636010407;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93007-Name-290-1-0
+        /// 7级兽骨
+        /// </summary>
+        public const int LGManorResourceName29010 = 1776563147;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93007-Desc-290-2-0
+        /// 采集完成后可获得86-130个兽骨,35-53个中
+        /// 级兽骨,8-12个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc29020 = 1807479808;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93008-Name-291-1-0
+        /// 8级兽骨
+        /// </summary>
+        public const int LGManorResourceName29110 = 734098019;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93008-Desc-291-2-0
+        /// 采集完成后可获得106-158个兽骨,48-72个中
+        /// 级兽骨,12-18个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc29120 = 1311862688;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93009-Name-292-1-0
+        /// 9级兽骨
+        /// </summary>
+        public const int LGManorResourceName29210 = 640402351;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93009-Desc-292-2-0
+        /// 采集完成后可获得134-200个兽骨,68-102个中
+        /// 级兽骨,21-31个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc29220 = 2099381996;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93010-Name-293-1-0
+        /// 10级兽骨
+        /// </summary>
+        public const int LGManorResourceName29310 = 1375156110;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93010-Desc-293-2-0
+        /// 采集完成后可获得153-229个兽骨,86-130个中
+        /// 级兽骨,35-53个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc29320 = 614256889;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93011-Name-294-1-0
+        /// 11级兽骨
+        /// </summary>
+        public const int LGManorResourceName29410 = 63447474;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93011-Desc-294-2-0
+        /// 采集完成后可获得171-257个兽骨,106-158个中
+        /// 级兽骨,48-72个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc29420 = 1077404077;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93012-Name-295-1-0
+        /// 12级兽骨
+        /// </summary>
+        public const int LGManorResourceName29510 = 941332306;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93012-Desc-295-2-0
+        /// 采集完成后可获得186-280个兽骨,134-200个中
+        /// 级兽骨,68-102个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc29520 = 1534478541;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93013-Name-296-1-0
+        /// 13级兽骨
+        /// </summary>
+        public const int LGManorResourceName29610 = 412268526;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93013-Desc-296-2-0
+        /// 采集完成后可获得199-299个兽骨,153-229个中
+        /// 级兽骨,86-130个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc29620 = 1689542745;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93014-Name-297-1-0
+        /// 14级兽骨
+        /// </summary>
+        public const int LGManorResourceName29710 = 1697304342;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93014-Desc-297-2-0
+        /// 采集完成后可获得231-347个兽骨,171-257个中
+        /// 级兽骨,106-158个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc29720 = 1965686745;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93015-Name-298-1-0
+        /// 15级兽骨
+        /// </summary>
+        public const int LGManorResourceName29810 = 570072178;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93015-Desc-298-2-0
+        /// 采集完成后可获得266-398个兽骨,186-280个中
+        /// 级兽骨,134-200个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc29820 = 869467797;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93016-Name-299-1-0
+        /// 16级兽骨
+        /// </summary>
+        public const int LGManorResourceName29910 = 1747505282;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93016-Desc-299-2-0
+        /// 采集完成后可获得302-454个兽骨,199-299个中
+        /// 级兽骨,153-229个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc29920 = 821258133;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93017-Name-300-1-0
+        /// 17级兽骨
+        /// </summary>
+        public const int LGManorResourceName30010 = 660440178;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93017-Desc-300-2-0
+        /// 采集完成后可获得342-512个兽骨,231-347个中
+        /// 级兽骨,171-257个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc30020 = 324717377;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93018-Name-301-1-0
+        /// 18级兽骨
+        /// </summary>
+        public const int LGManorResourceName30110 = 608908710;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93018-Desc-301-2-0
+        /// 采集完成后可获得383-575个兽骨,266-398个中
+        /// 级兽骨,186-280个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc30120 = 1477000189;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93019-Name-302-1-0
+        /// 19级兽骨
+        /// </summary>
+        public const int LGManorResourceName30210 = 2119941958;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93019-Desc-302-2-0
+        /// 采集完成后可获得427-641个兽骨,302-454个中
+        /// 级兽骨,199-299个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc30220 = 822949653;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93020-Name-303-1-0
+        /// 20级兽骨
+        /// </summary>
+        public const int LGManorResourceName30310 = 1590361757;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93020-Desc-303-2-0
+        /// 采集完成后可获得474-710个兽骨,342-512个中
+        /// 级兽骨,231-347个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc30320 = 459678014;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93021-Name-304-1-0
+        /// 21级兽骨
+        /// </summary>
+        public const int LGManorResourceName30410 = 270696969;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93021-Desc-304-2-0
+        /// 采集完成后可获得522-784个兽骨,383-575个中
+        /// 级兽骨,266-398个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc30420 = 1133694682;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93022-Name-305-1-0
+        /// 22级兽骨
+        /// </summary>
+        public const int LGManorResourceName30510 = 724340977;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93022-Desc-305-2-0
+        /// 采集完成后可获得574-860个兽骨,427-641个中
+        /// 级兽骨,302-454个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc30520 = 1009875746;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93023-Name-306-1-0
+        /// 23级兽骨
+        /// </summary>
+        public const int LGManorResourceName30610 = 495364861;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93023-Desc-306-2-0
+        /// 采集完成后可获得627-941个兽骨,474-710个中
+        /// 级兽骨,342-512个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc30620 = 1345628470;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93024-Name-307-1-0
+        /// 24级兽骨
+        /// </summary>
+        public const int LGManorResourceName30710 = 1388515605;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93024-Desc-307-2-0
+        /// 采集完成后可获得683-1025个兽骨,522-784个中
+        /// 级兽骨,383-575个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc30720 = 1184596406;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93025-Name-308-1-0
+        /// 25级兽骨
+        /// </summary>
+        public const int LGManorResourceName30810 = 1516241529;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93025-Desc-308-2-0
+        /// 采集完成后可获得742-1112个兽骨,574-860个中
+        /// 级兽骨,427-641个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc30820 = 488565034;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93026-Name-309-1-0
+        /// 26级兽骨
+        /// </summary>
+        public const int LGManorResourceName30910 = 1023872417;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93026-Desc-309-2-0
+        /// 采集完成后可获得802-1204个兽骨,627-941个中
+        /// 级兽骨,474-710个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc30920 = 862597554;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93027-Name-310-1-0
+        /// 27级兽骨
+        /// </summary>
+        public const int LGManorResourceName31010 = 223405202;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93027-Desc-310-2-0
+        /// 采集完成后可获得866-1298个兽骨,683-1025个中
+        /// 级兽骨,522-784个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc31020 = 1673076685;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93028-Name-311-1-0
+        /// 28级兽骨
+        /// </summary>
+        public const int LGManorResourceName31110 = 1127813406;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93028-Desc-311-2-0
+        /// 采集完成后可获得931-1397个兽骨,742-1112个中
+        /// 级兽骨,574-860个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc31120 = 879080401;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93029-Name-312-1-0
+        /// 29级兽骨
+        /// </summary>
+        public const int LGManorResourceName31210 = 881230390;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93029-Desc-312-2-0
+        /// 采集完成后可获得999-1499个兽骨,802-1204个中
+        /// 级兽骨,627-941个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc31220 = 642118105;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93030-Name-313-1-0
+        /// 30级兽骨
+        /// </summary>
+        public const int LGManorResourceName31310 = 462624203;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93030-Desc-313-2-0
+        /// 采集完成后可获得1070-1604个兽骨,866-1298个中
+        /// 级兽骨,683-1025个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc31320 = 1281915336;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93031-Name-314-1-0
+        /// 31级兽骨
+        /// </summary>
+        public const int LGManorResourceName31410 = 860195539;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93031-Desc-314-2-0
+        /// 采集完成后可获得1142-1714个兽骨,931-1397个中
+        /// 级兽骨,742-1112个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc31420 = 1307099296;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93032-Name-315-1-0
+        /// 32级兽骨
+        /// </summary>
+        public const int LGManorResourceName31510 = 1612642271;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93032-Desc-315-2-0
+        /// 采集完成后可获得1218-1826个兽骨,999-1499个中
+        /// 级兽骨,802-1204个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc31520 = 222133580;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93033-Name-316-1-0
+        /// 33级兽骨
+        /// </summary>
+        public const int LGManorResourceName31610 = 666504071;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93033-Desc-316-2-0
+        /// 采集完成后可获得1295-1943个兽骨,1070-1604个中
+        /// 级兽骨,866-1298个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc31620 = 569193316;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93034-Name-317-1-0
+        /// 34级兽骨
+        /// </summary>
+        public const int LGManorResourceName31710 = 1281806459;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93034-Desc-317-2-0
+        /// 采集完成后可获得1375-2063个兽骨,1142-1714个中
+        /// 级兽骨,931-1397个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc31720 = 16250880;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93035-Name-318-1-0
+        /// 35级兽骨
+        /// </summary>
+        public const int LGManorResourceName31810 = 480922243;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93035-Desc-318-2-0
+        /// 采集完成后可获得1455-2183个兽骨,1218-1826个中
+        /// 级兽骨,999-1499个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc31820 = 1862977288;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93036-Name-319-1-0
+        /// 36级兽骨
+        /// </summary>
+        public const int LGManorResourceName31910 = 9903831;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93036-Desc-319-2-0
+        /// 采集完成后可获得1540-2310个兽骨,1295-1943个中
+        /// 级兽骨,1070-1604个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc31920 = 955337052;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93037-Name-320-1-0
+        /// 37级兽骨
+        /// </summary>
+        public const int LGManorResourceName32010 = 1434140366;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93037-Desc-320-2-0
+        /// 采集完成后可获得1630-2444个兽骨,1375-2063个中
+        /// 级兽骨,1142-1714个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc32020 = 620122669;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93038-Name-321-1-0
+        /// 38级兽骨
+        /// </summary>
+        public const int LGManorResourceName32110 = 235525154;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93038-Desc-321-2-0
+        /// 采集完成后可获得1717-2576个兽骨,1455-2183个中
+        /// 级兽骨,1218-1826个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc32120 = 812375121;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93039-Name-322-1-0
+        /// 39级兽骨
+        /// </summary>
+        public const int LGManorResourceName32210 = 308669642;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93039-Desc-322-2-0
+        /// 采集完成后可获得1809-2714个兽骨,1540-2310个中
+        /// 级兽骨,1295-1943个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc32220 = 840446569;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93040-Name-323-1-0
+        /// 40级兽骨
+        /// </summary>
+        public const int LGManorResourceName32310 = 407761457;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-93040-Desc-323-2-0
+        /// 采集完成后可获得1906-2858个兽骨,1630-2444个中
+        /// 级兽骨,1375-2063个高级兽骨
+        /// </summary>
+        public const int LGManorResourceDesc32320 = 1147042418;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94001-Name-324-1-0
+        /// 1级贝壳
+        /// </summary>
+        public const int LGManorResourceName32410 = 1976153804;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94001-Desc-324-2-0
+        /// 采集完成后可获得8-12个贝壳
+        /// </summary>
+        public const int LGManorResourceDesc32420 = 1507105435;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94002-Name-325-1-0
+        /// 2级贝壳
+        /// </summary>
+        public const int LGManorResourceName32510 = 1175531752;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94002-Desc-325-2-0
+        /// 采集完成后可获得12-18个贝壳
+        /// </summary>
+        public const int LGManorResourceDesc32520 = 93049359;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94003-Name-326-1-0
+        /// 3级贝壳
+        /// </summary>
+        public const int LGManorResourceName32610 = 1365953412;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94003-Desc-326-2-0
+        /// 采集完成后可获得21-31个贝壳
+        /// </summary>
+        public const int LGManorResourceDesc32620 = 1751637707;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94004-Name-327-1-0
+        /// 4级贝壳
+        /// </summary>
+        public const int LGManorResourceName32710 = 1262115176;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94004-Desc-327-2-0
+        /// 采集完成后可获得35-53个贝壳,8-12个中
+        /// 级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc32720 = 480554607;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94005-Name-328-1-0
+        /// 5级贝壳
+        /// </summary>
+        public const int LGManorResourceName32810 = 304880012;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94005-Desc-328-2-0
+        /// 采集完成后可获得48-72个贝壳,12-18个中
+        /// 级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc32820 = 2069353787;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94006-Name-329-1-0
+        /// 6级贝壳
+        /// </summary>
+        public const int LGManorResourceName32910 = 1360962960;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94006-Desc-329-2-0
+        /// 采集完成后可获得68-102个贝壳,21-31个中
+        /// 级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc32920 = 1626920711;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94007-Name-330-1-0
+        /// 7级贝壳
+        /// </summary>
+        public const int LGManorResourceName33010 = 754572343;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94007-Desc-330-2-0
+        /// 采集完成后可获得86-130个贝壳,35-53个中
+        /// 级贝壳,8-12个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc33020 = 996706764;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94008-Name-331-1-0
+        /// 8级贝壳
+        /// </summary>
+        public const int LGManorResourceName33110 = 1882520863;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94008-Desc-331-2-0
+        /// 采集完成后可获得106-158个贝壳,48-72个中
+        /// 级贝壳,12-18个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc33120 = 2096578260;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94009-Name-332-1-0
+        /// 9级贝壳
+        /// </summary>
+        public const int LGManorResourceName33210 = 1359691871;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94009-Desc-332-2-0
+        /// 采集完成后可获得134-200个贝壳,68-102个中
+        /// 级贝壳,21-31个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc33220 = 1254069020;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94010-Name-333-1-0
+        /// 10级贝壳
+        /// </summary>
+        public const int LGManorResourceName33310 = 1439366878;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94010-Desc-333-2-0
+        /// 采集完成后可获得153-229个贝壳,86-130个中
+        /// 级贝壳,35-53个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc33320 = 767914641;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94011-Name-334-1-0
+        /// 11级贝壳
+        /// </summary>
+        public const int LGManorResourceName33410 = 1583002774;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94011-Desc-334-2-0
+        /// 采集完成后可获得171-257个贝壳,106-158个中
+        /// 级贝壳,48-72个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc33420 = 972835985;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94012-Name-335-1-0
+        /// 12级贝壳
+        /// </summary>
+        public const int LGManorResourceName33510 = 13682630;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94012-Desc-335-2-0
+        /// 采集完成后可获得186-280个贝壳,134-200个中
+        /// 级贝壳,68-102个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc33520 = 1960646105;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94013-Name-336-1-0
+        /// 13级贝壳
+        /// </summary>
+        public const int LGManorResourceName33610 = 872751430;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94013-Desc-336-2-0
+        /// 采集完成后可获得199-299个贝壳,153-229个中
+        /// 级贝壳,86-130个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc33620 = 944733681;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94014-Name-337-1-0
+        /// 14级贝壳
+        /// </summary>
+        public const int LGManorResourceName33710 = 1699604102;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94014-Desc-337-2-0
+        /// 采集完成后可获得231-347个贝壳,171-257个中
+        /// 级贝壳,106-158个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc33720 = 1879366705;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94015-Name-338-1-0
+        /// 15级贝壳
+        /// </summary>
+        public const int LGManorResourceName33810 = 586167998;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94015-Desc-338-2-0
+        /// 采集完成后可获得266-398个贝壳,186-280个中
+        /// 级贝壳,134-200个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc33820 = 930603729;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94016-Name-339-1-0
+        /// 16级贝壳
+        /// </summary>
+        public const int LGManorResourceName33910 = 1506793054;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94016-Desc-339-2-0
+        /// 采集完成后可获得302-454个贝壳,199-299个中
+        /// 级贝壳,153-229个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc33920 = 324094905;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94017-Name-340-1-0
+        /// 17级贝壳
+        /// </summary>
+        public const int LGManorResourceName34010 = 1530137687;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94017-Desc-340-2-0
+        /// 采集完成后可获得342-512个贝壳,231-347个中
+        /// 级贝壳,171-257个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc34020 = 1707339784;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94018-Name-341-1-0
+        /// 18级贝壳
+        /// </summary>
+        public const int LGManorResourceName34110 = 1819469623;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94018-Desc-341-2-0
+        /// 采集完成后可获得383-575个贝壳,266-398个中
+        /// 级贝壳,186-280个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc34120 = 1171150360;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94019-Name-342-1-0
+        /// 19级贝壳
+        /// </summary>
+        public const int LGManorResourceName34210 = 2080298783;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94019-Desc-342-2-0
+        /// 采集完成后可获得427-641个贝壳,302-454个中
+        /// 级贝壳,199-299个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc34220 = 762089280;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94020-Name-343-1-0
+        /// 20级贝壳
+        /// </summary>
+        public const int LGManorResourceName34310 = 788054336;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94020-Desc-343-2-0
+        /// 采集完成后可获得474-710个贝壳,342-512个中
+        /// 级贝壳,231-347个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc34320 = 983960063;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94021-Name-344-1-0
+        /// 21级贝壳
+        /// </summary>
+        public const int LGManorResourceName34410 = 682004892;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94021-Desc-344-2-0
+        /// 采集完成后可获得522-784个贝壳,383-575个中
+        /// 级贝壳,266-398个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc34420 = 913875523;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94022-Name-345-1-0
+        /// 22级贝壳
+        /// </summary>
+        public const int LGManorResourceName34510 = 686918488;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94022-Desc-345-2-0
+        /// 采集完成后可获得574-860个贝壳,427-641个中
+        /// 级贝壳,302-454个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc34520 = 1330891095;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94023-Name-346-1-0
+        /// 23级贝壳
+        /// </summary>
+        public const int LGManorResourceName34610 = 1771561732;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94023-Desc-346-2-0
+        /// 采集完成后可获得627-941个贝壳,474-710个中
+        /// 级贝壳,342-512个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc34620 = 522651123;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94024-Name-347-1-0
+        /// 24级贝壳
+        /// </summary>
+        public const int LGManorResourceName34710 = 1190186424;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94024-Desc-347-2-0
+        /// 采集完成后可获得683-1025个贝壳,522-784个中
+        /// 级贝壳,383-575个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc34720 = 1753439687;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94025-Name-348-1-0
+        /// 25级贝壳
+        /// </summary>
+        public const int LGManorResourceName34810 = 315392332;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94025-Desc-348-2-0
+        /// 采集完成后可获得742-1112个贝壳,574-860个中
+        /// 级贝壳,427-641个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc34820 = 1606043459;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94026-Name-349-1-0
+        /// 26级贝壳
+        /// </summary>
+        public const int LGManorResourceName34910 = 364463344;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94026-Desc-349-2-0
+        /// 采集完成后可获得802-1204个贝壳,627-941个中
+        /// 级贝壳,474-710个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc34920 = 775470719;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94027-Name-350-1-0
+        /// 27级贝壳
+        /// </summary>
+        public const int LGManorResourceName35010 = 979822055;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94027-Desc-350-2-0
+        /// 采集完成后可获得866-1298个贝壳,683-1025个中
+        /// 级贝壳,522-784个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc35020 = 1225308548;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94028-Name-351-1-0
+        /// 28级贝壳
+        /// </summary>
+        public const int LGManorResourceName35110 = 917298047;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94028-Desc-351-2-0
+        /// 采集完成后可获得931-1397个贝壳,742-1112个中
+        /// 级贝壳,574-860个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc35120 = 565998924;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94029-Name-352-1-0
+        /// 29级贝壳
+        /// </summary>
+        public const int LGManorResourceName35210 = 1627482415;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94029-Desc-352-2-0
+        /// 采集完成后可获得999-1499个贝壳,802-1204个中
+        /// 级贝壳,627-941个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc35220 = 44685476;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94030-Name-353-1-0
+        /// 30级贝壳
+        /// </summary>
+        public const int LGManorResourceName35310 = 1207625586;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94030-Desc-353-2-0
+        /// 采集完成后可获得1070-1604个贝壳,866-1298个中
+        /// 级贝壳,683-1025个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc35320 = 186467877;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94031-Name-354-1-0
+        /// 31级贝壳
+        /// </summary>
+        public const int LGManorResourceName35410 = 819285314;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94031-Desc-354-2-0
+        /// 采集完成后可获得1142-1714个贝壳,931-1397个中
+        /// 级贝壳,742-1112个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc35420 = 1414407741;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94032-Name-355-1-0
+        /// 32级贝壳
+        /// </summary>
+        public const int LGManorResourceName35510 = 1848759426;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94032-Desc-355-2-0
+        /// 采集完成后可获得1218-1826个贝壳,999-1499个中
+        /// 级贝壳,802-1204个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc35520 = 1850059429;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94033-Name-356-1-0
+        /// 33级贝壳
+        /// </summary>
+        public const int LGManorResourceName35610 = 412634850;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94033-Desc-356-2-0
+        /// 采集完成后可获得1295-1943个贝壳,1070-1604个中
+        /// 级贝壳,866-1298个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc35620 = 634696205;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94034-Name-357-1-0
+        /// 34级贝壳
+        /// </summary>
+        public const int LGManorResourceName35710 = 1815171354;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94034-Desc-357-2-0
+        /// 采集完成后可获得1375-2063个贝壳,1142-1714个中
+        /// 级贝壳,931-1397个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc35720 = 1151292821;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94035-Name-358-1-0
+        /// 35级贝壳
+        /// </summary>
+        public const int LGManorResourceName35810 = 1750356938;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94035-Desc-358-2-0
+        /// 采集完成后可获得1455-2183个贝壳,1218-1826个中
+        /// 级贝壳,999-1499个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc35820 = 232286109;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94036-Name-359-1-0
+        /// 36级贝壳
+        /// </summary>
+        public const int LGManorResourceName35910 = 2039590298;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94036-Desc-359-2-0
+        /// 采集完成后可获得1540-2310个贝壳,1295-1943个中
+        /// 级贝壳,1070-1604个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc35920 = 437709237;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94037-Name-360-1-0
+        /// 37级贝壳
+        /// </summary>
+        public const int LGManorResourceName36010 = 884059111;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94037-Desc-360-2-0
+        /// 采集完成后可获得1630-2444个贝壳,1375-2063个中
+        /// 级贝壳,1142-1714个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc36020 = 1121450968;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94038-Name-361-1-0
+        /// 38级贝壳
+        /// </summary>
+        public const int LGManorResourceName36110 = 1489546911;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94038-Desc-361-2-0
+        /// 采集完成后可获得1717-2576个贝壳,1455-2183个中
+        /// 级贝壳,1218-1826个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc36120 = 344989624;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94039-Name-362-1-0
+        /// 39级贝壳
+        /// </summary>
+        public const int LGManorResourceName36210 = 1640028431;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94039-Desc-362-2-0
+        /// 采集完成后可获得1809-2714个贝壳,1540-2310个中
+        /// 级贝壳,1295-1943个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc36220 = 1721037584;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94040-Name-363-1-0
+        /// 40级贝壳
+        /// </summary>
+        public const int LGManorResourceName36310 = 1187582432;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-94040-Desc-363-2-0
+        /// 采集完成后可获得1906-2858个贝壳,1630-2444个中
+        /// 级贝壳,1375-2063个高级贝壳
+        /// </summary>
+        public const int LGManorResourceDesc36320 = 219351359;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95001-Name-364-1-0
+        /// 1级鹿角
+        /// </summary>
+        public const int LGManorResourceName36410 = 1710576343;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95001-Desc-364-2-0
+        /// 采集完成后可获得8-12个鹿角
+        /// </summary>
+        public const int LGManorResourceDesc36420 = 1488360424;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95002-Name-365-1-0
+        /// 2级鹿角
+        /// </summary>
+        public const int LGManorResourceName36510 = 1592181091;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95002-Desc-365-2-0
+        /// 采集完成后可获得12-18个鹿角
+        /// </summary>
+        public const int LGManorResourceDesc36520 = 129003524;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95003-Name-366-1-0
+        /// 3级鹿角
+        /// </summary>
+        public const int LGManorResourceName36610 = 1627720851;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95003-Desc-366-2-0
+        /// 采集完成后可获得21-31个鹿角
+        /// </summary>
+        public const int LGManorResourceDesc36620 = 1392268156;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95004-Name-367-1-0
+        /// 4级鹿角
+        /// </summary>
+        public const int LGManorResourceName36710 = 1835556263;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95004-Desc-367-2-0
+        /// 采集完成后可获得35-53个鹿角,8-12个中
+        /// 级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc36720 = 51137912;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95005-Name-368-1-0
+        /// 5级鹿角
+        /// </summary>
+        public const int LGManorResourceName36810 = 2001895887;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95005-Desc-368-2-0
+        /// 采集完成后可获得48-72个鹿角,12-18个中
+        /// 级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc36820 = 2122895952;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95006-Name-369-1-0
+        /// 6级鹿角
+        /// </summary>
+        public const int LGManorResourceName36910 = 1070806323;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95006-Desc-369-2-0
+        /// 采集完成后可获得68-102个鹿角,21-31个中
+        /// 级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc36920 = 1523716212;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95007-Name-370-1-0
+        /// 7级鹿角
+        /// </summary>
+        public const int LGManorResourceName37010 = 168664988;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95007-Desc-370-2-0
+        /// 采集完成后可获得86-130个鹿角,35-53个中
+        /// 级鹿角,8-12个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc37020 = 917407983;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95008-Name-371-1-0
+        /// 8级鹿角
+        /// </summary>
+        public const int LGManorResourceName37110 = 1187813020;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95008-Desc-371-2-0
+        /// 采集完成后可获得106-158个鹿角,48-72个中
+        /// 级鹿角,12-18个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc37120 = 1769740679;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95009-Name-372-1-0
+        /// 9级鹿角
+        /// </summary>
+        public const int LGManorResourceName37210 = 537621040;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95009-Desc-372-2-0
+        /// 采集完成后可获得134-200个鹿角,68-102个中
+        /// 级鹿角,21-31个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc37220 = 436203739;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95010-Name-373-1-0
+        /// 10级鹿角
+        /// </summary>
+        public const int LGManorResourceName37310 = 48710609;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95010-Desc-373-2-0
+        /// 采集完成后可获得153-229个鹿角,86-130个中
+        /// 级鹿角,35-53个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc37320 = 582230326;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95011-Name-374-1-0
+        /// 11级鹿角
+        /// </summary>
+        public const int LGManorResourceName37410 = 463292125;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95011-Desc-374-2-0
+        /// 采集完成后可获得171-257个鹿角,106-158个中
+        /// 级鹿角,48-72个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc37420 = 1240971858;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95012-Name-375-1-0
+        /// 12级鹿角
+        /// </summary>
+        public const int LGManorResourceName37510 = 1011383477;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95012-Desc-375-2-0
+        /// 采集完成后可获得186-280个鹿角,134-200个中
+        /// 级鹿角,68-102个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc37520 = 1109751018;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95013-Name-376-1-0
+        /// 13级鹿角
+        /// </summary>
+        public const int LGManorResourceName37610 = 1873975001;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95013-Desc-376-2-0
+        /// 采集完成后可获得199-299个鹿角,153-229个中
+        /// 级鹿角,86-130个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc37620 = 889990830;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95014-Name-377-1-0
+        /// 14级鹿角
+        /// </summary>
+        public const int LGManorResourceName37710 = 482125457;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95014-Desc-377-2-0
+        /// 采集完成后可获得231-347个鹿角,171-257个中
+        /// 级鹿角,106-158个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc37720 = 653493710;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95015-Name-378-1-0
+        /// 15级鹿角
+        /// </summary>
+        public const int LGManorResourceName37810 = 1665313125;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95015-Desc-378-2-0
+        /// 采集完成后可获得266-398个鹿角,186-280个中
+        /// 级鹿角,134-200个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc37820 = 654291202;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95016-Name-379-1-0
+        /// 16级鹿角
+        /// </summary>
+        public const int LGManorResourceName37910 = 520712845;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95016-Desc-379-2-0
+        /// 采集完成后可获得302-454个鹿角,199-299个中
+        /// 级鹿角,153-229个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc37920 = 2003638266;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95017-Name-380-1-0
+        /// 17级鹿角
+        /// </summary>
+        public const int LGManorResourceName38010 = 1861399892;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95017-Desc-380-2-0
+        /// 采集完成后可获得342-512个鹿角,231-347个中
+        /// 级鹿角,171-257个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc38020 = 567471355;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95018-Name-381-1-0
+        /// 18级鹿角
+        /// </summary>
+        public const int LGManorResourceName38110 = 668725756;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95018-Desc-381-2-0
+        /// 采集完成后可获得383-575个鹿角,266-398个中
+        /// 级鹿角,186-280个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc38120 = 429711099;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95019-Name-382-1-0
+        /// 19级鹿角
+        /// </summary>
+        public const int LGManorResourceName38210 = 1600883768;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95019-Desc-382-2-0
+        /// 采集完成后可获得427-641个鹿角,302-454个中
+        /// 级鹿角,199-299个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc38220 = 1750611327;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95020-Name-383-1-0
+        /// 20级鹿角
+        /// </summary>
+        public const int LGManorResourceName38310 = 935287315;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95020-Desc-383-2-0
+        /// 采集完成后可获得474-710个鹿角,342-512个中
+        /// 级鹿角,231-347个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc38320 = 149518324;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95021-Name-384-1-0
+        /// 21级鹿角
+        /// </summary>
+        public const int LGManorResourceName38410 = 894981187;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95021-Desc-384-2-0
+        /// 采集完成后可获得522-784个鹿角,383-575个中
+        /// 级鹿角,266-398个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc38420 = 1521632420;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95022-Name-385-1-0
+        /// 22级鹿角
+        /// </summary>
+        public const int LGManorResourceName38510 = 1901461775;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95022-Desc-385-2-0
+        /// 采集完成后可获得574-860个鹿角,427-641个中
+        /// 级鹿角,302-454个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc38520 = 1393133168;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95023-Name-386-1-0
+        /// 23级鹿角
+        /// </summary>
+        public const int LGManorResourceName38610 = 1548941679;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95023-Desc-386-2-0
+        /// 采集完成后可获得627-941个鹿角,474-710个中
+        /// 级鹿角,342-512个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc38620 = 103066248;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95024-Name-387-1-0
+        /// 24级鹿角
+        /// </summary>
+        public const int LGManorResourceName38710 = 1623033035;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95024-Desc-387-2-0
+        /// 采集完成后可获得683-1025个鹿角,522-784个中
+        /// 级鹿角,383-575个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc38720 = 20284908;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95025-Name-388-1-0
+        /// 25级鹿角
+        /// </summary>
+        public const int LGManorResourceName38810 = 1904326715;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95025-Desc-388-2-0
+        /// 采集完成后可获得742-1112个鹿角,574-860个中
+        /// 级鹿角,427-641个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc38820 = 422118076;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95026-Name-389-1-0
+        /// 26级鹿角
+        /// </summary>
+        public const int LGManorResourceName38910 = 1506412943;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95026-Desc-389-2-0
+        /// 采集完成后可获得802-1204个鹿角,627-941个中
+        /// 级鹿角,474-710个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc38920 = 544394688;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95027-Name-390-1-0
+        /// 27级鹿角
+        /// </summary>
+        public const int LGManorResourceName39010 = 626315752;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95027-Desc-390-2-0
+        /// 采集完成后可获得866-1298个鹿角,683-1025个中
+        /// 级鹿角,522-784个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc39020 = 1915641547;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95028-Name-391-1-0
+        /// 28级鹿角
+        /// </summary>
+        public const int LGManorResourceName39110 = 1288519552;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95028-Desc-391-2-0
+        /// 采集完成后可获得931-1397个鹿角,742-1112个中
+        /// 级鹿角,574-860个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc39120 = 1020737115;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95029-Name-392-1-0
+        /// 29级鹿角
+        /// </summary>
+        public const int LGManorResourceName39210 = 1542266340;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95029-Desc-392-2-0
+        /// 采集完成后可获得999-1499个鹿角,802-1204个中
+        /// 级鹿角,627-941个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc39220 = 399070159;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95030-Name-393-1-0
+        /// 30级鹿角
+        /// </summary>
+        public const int LGManorResourceName39310 = 161627289;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95030-Desc-393-2-0
+        /// 采集完成后可获得1070-1604个鹿角,866-1298个中
+        /// 级鹿角,683-1025个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc39320 = 881424390;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95031-Name-394-1-0
+        /// 31级鹿角
+        /// </summary>
+        public const int LGManorResourceName39410 = 1042776581;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95031-Desc-394-2-0
+        /// 采集完成后可获得1142-1714个鹿角,931-1397个中
+        /// 级鹿角,742-1112个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc39420 = 1869323842;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95032-Name-395-1-0
+        /// 32级鹿角
+        /// </summary>
+        public const int LGManorResourceName39510 = 956507037;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95032-Desc-395-2-0
+        /// 采集完成后可获得1218-1826个鹿角,999-1499个中
+        /// 级鹿角,802-1204个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc39520 = 1295327770;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95033-Name-396-1-0
+        /// 33级鹿角
+        /// </summary>
+        public const int LGManorResourceName39610 = 965294065;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95033-Desc-396-2-0
+        /// 采集完成后可获得1295-1943个鹿角,1070-1604个中
+        /// 级鹿角,866-1298个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc39620 = 1128286542;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95034-Name-397-1-0
+        /// 34级鹿角
+        /// </summary>
+        public const int LGManorResourceName39710 = 1175332249;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95034-Desc-397-2-0
+        /// 采集完成后可获得1375-2063个鹿角,1142-1714个中
+        /// 级鹿角,931-1397个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc39720 = 739639262;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95035-Name-398-1-0
+        /// 35级鹿角
+        /// </summary>
+        public const int LGManorResourceName39810 = 1106394733;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95035-Desc-398-2-0
+        /// 采集完成后可获得1455-2183个鹿角,1218-1826个中
+        /// 级鹿角,999-1499个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc39820 = 2131160098;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95036-Name-399-1-0
+        /// 36级鹿角
+        /// </summary>
+        public const int LGManorResourceName39910 = 835006245;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95036-Desc-399-2-0
+        /// 采集完成后可获得1540-2310个鹿角,1295-1943个中
+        /// 级鹿角,1070-1604个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc39920 = 911332330;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95037-Name-400-1-0
+        /// 37级鹿角
+        /// </summary>
+        public const int LGManorResourceName40010 = 630703583;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95037-Desc-400-2-0
+        /// 采集完成后可获得1630-2444个鹿角,1375-2063个中
+        /// 级鹿角,1142-1714个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc40020 = 348227896;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95038-Name-401-1-0
+        /// 38级鹿角
+        /// </summary>
+        public const int LGManorResourceName40110 = 685863395;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95038-Desc-401-2-0
+        /// 采集完成后可获得1717-2576个鹿角,1455-2183个中
+        /// 级鹿角,1218-1826个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc40120 = 615183908;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95039-Name-402-1-0
+        /// 39级鹿角
+        /// </summary>
+        public const int LGManorResourceName40210 = 236624691;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95039-Desc-402-2-0
+        /// 采集完成后可获得1809-2714个鹿角,1540-2310个中
+        /// 级鹿角,1295-1943个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc40220 = 1426356012;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95040-Name-403-1-0
+        /// 40级鹿角
+        /// </summary>
+        public const int LGManorResourceName40310 = 1070596568;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-95040-Desc-403-2-0
+        /// 采集完成后可获得1906-2858个鹿角,1630-2444个中
+        /// 级鹿角,1375-2063个高级鹿角
+        /// </summary>
+        public const int LGManorResourceDesc40320 = 1163450967;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96001-Name-404-1-0
+        /// 1级钻石
+        /// </summary>
+        public const int LGManorResourceName40410 = 59420421;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96001-Desc-404-2-0
+        /// 采集完成后可获得3-5个钻石
+        /// </summary>
+        public const int LGManorResourceDesc40420 = 686719558;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96002-Name-405-1-0
+        /// 2级钻石
+        /// </summary>
+        public const int LGManorResourceName40510 = 627963841;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96002-Desc-405-2-0
+        /// 采集完成后可获得4-6个钻石
+        /// </summary>
+        public const int LGManorResourceDesc40520 = 1410172002;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96003-Name-406-1-0
+        /// 3级钻石
+        /// </summary>
+        public const int LGManorResourceName40610 = 455590029;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96003-Desc-406-2-0
+        /// 采集完成后可获得5-7个钻石
+        /// </summary>
+        public const int LGManorResourceDesc40620 = 2089652566;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96004-Name-407-1-0
+        /// 4级钻石
+        /// </summary>
+        public const int LGManorResourceName40710 = 2021519065;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96004-Desc-407-2-0
+        /// 采集完成后可获得6-8个钻石
+        /// </summary>
+        public const int LGManorResourceDesc40720 = 1450824970;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96005-Name-408-1-0
+        /// 5级钻石
+        /// </summary>
+        public const int LGManorResourceName40810 = 976873477;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96005-Desc-408-2-0
+        /// 采集完成后可获得7-10个钻石
+        /// </summary>
+        public const int LGManorResourceDesc40820 = 759135958;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96006-Name-409-1-0
+        /// 6级钻石
+        /// </summary>
+        public const int LGManorResourceName40910 = 896016425;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96007-Name-410-1-0
+        /// 7级钻石
+        /// </summary>
+        public const int LGManorResourceName41010 = 1065724442;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96007-Desc-410-2-0
+        /// 采集完成后可获得8-11个钻石
+        /// </summary>
+        public const int LGManorResourceDesc41020 = 1358121653;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96008-Name-411-1-0
+        /// 8级钻石
+        /// </summary>
+        public const int LGManorResourceName41110 = 894755106;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96008-Desc-411-2-0
+        /// 采集完成后可获得9-13个钻石
+        /// </summary>
+        public const int LGManorResourceDesc41120 = 195664421;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96009-Name-412-1-0
+        /// 9级钻石
+        /// </summary>
+        public const int LGManorResourceName41210 = 2069027338;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96009-Desc-412-2-0
+        /// 采集完成后可获得10-14个钻石
+        /// </summary>
+        public const int LGManorResourceDesc41220 = 1856938125;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96010-Name-413-1-0
+        /// 10级钻石
+        /// </summary>
+        public const int LGManorResourceName41310 = 1536452991;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96010-Desc-413-2-0
+        /// 采集完成后可获得11-15个钻石
+        /// </summary>
+        public const int LGManorResourceDesc41320 = 639459364;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96011-Name-414-1-0
+        /// 11级钻石
+        /// </summary>
+        public const int LGManorResourceName41410 = 1882649519;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96011-Desc-414-2-0
+        /// 采集完成后可获得12-17个钻石
+        /// </summary>
+        public const int LGManorResourceDesc41420 = 599487044;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96012-Name-415-1-0
+        /// 12级钻石
+        /// </summary>
+        public const int LGManorResourceName41510 = 1568639399;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96012-Desc-415-2-0
+        /// 采集完成后可获得13-18个钻石
+        /// </summary>
+        public const int LGManorResourceDesc41520 = 75142764;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96013-Name-416-1-0
+        /// 13级钻石
+        /// </summary>
+        public const int LGManorResourceName41610 = 1702541791;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96013-Desc-416-2-0
+        /// 采集完成后可获得14-20个钻石
+        /// </summary>
+        public const int LGManorResourceDesc41620 = 462371652;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96014-Name-417-1-0
+        /// 14级钻石
+        /// </summary>
+        public const int LGManorResourceName41710 = 1786198519;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96015-Name-418-1-0
+        /// 15级钻石
+        /// </summary>
+        public const int LGManorResourceName41810 = 905007591;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96015-Desc-418-2-0
+        /// 采集完成后可获得15-21个钻石
+        /// </summary>
+        public const int LGManorResourceDesc41820 = 1544140900;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96016-Name-419-1-0
+        /// 16级钻石
+        /// </summary>
+        public const int LGManorResourceName41910 = 47585087;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96016-Desc-419-2-0
+        /// 采集完成后可获得16-22个钻石
+        /// </summary>
+        public const int LGManorResourceDesc41920 = 309582828;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96017-Name-420-1-0
+        /// 17级钻石
+        /// </summary>
+        public const int LGManorResourceName42010 = 648821270;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96017-Desc-420-2-0
+        /// 采集完成后可获得17-24个钻石
+        /// </summary>
+        public const int LGManorResourceDesc42020 = 1560767197;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96018-Name-421-1-0
+        /// 18级钻石
+        /// </summary>
+        public const int LGManorResourceName42110 = 239479398;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96018-Desc-421-2-0
+        /// 采集完成后可获得18-25个钻石
+        /// </summary>
+        public const int LGManorResourceDesc42120 = 2089624957;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96019-Name-422-1-0
+        /// 19级钻石
+        /// </summary>
+        public const int LGManorResourceName42210 = 1806374350;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96019-Desc-422-2-0
+        /// 采集完成后可获得19-27个钻石
+        /// </summary>
+        public const int LGManorResourceDesc42220 = 139152693;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96020-Name-423-1-0
+        /// 20级钻石
+        /// </summary>
+        public const int LGManorResourceName42310 = 1850498857;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96020-Desc-423-2-0
+        /// 采集完成后可获得20-28个钻石
+        /// </summary>
+        public const int LGManorResourceDesc42320 = 1234587466;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96021-Name-424-1-0
+        /// 21级钻石
+        /// </summary>
+        public const int LGManorResourceName42410 = 631288917;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96021-Desc-424-2-0
+        /// 采集完成后可获得21-29个钻石
+        /// </summary>
+        public const int LGManorResourceDesc42420 = 1252171806;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96022-Name-425-1-0
+        /// 22级钻石
+        /// </summary>
+        public const int LGManorResourceName42510 = 1848938753;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96023-Name-426-1-0
+        /// 23级钻石
+        /// </summary>
+        public const int LGManorResourceName42610 = 802765253;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96023-Desc-426-2-0
+        /// 采集完成后可获得22-31个钻石
+        /// </summary>
+        public const int LGManorResourceDesc42620 = 1891618390;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96024-Name-427-1-0
+        /// 24级钻石
+        /// </summary>
+        public const int LGManorResourceName42710 = 994767321;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96024-Desc-427-2-0
+        /// 采集完成后可获得23-32个钻石
+        /// </summary>
+        public const int LGManorResourceDesc42720 = 383669962;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96025-Name-428-1-0
+        /// 25级钻石
+        /// </summary>
+        public const int LGManorResourceName42810 = 1441676893;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96025-Desc-428-2-0
+        /// 采集完成后可获得24-34个钻石
+        /// </summary>
+        public const int LGManorResourceDesc42820 = 1765986326;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96026-Name-429-1-0
+        /// 26级钻石
+        /// </summary>
+        public const int LGManorResourceName42910 = 1172717393;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96026-Desc-429-2-0
+        /// 采集完成后可获得25-35个钻石
+        /// </summary>
+        public const int LGManorResourceDesc42920 = 119996146;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96027-Name-430-1-0
+        /// 27级钻石
+        /// </summary>
+        public const int LGManorResourceName43010 = 1815462410;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96027-Desc-430-2-0
+        /// 采集完成后可获得26-36个钻石
+        /// </summary>
+        public const int LGManorResourceDesc43020 = 1559765469;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96028-Name-431-1-0
+        /// 28级钻石
+        /// </summary>
+        public const int LGManorResourceName43110 = 445114826;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96028-Desc-431-2-0
+        /// 采集完成后可获得27-38个钻石
+        /// </summary>
+        public const int LGManorResourceDesc43120 = 1711586813;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96029-Name-432-1-0
+        /// 29级钻石
+        /// </summary>
+        public const int LGManorResourceName43210 = 736936602;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96029-Desc-432-2-0
+        /// 采集完成后可获得28-39个钻石
+        /// </summary>
+        public const int LGManorResourceDesc43220 = 1522890309;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96030-Name-433-1-0
+        /// 30级钻石
+        /// </summary>
+        public const int LGManorResourceName43310 = 2143433875;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96031-Name-434-1-0
+        /// 31级钻石
+        /// </summary>
+        public const int LGManorResourceName43410 = 1431415875;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96031-Desc-434-2-0
+        /// 采集完成后可获得29-41个钻石
+        /// </summary>
+        public const int LGManorResourceDesc43420 = 1515487488;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96032-Name-435-1-0
+        /// 32级钻石
+        /// </summary>
+        public const int LGManorResourceName43510 = 68393051;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96032-Desc-435-2-0
+        /// 采集完成后可获得30-42个钻石
+        /// </summary>
+        public const int LGManorResourceDesc43520 = 1409417232;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96033-Name-436-1-0
+        /// 33级钻石
+        /// </summary>
+        public const int LGManorResourceName43610 = 1694734923;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96033-Desc-436-2-0
+        /// 采集完成后可获得31-43个钻石
+        /// </summary>
+        public const int LGManorResourceDesc43620 = 1139790152;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96034-Name-437-1-0
+        /// 34级钻石
+        /// </summary>
+        public const int LGManorResourceName43710 = 1084977491;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96034-Desc-437-2-0
+        /// 采集完成后可获得32-45个钻石
+        /// </summary>
+        public const int LGManorResourceDesc43720 = 1973097456;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96035-Name-438-1-0
+        /// 35级钻石
+        /// </summary>
+        public const int LGManorResourceName43810 = 1978733459;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96035-Desc-438-2-0
+        /// 采集完成后可获得33-46个钻石
+        /// </summary>
+        public const int LGManorResourceDesc43820 = 2129577960;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96036-Name-439-1-0
+        /// 36级钻石
+        /// </summary>
+        public const int LGManorResourceName43910 = 614670219;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96036-Desc-439-2-0
+        /// 采集完成后可获得34-48个钻石
+        /// </summary>
+        public const int LGManorResourceDesc43920 = 156316616;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96037-Name-440-1-0
+        /// 37级钻石
+        /// </summary>
+        public const int LGManorResourceName44010 = 298165118;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96037-Desc-440-2-0
+        /// 采集完成后可获得35-49个钻石
+        /// </summary>
+        public const int LGManorResourceDesc44020 = 1237833781;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96038-Name-441-1-0
+        /// 38级钻石
+        /// </summary>
+        public const int LGManorResourceName44110 = 1230572454;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96039-Name-442-1-0
+        /// 39级钻石
+        /// </summary>
+        public const int LGManorResourceName44210 = 678472318;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96039-Desc-442-2-0
+        /// 采集完成后可获得36-50个钻石
+        /// </summary>
+        public const int LGManorResourceDesc44220 = 1956456581;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96040-Name-443-1-0
+        /// 40级钻石
+        /// </summary>
+        public const int LGManorResourceName44310 = 1615671073;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-96040-Desc-443-2-0
+        /// 采集完成后可获得37-52个钻石
+        /// </summary>
+        public const int LGManorResourceDesc44320 = 180197826;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97001-Name-444-1-0
+        /// 1级石料
+        /// </summary>
+        public const int LGManorResourceName44410 = 795284990;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97001-Desc-444-2-0
+        /// 采集完成后可获得8-12个石料
+        /// </summary>
+        public const int LGManorResourceDesc44420 = 681801541;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97002-Name-445-1-0
+        /// 2级石料
+        /// </summary>
+        public const int LGManorResourceName44510 = 1517385618;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97002-Desc-445-2-0
+        /// 采集完成后可获得12-18个石料
+        /// </summary>
+        public const int LGManorResourceDesc44520 = 576264241;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97003-Name-446-1-0
+        /// 3级石料
+        /// </summary>
+        public const int LGManorResourceName44610 = 697631178;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97003-Desc-446-2-0
+        /// 采集完成后可获得21-31个石料
+        /// </summary>
+        public const int LGManorResourceDesc44620 = 590471369;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97004-Name-447-1-0
+        /// 4级石料
+        /// </summary>
+        public const int LGManorResourceName44710 = 47765958;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97004-Desc-447-2-0
+        /// 采集完成后可获得35-53个石料,8-12个中
+        /// 级石料
+        /// </summary>
+        public const int LGManorResourceDesc44720 = 1310428549;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97005-Name-448-1-0
+        /// 5级石料
+        /// </summary>
+        public const int LGManorResourceName44810 = 942362342;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97005-Desc-448-2-0
+        /// 采集完成后可获得48-72个石料,12-18个中
+        /// 级石料
+        /// </summary>
+        public const int LGManorResourceDesc44820 = 59202429;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97006-Name-449-1-0
+        /// 6级石料
+        /// </summary>
+        public const int LGManorResourceName44910 = 669260146;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97006-Desc-449-2-0
+        /// 采集完成后可获得68-102个石料,21-31个中
+        /// 级石料
+        /// </summary>
+        public const int LGManorResourceDesc44920 = 1162419457;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97007-Name-450-1-0
+        /// 7级石料
+        /// </summary>
+        public const int LGManorResourceName45010 = 335378225;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97007-Desc-450-2-0
+        /// 采集完成后可获得86-130个石料,35-53个中
+        /// 级石料,8-12个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc45020 = 1467335766;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97008-Name-451-1-0
+        /// 8级石料
+        /// </summary>
+        public const int LGManorResourceName45110 = 2134684929;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97008-Desc-451-2-0
+        /// 采集完成后可获得106-158个石料,48-72个中
+        /// 级石料,12-18个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc45120 = 1517427190;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97009-Name-452-1-0
+        /// 9级石料
+        /// </summary>
+        public const int LGManorResourceName45210 = 60655285;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97009-Desc-452-2-0
+        /// 采集完成后可获得134-200个石料,68-102个中
+        /// 级石料,21-31个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc45220 = 870147714;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97010-Name-453-1-0
+        /// 10级石料
+        /// </summary>
+        public const int LGManorResourceName45310 = 2133684896;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97010-Desc-453-2-0
+        /// 采集完成后可获得153-229个石料,86-130个中
+        /// 级石料,35-53个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc45320 = 524098779;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97011-Name-454-1-0
+        /// 11级石料
+        /// </summary>
+        public const int LGManorResourceName45410 = 1690950468;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97011-Desc-454-2-0
+        /// 采集完成后可获得171-257个石料,106-158个中
+        /// 级石料,48-72个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc45420 = 2091549719;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97012-Name-455-1-0
+        /// 12级石料
+        /// </summary>
+        public const int LGManorResourceName45510 = 604187452;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97012-Desc-455-2-0
+        /// 采集完成后可获得186-280个石料,134-200个中
+        /// 级石料,68-102个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc45520 = 2046755415;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97013-Name-456-1-0
+        /// 13级石料
+        /// </summary>
+        public const int LGManorResourceName45610 = 192855664;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97013-Desc-456-2-0
+        /// 采集完成后可获得199-299个石料,153-229个中
+        /// 级石料,86-130个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc45620 = 1721978435;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97014-Name-457-1-0
+        /// 14级石料
+        /// </summary>
+        public const int LGManorResourceName45710 = 1260795392;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97014-Desc-457-2-0
+        /// 采集完成后可获得231-347个石料,171-257个中
+        /// 级石料,106-158个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc45720 = 475661827;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97015-Name-458-1-0
+        /// 15级石料
+        /// </summary>
+        public const int LGManorResourceName45810 = 467100892;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97015-Desc-458-2-0
+        /// 采集完成后可获得266-398个石料,186-280个中
+        /// 级石料,134-200个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc45820 = 732969239;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97016-Name-459-1-0
+        /// 16级石料
+        /// </summary>
+        public const int LGManorResourceName45910 = 68808180;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97016-Desc-459-2-0
+        /// 采集完成后可获得302-454个石料,199-299个中
+        /// 级石料,153-229个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc45920 = 338730327;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97017-Name-460-1-0
+        /// 17级石料
+        /// </summary>
+        public const int LGManorResourceName46010 = 846832349;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97017-Desc-460-2-0
+        /// 采集完成后可获得342-512个石料,231-347个中
+        /// 级石料,171-257个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc46020 = 239254094;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97018-Name-461-1-0
+        /// 18级石料
+        /// </summary>
+        public const int LGManorResourceName46110 = 1679559701;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97018-Desc-461-2-0
+        /// 采集完成后可获得383-575个石料,266-398个中
+        /// 级石料,186-280个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc46120 = 2080206430;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97019-Name-462-1-0
+        /// 19级石料
+        /// </summary>
+        public const int LGManorResourceName46210 = 1163222841;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97019-Desc-462-2-0
+        /// 采集完成后可获得427-641个石料,302-454个中
+        /// 级石料,199-299个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc46220 = 238134330;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97020-Name-463-1-0
+        /// 20级石料
+        /// </summary>
+        public const int LGManorResourceName46310 = 1778878826;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97020-Desc-463-2-0
+        /// 采集完成后可获得474-710个石料,342-512个中
+        /// 级石料,231-347个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc46320 = 2112397673;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97021-Name-464-1-0
+        /// 21级石料
+        /// </summary>
+        public const int LGManorResourceName46410 = 207766634;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97021-Desc-464-2-0
+        /// 采集完成后可获得522-784个石料,383-575个中
+        /// 级石料,266-398个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc46420 = 1790704185;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97022-Name-465-1-0
+        /// 22级石料
+        /// </summary>
+        public const int LGManorResourceName46510 = 2043202670;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97022-Desc-465-2-0
+        /// 采集完成后可获得574-860个石料,427-641个中
+        /// 级石料,302-454个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc46520 = 1101825453;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97023-Name-466-1-0
+        /// 23级石料
+        /// </summary>
+        public const int LGManorResourceName46610 = 1191009070;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97023-Desc-466-2-0
+        /// 采集完成后可获得627-941个石料,474-710个中
+        /// 级石料,342-512个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc46620 = 1328735973;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97024-Name-467-1-0
+        /// 24级石料
+        /// </summary>
+        public const int LGManorResourceName46710 = 1180846106;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97024-Desc-467-2-0
+        /// 采集完成后可获得683-1025个石料,522-784个中
+        /// 级石料,383-575个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc46720 = 80178809;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97025-Name-468-1-0
+        /// 25级石料
+        /// </summary>
+        public const int LGManorResourceName46810 = 863031178;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97025-Desc-468-2-0
+        /// 采集完成后可获得742-1112个石料,574-860个中
+        /// 级石料,427-641个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc46820 = 1773564985;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97026-Name-469-1-0
+        /// 26级石料
+        /// </summary>
+        public const int LGManorResourceName46910 = 120413478;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97026-Desc-469-2-0
+        /// 采集完成后可获得802-1204个石料,627-941个中
+        /// 级石料,474-710个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc46920 = 1525885237;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97027-Name-470-1-0
+        /// 27级石料
+        /// </summary>
+        public const int LGManorResourceName47010 = 1692589245;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97027-Desc-470-2-0
+        /// 采集完成后可获得866-1298个石料,683-1025个中
+        /// 级石料,522-784个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc47020 = 1139159818;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97028-Name-471-1-0
+        /// 28级石料
+        /// </summary>
+        public const int LGManorResourceName47110 = 1678679293;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97028-Desc-471-2-0
+        /// 采集完成后可获得931-1397个石料,742-1112个中
+        /// 级石料,574-860个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc47120 = 358730146;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97029-Name-472-1-0
+        /// 29级石料
+        /// </summary>
+        public const int LGManorResourceName47210 = 947703593;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97029-Desc-472-2-0
+        /// 采集完成后可获得999-1499个石料,802-1204个中
+        /// 级石料,627-941个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc47220 = 1256886126;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97030-Name-473-1-0
+        /// 30级石料
+        /// </summary>
+        public const int LGManorResourceName47310 = 2004698664;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97030-Desc-473-2-0
+        /// 采集完成后可获得1070-1604个石料,866-1298个中
+        /// 级石料,683-1025个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc47320 = 230524051;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97031-Name-474-1-0
+        /// 31级石料
+        /// </summary>
+        public const int LGManorResourceName47410 = 1248508884;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97031-Desc-474-2-0
+        /// 采集完成后可获得1142-1714个石料,931-1397个中
+        /// 级石料,742-1112个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc47420 = 526318447;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97032-Name-475-1-0
+        /// 32级石料
+        /// </summary>
+        public const int LGManorResourceName47510 = 16036092;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97032-Desc-475-2-0
+        /// 采集完成后可获得1218-1826个石料,999-1499个中
+        /// 级石料,802-1204个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc47520 = 1801014583;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97033-Name-476-1-0
+        /// 33级石料
+        /// </summary>
+        public const int LGManorResourceName47610 = 120056264;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97033-Desc-476-2-0
+        /// 采集完成后可获得1295-1943个石料,1070-1604个中
+        /// 级石料,866-1298个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc47620 = 1867429347;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97034-Name-477-1-0
+        /// 34级石料
+        /// </summary>
+        public const int LGManorResourceName47710 = 1200421888;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97034-Desc-477-2-0
+        /// 采集完成后可获得1375-2063个石料,1142-1714个中
+        /// 级石料,931-1397个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc47720 = 571648739;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97035-Name-478-1-0
+        /// 35级石料
+        /// </summary>
+        public const int LGManorResourceName47810 = 2119618292;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97035-Desc-478-2-0
+        /// 采集完成后可获得1455-2183个石料,1218-1826个中
+        /// 级石料,999-1499个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc47820 = 580729015;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97036-Name-479-1-0
+        /// 36级石料
+        /// </summary>
+        public const int LGManorResourceName47910 = 118237980;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97036-Desc-479-2-0
+        /// 采集完成后可获得1540-2310个石料,1295-1943个中
+        /// 级石料,1070-1604个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc47920 = 2103927695;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97037-Name-480-1-0
+        /// 37级石料
+        /// </summary>
+        public const int LGManorResourceName48010 = 785255297;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97037-Desc-480-2-0
+        /// 采集完成后可获得1630-2444个石料,1375-2063个中
+        /// 级石料,1142-1714个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc48020 = 5393594;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97038-Name-481-1-0
+        /// 38级石料
+        /// </summary>
+        public const int LGManorResourceName48110 = 877420601;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97038-Desc-481-2-0
+        /// 采集完成后可获得1717-2576个石料,1455-2183个中
+        /// 级石料,1218-1826个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc48120 = 757667082;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97039-Name-482-1-0
+        /// 39级石料
+        /// </summary>
+        public const int LGManorResourceName48210 = 906747373;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97039-Desc-482-2-0
+        /// 采集完成后可获得1809-2714个石料,1540-2310个中
+        /// 级石料,1295-1943个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc48220 = 870210006;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97040-Name-483-1-0
+        /// 40级石料
+        /// </summary>
+        public const int LGManorResourceName48310 = 1119096510;
+        /// <summary>
+        /// LG-ManorResourceConfig-ManorResource-97040-Desc-483-2-0
+        /// 采集完成后可获得1906-2858个石料,1630-2444个中
+        /// 级石料,1375-2063个高级石料
+        /// </summary>
+        public const int LGManorResourceDesc48320 = 339317765;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110100001-Name-3-1-0
+        /// 人类农夫
+        /// </summary>
+        public const int LGManorWorkerName310 = 235650506;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110100001-Desc-3-8-0
+        /// 来自边境村庄的普通农夫，年轻时曾跟随王国军队修筑营地。战火摧毁故乡后，他带着锤子四处谋生，最擅长修补木屋、搬运物资，也总能在最危险的时候找到一条回家的路。
+        /// </summary>
+        public const int LGManorWorkerDesc380 = 1176532415;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110100002-Name-4-1-0
+        /// 兽人力工
+        /// </summary>
+        public const int LGManorWorkerName410 = 990618680;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110100002-Desc-4-8-0
+        /// 出身贫瘠荒原的兽人劳工，力气远胜常人，却不喜欢正面争斗。他曾为多个部族砍木采石，后来离开营地独自闯荡，只要管饱饭、给足报酬，再沉的箱子也能一肩扛走。
+        /// </summary>
+        public const int LGManorWorkerDesc480 = 957268857;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110200001-Name-5-1-0
+        /// 软泥怪
+        /// </summary>
+        public const int LGManorWorkerName510 = 1924232157;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110200001-Desc-5-8-0
+        /// 诞生在废弃炼金坑中的奇特生物，没有人知道它究竟活了多久。它会吞下沿途遇到的石块、金属和杂物，再慢慢把无法消化的东西吐出来，偶尔还能翻出令人意外的宝贝。
+        /// </summary>
+        public const int LGManorWorkerDesc580 = 1952165444;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110200002-Name-6-1-0
+        /// 鱼人
+        /// </summary>
+        public const int LGManorWorkerName610 = 1066490163;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110200002-Desc-6-8-0
+        /// 来自潮湿海湾的小个子鱼人，天生好奇又吵闹，见到发亮的东西就忍不住靠近。虽然说话很难听懂，但在水边行动异常灵活，也很擅长从别人忽略的角落发现食物和战利品。
+        /// </summary>
+        public const int LGManorWorkerDesc680 = 809464590;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110200003-Name-7-1-0
+        /// 冲浪鱼人
+        /// </summary>
+        public const int LGManorWorkerName710 = 1049182937;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110200003-Desc-7-8-0
+        /// 常年追着巨浪迁徙的鱼人冒险家，把一块旧木板当成最珍贵的坐骑。它喜欢从浪头上一跃而下，在危险中寻找刺激，据说只要附近有水，它就很少会迷失方向。
+        /// </summary>
+        public const int LGManorWorkerDesc780 = 1679158872;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110200004-Name-8-1-0
+        /// 地精
+        /// </summary>
+        public const int LGManorWorkerName810 = 304667083;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110200004-Desc-8-8-0
+        /// 来自繁忙贸易站的地精游商，满脑子都是成本、利润和下一笔生意。他能把废铜烂铁说成稀世珍宝，也能在危急时刻迅速算出最划算的逃跑路线，只要有金币，什么工作都愿意谈。
+        /// </summary>
+        public const int LGManorWorkerDesc880 = 799492622;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110200005-Name-9-1-0
+        /// 狗头人
+        /// </summary>
+        public const int LGManorWorkerName910 = 1640161205;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110200005-Desc-9-8-0
+        /// 逃出矿洞的狗头人矿工，一直坚信头上的蜡烛能驱走黑暗。他熟悉地下错综复杂的矿道，也总能在碎石堆里找到值得带走的矿物。
+        /// </summary>
+        public const int LGManorWorkerDesc980 = 1024840604;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110300001-Name-10-1-0
+        /// 吵吵机器人
+        /// </summary>
+        public const int LGManorWorkerName1010 = 2032730864;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110300001-Desc-10-8-0
+        /// 由一名脾气古怪的工程师制造，原本负责仓库巡逻，却因为提示音太响被赶了出来。它会不停播报周围情况，哪怕没人回应也绝不闭嘴，但对危险的判断往往出奇准确。
+        /// </summary>
+        public const int LGManorWorkerDesc1080 = 1437182857;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110300002-Name-11-1-0
+        /// 潜水员
+        /// </summary>
+        public const int LGManorWorkerName1110 = 2137351406;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110300002-Desc-11-8-0
+        /// 曾在沉船与海底遗迹之间讨生活的专业潜水员，腰间总挂着一串用途不明的工具。他习惯在黑暗和缺氧环境中保持冷静，也因此成为探索水下洞穴与潮湿秘境的可靠人选。
+        /// </summary>
+        public const int LGManorWorkerDesc1180 = 2026924879;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110300003-Name-12-1-0
+        /// 闹闹机器人
+        /// </summary>
+        public const int LGManorWorkerName1210 = 341103408;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110300003-Desc-12-8-0
+        /// 与吵吵机器人出自同一位侏儒工程师之手。吵吵负责巡逻报警，闹闹则负责搬运和整理工具。它干活很卖力，却总把零件摆错位置，收拾得越久，工坊就越热闹。
+        /// </summary>
+        public const int LGManorWorkerDesc1280 = 171357281;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110300004-Name-13-1-0
+        /// 侏儒工程师
+        /// </summary>
+        public const int LGManorWorkerName1310 = 1273730210;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110300004-Desc-13-8-0
+        /// 性格温和的侏儒工程师，常年穿着自己改装的防护服，在废弃工坊和危险遗迹中寻找零件。头盔上的绿色镜片能照亮昏暗的角落，让他发现别人遗漏的宝贝。
+        /// </summary>
+        public const int LGManorWorkerDesc1380 = 1177813083;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110300005-Name-14-1-0
+        /// 巨龟
+        /// </summary>
+        public const int LGManorWorkerName1410 = 1367591408;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110300005-Desc-14-8-0
+        /// 一只在古老河道中生活多年的巨龟，背甲上留下了刀痕、箭孔和岁月磨出的裂纹。它行动缓慢，却几乎从不慌张，遇到危险时只需缩起身体，耐心往往比蛮力更有用。
+        /// </summary>
+        public const int LGManorWorkerDesc1480 = 2000361177;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110400001-Name-15-1-0
+        /// 火箭地精
+        /// </summary>
+        public const int LGManorWorkerName1510 = 2035625412;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110400001-Desc-15-8-0
+        /// 痴迷爆炸与速度的地精工程师，把大半积蓄都花在背后的火箭装置上。它坚信只要飞得够快，所有麻烦都追不上自己，至于降落是否安全，则通常等起飞之后再考虑。
+        /// </summary>
+        public const int LGManorWorkerDesc1580 = 922276249;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110400002-Name-16-1-0
+        /// 侏儒飞行员
+        /// </summary>
+        public const int LGManorWorkerName1610 = 581431060;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110400002-Desc-16-8-0
+        /// 来自山地工坊的侏儒试飞员，参与过数十种古怪飞行器的测试。她对机械声比对人声更敏感，哪怕引擎只发出一丝异响也能立刻察觉，是少数敢在暴风中继续驾驶的人。
+        /// </summary>
+        public const int LGManorWorkerDesc1680 = 197533085;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110400003-Name-17-1-0
+        /// 地精摩托手
+        /// </summary>
+        public const int LGManorWorkerName1710 = 1782144708;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110400003-Desc-17-8-0
+        /// 来自加基森的地精车手，曾靠驾驶摩托运送紧急货物谋生。他熟悉荒野中的每一条小路，只要报酬足够，什么货物都敢往后座上绑。
+        /// </summary>
+        public const int LGManorWorkerDesc1780 = 2114971593;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110400004-Name-18-1-0
+        /// 重机兽人
+        /// </summary>
+        public const int LGManorWorkerName1810 = 1698055644;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110400004-Desc-18-8-0
+        /// 曾为部落运送补给的兽人战士，退役后用废旧零件组装了一台重型机车。他不擅长精细修理，但凭着一身力气，总能让抛锚的车继续前进。
+        /// </summary>
+        public const int LGManorWorkerDesc1880 = 2102713053;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110400005-Name-19-1-0
+        /// 矮人直升机
+        /// </summary>
+        public const int LGManorWorkerName1910 = 168612556;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110400005-Desc-19-8-0
+        /// 一名矮人为了接心爱之人回家，变卖了祖传的锤子换了这架直升机。如今靠直升机在接运送委托，往返各地，无论多晚都会赶回家，因为他知道爱人还在家中等他回去吃饭。
+        /// </summary>
+        public const int LGManorWorkerDesc1980 = 1235051273;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110500001-Name-20-1-0
+        /// 岩石傀儡
+        /// </summary>
+        public const int LGManorWorkerName2010 = 692711701;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110500001-Desc-20-8-0
+        /// 长久守护古代遗迹的石质傀儡，在一次地震后离开了原来的岗位。它行动缓慢，却能轻松搬动巨石，还会本能地收集路上散落的矿石。
+        /// </summary>
+        public const int LGManorWorkerDesc2080 = 1246925632;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110500002-Name-21-1-0
+        /// 深海鱼人
+        /// </summary>
+        public const int LGManorWorkerName2110 = 1219186195;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110500002-Desc-21-8-0
+        /// 生活在无尽之海深处的鱼人，很少与陆地上的族群接触。他借着潮汐来到岸边寻找食物，擅长潜入沉船，也能分辨哪些闪亮的东西值得收藏。
+        /// </summary>
+        public const int LGManorWorkerDesc2180 = 1678291158;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110500003-Name-22-1-0
+        /// 血色斗士
+        /// </summary>
+        public const int LGManorWorkerName2210 = 577046065;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110500003-Desc-22-8-0
+        /// 来自荒野山谷的双拳斗士，脑子转得不算快，却有着惊人的力气和胃口。他过去靠替商队清理路障换取食物，只要有人告诉他该往哪里走，通常都能把问题直接砸开。
+        /// </summary>
+        public const int LGManorWorkerDesc2280 = 659884732;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110500004-Name-23-1-0
+        /// 科多兽
+        /// </summary>
+        public const int LGManorWorkerName2310 = 325046243;
+        /// <summary>
+        /// LG-ManorWorkerConfig-ManorWorker-110500004-Desc-23-8-0
+        /// 来自广阔荒原的强壮巨兽，曾长期为商队拖运木箱、矿石和补给。它性情温顺，认准道路后很少停下，只要听见熟悉的号角声，就会低下头继续向前迈步。
+        /// </summary>
+        public const int LGManorWorkerDesc2380 = 1549156358;
+        /// <summary>
+        /// LG-ManorWorkerQualityConfig-ManorWorkerQuality-0-Name-3-1-0
+        /// 白
+        /// </summary>
+        public const int LGManorWorkerQualityName310 = 1157643324;
+        /// <summary>
+        /// LG-ManorWorkerQualityConfig-ManorWorkerQuality-1-Name-4-1-0
+        /// 绿
+        /// </summary>
+        public const int LGManorWorkerQualityName410 = 1938271248;
+        /// <summary>
+        /// LG-ManorWorkerQualityConfig-ManorWorkerQuality-2-Name-5-1-0
+        /// 蓝
+        /// </summary>
+        public const int LGManorWorkerQualityName510 = 130455328;
+        /// <summary>
+        /// LG-ManorWorkerQualityConfig-ManorWorkerQuality-3-Name-6-1-0
+        /// 紫
+        /// </summary>
+        public const int LGManorWorkerQualityName610 = 315532852;
+        /// <summary>
+        /// LG-ManorWorkerQualityConfig-ManorWorkerQuality-4-Name-7-1-0
+        /// 金
+        /// </summary>
+        public const int LGManorWorkerQualityName710 = 1189020820;
+        /// <summary>
+        /// LG-ManorWorkerQualityConfig-ManorWorkerQuality-5-Name-8-1-0
+        /// 红
+        /// </summary>
+        public const int LGManorWorkerQualityName810 = 2147001760;
+        /// <summary>
+        /// LG-ManorWorkerQualityConfig-ManorWorkerQuality-6-Name-9-1-0
+        /// 青
+        /// </summary>
+        public const int LGManorWorkerQualityName910 = 530336672;
+        /// <summary>
+        /// LG-ManorWorkerFetterConfig-ManorWorkerFetter-1-Name-3-1-0
+        /// 难兄难弟
+        /// </summary>
+        public const int LGManorWorkerFetterName310 = 1599838787;
+        /// <summary>
+        /// LG-ManorWorkerFetterConfig-ManorWorkerFetter-1-Desc-3-5-0
+        /// 在自己领地采集资源上阵战力增加万分比
+        /// </summary>
+        public const int LGManorWorkerFetterDesc350 = 1639907033;
+        /// <summary>
+        /// LG-ManorWorkerFetterConfig-ManorWorkerFetter-2-Name-4-1-0
+        /// 湿漉漉的羁绊
+        /// </summary>
+        public const int LGManorWorkerFetterName410 = 282918825;
+        /// <summary>
+        /// LG-ManorWorkerFetterConfig-ManorWorkerFetter-2-Desc-4-5-0
+        /// 在他人领地抢夺资源上阵战力增加万分比
+        /// </summary>
+        public const int LGManorWorkerFetterDesc450 = 860790083;
+        /// <summary>
+        /// LG-ManorWorkerFetterConfig-ManorWorkerFetter-3-Name-5-1-0
+        /// 逐浪掘金团
+        /// </summary>
+        public const int LGManorWorkerFetterName510 = 44592371;
+        /// <summary>
+        /// LG-ManorWorkerFetterConfig-ManorWorkerFetter-3-Desc-5-5-0
+        /// 在自己领地采集资源，资源重量减少万分比
+        /// </summary>
+        public const int LGManorWorkerFetterDesc550 = 944869881;
+        /// <summary>
+        /// LG-ManorWorkerFetterConfig-ManorWorkerFetter-4-Name-6-1-0
+        /// 吵闹的精英们
+        /// </summary>
+        public const int LGManorWorkerFetterName610 = 1994845341;
+        /// <summary>
+        /// LG-ManorWorkerFetterConfig-ManorWorkerFetter-4-Desc-6-5-0
+        /// 踢飞保护时间增加固定值
+        /// </summary>
+        public const int LGManorWorkerFetterDesc650 = 1110178015;
+        /// <summary>
+        /// LG-ManorWorkerFetterConfig-ManorWorkerFetter-5-Name-7-1-0
+        /// 龟背工坊
+        /// </summary>
+        public const int LGManorWorkerFetterName710 = 344772755;
+        /// <summary>
+        /// LG-ManorWorkerFetterConfig-ManorWorkerFetter-5-Desc-7-5-0
+        /// 其他玩家抢夺自己领地资源时，资源重量增加万分比
+        /// </summary>
+        public const int LGManorWorkerFetterDesc750 = 593686041;
+        /// <summary>
+        /// LG-ManorWorkerFetterConfig-ManorWorkerFetter-6-Name-8-1-0
+        /// 科技军团
+        /// </summary>
+        public const int LGManorWorkerFetterName810 = 2092014329;
+        /// <summary>
+        /// LG-ManorWorkerFetterConfig-ManorWorkerFetter-7-Name-9-1-0
+        /// 铁轮狂飙
+        /// </summary>
+        public const int LGManorWorkerFetterName910 = 203419763;
+        /// <summary>
+        /// LG-ManorWorkerFetterConfig-ManorWorkerFetter-8-Name-10-1-0
+        /// 飞天遁地
+        /// </summary>
+        public const int LGManorWorkerFetterName1010 = 21264850;
+        /// <summary>
+        /// LG-ManorWorkerFetterConfig-ManorWorkerFetter-9-Name-11-1-0
+        /// 大地践踏
+        /// </summary>
+        public const int LGManorWorkerFetterName1110 = 1135207954;
+        /// <summary>
+        /// LG-ManorWorkerFetterConfig-ManorWorkerFetter-10-Name-12-1-0
+        /// 血潮狂斗
+        /// </summary>
+        public const int LGManorWorkerFetterName1210 = 1088242991;
+        /// <summary>
+        /// LG-ManorFunctionConfig-ManorFunction-0-Name-3-1-0
+        /// 祝福
+        /// </summary>
+        public const int LGManorFunctionName310 = 401264514;
+        /// <summary>
+        /// LG-ManorFunctionConfig-ManorFunction-1-Name-4-1-0
+        /// 消息
+        /// </summary>
+        public const int LGManorFunctionName410 = 276651874;
+        /// <summary>
+        /// LG-ManorFunctionConfig-ManorFunction-2-Name-5-1-0
+        /// 商店
+        /// </summary>
+        public const int LGManorFunctionName510 = 229947862;
+        /// <summary>
+        /// LG-ManorFunctionConfig-ManorFunction-4-Name-6-1-0
+        /// 秘境
+        /// </summary>
+        public const int LGManorFunctionName610 = 238211605;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-70064-Name-6-1-0
+        /// 食物
+        /// </summary>
+        public const int LGManorItemName610 = 760547752;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-83032-Name-9-1-0
+        /// 中级木材
+        /// </summary>
+        public const int LGManorItemName910 = 75814934;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-83033-Name-10-1-0
+        /// 高级木材
+        /// </summary>
+        public const int LGManorItemName1010 = 610946987;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-83035-Name-11-1-0
+        /// 疲劳药水
+        /// </summary>
+        public const int LGManorItemName1110 = 2113733202;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-83038-Name-12-1-0
+        /// 枫叶
+        /// </summary>
+        public const int LGManorItemName1210 = 1734304408;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-83039-Name-13-1-0
+        /// 中级枫叶
+        /// </summary>
+        public const int LGManorItemName1310 = 776137576;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-83040-Name-14-1-0
+        /// 高级枫叶
+        /// </summary>
+        public const int LGManorItemName1410 = 881305849;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-83041-Name-15-1-0
+        /// 松果
+        /// </summary>
+        public const int LGManorItemName1510 = 283575417;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-83042-Name-16-1-0
+        /// 中级松果
+        /// </summary>
+        public const int LGManorItemName1610 = 880432665;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-83043-Name-17-1-0
+        /// 高级松果
+        /// </summary>
+        public const int LGManorItemName1710 = 1514238505;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-83044-Name-18-1-0
+        /// 贝壳
+        /// </summary>
+        public const int LGManorItemName1810 = 90021633;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-83045-Name-19-1-0
+        /// 中级贝壳
+        /// </summary>
+        public const int LGManorItemName1910 = 207857169;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-83046-Name-20-1-0
+        /// 高级贝壳
+        /// </summary>
+        public const int LGManorItemName2010 = 807833384;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-83047-Name-21-1-0
+        /// 兽骨
+        /// </summary>
+        public const int LGManorItemName2110 = 1464423624;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-83048-Name-22-1-0
+        /// 中级兽骨
+        /// </summary>
+        public const int LGManorItemName2210 = 1652856112;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-83049-Name-23-1-0
+        /// 高级兽骨
+        /// </summary>
+        public const int LGManorItemName2310 = 1141524808;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-83051-Name-24-1-0
+        /// 微光石
+        /// </summary>
+        public const int LGManorItemName2410 = 1595785912;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-83052-Name-25-1-0
+        /// 流星石
+        /// </summary>
+        public const int LGManorItemName2510 = 1991384514;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-83053-Name-26-1-0
+        /// 月亮石
+        /// </summary>
+        public const int LGManorItemName2610 = 1029288284;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-83056-Name-27-1-0
+        /// 鹿角
+        /// </summary>
+        public const int LGManorItemName2710 = 131139368;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-83057-Name-28-1-0
+        /// 中级鹿角
+        /// </summary>
+        public const int LGManorItemName2810 = 1653430794;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-83058-Name-29-1-0
+        /// 高级鹿角
+        /// </summary>
+        public const int LGManorItemName2910 = 176992780;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-83116-Name-30-1-0
+        /// 石料
+        /// </summary>
+        public const int LGManorItemName3010 = 1195672391;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-83117-Name-31-1-0
+        /// 中级石料
+        /// </summary>
+        public const int LGManorItemName3110 = 2114054267;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-83118-Name-32-1-0
+        /// 高级石料
+        /// </summary>
+        public const int LGManorItemName3210 = 1631347771;
+        /// <summary>
+        /// LG-ManorItemConfig-ManorItem-84001-Name-33-1-0
+        /// 木材刷新卡
+        /// </summary>
+        public const int LGManorItemName3310 = 1654250038;
         /// <summary>
         /// LG-SceneConfig-Scene-10001-Name-3-2-0
         /// 登录

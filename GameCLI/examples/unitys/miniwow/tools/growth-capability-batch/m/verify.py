@@ -102,7 +102,9 @@ assert setting['CapabilityTaskIDs'] == [60757, 60860, 60861, 60862, 60758]
 chapters = table('TaskChapter')
 assert chapters['6']['TaskIDs'][-1] == setting['CapabilityRequiredTaskID']
 assert chapters['7']['TaskIDs'] == [60972, *setting['CapabilityTaskIDs']]
-assert [chapters[str(i)]['NextChapterID'] for i in range(6, 27)] == [*range(7, 27), 0]
+terminal = 27
+assert [chapters[str(i)]['NextChapterID'] for i in range(6, terminal+1)] == [*range(7, terminal+1), 0]
+assert chapters['27']['TaskIDs'] == [62701, 62702]
 assert chapters['15']['TaskIDs'] == [61501, 61502, 61506, 61507, 61505]
 building = original('tbbuildinglevel')
 for identity in [60002002, 60018002]:
