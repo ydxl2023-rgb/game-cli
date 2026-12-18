@@ -95,6 +95,10 @@ public partial class VMBattleEntry : VM
     bool stageVisible;
 
 
+    /// <summary>First-clear items for the selected fixed stage in source quality order.</summary>
+    [Binding(typeof(SyncScrollRect))]
+    VList<VMBattleSettlementItem> dropItems;
+
     /// <summary>Original reusable boss list in configured area order.</summary>
     [Binding(typeof(SyncScrollRect))]
     VList<VMBattleStage> stages;

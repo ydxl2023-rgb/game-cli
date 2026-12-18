@@ -28,6 +28,120 @@ public static class MiniwowBattleStageListSetup
         EditorApplication.update += Poll;
     }
 
+    /// <summary>Replaces the single original first-stage sample with the source DropItems list.</summary>
+    /// <param name="dryRun">Inspect inputs and construct only an unsaved preview.</param>
+    /// <returns>Original geometry, stable page identity and generated binding evidence.</returns>
+    public static JObject InstallRewards(bool dryRun)
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        const string itemPath = "Assets/Data/Widgets/Battle/Settlement/UIBattleSettlementItem.prefab";
+        var item = AssetDatabase.LoadAssetAtPath<GameObject>(itemPath);
+        var children = JObject.Parse(File.ReadAllText(sourcePath))["page"]["children"];
+        var source = children.Single(child => (string)child["name"] == "DropItems");
+        float units = 1.5f * (float)source["scale"][0];
+        var report = new JObject
+        {
+            ["dryRun"] = dryRun,
+            ["source"] = source,
+            ["pageGuid"] = AssetDatabase.AssetPathToGUID(page)
+        };
+
+        var root = PrefabUtility.LoadPrefabContents(page);
+        try
+        {
+            var nodes = root.GetComponentsInChildren<RectTransform>(true);
+            var frame = nodes.Single(node => node.name == "PreviewFrame");
+            var icon = nodes.Single(node => node.name == "RewardPreview");
+            if (frame.parent != icon.parent || !item.GetComponent<UIBattleSettlementItem>())
+                throw new InvalidDataException("Unexpected first-clear item structure.");
+
+            var search = new SerializedObject(root.GetComponentInChildren<BattleSearchView>(true));
+            foreach (string key in new[] { "title", "feedback" })
+            {
+                var caption = (Text)search.FindProperty(key).objectReferenceValue;
+                caption.name = "Search" + char.ToUpperInvariant(key[0]) + key.Substring(1);
+            }
+
+            frame.gameObject.SetActive(false);
+            icon.gameObject.SetActive(false);
+            var old = frame.parent.Find("DropItems");
+            if (old)
+                Object.DestroyImmediate(old.gameObject);
+
+            var list = RewardRect(frame.parent, "DropItems");
+            list.anchorMin = frame.anchorMin;
+            list.anchorMax = frame.anchorMax;
+            list.anchoredPosition = frame.anchoredPosition + Vector2.Scale(frame.sizeDelta, new Vector2(-.5f, .5f));
+            list.sizeDelta = new Vector2((float)source["size"][0], (float)source["size"][1]) * units;
+            var scroll = list.gameObject.AddComponent<ScrollRect>();
+            scroll.horizontal = true;
+            scroll.vertical = false;
+            scroll.movementType = ScrollRect.MovementType.Clamped;
+            scroll.viewport = RewardRect(list, "Viewport");
+            scroll.viewport.gameObject.AddComponent<RectMask2D>();
+            scroll.content = RewardRect(scroll.viewport, "Content");
+            var layout = scroll.content.gameObject.AddComponent<HorizontalLayoutGroup>();
+            layout.spacing = (float)source["listLayout"]["columnGap"] * units;
+            layout.childControlWidth = false;
+            layout.childControlHeight = false;
+            layout.childForceExpandWidth = false;
+            layout.childForceExpandHeight = false;
+            var fitter = scroll.content.gameObject.AddComponent<ContentSizeFitter>();
+            fitter.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+            var template = (GameObject)PrefabUtility.InstantiatePrefab(item, scroll.viewport);
+            var quantity = template.GetComponentsInChildren<Text>(true).Single(text => text.name == "Quantity");
+            quantity.gameObject.SetActive(true);
+            quantity.enabled = true;
+
+            // Preserve the adapted horizontal group and restore vertical offsets from BossListPage.
+            string[] names = { "Power", "RecommendPowerIcon", "PowerNumber", "GatherClick" };
+            string[] originals = { "n27", "n28", "CombatPower", "GatherBtn" };
+            for (int index = 0; index < names.Length; index++)
+            {
+                var target = nodes.Single(node => node && node.name == names[index]);
+                var original = children.Single(child => (string)child["name"] == originals[index]);
+                float top = list.anchoredPosition.y - ((float)original["y"] - (float)source["y"]) * 1.5f;
+                float center = top - target.sizeDelta.y * (1f - target.pivot.y);
+                target.anchoredPosition = new Vector2(target.anchoredPosition.x, center);
+            }
+
+            foreach (var node in template.GetComponentsInChildren<Transform>(true))
+                node.name = nameof(UIBattleSettlementItem) + "_" + node.name;
+
+            template.SetActive(false);
+            if (!dryRun && !PrefabUtility.SaveAsPrefabAsset(root, page))
+                throw new IOException("Could not save the boss detail reward list.");
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+
+        if (!dryRun)
+        {
+            report["metadata"] = Generate(page, nameof(UIBattleEntry), nameof(VMBattleEntry));
+            AssetDatabase.SaveAssets();
+        }
+
+        return report;
+    }
+
+    /// <summary>Creates a top-left aligned native list rectangle under its owner.</summary>
+    /// <param name="parent">Existing detail panel or list rectangle.</param>
+    /// <param name="name">Binding or structural name.</param>
+    /// <returns>The authored rectangle.</returns>
+    private static RectTransform RewardRect(Transform parent, string name)
+    {
+        var rect = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
+        rect.SetParent(parent, false);
+        rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.up;
+        rect.sizeDelta = ((RectTransform)parent).sizeDelta;
+        rect.anchoredPosition = Vector2.zero;
+
+        return rect;
+    }
+
     /// <summary>Plans or applies the reusable original boss list without changing game state.</summary>
     /// <param name="dryRun">Whether only source and target identities are inspected.</param>
     /// <returns>Source evidence and native Metadata reports.</returns>
@@ -238,7 +352,7 @@ public static class MiniwowBattleStageListSetup
         float[] positions = { 7.5f, 95.25f, 182.25f };
         for (int index = 0; index < names.Length; index++)
         {
-            var target = nodes.Single(node => node.name == names[index]);
+            var target = nodes.Single(node => node && node.name == names[index]);
             if (target.parent != list.transform.parent)
                 throw new InvalidDataException("Unexpected recommendation parent.");
             if (apply)

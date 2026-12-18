@@ -487,6 +487,14 @@ public static partial class MiniwowBattleFoundationAssetsSetup
                 case "lake-expansion-apply":
                     result["result"] = InstallAreaExpansion(operation == "lake-expansion-plan", true);
                     break;
+                case "boss-items-plan":
+                case "boss-items-apply":
+                    result["result"] = MiniwowBattleStageListSetup.InstallRewards(operation == "boss-items-plan");
+                    break;
+                case "fixed-battles-plan":
+                case "fixed-battles-apply":
+                    result["result"] = InstallFixedBattles(operation == "fixed-battles-plan");
+                    break;
                 case "chapter-battles-plan":
                 case "chapter-battles-apply":
                     result["result"] = InstallAreaExpansion(operation == "chapter-battles-plan", true, false, true);

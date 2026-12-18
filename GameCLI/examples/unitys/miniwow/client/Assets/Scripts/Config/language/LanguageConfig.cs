@@ -11611,6 +11611,41 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext393720 = 1447744798;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-372123-Context-3938-2-0
+        /// 9.残烬岔路
+        /// </summary>
+        public const int LGCommonTextContext393820 = 1765810821;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372124-Context-3939-2-0
+        /// 10.荒脊集结
+        /// </summary>
+        public const int LGCommonTextContext393920 = 507370565;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372125-Context-3940-2-0
+        /// 11.断索矿桥
+        /// </summary>
+        public const int LGCommonTextContext394020 = 2681640;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372127-Context-3941-2-0
+        /// 13.寒晶矿洞
+        /// </summary>
+        public const int LGCommonTextContext394120 = 1711620141;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372128-Context-3942-2-0
+        /// 14.熔岩裂隙
+        /// </summary>
+        public const int LGCommonTextContext394220 = 320460623;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372129-Context-3943-2-0
+        /// 15.焦壳蝎巢
+        /// </summary>
+        public const int LGCommonTextContext394320 = 1519648053;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18510006-Context-3944-2-0
+        /// 越过那道门后的第一段路。山脊被烧成焦黑的骨架，灰烬下埋着仍在发烫的矿脉。黑铁矮人在旧矿坑里重新开挖，食人魔与晶网蜘蛛游荡其间；灰烬里还翻得到更早一批人的炉灶。
+        /// </summary>
+        public const int LGCommonTextContext394420 = 795338097;
+        /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1250101-Description-3-7-0
         /// 随机对一名敌人造成攻击*&lt;color=#206100&gt;100%&lt;/color&gt;的伤害，自身每拥有一层&lt;color=#206100&gt; &lt;a href=Buff_9&gt;坚固&lt;/a&gt; &lt;/color&gt;，该技能伤害提高&lt;color=#206100&gt;8%&lt;/color&gt;，冷却3回合
         /// </summary>

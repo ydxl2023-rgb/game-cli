@@ -3941,6 +3941,13 @@ namespace Config
         public const int TEXT_BATTLE_SETTLEMENT_SOURCE_372119 = 372119;
         public const int TEXT_BATTLE_SETTLEMENT_SOURCE_372120 = 372120;
         public const int TEXT_BATTLE_SETTLEMENT_SOURCE_372121 = 372121;
+        public const int TEXT_BATTLE_SETTLEMENT_SOURCE_372123 = 372123;
+        public const int TEXT_BATTLE_SETTLEMENT_SOURCE_372124 = 372124;
+        public const int TEXT_BATTLE_SETTLEMENT_SOURCE_372125 = 372125;
+        public const int TEXT_BATTLE_SETTLEMENT_SOURCE_372127 = 372127;
+        public const int TEXT_BATTLE_SETTLEMENT_SOURCE_372128 = 372128;
+        public const int TEXT_BATTLE_SETTLEMENT_SOURCE_372129 = 372129;
+        public const int TEXT_BATTLE_AREA_DESCRIPTION_6 = 18510006;
         /// <summary>
         /// config CommonTextConfig table
         /// </summary>

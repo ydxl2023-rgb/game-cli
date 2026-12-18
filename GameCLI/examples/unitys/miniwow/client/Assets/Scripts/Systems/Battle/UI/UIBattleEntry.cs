@@ -328,6 +328,7 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
         displayedStage = definition.ID;
         displayedArea = definition.AreaID;
         InvalidateStages(definition, passedStages);
+        ShowFirstClear(Config.Excel.fightRuleConfig[definition.ID]);
         ShowPreview(definition.PreviewItemIDs);
         vm.Title = CommonText.Get(definition.AreaTitleTextID);
         vm.DetailTitle = CommonText.Get(definition.TitleTextID);
@@ -464,6 +465,79 @@ public sealed class UIBattleEntry : UIWidget<VMBattleEntry>
         {
             areaId = displayedArea
         });
+    }
+
+    /// <summary>Projects the selected stage rewards without affecting settlement eligibility.</summary>
+    /// <param name="rule">Fixed stage payout definition, including its original display order.</param>
+    private void ShowFirstClear(Config.FightRule rule)
+    {
+        if (vm.DropItems == null)
+            vm.DropItems = new VList<VMBattleSettlementItem>();
+
+        int slot = 0;
+        foreach (var reward in FirstClearItems(rule))
+        {
+            if (slot == vm.DropItems.Count)
+                vm.DropItems.Add(new VMBattleSettlementItem());
+
+            var row = vm.DropItems[slot++];
+            var item = Config.Excel.homeBuildingItemConfig[reward.itemId];
+            row.Icon = item.IconPath;
+            row.Frame = FirstClearFrame(item);
+            row.Quantity = reward.amount.ToString();
+        }
+
+        while (vm.DropItems.Count > slot)
+            vm.DropItems.RemoveAt(vm.DropItems.Count - 1);
+    }
+
+    /// <summary>Reads both fixed reward formats in the same order as the frozen report.</summary>
+    /// <param name="rule">Original fixed rule selected for inspection.</param>
+    /// <returns>First-clear rewards sorted by original item quality, retaining ties.</returns>
+    private static IEnumerable<FightReward> FirstClearItems(Config.FightRule rule)
+    {
+        var rewards = new List<FightReward>();
+        if (rule.Version >= 4)
+        {
+            for (int index = 0; index < rule.RewardItemIDs.Count; index++)
+            {
+                rewards.Add(new FightReward
+                {
+                    itemId = rule.RewardItemIDs[index],
+                    amount = rule.RewardAmounts[index]
+                });
+            }
+        }
+        else
+        {
+            rewards.Add(new FightReward
+            {
+                itemId = rule.RewardItemID,
+                amount = rule.RewardAmount
+            });
+            if (rule.ExtraRewardItemID > 0 && rule.ExtraRewardAmount > 0)
+            {
+                rewards.Add(new FightReward
+                {
+                    itemId = rule.ExtraRewardItemID,
+                    amount = rule.ExtraRewardAmount
+                });
+            }
+        }
+
+        return rewards.OrderByDescending(reward => Config.Excel.homeBuildingItemConfig[reward.itemId].Quality);
+    }
+
+    /// <summary>Uses the common quality border for legacy items with no individual frame binding.</summary>
+    /// <param name="item">Item displayed in the original CommonItem template.</param>
+    /// <returns>The original item frame or the unique configured border for its quality.</returns>
+    private static string FirstClearFrame(Config.HomeBuildingItem item)
+    {
+        if (!string.IsNullOrEmpty(item.QualityFramePath))
+            return item.QualityFramePath;
+
+        return Config.Excel.homeBuildingItemConfig.Values.Where(row => row.Quality == item.Quality)
+            .Select(row => row.QualityFramePath).Where(path => !string.IsNullOrEmpty(path)).Distinct().Single();
     }
 
     /// <summary>Projects at most the first three configured items, matching the original source list limit.</summary>
