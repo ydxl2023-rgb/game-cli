@@ -1,0 +1,148 @@
+using System;
+using System.Linq;
+using Newtonsoft.Json;
+
+/// <summary>Shared server and Home rules driven by the three survival objectives.</summary>
+public sealed class CampfireRules
+{
+    /// <summary>Ground coordinate authored in the task workbook.</summary>
+    public sealed class Point
+    {
+        /// <summary>Ground X coordinate.</summary>
+        public float x;
+
+        /// <summary>Ground Z coordinate.</summary>
+        public float z;
+    }
+
+    /// <summary>Wood resource key.</summary>
+    public int resource;
+
+    /// <summary>Wood awarded per pile.</summary>
+    public int amount;
+
+    /// <summary>Daily supply of piles.</summary>
+    public int slots;
+
+    /// <summary>Automatic pickup range.</summary>
+    public float pickupRadius;
+
+    /// <summary>Validated logging area positions.</summary>
+    public Point[] points;
+
+    /// <summary>Campfire actor key.</summary>
+    public int buildingId;
+
+    /// <summary>Ground X coordinate.</summary>
+    public float x;
+
+    /// <summary>Ground Z coordinate.</summary>
+    public float z;
+
+    /// <summary>Fire interaction range.</summary>
+    public float radius;
+
+    /// <summary>Maximum fuel.</summary>
+    public int capacity;
+
+    /// <summary>Fuel per wood.</summary>
+    public int perWood;
+
+    /// <summary>Fuel burned per night hour.</summary>
+    public int perHour;
+
+    /// <summary>Wood required to ignite.</summary>
+    public int igniteCost;
+
+    /// <summary>Invasion group on successful ignition. Zero disables the encounter.</summary>
+    public int raidGroupId;
+
+    /// <summary>Low fuel threshold.</summary>
+    public int warning;
+
+    /// <summary>Wood consumed per refill.</summary>
+    public int refill;
+
+    /// <summary>Wood needed to build or restore any village structure.</summary>
+    public int repairWood;
+
+    /// <summary>First wood pickup objective, before the hospital.</summary>
+    public int repairCollectId;
+
+    /// <summary>Collection objective key.</summary>
+    public int collectId;
+
+    /// <summary>Ignition objective key.</summary>
+    public int igniteId;
+
+    /// <summary>Minutes to sunrise from midnight.</summary>
+    public int dawn;
+
+    /// <summary>Minutes to sunset from midnight.</summary>
+    public int night;
+
+    /// <summary>Read the active chapter, never select objectives by numeric ID.</summary>
+    /// <returns>Active village rules.</returns>
+    public static CampfireRules Load()
+    {
+        var tasks = Config.Excel.taskChapterConfig.Values.SelectMany(c => c.TaskIDs)
+            .Select(id => Config.Excel.taskConfig[id]).ToArray();
+        var repair = tasks.First(t => t.Condition == "CollectRepairWood");
+        var pickup = tasks.First(t => t.Condition == "CollectResource");
+        var fire = tasks.First(t => t.Condition == "IgniteCampfire");
+        var add = tasks.First(t => t.Condition == "AddFuel");
+        var result = JsonConvert.DeserializeObject<CampfireRules>(pickup.Parameters);
+        JsonConvert.PopulateObject(fire.Parameters, result);
+        result.refill = JsonConvert.DeserializeObject<CampfireRules>(add.Parameters).amount;
+        result.repairCollectId = repair.ID;
+        result.repairWood = (int)repair.Target;
+        result.collectId = pickup.ID;
+        result.igniteId = fire.ID;
+        var time = JsonConvert.DeserializeObject<HomeWorldConfigure>(
+            Config.Excel.propConstById(Config.Excel.CONST_HOME_RUNTIME).Value);
+        result.dawn = time.dayStartHour * 60;
+        result.night = time.nightStartHour * 60;
+        if (result.raidGroupId != 0 && !Config.Excel.worldSpawnConfig.ContainsKey(result.raidGroupId))
+            throw new InvalidOperationException("Unknown campfire invasion group.");
+
+        if (result.points.Length > 30 || result.slots > result.points.Length
+            || result.repairWood <= 0 || result.slots * result.amount < pickup.Target + result.repairWood
+            || result.perWood <= 0 || result.perHour <= 0)
+            throw new InvalidOperationException("Invalid campfire fuel or wood collection configuration.");
+
+        return result;
+    }
+
+    /// <summary>Village days roll at dawn rather than at midnight.</summary>
+    /// <param name="minute">Absolute game minute.</param>
+    /// <returns>Dawn based day number.</returns>
+    public long Day(long minute)
+    {
+        return (minute + 1440 - dawn) / 1440;
+    }
+
+    /// <summary>Only the night portion of the interval consumes wood. Dawn preserves unused fuel.</summary>
+    /// <param name="data">Fuel snapshot.</param>
+    /// <param name="minute">Absolute game minute.</param>
+    /// <returns>Fuel in sixtieths.</returns>
+    public int Remaining(CampfireData data, long minute)
+    {
+        if (!data.lit)
+            return data.fuel;
+
+        long morning = Day(data.minute) * 1440 + dawn;
+        long start = Math.Max(data.minute, morning - 1440 + night - dawn);
+        long burn = Math.Max(0, Math.Min(minute, morning) - start);
+
+        return Math.Max(0, data.fuel - (int)burn * perHour);
+    }
+
+    /// <summary>Resolve the visible and interactive state without accumulating frame rounding.</summary>
+    /// <param name="data">Fuel snapshot.</param>
+    /// <param name="minute">Absolute game minute.</param>
+    /// <returns>Whether flames remain.</returns>
+    public bool Burning(CampfireData data, long minute)
+    {
+        return data.lit && Day(data.minute) == Day(minute) && Remaining(data, minute) > 0;
+    }
+}

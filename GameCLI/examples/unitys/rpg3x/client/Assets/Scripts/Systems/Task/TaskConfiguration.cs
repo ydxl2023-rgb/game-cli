@@ -5,6 +5,86 @@ using Newtonsoft.Json;
 /// <summary>Reusable facility interaction parameters stored in the task configuration.</summary>
 public sealed class TaskParameters
 {
+    /// <summary>Ground pickup X coordinate.</summary>
+    public float pickupX
+    { get; set; }
+
+    /// <summary>Ground pickup Z coordinate.</summary>
+    public float pickupZ
+    { get; set; }
+
+    /// <summary>Distance required to collect the ground item.</summary>
+    public float pickupRadius
+    { get; set; }
+
+    /// <summary>Optional invasion group triggered by task completion.</summary>
+    public int raidGroupId
+    { get; set; }
+
+    /// <summary>Begin the handoff automatically when the recipient is in reach.</summary>
+    public bool autoDeliver
+    { get; set; }
+
+    /// <summary>Lines shown before starting the configured interaction.</summary>
+    public DialogueLine[] dialogue
+    { get; set; }
+
+    /// <summary>Committed admission that keeps this guest inside during errands.</summary>
+    public int admissionTaskId
+    { get; set; }
+
+    /// <summary>Maximum distance for personal delivery along the courier route.</summary>
+    public float deliveryRadius
+    { get; set; }
+
+    /// <summary>Task letters require an explicit start from the inbox.</summary>
+    public VillageMailType mailType
+    { get; set; }
+
+    /// <summary>Unique story letter identity.</summary>
+    public int letterId
+    { get; set; }
+
+    /// <summary>Sender shown in the inbox.</summary>
+    public string author
+    { get; set; }
+
+    /// <summary>Letter title.</summary>
+    public string subject
+    { get; set; }
+
+    /// <summary>Letter body.</summary>
+    public string message
+    { get; set; }
+
+    /// <summary>Inclusive period opening hour.</summary>
+    public int startHour
+    { get; set; }
+
+    /// <summary>Exclusive period closing hour.</summary>
+    public int endHour
+    { get; set; }
+
+    /// <summary>Receipt that supersedes a newly inserted gate.</summary>
+    public int skipIf
+    { get; set; }
+
+    /// <summary>Hospital admission objective.</summary>
+    public int careTaskId
+    { get; set; }
+
+    /// <summary>Optional walkable admission point, independent of the doctor.</summary>
+    public float? entranceX
+    { get; set; }
+
+    /// <summary>World Z of the admission point.</summary>
+    public float? entranceZ
+    { get; set; }
+
+    /// <summary>Patient movement in world units per second.</summary>
+    public float walkSpeed
+    { get; set; }
+
     /// <summary>Enemy group in the world spawn configuration.</summary>
     public int groupId
     { get; set; }
@@ -61,17 +141,6 @@ public sealed class TaskParameters
     public TaskResource output
     { get; set; }
 
-    /// <summary>Find the recruitment task assigned to a facility function.</summary>
-    /// <param name="function">Configured facility function.</param>
-    /// <returns>Recruitment identity and work parameters.</returns>
-    public static (int id, TaskParameters job) Worker(string function)
-    {
-        return Config.Excel.taskChapterConfig.Values.SelectMany(chapter => chapter.TaskIDs)
-            .Where(id => Config.Excel.taskConfig[id].Condition == "RecruitWorker")
-            .Select(id => (id, job: Read(id)))
-            .Single(value => Config.Excel.facilityConfig[value.job.facilityId].Function == function);
-    }
-
     /// <summary>Action button caption.</summary>
     public string caption
     { get; set; }
@@ -88,6 +157,34 @@ public sealed class TaskParameters
     public List<int> unlockFacilities
     { get; set; } = new List<int>();
 
+    /// <summary>Test a village hour, including a period that spans midnight.</summary>
+    /// <param name="hour">Current village hour.</param>
+    /// <returns>Whether the period is open.</returns>
+    public bool IncludesHour(int hour)
+    {
+        return startHour < endHour ? hour >= startHour && hour < endHour : hour >= startHour || hour < endHour;
+    }
+
+    /// <summary>Collect the story letters used by the active chapters.</summary>
+    /// <returns>Configured letter content indexed by mail identity.</returns>
+    public static Dictionary<int, TaskParameters> Letters()
+    {
+        return Config.Excel.taskChapterConfig.Values.SelectMany(chapter => chapter.TaskIDs)
+            .Where(id => Config.Excel.taskConfig[id].Condition == "CollectMail")
+            .Select(Read).ToDictionary(value => value.letterId);
+    }
+
+    /// <summary>Find the recruitment task assigned to a facility function.</summary>
+    /// <param name="function">Configured facility function.</param>
+    /// <returns>Recruitment identity and work parameters.</returns>
+    public static (int id, TaskParameters job) Worker(string function)
+    {
+        return Config.Excel.taskChapterConfig.Values.SelectMany(chapter => chapter.TaskIDs)
+            .Where(id => Config.Excel.taskConfig[id].Condition == "RecruitWorker")
+            .Select(id => (id, job: Read(id)))
+            .Single(value => Config.Excel.facilityConfig[value.job.facilityId].Function == function);
+    }
+
     /// <summary>Recognize configured facility task conditions.</summary>
     /// <param name="condition">Condition name from the task table.</param>
     /// <returns>Whether the condition uses a facility target.</returns>
@@ -101,7 +198,8 @@ public sealed class TaskParameters
     /// <returns>Whether the action uses the facility prompt.</returns>
     public static bool IsActivity(string condition)
     {
-        return condition == "RescueHero" || condition == "ReceiveFreeHero" || condition == "PurchaseItem"
+        return condition == "GatherHerb" || condition == "BrewMedicine"
+            || condition == "RescueHero" || condition == "ReceiveFreeHero" || condition == "PurchaseItem"
             || condition == "ProduceItem" || condition == "TreatHero"
             || condition == "UseFood" || condition == "CallGryphon"
             || condition == "UnlockFacility" || condition == "RecruitWorker";
@@ -144,6 +242,18 @@ public sealed class TaskParameters
     {
         return JsonConvert.DeserializeObject<TaskParameters>(Config.Excel.taskConfig[taskId].Parameters);
     }
+}
+
+/// <summary>One exchange in an ordered task conversation.</summary>
+public sealed class DialogueLine
+{
+    /// <summary>Speaker name.</summary>
+    public string speaker
+    { get; set; }
+
+    /// <summary>Spoken text.</summary>
+    public string text
+    { get; set; }
 }
 
 /// <summary>Configured resource quantity.</summary>

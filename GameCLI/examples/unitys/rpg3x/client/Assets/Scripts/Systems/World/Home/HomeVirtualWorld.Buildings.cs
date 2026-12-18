@@ -97,6 +97,15 @@ public sealed partial class HomeVirtualWorld
             PublishDeath(value);
         }
 
+        if (setting.checkpoint != null)
+        {
+            foreach (var saved in setting.checkpoint.buildings)
+            {
+                if (saved.repairing)
+                    RepairBuilding(saved.buildingId);
+            }
+        }
+
         RefreshInvasionTarget(setting);
     }
 

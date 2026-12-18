@@ -202,6 +202,9 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
             npc.Dispose();
 
         facilityNpcs.Clear();
+        occupiedClinic = 0;
+        clinics.Clear();
+        clinicExits.Clear();
         ShowRescue(0, false, false);
         foreach (var patient in patients.Values)
             patient.Dispose();
@@ -236,8 +239,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
 
         constructionEffects.Clear();
         CloseOffice();
-        if (letter)
-            UnityEngine.Object.Destroy(letter.gameObject);
+        ReleasePickups();
 
         if (npcEntrance)
             UnityEngine.Object.Destroy(npcEntrance.gameObject);
@@ -303,8 +305,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         if (state == DisplayWorldState.Running && TryGetView(actorId, out var view))
         {
             gridView?.Update(view.position, showNavigation);
-            if (letter && letter.gameObject.activeSelf)
-                AdvanceLetter(deltaTime, view.position);
+            UpdatePickups(deltaTime, view.position);
         }
     }
 
@@ -404,6 +405,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
                 button = UnityEngine.Object.Instantiate(template, hud.transform, false);
                 button.name = "BuildingRepair_" + id;
                 var label = ActionLabel(button);
+                label.text = $"修复 · 木材 {hearthRules.repairWood}";
                 label.font = hud.GetComponentInChildren<Text>(true).font;
                 button.transform.SetAsFirstSibling();
 
@@ -557,8 +559,6 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
             RefreshWindowLights();
             sceneBindings.SetStreetLights(!visible);
             daytimeNpcs.SetActive(visible);
-            if (visible && rescueSite != 0)
-                ApplyPatientPose();
         }
 
         if (UISystem.GetSingleton().TryGetWidget<UIWorldTime>(out var widget))

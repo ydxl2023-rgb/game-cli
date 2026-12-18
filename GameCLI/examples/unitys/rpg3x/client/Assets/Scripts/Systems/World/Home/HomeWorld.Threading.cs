@@ -96,7 +96,8 @@ public sealed partial class HomeWorld
             presentation.ShowBuildingRepair(repair.id, remaining, (float)(repair.end - world.currentTick) / repair.ticks);
         }
 
-        AdvanceActivity();
+        AdvanceStory(steps);
+        AdvanceActivity(steps);
         AdvanceExpedition();
         CaptureCheckpoint();
     }

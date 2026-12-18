@@ -11,6 +11,15 @@ using UnityEngine.SceneManagement;
 /// <summary>Owns noncombat patients and removable debris at the configured rescue sites.</summary>
 public sealed partial class HomeDisplayWorld
 {
+    /// <summary>Facilities whose light is driven by admission instead of nightfall.</summary>
+    private readonly HashSet<int> clinics = new HashSet<int>();
+
+    /// <summary>Occupied clinic, or zero after discharge.</summary>
+    private int occupiedClinic;
+
+    /// <summary>Walkable discharge positions beside the configured healers.</summary>
+    private readonly Dictionary<int, Vector3> clinicExits = new Dictionary<int, Vector3>();
+
     /// <summary>Preloaded patients kept separate from the facility staff.</summary>
     private readonly Dictionary<int, ActorShape> patients = new Dictionary<int, ActorShape>();
 
@@ -20,9 +29,6 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Visible rescue site, or zero after treatment.</summary>
     private int rescueSite;
 
-    /// <summary>Pose to restore when a rescue continues after sunrise.</summary>
-    private bool patientRescued;
-
     /// <summary>Temporary wooden obstruction owned by the current site.</summary>
     private GameObject rescueDebris;
 
@@ -30,32 +36,30 @@ public sealed partial class HomeDisplayWorld
     private NpcNameView patientCaption;
 
     /// <summary>Present the rescue stage without changing any task or hero data.</summary>
-    /// <param name="facilityId">Rescue destination or zero to remove the presentation.</param>
+    /// <param name="rescueId">Rescue task key or zero to remove the presentation.</param>
     /// <param name="cleared">Whether the obstruction has been removed.</param>
     /// <param name="rescued">Whether the hero has been helped to their feet.</param>
-    public void ShowRescue(int facilityId, bool cleared, bool rescued)
+    public void ShowRescue(int rescueId, bool cleared, bool rescued)
     {
-        if (rescueSite != facilityId)
+        if (rescueSite != rescueId)
         {
             if (rescueSite != 0)
                 patients[rescueSite].transform.gameObject.SetActive(false);
 
             patientCaption?.Dispose();
             patientCaption = null;
-            rescueSite = facilityId;
+            rescueSite = rescueId;
         }
 
         if (rescueDebris)
-            rescueDebris.SetActive(facilityId != 0 && !cleared && !rescued);
+            rescueDebris.SetActive(rescueId != 0 && !cleared && !rescued);
 
-        if (facilityId == 0)
+        if (rescueId == 0)
             return;
 
-        var patient = patients[facilityId];
+        var patient = patients[rescueId];
         patient.transform.gameObject.SetActive(true);
-        patientRescued = rescued;
-        if (daytimeNpcs.activeSelf)
-            ApplyPatientPose();
+        ApplyPatientPose(rescued);
 
         if (!cleared && !rescued)
         {
@@ -66,8 +70,94 @@ public sealed partial class HomeDisplayWorld
         }
     }
 
+    /// <summary>Find the guest awaiting a configured hospital visit.</summary>
+    /// <param name="master">Committed village progress.</param>
+    /// <returns>Unresolved rescue key or zero.</returns>
+    internal int PendingRescue(MasterEntity master)
+    {
+        foreach (int key in patients.Keys)
+        {
+            var rescue = TaskParameters.Read(key);
+            if (master.tasks.GetStatus(key) == TaskStatus.Claimed && rescue.careTaskId > 0
+                && master.tasks.GetStatus(rescue.careTaskId) != TaskStatus.Claimed)
+                return key;
+        }
+
+        return 0;
+    }
+
+    /// <summary>Wait for both construction and the healer appearance.</summary>
+    /// <param name="id">Hospital key.</param>
+    /// <returns>Whether the guest may start walking.</returns>
+    internal bool ClinicReady(int id)
+    {
+        return constructingFacility != id && facilityNpcs[id].transform.gameObject.activeInHierarchy;
+    }
+
+    /// <summary>Read the guest spawn chosen from the walkable grid.</summary>
+    /// <param name="id">Rescue key.</param>
+    /// <returns>World position.</returns>
+    internal Vector3 PatientPosition(int id)
+    {
+        return patients[id].transform.position;
+    }
+
+    /// <summary>Display a moving guest without enabling combat.</summary>
+    /// <param name="point">Next world position.</param>
+    /// <param name="speed">Configured walking speed.</param>
+    internal void WalkPatient(Vector3 point, float speed)
+    {
+        var actor = patients[rescueSite];
+        var direction = point - actor.transform.position;
+        direction.y = 0f;
+        if (direction.sqrMagnitude > 0.00001f)
+            actor.SetEulerAngles(Quaternion.LookRotation(direction).eulerAngles);
+
+        actor.SetAnimationBool("stun", false);
+        actor.SetLocomotion(speed, true);
+        actor.SetPosition(point);
+    }
+
+    /// <summary>Hide the admitted visitor and illuminate the tent cloth.</summary>
+    /// <param name="id">Hospital identity.</param>
+    internal void Admit(int id)
+    {
+        var patient = patients[rescueSite];
+        patient.SetLocomotion(0f);
+        patient.transform.gameObject.SetActive(false);
+        patientCaption?.Dispose();
+        patientCaption = null;
+        occupiedClinic = id;
+        RefreshWindowLights();
+    }
+
+    /// <summary>Restore the healthy guest and animate only a freshly committed fee.</summary>
+    /// <param name="id">Hospital identity.</param>
+    /// <param name="paid">First successful settlement.</param>
+    internal void Discharge(int id, bool paid)
+    {
+        occupiedClinic = 0;
+        RefreshWindowLights();
+        var patient = patients[rescueSite];
+        var doctor = facilityNpcs[id].transform;
+        var point = clinicExits[rescueSite];
+        patient.SetPosition(point);
+        patient.SetAnimationBool("stun", false);
+        patient.SetAnimationBool(ActorAnimationNames.dead, false);
+        patient.SetLocomotion(0f);
+        patient.Play("Idle");
+        var facing = doctor.position - point;
+        facing.y = 0f;
+        if (facing.sqrMagnitude > 0.001f)
+            patient.SetEulerAngles(Quaternion.LookRotation(facing).eulerAngles);
+
+        if (paid)
+            FlyItem(point + Vector3.up, doctor.position + Vector3.up, false, 70001);
+    }
+
     /// <summary>Apply the current rescue stage to the visible patient.</summary>
-    private void ApplyPatientPose()
+    /// <param name="patientRescued">Whether the guest can stand.</param>
+    private void ApplyPatientPose(bool patientRescued)
     {
         var patient = patients[rescueSite];
         patient.SetAnimationBool(ActorAnimationNames.dead, !patientRescued);
@@ -81,19 +171,27 @@ public sealed partial class HomeDisplayWorld
     /// <returns>World preparation sequence.</returns>
     private IEnumerator PreparePatients(GridMap map)
     {
-        foreach (var task in Config.Excel.taskConfig.Values.Where(value => value.Condition == "ReceiveFreeHero"))
+        foreach (var task in Config.Excel.taskChapterConfig.Values.SelectMany(chapter => chapter.TaskIDs)
+                .Select(id => Config.Excel.taskConfig[id]).Where(item => item.Condition == "RescueHero"))
         {
             var recruit = TaskParameters.Read(task.ID);
             if (recruit.rescueTaskId == 0)
                 continue;
 
             var facility = Config.Excel.facilityConfig[recruit.facilityId];
+            if (recruit.careTaskId != 0)
+            {
+                var clinic = Config.Excel.facilityConfig[TaskParameters.Read(recruit.careTaskId).facilityId];
+                clinics.Add(clinic.ID);
+                clinicExits[task.ID] = GetPatientPosition(clinic, map);
+            }
+
             var appearance = WorldEventConfiguration.BuildAvatar(recruit.heroConfigId);
             appearance.attachments.Clear();
             appearance.overrideController = Config.Excel.characterConfig[recruit.heroConfigId].OverrideController;
             appearance.armed = false;
             appearance.dissolve = null;
-            yield return ActorShapeFactory.LoadAsync(appearance, daytimeNpcs.transform, shape =>
+            yield return ActorShapeFactory.LoadAsync(appearance, root.transform, shape =>
             {
                 if (state != DisplayWorldState.Loading)
                     return false;
@@ -102,8 +200,8 @@ public sealed partial class HomeDisplayWorld
                 shape.SetPosition(GetPatientPosition(facility, map));
                 shape.SetEulerAngles(new Vector3(0f, facility.Yaw, 0f));
                 shape.transform.gameObject.SetActive(false);
-                patients.Add(facility.ID, shape);
-                patientNames.Add(facility.ID, recruit.heroName);
+                patients.Add(task.ID, shape);
+                patientNames.Add(task.ID, recruit.heroName);
 
                 return true;
             }, Fail);
@@ -159,7 +257,9 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Bind the caption once the HUD is available.</summary>
     private void UpdatePatientCaption()
     {
-        if (rescueSite != 0 && patientCaption == null && UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud))
+        if (rescueSite != 0 && payment == null && patientCaption == null
+            && patients[rescueSite].transform.gameObject.activeSelf
+            && UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud))
         {
             patientCaption = new NpcNameView(npcNameTemplate, hud.transform,
                 patients[rescueSite].transform, npcCamera, patientNames[rescueSite]);

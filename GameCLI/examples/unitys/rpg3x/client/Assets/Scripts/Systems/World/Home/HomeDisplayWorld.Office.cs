@@ -2,25 +2,12 @@ using Oathx.Battle.Maths;
 using Oathx.Pathfinder;
 using Oathx.Widget;
 using UnityEngine;
-using UnityEngine.UI;
 
 /// <summary>Mailbox interaction is independent of inn repairs and attendance.</summary>
 public sealed partial class HomeDisplayWorld
 {
     /// <summary>Office inbox owned by the Home HUD.</summary>
     internal UIMail inbox;
-
-    /// <summary>One reusable envelope from the HUD atlas.</summary>
-    private RawImage letter;
-
-    /// <summary>Arc samples and cumulative distances for constant travel speed.</summary>
-    private readonly Vector3[] mailPath = new Vector3[6];
-
-    /// <summary>Distance along each sampled segment.</summary>
-    private readonly float[] mailDistances = new float[6];
-
-    /// <summary>Elapsed flight time in seconds.</summary>
-    private float mailTime;
 
     /// <summary>Only one collection request may be in flight.</summary>
     internal bool collectingMail;
@@ -50,6 +37,49 @@ public sealed partial class HomeDisplayWorld
     internal void OpenOffice()
     {
         inbox.Show(worldTime);
+    }
+
+    /// <summary>Move a facility attendant along the current delivery route.</summary>
+    /// <param name="id">Sender facility.</param>
+    /// <param name="point">Logical world position.</param>
+    /// <param name="speed">Walk speed, or zero at the destination.</param>
+    internal void MoveCourier(int id, Vector3 point, float speed)
+    {
+        var actor = facilityNpcs[id];
+        var direction = point - actor.transform.position;
+        direction.y = 0f;
+        if (direction.sqrMagnitude > 0.00001f)
+            actor.SetEulerAngles(Quaternion.LookRotation(direction).eulerAngles);
+
+        actor.SetPosition(point);
+        actor.SetLocomotion(speed, speed > 0f);
+    }
+
+    /// <summary>Fly a confirmed envelope from its sender to the box or the chief.</summary>
+    /// <param name="id">Sender facility.</param>
+    /// <param name="direct">Whether the chief received the letter in person.</param>
+    internal void ShowDelivery(int id, bool direct)
+    {
+        var start = facilityNpcs[id].transform.position + Vector3.up;
+        if (direct && TryGetView(actorId, out var view))
+            FlyItem(start, view.position, true);
+        else
+            FlyItem(start, sceneBindings.mailAnchor, false);
+    }
+
+    /// <summary>Restore the authored idle facing on return.</summary>
+    /// <param name="facility">Sender home.</param>
+    internal void ReturnCourier(Config.Facility facility)
+    {
+        MoveCourier(facility.ID, new Vector3(facility.X, facility.Y, facility.Z), 0f);
+        facilityNpcs[facility.ID].SetEulerAngles(new Vector3(0f, facility.Yaw, 0f));
+    }
+
+    /// <summary>Animate only a confirmed pickup from the local server.</summary>
+    internal void ReceiveLetters()
+    {
+        if (TryGetView(actorId, out var view))
+            FlyItem(sceneBindings.mailAnchor - Vector3.up * 0.95f, view.position, true);
     }
 
     /// <summary>Dismiss the inbox without changing village services.</summary>
@@ -110,72 +140,4 @@ public sealed partial class HomeDisplayWorld
         }
     }
 
-    /// <summary>Animate only a confirmed pickup from the local server.</summary>
-    internal void ReceiveLetters()
-    {
-        if (TryGetView(actorId, out var view))
-            LaunchLetter(view.position);
-    }
-
-    /// <summary>Sample the Ranch cargo arc once at launch.</summary>
-    /// <param name="position">Rendered chief position.</param>
-    private void LaunchLetter(Vector3 position)
-    {
-        if (!letter)
-        {
-            UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud);
-            letter = Object.Instantiate(hud.mailIcon, hud.transform, false);
-            letter.name = "MailboxLetter";
-            letter.raycastTarget = false;
-            letter.transform.SetAsFirstSibling();
-            letter.rectTransform.sizeDelta = new Vector2(90f, 90f);
-        }
-
-        var start = sceneBindings.mailAnchor - Vector3.up * 0.95f;
-        var end = position + Vector3.up * 1.15f;
-        float height = Mathf.Lerp(1.2f, 0.3f, Mathf.Abs(start.y - end.y) / 2f);
-        var control = (start + end) * 0.5f + Vector3.up * (height * 2.5f);
-        for (int i = 0; i < mailPath.Length; i++)
-        {
-            float t = i / (float)(mailPath.Length - 1);
-            float u = 1f - t;
-            mailPath[i] = u * u * start + 2f * u * t * control + t * t * end;
-            if (i > 0)
-                mailDistances[i] = mailDistances[i - 1] + Vector3.Distance(mailPath[i - 1], mailPath[i]);
-        }
-
-        mailTime = 0f;
-        letter.gameObject.SetActive(true);
-        AdvanceLetter(0f, position);
-    }
-
-    /// <summary>Follow the moving chief and shrink into the chest on arrival.</summary>
-    /// <param name="deltaTime">Presentation frame seconds.</param>
-    /// <param name="position">Interpolated chief position.</param>
-    private void AdvanceLetter(float deltaTime, Vector3 position)
-    {
-        mailTime += deltaTime;
-        float t = Mathf.Clamp01(mailTime / 0.68f);
-        int last = mailPath.Length - 1;
-        float distance = t * mailDistances[last];
-        int segment = 1;
-        while (segment < last && mailDistances[segment] < distance)
-            segment++;
-
-        float fraction = Mathf.InverseLerp(mailDistances[segment - 1], mailDistances[segment], distance);
-        var point = Vector3.Lerp(mailPath[segment - 1], mailPath[segment], fraction);
-        point += (position + Vector3.up * 1.15f - mailPath[last]) * Mathf.SmoothStep(0f, 1f, t);
-        var screen = npcCamera.WorldToScreenPoint(point);
-        var canvas = letter.canvas;
-        var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
-        var parent = (RectTransform)letter.transform.parent;
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, screen, camera, out var local);
-        var rect = letter.rectTransform;
-        rect.localPosition = local;
-        rect.localRotation = Quaternion.Euler(0f, 0f, Mathf.Lerp(-18f, 14f, t));
-        float scale = Mathf.SmoothStep(0.4f, 1f, t / 0.2f) * Mathf.SmoothStep(0f, 1f, (1f - t) / 0.24f);
-        rect.localScale = Vector3.one * scale;
-        if (t >= 1f)
-            letter.gameObject.SetActive(false);
-    }
 }

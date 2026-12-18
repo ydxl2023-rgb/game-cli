@@ -46,6 +46,8 @@ public sealed partial class HomeSystem : RuntimeSystem
     public override void OnDetive()
     {
         UnsubscribeAll();
+        startingMailTask = 0;
+        storyLetter = default;
         mail = null;
         UninstallHome();
     }
@@ -129,6 +131,15 @@ public sealed partial class HomeSystem : RuntimeSystem
         return true;
     }
 
+    /// <summary>Pass committed resource interactions to the current Home world.</summary>
+    /// <param name="code">Server result.</param>
+    /// <param name="data">Shared fire and pickup state.</param>
+    /// <returns>Whether the response belongs to an active world.</returns>
+    public bool ReceiveCampfire(int code, CampfireData data)
+    {
+        return world != null && world.ReceiveCampfire(code, data);
+    }
+
     /// <summary>Show controls after the login handoff.</summary>
     private bool OnHomeEntered(HomeEntered result)
     {
@@ -150,6 +161,7 @@ public sealed partial class HomeSystem : RuntimeSystem
                 widget.cast = world.RequestSkillSlot;
                 widget.openMail = world.OpenMail;
                 InstallMail(widget, master);
+                world.InstallCampfire(widget);
                 widget.Invalidate(master);
 
                 UISystem.GetSingleton().OpenWidget<UIWorldTime>(clock =>
@@ -181,6 +193,13 @@ public sealed partial class HomeSystem : RuntimeSystem
 
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         widget.Invalidate(master);
+        if (result.operation == TaskOperation.Repair)
+        {
+            world.Rebuild(result.buildingId);
+
+            return true;
+        }
+
         if (result.operation == TaskOperation.Collect)
             return widget.ShowSkillFeedback("生产完成，已放入背包");
 
@@ -194,6 +213,15 @@ public sealed partial class HomeSystem : RuntimeSystem
     {
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         world?.RefreshFacilities();
+        if (mail && startingMailTask != 0 && result.task?.taskId != startingMailTask)
+        {
+            startingMailTask = 0;
+            mail.FinishStart();
+            mail.Close();
+            if (result.task != null)
+                world.GuideTask(result.task.taskId);
+        }
+
         if (mail)
             SendMail(MailAction.Sync);
 
@@ -224,6 +252,12 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <returns>Whether the open HUD displayed the failure.</returns>
     private bool OnTaskFailed(TaskRequestFailed result)
     {
+        if (mail && startingMailTask != 0)
+        {
+            startingMailTask = 0;
+            mail.FinishStart();
+        }
+
         world?.RejectRepair();
 
         return UISystem.GetSingleton().TryGetWidget<UIHome>(out var widget)

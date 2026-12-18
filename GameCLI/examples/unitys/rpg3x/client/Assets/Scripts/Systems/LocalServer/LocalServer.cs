@@ -276,7 +276,8 @@ public sealed partial class LocalServer : IDisposable
     [RpcOfflineCallLocal]
     public void TaskFinishTalk(ReqTaskFinishTalk request)
     {
-        Enqueue(() => ReplyTask(nameof(TaskFinishTalk), request.sessionToken, () => database.FinishTaskTalk(request.taskId)));
+        Enqueue(() => ReplyTask(nameof(TaskFinishTalk), request.sessionToken,
+            () => database.FinishTaskTalk(request.taskId, request.villageMinute)));
     }
 
     /// <summary>Validate and commit a configured facility interaction.</summary>
@@ -285,6 +286,14 @@ public sealed partial class LocalServer : IDisposable
     public void TaskInteract(ReqTaskInteract request)
     {
         Enqueue(() => ReplyTask(nameof(TaskInteract), request.sessionToken, () => database.InteractTask(request)));
+    }
+
+    /// <summary>Serialize fuel changes together with inventory and task updates.</summary>
+    /// <param name="request">Chief position and campfire command.</param>
+    [RpcOfflineCallLocal]
+    public void Campfire(ReqCampfire request)
+    {
+        Enqueue(() => ReplyTask(nameof(Campfire), request.sessionToken, () => database.Campfire(request)));
     }
 
     /// <summary>Process authenticated mail on the local server worker.</summary>

@@ -51,6 +51,23 @@ public sealed class TaskSystem : RuntimeSystem
         UnsubscribeAll();
     }
 
+    /// <summary>Forward the fuel snapshot and only publish committed objective changes.</summary>
+    /// <param name="code">Server outcome.</param>
+    /// <param name="response">Atomic inventory and fire state.</param>
+    /// <returns>Whether Home accepted the interaction.</returns>
+    [RpcServerCallClient(XRpcType.Tcp)]
+    public bool Campfire(int code, TaskResponse response)
+    {
+        var home = XPluginManager.GetSingleton().QueryPlugin<GamePlugin>().Query<HomeSystem>();
+        if (!home.ReceiveCampfire(code, response.campfire))
+            return false;
+
+        if (response.campfire.action == CampfireAction.Sync)
+            return true;
+
+        return ApplyResponse(code, response);
+    }
+
     /// <summary>Apply the result of a scripted task interaction.</summary>
     /// <param name="code">Server outcome.</param>
     /// <param name="response">Committed task snapshot.</param>
@@ -94,6 +111,7 @@ public sealed class TaskSystem : RuntimeSystem
         Rpc.TaskInteract(new ReqTaskInteract
         {
             operation = request.operation,
+            buildingId = request.buildingId,
             heroIds = request.heroIds,
             defeatedCount = request.defeatedCount,
             revision = master.revision,
@@ -135,6 +153,7 @@ public sealed class TaskSystem : RuntimeSystem
             XPluginUtility.FireEvent(new ProductionChanged
             {
                 operation = response.operation,
+                buildingId = response.buildingId,
                 taskId = response.taskId,
                 facilityId = response.facilityId
             });
@@ -175,6 +194,7 @@ public sealed class TaskSystem : RuntimeSystem
 
         Rpc.TaskFinishTalk(new ReqTaskFinishTalk
         {
+            villageMinute = request.villageMinute,
             taskId = request.taskId,
             sessionToken = login.sessionToken
         });

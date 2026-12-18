@@ -280,6 +280,7 @@ public sealed partial class HomeWorld : PlayWorld
 
         var ui = UISystem.GetSingleton();
         bool visible = presentation.officeOpen || productionSite != 0
+            || (ui.TryGetWidget<UIHome>(out var hud) && hud.dialogueOpen)
             || ui.TryGetWidget<UICharacter>(out _) || ui.TryGetWidget<UISkill>(out _);
         if (menuVisible != visible)
         {
@@ -309,6 +310,7 @@ public sealed partial class HomeWorld : PlayWorld
             UpdateFacilityInteraction();
             UpdateProduction();
             UpdateNpcVisit();
+            UpdateCampfire();
             if (accumulated >= step)
             {
                 SynchronizeInput();
@@ -526,8 +528,15 @@ public sealed partial class HomeWorld : PlayWorld
         if (state != PlayWorldState.Fight)
             return false;
 
-        var world = inputWorld;
-        battleThread.SendInput(() => world.RepairBuilding(buildingId));
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        if (master.GetResourceValue(fireRules.resource) < fireRules.repairWood)
+            return ShowTaskFeedback($"修复需要 {fireRules.repairWood} 份木材，请前往伐木场拾取。");
+
+        XPluginUtility.FireEvent(new TaskInteractRequested
+        {
+            buildingId = buildingId,
+            operation = TaskOperation.Repair
+        });
 
         return true;
     }
@@ -910,7 +919,9 @@ public sealed partial class HomeWorld : PlayWorld
         {
             var plane = new Plane(Vector3.up, new Vector3(0f, sampleHeight, 0f));
             var ray = cameraView.ScreenPointToRay(point);
-            if (presentation.TryGetOfficeDestination(ray, out var destination))
+            if (presentation.TryPickResource(ray, out var pickup))
+                RequestMove(pickup);
+            else if (presentation.TryGetOfficeDestination(ray, out var destination))
                 VisitOffice(destination);
             else if (presentation.TryGetFacility(ray, out var facilityId))
                 InteractFacility(facilityId);

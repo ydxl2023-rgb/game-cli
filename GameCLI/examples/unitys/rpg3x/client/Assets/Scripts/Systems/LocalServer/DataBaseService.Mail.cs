@@ -29,7 +29,29 @@ public sealed partial class DataBaseService
                     (int)id, request.villageMinute);
             }
 
-            Deliver(VillageLetter.Welcome);
+            var stories = TaskParameters.Letters();
+            int current = CurrentTask(tasks);
+            int offer = 0;
+            if (current != 0 && Config.Excel.taskConfig[current].Condition == "CollectMail")
+            {
+                var story = TaskParameters.Read(current);
+                var letter = (VillageLetter)story.letterId;
+                if (story.mailType == VillageMailType.Task)
+                    offer = story.letterId;
+
+                if (story.deliveryRadius <= 0f)
+                    Deliver(letter);
+                else if (request.id == letter && (request.action == MailAction.PostLetter
+                    || request.action == MailAction.HandOver))
+                {
+                    if (request.action == MailAction.PostLetter)
+                        Deliver(letter);
+                    else
+                        session.Execute("INSERT OR IGNORE INTO village_mail(id,stage,sent) VALUES(?,3,?)",
+                            story.letterId, request.villageMinute);
+                }
+            }
+
             if (tasks.Any(t => t.taskId == lumber.id && t.claimed))
             {
                 if (wood - locked >= 20)
@@ -44,7 +66,12 @@ public sealed partial class DataBaseService
 
             session.Execute("UPDATE village_mail SET stage=3 WHERE stage=2 AND due<=?", now);
             if (request.action == MailAction.Collect)
-                session.Execute("UPDATE village_mail SET stage=CASE WHEN id=1 THEN 3 ELSE 1 END WHERE stage=0");
+            {
+                foreach (int id in stories.Keys)
+                    session.Execute("UPDATE village_mail SET stage=3 WHERE stage=0 AND id=?", id);
+
+                session.Execute("UPDATE village_mail SET stage=1 WHERE stage=0");
+            }
             else if (request.action == MailAction.Approve)
             {
                 var valid = MailTerms.Quote(request.id, request.option, wood, locked, out long logs, out long coins);
@@ -74,10 +101,14 @@ public sealed partial class DataBaseService
             result.balances.Add(new TaskResource { id = woodId, number = wood });
             foreach (var row in session.Query("SELECT * FROM village_mail ORDER BY sent DESC,id"))
             {
+                int id = Int(row, "id");
+                var stage = (MailStage)Int(row, "stage");
                 result.letters.Add(new VillageMailData
                 {
-                    id = (VillageLetter)Int(row, "id"),
-                    stage = (MailStage)Int(row, "stage"),
+                    id = (VillageLetter)id,
+                    type = stories.TryGetValue(id, out var story) ? story.mailType : VillageMailType.Business,
+                    taskId = id == offer && stage == MailStage.Receipt ? current : 0,
+                    stage = stage,
                     sent = row.GetInt64("sent"),
                     due = row.GetInt64("due"),
                     option = Int(row, "choice"),
