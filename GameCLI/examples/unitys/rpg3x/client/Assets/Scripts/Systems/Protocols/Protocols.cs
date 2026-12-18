@@ -9,6 +9,11 @@ using Oathx.Rpc;
 [RpcInterface]
 public interface IRpcInterface
 {
+    /// <summary>Synchronize or interact with the village campfire and wood supply.</summary>
+    /// <param name="request">Current simulation sample and requested interaction.</param>
+    [RpcClientCallServer(XRpcType.Tcp)]
+    void Campfire(ReqCampfire request);
+
     /// <summary>Sync, collect or approve village letters.</summary>
     /// <param name="request">Authenticated mailbox operation.</param>
     [RpcClientCallServer(XRpcType.Tcp)]
@@ -788,6 +793,14 @@ public enum VillageLetter
     Fence
 }
 
+/// <summary>Interaction offered by a village letter, independent of its delivery stage.</summary>
+public enum VillageMailType
+{
+    Notice,
+    Business,
+    Task
+}
+
 /// <summary>Mailbox lifecycle controlled by the server.</summary>
 public enum MailStage
 {
@@ -802,7 +815,9 @@ public enum MailAction
 {
     Sync,
     Collect,
-    Approve
+    Approve,
+    PostLetter,
+    HandOver
 }
 
 /// <summary>Authenticated village correspondence.</summary>
@@ -836,6 +851,14 @@ public sealed class ReqVillageMail
 /// <summary>Committed request and settlement record.</summary>
 public sealed class VillageMailData
 {
+    /// <summary>Letter category assigned by the sender.</summary>
+    public VillageMailType type
+    { get; set; }
+
+    /// <summary>Active collection objective for an available task offer.</summary>
+    public int taskId
+    { get; set; }
+
     /// <summary>Unique introductory letter identity.</summary>
     public VillageLetter id
     { get; set; }
@@ -881,6 +904,69 @@ public sealed class VillageMailResponse
     { get; set; }
 }
 
+/// <summary>Village fuel operations. Only the server decides the actual quantities.</summary>
+public enum CampfireAction
+{
+    Sync,
+    Pickup,
+    Ignite,
+    AddFuel,
+    Destroyed
+}
+
+/// <summary>Campfire command sampled on a completed battle step.</summary>
+public sealed class ReqCampfire
+{
+    /// <summary>Authenticated player session.</summary>
+    public string sessionToken { get; set; }
+
+    /// <summary>Operation to commit.</summary>
+    public CampfireAction action { get; set; }
+
+    /// <summary>Last observed server version.</summary>
+    public long version { get; set; }
+
+    /// <summary>Absolute village clock minute.</summary>
+    public long minute { get; set; }
+
+    /// <summary>Candidate point in the lumber clearing.</summary>
+    public int slot { get; set; }
+
+    /// <summary>Chief ground position on the completed simulation frame.</summary>
+    public float x { get; set; }
+
+    /// <summary>Chief ground depth on the completed simulation frame.</summary>
+    public float z { get; set; }
+}
+
+/// <summary>Server-owned fuel in sixtieths of a unit and uncollected board slots.</summary>
+public sealed class CampfireData
+{
+    /// <summary>Revision for idempotent interactions.</summary>
+    public long version { get; set; }
+
+    /// <summary>Clock origin of this snapshot.</summary>
+    public long minute { get; set; }
+
+    /// <summary>Remaining fuel multiplied by sixty.</summary>
+    public int fuel { get; set; }
+
+    /// <summary>Whether the hearth is burning.</summary>
+    public bool lit { get; set; }
+
+    /// <summary>Remaining pickup locations, one bit per point.</summary>
+    public int boards { get; set; }
+
+    /// <summary>Operation actually committed.</summary>
+    public CampfireAction action { get; set; }
+
+    /// <summary>Resolved pickup location.</summary>
+    public int slot { get; set; }
+
+    /// <summary>Rejection message for a stale or invalid operation.</summary>
+    public string error { get; set; }
+}
+
 /// <summary>Task progress persisted independently from its presentation.</summary>
 public sealed class TaskData
 {
@@ -900,6 +986,10 @@ public sealed class TaskData
 /// <summary>Scripted interaction completion request.</summary>
 public sealed class ReqTaskFinishTalk
 {
+    /// <summary>Completed world minute for a time gated objective.</summary>
+    public long villageMinute
+    { get; set; }
+
     /// <summary>Current task identity.</summary>
     public int taskId
     { get; set; }
@@ -924,6 +1014,15 @@ public sealed class ReqTaskReceive
 /// <summary>Committed task progress and resource balances without replacing hero entities.</summary>
 public sealed class TaskResponse
 {
+    /// <summary>Damaged world building for a paid reconstruction.</summary>
+    public int buildingId
+    { get; set; }
+
+    /// <summary>Committed wood supply and fuel snapshot for campfire operations.</summary>
+    public CampfireData campfire
+    { get; set; }
+
+
     /// <summary>Interaction requested by the player.</summary>
     public TaskOperation operation
     { get; set; }
@@ -1130,6 +1229,10 @@ public sealed class WorldMonsterCheckpoint
 /// <summary>Persistent health of an authored Home building.</summary>
 public sealed class WorldBuildingCheckpoint
 {
+    /// <summary>Resume prepaid construction after reloading a destroyed building.</summary>
+    public bool repairing
+    { get; set; }
+
     /// <summary>Stable authored building identity.</summary>
     public int buildingId
     { get; set; }
@@ -1152,7 +1255,10 @@ public enum TaskOperation
     Produce,
 
     /// <summary>Deliver completed orders.</summary>
-    Collect
+    Collect,
+
+    /// <summary>Rebuild a destroyed structure.</summary>
+    Repair
 }
 
 /// <summary>Pending production order.</summary>
@@ -1174,6 +1280,10 @@ public sealed class ProductionData
 /// <summary>Authenticated facility task interaction.</summary>
 public sealed class ReqTaskInteract
 {
+    /// <summary>Damaged world building for a paid reconstruction.</summary>
+    public int buildingId
+    { get; set; }
+
     /// <summary>Recruited hero identities selected for the expedition.</summary>
     public int[] heroIds
     { get; set; }

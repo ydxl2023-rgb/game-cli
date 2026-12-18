@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using Oathx.Core;
 using Oathx.Entity;
 using Oathx.Rpc;
 using Oathx.Widget;
@@ -12,6 +13,15 @@ public sealed partial class HomeSystem
 
     /// <summary>Check scheduled completions and timber thresholds at most once a second.</summary>
     private float mailTimer;
+
+    /// <summary>Mail objective awaiting confirmation before navigation.</summary>
+    private int startingMailTask;
+
+    /// <summary>Letter waiting for its pickup flight to finish.</summary>
+    private VillageLetter storyLetter;
+
+    /// <summary>Remaining flight time before showing a story receipt.</summary>
+    private float storyDelay;
 
     /// <summary>Last synchronized timber available for village business.</summary>
     private long lastTimber;
@@ -41,10 +51,26 @@ public sealed partial class HomeSystem
         lastTimber = master.GetResourceValue(Config.Excel.RESOURCE_WOOD);
         hud.RefreshCurrencies(master);
         bool received = mail.awaitingPickup && !response.letters.Any(item => item.stage == MailStage.Delivered);
+        var previous = mail.offer;
         mail.Refresh(response);
         if (received)
-        {
             ((HomeDisplayWorld)world.displayWorld).ReceiveLetters();
+
+        var task = master.tasks.GetCurrentTask();
+        if (task != null && Config.Excel.taskConfig[task.taskId].Condition == "CollectMail")
+        {
+            var id = (VillageLetter)TaskParameters.Read(task.taskId).letterId;
+            var letter = response.letters.Find(item => item.id == id && item.stage == MailStage.Receipt);
+            if (letter != null && previous == null)
+            {
+                storyLetter = id;
+                storyDelay = received || world.directDelivery ? HomeDisplayWorld.flightTime : 0f;
+                if (letter.type != VillageMailType.Task)
+                    XPluginUtility.FireEvent(new TaskTalkFinished { taskId = task.taskId });
+            }
+        }
+        else if (received)
+        {
             hud.ShowSkillFeedback("已收到来信，点击邮件查看。");
         }
 
@@ -59,15 +85,34 @@ public sealed partial class HomeSystem
         var display = (HomeDisplayWorld)world.displayWorld;
         mail = UnityEngine.Object.Instantiate(hud.mailTemplate, hud.transform, false);
         display.inbox = mail;
-        mail.Bind(hud, master, SendMail, () => world.RequestMove(display.mailboxDestination));
+        mail.Bind(hud, master, SendMail, () => world.RequestMove(display.mailboxDestination), StartMailTask);
         lastTimber = master.GetResourceValue(Config.Excel.RESOURCE_WOOD);
         SendMail(MailAction.Sync);
+    }
+
+    /// <summary>Accept the active offer through the existing task protocol.</summary>
+    /// <param name="taskId">Received story letter objective.</param>
+    private void StartMailTask(int taskId)
+    {
+        startingMailTask = taskId;
+        storyLetter = default;
+        XPluginUtility.FireEvent(new TaskTalkFinished { taskId = taskId });
     }
 
     /// <summary>Refresh when a new order can become available or a job has finished.</summary>
     /// <param name="deltaTime">Application time step.</param>
     private void UpdateMail(float deltaTime)
     {
+        if (mail && storyLetter != default)
+        {
+            storyDelay -= deltaTime;
+            if (storyDelay <= 0f)
+            {
+                mail.ShowStory(world.displayWorld.worldTime, storyLetter);
+                storyLetter = default;
+            }
+        }
+
         mailTimer -= deltaTime;
         if (mail && mailTimer <= 0f)
         {

@@ -122,6 +122,7 @@ namespace Config
         public const int CONST_TALENT_INITIAL = 90012;
         public const int CONST_TALENT_PER_LEVEL = 90013;
         public const int CONST_TALENT_COST = 90014;
+        public const int CONST_INITIAL_HERO_SKILLS = 90015;
         /// <summary>
         /// config ConstConfig table
         /// </summary>

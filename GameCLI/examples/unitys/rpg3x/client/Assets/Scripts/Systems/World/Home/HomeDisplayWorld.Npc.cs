@@ -60,7 +60,7 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Follow the NPC after camera motion and respect existing quest actions.</summary>
     private void DrawNpcPrompt()
     {
-        if (nearbyNpc == 0 || visit || state != DisplayWorldState.Running
+        if (nearbyNpc == 0 || visit || occupiedClinic != 0 || payment != null || state != DisplayWorldState.Running
             || !CanVisit(Config.Excel.facilityConfig[nearbyNpc])
             || !npcNames.TryGetValue(nearbyNpc, out var name)
             || !UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud))

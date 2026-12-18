@@ -6513,7 +6513,7 @@ namespace Config
         public const int LGTaskDescription2130 = 2026846462;
         /// <summary>
         /// LG-TaskConfig-Task-62002-Description-22-3-0
-        /// 修复医院，恢复营业
+        /// 修复医院，救治加伦
         /// </summary>
         public const int LGTaskDescription2230 = 665873440;
         /// <summary>
@@ -6558,17 +6558,17 @@ namespace Config
         public const int LGTaskDescription3030 = 2090139936;
         /// <summary>
         /// LG-TaskConfig-Task-59004-Description-31-3-0
-        /// 释放冰雨扑灭医院火灾
+        /// 加伦受伤了，冰雨扑灭医院大火
         /// </summary>
         public const int LGTaskDescription3130 = 1635522824;
         /// <summary>
         /// LG-TaskConfig-Task-59005-Description-32-3-0
-        /// 清理旅店横梁，救出加伦
+        /// 去狮鹫驿站救出加伦
         /// </summary>
         public const int LGTaskDescription3230 = 1509253564;
         /// <summary>
         /// LG-TaskConfig-Task-59006-Description-33-3-0
-        /// 在旅店招募战士加伦
+        /// 在医院招募战士加伦
         /// </summary>
         public const int LGTaskDescription3330 = 1085755500;
         /// <summary>
@@ -6583,7 +6583,7 @@ namespace Config
         public const int LGTaskDescription3530 = 1720305976;
         /// <summary>
         /// LG-TaskConfig-Task-59009-Description-36-3-0
-        /// 回旅店用药剂治疗加伦
+        /// 陪加伦前往医院治疗
         /// </summary>
         public const int LGTaskDescription3630 = 437546580;
         /// <summary>
@@ -6646,6 +6646,66 @@ namespace Config
         /// 前往旅店招募法师莉娜
         /// </summary>
         public const int LGTaskDescription4830 = 1234061874;
+        /// <summary>
+        /// LG-TaskConfig-Task-59021-Description-49-3-0
+        /// 前往伐木场拾取木板
+        /// </summary>
+        public const int LGTaskDescription4930 = 2132158800;
+        /// <summary>
+        /// LG-TaskConfig-Task-59022-Description-50-3-0
+        /// 点燃村庄中央的火堆
+        /// </summary>
+        public const int LGTaskDescription5030 = 757585493;
+        /// <summary>
+        /// LG-TaskConfig-Task-59023-Description-51-3-0
+        /// 给火堆添加木材
+        /// </summary>
+        public const int LGTaskDescription5130 = 808883111;
+        /// <summary>
+        /// LG-TaskConfig-Task-59024-Description-52-3-0
+        /// 去办公室门口收信
+        /// </summary>
+        public const int LGTaskDescription5230 = 1251215189;
+        /// <summary>
+        /// LG-TaskConfig-Task-59025-Description-53-3-0
+        /// 傍晚 18:00 准备过夜
+        /// </summary>
+        public const int LGTaskDescription5330 = 2092445291;
+        /// <summary>
+        /// LG-TaskConfig-Task-59026-Description-54-3-0
+        /// 守住火堆，等待清晨 06:00
+        /// </summary>
+        public const int LGTaskDescription5430 = 2113751109;
+        /// <summary>
+        /// LG-TaskConfig-Task-59027-Description-55-3-0
+        /// 送加伦到医院门口
+        /// </summary>
+        public const int LGTaskDescription5530 = 477218791;
+        /// <summary>
+        /// LG-TaskConfig-Task-59028-Description-56-3-0
+        /// 接收医师的求助信
+        /// </summary>
+        public const int LGTaskDescription5630 = 1090746533;
+        /// <summary>
+        /// LG-TaskConfig-Task-59029-Description-57-3-0
+        /// 在水井边采集宁神花
+        /// </summary>
+        public const int LGTaskDescription5730 = 1052724835;
+        /// <summary>
+        /// LG-TaskConfig-Task-59030-Description-58-3-0
+        /// 将宁神花交给医师
+        /// </summary>
+        public const int LGTaskDescription5830 = 1834361992;
+        /// <summary>
+        /// LG-TaskConfig-Task-59031-Description-59-3-0
+        /// 拾取木材，准备修复医院
+        /// </summary>
+        public const int LGTaskDescription5930 = 1113372598;
+        /// <summary>
+        /// LG-TaskConfig-Task-62009-Description-60-3-0
+        /// 修复银行，恢复营业
+        /// </summary>
+        public const int LGTaskDescription6030 = 2136113997;
         /// <summary>
         /// config data table
         /// </summary>

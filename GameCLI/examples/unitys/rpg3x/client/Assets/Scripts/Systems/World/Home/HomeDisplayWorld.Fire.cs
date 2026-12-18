@@ -45,6 +45,7 @@ public sealed partial class HomeDisplayWorld
     public void RefreshFireEffects()
     {
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        var current = master.tasks.GetCurrentTask();
         var progress = master.tasks.Capture().ToDictionary(value => value.taskId);
         foreach (var task in Config.Excel.taskConfig.Values.Where(value => value.Condition == "ExtinguishFire"))
         {
@@ -53,7 +54,7 @@ public sealed partial class HomeDisplayWorld
             {
                 bool completed = progress.TryGetValue(task.ID, out var value)
                     && (value.claimed || value.progress >= task.Target);
-                fire.SetActive(!completed && !master.IsFacilityUnlocked(facilityId));
+                fire.SetActive(current?.taskId == task.ID && !completed && !master.IsFacilityUnlocked(facilityId));
             }
         }
     }

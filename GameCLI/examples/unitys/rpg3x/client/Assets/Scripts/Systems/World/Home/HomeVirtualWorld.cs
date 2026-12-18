@@ -449,6 +449,19 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         Publish(navigationState.position, walking ? speed : f64.Zero);
     }
 
+    /// <summary>Persist an invasion triggered outside the calendar scheduler.</summary>
+    /// <param name="groupId">Configured village invasion group.</param>
+    /// <returns>Whether a complete wave entered the world.</returns>
+    internal bool SpawnInvasion(int groupId)
+    {
+        if (!SpawnGroup(groupId))
+            return false;
+
+        eventRevision++;
+
+        return true;
+    }
+
     /// <summary>Spawn every group member at validated navigation cells.</summary>
     /// <param name="groupId">Configured group identity.</param>
     /// <returns>Whether the entire group was created.</returns>
@@ -539,6 +552,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
             checkpoint.buildings.Add(new WorldBuildingCheckpoint
             {
                 buildingId = item.buildingId,
+                repairing = repairs.Any(repair => repair.id == item.buildingId),
                 hpRaw = FindActor(item.buildingId).GetPropertyValue((int)UnitProperty.Hp).Raw
             });
         }

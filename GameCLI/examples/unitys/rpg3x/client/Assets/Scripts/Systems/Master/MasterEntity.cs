@@ -530,6 +530,7 @@ public sealed class MasterEntity : XEntity
             result.buildings.Add(new WorldBuildingCheckpoint
             {
                 buildingId = value.buildingId,
+                repairing = value.repairing,
                 hpRaw = value.hpRaw
             });
         }

@@ -12,6 +12,10 @@ public sealed class BuildingEntity : XEntity
     public f64 hp
     { get; private set; }
 
+    /// <summary>Construction already paid for on the server.</summary>
+    public bool repairing
+    { get; private set; }
+
     /// <summary>Initialize a building from its authored identity and starting health.</summary>
     /// <param name="id">Authored building identity.</param>
     /// <param name="health">Initial fixed-point health.</param>
@@ -26,6 +30,7 @@ public sealed class BuildingEntity : XEntity
     public void Apply(WorldBuildingCheckpoint data)
     {
         buildingId = data.buildingId;
+        repairing = data.repairing;
         hp = f64.FromRaw(data.hpRaw);
     }
 
@@ -36,6 +41,7 @@ public sealed class BuildingEntity : XEntity
         return new WorldBuildingCheckpoint
         {
             buildingId = buildingId,
+            repairing = repairing,
             hpRaw = hp.Raw
         };
     }

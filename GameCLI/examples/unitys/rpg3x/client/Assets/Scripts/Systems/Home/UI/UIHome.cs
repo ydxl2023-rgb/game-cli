@@ -10,6 +10,43 @@ using UnityEngine.UI;
 [Config("Assets/Data/Widgets/Home/UIHome.prefab", WidgetLayer.center, cacheWidget: false)]
 public sealed class UIHome : UIWidget<VMHome>
 {
+    /// <summary>Modal conversation owned by the current Home view.</summary>
+    private GameObject dialogue;
+
+    /// <summary>Whether gameplay input is captured by the dialogue.</summary>
+    internal bool dialogueOpen
+    {
+        get { return dialogue; }
+    }
+
+    /// <summary>Medicinal flower used in the doctor handoff.</summary>
+    [SerializeField]
+    internal Sprite herbIcon;
+
+    /// <summary>Shared timber icon for fuel actions and both directions of pickup flight.</summary>
+    [SerializeField]
+    private Sprite timberIcon;
+
+    /// <summary>Lightweight nonblocking scene pickup.</summary>
+    [SerializeField]
+    private GameObject boardPrefab;
+
+    /// <summary>Flower cluster with the same pickup sparkle as firewood.</summary>
+    [SerializeField]
+    internal GameObject herbPrefab;
+
+    /// <summary>Original currency artwork.</summary>
+    internal Sprite woodSprite
+    {
+        get { return timberIcon; }
+    }
+
+    /// <summary>Single-mesh timber bundle.</summary>
+    internal GameObject woodPickup
+    {
+        get { return boardPrefab; }
+    }
+
     /// <summary>Authored mail page using the same canvas as the Home controls.</summary>
     [SerializeField]
     internal UIMail mailTemplate;
@@ -138,6 +175,76 @@ public sealed class UIHome : UIWidget<VMHome>
         ShowSkillFeedback(text);
     }
 
+    /// <summary>Use the HUD currency sprites for all village transfers.</summary>
+    /// <param name="resource">Transferred item or currency.</param>
+    /// <returns>Matching inventory graphic.</returns>
+    internal Sprite DeliveryIcon(int resource)
+    {
+        if (resource == Config.Excel.RESOURCE_WOOD)
+            return timberIcon;
+
+        if (resource == 77001)
+            return herbIcon;
+
+        string icon = resource == Config.Excel.RESOURCE_DIAMOND ? "DiamondIcon" : "GoldIcon";
+
+        return GetComponentsInChildren<Image>(true).First(image => image.name == icon).sprite;
+    }
+
+    /// <summary>Read one line per tap and resume the interaction after the last line.</summary>
+    /// <param name="lines">Ordered speakers and text.</param>
+    /// <param name="complete">Continue the pending interaction.</param>
+    /// <returns>Whether a conversation opened.</returns>
+    internal bool ShowDialogue(DialogueLine[] lines, System.Action complete)
+    {
+        if (dialogue || lines.Length == 0)
+            return false;
+
+        int index = 0;
+        dialogue = CreateNpcVisit("Dialogue", lines[0].speaker, null, lines[0].text);
+        var frame = (RectTransform)dialogue.transform.Find("Window");
+        frame.anchorMin = frame.anchorMax = new Vector2(0.5f, 0f);
+        frame.anchoredPosition = new Vector2(0f, 400f);
+        frame.sizeDelta = new Vector2(950f, 360f);
+        var title = frame.Find("Title").GetComponent<Text>();
+        title.rectTransform.anchoredPosition = new Vector2(0, 113f);
+        title.alignment = TextAnchor.MiddleLeft;
+        title.fontSize = 39;
+        var body = frame.Find("Message").GetComponent<Text>();
+        body.rectTransform.sizeDelta = new Vector2(820f, 152f);
+        body.alignment = TextAnchor.MiddleLeft;
+        body.horizontalOverflow = HorizontalWrapMode.Wrap;
+        body.fontSize = 35;
+        var hint = Instantiate(title, frame, false);
+        hint.name = "Continue";
+        hint.fontSize = 26;
+        hint.rectTransform.anchoredPosition = new Vector2(0f, -119f);
+        hint.alignment = TextAnchor.MiddleRight;
+        hint.text = lines.Length > 1 ? "点击继续  »" : "点击关闭";
+        var advance = frame.gameObject.AddComponent<Button>();
+        advance.transition = Selectable.Transition.None;
+        advance.onClick.AddListener(() =>
+        {
+            index++;
+            if (index < lines.Length)
+            {
+                title.text = lines[index].speaker;
+                body.text = lines[index].text;
+                if (index == lines.Length - 1)
+                    hint.text = "点击关闭";
+            }
+            else
+            {
+                dialogue.SetActive(false);
+                Destroy(dialogue);
+                dialogue = null;
+                complete();
+            }
+        });
+
+        return true;
+    }
+
     /// <summary>Present the village panel skin with the selected service title.</summary>
     /// <param name="service">Service identifier.</param>
     /// <param name="caption">Localized title.</param>
@@ -154,10 +261,13 @@ public sealed class UIHome : UIWidget<VMHome>
         mask.offsetMin = mask.offsetMax = Vector2.zero;
         panel.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.42f);
 
-        var dismiss = panel.AddComponent<Button>();
-        dismiss.transition = Selectable.Transition.None;
-        dismiss.navigation = new Navigation { mode = Navigation.Mode.None };
-        dismiss.onClick.AddListener(() => close());
+        if (close != null)
+        {
+            var dismiss = panel.AddComponent<Button>();
+            dismiss.transition = Selectable.Transition.None;
+            dismiss.navigation = new Navigation { mode = Navigation.Mode.None };
+            dismiss.onClick.AddListener(() => close());
+        }
 
         var frame = new GameObject("Window", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
         frame.transform.SetParent(mask, false);
@@ -362,6 +472,12 @@ public sealed class UIHome : UIWidget<VMHome>
             vm.TaskProgress = task.progress.ToString(CultureInfo.InvariantCulture) + "/" + config.Target;
             vm.TaskAction = CommonText.Get(entity.tasks.GetStatus(task.taskId) == TaskStatus.Ready
                 ? Config.Excel.HOME_TASK_RECEIVE : Config.Excel.HOME_TASK_GO);
+            if (config.Condition == "WaitForPeriod")
+            {
+                vm.TaskProgress = "";
+                vm.TaskAction = "提示";
+            }
+
             if (TaskParameters.IsFacility(config.Condition) || TaskParameters.IsActivity(config.Condition))
             {
                 var parameters = TaskParameters.Read(task.taskId);

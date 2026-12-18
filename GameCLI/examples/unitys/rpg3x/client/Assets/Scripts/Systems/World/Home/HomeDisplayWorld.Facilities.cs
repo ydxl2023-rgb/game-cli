@@ -200,7 +200,12 @@ public sealed partial class HomeDisplayWorld
             var patient = patients[rescueSite].transform;
             var area = new Bounds(patient.position + Vector3.up * 0.7f, new Vector3(1.6f, 1.8f, 1.6f));
             if (patient.gameObject.activeInHierarchy && area.IntersectRay(ray, out var distance) && distance < nearest)
-                facilityId = rescueSite;
+            {
+                var rescue = TaskParameters.Read(rescueSite);
+                var tasks = XEntityManager.GetSingleton().QueryEntity<MasterEntity>().tasks;
+                facilityId = tasks.GetStatus(rescue.careTaskId) == TaskStatus.Claimed
+                    ? TaskParameters.Read(rescue.recruitTaskId).facilityId : rescue.facilityId;
+            }
         }
 
         return facilityId != 0;
@@ -220,6 +225,9 @@ public sealed partial class HomeDisplayWorld
             caption = null;
             action = "RepairFacility";
         }
+
+        if (payment != null && action == "ReceiveFreeHero")
+            facilityId = 0;
 
         repairTarget = facilityId;
         if (facilityId == 0)
@@ -244,8 +252,15 @@ public sealed partial class HomeDisplayWorld
 
             var facility = Config.Excel.facilityConfig[facilityId];
             var bounds = facilityBounds[facilityId];
-            var screen = camera.WorldToScreenPoint(new Vector3(bounds.center.x,
-                bounds.max.y + facility.RepairButtonHeight, bounds.center.z));
+            var anchor = new Vector3(bounds.center.x, bounds.max.y + facility.RepairButtonHeight, bounds.center.z);
+            float offset = repairOffsetY;
+            if (rescueSite != 0 && (action == "RescueHero" || action == "ReceiveFreeHero" || action == "Clear"))
+            {
+                anchor = patientCaption?.headPosition ?? PatientPosition(rescueSite) + Vector3.up * 1.65f;
+                offset = ((RectTransform)repairButton.transform).rect.height * 1.3f;
+            }
+
+            var screen = camera.WorldToScreenPoint(anchor);
             repairWidget.SetActive(screen.z > 0f && state == DisplayWorldState.Running);
 
             if (displayedAction != action)
@@ -254,7 +269,7 @@ public sealed partial class HomeDisplayWorld
                 displayedAction = action;
             }
 
-            PositionFacilityButton(hud, repairButton, screen, repairOffsetY);
+            PositionFacilityButton(hud, repairButton, screen, offset);
             if (constructingFacility != 0)
             {
                 var repair = facilityRepairs[constructingFacility];
@@ -283,7 +298,8 @@ public sealed partial class HomeDisplayWorld
         foreach (var pair in facilityRepairs)
         {
             int id = Config.Excel.facilityConfig[pair.Key].BuildingId;
-            pair.Value.SetWindowLight(night && !buildingRepairs.ContainsKey(id));
+            bool lit = clinics.Contains(pair.Key) ? occupiedClinic == pair.Key : night;
+            pair.Value.SetWindowLight(lit && !buildingRepairs.ContainsKey(id));
         }
     }
 
@@ -298,8 +314,8 @@ public sealed partial class HomeDisplayWorld
             "RescueHero" => 1,
             "ReceiveFreeHero" or "RecruitWorker" or "Companion" => 2,
             "PurchaseItem" => 3,
-            "ProduceItem" or "UnlockFacility" => 4,
-            "TreatHero" => 5,
+            "ProduceItem" or "BrewMedicine" or "UnlockFacility" => 4,
+            "TreatHero" or "GatherHerb" => 5,
             "Expedition" => 6,
             "UseFood" => 7,
             "CallGryphon" => 8,

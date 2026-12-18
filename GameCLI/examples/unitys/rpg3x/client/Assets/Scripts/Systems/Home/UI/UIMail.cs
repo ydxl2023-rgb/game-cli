@@ -25,6 +25,9 @@ public sealed class UIMail : MonoBehaviour
     [SerializeField]
     private Button pickup;
 
+    /// <summary>Task offer using the same footer slot as business decisions.</summary>
+    private Button startTask;
+
     /// <summary>Commit the displayed choice.</summary>
     [SerializeField]
     private Button confirm;
@@ -121,6 +124,9 @@ public sealed class UIMail : MonoBehaviour
     [SerializeField]
     private ScrollRect scroll;
 
+    /// <summary>Story content from the configured mailbox objectives.</summary>
+    private Dictionary<int, TaskParameters> stories;
+
     /// <summary>Subject by letter type.</summary>
     private static readonly string[] titles =
     { "", "欢迎来到村庄", "商队求购木材", "铁匠铺补充炉芯", "加固村口栅栏"
@@ -193,19 +199,33 @@ public sealed class UIMail : MonoBehaviour
     /// <summary>Exact timber change shown in the preview.</summary>
     private long quantity;
 
+    /// <summary>First authoritative snapshot received for this Home session.</summary>
+    internal bool synchronized
+    { get; private set; }
+
     /// <summary>Uncollected letters in the physical box.</summary>
     public bool awaitingPickup { get; private set; }
 
     /// <summary>Next scheduled completion in Unix seconds.</summary>
     public long due { get; private set; }
 
+    /// <summary>Received offer matching the active objective.</summary>
+    internal VillageMailData offer
+    {
+        get;
+        private set;
+    }
+
     /// <summary>Install one set of listeners for the lifetime of the HUD.</summary>
     /// <param name="hud">Current Home controls.</param>
     /// <param name="player">Current player inventory.</param>
     /// <param name="request">Authenticated request or request callback.</param>
     /// <param name="walk">Navigate to the mailbox.</param>
-    public void Bind(UIHome hud, MasterEntity player, Action<MailAction, VillageLetter, int, long> request, Action walk)
+    /// <param name="accept">Start the selected task through Home.</param>
+    public void Bind(UIHome hud, MasterEntity player, Action<MailAction, VillageLetter, int, long> request,
+        Action walk, Action<int> accept)
     {
+        stories = TaskParameters.Letters();
         master = player;
         send = request;
         var marker = Instantiate(badge.transform.parent.gameObject, hud.mailIcon.transform.parent, false);
@@ -217,6 +237,21 @@ public sealed class UIMail : MonoBehaviour
         marker.SetActive(false);
         close.onClick.AddListener(Close);
         dismiss.onClick.AddListener(Close);
+        startTask = Instantiate(confirm, confirm.transform.parent, false);
+        startTask.name = "StartTask";
+        startTask.GetComponentInChildren<Text>(true).text = "开始任务";
+        startTask.gameObject.SetActive(false);
+
+        startTask.onClick.AddListener(() =>
+        {
+            var entry = offer;
+            if (entry != null && entry.id == selected && startTask.interactable)
+            {
+                startTask.interactable = false;
+                accept(entry.taskId);
+            }
+        });
+
         confirm.onClick.AddListener(Approve);
 
         pickup.onClick.AddListener(() =>
@@ -257,14 +292,18 @@ public sealed class UIMail : MonoBehaviour
     /// <param name="response">Authoritative mail snapshot.</param>
     public void Refresh(VillageMailResponse response)
     {
+        synchronized = true;
         letters = response.letters;
+        int current = master.tasks.GetCurrentTask()?.taskId ?? 0;
+        offer = letters.Find(item => item.taskId != 0 && item.taskId == current);
         awaitingPickup = letters.Any(item => item.stage == MailStage.Delivered);
         due = letters.Where(item => item.stage == MailStage.Working).Select(item => item.due).DefaultIfEmpty().Min();
         int pending = letters.Count(item => item.stage == MailStage.Pending);
         badge.text = pending.ToString();
         badge.transform.parent.gameObject.SetActive(pending > 0);
-        hudBadge.text = pending > 0 ? badge.text : "!";
-        hudBadge.transform.parent.gameObject.SetActive(pending > 0 || awaitingPickup);
+        int outstanding = pending + (offer == null ? 0 : 1);
+        hudBadge.text = outstanding > 0 ? outstanding.ToString() : "!";
+        hudBadge.transform.parent.gameObject.SetActive(outstanding > 0 || awaitingPickup);
         var settled = letters.Find(item => item.id == submitted && item.stage != MailStage.Pending);
         if (settled != null || !string.IsNullOrEmpty(response.error))
             submitted = default;
@@ -302,7 +341,7 @@ public sealed class UIMail : MonoBehaviour
         var area = ((RectTransform)transform).rect;
         book.localScale = Vector3.one * Mathf.Min(area.width / 1080f, area.height / 1920f);
         date.text = $"{time.month}月{time.day}日  {time.hour:00}:{time.minute:00}";
-        var first = letters.Where(item => item.stage != MailStage.Delivered)
+        var first = offer ?? letters.Where(item => item.stage != MailStage.Delivered)
             .OrderBy(item => item.stage).FirstOrDefault();
         Switch(first?.stage ?? MailStage.Pending);
     }
@@ -315,12 +354,45 @@ public sealed class UIMail : MonoBehaviour
             clock.clockArea.gameObject.SetActive(true);
     }
 
+    /// <summary>Release the task button once the server has replied.</summary>
+    internal void FinishStart()
+    {
+        startTask.interactable = true;
+    }
+
+    /// <summary>Look up a delivery receipt before dispatching a courier.</summary>
+    /// <param name="id">Story letter.</param>
+    /// <returns>Whether the server already holds the letter.</returns>
+    internal bool HasLetter(VillageLetter id)
+    {
+        return letters.Exists(item => item.id == id);
+    }
+
+    /// <summary>Commit one handoff through the active Home session.</summary>
+    /// <param name="id">Story letter.</param>
+    /// <param name="direct">Whether the chief met the sender.</param>
+    internal void Deliver(VillageLetter id, bool direct)
+    {
+        send(direct ? MailAction.HandOver : MailAction.PostLetter, id, 0, 0);
+    }
+
+    /// <summary>Open the newly collected request after the envelope reaches the chief.</summary>
+    /// <param name="time">Village calendar.</param>
+    /// <param name="letter">Story receipt.</param>
+    internal void ShowStory(WorldTime time, VillageLetter letter)
+    {
+        Show(time);
+        stage = MailStage.Receipt;
+        selected = letter;
+        Draw();
+    }
+
     /// <summary>Reset selection and scrolling on page changes.</summary>
     /// <param name="page">Target workflow stage.</param>
     private void Switch(MailStage page)
     {
         stage = page;
-        selected = default;
+        selected = page == MailStage.Receipt ? offer?.id ?? default : default;
         scroll.content.anchoredPosition = Vector2.zero;
         Draw();
     }
@@ -347,10 +419,14 @@ public sealed class UIMail : MonoBehaviour
 
             var entry = visible[i];
             int id = (int)entry.id;
-            captions[i].text = titles[id];
-            senders[i].text = authors[id] + " · " + (entry.option == 0 ? summaries[id] : options[id][entry.option - 1]);
+            stories.TryGetValue(id, out var story);
+            captions[i].text = story?.subject ?? titles[id];
+            senders[i].text = entry.type == VillageMailType.Task
+                ? story.author + (entry == offer ? " · 任务邮件" : " · 已接取")
+                : story != null ? story.author + " · 通知"
+                : authors[id] + " · " + (entry.option == 0 ? summaries[id] : options[id][entry.option - 1]);
             times[i].text = $"{entry.sent / 60 % 24:00}:{entry.sent % 60:00}";
-            pictures[i].texture = icons[id - 1];
+            pictures[i].texture = icons[story == null ? id - 1 : 0];
         }
 
         Select(visible.Find(item => item.id == selected) ?? visible.FirstOrDefault());
@@ -367,13 +443,17 @@ public sealed class UIMail : MonoBehaviour
         foreach (var button in choices)
             button.gameObject.SetActive(false);
 
+        startTask.gameObject.SetActive(entry != null && entry == offer);
         confirm.gameObject.SetActive(pending);
         stock.transform.parent.gameObject.SetActive(pending);
         hint.text = "";
         outcome.text = "";
         int id = (int)(entry?.id ?? default);
-        subject.text = entry == null ? "暂无" + heading.text : titles[id];
-        body.text = entry == null ? (awaitingPickup ? "办公室门口有新信，点击上方「前往收件」。" : "有新消息时，村民会寄信给您。") : messages[id];
+        stories.TryGetValue(id, out var story);
+        heading.text = story == null ? pages[(int)stage] : "村民来信";
+        subject.text = entry == null ? "暂无" + heading.text : story?.subject ?? titles[id];
+        body.text = entry == null ? (awaitingPickup ? "办公室门口有新信，点击上方「前往收件」。" : "有新消息时，村民会寄信给您。")
+            : story?.message ?? messages[id];
         if (pending)
         {
             if (selected != entry.id)
@@ -393,7 +473,7 @@ public sealed class UIMail : MonoBehaviour
                 outcome.text = stage == MailStage.Working ? "正在办理" : "已办结";
             }
             else
-                outcome.text = "旅店老板";
+                outcome.text = story?.author ?? authors[id];
         }
     }
 

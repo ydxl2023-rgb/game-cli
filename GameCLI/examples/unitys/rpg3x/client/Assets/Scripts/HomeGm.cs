@@ -138,7 +138,7 @@ public sealed partial class HomeWorld
         var target = inputWorld;
         runner.SendInput(() =>
         {
-            bool spawned = target.SpawnForEditor(groupId);
+            bool spawned = target.SpawnInvasion(groupId);
             runner.Dispatch(() => report(spawned ? $"已生成怪物组 {groupId}" : "当前没有可用出生点"));
         });
 
@@ -146,18 +146,4 @@ public sealed partial class HomeWorld
     }
 }
 
-/// <summary>Keep forced invasions in the same save stream as scheduled ones.</summary>
-public sealed partial class HomeVirtualWorld
-{
-    /// <summary>Mark a successful manual wave for the next checkpoint.</summary>
-    internal bool SpawnForEditor(int groupId)
-    {
-        if (!SpawnGroup(groupId))
-            return false;
-
-        eventRevision++;
-
-        return true;
-    }
-}
 #endif
