@@ -395,6 +395,10 @@ public sealed class FightTarget
     [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
     public bool? missed { get; set; }
 
+    /// <summary>Explicit escape transition when supplied by the battle producer.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public bool? flee { get; set; }
+
     /// <summary>Recorded critical hit, absent in reports predating reaction audio.</summary>
     [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
     public bool? critical { get; set; }

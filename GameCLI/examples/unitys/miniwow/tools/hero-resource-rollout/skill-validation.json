@@ -1,0 +1,414 @@
+{
+  "scope": "source + workbook + exported JSON + room references only",
+  "counts": {
+    "FightModel": 57,
+    "FightModelSkill": 57,
+    "HeroSkillMap": 1368,
+    "HeroAbility": 570,
+    "FightSkill": 582,
+    "FightSkillEffect": 729,
+    "FightBuff": 575,
+    "FightPlay": 105,
+    "FightBuffShow": 22,
+    "FightBuffPlay": 10,
+    "FightProjectile": 50
+  },
+  "direct": 570,
+  "delegated": 12,
+  "mechanismTypes": 111,
+  "groups": {
+    "FightSkill.SkillType": [
+      1,
+      2
+    ],
+    "FightSkill.Trigger.Type": [
+      1,
+      2
+    ],
+    "FightSkill.Target.Type": [
+      1,
+      3,
+      7,
+      9,
+      12,
+      13,
+      20,
+      21,
+      22
+    ],
+    "FightSkillEffect.EffectType": [
+      1,
+      2,
+      3,
+      12,
+      16,
+      19,
+      24,
+      27,
+      28,
+      29,
+      30
+    ],
+    "FightBuff.EffectType": [
+      2,
+      4,
+      7,
+      19,
+      20,
+      22,
+      23,
+      24,
+      25,
+      26,
+      30,
+      31,
+      32,
+      34,
+      36,
+      37,
+      41,
+      43,
+      44,
+      48,
+      50,
+      51,
+      52
+    ],
+    "FightBuff.TriggerType.Type": [
+      1,
+      2,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      20,
+      21,
+      22,
+      23,
+      24,
+      28,
+      31,
+      32
+    ],
+    "FightBuff.TriggerType.Condition": [
+      1,
+      3,
+      5,
+      6,
+      8,
+      11,
+      12,
+      13
+    ],
+    "FightBuff.Finish.Type": [
+      3,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10
+    ],
+    "FightBuff.AddType": [
+      1,
+      3
+    ],
+    "FightBuff.Buffstate": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6
+    ],
+    "modifierAttribute": [
+      10002,
+      10003,
+      10004,
+      10005,
+      10007,
+      10009,
+      10010,
+      10014,
+      10018,
+      10019,
+      10020,
+      10021,
+      10022,
+      10023,
+      10025,
+      10026,
+      10027,
+      10030
+    ]
+  },
+  "rooms": [
+    "Assets/Data/Scenes/Battle/map_1.prefab",
+    "Assets/Data/Scenes/Battle/map_10.prefab",
+    "Assets/Data/Scenes/Battle/map_12.prefab",
+    "Assets/Data/Scenes/Battle/map_13.prefab",
+    "Assets/Data/Scenes/Battle/map_14.prefab",
+    "Assets/Data/Scenes/Battle/map_16.prefab",
+    "Assets/Data/Scenes/Battle/map_17.prefab",
+    "Assets/Data/Scenes/Battle/map_18.prefab",
+    "Assets/Data/Scenes/Battle/map_19.prefab",
+    "Assets/Data/Scenes/Battle/map_2.prefab",
+    "Assets/Data/Scenes/Battle/map_20.prefab",
+    "Assets/Data/Scenes/Battle/map_21.prefab",
+    "Assets/Data/Scenes/Battle/map_22.prefab",
+    "Assets/Data/Scenes/Battle/map_23.prefab",
+    "Assets/Data/Scenes/Battle/map_24.prefab",
+    "Assets/Data/Scenes/Battle/map_25.prefab",
+    "Assets/Data/Scenes/Battle/map_26.prefab",
+    "Assets/Data/Scenes/Battle/map_27.prefab",
+    "Assets/Data/Scenes/Battle/map_28.prefab",
+    "Assets/Data/Scenes/Battle/map_30.prefab",
+    "Assets/Data/Scenes/Battle/map_31.prefab",
+    "Assets/Data/Scenes/Battle/map_32.prefab",
+    "Assets/Data/Scenes/Battle/map_34.prefab",
+    "Assets/Data/Scenes/Battle/map_35.prefab",
+    "Assets/Data/Scenes/Battle/map_37.prefab",
+    "Assets/Data/Scenes/Battle/map_38.prefab",
+    "Assets/Data/Scenes/Battle/map_39.prefab",
+    "Assets/Data/Scenes/Battle/map_40.prefab",
+    "Assets/Data/Scenes/Battle/map_41.prefab",
+    "Assets/Data/Scenes/Battle/map_42.prefab",
+    "Assets/Data/Scenes/Battle/map_43.prefab",
+    "Assets/Data/Scenes/Battle/map_44.prefab",
+    "Assets/Data/Scenes/Battle/map_45.prefab",
+    "Assets/Data/Scenes/Battle/map_46.prefab",
+    "Assets/Data/Scenes/Battle/map_47.prefab",
+    "Assets/Data/Scenes/Battle/map_48.prefab",
+    "Assets/Data/Scenes/Battle/map_8.prefab",
+    "Assets/Data/Scenes/FirstBattle/map_0.prefab",
+    "Assets/Data/Scenes/FirstBattle/map_11.prefab",
+    "Assets/Data/Widgets/Arena/ArenaBattleScene.prefab",
+    "Assets/Data/Widgets/Tower/BossBattleScene.prefab"
+  ],
+  "roomPlays": 4305,
+  "resourceKeys": {
+    "audio": 37,
+    "skillIcon": 119,
+    "particle": 143,
+    "buffIcon": 22
+  },
+  "bindings": {
+    "no-trigger-evidence": 8,
+    "room": 151,
+    "missing-dispatch": 22,
+    "config": 141
+  },
+  "verifiedBundles": 146,
+  "audio": {
+    "bark_19": {
+      "encodedSHA256": "b5c587b0f1b15cecb9659d99b0e71284c1954076d7a2044fc7f0cb17862d0a4c"
+    },
+    "bark_16": {
+      "encodedSHA256": "35e4f7137d375054b5803f9ed017fcb605f711cc455de3f5c7561efd7e140a95"
+    },
+    "bark_08": {
+      "encodedSHA256": "c0ebe35f6068850f7f9522a4662276c5398cca8f3f8630bdf02203f92c0f0826"
+    },
+    "hurt or hit": {
+      "encodedSHA256": "67cd7d3eeb0246277cbca83feb7076b321fcdc4c00feee0c5d6f588ecd4628ab"
+    },
+    "bark_07": {
+      "encodedSHA256": "fc382e31afc83e1004646eca36e50c6bb76dea948e7c57008524756362574baf"
+    },
+    "bark_22": {
+      "encodedSHA256": "9ffce9070ce4b8b33d58136d0f9950b6585cce67a41d89503a1ac2e4e0bc27c8"
+    },
+    "bark_11": {
+      "encodedSHA256": "756ab1279cb65540daece00901dea5f08de705e3ee1d385a641fcb4c5eb51477"
+    },
+    "A_Sfx_Bow_ArrowShoot_02": {
+      "encodedSHA256": "4ac213c843aee1fca02f7c48edf5a5a3eadc4cc7f17035f6d141322d8208d587"
+    },
+    "bark_02": {
+      "encodedSHA256": "5220ea1e16f188c58e928b3e72c5a137fce1f4f0ee715bd5d9c22f226c666889"
+    },
+    "bark_21": {
+      "encodedSHA256": "b59eedae13dc6cec5cd811ab4f494790717b55fa84117af9fece0bb40c7fe7b9"
+    },
+    "bark_20": {
+      "encodedSHA256": "a8286a52411483d17f5a94b3816cb3c02b6d5125769b8a44afbc8abf352699d6"
+    },
+    "bark_04": {
+      "encodedSHA256": "3e83674ad27e54a5be479ba592fa3a0ad49b730f2172fa39a65be10d34d2a8cf"
+    },
+    "bark_06": {
+      "encodedSHA256": "43ab76f7d4a455eb79deeff1cc58d01d3aeb7b867196482306265415dbe38467"
+    },
+    "A_Sfx_Bow_ArrowShoot_03": {
+      "encodedSHA256": "71a48fe7b26ac367b430645c1d386a26fe6b55eee9c71bf028272098337bfcf8"
+    },
+    "sfx_heal2": {
+      "encodedSHA256": "25452b9a3f8cdc4b1d39a74ef99751dbbf1614a50dad732372d3ae0762b3480b"
+    },
+    "bark_24": {
+      "encodedSHA256": "346ae97dde9ca70cac8fbece2229dacc3d22764421fa797fa2091a7937f4b563"
+    },
+    "sfx_miss_02": {
+      "encodedSHA256": "cd32bc8a6f2d377d0176ead873dde39a589ce6c63d8d752c7957469bdb25314c",
+      "decodedSHA256": "5beead80638d8fd383b6f64b7f0ed7cafd7c2b25c482b2b45c65ccf889f93fd1",
+      "pcmSHA256": "5beead80638d8fd383b6f64b7f0ed7cafd7c2b25c482b2b45c65ccf889f93fd1",
+      "trailingZeroBytes": 0,
+      "rate": 44100,
+      "channels": 1
+    },
+    "Impact nice": {
+      "encodedSHA256": "94a50b997d600919629844ee730ec739cfdc5a6e13c087031f79b366339784f7"
+    },
+    "bark_12": {
+      "encodedSHA256": "7b74bc2df65c6df4ecd31f6b2724a3083be8f2171f4ec7cac4c052cba6beaa85"
+    },
+    "flee": {
+      "encodedSHA256": "bb1e14f16ff2bdf74d469363f771a7639cf6f77b16c3f0bcf49888ca3e24cec7"
+    },
+    "sfx_miss_03": {
+      "encodedSHA256": "38ccd1980ae444ce68b17d5e7c2f928b7563905506629087a6655daff8f19b07",
+      "decodedSHA256": "150402833b3683081578f810cda94b07c05353d6bf0af6951ac4cf731d27d588",
+      "pcmSHA256": "150402833b3683081578f810cda94b07c05353d6bf0af6951ac4cf731d27d588",
+      "trailingZeroBytes": 0,
+      "rate": 44100,
+      "channels": 1
+    },
+    "bark_09": {
+      "encodedSHA256": "0304f2e6177bd2953298aa5084af91669d0a19e06c03874e04d9aceb7b4c3742"
+    },
+    "A_Sfx_Bow_ArrowShoot_01": {
+      "encodedSHA256": "a4229873ef209c37d4e4d61a3057401d765cea567687ac49db31012d72cad119"
+    },
+    "ld55_roughs_01": {
+      "encodedSHA256": "d5831332c40effa878ccf6d7ecb5d9849f4337588b63904391dfa605dd9406b4"
+    },
+    "shield_block_02": {
+      "encodedSHA256": "255e132337013bd6d8a0cfb40d62362a1934fca4e219744e66ae21a11bbf31b8",
+      "decodedSHA256": "b32b6bd4a5dc399005ca269b1ebf1bec073dde53508d78df706197f8e8cbf472",
+      "pcmSHA256": "b32b6bd4a5dc399005ca269b1ebf1bec073dde53508d78df706197f8e8cbf472",
+      "trailingZeroBytes": 0,
+      "rate": 44100,
+      "channels": 1
+    },
+    "bark_03": {
+      "encodedSHA256": "b85d0ed407f3f2d9d6e1cce1b0c11d36ad66f0488fc73321c8c226bc2e136895"
+    },
+    "shield_block_01": {
+      "encodedSHA256": "2a46a248f30037d81a28da23742a0f03501121f916297c74e9bdfb9614d587f4",
+      "decodedSHA256": "12d2fe8c927df96ecba0ea767b4ac7de7c67bee51763825f23b14a691df5c6e0",
+      "pcmSHA256": "12d2fe8c927df96ecba0ea767b4ac7de7c67bee51763825f23b14a691df5c6e0",
+      "trailingZeroBytes": 0,
+      "rate": 44100,
+      "channels": 1
+    },
+    "bark_13": {
+      "encodedSHA256": "32ea6b7bf79208feec289eea0183b783c3a36433d0c5eabd20d115fe1a958cbf"
+    },
+    "bark_05": {
+      "encodedSHA256": "4b71645c0a46eb59d545f13dea9e6857f4404a839f79571880a78aa140433124"
+    },
+    "A_Sfx_Tree_Impact_01": {
+      "encodedSHA256": "46bd2d7f212179c2b9a0aba6c8980a683ec4abe383abd4af194ecc7990e4cbb6",
+      "decodedSHA256": "12252b9aaa5f6df89e493e4f405aca9c279145386a9365afb3aa1a648b6f7928",
+      "pcmSHA256": "8b8bf59ddc647bf679a92410ae3ac7c24e5097158f9bfe02096782787d3e5fd5",
+      "trailingZeroBytes": 2,
+      "rate": 44100,
+      "channels": 1
+    },
+    "Fireball": {
+      "encodedSHA256": "0da2ca0b45a7ce8cb0f607b33567a4c084ef45235ce401c3545116ab575229cb"
+    },
+    "bark_10": {
+      "encodedSHA256": "08abbc19c193c26131c23782af994bd96cc1d82613136ff5ada6b17ba06dfb22"
+    },
+    "bark_01": {
+      "encodedSHA256": "ce2f6d1ca1198fc33588aa5f70342465c1a6f99d009947348ba39cfee19f5f9d"
+    },
+    "bark_23": {
+      "encodedSHA256": "2f19d26e06c7ced2a25a5987e36ec897316283cb0be07e5e414ab35bf0e433b3"
+    },
+    "sfx_miss_01": {
+      "encodedSHA256": "4a2bb2bb2f9dc7d766568f95a8c69a800665137e122e626639cd68d16f7b3306",
+      "decodedSHA256": "83b5333679fe99800d2ede20410d35d85f70a6c0c1537c27e9cbc3807327f927",
+      "pcmSHA256": "83b5333679fe99800d2ede20410d35d85f70a6c0c1537c27e9cbc3807327f927",
+      "trailingZeroBytes": 0,
+      "rate": 44100,
+      "channels": 1
+    },
+    "criticalHit_1": {
+      "encodedSHA256": "54867a19333ed85f1f78970f1c00dca831af9cc63277d3c625b768b3dff27c45",
+      "decodedSHA256": "a70a57de033b01a1fe8dfcb2cfbcb2e30b87abc1c942d9c58648a0a83a3da220",
+      "pcmSHA256": "a70a57de033b01a1fe8dfcb2cfbcb2e30b87abc1c942d9c58648a0a83a3da220",
+      "trailingZeroBytes": 0,
+      "rate": 44100,
+      "channels": 1
+    },
+    "death": {
+      "encodedSHA256": "ffdd636b607d27b6914e37b72a788a4db0d51e84c33b460b409f303a9f8dd401"
+    }
+  },
+  "audioDispatchGaps": {
+    "DieSound": [
+      "death"
+    ],
+    "FleeSound": [
+      "flee"
+    ],
+    "ClickSound": [
+      "bark_01",
+      "bark_02",
+      "bark_03",
+      "bark_04",
+      "bark_05",
+      "bark_06",
+      "bark_07",
+      "bark_08",
+      "bark_09",
+      "bark_10",
+      "bark_11",
+      "bark_12",
+      "bark_13",
+      "bark_16",
+      "bark_19",
+      "bark_20",
+      "bark_21",
+      "bark_22",
+      "bark_23",
+      "bark_24"
+    ]
+  },
+  "errors": [],
+  "hashes": {
+    "tbhero.json": "37e0dec20ec43b788fc117e5e6d994685743940a63582b6e42b9c9778d5388db",
+    "tbherostarmaptoskilllist.json": "d3ae9544582b1801ebe51cec685680d85ed1aa768c959f70b941a0ea54ff7d90",
+    "tbheroskill.json": "bedda0e44ab59e8e994e98e88073c60159bab320090b2a2eedb51a6c9d330516",
+    "tbheroskilleffect.json": "f7690eab13920cada58f961c74be6f37907c5d63f98665c61490e0ce23070a6c",
+    "tbheroskillbuff.json": "4455bfff5faca828e36ab8126532d6b9577d0572542e534785fe94b5034e64c4",
+    "tbskillplay.json": "04030228038541827c2e0faec5dabb0ec802c5e959e645b8d641f7b6c86b6e38",
+    "tbbuffplay.json": "8d39fa0585e9a4c1f9b6aa48e3de0b8825ad14083f787cfa59022e12592a41e7",
+    "tbbuffshow.json": "2afe3b6d0a90655550b826e3da30bad4884e298c042d4769058e47fead9a30d5",
+    "tbherosound.json": "6355ff8e0ce2aae473011a04474186c41073937b3c4280c0c97eed0f194d377b",
+    "HeroSkillMapConfig.bytes": "1c7b54c332d528b757ccd4d26582fb6a027333e553f16bf7cff40b457f6fc903",
+    "HeroAbilityConfig.bytes": "3d1e2c9a0555b4110198bbbf1b92df4bf89a66531d58780238136beac15c3fa9",
+    "FightModelConfig.bytes": "19fae611311f7a6d2e3fa60b3ed64b72de762b26722d0e8fa99d6f2e164f146a",
+    "FightModelSkillConfig.bytes": "2a122c757094cb0a82ea48e5be31b78de151aeb622912004f4c44db172367b12",
+    "FightPlayConfig.bytes": "d7cc5887cbc04d8fc21cc967bad3c3c8fbeca76f995965f4f0fb968f44f6b5d1",
+    "FightSkillConfig.bytes": "8ebbc9abfe8ccef61a468051288ad3c01f96fc45769c86cd8334d7ba755366c4",
+    "FightSkillEffectConfig.bytes": "774ef006941751e357fb2489c295fad3eaeef13bb15f021882ed3918f9ffe4e5",
+    "FightBuffConfig.bytes": "eb15da8156d2da196a2a65f09afe806f7ad580edc18f9fca6e6469376ffee488",
+    "FightBuffPlayConfig.bytes": "dad369e0afa4bb2097c668a730a06a391e942d38eabeaa2858243ad825e52356",
+    "FightBuffShowConfig.bytes": "b5b6f268347733356b48ab1d406c0045ba59cf00a076eadc53771485f3b2eb3b",
+    "FightProjectileConfig.bytes": "5bae5e0cdc3dac2923cd4e010bd5f5db0005b5bcfea4d047468981aad43ef678",
+    "propHero.xlsx": "6daebe09a8d25353d6a6b337e8abb6652d8b45be1df84bdb1b29fc2f97e3d2bc",
+    "propFight.xlsx": "f2b2096e77ea44bc821fe20667a404508adeb800b2484d71b32937f721a53998"
+  }
+}

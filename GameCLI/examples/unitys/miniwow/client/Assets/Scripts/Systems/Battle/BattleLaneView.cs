@@ -1203,6 +1203,9 @@ public sealed class BattleLaneView : MonoBehaviour
     private void Apply(FightTarget change, FightEffect impact)
     {
         var victim = actors[change.instanceId];
+        bool heroTarget = alliedActors.ContainsKey(change.instanceId) || (arena && !arena.tower);
+        if (heroTarget && change.flee == true && change.health > 0 && impact.revival == null)
+            effects.PlayHeroExit(modelKeys[change.instanceId], true);
         if (!impact.kind.HasValue || impact.kind == FightEffectKind.Damage)
             effects.PlayReaction(change);
         if (change.missed == true && change.blocked != true && !change.evaded)
@@ -1227,6 +1230,10 @@ public sealed class BattleLaneView : MonoBehaviour
         int number = change.delta + (!impact.kind.HasValue || impact.kind == FightEffectKind.Damage
             ? Mathf.Min(0, change.shieldDelta ?? 0) : 0);
         bool died = change.health == 0 && deadInstances.Add(change.instanceId);
+        if (heroTarget && died && !playing.effects.Skip(nextDamage + 1)
+            .Any(effect => effect.revival?.instanceId == change.instanceId))
+            effects.PlayHeroExit(modelKeys[change.instanceId], false);
+
         if (campaign && died && !allied)
             campaign.RecordKill();
 

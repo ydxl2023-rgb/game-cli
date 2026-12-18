@@ -126,6 +126,18 @@ public sealed class BattleLaneEffects : MonoBehaviour
     [SerializeField]
     private AudioClip[] criticalSounds;
 
+    /// <summary>Hero model identities whose original profiles supply both exit sounds.</summary>
+    [SerializeField]
+    private int[] voicedHeroIds;
+
+    /// <summary>Original shared death response.</summary>
+    [SerializeField]
+    private AudioClip[] heroDeathSounds;
+
+    /// <summary>Original shared escape response.</summary>
+    [SerializeField]
+    private AudioClip[] heroFleeSounds;
+
     /// <summary>Common gain verified against every installed reaction profile at authoring time.</summary>
     [SerializeField]
     private float reactionVolume;
@@ -297,6 +309,18 @@ public sealed class BattleLaneEffects : MonoBehaviour
         battleAudio.PlayOneShot(soundClips[index], volume);
 
         return true;
+    }
+
+    /// <summary>Plays the configured response only for heroes with a nonempty original profile.</summary>
+    /// <param name="modelId">Frozen hero configuration identity.</param>
+    /// <param name="flee">Whether the report explicitly records an escape instead of death.</param>
+    public void PlayHeroExit(int modelId, bool flee)
+    {
+        if (voicedHeroIds == null || System.Array.IndexOf(voicedHeroIds, modelId) < 0)
+            return;
+
+        var clips = flee ? heroFleeSounds : heroDeathSounds;
+        battleAudio.PlayOneShot(clips[Random.Range(0, clips.Length)], reactionVolume);
     }
 
     /// <summary>Play one response at the damage boundary in the original hit-result priority order.</summary>

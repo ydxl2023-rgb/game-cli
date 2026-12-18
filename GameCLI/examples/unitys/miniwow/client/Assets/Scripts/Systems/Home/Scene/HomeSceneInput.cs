@@ -5,6 +5,25 @@ using System.Collections.Generic;
 /// <summary>Owns one captured Home pointer and translates it into existing runtime intentions.</summary>
 public sealed class HomeSceneInput : MonoBehaviour
 {
+    /// <summary>One actual world renderer and its original ordered click profile.</summary>
+    [System.Serializable]
+    private sealed class HeroVoice
+    {
+        /// <summary>Spine renderer hidden when the actor leaves the town.</summary>
+        public MeshRenderer visual;
+
+        /// <summary>Original ClickSound choices for this actor.</summary>
+        public AudioClip[] clips;
+    }
+
+    /// <summary>World actors only, independent of recruitment display portraits.</summary>
+    [SerializeField]
+    private HeroVoice[] heroVoices;
+
+    /// <summary>Scene-owned non-spatial click source.</summary>
+    [SerializeField]
+    private AudioSource heroAudio;
+
     /// <summary>Fixed-position joystick presentation.</summary>
     [SerializeField]
     private ActorJoystick joystick;
@@ -118,6 +137,8 @@ public sealed class HomeSceneInput : MonoBehaviour
     public void Release()
     {
         SetInputEnabled(false);
+        if (heroAudio)
+            heroAudio.Stop();
         owner = null;
         playerConfig = null;
     }
@@ -210,6 +231,28 @@ public sealed class HomeSceneInput : MonoBehaviour
 
         if (hitBuilding)
             return owner.VisitBuilding(buildingId);
+
+        if (heroAudio && heroVoices != null)
+        {
+            HeroVoice selected = null;
+            float nearest = sceneCamera.farClipPlane;
+            foreach (var voice in heroVoices)
+            {
+                var visual = voice.visual;
+                if (!visual || !visual.enabled || !visual.gameObject.activeInHierarchy
+                    || !visual.bounds.IntersectRay(ray, out float distance) || distance >= nearest)
+                    continue;
+
+                nearest = distance;
+                selected = voice;
+            }
+            if (selected != null && selected.clips.Length > 0)
+            {
+                heroAudio.PlayOneShot(selected.clips[Random.Range(0, selected.clips.Length)], 0.5f);
+
+                return true;
+            }
+        }
 
         return false;
     }

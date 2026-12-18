@@ -175,6 +175,9 @@ public sealed class ExploreEventDetailView : MonoBehaviour
     /// <summary>Selected actual hero's source renderer.</summary>
     private SkeletonGraphic hero;
 
+    /// <summary>Approved custom cycle owned only by the current explorer view.</summary>
+    private Spine.Animation miningCycle;
+
     /// <summary>Current original gathering or monster renderer.</summary>
     private SkeletonGraphic eventModel;
 
@@ -545,6 +548,14 @@ public sealed class ExploreEventDetailView : MonoBehaviour
                 break;
             case ExploreDetailMotion.Mining:
                 animation = ExploreEventAnimationNames.mining;
+                if (current.heroId == 158 && hero.Skeleton.Data.FindAnimation(animation) == null)
+                {
+                    if (miningCycle == null)
+                        miningCycle = ExploreMiningAnimation.Create(hero.Skeleton.Data);
+                    hero.AnimationState.SetAnimation(0, miningCycle, true);
+
+                    return;
+                }
                 break;
             case ExploreDetailMotion.FishingCast:
                 animation = ExploreEventAnimationNames.fishingStart;
@@ -639,6 +650,7 @@ public sealed class ExploreEventDetailView : MonoBehaviour
             Destroy(retiredFeedback);
 
         current = null;
+        miningCycle = null;
         hero = null;
         eventModel = null;
         battleSmoke = null;

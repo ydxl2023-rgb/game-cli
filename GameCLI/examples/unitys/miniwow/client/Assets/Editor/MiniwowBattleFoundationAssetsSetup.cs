@@ -1374,8 +1374,17 @@ public static partial class MiniwowBattleFoundationAssetsSetup
     private static JObject InstallReactionAudio(bool dryRun)
     {
         MiniwowAndroidBuildSetup.RequireIdentity();
+
+        return BindRoomAudio(dryRun, JObject.Parse(File.ReadAllText("Library/GameCLI/MW073/reactions.json")));
+    }
+
+    /// <summary>Updates only the named sound groups on existing room audio owners.</summary>
+    /// <param name="dryRun">Whether to discard all edits.</param>
+    /// <param name="plan">Verified clip groups and room asset paths.</param>
+    /// <returns>Room changes by asset path.</returns>
+    internal static JObject BindRoomAudio(bool dryRun, JObject plan)
+    {
         const string folder = "Assets/Data/Widgets/Battle/Sounds/";
-        var plan = JObject.Parse(File.ReadAllText("Library/GameCLI/MW073/reactions.json"));
         var groups = ((JObject)plan["groups"]).Properties().ToDictionary(group => group.Name,
             group => group.Value.Values<string>().Select(key => Required<AudioClip>(folder + key + ".wav")).ToArray());
         var report = new JObject();
@@ -1394,6 +1403,14 @@ public static partial class MiniwowBattleFoundationAssetsSetup
                     clips.arraySize = group.Value.Length;
                     for (int i = 0; i < group.Value.Length; i++)
                         clips.GetArrayElementAtIndex(i).objectReferenceValue = group.Value[i];
+                }
+                if (plan["actors"] != null)
+                {
+                    var ids = plan["actors"].Where(row => (bool)row["combat"]).Select(row => (int)row["hero"]).ToArray();
+                    var voices = effects.FindProperty("voicedHeroIds");
+                    voices.arraySize = ids.Length;
+                    for (int i = 0; i < ids.Length; i++)
+                        voices.GetArrayElementAtIndex(i).intValue = ids[i];
                 }
                 effects.FindProperty("reactionVolume").floatValue = (float)plan["volume"];
                 bool changed = effects.hasModifiedProperties;

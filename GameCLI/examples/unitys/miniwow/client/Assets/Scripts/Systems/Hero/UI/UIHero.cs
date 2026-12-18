@@ -437,6 +437,12 @@ public sealed class UIHero : UIWidget<VMHero>
         if (!vm)
             return false;
 
+        // Request detail art with the roster so a page turn can bind it alongside the live skeleton.
+        var resources = UIResourceManager.GetSingleton();
+        var icons = heroAbilityConfig.Values.Select(skill => skill.Icon);
+        foreach (string path in backgrounds.Concat(qualities).Concat(trades).Concat(icons).Distinct())
+            resources.LoadAsync<Sprite>(path, null);
+
         vm.CloseClick = Send<ReqHeroClose>;
         vm.DeployClick = Send<ReqHeroDeploy>;
         vm.PetClick = button => ShowFeedback(CommonText.Get(TEXT_HERO_PAGE_UNAVAILABLE));

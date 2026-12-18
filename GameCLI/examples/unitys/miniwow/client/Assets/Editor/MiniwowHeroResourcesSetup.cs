@@ -205,6 +205,114 @@ public static class MiniwowHeroResourcesSetup
         }.ToString();
     }
 
+    /// <summary>Imports original hero voices and binds the active town and lane owners.</summary>
+    /// <param name="preview">Inspect the plan without changing assets or scenes.</param>
+    /// <returns>Verified scene binding count and room changes.</returns>
+    private static string BindVoices(bool preview)
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        const string sourceFolder = "Library/GameCLI/HeroRollout/";
+        const string folder = "Assets/Data/Widgets/Battle/Sounds/";
+        var plan = JObject.Parse(File.ReadAllText(sourceFolder + "voices.json"));
+        var files = (JObject)plan["files"];
+        var rows = (JArray)plan["actors"];
+        string path = (string)plan["town"];
+        if (path != (string)JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/SceneConfig.bytes"))
+            ["data"]["10002"]["Path"] || files.Count != 22 || rows.Count != 57 || plan["rooms"].Count() != 41)
+            throw new InvalidDataException(path);
+
+        bool installed = true;
+        foreach (var file in files.Properties())
+        {
+            string name = file.Name + ".wav";
+            Verify(sourceFolder + "voices/" + name, (string)file.Value);
+            if (File.Exists(folder + name))
+                Verify(folder + name, (string)file.Value);
+            else
+                installed = false;
+        }
+
+        var scene = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path);
+        bool opened = !scene.IsValid() || !scene.isLoaded;
+        if (!opened && scene.isDirty)
+            throw new InvalidOperationException("Preserve unsaved town edits before binding voices.");
+
+        if (opened)
+            scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
+        try
+        {
+            var home = scene.GetRootGameObjects().SelectMany(item => item.GetComponentsInChildren<HomeScene>(true))
+                .Single();
+            var data = new SerializedObject(home);
+            var input = (HomeSceneInput)data.FindProperty("sceneInput").objectReferenceValue;
+            var fields = new SerializedObject(input);
+            var actors = data.FindProperty("actors");
+            var renderers = rows.Select(row =>
+            {
+                var binding = Enumerable.Range(0, actors.arraySize).Select(i => actors.GetArrayElementAtIndex(i))
+                    .Single(item => item.FindPropertyRelative("actorId").intValue == (int)row["actor"]);
+                var shape = new SerializedObject(binding.FindPropertyRelative("shape").objectReferenceValue);
+                var view = (SkeletonAnimation)shape.FindProperty("animationView").objectReferenceValue;
+
+                return view.GetComponent<MeshRenderer>();
+            }).ToArray();
+            if (renderers.Any(item => !item) || renderers.Distinct().Count() != rows.Count)
+                throw new InvalidDataException("Invalid hero renderers.");
+
+            var result = new JObject { ["actors"] = rows.Count, ["files"] = files.Count, ["installed"] = installed };
+            if (!installed && preview)
+                return result.ToString();
+
+            foreach (var file in files.Properties())
+            {
+                string name = file.Name + ".wav";
+                if (!File.Exists(folder + name))
+                {
+                    File.Copy(sourceFolder + "voices/" + name, folder + name);
+                    AssetDatabase.ImportAsset(folder + name, ImportAssetOptions.ForceSynchronousImport);
+                }
+            }
+            var clips = files.Properties().ToDictionary(file => file.Name,
+                file => AssetDatabase.LoadAssetAtPath<AudioClip>(folder + file.Name + ".wav"));
+            if (clips.Values.Any(clip => !clip || clip.samples <= 0))
+                throw new InvalidDataException("Invalid voice import.");
+
+            var audio = fields.FindProperty("heroAudio");
+            if (!audio.objectReferenceValue && !preview)
+            {
+                var speaker = input.gameObject.AddComponent<AudioSource>();
+                speaker.playOnAwake = false;
+                speaker.spatialBlend = 0;
+                audio.objectReferenceValue = speaker;
+            }
+            var voices = fields.FindProperty("heroVoices");
+            voices.arraySize = rows.Count;
+            for (int i = 0; i < rows.Count; i++)
+            {
+                var voice = voices.GetArrayElementAtIndex(i);
+                voice.FindPropertyRelative("visual").objectReferenceValue = renderers[i];
+                var choices = voice.FindPropertyRelative("clips");
+                var names = rows[i]["clips"].Values<string>().ToArray();
+                choices.arraySize = names.Length;
+                for (int j = 0; j < names.Length; j++)
+                    choices.GetArrayElementAtIndex(j).objectReferenceValue = clips[names[j]];
+            }
+
+            result["townChanged"] = fields.hasModifiedProperties || !audio.objectReferenceValue;
+            if (!preview && fields.ApplyModifiedPropertiesWithoutUndo() && !EditorSceneManager.SaveScene(scene))
+                throw new IOException(path);
+
+            result["rooms"] = MiniwowBattleFoundationAssetsSetup.BindRoomAudio(preview, plan);
+
+            return result.ToString();
+        }
+        finally
+        {
+            if (opened)
+                EditorSceneManager.CloseScene(scene, true);
+        }
+    }
+
     /// <summary>Dispatches one explicit preview or apply operation.</summary>
     private static void Poll()
     {
@@ -216,6 +324,20 @@ public static class MiniwowHeroResourcesSetup
         File.Delete(request);
         try
         {
+            if (operation == "preview-voices" || operation == "apply-voices")
+            {
+                File.WriteAllText(response, BindVoices(operation == "preview-voices"));
+
+                return;
+            }
+
+            if (operation == "preview-arena" || operation == "apply-arena")
+            {
+                File.WriteAllText(response, BindArena(operation == "preview-arena"));
+
+                return;
+            }
+
             if (operation == "preview-roster" || operation == "apply-roster")
             {
                 File.WriteAllText(response, Build(operation == "preview-roster",
@@ -293,6 +415,152 @@ public static class MiniwowHeroResourcesSetup
             AssetDatabase.LoadAssetAtPath<GameObject>(path).GetComponent<BattleLaneView>()).ToArray();
 
         return new JObject { ["ok"] = true, ["consumerBindings"] = ReadConsumerBindings(input, rooms) }.ToString();
+    }
+
+    /// <summary>Extend formation and replay with the same verified references used by regular battles.</summary>
+    /// <param name="preview">Validate the temporary prefab contents without saving.</param>
+    /// <returns>Per-hero asset and animation readback.</returns>
+    private static string BindArena(bool preview)
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        const string path = "Assets/Data/Widgets/Arena/UIArena.prefab";
+        var fight = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Data/Widgets/Battle/UIFight.prefab");
+        var sourceData = new SerializedObject(fight.GetComponent<UIFight>());
+        var ids = sourceData.FindProperty("heroIds");
+        var models = sourceData.FindProperty("heroes");
+        var roster = JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/HeroResourceConfig.bytes"))["data"];
+        var ready = roster.Children<JProperty>().Where(row => (bool)row.Value["BattleReady"])
+            .Select(row => (int)row.Value["ID"]).ToHashSet();
+        var rows = new JArray();
+        var root = PrefabUtility.LoadPrefabContents(path);
+        try
+        {
+            var page = new SerializedObject(root.GetComponent<UIArena>());
+            var replay = new SerializedObject(root.GetComponentsInChildren<ArenaBattlePlayback>(true).Single());
+            for (int i = 0; i < ids.arraySize; i++)
+            {
+                int id = ids.GetArrayElementAtIndex(i).intValue;
+                var asset = (SkeletonDataAsset)models.GetArrayElementAtIndex(i).objectReferenceValue;
+                if (!asset || !ready.Remove(id))
+                    throw new InvalidDataException("Unexpected battle model " + id);
+
+                int slot = Key(page, "modelIds", new[] { "models" }, id);
+                int actor = Key(replay, "heroIds", new[] { "heroes" }, id);
+                page.FindProperty("models").GetArrayElementAtIndex(slot).objectReferenceValue = asset;
+                replay.FindProperty("heroes").GetArrayElementAtIndex(actor).objectReferenceValue = asset;
+                rows.Add(InspectActor(id, asset));
+            }
+
+            if (ready.Count != 0 || page.FindProperty("modelIds").arraySize != ids.arraySize
+                || replay.FindProperty("heroIds").arraySize != ids.arraySize)
+                throw new InvalidDataException("Arena and battle identities differ.");
+
+            page.ApplyModifiedPropertiesWithoutUndo();
+            replay.ApplyModifiedPropertiesWithoutUndo();
+            BindArenaEffects(preview);
+            if (!preview && !PrefabUtility.SaveAsPrefabAsset(root, path))
+                throw new IOException(path);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+
+        return rows.ToString();
+    }
+
+    /// <summary>Fill missing hero timelines from the shared duel catalog, retaining arena-only effects.</summary>
+    /// <param name="preview">Leave the room asset unchanged during validation.</param>
+    private static void BindArenaEffects(bool preview)
+    {
+        const string path = "Assets/Data/Widgets/Arena/ArenaBattleScene.prefab";
+        var tower = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Data/Widgets/Tower/BossBattleScene.prefab");
+        var donor = new SerializedObject(tower.GetComponent<BattleLaneEffects>());
+        var keys = donor.FindProperty("sourceEffectKeys");
+        var plays = JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/FightPlayConfig.bytes"))["data"];
+        string[] fields = { "sourceCastEffects", "sourceHitEffects", "sourceProjectileEffects" };
+        var root = PrefabUtility.LoadPrefabContents(path);
+        try
+        {
+            var target = new SerializedObject(root.GetComponent<BattleLaneEffects>());
+            var installed = target.FindProperty("sourceEffectKeys");
+            for (int i = 0; i < keys.arraySize; i++)
+            {
+                int id = keys.GetArrayElementAtIndex(i).intValue;
+                if (Enumerable.Range(0, installed.arraySize).Any(n => installed.GetArrayElementAtIndex(n).intValue == id))
+                    continue;
+
+                int slot = Key(target, "sourceEffectKeys", fields, id);
+                foreach (string field in fields)
+                {
+                    var asset = donor.FindProperty(field).GetArrayElementAtIndex(i).objectReferenceValue;
+                    target.FindProperty(field).GetArrayElementAtIndex(slot).objectReferenceValue = asset;
+                }
+
+                foreach (string name in plays[id.ToString()]["CastParticleKeys"].Values<string>())
+                {
+                    int index = StringKey(target, "sourceParticleKeys", "sourceParticlePrefabs", name);
+                    target.FindProperty("sourceParticlePrefabs").GetArrayElementAtIndex(index).objectReferenceValue =
+                        Effect(name);
+                }
+            }
+
+            target.ApplyModifiedPropertiesWithoutUndo();
+            if (!preview && !PrefabUtility.SaveAsPrefabAsset(root, path))
+                throw new IOException(path);
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+    }
+
+    /// <summary>Exercise the Spine runtime without entering a player session or changing shared assets.</summary>
+    /// <param name="id">Battle hero identity.</param>
+    /// <param name="asset">Installed battle skeleton.</param>
+    /// <returns>Native paths, applied animations and emitted events.</returns>
+    private static JObject InspectActor(int id, SkeletonDataAsset asset)
+    {
+        var data = asset.GetSkeletonData(false);
+        var skeleton = new Skeleton(data);
+        var state = new Spine.AnimationState(asset.GetAnimationStateData());
+        var actions = new JArray();
+        var events = new JArray();
+        state.Event += (track, value) => events.Add(new JArray(track.Animation.Name, value.Data.Name, value.Time));
+        foreach (var atlas in asset.atlasAssets)
+        {
+            foreach (var material in atlas.Materials)
+            {
+                if (!material || !material.mainTexture || !material.shader || !material.shader.isSupported
+                    || material.shader.name == "Hidden/InternalErrorShader")
+                    throw new InvalidDataException("Invalid hero material " + id);
+            }
+        }
+
+        foreach (var animation in data.Animations)
+        {
+            skeleton.SetToSetupPose();
+            state.SetAnimation(0, animation, false);
+            state.Apply(skeleton);
+            for (int frame = 0; frame < 4; frame++)
+            {
+                state.Update(animation.Duration / 4);
+                state.Apply(skeleton);
+                skeleton.UpdateWorldTransform(Skeleton.Physics.None);
+            }
+
+            actions.Add(animation.Name);
+            state.ClearTracks();
+        }
+
+        return new JObject
+        {
+            ["id"] = id,
+            ["asset"] = AssetDatabase.GetAssetPath(asset),
+            ["actions"] = actions,
+            ["events"] = events,
+            ["cleared"] = state.GetCurrent(0) == null
+        };
     }
 
     /// <summary>Adds the reviewed hero skeletons without rebuilding the page or replacing existing identities.</summary>

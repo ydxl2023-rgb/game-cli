@@ -1,0 +1,790 @@
+{
+  "bundleSHA256": "d2337af7656be5b17fe500b6b35b94aba0cfcca597a86dfe7eb138ce292781ea",
+  "guid": {
+    "bark_19": "771abcb35063aa641b028e6a088aaa76",
+    "bark_16": "db34b9f81605a6f45adcec3edab4e5c8",
+    "bark_08": "ab4baaf0d565e214c8058b4186a6b58d",
+    "bark_07": "d41f876ac913d0f4fb0d30128be1e7c7",
+    "bark_22": "7ed15934148ce264aa3656c802560c71",
+    "bark_11": "5a4eb81f59d73bd4486e10cb690b74e6",
+    "bark_02": "dd29c97d42c164542911877e786c7c53",
+    "bark_21": "08dbd35e161a83a49a23de468a93108d",
+    "bark_20": "704968504393c1146a010af8fb365b1e",
+    "bark_04": "e0bca3ba261f04d499280fb3d4a5e1ea",
+    "bark_06": "b477ac6c258cc1d47a8cb34cf9926564",
+    "bark_24": "4be4e6fc55612f6488bb64fa2834c4a6",
+    "bark_12": "35a145f0459d32343a6a7a28adc9ceb4",
+    "flee": "ac4a160c248eec64b9a51bdd54d5fdac",
+    "bark_09": "d874fd17516564a459d2e094c5570d4d",
+    "bark_03": "93d38ca7753d4ff4cbeb78315b0a520a",
+    "bark_13": "4c32cb8964d7e684f8cb995b5798f58e",
+    "bark_05": "226f0186eec560f48b0d48dc2cee12c0",
+    "bark_10": "97e58d6ec84a2d14b9d9d1f1423bf03a",
+    "bark_01": "eb5017ff45b363c43bc796aff60c7b29",
+    "bark_23": "c2549451b99ce8b4e9c6d2f67ec8028a",
+    "death": "c334712787d847640b7ab2fe01d9386e"
+  },
+  "rooms": [
+    "Assets/Data/Scenes/Battle/map_1.prefab",
+    "Assets/Data/Scenes/Battle/map_10.prefab",
+    "Assets/Data/Scenes/Battle/map_12.prefab",
+    "Assets/Data/Scenes/Battle/map_13.prefab",
+    "Assets/Data/Scenes/Battle/map_14.prefab",
+    "Assets/Data/Scenes/Battle/map_16.prefab",
+    "Assets/Data/Scenes/Battle/map_17.prefab",
+    "Assets/Data/Scenes/Battle/map_18.prefab",
+    "Assets/Data/Scenes/Battle/map_19.prefab",
+    "Assets/Data/Scenes/Battle/map_2.prefab",
+    "Assets/Data/Scenes/Battle/map_20.prefab",
+    "Assets/Data/Scenes/Battle/map_21.prefab",
+    "Assets/Data/Scenes/Battle/map_22.prefab",
+    "Assets/Data/Scenes/Battle/map_23.prefab",
+    "Assets/Data/Scenes/Battle/map_24.prefab",
+    "Assets/Data/Scenes/Battle/map_25.prefab",
+    "Assets/Data/Scenes/Battle/map_26.prefab",
+    "Assets/Data/Scenes/Battle/map_27.prefab",
+    "Assets/Data/Scenes/Battle/map_28.prefab",
+    "Assets/Data/Scenes/Battle/map_30.prefab",
+    "Assets/Data/Scenes/Battle/map_31.prefab",
+    "Assets/Data/Scenes/Battle/map_32.prefab",
+    "Assets/Data/Scenes/Battle/map_34.prefab",
+    "Assets/Data/Scenes/Battle/map_35.prefab",
+    "Assets/Data/Scenes/Battle/map_37.prefab",
+    "Assets/Data/Scenes/Battle/map_38.prefab",
+    "Assets/Data/Scenes/Battle/map_39.prefab",
+    "Assets/Data/Scenes/Battle/map_40.prefab",
+    "Assets/Data/Scenes/Battle/map_41.prefab",
+    "Assets/Data/Scenes/Battle/map_42.prefab",
+    "Assets/Data/Scenes/Battle/map_43.prefab",
+    "Assets/Data/Scenes/Battle/map_44.prefab",
+    "Assets/Data/Scenes/Battle/map_45.prefab",
+    "Assets/Data/Scenes/Battle/map_46.prefab",
+    "Assets/Data/Scenes/Battle/map_47.prefab",
+    "Assets/Data/Scenes/Battle/map_48.prefab",
+    "Assets/Data/Scenes/Battle/map_8.prefab",
+    "Assets/Data/Scenes/FirstBattle/map_0.prefab",
+    "Assets/Data/Scenes/FirstBattle/map_11.prefab",
+    "Assets/Data/Widgets/Arena/ArenaBattleScene.prefab",
+    "Assets/Data/Widgets/Tower/BossBattleScene.prefab"
+  ],
+  "volume": 0.5,
+  "groups": {
+    "heroDeathSounds": [
+      "death"
+    ],
+    "heroFleeSounds": [
+      "flee"
+    ]
+  },
+  "actors": [
+    {
+      "hero": 125,
+      "actor": 1,
+      "profile": 2,
+      "combat": true,
+      "clips": [
+        "bark_19",
+        "bark_20",
+        "bark_11",
+        "bark_16"
+      ]
+    },
+    {
+      "hero": 126,
+      "actor": 20,
+      "profile": 2,
+      "combat": true,
+      "clips": [
+        "bark_19",
+        "bark_20",
+        "bark_11",
+        "bark_16"
+      ]
+    },
+    {
+      "hero": 127,
+      "actor": 9,
+      "profile": 2,
+      "combat": true,
+      "clips": [
+        "bark_19",
+        "bark_20",
+        "bark_11",
+        "bark_16"
+      ]
+    },
+    {
+      "hero": 128,
+      "actor": 21,
+      "profile": 2,
+      "combat": true,
+      "clips": [
+        "bark_19",
+        "bark_20",
+        "bark_11",
+        "bark_16"
+      ]
+    },
+    {
+      "hero": 129,
+      "actor": 6,
+      "profile": 6,
+      "combat": true,
+      "clips": [
+        "bark_05",
+        "bark_06",
+        "bark_07",
+        "bark_08"
+      ]
+    },
+    {
+      "hero": 130,
+      "actor": 22,
+      "profile": 6,
+      "combat": true,
+      "clips": [
+        "bark_05",
+        "bark_06",
+        "bark_07",
+        "bark_08"
+      ]
+    },
+    {
+      "hero": 131,
+      "actor": 23,
+      "profile": 6,
+      "combat": true,
+      "clips": [
+        "bark_05",
+        "bark_06",
+        "bark_07",
+        "bark_08"
+      ]
+    },
+    {
+      "hero": 132,
+      "actor": 19,
+      "profile": 6,
+      "combat": true,
+      "clips": [
+        "bark_05",
+        "bark_06",
+        "bark_07",
+        "bark_08"
+      ]
+    },
+    {
+      "hero": 133,
+      "actor": 7,
+      "profile": 5,
+      "combat": true,
+      "clips": [
+        "bark_21",
+        "bark_22",
+        "bark_23",
+        "bark_24"
+      ]
+    },
+    {
+      "hero": 134,
+      "actor": 24,
+      "profile": 5,
+      "combat": true,
+      "clips": [
+        "bark_21",
+        "bark_22",
+        "bark_23",
+        "bark_24"
+      ]
+    },
+    {
+      "hero": 135,
+      "actor": 18,
+      "profile": 5,
+      "combat": true,
+      "clips": [
+        "bark_21",
+        "bark_22",
+        "bark_23",
+        "bark_24"
+      ]
+    },
+    {
+      "hero": 136,
+      "actor": 25,
+      "profile": 5,
+      "combat": true,
+      "clips": [
+        "bark_21",
+        "bark_22",
+        "bark_23",
+        "bark_24"
+      ]
+    },
+    {
+      "hero": 137,
+      "actor": 14,
+      "profile": 4,
+      "combat": false,
+      "clips": [
+        "bark_01",
+        "bark_02",
+        "bark_03",
+        "bark_04"
+      ]
+    },
+    {
+      "hero": 138,
+      "actor": 12,
+      "profile": 4,
+      "combat": false,
+      "clips": [
+        "bark_01",
+        "bark_02",
+        "bark_03",
+        "bark_04"
+      ]
+    },
+    {
+      "hero": 139,
+      "actor": 10,
+      "profile": 4,
+      "combat": false,
+      "clips": [
+        "bark_01",
+        "bark_02",
+        "bark_03",
+        "bark_04"
+      ]
+    },
+    {
+      "hero": 140,
+      "actor": 26,
+      "profile": 4,
+      "combat": false,
+      "clips": [
+        "bark_01",
+        "bark_02",
+        "bark_03",
+        "bark_04"
+      ]
+    },
+    {
+      "hero": 141,
+      "actor": 15,
+      "profile": 3,
+      "combat": true,
+      "clips": [
+        "bark_09",
+        "bark_10",
+        "bark_12",
+        "bark_13"
+      ]
+    },
+    {
+      "hero": 142,
+      "actor": 27,
+      "profile": 3,
+      "combat": true,
+      "clips": [
+        "bark_09",
+        "bark_10",
+        "bark_12",
+        "bark_13"
+      ]
+    },
+    {
+      "hero": 143,
+      "actor": 11,
+      "profile": 3,
+      "combat": true,
+      "clips": [
+        "bark_09",
+        "bark_10",
+        "bark_12",
+        "bark_13"
+      ]
+    },
+    {
+      "hero": 144,
+      "actor": 28,
+      "profile": 3,
+      "combat": true,
+      "clips": [
+        "bark_09",
+        "bark_10",
+        "bark_12",
+        "bark_13"
+      ]
+    },
+    {
+      "hero": 145,
+      "actor": 13,
+      "profile": 2,
+      "combat": true,
+      "clips": [
+        "bark_19",
+        "bark_20",
+        "bark_11",
+        "bark_16"
+      ]
+    },
+    {
+      "hero": 146,
+      "actor": 29,
+      "profile": 4,
+      "combat": false,
+      "clips": [
+        "bark_01",
+        "bark_02",
+        "bark_03",
+        "bark_04"
+      ]
+    },
+    {
+      "hero": 147,
+      "actor": 30,
+      "profile": 5,
+      "combat": true,
+      "clips": [
+        "bark_21",
+        "bark_22",
+        "bark_23",
+        "bark_24"
+      ]
+    },
+    {
+      "hero": 148,
+      "actor": 31,
+      "profile": 3,
+      "combat": true,
+      "clips": [
+        "bark_09",
+        "bark_10",
+        "bark_12",
+        "bark_13"
+      ]
+    },
+    {
+      "hero": 149,
+      "actor": 32,
+      "profile": 5,
+      "combat": true,
+      "clips": [
+        "bark_21",
+        "bark_22",
+        "bark_23",
+        "bark_24"
+      ]
+    },
+    {
+      "hero": 150,
+      "actor": 33,
+      "profile": 3,
+      "combat": true,
+      "clips": [
+        "bark_09",
+        "bark_10",
+        "bark_12",
+        "bark_13"
+      ]
+    },
+    {
+      "hero": 151,
+      "actor": 34,
+      "profile": 2,
+      "combat": true,
+      "clips": [
+        "bark_19",
+        "bark_20",
+        "bark_11",
+        "bark_16"
+      ]
+    },
+    {
+      "hero": 152,
+      "actor": 16,
+      "profile": 6,
+      "combat": true,
+      "clips": [
+        "bark_05",
+        "bark_06",
+        "bark_07",
+        "bark_08"
+      ]
+    },
+    {
+      "hero": 153,
+      "actor": 17,
+      "profile": 4,
+      "combat": false,
+      "clips": [
+        "bark_01",
+        "bark_02",
+        "bark_03",
+        "bark_04"
+      ]
+    },
+    {
+      "hero": 154,
+      "actor": 35,
+      "profile": 4,
+      "combat": false,
+      "clips": [
+        "bark_01",
+        "bark_02",
+        "bark_03",
+        "bark_04"
+      ]
+    },
+    {
+      "hero": 155,
+      "actor": 36,
+      "profile": 5,
+      "combat": true,
+      "clips": [
+        "bark_21",
+        "bark_22",
+        "bark_23",
+        "bark_24"
+      ]
+    },
+    {
+      "hero": 156,
+      "actor": 37,
+      "profile": 3,
+      "combat": true,
+      "clips": [
+        "bark_09",
+        "bark_10",
+        "bark_12",
+        "bark_13"
+      ]
+    },
+    {
+      "hero": 157,
+      "actor": 38,
+      "profile": 2,
+      "combat": true,
+      "clips": [
+        "bark_19",
+        "bark_20",
+        "bark_11",
+        "bark_16"
+      ]
+    },
+    {
+      "hero": 158,
+      "actor": 39,
+      "profile": 6,
+      "combat": true,
+      "clips": [
+        "bark_05",
+        "bark_06",
+        "bark_07",
+        "bark_08"
+      ]
+    },
+    {
+      "hero": 159,
+      "actor": 40,
+      "profile": 6,
+      "combat": true,
+      "clips": [
+        "bark_05",
+        "bark_06",
+        "bark_07",
+        "bark_08"
+      ]
+    },
+    {
+      "hero": 160,
+      "actor": 41,
+      "profile": 6,
+      "combat": true,
+      "clips": [
+        "bark_05",
+        "bark_06",
+        "bark_07",
+        "bark_08"
+      ]
+    },
+    {
+      "hero": 161,
+      "actor": 42,
+      "profile": 6,
+      "combat": true,
+      "clips": [
+        "bark_05",
+        "bark_06",
+        "bark_07",
+        "bark_08"
+      ]
+    },
+    {
+      "hero": 162,
+      "actor": 43,
+      "profile": 6,
+      "combat": true,
+      "clips": [
+        "bark_05",
+        "bark_06",
+        "bark_07",
+        "bark_08"
+      ]
+    },
+    {
+      "hero": 163,
+      "actor": 44,
+      "profile": 6,
+      "combat": true,
+      "clips": [
+        "bark_05",
+        "bark_06",
+        "bark_07",
+        "bark_08"
+      ]
+    },
+    {
+      "hero": 164,
+      "actor": 45,
+      "profile": 6,
+      "combat": true,
+      "clips": [
+        "bark_05",
+        "bark_06",
+        "bark_07",
+        "bark_08"
+      ]
+    },
+    {
+      "hero": 165,
+      "actor": 46,
+      "profile": 6,
+      "combat": true,
+      "clips": [
+        "bark_05",
+        "bark_06",
+        "bark_07",
+        "bark_08"
+      ]
+    },
+    {
+      "hero": 166,
+      "actor": 47,
+      "profile": 6,
+      "combat": true,
+      "clips": [
+        "bark_05",
+        "bark_06",
+        "bark_07",
+        "bark_08"
+      ]
+    },
+    {
+      "hero": 167,
+      "actor": 48,
+      "profile": 6,
+      "combat": true,
+      "clips": [
+        "bark_05",
+        "bark_06",
+        "bark_07",
+        "bark_08"
+      ]
+    },
+    {
+      "hero": 168,
+      "actor": 49,
+      "profile": 6,
+      "combat": true,
+      "clips": [
+        "bark_05",
+        "bark_06",
+        "bark_07",
+        "bark_08"
+      ]
+    },
+    {
+      "hero": 169,
+      "actor": 50,
+      "profile": 6,
+      "combat": true,
+      "clips": [
+        "bark_05",
+        "bark_06",
+        "bark_07",
+        "bark_08"
+      ]
+    },
+    {
+      "hero": 170,
+      "actor": 51,
+      "profile": 6,
+      "combat": true,
+      "clips": [
+        "bark_05",
+        "bark_06",
+        "bark_07",
+        "bark_08"
+      ]
+    },
+    {
+      "hero": 171,
+      "actor": 52,
+      "profile": 6,
+      "combat": true,
+      "clips": [
+        "bark_05",
+        "bark_06",
+        "bark_07",
+        "bark_08"
+      ]
+    },
+    {
+      "hero": 172,
+      "actor": 53,
+      "profile": 6,
+      "combat": true,
+      "clips": [
+        "bark_05",
+        "bark_06",
+        "bark_07",
+        "bark_08"
+      ]
+    },
+    {
+      "hero": 173,
+      "actor": 54,
+      "profile": 6,
+      "combat": true,
+      "clips": [
+        "bark_05",
+        "bark_06",
+        "bark_07",
+        "bark_08"
+      ]
+    },
+    {
+      "hero": 174,
+      "actor": 55,
+      "profile": 6,
+      "combat": true,
+      "clips": [
+        "bark_05",
+        "bark_06",
+        "bark_07",
+        "bark_08"
+      ]
+    },
+    {
+      "hero": 175,
+      "actor": 56,
+      "profile": 6,
+      "combat": true,
+      "clips": [
+        "bark_05",
+        "bark_06",
+        "bark_07",
+        "bark_08"
+      ]
+    },
+    {
+      "hero": 176,
+      "actor": 57,
+      "profile": 6,
+      "combat": true,
+      "clips": [
+        "bark_05",
+        "bark_06",
+        "bark_07",
+        "bark_08"
+      ]
+    },
+    {
+      "hero": 177,
+      "actor": 58,
+      "profile": 6,
+      "combat": true,
+      "clips": [
+        "bark_05",
+        "bark_06",
+        "bark_07",
+        "bark_08"
+      ]
+    },
+    {
+      "hero": 178,
+      "actor": 59,
+      "profile": 6,
+      "combat": true,
+      "clips": [
+        "bark_05",
+        "bark_06",
+        "bark_07",
+        "bark_08"
+      ]
+    },
+    {
+      "hero": 179,
+      "actor": 60,
+      "profile": 6,
+      "combat": true,
+      "clips": [
+        "bark_05",
+        "bark_06",
+        "bark_07",
+        "bark_08"
+      ]
+    },
+    {
+      "hero": 180,
+      "actor": 61,
+      "profile": 6,
+      "combat": true,
+      "clips": [
+        "bark_05",
+        "bark_06",
+        "bark_07",
+        "bark_08"
+      ]
+    },
+    {
+      "hero": 181,
+      "actor": 62,
+      "profile": 6,
+      "combat": true,
+      "clips": [
+        "bark_05",
+        "bark_06",
+        "bark_07",
+        "bark_08"
+      ]
+    }
+  ],
+  "files": {
+    "bark_19": "0540fdecd4279e92e8659622728a3d35117852888584355db008370a47c97cf3",
+    "bark_16": "e7d3b8f6e04323da63f0cfe48cbd302ece6cb7e30d2e258815d2063a67c0bd41",
+    "bark_08": "b9b93d35ff8abcea9a4d79fd5d8ea93c42f721dd45467665709ff8fc61049789",
+    "bark_07": "3e6ee58a3106bda78efb2683f657fbaf2c3b1f70b3e3c9260c0a6c07ea4d51c7",
+    "bark_22": "cf5389c690beb5f2e07a2413fd443e52feca231093e015239aa9469898e6ad8c",
+    "bark_11": "36f0236a8a3117bef34df14b576e2a814612ad1fb1fe81eeae161ed2e70a6823",
+    "bark_02": "02585b747c7edc3d20935b2e73f3bc83738760b6ae9bc75fd53d59e96d5ac2a6",
+    "bark_21": "c32641d0df225cd2036f24f74484a6ae1e70dc37b70e3183de9620070f5f7946",
+    "bark_20": "abba11a406df6034bbc832acbf953d6f5df520967472824d35b565e48c66aa1d",
+    "bark_04": "545a0186812c1dd42a02f2b9da4ffb4759181f2d3216d665744e82ae0d9babe8",
+    "bark_06": "1e466019e3b58832ab0889d214970833ff4abb94620b8c04aaaa39223da75211",
+    "bark_24": "0004123752651e1566cf0aa1736bd4cbe8911274183acc68c2a10edba9d62317",
+    "bark_12": "3743cc64d04be1de790b239300a55b53fbd84a7316c2063ed52f5447d91e0693",
+    "flee": "331ceb2df69377f017b2b058e71adc132c89fd3ed228bf37582d896fb76b8fb9",
+    "bark_09": "d5b0769a4f194ac21f00a8f10b6b60902316523d5c5bd8e00f810f851f812500",
+    "bark_03": "d3fc872632818a4854121cc6a68a249bddc659731fcd83d9553c5e90ce8108fa",
+    "bark_13": "10307580247e82703443a12223dc645ce7c47a98230fe510e42686ed169f11f4",
+    "bark_05": "d466547fb458e5bba7fef527f14cfbce0f06a0ff03361dcbb28c02e1c40b7260",
+    "bark_10": "618ebb5cbb4fe92285c6663c1df161545b3f3ac334db62db3a14bca0a8bc6b63",
+    "bark_01": "06092f294a4496a4cbdbbf813307e79d80b8dbd8df625ee2c4fd18490f51500a",
+    "bark_23": "5fd5d6171ea2f349f8210a6590a05cf36ddeafce05413693af0d3491a2b85505",
+    "death": "285c649a561df2ea0a303ba1270beb4fb89dd61a921705c52b44eff25e26813e"
+  },
+  "town": "Assets/Scenes/Home.unity"
+}
