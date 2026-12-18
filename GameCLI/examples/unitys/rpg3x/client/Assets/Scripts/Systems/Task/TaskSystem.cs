@@ -116,6 +116,7 @@ public sealed class TaskSystem : RuntimeSystem
             defeatedCount = request.defeatedCount,
             revision = master.revision,
             taskId = request.taskId,
+            itemId = request.itemId,
             skillId = request.skillId,
             durationRaw = request.durationRaw,
             facilityId = request.facilityId,

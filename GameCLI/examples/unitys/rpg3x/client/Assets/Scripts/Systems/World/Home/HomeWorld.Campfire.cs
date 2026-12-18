@@ -30,6 +30,24 @@ public sealed partial class HomeWorld
     /// <summary>Early gathering is separate from the evening ignition gate.</summary>
     private bool collectingRepairWood;
 
+    /// <summary>Current inventory used to guide unpaid repairs.</summary>
+    private long woodBalance;
+
+    /// <summary>Whether the unlocked mill is operating.</summary>
+    private bool canChop;
+
+    /// <summary>Manual logging remains available to fund construction after the first order.</summary>
+    private bool manualLogging;
+
+    /// <summary>Tree being worked, or minus one when idle.</summary>
+    private int cutting = -1;
+
+    /// <summary>Simulation time at the first swing.</summary>
+    private f64 cutStarted;
+
+    /// <summary>Position before swinging the axe.</summary>
+    private Vector3 cutOrigin;
+
     /// <summary>Space consecutive board flights apart.</summary>
     private float nextBoardPickup;
 
@@ -41,8 +59,9 @@ public sealed partial class HomeWorld
     public void InstallCampfire(UIHome hud)
     {
         fireRules = CampfireRules.Load();
+        taskGuide = new HomeTaskGuide(actorView.parent);
         presentation.PrepareCampfire(hud, fireRules, () => fuelRequested = true);
-        presentation.ShowHerb(activity?.pickupRadius > 0 ? activity : null);
+        presentation.ShowPickup(storyId, activity);
     }
 
     /// <summary>Accept a single committed state and animate only the confirmed change.</summary>
@@ -52,8 +71,15 @@ public sealed partial class HomeWorld
     public bool ReceiveCampfire(int code, CampfireData data)
     {
         firePending = false;
-        if (code != 0 || data == null || isClosing || isClosed)
+        if (isClosing || isClosed)
             return false;
+
+        if (code != 0 || data == null)
+        {
+            StopLogging();
+
+            return false;
+        }
 
         if (data.action == CampfireAction.Ignite && hearth != null && data.version <= hearth.version)
             return false;
@@ -61,12 +87,15 @@ public sealed partial class HomeWorld
         hearth = data;
         if (!string.IsNullOrEmpty(data.error))
         {
+            StopLogging();
             ShowTaskFeedback(data.error);
 
             return false;
         }
 
-        if (data.action == CampfireAction.Pickup)
+        if (data.action == CampfireAction.ChopWood)
+            presentation.DropTimber(data.slot, chiefGround);
+        else if (data.action == CampfireAction.Pickup)
         {
             nextBoardPickup = Time.time + HomeDisplayWorld.flightTime;
             var point = fireRules.points[data.slot];
@@ -76,7 +105,7 @@ public sealed partial class HomeWorld
         {
             presentation.FlyItem(chiefGround + Vector3.up * 1.15f, presentation.fireCenter, false, fireRules.resource);
             if (data.action == CampfireAction.Ignite && fireRules.raidGroupId != 0)
-                StartRaid(fireRules.raidGroupId, "火光引来了怪物，快守住小镇！");
+                StartRaid(fireRules.raidGroupId, fireRules.raidMessage);
         }
 
         return true;
@@ -85,42 +114,16 @@ public sealed partial class HomeWorld
     /// <summary>Start a configured invasion on the battle thread.</summary>
     /// <param name="group">Spawn group key.</param>
     /// <param name="message">Notice after successful deployment.</param>
-    private void StartRaid(int group, string message)
+    private void StartRaid(int group, string message, int taskId = 0)
     {
         var world = inputWorld;
         var runner = battleThread;
 
         runner.SendInput(() =>
         {
-            if (world.SpawnInvasion(group))
+            if (world.SpawnInvasion(group, taskId) && !string.IsNullOrEmpty(message))
                 runner.Dispatch(() => ShowTaskFeedback(message));
         });
-    }
-
-    /// <summary>Route to the closest unclaimed pickup rather than the mill building.</summary>
-    /// <returns>Whether a route or notice was issued.</returns>
-    private bool GuideWood()
-    {
-        int index = ClosestBoard(out _);
-        if (index < 0)
-            return ShowTaskFeedback("木板将在清晨补充。");
-
-        var point = fireRules.points[index];
-
-        return RequestMove(new Vector3(point.x, 0f, point.z));
-    }
-
-    /// <summary>Approach the walkable side of the fire ring.</summary>
-    /// <returns>Whether the player can interact or move.</returns>
-    private bool GuideFire()
-    {
-        if (fireRules == null)
-            return false;
-
-        if (NearFire())
-            return ShowTaskFeedback("点击火堆上方的按钮投入木材。");
-
-        return RequestMove(new Vector3(fireRules.x, 0f, fireRules.z));
     }
 
     /// <summary>Use the same range as the server.</summary>
@@ -183,9 +186,13 @@ public sealed partial class HomeWorld
         {
             woodStatus = master.tasks.GetStatus(fireRules.collectId);
             collectingRepairWood = master.tasks.GetStatus(fireRules.repairCollectId) != TaskStatus.Locked;
+            manualLogging = master.tasks.GetStatus(fireRules.chopId) == TaskStatus.Claimed;
             woodRevision = master.revision;
         }
 
+        woodBalance = master.GetResourceValue(fireRules.resource);
+        canChop = master.IsFacilityUnlocked(fireRules.logging.facilityId)
+            ? logic.millOperational : storyId == fireRules.chopId || manualLogging;
         bool enabled = woodStatus == TaskStatus.Claimed;
         bool alive = logic.TryFindActor(fireRules.buildingId, out var building)
             && building.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero;
@@ -196,6 +203,8 @@ public sealed partial class HomeWorld
         bool interact = available && enabled && alive && NearFire();
         int mask = enabled || collectingRepairWood || woodStatus == TaskStatus.Active ? hearth.boards : 0;
         presentation.SetCampfire(mask, fuel, lit, interact, firePending);
+        UpdateLogging(available && canChop && !joystick.pressed && !keyboardMoving && weaponLoading == null
+            && logic.actor.currentSkillExecution == null, minute);
         if (lit && previousFuel > fireRules.warning && fuel <= fireRules.warning)
             ShowTaskFeedback("火堆燃料不足，请及时添柴。");
         else if (alive && previousFuel > 0 && fuel == 0)
@@ -211,11 +220,79 @@ public sealed partial class HomeWorld
             SendCampfire(CampfireAction.Destroyed, minute);
         else if (interact && clicked)
             SendCampfire(lit ? CampfireAction.AddFuel : CampfireAction.Ignite, minute);
-        else if (available && mask != 0 && Time.time >= nextBoardPickup)
+        else if (available && cutting < 0 && mask != 0 && Time.time >= nextBoardPickup)
         {
             int slot = ClosestBoard(out float distance);
             if (slot >= 0 && distance <= fireRules.pickupRadius * fireRules.pickupRadius)
                 SendCampfire(CampfireAction.Pickup, minute, slot);
+        }
+    }
+
+    /// <summary>Use the same harvest sites for navigation, interaction and settlement.</summary>
+    /// <param name="slot">Nearest authored location.</param>
+    /// <returns>Standing position beside the trunk.</returns>
+    private Vector3 NearestTree(out int slot)
+    {
+        var sites = fireRules.logging.sites;
+        float best = float.MaxValue;
+        var point = Vector3.zero;
+        slot = -1;
+        for (int i = 0; i < sites.Length; i++)
+        {
+            var location = new Vector3(sites[i].x, 0f, sites[i].z);
+            float distance = (chiefGround - location).sqrMagnitude;
+            if (distance < best)
+            {
+                best = distance;
+                point = location;
+                slot = i;
+            }
+        }
+
+        return point;
+    }
+
+    /// <summary>Count swings on the completed battle clock and cancel when the chief moves.</summary>
+    /// <param name="available">Can the chief work this tick?</param>
+    /// <param name="minute">Current world minute.</param>
+    private void UpdateLogging(bool available, long minute)
+    {
+        var rule = fireRules.logging;
+        var point = NearestTree(out int slot);
+        bool near = available && (point - chiefGround).sqrMagnitude <= rule.reach * rule.reach;
+        if (cutting >= 0 && (!near || slot != cutting || (chiefGround - cutOrigin).sqrMagnitude > 0.01f))
+            StopLogging();
+
+        if (presentation.ShowChop(near && !firePending && cutting < 0, point))
+        {
+            StopMove();
+            cutting = slot;
+            cutOrigin = chiefGround;
+            cutStarted = logic.clock.elapsedSeconds;
+            presentation.lumberMill.StartCut(actorView, slot);
+        }
+
+        if (cutting >= 0)
+        {
+            float swing = (logic.clock.elapsedSeconds - cutStarted).Float / rule.secondsPerSwing;
+            if (swing >= rule.swings && !firePending)
+            {
+                cutStarted = logic.clock.elapsedSeconds;
+                swing = 0f;
+                SendCampfire(CampfireAction.ChopWood, minute, cutting);
+            }
+
+            presentation.lumberMill.Swing(swing);
+        }
+    }
+
+    /// <summary>Release the axe and discard any unfinished swings until the next button press.</summary>
+    private void StopLogging()
+    {
+        if (cutting >= 0)
+        {
+            cutting = -1;
+            presentation.lumberMill.StopCut();
         }
     }
 

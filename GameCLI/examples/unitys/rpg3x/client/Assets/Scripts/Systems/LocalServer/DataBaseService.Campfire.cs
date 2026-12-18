@@ -108,7 +108,26 @@ public sealed partial class DataBaseService
         var collect = tasks.First(t => t.taskId == hearth.collectId);
         string condition;
         int progress;
-        if (request.action == CampfireAction.Pickup)
+        if (request.action == CampfireAction.ChopWood)
+        {
+            var rule = hearth.logging;
+            if (request.slot < 0 || request.slot >= rule.sites.Length
+                || current != hearth.chopId && !tasks.Any(task => task.taskId == hearth.chopId && task.claimed)
+                    && (long)session.Scalar(
+                    "SELECT count(*) FROM master_facilities WHERE facility_id=?", rule.facilityId) == 0)
+                return "请先修复伐木场。";
+
+            var point = rule.sites[request.slot];
+            float dx = point.x - request.x;
+            float dz = point.z - request.z;
+            if (!(dx * dx + dz * dz <= rule.reach * rule.reach))
+                return "请靠近可砍伐的树木。";
+
+            AddResource(session, hearth.resource, 1);
+            condition = current == hearth.collectId ? "CollectResource" : "ChopWood";
+            progress = 1;
+        }
+        else if (request.action == CampfireAction.Pickup)
         {
             int slot = request.slot;
             bool gathering = current == hearth.collectId || current == hearth.repairCollectId
@@ -152,7 +171,8 @@ public sealed partial class DataBaseService
 
             long wood = (long)session.Scalar("SELECT COALESCE(SUM(number),0) FROM master_resources WHERE prop_id=?",
                 hearth.resource);
-            if (cost > 0 && wood - TaskParameters.GetReserve(tasks, hearth.resource) < cost)
+            long reserve = current == hearth.igniteId ? 0 : TaskParameters.GetReserve(tasks, hearth.resource);
+            if (cost > 0 && wood - reserve < cost)
                 return "木材不足，请去伐木场拾取木板。";
 
             AddResource(session, hearth.resource, -cost);

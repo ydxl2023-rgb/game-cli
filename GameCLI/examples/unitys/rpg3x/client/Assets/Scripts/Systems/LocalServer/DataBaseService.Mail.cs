@@ -5,6 +5,23 @@ using Oathx.Sql;
 /// <summary>Mailbox state belongs to the same local profile as village resources.</summary>
 public sealed partial class DataBaseService
 {
+    /// <summary>Only a saved fallen hero who has just returned can open this chain once.</summary>
+    private TaskData ActivateRevivalRequest(ISqlSession session, HomeWorldCheckpoint checkpoint)
+    {
+        var request = revival.request;
+        var rows = session.Query("SELECT f.hero_id FROM world_fallen f JOIN server_hero h ON h.id=f.hero_id"
+            + " WHERE f.world_id=? AND h.recruit_task_id=? AND h.unlocked=1"
+            + " AND NOT EXISTS (SELECT 1 FROM master_tasks WHERE task_id=? OR (task_id=? AND claimed=1))",
+            checkpoint.worldId, request.senderRecruitId, revival.id, request.followUps.Last());
+        if (rows.Count == 0 || checkpoint.fallenHeroes.Contains(Int(rows[0], "hero_id")))
+            return null;
+
+        foreach (int id in request.followUps.Prepend(revival.id))
+            session.Execute("INSERT OR IGNORE INTO master_tasks VALUES(?,0,0)", id);
+
+        return new TaskData { taskId = revival.id };
+    }
+
     /// <summary>Deliver requests and apply at most one decision under the same write lock.</summary>
     /// <param name="request">Authenticated request or request callback.</param>
     /// <returns>Committed letters and balances.</returns>
@@ -36,46 +53,51 @@ public sealed partial class DataBaseService
             {
                 var story = TaskParameters.Read(current);
                 var letter = (VillageLetter)story.letterId;
-                if (story.mailType == VillageMailType.Task)
+                if (story.mailType == VillageMailType.Task || story.mailType == VillageMailType.Approval)
                     offer = story.letterId;
 
-                if (story.deliveryRadius <= 0f)
+                if (story.customerId == 0 && story.deliveryRadius <= 0f)
                     Deliver(letter);
-                else if (request.id == letter && (request.action == MailAction.PostLetter
+                else if (story.customerId == 0 && request.id == letter && (request.action == MailAction.PostLetter
                     || request.action == MailAction.HandOver))
                 {
                     if (request.action == MailAction.PostLetter)
                         Deliver(letter);
                     else
-                        session.Execute("INSERT OR IGNORE INTO village_mail(id,stage,sent) VALUES(?,3,?)",
-                            story.letterId, request.villageMinute);
+                        session.Execute("INSERT OR IGNORE INTO village_mail(id,stage,sent) VALUES(?,?,?)",
+                            story.letterId, story.mailType == VillageMailType.Approval ? 1 : 3, request.villageMinute);
                 }
             }
 
-            if (tasks.Any(t => t.taskId == lumber.id && t.claimed))
-            {
-                if (wood - locked >= 20)
-                    Deliver(VillageLetter.Timber);
+            bool staffed = tasks.Any(t => t.taskId == lumber.id && t.claimed);
+            var shop = stories.Values.Single(item => item.customerId != 0);
+            Trade(session, request, result, shop, offer, staffed, wood - locked, ref gold);
 
-                if (wood - locked >= 8)
-                    Deliver(VillageLetter.Fence);
-            }
+            if (staffed && wood - locked >= 8)
+                Deliver(VillageLetter.Fence);
 
             if ((long)session.Scalar("SELECT count(*) FROM master_facilities WHERE facility_id=5") != 0)
                 Deliver(VillageLetter.Furnace);
 
-            session.Execute("UPDATE village_mail SET stage=3 WHERE stage=2 AND due<=?", now);
+            session.Execute("UPDATE village_mail SET stage=3 WHERE stage=2 AND due>0 AND due<=?", now);
             if (request.action == MailAction.Collect)
             {
-                foreach (int id in stories.Keys)
-                    session.Execute("UPDATE village_mail SET stage=3 WHERE stage=0 AND id=?", id);
+                foreach (var story in stories.Values)
+                {
+                    if (story.mailType != VillageMailType.Approval)
+                        session.Execute("UPDATE village_mail SET stage=3 WHERE stage=0 AND id=?", story.letterId);
+                }
 
                 session.Execute("UPDATE village_mail SET stage=1 WHERE stage=0");
             }
             else if (request.action == MailAction.Approve)
             {
                 var valid = MailTerms.Quote(request.id, request.option, wood, locked, out long logs, out long coins);
-                if (!valid || request.quantity != logs)
+                if (request.id == VillageLetter.Timber && (long)session.Scalar(
+                    "SELECT count(*) FROM village_order WHERE stage=? AND letter=? AND serial=?",
+                    (int)CustomerStage.Waiting, (int)request.id, request.serial) == 0)
+                    result.error = "订单已变化，请重新查看。";
+                else if (!valid || request.quantity != logs)
                     result.error = "可出售的木材已变化，请重新选择。";
                 else if ((long)session.Scalar(
                     "SELECT count(*) FROM village_mail WHERE id=? AND stage=1", (int)request.id) == 0)
@@ -88,15 +110,24 @@ public sealed partial class DataBaseService
                     if (logs != 0)
                         wood = AddResource(session, woodId, logs);
 
+                    if (request.id == VillageLetter.Timber)
+                    {
+                        var stage = logs < 0 ? CustomerStage.Stocked : CustomerStage.Declined;
+                        session.Execute("UPDATE village_order SET stage=?,units=?", (int)stage, -logs);
+                        coins = 0;
+                    }
+
                     if (coins != 0)
                         gold = AddResource(session, 70001, coins);
 
-                    bool work = request.id != VillageLetter.Timber && request.option == 1;
+                    bool sale = request.id == VillageLetter.Timber && logs < 0;
+                    bool work = sale || request.option == 1;
                     session.Execute("UPDATE village_mail SET stage=?,due=?,choice=?,wood=?,gold=? WHERE id=?",
-                        work ? 2 : 3, work ? now + 10 : now, request.option, logs, coins, (int)request.id);
+                        work ? 2 : 3, sale ? 0 : work ? now + 10 : now, request.option, logs, coins, (int)request.id);
                 }
             }
 
+            result.order = ReadOrder(session);
             result.balances.Add(new TaskResource { id = 70001, number = gold });
             result.balances.Add(new TaskResource { id = woodId, number = wood });
             foreach (var row in session.Query("SELECT * FROM village_mail ORDER BY sent DESC,id"))
@@ -107,7 +138,7 @@ public sealed partial class DataBaseService
                 {
                     id = (VillageLetter)id,
                     type = stories.TryGetValue(id, out var story) ? story.mailType : VillageMailType.Business,
-                    taskId = id == offer && stage == MailStage.Receipt ? current : 0,
+                    taskId = id == offer && (stage == MailStage.Receipt || stage == MailStage.Pending) ? current : 0,
                     stage = stage,
                     sent = row.GetInt64("sent"),
                     due = row.GetInt64("due"),

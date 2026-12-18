@@ -1,6 +1,8 @@
+using Oathx.Entity;
 using Oathx.Battle.Maths;
 using Oathx.Core;
 using Oathx.Pathfinder;
+using Oathx.Widget;
 using UnityEngine;
 
 /// <summary>Advance story gates and noncombat visitors between completed simulation batches.</summary>
@@ -18,6 +20,9 @@ public sealed partial class HomeWorld
         /// <summary>Receive care for the configured duration.</summary>
         Inside,
 
+        /// <summary>Walk outside to settle the bill.</summary>
+        Leaving,
+
         /// <summary>Wait for the server to settle the bill.</summary>
         CheckingOut
     }
@@ -25,8 +30,20 @@ public sealed partial class HomeWorld
     /// <summary>Current automatic story objective.</summary>
     private int storyId;
 
+    /// <summary>Current task parameters shared by manual guidance and story progression.</summary>
+    private TaskParameters objective;
+
     /// <summary>Clock window for the active objective.</summary>
     private TaskParameters period;
+
+    /// <summary>Wait for the saved result of this objective's invasion.</summary>
+    private TaskParameters defense;
+
+    /// <summary>Conversation pending after the clinic fee reaches the healer.</summary>
+    private TaskParameters conversation;
+
+    /// <summary>Clinic whose repair must finish before the return trip starts.</summary>
+    private int pendingClinic;
 
     /// <summary>Visit linked to the rescued guest.</summary>
     private TaskParameters care;
@@ -64,18 +81,37 @@ public sealed partial class HomeWorld
         bool paid = care != null && Config.Excel.taskConfig[storyId].Condition == "TreatGuest"
             && carePhase == CarePhase.CheckingOut
             && master.tasks.GetStatus(storyId) == TaskStatus.Claimed;
-        if (paid && taskId != care.recruitTaskId)
-            presentation.Discharge(care.facilityId, true);
+        if (paid)
+            presentation.Discharge(care.facilityId, Config.Excel.taskConfig[storyId].Rewards);
 
         storyId = taskId;
-        period = condition == "WaitForPeriod" ? TaskParameters.Read(taskId) : null;
-        var objective = taskId != 0 ? TaskParameters.Read(taskId) : null;
+        guideRequested = false;
+        objective = taskId == 0 ? null : activity ?? TaskParameters.Read(taskId);
+        rescuePoint = condition == "RescueHero" && objective.standRadius > 0 ? objective : null;
+        if (condition == "FinishTalk" && objective.rescueTaskId > 0 && objective.careTaskId == 0)
+            rescuePoint = TaskParameters.Read(objective.rescueTaskId);
+
+        speechShown = false;
+        period = condition == "WaitForPeriod" ? objective : null;
+        defense = condition == "DefendVillage" ? objective : null;
+        guideTarget = null;
+        conversation = condition == "FinishTalk" && objective.dialogue != null ? objective : null;
+        pendingClinic = conversation?.guideAfterRepair ?? 0;
         care = condition == "AdmitGuest" ? TaskParameters.Read(objective.careTaskId)
             : condition == "TreatGuest" ? objective : null;
         if (condition == "CollectMail" && objective.deliveryRadius > 0f)
             courier = new NpcCourier(objective);
         carePhase = CarePhase.AwaitingClinic;
         routeRetry = f64.Zero;
+        if (objective?.visitorTaskId > 0)
+        {
+            presentation.ShowVisitor(objective.visitorTaskId);
+            if (condition == "ReceiveFreeHero")
+                rescuePoint = objective;
+
+            return;
+        }
+
         if (condition == "RescueHero")
         {
             presentation.ShowRescue(taskId, activity.clearSeconds == 0, false);
@@ -83,11 +119,14 @@ public sealed partial class HomeWorld
             return;
         }
 
-        if (condition == "ReceiveFreeHero" && activity.rescueTaskId > 0)
+        if ((conversation != null || condition == "ReceiveFreeHero") && objective.rescueTaskId > 0)
         {
-            presentation.ShowRescue(activity.rescueTaskId, true, true);
-            if (activity.careTaskId > 0)
-                presentation.Discharge(activity.facilityId, paid);
+            if (!paid)
+            {
+                presentation.ShowRescue(objective.rescueTaskId, true, true);
+                if (objective.careTaskId > 0)
+                    presentation.Discharge(objective.facilityId);
+            }
 
             return;
         }
@@ -118,6 +157,19 @@ public sealed partial class HomeWorld
     /// <param name="steps">Number of completed game steps.</param>
     private void AdvanceStory(int steps)
     {
+        if (defense != null)
+        {
+            if (logic.defenseTaskId != storyId)
+            {
+                StartRaid(defense.raidGroupId, defense.raidMessage, storyId);
+            }
+            else if (XEntityManager.GetSingleton().QueryEntity<MasterEntity>().HasDefended(storyId))
+            {
+                defense = null;
+                XPluginUtility.FireEvent(new TaskTalkFinished { taskId = storyId });
+            }
+        }
+
         if (period != null && period.IncludesHour(logic.clock.time.hour))
         {
             period = null;
@@ -128,7 +180,40 @@ public sealed partial class HomeWorld
             });
         }
 
+        if (pendingClinic != 0 && !menuVisible && presentation.ClinicReady(pendingClinic))
+        {
+            pendingClinic = 0;
+            GuideTask(storyId);
+        }
+
+        if (pendingClinic == 0 && conversation != null && !menuVisible
+            && !presentation.payingClinic && !presentation.payingCustomer
+            && IsNearFacility(Config.Excel.facilityConfig[conversation.facilityId])
+            && UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud))
+        {
+            int id = storyId;
+            if (!speechShown && !string.IsNullOrEmpty(conversation.speech))
+            {
+                speechShown = true;
+                presentation.ShowGuestSpeech(conversation.rescueTaskId, conversation.speech);
+            }
+
+            if (!presentation.guestSpeaking && hud.ShowDialogue(conversation.dialogue, () =>
+            {
+                if (storyId == id)
+                    XPluginUtility.FireEvent(new TaskTalkFinished { taskId = id });
+            }))
+            {
+                StopMove();
+                if (rescuePoint != null)
+                    presentation.FaceGuest(conversation.rescueTaskId);
+
+                conversation = null;
+            }
+        }
+
         var elapsed = setting.deltaTime * f64.FromInt(steps);
+        AdvanceCustomer(elapsed);
         if (courier != null && courier.Advance(this, elapsed))
             courier = null;
 
@@ -157,7 +242,37 @@ public sealed partial class HomeWorld
             carePhase = CarePhase.Walking;
         }
 
-        if (carePhase == CarePhase.Walking)
+        if (carePhase == CarePhase.Inside)
+        {
+            treatment += elapsed;
+            if (Config.Excel.taskConfig[storyId].Condition == "TreatGuest")
+            {
+                if (treatment < f64.FromInt(care.duration))
+                    return;
+
+                if (care.walkOut)
+                {
+                    routeRetry -= elapsed;
+                    if (routeRetry > f64.Zero)
+                        return;
+
+                    var exit = presentation.ClinicExit(clinic);
+                    entrance = new F64Vector3D(ToFixed(exit.x), ToFixed(exit.y), ToFixed(exit.z));
+                    if (!logic.TryGuestPath(guest, entrance, out patientPath))
+                    {
+                        routeRetry = f64.One;
+
+                        return;
+                    }
+
+                    presentation.LeaveClinic(new Vector3(guest.X.Float, guest.Y.Float, guest.Z.Float), exit);
+                    nextPoint = 0;
+                    carePhase = CarePhase.Leaving;
+                }
+            }
+        }
+
+        if (carePhase == CarePhase.Walking || carePhase == CarePhase.Leaving)
         {
             var remaining = elapsed * ToFixed(care.walkSpeed);
             while (nextPoint <= patientPath.points.Count)
@@ -177,17 +292,16 @@ public sealed partial class HomeWorld
                 nextPoint++;
             }
 
-            carePhase = CarePhase.Inside;
-            treatment = f64.Zero;
             presentation.WalkPatient(new Vector3(guest.X.Float, guest.Y.Float, guest.Z.Float), care.walkSpeed);
-            presentation.Admit(clinic.ID);
+            if (carePhase == CarePhase.Walking)
+            {
+                carePhase = CarePhase.Inside;
+                treatment = f64.Zero;
+                presentation.Admit(clinic.ID);
 
-            return;
+                return;
+            }
         }
-
-        treatment += elapsed;
-        if (Config.Excel.taskConfig[storyId].Condition == "TreatGuest" && treatment < f64.FromInt(care.duration))
-            return;
 
         carePhase = CarePhase.CheckingOut;
         XPluginUtility.FireEvent(new TaskInteractRequested

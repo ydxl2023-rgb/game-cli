@@ -2,6 +2,7 @@ using Oathx.Battle;
 using Oathx.Battle.Maths;
 using System.Linq;
 using Oathx.Core;
+using Oathx.Pathfinder;
 using Oathx.Entity;
 using Oathx.Widget;
 using UnityEngine;
@@ -24,6 +25,55 @@ public sealed partial class HomeWorld
     /// <summary>Elapsed work at the interaction point.</summary>
     private f64 workTime;
 
+    /// <summary>Allow an explicit move away to leave the pickup radius.</summary>
+    private bool leavingPickup;
+
+    /// <summary>Only the task bar opts the current objective into route guidance.</summary>
+    private bool guideRequested;
+
+    /// <summary>Ground marker for the current destination.</summary>
+    private Vector3? guideTarget;
+
+    /// <summary>Preview used when the mayor has no active movement route.</summary>
+    private GridPath guidePath;
+
+    /// <summary>Cell where the last task route was calculated.</summary>
+    private F64Vector3D guideOrigin;
+
+    /// <summary>Original anchor corresponding to the cached approach.</summary>
+    private Vector3? guideAnchor;
+
+    /// <summary>Sync stationary NPCs after completed steps, releasing a courier's post for the trip.</summary>
+    private void SyncNpcPosts()
+    {
+        bool changed = false;
+        foreach (var post in logic.posts)
+        {
+            bool occupied = courier?.facilityId != post.facilityId && presentation.OccupiesPost(post.facilityId);
+            changed |= logic.SetNpcPost(post.facilityId, post.point, occupied);
+        }
+
+        if (changed)
+        {
+            guideTarget = null;
+            presentation.RefreshGrid(logic.npcCells.Values);
+        }
+    }
+
+    /// <summary>Use the camera plane only to rank local approach candidates.</summary>
+    private F64Vector3D ApproachSide()
+    {
+        var axis = cameraView.transform.right;
+        return F64Vector3D.FromFloat(axis.x, 0f, axis.z);
+    }
+
+    /// <summary>Separate the interaction stand from an authored NPC post.</summary>
+    private bool AtNpcAnchor(Vector3 point)
+    {
+        return objective != null && Config.Excel.facilityConfig.TryGetValue(objective.facilityId, out var site)
+            && site.NpcCharacterId != 0 && point.x == site.X && point.z == site.Z;
+    }
+
     /// <summary>Start reconstruction only after the wood payment is committed.</summary>
     /// <param name="buildingId">Destroyed building identity.</param>
     public void Rebuild(int buildingId)
@@ -35,40 +85,32 @@ public sealed partial class HomeWorld
 
     /// <summary>Guide the current configured task without interpreting task identities.</summary>
     /// <param name="taskId">Current task configuration.</param>
+    /// <param name="fromTaskBar">Whether the player clicked the HUD objective.</param>
     /// <returns>Whether its interaction could be started.</returns>
-    public bool GuideTask(int taskId)
+    public bool GuideTask(int taskId, bool fromTaskBar = false)
     {
-        var task = Config.Excel.taskConfig[taskId];
-        if (task.Condition == "CollectMail")
-        {
-            if (presentation.inbox && presentation.inbox.offer?.taskId == taskId)
-                return OpenMail();
+        if (taskId != storyId)
+            return false;
 
-            return RequestMove(presentation.mailboxDestination);
-        }
+        var task = Config.Excel.taskConfig[taskId];
+        if (objective.trigger == "HeroDeath" && logic.actor.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
+            return RepairFacility(objective.facilityId);
+
+        if (task.Condition == "CollectMail" && presentation.inbox && presentation.inbox.offer?.taskId == taskId)
+            return OpenMail();
+
+        if (task.Condition == "AdmitGuest")
+            return ShowTaskFeedback(CommonText.GetConfigured(task.Description));
+
+        if (task.Condition == "DefendVillage")
+            return ShowTaskFeedback(objective.raidMessage);
 
         if (task.Condition == "WaitForPeriod")
-            return ShowTaskFeedback(TaskParameters.Read(taskId).caption);
-
-        if (task.Condition == "TreatGuest" || task.Condition == "AdmitGuest")
-        {
-            var clinic = Config.Excel.facilityConfig[TaskParameters.Read(taskId).facilityId];
-
-            return RequestMove(new Vector3(clinic.X, clinic.Y, clinic.Z));
-        }
-
-        if (task.Condition == "GatherHerb")
-            return RequestMove(new Vector3(activity.pickupX, 0f, activity.pickupZ));
-
-        if (task.Condition == "CollectResource" || task.Condition == "CollectRepairWood")
-            return GuideWood();
-
-        if (task.Condition == "IgniteCampfire" || task.Condition == "AddFuel")
-            return GuideFire();
+            return ShowTaskFeedback(objective.caption);
 
         if (task.Condition == "LearnSkill")
         {
-            int skillId = TaskParameters.Read(taskId).skillId;
+            int skillId = objective.skillId;
             if (hero.TryGetSkill(skillId, out var learned) && learned.level > 0)
                 XPluginUtility.FireEvent(new TaskTalkFinished { taskId = taskId });
             else
@@ -77,11 +119,31 @@ public sealed partial class HomeWorld
             return true;
         }
 
-        if (!TaskParameters.IsFacility(task.Condition) && task.Condition != "ExtinguishFire"
-            && task.Condition != "Expedition" && !TaskParameters.IsActivity(task.Condition))
-            return false;
+        if (!TryTaskPoint(out var point, out float radius, out int facility))
+            return ShowTaskFeedback(task.Condition == "CollectResource" || task.Condition == "CollectRepairWood"
+                ? "木板将在清晨补充。" : CommonText.GetConfigured(task.Description));
 
-        return InteractFacility(TaskParameters.Read(taskId).facilityId);
+        if (facility != 0 && IsNearFacility(Config.Excel.facilityConfig[facility]))
+        {
+            if (fromTaskBar && task.Condition == "RepairFacility")
+                return CanUsePrompt() && RepairFacility(facility);
+
+            return ShowTaskFeedback(CommonText.GetConfigured(task.Description));
+        }
+
+        if ((task.Condition == "IgniteCampfire" || task.Condition == "AddFuel") && NearFire())
+            return ShowTaskFeedback("点击火堆上方的按钮投入木材。");
+
+        if (guideAnchor == point && guideTarget.HasValue)
+            point = guideTarget.Value;
+
+        if (!QueueMove(point, AtNpcAnchor(point) ? radius * 0.9f : 0f))
+            return ShowTaskFeedback("现在无法前往任务地点。");
+
+        guideRequested = fromTaskBar;
+
+        return ShowTaskFeedback(facility == 0 ? CommonText.GetConfigured(task.Description)
+            : "正在前往" + CommonText.GetConfigured(Config.Excel.facilityConfig[facility].Name));
     }
 
     /// <summary>Approach a locked facility for its task, or describe its committed function.</summary>
@@ -122,11 +184,15 @@ public sealed partial class HomeWorld
             }
         }
 
+        if (rescuePoint?.facilityId == facilityId)
+            return GuideTask(storyId);
+
         pendingFacility = facilityId;
         if (UpdateFacilityInteraction())
             return true;
 
-        if (RequestMove(new Vector3(facility.X, facility.Y, facility.Z)))
+        var destination = new Vector3(facility.X, facility.Y, facility.Z);
+        if (QueueMove(destination, facility.NpcCharacterId > 0 ? facility.Radius * 0.9f : 0f))
         {
             pendingFacility = facilityId;
 
@@ -163,10 +229,14 @@ public sealed partial class HomeWorld
             && master.IsFacilityUnlocked(requestedRepair))
             presentation.DeliverFacilityWood(requestedRepair);
 
-        int raid = 0;
+        TaskParameters completed = null;
+        int joinedTask = 0;
         if (requestedRepair != 0 && activity != null && master.tasks.GetStatus(storyId) == TaskStatus.Claimed)
         {
-            raid = activity.raidGroupId;
+            completed = activity;
+            if (activity.recruitTaskId == storyId)
+                joinedTask = storyId;
+
             if (activity.pickupRadius > 0)
             {
                 var point = new Vector3(activity.pickupX, 0.75f, activity.pickupZ);
@@ -175,8 +245,12 @@ public sealed partial class HomeWorld
 
             foreach (var cost in activity.costs)
             {
-                if (activity.autoDeliver || cost.id == 70001 || cost.id == Config.Excel.RESOURCE_WOOD
-                    || cost.id == Config.Excel.RESOURCE_DIAMOND)
+                if (Config.Excel.taskConfig[storyId].Condition == "StockOrder")
+                    presentation.FlyItem(chiefGround + Vector3.up, presentation.yard + Vector3.up * 0.4f, false, cost.id);
+                else if (activity.visitorTaskId != 0)
+                    presentation.FlyItem(chiefGround + Vector3.up, presentation.PatientPosition(activity.visitorTaskId) + Vector3.up,
+                        false, cost.id);
+                else
                     presentation.DeliverToNpc(requestedRepair, cost.id);
             }
         }
@@ -187,21 +261,24 @@ public sealed partial class HomeWorld
         RefreshWorkers(master);
         var task = master.tasks.GetCurrentTask();
         if (activeTaskId != task?.taskId)
-            activeTaskId = 0;
+            CancelActivity();
 
         var condition = task == null ? null : Config.Excel.taskConfig[task.taskId].Condition;
         activity = TaskParameters.IsActivity(condition) || condition == "Expedition"
             ? TaskParameters.Read(task.taskId) : null;
+        RefreshDefenders(joinedTask);
         RefreshStory(master, task?.taskId ?? 0, condition);
 
         CloseProduction();
-        RefreshDefenders();
         RefreshFireTask();
         if (fireRules != null)
-            presentation.ShowHerb(activity?.pickupRadius > 0 ? activity : null);
+            presentation.ShowPickup(storyId, activity);
 
-        if (raid != 0)
-            StartRaid(raid, "怪物来袭，和新伙伴一起守护小镇！");
+        if (completed?.trigger == "HeroDeath")
+            RequestRevival(Config.Excel.facilityConfig[completed.facilityId], true);
+
+        if (completed != null && completed.raidGroupId != 0)
+            StartRaid(completed.raidGroupId, completed.raidMessage);
     }
 
     /// <summary>Commit a repair only after the building button is clicked in range.</summary>
@@ -220,10 +297,13 @@ public sealed partial class HomeWorld
         if (task != null && activity != null)
         {
             if (courier != null && courier.facilityId == facilityId)
-                return ShowTaskFeedback("医师正在返回医院。");
+                return ShowTaskFeedback(CommonText.GetConfigured(Config.Excel.facilityConfig[facilityId].NpcName) + "正在返回。");
+
+            if (activity.useItemId > 0 && activity.facilityId == facilityId)
+                return UseItem(activity.useItemId, activity.rescueTaskId);
 
             if (activity.dialogue != null && activeTaskId == 0
-                && IsNearFacility(Config.Excel.facilityConfig[facilityId])
+                && (IsNearFacility(Config.Excel.facilityConfig[facilityId]) || CanCallSpirit())
                 && UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud))
             {
                 StopMove();
@@ -284,6 +364,8 @@ public sealed partial class HomeWorld
         requestedRepair = 0;
         if (care != null)
             carePhase = CarePhase.Inside;
+        if (storyId != 0 && Config.Excel.taskConfig[storyId].Condition == "DefendVillage")
+            defense = objective;
         if (period == null && storyId != 0 && Config.Excel.taskConfig[storyId].Condition == "WaitForPeriod")
             period = TaskParameters.Read(storyId);
 
@@ -293,6 +375,13 @@ public sealed partial class HomeWorld
         RefreshFireTask();
     }
 
+    /// <summary>Allow a fallen chief to answer the spirit without walking to the cemetery.</summary>
+    /// <returns>Whether the current introduction allows remote help.</returns>
+    private bool CanCallSpirit()
+    {
+        return activity?.trigger == "HeroDeath" && logic.actor.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero;
+    }
+
     /// <summary>Start a timed task or submit an instantaneous purchase or recruitment.</summary>
     /// <param name="taskId">Current task identity.</param>
     /// <param name="facilityId">Clicked scene anchor.</param>
@@ -300,9 +389,9 @@ public sealed partial class HomeWorld
     /// <returns>Whether the action was started.</returns>
     private bool BeginActivity(int taskId, int facilityId, MasterEntity master)
     {
-        if (activeTaskId != 0 || activity.facilityId != facilityId
-            || !IsNearFacility(Config.Excel.facilityConfig[facilityId])
-            || logic.actor.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero
+        if (activeTaskId != 0 || activity.pickupRadius > 0 || activity.facilityId != facilityId
+            || (!CanCallSpirit() && (!IsNearFacility(Config.Excel.facilityConfig[facilityId])
+                || logic.actor.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero))
             || logic.actor.currentSkillExecution != null)
             return false;
 
@@ -322,6 +411,21 @@ public sealed partial class HomeWorld
         return true;
     }
 
+    /// <summary>Ground resources use their own position, independent of the associated facility.</summary>
+    private bool NearPickup()
+    {
+        return InPickupRange(logic.position.X.Float, logic.position.Z.Float);
+    }
+
+    /// <summary>Compare an actor or click position against the configured pickup circle.</summary>
+    private bool InPickupRange(float x, float z)
+    {
+        float dx = x - activity.pickupX;
+        float dz = z - activity.pickupZ;
+
+        return dx * dx + dz * dz <= activity.pickupRadius * activity.pickupRadius;
+    }
+
     /// <summary>Advance only while the hero remains alive and stationary at the work site.</summary>
     /// <param name="steps">Completed fixed steps in the batch.</param>
     private void AdvanceActivity(int steps)
@@ -329,7 +433,8 @@ public sealed partial class HomeWorld
         if (activeTaskId == 0)
             return;
 
-        if (!IsNearFacility(Config.Excel.facilityConfig[activity.facilityId])
+        bool gathering = activity.pickupRadius > 0;
+        if (!(gathering ? NearPickup() : IsNearFacility(Config.Excel.facilityConfig[activity.facilityId]))
             || logic.actor.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero
             || logic.actor.currentSkillExecution != null)
         {
@@ -341,6 +446,9 @@ public sealed partial class HomeWorld
         var clear = f64.FromInt(activity.clearSeconds);
         var previous = workTime;
         workTime += logic.deltaTime * f64.FromInt(steps);
+        if (gathering)
+            presentation.Gather(workTime.Float, activity.duration);
+
         if (previous < clear && workTime >= clear)
             presentation.ShowRescue(activity.rescueTaskId, true, false);
 
@@ -351,6 +459,9 @@ public sealed partial class HomeWorld
     /// <summary>Revert transient work without changing inventory or task progress.</summary>
     private void CancelActivity()
     {
+        if (activeTaskId != 0 && activity.pickupRadius > 0)
+            presentation.EndGathering();
+
         if (activeTaskId != 0 && activity.clearSeconds > 0)
             presentation.ShowRescue(activity.rescueTaskId, false, false);
 
@@ -361,6 +472,9 @@ public sealed partial class HomeWorld
     private void CompleteActivity()
     {
         int taskId = activeTaskId;
+        if (activity.pickupRadius > 0)
+            presentation.EndGathering();
+
         activeTaskId = 0;
         requestedRepair = activity.facilityId;
 
@@ -385,22 +499,21 @@ public sealed partial class HomeWorld
             || !IsNearFacility(Config.Excel.facilityConfig[activity.facilityId])))
             presentation.CloseFormation();
 
-        if (activity?.pickupRadius > 0 && requestedRepair == 0 && !menuVisible
-            && logic.actor.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero)
+        if (leavingPickup && (activity?.pickupRadius is not > 0 || !NearPickup()))
+            leavingPickup = false;
+
+        if (!leavingPickup && activity?.pickupRadius > 0 && activeTaskId == 0 && requestedRepair == 0 && !menuVisible
+            && !keyboardMoving && joystick?.pressed != true && logic.actor.currentSkillExecution == null
+            && logic.actor.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero && NearPickup())
         {
-            float dx = logic.position.X.Float - activity.pickupX;
-            float dz = logic.position.Z.Float - activity.pickupZ;
-            if (dx * dx + dz * dz <= activity.pickupRadius * activity.pickupRadius)
-            {
-                activeTaskId = storyId;
-                workTime = f64.Zero;
-                CompleteActivity();
-            }
+            StopMove();
+            activeTaskId = storyId;
+            workTime = f64.Zero;
         }
 
         if (activity != null && activity.autoDeliver && activeTaskId == 0 && requestedRepair == 0
             && courier == null && !menuVisible && IsNearFacility(Config.Excel.facilityConfig[activity.facilityId])
-            && presentation.ClinicReady(activity.facilityId))
+            && (activity.visitorTaskId != 0 || presentation.ClinicReady(activity.facilityId)))
         {
             var player = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
             BeginActivity(storyId, activity.facilityId, player);
@@ -462,6 +575,141 @@ public sealed partial class HomeWorld
         return true;
     }
 
+    /// <summary>Resolve one target for both manual navigation and the task shortcut.</summary>
+    /// <param name="point">Destination in Home coordinates.</param>
+    /// <param name="radius">Interaction range where navigation ends.</param>
+    /// <param name="facility">Facility requiring an interaction after arrival.</param>
+    /// <returns>Whether this objective has a physical destination.</returns>
+    private bool TryTaskPoint(out Vector3 point, out float radius, out int facility)
+    {
+        point = Vector3.zero;
+        radius = 0f;
+        facility = 0;
+        if (objective == null || fireRules == null)
+            return false;
+
+        var condition = Config.Excel.taskConfig[storyId].Condition;
+        if (condition == "RepairFacility" && hearth != null && woodBalance < fireRules.repairWood)
+            condition = "CollectRepairWood";
+
+        if (rescuePoint != null)
+        {
+            point = new Vector3(rescuePoint.standX, 0f, rescuePoint.standZ);
+            radius = rescuePoint.standRadius;
+
+            return true;
+        }
+
+        if (condition == "ChopWood" || (condition == "CollectResource" || condition == "CollectRepairWood")
+            && hearth?.boards == 0 && canChop)
+        {
+            point = NearestTree(out _);
+            radius = fireRules.logging.reach;
+
+            return true;
+        }
+
+        switch (condition)
+        {
+            case "CollectMail":
+                if (!presentation.inbox || presentation.inbox.offer?.taskId == storyId)
+                    return false;
+
+                point = presentation.mailboxDestination;
+                radius = 0.8f;
+                return true;
+
+            case "GatherHerb":
+                point = new Vector3(objective.pickupX, 0f, objective.pickupZ);
+                radius = objective.pickupRadius;
+                return true;
+
+            case "CollectResource":
+            case "CollectRepairWood":
+                int index = ClosestBoard(out _);
+                if (index < 0)
+                    return false;
+
+                var board = fireRules.points[index];
+                point = new Vector3(board.x, 0f, board.z);
+                radius = fireRules.pickupRadius;
+                return true;
+
+            case "IgniteCampfire":
+            case "AddFuel":
+                point = new Vector3(fireRules.x, 0f, fireRules.z);
+                radius = fireRules.radius;
+                return true;
+
+            case "AdmitGuest":
+            case "WaitForPeriod":
+            case "LearnSkill":
+                return false;
+        }
+
+        if (!Config.Excel.facilityConfig.TryGetValue(objective.facilityId, out var site))
+            return false;
+
+        point = new Vector3(site.X, site.Y, site.Z);
+        radius = site.Radius;
+        if (condition != "TreatGuest" && condition != "FinishTalk")
+            facility = site.ID;
+
+        return true;
+    }
+
+    /// <summary>Drop manual guidance without removing the objective marker.</summary>
+    private void CancelTaskRoute()
+    {
+        if (guideRequested)
+        {
+            guideRequested = false;
+            guidePath = null;
+            pathPoints.Clear();
+            pathView?.Hide();
+        }
+    }
+
+    /// <summary>Keep the destination visible until an interaction takes over.</summary>
+    private void UpdateTaskGuide()
+    {
+        if (menuVisible || departure != null || activeTaskId != 0 || requestedRepair != 0
+            || logic.actor.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero
+            || !TryTaskPoint(out var target, out float radius, out _)
+            || (chiefGround - target).sqrMagnitude <= radius * radius && (!AtNpcAnchor(target)
+                || (chiefGround - target).sqrMagnitude >= 1f))
+        {
+            guideTarget = null;
+            guidePath = null;
+
+            return;
+        }
+
+        bool changed = guideAnchor != target || !guideTarget.HasValue;
+        if (changed)
+        {
+            guideAnchor = target;
+            bool post = AtNpcAnchor(target);
+            var point = logic.TaskApproach(F64Vector3D.FromFloat(target.x, 0f, target.z),
+                ToFixed(post ? radius * 0.9f : radius), post, side: post ? ApproachSide() : F64Vector3D.Zero);
+            guideTarget = new Vector3(point.X.Float, point.Y.Float, point.Z.Float);
+        }
+
+        if (!guideRequested || pathPoints.Count > 1)
+        {
+            guidePath = null;
+
+            return;
+        }
+
+        if (changed || guidePath == null || !logic.OnPost(guideOrigin))
+        {
+            guideOrigin = logic.position;
+            var end = guideTarget.Value;
+            logic.TryGuestPath(guideOrigin, F64Vector3D.FromFloat(end.x, end.y, end.z), out guidePath);
+        }
+    }
+
     /// <summary>Show the current repair action only while the hero is in range.</summary>
     private void UpdateRepairPrompt()
     {
@@ -479,6 +727,8 @@ public sealed partial class HomeWorld
             bool clearing = activity.clearSeconds > 0
                 && (activeTaskId == 0 || workTime < f64.FromInt(activity.clearSeconds));
             action = clearing ? "Clear" : Config.Excel.taskConfig[task.taskId].Condition;
+            if (activity.trigger == "HeroDeath")
+                action = "Awaken";
             caption = CommonText.GetConfigured(clearing ? activity.clearCaption : activity.caption);
             if (activeTaskId != 0)
             {
@@ -504,9 +754,21 @@ public sealed partial class HomeWorld
         if (facilityId != 0 && action == "RepairFacility")
             caption = $"修复 · 木材 {fireRules.repairWood}";
 
+        bool available = CanUsePrompt();
+        if (task != null && Config.Excel.taskConfig[task.taskId].Condition == "RepairFacility"
+            && master.tasks.GetStatus(task.taskId) == TaskStatus.Active
+            && UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud))
+            hud.ShowRepairAction(facilityId != 0 && available && woodBalance >= fireRules.repairWood);
+
         presentation?.ShowRepairPrompt(presentation.formationOpen ? 0 : facilityId,
-            requestedRepair == 0 && weaponLoading == null && activeTaskId == 0
-            && logic.actor.currentSkillExecution == null, cameraView, action, caption);
+            available, cameraView, action, caption);
+    }
+
+    /// <summary>Both the roof button and the task bar respect the same interaction locks.</summary>
+    private bool CanUsePrompt()
+    {
+        return !presentation.formationOpen && requestedRepair == 0 && weaponLoading == null
+            && activeTaskId == 0 && logic.actor.currentSkillExecution == null;
     }
 
     /// <summary>Check the current logical position against the configured interaction radius.</summary>
@@ -518,7 +780,17 @@ public sealed partial class HomeWorld
         float x = position.X.Float - facility.X;
         float z = position.Z.Float - facility.Z;
 
-        return x * x + z * z <= facility.Radius * facility.Radius;
+        if (rescuePoint?.facilityId == facility.ID)
+        {
+            x = position.X.Float - rescuePoint.standX;
+            z = position.Z.Float - rescuePoint.standZ;
+
+            return x * x + z * z <= rescuePoint.standRadius * rescuePoint.standRadius;
+        }
+
+        float distance = x * x + z * z;
+        return distance <= facility.Radius * facility.Radius && (facility.NpcCharacterId == 0
+            || distance >= 1f && !logic.OnPost(F64Vector3D.FromFloat(facility.X, 0f, facility.Z)));
     }
 
     /// <summary>Show task interaction feedback in the existing Home message area.</summary>

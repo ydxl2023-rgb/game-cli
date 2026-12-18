@@ -912,6 +912,22 @@
       "AutoCast": 1,
       "CastMode": "Instant",
       "TargetMode": "Actor"
+    },
+    "30012": {
+      "ID": 30012,
+      "Name": 49004,
+      "Type": 0,
+      "Attr": 30012,
+      "Clip": "Bandage",
+      "Priority": 0,
+      "Icon": "ui/sprites/items/I3801",
+      "Version": "",
+      "MissingFields": "",
+      "CastCondition": "Any",
+      "EnvironmentEffect": "{\"kind\":\"FirstAid\",\"radius\":0.5,\"duration\":3,\"range\":2,\"effectPath\":\"Assets/Data/Resources/Effects/Prefabs/Common/buff_addhp.prefab\"}",
+      "AutoCast": 0,
+      "CastMode": "Channel",
+      "TargetMode": "Point"
     }
   }
 }

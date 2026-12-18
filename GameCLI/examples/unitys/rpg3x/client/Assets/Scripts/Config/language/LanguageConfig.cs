@@ -1822,6 +1822,16 @@ namespace Config
         /// </summary>
         public const int LGFacilityName1420 = 279068414;
         /// <summary>
+        /// LG-FacilityConfig-Facility-13-Name-15-2-0
+        /// 收银台
+        /// </summary>
+        public const int LGFacilityName1520 = 205401326;
+        /// <summary>
+        /// LG-FacilityConfig-Facility-13-NpcName-15-18-0
+        /// 收银员
+        /// </summary>
+        public const int LGFacilityNpcName15180 = 317451480;
+        /// <summary>
         /// LG-LegacyLanguageConfig-LegacyLanguage-10000-CN-3-3-0
         /// 你的游戏版本有更新, 更新包大小为 %s/MB 当前处于 %s, 点击确定进行更新
         /// </summary>
@@ -3116,6 +3126,16 @@ namespace Config
         /// 援护
         /// </summary>
         public const int LGLegacyLanguageCN32130 = 1966327043;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-49004-CN-322-3-0
+        /// 急救绷带
+        /// </summary>
+        public const int LGLegacyLanguageCN32230 = 413187201;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-49005-CN-323-3-0
+        /// 持续包扎伤口3秒，移动会中断包扎。
+        /// </summary>
+        public const int LGLegacyLanguageCN32330 = 119997263;
         /// <summary>
         /// LG-LoginServerConfig-LoginServer-1-Name-3-2-0
         /// 1 区 · 本地演示
@@ -6563,7 +6583,7 @@ namespace Config
         public const int LGTaskDescription3130 = 1635522824;
         /// <summary>
         /// LG-TaskConfig-Task-59005-Description-32-3-0
-        /// 去狮鹫驿站救出加伦
+        /// 前往伐木场大门，用绷带救治加伦
         /// </summary>
         public const int LGTaskDescription3230 = 1509253564;
         /// <summary>
@@ -6583,7 +6603,7 @@ namespace Config
         public const int LGTaskDescription3530 = 1720305976;
         /// <summary>
         /// LG-TaskConfig-Task-59009-Description-36-3-0
-        /// 陪加伦前往医院治疗
+        /// 等待加伦完成治疗
         /// </summary>
         public const int LGTaskDescription3630 = 437546580;
         /// <summary>
@@ -6638,7 +6658,7 @@ namespace Config
         public const int LGTaskDescription4630 = 292743357;
         /// <summary>
         /// LG-TaskConfig-Task-59019-Description-47-3-0
-        /// 前往医院招募牧师伊芙
+        /// 把宁神花交给医院旁的伊芙
         /// </summary>
         public const int LGTaskDescription4730 = 8066971;
         /// <summary>
@@ -6648,7 +6668,7 @@ namespace Config
         public const int LGTaskDescription4830 = 1234061874;
         /// <summary>
         /// LG-TaskConfig-Task-59021-Description-49-3-0
-        /// 前往伐木场拾取木板
+        /// 拾取两块木板，准备点火
         /// </summary>
         public const int LGTaskDescription4930 = 2132158800;
         /// <summary>
@@ -6678,7 +6698,7 @@ namespace Config
         public const int LGTaskDescription5430 = 2113751109;
         /// <summary>
         /// LG-TaskConfig-Task-59027-Description-55-3-0
-        /// 送加伦到医院门口
+        /// 加伦正在自行前往医院
         /// </summary>
         public const int LGTaskDescription5530 = 477218791;
         /// <summary>
@@ -6706,6 +6726,86 @@ namespace Config
         /// 修复银行，恢复营业
         /// </summary>
         public const int LGTaskDescription6030 = 2136113997;
+        /// <summary>
+        /// LG-TaskConfig-Task-59032-Description-61-3-0
+        /// 听听加伦想说什么
+        /// </summary>
+        public const int LGTaskDescription6130 = 936463838;
+        /// <summary>
+        /// LG-TaskConfig-Task-62010-Description-62-3-0
+        /// 修复伐木场，准备招工
+        /// </summary>
+        public const int LGTaskDescription6230 = 823110661;
+        /// <summary>
+        /// LG-TaskConfig-Task-59033-Description-63-3-0
+        /// 挥斧三次，采集一份木材
+        /// </summary>
+        public const int LGTaskDescription6330 = 1313995425;
+        /// <summary>
+        /// LG-TaskConfig-Task-62011-Description-64-3-0
+        /// 前往墓地，唤醒灵魂医者
+        /// </summary>
+        public const int LGTaskDescription6430 = 1931316930;
+        /// <summary>
+        /// LG-TaskConfig-Task-62012-Description-65-3-0
+        /// 前往邮箱，接收木材订单
+        /// </summary>
+        public const int LGTaskDescription6530 = 860307690;
+        /// <summary>
+        /// LG-TaskConfig-Task-62013-Description-66-3-0
+        /// 等待顾客取货付款
+        /// </summary>
+        public const int LGTaskDescription6630 = 1341023546;
+        /// <summary>
+        /// LG-TaskConfig-Task-62014-Description-67-3-0
+        /// 前往村口，建造收银台
+        /// </summary>
+        public const int LGTaskDescription6730 = 247334954;
+        /// <summary>
+        /// LG-TaskConfig-Task-62015-Description-68-3-0
+        /// 在村口招募收银员
+        /// </summary>
+        public const int LGTaskDescription6830 = 1082982730;
+        /// <summary>
+        /// LG-TaskConfig-Task-62016-Description-69-3-0
+        /// 将木材送到伐木场堆场
+        /// </summary>
+        public const int LGTaskDescription6930 = 712347250;
+        /// <summary>
+        /// LG-TaskConfig-Task-62017-Description-70-3-0
+        /// 听听村长的打算
+        /// </summary>
+        public const int LGTaskDescription7030 = 1419424349;
+        /// <summary>
+        /// LG-TaskConfig-Task-62018-Description-71-3-0
+        /// 听加伦说明伤情
+        /// </summary>
+        public const int LGTaskDescription7130 = 2000446921;
+        /// <summary>
+        /// LG-TaskConfig-Task-62019-Description-72-3-0
+        /// 和加伦一起击退来袭的怪物
+        /// </summary>
+        public const int LGTaskDescription7230 = 617923541;
+        /// <summary>
+        /// LG-TaskConfig-Task-62020-Description-73-3-0
+        /// 告诉加伦，医院已经修好了
+        /// </summary>
+        public const int LGTaskDescription7330 = 200837446;
+        /// <summary>
+        /// LG-TaskConfig-Task-62021-Description-74-3-0
+        /// 审批加伦的牧师招募申请
+        /// </summary>
+        public const int LGTaskDescription7430 = 1018017950;
+        /// <summary>
+        /// LG-TaskConfig-Task-62022-Description-75-3-0
+        /// 接收伊芙的委托信
+        /// </summary>
+        public const int LGTaskDescription7530 = 1519390510;
+        /// <summary>
+        /// LG-TaskConfig-Task-62023-Description-76-3-0
+        /// 去水井边为伊芙采集宁神花
+        /// </summary>
+        public const int LGTaskDescription7630 = 2042093054;
         /// <summary>
         /// config data table
         /// </summary>

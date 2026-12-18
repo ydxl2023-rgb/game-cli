@@ -103,7 +103,7 @@ public class LoginSystem : RuntimeSystem
     {
         if (code != (int)ServerError.None)
         {
-            FailLogin((ServerError)code, "Login was rejected.");
+            FailLogin((ServerError)code, response?.message ?? "Login was rejected.");
 
             return false;
         }

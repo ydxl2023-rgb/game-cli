@@ -1939,6 +1939,7 @@ namespace Config
         public const int CHAR_MONSTER06_BODY03 = 7000010;
         public const int CHAR_MONSTER06_BODY04 = 7000011;
         public const int CHAR_MONSTER_JUJIAN01 = 7000012;
+        public const int ITEM_FIRST_AID_BANDAGE = 1000022;
         /// <summary>
         /// config ItemConfig table
         /// </summary>

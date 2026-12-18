@@ -798,7 +798,8 @@ public enum VillageMailType
 {
     Notice,
     Business,
-    Task
+    Task,
+    Approval
 }
 
 /// <summary>Mailbox lifecycle controlled by the server.</summary>
@@ -817,12 +818,53 @@ public enum MailAction
     Collect,
     Approve,
     PostLetter,
-    HandOver
+    HandOver,
+    PostOrder,
+    TakeOrder,
+    PayOrder,
+    LeaveVillage
+}
+
+/// <summary>Committed checkpoints for a single visiting buyer.</summary>
+public enum CustomerStage
+{
+    Away,
+    Arriving,
+    Waiting,
+    Stocked,
+    Carrying,
+    Paid,
+    Declined
+}
+
+/// <summary>Persistent receipt and destination for the current sale.</summary>
+public sealed class VillageOrder
+{
+    /// <summary>Visit identity used to reject late actions.</summary>
+    public int serial { get; set; }
+
+    /// <summary>Last confirmed milestone.</summary>
+    public CustomerStage stage { get; set; }
+
+    /// <summary>Letter associated with this visit.</summary>
+    public VillageLetter letter { get; set; }
+
+    /// <summary>Units reserved in the yard.</summary>
+    public int units { get; set; }
+
+    /// <summary>Payment destination chosen at pickup.</summary>
+    public bool counter { get; set; }
+
+    /// <summary>Next visit in village minutes.</summary>
+    public long nextVisit { get; set; }
 }
 
 /// <summary>Authenticated village correspondence.</summary>
 public sealed class ReqVillageMail
 {
+    /// <summary>Current visit for customer operations.</summary>
+    public int serial { get; set; }
+
     /// <summary>Current login authorization.</summary>
     public string sessionToken
     { get; set; }
@@ -891,6 +933,12 @@ public sealed class VillageMailData
 /// <summary>Mailbox and resource snapshot from a single transaction.</summary>
 public sealed class VillageMailResponse
 {
+    /// <summary>Shop floor visible at the time of this transaction.</summary>
+    public VillageOrder order { get; set; }
+
+    /// <summary>First successful customer payment.</summary>
+    public TaskResponse payment { get; set; }
+
     /// <summary>Correspondence in delivery order.</summary>
     public List<VillageMailData> letters
     { get; set; } = new List<VillageMailData>();
@@ -911,7 +959,8 @@ public enum CampfireAction
     Pickup,
     Ignite,
     AddFuel,
-    Destroyed
+    Destroyed,
+    ChopWood
 }
 
 /// <summary>Campfire command sampled on a completed battle step.</summary>
@@ -1112,6 +1161,9 @@ public sealed class ReqSaveWorld
 /// <summary>Acknowledgment identifying the committed world.</summary>
 public sealed class SaveWorldResponse
 {
+    /// <summary>Newly activated event task, only on the first qualifying checkpoint.</summary>
+    public TaskData activatedTask { get; set; }
+
     /// <summary>Newly settled kills, omitted on ordinary and repeated saves.</summary>
     public KillRewards rewards { get; set; }
 
@@ -1129,9 +1181,40 @@ public sealed class SaveWorldResponse
 
 }
 
+/// <summary>Committed post-revival treatment in the village.</summary>
+public sealed class HeroRecovery
+{
+    /// <summary>Persistent recruit identity.</summary>
+    public int heroId { get; set; }
+
+    /// <summary>Whether treatment requires a visit to the hospital.</summary>
+    public bool surgery { get; set; }
+
+    /// <summary>Completed procedure ticks.</summary>
+    public int ticks { get; set; }
+
+    /// <summary>Position on the X axis.</summary>
+    public long xRaw { get; set; }
+
+    /// <summary>Position on the Z axis.</summary>
+    public long zRaw { get; set; }
+
+    /// <summary>Current health in fixed-point units.</summary>
+    public long hpRaw { get; set; }
+}
+
 /// <summary>Atomic snapshot of world time, event progress and surviving monsters.</summary>
 public sealed class HomeWorldCheckpoint
 {
+    /// <summary>Task whose wave has already entered this world.</summary>
+    public int defenseTaskId { get; set; }
+
+    /// <summary>Persistent identities of fallen Home party members, excluding expedition casualties.</summary>
+    public List<int> fallenHeroes { get; set; } = new List<int>();
+
+    /// <summary>Unfinished treatment for revived party members.</summary>
+    public List<HeroRecovery> recoveries { get; set; } = new List<HeroRecovery>();
+
     /// <summary>Monotonic count of defeated Home invaders.</summary>
     public long killCount { get; set; }
 
@@ -1192,6 +1275,9 @@ public sealed class WorldEventCheckpoint
 /// <summary>Minimal persistent state for a surviving spawned actor.</summary>
 public sealed class WorldMonsterCheckpoint
 {
+    /// <summary>Whether this actor belongs to the active defense wave.</summary>
+    public bool defenseMember { get; set; }
+
     /// <summary>Whether village entry was completed before combat.</summary>
     public bool hasEnteredVillage
     { get; set; }
@@ -1299,6 +1385,9 @@ public sealed class ReqTaskInteract
     /// <summary>Expected player revision before a repeat purchase or order.</summary>
     public long revision
     { get; set; }
+
+    /// <summary>Consumed item configuration, or zero for a learned skill.</summary>
+    public int itemId { get; set; }
 
     /// <summary>Skill that completed the environmental interaction; zero for repairs.</summary>
     public int skillId

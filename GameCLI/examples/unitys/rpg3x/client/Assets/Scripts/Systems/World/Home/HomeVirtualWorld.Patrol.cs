@@ -117,6 +117,9 @@ public sealed partial class HomeVirtualWorld
         /// <summary>Only the idle guard branch requests a place in the next navigation step.</summary>
         public bool patrolRequested;
 
+        /// <summary>First assignment before the regular NPC patrol circuit.</summary>
+        public F64Vector3D? firstPost;
+
         /// <summary>Previous place in the column, or -1 when off patrol.</summary>
         public int patrolRank = -1;
 
@@ -179,7 +182,7 @@ public sealed partial class HomeVirtualWorld
         /// <param name="request">Priority of this call.</param>
         public void Respond(IActor source, IActor target, AssistPriority request)
         {
-            if (NeedsSpring() || regrouping)
+            if (NeedsRecovery() || regrouping)
                 return;
 
             if (request == AssistPriority.Defender)
@@ -442,6 +445,25 @@ public sealed partial class HomeVirtualWorld
 
             var position = world.GetActorPosition(owner.actorId);
             entryRetry -= deltaTime;
+
+            if (firstPost.HasValue && !engaged && attacker == null)
+            {
+                if (F64Vector3D.Distance(position, firstPost.Value) <= world.map.cellSize)
+                {
+                    Stop();
+                    firstPost = null;
+                    entryTarget = null;
+                    entryRetry = f64.Zero;
+                }
+                else if (!owner.enemies.Any(enemy => enemy.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero
+                        && world.IsWithinDetection(owner, enemy)))
+                {
+                    ApproachPoint(position, firstPost.Value);
+
+                    return BehaviorStatus.Running;
+                }
+            }
+
             if (attacker == null && !engaged)
                 ScanVillage();
 

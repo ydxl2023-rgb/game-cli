@@ -24,6 +24,9 @@ namespace Oathx.Battle.Render
         /// <summary>Walk cycle shared by the hero weapon controllers.</summary>
         public const string walk = "walk";
 
+        /// <summary>Walking state shared by the village visitor controllers.</summary>
+        public const string walkState = "Walk";
+
         /// <summary>
         /// Speed threshold used by the original controller's locomotion transitions.
         /// </summary>
@@ -506,6 +509,31 @@ namespace Oathx.Battle.Render
             transform.localRotation = Quaternion.RotateTowards(transform.localRotation, heading, 720f * deltaTime);
             if (footShadow)
                 footShadow.rotation = Quaternion.identity;
+        }
+
+        /// <summary>Planted foot travels 0.33 units in one third of a second on the village Walk clip.</summary>
+        private const float walkContactSpeed = 0.99f;
+
+        /// <summary>Match a noncombat visitor's walk cycle to the simulated travel speed.</summary>
+        public void MoveVisitor(Vector3 point, float speed)
+        {
+            bool walking = speed > 0f;
+            SetLocomotion(speed, walking);
+            animator.speed = walking ? speed / walkContactSpeed : 1f;
+            if (walking != sampled)
+                animator.CrossFadeInFixedTime(walking ? ActorAnimationNames.walkState : ActorAnimationNames.idle, 0.1f, 0);
+
+            if (walking)
+            {
+                var direction = point - (sampled ? current : transform.localPosition);
+                direction.y = 0f;
+                Sample(point, direction);
+            }
+            else
+            {
+                sampled = false;
+                SetPosition(point);
+            }
         }
 
         /// <summary>
