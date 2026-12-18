@@ -28,7 +28,7 @@ random_battles = {str(row['TypeEffect']['BattleId']) for row in json.loads(
     (root / 'research/config-study/tables/tbadventurerandomevent.json').read_bytes())}
 later_battles = [stage for area in json.loads(
     (root / 'research/config-study/tables/tbbattlearea.json').read_bytes())
-    if 3 <= area['ID'] <= 10 for stage in area['Boss']]
+    if 3 <= area['ID'] <= 20 for stage in area['Boss']]
 for sheet in source['sheets']:
     data = json.loads((args.output / 'json' / (sheet['name'] + 'Config.bytes')).read_text(encoding='utf8'))['data']
     tables[sheet['name']] = data

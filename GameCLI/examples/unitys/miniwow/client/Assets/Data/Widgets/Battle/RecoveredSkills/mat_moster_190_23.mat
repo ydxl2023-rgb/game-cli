@@ -1,0 +1,111 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: mat_moster_190_23
+  m_Shader: {fileID: 4800000, guid: 41169ef4b5f8e6e4680bf65425b95752, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - SOURCE_PROGRAM_41
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _DissolveSrc:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DissolveSrc2:
+        m_Texture: {fileID: 2800000, guid: bcf3874c1c20ea7498d9edca96ff13d3, type: 3}
+        m_Scale: {x: 3, y: 0.41}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: fc608294ab7ea334bbcd44396c49bcc1, type: 3}
+        m_Scale: {x: 3, y: 1}
+        m_Offset: {x: -1.6, y: -0.19}
+    - _NoiseTexture:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NoiseTextureMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Tex2:
+        m_Texture: {fileID: 2800000, guid: b73232f8b4c98ba42ad21a45834a80a4, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Tex3:
+        m_Texture: {fileID: 2800000, guid: 109e2ccab51ddb944bd9a68a5823dce4, type: 3}
+        m_Scale: {x: 5, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _UVNoiseTex:
+        m_Texture: {fileID: 2800000, guid: d3df9f467055b194a98f0ca2ea58cbee, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AllPower: 1
+    - _Amount: 0.515
+    - _BlendModeDst: 10
+    - _BlendModeSrc: 5
+    - _CullMode: 0
+    - _DissolveScale: 0
+    - _DissolveType: 1
+    - _IsDisAlphaChannel: 0
+    - _IsGenerateAlpha: 0
+    - _IsSoftDissolve: 1
+    - _MaskCount: 1
+    - _MaskPower: 1
+    - _RimLight: 0
+    - _RimPower: 2.5
+    - _StartAmount: 0.437
+    - _Stencil: 0
+    - _StencilComp: 8
+    - _StencilOp: 0
+    - _StencilReadMask: 255
+    - _StencilWriteMask: 255
+    - _UVNoiseIntensity: 0.83
+    - _ZTestMode: 4
+    - _ZWriteMode: 0
+    m_Colors:
+    - _AddColor: {r: 1, g: 1, b: 1, a: 0.7372549}
+    - _AddColor2: {r: 2, g: 2, b: 2, a: 1}
+    - _AddColor3: {r: 1, g: 1, b: 1, a: 1}
+    - _Ani: {r: 1, g: 1, b: 0, a: 0}
+    - _Ani2: {r: 1, g: 1, b: 0, a: 0}
+    - _Ani3: {r: 1, g: 1, b: 0, a: 0}
+    - _Ani4: {r: 1, g: 1, b: 0, a: 0}
+    - _AniTiling: {r: 1, g: 0.5, b: 0, a: 0}
+    - _ClipBox: {r: 0, g: 0, b: 0, a: 0}
+    - _ClipSoftness: {r: 0, g: 0, b: 0, a: 0}
+    - _ColorAnimate: {r: 1, g: 1, b: 1, a: 1}
+    - _DisAni1: {r: 1, g: 1, b: 0, a: 0}
+    - _DisAni2: {r: 1, g: 1, b: 0, a: -0.2}
+    - _DisRotate: {r: 0, g: 0, b: 0, a: 0}
+    - _DissColor: {r: 0.4224032, g: 0.39731577, b: 0.78867924, a: 1}
+    - _DissolvePolorSpeed: {r: 0, g: 0, b: 0, a: 0}
+    - _DissolvePolorTiling: {r: 1, g: 1, b: 1, a: 1}
+    - _MainPolorSpeed: {r: 0, g: 0, b: 0, a: 0}
+    - _MainPolorTiling: {r: 1, g: 1, b: 1, a: 1}
+    - _MainRotate: {r: 180, g: 0, b: 0, a: 0}
+    - _MaskPolorSpeed: {r: 0, g: 0, b: 0, a: 0}
+    - _MaskPolorTiling: {r: 1, g: 1, b: 1, a: 1}
+    - _MaskRotate: {r: 0, g: 0, b: 0, a: 0}
+    - _RimColor: {r: 0.5, g: 0.5, b: 0.5, a: 0.5}
+    - _SoftPar: {r: 0, g: 0.05, b: 0, a: 0}
+    - _UVNoiseAni: {r: 3, g: 1, b: 0, a: -0.2}
+  m_BuildTextureStacks: []

@@ -12286,6 +12286,96 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext407820 = 76618969;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-18510011-Context-4079-2-0
+        /// 古城沉在密林深处，断裂的引水渠通向一座干涸月池，银叶藤爬满祭司居所。暗夜精灵的旧哨兵仍守着空殿，林外的萨特却夜夜潜入，试图挖走池底最后一块月石。
+        /// </summary>
+        public const int LGCommonTextContext407920 = 139739445;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18510012-Context-4080-2-0
+        /// 两侧峭壁夹出一条狭长通道，折断的长矛与兽骨插满谷口，吊桥下挂着历次败军的旗帜。兽人把关隘筑在岩壁上，食人魔占着谷底水源，运粮队只能趁换岗时穿过。
+        /// </summary>
+        public const int LGCommonTextContext408020 = 477913674;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18510013-Context-4081-2-0
+        /// 整座堡垒嵌进山腹，城墙外看不到烟囱，浓烟全从背面的裂缝排出。黑铁矮人昼夜锻造，傀儡沿运矿轨道巡逻；最深处的熔炉已经封死，里面却一直传来敲打声。
+        /// </summary>
+        public const int LGCommonTextContext408120 = 84171124;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18510014-Context-4082-2-0
+        /// 潮水每天淹没岛间石道，退潮后才露出通往旧灯塔的路。鱼人拖着船骸堵住浅湾，娜迦盘踞水下神殿。雾里偶尔亮起引航灯，跟过去的船却总撞上同一片暗礁。
+        /// </summary>
+        public const int LGCommonTextContext408220 = 465687606;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18510015-Context-4083-2-0
+        /// 连绵沙丘下埋着一整片龙墓，风一吹，露出的脊骨便像山梁一样横过荒地。豺狼人沿骨架搭起营帐，食腐虫掏空了地下巢穴；盗墓者撬开的龙颅里，还残着未熄的火。
+        /// </summary>
+        public const int LGCommonTextContext408320 = 1496347044;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18510016-Context-4084-2-0
+        /// 孤峰上竖着一座铜顶高塔，铁链将四周浮石拴在塔身，雷电沿链条直灌山腹。风元素卷走石阶上的行人，巨魔祭司守着各层雷台，塔顶的引雷针始终朝着同一片乌云。
+        /// </summary>
+        public const int LGCommonTextContext408420 = 772504618;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18510017-Context-4085-2-0
+        /// 地面塌陷成数道深沟，熔岩在沟底缓缓流动，旧石桥被热浪烧得开裂。火元素堵住狭窄坡道，熔岩巨人拖着铁链徘徊；岩壁上废弃的升降台，原本是用来往下运人的。
+        /// </summary>
+        public const int LGCommonTextContext408520 = 644697716;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18510018-Context-4086-2-0
+        /// 太阳常年藏在山墙后，冰原上只有极光照着废弃营地。亡灵骑兵沿冻河巡逻，冰霜巨龙在冰层下留下大片阴影。远征军最后一座信号塔仍亮着灯，塔里却早已没有活人。
+        /// </summary>
+        public const int LGCommonTextContext408620 = 1147900750;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18510019-Context-4087-2-0
+        /// 陨石砸穿宫墙，将整座王庭掀成深坑，碎裂的石阶悬在半空。奥术傀儡仍按旧令巡守，虚空生物从陨坑裂隙里钻出。正殿王座完好无损，背后的星图却每天都在改变。
+        /// </summary>
+        public const int LGCommonTextContext408720 = 502611140;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-18510020-Context-4088-2-0
+        /// 两座断山托着巨大的石门，历代远征者的营垒层层叠在门前，最旧的一层已经埋进岩里。恶魔占据外围战壕，堕落守卫把守门柱。门缝里不见远方，只有另一支正在列阵的军队。
+        /// </summary>
+        public const int LGCommonTextContext408820 = 1690344429;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372345-Context-4121-2-0
+        /// 41.台地集结
+        /// </summary>
+        public const int LGCommonTextContext412120 = 1808675386;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372346-Context-4122-2-0
+        /// 42.台地集结
+        /// </summary>
+        public const int LGCommonTextContext412220 = 2077325520;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372347-Context-4123-2-0
+        /// 43.台地集结
+        /// </summary>
+        public const int LGCommonTextContext412320 = 1489978906;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372348-Context-4124-2-0
+        /// 44.台地集结
+        /// </summary>
+        public const int LGCommonTextContext412420 = 2048295172;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372350-Context-4125-2-0
+        /// 46.台地集结
+        /// </summary>
+        public const int LGCommonTextContext412520 = 755558088;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372351-Context-4126-2-0
+        /// 47.台地集结
+        /// </summary>
+        public const int LGCommonTextContext412620 = 78222740;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372352-Context-4127-2-0
+        /// 48.台地集结
+        /// </summary>
+        public const int LGCommonTextContext412720 = 1381357608;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-372353-Context-4128-2-0
+        /// 49.台地集结
+        /// </summary>
+        public const int LGCommonTextContext412820 = 1919410532;
+        /// <summary>
         /// LG-HeroAbilityConfig-HeroAbility-1250101-Description-3-7-0
         /// 随机对一名敌人造成攻击*&lt;color=#206100&gt;100%&lt;/color&gt;的伤害，自身每拥有一层&lt;color=#206100&gt; &lt;a href=Buff_9&gt;坚固&lt;/a&gt; &lt;/color&gt;，该技能伤害提高&lt;color=#206100&gt;8%&lt;/color&gt;，冷却3回合
         /// </summary>

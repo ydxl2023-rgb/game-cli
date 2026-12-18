@@ -491,6 +491,17 @@ public static partial class MiniwowBattleFoundationAssetsSetup
                 case "boss-items-apply":
                     result["result"] = MiniwowBattleStageListSetup.InstallRewards(operation == "boss-items-plan");
                     break;
+                case "fixed-late-material-plan":
+                case "fixed-late-material-apply":
+                    result["result"] = RepairFixedMaterials(operation == "fixed-late-material-plan");
+                    break;
+                case "fixed-late-plan":
+                case "fixed-late-apply":
+                    result["result"] = InstallFixedBattles(operation == "fixed-late-plan", late: true);
+                    break;
+                case "fixed-late-sample":
+                    result["result"] = SampleRandomRooms(true, true);
+                    break;
                 case "fixed-expansion-plan":
                 case "fixed-expansion-apply":
                     result["result"] = InstallFixedBattles(operation == "fixed-expansion-plan", true);

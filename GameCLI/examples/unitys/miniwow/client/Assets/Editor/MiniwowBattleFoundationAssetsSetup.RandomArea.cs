@@ -579,11 +579,13 @@ public static partial class MiniwowBattleFoundationAssetsSetup
 
     /// <summary>Read authored lanes in isolated prefab scenes and sample the real Spine timelines.</summary>
     /// <param name="fixedExpansion">Use the fixed encounter bindings instead of the random rollout.</param>
+    /// <param name="late">Sample the remaining fixed encounter catalog.</param>
     /// <returns>Loaded room geometry and sampled animation events, without entering game state.</returns>
-    private static JObject SampleRandomRooms(bool fixedExpansion = false)
+    private static JObject SampleRandomRooms(bool fixedExpansion = false, bool late = false)
     {
         MiniwowAndroidBuildSetup.RequireIdentity();
-        string input = fixedExpansion ? "Library/GameCLI/DFIX174Assets/bindings.json"
+        string input = late ? "Library/GameCLI/DFIX500Assets/bindings.json"
+            : fixedExpansion ? "Library/GameCLI/DFIX174Assets/bindings.json"
             : "Library/GameCLI/MW073/ratios.json";
         var source = JObject.Parse(File.ReadAllText(input));
         var rooms = (JObject)source["rooms"];
@@ -633,7 +635,7 @@ public static partial class MiniwowBattleFoundationAssetsSetup
                 }
             }
         }
-        if (rooms.Count != (fixedExpansion ? 10 : 23) || models.Count != (fixedExpansion ? 42 : 126)
+        if (rooms.Count != (late ? 13 : fixedExpansion ? 10 : 23) || models.Count != (late ? 81 : fixedExpansion ? 42 : 126)
             || before != UnityEngine.SceneManagement.SceneManager.sceneCount)
             throw new InvalidDataException("Unexpected room, model or scene count.");
 

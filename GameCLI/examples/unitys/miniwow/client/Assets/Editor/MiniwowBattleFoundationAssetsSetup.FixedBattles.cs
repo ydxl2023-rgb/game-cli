@@ -10,11 +10,13 @@ public static partial class MiniwowBattleFoundationAssetsSetup
     /// <summary>Verifies decoded sources before appending identities to each shared room.</summary>
     /// <param name="dryRun">Inspect dependencies without importing or saving assets.</param>
     /// <param name="expansion">Include the additional source maps and their area bindings.</param>
+    /// <param name="late">Append the remaining fixed encounters to existing rooms.</param>
     /// <returns>Room GUIDs, model identities and particle names selected for installation.</returns>
-    private static JObject InstallFixedBattles(bool dryRun, bool expansion = false)
+    private static JObject InstallFixedBattles(bool dryRun, bool expansion = false, bool late = false)
     {
         MiniwowAndroidBuildSetup.RequireIdentity();
-        string folder = expansion ? "Library/GameCLI/DFIX174Assets/" : "Library/GameCLI/FixedBattles/";
+        string folder = late ? "Library/GameCLI/DFIX500Assets/"
+            : expansion ? "Library/GameCLI/DFIX174Assets/" : "Library/GameCLI/FixedBattles/";
         const string prefix = "Assets/Data/Scenes/Battle/";
         var bindings = JObject.Parse(File.ReadAllText(folder + "bindings.json"));
         var particles = JArray.Parse(File.ReadAllText(folder + "effects-source.json"));
@@ -31,6 +33,13 @@ public static partial class MiniwowBattleFoundationAssetsSetup
                 || destinations.Any(path => !rooms.Properties().Any(room => prefix + room.Name + ".prefab" == path))
                 || bindings["plays"].Count() != 49 || particles.Count != 18 || audit["unresolved"].Any())
                 throw new InvalidDataException("Unexpected fixed expansion source selection.");
+        }
+        else if (late)
+        {
+            var ids = rooms.Properties().SelectMany(room => room.Value.Values<int>("id")).ToArray();
+            if (rooms.Count != 13 || ids.Length != 4000 || ids.Distinct().Count() != ids.Length
+                || bindings["plays"].Count() != 95 || particles.Count != 48 || audit["unresolved"].Any())
+                throw new InvalidDataException("Unexpected late fixed encounter inputs.");
         }
         else if (rooms.Count != 2 || rooms["map_30"]?.Count() != 40 || rooms["map_31"]?.Count() != 24
             || bindings["plays"].Count() != 11 || particles.Count != 3 || audit["unresolved"].Any())
