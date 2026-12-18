@@ -1,0 +1,9 @@
+﻿condition,count,shape,first,last,max_goal,basis,consumer,success,restore
+PassedBattleId,146,OneParamCondition,63826,64215,1,历史首通,BattleEntryEntity.Check→HomeVillageEntity.SettleFight→BattleSystem.ReportPassed,SettleFight 固定战首胜,passedStages → TaskEntity.Apply / TaskReceipt
+GuildLevelTo,23,EmptyCondition,64263,64285,39,当前等级,HomeSettlement.RequiredBossID→VillageTaskObservations.ReportProgress,UpgradeSettlement 成功,settlementUpgradeReceipts → TaskEntity.Apply / TaskReceipt
+AreaExploreLevelTo,145,OneParamCondition,63827,64216,11,当前等级,ExploreEntity.UpgradeLevel→ExploreSystem.ReportProgress,UpgradeLevel 扣料升级,explore.areaLevels → TaskEntity.Apply / TaskReceipt
+ForgeAnyEquipment,30,EmptyCondition,63828,64214,3,激活后按件,BlacksmithEntity.Forge→ActivateForgeTasks(签发基线) / ReportEquipment→TaskEntity,Forge 成功入库,forgeBaseline + forgeCarry / forged → TaskEntity.Apply / TaskReceipt
+CumulativeAdventureSelectArea,14,OneParamCondition,63839,64190,1,历史选区,ExploreEntity.RefreshAreaUnlocks→ExploreSystem.ReportProgress,SelectExploreArea Applied,explore.areaSelections → TaskEntity.Apply / TaskReceipt
+ClearDesignatedDungeonChapter,15,OneParamCondition,63840,64217,1,历史胜层,HomeVillageEntity.TowerProgressFor,塔层胜利入账,tower.victories → TaskEntity.Apply / TaskReceipt
+BuildingUpLevelTo,30,OneParamCondition,63841,64262,200,当前等级,HomeBuildingLevel→VillageTaskObservations.ReportProgress,BuildingEntity 校验升级并扣款,buildingUpgradeReceipts → TaskEntity.Apply / TaskReceipt
+ManorGatherResourceTimes,15,TwoParamCondition,63843,64220,5,激活后按点,RecordManorGather→RecordManorTask(结算点数),DeliverManor 本人防守或自采到账,manor.activeCounts → TaskEntity.Apply / TaskReceipt

@@ -18,3 +18,11 @@
 # Frozen verification manifests hash raw script bytes, including their line endings.
 /tools/continuous-01-14/**/*.py -text whitespace=cr-at-eol
 /tools/continuous-01-14/**/*.cs -text whitespace=cr-at-eol
+# Preserve MW-052 frozen evidence and the two chapter inputs byte-for-byte.
+/tools/mainline-chapters-41-113/** -text whitespace=cr-at-eol
+/tools/full-game-gap-audit/chapters.csv -text whitespace=cr-at-eol
+/tools/full-game-gap-audit/chapter-guides.csv -text whitespace=cr-at-eol
+/client/Assets/Data/Jsons/Excels/TaskChapterConfig.bytes text eol=crlf
+/tools/growth-capability-batch/m/verify.py text eol=crlf
+/tools/task-config/chapter-release.json text eol=crlf
+/tools/task-config/verify.py -text whitespace=cr-at-eol

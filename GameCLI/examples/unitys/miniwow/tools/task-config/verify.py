@@ -56,7 +56,7 @@ assert len(settings) == 1 and settings['1']['ID'] == 1
 assert str(settings['1']['InitialChapterID']) in tables['TaskChapter']
 release = read(ROOT/'tools/task-config/chapter-release.json')
 terminal = release['chapter']
-assert (terminal, release['count']) in ((27, 2), (28, 10), (28, 11), (33, 5), (40, 4))
+assert (terminal, release['count']) in ((27, 2), (28, 10), (28, 11), (33, 5), (40, 4), (113, 5))
 deferred = []
 for chapter in tables['TaskChapter'].values():
     expected = chapter['ID'] + 1 if 1 <= chapter['ID'] < terminal else 0

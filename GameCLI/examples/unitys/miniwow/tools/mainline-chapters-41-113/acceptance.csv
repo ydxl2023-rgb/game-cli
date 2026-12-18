@@ -1,0 +1,35 @@
+round,item,status,evidence,conclusion
+R1,freeze,passed,R1.json,1220项独立复算
+R1,chapter,passed,chapters.csv + boundaries.csv,114定义中可达113章747项
+R1,tasks,passed,tasks-418.csv + rewards.csv + conditions.csv,418位置独立核对8类3形及奖励
+R1,guide,passed-static,guides.csv + validation.json,167入口680节点1608引用
+R1,consumer,passed-reuse,consumers.csv + evidence-reuse.csv,10行原件与10片哈希覆盖8类
+R1,logic,passed-isolated,ChapterLogic/20261218-175025-9768,73章及418领取逻辑含异常重复
+R1,pending,passed-reuse,MW052-PreB/00001~5,63825领取及41接续重启
+R1,claimed,passed,MW052-R1A/00001~5,全领旧档进41重启
+R1,history,passed,MW052-R1C/00001~5,63826手领到账重启后64263
+R1,layout,passed,MW052-R1A/011~017 + clip2~3,4档及安全区滚动重开
+R1,navigation,passed,MW052-R1A/044 + clip3,106012唯一选中且手指清除
+R1,return,tool-failed,raw/R1A.log,CloseClick未派发返回未验
+R1,tail-mechanism,passed-reuse,MW056-R3B/00031~61,63821同参数与末章机制
+R1,tail-live,unverified,raw/checkpoint-search.json,无合法后段输入
+R1,code,passed,raw/check-1797587353451-all.json,517文件26条既有复核
+R1,architecture,incomplete,raw/check-1797587353451-architecture.json,9条件编译已按R2符号补查
+R1,assets,passed-reuse,DFIX/verify-assets.log + FixedBattles/shader-audit.json,资产未变
+R1,compile,passed,raw/compile.json + raw/console.json,编译完成错误0
+R1,restore,passed,MW052-PreB + MW052-R1A + MW052-R1C restoration.json,正常异常精确恢复与清理
+R1,balance,deferred,DEVELOPMENT-WORKFLOW.md,自然经济成长及Android延期
+R2,freeze,passed,R2.json + raw/boundary-R1.py,1220项匹配仅工具变化
+R2,safe-area,passed,MW052-R2Return/006~009 + clip2,2400模拟安全区返回主城
+R2,return,passed,MW052-R2Return/013~018 + clip3,关卡列表到地图再回城输入恢复
+R2,restore,passed,MW052-R2Return/restoration.json,恢复一致无残留
+R2,tail-live,unverified,raw/checkpoint-search.json,沿用R1缺口无可用尾段输入
+R2,overall,in_progress,raw/52.txt,已退回工具项通过仍缺真实代表尾段
+R3,freeze,passed,R3.json,1232项匹配R2全量保留
+R3,synthetic,passed,MW052/synthetic/112和113/delta.json,授权人工隔离档逐字段比对
+R3,boundary,passed,MW052-R3-112/00001~5,预置待领实领64215进113重启
+R3,gather,passed,MW052-R3-113/00001~17,五次本人采集交付到账计数0至5
+R3,terminal,passed,MW052-R3-113/00018~21,实领64220一次终止重启未派114
+R3,media,passed-with-note,112片1及113片1~3,114锁态通用文案有误导风险
+R3,restore,passed,两组restoration.json,命名空间及typed复核通过无残留
+R3,overall,passed,REVIEW.md,按用户授权分段实测通过正式架构仍incomplete
