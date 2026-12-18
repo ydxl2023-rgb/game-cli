@@ -124,7 +124,7 @@ public static class HomeTerrainSetup
         terrain.drawInstanced = true;
         terrain.heightmapPixelError = 5f;
         terrain.drawTreesAndFoliage = false;
-        var shader = Shader.Find("Universal Render Pipeline/Terrain/Lit");
+        var shader = Shader.Find("Rpg3x/Home/Ground");
         if (!shader)
             throw new InvalidOperationException("URP Terrain shader is unavailable.");
         var material = new Material(shader) { name = "HomeTerrain" };

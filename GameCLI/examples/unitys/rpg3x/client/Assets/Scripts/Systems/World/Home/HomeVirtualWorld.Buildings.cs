@@ -23,6 +23,60 @@ public sealed partial class HomeVirtualWorld
         return invasionTarget.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero ? invasionTarget : null;
     }
 
+    /// <summary>Fixed simulation deadlines for buildings under construction.</summary>
+    private readonly List<(int id, long end, int ticks)> repairs = new List<(int, long, int)>();
+
+    /// <summary>Construction deadlines sampled only after the worker completes its batch.</summary>
+    public IReadOnlyList<(int id, long end, int ticks)> buildingRepairs => repairs;
+
+    /// <summary>Keep destroyed buildings out of combat until construction finishes.</summary>
+    /// <param name="buildingId">Identity of the damaged scene building.</param>
+    /// <returns>Whether the simulation accepted this repair.</returns>
+    public bool RepairBuilding(int buildingId)
+    {
+        if (!TryFindActor(buildingId, out var value) || !(value is BuildingActor building)
+            || building.campId != campId || !deadActors.Contains(buildingId)
+            || repairs.Any(item => item.id == buildingId))
+            return false;
+
+        var setting = (HomeVirtualWorldConfigure)configure;
+        var duration = setting.buildings.First(item => item.buildingId == buildingId).repairDuration;
+        int ticks = Math.Max(1, f64.RoundToInt(duration / deltaTime));
+        repairs.Add((buildingId, currentTick + ticks, ticks));
+
+        return true;
+    }
+
+    /// <summary>Finish each due repair once on the simulation thread.</summary>
+    private void UpdateBuildingRepairs()
+    {
+        for (int i = repairs.Count - 1; i >= 0; i--)
+        {
+            var repair = repairs[i];
+            if (currentTick + 1 < repair.end)
+                continue;
+
+            repairs.RemoveAt(i);
+            RestoreBuilding(repair.id);
+        }
+    }
+
+    /// <summary>Restore health and refresh the shared siege objective.</summary>
+    /// <param name="buildingId">Building completing construction.</param>
+    private void RestoreBuilding(int buildingId)
+    {
+        deadActors.Remove(buildingId);
+        var building = FindActor(buildingId);
+        var maximum = building.GetPropertyValue((int)UnitProperty.MaxHp);
+        building.SetPropertyBaseValue((int)UnitProperty.Hp, maximum);
+        EmitCommand(RenderCommand.CreateHealth(buildingId, maximum, maximum));
+        eventRevision++;
+
+        var setting = (HomeVirtualWorldConfigure)configure;
+        if (invasionTarget == null || invasionTarget.actorId != setting.invasionBuildingId)
+            RefreshInvasionTarget(setting);
+    }
+
     /// <summary>Install authored buildings before autonomous monsters.</summary>
     /// <param name="setting">Detached scene definitions and saved state.</param>
     private void InstallBuildings(HomeVirtualWorldConfigure setting)
@@ -43,25 +97,39 @@ public sealed partial class HomeVirtualWorld
             PublishDeath(value);
         }
 
+        if (setting.checkpoint != null)
+        {
+            foreach (var saved in setting.checkpoint.buildings)
+            {
+                if (saved.repairing)
+                    RepairBuilding(saved.buildingId);
+            }
+        }
+
         RefreshInvasionTarget(setting);
     }
 
-    /// <summary>Prefer the well, then the closest surviving building to its footprint.</summary>
+    /// <summary>Prefer the spring, then the closest surviving building to its footprint.</summary>
     /// <param name="setting">Home building and wave definitions.</param>
     private void RefreshInvasionTarget(HomeVirtualWorldConfigure setting)
     {
-        if (!TryFindActor(setting.invasionBuildingId, out var well) || !(well is BuildingActor center))
+        if (!TryFindActor(setting.invasionBuildingId, out var spring) || !(spring is BuildingActor center))
             return;
 
         var origin = GetActorPosition(center.actorId);
-        invasionTarget = setting.buildings.Where(item => item.campId == center.campId)
+        var next = setting.buildings.Where(item => item.campId == center.campId)
             .Select(item => (BuildingActor)FindActor(item.buildingId))
             .Where(value => value.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero)
             .OrderByDescending(value => value == center)
             .ThenBy(value => F64Vector3D.Distance(origin, value.ClosestPoint(origin)))
             .ThenBy(value => value.actorId).FirstOrDefault();
 
-        // With no buildings left, use the well ruins only as a rally point.
+        if (next != null && next == invasionTarget)
+            return;
+
+        invasionTarget = next;
+
+        // With no buildings left, use the spring ruins only as a rally point.
         PrepareInvasionFlow(setting, invasionTarget ?? center);
     }
 

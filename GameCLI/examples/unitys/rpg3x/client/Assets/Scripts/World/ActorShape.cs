@@ -21,6 +21,9 @@ namespace Oathx.Battle.Render
         /// </summary>
         public const string run = "run";
 
+        /// <summary>Walk cycle shared by the hero weapon controllers.</summary>
+        public const string walk = "walk";
+
         /// <summary>
         /// Speed threshold used by the original controller's locomotion transitions.
         /// </summary>
@@ -288,8 +291,9 @@ namespace Oathx.Battle.Render
         /// <summary>Enter the original death state after logical skill cleanup.</summary>
         public virtual void PlayDeath()
         {
+            previous = current;
+            model.SetActive(true);
             SetLocomotion(0f);
-            animator.SetBool("walk", false);
             animator.SetBool("block", false);
             animator.SetBool("stun", false);
             animator.speed = 1f;
@@ -508,12 +512,15 @@ namespace Oathx.Battle.Render
         /// Change locomotion without restarting its state.
         /// </summary>
         /// <param name="speed">Continuous animator speed parameter.</param>
-        public void SetLocomotion(float speed)
+        /// <param name="walk">Select the walk cycle instead of running.</param>
+        public void SetLocomotion(float speed, bool walk = false)
         {
             if (animator)
             {
-                animator.SetFloat(ActorAnimationNames.speed, speed);
-                animator.SetBool(ActorAnimationNames.run, speed > ActorAnimationNames.movingSpeed);
+                // The legacy controller uses speed as a Run transition condition.
+                animator.SetFloat(ActorAnimationNames.speed, walk ? 0f : speed);
+                animator.SetBool(ActorAnimationNames.run, !walk && speed > ActorAnimationNames.movingSpeed);
+                animator.SetBool(ActorAnimationNames.walk, walk && speed > 0f);
             }
         }
 
@@ -576,12 +583,26 @@ namespace Oathx.Battle.Render
             transform.localScale = template.transform.localScale;
             heading = template.transform.localRotation;
             transform.SetLocalPositionAndRotation(Vector3.zero, heading);
+            ResetAnimator(template.animator.GetBool(ActorAnimationNames.fight));
+        }
+
+        /// <summary>Restore original materials, shadow and pose after a hero returns to life.</summary>
+        public void Revive()
+        {
+            bool armed = animator.GetBool(ActorAnimationNames.fight);
+            Recycle();
+            ResetAnimator(armed);
+        }
+
+        /// <summary>Enter a clean resting state with the current equipment.</summary>
+        /// <param name="armed">Whether the actor holds a drawn weapon.</param>
+        private void ResetAnimator(bool armed)
+        {
             model.SetActive(true);
             animator.enabled = true;
             animator.Rebind();
             animator.speed = 1f;
             SetLocomotion(0f);
-            bool armed = template.animator.GetBool(ActorAnimationNames.fight);
             SetAnimationBool(ActorAnimationNames.dead, false);
             SetAnimationBool(ActorAnimationNames.fight, armed);
             Play(armed ? ActorAnimationNames.fightState : ActorAnimationNames.idle);
@@ -593,7 +614,9 @@ namespace Oathx.Battle.Render
         /// <summary>Destroy the owned model and private controller.</summary>
         public virtual void Dispose()
         {
-            Recycle();
+            if (model)
+                Recycle();
+
             foreach (var clip in skillClips)
                 UnityEngine.Object.Destroy(clip);
             UnityEngine.Object.Destroy(skillController);

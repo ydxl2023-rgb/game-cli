@@ -26,29 +26,70 @@ public sealed partial class HomeVirtualWorld
     /// <param name="skill">Original skill rules.</param>
     /// <param name="executionId">Direct strike execution, or zero for effect-owned impacts.</param>
     /// <param name="entry">Original direct hit presentation reference.</param>
-    private void ApplyDamage(IActor caster, IActor target, WorldSkillConfigure skill,
-        long executionId = 0, SkillFrameEvent entry = default)
+    private bool ApplyDamage(IActor caster, IActor target, WorldSkillConfigure skill,
+        long executionId = 0, SkillFrameEvent entry = default, int portions = 1)
     {
+        if (skill.skillType == 2 && target is BuildingActor)
+            return false;
+
         if (target.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
-            return;
+            return false;
 
         bool canBlock = target == actor ? ((HomeVirtualWorldConfigure)configure).canBlock
             : monsterControls.TryGetValue(target.actorId, out var control) && control.candidate.canBlock;
         var previousMp = target.TryGetProperty((int)UnitProperty.Mp, out var mp) ? mp.finalValue : f64.Zero;
-        var result = BattleDamage.Apply(caster, target, skill.damageRate,
-            effects.Evaluate(target, caster, skill.value), skill.skillType == 2, canBlock, damageRandom);
+        int id = skill.skill.skillId;
+        if (skill.skillType != 2 && caster.campId != target.campId)
+        {
+            Engage(caster);
+            Engage(target);
+        }
+
+        var shield = Stat(target, UnitProperty.Shield);
+        var talent = PrepareHit(caster, target, id, skill.skillType == 2);
+        var result = BattleDamage.Apply(caster, target, skill.damageRate / f64.FromInt(portions),
+            effects.Evaluate(target, caster, skill.value), skill.skillType == 2, canBlock, damageRandom, talent);
+
+        if (shield > Stat(target, UnitProperty.Shield))
+            ConsumeBarriers(target, shield - Stat(target, UnitProperty.Shield));
 
         if (result.hpChange < f64.Zero && !result.dead && caster is MasterActor
             && caster.campId != target.campId && monsters.ContainsKey(target.actorId))
-            monsterControls[target.actorId].AddHatred(caster, -result.hpChange);
+        {
+            int threat = caster.TryGetSkill(tauntId, out _) ? 200 : 100;
+            if (training.TryGetValue(caster.actorId, out var owner))
+            {
+                threat += owner[20206] * 10 - owner[22203] * 10 - owner[23203] * 12;
+                if (id == 13002 && Aura(caster, 23215) != null)
+                    threat = 0;
+            }
+
+            if (threat > 0)
+                monsterControls[target.actorId].AddHatred(caster, -result.hpChange * f64.Ratio(threat, 100));
+        }
 
         damageResolved?.Invoke(caster.actorId, target.actorId, result);
-        if ((result.flags & (BattleDamageFlags.NoHit | BattleDamageFlags.Dodge)) != 0)
-            return;
+        if (skill.skillType != 2)
+            AfterStrike(caster, target, id, executionId == 0 ? -currentTick : executionId, result);
+        else if (result.hpChange >= f64.Zero && result.damage > f64.Zero && training.TryGetValue(caster.actorId, out var healer))
+            AfterHeal(caster, target, id, result, healer);
 
-        if (target is BuildingActor && caster.campId != campId && target.campId == campId
-            && result.hpChange < f64.Zero && !result.dead)
-            AlertDefenders(caster, target.actorId);
+        if (result.hpChange > f64.Zero && caster is MasterActor && skill.skillType == 2)
+        {
+            int reduction = training.TryGetValue(caster.actorId, out var priest) ? 8 * priest[22009] : 0;
+            var threat = result.hpChange * f64.Ratio(100 - reduction, 200);
+            foreach (var enemy in Nearby(caster.enemies, GetActorPosition(target.actorId), f64.FromInt(8)))
+            {
+                if (monsters.ContainsKey(enemy.actorId))
+                    monsterControls[enemy.actorId].AddHatred(caster, threat);
+            }
+        }
+
+        if ((result.flags & (BattleDamageFlags.NoHit | BattleDamageFlags.Dodge)) != 0)
+            return false;
+
+        if (caster.campId != campId && target.campId == campId && result.hpChange < f64.Zero && !result.dead)
+            AlertDefenders(caster, target);
 
         if (result.hpChange != f64.Zero)
             DispatchPassive(target, "HpChange");
@@ -69,5 +110,7 @@ public sealed partial class HomeVirtualWorld
 
         BattleEffect.Execute(effects, target, caster, effects.AllocateSourceId(),
             skill.skill.skillId, skill.effects.effects);
+
+        return true;
     }
 }

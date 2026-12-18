@@ -117,6 +117,12 @@ namespace Config
         public const int CONST_FACILITY_NPC_NAME_WIDGET = 90007;
         public const int CONST_FACILITY_NPC_ARRIVAL_EFFECT = 90008;
         public const int CONST_DISASTER_FIRE_EFFECT = 90009;
+        public const int CONST_STARTER_BAG = 90010;
+        public const int CONST_DISMANTLE_RESOURCE = 90011;
+        public const int CONST_TALENT_INITIAL = 90012;
+        public const int CONST_TALENT_PER_LEVEL = 90013;
+        public const int CONST_TALENT_COST = 90014;
+        public const int CONST_INITIAL_HERO_SKILLS = 90015;
         /// <summary>
         /// config ConstConfig table
         /// </summary>

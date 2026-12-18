@@ -94,7 +94,10 @@ namespace Oathx.Battle
         Hit,
 
         /// <summary>Authoritative health sample.</summary>
-        Health
+        Health,
+
+        /// <summary>Restore an existing fallen actor before its new pose is applied.</summary>
+        Revive
     }
 
     /// <summary>
@@ -158,6 +161,10 @@ namespace Oathx.Battle
         public f64 speed
         { get; }
 
+        /// <summary>Use the walking gait for this locomotion sample.</summary>
+        public bool walking
+        { get; }
+
         /// <summary>
         /// Animator state name.
         /// </summary>
@@ -205,6 +212,7 @@ namespace Oathx.Battle
             position = default;
             direction = default;
             speed = default;
+            walking = false;
             animationName = null;
             executionId = 0;
             frameEvent = default;
@@ -230,10 +238,11 @@ namespace Oathx.Battle
         /// <param name="source">Source actor for confirmed hits.</param>
         /// <param name="currentHealth">Current logical health.</param>
         /// <param name="maximumHealth">Maximum logical health.</param>
+        /// <param name="walk">Select the walking gait.</param>
         private RenderCommand(RenderOp operation, int id, F64Vector3D point, F64Vector3D heading,
             f64 value, string state, long execution = 0, SkillFrameEvent entry = default,
             bool cancelled = false, BattleVisualCommand visual = null, WorldTime calendar = default, int source = 0,
-            f64 currentHealth = default, f64 maximumHealth = default)
+            f64 currentHealth = default, f64 maximumHealth = default, bool walk = false)
         {
             op = operation;
             actorId = id;
@@ -244,6 +253,7 @@ namespace Oathx.Battle
             position = point;
             direction = heading;
             speed = value;
+            walking = walk;
             animationName = state;
             executionId = execution;
             frameEvent = entry;
@@ -284,6 +294,14 @@ namespace Oathx.Battle
         public static RenderCommand CreateDeath(int actorId)
         {
             return new RenderCommand(RenderOp.Death, actorId, default, default, default, null);
+        }
+
+        /// <summary>Reset death and dissolve presentation on an existing hero.</summary>
+        /// <param name="actorId">Returning hero identity.</param>
+        /// <returns>Ordered revival command.</returns>
+        public static RenderCommand CreateRevive(int actorId)
+        {
+            return new RenderCommand(RenderOp.Revive, actorId, default, default, default, null);
         }
 
         /// <summary>Capture a calendar update without an actor target.</summary>
@@ -352,10 +370,11 @@ namespace Oathx.Battle
         /// </summary>
         /// <param name="id">Actor identity.</param>
         /// <param name="speed">Animation speed parameter.</param>
+        /// <param name="walk">Use the walking gait while moving.</param>
         /// <returns>Locomotion command.</returns>
-        public static RenderCommand CreateLocomotion(int id, f64 speed)
+        public static RenderCommand CreateLocomotion(int id, f64 speed, bool walk = false)
         {
-            return new RenderCommand(RenderOp.Locomotion, id, default, default, speed, null);
+            return new RenderCommand(RenderOp.Locomotion, id, default, default, speed, null, walk: walk);
         }
 
         /// <summary>

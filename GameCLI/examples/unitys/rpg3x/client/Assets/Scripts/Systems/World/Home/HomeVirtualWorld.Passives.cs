@@ -36,7 +36,8 @@ public sealed partial class HomeVirtualWorld
 
                 var targets = definition.targetType == 0 ? new[] { owner }
                     : definition.skillType == 2 ? owner.friends.Concat(new[] { owner }) : owner.enemies;
-                var target = targets.Where(value => value.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero)
+                var target = targets.Where(value => definition.skillType != 2 || !(value is BuildingActor))
+                    .Where(value => value.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero)
                     .OrderBy(value => value.actorId).FirstOrDefault(value =>
                     {
                         var distance = F64Vector3D.Distance(GetActorPosition(owner.actorId),

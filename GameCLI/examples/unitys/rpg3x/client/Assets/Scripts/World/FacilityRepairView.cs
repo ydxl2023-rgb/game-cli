@@ -17,6 +17,9 @@ namespace Oathx.Battle.Render
         /// <summary>Complete model's shared palette materials.</summary>
         private readonly Material[] materials;
 
+        /// <summary>Per-renderer window emission shares the damage tint block.</summary>
+        private readonly MaterialPropertyBlock windows = new MaterialPropertyBlock();
+
         /// <summary>Normalized construction appearance loaded with the world.</summary>
         private readonly GameObject effectTemplate;
 
@@ -27,7 +30,7 @@ namespace Oathx.Battle.Render
         private readonly Bounds bounds;
 
         /// <summary>Configured presentation duration in seconds.</summary>
-        private readonly float duration;
+        public float duration { get; }
 
         /// <summary>Separate damaged decorations removed with the completed appearance.</summary>
         private readonly GameObject[] damagedObjects;
@@ -39,7 +42,7 @@ namespace Oathx.Battle.Render
         private GameObject ambient;
 
         /// <summary>Presentation time remaining; paused with the world.</summary>
-        private float remaining;
+        public float remaining { get; private set; }
 
         /// <summary>Whether construction is currently visible.</summary>
         public bool isRepairing
@@ -84,13 +87,25 @@ namespace Oathx.Battle.Render
         /// <summary>Begin visual construction after the server has committed the repair.</summary>
         public void Begin()
         {
-            effect = Object.Instantiate(effectTemplate, parent, false);
-            effect.name = "FacilityConstruction_" + filter.name;
-            effect.transform.position = new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
-            effect.transform.localScale = Vector3.one * Mathf.Max(bounds.size.x, bounds.size.z);
+            effect = CreateConstruction(bounds, filter.name);
             remaining = duration;
-            foreach (var particles in effect.GetComponentsInChildren<ParticleSystem>(true))
+        }
+
+        /// <summary>Play the same construction effect without replacing an unlocked building's mesh.</summary>
+        /// <param name="area">World-space envelope of the work site.</param>
+        /// <param name="site">Scene or simulation identity.</param>
+        /// <returns>Effect owned by the current construction.</returns>
+        public GameObject CreateConstruction(Bounds area, string site)
+        {
+            var instance = Object.Instantiate(effectTemplate, parent, false);
+            instance.name = "FacilityConstruction_" + site;
+            instance.transform.position = new Vector3(area.center.x, area.min.y, area.center.z);
+            instance.transform.localScale = Vector3.one * Mathf.Max(area.size.x, area.size.z);
+
+            foreach (var particles in instance.GetComponentsInChildren<ParticleSystem>(true))
                 particles.Play(false);
+
+            return instance;
         }
 
         /// <summary>Advance construction without changing persistent task data.</summary>
@@ -122,6 +137,19 @@ namespace Oathx.Battle.Render
             }
         }
 
+        /// <summary>Light only the masked panes of a completed, standing building.</summary>
+        /// <param name="lit">Whether the building has power at night.</param>
+        public void SetWindowLight(bool lit)
+        {
+            var material = materials[0];
+            if (!isComplete || !material.IsKeywordEnabled("_EMISSION"))
+                return;
+
+            renderer.GetPropertyBlock(windows, 0);
+            windows.SetColor("_EmissionColor", lit ? material.GetColor("_EmissionColor") : Color.black);
+            renderer.SetPropertyBlock(windows, 0);
+        }
+
         /// <summary>Keep particle and tool animation clocks aligned with world pause.</summary>
         /// <param name="paused">Whether presentation should freeze.</param>
         public void SetPaused(bool paused)
@@ -138,17 +166,23 @@ namespace Oathx.Battle.Render
             }
 
             if (effect)
-            {
-                foreach (var animator in effect.GetComponentsInChildren<Animator>(true))
-                    animator.speed = paused ? 0f : 1f;
+                PauseConstruction(effect, paused);
+        }
 
-                foreach (var particles in effect.GetComponentsInChildren<ParticleSystem>(true))
-                {
-                    if (paused)
-                        particles.Pause(false);
-                    else
-                        particles.Play(false);
-                }
+        /// <summary>Synchronize construction tools and particles with world pause.</summary>
+        /// <param name="instance">Live construction effect.</param>
+        /// <param name="paused">Whether the world is paused.</param>
+        public static void PauseConstruction(GameObject instance, bool paused)
+        {
+            foreach (var animator in instance.GetComponentsInChildren<Animator>(true))
+                animator.speed = paused ? 0f : 1f;
+
+            foreach (var particles in instance.GetComponentsInChildren<ParticleSystem>(true))
+            {
+                if (paused)
+                    particles.Pause(false);
+                else
+                    particles.Play(false);
             }
         }
 

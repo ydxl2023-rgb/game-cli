@@ -9,7 +9,7 @@ using Oathx.Rpc;
 /// <summary>
 /// Implements local protocols and posts replies through the shared RPC entry.
 /// </summary>
-public sealed class LocalServer : IDisposable
+public sealed partial class LocalServer : IDisposable
 {
     /// <summary>
     /// Server-owned persistence service.
@@ -76,6 +76,33 @@ public sealed class LocalServer : IDisposable
         sessionToken = null;
 
         database.Dispose();
+    }
+
+    /// <summary>Resolve talent changes on the local server worker.</summary>
+    /// <param name="request">Requested action and target hero.</param>
+    [RpcOfflineCallLocal]
+    public void ChangeTalent(ReqChangeTalent request)
+    {
+        Enqueue(() =>
+        {
+            var error = ServerError.Unauthorized;
+            TalentResponse result = null;
+            if (!string.IsNullOrEmpty(sessionToken) && sessionToken == request.sessionToken)
+            {
+                try
+                {
+                    result = database.ChangeTalent(request);
+                    error = result != null ? ServerError.None : ServerError.InvalidRequest;
+                }
+                catch (Exception exception)
+                {
+                    ReportError(exception);
+                    error = ServerError.StorageFailure;
+                }
+            }
+
+            Reply(XRpcType.Tcp, nameof(ChangeTalent), (int)error, result ?? new TalentResponse());
+        });
     }
 
     /// <summary>
@@ -198,9 +225,7 @@ public sealed class LocalServer : IDisposable
         {
             try
             {
-                database.SaveWorld(request.checkpoint);
-                response.worldId = request.checkpoint.worldId;
-                response.checkpoint = request.checkpoint;
+                response = database.SaveWorld(request.checkpoint);
                 error = ServerError.None;
             }
             catch (Exception exception)
@@ -251,7 +276,8 @@ public sealed class LocalServer : IDisposable
     [RpcOfflineCallLocal]
     public void TaskFinishTalk(ReqTaskFinishTalk request)
     {
-        Enqueue(() => ReplyTask(nameof(TaskFinishTalk), request.sessionToken, () => database.FinishTaskTalk(request.taskId)));
+        Enqueue(() => ReplyTask(nameof(TaskFinishTalk), request.sessionToken,
+            () => database.FinishTaskTalk(request.taskId, request.villageMinute)));
     }
 
     /// <summary>Validate and commit a configured facility interaction.</summary>
@@ -260,6 +286,67 @@ public sealed class LocalServer : IDisposable
     public void TaskInteract(ReqTaskInteract request)
     {
         Enqueue(() => ReplyTask(nameof(TaskInteract), request.sessionToken, () => database.InteractTask(request)));
+    }
+
+    /// <summary>Serialize fuel changes together with inventory and task updates.</summary>
+    /// <param name="request">Chief position and campfire command.</param>
+    [RpcOfflineCallLocal]
+    public void Campfire(ReqCampfire request)
+    {
+        Enqueue(() => ReplyTask(nameof(Campfire), request.sessionToken, () => database.Campfire(request)));
+    }
+
+    /// <summary>Process authenticated mail on the local server worker.</summary>
+    /// <param name="request">Mailbox operation and session token.</param>
+    [RpcOfflineCallLocal]
+    public void VillageMail(ReqVillageMail request)
+    {
+        Enqueue(() =>
+        {
+            var error = ServerError.Unauthorized;
+            VillageMailResponse result = null;
+            if (!string.IsNullOrEmpty(sessionToken) && sessionToken == request.sessionToken)
+            {
+                try
+                {
+                    result = database.VillageMail(request);
+                    error = result != null ? ServerError.None : ServerError.InvalidRequest;
+                }
+                catch (Exception exception)
+                {
+                    ReportError(exception);
+                    error = ServerError.StorageFailure;
+                }
+            }
+
+            Reply(XRpcType.Tcp, nameof(VillageMail), (int)error, result ?? new VillageMailResponse());
+        });
+    }
+
+    /// <summary>Resolve inventory changes on the local server worker.</summary>
+    [RpcOfflineCallLocal]
+    public void ChangeBag(ReqChangeBag request)
+    {
+        Enqueue(() =>
+        {
+            var error = ServerError.Unauthorized;
+            BagResponse result = null;
+            if (!string.IsNullOrEmpty(sessionToken) && sessionToken == request.sessionToken)
+            {
+                try
+                {
+                    result = database.ChangeBag(request);
+                    error = result != null ? ServerError.None : ServerError.InvalidRequest;
+                }
+                catch (Exception exception)
+                {
+                    ReportError(exception);
+                    error = ServerError.StorageFailure;
+                }
+            }
+
+            Reply(XRpcType.Tcp, nameof(ChangeBag), (int)error, result ?? new BagResponse());
+        });
     }
 
     /// <summary>Receive a task reward after its condition has completed.</summary>
@@ -363,6 +450,30 @@ public sealed class LocalServer : IDisposable
             data.heros.Add(hero);
             if (hero.unlocked)
                 data.mainHeroId = hero.heroId;
+        }
+
+        var gifts = Config.Excel.propConstById(Config.Excel.CONST_STARTER_BAG).Value;
+        var resource = int.Parse(Config.Excel.propConstById(Config.Excel.CONST_DISMANTLE_RESOURCE).Value);
+        foreach (var gift in Newtonsoft.Json.JsonConvert.DeserializeObject<int[][]>(gifts))
+        {
+            var config = Config.Excel.itemConfig[gift[0]];
+            var item = new ItemData
+            {
+                guid = Guid.NewGuid().ToString("N"),
+                propId = config.ID,
+                quality = config.Quality
+            };
+
+            if (config.PartType > 0)
+            {
+                item.mainAttrs = new[]
+                {
+                    new ItemAttribute { attrId = (int)UnitProperty.Defense, value = gift[1] }
+                };
+                item.resolvePrice = new ItemResource { resourceId = resource, number = config.Quality };
+            }
+
+            data.bag.items.Add(item);
         }
 
         if (data.mainHeroId == 0)

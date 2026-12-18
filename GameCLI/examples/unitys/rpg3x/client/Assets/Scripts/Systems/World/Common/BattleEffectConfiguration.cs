@@ -364,6 +364,8 @@ public static class BattleEffectConfiguration
                 effect.level = row.Count > 4 ? (int)row[4] : 1;
                 break;
             case BattleEffectKind.HealChain:
+                effect.sourceBone = 43; // WeaponMount
+                effect.targetBone = 3; // Hit (spine_02)
                 effect.mode = (int)row[1];
                 effect.offset = Vector(row[2]);
                 effect.duration = Number(row[3]);

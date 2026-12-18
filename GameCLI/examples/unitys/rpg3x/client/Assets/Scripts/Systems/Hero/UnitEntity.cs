@@ -197,7 +197,7 @@ public abstract class UnitEntity : XEntity
     /// <param name="target">Detached numerical container being initialized.</param>
     /// <param name="property">Destination property identifier.</param>
     /// <param name="value">Unscaled configuration or derived value.</param>
-    private static void SetProperty(Property[] target, UnitProperty property, decimal value)
+    protected static void SetProperty(Property[] target, UnitProperty property, decimal value)
     {
         var rounded = Math.Floor(value * 100m + 0.5m) / 100m;
         target[(int)property] = new Property(checked((int)(rounded * GetPropertyScale(property))));

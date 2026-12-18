@@ -23,6 +23,10 @@ public sealed class WorldBuildingConfigure
     public F64Vector3D max
     { get; set; }
 
+    /// <summary>Time to rebuild from zero health, measured in simulation seconds.</summary>
+    public f64 repairDuration
+    { get; set; }
+
     /// <summary>Configured maxHp.</summary>
     public f64 maxHp
     { get; set; }

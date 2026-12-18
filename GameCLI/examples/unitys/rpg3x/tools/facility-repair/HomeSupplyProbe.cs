@@ -118,7 +118,7 @@ public static class HomeSupplyProbe
             server.Dispose();Require(true,"COMBAT");
             yield break;
         }
-        var order=new[]{59005,59006,62002,62003,59007,59008,59009,62004,59013,59014,59015,62001,59010,59011,59012,59016};
+        var order=new[]{59005,59006,62002,62003,59007,59008,59009,62004,59013,59014,59015,59019,62001,59010,59011,59012,59016};
         for(int index=0;index<order.Length-1;index++)
         {
             int id=order[index];
@@ -198,7 +198,7 @@ public static class HomeSupplyProbe
             if(id==59007)Require(master.GetResourceValue(77001)>initialFlower&&master.GetResourceValue(70001)<initialGold,"purchase consumes coins and grants herb");
             if(id==59008)Require(master.GetResourceValue(77001)<initialFlower&&master.GetResourceValue(77101)>initialPotion,"recipe consumes herbs and produces potion");
             if(id==59009)Require(master.GetResourceValue(77101)<initialPotion && !master.GetRecruitedHero(59006).injured,"treatment consumes potion and heals recruit");
-            if(id==59009||id==59014||id==59015)
+            if(id==59009||id==59014||id==59015||id==59019)
             {
                 var recruit=master.GetRecruitedHero(id==59009?59006:id);
                 Require(!recruit.injured&&logic.TryGetDefender(recruit.heroId,out var guard)
@@ -234,11 +234,11 @@ public static class HomeSupplyProbe
         while(!UnityEngine.Object.FindObjectOfType<UIHome>()||UnityEngine.Object.FindObjectOfType<UILogin>())yield return null;
         yield return new WaitForSecondsRealtime(1);
         master=XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
-        Require(master.GetHeros().Length==heroCount+3&&!master.GetRecruitedHero(59006).injured&&master.tasks.GetCurrentTask().taskId==59016,"relogin restores hero and task");
+        Require(master.GetHeros().Length==heroCount+4&&!master.GetRecruitedHero(59006).injured&&master.tasks.GetCurrentTask().taskId==59016,"relogin restores hero and task");
         Require(master.GetResourceValue(77101)==2&&master.GetProductionCount(2)==0,"offline delivery");
         world=(HomeWorld)typeof(HomeSystem).GetField("world",flags).GetValue(XPluginManager.GetSingleton().QueryPlugin<GamePlugin>().Query<HomeSystem>());
         logic=(HomeVirtualWorld)world.virtualWorld;
-        foreach(int task in new[]{59006,59014,59015})
+        foreach(int task in new[]{59006,59014,59015,59019})
         {
             var recruit=master.GetRecruitedHero(task);
             Require(logic.TryGetDefender(recruit.heroId,out var guard),"guard restored "+task);

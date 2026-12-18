@@ -1,0 +1,141 @@
+using System.Collections.Generic;
+using System.Linq;
+using Config;
+using Newtonsoft.Json.Linq;
+
+/// <summary>Shared allocation rules for the UI and local server.</summary>
+public static class TalentRules
+{
+    /// <summary>Price of one rank.</summary>
+    public static int cost
+    {
+        get
+        {
+            return int.Parse(Excel.propConstById(Excel.CONST_TALENT_COST).Value);
+        }
+    }
+
+    /// <summary>Spent points are derived from ranks, including after re-login.</summary>
+    /// <param name="hero">Current hero snapshot.</param>
+    /// <returns>Points invested across all ranks.</returns>
+    public static int Spent(HeroData hero)
+    {
+        return hero.talents.Values.Sum() * cost;
+    }
+
+    /// <summary>Unspent points for this hero's current level.</summary>
+    /// <param name="hero">Current hero snapshot.</param>
+    /// <returns>Available points.</returns>
+    public static int Remaining(HeroData hero)
+    {
+        int initial = int.Parse(Excel.propConstById(Excel.CONST_TALENT_INITIAL).Value);
+        int perLevel = int.Parse(Excel.propConstById(Excel.CONST_TALENT_PER_LEVEL).Value);
+
+        return System.Math.Min(51, initial + (hero.level - 1) * perLevel) - Spent(hero);
+    }
+
+    /// <summary>Only consecutive configured ranks are learnable.</summary>
+    /// <param name="id">Configuration or persistent identity for the requested operation.</param>
+    /// <returns>Highest consecutive configured rank.</returns>
+    public static int Limit(int id)
+    {
+        int group = Excel.talentConfig[id].AttrId;
+        int rank = 0;
+        while (Excel.talentAttrConfig.ContainsKey(group * 100 + rank + 1))
+            rank++;
+
+        return rank;
+    }
+
+    /// <summary>Check a prerequisite and the invested ranks in earlier tiers.</summary>
+    /// <param name="hero">Current hero snapshot.</param>
+    /// <param name="id">Configuration or persistent identity for the requested operation.</param>
+    /// <returns>Whether all requirements are satisfied.</returns>
+    public static bool Unlocked(HeroData hero, int id)
+    {
+        return Requirement(hero, id) == null;
+    }
+
+    /// <summary>Only earlier tiers in the same branch contribute to its gate.</summary>
+    public static string Requirement(HeroData hero, int id)
+    {
+        var rule = Rule(id);
+        if (rule[2] != 0 && !hero.talents.TryGetValue(rule[2], out _))
+            return CommonText.Get(Excel.TALENT_NONE);
+
+        if (rule[2] != 0 && hero.talents[rule[2]] == 0)
+            return CommonText.Get(Excel.BOOK_PRE, CommonText.Get(Excel.talentConfig[rule[2]].Name));
+
+        if (Invested(hero, rule[0], rule[1]) < rule[1])
+            return CommonText.Get(Excel.BOOK_NEED, rule[1]);
+
+        return null;
+    }
+
+    /// <summary>Branch, tier, prerequisite, title and atlas cell.</summary>
+    public static int[] Rule(int id)
+    {
+        return Newtonsoft.Json.JsonConvert.DeserializeObject<int[]>(Excel.talentConfig[id].Condition);
+    }
+
+    /// <summary>Sum ranks in one specialization.</summary>
+    public static int Invested(HeroData hero, int branch, int threshold = int.MaxValue)
+    {
+        int count = 0;
+        foreach (var entry in hero.talents)
+        {
+            if (entry.Value == 0)
+                continue;
+
+            var rule = Rule(entry.Key);
+            if (rule[0] == branch && rule[1] < threshold)
+                count += entry.Value;
+        }
+
+        return count;
+    }
+
+    /// <summary>Return the display reason for an unavailable rank, or zero.</summary>
+    /// <param name="hero">Current hero snapshot.</param>
+    /// <param name="id">Configuration or persistent identity for the requested operation.</param>
+    /// <returns>Zero when allowed, otherwise a message key.</returns>
+    public static int Check(HeroData hero, int id)
+    {
+        if (!hero.talents.TryGetValue(id, out int level) || Limit(id) == 0)
+            return Excel.TALENT_NONE;
+        if (level >= Limit(id))
+            return Excel.TALENT_FULL;
+        if (!Unlocked(hero, id))
+            return Excel.TALENT_LOCKED;
+        if (cost <= 0 || Remaining(hero) < cost)
+            return Excel.TALENT_LACK;
+
+        return 0;
+    }
+
+    /// <summary>Skill grants belonging exclusively to the allocated ranks.</summary>
+    /// <param name="hero">Current hero snapshot.</param>
+    /// <returns>Skills exclusive to this talent allocation.</returns>
+    public static HashSet<int> Grants(HeroData hero)
+    {
+        var skills = new HashSet<int>();
+        var character = Excel.characterConfig[hero.configurationId];
+        foreach (var pair in hero.talents)
+        {
+            if (pair.Value == 0)
+                continue;
+
+            int key = Excel.talentConfig[pair.Key].AttrId * 100 + pair.Value;
+            foreach (var effect in JArray.Parse(Excel.talentAttrConfig[key].Effects))
+            {
+                if ((string)effect[0] == "AddSkill")
+                    skills.Add((int)effect[1]);
+            }
+        }
+
+        skills.ExceptWith(character.Skills);
+        skills.ExceptWith(character.SkillList);
+
+        return skills;
+    }
+}

@@ -1,5 +1,9 @@
 # RPG3X 迁移状态
 
+## 英雄天赋（2026-12-15，self-tested）
+
+角色页红色按钮已接入天赋学习、升级、重置和 SQL 存储。第一组 17 个节点通过隔离测试，第二组缺少等级效果。详见 [天赋迁移记录](modules/talent/README.md)。
+
 ## 熔炉小火焰（2026-12-11，self-tested）
 
 修复铁匠铺炉口新增小火焰及无阴影暖光，保留烟囱烟雾，沿用AmbientEffects/BuildingEffects生命周期。夜晚运行、暂停恢复、父级隐藏验证通过，Console零错误。详情modules/facility-repair/FORGE-FIRE.md。

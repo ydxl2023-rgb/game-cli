@@ -9,6 +9,16 @@ using Oathx.Rpc;
 [RpcInterface]
 public interface IRpcInterface
 {
+    /// <summary>Synchronize or interact with the village campfire and wood supply.</summary>
+    /// <param name="request">Current simulation sample and requested interaction.</param>
+    [RpcClientCallServer(XRpcType.Tcp)]
+    void Campfire(ReqCampfire request);
+
+    /// <summary>Sync, collect or approve village letters.</summary>
+    /// <param name="request">Authenticated mailbox operation.</param>
+    [RpcClientCallServer(XRpcType.Tcp)]
+    void VillageMail(ReqVillageMail request);
+
     /// <summary>Persist the completed local world frame.</summary>
     /// <param name="request">Authorized complete checkpoint.</param>
     [RpcClientCallServer(XRpcType.Tcp)]
@@ -49,6 +59,15 @@ public interface IRpcInterface
     /// <param name="request">Hero, skill and authenticated session.</param>
     [RpcClientCallServer(XRpcType.Tcp)]
     void StudySkill(ReqStudySkill request);
+
+    /// <summary>Commit one inventory operation.</summary>
+    [RpcClientCallServer(XRpcType.Tcp)]
+    void ChangeBag(ReqChangeBag request);
+
+    /// <summary>Spend one rank or refund the selected hero's tree.</summary>
+    /// <param name="request">Requested action and target hero.</param>
+    [RpcClientCallServer(XRpcType.Tcp)]
+    void ChangeTalent(ReqChangeTalent request);
 
 
 
@@ -265,6 +284,10 @@ public sealed class LoginResponse
 /// </summary>
 public sealed class MasterData
 {
+    /// <summary>Shared inventory and installed packs.</summary>
+    public BagData bag
+    { get; set; } = new BagData();
+
     /// <summary>Pending orders in completion order.</summary>
     public List<ProductionData> production
     { get; set; } = new List<ProductionData>();
@@ -625,6 +648,112 @@ public sealed class ItemResource
     { get; set; }
 }
 
+/// <summary>Actions validated against the server's inventory.</summary>
+public enum BagAction
+{
+    Wear,
+    WearBest,
+    Remove,
+    Resolve,
+    Expand
+}
+
+/// <summary>One authenticated talent operation.</summary>
+public sealed class ReqChangeTalent
+{
+    /// <summary>Current login token.</summary>
+    public string sessionToken
+    { get; set; }
+
+    /// <summary>Expected roster version.</summary>
+    public long revision
+    { get; set; }
+
+    /// <summary>Persistent hero identity.</summary>
+    public int heroId
+    { get; set; }
+
+    /// <summary>Configured talent to advance.</summary>
+    public int talentId
+    { get; set; }
+
+    /// <summary>Explicit refund of every allocated rank.</summary>
+    public bool reset
+    { get; set; }
+}
+
+/// <summary>Committed hero and roster version.</summary>
+public sealed class TalentResponse
+{
+    /// <summary>Updated roster version.</summary>
+    public long revision
+    { get; set; }
+
+    /// <summary>Complete updated hero.</summary>
+    public HeroData hero
+    { get; set; }
+}
+
+/// <summary>Instance identities only. The server determines prices and attributes.</summary>
+public sealed class ReqChangeBag
+{
+    /// <summary>Authenticated local session.</summary>
+    public string sessionToken
+    { get; set; }
+
+    /// <summary>Inventory transaction revision.</summary>
+    public long revision
+    { get; set; }
+
+    /// <summary>Persistent hero identity.</summary>
+    public int heroId
+    { get; set; }
+
+    /// <summary>Requested inventory operation.</summary>
+    public BagAction action
+    { get; set; }
+
+    /// <summary>Selected item identities.</summary>
+    public string[] items
+    { get; set; } = Array.Empty<string>();
+}
+
+/// <summary>Unworn items and installed capacity upgrades.</summary>
+public sealed class BagData
+{
+    /// <summary>Loose item instances.</summary>
+    public List<ItemData> items
+    { get; set; } = new List<ItemData>();
+
+    /// <summary>Installed capacity upgrades.</summary>
+    public List<ItemData> packs
+    { get; set; } = new List<ItemData>();
+}
+
+/// <summary>Atomic inventory and hero update.</summary>
+public sealed class BagResponse
+{
+    /// <summary>Whether Home needs to refresh the outfit.</summary>
+    public bool equipmentChanged
+    { get; set; }
+
+    /// <summary>Inventory transaction revision.</summary>
+    public long revision
+    { get; set; }
+
+    /// <summary>Selected hero snapshot.</summary>
+    public HeroData hero
+    { get; set; }
+
+    /// <summary>Shared inventory snapshot.</summary>
+    public BagData bag
+    { get; set; }
+
+    /// <summary>Committed resource balances.</summary>
+    public Dictionary<int, long> resources
+    { get; set; } = new Dictionary<int, long>();
+}
+
 /// <summary>
 /// Chapter progress using the original server chapter fields.
 /// </summary>
@@ -655,6 +784,189 @@ public sealed class ChapterData
     { get; set; } = 1;
 }
 
+/// <summary>One permanent letter per introductory village request.</summary>
+public enum VillageLetter
+{
+    Welcome = 1,
+    Timber,
+    Furnace,
+    Fence
+}
+
+/// <summary>Interaction offered by a village letter, independent of its delivery stage.</summary>
+public enum VillageMailType
+{
+    Notice,
+    Business,
+    Task
+}
+
+/// <summary>Mailbox lifecycle controlled by the server.</summary>
+public enum MailStage
+{
+    Delivered,
+    Pending,
+    Working,
+    Receipt
+}
+
+/// <summary>One explicit action per request.</summary>
+public enum MailAction
+{
+    Sync,
+    Collect,
+    Approve,
+    PostLetter,
+    HandOver
+}
+
+/// <summary>Authenticated village correspondence.</summary>
+public sealed class ReqVillageMail
+{
+    /// <summary>Current login authorization.</summary>
+    public string sessionToken
+    { get; set; }
+
+    /// <summary>Village calendar minute used for the delivery stamp.</summary>
+    public long villageMinute
+    { get; set; }
+
+    /// <summary>Operation requested by the village chief.</summary>
+    public MailAction action
+    { get; set; }
+
+    /// <summary>Unique introductory letter identity.</summary>
+    public VillageLetter id
+    { get; set; }
+
+    /// <summary>One-based decision or zero before approval.</summary>
+    public int option
+    { get; set; }
+
+    /// <summary>Exact signed timber change shown to the player.</summary>
+    public long quantity
+    { get; set; }
+}
+
+/// <summary>Committed request and settlement record.</summary>
+public sealed class VillageMailData
+{
+    /// <summary>Letter category assigned by the sender.</summary>
+    public VillageMailType type
+    { get; set; }
+
+    /// <summary>Active collection objective for an available task offer.</summary>
+    public int taskId
+    { get; set; }
+
+    /// <summary>Unique introductory letter identity.</summary>
+    public VillageLetter id
+    { get; set; }
+
+    /// <summary>Last committed workflow stage.</summary>
+    public MailStage stage
+    { get; set; }
+
+    /// <summary>Village minute at delivery.</summary>
+    public long sent
+    { get; set; }
+
+    /// <summary>Scheduled real completion time in Unix seconds.</summary>
+    public long due
+    { get; set; }
+
+    /// <summary>One-based decision or zero before approval.</summary>
+    public int option
+    { get; set; }
+
+    /// <summary>Committed timber change.</summary>
+    public long wood
+    { get; set; }
+
+    /// <summary>Committed coin change.</summary>
+    public long gold
+    { get; set; }
+}
+
+/// <summary>Mailbox and resource snapshot from a single transaction.</summary>
+public sealed class VillageMailResponse
+{
+    /// <summary>Correspondence in delivery order.</summary>
+    public List<VillageMailData> letters
+    { get; set; } = new List<VillageMailData>();
+
+    /// <summary>Absolute resource balances.</summary>
+    public List<TaskResource> balances
+    { get; set; } = new List<TaskResource>();
+
+    /// <summary>Reason for a rejected decision.</summary>
+    public string error
+    { get; set; }
+}
+
+/// <summary>Village fuel operations. Only the server decides the actual quantities.</summary>
+public enum CampfireAction
+{
+    Sync,
+    Pickup,
+    Ignite,
+    AddFuel,
+    Destroyed
+}
+
+/// <summary>Campfire command sampled on a completed battle step.</summary>
+public sealed class ReqCampfire
+{
+    /// <summary>Authenticated player session.</summary>
+    public string sessionToken { get; set; }
+
+    /// <summary>Operation to commit.</summary>
+    public CampfireAction action { get; set; }
+
+    /// <summary>Last observed server version.</summary>
+    public long version { get; set; }
+
+    /// <summary>Absolute village clock minute.</summary>
+    public long minute { get; set; }
+
+    /// <summary>Candidate point in the lumber clearing.</summary>
+    public int slot { get; set; }
+
+    /// <summary>Chief ground position on the completed simulation frame.</summary>
+    public float x { get; set; }
+
+    /// <summary>Chief ground depth on the completed simulation frame.</summary>
+    public float z { get; set; }
+}
+
+/// <summary>Server-owned fuel in sixtieths of a unit and uncollected board slots.</summary>
+public sealed class CampfireData
+{
+    /// <summary>Revision for idempotent interactions.</summary>
+    public long version { get; set; }
+
+    /// <summary>Clock origin of this snapshot.</summary>
+    public long minute { get; set; }
+
+    /// <summary>Remaining fuel multiplied by sixty.</summary>
+    public int fuel { get; set; }
+
+    /// <summary>Whether the hearth is burning.</summary>
+    public bool lit { get; set; }
+
+    /// <summary>Remaining pickup locations, one bit per point.</summary>
+    public int boards { get; set; }
+
+    /// <summary>Operation actually committed.</summary>
+    public CampfireAction action { get; set; }
+
+    /// <summary>Resolved pickup location.</summary>
+    public int slot { get; set; }
+
+    /// <summary>Rejection message for a stale or invalid operation.</summary>
+    public string error { get; set; }
+}
+
 /// <summary>Task progress persisted independently from its presentation.</summary>
 public sealed class TaskData
 {
@@ -674,6 +986,10 @@ public sealed class TaskData
 /// <summary>Scripted interaction completion request.</summary>
 public sealed class ReqTaskFinishTalk
 {
+    /// <summary>Completed world minute for a time gated objective.</summary>
+    public long villageMinute
+    { get; set; }
+
     /// <summary>Current task identity.</summary>
     public int taskId
     { get; set; }
@@ -698,6 +1014,15 @@ public sealed class ReqTaskReceive
 /// <summary>Committed task progress and resource balances without replacing hero entities.</summary>
 public sealed class TaskResponse
 {
+    /// <summary>Damaged world building for a paid reconstruction.</summary>
+    public int buildingId
+    { get; set; }
+
+    /// <summary>Committed wood supply and fuel snapshot for campfire operations.</summary>
+    public CampfireData campfire
+    { get; set; }
+
+
     /// <summary>Interaction requested by the player.</summary>
     public TaskOperation operation
     { get; set; }
@@ -787,6 +1112,13 @@ public sealed class ReqSaveWorld
 /// <summary>Acknowledgment identifying the committed world.</summary>
 public sealed class SaveWorldResponse
 {
+    /// <summary>Newly settled kills, omitted on ordinary and repeated saves.</summary>
+    public KillRewards rewards { get; set; }
+
+    /// <summary>Committed currency total when a worker made a delivery.</summary>
+    public TaskResource balance
+    { get; set; }
+
     /// <summary>Committed state returned only after the database transaction succeeds.</summary>
     public HomeWorldCheckpoint checkpoint
     { get; set; }
@@ -800,6 +1132,12 @@ public sealed class SaveWorldResponse
 /// <summary>Atomic snapshot of world time, event progress and surviving monsters.</summary>
 public sealed class HomeWorldCheckpoint
 {
+    /// <summary>Monotonic count of defeated Home invaders.</summary>
+    public long killCount { get; set; }
+
+    /// <summary>Unacknowledged tail ending at killCount, in simulation order.</summary>
+    public List<HomeKill> kills { get; set; } = new List<HomeKill>();
+
     /// <summary>Deterministic damage random stream retained across login.</summary>
     public uint damageRandomState
     { get; set; }
@@ -814,6 +1152,10 @@ public sealed class HomeWorldCheckpoint
 
     /// <summary>Exact fixed-point elapsed simulation seconds.</summary>
     public long elapsedRaw
+    { get; set; }
+
+    /// <summary>Fixed-point seconds worked by the lumberjack.</summary>
+    public long lumberWorkRaw
     { get; set; }
 
     /// <summary>Consumed event occurrences retained across world reloads.</summary>
@@ -887,6 +1229,10 @@ public sealed class WorldMonsterCheckpoint
 /// <summary>Persistent health of an authored Home building.</summary>
 public sealed class WorldBuildingCheckpoint
 {
+    /// <summary>Resume prepaid construction after reloading a destroyed building.</summary>
+    public bool repairing
+    { get; set; }
+
     /// <summary>Stable authored building identity.</summary>
     public int buildingId
     { get; set; }
@@ -909,7 +1255,10 @@ public enum TaskOperation
     Produce,
 
     /// <summary>Deliver completed orders.</summary>
-    Collect
+    Collect,
+
+    /// <summary>Rebuild a destroyed structure.</summary>
+    Repair
 }
 
 /// <summary>Pending production order.</summary>
@@ -931,6 +1280,10 @@ public sealed class ProductionData
 /// <summary>Authenticated facility task interaction.</summary>
 public sealed class ReqTaskInteract
 {
+    /// <summary>Damaged world building for a paid reconstruction.</summary>
+    public int buildingId
+    { get; set; }
+
     /// <summary>Recruited hero identities selected for the expedition.</summary>
     public int[] heroIds
     { get; set; }
@@ -975,4 +1328,55 @@ public sealed class ReqTaskInteract
     /// <summary>Authenticated session.</summary>
     public string sessionToken
     { get; set; }
+}
+
+/// <summary>One enemy death and the living Home party at that simulation step.</summary>
+public sealed class HomeKill
+{
+    /// <summary>Monster configuration, never an item or award amount.</summary>
+    public int characterId { get; set; }
+
+    /// <summary>Persistent hero identities, including the village chief.</summary>
+    public int[] heroIds { get; set; }
+}
+
+/// <summary>Absolute progression and actual gain after applying level caps.</summary>
+public sealed class HeroProgress
+{
+    /// <summary>Roster identity.</summary>
+    public int heroId { get; set; }
+
+    /// <summary>Resulting level.</summary>
+    public int level { get; set; }
+
+    /// <summary>Remaining experience.</summary>
+    public long experience { get; set; }
+
+    /// <summary>Experience credited this settlement.</summary>
+    public long gained { get; set; }
+}
+
+/// <summary>Authoritative changes from the same transaction as the Home checkpoint.</summary>
+public sealed class KillRewards
+{
+    /// <summary>Player revision after settlement.</summary>
+    public long revision { get; set; }
+
+    /// <summary>Gold balance including overflow compensation.</summary>
+    public TaskResource balance { get; set; }
+
+    /// <summary>Gold received.</summary>
+    public int gold { get; set; }
+
+    /// <summary>Gold granted instead of excess gear.</summary>
+    public int overflow { get; set; }
+
+    /// <summary>Only included if items were added.</summary>
+    public BagData bag { get; set; }
+
+    /// <summary>New equipment definitions for feedback.</summary>
+    public List<int> items { get; set; } = new List<int>();
+
+    /// <summary>Progress for heroes who earned experience.</summary>
+    public List<HeroProgress> heroes { get; set; } = new List<HeroProgress>();
 }

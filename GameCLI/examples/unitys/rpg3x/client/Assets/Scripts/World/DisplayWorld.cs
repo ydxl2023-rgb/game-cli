@@ -162,7 +162,7 @@ namespace Oathx.Battle.Render
             previous.transform.gameObject.SetActive(false);
             shapes[actorId] = shape;
             shape.transform.gameObject.SetActive(true);
-            previous.Dispose();
+            ReleaseShape(previous);
         }
 
         /// <summary>Bind preloaded static effect resources.</summary>
@@ -222,11 +222,13 @@ namespace Oathx.Battle.Render
                     shape.SetHealth(cmd.health.Float, cmd.maxHealth.Float);
                 else if (cmd.op == RenderOp.Death)
                     shape.PlayDeath();
+                else if (cmd.op == RenderOp.Revive)
+                    shape.Revive();
                 else if (cmd.op == RenderOp.Pose)
                     shape.Sample(new Vector3(cmd.position.X.Float, cmd.position.Y.Float, cmd.position.Z.Float),
                         new Vector3(cmd.direction.X.Float, cmd.direction.Y.Float, cmd.direction.Z.Float));
                 else if (cmd.op == RenderOp.Locomotion)
-                    shape.SetLocomotion(cmd.speed.Float);
+                    shape.SetLocomotion(cmd.speed.Float, cmd.walking);
                 else if (cmd.op == RenderOp.PlayAnimation)
                 {
                     if (cmd.executionId != 0)

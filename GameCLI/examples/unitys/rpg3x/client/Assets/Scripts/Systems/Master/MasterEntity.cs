@@ -9,6 +9,65 @@ using Oathx.Entity;
 [Initialize]
 public sealed class MasterEntity : XEntity
 {
+    /// <summary>Inventory shared by every owned hero.</summary>
+    public BagEntity bag { get; } = new BagEntity();
+
+    /// <summary>Merge one committed kill batch without replacing existing hero handles.</summary>
+    /// <param name="rewards">Absolute totals from the local server.</param>
+    /// <returns>Hero identities that advanced in level.</returns>
+    public List<int> ApplyRewards(KillRewards rewards)
+    {
+        var promoted = new List<int>();
+        foreach (var progress in rewards.heroes)
+        {
+            var hero = heros[progress.heroId];
+            if (hero.level < progress.level)
+                promoted.Add(hero.heroId);
+
+            hero.ApplyProgress(progress);
+        }
+
+        if (rewards.bag != null)
+            bag.Restore(rewards.bag);
+
+        ApplyBalance(rewards.balance);
+        revision = rewards.revision;
+
+        return promoted;
+    }
+
+    /// <summary>Restore one committed talent tree without replacing other heroes.</summary>
+    /// <param name="response">Authoritative roster update.</param>
+    /// <returns>True when a newer revision was applied.</returns>
+    public bool ApplyTalent(TalentResponse response)
+    {
+        if (response.revision <= revision)
+            return false;
+
+        var hero = heros[response.hero.heroId];
+        hero.Restore(response.hero);
+        hero.dirty = false;
+        revision = response.revision;
+
+        return true;
+    }
+
+    /// <summary>Apply one server transaction without replacing the roster.</summary>
+    public bool ApplyBag(BagResponse response)
+    {
+        if (response.revision <= revision)
+            return false;
+
+        var hero = heros[response.hero.heroId];
+        hero.Restore(response.hero);
+        hero.dirty = false;
+        bag.Restore(response.bag);
+        resources = new Dictionary<int, long>(response.resources);
+        revision = response.revision;
+
+        return true;
+    }
+
     /// <summary>Server orders sorted by completion time.</summary>
     private List<ProductionData> production = new List<ProductionData>();
 
@@ -159,6 +218,7 @@ public sealed class MasterEntity : XEntity
         tasks.Apply(data.tasks);
         unlockedFacilities = new HashSet<int>(data.unlockedFacilities);
         homeWorld = data.homeWorld;
+        bag.Restore(data.bag);
         heros = nextHeros;
         resources = nextResources;
         chapters = nextChapters;
@@ -284,6 +344,13 @@ public sealed class MasterEntity : XEntity
         return GetHeros().Where(hero => !hero.unlocked).ToArray();
     }
 
+    /// <summary>Apply a server-confirmed resource total.</summary>
+    /// <param name="balance">Absolute balance after production.</param>
+    public void ApplyBalance(TaskResource balance)
+    {
+        resources[balance.id] = balance.number;
+    }
+
     /// <summary>
     /// Read a player resource quantity.
     /// </summary>
@@ -372,6 +439,7 @@ public sealed class MasterEntity : XEntity
     {
         return new MasterData
         {
+            bag = bag.Capture(),
             production = CopyOrders(production),
             tasks = tasks.Capture(),
             homeWorld = homeWorld,
@@ -393,6 +461,7 @@ public sealed class MasterEntity : XEntity
     /// </summary>
     public override void Destroy()
     {
+        bag.Clear();
         production.Clear();
         tasks.Destroy();
         unlockedFacilities.Clear();
@@ -440,6 +509,8 @@ public sealed class MasterEntity : XEntity
         {
             worldId = source.worldId,
             elapsedRaw = source.elapsedRaw,
+            lumberWorkRaw = source.lumberWorkRaw,
+            killCount = source.killCount,
             damageRandomState = source.damageRandomState,
             spawnRandomState = source.spawnRandomState
         };
@@ -459,6 +530,7 @@ public sealed class MasterEntity : XEntity
             result.buildings.Add(new WorldBuildingCheckpoint
             {
                 buildingId = value.buildingId,
+                repairing = value.repairing,
                 hpRaw = value.hpRaw
             });
         }

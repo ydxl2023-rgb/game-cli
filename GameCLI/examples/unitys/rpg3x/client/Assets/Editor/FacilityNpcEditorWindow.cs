@@ -210,16 +210,31 @@ public sealed class FacilityNpcEditorWindow : EditorWindow
             var facilities = ReadFacilities();
             var language = JsonConvert.DeserializeObject<Config.LanguageConfig>(
                 File.ReadAllText("Assets/Data/Jsons/Excels/LanguageConfig.bytes"));
+            var anchors = GetAnchors();
             scroll = EditorGUILayout.BeginScrollView(scroll);
-            foreach (var anchor in GetAnchors())
+            foreach (var facility in facilities.Values.OrderBy(value => value.ID))
             {
-                var name = language.data[int.Parse(facilities[anchor.id].Name)];
-                if (GUILayout.Button(anchor.id + " · " + name))
+                var anchor = anchors.FirstOrDefault(value => value.id == facility.ID);
+                var name = language.data[int.Parse(facility.Name)];
+                var npc = language.data[int.Parse(facility.NpcName)];
+                var label = facility.ID + " · " + name + " · " + npc;
+
+                if (!anchor)
+                    label += "（创建站位）";
+
+                if (GUILayout.Button(label))
                 {
+                    if (!anchor)
+                    {
+                        CreateAnchors();
+                        anchor = GetAnchors().Single(value => value.id == facility.ID);
+                    }
+
                     Selection.activeGameObject = anchor.gameObject;
                     SceneView.lastActiveSceneView?.Frame(new Bounds(anchor.transform.position, Vector3.one * 10f), false);
                 }
             }
+
             EditorGUILayout.EndScrollView();
 
             if (GUILayout.Button("将选中站位还原为配置值") && Selection.activeGameObject)
@@ -281,7 +296,12 @@ public sealed class FacilityNpcEditorWindow : EditorWindow
         {
             var facilities = ReadFacilities();
             foreach (var anchor in GetAnchors())
-                previews.Add(FacilityNpcPreview.Create(facilities[anchor.id].NpcCharacterId, anchor.transform));
+            {
+                var characterId = facilities[anchor.id].NpcCharacterId;
+
+                if (characterId != 0)
+                    previews.Add(FacilityNpcPreview.Create(characterId, anchor.transform));
+            }
         }
 
         SetPreviewVisibility(false);

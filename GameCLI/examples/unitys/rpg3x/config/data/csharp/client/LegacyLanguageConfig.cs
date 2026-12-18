@@ -386,6 +386,7 @@ namespace Config
         public const int LG_NAME_WARBAND_DRAKE_HATCHLING = 61009;
         public const int LG_NAME_WARBAND_DRAKE_ADULT = 61010;
         public const int LG_NAME_WARBAND_DRAKE_ANCIENT = 61011;
+        public const int LG_NAME_WARRIOR_INTERVENE = 49003;
         /// <summary>
         /// config LegacyLanguageConfig table
         /// </summary>

@@ -10,7 +10,7 @@ using Oathx.Widget;
 using Oathx.Rpc;
 
 /// <summary>Installs configured product modules after local data is ready.</summary>
-public class GamePlugin : XPlugin
+public partial class GamePlugin : XPlugin
 {
     /// <summary>Application-owned local protocol implementation.</summary>
     private LocalServer localServer;

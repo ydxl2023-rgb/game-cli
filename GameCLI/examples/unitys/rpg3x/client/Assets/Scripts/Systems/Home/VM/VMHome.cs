@@ -3,7 +3,7 @@ using Oathx.Widget;
 /// <summary>Bindings for the original Home HUD.</summary>
 public partial class VMHome : VM
 {
-    /// <summary>Open the owned hero skill catalog.</summary>
+    /// <summary>Open the combined character window from the existing hero entry.</summary>
     [Binding]
     ButtonClick skillClick;
 
@@ -35,9 +35,9 @@ public partial class VMHome : VM
     [Binding(typeof(SyncText))]
     string diamondText;
 
-    /// <summary>Home hornText binding.</summary>
+    /// <summary>Home woodText binding.</summary>
     [Binding(typeof(SyncText))]
-    string hornText;
+    string woodText;
 
     /// <summary>Home playerName binding.</summary>
     [Binding(typeof(SyncText))]

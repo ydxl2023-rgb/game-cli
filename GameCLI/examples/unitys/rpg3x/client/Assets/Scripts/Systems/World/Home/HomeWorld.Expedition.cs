@@ -30,7 +30,7 @@ public sealed partial class HomeWorld
 
         StopMove();
         pendingFacility = 0;
-        ShowTaskFeedback("选择同行英雄，点击留守英雄可替换队员");
+        ShowTaskFeedback(CommonText.Get(Config.Excel.HOME_CHIEF_FORMATION));
         presentation.ShowFormation(roster, activity.partySize, Depart);
 
         return true;

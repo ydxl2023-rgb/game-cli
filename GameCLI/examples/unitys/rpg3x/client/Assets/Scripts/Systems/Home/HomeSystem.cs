@@ -9,7 +9,7 @@ using UnityEngine;
 /// <summary>
 /// Owns only the application-facing Home world handle.
 /// </summary>
-public sealed class HomeSystem : RuntimeSystem
+public sealed partial class HomeSystem : RuntimeSystem
 {
     /// <summary>
     /// World retained until asynchronous close completes.
@@ -28,6 +28,9 @@ public sealed class HomeSystem : RuntimeSystem
         Subscribe<HomeReady>(OnHomeReady);
         Subscribe<HomeEntered>(OnHomeEntered);
         Subscribe<HeroSkillsChanged>(OnHeroSkillsChanged);
+        Subscribe<HomeKillsSettled>(OnKillsSettled);
+        Subscribe<HeroTalentsChanged>(OnTalentsChanged);
+        Subscribe<HeroEquipmentChanged>(OnEquipmentChanged);
         Subscribe<ProductionChanged>(OnProductionChanged);
         Subscribe<TaskChanged>(OnTaskChanged);
         Subscribe<TaskGuideRequested>(OnTaskGuide);
@@ -43,6 +46,9 @@ public sealed class HomeSystem : RuntimeSystem
     public override void OnDetive()
     {
         UnsubscribeAll();
+        startingMailTask = 0;
+        storyLetter = default;
+        mail = null;
         UninstallHome();
     }
 
@@ -53,6 +59,7 @@ public sealed class HomeSystem : RuntimeSystem
     public override void Update(float deltaTime)
     {
         world?.Update(deltaTime);
+        UpdateMail(deltaTime);
         if (world != null && world.state == PlayWorldState.Fight && world.checkpoint != submitted)
             SaveCheckpoint(world.checkpoint);
     }
@@ -97,6 +104,14 @@ public sealed class HomeSystem : RuntimeSystem
         world?.Shutdown();
     }
 
+    /// <summary>Forward the receipt to the simulation at its next completed frame.</summary>
+    /// <param name="receipt">Settled kill batch.</param>
+    /// <returns>Whether the world accepted the receipt.</returns>
+    private bool OnKillsSettled(HomeKillsSettled receipt)
+    {
+        return world != null && world.QueueProgress(receipt);
+    }
+
     /// <summary>Persist a complete simulation boundary through the shared RPC entry.</summary>
     /// <param name="checkpoint">Completed simulation snapshot.</param>
     /// <returns>Whether a checkpoint was available to send.</returns>
@@ -114,6 +129,15 @@ public sealed class HomeSystem : RuntimeSystem
         submitted = checkpoint;
 
         return true;
+    }
+
+    /// <summary>Pass committed resource interactions to the current Home world.</summary>
+    /// <param name="code">Server result.</param>
+    /// <param name="data">Shared fire and pickup state.</param>
+    /// <returns>Whether the response belongs to an active world.</returns>
+    public bool ReceiveCampfire(int code, CampfireData data)
+    {
+        return world != null && world.ReceiveCampfire(code, data);
     }
 
     /// <summary>Show controls after the login handoff.</summary>
@@ -134,6 +158,10 @@ public sealed class HomeSystem : RuntimeSystem
             if (widget && IsActive())
             {
                 var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+                widget.cast = world.RequestSkillSlot;
+                widget.openMail = world.OpenMail;
+                InstallMail(widget, master);
+                world.InstallCampfire(widget);
                 widget.Invalidate(master);
 
                 UISystem.GetSingleton().OpenWidget<UIWorldTime>(clock =>
@@ -165,6 +193,13 @@ public sealed class HomeSystem : RuntimeSystem
 
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         widget.Invalidate(master);
+        if (result.operation == TaskOperation.Repair)
+        {
+            world.Rebuild(result.buildingId);
+
+            return true;
+        }
+
         if (result.operation == TaskOperation.Collect)
             return widget.ShowSkillFeedback("生产完成，已放入背包");
 
@@ -178,6 +213,17 @@ public sealed class HomeSystem : RuntimeSystem
     {
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         world?.RefreshFacilities();
+        if (mail && startingMailTask != 0 && result.task?.taskId != startingMailTask)
+        {
+            startingMailTask = 0;
+            mail.FinishStart();
+            mail.Close();
+            if (result.task != null)
+                world.GuideTask(result.task.taskId);
+        }
+
+        if (mail)
+            SendMail(MailAction.Sync);
 
         if (!UISystem.GetSingleton().TryGetWidget<UIHome>(out var widget))
             return false;
@@ -206,10 +252,30 @@ public sealed class HomeSystem : RuntimeSystem
     /// <returns>Whether the open HUD displayed the failure.</returns>
     private bool OnTaskFailed(TaskRequestFailed result)
     {
+        if (mail && startingMailTask != 0)
+        {
+            startingMailTask = 0;
+            mail.FinishStart();
+        }
+
         world?.RejectRepair();
 
         return UISystem.GetSingleton().TryGetWidget<UIHome>(out var widget)
             && widget.ShowSkillFeedback("任务条件未满足，请确认目标、距离和所需资源。");
+    }
+
+    /// <summary>Apply the new tree after the current simulation batch.</summary>
+    /// <param name="result">Hero whose allocation changed.</param>
+    /// <returns>Whether the hero was queued.</returns>
+    private bool OnTalentsChanged(HeroTalentsChanged result)
+    {
+        return world != null && world.RefreshTalents(result.heroId);
+    }
+
+    /// <summary>Queue the outfit for application between simulation batches.</summary>
+    private bool OnEquipmentChanged(HeroEquipmentChanged result)
+    {
+        return world != null && world.RefreshEquipment(result.heroId);
     }
 
     /// <summary>Apply committed learned skills to the active world.</summary>

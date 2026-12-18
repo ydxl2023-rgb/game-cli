@@ -33,6 +33,10 @@ public sealed class TaskGuideRequested : IEvent
 /// </summary>
 public sealed class TaskTalkFinished : IEvent
 {
+    /// <summary>Completed world minute for a time gated objective.</summary>
+    public long villageMinute
+    { get; set; }
+
     /// <summary>Task associated with the finished story interaction.</summary>
     public int taskId
     { get; set; }
@@ -58,6 +62,10 @@ public sealed class TaskRequestFailed : IEvent
 /// <summary>Request a task interaction at the player's logical position.</summary>
 public sealed class TaskInteractRequested : IEvent
 {
+    /// <summary>Damaged world building for a paid reconstruction.</summary>
+    public int buildingId
+    { get; set; }
+
     /// <summary>Recruited hero identities selected for the expedition.</summary>
     public int[] heroIds
     { get; set; }
@@ -98,6 +106,10 @@ public sealed class TaskInteractRequested : IEvent
 /// <summary>Committed purchase, order or delivery.</summary>
 public sealed class ProductionChanged : IEvent
 {
+    /// <summary>Damaged world building for a paid reconstruction.</summary>
+    public int buildingId
+    { get; set; }
+
     /// <summary>Interaction requested by the player.</summary>
     public TaskOperation operation
     { get; set; }

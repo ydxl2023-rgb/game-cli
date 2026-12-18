@@ -55,6 +55,12 @@ CONST_FACILITY_REPAIR_WIDGET=90006
 CONST_FACILITY_NPC_NAME_WIDGET=90007
 CONST_FACILITY_NPC_ARRIVAL_EFFECT=90008
 CONST_DISASTER_FIRE_EFFECT=90009
+CONST_STARTER_BAG=90010
+CONST_DISMANTLE_RESOURCE=90011
+CONST_TALENT_INITIAL=90012
+CONST_TALENT_PER_LEVEL=90013
+CONST_TALENT_COST=90014
+CONST_INITIAL_HERO_SKILLS=90015
 
 
 propConstConfig = {
@@ -102,7 +108,7 @@ propConstConfig = {
 	[50002]:{ID:50002,NumID:50002,Value:"[1000003,100]",Version:"",MissingFields:"Version",LegacyAliases:""},
 	[50003]:{ID:50003,NumID:50003,Value:"9",Version:"",MissingFields:"Version",LegacyAliases:""},
 	[50004]:{ID:50004,NumID:50004,Value:"9",Version:"",MissingFields:"Version",LegacyAliases:""},
-	[90001]:{ID:90001,NumID:90001,Value:"{\"campId\":1,\"tickRate\":30,\"fightId\":1,\"spawnZ\":14.11279,\"spawnX\":-23.90721,\"actorId\":1,\"realMinutesPerDay\":8,\"daysPerMonth\":3,\"startHour\":6,\"dayStartHour\":6,\"duskStartHour\":18,\"nightStartHour\":20}",Version:"",MissingFields:"",LegacyAliases:""},
+	[90001]:{ID:90001,NumID:90001,Value:"{\"campId\":1,\"tickRate\":30,\"fightId\":1,\"spawnZ\":14.11279,\"spawnX\":-23.90721,\"actorId\":1,\"realMinutesPerDay\":8,\"daysPerMonth\":3,\"startHour\":6,\"dayStartHour\":6,\"duskStartHour\":18,\"nightStartHour\":20,\"springRadius\":5,\"springHealPercent\":8,\"springRetreatPercent\":20,\"springResumePercent\":100,\"heroRevivePercent\":80,\"walkSpeed\":1.5,\"weather\":[{\"season\":\"Spring\",\"startMinute\":480,\"duration\":180,\"peak\":0.68,\"dryMinutes\":90},{\"season\":\"Summer\",\"startMinute\":840,\"duration\":150,\"peak\":1,\"dryMinutes\":60},{\"season\":\"Autumn\",\"startMinute\":360,\"duration\":210,\"peak\":0.55,\"dryMinutes\":105},{\"season\":\"Winter\",\"snow\":true,\"startMinute\":420,\"duration\":360,\"peak\":1,\"meltMinutes\":180},{\"season\":\"Winter\",\"snow\":true,\"startMinute\":1110,\"duration\":150,\"peak\":0.72,\"meltMinutes\":145}]}",Version:"",MissingFields:"",LegacyAliases:""},
 	[90002]:{ID:90002,NumID:90002,Value:"10001",Version:"",MissingFields:"",LegacyAliases:""},
 	[90003]:{ID:90003,NumID:90003,Value:"1",Version:"",MissingFields:"",LegacyAliases:""},
 	[90004]:{ID:90004,NumID:90004,Value:"home.homeentity.hero.sqlite3",Version:"",MissingFields:"",LegacyAliases:""},
@@ -110,6 +116,12 @@ propConstConfig = {
 	[90006]:{ID:90006,NumID:90006,Value:"Assets/Data/Widgets/UIFacilityRepair.prefab",Version:"",MissingFields:"",LegacyAliases:""},
 	[90007]:{ID:90007,NumID:90007,Value:"Assets/Data/Widgets/FacilityNpcName/FacilityNpcName.prefab",Version:"",MissingFields:"",LegacyAliases:""},
 	[90008]:{ID:90008,NumID:90008,Value:"Assets/Data/Effects/NpcArrival/NpcArrival.prefab",Version:"",MissingFields:"",LegacyAliases:""},
-	[90009]:{ID:90009,NumID:90009,Value:"Assets/Data/Effects/Hailstorm/DisasterFire.prefab",Version:"",MissingFields:"",LegacyAliases:""}
+	[90009]:{ID:90009,NumID:90009,Value:"Assets/Data/Effects/Hailstorm/DisasterFire.prefab",Version:"",MissingFields:"",LegacyAliases:""},
+	[90010]:{ID:90010,NumID:90010,Value:"[[2000001,5],[2000007,8],[2000025,7],[2000115,6],[1000016,0]]"},
+	[90011]:{ID:90011,NumID:90011,Value:"1000002"},
+	[90012]:{ID:90012,NumID:90012,Value:"1"},
+	[90013]:{ID:90013,NumID:90013,Value:"1"},
+	[90014]:{ID:90014,NumID:90014,Value:"1"},
+	[90015]:{ID:90015,NumID:90015,Value:"[16001]"}
 
 }

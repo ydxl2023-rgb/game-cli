@@ -15,24 +15,37 @@ public sealed partial class HomeDisplayWorld
     private GameObject visit;
 
     /// <summary>Build one action per unlocked recipe.</summary>
+    /// <param name="facility">Selected service.</param>
     /// <param name="recipes">Recipe task identifiers.</param>
     /// <param name="order">Order handler.</param>
     /// <param name="close">Dismiss handler.</param>
-    public void ShowRecipes(int[] recipes, Func<int, bool> order, Action close)
+    public void ShowRecipes(Config.Facility facility, int[] recipes, Func<int, bool> order, Action close)
     {
-        visit = CreateVisit("FacilityVisit", 0.38f);
+        UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud);
+        visit = hud.CreateNpcVisit(facility.Function, CommonText.GetConfigured(facility.Name), close);
+        if (facility.ID == healerId)
+        {
+            var template = repairWidgetTemplate.transform.Find("RoundRevive").GetComponent<Button>();
+            var revive = UnityEngine.Object.Instantiate(template, visit.transform, false);
+            ((RectTransform)revive.transform).anchoredPosition = Vector2.zero;
+            revive.GetComponentInChildren<Text>(true).font = hud.GetComponentInChildren<Text>(true).font;
+            revive.onClick.AddListener(() => reviveRequested(healerId));
+            revive.gameObject.SetActive(true);
+        }
 
         for (int i = 0; i < recipes.Length; i++)
         {
             int id = recipes[i];
-            var position = new Vector2((i % 2 - (recipes.Length == 1 ? 0 : 0.5f)) * 420, i / 2 * 170);
-            var button = VisitButton(visit, "ProductionRecipe_" + id, position, new Vector2(400, 156));
+            float x = (i % 2 - (recipes.Length == 1 ? 0 : 0.5f)) * 420;
+            float y = (i / 2 - (recipes.Length > 2 ? 0.5f : 0f)) * 240 + 48;
+            var position = new Vector2(x, y);
+            var button = VisitButton(visit, "ProductionRecipe_" + id, position, Config.Excel.taskConfig[id].Condition);
             button.onClick.AddListener(() => order(id));
-            recipeLabels.Add(id, button.GetComponentInChildren<Text>(true));
+            recipeLabels.Add(id, ActionLabel(button));
         }
 
-        var exit = VisitButton(visit, "CloseVisit", new Vector2(0, -134), new Vector2(190, 88));
-        exit.GetComponentInChildren<Text>(true).text = "离开";
+        var exit = VisitButton(visit, "CloseVisit", new Vector2(0, -267), "Dismiss");
+        ActionLabel(exit).text = "离开";
         exit.onClick.AddListener(() => close());
     }
 
@@ -86,17 +99,24 @@ public sealed partial class HomeDisplayWorld
     /// <param name="panel">Owner of the action.</param>
     /// <param name="name">Action name.</param>
     /// <param name="position">Local offset.</param>
-    /// <param name="size">Button dimensions.</param>
+    /// <param name="action">Task condition or visit action used to choose the icon.</param>
     /// <returns>Created action.</returns>
-    private Button VisitButton(GameObject panel, string name, Vector2 position, Vector2 size)
+    private Button VisitButton(GameObject panel, string name, Vector2 position, string action)
     {
-        var widget = UnityEngine.Object.Instantiate(repairWidgetTemplate, panel.transform, false);
-        widget.name = name;
-        var button = widget.GetComponentInChildren<Button>(true);
-        var rect = (RectTransform)button.transform;
-        rect.anchoredPosition = position;
-        rect.sizeDelta = size;
-        button.GetComponentInChildren<Text>(true).rectTransform.sizeDelta = size - new Vector2(20, 12);
+        var template = repairWidgetTemplate.transform.Find("RoundRepair").GetComponent<Button>();
+        var button = UnityEngine.Object.Instantiate(template, panel.transform, false);
+        button.name = name;
+        ((RectTransform)button.transform).anchoredPosition = position;
+        ShowActionIcon(button, action);
+
+        var label = ActionLabel(button);
+        label.font = panel.GetComponentInParent<UIHome>().GetComponentInChildren<Text>(true).font;
+        label.rectTransform.sizeDelta = new Vector2(402, 180);
+        label.horizontalOverflow = HorizontalWrapMode.Wrap;
+        if (panel == visit)
+            label.rectTransform.anchoredPosition = Vector2.down * 56f;
+
+        button.gameObject.SetActive(true);
 
         return button;
     }

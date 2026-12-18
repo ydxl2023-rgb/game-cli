@@ -6,7 +6,7 @@
 
 HomeDisplayWorld 播放原作施工烟尘与工具动画，结束后原地替换完整网格，最后显示 NPC。暂停冻结效果与计时；施工中退出后重登直接恢复完整建筑，不重复结算。逻辑与保存不依赖粒子回调。
 
-目前旅店、医院、商店采用 RepairFacility；狮鹫和铁匠铺保留既有 InteractFacility。商店采用用户选择的双坡棚，旧破损模型及此前修复模型均保留。
+旅店、医院、商店、铁匠铺、珠宝店、裁缝店及银行采用 RepairFacility。商店采用用户选择的双坡棚，旧破损模型及此前修复模型均保留。
 
 ## 配置复用
 
@@ -29,3 +29,5 @@ runs/20261211-facility-repair/unity-result.txt：PASS ALL。使用隔离 SQL 数
 独立审查 task_source_review 通过，无阻断项。非阻断后续改进：提示文字和参数可改为任务或目标变化时刷新，减少逐帧分配；位置投影仍逐帧更新。
 
 临时 Editor 探针已删除，源码与导入工具归档在 runs 和 tools/facility-repair。未执行独立 Player 构建，本轮不宣称发布验收。
+
+银行（设施 12）在裁缝店后通过任务 62009 修复。旧档登录按 UnlockTask 回收早期默认开放的银行。银行沿用非战斗设施设置，木材飞向设施包围盒中心。BankRuins 和 BankRestored 共用原宝箱枢轴，后者合并原箱桶网格，原碰撞体与 NpcAnchor 不变。模型生成脚本为 tools/repaired-buildings/build_bank.py。

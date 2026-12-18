@@ -197,6 +197,7 @@ public static class WorldEventConfiguration
             skillType = definition.Type,
             effects = stages,
             damageRate = ToFixed(attributes.DamageRate),
+            manaRate = ManaRate(attributes.Cost),
             passives = Newtonsoft.Json.Linq.JArray.Parse(
                 string.IsNullOrEmpty(attributes.Passives) ? "[]" : attributes.Passives),
             value = BattleEffectConfiguration.Formula(
@@ -234,6 +235,10 @@ public static class WorldEventConfiguration
             skills = BuildSkills(unit, shape),
             thinkTime = ToFixed(ai.ThinkTime[0]),
             detectionRadius = ToFixed(ai.DetectionRadius),
+            followRadius = ToFixed(ai.FollowRadius),
+            assistEnabled = ai.AssistEnable != 0,
+            assistRadius = ToFixed(ai.AssistRadius),
+            assistDuration = ToFixed(ai.AssistDuration),
             properties = Enum.GetValues(typeof(UnitProperty)).Cast<UnitProperty>()
                 .ToDictionary(property => (int)property, property => ToFixed(unit.GetPropertyValue(property)))
         };
@@ -248,16 +253,26 @@ public static class WorldEventConfiguration
         var hero = unit as HeroEntity;
         var skills = Config.Excel.characterConfig[unit.configurationId].Skills;
 
-        return skills.Select(id =>
+        // Guard reactions are encounter skills and do not change saved hero skill lists.
+        if (hero != null && skills.Contains(HomeVirtualWorld.chargeSkillId))
+            return skills.Concat(new[] { HomeVirtualWorld.interveneId, HomeVirtualWorld.tauntId })
+                .Select(CreateSkill).ToArray();
+
+        return skills.Select(CreateSkill).ToArray();
+
+        WorldSkillConfigure CreateSkill(int id)
         {
             int level = hero != null && hero.TryGetSkill(id, out var learned) ? learned.level : 1;
-            var authored = shape.skillPresentations.Single(
-                value => value.animation == Config.Excel.skillConfig[id].Clip);
+            var clip = Config.Excel.skillConfig[id].Clip;
+            if (string.IsNullOrEmpty(clip))
+                return BuildSkill(id, level, null, shape.battlePresentation);
+
+            var authored = shape.skillPresentations.Single(value => value.animation == clip);
             var timeline = new SkillTimeline(ToFixed(authored.duration), authored.events.Select(value =>
                 new SkillFrameEvent(ToFixed(value.time), value.kind, value.dataId, value.checkType)));
 
             return BuildSkill(id, level, timeline, shape.battlePresentation);
-        }).ToArray();
+        }
     }
 
     /// <summary>Initializes monster attributes using the shared original unit rules.</summary>
@@ -283,6 +298,24 @@ public static class WorldEventConfiguration
     /// <summary>Quantize configuration numbers at the application boundary.</summary>
     /// <param name="value">Authored number.</param>
     /// <returns>Deterministic fixed-point number.</returns>
+    private static f64 ManaRate(string cost)
+    {
+        if (string.IsNullOrEmpty(cost))
+            return f64.Zero;
+
+        foreach (var entry in Newtonsoft.Json.Linq.JArray.Parse(cost))
+        {
+            if ((string)entry[0] == "Attr" && (int)entry[1] == (int)UnitProperty.Mp)
+            {
+                var formula = (string)entry[2];
+                if (formula.StartsWith("return <MAXMP> * ", System.StringComparison.Ordinal))
+                    return ExpressionFixed.Parse(formula.Substring(formula.IndexOf('*') + 1).Trim());
+            }
+        }
+
+        return f64.Zero;
+    }
+
     private static f64 ToFixed(double value)
     {
         return ExpressionFixed.Parse(value.ToString("R", CultureInfo.InvariantCulture));

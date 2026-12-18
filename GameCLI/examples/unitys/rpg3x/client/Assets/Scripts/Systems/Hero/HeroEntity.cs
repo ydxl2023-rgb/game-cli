@@ -211,6 +211,9 @@ public sealed class HeroEntity : UnitEntity
                 avatar.armed = true;
             }
 
+            if (string.IsNullOrEmpty(item.Elements))
+                continue;
+
             var elements = JsonConvert.DeserializeObject<string[]>(item.Elements);
             if (item.BoneNogPoint == 0)
             {
@@ -365,35 +368,58 @@ public sealed class HeroEntity : UnitEntity
         if (amount == 0)
             return false;
 
-        var character = GetCharacter();
-        if (!Config.Excel.attrConfig.ContainsKey(checked(character.Attr + level + 1)))
-            return false;
-
         var candidate = Capture();
-        candidate.experience = checked(candidate.experience + amount);
-        while (true)
-        {
-            var cost = RequireLevel(candidate.level).MaxExp;
-            if (cost <= 0)
-                throw new InvalidOperationException("Experience threshold must be positive.");
-            if (!Config.Excel.attrConfig.ContainsKey(checked(character.Attr + candidate.level + 1)))
-            {
-                candidate.experience = 0;
-                break;
-            }
-            if (candidate.experience < cost)
-                break;
-
-            candidate.experience -= cost;
-            candidate.level++;
-        }
-
-        if (candidate.level == level && candidate.experience == experience)
+        if (AdvanceLevel(candidate, amount) == 0)
             return false;
 
         Restore(candidate);
 
         return true;
+    }
+
+    /// <summary>Apply a committed level without rebuilding equipment, talents or skill entities.</summary>
+    /// <param name="progress">Server totals for this hero.</param>
+    public void ApplyProgress(HeroProgress progress)
+    {
+        if (progress.level != level)
+        {
+            var properties = CreateProperties(progress.level, progress.experience);
+            ApplyStoredAttributes(properties, equipment, talents);
+            attrs = properties;
+            currentLevel = progress.level;
+        }
+        else
+            SetProperty(attrs, UnitProperty.Experience, progress.experience);
+
+        currentExperience = progress.experience;
+    }
+
+    /// <summary>Use the same class curve for local previews and authoritative SQL settlement.</summary>
+    /// <param name="hero">Detached level and unspent experience.</param>
+    /// <param name="amount">Experience allocated to this individual.</param>
+    /// <returns>Experience consumed before reaching the configured level cap.</returns>
+    public static long AdvanceLevel(HeroData hero, long amount)
+    {
+        int template = Config.Excel.characterConfig[hero.configurationId].Attr;
+        long remaining = amount;
+        while (remaining > 0 && Config.Excel.attrConfig.ContainsKey(template + hero.level + 1))
+        {
+            int cost = Config.Excel.attrConfig[template + hero.level].MaxExp;
+            if (cost <= hero.experience)
+                throw new InvalidOperationException("Invalid experience threshold or remainder.");
+
+            long addition = Math.Min(remaining, cost - hero.experience);
+            remaining -= addition;
+            hero.experience += addition;
+
+            if (hero.experience == cost)
+            {
+                hero.level++;
+                hero.experience = 0;
+            }
+        }
+
+        return amount - remaining;
     }
 
     /// <summary>

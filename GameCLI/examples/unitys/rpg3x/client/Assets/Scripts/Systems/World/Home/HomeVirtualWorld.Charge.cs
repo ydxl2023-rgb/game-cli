@@ -6,9 +6,40 @@ using Oathx.Battle.Maths;
 /// <summary>Path-led skills own navigation from cast acceptance to contact.</summary>
 public sealed partial class HomeVirtualWorld
 {
+    /// <summary>Warrior charge is available only before the first hostile action.</summary>
+    internal const int chargeSkillId = 11008;
+
+    /// <summary>Rush to intercept the attacker of another party member.</summary>
+    internal const int interveneId = 11020;
+
+    /// <summary>Challenge one attacker independently of weapon recovery.</summary>
+    internal const int tauntId = 11021;
+
+    /// <summary>Start or stop a rush, mark contact or show a challenge on the main thread.</summary>
+    public event System.Action<int, int, int> guardVisual;
+
+    /// <summary>Per-hero disengagement deadline in simulation ticks.</summary>
+    private readonly Dictionary<int, long> combatUntil = new Dictionary<int, long>();
+
     /// <summary>One locked destination per charging actor.</summary>
     private readonly SortedDictionary<int, (IActor caster, IActor target, F64Vector3D goal)> charges
         = new SortedDictionary<int, (IActor, IActor, F64Vector3D)>();
+
+    /// <summary>Check the encounter lock for an opening charge.</summary>
+    /// <param name="hero">Acting party member.</param>
+    /// <returns>Whether this hero is engaged.</returns>
+    private bool InCombat(IActor hero)
+    {
+        return combatUntil.TryGetValue(hero.actorId, out var until) && currentTick < until;
+    }
+
+    /// <summary>Keep the encounter active across recovery, pursuit and target changes.</summary>
+    /// <param name="hero">Party member entering combat.</param>
+    private void Engage(IActor hero)
+    {
+        if (hero is MasterActor)
+            combatUntil[hero.actorId] = currentTick + f64.CeilToInt(f64.FromInt(4) / deltaTime);
+    }
 
     /// <summary>Validate a leading Path command before spending the skill cooldown.</summary>
     /// <param name="caster">Player or autonomous skill owner.</param>
@@ -23,10 +54,13 @@ public sealed partial class HomeVirtualWorld
         var move = commands[0];
         var origin = GetActorPosition(caster.actorId);
         var range = move.radius > f64.Zero ? f64.Min(skill.maxDistance, move.radius) : skill.maxDistance;
+        if (skill.skillId == chargeSkillId && training.TryGetValue(caster.actorId, out var talents))
+            range *= f64.One + f64.Ratio(talents[20003], 10);
+
         if (!monsterTargets.TryGetValue(caster.actorId, out var target))
         {
             target = caster.enemies.Where(value => value.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero
-                    && IsWithinDetection(caster, value))
+                    && IsWithinDetection(caster, value, skill))
                 .Where(value => F64Vector3D.Distance(origin, GetTargetPoint(origin, value)) <= range)
                 .OrderByDescending(value => F64Vector3D.Distance(origin, GetTargetPoint(origin, value)))
                 .ThenBy(value => value.actorId).FirstOrDefault();
@@ -61,12 +95,37 @@ public sealed partial class HomeVirtualWorld
         var playback = f64.Min(f64.One, skill.timeline.duration / duration);
         charges.Add(caster.actorId, (caster, target, goal));
         navigation.SetAgentSpeed(caster.actorId, move.speed);
-        if (caster.TryStartSkill(skill.skillId, playback, out _))
+        if (caster.TryStartSkill(skill.skillId, playback, out var execution))
+        {
+            execution.contactGrace = f64.One;
+            guardVisual?.Invoke(caster.actorId, 0, skill.skillId);
+
             return true;
+        }
 
         StopCharge(caster);
 
         return false;
+    }
+
+    /// <summary>Include diagonal contact without cutting through blocked corners.</summary>
+    /// <param name="origin">Current warrior position.</param>
+    /// <param name="point">Nearest target position.</param>
+    /// <param name="target">Locked opponent.</param>
+    /// <returns>Whether the strike can connect.</returns>
+    private bool HasChargeContact(F64Vector3D origin, F64Vector3D point, IActor target)
+    {
+        if (target is BuildingActor)
+            return F64Vector3D.Distance(origin, point) <= f64.Ratio(5, 4);
+
+        if (!navigation.TryWorldToCell(origin, out var from) || !navigation.TryWorldToCell(point, out var to))
+            return false;
+
+        var delta = point - origin;
+        if (delta.X * delta.X + delta.Z * delta.Z > map.cellSize * map.cellSize * f64.FromInt(2))
+            return false;
+
+        return from.x == to.x && from.z == to.z || navigation.CanTraverse(from.x, from.z, to.x, to.z);
     }
 
     /// <summary>Follow a moving opponent and apply the remaining commands only at contact.</summary>
@@ -90,10 +149,12 @@ public sealed partial class HomeVirtualWorld
 
             navigation.TryGetAgentState(caster.actorId, out var state);
             var point = target is BuildingActor building ? building.ClosestPoint(state.position)
-                : navigation.TryGetAgentState(target.actorId, out var enemy) ? enemy.position : GetActorPosition(target.actorId);
-            if (F64Vector3D.Distance(state.position, point) > f64.Ratio(5, 4))
+                : navigation.TryGetAgentState(target.actorId, out var enemy)
+                    ? enemy.position : GetActorPosition(target.actorId);
+            if (!HasChargeContact(state.position, point, target))
             {
-                if (!(target is BuildingActor) && F64Vector3D.Distance(charge.goal, point) > f64.One
+                if (!(target is BuildingActor) && (!navigation.HasDestination(caster.actorId)
+                    || F64Vector3D.Distance(charge.goal, point) > f64.One)
                     && navigation.TrySetDestination(caster.actorId, point))
                     charges[caster.actorId] = (caster, target, point);
 
@@ -102,10 +163,66 @@ public sealed partial class HomeVirtualWorld
 
             StopCharge(caster);
             var execution = caster.currentSkillExecution;
+            execution.contactGrace = f64.Zero;
+            effects.SetTarget(caster, target);
             var commands = GetCombatSkill(caster, execution.skillId).effects.momentarys;
             var source = effectSources[(caster.actorId, execution.executionId)];
             BattleEffect.Execute(effects, target, caster, source, execution.skillId, commands.Skip(1).ToArray());
+
+            if (execution.skillId == chargeSkillId)
+                ChargeArrived(caster);
+
+            if (monsters.ContainsKey(target.actorId) && caster is MasterActor)
+            {
+                var control = monsterControls[target.actorId];
+                control.TakeLead(caster, 4);
+                if (effects.HasStatus(target, stunStatus))
+                {
+                    target.InterruptSkill();
+                    control.Stop();
+                }
+
+                if (execution.skillId == interveneId)
+                    Challenge(caster, target);
+
+                guardVisual?.Invoke(caster.actorId, target.actorId, execution.skillId);
+            }
         }
+    }
+
+    /// <summary>Taunt a single invader and retain a threat lead after forced targeting expires.</summary>
+    /// <param name="guard">Responding warrior.</param>
+    /// <param name="enemy">Attacker threatening a party member.</param>
+    /// <returns>Whether the taunt was spent.</returns>
+    private bool Challenge(IActor guard, IActor enemy)
+    {
+        if (!guard.TryGetSkill(tauntId, out var owned) || !(owned is ActorSkill skill)
+            || !skill.isEnabled || !skill.autoCast || skill.remainingCooldown > f64.Zero
+            || effects.HasStatus(guard, silenceStatus) || !monsters.ContainsKey(enemy.actorId)
+            || !navigation.TryGetAgentState(guard.actorId, out var guardState)
+            || !navigation.TryGetAgentState(enemy.actorId, out var enemyState)
+            || F64Vector3D.Distance(guardState.position, enemyState.position) > skill.maxDistance)
+            return false;
+
+        var definition = GetCombatSkill(guard, tauntId);
+        if (!BattleEffect.Execute(effects, enemy, guard, effects.AllocateSourceId(), tauntId,
+            definition.effects.momentarys))
+            return false;
+
+        if (!monsterTargets.TryGetValue(enemy.actorId, out var victim) || victim != guard)
+        {
+            enemy.InterruptSkill();
+            enemy.input.Reset();
+            monsterControls[enemy.actorId].Stop();
+            monsterTargets[enemy.actorId] = guard;
+        }
+
+        skill.remainingCooldown = skill.cooldown;
+        Engage(guard);
+        monsterControls[enemy.actorId].TakeLead(guard, 2);
+        guardVisual?.Invoke(guard.actorId, enemy.actorId, tauntId);
+
+        return true;
     }
 
     /// <summary>Restore normal navigation on arrival, interruption or animation end.</summary>
@@ -115,6 +232,7 @@ public sealed partial class HomeVirtualWorld
         if (!charges.Remove(caster.actorId))
             return;
 
+        guardVisual?.Invoke(caster.actorId, 0, 0);
         navigation.StopAgentImmediately(caster.actorId);
         var normalSpeed = caster.actorId == actorId ? speed : caster.GetPropertyValue((int)UnitProperty.Speed);
         navigation.SetAgentSpeed(caster.actorId, normalSpeed);

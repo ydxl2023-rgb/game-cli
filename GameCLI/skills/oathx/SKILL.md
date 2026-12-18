@@ -66,3 +66,36 @@ description: 整理和使用 com.oathx.* Unity 框架的开发规范，按框架
 Currency 可复用展示组件：[开发](system/currency/development/SKILL.md) / [验收](system/currency/acceptance/SKILL.md)。
 
 Profile 公共组件：[开发](system/profile/development/SKILL.md) / [验收](system/profile/acceptance/SKILL.md)。
+
+
+## RPG3X 专项开发
+
+按任务选取专项。旧 Lua 来源和迁移流程见 [迁移入口](rpg3x-migration/SKILL.md)，通信标签与生成边界见 [协议规范](rpc-protocol/SKILL.md)。
+
+| Skill | 适用范围 |
+| --- | --- |
+| [rpg3x-modeling](rpg3x-modeling/SKILL.md) | Blender 建模与 FBX |
+| [rpg3x-scene](rpg3x-scene/SKILL.md) | Home 场景与地形 |
+| [rpg3x-systems](rpg3x-systems/SKILL.md) | 业务系统与 C# 规范 |
+| [rpg3x-ui](rpg3x-ui/SKILL.md) | UIStudio 与 Unity UI |
+| [rpg3x-entities](rpg3x-entities/SKILL.md) | 战斗外实体 |
+| [rpg3x-local-server](rpg3x-local-server/SKILL.md) | 本地服务器与登录 |
+| [rpg3x-sql](rpg3x-sql/SKILL.md) | SQLite 存储库 |
+| [rpg3x-world](rpg3x-world/SKILL.md) | 世界与帧通信 |
+| [rpg3x-battle](rpg3x-battle/SKILL.md) | Battle 角色与属性 |
+| [rpg3x-damage](rpg3x-damage/SKILL.md) | 伤害与战斗效果器 |
+| [rpg3x-skills](rpg3x-skills/SKILL.md) | 技能学习与施法 |
+| [rpg3x-avatar](rpg3x-avatar/SKILL.md) | 角色装配与动画 |
+| [rpg3x-vfx](rpg3x-vfx/SKILL.md) | 三维特效与光照 |
+| [rpg3x-pathfinder](rpg3x-pathfinder/SKILL.md) | 定点 A* 运行时 |
+| [rpg3x-grid-bake](rpg3x-grid-bake/SKILL.md) | 导航烘焙编辑器 |
+| [rpg3x-behavior](rpg3x-behavior/SKILL.md) | 行为树库与编辑器 |
+| [rpg3x-ai](rpg3x-ai/SKILL.md) | 怪物与主角 AI |
+| [rpg3x-maths](rpg3x-maths/SKILL.md) | 定点数学库 |
+| [rpg3x-expression](rpg3x-expression/SKILL.md) | 表达式计算库 |
+| [rpg3x-packages](rpg3x-packages/SKILL.md) | Oathx 依赖库集成 |
+| [rpg3x-excel](rpg3x-excel/SKILL.md) | Excel 配置与导出 |
+| [rpg3x-tasks](rpg3x-tasks/SKILL.md) | 任务与引导 |
+| [rpg3x-facilities](rpg3x-facilities/SKILL.md) | 建筑交互与修复 |
+| [rpg3x-timeline](rpg3x-timeline/SKILL.md) | 世界时间与事件 |
+| [rpg3x-verification](rpg3x-verification/SKILL.md) | Unity 运行验收 |

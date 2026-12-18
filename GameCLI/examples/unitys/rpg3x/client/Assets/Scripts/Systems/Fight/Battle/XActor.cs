@@ -166,7 +166,7 @@ namespace Oathx.Battle
 
             foreach (var buff in GetBuffs())
             {
-                if (buff.isPermanent || buff is EffectBuff)
+                if (buff.isPermanent || buff is EffectBuff || buff is TalentBuff)
                     continue;
 
                 buff.remainingDuration = f64.Max(f64.Zero, buff.remainingDuration - deltaTime);
@@ -519,6 +519,13 @@ namespace Oathx.Battle
 
             if (ReferenceEquals(currentSkillExecution, execution) && execution.elapsed >= execution.timeline.duration)
             {
+                if (execution.contactGrace > f64.Zero)
+                {
+                    execution.contactGrace -= deltaTime;
+
+                    return;
+                }
+
                 currentSkillExecution = null;
                 skillEnded?.Invoke(execution.executionId, false);
             }

@@ -60,6 +60,9 @@ public sealed partial class HomeWorld : PlayWorld
     /// </summary>
     private UIJoystick joystick;
 
+    /// <summary>Character and skill pages own input while displayed.</summary>
+    private bool menuVisible;
+
     /// <summary>
     /// Last observed input owner, used to stop obsolete navigation.
     /// </summary>
@@ -125,7 +128,7 @@ public sealed partial class HomeWorld : PlayWorld
     /// </summary>
     private float pointerTravel;
 
-    /// <summary>Consumed timeline occurrences since this Home instance started.</summary>
+    /// <summary>Last presented timeline and building revision.</summary>
     public int eventRevision
     {
         get
@@ -166,9 +169,11 @@ public sealed partial class HomeWorld : PlayWorld
     protected override bool OnFightEnter()
     {
         minerSample = logic.miner.Capture();
+        lumberSample = logic.lumberjack.Capture();
         sampleHeight = logic.position.Y.Float;
         logic.actor.SetInput(new AIMaster(logic.actor));
         previousInput = logic.actor.input;
+        logic.InstallTalents(logic.actor, hero.Capture().talents);
 
         RefreshDefenders();
         CaptureCheckpoint();
@@ -273,17 +278,45 @@ public sealed partial class HomeWorld : PlayWorld
             OnApplicationFocus(focused);
         }
 
-        ReadSkillInput();
-        ReadPointer();
+        var ui = UISystem.GetSingleton();
+        bool visible = presentation.officeOpen || productionSite != 0
+            || (ui.TryGetWidget<UIHome>(out var hud) && hud.dialogueOpen)
+            || ui.TryGetWidget<UICharacter>(out _) || ui.TryGetWidget<UISkill>(out _);
+        if (menuVisible != visible)
+        {
+            menuVisible = visible;
+            presentation.SetMenuVisible(visible);
+            joystick.Cancel();
+            pointerPressed = false;
+            if (keyboardMoving)
+            {
+                keyboardMoving = false;
+                StopMove();
+            }
+        }
+
+        if (!menuVisible)
+        {
+            ReadSkillInput();
+            ReadPointer();
+        }
+
         if (battleThread.ready)
         {
             battleThread.Complete();
+            ApplyProgress();
+            ApplyEquipment();
+            ApplyTalents();
             UpdateFacilityInteraction();
             UpdateProduction();
+            UpdateNpcVisit();
+            UpdateCampfire();
             if (accumulated >= step)
             {
                 SynchronizeInput();
-                ReadDirectionalInput();
+                if (!menuVisible)
+                    ReadDirectionalInput();
+
                 if (loadedWeapon != null)
                     QueueDirection(F64Vector3D.Zero);
 
@@ -296,9 +329,15 @@ public sealed partial class HomeWorld : PlayWorld
             }
         }
 
-        var interpolation = (float)Math.Min(1, sampleTime / step);
+        // The worker publishes this frame's submitted steps on the next render update.
+        // Sample at the matching input boundary so the view never runs ahead of its poses.
+        double renderTime = setting.threadMode == BattleThreadMode.MultiThread ? sampleTime - deltaTime : sampleTime;
+        float interpolation = Mathf.Clamp01((float)(renderTime / step));
+
         displayWorld.Update(deltaTime, interpolation);
-        presentation.goldMine.Present(minerSample, interpolation, deltaTime);
+        bool resting = displayWorld.worldTime.phase == WorldDayPhase.Night;
+        presentation.goldMine.Present(minerSample, interpolation, deltaTime, resting);
+        presentation.lumberMill.Present(lumberSample, interpolation, deltaTime, resting);
 
         if (presentation.showNavigation)
         {
@@ -344,6 +383,34 @@ public sealed partial class HomeWorld : PlayWorld
             OnWeaponLoaded, OnWeaponLoadFailed);
 
         return true;
+    }
+
+    /// <summary>Read collected letters anywhere in the village.</summary>
+    /// <returns>Whether the inbox opened.</returns>
+    public bool OpenMail()
+    {
+        if (menuVisible || presentation.officeOpen || !presentation.inbox)
+            return false;
+
+        pendingFacility = 0;
+        StopMove();
+        presentation.OpenOffice();
+
+        return true;
+    }
+
+    /// <summary>Use the entrance selected by the player.</summary>
+    /// <param name="destination">Entrance selected on the map.</param>
+    /// <returns>Whether the route or inbox was accepted.</returns>
+    private bool VisitOffice(Vector3 destination)
+    {
+        if (menuVisible || presentation.officeOpen)
+            return false;
+
+        if (presentation.nearOffice)
+            return OpenMail();
+
+        return RequestMove(destination);
     }
 
     /// <summary>
@@ -453,6 +520,27 @@ public sealed partial class HomeWorld : PlayWorld
         return true;
     }
 
+    /// <summary>Submit village repairs at the next simulation boundary.</summary>
+    /// <param name="buildingId">Destroyed building selected on the HUD.</param>
+    /// <returns>Whether the running world accepted the input.</returns>
+    private bool RequestBuildingRepair(int buildingId)
+    {
+        if (state != PlayWorldState.Fight)
+            return false;
+
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        if (master.GetResourceValue(fireRules.resource) < fireRules.repairWood)
+            return ShowTaskFeedback($"修复需要 {fireRules.repairWood} 份木材，请前往伐木场拾取。");
+
+        XPluginUtility.FireEvent(new TaskInteractRequested
+        {
+            buildingId = buildingId,
+            operation = TaskOperation.Repair
+        });
+
+        return true;
+    }
+
     /// <summary>
     /// Begin presentation loading from the initialized out-of-battle hero.
     /// </summary>
@@ -460,8 +548,10 @@ public sealed partial class HomeWorld : PlayWorld
     {
         weaponPreviews = HomeWeaponPreview.Create(hero);
         weaponIndex = 0;
-        presentation = new HomeDisplayWorld(hero.GetAvatar(), InstallLogic, BindControls);
+        presentation = new HomeDisplayWorld(weaponPreviews[weaponIndex].avatar, InstallLogic, BindControls);
         presentation.repairRequested = RepairFacility;
+        presentation.reviveRequested = InteractFacility;
+        presentation.buildingRepairRequested = RequestBuildingRepair;
         displayWorld = presentation;
 
         presentation.failed += Fail;
@@ -482,10 +572,17 @@ public sealed partial class HomeWorld : PlayWorld
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
 
         var posts = Config.Excel.facilityConfig.Values.Where(value => value.NpcCharacterId > 0)
-            .OrderBy(value => value.ID)
             .Select(value => (facilityId: value.ID, buildingId: value.BuildingId,
                 point: new F64Vector3D(f64.FromFloat(value.X), f64.FromFloat(value.Y), f64.FromFloat(value.Z))))
             .ToArray();
+
+        if (posts.Length > 1)
+        {
+            var center = posts.Aggregate(F64Vector3D.Zero, (sum, post) => sum + post.point) / f64.FromInt(posts.Length);
+            posts = posts.OrderBy(post => f64.Atan2(post.point.X - center.X, post.point.Z - center.Z))
+                .ThenBy(post => post.facilityId)
+                .ToArray();
+        }
 
         var configuration = new HomeVirtualWorldConfigure
         {
@@ -507,14 +604,25 @@ public sealed partial class HomeWorld : PlayWorld
             },
             events = WorldEventConfiguration.BuildEvents(setting.fightId),
             spawnGroups = WorldEventConfiguration.BuildSpawnGroups(presentation.GetMonsterTemplate),
+            chiefHeroId = master.mainHeroId,
             checkpoint = master.homeWorld,
             buildings = presentation.buildings.ToArray(),
             repairObstacles = presentation.repairObstacles.Where(pair => !master.IsFacilityUnlocked(pair.Key))
                 .ToDictionary(pair => pair.Key, pair => pair.Value),
+            springCenter = presentation.springCenter,
+            springRadius = ToFixed(setting.springRadius),
+            walkSpeed = ToFixed(setting.walkSpeed),
+            springInterval = setting.tickRate,
+            springHealPercent = setting.springHealPercent,
+            springRetreatPercent = setting.springRetreatPercent,
+            springResumePercent = setting.springResumePercent,
+            heroRevivePercent = setting.heroRevivePercent,
+            timberPoints = presentation.lumberMill.timberPoints,
+            millPoint = presentation.lumberMill.millPoint,
             minePoint = presentation.goldMine.minePoint,
             forgePoint = presentation.goldMine.forgePoint,
             patrolPosts = posts,
-            invasionBuildingId = Config.Excel.facilityConfig.Values.Single(value => value.Function == "Well").BuildingId,
+            invasionBuildingId = presentation.springBuildingId,
             map = map,
             spawn = F64Vector3D.FromRaw(ToFixed(setting.spawnX).Raw, 0, ToFixed(setting.spawnZ).Raw),
             speed = ToFixed(hero.GetPropertyValue(UnitProperty.Speed))
@@ -539,6 +647,9 @@ public sealed partial class HomeWorld : PlayWorld
         logic.skillRequested += (id, result) => battleThread.Dispatch(() => OnSkillRequested(id, result));
         inputWorld = logic;
         stopInput = logic.StopMove;
+        logic.guardVisual += (source, target, skill) =>
+            battleThread.Dispatch(() => presentation.ShowGuardAction(source, target, skill));
+        logic.springHealed += id => battleThread.Dispatch(() => presentation.ShowSpringHealing(id));
         logic.Startup(configuration);
         logic.SetPlayerWeapon(GetWeaponCondition());
         logic.environmentStarted += (id, center) =>
@@ -632,8 +743,6 @@ public sealed partial class HomeWorld : PlayWorld
 
         shape.transform.gameObject.SetActive(false);
         loadedWeapon = shape;
-        logic.actor.InterruptSkill();
-        logic.StopMove();
 
         return true;
     }
@@ -677,8 +786,7 @@ public sealed partial class HomeWorld : PlayWorld
     {
         if (!Application.isFocused || previousInput is not AIMaster)
             return;
-        if (UISystem.GetSingleton().TryGetWidget<UISkill>(out _))
-            return;
+
         if (EventSystem.current && EventSystem.current.currentSelectedGameObject
             && EventSystem.current.currentSelectedGameObject.GetComponent<UnityEngine.UI.InputField>())
             return;
@@ -811,7 +919,11 @@ public sealed partial class HomeWorld : PlayWorld
         {
             var plane = new Plane(Vector3.up, new Vector3(0f, sampleHeight, 0f));
             var ray = cameraView.ScreenPointToRay(point);
-            if (presentation.TryGetFacility(ray, out var facilityId))
+            if (presentation.TryPickResource(ray, out var pickup))
+                RequestMove(pickup);
+            else if (presentation.TryGetOfficeDestination(ray, out var destination))
+                VisitOffice(destination);
+            else if (presentation.TryGetFacility(ray, out var facilityId))
                 InteractFacility(facilityId);
             else if (plane.Raycast(ray, out var distance))
             {

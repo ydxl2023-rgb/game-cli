@@ -1,11 +1,450 @@
+using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 using Oathx.Widget;
+using Oathx.Battle;
+using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>Displays the player snapshot and current task without changing progression.</summary>
 [Config("Assets/Data/Widgets/Home/UIHome.prefab", WidgetLayer.center, cacheWidget: false)]
 public sealed class UIHome : UIWidget<VMHome>
 {
+    /// <summary>Modal conversation owned by the current Home view.</summary>
+    private GameObject dialogue;
+
+    /// <summary>Whether gameplay input is captured by the dialogue.</summary>
+    internal bool dialogueOpen
+    {
+        get { return dialogue; }
+    }
+
+    /// <summary>Medicinal flower used in the doctor handoff.</summary>
+    [SerializeField]
+    internal Sprite herbIcon;
+
+    /// <summary>Shared timber icon for fuel actions and both directions of pickup flight.</summary>
+    [SerializeField]
+    private Sprite timberIcon;
+
+    /// <summary>Lightweight nonblocking scene pickup.</summary>
+    [SerializeField]
+    private GameObject boardPrefab;
+
+    /// <summary>Flower cluster with the same pickup sparkle as firewood.</summary>
+    [SerializeField]
+    internal GameObject herbPrefab;
+
+    /// <summary>Original currency artwork.</summary>
+    internal Sprite woodSprite
+    {
+        get { return timberIcon; }
+    }
+
+    /// <summary>Single-mesh timber bundle.</summary>
+    internal GameObject woodPickup
+    {
+        get { return boardPrefab; }
+    }
+
+    /// <summary>Authored mail page using the same canvas as the Home controls.</summary>
+    [SerializeField]
+    internal UIMail mailTemplate;
+
+    /// <summary>Village controls hidden during combat.</summary>
+    [SerializeField]
+    private GameObject village;
+
+    /// <summary>Hero portrait shortcut.</summary>
+    [SerializeField]
+    private Button portrait;
+
+    /// <summary>Menu entries without an installed system.</summary>
+    [SerializeField]
+    private Button[] pending;
+
+    /// <summary>Local feedback authored on the prefab.</summary>
+    [SerializeField]
+    private Text unavailable;
+
+    /// <summary>Expanded list of village shortcuts.</summary>
+    [SerializeField]
+    private GameObject overflow;
+
+    /// <summary>Toggle the expanded shortcuts.</summary>
+    [SerializeField]
+    private Button more;
+
+    /// <summary>Village overview toggle.</summary>
+    [SerializeField]
+    private Button overview;
+
+    /// <summary>Unlocked facility names.</summary>
+    [SerializeField]
+    private Text facilities;
+
+    /// <summary>Initial village state before the first unlock.</summary>
+    [SerializeField]
+    private Text emptyVillage;
+
+    /// <summary>Selected player level.</summary>
+    [SerializeField]
+    private Text level;
+
+    /// <summary>Manual skill controls.</summary>
+    [SerializeField]
+    private Button[] skills;
+
+    /// <summary>Radial cooldown overlays.</summary>
+    [SerializeField]
+    private Image[] cooldowns;
+
+    /// <summary>Skill art shared with the learning page.</summary>
+    [SerializeField]
+    private Sprite[] icons;
+
+    /// <summary>Combat controls and health meters.</summary>
+    [SerializeField]
+    private GameObject battle;
+
+    /// <summary>Player health, mana and target health.</summary>
+    [SerializeField]
+    private Image[] meters;
+
+    /// <summary>Current opponent name.</summary>
+    [SerializeField]
+    private Text opponent;
+
+    /// <summary>Slot identity in the active weapon catalog.</summary>
+    private readonly int[] slots = new int[5];
+
+    /// <summary>Last displayed skill per control.</summary>
+    private readonly int[] displayed = new int[5];
+
+    /// <summary>Last opponent template used to resolve the localized name.</summary>
+    private int opponentId;
+
+    /// <summary>Authored HUD controls in front of projected scene actions.</summary>
+    private RectTransform[] foreground;
+
+    /// <summary>Screen areas shared by all markers in the current frame.</summary>
+    private readonly System.Collections.Generic.List<Rect> occupied = new System.Collections.Generic.List<Rect>();
+
+    private int layoutFrame = -1;
+
+    /// <summary>Envelope atlas region shared with the pickup animation.</summary>
+    internal RawImage mailIcon { get; private set; }
+
+    /// <summary>Read collected letters without returning to the mailbox.</summary>
+    public System.Func<bool> openMail { private get; set; }
+
+    /// <summary>Show only committed gains, including bag overflow and level changes.</summary>
+    /// <param name="player">Updated player.</param>
+    /// <param name="rewards">Server receipt.</param>
+    /// <param name="promoted">Heroes that gained levels.</param>
+    public void ShowRewards(MasterEntity player, KillRewards rewards, List<int> promoted)
+    {
+        RefreshCurrencies(player);
+        level.text = player.GetHero(player.mainHeroId).level.ToString(CultureInfo.InvariantCulture);
+        var text = $"金币 +{rewards.gold}";
+        if (rewards.heroes.Count > 0)
+        {
+            long gain = rewards.heroes[0].gained;
+            text += rewards.heroes.All(entry => entry.gained == gain)
+                ? $"   每人经验 +{gain}" : $"   队伍经验 +{rewards.heroes.Sum(entry => entry.gained)}";
+        }
+
+        if (rewards.items.Count == 1)
+            text += "   获得" + CommonText.GetLegacy(Config.Excel.itemConfig[rewards.items[0]].Name);
+        else if (rewards.items.Count > 1)
+            text += $"   装备 ×{rewards.items.Count}";
+
+        if (rewards.overflow > 0)
+            text += $"   背包已满，含折价 {rewards.overflow} 金币";
+
+        if (promoted.Count == 1)
+        {
+            var hero = player.GetHero(promoted[0]);
+            var name = hero.heroId == player.mainHeroId ? "村长"
+                : CommonText.GetLegacy(Config.Excel.characterConfig[hero.configurationId].Name);
+            text += $"   {name}升至 {hero.level} 级";
+        }
+        else if (promoted.Count > 1)
+            text += $"   {promoted.Count} 人升级";
+
+        ShowSkillFeedback(text);
+    }
+
+    /// <summary>Use the HUD currency sprites for all village transfers.</summary>
+    /// <param name="resource">Transferred item or currency.</param>
+    /// <returns>Matching inventory graphic.</returns>
+    internal Sprite DeliveryIcon(int resource)
+    {
+        if (resource == Config.Excel.RESOURCE_WOOD)
+            return timberIcon;
+
+        if (resource == 77001)
+            return herbIcon;
+
+        string icon = resource == Config.Excel.RESOURCE_DIAMOND ? "DiamondIcon" : "GoldIcon";
+
+        return GetComponentsInChildren<Image>(true).First(image => image.name == icon).sprite;
+    }
+
+    /// <summary>Read one line per tap and resume the interaction after the last line.</summary>
+    /// <param name="lines">Ordered speakers and text.</param>
+    /// <param name="complete">Continue the pending interaction.</param>
+    /// <returns>Whether a conversation opened.</returns>
+    internal bool ShowDialogue(DialogueLine[] lines, System.Action complete)
+    {
+        if (dialogue || lines.Length == 0)
+            return false;
+
+        int index = 0;
+        dialogue = CreateNpcVisit("Dialogue", lines[0].speaker, null, lines[0].text);
+        var frame = (RectTransform)dialogue.transform.Find("Window");
+        frame.anchorMin = frame.anchorMax = new Vector2(0.5f, 0f);
+        frame.anchoredPosition = new Vector2(0f, 400f);
+        frame.sizeDelta = new Vector2(950f, 360f);
+        var title = frame.Find("Title").GetComponent<Text>();
+        title.rectTransform.anchoredPosition = new Vector2(0, 113f);
+        title.alignment = TextAnchor.MiddleLeft;
+        title.fontSize = 39;
+        var body = frame.Find("Message").GetComponent<Text>();
+        body.rectTransform.sizeDelta = new Vector2(820f, 152f);
+        body.alignment = TextAnchor.MiddleLeft;
+        body.horizontalOverflow = HorizontalWrapMode.Wrap;
+        body.fontSize = 35;
+        var hint = Instantiate(title, frame, false);
+        hint.name = "Continue";
+        hint.fontSize = 26;
+        hint.rectTransform.anchoredPosition = new Vector2(0f, -119f);
+        hint.alignment = TextAnchor.MiddleRight;
+        hint.text = lines.Length > 1 ? "点击继续  »" : "点击关闭";
+        var advance = frame.gameObject.AddComponent<Button>();
+        advance.transition = Selectable.Transition.None;
+        advance.onClick.AddListener(() =>
+        {
+            index++;
+            if (index < lines.Length)
+            {
+                title.text = lines[index].speaker;
+                body.text = lines[index].text;
+                if (index == lines.Length - 1)
+                    hint.text = "点击关闭";
+            }
+            else
+            {
+                dialogue.SetActive(false);
+                Destroy(dialogue);
+                dialogue = null;
+                complete();
+            }
+        });
+
+        return true;
+    }
+
+    /// <summary>Present the village panel skin with the selected service title.</summary>
+    /// <param name="service">Service identifier.</param>
+    /// <param name="caption">Localized title.</param>
+    /// <param name="message">Optional empty state.</param>
+    /// <param name="close">Dismiss the visit when the player taps outside an action.</param>
+    /// <returns>Modal root for the service controls.</returns>
+    internal GameObject CreateNpcVisit(string service, string caption, System.Action close, string message = null)
+    {
+        var panel = new GameObject("NpcVisit_" + service, typeof(RectTransform), typeof(Image));
+        var mask = (RectTransform)panel.transform;
+        mask.SetParent(transform, false);
+        mask.anchorMin = Vector2.zero;
+        mask.anchorMax = Vector2.one;
+        mask.offsetMin = mask.offsetMax = Vector2.zero;
+        panel.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.42f);
+
+        if (close != null)
+        {
+            var dismiss = panel.AddComponent<Button>();
+            dismiss.transition = Selectable.Transition.None;
+            dismiss.navigation = new Navigation { mode = Navigation.Mode.None };
+            dismiss.onClick.AddListener(() => close());
+        }
+
+        var frame = new GameObject("Window", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        frame.transform.SetParent(mask, false);
+        frame.rectTransform.sizeDelta = new Vector2(900, 760);
+        var skin = facilities.transform.parent.GetComponent<Image>();
+        frame.sprite = skin.sprite;
+        frame.type = skin.type;
+        frame.color = skin.color;
+
+        var title = Instantiate(facilities, frame.transform, false);
+        title.name = "Title";
+        title.rectTransform.anchorMin = title.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
+        title.rectTransform.sizeDelta = new Vector2(820, 90);
+        title.rectTransform.anchoredPosition = new Vector2(0, 304);
+        title.alignment = TextAnchor.MiddleCenter;
+        title.resizeTextForBestFit = false;
+        title.fontSize = 44;
+        title.text = caption;
+        title.gameObject.SetActive(true);
+
+        if (!string.IsNullOrEmpty(message))
+        {
+            var body = Instantiate(title, frame.transform, false);
+            body.name = "Message";
+            body.rectTransform.anchoredPosition = Vector2.zero;
+            body.fontSize = 32;
+            body.text = message;
+        }
+
+        return panel;
+    }
+
+    /// <summary>Hide the entire action, including its caption, when it would overlap a HUD control.</summary>
+    internal bool CanShowMarker(RectTransform marker, RectTransform joystick)
+    {
+        if (layoutFrame != Time.frameCount)
+        {
+            layoutFrame = Time.frameCount;
+            occupied.Clear();
+
+            foreach (var control in foreground)
+            {
+                if (control.gameObject.activeInHierarchy)
+                    occupied.Add(ScreenArea(control));
+            }
+
+            if (joystick && joystick.gameObject.activeInHierarchy)
+                occupied.Add(ScreenArea(joystick));
+
+            if (UISystem.GetSingleton().TryGetWidget<UIWorldTime>(out var clock) && clock.clockArea.gameObject.activeInHierarchy)
+                occupied.Add(ScreenArea(clock.clockArea));
+        }
+
+        var area = ScreenArea(marker);
+        area.yMin -= area.height * 0.25f;
+        if (area.xMin < 0 || area.yMin < 0 || area.xMax > Screen.width || area.yMax > Screen.height)
+            return false;
+
+        foreach (var control in occupied)
+        {
+            if (area.Overlaps(control))
+                return false;
+        }
+
+        return true;
+    }
+
+    /// <summary>Compare axis-aligned controls across the Home and joystick canvases in pixels.</summary>
+    private static Rect ScreenArea(RectTransform control)
+    {
+        var canvas = control.GetComponentInParent<Canvas>(true);
+        var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+        var min = RectTransformUtility.WorldToScreenPoint(camera, control.TransformPoint(control.rect.min));
+        var max = RectTransformUtility.WorldToScreenPoint(camera, control.TransformPoint(control.rect.max));
+
+        return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+    }
+
+    /// <summary>Manual input uses the same path as the number keys.</summary>
+    public System.Func<int, bool> cast { private get; set; }
+
+    /// <summary>Update the HUD after a completed simulation batch.</summary>
+    /// <param name="actor">Main hero at the synchronization point.</param>
+    /// <param name="target">Current hostile or null outside combat.</param>
+    /// <param name="characterId">Current weapon skill catalog.</param>
+    /// <param name="enemyId">Opponent configuration identity.</param>
+    /// <returns>Whether the combat controls are in use.</returns>
+    public bool ShowCombat(IActor actor, IActor target, int characterId, int enemyId)
+    {
+        bool active = target != null;
+
+        if (active != battle.activeSelf)
+        {
+            overflow.SetActive(false);
+            facilities.transform.parent.gameObject.SetActive(false);
+            village.SetActive(!active);
+            battle.SetActive(active);
+
+            if (UISystem.GetSingleton().TryGetWidget<UIWorldTime>(out var clock))
+                clock.SetVisible(!active);
+        }
+
+        if (!active)
+            return false;
+
+        meters[0].fillAmount = Ratio(actor, UnitProperty.Hp, UnitProperty.MaxHp);
+        meters[1].fillAmount = Ratio(actor, UnitProperty.Mp, UnitProperty.MaxMp);
+        meters[2].fillAmount = Ratio(target, UnitProperty.Hp, UnitProperty.MaxHp);
+
+        if (opponentId != enemyId)
+        {
+            opponentId = enemyId;
+            opponent.text = CommonText.GetLegacy(Config.Excel.characterConfig[enemyId].Name);
+        }
+
+        var catalog = Config.Excel.characterConfig[characterId].SkillList;
+        int index = 0;
+
+        // Give manual abilities priority over attacks also available to automatic combat.
+        for (int pass = 0; pass < 2 && index < skills.Length; pass++)
+            index = ShowSkills(actor, catalog, index, pass == 1);
+
+        for (; index < skills.Length; index++)
+            skills[index].gameObject.SetActive(false);
+
+        return true;
+    }
+
+    /// <summary>Display learned skills in keyboard order, keeping the original slot indices.</summary>
+    private int ShowSkills(IActor actor, System.Collections.Generic.IReadOnlyList<int> catalog, int index, bool automatic)
+    {
+        for (int i = 0; i < catalog.Count && i < 10 && index < skills.Length; i++)
+        {
+            int id = catalog[i];
+
+            if (!actor.TryGetSkill(id, out var owned) || owned is not ActorSkill skill
+                || skill.autoCast != automatic || !skill.isEnabled || skill.isPassive
+                || skill.targetMode == SkillTargetMode.Point)
+                continue;
+
+            slots[index] = i;
+            var button = skills[index];
+
+            if (displayed[index] != id)
+            {
+                displayed[index] = id;
+                var name = System.IO.Path.GetFileName(Config.Excel.skillConfig[id].Icon);
+                button.image.sprite = icons.FirstOrDefault(value => value.name == name);
+            }
+
+            button.gameObject.SetActive(true);
+            button.interactable = skill.remainingCooldown.Float <= 0;
+            cooldowns[index].fillAmount = skill.cooldown.Float > 0
+                ? skill.remainingCooldown.Float / skill.cooldown.Float : 0;
+            index++;
+        }
+
+        return index;
+    }
+
+    /// <summary>Read a normalized meter without retaining simulation state.</summary>
+    private static float Ratio(IActor actor, UnitProperty current, UnitProperty maximum)
+    {
+        float limit = actor.GetPropertyValue((int)maximum).Float;
+
+        return limit > 0 ? actor.GetPropertyValue((int)current).Float / limit : 0;
+    }
+
+    /// <summary>Update only the three Home currency balances.</summary>
+    /// <param name="entity">Player holding the committed balances.</param>
+    public void RefreshCurrencies(MasterEntity entity)
+    {
+        vm.GoldText = entity.GetResourceValue(70001).ToString(CultureInfo.InvariantCulture);
+        vm.WoodText = entity.GetResourceValue(Config.Excel.RESOURCE_WOOD).ToString(CultureInfo.InvariantCulture);
+        vm.DiamondText = entity.GetResourceValue(Config.Excel.RESOURCE_DIAMOND).ToString(CultureInfo.InvariantCulture);
+    }
+
     /// <summary>Refresh resource balances and the current task.</summary>
     /// <param name="entity">Player data owned by Master.</param>
     /// <returns>True when the view was refreshed.</returns>
@@ -14,9 +453,12 @@ public sealed class UIHome : UIWidget<VMHome>
         if (!vm)
             return false;
 
-        vm.GoldText = entity.GetResourceValue(70001).ToString(CultureInfo.InvariantCulture);
-        vm.DiamondText = entity.GetResourceValue(70008).ToString(CultureInfo.InvariantCulture);
-        vm.HornText = entity.GetResourceValue(83008).ToString(CultureInfo.InvariantCulture);
+        var unlocked = entity.GetUnlockedFacilities();
+        facilities.text = unlocked.Count == 0 ? emptyVillage.text : string.Join("    ",
+            unlocked.Select(id => CommonText.GetConfigured(Config.Excel.facilityConfig[id].Name)));
+
+        level.text = entity.GetHero(entity.mainHeroId).level.ToString(CultureInfo.InvariantCulture);
+        RefreshCurrencies(entity);
         vm.PlayerName = CommonText.Get(Config.Excel.HOME_PLAYER_ID, entity.pid);
 
         var task = entity.tasks.GetCurrentTask();
@@ -30,6 +472,12 @@ public sealed class UIHome : UIWidget<VMHome>
             vm.TaskProgress = task.progress.ToString(CultureInfo.InvariantCulture) + "/" + config.Target;
             vm.TaskAction = CommonText.Get(entity.tasks.GetStatus(task.taskId) == TaskStatus.Ready
                 ? Config.Excel.HOME_TASK_RECEIVE : Config.Excel.HOME_TASK_GO);
+            if (config.Condition == "WaitForPeriod")
+            {
+                vm.TaskProgress = "";
+                vm.TaskAction = "提示";
+            }
+
             if (TaskParameters.IsFacility(config.Condition) || TaskParameters.IsActivity(config.Condition))
             {
                 var parameters = TaskParameters.Read(task.taskId);
@@ -57,16 +505,56 @@ public sealed class UIHome : UIWidget<VMHome>
             return false;
 
         vm.SkillFeedback = message;
+        CancelInvoke(nameof(ClearFeedback));
+        Invoke(nameof(ClearFeedback), 3f);
 
         return true;
+    }
+
+    /// <summary>Dismiss temporary feedback after the player has read it.</summary>
+    private void ClearFeedback()
+    {
+        vm.SkillFeedback = string.Empty;
     }
 
     /// <summary>Bind the task button to its UI intent.</summary>
     /// <returns>True when the action is bound.</returns>
     protected override bool Bind()
     {
+        foreground = village.transform.Cast<RectTransform>()
+            .Concat(battle.transform.Cast<RectTransform>())
+            .Concat(GetComponentsInChildren<Button>(true).Select(button => (RectTransform)button.transform))
+            .Distinct().ToArray();
+
         vm.TaskClick = Send<ReqHomeTask>;
-        vm.SkillClick = Send<ReqOpenSkill>;
+        vm.SkillClick = Send<ReqOpenCharacter>;
+        portrait.onClick.AddListener(() => Send<ReqOpenCharacter>(portrait));
+
+        var panel = facilities.transform.parent.gameObject;
+        overview.onClick.AddListener(() => panel.SetActive(!panel.activeSelf));
+        more.onClick.AddListener(() => overflow.SetActive(!overflow.activeSelf));
+
+        foreach (var button in pending)
+        {
+            if (button.name == "邮件")
+            {
+                mailIcon = button.GetComponentInChildren<RawImage>(true);
+
+                button.onClick.AddListener(() =>
+                {
+                    overflow.SetActive(false);
+                    openMail();
+                });
+            }
+            else
+                button.onClick.AddListener(() => ShowSkillFeedback(unavailable.text));
+        }
+
+        for (int i = 0; i < skills.Length; i++)
+        {
+            int index = i;
+            skills[i].onClick.AddListener(() => cast(slots[index]));
+        }
 
         return true;
     }
