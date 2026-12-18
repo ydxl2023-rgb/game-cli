@@ -578,11 +578,14 @@ public static partial class MiniwowBattleFoundationAssetsSetup
     }
 
     /// <summary>Read authored lanes in isolated prefab scenes and sample the real Spine timelines.</summary>
+    /// <param name="fixedExpansion">Use the fixed encounter bindings instead of the random rollout.</param>
     /// <returns>Loaded room geometry and sampled animation events, without entering game state.</returns>
-    private static JObject SampleRandomRooms()
+    private static JObject SampleRandomRooms(bool fixedExpansion = false)
     {
         MiniwowAndroidBuildSetup.RequireIdentity();
-        var source = JObject.Parse(File.ReadAllText("Library/GameCLI/MW073/ratios.json"));
+        string input = fixedExpansion ? "Library/GameCLI/DFIX174Assets/bindings.json"
+            : "Library/GameCLI/MW073/ratios.json";
+        var source = JObject.Parse(File.ReadAllText(input));
         var rooms = (JObject)source["rooms"];
         var models = new JObject();
         var result = new JObject { ["skeletons"] = models };
@@ -591,7 +594,8 @@ public static partial class MiniwowBattleFoundationAssetsSetup
         {
             for (int pass = 0; pass < 2; pass++)
             {
-                var root = PrefabUtility.LoadPrefabContents(room.Name);
+                string pathToRoom = fixedExpansion ? "Assets/Data/Scenes/Battle/" + room.Name + ".prefab" : room.Name;
+                var root = PrefabUtility.LoadPrefabContents(pathToRoom);
                 try
                 {
                     var data = new MiniwowBattleAuthoring(root.GetComponent<BattleLaneView>(), false);
@@ -629,7 +633,8 @@ public static partial class MiniwowBattleFoundationAssetsSetup
                 }
             }
         }
-        if (rooms.Count != 23 || models.Count != 126 || before != UnityEngine.SceneManagement.SceneManager.sceneCount)
+        if (rooms.Count != (fixedExpansion ? 10 : 23) || models.Count != (fixedExpansion ? 42 : 126)
+            || before != UnityEngine.SceneManagement.SceneManager.sceneCount)
             throw new InvalidDataException("Unexpected room, model or scene count.");
 
         return result;

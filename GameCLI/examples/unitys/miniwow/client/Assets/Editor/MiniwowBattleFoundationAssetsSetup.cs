@@ -491,6 +491,10 @@ public static partial class MiniwowBattleFoundationAssetsSetup
                 case "boss-items-apply":
                     result["result"] = MiniwowBattleStageListSetup.InstallRewards(operation == "boss-items-plan");
                     break;
+                case "fixed-expansion-plan":
+                case "fixed-expansion-apply":
+                    result["result"] = InstallFixedBattles(operation == "fixed-expansion-plan", true);
+                    break;
                 case "fixed-battles-plan":
                 case "fixed-battles-apply":
                     result["result"] = InstallFixedBattles(operation == "fixed-battles-plan");
@@ -498,6 +502,9 @@ public static partial class MiniwowBattleFoundationAssetsSetup
                 case "reaction-audio-plan":
                 case "reaction-audio-apply":
                     result["result"] = InstallReactionAudio(operation == "reaction-audio-plan");
+                    break;
+                case "fixed-expansion-sample":
+                    result["result"] = SampleRandomRooms(true);
                     break;
                 case "random-rollout-sample":
                     result["result"] = SampleRandomRooms();

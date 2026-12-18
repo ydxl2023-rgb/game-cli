@@ -9,22 +9,38 @@ public static partial class MiniwowBattleFoundationAssetsSetup
 {
     /// <summary>Verifies decoded sources before appending identities to each shared room.</summary>
     /// <param name="dryRun">Inspect dependencies without importing or saving assets.</param>
+    /// <param name="expansion">Include the additional source maps and their area bindings.</param>
     /// <returns>Room GUIDs, model identities and particle names selected for installation.</returns>
-    private static JObject InstallFixedBattles(bool dryRun)
+    private static JObject InstallFixedBattles(bool dryRun, bool expansion = false)
     {
         MiniwowAndroidBuildSetup.RequireIdentity();
-        const string folder = "Library/GameCLI/FixedBattles/";
+        string folder = expansion ? "Library/GameCLI/DFIX174Assets/" : "Library/GameCLI/FixedBattles/";
         const string prefix = "Assets/Data/Scenes/Battle/";
         var bindings = JObject.Parse(File.ReadAllText(folder + "bindings.json"));
         var particles = JArray.Parse(File.ReadAllText(folder + "effects-source.json"));
         var audit = JObject.Parse(File.ReadAllText(folder + "shader-audit.json"));
         var rooms = (JObject)bindings["rooms"];
-        if (rooms.Count != 2 || rooms["map_30"]?.Count() != 40 || rooms["map_31"]?.Count() != 24
+        var scenery = expansion ? JObject.Parse(File.ReadAllText(folder + "room-source.json")) : null;
+        var destinations = expansion ? scenery["rooms"].Values<string>("destination").ToArray()
+            : System.Array.Empty<string>();
+        if (expansion)
+        {
+            var ids = rooms.Properties().SelectMany(room => room.Value.Values<int>("id")).ToArray();
+            if (rooms.Count != 10 || ids.Length != 1392 || ids.Distinct().Count() != ids.Length
+                || destinations.Distinct().Count() != 3 || destinations.Length != 3
+                || destinations.Any(path => !rooms.Properties().Any(room => prefix + room.Name + ".prefab" == path))
+                || bindings["plays"].Count() != 49 || particles.Count != 18 || audit["unresolved"].Any())
+                throw new InvalidDataException("Unexpected fixed expansion source selection.");
+        }
+        else if (rooms.Count != 2 || rooms["map_30"]?.Count() != 40 || rooms["map_31"]?.Count() != 24
             || bindings["plays"].Count() != 11 || particles.Count != 3 || audit["unresolved"].Any())
             throw new InvalidDataException("Unexpected fixed encounter source selection.");
 
         foreach (var room in rooms.Properties())
         {
+            if (destinations.Contains(prefix + room.Name + ".prefab"))
+                continue;
+
             var prefab = Required<GameObject>(prefix + room.Name + ".prefab");
             if (!prefab.GetComponent<BattleLaneView>() || !prefab.GetComponent<BattleLaneEffects>())
                 throw new InvalidDataException("Missing fixed encounter lane components in " + room.Name);
@@ -45,6 +61,9 @@ public static partial class MiniwowBattleFoundationAssetsSetup
         {
             ImportInputs(new JObject { ["imports"] = missing }, false);
             CreateEffects(particles);
+            if (expansion)
+                CreateScenery(scenery, bindings);
+
             foreach (var row in audit["materials"])
             {
                 var material = Required<Material>(effects + (string)row["name"] + ".mat");
@@ -81,7 +100,12 @@ public static partial class MiniwowBattleFoundationAssetsSetup
         }
 
         if (!dryRun)
+        {
+            if (expansion)
+                BindPage(scenery);
+
             AssetDatabase.SaveAssets();
+        }
 
         return new JObject
         {
