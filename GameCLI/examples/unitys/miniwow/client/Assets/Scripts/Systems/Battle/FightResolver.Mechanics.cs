@@ -754,6 +754,8 @@ public static partial class FightResolver
         outcome.shieldDelta = -absorbed;
         outcome.blocked = blocked;
         outcome.evaded = evaded;
+        if (critical)
+            outcome.critical = true;
         effect.targets.Add(outcome);
         foreach (var state in target.mechanics.buffs.Where(state => state.definition.EffectType
             == (int)FightBuffEffectType.Shield && state.shield == 0).ToArray())

@@ -763,7 +763,7 @@ public sealed class BattleLaneView : MonoBehaviour
 
             foreach (var change in playing.effects[nextImpact].targets)
             {
-                if (change.evaded || playing.kind == FightActionKind.Buff
+                if (change.evaded || change.missed == true || playing.kind == FightActionKind.Buff
                     || recordedDirectHits && playing.effects[nextImpact].directHit != true
                     || change.instanceId == playing.casterId && change.delta == 0
                         && !change.shield.HasValue && change.buffs == null)
@@ -1203,6 +1203,11 @@ public sealed class BattleLaneView : MonoBehaviour
     private void Apply(FightTarget change, FightEffect impact)
     {
         var victim = actors[change.instanceId];
+        if (!impact.kind.HasValue || impact.kind == FightEffectKind.Damage)
+            effects.PlayReaction(change);
+        if (change.missed == true && change.blocked != true && !change.evaded)
+            return;
+
         if (change.evaded)
         {
             Play(victim, BattleLaneAnimationNames.evade, false);

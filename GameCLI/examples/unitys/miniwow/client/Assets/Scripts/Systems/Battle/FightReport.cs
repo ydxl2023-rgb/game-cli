@@ -391,6 +391,14 @@ public sealed class FightTarget
     [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
     public bool? blocked { get; set; }
 
+    /// <summary>Explicit accuracy miss when supplied by the report producer, distinct from a dodge.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public bool? missed { get; set; }
+
+    /// <summary>Recorded critical hit, absent in reports predating reaction audio.</summary>
+    [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+    public bool? critical { get; set; }
+
     /// <summary>Recorded dodge with zero effective damage.</summary>
     public bool evaded { get; set; }
 

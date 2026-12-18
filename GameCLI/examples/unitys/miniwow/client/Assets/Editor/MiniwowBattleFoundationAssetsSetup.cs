@@ -495,6 +495,23 @@ public static partial class MiniwowBattleFoundationAssetsSetup
                 case "fixed-battles-apply":
                     result["result"] = InstallFixedBattles(operation == "fixed-battles-plan");
                     break;
+                case "reaction-audio-plan":
+                case "reaction-audio-apply":
+                    result["result"] = InstallReactionAudio(operation == "reaction-audio-plan");
+                    break;
+                case "random-rollout-sample":
+                    result["result"] = SampleRandomRooms();
+                    break;
+                case "random-rollout-dependencies":
+                    result["result"] = InstallRandomDependencies();
+                    break;
+                case "random-rollout-scales":
+                    result["result"] = BindRandomScales();
+                    break;
+                case "random-rollout-plan":
+                case "random-rollout-apply":
+                    result["result"] = InstallAreaExpansion(operation == "random-rollout-plan", true, rollout: true);
+                    break;
                 case "chapter-battles-plan":
                 case "chapter-battles-apply":
                     result["result"] = InstallAreaExpansion(operation == "chapter-battles-plan", true, false, true);
@@ -1349,5 +1366,52 @@ public static partial class MiniwowBattleFoundationAssetsSetup
     private static Quaternion Rotation(JToken value)
     {
         return new Quaternion((float)value["x"], (float)value["y"], (float)value["z"], (float)value["w"]);
+    }
+
+    /// <summary>Bind verified shared hit responses without rewriting existing action timeline cues.</summary>
+    /// <param name="dryRun">Validate all inputs and lane owners without saving prefabs.</param>
+    /// <returns>Persistent room identities and whether each catalogue was changed.</returns>
+    private static JObject InstallReactionAudio(bool dryRun)
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        const string folder = "Assets/Data/Widgets/Battle/Sounds/";
+        var plan = JObject.Parse(File.ReadAllText("Library/GameCLI/MW073/reactions.json"));
+        var groups = ((JObject)plan["groups"]).Properties().ToDictionary(group => group.Name,
+            group => group.Value.Values<string>().Select(key => Required<AudioClip>(folder + key + ".wav")).ToArray());
+        var report = new JObject();
+        foreach (string path in plan["rooms"].Values<string>())
+        {
+            var root = PrefabUtility.LoadPrefabContents(path);
+            try
+            {
+                var effects = new SerializedObject(root.GetComponent<BattleLaneEffects>());
+                if (!effects.FindProperty("battleAudio").objectReferenceValue || !root.GetComponent<BattleLaneView>())
+                    throw new InvalidDataException(path);
+
+                foreach (var group in groups)
+                {
+                    var clips = effects.FindProperty(group.Key);
+                    clips.arraySize = group.Value.Length;
+                    for (int i = 0; i < group.Value.Length; i++)
+                        clips.GetArrayElementAtIndex(i).objectReferenceValue = group.Value[i];
+                }
+                effects.FindProperty("reactionVolume").floatValue = (float)plan["volume"];
+                bool changed = effects.hasModifiedProperties;
+                if (!dryRun && effects.ApplyModifiedPropertiesWithoutUndo()
+                    && !PrefabUtility.SaveAsPrefabAsset(root, path))
+                    throw new IOException(path);
+
+                report.Add(path, new JObject
+                {
+                    ["guid"] = AssetDatabase.AssetPathToGUID(path),
+                    ["changed"] = changed
+                });
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+        return report;
     }
 }

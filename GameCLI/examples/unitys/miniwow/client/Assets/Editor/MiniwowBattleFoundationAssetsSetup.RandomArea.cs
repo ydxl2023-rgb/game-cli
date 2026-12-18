@@ -15,9 +15,10 @@ public static partial class MiniwowBattleFoundationAssetsSetup
     /// <param name="lake">Use the third area source selection instead of the second area mine.</param>
     /// <param name="completion">Append lake stages seven through thirty and the remaining random previews.</param>
     /// <param name="chapterBattles">Install chapter encounters through area six stage eight.</param>
+    /// <param name="rollout">Append remaining random encounters, preserving the existing area six scenery.</param>
     /// <returns>Identities of the added encounters and the native rooms.</returns>
     private static JObject InstallAreaExpansion(bool dryRun, bool lake, bool completion = false,
-        bool chapterBattles = false)
+        bool chapterBattles = false, bool rollout = false)
     {
         MiniwowAndroidBuildSetup.RequireIdentity();
         string folder = lake ? "Library/GameCLI/LakeExpansion/" : "Library/GameCLI/MineExpansion/";
@@ -27,12 +28,26 @@ public static partial class MiniwowBattleFoundationAssetsSetup
         if (chapterBattles)
             folder = "Library/GameCLI/ChapterBattles/";
 
+        if (rollout)
+            folder = "Library/GameCLI/MW073/";
+
         var source = JObject.Parse(File.ReadAllText(folder + "room-source.json"));
         var bindings = JObject.Parse(File.ReadAllText(folder + "bindings.json"));
-        var particles = JArray.Parse(File.ReadAllText(folder + "effects-source.json"));
+        var particles = rollout ? new JArray() : JArray.Parse(File.ReadAllText(folder + "effects-source.json"));
         var rooms = (JObject)bindings["rooms"];
         int identities = rooms.Properties().Sum(row => row.Value.Count());
-        if (chapterBattles)
+        if (rollout)
+        {
+            var stages = bindings["previews"].Values<int>("stage").ToArray();
+            var maps = rooms.Properties().Where(room => room.Name != "map_30")
+                .Select(room => "Assets/Data/Scenes/Battle/" + room.Name + ".prefab");
+            if (identities != 1386 || rooms.Count != 18 || rooms["map_30"]?.Count() != 14
+                || stages.Length != 198 || stages.Distinct().Count() != stages.Length
+                || !source["rooms"].Values<string>("destination").SequenceEqual(maps)
+                || !Required<GameObject>("Assets/Data/Scenes/Battle/map_30.prefab").GetComponent<BattleLaneView>())
+                throw new InvalidDataException("Unexpected random battle source selection.");
+        }
+        else if (chapterBattles)
         {
             int[] previews = { 204001, 204002, 204003, 204004, 204005, 205001, 205002, 205003, 205004,
                 205005, 206001, 206002, 206004 };
@@ -87,7 +102,7 @@ public static partial class MiniwowBattleFoundationAssetsSetup
             string path = "Assets/Data/Scenes/Battle/" + room.Name + ".prefab";
             bool hasBoss = room.Value.Any(row => (bool)row["isBoss"] && (int)row["aliasFromModelId"] == 0);
             var plays = bindings["plays"].Where(play => hasBoss || (bool?)play["boss"] == false);
-            if (chapterBattles)
+            if (chapterBattles || rollout)
                 plays = plays.Where(play => play["rooms"].Values<string>().Contains(room.Name));
 
             var catalog = new JObject
@@ -118,8 +133,7 @@ public static partial class MiniwowBattleFoundationAssetsSetup
 
         if (!dryRun)
         {
-            foreach (JObject preview in bindings["previews"])
-                BindAreaEntrance(preview);
+            BindAreaPreviews((JArray)bindings["previews"]);
             BindPage(source);
             AssetDatabase.SaveAssets();
         }
@@ -416,38 +430,48 @@ public static partial class MiniwowBattleFoundationAssetsSetup
     /// <param name="bindings">MonsterShow and relative transform from the original battle configuration.</param>
     private static void BindAreaEntrance(JObject bindings)
     {
+        BindAreaPreviews(new JArray(bindings));
+    }
+
+    /// <summary>Save all preview references in one native prefab edit.</summary>
+    /// <param name="rows">Stage identities and original model transforms.</param>
+    private static void BindAreaPreviews(JArray rows)
+    {
         const string path = "Assets/Data/Widgets/Battle/UIBattleEntry.prefab";
         var root = PrefabUtility.LoadPrefabContents(path);
         try
         {
             var entry = root.GetComponentInChildren<BattleRandomEntranceView>(true);
             var fields = new SerializedObject(entry);
-            var ids = fields.FindProperty("previewStageIds");
-            var previews = fields.FindProperty("qualityPreviews");
-            int stage = (int?)bindings["stage"] ?? 202001;
-            int index = Find(ids, stage);
-            if (ids.arraySize != previews.arraySize || Find(ids, 201001) < 0)
-                throw new InvalidDataException("Base random entrance previews are not ready.");
-
-            var first = (GameObject)previews.GetArrayElementAtIndex(Find(ids, 201001)).objectReferenceValue;
-            var original = first.GetComponent<SkeletonGraphic>();
-            if (index < 0)
+            foreach (JObject bindings in rows)
             {
-                index = ids.arraySize++;
-                previews.arraySize = ids.arraySize;
-                var copy = Object.Instantiate(original, original.transform.parent);
-                ids.GetArrayElementAtIndex(index).intValue = stage;
-                previews.GetArrayElementAtIndex(index).objectReferenceValue = copy.gameObject;
+                var ids = fields.FindProperty("previewStageIds");
+                var previews = fields.FindProperty("qualityPreviews");
+                int stage = (int?)bindings["stage"] ?? 202001;
+                int index = Find(ids, stage);
+                if (ids.arraySize != previews.arraySize || Find(ids, 201001) < 0)
+                    throw new InvalidDataException("Base random entrance previews are not ready.");
+
+                var first = (GameObject)previews.GetArrayElementAtIndex(Find(ids, 201001)).objectReferenceValue;
+                var original = first.GetComponent<SkeletonGraphic>();
+                if (index < 0)
+                {
+                    index = ids.arraySize++;
+                    previews.arraySize = ids.arraySize;
+                    var copy = Object.Instantiate(original, original.transform.parent);
+                    ids.GetArrayElementAtIndex(index).intValue = stage;
+                    previews.GetArrayElementAtIndex(index).objectReferenceValue = copy.gameObject;
+                }
+                var target = (GameObject)previews.GetArrayElementAtIndex(index).objectReferenceValue;
+                var preview = target.GetComponent<SkeletonGraphic>();
+                preview.name = "PreviewMonster" + (int)bindings["preview"];
+                string model = (string)bindings["model"] ?? (string)bindings["models"][0]["model"];
+                preview.skeletonDataAsset = MiniwowBattleSceneSetup.ImportModel(model);
+                preview.Initialize(true);
+                preview.transform.localPosition = original.transform.localPosition + Vector3.up * (float)bindings["offset"];
+                preview.transform.localScale = original.transform.localScale * (float)bindings["scale"];
+                target.SetActive(false);
             }
-            var target = (GameObject)previews.GetArrayElementAtIndex(index).objectReferenceValue;
-            var preview = target.GetComponent<SkeletonGraphic>();
-            preview.name = "PreviewMonster" + (int)bindings["preview"];
-            string model = (string)bindings["model"] ?? (string)bindings["models"][0]["model"];
-            preview.skeletonDataAsset = MiniwowBattleSceneSetup.ImportModel(model);
-            preview.Initialize(true);
-            preview.transform.localPosition = original.transform.localPosition + Vector3.up * (float)bindings["offset"];
-            preview.transform.localScale = original.transform.localScale * (float)bindings["scale"];
-            target.SetActive(false);
             fields.ApplyModifiedPropertiesWithoutUndo();
             PrefabUtility.SaveAsPrefabAsset(root, path);
         }
@@ -455,5 +479,190 @@ public static partial class MiniwowBattleFoundationAssetsSetup
         {
             PrefabUtility.UnloadPrefabContents(root);
         }
+    }
+
+    /// <summary>Apply original Spine scales to the random battle and entrance catalogues only.</summary>
+    /// <returns>Numbers of original rooms and previews checked.</returns>
+    private static JObject BindRandomScales()
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        var source = JObject.Parse(File.ReadAllText("Library/GameCLI/MW073/ratios.json"));
+        var rooms = (JObject)source["rooms"];
+        var previews = (JObject)source["previews"];
+        if (rooms.Count != 23 || rooms.Properties().Sum(room => room.Value.Count()) != 1561 || previews.Count != 223)
+            throw new InvalidDataException("Incomplete random model selection.");
+
+        foreach (var room in rooms.Properties())
+            BindMysticMonsters(room.Name, room.Value.ToArray(), Array.Empty<JToken>());
+
+        const string path = "Assets/Data/Widgets/Battle/UIBattleEntry.prefab";
+        var root = PrefabUtility.LoadPrefabContents(path);
+        try
+        {
+            var fields = new SerializedObject(root.GetComponentInChildren<BattleRandomEntranceView>(true));
+            var ids = fields.FindProperty("previewStageIds");
+            var targets = fields.FindProperty("qualityPreviews");
+            foreach (var row in previews.Properties())
+            {
+                int index = Find(ids, int.Parse(row.Name));
+                var target = (GameObject)targets.GetArrayElementAtIndex(index).objectReferenceValue;
+                var graphic = target.GetComponent<SkeletonGraphic>();
+                float scale = (float)row.Value["skeletonScale"];
+                if (graphic.skeletonDataAsset.scale == scale)
+                    continue;
+
+                string folder = "Assets/Data/Scenes/FirstBattle/" + (string)row.Value["model"];
+                var variant = Required<SkeletonDataAsset>(folder + "/MysticSkeleton.asset");
+                if (variant.scale != scale || variant.skeletonJSON != graphic.skeletonDataAsset.skeletonJSON)
+                    throw new InvalidDataException("Incompatible random preview " + row.Name);
+
+                graphic.skeletonDataAsset = variant;
+                graphic.Initialize(true);
+            }
+            if (!PrefabUtility.SaveAsPrefabAsset(root, path))
+                throw new IOException("Could not save the random previews.");
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+        return new JObject { ["rooms"] = rooms.Count, ["previews"] = previews.Count };
+    }
+
+    /// <summary>Bind native cast timeline keys and import the original monster portraits and sounds.</summary>
+    /// <returns>Asset paths, persistent identities and the per-room timeline catalogue.</returns>
+    private static JObject InstallRandomDependencies()
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        const string folder = "Library/GameCLI/MW073/";
+        var timeline = JObject.Parse(File.ReadAllText(folder + "timeline.json"));
+        var inputs = JArray.Parse(File.ReadAllText(folder + "auxiliary.json"));
+        if (inputs.Count != 127 || timeline.Count > 23 || timeline.Count == 0)
+            throw new InvalidDataException("Unexpected random dependencies.");
+
+        var report = new JObject();
+        foreach (var room in timeline.Properties())
+            report[room.Name] = BindMineTimeline(room.Name, new JObject { ["plays"] = room.Value });
+
+        foreach (var input in inputs)
+        {
+            string path = (string)input["destination"];
+            bool image = (string)input["kind"] == "portrait";
+            string prefix = "Assets/Data/Widgets/Battle/" + (image ? "Images/" : "Sounds/");
+            if (path != prefix + Path.GetFileName(path))
+                throw new InvalidDataException(path);
+
+            VerifyHash((string)input["source"], (string)input["sha256"]);
+            if (!File.Exists(path))
+            {
+                File.Copy((string)input["source"], path);
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceSynchronousImport);
+                if (image)
+                {
+                    var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+                    importer.textureType = TextureImporterType.Sprite;
+                    importer.spriteImportMode = SpriteImportMode.Single;
+                    importer.mipmapEnabled = false;
+                    importer.alphaIsTransparency = true;
+                    importer.SaveAndReimport();
+                }
+            }
+            if (image)
+                Required<Sprite>(path);
+            else if (Required<AudioClip>(path).length <= 0)
+                throw new InvalidDataException(path);
+
+            report[path] = AssetDatabase.AssetPathToGUID(path);
+        }
+        return report;
+    }
+
+    /// <summary>Read authored lanes in isolated prefab scenes and sample the real Spine timelines.</summary>
+    /// <returns>Loaded room geometry and sampled animation events, without entering game state.</returns>
+    private static JObject SampleRandomRooms()
+    {
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        var source = JObject.Parse(File.ReadAllText("Library/GameCLI/MW073/ratios.json"));
+        var rooms = (JObject)source["rooms"];
+        var models = new JObject();
+        var result = new JObject { ["skeletons"] = models };
+        int before = UnityEngine.SceneManagement.SceneManager.sceneCount;
+        foreach (var room in rooms.Properties())
+        {
+            for (int pass = 0; pass < 2; pass++)
+            {
+                var root = PrefabUtility.LoadPrefabContents(room.Name);
+                try
+                {
+                    var data = new MiniwowBattleAuthoring(root.GetComponent<BattleLaneView>(), false);
+                    var ids = data.FindProperty("monsterIds");
+                    var assets = data.FindProperty("monsterModels");
+                    var geometry = root.transform.Find("rooms");
+                    var meshes = geometry.GetComponentsInChildren<MeshFilter>(true);
+                    if (meshes.Length == 0 || meshes.Any(mesh => !mesh.sharedMesh)
+                        || !root.transform.Find("team_0") || !root.transform.Find("team_1"))
+                        throw new InvalidDataException(room.Name);
+
+                    foreach (var row in room.Value)
+                    {
+                        int index = Find(ids, (int)row["id"]);
+                        var asset = (SkeletonDataAsset)assets.GetArrayElementAtIndex(index).objectReferenceValue;
+                        string path = AssetDatabase.GetAssetPath(asset);
+                        if (asset.scale != (float)row["skeletonScale"])
+                            throw new InvalidDataException(path);
+
+                        if (models[path] == null)
+                            models[path] = SampleRandomModel(asset);
+                    }
+                    result[room.Name] = new JObject
+                    {
+                        ["loads"] = pass + 1,
+                        ["meshes"] = meshes.Length,
+                        ["identities"] = room.Value.Count(),
+                        ["hero"] = root.transform.Find("team_0").localPosition.ToString("F5"),
+                        ["enemy"] = root.transform.Find("team_1").localPosition.ToString("F5")
+                    };
+                }
+                finally
+                {
+                    PrefabUtility.UnloadPrefabContents(root);
+                }
+            }
+        }
+        if (rooms.Count != 23 || models.Count != 126 || before != UnityEngine.SceneManagement.SceneManager.sceneCount)
+            throw new InvalidDataException("Unexpected room, model or scene count.");
+
+        return result;
+    }
+
+    /// <summary>Advance each available original clip in sixty steps, retaining fired Spine events.</summary>
+    /// <param name="asset">The actual model reference on the installed lane.</param>
+    /// <returns>Duration and event times per sampled clip.</returns>
+    private static JObject SampleRandomModel(SkeletonDataAsset asset)
+    {
+        var result = new JObject();
+        var data = asset.GetSkeletonData(false);
+        foreach (var clip in data.Animations)
+        {
+            var skeleton = new Spine.Skeleton(data);
+            var events = new Spine.ExposedList<Spine.Event>();
+            float previous = -1;
+            for (int frame = 0; frame <= 60; frame++)
+            {
+                float time = frame == 60 ? clip.Duration : clip.Duration * frame / 60;
+                clip.Apply(skeleton, previous, time, false, events, 1, Spine.MixBlend.Setup, Spine.MixDirection.In);
+                skeleton.UpdateWorldTransform(Spine.Skeleton.Physics.None);
+                previous = time;
+            }
+            var fired = new JArray();
+            foreach (var item in events)
+                fired.Add(new JObject { ["key"] = item.Data.Name, ["time"] = item.Time });
+
+            result[clip.Name] = new JObject { ["duration"] = clip.Duration, ["events"] = fired };
+        }
+        if (result["attack"] == null || result["battle_idle"] == null || result["hit"] == null)
+            throw new InvalidDataException(AssetDatabase.GetAssetPath(asset));
+
+        return result;
     }
 }

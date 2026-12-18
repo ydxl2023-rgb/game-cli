@@ -664,12 +664,14 @@ public static partial class FightResolver
             * (rule.ArmorDenominator + target.participant.armor) * divisor);
         int amount = Math.Max(1, checked((int)(numerator / denominator)));
         bool defensive = target.defenseUntil > 0 && target.defenseUntil >= target.turns;
+        bool? blocked = null;
         if (defensive && target.model.BlockRateBps > 0)
         {
             target.block += target.model.BlockRateBps;
             if (target.block >= rule.BasisPoints)
             {
                 target.block -= rule.BasisPoints;
+                blocked = true;
                 amount = Math.Max(1, amount * rule.BlockDamageBps / rule.BasisPoints);
             }
         }
@@ -679,8 +681,10 @@ public static partial class FightResolver
         effect.targets.Add(new FightTarget {
             instanceId = target.participant.instanceId,
             delta = -amount,
-            health = target.health
+            health = target.health,
+            blocked = blocked
         });
+
         if (defensive && target.health > 0 && target.model.CounterRateBps > 0)
         {
             target.counter += target.model.CounterRateBps;

@@ -401,3 +401,15 @@ __pycache__/
 /tools/mainline-chapters-27-40/**/*preferences.json
 /tools/mainline-chapters-27-40/**/typed-*.json
 /tools/mainline-chapters-27-40/**/native-*.json
+
+# MW-073 local runs and player data. Keep source, frozen hashes and redacted indexes.
+/tools/random-dungeon-resource-rollout/**/runs/
+/tools/random-dungeon-resource-rollout/**/cache/
+/tools/random-dungeon-resource-rollout/**/backups/
+/tools/random-dungeon-resource-rollout/**/checkpoints/
+/tools/random-dungeon-resource-rollout/**/recordings-*/
+/tools/random-dungeon-resource-rollout/**/*.mp4
+/tools/random-dungeon-resource-rollout/**/*.jsonl
+/tools/random-dungeon-resource-rollout/**/*preferences.json
+/tools/random-dungeon-resource-rollout/**/typed-*.json
+/tools/random-dungeon-resource-rollout/**/native-*.json

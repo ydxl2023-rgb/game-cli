@@ -114,6 +114,22 @@ public sealed class BattleLaneEffects : MonoBehaviour
     [SerializeField]
     private AudioClip[] soundClips;
 
+    /// <summary>Original shield impacts shared by all installed heroes and monsters.</summary>
+    [SerializeField]
+    private AudioClip[] blockSounds;
+
+    /// <summary>Both accuracy misses and dodges use this same original sound list.</summary>
+    [SerializeField]
+    private AudioClip[] missSounds;
+
+    /// <summary>Critical damage sounds from the original character sound tables.</summary>
+    [SerializeField]
+    private AudioClip[] criticalSounds;
+
+    /// <summary>Common gain verified against every installed reaction profile at authoring time.</summary>
+    [SerializeField]
+    private float reactionVolume;
+
     /// <summary>Lane-owned one-shot source, stopped when its room is retired.</summary>
     [SerializeField]
     private AudioSource battleAudio;
@@ -281,6 +297,27 @@ public sealed class BattleLaneEffects : MonoBehaviour
         battleAudio.PlayOneShot(soundClips[index], volume);
 
         return true;
+    }
+
+    /// <summary>Play one response at the damage boundary in the original hit-result priority order.</summary>
+    /// <param name="target">Frozen target outcome. A zero delta alone does not imply a miss.</param>
+    /// <returns>The clip dispatched to the lane, or null for an ordinary hit.</returns>
+    public AudioClip PlayReaction(FightTarget target)
+    {
+        AudioClip[] clips;
+        if (target.blocked == true)
+            clips = blockSounds;
+        else if (target.evaded || target.missed == true)
+            clips = missSounds;
+        else if (target.critical == true)
+            clips = criticalSounds;
+        else
+            return null;
+
+        var clip = clips[Random.Range(0, clips.Length)];
+        battleAudio.PlayOneShot(clip, reactionVolume);
+
+        return clip;
     }
 
     /// <summary>Plays a recorded revival on its owner without replacing the outer action's effect selection.</summary>

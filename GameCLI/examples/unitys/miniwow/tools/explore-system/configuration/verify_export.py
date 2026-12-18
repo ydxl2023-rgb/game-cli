@@ -195,6 +195,8 @@ def verify(directory, skip_resources, baseline):
                                   ExecuteSeconds=global_row["AdventureEventExecuteTime"][kind] / 1000,
                                   MonsterID=monster_id, RewardItemID=reward_id, RewardAmount=1 if reward_id else 0),
                      ("event", row["ID"]))
+    groups = {group["ID"]: group for group in source("tbmonstergroup")}
+    assert len(discoveries) == len(data["ExploreRandomEvent"]) == 223
     for row in discoveries:
         actual = data["ExploreRandomEvent"][str(row["ID"])]
         battle = battles[row["TypeEffect"]["BattleId"]]
@@ -202,9 +204,20 @@ def verify(directory, skip_resources, baseline):
                                   CostItemID=battle["BattleGroupCost"]["Id"], CostAmount=battle["BattleGroupCost"]["Num"],
                                   RewardItemIDs=[item["Id"] for item in row["Reward"]],
                                   RewardAmounts=[item["Num"] for item in row["Reward"]],
-                                  ConsumerAvailable=(row["AreaId"] in (1, 2, 3, 4, 5) or (row["AreaId"] == 6 and row["Quality"] in (0, 1, 3))), RequiredTaskID=60432), ("discovery", row["ID"]))
-        if actual["ConsumerAvailable"]:
-            assert str(actual["BattleID"]) in data["BattleEntry"]
+                                  ConsumerAvailable=True, RequiredTaskID=60432), ("discovery", row["ID"]))
+        stage = str(actual["BattleID"])
+        entry = data["BattleEntry"][stage]
+        assert entry["Mode"] == 1 and entry["AreaID"] == row["AreaId"]
+        room = data["FightRule"][stage]["RoomPath"]
+        assert Path(room).stem == battle["Scene"]
+        resources.add(room)
+        ids = [member["Id"] for kind in ("NormalMonsterGroup", "EliteMonsterGroup")
+               for group in battle[kind] for member in groups[group]["Monster"]]
+        assert len(ids) == len(set(ids)) == 7
+        for identity in ids:
+            model = data["FightModel"][str(identity)]
+            assert model["DisplayHeight"] > 0 and model["AttackPlayID"] == monsters[identity]["AttackPlayId"]
+            assert str(model["AttackPlayID"]) in data["FightPlay"]
         resources.add(actual["IconPath"])
     monster_ids = sorted({row["TypeEffect"]["MonsterId"] for row in events if row["TypeEffect"]})
     for identity in monster_ids:
