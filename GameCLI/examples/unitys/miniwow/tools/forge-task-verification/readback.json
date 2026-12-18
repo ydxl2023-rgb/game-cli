@@ -1,0 +1,56 @@
+{
+  "id": "MW-051",
+  "status": "done",
+  "definition_sha256": "0309926c8e5b333222a13fefff25442c9b2a7f48ae3f805779e3dc830d74f53e",
+  "depends_on": [
+    "MW-062",
+    "MW-033",
+    "MW-072",
+    "MW-075",
+    "MW-077"
+  ],
+  "progress_notes": "2026-12-18 MW-051 能力增量独立验收通过，2/3轮停止。复用三店成功件数与激活基线，补齐数量、实例编号和合计越界保护。31项静态及隔离核验，110001和110011实造，6011购买到制造、双击、取消、重启和原档恢复通过。第41章未开放，63828自然联验留MW-052及MW-057。",
+  "completion_evidence": [
+    {
+      "kind": "专项结案",
+      "path": "tools/forge-task-verification/README.md"
+    },
+    {
+      "kind": "原版和框架",
+      "path": "tools/forge-task-verification/SOURCE.md"
+    },
+    {
+      "kind": "31项位置与契约",
+      "path": "tools/forge-task-verification/forge-tasks.csv"
+    },
+    {
+      "kind": "制造账本",
+      "path": "tools/forge-task-verification/TRANSACTIONS.md"
+    },
+    {
+      "kind": "激活和恢复",
+      "path": "tools/forge-task-verification/SAVE.md"
+    },
+    {
+      "kind": "专项矩阵",
+      "path": "tools/forge-task-verification/ACCEPTANCE.md"
+    },
+    {
+      "kind": "唯一轮次",
+      "path": "tools/forge-task-verification/ROUNDS.md"
+    },
+    {
+      "kind": "独立签收",
+      "path": "tools/forge-task-verification/REVIEW.md"
+    },
+    {
+      "kind": "原始证据定位",
+      "path": "tools/forge-task-verification/EVIDENCE.md"
+    },
+    {
+      "kind": "自然联验边界",
+      "path": "tools/forge-task-verification/HANDOFF.md"
+    }
+  ],
+  "progress_updated_at": "2026-12-18T01:53:30.83Z"
+}

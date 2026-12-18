@@ -407,7 +407,7 @@ public sealed partial class BlacksmithEntity : XEntity
     public void ChangeQuantity(int delta)
     {
         var setting = Config.Excel.blacksmithSettingConfig[60002];
-        quantity = Math.Max(1, Math.Min(setting.MaxQuantity, quantity + delta));
+        quantity = (int)Math.Max(1, Math.Min(setting.MaxQuantity, (long)quantity + delta));
     }
 
     /// <summary>Discards page-owned selections.</summary>
@@ -687,6 +687,19 @@ public sealed partial class BlacksmithEntity : XEntity
             return Config.Excel.TEXT_BLACKSMITH_REPAIR_FIRST;
         if (Stock(next) + quantity > Config.Excel.blacksmithSettingConfig[60002].MaximumItemCount)
             return Config.Excel.TEXT_EQUIPMENT_CAPACITY;
+
+        // Both the next identity and the absolute task observation must fit before committing.
+        if (next.blacksmith.nextId <= 0 || next.blacksmith.nextId > long.MaxValue - quantity)
+            return Config.Excel.TEXT_EQUIPMENT_CAPACITY;
+
+        long remaining = long.MaxValue - quantity;
+        foreach (long produced in next.blacksmith.forged.Values)
+        {
+            if (produced < 0 || produced > remaining)
+                return Config.Excel.TEXT_EQUIPMENT_CAPACITY;
+
+            remaining -= produced;
+        }
 
         var costs = Config.Excel.blacksmithCostConfig.Values.Where(row => row.RecipeID == selectedRecipe).ToArray();
         foreach (var cost in costs)
