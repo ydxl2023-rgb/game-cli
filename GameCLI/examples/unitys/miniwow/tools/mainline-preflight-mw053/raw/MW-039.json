@@ -1,0 +1,103 @@
+{
+  "id": "MW-039",
+  "title": "接入七日签到与周期奖励",
+  "milestone": "M4",
+  "priority": "P2",
+  "sort_order": 14006,
+  "depends_on": [
+    "MW-025"
+  ],
+  "original_task_ids": [
+    61421
+  ],
+  "definition": {
+    "id": "MW-039",
+    "scope": "签到日期/周期、资格、实际奖励到账和幂等恢复；天数及奖励配表。 含 MW-076 联验。ReceiveSevenDaySignReward 只认有效领奖收据，核 61421 活动入口与 GetBtn。",
+    "title": "接入七日签到与周期奖励",
+    "evidence": [
+      {
+        "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收",
+        "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md"
+      },
+      {
+        "kind": "章节原始顺序、目标与导航",
+        "path": "research/config-study/CHAPTER-EXPERIENCE.md"
+      },
+      {
+        "kind": "754项任务与43类条件全量归类",
+        "path": "tools/development-tasks/chapter-task-capabilities.csv"
+      },
+      {
+        "kind": "MW-076 外部消费者、原目标和后续联验要求，不代表已经通过",
+        "path": "tools/task-dialogue-guide-foundation/DEFERRED.md"
+      }
+    ],
+    "priority": "P2",
+    "workKind": "capability-increment",
+    "dependsOn": [
+      "MW-025"
+    ],
+    "milestone": "M4",
+    "sortOrder": 14006,
+    "acceptance": [
+      "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+      "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+      "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+      "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+      "跨日期/重复领取与重启验证；任务仅由实际领取成功驱动。",
+      "MW-076 必验。ReceiveSevenDaySignReward 只认有效领奖收据，核 61421 活动入口与 GetBtn。 用真实存档和页面实点验证前往、成功、拒绝或取消、防重和完整重启，保留业务收据、原片与恢复证据。不得以事件声明或配表代替。"
+    ],
+    "deliverables": [
+      "能力范围与参考机制、产品差异记录",
+      "配置源表、原资源引用及代表性运行证据"
+    ],
+    "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。",
+    "firstRequired": {
+      "chapter": 14,
+      "position": 6
+    },
+    "initialStatus": "planned",
+    "openQuestions": [
+      "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+    ],
+    "originalTaskIds": [
+      61421
+    ],
+    "planningRevision": "2026-12-03-parallel",
+    "firstRequiredTaskId": 61421
+  },
+  "definition_sha256": "bbbdbf73a13e89a0b9f6a6959faecce02d6328e1ee8cf2498fc122a85cc5d56a",
+  "status": "blocked",
+  "assignee": null,
+  "progress_notes": "MW-039 已实现并集成。按用户确认的原表七项、本地零点累计登录、补领及全领结束。正式 2/3 轮，R1 三项退回已集中修复，R2 独立复核及共用奖励退出链通过，30 项隔离检查通过。三次实跑双镜像精确恢复，Unity 停止。受第十章止点限制，等待 MW-078 自然领取 61420，再核 61421 引导、签到实点、真实经济与英雄、跨日、任务和重启。无签到实录，未签整单。\n2026-12-15 联合 C3 结束，共享修复 3/3。10→11已接通。未到61420，61421真实签到联验未执行。 见 tools/mainline-chapters-11-14/DELIVERY.md\n2026-12-15 用户授权工具与1～14章遗留联合，首次交接后各共用最多3次，旧3/3保留，无旧单独立追加。待核 61421签到联验。见 tools/continuous-01-14/ROUNDS.md\n2026-12-15 联合验证，工具3/3、产品1/3，按功能证据验收。自动展示未领，首日实际领取1000钻，61421另领10金，未证提前领取分支。见 tools/continuous-01-14/DELIVERY.md\n2026-12-15 MW-039 联合验收补记。P1后追加招募候选展示与资源P2、材质落盘和姓名P3，累计产品3/3工具3/3，原工单状态与依赖保留。见 tools/continuous-01-14/DELIVERY.md#p3\n2026-12-15 screenI 界面单批1/1，按画面分项验收。公告等待签到释放输入和奖励关闭，保留原淡出。已开播公告仍有遮挡边界，已领末档无本次动态签收。见 tools/continuous-01-14/followup/SCREEN-I.md\n2026-12-15 界面与功能专项2/2，按证据验收。历史隔离首日1000钻实领并关闭奖励和签到页，未领61421章奖。多日、跨期与提前分支仍不代签。见 tools/continuous-01-14/closure/REPORT.md\n[2026-12-15 质量专项 d41cd7b8] 复核原七日签到首日领取、61421 和隔离周期证据。未改时间，提前领取至激活完整跨期链缺实机证据。 证据见 examples/unitys/miniwow/tools/quality-01-14/REPORT.md\n[2026-12-15 质量专项追加 R3-R4 d41cd7b8] 共享提示箭头的原图方向和锚点已核。沿用旧首日签到及周期隔离证据，未签新一轮全周期与提前领取跨激活。 证据见 examples/unitys/miniwow/tools/quality-01-14/BATCH-REPORT.md\n[2026-12-15 质量专项追加 R5 d41cd7b8] 签到技能标题原生绑定和色板已核，不外推至权益或周期流程。 证据见 examples/unitys/miniwow/tools/quality-01-14/R5-REPORT.md",
+  "completion_evidence": [
+    {
+      "kind": "实现、用户批准周期、Excel源表、保存及MW-078恢复条件",
+      "path": "tools/seven-day-sign/DELIVERY.md"
+    },
+    {
+      "kind": "实际调用、开放、引导和反馈",
+      "path": "tools/seven-day-sign/UI.md"
+    },
+    {
+      "kind": "原生预制、原包与Shader证据",
+      "path": "tools/seven-day-sign/art/README.md"
+    },
+    {
+      "kind": "唯一轮次、差异复验及恢复",
+      "path": "tools/seven-day-sign/ROUNDS.md"
+    },
+    {
+      "kind": "独立验收与未签范围",
+      "path": "tools/seven-day-sign/INDEPENDENT.md"
+    },
+    {
+      "kind": "本机CLI、MP4、PTS与恢复索引",
+      "path": "tools/seven-day-sign/EVIDENCE.csv"
+    },
+    "tools/mainline-chapters-11-14/DELIVERY.md"
+  ],
+  "created_at": "2026-12-03T10:55:03.227Z",
+  "definition_updated_at": "2026-12-14T09:18:38.938Z",
+  "progress_updated_at": "2026-12-15T13:51:22.893Z"
+}

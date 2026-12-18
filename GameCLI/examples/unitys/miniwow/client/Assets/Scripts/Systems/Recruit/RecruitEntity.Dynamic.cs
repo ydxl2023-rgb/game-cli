@@ -507,8 +507,7 @@ public sealed partial class RecruitEntity
     {
         foreach (var task in tasks.GetTasks())
         {
-            if (task.status != TaskStatus.Active
-                || task.configuration.TaskConditionType != ETaskConditionType.HeroRecruitmentCount)
+            if (!task.AcceptsUnfilteredCount(ETaskConditionType.HeroRecruitmentCount))
                 continue;
 
             int id = task.configuration.ID;

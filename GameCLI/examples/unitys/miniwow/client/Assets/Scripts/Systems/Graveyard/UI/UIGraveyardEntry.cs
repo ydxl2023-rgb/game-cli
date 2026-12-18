@@ -25,6 +25,9 @@ public sealed class UIGraveyardEntry : UIWidget<VMGraveyardEntry>
     /// <summary>Last downward displacement of the complete plaque and its stretched button.</summary>
     private float activityOffset;
 
+    /// <summary>Leftward clearance of the same plaque from the right-hand function buttons.</summary>
+    private float functionOffset;
+
     /// <summary>Releases scene and entity aliases when the actual Widget model is detached.</summary>
     /// <param name="value">Current model being released.</param>
     public override void Unref(VM value)
@@ -33,6 +36,7 @@ public sealed class UIGraveyardEntry : UIWidget<VMGraveyardEntry>
             return;
 
         activityOffset = 0;
+        functionOffset = 0;
         scene = null;
         home = null;
 
@@ -91,19 +95,30 @@ public sealed class UIGraveyardEntry : UIWidget<VMGraveyardEntry>
         bubble.anchoredPosition = new Vector2((screen.x / Screen.width - .5f) * root.rect.width,
             (screen.y / Screen.height - .5f) * root.rect.height);
         // RepairClick stretches across EntryVisible. Keep the hit area and the price together.
-        vm.EntryVisible = available && input && screen.z > 0 && (!built || nearby)
+        bool visible = available && input && screen.z > 0 && (!built || nearby)
             && scene.PlaceBuildingRepair(bubble, bubble);
-        if (!built && available && input && screen.z > 0 && UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud))
+        vm.EntryVisible = visible;
+        if (visible && !built && UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud))
         {
             Vector2 min = bubble.TransformPoint(bubble.rect.min);
             Vector2 max = bubble.TransformPoint(bubble.rect.max);
-            float clearance = hud.ActivityClearance(Rect.MinMaxRect(min.x, min.y, max.x, max.y));
-            activityOffset = Mathf.Max(clearance, Mathf.MoveTowards(activityOffset, 0,
-                (max.y - min.y) * Time.unscaledDeltaTime / .2f));
-            if (activityOffset > 0)
-                bubble.position -= Vector3.up * activityOffset;
+            var bounds = Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+            // Only constrain an intersecting world projection. A departed marker must stay off screen.
+            var area = hud.RepairArea();
+            bounds.x = Mathf.Clamp(bounds.x, area.xMin, area.xMax - bounds.width);
+            bounds.y = Mathf.Clamp(bounds.y, area.yMin, area.yMax - bounds.height);
+            activityOffset = Mathf.Clamp(Mathf.MoveTowards(activityOffset, 0,
+                bounds.height * Time.unscaledDeltaTime / .2f), hud.ActivityClearance(bounds), bounds.yMin - area.yMin);
+            bounds.y -= activityOffset;
+            functionOffset = Mathf.Clamp(Mathf.MoveTowards(functionOffset, 0,
+                bounds.width * Time.unscaledDeltaTime / .2f), hud.FunctionClearance(bounds), bounds.xMin - area.xMin);
+            bounds.x -= functionOffset;
+            bubble.position += (Vector3)(bounds.min - min);
         }
         else
+        {
             activityOffset = 0;
+            functionOffset = 0;
+        }
     }
 }

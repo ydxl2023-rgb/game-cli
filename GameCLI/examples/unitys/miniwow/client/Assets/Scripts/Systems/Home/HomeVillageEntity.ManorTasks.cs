@@ -61,8 +61,11 @@ public sealed partial class HomeVillageEntity
 
         foreach (var task in tasks.GetTasks())
         {
-            if (task.status != TaskStatus.Active || task.configuration.TaskConditionType != type
-                || !IsAnyManorGather(task.configuration) && !IsManorContest(task.configuration))
+            if (task.status != TaskStatus.Active || task.configuration.TaskConditionType != type)
+                continue;
+
+            if (!IsAnyManorGather(task.configuration)
+                && (!IsManorContest(task.configuration) || !task.AcceptsUnfilteredCount(type)))
                 continue;
 
             if (!manor.activeCounts.TryGetValue(task.configuration.ID, out long count))

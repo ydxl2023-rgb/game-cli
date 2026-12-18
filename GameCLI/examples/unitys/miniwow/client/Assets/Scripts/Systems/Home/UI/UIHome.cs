@@ -181,6 +181,12 @@ public sealed partial class UIHome : UIWidget<VMHome>
     /// <summary>Current grid displacement of the guide button, including locked states.</summary>
     private Vector2 activityReference;
 
+    /// <summary>Last visible row of the right-hand function column, measured from its shared origin.</summary>
+    private float functionBottom;
+
+    /// <summary>Current displacement of the market guide when daily tasks occupy the first row.</summary>
+    private Vector2 functionReference;
+
     /// <summary>Projects the original sign activity red dot from current eligibility.</summary>
     /// <param name="visible">Whether at least one eligible day is unclaimed.</param>
     public void ShowSevenDaySignDot(bool visible)
@@ -315,7 +321,7 @@ public sealed partial class UIHome : UIWidget<VMHome>
 
         if (task == null)
         {
-            vm.TaskProgress = finished ? CommonText.Get(Config.Excel.TEXT_TASK_CHAPTER_DONE) : string.Empty;
+            vm.TaskProgress = string.Empty;
             vm.TaskChapter = finished
                 ? string.Format(CommonText.Get(Config.Excel.TEXT_TASK_CHAPTER_LABEL), tasks.chapterId)
                 : string.Empty;
@@ -354,6 +360,7 @@ public sealed partial class UIHome : UIWidget<VMHome>
         }
 
         activityCells.Clear();
+        functionBottom = 0;
         int activityIndex = 0;
         int functionIndex = 0;
 
@@ -398,8 +405,13 @@ public sealed partial class UIHome : UIWidget<VMHome>
                 }
 
                 presentation.Position = new Vector2(0, -slot * 112);
+                if (entry.route == HomeEntryRoute.Market)
+                    functionReference = presentation.Position;
                 if (entry.visible)
+                {
+                    functionBottom = Mathf.Min(functionBottom, presentation.Position.y);
                     functionIndex++;
+                }
             }
         }
 
@@ -502,6 +514,39 @@ public sealed partial class UIHome : UIWidget<VMHome>
         }
 
         return top - bounds.yMax;
+    }
+
+    /// <summary>Limits construction to the safe space between the header buttons and the task strip.</summary>
+    /// <returns>Overlay pixels after the same safe-area layout used by the camp controls.</returns>
+    internal Rect RepairArea()
+    {
+        var area = Screen.safeArea;
+        if (!isActiveAndEnabled || !settlementButton.gameObject.activeInHierarchy)
+            return area;
+
+        // The first activity row starts below the leader plate and the three community buttons.
+        var activity = (RectTransform)growthTrialTarget.transform;
+        var task = (RectTransform)taskControl.transform;
+        area.yMax = Mathf.Min(area.yMax, activity.TransformPoint(activity.rect.max - activityReference).y);
+        area.yMin = Mathf.Max(area.yMin, task.TransformPoint(task.rect.max).y);
+
+        return area;
+    }
+
+    /// <summary>Measures how far a world plaque must move left to clear the visible function column.</summary>
+    /// <param name="bounds">Projected plaque including its price and button.</param>
+    /// <returns>Horizontal clearance in overlay pixels, including the wider labels.</returns>
+    internal float FunctionClearance(Rect bounds)
+    {
+        if (!isActiveAndEnabled || !settlementButton.gameObject.activeInHierarchy)
+            return 0;
+
+        var target = (RectTransform)marketTarget.transform;
+        // The 102-wide labels extend six canvas units past their 90-wide buttons.
+        Vector2 min = target.TransformPoint(target.rect.min - functionReference + new Vector2(-6, functionBottom));
+        Vector2 max = target.TransformPoint(target.rect.max - functionReference + Vector2.right * 6);
+
+        return bounds.Overlaps(Rect.MinMaxRect(min.x, min.y, max.x, max.y)) ? bounds.xMax - min.x : 0;
     }
 
     /// <summary>Binds fixed intentions exactly once.</summary>

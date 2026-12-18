@@ -1,0 +1,38 @@
+round,item,status,evidence,conclusion
+R1,candidate,passed,R1.json + raw/R1.log,1380 文件无漂移
+R1,data,passed,mechanisms.json + chapter-*.csv + raw/export2.log + raw/text-delta.json,754 项静态核对。未派发 41～114
+R1,history,partial,frozen-diff.csv + history-check.json,363 原哈希一致。TaskSystem.Chapter.cs 旧正文缺证
+R1,logic,passed-isolated,CounterChecks.cs + raw/production.log,三计数含门槛前后及过量、错参、旧档、重复、驳回、终止与接续。无真实末章派发
+R1,code,passed,raw/code.json + raw/compile.json + raw/console.json,517 文件及编译。控制台错误0
+R1,architecture,incomplete,raw/architecture.json + raw/symbols.json,9 条条件编译。三种符号补查无问题
+R1,rank,passed,account clip2 3.213–12.386 + bounds-rank-*.json,短长切换填充连续。2340 和 2400 分别至第7和第8位。裁剪底差 -35.5 和 -158.5
+R1,arena-account,tool-failed,account clip2 14.972–24.126 + buy-long.png,满10票正确拒绝。错误等待 BuyExit 导致后续关开返回未验
+R1,arena-guide,tool-failed,guide eligible + raw/R1-guide.log,输入1票实际10。断言中断。61502 引导参战及重启未验
+R1,Q06,approved,guide clip1 19.553–22.446 + failed-guide.png,左上气泡与活动图标交叠且裁字。按最新用户决定保留
+R1,63501,passed,label clip1 15.6–17.275 + label-chapter.png,提升环形山脉探索等级 5/5。2万奖励未领取
+R1,63825,passed,both clip1 8.5–13.2 + checkpoints/00002.json,40章两次查看 4/4。无跟踪。326 收据不变
+R1,recruit,passed,both clip1 27.8–44.8 和 60.4 + checkpoints/00003–00006,81001 99→98。31129 0→10。28→29单。收据 a5d02e1955944613a26087d873d190f4 重启保留。taskCalls 空
+R1,60980,partial,natural clip1 8.5–19.47 + checkpoints/00002.json,地图关卡及返回。跳转铁匠手指就绪。2/3。76005余3需8。未重发已付战斗
+R1,Q26,passed,quality clip1 16.21–16.33 和 clip2 2.954–3.076,首可辨医院帧约16.249和2.995均见雏菊及数量。两次退出可恢复
+R1,Q22,failed,quality clip2 14.48–20.69 + plaque-2160.png + plaque-2400.png,2160社区挡标题。2400顶栏压标题且社区压入价格区。1920牌未见
+R1,Q10,tool-failed,quality clip3 5.2–7.9 + checkpoints/00003–00004,110321仅辅助1张。报价取消不扣钻。76001自然110→111触发全库存断言。购买及重启未验
+R1,cheer,tool-failed,cheer clip1 14.6–26.757 + stop.png + actions.jsonl,52领主邀请标记可见。InviteClick未派发。未验助威胜与重启
+R1,final,passed,raw/R1-runs.jsonl + 各组 protection.json 和 restoration.json,7组均精确恢复。10片哈希一致。无残留
+R1,external,pending,raw/MW-042.json + raw/MW-053.json,跨期、独立进程、真机、正式末章与自然链待联验
+R2,candidate,passed,R2.json + raw/R2.log,1380 项。2个生产类改动
+R2,code,passed,raw/R2-code.json + raw/R2-compile.json + raw/R2-console.json + raw/R2-production.log,编译及生产计数通过。26条review
+R2,architecture,incomplete,raw/R2-architecture.json + raw/R2-symbols.json,9项条件编译。三种符号投影零项
+R2,arena-guide,passed,guide clip2 3.510–61.428 + snapshot-submitted.json,十步手指实点。参战及胜场1。票10→9。奖励与61502待领一致。64226未激活
+R2,arena-account,passed,guide clip3 3.632–32.840 + snapshot-restored.json + snapshot-cancelled.json,重启购票取消及重开不变。排名回短屏与其他弹窗通过
+R2,Q22,passed,plaque clip2 4.451–42.366 + plaque-*.png,四档建造和1100可读。长屏实点进入
+R2,graveyard-return,tool-failed,plaque actions.jsonl + raw/R2-plaque.log,未找到CloseClick。00001和00002建筑及回执未变。返回待验
+R2,Q10,tool-failed,quote clip1 18.9–23.251 + 017-JointHistory-R2-quote-pointer-UIBlacksmithConfirm-SupplyCancel-0.json,取消观察缺before。实际购买与重启未验
+R2,Q10-cancel,passed,quote 017首射线 + 014/018/019 checkpoint,帧1088取消被接收。仅探索77001+1。钻石、目标材料、铁匠状态无变更。同帧DTO缺证
+R2,cheer,passed,cheer clips1–2 + 00002–00009,助威取消无写。受助39获83051×10一次。途中及结算后重启通过
+R2,restore,passed,R2-runs.jsonl + protection/restoration + video-index,四组主备恢复与八段录像散列正常。终检控制台0
+R2,overall,incomplete,raw/R2-plaque.log + raw/R2-quote.log,灵魂圣所2400关页、报价购买返回与重启待复核
+R3,candidate,passed,R3.json + raw/R3.log,1380项逐一复核。仅history_live.py与R2有差异
+R3,Q10,passed,quote clip1 21.883–40.389 + 017 + 00002–00005,同帧钻石1340→140。76079增加12。图纸1未消耗。返回重启无重扣
+R3,graveyard-return,passed,plaque clip2 11.883–14.506 + actions.jsonl + 00001–00002,2400进出灵魂圣所。建筑与收据未变
+R3,restore,passed,raw/R3-runs.jsonl + protection/restoration + video-index,两组精确恢复。4片散列一致。终检控制台0
+R3,overall,passed-scoped,REVIEW.md,本批基础机制及受测路径通过。架构原检查与外部依赖、自然链、正式高章联验边界保留

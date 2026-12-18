@@ -1,0 +1,1328 @@
+{
+  "positions": 754,
+  "chapterCount": 114,
+  "open": 329,
+  "future": 425,
+  "classes": {
+    "A": 0,
+    "B": 17,
+    "C": 408,
+    "D": 0,
+    "E": 0,
+    "F": 0,
+    "G": 0
+  },
+  "focus": {
+    "常规": 306,
+    "专项": 112,
+    "末章": 7
+  },
+  "conditions": 43,
+  "remainingConditions": 13,
+  "conditions41to113": 8,
+  "futureByType": {
+    "PassedBattleId": 146,
+    "GuildLevelTo": 23,
+    "AreaExploreLevelTo": 145,
+    "ForgeAnyEquipment": 31,
+    "CumulativeAdventureSelectArea": 14,
+    "ClearDesignatedDungeonChapter": 15,
+    "BuildingUpLevelTo": 30,
+    "ManorGatherResourceTimes": 16,
+    "AssembleAreaQualityRandomBoss": 1,
+    "ManorPlunderResourceTimes": 1,
+    "ManorCheerOthersWinTimes": 1,
+    "HeroRecruitmentCount": 1,
+    "PVPTimes": 1
+  },
+  "shapes": {
+    "EmptyCondition": 141,
+    "OneParamCondition": 512,
+    "ListParamCondition": 2,
+    "ThreeParamCondition": 71,
+    "TwoParamCondition": 28
+  },
+  "guideNodes": 704,
+  "historicalStaticConfirmNodes": 14,
+  "fixed": 804,
+  "referencedFixedGates": 359,
+  "random": 223,
+  "area20Random": [
+    220001,
+    220002,
+    220003,
+    220004,
+    220005,
+    320001,
+    320002,
+    320003,
+    320004,
+    420001,
+    420002,
+    420003,
+    520001,
+    520002
+  ],
+  "maxRecommendedPower": 51537035,
+  "towerMaxTarget": 565,
+  "towerFloors": 1410,
+  "heroes": 57,
+  "recipes": 196,
+  "maxHeroLevel": 60,
+  "maxEquipmentTier": 6,
+  "maxEnhancement": 9,
+  "maxBuilding": {
+    "60017": 200,
+    "60018": 200
+  },
+  "settlementMax": 39,
+  "additionalReceiptCoverage": 16,
+  "innHospitalGoldFrom51": 6173540,
+  "villageGoldFrom16": 7200000,
+  "futureRewardGold": 4250000,
+  "originalLanguageRows": 1225,
+  "originalTriggerRows": 15,
+  "scope": "原版与当前导出、Excel主线字段、消费端和依赖静态核验。未开放后续章节，未测自然通关。",
+  "historical": {
+    "A": 22,
+    "B": 9,
+    "F": 2,
+    "E": 4,
+    "C": 3,
+    "D": 1,
+    "I": 3,
+    "G": 4
+  },
+  "rounds": [
+    {
+      "round": "R1",
+      "hash": "ab1aacff8d333256f1f21ec39ad12640d839b19ed609821cb992c8f10ee8a1d9",
+      "files": 1380,
+      "start": "2026-12-18T16:22:14.668064+08:00"
+    },
+    {
+      "round": "R2",
+      "hash": "ad7947cef653f670497c051e84b2d8296ae16354b560e74638facdf1b3c4d722",
+      "files": 1380,
+      "start": "2026-12-18T16:33:56.212213+08:00"
+    },
+    {
+      "round": "R3",
+      "hash": "a1add377d1030b2e8fa262c8835d800dd7d3c2791dc203d55fb512e880880703",
+      "files": 1380,
+      "start": "2026-12-18T16:42:58.765173+08:00"
+    }
+  ],
+  "sessions": [
+    {
+      "case": "preflight",
+      "exit": 0,
+      "seconds": 73.20865039993078,
+      "path": "client/Library/GameCLI/Continuous/arena-preflight/20261218-080805-52bd3ba0",
+      "console": 0,
+      "typed": "165f1dec23c18c1e508ee310f5a9acc6eabd1371ca70c1b905a5b8a40229709b",
+      "namespace": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+      "exact": true,
+      "stopped": true,
+      "backup": false,
+      "recording": [],
+      "errors": {},
+      "mediaErrors": [],
+      "mirrors": {
+        "archive": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-080805Z-current-user-protected\\native-original.json",
+        "mirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-080805Z-current-user-protected\\native-original.json",
+        "sha256": "7376c442281d4e446c3a846e1e0000b2ff444a2ec535ea1fac8f916a5c846169",
+        "capturedUtc": "2026-12-18T08:08:06.040168+00:00",
+        "nativeValuesStable": true,
+        "completeNamespace": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-080805Z-current-user-protected\\full-native-namespace-stopped.json",
+        "completeNamespaceMirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-080805Z-current-user-protected\\full-native-namespace-stopped.json",
+        "completeNamespaceSha256": "4e35734d6ef9daa55eb7033ef882b923f5b5a8c6e532bedbc2391fcdf9ff0313",
+        "completeNamespaceCanonicalSha256": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+        "typed": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-080805Z-current-user-protected\\typed-user-stopped.json",
+        "typedMirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-080805Z-current-user-protected\\typed-user-stopped.json",
+        "typedSha256": "2dc68917649b6f761dd53fdb4e7af881d7198f6a6cd29cec9940fd5fd9760666"
+      },
+      "protection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-080805Z-current-user-protected\\protection.json",
+      "input": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MW078\\history\\20261215-042511-late\\0020-pending-61201-natural-preferences.json",
+        "sha256": "56446e5ecb09dd5c22bdd5a05cbaf680287972d1e64b41c53b71c017297c84ac",
+        "observer": "fec39c5df232fa0990b4405ef17cc4677cdf34572e9a5f232c8fa31b91cc226e",
+        "driver": "8c692a4b2c31e5ec9a0eac4952f29b59f09c1f437cf9142126cdfd630167c8d2",
+        "mode": "arena-preflight"
+      },
+      "clips": [
+        {
+          "path": "client/Library/GameCLI/Continuous/arena-preflight/20261218-080805-52bd3ba0/recordings-000001/clip-000001/window-video/capture.mp4",
+          "hash": "06ad4f35068564b02d87d7383cdfd3ef9cdbb790e4b7b363eebc31942b98a986",
+          "pts": "2a406cf615b0d7b4c019652e11064127dc9e476e732916217fb9892638f7fdc6",
+          "frames": 1253,
+          "verified": true
+        },
+        {
+          "path": "client/Library/GameCLI/Continuous/arena-preflight/20261218-080805-52bd3ba0/recordings-000001/clip-000002/window-video/capture.mp4",
+          "hash": "cc183ab07d70a5ad008dd2fac2eda25d22a05d339811d8d0aeb43dc9cea99a7a",
+          "pts": "74b9d31aec2a366e92785e521345955a945ab8d31b254527b2b409b86c982b16",
+          "frames": 276,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case": "R1-account",
+      "exit": 1,
+      "seconds": 54.86122499965131,
+      "path": "client/Library/GameCLI/Continuous/JointArena-R1-account/20261218-082227-25b0f20a",
+      "console": 0,
+      "typed": "165f1dec23c18c1e508ee310f5a9acc6eabd1371ca70c1b905a5b8a40229709b",
+      "namespace": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+      "exact": true,
+      "stopped": true,
+      "backup": false,
+      "recording": [],
+      "errors": {},
+      "mediaErrors": [],
+      "mirrors": {
+        "archive": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-082227Z-current-user-protected\\native-original.json",
+        "mirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-082227Z-current-user-protected\\native-original.json",
+        "sha256": "67f22015001fa912277b33f3a4f9642cbaadce01462804cf943203d94fb29529",
+        "capturedUtc": "2026-12-18T08:22:28.307095+00:00",
+        "nativeValuesStable": true,
+        "completeNamespace": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-082227Z-current-user-protected\\full-native-namespace-stopped.json",
+        "completeNamespaceMirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-082227Z-current-user-protected\\full-native-namespace-stopped.json",
+        "completeNamespaceSha256": "4e35734d6ef9daa55eb7033ef882b923f5b5a8c6e532bedbc2391fcdf9ff0313",
+        "completeNamespaceCanonicalSha256": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+        "typed": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-082227Z-current-user-protected\\typed-user-stopped.json",
+        "typedMirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-082227Z-current-user-protected\\typed-user-stopped.json",
+        "typedSha256": "2dc68917649b6f761dd53fdb4e7af881d7198f6a6cd29cec9940fd5fd9760666"
+      },
+      "protection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-082227Z-current-user-protected\\protection.json",
+      "input": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261216-083712Z-current-user-protected\\typed-user-stopped.json",
+        "sha256": "af4dac23e135301c44f17a258941a8a257585776e72536f657540888b47d7fa3",
+        "observer": "89326a0f63ea8195b3c48ad760e3290fbf851507606fa7a6bd6e1845e7575bb3",
+        "driver": "8c692a4b2c31e5ec9a0eac4952f29b59f09c1f437cf9142126cdfd630167c8d2",
+        "mode": "JointArena-R1-account"
+      },
+      "clips": [
+        {
+          "path": "client/Library/GameCLI/Continuous/JointArena-R1-account/20261218-082227-25b0f20a/recordings-000001/clip-000001/window-video/capture.mp4",
+          "hash": "344351e5bcb35fdfd039b7235a2afbb5c7169f557050c51c94d0c1f00fd4bad4",
+          "pts": "12f8981ce070db346f0feaf8a530ef5fd5140813eb4e5b282cea953c7d6fc292",
+          "frames": 387,
+          "verified": true
+        },
+        {
+          "path": "client/Library/GameCLI/Continuous/JointArena-R1-account/20261218-082227-25b0f20a/recordings-000001/clip-000002/window-video/capture.mp4",
+          "hash": "beb230af30811920bf8e536db439fc749973df9e0bd1479ea854cb646ce67f97",
+          "pts": "a3c7d69bce6effa82439a49f80185cbe2e6cb0138585b5a5d3857d6c3ed7b3b0",
+          "frames": 709,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case": "R1-guide",
+      "exit": 1,
+      "seconds": 36.00227619986981,
+      "path": "client/Library/GameCLI/Continuous/JointArena-R1-guide/20261218-082323-45cf2f8a",
+      "console": 0,
+      "typed": "165f1dec23c18c1e508ee310f5a9acc6eabd1371ca70c1b905a5b8a40229709b",
+      "namespace": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+      "exact": true,
+      "stopped": true,
+      "backup": false,
+      "recording": [],
+      "errors": {},
+      "mediaErrors": [],
+      "mirrors": {
+        "archive": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-082323Z-current-user-protected\\native-original.json",
+        "mirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-082323Z-current-user-protected\\native-original.json",
+        "sha256": "e2a7160c80d051712473368b98bce90e0721afd96b10ed5d06b6f73369ee17c5",
+        "capturedUtc": "2026-12-18T08:23:23.442824+00:00",
+        "nativeValuesStable": true,
+        "completeNamespace": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-082323Z-current-user-protected\\full-native-namespace-stopped.json",
+        "completeNamespaceMirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-082323Z-current-user-protected\\full-native-namespace-stopped.json",
+        "completeNamespaceSha256": "4e35734d6ef9daa55eb7033ef882b923f5b5a8c6e532bedbc2391fcdf9ff0313",
+        "completeNamespaceCanonicalSha256": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+        "typed": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-082323Z-current-user-protected\\typed-user-stopped.json",
+        "typedMirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-082323Z-current-user-protected\\typed-user-stopped.json",
+        "typedSha256": "2dc68917649b6f761dd53fdb4e7af881d7198f6a6cd29cec9940fd5fd9760666"
+      },
+      "protection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-082323Z-current-user-protected\\protection.json",
+      "input": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\Continuous\\arena-R3-chapter\\20261216-084230-c0185392\\snapshot-first-ticket.json",
+        "sha256": "ac956e1a39d17432bd23ca5b41efcc8447607c3a48008e2ed84c6d991d893f26",
+        "observer": "89326a0f63ea8195b3c48ad760e3290fbf851507606fa7a6bd6e1845e7575bb3",
+        "driver": "8c692a4b2c31e5ec9a0eac4952f29b59f09c1f437cf9142126cdfd630167c8d2",
+        "mode": "JointArena-R1-guide"
+      },
+      "clips": [
+        {
+          "path": "client/Library/GameCLI/Continuous/JointArena-R1-guide/20261218-082323-45cf2f8a/recordings-000001/clip-000001/window-video/capture.mp4",
+          "hash": "1f84c111fbea52b598c95b86147339132747d28c475e3372d0449813d6374d96",
+          "pts": "6f3a67056234c3d3dcc560dbfce3139cc5bc1ebcaa3da2409571b2ab7eb56398",
+          "frames": 647,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case": "R1-label",
+      "exit": 0,
+      "seconds": 32.707321300171316,
+      "path": "client/Library/GameCLI/Continuous/JointHome-R1-label/20261218-082359-5817878a",
+      "console": 0,
+      "typed": "165f1dec23c18c1e508ee310f5a9acc6eabd1371ca70c1b905a5b8a40229709b",
+      "namespace": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+      "exact": true,
+      "stopped": true,
+      "backup": false,
+      "recording": [],
+      "errors": {},
+      "mediaErrors": [],
+      "mirrors": {
+        "archive": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-082359Z-current-user-protected\\native-original.json",
+        "mirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-082359Z-current-user-protected\\native-original.json",
+        "sha256": "95bf4f2b9f8e21b540fff76c4529d89f7419e291401f66283e6e120ceebc3d59",
+        "capturedUtc": "2026-12-18T08:23:59.646006+00:00",
+        "nativeValuesStable": true,
+        "completeNamespace": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-082359Z-current-user-protected\\full-native-namespace-stopped.json",
+        "completeNamespaceMirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-082359Z-current-user-protected\\full-native-namespace-stopped.json",
+        "completeNamespaceSha256": "4e35734d6ef9daa55eb7033ef882b923f5b5a8c6e532bedbc2391fcdf9ff0313",
+        "completeNamespaceCanonicalSha256": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+        "typed": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-082359Z-current-user-protected\\typed-user-stopped.json",
+        "typedMirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-082359Z-current-user-protected\\typed-user-stopped.json",
+        "typedSha256": "2dc68917649b6f761dd53fdb4e7af881d7198f6a6cd29cec9940fd5fd9760666"
+      },
+      "protection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-082359Z-current-user-protected\\protection.json",
+      "input": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\Continuous\\MW056-R1Squad\\20261217-112236-f180c78b\\checkpoints\\00006.json",
+        "sha256": "da165d791ec5ace3c9dfc3519fbb1736ed97417350020cdcba883596f129e546",
+        "observer": "573cb6345a42265fe0b4677e343acf2512c21fce1182bc2d9baf98a22f0a1acb",
+        "driver": "8c692a4b2c31e5ec9a0eac4952f29b59f09c1f437cf9142126cdfd630167c8d2",
+        "mode": "JointHome-R1-label"
+      },
+      "clips": [
+        {
+          "path": "client/Library/GameCLI/Continuous/JointHome-R1-label/20261218-082359-5817878a/recordings-000001/clip-000001/window-video/capture.mp4",
+          "hash": "ca0e5c74009fd73b67e0660a9ff6fd3868b02eb9d91f1b64de729a4a869175c0",
+          "pts": "d0791facd5b7104475133b68314c27ad763700ee6e435d762713efb28dc4a928",
+          "frames": 572,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case": "R1-both",
+      "exit": 0,
+      "seconds": 76.76788179948926,
+      "path": "client/Library/GameCLI/Continuous/JointHome-R1-both/20261218-082432-ee04a81a",
+      "console": 0,
+      "typed": "165f1dec23c18c1e508ee310f5a9acc6eabd1371ca70c1b905a5b8a40229709b",
+      "namespace": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+      "exact": true,
+      "stopped": true,
+      "backup": false,
+      "recording": [],
+      "errors": {},
+      "mediaErrors": [],
+      "mirrors": {
+        "archive": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-082432Z-current-user-protected\\native-original.json",
+        "mirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-082432Z-current-user-protected\\native-original.json",
+        "sha256": "11290f9055903340a6f533849d376359046671739b99d0305d12324c976185c2",
+        "capturedUtc": "2026-12-18T08:24:32.701457+00:00",
+        "nativeValuesStable": true,
+        "completeNamespace": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-082432Z-current-user-protected\\full-native-namespace-stopped.json",
+        "completeNamespaceMirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-082432Z-current-user-protected\\full-native-namespace-stopped.json",
+        "completeNamespaceSha256": "4e35734d6ef9daa55eb7033ef882b923f5b5a8c6e532bedbc2391fcdf9ff0313",
+        "completeNamespaceCanonicalSha256": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+        "typed": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-082432Z-current-user-protected\\typed-user-stopped.json",
+        "typedMirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-082432Z-current-user-protected\\typed-user-stopped.json",
+        "typedSha256": "2dc68917649b6f761dd53fdb4e7af881d7198f6a6cd29cec9940fd5fd9760666"
+      },
+      "protection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-082432Z-current-user-protected\\protection.json",
+      "input": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\Continuous\\DFIX-R2\\20261218-022305-3140aa53\\checkpoints\\00029.json",
+        "sha256": "767d4026a0ed5e8e5c8dbe17c9773984ff9aee790adbe1ef85ff0b72a4534cf1",
+        "observer": "573cb6345a42265fe0b4677e343acf2512c21fce1182bc2d9baf98a22f0a1acb",
+        "driver": "8c692a4b2c31e5ec9a0eac4952f29b59f09c1f437cf9142126cdfd630167c8d2",
+        "mode": "JointHome-R1-both"
+      },
+      "clips": [
+        {
+          "path": "client/Library/GameCLI/Continuous/JointHome-R1-both/20261218-082432-ee04a81a/recordings-000001/clip-000001/window-video/capture.mp4",
+          "hash": "43505d963e03699329d7d0c46f046de12ce6cc265003af35a09369f1c45c38f1",
+          "pts": "bb0e6c2caed64f52b127cfd26f8b53791f241533d66e169fe21433941cb0d757",
+          "frames": 1600,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case": "R1-natural",
+      "exit": 0,
+      "seconds": 32.910279399715364,
+      "path": "client/Library/GameCLI/Continuous/JointHistory-R1-natural/20261218-082549-d1cc0077",
+      "console": 0,
+      "typed": "165f1dec23c18c1e508ee310f5a9acc6eabd1371ca70c1b905a5b8a40229709b",
+      "namespace": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+      "exact": true,
+      "stopped": true,
+      "backup": false,
+      "recording": [],
+      "errors": {},
+      "mediaErrors": [],
+      "mirrors": {
+        "archive": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-082549Z-current-user-protected\\native-original.json",
+        "mirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-082549Z-current-user-protected\\native-original.json",
+        "sha256": "a8a90595a808f1679699184f6a5d345b96d328d830de8588cecfc9f854846e0a",
+        "capturedUtc": "2026-12-18T08:25:49.872043+00:00",
+        "nativeValuesStable": true,
+        "completeNamespace": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-082549Z-current-user-protected\\full-native-namespace-stopped.json",
+        "completeNamespaceMirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-082549Z-current-user-protected\\full-native-namespace-stopped.json",
+        "completeNamespaceSha256": "4e35734d6ef9daa55eb7033ef882b923f5b5a8c6e532bedbc2391fcdf9ff0313",
+        "completeNamespaceCanonicalSha256": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+        "typed": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-082549Z-current-user-protected\\typed-user-stopped.json",
+        "typedMirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-082549Z-current-user-protected\\typed-user-stopped.json",
+        "typedSha256": "2dc68917649b6f761dd53fdb4e7af881d7198f6a6cd29cec9940fd5fd9760666"
+      },
+      "protection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-082549Z-current-user-protected\\protection.json",
+      "input": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\Continuous\\natural\\20261215-060537-ad9345db\\checkpoints\\00012.json",
+        "sha256": "51afbb2d8b71026fa31adf696cf105130a1bad8c4dd3abd24ad8a4f63cb36534",
+        "observer": "89326a0f63ea8195b3c48ad760e3290fbf851507606fa7a6bd6e1845e7575bb3",
+        "driver": "8c692a4b2c31e5ec9a0eac4952f29b59f09c1f437cf9142126cdfd630167c8d2",
+        "mode": "JointHistory-R1-natural"
+      },
+      "clips": [
+        {
+          "path": "client/Library/GameCLI/Continuous/JointHistory-R1-natural/20261218-082549-d1cc0077/recordings-000001/clip-000001/window-video/capture.mp4",
+          "hash": "4b4d7d2ede2a1a9f7905ba68d713f36d507db7bbbaf321b59a70b9ed653ad020",
+          "pts": "c9c7c95d88ee7e237d7cf667c15a04a1beaf139c52bb1307f04230bac1bd0df9",
+          "frames": 573,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case": "R1-quality",
+      "exit": 1,
+      "seconds": 64.52754660043865,
+      "path": "client/Library/GameCLI/Continuous/JointHistory-R1-quality/20261218-082622-873e6e4d",
+      "console": 0,
+      "typed": "165f1dec23c18c1e508ee310f5a9acc6eabd1371ca70c1b905a5b8a40229709b",
+      "namespace": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+      "exact": true,
+      "stopped": true,
+      "backup": false,
+      "recording": [],
+      "errors": {},
+      "mediaErrors": [],
+      "mirrors": {
+        "archive": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-082622Z-current-user-protected\\native-original.json",
+        "mirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-082622Z-current-user-protected\\native-original.json",
+        "sha256": "733865812ff7ba6b40345ebf17775391bbb840436d7ecdda1e6bb0e510baad05",
+        "capturedUtc": "2026-12-18T08:26:23.335526+00:00",
+        "nativeValuesStable": true,
+        "completeNamespace": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-082622Z-current-user-protected\\full-native-namespace-stopped.json",
+        "completeNamespaceMirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-082622Z-current-user-protected\\full-native-namespace-stopped.json",
+        "completeNamespaceSha256": "4e35734d6ef9daa55eb7033ef882b923f5b5a8c6e532bedbc2391fcdf9ff0313",
+        "completeNamespaceCanonicalSha256": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+        "typed": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-082622Z-current-user-protected\\typed-user-stopped.json",
+        "typedMirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-082622Z-current-user-protected\\typed-user-stopped.json",
+        "typedSha256": "2dc68917649b6f761dd53fdb4e7af881d7198f6a6cd29cec9940fd5fd9760666"
+      },
+      "protection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-082622Z-current-user-protected\\protection.json",
+      "input": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MainlinePreflight\\quote-850f9db744dd82da24182c5693c7675ae961f81fa3437a3fd0c3b07586684b32\\preferences.json",
+        "sha256": "ab4de135f1517da754cc1ee5b80ea6d491d65c2803c266b20c32b03ee257003e",
+        "observer": "89326a0f63ea8195b3c48ad760e3290fbf851507606fa7a6bd6e1845e7575bb3",
+        "driver": "8c692a4b2c31e5ec9a0eac4952f29b59f09c1f437cf9142126cdfd630167c8d2",
+        "mode": "JointHistory-R1-quality"
+      },
+      "clips": [
+        {
+          "path": "client/Library/GameCLI/Continuous/JointHistory-R1-quality/20261218-082622-873e6e4d/recordings-000001/clip-000001/window-video/capture.mp4",
+          "hash": "6f5243d45e5d0f26a3455ec49241f46f4fa532c4bd00cc1b6f84a4670a176152",
+          "pts": "051b9c1b943736ed9fc7381b96611d9d8b33c1074f0d3df13998971cef434f86",
+          "frames": 473,
+          "verified": true
+        },
+        {
+          "path": "client/Library/GameCLI/Continuous/JointHistory-R1-quality/20261218-082622-873e6e4d/recordings-000001/clip-000002/window-video/capture.mp4",
+          "hash": "44884eaab4411bd6646ce48b12d2b9018686ee63eb8e7270148792785b925c51",
+          "pts": "1feaf18bd74441d82d85c7b7de9ce2bb4fd4b77cbcf50199f1b694f9b6864521",
+          "frames": 548,
+          "verified": true
+        },
+        {
+          "path": "client/Library/GameCLI/Continuous/JointHistory-R1-quality/20261218-082622-873e6e4d/recordings-000001/clip-000003/window-video/capture.mp4",
+          "hash": "573e9c175f6f86eaf65690f7f78cc8b98c21559618d22ca5dfac82ed09b1de5e",
+          "pts": "bd49768ae370d98655dc5d358597817a355785ff6730de408a1ff21c4172147f",
+          "frames": 300,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case": "R1-cheer",
+      "exit": 1,
+      "seconds": 40.52476229984313,
+      "path": "client/Library/GameCLI/Continuous/Plunder-JointR1Cheer/20261218-082727-728eaf0f",
+      "console": 0,
+      "typed": "165f1dec23c18c1e508ee310f5a9acc6eabd1371ca70c1b905a5b8a40229709b",
+      "namespace": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+      "exact": true,
+      "stopped": true,
+      "backup": false,
+      "recording": [],
+      "errors": {},
+      "mediaErrors": [],
+      "mirrors": {
+        "archive": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-082727Z-current-user-protected\\native-original.json",
+        "mirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-082727Z-current-user-protected\\native-original.json",
+        "sha256": "67cc550e391d8f0589329729de8f278a0fa3f22b33b857c83e79e3574676cebc",
+        "capturedUtc": "2026-12-18T08:27:28.291478+00:00",
+        "nativeValuesStable": true,
+        "completeNamespace": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-082727Z-current-user-protected\\full-native-namespace-stopped.json",
+        "completeNamespaceMirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-082727Z-current-user-protected\\full-native-namespace-stopped.json",
+        "completeNamespaceSha256": "4e35734d6ef9daa55eb7033ef882b923f5b5a8c6e532bedbc2391fcdf9ff0313",
+        "completeNamespaceCanonicalSha256": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+        "typed": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-082727Z-current-user-protected\\typed-user-stopped.json",
+        "typedMirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-082727Z-current-user-protected\\typed-user-stopped.json",
+        "typedSha256": "2dc68917649b6f761dd53fdb4e7af881d7198f6a6cd29cec9940fd5fd9760666"
+      },
+      "protection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-082727Z-current-user-protected\\protection.json",
+      "input": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\Continuous\\Campaign-R2Main\\20261217-044451-75994808\\checkpoints\\00020.json",
+        "sha256": "8bcc5da17a88672db13610b37537150711de4228d57423dc4db972e2e9bf45eb",
+        "observer": "573cb6345a42265fe0b4677e343acf2512c21fce1182bc2d9baf98a22f0a1acb",
+        "driver": "8c692a4b2c31e5ec9a0eac4952f29b59f09c1f437cf9142126cdfd630167c8d2",
+        "mode": "Plunder-JointR1Cheer"
+      },
+      "clips": [
+        {
+          "path": "client/Library/GameCLI/Continuous/Plunder-JointR1Cheer/20261218-082727-728eaf0f/recordings-000001/clip-000001/window-video/capture.mp4",
+          "hash": "03e7b6ff425d52ca7bdf197facc8f772ea3f30e0dc3c81f370d9c4c7984102d0",
+          "pts": "1094cf1a44778c46bfc19707d4fcd5bb24cfe4ae8665a62c81b7db4164d910a0",
+          "frames": 745,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case": "R2-guide",
+      "exit": 0,
+      "seconds": 132.2066484997049,
+      "path": "client/Library/GameCLI/Continuous/JointArena-R2-guide/20261218-083405-db1d0946",
+      "console": 0,
+      "typed": "165f1dec23c18c1e508ee310f5a9acc6eabd1371ca70c1b905a5b8a40229709b",
+      "namespace": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+      "exact": true,
+      "stopped": true,
+      "backup": false,
+      "recording": [],
+      "errors": {},
+      "mediaErrors": [],
+      "mirrors": {
+        "archive": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-083405Z-current-user-protected\\native-original.json",
+        "mirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-083405Z-current-user-protected\\native-original.json",
+        "sha256": "36ef98e3d59a8087f5512d52a2d84dc70af1039b12a7a5a37789cf2148734bdc",
+        "capturedUtc": "2026-12-18T08:34:05.478107+00:00",
+        "nativeValuesStable": true,
+        "completeNamespace": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-083405Z-current-user-protected\\full-native-namespace-stopped.json",
+        "completeNamespaceMirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-083405Z-current-user-protected\\full-native-namespace-stopped.json",
+        "completeNamespaceSha256": "4e35734d6ef9daa55eb7033ef882b923f5b5a8c6e532bedbc2391fcdf9ff0313",
+        "completeNamespaceCanonicalSha256": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+        "typed": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-083405Z-current-user-protected\\typed-user-stopped.json",
+        "typedMirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-083405Z-current-user-protected\\typed-user-stopped.json",
+        "typedSha256": "2dc68917649b6f761dd53fdb4e7af881d7198f6a6cd29cec9940fd5fd9760666"
+      },
+      "protection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-083405Z-current-user-protected\\protection.json",
+      "input": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\Continuous\\arena-R3-chapter\\20261216-084230-c0185392\\snapshot-first-ticket.json",
+        "sha256": "ac956e1a39d17432bd23ca5b41efcc8447607c3a48008e2ed84c6d991d893f26",
+        "observer": "56bc047f6854d86251ec82387cfb4e5c2356952e3c3a67a9a7a4d8cfb0d1d5d7",
+        "driver": "8c692a4b2c31e5ec9a0eac4952f29b59f09c1f437cf9142126cdfd630167c8d2",
+        "mode": "JointArena-R2-guide"
+      },
+      "clips": [
+        {
+          "path": "client/Library/GameCLI/Continuous/JointArena-R2-guide/20261218-083405-db1d0946/recordings-000001/clip-000001/window-video/capture.mp4",
+          "hash": "2fda8ddabc0a9dd6b5e25bf48950ca23de7f4aa6a44f77a81caa42d0237eb3bb",
+          "pts": "4ad1044d9515ce36fd74473293333c5c74011d41e30e33094092e91f1ce2db0b",
+          "frames": 535,
+          "verified": true
+        },
+        {
+          "path": "client/Library/GameCLI/Continuous/JointArena-R2-guide/20261218-083405-db1d0946/recordings-000001/clip-000002/window-video/capture.mp4",
+          "hash": "4f5fbe66d364bca80007e16b5932b8fd0379b843e3704d9e557325f063b932eb",
+          "pts": "614cc62f5776bc89ab249d56d19e186b4052b19e25fb3cede51ba6a18e0bb7ef",
+          "frames": 1476,
+          "verified": true
+        },
+        {
+          "path": "client/Library/GameCLI/Continuous/JointArena-R2-guide/20261218-083405-db1d0946/recordings-000001/clip-000003/window-video/capture.mp4",
+          "hash": "2ecabdc485e8e886cf39f7932815cd46d32da7b7c5c6f201c9d8251f3153f105",
+          "pts": "cd0e75b5d2bba6dcbaa45d6aa968555d8addaa58a0503a0cd82f9849a69af22e",
+          "frames": 919,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case": "R2-plaque",
+      "exit": 1,
+      "seconds": 69.92524480074644,
+      "path": "client/Library/GameCLI/Continuous/JointHistory-R2-plaque/20261218-083617-5f714c75",
+      "console": 0,
+      "typed": "165f1dec23c18c1e508ee310f5a9acc6eabd1371ca70c1b905a5b8a40229709b",
+      "namespace": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+      "exact": true,
+      "stopped": true,
+      "backup": false,
+      "recording": [],
+      "errors": {},
+      "mediaErrors": [],
+      "mirrors": {
+        "archive": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-083617Z-current-user-protected\\native-original.json",
+        "mirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-083617Z-current-user-protected\\native-original.json",
+        "sha256": "fb34208d29c926fba7e66ee570fed83ec2d2e7b202848f0dc5c011661ace97a8",
+        "capturedUtc": "2026-12-18T08:36:18.143890+00:00",
+        "nativeValuesStable": true,
+        "completeNamespace": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-083617Z-current-user-protected\\full-native-namespace-stopped.json",
+        "completeNamespaceMirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-083617Z-current-user-protected\\full-native-namespace-stopped.json",
+        "completeNamespaceSha256": "4e35734d6ef9daa55eb7033ef882b923f5b5a8c6e532bedbc2391fcdf9ff0313",
+        "completeNamespaceCanonicalSha256": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+        "typed": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-083617Z-current-user-protected\\typed-user-stopped.json",
+        "typedMirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-083617Z-current-user-protected\\typed-user-stopped.json",
+        "typedSha256": "2dc68917649b6f761dd53fdb4e7af881d7198f6a6cd29cec9940fd5fd9760666"
+      },
+      "protection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-083617Z-current-user-protected\\protection.json",
+      "input": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\Continuous\\assisted\\20261215-065918-20927b93\\checkpoints\\00020.json",
+        "sha256": "850f9db744dd82da24182c5693c7675ae961f81fa3437a3fd0c3b07586684b32",
+        "observer": "56bc047f6854d86251ec82387cfb4e5c2356952e3c3a67a9a7a4d8cfb0d1d5d7",
+        "driver": "8c692a4b2c31e5ec9a0eac4952f29b59f09c1f437cf9142126cdfd630167c8d2",
+        "mode": "JointHistory-R2-plaque"
+      },
+      "clips": [
+        {
+          "path": "client/Library/GameCLI/Continuous/JointHistory-R2-plaque/20261218-083617-5f714c75/recordings-000001/clip-000001/window-video/capture.mp4",
+          "hash": "cd078dfd24235ab63ec08d5684e237409ff329d7b3c1f66e36a15b09dc665338",
+          "pts": "64ae52d0d48327842a4a7596619e72ca0ea5f737f9f3e5b41386ee6a1083d06f",
+          "frames": 251,
+          "verified": true
+        },
+        {
+          "path": "client/Library/GameCLI/Continuous/JointHistory-R2-plaque/20261218-083617-5f714c75/recordings-000001/clip-000002/window-video/capture.mp4",
+          "hash": "54f858f1b2146a1a649d52668ce985d8403bd181155a339dfcfb168c1d1a2870",
+          "pts": "0d780c720002993b2e36d65680eb929d427137ea17ee8bceaed544c8ed6dec95",
+          "frames": 1179,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case": "R2-quote",
+      "exit": 1,
+      "seconds": 38.87380139995366,
+      "path": "client/Library/GameCLI/Continuous/JointHistory-R2-quote/20261218-083728-6181242b",
+      "console": 0,
+      "typed": "165f1dec23c18c1e508ee310f5a9acc6eabd1371ca70c1b905a5b8a40229709b",
+      "namespace": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+      "exact": true,
+      "stopped": true,
+      "backup": false,
+      "recording": [],
+      "errors": {},
+      "mediaErrors": [],
+      "mirrors": {
+        "archive": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-083728Z-current-user-protected\\native-original.json",
+        "mirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-083728Z-current-user-protected\\native-original.json",
+        "sha256": "6890850205e204afb7ccb902bc60519544c62190a558f681f0568fa0af467ef2",
+        "capturedUtc": "2026-12-18T08:37:28.503759+00:00",
+        "nativeValuesStable": true,
+        "completeNamespace": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-083728Z-current-user-protected\\full-native-namespace-stopped.json",
+        "completeNamespaceMirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-083728Z-current-user-protected\\full-native-namespace-stopped.json",
+        "completeNamespaceSha256": "4e35734d6ef9daa55eb7033ef882b923f5b5a8c6e532bedbc2391fcdf9ff0313",
+        "completeNamespaceCanonicalSha256": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+        "typed": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-083728Z-current-user-protected\\typed-user-stopped.json",
+        "typedMirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-083728Z-current-user-protected\\typed-user-stopped.json",
+        "typedSha256": "2dc68917649b6f761dd53fdb4e7af881d7198f6a6cd29cec9940fd5fd9760666"
+      },
+      "protection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-083728Z-current-user-protected\\protection.json",
+      "input": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MainlinePreflight\\quote-850f9db744dd82da24182c5693c7675ae961f81fa3437a3fd0c3b07586684b32\\preferences.json",
+        "sha256": "ab4de135f1517da754cc1ee5b80ea6d491d65c2803c266b20c32b03ee257003e",
+        "observer": "56bc047f6854d86251ec82387cfb4e5c2356952e3c3a67a9a7a4d8cfb0d1d5d7",
+        "driver": "8c692a4b2c31e5ec9a0eac4952f29b59f09c1f437cf9142126cdfd630167c8d2",
+        "mode": "JointHistory-R2-quote"
+      },
+      "clips": [
+        {
+          "path": "client/Library/GameCLI/Continuous/JointHistory-R2-quote/20261218-083728-6181242b/recordings-000001/clip-000001/window-video/capture.mp4",
+          "hash": "ac734cd00b211116a4b96f7fe9caf535e08b41be96aa3a76ba3420528b3385e8",
+          "pts": "6d56ba8fec51ba12c297ae15096230a3115883ed1ef0fd6b42aa543fc0bdc843",
+          "frames": 684,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case": "R2-cheer",
+      "exit": 0,
+      "seconds": 230.61632439959794,
+      "path": "client/Library/GameCLI/Continuous/Plunder-JointR2Cheer/20261218-083807-7dba3c4e",
+      "console": 0,
+      "typed": "165f1dec23c18c1e508ee310f5a9acc6eabd1371ca70c1b905a5b8a40229709b",
+      "namespace": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+      "exact": true,
+      "stopped": true,
+      "backup": false,
+      "recording": [],
+      "errors": {},
+      "mediaErrors": [],
+      "mirrors": {
+        "archive": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-083807Z-current-user-protected\\native-original.json",
+        "mirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-083807Z-current-user-protected\\native-original.json",
+        "sha256": "dbb5f2f7df5cdb9e4445193fe46bd017c2d03cd2082dc955336dca9c81f0ec99",
+        "capturedUtc": "2026-12-18T08:38:07.875789+00:00",
+        "nativeValuesStable": true,
+        "completeNamespace": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-083807Z-current-user-protected\\full-native-namespace-stopped.json",
+        "completeNamespaceMirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-083807Z-current-user-protected\\full-native-namespace-stopped.json",
+        "completeNamespaceSha256": "4e35734d6ef9daa55eb7033ef882b923f5b5a8c6e532bedbc2391fcdf9ff0313",
+        "completeNamespaceCanonicalSha256": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+        "typed": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-083807Z-current-user-protected\\typed-user-stopped.json",
+        "typedMirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-083807Z-current-user-protected\\typed-user-stopped.json",
+        "typedSha256": "2dc68917649b6f761dd53fdb4e7af881d7198f6a6cd29cec9940fd5fd9760666"
+      },
+      "protection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-083807Z-current-user-protected\\protection.json",
+      "input": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\Continuous\\Campaign-R2Main\\20261217-044451-75994808\\checkpoints\\00020.json",
+        "sha256": "8bcc5da17a88672db13610b37537150711de4228d57423dc4db972e2e9bf45eb",
+        "observer": "a68b5de92d7a31cf0989eea0c2d78ddd6f91c96cd5653f3ccda67ac50caf284c",
+        "driver": "8c692a4b2c31e5ec9a0eac4952f29b59f09c1f437cf9142126cdfd630167c8d2",
+        "mode": "Plunder-JointR2Cheer"
+      },
+      "clips": [
+        {
+          "path": "client/Library/GameCLI/Continuous/Plunder-JointR2Cheer/20261218-083807-7dba3c4e/recordings-000001/clip-000001/window-video/capture.mp4",
+          "hash": "c68efbecf5a1485b772d55a63a271a62a8e34a6b021bbecf9ee5f210aec8b48b",
+          "pts": "3e68ae989c0edddf1feb911e5f8ff27382c0337ba7c5c5dba2958748a7233408",
+          "frames": 4374,
+          "verified": true
+        },
+        {
+          "path": "client/Library/GameCLI/Continuous/Plunder-JointR2Cheer/20261218-083807-7dba3c4e/recordings-000001/clip-000002/window-video/capture.mp4",
+          "hash": "35e60a5d125eb69d84ef2a44d50d67cf44fb6685f27c65adb6e8be91de5c6e5e",
+          "pts": "74c0ad15045ab351d40ec2f8079c82bd8b0417670406a8e3d1b2e7cc72a6bf94",
+          "frames": 981,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case": "R3-quote",
+      "exit": 0,
+      "seconds": 57.84875469934195,
+      "path": "client/Library/GameCLI/Continuous/JointHistory-R3-quote/20261218-084311-f4d7cb9f",
+      "console": 0,
+      "typed": "165f1dec23c18c1e508ee310f5a9acc6eabd1371ca70c1b905a5b8a40229709b",
+      "namespace": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+      "exact": true,
+      "stopped": true,
+      "backup": false,
+      "recording": [],
+      "errors": {},
+      "mediaErrors": [],
+      "mirrors": {
+        "archive": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-084311Z-current-user-protected\\native-original.json",
+        "mirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-084311Z-current-user-protected\\native-original.json",
+        "sha256": "852bee3f7e445d326bc7dc49d9a3518617ec91d35e8c1604735c3fa830da7103",
+        "capturedUtc": "2026-12-18T08:43:11.932625+00:00",
+        "nativeValuesStable": true,
+        "completeNamespace": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-084311Z-current-user-protected\\full-native-namespace-stopped.json",
+        "completeNamespaceMirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-084311Z-current-user-protected\\full-native-namespace-stopped.json",
+        "completeNamespaceSha256": "4e35734d6ef9daa55eb7033ef882b923f5b5a8c6e532bedbc2391fcdf9ff0313",
+        "completeNamespaceCanonicalSha256": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+        "typed": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-084311Z-current-user-protected\\typed-user-stopped.json",
+        "typedMirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-084311Z-current-user-protected\\typed-user-stopped.json",
+        "typedSha256": "2dc68917649b6f761dd53fdb4e7af881d7198f6a6cd29cec9940fd5fd9760666"
+      },
+      "protection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-084311Z-current-user-protected\\protection.json",
+      "input": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\MainlinePreflight\\quote-850f9db744dd82da24182c5693c7675ae961f81fa3437a3fd0c3b07586684b32\\preferences.json",
+        "sha256": "ab4de135f1517da754cc1ee5b80ea6d491d65c2803c266b20c32b03ee257003e",
+        "observer": "56bc047f6854d86251ec82387cfb4e5c2356952e3c3a67a9a7a4d8cfb0d1d5d7",
+        "driver": "8c692a4b2c31e5ec9a0eac4952f29b59f09c1f437cf9142126cdfd630167c8d2",
+        "mode": "JointHistory-R3-quote"
+      },
+      "clips": [
+        {
+          "path": "client/Library/GameCLI/Continuous/JointHistory-R3-quote/20261218-084311-f4d7cb9f/recordings-000001/clip-000001/window-video/capture.mp4",
+          "hash": "3e87579086ba228046b1f2c0688c7bad402404ced839cdaab185adb044c172fe",
+          "pts": "b730fdebcb347a8fac754a294385262038ac7d6603436bac8290424bc437f952",
+          "frames": 1132,
+          "verified": true
+        }
+      ]
+    },
+    {
+      "case": "R3-plaque",
+      "exit": 0,
+      "seconds": 49.10827070008963,
+      "path": "client/Library/GameCLI/Continuous/JointHistory-R3-plaque/20261218-084409-1cbf38eb",
+      "console": 0,
+      "typed": "165f1dec23c18c1e508ee310f5a9acc6eabd1371ca70c1b905a5b8a40229709b",
+      "namespace": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+      "exact": true,
+      "stopped": true,
+      "backup": false,
+      "recording": [],
+      "errors": {},
+      "mediaErrors": [],
+      "mirrors": {
+        "archive": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-084409Z-current-user-protected\\native-original.json",
+        "mirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-084409Z-current-user-protected\\native-original.json",
+        "sha256": "afa95f21ef34877463ade6a71dd1a0cd79dcb7f611002eb4cbc62389ac70cc6a",
+        "capturedUtc": "2026-12-18T08:44:10.233138+00:00",
+        "nativeValuesStable": true,
+        "completeNamespace": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-084409Z-current-user-protected\\full-native-namespace-stopped.json",
+        "completeNamespaceMirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-084409Z-current-user-protected\\full-native-namespace-stopped.json",
+        "completeNamespaceSha256": "4e35734d6ef9daa55eb7033ef882b923f5b5a8c6e532bedbc2391fcdf9ff0313",
+        "completeNamespaceCanonicalSha256": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+        "typed": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-084409Z-current-user-protected\\typed-user-stopped.json",
+        "typedMirror": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\protection-mirror\\20261218-084409Z-current-user-protected\\typed-user-stopped.json",
+        "typedSha256": "2dc68917649b6f761dd53fdb4e7af881d7198f6a6cd29cec9940fd5fd9760666"
+      },
+      "protection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-084409Z-current-user-protected\\protection.json",
+      "input": {
+        "path": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\Continuous\\assisted\\20261215-065918-20927b93\\checkpoints\\00020.json",
+        "sha256": "850f9db744dd82da24182c5693c7675ae961f81fa3437a3fd0c3b07586684b32",
+        "observer": "56bc047f6854d86251ec82387cfb4e5c2356952e3c3a67a9a7a4d8cfb0d1d5d7",
+        "driver": "8c692a4b2c31e5ec9a0eac4952f29b59f09c1f437cf9142126cdfd630167c8d2",
+        "mode": "JointHistory-R3-plaque"
+      },
+      "clips": [
+        {
+          "path": "client/Library/GameCLI/Continuous/JointHistory-R3-plaque/20261218-084409-1cbf38eb/recordings-000001/clip-000001/window-video/capture.mp4",
+          "hash": "09d0d1d0274671dbad7dfaaa77bf22fb8df01b300897ae48e1baa0a060e3bca7",
+          "pts": "122b74c61768c7ee89d6c7defb75aa370d873c53315767604a240f40b47dc255",
+          "frames": 343,
+          "verified": true
+        },
+        {
+          "path": "client/Library/GameCLI/Continuous/JointHistory-R3-plaque/20261218-084409-1cbf38eb/recordings-000001/clip-000002/window-video/capture.mp4",
+          "hash": "5f12c453b7df12335569ed46b4a07bc83ba070cf6535b2a4958df1440cc579ca",
+          "pts": "8500d6201e7851edf78f7c730a9ff754461ae2a8a761e6cd655b5cebfba61982",
+          "frames": 350,
+          "verified": true
+        },
+        {
+          "path": "client/Library/GameCLI/Continuous/JointHistory-R3-plaque/20261218-084409-1cbf38eb/recordings-000001/clip-000003/window-video/capture.mp4",
+          "hash": "9ac0f876716ff50b23fb7ea9a6e168219cab6800c334595d73fdd6b0e90fd823",
+          "pts": "baf24da7dbbe8c9d36282d4c17ecdb781d237c435e55e073638865d9a78f59af",
+          "frames": 215,
+          "verified": true
+        }
+      ]
+    }
+  ],
+  "productVerification": "R2",
+  "review": [
+    {
+      "round": "R1",
+      "item": "candidate",
+      "status": "passed",
+      "evidence": "R1.json + raw/R1.log",
+      "conclusion": "1380 文件无漂移"
+    },
+    {
+      "round": "R1",
+      "item": "data",
+      "status": "passed",
+      "evidence": "mechanisms.json + chapter-*.csv + raw/export2.log + raw/text-delta.json",
+      "conclusion": "754 项静态核对。未派发 41～114"
+    },
+    {
+      "round": "R1",
+      "item": "history",
+      "status": "partial",
+      "evidence": "frozen-diff.csv + history-check.json",
+      "conclusion": "363 原哈希一致。TaskSystem.Chapter.cs 旧正文缺证"
+    },
+    {
+      "round": "R1",
+      "item": "logic",
+      "status": "passed-isolated",
+      "evidence": "CounterChecks.cs + raw/production.log",
+      "conclusion": "三计数含门槛前后及过量、错参、旧档、重复、驳回、终止与接续。无真实末章派发"
+    },
+    {
+      "round": "R1",
+      "item": "code",
+      "status": "passed",
+      "evidence": "raw/code.json + raw/compile.json + raw/console.json",
+      "conclusion": "517 文件及编译。控制台错误0"
+    },
+    {
+      "round": "R1",
+      "item": "architecture",
+      "status": "incomplete",
+      "evidence": "raw/architecture.json + raw/symbols.json",
+      "conclusion": "9 条条件编译。三种符号补查无问题"
+    },
+    {
+      "round": "R1",
+      "item": "rank",
+      "status": "passed",
+      "evidence": "account clip2 3.213–12.386 + bounds-rank-*.json",
+      "conclusion": "短长切换填充连续。2340 和 2400 分别至第7和第8位。裁剪底差 -35.5 和 -158.5"
+    },
+    {
+      "round": "R1",
+      "item": "arena-account",
+      "status": "tool-failed",
+      "evidence": "account clip2 14.972–24.126 + buy-long.png",
+      "conclusion": "满10票正确拒绝。错误等待 BuyExit 导致后续关开返回未验"
+    },
+    {
+      "round": "R1",
+      "item": "arena-guide",
+      "status": "tool-failed",
+      "evidence": "guide eligible + raw/R1-guide.log",
+      "conclusion": "输入1票实际10。断言中断。61502 引导参战及重启未验"
+    },
+    {
+      "round": "R1",
+      "item": "Q06",
+      "status": "approved",
+      "evidence": "guide clip1 19.553–22.446 + failed-guide.png",
+      "conclusion": "左上气泡与活动图标交叠且裁字。按最新用户决定保留"
+    },
+    {
+      "round": "R1",
+      "item": "63501",
+      "status": "passed",
+      "evidence": "label clip1 15.6–17.275 + label-chapter.png",
+      "conclusion": "提升环形山脉探索等级 5/5。2万奖励未领取"
+    },
+    {
+      "round": "R1",
+      "item": "63825",
+      "status": "passed",
+      "evidence": "both clip1 8.5–13.2 + checkpoints/00002.json",
+      "conclusion": "40章两次查看 4/4。无跟踪。326 收据不变"
+    },
+    {
+      "round": "R1",
+      "item": "recruit",
+      "status": "passed",
+      "evidence": "both clip1 27.8–44.8 和 60.4 + checkpoints/00003–00006",
+      "conclusion": "81001 99→98。31129 0→10。28→29单。收据 a5d02e1955944613a26087d873d190f4 重启保留。taskCalls 空"
+    },
+    {
+      "round": "R1",
+      "item": "60980",
+      "status": "partial",
+      "evidence": "natural clip1 8.5–19.47 + checkpoints/00002.json",
+      "conclusion": "地图关卡及返回。跳转铁匠手指就绪。2/3。76005余3需8。未重发已付战斗"
+    },
+    {
+      "round": "R1",
+      "item": "Q26",
+      "status": "passed",
+      "evidence": "quality clip1 16.21–16.33 和 clip2 2.954–3.076",
+      "conclusion": "首可辨医院帧约16.249和2.995均见雏菊及数量。两次退出可恢复"
+    },
+    {
+      "round": "R1",
+      "item": "Q22",
+      "status": "failed",
+      "evidence": "quality clip2 14.48–20.69 + plaque-2160.png + plaque-2400.png",
+      "conclusion": "2160社区挡标题。2400顶栏压标题且社区压入价格区。1920牌未见"
+    },
+    {
+      "round": "R1",
+      "item": "Q10",
+      "status": "tool-failed",
+      "evidence": "quality clip3 5.2–7.9 + checkpoints/00003–00004",
+      "conclusion": "110321仅辅助1张。报价取消不扣钻。76001自然110→111触发全库存断言。购买及重启未验"
+    },
+    {
+      "round": "R1",
+      "item": "cheer",
+      "status": "tool-failed",
+      "evidence": "cheer clip1 14.6–26.757 + stop.png + actions.jsonl",
+      "conclusion": "52领主邀请标记可见。InviteClick未派发。未验助威胜与重启"
+    },
+    {
+      "round": "R1",
+      "item": "final",
+      "status": "passed",
+      "evidence": "raw/R1-runs.jsonl + 各组 protection.json 和 restoration.json",
+      "conclusion": "7组均精确恢复。10片哈希一致。无残留"
+    },
+    {
+      "round": "R1",
+      "item": "external",
+      "status": "pending",
+      "evidence": "raw/MW-042.json + raw/MW-053.json",
+      "conclusion": "跨期、独立进程、真机、正式末章与自然链待联验"
+    },
+    {
+      "round": "R2",
+      "item": "candidate",
+      "status": "passed",
+      "evidence": "R2.json + raw/R2.log",
+      "conclusion": "1380 项。2个生产类改动"
+    },
+    {
+      "round": "R2",
+      "item": "code",
+      "status": "passed",
+      "evidence": "raw/R2-code.json + raw/R2-compile.json + raw/R2-console.json + raw/R2-production.log",
+      "conclusion": "编译及生产计数通过。26条review"
+    },
+    {
+      "round": "R2",
+      "item": "architecture",
+      "status": "incomplete",
+      "evidence": "raw/R2-architecture.json + raw/R2-symbols.json",
+      "conclusion": "9项条件编译。三种符号投影零项"
+    },
+    {
+      "round": "R2",
+      "item": "arena-guide",
+      "status": "passed",
+      "evidence": "guide clip2 3.510–61.428 + snapshot-submitted.json",
+      "conclusion": "十步手指实点。参战及胜场1。票10→9。奖励与61502待领一致。64226未激活"
+    },
+    {
+      "round": "R2",
+      "item": "arena-account",
+      "status": "passed",
+      "evidence": "guide clip3 3.632–32.840 + snapshot-restored.json + snapshot-cancelled.json",
+      "conclusion": "重启购票取消及重开不变。排名回短屏与其他弹窗通过"
+    },
+    {
+      "round": "R2",
+      "item": "Q22",
+      "status": "passed",
+      "evidence": "plaque clip2 4.451–42.366 + plaque-*.png",
+      "conclusion": "四档建造和1100可读。长屏实点进入"
+    },
+    {
+      "round": "R2",
+      "item": "graveyard-return",
+      "status": "tool-failed",
+      "evidence": "plaque actions.jsonl + raw/R2-plaque.log",
+      "conclusion": "未找到CloseClick。00001和00002建筑及回执未变。返回待验"
+    },
+    {
+      "round": "R2",
+      "item": "Q10",
+      "status": "tool-failed",
+      "evidence": "quote clip1 18.9–23.251 + 017-JointHistory-R2-quote-pointer-UIBlacksmithConfirm-SupplyCancel-0.json",
+      "conclusion": "取消观察缺before。实际购买与重启未验"
+    },
+    {
+      "round": "R2",
+      "item": "Q10-cancel",
+      "status": "passed",
+      "evidence": "quote 017首射线 + 014/018/019 checkpoint",
+      "conclusion": "帧1088取消被接收。仅探索77001+1。钻石、目标材料、铁匠状态无变更。同帧DTO缺证"
+    },
+    {
+      "round": "R2",
+      "item": "cheer",
+      "status": "passed",
+      "evidence": "cheer clips1–2 + 00002–00009",
+      "conclusion": "助威取消无写。受助39获83051×10一次。途中及结算后重启通过"
+    },
+    {
+      "round": "R2",
+      "item": "restore",
+      "status": "passed",
+      "evidence": "R2-runs.jsonl + protection/restoration + video-index",
+      "conclusion": "四组主备恢复与八段录像散列正常。终检控制台0"
+    },
+    {
+      "round": "R2",
+      "item": "overall",
+      "status": "incomplete",
+      "evidence": "raw/R2-plaque.log + raw/R2-quote.log",
+      "conclusion": "灵魂圣所2400关页、报价购买返回与重启待复核"
+    },
+    {
+      "round": "R3",
+      "item": "candidate",
+      "status": "passed",
+      "evidence": "R3.json + raw/R3.log",
+      "conclusion": "1380项逐一复核。仅history_live.py与R2有差异"
+    },
+    {
+      "round": "R3",
+      "item": "Q10",
+      "status": "passed",
+      "evidence": "quote clip1 21.883–40.389 + 017 + 00002–00005",
+      "conclusion": "同帧钻石1340→140。76079增加12。图纸1未消耗。返回重启无重扣"
+    },
+    {
+      "round": "R3",
+      "item": "graveyard-return",
+      "status": "passed",
+      "evidence": "plaque clip2 11.883–14.506 + actions.jsonl + 00001–00002",
+      "conclusion": "2400进出灵魂圣所。建筑与收据未变"
+    },
+    {
+      "round": "R3",
+      "item": "restore",
+      "status": "passed",
+      "evidence": "raw/R3-runs.jsonl + protection/restoration + video-index",
+      "conclusion": "两组精确恢复。4片散列一致。终检控制台0"
+    },
+    {
+      "round": "R3",
+      "item": "overall",
+      "status": "passed-scoped",
+      "evidence": "REVIEW.md",
+      "conclusion": "本批基础机制及受测路径通过。架构原检查与外部依赖、自然链、正式高章联验边界保留"
+    }
+  ],
+  "cli": [
+    "MW-034.json",
+    "MW-036.json",
+    "MW-037.json",
+    "MW-039.json",
+    "MW-040.json",
+    "MW-042-after.json",
+    "MW-042.json",
+    "MW-043.json",
+    "MW-044.json",
+    "MW-045.json",
+    "MW-046.json",
+    "MW-047.json",
+    "MW-048.json",
+    "MW-049.json",
+    "MW-050-after.json",
+    "MW-050.json",
+    "MW-051.json",
+    "MW-052-after.json",
+    "MW-052.json",
+    "MW-053-after.json",
+    "MW-053.json",
+    "MW-054-after.json",
+    "MW-054.json",
+    "MW-055-after.json",
+    "MW-055.json",
+    "MW-056-after.json",
+    "MW-056.json",
+    "MW-057-after.json",
+    "MW-057.json",
+    "MW-059-after.json",
+    "MW-059.json",
+    "MW-070.json",
+    "MW-071.json",
+    "MW-072.json",
+    "MW-073.json",
+    "MW-074.json",
+    "MW-076-after.json",
+    "MW-076.json",
+    "MW-077.json",
+    "MW-078-after.json",
+    "MW-078.json",
+    "R1-account.log",
+    "R1-both.log",
+    "R1-cheer.log",
+    "R1-guide.log",
+    "R1-label.log",
+    "R1-natural.log",
+    "R1-quality.log",
+    "R1-runs.jsonl",
+    "R1.log",
+    "R2-architecture.json",
+    "R2-architecture.stdout",
+    "R2-cheer.log",
+    "R2-code.json",
+    "R2-code.stdout",
+    "R2-compile.json",
+    "R2-console.json",
+    "R2-guide.log",
+    "R2-plaque.log",
+    "R2-production.log",
+    "R2-quote.log",
+    "R2-runs.jsonl",
+    "R2-symbols.json",
+    "R2-symbols.stdout",
+    "R2.log",
+    "R3-plaque.log",
+    "R3-quote.log",
+    "R3-runs.jsonl",
+    "R3.log",
+    "architecture.json",
+    "architecture.stdout",
+    "chapter-check.log",
+    "check-final.json",
+    "check.txt",
+    "code.json",
+    "code.stdout",
+    "compile.json",
+    "console-final.json",
+    "console.json",
+    "dev-architecture.json",
+    "dev-architecture.stdout",
+    "dev-code.json",
+    "dev-code.stdout",
+    "dev-compile.json",
+    "dev-console.json",
+    "drift.txt",
+    "export.log",
+    "export2.log",
+    "final.json",
+    "list.txt",
+    "logic.log",
+    "original-final.log",
+    "preflight.log",
+    "production.log",
+    "progress.log",
+    "ready-final.json",
+    "ready.txt",
+    "references.json",
+    "refresh.json",
+    "start.json",
+    "status-final.json",
+    "symbols.json",
+    "symbols.log",
+    "text-delta.json",
+    "text-preview.json",
+    "text-write.json"
+  ],
+  "ledger": "ROUNDS.md",
+  "final": {
+    "time": "2026-12-18T16:45:04.3797864+08:00",
+    "backup": false,
+    "recorders": [],
+    "editor": {
+      "action": "status",
+      "isPlaying": false,
+      "isPaused": false,
+      "isPlayingOrWillChangePlaymode": false,
+      "respondedAtUtc": "2026-12-18T08:45:04.1047888Z"
+    },
+    "errors": 0
+  },
+  "code": "passed",
+  "architecture": "incomplete",
+  "profiles": [
+    {
+      "symbols": [],
+      "issues": [],
+      "statistics": {
+        "files": 662,
+        "systems": 22
+      }
+    },
+    {
+      "symbols": [
+        "UNITY_EDITOR"
+      ],
+      "issues": [],
+      "statistics": {
+        "files": 662,
+        "systems": 22
+      }
+    },
+    {
+      "symbols": [
+        "DEVELOPMENT_BUILD"
+      ],
+      "issues": [],
+      "statistics": {
+        "files": 662,
+        "systems": 22
+      }
+    }
+  ],
+  "database": {
+    "table": "miniwow_resources.development_tasks",
+    "count": 78,
+    "missing": [],
+    "changed": [],
+    "dangling": [],
+    "counts": [
+      {
+        "milestone": "M0",
+        "status": "in_progress",
+        "count": 4
+      },
+      {
+        "milestone": "M0",
+        "status": "planned",
+        "count": 4
+      },
+      {
+        "milestone": "M1",
+        "status": "done",
+        "count": 2
+      },
+      {
+        "milestone": "M1",
+        "status": "in_progress",
+        "count": 2
+      },
+      {
+        "milestone": "M1",
+        "status": "review",
+        "count": 3
+      },
+      {
+        "milestone": "M2",
+        "status": "done",
+        "count": 9
+      },
+      {
+        "milestone": "M2",
+        "status": "review",
+        "count": 1
+      },
+      {
+        "milestone": "M3",
+        "status": "done",
+        "count": 11
+      },
+      {
+        "milestone": "M4",
+        "status": "blocked",
+        "count": 14
+      },
+      {
+        "milestone": "M4",
+        "status": "done",
+        "count": 25
+      },
+      {
+        "milestone": "M4",
+        "status": "planned",
+        "count": 3
+      }
+    ]
+  },
+  "readback": {
+    "042": "blocked",
+    "050": "done",
+    "053": "blocked",
+    "054": "blocked",
+    "078": "blocked",
+    "055": "blocked",
+    "056": "blocked",
+    "059": "done",
+    "076": "done",
+    "052": "planned",
+    "057": "planned"
+  },
+  "media": 24,
+  "duration": 990.0889874985442,
+  "auditTime": "2026-12-18T16:46:06.118860+08:00"
+}

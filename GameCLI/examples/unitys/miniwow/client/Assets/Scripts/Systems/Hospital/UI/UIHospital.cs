@@ -134,6 +134,18 @@ public sealed class UIHospital : UIWidget<VMHospital>
         }
     }
 
+    /// <summary>Warms the sprite paths used by the initial medicine and material card bindings.</summary>
+    /// <param name="services">Recipes unlocked at the current hospital level.</param>
+    /// <param name="complete">Receives the combined result before the cards show their quantities.</param>
+    public static void Prepare(BuildingService[] services, Action<bool> complete)
+    {
+        var items = Config.Excel.homeBuildingItemConfig;
+        var products = services.Select(service => items[service.productId].IconPath);
+        var materials = services.Select(service => items[service.materialId].IconPath);
+
+        WidgetSpritePath.Prepare(products.Concat(materials), complete);
+    }
+
     /// <summary>Projects committed inventory, service attributes and the current task.</summary>
     /// <param name="hospital">Authoritative hospital rules.</param>
     /// <param name="home">Existing village aggregate and Home profile.</param>

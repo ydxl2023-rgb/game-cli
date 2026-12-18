@@ -1,0 +1,85 @@
+{
+  "id": "MW-059",
+  "title": "补齐常规重复招募与累计统计",
+  "milestone": "M3",
+  "priority": "P1",
+  "sort_order": 3003,
+  "depends_on": [
+    "MW-026"
+  ],
+  "original_task_ids": [
+    60327,
+    60753
+  ],
+  "definition": {
+    "id": "MW-059",
+    "scope": "在第二章已签收招募事务上补重复常规招募、累计次数与阶段所需候选规则；后续卡池功能按首次需求扩展。",
+    "title": "补齐常规重复招募与累计统计",
+    "evidence": [
+      {
+        "kind": "并行工作边界、输入依赖与集成门槛，属于计划待实现时复核",
+        "path": "tools/development-tasks/PARALLEL-PLAN.md"
+      },
+      {
+        "kind": "能力覆盖与首次任务需求",
+        "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md"
+      },
+      {
+        "kind": "章节顺序和参数",
+        "path": "research/config-study/CHAPTER-EXPERIENCE.md"
+      }
+    ],
+    "priority": "P1",
+    "workKind": "capability-increment",
+    "dependsOn": [
+      "MW-026"
+    ],
+    "milestone": "M3",
+    "sortOrder": 3003,
+    "acceptance": [
+      "读原作/目标框架实际机制并记录产品差异；复用已有实现，只补本阶段缺口。",
+      "用两组代表参数和所需业务真实结果验证，覆盖不足、重复提交、取消与重启恢复。",
+      "提交清晰的输入/输出/存档/配置契约，集成由指定执行者完成；自然章节验收由父工单负责。"
+    ],
+    "deliverables": [
+      "实现/配置/资源清单、契约及代表性验证",
+      "隔离工作区与共享文件变更清单"
+    ],
+    "parallelLane": "A-英雄",
+    "firstRequired": {
+      "chapter": 3,
+      "position": 3
+    },
+    "initialStatus": "planned",
+    "openQuestions": [
+      "并行拆分基于当前职责和交付记录；实施前复核实际代码依赖、共享写入与接口，发现隐藏耦合先收敛契约。"
+    ],
+    "originalTaskIds": [
+      60327,
+      60753
+    ],
+    "effortIncludedIn": "MW-027",
+    "planningRevision": "2026-12-03-parallel",
+    "firstRequiredTaskId": 60327
+  },
+  "definition_sha256": "391ace3f967b420cb4d762523776032dd434678dc005ffa21463b8c33115e622",
+  "status": "done",
+  "assignee": "M/A",
+  "progress_notes": "\n2026-12-04 多人编队与101002：S0已保护原档、核对实时依赖；A隔离研究原作招募方法和事务契约，尚未实施或验收通过。\n2026-12-04 多人编队与101002：S2候选s2-recruit-candidate-01已冻结，code/architecture通过，Unity编译且Console0；交R独立真实招募与恢复验收。\n2026-12-04 多人编队与101002：独立R签收R01-R06=6/6，原始证据41项hash；最终干净域Console0、冻结5587项无漂移、S0原档一致。仅059完成，本批仍6/33，062未签收、063未开工。\n[2026-12-18 D-PRE + MW-053] 重复英雄真实常规招募 28→29 单，票99→98，重启原收据，未激活独立任务不计。 见 tools/mainline-preflight-mw053/DELIVERY.md",
+  "completion_evidence": [
+    "tools/multi-party-battle/BASELINE.md",
+    "tools/multi-party-battle/a/S1-PROPOSAL.md",
+    "tools/multi-party-battle/a/MW-059-HANDOFF.md",
+    "tools/multi-party-battle/INTEGRATION.md",
+    "tools/multi-party-battle/acceptance/REPORT-059.md",
+    "tools/multi-party-battle/acceptance/SUMMARY-059.json",
+    "tools/mainline-preflight-mw053/DELIVERY.md",
+    "tools/mainline-preflight-mw053/REVIEW.md",
+    "tools/mainline-preflight-mw053/validation.json",
+    "tools/mainline-preflight-mw053/BLOCKERS.md",
+    "tools/mainline-preflight-mw053/HANDOFF.md"
+  ],
+  "created_at": "2026-12-03T11:09:30.951Z",
+  "definition_updated_at": "2026-12-03T11:09:30.951Z",
+  "progress_updated_at": "2026-12-18T08:45:25.729Z"
+}

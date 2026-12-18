@@ -1,0 +1,114 @@
+{
+  "id": "MW-049",
+  "title": "扩展领地采集并接入秘境与战役",
+  "milestone": "M4",
+  "priority": "P2",
+  "sort_order": 28009,
+  "depends_on": [
+    "MW-048",
+    "MW-060"
+  ],
+  "original_task_ids": [
+    62809,
+    62810,
+    62811
+  ],
+  "definition": {
+    "id": "MW-049",
+    "scope": "核对ManorGatherResourceTimes与首次采集条件的区别；依次接入秘境62810与战役62811，复用对应战斗/关卡机制。 含 MW-076 联验。ManorGatherResourceTimes、MysticRealmCompleteStage、CampaignCompleteStage 分开取采集、秘境和战役胜利结果，接关卡选择、编队、出战。",
+    "title": "扩展领地采集并接入秘境与战役",
+    "evidence": [
+      {
+        "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收",
+        "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md"
+      },
+      {
+        "kind": "章节原始顺序、目标与导航",
+        "path": "research/config-study/CHAPTER-EXPERIENCE.md"
+      },
+      {
+        "kind": "754项任务与43类条件全量归类",
+        "path": "tools/development-tasks/chapter-task-capabilities.csv"
+      },
+      {
+        "kind": "MW-076 外部消费者、原目标和后续联验要求，不代表已经通过",
+        "path": "tools/task-dialogue-guide-foundation/DEFERRED.md"
+      }
+    ],
+    "priority": "P2",
+    "workKind": "capability-increment",
+    "dependsOn": [
+      "MW-048",
+      "MW-060"
+    ],
+    "milestone": "M4",
+    "sortOrder": 28009,
+    "acceptance": [
+      "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+      "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+      "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+      "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+      "不同采集统计口径有证据；秘境与战役真实胜败、层数/关卡及各自奖励持久化。",
+      "MW-076 必验。ManorGatherResourceTimes、MysticRealmCompleteStage、CampaignCompleteStage 分开取采集、秘境和战役胜利结果，接关卡选择、编队、出战。 用真实存档和页面实点验证前往、成功、拒绝或取消、防重和完整重启，保留业务收据、原片与恢复证据。不得以事件声明或配表代替。"
+    ],
+    "deliverables": [
+      "能力范围与参考机制、产品差异记录",
+      "配置源表、原资源引用及代表性运行证据"
+    ],
+    "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。",
+    "firstRequired": {
+      "chapter": 28,
+      "position": 9
+    },
+    "initialStatus": "planned",
+    "openQuestions": [
+      "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+    ],
+    "originalTaskIds": [
+      62809,
+      62810,
+      62811
+    ],
+    "planningRevision": "2026-12-03-parallel",
+    "firstRequiredTaskId": 62809
+  },
+  "definition_sha256": "704bf79715dd3a92155a6bba760cc3d5ce1f76d4b684a3d2b921491b9c818b99",
+  "status": "done",
+  "assignee": null,
+  "progress_notes": "2026-12-16 仅追加MW-048联合3/3的采集部分。R2首次83116×8、再次83051×10，R3从第二趟在途分支离线到账83051×8，各分支不相加。首次和激活后次数分开，21条次数条件映射、过滤与防重隔离核验，未提前派发。秘境及战役未实施，整单不关闭。\n2026-12-17 第四批第二步，秘境联合验收 3/3 结束，签已验证的业务、规范变更与恢复范围。1074 从 62701 后可进。正式 100 难度 1000 场景，解救、编队战斗、背包、进层和结算扫荡接通。成功解救实际 AP 才计扫荡。62809 激活后派遣在途0，实收70064×1才记1，重启手领。62810 首层出口、守卫真实胜败、满员遣散招募、扫荡回列表均实跑。普通招募保留41行，新增16名星耀同权20，57名可招募。仅辅助链，未签自然全程、全部实机边界或原版逐帧一致。残留转场露底约31ms、部署卡立绘加载约46ms。原档精确恢复。领地战役和62811未实施，整单保持进行中。\n2026-12-17 第四批第三步完成。战役独立2/3即通过。获准离线队长带1至5名真实英雄、30秒确认，按原目标和20轮战斗，无联网补员。正式500关，隔离全表解算归档及963项生命周期断言。实跑前两关胜利和单英雄失败、取消、超时、中断恢复、领奖及完整回放。62811首胜50杀才达成，关卡70062×5、70064×1、70008×4与主线70001×10分别到账，秘境70062×20保留。R2共29点86次点击，独立账本、媒体、变更规范与恢复通过。复核048采集、秘境R3和战役R2，62809激活后实收、62810首层、62811首胜三消费者满足原单及076联验，按能力范围结案。历史辅助链无新增补给，不签自然经济、原服帧级一致、未验故障及全局检查。保留秘境历史短暂露底及立绘加载记录。",
+  "completion_evidence": [
+    "tools/manor-resource-system/CONTRACT.md",
+    "tools/manor-resource-system/independent/R2.md",
+    "tools/manor-resource-system/independent/R3.md",
+    "tools/manor-resource-system/conditions.csv",
+    "tools/manor-mystic-realm/DELIVERY.md",
+    "tools/manor-mystic-realm/ROUNDS.md",
+    "tools/manor-mystic-realm/independent/R3.md",
+    "tools/manor-mystic-realm/independent/MEDIA-R3.md",
+    "tools/manor-mystic-realm/independent/ledger.csv",
+    "tools/manor-mystic-realm/independent/media.csv",
+    "tools/manor-mystic-realm/CHAPTER.md",
+    "tools/manor-mystic-realm/CONTRACT.md",
+    "tools/manor-mystic-realm/TABLES.md",
+    "tools/manor-mystic-realm/UI.md",
+    "tools/manor-mystic-realm/pool/README.md",
+    "tools/manor-campaign/DELIVERY.md",
+    "tools/manor-campaign/ROUNDS.md",
+    "tools/manor-campaign/CONTRACT.md",
+    "tools/manor-campaign/BATTLE.md",
+    "tools/manor-campaign/tables/README.md",
+    "tools/manor-campaign/ui/UI.md",
+    "tools/manor-campaign/isolated/README.md",
+    "tools/manor-campaign/conditions.csv",
+    "tools/manor-campaign/independent/BASE.md",
+    "tools/manor-campaign/independent/R1.md",
+    "tools/manor-campaign/independent/MEDIA-R1.md",
+    "tools/manor-campaign/candidates/R1.json",
+    "tools/manor-campaign/independent/R2.md",
+    "tools/manor-campaign/independent/MEDIA-R2.md",
+    "tools/manor-campaign/candidates/R2.json"
+  ],
+  "created_at": "2026-12-03T10:55:03.227Z",
+  "definition_updated_at": "2026-12-14T09:18:38.938Z",
+  "progress_updated_at": "2026-12-17T04:54:38.682Z"
+}

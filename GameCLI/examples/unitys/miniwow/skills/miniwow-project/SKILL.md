@@ -5,6 +5,8 @@ description: 在 GameCLI 的 miniwow 项目中开展玩法系统开发、资源�
 
 # Miniwow 项目规范
 
+2026-12-18 用户批准[主线开发验收标准](../../tools/development-tasks/DEVELOPMENT-WORKFLOW.md)。全量自动检查，按机制代表实测，合法检查点分段复验。开发期不要求同档连续通章。自然经济与成长节奏后期专项处理，Android 真机暂缓。
+
 2026-12-16 用户确认，基础玩法和对应章节任务同步实现、开放与验收。按[长期工作流](../../tools/development-tasks/DEVELOPMENT-WORKFLOW.md)接通到本次完成的最后一项，并验证旧档接续。未经单独授权不调整个人存档。
 
 ## 原作流程完整性（2026-12-07用户确认）

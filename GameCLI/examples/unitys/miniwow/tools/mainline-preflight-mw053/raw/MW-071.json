@@ -1,0 +1,127 @@
+{
+  "id": "MW-071",
+  "title": "英雄资源铺量：57人模型、动画及技能表现接入",
+  "milestone": "M4",
+  "priority": "P0",
+  "sort_order": 7020,
+  "depends_on": [
+    "MW-070"
+  ],
+  "original_task_ids": [],
+  "definition": {
+    "id": "MW-071",
+    "scope": "按070已验证通用机制和资源契约，逐项铺齐原57英雄的展示/战斗骨骼、动画/事件、贴图材质、音效与技能Buff弹道表现及配置绑定。复用已有7套战斗配置/8套展示和070代表，不在资源内容阶段新增或掩盖随机/扣费/刷新/升级/效果目标/播放交互机制；发现新代码能力退回070。",
+    "title": "英雄资源铺量：57人模型、动画及技能表现接入",
+    "evidence": [
+      {
+        "kind": "57人逐项原模型引用及当前7战斗/8展示配置快照，源文件可取得性待核",
+        "path": "tools/development-tasks/HERO-RESOURCE-ROLLOUT-PLAN.md"
+      },
+      {
+        "kind": "基础机制与重复资产铺量边界及退回门禁",
+        "path": "tools/development-tasks/NEXT-HERO-COMPLETION-PLAN.md"
+      },
+      {
+        "kind": "现有展示资源和已批准表现差异，不自动扩展差异授权",
+        "path": "tools/hero-system/UI.md"
+      }
+    ],
+    "priority": "P0",
+    "workKind": "content-batch",
+    "dependsOn": [
+      "MW-070"
+    ],
+    "milestone": "M4",
+    "sortOrder": 7020,
+    "acceptance": [
+      "维护57人原ID、Model/FightModel及实际技能引用、来源位置和哈希、源资源取得性、正式Unity资产/GUID和依赖、导入绑定/运行/缺失及批准差异。未查不能称其余资源全缺。",
+      "新增资源通过既有配置机制接入，身份正确、动作事件和材质音效技能弹道引用完整；真实获取/展示切换释放与实际战斗表现按代表类型和差异验证，不能用其他英雄模型冒名或以静态图默认豁免。",
+      "070的机制先完整收口，同类型资源按内容批次和章节需求铺量；遇新效果/目标/播放/升级等需新代码能力退回基础工单，不给070重置或追加机制验收轮次，不用071绕过未实现机制。",
+      "原始媒体/备份沿忽略目录，正式配置/Assets/meta和轻量来源/运行报告归主工程；分别报告基础机制、57人资产状态及自然章节可达性，缺源或未验证保留明确未完成。"
+    ],
+    "deliverables": [
+      "57人资源来源/依赖/导入绑定/运行/缺口及批准差异台账",
+      "已支持机制下的正式资源与源配置/Assets/meta",
+      "独立表现验证与轻量证据索引、基础/资源/章节三种状态报告"
+    ],
+    "initialStatus": "planned",
+    "originalTaskIds": []
+  },
+  "definition_sha256": "c0d64be61d6f32591c768579451894fd5d50356f62eed9bc35e6ed3900264d6f",
+  "status": "blocked",
+  "assignee": null,
+  "progress_notes": "2026-12-18 MW-071 3/3 blocked。HEAD 73f77ff14，末轮冻结 f4324f4c。原57人及双Ready、主城/详情/普通战斗已有57。竞技场布阵与回放各补28人、157委托3播放及3施法键，详情切换预取修复。35份导出一致。57人隔离950动作、57人真实详情、41房间4305项播放绑定，582技能/729效果/575 Buff。历史隔离副本单哨129重复转10片，15人106016，竞技场160/166胜利，记录8续接退出及重启未重扣，6次精确恢复，Unity停止。自然招满和逐技能多玩法未签。158原包缺mining，20点击及死亡逃跑共22声音缺派发，退相应基础能力。首开短暂缺图、缓存引用风险、架构9条件分支和动态证据未闭合。恢复需原件或基础修复及新授权验收。未开41章、未变其他单。\n2026-12-18 追加授权后更新。57人20条主城点击语音、50人死亡及显式逃跑音效已绑定，7人原表无战斗退出声音。41房间回读通过。缺本地逃跑事件来源。158已按批准用自身骨架和镐头自制并接入mining，Spine 121点及恢复行走通过。Unity编译通过，控制台错误0，用户档核对一致。未追加正式运行，实机听测及采矿待核。原3/3 blocked不变。",
+  "completion_evidence": [
+    {
+      "kind": "MW-071 README.md",
+      "path": "tools/hero-resource-rollout/README.md"
+    },
+    {
+      "kind": "MW-071 heroes.csv",
+      "path": "tools/hero-resource-rollout/heroes.csv"
+    },
+    {
+      "kind": "MW-071 models.csv",
+      "path": "tools/hero-resource-rollout/models.csv"
+    },
+    {
+      "kind": "MW-071 animations.csv",
+      "path": "tools/hero-resource-rollout/animations.csv"
+    },
+    {
+      "kind": "MW-071 skills.csv",
+      "path": "tools/hero-resource-rollout/skills.csv"
+    },
+    {
+      "kind": "MW-071 resources.csv",
+      "path": "tools/hero-resource-rollout/resources.csv"
+    },
+    {
+      "kind": "MW-071 validation.json",
+      "path": "tools/hero-resource-rollout/validation.json"
+    },
+    {
+      "kind": "MW-071 ACCEPTANCE.md",
+      "path": "tools/hero-resource-rollout/ACCEPTANCE.md"
+    },
+    {
+      "kind": "MW-071 ROUNDS.md",
+      "path": "tools/hero-resource-rollout/ROUNDS.md"
+    },
+    {
+      "kind": "MW-071 REVIEW.md",
+      "path": "tools/hero-resource-rollout/REVIEW.md"
+    },
+    {
+      "kind": "MW-071 EVIDENCE.md",
+      "path": "tools/hero-resource-rollout/EVIDENCE.md"
+    },
+    {
+      "kind": "MW-071 BLOCKERS.md",
+      "path": "tools/hero-resource-rollout/BLOCKERS.md"
+    },
+    {
+      "kind": "MW-071 HANDOFF.md",
+      "path": "tools/hero-resource-rollout/HANDOFF.md"
+    },
+    {
+      "kind": "MW-071 index.html",
+      "path": "tools/hero-resource-rollout/index.html"
+    },
+    {
+      "kind": "MW-071 FOLLOWUP.md",
+      "path": "tools/hero-resource-rollout/FOLLOWUP.md"
+    },
+    {
+      "kind": "MW-071 voices-verified.json",
+      "path": "tools/hero-resource-rollout/voices-verified.json"
+    },
+    {
+      "kind": "MW-071 158-mining.gif",
+      "path": "tools/hero-resource-rollout/158-mining.gif"
+    }
+  ],
+  "created_at": "2026-12-13T02:42:42.254Z",
+  "definition_updated_at": "2026-12-13T02:42:42.254Z",
+  "progress_updated_at": "2026-12-18T05:09:04.775Z"
+}

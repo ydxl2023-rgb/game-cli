@@ -75,7 +75,12 @@ for original in source('tbtask'):
     row = tables['Task'][str(original['TaskID'])]
     assert row['ID'] == row['NumID'] == original['TaskID']
     for target, field in [('Name','TaskName'),('Description','TaskDescription'),('Icon','Icon')]:
-        assert text(row[target], original[field]) == original[field], (row['ID'], field)
+        expected = original[field]
+        if row['ID'] == 63501 and field == 'TaskDescription':
+            # Approved local label only. The original area and required level remain unchanged.
+            assert expected == '提升幽暗沼泽探索等级'
+            expected = '提升环形山脉探索等级'
+        assert text(row[target], expected) == expected, (row['ID'], field)
     for field in ['FinishValue','ShowTips','QuestValue','NPCTalkID','Priority','TipsDelayTime',
                   'GuideConversationDelayTime','GuideConversationID']:
         assert row[field] == original[field], (row['ID'], field)

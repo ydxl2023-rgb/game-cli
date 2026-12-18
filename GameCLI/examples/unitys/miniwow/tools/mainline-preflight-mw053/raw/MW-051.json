@@ -1,0 +1,124 @@
+{
+  "id": "MW-051",
+  "title": "核对并接入中后期打造机制",
+  "milestone": "M4",
+  "priority": "P2",
+  "sort_order": 41004,
+  "depends_on": [
+    "MW-062",
+    "MW-033",
+    "MW-072",
+    "MW-075",
+    "MW-077"
+  ],
+  "original_task_ids": [
+    63828
+  ],
+  "definition": {
+    "id": "MW-051",
+    "scope": "追ForgeAnyEquipment实际消费链，确认与已有铁匠制造的关系后复用或补齐；不因中文近似直接共用任务计数。",
+    "title": "核对并接入中后期打造机制",
+    "evidence": [
+      {
+        "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收",
+        "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md"
+      },
+      {
+        "kind": "章节原始顺序、目标与导航",
+        "path": "research/config-study/CHAPTER-EXPERIENCE.md"
+      },
+      {
+        "kind": "754项任务与43类条件全量归类",
+        "path": "tools/development-tasks/chapter-task-capabilities.csv"
+      }
+    ],
+    "priority": "P2",
+    "workKind": "capability-increment",
+    "dependsOn": [
+      "MW-062",
+      "MW-033",
+      "MW-072",
+      "MW-075",
+      "MW-077"
+    ],
+    "milestone": "M4",
+    "sortOrder": 41004,
+    "acceptance": [
+      "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+      "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+      "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+      "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+      "有参考机制与产品差异记录；真实打造3次与普通制造/交易的计数关系清楚，至少两配方参数可复用。",
+      "2026-12-13门禁：072先完整收口随机副本/搜索/金币物资税等基础；未实现机制不得交给资源或配表。装备来源核实际持续材料及到账契约，章节所需资产按073就绪项验证；独立挂机基础074不在内容阶段首次开发。",
+      "2026-12-14门禁：075完成商店真实材料/币物供给后再验装备经济链。装备转售的列表、资格/期限/价格、实例归属及钱包交易明确归后继完整装备基础，规划时回查原方法/表并解决服务端缺口，不留资源铺量或章节配表，075通过不代表转售已实现。",
+      "2026-12-14门禁：077完整装备须补齐三槽/制造与一次性图纸、真实三店柜台、锁定分解/强化词条、转售及42属性消费者、ForgeAnyEquipment激活基线与四材限定补给；未实现机制不留资源或配表。原034/051按各自定义独立核收口，旧轮次及已验成果保留。"
+    ],
+    "deliverables": [
+      "能力范围与参考机制、产品差异记录",
+      "配置源表、原资源引用及代表性运行证据"
+    ],
+    "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。",
+    "firstRequired": {
+      "chapter": 41,
+      "position": 4
+    },
+    "initialStatus": "planned",
+    "openQuestions": [
+      "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+    ],
+    "originalTaskIds": [
+      63828
+    ],
+    "planningRevision": "2026-12-03-parallel",
+    "firstRequiredTaskId": 63828
+  },
+  "definition_sha256": "0309926c8e5b333222a13fefff25442c9b2a7f48ae3f805779e3dc830d74f53e",
+  "status": "done",
+  "assignee": null,
+  "progress_notes": "2026-12-18 MW-051 能力增量独立验收通过，2/3轮停止。复用三店成功件数与激活基线，补齐数量、实例编号和合计越界保护。31项静态及隔离核验，110001和110011实造，6011购买到制造、双击、取消、重启和原档恢复通过。第41章未开放，63828自然联验留MW-052及MW-057。",
+  "completion_evidence": [
+    {
+      "kind": "专项结案",
+      "path": "tools/forge-task-verification/README.md"
+    },
+    {
+      "kind": "原版和框架",
+      "path": "tools/forge-task-verification/SOURCE.md"
+    },
+    {
+      "kind": "31项位置与契约",
+      "path": "tools/forge-task-verification/forge-tasks.csv"
+    },
+    {
+      "kind": "制造账本",
+      "path": "tools/forge-task-verification/TRANSACTIONS.md"
+    },
+    {
+      "kind": "激活和恢复",
+      "path": "tools/forge-task-verification/SAVE.md"
+    },
+    {
+      "kind": "专项矩阵",
+      "path": "tools/forge-task-verification/ACCEPTANCE.md"
+    },
+    {
+      "kind": "唯一轮次",
+      "path": "tools/forge-task-verification/ROUNDS.md"
+    },
+    {
+      "kind": "独立签收",
+      "path": "tools/forge-task-verification/REVIEW.md"
+    },
+    {
+      "kind": "原始证据定位",
+      "path": "tools/forge-task-verification/EVIDENCE.md"
+    },
+    {
+      "kind": "自然联验边界",
+      "path": "tools/forge-task-verification/HANDOFF.md"
+    }
+  ],
+  "created_at": "2026-12-03T10:55:03.227Z",
+  "definition_updated_at": "2026-12-14T04:40:53.997Z",
+  "progress_updated_at": "2026-12-18T01:53:30.830Z"
+}

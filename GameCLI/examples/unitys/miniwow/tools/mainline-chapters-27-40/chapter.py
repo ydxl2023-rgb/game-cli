@@ -73,7 +73,12 @@ def compare(chapter, pos, identity):
     shape = t['FinishConditionValues']
     params = [shape.get(f'Param{i}', 0) for i in range(1, 4)]
     assert (int(m['chapter']), int(m['position'])) == (chapter, pos)
-    assert m['description'] == t['TaskDescription'] == e['Description']
+    assert m['description'] == t['TaskDescription']
+    # Keep the original matrix intact and check the approved local area label separately.
+    label = '提升环形山脉探索等级' if identity == 63501 else t['TaskDescription']
+    assert e['Description'] == label
+    if identity == 63501:
+        assert c['Description'] == '776431108' and params == [4, 0, 0] and c['FinishValue'] == 5
     assert json.loads(m['parameters']) == shape
     assert m['condition'] == t['FinishConditionType']['name'] == e['TaskConditionType']
     assert c['SourceConditionType'] == e['SourceConditionType'] == t['FinishConditionType']['value']

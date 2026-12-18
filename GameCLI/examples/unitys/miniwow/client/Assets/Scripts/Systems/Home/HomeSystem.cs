@@ -829,7 +829,7 @@ public sealed partial class HomeSystem : RuntimeSystem
             return;
         }
 
-        if (message.action.operation == TaskPresentation.Tips)
+        if (message.action.operation == TaskPresentation.Tips && !facilityPages.Contains(10022))
         {
             message.accepted = true;
             bool visible = UISystem.GetSingleton().TryGetWidget<UIHome>(out var overlay);

@@ -1,0 +1,121 @@
+{
+  "id": "MW-073",
+  "title": "随机副本资源铺量：地图、怪物和同类型技能表现",
+  "milestone": "M4",
+  "priority": "P0",
+  "sort_order": 7031,
+  "depends_on": [
+    "MW-072"
+  ],
+  "original_task_ids": [],
+  "definition": {
+    "id": "MW-073",
+    "scope": "按072已验证机制和资源契约接入其余同类型地图/怪物/动画材质音效技能表现及重复配置，原223事件对应23Scene/446组/1561怪物配置ID。复用现有原资源和072代表，不把未实现搜索/结算/物资税/效果目标/播放代码留给本资源工单。",
+    "title": "随机副本资源铺量：地图、怪物和同类型技能表现",
+    "evidence": [
+      {
+        "kind": "23场景分组及重复资产门禁",
+        "path": "tools/development-tasks/RANDOM-DUNGEON-RESOURCE-ROLLOUT-PLAN.md"
+      },
+      {
+        "kind": "223事件原映射与规划时已存在消费者/模型配置快照，不是运行签收",
+        "path": "tools/development-tasks/random-dungeon-resource-status.csv"
+      },
+      {
+        "kind": "072基础机制/代表和后续资源边界",
+        "path": "tools/development-tasks/NEXT-RANDOM-DUNGEON-SYSTEM-PLAN.md"
+      }
+    ],
+    "priority": "P0",
+    "workKind": "content-batch",
+    "dependsOn": [
+      "MW-072"
+    ],
+    "milestone": "M4",
+    "sortOrder": 7031,
+    "acceptance": [
+      "按逐事件清单核原ID/地区品质/场景/怪物技能引用、源取得性及依赖、正式Unity资产/GUID与实际消费者；配置ID数不当独立美术数，未查不判源缺失。",
+      "同类型资产正式导入绑定、实际地图/模型身份及动作事件/材质音效/弹道效果运行与清理正确，章节按使用项核就绪；不借其他怪物地图冒名，不重做未变有效资源。",
+      "遇新机制或代码能力退回072，不给072重置轮次或隐藏到章节配表；基础机制、全部资源状态及自然章节可达性分别给结论。"
+    ],
+    "deliverables": [
+      "逐事件/场景/怪物来源、依赖、绑定、运行/缺失及批准差异清单",
+      "正式重复源配置/资源/Assets及meta和独立表现证据索引"
+    ],
+    "initialStatus": "planned",
+    "originalTaskIds": []
+  },
+  "definition_sha256": "add5b1038c7b84dc68903a3131e8fa233d475b9d8ae54be651a74d05fdd6fd9f",
+  "status": "blocked",
+  "assignee": null,
+  "progress_notes": "2026-12-18 MW-073 第3/3轮结束，工单整体 blocked。共用受击音效机制独立复验通过，覆盖41个房间、6种音频、328个隔离用例，40种弹道位移与回收通过。223事件全启用，23 Scene、1561身份装配通过。地区6 206003高屏安全区三路胜，5次暴击入报，交付、奖励、重启收据和全档恢复通过。显式miss有播放分支，本地未另设独立未命中规则。206005与地区7～20仍缺自然实战，部分新房间画面与异常路径未验，未逐声听验。轮次用尽，不追加。",
+  "completion_evidence": [
+    {
+      "kind": "总览与三项结论",
+      "path": "tools/random-dungeon-resource-rollout/README.md"
+    },
+    {
+      "kind": "全量复算",
+      "path": "tools/random-dungeon-resource-rollout/validation.json"
+    },
+    {
+      "kind": "223个事件",
+      "path": "tools/random-dungeon-resource-rollout/events.csv"
+    },
+    {
+      "kind": "运行与经济",
+      "path": "tools/random-dungeon-resource-rollout/ACCEPTANCE.md"
+    },
+    {
+      "kind": "独立整验",
+      "path": "tools/random-dungeon-resource-rollout/REVIEW.md"
+    },
+    {
+      "kind": "唯一轮次",
+      "path": "tools/random-dungeon-resource-rollout/ROUNDS.md"
+    },
+    {
+      "kind": "CLI、原片与恢复",
+      "path": "tools/random-dungeon-resource-rollout/EVIDENCE.md"
+    },
+    {
+      "kind": "恢复条件",
+      "path": "tools/random-dungeon-resource-rollout/BLOCKERS.md"
+    },
+    {
+      "kind": "后续接口",
+      "path": "tools/random-dungeon-resource-rollout/HANDOFF.md"
+    },
+    {
+      "kind": "共用受击音效实现及验收",
+      "path": "tools/random-dungeon-resource-rollout/AUDIO.md"
+    },
+    {
+      "kind": "第3轮独立复验",
+      "path": "tools/random-dungeon-resource-rollout/REVIEW-R3.md"
+    },
+    {
+      "kind": "第三轮冻结",
+      "path": "tools/random-dungeon-resource-rollout/R3.json"
+    },
+    {
+      "kind": "41房间328个用例",
+      "path": "tools/random-dungeon-resource-rollout/audio-cases.csv"
+    },
+    {
+      "kind": "40弹道隔离回收",
+      "path": "tools/random-dungeon-resource-rollout/audio-bullets.csv"
+    },
+    {
+      "kind": "完整恢复",
+      "path": "tools/random-dungeon-resource-rollout/audio-sessions.csv"
+    },
+    {
+      "kind": "原片与时间点",
+      "path": "tools/random-dungeon-resource-rollout/audio-pts.csv"
+    }
+  ],
+  "created_at": "2026-12-13T10:23:10.918Z",
+  "definition_updated_at": "2026-12-13T10:23:10.918Z",
+  "progress_updated_at": "2026-12-18T03:50:10.563Z"
+}

@@ -176,11 +176,31 @@ public sealed class TaskEntity : XEntity
         return TaskClaimResult.Claimed;
     }
 
+    /// <summary>Checks whether this activation earns an unfiltered event in its own ledger.</summary>
+    /// <param name="condition">Committed business event.</param>
+    /// <returns>Whether the counter accepts this event without any parameter filters.</returns>
+    internal bool AcceptsUnfilteredCount(ETaskConditionType condition)
+    {
+        return status == TaskStatus.Active && configuration.TaskConditionType == condition
+            && configuration.TaskConditionShape == ETaskConditionShape.EmptyCondition
+            && configuration.Param1 == 0 && configuration.Param2 == 0 && configuration.Param3 == 0
+            && !(configuration.ConditionItems?.Count > 0);
+    }
+
     /// <summary>Matches the configured parameter shape without guessing unsupported list semantics.</summary>
     /// <param name="observation">Gameplay parameters accompanying the absolute progress.</param>
     /// <returns>Whether the observation targets this definition's condition.</returns>
     private bool Matches(TaskProgressReported observation)
     {
+        if (observation.condition == ETaskConditionType.ManorCheerOthersWinTimes
+            || observation.condition == ETaskConditionType.HeroRecruitmentCount
+            || observation.condition == ETaskConditionType.PVPTimes)
+        {
+            return observation.taskId == configuration.ID && AcceptsUnfilteredCount(observation.condition)
+                && observation.param1 == 0 && observation.param2 == 0 && observation.param3 == 0
+                && observation.itemCounts == null;
+        }
+
         switch (configuration.TaskConditionShape)
         {
             case ETaskConditionShape.ListParamCondition:

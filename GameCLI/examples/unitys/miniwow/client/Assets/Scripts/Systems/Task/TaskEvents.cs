@@ -3,7 +3,7 @@ using Oathx.Core;
 /// <summary>Reports an absolute gameplay observation matched by configured condition parameters.</summary>
 public sealed class TaskProgressReported : IEvent
 {
-    /// <summary>Optional task scope; zero matches every issued task with the same condition parameters.</summary>
+    /// <summary>Required for per-task counters. Zero broadcasts shared observations to matching tasks.</summary>
     public int taskId
     { get; set; }
 

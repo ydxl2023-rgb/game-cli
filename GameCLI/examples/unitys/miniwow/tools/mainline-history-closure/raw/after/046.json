@@ -1,0 +1,96 @@
+{
+  "id": "MW-046",
+  "title": "扩展区域品质副本并接入搜索",
+  "milestone": "M4",
+  "priority": "P2",
+  "sort_order": 21002,
+  "depends_on": [
+    "MW-061",
+    "MW-072"
+  ],
+  "original_task_ids": [
+    62102,
+    62107
+  ],
+  "definition": {
+    "id": "MW-046",
+    "scope": "随机副本增加地区/等级/品质过滤以及稍后62107搜索刷新；按任务顺序分别验证，复用第四章副本能力。",
+    "title": "扩展区域品质副本并接入搜索",
+    "evidence": [
+      {
+        "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收",
+        "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md"
+      },
+      {
+        "kind": "章节原始顺序、目标与导航",
+        "path": "research/config-study/CHAPTER-EXPERIENCE.md"
+      },
+      {
+        "kind": "754项任务与43类条件全量归类",
+        "path": "tools/development-tasks/chapter-task-capabilities.csv"
+      }
+    ],
+    "priority": "P2",
+    "workKind": "capability-increment",
+    "dependsOn": [
+      "MW-061",
+      "MW-072"
+    ],
+    "milestone": "M4",
+    "sortOrder": 21002,
+    "acceptance": [
+      "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+      "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+      "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+      "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+      "不能将普通副本计入指定地区品质；实际搜索提交才累计，重复/取消不扣多次。",
+      "2026-12-13门禁：072先完整收口随机副本/搜索/金币物资税等基础；未实现机制不得交给资源或配表。装备来源核实际持续材料及到账契约，章节所需资产按073就绪项验证；独立挂机基础074不在内容阶段首次开发。"
+    ],
+    "deliverables": [
+      "能力范围与参考机制、产品差异记录",
+      "配置源表、原资源引用及代表性运行证据"
+    ],
+    "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。",
+    "firstRequired": {
+      "chapter": 21,
+      "position": 2
+    },
+    "initialStatus": "planned",
+    "openQuestions": [
+      "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+    ],
+    "originalTaskIds": [
+      62102,
+      62107
+    ],
+    "planningRevision": "2026-12-03-parallel",
+    "firstRequiredTaskId": 62102
+  },
+  "definition_sha256": "f235bf422e342329d045c8ece0d5880224f66d335ec6993ea45a8fc789bde002",
+  "status": "blocked",
+  "assignee": null,
+  "progress_notes": "2026-12-16 MW-046/055 联合 3/3 收尾。区域2定义5～7和202002～202004已接入，原生制作、导表及16场静态资源核查通过。1029手动入口与支付要求62101，60432自然发现和自动时钟保留。实跑202001败场扣1号角、单路交税75，未计指定胜利。未取得62102紫胜后62107真实付费搜索及62302蓝胜，重复、取消、重启和经济未完整验证。未签收，旧单不变。\n2026-12-16 用户追加3轮，MW-046/055共享6/6。R6隔离库存辅助档，区域2探索4级，62101后3次付费发现定义7，202004扣1号角两路真胜，税156与挂机另计。胜后第4次付费，83009从90至86，62102及62107已领。画面冻结，62302蓝胜、重启和完整取消重复验证未齐，仍blocked。\n2026-12-16 第二次追加3轮，共享9/9。R9 62301升至5级，实付一次搜索得区域2定义6，扣号角23→22，202003蓝胜三路，11笔毛860，净650、税210，另计挂机和固定奖励。62302已领。结合R6 62102紫胜及胜后付费搜索，两组实际参数有据。资源不足、取消重复、完整恢复与画面证据未齐，仍blocked。\n2026-12-16 用户再追加1轮，联合10/10。R9 00211 接续实领62608，选择区域3计数仍1，末章完成后完整重启，无新增战斗。沿用R6紫胜后付费搜索、R9蓝胜实据，未重复搜索。资源不足、重复和取消等专项及历史媒体缺证未消除，保留blocked。\n[2026-12-18 历史收尾 R1] R9真实请求重试与隔离内存零券拒绝，无副作用。R10五笔账本不变，072同机制取消复用。原R6紫胜动态冻结，未补拍当前区域取消，整单保留。 见 tools/mainline-history-closure/DELIVERY.md",
+  "completion_evidence": [
+    "tools/mainline-chapters-15-26/DUNGEON.md",
+    "tools/mainline-chapters-15-26/dungeon-assets.json",
+    "tools/mainline-chapters-15-26/ROUNDS.md",
+    "tools/mainline-chapters-15-26/DELIVERY.md",
+    "tools/mainline-chapters-15-26/independent/R6.md",
+    "tools/mainline-chapters-15-26/independent/media-R6.md",
+    "tools/mainline-chapters-15-26/matrix/MW055-R6-20261216-123023-696c3ad5.csv",
+    "tools/mainline-chapters-15-26/independent/R9.md",
+    "tools/mainline-chapters-15-26/independent/media-R9.md",
+    "tools/mainline-chapters-15-26/matrix/MW055-R9-20261216-132127-61c7ec17.csv",
+    "tools/mainline-chapters-15-26/independent/R10.md",
+    "tools/mainline-chapters-15-26/independent/media-R10.md",
+    "tools/mainline-history-closure/DELIVERY.md",
+    "tools/mainline-history-closure/REVIEW.md",
+    "tools/mainline-history-closure/runs.json",
+    "tools/mainline-history-closure/architecture/README.md",
+    "tools/mainline-history-closure/arena/README.md",
+    "tools/mainline-history-closure/search/README.md"
+  ],
+  "created_at": "2026-12-03T10:55:03.227Z",
+  "definition_updated_at": "2026-12-13T10:23:10.918Z",
+  "progress_updated_at": "2026-12-18T09:28:17.822Z"
+}

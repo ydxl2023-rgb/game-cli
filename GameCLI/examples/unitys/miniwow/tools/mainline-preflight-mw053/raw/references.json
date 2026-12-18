@@ -1,0 +1,533 @@
+[
+ {
+  "file": "tools/full-game-gap-audit/CHAPTERS.md",
+  "sha256": "36db83aa1bea411f2a2fc3b9e41b5e15e5703426bd2e51adbba653a8e8ea72f0",
+  "length": 44,
+  "related": [
+   "114 章共 754 位，43 类条件、5 种形状。Task、TaskChapter、TaskGuide 中已存在后续定义，开放链止于第 40 章 63825，40～114 的 NextChapterID 皆为零。按 40 章正常出口，目前可直接连续新增 **0 位**。TaskCollectionEntity.OpenChap",
+   "|末章独立计数待联验|3|助威、招募、竞技场三次各自独立|",
+   "|114-3 64223|本人抢夺获付才写 ManorPlunderResourceTimes，不能以进入或助威替代。|",
+   "|114-4 64224|HomeVillageEntity.ManorPlunder.cs:673 他人领取、胜方为受助方且本人在对应助威名单。ManorTasks.RecordManorTask 只写活跃 ID，1073001 指向世界入口和 Tips，真实邀约与胜负另验。|",
+   "|114-5 64225|RecruitEntity.Dynamic.cs:506 RecordCallTaskProgress 活跃 taskCalls 按操作加一，与历史常规次数分开。核多抽、取消、购买失败和重启。|",
+   "|114-6 64226|ArenaSave.cs:230 结算胜负均加 participation，另按激活 ID 加 activeCounts。HomeVillageEntity.ArenaProgressFor 分流，拒绝重复结算需实测。|"
+  ]
+ },
+ {
+  "file": "tools/full-game-gap-audit/DECISIONS.md",
+  "sha256": "5475302c09fc962b33bda09819067d36657d17016404d065d1e7fea36da0f7b7",
+  "length": 15,
+  "related": [
+   "|63501|[章节表](chapters.csv) 地区参数与原文冲突|保留原文或批准更正文案。建议沿参数执行，待批准再统一文字|影响 056 与地区引导认知|"
+  ]
+ },
+ {
+  "file": "tools/full-game-gap-audit/EVIDENCE.md",
+  "sha256": "bc81a4cfab9d99d4919618e72d1618d5f60b24344b2015c232066f0af418602e",
+  "length": 27,
+  "related": []
+ },
+ {
+  "file": "tools/full-game-gap-audit/future-425.csv",
+  "sha256": "ef221e74b5b67efa2efe7181e6d4ef1e711c1f07669a73ed1c2baa68e3d69902",
+  "length": 426,
+  "related": [
+   "114,4,64224,助威他人获胜3次,ManorCheerOthersWinTimes,\"{\"\"$type\"\":\"\"Zombie.Table.task.EmptyCondition\"\"}\",3,1073001,1073001,末章独立计数待联验,章界关闭|需联验,HomeVillageEntity.ManorPlunder→",
+   "114,5,64225,招募英雄3次,HeroRecruitmentCount,\"{\"\"$type\"\":\"\"Zombie.Table.task.EmptyCondition\"\"}\",3,1000003,1000003,末章独立计数待联验,章界关闭|需联验,RecruitEntity.RecordCallTaskProgress→",
+   "114,6,64226,参与竞技场3次,PVPTimes,\"{\"\"$type\"\":\"\"Zombie.Table.task.EmptyCondition\"\"}\",3,1025003,1025003,末章独立计数待联验,章界关闭|需联验,ArenaSave.activeCounts(胜负均计)→ArenaProgressFor,MW"
+  ]
+ },
+ {
+  "file": "tools/full-game-gap-audit/historical-links.csv",
+  "sha256": "01071ea98000f8b57b36ddb6e6612b47cb5feef41ab9be7f1b08dbbfce022e84",
+  "length": 682,
+  "related": [
+   "MW-053,tools/hero-system/DELIVERY.md,摘要一致",
+   "MW-053,tools/hero-system/acceptance/INDEX.json,存在",
+   "MW-053,tools/hero-system/acceptance/REVIEW.md,摘要一致",
+   "MW-053,tools/hero-system/ROUNDS.md,摘要一致",
+   "MW-053,tools/manor-plunder-cheer/ROUNDS.md,存在",
+   "MW-053,tools/manor-plunder-cheer/DELIVERY.md,存在",
+   "MW-053,tools/manor-plunder-cheer/PROGRESS.md,存在",
+   "MW-053,tools/manor-plunder-cheer/EVIDENCE.md,存在",
+   "MW-053,tools/manor-plunder-cheer/independent/R3.md,存在",
+   "MW-053,tools/manor-plunder-cheer/CONTEST.md,存在"
+  ]
+ },
+ {
+  "file": "tools/full-game-gap-audit/history-check.json",
+  "sha256": "e351e528e18f03635d317433e5043c63e77b0a15a65f67b5f5ec7ac7a3e3823c",
+  "length": 78,
+  "related": []
+ },
+ {
+  "file": "tools/full-game-gap-audit/HISTORY.md",
+  "sha256": "4edbcec4151c3b72dda46369ca96cd8a208d8a77b0851b8f7f82812447953929",
+  "length": 23,
+  "related": [
+   "- MW-054 原三轮后与 078 联合三轮，见 [联合台账](../mainline-chapters-11-14/ROUNDS.md)。自然 47/96 停在 60980 出发未受理，前三段有采样阈值工具失败，不能单凭中断归咎于产品。辅助 96/96，最初四项无独立物品回执。后续 [质量 R5](../quality-01",
+   "- [每日](../quality-01-14/BRANCHES.md) 旧七类依赖须分两层。当前 client/Assets/Scripts/Systems 全查 ObserveDaily，HomeVillageEntity.Daily.cs:135、Dungeon 分部 261、Inn 分部 132、主文件 1016、Bla",
+   "- [056](../mainline-chapters-27-40/DELIVERY.md) 145 项分为辅助历史 78 与实领接续 67，包括预检，非全自然。R2 四片加载页无效。R3B 63825 实收金币 1108466→1118466，R4 九个隔离样本与 R5 三个专项不增交易。63501 原文冲突、055 依赖保",
+   "- [竞技场](../arena-system/README.md) 本地机器人初值 1000 胜 +30 败 −2。[战役](../manor-campaign/DELIVERY.md) 单人队长、空队友席。[助威](../manor-plunder-cheer/DELIVERY.md) 双向本地邀请，无首充门槛，R6 覆盖离"
+  ]
+ },
+ {
+  "file": "tools/full-game-gap-audit/legacy-issues.csv",
+  "sha256": "d6fb5d7c7284ebd9aba869022f233c9f105b1b5b84548aff143ff710e8a562d7",
+  "length": 79,
+  "related": [
+   "MW-050,接入领地祝福与抢夺,done,False,MW-048 MW-060,,R6,本地对手与助威，末章另验,tools/manor-plunder-cheer/DELIVERY.md,\"[\"\"先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。\"\", \"\"所需业务真实成功后才更新任务",
+   "MW-053,接入末章助威及独立次数口径,planned,False,MW-050 MW-059 MW-042,MW-042,领地 R6,本地助威胜负已测，64224至64226独立计数及派发未验,tools/manor-plunder-cheer/DELIVERY.md,\"[\"\"先核对原作消费方法、现有本地实现及目标框架机制，",
+   "MW-054,集成并连续验收第一至十章主线,blocked,False,MW-031 MW-032 MW-033 MW-035 MW-038 MW-041 MW-070 MW-072 MW-076 MW-077,,原R3+联合R3+质量R5,旧12项进度已推进至自然47/96，60980出发未受理，辅助96不替代,tools/m",
+   "MW-056,配置并验收第二十七至四十章内容,blocked,False,MW-055 MW-070 MW-072 MW-076 MW-077,MW-055,R5,145辅助及接续，首开和终点已修，63501文案、055依赖保留,tools/mainline-chapters-27-40/R5.md,\"[\"\"全部任务条件/奖励/",
+   "MW-057,验收全主线能力覆盖与最终章界,planned,False,MW-034 MW-036 MW-037 MW-039 MW-040 MW-042 MW-043 MW-044 MW-045 MW-046 MW-047 MW-048 MW-049 MW-050 MW-051 MW-052 MW-053 MW-070 MW-"
+  ]
+ },
+ {
+  "file": "tools/full-game-gap-audit/proposed-tasks.csv",
+  "sha256": "767e115ad260d20b1d10fed33ecb8a5c09b12edf9230efff97b580192ddfd5a4",
+  "length": 53,
+  "related": [
+   "MW-054,S22,P0,1-10,MW-031 MW-032 MW-033 MW-035 MW-038 MW-041 MW-070 MW-072 MW-076 MW-077,集成并连续验收第一至十章主线 · 旧12项进度已推进至自然47/96，60980出发未受理，辅助96不替代,旧档章界恢复、错误目标取消和全部领完不重发,",
+   "MW-056,S22,P0,27-40,MW-055 MW-070 MW-072 MW-076 MW-077,配置并验收第二十七至四十章内容 · 145辅助及接续，首开和终点已修，63501文案、055依赖保留,旧档章界恢复、错误目标取消和全部领完不重发,\"Task,Guide / task,taskunlock,chapter",
+   "MW-053,S17,P0,114-4至6,MW-050 MW-059 MW-042,接入末章助威及独立次数口径 · 本地助威胜负已测，64224至64226独立计数及派发未验,助威、招募、竞技分别激活，成功与失败、重启和幂等,Manor / manorcardgift,依实时依赖和原轮次，未授权不重跑",
+   "MW-057,S22,P0,114全章,MW-034 MW-036 MW-037 MW-039 MW-040 MW-042 MW-043 MW-044 MW-045 MW-046 MW-047 MW-048 MW-049 MW-050 MW-051 MW-052 MW-053 MW-070 MW-071 MW-072 MW-07",
+   "D-PRE,S22,P0,60980,,前批自然链和冻结差异归因，登记各单缺证,确认旧结果可复用范围、缺少的录像与额度，保留历史失败,history-check.json,超原额度先决定是否授权"
+  ]
+ },
+ {
+  "file": "tools/full-game-gap-audit/README.md",
+  "sha256": "b1b4ae88261ec38e174dc9d2bb08ee6356eb433d4eac3a5e476425856f43a657",
+  "length": 77,
+  "related": [
+   "|15–17|秘境、战役、抢夺助威|秘境基础完整。战役按批准单人，助威用本地邀约，末章独立计数待验|"
+  ]
+ },
+ {
+  "file": "tools/full-game-gap-audit/REVIEW.md",
+  "sha256": "90f9e4568dfbb818d2458ab864133755adbd92df771f4993373c53d5bca153d0",
+  "length": 30,
+  "related": [
+   "- 30 项建筑、15 项塔层、16 项采集、1 项抢夺只验静态契约。64221 地区 20 没有已启用随机战，集结与胜利口径需明确。64224、64225、64226、64227 均非旧累计值直接满足。HomeVillageEntity.ManorPlunder.cs:673 要求目标胜且自己在有效助威队列，ManorTask"
+  ]
+ },
+ {
+  "file": "tools/full-game-gap-audit/ROADMAP.md",
+  "sha256": "d6aa3a6e5b827f70bd5403f0acb95c4a5d9d12ac21fab7f7b4d5bf40b3e1986b",
+  "length": 24,
+  "related": [
+   "3. **解除 MW-052 前置。** MW-054 → 078 → 055 → 056。先诊断 60980 自然出发、图纸报价、遮挡和医院首帧，按 [历史记录](HISTORY.md) 复用 62202 新证据，消除 63501 文案分歧和 6 份文件漂移风险。034、036、037、039、040、042、046 的专项缺",
+   "5. **MW-053 与 MW-057。** 先解 042，分别核 64224～64226 三个活跃计数器。地区 20 的 map_47 和 14 个随机候选完成后，确认 64221 计数，实走 64221～64227、全领、退回、重启。057 还要求全部列明的系统与资源依赖，禁止以 052 结束代签。",
+   "- P1 先完成 D-BASE、D-25 和日常真实接线。先接已存在的塔、竞技场、采集、抢夺、秘境扫荡和助威，80010 随 D-26 藏品。奖励来源、使用、持有、装备属性和账本共享一套事务边界。设置和音频可单独排期，不强制阻塞主线。"
+  ]
+ },
+ {
+  "file": "tools/fixed-battle-expansion/area11-20-500/ACCEPTANCE.md",
+  "sha256": "440ab0efc89fa868a89e8563b53213ed678711c6a9c983099e672d92a86eebdf",
+  "length": 15,
+  "related": []
+ },
+ {
+  "file": "tools/fixed-battle-expansion/area11-20-500/BLOCKERS.md",
+  "sha256": "a6824488f545a159e35ce90785453d6793e92b83d98617f2c003ba5186617d8e",
+  "length": 6,
+  "related": []
+ },
+ {
+  "file": "tools/fixed-battle-expansion/area11-20-500/EVIDENCE.md",
+  "sha256": "c3aa2f49605917f5681ca577f03d7c3183cc37e6edaa739fe412b3fc97ee9d71",
+  "length": 10,
+  "related": []
+ },
+ {
+  "file": "tools/fixed-battle-expansion/area11-20-500/HANDOFF.md",
+  "sha256": "deb2097415ca1e56d7c034c9cb3c45cb60f83be7c454fb6f6baec59a94224c52",
+  "length": 5,
+  "related": [
+   "可进入 MW-052 配表前置核验，正式章节仍只到 40。MW-057 需要真实连续主线与终章验收。先看 [425 行矩阵](MAINLINE-HANDOFF.csv) 和 [分类与依赖](MAINLINE-READINESS.md)。核对区域日数、首通、累计选区、自然战力、探索材料，特别关注 63952 的 111005 和全"
+  ]
+ },
+ {
+  "file": "tools/fixed-battle-expansion/area11-20-500/MAINLINE-HANDOFF.csv",
+  "sha256": "07372a8e4b4bcc09185e3ef5922feb5a75c88ac1c481e2269dfd6a3fc144ab51",
+  "length": 426,
+  "related": [
+   "114,1,64221,在世界之门集结任意副本3次,AssembleAreaQualityRandomBoss,20,0,3,20,60,119050,119050,119001|119002|119003|119004|119005|119006|119007|119008|119009|119010|119011|11901",
+   "114,2,64222,在领地采集3次资源,ManorGatherResourceTimes,-1,0,3,,,,,,,,,,,0,,,0,先核MW-053末章计数与结束规则,1071001,MW-057,49,,64222,,RecordManorGather→RecordManorTask(结算点数),按任务ID记录活跃期间",
+   "114,3,64223,领地抢夺3次资源,ManorPlunderResourceTimes,0,0,3,,,,,,,,,,,0,,,0,先核MW-053末章计数与结束规则,9014001,MW-057,51,,64223,,HomeVillageEntity.ManorPlunder→RecordManorTask(抢夺获奖)",
+   "114,4,64224,助威他人获胜3次,ManorCheerOthersWinTimes,0,0,3,,,,,,,,,,,0,,,0,先核MW-053末章计数与结束规则,1073001,MW-053|MW-057,48,,64224,,HomeVillageEntity.ManorPlunder→RecordManorTask",
+   "114,5,64225,招募英雄3次,HeroRecruitmentCount,0,0,3,,,,,,,,,,,0,,,0,先核MW-053末章计数与结束规则,1000003,MW-053|MW-057|MW-069|MW-070,43,,64225,,RecruitEntity.RecordCallTaskProgress→t",
+   "114,6,64226,参与竞技场3次,PVPTimes,0,0,3,,,,,,,,,,,0,,,0,先核MW-053末章计数与结束规则,1025003,MW-053|MW-057,61,,64226,,ArenaSave.activeCounts(胜负均计)→ArenaProgressFor,MW-053；仅活跃期间入账，重启",
+   "114,7,64227,打造任意装备3次,ForgeAnyEquipment,0,0,3,,,,,,,,,,,0,,,0,先核MW-053末章计数与结束规则,1041001,MW-057|MW-077,33,,64227,,BlacksmithEntity.Forge→ActivateForgeTasks(签发基线) / Rep"
+  ]
+ },
+ {
+  "file": "tools/fixed-battle-expansion/area11-20-500/MAINLINE-READINESS.md",
+  "sha256": "32f70575996be340df275180c53cae5a35608af888c155d77cd0a4aaf1f272b2",
+  "length": 46,
+  "related": [
+   "## MW-052、MW-053 与 MW-057",
+   "- 114 章 7 项单列。64221 要核世界之门的集结文案与实际历史胜次观察口径，64222、64223 要核领地采集与抢夺的结算点。MW-053 涉及 64224～64226，分别核助威获胜、招募按单、竞技场独立参战次数。64227 另核实际打造件数和激活基线。MW-057 仍需连贯进度与终章结束规则证据。"
+  ]
+ },
+ {
+  "file": "tools/fixed-battle-expansion/area11-20-500/QUICK.md",
+  "sha256": "3f9b6a0d0a00d777354f71ed38dc4af66ed8f580091c7730098aacb0fda486c2",
+  "length": 7,
+  "related": []
+ },
+ {
+  "file": "tools/fixed-battle-expansion/area11-20-500/README.md",
+  "sha256": "25eefac9e7ddde5374744d7b1e11b1bb65ed5de3dee7d984abb67bde322dc89f",
+  "length": 20,
+  "related": []
+ },
+ {
+  "file": "tools/fixed-battle-expansion/area11-20-500/REVIEW.md",
+  "sha256": "29ee99e8e38500fa8df3027b9a88ed959114c147dfcd5091a44fc49a934f732f",
+  "length": 37,
+  "related": []
+ },
+ {
+  "file": "tools/fixed-battle-expansion/area11-20-500/ROUNDS.md",
+  "sha256": "db5caa6af422328d3ff99281b6d2086b894a1b2ea2e3d30a13eb6ee546d55bf2",
+  "length": 19,
+  "related": []
+ },
+ {
+  "file": "tools/task-dialogue-guide-foundation/DEFERRED.md",
+  "sha256": "17e9c33cf1444586e32d9e5b210dea6d5a5656b5d710bffa280d441557968415",
+  "length": 28,
+  "related": [
+   "|053|为他人助威并取得胜利|1|"
+  ]
+ },
+ {
+  "file": "tools/task-dialogue-guide-foundation/DELIVERY.md",
+  "sha256": "5d6315571c354dc6e3bcbbf57d0ae48016d3720aecbdf85c9ed5a668c123a40a",
+  "length": 53,
+  "related": [
+   "- 16 个外部条件逐条查 consumers.tsv。MW-036/037 需要礼包、每日任务真实打开。039/040 需要签到、成长试炼领奖。042/053 需要竞技场实际参战及独立计数。043/047 需要圣印塔挑战与扫荡结算。044/045 需要圣印授予、装配和扣料强化。048/049/050/053 需要领地采集、资源"
+  ]
+ },
+ {
+  "file": "tools/task-dialogue-guide-foundation/GUIDE.md",
+  "sha256": "1b852fe1632fbd2333a40c11bcd8c78c2621a2efe1ea42f97cb3fb8f65ae363f",
+  "length": 24,
+  "related": []
+ },
+ {
+  "file": "tools/task-dialogue-guide-foundation/ROUNDS.md",
+  "sha256": "4ee37df2fd42adc71f3041ded1709889382038c5479642a6e91a7a167567d6fb",
+  "length": 50,
+  "related": []
+ },
+ {
+  "file": "tools/task-dialogue-guide-foundation/SAVE.md",
+  "sha256": "be862c134f53b2ec943f3b603a15d577115582320e64a77c9b782f4d76a5f470",
+  "length": 11,
+  "related": []
+ },
+ {
+  "file": "tools/forge-task-verification/ACCEPTANCE.md",
+  "sha256": "e3fda187607c9b9e45cc7acbeb5c186faa1190c54968b78e41f2646947569dd2",
+  "length": 26,
+  "related": []
+ },
+ {
+  "file": "tools/forge-task-verification/EVIDENCE.md",
+  "sha256": "c60d6d5fbe8e649b8855bb8b55479681129ecb0059a05df83cd016710e4fb166",
+  "length": 14,
+  "related": []
+ },
+ {
+  "file": "tools/forge-task-verification/HANDOFF.md",
+  "sha256": "c099f23f8e1141f09632924d91987edf6eb47d240e94619763a8b910fd25ec5a",
+  "length": 15,
+  "related": []
+ },
+ {
+  "file": "tools/forge-task-verification/README.md",
+  "sha256": "48b03e8219999ce40dd7aa087bae37d64e080acdde577626914a6df00cfcd991",
+  "length": 9,
+  "related": []
+ },
+ {
+  "file": "tools/forge-task-verification/REVIEW.md",
+  "sha256": "0ce0b665150a59d437abb5c70fb23eda8b185a53d463fc493ff7806c2887a94c",
+  "length": 41,
+  "related": []
+ },
+ {
+  "file": "tools/forge-task-verification/ROUNDS.md",
+  "sha256": "e33a1c13f94d97ba7b2a8fb71a0b806306346e62746edfe646563f0a8b3ffd81",
+  "length": 7,
+  "related": []
+ },
+ {
+  "file": "tools/forge-task-verification/SAVE.md",
+  "sha256": "566c525b194f4cd30e6b9c38d1c4c39cacbe061d060f7c626ab594d3ae99d162",
+  "length": 9,
+  "related": []
+ },
+ {
+  "file": "tools/mainline-chapters-01-10/DELIVERY.md",
+  "sha256": "c64f8ad8c4587db36ee604bc602f40c6124fb5f85d384d355fcb3a60cb7feeaf",
+  "length": 35,
+  "related": []
+ },
+ {
+  "file": "tools/mainline-chapters-01-10/ROUNDS.md",
+  "sha256": "41498e07fb2c9539133a4dc894f33ab86e291ae27f5f65f28f75a763f45f5aa0",
+  "length": 40,
+  "related": [
+   "- 旧档专项 60972 真实消耗与两店开放通过，60980 为 2/3，4 次真实副本后全员旅店缺餐，55 鱼、成品 0，探索等待超时。最新专项检查点 0125，哈希 8049c991fd7b31ee6f16693715d9becf49c23654752b0d36974ce89a8de9a889。续跑只能作为专项。原 Buil",
+   "结束约 18:48，约 7 分钟。第二轮未通过。[独立功能](independent/r2-functional.md)、[动态](independent/r2-media.md)、[运行索引](results/r2.json)、[12 段原片](results/r2-movies.csv)。首章 6/63，两项自动与四项手领，"
+  ]
+ },
+ {
+  "file": "tools/mainline-chapters-11-14/DELIVERY.md",
+  "sha256": "228acba03803f87d783ec4897021a2c033cae3d2eca0feefbaed1b9c8b172035",
+  "length": 34,
+  "related": [
+   "第 8～10 章剩 5、6、5 项。60980 绿品武器 1/3，76005 余 6 缺 2。末段 0131 第二次集结已扣 83008 一枚至 15。按钮可见，出发时 foremost 为空，accepted 为假，未证明业务处理失败。保留已集结状态，不能再次扣号角。末档 MW078/natural/20261215-0428"
+  ]
+ },
+ {
+  "file": "tools/mainline-chapters-11-14/ROUNDS.md",
+  "sha256": "2adcaf1c4394affca32856d12d99ecf8ac93b2c29f2a6f11f8ee1b9b9a5985e7",
+  "length": 34,
+  "related": [
+   "|natural/042832|368.22|47，60980 集结后出发未受理，停止|"
+  ]
+ },
+ {
+  "file": "tools/quality-01-14/ROUNDS.md",
+  "sha256": "0282d740ff42a0a0d0ad1d4dce470cda7196be3f7dc0df605379fb30698f31c4",
+  "length": 28,
+  "related": []
+ },
+ {
+  "file": "tools/mainline-chapters-15-26/DELIVERY.md",
+  "sha256": "ea0a6cc1f63be25db6300f5745bdf2e424e9a74883c66c81c2e2891309544966",
+  "length": 50,
+  "related": []
+ },
+ {
+  "file": "tools/mainline-chapters-15-26/REPAIRS.md",
+  "sha256": "97254566f438d26e89c16d4752998a976ddcb14792833fba56812186c7d6290b",
+  "length": 42,
+  "related": []
+ },
+ {
+  "file": "tools/mainline-chapters-15-26/ROUNDS.md",
+  "sha256": "de48d26cdfc8c5595293d0ec061e5190fd2f317cbe7a51dc5afce603b1ce2a21",
+  "length": 97,
+  "related": []
+ },
+ {
+  "file": "tools/mainline-chapters-27-40/DELIVERY.md",
+  "sha256": "1aaa8630345c203b1c60a571751c8d1e9d1f92aea2bc9eb2b81b1ba386f4964a",
+  "length": 49,
+  "related": [
+   "矩阵 initialBasis 保留启动前的证据状态，receiptStatus、前后 SHA256 和 reward 是实跑后的独立核算。接续顺序按 tbchaptertask.TaskId 数组。62907 和 63499 均未按数字重新排列。历史章 33 的进行中、待领、全领输入各恢复两次，旧进度不变，补八项仅一次。633"
+  ]
+ },
+ {
+  "file": "tools/mainline-chapters-27-40/ROUNDS.md",
+  "sha256": "e042e19a8c14c4e343d2de1465012d76700e5776839f53c344b318294dcaa082",
+  "length": 47,
+  "related": []
+ },
+ {
+  "file": "tools/arena-system/README.md",
+  "sha256": "9c450295c4fd7affe793141a3f1d46b57316edbcaab65c3c738e5e4c23dbdf09",
+  "length": 57,
+  "related": [
+   "|114-6|64226|80 PVPTimes|激活后新增 3，已发生的 7 次不抵扣|",
+   "14 章 NextChapterID 仍为 0。MW-055 自然接通后，在 MW-042 核 61501 达成与领取、两处解锁弹窗和凭证，再从试炼首行检查榜单、攻防编队、刷新购买和兑换。用两组以上合法参数实战胜负，核余额不足、重复、过期、取消、中断、退出、加载失败、动作倍速、统计和回放。核全进程重启、跨日周结和历史奖、十步引导"
+  ]
+ },
+ {
+  "file": "tools/arena-system/ROUNDS.md",
+  "sha256": "9a96dd3ac09e04b3d4b2446555473950517bf4d025c3c5b5f05b17e705286fbd",
+  "length": 66,
+  "related": []
+ },
+ {
+  "file": "tools/manor-plunder-cheer/DELIVERY.md",
+  "sha256": "1b967828bf9128126380680bc99c92a5b5031a0ac942f4e60d73913bc150a1b7",
+  "length": 84,
+  "related": [
+   "本次只接 MW-050 和 MW-053 的领地助威部分，同步开放至 33-5。没有接入线上服务、外部分享、真人账户、真实付费或末章派发。原始服务端不可得，数据生成与胜负采用本次确认的离线规则。原端微信求援有支付状态分支，本地邀请不要求首充，购买卡片只用现有游戏内钻石。",
+   "**独立终审通过本批范围。** 2026-12-17 已写入并逐单回读 MW-050 done（24 项证据）、MW-053 planned（23 项）、MW-056 planned（36 项）。MW-053 仍保留末章与竞技场联验，MW-056 保留后续整批工作。任务库 78 项无缺失、变更和悬空依赖。摘录见 client/L",
+   "- MW-053 限本地领地助威。复用 R2 胜例，[离线败局](independent/media-manor-R6.md)实测失利不分成，重启结果唯一。64224 未派发，保留第 114 章联验。",
+   "- 自然验证沿用既有证据，未新增无补给新档。R5Main 从 R4Main/00020 直接接续，沿用历史资源与升星辅助，不能证明自然经济。另测助威升级用 2340 木材，支线不合入主线。隔离进程 125 项含平局、保护和容量，使用测试领主池，未在真实界面凑齐 50 人。",
+   "- [争夺规则与数据归属](CONTEST.md)说明领主、工人和资源的独立身份、离线时钟与唯一结算。原协议 ManorCollectRequest、ManorLootRequest 和 ManorHelpJoinRequest 分流在本地事务中完成。助威确认只建立待选择状态。",
+   "- [章节与关卡](CHAPTER.md)、[59 项条件矩阵](conditions.csv)、[月影湖原生资产](lake-assets.json)、[三份旧档各两次恢复](restore/result.txt)分别记录配置、前置、引用和迁移。后续首项 63303。第 114 章 64224 仅验证激活后条件，不算自然通过。",
+   "- 独立分支补齐打飞、插队、召回。助威撤空保留双方战力，防守木材奖励首帧有图。打飞裁切、插队入口越界仍需处理。集结点击处理约 5.87 秒，原片有停画和切页露底，耗时来源未定。实际助威失败、同态钻石奖励、多人保护与满额等仍缺证。历史全局代码与架构问题保留。",
+   "MW-050 in_progress（16 条证据）、MW-053 planned（15 条）、MW-056 planned（28 条）。已核最新进展和独立报告引用。78 项定义无缺失、变更或悬空依赖。见 client/Library/GameCLI/ManorPlunderCheer/task-readback-R4.json",
+   "|历史检查点独立分支|实点本地搜索、置顶、访问、抢夺赢取、守点、失去未入库资源、卡片预估取消及确认、助威胜利与召回、重启防重。|分支不计入主线。打飞插队、刷新边界、长队列、多人保护和满额、极端倍率、平局、助威失败未完整实机验证。|",
+   "|隔离进程|116 项断言，含抢夺任务激活前后、实际助威胜败、三次连续助威胜利和存档重建。|不作为真实 64224 派发、引导或领奖证明。|"
+  ]
+ },
+ {
+  "file": "tools/manor-plunder-cheer/EVIDENCE.md",
+  "sha256": "785ac13764a61bf81fc4007792f286e8e058caefb94c8bfa115c2eefa50a3773",
+  "length": 38,
+  "related": []
+ },
+ {
+  "file": "tools/manor-plunder-cheer/ROUNDS.md",
+  "sha256": "7ee1d90a6651a5019dbc530f4af8c95791b61d8e58b773cc7636c801b431523e",
+  "length": 112,
+  "related": [
+   "# 抢夺与助威共同验收台账",
+   "|Continuous/Plunder-DevCheer/20261217-060533-92954584|同正式构建。取消前后哈希 912f09d7，一名助威工人支援 39 对 26，重启后 39 赢得 83056×12，再次完整重启。没有派发 64224。|",
+   "[冻结清单](candidates/R1.json) SHA256 5c1e48664881d20e2224b2e2a26b0ccbb3808b369d1c17c53e16f9dc91445dc3。独占 Unity，外部观察器 PlunderB1New。执行顺序为多尺寸、抢夺分支和主线。主线沿用同一父链的 MainCheck/0",
+   "- 取消即时 Power 指令，预估后只在正式派工扣除使用卡。单独购买仍按一次一张扣钻。展示从实际队伍求工人原力，助威和卡率分列，合计才计疲劳。保护标签用助威人数门槛。",
+   "- chapter.py --verify 只读核表。辅助主线先真实消耗祝福材料到 29，预留最后一级给原引导。追加回切实点、改阵买卡与撤销、本地防守和弱方助威检查。",
+   "[第二轮独立结论](independent/R2.md)未通过。分组见[列表与战力卡](independent/media-list-cards-R2.md)、[防守和助威](independent/media-defense-cheer-R2.md)、[章节及祝福](independent/media-chapter-R2.m",
+   "|R3Support/20261217-070132-70ea99ba|107.7 s|五次受邀，含攻守两向，选择一人后受助方均领先，五次队列召回后无助威工人占用，最后无可用新邀请，重启精确恢复。无实机助威败局。|",
+   "[列表及队列原案审片](independent/media-list-queue-R3.md)和[助威与防守审片](independent/media-aid-defense-R3.md)均保留原片 PTS。取消最后一名助威工人时，总战力与受助方已有兵力显示不同。原 UIManorResWorkerView.OnWorkerCh",
+   "- 对照原 UIManorResWorkerView.OnWorkerChanged 和 OnHalfSecond，助威空选保留 Detail 从争夺点读取的两侧力量。仅本人防守时单独写入本侧预估。参考 VMShopProductCell 和目标 MetadataSyncFactory 的 SyncSprite.Sync，VMM",
+   "- Queue 57.32 秒，实点购买打飞、驱离、插队和召回。Support 81.48 秒，四次空选对比后派出、撤回并重载。没有实际助威败局。Defense 93.79 秒，受邀增援后守住点 25，83031 × 10，损耗与补足均为零，重载核对。以上三条独立分支均恢复，不合入任务链。"
+  ]
+ },
+ {
+  "file": "tools/recruit/ACCEPTANCE.md",
+  "sha256": "e1a16f500f7186491050f559f26cad239fdd58b3b2842c5c7c0d82373a77bd3d",
+  "length": 45,
+  "related": []
+ },
+ {
+  "file": "tools/recruit/README.md",
+  "sha256": "08fffed29b90978190e393f43407e81b42e896338675f5ba85acb1751b850a39",
+  "length": 56,
+  "related": []
+ },
+ {
+  "file": "tools/daily-tasks/DELIVERY.md",
+  "sha256": "a77494706ef84b792be162ce4a44e9d78209ff0a8028d389519efe86bd3d9f2b",
+  "length": 48,
+  "related": []
+ },
+ {
+  "file": "tools/daily-tasks/EVIDENCE.csv",
+  "sha256": "28b5dbda55a1deaee421ae56c2fca675d5c860f43b8a1e91636c9c5daa57b78c",
+  "length": 204,
+  "related": []
+ },
+ {
+  "file": "tools/daily-tasks/ROUNDS.md",
+  "sha256": "c812d4f87302ec40dc79099b5f375c5ebec48d438d66ab69a9f40a754e449065",
+  "length": 28,
+  "related": []
+ },
+ {
+  "file": "tools/hero-resource-rollout/ACCEPTANCE.md",
+  "sha256": "635747b212b789b948c2a7c2b875033ff06e20fc2e21c48c8140bbae5c9913f0",
+  "length": 12,
+  "related": []
+ },
+ {
+  "file": "tools/hero-resource-rollout/BLOCKERS.md",
+  "sha256": "975b08074a02d367d3d548932e5f2ce78fd121be4fd1355e5e0facbfc08f21d0",
+  "length": 7,
+  "related": []
+ },
+ {
+  "file": "tools/hero-resource-rollout/EVIDENCE.md",
+  "sha256": "77a788274c487b26dcccfb02579f88b2612347161fe70126f7ab63a5e6108c92",
+  "length": 18,
+  "related": []
+ },
+ {
+  "file": "tools/hero-resource-rollout/HANDOFF.md",
+  "sha256": "15353baa824059e3a03360cb0ad555d0e7ac97ddb4f7838f7bcca3abf73c1e22",
+  "length": 7,
+  "related": []
+ },
+ {
+  "file": "tools/hero-resource-rollout/README.md",
+  "sha256": "4932763faf40fd73403473a403de48ad94e63ba6a82b6bb1f92efff699183c4c",
+  "length": 31,
+  "related": []
+ },
+ {
+  "file": "tools/hero-resource-rollout/REVIEW.md",
+  "sha256": "06dbf0f956cae7526aa9dab8ebddc833db90311798276165492a69625e83b75a",
+  "length": 44,
+  "related": []
+ },
+ {
+  "file": "tools/hero-resource-rollout/ROUNDS.md",
+  "sha256": "5d9aad5883c0e5d512e3de9c859e4184cef4a9f07959c1c7880e484ab0a2638b",
+  "length": 12,
+  "related": []
+ },
+ {
+  "file": "tools/random-dungeon-resource-rollout/ACCEPTANCE.md",
+  "sha256": "3c956530e0bad796b6e9bc1bfcde85155a3659fc5253b9c6c786d071a70472ea",
+  "length": 28,
+  "related": []
+ },
+ {
+  "file": "tools/random-dungeon-resource-rollout/BLOCKERS.md",
+  "sha256": "3b58ec461b1f715186515aded05d7ed2eda9eb4d5b181eeb4de0f1547565d229",
+  "length": 17,
+  "related": []
+ },
+ {
+  "file": "tools/random-dungeon-resource-rollout/EVIDENCE.md",
+  "sha256": "89ed18e9548c775b33851640aaa55b39903793acdf89679b7576a006bf2104e3",
+  "length": 19,
+  "related": []
+ },
+ {
+  "file": "tools/random-dungeon-resource-rollout/HANDOFF.md",
+  "sha256": "8210723e68e6444b0783f0930ed306771df04532d44db2a1170a96b4beae71f6",
+  "length": 7,
+  "related": []
+ },
+ {
+  "file": "tools/random-dungeon-resource-rollout/README.md",
+  "sha256": "30176ead1f457cc8e1b2b2184f29c845efcf5c0a8ceb9108317ab91a22a02c30",
+  "length": 33,
+  "related": []
+ },
+ {
+  "file": "tools/random-dungeon-resource-rollout/REVIEW.md",
+  "sha256": "650c8273134330e9a010d4d333304a4dff84c05ee175efcf69d6bb660fcf9c0e",
+  "length": 27,
+  "related": []
+ },
+ {
+  "file": "tools/random-dungeon-resource-rollout/ROUNDS.md",
+  "sha256": "7f235a635dd2f3f5ae7f89ca2a3429ea72b88357cb2868419480f981114ccd0f",
+  "length": 15,
+  "related": []
+ },
+ {
+  "file": "tools/development-tasks/chapter-task-capabilities.csv",
+  "sha256": "005c136f62b738f9398cd28fb13cee7df4f638ed7a622c7bab7510ce18266a12",
+  "length": 755,
+  "related": [
+   "8,1,60980,让3名英雄装备绿品武器,HeroEquipmentLevel,\"{\"\"$type\"\":\"\"Zombie.Table.task.ThreeParamCondition\"\",\"\"Param1\"\":1,\"\"Param2\"\":1,\"\"Param3\"\":1}\",3,1041001,\"[{\"\"$type\"\":\"\"Zomb",
+   "27,2,62702,去领地采集1次资源,ManorHasGatheredResource,\"{\"\"$type\"\":\"\"Zombie.Table.task.EmptyCondition\"\"}\",1,1058001,\"[{\"\"$type\"\":\"\"Zombie.Table.item.IdValue\"\",\"\"Id\"\":81001,\"\"",
+   "28,9,62809,在领地采集1次资源,ManorGatherResourceTimes,\"{\"\"$type\"\":\"\"Zombie.Table.task.TwoParamCondition\"\",\"\"Param1\"\":-1,\"\"Param2\"\":0}\",1,1071001,\"[{\"\"$type\"\":\"\"Zombie.Table.",
+   "28,10,62810,探索领地秘境难度1第1层,MysticRealmCompleteStage,\"{\"\"$type\"\":\"\"Zombie.Table.task.OneParamCondition\"\",\"\"Param1\"\":1}\",1,1059001,\"[{\"\"$type\"\":\"\"Zombie.Table.item.IdVal",
+   "28,11,62811,挑战领地战役关卡1,CampaignCompleteStage,\"{\"\"$type\"\":\"\"Zombie.Table.task.OneParamCondition\"\",\"\"Param1\"\":1}\",1,1060001,\"[{\"\"$type\"\":\"\"Zombie.Table.item.IdValue\"\",\"",
+   "33,2,63302,在领地升级30次祝福,UpBlessTotalTimes,\"{\"\"$type\"\":\"\"Zombie.Table.task.EmptyCondition\"\"}\",30,1061001,\"[{\"\"$type\"\":\"\"Zombie.Table.item.IdValue\"\",\"\"Id\"\":70001,\"\"Num\"\"",
+   "33,3,63011,在领地采集1次资源,ManorGatherResourceTimes,\"{\"\"$type\"\":\"\"Zombie.Table.task.TwoParamCondition\"\",\"\"Param1\"\":-1,\"\"Param2\"\":0}\",1,1071001,\"[{\"\"$type\"\":\"\"Zombie.Table.",
+   "33,5,62908,领地抢夺1次资源,ManorPlunderResourceTimes,\"{\"\"$type\"\":\"\"Zombie.Table.task.EmptyCondition\"\"}\",1,9014001,\"[{\"\"$type\"\":\"\"Zombie.Table.item.IdValue\"\",\"\"Id\"\":70001,\"\"",
+   "33,12,62907,在领地采集1次资源,ManorGatherResourceTimes,\"{\"\"$type\"\":\"\"Zombie.Table.task.TwoParamCondition\"\",\"\"Param1\"\":-1,\"\"Param2\"\":0}\",1,1071001,\"[{\"\"$type\"\":\"\"Zombie.Table",
+   "35,1,63501,提升幽暗沼泽探索等级,AreaExploreLevelTo,\"{\"\"$type\"\":\"\"Zombie.Table.task.OneParamCondition\"\",\"\"Param1\"\":4}\",5,1039001,\"[{\"\"$type\"\":\"\"Zombie.Table.item.IdValue\"\",\"\"Id"
+  ]
+ },
+ {
+  "file": "tools/development-tasks/README.md",
+  "sha256": "211f9b86a117b05b348ee6aa4ba46f8cbe6099c54c576b63f52bcde82e23fdd2",
+  "length": 136,
+  "related": []
+ }
+]

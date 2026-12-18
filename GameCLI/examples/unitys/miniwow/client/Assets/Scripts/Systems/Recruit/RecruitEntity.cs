@@ -411,19 +411,7 @@ public sealed partial class RecruitEntity : XEntity
         else
             AddCallHero(next.recruit, heroId, transactionId);
 
-        foreach (var task in tasks.GetTasks())
-        {
-            if (task.status != TaskStatus.Active
-                || task.configuration.TaskConditionType != ETaskConditionType.HeroRecruitmentCount)
-                continue;
-
-            int id = task.configuration.ID;
-            if (!next.taskCalls.TryGetValue(id, out long calls))
-                calls = task.progress;
-
-            next.taskCalls[id] = checked(calls + 1);
-        }
-
+        RecordCallTaskProgress(next, tasks);
         next.recruit.regularCount++;
         next.ObserveGrowthTrial(Config.ETaskConditionType.TotalHeroRecruitmentCount);
         next.ObserveDaily(Config.ETaskConditionType.HeroRecruitmentCount);

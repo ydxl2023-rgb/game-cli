@@ -1,0 +1,142 @@
+using System;
+using System.IO;
+using System.Linq;
+using Newtonsoft.Json.Linq;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.UI;
+
+/// <summary>Exercises the interrupted arena playback in a disposable editor project.</summary>
+public static class ArenaRecoveryProbe
+{
+    /// <summary>Next live control in the replay.</summary>
+    private static int step;
+
+    /// <summary>Monotonic clock of the last action.</summary>
+    private static double last;
+
+    /// <summary>Active process role.</summary>
+    private static string mode;
+
+    /// <summary>Verify isolation before allowing a single import of an unedited checkpoint.</summary>
+    public static void Start()
+    {
+        if (!Application.isBatchMode || Application.companyName != "ArenaRecovery_20261218_1654"
+            || Application.productName != "IsolatedTest")
+            throw new InvalidOperationException("Unexpected profile.");
+
+        mode = File.ReadAllText("role.txt").Trim();
+        if (mode == "interrupt" && !PlayerPrefs.HasKey("home.homeentity.village"))
+        {
+            var source = JObject.Parse(File.ReadAllText("submitted.json"));
+            foreach (var item in source.Properties())
+            {
+                if (item.Value.Type == JTokenType.Integer)
+                    PlayerPrefs.SetInt(item.Name, (int)item.Value);
+                else
+                    PlayerPrefs.SetString(item.Name, (string)item.Value);
+            }
+
+            PlayerPrefs.Save();
+        }
+
+        Save("before");
+        EditorSceneManager.OpenScene("Assets/Scenes/App.unity");
+        EditorApplication.EnterPlaymode();
+    }
+
+    /// <summary>Attach only to the isolated batch run after reload.</summary>
+    [InitializeOnLoadMethod]
+    private static void Attach()
+    {
+        if (Application.isBatchMode && File.Exists("role.txt"))
+            EditorApplication.playModeStateChanged += OnMode;
+    }
+
+    /// <summary>Observe the real player loop.</summary>
+    /// <param name="state">Mode transition.</param>
+    private static void OnMode(PlayModeStateChange state)
+    {
+        if (state != PlayModeStateChange.EnteredPlayMode)
+            return;
+
+        mode = File.ReadAllText("role.txt").Trim();
+        last = EditorApplication.timeSinceStartup;
+        EditorApplication.update += Tick;
+        Trace("entered");
+    }
+
+    /// <summary>Capture the real typed values.</summary>
+    /// <param name="key">Observation point.</param>
+    private static void Save(string key)
+    {
+        File.WriteAllText(mode + "-" + key + ".json", MiniwowChapterProbe.CapturePreferences());
+        Trace(key);
+    }
+
+    /// <summary>Record real process and frame data.</summary>
+    /// <param name="key">Transition.</param>
+    private static void Trace(string key)
+    {
+        var id = System.Diagnostics.Process.GetCurrentProcess().Id;
+        File.AppendAllText("events.txt", $"{DateTime.UtcNow:O} {id} {mode} {Time.frameCount} {key}\n");
+    }
+
+    /// <summary>Click only exposed controls via the existing raycast probe.</summary>
+    private static void Tick()
+    {
+        double now = EditorApplication.timeSinceStartup;
+        if (now - last < 0.5)
+            return;
+
+        var buttons = UnityEngine.Object.FindObjectsOfType<Button>().Select(item => item.name).ToArray();
+        if (now - last > 80)
+        {
+            Trace("timeout " + string.Join(",", buttons));
+            EditorApplication.Exit(2);
+
+            return;
+        }
+
+        if (step == 1 && mode == "verify" && buttons.Contains("TaskChapterPlate") && now - last > 6)
+        {
+            Trace(string.Join(",", buttons));
+            Save("home");
+            EditorApplication.Exit(0);
+
+            return;
+        }
+
+        if (step == 1 && mode == "interrupt" && buttons.Contains("Skip") && now - last > 5)
+        {
+            Trace(string.Join(",", buttons));
+            Save("battle");
+            EditorApplication.update -= Tick;
+
+            return;
+        }
+
+        if (step == 5)
+        {
+            Save("home");
+            EditorApplication.Exit(0);
+
+            return;
+        }
+
+        string target = new[] { "EnterClick", "Skip", "ResultExit", "HistoryExit", "RankExit" }[step];
+        if (step == 1 && mode != "resume")
+            return;
+
+        if (!buttons.Contains(target) || !MiniwowChapterProbe.ClickButton(target))
+            return;
+
+        Trace(target);
+        if (step == 1)
+            Save("reopened");
+
+        step++;
+        last = now;
+    }
+}

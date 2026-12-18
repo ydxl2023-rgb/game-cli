@@ -15,6 +15,9 @@ public sealed class HospitalSystem : RuntimeSystem
     /// <summary>Task guide owning the current hospital walk until arrival or cancellation.</summary>
     private TaskPresentationAction navigation;
 
+    /// <summary>Recipe snapshot owning the sprite callbacks before UISystem takes over opening.</summary>
+    private BuildingService[] openingRecipes;
+
     /// <summary>Owned treatment clock, stopped with this system.</summary>
     private Coroutine treatment;
 
@@ -106,6 +109,7 @@ public sealed class HospitalSystem : RuntimeSystem
     /// <summary>Releases treatment and presentation when this system or its Home session closes.</summary>
     private void UninstallHospital()
     {
+        openingRecipes = null;
         incomeFlight = null;
         if (navigation != null)
         {
@@ -177,6 +181,7 @@ public sealed class HospitalSystem : RuntimeSystem
         if (!ReferenceEquals(navigation, message.action))
             return;
 
+        openingRecipes = null;
         navigation = null;
         XPluginUtility.FireEvent(new HomeResidentNavigationCancelled { action = message.action });
     }
@@ -451,9 +456,42 @@ public sealed class HospitalSystem : RuntimeSystem
 
         var ui = UISystem.GetSingleton();
         if (ui.TryGetWidget<UIHospital>(out var hospital))
+        {
             OnHospitalOpened(hospital);
-        else
+
+            return;
+        }
+
+        var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        if (!home)
+            return;
+
+        var entity = XEntityManager.GetSingleton().QueryEntity<HospitalEntity>();
+        if (!entity)
+            return;
+
+        var recipes = entity.CaptureServices(home.village);
+        openingRecipes = recipes;
+
+        UIHospital.Prepare(recipes, OnPrepared);
+
+        /// <summary>Ignores completed sprite requests from a cancelled walk or an earlier session.</summary>
+        /// <param name="loaded">Whether all recipe icons reached the shared cache.</param>
+        void OnPrepared(bool loaded)
+        {
+            if (!ReferenceEquals(openingRecipes, recipes))
+                return;
+
+            openingRecipes = null;
+            if (!loaded || !IsActive())
+            {
+                CompleteNavigation(false);
+
+                return;
+            }
+
             ui.OpenWidget<UIHospital>(OnHospitalOpened);
+        }
     }
 
     /// <summary>Initializes the production page from actual village data.</summary>
@@ -573,6 +611,8 @@ public sealed class HospitalSystem : RuntimeSystem
     /// <param name="message">Return intention.</param>
     private void OnHospitalClose(ReqHospitalClose message)
     {
+        openingRecipes = null;
+
         System.Type[] widgets = new System.Type[]
         {
             typeof(UIHospital),

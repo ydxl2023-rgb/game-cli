@@ -1,0 +1,110 @@
+{
+  "id": "MW-043",
+  "title": "接入圣印塔逐层挑战",
+  "milestone": "M4",
+  "priority": "P2",
+  "sort_order": 15004,
+  "depends_on": [
+    "MW-060"
+  ],
+  "original_task_ids": [
+    61507
+  ],
+  "definition": {
+    "id": "MW-043",
+    "scope": "塔层、解锁、真实战斗、首通和重复奖励；层数/阵容/奖励配置化，复用战斗引擎。 含 MW-076 联验。ClearDesignatedDungeonChapter 按指定关卡的通关收据确认，接试炼入口、挑战、选人及出战。",
+    "title": "接入圣印塔逐层挑战",
+    "evidence": [
+      {
+        "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收",
+        "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md"
+      },
+      {
+        "kind": "章节原始顺序、目标与导航",
+        "path": "research/config-study/CHAPTER-EXPERIENCE.md"
+      },
+      {
+        "kind": "754项任务与43类条件全量归类",
+        "path": "tools/development-tasks/chapter-task-capabilities.csv"
+      },
+      {
+        "kind": "MW-076 外部消费者、原目标和后续联验要求，不代表已经通过",
+        "path": "tools/task-dialogue-guide-foundation/DEFERRED.md"
+      }
+    ],
+    "priority": "P2",
+    "workKind": "capability-increment",
+    "dependsOn": [
+      "MW-060"
+    ],
+    "milestone": "M4",
+    "sortOrder": 15004,
+    "acceptance": [
+      "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+      "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+      "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+      "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+      "至少两个塔层切换无需塔层专用代码；奖励/通关收据和退出恢复正确。",
+      "MW-076 必验。ClearDesignatedDungeonChapter 按指定关卡的通关收据确认，接试炼入口、挑战、选人及出战。 用真实存档和页面实点验证前往、成功、拒绝或取消、防重和完整重启，保留业务收据、原片与恢复证据。不得以事件声明或配表代替。"
+    ],
+    "deliverables": [
+      "能力范围与参考机制、产品差异记录",
+      "配置源表、原资源引用及代表性运行证据"
+    ],
+    "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。",
+    "firstRequired": {
+      "chapter": 15,
+      "position": 4
+    },
+    "initialStatus": "planned",
+    "openQuestions": [
+      "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+    ],
+    "originalTaskIds": [
+      61507
+    ],
+    "planningRevision": "2026-12-03-parallel",
+    "firstRequiredTaskId": 61507
+  },
+  "definition_sha256": "fbb2a450537717174f2df798e5900c52b829b3f525efe86e84ad74206d5c80f3",
+  "status": "done",
+  "assignee": null,
+  "progress_notes": "2026-12-16 圣印塔同批开发。已核原表与方法，已批准本地掉落、钥匙与冻结战报规则。共享验收尚未开始。tools/tower-system/\n2026-12-16 第15章 61506、61507 及 102001 已接，Unity 实战首层和第二层真实获胜，败局免费重试与重启续播通过，首通与任务固定 10102 分账。1410 层正式表，7050 条守军。 MW-043/047 合并验收 R1 集中修复，R2 独立账本、媒体 A/B 通过，共用 2/3 轮，停止。双镜像精确恢复。全量检查历史 3 错误、架构 9 条件分支另列。未签其他工单。",
+  "completion_evidence": [
+    {
+      "kind": "圣印塔同批交付",
+      "path": "tools/tower-system/README.md"
+    },
+    {
+      "kind": "圣印塔同批交付",
+      "path": "tools/tower-system/ROUNDS.md"
+    },
+    {
+      "kind": "圣印塔同批交付",
+      "path": "tools/tower-system/independent/R1.md"
+    },
+    {
+      "kind": "圣印塔同批交付",
+      "path": "tools/tower-system/independent/R2.md"
+    },
+    {
+      "kind": "圣印塔同批交付",
+      "path": "tools/tower-system/candidates/R2.json"
+    },
+    {
+      "kind": "圣印塔同批交付",
+      "path": "tools/tower-system/config/PROVIDER.md"
+    },
+    {
+      "kind": "圣印塔同批交付",
+      "path": "tools/tower-system/chapter/tasks.csv"
+    },
+    {
+      "kind": "圣印塔同批交付",
+      "path": "tools/tower-system/isolated/results.json"
+    }
+  ],
+  "created_at": "2026-12-03T10:55:03.227Z",
+  "definition_updated_at": "2026-12-14T09:18:38.938Z",
+  "progress_updated_at": "2026-12-16T10:06:38.806Z"
+}

@@ -1,0 +1,126 @@
+{
+  "id": "MW-053",
+  "title": "接入末章助威及独立次数口径",
+  "milestone": "M4",
+  "priority": "P2",
+  "sort_order": 114004,
+  "depends_on": [
+    "MW-050",
+    "MW-059",
+    "MW-042"
+  ],
+  "original_task_ids": [
+    64224,
+    64225,
+    64226
+  ],
+  "definition": {
+    "id": "MW-053",
+    "scope": "依第114章顺序接入助威胜利，再核对HeroRecruitmentCount/PVPTimes与累计条件的区别；末章是否循环须另核证据。 含 MW-076 联验。ManorCheerOthersWinTimes 和 PVPTimes 使用实际助威胜利及独立参战口径，联验末章引导，不回填历史累计。",
+    "title": "接入末章助威及独立次数口径",
+    "evidence": [
+      {
+        "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收",
+        "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md"
+      },
+      {
+        "kind": "章节原始顺序、目标与导航",
+        "path": "research/config-study/CHAPTER-EXPERIENCE.md"
+      },
+      {
+        "kind": "754项任务与43类条件全量归类",
+        "path": "tools/development-tasks/chapter-task-capabilities.csv"
+      },
+      {
+        "kind": "MW-076 外部消费者、原目标和后续联验要求，不代表已经通过",
+        "path": "tools/task-dialogue-guide-foundation/DEFERRED.md"
+      }
+    ],
+    "priority": "P2",
+    "workKind": "capability-increment",
+    "dependsOn": [
+      "MW-050",
+      "MW-059",
+      "MW-042"
+    ],
+    "milestone": "M4",
+    "sortOrder": 114004,
+    "acceptance": [
+      "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+      "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+      "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+      "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+      "真实助威结果驱动计数；招募/竞技场的任务基线明确，不能用历史累计直接完成，退出重复无漂移。",
+      "MW-076 必验。ManorCheerOthersWinTimes 和 PVPTimes 使用实际助威胜利及独立参战口径，联验末章引导，不回填历史累计。 用真实存档和页面实点验证前往、成功、拒绝或取消、防重和完整重启，保留业务收据、原片与恢复证据。不得以事件声明或配表代替。"
+    ],
+    "deliverables": [
+      "能力范围与参考机制、产品差异记录",
+      "配置源表、原资源引用及代表性运行证据"
+    ],
+    "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。",
+    "firstRequired": {
+      "chapter": 114,
+      "position": 4
+    },
+    "initialStatus": "planned",
+    "openQuestions": [
+      "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+    ],
+    "originalTaskIds": [
+      64224,
+      64225,
+      64226
+    ],
+    "planningRevision": "2026-12-03-parallel",
+    "firstRequiredTaskId": 64224
+  },
+  "definition_sha256": "1837c4eb727447f48c164de78841fd71a5155e6942ba86c5dc2168cb5a67950f",
+  "status": "blocked",
+  "assignee": null,
+  "progress_notes": "仅完成 64225 招募子项。激活后实际招募 0→3，与累计 3→6 独立。64224 助威、64226 竞技场及末章流程未签收。\n2026-12-16 MW-042 竞技场部分已接 VillageTaskObservations，126 条件按生涯 1/4/7，80 条件按激活起另计 3。隔离断言通过。64226 仍待真实章节激活后联验，不关闭本单。\n2026-12-17 仅追加领地助威。与 MW-050 共同 3/3，按批准离线双向本地邀请实测受助领主胜利、玩家不分成、取消和在途重启、五次派遣召回。隔离进程有实际胜败和三胜累计，未实机验证助威败局。助威空选总力显示有缺陷。未派发 114 章或签收 64224，保留招募、竞技场和末章联验边界。\n2026-12-17 用户追加专项 R4，与 050 共享 3+1 已满。四次空选保留原有双方战力，实际派出、召回和重载已核。未得真实助威败局，多人保护、满额仍缺完整实机证据。仅登记本地领地助威。末章未开放，保留待联验。\n2026-12-17 追加收尾 R5、R6，领地助威范围通过。双向本地邀请，R2 胜例及 R6LossMain 实际离线败局。领主 67 守点 78 失利，领主 93 获松果 26，玩家无分成、不增次数，工人释放，重启无重复。隔离事务 125 项含平局、5人保护及50人上限。64224 未派发，第114章未开放，保留末章待联验。\n[2026-12-18 D-PRE + MW-053] 三项按激活任务键和空参核验，拒绝广播和错参。生产程序集测 0 至封顶及恢复。三业务分别验，未发末章。等待 042 及 114 章正式联验。受助39胜、重复英雄转片及61502胜场均已实点和重启。 见 tools/mainline-preflight-mw053/DELIVERY.md",
+  "completion_evidence": [
+    {
+      "path": "tools/hero-system/DELIVERY.md",
+      "sha256": "3b42624c6533fcaf88264b5618bf0297bc3cdb347282213cf66cf9dc79dc60a3"
+    },
+    {
+      "path": "tools/hero-system/acceptance/INDEX.json",
+      "sha256": "08192c9b1ef913792582c8da2d3f7a83305f3504ef8964549c39b4ae30369d9a"
+    },
+    {
+      "path": "tools/hero-system/acceptance/REVIEW.md",
+      "sha256": "9144c3971b5b2b03e2dd21a28d7ac9814df48939b045f8d9db04b65908004718"
+    },
+    {
+      "path": "tools/hero-system/ROUNDS.md",
+      "sha256": "f6221372ef91ec75f8bd4bd92732ead36d7f03b9f9e05e83b04c3b88deea172a"
+    },
+    "tools/manor-plunder-cheer/ROUNDS.md",
+    "tools/manor-plunder-cheer/DELIVERY.md",
+    "tools/manor-plunder-cheer/PROGRESS.md",
+    "tools/manor-plunder-cheer/EVIDENCE.md",
+    "tools/manor-plunder-cheer/independent/R3.md",
+    "tools/manor-plunder-cheer/CONTEST.md",
+    "tools/manor-plunder-cheer/UI.md",
+    "tools/manor-plunder-cheer/isolated/result.txt",
+    "tools/manor-plunder-cheer/independent/media-manor-R4.md",
+    "tools/manor-plunder-cheer/independent/media-main-R4.md",
+    "tools/manor-plunder-cheer/independent/R4.md",
+    "tools/manor-plunder-cheer/independent/R5.md",
+    "tools/manor-plunder-cheer/independent/media-manor-R5.md",
+    "tools/manor-plunder-cheer/independent/media-main-f-R5.md",
+    "tools/manor-plunder-cheer/independent/media-main-h-R5.md",
+    "tools/manor-plunder-cheer/independent/media-manor-R6.md",
+    "tools/manor-plunder-cheer/independent/media-main-R6.md",
+    "tools/manor-plunder-cheer/isolated/result-r5.txt",
+    "tools/manor-plunder-cheer/independent/R6.md",
+    "tools/mainline-preflight-mw053/DELIVERY.md",
+    "tools/mainline-preflight-mw053/REVIEW.md",
+    "tools/mainline-preflight-mw053/validation.json",
+    "tools/mainline-preflight-mw053/BLOCKERS.md",
+    "tools/mainline-preflight-mw053/HANDOFF.md"
+  ],
+  "created_at": "2026-12-03T10:55:03.227Z",
+  "definition_updated_at": "2026-12-14T09:18:38.938Z",
+  "progress_updated_at": "2026-12-18T08:45:25.729Z"
+}

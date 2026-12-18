@@ -1,0 +1,85 @@
+{
+  "id": "MW-042",
+  "title": "接入竞技场挑战与累计次数",
+  "milestone": "M4",
+  "priority": "P2",
+  "sort_order": 15002,
+  "depends_on": [
+    "MW-060",
+    "MW-063"
+  ],
+  "original_task_ids": [
+    61502
+  ],
+  "definition": {
+    "id": "MW-042",
+    "scope": "竞技场对手、资格、挑战、队伍/结算和次数；复用战斗底座。在线匹配与本地机器人范围在设计前明确。 含 MW-076 联验。CumulativePVPTimes 与 PVPTimes 分开计数，接试炼页签和实际对战、编队、挑战按钮。",
+    "title": "接入竞技场挑战与累计次数",
+    "evidence": [
+      {
+        "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收",
+        "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md"
+      },
+      {
+        "kind": "章节原始顺序、目标与导航",
+        "path": "research/config-study/CHAPTER-EXPERIENCE.md"
+      },
+      {
+        "kind": "754项任务与43类条件全量归类",
+        "path": "tools/development-tasks/chapter-task-capabilities.csv"
+      },
+      {
+        "kind": "MW-076 外部消费者、原目标和后续联验要求，不代表已经通过",
+        "path": "tools/task-dialogue-guide-foundation/DEFERRED.md"
+      }
+    ],
+    "priority": "P2",
+    "workKind": "capability-increment",
+    "dependsOn": [
+      "MW-060",
+      "MW-063"
+    ],
+    "milestone": "M4",
+    "sortOrder": 15002,
+    "acceptance": [
+      "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+      "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+      "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+      "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+      "真实参与与累计次数分离，失败/取消边界按证据定义，重复结算不增加次数。",
+      "MW-076 必验。CumulativePVPTimes 与 PVPTimes 分开计数，接试炼页签和实际对战、编队、挑战按钮。 用真实存档和页面实点验证前往、成功、拒绝或取消、防重和完整重启，保留业务收据、原片与恢复证据。不得以事件声明或配表代替。"
+    ],
+    "deliverables": [
+      "能力范围与参考机制、产品差异记录",
+      "配置源表、原资源引用及代表性运行证据"
+    ],
+    "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。",
+    "firstRequired": {
+      "chapter": 15,
+      "position": 2
+    },
+    "initialStatus": "planned",
+    "openQuestions": [
+      "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+    ],
+    "originalTaskIds": [
+      61502
+    ],
+    "planningRevision": "2026-12-03-parallel",
+    "firstRequiredTaskId": 61502
+  },
+  "definition_sha256": "85fa9bb8af1eca0090d40b74c02b9f2b4edc839ba846bb5a62c9138457e1c317",
+  "status": "blocked",
+  "assignee": null,
+  "progress_notes": "2026-12-16 开工。用户确认离线原表守卫、全部实战、本地排名及日周结算。第14章止点不动，独立验收尚未开始。tools/arena-system/\n2026-12-16 MW-042 实现、正式8表、15层界面和原生战斗资源已集成。独立整验 R1 退回6项，集中修复后 R2 可执行范围通过，已用2/3停止。1053队离线解算，五档锁定及双镜像还原通过，Unity 零编译/Console错误且已停止。全工程 code 既有4错，architecture incomplete 既有9项。第14章止点，待 MW-055 提供自然前置。回本单实测 61501 领奖解锁、试炼榜单、攻防、购买兑换、挑战胜负统计、重播中断、跨日周结、四任务及十步引导。未签 done。证据 tools/arena-system/ROUNDS.md，R2 ba3b2773054123d620c0a7fc02d6705a48e4e5a8096af633cde033f6b22917eb。\n2026-12-16 追加授权，覆盖前述等 MW-055 开放入口的安排。14→15-1→15-2 已接通，原表 3049 雷恩对话与功能解锁、手领首票、重启进入五席、受保护副本实战战败及 15-2 手领奖通过。用户第5章档已按明确授权调至15-2待战，首票保留，原档双镜像可回退。专项验证不充当自然通关，原整验2/3，尚待自然章界、胜利、回放、跨日等完整联验。见 tools/arena-system/ACCESS.md。\n2026-12-16 MW-042 R3 整验3/3已用尽，未通过，停止追加。入口已通。历史辅助档14→15转章、61501对话解锁、61502参与领奖和止点验证通过。十步引导、两队胜败、历史奖58钻、回放、购票、刷新、商店兑换、攻防取消与Editor Stop/Play恢复实测。最新用户档逐值还原。统计页败方误标胜利，缺票浮条遮住购券说明。内页安全区、胜场11.61秒录像空档、实际跨期、独立进程恢复等未证，仍有工程原有code 4错及架构9项。待用户决定是否另行授权修复复验。见 tools/arena-system/FINAL-REVIEW.md 和 ROUNDS.md。\n2026-12-16 用户额外授权一次集中修复与定向复验，已用完。Focused 两组实跑，统计胜负和购票浮条修复通过，胜败两入口与详情返回一致，取消不扣、实购扣50钻，用户档精确恢复。1080×2400 竞技场创建后模拟上96下64，控件内收，背景和遮罩露出主城，见账户组第2片3.918s、4.666s。仍缺真实跨期、独立进程及R3胜场连续画面等证据。仅空行格式整理后编译通过，静态问题与R3一致。整体保持blocked。详见 tools/arena-system/ROUNDS.md、independent/Focused.md 及 media-Focused.md。\n2026-12-16 用户单独要求修复长屏安全区。Insets 背景与遮罩通过，1080×1920/2160/2340/2400 模拟上96下64，榜单不再漏主城，统计、记录、挑战和购票遮罩覆盖完整，切回短屏及重开实点正常。24次派发，49.60秒，用户档逐值恢复，静态问题与R3相同。另见运行中1920切2400后仅排名4～6且底部空207.5px，直接长屏打开可见第7名，待查虚拟列表刷新。整体仍blocked，未追加整轮。见 tools/arena-system/ROUNDS.md 和 independent/Insets.md、media-Insets.md。\n[2026-12-18 D-PRE + MW-053] 刷新安全区时重绑排行。R1 2340/2400 连续至7/8，R2 61502 实战胜利扣1票，1030分第443，重启战报无重复，取消购票和重开通过。仍待真实周期与独立进程。 见 tools/mainline-preflight-mw053/DELIVERY.md",
+  "completion_evidence": [
+    "tools/mainline-preflight-mw053/DELIVERY.md",
+    "tools/mainline-preflight-mw053/REVIEW.md",
+    "tools/mainline-preflight-mw053/validation.json",
+    "tools/mainline-preflight-mw053/BLOCKERS.md",
+    "tools/mainline-preflight-mw053/HANDOFF.md"
+  ],
+  "created_at": "2026-12-03T10:55:03.227Z",
+  "definition_updated_at": "2026-12-14T09:18:38.938Z",
+  "progress_updated_at": "2026-12-18T08:45:25.729Z"
+}

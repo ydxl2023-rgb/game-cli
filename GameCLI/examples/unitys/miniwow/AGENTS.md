@@ -1,5 +1,7 @@
 # Miniwow 项目约定
 
+2026-12-18 用户批准[主线开发验收标准](tools/development-tasks/DEVELOPMENT-WORKFLOW.md)。全量自动检查，按机制代表实测，合法检查点分段复验。开发期不要求同档连续通章。自然经济与成长节奏后期专项处理，Android 真机暂缓。
+
 本文件适用于 miniwow 及其子目录。开始本项目的研究、资源整理、设计或开发前，读取 [miniwow-project Skill](skills/miniwow-project/SKILL.md)，再按任务读取其中的专项资料。
 
 - 继承 [GameCLI 工程约定](../../../AGENTS.md)。本目录的 Skill 只维护产品约定，Oathx 框架规范以共享 Skill 为准。

@@ -22,6 +22,7 @@ public sealed partial class ManorSystem : RuntimeSystem
         Subscribe<HomeReady>(OnHomeReady);
         Subscribe<HomeSessionClosing>(OnClosing);
         Subscribe<HomeEntryRequested>(OnEntry);
+        Subscribe<TaskPresentationRequested>(OnPresentation);
         Subscribe<ReqManorCampaignOpen>(OnCampaignOpen);
         Subscribe<ReqManorCampaign>(OnCampaign);
         Subscribe<ReqManorExplore>(OnMysticRealm);
@@ -110,6 +111,19 @@ public sealed partial class ManorSystem : RuntimeSystem
     {
         VillageTaskObservations.ReportProgress(village);
         XPluginUtility.FireEvent(new HomeVillageChanged());
+    }
+
+    /// <summary>Present guide text on the visible territory instead of the covered camp.</summary>
+    /// <param name="message">Task-owned presentation request.</param>
+    private void OnPresentation(TaskPresentationRequested message)
+    {
+        if (message.accepted || message.action.operation != TaskPresentation.Tips
+            || !UISystem.GetSingleton().TryGetWidget<UIManor>(out var page))
+            return;
+
+        message.accepted = true;
+        page.ShowGuideTip(checked((int)message.action.argument.AsNumber()));
+        message.action.Complete(true);
     }
 
     /// <summary>Use the World button for the player's own territory.</summary>

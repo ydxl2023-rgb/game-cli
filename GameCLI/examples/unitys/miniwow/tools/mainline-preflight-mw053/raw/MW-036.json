@@ -1,0 +1,88 @@
+{
+  "id": "MW-036",
+  "title": "接入礼包查看入口与真实页面",
+  "milestone": "M4",
+  "priority": "P2",
+  "sort_order": 11005,
+  "depends_on": [
+    "MW-025"
+  ],
+  "original_task_ids": [
+    61201
+  ],
+  "definition": {
+    "id": "MW-036",
+    "scope": "实现第11章需要的首充礼包查看及开放/导航；真实支付交易另列产品范围。 含 MW-076 联验。OpenSystem(4) 首充页面真正打开后确认，核 61201 与活动列表入口。仅显示入口不算打开。",
+    "title": "接入礼包查看入口与真实页面",
+    "evidence": [
+      {
+        "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收",
+        "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md"
+      },
+      {
+        "kind": "章节原始顺序、目标与导航",
+        "path": "research/config-study/CHAPTER-EXPERIENCE.md"
+      },
+      {
+        "kind": "754项任务与43类条件全量归类",
+        "path": "tools/development-tasks/chapter-task-capabilities.csv"
+      },
+      {
+        "kind": "MW-076 外部消费者、原目标和后续联验要求，不代表已经通过",
+        "path": "tools/task-dialogue-guide-foundation/DEFERRED.md"
+      }
+    ],
+    "priority": "P2",
+    "workKind": "capability-increment",
+    "dependsOn": [
+      "MW-025"
+    ],
+    "milestone": "M4",
+    "sortOrder": 11005,
+    "acceptance": [
+      "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+      "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+      "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+      "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+      "实际打开正确页面后计数，入口点击或空白占位页不算查看完成。",
+      "MW-076 必验。OpenSystem(4) 首充页面真正打开后确认，核 61201 与活动列表入口。仅显示入口不算打开。 用真实存档和页面实点验证前往、成功、拒绝或取消、防重和完整重启，保留业务收据、原片与恢复证据。不得以事件声明或配表代替。"
+    ],
+    "deliverables": [
+      "能力范围与参考机制、产品差异记录",
+      "配置源表、原资源引用及代表性运行证据"
+    ],
+    "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。",
+    "firstRequired": {
+      "chapter": 11,
+      "position": 5
+    },
+    "initialStatus": "planned",
+    "openQuestions": [
+      "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+    ],
+    "originalTaskIds": [
+      61201
+    ],
+    "planningRevision": "2026-12-03-parallel",
+    "firstRequiredTaskId": 61201
+  },
+  "definition_sha256": "021e9afd8a84300afface58fd1cac4d2b65bf60d2791cc2552b73cc35b2fb97c",
+  "status": "blocked",
+  "assignee": null,
+  "progress_notes": "2026-12-14 MW-036 已核实历史待领奖专项档。按用户确认领取61194后开放、未购固定首日、￥6、无到期，仅手动呈现才观察。源表七天已导出，待集成。未开放新章。\n2026-12-14 已集成首充查看、原件、七日奖励与 OpenSystem(4)。独立实跑 2/3 轮，R1 反馈穿透和遮字经 R2 复验关闭，真实历史整档专项、重启和双镜像恢复通过。未支付、未发付费权益。第10章未接第11章，MW-054 仍 blocked。待合法自然前置和 MW-078 接通后在本单联验 61201、1055005 前往取消、防重、持久化与手领。脱离存档的匹配检查不签主线。\n2026-12-15 联合 C3 结束，共享修复 3/3。旧档61201自动展示不计，手动1055005、重开、待领重启、手领10金通过。无支付。缺真实任务期间呈现前取消、错页及自然档。 见 tools/mainline-chapters-11-14/DELIVERY.md\n2026-12-15 用户授权工具与1～14章遗留联合，首次交接后各共用最多3次，旧3/3保留，无旧单独立追加。待核 61201取消错页及自然档。见 tools/continuous-01-14/ROUNDS.md\n2026-12-15 联合验证，工具3/3、产品1/3，按功能证据验收。61201 错页、第五行、呈现前取消及重启历史专项，辅助档自动展示无效、手动查看实领+10，未支付。历史录像缺口保留。见 tools/continuous-01-14/DELIVERY.md\n2026-12-15 MW-036 联合验收补记。P1后追加招募候选展示与资源P2、材质落盘和姓名P3，累计产品3/3工具3/3，原工单状态与依赖保留。见 tools/continuous-01-14/DELIVERY.md#p3\n2026-12-15 界面与功能专项2/2，按证据验收。本轮未发起支付，保留既有61201证据和缺口。共享公告避让不作为礼包整单签收。见 tools/continuous-01-14/closure/REPORT.md\n[2026-12-15 质量专项 d41cd7b8] 首充绿兽和蓝白光为同一原版活动动画。Q07 描边已实看。未支付，未模拟权益，礼包所有排列缺证。 证据见 examples/unitys/miniwow/tools/quality-01-14/REPORT.md\n[2026-12-15 质量专项追加 R3-R4 d41cd7b8] 复核同一首充活动图层。材料和英雄提示箭头沿原包修正，未签全部状态，未触发支付。 证据见 examples/unitys/miniwow/tools/quality-01-14/BATCH-REPORT.md\n[2026-12-15 质量专项追加 R5 d41cd7b8] 首充共用技能标题原生绑定、品质色板已核，未付款，未签全部页面动态。 证据见 examples/unitys/miniwow/tools/quality-01-14/R5-REPORT.md",
+  "completion_evidence": [
+    "tools/first-recharge/review/PREPARATION.md",
+    "tools/first-recharge/DELIVERY.md",
+    "tools/first-recharge/ROUNDS.md",
+    "tools/first-recharge/EVIDENCE.csv",
+    "tools/first-recharge/review/R1.md",
+    "tools/first-recharge/review/media-R1.md",
+    "tools/first-recharge/review/R2.md",
+    "tools/first-recharge/review/media-R2.md",
+    "tools/first-recharge/visual/resources.csv",
+    "tools/mainline-chapters-11-14/DELIVERY.md"
+  ],
+  "created_at": "2026-12-03T10:55:03.227Z",
+  "definition_updated_at": "2026-12-14T09:18:38.938Z",
+  "progress_updated_at": "2026-12-15T13:51:22.893Z"
+}

@@ -1,0 +1,127 @@
+{
+  "id": "MW-070",
+  "title": "英雄基础机制补齐：动态招募、真实升级、说明链接及通用接入",
+  "milestone": "M4",
+  "priority": "P0",
+  "sort_order": 7010,
+  "depends_on": [
+    "MW-069"
+  ],
+  "original_task_ids": [
+    60004,
+    60113,
+    60114,
+    60219,
+    60327,
+    60646,
+    60753,
+    60974,
+    61195,
+    61198,
+    61419,
+    61707,
+    62112,
+    62703,
+    64225
+  ],
+  "definition": {
+    "id": "MW-070",
+    "scope": "2026-12-13用户明确要求补回遗漏基础机制。复用069已交付范围，补动态三候选/倍率续招折扣/免费付费到期刷新与等级经验、逐英雄经验到账升级及真实来源、原技能说明链接、配置驱动新增英雄与全必需技能/效果/播放机制消费者。资源逐人铺量另列071，不能将新代码机制转给资源或章节配表。旧069三轮不重置；用户本次明确追加最多两轮，英雄总第4/5轮。",
+    "title": "英雄基础机制补齐：动态招募、真实升级、说明链接及通用接入",
+    "evidence": [
+      {
+        "kind": "实际缺口/原方法依据、本次批准规则、自然前置和基础收口门禁",
+        "path": "tools/development-tasks/NEXT-HERO-COMPLETION-PLAN.md"
+      },
+      {
+        "kind": "补齐英雄基础的完整实施提示词",
+        "path": "tools/development-tasks/NEXT-HERO-COMPLETION-PROMPT.md"
+      },
+      {
+        "kind": "已交付069范围及保留成果，不能推定新增机制已实现",
+        "path": "tools/hero-system/DELIVERY.md"
+      },
+      {
+        "kind": "独立071资产清单，禁止接收遗漏机制",
+        "path": "tools/development-tasks/HERO-RESOURCE-ROLLOUT-PLAN.md"
+      }
+    ],
+    "priority": "P0",
+    "workKind": "system-delivery",
+    "dependsOn": [
+      "MW-069"
+    ],
+    "milestone": "M4",
+    "sortOrder": 7010,
+    "acceptance": [
+      "执行前及实现中实际回查原HeroProxy/招募主页面刷新概率等级结果、HeroData/原经验通知、UISkillDetailCom/UIUtils说明链接及对应原表/资源，核目标参考机制和框架重载，记录原机制与批准本地差异。",
+      "按计划第4节本次明确批准规则交付动态候选/1与3倍价值/钻石续招/免费付费自动刷新及放弃剩余、北京时间日界/1800秒/自动上限/离线不追赶、招募等级经验与次数，消耗发放随机流pending收据原子持久化。保留新手六人和旧pending不重抽不补发。",
+      "逐英雄经验来源收据防重、累计阈值连续升级、原NeedBuilding/村庄与最高等级门槛、满级显示、实际属性与HP/死亡/服务/旧报兼容；真实狩猎经验来源按计划4.3最终批准版本实现，零Exp不能伪称已接通自然升级，不猜其他模式奖励。",
+      "保留原技能href语言键并沿原点击词段打开说明气泡，已学/下级/确认结果获得等消费者、滚动和画幅切换、遮挡关闭及清理可实际操作，不剥标签或用整段任意点击替代原链接。",
+      "所有权/业务资格与资源可用分别核定；至少一名原7人之外、已有原资源代表通过正式配置新增至真实部署集结战斗、技能播放返回，适用探索/服务不需英雄ID专用代码。其余资产另列071，缺资源不冒名换模型参战。",
+      "全57人星级技能/委托/效果/Buff/目标/播放闭包按机制类型形成消费者与证据矩阵，补本系统必需新机制并代表运行。数据行存在或全表比对不代替机制通过；未知或未实现机制保持未收口，不移给内容。",
+      "合法存档动态招募到真实经验成长/链接/新战斗返回重启形成完整链，边界夹具明确标注；独立功能/UI动态/规范三签，原MP4、当前导表编译Console及受影响回归、最新完整用户原档双镜像精确恢复。",
+      "追加整批最多2轮，记录为英雄总第4/5轮并永久保留069原3轮。整体验收整体修复，普通缺陷不暂停无关项、按影响复验并复用未变证据；工具/产品/证据问题分开，到额度上限未过安全停止报告，不换编号重置。"
+    ],
+    "deliverables": [
+      "正式源码/源Excel/Assets/meta与新增机制和批准差异",
+      "全机制类型覆盖矩阵、招募/经验/链接/新增英雄契约和资源边界",
+      "英雄总轮次4/5台账、独立三签/原始证据索引与最新用户全档恢复"
+    ],
+    "initialStatus": "planned",
+    "originalTaskIds": [
+      60004,
+      60113,
+      60114,
+      60219,
+      60327,
+      60646,
+      60753,
+      60974,
+      61195,
+      61198,
+      61419,
+      61707,
+      62112,
+      62703,
+      64225
+    ]
+  },
+  "definition_sha256": "871beb6c8343f90cd91167a91b48ac895ab68b5ba7553880759342f5aefb23d1",
+  "status": "done",
+  "assignee": "Codex MW-070",
+  "progress_notes": "MW070 hero foundation accepted55/55, function/original-UI-dynamic/conventions independently signed. Final user-directed single remaining batch4 IDs +51 directreuse. Native recruit/XP/href/145/all required mechanism consumers closed; original1-5 failures and all tool/stopped records preserved; no counter reset. Product candidate68751ecf/9429 unchanged. Latest093525 complete7+typed/mirrors exact restored canonical5673146a, Stopped/unpaused/no backup/finalConsole0. Original technical4 previous-domain GC diagnostics retained separately. Same-type42 model mappings/74plays remain content only, no57-resources-ready claim. MW071 not started; no commit/push/publish. Stopped. \n2026-12-15 界面专项，追加工具1/2、产品3/3，按画面分项验收。原生标题与两个说明图标已补，修正等级徽章和已抽标记。两次隔离单哨均唯一回执，未付钻。合拢中间帧可见，门顶仍短暂露出对勾上缘。见 tools/continuous-01-14/followup/REVIEW.md\n2026-12-15 screenI 界面单批1/1，按画面分项验收。换池18到19，21.966至22.797秒门板覆盖对勾、按钮和价格，23.108秒重开。哨39钻2640未变。见 tools/continuous-01-14/followup/SCREEN-I.md\n[2026-12-15 质量专项 d41cd7b8] 41 名候选模型和预制索引复核。Q16 三卡缺原作英雄预览点击入口。未代签所有英雄动态。 证据见 examples/unitys/miniwow/tools/quality-01-14/REPORT.md\n[2026-12-15 质量专项追加 R3-R4 d41cd7b8] 41 张原头像核验，补齐 27 张。三卡刷新前后六次身份、18 技能开关、切屏及预览零消费通过。技能标题品质色不符，链接与长文滚动缺证，未签全英雄动态。 证据见 examples/unitys/miniwow/tools/quality-01-14/BATCH-REPORT.md\n[2026-12-15 质量专项追加 R5 d41cd7b8] Q24 570 条技能品质对照，六卡 18 次标题 16 绿 2 蓝一致，Buff_9 和 Buff_1 共四次打开并逐级返回。两条长文实测滚轮各七次至底，未改文字。 证据见 examples/unitys/miniwow/tools/quality-01-14/R5-REPORT.md",
+  "completion_evidence": [
+    {
+      "kind": "Independent55/55 and three signatures; old failures/rawQ06 preserved",
+      "path": "tools/hero-system/completion/acceptance/VERDICT-TOTAL06.json"
+    },
+    {
+      "kind": "Final independent review and exact source scopes",
+      "path": "tools/hero-system/completion/acceptance/REVIEW-TOTAL06.md"
+    },
+    {
+      "kind": "111 rule types and7 native playback consumer closure",
+      "path": "tools/hero-system/completion/MECHANISM-COVERAGE-TOTAL06.md"
+    },
+    {
+      "kind": "Recruit/experience/href/resource eligibility contracts and local differences",
+      "path": "tools/hero-system/completion/CONTRACTS.md"
+    },
+    {
+      "kind": "Original MP4 independent media signoff and existing source reuse",
+      "path": "tools/hero-system/completion/acceptance/UI-DYNAMIC-TOTAL06.md"
+    },
+    {
+      "kind": "Historical1-5 and explicitly authorized6 ledger/latest093525 complete7 exact restoration",
+      "path": "tools/hero-system/completion/rounds.json"
+    },
+    {
+      "kind": "Current delivery and remaining same-type asset boundaries",
+      "path": "tools/hero-system/completion/DELIVERY.md"
+    }
+  ],
+  "created_at": "2026-12-13T02:42:42.254Z",
+  "definition_updated_at": "2026-12-13T02:42:42.254Z",
+  "progress_updated_at": "2026-12-15T13:51:22.893Z"
+}

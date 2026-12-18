@@ -402,6 +402,13 @@ public sealed partial class UIManor : UIWidget<VMManor>
         deliveryNotice.Show(defId);
     }
 
+    /// <summary>Use the current territory notice without taking input from the guide.</summary>
+    /// <param name="textId">Exported CommonText key from the guide expression.</param>
+    public void ShowGuideTip(int textId)
+    {
+        StartCoroutine(Feedback(CommonText.Get(textId)));
+    }
+
     /// <summary>Display a committed snapshot.</summary>
     /// <param name="view">Current snapshot.</param>
     public void Invalidate(ManorView view)

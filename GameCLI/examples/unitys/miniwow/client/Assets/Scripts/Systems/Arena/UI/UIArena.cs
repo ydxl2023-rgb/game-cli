@@ -905,6 +905,9 @@ public sealed class UIArena : UIWidget<VMArena>
 
         foreach (var panel in dialogs)
             Fit(panel);
+
+        if (Visible(Screen.Rank))
+            RefreshStandings();
     }
 
     /// <summary>Keep popup controls inside the actual safe area at both height limits.</summary>
@@ -1067,12 +1070,21 @@ public sealed class UIArena : UIWidget<VMArena>
     {
         Show(Screen.Trial, false);
         Show(Screen.Rank);
+        RefreshStandings();
+
+        return true;
+    }
+
+    /// <summary>Rebind the ordered rows so FancyView measures the current viewport after a resize.</summary>
+    private void RefreshStandings()
+    {
         long power = roster.Where(hero => state.defense.Contains(hero.heroId)).Sum(hero => hero.power);
         vm.PersonalRank = Format(Excel.TEXT_ARENA_RANK, state.rank < 0
             ? CommonText.Get(Excel.TEXT_ARENA_UNRANKED) : state.rank.ToString());
         vm.PersonalPower = power.ToString();
         vm.PersonalPoints = state.points.ToString();
         Defense(defenseIcons, defenseLevels);
+
         var rows = new List<VMArenaRank>();
         int place = 0;
         foreach (var uid in state.Ranking())
@@ -1111,8 +1123,6 @@ public sealed class UIArena : UIWidget<VMArena>
             podiumRows[i].SetActive(false);
 
         vm.Standings = new VList<VMArenaRank>(rows);
-
-        return true;
     }
 
     /// <summary>Show only populated defending heroes in their saved order.</summary>

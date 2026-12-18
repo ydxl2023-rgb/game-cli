@@ -230,7 +230,7 @@ public sealed class ArenaSave
         participation++;
         foreach (var task in tasks)
         {
-            if (task.status != TaskStatus.Active || task.configuration.TaskConditionType != ETaskConditionType.PVPTimes)
+            if (!task.AcceptsUnfilteredCount(ETaskConditionType.PVPTimes))
                 continue;
 
             int key = task.configuration.ID;

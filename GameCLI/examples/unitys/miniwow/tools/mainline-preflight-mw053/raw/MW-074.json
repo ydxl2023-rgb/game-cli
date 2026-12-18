@@ -1,0 +1,113 @@
+{
+  "id": "MW-074",
+  "title": "独立挂机产出基础：档位、离线累计及税页联合领取",
+  "milestone": "M4",
+  "priority": "P1",
+  "sort_order": 7032,
+  "depends_on": [
+    "MW-072"
+  ],
+  "original_task_ids": [],
+  "definition": {
+    "id": "MW-074",
+    "scope": "2026-12-14继续开发规划：完整挂机产出与离线领取基础，实读原LevelProxy、UITaxMainView/UIIdleView、协议及90档/资格/全局。用户已批准原Production.Num按每小时、10秒最短领取、16小时累计/整数余数，真实开放/旧档迁移不补历史、原序已通关最高档/分段升级和时钟规则；完整交付产出/离线/来源防重/旧档/原税页联合领取/实际消费者。仅更新计划与提示词，不实施Unity、不混入性能优化，不能把缺失机制留配表。",
+    "title": "独立挂机产出基础：档位、离线累计及税页联合领取",
+    "evidence": [
+      {
+        "kind": "2026-12-14用户批准两组本地规则、完整范围和统一验收矩阵",
+        "path": "tools/development-tasks/IDLE-PRODUCTION-SYSTEM-PLAN.md"
+      },
+      {
+        "kind": "本次072与挂机的明确业务/页面范围分离",
+        "path": "tools/development-tasks/NEXT-RANDOM-DUNGEON-SYSTEM-PLAN.md"
+      },
+      {
+        "kind": "新会话完整执行提示词，仅准备未实施",
+        "path": "tools/development-tasks/NEXT-IDLE-PRODUCTION-SYSTEM-PROMPT.md"
+      },
+      {
+        "kind": "90档原顺序及固定战斗/原奖励/下一档文字核对，非运行验收",
+        "path": "tools/development-tasks/idle-production-source-catalog.csv"
+      }
+    ],
+    "priority": "P1",
+    "workKind": "system-delivery",
+    "dependsOn": [
+      "MW-072"
+    ],
+    "milestone": "M4",
+    "sortOrder": 7032,
+    "acceptance": [
+      "开发与独立验收实际读原LevelProxy挂机初始化/领取/107009满仓红点、UITaxMainView两来源合并及UIIdleView实际入口，90行原表/固定战斗/物品/UpTxt、原Feature1048的60212和全局57600秒；维护原方法/字段到源Excel/实现/消费者/批准差异证据，不凭摘要或清单签收。",
+      "采用用户批准本地算法：原Production.Num每小时，最短领取10秒、每窗口57600秒、整数余数持久化；60212及原档位真实通关均满足才起算，旧符合档首次迁移起不补历史；按原顺序最高已过档分段结算，不追溯提价/升级重开窗口/重放升级，关闭跨日重启不重置，回拨不重算/前跳封顶。",
+      "完整税页数量/累计时间/下一档与最高档/说明/满仓红点/真实入口及反馈，只有税/只有挂机/联合/双空/挂机不足10秒有税均正确，来源和收据分开且原子清发防重，不把挂机当英雄税/建筑收入或污染日报；一次核全部真实消费者。",
+      "自然合法累计领取全重启链、旧档/上限/时间异常/分段升级/余数守恒/重复失败边界及原UI动态、规范与最新用户全档精确恢复。先集中验证完整工具链，整体验收整体修复，最多3轮仅为上限，首轮或二轮完整通过即结束，不留新机制到内容配置。"
+    ],
+    "deliverables": [
+      "原机制/确认本地规则与正式代码源表资源",
+      "真实档位/离线累计/领取及税页联合消费契约",
+      "独立三签/轮次和原档恢复/证据索引"
+    ],
+    "initialStatus": "planned",
+    "openQuestions": [],
+    "originalTaskIds": []
+  },
+  "definition_sha256": "f7750c9d302af8ffd17f4dcd36684e15b595062c1f51b925be1986da3a728536",
+  "status": "done",
+  "assignee": null,
+  "progress_notes": "2026-12-14 核对074来源与已批准规则，开始实施。未启动正式验收。\n2026-12-14 MW-074 第3/3轮独立功能、UI动态和规范均通过。90档导出核对、离线与分段结算、联合领取、税页和红点已交付。自然领取117并完整重启，联合领取346，最新用户双镜像精确恢复。按影响复用首胜与适配证据。未推进主线或资源铺量，未追加054或076轮次。\n2026-12-15 联合 C3 结束，共享修复 3/3。自然档041259三次201001税金102、76、104与挂机分列。未抵达61417，不扩大已签范围。 见 tools/mainline-chapters-11-14/DELIVERY.md\n2026-12-15 用户授权工具与1～14章遗留联合，首次交接后各共用最多3次，旧3/3保留，无旧单独立追加。待核 61417税金与挂机分账，保留原签收。见 tools/continuous-01-14/ROUNDS.md\n2026-12-15 联合验证，工具3/3、产品1/3，按功能证据验收。保留签收。原集结和分账核实，61417激活时复用同档已有收税达标，未重复刷取。见 tools/continuous-01-14/DELIVERY.md\n2026-12-15 MW-074 联合验收补记。P1后追加招募候选展示与资源P2、材质落盘和姓名P3，累计产品3/3工具3/3，原工单状态与依赖保留。见 tools/continuous-01-14/DELIVERY.md#p3",
+  "completion_evidence": [
+    {
+      "kind": "交付与验收",
+      "path": "tools/idle-production/DELIVERY.md"
+    },
+    {
+      "kind": "来源与契约",
+      "path": "tools/idle-production/CONTRACTS.md"
+    },
+    {
+      "kind": "轮次",
+      "path": "tools/idle-production/ROUNDS.md"
+    },
+    {
+      "kind": "最终候选",
+      "path": "tools/idle-production/r3.json"
+    },
+    {
+      "kind": "独立功能",
+      "path": "tools/idle-production/independent/functional/r3.md"
+    },
+    {
+      "kind": "独立原片",
+      "path": "tools/idle-production/independent/media/r3-income.md"
+    },
+    {
+      "kind": "联合",
+      "path": "tools/idle-production/independent/media/r2-combined.md"
+    },
+    {
+      "kind": "适配",
+      "path": "tools/idle-production/independent/media/r2-sizes.md"
+    },
+    {
+      "kind": "升档",
+      "path": "tools/idle-production/independent/media/r1-promotion.md"
+    },
+    {
+      "kind": "独立规范",
+      "path": "tools/idle-production/independent/standards/r3.md"
+    },
+    {
+      "kind": "原始索引",
+      "path": "tools/idle-production/EVIDENCE.json"
+    },
+    {
+      "kind": "编辑器停止及恢复",
+      "path": "tools/idle-production/final-editor.json"
+    },
+    "tools/mainline-chapters-11-14/DELIVERY.md"
+  ],
+  "created_at": "2026-12-13T10:23:10.918Z",
+  "definition_updated_at": "2026-12-14T07:31:45.536Z",
+  "progress_updated_at": "2026-12-15T08:01:25.452Z"
+}

@@ -1,0 +1,933 @@
+[
+  {
+    "run": "client/Library/GameCLI/Continuous/Closure01/20261218-085427-154ec4b7",
+    "duration": {
+      "seconds": 37.34094760008156
+    },
+    "restore": {
+      "exactNamespace": true,
+      "exactTyped": true,
+      "namespaceHash": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+      "typedHash": "165f1dec23c18c1e508ee310f5a9acc6eabd1371ca70c1b905a5b8a40229709b",
+      "backupActive": false,
+      "recordingPids": [],
+      "editor": {
+        "action": "status",
+        "isPlaying": false,
+        "isPaused": false,
+        "isPlayingOrWillChangePlaymode": false,
+        "respondedAtUtc": "2026-12-18T08:55:04.4252795Z"
+      },
+      "errors": {},
+      "protection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-085427Z-current-user-protected\\protection.json"
+    },
+    "startupFailure": ""
+  },
+  {
+    "run": "client/Library/GameCLI/Continuous/Closure02/20261218-085517-b5a9261e",
+    "duration": {
+      "seconds": 429.8905776999891
+    },
+    "restore": {
+      "exactNamespace": true,
+      "exactTyped": true,
+      "namespaceHash": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+      "typedHash": "165f1dec23c18c1e508ee310f5a9acc6eabd1371ca70c1b905a5b8a40229709b",
+      "backupActive": false,
+      "recordingPids": [],
+      "editor": {
+        "action": "status",
+        "isPlaying": false,
+        "isPaused": false,
+        "isPlayingOrWillChangePlaymode": false,
+        "respondedAtUtc": "2026-12-18T09:02:25.1287771Z"
+      },
+      "errors": {},
+      "protection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-085517Z-current-user-protected\\protection.json"
+    },
+    "events": [
+      {
+        "step": "00001",
+        "label": "loaded",
+        "received": [],
+        "items": {
+          "83008": 6
+        },
+        "pending": {},
+        "claw": 3,
+        "claimed": 47
+      },
+      {
+        "step": "00002",
+        "label": "before-departure",
+        "received": [],
+        "items": {
+          "77011": 1,
+          "83008": -1,
+          "76001": 1
+        },
+        "pending": {
+          "f1de58295b6c478b8a4ce4bf9ef8caa8": "880454fd4a194c7d89c0512a80c35d84"
+        },
+        "claw": 3,
+        "claimed": 47
+      },
+      {
+        "step": "00003",
+        "label": "paid-battle",
+        "received": [],
+        "items": {},
+        "pending": {},
+        "claw": 3,
+        "claimed": 47,
+        "battle": {
+          "attemptId": "880454fd4a194c7d89c0512a80c35d84",
+          "eventId": "f1de58295b6c478b8a4ce4bf9ef8caa8",
+          "stageId": 201002,
+          "won": true
+        }
+      },
+      {
+        "step": "00004",
+        "label": "returned-tax",
+        "received": [],
+        "items": {
+          "70008": 40,
+          "76005": 2,
+          "76007": 3,
+          "70001": 641071,
+          "76006": 2,
+          "76001": 7
+        },
+        "pending": {},
+        "claw": 5,
+        "claimed": 47
+      },
+      {
+        "step": "00005",
+        "label": "before-departure",
+        "received": [],
+        "items": {
+          "83008": -1
+        },
+        "pending": {
+          "210c0eea21154f6a9da47c51721d1e7e": "9b314a19a40648e2b85f0fa883b466f8"
+        },
+        "claw": 5,
+        "claimed": 47
+      },
+      {
+        "step": "00006",
+        "label": "paid-battle",
+        "received": [],
+        "items": {},
+        "pending": {},
+        "claw": 5,
+        "claimed": 47,
+        "battle": {
+          "attemptId": "9b314a19a40648e2b85f0fa883b466f8",
+          "eventId": "210c0eea21154f6a9da47c51721d1e7e",
+          "stageId": 201002,
+          "won": true
+        }
+      },
+      {
+        "step": "00007",
+        "label": "returned-tax",
+        "received": [],
+        "items": {
+          "70008": 40,
+          "76005": 2,
+          "76007": 3,
+          "70001": 2384,
+          "76006": 5,
+          "76001": 4
+        },
+        "pending": {},
+        "claw": 7,
+        "claimed": 47
+      },
+      {
+        "step": "00008",
+        "label": "before-departure",
+        "received": [],
+        "items": {
+          "83008": -1
+        },
+        "pending": {
+          "eeacd79352424701ac22a1d4e3e52312": "1bbf89b9327c45ee902f42943f167cda"
+        },
+        "claw": 7,
+        "claimed": 47
+      },
+      {
+        "step": "00009",
+        "label": "paid-battle",
+        "received": [],
+        "items": {},
+        "pending": {},
+        "claw": 7,
+        "claimed": 47,
+        "battle": {
+          "attemptId": "1bbf89b9327c45ee902f42943f167cda",
+          "eventId": "eeacd79352424701ac22a1d4e3e52312",
+          "stageId": 201002,
+          "won": true
+        }
+      },
+      {
+        "step": "00010",
+        "label": "returned-tax",
+        "received": [],
+        "items": {
+          "70008": 40,
+          "76005": 2,
+          "76007": 2,
+          "70001": 2019,
+          "76006": 2,
+          "76001": 7
+        },
+        "pending": {},
+        "claw": 9,
+        "claimed": 47
+      },
+      {
+        "step": "00011",
+        "label": "interrupted",
+        "received": [],
+        "items": {
+          "76005": -8,
+          "70001": -67,
+          "76001": -18
+        },
+        "pending": {},
+        "claw": 1,
+        "claimed": 47
+      }
+    ],
+    "last": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\Continuous\\Closure02\\20261218-085517-b5a9261e\\checkpoints\\00011.json",
+    "sha256": "8ce4ac8c222f4f7aee45b948fe03fd20dd2c476a650190b90092d294be8089a6",
+    "stop": "RuntimeError: Timed out: native top raycast: UIBlacksmithConfirm-ConfirmClick-0"
+  },
+  {
+    "run": "client/Library/GameCLI/Continuous/Closure03/20261218-090315-56fa7df8",
+    "duration": {
+      "seconds": 369.3161073997617
+    },
+    "restore": {
+      "exactNamespace": true,
+      "exactTyped": true,
+      "namespaceHash": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+      "typedHash": "165f1dec23c18c1e508ee310f5a9acc6eabd1371ca70c1b905a5b8a40229709b",
+      "backupActive": false,
+      "recordingPids": [],
+      "editor": {
+        "action": "status",
+        "isPlaying": false,
+        "isPaused": false,
+        "isPlayingOrWillChangePlaymode": false,
+        "respondedAtUtc": "2026-12-18T09:09:21.1787460Z"
+      },
+      "errors": {},
+      "protection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-090315Z-current-user-protected\\protection.json"
+    },
+    "events": [
+      {
+        "step": "00001",
+        "label": "loaded",
+        "received": [],
+        "items": {},
+        "pending": {},
+        "claw": 1,
+        "claimed": 47
+      },
+      {
+        "step": "00002",
+        "label": "claimed-60980",
+        "received": [
+          60980
+        ],
+        "items": {
+          "70001": 10
+        },
+        "pending": {},
+        "claw": 1,
+        "claimed": 48
+      },
+      {
+        "step": "00003",
+        "label": "building-60016001",
+        "received": [],
+        "items": {
+          "70001": -1100
+        },
+        "pending": {},
+        "claw": 1,
+        "claimed": 48
+      },
+      {
+        "step": "00004",
+        "label": "claimed-61082",
+        "received": [
+          61082
+        ],
+        "items": {
+          "70001": 800,
+          "76005": 8
+        },
+        "pending": {},
+        "claw": 9,
+        "claimed": 49
+      },
+      {
+        "step": "00005",
+        "label": "sale-125",
+        "received": [],
+        "items": {
+          "70001": -67,
+          "76003": -5,
+          "76001": -12
+        },
+        "pending": {},
+        "claw": 9,
+        "claimed": 49
+      },
+      {
+        "step": "00006",
+        "label": "worn",
+        "received": [],
+        "items": {
+          "70001": 113
+        },
+        "pending": {},
+        "claw": 9,
+        "claimed": 49
+      },
+      {
+        "step": "00007",
+        "label": "claimed-60859",
+        "received": [
+          60859
+        ],
+        "items": {
+          "70001": 10
+        },
+        "pending": {},
+        "claw": 9,
+        "claimed": 50
+      },
+      {
+        "step": "00008",
+        "label": "building-60003001",
+        "received": [],
+        "items": {
+          "70001": -1100
+        },
+        "pending": {},
+        "claw": 9,
+        "claimed": 50
+      },
+      {
+        "step": "00009",
+        "label": "claimed-61088",
+        "received": [
+          61088
+        ],
+        "items": {
+          "70001": 10,
+          "76007": 16
+        },
+        "pending": {},
+        "claw": 9,
+        "claimed": 51
+      },
+      {
+        "step": "00010",
+        "label": "sale-125",
+        "received": [],
+        "items": {
+          "76004": -5,
+          "70001": -67,
+          "76001": -12
+        },
+        "pending": {},
+        "claw": 9,
+        "claimed": 51
+      },
+      {
+        "step": "00011",
+        "label": "worn",
+        "received": [],
+        "items": {
+          "70001": 113
+        },
+        "pending": {},
+        "claw": 9,
+        "claimed": 51
+      },
+      {
+        "step": "00012",
+        "label": "claimed-60869",
+        "received": [
+          60869
+        ],
+        "items": {
+          "81001": 3
+        },
+        "pending": {},
+        "claw": 9,
+        "claimed": 52
+      },
+      {
+        "step": "00013",
+        "label": "restart-60869",
+        "received": [],
+        "items": {},
+        "pending": {},
+        "claw": 9,
+        "claimed": 52
+      },
+      {
+        "step": "00014",
+        "label": "claimed-60974",
+        "received": [
+          60974
+        ],
+        "items": {
+          "31127": 20
+        },
+        "pending": {},
+        "claw": 9,
+        "claimed": 53
+      },
+      {
+        "step": "00015",
+        "label": "claimed-60979",
+        "received": [
+          60979
+        ],
+        "items": {
+          "70001": 10,
+          "76006": 16
+        },
+        "pending": {},
+        "claw": 9,
+        "claimed": 54
+      },
+      {
+        "step": "00016",
+        "label": "claimed-60646",
+        "received": [
+          60646
+        ],
+        "items": {
+          "70001": 10,
+          "31127": -15
+        },
+        "pending": {},
+        "claw": 9,
+        "claimed": 55
+      },
+      {
+        "step": "00017",
+        "label": "claimed-60975",
+        "received": [
+          60975
+        ],
+        "items": {
+          "70001": 10
+        },
+        "pending": {},
+        "claw": 9,
+        "claimed": 56
+      },
+      {
+        "step": "00018",
+        "label": "sale-133",
+        "received": [],
+        "items": {
+          "70001": -97,
+          "76005": -8,
+          "76001": -15
+        },
+        "pending": {},
+        "claw": 1,
+        "claimed": 56
+      },
+      {
+        "step": "00019",
+        "label": "worn",
+        "received": [],
+        "items": {
+          "70001": 370
+        },
+        "pending": {},
+        "claw": 1,
+        "claimed": 56
+      },
+      {
+        "step": "00020",
+        "label": "interrupted",
+        "received": [],
+        "items": {},
+        "pending": {},
+        "claw": 1,
+        "claimed": 56
+      }
+    ],
+    "last": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\Continuous\\Closure03\\20261218-090315-56fa7df8\\checkpoints\\00020.json",
+    "sha256": "e8566a4f30af197aa54019d042de335a0b20810851de529e7dab9d5a7ac372a1",
+    "stop": "RuntimeError: ('0906984952a4492da74315f278a142a0', 'MapMotion_SearchBtn', 'timeout', 'missing')"
+  },
+  {
+    "run": "client/Library/GameCLI/Continuous/Closure04/20261218-090938-e26a32b1",
+    "duration": {
+      "seconds": 460.64887010026723
+    },
+    "restore": {
+      "exactNamespace": true,
+      "exactTyped": true,
+      "namespaceHash": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+      "typedHash": "165f1dec23c18c1e508ee310f5a9acc6eabd1371ca70c1b905a5b8a40229709b",
+      "backupActive": false,
+      "recordingPids": [],
+      "editor": {
+        "action": "status",
+        "isPlaying": false,
+        "isPaused": false,
+        "isPlayingOrWillChangePlaymode": false,
+        "respondedAtUtc": "2026-12-18T09:17:16.7032612Z"
+      },
+      "errors": {},
+      "protection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-090938Z-current-user-protected\\protection.json"
+    },
+    "events": [
+      {
+        "step": "00001",
+        "label": "loaded",
+        "received": [],
+        "items": {},
+        "pending": {},
+        "claw": 1,
+        "claimed": 56
+      },
+      {
+        "step": "00002",
+        "label": "hospital-supply",
+        "received": [],
+        "items": {
+          "77001": -3,
+          "70001": 150
+        },
+        "pending": {},
+        "claw": 1,
+        "claimed": 56
+      },
+      {
+        "step": "00003",
+        "label": "inn-supply",
+        "received": [],
+        "items": {
+          "77011": -3,
+          "70001": 34
+        },
+        "pending": {},
+        "claw": 1,
+        "claimed": 56
+      },
+      {
+        "step": "00004",
+        "label": "before-departure",
+        "received": [],
+        "items": {
+          "76001": 1,
+          "83008": -1
+        },
+        "pending": {
+          "e80be3f7801e49e1a3147b2f198d77de": "88cbb41e699945aaae94b0ef472050ac"
+        },
+        "claw": 1,
+        "claimed": 56
+      },
+      {
+        "step": "00005",
+        "label": "paid-battle",
+        "received": [],
+        "items": {},
+        "pending": {},
+        "claw": 1,
+        "claimed": 56,
+        "battle": {
+          "attemptId": "88cbb41e699945aaae94b0ef472050ac",
+          "eventId": "e80be3f7801e49e1a3147b2f198d77de",
+          "stageId": 201002,
+          "won": true
+        }
+      },
+      {
+        "step": "00006",
+        "label": "returned-tax",
+        "received": [],
+        "items": {
+          "77001": 1,
+          "77011": 1,
+          "76001": 9,
+          "70008": 40,
+          "76006": 3,
+          "76007": 3,
+          "70001": 8446,
+          "76005": 6
+        },
+        "pending": {},
+        "claw": 7,
+        "claimed": 56
+      },
+      {
+        "step": "00007",
+        "label": "before-departure",
+        "received": [],
+        "items": {
+          "77001": 1,
+          "77011": 1,
+          "76001": 1,
+          "83008": -1
+        },
+        "pending": {
+          "15bebf55e87b4ae3a6d22a8e795883ec": "cc6dc7126fbd41f3b574ee80a55d3cd9"
+        },
+        "claw": 7,
+        "claimed": 56
+      },
+      {
+        "step": "00008",
+        "label": "paid-battle",
+        "received": [],
+        "items": {},
+        "pending": {},
+        "claw": 7,
+        "claimed": 56,
+        "battle": {
+          "attemptId": "cc6dc7126fbd41f3b574ee80a55d3cd9",
+          "eventId": "15bebf55e87b4ae3a6d22a8e795883ec",
+          "stageId": 201002,
+          "won": true
+        }
+      },
+      {
+        "step": "00009",
+        "label": "returned-tax",
+        "received": [],
+        "items": {
+          "77001": 1,
+          "77011": 2,
+          "76001": 10,
+          "70008": 40,
+          "76006": 3,
+          "76007": 2,
+          "70001": 2171,
+          "76005": 2
+        },
+        "pending": {},
+        "claw": 9,
+        "claimed": 56
+      },
+      {
+        "step": "00010",
+        "label": "sale-138",
+        "received": [],
+        "items": {
+          "76001": -18,
+          "70001": -67,
+          "76005": -8
+        },
+        "pending": {},
+        "claw": 1,
+        "claimed": 56
+      },
+      {
+        "step": "00011",
+        "label": "worn",
+        "received": [],
+        "items": {
+          "70001": 185
+        },
+        "pending": {},
+        "claw": 1,
+        "claimed": 56
+      },
+      {
+        "step": "00012",
+        "label": "claimed-60978",
+        "received": [
+          60978
+        ],
+        "items": {
+          "70001": 10
+        },
+        "pending": {},
+        "claw": 1,
+        "claimed": 57
+      },
+      {
+        "step": "00013",
+        "label": "before-departure",
+        "received": [],
+        "items": {},
+        "pending": {},
+        "claw": 1,
+        "claimed": 57
+      },
+      {
+        "step": "00014",
+        "label": "claimed-60981",
+        "received": [
+          60981
+        ],
+        "items": {
+          "70008": 100,
+          "81001": 3,
+          "83008": 1,
+          "70001": 1200
+        },
+        "pending": {},
+        "claw": 1,
+        "claimed": 58,
+        "battle": {
+          "attemptId": "3b2e309009d8423ca66f302ce0fd440f",
+          "eventId": null,
+          "stageId": 101005,
+          "won": true
+        }
+      },
+      {
+        "step": "00015",
+        "label": "restart-60981",
+        "received": [],
+        "items": {},
+        "pending": {},
+        "claw": 1,
+        "claimed": 58
+      },
+      {
+        "step": "00016",
+        "label": "interrupted",
+        "received": [
+          61194
+        ],
+        "items": {
+          "81001": 6,
+          "70001": 10
+        },
+        "pending": {},
+        "claw": 1,
+        "claimed": 59
+      }
+    ],
+    "last": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\Continuous\\Closure04\\20261218-090938-e26a32b1\\checkpoints\\00016.json",
+    "sha256": "8c13a8281250038dfb49905083602e6a4d070608a74f304df5a0a3f1e1c332cd",
+    "stop": "RuntimeError: Timed out: top raycast BackClick"
+  },
+  {
+    "run": "client/Library/GameCLI/Continuous/Closure05/20261218-091743-97b830d3",
+    "duration": {
+      "seconds": 74.15215610060841
+    },
+    "restore": {
+      "exactNamespace": true,
+      "exactTyped": true,
+      "namespaceHash": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+      "typedHash": "165f1dec23c18c1e508ee310f5a9acc6eabd1371ca70c1b905a5b8a40229709b",
+      "backupActive": false,
+      "recordingPids": [],
+      "editor": {
+        "action": "status",
+        "isPlaying": false,
+        "isPaused": false,
+        "isPlayingOrWillChangePlaymode": false,
+        "respondedAtUtc": "2026-12-18T09:18:55.1138234Z"
+      },
+      "errors": {},
+      "protection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-091743Z-current-user-protected\\protection.json"
+    },
+    "events": [
+      {
+        "step": "00001",
+        "label": "interrupted",
+        "received": [],
+        "items": {},
+        "pending": {},
+        "claw": 1,
+        "claimed": 59
+      }
+    ],
+    "last": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\Continuous\\Closure05\\20261218-091743-97b830d3\\checkpoints\\00001.json",
+    "sha256": "25c0e20abd21f61e3316002a3037591dfcef368e9d12cca725ef90afc36e5129",
+    "stop": "RuntimeError: Timed out: Home input"
+  },
+  {
+    "run": "client/Library/GameCLI/Continuous/Closure06/20261218-091912-6b0177c6",
+    "duration": {
+      "seconds": 358.392257,
+      "origin": "native backup"
+    },
+    "restore": {
+      "exactNamespace": true,
+      "exactTyped": true,
+      "namespaceHash": "2148bac48b1b949cb9e4a6067215738a025169663ee3777b3a961f5fec3a629e",
+      "typedHash": "165f1dec23c18c1e508ee310f5a9acc6eabd1371ca70c1b905a5b8a40229709b",
+      "backupActive": false,
+      "recordingPids": [],
+      "editor": {
+        "action": "status",
+        "isPlaying": false,
+        "isPaused": false,
+        "isPlayingOrWillChangePlaymode": false,
+        "respondedAtUtc": "2026-12-18T09:25:11.2510683Z"
+      },
+      "errors": {},
+      "protection": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\HospitalSystem\\20261218-091912Z-current-user-protected\\protection.json"
+    },
+    "events": [
+      {
+        "step": "00001",
+        "label": "loaded",
+        "received": [],
+        "items": {},
+        "pending": {},
+        "claw": 1,
+        "claimed": 59
+      },
+      {
+        "step": "00002",
+        "label": "building-60016002",
+        "received": [],
+        "items": {
+          "70001": -1100
+        },
+        "pending": {},
+        "claw": 1,
+        "claimed": 59
+      },
+      {
+        "step": "00003",
+        "label": "claimed-61084",
+        "received": [
+          61084
+        ],
+        "items": {
+          "70001": 10
+        },
+        "pending": {},
+        "claw": 1,
+        "claimed": 60
+      },
+      {
+        "step": "00004",
+        "label": "sale-125",
+        "received": [],
+        "items": {
+          "76001": -3,
+          "70001": -217,
+          "76006": -8
+        },
+        "pending": {},
+        "claw": 1,
+        "claimed": 60
+      },
+      {
+        "step": "00005",
+        "label": "worn",
+        "received": [],
+        "items": {
+          "70001": 185
+        },
+        "pending": {},
+        "claw": 1,
+        "claimed": 60
+      },
+      {
+        "step": "00006",
+        "label": "sale-127",
+        "received": [],
+        "items": {
+          "70001": -247,
+          "76006": -8
+        },
+        "pending": {},
+        "claw": 1,
+        "claimed": 60
+      },
+      {
+        "step": "00007",
+        "label": "worn",
+        "received": [],
+        "items": {
+          "70001": 185
+        },
+        "pending": {},
+        "claw": 1,
+        "claimed": 60
+      },
+      {
+        "step": "00008",
+        "label": "sale-129",
+        "received": [],
+        "items": {
+          "70001": -247,
+          "76006": -8
+        },
+        "pending": {},
+        "claw": 1,
+        "claimed": 60
+      },
+      {
+        "step": "00009",
+        "label": "worn",
+        "received": [],
+        "items": {
+          "70001": 185
+        },
+        "pending": {},
+        "claw": 1,
+        "claimed": 60
+      },
+      {
+        "step": "00010",
+        "label": "sale-133",
+        "received": [],
+        "items": {
+          "70001": -247,
+          "76006": -8
+        },
+        "pending": {},
+        "claw": 1,
+        "claimed": 60
+      },
+      {
+        "step": "00011",
+        "label": "worn",
+        "received": [],
+        "items": {
+          "70001": 185
+        },
+        "pending": {},
+        "claw": 1,
+        "claimed": 60
+      },
+      {
+        "step": "00012",
+        "label": "hospital-supply",
+        "received": [],
+        "items": {
+          "70001": 150,
+          "77001": -3
+        },
+        "pending": {},
+        "claw": 1,
+        "claimed": 60
+      }
+    ],
+    "last": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\Continuous\\Closure06\\20261218-091912-6b0177c6\\checkpoints\\00012.json",
+    "sha256": "1ca2ff19731f1bf4758c054f7300f9a5b00f2f57ff85af505ec19869f9c1f5e7"
+  }
+]

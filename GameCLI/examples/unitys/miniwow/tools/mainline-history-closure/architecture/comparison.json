@@ -1,0 +1,161 @@
+{
+  "time": "2026-12-18T08:54:48.435Z",
+  "node": "v24.14.0",
+  "baseline": "tools/mainline-preflight-mw053/raw/",
+  "checks": {
+    "architecture": {
+      "sameExcept": "evidenceDirectory",
+      "status": "incomplete",
+      "statistics": {
+        "files": 662,
+        "systems": 22
+      },
+      "issues": 9,
+      "sha256": "a5d027436564362af84cddde84d42fe0f87b96ba6a6ec9458d8cd0fa78db5b00",
+      "baseline": "f5e3930e303aeffd21c9d047e4d2e11920310296c4b0490bd97bbb8b3e684e2e"
+    },
+    "code": {
+      "sameExcept": "evidenceDirectory",
+      "status": "passed",
+      "statistics": {
+        "files": 517,
+        "lines": 97748,
+        "blankLines": 16145,
+        "commentLines": 17236,
+        "members": 11321,
+        "documentedMembers": 11321,
+        "blankLineRate": 0.16516961983876907,
+        "commentLineRate": 0.17633097352375496,
+        "documentedMemberRate": 1
+      },
+      "issues": 26,
+      "sha256": "043dbd52c4d7f17fb337d1312aa18c4d04386d8953fe8b0c29d2ec2b7c733ebc",
+      "baseline": "155117f04e5527cd7f2ec97771cd93dbf7211e360df21d342ab0337e579da6a0"
+    }
+  },
+  "reusedProfiles": {
+    "report": "ee9a461a435be6c1657d3f532eaba49b4ca5414048964ff7fabe74378f8fc6c0",
+    "source": "9a47714d3713cc417fa6256538916001537272eb48eeafd69a619000f294876b",
+    "analyzer": "a701e8cb2bff28476c1243db84edd1735057609d5d7b32e8be8b431908d16e3d",
+    "conditions": [
+      "#if UNITY_EDITOR",
+      "#if UNITY_EDITOR || DEVELOPMENT_BUILD"
+    ],
+    "branches": 162,
+    "profiles": [
+      {
+        "symbols": [],
+        "statistics": {
+          "files": 662,
+          "systems": 22
+        },
+        "issues": [],
+        "verifiedProjections": 153
+      },
+      {
+        "symbols": [
+          "UNITY_EDITOR"
+        ],
+        "statistics": {
+          "files": 662,
+          "systems": 22
+        },
+        "issues": [],
+        "verifiedProjections": 153
+      },
+      {
+        "symbols": [
+          "DEVELOPMENT_BUILD"
+        ],
+        "statistics": {
+          "files": 662,
+          "systems": 22
+        },
+        "issues": [],
+        "verifiedProjections": 153
+      }
+    ],
+    "affected": [
+      {
+        "file": "Assets/Scripts/Systems/FirstRecharge/FirstRechargeSystem.cs",
+        "line": 107,
+        "condition": "#if UNITY_EDITOR || DEVELOPMENT_BUILD"
+      },
+      {
+        "file": "Assets/Scripts/Systems/FirstRecharge/FirstRechargeSystem.cs",
+        "line": 211,
+        "condition": "#if UNITY_EDITOR || DEVELOPMENT_BUILD"
+      },
+      {
+        "file": "Assets/Scripts/Systems/FirstRecharge/UI/UIFirstRecharge.cs",
+        "line": 131,
+        "condition": "#if UNITY_EDITOR || DEVELOPMENT_BUILD"
+      },
+      {
+        "file": "Assets/Scripts/Systems/FirstRecharge/UI/UIFirstRecharge.cs",
+        "line": 207,
+        "condition": "#if UNITY_EDITOR || DEVELOPMENT_BUILD"
+      },
+      {
+        "file": "Assets/Scripts/Systems/FirstRecharge/UI/UIFirstRecharge.cs",
+        "line": 376,
+        "condition": "#if UNITY_EDITOR || DEVELOPMENT_BUILD"
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/HomeSystem.cs",
+        "line": 51,
+        "condition": "#if UNITY_EDITOR || DEVELOPMENT_BUILD"
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/HomeSystem.cs",
+        "line": 759,
+        "condition": "#if UNITY_EDITOR || DEVELOPMENT_BUILD"
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/HomeSystem.Gm.cs",
+        "line": 1,
+        "condition": "#if UNITY_EDITOR || DEVELOPMENT_BUILD"
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/HomeVillageEntity.FirstRecharge.cs",
+        "line": 22,
+        "condition": "#if UNITY_EDITOR || DEVELOPMENT_BUILD"
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/HomeVillageEntity.FirstRecharge.cs",
+        "line": 92,
+        "condition": "#if UNITY_EDITOR || DEVELOPMENT_BUILD"
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/HomeVillageEntity.Gm.cs",
+        "line": 1,
+        "condition": "#if UNITY_EDITOR || DEVELOPMENT_BUILD"
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/UI/UIHome.cs",
+        "line": 237,
+        "condition": "#if UNITY_EDITOR || DEVELOPMENT_BUILD"
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/UI/UIHome.cs",
+        "line": 556,
+        "condition": "#if UNITY_EDITOR || DEVELOPMENT_BUILD"
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/UI/UIHome.Gm.cs",
+        "line": 6,
+        "condition": "#if UNITY_EDITOR || DEVELOPMENT_BUILD"
+      },
+      {
+        "file": "Assets/Scripts/Systems/Home/UI/UIHome.Gm.cs",
+        "line": 104,
+        "condition": "#if UNITY_EDITOR || DEVELOPMENT_BUILD"
+      },
+      {
+        "file": "Assets/Scripts/Systems/Recruit/RecruitEntity.Rewards.cs",
+        "line": 87,
+        "condition": "#if UNITY_EDITOR || DEVELOPMENT_BUILD"
+      }
+    ]
+  }
+}

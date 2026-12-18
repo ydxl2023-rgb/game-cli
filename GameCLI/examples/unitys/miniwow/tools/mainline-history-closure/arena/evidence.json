@@ -1,0 +1,196 @@
+{
+  "run": "D:\\ArenaRecovery_20261218_1654",
+  "historical": "D:\\sv_client\\game-cli\\GameCLI\\examples\\unitys\\miniwow\\client\\Library\\GameCLI\\Continuous\\JointArena-R2-guide\\20261218-083405-db1d0946",
+  "process": [
+    "2026-12-18T16:56:42.5668639+08:00 interrupt start 95816",
+    "2026-12-18T17:03:48.1709707+08:00 interrupt exited 95816 code 2",
+    "2026-12-18T17:04:05.278368+08:00 interrupt start 2400",
+    "2026-12-18T17:05:32.390952+08:00 interrupt killed 2400",
+    "2026-12-18T17:05:32.787406+08:00 interrupt exited 2400 code 99",
+    "2026-12-18T17:05:33.791654+08:00 resume start 104272",
+    "2026-12-18T17:06:00.004149+08:00 resume exited 104272 code 0",
+    "2026-12-18T17:06:01.009222+08:00 verify start 88056",
+    "2026-12-18T17:06:26.970223+08:00 verify exited 88056 code 0"
+  ],
+  "events": [
+    "2026-12-18T09:02:24.1984914Z 95816 interrupt 1 before",
+    "2026-12-18T09:02:25.9128892Z 95816 interrupt 1 entered",
+    "2026-12-18T09:03:45.9127932Z 95816 interrupt 4775 timeout ",
+    "2026-12-18T09:04:27.4360819Z 2400 interrupt 0 before",
+    "2026-12-18T09:04:32.8146088Z 2400 interrupt 1 entered",
+    "2026-12-18T09:05:15.4206585Z 2400 interrupt 2281 EnterClick",
+    "2026-12-18T09:05:32.1908578Z 2400 interrupt 2833 BattleCharacterAttr(Clone),BattleCharacterAttr(Clone),BattleCharacterAttr(Clone),BattleCharacterAttr(Clone),BattleCharacterAttr(Clone),BattleCharacterAttr(Clone),BattleCharacterAttr(Clone),BattleCharacterAttr(Clone),BattleCharacterAttr(Clone),BattleCharacterAttr(Clone),Inspect,Inspect,Inspect,Speed,Skip,Shop,History,Reward,Defense,Challenge,RankExit,player_0,player_1,player_2,RepairClick,HornClick,GmOpen,MapClick,ChatClick,TaskChapterPlate,TaskClick,OpenClick,OpenClick,OpenClick,OpenClick,OpenClick,OpenClick,OpenClick,OpenClick,OpenClick,OpenClick,OpenClick,OpenClick,OpenClick,OpenClick,OpenClick,OpenClick,OpenClick,OpenClick,OpenClick,SettingsClick,LeaderPlate",
+    "2026-12-18T09:05:32.2958958Z 2400 interrupt 2833 battle",
+    "2026-12-18T09:05:44.0387028Z 104272 resume 0 before",
+    "2026-12-18T09:05:46.4845916Z 104272 resume 1 entered",
+    "2026-12-18T09:05:52.1897092Z 104272 resume 246 EnterClick",
+    "2026-12-18T09:05:54.8741157Z 104272 resume 280 Skip",
+    "2026-12-18T09:05:54.8967318Z 104272 resume 280 reopened",
+    "2026-12-18T09:05:55.3715167Z 104272 resume 308 ResultExit",
+    "2026-12-18T09:05:55.9091674Z 104272 resume 338 HistoryExit",
+    "2026-12-18T09:05:56.3978102Z 104272 resume 367 RankExit",
+    "2026-12-18T09:05:56.9125585Z 104272 resume 397 home",
+    "2026-12-18T09:06:13.3644140Z 88056 verify 0 before",
+    "2026-12-18T09:06:15.8552268Z 88056 verify 1 entered",
+    "2026-12-18T09:06:17.8380040Z 88056 verify 5 EnterClick",
+    "2026-12-18T09:06:23.8320752Z 88056 verify 282 RepairClick,HornClick,GmOpen,MapClick,ChatClick,TaskChapterPlate,TaskClick,OpenClick,OpenClick,OpenClick,OpenClick,OpenClick,OpenClick,OpenClick,OpenClick,OpenClick,OpenClick,OpenClick,OpenClick,OpenClick,OpenClick,OpenClick,OpenClick,OpenClick,OpenClick,OpenClick,SettingsClick,LeaderPlate",
+    "2026-12-18T09:06:23.8510750Z 88056 verify 282 home"
+  ],
+  "raw": {
+    "interrupt.log": "9fa5a6b259304744afd442bf41f1ac5337e30153539f94b7c9d6f7f6508ffb44",
+    "resume.log": "5376769804b471e5953f8815080a41466a2b3ee24212bce270556b87db72d1ef",
+    "verify.log": "6a71cce71d694f22e7c7e69350a1353d0202efe725e564c053567fe0d8f5aed1",
+    "process.txt": "5f794116910d72589ec5eb7c26012fb06ab3ee06724777785d28e7ab06e8d450",
+    "events.txt": "96d873ca70494321010e976a299b15e795c46c277c38294809b49092224bdb2b",
+    "submitted.json": "56fb583bca546a4a56f68d69a587b31d7cb11ec05a2ba6535f33494e9de383d0"
+  },
+  "snapshots": {
+    "interrupt-before": {
+      "sha256": "56fb583bca546a4a56f68d69a587b31d7cb11ec05a2ba6535f33494e9de383d0",
+      "pending": 1,
+      "items": {
+        "70008": 2698,
+        "70041": 9,
+        "70042": 30,
+        "190003": 6
+      },
+      "rank": 443,
+      "points": 1030,
+      "revision": 2,
+      "archiveHash": "95d4f3dd43864508545b4524d2396ffcd409f87e1559d7fb508c4cb4a18ea65c",
+      "participation": 1,
+      "task": {
+        "id": 61502,
+        "progress": 1,
+        "status": 1
+      },
+      "receipts": 94
+    },
+    "interrupt-battle": {
+      "sha256": "f378babe4255ff8f8b60e577cff539de227d9a85b4be997d2df88dc8362362d2",
+      "pending": 1,
+      "items": {
+        "70008": 2698,
+        "70041": 9,
+        "70042": 30,
+        "190003": 6
+      },
+      "rank": 443,
+      "points": 1030,
+      "revision": 2,
+      "archiveHash": "95d4f3dd43864508545b4524d2396ffcd409f87e1559d7fb508c4cb4a18ea65c",
+      "participation": 1,
+      "task": {
+        "id": 61502,
+        "progress": 1,
+        "status": 1
+      },
+      "receipts": 94
+    },
+    "resume-before": {
+      "sha256": "f378babe4255ff8f8b60e577cff539de227d9a85b4be997d2df88dc8362362d2",
+      "pending": 1,
+      "items": {
+        "70008": 2698,
+        "70041": 9,
+        "70042": 30,
+        "190003": 6
+      },
+      "rank": 443,
+      "points": 1030,
+      "revision": 2,
+      "archiveHash": "95d4f3dd43864508545b4524d2396ffcd409f87e1559d7fb508c4cb4a18ea65c",
+      "participation": 1,
+      "task": {
+        "id": 61502,
+        "progress": 1,
+        "status": 1
+      },
+      "receipts": 94
+    },
+    "resume-reopened": {
+      "sha256": "a5355af83f08917b9b23fd07da1777ff5abcafbfb52b7b93e37b723a5c945789",
+      "pending": 1,
+      "items": {
+        "70008": 2698,
+        "70041": 9,
+        "70042": 30,
+        "190003": 6
+      },
+      "rank": 443,
+      "points": 1030,
+      "revision": 2,
+      "archiveHash": "95d4f3dd43864508545b4524d2396ffcd409f87e1559d7fb508c4cb4a18ea65c",
+      "participation": 1,
+      "task": {
+        "id": 61502,
+        "progress": 1,
+        "status": 1
+      },
+      "receipts": 94
+    },
+    "resume-home": {
+      "sha256": "e7f3dbfae251cbd3a89f75628887fb573149e15c12fc054efcafb1ebbd76d2a9",
+      "pending": 0,
+      "items": {
+        "70008": 2698,
+        "70041": 9,
+        "70042": 30,
+        "190003": 6
+      },
+      "rank": 443,
+      "points": 1030,
+      "revision": 3,
+      "archiveHash": "95d4f3dd43864508545b4524d2396ffcd409f87e1559d7fb508c4cb4a18ea65c",
+      "participation": 1,
+      "task": {
+        "id": 61502,
+        "progress": 1,
+        "status": 1
+      },
+      "receipts": 94
+    },
+    "verify-before": {
+      "sha256": "3926a80aa0f83a29a63588fe6652bfa182f38170f91c8602b15c18da8bf40dd2",
+      "pending": 0,
+      "items": {
+        "70008": 2698,
+        "70041": 9,
+        "70042": 30,
+        "190003": 6
+      },
+      "rank": 443,
+      "points": 1030,
+      "revision": 3,
+      "archiveHash": "95d4f3dd43864508545b4524d2396ffcd409f87e1559d7fb508c4cb4a18ea65c",
+      "participation": 1,
+      "task": {
+        "id": 61502,
+        "progress": 1,
+        "status": 1
+      },
+      "receipts": 94
+    },
+    "verify-home": {
+      "sha256": "6a0728e260cfac7cad886cb439d0261e7095e72964a079bd11ef117fe128d37e",
+      "pending": 0,
+      "items": {
+        "70008": 2698,
+        "70041": 9,
+        "70042": 30,
+        "190003": 6
+      },
+      "rank": 443,
+      "points": 1030,
+      "revision": 3,
+      "archiveHash": "95d4f3dd43864508545b4524d2396ffcd409f87e1559d7fb508c4cb4a18ea65c",
+      "participation": 1,
+      "task": {
+        "id": 61502,
+        "progress": 1,
+        "status": 1
+      },
+      "receipts": 94
+    }
+  }
+}

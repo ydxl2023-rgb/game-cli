@@ -1,0 +1,112 @@
+{
+  "id": "MW-076",
+  "title": "任务、对话与引导基础机制补齐及独立验收",
+  "milestone": "M4",
+  "priority": "P0",
+  "sort_order": 7034,
+  "depends_on": [
+    "MW-025",
+    "MW-035",
+    "MW-038",
+    "MW-041",
+    "MW-070",
+    "MW-072",
+    "MW-075",
+    "MW-077"
+  ],
+  "original_task_ids": [],
+  "definition": {
+    "id": "MW-076",
+    "scope": "用户批准按基础范围结案。负责通用任务、对话、导航引导、领奖及恢复机制和已有玩法真实接入。独立验收以五轮合并的可执行基础用例为限。未来玩法负责各自真实观察、奖励消费、页面及目标，MW-057 汇总全主线验收。原件及调用差异按 DEFERRED 单列，未签未验证分支。",
+    "title": "任务、对话与引导基础机制补齐及独立验收",
+    "evidence": [
+      {
+        "kind": "用户明确的A基础机制与B内容阶段、依赖及独立完成门槛",
+        "path": "tools/development-tasks/TASK-DIALOGUE-GUIDE-FOUNDATION-PLAN.md"
+      },
+      {
+        "kind": "基础系统职责及进入集中内容的硬门槛",
+        "path": "tools/development-tasks/SYSTEM-DEVELOPMENT-ROADMAP.md"
+      },
+      {
+        "kind": "既有引擎/观察/状态与参数支持的历史依据，实施须核当前代码及证据",
+        "path": "tools/task-system/README.md"
+      },
+      {
+        "kind": "主线位置与条件映射起点，不是机制运行验收",
+        "path": "tools/development-tasks/chapter-task-capabilities.csv"
+      },
+      {
+        "kind": "MW-076 外部消费者、原目标和后续联验要求，不代表已经通过",
+        "path": "tools/task-dialogue-guide-foundation/DEFERRED.md"
+      },
+      {
+        "kind": "五轮合并结论及未验范围，保留原全系统口径",
+        "path": "tools/task-dialogue-guide-foundation/independent/round05.md"
+      },
+      {
+        "kind": "调整后基础交付范围及证据",
+        "path": "tools/task-dialogue-guide-foundation/DELIVERY.md"
+      }
+    ],
+    "priority": "P0",
+    "workKind": "system-delivery",
+    "dependsOn": [
+      "MW-025",
+      "MW-035",
+      "MW-038",
+      "MW-041",
+      "MW-070",
+      "MW-072",
+      "MW-075",
+      "MW-077"
+    ],
+    "milestone": "M4",
+    "sortOrder": 7034,
+    "acceptance": [
+      "实际回查原任务/章节/条件/奖励/对话/引导/开放及相关玩法代码、原配置和目标框架，按当前数据核114章754任务位置、43类主线条件与所有参数/动作类型，形成原方法字段到机制/实现缺口/真实消费者/配置契约/证据矩阵，不以枚举或旧首章通过代签。",
+      "补齐实际需要的当前/累计/激活基线、参数形状与可信观察、匹配拒绝/重复防重、状态与待领奖、整批奖励/AutoUse真实消费者、章节数组及章界，任务页/HUD及原流程有真实证据，不能把导航或对话播放当业务成功。",
+      "对话条件分支/节点及完成语义、导航目标/页面/按钮、引导条件动作/后继/等待重试/取消替换迟到与可见表现、必要持久检查点、旧档与完整重启、系统清理按原机制完整；新机制/页面/消费者不得留内容工单。",
+      "按已有玩法和代表配置核基础能力，区分自然运行、隔离检查与未验。未开发玩法逐项指定工单及真实联验要求。保留原轮次，不以基础结案代签全主线。",
+      "交付已支持条件参数、奖励、对话引导动作/目标/页面、资源及限制清单，功能/原UI动态/规范独立三签及最新用户完整原档恢复。基础完成与章节自然内容分别报告；旧004至008按各自定义核收口，不自动改done。",
+      "正式整批前集中验证完整实际工具链、原MP4/异常收尾/最新全档恢复；首次最多3轮，2026-12-14 用户追加专项第4和第5轮，保留前三轮，专项通过立即结束，第5轮后不得自动追加，整体收齐后集中修复并按影响复验。真实核既有同范围轮次，不换编号重置，不无限预检续证或逐点验修，工具失败/业务未验与产品缺陷分开。",
+      "2026-12-14门禁：077完整装备须补齐三槽/制造与一次性图纸、真实三店柜台、锁定分解/强化词条、转售及42属性消费者、ForgeAnyEquipment激活基线与四材限定补给；未实现机制不留资源或配表。原034/051按各自定义独立核收口，旧轮次及已验成果保留。"
+    ],
+    "deliverables": [
+      "正式基础实现/源配置/原UI及方法差异契约",
+      "机制/参数/动作与真实消费者证据矩阵及可配置能力清单",
+      "唯一轮次及分类缺陷、独立三签/原始CLI和原MP4索引、最新用户全档恢复；章节内容独立后继"
+    ],
+    "initialStatus": "planned",
+    "originalTaskIds": []
+  },
+  "definition_sha256": "bbaf0226d9d77640e0598f062fbed4f54936fa5ee4907661ba3a3f4acc4dd89a",
+  "status": "done",
+  "assignee": null,
+  "progress_notes": "\n2026-12-14 MW-076 完成全表机制盘点，接入章节页、领奖、对话、引导、检查点。第三轮复验三组通过，三轮已用尽。独立整体验收未通过，仍有 16 类外部条件、46 键 82 节点未匹配、两附图及未验分支。未启动集中配表。 见 tools/task-dialogue-guide-foundation/DELIVERY.md、ROUNDS.md。\n2026-12-14 MW-076 追加第4、5轮已结束。合并已安排基础用例通过，5个 NeedSave 实际确认并重启，双镜像恢复通过。16类条件延至13张玩法工单，46键含45外部关联及1原调用差异，62202指向矛盾，附图29/30缺件，动态覆盖边界见独立报告。全主线未签，额度用完。 见 tools/task-dialogue-guide-foundation/DELIVERY.md、ROUNDS.md。\n2026-12-14 用户批准拆分签收范围。按五轮合并通过的基础用例结案，原10项基础交付完成。未签全主线。延期玩法在所属工单验收，原件和调用差异见 DEFERRED，MW-057 汇总。原五轮记录及上限不变。\n[2026-12-15 质量专项 d41cd7b8] 公告已展开时插入每日可暂停续播。61423 达成未领章奖，未推进第 15 章。 证据见 examples/unitys/miniwow/tools/quality-01-14/REPORT.md\n[2026-12-15 质量专项追加 R3-R4 d41cd7b8] 沿用公告插窗恢复证据，61423 达成未领取状态保留。未推进第 15 章。 证据见 examples/unitys/miniwow/tools/quality-01-14/BATCH-REPORT.md",
+  "completion_evidence": [
+    {
+      "kind": "MW-076 基础范围结案与未验边界",
+      "path": "tools/task-dialogue-guide-foundation/DELIVERY.md"
+    },
+    {
+      "kind": "MW-076 基础范围结案与未验边界",
+      "path": "tools/task-dialogue-guide-foundation/independent/round05.md"
+    },
+    {
+      "kind": "MW-076 基础范围结案与未验边界",
+      "path": "tools/task-dialogue-guide-foundation/ROUNDS.md"
+    },
+    {
+      "kind": "MW-076 基础范围结案与未验边界",
+      "path": "tools/task-dialogue-guide-foundation/DEFERRED.md"
+    },
+    {
+      "kind": "MW-076 基础范围结案与未验边界",
+      "path": "tools/task-dialogue-guide-foundation/evidence/raw-index.json"
+    }
+  ],
+  "created_at": "2026-12-14T03:01:20.603Z",
+  "definition_updated_at": "2026-12-14T09:28:16.165Z",
+  "progress_updated_at": "2026-12-15T12:18:01.059Z"
+}

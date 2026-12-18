@@ -1,0 +1,128 @@
+{
+  "id": "MW-044",
+  "title": "接入圣印装配与属性生效",
+  "milestone": "M4",
+  "priority": "P2",
+  "sort_order": 15005,
+  "depends_on": [
+    "MW-043",
+    "MW-063"
+  ],
+  "original_task_ids": [
+    61505
+  ],
+  "definition": {
+    "id": "MW-044",
+    "scope": "圣印获得、品质/槽位、装卸和属性；保持塔奖励与背包/英雄一致。 含 MW-076 联验。HaveStatueNumber 按真实装配过滤，接府邸、选择和装备页面。三种 GiveTotemEffect 与整批奖励原子到账联验。62202 的原宠物引导矛盾须回查原依据，禁止自行改绑。",
+    "title": "接入圣印装配与属性生效",
+    "evidence": [
+      {
+        "kind": "能力覆盖、首次出现顺序及批次规划；不是运行签收",
+        "path": "tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md"
+      },
+      {
+        "kind": "章节原始顺序、目标与导航",
+        "path": "research/config-study/CHAPTER-EXPERIENCE.md"
+      },
+      {
+        "kind": "754项任务与43类条件全量归类",
+        "path": "tools/development-tasks/chapter-task-capabilities.csv"
+      },
+      {
+        "kind": "MW-076 外部消费者、原目标和后续联验要求，不代表已经通过",
+        "path": "tools/task-dialogue-guide-foundation/DEFERRED.md"
+      }
+    ],
+    "priority": "P2",
+    "workKind": "capability-increment",
+    "dependsOn": [
+      "MW-043",
+      "MW-063"
+    ],
+    "milestone": "M4",
+    "sortOrder": 15005,
+    "acceptance": [
+      "先核对原作消费方法、现有本地实现及目标框架机制，记录必要产品规则差异；已有功能只补缺口。",
+      "所需业务真实成功后才更新任务；资源不足、重复提交、取消和完整重启恢复有范围相符的证据。",
+      "纯参数扩展用至少两组代表参数验证，不新增任务ID专用分支；不要求提前实现后续章节未用到的高级功能。",
+      "UI检查锚点、伸缩和主要交互；按差异复验，未改部分有明确依据后复用既有证据。",
+      "真实绿色圣印装配才计数，至少两组圣印定义可配置，卸下和重进属性不叠加。",
+      "MW-076 必验。HaveStatueNumber 按真实装配过滤，接府邸、选择和装备页面。三种 GiveTotemEffect 与整批奖励原子到账联验。62202 的原宠物引导矛盾须回查原依据，禁止自行改绑。 用真实存档和页面实点验证前往、成功、拒绝或取消、防重和完整重启，保留业务收据、原片与恢复证据。不得以事件声明或配表代替。"
+    ],
+    "deliverables": [
+      "能力范围与参考机制、产品差异记录",
+      "配置源表、原资源引用及代表性运行证据"
+    ],
+    "parallelRule": "按首次任务顺序优先分配资源；dependsOn只保留能力输入/阶段验收门槛。能力代表场景开发可并行，自然章节在内容/集成工单验收。",
+    "firstRequired": {
+      "chapter": 15,
+      "position": 5
+    },
+    "initialStatus": "planned",
+    "openQuestions": [
+      "相关原作服务端规则或完整参考链不足时先补证并明确本地规则，不从任务文案推导实现。"
+    ],
+    "originalTaskIds": [
+      61505
+    ],
+    "planningRevision": "2026-12-03-parallel",
+    "firstRequiredTaskId": 61505
+  },
+  "definition_sha256": "cb54eab234064dd911b98ae287b5812a7631c26e69207af26c0836e5ef0d79be",
+  "status": "done",
+  "assignee": null,
+  "progress_notes": "2026-12-16 圣印装配与强化同批开始，沿用塔实例，用户已确认词条、快速强化及晋升规则。共用轮次见 tools/statue-system/ROUNDS.md。\n2026-12-16 与 MW-045 共用三轮整体验收，通过当前能力范围。61506 开塔、首胜、61507 手领 10102、1031 引导装配、61505 手领 70001×10 和重启通过，停第15章。127 实战战力 704→978，替换、扫荡、铁匠投影与防重已核。未来装配目标和含词条晋升按隔离及后续联验，详 tools/statue-system/ROUNDS.md。",
+  "completion_evidence": [
+    {
+      "kind": "圣印系统同批交付",
+      "path": "tools/statue-system/README.md"
+    },
+    {
+      "kind": "圣印系统同批交付",
+      "path": "tools/statue-system/ROUNDS.md"
+    },
+    {
+      "kind": "圣印系统同批交付",
+      "path": "tools/statue-system/config/README.md"
+    },
+    {
+      "kind": "圣印系统同批交付",
+      "path": "tools/statue-system/ui/README.md"
+    },
+    {
+      "kind": "圣印系统同批交付",
+      "path": "tools/statue-system/battle/README.md"
+    },
+    {
+      "kind": "圣印系统同批交付",
+      "path": "tools/statue-system/isolated/results.json"
+    },
+    {
+      "kind": "圣印系统同批交付",
+      "path": "tools/statue-system/independent/R1.md"
+    },
+    {
+      "kind": "圣印系统同批交付",
+      "path": "tools/statue-system/independent/R2.md"
+    },
+    {
+      "kind": "圣印系统同批交付",
+      "path": "tools/statue-system/independent/R2-chapter.md"
+    },
+    {
+      "kind": "圣印系统同批交付",
+      "path": "tools/statue-system/independent/R2-inventory.md"
+    },
+    {
+      "kind": "圣印系统同批交付",
+      "path": "tools/statue-system/independent/R3.md"
+    },
+    {
+      "kind": "圣印系统同批交付",
+      "path": "tools/statue-system/independent/R3-inventory.md"
+    }
+  ],
+  "created_at": "2026-12-03T10:55:03.227Z",
+  "definition_updated_at": "2026-12-14T09:18:38.938Z",
+  "progress_updated_at": "2026-12-16T11:16:15.529Z"
+}

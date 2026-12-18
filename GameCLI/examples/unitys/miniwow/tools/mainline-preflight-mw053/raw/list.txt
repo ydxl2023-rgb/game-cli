@@ -1,0 +1,1064 @@
+[
+  {
+    "id": "MW-001",
+    "title": "校准现有入口与运行时基线",
+    "milestone": "M0",
+    "priority": "P0",
+    "status": "planned",
+    "depends_on": [],
+    "assignee": null,
+    "progress_notes": ""
+  },
+  {
+    "id": "MW-002",
+    "title": "确定新手初始状态与本地规则边界",
+    "milestone": "M0",
+    "priority": "P0",
+    "status": "planned",
+    "depends_on": [
+      "MW-001"
+    ],
+    "assignee": null,
+    "progress_notes": ""
+  },
+  {
+    "id": "MW-003",
+    "title": "建立章节、任务、引导配置源表",
+    "milestone": "M0",
+    "priority": "P0",
+    "status": "planned",
+    "depends_on": [
+      "MW-002"
+    ],
+    "assignee": null,
+    "progress_notes": ""
+  },
+  {
+    "id": "MW-004",
+    "title": "实现任务状态与领奖事务",
+    "milestone": "M0",
+    "priority": "P0",
+    "status": "in_progress",
+    "depends_on": [
+      "MW-003"
+    ],
+    "assignee": null,
+    "progress_notes": "TaskSystem、TaskCollectionEntity、TaskEntity已实现并通过40项规则检查及实际登录/返回事件链验证。奖励整批提交接口已验证，真实经济接收方尚未接入；保持进行中。记录：tools/task-system/README.md\n2026-12-14 MW-076 60432 经原建筑对话待领、整批手领，实收 76001×30 和 76002×15，唯一收据。60435 章界和 60753 激活已验证，重复/异常与全部条件仍待联验。 见 tools/task-dialogue-guide-foundation/DELIVERY.md、ROUNDS.md。\n2026-12-14 MW-076 第4轮隔离验证真实收据补偿、奖励拒绝及重复确认。第5轮 60432 同帧两击实收 76001×30、76002×15，唯一收据。重入和异常仅单元或 IL，保留未验边界。 见 tools/task-dialogue-guide-foundation/DELIVERY.md、ROUNDS.md。"
+  },
+  {
+    "id": "MW-005",
+    "title": "实现存档与任务恢复",
+    "milestone": "M0",
+    "priority": "P0",
+    "status": "in_progress",
+    "depends_on": [
+      "MW-004"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-11-26 开场首段：新增TaskCollection本地进度/领取收据和Home开场阶段保存，沿用StorageKey；重启恢复60002已验证。未实现全产品经济存档、多账号、云同步或NeedSave引导节点检查点。\n2026-12-14 MW-076 首轮 60432、60435、60756、8026 完整重启与双镜像恢复通过，第三轮确认 8026 中断恢复后唯一，未签损坏存档及跨键写中断。 见 tools/task-dialogue-guide-foundation/DELIVERY.md、ROUNDS.md。\n2026-12-14 MW-076 追加核验读档先校验再发布、真实收据幂等补偿、代表任务离线承接，8023 到 8027 实际确认并重启，档案镜像恢复通过。未做磁盘故障或强杀。 见 tools/task-dialogue-guide-foundation/DELIVERY.md、ROUNDS.md。"
+  },
+  {
+    "id": "MW-006",
+    "title": "实现任务栏和章节任务页",
+    "milestone": "M0",
+    "priority": "P0",
+    "status": "in_progress",
+    "depends_on": [
+      "MW-004"
+    ],
+    "assignee": null,
+    "progress_notes": "\n2026-12-14 MW-076 已有主城任务栏与章节入口，预检 HUD 和首轮章节 60432 实际点击、手领与安全区。HUD 独立全范围尚未验完。 见 tools/task-dialogue-guide-foundation/DELIVERY.md、ROUNDS.md。\n2026-12-14 MW-076 主城绑定任务身份和状态。第5轮 HUD 同帧防误触、正常后续前往、场景领奖、重启通过。独立范围外不代签。 见 tools/task-dialogue-guide-foundation/DELIVERY.md、ROUNDS.md。"
+  },
+  {
+    "id": "MW-007",
+    "title": "实现场景目标和交互气泡",
+    "milestone": "M0",
+    "priority": "P0",
+    "status": "planned",
+    "depends_on": [
+      "MW-001",
+      "MW-003"
+    ],
+    "assignee": null,
+    "progress_notes": ""
+  },
+  {
+    "id": "MW-008",
+    "title": "实现任务导航与引导节点执行",
+    "milestone": "M0",
+    "priority": "P0",
+    "status": "in_progress",
+    "depends_on": [
+      "MW-006",
+      "MW-007"
+    ],
+    "assignee": null,
+    "progress_notes": "已实现表达式缓存引导执行、Wait动作、条件阻塞/重试、完成分支和取消句柄。导航/对话/手指等实际消费者与任务UI待接入，未完成场景引导验收。记录：tools/task-system/README.md\n2026-12-14 MW-076 引导执行器、地图与页面接收、手指和生命周期已有实现，实际动作见本轮记录。未代签首章全部跳转及失败分支。 见 tools/task-dialogue-guide-foundation/DELIVERY.md、ROUNDS.md。\n2026-12-14 MW-076 第4轮通过真实 201001 发现手指、替换和遮罩帧核查；迟到处理、强弱策略另有单元证据，未签全量首章。 见 tools/task-dialogue-guide-foundation/DELIVERY.md、ROUNDS.md。"
+  },
+  {
+    "id": "MW-009",
+    "title": "接入开场剧情与首次进入分支",
+    "milestone": "M1",
+    "priority": "P0",
+    "status": "done",
+    "depends_on": [
+      "MW-005"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-11-26 开场首段：原视频29.75秒、独立原音乐、自然结束、确认跳过、取消继续、老档不重播已实测。视频中退出无播放器/纹理/页面/场景/Runtime残留，重进可播放。"
+  },
+  {
+    "id": "MW-010",
+    "title": "制作火灾村庄与剧情阶段表现",
+    "milestone": "M1",
+    "priority": "P0",
+    "status": "in_progress",
+    "depends_on": [
+      "MW-005",
+      "MW-007"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-11-26 开场首段：本轮只实现交易行火焰、目标圈和喷水表现，使用原火焰贴图的原生适配。完整烧毁模型、原粒子、其他火灾阶段与商人场景Spine生成尚未恢复。\n2026-11-26 60001场景结果：原交易行烧毁模型→原初始修复模型，原NPC_auction_2绑定ActorEntity/ActorShape，水井状态恢复；救火完成即生效，领取前/后完整重启均通过。原资源飞行动画、喷水粒子和UI还原仍待，不标记完整原作表现完成。"
+  },
+  {
+    "id": "MW-011",
+    "title": "实现取水和交易行救火",
+    "milestone": "M1",
+    "priority": "P0",
+    "status": "in_progress",
+    "depends_on": [
+      "MW-008",
+      "MW-010"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-11-26 开场首段：可玩60001流程已通过：原水井范围取水10、原NavMesh移动、交易行1.5秒救火扣10、3043对话、显式领取、跟踪60002。中断保留水且可恢复。原模型切换/场景商人生成/原喷水粒子验收仍待，不能标记完整原作表现完成。\n2026-11-26 60001场景结果：原交易行烧毁模型→原初始修复模型，原NPC_auction_2绑定ActorEntity/ActorShape，水井状态恢复；救火完成即生效，领取前/后完整重启均通过。原资源飞行动画、喷水粒子和UI还原仍待，不标记完整原作表现完成。"
+  },
+  {
+    "id": "MW-012",
+    "title": "实现旅店与医院连续救火",
+    "milestone": "M1",
+    "priority": "P0",
+    "status": "review",
+    "depends_on": [
+      "MW-011"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-11-26 60002：原水井导航取水10→旅店5→原3053对白→医院5→领取60003；旅店原初始模型、店主ActorShape、医院priest_initial_2已接通。旅店对白重启保留5水、医院途中退出不扣水、未领取和已领取重启均通过。原资源飞行动画、世界气泡及全身对白布局尚未还原。"
+  },
+  {
+    "id": "MW-013",
+    "title": "实现清理横梁和救援",
+    "milestone": "M1",
+    "priority": "P0",
+    "status": "review",
+    "depends_on": [
+      "MW-012"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-11-26 60003：原医院目标导航，清理3秒→priest_initial_3→独立救人1秒→自动领取60003→跟踪60004并切回priest_initial。清理过程中退出、清理后重启、救人移动中退出、自动领取后重启均通过。烟尘使用原贴图的本地粒子适配，原动画和世界气泡未完全还原；未实现60004英雄招募。"
+  },
+  {
+    "id": "MW-014",
+    "title": "实现英雄接收与加伦招募",
+    "milestone": "M1",
+    "priority": "P0",
+    "status": "review",
+    "depends_on": [
+      "MW-013",
+      "MW-004"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-11-26 五任务实现与验收：60004招募→60101医院修复→60102购买宁神花→60103生产药剂→60104治疗→跟踪60105。实际按钮、多次重启、治疗中退出、重复领奖、资源不足和Actor生命周期测试通过，Console零错误。费用、奖励与建成模型有原作证据；生命百分比、即时1:1配方和初始资产采用明确记录的本地方案。UI复用Home对话层，未宣称原作全部经营页已复刻。英雄125真实归属、获得确认后领取、重进不重复授予已验证。"
+  },
+  {
+    "id": "MW-015",
+    "title": "验收登录至加伦招募体验",
+    "milestone": "M1",
+    "priority": "P0",
+    "status": "done",
+    "depends_on": [
+      "MW-009",
+      "MW-014"
+    ],
+    "assignee": null,
+    "progress_notes": "\n2026-12-02 首章收尾：已开始独立新档自然开场回归，首轮停在黑屏Movie且未自然结束，已保留失败截图/CLI并完整恢复当前用户三键；正在诊断视频，未标完成。\n2026-12-02 首章收尾：234142开发鲜档开场及后续自然电影实际结束并走完首章；233709仍存在prepared/frame-1/time0间歇原生停播，失败未改写为通过。候选移交独立开场/skip/cancel/各救火边界恢复验收，未标完成。所有已结束测试均恢复GameCLI/Miniwow当前用户原生三键。\n2026-12-02 首章收尾：2026-12-03: Independent acceptance rejected candidate 5afb1d09 for a real hospital-reconstruction regression: shared navigation rows60021/60004 were deleted. Repaired merge-by-buildingID and reused native recruitment entrance binding. Full hospital rebuild preserved all five navigation rows byte-for-byte; actual TaskClick to Brother/Horn development checks passed with Console0 and exact native restore. New candidate7b6aad8d29247d92759090fbeb0885919734c65cb721f19379cb0a9aa4b8b9ca is frozen and handed back for independent tail preflight, fresh18 and remaining matrices. Old failed candidate is retained and cannot be signed off. No task marked done; MW026 remains excluded.\n2026-12-02 首章收尾：2026-12-03：独立整章发现A02：60106哨子83010已正确发奖，但奖励飘字显示表和图标映射漏项，协程越界；旧7b6候选拒绝。已按原共享HomeBuildingItem显示机制补原作物品与本地化，UnityCLI Excel dry-run/write及正常e2cs导表全验证通过，制作时覆盖校验首章4类奖励。真实兄弟剧情完成→完整Stop/Play→手领60106定向开发回归通过，哨子1、实际图标、Console0、原用户native完整恢复。当前新候选6e26125ab9d715c23b837dd32166f778008f05ea65cd7459ee5e01e7fa27d829（5290文件）已再次交独立复验、完整fresh18及剩余矩阵；均未标done，MW026不开发。\n2026-12-02 首章收尾：2026-12-03：当前候选独立全新档正常完成开场，真实prepared/started/finished及原始帧留存；实际携水、清障、接收英雄、完成未领等节点完整Stop→Play恢复，准备中跳过/返回及取消清理通过。60106漏配哨子显示已补原物品/本地化并独立实帧、caption、到账一次与Console0复验。保留旧失败，不宣称原生播放器在所有后台环境绝无问题。"
+  },
+  {
+    "id": "MW-016",
+    "title": "实现建筑集合与医院修复",
+    "milestone": "M2",
+    "priority": "P1",
+    "status": "review",
+    "depends_on": [
+      "MW-014",
+      "MW-003"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-11-26 五任务实现与验收：60004招募→60101医院修复→60102购买宁神花→60103生产药剂→60104治疗→跟踪60105。实际按钮、多次重启、治疗中退出、重复领奖、资源不足和Actor生命周期测试通过，Console零错误。费用、奖励与建成模型有原作证据；生命百分比、即时1:1配方和初始资产采用明确记录的本地方案。UI复用Home对话层，未宣称原作全部经营页已复刻。医院60018正式修复扣280并显示priest/priest；与灭火后的priest_initial分离。\n2026-11-26 医院UI前置研究：已核对原作修复气泡→建成后ConsumableShopPage，建立propHomeBuilding六表并通过导表验证。记录200等级、1050商品、21条件和45直接资源引用；51至200级首商品恢复算法与原数组长度冲突的150条记录保留待查。首级费用280、服务价50、治疗4秒、恢复100%已核对。医院UI尚未替换，运行中VillageSetting仍待接入迁移，不能视为UI完成。详见tools/hospital-ui/README.md。"
+  },
+  {
+    "id": "MW-017",
+    "title": "接入功能开放和入口显示条件",
+    "milestone": "M2",
+    "priority": "P1",
+    "status": "done",
+    "depends_on": [
+      "MW-016"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-11-26 医院UI前置研究：已核对原作修复气泡→建成后ConsumableShopPage，建立propHomeBuilding六表并通过导表验证。记录200等级、1050商品、21条件和45直接资源引用；51至200级首商品恢复算法与原数组长度冲突的150条记录保留待查。首级费用280、服务价50、治疗4秒、恢复100%已核对。医院UI尚未替换，运行中VillageSetting仍待接入迁移，不能视为UI完成。详见tools/hospital-ui/README.md。\n2026-12-02 首章收尾：核对当前医院60004、旅店/探索60101的原配置及实体开放机制。正在补足真实入口前后、直接请求和重登证据，不安装无关SV系统，不把任务关联当完成。\n2026-12-02 首章收尾：当前源配置及实体条件为医院claimed60004，旅店/探索claimed60101；未引入无关SV服务。开发鲜档已自然跨越门控，候选已交独立验收补足完成未领、实际入口、直接意图和重启恢复证据；仍待签收，不把任务关联当业务完成。\n2026-12-02 首章收尾：2026-12-03: Independent acceptance rejected candidate 5afb1d09 for a real hospital-reconstruction regression: shared navigation rows60021/60004 were deleted. Repaired merge-by-buildingID and reused native recruitment entrance binding. Full hospital rebuild preserved all five navigation rows byte-for-byte; actual TaskClick to Brother/Horn development checks passed with Console0 and exact native restore. New candidate7b6aad8d29247d92759090fbeb0885919734c65cb721f19379cb0a9aa4b8b9ca is frozen and handed back for independent tail preflight, fresh18 and remaining matrices. Old failed candidate is retained and cannot be signed off. No task marked done; MW026 remains excluded.\n2026-12-02 首章收尾：2026-12-03：独立整章发现A02：60106哨子83010已正确发奖，但奖励飘字显示表和图标映射漏项，协程越界；旧7b6候选拒绝。已按原共享HomeBuildingItem显示机制补原作物品与本地化，UnityCLI Excel dry-run/write及正常e2cs导表全验证通过，制作时覆盖校验首章4类奖励。真实兄弟剧情完成→完整Stop/Play→手领60106定向开发回归通过，哨子1、实际图标、Console0、原用户native完整恢复。当前新候选6e26125ab9d715c23b837dd32166f778008f05ea65cd7459ee5e01e7fa27d829（5290文件）已再次交独立复验、完整fresh18及剩余矩阵；均未标done，MW026不开发。\n2026-12-02 首章收尾：2026-12-03：医院claimed60004、旅店/首图claimed60101的本地条件与实际请求/显示边界独立通过；覆盖完成未领、已领、直接请求、未支持条件及完整重启。未将任务关联当未来业务实现，服务端通知缺失采用明确本地策略，未安装无关SV服务或开发第二章。"
+  },
+  {
+    "id": "MW-018",
+    "title": "实现商店原料购买与库存",
+    "milestone": "M2",
+    "priority": "P1",
+    "status": "done",
+    "depends_on": [
+      "MW-016"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-11-26 五任务实现与验收：60004招募→60101医院修复→60102购买宁神花→60103生产药剂→60104治疗→跟踪60105。实际按钮、多次重启、治疗中退出、重复领奖、资源不足和Actor生命周期测试通过，Console零错误。费用、奖励与建成模型有原作证据；生命百分比、即时1:1配方和初始资产采用明确记录的本地方案。UI复用Home对话层，未宣称原作全部经营页已复刻。本轮完成宁神花77001购买；工单中的小鱼77011及任务60108仍待后续实现。\n2026-12-14 按原定义核定。60102、60108 各单买 1 达标，50 份原料由领奖另发。MW-075 第二轮实购宁神花 2、小鱼 1，扣 70 金币，制作及派遣与重启库存核平。"
+  },
+  {
+    "id": "MW-019",
+    "title": "实现医院药剂生产",
+    "milestone": "M2",
+    "priority": "P1",
+    "status": "done",
+    "depends_on": [
+      "MW-018"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-11-26 五任务实现与验收：60004招募→60101医院修复→60102购买宁神花→60103生产药剂→60104治疗→跟踪60105。实际按钮、多次重启、治疗中退出、重复领奖、资源不足和Actor生命周期测试通过，Console零错误。费用、奖励与建成模型有原作证据；生命百分比、即时1:1配方和初始资产采用明确记录的本地方案。UI复用Home对话层，未宣称原作全部经营页已复刻。原料扣除、药剂产出、任务累计和持久化已验证；服务器完整生产规则未恢复。\n2026-11-26 医院UI前置研究：已核对原作修复气泡→建成后ConsumableShopPage，建立propHomeBuilding六表并通过导表验证。记录200等级、1050商品、21条件和45直接资源引用；51至200级首商品恢复算法与原数组长度冲突的150条记录保留待查。首级费用280、服务价50、治疗4秒、恢复100%已核对。医院UI尚未替换，运行中VillageSetting仍待接入迁移，不能视为UI完成。详见tools/hospital-ui/README.md。\n2026-12-09：按本工单原definition三条分别独立验收通过并收口。不足不能产：原料0实际点击仅原泡；库存/累积无变化。；正确累计一次/产物：六实际原料-1/药+1/对应crafts+1，0.5飞料与3秒条结束不再次经济提交。；中断恢复无丢重复：真实活跃飞料Close/4秒重开已提交物品一次保留；未提交auto Return/Stop/Play不追产。 使用合法旧首招检查点续跑及明确机制输入；不宣称本轮从零开场或完整区域探索/狩猎/墓地。 独立报告tools/hospital-system/acceptance/OLD-MW019-MW020-INDEPENDENT-R.json，SHA256 cd4a9ff1aceacd36893ca363b3daa89611624fa90d1975a7d3e48da9f99e4dcf。保留历史记录；不以MW-065代签。"
+  },
+  {
+    "id": "MW-020",
+    "title": "实现英雄治疗与探索行为",
+    "milestone": "M2",
+    "priority": "P1",
+    "status": "done",
+    "depends_on": [
+      "MW-019",
+      "MW-014"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-11-26 五任务实现与验收：60004招募→60101医院修复→60102购买宁神花→60103生产药剂→60104治疗→跟踪60105。实际按钮、多次重启、治疗中退出、重复领奖、资源不足和Actor生命周期测试通过，Console零错误。费用、奖励与建成模型有原作证据；生命百分比、即时1:1配方和初始资产采用明确记录的本地方案。UI复用Home对话层，未宣称原作全部经营页已复刻。本轮完成60104真实到院消费与治疗；60105探索行为不在本轮五项内，仍待实现。\n2026-11-26 医院UI前置研究：已核对原作修复气泡→建成后ConsumableShopPage，建立propHomeBuilding六表并通过导表验证。记录200等级、1050商品、21条件和45直接资源引用；51至200级首商品恢复算法与原数组长度冲突的150条记录保留待查。首级费用280、服务价50、治疗4秒、恢复100%已核对。医院UI尚未替换，运行中VillageSetting仍待接入迁移，不能视为UI完成。详见tools/hospital-ui/README.md。\n2026-11-27：接入独立ExploreSystem及配置驱动首个本地探索事件。原NavMesh实际离村后执行采药，绝对类型计数驱动60105，真实任务栏领取10金币验证；探索中重进从原出口恢复，记录防重复结算。固定事件2、旅行8秒和返回医院为明确本地适配；原作完整地图、多英雄、随机事件、掉落及体力未完成，因此MW-020继续in_progress，不将整个工单标为完成。\n2026-12-09：按本工单原definition三条分别独立验收通过并收口。可观察加伦治疗和探索：合法旧真实首招输入续跑；本轮修复/购草/制药/主125本人50与药1、4秒20→100、世界出院+80%，真实首旅程离村/采药/返回。不是当前候选从零开场。；一次UseCostItem60018：唯一visit/治疗receipt/treatments1；任务60104实际完成后手领一次，通用UseCostItem60018报告，无任务ID强制完成。；AdventureEventTimes参数4原语义或明示本地定义：原事件2类型HerbPicking=4，60105条件AdventureEventTimes Param1=4 FinishValue=1；不是事件ID4。实际count[4]=1后通用观察及60105真实手领。首次固定采药/本地旅行是已交付本地定义，不外推完整服务器探索。 使用合法旧首招检查点续跑及明确机制输入；不宣称本轮从零开场或完整区域探索/狩猎/墓地。 独立报告tools/hospital-system/acceptance/OLD-MW019-MW020-INDEPENDENT-R.json，SHA256 cd4a9ff1aceacd36893ca363b3daa89611624fa90d1975a7d3e48da9f99e4dcf。保留历史记录；不以MW-065代签。"
+  },
+  {
+    "id": "MW-021",
+    "title": "实现兄弟对话与两名免费英雄",
+    "milestone": "M2",
+    "priority": "P1",
+    "status": "done",
+    "depends_on": [
+      "MW-020"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-11-27：按原作接入RecruitStep/Dialogue/Hero与RecruitSystem、HeroCollectionEntity和场景Actor。18项隔离规则通过；实际60106对话和领奖、60112扣哨与中断保存通过。视频播放尚在排查，完整招募→旅店→首战入口连续验收未通过，保持in_progress。实现与原作差异见tools/recruit/README.md。\n2026-11-27：60106→60112→60113→60114连续实测并领取；哨子仅扣一次，视频中断恢复后真实播完，英雄129/133加入数据集合与场景，重进保持。18项隔离规则及独立复核通过。尚缺吹哨前置特效，见验收边界。"
+  },
+  {
+    "id": "MW-022",
+    "title": "实现旅店修复、食物和恢复",
+    "milestone": "M2",
+    "priority": "P1",
+    "status": "done",
+    "depends_on": [
+      "MW-021",
+      "MW-018",
+      "MW-016"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-11-27：已连续实测60107修复60017、60108购买小鱼、60109制作77111、60110真实计时进食并领取；库存及任务重进一致。沿用既有手动主英雄消费，完整多英雄自动消费未实现；保留review等待旅店专项视觉验收。\n2026-12-08：按MW-022自身60107～60110四任务单独独立通过并收done。真实修复280、买鱼/制作、首次主英雄选择/实际走路/本人付17、完成点UseCostItem60017及通用任务真实手领至60111；final02→03的11个业务/任务/配置依赖精确不变，final03旧paid启动/原RestPoint/原deadline和经济防重另验。保留2026-11-27历史review与旧证据；此结论仅四任务，不替代完整MW-064，不代表探索或后续章节完成。独立依据FINAL03-ACCEPTANCE-R.json mw022段与最终103项证据索引。"
+  },
+  {
+    "id": "MW-023",
+    "title": "定义首战规则与战斗结果接口",
+    "milestone": "M2",
+    "priority": "P1",
+    "status": "done",
+    "depends_on": [
+      "MW-003",
+      "MW-002"
+    ],
+    "assignee": null,
+    "progress_notes": "101001 首战契约与原包证据已核对，166 表解码成功，三个本地胜负算例通过。运行时接入归 MW-024。"
+  },
+  {
+    "id": "MW-024",
+    "title": "实现首次关卡与返回主城",
+    "milestone": "M2",
+    "priority": "P1",
+    "status": "done",
+    "depends_on": [
+      "MW-022",
+      "MW-023"
+    ],
+    "assignee": null,
+    "progress_notes": "Unity Play Mode：101001 胜负、返回主城、60111 领取 400 金币与重登防重验证通过。 原作表现复核：录像 04:20 可见纵向排列的三路横向战场。当前缺 map_0 房间、在场角色、入场与攻击表现，原验收仅覆盖流程与经济。 2026-11-30 已补回 map_0 原始 rm5 网格与图集、三路相机、角色骨骼、波次、Boss、逐路和总战果；Unity Play Mode 胜负、回城、400 金币与读档防重验证通过。伤害与波次抽样仍为本地规则。 2026-11-30 首关整改通过独立战斗验收，证据见 tools/first-battle/mw024/acceptance/ACCEPTANCE.md。 2026-12-01 首关101001严格还原整改已通过独立战斗验收。按原源码和视频04:00–05:10复验，最终strict-round5完整66.906秒/1337帧，第四轮胜负、失败重试、手领400防重、旧档、快速重进与迟到回调专项通过；v2余血65/58/44及0/0/44保持，19000手领至19400，Console0错误且原档恢复一致。范围止于首关。\n2026-12-02 当前整改状态更正：历史done证明当时的功能和局部验收，不证明后续逐帧复核整体一致。原CommonItem等级/白框/留白/底板与传送像素单位、顺序等待、异步开窗和加载淡出已修复；final12（1852文件，SHA84afe66ce89822c77d0ebe770a62c6f1ef17c45882801a4b43a5b8ee7b79d8f9）正在独立复验，尚未整体签收。当前完整1540帧77.819秒开发录制通过强局65/58/44、回城19000、手领19400和重复领取防重，不能替代独立复验。外部CurveSampler和完整攻击/受击/VFX逐帧一致仍未证明。原存档49841未恢复，当前d4b双不可变备份及逐次Restore/stop/外部校验保护有效。目标仍止于首关，不推进后续MW。\n2026-12-02 首章收尾：用户授权继续。以当前格式4、统一竖屏布局及Android后续修复为新基线。患者/收入世界标记和原标题几何已实现、编译及Metadata13/13通过，当前保护流程已改用实际GameCLI/Miniwow注册表命名空间并完成缓存/原生逐值与恢复核验。等待本轮当前版本运行及独立验收；不以旧final19签收。记录tools/chapter-one-closeout/README.md。\n2026-12-02 首章收尾：当前候选已冻结为5288文件，SHA5afb1d091599d53199d2a34d163647d3efcc0c0eb0a5fef0defe80a12675bc91并移交独立验收。患者/真实收入标记、完整医院重建流程及局部适配恢复已修复；正式Metadata13/13和23/23、marker-only重复哈希、全项目代码/架构/编译及当前Console0错误通过。完整重建前两次失败原始结果保留。等待当前版全矩阵独立实跑，不引用旧final19替代。\n2026-12-02 首章收尾：2026-12-03: Independent acceptance rejected candidate 5afb1d09 for a real hospital-reconstruction regression: shared navigation rows60021/60004 were deleted. Repaired merge-by-buildingID and reused native recruitment entrance binding. Full hospital rebuild preserved all five navigation rows byte-for-byte; actual TaskClick to Brother/Horn development checks passed with Console0 and exact native restore. New candidate7b6aad8d29247d92759090fbeb0885919734c65cb721f19379cb0a9aa4b8b9ca is frozen and handed back for independent tail preflight, fresh18 and remaining matrices. Old failed candidate is retained and cannot be signed off. No task marked done; MW026 remains excluded.\n2026-12-02 首章收尾：2026-12-03：独立整章发现A02：60106哨子83010已正确发奖，但奖励飘字显示表和图标映射漏项，协程越界；旧7b6候选拒绝。已按原共享HomeBuildingItem显示机制补原作物品与本地化，UnityCLI Excel dry-run/write及正常e2cs导表全验证通过，制作时覆盖校验首章4类奖励。真实兄弟剧情完成→完整Stop/Play→手领60106定向开发回归通过，哨子1、实际图标、Console0、原用户native完整恢复。当前新候选6e26125ab9d715c23b837dd32166f778008f05ea65cd7459ee5e01e7fa27d829（5290文件）已再次交独立复验、完整fresh18及剩余矩阵；均未标done，MW026不开发。\n2026-12-02 首章收尾：2026-12-03：当前6e26125a候选完成首战遗留修复及独立验收。101001胜败、手领400一次、Runtime释放/Home恢复、真实加载失败与重入、配置/奖励冻结、换位多效果、旧档/迟到回调、五关闭阶段、四高度安全区及真实标记均通过；两个早期候选缺陷已修并独立复验。按首章本地产品范围签收，原作全服务器/全VFX像素同一性与实体Android不作通过。"
+  },
+  {
+    "id": "MW-025",
+    "title": "验收第一章经营与战斗闭环",
+    "milestone": "M2",
+    "priority": "P1",
+    "status": "done",
+    "depends_on": [
+      "MW-017",
+      "MW-024",
+      "MW-015"
+    ],
+    "assignee": null,
+    "progress_notes": "\n2026-12-02 首章收尾：已开始独立新档18步开发回归；补上源表明确配置的首章1→第二章2边界并沿用实体OpenChapter，不开发第二章玩法。自然流程首轮视频未通过，整章与独立验收均未完成。\n2026-12-02 首章收尾：234142开发侧从独立全新档自然跑通全部18项、真实首战65/58/44、手领400（18710→19110）、自然章界2及Return/Login恢复，当前用户原生存档完整还原；独立只读经济复核一致。随后已修复并实跑医院完整重建，最终新候选仍须独立fresh全流程和真正Stop→Play中断恢复签收，不能把开发跑通替代独立验收。仅配置首章1→2边界，不开发MW026。\n2026-12-02 首章收尾：2026-12-03: Independent acceptance rejected candidate 5afb1d09 for a real hospital-reconstruction regression: shared navigation rows60021/60004 were deleted. Repaired merge-by-buildingID and reused native recruitment entrance binding. Full hospital rebuild preserved all five navigation rows byte-for-byte; actual TaskClick to Brother/Horn development checks passed with Console0 and exact native restore. New candidate7b6aad8d29247d92759090fbeb0885919734c65cb721f19379cb0a9aa4b8b9ca is frozen and handed back for independent tail preflight, fresh18 and remaining matrices. Old failed candidate is retained and cannot be signed off. No task marked done; MW026 remains excluded.\n2026-12-02 首章收尾：2026-12-03：独立整章发现A02：60106哨子83010已正确发奖，但奖励飘字显示表和图标映射漏项，协程越界；旧7b6候选拒绝。已按原共享HomeBuildingItem显示机制补原作物品与本地化，UnityCLI Excel dry-run/write及正常e2cs导表全验证通过，制作时覆盖校验首章4类奖励。真实兄弟剧情完成→完整Stop/Play→手领60106定向开发回归通过，哨子1、实际图标、Console0、原用户native完整恢复。当前新候选6e26125ab9d715c23b837dd32166f778008f05ea65cd7459ee5e01e7fa27d829（5290文件）已再次交独立复验、完整fresh18及剩余矩阵；均未标done，MW026不开发。\n2026-12-02 首章收尾：2026-12-03：final-fresh-01在当前6e26125a候选从独立全新档、同一存档连续自然完成18项，真实治疗/探索/付费电影有帧时中断恢复，首战、手领400、重复领取、自然第二章边界60212及完整Stop→Play恢复全部通过；全库存/英雄金币/收据审计无差异。48保护轮原用户typed/native恢复及5290冻结无漂移。范围止于首章闭环和章界，MW026不开发。"
+  },
+  {
+    "id": "MW-030",
+    "title": "维护按任务首次出现排序的能力清单与内容批次",
+    "milestone": "M4",
+    "priority": "P1",
+    "status": "planned",
+    "depends_on": [
+      "MW-025"
+    ],
+    "assignee": null,
+    "progress_notes": ""
+  },
+  {
+    "id": "MW-026",
+    "title": "实现第二章收入和常规招募",
+    "milestone": "M3",
+    "priority": "P1",
+    "status": "done",
+    "depends_on": [
+      "MW-025"
+    ],
+    "assignee": null,
+    "progress_notes": "\n2026-12-03 第二章：已授权按第二章计划实施；原作哨子及招募资源同版分包补证完成，配置导表、页面绑定与架构检查通过。当前在开发实跑，首轮医院任务路线问题已修复，尚未独立验收，不标完成。\n2026-12-03 第二章：候选04第二章专项独立通过；完整验收28/29，B01新档60112视频待验，未豁免首章兼容，暂不标done。R02网格身份、R03按钮越界、R04背景伸展已独立复验关闭；适配按用户最新锚点/伸缩/主要位置规则执行。止于101002有效集结及60321入口。\n2026-12-03 第二章：候选04最终独立29/29通过，0失败0待验；同一真正新档自然首章18+第二章5至60321，60112原片在Editor前台实际播放、付费Stop/Play恢复后自然完成，未改产品/影片或注入完成。两章经济核账、101002有效集结与换位、重启恢复通过。原用户存档恢复一致、5691冻结无漂移、Console0；范围止于60321，MW-027未实施，未提交/推送/发布。适配规则已按用户要求记录。"
+  },
+  {
+    "id": "MW-027",
+    "title": "补齐村庄升级、重复招募与多关卡能力并验证第三章",
+    "milestone": "M3",
+    "priority": "P1",
+    "status": "done",
+    "depends_on": [
+      "MW-026",
+      "MW-058",
+      "MW-059",
+      "MW-060"
+    ],
+    "assignee": "M; R independent",
+    "progress_notes": "\n2026-12-05 第三章：复用等级/招募/战斗已签能力，源Excel通过正式UnityCLI接通3→4，现有全章领取和恢复推进机制复用；待自然链与独立签收。\n2026-12-05 第三章：同候选3→4源表接线及既有恢复推进；等待R从原60321字节独立连续完成四项手领至60432并完整重启，尚未宣称done。\n2026-12-05 第三章：候选02同档完整自然链已R通过；按最终同候选要求，候选03原条件文案修复后再次从60321连续重跑到60432/重启，等待最终15项矩阵完整签收。\n2026-12-05 第三章：R独立最终候选03正式签收11/11（整体唯一15/15，共用4项）；同原60321连续四项手领/101002真实首胜/铁匠门控/60432完整StopPlay；金币21010钻400哨5号角3；不执行第四章，原档精确恢复。"
+  },
+  {
+    "id": "MW-028",
+    "title": "补齐随机副本、税金与装备交易能力并验证第四章",
+    "milestone": "M3",
+    "priority": "P1",
+    "status": "done",
+    "depends_on": [
+      "MW-027",
+      "MW-061",
+      "MW-062"
+    ],
+    "assignee": "M/A/B; R independent",
+    "progress_notes": "\n2026-12-06 能力批次：M已接60432原3036配置对话、修复前置及60002导航所有权，R开始独立自然前缀验证；C未决阻塞60330/60431，尚未通过第四章。能力与自然章节分开签收，不沿撤回单章停止边界。\n2026-12-06 本批交付：60432原3036对话/60002唯一导航、真实修铁匠/10010/原30铜锭15微光手领及自然清理独立通过，合法已有5哨真实抽到127，归属5→6、regularCount3→8，未挑seed/扩池/保底或赠资源。自然仍章4/60330 Active，C未决，未宣称第四章或本工单done。实际最终证据与恢复见tools/next-capability-batch/DELIVERY.md及acceptance/REPORT.md。\n2026-12-06 本批按用户批准接通随机副本和税金，保留原60432/五配方/历史进度投影；最新用户已玩到60330，重新捕获Play/typed及完整native7值双备份，没有用旧1321/0857覆盖。正在独立copy上首次真实关键链，不在第四/五章界停工，未宣称自然第四章通过。\n2026-12-06 修订批准方案已实现副本税金关键链，开发停在章4/60434 Active；60330/60431已真实手领、税与事件奖励分账。110004卖139及110003卖133仍须R同合法档连续验证，不以开发跨候选续档拼章节通过。R正在最终候选04唯一真新档续跑；启动视频/缺省键还原工具失败保留，未重建新档挑seed。\n2026-12-06 材料副本与税金批次：R按当前definition SHA独立最终签收候选05（6343文件SHA 5ced89d3c900bb9e239fc9de5d1f88c4d02e416a11d0f550363bb0d5af8bb176）。061 3/3、028 7/7、029 8/8、031 3/3完整要求通过；唯一真正新档184623同一run连续前六章41任务及10010实际手领，138本人0→净131→付113→18，合法招募/材料/号角来源及全部分账有生产JSON/原始录屏。原新能力边界按精确差异复用与影响复验，无开放产品缺陷。最新现场用户档7原生值逐值恢复、Stopped、无active backup，最终当前文件6343零漂移。代码/架构/编译/Console/人工review分别保留，Inspector桌面目视及静态覆盖限制明确。证据tools/dungeon-tax-batch/DELIVERY.md、acceptance/REPORT.md、RUN-INDEX.json、四SUMMARY及FINAL05-INDEPENDENT-RESULT.json。本批无Git提交/推送/发布；收口另记录实际HEAD与提示基线不同，不重置。"
+  },
+  {
+    "id": "MW-029",
+    "title": "补齐装备人数、阵容扩容与关卡配置能力并验证第五至六章",
+    "milestone": "M3",
+    "priority": "P1",
+    "status": "done",
+    "depends_on": [
+      "MW-028",
+      "MW-063"
+    ],
+    "assignee": "M/A/B; R independent",
+    "progress_notes": "\n2026-12-06 能力批次：A隔离补101003/101004原配置/资源及通用随机目标；B隔离补30138 AutoUse→138、真实人数观察与获得恢复；M已接4→5→6源表。新能力/自然第五六章尚未独立通过，不能用夹具或库存英雄物品替代合法归属。\n2026-12-06 本批交付：101003/101004原配置/资源与参数化列表、30138 AutoUse→138原初星/获得恢复、实际装备/部署6/7观察、3036/3041对话与4→5→6原数组已接。合法六英雄原字节在03连续两关三路全胜/原首奖，无装备或钱包注入；04真实支付3000升级村庄3/容量7；04后派发任务即时观察、05冻结关卡名称和138三目标实际播放、旧报告/失败清理/获得页生命周期已独立专项通过，范围及夹具区别见acceptance/REPORT.md。最终05 SHA88cf811791cf0d308dedf3128b9e79ed94f515ff0ec810df18a150f4cbd7c197，完整用户7值恢复。自然仍60330，第五六章及138自然装备资金依赖未决C，不以专项或夹具替代自然判据，029未done。\n2026-12-06 原能力和4→5→6配置保留，原资源map11、英雄9..12税点投影已正式制作；138原零个人钱包不变。沿真实号角和原Gold/税核装备来源，60437沿已批准历史绝对投影，不人为强制第二场耗号角。自然第五六章与真正新档同最终候选前六章仍待独立验证。\n2026-12-06 第五六章原任务数组和已通过能力保留，138钱包仍0，127仅有限真实招募、138装备仅本人出战净收益；铜缺24仅原6011商品。候选04待R从同一真实新档连续集成四至六章，尚未达到60756或独立签收，不改done。\n2026-12-06 材料副本与税金批次：R按当前definition SHA独立最终签收候选05（6343文件SHA 5ced89d3c900bb9e239fc9de5d1f88c4d02e416a11d0f550363bb0d5af8bb176）。061 3/3、028 7/7、029 8/8、031 3/3完整要求通过；唯一真正新档184623同一run连续前六章41任务及10010实际手领，138本人0→净131→付113→18，合法招募/材料/号角来源及全部分账有生产JSON/原始录屏。原新能力边界按精确差异复用与影响复验，无开放产品缺陷。最新现场用户档7原生值逐值恢复、Stopped、无active backup，最终当前文件6343零漂移。代码/架构/编译/Console/人工review分别保留，Inspector桌面目视及静态覆盖限制明确。证据tools/dungeon-tax-batch/DELIVERY.md、acceptance/REPORT.md、RUN-INDEX.json、四SUMMARY及FINAL05-INDEPENDENT-RESULT.json。本批无Git提交/推送/发布；收口另记录实际HEAD与提示基线不同，不重置。"
+  },
+  {
+    "id": "MW-031",
+    "title": "验收前六章与跨模式恢复",
+    "milestone": "M3",
+    "priority": "P1",
+    "status": "done",
+    "depends_on": [
+      "MW-029"
+    ],
+    "assignee": "M/A/B; R independent",
+    "progress_notes": "\n2026-12-06 本批交付：C未决导致自然60330阻塞，未满足真正新档同最终候选连续前六章；保留planned，不把能力专项、第四章检查点、不同候选或章界fixture拼接为本工单通过。完整交付/独立证据见tools/next-capability-batch/DELIVERY.md。\n2026-12-06 R已在最终候选04建立唯一真新档155423，首次Movie无真实帧、续跑工具缺省键隔离拒绝均保留；从同一原字节续跑，不重置或选seed。最新用户档每次重新保护并逐值恢复；尚未满足新档连续前六章及关键领奖前后退出/重复进入完整定义，维持planned。\n2026-12-06 材料副本与税金批次：R按当前definition SHA独立最终签收候选05（6343文件SHA 5ced89d3c900bb9e239fc9de5d1f88c4d02e416a11d0f550363bb0d5af8bb176）。061 3/3、028 7/7、029 8/8、031 3/3完整要求通过；唯一真正新档184623同一run连续前六章41任务及10010实际手领，138本人0→净131→付113→18，合法招募/材料/号角来源及全部分账有生产JSON/原始录屏。原新能力边界按精确差异复用与影响复验，无开放产品缺陷。最新现场用户档7原生值逐值恢复、Stopped、无active backup，最终当前文件6343零漂移。代码/架构/编译/Console/人工review分别保留，Inspector桌面目视及静态覆盖限制明确。证据tools/dungeon-tax-batch/DELIVERY.md、acceptance/REPORT.md、RUN-INDEX.json、四SUMMARY及FINAL05-INDEPENDENT-RESULT.json。本批无Git提交/推送/发布；收口另记录实际HEAD与提示基线不同，不重置。"
+  },
+  {
+    "id": "MW-058",
+    "title": "补齐村庄等级与共用升级事务",
+    "milestone": "M3",
+    "priority": "P1",
+    "status": "done",
+    "depends_on": [
+      "MW-025"
+    ],
+    "assignee": "M/A; R independent",
+    "progress_notes": "\n2026-12-05 第三章：M/A开始最小收口，已复核实际原作条件与目标passedStages；最新Play用户档保护d4124b2e，R离线准备独立验收。\n2026-12-05 第三章：候选01冻结23f00862；PassedBoss与原晋升结果完成，M自然前缀已到60329 Completed；编译Console0，policy12代码0error、架构通过，已移交R独占14项独立验收。\n2026-12-05 第三章：候选03 abd9d661：D01/D02已R闭合；原Boss条件文案D03完成源表及正式导表，39映射/37原句校验通过，R最终显示与完整章节复验中。\n2026-12-05 第三章：R独立最终候选03正式签收8/8（整体唯一15/15）；自然1→2/容量6、3级声明规则夹具/容量7及边界恢复、原晋升UI、生命周期、代码均通过；原档typed/native7值精确恢复。"
+  },
+  {
+    "id": "MW-059",
+    "title": "补齐常规重复招募与累计统计",
+    "milestone": "M3",
+    "priority": "P1",
+    "status": "done",
+    "depends_on": [
+      "MW-026"
+    ],
+    "assignee": "M/A",
+    "progress_notes": "\n2026-12-04 多人编队与101002：S0已保护原档、核对实时依赖；A隔离研究原作招募方法和事务契约，尚未实施或验收通过。\n2026-12-04 多人编队与101002：S2候选s2-recruit-candidate-01已冻结，code/architecture通过，Unity编译且Console0；交R独立真实招募与恢复验收。\n2026-12-04 多人编队与101002：独立R签收R01-R06=6/6，原始证据41项hash；最终干净域Console0、冻结5587项无漂移、S0原档一致。仅059完成，本批仍6/33，062未签收、063未开工。"
+  },
+  {
+    "id": "MW-060",
+    "title": "补齐多关卡输入与第二关战斗",
+    "milestone": "M3",
+    "priority": "P1",
+    "status": "done",
+    "depends_on": [
+      "MW-025"
+    ],
+    "assignee": "M/B",
+    "progress_notes": "\n2026-12-04 多人编队与101002：062离线代码已冻结且共享属性/多人签名已统一；B隔离推进060，无Unity操作。用户批准v3和未知常规掉落裁剪，原025依赖不变，尚未验收。\n2026-12-04 多人编队与101002：候选s4-party-candidate-01冻结；M真实2/1/1、101002完整胜利、实际双首通奖励、回城及完整重启通过，Console0与S0哈希一致；不替代R验收。\n2026-12-04 多人编队与101002：R候选01未签收；修D060-UI02逐人HUD、D-INTEGRATION-02原奖励依赖及用户批准10010最小材料来源。Editor已正式交回M，原档/候选哈希核对。\n2026-12-04 多人编队与101002：候选02已集成原逐成员HUD、原task奖励依赖、已授权10010；修复正式bool导出10处错误并全87项源/bytes一致；M真实101002/结算/回城/重启Console0，待R全部复验。\n2026-12-04 多人编队与101002：R在候选02从原字节--complete独立通过最终自然I01：两次101002真实胜利、首通/重复及60329/10010分开奖励、两合法装备、回城完整重启；Console0/原档一致。其余B/I与UI专项继续，尚非全33签收。\n2026-12-04 多人编队与101002：候选03独立签收B01-B08 8/8，实际101002胜败/技能/双目标/倍速/迟到结果/奖励及首关兼容均通过；联合33/33、新增7/7与UI六项全过。最终自然I01在未变战斗/经济下按精确差异复用，原档恢复与Console0，保留本地v3及未知常规掉落裁剪限制。"
+  },
+  {
+    "id": "MW-061",
+    "title": "补齐随机副本与税金事务",
+    "milestone": "M3",
+    "priority": "P1",
+    "status": "done",
+    "depends_on": [
+      "MW-060"
+    ],
+    "assignee": "M/A/B; R independent",
+    "progress_notes": "\n2026-12-06 能力批次：实际方法/事件身份/模式边界和原资源准备中。发现算法、号角取消失败策略、随机波次分配、金币分账税率及未知掉落裁剪未批准，不实施；完整副本税金及自然章节尚未通过。\n2026-12-06 本批交付：原事件/材料副本/税金实际方法与接口归属已查；同版map_11相关五原包、13节点/4网格/材质/纹理/shader及既有七皮肤/Play/特效复用证据已准备。正式map_11/新怪身份/税点业务仍未接；发现、号角取消失败策略、随机波次分配、分账税率与未知掉落裁剪未批准，未实施新经济方案，061完整定义未通过。证据tools/next-capability-batch/C-PREPARATION.md与DELIVERY.md。\n2026-12-06 修订方案已经用户明确批准，替代历史notes中C未批准边界；M/A/B实际开发并完成随机事件/原五波冻结/号角提交/逐人Gold及待税/原TaxPoint和原税页接线。候选02已冻结6343文件SHA891f28a7fac3b62fe5d28f66a75a925ffe007871acdcbb8f79e639448153d379，正式代码0error/架构0issue、Unity编译与Metadata完成，尚待开发关键链和R独立多参数验收；不据静态结果标done。见tools/dungeon-tax-batch/CONTRACTS.md及MECHANISMS.md。\n2026-12-06 candidate04冻结6343文件SHA c3ca415164ada893abeb9a4538016ad5fc9151eebb058d01be4ecc5d9d86aaad。开发真实五英雄201001战斗两胜一负，Gold300=本人净额238+待税62；真实TaxPoint交税后，仅税导航故障按原GuideManager transform.position修复。155037真实续档已手领税62归零、事件20钻500金另领，原Play自然清理Console0，本次用户档7原生值恢复且Stopped/无backup。入口195→1.95及PMA材质已原生修复；code0error/9review、architecture0issue、Unity编译通过。R现持Unity独占，独立第二参数/边界/视觉/旧档验收进行中，完整定义未独立通过，状态不改done。\n2026-12-06 材料副本与税金批次：R按当前definition SHA独立最终签收候选05（6343文件SHA 5ced89d3c900bb9e239fc9de5d1f88c4d02e416a11d0f550363bb0d5af8bb176）。061 3/3、028 7/7、029 8/8、031 3/3完整要求通过；唯一真正新档184623同一run连续前六章41任务及10010实际手领，138本人0→净131→付113→18，合法招募/材料/号角来源及全部分账有生产JSON/原始录屏。原新能力边界按精确差异复用与影响复验，无开放产品缺陷。最新现场用户档7原生值逐值恢复、Stopped、无active backup，最终当前文件6343零漂移。代码/架构/编译/Console/人工review分别保留，Inspector桌面目视及静态覆盖限制明确。证据tools/dungeon-tax-batch/DELIVERY.md、acceptance/REPORT.md、RUN-INDEX.json、四SUMMARY及FINAL05-INDEPENDENT-RESULT.json。本批无Git提交/推送/发布；收口另记录实际HEAD与提示基线不同，不重置。"
+  },
+  {
+    "id": "MW-062",
+    "title": "补齐装备交易与战斗属性接口",
+    "milestone": "M3",
+    "priority": "P1",
+    "status": "done",
+    "depends_on": [
+      "MW-025"
+    ],
+    "assignee": "M/B",
+    "progress_notes": "\n2026-12-04 多人编队与101002：S0已保护原档；B隔离核对原作装备交易/属性，R独立准备验收。S1未冻结，尚未签收。\n2026-12-04 多人编队与101002：M集成与两人真实制作交易/属性自检通过；根pivot与换行按原资源补正，等待R独立E01-E06/UI验收；不声称自然60329或多人战斗通过。\n2026-12-04 多人编队与101002：R独立签收候选02，E01-E06 6/6及本范围UI门槛通过；D062-UI01修复复验关闭，原档/5641冻结hash一致。最终060/063仍需回归真实战斗消费与自然I01。\n2026-12-04 多人编队与101002：当前联合候选02独立连续审片重开3项装备UI：按钮越框、交易信息误示、图纸货架裁切。E01-E06经济证据保留；已一次集成候选03且M定向自检/静态通过，现R独占录片复验，未最终签收。\n2026-12-04 多人编队与101002：候选03独立签收：E01-E06 6/6经济证据按精确差异保留；本轮三项装备UI已统一修复，10段独立复片及真实五图纸/第五项拖拽/双职业交易/不足/取消/多尺寸通过。联合33/33、新增10010 7/7、U1-U6全过，6095冻结及原档一致。"
+  },
+  {
+    "id": "MW-063",
+    "title": "补齐装备人数与阵容扩容",
+    "milestone": "M3",
+    "priority": "P1",
+    "status": "done",
+    "depends_on": [
+      "MW-059",
+      "MW-062"
+    ],
+    "assignee": "M/A",
+    "progress_notes": "\n2026-12-04 多人编队与101002：059/062均经R独立签收，正式解除063实施依赖；A隔离实现真实多人部署/持久化与冻结阵容，不实施058或父章节。\n2026-12-04 多人编队与101002：候选s4-party-candidate-01冻结；真实第二合法英雄同路入驻、关闭重开及完整重启保持、实际战斗身份贯通；尚待R自然入口与全部边界/UI独立验收。\n2026-12-04 多人编队与101002：R候选01发现D063-UI01持久resize裁切与真实射线失败，A已交最小继承Relayout修复，M接回Unity集成；保持既有资格/容量/事务。\n2026-12-04 多人编队与101002：候选02局部迁移Fancy尺寸刷新，M多尺寸回1920后真实139射线入驻通过；10010真实修复/领取/重开/完整重启防重通过；仍须R自然装备输入和全部必需项复验。\n2026-12-04 多人编队与101002：R候选02自然I01独立通过：真实招募127、139合法同路、125/139本人两份装备输入及实际参战、回城完整重启保持；普通滚动+真实射线，无合成玩法。余P/I/UI边界继续，不提前done。\n2026-12-04 多人编队与101002：候选03独立签收P01-P07 7/7，真实第二合法成员同路参战、换位/资格/容量/持久化及旧format3/4回放兼容全过；联合33/33、新增7/7、UI六项通过。最终自然链及本人身份/装备/HP/行动/结算对应；6095冻结、S0恢复、Console0，不宣称058或027/028/029父章完成。"
+  },
+  {
+    "id": "MW-064",
+    "title": "完整交付旅店生产与逐英雄恢复系统",
+    "milestone": "M4",
+    "priority": "P0",
+    "status": "done",
+    "depends_on": [
+      "MW-025",
+      "MW-032"
+    ],
+    "assignee": "M business/integration; A UI/world; B configuration; independent R",
+    "progress_notes": "\n2026-12-08：实际启动完整旅店MW-064，HEAD f6a811f6，check64项无定义漂移。已分派UI/世界、配置及独立R，复核实际原方法与单英雄/首商品/全局制作计数缺口；当前处于开发，未独立验收，不标done。证据 tools/inn-system/。\n2026-12-08：early01独立早期真实链完成，两非主129/133各2餐：实际探索耗尽→回城/等待/RestPoint→本人付费→恢复→再出发；同输入主125亦真实循环，8实际制作/5付款/5完成逐笔守恒。R全native7项精确恢复/Stopped，Console0；证据tools/inn-system/acceptance/EARLY01-REPORT.md。此为早期集成，不签完整系统；完整UI/自动与容量/六档/迁移/竞争矩阵和R03时序修复仍在集成，保持in_progress。\n2026-12-08 MW-064 final01集成候选冻结：6710文件，manifest SHA256 1671865a09f472511caaeb8da4b060af0fca8811767179689b19fc8833b10f91。完整源码/Excel/export/AssetDatabase world/page/Metadata/窄布局已集成；code13及architecture通过。用户确认非主原生行动力恢复按容量百分比向上取整并封顶。现移交独立R独占Unity验完整35机制及旧022自身3项，全部通过前不done。当前用户typed/native7项仍与本次双备份精确相等；最终结束必须再次恢复核对。禁止computer-use，沿既有CLI/observer/录制方法。\n2026-12-08 final01独立自然链账目通过：同一合法输入8制作/5餐、主英雄及129/133真实耗尽回城恢复再出发；原档native7/typed精确恢复。R2退MEDIA-R2-01/02/03（白块/比例/Y排序），M集中修复，仅UI作者/Widget/本地列表Remove身份匹配，业务/源表/导出/世界未改。final02已冻结6712文件，SHA2c277273417205f04e6cffeb00ebd2bd5b658f8699bd9c6b8116b929dbb6b556；完整code/architecture、native page/Metadata/布局/Prefab引用和Console0通过；compile CLI两次超时原结果保留，真实程序集及后续原生调用覆盖。已重新交R独占完整当前自然链和全部待验矩阵，不done，不启动其他系统。\n2026-12-08 final02独立边界12项有效、5项无效输入/环境/工具均分类，原档多次native7/typed精确恢复。R/R2确认INN-R04：取消旧旅店路由在新购装路线后清理导致真实柜台订单停滞；M按原OnBreak先于OnEnter前置清理，并集中修原人物完整区域/轴点与价格底色。既有138追加正式dispatch/地图身份作为第四旅店消费者，原MaxHeroes6/六槽六标记不变；无钱包/鱼/seed补值。正式Excel仅一行，48其他bytes及schema不变。final03冻结6725文件 SHA35b02fefff630af21c380aa25824a3b8f765717c6417bf66b761bfb7977cde9b，code/architecture、64Metadata、127原生及119开发离线检查通过，1507地图对象非允许字段保全。真实compile成功与后续初始请求canceled分别保留，当前DLL覆盖最新源码/Console0。现交R独占14剩余scope与当前自然链，尚未三类全签，不done。无Git提交/推送/发布/原服调用，不开始其他系统。证据tools/inn-system/DELIVERY.md与DEVELOPMENT-REVIEW.md。\n2026-12-08：完整旅店MW-064独立验收全通过，final03/6725文件/manifest SHA35b02fefff630af21c380aa25824a3b8f765717c6417bf66b761bfb7977cde9b。35/35必要判据、功能/原过程UI动态/代码规范三签全passed、无开放必需缺陷；103项原始独立证据逐hash匹配，原产品缺陷与工具失败保留。主非主同合法输入真实耗能到店本人付款恢复再出发，全部食物恢复/200级配置/真实容量/自动/旧档迁移/重启卸载/竞争通过。最后原档native7与typed3逐值和双副本精确一致，activeBackupfalse，Stopped-unpaused/Console0，UTC10:26:27.8562258Z终门通过。以FINAL03-ACCEPTANCE-R.json独立签字收done；仅旅店，未启动探索/章节/其他系统，未computer use/Git提交推送发布/原服。\n2026-12-15 screenI 界面单批1/1，按画面分项验收。升级效果和生产提示清楚。52.024秒蓝鱼缺料黑框遮挡图标且文字超出，记录未结。见 tools/continuous-01-14/followup/SCREEN-I.md\n2026-12-15 界面与功能专项2/2，按证据验收。补齐原料获取途径原生气泡，长屏安全区旅店实拍，未外推全部库存切换。见 tools/continuous-01-14/closure/REPORT.md\n[2026-12-15 质量专项 d41cd7b8] 旧片可核旅店缺料，未覆盖恢复库存后的提示消退。Q06 等候气泡归属及密度仍有问题。 证据见 examples/unitys/miniwow/tools/quality-01-14/REPORT.md\n[2026-12-15 质量专项追加 R3-R4 d41cd7b8] 六人治疗后转缺餐，实际生产八份、用六份、余两份，收入 102。127 实际用餐中预约，恢复体力后才出发付款，提示淡出叠字。 证据见 examples/unitys/miniwow/tools/quality-01-14/BATCH-REPORT.md\n[2026-12-15 质量专项追加 R5 d41cd7b8] 旅店开关与主城标记同帧交接。双设施同时等待仍有两对文字重叠。 证据见 examples/unitys/miniwow/tools/quality-01-14/R5-REPORT.md"
+  },
+  {
+    "id": "MW-065",
+    "title": "完整交付医院生产与逐英雄治疗系统",
+    "milestone": "M4",
+    "priority": "P0",
+    "status": "done",
+    "depends_on": [
+      "MW-025",
+      "MW-033",
+      "MW-064"
+    ],
+    "assignee": "M integration; UI/reference development; independent R",
+    "progress_notes": "\n2026-12-09：明确授权完整医院实施，已复核HEAD/原工作区/check65项与依赖，按原方法核健康、逐英雄服务与当前事务；医院专属技能/完整48项独立矩阵已建立。尚未独立验收，不标done。tools/hospital-system/。\n2026-12-09：完整医院MW-065独立48/48通过，必需缺陷0，功能/原过程与UI/规范三类独立签字齐全。最终candidate09 manifest SHA256 d7355a07b9f2b59d9dfcbb8354e0818e98364c4e61c66a44ab20af783b538d81，最终报告SHA256 6d358d9e3bfbd57ec7e04f29c8fd1a32acfe9cea95e538fca657e87ca4d990c6。支持1～200级/1050商品/六档、本人支付、容量3+1、自动3秒补10及完整生命周期。主英雄沿合法首招历史检查点续跑治疗→60105；非主仅声明最小健康输入后真实消费治疗→再探索。完整原生7值和typed3键双备份核对精确恢复，Unity停止；保留历史和失败原件。不包含狩猎、完整区域探索、墓地或批量章节，不代签旧019/020。\n2026-12-15 screenI 界面单批1/1，按画面分项验收。原作缺货由主城发言，移除面板重复队列。已核空列表与绑定，未复现多人排队。见 tools/continuous-01-14/followup/SCREEN-I.md\n2026-12-15 界面与功能专项2/2，按证据验收。医院原料同源预制增量应用、回读通过，零库存动态另待核。见 tools/continuous-01-14/closure/REPORT.md\n[2026-12-15 质量专项 d41cd7b8] 医院队列和进出实拍，等候可见但同文密集。成品框及补货前后提示连续变化仍缺。 证据见 examples/unitys/miniwow/tools/quality-01-14/REPORT.md\n[2026-12-15 质量专项追加 R3-R4 d41cd7b8] 九人缺药经真实生产后归零，R4 十次生产、六次治疗，剩四份药，治疗中真实预约后到店成交。多人发言仍互遮。进入医院实见标记提前约 79 毫秒消失。 证据见 examples/unitys/miniwow/tools/quality-01-14/BATCH-REPORT.md\n[2026-12-15 质量专项追加 R5 d41cd7b8] Q25 医院标记提前消失已修。另见 Q26 一场首帧数量 57、雏菊图约晚 31 毫秒，另一场完整。九人同院中央可读，跨店遮挡未过。 证据见 examples/unitys/miniwow/tools/quality-01-14/R5-REPORT.md"
+  },
+  {
+    "id": "MW-066",
+    "title": "完整交付区域探索与狩猎恢复循环",
+    "milestone": "M4",
+    "priority": "P0",
+    "status": "done",
+    "depends_on": [
+      "MW-032",
+      "MW-033",
+      "MW-064",
+      "MW-065"
+    ],
+    "assignee": "M integration; independent R acceptance",
+    "progress_notes": "\n2026-12-10：明确完整实施授权；HEAD40fee36d及既有规划改动保留，66项定义check一致；已实际核来源并启动地区/等级/地图与HP实现、独立R准备。新用户档native7/typed3双保护UTC02:56:28，尚无独立运行签收，不标done。tools/explore-system/MECHANISMS.md。\n2026-12-10：实现与原生资源集成已冻结待独立R；candidate01 2424ee87717b67ed0985573a4ce257e7fc533c2a50ad6f45abb8f5633b1255b5。\nMW-066整体仍未签收；M early04仅合法七人用餐循环观察，医院与死亡支路待R。\nMW-041按自身五条定义独立验收，不据066自动done；保留032/033/064/065历史。\n来源与接口tools/explore-system/DELIVERY.md、CONTRACTS.md；无Git提交/发布。\n2026-12-10：candidate09已冻结待继续独立R，8074文件，manifest SHA256 adab13f1a1617f45e9687863e70a689fe0a0e9ef6f972a9151e03bc81df2107e。全code/architecture/真实Unity编译通过、Console0；D05页面零尺寸及D06切区重建注册冲突已集中修，M160353实际1→2射线/云层/资源ACK/15秒详情成功。2→1固定格恢复分支、死亡复活、临床、生命周期仲裁和最终合法核心仍由R按61项继续，尚未全签；041五条另验。最新完整072733保护native7/typed3及双镜像已M正常恢复独立exact，旧原件保留。无Git提交/推送/发布。\ncandidate18完整区域探索交付经独立R验收：61/61判据、127/127原子句、功能/原过程UI/规范三签passed，灵魂圣所R01-R08单列通过。最终同候选合法主非主完整链及独立新raw账本/像素、真实Stop/Play和资源释放已闭。唯一072733原档native7/typed3/双镜像精确恢复，Stopped、Console0。原失败/工具限定/声明输入边界均保留；未Git提交、推送或发布。最终机器签章：tools/explore-system/acceptance/FINAL-ACCEPTANCE-CANDIDATE18-R.json\n2026-12-15 界面专项，追加工具1/2、产品3/3，按画面分项验收。地图满级详情徽章和五行单栏实录可见，保留既有系统签收。左侧云层覆盖待对照。见 tools/continuous-01-14/followup/REVIEW.md\n2026-12-15 界面与功能专项2/2，按证据验收。地图随机事件按云层边沿避让，四高度列表实拍，多事件重合及锁定缺口保留。见 tools/continuous-01-14/closure/REPORT.md\n[2026-12-15 质量专项 d41cd7b8] 地图底图与标记同帧，四高度复测左栏避让，三实例点选。Q17 奖励键与断行退回。 证据见 examples/unitys/miniwow/tools/quality-01-14/REPORT.md\n[2026-12-15 质量专项追加 R3-R4 d41cd7b8] 三处世界反馈画布均在入口与 HUD 后。地图事件奖励中文已复验，圣所 1100 建造牌和左上活动标题仍叠。 证据见 examples/unitys/miniwow/tools/quality-01-14/BATCH-REPORT.md\n[2026-12-15 质量专项追加 R5 d41cd7b8] Q22 60005 建造牌四高度让开左侧活动，右侧仍与社区、公告、问卷、集市等重叠。保留 1100 和原建造资格。 证据见 examples/unitys/miniwow/tools/quality-01-14/R5-REPORT.md"
+  },
+  {
+    "id": "MW-067",
+    "title": "完整交付村落与建筑成长系统",
+    "milestone": "M4",
+    "priority": "P0",
+    "status": "done",
+    "depends_on": [
+      "MW-058",
+      "MW-033",
+      "MW-064",
+      "MW-065",
+      "MW-066"
+    ],
+    "assignee": "A/root + building_logic + building_ui; independent building_reviewer",
+    "progress_notes": "\n2026-12-11 已开工原方法及表复核，A工作区业务/UI离线开发；主Agent唯一集成/Unity协调。当前用户typed及完整native双保护，Stopped，无独立签收。tools/parallel-foundation-20261211/STATUS-A.md\n2026-12-12 用户追加一批，仅复验医院3级143归队后真实治疗。已通过项目复用，旧125治疗、升级、施工字幕和部署证据见A工作区 tools/building-system/acceptance/extra-round4-concentrated-r01/REPORT.md。新消费未签，B暂停。\n2026-12-12 第5轮补验完成，功能、原过程UI动态、代码规范独立三签，MW-067 69/69。143实际服务与新旧收据通过，原档精确恢复。未验收MW-068。\n2026-12-15 界面专项，追加工具1/2、产品3/3，按画面分项验收。队列缺货时原作持续发言。核实绑定与屏幕挂点，修正尖角和HUD遮挡，仍可能挡住后排。见 tools/continuous-01-14/followup/REVIEW.md\n2026-12-15 界面与功能专项2/2，按证据验收。主城服务气泡避让与成交金额位置调整，拥挤场景未穷尽。见 tools/continuous-01-14/closure/REPORT.md\n[2026-12-15 质量专项 d41cd7b8] Q06 仍有九条同文气泡铺屏，不能按入口命中签收发言归属。Q07 首充标题描边实拍。Q13 成交戒指回城两帧跳位。D 36.253–38.502 人已出画仍有九至八条等候气泡。 证据见 examples/unitys/miniwow/tools/quality-01-14/REPORT.md\n[2026-12-15 质量专项追加 R3-R4 d41cd7b8] Q06 气泡随本人出画，九人重叠仍影响阅读。未擅自减少缺货发言者。1100 来自圣所建造牌。Q13 三场二位买家 +185 被蓝箭头遮住，真实到账，UI 未过。 证据见 examples/unitys/miniwow/tools/quality-01-14/BATCH-REPORT.md\n[2026-12-15 质量专项追加 R5 d41cd7b8] Q06 九人同院驻点文字框互交为零，仍难辨本人。医院和旅店各自排版，跨店 F1912 两对重叠。Q13 成交金额可读。 证据见 examples/unitys/miniwow/tools/quality-01-14/R5-REPORT.md"
+  },
+  {
+    "id": "MW-068",
+    "title": "完整交付战斗与集结基础系统",
+    "milestone": "M4",
+    "priority": "P0",
+    "status": "done",
+    "depends_on": [
+      "MW-060",
+      "MW-063",
+      "MW-066"
+    ],
+    "assignee": "B 01a262dc-e82f-74c2-8ee4-08726fc0f560; independent R",
+    "progress_notes": "\n2026-12-11：B在指定battle worktree实际开工，基线0997cfe；已核原战报/队伍/血盾/Buff播放/结算与目标接口，拆规则、配置闭包、集结播放及独立R。主工程与Unity由A单写；source drift stale559/196不刷基线。尚无独立签收；见B tools/battle-system/IMPLEMENTATION.md及主STATUS-B。\n2026-12-12 MW-068 第3整轮结束，481aa403 共存候选，功能、原过程UI动态、规范独立三签PASS。81项按约定范围通过（34复核、44复用、3范围说明）。末轮7入口、10段原MP4，原档及镜像精确恢复，Unity已停。101007/101012仅隔离通过，自然前置未通过。条件112四项正向未实现，留MW-046。V10显式旧回调。2倍末路紫章未直接观测、回城NPC短溢出及短白转场留记录。\n2026-12-15 界面专项，追加工具1/2、产品3/3，按画面分项验收。首通奖励与战力组拆开，开页仅定位一次。已显示8至12行，第12关高亮，金色新标仍被选中底板挡住。见 tools/continuous-01-14/followup/REVIEW.md\n2026-12-15 screenI 界面单批1/1，按画面分项验收。第12关新标、8至11浅色字、战力及首通已复验，未测锁定态。见 tools/continuous-01-14/followup/SCREEN-I.md\n2026-12-15 界面与功能专项2/2，按证据验收。关卡8至12列表跨四高度，未改战斗、通关或集结记录。见 tools/continuous-01-14/closure/REPORT.md\n[2026-12-15 质量专项 d41cd7b8] 地图实点关卡和返回，未提交新通关。战斗及集结沿用旧业务证据，未签新全分辨率。 证据见 examples/unitys/miniwow/tools/quality-01-14/REPORT.md\n[2026-12-15 质量专项追加 R3-R4 d41cd7b8] 三处地图随机事件命中，复核奖励文本，未重复刷战斗，战斗与集结沿用旧范围。 证据见 examples/unitys/miniwow/tools/quality-01-14/BATCH-REPORT.md"
+  },
+  {
+    "id": "MW-069",
+    "title": "完整主线英雄系统：碎片合成、升星与技能属性消费",
+    "milestone": "M4",
+    "priority": "P0",
+    "status": "done",
+    "depends_on": [
+      "MW-059",
+      "MW-063",
+      "MW-064",
+      "MW-065",
+      "MW-066",
+      "MW-067",
+      "MW-068"
+    ],
+    "assignee": null,
+    "progress_notes": "主线英雄系统第 3 轮独立功能、原过程与 UI 动态、规范通过。57 人、4 组 24 星，代表配置实跑，用户原档双镜像精确恢复。范围与差异见 tools/hero-system/DELIVERY.md。"
+  },
+  {
+    "id": "MW-032",
+    "title": "补齐区域手动探索等级与持续探索循环",
+    "milestone": "M4",
+    "priority": "P1",
+    "status": "done",
+    "depends_on": [
+      "MW-025"
+    ],
+    "assignee": "M/A/B; independent R and media reviewer",
+    "progress_notes": "\n2026-12-07：当前批次已实际开工；核原方法/源表，已集成手动探索等级、持续采集产出、通用建筑条件/事务、绿武配置与绿色副本原五波；尚在开发集成，未独立验收，不标done。证据：tools/growth-capability-batch/。\n2026-12-07：MW-032/033本批完整定义经独立功能、原过程/UI动态及代码规范验收通过；候选07，未使用Computer Use，原用户完整namespace精确恢复。只交付两项和五条代表任务，不签第七章、不自动开下一批。证据：tools/growth-capability-batch/acceptance/ACCEPTANCE-SUMMARY.json；tools/growth-capability-batch/DELIVERY.md。"
+  },
+  {
+    "id": "MW-033",
+    "title": "补齐建筑通用升级与绿品制造交易",
+    "milestone": "M4",
+    "priority": "P1",
+    "status": "done",
+    "depends_on": [
+      "MW-058",
+      "MW-062"
+    ],
+    "assignee": "M/A/B; independent R and media reviewer",
+    "progress_notes": "\n2026-12-07：当前批次已实际开工；核原方法/源表，已集成手动探索等级、持续采集产出、通用建筑条件/事务、绿武配置与绿色副本原五波；尚在开发集成，未独立验收，不标done。证据：tools/growth-capability-batch/。\n2026-12-07：MW-032/033本批完整定义经独立功能、原过程/UI动态及代码规范验收通过；候选07，未使用Computer Use，原用户完整namespace精确恢复。只交付两项和五条代表任务，不签第七章、不自动开下一批。证据：tools/growth-capability-batch/acceptance/ACCEPTANCE-SUMMARY.json；tools/growth-capability-batch/DELIVERY.md。"
+  },
+  {
+    "id": "MW-070",
+    "title": "英雄基础机制补齐：动态招募、真实升级、说明链接及通用接入",
+    "milestone": "M4",
+    "priority": "P0",
+    "status": "done",
+    "depends_on": [
+      "MW-069"
+    ],
+    "assignee": "Codex MW-070",
+    "progress_notes": "MW070 hero foundation accepted55/55, function/original-UI-dynamic/conventions independently signed. Final user-directed single remaining batch4 IDs +51 directreuse. Native recruit/XP/href/145/all required mechanism consumers closed; original1-5 failures and all tool/stopped records preserved; no counter reset. Product candidate68751ecf/9429 unchanged. Latest093525 complete7+typed/mirrors exact restored canonical5673146a, Stopped/unpaused/no backup/finalConsole0. Original technical4 previous-domain GC diagnostics retained separately. Same-type42 model mappings/74plays remain content only, no57-resources-ready claim. MW071 not started; no commit/push/publish. Stopped. \n2026-12-15 界面专项，追加工具1/2、产品3/3，按画面分项验收。原生标题与两个说明图标已补，修正等级徽章和已抽标记。两次隔离单哨均唯一回执，未付钻。合拢中间帧可见，门顶仍短暂露出对勾上缘。见 tools/continuous-01-14/followup/REVIEW.md\n2026-12-15 screenI 界面单批1/1，按画面分项验收。换池18到19，21.966至22.797秒门板覆盖对勾、按钮和价格，23.108秒重开。哨39钻2640未变。见 tools/continuous-01-14/followup/SCREEN-I.md\n[2026-12-15 质量专项 d41cd7b8] 41 名候选模型和预制索引复核。Q16 三卡缺原作英雄预览点击入口。未代签所有英雄动态。 证据见 examples/unitys/miniwow/tools/quality-01-14/REPORT.md\n[2026-12-15 质量专项追加 R3-R4 d41cd7b8] 41 张原头像核验，补齐 27 张。三卡刷新前后六次身份、18 技能开关、切屏及预览零消费通过。技能标题品质色不符，链接与长文滚动缺证，未签全英雄动态。 证据见 examples/unitys/miniwow/tools/quality-01-14/BATCH-REPORT.md\n[2026-12-15 质量专项追加 R5 d41cd7b8] Q24 570 条技能品质对照，六卡 18 次标题 16 绿 2 蓝一致，Buff_9 和 Buff_1 共四次打开并逐级返回。两条长文实测滚轮各七次至底，未改文字。 证据见 examples/unitys/miniwow/tools/quality-01-14/R5-REPORT.md"
+  },
+  {
+    "id": "MW-071",
+    "title": "英雄资源铺量：57人模型、动画及技能表现接入",
+    "milestone": "M4",
+    "priority": "P0",
+    "status": "blocked",
+    "depends_on": [
+      "MW-070"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-12-18 MW-071 3/3 blocked。HEAD 73f77ff14，末轮冻结 f4324f4c。原57人及双Ready、主城/详情/普通战斗已有57。竞技场布阵与回放各补28人、157委托3播放及3施法键，详情切换预取修复。35份导出一致。57人隔离950动作、57人真实详情、41房间4305项播放绑定，582技能/729效果/575 Buff。历史隔离副本单哨129重复转10片，15人106016，竞技场160/166胜利，记录8续接退出及重启未重扣，6次精确恢复，Unity停止。自然招满和逐技能多玩法未签。158原包缺mining，20点击及死亡逃跑共22声音缺派发，退相应基础能力。首开短暂缺图、缓存引用风险、架构9条件分支和动态证据未闭合。恢复需原件或基础修复及新授权验收。未开41章、未变其他单。\n2026-12-18 追加授权后更新。57人20条主城点击语音、50人死亡及显式逃跑音效已绑定，7人原表无战斗退出声音。41房间回读通过。缺本地逃跑事件来源。158已按批准用自身骨架和镐头自制并接入mining，Spine 121点及恢复行走通过。Unity编译通过，控制台错误0，用户档核对一致。未追加正式运行，实机听测及采矿待核。原3/3 blocked不变。"
+  },
+  {
+    "id": "MW-072",
+    "title": "完整随机副本、搜索与税金：多实例、持续材料及物资交付",
+    "milestone": "M4",
+    "priority": "P0",
+    "status": "done",
+    "depends_on": [
+      "MW-061",
+      "MW-033",
+      "MW-066",
+      "MW-068",
+      "MW-070"
+    ],
+    "assignee": null,
+    "progress_notes": "第三轮独立功能、UI动态及规范通过。223场配置与机制、4个可战代表、两次自然战斗合计38材料与168税金。券为声明输入。219场待同类资源，MW-046另缺202004真实胜场和顺序验证。原档精确恢复。\n[2026-12-15 质量专项 d41cd7b8] 三例实际入口命中，未消耗挑战。Q17 生成器把道具语言键 Res_Coin 直接拼入奖励文案，金额跨行。 证据见 examples/unitys/miniwow/tools/quality-01-14/REPORT.md\n[2026-12-15 质量专项追加 R3-R4 d41cd7b8] Q17 原表 223 条核查，18 个金币配置已本地化。三个不同实例同属 defId 3，金币×2000 实看完整。材料长句未逐一实跑。 证据见 examples/unitys/miniwow/tools/quality-01-14/BATCH-REPORT.md"
+  },
+  {
+    "id": "MW-073",
+    "title": "随机副本资源铺量：地图、怪物和同类型技能表现",
+    "milestone": "M4",
+    "priority": "P0",
+    "status": "blocked",
+    "depends_on": [
+      "MW-072"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-12-18 MW-073 第3/3轮结束，工单整体 blocked。共用受击音效机制独立复验通过，覆盖41个房间、6种音频、328个隔离用例，40种弹道位移与回收通过。223事件全启用，23 Scene、1561身份装配通过。地区6 206003高屏安全区三路胜，5次暴击入报，交付、奖励、重启收据和全档恢复通过。显式miss有播放分支，本地未另设独立未命中规则。206005与地区7～20仍缺自然实战，部分新房间画面与异常路径未验，未逐声听验。轮次用尽，不追加。"
+  },
+  {
+    "id": "MW-074",
+    "title": "独立挂机产出基础：档位、离线累计及税页联合领取",
+    "milestone": "M4",
+    "priority": "P1",
+    "status": "done",
+    "depends_on": [
+      "MW-072"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-12-14 核对074来源与已批准规则，开始实施。未启动正式验收。\n2026-12-14 MW-074 第3/3轮独立功能、UI动态和规范均通过。90档导出核对、离线与分段结算、联合领取、税页和红点已交付。自然领取117并完整重启，联合领取346，最新用户双镜像精确恢复。按影响复用首胜与适配证据。未推进主线或资源铺量，未追加054或076轮次。\n2026-12-15 联合 C3 结束，共享修复 3/3。自然档041259三次201001税金102、76、104与挂机分列。未抵达61417，不扩大已签范围。 见 tools/mainline-chapters-11-14/DELIVERY.md\n2026-12-15 用户授权工具与1～14章遗留联合，首次交接后各共用最多3次，旧3/3保留，无旧单独立追加。待核 61417税金与挂机分账，保留原签收。见 tools/continuous-01-14/ROUNDS.md\n2026-12-15 联合验证，工具3/3、产品1/3，按功能证据验收。保留签收。原集结和分账核实，61417激活时复用同档已有收税达标，未重复刷取。见 tools/continuous-01-14/DELIVERY.md\n2026-12-15 MW-074 联合验收补记。P1后追加招募候选展示与资源P2、材质落盘和姓名P3，累计产品3/3工具3/3，原工单状态与依赖保留。见 tools/continuous-01-14/DELIVERY.md#p3"
+  },
+  {
+    "id": "MW-075",
+    "title": "完整商店与集市：材料供给、免费领取、等级商品与限购刷新",
+    "milestone": "M4",
+    "priority": "P0",
+    "status": "done",
+    "depends_on": [
+      "MW-025",
+      "MW-067",
+      "MW-070",
+      "MW-072"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-12-14 79 商品、三类库存及消费者通过功能、动态 UI 和代码架构审查。第三轮终态 Console 4 条旧域 GC 句柄错误，用户确认按既有异常单列收口。未认定根因已修复，未增轮。双档精确恢复。\n2026-12-15 screenI 界面单批1/1，按画面分项验收。品名下移，售罄字预制回读通过。新片六格有货，未核实际售罄。见 tools/continuous-01-14/followup/SCREEN-I.md\n[2026-12-15 质量专项 d41cd7b8] Q09 商店切集市首帧六格三币齐。未外推至滚动、限购和跨期刷新。 证据见 examples/unitys/miniwow/tools/quality-01-14/REPORT.md\n[2026-12-15 质量专项追加 R3-R4 d41cd7b8] 集市首显沿用上批，九宫格和共用资源按引用核查，未覆盖全部滚动、限购和跨期。 证据见 examples/unitys/miniwow/tools/quality-01-14/BATCH-REPORT.md"
+  },
+  {
+    "id": "MW-076",
+    "title": "任务、对话与引导基础机制补齐及独立验收",
+    "milestone": "M4",
+    "priority": "P0",
+    "status": "done",
+    "depends_on": [
+      "MW-025",
+      "MW-035",
+      "MW-038",
+      "MW-041",
+      "MW-070",
+      "MW-072",
+      "MW-075",
+      "MW-077"
+    ],
+    "assignee": null,
+    "progress_notes": "\n2026-12-14 MW-076 完成全表机制盘点，接入章节页、领奖、对话、引导、检查点。第三轮复验三组通过，三轮已用尽。独立整体验收未通过，仍有 16 类外部条件、46 键 82 节点未匹配、两附图及未验分支。未启动集中配表。 见 tools/task-dialogue-guide-foundation/DELIVERY.md、ROUNDS.md。\n2026-12-14 MW-076 追加第4、5轮已结束。合并已安排基础用例通过，5个 NeedSave 实际确认并重启，双镜像恢复通过。16类条件延至13张玩法工单，46键含45外部关联及1原调用差异，62202指向矛盾，附图29/30缺件，动态覆盖边界见独立报告。全主线未签，额度用完。 见 tools/task-dialogue-guide-foundation/DELIVERY.md、ROUNDS.md。\n2026-12-14 用户批准拆分签收范围。按五轮合并通过的基础用例结案，原10项基础交付完成。未签全主线。延期玩法在所属工单验收，原件和调用差异见 DEFERRED，MW-057 汇总。原五轮记录及上限不变。\n[2026-12-15 质量专项 d41cd7b8] 公告已展开时插入每日可暂停续播。61423 达成未领章奖，未推进第 15 章。 证据见 examples/unitys/miniwow/tools/quality-01-14/REPORT.md\n[2026-12-15 质量专项追加 R3-R4 d41cd7b8] 沿用公告插窗恢复证据，61423 达成未领取状态保留。未推进第 15 章。 证据见 examples/unitys/miniwow/tools/quality-01-14/BATCH-REPORT.md"
+  },
+  {
+    "id": "MW-077",
+    "title": "完整装备基础：三槽制造交易、词条强化、分解转售及真实属性",
+    "milestone": "M4",
+    "priority": "P0",
+    "status": "done",
+    "depends_on": [
+      "MW-033",
+      "MW-062",
+      "MW-067",
+      "MW-068",
+      "MW-070",
+      "MW-072",
+      "MW-075"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-12-14用户确认装备功能已完成并要求同步状态。完整实现及材料来源修复提交c8ab3fc9，初步性能1464eb3c；第三轮唯一明确功能阻断已在后续授权专项修复、两次实操通过并精确恢复原档。三轮历史失败及原独立签字保留，不补造新整体签字。性能交独立专项，不列为装备功能未完成；当前未发现其他未修功能缺口。结案详情tools/equipment-system/STATUS.md。\n2026-12-15 screenI 界面单批1/1，按画面分项验收。材料数字、最大与打造按钮实录无互遮，打造成功标题仅核预制体。见 tools/continuous-01-14/followup/SCREEN-I.md\n2026-12-15 界面与功能专项2/2，按证据验收。推荐和详情仅导航，未新增预约或扣款。英雄143换防具15和饰品20，双店各实收185，重启两槽和余额通过，强退预约保留缺口。见 tools/continuous-01-14/closure/REPORT.md\n[2026-12-15 质量专项 d41cd7b8] 未付款返回并重启未扣，取消重选成功。防具成交后 28 回架，143 钱包只扣 185，同帧收款两次仅到账一次。Q10 高阶报价和 Q15 服务反馈缺实机，Q12 共享预制仍缺。Q19 配方初帧缺图、Q20 普通反馈压卡边。 证据见 examples/unitys/miniwow/tools/quality-01-14/REPORT.md\n[2026-12-15 质量专项追加 R3-R4 d41cd7b8] Q19 首帧图纸、成品和材料齐，四高度取消无扣款。治疗及用餐中预约、结束后到柜台单次付款通过。三种反馈上浮末段撞推荐文字。440 个历史检查点未找到合法高阶报价链。 证据见 examples/unitys/miniwow/tools/quality-01-14/BATCH-REPORT.md\n[2026-12-15 质量专项追加 R5 d41cd7b8] Q10 506 份历史库存无图纸，真实 DLL 隔离测试 196 配方、12 个正价、168 次拒绝不改变输入，未签真实购买。Q13 成交金额可读，个人钱包、旧物与应收核实。 证据见 examples/unitys/miniwow/tools/quality-01-14/R5-REPORT.md"
+  },
+  {
+    "id": "MW-034",
+    "title": "接入裁缝与首饰及装备部位扩展",
+    "milestone": "M4",
+    "priority": "P1",
+    "status": "blocked",
+    "depends_on": [
+      "MW-033",
+      "MW-072",
+      "MW-075",
+      "MW-077"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-12-14 已接入裁缝和珠宝匠原对话、立绘及三店气泡交互。见 tools/mainline-chapters-01-10/shops/。真实交易、穿戴人数、恢复和独立验收待核。\n2026-12-14 第八、十章两店对话、修建、升级、白绿交易、穿戴、钱包及重启正向专项通过。R3 两店成交反馈被补货气泡遮挡，负向用例未全覆盖，未签收。本批三轮已用完，不追加。详见 tools/mainline-chapters-01-10/independent/r3-media.md。\n2026-12-15 用户授权 MW-054/034/078 联合开发，保留历史及依赖，首次交接后共享最多三次集中修复。tools/mainline-chapters-11-14/ROUNDS.md。两店负向、重入、穿戴及展示\n2026-12-15 联合 C3 结束，共享修复 3/3。两店历史档取消、材料不足、重入、白装成交、穿戴、收款及重启补证。仍缺连点、失败释放重试和交谈中断等，顶部资源遮挡未清。 见 tools/mainline-chapters-11-14/DELIVERY.md\n2026-12-15 用户授权工具与1～14章遗留联合，首次交接后各共用最多3次，旧3/3保留，无旧单独立追加。待核 两店中断、防重、失败释放、穿戴与遮挡。见 tools/continuous-01-14/ROUNDS.md\n2026-12-15 联合验证，工具3/3、产品1/3，按功能证据验收。两店交谈、末字、重入和双提交已核，白绿蓝实付穿戴。071114 防具预约释放与新单、收款防重通过，饰品预约未扣，重启通信异常后续释放重试等未证。见 tools/continuous-01-14/DELIVERY.md\n2026-12-15 MW-034 联合验收补记。P1后追加招募候选展示与资源P2、材质落盘和姓名P3，累计产品3/3工具3/3，原工单状态与依赖保留。见 tools/continuous-01-14/DELIVERY.md#p3\n2026-12-15 界面专项，追加工具1/2、产品3/3，按画面分项验收。饰品中断前未扣。合法末档重办139订单，双确认及双收款各入账一次，双方113和穿戴重启核对。原断管瞬间释放与取消仍未证，保留附加确认差异。见 tools/continuous-01-14/followup/REVIEW.md\n2026-12-15 screenI 界面单批1/1，按画面分项验收。服装配方110111仅打开与取消。原料数字与操作文字分开，未作交易或签整单。见 tools/continuous-01-14/followup/SCREEN-I.md\n2026-12-15 界面与功能专项2/2，按证据验收。防具取消重入无扣款，英雄143真实走柜，防具15及饰品20各扣185，双击收款各到账一次。饰品第二次点击时行已关闭，未证两次送达。完整中断矩阵未签。见 tools/continuous-01-14/closure/REPORT.md\n[2026-12-15 质量专项 d41cd7b8] 防具 28→15、饰品 31→20 分场核验，各收 185。未付款返回登录并重启后未扣。白绿蓝三槽全组合、演员失效和服务中反馈仍缺证。 证据见 examples/unitys/miniwow/tools/quality-01-14/REPORT.md\n[2026-12-15 质量专项追加 R3-R4 d41cd7b8] 两笔独立服务场。治疗中 143、休息中 127 分别预约，服务结束后才赴柜台，各自扣 185 一次并换装。休息场旧件 21 回架。演员失效和白绿蓝三槽全组合仍缺。 证据见 examples/unitys/miniwow/tools/quality-01-14/BATCH-REPORT.md\n[2026-12-15 质量专项追加 R5 d41cd7b8] Q13 三场 185 飘字与入口分离，实际单扣单收。Q20 普通、治疗和休息上浮不压推荐，服务中下单持续跟踪至到柜。 证据见 examples/unitys/miniwow/tools/quality-01-14/R5-REPORT.md"
+  },
+  {
+    "id": "MW-035",
+    "title": "补齐英雄升星与技能属性变化",
+    "milestone": "M4",
+    "priority": "P1",
+    "status": "done",
+    "depends_on": [
+      "MW-059"
+    ],
+    "assignee": null,
+    "progress_notes": "按原定义随 MW-069 收口。真实扣片、技能解锁及换版、成长属性、60646、持久化、两组以上参数、取消不足重复和满星拒绝均有独立证据。"
+  },
+  {
+    "id": "MW-054",
+    "title": "集成并连续验收第一至十章主线",
+    "milestone": "M4",
+    "priority": "P2",
+    "status": "blocked",
+    "depends_on": [
+      "MW-031",
+      "MW-032",
+      "MW-033",
+      "MW-035",
+      "MW-038",
+      "MW-041",
+      "MW-070",
+      "MW-072",
+      "MW-076",
+      "MW-077"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-12-14 已启动第1～10章集中集成。原表63项顺序与工单拆分核对见 tools/mainline-chapters-01-10/tickets/。待实际配置、同一新档连续流程、独立验收与原档恢复。\n2026-12-14 配置63项，真实同档已领12项，60114点击时入口消失，工具断言中断。历史档全领到第十章重启，不能并入自然链。英雄获得页透叠、交易气泡遮字。R1～R3额度用完，未签收。见 tools/mainline-chapters-01-10/ROUNDS.md 和 results/delivery-63.csv。\n2026-12-15 用户授权 MW-054/034/078 联合开发，保留历史及依赖，首次交接后共享最多三次集中修复。tools/mainline-chapters-11-14/ROUNDS.md。同一自然档余51项、展示及恢复\n2026-12-15 联合 C3 结束，共享修复 3/3。同链12→47/63，手领41、自动6，第8章60980筹料副本出发未受理，剩16项及表现缺证。末档 SHA256 807ca7d96aeb906705e9792079e0656faee5af2afbfffd705658fefce6475b64。 见 tools/mainline-chapters-11-14/DELIVERY.md\n2026-12-15 用户授权工具与1～14章遗留联合，首次交接后各共用最多3次，旧3/3保留，无旧单独立追加。待核 47/63，60980 已付集结及后续16项和前段缺证。见 tools/continuous-01-14/ROUNDS.md\n2026-12-15 联合验证，工具3/3、产品1/3，按功能证据验收。原集结仅续出发，纯自然47，改口径后补材料、三人个人装备款899，增16项完成至第10章，辅助流程96/96，经济来源与前段展示残项另列。见 tools/continuous-01-14/DELIVERY.md\n2026-12-15 MW-054 联合验收补记。P1后追加招募候选展示与资源P2、材质落盘和姓名P3，累计产品3/3工具3/3，原工单状态与依赖保留。见 tools/continuous-01-14/DELIVERY.md#p3\n2026-12-15 界面专项，追加工具1/2、产品3/3，按画面分项验收。旧自然47/96和辅助96/96不变。补核主城提示、交易、招募视觉，未全分辨率复验。见 tools/continuous-01-14/followup/REVIEW.md\n2026-12-15 screenI 界面单批1/1，按画面分项验收。隔离末档复验招募、商店、医院旅店与打造，未变更47自然及96辅助计数。见 tools/continuous-01-14/followup/SCREEN-I.md\n2026-12-15 界面与功能专项2/2，按证据验收。历史辅助隔离复验，未重跑前10章。自然47与原额度不变，主城及装备受影响处另列。见 tools/continuous-01-14/closure/REPORT.md\n[2026-12-15 质量专项 d41cd7b8] 保留自然 47/96、原修复额度及阻断。逐项复读历史回执，本次按影响范围验分支，未代签前十章自然连续流程。 证据见 examples/unitys/miniwow/tools/quality-01-14/REPORT.md\n[2026-12-15 质量专项追加 R3-R4 d41cd7b8] 历史自然 47/96、辅助 96/96 与原额度保留。追加两个冻结版本仅测受影响分支，未补全自然连续链。 证据见 examples/unitys/miniwow/tools/quality-01-14/BATCH-REPORT.md\n[2026-12-15 质量专项追加 R5 d41cd7b8] 保留自然 47/96 及原阻断，独立专项复测不替代自然连续链。 证据见 examples/unitys/miniwow/tools/quality-01-14/R5-REPORT.md"
+  },
+  {
+    "id": "MW-036",
+    "title": "接入礼包查看入口与真实页面",
+    "milestone": "M4",
+    "priority": "P2",
+    "status": "blocked",
+    "depends_on": [
+      "MW-025"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-12-14 MW-036 已核实历史待领奖专项档。按用户确认领取61194后开放、未购固定首日、￥6、无到期，仅手动呈现才观察。源表七天已导出，待集成。未开放新章。\n2026-12-14 已集成首充查看、原件、七日奖励与 OpenSystem(4)。独立实跑 2/3 轮，R1 反馈穿透和遮字经 R2 复验关闭，真实历史整档专项、重启和双镜像恢复通过。未支付、未发付费权益。第10章未接第11章，MW-054 仍 blocked。待合法自然前置和 MW-078 接通后在本单联验 61201、1055005 前往取消、防重、持久化与手领。脱离存档的匹配检查不签主线。\n2026-12-15 联合 C3 结束，共享修复 3/3。旧档61201自动展示不计，手动1055005、重开、待领重启、手领10金通过。无支付。缺真实任务期间呈现前取消、错页及自然档。 见 tools/mainline-chapters-11-14/DELIVERY.md\n2026-12-15 用户授权工具与1～14章遗留联合，首次交接后各共用最多3次，旧3/3保留，无旧单独立追加。待核 61201取消错页及自然档。见 tools/continuous-01-14/ROUNDS.md\n2026-12-15 联合验证，工具3/3、产品1/3，按功能证据验收。61201 错页、第五行、呈现前取消及重启历史专项，辅助档自动展示无效、手动查看实领+10，未支付。历史录像缺口保留。见 tools/continuous-01-14/DELIVERY.md\n2026-12-15 MW-036 联合验收补记。P1后追加招募候选展示与资源P2、材质落盘和姓名P3，累计产品3/3工具3/3，原工单状态与依赖保留。见 tools/continuous-01-14/DELIVERY.md#p3\n2026-12-15 界面与功能专项2/2，按证据验收。本轮未发起支付，保留既有61201证据和缺口。共享公告避让不作为礼包整单签收。见 tools/continuous-01-14/closure/REPORT.md\n[2026-12-15 质量专项 d41cd7b8] 首充绿兽和蓝白光为同一原版活动动画。Q07 描边已实看。未支付，未模拟权益，礼包所有排列缺证。 证据见 examples/unitys/miniwow/tools/quality-01-14/REPORT.md\n[2026-12-15 质量专项追加 R3-R4 d41cd7b8] 复核同一首充活动图层。材料和英雄提示箭头沿原包修正，未签全部状态，未触发支付。 证据见 examples/unitys/miniwow/tools/quality-01-14/BATCH-REPORT.md\n[2026-12-15 质量专项追加 R5 d41cd7b8] 首充共用技能标题原生绑定、品质色板已核，未付款，未签全部页面动态。 证据见 examples/unitys/miniwow/tools/quality-01-14/R5-REPORT.md"
+  },
+  {
+    "id": "MW-037",
+    "title": "接入每日任务页面与入口",
+    "milestone": "M4",
+    "priority": "P2",
+    "status": "blocked",
+    "depends_on": [
+      "MW-025"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-12-14 MW-037 3/3 封账。已接日常分池、进度、领取、存档及原生页。预检和 R1 仅验证锁定、共用 OpenSystem(4) 对照与双镜像恢复。R2/R3 集中修复和静态差异复验，最终编译、Console 和架构检查通过。缺两层宝箱原件、部分玩法消费者及日常业务实测。第十章后继仍为 0，61316 与 61431 缺合法自然输入，待 MW-078 联验。未签整单，未追加其他工单轮次。\n2026-12-15 联合 C3 结束，共享修复 3/3。10→11已接通。尚未抵达61316及61431，运行时重排、宝箱原件与消费者缺口未结。 见 tools/mainline-chapters-11-14/DELIVERY.md\n2026-12-15 用户授权工具与1～14章遗留联合，首次交接后各共用最多3次，旧3/3保留，无旧单独立追加。待核 61316及61431入口、宝箱及消费者。见 tools/continuous-01-14/ROUNDS.md\n2026-12-15 联合验证，工具3/3、产品1/3，按功能证据验收。61316实领解锁，每日首位61431实际打开，领奖后首位集市、401免费成交。两层宝箱与外部消费者未补全。见 tools/continuous-01-14/DELIVERY.md\n2026-12-15 MW-037 联合验收补记。P1后追加招募候选展示与资源P2、材质落盘和姓名P3，累计产品3/3工具3/3，原工单状态与依赖保留。见 tools/continuous-01-14/DELIVERY.md#p3\n2026-12-15 界面与功能专项2/2，按证据验收。三项实领30分和60钻，首箱70047和83008各5。已领和未达预览不重复发奖。首日仅两箱，60分缺消费者，次日起90未证。预览箭头挡分数及底层文字透出。见 tools/continuous-01-14/closure/REPORT.md\n[2026-12-15 质量专项 d41cd7b8] Q01 每日领奖旧提示已消除，首箱及 80001、80005、80006 实领。按本地通配条件接装备正额收款，售出不增，重启读回。七个外部条件未接，60/90 未签。Q18 首箱预览两帧缺图。 证据见 examples/unitys/miniwow/tools/quality-01-14/REPORT.md\n[2026-12-15 质量专项追加 R3-R4 d41cd7b8] Q18 未领奖时 30、60 两箱四高度首帧两种图标同时出现，八次关窗无发放。真实首箱实收两项各 5。后续七种外部条件及 60/90 分达成仍缺。 证据见 examples/unitys/miniwow/tools/quality-01-14/BATCH-REPORT.md\n[2026-12-15 质量专项追加 R5 d41cd7b8] 仅复核装备正额收款互斥与已有业务证据，未新增外部消费者或签收高分箱。 证据见 examples/unitys/miniwow/tools/quality-01-14/R5-REPORT.md"
+  },
+  {
+    "id": "MW-038",
+    "title": "补齐集市免费商品与限购刷新",
+    "milestone": "M4",
+    "priority": "P2",
+    "status": "done",
+    "depends_on": [
+      "MW-025",
+      "MW-075"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-12-14 按原定义核定。401 号角与 402 钻石免费发货，重领拒绝、取消、跨界、重启及额度耗尽有证据。61418 按真实 401 成交来源观察，集市使用声明门槛，未声称自然完成第14章。\n2026-12-15 联合验证，工具3/3、产品1/3，按功能证据验收。沿用原签收，61418 号角401售罄及83008实增一枚，未改原周期结论。见 tools/continuous-01-14/DELIVERY.md\n2026-12-15 MW-038 联合验收补记。P1后追加招募候选展示与资源P2、材质落盘和姓名P3，累计产品3/3工具3/3，原工单状态与依赖保留。见 tools/continuous-01-14/DELIVERY.md#p3"
+  },
+  {
+    "id": "MW-039",
+    "title": "接入七日签到与周期奖励",
+    "milestone": "M4",
+    "priority": "P2",
+    "status": "blocked",
+    "depends_on": [
+      "MW-025"
+    ],
+    "assignee": null,
+    "progress_notes": "MW-039 已实现并集成。按用户确认的原表七项、本地零点累计登录、补领及全领结束。正式 2/3 轮，R1 三项退回已集中修复，R2 独立复核及共用奖励退出链通过，30 项隔离检查通过。三次实跑双镜像精确恢复，Unity 停止。受第十章止点限制，等待 MW-078 自然领取 61420，再核 61421 引导、签到实点、真实经济与英雄、跨日、任务和重启。无签到实录，未签整单。\n2026-12-15 联合 C3 结束，共享修复 3/3。10→11已接通。未到61420，61421真实签到联验未执行。 见 tools/mainline-chapters-11-14/DELIVERY.md\n2026-12-15 用户授权工具与1～14章遗留联合，首次交接后各共用最多3次，旧3/3保留，无旧单独立追加。待核 61421签到联验。见 tools/continuous-01-14/ROUNDS.md\n2026-12-15 联合验证，工具3/3、产品1/3，按功能证据验收。自动展示未领，首日实际领取1000钻，61421另领10金，未证提前领取分支。见 tools/continuous-01-14/DELIVERY.md\n2026-12-15 MW-039 联合验收补记。P1后追加招募候选展示与资源P2、材质落盘和姓名P3，累计产品3/3工具3/3，原工单状态与依赖保留。见 tools/continuous-01-14/DELIVERY.md#p3\n2026-12-15 screenI 界面单批1/1，按画面分项验收。公告等待签到释放输入和奖励关闭，保留原淡出。已开播公告仍有遮挡边界，已领末档无本次动态签收。见 tools/continuous-01-14/followup/SCREEN-I.md\n2026-12-15 界面与功能专项2/2，按证据验收。历史隔离首日1000钻实领并关闭奖励和签到页，未领61421章奖。多日、跨期与提前分支仍不代签。见 tools/continuous-01-14/closure/REPORT.md\n[2026-12-15 质量专项 d41cd7b8] 复核原七日签到首日领取、61421 和隔离周期证据。未改时间，提前领取至激活完整跨期链缺实机证据。 证据见 examples/unitys/miniwow/tools/quality-01-14/REPORT.md\n[2026-12-15 质量专项追加 R3-R4 d41cd7b8] 共享提示箭头的原图方向和锚点已核。沿用旧首日签到及周期隔离证据，未签新一轮全周期与提前领取跨激活。 证据见 examples/unitys/miniwow/tools/quality-01-14/BATCH-REPORT.md\n[2026-12-15 质量专项追加 R5 d41cd7b8] 签到技能标题原生绑定和色板已核，不外推至权益或周期流程。 证据见 examples/unitys/miniwow/tools/quality-01-14/R5-REPORT.md"
+  },
+  {
+    "id": "MW-040",
+    "title": "接入成长试炼与进度奖励",
+    "milestone": "M4",
+    "priority": "P2",
+    "status": "blocked",
+    "depends_on": [
+      "MW-025"
+    ],
+    "assignee": null,
+    "progress_notes": "MW-040 已集成原生试炼页、85任务15组、5阶段双路径、7个本地日不循环、单项到账观察和到期封存。2/3轮，R1历史十章共用链及锁定、双镜像恢复通过，R2集中修复两项规范并独立复核，23项隔离检查通过。当前第10章止，61422无合法收据，未验61423、开放后两组真实玩法进度/领取、跨期重启和页面动态。获准后续章节自然抵达再联验，未签done。\n2026-12-15 联合 C3 结束，共享修复 3/3。10→11已接通。未到61422，61423实际单项领奖和跨期联验未执行。 见 tools/mainline-chapters-11-14/DELIVERY.md\n2026-12-15 用户授权工具与1～14章遗留联合，首次交接后各共用最多3次，旧3/3保留，无旧单独立追加。待核 61423单项与跨期。见 tools/continuous-01-14/ROUNDS.md\n2026-12-15 联合验证，工具3/3、产品1/3，按功能证据验收。活动实际入口/4绑定105，90001唯一发奖，61423独立实领，未证提前领取和跨期。见 tools/continuous-01-14/DELIVERY.md\n2026-12-15 MW-040 联合验收补记。P1后追加招募候选展示与资源P2、材质落盘和姓名P3，累计产品3/3工具3/3，原工单状态与依赖保留。见 tools/continuous-01-14/DELIVERY.md#p3\n2026-12-15 界面专项，追加工具1/2、产品3/3，按画面分项验收。动态活动入口105，未领，21.435秒成长试炼进度和日期不再被宝箱遮挡，跨期和提前领取未补签。见 tools/continuous-01-14/followup/REVIEW.md\n2026-12-15 界面与功能专项2/2，按证据验收。非追踪跳转入口90001一次实领，61423达成未领章奖。公告延至关页，跨期及阶段箱另列。见 tools/continuous-01-14/closure/REPORT.md\n[2026-12-15 质量专项 d41cd7b8] 90001 真实发放，61423 达成未领章奖。90002 锁定不发奖，公告插入每日后续播，全部阶段奖励和跨周期仍缺。 证据见 examples/unitys/miniwow/tools/quality-01-14/REPORT.md\n[2026-12-15 质量专项追加 R3-R4 d41cd7b8] 共享物品和英雄提示箭头已核原生实例，沿用旧锁定及公告暂停恢复证据，未签全阶段及全部安全区。 证据见 examples/unitys/miniwow/tools/quality-01-14/BATCH-REPORT.md\n[2026-12-15 质量专项追加 R5 d41cd7b8] 试炼共用技能标题已接技能品质，未覆盖全部奖励状态。 证据见 examples/unitys/miniwow/tools/quality-01-14/R5-REPORT.md"
+  },
+  {
+    "id": "MW-041",
+    "title": "补齐探索区域切换与开放关系",
+    "milestone": "M4",
+    "priority": "P2",
+    "status": "done",
+    "depends_on": [
+      "MW-032"
+    ],
+    "assignee": "M integration; independent R acceptance",
+    "progress_notes": "\n2026-12-10：实现与原生资源集成已冻结待独立R；candidate01 2424ee87717b67ed0985573a4ce257e7fc533c2a50ad6f45abb8f5633b1255b5。\nMW-066整体仍未签收；M early04仅合法七人用餐循环观察，医院与死亡支路待R。\nMW-041按自身五条定义独立验收，不据066自动done；保留032/033/064/065历史。\n来源与接口tools/explore-system/DELIVERY.md、CONTRACTS.md；无Git提交/发布。\n2026-12-10：candidate09已冻结待继续独立R，8074文件，manifest SHA256 adab13f1a1617f45e9687863e70a689fe0a0e9ef6f972a9151e03bc81df2107e。全code/architecture/真实Unity编译通过、Console0；D05页面零尺寸及D06切区重建注册冲突已集中修，M160353实际1→2射线/云层/资源ACK/15秒详情成功。2→1固定格恢复分支、死亡复活、临床、生命周期仲裁和最终合法核心仍由R按61项继续，尚未全签；041五条另验。最新完整072733保护native7/typed3及双镜像已M正常恢复独立exact，旧原件保留。无Git提交/推送/发布。\n按原定义五条独立验收5/5通过，采用candidate18最终签章与MW041独立签收；真实区域1/2选择、计数/拒绝/资源/独立存档及范围相符恢复证据闭合。未伪称自然发放或领取61428，后续自然101012章节前置仍明确。保留MW-032/033/064/065全部历史记录，不随066机械改写。独立签收：tools/explore-system/acceptance/MW041-CANDIDATE18-SIGNOFF-R.md\n2026-12-15 联合验证，工具3/3、产品1/3，按功能证据验收。沿用原签收，61428 实际切到西部旷野、区域2选择一次且进度实增，未变更开放关系。见 tools/continuous-01-14/DELIVERY.md\n2026-12-15 MW-041 联合验收补记。P1后追加招募候选展示与资源P2、材质落盘和姓名P3，累计产品3/3工具3/3，原工单状态与依赖保留。见 tools/continuous-01-14/DELIVERY.md#p3\n2026-12-15 界面专项，追加工具1/2、产品3/3，按画面分项验收。保留切区结论。地图详情和满级展示分列，不追加切区交易。见 tools/continuous-01-14/followup/REVIEW.md"
+  },
+  {
+    "id": "MW-078",
+    "title": "配置并验收第十一至十四章内容",
+    "milestone": "M4",
+    "priority": "P2",
+    "status": "blocked",
+    "depends_on": [
+      "MW-054",
+      "MW-032",
+      "MW-033",
+      "MW-035",
+      "MW-038",
+      "MW-041",
+      "MW-070",
+      "MW-072",
+      "MW-076",
+      "MW-077"
+    ],
+    "assignee": null,
+    "progress_notes": "\n2026-12-15 用户授权 MW-054/034/078 联合开发，保留历史及依赖，首次交接后共享最多三次集中修复。tools/mainline-chapters-11-14/ROUNDS.md。四个章界、33项及活动联验\n2026-12-15 联合 C3 结束，共享修复 3/3。正式10→11→12→13→14→0，96项静态核对。自然47/96。旧档迁移后仅另证61195、61198、61201，101006地图点击未派发。保留054前置，未验末章停止重启。 见 tools/mainline-chapters-11-14/DELIVERY.md\n2026-12-15 用户授权工具与1～14章遗留联合，首次交接后各共用最多3次，旧3/3保留，无旧单独立追加。待核 后33项、迁移、活动与末章重启，保留054前置。见 tools/continuous-01-14/ROUNDS.md\n2026-12-15 联合验证，工具3/3、产品1/3，按功能证据验收。保留054依赖。第11～14章33项辅助实领全部核账，101006～12真实通关，61430全领两次重启均无15。早领旁路、迁移及适配缺口不代签。见 tools/continuous-01-14/DELIVERY.md\n2026-12-15 MW-078 联合验收补记。P1后追加招募候选展示与资源P2、材质落盘和姓名P3，累计产品3/3工具3/3，原工单状态与依赖保留。见 tools/continuous-01-14/DELIVERY.md#p3\n2026-12-15 界面专项，追加工具1/2、产品3/3，按画面分项验收。保留054依赖。11～14章辅助回执不变。补核满级地图、关卡详情和招募，未据此代签章节全量。见 tools/continuous-01-14/followup/REVIEW.md\n2026-12-15 screenI 界面单批1/1，按画面分项验收。保留054依赖。复验关卡和建筑UI，未战斗、未增领或开启后续章节。见 tools/continuous-01-14/followup/SCREEN-I.md\n2026-12-15 界面与功能专项2/2，按证据验收。专项两轮，辅助96与自然47分列。核活动与两店，保留054依赖、未开15，未代签整章。见 tools/continuous-01-14/closure/REPORT.md\n[2026-12-15 质量专项 d41cd7b8] 本专项两轮已冻结。历史辅助 96/96 与自然 47/96 分列，保留 MW-054 依赖。仍有主城气泡、招募详情、地图文案及活动分支缺口，不签整章。 证据见 examples/unitys/miniwow/tools/quality-01-14/REPORT.md\n[2026-12-15 质量专项追加 R3-R4 d41cd7b8] 追加两轮已冻结，保留对 MW-054 的依赖及原始自然与辅助结论。气泡密度、活动标题、技能视觉和外部玩法缺口仍在。 证据见 examples/unitys/miniwow/tools/quality-01-14/BATCH-REPORT.md\n[2026-12-15 质量专项追加 R5 d41cd7b8] R5 按授权冻结一轮，辅助 96/96 与自然 47/96 保留。跨店气泡、右侧建造牌、医院首帧缺图及真实报价缺口未闭，保留 MW-054 依赖。 证据见 examples/unitys/miniwow/tools/quality-01-14/R5-REPORT.md"
+  },
+  {
+    "id": "MW-042",
+    "title": "接入竞技场挑战与累计次数",
+    "milestone": "M4",
+    "priority": "P2",
+    "status": "blocked",
+    "depends_on": [
+      "MW-060",
+      "MW-063"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-12-16 开工。用户确认离线原表守卫、全部实战、本地排名及日周结算。第14章止点不动，独立验收尚未开始。tools/arena-system/\n2026-12-16 MW-042 实现、正式8表、15层界面和原生战斗资源已集成。独立整验 R1 退回6项，集中修复后 R2 可执行范围通过，已用2/3停止。1053队离线解算，五档锁定及双镜像还原通过，Unity 零编译/Console错误且已停止。全工程 code 既有4错，architecture incomplete 既有9项。第14章止点，待 MW-055 提供自然前置。回本单实测 61501 领奖解锁、试炼榜单、攻防、购买兑换、挑战胜负统计、重播中断、跨日周结、四任务及十步引导。未签 done。证据 tools/arena-system/ROUNDS.md，R2 ba3b2773054123d620c0a7fc02d6705a48e4e5a8096af633cde033f6b22917eb。\n2026-12-16 追加授权，覆盖前述等 MW-055 开放入口的安排。14→15-1→15-2 已接通，原表 3049 雷恩对话与功能解锁、手领首票、重启进入五席、受保护副本实战战败及 15-2 手领奖通过。用户第5章档已按明确授权调至15-2待战，首票保留，原档双镜像可回退。专项验证不充当自然通关，原整验2/3，尚待自然章界、胜利、回放、跨日等完整联验。见 tools/arena-system/ACCESS.md。\n2026-12-16 MW-042 R3 整验3/3已用尽，未通过，停止追加。入口已通。历史辅助档14→15转章、61501对话解锁、61502参与领奖和止点验证通过。十步引导、两队胜败、历史奖58钻、回放、购票、刷新、商店兑换、攻防取消与Editor Stop/Play恢复实测。最新用户档逐值还原。统计页败方误标胜利，缺票浮条遮住购券说明。内页安全区、胜场11.61秒录像空档、实际跨期、独立进程恢复等未证，仍有工程原有code 4错及架构9项。待用户决定是否另行授权修复复验。见 tools/arena-system/FINAL-REVIEW.md 和 ROUNDS.md。\n2026-12-16 用户额外授权一次集中修复与定向复验，已用完。Focused 两组实跑，统计胜负和购票浮条修复通过，胜败两入口与详情返回一致，取消不扣、实购扣50钻，用户档精确恢复。1080×2400 竞技场创建后模拟上96下64，控件内收，背景和遮罩露出主城，见账户组第2片3.918s、4.666s。仍缺真实跨期、独立进程及R3胜场连续画面等证据。仅空行格式整理后编译通过，静态问题与R3一致。整体保持blocked。详见 tools/arena-system/ROUNDS.md、independent/Focused.md 及 media-Focused.md。\n2026-12-16 用户单独要求修复长屏安全区。Insets 背景与遮罩通过，1080×1920/2160/2340/2400 模拟上96下64，榜单不再漏主城，统计、记录、挑战和购票遮罩覆盖完整，切回短屏及重开实点正常。24次派发，49.60秒，用户档逐值恢复，静态问题与R3相同。另见运行中1920切2400后仅排名4～6且底部空207.5px，直接长屏打开可见第7名，待查虚拟列表刷新。整体仍blocked，未追加整轮。见 tools/arena-system/ROUNDS.md 和 independent/Insets.md、media-Insets.md。"
+  },
+  {
+    "id": "MW-043",
+    "title": "接入圣印塔逐层挑战",
+    "milestone": "M4",
+    "priority": "P2",
+    "status": "done",
+    "depends_on": [
+      "MW-060"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-12-16 圣印塔同批开发。已核原表与方法，已批准本地掉落、钥匙与冻结战报规则。共享验收尚未开始。tools/tower-system/\n2026-12-16 第15章 61506、61507 及 102001 已接，Unity 实战首层和第二层真实获胜，败局免费重试与重启续播通过，首通与任务固定 10102 分账。1410 层正式表，7050 条守军。 MW-043/047 合并验收 R1 集中修复，R2 独立账本、媒体 A/B 通过，共用 2/3 轮，停止。双镜像精确恢复。全量检查历史 3 错误、架构 9 条件分支另列。未签其他工单。"
+  },
+  {
+    "id": "MW-044",
+    "title": "接入圣印装配与属性生效",
+    "milestone": "M4",
+    "priority": "P2",
+    "status": "done",
+    "depends_on": [
+      "MW-043",
+      "MW-063"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-12-16 圣印装配与强化同批开始，沿用塔实例，用户已确认词条、快速强化及晋升规则。共用轮次见 tools/statue-system/ROUNDS.md。\n2026-12-16 与 MW-045 共用三轮整体验收，通过当前能力范围。61506 开塔、首胜、61507 手领 10102、1031 引导装配、61505 手领 70001×10 和重启通过，停第15章。127 实战战力 704→978，替换、扫荡、铁匠投影与防重已核。未来装配目标和含词条晋升按隔离及后续联验，详 tools/statue-system/ROUNDS.md。"
+  },
+  {
+    "id": "MW-045",
+    "title": "补齐圣印强化与消耗规则",
+    "milestone": "M4",
+    "priority": "P2",
+    "status": "done",
+    "depends_on": [
+      "MW-044"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-12-16 圣印装配与强化同批开始，沿用塔实例，用户已确认词条、快速强化及晋升规则。共用轮次见 tools/statue-system/ROUNDS.md。\n2026-12-16 与 MW-044 共用三轮整体验收，通过当前能力范围。分解四枚返208，实点单次和快速共升5级余28，重启4/3级，127 三层战报战力997。拒绝、取消、收据与防重已核。当前无合法70044来源，晋升成功及上限为隔离，61802、62402 未自然派发。详 tools/statue-system/ROUNDS.md。"
+  },
+  {
+    "id": "MW-046",
+    "title": "扩展区域品质副本并接入搜索",
+    "milestone": "M4",
+    "priority": "P2",
+    "status": "blocked",
+    "depends_on": [
+      "MW-061",
+      "MW-072"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-12-16 MW-046/055 联合 3/3 收尾。区域2定义5～7和202002～202004已接入，原生制作、导表及16场静态资源核查通过。1029手动入口与支付要求62101，60432自然发现和自动时钟保留。实跑202001败场扣1号角、单路交税75，未计指定胜利。未取得62102紫胜后62107真实付费搜索及62302蓝胜，重复、取消、重启和经济未完整验证。未签收，旧单不变。\n2026-12-16 用户追加3轮，MW-046/055共享6/6。R6隔离库存辅助档，区域2探索4级，62101后3次付费发现定义7，202004扣1号角两路真胜，税156与挂机另计。胜后第4次付费，83009从90至86，62102及62107已领。画面冻结，62302蓝胜、重启和完整取消重复验证未齐，仍blocked。\n2026-12-16 第二次追加3轮，共享9/9。R9 62301升至5级，实付一次搜索得区域2定义6，扣号角23→22，202003蓝胜三路，11笔毛860，净650、税210，另计挂机和固定奖励。62302已领。结合R6 62102紫胜及胜后付费搜索，两组实际参数有据。资源不足、取消重复、完整恢复与画面证据未齐，仍blocked。\n2026-12-16 用户再追加1轮，联合10/10。R9 00211 接续实领62608，选择区域3计数仍1，末章完成后完整重启，无新增战斗。沿用R6紫胜后付费搜索、R9蓝胜实据，未重复搜索。资源不足、重复和取消等专项及历史媒体缺证未消除，保留blocked。"
+  },
+  {
+    "id": "MW-047",
+    "title": "接入圣印塔扫荡资格与结算",
+    "milestone": "M4",
+    "priority": "P2",
+    "status": "done",
+    "depends_on": [
+      "MW-043"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-12-16 圣印塔同批开发。已核原表与方法，已批准本地掉落、钥匙与冻结战报规则。共享验收尚未开始。tools/tower-system/\n2026-12-16 第二层实点取消、购钥匙、单扫 1、批扫 2、零余额拒绝和完整重启通过，共扣 3 把，合计持有 6 枚圣印。62602 未派发，按激活后实际次数隔离验证，后续章开放再联验。 MW-043/047 合并验收 R1 集中修复，R2 独立账本、媒体 A/B 通过，共用 2/3 轮，停止。双镜像精确恢复。全量检查历史 3 错误、架构 9 条件分支另列。未签其他工单。"
+  },
+  {
+    "id": "MW-055",
+    "title": "配置并验收第十五至二十六章内容",
+    "milestone": "M4",
+    "priority": "P2",
+    "status": "blocked",
+    "depends_on": [
+      "MW-078",
+      "MW-070",
+      "MW-072",
+      "MW-076",
+      "MW-077"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-12-16 MW-042 未修改第 14 章止点。后续自然接通时需回到 MW-042 联验 61501 双收据、首票、1039/1023 弹窗、61502 及十步引导，再核竞技场完整自然链。见 tools/arena-system/README.md。\n2026-12-16 更正前述止点。用户批准基础系统同步接通章节，当前已到 15-2。后续按原顺序从 15-3 继续，验证旧15章已领与未领档接续，勿重复派发或发奖。\n2026-12-16 MW-044、045 接通 61501→61502→61506→61507→61505，全领重启停15，NextChapterID=0，未开16。后续联验 61802/62402 累计实付部位等级1/2（含历史、快强，1027），62002/62202 最低阶1、最低显示品质1的装配数2/3，核62001、62201 固定奖励。62202 原1026001宠物十抽冲突未改绑。详 tools/statue-system/README.md。\n2026-12-16 MW-046/055 联合 3/3 收尾。88项配置逐位核对，新接83项至62610，26→0。62202经批准改1031001。圣印R2历史全领支线含早期辅助，本批补给前新增实领10/83（16章4、17章6），非自然新档。用户授权第三轮直接补资源，不打非必要战斗。61709英雄125已穿实例41，1/3，快测未新增实领。工具误等二次确认中断，勿重复出售。最近档 MW055-R3-fast/20261216-115256-e664f1e1/checkpoints/00004.json。73项未领，跨章、终章恢复及联动未完整签收。保留MW-078 blocked等原依赖，轮次已满。\n2026-12-16 用户追加3轮，联合6/6收尾。88项配表，新增83项中16～20章32项及21章9项实领，共41（补给前10，库存辅助31），余42。竞技场4次、圣印强化1、塔5层及装配2枚、三店5级、矿井6、紫胜后搜索及紫装已核账。62113为8/11，3人墓地等待，60005未建，双就绪仅持10人。MW055-R6/20261216-123023-696c3ad5/checkpoints/00089.json 末档第28抽已扣，pendingCall=137须先确认不可重抽。R5末和R6录像停滞，视觉未通过。三轮精确恢复，保留MW-078依赖及blocked，未开27章。\n2026-12-16 第二次追加3轮，共享9/9。快测副本授权只增145、152归属，28抽已确认无重扣，建墓地复活3人，实部署11、12人。16～25章全领，26章7/10。新增实领80/83，补给前10、库存辅助31、再补英雄39。矿井12、塔15及激活后扫荡、竞技场7、强化2、62202装三枚、62302蓝胜通过业务核账。62608已切区域3待领，工具未退出地图等回城超时。旅店医院各11/21。最新 MW055-R9/20261216-132127-61c7ec17/checkpoints/00211.json。仍缺末章终止、62202引导与部分画面，保留MW-078依赖及blocked。未开27章。\n2026-12-16 用户再追加1轮，联合10/10终止。R10直接领取62608，旅店和医院分别11→21，各扣7900，62609、62610实领。完整重启26章10/10无主线追踪，无27派发。第15章历史5加新增83均有唯一收据。新增含补给前10、库存辅助31、再补英雄42，无自然新档贯通结论。末档 MW055-R10/20261216-135621-c287b33f/checkpoints/00034.json。用户档精确恢复。保留MW-078阻断、62202动态引导、R9地图退出及历史画面缺证，不签整单done。\n2026-12-17 MW-055 R11/R12 用户限定仅修055并保留前置阻断。62202按授权动态指向首枚能增加合格部位的圣印，实点五步2/3→3/3。62608地图回城、61712集结拒绝、招募概率和两处换章图标通过。R5两笔、R6十四笔共16项漏片从待领副本补验，未并账，原88项唯一收据不变。24次隔离恢复，三次同Play换档状态残留已排除并用独立Play补齐。Task、Statue、Home代码通过，架构默认incomplete，三组条件编译补查无问题。保留MW-078、自然经济、042及046关联未验项与历史战斗动态边界。未重跑主线或开新章。"
+  },
+  {
+    "id": "MW-048",
+    "title": "接入领地资源点与首次采集",
+    "milestone": "M4",
+    "priority": "P2",
+    "status": "done",
+    "depends_on": [
+      "MW-025"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-12-16 MW-048、049采集、050祝福联合验收3/3停止。接续受保护历史辅助末档，62701对话领奖，62702真实派工、在途重启、到账、手领、再启动无重发。R3业务8/8及收据关联通过，三轮原档精确恢复。祝福属性名与数值错行，场景与原服动态一致性未完整签收，架构仍有历史9项条件编译。保留blocked，不追加轮次。\n2026-12-17 用户追加一轮，联合4/4收口。R4 修复祝福属性错行，100 对名称和值同行单行，独立业务、媒体、恢复通过。复用R1雷恩手领、R2真实派工采集及62702手领、R3离线、召回和刷新实据。历史辅助链无新增补给，未宣称自然新档贯通。MW-048首次采集定义内完成，历史架构9项条件编译及原服同场录屏缺失边界仍保留。"
+  },
+  {
+    "id": "MW-049",
+    "title": "扩展领地采集并接入秘境与战役",
+    "milestone": "M4",
+    "priority": "P2",
+    "status": "done",
+    "depends_on": [
+      "MW-048",
+      "MW-060"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-12-16 仅追加MW-048联合3/3的采集部分。R2首次83116×8、再次83051×10，R3从第二趟在途分支离线到账83051×8，各分支不相加。首次和激活后次数分开，21条次数条件映射、过滤与防重隔离核验，未提前派发。秘境及战役未实施，整单不关闭。\n2026-12-17 第四批第二步，秘境联合验收 3/3 结束，签已验证的业务、规范变更与恢复范围。1074 从 62701 后可进。正式 100 难度 1000 场景，解救、编队战斗、背包、进层和结算扫荡接通。成功解救实际 AP 才计扫荡。62809 激活后派遣在途0，实收70064×1才记1，重启手领。62810 首层出口、守卫真实胜败、满员遣散招募、扫荡回列表均实跑。普通招募保留41行，新增16名星耀同权20，57名可招募。仅辅助链，未签自然全程、全部实机边界或原版逐帧一致。残留转场露底约31ms、部署卡立绘加载约46ms。原档精确恢复。领地战役和62811未实施，整单保持进行中。\n2026-12-17 第四批第三步完成。战役独立2/3即通过。获准离线队长带1至5名真实英雄、30秒确认，按原目标和20轮战斗，无联网补员。正式500关，隔离全表解算归档及963项生命周期断言。实跑前两关胜利和单英雄失败、取消、超时、中断恢复、领奖及完整回放。62811首胜50杀才达成，关卡70062×5、70064×1、70008×4与主线70001×10分别到账，秘境70062×20保留。R2共29点86次点击，独立账本、媒体、变更规范与恢复通过。复核048采集、秘境R3和战役R2，62809激活后实收、62810首层、62811首胜三消费者满足原单及076联验，按能力范围结案。历史辅助链无新增补给，不签自然经济、原服帧级一致、未验故障及全局检查。保留秘境历史短暂露底及立绘加载记录。"
+  },
+  {
+    "id": "MW-050",
+    "title": "接入领地祝福与抢夺",
+    "milestone": "M4",
+    "priority": "P2",
+    "status": "done",
+    "depends_on": [
+      "MW-048",
+      "MW-060"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-12-16 仅追加MW-048联合3/3的领地Aura 1022。辅助材料实扣两次且不足拒绝，英雄125生命6722→6732、攻击993→996、护甲816→818，重启一致。63302累计到30为隔离证据。祝福属性列仍错行，抢夺未实施，整单不关闭。\n2026-12-17 联合追加第4轮，祝福属性错行修复，四档高度及安全区、连续升级、材料不足、重启与媒体复验通过。仅签本批Aura部分，未实施抢夺，整单不关闭。\n2026-12-17 第四批第四步，抢夺和助威共同 3/3 达上限，独立终审未通过。按用户批准的离线领主、有效战力差和双向本地邀请实现。实测抢夺、攻守、派工、买卡改阵取消及结算重启，辅助主线祝福至 29，已配至 33-5，已领 24/59，止 63014。祝福 30、62908 前往、激活后真实胜利手领及重启未验。助威撤空总力显示错误和工具阻断见 R3。保留既往祝福证据，不结案，不新增轮次。\n2026-12-17 用户追加专项 R4，先重启 Unity 后修复，3+1 已用完。打飞、插队、召回、防守木材奖励首帧及重载有实证。打飞画面裁切和插队入口越界，辅助主线 27/59，63017 集结回读取消，未到 62908 手领及重启。四组双镜像精确恢复，未通过整体验收，保持进行中。\n2026-12-17 追加收尾 R5、R6，两轮已用，独立终审通过。已核 MW-076 真实跳转与业务闭环。历史辅助链 59/59，63302 Aura 29→30 实扣 70001×200、83116×2，63011 采集松果18。9014 引导派工时不计数，胜后 83056×10 入库、62908=1，手领 70001×10，重启不重复。卡片原生完整框、三店提示与真实助威败局已复核，30 组精确恢复。自然经济、其他画幅及历史全局问题边界见 DELIVERY。"
+  },
+  {
+    "id": "MW-056",
+    "title": "配置并验收第二十七至四十章内容",
+    "milestone": "M4",
+    "priority": "P2",
+    "status": "blocked",
+    "depends_on": [
+      "MW-055",
+      "MW-070",
+      "MW-072",
+      "MW-076",
+      "MW-077"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-12-16 MW-048联合3/3历史辅助链已接26→27，仅62701→62702，实领70001×10及81001×3，重启无追踪。后继0。62703～62708及以后保留未派发。R3末点 Manor-R3/20261216-150528-23ec8929/checkpoints/00025.json，仅限后续受保护隔离接续。未执行27～40章集中配表，旧单及历史轮次不变。\n2026-12-17 仅追加 MW-049 秘境联合 3/3 的主线证据。保留62701/62702，新增62703～62708、62801～62810，28章后继0，62811～62815保留未派发。历史辅助链从 Manor-R3/00025 受保护副本接续，16项手领均核收据，62810实际过1-1、金币+10，完整重启无重复。正式止点 client/Library/GameCLI/Continuous/Mystic-R3Entry/20261217-034552-cef66e36/checkpoints/00012.json SHA256 6bbb278ef8b36e821d902337d5be90402b985a413275e0440c533d563285a32e，仅供本机重新核父链及在途后隔离接续，秘境在难度1第2层暂离，70062×20仍暂存。非自然结论，战役另做，未执行MW-056整批。\n2026-12-17 第28章正式止于第11项62811，NextChapterID=0，未派62812。沿用辅助父链，本批无新增补给。62811手领70001×10后回放再重启，200条收据。战役1已领、2未出战，秘境1-2暂离70062×20未动。仅保护后隔离接续 client/Library/GameCLI/Continuous/Campaign-R2Main/20261217-044451-75994808/checkpoints/00020.json SHA256 8bcc5da17a88672db13610b37537150711de4228d57423dc4db972e2e9bf45eb。下次复验父链及在途，勿用00021第二关另测档。未开展056整批配置。\n2026-12-17 仅同步 62811 后至 33-5 的 59 项。MW-050/053 共享 3/3 已满，非 056 整批。历史辅助链手领 24/59，湖 14、203005、橙装、14 人、祝福 29。止 63014 4/5，310103 实点空回执，未确认打造。保护后仅隔离复核 client/Library/GameCLI/Continuous/Plunder-R3Main/20261217-070546-b7651ef5/checkpoints/00224.json SHA256 5102fcff619f4a80be079e078da55c80e0a72aa5dfc2ed0167589f6edefa0366。未重载此末档。保留店款 1019、战役 1 已领 2 未战、秘境 1-2 暂离和 70062×20。父链和两次仅 items 补给见 DELIVERY。未证明自然经济，不签整批。\n2026-12-17 用户追加专项 R4，仅登记衔接，非整批。沿用 R3Main/00224，未再补给。63014～63016 手领，辅助链 27/59，63017 进行中。湖 15 集结点击已派发，Poll 调用取消，未出征。止点 client/Library/GameCLI/Continuous/Plunder-R4Main/20261217-082439-53f3972f/checkpoints/00020.json SHA256 ac40f7d75032e516953e43daf39c378f28f4f8eeea046b1b8ddb9ae54ba3d086。未重载此末档。接续前核父链、用户档、阵容和集结回执。保留战役、秘境和领地进度。未证自然经济及后 32 项，未扩章。\n2026-12-17 追加收尾 R5、R6，仅记录本系统同步 59 项，未签整批。历史辅助链 59/59 实领并重启，33-5 后无跟踪。最新主线 client/Library/GameCLI/Continuous/Plunder-R5Main/20261217-085710-a7bf465a/checkpoints/00283.json SHA256 caa0e63ab090dc34386acbe8817dd87c454e0b9aa91810169b2fb5f1ba33c8a9。战役1已领、2未战，秘境1-2暂离和70062×20保留，Aura30，塔70，地区4。后续需核用户档和父链，从63303衔接。R6 分支不合入。不证明自然经济，未执行后续配表。\n2026-12-17 MW-056 集中验收 3/3 结束。第27～40章正式配置145/145，旧78项复核，历史辅助同链自62908已领档实领新增67/67，逐项唯一到账。按用户授权补资源、高稀有满级满星及装备、非目标前置。实打固定31关含16目标，塔71/145/175，另37关与102层只补前置。11笔独立采集。按抽测范围功能、交易、迁移、恢复、代表画面独立通过，未签自然全链。40章4/4，63825后完整重启326收据无追踪，未派41。末点MW056-R3B/20261217-120105-602e7a8b/checkpoints/00061.json SHA256 1f4320af9be0c08f9f23d77af349f2c377453a764f0c8aec3e59964208ec85c4。13次精确恢复，停止未暂停。保留63501原文参数冲突、末章入口隐藏无法独立重开、短帧及历史全局代码3错与架构9处未覆盖。直接依赖MW-055仍blocked，整单未签收。未实施41章。\n2026-12-17 用户追加一轮，MW-056 4/4 结束。原145项实领和R3B/00061末点不变。仅9个展示专项，六次晋升和三店各核一次升级，0战斗0领奖。全局代码3错归零，24 review。架构默认9项条件分支仍incomplete，同一分析器按正式、编辑器、开发三组补查661文件22系统，均0问题。9次精确恢复，Console 0错误。独立抽测章节图标9/9、晋升换盾与完整结果6/6、三店换档3/3通过。63506、63806首次进入村庄各一帧暂空，保留未过。 任务完成淡入符合原作，气泡按已确认原位允许重叠。保留63501原文冲突、已领末章无入口重开、MW-055前置阻断。未开启41章。\n2026-12-17 用户追加两项缺陷专项，MW-056 5/5 结束。63506、63806 村庄首个可见采样均有双盾和三项福利图标。第40章全领档两次打开章节页并返回，四项已领，326条收据不变。三次隔离恢复精确，0战斗、0领奖、0升级。Home检查通过，架构默认仍incomplete，三组符号补查无问题。沿用原145项收据和R3B/00061主线末点，保留63501原文冲突及MW-055前置阻断，未开启41章。"
+  },
+  {
+    "id": "MW-051",
+    "title": "核对并接入中后期打造机制",
+    "milestone": "M4",
+    "priority": "P2",
+    "status": "done",
+    "depends_on": [
+      "MW-062",
+      "MW-033",
+      "MW-072",
+      "MW-075",
+      "MW-077"
+    ],
+    "assignee": null,
+    "progress_notes": "2026-12-18 MW-051 能力增量独立验收通过，2/3轮停止。复用三店成功件数与激活基线，补齐数量、实例编号和合计越界保护。31项静态及隔离核验，110001和110011实造，6011购买到制造、双击、取消、重启和原档恢复通过。第41章未开放，63828自然联验留MW-052及MW-057。"
+  },
+  {
+    "id": "MW-052",
+    "title": "分批配置并验收第四十一至113章内容",
+    "milestone": "M4",
+    "priority": "P2",
+    "status": "planned",
+    "depends_on": [
+      "MW-056",
+      "MW-070",
+      "MW-072",
+      "MW-076",
+      "MW-077"
+    ],
+    "assignee": null,
+    "progress_notes": ""
+  },
+  {
+    "id": "MW-053",
+    "title": "接入末章助威及独立次数口径",
+    "milestone": "M4",
+    "priority": "P2",
+    "status": "planned",
+    "depends_on": [
+      "MW-050",
+      "MW-059",
+      "MW-042"
+    ],
+    "assignee": null,
+    "progress_notes": "仅完成 64225 招募子项。激活后实际招募 0→3，与累计 3→6 独立。64224 助威、64226 竞技场及末章流程未签收。\n2026-12-16 MW-042 竞技场部分已接 VillageTaskObservations，126 条件按生涯 1/4/7，80 条件按激活起另计 3。隔离断言通过。64226 仍待真实章节激活后联验，不关闭本单。\n2026-12-17 仅追加领地助威。与 MW-050 共同 3/3，按批准离线双向本地邀请实测受助领主胜利、玩家不分成、取消和在途重启、五次派遣召回。隔离进程有实际胜败和三胜累计，未实机验证助威败局。助威空选总力显示有缺陷。未派发 114 章或签收 64224，保留招募、竞技场和末章联验边界。\n2026-12-17 用户追加专项 R4，与 050 共享 3+1 已满。四次空选保留原有双方战力，实际派出、召回和重载已核。未得真实助威败局，多人保护、满额仍缺完整实机证据。仅登记本地领地助威。末章未开放，保留待联验。\n2026-12-17 追加收尾 R5、R6，领地助威范围通过。双向本地邀请，R2 胜例及 R6LossMain 实际离线败局。领主 67 守点 78 失利，领主 93 获松果 26，玩家无分成、不增次数，工人释放，重启无重复。隔离事务 125 项含平局、5人保护及50人上限。64224 未派发，第114章未开放，保留末章待联验。"
+  },
+  {
+    "id": "MW-057",
+    "title": "验收全主线能力覆盖与最终章界",
+    "milestone": "M4",
+    "priority": "P2",
+    "status": "planned",
+    "depends_on": [
+      "MW-034",
+      "MW-036",
+      "MW-037",
+      "MW-039",
+      "MW-040",
+      "MW-042",
+      "MW-043",
+      "MW-044",
+      "MW-045",
+      "MW-046",
+      "MW-047",
+      "MW-048",
+      "MW-049",
+      "MW-050",
+      "MW-051",
+      "MW-052",
+      "MW-053",
+      "MW-070",
+      "MW-071",
+      "MW-072",
+      "MW-073",
+      "MW-074",
+      "MW-076",
+      "MW-077"
+    ],
+    "assignee": null,
+    "progress_notes": ""
+  }
+]
