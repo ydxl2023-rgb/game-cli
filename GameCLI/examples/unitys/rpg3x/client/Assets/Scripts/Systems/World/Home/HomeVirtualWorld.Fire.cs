@@ -39,6 +39,48 @@ public sealed partial class HomeVirtualWorld
     /// <summary>Successful logical area interaction, independent of particles.</summary>
     public event Action<int, int, f64> fireExtinguished;
 
+    /// <summary>Consumable bound to the manual request until it ends or is rejected.</summary>
+    private int castingItem;
+
+    /// <summary>Consumable skill completed on a fixed-time hit.</summary>
+    public event Action<int, int, f64, F64Vector3D, F64Vector3D> itemSkillHit;
+
+    /// <summary>Cast a point consumable without granting the hero a permanent rank.</summary>
+    public void RequestItemSkill(int itemId, int skillId, F64Vector3D point)
+    {
+        if (castingItem != 0 || actor.currentSkillExecution != null || EnvironmentSkill(skillId) == null
+            || actor.input is not AIMaster manual || !SetEnvironmentTarget(skillId, point))
+        {
+            skillRequested?.Invoke(skillId, SkillCastResult.Unavailable);
+
+            return;
+        }
+
+        var skill = CreateSkill(skillId, 1);
+        if (skill == null || actor.TryGetSkill(skillId, out _))
+        {
+            environmentTarget = null;
+            skillRequested?.Invoke(skillId, SkillCastResult.Unavailable);
+
+            return;
+        }
+
+        castingItem = itemId;
+        actor.AddSkill(skill);
+        StopMove();
+        manual.RequestSkill(skillId);
+    }
+
+    /// <summary>Remove a temporary rank on completion, interruption or failed activation.</summary>
+    private void ReleaseItemSkill(int skillId)
+    {
+        if (castingItem == 0)
+            return;
+
+        actor.RemoveSkill(skillId);
+        castingItem = 0;
+    }
+
     /// <summary>Resolve a prepared environmental skill without reading client tables.</summary>
     /// <param name="id">Skill configuration identity.</param>
     /// <returns>Optional environmental operation.</returns>
@@ -67,16 +109,28 @@ public sealed partial class HomeVirtualWorld
     public bool SetEnvironmentTarget(int skillId, F64Vector3D point)
     {
         environmentTarget = null;
-        var effect = EnvironmentSkill(skillId);
-        var x = point.X - position.X;
-        var z = point.Z - position.Z;
-        var range = f64.FromFloat(effect.range);
-        if (x * x + z * z > range * range)
+        if (!InEnvironmentRange(skillId, point))
             return false;
 
         environmentTarget = point;
 
         return true;
+    }
+
+    /// <summary>Keep automatic skills from consuming the staff while the mayor prepares to extinguish a fire.</summary>
+    private bool PreparingFireCast()
+    {
+        return fireSkill != 0 && playerWeapon == SkillCastCondition.Staff && InEnvironmentRange(fireSkill, firePosition);
+    }
+
+    /// <summary>Check the horizontal cast radius without changing the queued target.</summary>
+    private bool InEnvironmentRange(int skillId, F64Vector3D point)
+    {
+        var x = point.X - position.X;
+        var z = point.Z - position.Z;
+        var range = f64.FromFloat(EnvironmentSkill(skillId).range);
+
+        return x * x + z * z <= range * range;
     }
 
     /// <summary>Consume and revalidate a queued area before accepting a cast.</summary>
@@ -129,8 +183,18 @@ public sealed partial class HomeVirtualWorld
     private void ApplyEnvironmentSkillFrame(long executionId, SkillFrameEvent entry)
     {
         if (environmentExecution == null || environmentExecution.executionId != executionId
-            || entry.kind != SkillEventKind.Hit || fireFacility == 0 || channelFacility != fireFacility
-            || environmentExecution.skillId != fireSkill)
+            || entry.kind != SkillEventKind.Hit)
+            return;
+
+        if (castingItem != 0)
+        {
+            itemSkillHit?.Invoke(castingItem, environmentExecution.skillId, environmentExecution.timeline.duration,
+                position, environmentCenter);
+
+            return;
+        }
+
+        if (fireFacility == 0 || channelFacility != fireFacility || environmentExecution.skillId != fireSkill)
             return;
 
         var effect = EnvironmentSkill(fireSkill);
@@ -152,6 +216,7 @@ public sealed partial class HomeVirtualWorld
     {
         if (environmentExecution != null && environmentExecution.executionId == executionId)
         {
+            ReleaseItemSkill(environmentExecution.skillId);
             environmentExecution = null;
             environmentEnded?.Invoke(interrupted);
         }

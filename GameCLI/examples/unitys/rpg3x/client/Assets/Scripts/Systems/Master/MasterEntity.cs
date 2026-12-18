@@ -80,6 +80,12 @@ public sealed class MasterEntity : XEntity
     /// <summary>Persistent building entities indexed by authored identity.</summary>
     private readonly Dictionary<int, BuildingEntity> buildings = new Dictionary<int, BuildingEntity>();
 
+    /// <summary>Check the saved defense outcome without cloning the entire world each tick.</summary>
+    public bool HasDefended(int taskId)
+    {
+        return worldCheckpoint?.defenseTaskId == taskId && !worldCheckpoint.monsters.Any(enemy => enemy.defenseMember);
+    }
+
     /// <summary>Independent copy of the latest committed Home checkpoint.</summary>
     public HomeWorldCheckpoint homeWorld
     {
@@ -508,12 +514,27 @@ public sealed class MasterEntity : XEntity
         var result = new HomeWorldCheckpoint
         {
             worldId = source.worldId,
+            fallenHeroes = new System.Collections.Generic.List<int>(source.fallenHeroes),
             elapsedRaw = source.elapsedRaw,
             lumberWorkRaw = source.lumberWorkRaw,
+            defenseTaskId = source.defenseTaskId,
             killCount = source.killCount,
             damageRandomState = source.damageRandomState,
             spawnRandomState = source.spawnRandomState
         };
+
+        foreach (var item in source.recoveries)
+        {
+            result.recoveries.Add(new HeroRecovery
+            {
+                heroId = item.heroId,
+                surgery = item.surgery,
+                ticks = item.ticks,
+                xRaw = item.xRaw,
+                zRaw = item.zRaw,
+                hpRaw = item.hpRaw
+            });
+        }
 
         foreach (var value in source.events)
         {
@@ -546,6 +567,7 @@ public sealed class MasterEntity : XEntity
                 yRaw = value.yRaw,
                 zRaw = value.zRaw,
                 hpRaw = value.hpRaw,
+                defenseMember = value.defenseMember,
                 hasEnteredVillage = value.hasEnteredVillage
             });
         }

@@ -19,33 +19,23 @@ public sealed class UIHome : UIWidget<VMHome>
         get { return dialogue; }
     }
 
-    /// <summary>Medicinal flower used in the doctor handoff.</summary>
-    [SerializeField]
-    internal Sprite herbIcon;
-
-    /// <summary>Shared timber icon for fuel actions and both directions of pickup flight.</summary>
-    [SerializeField]
-    private Sprite timberIcon;
-
-    /// <summary>Lightweight nonblocking scene pickup.</summary>
-    [SerializeField]
-    private GameObject boardPrefab;
-
-    /// <summary>Flower cluster with the same pickup sparkle as firewood.</summary>
-    [SerializeField]
-    internal GameObject herbPrefab;
-
-    /// <summary>Original currency artwork.</summary>
-    internal Sprite woodSprite
+    /// <summary>Resource presentation shared by collection, deliveries and guest payments.</summary>
+    [System.Serializable]
+    internal sealed class DeliveryAsset
     {
-        get { return timberIcon; }
+        /// <summary>Inventory resource key.</summary>
+        public int resource;
+
+        /// <summary>Icon used in the delivery arc.</summary>
+        public Sprite icon;
+
+        /// <summary>Optional walk-up pickup.</summary>
+        public GameObject prefab;
     }
 
-    /// <summary>Single-mesh timber bundle.</summary>
-    internal GameObject woodPickup
-    {
-        get { return boardPrefab; }
-    }
+    /// <summary>Resource artwork authored on the Home prefab.</summary>
+    [SerializeField]
+    private DeliveryAsset[] deliveries;
 
     /// <summary>Authored mail page using the same canvas as the Home controls.</summary>
     [SerializeField]
@@ -124,6 +114,9 @@ public sealed class UIHome : UIWidget<VMHome>
     /// <summary>Last opponent template used to resolve the localized name.</summary>
     private int opponentId;
 
+    /// <summary>Allow a fallen mayor to call for help without navigating.</summary>
+    private bool spiritGuide;
+
     /// <summary>Authored HUD controls in front of projected scene actions.</summary>
     private RectTransform[] foreground;
 
@@ -175,20 +168,12 @@ public sealed class UIHome : UIWidget<VMHome>
         ShowSkillFeedback(text);
     }
 
-    /// <summary>Use the HUD currency sprites for all village transfers.</summary>
-    /// <param name="resource">Transferred item or currency.</param>
-    /// <returns>Matching inventory graphic.</returns>
-    internal Sprite DeliveryIcon(int resource)
+    /// <summary>Resolve shared visual assets for a configured resource.</summary>
+    /// <param name="resource">Inventory resource key.</param>
+    /// <returns>Matching asset or null for a resource without a delivery visual.</returns>
+    internal DeliveryAsset Delivery(int resource)
     {
-        if (resource == Config.Excel.RESOURCE_WOOD)
-            return timberIcon;
-
-        if (resource == 77001)
-            return herbIcon;
-
-        string icon = resource == Config.Excel.RESOURCE_DIAMOND ? "DiamondIcon" : "GoldIcon";
-
-        return GetComponentsInChildren<Image>(true).First(image => image.name == icon).sprite;
+        return System.Array.Find(deliveries, item => item.resource == resource);
     }
 
     /// <summary>Read one line per tap and resume the interaction after the last line.</summary>
@@ -357,6 +342,13 @@ public sealed class UIHome : UIWidget<VMHome>
     /// <returns>Whether the combat controls are in use.</returns>
     public bool ShowCombat(IActor actor, IActor target, int characterId, int enemyId)
     {
+        if (spiritGuide && actor.GetPropertyValue((int)UnitProperty.Hp).Raw <= 0)
+        {
+            vm.TaskAction = "求助";
+            vm.TaskText = "呼唤灵魂医者，复活队伍";
+            spiritGuide = false;
+        }
+
         bool active = target != null;
 
         if (active != battle.activeSelf)
@@ -445,6 +437,12 @@ public sealed class UIHome : UIWidget<VMHome>
         vm.DiamondText = entity.GetResourceValue(Config.Excel.RESOURCE_DIAMOND).ToString(CultureInfo.InvariantCulture);
     }
 
+    /// <summary>Show the action that the task bar will perform at the building.</summary>
+    internal void ShowRepairAction(bool ready)
+    {
+        vm.TaskAction = ready ? "修复" : CommonText.Get(Config.Excel.HOME_TASK_GO);
+    }
+
     /// <summary>Refresh resource balances and the current task.</summary>
     /// <param name="entity">Player data owned by Master.</param>
     /// <returns>True when the view was refreshed.</returns>
@@ -462,6 +460,7 @@ public sealed class UIHome : UIWidget<VMHome>
         vm.PlayerName = CommonText.Get(Config.Excel.HOME_PLAYER_ID, entity.pid);
 
         var task = entity.tasks.GetCurrentTask();
+        spiritGuide = false;
         vm.TaskVisible = task != null;
         if (task != null)
         {
@@ -472,7 +471,8 @@ public sealed class UIHome : UIWidget<VMHome>
             vm.TaskProgress = task.progress.ToString(CultureInfo.InvariantCulture) + "/" + config.Target;
             vm.TaskAction = CommonText.Get(entity.tasks.GetStatus(task.taskId) == TaskStatus.Ready
                 ? Config.Excel.HOME_TASK_RECEIVE : Config.Excel.HOME_TASK_GO);
-            if (config.Condition == "WaitForPeriod")
+            if (config.Condition == "WaitForPeriod" || config.Condition == "DefendVillage"
+                || config.Condition == "AdmitGuest")
             {
                 vm.TaskProgress = "";
                 vm.TaskAction = "提示";
@@ -481,6 +481,7 @@ public sealed class UIHome : UIWidget<VMHome>
             if (TaskParameters.IsFacility(config.Condition) || TaskParameters.IsActivity(config.Condition))
             {
                 var parameters = TaskParameters.Read(task.taskId);
+                spiritGuide = parameters.trigger == "HeroDeath";
                 foreach (var cost in parameters.costs)
                 {
                     vm.TaskProgress += " · " + CommonText.Get(cost.id)

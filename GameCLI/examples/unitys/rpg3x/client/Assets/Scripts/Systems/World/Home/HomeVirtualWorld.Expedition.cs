@@ -173,7 +173,7 @@ public sealed partial class HomeVirtualWorld
     /// <param name="points">Reserved spawn positions.</param>
     /// <param name="expedition">Whether to bypass village entry and checkpoint storage.</param>
     private void SpawnWave(WorldSpawnConfigure group, WorldSpawnRandom random,
-        List<F64Vector3D> points, bool expedition)
+        List<F64Vector3D> points, bool expedition, bool defense = false)
     {
         var selected = random.Select(group.candidates.Select(value => value.characterId).ToArray(), group.count);
         for (int index = 0; index < group.count; index++)
@@ -189,7 +189,11 @@ public sealed partial class HomeVirtualWorld
                 monsterControls[monster.actorId].hasEnteredVillage = true;
             }
             else
+            {
                 monsters.Add(monster.actorId, characterId);
+                if (defense)
+                    defenseMembers.Add(monster.actorId);
+            }
         }
 
         RebuildExpeditionRelations();

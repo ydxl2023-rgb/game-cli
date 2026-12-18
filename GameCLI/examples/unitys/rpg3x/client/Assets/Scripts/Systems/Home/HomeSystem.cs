@@ -244,7 +244,7 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <returns>Whether the world accepted its target.</returns>
     private bool OnTaskGuide(TaskGuideRequested request)
     {
-        return world != null && world.GuideTask(request.taskId);
+        return world != null && world.GuideTask(request.taskId, fromTaskBar: true);
     }
 
     /// <summary>Explain a rejected server interaction without changing task progress.</summary>

@@ -6,7 +6,8 @@
 
 - realMinutesPerDay: 8（现实8分钟=游戏24小时；正常运行时1现实秒=3游戏分钟）
 - daysPerMonth: 3（12个月，春夏秋冬各3个月；简化日历，无闰年）
-- startHour: 6（第1年1月1日06:00开始）
+- startSeason 为 Autumn。可选 Spring、Summer、Autumn、Winter，分别从 1、4、7、10 月开始。仅新档使用，已有检查点按原值恢复，包括零值。
+- startHour 为 6，当前新档从第 1 年 7 月 1 日 06:00 开始。
 - dayStartHour: 6
 - duskStartHour: 18
 - nightStartHour: 20

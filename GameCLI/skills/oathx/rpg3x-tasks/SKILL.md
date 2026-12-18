@@ -17,6 +17,8 @@ description: RPG3X 项目中开发 TaskSystem、任务链、导航、交互、�
 
 村庄建筑首次修复和战损重建统一消耗 CollectRepairWood 目标指定的木材数量。新增修复沿用服务端扣费，禁止只在表现层消耗。交付物品或货币沿用收信飞行动画。
 
+新增剧情必须复用任务条件与配置，禁止按角色名、具体任务编号或固定诊费编写分支。入院、治疗、付款、对话、招募与可选袭击见 [医院救援配置](../../../examples/unitys/rpg3x/migration/modules/rescue-production/clinic.md)。用隔离配置更换奖励和台词验证。
+
 ## 验收
 
 验证缺条件、重复点击、自动领取、重登和旧档已解锁跳过。冰雨三处灭火后先救援、招募，再修医院和商店，买花、制药、治疗，再接狮鹫吹哨、双英雄招募、旅店和炸鱼补给。按章节 TaskIDs 排序，不能按任务编号排序。验收要核对招募去重、移动取消、提前提交与实际库存变化。见 [救援和生产](../../../examples/unitys/rpg3x/migration/modules/rescue-production/README.md)。
@@ -26,3 +28,8 @@ description: RPG3X 项目中开发 TaskSystem、任务链、导航、交互、�
 首次出征接在补给和铁匠铺之间。Expedition 只在实际战斗胜利后结算，禁止在抵达或点击时直接完成。按英雄实例选队员，验证撤退、失败、重复结算和重登。见 [首次出征](../../../examples/unitys/rpg3x/migration/modules/expedition/README.md)。
 
 按需查阅 [task-system](../../../examples/unitys/rpg3x/migration/modules/task-system)、[facility-tasks](../../../examples/unitys/rpg3x/migration/modules/facility-tasks/README.md)、[hailstorm](../../../examples/unitys/rpg3x/migration/modules/hailstorm/README.md)。
+
+- 需要点击后再对话的招募、救援等活动，复用 propTask 的 dialogue 数组和通用活动回调。自动剧情使用 FinishTalk。验证最后一句前不发奖、不入队、不刷怪。
+- 地点型任务统一从 HomeWorld.TryTaskPoint 取目标和半径，默认只显示终点光圈。点击任务条的描述或「前往」后才显示绿色虚线，任务变更清除授权，邮件和剧情自动导航不显示虚线。按下摇杆、键盘移动或手动选点时立即隐藏虚线，保留终点光圈。松开后保持隐藏，直到再次点击任务条。调试网格独立。前往按钮与标记共用可达落点。RepairFacility 到达后，任务条「修复」和屋顶按钮共用 RepairFacility 方法，前往不消耗木材。检查被阻挡的目标格、缺材引导、到达隐藏和任务切换。医院修复后先入院、采药、治疗并招募加伦，再完成 DefendVillage 和点火。首单由村长亲自砍树，顾客在堆场付款后才修复伐木场并招工。收银台任务暂停。GatherHerb 使用 duration 计时并复用包扎动作，移动打断不发奖。接到木材订单后再做 ChopWood。村长点击一次砍伐后持续挥斧，每三斧结算一份木材。首次交付目标更新时保持砍伐。按下摇杆立即停止，未完成的一轮不结算，松开后等玩家再次点击砍伐才从第一斧重新开始。
+
+- 事件任务参考墓地引导。在 propTask 中用 trigger 控制激活，配置章节优先级，未触发不占主线。验证阵亡快照、重登、全员倒下时求助、复活去重和原目标恢复。

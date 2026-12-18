@@ -15,6 +15,40 @@ public sealed class CampfireRules
         public float z;
     }
 
+    /// <summary>Manual harvesting parameters shared by the village and the local authority.</summary>
+    public sealed class Logging
+    {
+        /// <summary>Required operating facility.</summary>
+        public int facilityId;
+
+        /// <summary>Hits per log.</summary>
+        public int swings;
+
+        /// <summary>Duration of one swing.</summary>
+        public float secondsPerSwing;
+
+        /// <summary>Interaction distance from a stand point.</summary>
+        public float reach;
+
+        /// <summary>Tool prefab for the right hand.</summary>
+        public string axe;
+
+        /// <summary>Icon used on the harvesting button.</summary>
+        public string icon;
+
+        /// <summary>One-handed animation set.</summary>
+        public string controller;
+
+        /// <summary>Chopping clip in the animation set.</summary>
+        public string animation;
+
+        /// <summary>World coordinates matching authored ChopPoint anchors.</summary>
+        public Point[] sites;
+    }
+
+    /// <summary>Reusable tree interaction.</summary>
+    public Logging logging;
+
     /// <summary>Wood resource key.</summary>
     public int resource;
 
@@ -57,6 +91,9 @@ public sealed class CampfireRules
     /// <summary>Invasion group on successful ignition. Zero disables the encounter.</summary>
     public int raidGroupId;
 
+    /// <summary>Optional notice for the configured wave.</summary>
+    public string raidMessage;
+
     /// <summary>Low fuel threshold.</summary>
     public int warning;
 
@@ -71,6 +108,9 @@ public sealed class CampfireRules
 
     /// <summary>Collection objective key.</summary>
     public int collectId;
+
+    /// <summary>Manual cutting objective available before construction.</summary>
+    public int chopId;
 
     /// <summary>Ignition objective key.</summary>
     public int igniteId;
@@ -90,13 +130,16 @@ public sealed class CampfireRules
         var repair = tasks.First(t => t.Condition == "CollectRepairWood");
         var pickup = tasks.First(t => t.Condition == "CollectResource");
         var fire = tasks.First(t => t.Condition == "IgniteCampfire");
-        var add = tasks.First(t => t.Condition == "AddFuel");
+        var add = Config.Excel.taskConfig.Values.First(t => t.Condition == "AddFuel");
         var result = JsonConvert.DeserializeObject<CampfireRules>(pickup.Parameters);
         JsonConvert.PopulateObject(fire.Parameters, result);
+        var chop = tasks.Single(t => t.Condition == "ChopWood");
+        result.logging = JsonConvert.DeserializeObject<Logging>(chop.Parameters);
         result.refill = JsonConvert.DeserializeObject<CampfireRules>(add.Parameters).amount;
         result.repairCollectId = repair.ID;
         result.repairWood = (int)repair.Target;
         result.collectId = pickup.ID;
+        result.chopId = chop.ID;
         result.igniteId = fire.ID;
         var time = JsonConvert.DeserializeObject<HomeWorldConfigure>(
             Config.Excel.propConstById(Config.Excel.CONST_HOME_RUNTIME).Value);

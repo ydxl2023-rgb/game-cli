@@ -9,6 +9,20 @@ public sealed partial class HomeVirtualWorld
     /// <summary>Report only effective healing. The presentation owns all particle state.</summary>
     public event System.Action<int> springHealed;
 
+    /// <summary>Announce a revived hero's selected destination.</summary>
+    public event System.Action<int, bool> recoveryStarted;
+
+    /// <summary>Notify the display when a patient starts or leaves treatment.</summary>
+    public event System.Action<int, bool> treatmentChanged;
+
+    /// <summary>Only an unlocked and intact clinic accepts patients.</summary>
+    private bool ClinicAvailable()
+    {
+        var clinic = ((HomeVirtualWorldConfigure)configure).clinic;
+
+        return IsFacilityUnlocked(clinic.facilityId) && !deadActors.Contains(clinic.buildingId);
+    }
+
     /// <summary>Navigation cells inside the aura, clear of the basin.</summary>
     private readonly List<F64Vector3D> springPoints = new List<F64Vector3D>();
 
@@ -74,6 +88,82 @@ public sealed partial class HomeVirtualWorld
         /// <summary>Stay in recovery until the upper threshold is reached.</summary>
         private bool recovering;
 
+        /// <summary>Post-revival treatment remains mandatory even after incidental healing.</summary>
+        public bool surgery { get; private set; }
+
+        /// <summary>Progress accumulated only while standing at the clinic.</summary>
+        public int treatmentTicks { get; private set; }
+
+        /// <summary>Recovery that must survive a village reload.</summary>
+        public bool aftercare { get; private set; }
+
+        /// <summary>Commit a destination once per revival.</summary>
+        /// <param name="hospital">Whether the hero needs surgery.</param>
+        /// <param name="ticks">Saved procedure progress.</param>
+        public void BeginAftercare(bool hospital, int ticks = 0)
+        {
+            BeginRecovery();
+            aftercare = true;
+            surgery = hospital;
+            treatmentTicks = ticks;
+            world.recoveryStarted?.Invoke(owner.actorId, surgery);
+            if (ticks > 0)
+                world.treatmentChanged?.Invoke(owner.actorId, true);
+        }
+
+        /// <summary>Release the tent light and stop the procedure.</summary>
+        public void EndAftercare()
+        {
+            if (treatmentTicks > 0)
+                world.treatmentChanged?.Invoke(owner.actorId, false);
+
+            surgery = false;
+            aftercare = false;
+            recovering = false;
+            treatmentTicks = 0;
+        }
+
+        /// <summary>Walk to the clinic and remain there for the configured surgery duration.</summary>
+        private bool VisitClinic()
+        {
+            var setting = (HomeVirtualWorldConfigure)world.configure;
+            var point = world.GetActorPosition(owner.actorId);
+            var clinic = setting.clinic.point;
+            if (world.ClinicAvailable())
+            {
+                if (F64Vector3D.Distance(point, clinic) <= f64.FromInt(3))
+                {
+                    if (world.navigation.HasDestination(owner.actorId))
+                        Stop();
+
+                    if (treatmentTicks++ == 0)
+                        world.treatmentChanged?.Invoke(owner.actorId, true);
+
+                    if (treatmentTicks >= setting.surgeryTicks)
+                    {
+                        world.Pulse(owner, owner, Stat(owner, UnitProperty.MaxHp) - Stat(owner, UnitProperty.Hp));
+                        world.springHealed?.Invoke(owner.actorId);
+                        EndAftercare();
+                        world.eventRevision++;
+                    }
+
+                    return true;
+                }
+
+                if (world.navigation.HasDestination(owner.actorId))
+                    return true;
+
+                if (TryFindEntry(point, clinic, out var entry) && world.navigation.TrySetDestination(owner.actorId, entry))
+                    return true;
+            }
+
+            EndAftercare();
+            BeginAftercare(false);
+            world.eventRevision++;
+
+            return false;
+        }
+
         /// <summary>Earliest navigation retry for an occupied approach.</summary>
         private long springRetry;
 
@@ -88,10 +178,13 @@ public sealed partial class HomeVirtualWorld
         }
 
         /// <summary>Only the leader and village guards may abandon combat for recovery.</summary>
-        private bool NeedsSpring()
+        private bool NeedsRecovery()
         {
             if (owner != world.actor && !onDuty)
                 return false;
+
+            if (surgery)
+                return true;
 
             var setting = (HomeVirtualWorldConfigure)world.configure;
             if (world.deadActors.Contains(setting.invasionBuildingId) || setting.springHealPercent <= 0
@@ -104,13 +197,19 @@ public sealed partial class HomeVirtualWorld
         }
 
         /// <summary>Preempt patrol and pursuit. Manual movement already takes priority over the leader's tree.</summary>
-        private bool RecoverAtSpring()
+        private bool Recover()
         {
-            if (!NeedsSpring())
+            if (surgery && onDuty && VisitClinic())
+                return true;
+
+            if (!NeedsRecovery())
             {
                 if (recovering)
                 {
-                    recovering = false;
+                    if (aftercare)
+                        world.eventRevision++;
+
+                    EndAftercare();
                     Stop();
                 }
 

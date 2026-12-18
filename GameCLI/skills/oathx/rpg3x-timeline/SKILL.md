@@ -9,7 +9,7 @@ description: RPG3X 项目中配置日历、昼夜、四季、周期事件、随�
 
 ## 定位
 
-查 propConst 的 CONST_HOME_RUNTIME 和 propWorldEvent。realMinutesPerDay 表示现实几分钟对应游戏一天，当前 8 分钟。逻辑经过时间推日历，表现消费时间帧。
+查 propConst 的 CONST_HOME_RUNTIME 和 propWorldEvent。realMinutesPerDay 表示现实几分钟对应游戏一天，当前 8 分钟。新档的 startSeason 由 CONST_HOME_RUNTIME 指定，当前为 Autumn。已有存档直接恢复 elapsedRaw，零值也属于有效检查点。逻辑经过时间推日历，表现消费时间帧。
 
 ## 实施
 

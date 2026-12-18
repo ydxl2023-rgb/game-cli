@@ -6,7 +6,10 @@ public enum HomeEnvironmentEffect
     /// <summary>No environmental operation.</summary>
     None,
     /// <summary>Remove a configured disaster fire.</summary>
-    Extinguish
+    Extinguish,
+
+    /// <summary>Stabilize an injured guest without completing hospital treatment.</summary>
+    FirstAid
 }
 
 /// <summary>Data shared by the fixed simulation and its scene presentation.</summary>

@@ -1,0 +1,93 @@
+using System.Linq;
+using Oathx.Sql;
+
+/// <summary>One buyer at a time, with inventory and payment committed at separate milestones.</summary>
+public sealed partial class DataBaseService
+{
+    /// <summary>Install the trading ledger without taking wood from an existing player.</summary>
+    private static void CreateOrders(ISqlSession session)
+    {
+        session.Execute("CREATE TABLE village_order(serial INTEGER,stage INTEGER,letter INTEGER,"
+            + "units INTEGER,counter INTEGER,next_visit INTEGER)");
+        session.Execute("INSERT INTO village_order VALUES(0,0,0,0,0,0)");
+
+        int worker = TaskParameters.Worker("LumberMill").id;
+        int chop = Config.Excel.taskConfig.Values.Single(task => task.Condition == "ChopWood").ID;
+        session.Execute("UPDATE master_tasks SET claimed=0,progress=0 WHERE task_id=? AND NOT EXISTS"
+            + "(SELECT 1 FROM master_tasks WHERE task_id=? AND claimed=1)", chop, worker);
+    }
+
+    /// <summary>Recover the last committed customer milestone on reconnect.</summary>
+    private static VillageOrder ReadOrder(ISqlSession session)
+    {
+        var row = session.Query("SELECT * FROM village_order").Single();
+
+        return new VillageOrder
+        {
+            serial = Int(row, "serial"),
+            stage = (CustomerStage)Int(row, "stage"),
+            letter = (VillageLetter)Int(row, "letter"),
+            units = Int(row, "units"),
+            counter = Int(row, "counter") != 0 && TaskParameters.Worker("Cashier").id != 0,
+            nextVisit = row.GetInt64("next_visit")
+        };
+    }
+
+    /// <summary>Accept arrivals only for this visit and pay exactly once after pickup.</summary>
+    private static void Trade(ISqlSession session, ReqVillageMail request, VillageMailResponse result,
+        TaskParameters shop, int offer, bool staffed, long spare, ref long gold)
+    {
+        var order = ReadOrder(session);
+        bool first = offer == shop.letterId;
+        if (order.stage == CustomerStage.Away)
+        {
+            if (!first && (!staffed || spare < 2 || request.villageMinute < order.nextVisit))
+                return;
+
+            int letter = first ? offer : (int)VillageLetter.Timber;
+            session.Execute("UPDATE village_order SET serial=serial+1,stage=?,letter=?,units=0,counter=0",
+                (int)CustomerStage.Arriving, letter);
+
+            return;
+        }
+
+        if (request.serial != order.serial)
+            return;
+
+        if (request.action == MailAction.PostOrder && order.stage == CustomerStage.Arriving)
+        {
+            session.Execute("INSERT OR REPLACE INTO village_mail(id,stage,sent) VALUES(?,0,?)",
+                (int)order.letter, request.villageMinute);
+            session.Execute("UPDATE village_order SET stage=?", (int)CustomerStage.Waiting);
+        }
+        else if (request.action == MailAction.TakeOrder && order.stage == CustomerStage.Stocked)
+        {
+            int hire = TaskParameters.Worker("Cashier").id;
+            session.Execute("UPDATE village_order SET stage=?,counter=EXISTS"
+                + "(SELECT 1 FROM master_tasks WHERE task_id=? AND claimed=1)", (int)CustomerStage.Carrying, hire);
+        }
+        else if (request.action == MailAction.PayOrder && order.stage == CustomerStage.Carrying)
+        {
+            long coins = order.units * MailTerms.unitPrice;
+            gold = AddResource(session, 70001, coins);
+            session.Execute("UPDATE village_order SET stage=?", (int)CustomerStage.Paid);
+            session.Execute("UPDATE village_mail SET stage=3,gold=?,wood=?,due=0 WHERE id=?",
+                coins, -order.units, (int)order.letter);
+            session.Execute("UPDATE master_player SET revision=revision+1 WHERE pid=1");
+
+            if (order.letter != VillageLetter.Timber)
+            {
+                int id = Config.Excel.taskConfig.Values.Single(task => task.Condition == "WaitPayment").ID;
+                session.Execute("UPDATE master_tasks SET progress=? WHERE task_id=?", Config.Excel.taskConfig[id].Target, id);
+                ReceiveTaskReward(session, id);
+                result.payment = ReadTaskResponse(session);
+            }
+        }
+        else if (request.action == MailAction.LeaveVillage
+            && (order.stage == CustomerStage.Paid || order.stage == CustomerStage.Declined))
+        {
+            session.Execute("UPDATE village_order SET stage=?,next_visit=?", (int)CustomerStage.Away,
+                request.villageMinute + shop.intervalMinutes);
+        }
+    }
+}

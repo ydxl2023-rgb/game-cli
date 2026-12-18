@@ -34,11 +34,13 @@ public sealed partial class HomeWorld
     /// <param name="request">Movement command identity.</param>
     private void RejectMove(int request)
     {
-        if (request != moveRequest || pendingFacility == 0)
+        if (request != moveRequest)
             return;
 
+        leavingPickup = false;
+
         pendingFacility = 0;
-        ShowTaskFeedback("暂时无法到达该建筑");
+        ShowTaskFeedback("暂时无法到达该位置");
     }
 
     /// <summary>Capture only committed hour or event transitions before submitting more steps.</summary>
@@ -71,8 +73,10 @@ public sealed partial class HomeWorld
         minerSample = world.miner.Capture();
         lumberSample = world.lumberjack.Capture();
         sampleTime = Math.Max(0, sampleTime - steps * setting.deltaTime.Double);
-        if (presentation.showNavigation)
+        if (guideRequested)
             world.CopyMovePath(pathPoints);
+        else
+            pathPoints.Clear();
 
         if (isClosing || isClosed)
             return;

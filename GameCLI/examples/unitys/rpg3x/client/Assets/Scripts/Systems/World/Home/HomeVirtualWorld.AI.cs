@@ -71,6 +71,32 @@ public sealed partial class HomeVirtualWorld
             && TryFindActor(id, out defender);
     }
 
+    /// <summary>Give a recovered defender a mailbox destination before normal patrol resumes.</summary>
+    internal bool DeliverRequest(int heroId, F64Vector3D mailbox, f64 radius, out F64Vector3D point, out bool direct)
+    {
+        point = F64Vector3D.Zero;
+        direct = false;
+        if (!TryGetDefender(heroId, out var sender))
+            return false;
+
+        var control = monsterControls[sender.actorId];
+        if (control.aftercare || !control.onDuty)
+            return false;
+
+        point = GetActorPosition(sender.actorId);
+        direct = F64Vector3D.Distance(point, position) <= radius;
+        if (!direct && F64Vector3D.Distance(point, mailbox) > map.cellSize)
+        {
+            control.firstPost = mailbox;
+
+            return false;
+        }
+
+        control.firstPost = null;
+
+        return true;
+    }
+
     /// <summary>Return fallen Home heroes to separate walkable cells beside the healer.</summary>
     /// <param name="site">Configured healer position.</param>
     /// <returns>Number of heroes returned to duty.</returns>
@@ -113,37 +139,71 @@ public sealed partial class HomeVirtualWorld
             PlaceMember(hero, point);
             EmitCommand(RenderCommand.CreateHealth(id, hp, maxHp));
             if (hero != actor)
-                monsterControls[id].BeginRecovery();
+            {
+                var setting = (HomeVirtualWorldConfigure)configure;
+                uint seed = unchecked((uint)(clock.elapsedSeconds.Raw >> 12) ^ (uint)id * 2654435761u);
+                var random = new BattleDamageRandom(seed);
+                bool surgery = ClinicAvailable() && random.Next(1, 100) <= setting.heroSurgeryPercent;
+                monsterControls[id].BeginAftercare(surgery);
+            }
 
             occupied.Add(point);
             count++;
         }
 
+        if (count > 0)
+            eventRevision++;
+
         return count;
+    }
+
+    /// <summary>Restore only fallen party members from the last Home checkpoint.</summary>
+    /// <param name="heroId">Persistent hero identity.</param>
+    /// <param name="member">Newly deployed actor.</param>
+    private void RestoreCasualty(int heroId, IActor member)
+    {
+        var saved = ((HomeVirtualWorldConfigure)configure).checkpoint;
+        if (saved != null && saved.fallenHeroes.Contains(heroId))
+        {
+            member.SetPropertyBaseValue((int)UnitProperty.Hp, f64.Zero);
+            PublishDeath(member);
+        }
     }
 
     /// <summary>Deploy an ally near its recruitment site without adding it to the invasion checkpoint.</summary>
     /// <param name="heroId">Persistent roster identity.</param>
     /// <param name="candidate">Character template with the recruit's own attributes and skills.</param>
     /// <param name="site">Preferred walkable spawn location.</param>
+    /// <param name="joining">Keep the position already occupied by a rescued guest.</param>
+    /// <param name="firstPost">Optional first assignment for a newly recruited defender.</param>
     /// <returns>Whether a new ally joined the battle.</returns>
-    public bool DeployDefender(int heroId, WorldSpawnCandidate candidate, F64Vector3D site)
+    public bool DeployDefender(int heroId, WorldSpawnCandidate candidate, F64Vector3D site, bool joining = false,
+        F64Vector3D? firstPost = null)
     {
         if (WasDeployed(heroId))
             return false;
 
-        var occupied = new List<F64Vector3D> { site, position };
+        var saved = ((HomeVirtualWorldConfigure)configure).checkpoint;
+        var recovery = saved?.recoveries.Find(item => item.heroId == heroId);
+        var post = site;
+        var occupied = new List<F64Vector3D> { position };
         foreach (int id in defenders.Values)
         {
             if (TryFindActor(id, out _))
                 occupied.Add(GetActorPosition(id));
         }
 
-        // Leave the approach from the village center open for returning players.
-        var outward = site - position;
-        var length = f64.Sqrt(outward.X * outward.X + outward.Z * outward.Z);
-        var offset = length > f64.Zero ? f64.FromInt(4) / length : f64.Zero;
-        var post = new F64Vector3D(site.X + outward.X * offset, site.Y, site.Z + outward.Z * offset);
+        if (recovery != null)
+            post = F64Vector3D.FromRaw(recovery.xRaw, 0, recovery.zRaw);
+        else if (!joining)
+        {
+            occupied.Add(site);
+            var outward = site - position;
+            var length = f64.Sqrt(outward.X * outward.X + outward.Z * outward.Z);
+            var offset = length > f64.Zero ? f64.FromInt(4) / length : f64.Zero;
+            post = new F64Vector3D(site.X + outward.X * offset, site.Y, site.Z + outward.Z * offset);
+        }
+
         if (!TryReserveMonsterSpawn(int.MinValue, post, out var point, occupied))
             return false;
 
@@ -164,7 +224,16 @@ public sealed partial class HomeVirtualWorld
         navigation.SetPassingGroup(defender.actorId, campId);
         monsterControls[defender.actorId].hasEnteredVillage = true;
         monsterControls[defender.actorId].isDefender = true;
+        monsterControls[defender.actorId].firstPost = firstPost;
         defenders.Add(heroId, defender.actorId);
+        RestoreCasualty(heroId, defender);
+        if (recovery != null)
+        {
+            var hp = f64.Min(f64.FromRaw(recovery.hpRaw), Stat(defender, UnitProperty.MaxHp));
+            defender.SetPropertyBaseValue((int)UnitProperty.Hp, hp);
+            monsterControls[defender.actorId].BeginAftercare(recovery.surgery, recovery.ticks);
+        }
+
         RebuildExpeditionRelations();
 
         return true;
@@ -589,7 +658,7 @@ public sealed partial class HomeVirtualWorld
         /// <summary>Only defenders patrol before combat. Invaders select their objective immediately.</summary>
         public BehaviorStatus Approach(f64 deltaTime)
         {
-            if (RecoverAtSpring())
+            if (Recover())
                 return BehaviorStatus.Running;
 
             if (owner == world.actor)
@@ -866,7 +935,7 @@ public sealed partial class HomeVirtualWorld
         /// <returns>Current pursuit status.</returns>
         public BehaviorStatus Chase(f64 deltaTime)
         {
-            if (NeedsSpring() || BeyondLeash())
+            if (NeedsRecovery() || BeyondLeash())
                 return BehaviorStatus.Failure;
 
             var target = world.GetSkillTarget(owner, selected);
@@ -1035,7 +1104,7 @@ public sealed partial class HomeVirtualWorld
             if (selected.skillId == chargeSkillId && world.InCombat(owner))
                 return BehaviorStatus.Failure;
 
-            if (NeedsSpring() || BeyondLeash() || !InRange() || world.effects.HasStatus(owner, silenceStatus))
+            if (NeedsRecovery() || BeyondLeash() || !InRange() || world.effects.HasStatus(owner, silenceStatus))
                 return BehaviorStatus.Failure;
 
             var weapon = owner == world.actor ? world.playerWeapon : candidate.weaponCondition;

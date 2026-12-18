@@ -43,7 +43,11 @@ namespace Oathx.Battle
         public int daysPerMonth
         { get; set; } = 3;
 
-        /// <summary>Starting hour on year one, month one, day one.</summary>
+        /// <summary>New worlds begin on the first day of this season.</summary>
+        public WorldSeason startSeason
+        { get; set; }
+
+        /// <summary>Starting hour on the first day.</summary>
         public int startHour
         { get; set; } = 6;
 
@@ -137,8 +141,8 @@ namespace Oathx.Battle
 
         /// <summary>Start or restore a deterministic calendar.</summary>
         /// <param name="configuration">Calendar settings.</param>
-        /// <param name="elapsed">Previously elapsed simulation seconds.</param>
-        public WorldClock(WorldTimeConfigure configuration, f64 elapsed = default)
+        /// <param name="elapsed">Saved calendar seconds, including the initial season offset. Null starts a new world.</param>
+        public WorldClock(WorldTimeConfigure configuration, f64? elapsed = null)
         {
             if (configuration.realMinutesPerDay <= f64.Zero || configuration.daysPerMonth <= 0
                 || configuration.startHour < 0 || configuration.startHour >= 24
@@ -151,13 +155,15 @@ namespace Oathx.Battle
             {
                 realMinutesPerDay = configuration.realMinutesPerDay,
                 daysPerMonth = configuration.daysPerMonth,
+                startSeason = configuration.startSeason,
                 startHour = configuration.startHour,
                 dayStartHour = configuration.dayStartHour,
                 duskStartHour = configuration.duskStartHour,
                 nightStartHour = configuration.nightStartHour
             };
             dayDuration = configure.realMinutesPerDay * f64.FromInt(60);
-            elapsedSeconds = elapsed;
+            int startDays = (int)configure.startSeason * 3 * configure.daysPerMonth;
+            elapsedSeconds = elapsed ?? dayDuration * f64.FromInt(startDays);
             time = new WorldTime(GetTotalMinutes(), configure);
         }
 

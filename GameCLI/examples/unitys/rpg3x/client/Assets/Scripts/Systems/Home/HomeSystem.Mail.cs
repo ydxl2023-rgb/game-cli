@@ -48,6 +48,10 @@ public sealed partial class HomeSystem
         foreach (var balance in response.balances)
             master.ApplyBalance(balance);
 
+        world.ReceiveOrder(response.order);
+        if (response.payment != null)
+            XPluginManager.GetSingleton().QueryPlugin<GamePlugin>().Query<TaskSystem>().TaskInteract(0, response.payment);
+
         lastTimber = master.GetResourceValue(Config.Excel.RESOURCE_WOOD);
         hud.RefreshCurrencies(master);
         bool received = mail.awaitingPickup && !response.letters.Any(item => item.stage == MailStage.Delivered);
@@ -60,12 +64,12 @@ public sealed partial class HomeSystem
         if (task != null && Config.Excel.taskConfig[task.taskId].Condition == "CollectMail")
         {
             var id = (VillageLetter)TaskParameters.Read(task.taskId).letterId;
-            var letter = response.letters.Find(item => item.id == id && item.stage == MailStage.Receipt);
+            var letter = response.letters.Find(item => item.id == id && item.stage != MailStage.Delivered);
             if (letter != null && previous == null)
             {
                 storyLetter = id;
                 storyDelay = received || world.directDelivery ? HomeDisplayWorld.flightTime : 0f;
-                if (letter.type != VillageMailType.Task)
+                if (letter.type == VillageMailType.Notice)
                     XPluginUtility.FireEvent(new TaskTalkFinished { taskId = task.taskId });
             }
         }
@@ -85,6 +89,7 @@ public sealed partial class HomeSystem
         var display = (HomeDisplayWorld)world.displayWorld;
         mail = UnityEngine.Object.Instantiate(hud.mailTemplate, hud.transform, false);
         display.inbox = mail;
+        world.customerAction = action => SendMail(action);
         mail.Bind(hud, master, SendMail, () => world.RequestMove(display.mailboxDestination), StartMailTask);
         lastTimber = master.GetResourceValue(Config.Excel.RESOURCE_WOOD);
         SendMail(MailAction.Sync);
@@ -119,7 +124,8 @@ public sealed partial class HomeSystem
             mailTimer = 1f;
             var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
             long timber = master.GetResourceValue(Config.Excel.RESOURCE_WOOD);
-            if ((mail.due > 0 && mail.due <= DateTimeOffset.UtcNow.ToUnixTimeSeconds()) || timber != lastTimber)
+            if ((mail.due > 0 && mail.due <= DateTimeOffset.UtcNow.ToUnixTimeSeconds()) || timber != lastTimber
+                || world.VisitDue())
                 SendMail(MailAction.Sync);
         }
     }
@@ -137,6 +143,7 @@ public sealed partial class HomeSystem
         {
             sessionToken = login.sessionToken,
             villageMinute = world.displayWorld.worldTime.totalMinutes,
+            serial = world.visitSerial,
             action = action,
             id = id,
             option = option,

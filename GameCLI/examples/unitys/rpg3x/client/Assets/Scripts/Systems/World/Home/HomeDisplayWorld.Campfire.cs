@@ -8,6 +8,59 @@ using Object = UnityEngine.Object;
 /// <summary>Village pickups, their shared mail flight and the floating fuel control.</summary>
 public sealed partial class HomeDisplayWorld
 {
+    /// <summary>Manual tree interaction using the common circular widget.</summary>
+    private Button chopButton;
+
+    /// <summary>Original equipment icon from the task configuration.</summary>
+    private Texture axeIcon;
+
+    /// <summary>One user request to start a three-swing cycle.</summary>
+    private bool chopPressed;
+
+    /// <summary>Reusable timber pickup for confirmed harvests.</summary>
+    private GameObject log;
+
+    /// <summary>Drop point between the player and the trunk.</summary>
+    private Vector3 dropPoint;
+
+    /// <summary>Log origin at the cut.</summary>
+    private Vector3 dropStart;
+
+    /// <summary>Elapsed seconds of the bounce and ground hold.</summary>
+    private float dropTime;
+
+    /// <summary>Present a confirmed log before flying it into the inventory.</summary>
+    /// <param name="slot">Harvested anchor.</param>
+    /// <param name="chief">Player position at confirmation.</param>
+    internal void DropTimber(int slot, Vector3 chief)
+    {
+        var site = hearthRules.logging.sites[slot];
+        var right = npcCamera.transform.right;
+        var front = -npcCamera.transform.forward;
+        front.y = 0f;
+        dropPoint = chief + front.normalized * 1.2f + right * 1.6f;
+        dropStart = new Vector3(site.x, 1.1f, site.z);
+        dropTime = 0f;
+        log.transform.position = dropStart;
+        log.SetActive(true);
+    }
+
+    /// <summary>Consume the interaction only when the player is still at the tree.</summary>
+    /// <param name="visible">Whether harvesting is allowed.</param>
+    /// <param name="point">Ground anchor.</param>
+    /// <returns>Whether the button was clicked.</returns>
+    internal bool ShowChop(bool visible, Vector3 point)
+    {
+        bool press = visible && chopPressed;
+        chopPressed = false;
+        if (visible && !press)
+            PositionFacilityButton(pickupHud, chopButton, npcCamera.WorldToScreenPoint(point), repairOffsetY + 135f);
+        else if (chopButton.gameObject.activeSelf)
+            chopButton.gameObject.SetActive(false);
+
+        return press;
+    }
+
     /// <summary>Reusable six-sample Ranch arc, attached to the existing Home canvas.</summary>
     private sealed class ItemFlight
     {
@@ -60,7 +113,7 @@ public sealed partial class HomeDisplayWorld
             }
             else
             {
-                var sprite = hud.DeliveryIcon(resource);
+                var sprite = hud.Delivery(resource).icon;
                 var rect = sprite.textureRect;
                 icon.texture = sprite.texture;
                 icon.uvRect = new Rect(rect.x / icon.texture.width, rect.y / icon.texture.height,
@@ -140,7 +193,29 @@ public sealed partial class HomeDisplayWorld
     private Transform[] planks;
 
     /// <summary>Nonblocking task pickup attached to the village.</summary>
-    private GameObject herb;
+    private GameObject pickup;
+
+    /// <summary>Share the bent-knee hand motion without the medical wrap.</summary>
+    private BandagePose gathering;
+
+    /// <summary>Sample the gathering pose on the activity clock.</summary>
+    internal void Gather(float elapsed, float duration)
+    {
+        if (gathering == null && pickup && TryGetView(actorId, out var chief))
+            gathering = new BandagePose(chief, pickup.transform.position, false);
+
+        gathering?.Sample(elapsed, duration);
+    }
+
+    /// <summary>Restore animation and weapons on completion or interruption.</summary>
+    internal void EndGathering()
+    {
+        gathering?.Restore();
+        gathering = null;
+    }
+
+    /// <summary>Resource represented by the current scene instance.</summary>
+    private int pickupResource;
 
     /// <summary>Visible pile bits.</summary>
     private int visibleBoards;
@@ -191,12 +266,11 @@ public sealed partial class HomeDisplayWorld
         planks = new Transform[rules.points.Length];
         var group = new GameObject("CollectiblePlanks").transform;
         group.SetParent(root.transform, false);
-        herb = Object.Instantiate(hud.herbPrefab, root.transform, false);
-        herb.SetActive(false);
+        var timber = hud.Delivery(rules.resource);
 
         for (int i = 0; i < planks.Length; i++)
         {
-            var plank = Object.Instantiate(hud.woodPickup, group, false);
+            var plank = Object.Instantiate(timber.prefab, group, false);
             plank.name = "WoodPile_" + i;
             var point = rules.points[i];
             plank.transform.position = new Vector3(point.x, 0.035f, point.z);
@@ -211,7 +285,7 @@ public sealed partial class HomeDisplayWorld
         fuelButton.transform.SetAsFirstSibling();
         ShowActionIcon(fuelButton, "ProduceItem");
         var icon = fuelButton.transform.Find("ActivityIcon").GetComponent<RawImage>();
-        icon.texture = hud.woodSprite.texture;
+        icon.texture = timber.icon.texture;
         icon.uvRect = new Rect(0f, 0f, 1f, 1f);
         fuelLabel = ActionLabel(fuelButton);
         fuelLabel.font = hud.GetComponentInChildren<Text>(true).font;
@@ -220,6 +294,23 @@ public sealed partial class HomeDisplayWorld
         fuelMask = fuelButton.transform.Find("RepairMask").GetComponent<Image>();
         fuelButton.onClick.AddListener(() => press());
         fuelButton.gameObject.SetActive(false);
+
+        chopButton = Object.Instantiate(template, hud.transform, false);
+        chopButton.name = "ChopWood";
+        chopButton.transform.SetAsFirstSibling();
+        ShowActionIcon(chopButton, "ProduceItem");
+        var tool = chopButton.transform.Find("ActivityIcon").GetComponent<RawImage>();
+        tool.texture = axeIcon;
+        tool.uvRect = new Rect(0f, 0f, 1f, 1f);
+        var label = ActionLabel(chopButton);
+        label.font = fuelLabel.font;
+        label.text = "砍伐";
+        chopButton.onClick.AddListener(() => chopPressed = true);
+        chopButton.gameObject.SetActive(false);
+        log = Object.Instantiate(timber.prefab, group, false);
+        log.name = "TimberDrop";
+        log.transform.localScale *= 1.35f;
+        log.SetActive(false);
     }
 
     /// <summary>Update only changed slots and integer fuel levels.</summary>
@@ -266,12 +357,12 @@ public sealed partial class HomeDisplayWorld
     internal bool TryPickResource(Ray ray, out Vector3 destination)
     {
         destination = Vector3.zero;
-        if (herb && herb.activeSelf)
+        if (pickup && pickup.activeSelf)
         {
-            var center = herb.transform.position + Vector3.up * 0.8f;
+            var center = pickup.transform.position + Vector3.up * 0.8f;
             if (new Bounds(center, Vector3.one * 1.7f).IntersectRay(ray))
             {
-                destination = herb.transform.position;
+                destination = pickup.transform.position;
 
                 return true;
             }
@@ -330,8 +421,12 @@ public sealed partial class HomeDisplayWorld
     /// <param name="end">World destination.</param>
     /// <param name="follow">Track the chief.</param>
     /// <param name="resource">Resource key, or zero for mail.</param>
-    internal void FlyItem(Vector3 start, Vector3 end, bool follow, int resource = 0)
+    /// <param name="clinicFee">Hold the follow-up conversation until this payment lands.</param>
+    internal void FlyItem(Vector3 start, Vector3 end, bool follow, int resource = 0, bool clinicFee = false)
     {
+        if (resource != 0 && pickupHud.Delivery(resource) == null)
+            return;
+
         var flight = flights.Find(item => !item.active);
         if (flight == null)
         {
@@ -342,21 +437,38 @@ public sealed partial class HomeDisplayWorld
         if (!follow && resource == Config.Excel.RESOURCE_WOOD && end == fireCenter)
             fuelDelay = flightTime;
 
-        if (resource == 70001)
+        if (clinicFee)
             payment = flight;
 
         flight.Launch(pickupHud, start, end, follow, resource);
         flight.Update(0f, end, npcCamera);
     }
 
-    /// <summary>Show only the current uncollected herb.</summary>
-    /// <param name="task">Ground coordinates or null after collection.</param>
-    internal void ShowHerb(TaskParameters task)
+    /// <summary>Present the current pickup using the resource granted on collection.</summary>
+    /// <param name="taskId">Active objective.</param>
+    /// <param name="task">Configured activity, or null outside an interaction.</param>
+    internal void ShowPickup(int taskId, TaskParameters task)
     {
-        if (task != null)
-            herb.transform.position = new Vector3(task.pickupX, 0.035f, task.pickupZ);
+        if (task == null || task.pickupRadius <= 0)
+        {
+            if (pickup)
+                pickup.SetActive(false);
 
-        herb.SetActive(task != null);
+            return;
+        }
+
+        int resource = Config.Excel.taskConfig[taskId].Rewards[0].Id;
+        if (!pickup || pickupResource != resource)
+        {
+            if (pickup)
+                Object.Destroy(pickup);
+
+            pickupResource = resource;
+            pickup = Object.Instantiate(pickupHud.Delivery(resource).prefab, root.transform, false);
+        }
+
+        pickup.transform.position = new Vector3(task.pickupX, 0.035f, task.pickupZ);
+        pickup.SetActive(true);
     }
 
     /// <summary>Project the action after camera motion.</summary>
@@ -364,6 +476,26 @@ public sealed partial class HomeDisplayWorld
     /// <param name="chief">Current chief position.</param>
     private void UpdatePickups(float deltaTime, Vector3 chief)
     {
+        if (saleTime > 0f)
+        {
+            saleTime -= deltaTime;
+            salesCoin.transform.rotation = npcCamera.transform.rotation;
+            salesCoin.enabled = saleTime > 0f && saleTime <= 5f - flightTime;
+        }
+
+        if (log && log.activeSelf)
+        {
+            dropTime += deltaTime;
+            float t = Mathf.Clamp01(dropTime / 0.45f);
+            log.transform.position = Vector3.Lerp(dropStart, dropPoint, t)
+                + Vector3.up * (0.06f + 3f * t * (1f - t));
+            if (dropTime >= 1.15f)
+            {
+                log.SetActive(false);
+                FlyItem(log.transform.position, chief, true, hearthRules.resource);
+            }
+        }
+
         foreach (var item in flights)
         {
             if (item.active)
@@ -393,11 +525,16 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Release HUD clones when leaving Home.</summary>
     private void ReleasePickups()
     {
+        EndGathering();
+
         foreach (var item in flights)
             item.Release();
 
         flights.Clear();
         payment = null;
+        if (chopButton)
+            Object.Destroy(chopButton.gameObject);
+
         if (fuelButton)
             Object.Destroy(fuelButton.gameObject);
     }

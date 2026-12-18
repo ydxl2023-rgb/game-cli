@@ -278,6 +278,12 @@ namespace Oathx.Battle.Render
             return found;
         }
 
+        /// <summary>Turn a stationary speaker towards a conversation partner.</summary>
+        protected void FaceSpeaker(int id, Vector3 direction)
+        {
+            shapes[id].SetEulerAngles(Quaternion.LookRotation(direction).eulerAngles);
+        }
+
         /// <summary>
         /// Release owned presentation resources.
         /// </summary>

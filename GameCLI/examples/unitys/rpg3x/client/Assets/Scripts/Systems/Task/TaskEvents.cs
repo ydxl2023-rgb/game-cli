@@ -78,6 +78,9 @@ public sealed class TaskInteractRequested : IEvent
     public TaskOperation operation
     { get; set; }
 
+    /// <summary>Consumable that supplied this skill.</summary>
+    public int itemId { get; set; }
+
     /// <summary>Skill completing the environmental interaction.</summary>
     public int skillId
     { get; set; }

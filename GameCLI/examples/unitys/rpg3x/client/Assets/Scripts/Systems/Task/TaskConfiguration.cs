@@ -5,6 +5,69 @@ using Newtonsoft.Json;
 /// <summary>Reusable facility interaction parameters stored in the task configuration.</summary>
 public sealed class TaskParameters
 {
+    /// <summary>Consumable required to help this guest.</summary>
+    public int useItemId { get; set; }
+
+    /// <summary>World X of the injured guest.</summary>
+    public float patientX { get; set; }
+
+    /// <summary>World Z of the injured guest.</summary>
+    public float patientZ { get; set; }
+
+    /// <summary>Preferred side of the patient for the chief.</summary>
+    public float standX { get; set; }
+
+    /// <summary>Depth of the interaction point.</summary>
+    public float standZ { get; set; }
+
+    /// <summary>Allowed distance from the interaction point.</summary>
+    public float standRadius { get; set; }
+
+    /// <summary>First patrol point after recruitment, in village coordinates.</summary>
+    public float? patrolX { get; set; }
+
+    /// <summary>Depth of the recruit's initial patrol point.</summary>
+    public float? patrolZ { get; set; }
+
+    /// <summary>Optional speech before dialogue or upon recruitment.</summary>
+    public string speech { get; set; }
+
+    /// <summary>Optional event that inserts a priority objective into the chapter.</summary>
+    public string trigger { get; set; }
+
+    /// <summary>Recruitment record of the hero requesting assistance after revival.</summary>
+    public int senderRecruitId { get; set; }
+
+    /// <summary>Objectives inserted with this event in chapter order.</summary>
+    public int[] followUps { get; set; }
+
+    /// <summary>Recruitment record providing a temporary visitor before joining the roster.</summary>
+    public int visitorTaskId { get; set; }
+
+    /// <summary>Customer appearance and village trade route.</summary>
+    public int customerId { get; set; }
+
+    /// <summary>Entrance outside the fence.</summary>
+    public float entryX { get; set; }
+
+    /// <summary>Entrance depth.</summary>
+    public float entryZ { get; set; }
+
+    /// <summary>Departure lane outside the village.</summary>
+    public float exitX { get; set; }
+
+    /// <summary>Departure depth.</summary>
+    public float exitZ { get; set; }
+
+    /// <summary>Pickup yard lateral position.</summary>
+    public float yardX { get; set; }
+
+    /// <summary>Pickup yard depth.</summary>
+    public float yardZ { get; set; }
+
+    /// <summary>Village minutes between customer visits.</summary>
+    public int intervalMinutes { get; set; }
+
     /// <summary>Ground pickup X coordinate.</summary>
     public float pickupX
     { get; set; }
@@ -21,8 +84,20 @@ public sealed class TaskParameters
     public int raidGroupId
     { get; set; }
 
+    /// <summary>Optional notice for a wave launched by this activity.</summary>
+    public string raidMessage
+    { get; set; }
+
+    /// <summary>Guide the chief to this conversation after the specified clinic reopens.</summary>
+    public int guideAfterRepair
+    { get; set; }
+
     /// <summary>Begin the handoff automatically when the recipient is in reach.</summary>
     public bool autoDeliver
+    { get; set; }
+
+    /// <summary>Walk from the tent entrance to the healer before settling the fee.</summary>
+    public bool walkOut
     { get; set; }
 
     /// <summary>Lines shown before starting the configured interaction.</summary>
@@ -182,7 +257,7 @@ public sealed class TaskParameters
         return Config.Excel.taskChapterConfig.Values.SelectMany(chapter => chapter.TaskIDs)
             .Where(id => Config.Excel.taskConfig[id].Condition == "RecruitWorker")
             .Select(id => (id, job: Read(id)))
-            .Single(value => Config.Excel.facilityConfig[value.job.facilityId].Function == function);
+            .SingleOrDefault(value => Config.Excel.facilityConfig[value.job.facilityId].Function == function);
     }
 
     /// <summary>Recognize configured facility task conditions.</summary>
@@ -202,7 +277,7 @@ public sealed class TaskParameters
             || condition == "RescueHero" || condition == "ReceiveFreeHero" || condition == "PurchaseItem"
             || condition == "ProduceItem" || condition == "TreatHero"
             || condition == "UseFood" || condition == "CallGryphon"
-            || condition == "UnlockFacility" || condition == "RecruitWorker";
+            || condition == "UnlockFacility" || condition == "RecruitWorker" || condition == "StockOrder";
     }
 
     /// <summary>Protect the largest pending resource deficit along the remaining task chain.</summary>

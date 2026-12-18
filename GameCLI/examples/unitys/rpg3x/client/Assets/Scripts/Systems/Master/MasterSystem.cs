@@ -58,6 +58,15 @@ public sealed class MasterSystem : RuntimeSystem
 
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         master.homeWorld = response.checkpoint;
+        if (response.activatedTask != null && master.tasks.Activate(response.activatedTask))
+        {
+            var task = master.tasks.GetCurrentTask();
+            XPluginUtility.FireEvent(new TaskChanged
+            {
+                task = task,
+                status = master.tasks.GetStatus(task.taskId)
+            });
+        }
 
         var rewards = response.rewards;
         if (rewards != null && rewards.revision > master.revision)

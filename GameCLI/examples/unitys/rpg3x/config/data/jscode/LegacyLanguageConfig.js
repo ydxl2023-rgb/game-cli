@@ -640,6 +640,8 @@ propLegacyLanguageConfig = {
 	[61009]:{ID:61009,NumID:61009,EN:"Hatchling",CN:"54852707",KR:"",CNTC:"",MissingFields:"KR,CNTC"},
 	[61010]:{ID:61010,NumID:61010,EN:"Adult Fire Drake",CN:"1266157570",KR:"",CNTC:"",MissingFields:"KR,CNTC"},
 	[61011]:{ID:61011,NumID:61011,EN:"Ancient Fire Drake",CN:"1897781019",KR:"",CNTC:"",MissingFields:"KR,CNTC"},
-	[49003]:{ID:49003,NumID:49003,EN:"Intervene",CN:"1966327043",KR:"",CNTC:"",MissingFields:"KR,CNTC"}
+	[49003]:{ID:49003,NumID:49003,EN:"Intervene",CN:"1966327043",KR:"",CNTC:"",MissingFields:"KR,CNTC"},
+	[49004]:{ID:49004,NumID:49004,EN:"",CN:"413187201",KR:"",CNTC:"",MissingFields:""},
+	[49005]:{ID:49005,NumID:49005,EN:"",CN:"119997263",KR:"",CNTC:"",MissingFields:""}
 
 }

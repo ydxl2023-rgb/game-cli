@@ -61,6 +61,7 @@ propSkillConfig = {
 	[30011]:{ID:30011,Name:60035,Type:0,Attr:30011,Clip:"Attack6",Priority:0,Icon:"",Version:"",MissingFields:"Priority,Icon,Version",CastCondition:"Any",EnvironmentEffect:"",AutoCast:1,CastMode:"Instant",TargetMode:"Actor"},
 	[16001]:{ID:16001,Name:49001,Type:1,Attr:16001,Clip:"Magic1",Priority:0,Icon:"ui/sprites/skills/icon_skill_hailstorm",Version:"",MissingFields:"",CastCondition:"Staff",EnvironmentEffect:"{\"kind\":\"Extinguish\",\"radius\":4,\"duration\":3,\"range\":12,\"effectPath\":\"Assets/Data/Effects/Hailstorm/Hailstorm.prefab\"}",AutoCast:0,CastMode:"Channel",TargetMode:"Point"},
 	[11020]:{ID:11020,Name:49003,Type:1,Attr:11020,Clip:"Charge",Priority:12,Icon:"ui/sprites/skills/icon_skill_warrior08",Version:"",MissingFields:"Version",CastCondition:"Any",EnvironmentEffect:"",AutoCast:1,CastMode:"Instant",TargetMode:"Actor"},
-	[11021]:{ID:11021,Name:30003,Type:1,Attr:11021,Clip:"",Priority:12,Icon:"ui/sprites/skills/icon_skill_caofeng01",Version:"",MissingFields:"Clip,Version",CastCondition:"Any",EnvironmentEffect:"",AutoCast:1,CastMode:"Instant",TargetMode:"Actor"}
+	[11021]:{ID:11021,Name:30003,Type:1,Attr:11021,Clip:"",Priority:12,Icon:"ui/sprites/skills/icon_skill_caofeng01",Version:"",MissingFields:"Clip,Version",CastCondition:"Any",EnvironmentEffect:"",AutoCast:1,CastMode:"Instant",TargetMode:"Actor"},
+	[30012]:{ID:30012,Name:49004,Type:0,Attr:30012,Clip:"Bandage",Priority:0,Icon:"ui/sprites/items/I3801",Version:"",MissingFields:"",CastCondition:"Any",EnvironmentEffect:"{\"kind\":\"FirstAid\",\"radius\":0.5,\"duration\":3,\"range\":2,\"effectPath\":\"Assets/Data/Resources/Effects/Prefabs/Common/buff_addhp.prefab\"}",AutoCast:0,CastMode:"Channel",TargetMode:"Point"}
 
 }

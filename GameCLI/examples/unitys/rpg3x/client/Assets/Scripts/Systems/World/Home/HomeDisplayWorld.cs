@@ -188,6 +188,19 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     /// </summary>
     protected override void OnShutdown()
     {
+        foreach (var speech in speeches)
+        {
+            if (speech.panel)
+                UnityEngine.Object.Destroy(speech.panel.gameObject);
+        }
+
+        speeches.Clear();
+        if (speechPanel)
+        {
+            UnityEngine.Object.Destroy(speechPanel.texture);
+            UnityEngine.Object.Destroy(speechPanel);
+        }
+
         guardFlashes.Clear();
         UnityEngine.Object.Destroy(guardMesh);
         UnityEngine.Object.Destroy(guardMaterial);
@@ -205,6 +218,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         occupiedClinic = 0;
         clinics.Clear();
         clinicExits.Clear();
+        patientGrid = null;
         ShowRescue(0, false, false);
         foreach (var patient in patients.Values)
             patient.Dispose();
@@ -285,6 +299,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         {
             UpdateNpcNames();
             UpdatePatientCaption();
+            UpdateRecoverySpeech();
         }
 
         if (state == DisplayWorldState.Running)
@@ -295,6 +310,12 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
             UpdateFacilityRepairs(deltaTime);
             UpdateFireEffects(deltaTime);
             UpdateNpcArrivals(deltaTime);
+            if (rescueSite != 0 && patients[rescueSite].transform.gameObject.activeInHierarchy)
+                patients[rescueSite].Update(deltaTime, interpolation);
+
+            if (buyer.transform.gameObject.activeInHierarchy)
+                buyer.Update(deltaTime, interpolation);
+
             foreach (var npc in facilityNpcs.Values)
             {
                 if (npc.transform.gameObject.activeInHierarchy)
@@ -325,6 +346,9 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
             if (command.op == RenderOp.Revive && TryGetView(command.actorId, out var heroView))
                 PlayArrival(heroView.gameObject);
 
+            if (command.op == RenderOp.Death && speeches.Count > 0)
+                ClearRecoverySpeech(command.actorId);
+
             if (command.op == RenderOp.Death && Config.Excel.buildingConfig.ContainsKey(command.actorId))
             {
                 buildingRepairs.TryAdd(command.actorId, null);
@@ -340,6 +364,18 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
 
                 if (constructionEffects.Remove(command.actorId, out var effect))
                     UnityEngine.Object.Destroy(effect);
+            }
+
+            if (command.op == RenderOp.Spawn && command.actorId == joiningActor)
+            {
+                if (!string.IsNullOrEmpty(joiningSpeech))
+                    ShowRecoverySpeech(joiningActor, CommonText.GetConfigured(joiningSpeech));
+
+                joiningSpeech = null;
+                joiningActor = 0;
+                ShowRescue(0, true, true);
+
+                continue;
             }
 
             if (frame.tick > 0 && command.op == RenderOp.Spawn

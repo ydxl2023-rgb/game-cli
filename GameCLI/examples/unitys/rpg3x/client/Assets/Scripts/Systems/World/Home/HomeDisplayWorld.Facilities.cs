@@ -35,6 +35,25 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Home camera projecting NPC captions.</summary>
     private Camera npcCamera;
 
+    /// <summary>Heroes receiving surgery independently of story patients.</summary>
+    private readonly HashSet<int> surgeryPatients = new HashSet<int>();
+
+    /// <summary>Whether a guest is still thanking the chief.</summary>
+    internal bool guestSpeaking => speeches.Any(speech => speech.id == -rescueSite);
+
+    /// <summary>Share the recovery balloon with unregistered guests.</summary>
+    internal void ShowGuestSpeech(int rescueId, string message)
+    {
+        ShowRecoverySpeech(-rescueId, CommonText.GetConfigured(message));
+    }
+
+    /// <summary>Brief world-space messages rendered below the main HUD.</summary>
+    private readonly List<(int id, RectTransform panel, float end)> speeches =
+        new List<(int id, RectTransform panel, float end)>();
+
+    /// <summary>Shared rounded speech panel with a downward pointer.</summary>
+    private Sprite speechPanel;
+
     /// <summary>Scene building bounds used by pointer interaction.</summary>
     private readonly Dictionary<int, Bounds> facilityBounds = new Dictionary<int, Bounds>();
 
@@ -71,6 +90,9 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Worker attached to the intact mill.</summary>
     public HomeLumberView lumberMill { get; private set; }
 
+    /// <summary>Worker-only facility with built-in intact and damaged variants.</summary>
+    private Config.Facility millFacility;
+
     /// <summary>World input boundary for clicking the repair button.</summary>
     public Func<int, bool> repairRequested;
 
@@ -88,12 +110,24 @@ public sealed partial class HomeDisplayWorld
     public void RefreshFacilities(bool animate = true)
     {
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
-        gridView.SetDebris(repairObstacles.Where(pair => !master.IsFacilityUnlocked(pair.Key))
-            .SelectMany(pair => pair.Value));
+        bool millOpen = master.IsFacilityUnlocked(millFacility.ID);
+        if (animate && millOpen && !lumberMill.unlocked)
+        {
+            var repair = facilityRepairs[GetConstruction(millFacility.BuildingId).ID];
+            var effect = repair.CreateConstruction(facilityBounds[millFacility.ID], millFacility.ScenePath);
+            UnityEngine.Object.Destroy(effect, millFacility.RepairDuration);
+        }
+
+        lumberMill.SetOpen(millOpen);
+        timberYard.SetActive(true);
+        counterDesk.SetActive(cashierHire != 0 && master.IsFacilityUnlocked(cashier.ID));
+        RefreshGrid(occupiedPosts);
 
         foreach (var pair in facilityNpcs)
         {
-            bool unlocked = master.IsFacilityUnlocked(pair.Key);
+            bool unlocked = pair.Key == cashier.ID
+                ? cashierHire != 0 && master.tasks.GetStatus(cashierHire) == TaskStatus.Claimed
+                : master.IsFacilityUnlocked(pair.Key);
             if (unlocked && facilityRepairs.TryGetValue(pair.Key, out var repair))
             {
                 if (!repair.isComplete && !repair.isRepairing)
@@ -117,7 +151,10 @@ public sealed partial class HomeDisplayWorld
             if (unlocked && npcArrivals.Any(arrival => arrival.IsWaitingFor(npc)))
                 unlocked = false;
 
-            npc.SetActive(unlocked);
+            if (animate && unlocked && (pair.Key == healerId || pair.Key == cashier.ID) && !npc.activeSelf)
+                PlayArrival(npc);
+            else
+                npc.SetActive(unlocked);
         }
 
         RefreshWindowLights();
@@ -253,6 +290,9 @@ public sealed partial class HomeDisplayWorld
             var facility = Config.Excel.facilityConfig[facilityId];
             var bounds = facilityBounds[facilityId];
             var anchor = new Vector3(bounds.center.x, bounds.max.y + facility.RepairButtonHeight, bounds.center.z);
+            if (action == "StockOrder")
+                anchor = yard + Vector3.up * 1.3f;
+
             float offset = repairOffsetY;
             if (rescueSite != 0 && (action == "RescueHero" || action == "ReceiveFreeHero" || action == "Clear"))
             {
@@ -266,6 +306,9 @@ public sealed partial class HomeDisplayWorld
             if (displayedAction != action)
             {
                 ShowActionIcon(repairButton, action);
+                var tool = repairButton.transform.Find("Icon").GetComponent<Image>();
+                string source = action == "Awaken" ? "RoundRevive/Icon" : "RoundRepair/Icon";
+                tool.sprite = repairWidgetTemplate.transform.Find(source).GetComponent<Image>().sprite;
                 displayedAction = action;
             }
 
@@ -278,6 +321,15 @@ public sealed partial class HomeDisplayWorld
                 return;
             }
 
+            if (bandage != null && action == "RescueHero")
+            {
+                var left = Mathf.Max(0f, environmentDuration - environmentAge);
+                ShowRepairCountdown(repairButton, left, left / environmentDuration);
+
+                return;
+            }
+
+            repairButton.transform.Find("RepairMask").GetComponent<Image>().enabled = false;
             repairButton.interactable = available;
             repairLabel.text = caption ?? "修复";
 
@@ -291,6 +343,136 @@ public sealed partial class HomeDisplayWorld
         }
     }
 
+    /// <summary>Keep the clinic lit until its last patient leaves.</summary>
+    internal void SetSurgery(int actorId, bool active)
+    {
+        if (active)
+            surgeryPatients.Add(actorId);
+        else
+            surgeryPatients.Remove(actorId);
+
+        RefreshWindowLights();
+    }
+
+    /// <summary>Remove a superseded line before a hero speaks again or dies.</summary>
+    /// <param name="id">Speaking hero.</param>
+    private void ClearRecoverySpeech(int id)
+    {
+        for (int i = speeches.Count - 1; i >= 0; i--)
+        {
+            if (speeches[i].id == id)
+            {
+                UnityEngine.Object.Destroy(speeches[i].panel.gameObject);
+                speeches.RemoveAt(i);
+            }
+        }
+    }
+
+    /// <summary>Show a non-interactive message above the hero who just revived.</summary>
+    /// <param name="id">Speaking actor.</param>
+    /// <param name="message">Configured line of dialogue.</param>
+    internal void ShowRecoverySpeech(int id, string message)
+    {
+        if (!UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud))
+            return;
+
+        ClearRecoverySpeech(id);
+        if (!speechPanel)
+            speechPanel = CreateSpeechPanel();
+
+        var font = hud.GetComponentInChildren<Text>(true).font;
+        var panel = new GameObject("RecoverySpeech", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        panel.transform.SetParent(hud.transform, false);
+        panel.transform.SetAsFirstSibling();
+        panel.raycastTarget = false;
+        panel.sprite = speechPanel;
+        panel.rectTransform.sizeDelta = new Vector2(354f, 94f);
+        var label = new GameObject("Message", typeof(RectTransform), typeof(Text)).GetComponent<Text>();
+        label.transform.SetParent(panel.transform, false);
+        label.rectTransform.sizeDelta = new Vector2(334f, 70f);
+        label.rectTransform.anchoredPosition = Vector2.up * 8f;
+        label.raycastTarget = false;
+        label.font = font;
+        label.fontSize = 32;
+        label.alignment = TextAnchor.MiddleCenter;
+        label.color = new Color32(65, 38, 23, 255);
+        label.text = message;
+        speeches.Add((id, panel.rectTransform, Time.time + (id < 0 ? 1.8f : 3.5f)));
+    }
+
+    /// <summary>Build the cream speech balloon once per village visit.</summary>
+    /// <returns>Shared bubble sprite.</returns>
+    private static Sprite CreateSpeechPanel()
+    {
+        var texture = new Texture2D(177, 47, TextureFormat.RGBA32, false);
+        texture.wrapMode = TextureWrapMode.Clamp;
+        for (int y = 0; y < texture.height; y++)
+        {
+            for (int x = 0; x < texture.width; x++)
+            {
+                float dx = Mathf.Abs(x - 88f);
+                float dy = Mathf.Abs(y - 27f);
+                var corner = new Vector2(Mathf.Max(0f, dx - 78f), Mathf.Max(0f, dy - 9f));
+                float edge = 10f - corner.magnitude;
+                if (y < 13)
+                    edge = Mathf.Max(edge, (y - dx) * 0.72f);
+
+                Color color = Color.Lerp(new Color32(70, 42, 24, 255), new Color32(255, 246, 218, 255), edge - 1f);
+                color.a = Mathf.Clamp01(edge);
+                texture.SetPixel(x, y, color);
+            }
+        }
+
+        texture.Apply(false, true);
+
+        return Sprite.Create(texture, new Rect(0, 0, 177, 47), Vector2.one * 0.5f, 100f, 0, SpriteMeshType.FullRect);
+    }
+
+    /// <summary>Track speakers and stack nearby messages without intercepting touch input.</summary>
+    private void UpdateRecoverySpeech()
+    {
+        for (int i = speeches.Count - 1; i >= 0; i--)
+        {
+            var speech = speeches[i];
+            if (Time.time >= speech.end || !speech.panel)
+            {
+                if (speech.panel)
+                    UnityEngine.Object.Destroy(speech.panel.gameObject);
+
+                speeches.RemoveAt(i);
+                continue;
+            }
+
+            Transform view;
+            if (speech.id < 0 && patients.TryGetValue(-speech.id, out var guest))
+                view = guest.transform;
+            else
+                TryGetView(speech.id, out view);
+
+            if (!view || !view.gameObject.activeInHierarchy)
+            {
+                speech.panel.gameObject.SetActive(false);
+                continue;
+            }
+
+            var screen = npcCamera.WorldToScreenPoint(view.position + Vector3.up * 2.3f);
+            var canvas = speech.panel.GetComponentInParent<Canvas>();
+            var camera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+            RectTransformUtility.ScreenPointToLocalPointInRectangle((RectTransform)speech.panel.parent, screen,
+                camera, out var point);
+            point.y += 52f;
+            for (int j = speeches.Count - 1; j > i; j--)
+            {
+                var other = speeches[j].panel;
+                if (Mathf.Abs(point.x - other.localPosition.x) < 354f && Mathf.Abs(point.y - other.localPosition.y) < 94f)
+                    point.y = other.localPosition.y + 94f;
+            }
+
+            speech.panel.localPosition = point;
+            speech.panel.gameObject.SetActive(screen.z > 0f && npcCamera.pixelRect.Contains(screen));
+        }
+    }
+
     /// <summary>Refresh the repaired models on daylight and building state changes.</summary>
     private void RefreshWindowLights()
     {
@@ -298,7 +480,7 @@ public sealed partial class HomeDisplayWorld
         foreach (var pair in facilityRepairs)
         {
             int id = Config.Excel.facilityConfig[pair.Key].BuildingId;
-            bool lit = clinics.Contains(pair.Key) ? occupiedClinic == pair.Key : night;
+            bool lit = clinics.Contains(pair.Key) ? occupiedClinic == pair.Key || surgeryPatients.Count > 0 : night;
             pair.Value.SetWindowLight(lit && !buildingRepairs.ContainsKey(id));
         }
     }
@@ -314,7 +496,7 @@ public sealed partial class HomeDisplayWorld
             "RescueHero" => 1,
             "ReceiveFreeHero" or "RecruitWorker" or "Companion" => 2,
             "PurchaseItem" => 3,
-            "ProduceItem" or "BrewMedicine" or "UnlockFacility" => 4,
+            "StockOrder" or "ProduceItem" or "BrewMedicine" or "UnlockFacility" => 4,
             "TreatHero" or "GatherHerb" => 5,
             "Expedition" => 6,
             "UseFood" => 7,
@@ -323,11 +505,12 @@ public sealed partial class HomeDisplayWorld
         };
 
         var root = button.transform;
-        root.Find("Icon").gameObject.SetActive(action == "RepairFacility");
+        root.Find("Icon").gameObject.SetActive(action == "RepairFacility" || action == "Awaken");
         root.Find("StaffIcon").gameObject.SetActive(action == "SwitchStaff");
         root.Find("HailIcon").gameObject.SetActive(action == "CastHail");
         var glyph = root.Find("ActionIcon").GetComponent<Text>();
-        glyph.gameObject.SetActive(cell < 0 && action != "RepairFacility" && action != "SwitchStaff" && action != "CastHail");
+        glyph.gameObject.SetActive(cell < 0 && action != "RepairFacility" && action != "Awaken"
+            && action != "SwitchStaff" && action != "CastHail");
         glyph.text = action == "Dismiss" ? "×" : "»";
 
         var icon = root.Find("ActivityIcon").GetComponent<RawImage>();
@@ -387,6 +570,10 @@ public sealed partial class HomeDisplayWorld
         repairOffsetY = round.anchoredPosition.y;
 
         var scene = SceneManager.GetSceneByPath(scenePath);
+        yield return PrepareTrade(scene, map);
+        if (state != DisplayWorldState.Loading)
+            yield break;
+
         foreach (var facility in Config.Excel.facilityConfig.Values)
         {
             var parts = facility.ScenePath.Split(new[] { '/' }, 2);
@@ -433,8 +620,20 @@ public sealed partial class HomeDisplayWorld
                     mineFacility = facility;
                 else if (facility.Function == "LumberMill")
                 {
-                    lumberMill = new HomeLumberView(target.Find("Intact/Lumberjack"), sceneBindings.harvestPoints,
-                        new Vector3(facility.X, 0f, facility.Z));
+                    var rule = CampfireRules.Load().logging;
+                    UnityEngine.Object[] tools = null;
+                    yield return XRes.LoadMutliAsync(new[] { rule.axe, rule.controller, rule.icon }, values => tools = values);
+                    if (state != DisplayWorldState.Loading)
+                        yield break;
+
+                    axeIcon = tools[2] is Sprite sprite ? sprite.texture : (Texture)tools[2];
+                    var controller = (RuntimeAnimatorController)tools[1];
+                    var strike = controller.animationClips.First(clip => clip.name == rule.animation);
+                    var trees = rule.sites.Select(site => sceneBindings.harvestPoints.Single(anchor =>
+                        (anchor.position - new Vector3(site.x, 0f, site.z)).sqrMagnitude < 0.01f)).ToArray();
+                    lumberMill = new HomeLumberView(target.Find("Intact/Lumberjack"), trees,
+                        new Vector3(facility.X, 0f, facility.Z), (GameObject)tools[0], strike);
+                    millFacility = facility;
                 }
 
                 continue;
@@ -449,7 +648,7 @@ public sealed partial class HomeDisplayWorld
             appearance.armed = false;
             appearance.dissolve = null;
             bool nightShift = facility.Function == "Recruit" || facility.Function == "Heal"
-                || facility.Function == "SpiritHealer";
+                || facility.Function == "SpiritHealer" || facility.Function == "Cashier";
             var parent = nightShift ? root.transform : daytimeNpcs.transform;
             yield return ActorShapeFactory.LoadAsync(appearance, parent, shape =>
             {
@@ -505,6 +704,26 @@ public sealed partial class HomeDisplayWorld
     private void OnRepairClicked()
     {
         repairRequested?.Invoke(repairTarget);
+    }
+
+    /// <summary>Include the construction interval so the approach stays clear during the reveal.</summary>
+    internal bool OccupiesPost(int id)
+    {
+        return facilityNpcs.TryGetValue(id, out var npc) && npc.transform.parent.gameObject.activeInHierarchy
+            && (npc.transform.gameObject.activeSelf || constructingFacility == id
+                || facilityRepairs.TryGetValue(id, out var repair) && repair.isComplete);
+    }
+
+    /// <summary>Live post cells retained when only building debris changes.</summary>
+    private IEnumerable<GridCell> occupiedPosts;
+
+    /// <summary>Draw the same temporary blockers as the simulation.</summary>
+    internal void RefreshGrid(IEnumerable<GridCell> posts)
+    {
+        occupiedPosts = posts;
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        var cells = repairObstacles.Where(pair => !master.IsFacilityUnlocked(pair.Key)).SelectMany(pair => pair.Value);
+        gridView.SetDebris(posts == null ? cells : cells.Concat(posts));
     }
 
     /// <summary>Finish construction before exposing its NPC.</summary>

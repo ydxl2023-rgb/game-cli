@@ -23,6 +23,14 @@ public sealed class TaskEntity : XEntity
             tasks.Add(task.taskId, Copy(task));
     }
 
+    /// <summary>Merge a newly activated event without replacing main story progress.</summary>
+    /// <param name="task">Server insertion.</param>
+    /// <returns>True on the first notification.</returns>
+    public bool Activate(TaskData task)
+    {
+        return tasks.TryAdd(task.taskId, Copy(task));
+    }
+
     /// <summary>
     /// Resolve the first unclaimed task in chapter order, including pending rewards.
     /// </summary>

@@ -33,6 +33,9 @@ public sealed partial class HomeWorld : PlayWorld
     /// </summary>
     private HomePathView pathView;
 
+    /// <summary>Player-facing task hints independent of the navigation debug overlay.</summary>
+    private HomeTaskGuide taskGuide;
+
     /// <summary>
     /// Reused fixed-point route transfer buffer.
     /// </summary>
@@ -245,6 +248,12 @@ public sealed partial class HomeWorld : PlayWorld
             battleThread = null;
             stopInput = null;
             inputWorld = null;
+            StopLogging();
+            taskGuide?.Dispose();
+            taskGuide = null;
+            guideRequested = false;
+            guideTarget = null;
+            guidePath = null;
             pathView?.Dispose();
             pathView = null;
             pathPoints.Clear();
@@ -295,10 +304,14 @@ public sealed partial class HomeWorld : PlayWorld
             }
         }
 
+        var direction = Vector2.zero;
         if (!menuVisible)
         {
             ReadSkillInput();
             ReadPointer();
+            direction = ReadMoveAxis();
+            if (direction != Vector2.zero)
+                CancelTaskRoute();
         }
 
         if (battleThread.ready)
@@ -307,15 +320,17 @@ public sealed partial class HomeWorld : PlayWorld
             ApplyProgress();
             ApplyEquipment();
             ApplyTalents();
+            SyncNpcPosts();
             UpdateFacilityInteraction();
             UpdateProduction();
             UpdateNpcVisit();
             UpdateCampfire();
+            UpdateTaskGuide();
             if (accumulated >= step)
             {
                 SynchronizeInput();
                 if (!menuVisible)
-                    ReadDirectionalInput();
+                    ReadDirectionalInput(direction);
 
                 if (loadedWeapon != null)
                     QueueDirection(F64Vector3D.Zero);
@@ -339,27 +354,16 @@ public sealed partial class HomeWorld : PlayWorld
         presentation.goldMine.Present(minerSample, interpolation, deltaTime, resting);
         presentation.lumberMill.Present(lumberSample, interpolation, deltaTime, resting);
 
-        if (presentation.showNavigation)
-        {
-            if (presentation.TryGetView(setting.actorId, out var view))
-            {
-                if (pathView == null)
-                    pathView = new HomePathView(view.parent);
+        taskGuide?.Draw(menuVisible ? null : guideTarget);
 
-                pathView.Update(pathPoints, view.position);
-            }
-            else
-            {
-                pathPoints.Clear();
-                pathView?.Update(pathPoints, Vector3.zero);
-            }
-        }
-        else if (pathView != null)
+        if (guideRequested && guideTarget.HasValue && !menuVisible && actorView
+            && (pathPoints.Count > 1 || guidePath != null))
         {
-            pathView.Dispose();
-            pathView = null;
-            pathPoints.Clear();
+            pathView ??= new HomePathView(actorView.parent);
+            pathView.Update(pathPoints.Count > 1 ? pathPoints : guidePath.points, actorView.position);
         }
+        else
+            pathView?.Hide();
     }
 
     /// <summary>Capture a running world before application persistence.</summary>
@@ -420,20 +424,32 @@ public sealed partial class HomeWorld : PlayWorld
     /// <returns>Whether the request was queued for validation by the simulation.</returns>
     public bool RequestMove(Vector3 worldPosition)
     {
+        CancelTaskRoute();
+
+        return QueueMove(worldPosition, 0f);
+    }
+
+    /// <summary>Resolve an uncached facility approach on the simulation thread.</summary>
+    private bool QueueMove(Vector3 worldPosition, float postRadius)
+    {
         if (state != PlayWorldState.Fight || isClosing || isClosed || previousInput is not AIMaster)
             return false;
 
         pendingFacility = 0;
         var target = F64Vector3D.FromRaw(ToFixed(worldPosition.x).Raw, 0, ToFixed(worldPosition.z).Raw);
 
+        var side = postRadius > 0f ? ApproachSide() : F64Vector3D.Zero;
         int request = ++moveRequest;
         var world = inputWorld;
         var runner = battleThread;
         runner.SendInput(() =>
         {
-            if (!world.RequestMove(target))
+            var destination = postRadius > 0f ? world.TaskApproach(target, ToFixed(postRadius), true, side: side) : target;
+            if (!world.RequestMove(destination))
                 runner.Dispatch(() => RejectMove(request));
         });
+
+        leavingPickup = activity?.pickupRadius > 0 && NearPickup() && !InPickupRange(worldPosition.x, worldPosition.z);
         CancelActivity();
 
         return true;
@@ -597,6 +613,7 @@ public sealed partial class HomeWorld : PlayWorld
             {
                 realMinutesPerDay = ToFixed(setting.realMinutesPerDay),
                 daysPerMonth = setting.daysPerMonth,
+                startSeason = setting.startSeason,
                 startHour = setting.startHour,
                 dayStartHour = setting.dayStartHour,
                 duskStartHour = setting.duskStartHour,
@@ -617,6 +634,9 @@ public sealed partial class HomeWorld : PlayWorld
             springRetreatPercent = setting.springRetreatPercent,
             springResumePercent = setting.springResumePercent,
             heroRevivePercent = setting.heroRevivePercent,
+            heroSurgeryPercent = setting.heroSurgeryPercent,
+            surgeryTicks = setting.heroSurgerySeconds * setting.tickRate,
+            clinic = posts.First(value => Config.Excel.facilityConfig[value.facilityId].Function == "Heal"),
             timberPoints = presentation.lumberMill.timberPoints,
             millPoint = presentation.lumberMill.millPoint,
             minePoint = presentation.goldMine.minePoint,
@@ -650,12 +670,18 @@ public sealed partial class HomeWorld : PlayWorld
         logic.guardVisual += (source, target, skill) =>
             battleThread.Dispatch(() => presentation.ShowGuardAction(source, target, skill));
         logic.springHealed += id => battleThread.Dispatch(() => presentation.ShowSpringHealing(id));
+        logic.recoveryStarted += (id, surgery) => battleThread.Dispatch(() =>
+            presentation.ShowRecoverySpeech(id, surgery ? setting.heroSurgerySpeech : setting.heroSpringSpeech));
+        logic.treatmentChanged += (id, active) => battleThread.Dispatch(() => presentation.SetSurgery(id, active));
         logic.Startup(configuration);
+        logic.actor.skillEnded += (_, _) => battleThread.Dispatch(ReturnToUnarmed);
         logic.SetPlayerWeapon(GetWeaponCondition());
         logic.environmentStarted += (id, center) =>
             battleThread.Dispatch(() => presentation.PlayEnvironmentSkill(id, center));
         logic.environmentEnded += interrupted =>
             battleThread.Dispatch(() => presentation.EndEnvironmentSkill(interrupted));
+        logic.itemSkillHit += (item, skill, duration, source, target) =>
+            battleThread.Dispatch(() => OnItemSkillHit(item, skill, duration, source, target));
         logic.fireExtinguished += (facility, skill, duration) =>
             battleThread.Dispatch(() => OnFireExtinguished(facility, skill, duration));
         RefreshFireTask();
@@ -729,7 +755,12 @@ public sealed partial class HomeWorld : PlayWorld
     private void OnJoystickPressedChanged(bool pressed)
     {
         if (pressed)
+        {
             pointerPressed = false;
+            StopLogging();
+            CancelTaskRoute();
+        }
+
         StopMove();
     }
 
@@ -755,12 +786,23 @@ public sealed partial class HomeWorld : PlayWorld
         Debug.LogException(error);
     }
 
+    /// <summary>Return the mayor to the default stance after casting or cancelling a skill.</summary>
+    private void ReturnToUnarmed()
+    {
+        if (state != PlayWorldState.Fight || weaponIndex == 0 || weaponLoading != null)
+            return;
+
+        requestedWeaponIndex = 0;
+        weaponLoading = presentation.LoadAppearance(weaponPreviews[0].avatar, OnWeaponLoaded, OnWeaponLoadFailed);
+    }
+
     /// <summary>Commit model, controller, timing and camera after old skill commands are consumed.</summary>
     private void OnWeaponFrame()
     {
         if (logic.actor.currentSkillExecution != null)
         {
-            logic.actor.InterruptSkill();
+            if (requestedWeaponIndex != 0)
+                logic.actor.InterruptSkill();
 
             return;
         }
@@ -778,7 +820,9 @@ public sealed partial class HomeWorld : PlayWorld
         logic.SetPlayerBlock(weaponPreviews[weaponIndex].avatar.canBlock);
         logic.SetPlayerWeapon(GetWeaponCondition());
         RefreshSkills(hero.heroId);
-        logic.StopMove();
+
+        if (weaponIndex != 0)
+            logic.StopMove();
     }
 
     /// <summary>Translate weapon and number key edges once per rendered frame.</summary>
@@ -813,6 +857,10 @@ public sealed partial class HomeWorld : PlayWorld
     /// <param name="result">Authoritative simulation outcome.</param>
     private void OnSkillRequested(int skillId, SkillCastResult result)
     {
+        if (result == SkillCastResult.Accepted && activity?.useItemId > 0
+            && ItemUtility.TryGetSkill(activity.useItemId, out int itemSkill) && itemSkill == skillId)
+            return;
+
         int textId = result switch
         {
             SkillCastResult.Accepted => Config.Excel.SKILL_CAST_ACCEPTED,
@@ -835,24 +883,28 @@ public sealed partial class HomeWorld : PlayWorld
             && widget.ShowSkillFeedback(message);
     }
 
-    /// <summary>
-    /// Submit joystick or keyboard directions without constructing path destinations.
-    /// </summary>
-    private void ReadDirectionalInput()
+    /// <summary>Sample steering on the render frame so manual input hides the route immediately.</summary>
+    private Vector2 ReadMoveAxis()
     {
-        if (logic.actor.input is not AIMaster)
-            return;
+        if (joystick.pressed)
+            return joystick.axis;
 
         float x = (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow) ? 1f : 0f)
             - (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow) ? 1f : 0f);
         float z = (Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.UpArrow) ? 1f : 0f)
             - (Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow) ? 1f : 0f);
-        if (joystick.pressed)
-        {
-            x = joystick.axis.x;
-            z = joystick.axis.y;
-        }
-        if (x == 0f && z == 0f)
+
+        return new Vector2(x, z);
+    }
+
+    /// <summary>Submit the sampled steering direction at the simulation input boundary.</summary>
+    /// <param name="direction">Joystick or keyboard input in camera space.</param>
+    private void ReadDirectionalInput(Vector2 direction)
+    {
+        if (logic.actor.input is not AIMaster)
+            return;
+
+        if (direction == Vector2.zero)
         {
             if (joystick.pressed)
                 QueueDirection(F64Vector3D.Zero);
@@ -864,13 +916,14 @@ public sealed partial class HomeWorld : PlayWorld
         }
 
         keyboardMoving = true;
+        StopLogging();
         pendingFacility = 0;
         CancelActivity();
         var forward = cameraView.transform.forward;
         forward.y = 0f;
         var right = cameraView.transform.right;
         right.y = 0f;
-        var steeringDirection = (right.normalized * x + forward.normalized * z).normalized;
+        var steeringDirection = (right.normalized * direction.x + forward.normalized * direction.y).normalized;
         QueueDirection(F64Vector3D.FromRaw(
             ToFixed(steeringDirection.x).Raw, 0, ToFixed(steeringDirection.z).Raw));
     }
@@ -924,7 +977,10 @@ public sealed partial class HomeWorld : PlayWorld
             else if (presentation.TryGetOfficeDestination(ray, out var destination))
                 VisitOffice(destination);
             else if (presentation.TryGetFacility(ray, out var facilityId))
+            {
+                CancelTaskRoute();
                 InteractFacility(facilityId);
+            }
             else if (plane.Raycast(ray, out var distance))
             {
                 pendingFacility = 0;

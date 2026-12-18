@@ -54,6 +54,15 @@ public sealed class HomeVirtualWorldConfigure : WorldConfigure
     /// <summary>Percentage of maximum health restored to recruited heroes on revival.</summary>
     public int heroRevivePercent { get; set; }
 
+    /// <summary>Chance of surgery per revived recruit, in percent.</summary>
+    public int heroSurgeryPercent { get; set; }
+
+    /// <summary>Time at the hospital in fixed ticks.</summary>
+    public int surgeryTicks { get; set; }
+
+    /// <summary>Clinic identity, damageable building and navigation anchor.</summary>
+    public (int facilityId, int buildingId, F64Vector3D point) clinic { get; set; }
+
     /// <summary>Worker contact cell at the exposed ore seam.</summary>
     public F64Vector3D minePoint { get; set; }
 
