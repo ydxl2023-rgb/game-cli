@@ -35,8 +35,9 @@ public abstract partial class PartyVirtualWorld
         if (target.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
             return false;
 
-        bool canBlock = target == actor ? ((PartyVirtualWorldConfigure)configure).canBlock
-            : monsterControls.TryGetValue(target.actorId, out var control) && control.candidate.canBlock;
+        var party = (PartyVirtualWorldConfigure)configure;
+        monsterControls.TryGetValue(target.actorId, out var control);
+        bool canBlock = target == actor ? party.canBlock : control != null && control.candidate.canBlock;
         var previousMp = target.TryGetProperty((int)UnitProperty.Mp, out var mp) ? mp.finalValue : f64.Zero;
         int id = skill.skill.skillId;
         if (skill.skillType != 2 && caster.campId != target.campId)
@@ -49,6 +50,16 @@ public abstract partial class PartyVirtualWorld
         var talent = PrepareHit(caster, target, id, skill.skillType == 2);
         var result = BattleDamage.Apply(caster, target, skill.damageRate / f64.FromInt(portions),
             effects.Evaluate(target, caster, skill.value), skill.skillType == 2, canBlock, damageRandom, talent);
+
+        // Only a living hostile recipient recoils. Further hits still resolve without restarting the lock.
+        if (!result.dead && skill.skillType != 2 && caster.campId != target.campId
+            && target is not BuildingActor
+            && (result.flags & (BattleDamageFlags.NoHit | BattleDamageFlags.Dodge)) == 0)
+        {
+            var hit = target == actor ? party.hitTimeline : control?.candidate.hitTimeline;
+            if (target.PlayHit(hit))
+                EmitCommand(RenderCommand.CreateReaction(target.actorId, hit.duration));
+        }
 
         if (shield > Stat(target, UnitProperty.Shield))
             ConsumeBarriers(target, shield - Stat(target, UnitProperty.Shield));
@@ -68,6 +79,7 @@ public abstract partial class PartyVirtualWorld
                 monsterControls[target.actorId].AddHatred(caster, -result.hpChange * f64.Ratio(threat, 100));
         }
 
+        PublishImpact(caster, target, result.hpChange, result.flags);
         damageResolved?.Invoke(caster.actorId, target.actorId, result);
         if (skill.skillType != 2)
             AfterStrike(caster, target, id, executionId == 0 ? -currentTick : executionId, result);

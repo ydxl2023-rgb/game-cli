@@ -13,6 +13,9 @@ public sealed partial class DataBaseService : IDisposable
     /// </summary>
     private ISqlDatabase database;
 
+    /// <summary>Stable seed shared with the client through login.</summary>
+    private long profileCreated;
+
     /// <summary>Configured recruitment and output for this session.</summary>
     private (int id, TaskParameters job) lumber;
 
@@ -69,13 +72,13 @@ public sealed partial class DataBaseService : IDisposable
         if (serverId <= 0)
             throw new ArgumentOutOfRangeException(nameof(serverId));
 
-        EnsureStorage(createMaster);
         lumber = TaskParameters.Worker("LumberMill");
         hearth = CampfireRules.Load();
         var roles = TaskParameters.Bindings();
         clinicSupply = TaskParameters.Definition(roles["ClinicSupply"]);
         mealSupply = TaskParameters.Definition(roles["HeroMeals"]);
         statistics = new DirectorStatistics(hearth);
+        EnsureStorage(createMaster);
 
         var normalized = identity.ToString("N");
 
@@ -100,6 +103,9 @@ public sealed partial class DataBaseService : IDisposable
                 session.Execute("UPDATE local_account SET login_at=?,server_id=? WHERE pid=1", now, serverId);
             }
 
+            profileCreated = created;
+            var clock = session.Query("SELECT elapsed_raw FROM world_clock ORDER BY world_id LIMIT 1").FirstOrDefault();
+            statistics.SetShift(clock?.GetInt64("elapsed_raw") ?? 0);
             if ((long)session.Scalar("SELECT count(*) FROM master_player") == 0)
                 InsertMaster(session, createMaster());
 
@@ -195,7 +201,22 @@ public sealed partial class DataBaseService : IDisposable
             var rewards = SettleKills(session, checkpoint);
             var clinic = SellMedicine(session, checkpoint);
             var food = ServeMeals(session, checkpoint, out var diners);
+            bool served = food != null && RecordMeal(session, diners);
+            TaskResource mealIncome = null;
+            if (food != null)
+            {
+                int currency = mealSupply.currencyId;
+                mealIncome = new TaskResource
+                {
+                    id = currency,
+                    number = AddResource(session, currency, (long)mealSupply.mealFee * diners.Count)
+                };
+            }
+
             var schedule = DispatchTasks(session, checkpoint);
+            if (served && schedule == null)
+                schedule = ReadTasks(session);
+
             session.Execute("DELETE FROM world_recovery WHERE world_id=?", checkpoint.worldId);
             foreach (var care in checkpoint.recoveries)
             {
@@ -235,6 +256,7 @@ public sealed partial class DataBaseService : IDisposable
                 checkpoint = checkpoint,
                 clinic = clinic,
                 food = food,
+                mealIncome = mealIncome,
                 diners = diners,
                 scheduledTasks = schedule,
                 balance = balance,
@@ -561,8 +583,11 @@ public sealed partial class DataBaseService : IDisposable
         bool herb = config.Condition == "GatherHerb";
         if (herb)
         {
-            targetX = parameters.pickupX;
-            targetZ = parameters.pickupZ;
+            parameters.PreparePickups(profileCreated, request.taskId);
+            var point = parameters.NearestPickup(Oathx.Battle.Maths.f64.FromRaw(request.xRaw).Float,
+                Oathx.Battle.Maths.f64.FromRaw(request.zRaw).Float);
+            targetX = point.x;
+            targetZ = point.z;
         }
 
         var x = Oathx.Battle.Maths.f64.FromRaw(request.xRaw) - Oathx.Battle.Maths.f64.FromFloat(targetX);
@@ -826,7 +851,7 @@ public sealed partial class DataBaseService : IDisposable
     }
 
     /// <summary>Supply old saves that accepted a letter before its consumable was added.</summary>
-    private static void SupplyPendingItems(ISqlSession session)
+    private void SupplyPendingItems(ISqlSession session)
     {
         var tasks = ReadTasks(session).Where(value => Config.Excel.taskConfig.ContainsKey(value.taskId)).ToArray();
 
@@ -907,7 +932,7 @@ public sealed partial class DataBaseService : IDisposable
     /// <param name="session">Trade transaction.</param>
     /// <param name="request">Order identity.</param>
     /// <returns>Updated player state and facility notification.</returns>
-    private static TaskResponse ReadOrderResponse(ISqlSession session, ReqTaskInteract request)
+    private TaskResponse ReadOrderResponse(ISqlSession session, ReqTaskInteract request)
     {
         var response = ReadTaskResponse(session);
         response.operation = request.operation;
@@ -1081,14 +1106,34 @@ public sealed partial class DataBaseService : IDisposable
     /// <summary>Read detached task progress.</summary>
     /// <param name="session">Current transaction.</param>
     /// <returns>Stored task records.</returns>
-    private static System.Collections.Generic.List<TaskData> ReadTasks(ISqlSession session)
+    private System.Collections.Generic.List<TaskData> ReadTasks(ISqlSession session)
     {
-        return session.Query("SELECT * FROM master_tasks ORDER BY task_id").Select(row => new TaskData
+        var tasks = session.Query("SELECT * FROM master_tasks ORDER BY task_id").Select(row => new TaskData
         {
             taskId = Int(row, "task_id"),
             progress = row.GetInt64("progress"),
             claimed = row.GetInt64("claimed") != 0
         }).ToList();
+
+        if (statistics.night)
+        {
+            foreach (var task in tasks)
+            {
+                if (task.claimed || !Config.Excel.taskConfig.TryGetValue(task.taskId, out var config)
+                    || task.progress >= config.Target)
+                    continue;
+
+                var step = TaskParameters.Definition(task.taskId);
+                if (!step.requiresNpc || !Config.Excel.facilityConfig.TryGetValue(step.facilityId, out var facility)
+                    || facility.NpcCharacterId == 0 || DirectorSystem.WorksAtNight(facility))
+                    continue;
+
+                task.waitingForNpc = config.Condition != "CollectMail"
+                    || (long)session.Scalar("SELECT count(*) FROM village_mail WHERE id=?", step.letterId) == 0;
+            }
+        }
+
+        return tasks;
     }
 
     /// <summary>Resolve the first unclaimed configured task.</summary>
@@ -1137,7 +1182,7 @@ public sealed partial class DataBaseService : IDisposable
     /// <param name="session">Active transaction.</param>
     /// <param name="recruitTaskId">Recruitment receipt to refresh, or zero for ordinary tasks.</param>
     /// <returns>Detached task and resource snapshot.</returns>
-    private static TaskResponse ReadTaskResponse(ISqlSession session, int recruitTaskId = 0)
+    private TaskResponse ReadTaskResponse(ISqlSession session, int recruitTaskId = 0)
     {
         var response = new TaskResponse
         {
@@ -1480,7 +1525,7 @@ public sealed partial class DataBaseService : IDisposable
     /// </summary>
     /// <param name="session">Consistent read transaction.</param>
     /// <returns>Detached player, roster, resource and chapter data.</returns>
-    private static MasterData Read(ISqlSession session)
+    private MasterData Read(ISqlSession session)
     {
         var row = session.Query("SELECT * FROM master_player WHERE pid=1")[0];
 

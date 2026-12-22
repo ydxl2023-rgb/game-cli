@@ -171,6 +171,8 @@ public static class WorldEventConfiguration
         BattleEffectConfiguration.BindProjectiles(stages.frameEffects, catalog.projectiles);
         BattleEffectConfiguration.BindProjectiles(stages.effects, catalog.projectiles);
 
+        var price = SkillPrice(attributes.Cost);
+
         return new WorldSkillConfigure
         {
             skill = new ActorSkill
@@ -198,7 +200,9 @@ public static class WorldEventConfiguration
             skillType = definition.Type,
             effects = stages,
             damageRate = ToFixed(attributes.DamageRate),
-            manaRate = ManaRate(attributes.Cost),
+            manaRate = price.rate,
+            pool = price.pool,
+            cost = price.cost,
             passives = Newtonsoft.Json.Linq.JArray.Parse(
                 string.IsNullOrEmpty(attributes.Passives) ? "[]" : attributes.Passives),
             value = BattleEffectConfiguration.Formula(
@@ -226,14 +230,23 @@ public static class WorldEventConfiguration
     {
         int characterId = unit.configurationId;
         var ai = GetAI(characterId);
+        var character = Config.Excel.characterConfig[characterId];
 
         return new WorldSpawnCandidate
         {
             characterId = characterId,
+            power = character.ProfessionType switch
+            {
+                1 => BattlePower.Rage,
+                4 => BattlePower.Energy,
+                _ => BattlePower.Mana
+            },
+            boss = character.Healthbar?.EndsWith("/BossHealthBar", System.StringComparison.OrdinalIgnoreCase) == true,
             equipDuration = ToFixed(shape.equipDuration),
             weaponCondition = ResolveWeaponCondition(BuildAvatar(characterId).overrideController),
             canBlock = Config.Excel.characterConfig[characterId].Equips
                 .Any(id => Config.Excel.itemConfig[id].PartSubType == UnitEquipmentParts.shield),
+            hitTimeline = shape.hitTimeline,
             skills = BuildSkills(unit, shape),
             thinkTime = ToFixed(ai.ThinkTime[0]),
             detectionRadius = ToFixed(ai.DetectionRadius),
@@ -300,22 +313,26 @@ public static class WorldEventConfiguration
     /// <summary>Quantize configuration numbers at the application boundary.</summary>
     /// <param name="value">Authored number.</param>
     /// <returns>Deterministic fixed-point number.</returns>
-    private static f64 ManaRate(string cost)
+    private static (BattlePower pool, f64 cost, f64 rate) SkillPrice(string cost)
     {
         if (string.IsNullOrEmpty(cost))
-            return f64.Zero;
+            return default;
 
         foreach (var entry in Newtonsoft.Json.Linq.JArray.Parse(cost))
         {
-            if ((string)entry[0] == "Attr" && (int)entry[1] == (int)UnitProperty.Mp)
-            {
-                var formula = (string)entry[2];
-                if (formula.StartsWith("return <MAXMP> * ", System.StringComparison.Ordinal))
-                    return ExpressionFixed.Parse(formula.Substring(formula.IndexOf('*') + 1).Trim());
-            }
+            if ((string)entry[0] != "Attr")
+                continue;
+
+            var pool = (BattlePower)(int)entry[1];
+            var formula = (string)entry[2];
+            if (pool == BattlePower.Mana && formula.StartsWith("return <MAXMP> * ", System.StringComparison.Ordinal))
+                return (pool, f64.Zero, ExpressionFixed.Parse(formula.Substring(formula.IndexOf('*') + 1).Trim()));
+
+            if (pool == BattlePower.Rage || pool == BattlePower.Energy)
+                return (pool, ExpressionFixed.Parse(formula.Substring("return ".Length)), f64.Zero);
         }
 
-        return f64.Zero;
+        return default;
     }
 
     private static f64 ToFixed(double value)

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Oathx.Avatar;
+using Oathx.Battle.Maths;
 using UnityEngine;
 
 namespace Oathx.Battle.Render
@@ -144,6 +145,16 @@ namespace Oathx.Battle.Render
         /// <summary>Execution currently controlling animation speed.</summary>
         private long animationExecution;
 
+        /// <summary>Length of the active weapon or monster override for the Hit state.</summary>
+        private float hitLength;
+
+        /// <summary>Original clip markers converted before Unity callbacks are stripped.</summary>
+        public SkillTimeline hitTimeline
+        { get; private set; }
+
+        /// <summary>Presentation only. Skill eligibility belongs to the simulation.</summary>
+        private float reactionRemaining;
+
         /// <summary>Shared original death material, never mutated by an instance.</summary>
         private Material dissolveTemplate;
 
@@ -270,6 +281,12 @@ namespace Oathx.Battle.Render
                 if (source.name == ActorAnimationNames.equipChange)
                     equipDuration = source.length;
 
+                if (overrides[i].Key.name == "Hit")
+                {
+                    hitLength = source.length;
+                    hitTimeline = ReadHitTimeline(source);
+                }
+
                 var clip = UnityEngine.Object.Instantiate(source);
                 clip.events = Array.Empty<AnimationEvent>();
                 skillClips.Add(clip);
@@ -300,9 +317,35 @@ namespace Oathx.Battle.Render
             footShadow.rotation = Quaternion.identity;
         }
 
+        /// <summary>Scale imported event positions with the motion, independently of the render frame rate.</summary>
+        private static SkillTimeline ReadHitTimeline(AnimationClip clip)
+        {
+            var duration = f64.Ratio(24, 100);
+            var events = new List<SkillFrameEvent>();
+            foreach (var marker in clip.events)
+            {
+                if (marker.functionName != nameof(SkillEventKind.AttackWindow))
+                    continue;
+
+                int position = Mathf.RoundToInt(Mathf.Clamp01(marker.time / clip.length) * 10000);
+                events.Add(SkillFrameEvent.AttackWindow(duration * f64.Ratio(position, 10000), marker.intParameter != 0));
+            }
+
+            return new SkillTimeline(duration, events);
+        }
+
+        /// <summary>Heroes and monsters use different clips bound to the same animator state.</summary>
+        public void PlayReaction(float duration)
+        {
+            reactionRemaining = duration;
+            animator.speed = hitLength > 0f ? hitLength / duration : 1f;
+            animator.Play("Hit", 0, 0f);
+        }
+
         /// <summary>Enter the original death state after logical skill cleanup.</summary>
         public virtual void PlayDeath()
         {
+            reactionRemaining = 0f;
             previous = current;
             model.SetActive(true);
             SetLocomotion(0f);
@@ -326,6 +369,7 @@ namespace Oathx.Battle.Render
         public void PlaySkill(long executionId, string state, float speed)
         {
             executionPresentations.Add(executionId, skillPresentations.Single(value => value.animation == state));
+            reactionRemaining = 0f;
             animationExecution = executionId;
             animator.speed = speed;
             Play(state);
@@ -489,6 +533,13 @@ namespace Oathx.Battle.Render
         /// <param name="interpolation">Fixed-step remainder fraction.</param>
         public void Update(float deltaTime, float interpolation)
         {
+            if (reactionRemaining > 0f)
+            {
+                reactionRemaining -= deltaTime;
+                if (reactionRemaining <= 0f)
+                    animator.speed = 1f;
+            }
+
             dissolve?.Update(deltaTime);
             if (shadowProperties != null)
             {
@@ -554,7 +605,7 @@ namespace Oathx.Battle.Render
         {
             if (animator)
             {
-                if (backpack && animationExecution == 0)
+                if (backpack && animationExecution == 0 && reactionRemaining <= 0f)
                     animator.speed = walk && speed > 0f ? speed / walkContactSpeed : 1f;
 
                 // The legacy controller uses speed as a Run transition condition.
@@ -741,6 +792,7 @@ namespace Oathx.Battle.Render
         /// <param name="armed">Whether the actor holds a drawn weapon.</param>
         private void ResetAnimator(bool armed)
         {
+            reactionRemaining = 0f;
             model.SetActive(true);
             animator.enabled = true;
             animator.Rebind();

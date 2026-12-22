@@ -277,6 +277,7 @@ public abstract partial class PartyVirtualWorld
 
         var next = f64.Clamp(hp + change, f64.Zero, max);
         unit.SetPropertyBaseValue((int)UnitProperty.Hp, next);
+        PublishImpact(caster, unit, next - hp);
         EmitCommand(RenderCommand.CreateHealth(unit.actorId, next, max));
         if (next == f64.Zero)
         {
@@ -604,6 +605,10 @@ public abstract partial class PartyVirtualWorld
 
     private void UpdateTraining(f64 step)
     {
+        UpdatePower(actor, step);
+        foreach (int id in defenders.Values)
+            UpdatePower(FindActor(id), step);
+
         if (currentTick % 6 == 0)
         {
             var time = step * f64.FromInt(6);
@@ -1452,6 +1457,9 @@ public abstract partial class PartyVirtualWorld
 
         int id = execution.skillId;
         var definition = GetCombatSkill(owner, id);
+        if (definition.cost > f64.Zero)
+            ChangePower(owner, definition.pool, -definition.cost);
+
         if (!training.TryGetValue(owner.actorId, out var t))
         {
             if (definition.manaRate > f64.Zero)

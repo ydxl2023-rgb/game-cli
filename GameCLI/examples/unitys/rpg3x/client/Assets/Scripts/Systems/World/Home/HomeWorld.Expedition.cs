@@ -41,6 +41,7 @@ public sealed partial class HomeWorld
             properties = Enum.GetValues(typeof(UnitProperty)).Cast<UnitProperty>()
                 .ToDictionary(value => (int)value, value => ToFixed(hero.GetPropertyValue(value))),
             buffs = BattleEffectConfiguration.BuildBuffs(),
+            hitTimeline = presentation.hitTimeline,
             skillTimelines = presentation.skillPresentations.ToDictionary(
                 authored => authored.animation,
                 authored => new SkillTimeline(ToFixed(authored.duration), authored.events.Select(

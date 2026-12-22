@@ -415,6 +415,18 @@ public sealed class MasterEntity : XEntity
         return TaskParameters.GetReserve(tasks.Capture(), resourceId);
     }
 
+    /// <summary>Find the active recipe even after the player leaves the kitchen.</summary>
+    public int GetProductionRecipe(int facilityId)
+    {
+        foreach (var order in production)
+        {
+            if (order.facilityId == facilityId && order.finishAt > DateTimeOffset.UtcNow.ToUnixTimeMilliseconds())
+                return order.taskId;
+        }
+
+        return 0;
+    }
+
     /// <summary>Count orders at one facility.</summary>
     /// <param name="facilityId">Configured facility.</param>
     /// <returns>Pending orders including the active one.</returns>

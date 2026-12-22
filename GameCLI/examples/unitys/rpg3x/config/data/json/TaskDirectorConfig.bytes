@@ -204,7 +204,7 @@
       "NumID": 22,
       "TaskId": 65010,
       "Priority": 5,
-      "Condition": "idle && HasCompleted(59018) && enemies == 0 && lastDefense != 65010 && hour >= 6 && hour < 18",
+      "Condition": "idle && enemies == 0 && lastDefense != 65010 && ((HasCompleted(59018) && hour >= 6 && hour < 18) || (waitingForNpc && !chiefFallen && deadHeroes == 0))",
       "Mode": "Patrol",
       "CooldownMinutes": 240,
       "DailyLimit": 2,
@@ -215,7 +215,7 @@
       "NumID": 23,
       "TaskId": 65011,
       "Priority": 5,
-      "Condition": "idle && HasCompleted(59018) && enemies == 0 && lastDefense != 65011 && hour >= 6 && hour < 18",
+      "Condition": "idle && enemies == 0 && lastDefense != 65011 && ((HasCompleted(59018) && hour >= 6 && hour < 18) || (waitingForNpc && !chiefFallen && deadHeroes == 0))",
       "Mode": "Patrol",
       "CooldownMinutes": 240,
       "DailyLimit": 2,
@@ -384,6 +384,17 @@
       "Mode": "Restock",
       "CooldownMinutes": 60,
       "DailyLimit": 0,
+      "Interrupt": 1
+    },
+    "40": {
+      "ID": 40,
+      "NumID": 40,
+      "TaskId": 59050,
+      "Priority": 49,
+      "Condition": "idle && day == 1 && hour >= 6 && hour < 16 && HasCompleted(59032) && !HasCompleted(59021) && enemies == 0 && deadHeroes == 0 && lastDefense != 59050",
+      "Mode": "Patrol",
+      "CooldownMinutes": 0,
+      "DailyLimit": 1,
       "Interrupt": 1
     }
   }

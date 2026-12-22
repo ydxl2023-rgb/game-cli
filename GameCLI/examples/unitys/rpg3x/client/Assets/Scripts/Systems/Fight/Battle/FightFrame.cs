@@ -97,7 +97,47 @@ namespace Oathx.Battle
         Health,
 
         /// <summary>Restore an existing fallen actor before its new pose is applied.</summary>
-        Revive
+        Revive,
+
+        /// <summary>Changed overhead gauges.</summary>
+        Vitals,
+
+        /// <summary>One resolved hit or heal.</summary>
+        CombatText,
+
+        /// <summary>Play the struck unit's own reaction independently of the attacker's effects.</summary>
+        Reaction
+    }
+
+    /// <summary>Resource properties for a combatant. Mana retains its original property key.</summary>
+    public enum BattlePower
+    {
+        None,
+        Mana = 52,
+        Rage = 547,
+        Energy = 548
+    }
+
+    /// <summary>Per-mille gauges or a signed health change. No actor references cross threads.</summary>
+    public struct CombatReadout
+    {
+        public BattlePower power;
+        public BattleDamageFlags flags;
+        public int amount;
+        public ushort life;
+        public ushort shield;
+        public ushort resource;
+        public ushort experience;
+        public bool boss;
+        public bool visible;
+
+        /// <summary>Ignore changes too small to display.</summary>
+        public bool Matches(CombatReadout other)
+        {
+            return life == other.life && shield == other.shield && power == other.power
+                && resource == other.resource && experience == other.experience
+                && boss == other.boss && visible == other.visible;
+        }
     }
 
     /// <summary>
@@ -123,6 +163,16 @@ namespace Oathx.Battle
 
         /// <summary>Current health.</summary>
         public f64 health { get; }
+
+        /// <summary>Optional overhead presentation sample.</summary>
+        public CombatReadout readout { get; }
+
+        /// <summary>Copy the latest gauge values or a single hit into the frame.</summary>
+        public RenderCommand(RenderOp operation, int id, CombatReadout sample)
+            : this(operation, id, default, default, 0)
+        {
+            readout = sample;
+        }
 
         /// <summary>Maximum health.</summary>
         public f64 maxHealth { get; }
@@ -203,6 +253,7 @@ namespace Oathx.Battle
         {
             op = operation;
             actorId = targetActorId;
+            readout = default;
             actorType = type;
             sourceActorId = 0;
             health = default;
@@ -246,6 +297,7 @@ namespace Oathx.Battle
         {
             op = operation;
             actorId = id;
+            readout = default;
             actorType = 0;
             sourceActorId = source;
             health = currentHealth;
@@ -375,6 +427,12 @@ namespace Oathx.Battle
         public static RenderCommand CreateLocomotion(int id, f64 speed, bool walk = false)
         {
             return new RenderCommand(RenderOp.Locomotion, id, default, default, speed, null, walk: walk);
+        }
+
+        /// <summary>Fit the authored reaction clip to the authoritative recovery interval.</summary>
+        public static RenderCommand CreateReaction(int actorId, f64 duration)
+        {
+            return new RenderCommand(RenderOp.Reaction, actorId, default, default, duration, null);
         }
 
         /// <summary>

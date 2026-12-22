@@ -44,8 +44,40 @@ public sealed partial class DataBaseService
         return new TaskResource { id = id, number = stock - diners.Count };
     }
 
+    /// <summary>Only the specified hero buying the specified product can complete a directed sale.</summary>
+    private bool RecordMeal(ISqlSession session, List<int> diners)
+    {
+        var tasks = ReadTasks(session);
+        int id = CurrentTask(tasks);
+        if (id == 0 || Config.Excel.taskConfig[id].Condition != "ServeCustomers")
+            return false;
+
+        var order = TaskParameters.Definition(id);
+        if (order.senderRecruitId == 0 || order.facilityId != mealSupply.facilityId
+            || order.materialId != mealSupply.materialId)
+            return false;
+
+        int buyer = (int)(long)session.Scalar("SELECT COALESCE(MAX(id),0) FROM server_hero WHERE recruit_task_id=?",
+            order.senderRecruitId);
+        if (!diners.Contains(buyer))
+            return false;
+
+        return AdvanceSale(session, tasks.First(task => task.taskId == id));
+    }
+
+    /// <summary>Count one settled transaction and commit the configured reward.</summary>
+    private static bool AdvanceSale(ISqlSession session, TaskData sale)
+    {
+        var config = Config.Excel.taskConfig[sale.taskId];
+        session.Execute("UPDATE master_tasks SET progress=progress+1 WHERE task_id=?", sale.taskId);
+        if (sale.progress + 1 >= config.Target && config.AutoReceive != 0)
+            ReceiveTaskReward(session, sale.taskId);
+
+        return true;
+    }
+
     /// <summary>Credit only settled purchases, including the original wood route.</summary>
-    private static void RecordSale(ISqlSession session, System.Collections.Generic.List<TaskData> tasks,
+    private void RecordSale(ISqlSession session, System.Collections.Generic.List<TaskData> tasks,
         VillageMailResponse result, ref long gold)
     {
         bool changed = false;
@@ -56,21 +88,17 @@ public sealed partial class DataBaseService
                 continue;
 
             var terms = TaskParameters.Definition(sale.taskId);
-            if (terms.facilityId != 0 && terms.facilityId != result.paidShop)
+            if (terms.senderRecruitId != 0 || terms.facilityId != 0 && terms.facilityId != result.paidShop)
                 continue;
 
-            session.Execute("UPDATE master_tasks SET progress=progress+1 WHERE task_id=?", sale.taskId);
-            if (sale.progress + 1 >= config.Target && config.AutoReceive != 0)
-            {
-                ReceiveTaskReward(session, sale.taskId);
-                gold = (long)session.Scalar("SELECT number FROM master_resources WHERE prop_id=70001");
-            }
-
-            changed = true;
+            changed |= AdvanceSale(session, sale);
         }
 
         if (changed)
+        {
+            gold = (long)session.Scalar("SELECT number FROM master_resources WHERE prop_id=70001");
             result.payment = ReadTaskResponse(session);
+        }
     }
 
     private static void ServeShops(ISqlSession session, ReqVillageMail request, VillageMailResponse result,

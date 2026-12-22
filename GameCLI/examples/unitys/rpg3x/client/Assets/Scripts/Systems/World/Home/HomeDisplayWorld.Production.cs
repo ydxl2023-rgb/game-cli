@@ -14,6 +14,13 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Container for the visit controls.</summary>
     private GameObject visit;
 
+    /// <summary>Only a standing kitchen can emit cooking smoke.</summary>
+    internal void SetCooking(int facilityId, bool active)
+    {
+        if (facilityRepairs.TryGetValue(facilityId, out var repair))
+            repair.SetCooking(active && !buildingRepairs.ContainsKey(Config.Excel.facilityConfig[facilityId].BuildingId));
+    }
+
     /// <summary>Build one action per unlocked recipe.</summary>
     /// <param name="facility">Selected service.</param>
     /// <param name="recipes">Recipe task identifiers.</param>

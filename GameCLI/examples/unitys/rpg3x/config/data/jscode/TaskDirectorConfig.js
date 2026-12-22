@@ -23,8 +23,8 @@ propTaskDirectorConfig = {
 	[19]:{ID:19,NumID:19,TaskId:65004,Priority:105,Condition:"season == 4 && finalDay && hour >= 18",Mode:"Repeat",CooldownMinutes:1440,DailyLimit:1,Interrupt:1},
 	[20]:{ID:20,NumID:20,TaskId:65001,Priority:105,Condition:"season == 1 && finalDay && hour >= 18",Mode:"Repeat",CooldownMinutes:1440,DailyLimit:1,Interrupt:1},
 	[21]:{ID:21,NumID:21,TaskId:65002,Priority:105,Condition:"season == 2 && finalDay && hour >= 18",Mode:"Repeat",CooldownMinutes:1440,DailyLimit:1,Interrupt:1},
-	[22]:{ID:22,NumID:22,TaskId:65010,Priority:5,Condition:"idle && HasCompleted(59018) && enemies == 0 && lastDefense != 65010 && hour >= 6 && hour < 18",Mode:"Patrol",CooldownMinutes:240,DailyLimit:2,Interrupt:1},
-	[23]:{ID:23,NumID:23,TaskId:65011,Priority:5,Condition:"idle && HasCompleted(59018) && enemies == 0 && lastDefense != 65011 && hour >= 6 && hour < 18",Mode:"Patrol",CooldownMinutes:240,DailyLimit:2,Interrupt:1},
+	[22]:{ID:22,NumID:22,TaskId:65010,Priority:5,Condition:"idle && enemies == 0 && lastDefense != 65010 && ((HasCompleted(59018) && hour >= 6 && hour < 18) || (waitingForNpc && !chiefFallen && deadHeroes == 0))",Mode:"Patrol",CooldownMinutes:240,DailyLimit:2,Interrupt:1},
+	[23]:{ID:23,NumID:23,TaskId:65011,Priority:5,Condition:"idle && enemies == 0 && lastDefense != 65011 && ((HasCompleted(59018) && hour >= 6 && hour < 18) || (waitingForNpc && !chiefFallen && deadHeroes == 0))",Mode:"Patrol",CooldownMinutes:240,DailyLimit:2,Interrupt:1},
 	[24]:{ID:24,NumID:24,TaskId:65100,Priority:12,Condition:"HasCompleted(59016) && IsFacilityUnlocked(3) && Stock(78101) == 0 && !busy && hour >= 6 && hour < 18",Mode:"Restock",CooldownMinutes:1440,DailyLimit:1,Interrupt:1},
 	[25]:{ID:25,NumID:25,TaskId:65102,Priority:12,Condition:"HasCompleted(64007) && IsFacilityUnlocked(5) && Stock(78102) == 0 && !busy && hour >= 6 && hour < 18",Mode:"Restock",CooldownMinutes:1440,DailyLimit:1,Interrupt:1},
 	[26]:{ID:26,NumID:26,TaskId:65104,Priority:12,Condition:"HasCompleted(64011) && IsFacilityUnlocked(8) && Stock(78103) == 0 && !busy && hour >= 6 && hour < 18",Mode:"Restock",CooldownMinutes:1440,DailyLimit:1,Interrupt:1},
@@ -39,6 +39,7 @@ propTaskDirectorConfig = {
 	[36]:{ID:36,NumID:36,TaskId:59042,Priority:105,Condition:"clinicPatients > 0 && deadHeroes == 0",Mode:"While",CooldownMinutes:0,DailyLimit:0,Interrupt:1},
 	[37]:{ID:37,NumID:37,TaskId:59021,Priority:50,Condition:"day > 1 || hour >= 16 || hour < 6",Mode:"Day",CooldownMinutes:0,DailyLimit:1,Interrupt:1},
 	[38]:{ID:38,NumID:38,TaskId:59025,Priority:10,Condition:"day == 1 && hour >= 6 && hour < 16 && !HasCompleted(59021)",Mode:"While",CooldownMinutes:0,DailyLimit:0,Interrupt:1},
-	[39]:{ID:39,NumID:39,TaskId:65110,Priority:32,Condition:"mealVisits > 0 && Stock(materialId) <= reservedStock && IsFacilityUnlocked(1) && IsFacilityUnlocked(3) && !busy && enemies == 0",Mode:"Restock",CooldownMinutes:60,DailyLimit:0,Interrupt:1}
+	[39]:{ID:39,NumID:39,TaskId:65110,Priority:32,Condition:"mealVisits > 0 && Stock(materialId) <= reservedStock && IsFacilityUnlocked(1) && IsFacilityUnlocked(3) && !busy && enemies == 0",Mode:"Restock",CooldownMinutes:60,DailyLimit:0,Interrupt:1},
+	[40]:{ID:40,NumID:40,TaskId:59050,Priority:49,Condition:"idle && day == 1 && hour >= 6 && hour < 16 && HasCompleted(59032) && !HasCompleted(59021) && enemies == 0 && deadHeroes == 0 && lastDefense != 59050",Mode:"Patrol",CooldownMinutes:0,DailyLimit:1,Interrupt:1}
 
 }

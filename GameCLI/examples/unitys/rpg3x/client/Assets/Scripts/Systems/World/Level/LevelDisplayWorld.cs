@@ -34,6 +34,7 @@ public sealed class LevelDisplayWorld : DisplayWorld
         home = source;
         controller = view;
         camera = view.GetComponent<Camera>();
+        combatHud.camera = camera;
     }
 
     protected override void OnStartup()
@@ -107,6 +108,7 @@ public sealed class LevelDisplayWorld : DisplayWorld
         previousPosition = camera.transform.position;
         previousRotation = camera.transform.rotation;
         entered = true;
+        home.combatHud.SetVisible(false);
         controller.enabled = false;
         foreach (var item in controller.gameObject.scene.GetRootGameObjects())
         {
@@ -203,6 +205,7 @@ public sealed class LevelDisplayWorld : DisplayWorld
 
         if (entered)
         {
+            home.combatHud.SetVisible(true);
             camera.transform.SetPositionAndRotation(previousPosition, previousRotation);
             camera.clearFlags = flags;
             camera.backgroundColor = background;

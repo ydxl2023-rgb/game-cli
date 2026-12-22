@@ -34,7 +34,7 @@ public sealed partial class DataBaseService
     }
 
     /// <summary>Accept arrivals only for this visit and pay exactly once after pickup.</summary>
-    private static void Trade(ISqlSession session, ReqVillageMail request, VillageMailResponse result,
+    private void Trade(ISqlSession session, ReqVillageMail request, VillageMailResponse result,
         System.Collections.Generic.Dictionary<int, TaskParameters> stories, TaskParameters market,
         int offer, bool staffed, long spare, ref long gold)
     {

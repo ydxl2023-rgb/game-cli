@@ -621,7 +621,7 @@ public sealed partial class HomeWorld : PlayWorld
 
         var roles = TaskParameters.Bindings();
         var meals = TaskParameters.Definition(roles["HeroMeals"]);
-        mealSpeech = meals.caption;
+        mealOffer = meals;
 
         var configuration = new HomeVirtualWorldConfigure
         {
@@ -685,6 +685,7 @@ public sealed partial class HomeWorld : PlayWorld
                 building.hp = f64.Zero;
         }
 
+        configuration.hitTimeline = presentation.hitTimeline;
         configuration.skillTimelines = presentation.skillPresentations.ToDictionary(
             authored => authored.animation,
             authored => new SkillTimeline(ToFixed(authored.duration), authored.events.Select(
@@ -881,6 +882,9 @@ public sealed partial class HomeWorld : PlayWorld
     /// <summary>Commit model, controller, timing and camera after old skill commands are consumed.</summary>
     private void OnWeaponFrame()
     {
+        if (!logic.actor.attackWindowOpen)
+            return;
+
         if (logic.actor.currentSkillExecution != null)
         {
             if (requestedWeaponIndex != 0)
@@ -890,7 +894,7 @@ public sealed partial class HomeWorld : PlayWorld
         }
 
         presentation.ReplaceAppearance(loadedWeapon);
-        logic.SetSkillTimelines(presentation.skillPresentations.ToDictionary(
+        logic.SetSkillTimelines(presentation.hitTimeline, presentation.skillPresentations.ToDictionary(
             authored => authored.animation,
             authored => new SkillTimeline(ToFixed(authored.duration), authored.events.Select(
                 value => new SkillFrameEvent(ToFixed(value.time), value.kind, value.dataId, value.checkType)))));

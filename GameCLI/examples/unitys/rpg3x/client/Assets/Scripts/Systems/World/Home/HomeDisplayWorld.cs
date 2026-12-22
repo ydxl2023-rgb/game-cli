@@ -161,6 +161,10 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     /// </summary>
     private Action<UIJoystick, HomeCamera, Transform> bindControls;
 
+    /// <summary>Detached window events for the equipped player model.</summary>
+    public SkillTimeline hitTimeline
+    { get; private set; }
+
     /// <summary>Authored timing detached from the loaded presentation resources.</summary>
     public IReadOnlyList<SkillPresentationDefinition> skillPresentations
     { get; private set; }
@@ -520,6 +524,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     public void ReplaceAppearance(ActorShape shape)
     {
         ReplaceShape(actorId, shape);
+        hitTimeline = shape.hitTimeline;
         skillPresentations = shape.skillPresentations;
         battlePresentation = shape.battlePresentation;
     }
@@ -566,6 +571,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
                 return false;
 
             AddShape(actorId, shape);
+            hitTimeline = shape.hitTimeline;
             battlePresentation = shape.battlePresentation;
             InstallBattlePresentation(shape.battlePresentation, shape.battleResources);
             skillPresentations = shape.skillPresentations;

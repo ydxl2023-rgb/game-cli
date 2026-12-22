@@ -58,12 +58,6 @@ public sealed class MasterSystem : RuntimeSystem
 
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         master.homeWorld = response.checkpoint;
-        if (response.food != null)
-        {
-            master.ApplyBalance(response.food);
-            foreach (int id in response.diners)
-                XPluginUtility.FireEvent(new HomeMealServed { heroId = id });
-        }
 
         if (response.scheduledTasks != null)
         {
@@ -104,10 +98,20 @@ public sealed class MasterSystem : RuntimeSystem
             master.ApplyBalance(response.clinic.medicine);
             master.ApplyBalance(response.clinic.income);
             XPluginUtility.FireEvent(new HomeMedicineSold { sale = response.clinic });
-
-            if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var clinicHud))
-                clinicHud.RefreshCurrencies(master);
         }
+
+        if (response.food != null)
+        {
+            master.ApplyBalance(response.food);
+            master.ApplyBalance(response.mealIncome);
+
+            foreach (int id in response.diners)
+                XPluginUtility.FireEvent(new HomeMealServed { heroId = id });
+        }
+
+        if ((response.clinic != null || response.food != null)
+            && UISystem.GetSingleton().TryGetWidget<UIHome>(out var shopHud))
+            shopHud.RefreshCurrencies(master);
 
         if (response.balance != null)
         {
