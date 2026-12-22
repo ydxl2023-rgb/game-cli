@@ -16,18 +16,19 @@ public static class MiniwowChapterProbe
     /// <returns>The actual current three-key checkpoint without changing gameplay data.</returns>
     public static string CapturePreferences()
     {
+        var checkpointData = new MiniwowCheckpoint();
         string villageKey = StorageKey.For<HomeSystem, HomeEntity>(entity => entity.village);
         string taskKey = StorageKey.For<TaskSystem, TaskCollectionEntity>(entity => entity.chapterId);
         string openingKey = StorageKey.For<HomeSystem, HomeEntity>(entity => entity.opening);
         var data = new JObject();
         foreach (string key in new[] { villageKey, taskKey })
         {
-            if (PlayerPrefs.HasKey(key))
-                data[key] = PlayerPrefs.GetString(key);
+            if (checkpointData.HasKey(key))
+                data[key] = checkpointData.GetString(key);
         }
 
-        if (PlayerPrefs.HasKey(openingKey))
-            data[openingKey] = PlayerPrefs.GetInt(openingKey);
+        if (checkpointData.HasKey(openingKey))
+            data[openingKey] = checkpointData.GetInt(openingKey);
 
         return data.ToString();
     }
@@ -154,5 +155,90 @@ public static class MiniwowChapterProbe
                 }).ToArray() : null
             };
         }).ToArray();
+    }
+}
+
+/// <summary>Stages one probe operation over the isolated SQLite save without touching native preferences.</summary>
+internal sealed class MiniwowCheckpoint
+{
+    /// <summary>Fields changed by this invocation, including explicit removals.</summary>
+    private readonly Dictionary<string, string> changes = new Dictionary<string, string>();
+
+    /// <summary>Requires an isolated session before allowing a probe to access the database.</summary>
+    public MiniwowCheckpoint()
+    {
+        if (!MiniwowStore.isolated)
+            throw new InvalidOperationException("Start an isolated session with MINIWOW_SAVE_DIR.");
+    }
+
+    /// <summary>Reads the pending field or the current durable state.</summary>
+    /// <param name="key">Logical legacy key.</param>
+    /// <returns>The field text, or null for a missing field.</returns>
+    private string Read(string key)
+    {
+        return changes.TryGetValue(key, out string value) ? value : MiniwowStore.Export(key);
+    }
+
+    /// <summary>Checks whether a field exists.</summary>
+    /// <param name="key">Logical key.</param>
+    /// <returns>True when the field exists.</returns>
+    public bool HasKey(string key)
+    {
+        return Read(key) != null;
+    }
+
+    /// <summary>Reads a document for a diagnostic comparison.</summary>
+    /// <param name="key">Document key.</param>
+    /// <returns>The document or the legacy empty default.</returns>
+    public string GetString(string key)
+    {
+        return Read(key) ?? string.Empty;
+    }
+
+    /// <summary>Reads the opening phase.</summary>
+    /// <param name="key">Opening key.</param>
+    /// <returns>The saved phase or the legacy zero default.</returns>
+    public int GetInt(string key)
+    {
+        return int.Parse(Read(key) ?? "0", System.Globalization.CultureInfo.InvariantCulture);
+    }
+
+    /// <summary>Stages one document.</summary>
+    /// <param name="key">Logical key.</param>
+    /// <param name="value">New document text.</param>
+    public void SetString(string key, string value)
+    {
+        changes[key] = value;
+    }
+
+    /// <summary>Stages the opening phase.</summary>
+    /// <param name="key">Opening key.</param>
+    /// <param name="value">New opening phase.</param>
+    public void SetInt(string key, int value)
+    {
+        changes[key] = value.ToString(System.Globalization.CultureInfo.InvariantCulture);
+    }
+
+    /// <summary>Marks a field as missing.</summary>
+    /// <param name="key">Logical key.</param>
+    public void DeleteKey(string key)
+    {
+        changes[key] = null;
+    }
+
+    /// <summary>Submits the whole checkpoint as one isolated restore operation.</summary>
+    public void Save()
+    {
+        string village = StorageKey.For<HomeSystem, HomeEntity>(entity => entity.village);
+        string tasks = StorageKey.For<TaskSystem, TaskCollectionEntity>(entity => entity.chapterId);
+        string opening = StorageKey.For<HomeSystem, HomeEntity>(entity => entity.opening);
+        foreach (string key in changes.Keys)
+        {
+            if (key != village && key != tasks && key != opening)
+                throw new InvalidOperationException("Unknown checkpoint key " + key);
+        }
+
+        MiniwowStore.Replace(Read(village), Read(tasks), Read(opening));
+        changes.Clear();
     }
 }

@@ -147,9 +147,8 @@ public sealed class BattleEntryEntity : XEntity
         if (village.HasPaidRandomAssembly())
             return null;
 
-        var saved = village.Snapshot();
-        var deployment = CaptureDeployment(saved, village.heroes);
-        if (BattleDeploymentEntity.Validate(saved, village.heroes, deployment, true)
+        var deployment = village.CaptureDeployment(out _);
+        if (village.ValidateDeployment(deployment, true)
             != BattleDeploymentStatus.Unchanged)
             return null;
 
@@ -171,7 +170,7 @@ public sealed class BattleEntryEntity : XEntity
             blacksmith.CancelPurchases(deployment.slots.Select(slot => slot.ownedHeroId));
 
             var fixedReport = FightResolver.Resolve(selectedId, party, attributes);
-            fixedReport.settlement = BattleSettlementEntity.Capture(selectedId, saved, tasks, explore);
+            fixedReport.settlement = village.CaptureSettlement(selectedId, tasks, explore);
 
             return fixedReport;
         }
@@ -186,10 +185,10 @@ public sealed class BattleEntryEntity : XEntity
         blacksmith.CancelPurchases(deployment.slots.Select(slot => slot.ownedHeroId));
 
         var inputs = new FightRuleSnapshot(selectedId, attributes, randomEvent,
-            Config.Excel.homeSettlementConfig[saved.settlementLevel].Tax);
+            Config.Excel.homeSettlementConfig[village.settlementLevel].Tax);
 
         var randomReport = FightResolver.Resolve(selectedId, party, inputs);
-        randomReport.settlement = BattleSettlementEntity.Capture(selectedId, saved, tasks, explore);
+        randomReport.settlement = village.CaptureSettlement(selectedId, tasks, explore);
 
         return randomReport;
     }

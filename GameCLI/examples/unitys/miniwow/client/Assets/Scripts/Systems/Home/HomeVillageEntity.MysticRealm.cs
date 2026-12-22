@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Config;
-using Newtonsoft.Json;
 
 /// <summary>Owns entry costs, map progression and inventory settlement in the village transaction.</summary>
 public sealed partial class HomeVillageEntity
@@ -22,7 +21,7 @@ public sealed partial class HomeVillageEntity
     /// <returns>Detached realm snapshot including current wallet balances.</returns>
     internal MysticRealmSave ReadMysticRealm(long now)
     {
-        var snapshot = JsonConvert.DeserializeObject<MysticRealmSave>(JsonConvert.SerializeObject(state.mysticRealm));
+        var snapshot = VillageCopy.Copy(state.mysticRealm);
         var config = Excel.mysticRealmGlobalConfig[1];
         RefreshMysticDay(snapshot, now);
         snapshot.tickets = Count(config.TicketId);
@@ -188,7 +187,7 @@ public sealed partial class HomeVillageEntity
             || ManorDay(now) < state.mysticRealm.day)
             return false;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Realm | VillageWrite.Manor | VillageWrite.Daily | VillageWrite.Trial);
         RefreshMysticDay(next.mysticRealm, now);
         if (!apply(next))
             return false;

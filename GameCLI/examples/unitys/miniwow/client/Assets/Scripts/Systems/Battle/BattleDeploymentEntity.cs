@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Newtonsoft.Json;
 
 /// <summary>Result of an immediate deployed-roster transaction.</summary>
 public enum BattleDeploymentStatus
@@ -289,8 +288,7 @@ public sealed class BattleDeploymentEntity
         reordered[target.lane][target.slot] = origin.member;
         var result = FightResolver.Resolve(stageId, reordered, inputs, attemptId);
         result.attemptId = attemptId;
-        result.settlement = JsonConvert.DeserializeObject<FightSettlementContext>(
-            JsonConvert.SerializeObject(settlement));
+        result.settlement = VillageCopy.Copy(settlement);
         party = result.Capture().formation.OrderBy(lane => lane.number)
             .Select(lane => lane.GetMembers()).ToArray();
         remainingActions--;

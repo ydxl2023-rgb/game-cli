@@ -227,7 +227,7 @@ public sealed partial class BattleSystem : RuntimeSystem
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var definition = Config.Excel.battleEntryConfig.Values.First(row => row.Mode == (int)FightMode.Fixed);
-        var result = entry.Check(definition, tasks, home.village.heroes, home.village.CaptureActivity().passedStages);
+        var result = entry.Check(definition, tasks, home.village.heroes, home.village.CapturePassedStages());
         if (result != 0)
         {
             if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var widget))
@@ -240,7 +240,7 @@ public sealed partial class BattleSystem : RuntimeSystem
 
         openingRequest = message;
         var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
-        int areaId = explore.ReadCurrentArea(home.village.CaptureActivity());
+        int areaId = home.village.CurrentArea(explore);
         WidgetSpritePath.Prepare(new[] { Config.Excel.exploreAreaConfig[areaId].MapPath }, OnPrepared);
 
         /// <summary>Keep the village intact until the original area image can bind synchronously.</summary>
@@ -290,10 +290,9 @@ public sealed partial class BattleSystem : RuntimeSystem
         }
 
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        var saved = home.village.CaptureActivity();
-        var passed = saved.passedStages;
+        var passed = home.village.CapturePassedStages();
         var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
-        int areaId = explore.ReadCurrentArea(saved);
+        int areaId = home.village.CurrentArea(explore);
         var fixedStages = Config.Excel.battleEntryConfig.Values.Where(row => row.Mode == (int)FightMode.Fixed
             && row.AreaID == areaId).ToArray();
         var definition = fixedStages.FirstOrDefault(row => !passed.Contains(row.ID)) ?? fixedStages.LastOrDefault();
@@ -343,13 +342,12 @@ public sealed partial class BattleSystem : RuntimeSystem
     {
         var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
         int areaId = widget.DisplayedArea();
-        var saved = home.village.CaptureActivity();
-        var level = explore.ReadLevel(saved, areaId);
+        var level = home.village.ExploreLevel(explore, areaId);
         widget.InvalidateExploreLevel(level.Level,
-            level.RequiredTaskID == 0 || saved.receipts.Contains(level.RequiredTaskID));
+            level.RequiredTaskID == 0 || home.village.HasTaskReceipt(level.RequiredTaskID));
         var horn = Config.Excel.exploreHornSettingConfig[1];
         widget.InvalidateResource(home.village.Count(horn.ItemID), horn.Capacity);
-        var actual = explore.CaptureMapHeroes(saved, DateTime.UtcNow.Ticks);
+        var actual = home.village.CaptureMapHeroes(explore, DateTime.UtcNow.Ticks);
         widget.InvalidateRoster(home.village.heroes, actual, areaId);
     }
 
@@ -371,7 +369,7 @@ public sealed partial class BattleSystem : RuntimeSystem
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         entry.Select(Config.Excel.battleEntryConfig[widget.DisplayedStage()], tasks, home.village.heroes,
-            home.village.CaptureActivity().passedStages);
+            home.village.CapturePassedStages());
         widget.ShowStage(true);
     }
 
@@ -389,7 +387,7 @@ public sealed partial class BattleSystem : RuntimeSystem
             return;
 
         var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
-        if (current.areaId != explore.ReadCurrentArea(home.village.CaptureActivity()))
+        if (current.areaId != home.village.CurrentArea(explore))
             return;
 
         if (explore.ReadRandomEventConsumer(current) != ExploreRandomEventConsumerStatus.Available)
@@ -451,7 +449,7 @@ public sealed partial class BattleSystem : RuntimeSystem
         var current = home.village.ReadRandomEvent(message.eventId);
         var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
         if (current == null || current.IsExpired(DateTime.UtcNow.Ticks) || current.areaId != widget.DisplayedArea()
-            || current.areaId != explore.ReadCurrentArea(home.village.CaptureActivity()))
+            || current.areaId != home.village.CurrentArea(explore))
             return;
 
         OnGather(new ReqBattleEntryGather());
@@ -486,9 +484,10 @@ public sealed partial class BattleSystem : RuntimeSystem
         if (definition.AreaID != widget.DisplayedArea())
             return;
 
-        var result = entry.Select(definition, tasks, home.village.heroes, home.village.CaptureActivity().passedStages);
+        var passed = home.village.CapturePassedStages();
+        var result = entry.Select(definition, tasks, home.village.heroes, passed);
         if (result == BattleEntryStatus.Available)
-            widget.Invalidate(definition, home.village.CaptureActivity().passedStages);
+            widget.Invalidate(definition, passed);
 
         widget.ShowFeedback(UIBattleEntry.TextFor(result));
     }
@@ -521,7 +520,7 @@ public sealed partial class BattleSystem : RuntimeSystem
             return;
         }
         if (definition.AreaID != widget.DisplayedArea()
-            || definition.AreaID != explore.ReadCurrentArea(village.CaptureActivity()))
+            || definition.AreaID != village.CurrentArea(explore))
             return;
         if (definition.Mode == (int)FightMode.Random)
         {
@@ -538,7 +537,7 @@ public sealed partial class BattleSystem : RuntimeSystem
                 return;
             }
         }
-        var reason = entry.Check(definition, tasks, village.heroes, village.CaptureActivity().passedStages);
+        var reason = entry.Check(definition, tasks, village.heroes, village.CapturePassedStages());
         var blacksmith = entities.QueryEntity<BlacksmithEntity>();
         var report = reason == BattleEntryStatus.Available ? entry.Gather(village, blacksmith, tasks, explore) : null;
         if (report == null)
@@ -609,10 +608,12 @@ public sealed partial class BattleSystem : RuntimeSystem
         if (!home || !home.IsInitialized())
             return;
 
-        var saved = home.village.CaptureActivity();
-        ReportSearchProgress(saved);
-        var deployment = BattleDeploymentEntity.Capture(saved, home.village.heroes);
-        if (BattleDeploymentEntity.Validate(saved, home.village.heroes, deployment, false)
+        var passed = home.village.CapturePassedStages();
+        var assemblies = home.village.CaptureAssemblyCounts();
+        var deployment = home.village.CaptureDeployment(out _);
+        var validity = home.village.ValidateDeployment(deployment, false);
+        ReportSearchProgress(home.village);
+        if (validity
             == BattleDeploymentStatus.Unchanged)
         {
             XPluginUtility.FireEvent(new TaskProgressReported {
@@ -620,11 +621,11 @@ public sealed partial class BattleSystem : RuntimeSystem
                 value = deployment.slots.Count
             });
         }
-        foreach (int stageId in saved.passedStages)
+        foreach (int stageId in passed)
             ReportPassed(stageId);
 
-        foreach (var assembly in saved.assemblies)
-            ReportAssembly(assembly.Key, assembly.Value.Count);
+        foreach (var assembly in assemblies)
+            ReportAssembly(assembly.Key, assembly.Value);
 
         XPluginUtility.FireEvent(new TaskProgressReported
         {
@@ -659,7 +660,7 @@ public sealed partial class BattleSystem : RuntimeSystem
 
         runtime.ApplyAssembly(report);
         if (report.mode == FightMode.Fixed)
-            ReportAssembly(report.stageId, home.village.CaptureActivity().assemblies[report.stageId].Count);
+            ReportAssembly(report.stageId, home.village.AssemblyCount(report.stageId));
         XPluginUtility.FireEvent(new HomeVillageChanged());
     }
 

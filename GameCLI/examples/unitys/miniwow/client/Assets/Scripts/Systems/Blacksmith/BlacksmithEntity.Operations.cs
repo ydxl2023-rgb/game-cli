@@ -255,7 +255,7 @@ public sealed partial class BlacksmithEntity
     /// <summary>Counts stock that consumes capacity at this shop.</summary>
     /// <param name="next">Detached village.</param>
     /// <returns>Shelf count including reserved items.</returns>
-    private int Stock(HomeVillageSave next)
+    internal int Stock(HomeVillageSave next)
     {
         return next.blacksmith.shelf.Count(item =>
             Excel.blacksmithRecipeConfig[item.recipeId].BuildingID == buildingId);

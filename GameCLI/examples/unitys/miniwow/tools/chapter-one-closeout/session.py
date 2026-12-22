@@ -95,19 +95,16 @@ class Session:
         self.wait_read(lambda: self.call("MiniwowPrebattleProbe", "IsLoginReady").lower() == "true", "normal Login readiness")
         self.backup = json.loads(self.call("MiniwowFirstBattleProbe", "Backup"))
         self.save("typed-backup", self.backup)
-        # Compare cached values with the immutable native archive before any staging operation.
+        # Native protection guards the untouched legacy namespace independently.
         logical = json.loads((CLIENT / self.backup["archive"]).read_text(encoding="utf-8-sig"))
-        native = json.loads(Path(self.protection["archive"]).read_text())["values"]
-        for name, row in native.items():
-            key = name.rsplit("_h", 1)[0]
-            if not row["present"]:
-                assert key not in logical
-            elif row["type"] == 4:
-                assert logical[key] == row["value"]
-            else:
-                import base64
-                assert logical[key] == base64.b64decode(row["value"]).rstrip(b"\0").decode("utf-8")
-        self.save("native-cache-match", {"passed": True, "archiveSha256": self.protection["sha256"]})
+        live = json.loads(self.call("MiniwowChapterProbe", "CapturePreferences"))
+        if logical != live:
+            raise RuntimeError("SQLite changed while staging the isolated checkpoint")
+        if "typed" in self.protection:
+            guarded = json.loads(Path(self.protection["typed"]).read_bytes())
+            if self.protection.get("store") != "isolated-sqlite" or guarded != live:
+                raise RuntimeError("The retained SQLite checkpoint does not match the current session")
+        self.save("sqlite-checkpoint-match", {"passed": True, "native": protect.verify(self.protection)})
         self.call("MiniwowHomeProbe", "SetResolution", 1080, 1920)
 
     def finish(self):

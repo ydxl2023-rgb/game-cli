@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using Oathx.Entity;
 
 /// <summary>Owns persistent hero instances independently of their scene actors.</summary>
@@ -57,11 +56,17 @@ public sealed class HeroCollectionEntity : XEntity
     /// <returns>A detached identity list.</returns>
     public int[] GetHeroIds()
     {
-        var ids = members.Keys.ToList();
+        var ids = new int[count];
+        int first = 0;
         if (primary.configurationId != 0)
-            ids.Insert(0, primary.configurationId);
+        {
+            ids[0] = primary.configurationId;
+            first = 1;
+        }
 
-        return ids.ToArray();
+        members.Keys.CopyTo(ids, first);
+
+        return ids;
     }
 
     /// <summary>Updates primary data and materializes newly committed recruits.</summary>

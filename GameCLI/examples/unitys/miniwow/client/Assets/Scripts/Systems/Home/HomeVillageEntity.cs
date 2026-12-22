@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Serialization;
 using Oathx.Entity;
 using UnityEngine;
 
@@ -151,6 +149,9 @@ public sealed partial class HomeVillageSave
     /// <summary>Previously committed battle attempts.</summary>
     public HashSet<string> fightReceipts { get; set; } = new HashSet<string>();
 
+    /// <summary>Database identity of the frozen settlement.</summary>
+    internal long reportId;
+
     /// <summary>Most recent settled local battle.</summary>
     public FightReport lastFight { get; set; }
 
@@ -223,107 +224,9 @@ public sealed partial class HomeVillageSave
 /// <summary>Owns village transactions and persists their results before reporting task observations.</summary>
 public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
 {
-    /// <summary>Reuses JSON only for privately frozen reports replaced as a unit on the next battle.</summary>
-    private sealed class ArchiveWriter : JsonConverter
-    {
-        /// <summary>Reference keys distinguish different formations even for the same paid attempt.</summary>
-        private readonly System.Runtime.CompilerServices.ConditionalWeakTable<FightReport, string> reports =
-            new System.Runtime.CompilerServices.ConditionalWeakTable<FightReport, string>();
-
-        /// <summary>Restricts this writer to combat reports.</summary>
-        /// <param name="objectType">Declared property type.</param>
-        /// <returns>Whether the member stores a report.</returns>
-        public override bool CanConvert(Type objectType)
-        {
-            return objectType == typeof(FightReport);
-        }
-
-        /// <summary>Reads historical reports through the ordinary report contract.</summary>
-        /// <param name="reader">Incoming archive reader.</param>
-        /// <param name="objectType">Expected report type.</param>
-        /// <param name="existingValue">Current member value.</param>
-        /// <param name="serializer">Calling serializer.</param>
-        /// <returns>A newly deserialized report.</returns>
-        public override object ReadJson(JsonReader reader, Type objectType, object existingValue,
-            JsonSerializer serializer)
-        {
-            return serializer.Deserialize(reader, objectType);
-        }
-
-        /// <summary>Embeds the complete original JSON object without introducing save references.</summary>
-        /// <param name="writer">Current village document.</param>
-        /// <param name="value">Frozen historical report.</param>
-        /// <param name="serializer">Calling village serializer.</param>
-        public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer)
-        {
-            if (value == null)
-            {
-                writer.WriteNull();
-
-                return;
-            }
-
-            var report = (FightReport)value;
-            string json = reports.GetValue(report, item => JsonConvert.SerializeObject(item));
-
-            writer.WriteRawValue(json);
-        }
-    }
-
-    /// <summary>Separates historical reports from active gameplay without changing the stored schema.</summary>
-    private sealed class VillageResolver : DefaultContractResolver
-    {
-        /// <summary>Only persistent output includes the frozen archives.</summary>
-        private readonly ArchiveWriter archives;
-
-        /// <summary>Configures one reusable contract set.</summary>
-        /// <param name="writer">Archive writer, or null for activity views.</param>
-        public VillageResolver(ArchiveWriter writer)
-        {
-            archives = writer;
-        }
-
-        /// <summary>Keeps the standard contracts for active dispatches, including unfinished hunting.</summary>
-        /// <param name="member">Village data member.</param>
-        /// <param name="memberSerialization">Original JSON member policy.</param>
-        /// <returns>The requested village contract.</returns>
-        protected override JsonProperty CreateProperty(System.Reflection.MemberInfo member,
-            MemberSerialization memberSerialization)
-        {
-            var property = base.CreateProperty(member, memberSerialization);
-            if ((member.DeclaringType == typeof(ArenaRecord) || member.DeclaringType == typeof(CampaignRecord))
-                && member.Name == "archive")
-                property.Ignored = archives == null;
-
-            if (member.DeclaringType == typeof(HomeVillageSave) && member.Name == nameof(HomeVillageSave.lastFight)
-                || member.DeclaringType == typeof(ExploreRandomEventSave)
-                && member.Name == nameof(ExploreRandomEventSave.assembly))
-            {
-                property.Ignored = archives == null;
-                property.Converter = archives;
-            }
-
-            return property;
-        }
-    }
-
-    /// <summary>Reuses reflection contracts across all activity projections.</summary>
-    private static readonly JsonSerializerSettings activitySettings = new JsonSerializerSettings
-    {
-        ContractResolver = new VillageResolver(null)
-    };
-
-    /// <summary>Writes full village documents while retaining no strong references to retired reports.</summary>
-    private static readonly JsonSerializerSettings saveSettings = new JsonSerializerSettings
-    {
-        ContractResolver = new VillageResolver(new ArchiveWriter())
-    };
-
     /// <summary>Current committed data, never exposed to callers.</summary>
     private HomeVillageSave state;
 
-    /// <summary>Local persistence key using the existing product storage convention.</summary>
-    private readonly string storageKey = StorageKey.For<HomeSystem, HomeEntity>(entity => entity.village);
 
     /// <summary>Exported prices, recipe and recovery values.</summary>
     public Config.VillageSetting configuration
@@ -399,9 +302,8 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         get
         {
             var visible = state.blacksmith.listings.OrderByDescending(row => row.expires).Take(40);
-            string json = JsonConvert.SerializeObject(visible);
 
-            return JsonConvert.DeserializeObject<EquipmentListing[]>(json);
+            return visible.Select(VillageCopy.Copy).ToArray();
         }
     }
 
@@ -442,10 +344,11 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     {
         long now = DateTime.UtcNow.Ticks;
         configuration = Config.Excel.villageSettingConfig[1];
-        bool newSave = !PlayerPrefs.HasKey(storageKey);
-        state = !newSave
-            ? JsonConvert.DeserializeObject<HomeVillageSave>(PlayerPrefs.GetString(storageKey))
-            : new HomeVillageSave();
+        state = MiniwowStore.LoadVillage();
+        bool newSave = state == null;
+        if (newSave)
+            state = new HomeVillageSave();
+
         if (newSave)
         {
             state.items.Add(configuration.GoldID, initialGold);
@@ -453,8 +356,8 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
             state.createdDay = HomeVillageSave.dailyDay;
         }
 
-        bool failureMigrated = !state.fixedFailureSeen.HasValue && state.lastFight != null
-            && state.lastFight.mode == FightMode.Fixed && !state.lastFight.won;
+        var legacy = state.fixedFailureSeen.HasValue ? null : MiniwowStore.Report(state.reportId);
+        bool failureMigrated = legacy != null && legacy.mode == FightMode.Fixed && !legacy.won;
         if (failureMigrated)
             state.fixedFailureSeen = true;
 
@@ -467,13 +370,13 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         bool shopChanged = ShopEntity.Advance(state, now);
         buildings = new BuildingEntity(state.buildings);
         heroes = new HeroCollectionEntity(state);
-        if (statueMigrated || growthMigrated || healthMigrated || growthAdvanced || areasInitialized
+        if (newSave || statueMigrated || growthMigrated || healthMigrated || growthAdvanced || areasInitialized
             || failureMigrated || shopChanged)
             Commit(state);
 
         if (state.graveyard == null)
         {
-            var next = Snapshot();
+            var next = ActivityCandidate();
             next.graveyard = new GraveyardSave();
             Commit(next);
         }
@@ -481,20 +384,20 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         if (state.recruit.heroes.Any(id => id != state.heroId
             && (state.heroGoldById == null || !state.heroGoldById.ContainsKey(id))))
         {
-            var next = Snapshot();
+            var next = ActivityCandidate();
             Commit(next);
         }
 
         if (state.settlementLevel == 0)
         {
-            var next = Snapshot();
+            var next = ActivityCandidate();
             next.settlementLevel = Config.Excel.homeSettlementConfig.Keys.Min();
             Commit(next);
         }
 
         if (!state.innEnergyInitialized)
         {
-            var next = Snapshot();
+            var next = ActivityCandidate();
             next.energyPercent = Config.Excel.homeInnSettingConfig[60017].InitialEnergyPercent;
             next.innEnergyInitialized = true;
             Commit(next);
@@ -502,14 +405,14 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
 
         if (state.inn == null)
         {
-            var next = Snapshot();
+            var next = ActivityCandidate();
             InnEntity.Migrate(next, buildings.GetService(60017));
             Commit(next);
         }
 
         if (state.hospital == null)
         {
-            var next = Snapshot();
+            var next = ActivityCandidate();
             HospitalEntity.Migrate(next, buildings.GetService(configuration.BuildingID));
             Commit(next);
         }
@@ -528,7 +431,10 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <returns>A copy that cannot mutate live state.</returns>
     public HomeVillageSave Snapshot()
     {
-        return JsonConvert.DeserializeObject<HomeVillageSave>(JsonConvert.SerializeObject(state));
+        var copy = CaptureActivity();
+        MiniwowStore.RestoreReports(copy);
+
+        return copy;
     }
 
     /// <summary>Checks the committed village reward without copying battle reports.</summary>
@@ -583,7 +489,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <returns>The business outcome without committing rejected or unchanged input.</returns>
     public BattleDeploymentStatus ExecuteDeployment(BattleEntryEntity entry, int heroId, bool deploy)
     {
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Deployment);
         var result = entry.ExecuteDeployment(next, heroes, heroId, deploy);
         if (result == BattleDeploymentStatus.Applied)
         {
@@ -600,7 +506,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <returns>The business outcome without spending resources for rejected or unchanged input.</returns>
     public BattleDeploymentStatus FastDeploy(BattleEntryEntity entry)
     {
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Deployment);
         var result = entry.FastDeploy(next, heroes);
         if (result == BattleDeploymentStatus.Applied)
         {
@@ -618,7 +524,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <returns>Whether a valid changed arrangement committed.</returns>
     public bool SaveDeployment(BattleEntryEntity entry, FightReport report)
     {
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Deployment);
         if (!entry.SaveDeployment(next, heroes, report))
             return false;
 
@@ -642,8 +548,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         if (state.explore.dispatches == null)
             return Array.Empty<ExploreDispatchSave>();
 
-        return JsonConvert.DeserializeObject<ExploreDispatchSave[]>(
-            JsonConvert.SerializeObject(state.explore.dispatches.Values));
+        return state.explore.dispatches.Values.Select(VillageCopy.Copy).ToArray();
     }
 
     /// <summary>Checks whether a real map instance currently owns a hero's village presentation.</summary>
@@ -669,7 +574,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         if (!explore.NeedsDispatchUpdate(state, paused, now, busyHeroes))
             return false;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Dispatch | VillageWrite.Events);
         if (!explore.AdvanceDispatches(next, paused, now, busyHeroes))
             return false;
 
@@ -686,7 +591,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <returns>Whether the current dispatch accepted this arrival.</returns>
     public bool ArriveDispatch(ExploreEntity explore, int heroId, string dispatchId, ExploreDispatchPhase phase)
     {
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Dispatch);
         if (!explore.ArriveDispatch(next, heroId, dispatchId, phase, DateTime.UtcNow.Ticks))
             return false;
 
@@ -755,7 +660,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         if (Count(definition.CostItemID) < definition.Cost)
             return Config.Excel.TEXT_SETTLEMENT_GOLD;
 
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Building);
         next.items[definition.CostItemID] = Count(definition.CostItemID) - definition.Cost;
         next.settlementLevel = definition.ID;
         next.settlementUpgradeReceipts.Add(definition.ID);
@@ -802,7 +707,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <returns>Whether the upgrade was committed.</returns>
     public bool UpgradeBuilding(int buildingId, TaskCollectionEntity tasks, int expectedLevel)
     {
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Building);
         if (!buildings.Upgrade(next, buildingId, tasks, expectedLevel))
             return false;
 
@@ -842,7 +747,8 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
             && !buildings.IsAvailable(configuration.BuildingID, tasks))
             return false;
 
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Recruit | VillageWrite.Building | VillageWrite.Hospital
+            | VillageWrite.Daily | VillageWrite.Trial);
         switch (action)
         {
             case HomeVillageAction.Recruit:
@@ -878,7 +784,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <summary>Persists acknowledgment independently of the task reward receipt.</summary>
     public void ConfirmRecruitment()
     {
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Core);
         next.recruitmentAcknowledged = true;
         Commit(next);
     }
@@ -904,10 +810,23 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <returns>Whether the village committed a clock boundary.</returns>
     public bool AdvanceShop(long now)
     {
-        if (now < nextMarketTicks && now < nextQuotaTicks && !state.blacksmith.listings.Any(row => row.expires <= now))
-            return false;
+        if (now < nextMarketTicks && now < nextQuotaTicks)
+        {
+            bool due = false;
+            foreach (var row in state.blacksmith.listings)
+            {
+                if (row.expires > now)
+                    continue;
 
-        var next = ActivityCandidate();
+                due = true;
+                break;
+            }
+
+            if (!due)
+                return false;
+        }
+
+        var next = Candidate(VillageWrite.Shop | VillageWrite.Forge);
         bool expired = BlacksmithEntity.Expire(next.blacksmith, now);
         if (!ShopEntity.Advance(next, now) && !expired)
             return false;
@@ -946,9 +865,9 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
 
         settled.rewardCount = 0;
         settled.grantedRewards = new List<FightReward>();
-        var next = Snapshot();
-        if (state.lastFight != null)
-            next.fightReceipts.Add(state.lastFight.attemptId);
+        var next = Candidate(VillageWrite.Clears | VillageWrite.Idle);
+        if (state.reportId != 0)
+            next.fightReceipts.Add(MiniwowStore.lastAttempt);
         next.fightReceipts.Add(settled.attemptId);
         next.lastFight = settled;
         if (firstClear)
@@ -989,8 +908,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
             itemId = reward.itemId,
             amount = reward.amount
         }).ToList();
-        report.settlement = JsonConvert.DeserializeObject<FightSettlementContext>(
-            JsonConvert.SerializeObject(settled.settlement));
+        report.settlement = VillageCopy.Copy(settled.settlement);
 
         return true;
     }
@@ -1008,7 +926,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
             || amount <= 0 || amount > state.hospitalRevenue)
             return false;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Hospital | VillageWrite.Daily);
         Add(next, configuration.GoldID, amount);
         next.hospitalRevenue -= amount;
         next.hospitalCollections = checked(next.hospitalCollections + 1);
@@ -1040,7 +958,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         if (state.assemblies.TryGetValue(report.stageId, out var receipts) && receipts.Contains(report.attemptId))
             return false;
 
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Assembly);
         if (!next.assemblies.TryGetValue(report.stageId, out var nextReceipts))
         {
             nextReceipts = new HashSet<string>();
@@ -1058,7 +976,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <returns>Whether this attempt already completed its durable settlement.</returns>
     public bool HasFightReceipt(string attemptId)
     {
-        return state.lastFight?.attemptId == attemptId || state.fightReceipts.Contains(attemptId);
+        return state.reportId != 0 && MiniwowStore.lastAttempt == attemptId || state.fightReceipts.Contains(attemptId);
     }
 
     /// <summary>Commits a recruitment intention with inventory and ownership.</summary>
@@ -1068,7 +986,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <returns>Whether the interaction committed.</returns>
     public bool ExecuteRecruit(RecruitEntity recruit, Config.RecruitStep step, TaskCollectionEntity tasks)
     {
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Recruit | VillageWrite.Daily | VillageWrite.Trial);
         if (!recruit.Execute(next, step, tasks))
             return false;
 
@@ -1090,7 +1008,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <returns>Whether the pending horn operation completed.</returns>
     public bool CompleteRecruitHorn(RecruitEntity recruit)
     {
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Recruit);
         if (!recruit.CompleteHorn(next))
             return false;
 
@@ -1141,7 +1059,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         if (state.recruit.pendingCall == 0 || transactionId != state.recruit.pendingCallReceipt)
             return false;
 
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Recruit);
         if (!RecruitEntity.AcknowledgeCall(next, transactionId))
             return false;
 
@@ -1156,7 +1074,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <returns>Whether the departure committed.</returns>
     public bool BeginExplore(ExploreEntity explore, Config.ExploreJourney definition)
     {
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Journey);
         if (!explore.Begin(next, definition))
             return false;
 
@@ -1171,7 +1089,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <returns>Whether the arrival committed.</returns>
     public bool ArriveExplore(ExploreEntity explore, Config.ExploreJourney definition)
     {
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Journey);
         if (!explore.Arrive(next, definition, DateTime.UtcNow.Ticks))
             return false;
 
@@ -1186,7 +1104,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <returns>Whether the timed stage committed.</returns>
     public bool AdvanceExplore(ExploreEntity explore, Config.ExploreJourney definition)
     {
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Journey | VillageWrite.Events);
         if (!explore.Advance(next, definition, DateTime.UtcNow.Ticks))
             return false;
 
@@ -1204,7 +1122,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     public bool ExecuteInn(InnEntity inn, InnAction action, TaskCollectionEntity tasks,
         int productId = 0)
     {
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Inn | VillageWrite.Building | VillageWrite.Dispatch | VillageWrite.Daily);
         if (!inn.Execute(action, next, this, tasks, productId))
             return false;
 
@@ -1244,7 +1162,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         if (action == BlacksmithAction.Sell && battleOccupied)
             return Config.Excel.TEXT_BLACKSMITH_BUSY;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Forge | VillageWrite.Daily);
         int result = forge.Execute(action, next, tasks);
         if (result != 0)
             return result;
@@ -1263,7 +1181,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <returns>Zero for success or a localized rejection.</returns>
     public int ChangeEquipment(BlacksmithEntity forge, ReqEquipmentOperation request, long now)
     {
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Forge | VillageWrite.Daily);
         bool expired = BlacksmithEntity.Expire(next.blacksmith, now);
         int result = forge.Change(next, request, now);
         if (result == 0 || expired)
@@ -1289,7 +1207,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
             && dispatch.phase != ExploreDispatchPhase.Home))
             return Config.Excel.TEXT_BLACKSMITH_BUSY;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Forge | VillageWrite.Daily);
         int result = forge.CompletePurchase(next, purchaseId);
         if (result != 0)
             return result;
@@ -1312,7 +1230,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
             || dispatch.phase == ExploreDispatchPhase.Suspended)
             return false;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Dispatch);
         if (!explore.RecallForPurchase(next, heroId))
             return false;
 
@@ -1345,7 +1263,8 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         if (state.receipts.Contains(definition.ID))
             return true;
 
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Rewards | VillageWrite.Recruit | VillageWrite.Trial
+            | VillageWrite.Arena | VillageWrite.Tower | VillageWrite.Statue | VillageWrite.Daily);
         foreach (var reward in definition.Rewards)
         {
             var activation = Config.Excel.recruitResultConfig.Values
@@ -1385,7 +1304,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
             || pending.callReceipt != callReceipt)
             return false;
 
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Recruit);
         RecruitEntity.AcknowledgeReward(next, taskId, itemId, callReceipt);
         Commit(next);
 
@@ -1474,9 +1393,11 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <returns>Detached activity data for readers that do not consume combat history.</returns>
     internal HomeVillageSave CaptureActivity()
     {
-        string json = JsonConvert.SerializeObject(state, activitySettings);
+        var copy = VillageCopy.Copy(state);
+        if (previewIdle != null)
+            copy.idle = VillageCopy.Copy(previewIdle);
 
-        return JsonConvert.DeserializeObject<HomeVillageSave>(json, activitySettings);
+        return copy;
     }
 
     /// <summary>Captures detached catalog and buyer inputs without unrelated village history.</summary>
@@ -1508,7 +1429,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <returns>Detached ownership, stock and receipts.</returns>
     internal BlacksmithSave CaptureEquipment()
     {
-        return JsonConvert.DeserializeObject<BlacksmithSave>(JsonConvert.SerializeObject(state.blacksmith));
+        return VillageCopy.Copy(state.blacksmith);
     }
 
     /// <summary>Checks only world dispatch ownership, independent of legacy journeys.</summary>
@@ -1622,7 +1543,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <returns>Whether the requested refresh was applied.</returns>
     internal ShopPurchaseResult RefreshMarket(ShopEntity shop, long now)
     {
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Shop);
         bool changed = ShopEntity.Advance(next, now);
         var result = shop.ApplyRefresh(next);
         if (changed || result == ShopPurchaseResult.Success)
@@ -1639,7 +1560,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     /// <returns>Order outcome before visual feedback.</returns>
     internal ShopPurchaseResult Purchase(ShopEntity shop, Config.ShopGoods offer, int quantity, long now)
     {
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Shop | VillageWrite.Horn);
         bool changed = ShopEntity.Advance(next, now);
         if (!shop.IsCurrent(next, offer))
         {
@@ -1671,28 +1592,11 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     }
 
 
-    /// <summary>Retains private frozen reports for operations that never edit combat history.</summary>
-    /// <returns>A candidate with independently owned mutable activity data.</returns>
+    /// <summary>Detaches the balances reconciled during scalar and missing-service migration.</summary>
+    /// <returns>A new root for migrations that only replace absent records.</returns>
     private HomeVillageSave ActivityCandidate()
     {
-        var next = CaptureActivity();
-        next.lastFight = state.lastFight;
-        for (int i = 0; i < next.campaign.records.Count; i++)
-            next.campaign.records[i].RetainArchive(state.campaign.records[i]);
-
-        if (next.arena != null)
-        {
-            for (int i = 0; i < next.arena.records.Count; i++)
-                next.arena.records[i].RetainArchive(state.arena.records[i]);
-        }
-
-        if (state.explore.randomEvents != null)
-        {
-            foreach (var pair in state.explore.randomEvents)
-                next.explore.randomEvents[pair.Key].assembly = pair.Value.assembly;
-        }
-
-        return next;
+        return Candidate(VillageWrite.Core);
     }
 
     /// <summary>Persists costs and outputs together before publishing the new state.</summary>
@@ -1711,9 +1615,9 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
                 next.heroGoldById.Add(id, Config.Excel.recruitHeroConfig[id].InitialGold);
         }
 
-        PlayerPrefs.SetString(storageKey, JsonConvert.SerializeObject(next, saveSettings));
-        PlayerPrefs.Save();
+        MiniwowStore.SaveVillage(ReferenceEquals(state, next) ? null : state, next);
         state = next;
+        previewIdle = null;
         buildings.Restore(state.buildings);
         heroes.Restore(state);
     }

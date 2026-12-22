@@ -36,8 +36,7 @@ public sealed class UIExploreBigMap : UIWidget<VMExploreBigMap>
         if (!vm)
             return;
 
-        var saved = village.Snapshot();
-        map.Show(explore.ReadAreas(saved, DateTime.UtcNow.Ticks), explore.ReadStages(saved),
+        map.Show(village.CaptureAreas(explore, DateTime.UtcNow.Ticks), village.CaptureStages(explore),
             SelectArea, FocusStage);
     }
 

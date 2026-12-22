@@ -12,31 +12,31 @@ using Clock = System.Diagnostics.Stopwatch;
 public static class VillagePerf
 {
     private const string Root = "Library/MWPerf/";
-    private static readonly string[] keys =
-    {
-        "home.homeentity.village", "task.taskcollectionentity.chapterid", "home.homeentity.opening"
-    };
-    private static readonly bool isolated = File.Exists(Root + "isolated");
-    /// <summary>Selects the isolated prefix only for the city replay.</summary>
-    /// <param name="key">Original storage key.</param>
-    /// <returns>Active storage key.</returns>
-    public static string Key(string key) => isolated ? "perf." + key : key;
+    private static Oathx.Sql.SqlDatabase connection;
+    private static long previousQueries;
+    private static long previousWrites;
+    private static long previousCommit;
+    private const string villageKey = "home.homeentity.village";
 
-    /// <summary>Seeds a private copy before normal Login.</summary>
+    /// <summary>Times an active-data copy, including candidates and diagnostic views.</summary>
+    /// <param name="state">Current village state.</param>
+    /// <returns>The detached copy.</returns>
+    public static HomeVillageSave Copy(HomeVillageSave state)
+    {
+        f.activities++;
+        long start = Now;
+        var copy = VillageCopy.Copy(state);
+        f.activity += Now - start;
+
+        return copy;
+    }
+
+    /// <summary>Starts normal Login only from the pre-seeded SQLite test directory.</summary>
     public static void Enter()
     {
-        if (!isolated)
-            throw new InvalidOperationException();
+        if (!MiniwowStore.isolated || MiniwowStore.Export(villageKey) == null)
+            throw new InvalidOperationException("Expected a separate migrated copy.");
 
-        foreach (var key in keys)
-        {
-            if (key == keys[2])
-                PlayerPrefs.SetInt(Key(key), PlayerPrefs.GetInt(key));
-            else
-                PlayerPrefs.SetString(Key(key), PlayerPrefs.GetString(key));
-        }
-
-        PlayerPrefs.Save();
         XPluginUtility.FireEvent(new ReqLoginEnterGame());
     }
 
@@ -44,7 +44,7 @@ public static class VillagePerf
     /// <param name="label">Unique local evidence name.</param>
     public static void Production(string label)
     {
-        if (!isolated)
+        if (!MiniwowStore.isolated)
             throw new InvalidOperationException();
 
         var entities = XEntityManager.GetSingleton();
@@ -63,7 +63,7 @@ public static class VillagePerf
     /// <param name="label">Unique local evidence name.</param>
     public static void SaveLedger(string label)
     {
-        if (!isolated || Path.GetFileName(label) != label)
+        if (!MiniwowStore.isolated || Path.GetFileName(label) != label)
             throw new InvalidOperationException();
 
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
@@ -77,34 +77,20 @@ public static class VillagePerf
             throw new InvalidOperationException("Snapshot leaked state");
 
         File.WriteAllText(Root + "ledger_" + label + ".json", original);
-        File.WriteAllText(Root + "disk_" + label + ".json", PlayerPrefs.GetString(Key(keys[0])));
+        File.WriteAllText(Root + "disk_" + label + ".json", MiniwowStore.Export(villageKey));
     }
 
-    /// <summary>Reopens the same isolated keys without reseeding.</summary>
+    /// <summary>Resumes the same test database without reseeding it.</summary>
     public static void Resume()
     {
-        if (!isolated || !PlayerPrefs.HasKey(Key(keys[0])))
-            throw new InvalidOperationException();
-
-        XPluginUtility.FireEvent(new ReqLoginEnterGame());
-    }
-
-    /// <summary>Deletes only the three isolated values while still at Login.</summary>
-    public static void Clean()
-    {
-        if (!isolated)
-            throw new InvalidOperationException();
-
-        foreach (var key in keys)
-            PlayerPrefs.DeleteKey("perf." + key);
-
-        PlayerPrefs.Save();
+        Enter();
     }
 
     /// <summary>Raw marker samples, counters and elapsed clock ticks.</summary>
     public struct Frame
     {
         public int frame, copies, saves, writes, gc, dispatch, activities;
+        public long queries, statements, commit, sections;
         public long serial, read, write, copy, capture, alloc, memory, main, canvas, render, loop, bytes;
         public long activity, activityRead, camera, ui, behaviour;
         public double ms;
@@ -141,7 +127,7 @@ public static class VillagePerf
     /// <param name="label">Unique local evidence name.</param>
     public static void Start(string label)
     {
-        if (name != null || Path.GetFileName(label) != label)
+        if (!MiniwowStore.isolated || name != null || Path.GetFileName(label) != label)
             throw new InvalidOperationException();
 
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
@@ -153,6 +139,12 @@ public static class VillagePerf
             recorders[i] = ProfilerRecorder.StartNew(
                 i == 4 ? ProfilerCategory.Memory : ProfilerCategory.Internal, markers[i]);
 
+        const System.Reflection.BindingFlags flags =
+            System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static;
+        connection = (Oathx.Sql.SqlDatabase)typeof(MiniwowStore).GetField("database", flags).GetValue(null);
+        previousQueries = connection.queryCount;
+        previousWrites = connection.writeCount;
+        previousCommit = connection.commitTicks;
         name = label;
         previous = Time.frameCount;
         f = default;
@@ -186,6 +178,12 @@ public static class VillagePerf
             f.z = actor.position.z;
         }
 
+        f.queries = connection.queryCount - previousQueries;
+        f.statements = connection.writeCount - previousWrites;
+        f.commit = connection.commitTicks - previousCommit;
+        previousQueries = connection.queryCount;
+        previousWrites = connection.writeCount;
+        previousCommit = connection.commitTicks;
         frames.Add(f);
         f = default;
         last = time;

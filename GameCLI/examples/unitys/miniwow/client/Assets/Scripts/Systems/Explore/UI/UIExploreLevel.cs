@@ -120,7 +120,7 @@ public sealed class UIExploreLevel : UIWidget<VMExploreLevel>
         if (!vm)
             return false;
 
-        var current = explore.ReadLevel(village.Snapshot(), area);
+        var current = village.ExploreLevel(explore, area);
         var next = explore.NextLevel(current);
         areaId = area;
         currentId = current.ID;

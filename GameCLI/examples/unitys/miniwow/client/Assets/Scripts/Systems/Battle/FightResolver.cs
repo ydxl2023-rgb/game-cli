@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Newtonsoft.Json;
 
 /// <summary>Extends the existing report resolver with the explicitly versioned local multiplayer rules.</summary>
 public static partial class FightResolver
@@ -169,8 +168,7 @@ public static partial class FightResolver
             var definition = inputs.lanes[index];
             var allies = party[index].Select((member, slot) =>
             {
-                var participant = JsonConvert.DeserializeObject<FightParticipant>(
-                    JsonConvert.SerializeObject(member));
+                var participant = VillageCopy.Copy(member);
                 participant.slot = slot + 1;
                 if (legacy)
                 {
@@ -378,8 +376,7 @@ public static partial class FightResolver
             participant.speed = model.Speed;
         }
         participant.rebirthPlayback = inputs.rule.Version >= 4 && model.RebirthPlayID != 0
-            ? JsonConvert.DeserializeObject<Config.FightPlay>(
-                JsonConvert.SerializeObject(inputs.plays[model.RebirthPlayID]))
+            ? FightConfigCopy.Row(inputs.plays[model.RebirthPlayID])
             : null;
 
         return new Combatant { participant = participant, model = model, health = participant.health };
@@ -586,7 +583,7 @@ public static partial class FightResolver
             actor.participant.ownedHeroId != 0 ? victim.health : actor.health, waveId,
             victim.participant.slot - 1) {
             playId = play,
-            playback = JsonConvert.DeserializeObject<Config.FightPlay>(JsonConvert.SerializeObject(inputs.plays[play]))
+            playback = FightConfigCopy.Row(inputs.plays[play])
         };
 
         action.Record(actor.participant.instanceId, victim.participant.instanceId, victim.health,
@@ -643,8 +640,7 @@ public static partial class FightResolver
             actor.participant.slot - 1) {
             casterId = actor.participant.instanceId,
             playId = playId,
-            playback = JsonConvert.DeserializeObject<Config.FightPlay>(
-                JsonConvert.SerializeObject(inputs.plays[playId]))
+            playback = FightConfigCopy.Row(inputs.plays[playId])
         };
     }
 

@@ -293,11 +293,11 @@ public sealed partial class ExploreSystem : RuntimeSystem
         if (!home || !home.IsInitialized())
             return false;
 
-        var saved = home.village.CaptureActivity();
+        var saved = home.village.CaptureExploreProgress();
         var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
         foreach (int areaId in Config.Excel.exploreLevelConfig.Values.Select(row => row.AreaID).Distinct())
         {
-            var level = explore.ReadLevel(saved, areaId);
+            var level = explore.ReadAreaLevel(saved, areaId);
             if (level == null)
                 continue;
 
@@ -309,7 +309,7 @@ public sealed partial class ExploreSystem : RuntimeSystem
             });
         }
 
-        foreach (var count in saved.explore.counts)
+        foreach (var count in saved.counts)
         {
             var observation = new TaskProgressReported {
                 condition = Config.ETaskConditionType.AdventureEventTimes,
@@ -319,9 +319,9 @@ public sealed partial class ExploreSystem : RuntimeSystem
 
             XPluginUtility.FireEvent(observation);
         }
-        if (saved.explore.areaSelections != null)
+        if (saved.areaSelections != null)
         {
-            foreach (var selection in saved.explore.areaSelections)
+            foreach (var selection in saved.areaSelections)
             {
                 XPluginUtility.FireEvent(new TaskProgressReported
                 {

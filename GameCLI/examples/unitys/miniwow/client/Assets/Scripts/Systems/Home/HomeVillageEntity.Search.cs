@@ -28,7 +28,7 @@ public sealed partial class HomeVillageEntity
         if (!explore.NeedsEventUpdate(state, now))
             return false;
 
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Events | VillageWrite.Search);
         explore.AdvanceEvents(next, now);
 
         Commit(next);
@@ -43,7 +43,7 @@ public sealed partial class HomeVillageEntity
     /// <returns>Business result without granting a second batch for a repeated intention.</returns>
     public ExploreSearchStatus SearchRandomEvents(ExploreEntity explore, int areaId, string requestId)
     {
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Events | VillageWrite.Search);
         var result = explore.SearchEvents(next, areaId, requestId, System.DateTime.UtcNow.Ticks);
         if (result == ExploreSearchStatus.Applied)
             Commit(next);

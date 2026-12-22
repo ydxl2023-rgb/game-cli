@@ -164,19 +164,18 @@ public sealed class RecruitSystem : RuntimeSystem
 
         ReportProgress();
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        var saved = home.village.CaptureActivity();
-        if (saved.recruit.pendingHorn != 0 && dialogueAction == null && openingStep == null
+        if (home.village.pendingHorn != 0 && dialogueAction == null && openingStep == null
             && !UISystem.GetSingleton().TryGetWidget<UIRecruit>(out _))
         {
             var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
-            var step = Config.Excel.recruitStepConfig[saved.recruit.pendingHorn];
+            var step = Config.Excel.recruitStepConfig[home.village.pendingHorn];
             recruit.Select(step);
             if ((RecruitStepKind)step.Kind == RecruitStepKind.Fracture)
                 OpenWhistle();
             else
                 OpenRecruit();
         }
-        else if (saved.recruit.pendingCall != 0 && dialogueAction == null)
+        else if (home.village.pendingCall != 0 && dialogueAction == null)
             OpenCall(Config.Excel.recruitStepConfig.Values
                 .Single(row => (RecruitStepKind)row.Kind == RecruitStepKind.Call));
 
@@ -200,7 +199,7 @@ public sealed class RecruitSystem : RuntimeSystem
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
-        var step = recruit.FindStep(buildingId, home.village.CaptureActivity(), tasks);
+        var step = home.village.FindStep(recruit, buildingId, tasks);
         if (step == null)
             return;
 
@@ -366,7 +365,7 @@ public sealed class RecruitSystem : RuntimeSystem
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
-        var step = recruit.FindStep(message.buildingId, home.village.CaptureActivity(), tasks);
+        var step = home.village.FindStep(recruit, message.buildingId, tasks);
         if (step == null)
         {
             CompleteNavigation(false);
@@ -387,7 +386,7 @@ public sealed class RecruitSystem : RuntimeSystem
         }
 
         if ((RecruitStepKind)step.Kind == RecruitStepKind.Call
-            && home.village.CaptureActivity().recruit.regularCount > 0)
+            && home.village.regularCalls > 0)
         {
             OpenCall(step);
 
@@ -445,7 +444,7 @@ public sealed class RecruitSystem : RuntimeSystem
 
         var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        if (home.village.CaptureActivity().recruit.pendingHorn != 0)
+        if (home.village.pendingHorn != 0)
             widget.PlayMovie();
         else
             widget.Invalidate(recruit.GetDialogue());
@@ -612,7 +611,7 @@ public sealed class RecruitSystem : RuntimeSystem
                 return;
             }
 
-            widget.Invalidate(home.village, recruit, step, home.Snapshot().profile.gem);
+            widget.Invalidate(home.village, recruit, step, home.gem);
             var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
             widget.InvalidateTask(tasks);
             XPluginUtility.FireEvent(new HomeFacilityPresentationChanged {
@@ -644,9 +643,9 @@ public sealed class RecruitSystem : RuntimeSystem
             return;
 
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        var saved = home.village.CaptureActivity().recruit;
+        var receipt = home.village.pendingCallReward;
         var ui = UISystem.GetSingleton();
-        if (!saved.HasPendingCallReward() || !call.PresentsResult(saved.pendingCallReceipt)
+        if (receipt == null || !call.PresentsResult(receipt)
             || ui.TryGetWidget<UIHeroReward>(out _))
             return;
 
@@ -681,7 +680,7 @@ public sealed class RecruitSystem : RuntimeSystem
         {
             int itemId = message.useDiamond ? Config.Excel.recruitCallSettingConfig[1].DiamondID : step.CostItemID;
             long cost = message.useDiamond
-                ? RecruitEntity.GetCallDiamondCost(home.village.CaptureActivity(), message.multiplier)
+                ? home.village.CallCost(message.multiplier)
                 : step.CostCount * message.multiplier;
             bool insufficient = home.village.Count(itemId) < cost;
             int missing = message.useDiamond ? Config.Excel.TEXT_RECRUIT_DYNAMIC_DIAMONDS_MISSING
@@ -691,8 +690,8 @@ public sealed class RecruitSystem : RuntimeSystem
             return;
         }
 
-        widget.Invalidate(home.village, recruit, step, home.Snapshot().profile.gem);
-        widget.PlayCalling(home.village.CaptureActivity().recruit.pendingCall, message.useDiamond);
+        widget.Invalidate(home.village, recruit, step, home.gem);
+        widget.PlayCalling(home.village.pendingCall, message.useDiamond);
         ReportProgress();
         XPluginUtility.FireEvent(new HomeVillageChanged());
     }
@@ -716,9 +715,9 @@ public sealed class RecruitSystem : RuntimeSystem
             return;
 
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        var pending = home.village.CaptureActivity().recruit;
-        int before = pending.pendingCallLevelBefore;
-        int after = pending.pendingCallLevelAfter;
+        var pending = home.village.pendingCallLevels;
+        int before = pending.before;
+        int after = pending.after;
         if (!home.village.AcknowledgeRecruitCall(message.transactionId))
             return;
 
@@ -726,7 +725,7 @@ public sealed class RecruitSystem : RuntimeSystem
         home.village.PrepareRecruitPool(recruit, Config.Excel.recruitStepConfig[recruit.selectedStep],
             DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
         widget.Invalidate(home.village, recruit, Config.Excel.recruitStepConfig[recruit.selectedStep],
-            home.Snapshot().profile.gem, true);
+            home.gem, true);
         widget.ShowLevelUp(before, after);
     }
 
@@ -743,7 +742,7 @@ public sealed class RecruitSystem : RuntimeSystem
         if (!home.village.SetRecruitMultiply(recruit, step, message.multiplier))
             return;
 
-        widget.Invalidate(home.village, recruit, step, home.Snapshot().profile.gem);
+        widget.Invalidate(home.village, recruit, step, home.gem);
         XPluginUtility.FireEvent(new HomeVillageChanged());
     }
 
@@ -766,7 +765,7 @@ public sealed class RecruitSystem : RuntimeSystem
         }
 
         widget.ClosePopup();
-        widget.Invalidate(home.village, recruit, step, home.Snapshot().profile.gem, true);
+        widget.Invalidate(home.village, recruit, step, home.gem, true);
         XPluginUtility.FireEvent(new HomeVillageChanged());
     }
 
@@ -780,7 +779,7 @@ public sealed class RecruitSystem : RuntimeSystem
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var recruit = XEntityManager.GetSingleton().QueryEntity<RecruitEntity>();
         widget.Invalidate(home.village, recruit, Config.Excel.recruitStepConfig[recruit.selectedStep],
-            home.Snapshot().profile.gem);
+            home.gem);
     }
 
     /// <summary>Uses business time for daily quotas and at most one expired-pool replacement.</summary>
@@ -829,10 +828,9 @@ public sealed class RecruitSystem : RuntimeSystem
     private void ShowHeroReward()
     {
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        var saved = home.village.CaptureActivity();
         var ui = UISystem.GetSingleton();
-        if (!IsActive() || saved.recruit.pendingRewards.Count == 0 || saved.recruit.pendingCall != 0
-            || saved.recruit.pendingHorn != 0 || dialogueAction != null || openingStep != null
+        if (!IsActive() || !home.village.hasHeroRewards || home.village.pendingCall != 0
+            || home.village.pendingHorn != 0 || dialogueAction != null || openingStep != null
             || ui.TryGetWidget<UIRecruit>(out _)
             || ui.TryGetWidget<UIRecruitWhistle>(out _))
             return;
@@ -852,7 +850,7 @@ public sealed class RecruitSystem : RuntimeSystem
         if (widget)
         {
             var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-            var receipt = home.village.CaptureActivity().recruit.pendingRewards.FirstOrDefault();
+            var receipt = home.village.NextHeroReward();
             if (receipt != null)
             {
                 if (UISystem.GetSingleton().TryGetWidget<UIRecruitCall>(out var call))
@@ -877,7 +875,7 @@ public sealed class RecruitSystem : RuntimeSystem
         if (!home.village.AcknowledgeHeroReward(message.taskId, message.itemId, message.callReceipt))
             return;
 
-        var next = home.village.CaptureActivity().recruit.pendingRewards.FirstOrDefault();
+        var next = home.village.NextHeroReward();
         if (next != null)
             widget.Invalidate(home.village, next);
         else
@@ -906,11 +904,10 @@ public sealed class RecruitSystem : RuntimeSystem
         if (!home || !home.IsInitialized())
             return false;
 
-        var saved = home.village.CaptureActivity();
 
         var observation = new TaskProgressReported {
             condition = Config.ETaskConditionType.TotalHeroRecruitmentCount,
-            value = saved.recruit.regularCount
+            value = home.village.regularCalls
         };
 
         XPluginUtility.FireEvent(observation);
@@ -923,9 +920,8 @@ public sealed class RecruitSystem : RuntimeSystem
     {
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-        var saved = home.village.CaptureActivity();
         ReportRegularCount();
-        foreach (int id in saved.recruit.completed)
+        foreach (int id in home.village.CompletedSteps())
         {
             var definition = Config.Excel.taskConfig[id];
 
@@ -936,7 +932,7 @@ public sealed class RecruitSystem : RuntimeSystem
                 param2 = definition.Param2,
                 param3 = definition.Param3,
                 value = (RecruitStepKind)Config.Excel.recruitStepConfig[id].Kind == RecruitStepKind.Call
-                    ? saved.recruit.regularCount : 1
+                    ? home.village.regularCalls : 1
             };
 
             XPluginUtility.FireEvent(observation);

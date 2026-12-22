@@ -78,7 +78,7 @@ public sealed partial class HomeVillageEntity
         if (remainder > 0 && (!useGeneral || available < remainder || hero.GeneralFragment == hero.ChipID))
             return false;
 
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Growth | VillageWrite.Recruit | VillageWrite.Trial);
         if (dedicated > 0)
             next.items[hero.ChipID] = pieces - dedicated;
         if (remainder > 0)

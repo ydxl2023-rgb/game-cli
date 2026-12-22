@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using Newtonsoft.Json;
 
 /// <summary>Inn operations persist through the existing village save owner.</summary>
 public sealed partial class HomeVillageEntity
@@ -17,7 +16,7 @@ public sealed partial class HomeVillageEntity
     /// <returns>Detached visits without exposing mutable transaction data.</returns>
     public InnVisitSave[] CaptureInnVisits()
     {
-        return JsonConvert.DeserializeObject<InnVisitSave[]>(JsonConvert.SerializeObject(state.inn.visits.Values));
+        return state.inn.visits.Values.Select(VillageCopy.Copy).ToArray();
     }
 
     /// <summary>Reads a visit's clock without exposing the mutable service record.</summary>
@@ -52,7 +51,7 @@ public sealed partial class HomeVillageEntity
         out int producedProductId)
     {
         producedProductId = 0;
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Inn | VillageWrite.Building | VillageWrite.Dispatch | VillageWrite.Daily);
         if (!inn.Advance(next, this, tasks, DateTime.UtcNow.Ticks, busyHeroes, paused, out int productId))
             return false;
 
@@ -69,7 +68,7 @@ public sealed partial class HomeVillageEntity
     /// <returns>Whether the route advanced or a meal was atomically paid.</returns>
     public bool ArriveInn(InnEntity inn, TaskCollectionEntity tasks, InnHeroArrived arrival)
     {
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Inn | VillageWrite.Building | VillageWrite.Dispatch | VillageWrite.Daily);
         if (!inn.Arrive(next, this, tasks, arrival, DateTime.UtcNow.Ticks))
             return false;
 
@@ -88,7 +87,7 @@ public sealed partial class HomeVillageEntity
         if (buildings.Level(inn.buildingId) <= 0 || !buildings.IsAvailable(inn.buildingId, tasks))
             return false;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Inn | VillageWrite.Building | VillageWrite.Dispatch | VillageWrite.Daily);
         if (!inn.SetAutomatic(next, enabled))
             return false;
 
@@ -104,7 +103,7 @@ public sealed partial class HomeVillageEntity
         if (state.inn.workId == null)
             return false;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Inn | VillageWrite.Building | VillageWrite.Dispatch | VillageWrite.Daily);
         next.inn.workId = null;
         next.inn.workProductId = 0;
         next.inn.workEndTicks = 0;
@@ -126,7 +125,7 @@ public sealed partial class HomeVillageEntity
             || !buildings.IsAvailable(60017, tasks))
             return false;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Inn | VillageWrite.Building | VillageWrite.Dispatch | VillageWrite.Daily);
         next.innRevenue -= amount;
         next.inn.collectionReceipts.Add(receiptId, amount);
         next.ObserveDaily(Config.ETaskConditionType.ReceiveBuildingGold, 60017);

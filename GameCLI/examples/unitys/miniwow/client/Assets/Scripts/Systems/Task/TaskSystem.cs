@@ -81,7 +81,8 @@ public sealed partial class TaskSystem : RuntimeSystem
         if (collection.chapterId == 0)
             collection.Restore();
 
-        if (collection.chapterId == 0)
+        bool firstChapter = collection.chapterId == 0;
+        if (firstChapter)
         {
             var settings = Config.Excel.taskSettingConfig[TaskConfigurationIds.settings];
             collection.OpenChapter(settings.InitialChapterID);
@@ -89,7 +90,7 @@ public sealed partial class TaskSystem : RuntimeSystem
 
         bool changed = collection.AdvanceCompletedChapter();
         changed |= collection.DispatchCapabilities(Config.Excel.taskSettingConfig[TaskConfigurationIds.settings]);
-        if (changed)
+        if (changed || firstChapter)
             collection.Save();
 
         PrepareChapterRewards(collection);
@@ -182,9 +183,9 @@ public sealed partial class TaskSystem : RuntimeSystem
     {
         var collection = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         collection.OpenChapter(message.chapterId);
+        SaveIssuedTasks(collection);
         guides.Cancel();
         guidedTaskId = 0;
-        SaveIssuedTasks(collection);
 
         XPluginUtility.PostEvent(new TaskChanged());
     }
@@ -195,6 +196,7 @@ public sealed partial class TaskSystem : RuntimeSystem
     {
         var collection = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         List<TaskEntity> changed = null;
+        List<Config.Task> scheduled = null;
         foreach (var task in collection.GetTasks())
         {
             if (!task.Apply(message))
@@ -203,13 +205,22 @@ public sealed partial class TaskSystem : RuntimeSystem
             changed ??= new List<TaskEntity>();
             changed.Add(task);
             if (collection.QueueDialogue(task))
-                ScheduleDialogue(task.configuration);
+            {
+                scheduled ??= new List<Config.Task>();
+                scheduled.Add(task.configuration);
+            }
         }
 
         if (changed == null)
             return;
 
         collection.Save();
+        if (scheduled != null)
+        {
+            foreach (var row in scheduled)
+                ScheduleDialogue(row);
+        }
+
         foreach (var task in changed)
         {
             if (task.status == TaskStatus.Completed)
@@ -243,11 +254,7 @@ public sealed partial class TaskSystem : RuntimeSystem
         TaskClaimResult result = task.Claim(rewards);
 
         bool issued = result == TaskClaimResult.Claimed && collection.AdvanceCompletedChapter();
-        if (issued)
-        {
-            guides.Cancel();
-            guidedTaskId = 0;
-        }
+        bool chapterChanged = issued;
 
         if (result == TaskClaimResult.Claimed)
             issued |= collection.DispatchCapabilities(Config.Excel.taskSettingConfig[TaskConfigurationIds.settings]);
@@ -256,6 +263,12 @@ public sealed partial class TaskSystem : RuntimeSystem
             SaveIssuedTasks(collection);
         else if (result == TaskClaimResult.Claimed)
             collection.Save();
+
+        if (chapterChanged)
+        {
+            guides.Cancel();
+            guidedTaskId = 0;
+        }
 
         XPluginUtility.PostEvent(new TaskClaimed {
             taskId = message.taskId,

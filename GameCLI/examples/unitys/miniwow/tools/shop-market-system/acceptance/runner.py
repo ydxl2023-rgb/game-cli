@@ -16,7 +16,7 @@ from prepare import ROOT, CACHE, HERE, sha
 sys.path.insert(0, str(ROOT / 'tools/random-dungeon-system'))
 from batch import Routes, protect_current_user, verify_original, key
 from smoke import namespace
-from protect_current_user import typed_native, canonical, digest
+from protect_current_user import canonical, digest
 from window_recording import start_capture, finish_capture, FFMPEG
 from cases import execute, GROUPS
 
@@ -209,7 +209,9 @@ class Review(Routes):
         self.save('final-editor', final)
         self.save('final-console', console)
         actual = namespace()
-        typed = typed_native(actual)
+        typed = json.loads(self.call('MiniwowChapterProbe', 'CapturePreferences'))
+        if self.protection.get('store') != 'isolated-sqlite':
+            raise RuntimeError('Stale protection record')
         result = dict(exactNamespace=actual == read(Path(self.protection['completeNamespace'])),
                       exactTyped=typed == read(Path(self.protection['typed'])), namespaceHash=digest(canonical(actual)),
                       typedHash=digest(canonical(typed)), backupActive=BACKUP.exists(),

@@ -46,7 +46,7 @@ public sealed partial class HomeVillageEntity
             || !state.receipts.Contains(Config.Excel.homeFeatureConfig[settings.FeatureID].RequiredTaskID))
             return false;
 
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Rewards | VillageWrite.Recruit);
         var batch = new Dictionary<int, long>();
         foreach (var item in Config.Excel.firstRechargeConfig[day].Rewards)
         {
@@ -99,7 +99,7 @@ public sealed partial class HomeVillageEntity
     /// <summary>Records presentation without granting anything or touching the purchase state.</summary>
     public void RecordFirstRechargePopup()
     {
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Rewards | VillageWrite.Recruit);
         next.firstRechargePopupDay = DateTime.Now.Day;
         Commit(next);
     }

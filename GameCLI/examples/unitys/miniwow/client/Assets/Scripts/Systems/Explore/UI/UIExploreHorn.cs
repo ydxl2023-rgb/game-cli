@@ -51,10 +51,9 @@ public sealed class UIExploreHorn : UIWidget<VMExploreHorn>
             return false;
 
         var setting = Config.Excel.exploreHornSettingConfig[1];
-        var saved = village.Snapshot();
         long count = village.Count(setting.ItemID);
         long balance = village.Count(setting.CostItemID);
-        int remaining = setting.DayBuyLimit - (saved.explore.horn == null ? 0 : saved.explore.horn.purchased);
+        int remaining = setting.DayBuyLimit - village.hornPurchases;
         vm.Capacity = string.Format(CommonText.Get(Config.Excel.TEXT_EXPLORE_HORN_CAPACITY), count, setting.Capacity);
         vm.CapacityProgress = (float)count / setting.Capacity;
         vm.Amount = setting.OnceBuyNum.ToString();
@@ -67,7 +66,7 @@ public sealed class UIExploreHorn : UIWidget<VMExploreHorn>
         vm.Icon = Config.Excel.homeBuildingItemConfig[setting.ItemID].IconPath;
         vm.ItemFrame = Config.Excel.homeBuildingItemConfig[setting.ItemID].QualityFramePath;
         vm.CostIcon = Config.Excel.homeBuildingItemConfig[setting.CostItemID].SmallIconPath;
-        long deadline = saved.explore.horn == null ? now : saved.explore.horn.nextRefreshTicks;
+        long deadline = village.hornDeadline ?? now;
         long minutes = Math.Max(1, (deadline - now) / TimeSpan.TicksPerMinute);
         string itemName = CommonText.Get(Config.Excel.homeBuildingItemConfig[setting.ItemID].NameTextID);
         vm.Recovery = count >= setting.Capacity

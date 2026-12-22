@@ -612,7 +612,7 @@ public sealed class BlacksmithSystem : RuntimeSystem
         {
             if (action == BlacksmithAction.Forge && result == Config.Excel.TEXT_BLACKSMITH_NO_MATERIAL)
             {
-                var missing = entity.Quote(home.village.CaptureActivity(), out long price);
+                var missing = home.village.Quote(entity, out long price);
                 if (missing.Count != 0)
                 {
                     confirmation.ShowSupply(entity, missing, price);

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Config;
-using Newtonsoft.Json;
 using Oathx.Entity;
 
 /// <summary>Owns the territory and inventory under the same durable village write.</summary>
@@ -40,7 +39,7 @@ public sealed partial class HomeVillageEntity
             && ManorPoints(current).All(p => p.endTime == 0 || p.endTime > now))
             return false;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Manor | VillageWrite.Daily | VillageWrite.Trial);
         var land = next.manor;
         var random = new Random();
         var setup = Excel.manorGlobalConfig[1];
@@ -82,7 +81,7 @@ public sealed partial class HomeVillageEntity
     /// <returns>Detached presentation snapshot.</returns>
     internal ManorView ReadManor(long now)
     {
-        var land = JsonConvert.DeserializeObject<ManorSave>(JsonConvert.SerializeObject(state.manor));
+        var land = VillageCopy.Copy(state.manor);
         var attributes = Excel.manorGlobalConfig[1].AuraAttrs;
         var totals = Excel.manorAuraConfig[land.auraLevel].Totals;
         now = Math.Max(now, land.now);
@@ -144,7 +143,7 @@ public sealed partial class HomeVillageEntity
             || now < state.manor.now || ManorPoints(state.manor).Any(p => p.endTime > 0 && p.endTime <= now))
             return false;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Manor | VillageWrite.Daily | VillageWrite.Trial);
         var land = next.manor;
         var setup = Excel.manorGlobalConfig[1];
         var level = Excel.manorLevelConfig[land.level];

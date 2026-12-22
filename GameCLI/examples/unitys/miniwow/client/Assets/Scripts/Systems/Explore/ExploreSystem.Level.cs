@@ -15,9 +15,8 @@ public sealed partial class ExploreSystem
 
         var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        var saved = home.village.Snapshot();
-        var current = explore.ReadLevel(saved, message.areaId);
-        if (current == null || current.RequiredTaskID != 0 && !saved.receipts.Contains(current.RequiredTaskID))
+        var current = home.village.ExploreLevel(explore, message.areaId);
+        if (current == null || current.RequiredTaskID != 0 && !home.village.HasTaskReceipt(current.RequiredTaskID))
             return;
 
         UISystem.GetSingleton().OpenWidget<UIExploreLevel>(widget =>
@@ -40,7 +39,7 @@ public sealed partial class ExploreSystem
 
         var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        var previous = explore.ReadLevel(home.village.Snapshot(), message.areaId);
+        var previous = home.village.ExploreLevel(explore, message.areaId);
         var status = home.village.UpgradeExploreLevel(explore, message.areaId, message.currentId);
         widget.Invalidate(explore, home.village, widget.ReadArea());
         if (status != ExploreUpgradeStatus.Applied)
@@ -50,7 +49,7 @@ public sealed partial class ExploreSystem
             return;
         }
 
-        var current = explore.ReadLevel(home.village.Snapshot(), message.areaId);
+        var current = home.village.ExploreLevel(explore, message.areaId);
         ReportProgress();
         XPluginUtility.FireEvent(new HomeVillageChanged());
         if (!IsActive())

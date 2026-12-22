@@ -130,7 +130,7 @@ public sealed partial class HomeVillageEntity
         if (!PrepareArena())
             return null;
 
-        return JsonConvert.DeserializeObject<ArenaSave>(JsonConvert.SerializeObject(state.arena));
+        return VillageCopy.Copy(state.arena);
     }
 
     /// <summary>Buys a single configured bundle against the displayed daily count.</summary>
@@ -143,7 +143,7 @@ public sealed partial class HomeVillageEntity
             || Count(rule.TicketItemID) > rule.Limit - rule.OnceBuyNum || Count(rule.CostItemID) < rule.CostItemNum)
             return false;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Arena | VillageWrite.Daily | VillageWrite.Trial);
         next.items[rule.CostItemID] -= rule.CostItemNum;
         Add(next, rule.TicketItemID, rule.OnceBuyNum);
         next.arena.purchased++;
@@ -162,7 +162,7 @@ public sealed partial class HomeVillageEntity
         if (!AcceptArena(revision) || Count(rule.RefreshItemID) < rule.RefreshItemNum)
             return false;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Arena | VillageWrite.Daily | VillageWrite.Trial);
         next.arena.revision++;
         next.arena.Match();
         if (!next.arena.opponents.Except(state.arena.opponents).Any())
@@ -191,7 +191,7 @@ public sealed partial class HomeVillageEntity
             || Count(offer.ItemID) > long.MaxValue - reward)
             return false;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Arena | VillageWrite.Daily | VillageWrite.Trial);
         next.items[offer.PriceItemID] -= price;
         Add(next, offer.ItemID, reward);
         next.arena.exchanged[shopId] = used + quantity;
@@ -210,7 +210,7 @@ public sealed partial class HomeVillageEntity
         if (!AcceptArena(revision) || !ValidArenaTeam(team))
             return false;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Arena | VillageWrite.Daily | VillageWrite.Trial);
         next.arena.defense = team.ToArray();
         next.arena.revision++;
         Commit(next);
@@ -247,12 +247,12 @@ public sealed partial class HomeVillageEntity
         };
 
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Arena | VillageWrite.Daily | VillageWrite.Trial);
         if (!next.SettleArena(revision, result, team, tasks.GetTasks()))
             return false;
 
         Commit(next);
-        record = JsonConvert.DeserializeObject<ArenaRecord>(JsonConvert.SerializeObject(result));
+        record = VillageCopy.Copy(result);
 
         return true;
     }
@@ -265,7 +265,7 @@ public sealed partial class HomeVillageEntity
         if (id <= 0 || !arenaUnlocked || state.arena?.pending != id)
             return false;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Arena | VillageWrite.Daily | VillageWrite.Trial);
         next.arena.pending = 0;
         next.arena.revision++;
         Commit(next);
@@ -281,7 +281,7 @@ public sealed partial class HomeVillageEntity
         if (!arenaUnlocked || state.arena == null || state.arena.speedup == speedup)
             return false;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Arena | VillageWrite.Daily | VillageWrite.Trial);
         next.arena.speedup = speedup;
         Commit(next);
 
@@ -319,7 +319,7 @@ public sealed partial class HomeVillageEntity
 
         if (state.arena == null)
         {
-            var migrated = ActivityCandidate();
+            var migrated = Candidate(VillageWrite.Arena | VillageWrite.Daily | VillageWrite.Trial);
             migrated.StartArena(Excel.arenaSettingConfig[1].UnlockTaskID);
             Commit(migrated);
         }
@@ -328,7 +328,7 @@ public sealed partial class HomeVillageEntity
         if (today <= state.arena.day)
             return today == state.arena.day;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Arena | VillageWrite.Daily | VillageWrite.Trial);
         if (!next.AdvanceArena(today))
             return false;
 

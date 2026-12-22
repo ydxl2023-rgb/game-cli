@@ -274,7 +274,7 @@ public sealed partial class ExploreEntity
                 remainingSeconds = (float)Math.Max(0, (hero.endTicks - now) / (double)TimeSpan.TicksPerSecond),
                 health = HeroEntity.ReadHealth(saved, hero.heroId),
                 maxHealth = HeroEntity.ReadMaxHealth(saved, hero.heroId),
-                hunting = hero.hunting,
+                hunting = VillageCopy.Copy(hero.hunting),
                 position = position,
                 state = hero.phase == ExploreDispatchPhase.Moving ? ExploreMapHeroState.Move
                     : hero.phase == ExploreDispatchPhase.LeavingMap ? ExploreMapHeroState.None : hero.eventState,

@@ -61,6 +61,7 @@ public static class MiniwowRecruitProbe
     /// <summary>Stages only a disposable post-exploration replay after an immutable user backup exists.</summary>
     public static void PrepareReplay()
     {
+        var checkpointData = new MiniwowCheckpoint();
         if (!File.Exists("Library/OpeningQA/first-battle-user-checkpoint.json"))
             throw new InvalidOperationException("Create the immutable current user checkpoint before replay.");
 
@@ -100,13 +101,13 @@ public static class MiniwowRecruitProbe
         village.explore.phase = ExplorePhase.Completed;
         village.explore.completed.Add(1);
         village.explore.counts[4] = 1;
-        PlayerPrefs.SetString(StorageKey.For<TaskSystem, TaskCollectionEntity>(entity => entity.chapterId),
+        checkpointData.SetString(StorageKey.For<TaskSystem, TaskCollectionEntity>(entity => entity.chapterId),
             JsonConvert.SerializeObject(tasks));
-        PlayerPrefs.SetString(StorageKey.For<HomeSystem, HomeEntity>(entity => entity.village),
+        checkpointData.SetString(StorageKey.For<HomeSystem, HomeEntity>(entity => entity.village),
             JsonConvert.SerializeObject(village));
-        PlayerPrefs.SetInt(StorageKey.For<HomeSystem, HomeEntity>(entity => entity.opening),
+        checkpointData.SetInt(StorageKey.For<HomeSystem, HomeEntity>(entity => entity.opening),
             (int)HomeOpeningPhase.AwaitRecruit);
-        PlayerPrefs.Save();
+        checkpointData.Save();
     }
 
     /// <summary>Captures actual task, hero, movie and economic state.</summary>

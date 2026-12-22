@@ -27,6 +27,13 @@ public sealed class IdleProductionSave
     /// <summary>Idle-only portion of each successful request.</summary>
     public Dictionary<string, long> receipts
     { get; set; } = new Dictionary<string, long>();
+
+    /// <summary>Copies elapsed counters only. Accrual never changes the receipt dictionary.</summary>
+    /// <returns>Transient preview with read-only receipt ownership.</returns>
+    internal IdleProductionSave Preview()
+    {
+        return (IdleProductionSave)MemberwiseClone();
+    }
 }
 
 /// <summary>Settles the idle portion of a detached village transaction.</summary>

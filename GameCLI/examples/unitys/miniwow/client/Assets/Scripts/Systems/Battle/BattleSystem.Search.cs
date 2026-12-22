@@ -44,15 +44,15 @@ public sealed partial class BattleSystem
 
     /// <summary>Projects accepted purchases and victories using the original area and quality parameters.</summary>
     /// <param name="saved">Actual committed village archive.</param>
-    private static void ReportSearchProgress(HomeVillageSave saved)
+    private static void ReportSearchProgress(HomeVillageEntity saved)
     {
         XPluginUtility.FireEvent(new TaskProgressReported
         {
             condition = Config.ETaskConditionType.CumulativeExpeditionRefreshTimes,
-            value = saved.explore.search?.purchases.Count ?? 0
+            value = saved.searchPurchases
         });
 
-        var victories = saved.explore.randomEvents.Values.Where(item => item.victories > 0);
+        var victories = saved.CaptureMapEvents().Where(item => item.victories > 0);
         foreach (var area in victories.GroupBy(item => item.areaId))
         {
             XPluginUtility.FireEvent(new TaskProgressReported

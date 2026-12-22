@@ -16,11 +16,13 @@ def summarize(path):
     pct = lambda p: times[math.ceil(p*n)-1]
     mem = [f['memory']/2**20 for f in frames]
     rows = dict(label=path.stem, n=n, seconds=sum(times)/1000, fps=n*1000/sum(times),
-                mean=sum(times)/n,p95=pct(.95),p99=pct(.99),maximum=max(times),
+                mean=sum(times)/n,p50=pct(.50),p95=pct(.95),p99=pct(.99),maximum=max(times),
                 over33=sum(t>33 for t in times),over50=sum(t>50 for t in times),over100=sum(t>100 for t in times),
                 main=avg('main')/1e6,loop=avg('loop')/1e6,camera=avg('camera')/1e6,canvas=avg('canvas')/1e6,
                 allocKiB=avg('alloc')/1024,gc=frames[-1]['gc']-frames[0]['gc'],
                 startMiB=mem[0],endMiB=mem[-1],peakMiB=max(mem),
+                sqlQueries=total('queries'),sqlWrites=total('statements'),
+                commitMs=total('commit')*1000/data['Frequency'],sectionSerializations=total('sections'),
                 requests=total('saves'),writes=total('writes'),maxWrites=max(f['writes'] for f in frames),
                 serialize=per('serial','writes'),write=per('write','writes'),copies=total('copies'),
                 copy=per('copy','copies'),deserialize=per('read','copies'),dispatch=total('dispatch'),

@@ -44,6 +44,7 @@ public static class MiniwowPrebattleProbe
     /// <param name="path">New immutable checkpoint path.</param>
     public static void PrepareReplay(string path)
     {
+        var checkpointData = new MiniwowCheckpoint();
         if (UnityEngine.Object.FindObjectOfType<HomeRuntime>())
             throw new InvalidOperationException("Return to Login before preparing a replay.");
 
@@ -55,22 +56,23 @@ public static class MiniwowPrebattleProbe
         string tasks = StorageKey.For<TaskSystem, TaskCollectionEntity>(entity => entity.chapterId);
 
         var data = new JObject {
-            [opening] = PlayerPrefs.HasKey(opening) ? new JValue(PlayerPrefs.GetInt(opening)) : JValue.CreateNull(),
-            [village] = PlayerPrefs.HasKey(village) ? new JValue(PlayerPrefs.GetString(village)) : JValue.CreateNull(),
-            [tasks] = PlayerPrefs.HasKey(tasks) ? new JValue(PlayerPrefs.GetString(tasks)) : JValue.CreateNull()
+            [opening] = checkpointData.HasKey(opening) ? new JValue(checkpointData.GetInt(opening)) : JValue.CreateNull(),
+            [village] = checkpointData.HasKey(village) ? new JValue(checkpointData.GetString(village)) : JValue.CreateNull(),
+            [tasks] = checkpointData.HasKey(tasks) ? new JValue(checkpointData.GetString(tasks)) : JValue.CreateNull()
         };
 
         File.WriteAllText(path, data.ToString());
         foreach (var property in data.Properties())
-            PlayerPrefs.DeleteKey(property.Name);
+            checkpointData.DeleteKey(property.Name);
 
-        PlayerPrefs.Save();
+        checkpointData.Save();
     }
 
     /// <summary>Restores the exact current-user checkpoint only after the replay session closes.</summary>
     /// <param name="path">Checkpoint created for this replay.</param>
     public static void RestoreUser(string path)
     {
+        var checkpointData = new MiniwowCheckpoint();
         if (UnityEngine.Object.FindObjectOfType<HomeRuntime>())
             throw new InvalidOperationException("Return to Login before restoring progress.");
 
@@ -78,14 +80,14 @@ public static class MiniwowPrebattleProbe
         foreach (var property in data.Properties())
         {
             if (property.Value.Type == JTokenType.Null)
-                PlayerPrefs.DeleteKey(property.Name);
+                checkpointData.DeleteKey(property.Name);
             else if (property.Value.Type == JTokenType.Integer)
-                PlayerPrefs.SetInt(property.Name, (int)property.Value);
+                checkpointData.SetInt(property.Name, (int)property.Value);
             else
-                PlayerPrefs.SetString(property.Name, (string)property.Value);
+                checkpointData.SetString(property.Name, (string)property.Value);
         }
 
-        PlayerPrefs.Save();
+        checkpointData.Save();
     }
 
     /// <summary>Checks real raycast routing before clicking an opening control.</summary>
@@ -248,9 +250,10 @@ public static class MiniwowPrebattleProbe
     /// <summary>Seeds one wounded patient in the separate replay fixture while Login is active.</summary>
     public static void PreparePatient()
     {
+        var checkpointData = new MiniwowCheckpoint();
         MiniwowUiPolishProbe.UseFixture();
         string key = StorageKey.For<HomeSystem, HomeEntity>(entity => entity.village);
-        var data = JObject.Parse(PlayerPrefs.GetString(key));
+        var data = JObject.Parse(checkpointData.GetString(key));
         data["heroId"] = 125;
         data["healthPercent"] = 20;
         data["heroGold"] = 500;
@@ -258,8 +261,8 @@ public static class MiniwowPrebattleProbe
         data["healingEndTicks"] = 0;
         data["innRestEndTicks"] = 0;
         data["items"]["77101"] = 10;
-        PlayerPrefs.SetString(key, data.ToString());
-        PlayerPrefs.Save();
+        checkpointData.SetString(key, data.ToString());
+        checkpointData.Save();
     }
 
     /// <summary>Observes automatic hospital opening after real patient navigation.</summary>
@@ -271,13 +274,14 @@ public static class MiniwowPrebattleProbe
     /// <summary>Seeds an unpurchased herb task in the isolated replay fixture.</summary>
     public static void PrepareShopNavigation()
     {
+        var checkpointData = new MiniwowCheckpoint();
         MiniwowUiPolishProbe.UseFixture();
         string key = StorageKey.For<HomeSystem, HomeEntity>(entity => entity.village);
-        var data = JObject.Parse(PlayerPrefs.GetString(key));
+        var data = JObject.Parse(checkpointData.GetString(key));
         data["purchases"] = 0;
         data["shopPurchases"] = new JObject();
-        PlayerPrefs.SetString(key, data.ToString());
-        PlayerPrefs.Save();
+        checkpointData.SetString(key, data.ToString());
+        checkpointData.Save();
     }
 
     /// <summary>Checks purchase navigation through the real task bar intention.</summary>

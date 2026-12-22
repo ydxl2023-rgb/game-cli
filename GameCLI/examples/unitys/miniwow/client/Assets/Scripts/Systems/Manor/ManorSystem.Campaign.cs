@@ -85,7 +85,7 @@ public sealed partial class ManorSystem
 
         campaignPage = page;
         campaignSecond = view.seconds;
-        view.playerName = home.Snapshot().profile.playerName;
+        view.playerName = home.playerName;
         view.avatar = string.Empty;
 
         widget.Invalidate(view);

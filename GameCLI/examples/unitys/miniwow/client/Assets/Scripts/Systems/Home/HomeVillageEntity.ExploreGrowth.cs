@@ -10,7 +10,7 @@ public sealed partial class HomeVillageEntity
         if (!explore.NeedsHornUpdate(state, now))
             return false;
 
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Regions | VillageWrite.Horn);
         if (!explore.AdvanceHorn(next, now))
             return false;
 
@@ -25,7 +25,7 @@ public sealed partial class HomeVillageEntity
     /// <returns>Actual purchase result without a second reward grant.</returns>
     public ExploreHornStatus BuyExploreHorn(ExploreEntity explore, string purchaseId)
     {
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Regions | VillageWrite.Horn);
         var status = explore.BuyHorn(next, purchaseId, System.DateTime.UtcNow.Ticks);
         if (status == ExploreHornStatus.Applied)
             Commit(next);
@@ -40,7 +40,7 @@ public sealed partial class HomeVillageEntity
     /// <returns>The accepted or rejected original transition.</returns>
     public ExploreUpgradeStatus UpgradeExploreLevel(ExploreEntity explore, int areaId, int expectedCurrentId)
     {
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Regions | VillageWrite.Horn);
         var status = explore.UpgradeLevel(next, areaId, expectedCurrentId);
         if (status == ExploreUpgradeStatus.Applied)
             Commit(next);

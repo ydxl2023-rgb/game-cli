@@ -129,7 +129,7 @@ public sealed partial class HomeVillageEntity
         if (daily != null && daily.day >= day && !login)
             return;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Daily);
         next.IssueDaily(day);
         if (login)
             next.ObserveDaily(ETaskConditionType.Login);
@@ -146,7 +146,7 @@ public sealed partial class HomeVillageEntity
         if (daily == null || day != daily.day || day != HomeVillageSave.dailyDay)
             return granted;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Daily);
         if (stage == 0)
         {
             foreach (var row in next.daily.Rows())

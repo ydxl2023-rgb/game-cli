@@ -90,7 +90,7 @@ public sealed partial class HomeVillageEntity
             || campaignDeadline != 0 && command != CampaignControl.Close && command != CampaignControl.Confirm)
             return Excel.TEXT_CAMPAIGN_REJECT;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Manor | VillageWrite.Daily | VillageWrite.Trial);
         var save = next.campaign;
         var setup = Excel.manorCampaignGlobalConfig[1];
         int stage = campaignStage;

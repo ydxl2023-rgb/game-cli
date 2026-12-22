@@ -121,7 +121,7 @@ public sealed class UIInn : UIWidget<VMInn>
             return;
 
         var village = home.village;
-        var state = village.Snapshot();
+        var state = village.CaptureDiners();
         var services = inn.CaptureServices(village);
         int levelNumber = village.buildings.Level(inn.buildingId);
         var level = Config.Excel.homeBuildingLevelConfig[inn.buildingId * 1000 + Math.Max(1, levelNumber)];
@@ -131,7 +131,7 @@ public sealed class UIInn : UIWidget<VMInn>
         var selected = services.Single(service => service.productId == selectedProductId);
         vm.Title = string.Format(CommonText.Get(Config.Excel.TEXT_INN_LEVEL), levelNumber);
         vm.Gold = village.Count(village.configuration.GoldID).ToString();
-        vm.Gem = home.Snapshot().profile.gem.ToString();
+        vm.Gem = home.gem.ToString();
         presentation.Invalidate(level.ID, services.Sum(service => village.Count(service.productId)), selected.price);
         presentation.InvalidateUpgrade(village, tasks, level);
         vm.RepairVisible = levelNumber == 0;
@@ -150,7 +150,7 @@ public sealed class UIInn : UIWidget<VMInn>
         vm.PriceBonus = "+" + level.PricePercent + "%";
         vm.TimeBonus = "-" + level.CutSeconds + "s";
         vm.CapacityBonus = level.Capacity.ToString();
-        automatic = state.inn.automatic;
+        automatic = state.automatic;
         vm.AutoSelected = automatic;
         vm.Automatic = CommonText.Get(automatic ? Config.Excel.TEXT_INN_AUTO_ON : Config.Excel.TEXT_INN_AUTO_OFF);
         RefreshRecipes(services, village);
@@ -316,13 +316,13 @@ public sealed class UIInn : UIWidget<VMInn>
 
     /// <summary>Projects only actual paid occupants of the original dining room.</summary>
     /// <param name="state">One committed snapshot.</param>
-    private void RefreshDiners(HomeVillageSave state)
+    private void RefreshDiners(InnSave state)
     {
         for (int index = vm.Diners.Count - 1; index >= 0; index--)
-            if (!state.inn.visits.TryGetValue(vm.Diners[index].heroId, out var visit)
+            if (!state.visits.TryGetValue(vm.Diners[index].heroId, out var visit)
                 || visit.phase != InnVisitPhase.Dining)
                 vm.Diners.RemoveAt(index);
-        foreach (var visit in state.inn.visits.Values.Where(item => item.phase == InnVisitPhase.Dining))
+        foreach (var visit in state.visits.Values.Where(item => item.phase == InnVisitPhase.Dining))
             if (!vm.Diners.Exists(item => item.heroId == visit.heroId))
                 vm.Diners.Add(new VMInnDiner { heroId = visit.heroId });
 

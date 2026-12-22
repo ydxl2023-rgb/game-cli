@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using Newtonsoft.Json;
 
 /// <summary>Local scheduled and paid searches using the original region, level and event definitions.</summary>
 public sealed partial class ExploreEntity
@@ -132,8 +131,7 @@ public sealed partial class ExploreEntity
         foreach (var item in active.Except(occupied))
             RetireEvent(next, item);
         foreach (var item in result.discoveries)
-            events.Add(item.eventId, JsonConvert.DeserializeObject<ExploreRandomEventSave>(
-                JsonConvert.SerializeObject(item)));
+            events.Add(item.eventId, VillageCopy.Copy(item));
 
         return result;
     }

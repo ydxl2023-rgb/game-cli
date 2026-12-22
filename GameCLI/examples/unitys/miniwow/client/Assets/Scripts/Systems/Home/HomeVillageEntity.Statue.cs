@@ -183,7 +183,7 @@ public sealed partial class HomeVillageEntity
             || target.inStatue || Excel.totemConfig[target.defId].Part != part)
             return false;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Statue);
         foreach (var item in next.totems.Values)
         {
             if (item.inStatue && Excel.totemConfig[item.defId].Part == part)
@@ -214,7 +214,7 @@ public sealed partial class HomeVillageEntity
         if (!AcceptStatue(revision))
             return false;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Statue);
         var row = NextStrengthening(next, part);
         if (row == null)
             return false;
@@ -261,7 +261,7 @@ public sealed partial class HomeVillageEntity
         if (!AcceptStatue(revision) || !CanPromoteTotem(id))
             return false;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Statue);
         var seal = next.totems[id];
         var row = Excel.totemConfig[seal.defId];
         seal.defId = row.NextID;
@@ -294,7 +294,7 @@ public sealed partial class HomeVillageEntity
         if (!AcceptStatue(revision) || ids == null || ids.Count == 0 || ids.Count > 100)
             return false;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Statue);
         var amounts = new Dictionary<int, long>();
         foreach (long id in ids)
         {

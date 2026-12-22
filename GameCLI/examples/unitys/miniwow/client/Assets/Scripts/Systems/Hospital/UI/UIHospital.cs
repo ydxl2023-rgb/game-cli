@@ -165,7 +165,7 @@ public sealed class UIHospital : UIWidget<VMHospital>
 
         var selected = services.Single(service => service.productId == selectedProductId);
         vm.Title = string.Format(CommonText.Get(Config.Excel.TEXT_HOSPITAL_LEVEL_LABEL), levelNumber);
-        vm.Gem = home.Snapshot().profile.gem.ToString();
+        vm.Gem = home.gem.ToString();
         vm.PriceBonus = "+" + level.PricePercent + "%";
         vm.TimeBonus = "-" + level.CutSeconds + "s";
         vm.CapacityBonus = level.Capacity.ToString();

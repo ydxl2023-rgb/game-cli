@@ -75,7 +75,7 @@ public sealed partial class HomeVillageEntity
 
         if (!saved.IsOpen(date, setting.DurationDays))
         {
-            var expired = Snapshot();
+            var expired = Candidate(VillageWrite.Trial);
             expired.growthTrial.Seal(CaptureTrial(saved, setting.DurationDays, 0));
             Commit(expired);
 
@@ -85,7 +85,7 @@ public sealed partial class HomeVillageEntity
         int day = (int)(date - saved.period + 1);
         if (date > saved.lastLogin)
         {
-            var next = Snapshot();
+            var next = Candidate(VillageWrite.Trial);
             next.growthTrial.Visit(date);
             Commit(next);
             saved = state.growthTrial;
@@ -112,7 +112,7 @@ public sealed partial class HomeVillageEntity
             return false;
 
         var rewards = Excel.taskConfig[taskId].Rewards.ToDictionary(item => item.Id, item => item.Num);
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Trial);
         next.growthTrial.tasks.Add(taskId, rewards);
 
         return CommitTrial(next, rewards);
@@ -133,7 +133,7 @@ public sealed partial class HomeVillageEntity
         var row = Excel.growthTrialProgressConfig[id];
         var rewards = isEx ? row.HightRewards.ToDictionary(item => item.Id, item => item.Num)
             : row.Rewards.ToDictionary(item => item.Id, item => item.Num);
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Trial);
         var receipts = isEx ? next.growthTrial.extra : next.growthTrial.normal;
         receipts.Add(id, rewards);
         if (!CommitTrial(next, rewards))
@@ -181,7 +181,7 @@ public sealed partial class HomeVillageEntity
 
                         if (value >= row.FinishValue)
                         {
-                            next ??= Snapshot();
+                            next ??= Candidate(VillageWrite.Trial);
                             next.growthTrial.equipped.Add(id);
                         }
                     }

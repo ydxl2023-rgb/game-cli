@@ -12,12 +12,13 @@ public static class MiniwowExploreDispatchProbe
     /// <summary>Stages actual source-capacity energy before login using the existing protected fixture owner.</summary>
     public static void Prepare()
     {
+        var checkpointData = new MiniwowCheckpoint();
         MiniwowFirstBattleProbe.Prepare(true);
         string key = StorageKey.For<HomeSystem, HomeEntity>(entity => entity.village);
-        var saved = JsonConvert.DeserializeObject<HomeVillageSave>(PlayerPrefs.GetString(key));
+        var saved = JsonConvert.DeserializeObject<HomeVillageSave>(checkpointData.GetString(key));
         saved.energyPercent = 100;
-        PlayerPrefs.SetString(key, JsonConvert.SerializeObject(saved));
-        PlayerPrefs.Save();
+        checkpointData.SetString(key, JsonConvert.SerializeObject(saved));
+        checkpointData.Save();
     }
 
     /// <summary>Reads actual durable owners and real actor positions without changing any presentation.</summary>

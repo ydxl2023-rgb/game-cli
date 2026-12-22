@@ -1,0 +1,46 @@
+PASS initial version
+PASS migration
+PASS read metadata pragma
+PASS migration once
+PASS migration gap
+PASS insert
+PASS unicode injection NUL
+PASS numeric precision
+PASS blob null
+PASS blob copy
+PASS bool
+PASS missing parameter
+PASS extra parameter
+PASS decimal
+PASS NaN
+PASS unsigned overflow
+PASS multiple statements
+PASS tail no writes
+PASS query mutation
+PASS manual transaction
+PASS manual version
+PASS rollback
+PASS rollback count
+PASS nested transaction
+PASS migration rollback
+PASS atomic schema version
+PASS engine rollback aborts transaction
+PASS no autocommit after engine rollback
+PASS dispose callback rejected
+PASS FK
+PASS deferred FK rejects commit
+PASS callback completed before failed commit
+PASS failed commit rolled back
+PASS second writer SQLITE_BUSY
+PASS no busy insert
+PASS connection metrics
+PASS writer
+PASS concurrent isolation
+PASS committed read
+PASS shared column ordinals
+PASS integrity check
+SQLite 3.54.1 journal=delete synchronous=2
+PASS disk reopen
+PASS disposed
+PASS released handles
+Assertions=44

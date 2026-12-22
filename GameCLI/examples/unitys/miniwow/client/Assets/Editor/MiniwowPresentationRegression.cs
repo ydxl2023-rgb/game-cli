@@ -28,6 +28,7 @@ public static class MiniwowPresentationRegression
     /// <returns>The detached fixture's identity and balances.</returns>
     public static string Seed()
     {
+        var checkpointData = new MiniwowCheckpoint();
         if (!File.Exists(checkpoint) || UnityEngine.Object.FindObjectOfType<HomeRuntime>())
             throw new InvalidOperationException("Seed requires the protected checkpoint and no live Home.");
 
@@ -58,12 +59,12 @@ public static class MiniwowPresentationRegression
             if (claimed)
                 save.receipts.Add(id);
         }
-        PlayerPrefs.SetString(StorageKey.For<HomeSystem, HomeEntity>(entity => entity.village),
+        checkpointData.SetString(StorageKey.For<HomeSystem, HomeEntity>(entity => entity.village),
             JsonConvert.SerializeObject(save));
-        PlayerPrefs.SetString(StorageKey.For<TaskSystem, TaskCollectionEntity>(entity => entity.chapterId),
+        checkpointData.SetString(StorageKey.For<TaskSystem, TaskCollectionEntity>(entity => entity.chapterId),
             JsonConvert.SerializeObject(tasks));
-        PlayerPrefs.SetInt(HomeEntity.OpeningStorageKey(), (int)HomeOpeningPhase.AwaitRecruit);
-        PlayerPrefs.Save();
+        checkpointData.SetInt(HomeEntity.OpeningStorageKey(), (int)HomeOpeningPhase.AwaitRecruit);
+        checkpointData.Save();
         Application.runInBackground = true;
 
         return new JObject { ["isolated"] = true, ["heroes"] = new JArray(125, 129, 133),
@@ -123,8 +124,9 @@ public static class MiniwowPresentationRegression
     /// <returns>Detailed archived-report and missing-field restoration evidence.</returns>
     public static string VerifyLegacy()
     {
+        var checkpointData = new MiniwowCheckpoint();
         string key = StorageKey.For<HomeSystem, HomeEntity>(entity => entity.village);
-        string original = PlayerPrefs.GetString(key);
+        string original = checkpointData.GetString(key);
         var legacyText = File.ReadAllText("../tools/first-battle/mw024/acceptance/legacy-report.json");
         var legacy = JsonConvert.DeserializeObject<FightReport>(legacyText);
         var captured = legacy.Capture();
@@ -140,11 +142,12 @@ public static class MiniwowPresentationRegression
         HomeVillageEntity fixture = null;
         try
         {
-            PlayerPrefs.SetString(key, candidate.ToString());
-            string before = PlayerPrefs.GetString(key);
+            checkpointData.SetString(key, candidate.ToString());
+            checkpointData.Save();
+            string before = checkpointData.GetString(key);
             fixture = new HomeVillageEntity(0);
             var saved = JObject.FromObject(fixture.Snapshot());
-            bool unchanged = before == PlayerPrefs.GetString(key);
+            bool unchanged = before == checkpointData.GetString(key);
             bool preserved = JToken.DeepEquals(receipts, saved["receipts"])
                 && JToken.DeepEquals(fights, saved["fightReceipts"])
                 && JToken.DeepEquals(JToken.FromObject(captured), saved["lastFight"]);
@@ -162,8 +165,8 @@ public static class MiniwowPresentationRegression
         finally
         {
             fixture?.Destroy();
-            PlayerPrefs.SetString(key, original);
-            PlayerPrefs.Save();
+            checkpointData.SetString(key, original);
+            checkpointData.Save();
         }
     }
 
@@ -292,12 +295,13 @@ public static class MiniwowPresentationRegression
     /// <returns>The exact three-key restore result.</returns>
     private static string VerifyRestored()
     {
+        var checkpointData = new MiniwowCheckpoint();
         var saved = JObject.Parse(File.ReadAllText(checkpoint));
         foreach (var entry in saved.Properties())
         {
-            bool equal = entry.Value.Type == JTokenType.Null ? !PlayerPrefs.HasKey(entry.Name)
-                : entry.Value.Type == JTokenType.Integer ? PlayerPrefs.GetInt(entry.Name) == (int)entry.Value
-                : PlayerPrefs.GetString(entry.Name) == (string)entry.Value;
+            bool equal = entry.Value.Type == JTokenType.Null ? !checkpointData.HasKey(entry.Name)
+                : entry.Value.Type == JTokenType.Integer ? checkpointData.GetInt(entry.Name) == (int)entry.Value
+                : checkpointData.GetString(entry.Name) == (string)entry.Value;
             if (!equal)
                 throw new InvalidOperationException("Original player preference differs: " + entry.Name);
         }

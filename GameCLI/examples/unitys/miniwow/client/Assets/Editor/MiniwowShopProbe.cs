@@ -13,34 +13,37 @@ public static class MiniwowShopProbe
     /// <summary>Prepares an isolated post-repair onboarding fixture from the saved user checkpoint.</summary>
     public static void PrepareReplay()
     {
+        var checkpointData = new MiniwowCheckpoint();
         MiniwowHospitalProbe.PrepareReplay();
         string key = StorageKey.For<TaskSystem, TaskCollectionEntity>(entity => entity.chapterId);
-        var tasks = JsonConvert.DeserializeObject<TaskCollectionSave>(PlayerPrefs.GetString(key));
+        var tasks = JsonConvert.DeserializeObject<TaskCollectionSave>(checkpointData.GetString(key));
         var repair = tasks.tasks.Single(task => task.id == 60101);
         repair.status = TaskStatus.Claimed;
         repair.progress = 1;
-        PlayerPrefs.SetString(key, JsonConvert.SerializeObject(tasks));
+        checkpointData.SetString(key, JsonConvert.SerializeObject(tasks));
         string villageKey = StorageKey.For<HomeSystem, HomeEntity>(entity => entity.village);
-        var village = JsonConvert.DeserializeObject<HomeVillageSave>(PlayerPrefs.GetString(villageKey));
+        var village = JsonConvert.DeserializeObject<HomeVillageSave>(checkpointData.GetString(villageKey));
         village.buildings[60018] = 1;
         village.receipts.Add(60101);
-        PlayerPrefs.SetString(villageKey, JsonConvert.SerializeObject(village));
-        PlayerPrefs.Save();
+        checkpointData.SetString(villageKey, JsonConvert.SerializeObject(village));
+        checkpointData.Save();
     }
 
     /// <summary>Exercises transaction rejections using isolated persistence and restores it exactly.</summary>
     /// <returns>Validated rule outcomes.</returns>
     public static string VerifyRules()
     {
+        var checkpointData = new MiniwowCheckpoint();
         string key = StorageKey.For<HomeSystem, HomeEntity>(entity => entity.village);
-        string saved = PlayerPrefs.GetString(key);
+        string saved = checkpointData.GetString(key);
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var offer = Config.Excel.shopGoodsConfig[6001];
         try
         {
             var data = JsonConvert.DeserializeObject<HomeVillageSave>(saved);
             data.items[offer.CurrencyID] = 29;
-            PlayerPrefs.SetString(key, JsonConvert.SerializeObject(data));
+            checkpointData.SetString(key, JsonConvert.SerializeObject(data));
+            checkpointData.Save();
             var inventory = new HomeVillageEntity(0);
             var shop = new ShopEntity();
             shop.Select(offer.ID, inventory, tasks);
@@ -54,14 +57,16 @@ public static class MiniwowShopProbe
 
             data.items[offer.CurrencyID] = 100;
             data.shopPurchases[6001] = offer.Limit;
-            PlayerPrefs.SetString(key, JsonConvert.SerializeObject(data));
+            checkpointData.SetString(key, JsonConvert.SerializeObject(data));
+            checkpointData.Save();
             inventory = new HomeVillageEntity(0);
             var sold = shop.Select(offer.ID, inventory, tasks);
             if (sold != ShopPurchaseResult.SoldOut || inventory.Count(offer.CurrencyID) != 100)
                 throw new System.InvalidOperationException("Exhausted stock modified inventory.");
 
             data.shopPurchases[6001] = 0;
-            PlayerPrefs.SetString(key, JsonConvert.SerializeObject(data));
+            checkpointData.SetString(key, JsonConvert.SerializeObject(data));
+            checkpointData.Save();
             inventory = new HomeVillageEntity(0);
             long before = inventory.Count(offer.ItemID);
             shop.Select(offer.ID, inventory, tasks);
@@ -81,8 +86,8 @@ public static class MiniwowShopProbe
         }
         finally
         {
-            PlayerPrefs.SetString(key, saved);
-            PlayerPrefs.Save();
+            checkpointData.SetString(key, saved);
+            checkpointData.Save();
         }
     }
 

@@ -455,7 +455,7 @@ public sealed class UISevenDaySign : UIWidget<VMSevenDaySign>
             .Distinct().Select(key => Excel.heroAbilityConfig[key]).Where(item => item.Slot == skill.Slot)
             .OrderBy(item => item.Level).ToArray();
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        int star = home.village.Snapshot().growth.TryGetValue(id, out var progress) ? progress.star : 0;
+        int star = home.village.OwnedStar(id);
         skillTitle.SetQuality(skill.Quality);
         vm.BubbleName = Localized(skill.Name);
         vm.BubbleIcon = skill.Icon;

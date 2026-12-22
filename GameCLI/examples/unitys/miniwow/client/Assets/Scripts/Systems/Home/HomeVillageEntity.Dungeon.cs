@@ -1,22 +1,28 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Newtonsoft.Json;
 
 /// <summary>Random encounters and tax use the existing village transaction boundary.</summary>
 public sealed partial class HomeVillageEntity
 {
+    /// <summary>Unflushed elapsed time for the on-screen production counter.</summary>
+    private IdleProductionSave previewIdle;
+
+    /// <summary>Uses the committed window until the first elapsed second.</summary>
+    private IdleProductionSave idleWindow
+    { get { return previewIdle ?? state.idle; } }
+
     /// <summary>Active production stage in source order.</summary>
     public int idleStage
-    { get { return state.idle.stageId; } }
+    { get { return idleWindow.stageId; } }
 
     /// <summary>Effective duration of the current production window.</summary>
     public long idleDuration
-    { get { return state.idle.elapsedMs; } }
+    { get { return idleWindow.elapsedMs; } }
 
     /// <summary>Whole pending gold before the minimum-time check.</summary>
     public long idleGold
-    { get { return state.idle.pending; } }
+    { get { return idleWindow.pending; } }
 
     /// <summary>Whether the original explore tab should display the full-window notification.</summary>
     public bool idleFull
@@ -24,7 +30,7 @@ public sealed partial class HomeVillageEntity
 
     /// <summary>Whether a combined request would include production.</summary>
     public bool idleAvailable
-    { get { return IdleProduction.Available(state.idle); } }
+    { get { return IdleProduction.Available(idleWindow); } }
 
     /// <summary>Delivered tax available to the original tax page.</summary>
     public long taxBalance
@@ -53,8 +59,7 @@ public sealed partial class HomeVillageEntity
     /// <returns>Detached exploration events in discovery order.</returns>
     public ExploreRandomEventSave[] CaptureRandomEvents()
     {
-        return JsonConvert.DeserializeObject<ExploreRandomEventSave[]>(
-            JsonConvert.SerializeObject(state.explore.randomEvents.Values));
+        return state.explore.randomEvents.Values.Select(VillageCopy.Copy).ToArray();
     }
 
     /// <summary>Reads one detached discovery using its actual instance identity.</summary>
@@ -65,14 +70,18 @@ public sealed partial class HomeVillageEntity
         if (string.IsNullOrEmpty(eventId) || !state.explore.randomEvents.TryGetValue(eventId, out var value))
             return null;
 
-        return JsonConvert.DeserializeObject<ExploreRandomEventSave>(JsonConvert.SerializeObject(value));
+        var copy = VillageCopy.Copy(value);
+        if (copy.status == ExploreRandomEventStatus.Assembled)
+            copy.assembly = MiniwowStore.Report(copy.reportId);
+
+        return copy;
     }
 
     /// <summary>Captures all committed hero income for the tax report.</summary>
     /// <returns>Detached conserved income and delivery records.</returns>
     public HomeHeroTaxSave[] CaptureTaxes()
     {
-        return JsonConvert.DeserializeObject<HomeHeroTaxSave[]>(JsonConvert.SerializeObject(state.tax.entries.Values));
+        return state.tax.entries.Values.Select(VillageCopy.Copy).ToArray();
     }
 
     /// <summary>Captures only outstanding tax and material bags for actual village navigation.</summary>
@@ -83,7 +92,7 @@ public sealed partial class HomeVillageEntity
         if (pending.Length == 0)
             return Array.Empty<HomeHeroTaxSave>();
 
-        return JsonConvert.DeserializeObject<HomeHeroTaxSave[]>(JsonConvert.SerializeObject(pending));
+        return pending.Select(VillageCopy.Copy).ToArray();
     }
 
     /// <summary>Claims the original event reward separately from monster gold and tax.</summary>
@@ -96,7 +105,7 @@ public sealed partial class HomeVillageEntity
             return false;
 
         var definition = Config.Excel.exploreRandomEventConfig[current.defId];
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Events);
         for (int index = 0; index < definition.RewardItemIDs.Count; index++)
             Add(next, definition.RewardItemIDs[index], definition.RewardAmounts[index]);
 
@@ -116,7 +125,7 @@ public sealed partial class HomeVillageEntity
             || current.status != ExploreRandomEventStatus.Assembled || current.attemptId != attemptId)
             return false;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Events);
         next.explore.randomEvents[eventId].status = ExploreRandomEventStatus.Available;
         Commit(next);
 
@@ -141,7 +150,7 @@ public sealed partial class HomeVillageEntity
             || IsInnServing(heroId) || IsHospitalServing(heroId) || IsGraveyardVisiting(heroId))
             return false;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Tax);
         if (!TaxEntity.SubmitHeroTax(next, heroId, receiptId))
             return false;
 
@@ -157,7 +166,7 @@ public sealed partial class HomeVillageEntity
         if (!tasks.IsClaimed(IdleProduction.settings.RequiredTaskID))
             return;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Idle);
         if (IdleProduction.Advance(next, true, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()))
             Commit(next);
     }
@@ -173,11 +182,22 @@ public sealed partial class HomeVillageEntity
         long now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
         long before = idleDuration / 1000;
         bool capped = idleFull;
-        if (save || !capped && now - state.idle.throughMs >= 1000 - idleDuration % 1000)
-            IdleProduction.Accrue(state.idle, now);
+        if (!save && (capped || now - idleWindow.throughMs < 1000 - idleDuration % 1000))
+            return false;
 
-        if (save || !capped && idleFull)
-            Commit(ActivityCandidate());
+        var window = idleWindow.Preview();
+        IdleProduction.Accrue(window, now);
+        if (save || window.elapsedMs >= IdleProduction.settings.MaxSeconds * 1000L)
+        {
+            if (window.throughMs != state.idle.throughMs)
+            {
+                var next = Candidate(VillageWrite.Core);
+                next.idle = window;
+                Commit(next);
+            }
+        }
+        else
+            previewIdle = window;
 
         return idleDuration / 1000 != before;
     }
@@ -188,10 +208,10 @@ public sealed partial class HomeVillageEntity
     /// <returns>Whether this tax-only request committed.</returns>
     public bool ReceiveTax(string receiptId, long amount)
     {
-        if (string.IsNullOrEmpty(receiptId) || state.idle.receipts.ContainsKey(receiptId))
+        if (string.IsNullOrEmpty(receiptId) || idleWindow.receipts.ContainsKey(receiptId))
             return false;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Tax);
         if (!TaxEntity.ReceiveTax(next, receiptId, amount, configuration.GoldID))
             return false;
 
@@ -208,7 +228,7 @@ public sealed partial class HomeVillageEntity
     public bool ReceiveIncome(string receiptId, long amount, out long total)
     {
         long now = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Idle | VillageWrite.Tax);
         if (!IdleProduction.Receive(next, receiptId, amount, configuration.GoldID, now, out total))
             return false;
 
@@ -221,9 +241,7 @@ public sealed partial class HomeVillageEntity
     /// <returns>Current discovery and reward status for each map instance.</returns>
     internal ExploreRandomEventSave[] CaptureMapEvents()
     {
-        string json = JsonConvert.SerializeObject(state.explore.randomEvents.Values, activitySettings);
-
-        return JsonConvert.DeserializeObject<ExploreRandomEventSave[]>(json, activitySettings);
+        return state.explore.randomEvents.Values.Select(VillageCopy.Copy).ToArray();
     }
 
     /// <summary>Commits the nonrefundable horn and frozen attempt at successful assembly.</summary>
@@ -251,7 +269,7 @@ public sealed partial class HomeVillageEntity
             || report.materialDrops == null || Count(definition.CostItemID) < definition.CostAmount))
             return false;
 
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Events | VillageWrite.Daily | VillageWrite.Trial);
         var accepted = next.explore.randomEvents[report.eventId];
         if (!updating)
         {
@@ -262,12 +280,15 @@ public sealed partial class HomeVillageEntity
             accepted.attemptId = report.attemptId;
             accepted.status = ExploreRandomEventStatus.Assembled;
         }
-        report.taxRate = updating ? current.assembly.taxRate
+        var previous = updating ? MiniwowStore.Report(current.reportId) : null;
+        int rate = updating ? previous.taxRate
             : Config.Excel.homeSettlementConfig[state.settlementLevel].Tax;
         accepted.assembly = report.Capture();
+        accepted.assembly.taxRate = rate;
         if (updating)
-            accepted.assembly.materialDrops = current.assembly.materialDrops;
+            accepted.assembly.materialDrops = previous.materialDrops;
         Commit(next);
+        report.taxRate = rate;
 
         return true;
     }
@@ -282,8 +303,8 @@ public sealed partial class HomeVillageEntity
             || current.status != ExploreRandomEventStatus.Assembled || current.attemptId != report.attemptId)
             return false;
 
-        var settled = current.assembly.Capture();
-        var next = Snapshot();
+        var settled = MiniwowStore.Report(current.reportId);
+        var next = Candidate(VillageWrite.Events | VillageWrite.Tax | VillageWrite.Clears);
         settled.rewardCount = 0;
         settled.grantedRewards = new List<FightReward>();
         TaxEntity.AccrueBattleIncome(next, settled);
@@ -302,8 +323,7 @@ public sealed partial class HomeVillageEntity
             itemId = reward.itemId,
             amount = reward.amount
         }).ToList();
-        report.settlement = JsonConvert.DeserializeObject<FightSettlementContext>(
-            JsonConvert.SerializeObject(settled.settlement));
+        report.settlement = VillageCopy.Copy(settled.settlement);
 
         return true;
     }

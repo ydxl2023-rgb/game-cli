@@ -18,6 +18,7 @@ description: 整理和使用 com.oathx.* Unity 框架的开发规范，按框架
 | [core](core/SKILL.md) | XApp、插件、系统生命周期与事件 |
 | [widget](widget/SKILL.md) | UIWidget、VM、Binding 与 Metadata |
 | [widget-extension](widget-extension/SKILL.md) | UISystem、页面打开关闭与 Fancy 列表 |
+| [sql](sql/SKILL.md) | SQLite 参数绑定、迁移、同步事务及原生平台适配 |
 | [entity](entity/SKILL.md) | XEntity、实体管理与数据刷新 |
 | [rpc](rpc/SKILL.md) | 网络会话、协议与业务通信接入 |
 | [rpc-protocol](rpc-protocol/SKILL.md) | 通信消息命名、Req 前缀与发送/接收协议契约 |

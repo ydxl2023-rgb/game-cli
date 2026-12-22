@@ -40,10 +40,8 @@ public static class MiniwowProgressProbe
 
         var type = typeof(HomeVillageEntity);
         var capture = type.GetMethod("CaptureActivity", BindingFlags.Instance | BindingFlags.NonPublic);
-        var settings = type.GetField("activitySettings", BindingFlags.Static | BindingFlags.NonPublic);
         var activity = (HomeVillageSave)capture.Invoke(home.village, null);
-        var serializer = JsonSerializer.Create((JsonSerializerSettings)settings.GetValue(null));
-        snapshot["save"] = JObject.FromObject(activity, serializer);
+        snapshot["save"] = JObject.FromObject(activity);
         snapshot["projection"] = "activity";
 
         return snapshot.ToString(Formatting.None);

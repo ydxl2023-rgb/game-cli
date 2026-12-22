@@ -58,7 +58,7 @@ public sealed partial class HomeVillageEntity
             : !GmItems().ContainsKey(id) || Count(id) != expected)
             return false;
 
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Horn);
         if (!wallets)
         {
             Add(next, id, amount);

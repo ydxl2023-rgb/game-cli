@@ -14,6 +14,7 @@ public static class MiniwowVillageProbe
     /// <summary>Preserves the exact pre-test task, opening and village saves.</summary>
     public static void SaveCheckpoint()
     {
+        var checkpointData = new MiniwowCheckpoint();
         string[] keys = {
             StorageKey.For<HomeSystem, HomeEntity>(entity => entity.opening),
             StorageKey.For<HomeSystem, HomeEntity>(entity => entity.village),
@@ -22,7 +23,7 @@ public static class MiniwowVillageProbe
 
         var saved = new JObject();
         foreach (string key in keys)
-            saved[key] = PlayerPrefs.HasKey(key) ? PlayerPrefs.GetString(key) : null;
+            saved[key] = checkpointData.HasKey(key) ? checkpointData.GetString(key) : null;
 
         File.WriteAllText("Library/OpeningQA/village-checkpoint.json", saved.ToString());
     }
@@ -30,21 +31,23 @@ public static class MiniwowVillageProbe
     /// <summary>Restores the pre-test save before stopping the editor play session.</summary>
     public static void RestoreCheckpoint()
     {
+        var checkpointData = new MiniwowCheckpoint();
         var saved = JObject.Parse(File.ReadAllText("Library/OpeningQA/village-checkpoint.json"));
         foreach (var property in saved.Properties())
         {
             if (property.Value.Type == JTokenType.Null)
-                PlayerPrefs.DeleteKey(property.Name);
+                checkpointData.DeleteKey(property.Name);
             else
-                PlayerPrefs.SetString(property.Name, (string)property.Value);
+                checkpointData.SetString(property.Name, (string)property.Value);
         }
 
-        PlayerPrefs.Save();
+        checkpointData.Save();
     }
 
     /// <summary>Prepares an isolated replay of only these five tasks while retaining the user's checkpoint.</summary>
     public static void PrepareReplay()
     {
+        var checkpointData = new MiniwowCheckpoint();
         var saved = JObject.Parse(File.ReadAllText("Library/OpeningQA/village-checkpoint.json"));
         string key = StorageKey.For<TaskSystem, TaskCollectionEntity>(entity => entity.chapterId);
         var tasks = JsonConvert.DeserializeObject<TaskCollectionSave>((string)saved[key]);
@@ -57,24 +60,32 @@ public static class MiniwowVillageProbe
             }
         }
 
-        PlayerPrefs.SetString(key, JsonConvert.SerializeObject(tasks));
-        PlayerPrefs.DeleteKey(StorageKey.For<HomeSystem, HomeEntity>(entity => entity.village));
-        PlayerPrefs.Save();
+        checkpointData.SetString(key, JsonConvert.SerializeObject(tasks));
+        checkpointData.DeleteKey(StorageKey.For<HomeSystem, HomeEntity>(entity => entity.village));
+        checkpointData.Save();
     }
 
-    /// <summary>Checks rejected transactions, durable reward receipts and actor lifecycle boundaries.</summary>
+    /// <summary>Checks transactions from the legal completed, unclaimed 60102 checkpoint.</summary>
     /// <returns>JSON assertions from isolated data fixtures with the live save restored afterward.</returns>
     public static string ValidateRules()
     {
+        var checkpointData = new MiniwowCheckpoint();
         string key = StorageKey.For<HomeSystem, HomeEntity>(entity => entity.village);
-        string original = PlayerPrefs.GetString(key);
+        string original = checkpointData.GetString(key);
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
+        string taskKey = StorageKey.For<TaskSystem, TaskCollectionEntity>(entity => entity.chapterId);
+        string chapter = checkpointData.GetString(taskKey);
+        var issued = JsonConvert.DeserializeObject<TaskCollectionSave>(chapter);
+        if (issued == null || !issued.tasks.Any(row => row.id == 60102 && row.status == TaskStatus.Completed))
+            throw new System.InvalidOperationException("Load a completed, unclaimed task 60102 checkpoint.");
+
         var checks = new JObject();
         try
         {
             var data = new HomeVillageSave();
             data.items.Add(70001, 0);
-            PlayerPrefs.SetString(key, JsonConvert.SerializeObject(data));
+            checkpointData.SetString(key, JsonConvert.SerializeObject(data));
+            checkpointData.Save();
             var fixture = new HomeVillageEntity(0);
             string before = JsonConvert.SerializeObject(fixture.Snapshot());
             checks["insufficientRepair"] = !fixture.Execute(60101, tasks)
@@ -83,7 +94,8 @@ public static class MiniwowVillageProbe
                 && before == JsonConvert.SerializeObject(fixture.Snapshot());
             fixture.Destroy();
             data.buildings.Add(60018, 1);
-            PlayerPrefs.SetString(key, JsonConvert.SerializeObject(data));
+            checkpointData.SetString(key, JsonConvert.SerializeObject(data));
+            checkpointData.Save();
             fixture = new HomeVillageEntity(0);
             before = JsonConvert.SerializeObject(fixture.Snapshot());
             checks["missingMaterial"] = !fixture.Execute(60103, tasks)
@@ -130,8 +142,9 @@ public static class MiniwowVillageProbe
         }
         finally
         {
-            PlayerPrefs.SetString(key, original);
-            PlayerPrefs.Save();
+            checkpointData.SetString(key, original);
+            checkpointData.SetString(taskKey, chapter);
+            checkpointData.Save();
         }
 
         if (checks.Properties().Any(property => !(bool)property.Value))

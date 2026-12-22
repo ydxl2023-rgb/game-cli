@@ -66,9 +66,10 @@ public static class MiniwowInnProbe
     /// <returns>Rule-only results; world arrival, timing and lawful gameplay remain separate acceptance work.</returns>
     public static string VerifyRules()
     {
+        var checkpointData = new MiniwowCheckpoint();
         string key = StorageKey.For<HomeSystem, HomeEntity>(entity => entity.village);
-        bool existed = PlayerPrefs.HasKey(key);
-        string saved = PlayerPrefs.GetString(key);
+        bool existed = checkpointData.HasKey(key);
+        string saved = checkpointData.GetString(key);
         var fixtures = new List<HomeVillageEntity>();
         TaskCollectionEntity tasks = null;
         InnEntity inn = null;
@@ -157,13 +158,13 @@ public static class MiniwowInnProbe
             finally
             {
                 if (existed)
-                    PlayerPrefs.SetString(key, saved);
+                    checkpointData.SetString(key, saved);
                 else
-                    PlayerPrefs.DeleteKey(key);
+                    checkpointData.DeleteKey(key);
 
-                PlayerPrefs.Save();
-                Assert(PlayerPrefs.HasKey(key) == existed
-                    && (!existed || string.Equals(PlayerPrefs.GetString(key), saved, StringComparison.Ordinal)),
+                checkpointData.Save();
+                Assert(checkpointData.HasKey(key) == existed
+                    && (!existed || string.Equals(checkpointData.GetString(key), saved, StringComparison.Ordinal)),
                     "temporary village key restored exactly");
             }
         }
@@ -172,6 +173,7 @@ public static class MiniwowInnProbe
     /// <summary>Prepares a replay at inn repair without altering the retained user checkpoint.</summary>
     public static void PrepareReplay()
     {
+        var checkpointData = new MiniwowCheckpoint();
         var original = JObject.Parse(File.ReadAllText(checkpoint));
         string tasksKey = StorageKey.For<TaskSystem, TaskCollectionEntity>(entity => entity.chapterId);
         string villageKey = StorageKey.For<HomeSystem, HomeEntity>(entity => entity.village);
@@ -209,9 +211,9 @@ public static class MiniwowInnProbe
         foreach (int id in chapter.TaskIDs.Take(target))
             data.receipts.Add(id);
 
-        PlayerPrefs.SetString(tasksKey, JsonConvert.SerializeObject(tasks));
-        PlayerPrefs.SetString(villageKey, JsonConvert.SerializeObject(data));
-        PlayerPrefs.Save();
+        checkpointData.SetString(tasksKey, JsonConvert.SerializeObject(tasks));
+        checkpointData.SetString(villageKey, JsonConvert.SerializeObject(data));
+        checkpointData.Save();
     }
 
     /// <summary>Returns current durable inn state and current task selection.</summary>
@@ -573,7 +575,9 @@ public static class MiniwowInnProbe
     private static HomeVillageEntity RestoreRulesFixture(string key, HomeVillageSave data,
         List<HomeVillageEntity> fixtures)
     {
-        PlayerPrefs.SetString(key, JsonConvert.SerializeObject(data));
+        var checkpointData = new MiniwowCheckpoint();
+        checkpointData.SetString(key, JsonConvert.SerializeObject(data));
+        checkpointData.Save();
         var village = new HomeVillageEntity(0);
         fixtures.Add(village);
 

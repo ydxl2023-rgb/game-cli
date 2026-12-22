@@ -103,7 +103,7 @@ def protect_current_user():
         typed_before = json.loads(call("MiniwowChapterProbe", "CapturePreferences"))
         runtime = json.loads(call("MiniwowRuntimeProbe", "Snapshot"))
     else:
-        typed_before = typed_native(namespace())
+        typed_before = json.loads(call("MiniwowChapterProbe", "CapturePreferences"))
         runtime = {"source": "Editor already stopped; no runtime call or Play was performed."}
     save("typed-live-before-normal-return.json", typed_before)
     save("runtime-before-normal-return.json", runtime)
@@ -145,16 +145,16 @@ def protect_current_user():
     save("editor-stopped.json", stopped)
     native = save("full-native-namespace-stopped.json", namespace())
     assert namespace() == native, "Native preferences changed during stopped capture."
-    stopped_typed = typed_native(native)
+    stopped_typed = json.loads(call("MiniwowChapterProbe", "CapturePreferences"))
     save("typed-user-stopped.json", stopped_typed)
-    assert typed == stopped_typed, "Normal Return typed state differs from stopped native values."
+    assert typed == stopped_typed, "SQLite checkpoint changed across Stop."
     identity = json.loads((ROOT / "client/ProjectSettings/GameCLIProject.json").read_text(encoding="utf-8-sig"))
     archive = save("native-original.json", {"purpose": "current-user-before-complete-hospital-system",
         "identity": identity, "companyName": PROTECT.COMPANY, "productName": PROTECT.PRODUCT,
         "sid": PROTECT.GUARD.current_sid(), "registryPath": REGISTRY,
         "capturedUtc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "values": PROTECT.GUARD.values()})
-    record = save("protection.json", {"archive": str(output / "native-original.json"),
+    record = save("protection.json", {"store": "isolated-sqlite", "archive": str(output / "native-original.json"),
         "mirror": str(mirror / "native-original.json"), "sha256": written["native-original.json"]["sha256"],
         "capturedUtc": archive["capturedUtc"], "nativeValuesStable": namespace() == native,
         "completeNamespace": str(output / "full-native-namespace-stopped.json"),
@@ -168,7 +168,7 @@ def protect_current_user():
     save("capture-summary.json", {"source": str(output), "mirror": str(mirror), "soleProtection": record,
         "completeNamespaceValues": len(native), "liveToStoppedChangedNames": sorted(changed),
         "normalShutdownOnly": True, "businessOrFixtureWrites": False, "sessionWasNotInstalled": session_absent,
-        "typedAfterReturnMatchesStoppedNative": True, "exactThreeKeyProtection": PROTECT.verify(record),
+        "typedAfterReturnMatchesStoppedSqlite": True, "exactThreeKeyProtection": PROTECT.verify(record),
         "activeBackup": (ROOT / "client/Library/MW024-player-backup.json").exists(),
         "editor": stopped, "filesBeforeSummary": written})
     return {"output": str(output), "mirror": str(mirror), "values": len(native),

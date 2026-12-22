@@ -34,6 +34,7 @@ public static class MiniwowBlacksmithProbe
     /// <summary>Creates an unlocked first-level forge fixture for the next login.</summary>
     public static void PrepareReplay()
     {
+        var checkpointData = new MiniwowCheckpoint();
         var saved = JObject.Parse(File.ReadAllText(checkpoint));
         string taskKey = StorageKey.For<TaskSystem, TaskCollectionEntity>(entity => entity.chapterId);
         var tasks = JObject.Parse((string)saved[taskKey]);
@@ -46,7 +47,7 @@ public static class MiniwowBlacksmithProbe
             ["progress"] = Config.Excel.taskConfig[60329].FinishValue,
             ["status"] = (int)TaskStatus.Claimed
         });
-        PlayerPrefs.SetString(taskKey, tasks.ToString());
+        checkpointData.SetString(taskKey, tasks.ToString());
         string villageKey = StorageKey.For<HomeSystem, HomeEntity>(entity => entity.village);
         var village = JsonConvert.DeserializeObject<HomeVillageSave>((string)saved[villageKey]);
         village.blacksmith = new BlacksmithSave();
@@ -56,8 +57,8 @@ public static class MiniwowBlacksmithProbe
         village.items[76002] = 100;
         village.heroId = 125;
         village.heroGold = 1000;
-        PlayerPrefs.SetString(villageKey, JsonConvert.SerializeObject(village));
-        PlayerPrefs.Save();
+        checkpointData.SetString(villageKey, JsonConvert.SerializeObject(village));
+        checkpointData.Save();
     }
 
     /// <summary>Reports committed state and actual open widget counts.</summary>

@@ -66,19 +66,20 @@ public static class MiniwowFirstBattleProbe
     /// <summary>Freezes the live fixture before restoring and retaining the exact original.</summary>
     public static void Restore()
     {
+        var checkpointData = new MiniwowCheckpoint();
         UnityEditor.EditorApplication.isPaused = true;
         var data = JObject.Parse(File.ReadAllText(backup));
         foreach (string key in new[] { villageKey, taskKey, openingKey })
         {
             if (data[key] == null)
-                PlayerPrefs.DeleteKey(key);
+                checkpointData.DeleteKey(key);
             else if (key == openingKey)
-                PlayerPrefs.SetInt(key, (int)data[key]);
+                checkpointData.SetInt(key, (int)data[key]);
             else
-                PlayerPrefs.SetString(key, (string)data[key]);
+                checkpointData.SetString(key, (string)data[key]);
         }
 
-        PlayerPrefs.Save();
+        checkpointData.Save();
         if (!JToken.DeepEquals(data, ReadPlayerPreferences()))
             throw new InvalidOperationException("Original player preferences did not restore; backup retained.");
 
@@ -90,6 +91,7 @@ public static class MiniwowFirstBattleProbe
     /// <summary>Stages only preconditions before login. Battle and reward state start empty.</summary>
     public static void Prepare(bool healthy)
     {
+        var checkpointData = new MiniwowCheckpoint();
         if (!File.Exists(backup))
             throw new InvalidOperationException("Preserve the current player before staging a fixture.");
         var save = new HomeVillageSave {
@@ -118,10 +120,10 @@ public static class MiniwowFirstBattleProbe
                 save.receipts.Add(id);
         }
 
-        PlayerPrefs.SetString(villageKey, JsonConvert.SerializeObject(save));
-        PlayerPrefs.SetString(taskKey, JsonConvert.SerializeObject(tasks));
-        PlayerPrefs.SetInt(openingKey, (int)HomeOpeningPhase.AwaitRecruit);
-        PlayerPrefs.Save();
+        checkpointData.SetString(villageKey, JsonConvert.SerializeObject(save));
+        checkpointData.SetString(taskKey, JsonConvert.SerializeObject(tasks));
+        checkpointData.SetInt(openingKey, (int)HomeOpeningPhase.AwaitRecruit);
+        checkpointData.Save();
     }
 
     /// <summary>Captures actual roster and ordered battle data from the committed village.</summary>
@@ -183,12 +185,13 @@ public static class MiniwowFirstBattleProbe
     /// <returns>Exact present values for the three player preference fields.</returns>
     private static JObject ReadPlayerPreferences()
     {
+        var checkpointData = new MiniwowCheckpoint();
         var data = new JObject();
         foreach (string key in new[] { villageKey, taskKey })
-            if (PlayerPrefs.HasKey(key))
-                data[key] = PlayerPrefs.GetString(key);
-        if (PlayerPrefs.HasKey(openingKey))
-            data[openingKey] = PlayerPrefs.GetInt(openingKey);
+            if (checkpointData.HasKey(key))
+                data[key] = checkpointData.GetString(key);
+        if (checkpointData.HasKey(openingKey))
+            data[openingKey] = checkpointData.GetInt(openingKey);
 
         return data;
     }

@@ -44,7 +44,7 @@ public sealed partial class HomeVillageEntity
 
         if (saved == null || saved.day < rows.Length && saved.lastLogin < today.Ticks / TimeSpan.TicksPerDay)
         {
-            var next = Snapshot();
+            var next = Candidate(VillageWrite.Rewards | VillageWrite.Recruit);
             next.sevenDaySign ??= new SevenDaySignSave();
             if (next.sevenDaySign.Visit(today, rows.Length))
                 Commit(next);
@@ -69,7 +69,7 @@ public sealed partial class HomeVillageEntity
         if (!CanShowSevenDaySign())
             return;
 
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Rewards | VillageWrite.Recruit);
         next.sevenDaySign.popupDay = DateTime.Now.Day;
         Commit(next);
     }
@@ -88,7 +88,7 @@ public sealed partial class HomeVillageEntity
         if (batch.Length == 0)
             return false;
 
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Rewards | VillageWrite.Recruit);
         foreach (var reward in batch)
         {
             var row = Excel.sevenDaySignDayConfig.Values.Single(slot => slot.NeedDay == reward.needDay);

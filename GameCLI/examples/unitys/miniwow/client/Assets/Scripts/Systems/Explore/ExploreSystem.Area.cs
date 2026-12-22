@@ -40,7 +40,7 @@ public sealed partial class ExploreSystem
         var status = home.village.SelectExploreArea(explore, message.areaId, now);
         if (status == ExploreAreaSelectStatus.Locked)
         {
-            widget.ShowLocked(explore.ReadAreas(home.village.Snapshot(), now)
+            widget.ShowLocked(home.village.CaptureAreas(explore, now)
                 .Single(item => item.configId == message.areaId));
 
             return;
@@ -86,7 +86,7 @@ public sealed partial class ExploreSystem
 
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
-        if (message.areaId == explore.ReadCurrentArea(home.village.Snapshot())
+        if (message.areaId == home.village.CurrentArea(explore)
             && home.village.MarkExploreAreaViewed(explore, message.areaId))
             XPluginUtility.FireEvent(new HomeVillageChanged());
     }

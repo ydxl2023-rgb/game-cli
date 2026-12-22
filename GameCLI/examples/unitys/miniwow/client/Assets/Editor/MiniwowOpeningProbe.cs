@@ -96,11 +96,10 @@ public static class MiniwowOpeningProbe
     /// <summary>Clears only this feature's local test progress for a fresh playthrough.</summary>
     public static void ResetLocalSave()
     {
-        PlayerPrefs.DeleteKey(nameof(HomeEntity) + ".opening");
-        PlayerPrefs.DeleteKey(nameof(TaskCollectionEntity));
-        PlayerPrefs.DeleteKey(StorageKey.For<HomeSystem, HomeEntity>(entity => entity.opening));
-        PlayerPrefs.DeleteKey(StorageKey.For<TaskSystem, TaskCollectionEntity>(entity => entity.chapterId));
-        PlayerPrefs.Save();
+        var checkpointData = new MiniwowCheckpoint();
+        checkpointData.DeleteKey(StorageKey.For<HomeSystem, HomeEntity>(entity => entity.opening));
+        checkpointData.DeleteKey(StorageKey.For<TaskSystem, TaskCollectionEntity>(entity => entity.chapterId));
+        checkpointData.Save();
     }
 
     /// <summary>Captures the actual rendered resolution rather than the editor window crop.</summary>

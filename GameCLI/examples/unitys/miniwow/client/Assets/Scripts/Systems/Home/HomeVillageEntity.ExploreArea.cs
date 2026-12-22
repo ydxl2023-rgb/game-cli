@@ -12,7 +12,7 @@ public sealed partial class HomeVillageEntity
         if (!explore.NeedsAreaUpdate(state, now))
             return false;
 
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Regions | VillageWrite.Dispatch);
         if (!explore.InitializeAreas(next, now))
             return false;
 
@@ -27,7 +27,7 @@ public sealed partial class HomeVillageEntity
     /// <returns>Whether a new viewed receipt was committed.</returns>
     public bool MarkExploreAreaViewed(ExploreEntity explore, int areaId)
     {
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Regions | VillageWrite.Dispatch);
         if (!explore.MarkAreaViewed(next, areaId))
             return false;
 
@@ -45,7 +45,7 @@ public sealed partial class HomeVillageEntity
             || !Config.Excel.exploreAreaConfig.ContainsKey(areaId))
             return;
 
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Regions | VillageWrite.Dispatch);
         next.explore.currentAreaId = areaId;
         Commit(next);
     }
@@ -57,7 +57,7 @@ public sealed partial class HomeVillageEntity
     /// <returns>The accepted, repeated or rejected selection status.</returns>
     public ExploreAreaSelectStatus SelectExploreArea(ExploreEntity explore, int areaId, long now)
     {
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Regions | VillageWrite.Dispatch);
         var status = explore.TrySelectArea(next, areaId, now);
         if (status != ExploreAreaSelectStatus.Applied)
             return status;

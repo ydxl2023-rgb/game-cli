@@ -128,6 +128,13 @@ public sealed class ExploreSave
         return dispatches != null && dispatches.TryGetValue(heroId, out var hero)
             && hero.phase != ExploreDispatchPhase.Home;
     }
+
+    /// <summary>Fork a transaction root while retaining immutable inputs.</summary>
+    /// <returns>Unpublished copy. Mutable child collections must be detached before modification.</returns>
+    internal ExploreSave Fork()
+    {
+        return (ExploreSave)MemberwiseClone();
+    }
 }
 
 /// <summary>Computes excursion transitions on detached village transactions.</summary>

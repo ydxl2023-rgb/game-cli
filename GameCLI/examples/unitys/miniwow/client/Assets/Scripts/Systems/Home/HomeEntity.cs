@@ -116,6 +116,14 @@ public sealed class HomeEntity : XEntity
     public HomeVillageEntity village
     { get; private set; }
 
+    /// <summary>Current display balance after the latest Home refresh.</summary>
+    internal long gem
+    { get { return state.profile.gem; } }
+
+    /// <summary>Local profile name for battle and manor presentation.</summary>
+    internal string playerName
+    { get { return state.profile.playerName; } }
+
     /// <summary>Number of actors currently owned by this town.</summary>
     public int actorCount
     { get { return actors.Count; } }
@@ -177,9 +185,11 @@ public sealed class HomeEntity : XEntity
             || candidate.profile.energyLimit <= 0)
             throw new ArgumentException("Invalid Home resource values.");
 
+        var rescue = new HomeOpening(Config.Excel.homeOpeningConfig[1]);
+        var settlement = new HomeVillageEntity(candidate.profile.gold);
+        opening = rescue;
+        village = settlement;
         state = candidate;
-        opening = new HomeOpening(Config.Excel.homeOpeningConfig[1]);
-        village = new HomeVillageEntity(state.profile.gold);
 
         return true;
     }
@@ -250,7 +260,7 @@ public sealed class HomeEntity : XEntity
         if (state == null)
             throw new InvalidOperationException("Home configuration is not initialized.");
 
-        var snapshot = JsonConvert.DeserializeObject<HomeSnapshot>(JsonConvert.SerializeObject(state));
+        var snapshot = VillageCopy.Copy(state);
         var settlement = Config.Excel.homeSettlementConfig[village.settlementLevel];
         snapshot.profile.guildTitle = CommonText.Get(settlement.NameTextID);
 

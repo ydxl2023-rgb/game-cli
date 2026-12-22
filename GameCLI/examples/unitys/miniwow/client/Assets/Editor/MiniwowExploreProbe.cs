@@ -62,26 +62,27 @@ public static class MiniwowExploreProbe
     /// <summary>Stages a disposable in-progress save from the immutable pre-test user checkpoint.</summary>
     public static void PrepareResumeFixture()
     {
+        var checkpointData = new MiniwowCheckpoint();
         var backup = JObject.Parse(File.ReadAllText("Library/OpeningQA/explore-user-checkpoint.json"));
         foreach (var property in backup.Properties())
         {
             if (property.Value.Type == JTokenType.Null)
-                PlayerPrefs.DeleteKey(property.Name);
+                checkpointData.DeleteKey(property.Name);
             else if (property.Value.Type == JTokenType.Integer)
-                PlayerPrefs.SetInt(property.Name, (int)property.Value);
+                checkpointData.SetInt(property.Name, (int)property.Value);
             else
-                PlayerPrefs.SetString(property.Name, (string)property.Value);
+                checkpointData.SetString(property.Name, (string)property.Value);
         }
 
         string key = StorageKey.For<HomeSystem, HomeEntity>(entity => entity.village);
-        var saved = JsonConvert.DeserializeObject<HomeVillageSave>(PlayerPrefs.GetString(key));
+        var saved = JsonConvert.DeserializeObject<HomeVillageSave>(checkpointData.GetString(key));
         saved.explore = new ExploreSave {
             journeyId = Excel.exploreJourneyConfig.Values.First().ID,
             phase = ExplorePhase.Executing,
             endTicks = DateTime.UtcNow.AddSeconds(60).Ticks
         };
-        PlayerPrefs.SetString(key, JsonConvert.SerializeObject(saved));
-        PlayerPrefs.Save();
+        checkpointData.SetString(key, JsonConvert.SerializeObject(saved));
+        checkpointData.Save();
     }
 
     /// <summary>Unloads only the exploration module through normal lifecycle events.</summary>

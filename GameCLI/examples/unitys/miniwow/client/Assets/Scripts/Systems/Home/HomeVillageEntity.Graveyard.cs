@@ -1,5 +1,5 @@
+using System.Linq;
 using System;
-using Newtonsoft.Json;
 
 /// <summary>Commits the explicit sanctuary dependency through the existing village aggregate.</summary>
 public sealed partial class HomeVillageEntity
@@ -8,8 +8,7 @@ public sealed partial class HomeVillageEntity
     /// <returns>Visit copies with no mutable alias to authoritative state.</returns>
     public GraveyardVisitSave[] CaptureGraveyardVisits()
     {
-        return JsonConvert.DeserializeObject<GraveyardVisitSave[]>(
-            JsonConvert.SerializeObject(state.graveyard.visits.Values));
+        return state.graveyard.visits.Values.Select(VillageCopy.Copy).ToArray();
     }
 
     /// <summary>Reads whether death recovery still owns one actual hero.</summary>
@@ -30,7 +29,7 @@ public sealed partial class HomeVillageEntity
         if (!graveyard.NeedsUpdate(state, now))
             return false;
 
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Graveyard);
         if (!graveyard.Advance(next, this, tasks, now))
             return false;
 
@@ -45,7 +44,7 @@ public sealed partial class HomeVillageEntity
     /// <returns>Whether this exact visit advanced.</returns>
     public bool ArriveGraveyard(GraveyardEntity graveyard, GraveyardHeroArrived arrival)
     {
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Graveyard);
         if (!graveyard.Arrive(next, arrival))
             return false;
 
@@ -63,7 +62,7 @@ public sealed partial class HomeVillageEntity
         if (!buildings.IsAvailable(graveyard.buildingId, tasks))
             return false;
 
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Graveyard);
         if (!buildings.Construct(next, graveyard.buildingId))
             return false;
 
@@ -79,7 +78,7 @@ public sealed partial class HomeVillageEntity
     /// <returns>Actual transaction result without any charge on rejection or duplicate completion.</returns>
     public GraveyardSpeedStatus SpeedUpGraveyard(GraveyardEntity graveyard, int heroId, string visitId)
     {
-        var next = Snapshot();
+        var next = Candidate(VillageWrite.Graveyard);
         var result = graveyard.SpeedUp(next, heroId, visitId, DateTime.UtcNow.Ticks);
         if (result == GraveyardSpeedStatus.Applied || result == GraveyardSpeedStatus.DueCompleted)
             Commit(next);

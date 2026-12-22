@@ -12,7 +12,6 @@ if ($Label -notmatch '^[a-zA-Z0-9_-]+$') { throw 'Invalid sample label' }
 python "$PSScriptRoot/verify_prefs.py"
 if ($LASTEXITCODE) { throw 'Check the Windows Editor backup before continuing' }
 if (!(Test-Path Assets/Scripts/Systems/Home/VillagePerf.cs)) { throw 'Stage and compile the probe first' }
-New-Item Library/MWPerf/isolated -Force -ItemType File
 & $u run play
 Start-Sleep 8
 try {
@@ -46,18 +45,10 @@ try {
         Invoke-SampleMethod SaveLedger "$Label-reload"
     }
 } finally {
-    # Services can persist attachment cleanup during shutdown. Clean the isolated keys at Login.
+    # Keep the isolated SQLite files, including WAL, for replay.
     & $u run stop
     Start-Sleep 5
     if (!((& $u run status) -match 'isPlayingOrWillChangePlaymode: False')) { throw 'Waiting for stopped editor' }
-    & $u run play
-    try {
-        Start-Sleep 9
-        Invoke-SampleMethod Clean
-    } finally {
-        & $u run stop
-        Start-Sleep 5
-    }
     python "$PSScriptRoot/verify_prefs.py"
-    if ($LASTEXITCODE) { throw 'Verify the three protected keys and isolated namespace' }
+    if ($LASTEXITCODE) { throw 'Legacy preferences changed' }
 }

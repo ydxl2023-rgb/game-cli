@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Newtonsoft.Json;
 
 /// <summary>Interprets original skill and state fields under the approved version-four local combat rules.</summary>
 public static partial class FightResolver
@@ -271,8 +270,7 @@ public static partial class FightResolver
     {
         action.selectorIds = targets.Select(target => target.participant.instanceId).ToList();
         if (action.kind != FightActionKind.Buff && inputs.projectiles.TryGetValue(action.playId, out var projectile))
-            action.projectile = JsonConvert.DeserializeObject<Config.FightProjectile>(
-                JsonConvert.SerializeObject(projectile));
+            action.projectile = FightConfigCopy.Row(projectile);
     }
 
     /// <summary>Executes configured effects in source order against selectors frozen once for this cast.</summary>
@@ -297,8 +295,7 @@ public static partial class FightResolver
 
                 action.skillId = delegated.ID;
                 action.playId = delegated.PlayID;
-                action.playback = JsonConvert.DeserializeObject<Config.FightPlay>(
-                    JsonConvert.SerializeObject(turn.inputs.plays[delegated.PlayID]));
+                action.playback = FightConfigCopy.Row(turn.inputs.plays[delegated.PlayID]);
                 skill = delegated;
             }
 
@@ -1417,8 +1414,7 @@ public static partial class FightResolver
                     effect.revival = new FightRevivePresentation
                     {
                         instanceId = owner.participant.instanceId,
-                        playback = JsonConvert.DeserializeObject<Config.FightPlay>(
-                            JsonConvert.SerializeObject(owner.participant.rebirthPlayback))
+                        playback = FightConfigCopy.Row(owner.participant.rebirthPlayback)
                     };
 
                 action.effects.Add(effect);

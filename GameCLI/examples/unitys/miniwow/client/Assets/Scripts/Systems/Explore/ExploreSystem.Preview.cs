@@ -15,7 +15,7 @@ public sealed partial class ExploreSystem
 
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
-        if (explore.ReadCurrentArea(home.village.Snapshot()) != message.areaId)
+        if (home.village.CurrentArea(explore) != message.areaId)
             return;
 
         var definition = Config.Excel.exploreAreaConfig[message.areaId];

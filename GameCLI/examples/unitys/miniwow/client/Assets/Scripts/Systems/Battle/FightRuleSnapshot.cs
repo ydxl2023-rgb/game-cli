@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
 
 /// <summary>Retains detached local resolution inputs for edits within one match response.</summary>
 internal sealed class FightRuleSnapshot
@@ -96,19 +94,19 @@ internal sealed class FightRuleSnapshot
     private FightRuleSnapshot(int stageId, FightMode classification, BlacksmithAttributes[] party = null)
     {
         mode = classification;
-        rule = Copy(Config.Excel.fightRuleConfig[stageId]);
-        lanes = Copy(Config.Excel.fightLaneConfig.Values.Where(row => row.StageID == stageId)
-            .OrderBy(row => row.Lane).ToArray());
-        waves = Copy(Config.Excel.fightWaveConfig.Values.Where(row => row.StageID == stageId)
-            .OrderBy(row => row.Wave).ToArray());
+        rule = FightConfigCopy.Row(Config.Excel.fightRuleConfig[stageId]);
+        lanes = Array.ConvertAll(Config.Excel.fightLaneConfig.Values.Where(row => row.StageID == stageId)
+            .OrderBy(row => row.Lane).ToArray(), FightConfigCopy.Row);
+        waves = Array.ConvertAll(Config.Excel.fightWaveConfig.Values.Where(row => row.StageID == stageId)
+            .OrderBy(row => row.Wave).ToArray(), FightConfigCopy.Row);
         // Fixed stages can only rearrange the captured party against the three authored lineups.
         var roster = mode == FightMode.Fixed && party != null
             ? new HashSet<int>(waves.SelectMany(row => row.Monsters.Concat(row.MiddleMonsters)
                 .Concat(row.LowerMonsters)).Concat(party.Select(hero => hero.heroId)))
             : null;
-        models = Copy(Config.Excel.fightModelConfig.Where(pair => roster == null || roster.Contains(pair.Key))
-            .ToDictionary(pair => pair.Key, pair => pair.Value));
-        plays = Copy(Config.Excel.fightPlayConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
+        models = FightConfigCopy.Rows(Config.Excel.fightModelConfig
+            .Where(pair => roster == null || roster.Contains(pair.Key)));
+        plays = FightConfigCopy.Rows(Config.Excel.fightPlayConfig);
         if (rule.Version >= 4)
             FreezeMechanics();
 
@@ -123,7 +121,7 @@ internal sealed class FightRuleSnapshot
         : this(battle.ID, FightMode.MysticRealm)
     {
         defId = battle.ID;
-        attributes = Copy(owned.ToDictionary(row => row.heroId, row => row));
+        attributes = VillageCopy.Copy(owned.ToDictionary(row => row.heroId, row => row));
         FreezeLearnedSkills();
     }
 
@@ -133,7 +131,7 @@ internal sealed class FightRuleSnapshot
     internal FightRuleSnapshot(int stageId, BlacksmithAttributes[] owned)
         : this(stageId, (FightMode)Config.Excel.battleEntryConfig[stageId].Mode, owned)
     {
-        attributes = Copy(owned.ToDictionary(row => row.heroId, row => row));
+        attributes = VillageCopy.Copy(owned.ToDictionary(row => row.heroId, row => row));
         FreezeLearnedSkills();
     }
 
@@ -154,7 +152,7 @@ internal sealed class FightRuleSnapshot
         modelSkills = Config.Excel.fightModelSkillConfig;
         buffPlays = Config.Excel.fightBuffPlayConfig;
         buffShows = Config.Excel.fightBuffShowConfig;
-        attributes = Copy(owned.ToDictionary(row => row.heroId, row => row));
+        attributes = VillageCopy.Copy(owned.ToDictionary(row => row.heroId, row => row));
 
         FreezeLearnedSkills();
     }
@@ -168,12 +166,13 @@ internal sealed class FightRuleSnapshot
         mode = FightMode.Hunting;
         eventId = receiptId;
         defId = definition.ID;
-        rule = Copy(Config.Excel.fightRuleConfig[Config.Excel.exploreDispatchSettingConfig[1].HuntingRuleID]);
+        int ruleId = Config.Excel.exploreDispatchSettingConfig[1].HuntingRuleID;
+        rule = FightConfigCopy.Row(Config.Excel.fightRuleConfig[ruleId]);
         lanes = Array.Empty<Config.FightLane>();
         waves = Array.Empty<Config.FightWave>();
-        models = Copy(Config.Excel.fightModelConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
-        plays = Copy(Config.Excel.fightPlayConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
-        attributes = Copy(new Dictionary<int, BlacksmithAttributes> { { owned.heroId, owned } });
+        models = FightConfigCopy.Rows(Config.Excel.fightModelConfig);
+        plays = FightConfigCopy.Rows(Config.Excel.fightPlayConfig);
+        attributes = VillageCopy.Copy(new Dictionary<int, BlacksmithAttributes> { { owned.heroId, owned } });
         FreezeLearnedSkills();
     }
 
@@ -196,24 +195,24 @@ internal sealed class FightRuleSnapshot
     private FightRuleSnapshot(FightRuleSnapshot original)
     {
         mode = original.mode;
-        bonuses = Copy(original.bonuses);
+        bonuses = VillageCopy.Copy(original.bonuses);
         eventId = original.eventId;
         defId = original.defId;
         taxRate = original.taxRate;
-        materialDrops = Copy(original.materialDrops);
-        rule = Copy(original.rule);
-        lanes = Copy(original.lanes);
-        waves = Copy(original.waves);
-        models = Copy(original.models.ToDictionary(pair => pair.Key, pair => pair.Value));
-        plays = Copy(original.plays.ToDictionary(pair => pair.Key, pair => pair.Value));
-        projectiles = Copy(original.projectiles.ToDictionary(pair => pair.Key, pair => pair.Value));
-        attributes = Copy(original.attributes.ToDictionary(pair => pair.Key, pair => pair.Value));
-        skills = Copy(original.skills.ToDictionary(pair => pair.Key, pair => pair.Value));
-        skillEffects = Copy(original.skillEffects.ToDictionary(pair => pair.Key, pair => pair.Value));
-        buffs = Copy(original.buffs.ToDictionary(pair => pair.Key, pair => pair.Value));
-        modelSkills = Copy(original.modelSkills.ToDictionary(pair => pair.Key, pair => pair.Value));
-        buffPlays = Copy(original.buffPlays.ToDictionary(pair => pair.Key, pair => pair.Value));
-        buffShows = Copy(original.buffShows.ToDictionary(pair => pair.Key, pair => pair.Value));
+        materialDrops = VillageCopy.Copy(original.materialDrops);
+        rule = FightConfigCopy.Row(original.rule);
+        lanes = original.lanes == null ? null : Array.ConvertAll(original.lanes, FightConfigCopy.Row);
+        waves = original.waves == null ? null : Array.ConvertAll(original.waves, FightConfigCopy.Row);
+        models = FightConfigCopy.Rows(original.models);
+        plays = FightConfigCopy.Rows(original.plays);
+        projectiles = FightConfigCopy.Rows(original.projectiles);
+        attributes = VillageCopy.Copy(original.attributes.ToDictionary(pair => pair.Key, pair => pair.Value));
+        skills = FightConfigCopy.Rows(original.skills);
+        skillEffects = FightConfigCopy.Rows(original.skillEffects);
+        buffs = FightConfigCopy.Rows(original.buffs);
+        modelSkills = FightConfigCopy.Rows(original.modelSkills);
+        buffPlays = FightConfigCopy.Rows(original.buffPlays);
+        buffShows = FightConfigCopy.Rows(original.buffShows);
 
     }
 
@@ -277,14 +276,14 @@ internal sealed class FightRuleSnapshot
     /// <summary>Copies authored generic mechanics for encounters requiring the effect resolver.</summary>
     private void FreezeMechanics()
     {
-        projectiles = Copy(Config.Excel.fightProjectileConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
-        skills = Copy(Config.Excel.fightSkillConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
-        skillEffects = Copy(Config.Excel.fightSkillEffectConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
-        buffs = Copy(Config.Excel.fightBuffConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
-        modelSkills = Copy(Config.Excel.fightModelSkillConfig.Where(pair => mode != FightMode.Fixed
-            || models.ContainsKey(pair.Key)).ToDictionary(pair => pair.Key, pair => pair.Value));
-        buffPlays = Copy(Config.Excel.fightBuffPlayConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
-        buffShows = Copy(Config.Excel.fightBuffShowConfig.ToDictionary(pair => pair.Key, pair => pair.Value));
+        projectiles = FightConfigCopy.Rows(Config.Excel.fightProjectileConfig);
+        skills = FightConfigCopy.Rows(Config.Excel.fightSkillConfig);
+        skillEffects = FightConfigCopy.Rows(Config.Excel.fightSkillEffectConfig);
+        buffs = FightConfigCopy.Rows(Config.Excel.fightBuffConfig);
+        modelSkills = FightConfigCopy.Rows(Config.Excel.fightModelSkillConfig.Where(pair => mode != FightMode.Fixed
+            || models.ContainsKey(pair.Key)));
+        buffPlays = FightConfigCopy.Rows(Config.Excel.fightBuffPlayConfig);
+        buffShows = FightConfigCopy.Rows(Config.Excel.fightBuffShowConfig);
     }
 
     /// <summary>Draws each original lane and wave once before any deployment editing or playback.</summary>
@@ -298,7 +297,7 @@ internal sealed class FightRuleSnapshot
                 || wave.WaveRule < 1 || wave.WaveRule > 3)
                 throw new InvalidOperationException("Invalid random dungeon wave range or rule.");
 
-            var value = JObject.FromObject(wave);
+            var value = FightConfigCopy.Row(wave);
             string[] names = { nameof(wave.Monsters), nameof(wave.MiddleMonsters), nameof(wave.LowerMonsters) };
             foreach (string name in names)
             {
@@ -310,9 +309,9 @@ internal sealed class FightRuleSnapshot
                     lineup.Add(DrawMonster(elite ? wave.EliteMonsters : wave.NormalMonsters,
                         elite ? wave.EliteWeights : wave.NormalWeights, random));
                 }
-                value[name] = JArray.FromObject(lineup);
+                typeof(Config.FightWave).GetProperty(name).SetValue(value, lineup);
             }
-            waves[index] = value.ToObject<Config.FightWave>();
+            waves[index] = value;
         }
     }
 
@@ -338,12 +337,4 @@ internal sealed class FightRuleSnapshot
         throw new InvalidOperationException("Random dungeon monster selection did not resolve.");
     }
 
-    /// <summary>Uses generated JSON contracts to copy nested mutable configuration lists.</summary>
-    /// <typeparam name="T">Actual generated configuration type.</typeparam>
-    /// <param name="value">Current configuration input.</param>
-    /// <returns>Detached configuration values.</returns>
-    private static T Copy<T>(T value)
-    {
-        return JsonConvert.DeserializeObject<T>(JsonConvert.SerializeObject(value));
-    }
 }

@@ -58,13 +58,18 @@ public sealed class CampaignRecord
 
     /// <summary>Compressed immutable report, omitted from activity views.</summary>
     [JsonProperty]
-    private byte[] archive;
+    internal byte[] archive;
+
+    /// <summary>Immutable SQLite archive reference, omitted from legacy exports.</summary>
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    internal long reportId;
 
     /// <summary>Reuse frozen bytes while committing unrelated gameplay.</summary>
     /// <param name="original">Record with the same receipt identity.</param>
     internal void RetainArchive(CampaignRecord original)
     {
         archive = original.archive;
+        reportId = original.reportId;
     }
 
     /// <summary>Freeze before passing any presentation state to a widget.</summary>
@@ -83,7 +88,7 @@ public sealed class CampaignRecord
     /// <returns>Detached playback data.</returns>
     internal FightReport Read()
     {
-        using var buffer = new MemoryStream(archive);
+        using var buffer = new MemoryStream(archive ?? MiniwowStore.Archive(reportId));
         using var stream = new GZipStream(buffer, CompressionMode.Decompress);
         using var reader = new StreamReader(stream);
 

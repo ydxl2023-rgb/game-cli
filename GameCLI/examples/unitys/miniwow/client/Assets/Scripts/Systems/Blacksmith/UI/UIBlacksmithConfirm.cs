@@ -84,9 +84,8 @@ public sealed class UIBlacksmithConfirm : UIWidget<VMBlacksmithConfirm>
             position.x = center + (part.pivot.x - .5f) * part.rect.width;
             part.anchoredPosition = position;
         }
-        var saved = village.CaptureActivity();
         int recipeId = action == BlacksmithAction.Forge ? forge.selectedRecipe
-            : saved.blacksmith.shelf.Single(item => item.id == forge.selectedEquipment).recipeId;
+            : village.ShelfRecipe(forge.selectedEquipment);
         var recipe = Config.Excel.blacksmithRecipeConfig[recipeId];
         previewRecipe = recipe;
         vm.Title = CommonText.Get(recipe.NameTextID);
@@ -110,9 +109,9 @@ public sealed class UIBlacksmithConfirm : UIWidget<VMBlacksmithConfirm>
                     village.Count(row.ItemID), (long)row.Amount * forge.quantity)))
             : string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_HERO_NAME),
                 CommonText.Get(Config.Excel.blacksmithHeroConfig[
-                    forge.selectedHero != 0 ? forge.selectedHero : saved.heroId].NameTextID))
+                    forge.selectedHero != 0 ? forge.selectedHero : village.primaryHeroId].NameTextID))
                 + "\n" + string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_HERO_GOLD),
-                    village.ReadHeroGold(forge.selectedHero != 0 ? forge.selectedHero : saved.heroId))
+                    village.ReadHeroGold(forge.selectedHero != 0 ? forge.selectedHero : village.primaryHeroId))
                 + "\n" + string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_PRICE), recipe.Price);
         if (vm.Materials == null)
             vm.Materials = new VList<VMBlacksmithMaterial>();

@@ -299,7 +299,7 @@ public sealed partial class BlacksmithEntity : XEntity
             return 1;
 
         var setting = Config.Excel.blacksmithSettingConfig[60002];
-        long maximum = Math.Min(setting.MaxQuantity, setting.MaximumItemCount - Stock(village.CaptureActivity()));
+        long maximum = Math.Min(setting.MaxQuantity, setting.MaximumItemCount - village.Stock(this));
         var recipe = Config.Excel.blacksmithRecipeConfig[selectedRecipe];
         if (recipe.PaperID != 0)
             maximum = Math.Min(maximum, village.Count(recipe.PaperID));
@@ -350,7 +350,7 @@ public sealed partial class BlacksmithEntity : XEntity
         if (!village.heroes.Contains(heroId))
             return null;
 
-        return CaptureAttributes(village.CaptureActivity(), heroId);
+        return village.CaptureAttributes(heroId);
     }
 
     /// <summary>Counts real equipped owners independently of equipment pieces and distinct slots.</summary>
@@ -369,14 +369,12 @@ public sealed partial class BlacksmithEntity : XEntity
     /// <returns>Owned heroes satisfying the actual configured equipment requirement.</returns>
     public int CountEquippedHeroes(HomeVillageEntity village, int tier, int quality, int slot)
     {
-        var saved = village.CaptureEquipment();
+        int count = 0;
+        foreach (int id in village.heroes.GetHeroIds())
+            if (village.WearsEquipment(id, tier, quality, slot))
+                count++;
 
-        return village.heroes.GetHeroIds().Distinct().Count(id => saved.Worn(id).Any(item =>
-        {
-            var recipe = Config.Excel.blacksmithRecipeConfig[item.recipeId];
-
-            return recipe.Tier >= tier && recipe.Quality >= quality && (slot == -1 || recipe.Slot == slot);
-        }));
+        return count;
     }
 
     /// <summary>Counts the real equipment instances worn by one owned hero.</summary>
@@ -385,7 +383,7 @@ public sealed partial class BlacksmithEntity : XEntity
     /// <returns>Equipped pieces across all three slots.</returns>
     public int CountEquippedPieces(HomeVillageEntity village, int heroId)
     {
-        return village.heroes.Contains(heroId) ? village.CaptureEquipment().Worn(heroId).Count() : 0;
+        return village.heroes.Contains(heroId) ? village.WornCount(heroId) : 0;
     }
 
     /// <summary>Returns the actual distinct slot types without pretending one weapon occupies several parts.</summary>
@@ -575,7 +573,7 @@ public sealed partial class BlacksmithEntity : XEntity
         if (village.manor.auraLevel > 0)
             HomeVillageEntity.AddAuraModifiers(village, result.modifiers);
 
-        result.equipment = village.blacksmith.Worn(heroId).ToArray();
+        result.equipment = village.blacksmith.Worn(heroId).Select(VillageCopy.Copy).ToArray();
         result.equipmentIds = result.equipment.Select(item => item.id).ToArray();
         int attack = 0;
         int health = 0;

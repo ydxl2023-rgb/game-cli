@@ -450,3 +450,15 @@ __pycache__/
 /tools/mainline-preflight-mw053/**/typed-*.json
 /tools/mainline-preflight-mw053/**/protection.json
 /tools/mainline-preflight-mw053/**/user-stop-snapshot.json
+
+# Local save databases, migration journals and private PlayerPrefs exports.
+miniwow.db
+miniwow.db-*
+miniwow.db.*
+*.reg
+home.homeentity.village.json
+task.taskcollectionentity.chapterid.json
+home.homeentity.opening.txt
+/tools/sqlite-save/runs/
+/tools/save-db/runs/
+/tools/save-memory/runs/

@@ -76,19 +76,21 @@ public static class MiniwowBattleSessionProbe
     /// <summary>Captures all three raw save fields for exact pre/post comparison.</summary>
     public static string Fingerprint()
     {
+        var checkpointData = new MiniwowCheckpoint();
         return JsonConvert.SerializeObject(new[] { villageKey, taskKey, openingKey }.Select(key => new {
             key,
-            present = PlayerPrefs.HasKey(key),
-            sha = Hash128.Compute(key == openingKey ? PlayerPrefs.GetInt(key).ToString() : PlayerPrefs.GetString(key)).ToString()
+            present = checkpointData.HasKey(key),
+            sha = Hash128.Compute(key == openingKey ? checkpointData.GetInt(key).ToString() : checkpointData.GetString(key)).ToString()
         }));
     }
 
     /// <summary>Rehydrates a real pre-change report and claim using a pre-login fixture.</summary>
     public static string InstallLegacy()
     {
+        var checkpointData = new MiniwowCheckpoint();
         MiniwowFirstBattleProbe.Prepare(true);
-        var village = JObject.Parse(PlayerPrefs.GetString(villageKey));
-        var tasks = JObject.Parse(PlayerPrefs.GetString(taskKey));
+        var village = JObject.Parse(checkpointData.GetString(villageKey));
+        var tasks = JObject.Parse(checkpointData.GetString(taskKey));
         village.Remove("fightReceipts");
         village["lastFight"] = JObject.Parse(File.ReadAllText("Library/MW024-legacy.json"));
         village["passedStages"] = new JArray(101001);
@@ -97,16 +99,17 @@ public static class MiniwowBattleSessionProbe
         var receipt = tasks["tasks"].Single(task => (int)task["id"] == 60111);
         receipt["status"] = (int)TaskStatus.Claimed;
         receipt["progress"] = 1;
-        PlayerPrefs.SetString(villageKey, village.ToString());
-        PlayerPrefs.SetString(taskKey, tasks.ToString());
-        PlayerPrefs.Save();
+        checkpointData.SetString(villageKey, village.ToString());
+        checkpointData.SetString(taskKey, tasks.ToString());
+        checkpointData.Save();
         return village["lastFight"]["attemptId"].ToString();
     }
 
     /// <summary>Samples actual scenes, cameras, pending state and authoritative persisted data.</summary>
     public static string Observe()
     {
-        var save = JObject.Parse(PlayerPrefs.GetString(villageKey));
+        var checkpointData = new MiniwowCheckpoint();
+        var save = JObject.Parse(checkpointData.GetString(villageKey));
         var rt = RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>();
         var rooms = UnityEngine.Object.FindObjectsOfType<BattleLaneView>().OrderBy(room => room.transform.position.x).ToArray();
         var last = save["lastFight"] as JObject;

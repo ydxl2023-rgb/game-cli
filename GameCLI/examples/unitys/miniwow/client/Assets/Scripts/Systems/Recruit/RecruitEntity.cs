@@ -113,8 +113,14 @@ public sealed partial class RecruitSave
     /// <returns>Whether the current paid result still owns a new-hero presentation.</returns>
     internal bool HasPendingCallReward()
     {
-        return pendingCallNewHero && !string.IsNullOrEmpty(pendingCallReceipt)
-            && pendingRewards.Any(result => result.callReceipt == pendingCallReceipt);
+        if (!pendingCallNewHero || string.IsNullOrEmpty(pendingCallReceipt))
+            return false;
+
+        foreach (var reward in pendingRewards)
+            if (reward.callReceipt == pendingCallReceipt)
+                return true;
+
+        return false;
     }
 }
 

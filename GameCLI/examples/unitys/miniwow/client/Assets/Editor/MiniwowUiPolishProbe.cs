@@ -98,17 +98,18 @@ public static class MiniwowUiPolishProbe
     /// <returns>Whether the three original preferences are restored exactly.</returns>
     public static bool VerifyRestored()
     {
+        var checkpointData = new MiniwowCheckpoint();
         var data = JObject.Parse(File.ReadAllText("Library/OpeningQA/ui-polish-user-checkpoint.json"));
         foreach (var property in data.Properties())
         {
-            if (property.Value.Type == JTokenType.Null && PlayerPrefs.HasKey(property.Name))
+            if (property.Value.Type == JTokenType.Null && checkpointData.HasKey(property.Name))
                 return false;
 
-            if (property.Value.Type == JTokenType.Integer && PlayerPrefs.GetInt(property.Name) != (int)property.Value)
+            if (property.Value.Type == JTokenType.Integer && checkpointData.GetInt(property.Name) != (int)property.Value)
                 return false;
 
             if (property.Value.Type == JTokenType.String
-                && PlayerPrefs.GetString(property.Name) != (string)property.Value)
+                && checkpointData.GetString(property.Name) != (string)property.Value)
                 return false;
         }
 
@@ -191,6 +192,7 @@ public static class MiniwowUiPolishProbe
     /// <param name="path">Explicit test or immutable original checkpoint.</param>
     private static void ApplyCheckpoint(string path)
     {
+        var checkpointData = new MiniwowCheckpoint();
         if (Object.FindObjectsByType<UIHome>(FindObjectsInactive.Include, FindObjectsSortMode.None).Length != 0)
             throw new System.InvalidOperationException("Return to Login before applying a UI checkpoint.");
 
@@ -198,13 +200,13 @@ public static class MiniwowUiPolishProbe
         foreach (var property in data.Properties())
         {
             if (property.Value.Type == JTokenType.Null)
-                PlayerPrefs.DeleteKey(property.Name);
+                checkpointData.DeleteKey(property.Name);
             else if (property.Value.Type == JTokenType.Integer)
-                PlayerPrefs.SetInt(property.Name, (int)property.Value);
+                checkpointData.SetInt(property.Name, (int)property.Value);
             else
-                PlayerPrefs.SetString(property.Name, (string)property.Value);
+                checkpointData.SetString(property.Name, (string)property.Value);
         }
 
-        PlayerPrefs.Save();
+        checkpointData.Save();
     }
 }

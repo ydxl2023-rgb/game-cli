@@ -58,7 +58,8 @@ public static class MiniwowBattleReliabilityProbe
     /// <returns>Detailed success evidence, or an exception naming the failed assertion.</returns>
     public static string DataChecks()
     {
-        string original = PlayerPrefs.GetString(villageKey);
+        var checkpointData = new MiniwowCheckpoint();
+        string original = checkpointData.GetString(villageKey);
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
         var roster = new HeroCollectionEntity(home.village.Snapshot());
         GameObject host = null;
@@ -75,11 +76,11 @@ public static class MiniwowBattleReliabilityProbe
             var invalid = report.Capture();
             invalid.firstClearReward = null;
             invalid.firstClearRewards.Clear();
-            string before = PlayerPrefs.GetString(villageKey);
+            string before = checkpointData.GetString(villageKey);
             bool rejected = false;
             try { village.SettleFight(invalid); }
             catch (InvalidOperationException) { rejected = true; }
-            Require(rejected && before == PlayerPrefs.GetString(villageKey), "Missing reward partially committed.");
+            Require(rejected && before == checkpointData.GetString(villageKey), "Missing reward partially committed.");
 
             host = new GameObject("BattleReliabilityRuntime");
             var runtime = host.AddComponent<FightRuntime>();
@@ -146,8 +147,8 @@ public static class MiniwowBattleReliabilityProbe
         finally
         {
             RestoreLiveConfiguration();
-            PlayerPrefs.SetString(villageKey, original);
-            PlayerPrefs.Save();
+            checkpointData.SetString(villageKey, original);
+            checkpointData.Save();
             village?.Destroy();
             roster.Destroy();
             if (host) Object.Destroy(host);

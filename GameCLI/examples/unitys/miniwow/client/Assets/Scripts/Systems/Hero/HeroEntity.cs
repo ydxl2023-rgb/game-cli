@@ -108,17 +108,25 @@ public sealed partial class HeroEntity : XEntity
             next.healthPoints = new Dictionary<int, long>();
 
         bool changed = false;
-        foreach (int id in next.recruit.heroes.Concat(new[] { next.heroId }).Where(id => id > 0).Distinct())
-        {
-            long actual = ReadHealth(next, id);
-            if (!next.healthPoints.TryGetValue(id, out long stored) || stored != actual)
-            {
-                next.healthPoints[id] = actual;
-                changed = true;
-            }
-        }
+        foreach (int id in next.recruit.heroes)
+            if (id > 0)
+                changed |= ReconcileHealth(id);
+
+        if (next.heroId > 0 && !next.recruit.heroes.Contains(next.heroId))
+            changed |= ReconcileHealth(next.heroId);
 
         return changed;
+
+        bool ReconcileHealth(int id)
+        {
+            long actual = ReadHealth(next, id);
+            if (next.healthPoints.TryGetValue(id, out long stored) && stored == actual)
+                return false;
+
+            next.healthPoints[id] = actual;
+
+            return true;
+        }
     }
 
     /// <summary>Applies a frozen medicine percentage to maximum original-unit health using ceiling.</summary>

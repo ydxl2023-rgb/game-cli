@@ -141,7 +141,6 @@ public sealed class HeroCard
         saved.items.TryGetValue(generalId, out long shared);
         chips = (int)Math.Min(stock, int.MaxValue);
         general = (int)Math.Min(shared, int.MaxValue);
-        inventory = saved.items;
         var explore = Oathx.Entity.XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
         enhancementUnlocked = explore.IsAreaUnlocked(saved, Excel.blacksmithSettingConfig[60002].EnhanceMapID);
 
@@ -183,10 +182,19 @@ public sealed class HeroCard
     /// <returns>Owned and locked cards with stable identities.</returns>
     public static HeroCard[] Capture(HomeVillageEntity village)
     {
-        var saved = village.Snapshot();
-        var roster = BattleDeploymentEntity.Capture(saved, village.heroes);
+        return village.CaptureHeroCards();
+    }
 
-        return Excel.heroGrowthConfig.Values.Select(hero => new HeroCard(saved, hero, roster)).ToArray();
+    /// <summary>Projects each hero from one roster and one inventory copy.</summary>
+    /// <param name="saved">Current village, read only during the call.</param>
+    /// <param name="roster">Independent ordered slots.</param>
+    /// <returns>Cards with detached inventory and equipment.</returns>
+    internal static HeroCard[] Build(HomeVillageSave saved, BattleDeploymentSave roster)
+    {
+        var items = VillageCopy.Copy(saved.items);
+
+        return Excel.heroGrowthConfig.Values.Select(hero =>
+            new HeroCard(saved, hero, roster) { inventory = items }).ToArray();
     }
 
     /// <summary>Combines the already scaled components exactly once.</summary>

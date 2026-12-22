@@ -45,8 +45,6 @@ public sealed class HomeOpeningChanged : IEvent { }
 /// <summary>Owns opening rules and durable progress without scene or UI references.</summary>
 public sealed class HomeOpening
 {
-    /// <summary>Storage key derived from the owning entity member.</summary>
-    private static readonly string storageKey = HomeEntity.OpeningStorageKey();
 
     /// <summary>The selected opening configuration row.</summary>
     public Config.HomeOpening configuration
@@ -142,7 +140,7 @@ public sealed class HomeOpening
     public HomeOpening(Config.HomeOpening definition)
     {
         configuration = definition;
-        phase = (HomeOpeningPhase)PlayerPrefs.GetInt(storageKey, 0);
+        phase = (HomeOpeningPhase)MiniwowStore.Opening();
         water = carryingWater ? definition.WaterAmount : 0;
         if (phase == HomeOpeningPhase.HotelThanks || phase == HomeOpeningPhase.CarryHospitalWater)
             water = definition.WaterAmount - Excel.openingRescueConfig[2].WaterCost;
@@ -279,8 +277,7 @@ public sealed class HomeOpening
     /// <param name="value">The accepted next phase.</param>
     private void SetPhase(HomeOpeningPhase value)
     {
+        MiniwowStore.SaveOpening((int)value);
         phase = value;
-        PlayerPrefs.SetInt(storageKey, (int)phase);
-        PlayerPrefs.Save();
     }
 }

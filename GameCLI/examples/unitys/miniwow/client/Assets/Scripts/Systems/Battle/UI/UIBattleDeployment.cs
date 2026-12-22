@@ -112,10 +112,8 @@ public sealed class UIBattleDeployment : UIWidget<VMBattleDeployment>
         entry = rules;
         village = current;
         blacksmith = equipment;
-        var saved = village.Snapshot();
-        var deployment = entry.CaptureDeployment(saved, village.heroes);
+        var deployment = village.CaptureDeployment(out int capacity);
         var ordered = deployment.slots.OrderBy(row => row.lane).ThenBy(row => row.slot).ToArray();
-        int capacity = BattleDeploymentEntity.Capacity(saved);
         vm.DeploymentCount = string.Format(CommonText.Get(Config.Excel.TEXT_DEPLOYMENT_COUNT),
             ordered.Length, capacity);
         vm.EquipmentCount = string.Format(CommonText.Get(Config.Excel.TEXT_DEPLOYMENT_EQUIPMENT_COUNT),
@@ -128,7 +126,7 @@ public sealed class UIBattleDeployment : UIWidget<VMBattleDeployment>
                 .Select(index => new VMBattleDeploymentSlot()).ToList());
 
         int nextLevel = Config.Excel.homeSettlementConfig.Values.OrderBy(row => row.ID)
-            .Where(row => row.ID > saved.settlementLevel && row.DeployHero > capacity)
+            .Where(row => row.ID > village.settlementLevel && row.DeployHero > capacity)
             .Select(row => row.ID).FirstOrDefault();
         for (int index = 0; index < vm.Slots.Count; index++)
         {
@@ -207,11 +205,10 @@ public sealed class UIBattleDeployment : UIWidget<VMBattleDeployment>
     /// <param name="deployed">Current deployed identities.</param>
     private void RefreshHeroes(int[] deployed)
     {
-        var saved = village.Snapshot();
         var powers = village.heroes.GetHeroIds().Where(id => BattleDeploymentEntity.HasResources(id)
             && (filter == BattleDeploymentTradeFilter.All
                 || Config.Excel.blacksmithHeroConfig[id].Trade == (int)filter))
-            .ToDictionary(id => id, id => BlacksmithEntity.CaptureAttributes(saved, id).power);
+            .ToDictionary(id => id, id => village.CaptureAttributes(id).power);
         int[] ids = powers.Keys.OrderByDescending(id => powers[id]).ThenBy(id => id).ToArray();
         bool rebuild = vm.Heroes.Count != ids.Length;
         for (int index = 0; !rebuild && index < ids.Length; index++)

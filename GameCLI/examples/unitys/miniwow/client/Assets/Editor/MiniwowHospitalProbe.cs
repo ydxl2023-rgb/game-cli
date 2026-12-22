@@ -19,14 +19,15 @@ public static class MiniwowHospitalProbe
     /// <summary>Stores the original integer opening phase and string transaction records.</summary>
     public static void SaveCheckpoint()
     {
+        var checkpointData = new MiniwowCheckpoint();
         string opening = StorageKey.For<HomeSystem, HomeEntity>(entity => entity.opening);
         string village = StorageKey.For<HomeSystem, HomeEntity>(entity => entity.village);
         string tasks = StorageKey.For<TaskSystem, TaskCollectionEntity>(entity => entity.chapterId);
 
         var data = new JObject {
-            [opening] = PlayerPrefs.HasKey(opening) ? new JValue(PlayerPrefs.GetInt(opening)) : JValue.CreateNull(),
-            [village] = PlayerPrefs.HasKey(village) ? new JValue(PlayerPrefs.GetString(village)) : JValue.CreateNull(),
-            [tasks] = PlayerPrefs.HasKey(tasks) ? new JValue(PlayerPrefs.GetString(tasks)) : JValue.CreateNull()
+            [opening] = checkpointData.HasKey(opening) ? new JValue(checkpointData.GetInt(opening)) : JValue.CreateNull(),
+            [village] = checkpointData.HasKey(village) ? new JValue(checkpointData.GetString(village)) : JValue.CreateNull(),
+            [tasks] = checkpointData.HasKey(tasks) ? new JValue(checkpointData.GetString(tasks)) : JValue.CreateNull()
         };
 
         Directory.CreateDirectory(Path.GetDirectoryName(checkpoint));
@@ -36,23 +37,25 @@ public static class MiniwowHospitalProbe
     /// <summary>Restores exact values and original key absence after testing.</summary>
     public static void RestoreCheckpoint()
     {
+        var checkpointData = new MiniwowCheckpoint();
         var data = JObject.Parse(File.ReadAllText(checkpoint));
         foreach (var property in data.Properties())
         {
             if (property.Value.Type == JTokenType.Null)
-                PlayerPrefs.DeleteKey(property.Name);
+                checkpointData.DeleteKey(property.Name);
             else if (property.Value.Type == JTokenType.Integer)
-                PlayerPrefs.SetInt(property.Name, (int)property.Value);
+                checkpointData.SetInt(property.Name, (int)property.Value);
             else
-                PlayerPrefs.SetString(property.Name, (string)property.Value);
+                checkpointData.SetString(property.Name, (string)property.Value);
         }
 
-        PlayerPrefs.Save();
+        checkpointData.Save();
     }
 
     /// <summary>Creates an isolated post-recruitment replay for the four hospital-related tasks.</summary>
     public static void PrepareReplay()
     {
+        var checkpointData = new MiniwowCheckpoint();
         var data = JObject.Parse(File.ReadAllText(checkpoint));
         string tasksKey = StorageKey.For<TaskSystem, TaskCollectionEntity>(entity => entity.chapterId);
         var tasks = JsonConvert.DeserializeObject<TaskCollectionSave>((string)data[tasksKey]);
@@ -75,12 +78,12 @@ public static class MiniwowHospitalProbe
         };
 
         village.items.Add(setting.GoldID, 19000);
-        PlayerPrefs.SetString(tasksKey, JsonConvert.SerializeObject(tasks));
-        PlayerPrefs.SetString(StorageKey.For<HomeSystem, HomeEntity>(entity => entity.village),
+        checkpointData.SetString(tasksKey, JsonConvert.SerializeObject(tasks));
+        checkpointData.SetString(StorageKey.For<HomeSystem, HomeEntity>(entity => entity.village),
             JsonConvert.SerializeObject(village));
-        PlayerPrefs.SetInt(StorageKey.For<HomeSystem, HomeEntity>(entity => entity.opening),
+        checkpointData.SetInt(StorageKey.For<HomeSystem, HomeEntity>(entity => entity.opening),
             (int)HomeOpeningPhase.AwaitRecruit);
-        PlayerPrefs.Save();
+        checkpointData.Save();
     }
 
     /// <summary>Clicks a real active widget button through Unity's event.</summary>

@@ -320,8 +320,7 @@ public sealed class FightRuntime : GameRuntime
             itemId = reward.itemId,
             amount = reward.amount
         }).ToList();
-        report.settlement = Newtonsoft.Json.JsonConvert.DeserializeObject<FightSettlementContext>(
-            Newtonsoft.Json.JsonConvert.SerializeObject(settled.settlement));
+        report.settlement = VillageCopy.Copy(settled.settlement);
         screen.ShowResult(settled.Capture());
     }
 

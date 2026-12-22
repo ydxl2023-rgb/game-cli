@@ -10,10 +10,6 @@ using Oathx.Entity;
 [Initialize(InstallType.Startup, true)]
 public sealed class TaskCollectionEntity : XEntity
 {
-    /// <summary>Storage key derived from the selected chapter member.</summary>
-    private static readonly string storageKey =
-        StorageKey.For<TaskSystem, TaskCollectionEntity>(entity => entity.chapterId);
-
     /// <summary>All issued tasks, including claimed tasks retained for duplicate-claim protection.</summary>
     private readonly Dictionary<int, TaskEntity> tasks = new Dictionary<int, TaskEntity>();
 
@@ -33,11 +29,10 @@ public sealed class TaskCollectionEntity : XEntity
     /// <summary>Restores this collection only before its first chapter is installed.</summary>
     public void Restore()
     {
-        if (!PlayerPrefs.HasKey(storageKey))
+        var saved = MiniwowStore.LoadTasks();
+        if (saved == null)
             return;
 
-        string json = PlayerPrefs.GetString(storageKey);
-        var saved = JsonConvert.DeserializeObject<TaskCollectionSave>(json);
         RestoreSnapshot(saved);
         if (tasks.Count != saved.tasks.Count)
             Save();
@@ -107,23 +102,31 @@ public sealed class TaskCollectionEntity : XEntity
     {
         var saved = new TaskCollectionSave {
             chapterId = chapterId,
-            guideGroups = guideGroups,
-            pendingDialogues = pendingDialogues
+            guideGroups = new HashSet<int>(guideGroups),
+            pendingDialogues = new List<int>(pendingDialogues)
         };
 
-        foreach (var task in tasks.Values)
+        try
         {
-            saved.tasks.Add(new TaskReceipt {
-                id = task.configuration.ID,
-                progress = task.progress,
-                status = task.status == TaskStatus.Claiming ? TaskStatus.Completed : task.status,
-                forgeBaseline = task.forgeBaseline,
-                forgeCarry = task.forgeCarry
-            });
+            CaptureReceipts(saved);
+            MiniwowStore.SaveTasks(saved);
         }
+        catch
+        {
+            var previous = MiniwowStore.committedTasks;
+            foreach (var existing in tasks.Values)
+                existing.Destroy();
 
-        PlayerPrefs.SetString(storageKey, JsonConvert.SerializeObject(saved));
-        PlayerPrefs.Save();
+            tasks.Clear();
+            chapterTasks.Clear();
+            pendingDialogues.Clear();
+            guideGroups.Clear();
+            chapterId = 0;
+            if (previous != null)
+                RestoreSnapshot(previous);
+
+            throw;
+        }
     }
 
     /// <summary>Captures issuance and legacy production boundaries before accepting new forge orders.</summary>
@@ -384,6 +387,54 @@ public sealed class TaskCollectionEntity : XEntity
         }
 
         return recovered;
+    }
+
+    /// <summary>Keep issued ordinals stable even when the UI restores the current chapter first.</summary>
+    /// <param name="saved">Detached candidate receiving changed rows and unchanged committed receipts.</param>
+    private void CaptureReceipts(TaskCollectionSave saved)
+    {
+        var previous = MiniwowStore.committedTasks;
+        saved.tasks.Capacity = tasks.Count;
+        HashSet<int> issued = null;
+        if (previous != null)
+        {
+            if (tasks.Count > previous.tasks.Count)
+                issued = new HashSet<int>();
+
+            foreach (var row in previous.tasks)
+            {
+                saved.tasks.Add(CaptureReceipt(tasks[row.id], row));
+                issued?.Add(row.id);
+            }
+            if (issued == null)
+                return;
+        }
+
+        foreach (var pair in tasks)
+        {
+            if (issued == null || !issued.Contains(pair.Key))
+                saved.tasks.Add(CaptureReceipt(pair.Value, null));
+        }
+    }
+
+    /// <summary>Reuse stable persisted values without modifying the previous transaction baseline.</summary>
+    /// <param name="task">Current runtime task.</param>
+    /// <param name="previous">Last committed receipt, absent for newly issued tasks.</param>
+    /// <returns>A stable receipt ready for the synchronous storage transaction.</returns>
+    private static TaskReceipt CaptureReceipt(TaskEntity task, TaskReceipt previous)
+    {
+        var status = task.status == TaskStatus.Claiming ? TaskStatus.Completed : task.status;
+        if (previous != null && previous.status == status && previous.progress == task.progress
+            && previous.forgeBaseline == task.forgeBaseline && previous.forgeCarry == task.forgeCarry)
+            return previous;
+
+        return new TaskReceipt {
+            id = task.configuration.ID,
+            progress = task.progress,
+            status = status,
+            forgeBaseline = task.forgeBaseline,
+            forgeCarry = task.forgeCarry
+        };
     }
 }
 

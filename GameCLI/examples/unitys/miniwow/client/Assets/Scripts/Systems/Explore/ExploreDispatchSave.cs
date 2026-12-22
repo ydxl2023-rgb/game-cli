@@ -103,4 +103,11 @@ public sealed class ExploreDispatchSave
     /// <summary>Native map path destination vertical coordinate.</summary>
     public float targetY
     { get; set; }
+
+    /// <summary>Fork a transaction root while retaining immutable inputs.</summary>
+    /// <returns>Unpublished copy. Mutable child collections must be detached before modification.</returns>
+    internal ExploreDispatchSave Fork()
+    {
+        return (ExploreDispatchSave)MemberwiseClone();
+    }
 }

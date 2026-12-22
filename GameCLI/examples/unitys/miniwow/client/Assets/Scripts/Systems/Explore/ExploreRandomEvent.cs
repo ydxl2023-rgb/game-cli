@@ -65,6 +65,10 @@ public sealed class ExploreRandomEventSave
     public string attemptId
     { get; set; }
 
+    /// <summary>Frozen paid formation, restored on demand.</summary>
+    [Newtonsoft.Json.JsonProperty(DefaultValueHandling = Newtonsoft.Json.DefaultValueHandling.Ignore)]
+    internal long reportId;
+
     /// <summary>Last accepted paid formation, including frozen enemies and tax.</summary>
     public FightReport assembly
     { get; set; }

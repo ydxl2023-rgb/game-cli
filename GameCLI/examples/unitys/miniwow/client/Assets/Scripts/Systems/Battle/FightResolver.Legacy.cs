@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using Newtonsoft.Json;
 
 /// <summary>Generates the versioned local report before presentation starts.</summary>
 public static partial class FightResolver
@@ -193,8 +192,7 @@ public static partial class FightResolver
         foreach (var action in report.formation.SelectMany(lane => lane.encounters)
             .SelectMany(encounter => encounter.rounds).SelectMany(turn => turn.actions))
         {
-            action.playback = JsonConvert.DeserializeObject<Config.FightPlay>(
-                JsonConvert.SerializeObject(inputs.plays[action.playId]));
+            action.playback = FightConfigCopy.Row(inputs.plays[action.playId]);
         }
 
         return report;

@@ -11,7 +11,11 @@ public sealed class ArenaRecord
 {
     /// <summary>Compressed frozen actions so browsing history never parses every battle.</summary>
     [JsonProperty]
-    private byte[] archive;
+    internal byte[] archive;
+
+    /// <summary>Immutable SQLite archive reference, omitted from legacy exports.</summary>
+    [JsonProperty(DefaultValueHandling = DefaultValueHandling.Ignore)]
+    internal long reportId;
 
     /// <summary>Decoded only when this record is actually viewed or settled.</summary>
     private FightReport decoded;
@@ -45,7 +49,7 @@ public sealed class ArenaRecord
         {
             if (decoded == null)
             {
-                using var source = new MemoryStream(archive);
+                using var source = new MemoryStream(archive ?? MiniwowStore.Archive(reportId));
                 using var compressed = new GZipStream(source, CompressionMode.Decompress);
                 using var reader = new StreamReader(compressed);
                 decoded = JsonConvert.DeserializeObject<FightReport>(reader.ReadToEnd());
@@ -77,11 +81,21 @@ public sealed class ArenaRecord
     /// <summary>Once-only grants for newly crossed milestones.</summary>
     public Dictionary<int, long> history { get; set; } = new Dictionary<int, long>();
 
+    /// <summary>Publish the immutable reference and release transient simulation data.</summary>
+    /// <param name="identity">Stored report.</param>
+    internal void UseArchive(long identity)
+    {
+        reportId = identity;
+        archive = null;
+        decoded = null;
+    }
+
     /// <summary>Retains immutable archived bytes in a private candidate that omits combat history.</summary>
     /// <param name="original">The same record in the currently committed village.</param>
     internal void RetainArchive(ArenaRecord original)
     {
         archive = original.archive;
+        reportId = original.reportId;
     }
 }
 

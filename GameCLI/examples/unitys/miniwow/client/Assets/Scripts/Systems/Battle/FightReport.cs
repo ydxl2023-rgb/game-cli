@@ -118,7 +118,7 @@ public sealed class FightReport
     /// <returns>A detached report suitable for notification or persistence.</returns>
     public FightReport Capture()
     {
-        return JsonConvert.DeserializeObject<FightReport>(JsonConvert.SerializeObject(this));
+        return VillageCopy.Copy(this);
     }
 
     /// <summary>Copies playback data and explicitly migrates choreography missing from legacy archives.</summary>
@@ -141,8 +141,7 @@ public sealed class FightReport
                 .Concat(lane.encounters.SelectMany(encounter => encounter.enemies)))
                 .First(participant => participant.instanceId == action.casterId).modelId;
             int playId = action.playId != 0 ? action.playId : Config.Excel.fightModelConfig[modelId].AttackPlayID;
-            action.playback = JsonConvert.DeserializeObject<Config.FightPlay>(
-                JsonConvert.SerializeObject(Config.Excel.fightPlayConfig[playId]));
+            action.playback = FightConfigCopy.Row(Config.Excel.fightPlayConfig[playId]);
         }
 
         return snapshot;

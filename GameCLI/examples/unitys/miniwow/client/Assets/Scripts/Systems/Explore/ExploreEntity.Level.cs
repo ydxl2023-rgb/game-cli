@@ -25,12 +25,7 @@ public sealed partial class ExploreEntity
     /// <returns>The original level row, or null for an unsupported area.</returns>
     public Config.ExploreLevel ReadLevel(HomeVillageSave saved, int areaId)
     {
-        if (saved.explore.areaLevels != null && saved.explore.areaLevels.TryGetValue(areaId, out int levelId))
-            return Config.Excel.exploreLevelConfig.TryGetValue(levelId, out var current)
-                && current.AreaID == areaId ? current : null;
-
-        return Config.Excel.exploreLevelConfig.Values.Where(row => row.AreaID == areaId)
-            .OrderBy(row => row.Level).FirstOrDefault();
+        return ReadAreaLevel(saved.explore, areaId);
     }
 
     /// <summary>Reads the actual original next row without treating the batch limit as an original maximum.</summary>
@@ -77,5 +72,19 @@ public sealed partial class ExploreEntity
         }
 
         return ExploreUpgradeStatus.Applied;
+    }
+
+    /// <summary>Reads the current level from region data alone.</summary>
+    /// <param name="saved">Region counters and levels.</param>
+    /// <param name="areaId">Original area.</param>
+    /// <returns>Current or original initial level.</returns>
+    internal Config.ExploreLevel ReadAreaLevel(ExploreSave saved, int areaId)
+    {
+        if (saved.areaLevels != null && saved.areaLevels.TryGetValue(areaId, out int levelId))
+            return Config.Excel.exploreLevelConfig.TryGetValue(levelId, out var current)
+                && current.AreaID == areaId ? current : null;
+
+        return Config.Excel.exploreLevelConfig.Values.Where(row => row.AreaID == areaId)
+            .OrderBy(row => row.Level).FirstOrDefault();
     }
 }

@@ -123,7 +123,7 @@ public sealed partial class HomeVillageEntity
         if (!PrepareTower())
             return null;
 
-        return JsonConvert.DeserializeObject<TowerSave>(JsonConvert.SerializeObject(state.tower));
+        return VillageCopy.Copy(state.tower);
     }
 
     /// <summary>Returns owned instances without granting mutation rights.</summary>
@@ -156,7 +156,7 @@ public sealed partial class HomeVillageEntity
             || Count(rule.CostItemID) < rule.CostItemNum || Count(rule.KeyItemID) > long.MaxValue - rule.OnceBuyNum)
             return false;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Tower | VillageWrite.Statue | VillageWrite.Daily);
         next.items[rule.CostItemID] -= rule.CostItemNum;
         Add(next, rule.KeyItemID, rule.OnceBuyNum);
         next.tower.purchased++;
@@ -179,7 +179,7 @@ public sealed partial class HomeVillageEntity
             || !state.tower.victories.ContainsKey(state.tower.clearedId))
             return false;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Tower | VillageWrite.Statue | VillageWrite.Daily);
         var tower = next.tower;
         var floor = Excel.towerFloorConfig[tower.clearedId];
         next.items[rule.KeyItemID] -= cost;
@@ -220,7 +220,7 @@ public sealed partial class HomeVillageEntity
             || team.Any(id => !heroes.Contains(id) || !HeroResources.BattleReady(id)))
             return false;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Tower | VillageWrite.Statue | VillageWrite.Daily);
         var tower = next.tower;
         tower.team = team.ToArray();
         tower.revision++;
@@ -249,7 +249,7 @@ public sealed partial class HomeVillageEntity
         if (!towerUnlocked || state.tower?.pending == null || state.tower.revision != revision)
             return false;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Tower | VillageWrite.Statue | VillageWrite.Daily);
         next.tower.pending = null;
         next.tower.revision++;
         Commit(next);
@@ -266,7 +266,7 @@ public sealed partial class HomeVillageEntity
         if (!towerUnlocked || state.tower?.pending == null || state.tower.revision != revision)
             return false;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Tower | VillageWrite.Statue | VillageWrite.Daily);
         next.tower.speedup = fast;
         Commit(next);
 
@@ -284,7 +284,7 @@ public sealed partial class HomeVillageEntity
             || report.defId != state.tower.currentId || state.tower.victories.ContainsKey(report.defId))
             return false;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Tower | VillageWrite.Statue | VillageWrite.Daily);
         var tower = next.tower;
         tower.pending = null;
         tower.won = report.won;
@@ -353,7 +353,7 @@ public sealed partial class HomeVillageEntity
             ? current.nextRefresh == 0 : current.nextRefresh > now))
             return true;
 
-        var next = ActivityCandidate();
+        var next = Candidate(VillageWrite.Tower | VillageWrite.Statue | VillageWrite.Daily);
         next.StartTower(rule.UnlockTaskID);
         var tower = next.tower;
         if (today > tower.day)
