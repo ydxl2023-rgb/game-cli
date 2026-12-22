@@ -1,4 +1,6 @@
+using System.Globalization;
 using Oathx.Battle;
+using Oathx.Expression;
 
 /// <summary>
 /// Local Home defaults exported from the product constant table.
@@ -7,6 +9,9 @@ public sealed class HomeWorldConfigure : WorldConfigure
 {
     /// <summary>Healing distance in Unity units from the authored spring.</summary>
     public double springRadius { get; set; }
+
+    /// <summary>Chief's unmodified travel speed outside combat.</summary>
+    public double travelSpeed { get; set; }
 
     /// <summary>Shared village patrol speed in Unity units per second.</summary>
     public double walkSpeed { get; set; }
@@ -101,4 +106,20 @@ public sealed class HomeWorldConfigure : WorldConfigure
     /// </summary>
     public string scenePath
     { get; set; }
+
+    /// <summary>Use the same fixed-point day length in Home and in offline dispatch.</summary>
+    /// <returns>World calendar configured by the runtime sheet.</returns>
+    public WorldTimeConfigure CreateCalendar()
+    {
+        return new WorldTimeConfigure
+        {
+            realMinutesPerDay = ExpressionFixed.Parse(realMinutesPerDay.ToString("R", CultureInfo.InvariantCulture)),
+            daysPerMonth = daysPerMonth,
+            startSeason = startSeason,
+            startHour = startHour,
+            dayStartHour = dayStartHour,
+            duskStartHour = duskStartHour,
+            nightStartHour = nightStartHour
+        };
+    }
 }

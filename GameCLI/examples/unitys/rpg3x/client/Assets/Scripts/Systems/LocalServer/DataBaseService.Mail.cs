@@ -5,21 +5,27 @@ using Oathx.Sql;
 /// <summary>Mailbox state belongs to the same local profile as village resources.</summary>
 public sealed partial class DataBaseService
 {
-    /// <summary>Only a saved fallen hero who has just returned can open this chain once.</summary>
-    private TaskData ActivateRevivalRequest(ISqlSession session, HomeWorldCheckpoint checkpoint)
+    /// <summary>Retire unapproved calendar requests from towns with no recorded death.</summary>
+    private static void RemovePrematureRequest(ISqlSession session)
     {
-        var request = revival.request;
-        var rows = session.Query("SELECT f.hero_id FROM world_fallen f JOIN server_hero h ON h.id=f.hero_id"
-            + " WHERE f.world_id=? AND h.recruit_task_id=? AND h.unlocked=1"
-            + " AND NOT EXISTS (SELECT 1 FROM master_tasks WHERE task_id=? OR (task_id=? AND claimed=1))",
-            checkpoint.worldId, request.senderRecruitId, revival.id, request.followUps.Last());
-        if (rows.Count == 0 || checkpoint.fallenHeroes.Contains(Int(rows[0], "hero_id")))
-            return null;
+        foreach (var link in TaskParameters.LinkedRequests())
+        {
+            long removed = session.Execute("DELETE FROM master_tasks WHERE task_id=? AND claimed=0"
+                + " AND NOT EXISTS (SELECT 1 FROM master_tasks WHERE task_id=?)"
+                + " AND NOT EXISTS (SELECT 1 FROM village_mail WHERE id=? AND stage=3)",
+                link.id, link.request.deathTaskId, link.request.letterId);
 
-        foreach (int id in request.followUps.Prepend(revival.id))
-            session.Execute("INSERT OR IGNORE INTO master_tasks VALUES(?,0,0)", id);
+            if (removed == 0)
+                continue;
 
-        return new TaskData { taskId = revival.id };
+            foreach (int id in link.request.followUps)
+                session.Execute("DELETE FROM master_tasks WHERE task_id=? AND claimed=0", id);
+
+            foreach (var rule in Config.Excel.taskDirectorConfig.Values.Where(entry => entry.TaskId == link.id))
+                session.Execute("DELETE FROM task_dispatch WHERE rule_id=?", rule.ID);
+
+            session.Execute("DELETE FROM village_mail WHERE id=?", link.request.letterId);
+        }
     }
 
     /// <summary>Deliver requests and apply at most one decision under the same write lock.</summary>
@@ -40,15 +46,28 @@ public sealed partial class DataBaseService
             var tasks = ReadTasks(session);
             long locked = TaskParameters.GetReserve(tasks, woodId);
 
-            void Deliver(VillageLetter id)
+            void Deliver(VillageLetter id, int stage = 0)
             {
-                session.Execute("INSERT OR IGNORE INTO village_mail(id,stage,sent) VALUES(?,0,?)",
-                    (int)id, request.villageMinute);
+                session.Execute("INSERT OR IGNORE INTO village_mail(id,stage,sent) VALUES(?,?,?)",
+                    (int)id, stage, request.villageMinute);
             }
 
             var stories = TaskParameters.Letters();
             int current = CurrentTask(tasks);
             int offer = 0;
+            if (current != 0)
+            {
+                int early = TaskParameters.Read(current).earlyMailId;
+                if (early > 0 && tasks.Any(task => task.taskId == early && !task.claimed)
+                    && tasks.Any(task => task.taskId == hearth.collectId && task.progress > 0))
+                {
+                    var pending = TaskParameters.Read(early);
+                    if (request.id == (VillageLetter)pending.letterId
+                        && (request.action == MailAction.PostLetter || request.action == MailAction.HandOver))
+                        Deliver(request.id, request.action == MailAction.HandOver ? 3 : 0);
+                }
+            }
+
             if (current != 0 && Config.Excel.taskConfig[current].Condition == "CollectMail")
             {
                 var story = TaskParameters.Read(current);
@@ -70,13 +89,20 @@ public sealed partial class DataBaseService
             }
 
             bool staffed = tasks.Any(t => t.taskId == lumber.id && t.claimed);
-            var shop = stories.Values.Single(item => item.customerId != 0);
-            Trade(session, request, result, shop, offer, staffed, wood - locked, ref gold);
+            var shop = stories.Values.First(item => item.binding == "TimberMarket");
+            bool timberSale = request.action == MailAction.PayOrder && ReadOrder(session).stage == CustomerStage.Carrying;
+            var progress = tasks.ToDictionary(task => task.taskId);
+            bool trading = DirectorSystem.IsOpen(shop, progress);
+            if (trading)
+            {
+                Trade(session, request, result, stories, shop, offer, staffed, wood - locked, ref gold);
+                ServeShops(session, request, result, shop.businesses, ref gold);
+            }
 
-            if (staffed && wood - locked >= 8)
+            if (trading && staffed && wood - locked >= 8)
                 Deliver(VillageLetter.Fence);
 
-            if ((long)session.Scalar("SELECT count(*) FROM master_facilities WHERE facility_id=5") != 0)
+            if (trading && (long)session.Scalar("SELECT count(*) FROM master_facilities WHERE facility_id=5") != 0)
                 Deliver(VillageLetter.Furnace);
 
             session.Execute("UPDATE village_mail SET stage=3 WHERE stage=2 AND due>0 AND due<=?", now);
@@ -90,7 +116,7 @@ public sealed partial class DataBaseService
 
                 session.Execute("UPDATE village_mail SET stage=1 WHERE stage=0");
             }
-            else if (request.action == MailAction.Approve)
+            else if (trading && request.action == MailAction.Approve)
             {
                 var valid = MailTerms.Quote(request.id, request.option, wood, locked, out long logs, out long coins);
                 if (request.id == VillageLetter.Timber && (long)session.Scalar(
@@ -127,13 +153,19 @@ public sealed partial class DataBaseService
                 }
             }
 
-            result.order = ReadOrder(session);
+            if (result.paidShop != 0 || timberSale && ReadOrder(session).stage == CustomerStage.Paid)
+                RecordSale(session, tasks, result, ref gold);
+
+            result.order = trading ? ReadOrder(session) : new VillageOrder { stage = CustomerStage.Away };
             result.balances.Add(new TaskResource { id = 70001, number = gold });
             result.balances.Add(new TaskResource { id = woodId, number = wood });
             foreach (var row in session.Query("SELECT * FROM village_mail ORDER BY sent DESC,id"))
             {
                 int id = Int(row, "id");
                 var stage = (MailStage)Int(row, "stage");
+                if (stories.TryGetValue(id, out var definition) ? !DirectorSystem.IsOpen(definition, progress) : !trading)
+                    continue;
+
                 result.letters.Add(new VillageMailData
                 {
                     id = (VillageLetter)id,

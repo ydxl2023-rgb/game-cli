@@ -91,6 +91,9 @@ namespace Oathx.Battle
         public int minute
         { get; }
 
+        /// <summary>Calendar days remaining until the final day of the season.</summary>
+        public int daysToSeasonEnd { get; }
+
         /// <summary>Season derived from the month.</summary>
         public WorldSeason season
         { get; }
@@ -112,6 +115,7 @@ namespace Oathx.Battle
             day = (int)(days % configuration.daysPerMonth) + 1;
             hour = (int)(minutes / 60 % 24);
             minute = (int)(minutes % 60);
+            daysToSeasonEnd = (3 - (month - 1) % 3) * configuration.daysPerMonth - day;
             season = (WorldSeason)((month - 1) / 3);
             phase = hour < configuration.dayStartHour || hour >= configuration.nightStartHour
                 ? WorldDayPhase.Night : hour >= configuration.duskStartHour

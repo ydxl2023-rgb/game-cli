@@ -6,8 +6,21 @@ using Oathx.Pathfinder;
 /// <summary>
 /// Resolved Home simulation data supplied before startup.
 /// </summary>
-public sealed class HomeVirtualWorldConfigure : WorldConfigure
+public sealed class HomeVirtualWorldConfigure : PartyVirtualWorldConfigure
 {
+    /// <summary>Noncombat travel multiplier relative to the chief's normal speed.</summary>
+    public f64 travelScale { get; set; } = f64.One;
+
+    /// <summary>Detached seasonal and story defense multipliers.</summary>
+    public Dictionary<int, (int health, int attack, int size, int target, int casualty, int group)> defenses;
+}
+
+/// <summary>Detached combat data shared by village and chapter simulations.</summary>
+public class PartyVirtualWorldConfigure : WorldConfigure
+{
+    /// <summary>Ignore obsolete damage repairs while the spring awaits its unlock task.</summary>
+    public bool springLockedOnEntry { get; set; }
+
     /// <summary>Persistent player identity, distinct from the combat actor ID.</summary>
     public int chiefHeroId { get; set; }
 
@@ -59,6 +72,13 @@ public sealed class HomeVirtualWorldConfigure : WorldConfigure
 
     /// <summary>Time at the hospital in fixed ticks.</summary>
     public int surgeryTicks { get; set; }
+
+    /// <summary>Dining schedule and service point resolved before simulation starts.</summary>
+    public (int facilityId, int buildingId, F64Vector3D point) diningPost { get; set; }
+    public int[] mealMinutes { get; set; }
+    public int mealWindow { get; set; }
+    public int mealTicks { get; set; }
+    public f64 mealRadius { get; set; }
 
     /// <summary>Clinic identity, damageable building and navigation anchor.</summary>
     public (int facilityId, int buildingId, F64Vector3D point) clinic { get; set; }

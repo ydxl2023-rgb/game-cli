@@ -81,6 +81,12 @@ namespace Oathx.Pathfinder
         /// <returns>Immutable grid usable by Battle or a standalone host.</returns>
         public GridMap CreateMap()
         {
+            return CreateMap(null);
+        }
+
+        /// <summary>Restore ground cells whose occupancy is owned by the runtime.</summary>
+        public GridMap CreateMap(System.Collections.Generic.IEnumerable<F64Vector3D> dynamicGround)
+        {
             if (version != 1)
                 throw new InvalidOperationException("Unsupported grid asset version.");
             if (width <= 0 || height <= 0 || heights.Length != checked(width * height))
@@ -89,8 +95,21 @@ namespace Oathx.Pathfinder
             for (int index = 0; index < elevations.Length; index++)
                 elevations[index] = f64.FromRaw(heights[index]);
 
+            var flags = walkable;
+            if (dynamicGround != null)
+            {
+                flags = (bool[])walkable.Clone();
+                foreach (var point in dynamicGround)
+                {
+                    long x = (point.RawX - originX) / cellSize;
+                    long z = (point.RawZ - originZ) / cellSize;
+                    if (point.RawX >= originX && point.RawZ >= originZ && x < width && z < height)
+                        flags[z * width + x] = true;
+                }
+            }
+
             return new GridMap(width, height, f64.FromRaw(cellSize),
-                F64Vector3D.FromRaw(originX, originY, originZ), walkable, elevations,
+                F64Vector3D.FromRaw(originX, originY, originZ), flags, elevations,
                 f64.FromRaw(maxStep), diagonal);
         }
     }

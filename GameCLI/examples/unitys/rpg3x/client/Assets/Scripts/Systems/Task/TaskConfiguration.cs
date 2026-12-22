@@ -5,6 +5,89 @@ using Newtonsoft.Json;
 /// <summary>Reusable facility interaction parameters stored in the task configuration.</summary>
 public sealed class TaskParameters
 {
+    /// <summary>Optional unique role supplying shared village settings.</summary>
+    public string binding { get; set; }
+
+    /// <summary>Keep this objective dormant until the named milestone has been claimed.</summary>
+    public int openAfter { get; set; }
+
+    /// <summary>Temporary AddBuff commands while following a task-bar destination.</summary>
+    public Newtonsoft.Json.Linq.JArray onNavigate { get; set; }
+
+    /// <summary>Destination and fallback when construction or fuel needs more wood.</summary>
+    public string guide { get; set; }
+    public string shortageGuide { get; set; }
+    public float guideRadius { get; set; }
+
+    /// <summary>Interactions and HUD strings authored for this objective.</summary>
+    public bool facilityAction { get; set; }
+    public bool activity { get; set; }
+    public string workerRole { get; set; }
+    public string waterHint { get; set; }
+    public string wetHint { get; set; }
+    public string pourHint { get; set; }
+    public string actionLabel { get; set; }
+    public string readyLabel { get; set; }
+    public bool hideProgress { get; set; }
+
+    /// <summary>Inputs to the task director.</summary>
+    public bool busy { get; set; }
+    public bool idle { get; set; }
+    public int deathTaskId { get; set; }
+    public int completionTaskId { get; set; }
+
+    /// <summary>Progress and inventory policy.</summary>
+    public bool allowLogging { get; set; }
+    public bool countStock { get; set; }
+    public bool countGrowing { get; set; }
+    public int reservePlots { get; set; }
+
+    /// <summary>Buyer and delivery links for a single visit.</summary>
+    public int minimumStock { get; set; }
+    public int paymentTaskId { get; set; }
+    public int orderLetterId { get; set; }
+    public int resource { get; set; }
+
+    /// <summary>Resolve explicit roles independently of chapter order and task type.</summary>
+    public static Dictionary<string, int> Bindings()
+    {
+        var roles = new Dictionary<string, int>();
+        foreach (int id in Config.Excel.taskChapterConfig.Values.SelectMany(chapter => chapter.TaskIDs))
+        {
+            var role = Definition(id).binding;
+            if (!string.IsNullOrEmpty(role))
+                roles.Add(role, id);
+        }
+
+        return roles;
+    }
+
+    /// <summary>Only legacy requests with explicit migration links need login cleanup.</summary>
+    public static IEnumerable<(int id, TaskParameters request)> LinkedRequests()
+    {
+        foreach (var rule in Config.Excel.taskDirectorConfig.Values)
+        {
+            var task = Definition(rule.TaskId);
+            if (task.deathTaskId > 0 && task.completionTaskId > 0)
+                yield return (rule.TaskId, task);
+        }
+    }
+
+    /// <summary>Wood charged once when restoring this site.</summary>
+    public int repairWood { get; set; }
+
+    /// <summary>Companion recruited by a previous objective who helps with logging.</summary>
+    public int helperRecruitId { get; set; }
+
+    /// <summary>Letter the sender may deliver before the current objective is finished.</summary>
+    public int earlyMailId { get; set; }
+
+    /// <summary>Use the civilian stance outside combat.</summary>
+    public bool peaceful { get; set; }
+
+    /// <summary>Extinguish this fire with one filled bucket.</summary>
+    public bool useBucket { get; set; }
+
     /// <summary>Consumable required to help this guest.</summary>
     public int useItemId { get; set; }
 
@@ -22,6 +105,12 @@ public sealed class TaskParameters
 
     /// <summary>Allowed distance from the interaction point.</summary>
     public float standRadius { get; set; }
+
+    /// <summary>Claimed task that activates the recruit's own patrol. Zero starts immediately.</summary>
+    public int patrolAfter { get; set; }
+
+    /// <summary>Ordered building identities. An empty route keeps the shared patrol.</summary>
+    public int[] patrolBuildings { get; set; }
 
     /// <summary>First patrol point after recruitment, in village coordinates.</summary>
     public float? patrolX { get; set; }
@@ -41,6 +130,48 @@ public sealed class TaskParameters
     /// <summary>Objectives inserted with this event in chapter order.</summary>
     public int[] followUps { get; set; }
 
+    /// <summary>Regular businesses served by this village trade route.</summary>
+    public TownBusiness[] businesses { get; set; } = System.Array.Empty<TownBusiness>();
+
+    /// <summary>Require the sender to post at the office even when passing the mayor.</summary>
+    public bool mailboxOnly { get; set; }
+
+    /// <summary>Income from one dose dispensed to a patient.</summary>
+    public int medicineFee { get; set; }
+
+    /// <summary>Currency collected for the service.</summary>
+    public int currencyId { get; set; }
+
+    /// <summary>Start minutes from midnight and grace period for returning guards.</summary>
+    public int[] mealMinutes { get; set; }
+    public int mealWindow { get; set; }
+
+    /// <summary>Dining time in seconds and distance from the attendant.</summary>
+    public int mealSeconds { get; set; }
+    public float mealRadius { get; set; }
+
+    /// <summary>Outstanding supply objective whose food must remain available.</summary>
+    public int reserveTaskId { get; set; }
+
+    /// <summary>Amount required by the protected objective.</summary>
+    [JsonIgnore]
+    public int reservedQuantity => (int)Definition(reserveTaskId).costs
+        .Where(cost => cost.id == materialId).Sum(cost => cost.number);
+
+    /// <summary>Supply consumed by the business issuing a procurement letter.</summary>
+    public int materialId { get; set; }
+
+    /// <summary>Recruit who falls with the first defeated member of this wave.</summary>
+    public int raidCasualtyRecruitId { get; set; }
+
+    /// <summary>Weapon form selected by the counterattack action.</summary>
+    public Oathx.Battle.SkillCastCondition? counterWeapon { get; set; }
+
+    /// <summary>Combat multipliers for a village defense wave.</summary>
+    public int raidHealthPercent { get; set; } = 100;
+    public int raidAttackPercent { get; set; } = 100;
+    public int raidScalePercent { get; set; } = 100;
+
     /// <summary>Recruitment record providing a temporary visitor before joining the roster.</summary>
     public int visitorTaskId { get; set; }
 
@@ -59,10 +190,10 @@ public sealed class TaskParameters
     /// <summary>Departure depth.</summary>
     public float exitZ { get; set; }
 
-    /// <summary>Pickup yard lateral position.</summary>
+    /// <summary>Worker side of the timber yard, world X.</summary>
     public float yardX { get; set; }
 
-    /// <summary>Pickup yard depth.</summary>
+    /// <summary>Worker side of the timber yard, world Z.</summary>
     public float yardZ { get; set; }
 
     /// <summary>Village minutes between customer visits.</summary>
@@ -79,6 +210,9 @@ public sealed class TaskParameters
     /// <summary>Distance required to collect the ground item.</summary>
     public float pickupRadius
     { get; set; }
+
+    /// <summary>Optional building objective overriding the spawn group default.</summary>
+    public int raidBuildingId { get; set; }
 
     /// <summary>Optional invasion group triggered by task completion.</summary>
     public int raidGroupId
@@ -160,11 +294,22 @@ public sealed class TaskParameters
     public float walkSpeed
     { get; set; }
 
-    /// <summary>Enemy group in the world spawn configuration.</summary>
-    public int groupId
-    { get; set; }
+    /// <summary>Chapter and stage exported by MapGen.</summary>
+    public int levelChapter { get; set; }
 
-    /// <summary>Required number of healthy recruits.</summary>
+    public int levelNumber { get; set; }
+
+    /// <summary>Encounter modifiers applied before chapter difficulty and rank.</summary>
+    public int enemyHealthPercent { get; set; } = 100;
+
+    public int enemyAttackPercent { get; set; } = 100;
+
+    /// <summary>Optional lower bound for deployments with additional recruits.</summary>
+    public int minPartySize { get; set; }
+
+    public int minimumParty => minPartySize > 0 ? minPartySize : partySize;
+
+    /// <summary>Maximum number of healthy recruits.</summary>
     public int partySize
     { get; set; }
 
@@ -191,6 +336,9 @@ public sealed class TaskParameters
     /// <summary>Display name for the recruit.</summary>
     public string heroName
     { get; set; }
+
+    /// <summary>Recruit the injured visitor at their original first-aid stand.</summary>
+    public bool joinAtRescue { get; set; }
 
     /// <summary>Required rescue record.</summary>
     public int rescueTaskId
@@ -246,38 +394,40 @@ public sealed class TaskParameters
     {
         return Config.Excel.taskChapterConfig.Values.SelectMany(chapter => chapter.TaskIDs)
             .Where(id => Config.Excel.taskConfig[id].Condition == "CollectMail")
-            .Select(Read).ToDictionary(value => value.letterId);
+            .Select(Definition).ToDictionary(value => value.letterId);
     }
 
-    /// <summary>Find the recruitment task assigned to a facility function.</summary>
-    /// <param name="function">Configured facility function.</param>
-    /// <returns>Recruitment identity and work parameters.</returns>
+    /// <summary>Only the designated job drives continuous world production.</summary>
     public static (int id, TaskParameters job) Worker(string function)
     {
-        return Config.Excel.taskChapterConfig.Values.SelectMany(chapter => chapter.TaskIDs)
-            .Where(id => Config.Excel.taskConfig[id].Condition == "RecruitWorker")
-            .Select(id => (id, job: Read(id)))
-            .SingleOrDefault(value => Config.Excel.facilityConfig[value.job.facilityId].Function == function);
+        foreach (var chapter in Config.Excel.taskChapterConfig.Values)
+        {
+            foreach (int id in chapter.TaskIDs)
+            {
+                var task = Definition(id);
+                if (task.workerRole == function)
+                    return (id, task);
+            }
+        }
+
+        return default;
     }
 
-    /// <summary>Recognize configured facility task conditions.</summary>
-    /// <param name="condition">Condition name from the task table.</param>
-    /// <returns>Whether the condition uses a facility target.</returns>
-    public static bool IsFacility(string condition)
-    {
-        return condition == "InteractFacility" || condition == "RepairFacility" || condition == "UnlockFacility";
-    }
+    /// <summary>Read-only definitions. Keep mutable interaction costs on detached Read copies.</summary>
+    [System.ThreadStatic]
+    private static Dictionary<int, (string source, TaskParameters value)> definitions;
 
-    /// <summary>Recognize interactive tasks that do not unlock their destination.</summary>
-    /// <param name="condition">Configured completion rule.</param>
-    /// <returns>Whether the action uses the facility prompt.</returns>
-    public static bool IsActivity(string condition)
+    public static TaskParameters Definition(int id)
     {
-        return condition == "GatherHerb" || condition == "BrewMedicine"
-            || condition == "RescueHero" || condition == "ReceiveFreeHero" || condition == "PurchaseItem"
-            || condition == "ProduceItem" || condition == "TreatHero"
-            || condition == "UseFood" || condition == "CallGryphon"
-            || condition == "UnlockFacility" || condition == "RecruitWorker" || condition == "StockOrder";
+        definitions ??= new Dictionary<int, (string, TaskParameters)>();
+        var source = Config.Excel.taskConfig[id].Parameters;
+        if (!definitions.TryGetValue(id, out var item) || item.source != source)
+        {
+            item = (source, Read(id));
+            definitions[id] = item;
+        }
+
+        return item.value;
     }
 
     /// <summary>Protect the largest pending resource deficit along the remaining task chain.</summary>
@@ -297,9 +447,13 @@ public sealed class TaskParameters
                     continue;
 
                 var config = Config.Excel.taskConfig[id];
-                if (task.progress < config.Target && (IsFacility(config.Condition) || IsActivity(config.Condition)))
+                var terms = Definition(id);
+                if (!DirectorSystem.IsOpen(terms, progress))
+                    continue;
+
+                if (task.progress < config.Target && (terms.facilityAction || terms.activity))
                 {
-                    deficit += Read(id).costs.Where(cost => cost.id == resourceId).Sum(cost => cost.number);
+                    deficit += terms.costs.Where(cost => cost.id == resourceId).Sum(cost => cost.number);
                     reserve = System.Math.Max(reserve, deficit);
                 }
 

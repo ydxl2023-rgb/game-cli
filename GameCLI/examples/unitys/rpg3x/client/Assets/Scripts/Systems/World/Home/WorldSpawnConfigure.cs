@@ -9,6 +9,9 @@ public sealed class WorldSpawnConfigure
     public int id
     { get; set; }
 
+    /// <summary>Initial building objective. Zero uses the shared village priority.</summary>
+    public int targetBuildingId { get; set; }
+
     /// <summary>Original character candidates in configured sampling order.</summary>
     public IReadOnlyList<WorldSpawnCandidate> candidates
     { get; set; }
@@ -41,6 +44,9 @@ public sealed class WorldSpawnCandidate
     /// <summary>Original character identity.</summary>
     public int characterId
     { get; set; }
+
+    /// <summary>Duration of the authored draw before village combat.</summary>
+    public f64 equipDuration { get; set; }
 
     /// <summary>Equipped weapon form required by conditional skills.</summary>
     public SkillCastCondition weaponCondition

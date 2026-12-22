@@ -30,7 +30,7 @@ public sealed class HomeWorker
         internal Sample(HomeWorker worker)
         {
             site = worker.site;
-            phase = worker.phase;
+            phase = worker.phase == Phase.Walk && worker.grove?.worker == -1 ? Phase.Hidden : worker.phase;
             previous = worker.previous;
             position = worker.position;
             unloadProgress = worker.unloadProgress;
@@ -83,6 +83,8 @@ public sealed class HomeWorker
 
     /// <summary>Delivery building actor from facility configuration.</summary>
     public int destinationId { get; set; }
+
+    public HomeGrove grove { get; set; }
 
     /// <summary>Current logical action.</summary>
     public Phase phase { get; private set; }
@@ -139,6 +141,9 @@ public sealed class HomeWorker
             if (phase != Phase.Hidden)
                 navigation.RemoveAgent(workerId);
 
+            if (grove != null)
+                grove.worker = -1;
+
             phase = Phase.Hidden;
         }
         else if (phase == Phase.Hidden)
@@ -189,11 +194,19 @@ public sealed class HomeWorker
     /// <summary>Skip an unreachable site and retry after a delay if all routes are blocked.</summary>
     private void WalkToSite()
     {
+        if (grove != null)
+            grove.worker = -1;
+
         Begin(Phase.Walk, 0);
         for (int i = 0; i < sites.Length; i++)
         {
-            if (navigation.TrySetDestination(workerId, sites[site]))
+            if ((grove == null || grove.Available(site)) && navigation.TrySetDestination(workerId, sites[site]))
+            {
+                if (grove != null)
+                    grove.worker = site;
+
                 return;
+            }
 
             site = (site + 1) % sites.Length;
         }
@@ -211,6 +224,7 @@ public sealed class HomeWorker
                 break;
 
             case Phase.Mining:
+                grove?.FinishWork();
                 Begin(Phase.Pickup, 40);
                 break;
 
@@ -220,6 +234,12 @@ public sealed class HomeWorker
 
             case Phase.Carry:
             case Phase.Walk:
+                if (phase == Phase.Walk && grove?.worker == -1)
+                {
+                    WalkToSite();
+                    break;
+                }
+
                 var target = phase == Phase.Carry ? depot : sites[site];
                 if (F64Vector3D.Distance(position, target) <= f64.Ratio(1, 10))
                 {

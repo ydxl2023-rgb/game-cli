@@ -3,7 +3,7 @@ using Oathx.Battle;
 using Oathx.Battle.Maths;
 
 /// <summary>Shared authoritative damage resolution for every Home actor.</summary>
-public sealed partial class HomeVirtualWorld
+public abstract partial class PartyVirtualWorld
 {
     /// <summary>Deterministic damage rolls saved with the world checkpoint.</summary>
     private BattleDamageRandom damageRandom;
@@ -17,7 +17,7 @@ public sealed partial class HomeVirtualWorld
     /// <returns>Shared skill rules.</returns>
     private WorldSkillConfigure GetCombatSkill(IActor caster, int skillId)
     {
-        return GetMonsterSkill(caster, skillId) ?? ((HomeVirtualWorldConfigure)configure).skills[skillId];
+        return GetMonsterSkill(caster, skillId) ?? ((PartyVirtualWorldConfigure)configure).skills[skillId];
     }
 
     /// <summary>Apply the legacy resource calculation and publish confirmed presentation.</summary>
@@ -35,7 +35,7 @@ public sealed partial class HomeVirtualWorld
         if (target.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
             return false;
 
-        bool canBlock = target == actor ? ((HomeVirtualWorldConfigure)configure).canBlock
+        bool canBlock = target == actor ? ((PartyVirtualWorldConfigure)configure).canBlock
             : monsterControls.TryGetValue(target.actorId, out var control) && control.candidate.canBlock;
         var previousMp = target.TryGetProperty((int)UnitProperty.Mp, out var mp) ? mp.finalValue : f64.Zero;
         int id = skill.skill.skillId;

@@ -49,6 +49,7 @@ public sealed partial class HomeSystem
             master.ApplyBalance(balance);
 
         world.ReceiveOrder(response.order);
+        world.ReceiveShops(response);
         if (response.payment != null)
             XPluginManager.GetSingleton().QueryPlugin<GamePlugin>().Query<TaskSystem>().TaskInteract(0, response.payment);
 
@@ -90,6 +91,7 @@ public sealed partial class HomeSystem
         mail = UnityEngine.Object.Instantiate(hud.mailTemplate, hud.transform, false);
         display.inbox = mail;
         world.customerAction = action => SendMail(action);
+        world.shopPayment = (id, opening) => SendMail(MailAction.ShopPayment, default, id, opening);
         mail.Bind(hud, master, SendMail, () => world.RequestMove(display.mailboxDestination), StartMailTask);
         lastTimber = master.GetResourceValue(Config.Excel.RESOURCE_WOOD);
         SendMail(MailAction.Sync);

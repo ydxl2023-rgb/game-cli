@@ -6,7 +6,7 @@ using Oathx.Expression;
 using Oathx.Battle.Maths;
 
 /// <summary>Original learned passive conditions driven by logical combat events.</summary>
-public sealed partial class HomeVirtualWorld
+public abstract partial class PartyVirtualWorld
 {
     /// <summary>Evaluate owned passive skills after a confirmed logical event.</summary>
     /// <param name="owner">Actor receiving the event.</param>

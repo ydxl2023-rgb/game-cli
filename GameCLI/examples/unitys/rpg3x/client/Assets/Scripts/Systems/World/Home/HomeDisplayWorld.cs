@@ -6,6 +6,7 @@ using Oathx.Battle;
 using Oathx.Battle.Maths;
 using Oathx.Battle.Render;
 using Oathx.Core;
+using Oathx.Bundle.Assets;
 using Oathx.Widget;
 using Oathx.Pathfinder;
 using UnityEngine;
@@ -21,6 +22,9 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     /// <summary>Building table identity of the bound spring.</summary>
     public int springBuildingId
     { get; private set; }
+
+    /// <summary>Keep the combat repair button hidden until the first construction is paid.</summary>
+    public bool springLocked { get; private set; }
 
     /// <summary>Capture the spring ground position before starting the battle thread.</summary>
     public F64Vector3D springCenter
@@ -52,6 +56,10 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
 
     /// <summary>Independent construction effects for simultaneous village repairs.</summary>
     private readonly Dictionary<int, GameObject> constructionEffects = new Dictionary<int, GameObject>();
+
+    /// <summary>Base motion sets for recruits who carry their equipment on their back.</summary>
+    internal readonly Dictionary<int, AnimatorOverrideController> unarmedControllers
+        = new Dictionary<int, AnimatorOverrideController>();
 
     /// <summary>Preloaded monster appearances cloned when spawn commands arrive.</summary>
     private readonly Dictionary<int, ActorShape> monsterTemplates = new Dictionary<int, ActorShape>();
@@ -211,6 +219,15 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
             template.Dispose();
 
         monsterTemplates.Clear();
+        unarmedControllers.Clear();
+        foreach (var shopper in shoppers.Values)
+            shopper.Dispose();
+
+        shoppers.Clear();
+        foreach (var visitor in buyers.Values)
+            visitor.Dispose();
+
+        buyers.Clear();
         foreach (var npc in facilityNpcs.Values)
             npc.Dispose();
 
@@ -267,6 +284,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
             UnityEngine.Object.Destroy(repairWidget);
 
         repairWidget = null;
+        lumberMill?.ground.Dispose();
         gridView?.Dispose();
         gridView = null;
         weather?.Dispose();
@@ -304,6 +322,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
 
         if (state == DisplayWorldState.Running)
         {
+            UpdateBucket();
             UpdateGuardFlashes(deltaTime);
             daylight?.Update(deltaTime);
             weather?.Update(deltaTime, worldTime);
@@ -315,6 +334,12 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
 
             if (buyer.transform.gameObject.activeInHierarchy)
                 buyer.Update(deltaTime, interpolation);
+
+            foreach (var shopper in shoppers.Values)
+            {
+                if (shopper.transform.gameObject.activeInHierarchy)
+                    shopper.Update(deltaTime, interpolation);
+            }
 
             foreach (var npc in facilityNpcs.Values)
             {
@@ -432,6 +457,9 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         foreach (var building in buildings)
         {
             int id = building.buildingId;
+            if (springLocked && id == springBuildingId)
+                continue;
+
             if (!buildingRepairs.TryGetValue(id, out var button))
                 continue;
 
@@ -675,10 +703,18 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     {
         var recruits = Config.Excel.taskChapterConfig.Values.SelectMany(chapter => chapter.TaskIDs)
             .Select(id => Config.Excel.taskConfig[id]).Where(value => value.Condition == "ReceiveFreeHero")
-            .Select(value => TaskParameters.Read(value.ID).heroConfigId);
+            .Select(value => TaskParameters.Read(value.ID)).ToArray();
 
+        foreach (int id in recruits.Select(task => task.heroConfigId).Distinct())
+        {
+            var path = Config.Excel.characterConfig[id].OverrideController;
+            yield return XRes.LoadAsync<AnimatorOverrideController>(path,
+                asset => unarmedControllers[id] = (AnimatorOverrideController)asset);
+        }
+
+        var characters = recruits.Select(task => task.heroConfigId);
         foreach (int characterId in Config.Excel.worldSpawnConfig.Values
-            .SelectMany(value => value.CharacterIds).Concat(recruits).Distinct())
+            .SelectMany(value => value.CharacterIds).Concat(characters).Distinct())
         {
             yield return ActorShapeFactory.LoadAsync(WorldEventConfiguration.BuildAvatar(characterId), root.transform,
                 shape =>
@@ -698,7 +734,8 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
                 yield break;
         }
 
-        var map = navigation.CreateMap();
+        var forest = CampfireRules.Load().logging.sites;
+        var map = navigation.CreateMap(forest.SelectMany(HomeGrove.Footprint));
         PrepareMailbox(map);
         gridView = new HomeGridView(map, root.transform);
         gridView.Update(hero.transform.position, showNavigation);

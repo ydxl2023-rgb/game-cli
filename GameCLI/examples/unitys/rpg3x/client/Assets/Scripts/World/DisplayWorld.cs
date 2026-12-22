@@ -60,6 +60,17 @@ namespace Oathx.Battle.Render
         /// </summary>
         private readonly Dictionary<int, ActorShape> shapes = new Dictionary<int, ActorShape>();
 
+        /// <summary>Resolve a live shape for changes to its equipment pose.</summary>
+        internal bool TryGetShape(int actorId, out ActorShape shape)
+        {
+            return shapes.TryGetValue(actorId, out shape);
+        }
+
+        public ActorShape CloneShape(int actorId, Transform parent)
+        {
+            return shapes[actorId].Clone(parent);
+        }
+
         /// <summary>World-owned presentation of static battle effects.</summary>
         private BattlePresentation battlePresentation;
 
@@ -147,7 +158,8 @@ namespace Oathx.Battle.Render
         public virtual void AddShape(int actorId, ActorShape shape)
         {
             shapes.Add(actorId, shape);
-            shape.transform.gameObject.SetActive(false);
+            if (!(shape is BuildingShape))
+                shape.transform.gameObject.SetActive(false);
         }
 
         /// <summary>Replace a loaded appearance while preserving the displayed pose.</summary>
@@ -214,7 +226,9 @@ namespace Oathx.Battle.Render
                     if (!shapes.ContainsKey(cmd.actorId))
                         AddShape(cmd.actorId, CreateShape(cmd.actorType));
 
-                    shapes[cmd.actorId].transform.gameObject.SetActive(true);
+                    // Scene buildings retain their authored visibility when simulation actors spawn.
+                    if (!(shapes[cmd.actorId] is BuildingShape))
+                        shapes[cmd.actorId].transform.gameObject.SetActive(true);
                 }
 
                 var shape = shapes[cmd.actorId];

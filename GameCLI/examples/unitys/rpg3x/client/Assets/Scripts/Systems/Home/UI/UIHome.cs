@@ -438,9 +438,11 @@ public sealed class UIHome : UIWidget<VMHome>
     }
 
     /// <summary>Show the action that the task bar will perform at the building.</summary>
-    internal void ShowRepairAction(bool ready)
+    /// <param name="ready">Whether the chief can interact at the current position.</param>
+    /// <param name="caption">The available facility action.</param>
+    internal void ShowFacilityAction(bool ready, string caption)
     {
-        vm.TaskAction = ready ? "修复" : CommonText.Get(Config.Excel.HOME_TASK_GO);
+        vm.TaskAction = ready ? caption : CommonText.Get(Config.Excel.HOME_TASK_GO);
     }
 
     /// <summary>Refresh resource balances and the current task.</summary>
@@ -461,8 +463,15 @@ public sealed class UIHome : UIWidget<VMHome>
 
         var task = entity.tasks.GetCurrentTask();
         spiritGuide = false;
-        vm.TaskVisible = task != null;
-        if (task != null)
+        vm.TaskVisible = true;
+        if (task == null)
+        {
+            vm.TaskText = "查看库存，准备季末防守";
+            vm.TaskProgress = string.Empty;
+            vm.TaskAction = "查看";
+            vm.ChapterText = string.Empty;
+        }
+        else
         {
             var config = Config.Excel.taskConfig[task.taskId];
             var chapter = Config.Excel.taskChapterConfig.Values.First(value => value.TaskIDs.Contains(task.taskId));
@@ -471,26 +480,36 @@ public sealed class UIHome : UIWidget<VMHome>
             vm.TaskProgress = task.progress.ToString(CultureInfo.InvariantCulture) + "/" + config.Target;
             vm.TaskAction = CommonText.Get(entity.tasks.GetStatus(task.taskId) == TaskStatus.Ready
                 ? Config.Excel.HOME_TASK_RECEIVE : Config.Excel.HOME_TASK_GO);
-            if (config.Condition == "WaitForPeriod" || config.Condition == "DefendVillage"
-                || config.Condition == "AdmitGuest")
+            var parameters = TaskParameters.Definition(task.taskId);
+            if (!string.IsNullOrEmpty(parameters.waterHint))
             {
-                vm.TaskProgress = "";
-                vm.TaskAction = "提示";
+                if (parameters.wetHint != null && entity.crops.ContainsValue(FarmRules.Wet))
+                    vm.TaskText = CommonText.GetConfigured(parameters.wetHint);
+                else if (entity.GetResourceValue(FarmRules.Read().waterId) == 0)
+                    vm.TaskText = CommonText.GetConfigured(parameters.waterHint);
+                else if (parameters.pourHint != null)
+                    vm.TaskText = CommonText.GetConfigured(parameters.pourHint);
             }
 
-            if (TaskParameters.IsFacility(config.Condition) || TaskParameters.IsActivity(config.Condition))
+            if (!string.IsNullOrEmpty(parameters.actionLabel))
+                vm.TaskAction = CommonText.GetConfigured(parameters.actionLabel);
+
+            if (parameters.hideProgress)
+                vm.TaskProgress = string.Empty;
+
+            if (parameters.facilityAction || parameters.activity)
             {
-                var parameters = TaskParameters.Read(task.taskId);
                 spiritGuide = parameters.trigger == "HeroDeath";
+                if (parameters.repairWood > 0)
+                    vm.TaskProgress = $"木材 {entity.GetResourceValue(Config.Excel.RESOURCE_WOOD)}/{parameters.repairWood}";
                 foreach (var cost in parameters.costs)
                 {
                     vm.TaskProgress += " · " + CommonText.Get(cost.id)
                         + " " + cost.number;
                 }
 
-                if (TaskParameters.IsFacility(config.Condition)
-                    && entity.tasks.GetStatus(task.taskId) == TaskStatus.Ready)
-                    vm.TaskAction = "解锁";
+                if (parameters.readyLabel != null && entity.tasks.GetStatus(task.taskId) == TaskStatus.Ready)
+                    vm.TaskAction = CommonText.GetConfigured(parameters.readyLabel);
             }
         }
 

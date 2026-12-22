@@ -7,7 +7,7 @@ using Oathx.Battle;
 using Oathx.Battle.Maths;
 
 /// <summary>Actor-specific AI targets and logical skill presentation.</summary>
-public sealed partial class HomeVirtualWorld
+public abstract partial class PartyVirtualWorld
 {
     /// <summary>Resolve the leader's active opponent during a completed step.</summary>
     public IActor GetOpponent(int attacker, out int characterId)
@@ -102,9 +102,6 @@ public sealed partial class HomeVirtualWorld
     /// <returns>Number of heroes returned to duty.</returns>
     public int ReviveHeroes(F64Vector3D site)
     {
-        if (expeditionParty.Count != 0)
-            return 0;
-
         var occupied = new List<F64Vector3D> { site };
         var heroes = defenders.OrderBy(pair => pair.Key).Select(pair => pair.Value).Prepend(actorId).ToArray();
         foreach (int id in heroes)
@@ -130,7 +127,7 @@ public sealed partial class HomeVirtualWorld
 
             var maxHp = Stat(hero, UnitProperty.MaxHp);
             var hp = hero == actor ? maxHp
-                : Percent(hero, ((HomeVirtualWorldConfigure)configure).heroRevivePercent, UnitProperty.MaxHp);
+                : Percent(hero, ((PartyVirtualWorldConfigure)configure).heroRevivePercent, UnitProperty.MaxHp);
 
             hero.SetPropertyBaseValue((int)UnitProperty.Hp, hp);
             hero.SetPropertyBaseValue((int)UnitProperty.Mp, hero.GetPropertyValue((int)UnitProperty.MaxMp));
@@ -140,10 +137,10 @@ public sealed partial class HomeVirtualWorld
             EmitCommand(RenderCommand.CreateHealth(id, hp, maxHp));
             if (hero != actor)
             {
-                var setting = (HomeVirtualWorldConfigure)configure;
+                var setting = (PartyVirtualWorldConfigure)configure;
                 uint seed = unchecked((uint)(clock.elapsedSeconds.Raw >> 12) ^ (uint)id * 2654435761u);
                 var random = new BattleDamageRandom(seed);
-                bool surgery = ClinicAvailable() && random.Next(1, 100) <= setting.heroSurgeryPercent;
+                bool surgery = !SpringAvailable() || ClinicAvailable() && random.Next(1, 100) <= setting.heroSurgeryPercent;
                 monsterControls[id].BeginAftercare(surgery);
             }
 
@@ -162,7 +159,7 @@ public sealed partial class HomeVirtualWorld
     /// <param name="member">Newly deployed actor.</param>
     private void RestoreCasualty(int heroId, IActor member)
     {
-        var saved = ((HomeVirtualWorldConfigure)configure).checkpoint;
+        var saved = ((PartyVirtualWorldConfigure)configure).checkpoint;
         if (saved != null && saved.fallenHeroes.Contains(heroId))
         {
             member.SetPropertyBaseValue((int)UnitProperty.Hp, f64.Zero);
@@ -176,14 +173,15 @@ public sealed partial class HomeVirtualWorld
     /// <param name="site">Preferred walkable spawn location.</param>
     /// <param name="joining">Keep the position already occupied by a rescued guest.</param>
     /// <param name="firstPost">Optional first assignment for a newly recruited defender.</param>
+    /// <param name="recruitId">Story identity of the recruited hero.</param>
     /// <returns>Whether a new ally joined the battle.</returns>
     public bool DeployDefender(int heroId, WorldSpawnCandidate candidate, F64Vector3D site, bool joining = false,
-        F64Vector3D? firstPost = null)
+        F64Vector3D? firstPost = null, int recruitId = 0)
     {
         if (WasDeployed(heroId))
             return false;
 
-        var saved = ((HomeVirtualWorldConfigure)configure).checkpoint;
+        var saved = ((PartyVirtualWorldConfigure)configure).checkpoint;
         var recovery = saved?.recoveries.Find(item => item.heroId == heroId);
         var post = site;
         var occupied = new List<F64Vector3D> { position };
@@ -225,16 +223,21 @@ public sealed partial class HomeVirtualWorld
         monsterControls[defender.actorId].hasEnteredVillage = true;
         monsterControls[defender.actorId].isDefender = true;
         monsterControls[defender.actorId].firstPost = firstPost;
+        if (saved != null && saved.meals.TryGetValue(heroId, out long meal))
+            monsterControls[defender.actorId].lastMeal = meal;
+
         defenders.Add(heroId, defender.actorId);
+        if (recruitId > 0)
+            recruitedActors[recruitId] = defender.actorId;
+
         RestoreCasualty(heroId, defender);
         if (recovery != null)
         {
             var hp = f64.Min(f64.FromRaw(recovery.hpRaw), Stat(defender, UnitProperty.MaxHp));
             defender.SetPropertyBaseValue((int)UnitProperty.Hp, hp);
-            monsterControls[defender.actorId].BeginAftercare(recovery.surgery, recovery.ticks);
+            monsterControls[defender.actorId].BeginAftercare(recovery.surgery || !SpringAvailable(), recovery.ticks);
         }
 
-        RebuildExpeditionRelations();
 
         return true;
     }
@@ -292,10 +295,10 @@ public sealed partial class HomeVirtualWorld
     /// <returns>Whether the candidate is inside this actor's detection area.</returns>
     private bool IsWithinDetection(IActor source, IActor target, ActorSkill skill = null)
     {
-        if (expeditionParty.Count > 0 && IsExpeditionActor(source) != IsExpeditionActor(target))
+        if (!CanEngage(source, target))
             return false;
 
-        var radius = source == actor ? ((HomeVirtualWorldConfigure)configure).detectionRadius
+        var radius = source == actor ? ((PartyVirtualWorldConfigure)configure).detectionRadius
             : monsterControls[source.actorId].candidate.detectionRadius;
         if (skill?.skillId == chargeSkillId || skill?.skillId == interveneId)
             radius = f64.Max(radius, AttackRange(source, skill));
@@ -304,6 +307,25 @@ public sealed partial class HomeVirtualWorld
         var offset = GetTargetPoint(origin, target) - origin;
 
         return offset.X * offset.X + offset.Z * offset.Z <= radius * radius;
+    }
+
+    /// <summary>Keep combat stance independent from steering and from the AI's temporary target.</summary>
+    internal bool chiefInRange { get; private set; }
+
+    /// <summary>Use the chief's configured detection radius even while manual movement suspends AI.</summary>
+    private bool HasNearbyEnemy()
+    {
+        if (Stat(actor, UnitProperty.Hp) <= f64.Zero)
+            return false;
+
+        for (int i = 0; i < actor.enemies.Count; i++)
+        {
+            var enemy = actor.enemies[i];
+            if (Stat(enemy, UnitProperty.Hp) > f64.Zero && IsWithinDetection(actor, enemy))
+                return true;
+        }
+
+        return false;
     }
 
     /// <summary>Read the target selected by AI, retaining manual untargeted casting.</summary>
@@ -388,7 +410,7 @@ public sealed partial class HomeVirtualWorld
     /// <param name="characterId">Original character configuration identity.</param>
     private void InstallMonsterAI(IActor value, int characterId)
     {
-        var setting = (HomeVirtualWorldConfigure)configure;
+        var setting = (PartyVirtualWorldConfigure)configure;
         var candidate = setting.spawnGroups.SelectMany(group => group.candidates)
             .First(item => item.characterId == characterId);
 
@@ -460,15 +482,23 @@ public sealed partial class HomeVirtualWorld
             {
                 control.Stop();
                 control.patrolRequested = false;
+                if (owner.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
+                    control.Sheath();
+
                 owner.InterruptSkill();
             }
             else if (!publish && control.patrolRequested && control.onDuty)
             {
-                if (rank == 0)
-                    RecordPatrol(owner.actorId);
-
                 navigation.SetAgentSpeed(owner.actorId, walkSpeed);
-                control.March(rank++);
+                if (control.route != null)
+                    control.March(0);
+                else
+                {
+                    if (rank == 0)
+                        RecordPatrol(owner.actorId);
+
+                    control.March(rank++);
+                }
             }
 
             if (!publish || !navigation.TryGetAgentState(owner.actorId, out var sample))
@@ -607,7 +637,7 @@ public sealed partial class HomeVirtualWorld
         public F64Vector3D facing;
 
         /// <summary>World providing navigation and effect services.</summary>
-        private readonly HomeVirtualWorld world;
+        private readonly PartyVirtualWorld world;
 
         /// <summary>Detached profession and skill configuration.</summary>
         public readonly WorldSpawnCandidate candidate;
@@ -640,7 +670,7 @@ public sealed partial class HomeVirtualWorld
         /// <param name="simulation">Owning logical world.</param>
         /// <param name="actor">Controlled actor.</param>
         /// <param name="definition">Profession configuration.</param>
-        public MonsterControl(HomeVirtualWorld simulation, IActor actor, WorldSpawnCandidate definition)
+        public MonsterControl(PartyVirtualWorld simulation, IActor actor, WorldSpawnCandidate definition)
         {
             world = simulation;
             owner = actor;
@@ -658,6 +688,12 @@ public sealed partial class HomeVirtualWorld
         /// <summary>Only defenders patrol before combat. Invaders select their objective immediately.</summary>
         public BehaviorStatus Approach(f64 deltaTime)
         {
+            if (onDuty && drawing)
+                return BehaviorStatus.Running;
+
+            if (world.TryOrder(owner, out bool moving))
+                return moving ? BehaviorStatus.Running : BehaviorStatus.Success;
+
             if (Recover())
                 return BehaviorStatus.Running;
 
@@ -688,7 +724,7 @@ public sealed partial class HomeVirtualWorld
             if (onDuty)
                 return Guard(deltaTime);
 
-            if (world.invasionTarget != null || hasEnteredVillage || !world.monsters.ContainsKey(owner.actorId))
+            if (world.GetInvasionTarget(owner) != null || hasEnteredVillage || !world.monsters.ContainsKey(owner.actorId))
                 return BehaviorStatus.Success;
 
             if (owner.enemies.Any(value => value.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero
@@ -702,7 +738,7 @@ public sealed partial class HomeVirtualWorld
             if (world.navigation.IsFollowingFlow(owner.actorId))
                 return BehaviorStatus.Running;
 
-            var setting = (HomeVirtualWorldConfigure)world.configure;
+            var setting = (PartyVirtualWorldConfigure)world.configure;
             if (world.TryFindActor(setting.invasionBuildingId, out var spring)
                 && Distance(spring) > f64.FromInt(9) && world.navigation.TryFollowFlow(owner.actorId))
                 return BehaviorStatus.Running;
@@ -832,7 +868,7 @@ public sealed partial class HomeVirtualWorld
                 rescuePending = false;
 
             var entries = owner == world.actor
-                ? ((HomeVirtualWorldConfigure)world.configure).skills.Values
+                ? ((PartyVirtualWorldConfigure)world.configure).skills.Values
                     .Where(value => owner.TryGetSkill(value.skill.skillId, out var learned) && learned.isEnabled)
                     .OrderByDescending(value => value.skill.skillId == chargeSkillId)
                     .ThenBy(value => value.skill.cooldown).ThenBy(value => value.skill.skillId)
@@ -981,7 +1017,7 @@ public sealed partial class HomeVirtualWorld
             if (repath <= f64.Zero)
             {
                 repath = f64.Max(candidate?.thinkTime ?? f64.Ratio(1, 5), f64.Ratio(1, 5));
-                if (target == world.GetInvasionTarget(owner))
+                if (target == world.invasionTarget)
                 {
                     repath = f64.One;
                     var position = world.GetActorPosition(owner.actorId);

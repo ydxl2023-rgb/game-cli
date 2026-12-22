@@ -79,6 +79,13 @@ public sealed partial class HomeDisplayWorld
         /// <summary>Track the moving chief.</summary>
         private bool follow;
 
+        /// <summary>Clinic handoff endpoints and optional second leg on this pooled flight.</summary>
+        private Transform recipient;
+        private Transform seller;
+        private int fee;
+
+        private readonly UIHome hud;
+
         /// <summary>Whether the arc is running.</summary>
         public bool active
         {
@@ -89,19 +96,27 @@ public sealed partial class HomeDisplayWorld
         /// <param name="hud">Active village HUD.</param>
         public ItemFlight(UIHome hud)
         {
+            this.hud = hud;
             icon = Object.Instantiate(hud.mailIcon, hud.transform, false);
             icon.raycastTarget = false;
             icon.transform.SetAsFirstSibling();
             icon.rectTransform.sizeDelta = new Vector2(90f, 90f);
         }
 
+        /// <summary>Track a moving customer and reverse the arc once the goods arrive.</summary>
+        public void ReturnFee(Transform customer, Transform physician, int currencyId)
+        {
+            recipient = customer;
+            seller = physician;
+            fee = currencyId;
+        }
+
         /// <summary>Sample the arc.</summary>
-        /// <param name="hud">Active village HUD.</param>
         /// <param name="start">World origin.</param>
         /// <param name="end">World destination.</param>
         /// <param name="toChief">Track chief on arrival.</param>
         /// <param name="resource">Resource icon, or zero for an envelope.</param>
-        public void Launch(UIHome hud, Vector3 start, Vector3 end, bool toChief, int resource)
+        public void Launch(Vector3 start, Vector3 end, bool toChief, int resource)
         {
             follow = toChief;
             elapsed = 0f;
@@ -154,6 +169,8 @@ public sealed partial class HomeDisplayWorld
             var point = Vector3.Lerp(path[segment - 1], path[segment], fraction);
             if (follow)
                 point += (chief + Vector3.up * 1.15f - path[last]) * Mathf.SmoothStep(0f, 1f, t);
+            else if (recipient)
+                point += (recipient.position + Vector3.up - path[last]) * Mathf.SmoothStep(0f, 1f, t);
 
             var screen = camera.WorldToScreenPoint(point);
             var canvas = icon.canvas;
@@ -161,12 +178,33 @@ public sealed partial class HomeDisplayWorld
             var parent = (RectTransform)icon.transform.parent;
             RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, screen, uiCamera, out var local);
             var rect = icon.rectTransform;
+            if (recipient)
+            {
+                // Keep the two arcs clear of nameplates when the actors line up on screen.
+                float offset = rect.sizeDelta.x * 4f * t * (1f - t);
+                local.x += seller ? -offset : offset;
+            }
+
             rect.localPosition = local;
             rect.localRotation = Quaternion.Euler(0f, 0f, Mathf.Lerp(-18f, 14f, t));
             float scale = Mathf.SmoothStep(0.4f, 1f, t / 0.2f) * Mathf.SmoothStep(0f, 1f, (1f - t) / 0.24f);
             rect.localScale = Vector3.one * scale;
-            if (t >= 1f)
+            if (t < 1f)
+                return;
+
+            if (seller && recipient && hud.Delivery(fee) != null)
+            {
+                Launch(point, seller.position + Vector3.up, false, fee);
+                recipient = seller;
+            }
+            else
+            {
+                recipient = null;
                 icon.gameObject.SetActive(false);
+            }
+
+            seller = null;
+            fee = 0;
         }
 
         /// <summary>Remove the pooled graphic.</summary>
@@ -219,6 +257,7 @@ public sealed partial class HomeDisplayWorld
 
     /// <summary>Visible pile bits.</summary>
     private int visibleBoards;
+    private bool boardsAvailable;
 
     /// <summary>Round fire action.</summary>
     private Button fuelButton;
@@ -319,8 +358,10 @@ public sealed partial class HomeDisplayWorld
     /// <param name="lit">Whether the fire burns.</param>
     /// <param name="interact">Whether in range.</param>
     /// <param name="pending">Awaiting server reply.</param>
-    internal void SetCampfire(int mask, int fuel, bool lit, bool interact, bool pending)
+    /// <param name="allowPickup">Whether the current objective accepts wood.</param>
+    internal void SetCampfire(int mask, int fuel, bool lit, bool interact, bool pending, bool allowPickup)
     {
+        boardsAvailable = allowPickup;
         if (visibleBoards != mask)
         {
             for (int i = 0; i < planks.Length; i++)
@@ -368,7 +409,7 @@ public sealed partial class HomeDisplayWorld
             }
         }
 
-        if (visibleBoards == 0)
+        if (!boardsAvailable || visibleBoards == 0)
             return false;
 
         for (int i = 0; i < planks.Length; i++)
@@ -440,7 +481,7 @@ public sealed partial class HomeDisplayWorld
         if (clinicFee)
             payment = flight;
 
-        flight.Launch(pickupHud, start, end, follow, resource);
+        flight.Launch(start, end, follow, resource);
         flight.Update(0f, end, npcCamera);
     }
 
@@ -525,6 +566,9 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Release HUD clones when leaving Home.</summary>
     private void ReleasePickups()
     {
+        EndWater();
+        fireJet?.Dispose();
+        fireJet = null;
         EndGathering();
 
         foreach (var item in flights)

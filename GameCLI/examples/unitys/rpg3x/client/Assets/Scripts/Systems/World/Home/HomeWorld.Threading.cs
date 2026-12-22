@@ -40,6 +40,7 @@ public sealed partial class HomeWorld
         leavingPickup = false;
 
         pendingFacility = 0;
+        pendingPlot = 0;
         ShowTaskFeedback("暂时无法到达该位置");
     }
 
@@ -84,6 +85,8 @@ public sealed partial class HomeWorld
         if (loadedWeapon != null)
             OnWeaponFrame();
 
+        RefreshCombatWeapon();
+
         if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud))
         {
             int enemyId = 0;
@@ -92,6 +95,13 @@ public sealed partial class HomeWorld
             hud.ShowCombat(world.actor, target, weaponPreviews[weaponIndex].skillCharacterId, enemyId);
         }
 
+        foreach (var pair in world.defenseScale)
+        {
+            if (presentation.TryGetView(pair.Key, out var model))
+                model.localScale *= pair.Value * 0.01f;
+        }
+
+        world.defenseScale.Clear();
         var repairs = world.buildingRepairs;
         for (int i = 0; i < repairs.Count; i++)
         {
@@ -102,13 +112,13 @@ public sealed partial class HomeWorld
 
         AdvanceStory(steps);
         AdvanceActivity(steps);
-        AdvanceExpedition();
+
         CaptureCheckpoint();
     }
 
     /// <summary>Resolve dynamic skill ranks before the worker can execute an effect.</summary>
     /// <param name="configuration">Simulation-owned configuration.</param>
-    private void PrepareSkills(HomeVirtualWorldConfigure configuration)
+    private void PrepareSkills(PartyVirtualWorldConfigure configuration)
     {
         foreach (var entry in Config.Excel.skillConfig.Values)
         {

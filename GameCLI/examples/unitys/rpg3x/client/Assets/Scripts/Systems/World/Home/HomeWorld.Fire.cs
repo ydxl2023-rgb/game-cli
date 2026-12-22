@@ -52,9 +52,9 @@ public sealed partial class HomeWorld
             && Config.Excel.taskConfig[task.taskId].Condition == "ExtinguishFire")
         {
             var parameters = TaskParameters.Read(task.taskId);
-            facilityId = parameters.facilityId;
+            facilityId = parameters.useBucket ? 0 : parameters.facilityId;
             skillId = parameters.skillId;
-            var center = presentation.GetFirePosition(facilityId);
+            var center = presentation.GetFirePosition(parameters.facilityId);
             point = new F64Vector3D(ToFixed(center.x), ToFixed(center.y), ToFixed(center.z));
         }
 
@@ -81,6 +81,25 @@ public sealed partial class HomeWorld
             xRaw = logic.position.X.Raw,
             zRaw = logic.position.Z.Raw
         });
+    }
+
+    /// <summary>Pour the carried water only while standing at the current fire.</summary>
+    private bool DouseFire(int facilityId, MasterEntity master)
+    {
+        if (facilityId != objective.facilityId || !CanUsePrompt()
+            || !IsNearFacility(Config.Excel.facilityConfig[facilityId]))
+            return false;
+
+        if (master.GetResourceValue(farmRules.waterId) == 0)
+            return VisitWell(master);
+
+        StopMove();
+        pouringTask = storyId;
+        var position = logic.position;
+        BeginWater(fireStop, new Vector3(position.X.Float, 0f, position.Z.Float),
+            presentation.FireSplashPoint(facilityId));
+
+        return true;
     }
 
     /// <summary>Switch explicitly to a staff, then let the player cast at the building.</summary>

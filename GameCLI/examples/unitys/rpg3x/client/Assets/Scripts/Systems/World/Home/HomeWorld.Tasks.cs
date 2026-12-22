@@ -31,6 +31,15 @@ public sealed partial class HomeWorld
     /// <summary>Only the task bar opts the current objective into route guidance.</summary>
     private bool guideRequested;
 
+    /// <summary>Resolve a logging request only at a completed simulation step.</summary>
+    private bool seekTree;
+    private int guidedTree = -1;
+    private Vector3 routeSample;
+    private f64 nextRouteSample;
+
+    /// <summary>First construction can charge a site-specific amount.</summary>
+    private int repairCost => objective?.repairWood > 0 ? objective.repairWood : fireRules.repairWood;
+
     /// <summary>Ground marker for the current destination.</summary>
     private Vector3? guideTarget;
 
@@ -92,23 +101,35 @@ public sealed partial class HomeWorld
         if (taskId != storyId)
             return false;
 
+        if (activity?.useItemId > 0 && activity.rescueTaskId == taskId && logic.actor.currentSkillExecution != null)
+            return false;
+
         var task = Config.Excel.taskConfig[taskId];
         if (objective.trigger == "HeroDeath" && logic.actor.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
             return RepairFacility(objective.facilityId);
 
-        if (task.Condition == "CollectMail" && presentation.inbox && presentation.inbox.offer?.taskId == taskId)
+        if (objective.guide == "Mailbox" && presentation.inbox && presentation.inbox.offer?.taskId == taskId)
             return OpenMail();
 
-        if (task.Condition == "AdmitGuest")
+        if (objective.guide == "Description")
             return ShowTaskFeedback(CommonText.GetConfigured(task.Description));
 
-        if (task.Condition == "DefendVillage")
+        if (objective.counterWeapon is SkillCastCondition weapon && weaponLoading == null
+            && logic.equippedWeapon != weapon)
+        {
+            return DrawCombatWeapon(weapon) && ShowTaskFeedback(objective.raidMessage);
+        }
+
+        if (task.Condition == "ReviveRecruit" && IsNearFacility(Config.Excel.facilityConfig[objective.facilityId]))
+            return InteractFacility(objective.facilityId);
+
+        if (objective.guide == "Raid")
             return ShowTaskFeedback(objective.raidMessage);
 
-        if (task.Condition == "WaitForPeriod")
+        if (objective.guide == "Caption")
             return ShowTaskFeedback(objective.caption);
 
-        if (task.Condition == "LearnSkill")
+        if (objective.guide == "Skill")
         {
             int skillId = objective.skillId;
             if (hero.TryGetSkill(skillId, out var learned) && learned.level > 0)
@@ -119,25 +140,55 @@ public sealed partial class HomeWorld
             return true;
         }
 
+        if (objective.guide == "Field" && TryTaskPoint(out var field, out _, out _) && !NeedFarmWood())
+        {
+            var player = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+            bool well = field.x == farmRules.wellX && field.z == farmRules.wellZ;
+            bool moving = well ? VisitWell(player, fromTaskBar) : VisitPlot(field, fromTaskBar);
+            guideRequested = moving && fromTaskBar;
+            return moving;
+        }
+
+        if (objective.useBucket && NeedsWater())
+        {
+            var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+            if (watering == wellStop || !VisitWell(master, fromTaskBar))
+                return false;
+
+            guideRequested = fromTaskBar;
+            return ShowTaskFeedback("正在前往水井打水");
+        }
+
+        if (fromTaskBar && TaskGuideKind() == "Tree")
+        {
+            seekTree = true;
+            guideRequested = true;
+            return true;
+        }
+
+        if (fromTaskBar && objective.joinAtRescue && IsNearFacility(Config.Excel.facilityConfig[objective.facilityId]))
+            return CanUsePrompt() && RepairFacility(objective.facilityId);
+
         if (!TryTaskPoint(out var point, out float radius, out int facility))
             return ShowTaskFeedback(task.Condition == "CollectResource" || task.Condition == "CollectRepairWood"
-                ? "木板将在清晨补充。" : CommonText.GetConfigured(task.Description));
+                ? "正在准备木材。" : CommonText.GetConfigured(task.Description));
 
         if (facility != 0 && IsNearFacility(Config.Excel.facilityConfig[facility]))
         {
-            if (fromTaskBar && task.Condition == "RepairFacility")
+            if (fromTaskBar && (objective.useBucket || task.Condition == "RepairFacility" || task.Condition == "UnlockFacility"))
                 return CanUsePrompt() && RepairFacility(facility);
 
             return ShowTaskFeedback(CommonText.GetConfigured(task.Description));
         }
 
-        if ((task.Condition == "IgniteCampfire" || task.Condition == "AddFuel") && NearFire())
+        if ((task.Condition == "IgniteCampfire" || task.Condition == "AddFuel") && NearFire()
+            && point.x == fireRules.x && point.z == fireRules.z)
             return ShowTaskFeedback("点击火堆上方的按钮投入木材。");
 
         if (guideAnchor == point && guideTarget.HasValue)
             point = guideTarget.Value;
 
-        if (!QueueMove(point, AtNpcAnchor(point) ? radius * 0.9f : 0f))
+        if (!QueueMove(point, AtNpcAnchor(point) ? radius * 0.9f : 0f, fromTaskBar))
             return ShowTaskFeedback("现在无法前往任务地点。");
 
         guideRequested = fromTaskBar;
@@ -162,6 +213,9 @@ public sealed partial class HomeWorld
         var facility = Config.Excel.facilityConfig[facilityId];
         var name = CommonText.GetConfigured(facility.Name);
         CloseProduction();
+        if (facilityId == farmRules.wellId)
+            return VisitWell(master);
+
         if (master.IsFacilityUnlocked(facilityId) && activity?.facilityId != facilityId)
         {
             if (facility.Function == "SpiritHealer")
@@ -221,7 +275,7 @@ public sealed partial class HomeWorld
         logic.SetLumberWork(Config.Excel.facilityConfig[mill.facilityId].BuildingId, hired ? mill.productionSeconds : 0);
     }
 
-    /// <summary>Apply committed facility visibility without changing the battle building health.</summary>
+    /// <summary>Apply committed unlocks and start the first spring reconstruction.</summary>
     public void RefreshFacilities()
     {
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
@@ -229,8 +283,10 @@ public sealed partial class HomeWorld
             && master.IsFacilityUnlocked(requestedRepair))
             presentation.DeliverFacilityWood(requestedRepair);
 
+        int completedTaskId = storyId;
         TaskParameters completed = null;
-        int joinedTask = 0;
+        int joinedTask = care != null && carePhase == CarePhase.CheckingOut
+            && master.tasks.GetStatus(storyId) == TaskStatus.Claimed ? care.recruitTaskId : 0;
         if (requestedRepair != 0 && activity != null && master.tasks.GetStatus(storyId) == TaskStatus.Claimed)
         {
             completed = activity;
@@ -256,7 +312,15 @@ public sealed partial class HomeWorld
         }
 
         requestedRepair = 0;
-        presentation?.RefreshFacilities();
+        bool springLocked = presentation.springLocked;
+        presentation.RefreshFacilities();
+        if (springLocked && !presentation.springLocked)
+        {
+            var world = inputWorld;
+            int id = presentation.springBuildingId;
+            battleThread.SendInput(() => world.RepairBuilding(id));
+        }
+
         logic?.SetUnlockedFacilities(master.GetUnlockedFacilities());
         RefreshWorkers(master);
         var task = master.tasks.GetCurrentTask();
@@ -264,15 +328,23 @@ public sealed partial class HomeWorld
             CancelActivity();
 
         var condition = task == null ? null : Config.Excel.taskConfig[task.taskId].Condition;
-        activity = TaskParameters.IsActivity(condition) || condition == "Expedition"
+        activity = task != null && (TaskParameters.Definition(task.taskId).activity || condition == "Expedition")
             ? TaskParameters.Read(task.taskId) : null;
         RefreshDefenders(joinedTask);
         RefreshStory(master, task?.taskId ?? 0, condition);
+        DispatchEarlyLetter(task);
+        farmMinute = -1;
 
         CloseProduction();
         RefreshFireTask();
         if (fireRules != null)
             presentation.ShowPickup(storyId, activity);
+
+        if (completed != null && Config.Excel.taskConfig[completedTaskId].Condition == "BrewMedicine")
+        {
+            var world = inputWorld;
+            battleThread.SendInput(world.RefreshClinic);
+        }
 
         if (completed?.trigger == "HeroDeath")
             RequestRevival(Config.Excel.facilityConfig[completed.facilityId], true);
@@ -320,7 +392,7 @@ public sealed partial class HomeWorld
         }
 
         if (task != null && Config.Excel.taskConfig[task.taskId].Condition == "ExtinguishFire")
-            return CastAtFire(facilityId);
+            return objective.useBucket ? DouseFire(facilityId, master) : CastAtFire(facilityId);
 
         if (task == null || Config.Excel.taskConfig[task.taskId].Condition != "RepairFacility")
             return false;
@@ -330,8 +402,8 @@ public sealed partial class HomeWorld
         if (parameters.facilityId != facilityId || !IsNearFacility(facility))
             return false;
 
-        if (master.GetResourceValue(fireRules.resource) < fireRules.repairWood)
-            return ShowTaskFeedback($"修复需要 {fireRules.repairWood} 份木材，请前往伐木场拾取。");
+        if (master.GetResourceValue(fireRules.resource) < repairCost)
+            return ShowTaskFeedback($"修复需要 {repairCost} 份木材，请到大门旁拾取。");
 
         if (master.tasks.GetStatus(task.taskId) == TaskStatus.Active
             && parameters.costs.Any(cost => master.GetResourceValue(cost.id) < cost.number))
@@ -366,7 +438,7 @@ public sealed partial class HomeWorld
             carePhase = CarePhase.Inside;
         if (storyId != 0 && Config.Excel.taskConfig[storyId].Condition == "DefendVillage")
             defense = objective;
-        if (period == null && storyId != 0 && Config.Excel.taskConfig[storyId].Condition == "WaitForPeriod")
+        if (period == null && storyId != 0 && IsStoryPeriod(Config.Excel.taskConfig[storyId].Condition))
             period = TaskParameters.Read(storyId);
 
         if (activity?.clearSeconds > 0)
@@ -575,6 +647,21 @@ public sealed partial class HomeWorld
         return true;
     }
 
+    /// <summary>Read the cost from the same interaction used when spending wood.</summary>
+    private int RequiredWood()
+    {
+        return fireRules.RequiredWood(Config.Excel.taskConfig[storyId].Condition, objective);
+    }
+
+    private string TaskGuideKind()
+    {
+        if (objective.shortageGuide == null)
+            return objective.guide;
+
+        bool shortage = objective.guide == "Field" ? NeedFarmWood() : woodBalance < RequiredWood();
+        return shortage ? objective.shortageGuide : objective.guide;
+    }
+
     /// <summary>Resolve one target for both manual navigation and the task shortcut.</summary>
     /// <param name="point">Destination in Home coordinates.</param>
     /// <param name="radius">Interaction range where navigation ends.</param>
@@ -588,9 +675,20 @@ public sealed partial class HomeWorld
         if (objective == null || fireRules == null)
             return false;
 
-        var condition = Config.Excel.taskConfig[storyId].Condition;
-        if (condition == "RepairFacility" && hearth != null && woodBalance < fireRules.repairWood)
-            condition = "CollectRepairWood";
+        if (objective.useBucket && NeedsWater())
+        {
+            point = new Vector3(farmRules.wellX, 0f, farmRules.wellZ);
+            radius = 0.5f;
+            return true;
+        }
+
+        string guide = TaskGuideKind();
+
+        if (guide == "Field")
+        {
+            point = FieldDestination(out radius);
+            return true;
+        }
 
         if (rescuePoint != null)
         {
@@ -600,32 +698,33 @@ public sealed partial class HomeWorld
             return true;
         }
 
-        if (condition == "ChopWood" || (condition == "CollectResource" || condition == "CollectRepairWood")
-            && hearth?.boards == 0 && canChop)
+        switch (guide)
         {
-            point = NearestTree(out _);
-            radius = fireRules.logging.reach;
+            case "Tree":
+                radius = fireRules.logging.reach;
+                if (guidedTree >= 0 && guideRequested)
+                {
+                    point = TreePoint(guidedTree);
+                    return canChop;
+                }
 
-            return true;
-        }
+                point = NearestTree(out int treeIndex);
+                return canChop && treeIndex >= 0;
 
-        switch (condition)
-        {
-            case "CollectMail":
+            case "Mailbox":
                 if (!presentation.inbox || presentation.inbox.offer?.taskId == storyId)
                     return false;
 
                 point = presentation.mailboxDestination;
-                radius = 0.8f;
+                radius = objective.guideRadius;
                 return true;
 
-            case "GatherHerb":
+            case "Pickup":
                 point = new Vector3(objective.pickupX, 0f, objective.pickupZ);
                 radius = objective.pickupRadius;
                 return true;
 
-            case "CollectResource":
-            case "CollectRepairWood":
+            case "Board":
                 int index = ClosestBoard(out _);
                 if (index < 0)
                     return false;
@@ -635,15 +734,15 @@ public sealed partial class HomeWorld
                 radius = fireRules.pickupRadius;
                 return true;
 
-            case "IgniteCampfire":
-            case "AddFuel":
+            case "Hearth":
                 point = new Vector3(fireRules.x, 0f, fireRules.z);
                 radius = fireRules.radius;
                 return true;
 
-            case "AdmitGuest":
-            case "WaitForPeriod":
-            case "LearnSkill":
+            case "Description":
+            case "Caption":
+            case "Raid":
+            case "Skill":
                 return false;
         }
 
@@ -652,7 +751,7 @@ public sealed partial class HomeWorld
 
         point = new Vector3(site.X, site.Y, site.Z);
         radius = site.Radius;
-        if (condition != "TreatGuest" && condition != "FinishTalk")
+        if (guide != "Approach")
             facility = site.ID;
 
         return true;
@@ -661,18 +760,82 @@ public sealed partial class HomeWorld
     /// <summary>Drop manual guidance without removing the objective marker.</summary>
     private void CancelTaskRoute()
     {
+        seekTree = false;
+        guidedTree = -1;
         if (guideRequested)
         {
             guideRequested = false;
+            battleThread?.SendInput(inputWorld.EndTaskNavigation);
             guidePath = null;
             pathPoints.Clear();
             pathView?.Hide();
         }
     }
 
+    /// <summary>Pin the chosen stand until arrival, cancellation or loss of the stand.</summary>
+    private void UpdateTreeRoute()
+    {
+        if (!seekTree && guidedTree < 0)
+            return;
+
+        if (!guideRequested || objective == null || TaskGuideKind() != "Tree" || cutting >= 0)
+        {
+            CancelTaskRoute();
+            return;
+        }
+
+        if (menuVisible || grove == null || !canChop)
+            return;
+
+        float reach = fireRules.logging.reach;
+        if (seekTree || !grove.Available(guidedTree))
+        {
+            seekTree = false;
+            var nearby = NearestTree(out int slot);
+            if (slot >= 0 && (nearby - chiefGround).sqrMagnitude <= reach * reach)
+            {
+                CancelTaskRoute();
+                return;
+            }
+
+            guidedTree = logic.FindTimberStand(grove);
+            if (guidedTree < 0 || !QueueMove(TreePoint(guidedTree), 0f, true))
+            {
+                CancelTaskRoute();
+                ShowTaskFeedback("暂时没有可到达的空闲树木。");
+                return;
+            }
+
+            if (objective.helperRecruitId > 0 && partnerSite < 0)
+                InviteLogger(guidedTree);
+
+            routeSample = chiefGround;
+            nextRouteSample = logic.clock.elapsedSeconds + f64.Ratio(2, 5);
+            return;
+        }
+
+        var point = TreePoint(guidedTree);
+        if ((chiefGround - point).sqrMagnitude <= reach * reach)
+        {
+            CancelTaskRoute();
+            return;
+        }
+
+        if (logic.clock.elapsedSeconds < nextRouteSample || logic.actor.currentSkillExecution != null)
+            return;
+
+        nextRouteSample = logic.clock.elapsedSeconds + f64.Ratio(2, 5);
+        if ((chiefGround - routeSample).sqrMagnitude < 0.01f
+            && !logic.ResumeTaskMove(F64Vector3D.FromFloat(point.x, 0f, point.z)))
+            seekTree = true;
+
+        routeSample = chiefGround;
+    }
+
     /// <summary>Keep the destination visible until an interaction takes over.</summary>
     private void UpdateTaskGuide()
     {
+        UpdateTreeRoute();
         if (menuVisible || departure != null || activeTaskId != 0 || requestedRepair != 0
             || logic.actor.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero
             || !TryTaskPoint(out var target, out float radius, out _)
@@ -743,7 +906,14 @@ public sealed partial class HomeWorld
             if (IsNearFacility(facility) && !master.IsFacilityUnlocked(facility.ID))
                 facilityId = facility.ID;
 
-            if (Config.Excel.taskConfig[task.taskId].Condition == "ExtinguishFire")
+            if (objective.useBucket)
+            {
+                action = "DouseFire";
+                caption = CommonText.GetConfigured(objective.caption);
+                if (NeedsWater() || watering == fireStop)
+                    facilityId = 0;
+            }
+            else if (Config.Excel.taskConfig[task.taskId].Condition == "ExtinguishFire")
             {
                 bool ready = GetWeaponCondition() == SkillCastCondition.Staff;
                 action = ready ? "CastHail" : "SwitchStaff";
@@ -752,13 +922,26 @@ public sealed partial class HomeWorld
         }
 
         if (facilityId != 0 && action == "RepairFacility")
-            caption = $"修复 · 木材 {fireRules.repairWood}";
+            caption = string.Format(CommonText.GetConfigured(objective.caption), repairCost);
 
         bool available = CanUsePrompt();
-        if (task != null && Config.Excel.taskConfig[task.taskId].Condition == "RepairFacility"
+        if (objective?.counterWeapon != null && UISystem.GetSingleton().TryGetWidget<UIHome>(out var weaponHud))
+        {
+            bool drawn = logic.equippedWeapon == objective.counterWeapon;
+            weaponHud.ShowFacilityAction(true, drawn ? objective.readyLabel : objective.actionLabel);
+        }
+        else if (action == "DouseFire" && UISystem.GetSingleton().TryGetWidget<UIHome>(out var fireHud))
+            fireHud.ShowFacilityAction(facilityId != 0 && available, caption);
+
+        if (task != null && (action == "RepairFacility" || action == "UnlockFacility")
+            && objective.facilityAction
             && master.tasks.GetStatus(task.taskId) == TaskStatus.Active
             && UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud))
-            hud.ShowRepairAction(facilityId != 0 && available && woodBalance >= fireRules.repairWood);
+        {
+            bool unlock = action == "UnlockFacility";
+            hud.ShowFacilityAction(facilityId != 0 && available && (unlock || woodBalance >= repairCost),
+                CommonText.GetConfigured(objective.readyLabel));
+        }
 
         presentation?.ShowRepairPrompt(presentation.formationOpen ? 0 : facilityId,
             available, cameraView, action, caption);
@@ -767,7 +950,7 @@ public sealed partial class HomeWorld
     /// <summary>Both the roof button and the task bar respect the same interaction locks.</summary>
     private bool CanUsePrompt()
     {
-        return !presentation.formationOpen && requestedRepair == 0 && weaponLoading == null
+        return watering == 0 && !presentation.formationOpen && requestedRepair == 0 && weaponLoading == null
             && activeTaskId == 0 && logic.actor.currentSkillExecution == null;
     }
 

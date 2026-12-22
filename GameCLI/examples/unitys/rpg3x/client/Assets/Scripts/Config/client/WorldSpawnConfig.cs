@@ -61,6 +61,12 @@ namespace Config
         public string Points { get; private set; }
 
         /// <summary>
+        /// TargetBuildingId
+        /// </summary>
+        [JsonProperty]
+        public int TargetBuildingId { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (WorldSpawn exists)

@@ -89,7 +89,11 @@ public sealed partial class HomeDisplayWorld
         var task = master.tasks.GetCurrentTask();
         if (task != null && Config.Excel.taskConfig[task.taskId].Condition == "ExtinguishFire")
         {
-            int id = TaskParameters.Read(task.taskId).facilityId;
+            var parameters = TaskParameters.Read(task.taskId);
+            if (parameters.useBucket)
+                return;
+
+            int id = parameters.facilityId;
             var offset = GetFirePosition(id) - environmentView.transform.position;
             offset.y = 0f;
             if (offset.sqrMagnitude <= effect.radius * effect.radius)
@@ -179,9 +183,21 @@ public sealed partial class HomeDisplayWorld
         }
     }
 
-    /// <summary>Scale fire visibility without changing its configured emission rates.</summary>
+    /// <summary>Aim the water arc at the roof of the burning building.</summary>
+    internal Vector3 FireSplashPoint(int facilityId)
+    {
+        var bounds = facilityBounds[facilityId];
+        return bounds.center + Vector3.up * bounds.extents.y;
+    }
+
+    /// <summary>Reduce emission during the pour and restore it on interruption.</summary>
     /// <param name="facilityId">Task fire.</param>
-    /// <param name="scale">Remaining visual intensity.</param>
+    /// <param name="progress">Fraction of the pour completed.</param>
+    internal void DouseFire(int facilityId, float progress)
+    {
+        SetFireEmission(facilityId, 1f - Mathf.SmoothStep(0f, 1f, (progress - 0.43f) * 2f));
+    }
+
     private void SetFireEmission(int facilityId, float scale)
     {
         var fire = disasterFires[facilityId];

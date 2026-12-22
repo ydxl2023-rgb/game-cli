@@ -226,6 +226,12 @@ namespace Oathx.Pathfinder
             return true;
         }
 
+        /// <summary>Ask an idle member of the same passing group to clear the next occupied cell.</summary>
+        public bool TryYieldPassage(int id)
+        {
+            return crowd != null && crowd.TryYieldPassage(id);
+        }
+
         /// <summary>Attempt a local, reservation-aware alternate approach for a stalled crowd agent.</summary>
         public bool TryApproach(int id, IReadOnlyList<F64Vector3D> candidates)
         {

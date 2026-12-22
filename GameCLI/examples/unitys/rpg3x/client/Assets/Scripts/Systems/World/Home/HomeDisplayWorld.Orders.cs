@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using Oathx.Battle.Render;
 using Oathx.Battle.Maths;
@@ -38,6 +39,9 @@ public sealed partial class HomeDisplayWorld
 
     /// <summary>Current trading visitor.</summary>
     private ActorShape buyer;
+    private readonly Dictionary<int, ActorShape> buyers = new Dictionary<int, ActorShape>();
+    private Dictionary<int, TaskParameters> routes;
+    private TaskParameters buyerRoute;
 
     /// <summary>Roof marker for on-site payment.</summary>
     private SpriteRenderer salesCoin;
@@ -64,31 +68,73 @@ public sealed partial class HomeDisplayWorld
             }
         }
 
-        tradeRoute = TaskParameters.Letters().Values.Single(task => task.customerId > 0);
+        routes = TaskParameters.Letters().Where(pair => pair.Value.customerId > 0).ToDictionary(pair => pair.Key, pair => pair.Value);
+        tradeRoute = routes.Values.First(route => route.binding == "TimberMarket");
         var worker = TaskParameters.Worker("Cashier");
         cashierHire = worker.id;
         cashier = Config.Excel.facilityConfig.Values.Single(site => site.Function == "Cashier");
         var buildings = scene.GetRootGameObjects().Single(item => item.name == "HomeWorldGeometry")
             .transform.Find("Buildings");
         counterDesk = buildings.Find("Checkout/Desk").gameObject;
+        farm = buildings.Find("Farm");
         timberYard = buildings.Find("TimberYard").gameObject;
+        var pad = timberYard.GetComponent<Renderer>().bounds;
+        var unload = new Vector3(tradeRoute.yardX, 0f, tradeRoute.yardZ);
+        unloadingPoint = YardStop(map, pad, unload);
+        var pickup = YardStop(map, pad, yard * 2f - unload);
+        collectionPoint = new Vector3(pickup.X.Float, 0f, pickup.Z.Float);
 
-        var appearance = WorldEventConfiguration.BuildAvatar(tradeRoute.customerId);
-        appearance.attachments.Clear();
-        appearance.overrideController = Config.Excel.characterConfig[tradeRoute.customerId].OverrideController;
-        appearance.armed = false;
-        appearance.dissolve = null;
-        yield return ActorShapeFactory.LoadAsync(appearance, root.transform, shape =>
+        foreach (var shop in tradeRoute.businesses)
         {
-            if (state != DisplayWorldState.Loading)
-                return false;
+            var guest = WorldEventConfiguration.BuildAvatar(shop.customerId);
+            guest.attachments.Clear();
+            guest.overrideController = Config.Excel.characterConfig[shop.customerId].OverrideController;
+            guest.armed = false;
+            guest.dissolve = null;
+            yield return ActorShapeFactory.LoadAsync(guest, root.transform, shape =>
+            {
+                if (state != DisplayWorldState.Loading)
+                    return false;
 
-            buyer = shape;
-            shape.transform.name = "TimberCustomer";
-            shape.transform.gameObject.SetActive(false);
+                shape.transform.name = "Shopper_" + shop.facilityId;
+                shape.transform.gameObject.SetActive(false);
+                shoppers.Add(shop.facilityId, shape);
+                return true;
+            }, Fail);
+        }
 
-            return true;
-        }, Fail);
+        foreach (var id in routes.Values.Select(route => route.customerId).Distinct())
+        {
+            var appearance = WorldEventConfiguration.BuildAvatar(id);
+            appearance.attachments.Clear();
+            appearance.overrideController = Config.Excel.characterConfig[id].OverrideController;
+            appearance.armed = false;
+            appearance.dissolve = null;
+            yield return ActorShapeFactory.LoadAsync(appearance, root.transform, shape =>
+            {
+                if (state != DisplayWorldState.Loading)
+                    return false;
+
+                buyers.Add(id, shape);
+                shape.transform.name = "TimberCustomer_" + id;
+                shape.transform.gameObject.SetActive(false);
+
+                return true;
+            }, Fail);
+        }
+
+        buyerRoute = tradeRoute;
+        buyer = buyers[buyerRoute.customerId];
+    }
+
+    internal float BuyerSpeed => buyerRoute.walkSpeed;
+
+    /// <summary>Choose the configured visitor before rebuilding its movement path.</summary>
+    internal void SelectBuyer(VillageLetter letter)
+    {
+        buyer.transform.gameObject.SetActive(false);
+        buyerRoute = routes.TryGetValue((int)letter, out var route) ? route : tradeRoute;
+        buyer = buyers[buyerRoute.customerId];
     }
 
     /// <summary>Use the previous confirmed stop when re-entering Home.</summary>
@@ -99,16 +145,56 @@ public sealed partial class HomeDisplayWorld
 
         if (order.stage == CustomerStage.Waiting || order.stage == CustomerStage.Stocked
             || order.stage == CustomerStage.Declined)
-            return postingPoint;
+            return collectionPoint;
 
-        return new Vector3(tradeRoute.entryX, 0f, tradeRoute.entryZ);
+        return new Vector3(buyerRoute.entryX, 0f, buyerRoute.entryZ);
     }
 
     /// <summary>Customer side of the village desk.</summary>
     private Vector3 checkoutPoint => new Vector3(cashier.X, 0f, cashier.Z - 2f);
 
-    /// <summary>Accessible side of the timber yard.</summary>
-    private Vector3 collectionPoint => new Vector3(tradeRoute.yardX, 0f, tradeRoute.yardZ);
+    /// <summary>The worker and customer use opposite sides of the same delivery pad.</summary>
+    internal F64Vector3D unloadingPoint { get; private set; }
+
+    private Vector3 collectionPoint;
+
+    /// <summary>Find a walkable cell outside the platform, leaving room for the visitor.</summary>
+    private static F64Vector3D YardStop(GridMap map, Bounds pad, Vector3 side)
+    {
+        var center = pad.center;
+        center.y = 0f;
+        pad.center = center;
+        var direction = (side - center).normalized;
+        var target = center + direction * (pad.extents.magnitude + 0.35f);
+        map.TryWorldToCell(F64Vector3D.FromFloat(center.x, 0f, center.z), out int x, out int z);
+        int range = Mathf.CeilToInt((pad.extents.magnitude + 2f) / map.cellSize.Float);
+        var best = float.MaxValue;
+        var stop = F64Vector3D.Zero;
+
+        for (int i = x - range; i <= x + range; i++)
+        {
+            for (int j = z - range; j <= z + range; j++)
+            {
+                if (!map.IsWalkable(i, j))
+                    continue;
+
+                var cell = map.GetCenter(i, j);
+                var point = new Vector3(cell.X.Float, 0f, cell.Z.Float);
+                float distance = (point - target).sqrMagnitude;
+                if (distance >= best || pad.SqrDistance(point) < 0.6f * 0.6f
+                    || Vector3.Dot(point - center, direction) <= 0f)
+                    continue;
+
+                best = distance;
+                stop = cell;
+            }
+        }
+
+        if (best == float.MaxValue)
+            throw new System.InvalidOperationException("No walkable stop beside TimberYard.");
+
+        return stop;
+    }
 
     /// <summary>Determine the next stop from the committed transaction.</summary>
     internal Vector3 BuyerGoal(VillageOrder order)
@@ -116,16 +202,21 @@ public sealed partial class HomeDisplayWorld
         if (order.stage == CustomerStage.Arriving)
             return postingPoint;
 
-        if (order.stage == CustomerStage.Stocked || order.stage == CustomerStage.Carrying)
-            return order.counter && order.stage == CustomerStage.Carrying ? checkoutPoint : collectionPoint;
+        if (order.stage == CustomerStage.Waiting || order.stage == CustomerStage.Stocked)
+            return collectionPoint;
 
-        return new Vector3(tradeRoute.exitX, 0f, tradeRoute.exitZ);
+        if (order.stage == CustomerStage.Carrying)
+            return order.counter ? checkoutPoint : collectionPoint;
+
+        return new Vector3(buyerRoute.exitX, 0f, buyerRoute.exitZ);
     }
 
     /// <summary>Place the customer and play the walk loop only while travelling.</summary>
     internal void MoveBuyer(Vector3 point, float speed)
     {
         buyer.MoveVisitor(point, speed);
+        if (speed == 0f && point == collectionPoint)
+            buyer.SetEulerAngles(Quaternion.LookRotation(yard - point).eulerAngles);
     }
 
     /// <summary>Display only the stock committed to this customer.</summary>
