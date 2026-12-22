@@ -308,10 +308,6 @@
         {
           "Id": 70001,
           "Num": 10
-        },
-        {
-          "Id": 77111,
-          "Num": 3
         }
       ],
       "AutoReceive": 1
@@ -506,7 +502,7 @@
       "Description": "1972120720",
       "Condition": "PurchaseItem",
       "Target": 1,
-      "Parameters": "{\"facilityId\":3,\"caption\":\"\\u8d2d\\u4e70\\u5b81\\u795e\\u82b1\",\"duration\":0,\"costs\":[{\"id\":70001,\"number\":5}],\"activity\":true}",
+      "Parameters": "{\"facilityId\":3,\"caption\":\"\\u8d2d\\u4e70\\u5b81\\u795e\\u82b1\",\"duration\":0,\"costs\":[{\"id\":70001,\"number\":5}],\"activity\":true,\"requiresNpc\":true}",
       "GuideID": 0,
       "Rewards": [
         {
@@ -553,11 +549,11 @@
     "59010": {
       "ID": 59010,
       "NumID": 59010,
-      "Order": 29,
+      "Order": 18,
       "Description": "991187061",
       "Condition": "PurchaseItem",
       "Target": 1,
-      "Parameters": "{\"facilityId\":3,\"caption\":\"\\u8d2d\\u4e70\\u5c0f\\u9c7c\",\"duration\":0,\"costs\":[{\"id\":70001,\"number\":5}],\"activity\":true,\"openAfter\":59046}",
+      "Parameters": "{\"facilityId\":3,\"caption\":\"\\u8d2d\\u4e70\\u5c0f\\u9c7c\",\"duration\":0,\"costs\":[{\"id\":70001,\"number\":5}],\"activity\":true,\"openAfter\":59047,\"busy\":true,\"requiresNpc\":true}",
       "GuideID": 0,
       "Rewards": [
         {
@@ -570,16 +566,16 @@
     "59011": {
       "ID": 59011,
       "NumID": 59011,
-      "Order": 30,
+      "Order": 19,
       "Description": "686205585",
       "Condition": "ProduceItem",
       "Target": 1,
-      "Parameters": "{\"facilityId\":1,\"caption\":\"\\u5236\\u4f5c\\u70b8\\u9c7c\",\"duration\":3,\"costs\":[{\"id\":77011,\"number\":1}],\"activity\":true,\"openAfter\":59046}",
+      "Parameters": "{\"facilityId\":1,\"caption\":\"\\u5236\\u4f5c\\u70b8\\u9c7c\",\"duration\":6,\"costs\":[{\"id\":77011,\"number\":1}],\"activity\":true,\"openAfter\":59010,\"busy\":true}",
       "GuideID": 0,
       "Rewards": [
         {
           "Id": 77111,
-          "Num": 1
+          "Num": 5
         }
       ],
       "AutoReceive": 1
@@ -615,7 +611,7 @@
       "Description": "706263940",
       "Condition": "ReceiveFreeHero",
       "Target": 1,
-      "Parameters": "{\"facilityId\":3,\"caption\":\"\\u62db\\u52df\\u5f71\\u5203\\u51ef\",\"duration\":0,\"costs\":[],\"heroConfigId\":10004,\"heroName\":\"\\u5f71\\u5203\\u51ef\",\"rescueTaskId\":0,\"recruitTaskId\":59014,\"activity\":true,\"openAfter\":59016}",
+      "Parameters": "{\"facilityId\":3,\"caption\":\"\\u62db\\u52df\\u5f71\\u5203\\u51ef\",\"duration\":0,\"costs\":[],\"heroConfigId\":10004,\"heroName\":\"\\u5f71\\u5203\\u51ef\",\"rescueTaskId\":0,\"recruitTaskId\":59014,\"activity\":true,\"openAfter\":59016,\"requiresNpc\":true}",
       "GuideID": 0,
       "Rewards": [],
       "AutoReceive": 1
@@ -720,7 +716,7 @@
       "Description": "2132158800",
       "Condition": "CollectResource",
       "Target": 3,
-      "Parameters": "{\"resource\":70002,\"amount\":1,\"slots\":5,\"pickupRadius\":1.15,\"points\":[{\"x\":-42.5,\"z\":5.5},{\"x\":-41.5,\"z\":4.5},{\"x\":-40.5,\"z\":6.5},{\"x\":-38.5,\"z\":5.5},{\"x\":-39.5,\"z\":6.5}],\"binding\":\"FuelSupply\",\"allowLogging\":false,\"countStock\":true,\"guide\":\"Board\",\"onNavigate\":[[\"AddBuff\",30001]],\"followUps\":[59022,59036,62027,62004,59013,59010,59011,59012,64005,59016,59014,59015,59020]}",
+      "Parameters": "{\"resource\":70002,\"amount\":1,\"slots\":5,\"pickupRadius\":1.15,\"points\":[{\"x\":-42.5,\"z\":5.5},{\"x\":-41.5,\"z\":4.5},{\"x\":-40.5,\"z\":6.5},{\"x\":-38.5,\"z\":5.5},{\"x\":-39.5,\"z\":6.5}],\"binding\":\"FuelSupply\",\"allowLogging\":false,\"countStock\":true,\"guide\":\"Board\",\"onNavigate\":[[\"AddBuff\",30001]],\"followUps\":[59022,59036,62027,62004,59013,59012,64005,59016,59014,59015,59020]}",
       "GuideID": 0,
       "Rewards": [],
       "AutoReceive": 1
@@ -773,7 +769,7 @@
       "Description": "2092445291",
       "Condition": "WaitForPeriod",
       "Target": 1,
-      "Parameters": "{\"startHour\":16,\"endHour\":6,\"caption\":\"\\u4e0b\\u5348\\u56db\\u70b9\\u5f00\\u59cb\\u5907\\u67f4\\uff0c\\u5929\\u9ed1\\u524d\\u70b9\\u71c3\\u6751\\u4e2d\\u592e\\u7684\\u706b\\u5806\\u3002\",\"skipIf\":59021,\"guide\":\"Caption\",\"actionLabel\":\"\\u63d0\\u793a\",\"hideProgress\":true}",
+      "Parameters": "{\"idle\":true,\"startHour\":16,\"endHour\":6,\"caption\":\"\\u4e0b\\u5348\\u56db\\u70b9\\u5f00\\u59cb\\u5907\\u67f4\\uff0c\\u5929\\u9ed1\\u524d\\u70b9\\u71c3\\u6751\\u4e2d\\u592e\\u7684\\u706b\\u5806\\u3002\",\"skipIf\":59021,\"guide\":\"Caption\",\"actionLabel\":\"\\u63d0\\u793a\",\"hideProgress\":true}",
       "GuideID": 0,
       "Rewards": [],
       "AutoReceive": 1
@@ -821,7 +817,7 @@
       "Description": "1052724835",
       "Condition": "PurchaseItem",
       "Target": 1,
-      "Parameters": "{\"facilityId\":3,\"caption\":\"\\u8d2d\\u4e70\\u5b81\\u795e\\u82b1\",\"duration\":0,\"costs\":[{\"id\":70001,\"number\":5}],\"activity\":true,\"skipIf\":59009,\"admissionTaskId\":59027,\"onNavigate\":[[\"AddBuff\",30001]]}",
+      "Parameters": "{\"facilityId\":3,\"caption\":\"\\u8d2d\\u4e70\\u5b81\\u795e\\u82b1\",\"duration\":0,\"costs\":[{\"id\":70001,\"number\":5}],\"activity\":true,\"skipIf\":59009,\"admissionTaskId\":59027,\"onNavigate\":[[\"AddBuff\",30001]],\"requiresNpc\":true}",
       "GuideID": 0,
       "Rewards": [
         {
@@ -879,7 +875,7 @@
       "Description": "936463838",
       "Condition": "FinishTalk",
       "Target": 1,
-      "Parameters": "{\"facilityId\":0,\"skipIf\":59021,\"dialogue\":[{\"speaker\":\"\\u52a0\\u4f26\",\"text\":\"\\u521a\\u624d\\u7684\\u52ab\\u532a\\u53ea\\u662f\\u6765\\u63a2\\u8def\\u7684\\u3002\\u665a\\u4e0a\\u516d\\u70b9\\u5929\\u5c31\\u9ed1\\u4e86\\uff0c\\u54b1\\u4eec\\u5f97\\u63d0\\u524d\\u628a\\u706b\\u751f\\u8d77\\u6765\\u3002\"},{\"speaker\":\"\\u52a0\\u4f26\",\"text\":\"\\u4e0b\\u5348\\u56db\\u70b9\\u5728\\u4f10\\u6728\\u573a\\u5927\\u95e8\\u65c1\\u5907\\u67f4\\uff0c\\u6211\\u5148\\u53bb\\u5de1\\u903b\\u3002\"}],\"guide\":\"Approach\"}",
+      "Parameters": "{\"facilityId\":0,\"skipIf\":59021,\"dialogue\":[{\"speaker\":\"\\u52a0\\u4f26\",\"text\":\"\\u8fd9\\u5e2e\\u52ab\\u532a\\u7adf\\u7136\\u6478\\u5230\\u4e86\\u6c34\\u4e95\\u8fb9\\u3002\\u5230\\u4e86\\u665a\\u4e0a\\uff0c\\u8fd8\\u4f1a\\u6709\\u66f4\\u51f6\\u7684\\u602a\\u7269\\u6765\\u3002\"},{\"speaker\":\"\\u52a0\\u4f26\",\"text\":\"\\u4e0b\\u5348\\u56db\\u70b9\\u5f00\\u59cb\\u5907\\u67f4\\uff0c\\u5929\\u9ed1\\u524d\\u4e00\\u5b9a\\u8981\\u70b9\\u71c3\\u6751\\u4e2d\\u592e\\u7684\\u706b\\u5806\\u3002\\u6211\\u53bb\\u5de1\\u903b\\uff01\"}],\"guide\":\"Approach\"}",
       "GuideID": 0,
       "Rewards": [],
       "AutoReceive": 1
@@ -1047,7 +1043,7 @@
       "Description": "1519390510",
       "Condition": "CollectMail",
       "Target": 1,
-      "Parameters": "{\"letterId\":8,\"author\":\"\\u4f0a\\u8299\",\"subject\":\"\\u51fa\\u53d1\\u524d\\u7684\\u51c6\\u5907\",\"message\":\"\\u6751\\u957f\\uff0c\\u6536\\u5230\\u60a8\\u7684\\u9080\\u8bf7\\uff0c\\u6211\\u5df2\\u8d76\\u5230\\u5c0f\\u9547\\u3002\\n\\n\\u8bf7\\u53bb\\u6c34\\u4e95\\u8fb9\\u91c7\\u4e00\\u682a\\u5b81\\u795e\\u82b1\\uff0c\\u5e26\\u5230\\u533b\\u9662\\u65c1\\u4ea4\\u7ed9\\u6211\\u3002\\u5907\\u597d\\u968f\\u8eab\\u836f\\u6750\\uff0c\\u6211\\u5c31\\u53ef\\u4ee5\\u968f\\u961f\\u51fa\\u53d1\\u4e86\\u3002\",\"visitorTaskId\":59019,\"mailType\":\"Task\",\"deliveryRadius\":2.6,\"walkSpeed\":1.4,\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true}",
+      "Parameters": "{\"letterId\":8,\"author\":\"\\u4f0a\\u8299\",\"subject\":\"\\u51fa\\u53d1\\u524d\\u7684\\u51c6\\u5907\",\"message\":\"\\u6751\\u957f\\uff0c\\u6536\\u5230\\u60a8\\u7684\\u9080\\u8bf7\\uff0c\\u6211\\u5df2\\u8d76\\u5230\\u5c0f\\u9547\\u3002\\n\\n\\u8bf7\\u53bb\\u65c5\\u5e97\\u540e\\u65b9\\u7684\\u8352\\u7530\\u8fb9\\u91c7\\u4e00\\u682a\\u5b81\\u795e\\u82b1\\uff0c\\u5e26\\u5230\\u533b\\u9662\\u65c1\\u4ea4\\u7ed9\\u6211\\u3002\\u5907\\u597d\\u968f\\u8eab\\u836f\\u6750\\uff0c\\u6211\\u5c31\\u53ef\\u4ee5\\u968f\\u961f\\u51fa\\u53d1\\u4e86\\u3002\",\"visitorTaskId\":59019,\"mailType\":\"Task\",\"deliveryRadius\":2.6,\"walkSpeed\":1.4,\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true}",
       "GuideID": 0,
       "Rewards": [],
       "AutoReceive": 1
@@ -1059,7 +1055,7 @@
       "Description": "2042093054",
       "Condition": "GatherHerb",
       "Target": 1,
-      "Parameters": "{\"facilityId\":6,\"duration\":2,\"pickupX\":-19.5,\"pickupZ\":12.5,\"pickupRadius\":1.15,\"visitorTaskId\":59019,\"guide\":\"Pickup\",\"activity\":true}",
+      "Parameters": "{\"facilityId\":6,\"duration\":2,\"pickupRadius\":1.15,\"visitorTaskId\":59019,\"guide\":\"Pickup\",\"activity\":true,\"pickupCount\":4,\"pickupPoints\":[{\"x\":-10.5,\"z\":-21.5},{\"x\":-7.5,\"z\":-21.5},{\"x\":-4.5,\"z\":-21.5},{\"x\":-1.5,\"z\":-21.5},{\"x\":1.5,\"z\":-21.5},{\"x\":4.5,\"z\":-21.5},{\"x\":-10.5,\"z\":-27.5},{\"x\":-6.5,\"z\":-27.5},{\"x\":-2.5,\"z\":-27.5},{\"x\":1.5,\"z\":-27.5},{\"x\":5.5,\"z\":-27.5}]}",
       "GuideID": 0,
       "Rewards": [
         {
@@ -1134,7 +1130,7 @@
       "Description": "1210907550",
       "Condition": "CollectMail",
       "Target": 1,
-      "Parameters": "{\"letterId\":64005,\"author\":\"\\u5546\\u4eba\",\"subject\":\"\\u5931\\u8e2a\\u7684\\u9999\\u6599\\u8f66\",\"message\":\"\\u6751\\u957f\\uff0c\\u5546\\u961f\\u5728\\u66ae\\u8272\\u68ee\\u6797\\u5931\\u53bb\\u4e86\\u8054\\u7cfb\\u3002\\u8bf7\\u5e26\\u4e0a\\u52a0\\u4f26\\u548c\\u4f0a\\u8299\\uff0c\\u4ece\\u72ee\\u9e6b\\u9a7f\\u7ad9\\u51fa\\u53d1\\uff0c\\u627e\\u56de\\u5931\\u8e2a\\u7684\\u8f66\\u961f\\u3002\",\"mailType\":\"Task\",\"facilityId\":3,\"deliveryRadius\":0,\"walkSpeed\":1.5,\"materialId\":78101,\"skipIf\":59016,\"followUps\":[],\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"openAfter\":59046}",
+      "Parameters": "{\"letterId\":64005,\"author\":\"\\u5546\\u4eba\",\"subject\":\"\\u5931\\u8e2a\\u7684\\u9999\\u6599\\u8f66\",\"message\":\"\\u6751\\u957f\\uff0c\\u5546\\u961f\\u5728\\u66ae\\u8272\\u68ee\\u6797\\u5931\\u53bb\\u4e86\\u8054\\u7cfb\\u3002\\u8bf7\\u5e26\\u4e0a\\u52a0\\u4f26\\u548c\\u4f0a\\u8299\\uff0c\\u4ece\\u72ee\\u9e6b\\u9a7f\\u7ad9\\u51fa\\u53d1\\uff0c\\u627e\\u56de\\u5931\\u8e2a\\u7684\\u8f66\\u961f\\u3002\",\"mailType\":\"Task\",\"facilityId\":3,\"deliveryRadius\":0,\"walkSpeed\":1.5,\"materialId\":78101,\"skipIf\":59016,\"followUps\":[],\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"openAfter\":59046,\"requiresNpc\":true}",
       "GuideID": 0,
       "Rewards": [],
       "AutoReceive": 1
@@ -1146,7 +1142,7 @@
       "Description": "267311592",
       "Condition": "CollectMail",
       "Target": 1,
-      "Parameters": "{\"letterId\":64006,\"author\":\"\\u94c1\\u5320\",\"subject\":\"\\u7184\\u706b\\u7684\\u953b\\u7089\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u65e7\\u94c1\\u5df2\\u7ecf\\u7528\\u5c3d\\u3002\\u7b2c 2 \\u5173\\u7684\\u5c71\\u9053\\u65c1\\u4e22\\u7740\\u4e00\\u6279\\u7cbe\\u94c1\\uff0c\\u8bf7\\u66ff\\u6211\\u593a\\u56de\\u6765\\u3002\",\"mailType\":\"Task\",\"facilityId\":5,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78102,\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true}",
+      "Parameters": "{\"letterId\":64006,\"author\":\"\\u94c1\\u5320\",\"subject\":\"\\u7184\\u706b\\u7684\\u953b\\u7089\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u65e7\\u94c1\\u5df2\\u7ecf\\u7528\\u5c3d\\u3002\\u7b2c 2 \\u5173\\u7684\\u5c71\\u9053\\u65c1\\u4e22\\u7740\\u4e00\\u6279\\u7cbe\\u94c1\\uff0c\\u8bf7\\u66ff\\u6211\\u593a\\u56de\\u6765\\u3002\",\"mailType\":\"Task\",\"facilityId\":5,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78102,\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"requiresNpc\":true}",
       "GuideID": 0,
       "Rewards": [],
       "AutoReceive": 1
@@ -1179,7 +1175,7 @@
       "Description": "1336014696",
       "Condition": "CollectMail",
       "Target": 1,
-      "Parameters": "{\"letterId\":64008,\"author\":\"\\u94c1\\u5320\",\"subject\":\"\\u77ff\\u9053\\u9047\\u88ad\",\"message\":\"\\u6751\\u957f\\uff0c\\u77ff\\u6d1e\\u91cc\\u4f20\\u6765\\u4e86\\u72fc\\u568e\\u3002\\u8bf7\\u6253\\u901a\\u7b2c 3 \\u5173\\uff0c\\u5e26\\u56de\\u4fee\\u8865\\u77ff\\u8f66\\u9700\\u8981\\u7684\\u7cbe\\u94c1\\u3002\",\"mailType\":\"Task\",\"facilityId\":5,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78102,\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true}",
+      "Parameters": "{\"letterId\":64008,\"author\":\"\\u94c1\\u5320\",\"subject\":\"\\u77ff\\u9053\\u9047\\u88ad\",\"message\":\"\\u6751\\u957f\\uff0c\\u77ff\\u6d1e\\u91cc\\u4f20\\u6765\\u4e86\\u72fc\\u568e\\u3002\\u8bf7\\u6253\\u901a\\u7b2c 3 \\u5173\\uff0c\\u5e26\\u56de\\u4fee\\u8865\\u77ff\\u8f66\\u9700\\u8981\\u7684\\u7cbe\\u94c1\\u3002\",\"mailType\":\"Task\",\"facilityId\":5,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78102,\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"requiresNpc\":true}",
       "GuideID": 0,
       "Rewards": [],
       "AutoReceive": 1
@@ -1212,7 +1208,7 @@
       "Description": "610781037",
       "Condition": "CollectMail",
       "Target": 1,
-      "Parameters": "{\"letterId\":64010,\"author\":\"\\u88c1\\u7f1d\",\"subject\":\"\\u7b2c\\u4e00\\u4ef6\\u51ac\\u8863\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u79cb\\u98ce\\u4e00\\u5929\\u6bd4\\u4e00\\u5929\\u51c9\\u3002\\u7b2c 4 \\u5173\\u7684\\u6797\\u5730\\u80fd\\u627e\\u5230\\u971c\\u4e1d\\uff0c\\u6211\\u60f3\\u7ed9\\u5b88\\u591c\\u4eba\\u505a\\u4e00\\u6279\\u6597\\u7bf7\\u3002\",\"mailType\":\"Task\",\"facilityId\":8,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78103,\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true}",
+      "Parameters": "{\"letterId\":64010,\"author\":\"\\u88c1\\u7f1d\",\"subject\":\"\\u7b2c\\u4e00\\u4ef6\\u51ac\\u8863\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u79cb\\u98ce\\u4e00\\u5929\\u6bd4\\u4e00\\u5929\\u51c9\\u3002\\u7b2c 4 \\u5173\\u7684\\u6797\\u5730\\u80fd\\u627e\\u5230\\u971c\\u4e1d\\uff0c\\u6211\\u60f3\\u7ed9\\u5b88\\u591c\\u4eba\\u505a\\u4e00\\u6279\\u6597\\u7bf7\\u3002\",\"mailType\":\"Task\",\"facilityId\":8,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78103,\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"requiresNpc\":true}",
       "GuideID": 0,
       "Rewards": [],
       "AutoReceive": 1
@@ -1245,7 +1241,7 @@
       "Description": "68533205",
       "Condition": "CollectMail",
       "Target": 1,
-      "Parameters": "{\"letterId\":64012,\"author\":\"\\u73e0\\u5b9d\\u5546\",\"subject\":\"\\u661f\\u7802\\u62a4\\u7b26\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u542c\\u8bf4\\u7b2c 5 \\u5173\\u7684\\u7cbe\\u82f1\\u770b\\u5b88\\u7740\\u661f\\u7802\\u3002\\u79cb\\u672b\\u5c06\\u6709\\u5f3a\\u654c\\u6765\\u72af\\uff0c\\u62a4\\u7b26\\u7684\\u6750\\u6599\\u5c31\\u9760\\u4f60\\u4e86\\u3002\",\"mailType\":\"Task\",\"facilityId\":7,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78104,\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true}",
+      "Parameters": "{\"letterId\":64012,\"author\":\"\\u73e0\\u5b9d\\u5546\",\"subject\":\"\\u661f\\u7802\\u62a4\\u7b26\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u542c\\u8bf4\\u7b2c 5 \\u5173\\u7684\\u7cbe\\u82f1\\u770b\\u5b88\\u7740\\u661f\\u7802\\u3002\\u79cb\\u672b\\u5c06\\u6709\\u5f3a\\u654c\\u6765\\u72af\\uff0c\\u62a4\\u7b26\\u7684\\u6750\\u6599\\u5c31\\u9760\\u4f60\\u4e86\\u3002\",\"mailType\":\"Task\",\"facilityId\":7,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78104,\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"requiresNpc\":true}",
       "GuideID": 0,
       "Rewards": [],
       "AutoReceive": 1
@@ -1278,7 +1274,7 @@
       "Description": "226218878",
       "Condition": "CollectMail",
       "Target": 1,
-      "Parameters": "{\"letterId\":64014,\"author\":\"\\u5546\\u4eba\",\"subject\":\"\\u51ac\\u5b63\\u5546\\u8def\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u5927\\u96ea\\u5c01\\u8def\\uff0c\\u5546\\u65c5\\u9700\\u8981\\u70ed\\u996e\\u3002\\u7b2c 6 \\u5173\\u6709\\u8d8a\\u51ac\\u9999\\u6599\\uff0c\\u51fa\\u53d1\\u524d\\u8bf7\\u68c0\\u67e5\\u961f\\u4f0d\\u3002\",\"mailType\":\"Task\",\"facilityId\":3,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78101,\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true}",
+      "Parameters": "{\"letterId\":64014,\"author\":\"\\u5546\\u4eba\",\"subject\":\"\\u51ac\\u5b63\\u5546\\u8def\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u5927\\u96ea\\u5c01\\u8def\\uff0c\\u5546\\u65c5\\u9700\\u8981\\u70ed\\u996e\\u3002\\u7b2c 6 \\u5173\\u6709\\u8d8a\\u51ac\\u9999\\u6599\\uff0c\\u51fa\\u53d1\\u524d\\u8bf7\\u68c0\\u67e5\\u961f\\u4f0d\\u3002\",\"mailType\":\"Task\",\"facilityId\":3,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78101,\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"requiresNpc\":true}",
       "GuideID": 0,
       "Rewards": [],
       "AutoReceive": 1
@@ -1311,7 +1307,7 @@
       "Description": "1677377278",
       "Condition": "CollectMail",
       "Target": 1,
-      "Parameters": "{\"letterId\":64016,\"author\":\"\\u88c1\\u7f1d\",\"subject\":\"\\u96ea\\u5730\\u8fdc\\u884c\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u65c5\\u5ba2\\u4eec\\u8fd8\\u7f3a\\u4e00\\u6279\\u4fdd\\u6696\\u624b\\u5957\\u3002\\u8bf7\\u53bb\\u7b2c 7 \\u5173\\u5bfb\\u627e\\u7ed3\\u971c\\u7684\\u4e1d\\u7ebf\\u3002\",\"mailType\":\"Task\",\"facilityId\":8,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78103,\"followUps\":[64017,64026],\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true}",
+      "Parameters": "{\"letterId\":64016,\"author\":\"\\u88c1\\u7f1d\",\"subject\":\"\\u96ea\\u5730\\u8fdc\\u884c\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u65c5\\u5ba2\\u4eec\\u8fd8\\u7f3a\\u4e00\\u6279\\u4fdd\\u6696\\u624b\\u5957\\u3002\\u8bf7\\u53bb\\u7b2c 7 \\u5173\\u5bfb\\u627e\\u7ed3\\u971c\\u7684\\u4e1d\\u7ebf\\u3002\",\"mailType\":\"Task\",\"facilityId\":8,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78103,\"followUps\":[64017,64026],\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"requiresNpc\":true}",
       "GuideID": 0,
       "Rewards": [],
       "AutoReceive": 1
@@ -1344,7 +1340,7 @@
       "Description": "673983654",
       "Condition": "CollectMail",
       "Target": 1,
-      "Parameters": "{\"letterId\":64018,\"author\":\"\\u94c1\\u5320\",\"subject\":\"\\u57ce\\u95e8\\u52a0\\u56fa\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u5317\\u98ce\\u628a\\u95e8\\u8f74\\u51bb\\u88c2\\u4e86\\u3002\\u7b2c 8 \\u5173\\u91cc\\u6709\\u7cbe\\u94c1\\uff0c\\u62ff\\u5230\\u540e\\u6211\\u5c31\\u80fd\\u52a8\\u5de5\\u3002\",\"mailType\":\"Task\",\"facilityId\":5,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78102,\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true}",
+      "Parameters": "{\"letterId\":64018,\"author\":\"\\u94c1\\u5320\",\"subject\":\"\\u57ce\\u95e8\\u52a0\\u56fa\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u5317\\u98ce\\u628a\\u95e8\\u8f74\\u51bb\\u88c2\\u4e86\\u3002\\u7b2c 8 \\u5173\\u91cc\\u6709\\u7cbe\\u94c1\\uff0c\\u62ff\\u5230\\u540e\\u6211\\u5c31\\u80fd\\u52a8\\u5de5\\u3002\",\"mailType\":\"Task\",\"facilityId\":5,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78102,\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"requiresNpc\":true}",
       "GuideID": 0,
       "Rewards": [],
       "AutoReceive": 1
@@ -1377,7 +1373,7 @@
       "Description": "482330805",
       "Condition": "CollectMail",
       "Target": 1,
-      "Parameters": "{\"letterId\":64020,\"author\":\"\\u73e0\\u5b9d\\u5546\",\"subject\":\"\\u96ea\\u591c\\u5f15\\u8def\\u706f\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u65c5\\u5ba2\\u5728\\u96ea\\u5730\\u91cc\\u8ff7\\u4e86\\u8def\\u3002\\u53d6\\u56de\\u7b2c 9 \\u5173\\u7684\\u661f\\u7802\\uff0c\\u6211\\u5c31\\u80fd\\u505a\\u4e00\\u76cf\\u5f15\\u8def\\u706f\\u3002\",\"mailType\":\"Task\",\"facilityId\":7,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78104,\"followUps\":[64021,64028],\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true}",
+      "Parameters": "{\"letterId\":64020,\"author\":\"\\u73e0\\u5b9d\\u5546\",\"subject\":\"\\u96ea\\u591c\\u5f15\\u8def\\u706f\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u65c5\\u5ba2\\u5728\\u96ea\\u5730\\u91cc\\u8ff7\\u4e86\\u8def\\u3002\\u53d6\\u56de\\u7b2c 9 \\u5173\\u7684\\u661f\\u7802\\uff0c\\u6211\\u5c31\\u80fd\\u505a\\u4e00\\u76cf\\u5f15\\u8def\\u706f\\u3002\",\"mailType\":\"Task\",\"facilityId\":7,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78104,\"followUps\":[64021,64028],\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"requiresNpc\":true}",
       "GuideID": 0,
       "Rewards": [],
       "AutoReceive": 1
@@ -1410,7 +1406,7 @@
       "Description": "551031669",
       "Condition": "CollectMail",
       "Target": 1,
-      "Parameters": "{\"letterId\":64022,\"author\":\"\\u5546\\u4eba\",\"subject\":\"\\u96ea\\u539f\\u5c3d\\u5934\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u52ab\\u532a\\u9996\\u9886\\u628a\\u6700\\u540e\\u7684\\u9999\\u6599\\u85cf\\u5728\\u7b2c 10 \\u5173\\u3002\\u8bf7\\u5e26\\u9f50\\u4e94\\u540d\\u82f1\\u96c4\\uff0c\\u6253\\u901a\\u6574\\u4e2a\\u66ae\\u8272\\u68ee\\u6797\\u3002\",\"mailType\":\"Task\",\"facilityId\":3,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78101,\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true}",
+      "Parameters": "{\"letterId\":64022,\"author\":\"\\u5546\\u4eba\",\"subject\":\"\\u96ea\\u539f\\u5c3d\\u5934\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u52ab\\u532a\\u9996\\u9886\\u628a\\u6700\\u540e\\u7684\\u9999\\u6599\\u85cf\\u5728\\u7b2c 10 \\u5173\\u3002\\u8bf7\\u5e26\\u9f50\\u4e94\\u540d\\u82f1\\u96c4\\uff0c\\u6253\\u901a\\u6574\\u4e2a\\u66ae\\u8272\\u68ee\\u6797\\u3002\",\"mailType\":\"Task\",\"facilityId\":3,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78101,\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"requiresNpc\":true}",
       "GuideID": 0,
       "Rewards": [],
       "AutoReceive": 1
@@ -1647,7 +1643,7 @@
       "Description": "1927362824",
       "Condition": "CollectMail",
       "Target": 1,
-      "Parameters": "{\"speech\":\"\\u9999\\u6599\\u7528\\u5b8c\\u4e86\\uff01\\u6211\\u8981\\u53bb\\u901a\\u77e5\\u6751\\u957f\\u3002\",\"duration\":3,\"letterId\":65100,\"author\":\"\\u5546\\u4eba\",\"subject\":\"\\u9999\\u6599\\u544a\\u6025\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u6700\\u540e\\u4e00\\u4efd\\u9999\\u6599\\u5df2\\u7ecf\\u7528\\u5b8c\\u4e86\\u3002\\u8bf7\\u5e26\\u961f\\u91cd\\u8fd4\\u66ae\\u8272\\u68ee\\u6797\\u7b2c 1 \\u5173\\uff0c\\u8865\\u9f50\\u5e93\\u5b58\\u540e\\u6211\\u4f1a\\u7ee7\\u7eed\\u63a5\\u5f85\\u987e\\u5ba2\\u3002\",\"mailType\":\"Task\",\"facilityId\":3,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78101,\"followUps\":[65101],\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"openAfter\":64023}",
+      "Parameters": "{\"speech\":\"\\u9999\\u6599\\u7528\\u5b8c\\u4e86\\uff01\\u6211\\u8981\\u53bb\\u901a\\u77e5\\u6751\\u957f\\u3002\",\"duration\":3,\"letterId\":65100,\"author\":\"\\u5546\\u4eba\",\"subject\":\"\\u9999\\u6599\\u544a\\u6025\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u6700\\u540e\\u4e00\\u4efd\\u9999\\u6599\\u5df2\\u7ecf\\u7528\\u5b8c\\u4e86\\u3002\\u8bf7\\u5e26\\u961f\\u91cd\\u8fd4\\u66ae\\u8272\\u68ee\\u6797\\u7b2c 1 \\u5173\\uff0c\\u8865\\u9f50\\u5e93\\u5b58\\u540e\\u6211\\u4f1a\\u7ee7\\u7eed\\u63a5\\u5f85\\u987e\\u5ba2\\u3002\",\"mailType\":\"Task\",\"facilityId\":3,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78101,\"followUps\":[65101],\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"openAfter\":64023,\"requiresNpc\":true}",
       "GuideID": 0,
       "Rewards": [],
       "AutoReceive": 1
@@ -1680,7 +1676,7 @@
       "Description": "122960432",
       "Condition": "CollectMail",
       "Target": 1,
-      "Parameters": "{\"speech\":\"\\u7cbe\\u94c1\\u7528\\u5b8c\\u4e86\\uff01\\u6211\\u8981\\u53bb\\u901a\\u77e5\\u6751\\u957f\\u3002\",\"duration\":3,\"letterId\":65102,\"author\":\"\\u94c1\\u5320\",\"subject\":\"\\u7cbe\\u94c1\\u544a\\u6025\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u6700\\u540e\\u4e00\\u4efd\\u7cbe\\u94c1\\u5df2\\u7ecf\\u7528\\u5b8c\\u4e86\\u3002\\u8bf7\\u5e26\\u961f\\u91cd\\u8fd4\\u66ae\\u8272\\u68ee\\u6797\\u7b2c 2 \\u5173\\uff0c\\u8865\\u9f50\\u5e93\\u5b58\\u540e\\u6211\\u4f1a\\u7ee7\\u7eed\\u63a5\\u5f85\\u987e\\u5ba2\\u3002\",\"mailType\":\"Task\",\"facilityId\":5,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78102,\"followUps\":[65103],\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"openAfter\":64023}",
+      "Parameters": "{\"speech\":\"\\u7cbe\\u94c1\\u7528\\u5b8c\\u4e86\\uff01\\u6211\\u8981\\u53bb\\u901a\\u77e5\\u6751\\u957f\\u3002\",\"duration\":3,\"letterId\":65102,\"author\":\"\\u94c1\\u5320\",\"subject\":\"\\u7cbe\\u94c1\\u544a\\u6025\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u6700\\u540e\\u4e00\\u4efd\\u7cbe\\u94c1\\u5df2\\u7ecf\\u7528\\u5b8c\\u4e86\\u3002\\u8bf7\\u5e26\\u961f\\u91cd\\u8fd4\\u66ae\\u8272\\u68ee\\u6797\\u7b2c 2 \\u5173\\uff0c\\u8865\\u9f50\\u5e93\\u5b58\\u540e\\u6211\\u4f1a\\u7ee7\\u7eed\\u63a5\\u5f85\\u987e\\u5ba2\\u3002\",\"mailType\":\"Task\",\"facilityId\":5,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78102,\"followUps\":[65103],\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"openAfter\":64023,\"requiresNpc\":true}",
       "GuideID": 0,
       "Rewards": [],
       "AutoReceive": 1
@@ -1713,7 +1709,7 @@
       "Description": "1158244168",
       "Condition": "CollectMail",
       "Target": 1,
-      "Parameters": "{\"speech\":\"\\u971c\\u4e1d\\u7528\\u5b8c\\u4e86\\uff01\\u6211\\u8981\\u53bb\\u901a\\u77e5\\u6751\\u957f\\u3002\",\"duration\":3,\"letterId\":65104,\"author\":\"\\u88c1\\u7f1d\",\"subject\":\"\\u971c\\u4e1d\\u544a\\u6025\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u6700\\u540e\\u4e00\\u4efd\\u971c\\u4e1d\\u5df2\\u7ecf\\u7528\\u5b8c\\u4e86\\u3002\\u8bf7\\u5e26\\u961f\\u91cd\\u8fd4\\u66ae\\u8272\\u68ee\\u6797\\u7b2c 4 \\u5173\\uff0c\\u8865\\u9f50\\u5e93\\u5b58\\u540e\\u6211\\u4f1a\\u7ee7\\u7eed\\u63a5\\u5f85\\u987e\\u5ba2\\u3002\",\"mailType\":\"Task\",\"facilityId\":8,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78103,\"followUps\":[65105],\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"openAfter\":64023}",
+      "Parameters": "{\"speech\":\"\\u971c\\u4e1d\\u7528\\u5b8c\\u4e86\\uff01\\u6211\\u8981\\u53bb\\u901a\\u77e5\\u6751\\u957f\\u3002\",\"duration\":3,\"letterId\":65104,\"author\":\"\\u88c1\\u7f1d\",\"subject\":\"\\u971c\\u4e1d\\u544a\\u6025\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u6700\\u540e\\u4e00\\u4efd\\u971c\\u4e1d\\u5df2\\u7ecf\\u7528\\u5b8c\\u4e86\\u3002\\u8bf7\\u5e26\\u961f\\u91cd\\u8fd4\\u66ae\\u8272\\u68ee\\u6797\\u7b2c 4 \\u5173\\uff0c\\u8865\\u9f50\\u5e93\\u5b58\\u540e\\u6211\\u4f1a\\u7ee7\\u7eed\\u63a5\\u5f85\\u987e\\u5ba2\\u3002\",\"mailType\":\"Task\",\"facilityId\":8,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78103,\"followUps\":[65105],\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"openAfter\":64023,\"requiresNpc\":true}",
       "GuideID": 0,
       "Rewards": [],
       "AutoReceive": 1
@@ -1746,7 +1742,7 @@
       "Description": "507271584",
       "Condition": "CollectMail",
       "Target": 1,
-      "Parameters": "{\"speech\":\"\\u661f\\u7802\\u7528\\u5b8c\\u4e86\\uff01\\u6211\\u8981\\u53bb\\u901a\\u77e5\\u6751\\u957f\\u3002\",\"duration\":3,\"letterId\":65106,\"author\":\"\\u73e0\\u5b9d\\u5546\",\"subject\":\"\\u661f\\u7802\\u544a\\u6025\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u6700\\u540e\\u4e00\\u4efd\\u661f\\u7802\\u5df2\\u7ecf\\u7528\\u5b8c\\u4e86\\u3002\\u8bf7\\u5e26\\u961f\\u91cd\\u8fd4\\u66ae\\u8272\\u68ee\\u6797\\u7b2c 5 \\u5173\\uff0c\\u8865\\u9f50\\u5e93\\u5b58\\u540e\\u6211\\u4f1a\\u7ee7\\u7eed\\u63a5\\u5f85\\u987e\\u5ba2\\u3002\",\"mailType\":\"Task\",\"facilityId\":7,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78104,\"followUps\":[65107],\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"openAfter\":64023}",
+      "Parameters": "{\"speech\":\"\\u661f\\u7802\\u7528\\u5b8c\\u4e86\\uff01\\u6211\\u8981\\u53bb\\u901a\\u77e5\\u6751\\u957f\\u3002\",\"duration\":3,\"letterId\":65106,\"author\":\"\\u73e0\\u5b9d\\u5546\",\"subject\":\"\\u661f\\u7802\\u544a\\u6025\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u6700\\u540e\\u4e00\\u4efd\\u661f\\u7802\\u5df2\\u7ecf\\u7528\\u5b8c\\u4e86\\u3002\\u8bf7\\u5e26\\u961f\\u91cd\\u8fd4\\u66ae\\u8272\\u68ee\\u6797\\u7b2c 5 \\u5173\\uff0c\\u8865\\u9f50\\u5e93\\u5b58\\u540e\\u6211\\u4f1a\\u7ee7\\u7eed\\u63a5\\u5f85\\u987e\\u5ba2\\u3002\",\"mailType\":\"Task\",\"facilityId\":7,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78104,\"followUps\":[65107],\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"openAfter\":64023,\"requiresNpc\":true}",
       "GuideID": 0,
       "Rewards": [],
       "AutoReceive": 1
@@ -1926,7 +1922,7 @@
       "Description": "223510781",
       "Condition": "PurchaseItem",
       "Target": 1,
-      "Parameters": "{\"facilityId\":3,\"caption\":\"\\u8d2d\\u4e70\\u5b81\\u795e\\u82b1\",\"duration\":0,\"costs\":[{\"id\":70001,\"number\":5}],\"activity\":true,\"onNavigate\":[[\"AddBuff\",30001]],\"busy\":true}",
+      "Parameters": "{\"facilityId\":3,\"caption\":\"\\u8d2d\\u4e70\\u5b81\\u795e\\u82b1\",\"duration\":0,\"costs\":[{\"id\":70001,\"number\":5}],\"activity\":true,\"onNavigate\":[[\"AddBuff\",30001]],\"busy\":true,\"requiresNpc\":true}",
       "GuideID": 0,
       "Rewards": [
         {
@@ -2020,7 +2016,7 @@
       "Description": "894126065",
       "Condition": "CollectMail",
       "Target": 1,
-      "Parameters": "{\"binding\":\"HeroMeals\",\"caption\":\"\\u70b8\\u9c7c\\u771f\\u9999\\uff01\",\"mealMinutes\":[480,720,1080],\"mealWindow\":150,\"mealSeconds\":3,\"mealRadius\":2.4,\"reserveTaskId\":59012,\"facilityId\":1,\"letterId\":65110,\"author\":\"\\u65c5\\u5e97\\u8001\\u677f\",\"subject\":\"\\u65c5\\u5e97\\u98df\\u7269\\u544a\\u6025\",\"message\":\"\\u6751\\u957f\\uff0c\\u82f1\\u96c4\\u4eec\\u6765\\u5403\\u996d\\uff0c\\u53a8\\u623f\\u7684\\u70b8\\u9c7c\\u5df2\\u7ecf\\u7528\\u5149\\u4e86\\u3002\\u8bf7\\u5230\\u5546\\u5e97\\u4e70\\u4e00\\u6279\\u5c0f\\u9c7c\\uff0c\\u518d\\u9001\\u56de\\u65c5\\u5e97\\uff0c\\u6211\\u6765\\u505a\\u516b\\u4efd\\u70b8\\u9c7c\\u3002\",\"mailType\":\"Task\",\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":77111,\"followUps\":[65111,65112],\"busy\":true,\"speech\":\"\\u6ca1\\u6709\\u98df\\u7269\\u4e86\\uff01\\u5f97\\u8d76\\u5feb\\u901a\\u77e5\\u6751\\u957f\\u3002\",\"duration\":3,\"mailboxOnly\":true}",
+      "Parameters": "{\"binding\":\"HeroMeals\",\"mealFee\":1,\"currencyId\":70001,\"caption\":\"\\u70b8\\u9c7c\\u771f\\u9999\\uff01\",\"mealMinutes\":[480,720,1080],\"mealWindow\":150,\"mealSeconds\":3,\"mealRadius\":2.4,\"reserveTaskId\":59012,\"facilityId\":1,\"letterId\":65110,\"author\":\"\\u65c5\\u5e97\\u8001\\u677f\",\"subject\":\"\\u65c5\\u5e97\\u98df\\u7269\\u544a\\u6025\",\"message\":\"\\u6751\\u957f\\uff0c\\u82f1\\u96c4\\u4eec\\u6765\\u5403\\u996d\\uff0c\\u53a8\\u623f\\u7684\\u70b8\\u9c7c\\u5df2\\u7ecf\\u7528\\u5149\\u4e86\\u3002\\u8bf7\\u5230\\u5546\\u5e97\\u4e70\\u4e00\\u6279\\u5c0f\\u9c7c\\uff0c\\u518d\\u9001\\u56de\\u65c5\\u5e97\\uff0c\\u6211\\u6765\\u505a\\u516b\\u4efd\\u70b8\\u9c7c\\u3002\",\"mailType\":\"Task\",\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":77111,\"followUps\":[65111,65112],\"busy\":true,\"speech\":\"\\u6ca1\\u6709\\u98df\\u7269\\u4e86\\uff01\\u5f97\\u8d76\\u5feb\\u901a\\u77e5\\u6751\\u957f\\u3002\",\"duration\":3,\"mailboxOnly\":true,\"openAfter\":59048}",
       "GuideID": 0,
       "Rewards": [],
       "AutoReceive": 1
@@ -2032,7 +2028,7 @@
       "Description": "1185068049",
       "Condition": "PurchaseItem",
       "Target": 1,
-      "Parameters": "{\"facilityId\":3,\"caption\":\"\\u8d2d\\u4e70\\u5c0f\\u9c7c\",\"duration\":0,\"costs\":[{\"id\":70001,\"number\":5}],\"activity\":true,\"busy\":true}",
+      "Parameters": "{\"facilityId\":3,\"caption\":\"\\u8d2d\\u4e70\\u5c0f\\u9c7c\",\"duration\":0,\"costs\":[{\"id\":70001,\"number\":5}],\"activity\":true,\"busy\":true,\"requiresNpc\":true}",
       "GuideID": 0,
       "Rewards": [
         {
@@ -2054,6 +2050,64 @@
       "Rewards": [
         {
           "Id": 77111,
+          "Num": 8
+        }
+      ],
+      "AutoReceive": 1
+    },
+    "59047": {
+      "ID": 59047,
+      "NumID": 59047,
+      "Order": 17,
+      "Description": "1235465943",
+      "Condition": "FinishTalk",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":1,\"guideAfterRepair\":1,\"guide\":\"Approach\",\"openAfter\":62001,\"skipIf\":59021,\"busy\":true,\"dialogue\":[{\"speaker\":\"\\u65c5\\u5e97\\u8001\\u677f\",\"text\":\"\\u6751\\u957f\\uff0c\\u7076\\u53f0\\u4fee\\u597d\\u4e86\\uff0c\\u53ef\\u53a8\\u623f\\u91cc\\u4e00\\u6761\\u9c7c\\u4e5f\\u6ca1\\u6709\\u3002\\u52a0\\u4f26\\u5de1\\u903b\\u4e86\\u534a\\u5929\\uff0c\\u8fd8\\u6ca1\\u5403\\u4e0a\\u5348\\u996d\\u5462\\u3002\"},{\"speaker\":\"\\u6751\\u957f\",\"text\":\"\\u6211\\u53bb\\u5546\\u5e97\\u4e70\\u4e9b\\u5c0f\\u9c7c\\u3002\\u54b1\\u4eec\\u5148\\u7ed9\\u4ed6\\u505a\\u4efd\\u70ed\\u4e4e\\u7684\\u70b8\\u9c7c\\uff01\"},{\"speaker\":\"\\u65c5\\u5e97\\u8001\\u677f\",\"text\":\"\\u597d\\uff01\\u9c7c\\u4e70\\u56de\\u6765\\uff0c\\u54b1\\u4eec\\u5c31\\u5728\\u8fd9\\u91cc\\u5f00\\u9505\\u3002\"}]}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1
+    },
+    "59048": {
+      "ID": 59048,
+      "NumID": 59048,
+      "Order": 20,
+      "Description": "237831923",
+      "Condition": "ServeCustomers",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":1,\"guide\":\"Approach\",\"openAfter\":59011,\"skipIf\":59021,\"senderRecruitId\":59006,\"materialId\":77111,\"busy\":true,\"hideProgress\":true,\"actionLabel\":\"\\u524d\\u5f80\"}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1
+    },
+    "59049": {
+      "ID": 59049,
+      "NumID": 59049,
+      "Order": 21,
+      "Description": "588898675",
+      "Condition": "DefendVillage",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":6,\"guide\":\"Approach\",\"openAfter\":59048,\"skipIf\":59021,\"raidGroupId\":10,\"raidBuildingId\":99998,\"raidHealthPercent\":85,\"raidAttackPercent\":32,\"raidMessage\":\"\\u6c34\\u4e95\\u9644\\u8fd1\\u6709\\u52ab\\u532a\\uff01\\u548c\\u52a0\\u4f26\\u4e00\\u8d77\\u5b88\\u4f4f\\u6c34\\u4e95\\uff01\",\"busy\":true,\"actionLabel\":\"\\u524d\\u5f80\"}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 5
+        }
+      ],
+      "AutoReceive": 1
+    },
+    "59050": {
+      "ID": 59050,
+      "NumID": 59050,
+      "Order": 22,
+      "Description": "1335134636",
+      "Condition": "DefendVillage",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":6,\"guide\":\"Approach\",\"raidGroupId\":10,\"raidBuildingId\":99998,\"raidHealthPercent\":245,\"raidAttackPercent\":12,\"raidScalePercent\":112,\"raidMessage\":\"\\u52a0\\u4f26\\uff1a\\u6c34\\u4e95\\u90a3\\u8fb9\\u53c8\\u6765\\u4e86\\u4e00\\u961f\\uff01\\u4ed6\\u4eec\\u76ae\\u539a\\uff0c\\u6211\\u6765\\u9876\\u4f4f\\uff01\",\"busy\":true,\"actionLabel\":\"\\u524d\\u5f80\"}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
           "Num": 8
         }
       ],

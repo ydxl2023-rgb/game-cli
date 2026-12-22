@@ -41,6 +41,9 @@ namespace Oathx.Battle.Render
         /// <summary>Persistent effects authored under the completed model.</summary>
         private GameObject ambient;
 
+        /// <summary>Recipe-driven plume on the completed building.</summary>
+        private ParticleSystem cookingSmoke;
+
         /// <summary>Presentation time remaining; paused with the world.</summary>
         public float remaining { get; private set; }
 
@@ -134,6 +137,20 @@ namespace Oathx.Battle.Render
             {
                 var effects = filter.transform.Find("BuildingEffects");
                 ambient = Object.Instantiate(template.gameObject, effects ? effects : filter.transform, false);
+                var outlet = ambient.transform.Find("InnChimney/CookingSmoke");
+                if (outlet)
+                    cookingSmoke = outlet.GetComponent<ParticleSystem>();
+            }
+        }
+
+        /// <summary>Stop new puffs at completion while existing ones drift away.</summary>
+        public void SetCooking(bool active)
+        {
+            if (cookingSmoke)
+            {
+                var emission = cookingSmoke.emission;
+                if (emission.enabled != active)
+                    emission.enabled = active;
             }
         }
 
@@ -194,6 +211,7 @@ namespace Oathx.Battle.Render
                 Object.Destroy(ambient);
 
             ambient = null;
+            cookingSmoke = null;
             if (effect)
                 Object.Destroy(effect);
 

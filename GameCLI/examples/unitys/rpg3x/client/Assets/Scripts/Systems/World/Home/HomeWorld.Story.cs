@@ -96,6 +96,11 @@ public sealed partial class HomeWorld
         CancelTaskRoute();
         bool wasArmed = objective?.counterWeapon != null;
         objective = taskId == 0 ? null : activity ?? TaskParameters.Read(taskId);
+
+        // Evaluate patrol rules on entry instead of waiting for the next clock hour.
+        if (objective?.idle == true)
+            checkpointHour = -1;
+
         if (wasArmed && objective?.counterWeapon == null)
             ReturnToUnarmed();
 
@@ -174,7 +179,7 @@ public sealed partial class HomeWorld
     /// <param name="steps">Number of completed game steps.</param>
     private void AdvanceStory(int steps)
     {
-        if (defense != null && !presentation.payingClinic)
+        if (defense != null && !presentation.payingClinic && !presentation.trading)
         {
             if (logic.defenseTaskId != storyId)
             {

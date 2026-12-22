@@ -375,21 +375,24 @@ public sealed partial class HomeDisplayWorld
         }
     }
 
-    /// <summary>Send the confirmed dose to the patient, then return the fee to the physician.</summary>
-    internal void PayClinic(int actorId, int facilityId, int medicineId, int currencyId)
+    /// <summary>Send the confirmed purchase to its buyer, then return payment to the seller.</summary>
+    internal void ShowPurchase(int actorId, int facilityId, int itemId, int currencyId, bool clinicFee = false)
     {
-        if (!TryGetView(actorId, out var patient) || !facilityNpcs.TryGetValue(facilityId, out var doctor))
+        if (!TryGetView(actorId, out var buyer) || !facilityNpcs.TryGetValue(facilityId, out var merchant))
             return;
 
-        var seller = doctor.transform;
-        if (pickupHud.Delivery(medicineId) == null)
+        var seller = merchant.transform;
+        if (pickupHud.Delivery(itemId) == null)
         {
-            FlyItem(patient.position + Vector3.up, seller.position + Vector3.up, false, currencyId, true);
+            FlyItem(buyer.position + Vector3.up, seller.position + Vector3.up, false, currencyId, clinicFee);
+
             return;
         }
 
-        FlyItem(seller.position + Vector3.up, patient.position + Vector3.up, false, medicineId, true);
-        payment.ReturnFee(patient, seller, currencyId);
+        var flight = LaunchItem(seller.position + Vector3.up, buyer.position + Vector3.up, false, itemId);
+        flight.ReturnFee(buyer, seller, currencyId);
+        if (clinicFee)
+            payment = flight;
     }
 
     /// <summary>Pin a balloon to the walking attendant instead of the guest.</summary>
@@ -581,6 +584,7 @@ public sealed partial class HomeDisplayWorld
     private IEnumerator PrepareFacilities(Camera camera, GridMap map)
     {
         npcCamera = camera;
+        combatHud.camera = camera;
         daytimeNpcs = new GameObject("DaytimeNpcs");
         daytimeNpcs.transform.SetParent(root.transform, false);
 
@@ -688,9 +692,7 @@ public sealed partial class HomeDisplayWorld
             appearance.overrideController = Config.Excel.characterConfig[facility.NpcCharacterId].OverrideController;
             appearance.armed = false;
             appearance.dissolve = null;
-            bool nightShift = facility.Function == "Recruit" || facility.Function == "Heal"
-                || facility.Function == "SpiritHealer" || facility.Function == "Cashier";
-            var parent = nightShift ? root.transform : daytimeNpcs.transform;
+            var parent = DirectorSystem.WorksAtNight(facility) ? root.transform : daytimeNpcs.transform;
             yield return ActorShapeFactory.LoadAsync(appearance, parent, shape =>
             {
                 if (state != DisplayWorldState.Loading)

@@ -93,6 +93,9 @@ public sealed class LevelVirtualWorld : PartyVirtualWorld
                 var attack = enemy.GetPropertyValue((int)UnitProperty.Attack)
                     * f64.Ratio(data.enemyAttackPercent, 100)
                     * f64.Ratio(data.level.difficultyPercent + unit.rank * 10, 100);
+                if (unit.rank == 4)
+                    MarkBoss(enemy.actorId);
+
                 enemy.SetPropertyBaseValue((int)UnitProperty.Level, f64.FromInt(data.level.monsterLevel));
                 enemy.SetPropertyBaseValue((int)UnitProperty.MaxHp, hp);
                 enemy.SetPropertyBaseValue((int)UnitProperty.Hp, hp);

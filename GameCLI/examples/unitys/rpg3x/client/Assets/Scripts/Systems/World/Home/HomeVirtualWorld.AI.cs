@@ -130,6 +130,8 @@ public abstract partial class PartyVirtualWorld
                 : Percent(hero, ((PartyVirtualWorldConfigure)configure).heroRevivePercent, UnitProperty.MaxHp);
 
             hero.SetPropertyBaseValue((int)UnitProperty.Hp, hp);
+            hero.SetPropertyBaseValue((int)BattlePower.Rage, f64.Zero);
+            hero.SetPropertyBaseValue((int)BattlePower.Energy, f64.FromInt(100));
             hero.SetPropertyBaseValue((int)UnitProperty.Mp, hero.GetPropertyValue((int)UnitProperty.MaxMp));
 
             EmitCommand(RenderCommand.CreateRevive(id));
@@ -218,6 +220,7 @@ public abstract partial class PartyVirtualWorld
         foreach (var property in candidate.properties)
             defender.AddProperty(property.Key, property.Value);
 
+        InstallPower(defender);
         InstallCombatAI(defender, candidate);
         navigation.SetPassingGroup(defender.actorId, campId);
         monsterControls[defender.actorId].hasEnteredVillage = true;
@@ -642,6 +645,9 @@ public abstract partial class PartyVirtualWorld
         /// <summary>Detached profession and skill configuration.</summary>
         public readonly WorldSpawnCandidate candidate;
 
+        /// <summary>Per-instance boss override for a chapter finale.</summary>
+        public bool boss;
+
         /// <summary>Whether the invader has reached attack range, retained for checkpoint compatibility.</summary>
         public bool hasEnteredVillage;
 
@@ -675,6 +681,7 @@ public abstract partial class PartyVirtualWorld
             world = simulation;
             owner = actor;
             candidate = definition;
+            boss = definition?.boss == true;
         }
 
         /// <summary>Check life and movement control restrictions.</summary>
@@ -895,7 +902,7 @@ public abstract partial class PartyVirtualWorld
                     || skill.remainingCooldown > f64.Zero)
                     continue;
 
-                if (entry.manaRate > f64.Zero && Stat(owner, UnitProperty.Mp) < world.ManaCost(owner, entry))
+                if (!world.CanPay(owner, entry))
                     continue;
 
                 if (objective != null && entry.skillType != 2)
@@ -1136,6 +1143,9 @@ public abstract partial class PartyVirtualWorld
         /// <returns>Whether the skill began successfully.</returns>
         public BehaviorStatus Cast()
         {
+            if (!owner.attackWindowOpen)
+                return BehaviorStatus.Failure;
+
             Stop();
             if (selected.skillId == chargeSkillId && world.InCombat(owner))
                 return BehaviorStatus.Failure;

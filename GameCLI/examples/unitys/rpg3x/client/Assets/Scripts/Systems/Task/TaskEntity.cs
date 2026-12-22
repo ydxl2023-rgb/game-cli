@@ -73,7 +73,8 @@ public sealed class TaskEntity : XEntity
         {
             taskId = task.taskId,
             progress = task.progress,
-            claimed = task.claimed
+            claimed = task.claimed,
+            waitingForNpc = task.waitingForNpc
         };
     }
 }

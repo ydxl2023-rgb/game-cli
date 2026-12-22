@@ -19,6 +19,14 @@ namespace Oathx.Battle
         public SkillExecution currentSkillExecution
         { get; private set; }
 
+        /// <summary>Active reaction with its own cursor, independent of the weapon being equipped.</summary>
+        private SkillTimeline reaction;
+        private int reactionIndex;
+        private f64 reactionTime;
+
+        /// <summary>Shared by manual, autonomous and triggered skill execution.</summary>
+        public bool attackWindowOpen { get; private set; } = true;
+
         /// <summary>Ordered simulation events.</summary>
         public event Action<long, SkillFrameEvent> skillEvent;
 
@@ -177,6 +185,9 @@ namespace Oathx.Battle
             foreach (var skill in GetSkills())
                 skill.remainingCooldown = f64.Max(f64.Zero, skill.remainingCooldown - deltaTime);
 
+            if (reaction != null)
+                AdvanceReaction(deltaTime);
+
             AdvanceSkill(deltaTime);
             currentInput?.Update(deltaTime);
         }
@@ -189,11 +200,12 @@ namespace Oathx.Battle
         public bool StartSkillExecution(ActorSkill skill, f64 speed, out SkillExecution execution)
         {
             execution = null;
-            if (currentSkillExecution != null || speed <= f64.Zero || skill.timeline == null
+            if (!attackWindowOpen || currentSkillExecution != null || speed <= f64.Zero || skill.timeline == null
                 || !skill.isEnabled || skill.isPassive || skill.remainingCooldown > f64.Zero
                 || !TryGetSkill(skill.skillId, out var owned) || !ReferenceEquals(owned, skill))
                 return false;
 
+            reaction = null;
             execution = new SkillExecution
             {
                 executionId = ++executionSequence,
@@ -221,6 +233,7 @@ namespace Oathx.Battle
                 return false;
 
             currentSkillExecution = null;
+            ReturnToLocomotion();
             skillEnded?.Invoke(execution.executionId, true);
 
             return true;
@@ -500,6 +513,49 @@ namespace Oathx.Battle
             }
         }
 
+        /// <summary>Do not restart an active reaction on every contact in a crowd.</summary>
+        public bool PlayHit(SkillTimeline timeline)
+        {
+            if (reaction != null || timeline == null)
+                return false;
+
+            InterruptSkillExecution();
+            reaction = timeline;
+            reactionTime = f64.Zero;
+            reactionIndex = 0;
+            AdvanceReaction(f64.Zero);
+
+            return true;
+        }
+
+        /// <summary>Idle and Fight always accept attacks, even if a clip omitted its last marker.</summary>
+        public void ReturnToLocomotion()
+        {
+            reaction = null;
+            AttackWindow(true);
+        }
+
+        /// <summary>Apply the boolean parameter from an authored motion event.</summary>
+        private void AttackWindow(bool open)
+        {
+            attackWindowOpen = open;
+        }
+
+        /// <summary>Process every marker crossed by a simulation step, including frame zero.</summary>
+        private void AdvanceReaction(f64 deltaTime)
+        {
+            reactionTime += deltaTime;
+            while (reactionIndex < reaction.events.Count && reaction.events[reactionIndex].time <= reactionTime)
+            {
+                var entry = reaction.events[reactionIndex++];
+                if (entry.kind == SkillEventKind.AttackWindow)
+                    AttackWindow(entry.open);
+            }
+
+            if (reactionTime >= reaction.duration)
+                ReturnToLocomotion();
+        }
+
         /// <summary>Dispatch all crossed events once and finish at the authored duration.</summary>
         /// <param name="deltaTime">Fixed simulation delta.</param>
         private void AdvanceSkill(f64 deltaTime)
@@ -514,7 +570,10 @@ namespace Oathx.Battle
                 && execution.timeline.events[execution.nextIndex].time <= execution.elapsed)
             {
                 var entry = execution.timeline.events[execution.nextIndex++];
-                skillEvent?.Invoke(execution.executionId, entry);
+                if (entry.kind == SkillEventKind.AttackWindow)
+                    AttackWindow(entry.open);
+                else
+                    skillEvent?.Invoke(execution.executionId, entry);
             }
 
             if (ReferenceEquals(currentSkillExecution, execution) && execution.elapsed >= execution.timeline.duration)
@@ -527,6 +586,7 @@ namespace Oathx.Battle
                 }
 
                 currentSkillExecution = null;
+                ReturnToLocomotion();
                 skillEnded?.Invoke(execution.executionId, false);
             }
         }

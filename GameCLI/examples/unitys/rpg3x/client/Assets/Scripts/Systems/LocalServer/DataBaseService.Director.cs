@@ -14,14 +14,14 @@ public sealed partial class DataBaseService
     /// <returns>Changed task snapshot or null for an unchanged schedule.</returns>
     private List<TaskData> DispatchTasks(ISqlSession session, HomeWorldCheckpoint world)
     {
+        bool changed = statistics.SetShift(world.elapsedRaw);
         var tasks = ReadTasks(session).ToDictionary(task => task.taskId);
         statistics.Update(session, world, hearth, tasks);
 
         var issued = session.Query("SELECT rule_id FROM task_dispatch").Select(row => Int(row, "rule_id")).ToHashSet();
-        bool changed = false;
         bool dispatched = false;
 
-        foreach (var rule in Config.Excel.taskDirectorConfig.Values)
+        foreach (var rule in Config.Excel.taskDirectorConfig.Values.OrderBy(value => value.Mode == "Patrol"))
         {
             if (!DirectorSystem.IsOpen(TaskParameters.Definition(rule.TaskId), tasks))
                 continue;

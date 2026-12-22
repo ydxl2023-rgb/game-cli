@@ -34,6 +34,19 @@ internal sealed class DirectorStatistics
     private readonly HashSet<int> revivals = new HashSet<int>();
     private readonly Dictionary<int, TaskParameters> rules = new Dictionary<int, TaskParameters>();
 
+    /// <summary>Follow the same calendar phase as the displayed village.</summary>
+    public bool night { get; private set; }
+
+    /// <summary>Refresh the task bar at dawn or nightfall even without a new dispatch.</summary>
+    public bool SetShift(long elapsedRaw)
+    {
+        bool next = new WorldClock(calendar, f64.FromRaw(elapsedRaw)).time.phase == WorldDayPhase.Night;
+        bool changed = next != night;
+        night = next;
+
+        return changed;
+    }
+
     /// <summary>Absolute village time used for cooldowns.</summary>
     public long minute { get; private set; }
 
@@ -123,6 +136,8 @@ internal sealed class DirectorStatistics
         if (current != null && !rules.ContainsKey(current.taskId))
             rules.Add(current.taskId, TaskParameters.Read(current.taskId));
 
+        context.Set("waitingForNpc", new ExpressionValue(night && current == null
+            && tasks.Values.Any(task => task.waitingForNpc)));
         context.Set("idle", new ExpressionValue(current == null || rules[current.taskId].idle));
         context.Set("busy", new ExpressionValue(current != null && rules[current.taskId].busy));
         stock.Clear();

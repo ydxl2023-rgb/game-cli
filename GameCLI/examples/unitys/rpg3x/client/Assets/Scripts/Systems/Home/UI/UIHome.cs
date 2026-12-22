@@ -10,6 +10,16 @@ using UnityEngine.UI;
 [Config("Assets/Data/Widgets/Home/UIHome.prefab", WidgetLayer.center, cacheWidget: false)]
 public sealed class UIHome : UIWidget<VMHome>
 {
+    /// <summary>Original overhead layouts for the active world.</summary>
+    [SerializeField]
+    internal RectTransform heroPlate;
+
+    [SerializeField]
+    internal RectTransform monsterPlate;
+
+    [SerializeField]
+    internal RectTransform bossPlate;
+
     /// <summary>Modal conversation owned by the current Home view.</summary>
     private GameObject dialogue;
 

@@ -79,12 +79,15 @@ public sealed partial class HomeDisplayWorld
         /// <summary>Track the moving chief.</summary>
         private bool follow;
 
-        /// <summary>Clinic handoff endpoints and optional second leg on this pooled flight.</summary>
+        /// <summary>Purchase handoff endpoints and optional second leg on this pooled flight.</summary>
         private Transform recipient;
         private Transform seller;
         private int fee;
 
         private readonly UIHome hud;
+
+        /// <summary>Both the item and return fee track a moving recipient.</summary>
+        public bool trading => recipient != null;
 
         /// <summary>Whether the arc is running.</summary>
         public bool active
@@ -104,10 +107,10 @@ public sealed partial class HomeDisplayWorld
         }
 
         /// <summary>Track a moving customer and reverse the arc once the goods arrive.</summary>
-        public void ReturnFee(Transform customer, Transform physician, int currencyId)
+        public void ReturnFee(Transform customer, Transform merchant, int currencyId)
         {
             recipient = customer;
-            seller = physician;
+            seller = merchant;
             fee = currencyId;
         }
 
@@ -221,6 +224,9 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Active fee animation, shared with the recruitment prompt.</summary>
     private ItemFlight payment;
 
+    /// <summary>Wait for the last coin before starting a story raid.</summary>
+    internal bool trading => flights.Exists(item => item.trading);
+
     /// <summary>Reusable pooled arcs.</summary>
     private readonly List<ItemFlight> flights = new List<ItemFlight>();
 
@@ -231,16 +237,16 @@ public sealed partial class HomeDisplayWorld
     private Transform[] planks;
 
     /// <summary>Nonblocking task pickup attached to the village.</summary>
-    private GameObject pickup;
+    private readonly List<GameObject> pickups = new List<GameObject>();
 
     /// <summary>Share the bent-knee hand motion without the medical wrap.</summary>
     private BandagePose gathering;
 
     /// <summary>Sample the gathering pose on the activity clock.</summary>
-    internal void Gather(float elapsed, float duration)
+    internal void Gather(float elapsed, float duration, Vector3 point)
     {
-        if (gathering == null && pickup && TryGetView(actorId, out var chief))
-            gathering = new BandagePose(chief, pickup.transform.position, false);
+        if (gathering == null && TryGetView(actorId, out var chief))
+            gathering = new BandagePose(chief, point, false);
 
         gathering?.Sample(elapsed, duration);
     }
@@ -398,8 +404,11 @@ public sealed partial class HomeDisplayWorld
     internal bool TryPickResource(Ray ray, out Vector3 destination)
     {
         destination = Vector3.zero;
-        if (pickup && pickup.activeSelf)
+        foreach (var pickup in pickups)
         {
+            if (!pickup.activeSelf)
+                continue;
+
             var center = pickup.transform.position + Vector3.up * 0.8f;
             if (new Bounds(center, Vector3.one * 1.7f).IntersectRay(ray))
             {
@@ -468,6 +477,14 @@ public sealed partial class HomeDisplayWorld
         if (resource != 0 && pickupHud.Delivery(resource) == null)
             return;
 
+        var flight = LaunchItem(start, end, follow, resource);
+        if (clinicFee)
+            payment = flight;
+    }
+
+    /// <summary>Reserve an independent arc for each customer.</summary>
+    private ItemFlight LaunchItem(Vector3 start, Vector3 end, bool follow, int resource)
+    {
         var flight = flights.Find(item => !item.active);
         if (flight == null)
         {
@@ -478,11 +495,10 @@ public sealed partial class HomeDisplayWorld
         if (!follow && resource == Config.Excel.RESOURCE_WOOD && end == fireCenter)
             fuelDelay = flightTime;
 
-        if (clinicFee)
-            payment = flight;
-
         flight.Launch(start, end, follow, resource);
         flight.Update(0f, end, npcCamera);
+
+        return flight;
     }
 
     /// <summary>Present the current pickup using the resource granted on collection.</summary>
@@ -490,26 +506,33 @@ public sealed partial class HomeDisplayWorld
     /// <param name="task">Configured activity, or null outside an interaction.</param>
     internal void ShowPickup(int taskId, TaskParameters task)
     {
-        if (task == null || task.pickupRadius <= 0)
+        int count = task?.pickupRadius > 0 ? task.pickupPoints.Length : 0;
+        if (count > 0)
         {
-            if (pickup)
-                pickup.SetActive(false);
+            int resource = Config.Excel.taskConfig[taskId].Rewards[0].Id;
+            if (pickupResource != resource)
+            {
+                foreach (var pickup in pickups)
+                    Object.Destroy(pickup);
 
-            return;
+                pickups.Clear();
+                pickupResource = resource;
+            }
+
+            while (pickups.Count < count)
+                pickups.Add(Object.Instantiate(pickupHud.Delivery(resource).prefab, root.transform, false));
         }
 
-        int resource = Config.Excel.taskConfig[taskId].Rewards[0].Id;
-        if (!pickup || pickupResource != resource)
+        for (int i = 0; i < pickups.Count; i++)
         {
-            if (pickup)
-                Object.Destroy(pickup);
+            if (i < count)
+            {
+                var site = task.pickupPoints[i];
+                pickups[i].transform.position = new Vector3(site.x, 0.035f, site.z);
+            }
 
-            pickupResource = resource;
-            pickup = Object.Instantiate(pickupHud.Delivery(resource).prefab, root.transform, false);
+            pickups[i].SetActive(i < count);
         }
-
-        pickup.transform.position = new Vector3(task.pickupX, 0.035f, task.pickupZ);
-        pickup.SetActive(true);
     }
 
     /// <summary>Project the action after camera motion.</summary>
@@ -575,6 +598,7 @@ public sealed partial class HomeDisplayWorld
             item.Release();
 
         flights.Clear();
+        pickups.Clear();
         payment = null;
         if (chopButton)
             Object.Destroy(chopButton.gameObject);

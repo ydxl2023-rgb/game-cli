@@ -98,6 +98,10 @@ for i, p in params.items():
     for key in ('senderRecruitId','helperRecruitId','deathTaskId','completionTaskId','paymentTaskId','earlyMailId'):
         if p.get(key):
             check(p[key] in active, f'{i}: unresolved {key}')
+    if task['Condition'] == 'ServeCustomers' and p.get('senderRecruitId'):
+        menu = params.get(bindings.get('HeroMeals'), {})
+        for key in ('facilityId', 'materialId'):
+            check(p.get(key) and p[key] == menu.get(key), f'{i}: invited sale must match HeroMeals {key}')
     if task['Condition'] == 'CollectMail':
         check(p.get('letterId', 0) > 0, f'{i}: invalid letter')
     if p.get('guide') == 'Mailbox':

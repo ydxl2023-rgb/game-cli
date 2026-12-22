@@ -6538,7 +6538,7 @@ namespace Config
         public const int LGTaskDescription2030 = 505057981;
         /// <summary>
         /// LG-TaskConfig-Task-62001-Description-21-3-0
-        /// 修复旅店，为出征做准备
+        /// 修复旅店，重新开张
         /// </summary>
         public const int LGTaskDescription2130 = 2026846462;
         /// <summary>
@@ -6623,7 +6623,7 @@ namespace Config
         public const int LGTaskDescription3730 = 991187061;
         /// <summary>
         /// LG-TaskConfig-Task-59011-Description-38-3-0
-        /// 在旅店制作炸鱼
+        /// 回旅店制作第一锅炸鱼
         /// </summary>
         public const int LGTaskDescription3830 = 686205585;
         /// <summary>
@@ -7136,6 +7136,26 @@ namespace Config
         /// 回旅店制作八份炸鱼
         /// </summary>
         public const int LGTaskDescription14030 = 2144041636;
+        /// <summary>
+        /// LG-TaskConfig-Task-59047-Description-141-3-0
+        /// 听听旅店老板的请求
+        /// </summary>
+        public const int LGTaskDescription14130 = 1235465943;
+        /// <summary>
+        /// LG-TaskConfig-Task-59048-Description-142-3-0
+        /// 等加伦来旅店购买炸鱼
+        /// </summary>
+        public const int LGTaskDescription14230 = 237831923;
+        /// <summary>
+        /// LG-TaskConfig-Task-59049-Description-143-3-0
+        /// 和加伦击退水井边的劫匪
+        /// </summary>
+        public const int LGTaskDescription14330 = 588898675;
+        /// <summary>
+        /// LG-TaskConfig-Task-59050-Description-144-3-0
+        /// 巡视村庄，击退水井旁的援军
+        /// </summary>
+        public const int LGTaskDescription14430 = 1335134636;
         /// <summary>
         /// config data table
         /// </summary>

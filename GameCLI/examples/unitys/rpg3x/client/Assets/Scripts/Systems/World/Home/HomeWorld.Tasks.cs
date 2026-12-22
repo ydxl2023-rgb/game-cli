@@ -295,7 +295,7 @@ public sealed partial class HomeWorld
 
             if (activity.pickupRadius > 0)
             {
-                var point = new Vector3(activity.pickupX, 0.75f, activity.pickupZ);
+                var point = gatheringPoint + Vector3.up * 0.75f;
                 presentation.FlyItem(point, chiefGround, true, Config.Excel.taskConfig[storyId].Rewards[0].Id);
             }
 
@@ -330,8 +330,17 @@ public sealed partial class HomeWorld
         var condition = task == null ? null : Config.Excel.taskConfig[task.taskId].Condition;
         activity = task != null && (TaskParameters.Definition(task.taskId).activity || condition == "Expedition")
             ? TaskParameters.Read(task.taskId) : null;
+        if (activity?.pickupRadius > 0)
+            activity.PreparePickups(XEntityManager.GetSingleton().QueryEntity<LoginEntity>().tmcreate, task.taskId);
+
         RefreshDefenders(joinedTask);
         RefreshStory(master, task?.taskId ?? 0, condition);
+
+        bool serving = condition == "ServeCustomers" && objective.facilityId == mealOffer.facilityId
+            && objective.materialId == mealOffer.materialId && objective.senderRecruitId > 0;
+        bool open = mealOffer.openAfter == 0 || master.tasks.GetStatus(mealOffer.openAfter) == TaskStatus.Claimed;
+        logic.SetDiningService(open && !serving, serving ? objective.senderRecruitId : 0);
+
         DispatchEarlyLetter(task);
         farmMinute = -1;
 
@@ -483,6 +492,9 @@ public sealed partial class HomeWorld
         return true;
     }
 
+    /// <summary>Keep the same flower for the pose and reward flight.</summary>
+    private Vector3 gatheringPoint;
+
     /// <summary>Ground resources use their own position, independent of the associated facility.</summary>
     private bool NearPickup()
     {
@@ -492,8 +504,9 @@ public sealed partial class HomeWorld
     /// <summary>Compare an actor or click position against the configured pickup circle.</summary>
     private bool InPickupRange(float x, float z)
     {
-        float dx = x - activity.pickupX;
-        float dz = z - activity.pickupZ;
+        var point = activity.NearestPickup(x, z);
+        float dx = x - point.x;
+        float dz = z - point.z;
 
         return dx * dx + dz * dz <= activity.pickupRadius * activity.pickupRadius;
     }
@@ -519,7 +532,7 @@ public sealed partial class HomeWorld
         var previous = workTime;
         workTime += logic.deltaTime * f64.FromInt(steps);
         if (gathering)
-            presentation.Gather(workTime.Float, activity.duration);
+            presentation.Gather(workTime.Float, activity.duration, gatheringPoint);
 
         if (previous < clear && workTime >= clear)
             presentation.ShowRescue(activity.rescueTaskId, true, false);
@@ -578,6 +591,8 @@ public sealed partial class HomeWorld
             && !keyboardMoving && joystick?.pressed != true && logic.actor.currentSkillExecution == null
             && logic.actor.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero && NearPickup())
         {
+            var picked = activity.NearestPickup(logic.position.X.Float, logic.position.Z.Float);
+            gatheringPoint = new Vector3(picked.x, 0f, picked.z);
             StopMove();
             activeTaskId = storyId;
             workTime = f64.Zero;
@@ -720,7 +735,8 @@ public sealed partial class HomeWorld
                 return true;
 
             case "Pickup":
-                point = new Vector3(objective.pickupX, 0f, objective.pickupZ);
+                var pickup = activity.NearestPickup(logic.position.X.Float, logic.position.Z.Float);
+                point = new Vector3(pickup.x, 0f, pickup.z);
                 radius = objective.pickupRadius;
                 return true;
 

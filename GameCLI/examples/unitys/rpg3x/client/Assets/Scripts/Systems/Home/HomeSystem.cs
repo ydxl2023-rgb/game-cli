@@ -325,7 +325,8 @@ public sealed partial class HomeSystem : RuntimeSystem
     {
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         var task = master.tasks.GetCurrentTask();
-        if (task == null || Config.Excel.taskConfig[task.taskId].Condition == "ServeCustomers")
+        if (task == null || Config.Excel.taskConfig[task.taskId].Condition == "ServeCustomers"
+            && TaskParameters.Definition(task.taskId).senderRecruitId == 0)
             return world.ShowTownReport(master);
 
         XPluginUtility.FireEvent(new TaskActionRequested());

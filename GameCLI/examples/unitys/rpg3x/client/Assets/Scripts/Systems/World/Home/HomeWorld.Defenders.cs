@@ -29,8 +29,8 @@ public sealed partial class HomeWorld
         public TaskParameters patrol;
     }
 
-    /// <summary>Configured message for a successful meal.</summary>
-    private string mealSpeech;
+    /// <summary>Configured counter, item and payment for a successful meal.</summary>
+    private TaskParameters mealOffer;
 
     private readonly Dictionary<int, int> recruits = new Dictionary<int, int>();
     private readonly Dictionary<int, Civilian> civilians = new Dictionary<int, Civilian>();
@@ -114,7 +114,8 @@ public sealed partial class HomeWorld
         if (!civilians.TryGetValue(heroId, out var person))
             return false;
 
-        presentation.ShowRecoverySpeech(person.actorId, mealSpeech);
+        presentation.ShowPurchase(person.actorId, mealOffer.facilityId, mealOffer.materialId, mealOffer.currencyId);
+        presentation.ShowRecoverySpeech(person.actorId, mealOffer.caption);
 
         return true;
     }
@@ -136,7 +137,7 @@ public sealed partial class HomeWorld
                     continue;
 
                 int id = patient.actorId;
-                runner.Dispatch(() => presentation.PayClinic(id, offer.facilityId, sale.medicine.id, sale.income.id));
+                runner.Dispatch(() => presentation.ShowPurchase(id, offer.facilityId, sale.medicine.id, sale.income.id, true));
             }
         });
 

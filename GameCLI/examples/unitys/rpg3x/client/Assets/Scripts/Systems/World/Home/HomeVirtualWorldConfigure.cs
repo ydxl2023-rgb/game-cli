@@ -137,6 +137,10 @@ public class PartyVirtualWorldConfigure : WorldConfigure
     public f64 speed
     { get; set; }
 
+    /// <summary>Attack window markers from this appearance's Hit override.</summary>
+    public SkillTimeline hitTimeline
+    { get; set; }
+
     /// <summary>Exported animation timelines without Unity resources.</summary>
     public IReadOnlyDictionary<string, SkillTimeline> skillTimelines
     { get; set; } = new Dictionary<string, SkillTimeline>();

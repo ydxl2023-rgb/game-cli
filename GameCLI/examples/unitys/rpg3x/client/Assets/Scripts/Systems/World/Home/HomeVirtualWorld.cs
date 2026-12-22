@@ -315,6 +315,7 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
         RegisterActorFactory(masterActorType, new MasterActorFactory());
         AddActor(masterActorType, actorId, campId);
         InstallBattleEffects(setting);
+        InstallPower(actor);
         damageRandom = new BattleDamageRandom(setting.checkpoint?.damageRandomState ?? (uint)fightId);
         actor.skillStarted += OnSkillStarted;
         actor.skillEvent += OnSkillEvent;
@@ -375,6 +376,7 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
         monsters.Remove(removed.actorId);
         corpseExpiry.Remove(removed.actorId);
         deadActors.Remove(removed.actorId);
+        gauges.Remove(removed.actorId);
         monsterControls.Remove(removed.actorId);
         monsterTargets.Remove(removed.actorId);
         combatUntil.Remove(removed.actorId);
@@ -411,6 +413,7 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
         talentBuffs.Clear();
         talentSpeeds.Clear();
         zones.Clear();
+        gauges.Clear();
         monsterControls.Clear();
         defenders.Clear();
         patrolTrail.Clear();
@@ -505,8 +508,13 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
         UpdateTraining(step);
         HealAtSpring();
         PublishDeath(actor);
-        foreach (int id in monsterControls.Keys)
-            PublishDeath(FindActor(id));
+        PublishVitals(actor, chiefInRange);
+        foreach (var control in monsterControls.Values)
+        {
+            PublishDeath(control.owner);
+            PublishVitals(control.owner, control.isDefender && control.armed, control.boss);
+        }
+
         if (effects.HasStatus(actor, stunStatus) || actor.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
         {
             navigation.StopAgentImmediately(actorId);
@@ -803,6 +811,9 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
     /// <returns>The activation result without consuming cooldown on rejection.</returns>
     public SkillCastResult TryCastSkill(int skillId, bool force = false)
     {
+        if (!actor.attackWindowOpen)
+            return SkillCastResult.Unavailable;
+
         if (skillId == chargeSkillId && InCombat(actor))
             return SkillCastResult.Unavailable;
 
@@ -824,7 +835,7 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
         if (!MeetsSkillCondition(skill, playerWeapon))
             return SkillCastResult.ConditionNotMet;
 
-        if (!force && Stat(actor, UnitProperty.Mp) < ManaCost(actor, GetCombatSkill(actor, skillId)))
+        if (!force && !CanPay(actor, GetCombatSkill(actor, skillId)))
             return SkillCastResult.Unavailable;
 
         if (!skill.isEnabled || (!force && skill.isPassive))
@@ -867,10 +878,13 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
     }
 
     /// <summary>Replace weapon timing at a completed frame boundary.</summary>
+    /// <param name="hit">Reaction events on the new controller.</param>
     /// <param name="timelines">Timing exported from the newly selected weapon controller.</param>
-    public void SetSkillTimelines(IReadOnlyDictionary<string, SkillTimeline> timelines)
+    public void SetSkillTimelines(SkillTimeline hit, IReadOnlyDictionary<string, SkillTimeline> timelines)
     {
-        ((PartyVirtualWorldConfigure)configure).skillTimelines = timelines;
+        var party = (PartyVirtualWorldConfigure)configure;
+        party.hitTimeline = hit;
+        party.skillTimelines = timelines;
         foreach (var skill in actor.GetSkills().Cast<ActorSkill>())
         {
             if (EnvironmentSkill(skill.skillId) == null)
@@ -1215,6 +1229,7 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
             ResolveLastStand(value.actorId);
         }
 
+        value.ReturnToLocomotion();
         OnTalentDeath(value);
         combatUntil.Remove(value.actorId);
         if (navigation.TryGetAgentState(value.actorId, out _))

@@ -18,7 +18,7 @@ public abstract partial class PartyVirtualWorld
     /// <summary>Start or stop a rush, mark contact or show a challenge on the main thread.</summary>
     public event System.Action<int, int, int> guardVisual;
 
-    /// <summary>Per-hero disengagement deadline in simulation ticks.</summary>
+    /// <summary>Per-actor disengagement deadline in simulation ticks.</summary>
     private readonly Dictionary<int, long> combatUntil = new Dictionary<int, long>();
 
     /// <summary>One locked destination per charging actor.</summary>
@@ -30,14 +30,20 @@ public abstract partial class PartyVirtualWorld
     /// <returns>Whether this hero is engaged.</returns>
     private bool InCombat(IActor hero)
     {
-        return combatUntil.TryGetValue(hero.actorId, out var until) && currentTick < until;
+        return hero is MasterActor && HasCombatContact(hero);
+    }
+
+    /// <summary>Both sides keep their plates through the normal disengagement interval.</summary>
+    private bool HasCombatContact(IActor unit)
+    {
+        return combatUntil.TryGetValue(unit.actorId, out var until) && currentTick < until;
     }
 
     /// <summary>Keep the encounter active across recovery, pursuit and target changes.</summary>
-    /// <param name="hero">Party member entering combat.</param>
+    /// <param name="hero">Combatant entering combat.</param>
     private void Engage(IActor hero)
     {
-        if (hero is MasterActor)
+        if (hero is not BuildingActor)
             combatUntil[hero.actorId] = currentTick + f64.CeilToInt(f64.FromInt(4) / deltaTime);
     }
 
@@ -47,6 +53,9 @@ public abstract partial class PartyVirtualWorld
     /// <returns>Whether the skill started.</returns>
     private bool StartCombatSkill(IActor caster, ActorSkill skill)
     {
+        if (!caster.attackWindowOpen)
+            return false;
+
         var commands = GetCombatSkill(caster, skill.skillId).effects.momentarys;
         if (commands.Count == 0 || commands[0].kind != BattleEffectKind.Path)
             return caster.TryStartSkill(skill.skillId, f64.One, out _);
@@ -196,7 +205,7 @@ public abstract partial class PartyVirtualWorld
     /// <returns>Whether the taunt was spent.</returns>
     private bool Challenge(IActor guard, IActor enemy)
     {
-        if (!guard.TryGetSkill(tauntId, out var owned) || !(owned is ActorSkill skill)
+        if (!guard.attackWindowOpen || !guard.TryGetSkill(tauntId, out var owned) || !(owned is ActorSkill skill)
             || !skill.isEnabled || !skill.autoCast || skill.remainingCooldown > f64.Zero
             || effects.HasStatus(guard, silenceStatus) || !monsters.ContainsKey(enemy.actorId)
             || !navigation.TryGetAgentState(guard.actorId, out var guardState)

@@ -1060,6 +1060,10 @@ public sealed class TaskData
     /// <summary>Whether the reward transaction completed.</summary>
     public bool claimed
     { get; set; }
+
+    /// <summary>Server-sampled availability. Progress survives the shift change.</summary>
+    public bool waitingForNpc
+    { get; set; }
 }
 
 /// <summary>Scripted interaction completion request.</summary>
@@ -1198,6 +1202,9 @@ public sealed class SaveWorldResponse
 {
     /// <summary>Food remaining after settling new arrivals.</summary>
     public TaskResource food { get; set; }
+
+    /// <summary>Village balance after the confirmed meal payments.</summary>
+    public TaskResource mealIncome { get; set; }
 
     /// <summary>Only heroes who received a serving from available stock.</summary>
     public List<int> diners { get; set; }

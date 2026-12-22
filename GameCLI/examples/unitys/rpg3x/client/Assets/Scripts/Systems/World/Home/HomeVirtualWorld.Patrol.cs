@@ -7,6 +7,19 @@ using Oathx.Behavior;
 /// <summary>Village duty for recruited heroes.</summary>
 public abstract partial class PartyVirtualWorld
 {
+    /// <summary>Only an invited hero may visit before regular service opens.</summary>
+    private bool diningOpen;
+
+    /// <summary>Actor assigned to the current customer objective.</summary>
+    private int invitedDiner;
+
+    /// <summary>Apply the active service objective at a completed frame boundary.</summary>
+    internal void SetDiningService(bool open, int recruitId)
+    {
+        diningOpen = open;
+        recruitedActors.TryGetValue(recruitId, out invitedDiner);
+    }
+
     /// <summary>Latest active meal slot. Level worlds have no village schedule.</summary>
     private long mealTime;
 
@@ -632,7 +645,10 @@ public abstract partial class PartyVirtualWorld
         {
             var setting = (PartyVirtualWorldConfigure)world.configure;
             var post = setting.diningPost;
-            if (world.mealTime <= lastMeal || !world.IsFacilityUnlocked(post.facilityId)
+            bool invited = world.invitedDiner == owner.actorId;
+            bool scheduled = world.diningOpen && world.mealTime > lastMeal
+                && (lastMeal < 0 || world.mealTime - lastMeal >= setting.mealWindow);
+            if ((!invited && !scheduled) || !world.IsFacilityUnlocked(post.facilityId)
                 || world.deadActors.Contains(post.buildingId))
             {
                 if (goingToMeal)
@@ -652,7 +668,14 @@ public abstract partial class PartyVirtualWorld
                 entryTarget = null;
                 entryRetry = f64.Zero;
                 goingToMeal = false;
-                lastMeal = world.mealTime;
+                if (invited)
+                {
+                    world.invitedDiner = 0;
+                    lastMeal = world.clock.time.totalMinutes;
+                }
+                else
+                    lastMeal = world.mealTime;
+
                 diningUntil = world.currentTick + setting.mealTicks;
                 world.eventRevision++;
 

@@ -4,6 +4,12 @@ using System.Linq;
 /// <summary>Resolve the same foreground objective on the server and in the task bar.</summary>
 public static class DirectorSystem
 {
+    /// <summary>Attendance is shared by scene visibility and task dispatch.</summary>
+    public static bool WorksAtNight(Config.Facility facility)
+    {
+        return facility.Function is "Recruit" or "Heal" or "Explore" or "SpiritHealer" or "Cashier";
+    }
+
     /// <summary>Apply the same prerequisite to new dispatches and previously issued tasks.</summary>
     public static bool IsOpen(TaskParameters rule, IReadOnlyDictionary<int, TaskData> tasks)
     {
@@ -20,15 +26,26 @@ public static class DirectorSystem
 
         foreach (var chapter in Config.Excel.taskChapterConfig.Values.OrderBy(value => value.ID))
         {
+            bool waiting = false;
             foreach (int id in chapter.TaskIDs)
             {
-                if (!tasks.TryGetValue(id, out var task) || task.claimed)
+                if (!tasks.TryGetValue(id, out var task) || (task.claimed && !waiting))
                     continue;
 
                 if (!IsOpen(TaskParameters.Definition(id), tasks))
                     continue;
 
+                // An independent dispatch starts a new chain, even if its first step is already done.
                 var rule = Config.Excel.taskDirectorConfig.Values.FirstOrDefault(value => value.TaskId == id);
+                if (rule != null)
+                    waiting = false;
+
+                if (task.waitingForNpc)
+                    waiting = true;
+
+                if (waiting || task.claimed)
+                    continue;
+
                 int score = 0;
                 if (rule != null)
                     score = rule.Interrupt == 0 ? -1 : rule.Priority;

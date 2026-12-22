@@ -97,9 +97,25 @@ public sealed partial class HomeWorld
         return true;
     }
 
+    /// <summary>Match the meal configured for visiting heroes.</summary>
+    private bool IsMealRecipe(int taskId)
+    {
+        if (taskId == 0)
+            return false;
+
+        var recipe = Config.Excel.taskConfig[taskId];
+
+        return recipe.Condition == "ProduceItem" && recipe.Rewards[0].Id == mealOffer.materialId;
+    }
+
     /// <summary>Close on departure and update only changed counters.</summary>
     private void UpdateProduction()
     {
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        int kitchen = mealOffer.facilityId;
+        bool cooking = activeTaskId != 0 && activity.facilityId == kitchen && IsMealRecipe(activeTaskId);
+        presentation.SetCooking(kitchen, cooking || IsMealRecipe(master.GetProductionRecipe(kitchen)));
+
         if (productionSite == 0)
             return;
 
@@ -112,7 +128,6 @@ public sealed partial class HomeWorld
             return;
         }
 
-        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         int seconds = master.GetProductionSeconds(productionSite);
         if (productionRevision == master.revision && productionSeconds == seconds)
             return;

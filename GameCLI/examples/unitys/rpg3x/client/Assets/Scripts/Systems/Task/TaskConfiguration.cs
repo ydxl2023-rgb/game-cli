@@ -22,6 +22,10 @@ public sealed class TaskParameters
     /// <summary>Interactions and HUD strings authored for this objective.</summary>
     public bool facilityAction { get; set; }
     public bool activity { get; set; }
+
+    /// <summary>Pause this step while the facility attendant is off duty.</summary>
+    public bool requiresNpc { get; set; }
+
     public string workerRole { get; set; }
     public string waterHint { get; set; }
     public string wetHint { get; set; }
@@ -146,6 +150,9 @@ public sealed class TaskParameters
     public int[] mealMinutes { get; set; }
     public int mealWindow { get; set; }
 
+    /// <summary>Currency paid to the village for each served portion.</summary>
+    public int mealFee { get; set; }
+
     /// <summary>Dining time in seconds and distance from the attendant.</summary>
     public int mealSeconds { get; set; }
     public float mealRadius { get; set; }
@@ -206,6 +213,51 @@ public sealed class TaskParameters
     /// <summary>Ground pickup Z coordinate.</summary>
     public float pickupZ
     { get; set; }
+
+    /// <summary>Candidate ground positions, sampled once per save and objective.</summary>
+    public CampfireRules.Point[] pickupPoints { get; set; }
+
+    /// <summary>Number of simultaneous alternatives for one collection.</summary>
+    public int pickupCount { get; set; }
+
+    /// <summary>Resolve a detached task copy identically on the client and local server.</summary>
+    public void PreparePickups(long created, int taskId)
+    {
+        if (pickupPoints == null || pickupPoints.Length == 0)
+            pickupPoints = new[] { new CampfireRules.Point { x = pickupX, z = pickupZ } };
+
+        if (pickupCount > 0 && pickupCount < pickupPoints.Length)
+        {
+            var random = new System.Random(unchecked((int)created ^ taskId));
+            for (int i = 0; i < pickupCount; i++)
+            {
+                int index = random.Next(i, pickupPoints.Length);
+                (pickupPoints[i], pickupPoints[index]) = (pickupPoints[index], pickupPoints[i]);
+            }
+
+            pickupPoints = pickupPoints.Take(pickupCount).ToArray();
+        }
+    }
+
+    /// <summary>Find the closest spawned item without allocating during movement.</summary>
+    public CampfireRules.Point NearestPickup(float x, float z)
+    {
+        var nearest = pickupPoints[0];
+        float best = float.MaxValue;
+        foreach (var point in pickupPoints)
+        {
+            float dx = x - point.x;
+            float dz = z - point.z;
+            float distance = dx * dx + dz * dz;
+            if (distance < best)
+            {
+                best = distance;
+                nearest = point;
+            }
+        }
+
+        return nearest;
+    }
 
     /// <summary>Distance required to collect the ground item.</summary>
     public float pickupRadius

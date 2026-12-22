@@ -101,6 +101,9 @@ namespace Oathx.Battle.Render
         /// </summary>
         public event Action closed;
 
+        /// <summary>Presentation overlays belong to one simulation.</summary>
+        internal readonly CombatHud combatHud = new CombatHud();
+
         /// <summary>
         /// Loading failure.
         /// </summary>
@@ -213,8 +216,23 @@ namespace Oathx.Battle.Render
                     continue;
                 }
 
+                if (cmd.op == RenderOp.Vitals)
+                {
+                    combatHud.Apply(cmd.actorId, cmd.readout);
+                    continue;
+                }
+
+                if (cmd.op == RenderOp.CombatText)
+                {
+                    if (TryGetView(cmd.actorId, out var recipient))
+                        combatHud.Show(cmd.actorId, recipient, cmd.readout);
+
+                    continue;
+                }
+
                 if (cmd.op == RenderOp.Despawn)
                 {
+                    combatHud.Remove(cmd.actorId);
                     battlePresentation?.RemoveActor(cmd.actorId);
                     ReleaseShape(shapes[cmd.actorId]);
                     shapes.Remove(cmd.actorId);
@@ -250,6 +268,8 @@ namespace Oathx.Battle.Render
                     else
                         shape.Play(cmd.animationName);
                 }
+                else if (cmd.op == RenderOp.Reaction)
+                    shape.PlayReaction(cmd.speed.Float);
                 else if (cmd.op == RenderOp.Hit)
                     shapes[cmd.sourceActorId].PlayHit(shape, cmd.executionId, cmd.frameEvent);
                 else if (cmd.op == RenderOp.SkillEvent)
@@ -275,6 +295,7 @@ namespace Oathx.Battle.Render
                 foreach (var shape in shapes.Values)
                     shape.Update(deltaTime, interpolation);
                 battlePresentation?.Update(deltaTime);
+                combatHud.Update(this, deltaTime);
             }
         }
 
@@ -307,6 +328,7 @@ namespace Oathx.Battle.Render
             {
                 SetState(DisplayWorldState.Unloading);
 
+                combatHud.Dispose();
                 battlePresentation?.Dispose();
                 battlePresentation = null;
                 foreach (var shape in shapes.Values)
