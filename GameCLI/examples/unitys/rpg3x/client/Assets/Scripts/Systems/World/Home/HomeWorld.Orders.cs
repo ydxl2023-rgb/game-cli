@@ -50,32 +50,36 @@ public sealed partial class HomeWorld
         if (previous?.serial == order.serial && previous.stage == order.stage)
             return;
 
+        bool resume = previous?.serial != order.serial;
         buyerPath = null;
         buyerPause = f64.Zero;
-        bool resume = previous?.serial != order.serial;
         if (resume)
         {
+            presentation.SelectBuyer(order.letter);
             var start = presentation.BuyerStart(order);
             buyerPoint = F64Vector3D.FromFloat(start.x, 0f, start.z);
         }
 
         presentation.ChangeOrder(order, resume);
-        if (!resume)
+        if (!resume && order.stage != CustomerStage.Waiting)
             buyerPause = ToFixed(order.stage == CustomerStage.Stocked ? 1.3f : 0.85f);
     }
 
     /// <summary>Advance after the simulation batch when the map is safe to query.</summary>
     private void AdvanceCustomer(f64 elapsed)
     {
-        if (visit == null || visit.stage == CustomerStage.Away || visit.stage == CustomerStage.Waiting)
+        if (visit == null || visit.stage == CustomerStage.Away)
+            return;
+
+        var goal = presentation.BuyerGoal(visit);
+        var destination = F64Vector3D.FromFloat(goal.x, 0f, goal.z);
+        if (visit.stage == CustomerStage.Waiting && buyerPoint == destination)
             return;
 
         buyerPause -= elapsed;
         if (buyerPause > f64.Zero)
             return;
 
-        var goal = presentation.BuyerGoal(visit);
-        var destination = F64Vector3D.FromFloat(goal.x, 0f, goal.z);
         if (buyerPath == null)
         {
             buyerStep = 0;
@@ -88,7 +92,7 @@ public sealed partial class HomeWorld
             }
         }
 
-        var speed = presentation.tradeRoute.walkSpeed;
+        var speed = presentation.BuyerSpeed;
         var budget = elapsed * ToFixed(speed);
         while (buyerPath != null && buyerStep <= buyerPath.points.Count)
         {
@@ -107,7 +111,11 @@ public sealed partial class HomeWorld
             buyerStep++;
         }
 
+        buyerPoint = destination;
         presentation.MoveBuyer(goal, 0f);
+        if (visit.stage == CustomerStage.Waiting)
+            return;
+
         buyerPause = f64.FromInt(2);
         customerAction(visit.stage switch
         {

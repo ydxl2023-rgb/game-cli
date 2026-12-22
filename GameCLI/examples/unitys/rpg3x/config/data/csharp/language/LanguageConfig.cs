@@ -253,7 +253,7 @@ namespace Config
         public const int LGCommonTextContext4620 = 1208748414;
         /// <summary>
         /// LG-CommonTextConfig-CommonText-70103-Context-47-2-0
-        /// 切换法杖后释放冰雨灭火
+        /// 去水井打水，扑灭大火
         /// </summary>
         public const int LGCommonTextContext4720 = 1493271244;
         /// <summary>
@@ -1832,6 +1832,11 @@ namespace Config
         /// </summary>
         public const int LGFacilityNpcName15180 = 317451480;
         /// <summary>
+        /// LG-FacilityConfig-Facility-14-Name-16-2-0
+        /// 生命之泉
+        /// </summary>
+        public const int LGFacilityName1620 = 1177181234;
+        /// <summary>
         /// LG-LegacyLanguageConfig-LegacyLanguage-10000-CN-3-3-0
         /// 你的游戏版本有更新, 更新包大小为 %s/MB 当前处于 %s, 点击确定进行更新
         /// </summary>
@@ -3063,7 +3068,7 @@ namespace Config
         public const int LGLegacyLanguageCN30830 = 185227736;
         /// <summary>
         /// LG-LegacyLanguageConfig-LegacyLanguage-49002-CN-309-3-0
-        /// 手持法杖向地面区域引导冰雨3秒，移动打断施法，扑灭范围内的灾害火焰。
+        /// 手持法杖向地面区域引导冰雨3秒，移动打断施法。
         /// </summary>
         public const int LGLegacyLanguageCN30930 = 2111422588;
         /// <summary>
@@ -3136,6 +3141,11 @@ namespace Config
         /// 持续包扎伤口3秒，移动会中断包扎。
         /// </summary>
         public const int LGLegacyLanguageCN32330 = 119997263;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-49006-CN-324-3-0
+        /// 松树种子
+        /// </summary>
+        public const int LGLegacyLanguageCN32430 = 443613401;
         /// <summary>
         /// LG-LoginServerConfig-LoginServer-1-Name-3-2-0
         /// 1 区 · 本地演示
@@ -6528,7 +6538,7 @@ namespace Config
         public const int LGTaskDescription2030 = 505057981;
         /// <summary>
         /// LG-TaskConfig-Task-62001-Description-21-3-0
-        /// 修复旅店，恢复营业
+        /// 修复旅店，为出征做准备
         /// </summary>
         public const int LGTaskDescription2130 = 2026846462;
         /// <summary>
@@ -6543,7 +6553,7 @@ namespace Config
         public const int LGTaskDescription2330 = 44454194;
         /// <summary>
         /// LG-TaskConfig-Task-62004-Description-24-3-0
-        /// 前往狮鹫，解锁狮鹫
+        /// 解锁狮鹫驿站，寻找牧师
         /// </summary>
         public const int LGTaskDescription2430 = 626268568;
         /// <summary>
@@ -6568,17 +6578,17 @@ namespace Config
         public const int LGTaskDescription2830 = 1221532607;
         /// <summary>
         /// LG-TaskConfig-Task-59002-Description-29-3-0
-        /// 释放冰雨扑灭商店火灾
+        /// 去水井打水，扑灭商店大火
         /// </summary>
         public const int LGTaskDescription2930 = 1735435819;
         /// <summary>
         /// LG-TaskConfig-Task-59003-Description-30-3-0
-        /// 释放冰雨扑灭旅店火灾
+        /// 提水扑灭旅店大火
         /// </summary>
         public const int LGTaskDescription3030 = 2090139936;
         /// <summary>
         /// LG-TaskConfig-Task-59004-Description-31-3-0
-        /// 加伦受伤了，冰雨扑灭医院大火
+        /// 提水扑灭医院大火
         /// </summary>
         public const int LGTaskDescription3130 = 1635522824;
         /// <summary>
@@ -6588,7 +6598,7 @@ namespace Config
         public const int LGTaskDescription3230 = 1509253564;
         /// <summary>
         /// LG-TaskConfig-Task-59006-Description-33-3-0
-        /// 在医院招募战士加伦
+        /// 邀请加伦加入队伍
         /// </summary>
         public const int LGTaskDescription3330 = 1085755500;
         /// <summary>
@@ -6623,7 +6633,7 @@ namespace Config
         public const int LGTaskDescription3930 = 1814318337;
         /// <summary>
         /// LG-TaskConfig-Task-59013-Description-40-3-0
-        /// 找驯兽师吹响狮鹫哨
+        /// 吹响狮鹫哨，邀请牧师
         /// </summary>
         public const int LGTaskDescription4030 = 186146708;
         /// <summary>
@@ -6638,7 +6648,7 @@ namespace Config
         public const int LGTaskDescription4230 = 855169856;
         /// <summary>
         /// LG-TaskConfig-Task-59016-Description-43-3-0
-        /// 在狮鹫处编队，前往村外消灭入侵者
+        /// 暮色森林 1：夺回商店的香料
         /// </summary>
         public const int LGTaskDescription4330 = 1268881632;
         /// <summary>
@@ -6668,12 +6678,12 @@ namespace Config
         public const int LGTaskDescription4830 = 1234061874;
         /// <summary>
         /// LG-TaskConfig-Task-59021-Description-49-3-0
-        /// 拾取两块木板，准备点火
+        /// 拾取木材，为点火备柴
         /// </summary>
         public const int LGTaskDescription4930 = 2132158800;
         /// <summary>
         /// LG-TaskConfig-Task-59022-Description-50-3-0
-        /// 点燃村庄中央的火堆
+        /// 点燃村中央的火堆
         /// </summary>
         public const int LGTaskDescription5030 = 757585493;
         /// <summary>
@@ -6688,7 +6698,7 @@ namespace Config
         public const int LGTaskDescription5230 = 1251215189;
         /// <summary>
         /// LG-TaskConfig-Task-59025-Description-53-3-0
-        /// 傍晚 18:00 准备过夜
+        /// 巡视村庄，16点开始备柴
         /// </summary>
         public const int LGTaskDescription5330 = 2092445291;
         /// <summary>
@@ -6698,7 +6708,7 @@ namespace Config
         public const int LGTaskDescription5430 = 2113751109;
         /// <summary>
         /// LG-TaskConfig-Task-59027-Description-55-3-0
-        /// 加伦正在自行前往医院
+        /// 等加伦走进医院
         /// </summary>
         public const int LGTaskDescription5530 = 477218791;
         /// <summary>
@@ -6708,17 +6718,17 @@ namespace Config
         public const int LGTaskDescription5630 = 1090746533;
         /// <summary>
         /// LG-TaskConfig-Task-59029-Description-57-3-0
-        /// 在水井边采集宁神花
+        /// 在商店购买宁神花
         /// </summary>
         public const int LGTaskDescription5730 = 1052724835;
         /// <summary>
         /// LG-TaskConfig-Task-59030-Description-58-3-0
-        /// 将宁神花交给医师
+        /// 把宁神花交给医师制药
         /// </summary>
         public const int LGTaskDescription5830 = 1834361992;
         /// <summary>
         /// LG-TaskConfig-Task-59031-Description-59-3-0
-        /// 拾取木材，准备修复医院
+        /// 拾取大门旁的木材
         /// </summary>
         public const int LGTaskDescription5930 = 1113372598;
         /// <summary>
@@ -6728,7 +6738,7 @@ namespace Config
         public const int LGTaskDescription6030 = 2136113997;
         /// <summary>
         /// LG-TaskConfig-Task-59032-Description-61-3-0
-        /// 听听加伦想说什么
+        /// 听加伦说说夜里的危险
         /// </summary>
         public const int LGTaskDescription6130 = 936463838;
         /// <summary>
@@ -6738,7 +6748,7 @@ namespace Config
         public const int LGTaskDescription6230 = 823110661;
         /// <summary>
         /// LG-TaskConfig-Task-59033-Description-63-3-0
-        /// 挥斧三次，采集一份木材
+        /// 在大门旁拾取一份木材
         /// </summary>
         public const int LGTaskDescription6330 = 1313995425;
         /// <summary>
@@ -6783,7 +6793,7 @@ namespace Config
         public const int LGTaskDescription7130 = 2000446921;
         /// <summary>
         /// LG-TaskConfig-Task-62019-Description-72-3-0
-        /// 和加伦一起击退来袭的怪物
+        /// 保护旅店，击退劫匪
         /// </summary>
         public const int LGTaskDescription7230 = 617923541;
         /// <summary>
@@ -6806,6 +6816,326 @@ namespace Config
         /// 去水井边为伊芙采集宁神花
         /// </summary>
         public const int LGTaskDescription7630 = 2042093054;
+        /// <summary>
+        /// LG-TaskConfig-Task-63001-Description-77-3-0
+        /// 夜间守护，重新点燃火堆
+        /// </summary>
+        public const int LGTaskDescription7730 = 836678870;
+        /// <summary>
+        /// LG-TaskConfig-Task-64002-Description-78-3-0
+        /// 护送第一批旅客，击退旅店外的劫匪
+        /// </summary>
+        public const int LGTaskDescription7830 = 881680017;
+        /// <summary>
+        /// LG-TaskConfig-Task-64003-Description-79-3-0
+        /// 接收旅店老板的来信：旅人的行囊
+        /// </summary>
+        public const int LGTaskDescription7930 = 1516455547;
+        /// <summary>
+        /// LG-TaskConfig-Task-64004-Description-80-3-0
+        /// 护卫商队，击退村口的伏兵
+        /// </summary>
+        public const int LGTaskDescription8030 = 1604536880;
+        /// <summary>
+        /// LG-TaskConfig-Task-64005-Description-81-3-0
+        /// 接收商人的来信：失踪的香料车
+        /// </summary>
+        public const int LGTaskDescription8130 = 1210907550;
+        /// <summary>
+        /// LG-TaskConfig-Task-64006-Description-82-3-0
+        /// 接收铁匠的来信：熄火的锻炉
+        /// </summary>
+        public const int LGTaskDescription8230 = 267311592;
+        /// <summary>
+        /// LG-TaskConfig-Task-64007-Description-83-3-0
+        /// 暮色森林 2：找回锻炉精铁
+        /// </summary>
+        public const int LGTaskDescription8330 = 237462066;
+        /// <summary>
+        /// LG-TaskConfig-Task-64008-Description-84-3-0
+        /// 接收铁匠的来信：矿道遇袭
+        /// </summary>
+        public const int LGTaskDescription8430 = 1336014696;
+        /// <summary>
+        /// LG-TaskConfig-Task-64009-Description-85-3-0
+        /// 暮色森林 3：清剿矿道，带回精铁
+        /// </summary>
+        public const int LGTaskDescription8530 = 1576938342;
+        /// <summary>
+        /// LG-TaskConfig-Task-64010-Description-86-3-0
+        /// 接收裁缝的来信：第一件冬衣
+        /// </summary>
+        public const int LGTaskDescription8630 = 610781037;
+        /// <summary>
+        /// LG-TaskConfig-Task-64011-Description-87-3-0
+        /// 暮色森林 4：采回斗篷霜丝
+        /// </summary>
+        public const int LGTaskDescription8730 = 2117175179;
+        /// <summary>
+        /// LG-TaskConfig-Task-64012-Description-88-3-0
+        /// 接收珠宝商的来信：星砂护符
+        /// </summary>
+        public const int LGTaskDescription8830 = 68533205;
+        /// <summary>
+        /// LG-TaskConfig-Task-64013-Description-89-3-0
+        /// 暮色森林 5：突破精英营地，夺回星砂
+        /// </summary>
+        public const int LGTaskDescription8930 = 503127015;
+        /// <summary>
+        /// LG-TaskConfig-Task-64014-Description-90-3-0
+        /// 接收商人的来信：冬季商路
+        /// </summary>
+        public const int LGTaskDescription9030 = 226218878;
+        /// <summary>
+        /// LG-TaskConfig-Task-64015-Description-91-3-0
+        /// 暮色森林 6：重开商路，带回香料
+        /// </summary>
+        public const int LGTaskDescription9130 = 2020422876;
+        /// <summary>
+        /// LG-TaskConfig-Task-64016-Description-92-3-0
+        /// 接收裁缝的来信：雪地远行
+        /// </summary>
+        public const int LGTaskDescription9230 = 1677377278;
+        /// <summary>
+        /// LG-TaskConfig-Task-64017-Description-93-3-0
+        /// 暮色森林 7：护送霜丝车队
+        /// </summary>
+        public const int LGTaskDescription9330 = 2122520496;
+        /// <summary>
+        /// LG-TaskConfig-Task-64018-Description-94-3-0
+        /// 接收铁匠的来信：城门加固
+        /// </summary>
+        public const int LGTaskDescription9430 = 673983654;
+        /// <summary>
+        /// LG-TaskConfig-Task-64019-Description-95-3-0
+        /// 暮色森林 8：抢运加固城门的精铁
+        /// </summary>
+        public const int LGTaskDescription9530 = 1312864412;
+        /// <summary>
+        /// LG-TaskConfig-Task-64020-Description-96-3-0
+        /// 接收珠宝商的来信：雪夜引路灯
+        /// </summary>
+        public const int LGTaskDescription9630 = 482330805;
+        /// <summary>
+        /// LG-TaskConfig-Task-64021-Description-97-3-0
+        /// 暮色森林 9：点亮雪夜，收集星砂
+        /// </summary>
+        public const int LGTaskDescription9730 = 178919923;
+        /// <summary>
+        /// LG-TaskConfig-Task-64022-Description-98-3-0
+        /// 接收商人的来信：雪原尽头
+        /// </summary>
+        public const int LGTaskDescription9830 = 551031669;
+        /// <summary>
+        /// LG-TaskConfig-Task-64023-Description-99-3-0
+        /// 暮色森林 10：击败章节首领，夺回香料
+        /// </summary>
+        public const int LGTaskDescription9930 = 1186688023;
+        /// <summary>
+        /// LG-TaskConfig-Task-64024-Description-100-3-0
+        /// 秋末前哨，拦截首领的侦察队
+        /// </summary>
+        public const int LGTaskDescription10030 = 1930653315;
+        /// <summary>
+        /// LG-TaskConfig-Task-64025-Description-101-3-0
+        /// 保护银行，击退抢劫金库的强盗
+        /// </summary>
+        public const int LGTaskDescription10130 = 788991643;
+        /// <summary>
+        /// LG-TaskConfig-Task-64026-Description-102-3-0
+        /// 雪夜守望，保卫旅店里的旅客
+        /// </summary>
+        public const int LGTaskDescription10230 = 463199795;
+        /// <summary>
+        /// LG-TaskConfig-Task-64027-Description-103-3-0
+        /// 保护矿道，击退劫掠者
+        /// </summary>
+        public const int LGTaskDescription10330 = 1259256387;
+        /// <summary>
+        /// LG-TaskConfig-Task-64028-Description-104-3-0
+        /// 保卫运送星砂的商旅
+        /// </summary>
+        public const int LGTaskDescription10430 = 1853273411;
+        /// <summary>
+        /// LG-TaskConfig-Task-64029-Description-105-3-0
+        /// 守住冬季补给线
+        /// </summary>
+        public const int LGTaskDescription10530 = 1105001307;
+        /// <summary>
+        /// LG-TaskConfig-Task-65003-Description-106-3-0
+        /// 秋末·赤焰巨龙来袭！守住生命之泉
+        /// </summary>
+        public const int LGTaskDescription10630 = 1076182555;
+        /// <summary>
+        /// LG-TaskConfig-Task-65004-Description-107-3-0
+        /// 冬末·寒霜领主来袭！守住生命之泉
+        /// </summary>
+        public const int LGTaskDescription10730 = 890570621;
+        /// <summary>
+        /// LG-TaskConfig-Task-65001-Description-108-3-0
+        /// 春末·荒林暴君来袭！守住生命之泉
+        /// </summary>
+        public const int LGTaskDescription10830 = 663285775;
+        /// <summary>
+        /// LG-TaskConfig-Task-65002-Description-109-3-0
+        /// 夏末·烈日统领来袭！守住生命之泉
+        /// </summary>
+        public const int LGTaskDescription10930 = 1259777557;
+        /// <summary>
+        /// LG-TaskConfig-Task-65010-Description-110-3-0
+        /// 巡防村口，清除游荡的劫匪
+        /// </summary>
+        public const int LGTaskDescription11030 = 1798694260;
+        /// <summary>
+        /// LG-TaskConfig-Task-65011-Description-111-3-0
+        /// 巡防伐木区，击退袭扰者
+        /// </summary>
+        public const int LGTaskDescription11130 = 1740720360;
+        /// <summary>
+        /// LG-TaskConfig-Task-65100-Description-112-3-0
+        /// 接收商人的来信：香料告急
+        /// </summary>
+        public const int LGTaskDescription11230 = 1927362824;
+        /// <summary>
+        /// LG-TaskConfig-Task-65101-Description-113-3-0
+        /// 补货：前往第 1 关取回香料
+        /// </summary>
+        public const int LGTaskDescription11330 = 1545598804;
+        /// <summary>
+        /// LG-TaskConfig-Task-65102-Description-114-3-0
+        /// 接收铁匠的来信：精铁告急
+        /// </summary>
+        public const int LGTaskDescription11430 = 122960432;
+        /// <summary>
+        /// LG-TaskConfig-Task-65103-Description-115-3-0
+        /// 补货：前往第 2 关取回精铁
+        /// </summary>
+        public const int LGTaskDescription11530 = 574165532;
+        /// <summary>
+        /// LG-TaskConfig-Task-65104-Description-116-3-0
+        /// 接收裁缝的来信：霜丝告急
+        /// </summary>
+        public const int LGTaskDescription11630 = 1158244168;
+        /// <summary>
+        /// LG-TaskConfig-Task-65105-Description-117-3-0
+        /// 补货：前往第 4 关取回霜丝
+        /// </summary>
+        public const int LGTaskDescription11730 = 359539404;
+        /// <summary>
+        /// LG-TaskConfig-Task-65106-Description-118-3-0
+        /// 接收珠宝商的来信：星砂告急
+        /// </summary>
+        public const int LGTaskDescription11830 = 507271584;
+        /// <summary>
+        /// LG-TaskConfig-Task-65107-Description-119-3-0
+        /// 补货：前往第 5 关取回星砂
+        /// </summary>
+        public const int LGTaskDescription11930 = 1398307316;
+        /// <summary>
+        /// LG-TaskConfig-Task-65200-Description-120-3-0
+        /// 小镇营业：接待两批顾客
+        /// </summary>
+        public const int LGTaskDescription12030 = 158264684;
+        /// <summary>
+        /// LG-TaskConfig-Task-62024-Description-121-3-0
+        /// 重建生命之泉
+        /// </summary>
+        public const int LGTaskDescription12130 = 1651872208;
+        /// <summary>
+        /// LG-TaskConfig-Task-62025-Description-122-3-0
+        /// 收取加伦的备粮信
+        /// </summary>
+        public const int LGTaskDescription12230 = 552154194;
+        /// <summary>
+        /// LG-TaskConfig-Task-62026-Description-123-3-0
+        /// 修复一块田，播种小麦
+        /// </summary>
+        public const int LGTaskDescription12330 = 1667982872;
+        /// <summary>
+        /// LG-TaskConfig-Task-62027-Description-124-3-0
+        /// 听听复活后的加伦怎么说
+        /// </summary>
+        public const int LGTaskDescription12430 = 585828526;
+        /// <summary>
+        /// LG-TaskConfig-Task-59034-Description-125-3-0
+        /// 与加伦击退医院旁的劫匪
+        /// </summary>
+        public const int LGTaskDescription12530 = 1568999;
+        /// <summary>
+        /// LG-TaskConfig-Task-59035-Description-126-3-0
+        /// 听医师说明药方
+        /// </summary>
+        public const int LGTaskDescription12630 = 836703785;
+        /// <summary>
+        /// LG-TaskConfig-Task-59036-Description-127-3-0
+        /// 迎战劫匪，保护火堆
+        /// </summary>
+        public const int LGTaskDescription12730 = 717072175;
+        /// <summary>
+        /// LG-TaskConfig-Task-59037-Description-128-3-0
+        /// 加伦倒下了，消灭余敌
+        /// </summary>
+        public const int LGTaskDescription12830 = 763859061;
+        /// <summary>
+        /// LG-TaskConfig-Task-59038-Description-129-3-0
+        /// 前往灵魂医者处复活加伦
+        /// </summary>
+        public const int LGTaskDescription12930 = 296647503;
+        /// <summary>
+        /// LG-TaskConfig-Task-59039-Description-130-3-0
+        /// 收取医师的药材采购信
+        /// </summary>
+        public const int LGTaskDescription13030 = 1550846554;
+        /// <summary>
+        /// LG-TaskConfig-Task-59040-Description-131-3-0
+        /// 去商店采购宁神花
+        /// </summary>
+        public const int LGTaskDescription13130 = 223510781;
+        /// <summary>
+        /// LG-TaskConfig-Task-59041-Description-132-3-0
+        /// 把宁神花送给医师配药
+        /// </summary>
+        public const int LGTaskDescription13230 = 1263917927;
+        /// <summary>
+        /// LG-TaskConfig-Task-59042-Description-133-3-0
+        /// 跟随伤员去医院购买药水
+        /// </summary>
+        public const int LGTaskDescription13330 = 1199690969;
+        /// <summary>
+        /// LG-TaskConfig-Task-59043-Description-134-3-0
+        /// 切换法师，守卫水井 1/4
+        /// </summary>
+        public const int LGTaskDescription13430 = 1501364207;
+        /// <summary>
+        /// LG-TaskConfig-Task-59044-Description-135-3-0
+        /// 守住火堆 2/4 · 掩护牧师
+        /// </summary>
+        public const int LGTaskDescription13530 = 321831621;
+        /// <summary>
+        /// LG-TaskConfig-Task-59045-Description-136-3-0
+        /// 守卫水井 3/4 · 击退骑兵
+        /// </summary>
+        public const int LGTaskDescription13630 = 2059492415;
+        /// <summary>
+        /// LG-TaskConfig-Task-59046-Description-137-3-0
+        /// 守住火堆 4/4 · 击败飞龙
+        /// </summary>
+        public const int LGTaskDescription13730 = 1518073497;
+        /// <summary>
+        /// LG-TaskConfig-Task-65110-Description-138-3-0
+        /// 收取旅店老板的食物采购信
+        /// </summary>
+        public const int LGTaskDescription13830 = 894126065;
+        /// <summary>
+        /// LG-TaskConfig-Task-65111-Description-139-3-0
+        /// 去商店采购小鱼
+        /// </summary>
+        public const int LGTaskDescription13930 = 1185068049;
+        /// <summary>
+        /// LG-TaskConfig-Task-65112-Description-140-3-0
+        /// 回旅店制作八份炸鱼
+        /// </summary>
+        public const int LGTaskDescription14030 = 2144041636;
         /// <summary>
         /// config data table
         /// </summary>

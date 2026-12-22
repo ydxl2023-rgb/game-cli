@@ -6,7 +6,7 @@ using Oathx.Battle.Maths;
 using Oathx.Pathfinder;
 
 /// <summary>Stationary targets owned by Home simulation.</summary>
-public sealed partial class HomeVirtualWorld
+public abstract partial class PartyVirtualWorld
 {
     /// <summary>Factory key reserved for static buildings.</summary>
     private const int buildingActorType = -1;
@@ -14,10 +14,21 @@ public sealed partial class HomeVirtualWorld
     /// <summary>Shared objective for invading monsters, independent of local detection range.</summary>
     private BuildingActor invasionTarget;
 
-    /// <summary>Only the invasion roster follows the fixed building objective.</summary>
+    /// <summary>Per-actor orders survive concurrent waves and reloading.</summary>
+    private readonly Dictionary<int, int> siegeOrders = new Dictionary<int, int>();
+
+    /// <summary>Use the shared objective while the assigned building is destroyed.</summary>
     private BuildingActor GetInvasionTarget(IActor source)
     {
-        if (invasionTarget == null || !monsters.ContainsKey(source.actorId))
+        if (!monsters.ContainsKey(source.actorId))
+            return null;
+
+        if (siegeOrders.TryGetValue(source.actorId, out int id)
+            && TryFindActor(id, out var assigned) && assigned is BuildingActor building
+            && building.campId != source.campId && building.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero)
+            return building;
+
+        if (invasionTarget == null)
             return null;
 
         return invasionTarget.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero ? invasionTarget : null;
@@ -39,7 +50,7 @@ public sealed partial class HomeVirtualWorld
             || repairs.Any(item => item.id == buildingId))
             return false;
 
-        var setting = (HomeVirtualWorldConfigure)configure;
+        var setting = (PartyVirtualWorldConfigure)configure;
         var duration = setting.buildings.First(item => item.buildingId == buildingId).repairDuration;
         int ticks = Math.Max(1, f64.RoundToInt(duration / deltaTime));
         repairs.Add((buildingId, currentTick + ticks, ticks));
@@ -72,14 +83,14 @@ public sealed partial class HomeVirtualWorld
         EmitCommand(RenderCommand.CreateHealth(buildingId, maximum, maximum));
         eventRevision++;
 
-        var setting = (HomeVirtualWorldConfigure)configure;
+        var setting = (PartyVirtualWorldConfigure)configure;
         if (invasionTarget == null || invasionTarget.actorId != setting.invasionBuildingId)
             RefreshInvasionTarget(setting);
     }
 
     /// <summary>Install authored buildings before autonomous monsters.</summary>
     /// <param name="setting">Detached scene definitions and saved state.</param>
-    private void InstallBuildings(HomeVirtualWorldConfigure setting)
+    private void InstallBuildings(PartyVirtualWorldConfigure setting)
     {
         invasionTarget = null;
         RegisterActorFactory(buildingActorType, new BuildingActorFactory());
@@ -101,7 +112,7 @@ public sealed partial class HomeVirtualWorld
         {
             foreach (var saved in setting.checkpoint.buildings)
             {
-                if (saved.repairing)
+                if (saved.repairing && !(setting.springLockedOnEntry && saved.buildingId == setting.invasionBuildingId))
                     RepairBuilding(saved.buildingId);
             }
         }
@@ -111,7 +122,7 @@ public sealed partial class HomeVirtualWorld
 
     /// <summary>Prefer the spring, then the closest surviving building to its footprint.</summary>
     /// <param name="setting">Home building and wave definitions.</param>
-    private void RefreshInvasionTarget(HomeVirtualWorldConfigure setting)
+    private void RefreshInvasionTarget(PartyVirtualWorldConfigure setting)
     {
         if (!TryFindActor(setting.invasionBuildingId, out var spring) || !(spring is BuildingActor center))
             return;
@@ -134,7 +145,7 @@ public sealed partial class HomeVirtualWorld
     }
 
     /// <summary>Cover the siege objective, configured spawn locations and enough surrounding space for detours.</summary>
-    private void PrepareInvasionFlow(HomeVirtualWorldConfigure setting, BuildingActor target)
+    private void PrepareInvasionFlow(PartyVirtualWorldConfigure setting, BuildingActor target)
     {
         CollectBuildingPositions(target, f64.Zero, f64.FromInt(2));
         var goals = new List<GridCell>(entryCandidates.Count);

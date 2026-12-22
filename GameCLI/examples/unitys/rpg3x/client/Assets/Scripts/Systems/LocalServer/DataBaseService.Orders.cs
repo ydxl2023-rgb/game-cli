@@ -12,7 +12,7 @@ public sealed partial class DataBaseService
         session.Execute("INSERT INTO village_order VALUES(0,0,0,0,0,0)");
 
         int worker = TaskParameters.Worker("LumberMill").id;
-        int chop = Config.Excel.taskConfig.Values.Single(task => task.Condition == "ChopWood").ID;
+        int chop = TaskParameters.Bindings()["Logging"];
         session.Execute("UPDATE master_tasks SET claimed=0,progress=0 WHERE task_id=? AND NOT EXISTS"
             + "(SELECT 1 FROM master_tasks WHERE task_id=? AND claimed=1)", chop, worker);
     }
@@ -35,16 +35,21 @@ public sealed partial class DataBaseService
 
     /// <summary>Accept arrivals only for this visit and pay exactly once after pickup.</summary>
     private static void Trade(ISqlSession session, ReqVillageMail request, VillageMailResponse result,
-        TaskParameters shop, int offer, bool staffed, long spare, ref long gold)
+        System.Collections.Generic.Dictionary<int, TaskParameters> stories, TaskParameters market,
+        int offer, bool staffed, long spare, ref long gold)
     {
         var order = ReadOrder(session);
-        bool first = offer == shop.letterId;
+        int key = order.stage == CustomerStage.Away ? offer : (int)order.letter;
+        bool scripted = stories.TryGetValue(key, out var shop) && shop.customerId > 0;
+        if (!scripted)
+            shop = market;
+
         if (order.stage == CustomerStage.Away)
         {
-            if (!first && (!staffed || spare < 2 || request.villageMinute < order.nextVisit))
+            if (!scripted && (!staffed || spare < market.minimumStock || request.villageMinute < order.nextVisit))
                 return;
 
-            int letter = first ? offer : (int)VillageLetter.Timber;
+            int letter = scripted ? offer : (int)VillageLetter.Timber;
             session.Execute("UPDATE village_order SET serial=serial+1,stage=?,letter=?,units=0,counter=0",
                 (int)CustomerStage.Arriving, letter);
 
@@ -68,6 +73,9 @@ public sealed partial class DataBaseService
         }
         else if (request.action == MailAction.PayOrder && order.stage == CustomerStage.Carrying)
         {
+            if (scripted && shop.paymentTaskId > 0 && CurrentTask(ReadTasks(session)) != shop.paymentTaskId)
+                return;
+
             long coins = order.units * MailTerms.unitPrice;
             gold = AddResource(session, 70001, coins);
             session.Execute("UPDATE village_order SET stage=?", (int)CustomerStage.Paid);
@@ -75,9 +83,9 @@ public sealed partial class DataBaseService
                 coins, -order.units, (int)order.letter);
             session.Execute("UPDATE master_player SET revision=revision+1 WHERE pid=1");
 
-            if (order.letter != VillageLetter.Timber)
+            if (scripted && shop.paymentTaskId > 0)
             {
-                int id = Config.Excel.taskConfig.Values.Single(task => task.Condition == "WaitPayment").ID;
+                int id = shop.paymentTaskId;
                 session.Execute("UPDATE master_tasks SET progress=? WHERE task_id=?", Config.Excel.taskConfig[id].Target, id);
                 ReceiveTaskReward(session, id);
                 result.payment = ReadTaskResponse(session);

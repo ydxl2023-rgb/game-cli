@@ -193,6 +193,9 @@ public sealed partial class HomeWorld : PlayWorld
     /// <returns>Whether the state callback completed.</returns>
     protected override bool OnFightExit()
     {
+        if (level != null)
+            ReturnToVillage();
+
         battleThread?.Pause();
         if (joystick)
         {
@@ -277,6 +280,12 @@ public sealed partial class HomeWorld : PlayWorld
     /// <param name="deltaTime">Application frame duration.</param>
     protected override void Advance(float deltaTime)
     {
+        if (level != null)
+        {
+            AdvanceExpedition(deltaTime);
+            return;
+        }
+
         accumulated += deltaTime;
         sampleTime += deltaTime;
         var step = setting.deltaTime.Double;
@@ -324,16 +333,15 @@ public sealed partial class HomeWorld : PlayWorld
             UpdateFacilityInteraction();
             UpdateProduction();
             UpdateNpcVisit();
+            UpdateCivilian();
             UpdateCampfire();
+            UpdateFarm();
             UpdateTaskGuide();
             if (accumulated >= step)
             {
                 SynchronizeInput();
                 if (!menuVisible)
                     ReadDirectionalInput(direction);
-
-                if (loadedWeapon != null)
-                    QueueDirection(F64Vector3D.Zero);
 
                 int limit = activeTaskId != 0 || departure != null || loadedWeapon != null ? 1 : 4;
                 int count = Math.Min(limit, (int)(accumulated / step));
@@ -424,13 +432,19 @@ public sealed partial class HomeWorld : PlayWorld
     /// <returns>Whether the request was queued for validation by the simulation.</returns>
     public bool RequestMove(Vector3 worldPosition)
     {
+        return RequestMove(worldPosition, false);
+    }
+
+    private bool RequestMove(Vector3 worldPosition, bool fromTaskBar)
+    {
+        StopLogging();
         CancelTaskRoute();
 
-        return QueueMove(worldPosition, 0f);
+        return QueueMove(worldPosition, 0f, fromTaskBar);
     }
 
     /// <summary>Resolve an uncached facility approach on the simulation thread.</summary>
-    private bool QueueMove(Vector3 worldPosition, float postRadius)
+    private bool QueueMove(Vector3 worldPosition, float postRadius, bool fromTaskBar = false)
     {
         if (state != PlayWorldState.Fight || isClosing || isClosed || previousInput is not AIMaster)
             return false;
@@ -439,13 +453,16 @@ public sealed partial class HomeWorld : PlayWorld
         var target = F64Vector3D.FromRaw(ToFixed(worldPosition.x).Raw, 0, ToFixed(worldPosition.z).Raw);
 
         var side = postRadius > 0f ? ApproachSide() : F64Vector3D.Zero;
+        CancelFarm();
+        var commands = fromTaskBar && objective?.onNavigate != null
+            ? BattleEffectConfiguration.Parse(objective.onNavigate.ToString(Newtonsoft.Json.Formatting.None)) : null;
         int request = ++moveRequest;
         var world = inputWorld;
         var runner = battleThread;
         runner.SendInput(() =>
         {
             var destination = postRadius > 0f ? world.TaskApproach(target, ToFixed(postRadius), true, side: side) : target;
-            if (!world.RequestMove(destination))
+            if (!world.RequestMove(destination, commands))
                 runner.Dispatch(() => RejectMove(request));
         });
 
@@ -460,6 +477,7 @@ public sealed partial class HomeWorld : PlayWorld
     /// </summary>
     public void StopMove()
     {
+        CancelFarm();
         moveRequest++;
         if (battleThread != null)
             battleThread.SendInput(stopInput);
@@ -546,7 +564,7 @@ public sealed partial class HomeWorld : PlayWorld
 
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         if (master.GetResourceValue(fireRules.resource) < fireRules.repairWood)
-            return ShowTaskFeedback($"修复需要 {fireRules.repairWood} 份木材，请前往伐木场拾取。");
+            return ShowTaskFeedback($"修复需要 {fireRules.repairWood} 份木材，请到大门旁拾取。");
 
         XPluginUtility.FireEvent(new TaskInteractRequested
         {
@@ -564,6 +582,7 @@ public sealed partial class HomeWorld : PlayWorld
     {
         weaponPreviews = HomeWeaponPreview.Create(hero);
         weaponIndex = 0;
+        combatArmed = false;
         presentation = new HomeDisplayWorld(weaponPreviews[weaponIndex].avatar, InstallLogic, BindControls);
         presentation.repairRequested = RepairFacility;
         presentation.reviveRequested = InteractFacility;
@@ -600,25 +619,27 @@ public sealed partial class HomeWorld : PlayWorld
                 .ToArray();
         }
 
+        var roles = TaskParameters.Bindings();
+        var meals = TaskParameters.Definition(roles["HeroMeals"]);
+        mealSpeech = meals.caption;
+
         var configuration = new HomeVirtualWorldConfigure
         {
             fightId = setting.fightId,
+            defenses = Config.Excel.taskConfig.Values.Where(task => task.Condition == "DefendVillage")
+                .ToDictionary(task => task.ID, task =>
+                {
+                    var wave = TaskParameters.Read(task.ID);
+                    return (wave.raidHealthPercent, wave.raidAttackPercent, wave.raidScalePercent, wave.raidBuildingId,
+                        wave.raidCasualtyRecruitId, wave.raidGroupId);
+                }),
             threadMode = setting.threadMode,
             deltaTime = setting.deltaTime,
             actorId = setting.actorId,
             campId = setting.campId,
             canBlock = weaponPreviews[weaponIndex].avatar.canBlock,
             detectionRadius = ToFixed(WorldEventConfiguration.GetAI(hero.configurationId).DetectionRadius),
-            time = new WorldTimeConfigure
-            {
-                realMinutesPerDay = ToFixed(setting.realMinutesPerDay),
-                daysPerMonth = setting.daysPerMonth,
-                startSeason = setting.startSeason,
-                startHour = setting.startHour,
-                dayStartHour = setting.dayStartHour,
-                duskStartHour = setting.duskStartHour,
-                nightStartHour = setting.nightStartHour
-            },
+            time = setting.CreateCalendar(),
             events = WorldEventConfiguration.BuildEvents(setting.fightId),
             spawnGroups = WorldEventConfiguration.BuildSpawnGroups(presentation.GetMonsterTemplate),
             chiefHeroId = master.mainHeroId,
@@ -636,20 +657,33 @@ public sealed partial class HomeWorld : PlayWorld
             heroRevivePercent = setting.heroRevivePercent,
             heroSurgeryPercent = setting.heroSurgeryPercent,
             surgeryTicks = setting.heroSurgerySeconds * setting.tickRate,
+            diningPost = posts.First(value => value.facilityId == meals.facilityId),
+            mealMinutes = meals.mealMinutes,
+            mealWindow = meals.mealWindow,
+            mealTicks = meals.mealSeconds * setting.tickRate,
+            mealRadius = ToFixed(meals.mealRadius),
             clinic = posts.First(value => Config.Excel.facilityConfig[value.facilityId].Function == "Heal"),
             timberPoints = presentation.lumberMill.timberPoints,
-            millPoint = presentation.lumberMill.millPoint,
+            millPoint = presentation.unloadingPoint,
             minePoint = presentation.goldMine.minePoint,
             forgePoint = presentation.goldMine.forgePoint,
             patrolPosts = posts,
             invasionBuildingId = presentation.springBuildingId,
+            springLockedOnEntry = presentation.springLocked,
             map = map,
             spawn = F64Vector3D.FromRaw(ToFixed(setting.spawnX).Raw, 0, ToFixed(setting.spawnZ).Raw),
             speed = ToFixed(hero.GetPropertyValue(UnitProperty.Speed))
         };
 
+        if (setting.travelSpeed > 0 && configuration.speed > f64.Zero)
+            configuration.travelScale = ToFixed(setting.travelSpeed) / configuration.speed;
+
         foreach (var building in configuration.buildings)
+        {
             building.hp = master.GetOrCreateBuilding(building.buildingId, building.maxHp).hp;
+            if (building.buildingId == configuration.invasionBuildingId && presentation.springLocked)
+                building.hp = f64.Zero;
+        }
 
         configuration.skillTimelines = presentation.skillPresentations.ToDictionary(
             authored => authored.animation,
@@ -670,8 +704,9 @@ public sealed partial class HomeWorld : PlayWorld
         logic.guardVisual += (source, target, skill) =>
             battleThread.Dispatch(() => presentation.ShowGuardAction(source, target, skill));
         logic.springHealed += id => battleThread.Dispatch(() => presentation.ShowSpringHealing(id));
+        var medicine = TaskParameters.Definition(roles["ClinicSupply"]);
         logic.recoveryStarted += (id, surgery) => battleThread.Dispatch(() =>
-            presentation.ShowRecoverySpeech(id, surgery ? setting.heroSurgerySpeech : setting.heroSpringSpeech));
+            presentation.ShowRecoverySpeech(id, surgery ? medicine.caption : setting.heroSpringSpeech));
         logic.treatmentChanged += (id, active) => battleThread.Dispatch(() => presentation.SetSurgery(id, active));
         logic.Startup(configuration);
         logic.actor.skillEnded += (_, _) => battleThread.Dispatch(ReturnToUnarmed);
@@ -754,6 +789,9 @@ public sealed partial class HomeWorld : PlayWorld
     /// <param name="pressed">Whether the joystick acquired a pointer.</param>
     private void OnJoystickPressedChanged(bool pressed)
     {
+        if (level != null)
+            return;
+
         if (pressed)
         {
             pointerPressed = false;
@@ -786,14 +824,58 @@ public sealed partial class HomeWorld : PlayWorld
         Debug.LogException(error);
     }
 
-    /// <summary>Return the mayor to the default stance after casting or cancelling a skill.</summary>
-    private void ReturnToUnarmed()
+    /// <summary>Remember entry even when the chief was already holding a weapon.</summary>
+    private bool combatArmed;
+
+    /// <summary>Apply the current encounter's stance at a completed simulation boundary.</summary>
+    private void RefreshCombatWeapon()
     {
-        if (state != PlayWorldState.Fight || weaponIndex == 0 || weaponLoading != null)
+        if (weaponLoading != null || departure != null)
             return;
 
-        requestedWeaponIndex = 0;
-        weaponLoading = presentation.LoadAppearance(weaponPreviews[0].avatar, OnWeaponLoaded, OnWeaponLoadFailed);
+        if (logic.chiefInRange)
+        {
+            combatArmed = true;
+            if (weaponIndex == 0 && logic.actor.currentSkillExecution == null)
+                DrawCombatWeapon(objective?.counterWeapon ?? SkillCastCondition.Any);
+        }
+        else if (combatArmed)
+        {
+            combatArmed = false;
+            if (objective?.counterWeapon == null || logic.actor.enemies.Any(enemy =>
+                enemy.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero))
+                LoadWeapon(0);
+        }
+    }
+
+    /// <summary>Prefer the authored task form, otherwise use the hero's equipped loadout.</summary>
+    private bool DrawCombatWeapon(SkillCastCondition weapon)
+    {
+        for (int index = 1; index < weaponPreviews.Count; index++)
+        {
+            if (weapon == SkillCastCondition.Any || GetWeaponCondition(weaponPreviews[index]) == weapon)
+                return LoadWeapon(index);
+        }
+
+        return false;
+    }
+
+    /// <summary>Load appearance and skill timelines without changing movement input.</summary>
+    private bool LoadWeapon(int index)
+    {
+        if (weaponIndex == index || weaponLoading != null)
+            return false;
+
+        requestedWeaponIndex = index;
+        weaponLoading = presentation.LoadAppearance(weaponPreviews[index].avatar, OnWeaponLoaded, OnWeaponLoadFailed);
+        return true;
+    }
+
+    /// <summary>Keep the combat form across skill endings and joystick interruptions.</summary>
+    private void ReturnToUnarmed()
+    {
+        if (state == PlayWorldState.Fight && !logic.chiefInRange && objective?.counterWeapon == null)
+            LoadWeapon(0);
     }
 
     /// <summary>Commit model, controller, timing and camera after old skill commands are consumed.</summary>
@@ -820,9 +902,6 @@ public sealed partial class HomeWorld : PlayWorld
         logic.SetPlayerBlock(weaponPreviews[weaponIndex].avatar.canBlock);
         logic.SetPlayerWeapon(GetWeaponCondition());
         RefreshSkills(hero.heroId);
-
-        if (weaponIndex != 0)
-            logic.StopMove();
     }
 
     /// <summary>Translate weapon and number key edges once per rendered frame.</summary>
@@ -915,6 +994,7 @@ public sealed partial class HomeWorld : PlayWorld
             return;
         }
 
+        CancelFarm();
         keyboardMoving = true;
         StopLogging();
         pendingFacility = 0;
@@ -984,7 +1064,9 @@ public sealed partial class HomeWorld : PlayWorld
             else if (plane.Raycast(ray, out var distance))
             {
                 pendingFacility = 0;
-                RequestMove(ray.GetPoint(distance));
+                var ground = ray.GetPoint(distance);
+                if (!VisitPlot(ground))
+                    RequestMove(ground);
             }
         }
 

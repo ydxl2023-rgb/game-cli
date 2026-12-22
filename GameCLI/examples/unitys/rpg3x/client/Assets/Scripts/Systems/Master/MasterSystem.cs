@@ -58,14 +58,27 @@ public sealed class MasterSystem : RuntimeSystem
 
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         master.homeWorld = response.checkpoint;
-        if (response.activatedTask != null && master.tasks.Activate(response.activatedTask))
+        if (response.food != null)
         {
+            master.ApplyBalance(response.food);
+            foreach (int id in response.diners)
+                XPluginUtility.FireEvent(new HomeMealServed { heroId = id });
+        }
+
+        if (response.scheduledTasks != null)
+        {
+            var previous = master.tasks.GetCurrentTask();
+            master.tasks.Apply(response.scheduledTasks);
+
             var task = master.tasks.GetCurrentTask();
-            XPluginUtility.FireEvent(new TaskChanged
+            if (previous?.taskId != task?.taskId)
             {
-                task = task,
-                status = master.tasks.GetStatus(task.taskId)
-            });
+                XPluginUtility.FireEvent(new TaskChanged
+                {
+                    task = task,
+                    status = task == null ? TaskStatus.Claimed : master.tasks.GetStatus(task.taskId)
+                });
+            }
         }
 
         var rewards = response.rewards;
@@ -84,6 +97,16 @@ public sealed class MasterSystem : RuntimeSystem
 
             if (ui.TryGetWidget<UIHome>(out var hud))
                 hud.ShowRewards(master, rewards, promoted);
+        }
+
+        if (response.clinic != null)
+        {
+            master.ApplyBalance(response.clinic.medicine);
+            master.ApplyBalance(response.clinic.income);
+            XPluginUtility.FireEvent(new HomeMedicineSold { sale = response.clinic });
+
+            if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var clinicHud))
+                clinicHud.RefreshCurrencies(master);
         }
 
         if (response.balance != null)
@@ -334,6 +357,20 @@ public sealed class MasterSystem : RuntimeSystem
     {
         return typeof(MasterSystem).Assembly.GetType(Config.Excel.propFunctionSystemById(id).ClassType, true);
     }
+}
+
+/// <summary>Confirmed meal at a village counter.</summary>
+public sealed class HomeMealServed : IEvent
+{
+    /// <summary>Roster identity of the diner.</summary>
+    public int heroId;
+}
+
+/// <summary>Supply the simulation only after inventory and income have committed.</summary>
+public sealed class HomeMedicineSold : IEvent
+{
+    /// <summary>Patients served in this batch.</summary>
+    public ClinicSale sale;
 }
 
 /// <summary>Confirmed kill receipt for the Home simulation.</summary>

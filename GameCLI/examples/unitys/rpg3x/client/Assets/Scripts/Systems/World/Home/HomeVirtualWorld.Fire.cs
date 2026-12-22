@@ -4,7 +4,7 @@ using Oathx.Battle.Maths;
 using Oathx.Battle.Render;
 
 /// <summary>Fixed-time environmental skill targeting and fire completion.</summary>
-public sealed partial class HomeVirtualWorld
+public abstract partial class PartyVirtualWorld
 {
     /// <summary>Optional ground point queued by an explicit skill action.</summary>
     private F64Vector3D? environmentTarget;
@@ -77,7 +77,8 @@ public sealed partial class HomeVirtualWorld
         if (castingItem == 0)
             return;
 
-        actor.RemoveSkill(skillId);
+        // Shutdown can interrupt the cast after removing its owner.
+        actor?.RemoveSkill(skillId);
         castingItem = 0;
     }
 
@@ -86,7 +87,7 @@ public sealed partial class HomeVirtualWorld
     /// <returns>Optional environmental operation.</returns>
     private HomeEnvironmentSkill EnvironmentSkill(int id)
     {
-        ((HomeVirtualWorldConfigure)configure).environmentSkills.TryGetValue(id, out var effect);
+        ((PartyVirtualWorldConfigure)configure).environmentSkills.TryGetValue(id, out var effect);
 
         return effect;
     }

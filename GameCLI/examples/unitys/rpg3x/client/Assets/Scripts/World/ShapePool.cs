@@ -59,6 +59,7 @@ namespace Oathx.Battle.Render
             else
             {
                 shape.Recycle();
+                shape.transform.SetParent(template.transform.parent, false);
                 available.Push(shape);
             }
 

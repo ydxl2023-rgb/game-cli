@@ -47,6 +47,9 @@ namespace Oathx.Battle.Render
         /// </summary>
         public const string fightState = "Fight";
 
+        /// <summary>Original equipment draw animation.</summary>
+        public const string equipChange = "EquipChange";
+
         /// <summary>Original death parameter.</summary>
         public const string dead = "dead";
 
@@ -242,6 +245,9 @@ namespace Oathx.Battle.Render
             battleResources = resources;
         }
 
+        /// <summary>Duration of the weapon-specific override before runtime clipping.</summary>
+        public float equipDuration { get; private set; }
+
         /// <summary>Install preloaded skill resources and remove legacy animation callbacks.</summary>
         /// <param name="definitions">Exported event presentation data.</param>
         /// <param name="resources">Preloaded shared resources owned by the caller.</param>
@@ -261,6 +267,9 @@ namespace Oathx.Battle.Render
             for (int i = 0; i < overrides.Count; i++)
             {
                 var source = overrides[i].Value ? overrides[i].Value : overrides[i].Key;
+                if (source.name == ActorAnimationNames.equipChange)
+                    equipDuration = source.length;
+
                 var clip = UnityEngine.Object.Instantiate(source);
                 clip.events = Array.Empty<AnimationEvent>();
                 skillClips.Add(clip);
@@ -545,6 +554,9 @@ namespace Oathx.Battle.Render
         {
             if (animator)
             {
+                if (backpack && animationExecution == 0)
+                    animator.speed = walk && speed > 0f ? speed / walkContactSpeed : 1f;
+
                 // The legacy controller uses speed as a Run transition condition.
                 animator.SetFloat(ActorAnimationNames.speed, walk ? 0f : speed);
                 animator.SetBool(ActorAnimationNames.run, !walk && speed > ActorAnimationNames.movingSpeed);
@@ -604,9 +616,112 @@ namespace Oathx.Battle.Render
             previous = current = Vector3.zero;
         }
 
+        /// <summary>Keep the original grip pose when moving a weapon to the spine.</summary>
+        private sealed class BackWeapon
+        {
+            private readonly Transform item;
+            private readonly Transform hand;
+            private readonly Pose grip;
+
+            public BackWeapon(Transform hand)
+            {
+                this.hand = hand;
+                item = hand.GetChild(0);
+                grip = new Pose(item.localPosition, item.localRotation);
+            }
+
+            public void Attach(Transform back, Vector3 position, Quaternion rotation)
+            {
+                item.SetParent(back, false);
+                item.SetLocalPositionAndRotation(position, rotation);
+            }
+
+            public void Draw()
+            {
+                Attach(hand, grip.position, grip.rotation);
+            }
+        }
+
+        private BackWeapon mainHand;
+        private BackWeapon shield;
+        private Transform backpack;
+
+        private readonly List<KeyValuePair<AnimationClip, AnimationClip>> armedMotions = new List<KeyValuePair<AnimationClip, AnimationClip>>();
+        private readonly List<KeyValuePair<AnimationClip, AnimationClip>> freeMotions = new List<KeyValuePair<AnimationClip, AnimationClip>>();
+
+        /// <summary>Keep combat and draw clips intact on this shape's private controller.</summary>
+        private void PrepareUnarmedMotions(AnimatorOverrideController unarmed)
+        {
+            var motions = new List<KeyValuePair<AnimationClip, AnimationClip>>();
+            unarmed.GetOverrides(motions);
+            foreach (var motion in motions)
+            {
+                if (!motion.Value || (motion.Key.name != ActorAnimationNames.idle && motion.Key.name != "Stand"
+                    && motion.Key.name != ActorAnimationNames.walkState && motion.Key.name != "Run"))
+                    continue;
+
+                var clip = UnityEngine.Object.Instantiate(motion.Value);
+                clip.events = Array.Empty<AnimationEvent>();
+                skillClips.Add(clip);
+                armedMotions.Add(new KeyValuePair<AnimationClip, AnimationClip>(motion.Key, skillController[motion.Key]));
+                freeMotions.Add(new KeyValuePair<AnimationClip, AnimationClip>(motion.Key, clip));
+            }
+        }
+
+        /// <summary>Use relaxed locomotion for both hidden and back-mounted weapons.</summary>
+        public void SetWeaponMotions(bool drawn, AnimatorOverrideController unarmed)
+        {
+            if (freeMotions.Count == 0)
+                PrepareUnarmedMotions(unarmed);
+
+            skillController.ApplyOverrides(drawn ? armedMotions : freeMotions);
+        }
+
+        /// <summary>Move equipped items between the hands and the back.</summary>
+        public void SetWeaponDrawn(bool drawn, Transform right, Transform left)
+        {
+            if (!backpack)
+            {
+                backpack = animator.GetComponentsInChildren<Transform>(true)
+                    .FirstOrDefault(bone => bone.name == "backpackShield01");
+                if (!backpack || right.childCount == 0 || left && left.childCount == 0)
+                {
+                    backpack = null;
+
+                    return;
+                }
+
+                mainHand = new BackWeapon(right);
+                if (left)
+                    shield = new BackWeapon(left);
+            }
+
+            if (drawn)
+            {
+                mainHand.Draw();
+                shield?.Draw();
+            }
+            else if (shield == null)
+                mainHand.Attach(backpack, new Vector3(-0.22f, 0.065f, -0.29f), Quaternion.Euler(-90f, 35f, 0f));
+            else
+            {
+                mainHand.Attach(backpack, new Vector3(0.44f, -0.085f, 0.31f), Quaternion.Euler(90f, 49f, 0f));
+                shield.Attach(backpack, new Vector3(-0.215f, -0.12f, 0f), Quaternion.Euler(-90f, 0f, -16f));
+            }
+        }
+
         /// <summary>Reset the existing controller and start with the original equipment pose.</summary>
         internal void Restore(ActorShape template, Transform parent)
         {
+            if (backpack)
+            {
+                mainHand.Draw();
+                shield?.Draw();
+            }
+
+            if (armedMotions.Count > 0)
+                skillController.ApplyOverrides(armedMotions);
+
             transform.SetParent(parent, false);
             transform.localScale = template.transform.localScale;
             heading = template.transform.localRotation;

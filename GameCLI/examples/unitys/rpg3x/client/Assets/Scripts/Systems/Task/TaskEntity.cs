@@ -23,30 +23,15 @@ public sealed class TaskEntity : XEntity
             tasks.Add(task.taskId, Copy(task));
     }
 
-    /// <summary>Merge a newly activated event without replacing main story progress.</summary>
-    /// <param name="task">Server insertion.</param>
-    /// <returns>True on the first notification.</returns>
-    public bool Activate(TaskData task)
-    {
-        return tasks.TryAdd(task.taskId, Copy(task));
-    }
-
     /// <summary>
     /// Resolve the first unclaimed task in chapter order, including pending rewards.
     /// </summary>
     /// <returns>A detached task, or null after the configured chapters end.</returns>
     public TaskData GetCurrentTask()
     {
-        foreach (var chapter in Config.Excel.taskChapterConfig.Values.OrderBy(value => value.ID))
-        {
-            foreach (var id in chapter.TaskIDs)
-            {
-                if (tasks.TryGetValue(id, out var task) && !task.claimed)
-                    return Copy(task);
-            }
-        }
+        var task = DirectorSystem.Current(tasks);
 
-        return null;
+        return task == null ? null : Copy(task);
     }
 
     /// <summary>

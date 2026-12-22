@@ -38,6 +38,9 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Heroes receiving surgery independently of story patients.</summary>
     private readonly HashSet<int> surgeryPatients = new HashSet<int>();
 
+    /// <summary>Elapsed presentation time for the occupied tent's breathing light.</summary>
+    private float clinicLightTime;
+
     /// <summary>Whether a guest is still thanking the chief.</summary>
     internal bool guestSpeaking => speeches.Any(speech => speech.id == -rescueSite);
 
@@ -48,8 +51,8 @@ public sealed partial class HomeDisplayWorld
     }
 
     /// <summary>Brief world-space messages rendered below the main HUD.</summary>
-    private readonly List<(int id, RectTransform panel, float end)> speeches =
-        new List<(int id, RectTransform panel, float end)>();
+    private readonly List<(int id, RectTransform panel, float end, Transform speaker)> speeches =
+        new List<(int id, RectTransform panel, float end, Transform speaker)>();
 
     /// <summary>Shared rounded speech panel with a downward pointer.</summary>
     private Sprite speechPanel;
@@ -59,6 +62,9 @@ public sealed partial class HomeDisplayWorld
 
     /// <summary>Construction views sharing the existing building renderers.</summary>
     private readonly Dictionary<int, FacilityRepairView> facilityRepairs = new Dictionary<int, FacilityRepairView>();
+
+    /// <summary>The spring uses its intact and ruined meshes without a resident NPC.</summary>
+    private Config.Facility springFacility;
 
     /// <summary>Preloaded reusable repair-button prefab.</summary>
     private GameObject repairWidgetTemplate;
@@ -110,6 +116,7 @@ public sealed partial class HomeDisplayWorld
     public void RefreshFacilities(bool animate = true)
     {
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        springLocked = !sceneBindings.springBuilding.gameObject.activeSelf || !master.IsFacilityUnlocked(springFacility.ID);
         bool millOpen = master.IsFacilityUnlocked(millFacility.ID);
         if (animate && millOpen && !lumberMill.unlocked)
         {
@@ -368,10 +375,34 @@ public sealed partial class HomeDisplayWorld
         }
     }
 
+    /// <summary>Send the confirmed dose to the patient, then return the fee to the physician.</summary>
+    internal void PayClinic(int actorId, int facilityId, int medicineId, int currencyId)
+    {
+        if (!TryGetView(actorId, out var patient) || !facilityNpcs.TryGetValue(facilityId, out var doctor))
+            return;
+
+        var seller = doctor.transform;
+        if (pickupHud.Delivery(medicineId) == null)
+        {
+            FlyItem(patient.position + Vector3.up, seller.position + Vector3.up, false, currencyId, true);
+            return;
+        }
+
+        FlyItem(seller.position + Vector3.up, patient.position + Vector3.up, false, medicineId, true);
+        payment.ReturnFee(patient, seller, currencyId);
+    }
+
+    /// <summary>Pin a balloon to the walking attendant instead of the guest.</summary>
+    internal void ShowFacilitySpeech(int facilityId, string message)
+    {
+        ShowRecoverySpeech(-facilityId, message, facilityNpcs[facilityId].transform);
+    }
+
     /// <summary>Show a non-interactive message above the hero who just revived.</summary>
     /// <param name="id">Speaking actor.</param>
     /// <param name="message">Configured line of dialogue.</param>
-    internal void ShowRecoverySpeech(int id, string message)
+    /// <param name="speaker">Optional attendant outside the battle actor registry.</param>
+    internal void ShowRecoverySpeech(int id, string message, Transform speaker = null)
     {
         if (!UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud))
             return;
@@ -397,7 +428,7 @@ public sealed partial class HomeDisplayWorld
         label.alignment = TextAnchor.MiddleCenter;
         label.color = new Color32(65, 38, 23, 255);
         label.text = message;
-        speeches.Add((id, panel.rectTransform, Time.time + (id < 0 ? 1.8f : 3.5f)));
+        speeches.Add((id, panel.rectTransform, Time.time + (id < 0 && !speaker ? 1.8f : 3.5f), speaker));
     }
 
     /// <summary>Build the cream speech balloon once per village visit.</summary>
@@ -444,7 +475,9 @@ public sealed partial class HomeDisplayWorld
             }
 
             Transform view;
-            if (speech.id < 0 && patients.TryGetValue(-speech.id, out var guest))
+            if (speech.speaker)
+                view = speech.speaker;
+            else if (speech.id < 0 && patients.TryGetValue(-speech.id, out var guest))
                 view = guest.transform;
             else
                 TryGetView(speech.id, out view);
@@ -511,7 +544,8 @@ public sealed partial class HomeDisplayWorld
         var glyph = root.Find("ActionIcon").GetComponent<Text>();
         glyph.gameObject.SetActive(cell < 0 && action != "RepairFacility" && action != "Awaken"
             && action != "SwitchStaff" && action != "CastHail");
-        glyph.text = action == "Dismiss" ? "×" : "»";
+        glyph.rectTransform.localScale = action == "DouseFire" ? Vector3.one * 0.65f : Vector3.one;
+        glyph.text = action == "DouseFire" ? "水" : action == "Dismiss" ? "×" : "»";
 
         var icon = root.Find("ActivityIcon").GetComponent<RawImage>();
         icon.gameObject.SetActive(cell >= 0);
@@ -579,6 +613,13 @@ public sealed partial class HomeDisplayWorld
             var parts = facility.ScenePath.Split(new[] { '/' }, 2);
             var sceneRoot = scene.GetRootGameObjects().Single(value => value.name == parts[0]).transform;
             var target = sceneRoot.Find(parts[1]);
+            if (facility.Function == "LifeSpring")
+            {
+                springFacility = facility;
+                facilityBounds.Add(facility.ID, target.Find("Ruined").GetComponent<MeshRenderer>().bounds);
+                continue;
+            }
+
             var renderers = target.GetComponentsInChildren<Renderer>(true);
             var bounds = renderers[0].bounds;
             foreach (var renderer in renderers)
@@ -632,7 +673,7 @@ public sealed partial class HomeDisplayWorld
                     var trees = rule.sites.Select(site => sceneBindings.harvestPoints.Single(anchor =>
                         (anchor.position - new Vector3(site.x, 0f, site.z)).sqrMagnitude < 0.01f)).ToArray();
                     lumberMill = new HomeLumberView(target.Find("Intact/Lumberjack"), trees,
-                        new Vector3(facility.X, 0f, facility.Z), (GameObject)tools[0], strike);
+                        yard, (GameObject)tools[0], strike, rule);
                     millFacility = facility;
                 }
 
@@ -730,8 +771,18 @@ public sealed partial class HomeDisplayWorld
     /// <param name="deltaTime">Running presentation duration.</param>
     private void UpdateFacilityRepairs(float deltaTime)
     {
+        bool treating = occupiedClinic != 0 || surgeryPatients.Count > 0;
+        clinicLightTime = treating ? clinicLightTime + deltaTime : 0f;
+
         foreach (var pair in facilityRepairs)
         {
+            if (treating && clinics.Contains(pair.Key) && (occupiedClinic == pair.Key || surgeryPatients.Count > 0)
+                && !buildingRepairs.ContainsKey(Config.Excel.facilityConfig[pair.Key].BuildingId))
+            {
+                float intensity = 0.65f + 0.35f * Mathf.Cos(clinicLightTime * (2f * Mathf.PI / 3f));
+                pair.Value.SetWindowLight(true, intensity);
+            }
+
             if (pair.Value.isRepairing)
             {
                 pair.Value.Update(deltaTime);

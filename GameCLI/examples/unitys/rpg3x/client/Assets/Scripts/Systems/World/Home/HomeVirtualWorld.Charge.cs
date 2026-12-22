@@ -4,7 +4,7 @@ using Oathx.Battle;
 using Oathx.Battle.Maths;
 
 /// <summary>Path-led skills own navigation from cast acceptance to contact.</summary>
-public sealed partial class HomeVirtualWorld
+public abstract partial class PartyVirtualWorld
 {
     /// <summary>Warrior charge is available only before the first hostile action.</summary>
     internal const int chargeSkillId = 11008;
@@ -140,7 +140,7 @@ public sealed partial class HomeVirtualWorld
             var target = charge.target;
             if (!TryFindActor(target.actorId, out var current) || current != target
                 || target.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero
-                || effects.HasStatus(caster, stunStatus) || IsExpeditionActor(caster) != IsExpeditionActor(target))
+                || effects.HasStatus(caster, stunStatus))
             {
                 caster.InterruptSkill();
 

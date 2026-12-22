@@ -2,7 +2,7 @@ using Oathx.Battle.Maths;
 using Oathx.Pathfinder;
 
 /// <summary>Use the live village grid for noncombat visitors.</summary>
-public sealed partial class HomeVirtualWorld
+public abstract partial class PartyVirtualWorld
 {
     /// <summary>Resolve a blocked task point to a reachable cell inside the interaction radius.</summary>
     /// <param name="target">Configured objective.</param>

@@ -153,6 +153,14 @@ public sealed class UICharacter : UIWidget<VMCharacter>
 
         var config = Config.Excel.itemConfig[item.propId];
         bool pack = config.Type == 2;
+        action.gameObject.SetActive(pack || config.PartType != 0);
+        if (!pack && config.PartType == 0)
+        {
+            description.text = CommonText.GetLegacy(config.Name) + " ×" + item.number;
+            detail.SetActive(true);
+            return;
+        }
+
         var intent = pack ? BagAction.Expand : worn ? BagAction.Remove : BagAction.Wear;
         bool allowed = pack ? master.bag.packs.Count < BagEntity.packSlots
             : worn ? master.bag.items.Count < master.bag.capacity : EquipmentSystem.CanWear(hero, item);

@@ -29,6 +29,8 @@ public sealed partial class HomeSystem : RuntimeSystem
         Subscribe<HomeEntered>(OnHomeEntered);
         Subscribe<HeroSkillsChanged>(OnHeroSkillsChanged);
         Subscribe<HomeKillsSettled>(OnKillsSettled);
+        Subscribe<HomeMealServed>(OnMealServed);
+        Subscribe<HomeMedicineSold>(OnMedicineSold);
         Subscribe<HeroTalentsChanged>(OnTalentsChanged);
         Subscribe<HeroEquipmentChanged>(OnEquipmentChanged);
         Subscribe<ProductionChanged>(OnProductionChanged);
@@ -102,6 +104,18 @@ public sealed partial class HomeSystem : RuntimeSystem
         UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
         SaveCheckpoint(world?.CaptureWorld());
         world?.Shutdown();
+    }
+
+    /// <summary>Deliver the receipt to the active Home simulation.</summary>
+    private bool OnMealServed(HomeMealServed receipt)
+    {
+        return world != null && world.ShowMeal(receipt.heroId);
+    }
+
+    /// <summary>Supply a waiting patient after the sale is confirmed.</summary>
+    private bool OnMedicineSold(HomeMedicineSold receipt)
+    {
+        return world != null && world.SupplyPatients(receipt.sale);
     }
 
     /// <summary>Forward the receipt to the simulation at its next completed frame.</summary>
@@ -200,6 +214,10 @@ public sealed partial class HomeSystem : RuntimeSystem
             return true;
         }
 
+        if (result.operation == TaskOperation.Sow || result.operation == TaskOperation.Harvest
+            || result.operation == TaskOperation.DrawWater || result.operation == TaskOperation.WaterPlot)
+            return world.ShowFarmReceipt(result.operation, master);
+
         if (result.operation == TaskOperation.Collect)
             return widget.ShowSkillFeedback("生产完成，已放入背包");
 
@@ -223,16 +241,30 @@ public sealed partial class HomeSystem : RuntimeSystem
         }
 
         if (mail)
+        {
+            if (result.task != null && Config.Excel.taskConfig[result.task.taskId].Condition == "CollectMail")
+                mail.synchronized = false;
+
             SendMail(MailAction.Sync);
+        }
 
         if (!UISystem.GetSingleton().TryGetWidget<UIHome>(out var widget))
             return false;
 
         widget.Invalidate(master);
-        if (result.status == TaskStatus.Ready)
+        if (result.expeditionId > 0)
+        {
+            var config = Config.Excel.taskConfig[result.expeditionId];
+            var mission = TaskParameters.Read(result.expeditionId);
+            var shops = ((HomeDisplayWorld)world.displayWorld).tradeRoute.businesses;
+            var shop = Array.Find(shops, item => item.materialId == mission.materialId);
+            var cargo = config.Rewards.Find(item => item.Id == mission.materialId);
+            widget.ShowSkillFeedback($"第 {mission.levelNumber} 关胜利，{shop.materialName} +{cargo.Num} 已入库");
+        }
+        else if (result.status == TaskStatus.Ready)
             widget.ShowSkillFeedback("任务条件已完成，点击任务按钮领取奖励并解锁。");
         else if (result.task == null)
-            widget.ShowSkillFeedback("当前任务线已完成。");
+            widget.ShowSkillFeedback("暂时没有急事，留意来信和夜间火堆。");
         else
             widget.ShowSkillFeedback(CommonText.GetConfigured(Config.Excel.taskConfig[result.task.taskId].Description));
 
@@ -291,6 +323,11 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <returns>True after publishing the intention.</returns>
     private bool OnTask(ReqHomeTask request)
     {
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        var task = master.tasks.GetCurrentTask();
+        if (task == null || Config.Excel.taskConfig[task.taskId].Condition == "ServeCustomers")
+            return world.ShowTownReport(master);
+
         XPluginUtility.FireEvent(new TaskActionRequested());
 
         return true;

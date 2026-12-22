@@ -161,6 +161,7 @@ namespace Config
         public const int BUFF_ADD_SHIELD_50 = 10011;
         public const int BUFF_SILENCE_10 = 10012;
         public const int BUFF_GOLDEN_SHIELD = 10013;
+        public const int BUFF_URGENT_TRAVEL = 30001;
         /// <summary>
         /// config BuffConfig table
         /// </summary>

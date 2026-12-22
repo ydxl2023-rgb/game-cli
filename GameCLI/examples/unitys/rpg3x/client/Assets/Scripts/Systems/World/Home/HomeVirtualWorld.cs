@@ -9,10 +9,18 @@ using Oathx.Expression;
 /// <summary>
 /// Encapsulates the Home battle and navigation without Unity presentation dependencies.
 /// </summary>
-public sealed partial class HomeVirtualWorld : VirtualWorld
+public sealed class HomeVirtualWorld : PartyVirtualWorld
+{
+}
+
+/// <summary>Shared fixed-step party combat, including movement, AI, skills and rendering commands.</summary>
+public abstract partial class PartyVirtualWorld : VirtualWorld
 {
     /// <summary>Installed player weapon form used by skill activation rules.</summary>
     private SkillCastCondition playerWeapon;
+
+    /// <summary>Current combat form after the appearance has loaded.</summary>
+    internal SkillCastCondition equippedWeapon => playerWeapon;
 
     /// <summary>Actors whose terminal presentation has already been published.</summary>
     private readonly HashSet<int> deadActors = new HashSet<int>();
@@ -34,6 +42,53 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
 
     /// <summary>Only enemies summoned by this objective can block its completion.</summary>
     private readonly HashSet<int> defenseMembers = new HashSet<int>();
+
+    /// <summary>Active recruitment identities, independent of save-specific hero ids.</summary>
+    private readonly Dictionary<int, int> recruitedActors = new Dictionary<int, int>();
+
+    /// <summary>Only a full wave may trigger its opening casualty, including on reload.</summary>
+    private int pendingCasualty;
+
+    /// <summary>Resolve the last stand on the same simulation tick as the first kill.</summary>
+    private void ResolveLastStand(int enemyId)
+    {
+        if (pendingCasualty == 0 || !defenseMembers.Contains(enemyId))
+            return;
+
+        int recruit = pendingCasualty;
+        pendingCasualty = 0;
+        if (!recruitedActors.TryGetValue(recruit, out int id) || deadActors.Contains(id))
+            return;
+
+        var guard = FindActor(id);
+        guard.SetPropertyBaseValue((int)UnitProperty.Hp, f64.Zero);
+        PublishDeath(guard);
+    }
+
+    /// <summary>Original model scale multiplier awaiting its first rendered pose.</summary>
+    internal readonly Dictionary<int, int> defenseScale = new Dictionary<int, int>();
+
+    private void RegisterDefense(IActor monster)
+    {
+        defenseMembers.Add(monster.actorId);
+        var home = (HomeVirtualWorldConfigure)configure;
+        if (!home.defenses.TryGetValue(defenseTaskId, out var rule))
+            return;
+
+        if (rule.casualty > 0 && defenseMembers.Count == home.spawnGroups.Single(group => group.id == rule.group).count)
+            pendingCasualty = rule.casualty;
+
+        if (rule.target > 0)
+            siegeOrders[monster.actorId] = rule.target;
+
+        var health = monster.GetPropertyValue((int)UnitProperty.MaxHp) * f64.Ratio(rule.health, 100);
+        var attack = monster.GetPropertyValue((int)UnitProperty.Attack) * f64.Ratio(rule.attack, 100);
+        monster.SetPropertyBaseValue((int)UnitProperty.MaxHp, health);
+        monster.SetPropertyBaseValue((int)UnitProperty.Hp, health);
+        monster.SetPropertyBaseValue((int)UnitProperty.Attack, attack);
+        if (rule.size != 100)
+            defenseScale.Add(monster.actorId, rule.size);
+    }
 
     /// <summary>Persistent identity prevents spawning another wave on resume.</summary>
     internal int defenseTaskId { get; private set; }
@@ -102,7 +157,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     /// <summary>
     /// Navigation authority for this world.
     /// </summary>
-    private PathfinderService navigation;
+    protected PathfinderService navigation;
 
     /// <summary>Noncombat worker using the same Home navigation layer.</summary>
     public HomeWorker miner { get; private set; }
@@ -116,9 +171,19 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     private int actorId;
 
     /// <summary>
-    /// Configured locomotion animation speed.
+    /// Current movement speed after equipment and temporary modifiers.
     /// </summary>
-    private f64 speed;
+    private f64 speed
+    {
+        get
+        {
+            var current = actor.GetPropertyValue((int)UnitProperty.Speed);
+            if (configure is HomeVirtualWorldConfigure home && !InCombat(actor) && !masterAI.enabled)
+                return current * home.travelScale;
+
+            return current;
+        }
+    }
 
     /// <summary>
     /// Last accepted navigation position.
@@ -207,22 +272,24 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     /// </summary>
     protected override void OnStartup()
     {
-        var setting = (HomeVirtualWorldConfigure)configure;
+        var setting = (PartyVirtualWorldConfigure)configure;
+        siegeOrders.Clear();
         killCount = setting.checkpoint?.killCount ?? 0;
         defenseMembers.Clear();
+        recruitedActors.Clear();
+        pendingCasualty = 0;
         defenseTaskId = setting.checkpoint?.defenseTaskId ?? 0;
         pendingKills.Clear();
         lumberWorkRaw = setting.checkpoint?.lumberWorkRaw ?? 0;
         f64? elapsed = setting.checkpoint == null ? null : f64.FromRaw(setting.checkpoint.elapsedRaw);
         clock = new WorldClock(setting.time, elapsed);
         clock.minuteChanged += PublishTime;
+        RefreshMealTime(clock.time);
         EmitCommand(RenderCommand.CreateWorldTime(clock.time));
         map = setting.map;
         campId = setting.campId;
         spawn = setting.spawn;
         actorId = setting.actorId;
-        speed = setting.speed;
-
 
         navigation = new PathfinderService(map, new PathfinderOptions
         {
@@ -238,7 +305,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         foreach (var pair in setting.repairObstacles)
             navigation.TrySetObstacle(pair.Key, pair.Value);
 
-        if (!navigation.TryAddAgent(actorId, spawn, speed))
+        if (!navigation.TryAddAgent(actorId, spawn, setting.speed))
             throw new InvalidOperationException("Configured Home spawn is not walkable.");
 
         navigation.SetPassingGroup(actorId, campId);
@@ -257,11 +324,14 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         SetActorPosition(actorId, position);
         EmitCommand(RenderCommand.CreatePose(actorId, position, facing));
         EmitCommand(RenderCommand.CreateLocomotion(actorId, f64.Zero));
-        InstallBuildings(setting);
-        InstallSpring(setting);
-        miner = new HomeWorker(navigation, -61007, new[] { setting.minePoint }, setting.forgePoint, false);
-        var depot = TaskApproach(setting.millPoint, f64.Ratio(5, 2));
-        lumberjack = new HomeWorker(navigation, -61008, setting.timberPoints, depot, true);
+        if (setting is HomeVirtualWorldConfigure)
+        {
+            InstallBuildings(setting);
+            InstallSpring(setting);
+            miner = new HomeWorker(navigation, -61007, new[] { setting.minePoint }, setting.forgePoint, false);
+            lumberjack = new HomeWorker(navigation, -61008, setting.timberPoints, setting.millPoint, true);
+        }
+
         InstallWorldEvents(setting);
         RestoreCasualty(setting.chiefHeroId, actor);
         var control = new MonsterControl(this, actor, null);
@@ -300,6 +370,8 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         ClearTalents(removed.actorId);
         effects?.RemoveActor(removed);
         defenseMembers.Remove(removed.actorId);
+        defenseScale.Remove(removed.actorId);
+        siegeOrders.Remove(removed.actorId);
         monsters.Remove(removed.actorId);
         corpseExpiry.Remove(removed.actorId);
         deadActors.Remove(removed.actorId);
@@ -307,7 +379,6 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         monsterTargets.Remove(removed.actorId);
         combatUntil.Remove(removed.actorId);
         navigation?.RemoveAgent(removed.actorId);
-        RebuildExpeditionRelations();
         if (removed.actorId != actorId)
             return;
 
@@ -323,6 +394,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     {
         if (masterAI != null)
             masterAI.enabled = false;
+        navigationSource = 0;
         effects?.Shutdown();
         effectSources.Clear();
         charges.Clear();
@@ -344,8 +416,6 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         patrolTrail.Clear();
         patrolLeader = 0;
         patrolIndex = 0;
-        expeditionParty.Clear();
-        expeditionEnemies.Clear();
         monsterTargets.Clear();
         navigation = null;
         previousInput = null;
@@ -395,6 +465,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
             }
             if (manual.TryGetMoveDirection(out heading))
             {
+                EndTaskNavigation();
                 masterAI.enabled = false;
                 monsterTargets.Remove(actorId);
                 actor.InterruptSkill();
@@ -423,7 +494,10 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
             skillRequested?.Invoke(skillId, result);
         }
 
+        bool home = this is HomeVirtualWorld;
+        chiefInRange = home && HasNearbyEnemy();
         masterAI.enabled = actor.input is AIMaster && !directional && !movementGoal.HasValue
+            && (!home || chiefInRange && playerWeapon != SkillCastCondition.Any)
             && !requested && !effectMoving && !IsChanneling() && !PreparingFireCast();
         masterAI.Update(step);
 
@@ -451,9 +525,15 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         navigation.Update(step, 4);
         UpdateCharges();
         UpdateMonsters(true);
-        UpdateLumber(step);
-        miner.Update(step, miner.recruited && !deadActors.Contains(miner.destinationId));
+        if (miner != null)
+        {
+            UpdateLumber(step);
+            miner.Update(step, miner.recruited && !deadActors.Contains(miner.destinationId));
+        }
         UpdateEffectMovement();
+        if (navigationSource != 0 && (!movementGoal.HasValue || !navigation.HasDestination(actorId) || InCombat(actor)))
+            EndTaskNavigation();
+
         navigation.TryGetAgentState(actorId, out var navigationState);
         var displacement = F64Vector3D.FromRaw(navigationState.position.RawX - position.RawX, 0,
             navigationState.position.RawZ - position.RawZ);
@@ -490,29 +570,35 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         if (state != VirtualWorldState.Running)
             return false;
 
-        var setting = (HomeVirtualWorldConfigure)configure;
+        var setting = (PartyVirtualWorldConfigure)configure;
         var group = setting.spawnGroups.Single(value => value.id == groupId);
         var random = new WorldSpawnRandom(spawnRandom.state);
-        if (!TryPrepareWave(group, random, 0, out var points))
+        if (!TryPrepareWave(group, random, out var points))
             return false;
 
         if (taskId != 0)
         {
             defenseTaskId = taskId;
             defenseMembers.Clear();
+            pendingCasualty = 0;
         }
 
-        SpawnWave(group, random, points, false, taskId != 0);
+        SpawnWave(group, random, points, taskId != 0);
         spawnRandom = random;
 
         return true;
     }
 
-    /// <summary>Advance at most one tick of work and cross a payment boundary only on delivery.</summary>
-    /// <param name="step">Fixed simulation interval.</param>
+    /// <summary>Update tree footprints between simulation steps.</summary>
+    public void SyncTrees(HomeGrove grove)
+    {
+        grove.SyncObstacles(navigation);
+    }
+
+    /// <summary>Record harvesting at pickup and credit timber only at the depot.</summary>
     private void UpdateLumber(f64 step)
     {
-        if (lumberPeriodRaw == 0 || !millOperational)
+        if (lumberPeriodRaw == 0 || !millOperational || lumberjack.grove == null)
         {
             lumberjack.Update(step, false);
 
@@ -520,8 +606,12 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         }
 
         long left = lumberPeriodRaw - lumberWorkRaw % lumberPeriodRaw;
+        int revision = lumberjack.grove.revision;
         int delivered = lumberjack.deliveries;
         lumberjack.Update(step, true, left <= step.Raw);
+        if (revision != lumberjack.grove.revision)
+            eventRevision++;
+
         if (lumberjack.deliveries != delivered)
         {
             lumberWorkRaw += left;
@@ -540,11 +630,11 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
             worldId = fightId,
             elapsedRaw = clock.elapsedSeconds.Raw,
             lumberWorkRaw = lumberWorkRaw,
+            workerCuts = lumberjack?.grove?.Capture(),
             defenseTaskId = defenseTaskId,
             killCount = killCount,
             kills = pendingKills.ToList(),
-            fallenHeroes = defenders.Where(pair => deadActors.Contains(pair.Value)
-                && !expeditionParty.ContainsKey(pair.Value)).Select(pair => pair.Key).OrderBy(id => id).ToList(),
+            fallenHeroes = defenders.Where(pair => deadActors.Contains(pair.Value)).Select(pair => pair.Key).OrderBy(id => id).ToList(),
             spawnRandomState = spawnRandom.state,
             damageRandomState = damageRandom.state,
             events = scheduler.Capture().Select(value => new WorldEventCheckpoint
@@ -558,6 +648,9 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         foreach (var pair in defenders)
         {
             var control = monsterControls[pair.Value];
+            if (control.lastMeal >= 0)
+                checkpoint.meals.Add(pair.Key, control.lastMeal);
+
             if (control.aftercare && control.onDuty && !deadActors.Contains(pair.Value))
             {
                 var point = GetActorPosition(pair.Value);
@@ -573,8 +666,8 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
             }
         }
 
-        if (deadActors.Contains(actorId) && !expeditionParty.ContainsKey(actorId))
-            checkpoint.fallenHeroes.Add(((HomeVirtualWorldConfigure)configure).chiefHeroId);
+        if (deadActors.Contains(actorId))
+            checkpoint.fallenHeroes.Add(((PartyVirtualWorldConfigure)configure).chiefHeroId);
 
         foreach (var pair in monsters)
         {
@@ -588,6 +681,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
             {
                 actorId = pair.Key,
                 defenseMember = defenseMembers.Contains(pair.Key),
+                targetBuildingId = siegeOrders.TryGetValue(pair.Key, out int targetId) ? targetId : 0,
                 characterId = pair.Value,
                 campId = monster.campId,
                 xRaw = point.RawX,
@@ -598,7 +692,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
             });
         }
 
-        foreach (var item in ((HomeVirtualWorldConfigure)configure).buildings)
+        foreach (var item in ((PartyVirtualWorldConfigure)configure).buildings)
         {
             checkpoint.buildings.Add(new WorldBuildingCheckpoint
             {
@@ -617,7 +711,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     /// <returns>New runtime skill or null for an unavailable rank.</returns>
     public ActorSkill CreateSkill(int id, int level)
     {
-        var setting = (HomeVirtualWorldConfigure)configure;
+        var setting = (PartyVirtualWorldConfigure)configure;
         if (!setting.ranks.TryGetValue((id, level), out var template))
             return null;
 
@@ -686,14 +780,14 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     /// <param name="definition">Detached skill metadata.</param>
     public void ConfigureSkill(WorldSkillConfigure definition)
     {
-        ((HomeVirtualWorldConfigure)configure).skills[definition.skill.skillId] = definition;
+        ((PartyVirtualWorldConfigure)configure).skills[definition.skill.skillId] = definition;
     }
 
     /// <summary>Apply the shield capability of the resolved player equipment.</summary>
     /// <param name="enabled">Whether an equipped shield permits block rolls.</param>
     public void SetPlayerBlock(bool enabled)
     {
-        ((HomeVirtualWorldConfigure)configure).canBlock = enabled;
+        ((PartyVirtualWorldConfigure)configure).canBlock = enabled;
     }
 
     /// <summary>Install the weapon form after equipment and animation preparation.</summary>
@@ -776,7 +870,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     /// <param name="timelines">Timing exported from the newly selected weapon controller.</param>
     public void SetSkillTimelines(IReadOnlyDictionary<string, SkillTimeline> timelines)
     {
-        ((HomeVirtualWorldConfigure)configure).skillTimelines = timelines;
+        ((PartyVirtualWorldConfigure)configure).skillTimelines = timelines;
         foreach (var skill in actor.GetSkills().Cast<ActorSkill>())
         {
             if (EnvironmentSkill(skill.skillId) == null)
@@ -792,7 +886,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         if (string.IsNullOrEmpty(animation))
             return null;
 
-        ((HomeVirtualWorldConfigure)configure).skillTimelines.TryGetValue(animation, out var timeline);
+        ((PartyVirtualWorldConfigure)configure).skillTimelines.TryGetValue(animation, out var timeline);
 
         return timeline;
     }
@@ -804,10 +898,17 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     /// <returns>Whether the destination was accepted.</returns>
     public bool RequestMove(F64Vector3D target)
     {
+        return RequestMove(target, null);
+    }
+
+    internal bool RequestMove(F64Vector3D target, IReadOnlyList<BattleEffectDefinition> commands)
+    {
         RequireRunning();
+        EndTaskNavigation();
         if (actor?.input is not AIMaster manual || !navigation.TryFindPath(position, target, out var path))
             return false;
 
+        BeginTaskNavigation(commands);
         manual.SetDestination(target);
 
         return true;
@@ -941,7 +1042,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
 
     /// <summary>Register factories and restore the atomic event checkpoint before play.</summary>
     /// <param name="setting">Resolved logical configuration.</param>
-    private void InstallWorldEvents(HomeVirtualWorldConfigure setting)
+    private void InstallWorldEvents(PartyVirtualWorldConfigure setting)
     {
         uint seed = setting.checkpoint?.spawnRandomState ?? 0;
         spawnRandom = new WorldSpawnRandom(seed == 0 ? (uint)fightId : seed);
@@ -956,6 +1057,13 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
             foreach (var saved in setting.checkpoint.monsters.OrderBy(value => value.actorId))
             {
                 var monster = AddActor(saved.characterId, saved.actorId, saved.campId);
+                if (saved.targetBuildingId > 0)
+                    siegeOrders[saved.actorId] = saved.targetBuildingId;
+
+                // A configured defense target takes precedence over the original spawn order.
+                if (saved.defenseMember)
+                    RegisterDefense(monster);
+
                 monster.SetPropertyBaseValue((int)UnitProperty.Hp,
                     f64.Min(f64.FromRaw(saved.hpRaw), monster.GetPropertyValue((int)UnitProperty.MaxHp)));
                 var requested = F64Vector3D.FromRaw(saved.xRaw, saved.yRaw, saved.zRaw);
@@ -966,8 +1074,6 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
                 SetActorPosition(saved.actorId, point);
                 EmitCommand(RenderCommand.CreatePose(saved.actorId, point, F64Vector3D.Zero));
                 monsters.Add(saved.actorId, saved.characterId);
-                if (saved.defenseMember)
-                    defenseMembers.Add(saved.actorId);
 
                 InstallMonsterAI(monster, saved.characterId);
                 monsterControls[saved.actorId].hasEnteredVillage = saved.hasEnteredVillage;
@@ -1003,10 +1109,14 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
 
     /// <summary>Install detached attributes and effect services.</summary>
     /// <param name="setting">Prepared product data.</param>
-    private void InstallBattleEffects(HomeVirtualWorldConfigure setting)
+    private void InstallBattleEffects(PartyVirtualWorldConfigure setting)
     {
         foreach (var property in setting.properties)
             actor.AddProperty(property.Key, property.Value);
+
+        if (!actor.TryGetProperty((int)UnitProperty.Speed, out _))
+            actor.AddProperty((int)UnitProperty.Speed, setting.speed);
+
         effects = new BattleEffectRuntime(new HomeEffectHost(this), (int)UnitProperty.Hp,
             (int)UnitProperty.MaxHp, (int)UnitProperty.Mp, (int)UnitProperty.MaxMp, (uint)fightId);
         effects.hit += OnEffectHit;
@@ -1018,6 +1128,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     /// <param name="value">Immutable minute sample.</param>
     private void PublishTime(WorldTime value)
     {
+        RefreshMealTime(value);
         EmitCommand(RenderCommand.CreateWorldTime(value));
     }
 
@@ -1099,7 +1210,10 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
             return;
 
         if (monsters.TryGetValue(value.actorId, out int monsterId))
+        {
             RecordKill(monsterId);
+            ResolveLastStand(value.actorId);
+        }
 
         OnTalentDeath(value);
         combatUntil.Remove(value.actorId);
@@ -1110,23 +1224,13 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
             eventRevision++;
 
         if (value == invasionTarget)
-            RefreshInvasionTarget((HomeVirtualWorldConfigure)configure);
+            RefreshInvasionTarget((PartyVirtualWorldConfigure)configure);
 
         value.InterruptSkill();
         foreach (var buff in value.GetBuffs().OfType<EffectBuff>().ToArray())
             effects.RemoveBuff(buff);
 
         EmitCommand(RenderCommand.CreateLocomotion(value.actorId, f64.Zero));
-        if (expeditionParty.ContainsKey(value.actorId))
-        {
-            if (value != actor)
-                navigation.RemoveAgent(value.actorId);
-
-            EmitCommand(RenderCommand.CreateAnimation(value.actorId, "Dead"));
-
-            return;
-        }
-
         if (value == actor || defenders.ContainsValue(value.actorId))
         {
             if (value != actor)
@@ -1139,7 +1243,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         if (monsterControls.ContainsKey(value.actorId))
         {
             navigation.RemoveAgent(value.actorId);
-            if (monsters.ContainsKey(value.actorId) || expeditionEnemies.Contains(value.actorId))
+            if (monsters.ContainsKey(value.actorId))
                 corpseExpiry.Add(value.actorId, currentTick + f64.CeilToInt(f64.FromInt(6) / deltaTime));
         }
     }
@@ -1149,12 +1253,12 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     private void RecordKill(int monsterId)
     {
         var members = new List<int>();
-        if (!IsExpeditionActor(actor) && Stat(actor, UnitProperty.Hp) > f64.Zero)
-            members.Add(((HomeVirtualWorldConfigure)configure).chiefHeroId);
+        if (Stat(actor, UnitProperty.Hp) > f64.Zero)
+            members.Add(((PartyVirtualWorldConfigure)configure).chiefHeroId);
 
         foreach (var pair in defenders)
         {
-            if (TryGetDefender(pair.Key, out var guard) && !IsExpeditionActor(guard)
+            if (TryGetDefender(pair.Key, out var guard)
                 && Stat(guard, UnitProperty.Hp) > f64.Zero)
                 members.Add(pair.Key);
         }
@@ -1179,11 +1283,11 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
     private sealed class HomeEffectHost : BattleEffectHost
     {
         /// <summary>World owning this adapter.</summary>
-        private readonly HomeVirtualWorld world;
+        private readonly PartyVirtualWorld world;
 
         /// <summary>Bind an existing world.</summary>
         /// <param name="owner">Owning simulation.</param>
-        public HomeEffectHost(HomeVirtualWorld owner)
+        public HomeEffectHost(PartyVirtualWorld owner)
         {
             world = owner;
         }
@@ -1348,7 +1452,7 @@ public sealed partial class HomeVirtualWorld : VirtualWorld
         /// <returns>Result of the world operation.</returns>
         public override BattleBuffDefinition CreateBuff(int id)
         {
-            return ((HomeVirtualWorldConfigure)world.configure).buffs[id];
+            return ((PartyVirtualWorldConfigure)world.configure).buffs[id];
         }
     }
 }

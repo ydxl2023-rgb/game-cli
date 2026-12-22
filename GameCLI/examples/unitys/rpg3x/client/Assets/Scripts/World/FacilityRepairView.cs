@@ -139,14 +139,15 @@ namespace Oathx.Battle.Render
 
         /// <summary>Light only the masked panes of a completed, standing building.</summary>
         /// <param name="lit">Whether the building has power at night.</param>
-        public void SetWindowLight(bool lit)
+        /// <param name="intensity">Multiplier for the authored pane emission.</param>
+        public void SetWindowLight(bool lit, float intensity = 1f)
         {
             var material = materials[0];
             if (!isComplete || !material.IsKeywordEnabled("_EMISSION"))
                 return;
 
             renderer.GetPropertyBlock(windows, 0);
-            windows.SetColor("_EmissionColor", lit ? material.GetColor("_EmissionColor") : Color.black);
+            windows.SetColor("_EmissionColor", lit ? material.GetColor("_EmissionColor") * intensity : Color.black);
             renderer.SetPropertyBlock(windows, 0);
         }
 

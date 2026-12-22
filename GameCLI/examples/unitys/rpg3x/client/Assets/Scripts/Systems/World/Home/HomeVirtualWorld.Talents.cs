@@ -5,7 +5,7 @@ using Oathx.Battle;
 using Oathx.Battle.Maths;
 
 /// <summary>Simulation-owned talent ranks, cooldowns and source-specific periodic effects.</summary>
-public sealed partial class HomeVirtualWorld
+public abstract partial class PartyVirtualWorld
 {
     private sealed class Training
     {
@@ -1585,7 +1585,7 @@ public sealed partial class HomeVirtualWorld
 
     private void UpdateBeast(IActor owner, Training t)
     {
-        bool active = Form(owner) == SkillCastCondition.Bow && !IsExpeditionActor(owner)
+        bool active = Form(owner) == SkillCastCondition.Bow
             && Stat(owner, UnitProperty.Hp) > f64.Zero;
         if (!active)
         {
@@ -1600,7 +1600,7 @@ public sealed partial class HomeVirtualWorld
             if (currentTick < t.respawn)
                 return;
 
-            var candidate = ((HomeVirtualWorldConfigure)configure).spawnGroups.SelectMany(g => g.candidates)
+            var candidate = ((PartyVirtualWorldConfigure)configure).spawnGroups.SelectMany(g => g.candidates)
                 .FirstOrDefault(x => x.characterId == 28015);
             if (candidate == null || !TryReserveMonsterSpawn(int.MinValue, point, out var spawn, new List<F64Vector3D> { point }))
                 return;
@@ -1617,7 +1617,6 @@ public sealed partial class HomeVirtualWorld
             companion.SetPropertyBaseValue((int)UnitProperty.Attack, Percent(owner, 35));
             companion.SetPropertyBaseValue((int)UnitProperty.Defense, Percent(owner, 60, UnitProperty.Defense));
             InstallCombatAI(companion, candidate);
-            RebuildExpeditionRelations();
         }
 
         var beast = t.beast;

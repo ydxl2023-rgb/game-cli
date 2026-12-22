@@ -1,0 +1,190 @@
+# 小镇任务调度
+
+## 玩家能看到什么
+
+玩家完成首次点火后，健康的火堆在夜间未点燃或烧尽时，任务栏提示重新点燃。燃料降到预警值时改为添柴。库存不足时「前往」使用 shortageGuide，当前引导玩家在大门旁拾取木材。点火、添柴仍然走原来的交互和库存校验。首次点火主线不重置，重复守夜没有额外奖励。天亮、建筑损毁或条件解除时撤回未完成的临时提醒。
+
+点火伏击期间优先引导村长清场，村长也倒下时可直接求助。首次阵亡引导优先于守夜。加伦复活后触发的招募申请保留完整后续委托。高优先级任务结束后回到先前进度。普通任务仍然遵循章节和 TaskIDs 的顺序。
+
+## 配置
+
+编辑 config/propTaskDirector.xlsx 和 config/propTask.xlsx，使用 e2cs 导出。规则引用的目标必须已在 TaskChapter 中，且不得兼作无条件主线。重复任务用独立编号，避免重置剧情或重复发放剧情奖励。
+
+| 字段 | 约定 |
+| --- | --- |
+| ID | 规则的持久化编号，已有编号不要复用 |
+| TaskId | 任务入口，每个任务只挂一条规则 |
+| Condition | Oathx.Expression 布尔查询，无写操作 |
+| Mode | Once 为一次性剧情，可带 followUps。While 为单步提醒，条件不成立自动撤销，条件再次满足可再派发 |
+| Priority | 可插队任务按优先级降序，同分按章节顺序 |
+| Interrupt | 1 可插队，0 等普通主线结束 |
+| CooldownMinutes | 两次派发间隔的游戏分钟数，0 不限制 |
+| DailyLimit | 以黎明换日，0 不限次数 |
+
+| 入口 | 优先级 | 条件 |
+| --- | ---: | --- |
+| 62011 唤醒灵魂医者 | 110 | deadHeroes > 0 |
+| 63001 重新点火 | 100 | night && fireReady && !lit |
+| 59023 添柴 | 85 | night && fireReady && lit && fuel <= warning |
+| 62021 招募申请 | 70 | HasHeroDied(senderRecruitId) && HasHeroRevived(senderRecruitId) && !HasCompleted(completionTaskId) |
+
+时间量为 day、hour、season、night。day 从开局的 1 开始，已扣除秋季起始偏移。火堆量为 fireReady、lit、fuel、warning。角色和经营量为 level、heroes、deadHeroes、enemies、damagedBuildings、facilities、completedTasks、customerStage、wood、gold、diamonds。heroes 只计解锁的招募角色，damagedBuildings 只计已被摧毁的建筑。复活申请使用本条任务的 senderRecruitId 和 completionTaskId。HasHeroDied 与 HasHeroRevived 以招募任务编号为参数，查询 Home 记录的历史事实。版本 29 开始由 hero_history 保存，未记录的旧战斗不会根据游戏天数推断。完成申请和后续招募使用不同的任务编号。
+
+可使用 HasCompleted(59018) 和 IsFacilityUnlocked(1) 查询已领取任务和已开放设施。第二天旅店申请的候选条件为 day >= 2 && HasCompleted(59018) && !IsFacilityUnlocked(1)。当前未启用该规则，既有章节顺序不变。
+
+## 新任务的复用判断
+
+先在有效章节中找相近任务，核对触发条件、执行步骤和结算能否组合。能配表就只改表并导出。无法组合时，先记录缺少的能力和现有配置的限制，再补最小的通用机制。每次新增能力，都在本页补充配置方法、适用范围和验证过的例子。
+
+| 需求 | 可参考的现有配置 | 更换内容 |
+| --- | --- | --- |
+| 某位英雄复活后发起申请 | 62021 与调度规则 2 | 发信人、完成记录、信件编号和后续任务 |
+| 开垦并播种多块田 | 62026 | Target、countGrowing、reservePlots |
+| 邀请英雄协助修复建筑 | 62001 | 设施、帮手招募记录、木材用量和奖励 |
+| 新增一笔木材交付订单 | 62012、62016、62013 | 买家、订单信、交付资源和收款任务 |
+
+## 新增同类任务
+
+任务内容、人物、数量、解锁时机和后续步骤由表维护。禁止在 Systems 按剧情任务编号分支、用同类型的第一条记录推断用途，或用某个角色的名字选择发信人。
+
+1. 在 propTask.xlsx 复制同类记录，使用新编号，编辑 Parameters、Target、Rewards、AutoReceive，将任务放入 TaskChapter.TaskIDs。复制普通任务时不复制 binding 或 workerRole。
+2. 条件派发的入口另在 propTaskDirector.xlsx 配置。将支线的后续编号写入入口的 followUps，顺序仍由章节决定。新邮件使用未占用的 letterId。
+3. 用 e2cs 导出并同步到 Unity，运行 python migration/modules/task-system/verify.py 检查表、运行时副本、重复绑定和编号引用。
+4. 在隔离存档验证派发、操作、结算、重登和重复操作。检查器不执行 C#，无法代替运行测试。
+
+| 配置项 | 用途 |
+| --- | --- |
+| guide | Mailbox、Pickup、Board、Tree、Hearth、Field 为导航目标。Approach 只走近，Description、Caption、Raid、Skill 交给提示或技能界面。留空沿用设施位置 |
+| shortageGuide / guideRadius | 缺料时改走其他目标。邮箱交互距离使用 guideRadius |
+| activity / facilityAction | activity 走交互校验，facilityAction 结算 unlockFacilities。解锁动作可以同时开启两项 |
+| actionLabel / readyLabel / hideProgress | 任务栏操作文案、可领取时的按钮和进度可见性 |
+| waterHint / wetHint / pourHint | 缺水、已浇水和准备浇灌的提示 |
+| senderRecruitId / completionTaskId | 复活申请的发信人招募记录和支线完成记录。沿用相同的调度表达式即可更换英雄。deathTaskId 仅用于旧档死亡引导关联 |
+| helperRecruitId / peaceful | 指定伐木帮手和招募英雄的非战斗收武器状态。两者独立配置 |
+| allowLogging / countStock | 当前任务开放手动伐木。countStock 使用已有库存累计目标 |
+| countGrowing / Target / reservePlots | countGrowing 开启时按已播种地块计数，关闭时只计新播种动作。reservePlots 指定优先使用木材的田地数量。地块目标不可超过场景容量 |
+| customerId / paymentTaskId | 顾客模型和收款任务。按信件编号选择当前访客，村口的木材交付台一次接待一位 |
+| orderLetterId / resource | StockOrder 绑定订单信和 costs 中的交付资源。结算沿用木材业务的定价 |
+| busy / idle | 提供给调度表达式的当前任务状态 |
+| binding | BoardSupply、FuelSupply、Logging、Hearth、Refill、TimberMarket、SpiritGuide 各指定一份共享场景配置。多条剧情可使用相同动作 |
+| workerRole | 指定持续生产岗位，独立于普通招募任务。同岗位只有一条生产入口 |
+
+C# 负责执行已经支持的动作、校验消耗和记录进度。新的动作类型、场景交互或表达式函数需要实现对应执行代码。
+
+## 运行与验收
+
+Home 使用已有逻辑存档点进行评估，包括游戏整点、事件变更和燃料阈值跨越。首次实际点火及添柴成功后也刷新。避免以渲染帧频率读库。LocalServer 在同一个 SaveWorld 事务内计算、更新存档并在有变化时下发任务快照。SQLite 版本 25 的 task_dispatch 记录派发日、分钟和次数。客户端和服务端共用 DirectorSystem.Current。引导、移动、消耗与领取仍由原有系统执行。
+
+隔离档回归覆盖首日教学、提前点火、低燃料、耗尽、重复提交、跨日撤销、死亡优先、牧师申请、重开数据库和拒绝更高版本。另在 Play Mode 从木材订单进入夜间，点击前往、点火，核对扣木材一次并恢复订单。验收记录在 runs/20261218-director。
+
+## 伐木区与树木存量
+
+沿用 propTask.xlsx 中 binding 为 Logging 的配置。新增砍伐点时，在 Home 场景给树添加 ChopPoint，加入 HomeSceneBindings.harvestPoints，并在 sites 内填写对应条目。id 是跨存档的稳定标识，不随数组排序变化，不回收旧编号。x、z 是村长、帮手或伐木工的站位，trunkX、trunkZ 是树干中心，供树根旋转、动态阻挡和泥坑定位使用。保持站位在树干阻挡之外，避开栅栏与其他静态障碍。
+
+wood 是每棵树初始可采木材量。村长和帮手按 swings 与 secondsPerSwing 完成一轮，各消耗自己占用的树的一份余量。伐木工在采完时扣一份，送至堆场才增加木材。shakeDegrees 控制挥斧时的摇动角度。砍完释放阻挡，种子掉到站位。seedId 引用 propItem，seedCount 为每棵树掉落数量，seedReach 为自动拾取距离。背包无空位且无法堆叠时留在原地，腾出空间后离开拾取范围再靠近。
+
+SQLite 版本 30 的 timber_tree 按树编号记录累计采伐数、其中的伐木工采伐数和种子拾取标记。跨日和读档均不刷新树木。当前只保留泥坑及种子，未开放播种。
+
+## 入侵波次的进攻目标
+
+propWorldSpawn.xlsx 的 TargetBuildingId 填 propBuilding.ID。0 沿用村庄默认目标，优先生命之泉，再选泉边存活建筑。非零时该组的时间轴、任务或其他刷怪入口均继承该建筑。目标建筑必须存在于当前世界并与怪物敌对。
+
+DefendVillage 在 propTask.xlsx 的 Parameters 中可用 raidBuildingId 覆盖组目标。抢粮任务 62019 使用 {"raidGroupId":3,"raidBuildingId":100001} 指向旅店，伐木区任务 65011 使用 {"raidGroupId":3,"raidBuildingId":99992} 指向伐木场。其他参数保持原义。未填或为 0 时继承组目标。新增同类任务只需配置。
+
+每只怪在出生时记录命令，存入 world_monsters.target_building_id。旧存档的守卫波次按 defense_task 和 defense_member 恢复任务指令。嘲讽与伤害仇恨可临时改变目标，失去仇恨后继续进攻。建筑被毁时回到村庄默认目标，修好后恢复命令。共用流场只用于其对应的建筑，其他建筑走各自攻击范围内的可达站位。
+
+## 伐木引导与狭窄通道
+
+当任务的 guide 或缺料时的 shortageGuide 为 Tree，点击任务条后由 Home 在已完成的逻辑步从空闲砍伐位中选出可达路径代价最低的位置。引导与自动行走共用这一位置。helperRecruitId 指定的同行英雄会同时出发，使用另一棵树。手动操作取消引导。附近出现砍伐按钮的判断仍使用 logging.reach。
+
+遇到拥堵时先使用 TryApproach 绕开占用格。单出口被同组空闲角色挡住时，村长可通过 PathfinderService.TryYieldPassage 请求让路，优先使用前方通道的侧边格。建筑、医师站位和敌方不参与让路。回归时检查医院门侧袋形区域、木材不足时点击前往、采够后再次点击返回旅店。使用独立测试档，跨夜前注意添柴任务的优先级。
+
+## 任务栏自动前往时的临时 BUFF
+
+在 propTask.xlsx 的 Parameters 中配置 `"onNavigate":[["AddBuff",30001]]`。该数组只接受战斗效果器的 AddBuff 指令。BUFF 编号必须存在于 propBuff.xlsx。没有配置时保持原来的移动方式。普通地面点击、摇杆移动和仅显示任务指引不会触发。
+
+紧急赶路 BUFF_URGENT_TRAVEL 的 Effects 为 `[["Attr",[["MUL",502,60]]]]`。502 是 Speed，60 表示增加 60%。Duration 为 0，由本次导航管理生命周期，使用独立互斥组并限制为一层。到达、改道、取消任务指引、手动接管或进入战斗时，仅回收本次导航添加的实例。不要复用会叠加或替换战斗 BUFF 的分组。
+
+例如救援 59005 和浇灭医院大火 59004 复用同一配置。修改速度只改 BUFF 的 Effects。任务仅引用编号，新增任务无须按任务 ID 修改移动逻辑。
+
+## 秋季开局与第一章（2026-12-22）
+
+按 migration/modules/prebattle-reference/chapter-task-order.csv 的第一章节奏安排救火、招募、医治、召集、补给和出征。保留本项目的任务信、绷带、医院防守和篝火，主线不再按日期等候经营订单。
+
+1. 商店灭火后取得两份木材，立即修复商店。收取旅店来信，带绷带到大门处救治并招募加伦。
+2. 拾取两份木材，扑灭医院大火并修复医院。医院返还两份木材。加伦入院后帐篷灯光缓慢明暗变化。医师开方，村长到商店买宁神花并交付制药。加伦出院时门口播放治疗特效，随后付费并参加防守。TreatGuest 任务开启 walkOut 后，可用 speech 配置出院气泡。气泡跟随 rescueTaskId 对应的角色，留空则不显示。例如 59009 配置“我终于康复了”。
+3. 保卫医院，扑灭旅店大火并修复旅店。加伦提醒天黑前生火。规则 38 在首日白天提供巡视提示，规则 37 自首日下午 16 点起一次性派发拾柴、点火和后续主线。前面的救援任务尚未完成时仍按章节顺序推进。已有木材计入拾柴进度。
+4. 点火后守卫火堆、复活加伦、到医院买药治疗、解锁狮鹫、吹哨并审批牧师申请，接到伊芙的来信后采药招募。伊芙入队后在水井和火堆之间进行四波防守。清场后买鱼、制作炸鱼、补给。接受商人求援后，加伦和伊芙即可前往暮色森林。首次出征胜利后再招募影刃凯、托比、莉娜。首夜守火仍由夜间条件触发。
+
+TimberMarket 绑定的 openAfter 同时控制顾客、店铺营业和经营信件。Farming 绑定指向开田任务，只有该任务已激活或完成，才允许操作田地，救火取水独立可用。旧档已发任务保留进度，已获得的设施、资源和英雄不重置。
+
+2026-12-22 在独立存档加速试玩，关闭常规定时刷怪，实测从三处救火到四人出征编队。模拟第四天未通关和已领取第十关奖励两种状态，核对开田、经营与邮件派发。记录见 runs/20261222-intro/verified.txt。
+
+- Home 配置 travelSpeed 为 5，按村长基础速度换算非战斗移动倍率，紧急引导叠加 60% 后基准速度为 8。装备和其他属性修正仍参与计算。战斗和自动索敌沿用战斗速度。
+
+首夜守火优先级为 90，高于添柴预警 85，低于实际熄火 100 和英雄阵亡 110。首夜中途进入预警区时，先让防守结算，之后再提醒添柴。
+
+2026-12-21 使用临时独立存档进行 Play Mode 回归。测试自动点击并加速运行，关闭常规定时刷怪，保留任务调度和实际战斗。收信至点火、首夜防守走实机流程。第二、第三天在另一测试库设置天数和前置完成状态，核验派发与拦截。记录见 runs/20261221-first-day/verified.txt。
+
+## 任务木材与水井
+
+FuelSupply 的 points 定义地面木材点位，slots 决定每批最多展示多少份，amount 为单份数量，pickupRadius 为自动拾取距离。当前在救援点周围布置五份。物体在接到任务前已可见，只有当前任务允许时才响应点击和接近。每份独立扣除，拾取间隔沿用物品飞行时长。地面剩余点位沿用 village_fire.boards 保存。
+
+- 配置 guide 为 Board，用于医院修复前的两份木材、点火前的三份木材、首次木材订单一份。countStock 开启时按库存计算，否则计本任务实际拾取量。
+- 配置 shortageGuide 为 Board 时，木材不足才引导拾取。修复、点火、添柴及耕地按各自需求校验。当前批次拾完仍有缺口时，仅补足缺口，单批不超过 slots。
+- Logging 绑定仍提供工人用的林区、树木和斧头配置。allowLogging 关闭时禁止村长手动砍伐，不影响招募的伐木工。订单对应的收集任务改用 CollectResource。
+- 暂停生命之泉时，保留停用的场景绑定，移出章节并撤掉派发规则。水井取水点使用 CONST_HOME_FARM 的 wellX、wellZ。序章宁神花改为商店购买。调整水井后要重新烘焙 HomeGrid。
+
+
+## 篝火伏击与牧师招募
+
+- 任务 59022 完成后进入 59036。沿用 DefendVillage 的事件组 9 和火堆目标，不再等到夜晚，也不在每次添柴时刷新。已完成 62027 的旧档跳过本次伏击。
+- raidCasualtyRecruitId 是可选的招募任务编号。配置后，整波首名敌人倒地时让指定守军一同阵亡，走现有的阵亡、寻路移除、动画、存档和复活流程。读取未清完的残阵不会重演这次牺牲。其余防守战不设置该字段。
+- IsHeroFallen 检查当前阵亡名单。HasHeroDied、HasHeroRevived 记录历史。defenseEnemies 只统计当前防守任务的存活敌人。chiefFallen 表示村长也已倒下。
+- 调度规则 30 在加伦倒下且本波有余敌时临时显示 59037。counterWeapon 指定切换的武器，当前是 SwordShield。村长靠近余敌松开摇杆正常攻击，清场后自动撤销引导。若同时清场则直接引导灵魂医者。
+- 规则 1 解锁灵魂医者并首次复活。规则 34 在复活点已解锁但加伦仍倒地时引导复活。规则 36 在复活后的医院治疗期间显示 59042。治疗结束再进入对话 62027。
+- 吹哨 59013 后，规则 2 发出 62021，村长批准后依次完成 62022、62023 和 59019。任务信按各自的 openAfter 判断，经营信仍受市场开放条件限制。
+
+## 复活后购买药水
+
+医院沿用物资库存和既有的制药配方。生命之泉停用或损毁时，复活的守军前往医院，村长仍由玩家操控。医院损毁期间需要先修复。医师的缺货信独立于后期经营开关。
+
+| 配置位置 | 行为 |
+| --- | --- |
+| propTask 的 ClinicSupply 绑定 | materialId 为药水资源，currencyId 为收入货币，medicineFee 为每瓶收入。caption 是伤员气泡，speech 是医师出发前的气泡。duration 控制出发前等待秒数。医师出发前和途中都检查 deliveryRadius。村长在 2.6 单位内时当面交信，否则前往邮箱。需要强制投箱的信件可设 mailboxOnly。 |
+| propTaskDirector 规则 35 | waitingPatients 只计到院等药的守军。无药且医院、商店已解锁时，重复使用 Restock 派发 59039。多名伤员共用同一采购单。 |
+| 59039 → 59040 → 59041 | 当面或到邮箱收信，接受采购，商店花 5 金币购买 1 株宁神花，回到医师旁自动交付。制药数量取自任务奖励，目前制成 2 瓶。 |
+| 规则 36 | clinicPatients 包含在途中、等药和治疗中的伤员。缺货采购单优先于等待提示。 |
+| Home 配置中的 heroSurgerySeconds | 收款后才开始治疗计时。完成恢复后继续巡逻。 |
+
+原存档表 world_recovery 继续保存位置、当前生命和治疗进度。ticks 为 0 表示在路上，1 表示已到院等药，大于 1 表示已付费。SaveWorld 在同一事务内检查上次进度、扣除库存、增加金币和保存治疗进度。相同的等待快照重发不会重复出售药水。客户端收到确认才播放付费、点亮医院并推进治疗。
+
+2026-12-22 使用隔离存档在 Unity Play Mode 验证。临时关闭定时入侵并加速测试，实际执行复活、角色寻路、交易和投信。缺货记录见 runs/20261222-clinic/shortage.txt，有库存及关闭重开 SQLite 后重复请求的记录见 runs/20261222-clinic/stock.txt。
+
+## 装备武器后连续守卫建筑
+
+旅店修复任务 62001 位于邀请牧师之前。任务 59043 通过 openAfter 等待 59019 已招募伊芙，59044 至 59046 逐项等待上一波结算。已有首次出征胜利记录的存档通过 skipIf 跳过此段。
+
+- 每波配置一个 DefendVillage，raidGroupId 指向 propWorldSpawn，raidBuildingId 指定攻击目标。四组 10 至 13 分别派出 4、4、5、5 名敌人。第 1、3 波攻击水井（99998），第 2、4 波攻击火堆（99993）。重登时保留怪物位置和剩余血量，若任务明确指定了目标，以当前任务配置为准。血量和攻击倍率分别取自 raidHealthPercent 和 raidAttackPercent。
+- 可选 counterWeapon 控制开波条件。任务条调用既有武器切换，装备生效后才会生成这一波。相邻任务都配置 Staff 可连续保持法杖。未配置时仍自动开波。已有存活怪物的波次沿用存档，不会因为切换武器再刷一遍。
+- 村长装备好法杖后可再点任务条前往防守区域。水井使用 guide=Approach 与 facilityId=6，火堆使用 guide=Hearth，取点随场景对应配置变化。主城村长按 propAI.DetectionRadius 判断附近是否有存活敌人。空手时自动使用任务指定的 counterWeapon，普通遭遇使用本人的装备。按住摇杆时只调整站位，保持武器，松开恢复索敌施法。主动离开敌人范围后收起武器，再靠近时重新装备。连续防守清波时保留任务武器，方便下一波衔接。角色分工由技能和 AI 决定。
+- 首次出征 59016 的 minPartySize 为 2。后续招募 59014、59015、59020 的 openAfter 指向 59016，后续关卡保留原队伍要求。
+
+## 招募后的分区巡逻
+
+在 propTask.xlsx 的 ReceiveFreeHero 行设置 Parameters。peaceful 为 true 时复用无武器的待机和步行动作，支持剑盾和单手挂载的法杖。进入战斗播放 EquipChange，从背部还原到原手部挂点。
+
+| 招募任务 | patrolAfter | patrolBuildings | 顺序 |
+| --- | --- | --- | --- |
+| 59006 加伦 | 59022 | [99993,99998,100001] | 火堆 → 水井 → 旅店 |
+| 59019 伊芙 | 59022 | [99994,99995,99998] | 裁缝店 → 珠宝店 → 水井 |
+
+patrolAfter 使用已领奖的任务 ID。留空或 0 表示入队即生效。59022 表示首次点火成功，熄火后仍保留路线。未达条件或未配路线时沿用原编队。patrolBuildings 按巡逻顺序填写 propBuilding.ID，支持重复访问。火堆取 Hearth 的位置，其他地点取 propFacility 的 BuildingId 与坐标，允许经过未修复或无 NPC 的建筑外围。每名英雄独立循环，战斗和救援优先，重登后从路线首站重新开始。
+
+## 定时到店用餐与重复采购
+
+- 在 propTask 中配置一条绑定 HeroMeals 的 CollectMail。当前 65110 的 facilityId 指向旅店，materialId 使用炸鱼 77111。mealMinutes 采用午夜起算的游戏分钟，默认 480、720、1080。mealWindow 为 150 游戏分钟，mealSeconds 为 3 秒，mealRadius 为 2.4 个世界单位。更换建筑时要同时核对该建筑的 NPC 站位和建筑 ID。
+- 只有 Home 中在岗的招募英雄在空闲时前往，村长、访客、工人和关卡队伍不参与。战斗、救援与治疗优先。解锁且完好的建筑可接待。英雄抵达才登记，每人每餐一次，错过窗口不追补。无货也会结束本次访问，避免反复跑向柜台。world_meals 保存各英雄最近到店餐次，重复保存和重登不会重复扣除。扣餐成功才显示 caption。
+- 旅店修复任务 62001 赠送 3 份炸鱼。reserveTaskId 指向 59012，按该任务 costs 预留出征口粮。任务导演中的 mealVisits 是本游戏日实际到店人数，reservedStock 是当前规则指定的未完成任务需保留的数量。规则 39 在当日有人到店且没有可用餐食时派发，要求旅店和商店已解锁、当前任务不忙且无敌人，冷却 60 游戏分钟。不会为正在处理的采购单重复发信。
+- 老板先显示 speech，等待 duration 秒，沿导航路径到邮箱并返回。mailboxOnly 为真时必须投到邮箱，关闭时可沿途直接递交。接受邮件后执行 65111 PurchaseItem 与 65112 ProduceItem，花 5 金币采购小鱼，回旅店做 8 份炸鱼。
+- 其他商家仅需给现有 Restock 规则关联的 CollectMail 设置 speech、duration、deliveryRadius、walkSpeed、materialId、followUps 和投递策略。商人 65100、铁匠 65102、裁缝 65104、珠宝商 65106 沿用各自营业时间、章节门槛和出征补货任务。无需给这些商家添加用餐绑定。

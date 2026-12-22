@@ -13,7 +13,7 @@ using UnityEngine.SceneManagement;
 
 /// <summary>Author and check the Home perimeter in the editor only.</summary>
 [InitializeOnLoad]
-public static class FenceBuilder
+public static partial class FenceBuilder
 {
     /// <summary>Source model and shared perimeter meshes.</summary>
     private const string folder = "Assets/Models/VillageFence/";
@@ -22,7 +22,7 @@ public static class FenceBuilder
     private const string request = "Library/FenceBuilder.request";
 
     /// <summary>Authoring and route verification evidence.</summary>
-    private const string output = "../runs/20261218-gate/";
+    private const string output = "../runs/20261221-farm/";
 
     /// <summary>Results for the current build.</summary>
     private static readonly StringBuilder log = new StringBuilder();
@@ -54,6 +54,19 @@ public static class FenceBuilder
                 throw new InvalidOperationException("Home has unsaved edits.");
 
             var root = scene.GetRootGameObjects().Single(o => o.name == "HomeWorldGeometry").transform.Find("Decorations");
+            if (command == "farm-art")
+            {
+                WaterTools(root.parent.Find("Buildings/Farm"), FarmMaterial());
+                EditorUtility.SetDirty(root.gameObject);
+                EditorSceneManager.MarkSceneDirty(scene);
+                AssetDatabase.SaveAssets();
+                if (!EditorSceneManager.SaveScene(scene))
+                    throw new InvalidOperationException("Cannot save Home");
+
+                log.AppendLine("Saved field art");
+                return;
+            }
+
             var model = AssetDatabase.LoadAssetAtPath<GameObject>(folder + "Fence.fbx");
             var prefab = (GameObject)PrefabUtility.InstantiatePrefab(model, scene);
             var filter = prefab.GetComponentInChildren<MeshFilter>();
@@ -68,15 +81,18 @@ public static class FenceBuilder
             foreach (var anchor in root.parent.GetComponentsInChildren<Transform>(true).Where(t => t.name == "NpcAnchor"))
                 log.AppendLine(anchor.parent.name + " " + anchor.position);
 
-            if (command == "build")
+            if (command == "build" || command == "farm")
             {
-                Build(root, mesh);
+                Build(root, mesh, command == "farm");
                 var terrain = scene.GetRootGameObjects().SelectMany(item => item.GetComponentsInChildren<Terrain>()).Single();
                 Physics.SyncTransforms();
                 var profile = AssetDatabase.LoadAssetAtPath<GridBakeProfile>("Assets/Data/Navigation/HomeBakeProfile.asset");
                 map = GridBaker.Bake(profile.CreateSettings(), scene.GetPhysicsScene());
                 Verify(map);
-                PaintMarket(terrain);
+                if (command == "build")
+                    PaintMarket(terrain);
+
+                Fields(root.parent, terrain);
                 asset.Initialize(map);
                 EditorUtility.SetDirty(asset);
                 AssetDatabase.SaveAssets();
@@ -100,7 +116,7 @@ public static class FenceBuilder
     }
 
     /// <summary>Build continuous runs along the treeline, leaving only the market approach open.</summary>
-    private static void Build(Transform parent, Mesh source)
+    private static void Build(Transform parent, Mesh source, bool farmOnly)
     {
         var root = parent.Find("VillageFence");
         if (!root)
@@ -120,25 +136,26 @@ public static class FenceBuilder
             AssetDatabase.CreateAsset(material, folder + "Fence.mat");
         }
 
-        RunFence(root, source, material, "NorthWest", new[]
-        {
-            new Vector2(30.5f, 37.5f), new Vector2(30.5f, 43.5f), new Vector2(27.5f, 46.5f),
-            new Vector2(21.5f, 48.5f), new Vector2(14.5f, 48.5f), new Vector2(8.5f, 47.5f),
-            new Vector2(8.5f, 51.5f), new Vector2(6.5f, 53.5f), new Vector2(-1.5f, 53.5f),
-            new Vector2(-4.5f, 51.5f), new Vector2(-3.5f, 46.5f), new Vector2(-6.5f, 47.5f),
-            new Vector2(-16.5f, 46.5f), new Vector2(-19.5f, 49.5f), new Vector2(-18.5f, 57.5f),
-            new Vector2(-15.5f, 68.5f), new Vector2(-17.5f, 71.5f), new Vector2(-30.5f, 79.5f),
-            new Vector2(-38.5f, 79.5f), new Vector2(-48.5f, 77.5f), new Vector2(-52.5f, 74.5f),
-            new Vector2(-57.5f, 65.5f), new Vector2(-59.5f, 59.5f), new Vector2(-58.5f, 46.5f),
-            new Vector2(-56.5f, 43.5f), new Vector2(-48.5f, 38.5f), new Vector2(-45.5f, 34.5f),
-            new Vector2(-46.5f, 27.5f), new Vector2(-46.5f, 17.5f), new Vector2(-48.5f, 13.5f),
-            new Vector2(-56.5f, 12.5f), new Vector2(-60.5f, 15.5f), new Vector2(-65.5f, 17.5f),
-            new Vector2(-73.5f, 22.5f), new Vector2(-78.5f, 22.5f), new Vector2(-83.5f, 18.5f),
-            new Vector2(-88.5f, 10.5f), new Vector2(-89.5f, -0.5f), new Vector2(-86.5f, -13.5f),
-            new Vector2(-86.5f, -22.5f), new Vector2(-83.5f, -30.5f), new Vector2(-78.5f, -31.5f),
-            new Vector2(-69.5f, -32.5f), new Vector2(-64.5f, -30.5f), new Vector2(-58.5f, -23.5f),
-            new Vector2(-58.5f, -5.5f), new Vector2(-54.5f, -4.5f), new Vector2(-47.5f, -6.5f)
-        });
+        if (!farmOnly)
+            RunFence(root, source, material, "NorthWest", new[]
+            {
+                new Vector2(30.5f, 37.5f), new Vector2(30.5f, 43.5f), new Vector2(27.5f, 46.5f),
+                new Vector2(21.5f, 48.5f), new Vector2(14.5f, 48.5f), new Vector2(8.5f, 47.5f),
+                new Vector2(8.5f, 51.5f), new Vector2(6.5f, 53.5f), new Vector2(-1.5f, 53.5f),
+                new Vector2(-4.5f, 51.5f), new Vector2(-3.5f, 46.5f), new Vector2(-6.5f, 47.5f),
+                new Vector2(-16.5f, 46.5f), new Vector2(-19.5f, 49.5f), new Vector2(-18.5f, 57.5f),
+                new Vector2(-15.5f, 68.5f), new Vector2(-17.5f, 71.5f), new Vector2(-30.5f, 79.5f),
+                new Vector2(-38.5f, 79.5f), new Vector2(-48.5f, 77.5f), new Vector2(-52.5f, 74.5f),
+                new Vector2(-57.5f, 65.5f), new Vector2(-59.5f, 59.5f), new Vector2(-58.5f, 46.5f),
+                new Vector2(-56.5f, 43.5f), new Vector2(-48.5f, 38.5f), new Vector2(-45.5f, 34.5f),
+                new Vector2(-46.5f, 27.5f), new Vector2(-46.5f, 17.5f), new Vector2(-48.5f, 13.5f),
+                new Vector2(-56.5f, 12.5f), new Vector2(-60.5f, 15.5f), new Vector2(-65.5f, 17.5f),
+                new Vector2(-73.5f, 22.5f), new Vector2(-78.5f, 22.5f), new Vector2(-83.5f, 18.5f),
+                new Vector2(-88.5f, 10.5f), new Vector2(-89.5f, -0.5f), new Vector2(-86.5f, -13.5f),
+                new Vector2(-86.5f, -22.5f), new Vector2(-83.5f, -30.5f), new Vector2(-78.5f, -31.5f),
+                new Vector2(-69.5f, -32.5f), new Vector2(-64.5f, -30.5f), new Vector2(-58.5f, -23.5f),
+                new Vector2(-58.5f, -5.5f), new Vector2(-54.5f, -4.5f), new Vector2(-47.5f, -6.5f)
+            });
         RunFence(root, source, material, "SouthEast", new[]
         {
             new Vector2(30.5f, 28.5f), new Vector2(30.5f, 23.5f), new Vector2(27.5f, 20.5f),
@@ -147,8 +164,8 @@ public static class FenceBuilder
             new Vector2(15.5f, 7.5f), new Vector2(21.5f, 5.5f), new Vector2(20.5f, 0.5f),
             new Vector2(14.5f, -2.5f), new Vector2(13.5f, -7.5f), new Vector2(20.5f, -16.5f),
             new Vector2(22.5f, -23.5f), new Vector2(20.5f, -28.5f), new Vector2(12.5f, -31.5f),
-            new Vector2(9.5f, -30.5f), new Vector2(2.5f, -24.5f), new Vector2(-7.5f, -21.5f),
-            new Vector2(-10.5f, -27.5f), new Vector2(-15.5f, -30.5f), new Vector2(-20.5f, -30.5f),
+            new Vector2(9.5f, -30.5f), new Vector2(7.5f, -35.5f), new Vector2(-1.5f, -37.5f),
+            new Vector2(-10.5f, -36.5f), new Vector2(-15.5f, -30.5f), new Vector2(-20.5f, -30.5f),
             new Vector2(-27.5f, -28.5f), new Vector2(-34.5f, -32.5f), new Vector2(-39.5f, -32.5f),
             new Vector2(-42.5f, -28.5f), new Vector2(-41.5f, -19.5f), new Vector2(-47.5f, -13.5f),
             new Vector2(-47.5f, -6.5f)
@@ -375,7 +392,7 @@ public static class FenceBuilder
                 if (!seen.Add((x,z)))
                     continue;
 
-                if (mask == 0 && (x < -90 || x > 30 || z < -34 || z > 81))
+                if (mask == 0 && (x < -90 || x > 30 || z < -38 || z > 81 || z < -34 && (x < -14 || x > 9)))
                     throw new InvalidOperationException("Perimeter leak " + (x,z));
 
                 queue.Enqueue((x-1,z));
@@ -392,7 +409,7 @@ public static class FenceBuilder
             }
         }
 
-        foreach (var stop in new[] { (37,31), (37,34), (19,37), (19,39), (9,37), (21,26), (4,35), (-70,-1), (-71,-3) })
+        foreach (var stop in new[] { (37,31), (37,34), (19,37), (19,39), (9,37), (21,26), (4,35), (-70,-1), (-71,-3), (-71,0), (-71,-4), (0,-21), (-9,-25), (-3,-25), (3,-25), (-9,-31), (-3,-31), (3,-31) })
         {
             if (!service.TryFindPath(F64Vector3D.FromFloat(-23.5f,0,14.5f),
                 F64Vector3D.FromFloat(stop.Item1 + 0.5f,0,stop.Item2 + 0.5f), out var route)

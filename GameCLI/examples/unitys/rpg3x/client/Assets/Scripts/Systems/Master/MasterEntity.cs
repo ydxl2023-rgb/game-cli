@@ -126,6 +126,9 @@ public sealed class MasterEntity : XEntity
     /// </summary>
     private Dictionary<int, long> resources = new Dictionary<int, long>();
 
+    /// <summary>Crop maturity by occupied plot.</summary>
+    public Dictionary<int, long> crops { get; private set; } = new Dictionary<int, long>();
+
     /// <summary>
     /// Independent chapter progress records.
     /// </summary>
@@ -227,6 +230,7 @@ public sealed class MasterEntity : XEntity
         bag.Restore(data.bag);
         heros = nextHeros;
         resources = nextResources;
+        crops = data.crops ?? new Dictionary<int, long>();
         chapters = nextChapters;
         pid = data.pid;
         vip = data.vip;
@@ -261,6 +265,12 @@ public sealed class MasterEntity : XEntity
 
         production = CopyOrders(response.production);
         tasks.Apply(response.tasks);
+        if (response.bag != null)
+            bag.Restore(response.bag);
+
+        if (response.crops != null)
+            crops = response.crops;
+
         unlockedFacilities = new HashSet<int>(response.unlockedFacilities);
         resources = new Dictionary<int, long>(response.resources);
         revision = response.revision;
@@ -457,6 +467,7 @@ public sealed class MasterEntity : XEntity
             recoveredFromBackup = recoveredFromBackup,
             heros = GetHeros().Select(hero => hero.Capture()).ToList(),
             resources = GetResources(),
+            crops = new Dictionary<int, long>(crops),
             unlockedFacilities = GetUnlockedFacilities(),
             chapters = GetChapters().ToDictionary(chapter => chapter.chapterId)
         };
@@ -514,6 +525,7 @@ public sealed class MasterEntity : XEntity
         var result = new HomeWorldCheckpoint
         {
             worldId = source.worldId,
+            meals = new System.Collections.Generic.Dictionary<int, long>(source.meals),
             fallenHeroes = new System.Collections.Generic.List<int>(source.fallenHeroes),
             elapsedRaw = source.elapsedRaw,
             lumberWorkRaw = source.lumberWorkRaw,
@@ -568,6 +580,7 @@ public sealed class MasterEntity : XEntity
                 zRaw = value.zRaw,
                 hpRaw = value.hpRaw,
                 defenseMember = value.defenseMember,
+                targetBuildingId = value.targetBuildingId,
                 hasEnteredVillage = value.hasEnteredVillage
             });
         }

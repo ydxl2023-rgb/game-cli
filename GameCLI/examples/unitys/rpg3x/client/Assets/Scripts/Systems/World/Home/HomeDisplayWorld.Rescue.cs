@@ -178,6 +178,7 @@ public sealed partial class HomeDisplayWorld
         var patient = patients[rescueSite];
         patient.SetPosition(door);
         patient.transform.gameObject.SetActive(true);
+        sceneBindings.ShowSpringHealing(door);
         patient.SetAnimationBool("stun", false);
         patient.EnableAnimator(state == DisplayWorldState.Running);
     }

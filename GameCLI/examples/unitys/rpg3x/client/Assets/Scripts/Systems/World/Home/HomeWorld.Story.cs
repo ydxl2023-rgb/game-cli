@@ -1,3 +1,4 @@
+using System.Linq;
 using Oathx.Entity;
 using Oathx.Battle.Maths;
 using Oathx.Core;
@@ -69,6 +70,13 @@ public sealed partial class HomeWorld
     /// <summary>Time spent inside the clinic.</summary>
     private f64 treatment;
 
+    /// <summary>Director reminders expire on the server without a second completion request.</summary>
+    private bool IsStoryPeriod(string condition)
+    {
+        return condition == "WaitForPeriod" && !Config.Excel.taskDirectorConfig.Values.Any(
+            rule => rule.TaskId == storyId && rule.Mode == "While");
+    }
+
     /// <summary>Recover the current visit or the discharge receipt from the authoritative chapter.</summary>
     /// <param name="master">Village profile.</param>
     /// <param name="taskId">Active objective.</param>
@@ -85,14 +93,23 @@ public sealed partial class HomeWorld
             presentation.Discharge(care.facilityId, Config.Excel.taskConfig[storyId].Rewards);
 
         storyId = taskId;
-        guideRequested = false;
+        CancelTaskRoute();
+        bool wasArmed = objective?.counterWeapon != null;
         objective = taskId == 0 ? null : activity ?? TaskParameters.Read(taskId);
+        if (wasArmed && objective?.counterWeapon == null)
+            ReturnToUnarmed();
+
         rescuePoint = condition == "RescueHero" && objective.standRadius > 0 ? objective : null;
-        if (condition == "FinishTalk" && objective.rescueTaskId > 0 && objective.careTaskId == 0)
+        if (objective?.joinAtRescue == true)
+        {
+            rescuePoint = TaskParameters.Read(objective.rescueTaskId);
+            rescuePoint.facilityId = objective.facilityId;
+        }
+        else if (condition == "FinishTalk" && objective.rescueTaskId > 0 && objective.careTaskId == 0)
             rescuePoint = TaskParameters.Read(objective.rescueTaskId);
 
         speechShown = false;
-        period = condition == "WaitForPeriod" ? objective : null;
+        period = IsStoryPeriod(condition) ? objective : null;
         defense = condition == "DefendVillage" ? objective : null;
         guideTarget = null;
         conversation = condition == "FinishTalk" && objective.dialogue != null ? objective : null;
@@ -124,7 +141,7 @@ public sealed partial class HomeWorld
             if (!paid)
             {
                 presentation.ShowRescue(objective.rescueTaskId, true, true);
-                if (objective.careTaskId > 0)
+                if (objective.careTaskId > 0 && !objective.joinAtRescue)
                     presentation.Discharge(objective.facilityId);
             }
 
@@ -157,11 +174,12 @@ public sealed partial class HomeWorld
     /// <param name="steps">Number of completed game steps.</param>
     private void AdvanceStory(int steps)
     {
-        if (defense != null)
+        if (defense != null && !presentation.payingClinic)
         {
             if (logic.defenseTaskId != storyId)
             {
-                StartRaid(defense.raidGroupId, defense.raidMessage, storyId);
+                if (!defense.counterWeapon.HasValue || logic.equippedWeapon == defense.counterWeapon.Value)
+                    StartRaid(defense.raidGroupId, defense.raidMessage, storyId);
             }
             else if (XEntityManager.GetSingleton().QueryEntity<MasterEntity>().HasDefended(storyId))
             {
@@ -187,8 +205,10 @@ public sealed partial class HomeWorld
         }
 
         if (pendingClinic == 0 && conversation != null && !menuVisible
+            && (conversation.senderRecruitId == 0 || recruits.TryGetValue(conversation.senderRecruitId, out int speaker)
+                && logic.TryGetDefender(speaker, out _))
             && !presentation.payingClinic && !presentation.payingCustomer
-            && IsNearFacility(Config.Excel.facilityConfig[conversation.facilityId])
+            && (conversation.facilityId == 0 || IsNearFacility(Config.Excel.facilityConfig[conversation.facilityId]))
             && UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud))
         {
             int id = storyId;
@@ -214,6 +234,7 @@ public sealed partial class HomeWorld
 
         var elapsed = setting.deltaTime * f64.FromInt(steps);
         AdvanceCustomer(elapsed);
+        AdvanceShops(elapsed);
         if (courier != null && courier.Advance(this, elapsed))
             courier = null;
 
@@ -266,6 +287,9 @@ public sealed partial class HomeWorld
                     }
 
                     presentation.LeaveClinic(new Vector3(guest.X.Float, guest.Y.Float, guest.Z.Float), exit);
+                    if (!string.IsNullOrEmpty(care.speech))
+                        presentation.ShowGuestSpeech(care.rescueTaskId, care.speech);
+
                     nextPoint = 0;
                     carePhase = CarePhase.Leaving;
                 }

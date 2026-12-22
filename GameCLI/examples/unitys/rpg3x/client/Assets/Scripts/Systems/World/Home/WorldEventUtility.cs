@@ -11,7 +11,7 @@ public static class WorldEventUtility
     /// <summary>Create the fixed-point expression command catalog for one world.</summary>
     /// <param name="world">Logical command owner.</param>
     /// <returns>A world-scoped expression engine.</returns>
-    public static ExpressionEngine CreateEngine(HomeVirtualWorld world)
+    public static ExpressionEngine CreateEngine(PartyVirtualWorld world)
     {
         var engine = new ExpressionEngine();
         engine.Register("IsFacilityUnlocked", ExpressionFunctionKind.Query, ExpressionValueKind.Boolean,
@@ -30,7 +30,7 @@ public static class WorldEventUtility
     /// <param name="world">World receiving the actors.</param>
     /// <param name="groupId">Spawn table identity.</param>
     /// <returns>Whether every configured actor was created.</returns>
-    public static bool SpawnGroup(HomeVirtualWorld world, int groupId)
+    public static bool SpawnGroup(PartyVirtualWorld world, int groupId)
     {
         return world.SpawnGroup(groupId);
     }

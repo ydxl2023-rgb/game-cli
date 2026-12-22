@@ -9,6 +9,9 @@ using UnityEngine.UI;
 /// <summary>Village ledger embedded in UIHome. All transactions are submitted by HomeSystem.</summary>
 public sealed class UIMail : MonoBehaviour
 {
+    /// <summary>Distance between successive rows in the mail prefab.</summary>
+    private const float rowHeight = 164f;
+
     /// <summary>Portrait reference frame.</summary>
     [SerializeField]
     private RectTransform book;
@@ -199,9 +202,9 @@ public sealed class UIMail : MonoBehaviour
     /// <summary>Exact timber change shown in the preview.</summary>
     private long quantity;
 
-    /// <summary>First authoritative snapshot received for this Home session.</summary>
+    /// <summary>Wait for current receipts before dispatching a repeat courier.</summary>
     internal bool synchronized
-    { get; private set; }
+    { get; set; }
 
     /// <summary>Uncollected letters in the physical box.</summary>
     public bool awaitingPickup { get; private set; }
@@ -385,6 +388,14 @@ public sealed class UIMail : MonoBehaviour
         stage = offer?.stage ?? MailStage.Receipt;
         selected = letter;
         Draw();
+
+        int index = visible.FindIndex(item => item.id == selected);
+        if (index >= 0)
+        {
+            float height = scroll.viewport.rect.height;
+            scroll.StopMovement();
+            scroll.content.anchoredPosition = Vector2.up * Mathf.Max(0f, (index + 1) * rowHeight - height);
+        }
     }
 
     /// <summary>Reset selection and scrolling on page changes.</summary>
@@ -395,6 +406,36 @@ public sealed class UIMail : MonoBehaviour
         selected = page == offer?.stage ? offer.id : default;
         scroll.content.anchoredPosition = Vector2.zero;
         Draw();
+    }
+
+    /// <summary>Reuse the authored rows and grow the pool to the largest page opened.</summary>
+    private void EnsureRows(int count)
+    {
+        int first = rows.Length;
+        if (count <= first)
+            return;
+
+        Array.Resize(ref rows, count);
+        Array.Resize(ref captions, count);
+        Array.Resize(ref senders, count);
+        Array.Resize(ref times, count);
+        Array.Resize(ref pictures, count);
+
+        var template = (RectTransform)rows[0].transform.parent;
+        for (int i = first; i < count; i++)
+        {
+            var border = Instantiate(template, scroll.content, false);
+            border.anchoredPosition = template.anchoredPosition + Vector2.down * (i * rowHeight);
+            var row = border.GetChild(rows[0].transform.GetSiblingIndex());
+            rows[i] = row.GetComponent<Button>();
+            captions[i] = row.GetChild(captions[0].transform.GetSiblingIndex()).GetComponent<Text>();
+            senders[i] = row.GetChild(senders[0].transform.GetSiblingIndex()).GetComponent<Text>();
+            times[i] = row.GetChild(times[0].transform.GetSiblingIndex()).GetComponent<Text>();
+            pictures[i] = row.GetChild(pictures[0].transform.GetSiblingIndex()).GetComponent<RawImage>();
+
+            int index = i;
+            rows[i].onClick.AddListener(() => Select(visible[index]));
+        }
     }
 
     /// <summary>Refresh balances and reusable rows.</summary>
@@ -410,7 +451,8 @@ public sealed class UIMail : MonoBehaviour
         for (int i = 0; i < tabs.Length; i++)
             tabs[i].image.color = i + 1 == (int)stage ? new Color32(98, 45, 16, 255) : new Color32(115, 62, 36, 130);
 
-        scroll.content.sizeDelta = new Vector2(0f, visible.Count * 164f);
+        EnsureRows(visible.Count);
+        scroll.content.sizeDelta = new Vector2(0f, visible.Count * rowHeight);
         for (int i = 0; i < rows.Length; i++)
         {
             rows[i].transform.parent.gameObject.SetActive(i < visible.Count);

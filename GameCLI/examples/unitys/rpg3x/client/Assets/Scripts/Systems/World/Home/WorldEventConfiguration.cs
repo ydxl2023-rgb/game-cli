@@ -86,6 +86,7 @@ public static class WorldEventConfiguration
             groups.Add(new WorldSpawnConfigure
             {
                 id = value.ID,
+                targetBuildingId = value.TargetBuildingId,
                 candidates = candidates,
                 count = value.Count,
                 campId = value.CampId,
@@ -229,6 +230,7 @@ public static class WorldEventConfiguration
         return new WorldSpawnCandidate
         {
             characterId = characterId,
+            equipDuration = ToFixed(shape.equipDuration),
             weaponCondition = ResolveWeaponCondition(BuildAvatar(characterId).overrideController),
             canBlock = Config.Excel.characterConfig[characterId].Equips
                 .Any(id => Config.Excel.itemConfig[id].PartSubType == UnitEquipmentParts.shield),
