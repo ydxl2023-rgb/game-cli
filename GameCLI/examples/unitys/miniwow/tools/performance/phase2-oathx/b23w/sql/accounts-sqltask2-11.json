@@ -1,0 +1,2621 @@
+{
+  "sqltask2": {
+    "receipts": 327,
+    "unreconciled": [],
+    "reports": 20,
+    "reportReferences": 20,
+    "taskCount": 336,
+    "input": "8a5b5fcfb9dd668294d3483a6507c37e96e42ad8072e15c72f736352b6b9d859",
+    "tables": {
+      "ledger_buildingUpgradeReceipts": "6ac8ce10d4ae5bace8df22000c95f53e2c01ddd43b3c784783f2f9fe24a0e95d",
+      "ledger_buildings": "b7daffe5b8f0871a20b3d3fe435af397413980f75fe8cebb15bb79020bda18b8",
+      "ledger_fightReceipts": "93df233a101979ad51ead1fb85ae1bbc49a5596460a5bee587ce56eb9ec3f81a",
+      "ledger_healthPoints": "77fe8cbad8b69380c14bb9d79b48756c9be85f436034f79b99a0ed108c3e06c1",
+      "ledger_heroGoldById": "21cd6d202ee31491f919a4ffebb21644c8867a4bbfdf12b2a18c979212fe7bbe",
+      "ledger_items": "29fb217c402343cd63db8492dfe8aa9ff2fb538f89ae57f9e5a9261321db2a86",
+      "ledger_passedStages": "ffb66be0d16a7b49e3ab390e53f9ec4fe3c97cc32ed7a3b739c2142b345302f3",
+      "ledger_receipts": "a316c7663878f33304813aeb8fe3b47952009cb796fd1ceadc7c2effd38130e4",
+      "ledger_settlementUpgradeReceipts": "05414a74dc2789e3cc9ac8d2a6ce1a62ac6b52502fa6c5a65dc84fe62359cbb1",
+      "ledger_shopPurchases": "53f4f59401f8a3dc032bf36ae49d96a08348e36483d56030c99c1c62aaf7b17d",
+      "ledger_statueParts": "7949aac8b4f8e5700178dd217bdab81adafff0063697fe821901aade755442bb",
+      "ledger_taskCalls": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "profile": "f6afb9a23667e49e038b83f91393e0a4802ab9e557689d700834f567f6293fe8",
+      "reports": "2b19a471ca1faea92f92272ad6c2ed416dff1338ee502d4d66a703a13db92ef8",
+      "section": "b01488bbd0398429835b6787d4630471aeec65ef9992bdfe921d2f1af32185b8",
+      "task": "6a0f6d6fe1ecb2372ffadb6936917c43a41b0eabc75fc1761ee2a5377b8ece83",
+      "village": "09a101f058560e956f2757ee7375914ca1024599db5f6b1c83b405c32e711aeb"
+    },
+    "extraReceipts": [
+      63826
+    ],
+    "lostReceipts": [],
+    "inventoryChangedKeys": 5,
+    "requests": [
+      "upgrade Applied",
+      "before False",
+      "after True",
+      "before True",
+      "after True"
+    ],
+    "checks": {
+      "claim": true,
+      "duplicate": true,
+      "exploreUpgrade": true
+    },
+    "observed": [
+      {
+        "id": 13,
+        "frame": 1291,
+        "events": [
+          {
+            "action": "exploreLevel",
+            "area": 6,
+            "level": [
+              53,
+              54
+            ]
+          }
+        ],
+        "deltas": {
+          "items/70008": [
+            20430,
+            20480
+          ],
+          "items/83101": [
+            1,
+            0
+          ]
+        }
+      },
+      {
+        "id": 14,
+        "frame": 1411,
+        "events": [
+          {
+            "action": "claim",
+            "task": 63826
+          }
+        ],
+        "deltas": {
+          "items/70001": [
+            1118466,
+            1128466
+          ],
+          "status/63826": [
+            1,
+            2
+          ]
+        }
+      }
+    ]
+  },
+  "sqlclaim": {
+    "receipts": 51,
+    "unreconciled": [],
+    "reports": 12,
+    "reportReferences": 12,
+    "taskCount": 59,
+    "input": "04be806d1ddd5f610b9b4c6b404c99836b05566643f5e0bd83cc702a186cdbd8",
+    "tables": {
+      "ledger_buildingUpgradeReceipts": "afe68dad51bbbc1ee136f7e910c7962bd98f8bb51635b54d41a371ef55f2d4a1",
+      "ledger_buildings": "e078e89410ea96063b7a3345a91e62030ad6dc0489ed3ef5408cc3ab49407e45",
+      "ledger_fightReceipts": "acb99a3c866d4616294ed4cddf0657f0c5345489194cd0d08ab7f12e4e7d9c24",
+      "ledger_healthPoints": "732245285f4782efa6b4ec1023a9e7ac5a76ab165513efa1eeaa9767ebc060d2",
+      "ledger_heroGoldById": "c3d6cca97edf65a8de5016c550a757d9b668695d674a0bdca38e8dd534dda07a",
+      "ledger_items": "20e5023308de34c4cc68da94d2bddc4f1b939be5bb7cca2dbc345afdd3f84ad9",
+      "ledger_passedStages": "401b3dbf6fe5a7e23cd53e3c528d5e240556348b5964ae269a9473efaf573f52",
+      "ledger_receipts": "274f56a51a8586ab54aa8f6f1abbe27eb305af57fcdc7f3659d600476aa8fd2d",
+      "ledger_settlementUpgradeReceipts": "8b6f451a836fe8cd8e0f84139a35dea08d9b236035c364a27ab1f38e8722d601",
+      "ledger_shopPurchases": "37ae9128fc0a5a4e348eb9dfa7e7e0ecaf39ddf8bb374f78e6bfe1b2520d17cb",
+      "ledger_statueParts": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "ledger_taskCalls": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "profile": "95ae9e16601cf552e569f7e637d28d6ff1826634ee22c29d1254b327d64ce74a",
+      "reports": "0fc8969c8d36bb5c68743fdd30de199c3d7493db00911f197c612b46049c0f5e",
+      "section": "2b843f4d0139eb83be71fcc1a650a23d896df920abe8190bacc9a1eb01c59551",
+      "task": "46ce65584fdb33449f4715a53db36c3ab193290efb78d9299ffe639935a400f0",
+      "village": "eca14c16a7b3d7d831669272bc37aace2c684433beec5b66c354886aab56dbca"
+    },
+    "extraReceipts": [
+      60974,
+      60979
+    ],
+    "lostReceipts": [],
+    "inventoryChangedKeys": 4,
+    "requests": [
+      "receipt 60974 False True",
+      "receipt 60979 False True",
+      "receipt 60974 True True",
+      "receipt 60979 True True"
+    ],
+    "checks": {
+      "claims": true,
+      "duplicates": true
+    },
+    "observed": [
+      {
+        "id": 14,
+        "frame": 1336,
+        "events": [
+          {
+            "action": "claim",
+            "task": 60974
+          }
+        ],
+        "deltas": {
+          "items/31127": [
+            null,
+            20
+          ],
+          "status/60974": [
+            1,
+            2
+          ]
+        }
+      },
+      {
+        "id": 16,
+        "frame": 1457,
+        "events": [
+          {
+            "action": "claim",
+            "task": 60979
+          }
+        ],
+        "deltas": {
+          "items/70001": [
+            757557,
+            757567
+          ],
+          "items/76006": [
+            11,
+            27
+          ],
+          "status/60979": [
+            1,
+            2
+          ]
+        }
+      }
+    ]
+  },
+  "sqltrade": {
+    "receipts": 93,
+    "unreconciled": [],
+    "reports": 9,
+    "reportReferences": 9,
+    "taskCount": 102,
+    "input": "ff2ecdd97676be148fa3664b40157bf65a461c13ac17be50d3ae00e26b20a494",
+    "tables": {
+      "ledger_buildingUpgradeReceipts": "e5aa4bac85e154d10679378e5f2485c27f900c64d8af9f69503fcd415b387530",
+      "ledger_buildings": "f17fc5a086d07b5481355f03f7bd60ceb753b0a609c07207dd25ba0aeaf967a7",
+      "ledger_fightReceipts": "4389090891f75fa81603f9d98137f131103f7d715b939506494b6a9e1f684256",
+      "ledger_healthPoints": "84157d5dfd602cbc95a4646c4b6810b848702f009876654d58a99fd61b54a95a",
+      "ledger_heroGoldById": "773b5a31b84b0db3fc9a50edc5d2d81936e8cea48876eaff0d6eae040d91b0e4",
+      "ledger_items": "68cead001ac49b7b91916df092b1adef920f87fa47cdda52dd505ef59fd7aca4",
+      "ledger_passedStages": "3be40755d678ad5ff1c76093befe82ebc489cbea9f46066c31f08d0bb9b67bf1",
+      "ledger_receipts": "ac184aa65f4ee3a4c559e9c9b8d43781da7dd2df6f7cff5481d3f32cfae04076",
+      "ledger_settlementUpgradeReceipts": "8b6f451a836fe8cd8e0f84139a35dea08d9b236035c364a27ab1f38e8722d601",
+      "ledger_shopPurchases": "53f4f59401f8a3dc032bf36ae49d96a08348e36483d56030c99c1c62aaf7b17d",
+      "ledger_statueParts": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "ledger_taskCalls": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "profile": "10569c82a6ed8ef65cce0df5aa6cc2c69436c32886b408c2988a07631b770123",
+      "reports": "7ff1022ece632fad4936819b77d85e0ef1e36c2000a4d97ea01f3f95845cc03b",
+      "section": "b4bc7cd7f2e25b332d9e2efcbf8c3424d5ec0dee93a631d39647f1cb54f6e82e",
+      "task": "bead7887075ea2fb9588a84cbea501a67a4e68f4d0019a896ef310bb9d92a0e3",
+      "village": "f268ffe415b1ee74426e6d42a63ac88413132e464a7fe622b6362d2fb699c8a6"
+    },
+    "extraReceipts": [],
+    "lostReceipts": [],
+    "inventoryChangedKeys": 3,
+    "heroWallet133": [
+      499512,
+      499399
+    ],
+    "sold": [
+      43,
+      44
+    ],
+    "enhanced": [],
+    "buildings": {
+      "60017": [
+        11,
+        11
+      ],
+      "60018": [
+        11,
+        11
+      ]
+    },
+    "checks": {
+      "trade": true
+    },
+    "observed": [
+      {
+        "id": 4,
+        "frame": 312,
+        "events": [
+          {
+            "action": "settle",
+            "hero": 126,
+            "event": 6,
+            "sameDispatch": true,
+            "sequence": [
+              4,
+              5
+            ],
+            "phase": [
+              2,
+              5
+            ],
+            "stamina": [
+              2,
+              0
+            ],
+            "newReceipts": 12,
+            "countDelta": 12,
+            "receiptHash": "b478a4311b30"
+          },
+          {
+            "action": "settle",
+            "hero": 134,
+            "event": 8,
+            "sameDispatch": true,
+            "sequence": [
+              4,
+              5
+            ],
+            "phase": [
+              2,
+              5
+            ],
+            "stamina": [
+              2,
+              0
+            ],
+            "newReceipts": 12,
+            "countDelta": 12,
+            "receiptHash": "37bfdc0ce22a"
+          },
+          {
+            "action": "settle",
+            "hero": 176,
+            "event": 7,
+            "sameDispatch": true,
+            "sequence": [
+              3,
+              5
+            ],
+            "phase": [
+              3,
+              5
+            ],
+            "stamina": [
+              3,
+              0
+            ],
+            "newReceipts": 12,
+            "countDelta": 12,
+            "receiptHash": "9e9d45b0e1b3"
+          },
+          {
+            "action": "settle",
+            "hero": 145,
+            "event": 5,
+            "sameDispatch": true,
+            "sequence": [
+              1,
+              5
+            ],
+            "phase": [
+              2,
+              5
+            ],
+            "stamina": [
+              5,
+              0
+            ],
+            "newReceipts": 12,
+            "countDelta": 12,
+            "receiptHash": "3b0b3db8ffbb"
+          }
+        ],
+        "deltas": {
+          "items/77012": [
+            3,
+            9
+          ],
+          "items/76011": [
+            4,
+            6
+          ],
+          "items/77002": [
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "id": 24,
+        "frame": 1895,
+        "events": [
+          {
+            "action": "trade",
+            "hero": 133,
+            "gear": 2,
+            "sold": 1,
+            "recipe": 110003,
+            "wallet": [
+              499512,
+              499399
+            ]
+          }
+        ],
+        "deltas": {
+          "heroGoldById/133": [
+            499512,
+            499399
+          ]
+        }
+      }
+    ]
+  },
+  "sqlinn": {
+    "receipts": 744,
+    "unreconciled": [],
+    "reports": 20,
+    "reportReferences": 20,
+    "taskCount": 748,
+    "input": "7ca1b0071c681e95d7a79cfb157aabdeecdb8f8a103ca5706cc3f7e4698cdf55",
+    "tables": {
+      "ledger_buildingUpgradeReceipts": "dd477258484f75ae49c4af6a55c191ff02a9094dcdb66877ab5cff1d58541ad4",
+      "ledger_buildings": "c2d8fc709bbd05b950341d97044adf4692be2255a988c6ec70226d5a176c71b3",
+      "ledger_fightReceipts": "a1919fdf4f63dae6bc95802dbc407ca16112e9507798688e2ed3fec943deaa57",
+      "ledger_healthPoints": "77fe8cbad8b69380c14bb9d79b48756c9be85f436034f79b99a0ed108c3e06c1",
+      "ledger_heroGoldById": "21cd6d202ee31491f919a4ffebb21644c8867a4bbfdf12b2a18c979212fe7bbe",
+      "ledger_items": "ba1287698159796f662b108b54484126deb6bc14203a86e0b9128754b3cbd596",
+      "ledger_passedStages": "1ca256757d1cd2e4db42fe7c68899c8330ca086feee630a2c18c75d0b6889ab5",
+      "ledger_receipts": "4f960938693e76b829112c0c52347c0e9961535bdb6eca90d439e772da35e751",
+      "ledger_settlementUpgradeReceipts": "05414a74dc2789e3cc9ac8d2a6ce1a62ac6b52502fa6c5a65dc84fe62359cbb1",
+      "ledger_shopPurchases": "53f4f59401f8a3dc032bf36ae49d96a08348e36483d56030c99c1c62aaf7b17d",
+      "ledger_statueParts": "7949aac8b4f8e5700178dd217bdab81adafff0063697fe821901aade755442bb",
+      "ledger_taskCalls": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "profile": "9e0ac22794f005f569595603a6fa5169044cc59091341a8f878a694a946c1446",
+      "reports": "dcb8e3995439603e555bc8233882d2695fc885da17d481aa6dc705d6f4a8408d",
+      "section": "fcafbaca5bbc90ab6b6a04b0c0d10d43248b885325ed9437a87f04d19cff9607",
+      "task": "449187b8dfe1e68937018fddf759aca4e9a16342b42b724ac2f55b96d4b02d95",
+      "village": "79c5dcf085432dc1839cbd0f8e87be5520d619a1f6e57519cedd969878e6465e"
+    },
+    "extraReceipts": [],
+    "lostReceipts": [],
+    "inventoryChangedKeys": 3,
+    "heroWallet133": [
+      488518,
+      488518
+    ],
+    "sold": [
+      127,
+      127
+    ],
+    "enhanced": [],
+    "buildings": {
+      "60017": [
+        51,
+        52
+      ],
+      "60018": [
+        51,
+        52
+      ]
+    },
+    "checks": {
+      "upgrades": true,
+      "enhancements": false
+    },
+    "observed": [
+      {
+        "id": 17,
+        "frame": 1619,
+        "events": [
+          {
+            "action": "upgrade",
+            "building": 60017
+          }
+        ],
+        "deltas": {
+          "items/70001": [
+            1128466,
+            1118736
+          ],
+          "buildings/60017": [
+            51,
+            52
+          ]
+        }
+      },
+      {
+        "id": 19,
+        "frame": 3362,
+        "events": [
+          {
+            "action": "upgrade",
+            "building": 60018
+          }
+        ],
+        "deltas": {
+          "items/70001": [
+            1118736,
+            1109006
+          ],
+          "buildings/60018": [
+            51,
+            52
+          ]
+        }
+      }
+    ]
+  },
+  "sqlmeal": {
+    "receipts": 109,
+    "unreconciled": [],
+    "reports": 10,
+    "reportReferences": 10,
+    "taskCount": 116,
+    "input": "7c33d0566a19a1d1f45f7b9817b9f525bc441ebc0f1e9041357c697659c7a22f",
+    "tables": {
+      "ledger_buildingUpgradeReceipts": "8a01bf93eb36a492adb2cc42ef43091d29330d37ed28a0870105f727c7a705c0",
+      "ledger_buildings": "c128eedec6d7f540804cb030daf69b4143f4debd5d0e83b471a0e357c955bf9f",
+      "ledger_fightReceipts": "fbdc9d05fb9976f44d587e0ed4ea4a225f377b92f9d0ac7856184db1f6834ba8",
+      "ledger_healthPoints": "5259fbfde89111090f76d56c26d3930ecebd72846770f3e15ea8fba491999a19",
+      "ledger_heroGoldById": "a756b0fcfd5362b3f539caad95731321a0909fa208a15a7e35e44cecc06df33f",
+      "ledger_items": "7d154cec8d7e33c3e089401d174ccadc162d30767407e780643f0b9f7d3167cc",
+      "ledger_passedStages": "b128665afded51707a6259616111e6157f7fe015c2031540fbdb5f9836aba02e",
+      "ledger_receipts": "20e857cdcc1b9f38840e8d25f78a835128d8fbbc2211eb158ac8b0af0f75547f",
+      "ledger_settlementUpgradeReceipts": "ec0c8433f8796860bae90c7e217d7a713049bf462518d57da55f973e1c43799c",
+      "ledger_shopPurchases": "53f4f59401f8a3dc032bf36ae49d96a08348e36483d56030c99c1c62aaf7b17d",
+      "ledger_statueParts": "5f7dd4921061827f691bd844f39a887e6ce57dec833c82d1a6944a88e39cb43f",
+      "ledger_taskCalls": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "profile": "b6abea0d2b77ee92373384f4b395a66553da45728d83e5b9feff0d6918c50567",
+      "reports": "9d8ffdc0ae451cb4b09528789f70ecb490716422915fe0189c67543c38085283",
+      "section": "5e094e9e1ac42d967cad79886a8d1fddb732c934b8e8041bd8b846f9d723f5f4",
+      "task": "e84870e166cd8e7451216fc17d7bfc6434986f405d7d312111ef54c671ec1662",
+      "village": "9e7f8f404dceb2660b2b32b7d2345ebc1637ed2d96afca4b3fe59929f096881a"
+    },
+    "extraReceipts": [],
+    "lostReceipts": [],
+    "inventoryChangedKeys": 8,
+    "checks": {
+      "dining": true
+    },
+    "observed": [
+      {
+        "id": 5,
+        "frame": 314,
+        "events": [
+          {
+            "action": "inn",
+            "hero": 139,
+            "sameVisit": true,
+            "paid": 22,
+            "phase": [
+              3,
+              4
+            ],
+            "gain": 4,
+            "identityHash": "5ffc45d62c88"
+          }
+        ],
+        "deltas": {}
+      },
+      {
+        "id": 8,
+        "frame": 314,
+        "events": [
+          {
+            "action": "settle",
+            "hero": 133,
+            "event": 6,
+            "sameDispatch": true,
+            "sequence": [
+              4,
+              4
+            ],
+            "phase": [
+              2,
+              5
+            ],
+            "stamina": [
+              1,
+              0
+            ],
+            "newReceipts": 5,
+            "countDelta": 5,
+            "receiptHash": "c232232b400a"
+          },
+          {
+            "action": "settle",
+            "hero": 127,
+            "event": 6,
+            "sameDispatch": true,
+            "sequence": [
+              2,
+              4
+            ],
+            "phase": [
+              2,
+              5
+            ],
+            "stamina": [
+              3,
+              0
+            ],
+            "newReceipts": 5,
+            "countDelta": 5,
+            "receiptHash": "8d3acbc0e465"
+          },
+          {
+            "action": "settle",
+            "hero": 143,
+            "event": 8,
+            "sameDispatch": true,
+            "sequence": [
+              4,
+              4
+            ],
+            "phase": [
+              2,
+              5
+            ],
+            "stamina": [
+              1,
+              0
+            ],
+            "newReceipts": 5,
+            "countDelta": 5,
+            "receiptHash": "954e6f3aa958"
+          },
+          {
+            "action": "dispatch",
+            "hero": 134,
+            "phase": 1
+          },
+          {
+            "action": "dispatch",
+            "hero": 176,
+            "phase": 1
+          }
+        ],
+        "deltas": {
+          "items/77002": [
+            13,
+            16
+          ],
+          "items/76011": [
+            777,
+            779
+          ]
+        }
+      },
+      {
+        "id": 19,
+        "frame": 360,
+        "events": [
+          {
+            "action": "dispatch",
+            "hero": 139,
+            "phase": 1
+          }
+        ],
+        "deltas": {}
+      },
+      {
+        "id": 26,
+        "frame": 455,
+        "events": [
+          {
+            "action": "innPay",
+            "hero": 125,
+            "paid": 22
+          }
+        ],
+        "deltas": {
+          "items/77111": [
+            18,
+            17
+          ]
+        }
+      },
+      {
+        "id": 28,
+        "frame": 636,
+        "events": [
+          {
+            "action": "inn",
+            "hero": 125,
+            "sameVisit": true,
+            "paid": 22,
+            "phase": [
+              3,
+              4
+            ],
+            "gain": 80,
+            "identityHash": "3a4c4aefea66"
+          }
+        ],
+        "deltas": {}
+      },
+      {
+        "id": 30,
+        "frame": 643,
+        "events": [
+          {
+            "action": "dispatch",
+            "hero": 125,
+            "phase": 1
+          }
+        ],
+        "deltas": {}
+      },
+      {
+        "id": 37,
+        "frame": 696,
+        "events": [
+          {
+            "action": "innPay",
+            "hero": 133,
+            "paid": 22
+          }
+        ],
+        "deltas": {
+          "items/77111": [
+            17,
+            16
+          ],
+          "heroGoldById/133": [
+            499403,
+            499381
+          ]
+        }
+      },
+      {
+        "id": 38,
+        "frame": 704,
+        "events": [
+          {
+            "action": "innPay",
+            "hero": 143,
+            "paid": 22
+          }
+        ],
+        "deltas": {
+          "items/77111": [
+            16,
+            15
+          ],
+          "heroGoldById/143": [
+            499927,
+            499905
+          ]
+        }
+      },
+      {
+        "id": 39,
+        "frame": 730,
+        "events": [
+          {
+            "action": "innPay",
+            "hero": 127,
+            "paid": 22
+          }
+        ],
+        "deltas": {
+          "items/77111": [
+            15,
+            14
+          ],
+          "heroGoldById/127": [
+            498550,
+            498528
+          ]
+        }
+      },
+      {
+        "id": 42,
+        "frame": 877,
+        "events": [
+          {
+            "action": "inn",
+            "hero": 133,
+            "sameVisit": true,
+            "paid": 22,
+            "phase": [
+              3,
+              4
+            ],
+            "gain": 4,
+            "identityHash": "a4cc9955a19a"
+          }
+        ],
+        "deltas": {}
+      },
+      {
+        "id": 44,
+        "frame": 884,
+        "events": [
+          {
+            "action": "inn",
+            "hero": 143,
+            "sameVisit": true,
+            "paid": 22,
+            "phase": [
+              3,
+              4
+            ],
+            "gain": 4,
+            "identityHash": "fe9c0f9587fd"
+          }
+        ],
+        "deltas": {}
+      },
+      {
+        "id": 45,
+        "frame": 884,
+        "events": [
+          {
+            "action": "dispatch",
+            "hero": 133,
+            "phase": 1
+          }
+        ],
+        "deltas": {}
+      },
+      {
+        "id": 48,
+        "frame": 912,
+        "events": [
+          {
+            "action": "inn",
+            "hero": 127,
+            "sameVisit": true,
+            "paid": 22,
+            "phase": [
+              3,
+              4
+            ],
+            "gain": 4,
+            "identityHash": "3cde3df183f6"
+          }
+        ],
+        "deltas": {}
+      },
+      {
+        "id": 55,
+        "frame": 1275,
+        "events": [
+          {
+            "action": "settle",
+            "hero": 134,
+            "event": 8,
+            "sameDispatch": true,
+            "sequence": [
+              1,
+              2
+            ],
+            "phase": [
+              3,
+              2
+            ],
+            "stamina": [
+              5,
+              4
+            ],
+            "newReceipts": 1,
+            "countDelta": 1,
+            "receiptHash": "143e6f221a92"
+          }
+        ],
+        "deltas": {
+          "items/76011": [
+            779,
+            780
+          ]
+        }
+      },
+      {
+        "id": 60,
+        "frame": 1648,
+        "events": [
+          {
+            "action": "settle",
+            "hero": 176,
+            "event": 7,
+            "sameDispatch": true,
+            "sequence": [
+              1,
+              2
+            ],
+            "phase": [
+              3,
+              2
+            ],
+            "stamina": [
+              5,
+              4
+            ],
+            "newReceipts": 1,
+            "countDelta": 1,
+            "receiptHash": "d2a22ee2213e"
+          }
+        ],
+        "deltas": {
+          "items/77012": [
+            10,
+            11
+          ]
+        }
+      },
+      {
+        "id": 63,
+        "frame": 1689,
+        "events": [
+          {
+            "action": "settle",
+            "hero": 129,
+            "event": 8,
+            "sameDispatch": true,
+            "sequence": [
+              1,
+              2
+            ],
+            "phase": [
+              3,
+              2
+            ],
+            "stamina": [
+              3,
+              2
+            ],
+            "newReceipts": 1,
+            "countDelta": 1,
+            "receiptHash": "9c4a524fda9e"
+          }
+        ],
+        "deltas": {
+          "items/76011": [
+            780,
+            781
+          ]
+        }
+      },
+      {
+        "id": 64,
+        "frame": 1709,
+        "events": [
+          {
+            "action": "settle",
+            "hero": 125,
+            "event": 8,
+            "sameDispatch": true,
+            "sequence": [
+              1,
+              2
+            ],
+            "phase": [
+              3,
+              2
+            ],
+            "stamina": [
+              4,
+              3
+            ],
+            "newReceipts": 1,
+            "countDelta": 1,
+            "receiptHash": "74499f4972d6"
+          }
+        ],
+        "deltas": {
+          "items/76011": [
+            781,
+            782
+          ]
+        }
+      },
+      {
+        "id": 65,
+        "frame": 1728,
+        "events": [
+          {
+            "action": "settle",
+            "hero": 139,
+            "event": 7,
+            "sameDispatch": true,
+            "sequence": [
+              1,
+              2
+            ],
+            "phase": [
+              3,
+              2
+            ],
+            "stamina": [
+              4,
+              3
+            ],
+            "newReceipts": 1,
+            "countDelta": 1,
+            "receiptHash": "4d938825bcd0"
+          }
+        ],
+        "deltas": {
+          "items/77012": [
+            11,
+            12
+          ]
+        }
+      },
+      {
+        "id": 66,
+        "frame": 1731,
+        "events": [
+          {
+            "action": "settle",
+            "hero": 134,
+            "event": 6,
+            "sameDispatch": true,
+            "sequence": [
+              2,
+              3
+            ],
+            "phase": [
+              3,
+              2
+            ],
+            "stamina": [
+              4,
+              3
+            ],
+            "newReceipts": 1,
+            "countDelta": 1,
+            "receiptHash": "8b559576e87b"
+          }
+        ],
+        "deltas": {
+          "items/77002": [
+            16,
+            17
+          ]
+        }
+      },
+      {
+        "id": 67,
+        "frame": 1743,
+        "events": [
+          {
+            "action": "settle",
+            "hero": 133,
+            "event": 6,
+            "sameDispatch": true,
+            "sequence": [
+              1,
+              2
+            ],
+            "phase": [
+              3,
+              2
+            ],
+            "stamina": [
+              4,
+              3
+            ],
+            "newReceipts": 1,
+            "countDelta": 1,
+            "receiptHash": "d06f62ff094b"
+          }
+        ],
+        "deltas": {
+          "items/77002": [
+            17,
+            18
+          ]
+        }
+      },
+      {
+        "id": 70,
+        "frame": 2081,
+        "events": [
+          {
+            "action": "settle",
+            "hero": 129,
+            "event": 6,
+            "sameDispatch": true,
+            "sequence": [
+              2,
+              3
+            ],
+            "phase": [
+              3,
+              2
+            ],
+            "stamina": [
+              2,
+              1
+            ],
+            "newReceipts": 1,
+            "countDelta": 1,
+            "receiptHash": "779881a4d562"
+          }
+        ],
+        "deltas": {
+          "items/77002": [
+            18,
+            19
+          ]
+        }
+      },
+      {
+        "id": 75,
+        "frame": 2200,
+        "events": [
+          {
+            "action": "settle",
+            "hero": 176,
+            "event": 5,
+            "sameDispatch": true,
+            "sequence": [
+              2,
+              2
+            ],
+            "phase": [
+              3,
+              4
+            ],
+            "stamina": [
+              4,
+              3
+            ],
+            "newReceipts": 1,
+            "countDelta": 1,
+            "receiptHash": "e918216e3d1a"
+          }
+        ],
+        "deltas": {
+          "healthPoints/176": [
+            792,
+            0
+          ]
+        }
+      },
+      {
+        "id": 76,
+        "frame": 2232,
+        "events": [
+          {
+            "action": "settle",
+            "hero": 125,
+            "event": 6,
+            "sameDispatch": true,
+            "sequence": [
+              2,
+              3
+            ],
+            "phase": [
+              3,
+              2
+            ],
+            "stamina": [
+              3,
+              2
+            ],
+            "newReceipts": 1,
+            "countDelta": 1,
+            "receiptHash": "6e5e19c6ebd0"
+          }
+        ],
+        "deltas": {
+          "items/77002": [
+            19,
+            20
+          ]
+        }
+      },
+      {
+        "id": 78,
+        "frame": 2322,
+        "events": [
+          {
+            "action": "settle",
+            "hero": 134,
+            "event": 8,
+            "sameDispatch": true,
+            "sequence": [
+              3,
+              4
+            ],
+            "phase": [
+              3,
+              2
+            ],
+            "stamina": [
+              3,
+              2
+            ],
+            "newReceipts": 1,
+            "countDelta": 1,
+            "receiptHash": "087c9eb7b3e4"
+          }
+        ],
+        "deltas": {
+          "items/76011": [
+            782,
+            783
+          ]
+        }
+      },
+      {
+        "id": 79,
+        "frame": 2335,
+        "events": [
+          {
+            "action": "settle",
+            "hero": 139,
+            "event": 5,
+            "sameDispatch": true,
+            "sequence": [
+              2,
+              3
+            ],
+            "phase": [
+              3,
+              2
+            ],
+            "stamina": [
+              3,
+              2
+            ],
+            "newReceipts": 1,
+            "countDelta": 1,
+            "receiptHash": "2f7dbe77b714"
+          }
+        ],
+        "deltas": {}
+      },
+      {
+        "id": 81,
+        "frame": 2341,
+        "events": [
+          {
+            "action": "settle",
+            "hero": 133,
+            "event": 8,
+            "sameDispatch": true,
+            "sequence": [
+              2,
+              3
+            ],
+            "phase": [
+              3,
+              2
+            ],
+            "stamina": [
+              3,
+              2
+            ],
+            "newReceipts": 1,
+            "countDelta": 1,
+            "receiptHash": "098905962424"
+          },
+          {
+            "action": "dispatch",
+            "hero": 127,
+            "phase": 1
+          }
+        ],
+        "deltas": {
+          "items/76011": [
+            783,
+            784
+          ]
+        }
+      }
+    ]
+  },
+  "sqlheal": {
+    "receipts": 126,
+    "unreconciled": [],
+    "reports": 13,
+    "reportReferences": 13,
+    "taskCount": 134,
+    "input": "df3002a8ab68421e73b1d4fb0c1f8bce6f32ef90e6328be0ec2964e75dd97ef5",
+    "tables": {
+      "ledger_buildingUpgradeReceipts": "0244f177a0e4e9e446b8e6a4aaca4eba404ebe7042e2e52e741abebd563198ac",
+      "ledger_buildings": "f7070c1d7ad4e4a70450d71299afbc4cf2053fe59257035e90ad651fd371d077",
+      "ledger_fightReceipts": "e8233439ac2dd568ee379876f87e41d77b43bd0a2b92fe088af5d2cd45113d83",
+      "ledger_healthPoints": "76a531c9708f34c4ab1f30b3ec3fa82383514242c1f6425a07a27abcd5b3dce1",
+      "ledger_heroGoldById": "02a1ff55384154d98a842c676f574406911ca8ceaa5a10b869f99894fff3d040",
+      "ledger_items": "67101a727692113c64047087d816ec4045640ff419ada9283e4a8b5ddecc7701",
+      "ledger_passedStages": "c4e5d02de98de73384cf829238567131dd11a24f446ae1079a378df19d245eb5",
+      "ledger_receipts": "0eb3cc59f84e1eea0d8471aded840d1313e0b75ebd9fb5d906a3ea9ddc4557fe",
+      "ledger_settlementUpgradeReceipts": "ec0c8433f8796860bae90c7e217d7a713049bf462518d57da55f973e1c43799c",
+      "ledger_shopPurchases": "53f4f59401f8a3dc032bf36ae49d96a08348e36483d56030c99c1c62aaf7b17d",
+      "ledger_statueParts": "8e6ab90152dcd6e73e1798de1d2c01c1575cecb4f088fa958c3423ab76800004",
+      "ledger_taskCalls": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "profile": "e5dc011e5bcae695a6f5bdb3a9f84b0a6c276c1e356cf31046e52fcf79417bc7",
+      "reports": "92166a2d1c32e48b3147d47d0980a78cb7593f78efc7df9f3ed127b6c717fa81",
+      "section": "40ba7f9fb9b8a0b4365d39a2d8ef8dd7a0df414aecb8e5edcba9b3623def7eed",
+      "task": "b6ca1e257591c6acdca099d913931a61e311c4c567c44fa1231d39dcd8ed5143",
+      "village": "5be1079c8b9977cbb337d9792604ee2de039ed06cf2e20d613f2d2ab71b1a558"
+    },
+    "extraReceipts": [],
+    "lostReceipts": [],
+    "inventoryChangedKeys": 3,
+    "treatment": [
+      {
+        "phase": 3,
+        "paidGold": 65,
+        "recoveredHealth": 0
+      },
+      {
+        "phase": 5,
+        "paidGold": 65,
+        "recoveredHealth": 1009
+      }
+    ],
+    "sameVisit": true,
+    "checks": {
+      "healing": true
+    },
+    "observed": [
+      {
+        "id": 2,
+        "frame": 309,
+        "events": [
+          {
+            "action": "hospital",
+            "hero": 129,
+            "sameVisit": true,
+            "paid": 65,
+            "phase": [
+              3,
+              4
+            ],
+            "gain": 1009,
+            "identityHash": "1f575fa486d4"
+          }
+        ],
+        "deltas": {
+          "healthPoints/129": [
+            1797,
+            2806
+          ]
+        }
+      },
+      {
+        "id": 6,
+        "frame": 309,
+        "events": [
+          {
+            "action": "settle",
+            "hero": 134,
+            "event": 5,
+            "sameDispatch": true,
+            "sequence": [
+              1,
+              1
+            ],
+            "phase": [
+              2,
+              5
+            ],
+            "stamina": [
+              5,
+              4
+            ],
+            "newReceipts": 3,
+            "countDelta": 3,
+            "receiptHash": "c46d09f77d75"
+          },
+          {
+            "action": "settle",
+            "hero": 176,
+            "event": 7,
+            "sameDispatch": true,
+            "sequence": [
+              1,
+              2
+            ],
+            "phase": [
+              2,
+              5
+            ],
+            "stamina": [
+              5,
+              3
+            ],
+            "newReceipts": 3,
+            "countDelta": 3,
+            "receiptHash": "46eaeed1d9f9"
+          }
+        ],
+        "deltas": {
+          "healthPoints/134": [
+            600,
+            0
+          ],
+          "healthPoints/176": [
+            792,
+            0
+          ],
+          "items/77012": [
+            18,
+            19
+          ]
+        }
+      }
+    ]
+  },
+  "sqldispatch": {
+    "receipts": 93,
+    "unreconciled": [],
+    "reports": 9,
+    "reportReferences": 9,
+    "taskCount": 102,
+    "input": "ff2ecdd97676be148fa3664b40157bf65a461c13ac17be50d3ae00e26b20a494",
+    "tables": {
+      "ledger_buildingUpgradeReceipts": "e5aa4bac85e154d10679378e5f2485c27f900c64d8af9f69503fcd415b387530",
+      "ledger_buildings": "f17fc5a086d07b5481355f03f7bd60ceb753b0a609c07207dd25ba0aeaf967a7",
+      "ledger_fightReceipts": "4389090891f75fa81603f9d98137f131103f7d715b939506494b6a9e1f684256",
+      "ledger_healthPoints": "84157d5dfd602cbc95a4646c4b6810b848702f009876654d58a99fd61b54a95a",
+      "ledger_heroGoldById": "cf857f306d8a2761f1e5e0f7b3657330114a61fe4eeb9efec7a681a0eb8abd23",
+      "ledger_items": "68cead001ac49b7b91916df092b1adef920f87fa47cdda52dd505ef59fd7aca4",
+      "ledger_passedStages": "3be40755d678ad5ff1c76093befe82ebc489cbea9f46066c31f08d0bb9b67bf1",
+      "ledger_receipts": "ac184aa65f4ee3a4c559e9c9b8d43781da7dd2df6f7cff5481d3f32cfae04076",
+      "ledger_settlementUpgradeReceipts": "8b6f451a836fe8cd8e0f84139a35dea08d9b236035c364a27ab1f38e8722d601",
+      "ledger_shopPurchases": "53f4f59401f8a3dc032bf36ae49d96a08348e36483d56030c99c1c62aaf7b17d",
+      "ledger_statueParts": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "ledger_taskCalls": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "profile": "10569c82a6ed8ef65cce0df5aa6cc2c69436c32886b408c2988a07631b770123",
+      "reports": "7ff1022ece632fad4936819b77d85e0ef1e36c2000a4d97ea01f3f95845cc03b",
+      "section": "5db1140ed437ba900f4be32fc9b6418d4a14f92679b2ba81e0782983858d3a90",
+      "task": "bead7887075ea2fb9588a84cbea501a67a4e68f4d0019a896ef310bb9d92a0e3",
+      "village": "2e9be71d2bc2342a1171338cb8be32291f4ca4d6341a9d2debc7bc49ecef50b0"
+    },
+    "extraReceipts": [],
+    "lostReceipts": [],
+    "inventoryChangedKeys": 3,
+    "dispatch": [
+      {
+        "phase": 3,
+        "sequence": 3,
+        "stamina": 3
+      },
+      {
+        "phase": 0,
+        "sequence": 5,
+        "stamina": 0
+      }
+    ],
+    "sameDispatch": true,
+    "checks": {
+      "settlement": true
+    },
+    "observed": [
+      {
+        "id": 4,
+        "frame": 314,
+        "events": [
+          {
+            "action": "settle",
+            "hero": 126,
+            "event": 6,
+            "sameDispatch": true,
+            "sequence": [
+              4,
+              5
+            ],
+            "phase": [
+              2,
+              5
+            ],
+            "stamina": [
+              2,
+              0
+            ],
+            "newReceipts": 12,
+            "countDelta": 12,
+            "receiptHash": "b478a4311b30"
+          },
+          {
+            "action": "settle",
+            "hero": 134,
+            "event": 8,
+            "sameDispatch": true,
+            "sequence": [
+              4,
+              5
+            ],
+            "phase": [
+              2,
+              5
+            ],
+            "stamina": [
+              2,
+              0
+            ],
+            "newReceipts": 12,
+            "countDelta": 12,
+            "receiptHash": "37bfdc0ce22a"
+          },
+          {
+            "action": "settle",
+            "hero": 176,
+            "event": 7,
+            "sameDispatch": true,
+            "sequence": [
+              3,
+              5
+            ],
+            "phase": [
+              3,
+              5
+            ],
+            "stamina": [
+              3,
+              0
+            ],
+            "newReceipts": 12,
+            "countDelta": 12,
+            "receiptHash": "9e9d45b0e1b3"
+          },
+          {
+            "action": "settle",
+            "hero": 145,
+            "event": 5,
+            "sameDispatch": true,
+            "sequence": [
+              1,
+              5
+            ],
+            "phase": [
+              2,
+              5
+            ],
+            "stamina": [
+              5,
+              0
+            ],
+            "newReceipts": 12,
+            "countDelta": 12,
+            "receiptHash": "3b0b3db8ffbb"
+          }
+        ],
+        "deltas": {
+          "items/77012": [
+            3,
+            9
+          ],
+          "items/76011": [
+            4,
+            6
+          ],
+          "items/77002": [
+            2,
+            3
+          ]
+        }
+      }
+    ]
+  },
+  "sqltrade2": {
+    "receipts": 93,
+    "unreconciled": [],
+    "reports": 9,
+    "reportReferences": 9,
+    "taskCount": 102,
+    "input": "ff2ecdd97676be148fa3664b40157bf65a461c13ac17be50d3ae00e26b20a494",
+    "tables": {
+      "ledger_buildingUpgradeReceipts": "e5aa4bac85e154d10679378e5f2485c27f900c64d8af9f69503fcd415b387530",
+      "ledger_buildings": "f17fc5a086d07b5481355f03f7bd60ceb753b0a609c07207dd25ba0aeaf967a7",
+      "ledger_fightReceipts": "4389090891f75fa81603f9d98137f131103f7d715b939506494b6a9e1f684256",
+      "ledger_healthPoints": "84157d5dfd602cbc95a4646c4b6810b848702f009876654d58a99fd61b54a95a",
+      "ledger_heroGoldById": "773b5a31b84b0db3fc9a50edc5d2d81936e8cea48876eaff0d6eae040d91b0e4",
+      "ledger_items": "68cead001ac49b7b91916df092b1adef920f87fa47cdda52dd505ef59fd7aca4",
+      "ledger_passedStages": "3be40755d678ad5ff1c76093befe82ebc489cbea9f46066c31f08d0bb9b67bf1",
+      "ledger_receipts": "ac184aa65f4ee3a4c559e9c9b8d43781da7dd2df6f7cff5481d3f32cfae04076",
+      "ledger_settlementUpgradeReceipts": "8b6f451a836fe8cd8e0f84139a35dea08d9b236035c364a27ab1f38e8722d601",
+      "ledger_shopPurchases": "53f4f59401f8a3dc032bf36ae49d96a08348e36483d56030c99c1c62aaf7b17d",
+      "ledger_statueParts": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "ledger_taskCalls": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "profile": "10569c82a6ed8ef65cce0df5aa6cc2c69436c32886b408c2988a07631b770123",
+      "reports": "7ff1022ece632fad4936819b77d85e0ef1e36c2000a4d97ea01f3f95845cc03b",
+      "section": "39774c03edd9a5a8b1dbea399ae44b6a24c664f96a025d106361bb03a93dfee6",
+      "task": "bead7887075ea2fb9588a84cbea501a67a4e68f4d0019a896ef310bb9d92a0e3",
+      "village": "2e9be71d2bc2342a1171338cb8be32291f4ca4d6341a9d2debc7bc49ecef50b0"
+    },
+    "extraReceipts": [],
+    "lostReceipts": [],
+    "inventoryChangedKeys": 3,
+    "heroWallet133": [
+      499512,
+      499399
+    ],
+    "sold": [
+      43,
+      44
+    ],
+    "enhanced": [],
+    "buildings": {
+      "60017": [
+        11,
+        11
+      ],
+      "60018": [
+        11,
+        11
+      ]
+    },
+    "checks": {
+      "trade": true
+    },
+    "observed": [
+      {
+        "id": 4,
+        "frame": 314,
+        "events": [
+          {
+            "action": "settle",
+            "hero": 126,
+            "event": 6,
+            "sameDispatch": true,
+            "sequence": [
+              4,
+              5
+            ],
+            "phase": [
+              2,
+              5
+            ],
+            "stamina": [
+              2,
+              0
+            ],
+            "newReceipts": 12,
+            "countDelta": 12,
+            "receiptHash": "b478a4311b30"
+          },
+          {
+            "action": "settle",
+            "hero": 134,
+            "event": 8,
+            "sameDispatch": true,
+            "sequence": [
+              4,
+              5
+            ],
+            "phase": [
+              2,
+              5
+            ],
+            "stamina": [
+              2,
+              0
+            ],
+            "newReceipts": 12,
+            "countDelta": 12,
+            "receiptHash": "37bfdc0ce22a"
+          },
+          {
+            "action": "settle",
+            "hero": 176,
+            "event": 7,
+            "sameDispatch": true,
+            "sequence": [
+              3,
+              5
+            ],
+            "phase": [
+              3,
+              5
+            ],
+            "stamina": [
+              3,
+              0
+            ],
+            "newReceipts": 12,
+            "countDelta": 12,
+            "receiptHash": "9e9d45b0e1b3"
+          },
+          {
+            "action": "settle",
+            "hero": 145,
+            "event": 5,
+            "sameDispatch": true,
+            "sequence": [
+              1,
+              5
+            ],
+            "phase": [
+              2,
+              5
+            ],
+            "stamina": [
+              5,
+              0
+            ],
+            "newReceipts": 12,
+            "countDelta": 12,
+            "receiptHash": "3b0b3db8ffbb"
+          }
+        ],
+        "deltas": {
+          "items/77012": [
+            3,
+            9
+          ],
+          "items/76011": [
+            4,
+            6
+          ],
+          "items/77002": [
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "id": 25,
+        "frame": 1888,
+        "events": [
+          {
+            "action": "trade",
+            "hero": 133,
+            "gear": 2,
+            "sold": 1,
+            "recipe": 110003,
+            "wallet": [
+              499512,
+              499399
+            ]
+          }
+        ],
+        "deltas": {
+          "heroGoldById/133": [
+            499512,
+            499399
+          ]
+        }
+      }
+    ]
+  },
+  "sqlinn2": {
+    "receipts": 744,
+    "unreconciled": [],
+    "reports": 20,
+    "reportReferences": 20,
+    "taskCount": 748,
+    "input": "7ca1b0071c681e95d7a79cfb157aabdeecdb8f8a103ca5706cc3f7e4698cdf55",
+    "tables": {
+      "ledger_buildingUpgradeReceipts": "dd477258484f75ae49c4af6a55c191ff02a9094dcdb66877ab5cff1d58541ad4",
+      "ledger_buildings": "c2d8fc709bbd05b950341d97044adf4692be2255a988c6ec70226d5a176c71b3",
+      "ledger_fightReceipts": "a1919fdf4f63dae6bc95802dbc407ca16112e9507798688e2ed3fec943deaa57",
+      "ledger_healthPoints": "77fe8cbad8b69380c14bb9d79b48756c9be85f436034f79b99a0ed108c3e06c1",
+      "ledger_heroGoldById": "21cd6d202ee31491f919a4ffebb21644c8867a4bbfdf12b2a18c979212fe7bbe",
+      "ledger_items": "ba1287698159796f662b108b54484126deb6bc14203a86e0b9128754b3cbd596",
+      "ledger_passedStages": "1ca256757d1cd2e4db42fe7c68899c8330ca086feee630a2c18c75d0b6889ab5",
+      "ledger_receipts": "4f960938693e76b829112c0c52347c0e9961535bdb6eca90d439e772da35e751",
+      "ledger_settlementUpgradeReceipts": "05414a74dc2789e3cc9ac8d2a6ce1a62ac6b52502fa6c5a65dc84fe62359cbb1",
+      "ledger_shopPurchases": "53f4f59401f8a3dc032bf36ae49d96a08348e36483d56030c99c1c62aaf7b17d",
+      "ledger_statueParts": "7949aac8b4f8e5700178dd217bdab81adafff0063697fe821901aade755442bb",
+      "ledger_taskCalls": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "profile": "9e0ac22794f005f569595603a6fa5169044cc59091341a8f878a694a946c1446",
+      "reports": "dcb8e3995439603e555bc8233882d2695fc885da17d481aa6dc705d6f4a8408d",
+      "section": "341f8eeda25dc66ae11635fe642333b719f0b4bcdab74e5044c533a6e8be274f",
+      "task": "449187b8dfe1e68937018fddf759aca4e9a16342b42b724ac2f55b96d4b02d95",
+      "village": "79c5dcf085432dc1839cbd0f8e87be5520d619a1f6e57519cedd969878e6465e"
+    },
+    "extraReceipts": [],
+    "lostReceipts": [],
+    "inventoryChangedKeys": 3,
+    "heroWallet133": [
+      488518,
+      488518
+    ],
+    "sold": [
+      127,
+      127
+    ],
+    "enhanced": [],
+    "buildings": {
+      "60017": [
+        51,
+        52
+      ],
+      "60018": [
+        51,
+        52
+      ]
+    },
+    "checks": {
+      "upgrades": true,
+      "enhancements": false
+    },
+    "observed": [
+      {
+        "id": 16,
+        "frame": 1600,
+        "events": [
+          {
+            "action": "upgrade",
+            "building": 60017
+          }
+        ],
+        "deltas": {
+          "items/70001": [
+            1128466,
+            1118736
+          ],
+          "buildings/60017": [
+            51,
+            52
+          ]
+        }
+      },
+      {
+        "id": 17,
+        "frame": 3341,
+        "events": [
+          {
+            "action": "upgrade",
+            "building": 60018
+          }
+        ],
+        "deltas": {
+          "items/70001": [
+            1118736,
+            1109006
+          ],
+          "buildings/60018": [
+            51,
+            52
+          ]
+        }
+      }
+    ]
+  },
+  "sqlmeal2": {
+    "receipts": 109,
+    "unreconciled": [],
+    "reports": 10,
+    "reportReferences": 10,
+    "taskCount": 116,
+    "input": "7c33d0566a19a1d1f45f7b9817b9f525bc441ebc0f1e9041357c697659c7a22f",
+    "tables": {
+      "ledger_buildingUpgradeReceipts": "8a01bf93eb36a492adb2cc42ef43091d29330d37ed28a0870105f727c7a705c0",
+      "ledger_buildings": "c128eedec6d7f540804cb030daf69b4143f4debd5d0e83b471a0e357c955bf9f",
+      "ledger_fightReceipts": "fbdc9d05fb9976f44d587e0ed4ea4a225f377b92f9d0ac7856184db1f6834ba8",
+      "ledger_healthPoints": "5259fbfde89111090f76d56c26d3930ecebd72846770f3e15ea8fba491999a19",
+      "ledger_heroGoldById": "a756b0fcfd5362b3f539caad95731321a0909fa208a15a7e35e44cecc06df33f",
+      "ledger_items": "7dbe188f8c8d8819b815c118963dfdfa26e04f40510d9d592c59594402c4095a",
+      "ledger_passedStages": "b128665afded51707a6259616111e6157f7fe015c2031540fbdb5f9836aba02e",
+      "ledger_receipts": "20e857cdcc1b9f38840e8d25f78a835128d8fbbc2211eb158ac8b0af0f75547f",
+      "ledger_settlementUpgradeReceipts": "ec0c8433f8796860bae90c7e217d7a713049bf462518d57da55f973e1c43799c",
+      "ledger_shopPurchases": "53f4f59401f8a3dc032bf36ae49d96a08348e36483d56030c99c1c62aaf7b17d",
+      "ledger_statueParts": "5f7dd4921061827f691bd844f39a887e6ce57dec833c82d1a6944a88e39cb43f",
+      "ledger_taskCalls": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "profile": "b6abea0d2b77ee92373384f4b395a66553da45728d83e5b9feff0d6918c50567",
+      "reports": "9d8ffdc0ae451cb4b09528789f70ecb490716422915fe0189c67543c38085283",
+      "section": "e2e980e47b09f0c2b30d4059cbd884a2172abedfa4a36597022cfa7c6e4fb6ad",
+      "task": "e84870e166cd8e7451216fc17d7bfc6434986f405d7d312111ef54c671ec1662",
+      "village": "43a7e367caf1bde3469433f0ab4c075a9d2cc8e47b0d645be4374ec46791ca48"
+    },
+    "extraReceipts": [],
+    "lostReceipts": [],
+    "inventoryChangedKeys": 8,
+    "checks": {
+      "dining": true
+    },
+    "observed": [
+      {
+        "id": 5,
+        "frame": 312,
+        "events": [
+          {
+            "action": "inn",
+            "hero": 139,
+            "sameVisit": true,
+            "paid": 22,
+            "phase": [
+              3,
+              4
+            ],
+            "gain": 4,
+            "identityHash": "5ffc45d62c88"
+          }
+        ],
+        "deltas": {}
+      },
+      {
+        "id": 8,
+        "frame": 312,
+        "events": [
+          {
+            "action": "settle",
+            "hero": 133,
+            "event": 6,
+            "sameDispatch": true,
+            "sequence": [
+              4,
+              4
+            ],
+            "phase": [
+              2,
+              5
+            ],
+            "stamina": [
+              1,
+              0
+            ],
+            "newReceipts": 5,
+            "countDelta": 5,
+            "receiptHash": "c232232b400a"
+          },
+          {
+            "action": "settle",
+            "hero": 127,
+            "event": 6,
+            "sameDispatch": true,
+            "sequence": [
+              2,
+              4
+            ],
+            "phase": [
+              2,
+              5
+            ],
+            "stamina": [
+              3,
+              0
+            ],
+            "newReceipts": 5,
+            "countDelta": 5,
+            "receiptHash": "8d3acbc0e465"
+          },
+          {
+            "action": "settle",
+            "hero": 143,
+            "event": 8,
+            "sameDispatch": true,
+            "sequence": [
+              4,
+              4
+            ],
+            "phase": [
+              2,
+              5
+            ],
+            "stamina": [
+              1,
+              0
+            ],
+            "newReceipts": 5,
+            "countDelta": 5,
+            "receiptHash": "954e6f3aa958"
+          },
+          {
+            "action": "dispatch",
+            "hero": 134,
+            "phase": 1
+          },
+          {
+            "action": "dispatch",
+            "hero": 176,
+            "phase": 1
+          }
+        ],
+        "deltas": {
+          "items/77002": [
+            13,
+            16
+          ],
+          "items/76011": [
+            777,
+            779
+          ]
+        }
+      },
+      {
+        "id": 21,
+        "frame": 360,
+        "events": [
+          {
+            "action": "dispatch",
+            "hero": 139,
+            "phase": 1
+          }
+        ],
+        "deltas": {}
+      },
+      {
+        "id": 26,
+        "frame": 466,
+        "events": [
+          {
+            "action": "innPay",
+            "hero": 125,
+            "paid": 22
+          }
+        ],
+        "deltas": {
+          "items/77111": [
+            18,
+            17
+          ]
+        }
+      },
+      {
+        "id": 29,
+        "frame": 648,
+        "events": [
+          {
+            "action": "inn",
+            "hero": 125,
+            "sameVisit": true,
+            "paid": 22,
+            "phase": [
+              3,
+              4
+            ],
+            "gain": 80,
+            "identityHash": "3a4c4aefea66"
+          }
+        ],
+        "deltas": {}
+      },
+      {
+        "id": 31,
+        "frame": 655,
+        "events": [
+          {
+            "action": "dispatch",
+            "hero": 125,
+            "phase": 1
+          }
+        ],
+        "deltas": {}
+      },
+      {
+        "id": 35,
+        "frame": 692,
+        "events": [
+          {
+            "action": "innPay",
+            "hero": 133,
+            "paid": 22
+          }
+        ],
+        "deltas": {
+          "items/77111": [
+            17,
+            16
+          ],
+          "heroGoldById/133": [
+            499403,
+            499381
+          ]
+        }
+      },
+      {
+        "id": 37,
+        "frame": 715,
+        "events": [
+          {
+            "action": "innPay",
+            "hero": 127,
+            "paid": 22
+          }
+        ],
+        "deltas": {
+          "items/77111": [
+            16,
+            15
+          ],
+          "heroGoldById/127": [
+            498550,
+            498528
+          ]
+        }
+      },
+      {
+        "id": 38,
+        "frame": 727,
+        "events": [
+          {
+            "action": "innPay",
+            "hero": 143,
+            "paid": 22
+          }
+        ],
+        "deltas": {
+          "items/77111": [
+            15,
+            14
+          ],
+          "heroGoldById/143": [
+            499927,
+            499905
+          ]
+        }
+      },
+      {
+        "id": 41,
+        "frame": 854,
+        "events": [
+          {
+            "action": "inn",
+            "hero": 133,
+            "sameVisit": true,
+            "paid": 22,
+            "phase": [
+              3,
+              4
+            ],
+            "gain": 4,
+            "identityHash": "37e250b7af8d"
+          }
+        ],
+        "deltas": {}
+      },
+      {
+        "id": 43,
+        "frame": 860,
+        "events": [
+          {
+            "action": "dispatch",
+            "hero": 133,
+            "phase": 1
+          }
+        ],
+        "deltas": {}
+      },
+      {
+        "id": 45,
+        "frame": 879,
+        "events": [
+          {
+            "action": "inn",
+            "hero": 127,
+            "sameVisit": true,
+            "paid": 22,
+            "phase": [
+              3,
+              4
+            ],
+            "gain": 4,
+            "identityHash": "ea5c731caa18"
+          }
+        ],
+        "deltas": {}
+      },
+      {
+        "id": 47,
+        "frame": 893,
+        "events": [
+          {
+            "action": "inn",
+            "hero": 143,
+            "sameVisit": true,
+            "paid": 22,
+            "phase": [
+              3,
+              4
+            ],
+            "gain": 4,
+            "identityHash": "8862967e485d"
+          }
+        ],
+        "deltas": {}
+      },
+      {
+        "id": 55,
+        "frame": 1272,
+        "events": [
+          {
+            "action": "settle",
+            "hero": 134,
+            "event": 8,
+            "sameDispatch": true,
+            "sequence": [
+              1,
+              2
+            ],
+            "phase": [
+              3,
+              2
+            ],
+            "stamina": [
+              5,
+              4
+            ],
+            "newReceipts": 1,
+            "countDelta": 1,
+            "receiptHash": "04c6ca7a9f54"
+          }
+        ],
+        "deltas": {
+          "items/76011": [
+            779,
+            780
+          ]
+        }
+      },
+      {
+        "id": 56,
+        "frame": 1292,
+        "events": [
+          {
+            "action": "settle",
+            "hero": 139,
+            "event": 6,
+            "sameDispatch": true,
+            "sequence": [
+              1,
+              2
+            ],
+            "phase": [
+              3,
+              2
+            ],
+            "stamina": [
+              4,
+              3
+            ],
+            "newReceipts": 1,
+            "countDelta": 1,
+            "receiptHash": "b6fd76ae71ae"
+          }
+        ],
+        "deltas": {
+          "items/77002": [
+            16,
+            17
+          ]
+        }
+      },
+      {
+        "id": 57,
+        "frame": 1338,
+        "events": [
+          {
+            "action": "settle",
+            "hero": 176,
+            "event": 5,
+            "sameDispatch": true,
+            "sequence": [
+              1,
+              1
+            ],
+            "phase": [
+              3,
+              4
+            ],
+            "stamina": [
+              5,
+              4
+            ],
+            "newReceipts": 1,
+            "countDelta": 1,
+            "receiptHash": "b3d2bf041cc2"
+          }
+        ],
+        "deltas": {
+          "healthPoints/176": [
+            792,
+            0
+          ]
+        }
+      },
+      {
+        "id": 61,
+        "frame": 1462,
+        "events": [
+          {
+            "action": "dispatch",
+            "hero": 127,
+            "phase": 1
+          }
+        ],
+        "deltas": {}
+      },
+      {
+        "id": 67,
+        "frame": 1678,
+        "events": [
+          {
+            "action": "settle",
+            "hero": 129,
+            "event": 8,
+            "sameDispatch": true,
+            "sequence": [
+              1,
+              2
+            ],
+            "phase": [
+              3,
+              2
+            ],
+            "stamina": [
+              3,
+              2
+            ],
+            "newReceipts": 1,
+            "countDelta": 1,
+            "receiptHash": "9c4a524fda9e"
+          }
+        ],
+        "deltas": {
+          "items/76011": [
+            780,
+            781
+          ]
+        }
+      },
+      {
+        "id": 70,
+        "frame": 1711,
+        "events": [
+          {
+            "action": "settle",
+            "hero": 139,
+            "event": 8,
+            "sameDispatch": true,
+            "sequence": [
+              2,
+              3
+            ],
+            "phase": [
+              3,
+              2
+            ],
+            "stamina": [
+              3,
+              2
+            ],
+            "newReceipts": 1,
+            "countDelta": 1,
+            "receiptHash": "2f83d44371f8"
+          }
+        ],
+        "deltas": {
+          "items/76011": [
+            781,
+            782
+          ]
+        }
+      },
+      {
+        "id": 71,
+        "frame": 1787,
+        "events": [
+          {
+            "action": "settle",
+            "hero": 133,
+            "event": 6,
+            "sameDispatch": true,
+            "sequence": [
+              1,
+              2
+            ],
+            "phase": [
+              3,
+              2
+            ],
+            "stamina": [
+              4,
+              3
+            ],
+            "newReceipts": 1,
+            "countDelta": 1,
+            "receiptHash": "a8aa76e9e146"
+          }
+        ],
+        "deltas": {
+          "items/77002": [
+            17,
+            18
+          ]
+        }
+      },
+      {
+        "id": 74,
+        "frame": 2016,
+        "events": [
+          {
+            "action": "settle",
+            "hero": 125,
+            "event": 7,
+            "sameDispatch": true,
+            "sequence": [
+              1,
+              2
+            ],
+            "phase": [
+              3,
+              2
+            ],
+            "stamina": [
+              4,
+              3
+            ],
+            "newReceipts": 1,
+            "countDelta": 1,
+            "receiptHash": "75d4d6e68aeb"
+          }
+        ],
+        "deltas": {
+          "items/77012": [
+            10,
+            11
+          ]
+        }
+      },
+      {
+        "id": 75,
+        "frame": 2025,
+        "events": [
+          {
+            "action": "settle",
+            "hero": 134,
+            "event": 7,
+            "sameDispatch": true,
+            "sequence": [
+              2,
+              3
+            ],
+            "phase": [
+              3,
+              2
+            ],
+            "stamina": [
+              4,
+              3
+            ],
+            "newReceipts": 1,
+            "countDelta": 1,
+            "receiptHash": "f8e7b56f4953"
+          }
+        ],
+        "deltas": {
+          "items/77012": [
+            11,
+            12
+          ]
+        }
+      },
+      {
+        "id": 76,
+        "frame": 2061,
+        "events": [
+          {
+            "action": "settle",
+            "hero": 129,
+            "event": 6,
+            "sameDispatch": true,
+            "sequence": [
+              2,
+              3
+            ],
+            "phase": [
+              3,
+              2
+            ],
+            "stamina": [
+              2,
+              1
+            ],
+            "newReceipts": 1,
+            "countDelta": 1,
+            "receiptHash": "779881a4d562"
+          }
+        ],
+        "deltas": {
+          "items/77002": [
+            18,
+            19
+          ]
+        }
+      },
+      {
+        "id": 79,
+        "frame": 2189,
+        "events": [
+          {
+            "action": "settle",
+            "hero": 139,
+            "event": 6,
+            "sameDispatch": true,
+            "sequence": [
+              3,
+              4
+            ],
+            "phase": [
+              3,
+              2
+            ],
+            "stamina": [
+              2,
+              1
+            ],
+            "newReceipts": 1,
+            "countDelta": 1,
+            "receiptHash": "c3a50dcb279f"
+          }
+        ],
+        "deltas": {
+          "items/77002": [
+            19,
+            20
+          ]
+        }
+      },
+      {
+        "id": 80,
+        "frame": 2267,
+        "events": [
+          {
+            "action": "settle",
+            "hero": 133,
+            "event": 8,
+            "sameDispatch": true,
+            "sequence": [
+              2,
+              3
+            ],
+            "phase": [
+              3,
+              2
+            ],
+            "stamina": [
+              3,
+              2
+            ],
+            "newReceipts": 1,
+            "countDelta": 1,
+            "receiptHash": "809b117c0bae"
+          }
+        ],
+        "deltas": {
+          "items/76011": [
+            782,
+            783
+          ]
+        }
+      }
+    ]
+  },
+  "sqlfault": {
+    "receipts": 51,
+    "unreconciled": [],
+    "reports": 12,
+    "reportReferences": 12,
+    "taskCount": 59,
+    "recovery": [
+      [
+        "seed",
+        "0328C5E2C0F98B25E38FB0F058D0663518104D1FC2B5BC6FAD723E45EE40E1B8"
+      ],
+      [
+        "pass",
+        "0",
+        "F7A13981F1874EF7BB0594F95C2CC087C446B650D8C4825632268FBD6552C5CB"
+      ],
+      [
+        "rollback",
+        "15",
+        "1555"
+      ],
+      [
+        "pass",
+        "1",
+        "F7A13981F1874EF7BB0594F95C2CC087C446B650D8C4825632268FBD6552C5CB"
+      ],
+      [
+        "lostReply",
+        "15"
+      ],
+      [
+        "pass",
+        "2",
+        "06A6F48388A666F4A16D0A07D17BA68FA90691D777BF62CABCA5B2736688D33C"
+      ],
+      [
+        "pass",
+        "3",
+        "E01ACD423D8E0DA2604B68CFCC4F4B97870ADB355BD2D6803B1E65A98555AFA7"
+      ],
+      [
+        "matched",
+        "E01ACD423D8E0DA2604B68CFCC4F4B97870ADB355BD2D6803B1E65A98555AFA7"
+      ]
+    ],
+    "input": "04be806d1ddd5f610b9b4c6b404c99836b05566643f5e0bd83cc702a186cdbd8",
+    "tables": {
+      "ledger_buildingUpgradeReceipts": "afe68dad51bbbc1ee136f7e910c7962bd98f8bb51635b54d41a371ef55f2d4a1",
+      "ledger_buildings": "e078e89410ea96063b7a3345a91e62030ad6dc0489ed3ef5408cc3ab49407e45",
+      "ledger_fightReceipts": "acb99a3c866d4616294ed4cddf0657f0c5345489194cd0d08ab7f12e4e7d9c24",
+      "ledger_healthPoints": "732245285f4782efa6b4ec1023a9e7ac5a76ab165513efa1eeaa9767ebc060d2",
+      "ledger_heroGoldById": "c3d6cca97edf65a8de5016c550a757d9b668695d674a0bdca38e8dd534dda07a",
+      "ledger_items": "20e5023308de34c4cc68da94d2bddc4f1b939be5bb7cca2dbc345afdd3f84ad9",
+      "ledger_passedStages": "401b3dbf6fe5a7e23cd53e3c528d5e240556348b5964ae269a9473efaf573f52",
+      "ledger_receipts": "274f56a51a8586ab54aa8f6f1abbe27eb305af57fcdc7f3659d600476aa8fd2d",
+      "ledger_settlementUpgradeReceipts": "8b6f451a836fe8cd8e0f84139a35dea08d9b236035c364a27ab1f38e8722d601",
+      "ledger_shopPurchases": "37ae9128fc0a5a4e348eb9dfa7e7e0ecaf39ddf8bb374f78e6bfe1b2520d17cb",
+      "ledger_statueParts": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "ledger_taskCalls": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "profile": "95ae9e16601cf552e569f7e637d28d6ff1826634ee22c29d1254b327d64ce74a",
+      "reports": "0fc8969c8d36bb5c68743fdd30de199c3d7493db00911f197c612b46049c0f5e",
+      "section": "a92d71a224e8f773fa6eac11166d53706956f8e994b12162ee024dd08efd7bed",
+      "task": "46ce65584fdb33449f4715a53db36c3ab193290efb78d9299ffe639935a400f0",
+      "village": "eca14c16a7b3d7d831669272bc37aace2c684433beec5b66c354886aab56dbca"
+    },
+    "extraReceipts": [
+      60974,
+      60979
+    ],
+    "lostReceipts": [],
+    "inventoryChangedKeys": 4,
+    "requests": [
+      "receipt 60974 False True",
+      "receipt 60979 False True",
+      "receipt 60974 True True",
+      "receipt 60979 True True"
+    ],
+    "checks": {
+      "claims": true,
+      "duplicates": true
+    },
+    "observed": [
+      {
+        "id": 15,
+        "frame": 1329,
+        "events": [
+          {
+            "action": "claim",
+            "task": 60974
+          }
+        ],
+        "deltas": {
+          "items/31127": [
+            null,
+            20
+          ],
+          "status/60974": [
+            1,
+            2
+          ]
+        }
+      },
+      {
+        "id": 17,
+        "frame": 1450,
+        "events": [
+          {
+            "action": "claim",
+            "task": 60979
+          }
+        ],
+        "deltas": {
+          "items/70001": [
+            757557,
+            757567
+          ],
+          "items/76006": [
+            11,
+            27
+          ],
+          "status/60979": [
+            1,
+            2
+          ]
+        }
+      }
+    ]
+  }
+}

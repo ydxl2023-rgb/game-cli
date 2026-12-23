@@ -1,0 +1,37 @@
+{
+  "checks": [
+    "pause publication, duplicate, capacity, ordered drain, closed admission",
+    "reopen verified receipts=8 balance=92",
+    "busy",
+    "reopen verified receipts=8 balance=92",
+    "constraint rollback, dependent cancelled",
+    "reopen verified receipts=8 balance=92",
+    "invalid write rollback",
+    "reopen verified receipts=8 balance=92",
+    "journal unavailable SQLite code=526",
+    "reopen verified receipts=0 balance=100",
+    "simulated publish failure after commit",
+    "reopen verified receipts=1 balance=99",
+    "before interrupted 71",
+    "reopen verified receipts=0 balance=100",
+    "reopen verified receipts=1 balance=99",
+    "after interrupted 72",
+    "reopen verified receipts=1 balance=99",
+    "reopen verified receipts=1 balance=99"
+  ],
+  "native": "4b59d3cded9dc1608544160f3b4b10ac974c6ac0d6ffc23064e5f4c8dbd05aea",
+  "library": "0.2.0",
+  "drift": 205,
+  "hashes": {
+    "fault.log": "91c41987a1cbcfa2e8dcc2e91281e33e616804c0c3b4da3123ac38ef050742f3",
+    "fault2.log": "c11b0e50af18d9dee5bebc05047edf947f5dd66123280d227316bde08529048d",
+    "acceptance.log": "27c9dc87c13f9224878ca33fbcdd562798aa5f78b02bd46f12781854188bcc6c",
+    "FaultChecks.cs": "9708d9a765c9c8535b2578cd8a9b4fd05bcee0959b8059acb973cd23163f6fe7",
+    "WriteLane.cs": "f45b4111500189fc9a9e2754633b9f35b049add15f369da1ce4973ea9e0b5519",
+    "sqlite3.dll": "4b59d3cded9dc1608544160f3b4b10ac974c6ac0d6ffc23064e5f4c8dbd05aea",
+    "ISqlDatabase.cs": "407507956d7473441c9173c02472726cd4a90115d59d2b939464def475b03abe",
+    "SqlDatabase.cs": "ba076331d356cfff44e960222ff97dd7904c21b06c0e1a6195d8726a3c8d7d4f",
+    "SqliteNative.cs": "2ae3974c770b525a052397ec87c93d92ccec8961fcebea13e8e0a05f2ce74472",
+    "SqlRow.cs": "56c4a8b98f3beb3c9f039b1c892bec33c50e59d732578017280dbce37466bd29"
+  }
+}

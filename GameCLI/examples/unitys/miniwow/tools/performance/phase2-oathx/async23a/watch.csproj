@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><TargetFramework>net10.0</TargetFramework><OutputType>Exe</OutputType><EnableDefaultCompileItems>false</EnableDefaultCompileItems></PropertyGroup>
+<ItemGroup>
+<Compile Include="Watch.cs"/>
+<Reference Include="Mono.Cecil"><HintPath>D:/Program Files/Unity 2022.3.61f1/Editor/Data/il2cpp/build/deploy/Mono.Cecil.dll</HintPath></Reference>
+</ItemGroup>
+</Project>
