@@ -3,6 +3,7 @@ using System.IO;
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
+using System.Threading.Tasks;
 using Newtonsoft.Json;
 using Oathx.Bundle.Assets;
 using Oathx.Core;
@@ -19,14 +20,40 @@ public sealed class GamePlugin : XPlugin
     /// <summary>Invalidates configuration callbacks after shutdown or another startup.</summary>
     private int startupGeneration;
 
-    /// <summary>Whether the current startup owns runtime resources.</summary>
-    private bool running;
+    /// <summary>Controls when configured modules and entities may access the Excel fields.</summary>
+    private ConfigState configState;
+
+    /// <summary>Managed input owned by the current startup until publication or cancellation.</summary>
+    private ConfigBatch pendingConfig;
+
+    /// <summary>Tracks the plugin's configuration boundary independently of login and scene readiness.</summary>
+    private enum ConfigState
+    {
+        /// <summary>The plugin has no installed services.</summary>
+        Stopped,
+
+        /// <summary>The UI services are available before startup.</summary>
+        Installed,
+
+        /// <summary>Resources or parsed data are still pending.</summary>
+        Loading,
+
+        /// <summary>All generated fields have been published.</summary>
+        Ready,
+
+        /// <summary>A new startup may retry the failed load.</summary>
+        Failed
+    }
 
     /// <summary>Installs the UI infrastructure used by this offline product.</summary>
     /// <returns>Whether installation succeeded.</returns>
     public override bool Install()
     {
-        InstallUISystem();
+        if (configState == ConfigState.Stopped)
+        {
+            InstallUISystem();
+            configState = ConfigState.Installed;
+        }
 
         return true;
     }
@@ -35,27 +62,42 @@ public sealed class GamePlugin : XPlugin
     /// <returns>Whether startup was accepted, not whether asynchronous readiness completed.</returns>
     public override bool Startup()
     {
-        if (running)
+        if (configState == ConfigState.Loading || configState == ConfigState.Ready)
             return true;
 
-        running = true;
+        if (configState == ConfigState.Stopped)
+            Install();
+
+        configState = ConfigState.Loading;
         startupGeneration++;
         XApp.GetSingleton().ShowLaunchBackground();
+
         bool accepted = TryLoadConfigFilesAsync(succeeded =>
         {
             if (!succeeded)
             {
-                running = false;
+                configState = ConfigState.Failed;
                 Debug.LogError("MINIWOW_CONFIG_LOAD_FAILED");
 
                 return;
             }
 
-            InstallEntities();
-            InstallSystems();
+            configState = ConfigState.Ready;
+
+            try
+            {
+                InstallEntities();
+                InstallSystems();
+            }
+            catch (System.Exception exception)
+            {
+                Debug.LogException(exception);
+                Shutdown();
+            }
         });
+
         if (!accepted)
-            running = false;
+            configState = ConfigState.Failed;
 
         return accepted;
     }
@@ -65,7 +107,7 @@ public sealed class GamePlugin : XPlugin
     public override void Update(float deltaTime)
     {
         base.Update(deltaTime);
-        if (!running)
+        if (configState != ConfigState.Ready)
             return;
 
         XEntityManager.GetSingleton().Update(deltaTime);
@@ -74,8 +116,13 @@ public sealed class GamePlugin : XPlugin
     /// <summary>Stops business modules before releasing entities and UI services.</summary>
     public override void Shutdown()
     {
-        running = false;
+        if (configState == ConfigState.Stopped)
+            return;
+
+        configState = ConfigState.Stopped;
         startupGeneration++;
+        pendingConfig?.Cancel();
+        pendingConfig = null;
 
         UninstallSystems();
         RuntimeManager.GetSingleton().Shutdown();
@@ -84,9 +131,10 @@ public sealed class GamePlugin : XPlugin
         UninstallUISystem();
     }
 
-    /// <summary>Releases installation-only registrations; this product has no SDK or RPC.</summary>
+    /// <summary>Also stops the plugin when the generic unload path skips Shutdown.</summary>
     public override void Uninstall()
     {
+        Shutdown();
     }
 
     /// <summary>Installs a configured module and rolls back unsuccessful activation.</summary>
@@ -94,6 +142,9 @@ public sealed class GamePlugin : XPlugin
     /// <returns>The installed module.</returns>
     public override XEventModule Load(System.Type type)
     {
+        if (configState != ConfigState.Ready)
+            throw new System.InvalidOperationException("Cannot load systems before configuration is ready.");
+
         if (!TryGetFunctionSystem(type, out var configuration))
             throw new System.InvalidOperationException($"No valid system configuration for {type.FullName}.");
 
@@ -263,11 +314,7 @@ public sealed class GamePlugin : XPlugin
         foreach (var row in Config.Excel.functionSystemConfig.Values)
         {
             if (row.InstallOnStartup != 0)
-            {
-                var type = assembly.GetType(row.ClassType);
-                if (type != null)
-                    Load(type);
-            }
+                Load(assembly.GetType(row.ClassType, true));
         }
     }
 
@@ -305,95 +352,190 @@ public sealed class GamePlugin : XPlugin
             return false;
         }
 
-        int generation = startupGeneration;
-        Assembly assembly = Assembly.GetExecutingAssembly();
+#if !UNITY_EDITOR
         if (configure.bundleSource == AppBundleSource.Local)
         {
-#if UNITY_EDITOR
-            LoadConfigDirectory<TextAsset>(configure.cfgBundle, assets => {
-                if (running && generation == startupGeneration)
-                    complete(ReadConfigFiles(assembly, assets));
-            });
-#else
             Debug.LogError("MINIWOW_LOCAL_CONFIG_REQUIRES_EDITOR");
 
             return false;
+        }
 #endif
-        }
-        else
-        {
-            XCoroutine.Run(LoadConfigBundleAsync(configure.cfgBundle, assembly, generation, complete));
-        }
+        XCoroutine.Run(LoadConfigBundleAsync(configure, startupGeneration, complete));
 
         return true;
     }
 
-    /// <summary>Waits for the bundle operation even when the resource loader cannot invoke its callback.</summary>
-    /// <param name="path">Bundle name from the application configuration.</param>
-    /// <param name="assembly">Assembly containing generated configuration types.</param>
-    /// <param name="generation">The owning startup generation.</param>
-    /// <param name="complete">Receives the current startup result.</param>
-    /// <returns>The bundle loading operation.</returns>
-    private IEnumerator LoadConfigBundleAsync(
-        string path, Assembly assembly, int generation, System.Action<bool> complete)
+    /// <summary>Reads Unity assets on the main thread and waits without blocking the player loop.</summary>
+    /// <param name="configure">The application's resource source and configuration path.</param>
+    /// <param name="generation">Startup owning this request.</param>
+    /// <param name="complete">Called after publication or a failure in the current startup.</param>
+    /// <returns>The resource and parsing operation.</returns>
+    private IEnumerator LoadConfigBundleAsync(XAppConfigure configure, int generation, System.Action<bool> complete)
     {
         Object[] assets = null;
-
-        yield return XRes.LoadBundleAsync(path, bundle =>
+#if UNITY_EDITOR
+        if (configure.bundleSource == AppBundleSource.Local)
         {
-            if (running && generation == startupGeneration && bundle)
-                assets = bundle.LoadAllAssets();
-        });
+            try
+            {
+                assets = LoadConfigDirectory<TextAsset>(configure.cfgBundle);
+            }
+            catch (System.Exception exception)
+            {
+                Debug.LogException(exception);
+            }
+        }
+        else
+#endif
+        {
+            yield return XRes.LoadBundleAsync(configure.cfgBundle, bundle =>
+            {
+                if (generation != startupGeneration || !bundle)
+                    return;
 
-        if (!running || generation != startupGeneration)
+                try
+                {
+                    assets = bundle.LoadAllAssets();
+                }
+                catch (System.Exception exception)
+                {
+                    Debug.LogException(exception);
+                }
+            });
+        }
+
+        if (generation != startupGeneration || configState != ConfigState.Loading)
             yield break;
 
-        complete(ReadConfigFiles(assembly, assets));
-    }
-
-    /// <summary>Maps asset names to generated types and writes their data into the Excel fields.</summary>
-    /// <param name="assembly">Assembly containing generated configuration types.</param>
-    /// <param name="assets">Configuration resources from the selected directory or bundle.</param>
-    /// <returns>Whether every generated Excel field was loaded successfully.</returns>
-    private bool ReadConfigFiles(Assembly assembly, Object[] assets)
-    {
-        if (assets == null || assets.Length == 0 || !TryGetExcelFields(out var fields))
-            return false;
-
-        var loaded = new HashSet<string>();
+        Task job;
         try
         {
-            foreach (var resource in assets)
-            {
-                if (!(resource is TextAsset asset))
-                    continue;
-
-                var type = assembly.GetType(GetConfigTypeName(asset.name));
-                if (type == null || !typeof(Config.IConfigData).IsAssignableFrom(type))
-                    continue;
-
-                var text = System.Text.Encoding.UTF8.GetString(asset.bytes);
-                var configData = JsonConvert.DeserializeObject(text, type) as Config.IConfigData;
-                if (configData == null || string.IsNullOrEmpty(configData.GetName()))
-                    return false;
-                if (!fields.TryGetValue(configData.GetName(), out var field))
-                    return false;
-
-                var data = configData.GetData();
-                if (!field.FieldType.IsInstanceOfType(data) || !loaded.Add(field.Name))
-                    return false;
-
-                field.SetValue(null, data);
-            }
+            pendingConfig = PrepareConfig(Assembly.GetExecutingAssembly(), assets);
+            assets = null;
+            job = Task.Run(pendingConfig.Parse);
         }
         catch (System.Exception exception)
         {
+            pendingConfig = null;
+            Debug.LogException(exception);
+            complete(false);
+
+            yield break;
+        }
+
+        while (!job.IsCompleted)
+            yield return null;
+
+        if (generation != startupGeneration || configState != ConfigState.Loading)
+            yield break;
+
+        var batch = pendingConfig;
+        pendingConfig = null;
+
+        complete(PublishConfig(batch));
+    }
+
+    /// <summary>Copies configuration bytes while the resource objects are accessible.</summary>
+    /// <param name="assembly">Assembly containing generated table types.</param>
+    /// <param name="assets">Resources supplied by the configured source.</param>
+    /// <returns>A managed batch with no Unity object references.</returns>
+    private ConfigBatch PrepareConfig(Assembly assembly, Object[] assets)
+    {
+        if (assets == null || assets.Length == 0)
+            throw new InvalidDataException("Missing configuration assets.");
+
+        var batch = new ConfigBatch();
+        foreach (var resource in assets)
+        {
+            if (!(resource is TextAsset asset))
+                continue;
+
+            var type = assembly.GetType(GetConfigTypeName(asset.name));
+            if (type != null && typeof(Config.IConfigData).IsAssignableFrom(type))
+                batch.Add(type, asset.bytes);
+        }
+
+        return batch;
+    }
+
+    /// <summary>Validates all tables before changing any field and restores previous values on failure.</summary>
+    /// <param name="batch">Finished configuration operation.</param>
+    /// <returns>Whether the complete configuration is available.</returns>
+    private bool PublishConfig(ConfigBatch batch)
+    {
+        var previous = new List<(FieldInfo field, object value)>();
+        try
+        {
+            if (!TryGetExcelFields(out var fields))
+                return false;
+
+            var parsed = batch.GetTables();
+            if (parsed.Count != fields.Count)
+                throw new InvalidDataException("Incomplete configuration.");
+
+            foreach (var pair in parsed)
+            {
+                if (!fields.TryGetValue(pair.Key, out var field) || !field.FieldType.IsInstanceOfType(pair.Value))
+                    throw new InvalidDataException($"Invalid configuration field {pair.Key}.");
+            }
+
+            var systems = parsed[nameof(Config.Excel.functionSystemConfig)];
+            ValidateStartupSystems((IReadOnlyDictionary<int, Config.FunctionSystem>)systems);
+
+            foreach (var pair in parsed)
+            {
+                var field = fields[pair.Key];
+                previous.Add((field, field.GetValue(null)));
+                field.SetValue(null, pair.Value);
+            }
+
+            return true;
+        }
+        catch (System.Exception exception)
+        {
+            foreach (var entry in previous)
+            {
+                try
+                {
+                    entry.field.SetValue(null, entry.value);
+                }
+                catch (System.Exception rollbackError)
+                {
+                    Debug.LogException(rollbackError);
+                }
+            }
+
             Debug.LogException(exception);
 
             return false;
         }
+    }
 
-        return loaded.Count == fields.Count;
+    /// <summary>Checks the configured startup entry points before publishing a new Excel generation.</summary>
+    /// <param name="systems">Staged product system definitions.</param>
+    private static void ValidateStartupSystems(IReadOnlyDictionary<int, Config.FunctionSystem> systems)
+    {
+        if (!systems.TryGetValue(Config.Excel.SYS_MASTER, out var master)
+            || master.ClassType != typeof(MasterSystem).FullName || master.InstallOnStartup == 0 || master.Active == 0
+            || !systems.TryGetValue(Config.Excel.SYS_LOGIN, out var login)
+            || login.ClassType != typeof(LoginSystem).FullName || login.InstallOnStartup == 0 || login.Active == 0)
+            throw new InvalidDataException("Missing active startup coordinator or login system.");
+
+        var assembly = Assembly.GetExecutingAssembly();
+        var names = new HashSet<string>();
+        foreach (var pair in systems)
+        {
+            var row = pair.Value;
+            if (row.ID != pair.Key || !names.Add(row.ClassType))
+                throw new InvalidDataException($"Invalid system entry {pair.Key}.");
+
+            if (row.InstallOnStartup == 0)
+                continue;
+
+            var type = assembly.GetType(row.ClassType, true);
+            if (type.IsAbstract || !typeof(RuntimeSystem).IsAssignableFrom(type))
+                throw new InvalidDataException($"Invalid startup system {row.ClassType}.");
+        }
     }
 
     /// <summary>Collects the public static readonly fields generated by the Excel exporter.</summary>
@@ -420,11 +562,26 @@ public sealed class GamePlugin : XPlugin
     }
 
 #if UNITY_EDITOR
+    /// <summary>Provides synchronous configuration previews for the existing editor inspection tools.</summary>
+    /// <param name="assembly">Generated configuration assembly.</param>
+    /// <param name="assets">Local preview assets.</param>
+    /// <returns>Whether all preview fields were installed.</returns>
+    private bool ReadConfigFiles(Assembly assembly, Object[] assets)
+    {
+        if (configState != ConfigState.Stopped || assets == null || assets.Length == 0)
+            return false;
+
+        var batch = PrepareConfig(assembly, assets);
+        batch.Parse();
+
+        return PublishConfig(batch);
+    }
+
     /// <summary>Reads local configuration resources through the Unity asset database.</summary>
     /// <typeparam name="T">The configuration resource type.</typeparam>
     /// <param name="path">Directory from the application configuration.</param>
-    /// <param name="complete">Receives resources or an empty array for a missing directory.</param>
-    private void LoadConfigDirectory<T>(string path, System.Action<T[]> complete) where T : Object
+    /// <returns>Resources or an empty array for a missing directory.</returns>
+    private T[] LoadConfigDirectory<T>(string path) where T : Object
     {
         var assets = new List<T>();
         if (Directory.Exists(path))
@@ -439,11 +596,127 @@ public sealed class GamePlugin : XPlugin
             }
         }
 
-        complete(assets.ToArray());
+        return assets.ToArray();
     }
 #endif
 
+    /// <summary>Owns one ordered parse, including any error after the initiating coroutine stops.</summary>
+    private sealed class ConfigBatch
+    {
+        /// <summary>Generated types and independent byte arrays in resource order.</summary>
+        private readonly List<(System.Type type, byte[] bytes)> input = new List<(System.Type, byte[])>();
 
+        /// <summary>Unpublished tables indexed by generated Excel field name.</summary>
+        private readonly Dictionary<string, object> tables = new Dictionary<string, object>();
+
+        /// <summary>Stop between tables when the plugin shuts down.</summary>
+        private volatile bool cancelled;
+
+        /// <summary>Observed on the worker even if the main coroutine has been stopped.</summary>
+        private System.Exception failure;
+
+        /// <summary>Stages an independent configuration payload before dispatch.</summary>
+        /// <param name="type">Generated table type.</param>
+        /// <param name="bytes">Original UTF-8 payload.</param>
+        public void Add(System.Type type, byte[] bytes)
+        {
+            input.Add((type, bytes));
+        }
+
+        /// <summary>Stops parsing at the next table boundary without waiting for the worker.</summary>
+        public void Cancel()
+        {
+            cancelled = true;
+        }
+
+        /// <summary>Parses managed input in order without accessing Unity or publishing any result.</summary>
+        public void Parse()
+        {
+            try
+            {
+                var encoding = new System.Text.UTF8Encoding(false, true);
+                var serializer = JsonSerializer.CreateDefault();
+                serializer.CheckAdditionalContent = true;
+                for (int i = 0; i < input.Count && !cancelled; i++)
+                {
+                    var type = input[i].type;
+                    var text = encoding.GetString(input[i].bytes);
+                    input[i] = default;
+
+                    using var reader = new ConfigReader(text);
+                    var table = (Config.IConfigData)serializer.Deserialize(reader, type);
+                    string name = char.ToLowerInvariant(type.Name[0]) + type.Name.Substring(1);
+                    if (table?.GetName() != name)
+                        throw new InvalidDataException($"Invalid configuration name for {type.Name}.");
+
+                    var data = (IDictionary)table.GetData();
+                    if (data == null)
+                        throw new InvalidDataException($"Missing configuration data for {type.Name}.");
+
+                    foreach (var value in data.Values)
+                    {
+                        if (value == null)
+                            throw new InvalidDataException($"Null configuration row in {type.Name}.");
+                    }
+
+                    tables.Add(name, data);
+                }
+            }
+            catch (System.Exception exception)
+            {
+                failure = exception;
+            }
+            finally
+            {
+                input.Clear();
+            }
+        }
+
+        /// <summary>Surfaces worker errors before exposing staged results to the publisher.</summary>
+        /// <returns>Parsed tables after successful completion.</returns>
+        public Dictionary<string, object> GetTables()
+        {
+            if (failure != null)
+                throw new InvalidDataException("Configuration parsing failed.", failure);
+
+            return tables;
+        }
+    }
+
+    /// <summary>Rejects repeated primary keys before JSON.NET can overwrite a generated dictionary entry.</summary>
+    private sealed class ConfigReader : JsonTextReader
+    {
+        /// <summary>Root members use the same case-insensitive matching as JSON.NET.</summary>
+        private readonly HashSet<string> members = new HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
+
+        /// <summary>Numeric keys in the current data object.</summary>
+        private readonly HashSet<int> keys = new HashSet<int>();
+
+        /// <summary>Opens one generated table.</summary>
+        /// <param name="text">Decoded configuration document.</param>
+        public ConfigReader(string text) : base(new StringReader(text))
+        {
+        }
+
+        /// <summary>Checks keys at the row level without materializing a JSON tree.</summary>
+        /// <returns>Whether the reader advanced to a token.</returns>
+        public override bool Read()
+        {
+            if (!base.Read())
+                return false;
+
+            if (TokenType == JsonToken.PropertyName && Depth == 1 && !members.Add((string)Value))
+                throw new InvalidDataException($"Duplicate configuration member {Value}.");
+
+            if (TokenType == JsonToken.PropertyName && Depth == 2)
+            {
+                if (!int.TryParse((string)Value, out int id) || !keys.Add(id))
+                    throw new InvalidDataException($"Invalid or duplicate configuration key {Value}.");
+            }
+
+            return true;
+        }
+    }
 }
 
 /// <summary>Loads future widgets through the existing framework resource layer.</summary>
