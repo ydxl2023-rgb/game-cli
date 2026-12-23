@@ -26,6 +26,12 @@ public sealed class BattleAssemblyReady : IEvent
 /// <summary>Owns the battle screen and playback cursor until the player returns to town.</summary>
 public sealed class FightRuntime : GameRuntime
 {
+    /// <summary>Minimum real time between town-return sweeps across separate battles.</summary>
+    private const double townSweepInterval = 300d;
+
+    /// <summary>Earliest eligible return in this play session.</summary>
+    private static double nextTownSweep = townSweepInterval;
+
     /// <summary>Loaded battle report widget.</summary>
     private UIFight screen;
 
@@ -134,6 +140,14 @@ public sealed class FightRuntime : GameRuntime
 
         if (returning)
         {
+            // Let the black cover render first and skip the sweep if the loading art is already due.
+            if (resultDestination == BattleResultDestination.ReturnTown && returnTime > 0f
+                && returnTime + deltaTime < 0.3f && Time.realtimeSinceStartupAsDouble >= nextTownSweep)
+            {
+                nextTownSweep = Time.realtimeSinceStartupAsDouble + townSweepInterval;
+                Resources.UnloadUnusedAssets();
+            }
+
             returnTime += deltaTime;
             screen.Passage().TickReturn(deltaTime);
             if (returnTime >= 1.25f)
@@ -331,6 +345,13 @@ public sealed class FightRuntime : GameRuntime
         var inputs = battle.inputs;
         battle.inputs = null;
         PreparePlayback(battle, inputs);
+    }
+
+    /// <summary>Skip early returns and reset the cooldown even when domain reload is disabled.</summary>
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetTownSweep()
+    {
+        nextTownSweep = Time.realtimeSinceStartupAsDouble + townSweepInterval;
     }
 
     /// <summary>Bind the detached playback and the private rules for deployment changes.</summary>
