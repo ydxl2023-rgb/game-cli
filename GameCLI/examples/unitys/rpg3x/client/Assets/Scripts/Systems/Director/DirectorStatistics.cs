@@ -43,9 +43,16 @@ internal sealed class DirectorStatistics
         bool next = new WorldClock(calendar, f64.FromRaw(elapsedRaw)).time.phase == WorldDayPhase.Night;
         bool changed = next != night;
         night = next;
+        context.Set("nightfall", new ExpressionValue(changed && night));
 
         return changed;
     }
+
+    /// <summary>Only an empty or explicitly idle foreground accepts optional work.</summary>
+    public bool idle { get; private set; }
+
+    /// <summary>Foreground before this dispatch pass.</summary>
+    public TaskData current { get; private set; }
 
     /// <summary>Absolute village time used for cooldowns.</summary>
     public long minute { get; private set; }
@@ -132,13 +139,14 @@ internal sealed class DirectorStatistics
         Set("hour", time.hour);
         Set("lastDefense", world.defenseTaskId);
         context.Set("finalDay", new ExpressionValue(time.daysToSeasonEnd == 0));
-        var current = DirectorSystem.Current(tasks);
+        current = DirectorSystem.Current(tasks);
         if (current != null && !rules.ContainsKey(current.taskId))
             rules.Add(current.taskId, TaskParameters.Read(current.taskId));
 
         context.Set("waitingForNpc", new ExpressionValue(night && current == null
             && tasks.Values.Any(task => task.waitingForNpc)));
-        context.Set("idle", new ExpressionValue(current == null || rules[current.taskId].idle));
+        idle = DirectorSystem.IsIdle(current);
+        context.Set("idle", new ExpressionValue(idle));
         context.Set("busy", new ExpressionValue(current != null && rules[current.taskId].busy));
         stock.Clear();
         foreach (var item in session.Query("SELECT prop_id,number FROM master_resources"))
@@ -210,6 +218,7 @@ internal sealed class DirectorStatistics
     {
         var rule = rules[taskId];
         Set("materialId", rule.materialId);
+        Set("target", Config.Excel.taskConfig[taskId].Target);
         int reserve = rule.reserveTaskId > 0 && !completed.Contains(rule.reserveTaskId) ? rule.reservedQuantity : 0;
         Set("reservedStock", reserve);
         Set("senderRecruitId", rule.senderRecruitId);

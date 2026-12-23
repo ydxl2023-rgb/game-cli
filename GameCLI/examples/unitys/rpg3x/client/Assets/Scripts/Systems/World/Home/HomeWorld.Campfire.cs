@@ -284,14 +284,14 @@ public sealed partial class HomeWorld
         if (woodRevision != master.revision)
         {
             woodStatus = master.tasks.GetStatus(fireRules.collectId);
-            manualLogging = woodStatus != TaskStatus.Locked
+            manualLogging = woodStatus is TaskStatus.Active or TaskStatus.Ready or TaskStatus.Claimed
                 || master.tasks.GetStatus(fireRules.chopId) == TaskStatus.Claimed;
             woodRevision = master.revision;
         }
 
         woodBalance = master.GetResourceValue(fireRules.resource);
-        canChop = fireRules.manualLogging && (master.IsFacilityUnlocked(fireRules.logging.facilityId)
-            ? logic.millOperational : objective?.allowLogging == true || manualLogging);
+        canChop = objective?.allowLogging == true || fireRules.manualLogging
+            && (master.IsFacilityUnlocked(fireRules.logging.facilityId) ? logic.millOperational : manualLogging);
         bool enabled = woodStatus == TaskStatus.Claimed;
         bool alive = logic.TryFindActor(fireRules.buildingId, out var building)
             && building.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero;

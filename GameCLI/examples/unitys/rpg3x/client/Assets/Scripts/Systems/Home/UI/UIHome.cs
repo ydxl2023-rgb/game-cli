@@ -99,6 +99,10 @@ public sealed class UIHome : UIWidget<VMHome>
     [SerializeField]
     private Image[] cooldowns;
 
+    /// <summary>Manual threat control stays available without replacing the village menu.</summary>
+    private Button challenge;
+    private Image challengeCooldown;
+
     /// <summary>Skill art shared with the learning page.</summary>
     [SerializeField]
     private Sprite[] icons;
@@ -126,6 +130,18 @@ public sealed class UIHome : UIWidget<VMHome>
 
     /// <summary>Allow a fallen mayor to call for help without navigating.</summary>
     private bool spiritGuide;
+
+    /// <summary>Calendar hour shared by the task bar and inbox.</summary>
+    internal int dayStartHour { get; set; }
+
+    /// <summary>Explain a blocked visit using the configured attendant and opening hour.</summary>
+    internal string RestNotice(int facilityId)
+    {
+        var facility = Config.Excel.facilityConfig[facilityId];
+        string name = CommonText.GetConfigured(facility.NpcName);
+
+        return $"{name}已休息，{dayStartHour:00}:00 后可继续任务。";
+    }
 
     /// <summary>Authored HUD controls in front of projected scene actions.</summary>
     private RectTransform[] foreground;
@@ -230,14 +246,23 @@ public sealed class UIHome : UIWidget<VMHome>
             }
             else
             {
-                dialogue.SetActive(false);
-                Destroy(dialogue);
-                dialogue = null;
-                complete();
+                CloseTaskDialogue();
+                complete?.Invoke();
             }
         });
 
         return true;
+    }
+
+    /// <summary>Dismiss an interrupted scene dialogue without accepting the next step.</summary>
+    internal void CloseTaskDialogue()
+    {
+        if (dialogue)
+        {
+            dialogue.SetActive(false);
+            Destroy(dialogue);
+            dialogue = null;
+        }
     }
 
     /// <summary>Present the village panel skin with the selected service title.</summary>
@@ -343,6 +368,33 @@ public sealed class UIHome : UIWidget<VMHome>
 
     /// <summary>Manual input uses the same path as the number keys.</summary>
     public System.Func<int, bool> cast { private get; set; }
+
+    /// <summary>Move the existing button between village and expedition controls.</summary>
+    internal void PlaceChallenge(Transform panel)
+    {
+        challenge.gameObject.SetActive(false);
+        var rect = (RectTransform)challenge.transform;
+        rect.SetParent(panel ? panel : village.transform, false);
+        rect.anchorMin = rect.anchorMax = panel ? new Vector2(0.5f, 0.5f) : new Vector2(1f, 0f);
+        rect.anchoredPosition = panel ? Vector2.zero : new Vector2(-114f, 324f);
+    }
+
+    /// <summary>Reuse the battle shortcut and radial cooldown for the chief's taunt.</summary>
+    internal void ShowChallenge(IActor actor, bool visible)
+    {
+        if (!visible || !actor.TryGetSkill(HomeVirtualWorld.tauntId, out var owned)
+            || owned is not ActorSkill skill || !skill.isEnabled)
+        {
+            if (challenge)
+                challenge.gameObject.SetActive(false);
+
+            return;
+        }
+
+        challenge.gameObject.SetActive(true);
+        challenge.interactable = skill.remainingCooldown <= Oathx.Battle.Maths.f64.Zero;
+        challengeCooldown.fillAmount = skill.remainingCooldown.Float / skill.cooldown.Float;
+    }
 
     /// <summary>Update the HUD after a completed simulation batch.</summary>
     /// <param name="actor">Main hero at the synchronization point.</param>
@@ -474,7 +526,15 @@ public sealed class UIHome : UIWidget<VMHome>
         var task = entity.tasks.GetCurrentTask();
         spiritGuide = false;
         vm.TaskVisible = true;
-        if (task == null)
+        if (task == null && entity.tasks.restingFacility != 0)
+        {
+            var site = Config.Excel.facilityConfig[entity.tasks.restingFacility];
+            vm.TaskText = CommonText.GetConfigured(site.NpcName) + "已休息";
+            vm.TaskProgress = $"{dayStartHour:00}:00 上班";
+            vm.TaskAction = "详情";
+            vm.ChapterText = string.Empty;
+        }
+        else if (task == null)
         {
             vm.TaskText = "查看库存，准备季末防守";
             vm.TaskProgress = string.Empty;
@@ -505,7 +565,14 @@ public sealed class UIHome : UIWidget<VMHome>
                 vm.TaskAction = CommonText.GetConfigured(parameters.actionLabel);
 
             if (parameters.hideProgress)
+            {
                 vm.TaskProgress = string.Empty;
+                if (parameters.guide == "Raid" && entity.tasks.restingFacility != 0)
+                {
+                    var site = Config.Excel.facilityConfig[entity.tasks.restingFacility];
+                    vm.TaskProgress = $"{CommonText.GetConfigured(site.NpcName)} {dayStartHour:00}:00 上班";
+                }
+            }
 
             if (parameters.facilityAction || parameters.activity)
             {
@@ -551,6 +618,16 @@ public sealed class UIHome : UIWidget<VMHome>
     /// <returns>True when the action is bound.</returns>
     protected override bool Bind()
     {
+        int chief = int.Parse(Config.Excel.propConstById(Config.Excel.CONST_INITIAL_HERO_ID).Value);
+        int slot = Config.Excel.characterConfig[chief].SkillList.IndexOf(HomeVirtualWorld.tauntId);
+        challenge = Instantiate(skills[0], village.transform);
+        challenge.name = "Taunt";
+        PlaceChallenge(null);
+        var icon = System.IO.Path.GetFileName(Config.Excel.skillConfig[HomeVirtualWorld.tauntId].Icon);
+        challenge.image.sprite = icons.First(sprite => sprite && sprite.name == icon);
+        challengeCooldown = challenge.transform.GetChild(0).GetComponent<Image>();
+        challenge.onClick.AddListener(() => cast(slot));
+
         foreground = village.transform.Cast<RectTransform>()
             .Concat(battle.transform.Cast<RectTransform>())
             .Concat(GetComponentsInChildren<Button>(true).Select(button => (RectTransform)button.transform))

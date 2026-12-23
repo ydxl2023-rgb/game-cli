@@ -466,14 +466,21 @@ public sealed partial class LocalServer : IDisposable
 
             if (config.PartType > 0)
             {
-                item.mainAttrs = new[]
+                if (gift[1] > 0)
                 {
-                    new ItemAttribute { attrId = (int)UnitProperty.Defense, value = gift[1] }
-                };
+                    item.mainAttrs = new[]
+                    {
+                        new ItemAttribute { attrId = (int)UnitProperty.Defense, value = gift[1] }
+                    };
+                }
+
                 item.resolvePrice = new ItemResource { resourceId = resource, number = config.Quality };
             }
 
-            data.bag.items.Add(item);
+            if (gift.Length > 2 && gift[2] == 1)
+                data.heros.First(hero => hero.heroId == data.mainHeroId).equipment[config.PartType] = item;
+            else
+                data.bag.items.Add(item);
         }
 
         if (data.mainHeroId == 0)

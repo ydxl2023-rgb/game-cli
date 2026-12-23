@@ -55,8 +55,8 @@ public sealed partial class HomeWorld
             if (leader)
             {
                 weaponPreviews = HomeWeaponPreview.Create(hero);
-                requestedWeaponIndex = Mathf.Min(weaponIndex, weaponPreviews.Count - 1);
-                weaponLoading = presentation.LoadAppearance(weaponPreviews[requestedWeaponIndex].avatar,
+                requestedWeaponIndex = Mathf.Min(weaponIndex, weaponPreviews.Length - 1);
+                weaponLoading = presentation.LoadAppearance(weaponPreviews[requestedWeaponIndex],
                     OnWeaponLoaded, OnWeaponLoadFailed);
             }
             else

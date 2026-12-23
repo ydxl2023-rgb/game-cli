@@ -73,14 +73,98 @@ for k, count in Counter(x['TaskId'] for x in rules.values()).items():
     check(count == 1, f'{k}: multiple director rules for one task')
 
 params = {i: json.loads(tasks[i]['Parameters']) for i in active}
+categories = {'Main', 'Branch', 'Daily', 'Commission', 'Emergency', 'Idle'}
+standalone = {r['TaskId'] for r in rules.values() if r['Mode'] == 'Errand'}
+for i, task in tasks.items():
+    category = task.get('TaskType')
+    check(category in categories and category == source[i].get('K'), f'{i}: unknown or stale TaskType')
+    if i not in active:
+        continue
+    check('idle' not in params[i], f'{i}: replace idle with TaskType Idle')
+    if params[i].get('failCondition'):
+        check(i in standalone and not params[i].get('followUps'), f'{i}: only standalone errands can fail')
+    if i in standalone:
+        check(category != 'Idle', f'{i}: errands cannot be idle')
+
+directed = {r['TaskId'] for r in rules.values()}
+for rule in rules.values():
+    if rule['Mode'] != 'Errand':
+        continue
+    parent_id = rule['TaskId']
+    check(re.search(r'\bidle\b', rule['Condition']), f'{parent_id}: missing idle condition')
+    chain = params[parent_id].get('followUps', [])
+    chapter = next(c['TaskIDs'] for c in chapters.values() if parent_id in c['TaskIDs'])
+    start = chapter.index(parent_id) + 1
+    check(chapter[start:start + len(chain)] == chain, f'{parent_id}: errand steps out of order')
+    for child in chain:
+        check(child not in directed and params[child].get('openAfter') == parent_id, f'{child}: invalid errand parent')
+
 for key in ('binding','workerRole','letterId'):
     for value, count in Counter(p[key] for p in params.values() if p.get(key)).items():
         check(count == 1, f'Duplicate {key}: {value}')
 bindings = {p['binding']: i for i, p in params.items() if p.get('binding')}
 for key in ('SpiritGuide','BoardSupply','FuelSupply','Hearth','Refill','Logging','TimberMarket'):
     check(key in bindings, f'Missing Home binding: {key}')
+facilities = load('Facility')
+buffs = load('Buff')
+visitors = {i for i in active if tasks[i]['Condition'] in ('RescueHero', 'ReceiveFreeHero')
+            and i in (params[i].get('visitorTaskId'), params[i].get('rescueTaskId'))}
+actions = set('FlyTo MoveTo Wait SpawnActor PlayAnimation PlayBubble PlayDialogue PlayEffect DeliverItem'.split())
+
+
+def validate_actions(i, p):
+    check('arrival' not in p, f'{i}: use onEnter FlyTo instead of arrival')
+    for hook in ('onEnter', 'onExecute', 'onComplete', 'onNavigate'):
+        steps = p.get(hook, [])
+        if not isinstance(steps, list):
+            errors.append(f'{i}: {hook} must be a list')
+            continue
+        if hook == 'onExecute' and steps:
+            check(p.get('activity'), f'{i}: onExecute requires an activity')
+        for n, step in enumerate(steps):
+            tag = f'{i} {hook}[{n}]'
+            if not isinstance(step, dict):
+                errors.append(f'{tag}: expected an action object')
+                continue
+            name = step.get('action')
+            if hook == 'onNavigate':
+                check(name == 'AddBuff' and step.get('buffId') in buffs, f'{tag}: invalid route buff')
+                continue
+            check(name in actions, f'{tag}: unknown action {name}')
+            actor = step.get('actor') or p.get('visitorTaskId')
+            site = step.get('facilityId')
+            target = step.get('target')
+            if actor or target == 'Visitor' or name in ('FlyTo','MoveTo','PlayAnimation','SpawnActor'):
+                check(actor in visitors, f'{tag}: unknown visitor')
+            if name in ('FlyTo','MoveTo','SpawnActor','PlayEffect','DeliverItem'):
+                check(target in ('Master','Point','Facility') or name == 'PlayEffect' and target == 'Visitor',
+                      f'{tag}: invalid target')
+                if target == 'Point':
+                    check('x' in step and 'z' in step, f'{tag}: missing coordinates')
+            if site or target == 'Facility' or name == 'DeliverItem' and not actor:
+                check(site in facilities, f'{tag}: missing facility')
+            if name in ('FlyTo','PlayEffect'):
+                path = step.get('prefab','')
+                check(path.startswith('Assets/') and (root / 'client' / path).is_file(), f'{tag}: missing prefab')
+            if name in ('Wait','PlayAnimation','PlayEffect','FlyTo'):
+                check(step.get('seconds',0) > 0, f'{tag}: duration required')
+            if name == 'FlyTo':
+                count = step.get('orbitCount',0)
+                check(step.get('stationId') in facilities and step.get('height',0) > 0, f'{tag}: invalid station or height')
+                check(isinstance(count,int) and count >= 0 and (not count or all(step.get(field,0) > 0
+                      for field in ('orbitSeconds','orbitHeight','orbitRadius'))), f'{tag}: invalid orbit')
+                check(0 < step.get('approachRatio',0.68) < 1 and step.get('dismountSeconds',0.48) > 0
+                      and step.get('returnSeconds',2.8) > 0, f'{tag}: invalid timing')
+            if name == 'MoveTo':
+                check(step.get('speed',0) > 0, f'{tag}: invalid speed')
+            for action,field in [('PlayBubble','text'),('PlayAnimation','animation'),('PlayDialogue','dialogue'),('DeliverItem','itemId')]:
+                if name == action:
+                    check(step.get(field), f'{tag}: missing {field}')
+
+
 guides = set('Tree Board Mailbox Pickup Hearth Field Description Caption Raid Skill Approach'.split())
 for i, p in params.items():
+    validate_actions(i, p)
     row, task = source[i], tasks[i]
     group_id = p.get('raidGroupId', 0)
     target = p.get('raidBuildingId', 0)

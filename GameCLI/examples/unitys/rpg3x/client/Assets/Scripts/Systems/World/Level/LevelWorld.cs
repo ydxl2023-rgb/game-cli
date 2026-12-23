@@ -16,6 +16,9 @@ public sealed class LevelWorld : PlayWorld
     private double elapsed;
     private bool steering;
 
+    /// <summary>Update party controls only at a completed logic step.</summary>
+    public event Action<IActor> partyUpdated;
+
     public int enemyCount => data.level.EnemyCount();
     public int remaining { get; private set; }
     public bool defeated { get; private set; }
@@ -93,6 +96,7 @@ public sealed class LevelWorld : PlayWorld
         if (battleThread.ready)
         {
             battleThread.Complete();
+            partyUpdated?.Invoke(simulation.actor);
             remaining = simulation.remaining;
             defeated = simulation.actor.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero;
             int count = (int)(elapsed / step);
@@ -104,6 +108,17 @@ public sealed class LevelWorld : PlayWorld
         }
 
         display.Update(deltaTime, Mathf.Clamp01((float)(elapsed / step)));
+    }
+
+    /// <summary>Send a learned chief skill to this encounter's own input queue.</summary>
+    public bool RequestSkill(int skillId, int rank)
+    {
+        if (state != PlayWorldState.Fight)
+            return false;
+
+        battleThread.SendInput(() => simulation.RequestManualSkill(skillId, rank));
+
+        return true;
     }
 
     public void March()

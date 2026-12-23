@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -109,21 +108,9 @@ public sealed class HomeCamera : MonoBehaviour
     private readonly HashSet<int> worldTouches = new HashSet<int>();
 
     /// <summary>
-    /// Scene control region evaluated before EventSystem updates.
+    /// Reserve primary drags for steering while Home is active.
     /// </summary>
-    private Func<int, Vector2, bool> pointerBlocker;
-
-    /// <summary>
-    /// Assign the scene-owned input region guard.
-    /// </summary>
-    /// <param name="blocker">Pointer guard, or null when the scene control is released.</param>
-    public void SetPointerBlocker(Func<int, Vector2, bool> blocker)
-    {
-        pointerBlocker = blocker;
-        dragging = false;
-        worldTouches.Clear();
-        pinchDistance = 0f;
-    }
+    public bool floatingJoystick { get; set; }
 
     /// <summary>
     /// Restore the source camera projection and initial framing.
@@ -211,19 +198,20 @@ public sealed class HomeCamera : MonoBehaviour
         fingerId = -1;
         pinchDistance = 0f;
         worldTouches.Clear();
-        if (Input.GetMouseButtonDown(0))
+        int button = floatingJoystick ? 1 : 0;
+        if (Input.GetMouseButtonDown(button))
         {
             dragging = !OverUI(-1);
             lastPointer = Input.mousePosition;
         }
 
-        if (Input.GetMouseButton(0) && dragging)
+        if (Input.GetMouseButton(button) && dragging)
         {
             Drag(lastPointer, Input.mousePosition);
             lastPointer = Input.mousePosition;
         }
 
-        if (Input.GetMouseButtonUp(0))
+        if (Input.GetMouseButtonUp(button))
             dragging = false;
 
         if (!OverUI(-1) && Mathf.Abs(Input.mouseScrollDelta.y) > 0f)
@@ -287,8 +275,16 @@ public sealed class HomeCamera : MonoBehaviour
             float separation = Vector2.Distance(first.position, second.position);
             bool blocked = !worldTouches.Contains(first.fingerId) || !worldTouches.Contains(second.fingerId)
                 || OverUI(first.fingerId) || OverUI(second.fingerId);
+            var center = (first.position + second.position) * 0.5f;
             if (!blocked && pinchDistance > 0f)
+            {
+                if (floatingJoystick)
+                    Drag(lastPointer, center);
+
                 SetDistance(distance * pinchDistance / Mathf.Max(1f, separation));
+            }
+
+            lastPointer = center;
 
             pinchDistance = blocked ? 0f : separation;
             dragging = false;
@@ -298,7 +294,7 @@ public sealed class HomeCamera : MonoBehaviour
         }
 
         pinchDistance = 0f;
-        if (Input.touchCount != 1)
+        if (floatingJoystick || Input.touchCount != 1)
         {
             dragging = false;
 
@@ -330,15 +326,6 @@ public sealed class HomeCamera : MonoBehaviour
     /// <returns>True when UI should retain the gesture.</returns>
     private bool OverUI(int pointerId)
     {
-        Vector2 point = Input.mousePosition;
-        for (int index = 0; index < Input.touchCount; index++)
-        {
-            var touch = Input.GetTouch(index);
-            if (touch.fingerId == pointerId)
-                point = touch.position;
-        }
-
-        return (pointerBlocker != null && pointerBlocker(pointerId, point))
-            || (EventSystem.current && EventSystem.current.IsPointerOverGameObject(pointerId));
+        return EventSystem.current && EventSystem.current.IsPointerOverGameObject(pointerId);
     }
 }

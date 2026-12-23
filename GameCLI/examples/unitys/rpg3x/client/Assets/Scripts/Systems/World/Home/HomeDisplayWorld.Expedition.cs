@@ -15,6 +15,7 @@ public sealed partial class HomeDisplayWorld
     private Text retreatLabel;
     private Transform villageHud;
     private UIWorldTime villageTime;
+    private UIHome partyHud;
 
     /// <summary>Last enemy count rendered.</summary>
     private int remaining;
@@ -100,6 +101,8 @@ public sealed partial class HomeDisplayWorld
         button.onClick.AddListener(() => retreat());
         villageHud = formation.transform.parent;
         formation.transform.SetParent(villageHud.parent, false);
+        partyHud = villageHud.GetComponent<UIHome>();
+        partyHud.PlaceChallenge(formation.transform);
         villageHud.gameObject.SetActive(false);
         if (UISystem.GetSingleton().TryGetWidget(out villageTime))
             villageTime.gameObject.SetActive(false);
@@ -107,6 +110,12 @@ public sealed partial class HomeDisplayWorld
         retreatLabel = ActionLabel(button);
         remaining = -1;
         UpdateRemaining(count);
+    }
+
+    /// <summary>Share the chief's taunt control while the village HUD is hidden.</summary>
+    public void UpdateChallenge(Oathx.Battle.IActor chief)
+    {
+        partyHud.ShowChallenge(chief, true);
     }
 
     /// <summary>Refresh the counter only on enemy deaths.</summary>
@@ -126,7 +135,11 @@ public sealed partial class HomeDisplayWorld
         if (formation)
         {
             if (villageHud)
+            {
+                partyHud.PlaceChallenge(null);
+                partyHud = null;
                 villageHud.gameObject.SetActive(true);
+            }
 
             if (villageTime)
                 villageTime.gameObject.SetActive(true);

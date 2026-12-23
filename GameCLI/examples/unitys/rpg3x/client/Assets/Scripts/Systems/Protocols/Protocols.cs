@@ -1061,6 +1061,12 @@ public sealed class TaskData
     public bool claimed
     { get; set; }
 
+    /// <summary>Previously displaced by another objective, including across login.</summary>
+    public bool interrupted { get; set; }
+
+    /// <summary>Failed this run without earning a receipt.</summary>
+    public bool failed { get; set; }
+
     /// <summary>Server-sampled availability. Progress survives the shift change.</summary>
     public bool waitingForNpc
     { get; set; }

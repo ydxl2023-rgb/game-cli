@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using Oathx.Battle;
 using Oathx.Battle.Maths;
 using Oathx.Core;
@@ -31,9 +30,9 @@ public sealed partial class HomeWorld
     /// <summary>Translate authored controller names at the presentation boundary.</summary>
     /// <param name="preview">Configured weapon appearance.</param>
     /// <returns>Logical weapon class used by skill conditions.</returns>
-    private static SkillCastCondition GetWeaponCondition(HomeWeaponPreview preview)
+    private static SkillCastCondition GetWeaponCondition(UnitAvatar preview)
     {
-        return WorldEventConfiguration.ResolveWeaponCondition(preview.avatar.overrideController);
+        return WorldEventConfiguration.ResolveWeaponCondition(preview.overrideController);
     }
 
     /// <summary>Synchronize the current fire objective from committed tasks.</summary>
@@ -111,14 +110,7 @@ public sealed partial class HomeWorld
             return false;
 
         if (GetWeaponCondition() != SkillCastCondition.Staff)
-        {
-            requestedWeaponIndex = Enumerable.Range(0, weaponPreviews.Count)
-                .First(index => GetWeaponCondition(weaponPreviews[index]) == SkillCastCondition.Staff);
-            weaponLoading = presentation.LoadAppearance(weaponPreviews[requestedWeaponIndex].avatar,
-                OnWeaponLoaded, OnWeaponLoadFailed);
-
-            return true;
-        }
+            return false;
 
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         var task = master.tasks.GetCurrentTask();
@@ -129,17 +121,6 @@ public sealed partial class HomeWorld
         RefreshFireTask();
 
         return RequestSkillAtPoint(parameters.skillId, presentation.GetFirePosition(facilityId));
-    }
-
-    /// <summary>Project the keyboard cast onto the ground beneath the pointer.</summary>
-    /// <param name="skillId">Requested point skill.</param>
-    /// <returns>Whether a ground cast was queued.</returns>
-    private bool RequestSkillAtPointer(int skillId)
-    {
-        var plane = new Plane(Vector3.up, new Vector3(0f, sampleHeight, 0f));
-        var ray = cameraView.ScreenPointToRay(Input.mousePosition);
-
-        return plane.Raycast(ray, out var distance) && RequestSkillAtPoint(skillId, ray.GetPoint(distance));
     }
 
     /// <summary>Install and queue a persistent skill independently of the weapon preview catalog.</summary>

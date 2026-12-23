@@ -99,16 +99,17 @@ public sealed partial class HomeWorld
     public bool GuideTask(int taskId, bool fromTaskBar = false)
     {
         if (taskId != storyId)
-            return false;
+            return ShowTaskFeedback("任务已更新，请查看当前目标。");
 
         if (activity?.useItemId > 0 && activity.rescueTaskId == taskId && logic.actor.currentSkillExecution != null)
-            return false;
+            return ShowTaskFeedback("正在使用技能，请稍候。");
 
         var task = Config.Excel.taskConfig[taskId];
         if (objective.trigger == "HeroDeath" && logic.actor.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
             return RepairFacility(objective.facilityId);
 
-        if (objective.guide == "Mailbox" && presentation.inbox && presentation.inbox.offer?.taskId == taskId)
+        if ((objective.guide == "Mailbox" || task.Condition == "CollectMail")
+            && presentation.inbox && presentation.inbox.offer?.taskId == taskId)
             return OpenMail();
 
         if (objective.guide == "Description")
@@ -167,7 +168,7 @@ public sealed partial class HomeWorld
         }
 
         if (fromTaskBar && objective.joinAtRescue && IsNearFacility(Config.Excel.facilityConfig[objective.facilityId]))
-            return CanUsePrompt() && RepairFacility(objective.facilityId);
+            return UseTaskPrompt(objective.facilityId);
 
         if (!TryTaskPoint(out var point, out float radius, out int facility))
             return ShowTaskFeedback(task.Condition == "CollectResource" || task.Condition == "CollectRepairWood"
@@ -175,8 +176,12 @@ public sealed partial class HomeWorld
 
         if (facility != 0 && IsNearFacility(Config.Excel.facilityConfig[facility]))
         {
-            if (fromTaskBar && (objective.useBucket || task.Condition == "RepairFacility" || task.Condition == "UnlockFacility"))
-                return CanUsePrompt() && RepairFacility(facility);
+            if (fromTaskBar && (objective.useBucket || task.Condition == "RepairFacility"
+                || activity != null && !activity.autoDeliver && activity.facilityId == facility))
+                return UseTaskPrompt(facility);
+
+            if (activity?.autoDeliver == true)
+                return ShowTaskFeedback("已到达，请等待交付。");
 
             return ShowTaskFeedback(CommonText.GetConfigured(task.Description));
         }
@@ -336,10 +341,7 @@ public sealed partial class HomeWorld
         RefreshDefenders(joinedTask);
         RefreshStory(master, task?.taskId ?? 0, condition);
 
-        bool serving = condition == "ServeCustomers" && objective.facilityId == mealOffer.facilityId
-            && objective.materialId == mealOffer.materialId && objective.senderRecruitId > 0;
-        bool open = mealOffer.openAfter == 0 || master.tasks.GetStatus(mealOffer.openAfter) == TaskStatus.Claimed;
-        logic.SetDiningService(open && !serving, serving ? objective.senderRecruitId : 0);
+        RefreshDining(master);
 
         DispatchEarlyLetter(task);
         farmMinute = -1;
@@ -367,7 +369,7 @@ public sealed partial class HomeWorld
     /// <returns>Whether a repair request was submitted.</returns>
     public bool RepairFacility(int facilityId)
     {
-        if (state != PlayWorldState.Fight || requestedRepair != 0)
+        if (state != PlayWorldState.Fight || requestedRepair != 0 || actions.Count > 0)
             return false;
 
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
@@ -484,12 +486,20 @@ public sealed partial class HomeWorld
 
         StopMove();
         pendingFacility = 0;
-        activeTaskId = taskId;
-        workTime = f64.Zero;
-        if (activity.clearSeconds + activity.duration == 0)
+        StartWork(taskId);
+        if (actions.Count == 0 && activity.clearSeconds + activity.duration == 0)
             CompleteActivity();
 
         return true;
+    }
+
+    /// <summary>Share the execution hook between building work and ground pickups.</summary>
+    private void StartWork(int taskId)
+    {
+        activeTaskId = taskId;
+        workTime = f64.Zero;
+        if (activity.onExecute != null)
+            EnqueueActions(activity, activity.onExecute);
     }
 
     /// <summary>Keep the same flower for the pose and reward flight.</summary>
@@ -544,6 +554,9 @@ public sealed partial class HomeWorld
     /// <summary>Revert transient work without changing inventory or task progress.</summary>
     private void CancelActivity()
     {
+        if (activeTaskId != 0 && actions.Count > 0)
+            CancelActions();
+
         if (activeTaskId != 0 && activity.pickupRadius > 0)
             presentation.EndGathering();
 
@@ -577,7 +590,7 @@ public sealed partial class HomeWorld
     /// <returns>Whether a pending interaction was submitted.</returns>
     private bool UpdateFacilityInteraction()
     {
-        if (departure != null)
+        if (departure != null || actions.Count > 0 || pendingLetter != null)
             return false;
 
         if (presentation.formationOpen && (activity == null
@@ -594,8 +607,7 @@ public sealed partial class HomeWorld
             var picked = activity.NearestPickup(logic.position.X.Float, logic.position.Z.Float);
             gatheringPoint = new Vector3(picked.x, 0f, picked.z);
             StopMove();
-            activeTaskId = storyId;
-            workTime = f64.Zero;
+            StartWork(storyId);
         }
 
         if (activity != null && activity.autoDeliver && activeTaskId == 0 && requestedRepair == 0
@@ -949,8 +961,11 @@ public sealed partial class HomeWorld
         else if (action == "DouseFire" && UISystem.GetSingleton().TryGetWidget<UIHome>(out var fireHud))
             fireHud.ShowFacilityAction(facilityId != 0 && available, caption);
 
+        if (action == "PurchaseItem" && UISystem.GetSingleton().TryGetWidget<UIHome>(out var actionHud))
+            actionHud.ShowFacilityAction(facilityId != 0 && available, "购买");
+
         if (task != null && (action == "RepairFacility" || action == "UnlockFacility")
-            && objective.facilityAction
+            && objective?.facilityAction == true
             && master.tasks.GetStatus(task.taskId) == TaskStatus.Active
             && UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud))
         {
@@ -961,6 +976,15 @@ public sealed partial class HomeWorld
 
         presentation?.ShowRepairPrompt(presentation.formationOpen ? 0 : facilityId,
             available, cameraView, action, caption);
+    }
+
+    /// <summary>Dispatch the same action as the nearby world prompt, with feedback while busy.</summary>
+    private bool UseTaskPrompt(int facilityId)
+    {
+        if (!CanUsePrompt())
+            return ShowTaskFeedback("正在操作中，请稍候。");
+
+        return RepairFacility(facilityId) || ShowTaskFeedback("当前无法操作，请确认交互条件。");
     }
 
     /// <summary>Both the roof button and the task bar respect the same interaction locks.</summary>

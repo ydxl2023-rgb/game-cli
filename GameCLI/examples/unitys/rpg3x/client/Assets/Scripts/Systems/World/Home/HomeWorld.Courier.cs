@@ -19,7 +19,7 @@ public sealed partial class HomeWorld
 
         var letter = TaskParameters.Read(objective.earlyMailId);
         if (!presentation.inbox.HasLetter((VillageLetter)letter.letterId))
-            courier = new NpcCourier(letter);
+            courier = new NpcCourier(letter, presentation);
     }
 
     /// <summary>Delay the inbox until a personal handoff finishes.</summary>
@@ -34,13 +34,14 @@ public sealed partial class HomeWorld
         /// <summary>Sender position and idle orientation.</summary>
         private readonly Config.Facility home;
 
-        /// <summary>Optional warning before departure.</summary>
-        private string announcement;
+        /// <summary>Whether the sender must walk to the post box.</summary>
         private readonly bool mailboxOnly;
-        private readonly int pauseSeconds;
 
         /// <summary>Recruited sender who uses the battle actor's normal navigation.</summary>
         private readonly int heroId;
+
+        /// <summary>Applicant flying to a personal handoff before walking to the assigned post.</summary>
+        private readonly int visitorId;
 
         /// <summary>Original position of the visiting applicant or attendant.</summary>
         private readonly F64Vector3D origin;
@@ -84,7 +85,7 @@ public sealed partial class HomeWorld
 
         /// <summary>Read one configured delivery assignment.</summary>
         /// <param name="task">Active story letter.</param>
-        internal NpcCourier(TaskParameters task)
+        internal NpcCourier(TaskParameters task, HomeDisplayWorld display)
         {
             if (task.senderRecruitId > 0)
             {
@@ -93,7 +94,8 @@ public sealed partial class HomeWorld
             }
             else if (task.visitorTaskId > 0)
             {
-                var visitor = TaskParameters.Read(task.visitorTaskId);
+                visitorId = task.visitorTaskId;
+                var visitor = TaskParameters.Read(visitorId);
                 origin = F64Vector3D.FromFloat(visitor.patientX, 0f, visitor.patientZ);
             }
             else
@@ -102,13 +104,16 @@ public sealed partial class HomeWorld
                 origin = new F64Vector3D(ToFixed(home.X), ToFixed(home.Y), ToFixed(home.Z));
             }
 
-            announcement = task.speech;
             mailboxOnly = task.mailboxOnly;
-            pauseSeconds = task.duration;
             letter = (VillageLetter)task.letterId;
             speed = ToFixed(task.walkSpeed);
             radius = ToFixed(task.deliveryRadius);
             point = origin;
+            if (visitorId > 0)
+            {
+                var position = display.PatientPosition(visitorId);
+                point = F64Vector3D.FromFloat(position.x, position.y, position.z);
+            }
         }
 
         /// <summary>Advance through dispatch, handoff and return on completed world steps.</summary>
@@ -146,22 +151,13 @@ public sealed partial class HomeWorld
                 return false;
             }
 
-            if (route == null && !sent)
+            if (route == null && !sent && !returning)
             {
                 if (inbox.HasLetter(letter))
                     return true;
 
                 if (retry > f64.Zero || home != null && !display.ClinicReady(home.ID))
                     return false;
-
-                if (home != null && !string.IsNullOrEmpty(announcement))
-                {
-                    display.ShowFacilitySpeech(home.ID, announcement);
-                    announcement = null;
-                    retry = f64.FromInt(pauseSeconds);
-
-                    return false;
-                }
             }
 
             if (sent)
@@ -178,12 +174,28 @@ public sealed partial class HomeWorld
                 }
 
                 display.ShowDelivery(new Vector3(point.X.Float, point.Y.Float, point.Z.Float), direct);
-                if (route == null)
+                if (route == null && point == origin)
                     return true;
 
                 returning = true;
+                retry = f64.Zero;
                 sent = false;
                 index--;
+            }
+
+            if (returning && route == null)
+            {
+                if (retry > f64.Zero)
+                    return false;
+
+                if (!world.logic.TryGuestPath(origin, point, out route))
+                {
+                    retry = f64.One;
+
+                    return false;
+                }
+
+                index = route.points.Count - 1;
             }
 
             var remaining = speed * deltaTime;
@@ -257,7 +269,7 @@ public sealed partial class HomeWorld
             if (home != null)
                 display.MoveCourier(home.ID, location, pace);
             else
-                display.WalkPatient(location, pace);
+                display.WalkVisitor(visitorId, location, pace);
         }
     }
 }

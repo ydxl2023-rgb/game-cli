@@ -239,6 +239,9 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         occupiedClinic = 0;
         clinics.Clear();
         clinicExits.Clear();
+        taskTemplates.Clear();
+        ClearActionEffect();
+        flight = null;
         patientGrid = null;
         ShowRescue(0, false, false);
         foreach (var patient in patients.Values)
@@ -333,8 +336,12 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
             UpdateFacilityRepairs(deltaTime);
             UpdateFireEffects(deltaTime);
             UpdateNpcArrivals(deltaTime);
+
             if (rescueSite != 0 && patients[rescueSite].transform.gameObject.activeInHierarchy)
                 patients[rescueSite].Update(deltaTime, interpolation);
+
+            if (flight != null && flight.Update(deltaTime))
+                flight = null;
 
             if (buyer.transform.gameObject.activeInHierarchy)
                 buyer.Update(deltaTime, interpolation);
@@ -559,6 +566,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         root.transform.SetParent(parent, false);
         joystickRoot = UnityEngine.Object.Instantiate(controls, parent);
         joystickRoot.SetActive(false);
+        joystickRoot.GetComponent<GraphicRaycaster>().enabled = false;
 
         var joystick = joystickRoot.GetComponentInChildren<UIJoystick>(true);
         if (!joystick)
@@ -570,6 +578,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
             if (state != DisplayWorldState.Loading)
                 return false;
 
+            HomeWeaponPreview.CarryOnBack(shape);
             AddShape(actorId, shape);
             hitTimeline = shape.hitTimeline;
             battlePresentation = shape.battlePresentation;

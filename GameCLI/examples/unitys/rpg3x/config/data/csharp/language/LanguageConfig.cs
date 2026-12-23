@@ -6623,7 +6623,7 @@ namespace Config
         public const int LGTaskDescription3730 = 991187061;
         /// <summary>
         /// LG-TaskConfig-Task-59011-Description-38-3-0
-        /// 回旅店制作第一锅炸鱼
+        /// 将小鱼交给旅店老板
         /// </summary>
         public const int LGTaskDescription3830 = 686205585;
         /// <summary>
@@ -6808,12 +6808,12 @@ namespace Config
         public const int LGTaskDescription7430 = 1018017950;
         /// <summary>
         /// LG-TaskConfig-Task-62022-Description-75-3-0
-        /// 接收伊芙的委托信
+        /// 等候牧师骑狮鹫抵达身边
         /// </summary>
         public const int LGTaskDescription7530 = 1519390510;
         /// <summary>
         /// LG-TaskConfig-Task-62023-Description-76-3-0
-        /// 去水井边为伊芙采集宁神花
+        /// 去旅店后方的荒田边为伊芙采集宁神花
         /// </summary>
         public const int LGTaskDescription7630 = 2042093054;
         /// <summary>
@@ -7103,7 +7103,7 @@ namespace Config
         public const int LGTaskDescription13330 = 1199690969;
         /// <summary>
         /// LG-TaskConfig-Task-59043-Description-134-3-0
-        /// 切换法师，守卫水井 1/4
+        /// 举盾迎战，守卫水井 1/4
         /// </summary>
         public const int LGTaskDescription13430 = 1501364207;
         /// <summary>
@@ -7133,7 +7133,7 @@ namespace Config
         public const int LGTaskDescription13930 = 1185068049;
         /// <summary>
         /// LG-TaskConfig-Task-65112-Description-140-3-0
-        /// 回旅店制作八份炸鱼
+        /// 把采购的小鱼交给旅店老板
         /// </summary>
         public const int LGTaskDescription14030 = 2144041636;
         /// <summary>
@@ -7143,7 +7143,7 @@ namespace Config
         public const int LGTaskDescription14130 = 1235465943;
         /// <summary>
         /// LG-TaskConfig-Task-59048-Description-142-3-0
-        /// 等加伦来旅店购买炸鱼
+        /// 加伦到旅店购买炸鱼
         /// </summary>
         public const int LGTaskDescription14230 = 237831923;
         /// <summary>
@@ -7156,6 +7156,61 @@ namespace Config
         /// 巡视村庄，击退水井旁的援军
         /// </summary>
         public const int LGTaskDescription14430 = 1335134636;
+        /// <summary>
+        /// LG-TaskConfig-Task-63002-Description-145-3-0
+        /// 砍树，补足过夜的木材
+        /// </summary>
+        public const int LGTaskDescription14530 = 557786943;
+        /// <summary>
+        /// LG-TaskConfig-Task-65301-Description-146-3-0
+        /// 采一株宁神花，补充药材
+        /// </summary>
+        public const int LGTaskDescription14630 = 511712996;
+        /// <summary>
+        /// LG-TaskConfig-Task-65302-Description-147-3-0
+        /// 到林地砍取两份木材
+        /// </summary>
+        public const int LGTaskDescription14730 = 1386959986;
+        /// <summary>
+        /// LG-TaskConfig-Task-65303-Description-148-3-0
+        /// 击退袭击水井的劫匪
+        /// </summary>
+        public const int LGTaskDescription14830 = 1580494600;
+        /// <summary>
+        /// LG-TaskConfig-Task-65304-Description-149-3-0
+        /// 击退袭击旅店的劫匪
+        /// </summary>
+        public const int LGTaskDescription14930 = 916422426;
+        /// <summary>
+        /// LG-TaskConfig-Task-65310-Description-150-3-0
+        /// 收取医师的备货信
+        /// </summary>
+        public const int LGTaskDescription15030 = 1767068425;
+        /// <summary>
+        /// LG-TaskConfig-Task-65311-Description-151-3-0
+        /// 为医师采一株宁神花
+        /// </summary>
+        public const int LGTaskDescription15130 = 1566958341;
+        /// <summary>
+        /// LG-TaskConfig-Task-65312-Description-152-3-0
+        /// 把宁神花送到医院配药
+        /// </summary>
+        public const int LGTaskDescription15230 = 1234843205;
+        /// <summary>
+        /// LG-TaskConfig-Task-65320-Description-153-3-0
+        /// 收取旅店老板的备货信
+        /// </summary>
+        public const int LGTaskDescription15330 = 1131279527;
+        /// <summary>
+        /// LG-TaskConfig-Task-65321-Description-154-3-0
+        /// 去商店买一条小鱼
+        /// </summary>
+        public const int LGTaskDescription15430 = 623147645;
+        /// <summary>
+        /// LG-TaskConfig-Task-65322-Description-155-3-0
+        /// 把小鱼交给旅店老板
+        /// </summary>
+        public const int LGTaskDescription15530 = 456036895;
         /// <summary>
         /// config data table
         /// </summary>

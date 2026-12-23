@@ -14,18 +14,11 @@ public abstract partial class PartyVirtualWorld
         monsterControls[id].boss = true;
     }
 
-    /// <summary>Recruit professions are fixed. The chief follows the current weapon.</summary>
+    /// <summary>Sheathing the chief's sword does not change the warrior resource.</summary>
     private BattlePower PowerOf(IActor unit)
     {
         if (unit.actorId == actorId)
-        {
-            return playerWeapon switch
-            {
-                SkillCastCondition.Dual => BattlePower.Energy,
-                SkillCastCondition.SwordShield or SkillCastCondition.TwoHand => BattlePower.Rage,
-                _ => BattlePower.Mana
-            };
-        }
+            return BattlePower.Rage;
 
         if (monsterControls.TryGetValue(unit.actorId, out var control) && control.isDefender)
             return control.candidate.power;

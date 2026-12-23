@@ -5,6 +5,7 @@ using Oathx.Battle.Maths;
 using Oathx.Battle.Render;
 using Oathx.Pathfinder;
 using Oathx.Widget;
+using Oathx.Bundle.Assets;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -135,7 +136,13 @@ public sealed partial class HomeDisplayWorld
     /// <param name="speed">Configured walking speed.</param>
     internal void WalkPatient(Vector3 point, float speed)
     {
-        var actor = patients[rescueSite];
+        WalkVisitor(rescueSite, point, speed);
+    }
+
+    /// <summary>Keep the returning visitor independent of later story subjects.</summary>
+    internal void WalkVisitor(int id, Vector3 point, float speed)
+    {
+        var actor = patients[id];
         actor.SetAnimationBool("stun", false);
         actor.MoveVisitor(point, speed);
     }
@@ -241,6 +248,17 @@ public sealed partial class HomeDisplayWorld
     private IEnumerator PreparePatients(GridMap map)
     {
         patientGrid = map;
+        foreach (int id in Config.Excel.taskChapterConfig.Values.SelectMany(chapter => chapter.TaskIDs))
+        {
+            foreach (var step in TaskParameters.Definition(id).Actions())
+            {
+                if (string.IsNullOrEmpty(step.prefab) || taskTemplates.ContainsKey(step.prefab))
+                    continue;
+
+                yield return XRes.LoadAsync<GameObject>(step.prefab, asset => taskTemplates.Add(step.prefab, (GameObject)asset));
+            }
+        }
+
         foreach (var task in Config.Excel.taskChapterConfig.Values.SelectMany(chapter => chapter.TaskIDs)
                 .Select(id => Config.Excel.taskConfig[id])
                 .Where(item => item.Condition == "RescueHero" || item.Condition == "ReceiveFreeHero"))

@@ -2,6 +2,17 @@ using System.Collections.Generic;
 using System.Linq;
 using Newtonsoft.Json;
 
+/// <summary>Gameplay role independent of the condition used to complete a task.</summary>
+public enum TaskType
+{
+    Main,
+    Branch,
+    Daily,
+    Commission,
+    Emergency,
+    Idle
+}
+
 /// <summary>Reusable facility interaction parameters stored in the task configuration.</summary>
 public sealed class TaskParameters
 {
@@ -12,7 +23,7 @@ public sealed class TaskParameters
     public int openAfter { get; set; }
 
     /// <summary>Temporary AddBuff commands while following a task-bar destination.</summary>
-    public Newtonsoft.Json.Linq.JArray onNavigate { get; set; }
+    public TaskAction[] onNavigate { get; set; }
 
     /// <summary>Destination and fallback when construction or fuel needs more wood.</summary>
     public string guide { get; set; }
@@ -36,7 +47,11 @@ public sealed class TaskParameters
 
     /// <summary>Inputs to the task director.</summary>
     public bool busy { get; set; }
-    public bool idle { get; set; }
+    public TaskType type { get; private set; }
+
+    /// <summary>Optional failure expression for a repeatable standalone errand.</summary>
+    public string failCondition { get; set; }
+
     public int deathTaskId { get; set; }
     public int completionTaskId { get; set; }
 
@@ -181,6 +196,22 @@ public sealed class TaskParameters
 
     /// <summary>Recruitment record providing a temporary visitor before joining the roster.</summary>
     public int visitorTaskId { get; set; }
+
+    /// <summary>Ordered scene commands before the objective starts.</summary>
+    public TaskAction[] onEnter { get; set; }
+
+    /// <summary>Run after an activity reaches its work site and before its work timer.</summary>
+    public TaskAction[] onExecute { get; set; }
+
+    /// <summary>Ordered scene commands after the reward receipt.</summary>
+    public TaskAction[] onComplete { get; set; }
+
+    /// <summary>Templates needed before Home opens.</summary>
+    public IEnumerable<TaskAction> Actions()
+    {
+        return (onEnter ?? System.Array.Empty<TaskAction>()).Concat(onExecute ?? System.Array.Empty<TaskAction>())
+            .Concat(onComplete ?? System.Array.Empty<TaskAction>());
+    }
 
     /// <summary>Customer appearance and village trade route.</summary>
     public int customerId { get; set; }
@@ -408,6 +439,14 @@ public sealed class TaskParameters
     public int duration
     { get; set; }
 
+    /// <summary>Use spare ingredients for another batch after the first delivery.</summary>
+    public bool autoProduce
+    { get; set; }
+
+    /// <summary>Track progress without occupying the task bar.</summary>
+    public bool background
+    { get; set; }
+
     /// <summary>Active work seconds per delivery.</summary>
     public int productionSeconds
     { get; set; }
@@ -467,15 +506,15 @@ public sealed class TaskParameters
 
     /// <summary>Read-only definitions. Keep mutable interaction costs on detached Read copies.</summary>
     [System.ThreadStatic]
-    private static Dictionary<int, (string source, TaskParameters value)> definitions;
+    private static Dictionary<int, (string source, string category, TaskParameters value)> definitions;
 
     public static TaskParameters Definition(int id)
     {
-        definitions ??= new Dictionary<int, (string, TaskParameters)>();
-        var source = Config.Excel.taskConfig[id].Parameters;
-        if (!definitions.TryGetValue(id, out var item) || item.source != source)
+        definitions ??= new Dictionary<int, (string, string, TaskParameters)>();
+        var config = Config.Excel.taskConfig[id];
+        if (!definitions.TryGetValue(id, out var item) || item.source != config.Parameters || item.category != config.TaskType)
         {
-            item = (source, Read(id));
+            item = (config.Parameters, config.TaskType, Read(id));
             definitions[id] = item;
         }
 
@@ -495,7 +534,7 @@ public sealed class TaskParameters
         {
             foreach (int id in chapter.TaskIDs)
             {
-                if (!progress.TryGetValue(id, out var task) || task.claimed)
+                if (!progress.TryGetValue(id, out var task) || task.claimed || task.failed)
                     continue;
 
                 var config = Config.Excel.taskConfig[id];
@@ -521,7 +560,11 @@ public sealed class TaskParameters
     /// <returns>Detached interaction parameters.</returns>
     public static TaskParameters Read(int taskId)
     {
-        return JsonConvert.DeserializeObject<TaskParameters>(Config.Excel.taskConfig[taskId].Parameters);
+        var config = Config.Excel.taskConfig[taskId];
+        var request = JsonConvert.DeserializeObject<TaskParameters>(config.Parameters);
+        request.type = System.Enum.Parse<TaskType>(config.TaskType);
+
+        return request;
     }
 }
 
@@ -535,6 +578,47 @@ public sealed class DialogueLine
     /// <summary>Spoken text.</summary>
     public string text
     { get; set; }
+}
+
+/// <summary>One reusable presentation step. No command grants rewards or writes task progress.</summary>
+public sealed class TaskAction
+{
+    /// <summary>Command and optional visitor override, otherwise the task supplies the visitor.</summary>
+    public string action { get; set; }
+    public int actor { get; set; }
+    public int facilityId { get; set; }
+    public string target { get; set; }
+    public float x { get; set; }
+    public float z { get; set; }
+    public float seconds { get; set; }
+    public float speed { get; set; }
+
+    /// <summary>Presentation payload.</summary>
+    public string text { get; set; }
+    public string animation { get; set; }
+    public int buffId { get; set; }
+    public DialogueLine[] dialogue { get; set; }
+    public string prefab { get; set; }
+    public int itemId { get; set; }
+
+    /// <summary>Departure, orbit and landing parameters measured in world units, degrees and seconds.</summary>
+    public int stationId { get; set; }
+    public float behind { get; set; }
+    public float height { get; set; }
+    public float landingRadius { get; set; }
+    public float approachRatio { get; set; } = 0.68f;
+    public int orbitCount { get; set; }
+    public float orbitRadius { get; set; }
+    public float orbitSeconds { get; set; }
+    public float orbitHeight { get; set; }
+    public float bankAngle { get; set; }
+    public float dismountSeconds { get; set; } = 0.48f;
+    public float dismountDistance { get; set; } = 1.12f;
+    public float jumpHeight { get; set; } = 0.34f;
+    public bool returnToStation { get; set; }
+    public float returnSeconds { get; set; } = 2.8f;
+    public float wingRate { get; set; } = 11f;
+    public float wingAngle { get; set; } = 34f;
 }
 
 /// <summary>Configured resource quantity.</summary>
