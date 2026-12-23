@@ -18,15 +18,52 @@ public sealed partial class DataBaseService
         var tasks = ReadTasks(session).ToDictionary(task => task.taskId);
         statistics.Update(session, world, hearth, tasks);
 
-        var issued = session.Query("SELECT rule_id FROM task_dispatch").Select(row => Int(row, "rule_id")).ToHashSet();
+        var issued = session.Query("SELECT * FROM task_dispatch").ToDictionary(row => Int(row, "rule_id"));
+        var choices = new List<(Config.TaskDirector rule, int count)>();
         bool dispatched = false;
+        bool available = statistics.idle;
+        int last = 0;
+        long latest = -1;
 
         foreach (var rule in Config.Excel.taskDirectorConfig.Values.OrderBy(value => value.Mode == "Patrol"))
         {
-            if (!DirectorSystem.IsOpen(TaskParameters.Definition(rule.TaskId), tasks))
+            var request = TaskParameters.Definition(rule.TaskId);
+            bool exists = tasks.TryGetValue(rule.TaskId, out var task);
+            bool optional = rule.Mode == "Errand";
+            issued.TryGetValue(rule.ID, out var record);
+            if (optional)
+            {
+                if (!string.IsNullOrEmpty(request.failCondition) && statistics.Matches(rule.TaskId, request.failCondition))
+                {
+                    if (exists && !task.claimed && !task.failed && task.progress < Config.Excel.taskConfig[rule.TaskId].Target)
+                    {
+                        session.Execute("INSERT OR REPLACE INTO task_run VALUES(?,1)", rule.TaskId);
+                        changed = true;
+                    }
+
+                    continue;
+                }
+
+                if (!available)
+                    continue;
+
+                if (exists && !task.claimed && !task.failed || request.followUps?.Any(id =>
+                    tasks.TryGetValue(id, out var step) && !step.claimed) == true)
+                {
+                    available = false;
+                    continue;
+                }
+
+                if (record != null && record.GetInt64("minute") > latest)
+                {
+                    last = rule.ID;
+                    latest = record.GetInt64("minute");
+                }
+            }
+
+            if (!DirectorSystem.IsOpen(request, tasks))
                 continue;
 
-            bool exists = tasks.TryGetValue(rule.TaskId, out var task);
             if (!statistics.Matches(rule.TaskId, rule.Condition))
             {
                 if (rule.Mode == "While" && exists && !task.claimed)
@@ -40,7 +77,7 @@ public sealed partial class DataBaseService
 
             if (rule.Mode == "Day")
             {
-                if (issued.Contains(rule.ID))
+                if (record != null)
                     continue;
 
                 var daily = (TaskParameters.Definition(rule.TaskId).followUps ?? System.Array.Empty<int>()).Prepend(rule.TaskId);
@@ -61,15 +98,18 @@ public sealed partial class DataBaseService
             if (dispatched && (rule.Mode == "Restock" || rule.Mode == "Patrol"))
                 continue;
 
-            if (exists && (rule.Mode == "Once" || !task.claimed))
+            if (exists && (rule.Mode == "Once" || !task.claimed && !task.failed))
                 continue;
 
-            var request = TaskParameters.Definition(rule.TaskId);
             if (rule.Mode == "Restock" && request.followUps.Any(id =>
                 tasks.TryGetValue(id, out var pending) && !pending.claimed))
                 continue;
 
-            var record = session.Query("SELECT * FROM task_dispatch WHERE rule_id=?", rule.ID).FirstOrDefault();
+            if ((rule.Mode == "Restock" || optional) && request.materialId > 0 && (long)session.Scalar(
+                "SELECT COUNT(*) FROM production_orders WHERE facility_id=? AND output_id=?",
+                request.facilityId, request.materialId) > 0)
+                continue;
+
             int count = 0;
             if (record != null)
             {
@@ -83,23 +123,27 @@ public sealed partial class DataBaseService
                     continue;
             }
 
-            session.Execute("INSERT OR REPLACE INTO task_dispatch VALUES(?,?,?,?)",
-                rule.ID, statistics.day, statistics.minute, count + 1);
-            session.Execute("INSERT OR REPLACE INTO master_tasks VALUES(?,0,0)", rule.TaskId);
+            if (optional)
+            {
+                if (!request.allowLogging || HasTimber(session, Config.Excel.taskConfig[rule.TaskId].Target))
+                    choices.Add((rule, count));
 
-            if (rule.Mode == "Restock")
-            {
-                session.Execute("DELETE FROM village_mail WHERE id=?", request.letterId);
-                foreach (int id in request.followUps)
-                    session.Execute("INSERT OR REPLACE INTO master_tasks VALUES(?,0,0)", id);
-            }
-            else if (request.followUps != null)
-            {
-                foreach (int id in request.followUps)
-                    session.Execute("INSERT OR IGNORE INTO master_tasks VALUES(?,0,0)", id);
+                continue;
             }
 
+            IssueTask(session, rule, request, count);
             dispatched = true;
+            changed = true;
+        }
+
+        if (available && !dispatched && choices.Count > 0)
+        {
+            if (choices.Count > 1)
+                choices.RemoveAll(choice => choice.rule.ID == last);
+
+            var seed = unchecked((int)(profileCreated ^ statistics.minute ^ (last * 397)));
+            var selected = choices[new System.Random(seed).Next(choices.Count)];
+            IssueTask(session, selected.rule, TaskParameters.Definition(selected.rule.TaskId), selected.count);
             changed = true;
         }
 
@@ -108,6 +152,17 @@ public sealed partial class DataBaseService
 
         var scheduled = ReadTasks(session);
         int current = CurrentTask(scheduled);
+        var previous = statistics.current;
+        if (previous != null && previous.taskId != current && !DirectorSystem.IsIdle(previous))
+        {
+            var paused = scheduled.FirstOrDefault(task => task.taskId == previous.taskId);
+            if (paused != null && !paused.failed && !paused.interrupted)
+            {
+                session.Execute("INSERT INTO task_run VALUES(?,0)", paused.taskId);
+                paused.interrupted = true;
+            }
+        }
+
         if (current != 0 && TaskParameters.Definition(current).countStock)
         {
             CountStoredWood(session, current);
@@ -115,5 +170,35 @@ public sealed partial class DataBaseService
         }
 
         return scheduled;
+    }
+
+    /// <summary>Count remaining harvests only when a logging assignment is eligible.</summary>
+    private bool HasTimber(ISqlSession session, long required)
+    {
+        var cuts = ReadTrees(session).ToDictionary(tree => tree.id, tree => tree.cuts);
+
+        return hearth.logging.sites.Sum(site => site.wood - (cuts.TryGetValue(site.id, out int used) ? used : 0)) >= required;
+    }
+
+    /// <summary>Record the dispatch and reset only the selected repeatable chain.</summary>
+    private void IssueTask(ISqlSession session, Config.TaskDirector rule, TaskParameters request, int count)
+    {
+        session.Execute("INSERT OR REPLACE INTO task_dispatch VALUES(?,?,?,?)",
+            rule.ID, statistics.day, statistics.minute, count + 1);
+        session.Execute("INSERT OR REPLACE INTO master_tasks VALUES(?,0,0)", rule.TaskId);
+
+        if (rule.Mode == "Restock" || rule.Mode == "Errand")
+        {
+            if (request.letterId != 0)
+                session.Execute("DELETE FROM village_mail WHERE id=?", request.letterId);
+
+            foreach (int id in request.followUps ?? System.Array.Empty<int>())
+                session.Execute("INSERT OR REPLACE INTO master_tasks VALUES(?,0,0)", id);
+        }
+        else if (request.followUps != null)
+        {
+            foreach (int id in request.followUps)
+                session.Execute("INSERT OR IGNORE INTO master_tasks VALUES(?,0,0)", id);
+        }
     }
 }

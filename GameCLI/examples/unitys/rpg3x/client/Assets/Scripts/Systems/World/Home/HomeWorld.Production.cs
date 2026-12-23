@@ -44,7 +44,8 @@ public sealed partial class HomeWorld
                 continue;
 
             if (master.tasks.GetStatus(task.ID) == TaskStatus.Claimed
-                && TaskParameters.Read(task.ID).facilityId == facilityId)
+                && TaskParameters.Definition(task.ID).facilityId == facilityId
+                && TaskParameters.Definition(task.ID).productionSeconds == 0)
                 yield return task.ID;
         }
     }
@@ -95,6 +96,17 @@ public sealed partial class HomeWorld
         });
 
         return true;
+    }
+
+    /// <summary>Invite the first diner only when a portion can actually be sold.</summary>
+    internal void RefreshDining(MasterEntity master)
+    {
+        bool open = mealOffer.openAfter == 0 || master.tasks.GetStatus(mealOffer.openAfter) == TaskStatus.Claimed;
+        var sale = DirectorSystem.MealOrder(master.tasks.Capture(), mealOffer);
+        int reserve = mealOffer.reserveTaskId > 0 && master.tasks.GetStatus(mealOffer.reserveTaskId) != TaskStatus.Claimed
+            ? mealOffer.reservedQuantity : 0;
+        bool ready = sale != null && master.GetResourceValue(mealOffer.materialId) > reserve;
+        logic.SetDiningService(open && sale == null, ready ? TaskParameters.Definition(sale.taskId).senderRecruitId : 0);
     }
 
     /// <summary>Match the meal configured for visiting heroes.</summary>

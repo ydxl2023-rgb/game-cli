@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Oathx.Battle;
+using Oathx.Core;
 using Oathx.Widget;
 using UnityEngine;
 using UnityEngine.UI;
@@ -175,6 +176,9 @@ public sealed class UIMail : MonoBehaviour
     /// <summary>Current village inventory.</summary>
     private MasterEntity master;
 
+    /// <summary>Resolve opening times from the active village.</summary>
+    private UIHome home;
+
     /// <summary>Home shortcut indicator.</summary>
     private Text hudBadge;
 
@@ -230,6 +234,7 @@ public sealed class UIMail : MonoBehaviour
     {
         stories = TaskParameters.Letters();
         master = player;
+        home = hud;
         send = request;
         var marker = Instantiate(badge.transform.parent.gameObject, hud.mailIcon.transform.parent, false);
         marker.name = "MailCount";
@@ -247,11 +252,19 @@ public sealed class UIMail : MonoBehaviour
 
         startTask.onClick.AddListener(() =>
         {
-            var entry = offer;
-            if (entry != null && entry.id == selected && startTask.interactable)
+            if (offer?.id == selected)
             {
                 startTask.interactable = false;
-                accept(entry.taskId);
+                accept(offer.taskId);
+            }
+            else if (stories.TryGetValue((int)selected, out var letter))
+            {
+                var step = master.tasks.PendingStep(letter);
+                if (step != null && step.taskId == master.tasks.GetCurrentTask()?.taskId)
+                {
+                    Close();
+                    XPluginUtility.FireEvent(new TaskActionRequested());
+                }
             }
         });
 
@@ -487,16 +500,20 @@ public sealed class UIMail : MonoBehaviour
         foreach (var button in choices)
             button.gameObject.SetActive(false);
 
-        startTask.gameObject.SetActive(entry != null && entry == offer);
-        if (entry != null && entry == offer)
-            startTask.GetComponentInChildren<Text>(true).text = entry.type == VillageMailType.Approval ? "批准招募" : "开始任务";
+        int id = (int)(entry?.id ?? default);
+        stories.TryGetValue(id, out var story);
+        var step = entry?.type == VillageMailType.Task && entry != offer && entry.stage == MailStage.Receipt
+            ? master.tasks.PendingStep(story) : null;
+        bool resume = step != null && step.taskId == master.tasks.GetCurrentTask()?.taskId;
+        startTask.gameObject.SetActive((entry != null && entry == offer) || resume);
+        if (startTask.gameObject.activeSelf)
+            startTask.GetComponentInChildren<Text>(true).text = resume ? "继续任务"
+                : entry.type == VillageMailType.Approval ? "批准招募" : "开始任务";
 
         confirm.gameObject.SetActive(pending);
         stock.transform.parent.gameObject.SetActive(pending);
-        hint.text = "";
+        hint.text = step != null && !resume && !step.waitingForNpc ? "请先完成当前任务。" : string.Empty;
         outcome.text = "";
-        int id = (int)(entry?.id ?? default);
-        stories.TryGetValue(id, out var story);
         heading.text = story == null ? pages[(int)stage] : "村民来信";
         subject.text = entry == null ? "暂无" + heading.text : story?.subject ?? titles[id];
         body.text = entry == null ? (awaitingPickup ? "办公室门口有新信，点击上方「前往收件」。" : "有新消息时，村民会寄信给您。")
@@ -523,6 +540,8 @@ public sealed class UIMail : MonoBehaviour
             }
             else if (story != null && story.customerId > 0 && entry.gold > 0)
                 outcome.text = $"已交付 {-entry.wood} 份木材，收到 {entry.gold} 金币";
+            else if (step?.waitingForNpc == true)
+                outcome.text = home.RestNotice(TaskParameters.Definition(step.taskId).facilityId);
             else
                 outcome.text = story?.author ?? authors[id];
         }

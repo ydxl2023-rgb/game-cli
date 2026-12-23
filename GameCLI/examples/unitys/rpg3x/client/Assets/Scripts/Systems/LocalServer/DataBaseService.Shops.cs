@@ -47,22 +47,17 @@ public sealed partial class DataBaseService
     /// <summary>Only the specified hero buying the specified product can complete a directed sale.</summary>
     private bool RecordMeal(ISqlSession session, List<int> diners)
     {
-        var tasks = ReadTasks(session);
-        int id = CurrentTask(tasks);
-        if (id == 0 || Config.Excel.taskConfig[id].Condition != "ServeCustomers")
+        var sale = DirectorSystem.MealOrder(ReadTasks(session), mealSupply);
+        if (sale == null)
             return false;
 
-        var order = TaskParameters.Definition(id);
-        if (order.senderRecruitId == 0 || order.facilityId != mealSupply.facilityId
-            || order.materialId != mealSupply.materialId)
-            return false;
-
+        var order = TaskParameters.Definition(sale.taskId);
         int buyer = (int)(long)session.Scalar("SELECT COALESCE(MAX(id),0) FROM server_hero WHERE recruit_task_id=?",
             order.senderRecruitId);
         if (!diners.Contains(buyer))
             return false;
 
-        return AdvanceSale(session, tasks.First(task => task.taskId == id));
+        return AdvanceSale(session, sale);
     }
 
     /// <summary>Count one settled transaction and commit the configured reward.</summary>

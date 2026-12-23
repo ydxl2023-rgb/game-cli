@@ -29,7 +29,7 @@ public sealed partial class HomeWorld
             actorId = setting.actorId,
             campId = setting.campId,
             weapon = GetWeaponCondition(),
-            canBlock = weaponPreviews[weaponIndex].avatar.canBlock,
+            canBlock = weaponPreviews[weaponIndex].canBlock,
             detectionRadius = ToFixed(WorldEventConfiguration.GetAI(hero.configurationId).DetectionRadius),
             time = setting.CreateCalendar(),
             spawnGroups = WorldEventConfiguration.BuildSpawnGroups(presentation.GetMonsterTemplate),
@@ -86,6 +86,7 @@ public sealed partial class HomeWorld
         StopMove();
         pendingFacility = 0;
         ShowTaskFeedback(CommonText.Get(Config.Excel.HOME_CHIEF_FORMATION));
+        DrawCombatWeapon(SkillCastCondition.SwordShield);
         presentation.ShowFormation(roster, activity.minimumParty, activity.partySize, Depart);
 
         return true;
@@ -112,6 +113,8 @@ public sealed partial class HomeWorld
         var map = LevelMap.Load(activity.levelChapter, activity.levelNumber);
         var data = CreateLevel(master, party, map);
         joystick.Cancel();
+        pointerPressed = false;
+        cameraController.floatingJoystick = false;
         battleThread.Pause();
         logic.StopMove();
         departure = new TaskInteractRequested
@@ -126,6 +129,7 @@ public sealed partial class HomeWorld
         presentation.ShowRetreat(map.EnemyCount(), Retreat, () => level.March());
         level = new LevelWorld(presentation, cameraController, master);
         level.failed += Debug.LogException;
+        level.partyUpdated += presentation.UpdateChallenge;
         level.Startup(data);
 
         return true;
@@ -134,6 +138,7 @@ public sealed partial class HomeWorld
     /// <summary>Resolve combat after the fixed step has finished dispatching damage.</summary>
     private void AdvanceExpedition(float deltaTime)
     {
+        ReadSkillInput();
         level.axis = ReadMoveAxis();
         level.Update(deltaTime);
         if (level.isClosed || level.defeated)
@@ -167,8 +172,10 @@ public sealed partial class HomeWorld
     {
         level.Shutdown();
         level = null;
+        cameraController.floatingJoystick = true;
         joystick.Cancel();
         presentation.CloseFormation();
         departure = null;
+        ReturnToUnarmed();
     }
 }

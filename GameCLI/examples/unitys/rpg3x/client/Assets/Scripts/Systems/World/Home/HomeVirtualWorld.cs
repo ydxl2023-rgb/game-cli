@@ -726,6 +726,9 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
         var timing = EnvironmentSkill(id) == null ? GetSkillTimeline(template.skill.animation) : template.skill.timeline;
         var definition = template.CreateInstance(timing);
         definition.skill.ownerActorId = actorId;
+        if (id == tauntId)
+            definition.skill.autoCast = false;
+
         ConfigureSkill(definition);
 
         return definition.skill;
@@ -743,6 +746,13 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
         if (level <= 0)
         {
             skillRequested?.Invoke(id, SkillCastResult.NotLearned);
+
+            return;
+        }
+
+        if (id == tauntId)
+        {
+            skillRequested?.Invoke(id, ChallengeAttacker());
 
             return;
         }

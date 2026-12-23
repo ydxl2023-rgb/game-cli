@@ -51,7 +51,7 @@ public sealed partial class DataBaseService
     private string CollectSeed(ISqlSession session, ReqCampfire request)
     {
         var rule = hearth.logging;
-        if (!hearth.manualLogging || request.slot < 0 || request.slot >= rule.sites.Length)
+        if (request.slot < 0 || request.slot >= rule.sites.Length)
             return "未找到种子。";
 
         var site = rule.sites[request.slot];
@@ -236,11 +236,12 @@ public sealed partial class DataBaseService
         if (request.action == CampfireAction.ChopWood)
         {
             var rule = hearth.logging;
-            if (!hearth.manualLogging || request.slot < 0 || request.slot >= rule.sites.Length
-                || active?.allowLogging != true
-                    && !tasks.Any(task => (task.taskId == hearth.collectId || task.taskId == hearth.chopId) && task.claimed)
-                    && (long)session.Scalar(
-                    "SELECT count(*) FROM master_facilities WHERE facility_id=?", rule.facilityId) == 0)
+            if (request.slot < 0 || request.slot >= rule.sites.Length)
+                return "未找到树木。";
+
+            if (active?.allowLogging != true && (!hearth.manualLogging
+                || !tasks.Any(task => (task.taskId == hearth.collectId || task.taskId == hearth.chopId) && task.claimed)
+                && (long)session.Scalar("SELECT count(*) FROM master_facilities WHERE facility_id=?", rule.facilityId) == 0))
                 return "请先修复伐木场。";
 
             var point = rule.sites[request.slot];

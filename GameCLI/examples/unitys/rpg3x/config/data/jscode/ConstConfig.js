@@ -109,7 +109,7 @@ propConstConfig = {
 	[50002]:{ID:50002,NumID:50002,Value:"[1000003,100]",Version:"",MissingFields:"Version"},
 	[50003]:{ID:50003,NumID:50003,Value:"9",Version:"",MissingFields:"Version"},
 	[50004]:{ID:50004,NumID:50004,Value:"9",Version:"",MissingFields:"Version"},
-	[90001]:{ID:90001,NumID:90001,Value:"{\"campId\":1,\"tickRate\":30,\"fightId\":1,\"spawnZ\":14.11279,\"spawnX\":-23.90721,\"actorId\":1,\"realMinutesPerDay\":8,\"daysPerMonth\":3,\"startSeason\":\"Autumn\",\"startHour\":6,\"dayStartHour\":6,\"duskStartHour\":18,\"nightStartHour\":20,\"springRadius\":5,\"springHealPercent\":8,\"springRetreatPercent\":20,\"springResumePercent\":100,\"heroRevivePercent\":80,\"heroSurgeryPercent\":30,\"heroSurgerySeconds\":3,\"heroSurgerySpeech\":\"\\u6211\\u9700\\u8981\\u53bb\\u533b\\u9662\\u624b\\u672f\",\"heroSpringSpeech\":\"\\u6211\\u53bb\\u751f\\u547d\\u4e4b\\u6cc9\\u7597\\u4f24\",\"walkSpeed\":1.5,\"weather\":[{\"season\":\"Spring\",\"startMinute\":480,\"duration\":180,\"peak\":0.68,\"dryMinutes\":90},{\"season\":\"Summer\",\"startMinute\":840,\"duration\":150,\"peak\":1,\"dryMinutes\":60},{\"season\":\"Autumn\",\"startMinute\":360,\"duration\":210,\"peak\":0.55,\"dryMinutes\":105},{\"season\":\"Winter\",\"snow\":true,\"startMinute\":420,\"duration\":360,\"peak\":1,\"meltMinutes\":180},{\"season\":\"Winter\",\"snow\":true,\"startMinute\":1110,\"duration\":150,\"peak\":0.72,\"meltMinutes\":145}]}"},
+	[90001]:{ID:90001,NumID:90001,Value:"{\"campId\":1,\"tickRate\":30,\"fightId\":1,\"spawnZ\":14.11279,\"spawnX\":-23.90721,\"actorId\":1,\"realMinutesPerDay\":8,\"daysPerMonth\":3,\"startSeason\":\"Autumn\",\"startHour\":6,\"dayStartHour\":6,\"duskStartHour\":18,\"nightStartHour\":20,\"springRadius\":5,\"springHealPercent\":8,\"springRetreatPercent\":20,\"springResumePercent\":100,\"heroRevivePercent\":80,\"heroSurgeryPercent\":30,\"heroSurgerySeconds\":3,\"heroSurgerySpeech\":\"\\u6211\\u9700\\u8981\\u53bb\\u533b\\u9662\\u624b\\u672f\",\"heroSpringSpeech\":\"\\u6211\\u53bb\\u751f\\u547d\\u4e4b\\u6cc9\\u7597\\u4f24\",\"walkSpeed\":1.5,\"weather\":[{\"season\":\"Spring\",\"startMinute\":480,\"duration\":180,\"peak\":0.68,\"dryMinutes\":90},{\"season\":\"Summer\",\"startMinute\":840,\"duration\":150,\"peak\":1,\"dryMinutes\":60},{\"season\":\"Autumn\",\"startMinute\":360,\"duration\":210,\"peak\":0.55,\"dryMinutes\":105},{\"season\":\"Winter\",\"snow\":true,\"startMinute\":420,\"duration\":360,\"peak\":1,\"meltMinutes\":180},{\"season\":\"Winter\",\"snow\":true,\"startMinute\":1110,\"duration\":150,\"peak\":0.72,\"meltMinutes\":145}],\"travelSpeed\":5}"},
 	[90002]:{ID:90002,NumID:90002,Value:"10001"},
 	[90003]:{ID:90003,NumID:90003,Value:"1"},
 	[90004]:{ID:90004,NumID:90004,Value:"home.homeentity.hero.sqlite3"},
@@ -118,12 +118,12 @@ propConstConfig = {
 	[90007]:{ID:90007,NumID:90007,Value:"Assets/Data/Widgets/FacilityNpcName/FacilityNpcName.prefab"},
 	[90008]:{ID:90008,NumID:90008,Value:"Assets/Data/Effects/NpcArrival/NpcArrival.prefab"},
 	[90009]:{ID:90009,NumID:90009,Value:"Assets/Data/Effects/Hailstorm/DisasterFire.prefab"},
-	[90010]:{ID:90010,NumID:90010,Value:"[[2000001,5],[2000007,8],[2000025,7],[2000115,6],[1000016,0]]"},
+	[90010]:{ID:90010,NumID:90010,Value:"[[2000001,5],[2000007,8],[2000025,7],[2000115,6],[1000016,0],[2000379,0,1],[2000349,0,1]]"},
 	[90011]:{ID:90011,NumID:90011,Value:"1000002"},
 	[90012]:{ID:90012,NumID:90012,Value:"1"},
 	[90013]:{ID:90013,NumID:90013,Value:"1"},
 	[90014]:{ID:90014,NumID:90014,Value:"1"},
-	[90015]:{ID:90015,NumID:90015,Value:"[16001]"},
-	[90016]:{ID:90016,NumID:90016,Value:"{\"crop\":\"\\u5c0f\\u9ea6\",\"resource\":78105,\"yieldCount\":3,\"growMinutes\":360,\"plots\":[{\"x\":-8.5,\"z\":-24.5},{\"x\":-2.5,\"z\":-24.5},{\"x\":3.5,\"z\":-24.5},{\"x\":-8.5,\"z\":-30.5},{\"x\":-2.5,\"z\":-30.5},{\"x\":3.5,\"z\":-30.5}],\"wellId\":6,\"waterId\":78106,\"repairWood\":1,\"wellX\":3.5,\"wellZ\":-17.5,\"drawSeconds\":1.25,\"pourSeconds\":1.6}"}
+	[90015]:{ID:90015,NumID:90015,Value:"[11021]"},
+	[90016]:{ID:90016,NumID:90016,Value:"{\"crop\":\"\\u5c0f\\u9ea6\",\"resource\":78105,\"yieldCount\":3,\"growMinutes\":360,\"plots\":[{\"x\":-8.5,\"z\":-24.5},{\"x\":-2.5,\"z\":-24.5},{\"x\":3.5,\"z\":-24.5},{\"x\":-8.5,\"z\":-30.5},{\"x\":-2.5,\"z\":-30.5},{\"x\":3.5,\"z\":-30.5}],\"wellId\":6,\"waterId\":78106,\"repairWood\":1,\"wellX\":-19.5,\"wellZ\":14.5,\"drawSeconds\":1.25,\"pourSeconds\":1.6}"}
 
 }

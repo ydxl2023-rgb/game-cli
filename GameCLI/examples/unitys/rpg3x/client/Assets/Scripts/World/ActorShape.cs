@@ -667,6 +667,12 @@ namespace Oathx.Battle.Render
             previous = current = Vector3.zero;
         }
 
+        /// <summary>Hide the ground decal while this actor rides a flying mount.</summary>
+        public void ShowFootShadow(bool visible)
+        {
+            footShadowRenderer.enabled = visible;
+        }
+
         /// <summary>Keep the original grip pose when moving a weapon to the spine.</summary>
         private sealed class BackWeapon
         {

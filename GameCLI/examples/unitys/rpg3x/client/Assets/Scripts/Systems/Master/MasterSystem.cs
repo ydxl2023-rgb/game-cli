@@ -61,11 +61,12 @@ public sealed class MasterSystem : RuntimeSystem
 
         if (response.scheduledTasks != null)
         {
+            int resting = master.tasks.restingFacility;
             var previous = master.tasks.GetCurrentTask();
             master.tasks.Apply(response.scheduledTasks);
 
             var task = master.tasks.GetCurrentTask();
-            if (previous?.taskId != task?.taskId)
+            if (previous?.taskId != task?.taskId || resting != master.tasks.restingFacility)
             {
                 XPluginUtility.FireEvent(new TaskChanged
                 {

@@ -23,6 +23,9 @@ public sealed partial class HomeWorld : PlayWorld
     /// </summary>
     private HomeWorldConfigure setting;
 
+    /// <summary>Village hour at which daytime attendants return.</summary>
+    public int dayStartHour => setting.dayStartHour;
+
     /// <summary>
     /// Presentation owner responsible for loading and unloading Unity resources.
     /// </summary>
@@ -76,8 +79,8 @@ public sealed partial class HomeWorld : PlayWorld
     /// </summary>
     private HeroEntity hero;
 
-    /// <summary>Detached keyboard preview options; never written to hero equipment.</summary>
-    private IReadOnlyList<HomeWeaponPreview> weaponPreviews;
+    /// <summary>Unarmed and sword-and-shield appearances.</summary>
+    private UnitAvatar[] weaponPreviews;
 
     /// <summary>Currently installed weapon preview.</summary>
     private int weaponIndex;
@@ -120,6 +123,12 @@ public sealed partial class HomeWorld : PlayWorld
     /// Eligible world pointer press.
     /// </summary>
     private bool pointerPressed;
+
+    /// <summary>Pointer shared by the floating control and its initial UI hit test.</summary>
+    private PointerEventData pointer;
+
+    /// <summary>Reuse the raycast buffer for presses and releases.</summary>
+    private readonly List<RaycastResult> pointerHits = new List<RaycastResult>();
 
     /// <summary>
     /// Initial pointer coordinate for distinguishing pan from click.
@@ -182,7 +191,7 @@ public sealed partial class HomeWorld : PlayWorld
         CaptureCheckpoint();
         cameraController.Follow(actorView);
         joystick.pressedChanged += OnJoystickPressedChanged;
-        cameraController.SetPointerBlocker(joystick.BlocksPointer);
+        cameraController.floatingJoystick = true;
 
         return true;
     }
@@ -205,7 +214,7 @@ public sealed partial class HomeWorld : PlayWorld
         if (cameraController)
         {
             cameraController.Follow(null);
-            cameraController.SetPointerBlocker(null);
+            cameraController.floatingJoystick = false;
         }
 
         CloseProduction();
@@ -236,6 +245,7 @@ public sealed partial class HomeWorld : PlayWorld
     /// </summary>
     protected override void BeginClose()
     {
+        CancelActions();
         loadedWeapon?.Dispose();
         loadedWeapon = null;
         weaponLoading = null;
@@ -381,22 +391,6 @@ public sealed partial class HomeWorld : PlayWorld
         return logic == null || logic.scheduler == null ? null : logic.CaptureWorld();
     }
 
-    /// <summary>Load a neighboring weapon preview without changing persistent equipment.</summary>
-    /// <param name="direction">Positive for next, negative for previous.</param>
-    /// <returns>Whether an appearance load was started.</returns>
-    public bool RequestWeaponSwitch(int direction = 1)
-    {
-        if (state != PlayWorldState.Fight || weaponLoading != null)
-            return false;
-
-        requestedWeaponIndex = (weaponIndex + (direction < 0 ? -1 : 1) + weaponPreviews.Count)
-            % weaponPreviews.Count;
-        weaponLoading = presentation.LoadAppearance(weaponPreviews[requestedWeaponIndex].avatar,
-            OnWeaponLoaded, OnWeaponLoadFailed);
-
-        return true;
-    }
-
     /// <summary>Read collected letters anywhere in the village.</summary>
     /// <returns>Whether the inbox opened.</returns>
     public bool OpenMail()
@@ -455,7 +449,7 @@ public sealed partial class HomeWorld : PlayWorld
         var side = postRadius > 0f ? ApproachSide() : F64Vector3D.Zero;
         CancelFarm();
         var commands = fromTaskBar && objective?.onNavigate != null
-            ? BattleEffectConfiguration.Parse(objective.onNavigate.ToString(Newtonsoft.Json.Formatting.None)) : null;
+            ? BattleEffectConfiguration.Navigation(objective.onNavigate) : null;
         int request = ++moveRequest;
         var world = inputWorld;
         var runner = battleThread;
@@ -491,13 +485,7 @@ public sealed partial class HomeWorld : PlayWorld
         if (weaponLoading != null || previousInput is not AIMaster)
             return false;
 
-        var environmentSkills = Config.Excel.characterConfig[hero.configurationId].SkillList
-            .Where(id => HomeEnvironmentSkill.Read(id) != null).ToArray();
-        if (slot == 9 && environmentSkills.Length > 0)
-            return RequestSkillAtPointer(environmentSkills[0]);
-
-        var character = Config.Excel.characterConfig[weaponPreviews[weaponIndex].skillCharacterId];
-        var catalog = character.SkillList;
+        var catalog = Config.Excel.characterConfig[hero.configurationId].SkillList;
         if (slot < 0 || slot >= 10 || slot >= catalog.Count)
         {
             ShowSkillFeedback(CommonText.Get(Config.Excel.SKILL_SHORTCUT_EMPTY));
@@ -506,17 +494,12 @@ public sealed partial class HomeWorld : PlayWorld
         }
 
         int skillId = catalog[slot];
-        if (HomeEnvironmentSkill.Read(skillId) != null)
-            return RequestSkillAtPointer(skillId);
-
-        int level = 0;
-        if (hero.TryGetSkill(skillId, out var learned))
-            level = learned.level;
-        else if (character.ID != hero.configurationId && character.Skills.Contains(skillId))
-            level = 1;
+        int rank = hero.TryGetSkill(skillId, out var learned) ? learned.level : 0;
+        if (level != null)
+            return level.RequestSkill(skillId, rank);
 
         var world = inputWorld;
-        battleThread.SendInput(() => world.RequestManualSkill(skillId, level));
+        battleThread.SendInput(() => world.RequestManualSkill(skillId, rank));
 
         return true;
     }
@@ -529,12 +512,7 @@ public sealed partial class HomeWorld : PlayWorld
         if (logic == null || hero.heroId != heroId)
             return false;
 
-        var character = Config.Excel.characterConfig[weaponPreviews[weaponIndex].skillCharacterId];
-        var learned = character.ID == hero.configurationId
-            ? hero.GetSkills().ToDictionary(value => value.configurationId, value => value.level)
-            : character.Skills.ToDictionary(value => value, value => 1);
-        foreach (var skill in hero.GetSkills().Where(value => HomeEnvironmentSkill.Read(value.configurationId) != null))
-            learned[skill.configurationId] = skill.level;
+        var learned = hero.GetSkills().ToDictionary(value => value.configurationId, value => value.level);
 
         foreach (var skill in logic.actor.GetSkills())
             skill.isEnabled = learned.ContainsKey(skill.skillId);
@@ -583,7 +561,7 @@ public sealed partial class HomeWorld : PlayWorld
         weaponPreviews = HomeWeaponPreview.Create(hero);
         weaponIndex = 0;
         combatArmed = false;
-        presentation = new HomeDisplayWorld(weaponPreviews[weaponIndex].avatar, InstallLogic, BindControls);
+        presentation = new HomeDisplayWorld(weaponPreviews[weaponIndex], InstallLogic, BindControls);
         presentation.repairRequested = RepairFacility;
         presentation.reviveRequested = InteractFacility;
         presentation.buildingRepairRequested = RequestBuildingRepair;
@@ -637,7 +615,7 @@ public sealed partial class HomeWorld : PlayWorld
             deltaTime = setting.deltaTime,
             actorId = setting.actorId,
             campId = setting.campId,
-            canBlock = weaponPreviews[weaponIndex].avatar.canBlock,
+            canBlock = weaponPreviews[weaponIndex].canBlock,
             detectionRadius = ToFixed(WorldEventConfiguration.GetAI(hero.configurationId).DetectionRadius),
             time = setting.CreateCalendar(),
             events = WorldEventConfiguration.BuildEvents(setting.fightId),
@@ -747,6 +725,7 @@ public sealed partial class HomeWorld : PlayWorld
     private void BindControls(UIJoystick control, HomeCamera controller, Transform view)
     {
         joystick = control;
+        joystick.gameObject.SetActive(false);
         cameraController = controller;
         cameraView = controller.GetComponent<Camera>();
         actorView = view;
@@ -795,9 +774,13 @@ public sealed partial class HomeWorld : PlayWorld
 
         if (pressed)
         {
-            pointerPressed = false;
             StopLogging();
             CancelTaskRoute();
+        }
+        else
+        {
+            keyboardMoving = false;
+            joystick.gameObject.SetActive(false);
         }
 
         StopMove();
@@ -812,6 +795,9 @@ public sealed partial class HomeWorld : PlayWorld
             return false;
 
         shape.transform.gameObject.SetActive(false);
+        if (requestedWeaponIndex == 0)
+            HomeWeaponPreview.CarryOnBack(shape);
+
         loadedWeapon = shape;
 
         return true;
@@ -834,7 +820,7 @@ public sealed partial class HomeWorld : PlayWorld
         if (weaponLoading != null || departure != null)
             return;
 
-        if (logic.chiefInRange)
+        if (logic.chiefInRange || presentation.formationOpen)
         {
             combatArmed = true;
             if (weaponIndex == 0 && logic.actor.currentSkillExecution == null)
@@ -852,13 +838,8 @@ public sealed partial class HomeWorld : PlayWorld
     /// <summary>Prefer the authored task form, otherwise use the hero's equipped loadout.</summary>
     private bool DrawCombatWeapon(SkillCastCondition weapon)
     {
-        for (int index = 1; index < weaponPreviews.Count; index++)
-        {
-            if (weapon == SkillCastCondition.Any || GetWeaponCondition(weaponPreviews[index]) == weapon)
-                return LoadWeapon(index);
-        }
-
-        return false;
+        return (weapon == SkillCastCondition.Any || weapon == GetWeaponCondition(weaponPreviews[1]))
+            && LoadWeapon(1);
     }
 
     /// <summary>Load appearance and skill timelines without changing movement input.</summary>
@@ -868,7 +849,7 @@ public sealed partial class HomeWorld : PlayWorld
             return false;
 
         requestedWeaponIndex = index;
-        weaponLoading = presentation.LoadAppearance(weaponPreviews[index].avatar, OnWeaponLoaded, OnWeaponLoadFailed);
+        weaponLoading = presentation.LoadAppearance(weaponPreviews[index], OnWeaponLoaded, OnWeaponLoadFailed);
         return true;
     }
 
@@ -903,12 +884,12 @@ public sealed partial class HomeWorld : PlayWorld
         loadedWeapon = null;
         weaponLoading = null;
         weaponIndex = requestedWeaponIndex;
-        logic.SetPlayerBlock(weaponPreviews[weaponIndex].avatar.canBlock);
+        logic.SetPlayerBlock(weaponPreviews[weaponIndex].canBlock);
         logic.SetPlayerWeapon(GetWeaponCondition());
         RefreshSkills(hero.heroId);
     }
 
-    /// <summary>Translate weapon and number key edges once per rendered frame.</summary>
+    /// <summary>Translate number key edges once per rendered frame.</summary>
     private void ReadSkillInput()
     {
         if (!Application.isFocused || previousInput is not AIMaster)
@@ -917,11 +898,6 @@ public sealed partial class HomeWorld : PlayWorld
         if (EventSystem.current && EventSystem.current.currentSelectedGameObject
             && EventSystem.current.currentSelectedGameObject.GetComponent<UnityEngine.UI.InputField>())
             return;
-
-        if (Input.GetKeyDown(KeyCode.Q))
-            RequestWeaponSwitch(-1);
-        else if (Input.GetKeyDown(KeyCode.E))
-            RequestWeaponSwitch(1);
 
         for (int slot = 0; slot < 10; slot++)
         {
@@ -1013,46 +989,83 @@ public sealed partial class HomeWorld : PlayWorld
     }
 
     /// <summary>
-    /// Accept clicks or taps while retaining drag and pinch gestures for the camera.
+    /// Reserve HUD controls using the current press position, even before EventSystem.Update.
     /// </summary>
+    private bool HitInterface()
+    {
+        EventSystem.current.RaycastAll(pointer, pointerHits);
+
+        return pointerHits.Count > 0 && pointerHits[0].module is UnityEngine.UI.GraphicRaycaster;
+    }
+
+    /// <summary>Keep a tap available for world interactions and hand two fingers to the camera.</summary>
     private void ReadPointer()
     {
         if (Input.touchCount > 1)
         {
             pointerPressed = false;
+            joystick.Cancel();
 
             return;
         }
 
-        bool begin = Input.GetMouseButtonDown(0);
-        bool end = Input.GetMouseButtonUp(0);
-        Vector2 point = Input.mousePosition;
-        int pointerId = -1;
         if (Input.touchCount == 1)
         {
             var touch = Input.GetTouch(0);
-            begin = touch.phase == TouchPhase.Began;
-            end = touch.phase == TouchPhase.Ended;
-            point = touch.position;
-            pointerId = touch.fingerId;
             if (touch.phase == TouchPhase.Canceled)
+            {
                 pointerPressed = false;
-        }
+                joystick.Cancel();
 
-        bool overUi = joystick.BlocksPointer(pointerId, point)
-            || (EventSystem.current && EventSystem.current.IsPointerOverGameObject(pointerId));
+                return;
+            }
+
+            HandlePointer(touch.fingerId, touch.position, touch.phase == TouchPhase.Began, touch.phase == TouchPhase.Ended);
+        }
+        else if (pointerPressed || Input.GetMouseButtonDown(0))
+        {
+            HandlePointer(-1, Input.mousePosition, Input.GetMouseButtonDown(0), Input.GetMouseButtonUp(0));
+        }
+    }
+
+    /// <summary>Anchor the shared joystick at an unobstructed press on the Home canvas.</summary>
+    private void HandlePointer(int pointerId, Vector2 point, bool begin, bool end)
+    {
         if (begin)
         {
-            pointerPressed = !overUi;
+            pointer = new PointerEventData(EventSystem.current) { pointerId = pointerId, position = point };
+            pointerPressed = !HitInterface();
+            if (!pointerPressed)
+                return;
+
             pointerOrigin = point;
             pointerTravel = 0f;
+            var ray = cameraView.ScreenPointToRay(point);
+            if (!presentation.TryPickResource(ray, out _) && !presentation.TryGetOfficeDestination(ray, out _)
+                && !presentation.TryGetFacility(ray, out _) && joystick.transform.parent.gameObject.activeInHierarchy)
+            {
+                joystick.gameObject.SetActive(true);
+                joystick.transform.position = point;
+                joystick.OnPointerDown(pointer);
+            }
         }
-        if (pointerPressed)
-            pointerTravel = Mathf.Max(pointerTravel, Vector2.Distance(pointerOrigin, point));
-        if (!end)
+
+        if (!pointerPressed || pointer.pointerId != pointerId)
             return;
 
-        if (pointerPressed && pointerTravel < 8f && !overUi)
+        pointer.position = point;
+        pointerTravel = Mathf.Max(pointerTravel, Vector2.Distance(pointerOrigin, point));
+        if (!end)
+        {
+            if (joystick.pressed)
+                joystick.OnDrag(pointer);
+
+            return;
+        }
+
+        pointerPressed = false;
+        joystick.OnPointerUp(pointer);
+        if (pointerTravel < 8f && !HitInterface())
         {
             var plane = new Plane(Vector3.up, new Vector3(0f, sampleHeight, 0f));
             var ray = cameraView.ScreenPointToRay(point);
@@ -1073,8 +1086,6 @@ public sealed partial class HomeWorld : PlayWorld
                     RequestMove(ground);
             }
         }
-
-        pointerPressed = false;
     }
 
     /// <summary>

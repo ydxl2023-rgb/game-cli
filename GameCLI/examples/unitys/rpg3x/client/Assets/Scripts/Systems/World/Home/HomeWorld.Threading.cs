@@ -37,8 +37,8 @@ public sealed partial class HomeWorld
         if (request != moveRequest)
             return;
 
+        CancelTaskRoute();
         leavingPickup = false;
-
         pendingFacility = 0;
         pendingPlot = 0;
         ShowTaskFeedback("暂时无法到达该位置");
@@ -92,7 +92,8 @@ public sealed partial class HomeWorld
             int enemyId = 0;
             var target = departure == null ? null : world.GetOpponent(presentation.recentOpponent, out enemyId);
 
-            hud.ShowCombat(world.actor, target, weaponPreviews[weaponIndex].skillCharacterId, enemyId);
+            hud.ShowCombat(world.actor, target, hero.configurationId, enemyId);
+            hud.ShowChallenge(world.actor, world.chiefInRange && weaponIndex != 0 && !menuVisible);
         }
 
         foreach (var pair in world.defenseScale)
@@ -111,7 +112,8 @@ public sealed partial class HomeWorld
         }
 
         AdvanceStory(steps);
-        AdvanceActivity(steps);
+        if (actions.Count == 0 && pendingLetter == null)
+            AdvanceActivity(steps);
 
         CaptureCheckpoint();
     }

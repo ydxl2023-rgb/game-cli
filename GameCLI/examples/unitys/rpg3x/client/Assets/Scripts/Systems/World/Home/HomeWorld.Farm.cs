@@ -86,7 +86,7 @@ public sealed partial class HomeWorld
     private bool VisitPlot(Vector3 point, bool fromTaskBar = false)
     {
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
-        if (master.tasks.GetStatus(farmingTask) == TaskStatus.Locked)
+        if (master.tasks.GetStatus(farmingTask) is not (TaskStatus.Active or TaskStatus.Ready or TaskStatus.Claimed))
             return false;
 
         for (int i = 0; i < farmRules.plots.Length; i++)

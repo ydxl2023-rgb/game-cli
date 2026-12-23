@@ -65,7 +65,7 @@
 | countGrowing / Target / reservePlots | countGrowing 开启时按已播种地块计数，关闭时只计新播种动作。reservePlots 指定优先使用木材的田地数量。地块目标不可超过场景容量 |
 | customerId / paymentTaskId | 顾客模型和收款任务。按信件编号选择当前访客，村口的木材交付台一次接待一位 |
 | orderLetterId / resource | StockOrder 绑定订单信和 costs 中的交付资源。结算沿用木材业务的定价 |
-| busy / idle | 提供给调度表达式的当前任务状态。进入 idle 任务时，Home 会在下一次逻辑步提交存档，让导演立即检查派发条件。相同任务刷新不会重复提交。 |
+| busy / idle | 提供给调度表达式的当前任务状态。进入 Idle 分类任务时，Home 会在下一次逻辑步提交存档，让导演立即检查派发条件。相同任务刷新不会重复提交。 |
 | binding | BoardSupply、FuelSupply、Logging、Hearth、Refill、TimberMarket、SpiritGuide 各指定一份共享场景配置。多条剧情可使用相同动作 |
 | workerRole | 指定持续生产岗位，独立于普通招募任务。同岗位只有一条生产入口 |
 
@@ -76,6 +76,12 @@ C# 负责执行已经支持的动作、校验消耗和记录进度。新的动�
 Home 使用已有逻辑存档点进行评估，包括游戏整点、事件变更和燃料阈值跨越。首次实际点火及添柴成功后也刷新。避免以渲染帧频率读库。LocalServer 在同一个 SaveWorld 事务内计算、更新存档并在有变化时下发任务快照。SQLite 版本 25 的 task_dispatch 记录派发日、分钟和次数。客户端和服务端共用 DirectorSystem.Current。引导、移动、消耗与领取仍由原有系统执行。
 
 隔离档回归覆盖首日教学、提前点火、低燃料、耗尽、重复提交、跨日撤销、死亡优先、牧师申请、重开数据库和拒绝更高版本。另在 Play Mode 从木材订单进入夜间，点击前往、点火，核对扣木材一次并恢复订单。验收记录在 runs/20261218-director。
+
+## 入夜补木材
+
+propTaskDirector.xlsx 规则 41 使用 `nightfall && Stock(materialId) < target`。nightfall 只在世界时段进入夜晚的那次调度为真。夜间读档和半夜消耗木材不会触发新任务。Repeat 配合 DailyLimit 为 1，每晚最多派发一次，未完成的任务保留。
+
+propTask.xlsx 任务 63002 的 Target 同时决定触发门槛和补足数量，默认 3。materialId 指定木材，countStock 按现有库存计算，guide 设为 Tree，allowLogging 在当前任务期间开放砍伐。库存达标自动完成，不扣木材。更高优先级任务仍先处理。
 
 ## 伐木区与树木存量
 
@@ -101,7 +107,7 @@ DefendVillage 在 propTask.xlsx 的 Parameters 中可用 raidBuildingId 覆盖�
 
 ## 任务栏自动前往时的临时 BUFF
 
-在 propTask.xlsx 的 Parameters 中配置 `"onNavigate":[["AddBuff",30001]]`。该数组只接受战斗效果器的 AddBuff 指令。BUFF 编号必须存在于 propBuff.xlsx。没有配置时保持原来的移动方式。普通地面点击、摇杆移动和仅显示任务指引不会触发。
+在 propTask.xlsx 的 Parameters 中配置 `"onNavigate":[{"action":"AddBuff","buffId":30001}]`。该数组只接受战斗效果器的 AddBuff 指令。BUFF 编号必须存在于 propBuff.xlsx。没有配置时保持原来的移动方式。普通地面点击、摇杆移动和仅显示任务指引不会触发。
 
 紧急赶路 BUFF_URGENT_TRAVEL 的 Effects 为 `[["Attr",[["MUL",502,60]]]]`。502 是 Speed，60 表示增加 60%。Duration 为 0，由本次导航管理生命周期，使用独立互斥组并限制为一层。到达、改道、取消任务指引、手动接管或进入战斗时，仅回收本次导航添加的实例。不要复用会叠加或替换战斗 BUFF 的分组。
 
@@ -132,7 +138,7 @@ FuelSupply 的 points 定义地面木材点位，slots 决定每批最多展示�
 
 - 配置 guide 为 Board，用于医院修复前的两份木材、点火前的三份木材、首次木材订单一份。countStock 开启时按库存计算，否则计本任务实际拾取量。
 - 配置 shortageGuide 为 Board 时，木材不足才引导拾取。修复、点火、添柴及耕地按各自需求校验。当前批次拾完仍有缺口时，仅补足缺口，单批不超过 slots。
-- Logging 绑定仍提供工人用的林区、树木和斧头配置。allowLogging 关闭时禁止村长手动砍伐，不影响招募的伐木工。订单对应的收集任务改用 CollectResource。
+- Logging 绑定仍提供工人用的林区、树木和斧头配置。allowLogging 关闭时，只有当前任务显式配置 allowLogging 为 true 才允许村长手动砍伐，不影响招募的伐木工。订单对应的收集任务改用 CollectResource。
 - 暂停生命之泉时，保留停用的场景绑定，移出章节并撤掉派发规则。水井取水点使用 CONST_HOME_FARM 的 wellX、wellZ。序章宁神花改为商店购买。调整水井后要重新烘焙 HomeGrid。
 
 
@@ -166,9 +172,15 @@ FuelSupply 的 points 定义地面木材点位，slots 决定每批最多展示�
 旅店修复任务 62001 位于邀请牧师之前。任务 59043 通过 openAfter 等待 59019 已招募伊芙，59044 至 59046 逐项等待上一波结算。已有首次出征胜利记录的存档通过 skipIf 跳过此段。
 
 - 每波配置一个 DefendVillage，raidGroupId 指向 propWorldSpawn，raidBuildingId 指定攻击目标。四组 10 至 13 分别派出 4、4、5、5 名敌人。第 1、3 波攻击水井（99998），第 2、4 波攻击火堆（99993）。重登时保留怪物位置和剩余血量，若任务明确指定了目标，以当前任务配置为准。血量和攻击倍率分别取自 raidHealthPercent 和 raidAttackPercent。
-- 可选 counterWeapon 控制开波条件。任务条调用既有武器切换，装备生效后才会生成这一波。相邻任务都配置 Staff 可连续保持法杖。未配置时仍自动开波。已有存活怪物的波次沿用存档，不会因为切换武器再刷一遍。
-- 村长装备好法杖后可再点任务条前往防守区域。水井使用 guide=Approach 与 facilityId=6，火堆使用 guide=Hearth，取点随场景对应配置变化。主城村长按 propAI.DetectionRadius 判断附近是否有存活敌人。空手时自动使用任务指定的 counterWeapon，普通遭遇使用本人的装备。按住摇杆时只调整站位，保持武器，松开恢复索敌施法。主动离开敌人范围后收起武器，再靠近时重新装备。连续防守清波时保留任务武器，方便下一波衔接。角色分工由技能和 AI 决定。
+- 可选 counterWeapon 控制开波条件。任务条调用既有武器切换，装备生效后才会生成这一波。村长固定使用 SwordShield，四波均保持剑盾。未配置时仍自动开波。已有存活怪物的波次沿用存档，不会因为切换武器再刷一遍。
+- 村长装备好剑盾后可再点任务条前往防守区域。水井使用 guide=Approach 与 facilityId=6，火堆使用 guide=Hearth，取点随场景对应配置变化。主城村长按 propAI.DetectionRadius 判断附近是否有存活敌人。空手时自动使用任务指定的 counterWeapon，普通遭遇使用本人的装备。按住摇杆时只调整站位，保持武器，松开恢复索敌攻击。主动离开敌人范围后收起武器，再靠近时重新装备。连续防守清波时保留任务武器，方便下一波衔接。角色分工由技能和 AI 决定。
 - 首次出征 59016 的 minPartySize 为 2。后续招募 59014、59015、59020 的 openAfter 指向 59016，后续关卡保留原队伍要求。
+
+## 村长与加伦的职业
+
+村长使用初始模板 10001，武器收起时仍使用怒气。战斗中使用剑盾，Q、E 和数字 0 不再切换职业或施放冰雨。propConst 的 CONST_INITIAL_HERO_SKILLS 授予嘲讽 11021，propCharacter 的 SkillList 第九格对应数字 9。近战伤害沿用持有嘲讽的双倍仇恨，主动嘲讽使用既有 Hostility 效果和冷却。优先选择正在攻击其他单位的近敌，范围内没有这样的敌人则选择最近的敌人。玩家可以在移动中点击嘲讽。
+
+救援、招募、治疗任务 59005、59006、59009 的 heroConfigId 使用盗贼 10004。招募记录仍使用 59006。旧档升级到 33 时按招募任务更换职业模板，保留身份、等级、经验、伤病与任务状态。原职业技能和天赋换为新职业初始配置，非默认装备退回背包。
 
 ## 招募后的分区巡逻
 
@@ -185,14 +197,15 @@ patrolAfter 使用已领奖的任务 ID。留空或 0 表示入队即生效。59
 
 - 在 propTask 中配置一条绑定 HeroMeals 的 CollectMail。当前 65110 的 facilityId 指向旅店，materialId 使用炸鱼 77111。mealMinutes 采用午夜起算的游戏分钟，默认 480、720、1080。mealWindow 为 150 游戏分钟，mealSeconds 为 3 秒，mealRadius 为 2.4 个世界单位。更换建筑时要同时核对该建筑的 NPC 站位和建筑 ID。
 - 只有 Home 中在岗的招募英雄在空闲时前往，村长、访客、工人和关卡队伍不参与。战斗、救援与治疗优先。解锁且完好的建筑可接待。英雄抵达才登记，每人每餐一次，错过窗口不追补。无货也会结束本次访问，避免反复跑向柜台。world_meals 保存各英雄最近到店餐次，重复保存和重登不会重复扣除。扣餐成功才显示 caption。
-- 旅店修复任务 62001 不赠送炸鱼。59047 通过 guideAfterRepair 等老板出现后发起对话，依次接采购 59010、生产 59011、接客 59048、守卫 59049 和夜袭提醒 59032。ServeCustomers 指定 senderRecruitId 时，只有该英雄在 facilityId 购买 materialId 且成功结算才计数。HeroMeals 的 openAfter 指向 59048，首餐前暂停普通饭点。reserveTaskId 指向 59012，按该任务 costs 预留出征口粮。任务导演中的 mealVisits 是本游戏日实际到店人数，reservedStock 是当前规则指定的未完成任务需保留的数量。规则 39 在当日有人到店且没有可用餐食时派发，要求旅店和商店已解锁、当前任务不忙且无敌人，冷却 60 游戏分钟。不会为正在处理的采购单重复发信。
-- 老板先显示 speech，等待 duration 秒，沿导航路径到邮箱并返回。mailboxOnly 为真时必须投到邮箱，关闭时可沿途直接递交。接受邮件后执行 65111 PurchaseItem 与 65112 ProduceItem，花 5 金币采购小鱼，回旅店做 8 份炸鱼。
+- 旅店修复任务 62001 不赠送炸鱼。59047 通过 guideAfterRepair 等老板出现后发起对话，采购 59010 后到店交鱼 59011，交付即开放守卫 59049，随后是夜袭提醒 59032。首餐 59048 用 background 在后台计数，出锅且有可出售的余量后才邀请加伦。ServeCustomers 指定 senderRecruitId 时，只有该英雄在 facilityId 购买 materialId 且成功结算才计数。HeroMeals 的 openAfter 指向 59048，首餐前暂停普通饭点。reserveTaskId 指向 59012，按该任务 costs 预留出征口粮。任务导演中的 mealVisits 是本游戏日实际到店人数，reservedStock 是当前规则指定的未完成任务需保留的数量。规则 39 在当日有人到店且没有可用餐食时派发，要求旅店和商店已解锁、当前任务不忙且无敌人，冷却 60 游戏分钟。不会为正在处理的采购单重复发信。
+- 老板先显示 speech，等待 duration 秒，沿导航路径到邮箱并返回。mailboxOnly 为真时必须投到邮箱，关闭时可沿途直接递交。接受邮件后执行 65111 PurchaseItem 与 65112 ProduceItem，花 5 金币采购小鱼，回旅店交给老板，3 秒后出锅 8 份。
+- ProduceItem 配置 autoDeliver 和 duration=0 使到店交付立即完成，productionSeconds 将产物放入设施生产队列。59011 配置 autoProduce，首次交付后每锅用 1 条小鱼，6 秒出 5 份。登录、购买和出锅时检查余料，保留待交付数量，每次只启动一锅。生产中的餐食不会触发重复采购。
 - 其他商家仅需给现有 Restock 规则关联的 CollectMail 设置 speech、duration、deliveryRadius、walkSpeed、materialId、followUps 和投递策略。商人 65100、铁匠 65102、裁缝 65104、珠宝商 65106 沿用各自营业时间、章节门槛和出征补货任务。无需给这些商家添加用餐绑定。
 - HeroMeals 的 mealFee 为每份餐费，当前为 1，currencyId 为金币 70001。按实际售出的份数在同一事务扣餐及入账，空库存、预留未售和重复存档均不产生收入。UIHome.deliveries 绑定商品和货币图标。收到成交回执后，ShowPurchase 从营业 NPC 向英雄交付商品，再沿反向弧线付费；只有医院业务可以占用招募对话的付款等待状态。
 
 ## 巡视空档派怪
 
-为等待任务设置 idle 为 true，在 propTaskDirector 中配置 Patrol 规则。idle 在没有前台任务时也为真，需同时限制章节进度与时间。以规则 40 为例，首日加伦完成夜袭提醒后、16 点前且未完成备柴、场上无敌人、无人倒地时派发。DailyLimit 为 1，lastDefense 排除同一场防守，重登或清场后返回巡视不会连续刷怪。若 16 点仍在打，备柴先显示，已刷出的敌人保留。已有规则 22 和 23 继续按各自的进度、时段、间隔与轮换条件派发。
+将等待任务的 TaskType 设为 Idle，在 propTaskDirector 中配置 Patrol 规则。idle 在没有前台任务时也为真，需同时限制章节进度与时间。以规则 40 为例，首日加伦完成夜袭提醒后、16 点前且未完成备柴、场上无敌人、无人倒地时派发。DailyLimit 为 1，lastDefense 排除同一场防守，重登或清场后返回巡视不会连续刷怪。若 16 点仍在打，备柴先显示，已刷出的敌人保留。已有规则 22 和 23 继续按各自的进度、时段、间隔与轮换条件派发。
 
 ### 多点采集
 
@@ -207,3 +220,79 @@ patrolAfter 使用已领奖的任务 ID。留空或 0 表示入队即生效。59
 - LocalServer 在登录、昼夜切换和读取任务时使用 Home 日历，随 TaskData 返回 waitingForNpc。它只表示当前可用性，不写入任务进度。遇到休息的联系人后暂停该段后续步骤，独立派发的其他任务链仍能继续。
 - propTaskDirector 中的 waitingForNpc 表达式表示夜里存在等待中的步骤且没有可执行的当前任务。规则 22、23 最后评估，复用 65010 和 65011 的击杀目标、波次和奖励。没有在场敌人、村长和英雄均未倒下时才可在夜间补位。两条规则各自冷却 240 游戏分钟，每条每日最多两次，避免连续派发同一波。
 - 回归时在 22 点让商人采购 59029 等待，确认不会跳到 59030。其他章节 64007 或同章独立任务 59021 和 59022 可先执行。没有其他任务时派发一波，重复保存不加派。完成巡逻后在早晨 7 点确认原采购任务继续。
+
+## 已接取的采购邮件与任务栏
+
+- 任务邮件使用 followUps 指定顺序。回执页按顺序查找第一个未领奖的步骤。该步骤为当前目标时可点击“继续任务”，走与主界面相同的任务请求。切换历史邮件只切换阅读内容，整条链已完成时隐藏按钮。
+- Restock 补货步骤因 requiresNpc 暂停时，同一 facilityId 的 WaitForCare 不再把玩家引到仍缺材料的服务点。原采购进度保留，任务导演可调度独立任务或按原条件补巡逻。恢复营业后根据进度继续。
+- 例如 59039 的后续为 59040、59041。夜间接取时显示休息提示，白天先去商店，在交互范围内再次点击任务栏或点场景按钮可购买。下一步引导至医院，autoDeliver 负责交付。验证另一条有 followUps 的任务邮件时，同样核对切换旧信、重新打开、已完成步骤和不可用的联系人。
+- 夜间暂停时，主界面和任务邮件使用设施的 NpcName 与 Home 日历的 dayStartHour 提示恢复时间。无当前目标时点击“详情”可重看提示。巡逻任务保留原操作，利用空闲的进度行显示营业时间。天亮按新快照恢复，不额外保存休息标记。
+
+### TaskAction 表现序列
+
+在 propTask 的 Parameters 中配置动作对象数组。每个对象的 action 决定执行器。同一个数组按顺序执行，异步动作完成后才进入下一项。任务分类、导演派发、完成条件和奖励结算仍由原系统管理。新增内容优先组合已有动作。
+
+| 钩子 | 触发条件 | 支持范围 |
+| --- | --- | --- |
+| onEnter | 前台任务切换，送信任务等待信箱同步 | 场景动作，在交信和常规任务推进前执行 |
+| onNavigate | 任务栏发起移动 | AddBuff，沿用战斗效果表和路程结束清理 |
+| onExecute | activity 进入工作或采集阶段 | 场景动作，播放后开始工作计时 |
+| onComplete | 离开前台且已确认领取 | 场景动作，排在下一任务进入动作前 |
+
+未领取时切走会取消尚未完成的表现，恢复前台时从入口重播。任务进度仍由服务端保存。已投递的信件跳过入场动作。onComplete 是当前 Home 会话的表现，重登不补播。不要在表现中实现扣款、物品发放或完成判定。
+
+| 场景动作 | 参数与约束 |
+| --- | --- |
+| SpawnActor | 显示已加载的访客并放到目标点，不注册战斗单位 |
+| FlyTo | 访客骑乘，参数见下例，等下鞍结束再继续 |
+| MoveTo | 访客按 speed 走向启动时的目标位置，复用网格寻路 |
+| PlayAnimation | 访客 animation 状态，seconds 秒后恢复待机 |
+| PlayBubble | text 为文案或语言键，优先 facilityId 指定的 NPC，其次访客，默认村长 |
+| PlayDialogue | dialogue 为非空的 speaker、text 对象数组，等待玩家关闭 |
+| PlayEffect | prefab 为特效预制路径，seconds 秒后归还对象池 |
+| DeliverItem | 从访客或 facilityId 飞向目标，itemId 需有对应交付图标，仅表现 |
+| Wait | seconds 指定等待时间 |
+
+actor 指向提供模型的访客任务，默认继承 visitorTaskId。target 取 Master、Facility（facilityId）或 Point（x、z），特效还可取 Visitor。每次只展示一名剧情访客。飞行与移动使用的访客模型来自已配置的 RescueHero 或 ReceiveFreeHero。播放动画、特效前核对控制器和资源。气泡和交付可加 seconds 指定下一动作前的等待时间。
+
+示例取自访客 62022。以 stationId 对应设施的朝向向后偏移 behind 出发。seconds 包含接近和降落，盘旋每圈另计 orbitSeconds。orbitCount 为 0 可直降。下鞍后骑手和坐骑分离，returnToStation 为 false 时坐骑离场。坐骑使用现有鞍座和 WingA、WingB 翼根约定，骑手需兼容当前人形骨骼。
+
+```json
+{
+  "visitorTaskId": 59019,
+  "onEnter": [
+    {
+      "action": "FlyTo", "target": "Master", "stationId": 4,
+      "prefab": "Assets/Data/Prefabs/CourierGryphon.prefab",
+      "height": 5.5, "behind": 4, "seconds": 3.8, "approachRatio": 0.68,
+      "orbitCount": 1, "orbitSeconds": 3.2, "orbitRadius": 2.4,
+      "orbitHeight": 3.135, "bankAngle": 20, "landingRadius": 1.65,
+      "dismountDistance": 1.12, "dismountSeconds": 0.48, "jumpHeight": 0.34,
+      "wingRate": 11, "wingAngle": 34, "returnToStation": true, "returnSeconds": 2.8
+    },
+    {"action": "PlayBubble", "text": "村长，我来支援你了！"}
+  ]
+}
+```
+
+采购任务 65110 使用另一组合，先让旅店老板提示，再等待 3 秒出发。信件是否面交仍遵守 deliveryRadius、mailboxOnly 和实际位置。导出后执行 python migration/modules/task-system/verify.py 检查配置。
+
+```json
+{"onEnter":[{"action":"PlayBubble","facilityId":1,"text":"没有食物了！得赶快通知村长。"},{"action":"Wait","seconds":3}]}
+```
+
+### 巡视空档随机委托
+
+- propTaskDirector 用 Errand 标记候选委托。只有任务栏为空或当前步骤的 TaskType 为 Idle 时才评估。同一次检查已经派了正式任务或固定巡防时不再抽取。先应用 Condition、CooldownMinutes（游戏分钟）、DailyLimit，再从合格项中等概率选一条。有其它选择时避开最近一次委托。没有合适目标时保留原有等待提示。
+- 将所有步骤按执行顺序写进 propTask 的 TaskChapter。首步挂导演规则，多步委托用首步 followUps 列出所有后续步骤，每一步 openAfter 都填首步 ID。整条链同一时间只发一次。主线及紧急提醒优先，未完成的委托保留进度，下一次空档恢复。重复发单会重置这条链及其旧信件。不要复用主线的任务 ID 或信件 ID。
+- 示例见第 5 组。65301 采宁神花，65302 实砍两份木材，65303 和 65304 分别守水井与旅店，65310 至 65312 为医师采药制药，65320 至 65322 为旅店买鱼并交付。森林剩余可采量不足时不派砍树，厨房正在生产时不派同类备货。首日固定战斗 59050、16 点备柴与夜间值班规则保留。
+
+## 任务分类、打断与恢复
+
+propTask 的 K 列 TaskType 必填，区分 Main 主线、Branch 支线、Daily 日常、Commission 委托、Emergency 紧急和 Idle 空闲。Condition 决定执行行为，propTaskDirector 的 Mode 决定派发方式。优先级由 Priority 和 Interrupt 控制，单独改成 Emergency 不会强制抢占。相同优先级按章节顺序选择。
+
+巡视村庄 59025 保留 WaitForPeriod，接待顾客 65200 保留 ServeCustomers。两者都归 Idle。只有前台为空或分类为 Idle 时，导演表达式 idle 才成立。Parameters 内不再配置 idle。Errand 及其后续步骤仅在空档接管任务栏，紧急任务和主线结束后重新选出可继续的步骤。
+
+TaskEntity.GetStatus 对未开放步骤返回 Locked，对可调度但未选中的步骤返回 Available。前台按目标进度显示 Active 或 Ready，领取后为 Claimed。NPC 休息或已执行的步骤被打断时显示 Suspended。恢复时重新计算前台，保留任务进度、交付材料和领取记录，不恢复之前的自动寻路。存档版本 34 的 task_run 只补充被打断和失败的记录，新一轮派发时清理旧记录。
+
+单步骤 Errand 可以在 Parameters 配置 failCondition，使用导演条件表达式。例如限时采集可用 hour >= 16 并在派发条件中限定 hour < 16。条件为真时不会新发该委托，已发且未达标的任务进入 Failed，不能领奖。条件解除后需重新满足冷却和次数限制才能重发。默认不配置失败条件，不让现有任务因时间到或战斗打断而失败。

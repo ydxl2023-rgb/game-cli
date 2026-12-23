@@ -199,6 +199,44 @@ public abstract partial class PartyVirtualWorld
         }
     }
 
+    /// <summary>Prefer an attacker not already targeting the chief, then the nearest enemy.</summary>
+    private SkillCastResult ChallengeAttacker()
+    {
+        if (!actor.TryGetSkill(tauntId, out var owned) || owned is not ActorSkill skill || !skill.isEnabled)
+            return SkillCastResult.NotLearned;
+
+        if (skill.remainingCooldown > f64.Zero)
+            return SkillCastResult.CoolingDown;
+
+        if (playerWeapon != SkillCastCondition.SwordShield || Stat(actor, UnitProperty.Hp) <= f64.Zero
+            || effects.HasStatus(actor, stunStatus) || castingItem != 0)
+            return SkillCastResult.Unavailable;
+
+        IActor target = null;
+        bool protecting = false;
+        var best = f64.Zero;
+        foreach (var enemy in actor.enemies)
+        {
+            if (!monsters.ContainsKey(enemy.actorId) || !CanEngage(actor, enemy) || Stat(enemy, UnitProperty.Hp) <= f64.Zero)
+                continue;
+
+            var distance = F64Vector3D.Distance(position, GetActorPosition(enemy.actorId));
+            bool assist = monsterTargets.TryGetValue(enemy.actorId, out var victim) && victim != actor;
+            if (distance > skill.maxDistance || protecting && !assist
+                || target != null && assist == protecting && distance >= best)
+                continue;
+
+            target = enemy;
+            protecting = assist;
+            best = distance;
+        }
+
+        if (target == null)
+            return SkillCastResult.NoTarget;
+
+        return Challenge(actor, target) ? SkillCastResult.Accepted : SkillCastResult.Unavailable;
+    }
+
     /// <summary>Taunt a single invader and retain a threat lead after forced targeting expires.</summary>
     /// <param name="guard">Responding warrior.</param>
     /// <param name="enemy">Attacker threatening a party member.</param>
@@ -206,7 +244,7 @@ public abstract partial class PartyVirtualWorld
     private bool Challenge(IActor guard, IActor enemy)
     {
         if (!guard.attackWindowOpen || !guard.TryGetSkill(tauntId, out var owned) || !(owned is ActorSkill skill)
-            || !skill.isEnabled || !skill.autoCast || skill.remainingCooldown > f64.Zero
+            || !skill.isEnabled || guard != actor && !skill.autoCast || skill.remainingCooldown > f64.Zero
             || effects.HasStatus(guard, silenceStatus) || !monsters.ContainsKey(enemy.actorId)
             || !navigation.TryGetAgentState(guard.actorId, out var guardState)
             || !navigation.TryGetAgentState(enemy.actorId, out var enemyState)

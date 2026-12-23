@@ -83,7 +83,7 @@ public sealed partial class HomeWorld
     /// <param name="condition">Active condition.</param>
     private void RefreshStory(MasterEntity master, int taskId, string condition)
     {
-        if (storyId == taskId && taskId != 0)
+        if (storyId == taskId && (taskId != 0 || actions.Count > 0))
             return;
 
         bool paid = care != null && Config.Excel.taskConfig[storyId].Condition == "TreatGuest"
@@ -92,13 +92,17 @@ public sealed partial class HomeWorld
         if (paid)
             presentation.Discharge(care.facilityId, Config.Excel.taskConfig[storyId].Rewards);
 
+        if (guideRequested)
+            StopMove();
+
+        BeginActions(master);
         storyId = taskId;
         CancelTaskRoute();
         bool wasArmed = objective?.counterWeapon != null;
         objective = taskId == 0 ? null : activity ?? TaskParameters.Read(taskId);
 
         // Evaluate patrol rules on entry instead of waiting for the next clock hour.
-        if (objective?.idle == true)
+        if (objective == null || objective.type == TaskType.Idle)
             checkpointHour = -1;
 
         if (wasArmed && objective?.counterWeapon == null)
@@ -122,12 +126,19 @@ public sealed partial class HomeWorld
         care = condition == "AdmitGuest" ? TaskParameters.Read(objective.careTaskId)
             : condition == "TreatGuest" ? objective : null;
         if (condition == "CollectMail" && objective.deliveryRadius > 0f)
-            courier = new NpcCourier(objective);
+            pendingLetter = objective;
+        else if (objective?.onEnter != null)
+            EnqueueActions(objective, objective.onEnter);
+
         carePhase = CarePhase.AwaitingClinic;
         routeRetry = f64.Zero;
         if (objective?.visitorTaskId > 0)
         {
-            presentation.ShowVisitor(objective.visitorTaskId);
+            if (objective.onEnter?.Any(step => step.action is "FlyTo" or "SpawnActor") != true)
+                presentation.ShowVisitor(objective.visitorTaskId);
+            else
+                presentation.ShowRescue(0, false, false);
+
             if (condition == "ReceiveFreeHero")
                 rescuePoint = objective;
 
@@ -179,6 +190,15 @@ public sealed partial class HomeWorld
     /// <param name="steps">Number of completed game steps.</param>
     private void AdvanceStory(int steps)
     {
+        var elapsed = setting.deltaTime * f64.FromInt(steps);
+        AdvanceCustomer(elapsed);
+        AdvanceShops(elapsed);
+        if (courier != null && courier.Advance(this, elapsed))
+            courier = null;
+
+        if (!AdvanceActions(elapsed))
+            return;
+
         if (defense != null && !presentation.payingClinic && !presentation.trading)
         {
             if (logic.defenseTaskId != storyId)
@@ -236,12 +256,6 @@ public sealed partial class HomeWorld
                 conversation = null;
             }
         }
-
-        var elapsed = setting.deltaTime * f64.FromInt(steps);
-        AdvanceCustomer(elapsed);
-        AdvanceShops(elapsed);
-        if (courier != null && courier.Advance(this, elapsed))
-            courier = null;
 
         if (care == null || carePhase == CarePhase.CheckingOut || courier != null)
             return;
