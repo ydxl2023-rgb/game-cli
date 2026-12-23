@@ -308,11 +308,16 @@ namespace Oathx.Core
         /// </summary>
         private void InitAppTracking()
         {
+            var tracking = XAppTracking.GetSingleton();
+            tracking.Configure(conf);
+            if (conf.disableTracking)
+                return;
+
             var api = new InternalTrackingAPI(conf);
-            XAppTracking.GetSingleton().RegisterAPI(api);
+            tracking.RegisterAPI(api);
 
             // track init tracking succeed event
-            XAppTracking.GetSingleton().Login((succeed, message) => {});
+            tracking.Login((succeed, message) => {});
         }
 
         /// <summary>

@@ -97,6 +97,10 @@ namespace Oathx.Core
         [SerializeField]
         public string appId;
 
+        /// <summary>Skip analytics initialization and reporting for this application session.</summary>
+        [SerializeField]
+        public bool disableTracking;
+
         /// <summary>
         /// The URL of the XApp server.
         /// example: http://localhost:8000

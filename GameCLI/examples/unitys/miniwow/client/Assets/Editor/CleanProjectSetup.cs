@@ -77,7 +77,10 @@ public static class CleanProjectSetup
         var config = AssetDatabase.LoadAssetAtPath<XAppConfigure>("Assets/Resources/XAppConfigure.asset");
         bool create = !config;
         if (create)
+        {
             config = ScriptableObject.CreateInstance<XAppConfigure>();
+            config.disableTracking = true;
+        }
 
         config.runtime = AppRuntime.Mono;
         config.bundleSource = AppBundleSource.Local;

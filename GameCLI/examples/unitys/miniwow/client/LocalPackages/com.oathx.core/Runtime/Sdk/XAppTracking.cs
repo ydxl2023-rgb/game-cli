@@ -255,6 +255,9 @@ namespace Oathx.Core.Sdk
         /// <returns></returns>
         public bool Login(Action<bool, string> complete)
         {
+            if (conf.disableTracking)
+                return false;
+
             if (string.IsNullOrEmpty(conf.appId))
                 return false;
 
@@ -321,6 +324,9 @@ namespace Oathx.Core.Sdk
         /// <returns></returns>
         public bool Track(string eventName, Dictionary<string, object> properties = null, Action<bool> complete = null)
         {
+            if (conf.disableTracking)
+                return false;
+
             if (string.IsNullOrEmpty(eventName))
                 return false;
 
@@ -338,6 +344,9 @@ namespace Oathx.Core.Sdk
         /// <returns></returns>
         public bool Track(Enum eventType, Dictionary<string, object> properties = null, Action<bool> complete = null)
         {
+            if (conf.disableTracking)
+                return false;
+
             return Track(eventType.ToString(), properties, complete);
         }
 
@@ -423,7 +432,7 @@ namespace Oathx.Core.Sdk
         public bool PlayAD(string type, string action, string adUnitId,
             string errorCode, string errorMessage, Action<bool, string> complete) 
         {
-            if (string.IsNullOrEmpty(type) ||
+            if (conf.disableTracking || string.IsNullOrEmpty(type) ||
                 string.IsNullOrEmpty(action) || string.IsNullOrEmpty(adUnitId))
             {
                 return false;
@@ -568,6 +577,16 @@ namespace Oathx.Core.Sdk
         /// </summary>
         private List<ITrackingAPI> apis = new List<ITrackingAPI>();
 
+        private bool disabled;
+
+        /// <summary>Apply the startup policy before registering any tracking adapters.</summary>
+        internal void Configure(XAppConfigure config)
+        {
+            disabled = config.disableTracking;
+            if (disabled)
+                ClearAPI();
+        }
+
         /// <summary>
         /// register tracking api, you can register multiple tracking api, 
         /// and the tracking data will be sent to all registered tracking api
@@ -575,7 +594,7 @@ namespace Oathx.Core.Sdk
         /// <param name="trackingAPI"></param>
         public void RegisterAPI(ITrackingAPI trackingAPI)
         {
-            if (!apis.Contains(trackingAPI))
+            if (!disabled && !apis.Contains(trackingAPI))
                 apis.Add(trackingAPI);
         }
 
@@ -603,6 +622,12 @@ namespace Oathx.Core.Sdk
         /// </summary>
         public void Login(Action<bool, string> complete)
         {
+            if (disabled)
+            {
+                complete?.Invoke(false, "Tracking disabled");
+                return;
+            }
+
             foreach (var api in apis)
             {
                 api.Login(complete);
@@ -618,6 +643,12 @@ namespace Oathx.Core.Sdk
         /// <param name="complete"></param>
         public void Track(string eventName, Dictionary<string, object> properties = null, Action<bool> complete = null)
         {
+            if (disabled)
+            {
+                complete?.Invoke(false);
+                return;
+            }
+
             foreach (var api in apis)
             {
                 api.Track(eventName, properties, complete);
@@ -633,6 +664,12 @@ namespace Oathx.Core.Sdk
         /// <param name="complete"></param>
         public void Track(Enum eventName, Dictionary<string, object> properties = null, Action<bool> complete = null)
         {
+            if (disabled)
+            {
+                complete?.Invoke(false);
+                return;
+            }
+
             Track(eventName.ToString(), properties, complete);
         }
 
@@ -649,6 +686,12 @@ namespace Oathx.Core.Sdk
         public void PlayAD(string type, string action, string adUnitId,
             string errorCode, string errorMessage, Action<bool, string> complete)
         {
+            if (disabled)
+            {
+                complete?.Invoke(false, "Tracking disabled");
+                return;
+            }
+
             foreach(var api in apis)
             {
                 api.PlayAD(type, action, adUnitId, errorCode, errorMessage, complete);
@@ -667,6 +710,12 @@ namespace Oathx.Core.Sdk
         public void PlayAD(ADType type, ADActionType action, string adUnitId,
             string errorCode="", string errorMessage="", Action<bool, string> complete=null)
         {
+            if (disabled)
+            {
+                complete?.Invoke(false, "Tracking disabled");
+                return;
+            }
+
             PlayAD(type.ToString(), action.ToString(), adUnitId, errorCode, errorMessage, complete);
         }
     }
