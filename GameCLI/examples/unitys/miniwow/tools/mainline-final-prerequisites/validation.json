@@ -1,0 +1,311 @@
+{
+  "tickets": [
+    {
+      "number": 34,
+      "id": "MW-034",
+      "title": "接入裁缝与首饰及装备部位扩展",
+      "before": "blocked",
+      "status": "done",
+      "category": "A/F",
+      "work": "复核三店、三槽和交易防重",
+      "reuse": "077/051、Closure03、Q13/Q20、screen-ring",
+      "test": "196 配方、616 成本、54 等级核表，复算历史交易",
+      "gap": "无，沿用批准气泡差异",
+      "effect": "装备前置可用"
+    },
+    {
+      "number": 36,
+      "id": "MW-036",
+      "title": "接入礼包查看入口与真实页面",
+      "before": "blocked",
+      "status": "done",
+      "category": "A/F",
+      "work": "区分自动呈现、手动确认和测试福利",
+      "reuse": "61201、first-history、quality-01-14",
+      "test": "7 日展示核表，R1sign 手动打开、长屏关闭，无领取",
+      "gap": "无，未测试支付或点击测试领取",
+      "effect": "查看契约可用"
+    },
+    {
+      "number": 37,
+      "id": "MW-037",
+      "title": "接入每日任务页面与入口",
+      "before": "blocked",
+      "status": "blocked",
+      "category": "C/D/G",
+      "work": "接入六种事件，修复招募行 ID 和前往限制，补秘境引导",
+      "reuse": "61431、Q18、每日旧档及拒绝证据",
+      "test": "实领 30/60/90 分箱，助威、抢夺、集结、塔、参战、招募、采集和扫荡有真实收据",
+      "gap": "藏品抽取和原 TurfWar 引导未完成",
+      "effect": "61431 可用，整单仍为直接依赖"
+    },
+    {
+      "number": 39,
+      "id": "MW-039",
+      "title": "接入七日签到与周期奖励",
+      "before": "blocked",
+      "status": "done",
+      "category": "A/B",
+      "work": "核实跨日累计与补领、英雄首次和重复两条分支",
+      "reuse": "61421、首日领取与旧收据",
+      "test": "7 项核表、周期 30 例；实领 145 和重复转片 10，重启保留",
+      "gap": "无，未逐日等待七天",
+      "effect": "签到前置可用"
+    },
+    {
+      "number": 40,
+      "id": "MW-040",
+      "title": "接入成长试炼与进度奖励",
+      "before": "blocked",
+      "status": "blocked",
+      "category": "C/D/G",
+      "work": "接入三种计数与五类状态，补工人、圣印和英雄引导",
+      "reuse": "61423、历史开放、领奖和封存",
+      "test": "85 行、15 组、5 阶段，周期 23 例；90002、90006、301 实领",
+      "gap": "藏品等级和品质 9 行、原 TurfWar 导航待接",
+      "effect": "61423 可用，整单仍为直接依赖"
+    },
+    {
+      "number": 42,
+      "id": "MW-042",
+      "title": "接入竞技场挑战与累计次数",
+      "before": "blocked",
+      "status": "blocked",
+      "category": "B/D/F/H",
+      "work": "结算增加每日与试炼观察，核独立参战接口",
+      "reuse": "D-PRE、JointArena-R2-guide、三进程恢复",
+      "test": "实跨日、第 8 场扣票 1、两个活动各计一次，隔离周界防重",
+      "gap": "真实跨周缺证，64226 待 053 实发",
+      "effect": "接口就绪，阻断 053 及 057"
+    },
+    {
+      "number": 46,
+      "id": "MW-046",
+      "title": "扩展区域品质副本并接入搜索",
+      "before": "blocked",
+      "status": "done",
+      "category": "A/B",
+      "work": "复核区域品质过滤、付费搜索和失败防重",
+      "reuse": "072、62102/62107/62302、R6/R9、历史取消",
+      "test": "重放重复及零券拒绝，区域 6 实战 206001 回城",
+      "gap": "无，R6 冻片不作动态通过依据",
+      "effect": "搜索与结算可用"
+    },
+    {
+      "number": 71,
+      "id": "MW-071",
+      "title": "英雄资源铺量：57人模型、动画及技能表现接入",
+      "before": "blocked",
+      "status": "done",
+      "category": "A/F",
+      "work": "核 57 人、44 房间、4620 播放绑定与批准的 158 动画",
+      "reuse": "070、HeroBatch2Arena/3、158 采样",
+      "test": "主城 129 点击语音，隔离死亡、逃跑及 Close 停音",
+      "gap": "资源无缺件，未产生真实逃跑事件或逐人听验",
+      "effect": "既有资源可用，新增逃跑机制归 070"
+    },
+    {
+      "number": 73,
+      "id": "MW-073",
+      "title": "随机副本资源铺量：地图、怪物和同类型技能表现",
+      "before": "blocked",
+      "status": "done",
+      "category": "A/B",
+      "work": "重算 223 事件、23 场景、446 组及 1561 怪物身份",
+      "reuse": "073 R3、206003、固定副本共享表现",
+      "test": "资源哈希、材质和引用，206001 扣费、战果及返还",
+      "gap": "无，206005 未自然抽中，仅按共享机制覆盖",
+      "effect": "随机副本资源可用"
+    }
+  ],
+  "checks": {
+    "export": 143,
+    "chapters": 113,
+    "positions": 747,
+    "code": "passed",
+    "architecture": "incomplete",
+    "conditionalFiles": 9,
+    "profiles": 3,
+    "console": 0,
+    "clips": 10,
+    "checkpoints": 59,
+    "sessions": 8,
+    "daily": {
+      "day": 20805,
+      "poolId": 2,
+      "progress": {
+        "80001": 1,
+        "80004": 1,
+        "80003": 1,
+        "80007": 1,
+        "80005": 1,
+        "80009": 1,
+        "80002": 1,
+        "80011": 1,
+        "80008": 1
+      },
+      "tasks": [
+        80001,
+        80003,
+        80004,
+        80005,
+        80007,
+        80009,
+        80002,
+        80008,
+        80011
+      ],
+      "stages": [
+        1,
+        2,
+        3
+      ]
+    },
+    "trial": {
+      "Login": 4,
+      "TotalHeroRecruitmentCount": 11,
+      "AssembleRandomBossTimes": 5,
+      "HeroBreakthrougCount": 68,
+      "PVPTimes": 1,
+      "ManorGatherResourceTimes": 1,
+      "ManorPlunderResourceTimes": 1
+    }
+  },
+  "candidates": {
+    "R1.json": "e89fc756df0fa792e886d97b1ae326c63a014d8ffec9324aaa1e45dfa1a5220e",
+    "R2.json": "20793c6c610b13582b3c0dc7640a5896818bf833dca26e956d904e961ee2a7e5",
+    "R3.json": "8c194cd7c4519db0618473a0ca0fe7b9a8c1856613ec945b93bd4f35bc2516cd"
+  },
+  "systems": {
+    "shops": 3,
+    "buildingLevels": 54,
+    "recipes": 196,
+    "costs": 616,
+    "firstRechargeDays": 7,
+    "signDays": 7,
+    "rewardDisplays": 22,
+    "trialTasks": 85,
+    "groups": 15,
+    "stages": 5,
+    "guides": 87,
+    "trialConditions": {
+      "Login": 5,
+      "ClearDesignatedDungeonChapter": 12,
+      "ManorGatherResourceTimes": 8,
+      "AllStatueLevelTo": 6,
+      "ManorReachLevel": 4,
+      "PVPTimes": 5,
+      "HaveRelicLevelNumber": 5,
+      "HaveRelicQualityNumber": 4,
+      "HaveStatueNumber": 5,
+      "ManorPlunderResourceTimes": 4,
+      "TotalHeroRecruitmentCount": 5,
+      "HeroBreakthrougCount": 5,
+      "HeroEquipmentLevel": 6,
+      "AssembleRandomBossTimes": 5,
+      "AnyWorkerReachLevel": 6
+    },
+    "configuredScore": {
+      "Login": 10,
+      "ClearDesignatedDungeonChapter": 12,
+      "ManorGatherResourceTimes": 16,
+      "AllStatueLevelTo": 12,
+      "ManorReachLevel": 8,
+      "PVPTimes": 10,
+      "HaveRelicLevelNumber": 10,
+      "HaveRelicQualityNumber": 8,
+      "HaveStatueNumber": 10,
+      "ManorPlunderResourceTimes": 8,
+      "TotalHeroRecruitmentCount": 10,
+      "HeroBreakthrougCount": 10,
+      "HeroEquipmentLevel": 12,
+      "AssembleRandomBossTimes": 10,
+      "AnyWorkerReachLevel": 12
+    },
+    "scoreWithoutRelics": 140,
+    "hashes": 1052
+  },
+  "resources": {
+    "heroes": {
+      "mining": 0,
+      "skills": 0,
+      "voices": 0,
+      "verify": 0,
+      "approvedOriginalGap": 1
+    },
+    "dungeons": {
+      "resource": 0,
+      "audit": 0,
+      "reactions": 0
+    },
+    "arena": {
+      "arena": 0,
+      "rows": {
+        "ArenaSetting": 1,
+        "ArenaRobot": 1053,
+        "ArenaRobotHero": 1914,
+        "ArenaAttribute": 22,
+        "ArenaHistoryReward": 500,
+        "ArenaRankReward": 20,
+        "ArenaShop": 4,
+        "ArenaItem": 9
+      }
+    },
+    "evidence": {
+      "wins": {
+        "202004": "998ef35e946940bb8330e3f50acd60a8",
+        "202003": "720b352ff9b64e70b03d40c304d70ca2",
+        "206003": "d0ad770afd2a4bb2899dfd6e86ec1ea5"
+      },
+      "day": {
+        "rank": 209,
+        "before": 739965,
+        "after": 739966,
+        "receipt": 401009,
+        "tickets": [
+          3,
+          10
+        ],
+        "tokens": [
+          130,
+          430
+        ]
+      },
+      "archivedReactionRooms": 41,
+      "projectiles": 40,
+      "samePresentation": [
+        206003,
+        206005
+      ],
+      "latePairs": 93,
+      "sharedWithFixed": 93
+    }
+  },
+  "dungeons": {
+    "events": 223,
+    "areas": 20,
+    "qualities": 5,
+    "battles": 223,
+    "scenes": 23,
+    "groups": 446,
+    "monsters": 1561,
+    "models": 126,
+    "skeletons": 126,
+    "monsterShows": 93,
+    "attackPlays": 126,
+    "skills": 0,
+    "projectiles": 40,
+    "effectAssets": 31,
+    "monsterSoundKeys": 8,
+    "enabled": 223,
+    "area20Enabled": 14,
+    "sceneBindings": 23,
+    "previews": 223,
+    "positiveHeights": 1561,
+    "boundModels": 1561,
+    "boundEffectUses": 1561,
+    "gapCounts": {
+      "none": 223
+    }
+  }
+}

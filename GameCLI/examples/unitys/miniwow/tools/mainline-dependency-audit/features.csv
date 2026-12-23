@@ -1,0 +1,286 @@
+﻿feature,name,action,role,audit,currentJobs,historicalStatus,method,source,local,target,report,acceptance
+S01-01,旅店,食物生产,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-064 done,完整实现,ConsumableProxy.CraftConsumable,Zombie/ConsumableProxy.cs:184,OnCraft,Systems/Inn/InnSystem.cs:278|Systems/Inn/InnSystem.cs:30,tools/inn-system/DELIVERY.md|tools/inn-system/MECHANISMS.md,历史系统级通过
+S01-02,旅店,自动生产,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-064 done,完整实现,ConsumableProxy.RequestSetAutoCraft,Zombie/ConsumableProxy.cs:300,SetInnAutomatic,Systems/Inn/InnSystem.cs:302|Systems/Home/HomeVillageEntity.Inn.cs:86,tools/inn-system/DELIVERY.md|tools/inn-system/MECHANISMS.md,历史系统级通过
+S01-03,旅店,逐人用餐恢复,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-064 done,完整实现,ConsumableProxy.StartUseConsumable,Zombie/ConsumableProxy.cs:199,AdvanceInn,Systems/Inn/InnSystem.cs:460|Systems/Home/HomeVillageEntity.Inn.cs:51,tools/inn-system/DELIVERY.md|tools/inn-system/MECHANISMS.md,历史系统级通过
+S01-04,旅店,收入领取,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-064 done,完整实现,BuildingProxy.RequestReceiveBuildingGold,Zombie/BuildingProxy.cs:292,ReceiveInnIncome,Systems/Inn/InnSystem.cs:357|Systems/Home/HomeVillageEntity.Inn.cs:122,tools/inn-system/DELIVERY.md|tools/inn-system/MECHANISMS.md,历史系统级通过
+S02-01,医院,制药,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-065 done,完整实现,ConsumableProxy.CraftConsumable,Zombie/ConsumableProxy.cs:184,ExecuteHospital,Systems/Hospital/HospitalSystem.cs:486|Systems/Home/HomeVillageEntity.Hospital.cs:158,tools/hospital-system/DELIVERY.md|tools/hospital-system/MECHANISMS.md,历史系统级通过
+S02-02,医院,自动生产,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-065 done,完整实现,ConsumableProxy.RequestSetAutoCraft,Zombie/ConsumableProxy.cs:300,SetHospitalAutomatic,Systems/Hospital/HospitalSystem.cs:85|Systems/Home/HomeVillageEntity.Hospital.cs:90,tools/hospital-system/DELIVERY.md|tools/hospital-system/MECHANISMS.md,历史系统级通过
+S02-03,医院,逐人治疗,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-065 done,完整实现,ConsumableProxy.StartUseConsumable,Zombie/ConsumableProxy.cs:199,AdvanceHospital,Systems/Hospital/HospitalSystem.cs:374|Systems/Home/HomeVillageEntity.Hospital.cs:54,tools/hospital-system/DELIVERY.md|tools/hospital-system/MECHANISMS.md,历史系统级通过
+S02-04,医院,收款,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-065 done,完整实现,BuildingProxy.RequestReceiveBuildingGold,Zombie/BuildingProxy.cs:292,OnHospitalClaim,Systems/Hospital/HospitalSystem.cs:595|Systems/Hospital/HospitalSystem.cs:31,tools/hospital-system/DELIVERY.md|tools/hospital-system/MECHANISMS.md,历史系统级通过
+S03-01,探索,派遣与归来,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-032 done|MW-041 done|MW-066 done,完整实现,LevelProxy.RequestHeroArrive,Zombie/LevelProxy.cs:336,AdvanceDispatches,Systems/Explore/ExploreEntity.Dispatch.cs:66|Systems/Home/HomeVillageEntity.cs:666|Systems/Home/HomeVillageEntity.cs:673,tools/explore-system/DELIVERY.md|tools/explore-system/MECHANISMS.md,历史系统级通过
+S03-02,探索,区域切换,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-032 done|MW-041 done|MW-066 done,完整实现,LevelProxy.RequestAdventureSelectArea,Zombie/LevelProxy.cs:499,SelectExploreArea,Systems/Explore/ExploreSystem.Area.cs:40|Systems/Explore/ExploreSystem.Area.cs:122|Systems/Home/HomeVillageEntity.ExploreArea.cs:58,tools/explore-system/DELIVERY.md|tools/explore-system/MECHANISMS.md,历史系统级通过
+S03-03,探索,探索升级,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-032 done|MW-041 done|MW-066 done,完整实现,LevelProxy.RequestAdventureRandomEventLevelUp,Zombie/LevelProxy.cs:537,UpgradeExploreLevel,Systems/Explore/ExploreSystem.Level.cs:44|Systems/Home/HomeVillageEntity.ExploreGrowth.cs:41,tools/explore-system/DELIVERY.md|tools/explore-system/MECHANISMS.md,历史系统级通过
+S03-04,探索,号角购买,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-032 done|MW-041 done|MW-066 done,完整实现,LevelProxy.RequestAdventureRandomEventStaminaBuy,Zombie/LevelProxy.cs:559,BuyExploreHorn,Systems/Explore/ExploreSystem.Horn.cs:42|Systems/Home/HomeVillageEntity.ExploreGrowth.cs:26,tools/explore-system/DELIVERY.md|tools/explore-system/MECHANISMS.md,历史系统级通过
+S03-05,探索,首领清单与遭遇,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-032 done|MW-041 done|MW-066 done,部分实现,LevelProxy.RequestAdventureBossList,Zombie/LevelProxy.cs:527,showBossList,Systems/Battle/BattleSystem.cs:15|Systems/Battle/BattleSystem.cs:276|Systems/Battle/BattleSystem.cs:736,tools/explore-system/acceptance/FUNCTIONAL-SIGNOFF-CANDIDATE18-R.md,待分支联验
+S03-06,探索,探索背包,直接条件,旧盘点待核，未找到独立主线条件,MW-032 done|MW-041 done|MW-066 done,待核,LevelProxy.CopyExploreBag,Zombie/LevelProxy.cs:321,,,,未验
+S04-01,村庄建筑,修复与建造,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-033 done|MW-058 done|MW-067 done,完整实现,BuildingProxy.ConstructBuilding,Zombie/BuildingProxy.cs:229,OnRepairCommitted,Systems/Building/BuildingSystem.Repair.cs:267,tools/building-system/DELIVERY.md,历史系统级通过
+S04-02,村庄建筑,建筑升级,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-033 done|MW-058 done|MW-067 done,完整实现,BuildingProxy.UpgradeBuilding,Zombie/BuildingProxy.cs:208,OnBuildingUpgraded,Systems/Building/BuildingSystem.cs:230|Systems/Building/BuildingSystem.cs:37,tools/building-system/DELIVERY.md,历史系统级通过
+S04-03,村庄建筑,村庄升级,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-033 done|MW-058 done|MW-067 done,完整实现,PlayerProxy.RequestGuildLevelUpgrade,Zombie/PlayerProxy.cs:381,OnSettlementUpgrade,Systems/Home/HomeSystem.Settlement.cs:119,tools/building-system/DELIVERY.md,历史系统级通过
+S04-04,村庄建筑,钻石加速,直接条件,旧盘点待核，未找到独立主线条件,MW-033 done|MW-058 done|MW-067 done,待核,BuildingProxy.BuildingAddSpeedByDiamond,Zombie/BuildingProxy.cs:250,,,,未验
+S04-05,村庄建筑,撤销升级,直接条件,旧盘点待核，未找到独立主线条件,MW-033 done|MW-058 done|MW-067 done,待核,BuildingProxy.CancelUpgradeOrConstruct,Zombie/BuildingProxy.cs:264,,,,未验
+S05-01,战斗集结,集结与部署,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-068 done,完整实现,HeroProxy.GroupMatchRequest,Zombie/HeroProxy.cs:443,ExecuteDeployment,Systems/Battle/BattleEntryEntity.cs:113|Systems/Home/HomeVillageEntity.cs:584|Systems/Home/HomeVillageEntity.cs:587,tools/battle-system/DELIVERY.md,历史系统级通过
+S05-02,战斗集结,快速部署,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-068 done,完整实现,HeroProxy.RequestFastDeployHero,Zombie/HeroProxy.cs:951,FastDeploy,Systems/Battle/BattleDeploymentEntity.cs:226,tools/battle-system/DELIVERY.md,历史系统级通过
+S05-03,战斗集结,主关卡战斗,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-068 done,部分实现,DungeonProxy.EnterGroupBattle,Zombie/DungeonProxy.cs:158,OnStage,Systems/Battle/BattleSystem.cs:358|Systems/Battle/BattleSystem.cs:41|Systems/Battle/BattleSystem.cs:277,tools/battle-system/acceptance/whole-r03/DELIVERY.md,待分支联验
+S05-04,战斗集结,结算统计,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-068 done,部分实现,DungeonProxy.FinishGroupBattle,Zombie/DungeonProxy.cs:218,OnStage,Systems/Battle/BattleSystem.cs:358|Systems/Battle/BattleSystem.cs:41|Systems/Battle/BattleSystem.cs:277,tools/battle-system/acceptance/whole-r03/DELIVERY.md,待分支联验
+S05-05,战斗集结,战斗倍率,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-068 done,部分实现,DungeonProxy.SetGroupBattleTimeScale,Zombie/DungeonProxy.cs:124,UIFight,Systems/Battle/FightRuntime.cs:30|Systems/Battle/FightRuntime.cs:80|Systems/Battle/FightRuntime.cs:179|Systems/Battle/FightRuntime.cs:387,tools/battle-system/acceptance/whole-r03/DELIVERY.md,待分支联验
+S06-01,英雄与招募,重复招募,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-035 done|MW-059 done|MW-069 done|MW-070 done|MW-071 done,部分实现,HeroProxy.RequestCallHero,Zombie/HeroProxy.cs:1058,ExecuteRecruitCall,Systems/Recruit/RecruitSystem.cs:679|Systems/Home/HomeVillageEntity.cs:1107|Systems/Home/HomeVillageEntity.cs:1118|Systems/Home/HomeVillageEntity.Recruit.cs:70,tools/hero-system/DELIVERY.md|tools/hero-system/completion/acceptance/REVIEW-TOTAL06.md|tools/development-tasks/HERO-RESOURCE-ROLLOUT-PLAN.md,待分支联验
+S06-02,英雄与招募,招募池刷新,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-035 done|MW-059 done|MW-069 done|MW-070 done|MW-071 done,完整实现,HeroProxy.RequestHeroCallRefresh,Zombie/HeroProxy.cs:1099,RefreshRecruitPool,Systems/Recruit/RecruitSystem.cs:760|Systems/Home/HomeVillageEntity.Recruit.cs:30,tools/hero-system/DELIVERY.md|tools/hero-system/ROUNDS.md|tools/hero-system/MECHANISMS.md,历史系统级通过
+S06-03,英雄与招募,碎片合成,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-035 done|MW-059 done|MW-069 done|MW-070 done|MW-071 done,完整实现,HeroProxy.Compose,Zombie/HeroProxy.cs:731,ComposeHero,Systems/Home/HomeVillageEntity.Hero.cs:11,tools/hero-system/DELIVERY.md|tools/hero-system/ROUNDS.md|tools/hero-system/MECHANISMS.md,历史系统级通过
+S06-04,英雄与招募,升星与属性,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-035 done|MW-059 done|MW-069 done|MW-070 done|MW-071 done,完整实现,HeroProxy.UpStar,Zombie/HeroProxy.cs:784,UpgradeHero,Systems/Home/HomeVillageEntity.Hero.cs:21,tools/hero-system/DELIVERY.md|tools/hero-system/ROUNDS.md|tools/hero-system/MECHANISMS.md,历史系统级通过
+S06-05,英雄与招募,技能与解锁,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-035 done|MW-059 done|MW-069 done|MW-070 done|MW-071 done,部分实现,HeroProxy.GetSkillUnlockStar,Zombie/HeroProxy.cs:425,OnHeroSkill,Systems/Home/HomeSystem.Hero.cs:69,tools/hero-system/DELIVERY.md|tools/hero-system/completion/acceptance/REVIEW-TOTAL06.md|tools/development-tasks/HERO-RESOURCE-ROLLOUT-PLAN.md,待分支联验
+S06-06,英雄与招募,额外卡池抽取,直接条件,旧盘点待核，未找到独立主线条件,MW-035 done|MW-059 done|MW-069 done|MW-070 done|MW-071 done,待核,HeroProxy.DrawHero,Zombie/HeroProxy.cs:877,,,,未验
+S06-07,英雄与招募,抽卡积分,直接条件,旧盘点待核，未找到独立主线条件,MW-035 done|MW-059 done|MW-069 done|MW-070 done|MW-071 done,待核,HeroProxy.ReceiveDrawPointReward,Zombie/HeroProxy.cs:893,,,,未验
+S06-08,英雄与招募,心情同步,直接条件,旧盘点待核，未找到独立主线条件,MW-035 done|MW-059 done|MW-069 done|MW-070 done|MW-071 done,待核,HeroProxy.UploadHeroMood,Zombie/HeroProxy.cs:676,,,,未验
+S07-01,随机副本与税金,搜索刷新,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-046 done|MW-072 done|MW-073 done,部分实现,LevelProxy.RequestAdventureRandomEventRefresh,Zombie/LevelProxy.cs:601,SearchRandomEvents,Systems/Home/HomeVillageEntity.Search.cs:44,tools/random-dungeon-system/DELIVERY.md|tools/development-tasks/RANDOM-DUNGEON-RESOURCE-ROLLOUT-PLAN.md|tools/mainline-chapters-15-26/DUNGEON.md,待分支联验
+S07-02,随机副本与税金,事件领奖,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-046 done|MW-072 done|MW-073 done,部分实现,LevelProxy.RequestAdventureRandomEventReceive,Zombie/LevelProxy.cs:478,ClaimRandomEvent,Systems/Home/HomeVillageEntity.Dungeon.cs:92,tools/random-dungeon-system/DELIVERY.md|tools/development-tasks/RANDOM-DUNGEON-RESOURCE-ROLLOUT-PLAN.md|tools/mainline-chapters-15-26/DUNGEON.md,待分支联验
+S07-03,随机副本与税金,随机战斗结算,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-046 done|MW-072 done|MW-073 done,部分实现,DungeonProxy.FinishGroupBattle,Zombie/DungeonProxy.cs:218,SettleRandomFight,Systems/Home/HomeVillageEntity.Dungeon.cs:278|Systems/Home/HomeVillageEntity.cs:927,tools/random-dungeon-system/DELIVERY.md|tools/development-tasks/RANDOM-DUNGEON-RESOURCE-ROLLOUT-PLAN.md|tools/mainline-chapters-15-26/DUNGEON.md,待分支联验
+S07-04,随机副本与税金,征税,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-046 done|MW-072 done|MW-073 done,完整实现,TaxProxy.RequestReceiveTax,Zombie/TaxProxy.cs:51,ReceiveTax,Systems/Tax/TaxEntity.cs:62|Systems/Home/HomeVillageEntity.Dungeon.cs:189|Systems/Home/HomeVillageEntity.Dungeon.cs:195,tools/random-dungeon-system/DELIVERY.md|tools/random-dungeon-system/ROUNDS.md,历史系统级通过
+S07-05,随机副本与税金,税务报告,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-046 done|MW-072 done|MW-073 done,完整实现,TaxProxy.RequestDailyReport,Zombie/TaxProxy.cs:63,OnTaxReport,Systems/Tax/TaxSystem.cs:246|Systems/Tax/TaxSystem.cs:32,tools/random-dungeon-system/DELIVERY.md|tools/random-dungeon-system/ROUNDS.md,历史系统级通过
+S07-06,随机副本与税金,物资提交,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-046 done|MW-072 done|MW-073 done,完整实现,TaxProxy.RequestSubmitItem,Zombie/TaxProxy.cs:72,SubmitHeroTax,Systems/Tax/TaxEntity.cs:40|Systems/Home/HomeVillageEntity.Dungeon.cs:138|Systems/Home/HomeVillageEntity.Dungeon.cs:145,tools/random-dungeon-system/DELIVERY.md|tools/random-dungeon-system/ROUNDS.md,历史系统级通过
+S08-01,商店集市,原料购买,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-075 done,完整实现,ShopProxy.RequestBuyShopGoods,Zombie/ShopProxy.cs:207,CommitSelection,Systems/Shop/ShopSystem.cs:541|Systems/Shop/ShopSystem.cs:499|Systems/Shop/ShopSystem.cs:536,tools/shop-market-system/DELIVERY.md|tools/shop-market-system/ROUNDS.md,历史系统级通过
+S08-02,商店集市,货架刷新,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-075 done,完整实现,ShopProxy.RequestRefreshMaterialShop,Zombie/ShopProxy.cs:222,OnRefresh,Systems/Shop/ShopSystem.cs:263|Systems/Shop/ShopSystem.cs:41,tools/shop-market-system/DELIVERY.md|tools/shop-market-system/ROUNDS.md,历史系统级通过
+S08-03,商店集市,免费与限购,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-075 done,完整实现,ShopProxy.RequestBuyShopGoods,Zombie/ShopProxy.cs:207,CommitSelection,Systems/Shop/ShopSystem.cs:541|Systems/Shop/ShopSystem.cs:499|Systems/Shop/ShopSystem.cs:536,tools/shop-market-system/DELIVERY.md|tools/shop-market-system/ROUNDS.md,历史系统级通过
+S09-01,装备,制造与计数,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-034 done|MW-051 done|MW-077 done,部分实现,ForgeProxy.ForgeEquipment,Zombie/ForgeProxy.cs:168,ExecuteAction,Systems/Blacksmith/BlacksmithSystem.cs:563|Systems/Blacksmith/BlacksmithSystem.cs:433|Systems/Blacksmith/BlacksmithSystem.cs:558,tools/equipment-system/STATUS.md|tools/equipment-system/DELIVERY.md,待分支联验
+S09-02,装备,英雄交易,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-034 done|MW-051 done|MW-077 done,完整实现,ForgeProxy.DealWithHero,Zombie/ForgeProxy.cs:131,ExecuteAction,Systems/Blacksmith/BlacksmithSystem.cs:563|Systems/Blacksmith/BlacksmithSystem.cs:433|Systems/Blacksmith/BlacksmithSystem.cs:558,tools/equipment-system/DELIVERY.md|tools/equipment-system/STATUS.md,历史系统级通过
+S09-03,装备,转售,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-034 done|MW-051 done|MW-077 done,完整实现,ForgeProxy.SellEquipment,Zombie/ForgeProxy.cs:141,ExecuteAction,Systems/Blacksmith/BlacksmithSystem.cs:563|Systems/Blacksmith/BlacksmithSystem.cs:433|Systems/Blacksmith/BlacksmithSystem.cs:558,tools/equipment-system/DELIVERY.md|tools/equipment-system/STATUS.md,历史系统级通过
+S09-04,装备,分解,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-034 done|MW-051 done|MW-077 done,完整实现,ForgeProxy.DecomposeEquipment,Zombie/ForgeProxy.cs:187,ExecuteAction,Systems/Blacksmith/BlacksmithSystem.cs:563|Systems/Blacksmith/BlacksmithSystem.cs:433|Systems/Blacksmith/BlacksmithSystem.cs:558,tools/equipment-system/DELIVERY.md|tools/equipment-system/STATUS.md,历史系统级通过
+S09-05,装备,强化与属性,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-034 done|MW-051 done|MW-077 done,完整实现,HeroProxy.EnhanceEquipment,Zombie/HeroProxy.cs:746,BlacksmithAction.Enhance,Systems/Blacksmith/BlacksmithEntity.Operations.cs:215,tools/equipment-system/DELIVERY.md|tools/equipment-system/STATUS.md,历史系统级通过
+S09-06,装备,锁定,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-034 done|MW-051 done|MW-077 done,完整实现,ForgeProxy.LockEquipment,Zombie/ForgeProxy.cs:203,BlacksmithAction.Lock,Systems/Blacksmith/BlacksmithEntity.Operations.cs:208,tools/equipment-system/DELIVERY.md|tools/equipment-system/STATUS.md,历史系统级通过
+S09-07,装备,推荐制造,直接条件,推荐制造已见 BlacksmithEntity.Operations.Recommend 与 equipment-system/DELIVERY.md，64227 实点待验,MW-034 done|MW-051 done|MW-077 done,未实现,ForgeProxy.RequestFinishRecommendTask,Zombie/ForgeProxy.cs:319,,,,未验
+S09-08,装备,图纸与配方,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-034 done|MW-051 done|MW-077 done,部分实现,ForgeProxy.GetAllPapers,Zombie/ForgeProxy.cs:256,BlacksmithEntity,Systems/Blacksmith/BlacksmithEntity.cs:198,tools/equipment-system/STATUS.md|tools/equipment-system/DELIVERY.md,待分支联验
+S10-01,挂机,离线累积,基础支撑,回查系统工单验收边界，旧结论不作新签收,MW-074 done,完整实现,LevelProxy.RequestIdleInitData,Zombie/LevelProxy.cs:672,UpdateIdle,Systems/Tax/TaxSystem.cs:101|Systems/Tax/TaxSystem.cs:126|Systems/Home/HomeVillageEntity.Dungeon.cs:168,tools/idle-production/DELIVERY.md|tools/idle-production/ROUNDS.md,历史系统级通过
+S10-02,挂机,联合领取,基础支撑,回查系统工单验收边界，旧结论不作新签收,MW-074 done,完整实现,LevelProxy.ReceiveIdleReward,Zombie/LevelProxy.cs:682,ReceiveIncome,Systems/Tax/TaxSystem.cs:206|Systems/Home/HomeVillageEntity.Dungeon.cs:208,tools/idle-production/DELIVERY.md|tools/idle-production/ROUNDS.md,历史系统级通过
+S11-01,圣印塔,钥匙,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-043 done|MW-047 done,完整实现,DungeonProxy.RequestBuyDungeonKey,Zombie/DungeonProxy.cs:85,BuyTowerKeys,Systems/Tower/TowerSystem.cs:111|Systems/Home/HomeVillageEntity.Tower.cs:152,tools/tower-system/ROUNDS.md|tools/tower-system/README.md,历史系统级通过
+S11-02,圣印塔,选队,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-043 done|MW-047 done,完整实现,DungeonProxy.DungeonBattleSelectHero,Zombie/DungeonProxy.cs:366,SetTowerTeam,Systems/Tower/TowerSystem.cs:112|Systems/Tower/TowerSystem.cs:113|Systems/Home/HomeVillageEntity.Tower.cs:215,tools/tower-system/ROUNDS.md|tools/tower-system/README.md,历史系统级通过
+S11-03,圣印塔,逐层结算,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-043 done|MW-047 done,完整实现,DungeonProxy.FinishDungeonBattle,Zombie/DungeonProxy.cs:418,FinishTower,Systems/Tower/TowerSystem.cs:114|Systems/Home/HomeVillageEntity.Tower.cs:279,tools/tower-system/ROUNDS.md|tools/tower-system/README.md,历史系统级通过
+S11-04,圣印塔,扫荡,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-043 done|MW-047 done,完整实现,DungeonProxy.RequestSweep,Zombie/DungeonProxy.cs:97,SweepTower,Systems/Tower/TowerSystem.cs:115|Systems/Home/HomeVillageEntity.Tower.cs:174,tools/tower-system/ROUNDS.md|tools/tower-system/README.md,历史系统级通过
+S12-01,圣印,装配替换,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-044 done|MW-045 done,完整实现,StatueProxy.RequestTotemReplace,Zombie/StatueProxy.cs:224,ReplaceTotem,Systems/Statue/StatueSystem.cs:139|Systems/Home/HomeVillageEntity.Statue.cs:180,tools/statue-system/ROUNDS.md|tools/statue-system/README.md,历史系统级通过
+S12-02,圣印,强化,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-044 done|MW-045 done,完整实现,StatueProxy.RequestStatuePartUpGrade,Zombie/StatueProxy.cs:71,StrengthenStatue,Systems/Statue/StatueSystem.cs:140|Systems/Home/HomeVillageEntity.Statue.cs:212,tools/statue-system/ROUNDS.md|tools/statue-system/README.md,历史系统级通过
+S12-03,圣印,进阶,直接条件,升品70044与强化70043分开，未见前者稳定来源,MW-044 done|MW-045 done,完整实现,StatueProxy.RequestTotemUpGrade,Zombie/StatueProxy.cs:110,PromoteTotem,Systems/Statue/StatueSystem.cs:141|Systems/Home/HomeVillageEntity.Statue.cs:259,tools/statue-system/ROUNDS.md|tools/statue-system/README.md,历史系统级通过
+S12-04,圣印,分解,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-044 done|MW-045 done,完整实现,StatueProxy.RequestTotemDecompose,Zombie/StatueProxy.cs:252,DecomposeTotems,Systems/Statue/StatueSystem.cs:142|Systems/Home/HomeVillageEntity.Statue.cs:281|Systems/Home/HomeVillageEntity.Statue.cs:291|Systems/Home/HomeVillageEntity.Statue.cs:283,tools/statue-system/ROUNDS.md|tools/statue-system/README.md,历史系统级通过
+S13-01,竞技场,挑战刷新,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-042 blocked|MW-053 blocked,本地差异,PvPArenaProxy.RefreshChallengeList,Zombie/PvPArenaProxy.cs:127,RefreshArena,Systems/Arena/ArenaSystem.cs:123|Systems/Home/HomeVillageEntity.Arena.cs:159,tools/arena-system/ROUNDS.md|tools/manor-plunder-cheer/DELIVERY.md,待分支联验
+S13-02,竞技场,防守,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-042 blocked|MW-053 blocked,部分实现,PvPArenaProxy.SetDefendTeam,Zombie/PvPArenaProxy.cs:78,SetArenaDefense,Systems/Arena/ArenaSystem.cs:125|Systems/Home/HomeVillageEntity.Arena.cs:208,tools/arena-system/ROUNDS.md|tools/manor-plunder-cheer/DELIVERY.md,待分支联验
+S13-03,竞技场,挑战与结算,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-042 blocked|MW-053 blocked,本地差异,PvPArenaProxy.StartBattle,Zombie/PvPArenaProxy.cs:208,FinishArena,Systems/Arena/ArenaSystem.cs:127|Systems/Home/HomeVillageEntity.Arena.cs:263,tools/arena-system/ROUNDS.md|tools/manor-plunder-cheer/DELIVERY.md,待分支联验
+S13-04,竞技场,本地榜单,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-042 blocked|MW-053 blocked,本地差异,PvPArenaProxy.RequestRank,Zombie/PvPArenaProxy.cs:60,UIArenaRank,Systems/Arena/UI/UIArenaRank.cs:4,tools/arena-system/ROUNDS.md|tools/manor-plunder-cheer/DELIVERY.md,待分支联验
+S13-05,竞技场,记录,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-042 blocked|MW-053 blocked,部分实现,PvPArenaProxy.RequestRecord,Zombie/PvPArenaProxy.cs:165,UIArenaRecord,Systems/Arena/UI/UIArenaRecord.cs:4,tools/arena-system/ROUNDS.md|tools/manor-plunder-cheer/DELIVERY.md,待分支联验
+S13-06,竞技场,录像回放,直接条件,arena-system/ROUNDS.md 有回放证据，回放不得增加参战,MW-042 blocked|MW-053 blocked,未实现,PvPArenaProxy.RequestViewVideo,Zombie/PvPArenaProxy.cs:177,,,,未验
+S13-07,竞技场,购次,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-042 blocked|MW-053 blocked,部分实现,PvPArenaProxy.RequestBuyCount,Zombie/PvPArenaProxy.cs:140,BuyArenaTicket,Systems/Arena/ArenaSystem.cs:122|Systems/Home/HomeVillageEntity.Arena.cs:139,tools/arena-system/ROUNDS.md|tools/manor-plunder-cheer/DELIVERY.md,待分支联验
+S13-08,竞技场,竞技兑换,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-042 blocked|MW-053 blocked,部分实现,ShopProxy.RequestShopData,Zombie/ShopProxy.cs:183,ExchangeArena,Systems/Arena/ArenaSystem.cs:124|Systems/Home/HomeVillageEntity.Arena.cs:182,tools/arena-system/ROUNDS.md|tools/manor-plunder-cheer/DELIVERY.md,待分支联验
+S14-01,领地资源与祝福,采集运输,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-048 done|MW-049 done|MW-050 done,完整实现,ManorProxy.RequestCarryResource,Zombie/ManorProxy.cs:586,ApplyManor,Systems/Manor/ManorSystem.cs:269|Systems/Home/HomeVillageEntity.Manor.cs:139,tools/manor-resource-system/DELIVERY.md|tools/manor-resource-system/ROUNDS.md,历史系统级通过
+S14-02,领地资源与祝福,召回,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-048 done|MW-049 done|MW-050 done,完整实现,ManorProxy.RequestRecallWorker,Zombie/ManorProxy.cs:630,ApplyManor,Systems/Manor/ManorSystem.cs:269|Systems/Home/HomeVillageEntity.Manor.cs:139,tools/manor-resource-system/DELIVERY.md|tools/manor-resource-system/ROUNDS.md,历史系统级通过
+S14-03,领地资源与祝福,刷新,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-048 done|MW-049 done|MW-050 done,完整实现,ManorProxy.RequestResRefresh,Zombie/ManorProxy.cs:571,OnRefresh,Systems/Manor/ManorSystem.cs:166|Systems/Manor/ManorSystem.cs:30,tools/manor-resource-system/DELIVERY.md|tools/manor-resource-system/ROUNDS.md,历史系统级通过
+S14-04,领地资源与祝福,升级,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-048 done|MW-049 done|MW-050 done,完整实现,ManorProxy.RequestUpManorLv,Zombie/ManorProxy.cs:539,OnUpgrade,Systems/Manor/ManorSystem.cs:178|Systems/Manor/ManorSystem.cs:31,tools/manor-resource-system/DELIVERY.md|tools/manor-resource-system/ROUNDS.md,历史系统级通过
+S14-05,领地资源与祝福,人口,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-048 done|MW-049 done|MW-050 done,完整实现,ManorProxy.RequestBuyPopulation,Zombie/ManorProxy.cs:1137,OnBuyPopulation,Systems/Manor/ManorSystem.cs:235|Systems/Manor/ManorSystem.cs:36,tools/manor-resource-system/DELIVERY.md|tools/manor-resource-system/ROUNDS.md,历史系统级通过
+S14-06,领地资源与祝福,疲劳,直接条件,药水补给另核，区分自然恢复,MW-048 done|MW-049 done|MW-050 done,已实现,ManorProxy.RequestFatigueRecover,Zombie/ManorProxy.cs:1166,OnRecover,Systems/Manor/ManorSystem.cs:211|Systems/Manor/ManorSystem.cs:34,tools/manor-resource-system/DELIVERY.md|tools/manor-campaign/DELIVERY.md|tools/manor-plunder-cheer/DELIVERY.md,待分支联验
+S14-07,领地资源与祝福,佣兵训练,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-048 done|MW-049 done|MW-050 done,部分实现,ManorProxy.RequestUpgradeWorker,Zombie/ManorProxy.cs:1019,OnTrain,Systems/Manor/ManorSystem.cs:223|Systems/Manor/ManorSystem.cs:35,tools/manor-resource-system/DELIVERY.md|tools/manor-campaign/DELIVERY.md|tools/manor-plunder-cheer/DELIVERY.md,待分支联验
+S14-08,领地资源与祝福,祝福属性,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-048 done|MW-049 done|MW-050 done,完整实现,AuraProxy.Upgrade,Zombie/AuraProxy.cs:72,AddAuraModifiers,Systems/Home/HomeVillageEntity.ManorAura.cs:10,tools/manor-resource-system/DELIVERY.md|tools/manor-resource-system/ROUNDS.md,历史系统级通过
+S14-09,领地资源与祝福,领地商店,直接条件,旧盘点待核，未找到独立主线条件,MW-048 done|MW-049 done|MW-050 done,未实现,ShopProxy.RequestBuyShopGoods,Zombie/ShopProxy.cs:207,,,,未验
+S14-10,领地资源与祝福,领地日志,直接条件,旧盘点待核，未找到独立主线条件,MW-048 done|MW-049 done|MW-050 done,待核,ManorProxy.RequestLog,Zombie/ManorProxy.cs:943,,,,未验
+S15-01,领地秘境,开局,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-049 done,完整实现,ManorProxy.RequestMysticRealmStart,Zombie/ManorProxy.cs:154,StartMystic,Systems/Manor/ManorSystem.MysticRealm.cs:103|Systems/Home/HomeVillageEntity.MysticRealm.cs:42,tools/manor-mystic-realm/DELIVERY.md|tools/manor-mystic-realm/ROUNDS.md,历史系统级通过
+S15-02,领地秘境,移动与事件,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-049 done,完整实现,ManorProxy.RequestMysticRealmMove,Zombie/ManorProxy.cs:193,MoveMystic,Systems/Home/HomeVillageEntity.MysticMap.cs:158|Systems/Home/HomeVillageEntity.MysticRealm.cs:142,tools/manor-mystic-realm/DELIVERY.md|tools/manor-mystic-realm/ROUNDS.md,历史系统级通过
+S15-03,领地秘境,选择与招募,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-049 done,完整实现,ManorProxy.RequestMysticRealmChoice,Zombie/ManorProxy.cs:206,RecruitMystic,Systems/Home/HomeVillageEntity.MysticRealm.cs:239|Systems/Home/HomeVillageEntity.MysticRealm.cs:133,tools/manor-mystic-realm/DELIVERY.md|tools/manor-mystic-realm/ROUNDS.md,历史系统级通过
+S15-04,领地秘境,战斗,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-049 done,完整实现,ManorProxy.RequestStartMysticRealmBattle,Zombie/ManorProxy.cs:92,FinishMysticBattle,Systems/Manor/ManorSystem.MysticRealm.cs:201|Systems/Home/HomeVillageEntity.MysticBattle.cs:98,tools/manor-mystic-realm/DELIVERY.md|tools/manor-mystic-realm/ROUNDS.md,历史系统级通过
+S15-05,领地秘境,结算,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-049 done,完整实现,ManorProxy.RequestMysticRealmSettle,Zombie/ManorProxy.cs:220,SettleMystic,Systems/Home/HomeVillageEntity.MysticRealm.cs:204|Systems/Home/HomeVillageEntity.MysticRealm.cs:158|Systems/Home/HomeVillageEntity.MysticRealm.cs:226,tools/manor-mystic-realm/DELIVERY.md|tools/manor-mystic-realm/ROUNDS.md,历史系统级通过
+S15-06,领地秘境,扫荡,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-049 done,完整实现,ManorProxy.RequestMysticRealmSweepStart,Zombie/ManorProxy.cs:180,StartMystic,Systems/Manor/ManorSystem.MysticRealm.cs:103|Systems/Home/HomeVillageEntity.MysticRealm.cs:42,tools/manor-mystic-realm/DELIVERY.md|tools/manor-mystic-realm/ROUNDS.md,历史系统级通过
+S15-07,领地秘境,扫荡记录,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-049 done,完整实现,ManorProxy.RequestMysticRealmSaveRecord,Zombie/ManorProxy.cs:262,ActMystic,Systems/Manor/ManorSystem.MysticRealm.cs:130|Systems/Manor/ManorSystem.MysticRealm.cs:147|Systems/Manor/ManorSystem.MysticRealm.cs:242|Systems/Manor/ManorSystem.MysticRealm.cs:256,tools/manor-mystic-realm/DELIVERY.md|tools/manor-mystic-realm/ROUNDS.md,历史系统级通过
+S16-01,领地战役,编队,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-049 done,本地差异,ManorWarProxy.ManorBattleSetHeroRequest,Zombie/ManorWarProxy.cs:289,CheckCampaignTeam,Systems/Home/HomeVillageEntity.Campaign.cs:188|Systems/Home/HomeVillageEntity.Campaign.cs:113|Systems/Home/HomeVillageEntity.Campaign.cs:127,tools/manor-campaign/DELIVERY.md,待分支联验
+S16-02,领地战役,挑战,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-049 done,本地差异,ManorWarProxy.ManorBattleChallengeRequest,Zombie/ManorWarProxy.cs:427,ChangeCampaign,Systems/Manor/ManorSystem.Campaign.cs:60|Systems/Manor/ManorSystem.Campaign.cs:183|Systems/Home/HomeVillageEntity.Campaign.cs:86,tools/manor-campaign/DELIVERY.md,待分支联验
+S16-03,领地战役,领奖,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-049 done,完整实现,ManorWarProxy.GetLevelAwardRequest,Zombie/ManorWarProxy.cs:220,ClaimCampaign,Systems/Home/HomeVillageEntity.Campaign.cs:234|Systems/Home/HomeVillageEntity.Campaign.cs:166,tools/manor-campaign/DELIVERY.md|tools/manor-campaign/ROUNDS.md,历史系统级通过
+S16-04,领地战役,组队邀请,直接条件,独立扩展，未证为目标必需,MW-049 done,范围外,ManorWarProxy.ManorBattleTeamJoinRequest,Zombie/ManorWarProxy.cs:351,ChangeCampaign,Systems/Manor/ManorSystem.Campaign.cs:60|Systems/Manor/ManorSystem.Campaign.cs:183|Systems/Home/HomeVillageEntity.Campaign.cs:86,tools/manor-campaign/DELIVERY.md,待分支联验
+S16-05,领地战役,战报与录像,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-049 done,部分实现,ManorWarProxy.ManorBattleChallengeVideoRequest,Zombie/ManorWarProxy.cs:549,UIManorCampaignRecord,Systems/Manor/UI/UIManorCampaignRecord.cs:4,tools/manor-campaign/DELIVERY.md,待分支联验
+S16-06,领地战役,换位,直接条件,独立扩展，未证为目标必需,MW-049 done,范围外,ManorWarProxy.ManorBattleTeamSwapRequest,Zombie/ManorWarProxy.cs:407,ChangeCampaign,Systems/Manor/ManorSystem.Campaign.cs:60|Systems/Manor/ManorSystem.Campaign.cs:183|Systems/Home/HomeVillageEntity.Campaign.cs:86,tools/manor-campaign/DELIVERY.md,待分支联验
+S17-01,抢夺与助威,搜索对手,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-050 done|MW-053 blocked,本地差异,ManorProxy.RequestLootList,Zombie/ManorProxy.cs:916,SearchManor,Systems/Home/HomeVillageEntity.ManorPlunder.cs:77|Systems/Home/HomeVillageEntity.Manor.cs:65|Systems/Home/HomeVillageEntity.Manor.cs:164,tools/manor-plunder-cheer/DELIVERY.md,待分支联验
+S17-02,抢夺与助威,抢夺,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-050 done|MW-053 blocked,本地差异,ManorProxy.RequestUseKickCard,Zombie/ManorProxy.cs:810,RaidManor,Systems/Home/HomeVillageEntity.ManorPlunder.cs:412|Systems/Home/HomeVillageEntity.ManorPlunder.cs:394,tools/manor-plunder-cheer/DELIVERY.md,待分支联验
+S17-03,抢夺与助威,助威邀请,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-050 done|MW-053 blocked,本地差异,ManorProxy.RequestHelpResource,Zombie/ManorProxy.cs:761,InviteManorHelper,Systems/Home/HomeVillageEntity.ManorPlunder.cs:472|Systems/Home/HomeVillageEntity.ManorPlunder.cs:286,tools/manor-plunder-cheer/DELIVERY.md,待分支联验
+S17-04,抢夺与助威,胜利观察,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-050 done|MW-053 blocked,部分实现,ManorProxy.RequestHelpDetailData,Zombie/ManorProxy.cs:777,RecordManorTask,Systems/Home/HomeVillageEntity.ManorTasks.cs:56|Systems/Home/HomeVillageEntity.ManorPlunder.cs:663|Systems/Home/HomeVillageEntity.ManorPlunder.cs:673|Systems/Home/HomeVillageEntity.ManorTasks.cs:40,tools/manor-plunder-cheer/DELIVERY.md,待分支联验
+S17-05,抢夺与助威,卡片增益,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-050 done|MW-053 blocked,部分实现,ManorProxy.RequestUseHolderCard,Zombie/ManorProxy.cs:864,BoostManor,Systems/Home/HomeVillageEntity.ManorPlunder.cs:456|Systems/Home/HomeVillageEntity.ManorPlunder.cs:397,tools/manor-plunder-cheer/DELIVERY.md,待分支联验
+S18-01,每日任务,派发与周期,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-037 blocked,部分实现,TaskProxy.RequestDailyTaskInit,Zombie/TaskProxy.cs:470,IssueDaily,Systems/Home/HomeVillageEntity.Daily.cs:63|Systems/Home/HomeVillageEntity.Daily.cs:85|Systems/Home/HomeVillageEntity.Daily.cs:133,tools/daily-tasks/ROUNDS.md,待分支联验
+S18-02,每日任务,日常目标奖,直接条件,80010 无生产者，80007 导航冲突,MW-037 blocked,部分实现,TaskProxy.TaskReceiveRequest,Zombie/TaskProxy.cs:138,ObserveDaily,Systems/Home/HomeVillageEntity.Daily.cs:79|Systems/Home/HomeVillageEntity.cs:1016|Systems/Home/HomeVillageEntity.Daily.cs:135,tools/daily-tasks/ROUNDS.md,待分支联验
+S18-03,每日任务,阶段奖,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-037 blocked,部分实现,TaskProxy.RequestDailyTaskProgressReceive,Zombie/TaskProxy.cs:482,OnClaim,Systems/DailyTask/DailyTaskSystem.cs:221|Systems/DailyTask/DailyTaskSystem.cs:29,tools/daily-tasks/ROUNDS.md,待分支联验
+S19-01,七日签到,日期和弹出,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-039 done,部分实现,ActivityProxy.RequestSevenDaySignInit,Zombie/ActivityProxy.cs:332,WatchDay,Systems/SevenDaySign/SevenDaySignSystem.cs:185|Systems/SevenDaySign/SevenDaySignSystem.cs:177,tools/seven-day-sign/ROUNDS.md,待分支联验
+S19-02,七日签到,领取,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-039 done,部分实现,ActivityProxy.RequestSevenDaySignReceive,Zombie/ActivityProxy.cs:341,TryReceiveSevenDaySign,Systems/SevenDaySign/SevenDaySignSystem.cs:105|Systems/Home/HomeVillageEntity.SevenDaySign.cs:81,tools/seven-day-sign/ROUNDS.md,待分支联验
+S20-01,成长试炼,阶段与观察,直接条件,九个目标缺状态，四个领地等级导航冲突,MW-040 blocked,部分实现,ActivityProxy.RequestTrialOfGrowthInit,Zombie/ActivityProxy.cs:359,ObserveGrowthTrial,Systems/Home/HomeVillageEntity.GrowthTrial.cs:27|Systems/Home/HomeVillageEntity.Dungeon.cs:260|Systems/Home/HomeVillageEntity.Hero.cs:92,tools/growth-trial/ROUNDS.md,待分支联验
+S20-02,成长试炼,领奖,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-040 blocked,部分实现,ActivityProxy.RequestTrialOfGrowthReceive,Zombie/ActivityProxy.cs:371,ClaimGrowthTrial,Systems/GrowthTrial/GrowthTrialSystem.cs:118|Systems/Home/HomeVillageEntity.GrowthTrial.cs:127,tools/growth-trial/ROUNDS.md,待分支联验
+S21-01,首充查看,查看观察,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-036 done,部分实现,ActivityProxy.RequestFirstRechargeInit,Zombie/ActivityProxy.cs:698,Observe,Systems/FirstRecharge/FirstRechargeSystem.cs:230|Systems/FirstRecharge/FirstRechargeSystem.cs:214,tools/first-recharge/ROUNDS.md,待分支联验
+S21-02,首充查看,礼包领取边界,直接条件,查看无需付费领取,MW-036 done,本地差异,ActivityProxy.RequestFirstRechargeReceive,Zombie/ActivityProxy.cs:710,TryReceiveFirstGift,Systems/FirstRecharge/FirstRechargeSystem.cs:112|Systems/Home/HomeVillageEntity.FirstRecharge.cs:40,tools/first-recharge/ROUNDS.md,待分支联验
+S22-01,任务对话引导,章节派发,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-017 done|MW-057 planned|MW-076 done,部分实现,TaskProxy.OrderTasks,Zombie/TaskProxy.cs:534,OnDispatch,Systems/Task/TaskSystem.cs:169|Systems/Task/TaskSystem.cs:53,tools/task-dialogue-guide-foundation/DELIVERY.md|tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md|tools/task-dialogue-guide-foundation/DEFERRED.md,待分支联验
+S22-02,任务对话引导,任务收据,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-017 done|MW-057 planned|MW-076 done,部分实现,TaskProxy.TaskReceiveRequest,Zombie/TaskProxy.cs:138,OnClaim,Systems/Task/TaskSystem.cs:239|Systems/Task/TaskSystem.cs:56,tools/task-dialogue-guide-foundation/DELIVERY.md|tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md|tools/task-dialogue-guide-foundation/DEFERRED.md,待分支联验
+S22-03,任务对话引导,前往与手指,直接条件,见 guides.csv、deferred.csv，动态按版本复用，末章未实点,MW-017 done|MW-057 planned|MW-076 done,部分实现,TaskProxy.GotoTaskGuide,Zombie/TaskProxy.cs:390,OnGuide,Systems/Task/TaskSystem.cs:374|Systems/Task/TaskSystem.cs:60|Systems/Task/TaskSystem.cs:369,tools/task-dialogue-guide-foundation/DELIVERY.md|tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md|tools/task-dialogue-guide-foundation/DEFERRED.md,待分支联验
+S22-04,任务对话引导,对话推进,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-017 done|MW-057 planned|MW-076 done,部分实现,TaskProxy.RequestTaskFinishTalk,Zombie/TaskProxy.cs:517,StartDueDialogue,Systems/Task/TaskSystem.cs:302|Systems/Task/TaskSystem.cs:155,tools/task-dialogue-guide-foundation/DELIVERY.md|tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md|tools/task-dialogue-guide-foundation/DEFERRED.md,待分支联验
+S22-05,任务对话引导,查看上报,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-017 done|MW-057 planned|MW-076 done,部分实现,TaskProxy.RequestOpenSystem,Zombie/TaskProxy.cs:527,OnLoaded,Systems/DailyTask/DailyTaskSystem.cs:158,tools/task-dialogue-guide-foundation/DELIVERY.md|tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md|tools/task-dialogue-guide-foundation/DEFERRED.md,待分支联验
+S22-06,任务对话引导,开放,直接条件,回查系统工单验收边界，旧结论不作新签收,MW-017 done|MW-057 planned|MW-076 done,部分实现,PlayerProxy.IsFeatureUnlock,Zombie/PlayerProxy.cs:344,UIFeatureUnlock,Systems/Home/HomeSystem.cs:296|Systems/Home/HomeSystem.cs:710|Systems/Home/HomeSystem.cs:727,tools/task-dialogue-guide-foundation/DELIVERY.md|tools/development-tasks/CHAPTER-CAPABILITY-PLAN.md|tools/task-dialogue-guide-foundation/DEFERRED.md,待分支联验
+S22-07,任务对话引导,支线接取,直接条件,六条配置，未见本地通用派发和触发奖事务,MW-017 done|MW-057 planned|MW-076 done,未实现,TaskProxy.GetSideTasks,Zombie/TaskProxy.cs:455,,,,未验
+S22-08,任务对话引导,订单任务,直接条件,订单未证为章节条件,MW-017 done|MW-057 planned|MW-076 done,未实现,TaskProxy.GetFirstOrderTask,Zombie/TaskProxy.cs:504,,,,未验
+S22-09,任务对话引导,功能预告,直接条件,预告非派发条件,MW-017 done|MW-057 planned|MW-076 done,未实现,UIPreviewTaskView.Refresh,Zombie/UIPreviewTaskView.cs:56,,,,未验
+S23-01,启动会话,本地进场,基础支撑,回查系统工单验收边界，旧结论不作新签收,MW-009 done|MW-015 done,本地差异,BootModule.EnterGame,Zombie/BootModule.cs:277,EnterGame,Systems/Login/LoginSystem.cs:50|Systems/Login/LoginSystem.cs:91,tools/opening/README.md|tools/chapter-one-closeout/acceptance/CURRENT-DEFECTS.md,待分支联验
+S23-02,启动会话,联机重连,基础支撑,独立扩展，未证为目标必需,MW-009 done|MW-015 done,范围外,BootModule.OnReLogin,Zombie/BootModule.cs:343,OnReturnToLogin,Systems/Master/MasterSystem.cs:115|Systems/Master/MasterSystem.cs:50,tools/opening/README.md|tools/chapter-one-closeout/acceptance/CURRENT-DEFECTS.md,待分支联验
+S23-03,启动会话,开场剧情,基础支撑,回查系统工单验收边界，旧结论不作新签收,MW-009 done|MW-015 done,完整实现,UIOpenStoryView.StartGame,Zombie/UIOpenStoryView.cs:41,OnOpeningContinue,Systems/Home/HomeSystem.cs:380|Systems/Home/HomeSystem.cs:55,tools/opening/README.md,历史系统级通过
+S23-04,启动会话,首看标记,基础支撑,回查系统工单验收边界，旧结论不作新签收,MW-009 done|MW-015 done,部分实现,PlayerProxy.RequestViewOpenStory,Zombie/PlayerProxy.cs:455,OnOpeningContinue,Systems/Home/HomeSystem.cs:380|Systems/Home/HomeSystem.cs:55,tools/opening/README.md|tools/chapter-one-closeout/acceptance/CURRENT-DEFECTS.md,待分支联验
+S24-01,墓地,复活队列,基础支撑,回查系统工单验收边界，旧结论不作新签收,MW-067 done,完整实现,GraveyardProxy.EnterGraveyard,Zombie/GraveyardProxy.cs:109,AdvanceGraveyard,Systems/Graveyard/GraveyardSystem.cs:191|Systems/Home/HomeVillageEntity.Graveyard.cs:27,tools/building-system/DELIVERY.md,历史系统级通过
+S24-02,墓地,加速复活,基础支撑,回查系统工单验收边界，旧结论不作新签收,MW-067 done,完整实现,GraveyardProxy.RequestSpeedUpRevive,Zombie/GraveyardProxy.cs:174,SpeedUpGraveyard,Systems/Graveyard/GraveyardSystem.cs:327|Systems/Home/HomeVillageEntity.Graveyard.cs:80,tools/building-system/DELIVERY.md,历史系统级通过
+S25-01,背包与道具,持有量与经济变更,基础支撑,回查系统工单验收边界，旧结论不作新签收,MW-004 in_progress,部分实现,ItemProxy.GetItemNum,Zombie/ItemProxy.cs:102,HomeVillageEntity,Systems/Home/HomeVillageEntity.cs:441,tools/task-dialogue-guide-foundation/SAVE.md,待分支联验
+S25-02,背包与道具,物品详情及新标记,基础支撑,独立扩展，未证为目标必需,MW-004 in_progress,未实现,ItemProxy.ViewBackpackItem,Zombie/ItemProxy.cs:281,,,,未验
+S25-03,背包与道具,随机与自选箱,基础支撑,独立扩展，未证为目标必需,MW-004 in_progress,未实现,ItemProxy.RequestUseItem,Zombie/ItemProxy.cs:242,,,,未验
+S25-04,背包与道具,合成,基础支撑,独立扩展，未证为目标必需,MW-004 in_progress,未实现,ItemProxy.RequestCraftItem,Zombie/ItemProxy.cs:210,,,,未验
+S25-05,背包与道具,道具拆解,基础支撑,独立扩展，未证为目标必需,MW-004 in_progress,未实现,ItemProxy.RequestDecomposeItem,Zombie/ItemProxy.cs:226,,,,未验
+S25-06,背包与道具,定时补给,基础支撑,旧盘点待核，未找到独立主线条件,MW-004 in_progress,待核,PlayerProxy.RequestReceiveSupply,Zombie/PlayerProxy.cs:407,,,,未验
+S26-01,藏品,抽取,每日与试炼缺口,每日必需，两个池，先核免费与扣卷、结果幂等,,未实现,RelicProxy.RelicDrawRequest,Zombie/RelicProxy.cs:376,,,,未验
+S26-02,藏品,碎片合成,每日与试炼缺口,碎片转实体，品质与等级必须由持有状态投影,,未实现,RelicProxy.Compose,Zombie/RelicProxy.cs:165,,,,未验
+S26-03,藏品,升星与批量,每日与试炼缺口,独立扩展，未证为目标必需,,未实现,RelicProxy.UpStar,Zombie/RelicProxy.cs:184,,,,未验
+S26-04,藏品,升级,每日与试炼缺口,试炼必需，核地图门槛和共鸣石实扣,,未实现,RelicProxy.LvUp,Zombie/RelicProxy.cs:206,,,,未验
+S26-05,藏品,重置,每日与试炼缺口,独立扩展，未证为目标必需,,未实现,RelicProxy.ResetLevel,Zombie/RelicProxy.cs:289,,,,未验
+S26-06,藏品,碎片转换,每日与试炼缺口,独立扩展，未证为目标必需,,未实现,RelicProxy.ConvertRelicFrag,Zombie/RelicProxy.cs:322,,,,未验
+S27-01,宠物,抽宠,支线,独立扩展，未证为目标必需,,未实现,PetProxy.RequestDraw,Zombie/PetProxy.cs:233,,,,未验
+S27-02,宠物,出战属性,支线,独立扩展，未证为目标必需,,未实现,PetProxy.Equip,Zombie/PetProxy.cs:146,,,,未验
+S27-03,宠物,升级,支线,独立扩展，未证为目标必需,,未实现,PetProxy.LevelUp,Zombie/PetProxy.cs:115,,,,未验
+S27-04,宠物,升星与批量,支线,独立扩展，未证为目标必需,,未实现,PetProxy.StarUp,Zombie/PetProxy.cs:130,,,,未验
+S27-05,宠物,分解,支线,独立扩展，未证为目标必需,,未实现,PetProxy.RequestPetDecompose,Zombie/PetProxy.cs:174,,,,未验
+S27-06,宠物,重置,支线,独立扩展，未证为目标必需,,未实现,PetProxy.RequestPetReset,Zombie/PetProxy.cs:188,,,,未验
+S28-01,专精书,抽取,支线,独立扩展，未证为目标必需,,未实现,BookProxy.RequestDrawBook,Zombie/BookProxy.cs:356,,,,未验
+S28-02,专精书,心愿,支线,独立扩展，未证为目标必需,,未实现,BookProxy.RequestSetWishBook,Zombie/BookProxy.cs:405,,,,未验
+S28-03,专精书,合成,支线,独立扩展，未证为目标必需,,未实现,BookProxy.Compose,Zombie/BookProxy.cs:169,,,,未验
+S28-04,专精书,升级与重置,支线,独立扩展，未证为目标必需,,未实现,BookProxy.RequestUpLv,Zombie/BookProxy.cs:186,,,,未验
+S28-05,专精书,升星,支线,独立扩展，未证为目标必需,,未实现,BookProxy.RequestUpStar,Zombie/BookProxy.cs:206,,,,未验
+S28-06,专精书,洗练,支线,独立扩展，未证为目标必需,,未实现,BookProxy.RequestRefreshSkill,Zombie/BookProxy.cs:255,,,,未验
+S28-07,专精书,锁定,支线,独立扩展，未证为目标必需,,未实现,BookProxy.RequestLockSkill,Zombie/BookProxy.cs:232,,,,未验
+S28-08,专精书,替换,支线,独立扩展，未证为目标必需,,未实现,BookProxy.RequestReplaceSkill,Zombie/BookProxy.cs:269,,,,未验
+S28-09,专精书,天赋与重置,支线,独立扩展，未证为目标必需,,未实现,BookProxy.RequestUpTalent,Zombie/BookProxy.cs:300,,,,未验
+S29-01,符文,镶嵌,未证为必需,独立扩展，未证为目标必需,,未实现,StatueProxy.RequestTotemRuneAdd,Zombie/StatueProxy.cs:316,,,,未验
+S29-02,符文,卸下,未证为必需,独立扩展，未证为目标必需,,未实现,StatueProxy.RequestTotemRuneRemoveAll,Zombie/StatueProxy.cs:182,,,,未验
+S29-03,符文,锁定,未证为必需,独立扩展，未证为目标必需,,未实现,StatueProxy.TotemRuneLockRequest,Zombie/StatueProxy.cs:211,,,,未验
+S29-04,符文,合成,未证为必需,独立扩展，未证为目标必需,,未实现,StatueProxy.RequestTotemRuneCompose,Zombie/StatueProxy.cs:270,,,,未验
+S29-05,符文,能量,未证为必需,独立扩展，未证为目标必需,,未实现,StatueProxy.RequestTotemRuneEnergy,Zombie/StatueProxy.cs:355,,,,未验
+S29-06,符文,解锁,未证为必需,独立扩展，未证为目标必需,,未实现,StatueProxy.RequestTotemRuneEnergyUnlock,Zombie/StatueProxy.cs:364,,,,未验
+S30-01,英雄图鉴,档案点,未证为必需,独立扩展，未证为目标必需,,未实现,HeroProxy.ReceiveArchivePoint,Zombie/HeroProxy.cs:801,,,,未验
+S30-02,英雄图鉴,奖励,未证为必需,独立扩展，未证为目标必需,,未实现,HeroProxy.ReceiveArchiveReward,Zombie/HeroProxy.cs:817,,,,未验
+S30-03,英雄图鉴,大师升级,未证为必需,独立扩展，未证为目标必需,,未实现,HeroProxy.UpgradeArchiveMaster,Zombie/HeroProxy.cs:831,,,,未验
+S31-01,建筑祈福,面板,未证为必需,独立扩展，未证为目标必需,,未实现,BlessProxy.RequestBlessInitData,Zombie/BlessProxy.cs:30,,,,未验
+S31-02,建筑祈福,批量祈福,未证为必需,独立扩展，未证为目标必需,,未实现,BlessProxy.RequestBlessUpgrade,Zombie/BlessProxy.cs:34,,,,未验
+S32-01,领地佣兵收藏,额外招募,未证为必需,独立扩展，未证为目标必需,,部分实现,ManorProxy.WorkerRecruitRequest,Zombie/ManorProxy.cs:1048,RecruitMystic,Systems/Home/HomeVillageEntity.MysticRealm.cs:239|Systems/Home/HomeVillageEntity.MysticRealm.cs:133,,待分支联验
+S32-02,领地佣兵收藏,佣兵图鉴,未证为必需,独立扩展，未证为目标必需,,未实现,ManorProxy.ManorWorkerBookRequest,Zombie/ManorProxy.cs:1084,,,,未验
+S32-03,领地佣兵收藏,图鉴奖励,未证为必需,独立扩展，未证为目标必需,,未实现,ManorProxy.ManorWorkerBookRewardRequest,Zombie/ManorProxy.cs:1096,,,,未验
+S32-04,领地佣兵收藏,羁绊奖励,未证为必需,独立扩展，未证为目标必需,,未实现,ManorProxy.ManorWorkerFetterRewardRequest,Zombie/ManorProxy.cs:1111,,,,未验
+S32-05,领地佣兵收藏,锁定,未证为必需,独立扩展，未证为目标必需,,待核,ManorProxy.RequestLockWorker,Zombie/ManorProxy.cs:1004,,,,未验
+S32-06,领地佣兵收藏,重置,未证为必需,独立扩展，未证为目标必需,,待核,ManorProxy.ManorWorkerResetRequest,Zombie/ManorProxy.cs:1034,,,,未验
+S32-07,领地佣兵收藏,解雇,未证为必需,独立扩展，未证为目标必需,,部分实现,ManorProxy.RequestReleaseWorker,Zombie/ManorProxy.cs:955,DismissMysticWorker,Systems/Home/HomeVillageEntity.MysticWorkers.cs:25,,待分支联验
+S33-01,玩家资料设置,改名,未证为必需,独立扩展，未证为目标必需,,未实现,PlayerProxy.ChangeName,Zombie/PlayerProxy.cs:318,,,,未验
+S33-02,玩家资料设置,头像,未证为必需,独立扩展，未证为目标必需,,未实现,PlayerProxy.RequestPlayerSetHead,Zombie/PlayerProxy.cs:546,,,,未验
+S33-03,玩家资料设置,边框,未证为必需,独立扩展，未证为目标必需,,未实现,PlayerProxy.RequestPlayerSetBorder,Zombie/PlayerProxy.cs:560,,,,未验
+S33-04,玩家资料设置,偏好设置,未证为必需,独立扩展，未证为目标必需,,未实现,PlayerProxy.RequestPlayerSetting,Zombie/PlayerProxy.cs:537,,,,未验
+S33-05,玩家资料设置,音乐开关音量,未证为必需,独立扩展，未证为目标必需,,未实现,UIGameSettingView.OnChangeMusic,Zombie/UIGameSettingView.cs:413,,,,未验
+S33-06,玩家资料设置,音效开关音量,未证为必需,独立扩展，未证为目标必需,,未实现,UIGameSettingView.OnChangeSound,Zombie/UIGameSettingView.cs:421,,,,未验
+S33-07,玩家资料设置,帧率设置,未证为必需,独立扩展，未证为目标必需,,未实现,UIGameSettingView.OnChangeFPS,Zombie/UIGameSettingView.cs:399,,,,未验
+S34-01,邮件,收件箱,未证为必需,独立扩展，未证为目标必需,,未实现,PlayerProxy.RequestMail,Zombie/PlayerProxy.cs:463,,,,未验
+S34-02,邮件,阅读,未证为必需,独立扩展，未证为目标必需,,未实现,PlayerProxy.RequestMailRead,Zombie/PlayerProxy.cs:476,,,,未验
+S34-03,邮件,领取附件,未证为必需,独立扩展，未证为目标必需,,未实现,PlayerProxy.RequestMailReward,Zombie/PlayerProxy.cs:511,,,,未验
+S34-04,邮件,一键领取,未证为必需,独立扩展，未证为目标必需,,未实现,PlayerProxy.RequestMailReceiveAll,Zombie/PlayerProxy.cs:526,,,,未验
+S34-05,邮件,批量删除,未证为必需,独立扩展，未证为目标必需,,未实现,PlayerProxy.RequestMailDelAllMark,Zombie/PlayerProxy.cs:498,,,,未验
+S35-01,聊天,世界发言,未证为必需,独立扩展，未证为目标必需,,未实现,ChatProxy.SendWorldChat,Zombie/ChatProxy.cs:65,,,,未验
+S35-02,聊天,公会发言,未证为必需,独立扩展，未证为目标必需,,未实现,ChatProxy.SendFamilyChat,Zombie/ChatProxy.cs:76,,,,未验
+S35-03,聊天,领地消息,未证为必需,独立扩展，未证为目标必需,,未实现,ManorProxy.RequestSendChat,Zombie/ManorProxy.cs:1180,,,,未验
+S35-04,聊天,查看他人,未证为必需,独立扩展，未证为目标必需,,未实现,PlayerProxy.ViewOtherPlayer,Zombie/PlayerProxy.cs:640,,,,未验
+S36-01,公会,创建,未证为必需,独立扩展，未证为目标必需,,未实现,FamilyProxy.CreateFamily,Zombie/FamilyProxy.cs:299,,,,未验
+S36-02,公会,查找,未证为必需,独立扩展，未证为目标必需,,未实现,FamilyProxy.SearchFamily,Zombie/FamilyProxy.cs:224,,,,未验
+S36-03,公会,加入,未证为必需,独立扩展，未证为目标必需,,未实现,FamilyProxy.JoinFamily,Zombie/FamilyProxy.cs:193,,,,未验
+S36-04,公会,审批,未证为必需,独立扩展，未证为目标必需,,未实现,FamilyProxy.ApproveApplication,Zombie/FamilyProxy.cs:361,,,,未验
+S36-05,公会,邀请,未证为必需,独立扩展，未证为目标必需,,未实现,FamilyProxy.InviteMember,Zombie/FamilyProxy.cs:550,,,,未验
+S36-06,公会,职务,未证为必需,独立扩展，未证为目标必需,,未实现,FamilyProxy.ChangeMemberRank,Zombie/FamilyProxy.cs:579,,,,未验
+S36-07,公会,转让,未证为必需,独立扩展，未证为目标必需,,未实现,FamilyProxy.TransferLeader,Zombie/FamilyProxy.cs:564,,,,未验
+S36-08,公会,公告,未证为必需,独立扩展，未证为目标必需,,未实现,FamilyProxy.FamilyEditNoticeRequest,Zombie/FamilyProxy.cs:524,,,,未验
+S36-09,公会,捐献,未证为必需,独立扩展，未证为目标必需,,未实现,FamilyProxy.Donate,Zombie/FamilyProxy.cs:603,,,,未验
+S36-10,公会,公会商店,未证为必需,独立扩展，未证为目标必需,,未实现,FamilyProxy.RequestBuyShopGoods,Zombie/FamilyProxy.cs:629,,,,未验
+S36-11,公会,退出与解散,未证为必需,独立扩展，未证为目标必需,,未实现,FamilyProxy.LeaveFamily,Zombie/FamilyProxy.cs:376,,,,未验
+S37-01,公会首领,编队,未证为必需,独立扩展，未证为目标必需,,未实现,FamilyProxy.RequestBossHeroTeam,Zombie/FamilyProxy.cs:740,,,,未验
+S37-02,公会首领,挑战,未证为必需,独立扩展，未证为目标必需,,未实现,FamilyProxy.RequestStartBattleBoss,Zombie/FamilyProxy.cs:764,,,,未验
+S37-03,公会首领,结算,未证为必需,独立扩展，未证为目标必需,,未实现,FamilyProxy.RequestFinishBattleBoss,Zombie/FamilyProxy.cs:784,,,,未验
+S37-04,公会首领,集体奖,未证为必需,独立扩展，未证为目标必需,,未实现,FamilyProxy.ReceiveBossFamilyReward,Zombie/FamilyProxy.cs:689,,,,未验
+S37-05,公会首领,个人奖,未证为必需,独立扩展，未证为目标必需,,未实现,FamilyProxy.ReceiveBossPersonReward,Zombie/FamilyProxy.cs:702,,,,未验
+S37-06,公会首领,排名,未证为必需,独立扩展，未证为目标必需,,未实现,FamilyProxy.RequestBossRankData,Zombie/FamilyProxy.cs:715,,,,未验
+S38-01,排行奖励,关卡与战力榜,未证为必需,独立扩展，未证为目标必需,,未实现,RankProxy.RequestRankData,Zombie/RankProxy.cs:29,,,,未验
+S38-02,排行奖励,里程碑,未证为必需,独立扩展，未证为目标必需,,未实现,RankProxy.RequestRankRewardData,Zombie/RankProxy.cs:53,,,,未验
+S38-03,排行奖励,领奖,未证为必需,独立扩展，未证为目标必需,,未实现,RankProxy.RequestReceiveReward,Zombie/RankProxy.cs:70,,,,未验
+S39-01,矿山保卫战,搜矿,未证为必需,独立扩展，未证为目标必需,,未实现,MineWarProxy.RequestSearch,Zombie/MineWarProxy.cs:304,,,,未验
+S39-02,矿山保卫战,防守,未证为必需,独立扩展，未证为目标必需,,未实现,MineWarProxy.RequestProtectBox,Zombie/MineWarProxy.cs:365,,,,未验
+S39-03,矿山保卫战,邀请,未证为必需,独立扩展，未证为目标必需,,未实现,MineWarProxy.RequestInviteMember,Zombie/MineWarProxy.cs:350,,,,未验
+S39-04,矿山保卫战,公会争夺,未证为必需,独立扩展，未证为目标必需,,未实现,MineWarProxy.StartFamilyBoxBattle,Zombie/MineWarProxy.cs:598,,,,未验
+S39-05,矿山保卫战,个人争夺,未证为必需,独立扩展，未证为目标必需,,未实现,MineWarProxy.StartPersonBoxBattle,Zombie/MineWarProxy.cs:612,,,,未验
+S39-06,矿山保卫战,里程碑,未证为必需,独立扩展，未证为目标必需,,未实现,MineWarProxy.ReceiveMilestoneReward,Zombie/MineWarProxy.cs:279,,,,未验
+S39-07,矿山保卫战,排名,未证为必需,独立扩展，未证为目标必需,,未实现,MineWarProxy.RequestLeaderRank,Zombie/MineWarProxy.cs:473,,,,未验
+S39-08,矿山保卫战,回放,未证为必需,独立扩展，未证为目标必需,,未实现,MineWarProxy.WatchBattle,Zombie/MineWarProxy.cs:632,,,,未验
+S39-09,矿山保卫战,体力,未证为必需,独立扩展，未证为目标必需,,未实现,MineWarProxy.RequestReceiveStrength,Zombie/MineWarProxy.cs:521,,,,未验
+S39-10,矿山保卫战,矿山兑换,未证为必需,独立扩展，未证为目标必需,,未实现,ShopProxy.RequestBuyShopGoods,Zombie/ShopProxy.cs:207,,,,未验
+S40-01,商队护送,刷新,支线,独立扩展，未证为目标必需,,未实现,ConvoyProxy.RequestRefresh,Zombie/ConvoyProxy.cs:78,,,,未验
+S40-02,商队护送,组队,支线,独立扩展，未证为目标必需,,未实现,ConvoyProxy.RequestCreateTeam,Zombie/ConvoyProxy.cs:90,,,,未验
+S40-03,商队护送,邀请,支线,独立扩展，未证为目标必需,,未实现,ConvoyProxy.RequestConvoyTeamInvite,Zombie/ConvoyProxy.cs:219,,,,未验
+S40-04,商队护送,加入,支线,独立扩展，未证为目标必需,,未实现,ConvoyProxy.RequestJoin,Zombie/ConvoyProxy.cs:163,,,,未验
+S40-05,商队护送,退出,支线,独立扩展，未证为目标必需,,未实现,ConvoyProxy.RequestQuit,Zombie/ConvoyProxy.cs:206,,,,未验
+S40-06,商队护送,完成,支线,独立扩展，未证为目标必需,,未实现,ConvoyProxy.RequestFinish,Zombie/ConvoyProxy.cs:121,,,,未验
+S40-07,商队护送,领奖,支线,独立扩展，未证为目标必需,,未实现,ConvoyProxy.RequestReceive,Zombie/ConvoyProxy.cs:131,,,,未验
+S40-08,商队护送,商队商店,支线,独立扩展，未证为目标必需,,未实现,ShopProxy.RequestBuyShopGoods,Zombie/ShopProxy.cs:207,,,,未验
+S41-01,交易行,商品列表,未证为必需,独立扩展，未证为目标必需,MW-075 done,部分实现,ShopProxy.RequestAuctionHouseItemList,Zombie/ShopProxy.cs:236,ShopCategory.AuctionHouse,Systems/Shop/ShopEntity.cs:212|Systems/Shop/ShopEntity.cs:274|Systems/Shop/ShopEntity.cs:286|Systems/Shop/ShopEntity.cs:292,tools/shop-market-system/DELIVERY.md,待分支联验
+S41-02,交易行,购买,未证为必需,独立扩展，未证为目标必需,MW-075 done,部分实现,ShopProxy.RequestAuctionHouseItemBuy,Zombie/ShopProxy.cs:245,OnConfirm,Systems/Shop/ShopSystem.cs:534|Systems/Shop/ShopSystem.cs:48,tools/shop-market-system/DELIVERY.md,待分支联验
+S41-03,交易行,装备交易,未证为必需,独立扩展，未证为目标必需,MW-075 done,未实现,ShopProxy.RequestAuctionHouseEquipBuy,Zombie/ShopProxy.cs:269,,,,未验
+S41-04,交易行,日报,未证为必需,独立扩展，未证为目标必需,MW-075 done,部分实现,ShopProxy.RequestAuctionHouseDailyReport,Zombie/ShopProxy.cs:283,OnLog,Systems/Shop/ShopSystem.cs:254|Systems/Shop/ShopSystem.cs:43,tools/shop-market-system/DELIVERY.md,待分支联验
+S41-05,交易行,英雄出售,未证为必需,独立扩展，未证为目标必需,MW-075 done,部分实现,ShopProxy.RequestAuctionHouseHeroSellItem,Zombie/ShopProxy.cs:292,ShopEntity,Systems/Shop/ShopEntity.cs:209,tools/shop-market-system/DELIVERY.md,待分支联验
+S42-01,运营活动中心,活动期与弹出,未证为必需,独立扩展，未证为目标必需,,部分实现,ActivityProxy.IsOpen,Zombie/ActivityProxy.cs:323,OnFeatureClosed,Systems/FirstRecharge/FirstRechargeSystem.cs:69|Systems/FirstRecharge/FirstRechargeSystem.cs:24,,待分支联验
+S42-02,运营活动中心,活动任务池,未证为必需,独立扩展，未证为目标必需,,未实现,ActivityProxy.RequestTemplateTaskInit,Zombie/ActivityProxy.cs:386,,,,未验
+S42-03,运营活动中心,活动进度奖,未证为必需,独立扩展，未证为目标必需,,未实现,ActivityProxy.RequestTemplateTaskProgressReceive,Zombie/ActivityProxy.cs:398,,,,未验
+S42-04,运营活动中心,四类冲刺,未证为必需,独立扩展，未证为目标必需,,未实现,ActivityProxy.RequestSprintInit,Zombie/ActivityProxy.cs:413,,,,未验
+S42-05,运营活动中心,冲刺激励,未证为必需,独立扩展，未证为目标必需,,未实现,ActivityProxy.ReceiveSprintTaskReward,Zombie/ActivityProxy.cs:426,,,,未验
+S42-06,运营活动中心,日奖,未证为必需,独立扩展，未证为目标必需,,未实现,ActivityProxy.ReceiveActivityDailyReward,Zombie/ActivityProxy.cs:524,,,,未验
+S43-01,魔术夜,抽奖,未证为必需,独立扩展，未证为目标必需,,未实现,ActivityProxy.RequestMagicNightDraw,Zombie/ActivityProxy.cs:863,,,,未验
+S43-02,魔术夜,进度奖励,未证为必需,独立扩展，未证为目标必需,,未实现,ActivityProxy.RequestMagicNightProgressReward,Zombie/ActivityProxy.cs:881,,,,未验
+S43-03,魔术夜,记录,未证为必需,独立扩展，未证为目标必需,,未实现,ActivityProxy.RequestMagicNightDrawRecord,Zombie/ActivityProxy.cs:896,,,,未验
+S43-04,魔术夜,兑换,未证为必需,独立扩展，未证为目标必需,,未实现,ActivityProxy.RequestMagicShopData,Zombie/ActivityProxy.cs:905,,,,未验
+S44-01,幸运转盘,转盘抽奖,未证为必需,独立扩展，未证为目标必需,,未实现,ActivityProxy.RequestLuckyWheelDraw,Zombie/ActivityProxy.cs:765,,,,未验
+S44-02,幸运转盘,阶段奖,未证为必需,独立扩展，未证为目标必需,,未实现,ActivityProxy.RequestLuckyWheelProgressReward,Zombie/ActivityProxy.cs:783,,,,未验
+S44-03,幸运转盘,兑换,未证为必需,独立扩展，未证为目标必需,,未实现,ActivityProxy.RequestLuckyWheelShopData,Zombie/ActivityProxy.cs:798,,,,未验
+S45-01,商城和付费权益,礼包列表,未证为必需,独立扩展，未证为目标必需,,未实现,ActivityProxy.RequestInitActivityPack,Zombie/ActivityProxy.cs:440,,,,未验
+S45-02,商城和付费权益,免费领取,未证为必需,独立扩展，未证为目标必需,,未实现,ActivityProxy.ReceiveFreePack,Zombie/ActivityProxy.cs:465,,,,未验
+S45-03,商城和付费权益,周期礼包,未证为必需,独立扩展，未证为目标必需,,未实现,ActivityProxy.RequestInitCyclicPack,Zombie/ActivityProxy.cs:453,,,,未验
+S45-04,商城和付费权益,特权与物资卡,未证为必需,独立扩展，未证为目标必需,,未实现,ActivityProxy.RequestInitPrivilegeCard,Zombie/ActivityProxy.cs:497,,,,未验
+S45-05,商城和付费权益,权益日奖,未证为必需,独立扩展，未证为目标必需,,未实现,ActivityProxy.ReceivePrivilegeCardReward,Zombie/ActivityProxy.cs:510,,,,未验
+S45-06,商城和付费权益,钻石商品,未证为必需,独立扩展，未证为目标必需,,未实现,ActivityProxy.RequestInitDiamondPack,Zombie/ActivityProxy.cs:538,,,,未验
+S45-07,商城和付费权益,基金返利,未证为必需,独立扩展，未证为目标必需,,未实现,ActivityProxy.ReceiveFundRebateReward,Zombie/ActivityProxy.cs:562,,,,未验
+S45-08,商城和付费权益,累充累消,未证为必需,独立扩展，未证为目标必需,,未实现,ActivityProxy.RequestRechargeConsumeInit,Zombie/ActivityProxy.cs:85,,,,未验
+S45-09,商城和付费权益,限时商店礼包,未证为必需,独立扩展，未证为目标必需,,未实现,ActivityProxy.RequestTimeLimitPackageInit,Zombie/ActivityProxy.cs:99,,,,未验
+S45-10,商城和付费权益,连充终奖,未证为必需,独立扩展，未证为目标必需,,未实现,ActivityProxy.RequestContinueRechargeFinalReward,Zombie/ActivityProxy.cs:154,,,,未验
+S45-11,商城和付费权益,战令,未证为必需,独立扩展，未证为目标必需,,未实现,ActivityProxy.ReceiveActivePassReward,Zombie/ActivityProxy.cs:29,,,,未验
+S45-12,商城和付费权益,触发推送,未证为必需,独立扩展，未证为目标必需,,未实现,PushGiftPackProxy.OpenPack,Zombie/PushGiftPackProxy.cs:124,,,,未验
+S45-13,商城和付费权益,领地商城,未证为必需,独立扩展，未证为目标必需,,未实现,ManorProxy.RequestManorAdvanceShopData,Zombie/ManorProxy.cs:1267,,,,未验
+S46-01,开服冲榜,分期赛榜,未证为必需,独立扩展，未证为目标必需,,未实现,NewRankProxy.RequestInit,Zombie/NewRankProxy.cs:25,,,,未验
+S46-02,开服冲榜,领地关卡爬塔战力,未证为必需,独立扩展，未证为目标必需,,未实现,NewRankProxy.TryGetBoard,Zombie/NewRankProxy.cs:38,,,,未验
+S47-01,账号与客服,选服,未证为必需,独立扩展，未证为目标必需,,未实现,BootModule.RequestServerList,Zombie/BootModule.cs:128,,,,未验
+S47-02,账号与客服,平台登录,未证为必需,独立扩展，未证为目标必需,,未实现,BootModule.SdkLoginAsync,Zombie/BootModule.cs:177,,,,未验
+S47-03,账号与客服,服务公告,未证为必需,独立扩展，未证为目标必需,,未实现,BootModule.RequestServiceReport,Zombie/BootModule.cs:399,,,,未验
+S47-04,账号与客服,注销,未证为必需,独立扩展，未证为目标必需,,未实现,PlayerProxy.RequestPlayerDelete,Zombie/PlayerProxy.cs:666,,,,未验
+S47-05,账号与客服,问卷,未证为必需,独立扩展，未证为目标必需,,未实现,PlayerProxy.RequestQuestionnaireSubmit,Zombie/PlayerProxy.cs:600,,,,未验
+S47-06,账号与客服,兑换码,未证为必需,独立扩展，未证为目标必需,,未实现,PlayerProxy.ActivationCodeExchangeRequest,Zombie/PlayerProxy.cs:765,,,,未验
+S47-07,账号与客服,头像昵称授权,未证为必需,独立扩展，未证为目标必需,,未实现,PlayerProxy.RequestSyncWeChatAvatarAndName,Zombie/PlayerProxy.cs:574,,,,未验
+S47-08,账号与客服,客服入口,未证为必需,独立扩展，未证为目标必需,,待核,UIServiceView.OnInitialize,Zombie/UIServiceView.cs:7,,,,未验
+S48-01,支付结算,订单,未证为必需,独立扩展，未证为目标必需,,未实现,SDKProxy.RequestPay,Zombie/SDKProxy.cs:58,,,,未验
+S48-02,支付结算,直付,未证为必需,独立扩展，未证为目标必需,,未实现,SDKProxy.RequestDirectPay,Zombie/SDKProxy.cs:78,,,,未验
+S48-03,支付结算,代金券,未证为必需,独立扩展，未证为目标必需,,未实现,SDKProxy.RequestUseVoucher,Zombie/SDKProxy.cs:83,,,,未验
+S48-04,支付结算,取消,未证为必需,独立扩展，未证为目标必需,,未实现,SDKProxy.RequestPayCancel,Zombie/SDKProxy.cs:165,,,,未验
+S48-05,支付结算,到账通知,未证为必需,独立扩展，未证为目标必需,,未实现,SDKProxy.OnPayGotItemNotice,Zombie/SDKProxy.cs:172,,,,未验
+S49-01,微信互动,交流群,未证为必需,独立扩展，未证为目标必需,,未实现,WXProxy.RequestWXGroupData,Zombie/WXProxy.cs:103,,,,未验
+S49-02,微信互动,发布与撤回,未证为必需,独立扩展，未证为目标必需,,未实现,WXProxy.UploadWXGroupQrcode,Zombie/WXProxy.cs:122,,,,未验
+S49-03,微信互动,订阅,未证为必需,独立扩展，未证为目标必需,,未实现,WXProxy.WeChatMessageSubscribeActivityRequest,Zombie/WXProxy.cs:194,,,,未验
+S49-04,微信互动,订阅奖,未证为必需,独立扩展，未证为目标必需,,未实现,WXProxy.WeChatMessageSubscribeRewardRequest,Zombie/WXProxy.cs:215,,,,未验
+S49-05,微信互动,游戏圈任务,未证为必需,独立扩展，未证为目标必需,,未实现,TaskProxy.RequestWXGameClubTaskInit,Zombie/TaskProxy.cs:495,,,,未验
+S49-06,微信互动,分享礼包,未证为必需,独立扩展，未证为目标必需,,未实现,ActivityProxy.CreateShareGiftWxInvite,Zombie/ActivityProxy.cs:612,,,,未验
+S49-07,微信互动,分享入队,未证为必需,独立扩展，未证为目标必需,,未实现,ConvoyProxy.CreateWxShare,Zombie/ConvoyProxy.cs:103,,,,未验
+S49-08,微信互动,采集分享,未证为必需,独立扩展，未证为目标必需,,未实现,ManorProxy.CreateCollectHelpShare,Zombie/ManorProxy.cs:657,,,,未验
+S50-01,激励广告,观看回调与刷新,未证为必需,独立扩展，未证为目标必需,,未实现,WXFeatureManager.ShowRewardedVideoAd,Zombie/WXFeatureManager.cs:1379,,,,未验
+S51-01,宝箱积分,开启,未证为必需,独立扩展，未证为目标必需,,待核,BoxProxy.OpenBox,Zombie/BoxProxy.cs:39,,,,未验
+S51-02,宝箱积分,积分奖,未证为必需,独立扩展，未证为目标必需,,待核,BoxProxy.ReceivePoint,Zombie/BoxProxy.cs:54,,,,未验
+S52-01,召唤池,召唤,未证为必需,独立扩展，未证为目标必需,,待核,SummonProxy.RequestSummon,Zombie/SummonProxy.cs:38,,,,未验
+S53-01,据点争夺,搜索,导航冲突,独立扩展，未证为目标必需,,待核,TurfWarProxy.RequestSearch,Zombie/TurfWarProxy.cs:264,,,,未验
+S53-02,据点争夺,争夺,导航冲突,独立扩展，未证为目标必需,,待核,TurfWarProxy.StartBattle,Zombie/TurfWarProxy.cs:448,,,,未验
+S53-03,据点争夺,领奖,导航冲突,独立扩展，未证为目标必需,,待核,TurfWarProxy.ReceiveReward,Zombie/TurfWarProxy.cs:238,,,,未验
+S54-01,三日榜,分组与总榜,未证为必需,独立扩展，未证为目标必需,,待核,Day3RankProxy.RequestActivityData,Zombie/Day3RankProxy.cs:64,,,,未验
+S54-02,三日榜,积分奖励,未证为必需,独立扩展，未证为目标必需,,待核,Day3RankProxy.ReceivePointsReward,Zombie/Day3RankProxy.cs:120,,,,未验
+S55-01,跨服争霸,跨服活动,未证为必需,独立扩展，未证为目标必需,,待核,UIMainFunctionBtnsCom.OpenFunction,Zombie/UIMainFunctionBtnsCom.cs:86,,,,未验
+S90-01,公共服务,红点与刷新,基础支撑,回查系统工单验收边界，旧结论不作新签收,MW-005 in_progress,部分实现,RedDotProxy.OnInitialize,Zombie/RedDotProxy.cs:10,RefreshEntry,Systems/Battle/BattleSystem.cs:283|Systems/Battle/BattleSystem.cs:274|Systems/Battle/BattleSystem.cs:323,tools/task-dialogue-guide-foundation/SAVE.md,待分支联验
+S90-02,公共服务,会话生命周期,基础支撑,回查系统工单验收边界，旧结论不作新签收,MW-005 in_progress,部分实现,BootModule.EnterGame,Zombie/BootModule.cs:277,OnLoginSucceed,Systems/Master/MasterSystem.cs:83|Systems/Master/MasterSystem.cs:48,tools/task-dialogue-guide-foundation/SAVE.md,待分支联验
+S90-03,公共服务,条件与保存,基础支撑,回查系统工单验收边界，旧结论不作新签收,MW-005 in_progress,部分实现,PlayerProxy.IsMeetCondition,Zombie/PlayerProxy.cs:680,SaveIssuedTasks,Systems/Task/TaskSystem.cs:325|Systems/Task/TaskSystem.cs:174|Systems/Task/TaskSystem.cs:187|Systems/Task/TaskSystem.cs:256,tools/task-dialogue-guide-foundation/SAVE.md,待分支联验
