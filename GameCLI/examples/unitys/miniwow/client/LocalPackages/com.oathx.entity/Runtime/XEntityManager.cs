@@ -77,6 +77,11 @@ namespace Oathx.Entity
     /// </summary>
     public class XEntityManager
     {
+        /// <summary>Cache the existing simple-name key, never the entity instance.</summary>
+        private static class EntityKey<T> where T : XEntity
+        {
+            internal static readonly string name = typeof(T).Name;
+        }
         private static readonly XEntityManager instance = new XEntityManager();
 
         /// <summary>
@@ -173,7 +178,7 @@ namespace Oathx.Entity
         /// <returns></returns>
         public T CreateEntity<T>() where T : XEntity, new()
         {
-            string typeName = typeof(T).Name;
+            string typeName = EntityKey<T>.name;
             if (entitys.ContainsKey(typeName))
                 throw new ArgumentException($"Entity {typeName} already exists");
 
@@ -248,7 +253,7 @@ namespace Oathx.Entity
         /// <returns></returns>
         public T QueryEntity<T>() where T : XEntity
         {
-            string typeName = typeof(T).Name;
+            string typeName = EntityKey<T>.name;
             if (!entitys.TryGetValue(typeName, out var entity))
                 throw new NullReferenceException($"Entity {typeName} does not exist");
 
@@ -273,7 +278,7 @@ namespace Oathx.Entity
         /// <param name="cid"></param>
         public void DestroyEntity<T>() where T : XEntity
         {
-            string typeName = typeof(T).Name;
+            string typeName = EntityKey<T>.name;
             if (entitys.TryGetValue(typeName, out var entity))
             {
                 var attrs = entity.GetType().GetCustomAttributes(typeof(Initialize), true);

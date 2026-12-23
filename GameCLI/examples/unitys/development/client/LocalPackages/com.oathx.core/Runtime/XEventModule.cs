@@ -34,6 +34,28 @@ namespace Oathx.Core
     /// </summary>
     public abstract class XEventModule
     {
+        /// <summary>Keep the concrete event identity even for base-class and interface dispatch.</summary>
+        private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<System.Type, string> runtimeNames =
+            new System.Runtime.CompilerServices.ConditionalWeakTable<System.Type, string>();
+
+        private static class EventKey<T>
+        {
+            internal static readonly string name = typeof(T).Name;
+            private static readonly bool valueType = typeof(T).IsValueType;
+
+            /// <summary>Resolve the original runtime name without boxing value events.</summary>
+            internal static string Resolve(T entity)
+            {
+                if (valueType)
+                    return name;
+
+                var type = entity.GetType();
+                if (type == typeof(T))
+                    return name;
+
+                return runtimeNames.GetValue(type, key => key.Name);
+            }
+        }
         /// <summary>
         /// Tigger event class
         /// </summary>
@@ -221,7 +243,7 @@ namespace Oathx.Core
         /// <returns></returns>
         public virtual bool HasEvent<T>(T entity) where T : IEvent
         {
-            string typeName = entity.GetType().Name;
+            string typeName = EventKey<T>.Resolve(entity);
             if (listeners.TryGetValue(typeName, out var listener))
             {
                 return listener.events.Count > 0;
@@ -238,7 +260,7 @@ namespace Oathx.Core
         /// <returns></returns>
         public virtual bool Trigger<T>(T entity) where T : IEvent
         {
-            string typeName = entity.GetType().Name;
+            string typeName = EventKey<T>.Resolve(entity);
             if (!listeners.ContainsKey(typeName))
                 return false;
 
@@ -291,7 +313,7 @@ namespace Oathx.Core
             int id = listenerId;
             listenerId++;
 
-            string typeName = typeof(T).Name;
+            string typeName = EventKey<T>.name;
             if (!listeners.TryGetValue(typeName, out var listener))
             {
                 listener = new XTriggerListener() {
@@ -339,7 +361,7 @@ namespace Oathx.Core
         /// <returns></returns>
         public virtual bool Unsubscribe<T>(int eventId)
         {
-            string typeName = typeof(T).Name;
+            string typeName = EventKey<T>.name;
             if (listeners.TryGetValue(typeName, out var listener))
             {
                 var index = listener.events.FindIndex((v) => v.id == eventId);
@@ -359,7 +381,7 @@ namespace Oathx.Core
         /// <typeparam name="T"></typeparam>
         public virtual void Unsubscribe<T>()
         {
-            string typeName = typeof(T).Name;
+            string typeName = EventKey<T>.name;
             if (listeners.TryGetValue(typeName, out var listener))
             {
                 listener.events.Clear();
