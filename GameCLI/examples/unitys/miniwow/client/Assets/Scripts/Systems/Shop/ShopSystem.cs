@@ -29,6 +29,9 @@ public sealed class ShopSystem : RuntimeSystem
     /// <summary>Owns the catalog assets before the shell enters the framework's loading map.</summary>
     private HomeEntryRequested marketRequest;
 
+    /// <summary>Shared list template retained from catalog readiness until close or cancellation.</summary>
+    private UIAsset listTemplate;
+
     /// <summary>Installs only this system's event subscriptions.</summary>
     /// <returns>Whether subscriptions were installed.</returns>
     public override bool OnActive()
@@ -136,6 +139,7 @@ public sealed class ShopSystem : RuntimeSystem
         var first = Config.Excel.shopShowConfig.Values.OrderBy(row => row.Order).First(row => row.Feature == 0);
         entity.ChangePage(first.ID, entity.tier);
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
+        const string listPath = "Assets/Data/Widgets/Shop/UIMarketList.prefab";
         marketRequest = message;
         WidgetSpritePath.Prepare(MarketSprites(entity, home.village), OnPrepared);
 
@@ -153,16 +157,21 @@ public sealed class ShopSystem : RuntimeSystem
                 return;
             }
 
-            UIResourceManager.GetSingleton().LoadAsync<GameObject>(
-                "Assets/Data/Widgets/Shop/UIMarketList.prefab", OnList);
+            UIResourceManager.GetSingleton().LoadAsync<GameObject>(listPath, OnList);
         }
 
         /// <summary>Hands the loaded template to the matching shell.</summary>
         /// <param name="asset">Resolved list prefab.</param>
         void OnList(Object asset)
         {
+            var resources = UIResourceManager.GetSingleton();
+            var template = resources.GetLoadedAsset(listPath, asset);
             if (!ReferenceEquals(marketRequest, message))
+            {
+                resources.Release(template);
+
                 return;
+            }
 
             if (!(asset is GameObject prefab))
             {
@@ -171,7 +180,11 @@ public sealed class ShopSystem : RuntimeSystem
                 return;
             }
 
+            listTemplate = template;
+
             XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10005, visible = true });
+            if (!ReferenceEquals(marketRequest, message))
+                return;
 
             ui.OpenWidget<UIMarketShop>(widget =>
             {
@@ -182,7 +195,12 @@ public sealed class ShopSystem : RuntimeSystem
                     RefreshShop();
                 }
                 else
+                {
+                    resources.Release(listTemplate);
+                    listTemplate = null;
+
                     XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10005, visible = false });
+                }
             });
         }
     }
@@ -695,6 +713,9 @@ public sealed class ShopSystem : RuntimeSystem
         };
 
         UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
+        UIResourceManager.GetSingleton().Release(listTemplate);
+        listTemplate = null;
+
         XPluginUtility.FireEvent(new HomeFacilityPresentationChanged { systemId = 10005, visible = false });
     }
 }

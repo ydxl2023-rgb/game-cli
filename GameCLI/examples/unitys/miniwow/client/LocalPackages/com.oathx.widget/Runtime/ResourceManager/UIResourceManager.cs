@@ -63,12 +63,21 @@ namespace Oathx.Widget
         /// <summary>Request adapter installed for the current UI session.</summary>
         private UISender sender;
 
-        private readonly Dictionary<string, object> loading = new Dictionary<string, object>();
+        private sealed class PendingLoad
+        {
+            internal System.Type type;
+            internal bool preload;
 
-        /// <summary>
-        /// cache callbacks
-        /// </summary>
-        private readonly Dictionary<string, List<System.Action<Object>>> callbacks = new Dictionary<string, List<System.Action<Object>>>();
+            /// <summary>Preload observers are notified but do not each acquire a reference.</summary>
+            internal int owners;
+
+            internal readonly List<System.Action<Object>> consumers = new List<System.Action<Object>>();
+        }
+
+        /// <summary>Stops queued deliveries if a previous callback shuts down this session.</summary>
+        private int session;
+
+        private readonly Dictionary<string, PendingLoad> loading = new Dictionary<string, PendingLoad>();
 
         /// <summary>
         /// resource startup, set loader and cacher
@@ -93,104 +102,160 @@ namespace Oathx.Widget
         public void Shutdown()
         {
             sender = null;
+            session++;
             loading.Clear();
-            callbacks.Clear();
 
-            var sprites = (SyncSprite)MetadataSyncFactory.GetSingleton().GetAction(nameof(SyncSprite));
-            sprites.ClearPending();
+            ImageBinding.Clear();
 
             if (cacher != null)
                 cacher.Clear();
         }
 
-        /// <summary>
-        /// unload resource
-        /// </summary>
-        /// <param name="path"></param>
+        /// <summary>Release one ordinary owner by its original path.</summary>
+        /// <param name="path">Address passed to the loader.</param>
         public void Unload(string path)
         {
-            var asset = cacher.Find(path);
-            if (asset != null)
-            {
-                if (asset.Unref() <= 0)
-                    Resources.UnloadAsset(asset.obj);
-            }
+            if (!string.IsNullOrEmpty(path))
+                Release(cacher?.Find(path.ToLowerInvariant()));
         }
 
-        /// <summary>
-        /// unload resource
-        /// </summary>
-        /// <param name="obj"></param>
-        public void Unload(UnityEngine.Object obj)
+        /// <summary>Release a uniquely identifiable object from the default cache.</summary>
+        /// <param name="obj">Loaded object. Aliases require the path or entry overload.</param>
+        public void Unload(Object obj)
         {
-            if (cacher != null)
-            {
-                var address = obj.name;
-
-                var asset = cacher.Find(address);
-                if (asset != null)
-                {
-                    if (asset.Unref() <= 0)
-                    {
-                        Resources.UnloadAsset(asset.obj);
-
-                        // unload asset address and remove it
-                        cacher.Remove(address);
-                    }
-                }
-            }
+            if (obj && cacher is UIDefaultCacher cache)
+                Release(cache.FindUnique(obj));
         }
 
-        /// <summary>
-        /// load resource
-        /// </summary>
+        /// <summary>Find the exact cache entry in a successful completion without adding a reference.</summary>
+        /// <param name="path">Original loading address.</param>
+        /// <param name="value">Object received by the consumer.</param>
+        /// <returns>The acquired entry, or null for a failed or uncached load.</returns>
+        public UIAsset GetLoadedAsset(string path, Object value)
+        {
+            var asset = value ? cacher?.Find(path.ToLowerInvariant()) : null;
+
+            return asset != null && ReferenceEquals(asset.obj, value) ? asset : null;
+        }
+
+        /// <summary>Release only the acquired entry. Unity and bundle users can still share the native object.</summary>
+        /// <param name="asset">Entry retained by the consumer at completion.</param>
+        public void Release(UIAsset asset)
+        {
+            if (asset != null && ReferenceEquals(cacher?.Find(asset.name), asset)
+                && asset.refcount > (asset.preloaded ? 1 : 0) && asset.Unref() == 0)
+                cacher.Remove(asset.name);
+        }
+
+        /// <summary>Warm one resource and observe completion without acquiring a consumer reference.</summary>
+        /// <typeparam name="T">Requested resource type.</typeparam>
+        /// <param name="path">Resource path before normalization.</param>
+        /// <param name="done">Observer that borrows the warmed resource.</param>
+        /// <returns>Whether this call started the load or hit the cache.</returns>
+        public bool PreloadAsync<T>(string path, System.Action<Object> done) where T : Object
+        {
+            return BeginLoad(path, typeof(T), done,
+                (address, complete) => loader.LoadAsync<T>(address, complete), true);
+        }
+
+        /// <summary>Warms the cache once per address until eviction or shutdown.</summary>
+        public bool PreloadAsync<T>(string path) where T : Object
+        {
+            return LoadAsync<T>(path, null);
+        }
+
+        /// <summary>Warms a runtime-typed resource without acquiring a consumer reference.</summary>
+        public bool PreloadAsync(string path, System.Type type)
+        {
+            return LoadAsync(path, type, null);
+        }
+
+        /// <summary>Loads for a consumer. A null callback requests cache preloading.</summary>
         /// <typeparam name="T"></typeparam>
         /// <param name="path"></param>
         /// <param name="done"></param>
         /// <returns></returns>
         public bool LoadAsync<T>(string path, System.Action<Object> done) where T : Object
         {
-            return BeginLoad(path, done, (address, complete) => loader.LoadAsync<T>(address, complete));
+            return BeginLoad(path, typeof(T), done, (address, complete) => loader.LoadAsync<T>(address, complete));
         }
 
-        /// <summary>Loads an asset by runtime type and reports both success and failure.</summary>
+        /// <summary>Loads by runtime type. A null callback requests cache preloading.</summary>
         /// <param name="path">Resource path.</param>
         /// <param name="type">Requested Unity asset type.</param>
         /// <param name="done">Completion callback, receiving null on failure.</param>
         /// <returns>Whether a new load was accepted or a cached asset was available.</returns>
         public bool LoadAsync(string path, System.Type type, System.Action<Object> done)
         {
-            return BeginLoad(path, done, (address, complete) => loader.LoadAsync(address, type, complete));
+            return BeginLoad(path, type, done, (address, complete) => loader.LoadAsync(address, type, complete));
         }
 
         /// <summary>Coalesces one resource request while retaining every waiting consumer.</summary>
         /// <param name="path">Resource path before normalization.</param>
+        /// <param name="type">Asset type expected by the caller.</param>
         /// <param name="done">Consumer notified exactly once unless the manager is shut down.</param>
         /// <param name="start">Existing loader overload used to start this request.</param>
-        /// <returns>False when this consumer joined an existing load.</returns>
-        private bool BeginLoad(string path, System.Action<Object> done,
-            System.Func<string, System.Action<Object>, Coroutine> start)
+        /// <param name="preload">Whether a callback observes the shared cache owner.</param>
+        /// <returns>False when this consumer joined an existing load or was rejected.</returns>
+        private bool BeginLoad(string path, System.Type type, System.Action<Object> done,
+            System.Func<string, System.Action<Object>, Coroutine> start, bool preload = false)
         {
-            string address = path.ToLowerInvariant();
-            if (loading.ContainsKey(address))
+            preload |= done == null;
+            if (type == null || string.IsNullOrEmpty(path) || (preload && cacher == null))
             {
-                callbacks[address].Add(done);
+                Notify(done, null);
+                return false;
+            }
+
+            string address = path.ToLowerInvariant();
+            if (loading.TryGetValue(address, out var pending))
+            {
+                if (!type.IsAssignableFrom(pending.type))
+                    Notify(done, null);
+                else
+                {
+                    pending.preload |= preload;
+                    if (!preload)
+                        pending.owners++;
+                    if (done != null)
+                        pending.consumers.Add(done);
+                }
 
                 return false;
             }
 
             var asset = cacher != null ? cacher.Find(address) : null;
+            if (asset != null && !asset.obj)
+            {
+                cacher.Remove(address);
+                asset = null;
+            }
             if (asset != null)
             {
+                if (!type.IsInstanceOfType(asset.obj))
+                {
+                    Notify(done, null);
+                    return false;
+                }
+                if (preload && asset.preloaded)
+                {
+                    Notify(done, asset.obj);
+
+                    return true;
+                }
+
+                if (preload)
+                    asset.preloaded = true;
                 asset.Ref();
                 Notify(done, asset.obj);
 
                 return true;
             }
 
-            var request = new object();
+            var request = new PendingLoad { type = type, preload = preload, owners = preload ? 0 : 1 };
+            if (done != null)
+                request.consumers.Add(done);
             loading.Add(address, request);
-            callbacks.Add(address, new List<System.Action<Object>> { done });
             UICoroutine.Run(LoadResource(address, request, start));
 
             return true;
@@ -201,7 +266,7 @@ namespace Oathx.Widget
         /// <param name="request">Identity owned by this coalesced load.</param>
         /// <param name="start">Existing resource loader operation.</param>
         /// <returns>The resource loading continuation.</returns>
-        private IEnumerator LoadResource(string address, object request,
+        private IEnumerator LoadResource(string address, PendingLoad request,
             System.Func<string, System.Action<Object>, Coroutine> start)
         {
             bool completed = false;
@@ -235,21 +300,34 @@ namespace Oathx.Widget
         /// <param name="address">Normalized resource address.</param>
         /// <param name="request">Identity that must still own this address.</param>
         /// <param name="value">Loaded asset or null on failure.</param>
-        private void CompleteLoad(string address, object request, Object value)
+        private void CompleteLoad(string address, PendingLoad request, Object value)
         {
             if (!loading.TryGetValue(address, out var current) || !ReferenceEquals(current, request))
                 return;
 
-            var waiting = callbacks[address].ToArray();
             loading.Remove(address);
-            callbacks.Remove(address);
+            if (!request.type.IsInstanceOfType(value))
+                value = null;
             if (value && cacher != null)
-                cacher.Add(address, value);
+            {
+                var asset = cacher.Add(address, value);
+                asset.preloaded = request.preload;
+                // Add grants the first reference. Reserve every other owner before callbacks can release.
+                int owners = request.owners + (request.preload ? 1 : 0);
+                for (int i = 1; i < owners; ++i)
+                    asset.Ref();
+            }
             if (!value)
                 Debug.LogError("Unable to load UI resource: " + address);
 
-            foreach (var callback in waiting)
+            int activeSession = session;
+            foreach (var callback in request.consumers)
+            {
+                if (activeSession != session)
+                    break;
+
                 Notify(callback, value);
+            }
         }
 
         /// <summary>Isolates consumer exceptions so another queued completion cannot be lost.</summary>

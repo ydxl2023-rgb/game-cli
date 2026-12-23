@@ -121,6 +121,9 @@ namespace Oathx.Widget
 
     public class UIAsset
     {
+        /// <summary>One cache-owned reference, shared by all preloads until eviction.</summary>
+        internal bool preloaded;
+
         public string name;
         public UnityEngine.Object obj;
 
@@ -146,6 +149,26 @@ namespace Oathx.Widget
     public class UIDefaultCacher : UICacher
     {
         private readonly Dictionary<string, UIAsset> assets = new Dictionary<string, UIAsset>();
+
+        /// <summary>Resolve a legacy object release only when its address is unambiguous.</summary>
+        /// <param name="value">Exact object supplied by the caller.</param>
+        /// <returns>The sole matching cache entry or null for an absent or aliased object.</returns>
+        internal UIAsset FindUnique(Object value)
+        {
+            UIAsset result = null;
+            foreach (var entry in assets.Values)
+            {
+                if (!ReferenceEquals(entry.obj, value))
+                    continue;
+
+                if (result != null)
+                    return null;
+
+                result = entry;
+            }
+
+            return result;
+        }
 
         /// <summary>
         /// 

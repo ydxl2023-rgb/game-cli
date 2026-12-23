@@ -269,7 +269,17 @@ public sealed partial class UIManorCampaign : UIWidget<VMManorCampaign>
     private ManorCampaignView state;
 
     /// <summary>Sprite cache references owned by the campaign window.</summary>
-    private readonly HashSet<string> prepared = new HashSet<string>();
+    private readonly Dictionary<string, UIAsset> prepared = new Dictionary<string, UIAsset>();
+
+    /// <summary>Return prepared artwork when this non-cached page is discarded.</summary>
+    /// <param name="model">Model being released by the widget system.</param>
+    public override void Unref(VM model)
+    {
+        if (vm && ReferenceEquals(vm, model))
+            ReleasePrepared();
+
+        base.Unref(model);
+    }
 
     /// <summary>Release player input and in-flight playback.</summary>
     public override void Deactive()
@@ -279,10 +289,7 @@ public sealed partial class UIManorCampaign : UIWidget<VMManorCampaign>
         foreach (var action in actions.Concat(filters).Concat(removals))
             action.onClick.RemoveAllListeners();
 
-        foreach (string path in prepared)
-            UIResourceManager.GetSingleton().Unload(path);
-
-        prepared.Clear();
+        ReleasePrepared();
         state = null;
         base.Deactive();
     }
@@ -389,6 +396,15 @@ public sealed partial class UIManorCampaign : UIWidget<VMManorCampaign>
         return true;
     }
 
+    /// <summary>Release each successful campaign acquisition exactly once.</summary>
+    private void ReleasePrepared()
+    {
+        foreach (var asset in prepared.Values)
+            UIResourceManager.GetSingleton().Release(asset);
+
+        prepared.Clear();
+    }
+
     /// <summary>Open the same sprite paths used by SyncSprite before revealing the roster and results.</summary>
     /// <param name="view">Owned roster for this visit.</param>
     private void PrepareCampaignArt(ManorCampaignView view)
@@ -401,8 +417,12 @@ public sealed partial class UIManorCampaign : UIWidget<VMManorCampaign>
 
             UIResourceManager.GetSingleton().LoadAsync<Sprite>(address, sprite =>
             {
-                if (sprite && (!this || !isActiveAndEnabled || !prepared.Add(address)))
-                    UIResourceManager.GetSingleton().Unload(address);
+                var resources = UIResourceManager.GetSingleton();
+                var asset = resources.GetLoadedAsset(address, sprite);
+                if (asset != null && this && vm && isActiveAndEnabled && !prepared.ContainsKey(address))
+                    prepared.Add(address, asset);
+                else
+                    resources.Release(asset);
             });
         }
     }

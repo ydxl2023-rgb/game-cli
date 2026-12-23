@@ -67,10 +67,22 @@ namespace Oathx.Widget
                 throw new System.NullReferenceException("FancyGridViewCell missing IWidget component");
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="itemData"></param>
+        /// <summary>Return the previous row when a shortened list hides a pooled cell.</summary>
+        /// <param name="visible">Whether this cell is needed for a row.</param>
+        public override void SetVisible(bool visible)
+        {
+            if (!visible && widget)
+            {
+                var previous = widget.GetVM();
+                if (previous)
+                    widget.Unref(previous);
+            }
+
+            base.SetVisible(visible);
+        }
+
+        /// <summary>Transfer this cell to the supplied row.</summary>
+        /// <param name="vm">Next row model.</param>
         public override void UpdateContent(VM vm)
         {
             if (widget)
@@ -79,7 +91,7 @@ namespace Oathx.Widget
                 if (old)
                     widget.Unref(old);
 
-                if (!widget.Ref(vm))
+                if (!vm || !widget.Ref(vm))
                     SetVisible(false);
             }
         }

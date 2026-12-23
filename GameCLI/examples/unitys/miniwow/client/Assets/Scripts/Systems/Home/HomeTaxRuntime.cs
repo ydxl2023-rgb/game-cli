@@ -310,6 +310,7 @@ public sealed class HomeTaxRuntime
     private void RemoveFlight(int index)
     {
         var icon = flights[index].icon;
+        scene.GetPurchaseView().ReleaseDeliveryIcon(icon);
         if (icon)
         {
             icon.gameObject.SetActive(false);

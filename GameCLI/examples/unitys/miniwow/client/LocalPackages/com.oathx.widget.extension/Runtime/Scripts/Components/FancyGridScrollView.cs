@@ -37,7 +37,21 @@ namespace Oathx.Widget
         /// </summary>
         class CellGroup : DefaultCellGroup
         {
+            /// <summary>Retire the child bindings when the whole group leaves the viewport.</summary>
+            /// <param name="visible">Whether the group is needed by the current position.</param>
+            public override void SetVisible(bool visible)
+            {
+                if (!visible && IsVisible && Cells != null)
+                {
+                    foreach (var cell in Cells)
+                    {
+                        if (cell && cell.IsVisible)
+                            cell.SetVisible(false);
+                    }
+                }
 
+                base.SetVisible(visible);
+            }
         }
 
         /// <summary>
@@ -79,6 +93,9 @@ namespace Oathx.Widget
         /// 
         /// </summary>
         protected IList<VM> items = new List<VM>();
+
+        /// <summary>Current source for incremental cell updates.</summary>
+        private IContainer source;
 
         /// <summary>
         /// 
@@ -151,15 +168,8 @@ namespace Oathx.Widget
         /// <param name="element"></param>
         public virtual void Remove(VM element)
         {
-            if (element)
-            {
-                int index = items.IndexOf(element);
-                if (index >= 0)
-                {
-                    items.RemoveAt(index);
-                    UpdateContents(items);
-                }
-            }
+            if (items.Remove(element))
+                UpdateContents(items);
         }
 
         /// <summary>
@@ -211,6 +221,49 @@ namespace Oathx.Widget
             UpdateSelection(index);
 
             JumpTo(index, GetAlignment(alignment));
+        }
+
+        /// <summary>Detach old notifications before reusing the grid for another list.</summary>
+        /// <param name="container">New model collection or null when unbinding.</param>
+        internal void BindSource(IContainer container)
+        {
+            if (source != null)
+                source.containerChange -= OnContainerChanged;
+
+            source = container;
+            if (source != null)
+                source.containerChange += OnContainerChanged;
+
+            RefreshSource();
+        }
+
+        /// <summary>Read current source order without allocating an intermediate array.</summary>
+        private void RefreshSource()
+        {
+            items.Clear();
+            if (source != null)
+            {
+                for (int i = 0; i < source.Count; i++)
+                    items.Add(source.GetAt(i));
+            }
+
+            if (source != null || (initialized && DataCount > 0 && cellContainer && Scroller))
+                UpdateContents(items);
+        }
+
+        /// <summary>Apply only the current list's mutations.</summary>
+        /// <param name="sender">Source list.</param>
+        /// <param name="operation">Reported mutation.</param>
+        /// <param name="index">Source position.</param>
+        /// <param name="element">Changed cell model.</param>
+        private void OnContainerChanged(IContainer sender, ContainerOpCode operation, int index, VM element)
+        {
+            if (operation == ContainerOpCode.Added)
+                Add(element);
+            else if (operation == ContainerOpCode.Remove)
+                Remove(element);
+            else if (operation == ContainerOpCode.Modify)
+                RefreshSource();
         }
 
         /// <summary>

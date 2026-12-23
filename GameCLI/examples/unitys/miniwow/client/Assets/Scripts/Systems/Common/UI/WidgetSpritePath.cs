@@ -41,7 +41,7 @@ public static class WidgetSpritePath
         bool loaded = true;
         var manager = UIResourceManager.GetSingleton();
         foreach (string address in addresses)
-            manager.LoadAsync<Sprite>(address, OnSprite);
+            manager.PreloadAsync<Sprite>(address, OnSprite);
 
         /// <summary>Counts completions because an in-flight request may have multiple consumers.</summary>
         /// <param name="value">Cached sprite or the loader's failure result.</param>

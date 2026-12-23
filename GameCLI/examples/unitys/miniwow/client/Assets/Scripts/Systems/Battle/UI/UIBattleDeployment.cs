@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Oathx.Widget;
 using UnityEngine;
@@ -88,6 +89,25 @@ public sealed class UIBattleDeployment : UIWidget<VMBattleDeployment>
 
     /// <summary>The existing provider for actual equipment ownership counts.</summary>
     private BlacksmithEntity blacksmith;
+
+    /// <summary>Artwork shared by the current roster across scrolling and profession filters.</summary>
+    private Dictionary<string, UIAsset> cardAssets;
+
+    /// <summary>Return the roster's references independently of the visible cells.</summary>
+    /// <param name="value">View model being detached.</param>
+    public override void Unref(VM value)
+    {
+        if (vm && ReferenceEquals(vm, value) && cardAssets != null)
+        {
+            var resources = UIResourceManager.GetSingleton();
+            foreach (var asset in cardAssets.Values)
+                resources.Release(asset);
+
+            cardAssets = null;
+        }
+
+        base.Unref(value);
+    }
 
     /// <summary>Releases page-owned projection references.</summary>
     public override void Deactive()
@@ -184,6 +204,7 @@ public sealed class UIBattleDeployment : UIWidget<VMBattleDeployment>
     /// <returns>Whether all display bindings were established.</returns>
     protected override bool Bind()
     {
+        cardAssets = new Dictionary<string, UIAsset>(StringComparer.OrdinalIgnoreCase);
         vm.CloseClick = Send<ReqBattleDeploymentClose>;
         vm.FastClick = Send<ReqBattleDeploymentFast>;
         vm.AllClick = OnAllClick;
@@ -199,6 +220,29 @@ public sealed class UIBattleDeployment : UIWidget<VMBattleDeployment>
         vm.Heroes = new VList<VMBattleDeploymentHero>();
 
         return true;
+    }
+
+    /// <summary>Acquire each address once before the hero page or recycled cells release their copies.</summary>
+    /// <param name="path">Artwork used in this roster.</param>
+    private void HoldCardAsset(string path)
+    {
+        if (string.IsNullOrEmpty(path) || cardAssets.ContainsKey(path))
+            return;
+
+        var roster = cardAssets;
+        roster.Add(path, null);
+        var resources = UIResourceManager.GetSingleton();
+
+        resources.LoadAsync<Sprite>(path, value =>
+        {
+            var asset = resources.GetLoadedAsset(path, value);
+            if (cardAssets != roster)
+                resources.Release(asset);
+            else if (asset != null)
+                roster[path] = asset;
+            else
+                roster.Remove(path);
+        });
     }
 
     /// <summary>Publishes complete card sets and refreshes selection in place for an unchanged roster.</summary>
@@ -231,6 +275,10 @@ public sealed class UIBattleDeployment : UIWidget<VMBattleDeployment>
             {
                 int appearance = Appearance(id);
                 var definition = Config.Excel.blacksmithHeroConfig[id];
+                HoldCardAsset(halfPaths[appearance]);
+                HoldCardAsset(cardFramePaths[appearance]);
+                HoldCardAsset(nameBackingPaths[appearance]);
+                HoldCardAsset(definition.TradeIconPath);
                 row.Half = halfPaths[appearance];
                 row.CardFrame = cardFramePaths[appearance];
                 row.NameBacking = nameBackingPaths[appearance];

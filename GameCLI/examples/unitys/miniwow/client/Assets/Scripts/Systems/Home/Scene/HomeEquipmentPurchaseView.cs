@@ -9,6 +9,9 @@ using UnityEngine.UI;
 [DefaultExecutionOrder(120)]
 public sealed class HomeEquipmentPurchaseView : MonoBehaviour
 {
+    /// <summary>Tax icons currently waiting to launch or in flight.</summary>
+    private readonly Dictionary<RectTransform, UIAsset> deliveries = new Dictionary<RectTransform, UIAsset>();
+
     /// <summary>Scene camera already used by the existing Home presentation.</summary>
     [SerializeField]
     private Camera sceneCamera;
@@ -287,6 +290,10 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
         }
 
         visuals.Clear();
+        foreach (var delivery in deliveries.Values)
+            UIResourceManager.GetSingleton().Release(delivery);
+
+        deliveries.Clear();
         foreach (int heroId in new List<int>(results.Keys))
             RemoveResult(heroId);
     }
@@ -300,16 +307,37 @@ public sealed class HomeEquipmentPurchaseView : MonoBehaviour
         var image = icon.GetComponentInChildren<Image>(true);
         image.enabled = false;
 
-        Oathx.Widget.UIResourceManager.GetSingleton().LoadAsync<Sprite>(path, loaded =>
+        deliveries.Add(icon, null);
+        var resources = UIResourceManager.GetSingleton();
+
+        resources.LoadAsync<Sprite>(path, loaded =>
         {
-            if (image && loaded is Sprite sprite)
+            var asset = resources.GetLoadedAsset(path, loaded);
+            if (image && loaded is Sprite sprite && deliveries.ContainsKey(icon))
             {
+                deliveries[icon] = asset;
+
                 image.sprite = sprite;
                 image.enabled = true;
+            }
+            else
+            {
+                resources.Release(asset);
             }
         });
 
         return icon;
+    }
+
+    /// <summary>Retire a tax icon even when the flight was cancelled before launch.</summary>
+    /// <param name="icon">Instance created for this individual flight.</param>
+    public void ReleaseDeliveryIcon(RectTransform icon)
+    {
+        if (deliveries.TryGetValue(icon, out var asset))
+        {
+            deliveries.Remove(icon);
+            UIResourceManager.GetSingleton().Release(asset);
+        }
     }
 
     /// <summary>Projects the original world mount through the existing Home camera and canvas.</summary>

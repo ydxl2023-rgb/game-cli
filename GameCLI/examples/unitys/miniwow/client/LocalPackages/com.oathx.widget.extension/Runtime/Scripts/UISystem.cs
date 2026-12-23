@@ -90,6 +90,12 @@ namespace Oathx.Widget
         /// </summary>
         protected readonly Dictionary<IWidget, int> openGenerations = new Dictionary<IWidget, int>();
 
+        /// <summary>Templates retained for the lifetime of each asynchronous page, including hidden pages.</summary>
+        private readonly Dictionary<IWidget, UIAsset> templates = new Dictionary<IWidget, UIAsset>();
+
+        /// <summary>Do not allow a closing callback to reopen a page while disposing this UI session.</summary>
+        private bool clearing;
+
         private static readonly int OpenStateHash = Animator.StringToHash("Open");
 
         private static readonly int CloseStateHash = Animator.StringToHash("Close");
@@ -233,29 +239,55 @@ namespace Oathx.Widget
         /// </summary>
         public void Clearup()
         {
-            // clear widget stacks
-            currents.Clear();
+            if (clearing)
+                return;
 
+            clearing = true;
             loadingMap.Clear();
-
-            foreach (var widget in widgets.Values.ToList())
+            try
             {
-                if (IsWidgetAlive(widget))
+                var pages = currents.Concat(widgets.Values).Concat(openGenerations.Keys)
+                    .Concat(templates.Keys).Distinct().ToArray();
+                foreach (var page in pages)
                 {
+                    if (!IsWidgetAlive(page))
+                        continue;
+
                     try
                     {
-                        CloseWidget(widget.GetType(), null, true);
+                        if (currents.Contains(page) || widgets.ContainsValue(page))
+                            DispatchWidgetEvent(page, false);
+
+                        if (page.setting.cache)
+                            page.Deactive();
                     }
-                    catch (System.Exception ex)
+                    catch (System.Exception exception)
                     {
-                        string widgetName = widget ? widget.name : "DestroyedWidget";
-                        Debug.LogError($"[UISystem] Error closing widget {widgetName}: {ex.Message}");
+                        Debug.LogException(exception);
+                    }
+
+                    try
+                    {
+                        DestroyPage(page);
+                    }
+                    catch (System.Exception exception)
+                    {
+                        Debug.LogException(exception);
                     }
                 }
-            }
 
-            // clear all
-            widgets.Clear();
+                currents.Clear();
+                widgets.Clear();
+                openGenerations.Clear();
+                foreach (var template in templates.Values)
+                    UIResourceManager.GetSingleton().Release(template);
+
+                templates.Clear();
+            }
+            finally
+            {
+                clearing = false;
+            }
         }
 
         /// <summary>
@@ -357,205 +389,145 @@ namespace Oathx.Widget
                 return false;
             }
 
-            var top = currents[currents.Count - 1];
-            if (top == widget)
-            {
-#if UNITY_EDITOR
-                Debug.Log($"[UISystem] Remove widget {widget.name}");
-#endif
-                currents.Remove(widget);
-            }
-
-            return true;
+            return currents.Remove(widget);
         }
 
-        /// <summary>
-        /// create widget
-        /// </summary>
-        /// <typeparam name="T"></typeparam>
-        /// <param name="styleId"></param>
-        /// <param name="path"></param>
-        /// <param name="prefab"></param>
-        /// <param name="cache"></param>
-        /// <param name="parent"></param>
-        /// <returns></returns>
-        private T CreateWidget<T>(string name, string path, GameObject prefab, ConfigAttribute setting, Transform parent) where T : IWidget, new()
+        /// <summary>Create and bind a page before publishing it to the widget cache.</summary>
+        /// <param name="widgetType">Requested page component.</param>
+        /// <param name="path">Prefab address for diagnostics.</param>
+        /// <param name="prefab">Loaded template.</param>
+        /// <param name="setting">Page configuration.</param>
+        /// <param name="parent">Target layer or parent.</param>
+        /// <returns>The bound page or null after a rejected binding.</returns>
+        private IWidget CreateWidget(System.Type widgetType, string path, GameObject prefab,
+            ConfigAttribute setting, Transform parent)
         {
             GameObject widgetGo = GameObject.Instantiate(prefab);
             if (!widgetGo)
-                throw new System.NullReferenceException();
+                throw new System.NullReferenceException(path);
 
-            widgetGo.transform.position = Vector3.zero;
-            widgetGo.transform.SetParent(parent, false);
-
-            // set widget type name
-            widgetGo.name = name;
-
-            RectTransform rt = widgetGo.GetComponent<RectTransform>();
-            if (rt)
+            try
             {
-                rt.offsetMax = Vector2.zero;
-                rt.offsetMin = Vector2.zero;
-                rt.localScale = Vector3.one;
-                rt.localPosition = Vector3.zero;
-            }
+                widgetGo.transform.position = Vector3.zero;
+                widgetGo.transform.SetParent(parent, false);
+                widgetGo.name = widgetType.Name;
 
-            T widget = widgetGo.GetComponent<T>();
-            if (!widget)
-                widget = widgetGo.AddComponent<T>();
-
-            if (!BindWidget(widget, widgetGo, setting))
-                return null;
-
-            if (setting.cache)
-                widgets[name] = widget;
-
-#if UNITY_EDITOR
-            Debug.Log($"[UISystem] Create Widget name [{name}] cache [{setting.cache}] path [{path}]");
-#endif
-
-            return widget;
-        }
-
-        /// <summary>
-        /// create widdget
-        /// </summary>
-        /// <param name="widgetType"></param>
-        /// <param name="path"></param>
-        /// <param name="prefab"></param>
-        /// <param name="cache"></param>
-        /// <param name="parent"></param>
-        /// <returns></returns>
-        private IWidget CreateWidget(System.Type widgetType, string path, GameObject prefab, ConfigAttribute setting, Transform parent)
-        {
-            GameObject widgetGo = GameObject.Instantiate(prefab);
-            if (!widgetGo)
-                throw new System.NullReferenceException();
-
-            widgetGo.transform.position = Vector3.zero;
-            widgetGo.transform.SetParent(parent, false);
-
-            string widgetName = widgetType.Name;
-            // set widget type name
-            widgetGo.name = widgetName;
-
-            RectTransform rt = widgetGo.GetComponent<RectTransform>();
-            if (rt)
-            {
-                rt.offsetMax = Vector2.zero;
-                rt.offsetMin = Vector2.zero;
-                rt.localScale = Vector3.one;
-                rt.localPosition = Vector3.zero;
-            }
-
-            var widget = (IWidget)widgetGo.GetComponent(widgetType);
-            if (!widget)
-                widget = (IWidget)widgetGo.AddComponent(widgetType);
-
-            if (!BindWidget(widget, widgetGo, setting))
-                return null;
-            
-            if (setting.cache)
-                widgets[widgetName] = widget;
-
-#if UNITY_EDITOR
-            Debug.Log($"[UISystem] Create Widget {widgetName.ToLower()} cache {setting.cache} path {path}");
-#endif
-
-            return widget;
-        }
-
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <typeparam name="T"></typeparam>
-        /// <param name="path"></param>
-        /// <param name="complete"></param>
-        /// <param name="cache"></param>
-        /// <param name="parent"></param>
-        public void LoadAsyncWidget<T>(string path, System.Action<T> complete, ConfigAttribute setting, Transform parent) where T : IWidget, new()
-        {
-            string widgetName = typeof(T).Name;
-            if (widgets.ContainsKey(widgetName))
-            {
-                complete?.Invoke((T)widgets[widgetName]);
-            }
-            else
-            {
-                if (!loadingMap.ContainsKey(widgetName))
+                RectTransform rt = widgetGo.GetComponent<RectTransform>();
+                if (rt)
                 {
-                    var request = new object();
-                    loadingMap[widgetName] = request;
-
-                    UIResourceManager.GetSingleton().LoadAsync<GameObject>(path, (prefab) =>
-                    {
-                        // A closed or replaced request must never create a stale page.
-                        if (!loadingMap.TryGetValue(widgetName, out var current) || !ReferenceEquals(current, request))
-                            return;
-
-                        loadingMap.Remove(widgetName);
-                        if (!prefab || !parent)
-                        {
-                            complete?.Invoke(null);
-
-                            return;
-                        }
-
-                        T widget = CreateWidget<T>(widgetName, path, prefab as GameObject, setting, parent);
-#if UNITY_EDITOR
-                        Debug.Log($"[UISystem] Load widget [{widgetName}]");
-#endif
-                        complete?.Invoke(widget);
-                    });
+                    rt.offsetMax = Vector2.zero;
+                    rt.offsetMin = Vector2.zero;
+                    rt.localScale = Vector3.one;
+                    rt.localPosition = Vector3.zero;
                 }
+
+                var widget = (IWidget)widgetGo.GetComponent(widgetType);
+                if (!widget)
+                    widget = (IWidget)widgetGo.AddComponent(widgetType);
+
+                if (!BindWidget(widget, widgetGo, setting))
+                    return null;
+
+                if (setting.cache)
+                    widgets[widgetType.Name] = widget;
+
+#if UNITY_EDITOR
+                Debug.Log($"[UISystem] Create Widget {widgetType.Name} cache {setting.cache} path {path}");
+#endif
+
+                return widget;
+            }
+            catch
+            {
+                Destroy(widgetGo);
+                throw;
             }
         }
 
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <param name="widgetType"></param>
-        /// <param name="path"></param>
-        /// <param name="complete"></param>
-        /// <param name="cache"></param>
-        /// <param name="parent"></param>
-        public void LoadAsyncWidget(System.Type widgetType, string path, System.Action<IWidget> complete, ConfigAttribute setting, Transform parent)
+        /// <summary>Use the same request ownership as runtime-typed callers.</summary>
+        /// <typeparam name="T">Requested page component.</typeparam>
+        /// <param name="path">Template address.</param>
+        /// <param name="complete">Completion callback.</param>
+        /// <param name="setting">Page configuration.</param>
+        /// <param name="parent">Target layer or parent.</param>
+        public void LoadAsyncWidget<T>(string path, System.Action<T> complete, ConfigAttribute setting,
+            Transform parent) where T : IWidget, new()
+        {
+            LoadAsyncWidget(typeof(T), path, page => complete?.Invoke((T)page), setting, parent);
+        }
+
+        /// <summary>Only the first request for a page owns its completion and template.</summary>
+        /// <param name="widgetType">Requested page component.</param>
+        /// <param name="path">Template address.</param>
+        /// <param name="complete">Completion callback.</param>
+        /// <param name="setting">Page configuration.</param>
+        /// <param name="parent">Target layer or parent.</param>
+        public void LoadAsyncWidget(System.Type widgetType, string path, System.Action<IWidget> complete,
+            ConfigAttribute setting, Transform parent)
         {
             string widgetName = widgetType.Name;
-            if (widgets.ContainsKey(widgetName))
+            if (clearing)
+                return;
+
+            if (widgets.TryGetValue(widgetName, out var cached) && IsWidgetAlive(cached))
             {
-                complete?.Invoke(widgets[widgetName]);
+                complete?.Invoke(cached);
+
+                return;
             }
-            else
+
+            if (loadingMap.ContainsKey(widgetName))
+                return;
+
+            var request = new object();
+            loadingMap.Add(widgetName, request);
+            var resources = UIResourceManager.GetSingleton();
+
+            resources.LoadAsync<GameObject>(path, prefab =>
             {
-                if (!loadingMap.ContainsKey(widgetName))
+                var template = resources.GetLoadedAsset(path, prefab);
+                if (!loadingMap.TryGetValue(widgetName, out var current) || !ReferenceEquals(current, request))
                 {
-                    var request = new object();
-                    loadingMap[widgetName] = request;
+                    resources.Release(template);
 
-                    UIResourceManager.GetSingleton().LoadAsync<GameObject>(path, (prefab) =>
-                    {
-                        // A closed or replaced request must never create a stale page.
-                        if (!loadingMap.TryGetValue(widgetName, out var current) || !ReferenceEquals(current, request))
-                            return;
-
-                        loadingMap.Remove(widgetName);
-                        if (!prefab || !parent)
-                        {
-                            complete?.Invoke(null);
-
-                            return;
-                        }
-
-                        IWidget widget = CreateWidget(widgetType, path, prefab as GameObject, setting, parent);
-#if UNITY_EDITOR
-                        Debug.Log($"[UISystem] Load widget {widgetName}");
-#endif
-                        complete?.Invoke(widget);
-                    });
+                    return;
                 }
-            }
+
+                IWidget page = null;
+                try
+                {
+                    if (prefab && parent)
+                        page = CreateWidget(widgetType, path, (GameObject)prefab, setting, parent);
+                }
+                catch (System.Exception exception)
+                {
+                    Debug.LogException(exception);
+                }
+
+                if (!loadingMap.TryGetValue(widgetName, out current) || !ReferenceEquals(current, request))
+                {
+                    resources.Release(template);
+                    if (page)
+                        DestroyPage(page);
+
+                    return;
+                }
+
+                loadingMap.Remove(widgetName);
+                if (page)
+                {
+                    templates.Add(page, template);
+#if UNITY_2022_2_OR_NEWER
+                    page.destroyCancellationToken.Register(() => ForgetPage(page));
+#endif
+                }
+                else
+                {
+                    resources.Release(template);
+                }
+
+                complete?.Invoke(page);
+            });
         }
 
         /// <summary>
@@ -602,7 +574,7 @@ namespace Oathx.Widget
             if (!prefab)
                 throw new System.NullReferenceException(path);
 
-            return CreateWidget<T>(widgetName, path, prefab, setting, parent);
+            return (T)CreateWidget(typeof(T), path, prefab, setting, parent);
         }
 
         /// <summary>Activate the widget, notify the application, then complete its open request.</summary>
@@ -616,7 +588,25 @@ namespace Oathx.Widget
             // 使该界面仍在等待中的关闭动画收尾失效（关闭中途重开即打断）
             openGenerations[widget] = GetCurrentGeneration(widget) + 1;
 
-            widget.Active();
+            bool active = false;
+            try
+            {
+                active = widget.Active();
+            }
+            catch (System.Exception exception)
+            {
+                Debug.LogException(exception, widget);
+            }
+
+            if (!active)
+            {
+                if (IsWidgetAlive(widget))
+                    DestroyPage(widget);
+
+                done?.Invoke(null);
+
+                return;
+            }
 
             // 关闭中途重开的恢复：Animator 拉回 Open 态并解锁交互
             var animator = widget.gameObject.GetComponent<Animator>();
@@ -633,7 +623,7 @@ namespace Oathx.Widget
             }
 
             DispatchWidgetEvent(widget, true);
-            done?.Invoke(widget);
+            done?.Invoke(widget && currents.Contains(widget) ? widget : null);
         }
 
         /// <summary>
@@ -645,6 +635,9 @@ namespace Oathx.Widget
         /// <returns></returns>
         public bool OpenWidget<T>(System.Action<T> complete, Transform parent = null) where T : IWidget
         {
+            if (clearing)
+                return false;
+
             System.Type widgetType = typeof(T);
 
             var attrs = widgetType.GetCustomAttributes(true);
@@ -661,10 +654,9 @@ namespace Oathx.Widget
             }
 
             ConfigAttribute setting = customModleAttributes[widgetType.Name];
-            if (widgets.ContainsKey(widgetType.Name))
+            if (widgets.TryGetValue(widgetType.Name, out var existing) && IsWidgetAlive(existing))
             {
-                T widget = (T)widgets[widgetType.Name];
-                NotifyOpenWidget(widget, complete);
+                NotifyOpenWidget((T)existing, complete);
             }
             else
             {
@@ -679,7 +671,8 @@ namespace Oathx.Widget
                     setting.createAt = System.DateTime.Now.Ticks;
                     int millisecond = System.DateTime.Now.Millisecond;
 #endif
-                    LoadAsyncWidget(widgetType, setting.path, (widget) => {
+                    LoadAsyncWidget(widgetType, setting.path, widget =>
+                    {
 #if UNITY_EDITOR
                         setting.loadTime = System.DateTime.Now.Millisecond - millisecond;
 #endif
@@ -941,14 +934,21 @@ namespace Oathx.Widget
         {
             if (!IsWidgetAlive(widget))
             {
-                widgets.Remove(widgetName);
+                if (!ReferenceEquals(widget, null))
+                    ForgetPage(widget);
+
                 complete?.Invoke();
                 return;
             }
 
-            DispatchWidgetEvent(widget, false);
-
             int generation = GetCurrentGeneration(widget);
+            DispatchWidgetEvent(widget, false);
+            if (!widget || GetCurrentGeneration(widget) != generation)
+            {
+                complete?.Invoke();
+
+                return;
+            }
 
             Animator animator = immediate ? null : widget.gameObject.GetComponent<Animator>();
             if (animator && animator.enabled && animator.runtimeAnimatorController
@@ -1003,8 +1003,7 @@ namespace Oathx.Widget
         {
             if (!IsWidgetAlive(widget))
             {
-                widgets.Remove(widgetName);
-                openGenerations.Remove(widget);
+                ForgetPage(widget);
                 complete?.Invoke();
                 return;
             }
@@ -1019,22 +1018,9 @@ namespace Oathx.Widget
             // 收尾前递增代际，使同一界面仍挂着的其它关闭等待全部失效
             openGenerations[widget] = generation + 1;
 
-            ConfigAttribute setting = customModleAttributes[widgetName];
-            if (!setting.cache)
+            if (!widget.setting.cache)
             {
-                var vm = widget.GetVM();
-                if (vm)
-                {
-                    widget.Unref(vm);
-                }
-
-                Destroy(widget.gameObject);
-
-#if UNITY_EDITOR || UNITY_DEVELOP
-                Debug.Log($"[UISystem] Destroy widget [{widgetName}]");
-#endif
-                widgets.Remove(widgetName);
-                openGenerations.Remove(widget);
+                DestroyPage(widget);
             }
             else
             {
@@ -1046,6 +1032,42 @@ namespace Oathx.Widget
             Debug.Log($"[UISystem] Unload widget [{widgetName}]");
 #endif
             complete?.Invoke();
+        }
+
+        /// <summary>End binding ownership even when a page fails during teardown.</summary>
+        /// <param name="widget">Non-cached or evicted page.</param>
+        private void DestroyPage(IWidget widget)
+        {
+            try
+            {
+                var model = widget.GetVM();
+                if (model)
+                    widget.Unref(model);
+            }
+            finally
+            {
+                if (widget)
+                    Destroy(widget.gameObject);
+
+                ForgetPage(widget);
+            }
+        }
+
+        /// <summary>Remove only this instance, including when its parent destroyed it externally.</summary>
+        /// <param name="widget">Retiring instance.</param>
+        private void ForgetPage(IWidget widget)
+        {
+            string key = widget.GetType().Name;
+            if (widgets.TryGetValue(key, out var cached) && ReferenceEquals(cached, widget))
+                widgets.Remove(key);
+
+            currents.Remove(widget);
+            openGenerations.Remove(widget);
+            if (templates.TryGetValue(widget, out var template))
+            {
+                templates.Remove(widget);
+                UIResourceManager.GetSingleton().Release(template);
+            }
         }
 
         private int GetCurrentGeneration(IWidget widget)

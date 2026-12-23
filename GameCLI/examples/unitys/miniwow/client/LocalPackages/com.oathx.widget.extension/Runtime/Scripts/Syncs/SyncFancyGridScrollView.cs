@@ -1,6 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
-using System.Diagnostics;
 using UnityEngine;
 
 namespace Oathx.Widget
@@ -11,37 +8,19 @@ namespace Oathx.Widget
     {
         public void Sync(string propertyName, object value, Property property, Component component)
         {
-            if (component is FancyGridScrollView fancyGridView)
-            {
-                if (value is IContainer container)
-                {
-                    container.containerChange += (sender, opCode, index, element) => {
-                        switch (opCode)
-                        {
-                            case ContainerOpCode.Added:
-                                fancyGridView.Add(element);
-                                break;
-
-                            case ContainerOpCode.Remove:
-                                fancyGridView.Remove(element);
-                                break;
-                        }
-                    };
-
-                    if (container.TryToArray(out var elements))
-                    {
-                        fancyGridView.UpdateContents(elements);
-                    }
-                }
-            }
-            else
-            {
+            if (!(component is FancyGridScrollView grid))
                 throw new System.ArgumentNullException($"The bound component {component.GetType().Name} and synchronizer [FancyGridView] do not match");
-            }
+
+            grid.BindSource(value as IContainer);
         }
 
         public void UnSync(Property property)
-        {            
+        {
+            foreach (var component in property.components)
+            {
+                if (component is FancyGridScrollView grid && grid)
+                    grid.BindSource(null);
+            }
         }
     }
 
@@ -72,12 +51,8 @@ namespace Oathx.Widget
         {
             foreach (var component in property.components)
             {
-                if (component is IWidget widget)
-                {
-                    var vm = widget.GetVM();
-                    if (vm)
-                        widget.Unref(vm);
-                }
+                if (component is FancyGridScrollView grid && grid)
+                    grid.SetCellClicked(null);
             }
         }
     }

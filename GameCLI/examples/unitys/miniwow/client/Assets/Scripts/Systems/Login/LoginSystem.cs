@@ -79,6 +79,11 @@ public sealed class LoginSystem : RuntimeSystem
     /// <param name="widget">The opened login page.</param>
     private void OnLoginOpened(UILogin widget)
     {
+        if (!widget)
+            return;
+
+        // Keep the entry template ready for the handoff after the town scene is unloaded.
+        UIResourceManager.GetSingleton().PreloadAsync<UnityEngine.GameObject>(widget.setting.path);
         var login = XEntityManager.GetSingleton().QueryEntity<LoginEntity>();
         if (widget.Invalidate(login))
             XApp.GetSingleton().HideLaunch();

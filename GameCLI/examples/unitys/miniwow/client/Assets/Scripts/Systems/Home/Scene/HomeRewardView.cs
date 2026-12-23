@@ -34,6 +34,9 @@ public sealed class HomeRewardView : MonoBehaviour
     /// <summary>Transient authored instances owned by the current animation.</summary>
     private readonly List<GameObject> rewardInstances = new List<GameObject>();
 
+    /// <summary>Dynamic icons owned by the current reward batch, excluding serialized sprites.</summary>
+    private UIAsset[] rewardAssets;
+
     /// <summary>Owned playback released with the page.</summary>
     private Coroutine rewardPlayback;
 
@@ -111,6 +114,8 @@ public sealed class HomeRewardView : MonoBehaviour
                 yield return null;
 
             var rewards = pendingRewards.Dequeue();
+            var assets = new UIAsset[rewards.Length];
+            rewardAssets = assets;
             var sprites = new Sprite[rewards.Length];
             var names = new int[rewards.Length];
             int loading = 0;
@@ -153,7 +158,18 @@ public sealed class HomeRewardView : MonoBehaviour
 
                 UIResourceManager.GetSingleton().LoadAsync<Sprite>(path, loaded =>
                 {
-                    sprites[targetIndex] = loaded as Sprite;
+                    var resources = UIResourceManager.GetSingleton();
+                    var asset = resources.GetLoadedAsset(path, loaded);
+                    if (ReferenceEquals(assets, rewardAssets))
+                    {
+                        assets[targetIndex] = asset;
+                        sprites[targetIndex] = loaded as Sprite;
+                    }
+                    else
+                    {
+                        resources.Release(asset);
+                    }
+
                     loading--;
                 });
             }
@@ -287,6 +303,13 @@ public sealed class HomeRewardView : MonoBehaviour
             Destroy(instance);
 
         rewardInstances.Clear();
+        if (rewardAssets != null)
+        {
+            foreach (var asset in rewardAssets)
+                UIResourceManager.GetSingleton().Release(asset);
+
+            rewardAssets = null;
+        }
     }
 
     /// <summary>Positions an authored center-anchored element in the overlay coordinate system.</summary>

@@ -39,39 +39,30 @@ namespace Oathx.Widget
         }
     }
 
+    /// <summary>Bind a path without taking ownership of images supplied by the prefab.</summary>
     [Binding(typeof(Image))]
     public class SyncImage : ISyncAction
     {
+        /// <summary>Replace the sprite only when its new address resolves.</summary>
+        /// <param name="propertyName">Bound field name.</param>
+        /// <param name="value">Sprite path or null to clear.</param>
+        /// <param name="property">Metadata owner.</param>
+        /// <param name="component">Target image.</param>
         public void Sync(string propertyName, object value, Property property, Component component)
         {
-            if (component is Image c)
-            {
-                if (value is string path)
-                {
-                    UIResourceManager.GetSingleton().LoadAsync<Sprite>(path, (sprite) => {
-                        c.sprite = (Sprite)sprite;
-                    });
-                }
-                else
-                {
-                    throw new System.InvalidCastException($"Sync property {propertyName} to {component.gameObject} failure Invalid cast {value.GetType()} to {typeof(string)}");
-                }
-            }
-            else
-            {
-                throw new System.ArgumentNullException($"The bound component {component.GetType().Name} and synchronizer [Image] do not match");
-            }
+            if (!(component is Image image))
+                throw new System.ArgumentNullException(propertyName);
+            if (value != null && !(value is string))
+                throw new System.InvalidCastException(propertyName);
+
+            ImageBinding.Bind(image, property, (string)value, null, false);
         }
 
+        /// <summary>Release only this binding.</summary>
+        /// <param name="property">Metadata owner.</param>
         public void UnSync(Property property)
         {
-            foreach (var component in property.components)
-            {
-                if (component is Image c)
-                {
-                    UIResourceManager.GetSingleton().Unload(c.sprite);
-                }
-            }
+            ImageBinding.Release(property);
         }
     }
 
@@ -201,39 +192,30 @@ namespace Oathx.Widget
         }
     }
 
+    /// <summary>Bind a texture by its original address.</summary>
     [Binding(typeof(RawImage))]
     public class SyncRawImage : ISyncAction
     {
+        /// <summary>Replace the texture after loading succeeds.</summary>
+        /// <param name="propertyName">Bound field name.</param>
+        /// <param name="value">Texture path or null to clear.</param>
+        /// <param name="property">Metadata owner.</param>
+        /// <param name="component">Target image.</param>
         public void Sync(string propertyName, object value, Property property, Component component)
         {
-            if (component is RawImage c)
-            {
-                if (value is string path)
-                {
-                    UIResourceManager.GetSingleton().LoadAsync<Texture>(path, (v) => {
-                        c.texture = (Texture)v;
-                    });
-                }
-                else
-                {
-                    throw new System.InvalidCastException($"Sync property {propertyName} to {component.gameObject} failure Invalid cast {value.GetType()} to {typeof(string)}");
-                }
-            }
-            else
-            {
-                throw new System.ArgumentNullException($"The bound component {component.GetType().Name} and synchronizer [RawImage] do not match");
-            }
+            if (!(component is RawImage image))
+                throw new System.ArgumentNullException(propertyName);
+            if (value != null && !(value is string))
+                throw new System.InvalidCastException(propertyName);
+
+            ImageBinding.Bind(image, property, (string)value, null, false);
         }
 
+        /// <summary>Release only this binding.</summary>
+        /// <param name="property">Metadata owner.</param>
         public void UnSync(Property property)
         {
-            foreach (var component in property.components)
-            {
-                if (component is RawImage c)
-                {
-                    UIResourceManager.GetSingleton().Unload(c.texture);
-                }
-            }
+            ImageBinding.Release(property);
         }
     }
 
@@ -296,77 +278,222 @@ namespace Oathx.Widget
     }
 
 
-    /// <summary>Synchronizes a Sprite while hiding unresolved images and rejecting released loads.</summary>
+    /// <summary>Bind a path or borrow an externally owned sprite.</summary>
     [Binding(typeof(Image))]
     public class SyncSprite : ISyncAction
     {
-        /// <summary>The currently pending load owned by each bound image.</summary>
-        private readonly Dictionary<Image, object> pending = new Dictionary<Image, object>();
-
-        /// <summary>Applies a supplied Sprite or starts the existing shared path loader.</summary>
-        /// <param name="propertyName">Bound model property name.</param>
-        /// <param name="value">Sprite or resource path supplied by the model.</param>
-        /// <param name="property">Binding released by the owning widget.</param>
-        /// <param name="component">Image selected by formal Metadata.</param>
+        /// <summary>Keep the previous image visible during a replacement.</summary>
+        /// <param name="propertyName">Bound field name.</param>
+        /// <param name="value">Sprite, address or null to clear.</param>
+        /// <param name="property">Metadata owner.</param>
+        /// <param name="component">Target image.</param>
         public void Sync(string propertyName, object value, Property property, Component component)
         {
             if (!(component is Image image))
                 throw new System.InvalidOperationException("Sprite binding requires an Image: " + propertyName);
-
-            pending.Remove(image);
-            if (value is Sprite sprite)
-            {
-                image.sprite = sprite;
-                image.enabled = true;
-            }
-            else if (value is string path)
-            {
-                var request = new object();
-                pending[image] = request;
-                image.sprite = null;
-                image.enabled = false;
-
-                UIResourceManager.GetSingleton().LoadAsync<Sprite>(path, loaded =>
-                {
-                    if (!pending.TryGetValue(image, out var current) || !ReferenceEquals(current, request))
-                        return;
-
-                    pending.Remove(image);
-                    if (image)
-                    {
-                        image.sprite = loaded as Sprite;
-                        image.enabled = image.sprite;
-                    }
-                });
-            }
-            else
-            {
+            if (value != null && !(value is string) && !(value is Sprite))
                 throw new System.InvalidCastException("Sprite binding requires a Sprite or path: " + propertyName);
-            }
+
+            ImageBinding.Bind(image, property, value as string, value as Sprite, true);
         }
 
-        /// <summary>Releases pending image ownership when the UI resource session shuts down.</summary>
+        /// <summary>Cancel only this synchronizer's outstanding sprite requests.</summary>
         public void ClearPending()
         {
-            pending.Clear();
+            ImageBinding.ClearPending(this);
         }
 
-        /// <summary>Invalidates released loads before a virtual cell can bind a different model.</summary>
-        /// <param name="property">Binding owned by the released widget.</param>
+        /// <summary>Invalidate late loads and release the current owner.</summary>
+        /// <param name="property">Released metadata binding.</param>
         public void UnSync(Property property)
+        {
+            ImageBinding.Release(property);
+        }
+    }
+
+    /// <summary>Track one displayed asset and its optional replacement per bound graphic.</summary>
+    internal sealed class ImageBinding
+    {
+        /// <summary>Bindings are shared by sprite and image synchronizers targeting the same component.</summary>
+        private static readonly Dictionary<Graphic, ImageBinding> bindings = new Dictionary<Graphic, ImageBinding>();
+
+        /// <summary>Metadata binding allowed to release this graphic.</summary>
+        private Property owner;
+
+        /// <summary>Exact entry currently held by this graphic.</summary>
+        private UIAsset current;
+
+        /// <summary>Normalized path of the active request, cleared on completion or cancellation.</summary>
+        private string pending;
+
+        /// <summary>Distinguish repeated addresses following an intervening replacement.</summary>
+        private int request;
+
+        /// <summary>Graphic currently using the asset.</summary>
+        private Graphic target;
+
+        /// <summary>Whether this binding hides an unresolved empty sprite.</summary>
+        private bool manageVisibility;
+
+#if UNITY_2022_2_OR_NEWER
+        /// <summary>Handle destruction of an individual graphic while its widget remains alive.</summary>
+        private System.Threading.CancellationTokenRegistration destruction;
+#endif
+
+        /// <summary>Coalesce repeated requests and keep the old owner until the replacement succeeds.</summary>
+        /// <param name="graphic">Target graphic.</param>
+        /// <param name="property">Metadata owner.</param>
+        /// <param name="path">Requested address, if any.</param>
+        /// <param name="sprite">Borrowed sprite for direct assignments.</param>
+        /// <param name="visibility">Whether to manage empty sprite visibility.</param>
+        internal static void Bind(Graphic graphic, Property property, string path, Sprite sprite, bool visibility)
+        {
+            if (!graphic)
+                return;
+
+            if (!bindings.TryGetValue(graphic, out var binding))
+            {
+                binding = new ImageBinding { target = graphic };
+                bindings.Add(graphic, binding);
+                // A prefab preview does not belong to the first bound model.
+                if (visibility && graphic is Image preview && !string.IsNullOrEmpty(path))
+                    preview.sprite = null;
+
+#if UNITY_2022_2_OR_NEWER
+                binding.destruction = graphic.destroyCancellationToken.Register(binding.Dispose);
+#endif
+            }
+
+            binding.owner = property;
+            binding.manageVisibility = visibility;
+            if (string.IsNullOrEmpty(path))
+            {
+                binding.pending = null;
+                binding.Assign(sprite, null);
+
+                return;
+            }
+
+            string address = path.ToLowerInvariant();
+            if (binding.pending == address)
+                return;
+
+            var resources = UIResourceManager.GetSingleton();
+            var held = binding.current;
+            if (held != null && held.name == address && held.obj
+                && ReferenceEquals(resources.GetLoadedAsset(address, held.obj), held))
+            {
+                binding.pending = null;
+                binding.Assign(held.obj, held);
+
+                return;
+            }
+
+            int identity = ++binding.request;
+            binding.pending = address;
+            if (visibility && graphic is Image image && !image.sprite)
+                image.enabled = false;
+
+            if (graphic is RawImage)
+                resources.LoadAsync<Texture>(address, Complete);
+            else
+                resources.LoadAsync<Sprite>(address, Complete);
+
+            /// <summary>Return every late acquisition, including cancelled consumers of a shared request.</summary>
+            /// <param name="value">Terminal resource result.</param>
+            void Complete(Object value)
+            {
+                var asset = resources.GetLoadedAsset(address, value);
+                if (!graphic || binding.pending != address || binding.request != identity)
+                {
+                    resources.Release(asset);
+
+                    return;
+                }
+
+                binding.pending = null;
+                if (value)
+                    binding.Assign(value, asset);
+            }
+        }
+
+        /// <summary>Release only components still owned by the retiring metadata.</summary>
+        /// <param name="property">Retiring metadata.</param>
+        internal static void Release(Property property)
         {
             foreach (var component in property.components)
             {
-                if (component is Image image)
+                if (component is Graphic graphic && bindings.TryGetValue(graphic, out var binding)
+                    && ReferenceEquals(property, binding.owner))
                 {
-                    pending.Remove(image);
-                    if (image)
+                    binding.Dispose();
+                    if (graphic && binding.manageVisibility)
                     {
+                        var image = (Image)graphic;
                         image.sprite = null;
                         image.enabled = false;
                     }
                 }
             }
+        }
+
+        /// <summary>Invalidate pending results without detaching displayed assets or destruction callbacks.</summary>
+        /// <param name="sender">Synchronizer cancelling its own requests.</param>
+        internal static void ClearPending(SyncSprite sender)
+        {
+            foreach (var binding in bindings.Values)
+            {
+                if (binding.pending != null && ReferenceEquals(binding.owner.action, sender))
+                    binding.pending = null;
+            }
+        }
+
+        /// <summary>Detach destruction callbacks at the resource session boundary.</summary>
+        internal static void Clear()
+        {
+            foreach (var binding in bindings.Values)
+            {
+                binding.pending = null;
+#if UNITY_2022_2_OR_NEWER
+                binding.destruction.Dispose();
+#endif
+            }
+
+            bindings.Clear();
+        }
+
+        /// <summary>Transfer ownership after resolving the next object.</summary>
+        /// <param name="value">New image or texture.</param>
+        /// <param name="asset">Newly acquired entry, null for a borrowed sprite.</param>
+        private void Assign(Object value, UIAsset asset)
+        {
+            var old = current;
+            current = asset;
+            if (target is Image image)
+            {
+                image.sprite = value as Sprite;
+                if (manageVisibility && image)
+                    image.enabled = image.sprite;
+            }
+            else
+            {
+                ((RawImage)target).texture = value as Texture;
+            }
+
+            if (!ReferenceEquals(old, asset))
+                UIResourceManager.GetSingleton().Release(old);
+        }
+
+        /// <summary>Invalidate this binding before returning its last displayed asset.</summary>
+        private void Dispose()
+        {
+            bindings.Remove(target);
+            pending = null;
+#if UNITY_2022_2_OR_NEWER
+            destruction.Dispose();
+#endif
+            UIResourceManager.GetSingleton().Release(current);
+            current = null;
         }
     }
 
@@ -1397,54 +1524,91 @@ namespace Oathx.Widget
     [Binding(typeof(ScrollRect))]
     public class SyncScrollRect : ISyncAction
     {
+        /// <summary>Track the exact list subscription and clones created by this property.</summary>
+        /// <param name="propertyName">Bound field name.</param>
+        /// <param name="value">List to present.</param>
+        /// <param name="property">Metadata owner.</param>
+        /// <param name="component">Target scroll view.</param>
         public void Sync(string propertyName, object value, Property property, Component component)
         {
-            if (component is ScrollRect target)
-            {
-                if (value is IContainer container)
-                {
-                    var prefab = FindDefaultItemGo(target);
-                    
-                    container.containerChange += (sender, opCode, index, element) => {
-                        if (component is ScrollRect scrollView)
-                        {
-                            switch (opCode)
-                            {
-                                case ContainerOpCode.Added:
-                                    Add(target, prefab, element);
-                                    break;
+            if (!(component is ScrollRect target))
+                throw new System.ArgumentNullException(propertyName);
 
-                                case ContainerOpCode.Remove:
-                                    Remove(target, index, element);
-                                    break;
-                            }
-                        }
-                    };
-                        
-                    for(int index=0; index<container.Count; index++)
+            if (!(value is IContainer container))
+            {
+                property.SetListRelease(target, null);
+
+                return;
+            }
+
+            var prefab = FindDefaultItemGo(target);
+            var rows = new List<IWidget>(container.Count);
+            property.SetListRelease(target, Release);
+            container.containerChange += OnChanged;
+            for (int index = 0; index < container.Count; index++)
+                rows.Add(Add(target, prefab, container.GetAt(index)));
+
+            /// <summary>Match the actual VM even when the view has reordered its children.</summary>
+            /// <param name="sender">Source collection.</param>
+            /// <param name="operation">Reported mutation.</param>
+            /// <param name="index">Source index before layout sorting.</param>
+            /// <param name="element">Affected row.</param>
+            void OnChanged(IContainer sender, ContainerOpCode operation, int index, VM element)
+            {
+                if (operation == ContainerOpCode.Added)
+                    rows.Add(Add(target, prefab, element));
+                else if (operation == ContainerOpCode.Modify)
+                {
+                    // VList can sort without notification. Rebind only rows whose models changed.
+                    for (int i = 0; i < rows.Count; i++)
                     {
-                        Add(target, prefab, container.GetAt(index));
+                        var row = rows[i];
+                        if (!row)
+                            continue;
+
+                        var previous = row.GetVM();
+                        var model = sender.GetAt(i);
+                        if (ReferenceEquals(previous, model))
+                            continue;
+
+                        if (previous)
+                            row.Unref(previous);
+                        if (model)
+                            row.Ref(model);
+                    }
+                }
+                else if (operation == ContainerOpCode.Remove)
+                {
+                    for (int i = 0; i < rows.Count; i++)
+                    {
+                        var row = rows[i];
+                        if (!row || !ReferenceEquals(row.GetVM(), element))
+                            continue;
+
+                        rows.RemoveAt(i);
+                        Remove(row);
+                        break;
                     }
                 }
             }
-            else
+
+            /// <summary>Detach the source before unbinding any remaining children.</summary>
+            void Release()
             {
-                throw new System.ArgumentNullException($"The bound component {component.GetType().Name} and synchronizer [SyncScrollRect] do not match");
+                container.containerChange -= OnChanged;
+                foreach (var row in rows)
+                    Remove(row);
             }
         }
 
+        /// <summary>Retire only the lists bound through this metadata property.</summary>
+        /// <param name="property">Retiring metadata binding.</param>
         public void UnSync(Property property)
         {
             foreach (var component in property.components)
             {
-                if (component is IWidget c)
-                {
-                    var vm = c.GetVM();
-                    if (vm)
-                        c.Unref(vm);
-
-                    GameObject.Destroy(c.gameObject);
-                }
+                if (component is ScrollRect scroll)
+                    property.SetListRelease(scroll, null);
             }
         }
 
@@ -1465,7 +1629,12 @@ namespace Oathx.Widget
                 "We strictly require that the Viewport must be attached to the prefab prototype to be created, and this prototype must be an IWidget");
         }
 
-        private bool Add(ScrollRect scroll, GameObject prefab, VM element)
+        /// <summary>Create a single row using the existing template geometry.</summary>
+        /// <param name="scroll">Parent list.</param>
+        /// <param name="prefab">Authored row template.</param>
+        /// <param name="element">Row model.</param>
+        /// <returns>The created row to retain until removal.</returns>
+        private IWidget Add(ScrollRect scroll, GameObject prefab, VM element)
         {
             var itemGo = GameObject.Instantiate(prefab);
             if (!itemGo)
@@ -1479,41 +1648,23 @@ namespace Oathx.Widget
             itemGo.transform.eulerAngles = Vector3.zero;
 
             var widget = itemGo.GetComponent<IWidget>();
-            if (widget)
-            {
-                var old = widget.GetVM();
-                if (old)
-                {
-                    if (old != element)
-                        widget.Unref(old);
-                }
-
+            if (element)
                 widget.Ref(element);
-            }
 
-            return true;
+            return widget;
         }
 
-        /// <summary>Releases the widget bound to the removed list element.</summary>
-        /// <param name="scrollRect">Existing list content owner.</param>
-        /// <param name="index">Source list index, independent of visual sibling order.</param>
-        /// <param name="element">Actual removed view model whose binding must be released.</param>
-        private void Remove(ScrollRect scrollRect, int index, VM element)
+        /// <summary>Release one owned clone independently of its sibling index.</summary>
+        /// <param name="row">Clone originally instantiated by this list.</param>
+        private static void Remove(IWidget row)
         {
-            if (!scrollRect.content)
-                throw new System.NullReferenceException($"Can't find content");
-
-            for (int childIndex = 0; childIndex < scrollRect.content.childCount; childIndex++)
+            if (row)
             {
-                var child = scrollRect.content.GetChild(childIndex);
-                var widget = child.GetComponent<IWidget>();
-                if (widget && ReferenceEquals(widget.GetVM(), element))
-                {
-                    widget.Unref(element);
-                    GameObject.Destroy(child.gameObject);
+                var model = row.GetVM();
+                if (model)
+                    row.Unref(model);
 
-                    return;
-                }
+                GameObject.Destroy(row.gameObject);
             }
         }
     }

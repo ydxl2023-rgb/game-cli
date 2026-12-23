@@ -24,6 +24,9 @@ namespace Oathx.Widget
 
     public class Property
     {
+        /// <summary>Cleanup for each bound list, allocated only for collection properties.</summary>
+        private Dictionary<Component, System.Action> listReleases;
+
         public ISyncAction action
         { get; private set; }
 
@@ -42,6 +45,26 @@ namespace Oathx.Widget
         {
             action = syncAction;
             components = syncComponents;
+        }
+
+        /// <summary>Retire the previous list before replacing a component's subscription.</summary>
+        /// <param name="target">Bound list view.</param>
+        /// <param name="release">New cleanup action, or null when unbinding.</param>
+        internal void SetListRelease(Component target, System.Action release)
+        {
+            if (listReleases != null && listReleases.TryGetValue(target, out var old))
+            {
+                listReleases.Remove(target);
+                old();
+            }
+
+            if (release != null)
+            {
+                if (listReleases == null)
+                    listReleases = new Dictionary<Component, System.Action>();
+
+                listReleases.Add(target, release);
+            }
         }
     }
 
@@ -255,6 +278,13 @@ namespace Oathx.Widget
 #if UNITY_EDITOR
             Debug.Log($"{name} Deactive succeed");
 #endif
+        }
+
+        /// <summary>Release a remaining cell binding when its parent is destroyed without a final reuse.</summary>
+        private void OnDestroy()
+        {
+            if (vm)
+                Unref(vm);
         }
 
         /// <summary>Release the current model and its metadata subscriptions.</summary>
