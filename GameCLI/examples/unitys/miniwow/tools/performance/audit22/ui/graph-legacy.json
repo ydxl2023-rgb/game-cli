@@ -1,0 +1,856 @@
+{
+  "sha256": "17eab9d60fdbbc9e2a4a7c32654a159e7645545f2f0ec8ca3c2de800e6410042",
+  "sheetVersion": "1.1.0.1.1.1",
+  "bundles": 29,
+  "paths": 4824,
+  "pagesMissing": [
+    "Assets/Data/Widgets/ManorDungeon/UIManorDungeonDialogs.prefab",
+    "Assets/Data/Widgets/Manor/UIManorCampaign.prefab",
+    "Assets/Data/Widgets/Tower/UITower.prefab",
+    "Assets/Data/Widgets/Arena/UIArena.prefab",
+    "Assets/Data/Widgets/Manor/UIManor.prefab",
+    "Assets/Data/Widgets/ManorDungeon/UIManorDungeonMain.prefab",
+    "Assets/Data/Widgets/Statue/UIStatue.prefab",
+    "Assets/Data/Widgets/ManorDungeon/UIManorDungeonStart.prefab",
+    "Assets/Data/Widgets/ManorDungeon/UIManorDungeonSelectStage.prefab",
+    "Assets/Data/Widgets/Statue/UIStatuePreview.prefab"
+  ],
+  "mismatchedSizes": {
+    "miniwow_config": [
+      804704,
+      804275
+    ],
+    "miniwow_scene_battle": [
+      2886433,
+      2887230
+    ],
+    "miniwow_scene_firstbattle": [
+      11646679,
+      11541677
+    ],
+    "miniwow_scene_town": [
+      7183798,
+      7059521
+    ],
+    "miniwow_ui_battle": [
+      18181565,
+      18180520
+    ],
+    "miniwow_ui_common": [
+      19742644,
+      19667173
+    ],
+    "miniwow_ui_explore": [
+      47722358,
+      47724859
+    ],
+    "miniwow_ui_graveyard": [
+      272910,
+      272924
+    ],
+    "miniwow_ui_growthtrial": [
+      1176861,
+      1176841
+    ],
+    "miniwow_ui_hero": [
+      14378677,
+      14378217
+    ],
+    "miniwow_ui_home": [
+      5958754,
+      5968986
+    ],
+    "miniwow_ui_inn": [
+      891506,
+      892266
+    ],
+    "miniwow_ui_recruit": [
+      14199087,
+      14199194
+    ],
+    "miniwow_ui_task": [
+      1817467,
+      1817464
+    ],
+    "miniwow_ui_tax": [
+      278455,
+      278414
+    ]
+  },
+  "components": [
+    [
+      "miniwow_scene_battle",
+      "miniwow_scene_firstbattle",
+      "miniwow_scene_home",
+      "miniwow_scene_town",
+      "miniwow_ui_battle",
+      "miniwow_ui_blacksmith",
+      "miniwow_ui_building",
+      "miniwow_ui_common",
+      "miniwow_ui_explore",
+      "miniwow_ui_firstrecharge",
+      "miniwow_ui_hero",
+      "miniwow_ui_home",
+      "miniwow_ui_hospital",
+      "miniwow_ui_inn",
+      "miniwow_ui_opening",
+      "miniwow_ui_recruit",
+      "miniwow_ui_shop",
+      "miniwow_ui_task"
+    ]
+  ],
+  "mutualPairs": 153,
+  "edges": 414,
+  "edgeCounts": {
+    "0": 5,
+    "17": 18,
+    "18": 6
+  },
+  "scenarios": [
+    {
+      "requested": [
+        "miniwow_ui_login"
+      ],
+      "opened": [
+        "miniwow_scene_battle",
+        "miniwow_scene_firstbattle",
+        "miniwow_scene_home",
+        "miniwow_scene_town",
+        "miniwow_ui_battle",
+        "miniwow_ui_blacksmith",
+        "miniwow_ui_building",
+        "miniwow_ui_common",
+        "miniwow_ui_explore",
+        "miniwow_ui_firstrecharge",
+        "miniwow_ui_hero",
+        "miniwow_ui_home",
+        "miniwow_ui_hospital",
+        "miniwow_ui_inn",
+        "miniwow_ui_login",
+        "miniwow_ui_opening",
+        "miniwow_ui_recruit",
+        "miniwow_ui_shop",
+        "miniwow_ui_task"
+      ],
+      "eligibleRounds": [
+        [
+          "miniwow_ui_login"
+        ],
+        [
+          "miniwow_scene_battle",
+          "miniwow_scene_firstbattle",
+          "miniwow_scene_home",
+          "miniwow_scene_town",
+          "miniwow_ui_battle",
+          "miniwow_ui_blacksmith",
+          "miniwow_ui_building",
+          "miniwow_ui_common",
+          "miniwow_ui_explore",
+          "miniwow_ui_firstrecharge",
+          "miniwow_ui_hero",
+          "miniwow_ui_home",
+          "miniwow_ui_hospital",
+          "miniwow_ui_inn",
+          "miniwow_ui_opening",
+          "miniwow_ui_recruit",
+          "miniwow_ui_shop",
+          "miniwow_ui_task"
+        ]
+      ],
+      "blockedAfterIdle": []
+    },
+    {
+      "requested": [
+        "miniwow_ui_home",
+        "miniwow_ui_login"
+      ],
+      "opened": [
+        "miniwow_scene_battle",
+        "miniwow_scene_firstbattle",
+        "miniwow_scene_home",
+        "miniwow_scene_town",
+        "miniwow_ui_battle",
+        "miniwow_ui_blacksmith",
+        "miniwow_ui_building",
+        "miniwow_ui_common",
+        "miniwow_ui_explore",
+        "miniwow_ui_firstrecharge",
+        "miniwow_ui_hero",
+        "miniwow_ui_home",
+        "miniwow_ui_hospital",
+        "miniwow_ui_inn",
+        "miniwow_ui_login",
+        "miniwow_ui_opening",
+        "miniwow_ui_recruit",
+        "miniwow_ui_shop",
+        "miniwow_ui_task"
+      ],
+      "eligibleRounds": [
+        [
+          "miniwow_ui_login"
+        ],
+        [
+          "miniwow_ui_home"
+        ],
+        [
+          "miniwow_scene_battle",
+          "miniwow_scene_firstbattle",
+          "miniwow_scene_home",
+          "miniwow_scene_town",
+          "miniwow_ui_battle",
+          "miniwow_ui_blacksmith",
+          "miniwow_ui_building",
+          "miniwow_ui_common",
+          "miniwow_ui_explore",
+          "miniwow_ui_firstrecharge",
+          "miniwow_ui_hero",
+          "miniwow_ui_hospital",
+          "miniwow_ui_inn",
+          "miniwow_ui_opening",
+          "miniwow_ui_recruit",
+          "miniwow_ui_shop",
+          "miniwow_ui_task"
+        ]
+      ],
+      "blockedAfterIdle": []
+    },
+    {
+      "requested": [
+        "miniwow_ui_hero",
+        "miniwow_ui_home",
+        "miniwow_ui_login"
+      ],
+      "opened": [
+        "miniwow_scene_battle",
+        "miniwow_scene_firstbattle",
+        "miniwow_scene_home",
+        "miniwow_scene_town",
+        "miniwow_ui_battle",
+        "miniwow_ui_blacksmith",
+        "miniwow_ui_building",
+        "miniwow_ui_common",
+        "miniwow_ui_explore",
+        "miniwow_ui_firstrecharge",
+        "miniwow_ui_hero",
+        "miniwow_ui_home",
+        "miniwow_ui_hospital",
+        "miniwow_ui_inn",
+        "miniwow_ui_login",
+        "miniwow_ui_opening",
+        "miniwow_ui_recruit",
+        "miniwow_ui_shop",
+        "miniwow_ui_task"
+      ],
+      "eligibleRounds": [
+        [
+          "miniwow_ui_login"
+        ]
+      ],
+      "blockedAfterIdle": [
+        "miniwow_scene_battle",
+        "miniwow_scene_firstbattle",
+        "miniwow_scene_home",
+        "miniwow_scene_town",
+        "miniwow_ui_battle",
+        "miniwow_ui_blacksmith",
+        "miniwow_ui_building",
+        "miniwow_ui_common",
+        "miniwow_ui_explore",
+        "miniwow_ui_firstrecharge",
+        "miniwow_ui_hero",
+        "miniwow_ui_home",
+        "miniwow_ui_hospital",
+        "miniwow_ui_inn",
+        "miniwow_ui_opening",
+        "miniwow_ui_recruit",
+        "miniwow_ui_shop",
+        "miniwow_ui_task"
+      ]
+    }
+  ],
+  "graph": {
+    "miniwow_config": {
+      "fileBytes": 804275,
+      "directAndTransitive": [],
+      "assetCount": 99
+    },
+    "miniwow_scene_battle": {
+      "fileBytes": 2887230,
+      "directAndTransitive": [
+        "miniwow_scene_firstbattle",
+        "miniwow_scene_home",
+        "miniwow_scene_town",
+        "miniwow_ui_battle",
+        "miniwow_ui_blacksmith",
+        "miniwow_ui_building",
+        "miniwow_ui_common",
+        "miniwow_ui_explore",
+        "miniwow_ui_firstrecharge",
+        "miniwow_ui_hero",
+        "miniwow_ui_home",
+        "miniwow_ui_hospital",
+        "miniwow_ui_inn",
+        "miniwow_ui_opening",
+        "miniwow_ui_recruit",
+        "miniwow_ui_shop",
+        "miniwow_ui_task"
+      ],
+      "assetCount": 21
+    },
+    "miniwow_scene_firstbattle": {
+      "fileBytes": 11541677,
+      "directAndTransitive": [
+        "miniwow_scene_battle",
+        "miniwow_scene_home",
+        "miniwow_scene_town",
+        "miniwow_ui_battle",
+        "miniwow_ui_blacksmith",
+        "miniwow_ui_building",
+        "miniwow_ui_common",
+        "miniwow_ui_explore",
+        "miniwow_ui_firstrecharge",
+        "miniwow_ui_hero",
+        "miniwow_ui_home",
+        "miniwow_ui_hospital",
+        "miniwow_ui_inn",
+        "miniwow_ui_opening",
+        "miniwow_ui_recruit",
+        "miniwow_ui_shop",
+        "miniwow_ui_task"
+      ],
+      "assetCount": 351
+    },
+    "miniwow_scene_home": {
+      "fileBytes": 40152291,
+      "directAndTransitive": [
+        "miniwow_scene_battle",
+        "miniwow_scene_firstbattle",
+        "miniwow_scene_town",
+        "miniwow_ui_battle",
+        "miniwow_ui_blacksmith",
+        "miniwow_ui_building",
+        "miniwow_ui_common",
+        "miniwow_ui_explore",
+        "miniwow_ui_firstrecharge",
+        "miniwow_ui_hero",
+        "miniwow_ui_home",
+        "miniwow_ui_hospital",
+        "miniwow_ui_inn",
+        "miniwow_ui_opening",
+        "miniwow_ui_recruit",
+        "miniwow_ui_shop",
+        "miniwow_ui_task"
+      ],
+      "assetCount": 545
+    },
+    "miniwow_scene_town": {
+      "fileBytes": 7059521,
+      "directAndTransitive": [
+        "miniwow_scene_battle",
+        "miniwow_scene_firstbattle",
+        "miniwow_scene_home",
+        "miniwow_ui_battle",
+        "miniwow_ui_blacksmith",
+        "miniwow_ui_building",
+        "miniwow_ui_common",
+        "miniwow_ui_explore",
+        "miniwow_ui_firstrecharge",
+        "miniwow_ui_hero",
+        "miniwow_ui_home",
+        "miniwow_ui_hospital",
+        "miniwow_ui_inn",
+        "miniwow_ui_opening",
+        "miniwow_ui_recruit",
+        "miniwow_ui_shop",
+        "miniwow_ui_task"
+      ],
+      "assetCount": 269
+    },
+    "miniwow_settings": {
+      "fileBytes": 2738,
+      "directAndTransitive": [],
+      "assetCount": 1
+    },
+    "miniwow_ui_actor": {
+      "fileBytes": 20894,
+      "directAndTransitive": [],
+      "assetCount": 4
+    },
+    "miniwow_ui_battle": {
+      "fileBytes": 18180520,
+      "directAndTransitive": [
+        "miniwow_scene_battle",
+        "miniwow_scene_firstbattle",
+        "miniwow_scene_home",
+        "miniwow_scene_town",
+        "miniwow_ui_blacksmith",
+        "miniwow_ui_building",
+        "miniwow_ui_common",
+        "miniwow_ui_explore",
+        "miniwow_ui_firstrecharge",
+        "miniwow_ui_hero",
+        "miniwow_ui_home",
+        "miniwow_ui_hospital",
+        "miniwow_ui_inn",
+        "miniwow_ui_opening",
+        "miniwow_ui_recruit",
+        "miniwow_ui_shop",
+        "miniwow_ui_task"
+      ],
+      "assetCount": 921
+    },
+    "miniwow_ui_blacksmith": {
+      "fileBytes": 4019516,
+      "directAndTransitive": [
+        "miniwow_scene_battle",
+        "miniwow_scene_firstbattle",
+        "miniwow_scene_home",
+        "miniwow_scene_town",
+        "miniwow_ui_battle",
+        "miniwow_ui_building",
+        "miniwow_ui_common",
+        "miniwow_ui_explore",
+        "miniwow_ui_firstrecharge",
+        "miniwow_ui_hero",
+        "miniwow_ui_home",
+        "miniwow_ui_hospital",
+        "miniwow_ui_inn",
+        "miniwow_ui_opening",
+        "miniwow_ui_recruit",
+        "miniwow_ui_shop",
+        "miniwow_ui_task"
+      ],
+      "assetCount": 120
+    },
+    "miniwow_ui_building": {
+      "fileBytes": 53945,
+      "directAndTransitive": [
+        "miniwow_scene_battle",
+        "miniwow_scene_firstbattle",
+        "miniwow_scene_home",
+        "miniwow_scene_town",
+        "miniwow_ui_battle",
+        "miniwow_ui_blacksmith",
+        "miniwow_ui_common",
+        "miniwow_ui_explore",
+        "miniwow_ui_firstrecharge",
+        "miniwow_ui_hero",
+        "miniwow_ui_home",
+        "miniwow_ui_hospital",
+        "miniwow_ui_inn",
+        "miniwow_ui_opening",
+        "miniwow_ui_recruit",
+        "miniwow_ui_shop",
+        "miniwow_ui_task"
+      ],
+      "assetCount": 6
+    },
+    "miniwow_ui_common": {
+      "fileBytes": 19667173,
+      "directAndTransitive": [
+        "miniwow_scene_battle",
+        "miniwow_scene_firstbattle",
+        "miniwow_scene_home",
+        "miniwow_scene_town",
+        "miniwow_ui_battle",
+        "miniwow_ui_blacksmith",
+        "miniwow_ui_building",
+        "miniwow_ui_explore",
+        "miniwow_ui_firstrecharge",
+        "miniwow_ui_hero",
+        "miniwow_ui_home",
+        "miniwow_ui_hospital",
+        "miniwow_ui_inn",
+        "miniwow_ui_opening",
+        "miniwow_ui_recruit",
+        "miniwow_ui_shop",
+        "miniwow_ui_task"
+      ],
+      "assetCount": 878
+    },
+    "miniwow_ui_dailytask": {
+      "fileBytes": 634246,
+      "directAndTransitive": [
+        "miniwow_scene_battle",
+        "miniwow_scene_firstbattle",
+        "miniwow_scene_home",
+        "miniwow_scene_town",
+        "miniwow_ui_battle",
+        "miniwow_ui_blacksmith",
+        "miniwow_ui_building",
+        "miniwow_ui_common",
+        "miniwow_ui_explore",
+        "miniwow_ui_firstrecharge",
+        "miniwow_ui_hero",
+        "miniwow_ui_home",
+        "miniwow_ui_hospital",
+        "miniwow_ui_inn",
+        "miniwow_ui_opening",
+        "miniwow_ui_recruit",
+        "miniwow_ui_shop",
+        "miniwow_ui_task"
+      ],
+      "assetCount": 23
+    },
+    "miniwow_ui_explore": {
+      "fileBytes": 47724859,
+      "directAndTransitive": [
+        "miniwow_scene_battle",
+        "miniwow_scene_firstbattle",
+        "miniwow_scene_home",
+        "miniwow_scene_town",
+        "miniwow_ui_battle",
+        "miniwow_ui_blacksmith",
+        "miniwow_ui_building",
+        "miniwow_ui_common",
+        "miniwow_ui_firstrecharge",
+        "miniwow_ui_hero",
+        "miniwow_ui_home",
+        "miniwow_ui_hospital",
+        "miniwow_ui_inn",
+        "miniwow_ui_opening",
+        "miniwow_ui_recruit",
+        "miniwow_ui_shop",
+        "miniwow_ui_task"
+      ],
+      "assetCount": 402
+    },
+    "miniwow_ui_firstrecharge": {
+      "fileBytes": 6704491,
+      "directAndTransitive": [
+        "miniwow_scene_battle",
+        "miniwow_scene_firstbattle",
+        "miniwow_scene_home",
+        "miniwow_scene_town",
+        "miniwow_ui_battle",
+        "miniwow_ui_blacksmith",
+        "miniwow_ui_building",
+        "miniwow_ui_common",
+        "miniwow_ui_explore",
+        "miniwow_ui_hero",
+        "miniwow_ui_home",
+        "miniwow_ui_hospital",
+        "miniwow_ui_inn",
+        "miniwow_ui_opening",
+        "miniwow_ui_recruit",
+        "miniwow_ui_shop",
+        "miniwow_ui_task"
+      ],
+      "assetCount": 36
+    },
+    "miniwow_ui_gameclisetup": {
+      "fileBytes": 6497,
+      "directAndTransitive": [],
+      "assetCount": 1
+    },
+    "miniwow_ui_graveyard": {
+      "fileBytes": 272924,
+      "directAndTransitive": [
+        "miniwow_scene_battle",
+        "miniwow_scene_firstbattle",
+        "miniwow_scene_home",
+        "miniwow_scene_town",
+        "miniwow_ui_battle",
+        "miniwow_ui_blacksmith",
+        "miniwow_ui_building",
+        "miniwow_ui_common",
+        "miniwow_ui_explore",
+        "miniwow_ui_firstrecharge",
+        "miniwow_ui_hero",
+        "miniwow_ui_home",
+        "miniwow_ui_hospital",
+        "miniwow_ui_inn",
+        "miniwow_ui_opening",
+        "miniwow_ui_recruit",
+        "miniwow_ui_shop",
+        "miniwow_ui_task"
+      ],
+      "assetCount": 34
+    },
+    "miniwow_ui_growthtrial": {
+      "fileBytes": 1176841,
+      "directAndTransitive": [
+        "miniwow_scene_battle",
+        "miniwow_scene_firstbattle",
+        "miniwow_scene_home",
+        "miniwow_scene_town",
+        "miniwow_ui_battle",
+        "miniwow_ui_blacksmith",
+        "miniwow_ui_building",
+        "miniwow_ui_common",
+        "miniwow_ui_explore",
+        "miniwow_ui_firstrecharge",
+        "miniwow_ui_hero",
+        "miniwow_ui_home",
+        "miniwow_ui_hospital",
+        "miniwow_ui_inn",
+        "miniwow_ui_opening",
+        "miniwow_ui_recruit",
+        "miniwow_ui_shop",
+        "miniwow_ui_task"
+      ],
+      "assetCount": 54
+    },
+    "miniwow_ui_hero": {
+      "fileBytes": 14378217,
+      "directAndTransitive": [
+        "miniwow_scene_battle",
+        "miniwow_scene_firstbattle",
+        "miniwow_scene_home",
+        "miniwow_scene_town",
+        "miniwow_ui_battle",
+        "miniwow_ui_blacksmith",
+        "miniwow_ui_building",
+        "miniwow_ui_common",
+        "miniwow_ui_explore",
+        "miniwow_ui_firstrecharge",
+        "miniwow_ui_home",
+        "miniwow_ui_hospital",
+        "miniwow_ui_inn",
+        "miniwow_ui_opening",
+        "miniwow_ui_recruit",
+        "miniwow_ui_shop",
+        "miniwow_ui_task"
+      ],
+      "assetCount": 391
+    },
+    "miniwow_ui_home": {
+      "fileBytes": 5968986,
+      "directAndTransitive": [
+        "miniwow_scene_battle",
+        "miniwow_scene_firstbattle",
+        "miniwow_scene_home",
+        "miniwow_scene_town",
+        "miniwow_ui_battle",
+        "miniwow_ui_blacksmith",
+        "miniwow_ui_building",
+        "miniwow_ui_common",
+        "miniwow_ui_explore",
+        "miniwow_ui_firstrecharge",
+        "miniwow_ui_hero",
+        "miniwow_ui_hospital",
+        "miniwow_ui_inn",
+        "miniwow_ui_opening",
+        "miniwow_ui_recruit",
+        "miniwow_ui_shop",
+        "miniwow_ui_task"
+      ],
+      "assetCount": 153
+    },
+    "miniwow_ui_hospital": {
+      "fileBytes": 940628,
+      "directAndTransitive": [
+        "miniwow_scene_battle",
+        "miniwow_scene_firstbattle",
+        "miniwow_scene_home",
+        "miniwow_scene_town",
+        "miniwow_ui_battle",
+        "miniwow_ui_blacksmith",
+        "miniwow_ui_building",
+        "miniwow_ui_common",
+        "miniwow_ui_explore",
+        "miniwow_ui_firstrecharge",
+        "miniwow_ui_hero",
+        "miniwow_ui_home",
+        "miniwow_ui_inn",
+        "miniwow_ui_opening",
+        "miniwow_ui_recruit",
+        "miniwow_ui_shop",
+        "miniwow_ui_task"
+      ],
+      "assetCount": 56
+    },
+    "miniwow_ui_inn": {
+      "fileBytes": 892266,
+      "directAndTransitive": [
+        "miniwow_scene_battle",
+        "miniwow_scene_firstbattle",
+        "miniwow_scene_home",
+        "miniwow_scene_town",
+        "miniwow_ui_battle",
+        "miniwow_ui_blacksmith",
+        "miniwow_ui_building",
+        "miniwow_ui_common",
+        "miniwow_ui_explore",
+        "miniwow_ui_firstrecharge",
+        "miniwow_ui_hero",
+        "miniwow_ui_home",
+        "miniwow_ui_hospital",
+        "miniwow_ui_opening",
+        "miniwow_ui_recruit",
+        "miniwow_ui_shop",
+        "miniwow_ui_task"
+      ],
+      "assetCount": 48
+    },
+    "miniwow_ui_launch": {
+      "fileBytes": 4071552,
+      "directAndTransitive": [],
+      "assetCount": 7
+    },
+    "miniwow_ui_login": {
+      "fileBytes": 625913,
+      "directAndTransitive": [
+        "miniwow_scene_battle",
+        "miniwow_scene_firstbattle",
+        "miniwow_scene_home",
+        "miniwow_scene_town",
+        "miniwow_ui_battle",
+        "miniwow_ui_blacksmith",
+        "miniwow_ui_building",
+        "miniwow_ui_common",
+        "miniwow_ui_explore",
+        "miniwow_ui_firstrecharge",
+        "miniwow_ui_hero",
+        "miniwow_ui_home",
+        "miniwow_ui_hospital",
+        "miniwow_ui_inn",
+        "miniwow_ui_opening",
+        "miniwow_ui_recruit",
+        "miniwow_ui_shop",
+        "miniwow_ui_task"
+      ],
+      "assetCount": 7
+    },
+    "miniwow_ui_opening": {
+      "fileBytes": 5845844,
+      "directAndTransitive": [
+        "miniwow_scene_battle",
+        "miniwow_scene_firstbattle",
+        "miniwow_scene_home",
+        "miniwow_scene_town",
+        "miniwow_ui_battle",
+        "miniwow_ui_blacksmith",
+        "miniwow_ui_building",
+        "miniwow_ui_common",
+        "miniwow_ui_explore",
+        "miniwow_ui_firstrecharge",
+        "miniwow_ui_hero",
+        "miniwow_ui_home",
+        "miniwow_ui_hospital",
+        "miniwow_ui_inn",
+        "miniwow_ui_recruit",
+        "miniwow_ui_shop",
+        "miniwow_ui_task"
+      ],
+      "assetCount": 53
+    },
+    "miniwow_ui_recruit": {
+      "fileBytes": 14199194,
+      "directAndTransitive": [
+        "miniwow_scene_battle",
+        "miniwow_scene_firstbattle",
+        "miniwow_scene_home",
+        "miniwow_scene_town",
+        "miniwow_ui_battle",
+        "miniwow_ui_blacksmith",
+        "miniwow_ui_building",
+        "miniwow_ui_common",
+        "miniwow_ui_explore",
+        "miniwow_ui_firstrecharge",
+        "miniwow_ui_hero",
+        "miniwow_ui_home",
+        "miniwow_ui_hospital",
+        "miniwow_ui_inn",
+        "miniwow_ui_opening",
+        "miniwow_ui_shop",
+        "miniwow_ui_task"
+      ],
+      "assetCount": 171
+    },
+    "miniwow_ui_sevendaysign": {
+      "fileBytes": 1100562,
+      "directAndTransitive": [
+        "miniwow_scene_battle",
+        "miniwow_scene_firstbattle",
+        "miniwow_scene_home",
+        "miniwow_scene_town",
+        "miniwow_ui_battle",
+        "miniwow_ui_blacksmith",
+        "miniwow_ui_building",
+        "miniwow_ui_common",
+        "miniwow_ui_explore",
+        "miniwow_ui_firstrecharge",
+        "miniwow_ui_hero",
+        "miniwow_ui_home",
+        "miniwow_ui_hospital",
+        "miniwow_ui_inn",
+        "miniwow_ui_opening",
+        "miniwow_ui_recruit",
+        "miniwow_ui_shop",
+        "miniwow_ui_task"
+      ],
+      "assetCount": 42
+    },
+    "miniwow_ui_shop": {
+      "fileBytes": 2187824,
+      "directAndTransitive": [
+        "miniwow_scene_battle",
+        "miniwow_scene_firstbattle",
+        "miniwow_scene_home",
+        "miniwow_scene_town",
+        "miniwow_ui_battle",
+        "miniwow_ui_blacksmith",
+        "miniwow_ui_building",
+        "miniwow_ui_common",
+        "miniwow_ui_explore",
+        "miniwow_ui_firstrecharge",
+        "miniwow_ui_hero",
+        "miniwow_ui_home",
+        "miniwow_ui_hospital",
+        "miniwow_ui_inn",
+        "miniwow_ui_opening",
+        "miniwow_ui_recruit",
+        "miniwow_ui_task"
+      ],
+      "assetCount": 102
+    },
+    "miniwow_ui_task": {
+      "fileBytes": 1817464,
+      "directAndTransitive": [
+        "miniwow_scene_battle",
+        "miniwow_scene_firstbattle",
+        "miniwow_scene_home",
+        "miniwow_scene_town",
+        "miniwow_ui_battle",
+        "miniwow_ui_blacksmith",
+        "miniwow_ui_building",
+        "miniwow_ui_common",
+        "miniwow_ui_explore",
+        "miniwow_ui_firstrecharge",
+        "miniwow_ui_hero",
+        "miniwow_ui_home",
+        "miniwow_ui_hospital",
+        "miniwow_ui_inn",
+        "miniwow_ui_opening",
+        "miniwow_ui_recruit",
+        "miniwow_ui_shop"
+      ],
+      "assetCount": 21
+    },
+    "miniwow_ui_tax": {
+      "fileBytes": 278414,
+      "directAndTransitive": [
+        "miniwow_scene_battle",
+        "miniwow_scene_firstbattle",
+        "miniwow_scene_home",
+        "miniwow_scene_town",
+        "miniwow_ui_battle",
+        "miniwow_ui_blacksmith",
+        "miniwow_ui_building",
+        "miniwow_ui_common",
+        "miniwow_ui_explore",
+        "miniwow_ui_firstrecharge",
+        "miniwow_ui_hero",
+        "miniwow_ui_home",
+        "miniwow_ui_hospital",
+        "miniwow_ui_inn",
+        "miniwow_ui_opening",
+        "miniwow_ui_recruit",
+        "miniwow_ui_shop",
+        "miniwow_ui_task"
+      ],
+      "assetCount": 8
+    }
+  }
+}

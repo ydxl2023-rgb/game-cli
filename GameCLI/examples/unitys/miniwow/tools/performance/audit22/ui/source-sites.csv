@@ -1,0 +1,1332 @@
+﻿file,line,category,expression
+Assets/Scripts/Common/BuildingUpgradeEffect.cs,59,instantiate,"var effect = Instantiate(effectPrefab, stage.transform, false);"
+Assets/Scripts/Common/BuildingUpgradeEffect.cs,67,renderTexture,"surface = new RenderTexture(Mathf.CeilToInt(rectangle.rect.width),"
+Assets/Scripts/Common/BuildingUpgradeEffect.cs,92,update,private void Update()
+Assets/Scripts/Common/BuildingUpgradeEffect.cs,103,destroy,Destroy(stage);
+Assets/Scripts/Common/BuildingUpgradeEffect.cs,107,renderTexture,surface.Release();
+Assets/Scripts/Common/BuildingUpgradeEffect.cs,108,destroy,Destroy(surface);
+Assets/Scripts/Common/ConsumablePagePresentation.cs,109,text,price.text = unitPrice.ToString();
+Assets/Scripts/Common/ConsumablePagePresentation.cs,111,text,upgradeCost.text = costs.Any() ? costs.First().Amount.ToString() : string.Empty;
+Assets/Scripts/Common/ConsumablePagePresentation.cs,117,text,upgradeHint.text = CommonText.Get(Config.Excel.TEXT_CONSUMABLE_MAX_LEVEL);
+Assets/Scripts/Common/ConsumablePagePresentation.cs,119,text,"upgradeHint.text = string.Format(CommonText.Get(Config.Excel.TEXT_CONSUMABLE_PRICE_UPGRADE),"
+Assets/Scripts/Common/ConsumablePagePresentation.cs,122,text,"upgradeHint.text = string.Format(CommonText.Get(Config.Excel.TEXT_CONSUMABLE_TIME_UPGRADE),"
+Assets/Scripts/Common/ConsumablePagePresentation.cs,125,text,"upgradeHint.text = string.Format(CommonText.Get(Config.Excel.TEXT_CONSUMABLE_CAPACITY_UPGRADE),"
+Assets/Scripts/Common/ConsumablePagePresentation.cs,162,text,goLabel.text = CommonText.Get(Config.Excel.TEXT_BUILDING_GO);
+Assets/Scripts/Common/ConsumablePagePresentation.cs,167,text,"upgradeRequirement.text = string.Format(CommonText.Get(Config.Excel.TEXT_BUILDING_REQUIREMENT),"
+Assets/Scripts/Common/ConsumablePagePresentation.cs,170,text,upgradeRequirement.text = CommonText.Get(requirement.DescriptionTextID);
+Assets/Scripts/Common/ConsumablePagePresentation.cs,172,text,"upgradeRequirement.text = string.Format(CommonText.Get(Config.Excel.TEXT_BUILDING_TASK_REQUIREMENT),"
+Assets/Scripts/Common/ConsumablePagePresentation.cs,186,subscribe,product.onClick.AddListener(OnProductClick);
+Assets/Scripts/Common/ConsumablePagePresentation.cs,187,subscribe,information.onClick.AddListener(OnInformationClick);
+Assets/Scripts/Common/ConsumablePagePresentation.cs,188,subscribe,informationClose.onClick.AddListener(OnInformationClose);
+Assets/Scripts/Common/ConsumablePagePresentation.cs,189,subscribe,upgradeGo.onClick.AddListener(OnUpgradeGo);
+Assets/Scripts/Common/ConsumablePagePresentation.cs,190,subscribe,upgradeButton.onClick.AddListener(OnUpgradeClick);
+Assets/Scripts/Common/ConsumablePagePresentation.cs,199,subscribe,product.onClick.RemoveListener(OnProductClick);
+Assets/Scripts/Common/ConsumablePagePresentation.cs,200,subscribe,information.onClick.RemoveListener(OnInformationClick);
+Assets/Scripts/Common/ConsumablePagePresentation.cs,201,subscribe,informationClose.onClick.RemoveListener(OnInformationClose);
+Assets/Scripts/Common/ConsumablePagePresentation.cs,202,subscribe,upgradeGo.onClick.RemoveListener(OnUpgradeGo);
+Assets/Scripts/Common/ConsumablePagePresentation.cs,203,subscribe,upgradeButton.onClick.RemoveListener(OnUpgradeClick);
+Assets/Scripts/Common/ConsumablePagePresentation.cs,215,text,informationTitle.text = CommonText.Get(Config.Excel.TEXT_CONSUMABLE_INFO_TITLE);
+Assets/Scripts/Common/ConsumablePagePresentation.cs,216,text,informationText.text = CommonText.Get(Config.Excel.TEXT_CONSUMABLE_INFO);
+Assets/Scripts/Common/GrowthFeedbackMotion.cs,40,update,motion.Update(0f);
+Assets/Scripts/Common/GrowthFeedbackMotion.cs,47,update,private void Update()
+Assets/Scripts/Common/GrowthPopupBackdrop.cs,91,renderTexture,surface.Release();
+Assets/Scripts/Common/GrowthPopupBackdrop.cs,92,destroy,Destroy(surface);
+Assets/Scripts/Common/GrowthPopupBackdrop.cs,162,renderTexture,"surface = new RenderTexture(720, height, 0, RenderTextureFormat.ARGB32);"
+Assets/Scripts/Common/OperationArrowRenderer.cs,31,instantiate,"var effect = Instantiate(effectPrefab, stage.transform);"
+Assets/Scripts/Common/OperationArrowRenderer.cs,36,renderTexture,"surface = new RenderTexture(resolution.x, resolution.y, 24, RenderTextureFormat.ARGB32);"
+Assets/Scripts/Common/OperationArrowRenderer.cs,62,destroy,Destroy(stage);
+Assets/Scripts/Common/OperationArrowRenderer.cs,63,renderTexture,surface.Release();
+Assets/Scripts/Common/OperationArrowRenderer.cs,64,destroy,Destroy(surface);
+Assets/Scripts/Common/SafeAreaLayout.cs,108,update,private void LateUpdate()
+Assets/Scripts/Common/ViewportSafeArea.cs,52,update,private void LateUpdate()
+Assets/Scripts/GamePlugin.cs,65,update,public override void Update(float deltaTime)
+Assets/Scripts/GamePlugin.cs,67,update,base.Update(deltaTime);
+Assets/Scripts/GamePlugin.cs,71,update,XEntityManager.GetSingleton().Update(deltaTime);
+Assets/Scripts/GamePlugin.cs,128,unload,Unload(type);
+Assets/Scripts/GamePlugin.cs,149,unload,public override void Unload(System.Type type)
+Assets/Scripts/GamePlugin.cs,162,unload,Unload(typeof(T));
+Assets/Scripts/GamePlugin.cs,169,unload,Unload(module.GetType());
+Assets/Scripts/GamePlugin.cs,456,load,"public Coroutine LoadAsync<T>(string path, System.Action<Object> done) where T : Object"
+Assets/Scripts/GamePlugin.cs,458,load,"return Oathx.Bundle.Assets.XRes.LoadAsync<T>(path, done);"
+Assets/Scripts/GamePlugin.cs,466,load,"public Coroutine LoadAsync(string path, System.Type type, System.Action<Object> done)"
+Assets/Scripts/GamePlugin.cs,468,load,"return Oathx.Bundle.Assets.XRes.LoadAsync(path, type, done);"
+Assets/Scripts/Systems/Actor/ActorEntity.cs,125,update,public override void Update(float elapsed)
+Assets/Scripts/Systems/Actor/ActorEntity.cs,236,destroy,public override void Destroy()
+Assets/Scripts/Systems/Actor/ActorEntity.cs,245,destroy,base.Destroy();
+Assets/Scripts/Systems/Actor/ActorShape.cs,141,update,protected virtual void LateUpdate()
+Assets/Scripts/Systems/Arena/ArenaSystem.cs,12,subscribe,Subscribe<HomeReady>(OnReady);
+Assets/Scripts/Systems/Arena/ArenaSystem.cs,13,subscribe,Subscribe<HomeSessionClosing>(OnClosing);
+Assets/Scripts/Systems/Arena/ArenaSystem.cs,14,subscribe,Subscribe<HomeEntryRequested>(OnEntry);
+Assets/Scripts/Systems/Arena/ArenaSystem.cs,15,subscribe,Subscribe<HomeFacilityPresentationChanged>(OnPresentation);
+Assets/Scripts/Systems/Arena/ArenaSystem.cs,16,subscribe,Subscribe<ReqArena>(OnRequest);
+Assets/Scripts/Systems/Arena/ArenaSystem.cs,24,subscribe,UnsubscribeAll();
+Assets/Scripts/Systems/Arena/UI/ArenaNotice.cs,29,text,caption.text = message;
+Assets/Scripts/Systems/Arena/UI/ArenaNotice.cs,36,update,private void Update()
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,847,subscribe,quantity.onValueChanged.AddListener(Price);
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,878,subscribe,buttons[i].onClick.AddListener(() => click(slot));
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,992,text,resources[0].text = village.Count(village.configuration.GoldID).ToString();
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,993,text,resources[1].text = village.Count(rule.CostItemID).ToString();
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1002,sprite,previewIcons[i].sprite = Item(rule.PreviewItemIDs[i]);
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1062,sprite,image.sprite = borders[index];
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1098,text,podiumNames[place].text = label;
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1099,text,podiumPower[place].text = rating;
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1100,text,podiumPoints[place].text = points;
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1101,sprite,podiumIcons[place].sprite = avatars[Avatar(uid)];
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1140,sprite,icons[i].sprite = Hero(card.heroId);
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1141,text,"levels[i].text = $""{card.level}  ★{card.star}"";"
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1162,sprite,bubbleIcons[i].sprite = Hero(member.Hero);
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1163,text,"bubbleLevels[i].text = $""{member.Lv}  ★{member.Star}"";"
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1181,text,offerNames[i].text = NameOf(Robot(uid).Name);
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1182,text,offerPower[i].text = Power(uid).ToString();
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1183,text,offerPoints[i].text = Robot(uid).Scope.ToString();
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1184,text,"offerBonus[i].text = Format(Excel.TEXT_ARENA_WIN, Excel.arenaSettingConfig[1].VictoryBasePoints);"
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1185,sprite,offerIcons[i].sprite = avatars[Avatar(uid)];
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1413,sprite,heads[first].sprite = avatars[0];
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1414,sprite,heads[first + 1].sprite = avatars[Avatar(uid)];
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1465,sprite,resultTitles[i].sprite = current.won ? winArt[i] : loseArt[i];
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1489,sprite,icons[i].sprite = Item(row.Key);
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1490,text,amounts[i].text = row.Value.ToString();
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1555,sprite,statBadges[i].sprite = statBadgeArt[outcome];
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1557,sprite,totalBars[j].sprite = statFillArt[outcome];
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1561,text,statPlayers[0].text = pathData.GetMembers().Sum(member => (long)member.power).ToString();
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1562,text,statPlayers[1].text = NameOf(Robot(record.uid).Name);
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1563,text,statPlayers[2].text = Power(record.uid).ToString();
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1564,text,"statPlayers[3].text = (record.pointsAfter - record.pointsBefore).ToString(""+0;-0;0"");"
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1565,text,"statPlayers[4].text = ""0"";"
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1573,text,statTotals[i * 2].text = left.ToString();
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1574,text,statTotals[i * 2 + 1].text = right.ToString();
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1622,sprite,statIcons[i].sprite = Hero(hero.heroId);
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1623,text,statNames[i].text = CommonText.Get(Excel.blacksmithHeroConfig[hero.heroId].NameTextID);
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1624,text,"statNumbers[i].text = $""{value} ({value * 100 / total:F0}%)"";"
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1646,text,"awardTitles[i].text = Format(Excel.TEXT_ARENA_RANGE, row.Min, row.Max);"
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1649,sprite,medalIcons[i].sprite = medals[i];
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1660,sprite,awardIcons[slot].sprite = Item(id);
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1661,sprite,"awardBorders[slot].sprite = itemBorders[Array.IndexOf(itemIds, id)];"
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1662,text,awardAmounts[slot].text = row.Amounts[j].ToString();
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1674,update,private void Update()
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1758,sprite,shopIcons[index].sprite = Item(offer.ItemID);
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1759,sprite,"goodsFrames[index].sprite = itemBorders[Array.IndexOf(itemIds, offer.ItemID)];"
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1760,text,goodsNames[index].text = NameOf(Excel.arenaItemConfig[offer.ItemID].Name);
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1761,text,packAmounts[index].text = offer.Amount.ToString();
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1762,text,goodsCosts[index].text = offer.PriceAmount.ToString();
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1763,text,"goodsLimits[index].text = Format(Excel.TEXT_ARENA_SHOP, Left(offer));"
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1797,sprite,previewItem.sprite = Item(selected.ItemID);
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1798,sprite,previewFrame.sprite = goodsFrames[index].sprite;
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1799,text,previewAmount.text = selected.Amount.ToString();
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1805,text,"shortcutLabels[i].text = i == 0 ? CommonText.Get(Excel.TEXT_MARKET_RESET) : ""+"" + steps[i - 1];"
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1856,sprite,flight.sprite = goodsFrames[index].sprite;
+Assets/Scripts/Systems/Arena/UI/UIArena.cs,1857,sprite,movingItem.sprite = shopIcons[index].sprite;
+Assets/Scripts/Systems/Battle/ArenaBattlePlayback.cs,87,instantiate,"lane = Instantiate(room, new Vector3(1000, 1000, 0), Quaternion.identity);"
+Assets/Scripts/Systems/Battle/ArenaBattlePlayback.cs,135,destroy,Destroy(lane.gameObject);
+Assets/Scripts/Systems/Battle/ArenaBattlePlayback.cs,170,update,private void Update()
+Assets/Scripts/Systems/Battle/BattleDynamicText.cs,48,material,return font && font.material ? font.material.mainTexture : base.mainTexture;
+Assets/Scripts/Systems/Battle/BattleDynamicText.cs,121,update,private void LateUpdate()
+Assets/Scripts/Systems/Battle/BattleEffectView.cs,66,destroy,Destroy(gameObject);
+Assets/Scripts/Systems/Battle/BattleFightHud.cs,148,subscribe,detailToggle.onClick.AddListener(ToggleDetails);
+Assets/Scripts/Systems/Battle/BattleFightHud.cs,152,text,warningText[index].text = CommonText.Get(Config.Excel.TEXT_FIGHT_BOSS_ALERT);
+Assets/Scripts/Systems/Battle/BattleFightHud.cs,153,text,bossNames[index].text = CommonText.Get(Config.Excel.TEXT_FIGHT_BOSS_NAME);
+Assets/Scripts/Systems/Battle/BattleFightHud.cs,209,subscribe,detailToggle.onClick.RemoveListener(ToggleDetails);
+Assets/Scripts/Systems/Battle/BattleFightHud.cs,277,update,banner.Update(0);
+Assets/Scripts/Systems/Battle/BattleFightHud.cs,309,sprite,seals[index].sprite = defeat;
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,346,update,mage.Update(0);
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,352,subscribe,depart.onClick.AddListener(Depart);
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,353,subscribe,back.onClick.AddListener(Cancel);
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,354,text,"status.text = string.Format(CommonText.Get(Config.Excel.TEXT_FIGHT_EDIT_TEAM), partyActions);"
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,356,subscribe,heroOperationClose.onClick.AddListener(HideHeroOperation);
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,357,subscribe,heroSwap.onClick.AddListener(RequestSwap);
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,369,text,teams[i].text = string.Format(
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,375,subscribe,"partyControls[i * 5 + slot].onClick.AddListener(() => ShowHeroOperation(displayIndex, memberSlot));"
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,381,subscribe,gatheringProfessionButtons[i * 3 + trade].onClick.AddListener(
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,402,update,shape.Update(0);
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,413,instantiate,"nativeHealth[i] = Instantiate(gatheringHealthTemplate, nativeGathering.transform, false);"
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,425,subscribe,depart.onClick.RemoveListener(Depart);
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,426,subscribe,depart.onClick.AddListener(OnAssemblyDepart);
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,544,text,"status.text = string.Format(CommonText.Get(Config.Excel.TEXT_FIGHT_EDIT_TEAM), partyActions);"
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,582,subscribe,back.onClick.RemoveListener(Cancel);
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,583,subscribe,heroOperationClose.onClick.RemoveListener(HideHeroOperation);
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,584,subscribe,heroSwap.onClick.RemoveListener(RequestSwap);
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,594,destroy,Destroy(nativeGathering);
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,726,sprite,"operatedPortrait.sprite = portraits[Array.IndexOf(portraitKeys, member.modelId)];"
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,727,text,operatedLabels[0].text = CommonText.Get(Config.Excel.blacksmithHeroConfig[member.modelId].NameTextID);
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,728,text,operatedLabels[1].text = member.level.ToString();
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,729,text,operatedLabels[2].text = member.power.ToString();
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,730,text,"operatedLabels[3].text = string.Format(CommonText.Get(Config.Excel.TEXT_FIGHT_HEALTH),"
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,742,instantiate,"var world = Instantiate(portalPrefab, mage.transform, false);"
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,755,sprite,gatheringProfessionCells[team * 3 + cell].sprite =
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,885,text,status.text = CommonText.Get(Config.Excel.TEXT_HOME_PENDING);
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,907,text,stats[lane].text = roster.Sum(member => member.power).ToString();
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,929,sprite,partyHeads[index].sprite = portraits[portrait];
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,930,sprite,partyFrames[index].sprite = portraitFrames[portrait];
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,932,text,partyLevels[index].text = roster[slot].level.ToString();
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,938,text,gatheringProfessionTexts[cell].text = string.Format(
+Assets/Scripts/Systems/Battle/BattleGatheringView.cs,940,sprite,gatheringProfessionCells[cell].sprite = emptyProfession;
+Assets/Scripts/Systems/Battle/BattleHealthIndicator.cs,161,subscribe,detailsButton.onClick.AddListener(OnDetailsClicked);
+Assets/Scripts/Systems/Battle/BattleHealthIndicator.cs,190,sprite,buffIcons[index].sprite = index == 3 ? presenter.BuffOverflowIcon()
+Assets/Scripts/Systems/Battle/BattleHealthIndicator.cs,233,subscribe,detailsButton.onClick.RemoveListener(OnDetailsClicked);
+Assets/Scripts/Systems/Battle/BattleHealthIndicator.cs,254,update,private void Update()
+Assets/Scripts/Systems/Battle/BattleHealthIndicator.cs,262,update,private void LateUpdate()
+Assets/Scripts/Systems/Battle/BattleLaneEffects.cs,243,sprite,icon.sprite = comboIcon;
+Assets/Scripts/Systems/Battle/BattleLaneEffects.cs,494,destroy,Destroy(visual.effect.gameObject);
+Assets/Scripts/Systems/Battle/BattleLaneEffects.cs,540,destroy,Destroy(visual.effect.gameObject);
+Assets/Scripts/Systems/Battle/BattleLaneEffects.cs,583,destroy,Destroy(projectile.gameObject);
+Assets/Scripts/Systems/Battle/BattleLaneEffects.cs,587,destroy,Destroy(source.gameObject);
+Assets/Scripts/Systems/Battle/BattleLaneEffects.cs,597,destroy,Destroy(comboStatus.gameObject);
+Assets/Scripts/Systems/Battle/BattleLaneEffects.cs,612,destroy,Destroy(effect.gameObject);
+Assets/Scripts/Systems/Battle/BattleLaneEffects.cs,652,destroy,Destroy(visual.effect.gameObject);
+Assets/Scripts/Systems/Battle/BattleLaneEffects.cs,703,instantiate,"var instance = Instantiate(buffParticlePrefabs[index], visual.root, false);"
+Assets/Scripts/Systems/Battle/BattleLaneEffects.cs,730,instantiate,"var instance = Instantiate(prefab, transform);"
+Assets/Scripts/Systems/Battle/BattleLaneEffects.cs,752,instantiate,"var instance = Instantiate(prefab, transform);"
+Assets/Scripts/Systems/Battle/BattleLaneView.cs,469,renderTexture,"target = new RenderTexture(1080, 570, 16);"
+Assets/Scripts/Systems/Battle/BattleLaneView.cs,507,renderTexture,target.Release();
+Assets/Scripts/Systems/Battle/BattleLaneView.cs,629,instantiate,"var scenery = Instantiate(background, transform, false);"
+Assets/Scripts/Systems/Battle/BattleLaneView.cs,1535,destroy,Destroy(root.gameObject);
+Assets/Scripts/Systems/Battle/BattleLaneView.cs,1681,renderTexture,target.Release();
+Assets/Scripts/Systems/Battle/BattleLaneView.cs,1682,destroy,Destroy(target);
+Assets/Scripts/Systems/Battle/BattleMapCellView.cs,60,update,private void Update()
+Assets/Scripts/Systems/Battle/BattleMapCellView.cs,74,update,private void LateUpdate()
+Assets/Scripts/Systems/Battle/BattleMapExplorerView.cs,49,sprite,target.sprite = frames[index];
+Assets/Scripts/Systems/Battle/BattleMapExplorerView.cs,120,sprite,portrait.sprite = head;
+Assets/Scripts/Systems/Battle/BattleMapExplorerView.cs,140,update,private void Update()
+Assets/Scripts/Systems/Battle/BattleMapRewardView.cs,36,text,"tierLabels[index].text = string.Format(CommonText.Get(Config.Excel.TEXT_BATTLE_MAP_ITEM_LEVEL), tier * 10);"
+Assets/Scripts/Systems/Battle/BattleMapRosterView.cs,151,sprite,heads[index].sprite = portraits[modelIndex];
+Assets/Scripts/Systems/Battle/BattleMapRosterView.cs,152,sprite,backings[index].sprite = portraitBackings[modelIndex];
+Assets/Scripts/Systems/Battle/BattleMapRosterView.cs,153,sprite,trades[index].sprite = tradeIcons[Config.Excel.fightModelConfig[id].TradeType];
+Assets/Scripts/Systems/Battle/BattleMapRosterView.cs,154,text,levels[index].text = hero.level.ToString();
+Assets/Scripts/Systems/Battle/BattleMapRosterView.cs,155,text,names[index].text = CommonText.Get(Config.Excel.blacksmithHeroConfig[id].NameTextID);
+Assets/Scripts/Systems/Battle/BattleMapRosterView.cs,160,sprite,image.sprite = starIcons[tier - 1];
+Assets/Scripts/Systems/Battle/BattleMemberHud.cs,129,sprite,portrait.sprite = body;
+Assets/Scripts/Systems/Battle/BattleMemberHud.cs,131,text,memberName.text = name;
+Assets/Scripts/Systems/Battle/BattleMemberHud.cs,132,text,level.text = member.level.ToString();
+Assets/Scripts/Systems/Battle/BattleMemberHud.cs,134,sprite,levelStyle.sprite = levelStyles[style];
+Assets/Scripts/Systems/Battle/BattleMemberHud.cs,141,text,"healthTitle.text = Mathf.RoundToInt(health.fillAmount * 100f) + ""%"";"
+Assets/Scripts/Systems/Battle/BattleMemberHud.cs,175,text,"healthTitle.text = Mathf.RoundToInt(health.fillAmount * 100f) + ""%"";"
+Assets/Scripts/Systems/Battle/BattleNumberIndicator.cs,169,update,private void Update()
+Assets/Scripts/Systems/Battle/BattleNumberPresenter.cs,139,instantiate,"component = Instantiate(healthTemplate, layer, false);"
+Assets/Scripts/Systems/Battle/BattleNumberPresenter.cs,173,destroy,Destroy(item.gameObject);
+Assets/Scripts/Systems/Battle/BattleNumberPresenter.cs,182,destroy,Destroy(item.gameObject);
+Assets/Scripts/Systems/Battle/BattleNumberPresenter.cs,284,update,private void Update()
+Assets/Scripts/Systems/Battle/BattleNumberPresenter.cs,295,destroy,Destroy(item.gameObject);
+Assets/Scripts/Systems/Battle/BattleNumberPresenter.cs,301,destroy,Destroy(item.gameObject);
+Assets/Scripts/Systems/Battle/BattleNumberPresenter.cs,339,instantiate,"indicator = Instantiate(template, layer, false);"
+Assets/Scripts/Systems/Battle/BattleOutcomeView.cs,254,subscribe,statisticsClose.onClick.AddListener(HideStatistics);
+Assets/Scripts/Systems/Battle/BattleOutcomeView.cs,255,subscribe,returnButton.onClick.AddListener(Return);
+Assets/Scripts/Systems/Battle/BattleOutcomeView.cs,256,subscribe,finalReturnButton.onClick.AddListener(Return);
+Assets/Scripts/Systems/Battle/BattleOutcomeView.cs,257,subscribe,tryButton.onClick.AddListener(Again);
+Assets/Scripts/Systems/Battle/BattleOutcomeView.cs,258,subscribe,nextButton.onClick.AddListener(Again);
+Assets/Scripts/Systems/Battle/BattleOutcomeView.cs,268,text,"resultTeams[index].text = string.Format(CommonText.Get(Config.Excel.TEXT_FIGHT_TEAM_HEADER), index + 1);"
+Assets/Scripts/Systems/Battle/BattleOutcomeView.cs,269,subscribe,statisticsButtons[index].onClick.AddListener(() => ShowStatistics(displayIndex));
+Assets/Scripts/Systems/Battle/BattleOutcomeView.cs,285,sprite,overviewPortraits[lane].sprite = bodyPortraits[portrait];
+Assets/Scripts/Systems/Battle/BattleOutcomeView.cs,291,text,resultStats[lane].text = roster.Sum(member => member.power).ToString();
+Assets/Scripts/Systems/Battle/BattleOutcomeView.cs,309,sprite,settlementHeads[index].sprite = portraits[memberPortrait];
+Assets/Scripts/Systems/Battle/BattleOutcomeView.cs,310,sprite,settlementFrames[index].sprite = portraitFrames[memberPortrait];
+Assets/Scripts/Systems/Battle/BattleOutcomeView.cs,311,text,settlementMemberLevels[index].text = roster[slot].level.ToString();
+Assets/Scripts/Systems/Battle/BattleOutcomeView.cs,316,text,resultProfessionTexts[lane * 3 + trade].text = string.Format(
+Assets/Scripts/Systems/Battle/BattleOutcomeView.cs,327,sprite,cardSeals[index].sprite = won ? victory : defeat;
+Assets/Scripts/Systems/Battle/BattleOutcomeView.cs,351,subscribe,statisticsClose.onClick.RemoveListener(HideStatistics);
+Assets/Scripts/Systems/Battle/BattleOutcomeView.cs,352,subscribe,returnButton.onClick.RemoveListener(Return);
+Assets/Scripts/Systems/Battle/BattleOutcomeView.cs,353,subscribe,finalReturnButton.onClick.RemoveListener(Return);
+Assets/Scripts/Systems/Battle/BattleOutcomeView.cs,354,subscribe,tryButton.onClick.RemoveListener(Again);
+Assets/Scripts/Systems/Battle/BattleOutcomeView.cs,355,subscribe,nextButton.onClick.RemoveListener(Again);
+Assets/Scripts/Systems/Battle/BattleOutcomeView.cs,402,sprite,groupSeal.sprite = report.won ? groupVictory : groupDefeat;
+Assets/Scripts/Systems/Battle/BattleOutcomeView.cs,410,text,rewardCaption.text = CommonText.Get(Config.Excel.TEXT_FIGHT_CLEAR_REWARD);
+Assets/Scripts/Systems/Battle/BattleOutcomeView.cs,411,text,resultStage.text = report.settlement == null
+Assets/Scripts/Systems/Battle/BattleOutcomeView.cs,432,sprite,rewardIcons[index].sprite = rewardIconSprites[icon];
+Assets/Scripts/Systems/Battle/BattleOutcomeView.cs,433,text,rewardQuantities[index].text = granted[index].amount.ToString();
+Assets/Scripts/Systems/Battle/BattlePassageView.cs,120,material,irisMaterial = new Material(irisTemplate);
+Assets/Scripts/Systems/Battle/BattlePassageView.cs,121,material,iris.material = irisMaterial;
+Assets/Scripts/Systems/Battle/BattlePassageView.cs,213,destroy,Destroy(irisMaterial);
+Assets/Scripts/Systems/Battle/BattlePassageView.cs,223,text,loadingLabel.text = CommonText.Get(Config.Excel.TEXT_FIGHT_RETURN_LOAD);
+Assets/Scripts/Systems/Battle/BattleRandomEntranceView.cs,68,text,battleName.text = CommonText.Get(definition.NameTextID);
+Assets/Scripts/Systems/Battle/BattleRandomEntranceView.cs,69,text,"cost.text = string.Format(CommonText.Get(Config.Excel.TEXT_DUNGEON_COST), source.CostAmount, balance);"
+Assets/Scripts/Systems/Battle/BattleRandomEntranceView.cs,70,text,reward.text = CommonText.Get(definition.DescriptionSourceTextID);
+Assets/Scripts/Systems/Battle/BattleRandomMapCellView.cs,97,sprite,"icon.sprite = eventIcons[Array.IndexOf(iconPaths, definition.IconPath)];"
+Assets/Scripts/Systems/Battle/BattleRandomMapCellView.cs,98,sprite,qualityMarker.sprite = qualityMarkers[quality];
+Assets/Scripts/Systems/Battle/BattleRandomMapCellView.cs,181,update,private void Update()
+Assets/Scripts/Systems/Battle/BattleSearchView.cs,92,text,feedback.text = string.Empty;
+Assets/Scripts/Systems/Battle/BattleSearchView.cs,93,text,title.text = CommonText.Get(Config.Excel.TEXT_BATTLE_SEARCH);
+Assets/Scripts/Systems/Battle/BattleSearchView.cs,94,text,refresh.text = CommonText.Get(Config.Excel.TEXT_BATTLE_SEARCH_REFRESH);
+Assets/Scripts/Systems/Battle/BattleSearchView.cs,95,text,"cost.text = string.Format(CommonText.Get(Config.Excel.TEXT_BATTLE_SEARCH_COST),"
+Assets/Scripts/Systems/Battle/BattleSearchView.cs,107,renderTexture,backdrop.Release();
+Assets/Scripts/Systems/Battle/BattleSearchView.cs,120,text,entryTitle.text = CommonText.Get(Config.Excel.TEXT_BATTLE_SEARCH);
+Assets/Scripts/Systems/Battle/BattleSearchView.cs,121,sprite,background.sprite = map;
+Assets/Scripts/Systems/Battle/BattleSearchView.cs,122,text,balance.text = tickets.ToString();
+Assets/Scripts/Systems/Battle/BattleSearchView.cs,133,text,feedback.text = result == ExploreSearchStatus.Applied ? string.Empty
+Assets/Scripts/Systems/Battle/BattleSearchView.cs,143,text,"countdown.text = string.Format(CommonText.Get(Config.Excel.TEXT_BATTLE_SEARCH_TIME),"
+Assets/Scripts/Systems/Battle/BattleSearchView.cs,162,sprite,"icons[index].sprite = sprites[Array.IndexOf(paths, definition.IconPath)];"
+Assets/Scripts/Systems/Battle/BattleSearchView.cs,163,sprite,beams[index].sprite = qualities[definition.Quality];
+Assets/Scripts/Systems/Battle/BattleSettlementEntrance.cs,64,update,private void Update()
+Assets/Scripts/Systems/Battle/BattleSettlementViewport.cs,25,update,private void LateUpdate()
+Assets/Scripts/Systems/Battle/BattleSystem.cs,28,subscribe,Subscribe<BattleEntryOpenRequested>(OnOpen);
+Assets/Scripts/Systems/Battle/BattleSystem.cs,29,subscribe,Subscribe<TaskPresentationRequested>(OnMapGuide);
+Assets/Scripts/Systems/Battle/BattleSystem.cs,30,subscribe,Subscribe<TaskPresentationCancelled>(OnMapGuideCancelled);
+Assets/Scripts/Systems/Battle/BattleSystem.cs,31,subscribe,Subscribe<ReqBattleSearch>(OnSearch);
+Assets/Scripts/Systems/Battle/BattleSystem.cs,32,subscribe,Subscribe<ReqHeroDeploy>(OnHeroDeploy);
+Assets/Scripts/Systems/Battle/BattleSystem.cs,33,subscribe,Subscribe<HomeVillageChanged>(OnVillageChanged);
+Assets/Scripts/Systems/Battle/BattleSystem.cs,34,subscribe,Subscribe<TaskChanged>(OnTaskChanged);
+Assets/Scripts/Systems/Battle/BattleSystem.cs,35,subscribe,Subscribe<ReqBattleDeploymentClose>(OnDeploymentClose);
+Assets/Scripts/Systems/Battle/BattleSystem.cs,36,subscribe,Subscribe<ReqBattleDeploymentToggle>(OnDeploymentToggle);
+Assets/Scripts/Systems/Battle/BattleSystem.cs,37,subscribe,Subscribe<ReqBattleDeploymentFast>(OnDeploymentFast);
+Assets/Scripts/Systems/Battle/BattleSystem.cs,38,subscribe,Subscribe<ReqBattleEntryClose>(OnClose);
+Assets/Scripts/Systems/Battle/BattleSystem.cs,39,subscribe,Subscribe<ReqBattleRandomEvent>(OnRandomEvent);
+Assets/Scripts/Systems/Battle/BattleSystem.cs,40,subscribe,Subscribe<ReqBattleRandomGather>(OnRandomGather);
+Assets/Scripts/Systems/Battle/BattleSystem.cs,41,subscribe,Subscribe<ReqBattleEntryStage>(OnStage);
+Assets/Scripts/Systems/Battle/BattleSystem.cs,42,subscribe,Subscribe<ReqBattleEntryGather>(OnGather);
+Assets/Scripts/Systems/Battle/BattleSystem.cs,43,subscribe,Subscribe<ReqBattleEntrySelect>(OnSelect);
+Assets/Scripts/Systems/Battle/BattleSystem.cs,44,subscribe,Subscribe<ReqBattleEntryDropTip>(OnDropTip);
+Assets/Scripts/Systems/Battle/BattleSystem.cs,45,subscribe,Subscribe<ReqFightContinue>(OnContinue);
+Assets/Scripts/Systems/Battle/BattleSystem.cs,46,subscribe,Subscribe<ReqFightResultNavigate>(OnResultNavigate);
+Assets/Scripts/Systems/Battle/BattleSystem.cs,47,subscribe,Subscribe<ReqFightSwap>(OnSwap);
+Assets/Scripts/Systems/Battle/BattleSystem.cs,48,subscribe,Subscribe<FightFinished>(OnFinished);
+Assets/Scripts/Systems/Battle/BattleSystem.cs,49,subscribe,Subscribe<FightClosed>(OnFightClosed);
+Assets/Scripts/Systems/Battle/BattleSystem.cs,50,subscribe,Subscribe<HomeReady>(OnHomeReady);
+Assets/Scripts/Systems/Battle/BattleSystem.cs,51,subscribe,Subscribe<HomeSessionClosing>(OnSessionClosing);
+Assets/Scripts/Systems/Battle/BattleSystem.cs,52,subscribe,Subscribe<BattleGatheringSceneAvailable>(OnGatheringSceneAvailable);
+Assets/Scripts/Systems/Battle/BattleSystem.cs,53,subscribe,Subscribe<BattleAssemblyReady>(OnAssemblyReady);
+Assets/Scripts/Systems/Battle/BattleSystem.cs,54,subscribe,Subscribe<ExploreMapPresentationChanged>(OnExploreMapPresentationChanged);
+Assets/Scripts/Systems/Battle/BattleSystem.cs,55,subscribe,Subscribe<ExploreAreaSelected>(OnExploreAreaSelected);
+Assets/Scripts/Systems/Battle/BattleSystem.cs,63,subscribe,UnsubscribeAll();
+Assets/Scripts/Systems/Battle/FightResolver.Hunting.cs,25,destroy,hero.Destroy();
+Assets/Scripts/Systems/Battle/FightRuntime.cs,368,instantiate,"var lane = Instantiate(room, new Vector3(1000 + i * 120, 1000, 0), Quaternion.identity);"
+Assets/Scripts/Systems/Battle/ManorCampaignPlayback.cs,85,instantiate,"lane = Instantiate(fightTemplate.GetRoom(report), new Vector3(1000, 1000, 0), Quaternion.identity);"
+Assets/Scripts/Systems/Battle/ManorCampaignPlayback.cs,131,destroy,Destroy(lane.gameObject);
+Assets/Scripts/Systems/Battle/ManorCampaignPlayback.cs,139,text,"remaining.text = string.Format(CommonText.Get(Config.Excel.TEXT_CAMPAIGN_ROUNDS), rounds - number + 1);"
+Assets/Scripts/Systems/Battle/ManorCampaignPlayback.cs,150,update,private void Update()
+Assets/Scripts/Systems/Battle/ManorCampaignPlayback.cs,185,text,"kills.text = string.Format(CommonText.Get(Config.Excel.TEXT_CAMPAIGN_KILLS), count);"
+Assets/Scripts/Systems/Battle/ManorCampaignPlayback.cs,186,text,"total.text = $""{count}/{goal}"";"
+Assets/Scripts/Systems/Battle/UI/UIBattleBuffDetails.cs,66,layout,Canvas.ForceUpdateCanvases();
+Assets/Scripts/Systems/Battle/UI/UIBattleBuffDetails.cs,67,layout,LayoutRebuilder.ForceRebuildLayoutImmediate(group);
+Assets/Scripts/Systems/Battle/UI/UIBattleEntry.cs,364,sprite,mapTaskBacking.sprite = mapTaskBackings[completed ? 1 : 0];
+Assets/Scripts/Systems/Battle/UI/UIBattleEntry.cs,643,layout,LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+Assets/Scripts/Systems/Battle/UI/UIBattleEntry.cs,665,update,private void LateUpdate()
+Assets/Scripts/Systems/Battle/UI/UIBattleRandomTeam.cs,55,update,private void Update()
+Assets/Scripts/Systems/Battle/UI/UIBattleStatisticHero.cs,21,update,private void Update()
+Assets/Scripts/Systems/Battle/UI/UIBattleStatistics.cs,46,renderTexture,backdrop.Release();
+Assets/Scripts/Systems/Battle/UI/UIFight.cs,236,text,"teams[index].text = string.Format(CommonText.Get(Config.Excel.TEXT_FIGHT_TEAM), laneNumber);"
+Assets/Scripts/Systems/Battle/UI/UIFight.cs,237,text,combatPowers[index].text = power.ToString();
+Assets/Scripts/Systems/Battle/UI/UIFight.cs,238,text,stages[index].text = CommonText.Get(Config.Excel.battleEntryConfig[stageId].NameTextID);
+Assets/Scripts/Systems/Battle/UI/UIFight.cs,287,text,title.text = string.Empty;
+Assets/Scripts/Systems/Battle/UI/UIFight.cs,295,text,"outcomes[i].text = string.Format(CommonText.Get(Config.Excel.TEXT_FIGHT_CARD),"
+Assets/Scripts/Systems/Battle/UI/UIFight.cs,300,sprite,continueButton.GetComponent<Image>().sprite = returnSprite;
+Assets/Scripts/Systems/Battle/UI/UIFight.cs,415,update,private void LateUpdate()
+Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs,40,subscribe,Subscribe<BlacksmithOpenRequested>(OnOpen);
+Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs,41,subscribe,Subscribe<ReqBlacksmithClose>(OnClose);
+Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs,42,subscribe,Subscribe<ReqBlacksmithRefresh>(OnRefresh);
+Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs,43,subscribe,Subscribe<ReqBlacksmithSelect>(OnSelect);
+Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs,44,subscribe,Subscribe<ReqBlacksmithSelectHero>(OnSelectHero);
+Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs,45,subscribe,Subscribe<ReqBlacksmithQuantity>(OnQuantity);
+Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs,46,subscribe,Subscribe<ReqForgeMaterial>(OnForgeMaterial);
+Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs,47,subscribe,Subscribe<ReqBlacksmithAction>(OnAction);
+Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs,48,subscribe,Subscribe<ReqBlacksmithCancel>(OnCancel);
+Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs,49,subscribe,Subscribe<ReqBlacksmithUpgrade>(OnUpgrade);
+Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs,50,subscribe,Subscribe<ReqBlacksmithUpgradeGo>(OnUpgradeGo);
+Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs,51,subscribe,Subscribe<ReqBlacksmithUpgradeClose>(OnUpgradeClose);
+Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs,52,subscribe,Subscribe<HomeBuildingUpgraded>(OnBuildingUpgraded);
+Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs,53,subscribe,Subscribe<HomeBuildingUpgradeRejected>(OnBuildingUpgradeRejected);
+Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs,54,subscribe,Subscribe<BlacksmithPurchaseFinished>(OnPurchaseFinished);
+Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs,55,subscribe,Subscribe<HomeVillageChanged>(OnVillageChanged);
+Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs,56,subscribe,Subscribe<TaskChanged>(OnTaskChanged);
+Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs,57,subscribe,Subscribe<HomeSessionClosing>(OnSessionClosing);
+Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs,58,subscribe,Subscribe<TaskPresentationCancelled>(OnGuideCancelled);
+Assets/Scripts/Systems/Blacksmith/BlacksmithSystem.cs,66,subscribe,UnsubscribeAll();
+Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmithConfirm.cs,202,subscribe,quantitySlider.onValueChanged.RemoveListener(OnQuantityChanged);
+Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmithConfirm.cs,203,subscribe,maximumButton.onClick.RemoveListener(OnMaximumClick);
+Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmithConfirm.cs,241,subscribe,quantitySlider.onValueChanged.AddListener(OnQuantityChanged);
+Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmithConfirm.cs,242,subscribe,maximumButton.onClick.AddListener(OnMaximumClick);
+Assets/Scripts/Systems/Blacksmith/UI/UIBlacksmithUpgrade.cs,40,renderTexture,backdrop.Release();
+Assets/Scripts/Systems/Building/BuildingPanelTextLayout.cs,101,subscribe,cost.Subscribe(OnTextChanged);
+Assets/Scripts/Systems/Building/BuildingPanelTextLayout.cs,102,subscribe,requirement.Subscribe(OnTextChanged);
+Assets/Scripts/Systems/Building/BuildingPanelTextLayout.cs,165,subscribe,public void Subscribe(UnityAction callback)
+Assets/Scripts/Systems/Building/BuildingSystem.cs,32,subscribe,Subscribe<BuildingOpenRequested>(OnOpen);
+Assets/Scripts/Systems/Building/BuildingSystem.cs,33,subscribe,Subscribe<ReqBuildingClose>(OnClose);
+Assets/Scripts/Systems/Building/BuildingSystem.cs,34,subscribe,Subscribe<ReqBuildingUpgrade>(OnUpgrade);
+Assets/Scripts/Systems/Building/BuildingSystem.cs,35,subscribe,Subscribe<ReqBuildingUpgradeGo>(OnUpgradeGo);
+Assets/Scripts/Systems/Building/BuildingSystem.cs,36,subscribe,Subscribe<ReqBuildingResultClose>(OnResultClose);
+Assets/Scripts/Systems/Building/BuildingSystem.cs,37,subscribe,Subscribe<HomeBuildingUpgraded>(OnBuildingUpgraded);
+Assets/Scripts/Systems/Building/BuildingSystem.cs,38,subscribe,Subscribe<HomeBuildingUpgradeRejected>(OnBuildingUpgradeRejected);
+Assets/Scripts/Systems/Building/BuildingSystem.cs,39,subscribe,Subscribe<HomeVillageChanged>(OnVillageChanged);
+Assets/Scripts/Systems/Building/BuildingSystem.cs,40,subscribe,Subscribe<TaskChanged>(OnTaskChanged);
+Assets/Scripts/Systems/Building/BuildingSystem.cs,41,subscribe,Subscribe<HomeSessionClosing>(OnSessionClosing);
+Assets/Scripts/Systems/Building/BuildingSystem.cs,42,subscribe,Subscribe<TaskPresentationCancelled>(OnGuideCancelled);
+Assets/Scripts/Systems/Building/BuildingSystem.cs,43,subscribe,Subscribe<HomeReady>(OnRepairHomeReady);
+Assets/Scripts/Systems/Building/BuildingSystem.cs,44,subscribe,Subscribe<BuildingRepairOpenRequested>(OnRepairOpen);
+Assets/Scripts/Systems/Building/BuildingSystem.cs,45,subscribe,Subscribe<BuildingRepairNavigationFinished>(OnRepairNavigationFinished);
+Assets/Scripts/Systems/Building/BuildingSystem.cs,46,subscribe,Subscribe<BuildingRepairFlightFinished>(OnRepairFlightFinished);
+Assets/Scripts/Systems/Building/BuildingSystem.cs,47,subscribe,Subscribe<ReqBuildingRepairNavigate>(OnRepairNavigate);
+Assets/Scripts/Systems/Building/BuildingSystem.cs,48,subscribe,Subscribe<ReqBuildingRepairConfirm>(OnRepairConfirm);
+Assets/Scripts/Systems/Building/BuildingSystem.cs,49,subscribe,Subscribe<ReqBuildingRepairCancel>(OnRepairCancel);
+Assets/Scripts/Systems/Building/BuildingSystem.cs,57,subscribe,UnsubscribeAll();
+Assets/Scripts/Systems/Building/UI/UIBuildingRepairBubble.cs,134,update,private void LateUpdate()
+Assets/Scripts/Systems/Building/UI/UIBuildingRepairConfirm.cs,88,update,private void LateUpdate()
+Assets/Scripts/Systems/Building/UI/UIBuildingRepairEntries.cs,182,instantiate,"var coin = Instantiate(coinTemplate, coinTemplate.parent);"
+Assets/Scripts/Systems/Building/UI/UIBuildingRepairEntries.cs,240,destroy,Destroy(coin.gameObject);
+Assets/Scripts/Systems/Common/UI/WidgetSpritePath.cs,44,load,"manager.LoadAsync<Sprite>(address, OnSprite);"
+Assets/Scripts/Systems/DailyTask/DailyTaskSystem.cs,22,subscribe,Subscribe<HomeReady>(OnHomeReady);
+Assets/Scripts/Systems/DailyTask/DailyTaskSystem.cs,23,subscribe,Subscribe<HomeSessionClosing>(OnClosing);
+Assets/Scripts/Systems/DailyTask/DailyTaskSystem.cs,24,subscribe,Subscribe<TaskClaimed>(OnClaimed);
+Assets/Scripts/Systems/DailyTask/DailyTaskSystem.cs,25,subscribe,Subscribe<HomeEntryRequested>(OnEntry);
+Assets/Scripts/Systems/DailyTask/DailyTaskSystem.cs,26,subscribe,Subscribe<ReqDailyClose>(OnClose);
+Assets/Scripts/Systems/DailyTask/DailyTaskSystem.cs,27,subscribe,Subscribe<ReqDailyRewardClose>(OnRewardClose);
+Assets/Scripts/Systems/DailyTask/DailyTaskSystem.cs,28,subscribe,Subscribe<ReqDailyGoto>(OnGoto);
+Assets/Scripts/Systems/DailyTask/DailyTaskSystem.cs,29,subscribe,Subscribe<ReqDailyClaim>(OnClaim);
+Assets/Scripts/Systems/DailyTask/DailyTaskSystem.cs,37,subscribe,UnsubscribeAll();
+Assets/Scripts/Systems/DailyTask/UI/UIDailyTask.cs,148,renderTexture,backdrop.Release();
+Assets/Scripts/Systems/DailyTask/UI/UIDailyTask.cs,188,sprite,button.image.sprite = artwork[(big ? 2 : 0) + (received ? 1 : 0)];
+Assets/Scripts/Systems/DailyTask/UI/UIDailyTask.cs,194,text,threshold.text = stage.Threshold.ToString();
+Assets/Scripts/Systems/DailyTask/UI/UIDailyTask.cs,196,subscribe,button.onClick.AddListener(() =>
+Assets/Scripts/Systems/DailyTask/UI/UIDailyTask.cs,244,subscribe,dismiss.onClick.AddListener(HidePreview);
+Assets/Scripts/Systems/DailyTask/UI/UIDailyTask.cs,319,text,"description.text = CommonText.Get(item.NameTextID) + ""\n"""
+Assets/Scripts/Systems/DailyTask/UI/UIDailyTask.cs,321,text,details[0].text = item.DescriptionTextID == 0 ? string.Empty : CommonText.Get(item.DescriptionTextID);
+Assets/Scripts/Systems/DailyTask/UI/UIDailyTask.cs,360,text,details[i + 1].text = CommonText.Get(Excel.taskRewardDisplayConfig[reward.Id].NameTextID);
+Assets/Scripts/Systems/DailyTask/UI/UIDailyTask.cs,361,text,"details[i + 3].text = ""x"" + reward.Num;"
+Assets/Scripts/Systems/Explore/ExploreBigMapAreaView.cs,55,text,areaName.text = CommonText.Get(area.definition.NameTextID);
+Assets/Scripts/Systems/Explore/ExploreBigMapAreaView.cs,56,text,"level.text = string.Format(CommonText.Get(Config.Excel.TEXT_EXPLORE_AREA_LEVEL_RANGE),"
+Assets/Scripts/Systems/Explore/ExploreBigMapAreaView.cs,87,update,private void Update()
+Assets/Scripts/Systems/Explore/ExploreBigMapAreaView.cs,102,text,"unlockTime.text = string.Format(CommonText.Get(Config.Excel.TEXT_EXPLORE_AREA_LOCK_TIME),"
+Assets/Scripts/Systems/Explore/ExploreBigMapView.cs,147,sprite,regions[index].sprite = area.unlocked ? unlockedSprites[index] : lockedSprites[index];
+Assets/Scripts/Systems/Explore/ExploreBigMapView.cs,209,renderTexture,target.Release();
+Assets/Scripts/Systems/Explore/ExploreBigMapView.cs,210,destroy,Destroy(target);
+Assets/Scripts/Systems/Explore/ExploreBigMapView.cs,213,destroy,Destroy(worldRoot.gameObject);
+Assets/Scripts/Systems/Explore/ExploreBigMapView.cs,217,update,private void LateUpdate()
+Assets/Scripts/Systems/Explore/ExploreBigMapView.cs,272,text,"lockCaption.text = string.Format(CommonText.Get(Config.Excel.TEXT_EXPLORE_AREA_LOCK_STAGE),"
+Assets/Scripts/Systems/Explore/ExploreBigMapView.cs,349,renderTexture,target.Release();
+Assets/Scripts/Systems/Explore/ExploreBigMapView.cs,350,destroy,Destroy(target);
+Assets/Scripts/Systems/Explore/ExploreBigMapView.cs,352,renderTexture,"target = new RenderTexture(width, height, 24);"
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,247,destroy,Destroy(retiredFeedback);
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,273,text,"powerText.text = string.Format(CommonText.Get(Config.Excel.TEXT_EXPLORE_POWER),"
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,275,text,heroLevel.text = level.ToString();
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,292,destroy,Destroy(scene);
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,297,destroy,Destroy(sceneCamera.gameObject);
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,303,renderTexture,target.Release();
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,304,destroy,Destroy(target);
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,309,update,private void Update()
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,324,destroy,Destroy(scene);
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,327,instantiate,"scene = Instantiate(scenes[Array.IndexOf(areaIds, areaId)]);"
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,354,renderTexture,target.Release();
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,355,destroy,Destroy(target);
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,357,renderTexture,"target = new RenderTexture(width, height, 24);"
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,367,destroy,Destroy(eventModel.gameObject);
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,369,destroy,Destroy(battleSmoke.gameObject);
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,371,destroy,Destroy(deathFeedback);
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,373,destroy,Destroy(waterModel);
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,398,instantiate,"waterModel = Instantiate(water, scene.transform);"
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,499,destroy,Destroy(retiredModel.gameObject);
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,509,destroy,Destroy(retiredWater);
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,519,destroy,Destroy(retiredFeedback);
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,579,destroy,Destroy(retiredModel.gameObject);
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,581,destroy,Destroy(retiredWater);
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,599,instantiate,"deathFeedback = Instantiate(monsterDeath, scene.transform);"
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,636,destroy,Destroy(hero.gameObject);
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,638,destroy,Destroy(eventModel.gameObject);
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,640,destroy,Destroy(battleSmoke.gameObject);
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,642,destroy,Destroy(deathFeedback);
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,644,destroy,Destroy(waterModel);
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,646,destroy,Destroy(retiredModel.gameObject);
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,648,destroy,Destroy(retiredWater);
+Assets/Scripts/Systems/Explore/ExploreEventDetailView.cs,650,destroy,Destroy(retiredFeedback);
+Assets/Scripts/Systems/Explore/ExploreSystem.cs,66,subscribe,Subscribe<HomeReady>(OnHomeReady);
+Assets/Scripts/Systems/Explore/ExploreSystem.cs,67,subscribe,Subscribe<HomeSessionAvailable>(OnSessionAvailable);
+Assets/Scripts/Systems/Explore/ExploreSystem.cs,68,subscribe,Subscribe<HomeSessionClosing>(OnSessionClosing);
+Assets/Scripts/Systems/Explore/ExploreSystem.cs,69,subscribe,Subscribe<ExploreWorldArrived>(OnWorldArrived);
+Assets/Scripts/Systems/Explore/ExploreSystem.cs,70,subscribe,Subscribe<ExploreDispatchArrived>(OnDispatchArrived);
+Assets/Scripts/Systems/Explore/ExploreSystem.cs,71,subscribe,Subscribe<TaskClaimed>(OnTaskClaimed);
+Assets/Scripts/Systems/Explore/ExploreSystem.cs,72,subscribe,Subscribe<TaskChanged>(OnExploreTaskChanged);
+Assets/Scripts/Systems/Explore/ExploreSystem.cs,73,subscribe,Subscribe<HomeVillageChanged>(OnVillageChanged);
+Assets/Scripts/Systems/Explore/ExploreSystem.cs,74,subscribe,Subscribe<ReqExploreLevelOpen>(OnLevelOpen);
+Assets/Scripts/Systems/Explore/ExploreSystem.cs,75,subscribe,Subscribe<ReqExploreLevelUpgrade>(OnLevelUpgrade);
+Assets/Scripts/Systems/Explore/ExploreSystem.cs,76,subscribe,Subscribe<ReqExploreLevelClose>(OnLevelClose);
+Assets/Scripts/Systems/Explore/ExploreSystem.cs,77,subscribe,Subscribe<ReqExploreLevelTipsClose>(OnLevelTipsClose);
+Assets/Scripts/Systems/Explore/ExploreSystem.cs,78,subscribe,Subscribe<ReqBattleEntryClose>(OnMapClose);
+Assets/Scripts/Systems/Explore/ExploreSystem.cs,79,subscribe,Subscribe<ReqExploreHornOpen>(OnHornOpen);
+Assets/Scripts/Systems/Explore/ExploreSystem.cs,80,subscribe,Subscribe<ReqExploreHornBuy>(OnHornBuy);
+Assets/Scripts/Systems/Explore/ExploreSystem.cs,81,subscribe,Subscribe<ReqExploreHornClose>(OnHornClose);
+Assets/Scripts/Systems/Explore/ExploreSystem.cs,82,subscribe,Subscribe<ReqExploreHornRewardClose>(OnHornRewardClose);
+Assets/Scripts/Systems/Explore/ExploreSystem.cs,83,subscribe,Subscribe<ReqExploreAreaOpen>(OnAreaOpen);
+Assets/Scripts/Systems/Explore/ExploreSystem.cs,84,subscribe,Subscribe<ReqExploreAreaClose>(OnAreaClose);
+Assets/Scripts/Systems/Explore/ExploreSystem.cs,85,subscribe,Subscribe<ReqExploreAreaSelect>(OnAreaSelect);
+Assets/Scripts/Systems/Explore/ExploreSystem.cs,86,subscribe,Subscribe<ReqExploreAreaViewed>(OnAreaViewed);
+Assets/Scripts/Systems/Explore/ExploreSystem.cs,87,subscribe,Subscribe<ReqExploreCloudClose>(OnCloudClose);
+Assets/Scripts/Systems/Explore/ExploreSystem.cs,88,subscribe,Subscribe<ReqExploreRewardPreviewOpen>(OnRewardPreviewOpen);
+Assets/Scripts/Systems/Explore/ExploreSystem.cs,89,subscribe,Subscribe<ReqExploreRewardPreviewClose>(OnRewardPreviewClose);
+Assets/Scripts/Systems/Explore/ExploreSystem.cs,90,subscribe,Subscribe<ReqExploreRewardPreviewItem>(OnRewardPreviewItem);
+Assets/Scripts/Systems/Explore/ExploreSystem.cs,91,subscribe,Subscribe<TaskPresentationRequested>(OnAreaPresentation);
+Assets/Scripts/Systems/Explore/ExploreSystem.cs,99,subscribe,UnsubscribeAll();
+Assets/Scripts/Systems/Explore/UI/UIExploreCloud.cs,46,update,private void Update()
+Assets/Scripts/Systems/Explore/UI/UIExploreHorn.cs,25,renderTexture,backdrop.Release();
+Assets/Scripts/Systems/Explore/UI/UIExploreHornReward.cs,16,renderTexture,backdrop.Release();
+Assets/Scripts/Systems/Explore/UI/UIExploreLevel.cs,87,renderTexture,backdrop.Release();
+Assets/Scripts/Systems/Explore/UI/UIExploreLevelTips.cs,16,renderTexture,backdrop.Release();
+Assets/Scripts/Systems/Explore/UI/UIExploreQuality.cs,20,sprite,icon.sprite = qualityIcons[vm.quality];
+Assets/Scripts/Systems/Explore/UI/UIExploreRewardPreview.cs,58,renderTexture,backdrop.Release();
+Assets/Scripts/Systems/FirstRecharge/FirstRechargeSystem.cs,21,subscribe,Subscribe<HomeReady>(OnHomeReady);
+Assets/Scripts/Systems/FirstRecharge/FirstRechargeSystem.cs,22,subscribe,Subscribe<HomeSessionClosing>(OnHomeClosing);
+Assets/Scripts/Systems/FirstRecharge/FirstRechargeSystem.cs,23,subscribe,Subscribe<TaskClaimed>(OnTaskClaimed);
+Assets/Scripts/Systems/FirstRecharge/FirstRechargeSystem.cs,24,subscribe,Subscribe<ReqFeatureUnlockClose>(OnFeatureClosed);
+Assets/Scripts/Systems/FirstRecharge/FirstRechargeSystem.cs,25,subscribe,Subscribe<SevenDaySignClosed>(OnSignClosed);
+Assets/Scripts/Systems/FirstRecharge/FirstRechargeSystem.cs,26,subscribe,Subscribe<HomeEntryRequested>(OnEntry);
+Assets/Scripts/Systems/FirstRecharge/FirstRechargeSystem.cs,27,subscribe,Subscribe<ReqFirstRechargeClose>(OnClose);
+Assets/Scripts/Systems/FirstRecharge/FirstRechargeSystem.cs,28,subscribe,Subscribe<ReqFirstRechargePay>(OnPay);
+Assets/Scripts/Systems/FirstRecharge/FirstRechargeSystem.cs,29,subscribe,Subscribe<ReqFirstGiftClose>(OnGiftClose);
+Assets/Scripts/Systems/FirstRecharge/FirstRechargeSystem.cs,37,subscribe,UnsubscribeAll();
+Assets/Scripts/Systems/FirstRecharge/UI/UIFirstRecharge.cs,124,renderTexture,backdrop.Release();
+Assets/Scripts/Systems/FirstRecharge/UI/UIFirstRecharge.cs,155,renderTexture,backdrop.Release();
+Assets/Scripts/Systems/FirstRecharge/UI/UIFirstRecharge.cs,266,subscribe,days[i].onClick.AddListener(() => SelectDay(index));
+Assets/Scripts/Systems/FirstRecharge/UI/UIFirstRecharge.cs,421,text,eggStars[i].text = display.Star.ToString();
+Assets/Scripts/Systems/FirstRecharge/UI/UIFirstRecharge.cs,484,text,badge.text = item.Star.ToString();
+Assets/Scripts/Systems/GameRuntime.cs,102,update,private void Update()
+Assets/Scripts/Systems/Graveyard/GraveyardSystem.cs,53,subscribe,Subscribe<HomeReady>(OnHomeReady);
+Assets/Scripts/Systems/Graveyard/GraveyardSystem.cs,54,subscribe,Subscribe<HomeSessionAvailable>(OnSessionAvailable);
+Assets/Scripts/Systems/Graveyard/GraveyardSystem.cs,55,subscribe,Subscribe<HomeSessionClosing>(OnSessionClosing);
+Assets/Scripts/Systems/Graveyard/GraveyardSystem.cs,56,subscribe,Subscribe<HomeVillageChanged>(OnVillageChanged);
+Assets/Scripts/Systems/Graveyard/GraveyardSystem.cs,57,subscribe,Subscribe<TaskChanged>(OnTaskChanged);
+Assets/Scripts/Systems/Graveyard/GraveyardSystem.cs,58,subscribe,Subscribe<HomeMainRequested>(OnMainRequested);
+Assets/Scripts/Systems/Graveyard/GraveyardSystem.cs,59,subscribe,Subscribe<GraveyardOpenRequested>(OnOpen);
+Assets/Scripts/Systems/Graveyard/GraveyardSystem.cs,60,subscribe,Subscribe<GraveyardHeroArrived>(OnHeroArrived);
+Assets/Scripts/Systems/Graveyard/GraveyardSystem.cs,61,subscribe,Subscribe<ReqGraveyardOpen>(OnPageOpen);
+Assets/Scripts/Systems/Graveyard/GraveyardSystem.cs,62,subscribe,Subscribe<ReqGraveyardRepair>(OnRepair);
+Assets/Scripts/Systems/Graveyard/GraveyardSystem.cs,63,subscribe,Subscribe<ReqGraveyardUpgrade>(OnUpgrade);
+Assets/Scripts/Systems/Graveyard/GraveyardSystem.cs,64,subscribe,Subscribe<ReqGraveyardSpeed>(OnSpeed);
+Assets/Scripts/Systems/Graveyard/GraveyardSystem.cs,65,subscribe,Subscribe<ReqGraveyardClose>(OnClose);
+Assets/Scripts/Systems/Graveyard/GraveyardSystem.cs,66,subscribe,Subscribe<ReqGraveyardInfo>(OnInformation);
+Assets/Scripts/Systems/Graveyard/GraveyardSystem.cs,67,subscribe,Subscribe<ReqGraveyardOverlayClose>(OnOverlayClose);
+Assets/Scripts/Systems/Graveyard/GraveyardSystem.cs,68,subscribe,Subscribe<HomeBuildingUpgraded>(OnBuildingUpgraded);
+Assets/Scripts/Systems/Graveyard/GraveyardSystem.cs,69,subscribe,Subscribe<HomeBuildingUpgradeRejected>(OnBuildingRejected);
+Assets/Scripts/Systems/Graveyard/GraveyardSystem.cs,77,subscribe,UnsubscribeAll();
+Assets/Scripts/Systems/Graveyard/HomeGraveyardGhost.cs,45,material,var replacement = new Material(material) { shader = ghostShader };
+Assets/Scripts/Systems/Graveyard/HomeGraveyardGhost.cs,69,destroy,Destroy(pair.Value);
+Assets/Scripts/Systems/Graveyard/HomeGraveyardWorldView.cs,138,instantiate,"bubble = Instantiate(bubbleTemplate, transform, false);"
+Assets/Scripts/Systems/Graveyard/HomeGraveyardWorldView.cs,157,destroy,Destroy(bubble.gameObject);
+Assets/Scripts/Systems/Graveyard/UI/UIGraveyardEntry.cs,82,update,private void LateUpdate()
+Assets/Scripts/Systems/Graveyard/UI/UIGraveyardInfo.cs,16,renderTexture,backdrop.Release();
+Assets/Scripts/Systems/Graveyard/UI/UIGraveyardUpgrade.cs,16,renderTexture,backdrop.Release();
+Assets/Scripts/Systems/GrowthTrial/GrowthTrialSystem.cs,20,subscribe,Subscribe<HomeReady>(OnHomeReady);
+Assets/Scripts/Systems/GrowthTrial/GrowthTrialSystem.cs,21,subscribe,Subscribe<HomeSessionClosing>(OnHomeClosing);
+Assets/Scripts/Systems/GrowthTrial/GrowthTrialSystem.cs,22,subscribe,Subscribe<HomeVillageChanged>(OnVillageChanged);
+Assets/Scripts/Systems/GrowthTrial/GrowthTrialSystem.cs,23,subscribe,Subscribe<HomeEntryRequested>(OnEntry);
+Assets/Scripts/Systems/GrowthTrial/GrowthTrialSystem.cs,24,subscribe,Subscribe<ReqGrowthTrialClose>(OnClose);
+Assets/Scripts/Systems/GrowthTrial/GrowthTrialSystem.cs,25,subscribe,Subscribe<ReqGrowthTrialReceive>(OnReceive);
+Assets/Scripts/Systems/GrowthTrial/GrowthTrialSystem.cs,26,subscribe,Subscribe<ReqGrowthTrialClaim>(OnClaim);
+Assets/Scripts/Systems/GrowthTrial/GrowthTrialSystem.cs,27,subscribe,Subscribe<ReqGrowthTrialGo>(OnGo);
+Assets/Scripts/Systems/GrowthTrial/GrowthTrialSystem.cs,28,subscribe,Subscribe<ReqGrowthTrialItemGo>(OnItemGo);
+Assets/Scripts/Systems/GrowthTrial/GrowthTrialSystem.cs,29,subscribe,Subscribe<ReqGrowthTrialRewardClose>(OnRewardClose);
+Assets/Scripts/Systems/GrowthTrial/GrowthTrialSystem.cs,37,subscribe,UnsubscribeAll();
+Assets/Scripts/Systems/GrowthTrial/UI/UIGrowthTrial.cs,271,renderTexture,backdrop.Release();
+Assets/Scripts/Systems/GrowthTrial/UI/UIGrowthTrial.cs,474,subscribe,tabs[i].onClick.AddListener(() => SelectTab(index));
+Assets/Scripts/Systems/GrowthTrial/UI/UIGrowthTrial.cs,484,subscribe,"claims[i * 2].onClick.AddListener(() => Claim(milestone.ID, false));"
+Assets/Scripts/Systems/GrowthTrial/UI/UIGrowthTrial.cs,485,subscribe,"claims[i * 2 + 1].onClick.AddListener(() => Claim(milestone.ID, true));"
+Assets/Scripts/Systems/GrowthTrial/UI/UIGrowthTrial.cs,599,text,titles[i].text = CommonText.Get(category.TitleTextID);
+Assets/Scripts/Systems/GrowthTrial/UI/UIGrowthTrial.cs,614,text,counts[index].text = count.ToString();
+Assets/Scripts/Systems/GrowthTrial/UI/UIGrowthTrial.cs,622,text,"unlockHint.text = string.Format(CommonText.Get(18400024), day);"
+Assets/Scripts/Systems/GrowthTrial/UI/UIGrowthTrial.cs,625,text,"previewScore.text = $""x{score}"";"
+Assets/Scripts/Systems/GrowthTrial/UI/UIGrowthTrial.cs,716,text,message.text = CommonText.Get(18400028);
+Assets/Scripts/Systems/GrowthTrial/UI/UIGrowthTrial.cs,729,text,"amount.text = string.Format(CommonText.Get(18400030), data.highScore);"
+Assets/Scripts/Systems/GrowthTrial/UI/UIGrowthTrial.cs,742,sprite,marks[i].sprite = signs[normal && extra ? 1 : 0];
+Assets/Scripts/Systems/GrowthTrial/UI/UIGrowthTrial.cs,745,text,"thresholds[i].text = string.Format(CommonText.Get(18400032), milestone.ProgressValue, current);"
+Assets/Scripts/Systems/GrowthTrial/UI/UIGrowthTrial.cs,776,instantiate,"var flight = Instantiate(source, bag.transform.parent);"
+Assets/Scripts/Systems/GrowthTrial/UI/UIGrowthTrial.cs,778,sprite,flight.sprite = frame.sprite;
+Assets/Scripts/Systems/GrowthTrial/UI/UIGrowthTrial.cs,783,instantiate,"var icon = Instantiate(source, rect);"
+Assets/Scripts/Systems/GrowthTrial/UI/UIGrowthTrial.cs,787,instantiate,"var target = points ? null : Instantiate(bag, bag.transform.parent);"
+Assets/Scripts/Systems/GrowthTrial/UI/UIGrowthTrial.cs,811,destroy,Destroy(flight.gameObject);
+Assets/Scripts/Systems/GrowthTrial/UI/UIGrowthTrial.cs,827,destroy,Destroy(target.gameObject);
+Assets/Scripts/Systems/Hero/HeroCollectionEntity.cs,28,destroy,public override void Destroy()
+Assets/Scripts/Systems/Hero/HeroCollectionEntity.cs,30,destroy,primary.Destroy();
+Assets/Scripts/Systems/Hero/HeroCollectionEntity.cs,32,destroy,hero.Destroy();
+Assets/Scripts/Systems/Hero/HeroCollectionEntity.cs,36,destroy,base.Destroy();
+Assets/Scripts/Systems/Hero/UI/HeroDescriptionText.cs,64,text,"base.text = anchors.Replace(input, match =>"
+Assets/Scripts/Systems/Hero/UI/UIHero.cs,444,load,"resources.LoadAsync<Sprite>(path, null);"
+Assets/Scripts/Systems/Hero/UI/UIHero.cs,1625,update,private void Update()
+Assets/Scripts/Systems/Home/HomeEntity.cs,133,update,public override void Update(float elapsed)
+Assets/Scripts/Systems/Home/HomeEntity.cs,136,update,actor.Update(elapsed);
+Assets/Scripts/Systems/Home/HomeEntity.cs,140,destroy,public override void Destroy()
+Assets/Scripts/Systems/Home/HomeEntity.cs,144,destroy,village.Destroy();
+Assets/Scripts/Systems/Home/HomeEntity.cs,146,destroy,base.Destroy();
+Assets/Scripts/Systems/Home/HomeEntity.cs,355,destroy,actor.Destroy();
+Assets/Scripts/Systems/Home/HomeEntity.cs,357,destroy,candidate.Destroy();
+Assets/Scripts/Systems/Home/HomeEntity.cs,383,destroy,actor.Destroy();
+Assets/Scripts/Systems/Home/HomeRuntime.cs,82,renderTexture,village?.Release();
+Assets/Scripts/Systems/Home/HomeRuntime.cs,84,renderTexture,context.Release();
+Assets/Scripts/Systems/Home/HomeRuntime.cs,495,load,yield return XRes.LoadAsync<TextAsset>(
+Assets/Scripts/Systems/Home/HomeRuntime.cs,528,renderTexture,context.Release();
+Assets/Scripts/Systems/Home/HomeSystem.cs,52,subscribe,Subscribe<ReqHomeGm>(OnHomeGm);
+Assets/Scripts/Systems/Home/HomeSystem.cs,54,subscribe,Subscribe<ReqEquipmentOperation>(OnEquipmentOperation);
+Assets/Scripts/Systems/Home/HomeSystem.cs,55,subscribe,Subscribe<ReqHomeOpeningContinue>(OnOpeningContinue);
+Assets/Scripts/Systems/Home/HomeSystem.cs,56,subscribe,Subscribe<ReqHomeOpeningRescue>(OnOpeningRescue);
+Assets/Scripts/Systems/Home/HomeSystem.cs,57,subscribe,Subscribe<ReqHomeOpeningClaim>(OnOpeningClaim);
+Assets/Scripts/Systems/Home/HomeSystem.cs,58,subscribe,Subscribe<HomeOpeningChanged>(OnOpeningChanged);
+Assets/Scripts/Systems/Home/HomeSystem.cs,59,subscribe,Subscribe<HomeOpeningResourceFlight>(OnOpeningResourceFlight);
+Assets/Scripts/Systems/Home/HomeSystem.cs,60,subscribe,Subscribe<HomeOpeningOperationProgress>(OnOpeningOperationProgress);
+Assets/Scripts/Systems/Home/HomeSystem.cs,61,subscribe,Subscribe<TaskChanged>(OnTaskChanged);
+Assets/Scripts/Systems/Home/HomeSystem.cs,62,subscribe,Subscribe<TaskClaimed>(OnTaskClaimed);
+Assets/Scripts/Systems/Home/HomeSystem.cs,63,subscribe,Subscribe<ChapterRewardDismissed>(OnChapterRewardDismissed);
+Assets/Scripts/Systems/Home/HomeSystem.cs,64,subscribe,Subscribe<ReqFeatureUnlockClose>(OnFeatureUnlockClose);
+Assets/Scripts/Systems/Home/HomeSystem.cs,65,subscribe,Subscribe<HomeRewardsGranted>(OnRewardsGranted);
+Assets/Scripts/Systems/Home/HomeSystem.cs,66,subscribe,Subscribe<ReqHomeVillageAction>(OnVillageAction);
+Assets/Scripts/Systems/Home/HomeSystem.cs,67,subscribe,Subscribe<HomeVillageChanged>(OnVillageChanged);
+Assets/Scripts/Systems/Home/HomeSystem.cs,68,subscribe,Subscribe<HomeVillageTreatmentProgress>(OnVillageTreatmentProgress);
+Assets/Scripts/Systems/Home/HomeSystem.cs,69,subscribe,Subscribe<ReqHomeResidentVisit>(OnResidentVisit);
+Assets/Scripts/Systems/Home/HomeSystem.cs,70,subscribe,Subscribe<ReqHomeRecruit>(OnHomeRecruit);
+Assets/Scripts/Systems/Home/HomeSystem.cs,71,subscribe,Subscribe<HomeFacilityPresentationChanged>(OnFacilityPresentationChanged);
+Assets/Scripts/Systems/Home/HomeSystem.cs,72,subscribe,Subscribe<BattleGatheringStarted>(OnBattleGatheringStarted);
+Assets/Scripts/Systems/Home/HomeSystem.cs,73,subscribe,Subscribe<BattleGatheringReady>(OnBattleGatheringReady);
+Assets/Scripts/Systems/Home/HomeSystem.cs,74,subscribe,Subscribe<HospitalNavigationRequested>(OnHospitalNavigation);
+Assets/Scripts/Systems/Home/HomeSystem.cs,75,subscribe,Subscribe<HomeSessionRequested>(OnSessionRequested);
+Assets/Scripts/Systems/Home/HomeSystem.cs,76,subscribe,Subscribe<HospitalRepairPresentationRequested>(OnHospitalRepairPresentation);
+Assets/Scripts/Systems/Home/HomeSystem.cs,77,subscribe,Subscribe<HospitalIncomePresentationRequested>(OnHospitalIncomePresentation);
+Assets/Scripts/Systems/Home/HomeSystem.cs,78,subscribe,Subscribe<HospitalIncomeCollected>(OnHospitalIncomeCollected);
+Assets/Scripts/Systems/Home/HomeSystem.cs,79,subscribe,Subscribe<HospitalAttachmentReleased>(OnHospitalAttachmentReleased);
+Assets/Scripts/Systems/Home/HomeSystem.cs,80,subscribe,Subscribe<ExploreAttachmentReady>(OnExploreAttachmentReady);
+Assets/Scripts/Systems/Home/HomeSystem.cs,81,subscribe,Subscribe<ExploreAttachmentReleased>(OnExploreAttachmentReleased);
+Assets/Scripts/Systems/Home/HomeSystem.cs,82,subscribe,Subscribe<InnIncomePresentationRequested>(OnInnIncomePresentation);
+Assets/Scripts/Systems/Home/HomeSystem.cs,83,subscribe,Subscribe<InnIncomeCollected>(OnInnIncomeCollected);
+Assets/Scripts/Systems/Home/HomeSystem.cs,84,subscribe,Subscribe<ReqHomeMap>(OnHomeMap);
+Assets/Scripts/Systems/Home/HomeSystem.cs,85,subscribe,Subscribe<ReqHomeCamp>(OnHomeCamp);
+Assets/Scripts/Systems/Home/HomeSystem.cs,86,subscribe,Subscribe<ReqHomeEntry>(OnHomeEntry);
+Assets/Scripts/Systems/Home/HomeSystem.cs,87,subscribe,Subscribe<HomeEntryRequested>(OnHeroEntry);
+Assets/Scripts/Systems/Home/HomeSystem.cs,88,subscribe,Subscribe<ReqHeroClose>(OnHeroClose);
+Assets/Scripts/Systems/Home/HomeSystem.cs,89,subscribe,Subscribe<ReqHeroSkill>(OnHeroSkill);
+Assets/Scripts/Systems/Home/HomeSystem.cs,90,subscribe,Subscribe<ReqHeroUpgrade>(OnHeroUpgrade);
+Assets/Scripts/Systems/Home/HomeSystem.cs,91,subscribe,Subscribe<ReqHeroCompose>(OnHeroCompose);
+Assets/Scripts/Systems/Home/HomeSystem.cs,92,subscribe,Subscribe<ReqHeroEquipment>(OnHeroEquipment);
+Assets/Scripts/Systems/Home/HomeSystem.cs,93,subscribe,Subscribe<ReqHomeShortcut>(OnHomeShortcut);
+Assets/Scripts/Systems/Home/HomeSystem.cs,94,subscribe,Subscribe<TaskDialogueAvailabilityRequested>(OnDialogueAvailabilityRequested);
+Assets/Scripts/Systems/Home/HomeSystem.cs,95,subscribe,Subscribe<TaskPresentationRequested>(OnTaskPresentation);
+Assets/Scripts/Systems/Home/HomeSystem.cs,96,subscribe,Subscribe<TaskPresentationCancelled>(OnTaskPresentationCancelled);
+Assets/Scripts/Systems/Home/HomeSystem.cs,97,subscribe,Subscribe<HomeResidentNavigationFinished>(residentGuide.OnResidentNavigationFinished);
+Assets/Scripts/Systems/Home/HomeSystem.cs,98,subscribe,Subscribe<HomeFacilityOpened>(residentGuide.OnFacilityOpened);
+Assets/Scripts/Systems/Home/HomeSystem.cs,99,subscribe,Subscribe<HomeResidentSystemReady>(residentGuide.OnResidentSystemReady);
+Assets/Scripts/Systems/Home/HomeSystem.cs,100,subscribe,Subscribe<HomeManualMovementStarted>(OnManualMovementStarted);
+Assets/Scripts/Systems/Home/HomeSystem.cs,101,subscribe,Subscribe<HomeResidentNavigationRequested>(OnResidentNavigationRequested);
+Assets/Scripts/Systems/Home/HomeSystem.cs,102,subscribe,Subscribe<HomeResidentNavigationCancelled>(OnResidentNavigationCancelled);
+Assets/Scripts/Systems/Home/HomeSystem.cs,103,subscribe,Subscribe<ReqHomeSettlement>(OnSettlement);
+Assets/Scripts/Systems/Home/HomeSystem.cs,104,subscribe,Subscribe<ReqHomeSettlementClose>(OnSettlementClose);
+Assets/Scripts/Systems/Home/HomeSystem.cs,105,subscribe,Subscribe<ReqHomeSettlementUpgrade>(OnSettlementUpgrade);
+Assets/Scripts/Systems/Home/HomeSystem.cs,106,subscribe,Subscribe<ReqHomeSettlementResultClose>(OnSettlementResultClose);
+Assets/Scripts/Systems/Home/HomeSystem.cs,107,subscribe,Subscribe<HomeBuildingUpgradeRequested>(OnBuildingUpgrade);
+Assets/Scripts/Systems/Home/HomeSystem.cs,108,subscribe,Subscribe<BuildingRepairEntriesReady>(OnBuildingRepairEntriesReady);
+Assets/Scripts/Systems/Home/HomeSystem.cs,109,subscribe,Subscribe<BuildingRepairNavigationRequested>(OnBuildingRepairNavigationRequested);
+Assets/Scripts/Systems/Home/HomeSystem.cs,110,subscribe,Subscribe<BuildingRepairNavigationCancelled>(OnBuildingRepairNavigationCancelled);
+Assets/Scripts/Systems/Home/HomeSystem.cs,111,subscribe,Subscribe<BuildingRepairMovementChanged>(OnBuildingRepairMovementChanged);
+Assets/Scripts/Systems/Home/HomeSystem.cs,112,subscribe,Subscribe<BuildingRepairConfirmationChanged>(OnBuildingRepairConfirmationChanged);
+Assets/Scripts/Systems/Home/HomeSystem.cs,120,subscribe,UnsubscribeAll();
+Assets/Scripts/Systems/Home/HomeTaxRuntime.cs,304,destroy,Object.Destroy(icon.gameObject);
+Assets/Scripts/Systems/Home/HomeVillageEntity.cs,422,destroy,public override void Destroy()
+Assets/Scripts/Systems/Home/HomeVillageEntity.cs,424,destroy,buildings.Destroy();
+Assets/Scripts/Systems/Home/HomeVillageEntity.cs,425,destroy,heroes.Destroy();
+Assets/Scripts/Systems/Home/HomeVillageEntity.cs,427,destroy,base.Destroy();
+Assets/Scripts/Systems/Home/HomeVillageEntity.Recruit.cs,89,destroy,roster.Destroy();
+Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseCaption.cs,23,text,label.text = value;
+Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseResult.cs,70,sprite,icon.sprite = sprite;
+Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseResult.cs,71,sprite,qualityFrame.sprite = frame;
+Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseResult.cs,86,text,"tier.text = string.Format(CommonText.Get(Config.Excel.TEXT_BLACKSMITH_EQUIPMENT_LEVEL), sourceTier * 10);"
+Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseResult.cs,87,text,content.text = praise;
+Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseView.cs,236,destroy,Destroy(visual.root.gameObject);
+Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseView.cs,258,instantiate,"var attributes = Instantiate(attributesTemplate, transform, false);"
+Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseView.cs,263,instantiate,"var result = Instantiate(resultTemplate, transform, false);"
+Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseView.cs,286,destroy,Destroy(visual.root.gameObject);
+Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseView.cs,299,instantiate,"var icon = Instantiate(coinTemplate, transform, false);"
+Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseView.cs,303,load,"Oathx.Widget.UIResourceManager.GetSingleton().LoadAsync<Sprite>(path, loaded =>"
+Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseView.cs,307,sprite,image.sprite = sprite;
+Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseView.cs,343,instantiate,"bubble = Instantiate(bubbleTemplates[slot], rect, false),"
+Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseView.cs,344,instantiate,"money = Instantiate(moneyTemplate, rect, false),"
+Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseView.cs,349,instantiate,"visual.coins[index] = Instantiate(coinTemplate, rect, false);"
+Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseView.cs,355,update,private void LateUpdate()
+Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseView.cs,394,destroy,Destroy(result.attributes.gameObject);
+Assets/Scripts/Systems/Home/Scene/HomeEquipmentPurchaseView.cs,395,destroy,Destroy(result.equipment.gameObject);
+Assets/Scripts/Systems/Home/Scene/HomeHospitalWorldView.cs,118,instantiate,"speech = Instantiate(speechTemplate, transform, false)"
+Assets/Scripts/Systems/Home/Scene/HomeHospitalWorldView.cs,149,destroy,Destroy(visual.caption.gameObject);
+Assets/Scripts/Systems/Home/Scene/HomeHospitalWorldView.cs,185,destroy,Destroy(visual.speech.gameObject);
+Assets/Scripts/Systems/Home/Scene/HomeHospitalWorldView.cs,205,destroy,Destroy(visual.caption.gameObject);
+Assets/Scripts/Systems/Home/Scene/HomeHospitalWorldView.cs,211,update,private void LateUpdate()
+Assets/Scripts/Systems/Home/Scene/HomeHospitalWorldView.cs,236,instantiate,"var caption = Instantiate(template, transform, false);"
+Assets/Scripts/Systems/Home/Scene/HomeInnWorldView.cs,110,instantiate,"speech = Instantiate(speechTemplate, transform, false)"
+Assets/Scripts/Systems/Home/Scene/HomeInnWorldView.cs,154,destroy,Destroy(visual.speech.gameObject);
+Assets/Scripts/Systems/Home/Scene/HomeInnWorldView.cs,174,destroy,Destroy(visual.caption.gameObject);
+Assets/Scripts/Systems/Home/Scene/HomeInnWorldView.cs,180,update,private void LateUpdate()
+Assets/Scripts/Systems/Home/Scene/HomeInnWorldView.cs,195,destroy,Destroy(visual.caption.gameObject);
+Assets/Scripts/Systems/Home/Scene/HomeInnWorldView.cs,219,instantiate,"var caption = Instantiate(template, transform, false);"
+Assets/Scripts/Systems/Home/Scene/HomeRewardView.cs,154,load,"UIResourceManager.GetSingleton().LoadAsync<Sprite>(path, loaded =>"
+Assets/Scripts/Systems/Home/Scene/HomeRewardView.cs,174,instantiate,"var icon = Instantiate(rewardIcon, rewardRoot);"
+Assets/Scripts/Systems/Home/Scene/HomeRewardView.cs,175,sprite,icon.sprite = sprites[row];
+Assets/Scripts/Systems/Home/Scene/HomeRewardView.cs,187,instantiate,"var caption = Instantiate(rewardCaption, rewardRoot);"
+Assets/Scripts/Systems/Home/Scene/HomeRewardView.cs,188,text,"caption.text = CommonText.Get(names[row]) + ""+"" + reward.amount;"
+Assets/Scripts/Systems/Home/Scene/HomeRewardView.cs,287,destroy,Destroy(instance);
+Assets/Scripts/Systems/Home/Scene/HomeScene.cs,808,renderTexture,sceneInput.Release();
+Assets/Scripts/Systems/Home/Scene/HomeScene.cs,810,renderTexture,cameraControls.Release();
+Assets/Scripts/Systems/Home/Scene/HomeScene.cs,1040,update,private void LateUpdate()
+Assets/Scripts/Systems/Home/Scene/HomeSceneInput.cs,293,update,private void Update()
+Assets/Scripts/Systems/Home/UI/UIFeatureUnlock.cs,44,renderTexture,backdrop.Release();
+Assets/Scripts/Systems/Home/UI/UIFeatureUnlock.cs,52,renderTexture,backdrop.Release();
+Assets/Scripts/Systems/Home/UI/UIFeatureUnlock.cs,73,sprite,"icons[i].sprite = sprites[System.Array.IndexOf(featureIds, feature.ID)];"
+Assets/Scripts/Systems/Home/UI/UIFeatureUnlock.cs,74,text,titles[i].text = CommonText.Get(feature.NameTextID);
+Assets/Scripts/Systems/Home/UI/UIHome.cs,240,subscribe,settlementButton.onClick.RemoveListener(OnSettlementClick);
+Assets/Scripts/Systems/Home/UI/UIHome.cs,559,subscribe,settlementButton.onClick.AddListener(OnSettlementClick);
+Assets/Scripts/Systems/Home/UI/UIHome.cs,591,update,private void LateUpdate()
+Assets/Scripts/Systems/Home/UI/UIHome.Gm.cs,155,text,"gmResult.text = CommonText.Get(row.nameId) + ""   +"" + request.amount + ""   →   "" + row.balance;"
+Assets/Scripts/Systems/Home/UI/UIHome.Gm.cs,166,subscribe,gmOpen.onClick.AddListener(OpenGmItems);
+Assets/Scripts/Systems/Home/UI/UIHome.Gm.cs,167,subscribe,gmClose.onClick.AddListener(CloseGm);
+Assets/Scripts/Systems/Home/UI/UIHome.Gm.cs,168,subscribe,gmItems.onClick.AddListener(OpenGmItems);
+Assets/Scripts/Systems/Home/UI/UIHome.Gm.cs,169,subscribe,gmWallets.onClick.AddListener(OpenGmWallets);
+Assets/Scripts/Systems/Home/UI/UIHome.Gm.cs,170,subscribe,gmPrevious.onClick.AddListener(PreviousGmPage);
+Assets/Scripts/Systems/Home/UI/UIHome.Gm.cs,171,subscribe,gmNext.onClick.AddListener(NextGmPage);
+Assets/Scripts/Systems/Home/UI/UIHome.Gm.cs,172,subscribe,gmSearch.onValueChanged.AddListener(FilterGm);
+Assets/Scripts/Systems/Home/UI/UIHome.Gm.cs,176,subscribe,gmAdd[i].onClick.AddListener(() => CreditGm(index));
+Assets/Scripts/Systems/Home/UI/UIHome.Gm.cs,186,subscribe,gmOpen.onClick.RemoveListener(OpenGmItems);
+Assets/Scripts/Systems/Home/UI/UIHome.Gm.cs,187,subscribe,gmClose.onClick.RemoveListener(CloseGm);
+Assets/Scripts/Systems/Home/UI/UIHome.Gm.cs,188,subscribe,gmItems.onClick.RemoveListener(OpenGmItems);
+Assets/Scripts/Systems/Home/UI/UIHome.Gm.cs,189,subscribe,gmWallets.onClick.RemoveListener(OpenGmWallets);
+Assets/Scripts/Systems/Home/UI/UIHome.Gm.cs,190,subscribe,gmPrevious.onClick.RemoveListener(PreviousGmPage);
+Assets/Scripts/Systems/Home/UI/UIHome.Gm.cs,191,subscribe,gmNext.onClick.RemoveListener(NextGmPage);
+Assets/Scripts/Systems/Home/UI/UIHome.Gm.cs,192,subscribe,gmSearch.onValueChanged.RemoveListener(FilterGm);
+Assets/Scripts/Systems/Home/UI/UIHome.Gm.cs,268,text,"gmPageLabel.text = (pages == 0 ? 0 : gmPage + 1) + "" / "" + pages;"
+Assets/Scripts/Systems/Home/UI/UIHome.Gm.cs,273,text,gmResult.text = string.Empty;
+Assets/Scripts/Systems/Home/UI/UIHome.Gm.cs,285,text,"gmNames[i].text = CommonText.Get(row.nameId) + ""  #"" + row.id;"
+Assets/Scripts/Systems/Home/UI/UIHome.Gm.cs,286,text,gmAmounts[i].text = row.balance.ToString();
+Assets/Scripts/Systems/Home/UI/UIHome.Gm.cs,296,text,gmResult.text = string.Empty;
+Assets/Scripts/Systems/Home/UI/UIHomeBuildingEntries.cs,127,text,"time.text = string.Format(CommonText.Get(Config.Excel.TEXT_OPENING_OPERATION_SECONDS),"
+Assets/Scripts/Systems/Home/UI/UIHomeBuildingEntries.cs,290,destroy,Destroy(graphic.gameObject);
+Assets/Scripts/Systems/Home/UI/UIHomeBuildingEntries.cs,355,text,patientText.text = CommonText.Get(Config.Excel.homeOpeningConfig[1].PatientBubbleTextID);
+Assets/Scripts/Systems/Home/UI/UIHomeBuildingEntries.cs,483,update,private void LateUpdate()
+Assets/Scripts/Systems/Home/UI/UIHomeBuildingEntries.cs,674,instantiate,"var graphic = Instantiate(coin, coin.parent);"
+Assets/Scripts/Systems/Home/UI/UIHomeBuildingEntries.cs,722,destroy,Destroy(graphic.gameObject);
+Assets/Scripts/Systems/Home/UI/UIHomeBuildingEntries.cs,746,instantiate,"var graphic = Instantiate(coin, coin.parent);"
+Assets/Scripts/Systems/Home/UI/UIHomeBuildingEntries.cs,782,text,"constructionTime.text = string.Format(CommonText.Get(Config.Excel.TEXT_OPENING_OPERATION_SECONDS),"
+Assets/Scripts/Systems/Home/UI/UIHomeBuildingEntries.cs,802,destroy,Destroy(graphic.gameObject);
+Assets/Scripts/Systems/Home/UI/UIHomeRecruitEntry.cs,63,update,private void LateUpdate()
+Assets/Scripts/Systems/Hospital/HospitalSystem.cs,28,subscribe,Subscribe<ReqHospitalVisit>(OnHospitalVisit);
+Assets/Scripts/Systems/Hospital/HospitalSystem.cs,29,subscribe,Subscribe<HomeHospitalArrived>(OnHospitalArrived);
+Assets/Scripts/Systems/Hospital/HospitalSystem.cs,30,subscribe,Subscribe<ReqHospitalRepair>(OnHospitalRepair);
+Assets/Scripts/Systems/Hospital/HospitalSystem.cs,31,subscribe,Subscribe<ReqHospitalCraft>(OnHospitalCraft);
+Assets/Scripts/Systems/Hospital/HospitalSystem.cs,32,subscribe,Subscribe<ReqHospitalClose>(OnHospitalClose);
+Assets/Scripts/Systems/Hospital/HospitalSystem.cs,33,subscribe,Subscribe<HomeMainRequested>(OnMainRequested);
+Assets/Scripts/Systems/Hospital/HospitalSystem.cs,34,subscribe,Subscribe<ReqHospitalClaim>(OnHospitalClaim);
+Assets/Scripts/Systems/Hospital/HospitalSystem.cs,35,subscribe,Subscribe<ReqHospitalUpgrade>(OnUpgrade);
+Assets/Scripts/Systems/Hospital/HospitalSystem.cs,36,subscribe,Subscribe<ReqHospitalUpgradeGo>(OnUpgradeGo);
+Assets/Scripts/Systems/Hospital/HospitalSystem.cs,37,subscribe,Subscribe<HomeVillageChanged>(OnVillageChanged);
+Assets/Scripts/Systems/Hospital/HospitalSystem.cs,38,subscribe,Subscribe<HomeBuildingUpgraded>(OnBuildingUpgraded);
+Assets/Scripts/Systems/Hospital/HospitalSystem.cs,39,subscribe,Subscribe<HomeBuildingUpgradeRejected>(OnBuildingUpgradeRejected);
+Assets/Scripts/Systems/Hospital/HospitalSystem.cs,40,subscribe,Subscribe<TaskChanged>(OnTaskChanged);
+Assets/Scripts/Systems/Hospital/HospitalSystem.cs,41,subscribe,Subscribe<HomeReady>(OnHomeReady);
+Assets/Scripts/Systems/Hospital/HospitalSystem.cs,42,subscribe,Subscribe<HomeSessionAvailable>(OnSessionAvailable);
+Assets/Scripts/Systems/Hospital/HospitalSystem.cs,43,subscribe,Subscribe<HomeSessionClosing>(OnSessionClosing);
+Assets/Scripts/Systems/Hospital/HospitalSystem.cs,44,subscribe,Subscribe<HospitalHeroArrived>(OnPatientArrived);
+Assets/Scripts/Systems/Hospital/HospitalSystem.cs,45,subscribe,Subscribe<ReqHospitalRefresh>(OnRefresh);
+Assets/Scripts/Systems/Hospital/HospitalSystem.cs,46,subscribe,Subscribe<ReqHospitalAuto>(OnAutomatic);
+Assets/Scripts/Systems/Hospital/HospitalSystem.cs,47,subscribe,Subscribe<ReqHospitalMaterialBubbleClose>(OnMaterialBubbleClose);
+Assets/Scripts/Systems/Hospital/HospitalSystem.cs,48,subscribe,Subscribe<ReqHospitalMaterialSource>(OnMaterialSource);
+Assets/Scripts/Systems/Hospital/HospitalSystem.cs,49,subscribe,Subscribe<HospitalIncomeEntered>(OnIncomeEntered);
+Assets/Scripts/Systems/Hospital/HospitalSystem.cs,50,subscribe,Subscribe<HospitalIncomePresentationFinished>(OnIncomePresentationFinished);
+Assets/Scripts/Systems/Hospital/HospitalSystem.cs,51,subscribe,Subscribe<TaskPresentationRequested>(OnPresentation);
+Assets/Scripts/Systems/Hospital/HospitalSystem.cs,52,subscribe,Subscribe<TaskPresentationCancelled>(OnPresentationCancelled);
+Assets/Scripts/Systems/Hospital/HospitalSystem.cs,60,subscribe,UnsubscribeAll();
+Assets/Scripts/Systems/Hospital/UI/UIHospital.cs,269,instantiate,"var clone = Instantiate(flyingMaterial, flyingMaterial.parent, false);"
+Assets/Scripts/Systems/Hospital/UI/UIHospital.cs,524,destroy,Destroy(flight.gameObject);
+Assets/Scripts/Systems/Hospital/UI/UIHospitalItem.cs,27,update,private void LateUpdate()
+Assets/Scripts/Systems/Hospital/UI/UIHospitalMaterialBubble.cs,45,sprite,itemIcon.sprite = null;
+Assets/Scripts/Systems/Hospital/UI/UIHospitalMaterialBubble.cs,47,sprite,qualityFrame.sprite = null;
+Assets/Scripts/Systems/Hospital/UI/UIHospitalMaterialBubble.cs,94,update,private void LateUpdate()
+Assets/Scripts/Systems/Hospital/UI/UIHospitalMaterialFlight.cs,21,sprite,iconImage.sprite = null;
+Assets/Scripts/Systems/Hospital/UI/UIHospitalMaterialFlight.cs,25,update,private void LateUpdate()
+Assets/Scripts/Systems/Hospital/UI/UIHospitalPatient.cs,22,sprite,bodyImage.sprite = null;
+Assets/Scripts/Systems/Hospital/UI/UIHospitalPatient.cs,46,update,private void LateUpdate()
+Assets/Scripts/Systems/Inn/InnSystem.cs,25,subscribe,Subscribe<InnOpenRequested>(OnOpen);
+Assets/Scripts/Systems/Inn/InnSystem.cs,26,subscribe,Subscribe<ReqInnClose>(OnClose);
+Assets/Scripts/Systems/Inn/InnSystem.cs,27,subscribe,Subscribe<ReqInnRefresh>(OnRefresh);
+Assets/Scripts/Systems/Inn/InnSystem.cs,28,subscribe,Subscribe<HomeMainRequested>(OnMainRequested);
+Assets/Scripts/Systems/Inn/InnSystem.cs,29,subscribe,Subscribe<ReqInnRepair>(OnRepair);
+Assets/Scripts/Systems/Inn/InnSystem.cs,30,subscribe,Subscribe<ReqInnCraft>(OnCraft);
+Assets/Scripts/Systems/Inn/InnSystem.cs,31,subscribe,Subscribe<ReqInnAuto>(OnAutomatic);
+Assets/Scripts/Systems/Inn/InnSystem.cs,32,subscribe,Subscribe<InnHeroArrived>(OnHeroArrived);
+Assets/Scripts/Systems/Inn/InnSystem.cs,33,subscribe,Subscribe<InnIncomeEntered>(OnIncomeEntered);
+Assets/Scripts/Systems/Inn/InnSystem.cs,34,subscribe,Subscribe<InnIncomePresentationFinished>(OnIncomePresentationFinished);
+Assets/Scripts/Systems/Inn/InnSystem.cs,35,subscribe,Subscribe<HomeBuildingUpgraded>(OnBuildingUpgraded);
+Assets/Scripts/Systems/Inn/InnSystem.cs,36,subscribe,Subscribe<HomeBuildingUpgradeRejected>(OnBuildingUpgradeRejected);
+Assets/Scripts/Systems/Inn/InnSystem.cs,37,subscribe,Subscribe<ReqInnClaim>(OnClaim);
+Assets/Scripts/Systems/Inn/InnSystem.cs,38,subscribe,Subscribe<ReqInnUpgrade>(OnUpgrade);
+Assets/Scripts/Systems/Inn/InnSystem.cs,39,subscribe,Subscribe<ReqInnUpgradeGo>(OnUpgradeGo);
+Assets/Scripts/Systems/Inn/InnSystem.cs,40,subscribe,Subscribe<TaskChanged>(OnTaskChanged);
+Assets/Scripts/Systems/Inn/InnSystem.cs,41,subscribe,Subscribe<HomeVillageChanged>(OnVillageChanged);
+Assets/Scripts/Systems/Inn/InnSystem.cs,42,subscribe,Subscribe<HomeSessionClosing>(OnSessionClosing);
+Assets/Scripts/Systems/Inn/InnSystem.cs,43,subscribe,Subscribe<HomeReady>(OnHomeReady);
+Assets/Scripts/Systems/Inn/InnSystem.cs,44,subscribe,Subscribe<HomeSessionAvailable>(OnSessionAvailable);
+Assets/Scripts/Systems/Inn/InnSystem.cs,45,subscribe,Subscribe<TaskPresentationCancelled>(OnGuideCancelled);
+Assets/Scripts/Systems/Inn/InnSystem.cs,53,subscribe,UnsubscribeAll();
+Assets/Scripts/Systems/Inn/UI/UIInnDiner.cs,22,sprite,bodyImage.sprite = null;
+Assets/Scripts/Systems/Inn/UI/UIInnDiner.cs,47,update,private void LateUpdate()
+Assets/Scripts/Systems/Inn/UI/UIInnItem.cs,24,update,private void LateUpdate()
+Assets/Scripts/Systems/Login/LoginSystem.cs,20,subscribe,Subscribe<ReqLoginEnterGame>(OnEnterGame);
+Assets/Scripts/Systems/Login/LoginSystem.cs,21,subscribe,Subscribe<LoginEntryResetRequested>(OnLoginEntryReset);
+Assets/Scripts/Systems/Login/LoginSystem.cs,32,subscribe,UnsubscribeAll();
+Assets/Scripts/Systems/Manor/ManorSystem.cs,22,subscribe,Subscribe<HomeReady>(OnHomeReady);
+Assets/Scripts/Systems/Manor/ManorSystem.cs,23,subscribe,Subscribe<HomeSessionClosing>(OnClosing);
+Assets/Scripts/Systems/Manor/ManorSystem.cs,24,subscribe,Subscribe<HomeEntryRequested>(OnEntry);
+Assets/Scripts/Systems/Manor/ManorSystem.cs,25,subscribe,Subscribe<TaskPresentationRequested>(OnPresentation);
+Assets/Scripts/Systems/Manor/ManorSystem.cs,26,subscribe,Subscribe<ReqManorCampaignOpen>(OnCampaignOpen);
+Assets/Scripts/Systems/Manor/ManorSystem.cs,27,subscribe,Subscribe<ReqManorCampaign>(OnCampaign);
+Assets/Scripts/Systems/Manor/ManorSystem.cs,28,subscribe,Subscribe<ReqManorExplore>(OnMysticRealm);
+Assets/Scripts/Systems/Manor/ManorSystem.cs,29,subscribe,Subscribe<ReqManorClose>(OnClose);
+Assets/Scripts/Systems/Manor/ManorSystem.cs,30,subscribe,Subscribe<ReqManorContest>(OnContest);
+Assets/Scripts/Systems/Manor/ManorSystem.cs,31,subscribe,Subscribe<ReqManorRefresh>(OnRefresh);
+Assets/Scripts/Systems/Manor/ManorSystem.cs,32,subscribe,Subscribe<ReqManorUpgrade>(OnUpgrade);
+Assets/Scripts/Systems/Manor/ManorSystem.cs,33,subscribe,Subscribe<ReqManorBless>(OnBless);
+Assets/Scripts/Systems/Manor/ManorSystem.cs,34,subscribe,Subscribe<ReqManorReward>(OnReward);
+Assets/Scripts/Systems/Manor/ManorSystem.cs,35,subscribe,Subscribe<ReqManorRecover>(OnRecover);
+Assets/Scripts/Systems/Manor/ManorSystem.cs,36,subscribe,Subscribe<ReqManorTrain>(OnTrain);
+Assets/Scripts/Systems/Manor/ManorSystem.cs,37,subscribe,Subscribe<ReqManorBuyPopulation>(OnBuyPopulation);
+Assets/Scripts/Systems/Manor/ManorSystem.cs,45,subscribe,UnsubscribeAll();
+Assets/Scripts/Systems/Manor/UI/ManorDeliveryNotice.cs,33,update,private void Update()
+Assets/Scripts/Systems/Manor/UI/ManorDeliveryNotice.cs,56,text,"caption.text = string.Format(CommonText.Get(Config.Excel.TEXT_MANOR_DELIVERED), title);"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,390,subscribe,campaignButton.onClick.RemoveListener(OnCampaignClick);
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,391,subscribe,mysticButton.onClick.RemoveListener(OnMysticClick);
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,421,text,campaignTitle.text = UIManorCampaignStage.Localize(Excel.manorCampaignConfig[view.campaignId].Name);
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,479,text,"labels[6].text = Remaining(request.preview, view.now);"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,526,subscribe,fatigueButtons[i].onClick.AddListener(() =>
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,542,subscribe,dismiss[i].onClick.AddListener(() => Hide(page));
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,548,subscribe,"locations[i].onClick.AddListener(() => OpenPoint(index, Page.Detail));"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,551,subscribe,actions[0].onClick.AddListener(() => Show(Page.Queue));
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,552,subscribe,actions[1].onClick.AddListener(() => Show(Page.Refresh));
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,553,subscribe,actions[2].onClick.AddListener(() => Show(Page.Upgrade));
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,554,subscribe,actions[3].onClick.AddListener(() => Show(Page.Bag));
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,555,subscribe,actions[4].onClick.AddListener(() => Submit(ManorCommand.Recall));
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,556,subscribe,actions[5].onClick.AddListener(() => Submit(ManorCommand.Refresh));
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,557,subscribe,"actions[6].onClick.AddListener(() => Submit(ManorCommand.Refresh, refresh: ManorRefresh.Ticket));"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,558,subscribe,"actions[7].onClick.AddListener(() => Submit(ManorCommand.Refresh, refresh: ManorRefresh.Timber));"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,559,subscribe,actions[8].onClick.AddListener(() => Submit(ManorCommand.Upgrade));
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,560,subscribe,actions[9].onClick.AddListener(() => Show(Page.Info));
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,561,subscribe,actions[10].onClick.AddListener(() => Show(Page.Fatigue));
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,562,subscribe,actions[11].onClick.AddListener(() => UsePotions());
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,563,subscribe,actions[12].onClick.AddListener(ConfirmPopulation);
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,564,subscribe,actions[13].onClick.AddListener(() => Submit(ManorCommand.Train));
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,565,subscribe,actions[14].onClick.AddListener(() => Submit(ManorCommand.Reward));
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,566,subscribe,actions[15].onClick.AddListener(() => Hide(Page.Recall));
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,567,subscribe,actions[16].onClick.AddListener(() => ChangePotions(-1));
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,568,subscribe,actions[17].onClick.AddListener(() => ChangePotions(1));
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,569,subscribe,actions[18].onClick.AddListener(() => resourceBubble.SetActive(true));
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,570,subscribe,actions[19].onClick.AddListener(() => resourceBubble.SetActive(false));
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,571,subscribe,actions[20].onClick.AddListener(() => Hide(Page.Purchase));
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,572,subscribe,actions[21].onClick.AddListener(() => Submit(ManorCommand.BuyPopulation));
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,573,subscribe,actions[22].onClick.AddListener(() => RefreshMode(false));
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,574,subscribe,actions[23].onClick.AddListener(() => RefreshMode(true));
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,575,subscribe,campaignButton.onClick.AddListener(OnCampaignClick);
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,576,subscribe,mysticButton.onClick.AddListener(OnMysticClick);
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,595,update,private void Update()
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,734,text,labels[13].text = CommonText.Get(Excel.TEXT_MANOR_RECALL);
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,748,sprite,icons[0].sprite = icons[1].sprite = Art(row.Icon);
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,749,text,labels[1].text = Local(row.Name);
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,750,text,labels[2].text = Local(row.Desc);
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,751,text,labels[3].text = CommonText.Get(point.workers.Count > 0 ? Excel.TEXT_MANOR_ADJUST
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,753,text,"labels[7].text = Format(Excel.TEXT_MANOR_LEVEL, row.Level);"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,803,text,"labels[4].text = Format(Excel.TEXT_MANOR_LIMIT, selection.Count, Capacity(Point()));"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,804,text,"labels[5].text = Format(Excel.TEXT_MANOR_FREE,"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,810,text,"labels[6].text = """";"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,811,text,"labels[8].text = Format(Excel.TEXT_MANOR_TOTAL, state.workers.Count);"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,813,text,labels[9].text = state.workers.Where(w => selection.Contains(w.id)).Sum(w => w.power).ToString();
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,821,sprite,party[i].sprite = Art(Excel.manorWorkerConfig[worker].Head);
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,895,text,"labels[13].text = Format(Excel.TEXT_MANOR_SINGLE, Local(Excel.manorResourceConfig[job.defId].Name));"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,922,sprite,icons[2].sprite = Art(cfg.Head);
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,923,text,labels[16].text = Local(cfg.Name);
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,924,text,"labels[17].text = Format(Excel.TEXT_MANOR_LV, worker.level);"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,925,text,"labels[18].text = Format(Excel.TEXT_MANOR_DEPLOY, worker.power);"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,926,text,"labels[19].text = Format(Excel.TEXT_MANOR_GROW, worker.talent);"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,927,text,"labels[20].text = Format(Excel.TEXT_MANOR_PERSON, cfg.PersonNum);"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,928,text,labels[30].text = cfg.PersonNum.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,929,text,labels[31].text = Local(Excel.manorWorkerQualityConfig[cfg.Quality].Name);
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,932,text,labels[32].text = canTrain ? state.trainCosts[inspected].ToString() : CommonText.Get(Excel.TEXT_MANOR_FULL);
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,935,text,"labels[33].text = state.nextPowers.TryGetValue(inspected, out int power) && canTrain ? power.ToString() : ""-"";"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,943,text,"labels[0].text = Format(Excel.TEXT_MANOR_LEVEL, state.level);"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,944,text,"labels[10].text = Format(Excel.TEXT_MANOR_FREE, state.workers.Count(w =>"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,946,text,"labels[11].text = Format(Excel.TEXT_MANOR_TOTAL, state.workers.Count);"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,948,text,"labels[12].text = Format(Excel.TEXT_MANOR_TIRED, state.fatigue, maximum);"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,958,text,labels[15].text = labels[0].text;
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,959,text,"labels[21].text = state.workers.Sum(w => Excel.manorWorkerConfig[w.defId].PersonNum) + ""/"" + state.population;"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,960,text,"labels[22].text = Format(Excel.TEXT_MANOR_RECOVER_NOW, state.fatigue);"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,961,sprite,icons[6].sprite = Art(Excel.manorItemConfig[global.FatigueItemID].SmallIcon);
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,963,sprite,icons[3].sprite = Item(global.FatigueItemID);
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,964,sprite,icons[4].sprite = Item(global.RefreshItem);
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,965,text,labels[24].text = state.refreshCost.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,966,sprite,icons[5].sprite = Item(Excel.manorLevelConfig[state.level].SuperCard);
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,967,text,"labels[25].text = ""1"";"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,1028,text,changes[i * 3].text = Local(Excel.manorItemConfig[def.DropItemIDs[0]].Name);
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,1029,text,changes[i * 3 + 1].text = current.MaxLevels[i].ToString();
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,1031,text,"changes[i * 3 + 2].text = target < 0 ? ""-"" : next.MaxLevels[target].ToString();"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,1034,text,changes[33].text = CommonText.Get(Excel.TEXT_MANOR_POP);
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,1035,text,changes[34].text = current.BuyWokerLimit.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,1036,text,"changes[35].text = next?.BuyWokerLimit.ToString() ?? ""-"";"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,1037,text,changes[36].text = CommonText.Get(Excel.TEXT_MANOR_CAP);
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,1038,text,changes[37].text = current.WorkerMaxLv.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,1039,text,"changes[38].text = next?.WorkerMaxLv.ToString() ?? ""-"";"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,1053,text,"counters[i].text = (stage * 5 + Mathf.Clamp(progress - i * 5, 0, 5)) + ""/"" + (stage * 5 + 5);"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,1068,text,attributes[i].text = value;
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,1072,text,"labels[26].text = next ? ready ? """" : Format(Excel.TEXT_MANOR_LOCK, next.UnlockLevel)"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,1092,text,balances[i].text = Count(key).ToString();
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,1093,sprite,currencies[i].sprite = Item(key);
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,1123,text,"costs[slot].text = owned + ""/"" + amount;"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,1125,sprite,costIcons[slot].sprite = Item(id);
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,1227,text,labels[6].text = Duration((long)previewDeadline - now);
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,1236,text,"times[i].text = Remaining(point, now);"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,1246,text,notice.text = message;
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,1261,text,labels[23].text = (count - (long)potionCount * cfg.FatigueCost).ToString();
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,1262,text,labels[27].text = potionCount.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,1263,text,"labels[28].text = Format(Excel.TEXT_MANOR_RECOVER_NUM, potionCount * cfg.FatigueAdd);"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,1287,text,"labels[34].text = Format(Excel.TEXT_MANOR_BUY, name, config.BuyCosts[index]);"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,1288,text,"labels[35].text = Format(Excel.TEXT_MANOR_BOUGHT, index);"
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,1306,sprite,resourceImages[index].sprite = Art(item.SmallIcon);
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,1307,text,resourceNames[index].text = Local(item.Name);
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,1308,text,resourceAmounts[index].text = value.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,1322,text,labels[14].text = CommonText.Get(wood ? Excel.TEXT_MANOR_MANOR_SUPERREFRESH
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,1327,text,labels[36].text = Count(id).ToString();
+Assets/Scripts/Systems/Manor/UI/UIManor.cs,1328,sprite,icons[7].sprite = Item(id);
+Assets/Scripts/Systems/Manor/UI/UIManor.Effects.cs,100,sprite,deliveredIcons[i].sprite = Art(Excel.manorResourceConfig[before.defId].Icon);
+Assets/Scripts/Systems/Manor/UI/UIManor.Info.cs,54,subscribe,woodButtons[i].onClick.AddListener(() => ShowLevelHint(index));
+Assets/Scripts/Systems/Manor/UI/UIManor.Info.cs,57,subscribe,woodDismiss.onClick.AddListener(CloseLevelHint);
+Assets/Scripts/Systems/Manor/UI/UIManor.Info.cs,64,subscribe,woodDismiss.onClick.RemoveListener(CloseLevelHint);
+Assets/Scripts/Systems/Manor/UI/UIManor.Info.cs,96,text,woodCaption.text = delta == 0 ? CommonText.Get(Excel.TEXT_MANOR_STONE_NORMAL)
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,63,subscribe,plunderButtons[0].onClick.AddListener(() => Search(0));
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,64,subscribe,plunderButtons[1].onClick.AddListener(() => Hide(Page.Loot));
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,65,subscribe,plunderButtons[2].onClick.AddListener(() => Search(1));
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,66,subscribe,plunderButtons[3].onClick.AddListener(() => Choose());
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,67,subscribe,plunderButtons[4].onClick.AddListener(() => Ask(true));
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,68,subscribe,plunderButtons[5].onClick.AddListener(() => Ask(false));
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,69,subscribe,plunderButtons[6].onClick.AddListener(() => ToggleHelpers(8));
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,70,subscribe,plunderButtons[7].onClick.AddListener(() => ToggleHelpers(9));
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,71,subscribe,plunderButtons[8].onClick.AddListener(() => CheckCard(false));
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,72,subscribe,plunderButtons[9].onClick.AddListener(() => CheckCard(true));
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,74,subscribe,plunderButtons[10].onClick.AddListener(() =>
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,80,subscribe,plunderButtons[11].onClick.AddListener(() =>
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,86,subscribe,plunderButtons[12].onClick.AddListener(ConfirmHelp);
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,88,subscribe,plunderButtons[13].onClick.AddListener(() =>
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,94,subscribe,plunderButtons[14].onClick.AddListener(() =>
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,114,subscribe,plunderButtons[15].onClick.AddListener(() => Hide(Page.PowerCard));
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,115,subscribe,plunderButtons[16].onClick.AddListener(() => Quote(quote - 1));
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,116,subscribe,plunderButtons[17].onClick.AddListener(() => Quote(quote + 1));
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,117,subscribe,plunderButtons[18].onClick.AddListener(UsePower);
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,119,subscribe,plunderButtons[19].onClick.AddListener(() =>
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,125,subscribe,plunderButtons[20].onClick.AddListener(() => Hide(Page.Log));
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,193,text,plunderLabels[1].text = state.enemies.Count(r => r.star)
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,291,text,"plunderLabels[2].text = ValidHelp(help) ? Format(Excel.TEXT_PLUNDER_ASK, Lord(help.helpTarget))"
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,333,text,"plunderLabels[15].text = ""+"" + (Point().cards + quote) * cfg.BattleCardRate / 100 + ""%"";"
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,334,text,plunderLabels[16].text = quote.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,335,text,"plunderLabels[17].text = Count(cfg.PowerCard) + ""/"" + quote;"
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,373,text,"plunderLabels[14].text = price > 0 ? Format(Excel.TEXT_PLUNDER_PRICE, price, Local(item.Name))"
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,375,text,plunderLabels[20].text = CommonText.Get(Excel.TEXT_PLUNDER_CARD);
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,376,text,plunderLabels[21].text = CommonText.Get(price > 0 ? Excel.TEXT_PLUNDER_BUY : Excel.TEXT_PLUNDER_USE);
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,377,sprite,plunderIcons[0].sprite = Item(item.ID);
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,378,text,plunderLabels[13].text = Local(item.Name);
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,379,text,plunderLabels[22].text = Count(item.ID).ToString();
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,452,text,plunderLabels[offset].text = strength.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,453,text,plunderLabels[offset + 1].text = power.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,454,text,"plunderLabels[offset + 2].text = ""+"" + rate / 100 + ""%"";"
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,455,text,plunderLabels[count].text = (attack ? point.attackHelpers : point.defendHelpers)
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,457,text,plunderLabels[count + 1].text = power.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,485,text,plunderLabels[3].text = CommonText.Get(mine ? Excel.TEXT_MANOR_ADJUST : Excel.TEXT_PLUNDER_ATTACK);
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,486,text,"plunderLabels[4].text = occupied ? Lord(point.attacker) : """";"
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,487,text,plunderLabels[5].text = point.attackPower.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,488,text,plunderLabels[6].text = Lord(point.owner);
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,489,text,plunderLabels[7].text = point.defendPower.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,490,text,"plunderLabels[10].text = help ? Format(Excel.TEXT_PLUNDER_HELP, Lord(invitation.helpTarget)) : """";"
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,491,text,plunderLabels[23].text = Lord(point.owner);
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,492,text,"plunderLabels[35].text = Format(Excel.TEXT_PLUNDER_BONUS, point.yieldRate / 100f);"
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,496,text,plunderLabels[34].text = point.helpProtect ? CommonText.Get(Excel.TEXT_PLUNDER_DENIED)
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,511,text,plunderLabels[11].text = Lord(point.attacker > 0 ? point.attacker : 1);
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,512,text,plunderLabels[12].text = point.attackPower.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,513,text,labels[9].text = point.defendPower.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,527,text,plunderLabels[18].text = Lord(visiting);
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,528,text,plunderLabels[19].text = Lord(visiting);
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,529,text,"labels[0].text = Format(Excel.TEXT_MANOR_LEVEL, home"
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,545,sprite,resources[i].sprite = Art(def.Icon);
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,546,text,"levels[i].text = Format(Excel.TEXT_MANOR_LEVEL, def.Level);"
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,552,text,plunderLabels[36 + i].text = point.attackPower.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,553,text,defenderPower[i].text = point.defendPower.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,608,text,"plunderLabels[0].text = now < state.searchAt ? Duration(state.searchAt - now) : """";"
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,614,text,"plunderLabels[8].text = Format(Excel.TEXT_PLUNDER_PROTECT, Duration(point.protectUntil - now));"
+Assets/Scripts/Systems/Manor/UI/UIManor.Plunder.cs,629,text,"labels[29].text = Format(Excel.TEXT_MANOR_REMAIN, remaining);"
+Assets/Scripts/Systems/Manor/UI/UIManor.Queue.cs,32,subscribe,cardOverlay.onClick.AddListener(OnSkipCard);
+Assets/Scripts/Systems/Manor/UI/UIManor.Queue.cs,44,subscribe,cardOverlay.onClick.RemoveListener(OnSkipCard);
+Assets/Scripts/Systems/Manor/UI/UIManorCampaign.cs,283,unload,UIResourceManager.GetSingleton().Unload(path);
+Assets/Scripts/Systems/Manor/UI/UIManorCampaign.cs,328,text,labels[1].text = PlayerName();
+Assets/Scripts/Systems/Manor/UI/UIManorCampaign.cs,329,text,"labels[2].text = string.Format(CommonText.Get(Excel.TEXT_CAMPAIGN_CURRENT), Title(state.currentId));"
+Assets/Scripts/Systems/Manor/UI/UIManorCampaign.cs,337,text,labels[3].text = state.seconds.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManorCampaign.cs,351,sprite,speed.sprite = speeds[state.speedup ? 1 : 0];
+Assets/Scripts/Systems/Manor/UI/UIManorCampaign.cs,354,layout,Canvas.ForceUpdateCanvases();
+Assets/Scripts/Systems/Manor/UI/UIManorCampaign.cs,356,text,"labels[8].text = string.Format(CommonText.Get(Excel.TEXT_CAMPAIGN_TEAM), 1);"
+Assets/Scripts/Systems/Manor/UI/UIManorCampaign.cs,357,text,labels[9].text = state.battle.formation[0].GetMembers().Sum(m => (long)m.power).ToString();
+Assets/Scripts/Systems/Manor/UI/UIManorCampaign.cs,375,subscribe,action.onClick.AddListener(() => Route(action.name));
+Assets/Scripts/Systems/Manor/UI/UIManorCampaign.cs,380,subscribe,filters[i].onClick.AddListener(() => Filter(index));
+Assets/Scripts/Systems/Manor/UI/UIManorCampaign.cs,386,subscribe,removals[i].onClick.AddListener(() => Toggle(draft[index]));
+Assets/Scripts/Systems/Manor/UI/UIManorCampaign.cs,402,load,"UIResourceManager.GetSingleton().LoadAsync<Sprite>(address, sprite =>"
+Assets/Scripts/Systems/Manor/UI/UIManorCampaign.cs,405,unload,UIResourceManager.GetSingleton().Unload(address);
+Assets/Scripts/Systems/Manor/UI/UIManorCampaign.cs,510,text,"labels[0].text = string.Format(CommonText.Get(Excel.TEXT_CAMPAIGN_HELP), state.helpLimit, state.helpLimit);"
+Assets/Scripts/Systems/Manor/UI/UIManorCampaign.cs,570,sprite,prizes[i * 2].sprite = borders[key];
+Assets/Scripts/Systems/Manor/UI/UIManorCampaign.cs,571,sprite,prizes[i * 2 + 1].sprite = icons[key];
+Assets/Scripts/Systems/Manor/UI/UIManorCampaign.cs,572,text,quantities[i].text = row.RewardAmounts[i].ToString();
+Assets/Scripts/Systems/Manor/UI/UIManorCampaign.cs,601,text,labels[4].text = PlayerName();
+Assets/Scripts/Systems/Manor/UI/UIManorCampaign.cs,602,text,labels[5].text = result.kills.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManorCampaign.cs,603,text,"labels[6].text = string.Format(CommonText.Get(Excel.TEXT_CAMPAIGN_TOTAL),"
+Assets/Scripts/Systems/Manor/UI/UIManorCampaign.cs,628,text,"totals[i].text = Benefit(attributeIds[i], value);"
+Assets/Scripts/Systems/Manor/UI/UIManorCampaign.cs,640,text,labels[7].text = CommonText.Get(Excel.TEXT_CAMPAIGN_LEAVE);
+Assets/Scripts/Systems/Manor/UI/UIManorCampaign.Formation.cs,136,text,power.text = state.roster.Where(h => draft.Contains(h.id)).Sum(h => h.power).ToString();
+Assets/Scripts/Systems/Manor/UI/UIManorCampaignStage.cs,45,text,labels[0].text = Localize(row.ShortName);
+Assets/Scripts/Systems/Manor/UI/UIManorCampaignStage.cs,46,text,labels[1].text = labels[2].text = Localize(row.Name);
+Assets/Scripts/Systems/Manor/UI/UIManorCampaignStage.cs,47,text,labels[3].text = row.CombatPower.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManorCampaignStage.cs,48,text,"labels[4].text = row.Pop > 0 ? string.Format(CommonText.Get(Excel.TEXT_CAMPAIGN_POP), row.Pop) : """";"
+Assets/Scripts/Systems/Manor/UI/UIManorCampaignStage.cs,49,text,labels[5].text = vm.benefit;
+Assets/Scripts/Systems/Manor/UI/UIManorCampaignStage.cs,52,sprite,prizes[i * 2].sprite = vm.borders[i];
+Assets/Scripts/Systems/Manor/UI/UIManorCampaignStage.cs,53,sprite,prizes[i * 2 + 1].sprite = vm.icons[i];
+Assets/Scripts/Systems/Manor/UI/UIManorCampaignStage.cs,54,text,quantities[i].text = row.RewardAmounts[i].ToString();
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.Battle.cs,146,sprite,speedIcon.sprite = speeds[enabledSpeed ? 1 : 0];
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.Battle.cs,154,text,deployLabels[0].text = Local(battle.Name);
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.Battle.cs,155,text,"deployLabels[1].text = string.Format(CommonText.Get(Excel.TEXT_MYSTIC_NEED), battle.RecommendPower);"
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.Battle.cs,301,sprite,teamIcons[index].sprite = body;
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.Battle.cs,303,sprite,teamTrades[index].sprite = professions[snapshot.roster.First(c => c.heroId == id).profession];
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.Battle.cs,304,text,teamPower[index].text = snapshot.powers[id].ToString();
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.Battle.cs,308,text,deployLabels[3 + row].text = sum.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.Battle.cs,312,text,"deployLabels[2].text = string.Format(CommonText.Get(Excel.TEXT_MYSTIC_POWER), power);"
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.Battle.cs,330,sprite,speedIcon.sprite = speeds[state.speedup ? 1 : 0];
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.Battle.cs,337,text,laneLabels[2 * index].text = title;
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.Battle.cs,338,text,laneLabels[2 * index + 1].text = power;
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.Battle.cs,346,sprite,mvp.sprite = Body(heroes.OrderByDescending(hero => hero.power).First().ownedHeroId);
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.Battle.cs,348,text,resultLabels[1 + 2 * index].text = title;
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.Battle.cs,349,text,resultLabels[2 + 2 * index].text = power;
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.Battle.cs,363,sprite,resultPortraits[field].sprite = HeroHead(heroes[slot].ownedHeroId);
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.Battle.cs,364,text,resultLevels[field].text = heroes[slot].level.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.Battle.cs,375,text,resultLabels[0].text = Local(Excel.mysticRealmBattleConfig[run.cells[run.battleIndex].battleId].Name);
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,192,text,labels[i].text = (i % 2 == 0 ? state.tickets : state.badges).ToString();
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,199,text,confirmation[0].text = CommonText.Get(page == MysticPage.Exit ? Excel.TEXT_MYSTIC_EXIT
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,201,text,confirmation[1].text = CommonText.Get(page == MysticPage.Exit ?
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,203,text,confirmation[2].text = CommonText.Get(page == MysticPage.Exit ? Excel.TEXT_MYSTIC_END
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,208,text,hints[0].text = CommonText.Get(page == MysticPage.Info ?
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,210,text,hints[1].text = CommonText.Get(page == MysticPage.Info ?
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,215,text,decision[0].text = Local(definition.Title);
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,216,text,decision[1].text = Local(definition.Desc);
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,217,text,decision[2].text = Local(definition.Name1);
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,218,text,decision[3].text = Local(definition.Name2);
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,219,text,decision[4].text = Local(definition.Name3);
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,226,text,nextCost.text = required.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,229,sprite,nextCostIcon.sprite = Art(Excel.mysticRealmItemConfig[energy].SmallIcon);
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,230,text,worker[0].text = Excel.mysticRealmBattleConfig[run.cells[target].battleId].RecommendPower.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,235,text,worker[1].text = Local(Excel.manorWorkerConfig[rescue.workerId].Name);
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,236,text,worker[2].text = Excel.mysticRealmBattleConfig[rescue.battleId].RecommendPower.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,256,text,worker[4].text = Local(hire.Name);
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,257,text,"worker[5].text = string.Format(CommonText.Get(Excel.TEXT_MANOR_GROW), talent);"
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,258,text,"worker[6].text = string.Format(CommonText.Get(Excel.TEXT_MANOR_PERSON), hire.PersonNum);"
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,259,text,worker[7].text = Local(Excel.manorWorkerQualityConfig[hire.Quality].Name);
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,260,text,worker[8].text = Local(hire.Desc);
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,261,text,worker[9].text = hire.PersonNum.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,262,sprite,icons[0].sprite = frames[hire.Quality];
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,263,sprite,icons[1].sprite = Art(hire.Icon);
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,274,text,record[6].text = run.ap.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,275,text,record[7].text = state.badges.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,315,subscribe,button.onClick.AddListener(() => Click(button.name));
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,386,text,"rangeNames[row].text = band.MinDiff + ""~"" + band.MaxDiff;"
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,396,sprite,rangeFrames[slot].sprite = frames[cfg.Quality];
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,397,sprite,rangePortraits[slot].sprite = Art(cfg.Icon);
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,414,text,worker[3].text = ap.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,417,sprite,icons[2].sprite = Art(Excel.mysticRealmItemConfig[badge ? cfg.APBadgeId : cfg.ApItemId].SmallIcon);
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,432,text,"outcome.text = string.Format(CommonText.Get(Excel.TEXT_MYSTIC_RANDOM_BOX), Local(item.Name));"
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,433,sprite,loot[0].sprite = Art(item.Icon);
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,434,sprite,loot[1].sprite = borders[item.Quality];
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,435,text,quantity.text = cell.nodeValue.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,438,text,outcome.text = CommonText.Get(Excel.TEXT_MYSTIC_RANDOM_WORKEREVENT);
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,440,text,outcome.text = string.Format(CommonText.Get(cell.nodeType == MysticNode.Trap
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,451,text,summary[offset].text = string.Format(CommonText.Get(settled ?
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,454,text,summary[offset + 1].text = string.Format(CommonText.Get(settled ?
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,494,text,"record[offset].text = string.Format(CommonText.Get(Excel.TEXT_MYSTIC_DETAILS),"
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,507,text,"record[2].text = string.Format(CommonText.Get(Excel.TEXT_MYSTIC_TIMES), ""27130c"", state.exploreTimes);"
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,511,text,"record[5].text = string.Format(CommonText.Get(Excel.TEXT_MYSTIC_DETAILS),"
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,528,text,display.text = CommonText.Get(Excel.TEXT_MYSTIC_EXPIRED);
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.cs,532,text,"display.text = string.Format(CommonText.Get(Excel.TEXT_MYSTIC_VALID),"
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.Detail.cs,71,sprite,statFaces[i].sprite = HeroHead(hero);
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.Detail.cs,72,text,statLabels[i * 2].text = CommonText.Get(Excel.blacksmithHeroConfig[hero].NameTextID);
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.Detail.cs,73,text,"statLabels[i * 2 + 1].text = $""{values[i]} <color=#ffa627>( {100d * values[i] / total:F0}% )</color>"";"
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.Detail.cs,74,sprite,statBars[i].sprite = statColors[mode];
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.Dismiss.cs,32,text,"fireLabels[0].text = used + ""/"" + manor.population;"
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.Dismiss.cs,34,text,"fireLabels[1].text = string.Format(CommonText.Get(Excel.TEXT_MYSTIC_FIRE_NEED), need);"
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.Dismiss.cs,57,text,fireLabels[2].text = CommonText.Get(Excel.TEXT_MYSTIC_FIRE_RECALL);
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.Dismiss.cs,62,text,confirmation[1].text = CommonText.Get(Excel.TEXT_MYSTIC_CANCEL);
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.Dismiss.cs,63,text,confirmation[2].text = CommonText.Get(Excel.TEXT_MYSTIC_CONFIRM);
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.Dismiss.cs,64,text,confirmation[0].text = page == MysticPage.Fire
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.Dismiss.cs,81,text,"fireLabels[3].text = string.Format(CommonText.Get(Excel.TEXT_MANOR_REMAIN), time);"
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonDialogs.Playback.cs,36,instantiate,"var lane = Instantiate(room, new Vector3(1000 + i * 120, 1000, 0), Quaternion.identity);"
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonMain.cs,149,sprite,icon.sprite = Art(Excel.mysticRealmItemConfig[itemId].SmallIcon);
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonMain.cs,150,text,amount.text = string.Format(CommonText.Get(delta < 0 ?
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonMain.cs,169,subscribe,"grids[i].onClick.AddListener(() => Submit(MysticControl.Grids, index));"
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonMain.cs,183,text,"labels[0].text = run.ap + ""/"" + maximum;"
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonMain.cs,185,text,"labels[1].text = string.Format(CommonText.Get(Excel.TEXT_MYSTIC_STAGE),"
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonMain.cs,254,sprite,experienceIcon.sprite = Art(Excel.mysticRealmItemConfig[id].SmallIcon);
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonMain.cs,255,text,"experienceAmount.text = string.Format(CommonText.Get(Excel.TEXT_MYSTIC_REWARD), amountEarned);"
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonMain.cs,291,sprite,portraits[i].sprite = Art(Excel.manorWorkerConfig[cell.workerId].Icon);
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonMain.cs,326,sprite,target.sprite = frames[offsets[clip] + frame % count];
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonMain.cs,334,sprite,target.sprite = frames[offsets[clip + 1] - 1];
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonSelectStage.cs,45,text,"labels[0].text = string.Format(CommonText.Get(Excel.TEXT_MYSTIC_TIMES), ""27130c"", state.exploreTimes);"
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonSelectStage.cs,46,text,labels[1].text = state.tickets.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonSelectStage.cs,47,text,labels[2].text = state.badges.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonSelectStage.cs,74,layout,LayoutRebuilder.ForceRebuildLayoutImmediate(scroll.content);
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonStart.cs,48,text,labels[0].text = CommonText.Get(Excel.TEXT_MYSTIC_STORY);
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonStart.cs,49,text,"labels[1].text = string.Format(CommonText.Get(Excel.TEXT_MYSTIC_TIMES), ""ffffff"", state.exploreTimes);"
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonStart.cs,52,text,"labels[2].text = string.Format(CommonText.Get(Excel.TEXT_MYSTIC_RANGE), range.MinDiff, range.MaxDiff);"
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonStart.cs,54,text,"labels[3].text = string.Format(CommonText.Get(Excel.TEXT_MYSTIC_GROW),"
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonStart.cs,56,text,labels[4].text = state.tickets.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManorDungeonStart.cs,57,text,labels[5].text = state.badges.ToString();
+Assets/Scripts/Systems/Manor/UI/UIManorLog.cs,49,sprite,"icon.sprite = System.Array.Find(artwork, sprite => sprite.name == key);"
+Assets/Scripts/Systems/Manor/UI/UIManorLog.cs,50,text,"level.text = string.Format(CommonText.Get(Excel.TEXT_MANOR_LEVEL), cfg.Level);"
+Assets/Scripts/Systems/Manor/UI/UIManorQueue.cs,38,sprite,ribbon.sprite = ribbonArt[vm.owner == 1 ? 0 : 1];
+Assets/Scripts/Systems/Manor/UI/UIManorQueue.cs,59,text,players[side].text = caption;
+Assets/Scripts/Systems/Manor/UI/UIManorRival.cs,87,sprite,icons[i].sprite = previews[index];
+Assets/Scripts/Systems/Manor/UI/UIManorRival.cs,88,sprite,borders[i].sprite = frames[cfg.Quality];
+Assets/Scripts/Systems/Manor/UI/UIManorRival.cs,89,text,"levels[i].text = string.Format(CommonText.Get(Excel.TEXT_MANOR_LEVEL), cfg.Level);"
+Assets/Scripts/Systems/Master/MasterSystem.cs,48,subscribe,Subscribe<LoginSucceed>(OnLoginSucceed);
+Assets/Scripts/Systems/Master/MasterSystem.cs,49,subscribe,Subscribe<HomeReady>(OnHomeReady);
+Assets/Scripts/Systems/Master/MasterSystem.cs,50,subscribe,Subscribe<ReturnToLogin>(OnReturnToLogin);
+Assets/Scripts/Systems/Master/MasterSystem.cs,51,subscribe,Subscribe<SystemActive>(OnSystemActive);
+Assets/Scripts/Systems/Master/MasterSystem.cs,52,subscribe,Subscribe<SystemDetive>(OnSystemDetive);
+Assets/Scripts/Systems/Master/MasterSystem.cs,60,subscribe,UnsubscribeAll();
+Assets/Scripts/Systems/Master/MasterSystem.cs,62,unload,Unload();
+Assets/Scripts/Systems/Master/MasterSystem.cs,66,unload,public void Unload()
+Assets/Scripts/Systems/Master/MasterSystem.cs,76,unload,dispatcher.Unload(type);
+Assets/Scripts/Systems/Master/MasterSystem.cs,117,unload,Unload();
+Assets/Scripts/Systems/Master/MasterSystem.cs,169,unload,dispatcher.Unload(type);
+Assets/Scripts/Systems/Opening/UI/UIHomeOpening.cs,134,sprite,portrait.sprite = intro ? priestWater : phase == HomeOpeningPhase.HotelThanks ? hotelOwner : merchant;
+Assets/Scripts/Systems/Opening/UI/UIHomeOpening.Resources.cs,99,update,private void LateUpdate()
+Assets/Scripts/Systems/Opening/UI/UIHomeOpening.Story.cs,81,sprite,portrait.sprite = garen;
+Assets/Scripts/Systems/Opening/UI/UIHomeOpening.Story.cs,126,text,recruitTexts[index].text = CommonText.Get(recruitTextIds[index]);
+Assets/Scripts/Systems/Opening/UI/UIHomeOpening.Story.cs,140,sprite,portrait.sprite = priest;
+Assets/Scripts/Systems/Opening/UI/UIHomeOpening.Story.cs,151,text,narrationText.text = CommonText.Get(openingData.configuration.NarrationTextID);
+Assets/Scripts/Systems/Recruit/RecruitCallDoor.cs,95,update,graphic.Update(0);
+Assets/Scripts/Systems/Recruit/RecruitCallDoor.cs,134,update,"graphic.Update(Mathf.Min(Time.deltaTime, 1f / 24f));"
+Assets/Scripts/Systems/Recruit/RecruitCallingView.cs,236,layout,Canvas.ForceUpdateCanvases();
+Assets/Scripts/Systems/Recruit/RecruitCallingView.cs,240,renderTexture,"mainQualitySurface = new RenderTexture(1080,"
+Assets/Scripts/Systems/Recruit/RecruitCallingView.cs,263,renderTexture,mainQualitySurface.Release();
+Assets/Scripts/Systems/Recruit/RecruitCallingView.cs,264,destroy,Destroy(mainQualitySurface);
+Assets/Scripts/Systems/Recruit/RecruitCallingView.cs,377,destroy,Destroy(qualityEffects[target]);
+Assets/Scripts/Systems/Recruit/RecruitCallingView.cs,408,destroy,Destroy(light);
+Assets/Scripts/Systems/Recruit/RecruitCallingView.cs,431,instantiate,"var effect = Instantiate(prefab, parent.transform);"
+Assets/Scripts/Systems/Recruit/RecruitCallingView.cs,461,layout,Canvas.ForceUpdateCanvases();
+Assets/Scripts/Systems/Recruit/RecruitCallingView.cs,465,renderTexture,"surface = new RenderTexture(1080, Mathf.RoundToInt(1080 * rectangle.height / rectangle.width),"
+Assets/Scripts/Systems/Recruit/RecruitCallingView.cs,468,renderTexture,"backSurface = new RenderTexture(surface.width, surface.height, 24, RenderTextureFormat.ARGB32);"
+Assets/Scripts/Systems/Recruit/RecruitCallingView.cs,514,destroy,Destroy(owned);
+Assets/Scripts/Systems/Recruit/RecruitCallingView.cs,528,renderTexture,surface.Release();
+Assets/Scripts/Systems/Recruit/RecruitCallingView.cs,529,destroy,Destroy(surface);
+Assets/Scripts/Systems/Recruit/RecruitCallingView.cs,534,renderTexture,backSurface.Release();
+Assets/Scripts/Systems/Recruit/RecruitCallingView.cs,535,destroy,Destroy(backSurface);
+Assets/Scripts/Systems/Recruit/RecruitSystem.cs,65,subscribe,Subscribe<HomeReady>(OnHomeReady);
+Assets/Scripts/Systems/Recruit/RecruitSystem.cs,66,subscribe,Subscribe<HomeSessionAvailable>(OnSessionAvailable);
+Assets/Scripts/Systems/Recruit/RecruitSystem.cs,67,subscribe,Subscribe<HomeSessionClosing>(OnSessionClosing);
+Assets/Scripts/Systems/Recruit/RecruitSystem.cs,68,subscribe,Subscribe<RecruitOpenRequested>(OnOpen);
+Assets/Scripts/Systems/Recruit/RecruitSystem.cs,69,subscribe,Subscribe<RecruitActorArrived>(OnActorArrived);
+Assets/Scripts/Systems/Recruit/RecruitSystem.cs,70,subscribe,Subscribe<ReqRecruitContinue>(OnContinue);
+Assets/Scripts/Systems/Recruit/RecruitSystem.cs,71,subscribe,Subscribe<ReqRecruitClose>(OnClose);
+Assets/Scripts/Systems/Recruit/RecruitSystem.cs,72,subscribe,Subscribe<ReqRecruitMovieFinished>(OnMovieFinished);
+Assets/Scripts/Systems/Recruit/RecruitSystem.cs,73,subscribe,Subscribe<ReqRecruitCall>(OnCall);
+Assets/Scripts/Systems/Recruit/RecruitSystem.cs,74,subscribe,Subscribe<ReqRecruitCallClose>(OnCallClose);
+Assets/Scripts/Systems/Recruit/RecruitSystem.cs,75,subscribe,Subscribe<ReqRecruitCallResultClose>(OnCallResultClose);
+Assets/Scripts/Systems/Recruit/RecruitSystem.cs,76,subscribe,Subscribe<ReqRecruitCallPresentationReady>(OnCallPresentationReady);
+Assets/Scripts/Systems/Recruit/RecruitSystem.cs,77,subscribe,Subscribe<ReqRecruitCallMultiply>(OnCallMultiply);
+Assets/Scripts/Systems/Recruit/RecruitSystem.cs,78,subscribe,Subscribe<ReqRecruitCallRefresh>(OnCallRefresh);
+Assets/Scripts/Systems/Recruit/RecruitSystem.cs,79,subscribe,Subscribe<HomeVillageChanged>(OnVillageChanged);
+Assets/Scripts/Systems/Recruit/RecruitSystem.cs,80,subscribe,Subscribe<TaskDialogueAvailabilityRequested>(OnDialogueAvailabilityRequested);
+Assets/Scripts/Systems/Recruit/RecruitSystem.cs,81,subscribe,Subscribe<TaskPresentationRequested>(OnPresentation);
+Assets/Scripts/Systems/Recruit/RecruitSystem.cs,82,subscribe,Subscribe<TaskPresentationCancelled>(OnPresentationCancelled);
+Assets/Scripts/Systems/Recruit/RecruitSystem.cs,83,subscribe,Subscribe<HomeResidentNavigationFinished>(OnNavigationFinished);
+Assets/Scripts/Systems/Recruit/RecruitSystem.cs,84,subscribe,Subscribe<HomeManualMovementStarted>(OnManualMovement);
+Assets/Scripts/Systems/Recruit/RecruitSystem.cs,85,subscribe,Subscribe<TaskChanged>(OnTaskChanged);
+Assets/Scripts/Systems/Recruit/RecruitSystem.cs,86,subscribe,Subscribe<TaskClaimed>(OnTaskClaimed);
+Assets/Scripts/Systems/Recruit/RecruitSystem.cs,87,subscribe,Subscribe<ChapterRewardDismissed>(OnChapterRewardDismissed);
+Assets/Scripts/Systems/Recruit/RecruitSystem.cs,88,subscribe,Subscribe<SevenDaySignRewardDismissed>(OnSevenDaySignRewardDismissed);
+Assets/Scripts/Systems/Recruit/RecruitSystem.cs,89,subscribe,Subscribe<ReqRecruitCloseHeroReward>(OnHeroRewardClose);
+Assets/Scripts/Systems/Recruit/RecruitSystem.cs,97,subscribe,UnsubscribeAll();
+Assets/Scripts/Systems/Recruit/RecruitWhistleView.cs,89,instantiate,"effect = Instantiate(effectPrefab, stage.transform);"
+Assets/Scripts/Systems/Recruit/RecruitWhistleView.cs,94,renderTexture,"surface = new RenderTexture(768, 768, 24, RenderTextureFormat.ARGB32);"
+Assets/Scripts/Systems/Recruit/RecruitWhistleView.cs,115,update,private void Update()
+Assets/Scripts/Systems/Recruit/RecruitWhistleView.cs,129,destroy,Destroy(stage);
+Assets/Scripts/Systems/Recruit/RecruitWhistleView.cs,132,renderTexture,surface.Release();
+Assets/Scripts/Systems/Recruit/RecruitWhistleView.cs,133,destroy,Destroy(surface);
+Assets/Scripts/Systems/Recruit/UI/UIRecruitCall.cs,311,sprite,image.sprite = resultStarIcons[tier];
+Assets/Scripts/Systems/Recruit/UI/UIRecruitCall.cs,422,sprite,taskBacking.sprite = complete ? completedTaskBacking : incompleteTaskBacking;
+Assets/Scripts/Systems/Recruit/UI/UIRecruitCall.cs,882,material,freeRefreshSurface.material = count > 0 ? null : exhaustedRefreshMaterial;
+Assets/Scripts/Systems/RuntimeManager.cs,94,destroy,UnityEngine.Object.Destroy(runtime.gameObject);
+Assets/Scripts/Systems/RuntimeSystem.cs,72,unload,dispatcher.Unload(type);
+Assets/Scripts/Systems/SevenDaySign/SevenDaySignSystem.cs,25,subscribe,Subscribe<HomeReady>(OnHomeReady);
+Assets/Scripts/Systems/SevenDaySign/SevenDaySignSystem.cs,26,subscribe,Subscribe<HomeSessionClosing>(OnHomeClosing);
+Assets/Scripts/Systems/SevenDaySign/SevenDaySignSystem.cs,27,subscribe,Subscribe<TaskClaimed>(OnTaskClaimed);
+Assets/Scripts/Systems/SevenDaySign/SevenDaySignSystem.cs,28,subscribe,Subscribe<ReqFeatureUnlockClose>(OnFeatureClosed);
+Assets/Scripts/Systems/SevenDaySign/SevenDaySignSystem.cs,29,subscribe,Subscribe<HomeEntryRequested>(OnEntry);
+Assets/Scripts/Systems/SevenDaySign/SevenDaySignSystem.cs,30,subscribe,Subscribe<ReqSevenDaySignClose>(OnClose);
+Assets/Scripts/Systems/SevenDaySign/SevenDaySignSystem.cs,31,subscribe,Subscribe<ReqSevenDaySignReceive>(OnReceive);
+Assets/Scripts/Systems/SevenDaySign/SevenDaySignSystem.cs,32,subscribe,Subscribe<ReqSevenDaySignRewardClose>(OnRewardClose);
+Assets/Scripts/Systems/SevenDaySign/SevenDaySignSystem.cs,40,subscribe,UnsubscribeAll();
+Assets/Scripts/Systems/SevenDaySign/UI/UISevenDaySign.cs,128,renderTexture,backdrop.Release();
+Assets/Scripts/Systems/SevenDaySign/UI/UISevenDaySign.cs,305,instantiate,"var flight = Instantiate(source, bag.transform.parent);"
+Assets/Scripts/Systems/SevenDaySign/UI/UISevenDaySign.cs,307,sprite,flight.sprite = frames[index].sprite;
+Assets/Scripts/Systems/SevenDaySign/UI/UISevenDaySign.cs,311,instantiate,"var icon = Instantiate(source, rect);"
+Assets/Scripts/Systems/SevenDaySign/UI/UISevenDaySign.cs,313,instantiate,"var target = Instantiate(bag, bag.transform.parent);"
+Assets/Scripts/Systems/SevenDaySign/UI/UISevenDaySign.cs,328,destroy,Destroy(flight.gameObject);
+Assets/Scripts/Systems/SevenDaySign/UI/UISevenDaySign.cs,341,destroy,Destroy(target.gameObject);
+Assets/Scripts/Systems/Shop/ShopFlight.cs,40,instantiate,"var flight = Instantiate(this, transform.parent, false);"
+Assets/Scripts/Systems/Shop/ShopFlight.cs,42,sprite,flight.frame.sprite = border;
+Assets/Scripts/Systems/Shop/ShopFlight.cs,43,sprite,flight.item.sprite = origin.sprite;
+Assets/Scripts/Systems/Shop/ShopFlight.cs,70,renderTexture,"target = new RenderTexture(384, 384, 24, RenderTextureFormat.ARGB32);"
+Assets/Scripts/Systems/Shop/ShopFlight.cs,92,destroy,Destroy(gameObject);
+Assets/Scripts/Systems/Shop/ShopFlight.cs,107,destroy,Destroy(arrival);
+Assets/Scripts/Systems/Shop/ShopFlight.cs,109,renderTexture,target.Release();
+Assets/Scripts/Systems/Shop/ShopFlight.cs,110,destroy,Destroy(target);
+Assets/Scripts/Systems/Shop/ShopSystem.cs,36,subscribe,Subscribe<HomeReady>(OnHomeReady);
+Assets/Scripts/Systems/Shop/ShopSystem.cs,37,subscribe,Subscribe<HomeSessionAvailable>(OnSessionAvailable);
+Assets/Scripts/Systems/Shop/ShopSystem.cs,38,subscribe,Subscribe<HomeEntryRequested>(OnHomeEntry);
+Assets/Scripts/Systems/Shop/ShopSystem.cs,39,subscribe,Subscribe<ReqShopTab>(OnTab);
+Assets/Scripts/Systems/Shop/ShopSystem.cs,40,subscribe,Subscribe<ReqShopTier>(OnTier);
+Assets/Scripts/Systems/Shop/ShopSystem.cs,41,subscribe,Subscribe<ReqShopRefresh>(OnRefresh);
+Assets/Scripts/Systems/Shop/ShopSystem.cs,42,subscribe,Subscribe<ReqShopCancelRefresh>(OnCancelRefresh);
+Assets/Scripts/Systems/Shop/ShopSystem.cs,43,subscribe,Subscribe<ReqShopLog>(OnLog);
+Assets/Scripts/Systems/Shop/ShopSystem.cs,44,subscribe,Subscribe<ShopOpenRequested>(OnOpen);
+Assets/Scripts/Systems/Shop/ShopSystem.cs,45,subscribe,Subscribe<ReqShopClose>(OnClose);
+Assets/Scripts/Systems/Shop/ShopSystem.cs,46,subscribe,Subscribe<ReqShopSelect>(OnSelect);
+Assets/Scripts/Systems/Shop/ShopSystem.cs,47,subscribe,Subscribe<ReqShopQuantity>(OnQuantity);
+Assets/Scripts/Systems/Shop/ShopSystem.cs,48,subscribe,Subscribe<ReqShopConfirm>(OnConfirm);
+Assets/Scripts/Systems/Shop/ShopSystem.cs,49,subscribe,Subscribe<ReqShopCancel>(OnCancel);
+Assets/Scripts/Systems/Shop/ShopSystem.cs,50,subscribe,Subscribe<ReqShopClaim>(OnClaim);
+Assets/Scripts/Systems/Shop/ShopSystem.cs,51,subscribe,Subscribe<HomeVillageChanged>(OnVillageChanged);
+Assets/Scripts/Systems/Shop/ShopSystem.cs,52,subscribe,Subscribe<TaskChanged>(OnTaskChanged);
+Assets/Scripts/Systems/Shop/ShopSystem.cs,53,subscribe,Subscribe<HomeSessionClosing>(OnSessionClosing);
+Assets/Scripts/Systems/Shop/ShopSystem.cs,54,subscribe,Subscribe<TaskPresentationCancelled>(OnGuideCancelled);
+Assets/Scripts/Systems/Shop/ShopSystem.cs,64,subscribe,UnsubscribeAll();
+Assets/Scripts/Systems/Shop/ShopSystem.cs,156,load,UIResourceManager.GetSingleton().LoadAsync<GameObject>(
+Assets/Scripts/Systems/Shop/UI/UIMarketOffer.cs,35,sprite,border.sprite = borders[vm.quality];
+Assets/Scripts/Systems/Shop/UI/UIMarketShop.cs,117,instantiate,"page = Instantiate(template, pageHost, false).GetComponent<UIMarketList>();"
+Assets/Scripts/Systems/Shop/UI/UIMarketShop.cs,261,layout,Canvas.ForceUpdateCanvases();
+Assets/Scripts/Systems/Shop/UI/UIMarketShop.cs,319,destroy,Destroy(page.gameObject);
+Assets/Scripts/Systems/Shop/UI/UIShop.cs,162,text,"tierLabels[i].text = string.Format(label, (i + 1) * 10);"
+Assets/Scripts/Systems/Shop/UI/UIShop.cs,228,layout,Canvas.ForceUpdateCanvases();
+Assets/Scripts/Systems/Shop/UI/UIShop.cs,287,subscribe,tiers[i].onClick.AddListener(() => SelectTier(tier));
+Assets/Scripts/Systems/Shop/UI/UIShopPurchase.cs,53,sprite,border.sprite = borders[offer.Quality];
+Assets/Scripts/Systems/Shop/UI/UIShopPurchase.cs,61,text,"labels[i].text = i == 0 ? CommonText.Get(Config.Excel.TEXT_MARKET_RESET) : ""+"" + steps[i - 1];"
+Assets/Scripts/Systems/Shop/UI/UIShopPurchase.cs,69,subscribe,quantitySlider.onValueChanged.RemoveListener(OnQuantityChanged);
+Assets/Scripts/Systems/Shop/UI/UIShopPurchase.cs,74,subscribe,quantitySlider.onValueChanged.AddListener(OnQuantityChanged);
+Assets/Scripts/Systems/Shop/UI/UIShopPurchase.cs,88,subscribe,quantitySlider.onValueChanged.RemoveListener(OnQuantityChanged);
+Assets/Scripts/Systems/Shop/UI/UIShopPurchase.cs,142,subscribe,quantitySlider.onValueChanged.AddListener(OnQuantityChanged);
+Assets/Scripts/Systems/Shop/UI/UIShopPurchase.cs,146,subscribe,shortcuts[i].onClick.AddListener(() => OnShortcut(index));
+Assets/Scripts/Systems/Statue/StatueSystem.cs,17,subscribe,Subscribe<HomeEntryRequested>(OnEntry);
+Assets/Scripts/Systems/Statue/StatueSystem.cs,18,subscribe,Subscribe<HomeSessionClosing>(OnClosing);
+Assets/Scripts/Systems/Statue/StatueSystem.cs,19,subscribe,Subscribe<ReqStatue>(OnRequest);
+Assets/Scripts/Systems/Statue/StatueSystem.cs,20,subscribe,Subscribe<ReqStatueRewardClose>(OnRewardClose);
+Assets/Scripts/Systems/Statue/StatueSystem.cs,21,subscribe,Subscribe<ReqStatuePreview>(OnPreview);
+Assets/Scripts/Systems/Statue/StatueSystem.cs,22,subscribe,Subscribe<ReqStatuePreviewClose>(OnPreviewClose);
+Assets/Scripts/Systems/Statue/StatueSystem.cs,30,subscribe,UnsubscribeAll();
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,556,subscribe,filters[0].onValueChanged.AddListener(value => RefreshBag());
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,557,subscribe,filters[1].onValueChanged.AddListener(value => FilterSalvage());
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,558,subscribe,filters[2].onValueChanged.AddListener(value => FilterSalvage());
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,562,subscribe,parts[i].onClick.AddListener(() => Detail(index));
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,563,subscribe,choices[i].onClick.AddListener(() => Choose(index));
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,564,subscribe,choices[i + 5].onClick.AddListener(() => Choose(index));
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,620,text,"feedback.text = string.Join(""\n"", lines);"
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,629,update,private void LateUpdate()
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,777,text,"summary[i].text = string.Join(""\n"", attributes.OrderBy(row => row.Key)"
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,854,sprite,"icons[index].sprite = seals[Array.IndexOf(iconPaths, seal.IconPath)];"
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,856,sprite,borders[index].sprite = frames[seal.Quality / 2];
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,857,text,"tiers[index].text = Format(Excel.TEXT_STATUE_TIER, seal.Tier);"
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,858,text,"levels[index].text = level >= 0 ? Format(Excel.TEXT_STATUE_LEVEL, level) : string.Empty;"
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,979,text,pairNames[cell].text = AttributeName(id);
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,980,text,pairValues[cell].text = value.ToString();
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,987,text,"pairNames[cell].text = Format(Excel.TEXT_STATUE_STAT, AttributeName(part.AttributeIDs[position]));"
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,988,text,pairValues[cell].text = part.AttributeValues[position].ToString();
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,993,text,pairNames[cell].text = AttributeName(roll.defId);
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,994,text,"pairValues[cell].text = AffixValue(roll) + AffixArrow(roll, other);"
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,1019,text,names[2 + index].text = Title(seal.Name);
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,1021,sprite,qualityHeaders[index].sprite = qualityArt[quality];
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,1043,text,"values[2].text = string.Join(""\n"", lines);"
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,1044,text,"extra[1].text = string.Join(""\n"", item.attrList.Select(AffixLine));"
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,1090,text,blank.text = CommonText.Get(Excel.TEXT_STATUE_BLANK);
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,1099,text,names[page].text = Title(seal.Name);
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,1104,text,"current[page].text = promote ? Title(seal.Name) : Format(Excel.TEXT_STATUE_CURRENT, part.Lv);"
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,1105,text,next[page].text = max ? CommonText.Get(promote ? Excel.TEXT_STATUE_UPPER : Excel.TEXT_STATUE_FULL)
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,1119,sprite,costs[page].sprite = resources[page];
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,1121,text,"ratios[page].text = Format(Excel.TEXT_STATUE_PROGRESS, ExploreNumberText.Format(owned), quantity);"
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,1125,text,"ratios[page].text = """";"
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,1139,text,growthNames[row].text = AttributeName(ids[i]);
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,1140,text,growthBefore[row].text = before[i].ToString();
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,1142,text,"growthAfter[row].text = pos >= 0 ? after[pos].ToString() : """";"
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,1151,text,"extra[0].text = string.Join(""\n"", rolls);"
+Assets/Scripts/Systems/Statue/UI/UIStatue.cs,1270,sprite,"flying.sprite = seals[Array.IndexOf(iconPaths, Definition(item).IconPath)];"
+Assets/Scripts/Systems/Statue/UI/UIStatuePreview.cs,77,renderTexture,backdrop.Release();
+Assets/Scripts/Systems/Statue/UI/UIStatuePreview.cs,95,sprite,frame.sprite = frames[seal.Quality / 2];
+Assets/Scripts/Systems/Statue/UI/UIStatuePreview.cs,96,sprite,header.sprite = qualityArt[seal.Quality / 2];
+Assets/Scripts/Systems/Statue/UI/UIStatuePreview.cs,114,text,labels[i].text = UIStatue.AttributeName(seal.AttributeIDs[i]);
+Assets/Scripts/Systems/Statue/UI/UIStatuePreview.cs,115,text,numbers[i].text = seal.AttributeValues[i].ToString();
+Assets/Scripts/Systems/Statue/UI/UIStatuePreview.cs,119,text,"labels[i].text = ""???"";"
+Assets/Scripts/Systems/Statue/UI/UIStatuePreview.cs,120,text,"numbers[i].text = """";"
+Assets/Scripts/Systems/Statue/UI/UIStatuePreview.cs,125,text,labels[i].text = UIStatue.AttributeName(attr.defId);
+Assets/Scripts/Systems/Statue/UI/UIStatuePreview.cs,126,text,numbers[i].text = UIStatue.AffixValue(attr);
+Assets/Scripts/Systems/Task/TaskCollectionEntity.cs,118,destroy,existing.Destroy();
+Assets/Scripts/Systems/Task/TaskCollectionEntity.cs,311,destroy,public override void Destroy()
+Assets/Scripts/Systems/Task/TaskCollectionEntity.cs,314,destroy,task.Destroy();
+Assets/Scripts/Systems/Task/TaskCollectionEntity.cs,322,destroy,base.Destroy();
+Assets/Scripts/Systems/Task/TaskGuideMask.cs,77,update,private void LateUpdate()
+Assets/Scripts/Systems/Task/TaskGuideTarget.cs,71,subscribe,click.RemoveListener(OnClicked);
+Assets/Scripts/Systems/Task/TaskGuideTarget.cs,72,subscribe,click.AddListener(OnClicked);
+Assets/Scripts/Systems/Task/TaskGuideTarget.cs,148,subscribe,GetComponent<Button>().onClick.AddListener(OnClicked);
+Assets/Scripts/Systems/Task/TaskGuideTarget.cs,156,subscribe,GetComponent<Button>().onClick.RemoveListener(OnClicked);
+Assets/Scripts/Systems/Task/TaskGuideTarget.cs,169,destroy,Destroy(mask.gameObject);
+Assets/Scripts/Systems/Task/TaskSystem.cs,46,subscribe,Subscribe<ReqChapterTaskOpen>(OnChapterTaskOpen);
+Assets/Scripts/Systems/Task/TaskSystem.cs,47,subscribe,Subscribe<ReqChapterTaskClose>(OnChapterTaskClose);
+Assets/Scripts/Systems/Task/TaskSystem.cs,48,subscribe,Subscribe<ReqChapterTaskJump>(OnChapterTaskJump);
+Assets/Scripts/Systems/Task/TaskSystem.cs,49,subscribe,Subscribe<ReqChapterTaskClaim>(OnChapterTaskClaim);
+Assets/Scripts/Systems/Task/TaskSystem.cs,50,subscribe,Subscribe<ReqChapterRewardClose>(OnChapterRewardClose);
+Assets/Scripts/Systems/Task/TaskSystem.cs,51,subscribe,Subscribe<TaskChanged>(OnChapterTaskChanged);
+Assets/Scripts/Systems/Task/TaskSystem.cs,52,subscribe,Subscribe<HomeSessionClosing>(OnHomeClosing);
+Assets/Scripts/Systems/Task/TaskSystem.cs,53,subscribe,Subscribe<TaskDispatchRequested>(OnDispatch);
+Assets/Scripts/Systems/Task/TaskSystem.cs,54,subscribe,Subscribe<TaskChapterRequested>(OnChapter);
+Assets/Scripts/Systems/Task/TaskSystem.cs,55,subscribe,Subscribe<TaskProgressReported>(OnProgress);
+Assets/Scripts/Systems/Task/TaskSystem.cs,56,subscribe,Subscribe<TaskClaimRequested>(OnClaim);
+Assets/Scripts/Systems/Task/TaskSystem.cs,57,subscribe,Subscribe<TaskRewardsRegistered>(OnRewardsRegistered);
+Assets/Scripts/Systems/Task/TaskSystem.cs,58,subscribe,Subscribe<ExploreJourneyStarted>(OnJourneyStarted);
+Assets/Scripts/Systems/Task/TaskSystem.cs,59,subscribe,Subscribe<BattleEntryOpenRequested>(OnMapRequested);
+Assets/Scripts/Systems/Task/TaskSystem.cs,60,subscribe,Subscribe<TaskGuideRequested>(OnGuide);
+Assets/Scripts/Systems/Task/TaskSystem.cs,61,subscribe,Subscribe<ContextGuideRequested>(OnContextGuide);
+Assets/Scripts/Systems/Task/TaskSystem.cs,62,subscribe,Subscribe<TaskGuideCancelled>(OnGuideCancelled);
+Assets/Scripts/Systems/Task/TaskSystem.cs,63,subscribe,Subscribe<TaskGuideRetryRequested>(OnGuideRetry);
+Assets/Scripts/Systems/Task/TaskSystem.cs,71,subscribe,UnsubscribeAll();
+Assets/Scripts/Systems/Task/UI/UIChapterReward.cs,285,renderTexture,backdrop.Release();
+Assets/Scripts/Systems/Task/UI/UIChapterTask.cs,70,subscribe,chapterList.onValueChanged.RemoveListener(OnChapterScroll);
+Assets/Scripts/Systems/Task/UI/UIChapterTask.cs,127,subscribe,chapterList.onValueChanged.AddListener(OnChapterScroll);
+Assets/Scripts/Systems/Tax/TaxSystem.cs,27,subscribe,Subscribe<ReqIncomeRewardClose>(OnIncomeRewardClose);
+Assets/Scripts/Systems/Tax/TaxSystem.cs,28,subscribe,Subscribe<TaxOpenRequested>(OnOpen);
+Assets/Scripts/Systems/Tax/TaxSystem.cs,29,subscribe,Subscribe<HomeHeroTaxArrived>(OnHeroTaxArrived);
+Assets/Scripts/Systems/Tax/TaxSystem.cs,30,subscribe,Subscribe<ReqHomeTaxReceive>(OnTaxReceive);
+Assets/Scripts/Systems/Tax/TaxSystem.cs,31,subscribe,Subscribe<ReqHomeTaxClose>(OnTaxClose);
+Assets/Scripts/Systems/Tax/TaxSystem.cs,32,subscribe,Subscribe<ReqHomeTaxReport>(OnTaxReport);
+Assets/Scripts/Systems/Tax/TaxSystem.cs,33,subscribe,Subscribe<ReqHomeTaxReportClose>(OnTaxReportClose);
+Assets/Scripts/Systems/Tax/TaxSystem.cs,34,subscribe,Subscribe<HomeVillageChanged>(OnVillageChanged);
+Assets/Scripts/Systems/Tax/TaxSystem.cs,35,subscribe,Subscribe<IdleTimeChanged>(OnIdleTimeChanged);
+Assets/Scripts/Systems/Tax/TaxSystem.cs,36,subscribe,Subscribe<TaskClaimed>(OnTaskClaimed);
+Assets/Scripts/Systems/Tax/TaxSystem.cs,37,subscribe,Subscribe<HomeReady>(OnHomeReady);
+Assets/Scripts/Systems/Tax/TaxSystem.cs,38,subscribe,Subscribe<HomeSessionClosing>(OnSessionClosing);
+Assets/Scripts/Systems/Tax/TaxSystem.cs,39,subscribe,Subscribe<HomeMainRequested>(OnMainRequested);
+Assets/Scripts/Systems/Tax/TaxSystem.cs,48,subscribe,UnsubscribeAll();
+Assets/Scripts/Systems/Tax/UI/UIHomeTaxReport.cs,69,update,private void Update()
+Assets/Scripts/Systems/Tower/TowerSystem.cs,12,subscribe,Subscribe<HomeReady>(OnReady);
+Assets/Scripts/Systems/Tower/TowerSystem.cs,13,subscribe,Subscribe<HomeSessionClosing>(OnClosing);
+Assets/Scripts/Systems/Tower/TowerSystem.cs,14,subscribe,Subscribe<ReqTowerOpen>(OnEntry);
+Assets/Scripts/Systems/Tower/TowerSystem.cs,15,subscribe,Subscribe<ReqTower>(OnRequest);
+Assets/Scripts/Systems/Tower/TowerSystem.cs,23,subscribe,UnsubscribeAll();
+Assets/Scripts/Systems/Tower/UI/UITower.cs,466,subscribe,slider.onValueChanged.RemoveListener(Price);
+Assets/Scripts/Systems/Tower/UI/UITower.cs,588,subscribe,slider.onValueChanged.AddListener(Price);
+Assets/Scripts/Systems/Tower/UI/UITower.cs,601,subscribe,buttons[i].onClick.AddListener(() => action(index));
+Assets/Scripts/Systems/Tower/UI/UITower.cs,681,update,private void Update()
+Assets/Scripts/Systems/Tower/UI/UITower.cs,691,sprite,fire.sprite = frames[frame];
+Assets/Scripts/Systems/Tower/UI/UITower.cs,719,text,keyRatio.text = vm.KeyCount;
+Assets/Scripts/Systems/Tower/UI/UITower.cs,721,text,"buyPrice.text = $""{funds}/{config.CostItemNum}"";"
+Assets/Scripts/Systems/Tower/UI/UITower.cs,779,text,"sweepPrice.text = $""{cost}/{keys}"";"
+Assets/Scripts/Systems/Tower/UI/UITower.cs,804,sprite,"slotIcons[index].sprite = itemIcons[Array.IndexOf(itemIds, id)];"
+Assets/Scripts/Systems/Tower/UI/UITower.cs,805,sprite,slotFrames[index].sprite = borders[Excel.towerItemConfig[id].Quality];
+Assets/Scripts/Systems/Tower/UI/UITower.cs,806,text,slotLabels[index].text = label;
+Assets/Scripts/Systems/Tower/UI/UITower.cs,810,text,"tierLabels[index].text = Format(Excel.TEXT_FIRST_RECHARGE_TIER, tier);"
+Assets/Scripts/Systems/Tower/UI/UITower.cs,902,sprite,"faces[i].sprite = heroHeads[Array.IndexOf(heroIds, guard.Hero)];"
+Assets/Scripts/Systems/Tower/UI/UITower.cs,903,sprite,"enemies[i].sprite = heroBodies[Array.IndexOf(bodyIds, guard.Hero)];"
+Assets/Scripts/Systems/Tower/UI/UITower.cs,904,text,enemyPowers[i].text = ExploreNumberText.Format(guard.Power);
+Assets/Scripts/Systems/Tower/UI/UITower.cs,905,text,monsterPowers[i].text = enemyPowers[i].text;
+Assets/Scripts/Systems/Tower/UI/UITower.cs,1055,sprite,"bodies[i].sprite = heroBodies[Array.IndexOf(bodyIds, card.heroId)];"
+Assets/Scripts/Systems/Tower/UI/UITower.cs,1056,sprite,professions[i].sprite = roles[card.profession];
+Assets/Scripts/Systems/Tower/UI/UITower.cs,1057,text,heroNames[i].text = card.name;
+Assets/Scripts/Systems/Tower/UI/UITower.cs,1058,text,heroPowers[i].text = ExploreNumberText.Format(card.power);
+Assets/Scripts/Systems/Tower/UI/UITower.cs,1157,sprite,resultTitles[i].sprite = state.won ? winArt[i] : loseArt[i];
+Assets/Scripts/Systems/Tower/UI/UITower.cs,1213,sprite,"statHeads[i].sprite = heroHeads[Array.IndexOf(heroIds, card.heroId)];"
+Assets/Scripts/Systems/Tower/UI/UITower.cs,1214,text,statNames[i].text = card.name;
+Assets/Scripts/Systems/Tower/UI/UITower.cs,1215,sprite,statBars[i].sprite = statArt[type];
+Assets/Scripts/Systems/Tower/UI/UITower.cs,1216,text,"statAmounts[i].text = $""{ExploreNumberText.Format(values[i])} <color=#ffa627>"""

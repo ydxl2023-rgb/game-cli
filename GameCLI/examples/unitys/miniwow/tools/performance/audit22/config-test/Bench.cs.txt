@@ -1,0 +1,59 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Diagnostics;
+using System.Text;
+using Newtonsoft.Json;
+namespace Config {
+class Bench {
+    static void WriteText(BinaryWriter w,string s){w.Write(s!=null);if(s!=null)w.Write(s);}
+    static string ReadText(BinaryReader r)=>r.ReadBoolean()?r.ReadString():null;
+    static List<T> ReadList<T>(BinaryReader r,Func<BinaryReader,T> read){
+        int n=r.ReadInt32(); if(n<0)return null;var result=new List<T>(n);
+        for(int i=0;i<n;i++)result.Add(read(r));return result;
+    }
+    // METHODS
+    static IConfigData ConvertTable(string table,BinaryReader r,BinaryWriter w,IConfigData source){
+        switch(table){
+            // CASES
+            default:throw new InvalidDataException(table);
+        }
+    }
+    static IConfigData Decode(string key,byte[] bytes){
+        using(var r=new BinaryReader(new MemoryStream(bytes))){
+            var result=ConvertTable(key,r,null,null);
+            if(r.BaseStream.Position!=bytes.Length)throw new InvalidDataException(key);
+            return result;
+        }
+    }
+    static void Main(string[] args){
+        var mode=args[0];
+        var paths=Directory.GetFiles(args[1],"*.bytes").OrderBy(p=>p,StringComparer.Ordinal).ToArray();
+        var inputs=paths.Select(p=>File.ReadAllBytes(mode=="bin"?Path.GetFileName(p):p)).ToArray();
+        long total=inputs.Sum(b=>(long)b.Length);
+        long before=GC.GetAllocatedBytesForCurrentThread();
+        var timer=Stopwatch.StartNew();
+        var fields=typeof(Excel).GetFields().Where(f=>f.IsStatic&&f.IsInitOnly).ToDictionary(f=>f.Name);
+        var seen=new HashSet<string>();int rows=0;
+        for(int i=0;i<paths.Length;i++){
+            var key=Path.GetFileNameWithoutExtension(paths[i]);
+            var type=typeof(Excel).Assembly.GetType("Config."+key,true);
+            var bytes=(byte[])inputs[i].Clone();
+            var a=mode=="bin"?Decode(key,bytes):(IConfigData)JsonConvert.DeserializeObject(Encoding.UTF8.GetString(bytes),type);
+            if(mode=="verify"){
+                var file=Path.GetFileName(paths[i]);
+                using(var w=new BinaryWriter(File.Create(file)))ConvertTable(key,null,w,a);
+                var copy=Decode(key,File.ReadAllBytes(file));
+                if(JsonConvert.SerializeObject(a)!=JsonConvert.SerializeObject(copy))throw new InvalidDataException(key);
+            }
+            var f=fields[a.GetName()];var data=a.GetData();
+            if(!f.FieldType.IsInstanceOfType(data)||!seen.Add(f.Name))throw new InvalidDataException(key);
+            f.SetValue(null,data);rows+=((System.Collections.IDictionary)data).Count;
+        }
+        if(fields.Count!=seen.Count)throw new InvalidDataException("coverage");
+        timer.Stop();
+        long allocated=GC.GetAllocatedBytesForCurrentThread()-before;
+        Console.WriteLine($"{mode},{seen.Count},{rows},{total},{timer.Elapsed.TotalMilliseconds:F3},{allocated}");
+    }
+}}

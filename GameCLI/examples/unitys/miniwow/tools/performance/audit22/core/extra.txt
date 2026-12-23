@@ -1,0 +1,58 @@
+            case "trial":
+                notes.WriteLine("trial receipt before "+h.village.HasTaskReceipt(61422));
+                XPluginUtility.FireEvent(new TaskClaimRequested {taskId=61422});
+                notes.WriteLine("trial receipt after "+h.village.HasTaskReceipt(61422));
+                break;
+            case "skip":
+                if(ui.TryGetWidget<UITower>(out var page))
+                    foreach(var button in page.GetComponentsInChildren<UnityEngine.UI.Button>())
+                        if(button.name=="Skip" && button.IsInteractable())
+                        {
+                            button.onClick.Invoke();
+                            notes.WriteLine("skip accepted");
+                            break;
+                        }
+                break;
+            case "replay":
+                if(ui.TryGetWidget<UIArena>(out var arena))
+                {
+                    var flags=BindingFlags.Instance|BindingFlags.NonPublic;
+                    var state=(ArenaSave)typeof(UIArena).GetField("state",flags).GetValue(arena);
+                    foreach(var record in state.records)
+                    {
+                        bool ok=(bool)typeof(UIArena).GetMethod("Play",flags).Invoke(arena,new object[]{record,true});
+                        notes.WriteLine("replay "+ok);
+                        break;
+                    }
+                }
+                break;
+            case "dungeon":
+                XPluginUtility.FireEvent(new ReqManorExplore {page=MysticPage.Manor,control=MysticControl.Hunt});
+                break;
+            case "dungeonclose":
+                if(ui.TryGetWidget<UIManorDungeonStart>(out var view))
+                    typeof(UIManorDungeonStart).GetMethod("Submit",BindingFlags.Instance|BindingFlags.NonPublic)
+                        .Invoke(view,new object[]{MysticControl.CloseBtn});
+                break;
+            case "status":
+                foreach(var hero in h.village.CaptureDispatches())
+                    notes.WriteLine("dispatch "+hero.heroId+" "+hero.phase+" "+hero.stamina);
+                foreach(var visitor in h.village.CaptureHospitalVisits())
+                    notes.WriteLine("hospital "+visitor.heroId+" "+visitor.phase+" "+visitor.paidGold+" "+visitor.recoveredHealth);
+                break;
+            case "enhance":
+            case "equipment":
+                var shop=h.village.CaptureEquipment();
+                foreach(var pair in shop.equipped)
+                {
+                    var item=pair.Value;
+                    if(item==null)continue;
+                    notes.WriteLine("equipped "+pair.Key+" "+item.id+" "+item.recipeId+" "+item.level);
+                    if(cmd!="enhance" || !ui.TryGetWidget<UIHero>(out _))continue;
+                    XPluginUtility.FireEvent(new ReqEquipmentOperation {
+                        action=BlacksmithAction.Enhance,ids=new[]{item.id},level=item.level});
+                    var latest=h.village.CaptureEquipment().equipped[pair.Key];
+                    notes.WriteLine("enhance "+pair.Key+" "+item.id+" "+item.level+" "+latest.level);
+                    if(latest.level>item.level)break;
+                }
+                break;

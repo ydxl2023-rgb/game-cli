@@ -1,0 +1,64 @@
+{
+  "inputs": {
+    "case": "chapter-113",
+    "scenario": "trace",
+    "source_sha256": "7ca1b0071c681e95d7a79cfb157aabdeecdb8f8a103ca5706cc3f7e4698cdf55",
+    "pid": 96328
+  },
+  "raw_hashes": {
+    "notes.tsv": "3734744f84cf9f95feb08b48494619e1499bc3b5ec253378bcef26ee60ca09be",
+    "steps.tsv": "75cbc59ae64af5ecc1f818d00312c3e8218ba28463e5bfe785c5453bb140c8ab",
+    "game.log": "9e0d19d401fb4e9981f86292425637f2ba9d34642684ab7fd153d4c27496362c",
+    "launch.json": "91f5909453a38caa18a579163304ae8e7ee66ab24fb2668489ee57fed77fc850",
+    "system.csv": "191bf60c3d46563c39b3e6d66fd65d0eaa902d2b3a5d9d64b013e425fff6cfee",
+    "frames.bin": "7ba23e9d59175b9e5e627bd7e759cfa356c9ce701006dfa00b1bc7fa26b48a25",
+    "provenance.json": "47933d3cc61d26a3fd44ef021d73287135cca26595f8c2718dc72fc597f5da8d",
+    "verified.json": "3f91f5f1f2ec9038d50266e1400b7a8fdd6787a21c42c4dec4f0234027926510"
+  },
+  "reviewed_outputs": {
+    "cpu.csv": "018b8003c8acf7efbe94be6095dd3db049be9f31e6d0f3bf06a5d03fd64b751d",
+    "cpu30.csv": "dbd6dc71aef52e696b795b483033d346d93f9d87bd25a5222827f22d19ab2bac",
+    "gc.csv": "155b5e80b6049999674687661adc274087e01bba9cb326d6d88e43b24fc6d386",
+    "gc30.csv": "69781c63d809dee3207e1aadfabb94bf3f72e15adfd87c3e0a89bb65564fe728",
+    "idlecpu.csv": "aa783694a02d117f410fc31311e5c489916360eafe3421846837d5dfaf9d5c38",
+    "idlecpu30.csv": "1c3289a6fcdc5524b3916277daffc5a7b9814ffd32a1423e174527e1f6b26697",
+    "idlegc.csv": "b3d48045a57b16c65f53e9ffbe56c93c13f17aeac59cc8d9e33b031c0c030585",
+    "idlegc30.csv": "97caa606a3ae9a979fcdb3574a1bac58a7aa46fa5c2dc43000cdfe8c4f300ae5",
+    "idleparents.csv": "4b09ba559893906c2343fc3a01353ae06fe52f8f2fd7e5161846ce1558f83a10",
+    "parents.csv": "1503b2443b1889e339940894f88b231c6662798629ec7ac3963adb92548b7318",
+    "slow.csv": "89501dcad63fd4d75931cb5c3ad84d1d8077f4ac588e172d7d64195162f4974b",
+    "steps.csv": "b63580d3a160ce74e7e86afd5ac97ecdd1d0284574a4ad630e6399a509c34d27",
+    "system.csv": "a07f8dd7144de8039dc37810c072aa85c5bbb05fcc8ca6bfa3bfb3c13e90dcca"
+  },
+  "scripts": {
+    "AuditScope.cs": "79017341e884d8d35d9a07ebdeff7801a9e31a7f7a8d5a084f7b2b6c4d12df0c",
+    "Alloc.c": "ea8c99b2c7d7b2e0dc6cbf812ecfa50d58220a2685bd523457f07f3bfdf930f2",
+    "Rewrite.cs": "83cefed1ff57bd292d8f0f718bc9066dc50b3d0fe7858af86c70916785a0a431",
+    "hot.py": "65d8db6859a94d5ebd5a3ac3ffab484fc75c06614e6cbcff0ce28f82893790fe",
+    "report.py": "c4ce784fdee3df618162e2b89288bdce6c38c32f09aa755a4b665b09310d9ba0"
+  },
+  "frames": {
+    "n": 2065,
+    "steps": 19,
+    "elapsed": 40.2758013,
+    "thresholds": {
+      "50": 13,
+      "100": 8,
+      "500": 5,
+      "1000": 2
+    },
+    "no_gpu_timing": 4,
+    "off_focus": 0,
+    "os_foreground_samples": 0,
+    "os_samples": 40
+  },
+  "checked_tables": [
+    "cpu",
+    "gc",
+    "idlecpu",
+    "idlegc"
+  ],
+  "frames_only": true,
+  "errors": [],
+  "error_count": 0
+}

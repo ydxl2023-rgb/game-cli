@@ -1,0 +1,304 @@
+{
+  "inputs": {
+    "case": "chapter-113",
+    "scenario": "trace",
+    "source_sha256": "7ca1b0071c681e95d7a79cfb157aabdeecdb8f8a103ca5706cc3f7e4698cdf55",
+    "pid": 96328
+  },
+  "raw_hashes": {
+    "notes.tsv": "3734744f84cf9f95feb08b48494619e1499bc3b5ec253378bcef26ee60ca09be",
+    "steps.tsv": "75cbc59ae64af5ecc1f818d00312c3e8218ba28463e5bfe785c5453bb140c8ab",
+    "game.log": "9e0d19d401fb4e9981f86292425637f2ba9d34642684ab7fd153d4c27496362c",
+    "launch.json": "91f5909453a38caa18a579163304ae8e7ee66ab24fb2668489ee57fed77fc850",
+    "system.csv": "191bf60c3d46563c39b3e6d66fd65d0eaa902d2b3a5d9d64b013e425fff6cfee",
+    "frames.bin": "7ba23e9d59175b9e5e627bd7e759cfa356c9ce701006dfa00b1bc7fa26b48a25",
+    "provenance.json": "47933d3cc61d26a3fd44ef021d73287135cca26595f8c2718dc72fc597f5da8d",
+    "verified.json": "3f91f5f1f2ec9038d50266e1400b7a8fdd6787a21c42c4dec4f0234027926510",
+    "calls.bin": "e59625e281ab1a20cb4f02bc618b9eb597848833f664ab1781caf4e42da4113a"
+  },
+  "reviewed_outputs": {
+    "cpu.csv": "018b8003c8acf7efbe94be6095dd3db049be9f31e6d0f3bf06a5d03fd64b751d",
+    "gc.csv": "155b5e80b6049999674687661adc274087e01bba9cb326d6d88e43b24fc6d386",
+    "idlecpu.csv": "aa783694a02d117f410fc31311e5c489916360eafe3421846837d5dfaf9d5c38",
+    "idlegc.csv": "b3d48045a57b16c65f53e9ffbe56c93c13f17aeac59cc8d9e33b031c0c030585",
+    "idleparents.csv": "4b09ba559893906c2343fc3a01353ae06fe52f8f2fd7e5161846ce1558f83a10",
+    "parents.csv": "1503b2443b1889e339940894f88b231c6662798629ec7ac3963adb92548b7318",
+    "slow.csv": "cc2ae2792e88eada113746af4c2d7e574e00367c325c84f43436798636dc114d",
+    "steps.csv": "a939a041fbb4a92c5824ecdad8e96ad1954d478f049a7d9e622112ce6c977fb3",
+    "system.csv": "a07f8dd7144de8039dc37810c072aa85c5bbb05fcc8ca6bfa3bfb3c13e90dcca"
+  },
+  "scripts": {
+    "AuditScope.cs": "79017341e884d8d35d9a07ebdeff7801a9e31a7f7a8d5a084f7b2b6c4d12df0c",
+    "Alloc.c": "ea8c99b2c7d7b2e0dc6cbf812ecfa50d58220a2685bd523457f07f3bfdf930f2",
+    "Rewrite.cs": "83cefed1ff57bd292d8f0f718bc9066dc50b3d0fe7858af86c70916785a0a431",
+    "hot.py": "65d8db6859a94d5ebd5a3ac3ffab484fc75c06614e6cbcff0ce28f82893790fe",
+    "report.py": "f732fe9daa32b6f4544df05b5ce4172c83c7f5a9022dfe748e5ebc677e2d5dfd"
+  },
+  "frames": {
+    "n": 2065,
+    "steps": 19,
+    "elapsed": 40.2758013,
+    "thresholds": {
+      "50": 13,
+      "100": 8,
+      "500": 5,
+      "1000": 2
+    },
+    "no_gpu_timing": 4,
+    "off_focus": 0,
+    "os_foreground_samples": 0,
+    "os_samples": 40
+  },
+  "map_sha256": "67a607035cc5e71204bfca9c081e3bea30cf5e333794c3c87343c74bf8bd1147",
+  "callback_check": "1 4128",
+  "source_cross_check": {
+    "files": 427,
+    "altered": [
+      "Assets/Scripts/Systems/Home/Storage/MiniwowStore.cs"
+    ],
+    "instrumented_method_ids": 4436
+  },
+  "trace": {
+    "frequency": 10000000,
+    "records": 17708760,
+    "markers": 2065,
+    "pre_marker": 19,
+    "post_last": 0,
+    "negative_self_time": 0,
+    "negative_self_alloc": 0
+  },
+  "long_frames": [
+    {
+      "frame": 2,
+      "ms": 612.8616,
+      "main_last_ms": 38.8387,
+      "alloc_last": 1425764,
+      "next_main_ms": 587.7714,
+      "next_alloc": 6921653,
+      "sum_self_ms": 579.1183,
+      "sum_self_bytes": 6904813,
+      "leading_method": [
+        "LocalPackages/com.oathx.core/Runtime/Sdk/XAppTracking.cs",
+        "351",
+        "InternalTrackingAPI",
+        "CreateTrackingParams"
+      ],
+      "leading_self_ms": 505.6772
+    },
+    {
+      "frame": 5,
+      "ms": 1937.1621,
+      "main_last_ms": 14.2401,
+      "alloc_last": 852,
+      "next_main_ms": 1924.5947,
+      "next_alloc": 364243678,
+      "sum_self_ms": 1905.3471,
+      "sum_self_bytes": 364238582,
+      "leading_method": [
+        "Assets/Scripts/GamePlugin.cs",
+        "358",
+        "GamePlugin",
+        "ReadConfigFiles"
+      ],
+      "leading_self_ms": 1882.3875
+    },
+    {
+      "frame": 246,
+      "ms": 1718.7846,
+      "main_last_ms": 16.5695,
+      "alloc_last": 5338,
+      "next_main_ms": 1704.9533,
+      "next_alloc": 415919525,
+      "sum_self_ms": 1683.4159,
+      "sum_self_bytes": 415919365,
+      "leading_method": [
+        "Assets/Scripts/Systems/Home/Storage/MiniwowStore.cs",
+        "272",
+        "MiniwowStore",
+        "Import"
+      ],
+      "leading_self_ms": 900.1955
+    },
+    {
+      "frame": 265,
+      "ms": 137.8082,
+      "main_last_ms": 16.8129,
+      "alloc_last": 248,
+      "next_main_ms": 126.9763,
+      "next_alloc": 30384720,
+      "sum_self_ms": 0.1621,
+      "sum_self_bytes": 936,
+      "leading_method": [
+        "Assets/Scripts/Systems/Graveyard/HomeGraveyardGhost.cs",
+        "80",
+        "HomeGraveyardGhost",
+        "Awake"
+      ],
+      "leading_self_ms": 0.1014
+    },
+    {
+      "frame": 268,
+      "ms": 133.9161,
+      "main_last_ms": 16.5928,
+      "alloc_last": 272,
+      "next_main_ms": 122.3963,
+      "next_alloc": 8330867,
+      "sum_self_ms": 105.7586,
+      "sum_self_bytes": 8194433,
+      "leading_method": [
+        "Assets/Scripts/Systems/Home/Storage/MiniwowStore.Fields.cs",
+        "42",
+        "MiniwowStore",
+        "ReadVillage"
+      ],
+      "leading_self_ms": 13.7866
+    },
+    {
+      "frame": 276,
+      "ms": 566.8533,
+      "main_last_ms": 16.4045,
+      "alloc_last": 234622,
+      "next_main_ms": 559.0743,
+      "next_alloc": 19917460,
+      "sum_self_ms": 344.2007,
+      "sum_self_bytes": 19904708,
+      "leading_method": [
+        "LocalPackages/com.oathx.sql/Runtime/SqlDatabase.cs",
+        "101",
+        "SqlDatabase",
+        "Execute"
+      ],
+      "leading_self_ms": 83.2776
+    },
+    {
+      "frame": 960,
+      "ms": 78.1153,
+      "main_last_ms": 16.6762,
+      "alloc_last": 143308,
+      "next_main_ms": 69.6676,
+      "next_alloc": 2909143,
+      "sum_self_ms": 32.468,
+      "sum_self_bytes": 2908175,
+      "leading_method": [
+        "LocalPackages/com.oathx.sql/Runtime/SqlDatabase.cs",
+        "101",
+        "SqlDatabase",
+        "Execute"
+      ],
+      "leading_self_ms": 7.9109
+    },
+    {
+      "frame": 1039,
+      "ms": 75.8805,
+      "main_last_ms": 16.6368,
+      "alloc_last": 143308,
+      "next_main_ms": 65.2967,
+      "next_alloc": 2909031,
+      "sum_self_ms": 29.8336,
+      "sum_self_bytes": 2908063,
+      "leading_method": [
+        "LocalPackages/com.oathx.sql/Runtime/SqlDatabase.cs",
+        "101",
+        "SqlDatabase",
+        "Execute"
+      ],
+      "leading_self_ms": 8.0288
+    },
+    {
+      "frame": 1547,
+      "ms": 93.2906,
+      "main_last_ms": 16.65,
+      "alloc_last": 143308,
+      "next_main_ms": 115.4626,
+      "next_alloc": 12230982,
+      "sum_self_ms": 71.8196,
+      "sum_self_bytes": 12156608,
+      "leading_method": [
+        "LocalPackages/com.oathx.widget/Runtime/Metadata/MetadataSyncFactory.cs",
+        "1468",
+        "SyncScrollRect",
+        "Add"
+      ],
+      "leading_self_ms": 33.685
+    },
+    {
+      "frame": 1656,
+      "ms": 69.187,
+      "main_last_ms": 16.6793,
+      "alloc_last": 503880,
+      "next_main_ms": 60.3302,
+      "next_alloc": 2934688,
+      "sum_self_ms": 41.0612,
+      "sum_self_bytes": 2843104,
+      "leading_method": [
+        "LocalPackages/com.oathx.widget.extension/Runtime/Scripts/UISystem.cs",
+        "429",
+        "UISystem",
+        "CreateWidget"
+      ],
+      "leading_self_ms": 6.6423
+    },
+    {
+      "frame": 1712,
+      "ms": 68.7865,
+      "main_last_ms": 69.1492,
+      "alloc_last": 2861104,
+      "next_main_ms": 14.0844,
+      "next_alloc": 143884,
+      "sum_self_ms": 47.9997,
+      "sum_self_bytes": 2858322,
+      "leading_method": [
+        "LocalPackages/com.oathx.widget/Runtime/ResourceManager/UIResourceManager.cs",
+        "258",
+        "UIResourceManager",
+        "Notify"
+      ],
+      "leading_self_ms": 14.4027
+    },
+    {
+      "frame": 1899,
+      "ms": 125.7998,
+      "main_last_ms": 16.5544,
+      "alloc_last": 143308,
+      "next_main_ms": 121.0171,
+      "next_alloc": 5849532,
+      "sum_self_ms": 82.0937,
+      "sum_self_bytes": 5825280,
+      "leading_method": [
+        "LocalPackages/com.oathx.widget.extension/Runtime/Scripts/UISystem.cs",
+        "429",
+        "UISystem",
+        "CreateWidget"
+      ],
+      "leading_self_ms": 20.5051
+    }
+  ],
+  "rank": {
+    "first_interval_end": 2,
+    "last_interval_end": 2065,
+    "n": 2064,
+    "elapsed": 39.6944721,
+    "calls": 17706676,
+    "methods": 1167,
+    "validated_quantile_methods": 42,
+    "exclusive_bytes": 1252121793,
+    "exclusive_ms": 7913.473599999999,
+    "recorder_alloc": 1288204606,
+    "recorder_alloc_shifted": 1286778842
+  },
+  "idlerank": {
+    "first_interval_end": 1001,
+    "last_interval_end": 1295,
+    "n": 295,
+    "elapsed": 4.950860800000008,
+    "calls": 2738929,
+    "methods": 465,
+    "validated_quantile_methods": 45,
+    "exclusive_bytes": 68807287,
+    "exclusive_ms": 477.39140000000003,
+    "recorder_alloc": 68891791,
+    "recorder_alloc_shifted": 68891791
+  },
+  "errors": [],
+  "error_count": 0
+}

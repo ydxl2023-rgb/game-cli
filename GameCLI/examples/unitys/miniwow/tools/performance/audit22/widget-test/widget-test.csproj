@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <WidgetRoot Condition="'$(WidgetRoot)' == ''">../../../../client/LocalPackages/com.oathx.widget</WidgetRoot>
+    <TargetFramework>net10.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(WidgetRoot)/Runtime/ResourceManager/UILoader.cs" />
+    <Compile Include="$(WidgetRoot)/Runtime/ResourceManager/UIResourceManager.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,270 @@
+{
+  "focus": 2571,
+  "frames": 2571,
+  "alloc_test": "allocTest 1 4152",
+  "pid": 76084,
+  "case": "beforeTrial",
+  "source_hash": "2bf7a0b74e846975631395366ace296522c14c5051fc91ffad85e27b3ebc370f",
+  "os_samples": 81,
+  "os_fg": 0,
+  "pages": [
+    {
+      "page": "GrowthTrial",
+      "passed": 30,
+      "first": 17,
+      "last": 139,
+      "open": "route GrowthTrial",
+      "close": "ReqGrowthTrialClose",
+      "type_delta": {
+        "HomeEquipmentPurchaseCaption": 4,
+        "UnityEngine.AssetBundle": -5,
+        "UnityEngine.CanvasRenderer": 12,
+        "UnityEngine.GameObject": 16,
+        "UnityEngine.RectTransform": 16,
+        "UnityEngine.UI.Image": 8,
+        "UnityEngine.UI.Outline": 4,
+        "UnityEngine.UI.Text": 4
+      },
+      "clear": [
+        21,
+        58,
+        99,
+        140
+      ],
+      "refs": [
+        78,
+        537,
+        1047,
+        1557
+      ],
+      "delta": 1479,
+      "cache": [
+        31,
+        31,
+        31,
+        31
+      ],
+      "objects": [
+        18146,
+        18162,
+        18189,
+        18205
+      ],
+      "active": [
+        340,
+        340,
+        340,
+        340
+      ],
+      "components": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "firstBytes": 41142758,
+      "repeatBytes": 13658937.48275862
+    }
+  ],
+  "counts": {
+    "15": {
+      "active": 340,
+      "objects": 15660,
+      "components": 8481,
+      "ids": 340,
+      "cache": 27,
+      "refs": 39,
+      "GameObject": 3163,
+      "Texture2D": 608,
+      "Material": 187,
+      "AssetBundle": 23,
+      "Mesh": 509,
+      "AudioClip": 22,
+      "Animator": 37,
+      "Shader": 33,
+      "RenderTexture": 2,
+      "Sprite": 426,
+      "step": 15,
+      "pageComponents": {
+        "GrowthTrial": 0
+      }
+    },
+    "18": {
+      "active": 340,
+      "objects": 22005,
+      "components": 13053,
+      "ids": 340,
+      "cache": 31,
+      "refs": 78,
+      "GameObject": 4772,
+      "Texture2D": 675,
+      "Material": 201,
+      "AssetBundle": 24,
+      "Mesh": 511,
+      "AudioClip": 22,
+      "Animator": 46,
+      "Shader": 36,
+      "RenderTexture": 2,
+      "Sprite": 480,
+      "step": 18,
+      "pageComponents": {
+        "GrowthTrial": 2
+      }
+    },
+    "21": {
+      "active": 340,
+      "objects": 18146,
+      "components": 10199,
+      "ids": 340,
+      "cache": 31,
+      "refs": 78,
+      "GameObject": 3767,
+      "Texture2D": 675,
+      "Material": 201,
+      "AssetBundle": 24,
+      "Mesh": 511,
+      "AudioClip": 22,
+      "Animator": 39,
+      "Shader": 36,
+      "RenderTexture": 2,
+      "Sprite": 480,
+      "step": 21,
+      "pageComponents": {
+        "GrowthTrial": 1
+      }
+    },
+    "58": {
+      "active": 340,
+      "objects": 18162,
+      "components": 10211,
+      "ids": 340,
+      "cache": 31,
+      "refs": 537,
+      "GameObject": 3771,
+      "Texture2D": 675,
+      "Material": 201,
+      "AssetBundle": 24,
+      "Mesh": 511,
+      "AudioClip": 22,
+      "Animator": 39,
+      "Shader": 36,
+      "RenderTexture": 2,
+      "Sprite": 480,
+      "step": 58,
+      "pageComponents": {
+        "GrowthTrial": 1
+      }
+    },
+    "99": {
+      "active": 340,
+      "objects": 18189,
+      "components": 10235,
+      "ids": 340,
+      "cache": 31,
+      "refs": 1047,
+      "GameObject": 3779,
+      "Texture2D": 675,
+      "Material": 201,
+      "AssetBundle": 19,
+      "Mesh": 511,
+      "AudioClip": 22,
+      "Animator": 39,
+      "Shader": 36,
+      "RenderTexture": 2,
+      "Sprite": 480,
+      "step": 99,
+      "pageComponents": {
+        "GrowthTrial": 1
+      }
+    },
+    "140": {
+      "active": 340,
+      "objects": 18205,
+      "components": 10247,
+      "ids": 340,
+      "cache": 31,
+      "refs": 1557,
+      "GameObject": 3783,
+      "Texture2D": 675,
+      "Material": 201,
+      "AssetBundle": 19,
+      "Mesh": 511,
+      "AudioClip": 22,
+      "Animator": 39,
+      "Shader": 36,
+      "RenderTexture": 2,
+      "Sprite": 480,
+      "step": 140,
+      "pageComponents": {
+        "GrowthTrial": 1
+      }
+    },
+    "141": {
+      "active": 340,
+      "objects": 18205,
+      "components": 10247,
+      "ids": 340,
+      "cache": 31,
+      "refs": 1557,
+      "GameObject": 3783,
+      "Texture2D": 675,
+      "Material": 201,
+      "AssetBundle": 19,
+      "Mesh": 511,
+      "AudioClip": 22,
+      "Animator": 39,
+      "Shader": 36,
+      "RenderTexture": 2,
+      "Sprite": 480,
+      "step": 141,
+      "pageComponents": {
+        "GrowthTrial": 1
+      }
+    }
+  },
+  "spikes": [
+    {
+      "frame": 2469,
+      "elapsed": 51.1139839,
+      "cmd": "ReqGrowthTrialClose",
+      "since_action": 14,
+      "ms": 1466.7684000000065,
+      "gc": 0,
+      "next_main": 1452.3326,
+      "next_collect": 0.0
+    },
+    {
+      "frame": 2509,
+      "elapsed": 53.563736999999996,
+      "cmd": "check GrowthTrial",
+      "since_action": 3,
+      "ms": 1150.0993999999948,
+      "gc": 1,
+      "next_main": 1141.7312,
+      "next_collect": 5.4166
+    }
+  ],
+  "hashes": {
+    "steps.tsv": "1508c94a9ebf649c48bf0c16e5829615a19d0e1aa5dea0430277a6c2c92a2dc4",
+    "notes.tsv": "1a09e29a4bf23416cd28b1a4ddc554be56d7b81d5c9bafe700a126d80d1f0de1",
+    "frames.bin": "bc244ab8b8de36b0281b6989f26e433d1c74fcc355df0fa36f65ef8b812eaeb3",
+    "launch.json": "5738ae27eaecfa975b9a355ee3c0dddd956b89184a9f7636c0331e2222f40c18",
+    "provenance.json": "813be4d44dd9f522b47bb965b6eb0222a02b762c4d4575c41d6e41c03cc3f1c9",
+    "verified.json": "fe72b7877e70128116ddb9bd20ce754896f826dc6d96c15d62063d688bb3d7e1",
+    "system.csv": "8acb6ca8ac042cfa8475eabfa6e9ca1fed7ed2ac54b7eb66d2185f9c05b0694a",
+    "extra.json": "97e369e126c5f895c83e0fcbe4bb298cb814fc8a211757f7206c7ae3824a82bf",
+    "objects15.tsv": "6c46fa0eb3ce87e326e29332bad4293d19c1698be9e620c0bc1cffe789a07218",
+    "objects18.tsv": "98bcd712cbab83c20424afb81865a41f96923dda1068eef1d250813e230f807a",
+    "objects21.tsv": "04401a4de0e55fb4cd39c5f2fa948b6fed77e1513e088604be6cd91e8761428e",
+    "objects58.tsv": "8dc4e33f0a9cfb749d232ad7311b8e2922a066ae8c20544b88bdc9ac5dc0f2d9",
+    "objects99.tsv": "06c2ae643d3aedc07f9cc55f7c3cabdd59e61c5b1ba098a3e9a8624df1395f27",
+    "objects140.tsv": "8d520239655f979d646ea88a1a1dc35d43b1f8429084d546ba8ab2a16a603d52",
+    "objects141.tsv": "d3c985aabd0b29e67a76889d458c013254661c4aef84e2cf47adeef769ef9679",
+    "pages.csv": "1a13782957d38803c59bab98fbd360bb037f763aad9c0a6db9fd1dbce47b2785",
+    "cycles.csv": "541abcc6863b9496c7849a52ae667064690062c1ff534078359f87c5f9ee1858",
+    "details.py": "2d1d809ebefd1dcf568b8eaf63e5c25e652177aaea3599e797e4995ac51683d0"
+  },
+  "summary_checked": true
+}
