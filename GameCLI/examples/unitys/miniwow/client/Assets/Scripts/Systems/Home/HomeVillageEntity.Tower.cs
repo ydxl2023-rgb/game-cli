@@ -311,6 +311,7 @@ public sealed partial class HomeVillageEntity
             tower.currentId = floor.NextID;
         }
 
+        next.ObserveDaily(ETaskConditionType.ChallengeDungeonTimes);
         Commit(next);
 
         return true;

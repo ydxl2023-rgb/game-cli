@@ -7,6 +7,10 @@ public partial class VMManorWorker : VM
     public long identity
     { get; set; }
 
+    /// <summary>Whether this row currently occupies the original roster guide slot.</summary>
+    public bool firstInRoster
+    { get; set; }
+
     /// <summary>Activate this instance.</summary>
     [Binding]
     ButtonClick chooseClick;

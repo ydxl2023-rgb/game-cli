@@ -660,7 +660,11 @@ public sealed partial class HomeVillageEntity
             Add(next, id, amount);
             RecordManorGrant(land, id, amount, raid ? point.yieldRate : 0);
             if (raid)
+            {
                 RecordManorTask(land, ETaskConditionType.ManorPlunderResourceTimes);
+                next.ObserveDaily(ETaskConditionType.ManorPlunderResourceTimes);
+                next.ObserveGrowthTrial(ETaskConditionType.ManorPlunderResourceTimes);
+            }
             else
                 RecordManorGather(next);
         }
@@ -670,7 +674,10 @@ public sealed partial class HomeVillageEntity
             inventory.TryGetValue(id, out long balance);
             inventory[id] = checked(balance + amount);
             if (winner == point.helpTarget && point.helpers.Any(h => h.uid == 1 && h.target == winner))
+            {
                 RecordManorTask(land, ETaskConditionType.ManorCheerOthersWinTimes);
+                next.ObserveDaily(ETaskConditionType.ManorCheerOthersWinTimes);
+            }
         }
 
         var setup = Excel.manorGlobalConfig[1];

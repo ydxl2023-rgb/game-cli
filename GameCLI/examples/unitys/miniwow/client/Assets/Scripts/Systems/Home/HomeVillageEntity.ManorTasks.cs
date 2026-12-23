@@ -38,6 +38,8 @@ public sealed partial class HomeVillageEntity
         var manor = next.manor;
         manor.gathered = checked(manor.gathered + 1);
         RecordManorTask(manor, ETaskConditionType.ManorGatherResourceTimes);
+        next.ObserveDaily(ETaskConditionType.ManorGatherResourceTimes, -1);
+        next.ObserveGrowthTrial(ETaskConditionType.ManorGatherResourceTimes);
     }
 
     /// <summary>Only event conditions with no filters consume contest outcomes.</summary>

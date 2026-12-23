@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Config;
+using Newtonsoft.Json;
 
 /// <summary>One non-repeating activity measured in local calendar dates.</summary>
 public sealed class GrowthTrialSave
@@ -15,8 +16,10 @@ public sealed class GrowthTrialSave
     /// <summary>Absolute values accumulated only inside this period.</summary>
     public Dictionary<ETaskConditionType, long> counts { get; set; } = new Dictionary<ETaskConditionType, long>();
 
-    /// <summary>Equipment targets completed while their group was available.</summary>
-    public HashSet<int> equipped { get; set; } = new HashSet<int>();
+    /// <summary>State targets reached while unlocked. Preserve the original equipment ledger key.</summary>
+    [JsonProperty("equipped")]
+    public HashSet<int> reached
+    { get; set; } = new HashSet<int>();
 
     /// <summary>Exact delivered item quantities by activity task.</summary>
     public Dictionary<int, Dictionary<int, long>> tasks { get; set; } = new Dictionary<int, Dictionary<int, long>>();
@@ -43,7 +46,7 @@ public sealed class GrowthTrialSave
     {
         var setting = Excel.growthTrialSettingConfig[5];
         if (period <= 0 || lastLogin < period || lastLogin - period >= setting.DurationDays
-            || tasks == null || normal == null || extra == null || equipped == null || counts == null
+            || tasks == null || normal == null || extra == null || reached == null || counts == null
             || !counts.TryGetValue(ETaskConditionType.Login, out long visits) || visits < 1
             || visits > lastLogin - period + 1 || counts.Values.Any(value => value < 0)
             || (pendingTasks == null) != (pendingBoxes == null))

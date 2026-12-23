@@ -94,7 +94,8 @@ public sealed partial class HomeVillageSave
             bool anyBuilding = kind == ETaskConditionType.ReceiveBuildingGold
                 && source > 0 && row.configuration.Param1 == -1;
             if (row.Apply(new TaskProgressReported {
-                condition = kind, param1 = anyBuilding ? -1 : source, value = row.progress + 1
+                taskId = row.configuration.ID, condition = kind,
+                param1 = anyBuilding ? -1 : source, value = row.progress + 1
             }))
                 daily.progress[row.configuration.ID] = row.progress;
         }

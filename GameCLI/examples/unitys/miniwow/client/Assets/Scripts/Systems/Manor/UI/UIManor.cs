@@ -856,6 +856,7 @@ public sealed partial class UIManor : UIWidget<VMManor>
             list.Add(new VMManorWorker
             {
                 identity = worker.id,
+                firstInRoster = bag && list.Count == 0,
                 Portrait = "Assets/Data/Widgets/Common/Icons/" + Art(cfg.Head).name + ".png",
                 FrameArt = "Assets/Data/Widgets/Common/Icons/" + frames[cfg.Quality].name + ".png",
                 Power = worker.power.ToString(),

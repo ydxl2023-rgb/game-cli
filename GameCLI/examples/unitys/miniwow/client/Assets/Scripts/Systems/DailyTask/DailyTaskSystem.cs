@@ -205,10 +205,7 @@ public sealed class DailyTaskSystem : RuntimeSystem
             || !Excel.taskGuideConfig.ContainsKey(row.configuration.GuideID))
             return;
 
-        var condition = row.configuration.TaskConditionType;
-        if (condition != Config.ETaskConditionType.AssembleRandomBossTimes
-            && condition != Config.ETaskConditionType.HeroRecruitmentCount
-            && condition != Config.ETaskConditionType.ReceiveBuildingGold)
+        if (row.configuration.TaskConditionType == Config.ETaskConditionType.RelicDrawTimes)
             return;
 
         Close();

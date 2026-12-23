@@ -44,6 +44,8 @@ public sealed partial class HomeVillageSave
             return false;
 
         items[ticket]--;
+        ObserveDaily(ETaskConditionType.PVPTimes);
+        ObserveGrowthTrial(ETaskConditionType.PVPTimes);
         arena.revision++;
 
         return true;

@@ -168,28 +168,31 @@ public sealed partial class HomeVillageEntity
             {
                 var row = Excel.taskConfig[id];
                 var task = new TaskEntity(row);
-                saved.counts.TryGetValue(row.TaskConditionType, out long value);
-                if (row.TaskConditionType == ETaskConditionType.HeroEquipmentLevel)
+                long value = 0;
+                if (saved.reached.Contains(id))
+                    value = row.FinishValue;
+                else if (IsAnyManorGather(row) || (row.TaskConditionShape == ETaskConditionShape.EmptyCondition
+                    && row.TaskConditionType != ETaskConditionType.ManorReachLevel
+                    && row.TaskConditionType != ETaskConditionType.AnyWorkerReachLevel))
+                    saved.counts.TryGetValue(row.TaskConditionType, out value);
+                else if (seconds > 0)
                 {
-                    if (saved.equipped.Contains(id))
-                        value = row.FinishValue;
-                    else if (seconds > 0)
+                    value = TrialTargetValue(row);
+                    if (value >= row.FinishValue)
                     {
-                        var smith = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
-                        if (smith)
-                            value = smith.CountEquippedHeroes(this, row.Param1, row.Param2, row.Param3);
-
-                        if (value >= row.FinishValue)
-                        {
-                            next ??= Candidate(VillageWrite.Trial);
-                            next.growthTrial.equipped.Add(id);
-                        }
+                        next ??= Candidate(VillageWrite.Trial);
+                        next.growthTrial.reached.Add(id);
                     }
                 }
 
-                task.Apply(new TaskProgressReported {
-                    condition = row.TaskConditionType, value = value,
-                    param1 = row.Param1, param2 = row.Param2, param3 = row.Param3
+                task.Apply(new TaskProgressReported
+                {
+                    taskId = id,
+                    condition = row.TaskConditionType,
+                    value = value,
+                    param1 = row.Param1,
+                    param2 = row.Param2,
+                    param3 = row.Param3
                 });
 
                 view.values.Add(id, task.progress);
@@ -201,6 +204,33 @@ public sealed partial class HomeVillageEntity
             Commit(next);
 
         return view;
+    }
+
+    /// <summary>Reads committed state only while the corresponding trial group is open.</summary>
+    /// <param name="row">Original threshold and filters for the issued row.</param>
+    /// <returns>Matching receipt, level or equipped count.</returns>
+    private long TrialTargetValue(Config.Task row)
+    {
+        switch (row.TaskConditionType)
+        {
+            case ETaskConditionType.ClearDesignatedDungeonChapter:
+                return TowerProgressFor(row);
+            case ETaskConditionType.HaveStatueNumber:
+                return StatueProgressFor(row);
+            case ETaskConditionType.AllStatueLevelTo:
+                return Excel.statuePartConfig.Values.Where(part => part.Lv == 1)
+                    .All(part => Excel.statuePartConfig[state.StatuePartId(part.Part)].Lv >= row.Param1) ? 1 : 0;
+            case ETaskConditionType.ManorReachLevel:
+                return state.manor.level;
+            case ETaskConditionType.AnyWorkerReachLevel:
+                return state.manor.workers.Select(worker => worker.level).DefaultIfEmpty().Max();
+            case ETaskConditionType.HeroEquipmentLevel:
+                var smith = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
+
+                return smith ? smith.CountEquippedHeroes(this, row.Param1, row.Param2, row.Param3) : 0;
+            default:
+                return 0;
+        }
     }
 
     /// <summary>Rejects unsupported effects and overflow before publishing any detached balance.</summary>

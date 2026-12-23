@@ -37,41 +37,13 @@ public static class MiniwowPageGuideTargetsSetup
             MiniwowAndroidBuildSetup.RequireIdentity();
             bool preview = (bool)input["dryRun"];
             var pages = new JArray();
-            Edit("Home/UIHome", preview, pages, root =>
-            {
-                var entry = root.GetComponentsInChildren<RectTransform>(true).Single(node => node.name == "Entry402");
-                Attach(entry.gameObject, "OpenClick", "Main/MainPage/Tabs/0");
-            });
-            Edit("Hero/UIHero", preview, pages, root =>
-                Attach(root, "DeployClick", "Hero/DeployHeroPage/deployBtn"));
-            Edit("Recruit/UIRecruitCall", preview, pages, root =>
-            {
-                Attach(root, "DrawClick", "Hero/HeroCallMainPage/firstCallBtn");
-                Attach(root, "AgainClick", "Hero/HeroCallMainPage/againCallBtn");
-            });
-            Edit("Inn/UIInn", preview, pages, root =>
-                Attach(root, "UpgradeClick", "Consumable/ConsumableShopPage/panel/upgradeBtn"));
-            Edit("Hospital/UIHospital", preview, pages, root =>
-                Attach(root, "UpgradeClick", "Consumable/ConsumableShopPage/panel/upgradeBtn"));
-            Edit("Common/Micros/UIShopOffer", preview, pages, root =>
-                Attach(root, "SelectClick", "Shop/TradeMarketPage/SellItems/0/BuyBtn", root.GetComponent<UIShopOffer>()));
-            Edit("Common/Micros/UIBlacksmithEntry", preview, pages, root =>
-                Attach(root, "SelectClick", string.Empty, root.GetComponent<UIBlacksmithEntry>()));
-            Edit("Common/Micros/UIBlacksmithHero", preview, pages, root =>
-                Attach(root, "DealClick", string.Empty, root.GetComponent<UIBlacksmithHero>()));
-            Edit("Blacksmith/UIBlacksmithConfirm", preview, pages, root =>
-                Attach(root, "ConfirmClick", "Forge/ForgePage/forgeBtn", root.GetComponent<UIBlacksmithConfirm>()));
-            Edit("Blacksmith/UIBlacksmith", preview, pages, root =>
-            {
-                Attach(root, "UpgradeClick", "Forge/EquipmentShopPage/panel/upgradeBtn");
-                Attach(root, "RecommendClick", "Forge/EquipmentShopPage/recommendCom");
-                Attach(root, "DetailTrade", "Forge/ForgeFinishPage/com/dealBtn",
-                    root.GetComponent<UIBlacksmith>(), "resultGuide");
-                var row = root.GetComponentsInChildren<UIDealItem>(true).Single();
-                Attach(row.gameObject, "DealButton", string.Empty, row);
-            });
+            if (input.Value<bool>("activityTargets"))
+                ActivityTargets(preview, pages);
+            else
+                ChapterTargets(preview, pages);
 
-            var result = new JObject {
+            var result = new JObject
+            {
                 ["ok"] = true,
                 ["dryRun"] = preview,
                 ["pages"] = pages
@@ -81,7 +53,8 @@ public static class MiniwowPageGuideTargetsSetup
         }
         catch (Exception exception)
         {
-            var result = new JObject {
+            var result = new JObject
+            {
                 ["ok"] = false,
                 ["error"] = exception.ToString()
             };
@@ -89,6 +62,82 @@ public static class MiniwowPageGuideTargetsSetup
             File.WriteAllText(output, result.ToString());
             Debug.LogException(exception);
         }
+    }
+
+    /// <summary>Binds source activity paths to their actual selected controls and worker template.</summary>
+    /// <param name="preview">Discard prefab changes when true.</param>
+    /// <param name="pages">Collected native references for review.</param>
+    private static void ActivityTargets(bool preview, JArray pages)
+    {
+        Edit("ManorDungeon/UIManorDungeonStart", preview, pages, root =>
+            Attach(root, "sweepBtn", "ManorDungeon/ManorDungeonStartPage/sweepBtn"));
+        Edit("ManorDungeon/UIManorDungeonDialogs", preview, pages, root =>
+            Attach(root, "sweepBtn", "ManorDungeon/ManorDungeonSweepPage/sweepBtn"));
+        Edit("Statue/UIStatue", preview, pages, root =>
+        {
+            Attach(root, "Upgrade", "Lord/LordMainPage/StatueMainCom/ComponentTabs/3");
+            Attach(root, "Promote", "Lord/LordMainPage/StatueMainCom/StatueUpgradeCom/UpgradeBtn");
+        });
+        Edit("Hero/UIHero", preview, pages, root =>
+        {
+            // The source roster tab is already selected. Clicking it only acknowledges the finger.
+            var deploy = root.GetComponentsInChildren<Button>(true).Single(item => item.name == "DeployClick");
+            var icon = deploy.transform.parent.Find("Selected/TabIcon").GetComponent<Image>();
+            var button = icon.GetComponent<Button>();
+            if (!button)
+                button = icon.gameObject.AddComponent<Button>();
+
+            icon.raycastTarget = true;
+            button.targetGraphic = icon;
+            Attach(icon.gameObject, icon.name, "Hero/HeroMainPage/pageList/1");
+        });
+        Edit("Manor/UIManorWorker", preview, pages, root =>
+            Attach(root, "ChooseClick", string.Empty, root.GetComponent<UIManorWorker>()));
+        Edit("Manor/UIManor", preview, pages, root =>
+        {
+            Attach(root, "bagBtn", "Manor/ManorMainPage/rightFuncList/2");
+            Attach(root, "upgradeBtn", "Manor/ManorWorkerInfoPage/upgradeBtn");
+        });
+    }
+
+    /// <summary>Preserves the original chapter-only authoring request.</summary>
+    /// <param name="preview">Discard prefab changes when true.</param>
+    /// <param name="pages">Collected native references for review.</param>
+    private static void ChapterTargets(bool preview, JArray pages)
+    {
+        Edit("Home/UIHome", preview, pages, root =>
+        {
+            var entry = root.GetComponentsInChildren<RectTransform>(true).Single(node => node.name == "Entry402");
+            Attach(entry.gameObject, "OpenClick", "Main/MainPage/Tabs/0");
+        });
+        Edit("Hero/UIHero", preview, pages, root =>
+            Attach(root, "DeployClick", "Hero/DeployHeroPage/deployBtn"));
+        Edit("Recruit/UIRecruitCall", preview, pages, root =>
+        {
+            Attach(root, "DrawClick", "Hero/HeroCallMainPage/firstCallBtn");
+            Attach(root, "AgainClick", "Hero/HeroCallMainPage/againCallBtn");
+        });
+        Edit("Inn/UIInn", preview, pages, root =>
+            Attach(root, "UpgradeClick", "Consumable/ConsumableShopPage/panel/upgradeBtn"));
+        Edit("Hospital/UIHospital", preview, pages, root =>
+            Attach(root, "UpgradeClick", "Consumable/ConsumableShopPage/panel/upgradeBtn"));
+        Edit("Common/Micros/UIShopOffer", preview, pages, root =>
+            Attach(root, "SelectClick", "Shop/TradeMarketPage/SellItems/0/BuyBtn", root.GetComponent<UIShopOffer>()));
+        Edit("Common/Micros/UIBlacksmithEntry", preview, pages, root =>
+            Attach(root, "SelectClick", string.Empty, root.GetComponent<UIBlacksmithEntry>()));
+        Edit("Common/Micros/UIBlacksmithHero", preview, pages, root =>
+            Attach(root, "DealClick", string.Empty, root.GetComponent<UIBlacksmithHero>()));
+        Edit("Blacksmith/UIBlacksmithConfirm", preview, pages, root =>
+            Attach(root, "ConfirmClick", "Forge/ForgePage/forgeBtn", root.GetComponent<UIBlacksmithConfirm>()));
+        Edit("Blacksmith/UIBlacksmith", preview, pages, root =>
+        {
+            Attach(root, "UpgradeClick", "Forge/EquipmentShopPage/panel/upgradeBtn");
+            Attach(root, "RecommendClick", "Forge/EquipmentShopPage/recommendCom");
+            Attach(root, "DetailTrade", "Forge/ForgeFinishPage/com/dealBtn",
+                root.GetComponent<UIBlacksmith>(), "resultGuide");
+            var row = root.GetComponentsInChildren<UIDealItem>(true).Single();
+            Attach(row.gameObject, "DealButton", string.Empty, row);
+        });
     }
 
     /// <summary>Edits an isolated native prefab and preserves its existing asset identity.</summary>

@@ -79,6 +79,7 @@ public sealed partial class HomeVillageEntity
             }
 
             run.items = MysticRealmSave.ReplayItems(record.items);
+            next.ObserveDaily(ETaskConditionType.MysticRealmSweepTimes);
             foreach (var item in run.items)
                 Add(next, item.Key, item.Value);
 

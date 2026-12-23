@@ -3223,7 +3223,7 @@ internal static class VillageCopy
             period = source.period,
             lastLogin = source.lastLogin,
             counts = Copy(source.counts),
-            equipped = Copy(source.equipped),
+            reached = Copy(source.reached),
             tasks = Copy(source.tasks),
             normal = Copy(source.normal),
             extra = Copy(source.extra),
@@ -3248,7 +3248,7 @@ internal static class VillageCopy
         return left.period == right.period
             && left.lastLogin == right.lastLogin
             && Same(left.counts, right.counts)
-            && Same(left.equipped, right.equipped)
+            && Same(left.reached, right.reached)
             && Same(left.tasks, right.tasks)
             && Same(left.normal, right.normal)
             && Same(left.extra, right.extra)
