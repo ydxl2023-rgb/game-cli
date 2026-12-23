@@ -122,6 +122,13 @@ public sealed partial class HomeWorld
     /// <param name="configuration">Simulation-owned configuration.</param>
     private void PrepareSkills(PartyVirtualWorldConfigure configuration)
     {
+        configuration.priest = Newtonsoft.Json.JsonConvert.DeserializeObject<PriestPolicy>(
+            Config.Excel.propConstById(Config.Excel.CONST_PRIEST_AI).Value);
+
+        var rules = Config.Excel.propConstById(Config.Excel.CONST_ROGUE_INTERRUPT);
+        foreach (var row in Newtonsoft.Json.JsonConvert.DeserializeObject<int[][]>(rules.Value))
+            configuration.interrupts.Add(row[0], (row[1], row[2]));
+
         foreach (var entry in Config.Excel.skillConfig.Values)
         {
             var environment = HomeEnvironmentSkill.Read(entry.ID);

@@ -53,12 +53,21 @@ public abstract partial class PartyVirtualWorld
     /// <returns>Whether the skill started.</returns>
     private bool StartCombatSkill(IActor caster, ActorSkill skill)
     {
-        if (!caster.attackWindowOpen)
+        if (!caster.attackWindowOpen || SpellLocked(caster, skill.skillId))
             return false;
 
         var commands = GetCombatSkill(caster, skill.skillId).effects.momentarys;
         if (commands.Count == 0 || commands[0].kind != BattleEffectKind.Path)
-            return caster.TryStartSkill(skill.skillId, f64.One, out _);
+        {
+            var speed = HolySpell(skill.skillId) ? HolySpeed(caster, skill.skillId) : RogueSpeed(caster);
+            if (!caster.TryStartSkill(skill.skillId, speed, out _))
+                return false;
+
+            if (speed != f64.One && !HolySpell(skill.skillId))
+                skill.remainingCooldown /= speed;
+
+            return true;
+        }
 
         var move = commands[0];
         var origin = GetActorPosition(caster.actorId);

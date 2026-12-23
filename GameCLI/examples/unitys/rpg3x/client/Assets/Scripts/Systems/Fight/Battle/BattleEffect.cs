@@ -738,6 +738,18 @@ namespace Oathx.Battle
             return changes.Any(value => value.actor == actor && (value.status & status) != 0);
         }
 
+        /// <summary>Find an active enemy effect without allocating a copy of the actor's buff list.</summary>
+        public EffectBuff FindHostileBuff(IActor actor, int buffId)
+        {
+            foreach (var buff in buffs)
+            {
+                if (buff.actor == actor && buff.buffId == buffId && buff.caster != null && buff.caster.campId != actor.campId)
+                    return buff;
+            }
+
+            return null;
+        }
+
         /// <summary>Bind the selected skill target.</summary>
         /// <param name="caster">caster input.</param>
         /// <param name="target">target input.</param>
@@ -1321,6 +1333,21 @@ namespace Oathx.Battle
                     new BattleEffectDefinition { path = definition.skin }, BattleVisualKind.Skin);
 
             return result;
+        }
+
+        /// <summary>Present an already resolved chain without applying a second round of healing.</summary>
+        public void PresentHealingChain(IActor caster, long source, BattleEffectDefinition effect, List<IActor> chain)
+        {
+            if (chain.Count < 2)
+                return;
+
+            Visual(chain[1], caster, source, effect, BattleVisualKind.Chain, chain);
+            if (string.IsNullOrEmpty(effect.hitEffect))
+                return;
+
+            var impact = new BattleEffectDefinition { path = effect.hitEffect, duration = f64.One };
+            for (int index = 1; index < chain.Count; index++)
+                Visual(chain[index], caster, source, impact, BattleVisualKind.Effect);
         }
 
         /// <summary>Queue presentation and track its lifetime.</summary>

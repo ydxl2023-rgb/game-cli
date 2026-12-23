@@ -18,6 +18,10 @@ public abstract partial class PartyVirtualWorld
         public int mark;
         public int previous;
         public int repeated;
+        public int combo;
+        public int interruptTarget;
+        public bool reserveEnergy;
+        public bool focused;
         public f64 mana;
         public f64 paid;
         public f64 lastHeal;
@@ -67,6 +71,15 @@ public abstract partial class PartyVirtualWorld
     /// <summary>Called between worker batches, never read entity data during combat.</summary>
     public void InstallTalents(IActor owner, IReadOnlyDictionary<int, int> ranks)
     {
+        if (monsterControls.TryGetValue(owner.actorId, out var defender) && defender.isDefender)
+        {
+            foreach (var entry in defender.candidate.skills)
+            {
+                if (entry.unlockTalent != 0 && owner.TryGetSkill(entry.skill.skillId, out var learned))
+                    learned.isEnabled = ranks.TryGetValue(entry.unlockTalent, out int level) && level > 0;
+            }
+        }
+
         var state = new Training();
         foreach (var pair in ranks)
         {
@@ -243,7 +256,7 @@ public abstract partial class PartyVirtualWorld
 
     private static bool IsBarrier(int id)
     {
-        return id == 24011 || id == 20211 || id == 21009 || id == 21205 || id == 21214 || id == 22007 || id == 22014 || id == 22110;
+        return id == 27004 || id == 24011 || id == 20211 || id == 21009 || id == 21205 || id == 21214 || id == 22007 || id == 22014 || id == 22110;
     }
 
     private void Barrier(IActor caster, IActor unit, int id, int seconds, f64 amount)
@@ -308,6 +321,10 @@ public abstract partial class PartyVirtualWorld
 
             EndTalent(buff);
             i--;
+            if (buff.buffId == 27004 && training.TryGetValue(buff.casterActorId, out var healer)
+                && healer[27016] > 0 && TryFindActor(buff.casterActorId, out var owner))
+                Give(owner, owner, 27016, 5);
+
             if (buff.buffId == 22007 && training.TryGetValue(buff.casterActorId, out var state)
                 && TryFindActor(buff.casterActorId, out var priest))
             {
@@ -386,6 +403,9 @@ public abstract partial class PartyVirtualWorld
             }
         }
 
+        if (!heal && skill / 1000 != 14 && skill / 1000 != 15 && Aura(target, 27013) is TalentBuff inspiration)
+            hit.reduction += f64.FloorToInt(inspiration.amount);
+
         if (heal && Aura(target, 23010) is TalentBuff wound)
             hit.reduction += f64.FloorToInt(wound.amount);
 
@@ -421,7 +441,10 @@ public abstract partial class PartyVirtualWorld
         {
             hit.critical += t[20101] + t[23006];
             hit.criticalPower += t[20104] * 8;
-            hit.accuracy += t[23106];
+            hit.accuracy += t[23106] + t[26002];
+            hit.critical += t[26009];
+            if (skill == sinisterStrike || skill == eviscerate)
+                hit.criticalPower += t[26013] * 6;
             if (Below(source, 50))
                 hit.bonus += t[20113] * 4;
             if (Below(target, 25))
@@ -532,7 +555,16 @@ public abstract partial class PartyVirtualWorld
             case 12005:
                 hit.bonus += t[24206] * 4;
                 break;
+            case sinisterStrike:
+                hit.bonus += t[26001] * 10;
+                break;
+            case eviscerate:
+                hit.bonus += t.combo * (30 + t[26005] * 5) - 100;
+                break;
             case 13001:
+                // Half of the alternating basic strikes come from the off hand.
+                if (t[26003] > 0 && t.Count(26003, 2) == 2)
+                    hit.bonus += 10 * t[26003];
                 hit.bonus += t[23101] * 4;
                 break;
             case 13002:
@@ -612,6 +644,9 @@ public abstract partial class PartyVirtualWorld
         var rate = Stat(owner, UnitProperty.MpRecover);
         if (training.TryGetValue(owner.actorId, out var t) && Stat(owner, UnitProperty.Mp) < max * f64.Ratio(35, 100))
             rate *= f64.Ratio(100 + 12 * t[21013], 100);
+
+        if (t != null && t[27006] > 0 && InCombat(owner))
+            rate += max * f64.Ratio(t[27006], 1250);
 
         if (rate > f64.Zero)
             RestoreMana(owner, rate * time);
@@ -735,7 +770,12 @@ public abstract partial class PartyVirtualWorld
             UpdateGuard(guard);
 
         foreach (int id in defenders.Values)
-            UpdatePower(FindActor(id), step);
+        {
+            var unit = FindActor(id);
+            UpdatePower(unit, step);
+            if (training.TryGetValue(id, out var state) && PowerOf(unit) == BattlePower.Energy)
+                UpdateRogue(unit, state);
+        }
 
         if (currentTick % 6 == 0)
         {
@@ -770,6 +810,9 @@ public abstract partial class PartyVirtualWorld
 
             buff.remainingDuration -= step;
             buff.pulse -= step;
+            if (buff.buffId == 27002 || buff.buffId == 27019 || buff.buffId == 27020)
+                HolyPulse(caster, unit, buff);
+
             if (buff.pulse <= f64.Zero && (buff.buffId == 20002 || buff.buffId == 21107
                 || buff.buffId == 22207 || buff.buffId == 22107 || buff.buffId == 23004 || buff.buffId == 23007))
             {
@@ -954,10 +997,10 @@ public abstract partial class PartyVirtualWorld
         {
             int id = buff.buffId;
             if (id != 21207 && id != 21202 && id != 24207 && id != 24201 && id != 22206 && id != 21210
-                && id != 21215 && id != 21211 && id != 24210 && id != 20103 && id != 24205)
+                && id != 21215 && id != 21211 && id != 24210 && id != 20103 && id != 24205 && id != 26012)
                 continue;
 
-            int factor = (id == 20103 || id == 24205 ? 1 : -1) * f64.FloorToInt(buff.amount);
+            int factor = (id == 20103 || id == 24205 || id == 26012 ? 1 : -1) * f64.FloorToInt(buff.amount);
             if (!nextSpeeds.TryGetValue(buff.ownerActorId, out int old) || factor < old)
                 nextSpeeds[buff.ownerActorId] = factor;
         }
@@ -1382,78 +1425,6 @@ public abstract partial class PartyVirtualWorld
             Atonement(source, -hit.hpChange, 25 + 5 * t[22212], t[22215] > 0);
     }
 
-    private void RogueHit(IActor source, IActor target, int skill, long execution, Training t, BattleDamageResult hit)
-    {
-        t.repeated = t.previous == target.actorId ? t.repeated + 1 : 1;
-        t.previous = target.actorId;
-        if (t.repeated >= 3)
-            Modify(source, source, 23113, 5, UnitProperty.Attack, t[23113] * 3, true);
-
-        if (monsterTargets.TryGetValue(target.actorId, out var enemy) && enemy != source)
-            Modify(source, target, 23213, 3, UnitProperty.IncreaseDmg, -2 * t[23213]);
-
-        if (skill == 13004)
-        {
-            if (t[23004] > 0)
-                Give(source, target, 23004, 6, -Percent(source, 3 * t[23004]));
-            if (t[23010] > 0)
-                Give(source, target, 23010, 5, f64.FromInt(15 * t[23010]));
-        }
-
-        if (skill == 13006 && t[23110] > 0)
-            Give(source, target, 23110, 4);
-
-        if (skill == 13001)
-        {
-            if (t[23007] > 0)
-                Give(source, target, 23007, 5, -Percent(source, 5 + t[23008]), 3);
-
-            if (t[23107] > 0 && t.First(23107, execution))
-                Give(source, source, 23107, 6, default, 3);
-
-            if (t[23108] > 0 && (hit.flags & BattleDamageFlags.Critical) != 0 && t.First(23108, execution)
-                && damageRandom.Next(1, 100) <= 30 * t[23108])
-                Give(source, source, 23107, 6, default, 3);
-        }
-
-        if (skill != 13002)
-            return;
-
-        if (Aura(source, 23215) is TalentBuff ambush)
-            EndTalent(ambush);
-        if (Aura(target, 23110, source) is TalentBuff opening)
-            EndTalent(opening);
-
-        var poison = Aura(target, 23007, source);
-        if (poison != null && t[23011] > 0)
-        {
-            EndTalent(poison);
-            int damage = poison.stackCount * (30 + t[23012] * 6);
-            if (poison.stackCount == 3 && t[23015] > 0)
-            {
-                Give(source, target, 23007, 5, poison.amount, 3);
-                if (Below(target, 30) && Ready(t, 23015, 6))
-                    damage += 120;
-            }
-
-            Pulse(source, target, -Percent(source, damage));
-        }
-
-        var combo = Aura(source, 23107);
-        if (combo == null)
-            return;
-
-        EndTalent(combo);
-        if (combo.stackCount == 3)
-        {
-            if (Ready(t, 23111, 10))
-                Give(source, source, 23111, 5);
-
-            if (t[23114] > 0 && damageRandom.Next(1, 100) <= t[23114] * 50 && Ready(t, 23114, 6))
-                Give(source, source, 23107, 6, default, 3);
-        }
-    }
-
     private void HunterHit(IActor source, IActor target, int skill, long execution, Training t, BattleDamageResult hit)
     {
         if (skill == 12001)
@@ -1566,11 +1537,16 @@ public abstract partial class PartyVirtualWorld
             return f64.Zero;
 
         int id = definition.skill.skillId;
+        if (FocusReady(owner, id))
+            return f64.Zero;
+
         int saving = definition.skillType == 2 ? t[22002] * 4 : t[21004] * 4;
         if (id == 14001 || id == 14006 || id == 14007)
             saving += t[21106] * 3;
         if (id == 14003)
             saving += t[21203] * 10;
+        if (id == healingChain || id == healingPrayer)
+            saving += t[27018] * 4;
         if (id == 15003)
             saving += t[22103] * 8;
         if (id / 1000 == 12)
@@ -1590,7 +1566,7 @@ public abstract partial class PartyVirtualWorld
         int id = execution.skillId;
         var definition = GetCombatSkill(owner, id);
         if (definition.cost > f64.Zero)
-            ChangePower(owner, definition.pool, -definition.cost);
+            ChangePower(owner, definition.pool, -PowerCost(owner, definition));
 
         if (!training.TryGetValue(owner.actorId, out var t))
         {
@@ -1629,6 +1605,16 @@ public abstract partial class PartyVirtualWorld
             return;
 
         var price = ManaCost(owner, definition);
+        if (HolySpell(id))
+        {
+            t.focused = FocusReady(owner, id);
+            if (t.focused && owner.TryGetSkill(innerFocus, out var focus) && focus is ActorSkill reaction)
+                reaction.remainingCooldown = reaction.cooldown;
+
+            if (id == quickHeal && Aura(owner, 27016) is TalentBuff haste)
+                EndTalent(haste);
+        }
+
         t.paid = f64.Zero;
         if (id == 15002 && Aura(owner, 22210) is TalentBuff twilight)
             EndTalent(twilight);

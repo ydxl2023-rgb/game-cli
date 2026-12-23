@@ -236,10 +236,10 @@ public sealed partial class DataBaseService : IDisposable
             session.Execute("DELETE FROM world_events WHERE world_id=?", checkpoint.worldId);
             session.Execute("DELETE FROM world_monsters WHERE world_id=?", checkpoint.worldId);
             session.Execute("INSERT OR REPLACE INTO world_clock"
-                + "(world_id,elapsed_raw,spawn_random_state,damage_random_state,lumber_work_raw,kill_count,defense_task)"
-                + " VALUES(?,?,?,?,?,?,?)",
+                + "(world_id,elapsed_raw,spawn_random_state,damage_random_state,lumber_work_raw,kill_count,defense_task,next_siege_minute)"
+                + " VALUES(?,?,?,?,?,?,?,?)",
                 checkpoint.worldId, checkpoint.elapsedRaw, (long)checkpoint.spawnRandomState,
-                (long)checkpoint.damageRandomState, checkpoint.lumberWorkRaw, checkpoint.killCount, checkpoint.defenseTaskId);
+                (long)checkpoint.damageRandomState, checkpoint.lumberWorkRaw, checkpoint.killCount, checkpoint.defenseTaskId, checkpoint.nextSiegeMinute);
             foreach (var value in checkpoint.events)
                 session.Execute("INSERT INTO world_events VALUES(?,?,?,?)", checkpoint.worldId,
                     value.eventId, value.lastMinute, value.completed);
@@ -251,9 +251,9 @@ public sealed partial class DataBaseService : IDisposable
                     checkpoint.worldId, value.buildingId, value.hpRaw);
 
             foreach (var value in checkpoint.monsters)
-                session.Execute("INSERT INTO world_monsters VALUES(?,?,?,?,?,?,?,?,?,?,?)", checkpoint.worldId,
+                session.Execute("INSERT INTO world_monsters VALUES(?,?,?,?,?,?,?,?,?,?,?,?)", checkpoint.worldId,
                     value.actorId, value.characterId, value.campId, value.xRaw, value.yRaw, value.zRaw, value.hpRaw,
-                    value.hasEnteredVillage, value.defenseMember, value.targetBuildingId);
+                    value.hasEnteredVillage, value.defenseMember, value.targetBuildingId, value.nightRaider);
 
             return new SaveWorldResponse
             {
@@ -355,7 +355,7 @@ public sealed partial class DataBaseService : IDisposable
                 return null;
 
             var character = Config.Excel.characterConfig[Int(rows[0], "config")];
-            if (character.ID == Config.Excel.CHAR_WARRIOR || !character.SkillList.Contains(skillId)
+            if (TalentRules.SingleTree(character.ID) || !character.SkillList.Contains(skillId)
                 || !Config.Excel.skillConfig.TryGetValue(skillId, out var skill)
                 || !Config.Excel.skillAttrConfig.ContainsKey(skill.Attr * 100 + 1))
                 return null;
@@ -1074,6 +1074,7 @@ public sealed partial class DataBaseService : IDisposable
             lumberWorkRaw = row.GetInt64("lumber_work_raw"),
             killCount = row.GetInt64("kill_count"),
             defenseTaskId = Int(row, "defense_task"),
+            nextSiegeMinute = row.GetInt64("next_siege_minute"),
             damageRandomState = checked((uint)row.GetInt64("damage_random_state")),
             spawnRandomState = checked((uint)row.GetInt64("spawn_random_state"))
         };
@@ -1133,6 +1134,7 @@ public sealed partial class DataBaseService : IDisposable
                 zRaw = value.GetInt64("z_raw"),
                 hpRaw = value.GetInt64("hp_raw"),
                 targetBuildingId = Int(value, "target_building_id"),
+                nightRaider = value.GetInt64("night_raider") != 0,
                 defenseMember = value.GetInt64("defense_member") != 0,
                 hasEnteredVillage = value.GetInt64("entered_village") != 0
             });
@@ -1285,10 +1287,10 @@ public sealed partial class DataBaseService : IDisposable
             const int mealSchemaVersion = 32;
             const int professionSchemaVersion = 33;
             const int taskRunSchemaVersion = 34;
-            const int guardSchemaVersion = 35;
+            const int schemaVersion = 38;
 
-            if (database.schemaVersion > guardSchemaVersion)
-                throw new InvalidOperationException($"Local save version {database.schemaVersion} exceeds supported version {guardSchemaVersion}.");
+            if (database.schemaVersion > schemaVersion)
+                throw new InvalidOperationException($"Local save version {database.schemaVersion} exceeds supported version {schemaVersion}.");
 
             database.Migrate(1, CreateSchema);
             database.Migrate(2, CreateAccountSchema);
@@ -1384,7 +1386,14 @@ public sealed partial class DataBaseService : IDisposable
                 session.Execute("CREATE TRIGGER reset_task_run AFTER INSERT ON master_tasks BEGIN "
                     + "DELETE FROM task_run WHERE task_id=NEW.task_id; END");
             });
-            database.Migrate(guardSchemaVersion, UpgradeGuard);
+            database.Migrate(35, session => UpgradeTree(session, Config.Excel.CHAR_WARRIOR, "hero_ranks_v34"));
+            database.Migrate(36, session => UpgradeTree(session, Config.Excel.CHAR_ROBBERS, "hero_ranks_v35"));
+            database.Migrate(37, session => UpgradeTree(session, Config.Excel.CHAR_PASTOR, "hero_ranks_v36"));
+            database.Migrate(schemaVersion, session =>
+            {
+                session.Execute("ALTER TABLE world_clock ADD COLUMN next_siege_minute INTEGER NOT NULL DEFAULT 0");
+                session.Execute("ALTER TABLE world_monsters ADD COLUMN night_raider INTEGER NOT NULL DEFAULT 0");
+            });
         }
         catch
         {

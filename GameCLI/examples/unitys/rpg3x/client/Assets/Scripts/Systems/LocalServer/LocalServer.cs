@@ -396,6 +396,8 @@ public sealed partial class LocalServer : IDisposable
         foreach (var talent in slots)
             hero.talents.Add(talent, 0);
 
+        TalentRules.LearnStarter(hero);
+
         return hero;
     }
 

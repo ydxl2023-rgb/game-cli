@@ -70,6 +70,18 @@ public sealed class CampfireRules
         public float seedReach;
     }
 
+    /// <summary>Optional recurring siege, independent of the foreground tutorial.</summary>
+    public sealed class Siege
+    {
+        public int raidGroupId;
+        public int intervalMinutes;
+        public int maxAlive;
+        public int raidHealthPercent = 100;
+        public int raidAttackPercent = 100;
+    }
+
+    public Siege nightSiege;
+
     /// <summary>Reusable tree interaction.</summary>
     public Logging logging;
 
@@ -187,6 +199,12 @@ public sealed class CampfireRules
         result.night = time.nightStartHour * 60;
         if (result.raidGroupId != 0 && !Config.Excel.worldSpawnConfig.ContainsKey(result.raidGroupId))
             throw new InvalidOperationException("Unknown campfire invasion group.");
+
+        var siege = result.nightSiege;
+        if (siege != null && (!Config.Excel.worldSpawnConfig.TryGetValue(siege.raidGroupId, out var group)
+            || siege.intervalMinutes <= 0 || siege.maxAlive < group.Count
+            || siege.raidHealthPercent <= 0 || siege.raidAttackPercent <= 0))
+            throw new InvalidOperationException("Invalid night siege configuration.");
 
         if (result.points.Length > 30 || result.slots > result.points.Length
             || result.repairWood <= 0 || result.slots * result.amount < result.repairWood

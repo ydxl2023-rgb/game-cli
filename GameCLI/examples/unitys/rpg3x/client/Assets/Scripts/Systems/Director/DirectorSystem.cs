@@ -4,6 +4,17 @@ using System.Linq;
 /// <summary>Resolve the same foreground objective on the server and in the task bar.</summary>
 public static class DirectorSystem
 {
+    /// <summary>Night pressure does not require a claimed ignition task or an empty quest slot.</summary>
+    public static bool NightSiegeDue(CampfireRules rules, CampfireData fire, long minute, bool standing,
+        long nextWave, int living, int count)
+    {
+        long hourMinute = minute % 1440;
+        bool night = hourMinute >= rules.night || hourMinute < rules.dawn;
+
+        return night && minute >= nextWave && living + count <= rules.nightSiege.maxAlive
+            && (!standing || !rules.Burning(fire, minute));
+    }
+
     /// <summary>Attendance is shared by scene visibility and task dispatch.</summary>
     public static bool WorksAtNight(Config.Facility facility)
     {

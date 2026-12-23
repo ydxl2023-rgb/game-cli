@@ -126,6 +126,10 @@ namespace Config
         public const int CONST_HOME_FARM = 90016;
         public const int CONST_GUARD_PLAN = 90017;
         public const int CONST_GUARD_GUIDE = 90018;
+        public const int CONST_ROGUE_PLAN = 90019;
+        public const int CONST_ROGUE_INTERRUPT = 90020;
+        public const int CONST_PRIEST_PLAN = 90021;
+        public const int CONST_PRIEST_AI = 90022;
         /// <summary>
         /// config ConstConfig table
         /// </summary>

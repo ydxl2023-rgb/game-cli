@@ -147,6 +147,9 @@ public sealed class WorldSkillConfigure
         return definition;
     }
 
+    /// <summary>Talent unlocking this defender action, or zero for a base skill.</summary>
+    public int unlockTalent { get; set; }
+
     /// <summary>Template copied for each actor.</summary>
     public ActorSkill skill
     { get; set; }

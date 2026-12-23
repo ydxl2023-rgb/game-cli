@@ -46,7 +46,7 @@ public abstract partial class PartyVirtualWorld
 
     /// <summary>Spawn a village invasion or a defense wave.</summary>
     private void SpawnWave(WorldSpawnConfigure group, WorldSpawnRandom random,
-        List<F64Vector3D> points, bool defense)
+        List<F64Vector3D> points, bool defense, bool nightRaid = false)
     {
         var selected = random.Select(group.candidates.Select(value => value.characterId).ToArray(), group.count);
         for (int index = 0; index < group.count; index++)
@@ -60,6 +60,8 @@ public abstract partial class PartyVirtualWorld
 
             if (defense)
                 RegisterDefense(monster);
+            else if (nightRaid)
+                RegisterNightRaider(monster);
 
             InstallMonsterAI(monster, characterId);
             monsters.Add(monster.actorId, characterId);

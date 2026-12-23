@@ -1289,6 +1289,9 @@ public sealed class HomeWorldCheckpoint
     /// <summary>Task whose wave has already entered this world.</summary>
     public int defenseTaskId { get; set; }
 
+    /// <summary>Absolute minute of the next eligible night wave.</summary>
+    public long nextSiegeMinute { get; set; }
+
     /// <summary>Persistent identities of fallen Home party members, excluding expedition casualties.</summary>
     public List<int> fallenHeroes { get; set; } = new List<int>();
 
@@ -1360,6 +1363,8 @@ public sealed class WorldMonsterCheckpoint
 {
     /// <summary>Assigned siege objective retained independently of short-lived threat.</summary>
     public int targetBuildingId { get; set; }
+
+    public bool nightRaider { get; set; }
 
     /// <summary>Whether this actor belongs to the active defense wave.</summary>
     public bool defenseMember { get; set; }

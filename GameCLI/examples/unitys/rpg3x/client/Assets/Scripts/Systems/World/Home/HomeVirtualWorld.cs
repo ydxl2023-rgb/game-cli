@@ -81,13 +81,18 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
         if (rule.target > 0)
             siegeOrders[monster.actorId] = rule.target;
 
-        var health = monster.GetPropertyValue((int)UnitProperty.MaxHp) * f64.Ratio(rule.health, 100);
-        var attack = monster.GetPropertyValue((int)UnitProperty.Attack) * f64.Ratio(rule.attack, 100);
+        ScaleInvader(monster, rule.health, rule.attack);
+        if (rule.size != 100)
+            defenseScale.Add(monster.actorId, rule.size);
+    }
+
+    private static void ScaleInvader(IActor monster, int healthPercent, int attackPercent)
+    {
+        var health = monster.GetPropertyValue((int)UnitProperty.MaxHp) * f64.Ratio(healthPercent, 100);
+        var attack = monster.GetPropertyValue((int)UnitProperty.Attack) * f64.Ratio(attackPercent, 100);
         monster.SetPropertyBaseValue((int)UnitProperty.MaxHp, health);
         monster.SetPropertyBaseValue((int)UnitProperty.Hp, health);
         monster.SetPropertyBaseValue((int)UnitProperty.Attack, attack);
-        if (rule.size != 100)
-            defenseScale.Add(monster.actorId, rule.size);
     }
 
     /// <summary>Persistent identity prevents spawning another wave on resume.</summary>
@@ -263,6 +268,8 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
         if (state != VirtualWorldState.Running)
             return;
 
+        UpdateNightSiege();
+
         foreach (var entry in corpseExpiry.Where(value => value.Value <= currentTick).ToArray())
             DestroyActor(entry.Key);
     }
@@ -276,6 +283,7 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
         siegeOrders.Clear();
         killCount = setting.checkpoint?.killCount ?? 0;
         defenseMembers.Clear();
+        InstallNightSiege(setting);
         recruitedActors.Clear();
         pendingCasualty = 0;
         defenseTaskId = setting.checkpoint?.defenseTaskId ?? 0;
@@ -371,6 +379,7 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
         ClearTalents(removed.actorId);
         effects?.RemoveActor(removed);
         defenseMembers.Remove(removed.actorId);
+        nightRaiders.Remove(removed.actorId);
         defenseScale.Remove(removed.actorId);
         siegeOrders.Remove(removed.actorId);
         monsters.Remove(removed.actorId);
@@ -640,6 +649,7 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
             lumberWorkRaw = lumberWorkRaw,
             workerCuts = lumberjack?.grove?.Capture(),
             defenseTaskId = defenseTaskId,
+            nextSiegeMinute = nextSiegeMinute,
             killCount = killCount,
             kills = pendingKills.ToList(),
             fallenHeroes = defenders.Where(pair => deadActors.Contains(pair.Value)).Select(pair => pair.Key).OrderBy(id => id).ToList(),
@@ -689,6 +699,7 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
             {
                 actorId = pair.Key,
                 defenseMember = defenseMembers.Contains(pair.Key),
+                nightRaider = nightRaiders.Contains(pair.Key),
                 targetBuildingId = siegeOrders.TryGetValue(pair.Key, out int targetId) ? targetId : 0,
                 characterId = pair.Value,
                 campId = monster.campId,
@@ -1085,6 +1096,8 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
                 // A configured defense target takes precedence over the original spawn order.
                 if (saved.defenseMember)
                     RegisterDefense(monster);
+                else if (saved.nightRaider && nightGroup != null)
+                    RegisterNightRaider(monster);
 
                 monster.SetPropertyBaseValue((int)UnitProperty.Hp,
                     f64.Min(f64.FromRaw(saved.hpRaw), monster.GetPropertyValue((int)UnitProperty.MaxHp)));
@@ -1188,6 +1201,13 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
         var execution = caster.currentSkillExecution;
         var definition = GetCombatSkill(caster, execution.skillId);
         var target = GetSkillTarget(caster);
+        if (HolySpell(execution.skillId))
+        {
+            CastHoly(caster, target, definition, executionId);
+
+            return;
+        }
+
         BattleEffect.Execute(effects, target, caster, effectSources[(caster.actorId, executionId)],
             execution.skillId, definition.effects.frameEffects);
         ApplyDirectHit(caster, definition, executionId, entry);
@@ -1233,6 +1253,7 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
 
         if (monsters.TryGetValue(value.actorId, out int monsterId))
         {
+            nightRaiders.Remove(value.actorId);
             RecordKill(monsterId);
             ResolveLastStand(value.actorId);
         }
