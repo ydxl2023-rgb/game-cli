@@ -1,0 +1,79 @@
+{
+  "before": {
+    "path": "C:\\MWP123a\\m4",
+    "checkpoint": "7ca1b0071c681e95d7a79cfb157aabdeecdb8f8a103ca5706cc3f7e4698cdf55",
+    "steps": "79b9784a19d10d34ad956da06898887d40cd5016a10810e97c4e03edd2341335",
+    "verified": "3f91f5f1f2ec9038d50266e1400b7a8fdd6787a21c42c4dec4f0234027926510",
+    "chapter": 113,
+    "total": 748,
+    "cases": 1576,
+    "multi": 0,
+    "iterations": 10000,
+    "bench": {
+      "-1/47": {
+        "scanned": 7480000,
+        "matched": 0,
+        "bytes": 61280000,
+        "nsPerQuery": 15765.34
+      },
+      "0/47": {
+        "scanned": 7480000,
+        "matched": 0,
+        "bytes": 61280000,
+        "nsPerQuery": 15074.61
+      }
+    },
+    "taskEvents": [
+      [
+        2022,
+        16,
+        1512456,
+        0
+      ]
+    ],
+    "scanned": 1178848
+  },
+  "after": {
+    "path": "C:\\MWP123a\\m5",
+    "checkpoint": "7ca1b0071c681e95d7a79cfb157aabdeecdb8f8a103ca5706cc3f7e4698cdf55",
+    "steps": "79b9784a19d10d34ad956da06898887d40cd5016a10810e97c4e03edd2341335",
+    "verified": "3f91f5f1f2ec9038d50266e1400b7a8fdd6787a21c42c4dec4f0234027926510",
+    "chapter": 113,
+    "total": 748,
+    "cases": 1576,
+    "multi": 0,
+    "iterations": 10000,
+    "bench": {
+      "-1/47": {
+        "scanned": 0,
+        "matched": 0,
+        "bytes": 0,
+        "nsPerQuery": 6.5
+      },
+      "0/47": {
+        "scanned": 0,
+        "matched": 0,
+        "bytes": 0,
+        "nsPerQuery": 6.41
+      }
+    },
+    "taskEvents": [
+      [
+        2022,
+        16,
+        0,
+        0
+      ]
+    ],
+    "scanned": 0
+  },
+  "equal": {
+    "checkpoint": true,
+    "steps": true,
+    "chapter": true,
+    "total": true,
+    "cases": true,
+    "orderedCandidates": true,
+    "benchInputs": true
+  }
+}

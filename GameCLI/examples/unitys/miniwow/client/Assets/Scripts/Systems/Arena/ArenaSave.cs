@@ -225,7 +225,7 @@ public sealed class ArenaSave
     /// <param name="team">Validated ordered attacker identities.</param>
 
     /// <param name="tasks">Currently issued tasks at the instant of participation.</param>
-    internal void Settle(ArenaRecord result, int[] team, IEnumerable<TaskEntity> tasks)
+    internal void Settle(ArenaRecord result, int[] team, ReadOnlySpan<TaskEntity> tasks)
     {
         var rule = Excel.arenaSettingConfig[1];
         result.pointsBefore = points;

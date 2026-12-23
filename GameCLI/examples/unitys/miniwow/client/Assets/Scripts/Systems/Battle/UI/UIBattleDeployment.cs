@@ -201,7 +201,7 @@ public sealed class UIBattleDeployment : UIWidget<VMBattleDeployment>
         return true;
     }
 
-    /// <summary>Projects actual owned cards while retaining the page's single subscribed list.</summary>
+    /// <summary>Publishes complete card sets and refreshes selection in place for an unchanged roster.</summary>
     /// <param name="deployed">Current deployed identities.</param>
     private void RefreshHeroes(int[] deployed)
     {
@@ -219,14 +219,14 @@ public sealed class UIBattleDeployment : UIWidget<VMBattleDeployment>
                 || current.Level != village.heroes.Find(id).level.ToString();
         }
 
-        if (rebuild)
-            vm.Heroes.Clear();
+        // Each Add to a bound Fancy grid refreshes and rebinds every visible card.
+        var rows = rebuild ? new VList<VMBattleDeploymentHero>(ids.Length) : vm.Heroes;
 
         for (int index = 0; index < ids.Length; index++)
         {
             int id = ids[index];
             var owned = village.heroes.Find(id);
-            var row = rebuild ? new VMBattleDeploymentHero { heroId = id } : vm.Heroes[index];
+            var row = rebuild ? new VMBattleDeploymentHero { heroId = id } : rows[index];
             if (rebuild)
             {
                 int appearance = Appearance(id);
@@ -246,10 +246,12 @@ public sealed class UIBattleDeployment : UIWidget<VMBattleDeployment>
             row.ThirdStar = stars >= 3;
             row.Selected = deployed.Contains(id);
 
-            // Add can bind immediately. Seed every replay value before the first cell subscribes.
             if (rebuild)
-                vm.Heroes.Add(row);
+                rows.Add(row);
         }
+
+        if (rebuild)
+            vm.Heroes = rows;
     }
 
     /// <summary>Checks exact supported identity mappings without a same-name fallback image.</summary>

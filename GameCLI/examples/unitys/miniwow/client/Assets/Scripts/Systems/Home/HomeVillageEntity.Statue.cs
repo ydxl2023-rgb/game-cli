@@ -43,7 +43,22 @@ public sealed partial class HomeVillageSave
         if (statueParts.TryGetValue(part, out int id))
             return id;
 
-        return Excel.statuePartConfig.Values.Single(row => row.Part == part && row.Lv == 1).ID;
+        StatuePart initial = null;
+        foreach (var row in Excel.statuePartConfig.Values)
+        {
+            if (row.Part != part || row.Lv != 1)
+                continue;
+
+            if (initial != null)
+                throw new InvalidOperationException("Sequence contains more than one matching element");
+
+            initial = row;
+        }
+
+        if (initial == null)
+            throw new InvalidOperationException("Sequence contains no matching element");
+
+        return initial.ID;
     }
 
     /// <summary>Completes missing rolls before projecting attributes.</summary>

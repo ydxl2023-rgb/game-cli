@@ -1,0 +1,91 @@
+{
+  "before": {
+    "path": "C:\\MWP123a\\m141",
+    "checkpoint": "8a5b5fcfb9dd668294d3483a6507c37e96e42ad8072e15c72f736352b6b9d859",
+    "steps": "17dd87bf4d3e8d4c95e670e3d1a5c523340ca1ba961555775dfe3c712c73822c",
+    "verified": "95bbfd95b5b56e4ce6dcd67676bbe8d4c9d162163f38b670abb4d5519fef6767",
+    "chapter": 41,
+    "total": 336,
+    "cases": 752,
+    "multi": 1,
+    "iterations": 10000,
+    "bench": {
+      "-1/4": {
+        "scanned": 3360000,
+        "matched": 0,
+        "bytes": 28320000,
+        "nsPerQuery": 7570.58
+      },
+      "0/4": {
+        "scanned": 3360000,
+        "matched": 20000,
+        "bytes": 28320000,
+        "nsPerQuery": 6772.13
+      },
+      "63830/4": {
+        "scanned": 3360000,
+        "matched": 10000,
+        "bytes": 28320000,
+        "nsPerQuery": 7358.37
+      }
+    },
+    "taskEvents": [
+      [
+        1587,
+        17,
+        533232,
+        0
+      ]
+    ],
+    "scanned": 252672
+  },
+  "after": {
+    "path": "C:\\MWP123a\\m541",
+    "checkpoint": "8a5b5fcfb9dd668294d3483a6507c37e96e42ad8072e15c72f736352b6b9d859",
+    "steps": "17dd87bf4d3e8d4c95e670e3d1a5c523340ca1ba961555775dfe3c712c73822c",
+    "verified": "95bbfd95b5b56e4ce6dcd67676bbe8d4c9d162163f38b670abb4d5519fef6767",
+    "chapter": 41,
+    "total": 336,
+    "cases": 752,
+    "multi": 1,
+    "iterations": 10000,
+    "bench": {
+      "-1/4": {
+        "scanned": 0,
+        "matched": 0,
+        "bytes": 0,
+        "nsPerQuery": 20.16
+      },
+      "0/4": {
+        "scanned": 20000,
+        "matched": 20000,
+        "bytes": 0,
+        "nsPerQuery": 20.77
+      },
+      "63830/4": {
+        "scanned": 10000,
+        "matched": 10000,
+        "bytes": 0,
+        "nsPerQuery": 26.87
+      }
+    },
+    "taskEvents": [
+      [
+        1587,
+        17,
+        844,
+        0
+      ]
+    ],
+    "scanned": 10
+  },
+  "equal": {
+    "checkpoint": true,
+    "steps": true,
+    "chapter": true,
+    "total": true,
+    "cases": true,
+    "orderedCandidates": true,
+    "benchInputs": true
+  }
+}

@@ -93,8 +93,11 @@ public sealed class HomeTaxRuntime
 
         AdvanceFlights(elapsed);
         var forge = Oathx.Entity.XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
-        var purchases = forge.CapturePurchases();
         var pending = home.village.CapturePendingTaxes();
+        if (pending.Length == 0 && routes.Count == 0)
+            return;
+
+        var purchases = forge.CapturePurchases();
         var active = new HashSet<int>();
         foreach (var entry in pending)
         {
@@ -135,7 +138,16 @@ public sealed class HomeTaxRuntime
             if (!actor)
                 continue;
 
-            var purchase = purchases.FirstOrDefault(order => order.heroId == entry.heroId && !order.committed);
+            BlacksmithPurchase purchase = null;
+            foreach (var order in purchases)
+            {
+                if (order.heroId != entry.heroId || order.committed)
+                    continue;
+
+                purchase = order;
+                break;
+            }
+
             if (!routes.TryGetValue(entry.heroId, out var route) || route.receiptId != entry.receiptId
                 || purchase != null && route.purchaseId != purchase.purchaseId)
             {

@@ -11,8 +11,10 @@ public sealed partial class ExploreEntity
     /// <param name="paused">Whether a live battle currently owns the heroes.</param>
     /// <param name="now">Current UTC time.</param>
     /// <param name="busyHeroes">Heroes reserved by an original counter action, including its final wait.</param>
+    /// <param name="owner">Village supplying the shared tax domain, or null for detached rule calls.</param>
     /// <returns>Whether a detached transaction should be evaluated.</returns>
-    public bool NeedsDispatchUpdate(HomeVillageSave saved, bool paused, long now, int[] busyHeroes = null)
+    public bool NeedsDispatchUpdate(HomeVillageSave saved, bool paused, long now, int[] busyHeroes = null,
+        HomeVillageEntity owner = null)
     {
         var setting = Config.Excel.exploreDispatchSettingConfig[1];
         if (!saved.receipts.Contains(setting.RequiredTaskID))
@@ -39,7 +41,8 @@ public sealed partial class ExploreEntity
 
         foreach (var definition in Config.Excel.exploreDispatchHeroConfig.Values)
         {
-            if (busyHeroes != null && busyHeroes.Contains(definition.ID) || !Eligible(saved, definition.ID))
+            if (busyHeroes != null && busyHeroes.Contains(definition.ID)
+                || !Eligible(saved, definition.ID, owner))
                 continue;
 
             if (dispatches == null || !dispatches.TryGetValue(definition.ID, out var hero))
@@ -62,8 +65,10 @@ public sealed partial class ExploreEntity
     /// <param name="paused">Whether a live battle owns the heroes.</param>
     /// <param name="now">Current UTC time.</param>
     /// <param name="busyHeroes">Heroes reserved by an original counter action, including its final wait.</param>
+    /// <param name="owner">Village supplying the shared tax domain, or null for detached rule calls.</param>
     /// <returns>Whether this transaction contains an accepted change.</returns>
-    public bool AdvanceDispatches(HomeVillageSave next, bool paused, long now, int[] busyHeroes = null)
+    public bool AdvanceDispatches(HomeVillageSave next, bool paused, long now, int[] busyHeroes = null,
+        HomeVillageEntity owner = null)
     {
         var setting = Config.Excel.exploreDispatchSettingConfig[1];
         if (!next.receipts.Contains(setting.RequiredTaskID))
@@ -133,8 +138,7 @@ public sealed partial class ExploreEntity
                             DiscoverRandomEvent(next, hero.areaId, now);
                         }
 
-                        if (hero.stamina > 0 && HeroEntity.ReadHealth(next, hero.heroId) * 100
-                            > HeroEntity.ReadMaxHealth(next, hero.heroId) * 80
+                        if (hero.stamina > 0 && HealthyForDispatch(next, hero.heroId)
                             && hero.areaId == ReadCurrentArea(next))
                             BeginMapMove(next, hero, boundary, new Vector2(hero.targetX, hero.targetY));
                         else
@@ -155,7 +159,8 @@ public sealed partial class ExploreEntity
 
         foreach (var definition in Config.Excel.exploreDispatchHeroConfig.Values)
         {
-            if (busyHeroes != null && busyHeroes.Contains(definition.ID) || !Eligible(next, definition.ID))
+            if (busyHeroes != null && busyHeroes.Contains(definition.ID)
+                || !Eligible(next, definition.ID, owner))
                 continue;
 
             var dispatches = next.explore.dispatches;
@@ -261,6 +266,7 @@ public sealed partial class ExploreEntity
         return saved.explore.dispatches.Values.Where(hero => IsTimed(hero.phase)).Select(hero =>
         {
             var position = Position(hero, now);
+            long current = HeroEntity.ReadHealth(saved, hero.heroId, out long maximum);
 
             return new ExploreMapHeroSnapshot
             {
@@ -272,8 +278,8 @@ public sealed partial class ExploreEntity
                 startedTicks = hero.startedTicks,
                 endTicks = hero.endTicks,
                 remainingSeconds = (float)Math.Max(0, (hero.endTicks - now) / (double)TimeSpan.TicksPerSecond),
-                health = HeroEntity.ReadHealth(saved, hero.heroId),
-                maxHealth = HeroEntity.ReadMaxHealth(saved, hero.heroId),
+                health = current,
+                maxHealth = maximum,
                 hunting = VillageCopy.Copy(hero.hunting),
                 position = position,
                 state = hero.phase == ExploreDispatchPhase.Moving ? ExploreMapHeroState.Move
@@ -287,8 +293,9 @@ public sealed partial class ExploreEntity
     /// <summary>Checks real owned health and primary service exclusion before dispatch.</summary>
     /// <param name="saved">Committed or detached village state.</param>
     /// <param name="heroId">Owned hero being evaluated.</param>
+    /// <param name="owner">Owner of the shared committed ledger when available.</param>
     /// <returns>Whether that hero is healthy and free of mutually exclusive services.</returns>
-    private static bool Eligible(HomeVillageSave saved, int heroId)
+    private static bool Eligible(HomeVillageSave saved, int heroId, HomeVillageEntity owner)
     {
         if (!HeroResources.WorldReady(heroId) || !HeroResources.BattleReady(heroId))
             return false;
@@ -297,17 +304,27 @@ public sealed partial class ExploreEntity
             || GraveyardEntity.IsVisiting(saved, heroId))
             return false;
 
-        if (saved.tax.entries.Values.Any(entry => entry.heroId == heroId && TaxEntity.IsPending(entry)))
+        if (HomeVillageEntity.IsTaxCarrier(saved, heroId, owner))
             return false;
 
         if (heroId == saved.heroId)
-            return saved.recruitmentAcknowledged
-                && HeroEntity.ReadHealth(saved, heroId) * 100 > HeroEntity.ReadMaxHealth(saved, heroId) * 80;
+            return saved.recruitmentAcknowledged && HealthyForDispatch(saved, heroId);
 
         if (!saved.recruit.heroes.Contains(heroId))
             return false;
 
-        return HeroEntity.ReadHealth(saved, heroId) * 100 > HeroEntity.ReadMaxHealth(saved, heroId) * 80;
+        return HealthyForDispatch(saved, heroId);
+    }
+
+    /// <summary>Uses actual units for the strict departure and continuation threshold.</summary>
+    /// <param name="saved">Exact state at the dispatch decision.</param>
+    /// <param name="heroId">Actual explorer.</param>
+    /// <returns>Whether health exceeds eighty percent before any display rounding.</returns>
+    private static bool HealthyForDispatch(HomeVillageSave saved, int heroId)
+    {
+        long current = HeroEntity.ReadHealth(saved, heroId, out long maximum);
+
+        return current * 100 > maximum * 80;
     }
 
     /// <summary>Converts actual primary energy or initializes a newly deployed recruit's source power.</summary>

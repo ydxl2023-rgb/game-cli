@@ -59,7 +59,7 @@ public sealed partial class HomeVillageEntity
         if (!tasks)
             return;
 
-        foreach (var task in tasks.GetTasks())
+        foreach (var task in tasks.GetActiveTasks(type))
         {
             if (task.status != TaskStatus.Active || task.configuration.TaskConditionType != type)
                 continue;

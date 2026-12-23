@@ -1,0 +1,543 @@
+{
+  "before": "C:\\MWP123a\\m1",
+  "after": "C:\\MWP123a\\m3",
+  "repetitions": [
+    {
+      "steps": [
+        "14",
+        "14"
+      ],
+      "modes": [
+        "legacy",
+        "indexed"
+      ],
+      "queries": {
+        "control": {
+          "before": {
+            "B_per_call": 0.0,
+            "ns_per_call": 1.62,
+            "gc": 0,
+            "checksum": 1480530
+          },
+          "after": {
+            "B_per_call": 0.0,
+            "ns_per_call": 1.44,
+            "gc": 0,
+            "checksum": 1480530
+          },
+          "B_saved_per_call": 0.0,
+          "checksum_matches": true
+        },
+        "QueryEntity": {
+          "before": {
+            "B_per_call": 0.0,
+            "ns_per_call": 56.94,
+            "gc": 0,
+            "checksum": 10000
+          },
+          "after": {
+            "B_per_call": 0.0,
+            "ns_per_call": 56.07,
+            "gc": 0,
+            "checksum": 10000
+          },
+          "B_saved_per_call": 0.0,
+          "checksum_matches": true
+        },
+        "HasPurchase": {
+          "before": {
+            "B_per_call": 188.0,
+            "ns_per_call": 123.55,
+            "gc": 0,
+            "checksum": 0
+          },
+          "after": {
+            "B_per_call": 0.0,
+            "ns_per_call": 33.09,
+            "gc": 0,
+            "checksum": 0
+          },
+          "B_saved_per_call": 188.0,
+          "checksum_matches": true
+        },
+        "PendingTax": {
+          "before": {
+            "B_per_call": 372.0,
+            "ns_per_call": 1193.3,
+            "gc": 0,
+            "checksum": 0
+          },
+          "after": {
+            "B_per_call": 0.0,
+            "ns_per_call": 3.79,
+            "gc": 0,
+            "checksum": 0
+          },
+          "B_saved_per_call": 372.0,
+          "checksum_matches": true
+        },
+        "HospitalVisit": {
+          "before": {
+            "B_per_call": 2356.0,
+            "ns_per_call": 1621.89,
+            "gc": 0,
+            "checksum": 5338
+          },
+          "after": {
+            "B_per_call": 0.0,
+            "ns_per_call": 13.63,
+            "gc": 0,
+            "checksum": 5338
+          },
+          "B_saved_per_call": 2356.0,
+          "checksum_matches": true
+        },
+        "ReadMaxHealth": {
+          "before": {
+            "B_per_call": 1682.6672,
+            "ns_per_call": 4422.7,
+            "gc": 0,
+            "checksum": 8340496768
+          },
+          "after": {
+            "B_per_call": 1682.6672,
+            "ns_per_call": 4100.66,
+            "gc": 0,
+            "checksum": 8340496768
+          },
+          "B_saved_per_call": 0.0,
+          "checksum_matches": true
+        },
+        "ReadHealth": {
+          "before": {
+            "B_per_call": 1682.6672,
+            "ns_per_call": 4591.81,
+            "gc": 1,
+            "checksum": 7736629495
+          },
+          "after": {
+            "B_per_call": 1682.6672,
+            "ns_per_call": 4132.96,
+            "gc": 0,
+            "checksum": 7736629495
+          },
+          "B_saved_per_call": 0.0,
+          "checksum_matches": true
+        },
+        "ReadHealthPercent": {
+          "before": {
+            "B_per_call": 3365.3344,
+            "ns_per_call": 8158.09,
+            "gc": 0,
+            "checksum": 611425
+          },
+          "after": {
+            "B_per_call": 3365.3344,
+            "ns_per_call": 8946.67,
+            "gc": 1,
+            "checksum": 611425
+          },
+          "B_saved_per_call": 0.0,
+          "checksum_matches": true
+        },
+        "GetService": {
+          "before": {
+            "B_per_call": 1584.0,
+            "ns_per_call": 25445.81,
+            "gc": 0,
+            "checksum": 771060000
+          },
+          "after": {
+            "B_per_call": 1584.0,
+            "ns_per_call": 25880.33,
+            "gc": 0,
+            "checksum": 771060000
+          },
+          "B_saved_per_call": 0.0,
+          "checksum_matches": true
+        },
+        "GetServices": {
+          "before": {
+            "B_per_call": 1584.0,
+            "ns_per_call": 25585.49,
+            "gc": 1,
+            "checksum": 835000
+          },
+          "after": {
+            "B_per_call": 1584.0,
+            "ns_per_call": 26116.83,
+            "gc": 0,
+            "checksum": 835000
+          },
+          "B_saved_per_call": 0.0,
+          "checksum_matches": true
+        }
+      },
+      "hero_count": [
+        30,
+        30
+      ],
+      "hero_order_matches": true,
+      "hero_field_differences": {},
+      "services_match": true
+    },
+    {
+      "steps": [
+        "15",
+        "15"
+      ],
+      "modes": [
+        "legacy",
+        "indexed"
+      ],
+      "queries": {
+        "control": {
+          "before": {
+            "B_per_call": 0.0,
+            "ns_per_call": 1.52,
+            "gc": 0,
+            "checksum": 1480530
+          },
+          "after": {
+            "B_per_call": 0.0,
+            "ns_per_call": 1.54,
+            "gc": 0,
+            "checksum": 1480530
+          },
+          "B_saved_per_call": 0.0,
+          "checksum_matches": true
+        },
+        "QueryEntity": {
+          "before": {
+            "B_per_call": 0.0,
+            "ns_per_call": 56.51,
+            "gc": 0,
+            "checksum": 10000
+          },
+          "after": {
+            "B_per_call": 0.0,
+            "ns_per_call": 60.31,
+            "gc": 0,
+            "checksum": 10000
+          },
+          "B_saved_per_call": 0.0,
+          "checksum_matches": true
+        },
+        "HasPurchase": {
+          "before": {
+            "B_per_call": 188.0,
+            "ns_per_call": 125.27,
+            "gc": 0,
+            "checksum": 0
+          },
+          "after": {
+            "B_per_call": 0.0,
+            "ns_per_call": 33.12,
+            "gc": 0,
+            "checksum": 0
+          },
+          "B_saved_per_call": 188.0,
+          "checksum_matches": true
+        },
+        "PendingTax": {
+          "before": {
+            "B_per_call": 372.0,
+            "ns_per_call": 1231.7,
+            "gc": 0,
+            "checksum": 0
+          },
+          "after": {
+            "B_per_call": 0.0,
+            "ns_per_call": 3.98,
+            "gc": 0,
+            "checksum": 0
+          },
+          "B_saved_per_call": 372.0,
+          "checksum_matches": true
+        },
+        "HospitalVisit": {
+          "before": {
+            "B_per_call": 2356.0,
+            "ns_per_call": 2194.04,
+            "gc": 1,
+            "checksum": 5338
+          },
+          "after": {
+            "B_per_call": 0.0,
+            "ns_per_call": 13.38,
+            "gc": 0,
+            "checksum": 5338
+          },
+          "B_saved_per_call": 2356.0,
+          "checksum_matches": true
+        },
+        "ReadMaxHealth": {
+          "before": {
+            "B_per_call": 1682.6672,
+            "ns_per_call": 4052.65,
+            "gc": 0,
+            "checksum": 8340496768
+          },
+          "after": {
+            "B_per_call": 1682.6672,
+            "ns_per_call": 4536.97,
+            "gc": 0,
+            "checksum": 8340496768
+          },
+          "B_saved_per_call": 0.0,
+          "checksum_matches": true
+        },
+        "ReadHealth": {
+          "before": {
+            "B_per_call": 1682.6672,
+            "ns_per_call": 4124.14,
+            "gc": 0,
+            "checksum": 7736629495
+          },
+          "after": {
+            "B_per_call": 1682.6672,
+            "ns_per_call": 4247.13,
+            "gc": 0,
+            "checksum": 7736629495
+          },
+          "B_saved_per_call": 0.0,
+          "checksum_matches": true
+        },
+        "ReadHealthPercent": {
+          "before": {
+            "B_per_call": 3365.3344,
+            "ns_per_call": 8791.69,
+            "gc": 1,
+            "checksum": 611425
+          },
+          "after": {
+            "B_per_call": 3365.3344,
+            "ns_per_call": 8537.64,
+            "gc": 1,
+            "checksum": 611425
+          },
+          "B_saved_per_call": 0.0,
+          "checksum_matches": true
+        },
+        "GetService": {
+          "before": {
+            "B_per_call": 1584.0,
+            "ns_per_call": 25114.34,
+            "gc": 0,
+            "checksum": 771060000
+          },
+          "after": {
+            "B_per_call": 1584.0,
+            "ns_per_call": 25852.99,
+            "gc": 0,
+            "checksum": 771060000
+          },
+          "B_saved_per_call": 0.0,
+          "checksum_matches": true
+        },
+        "GetServices": {
+          "before": {
+            "B_per_call": 1584.0,
+            "ns_per_call": 24921.55,
+            "gc": 0,
+            "checksum": 835000
+          },
+          "after": {
+            "B_per_call": 1584.0,
+            "ns_per_call": 25977.4,
+            "gc": 0,
+            "checksum": 835000
+          },
+          "B_saved_per_call": 0.0,
+          "checksum_matches": true
+        }
+      },
+      "hero_count": [
+        30,
+        30
+      ],
+      "hero_order_matches": true,
+      "hero_field_differences": {},
+      "services_match": true
+    },
+    {
+      "steps": [
+        "16",
+        "16"
+      ],
+      "modes": [
+        "legacy",
+        "indexed"
+      ],
+      "queries": {
+        "control": {
+          "before": {
+            "B_per_call": 0.0,
+            "ns_per_call": 2.06,
+            "gc": 0,
+            "checksum": 1480530
+          },
+          "after": {
+            "B_per_call": 0.0,
+            "ns_per_call": 3.26,
+            "gc": 0,
+            "checksum": 1480530
+          },
+          "B_saved_per_call": 0.0,
+          "checksum_matches": true
+        },
+        "QueryEntity": {
+          "before": {
+            "B_per_call": 0.0,
+            "ns_per_call": 67.02,
+            "gc": 0,
+            "checksum": 10000
+          },
+          "after": {
+            "B_per_call": 0.0,
+            "ns_per_call": 92.12,
+            "gc": 0,
+            "checksum": 10000
+          },
+          "B_saved_per_call": 0.0,
+          "checksum_matches": true
+        },
+        "HasPurchase": {
+          "before": {
+            "B_per_call": 188.0,
+            "ns_per_call": 136.88,
+            "gc": 0,
+            "checksum": 0
+          },
+          "after": {
+            "B_per_call": 0.0,
+            "ns_per_call": 50.76,
+            "gc": 0,
+            "checksum": 0
+          },
+          "B_saved_per_call": 188.0,
+          "checksum_matches": true
+        },
+        "PendingTax": {
+          "before": {
+            "B_per_call": 372.0,
+            "ns_per_call": 1182.66,
+            "gc": 0,
+            "checksum": 0
+          },
+          "after": {
+            "B_per_call": 0.0,
+            "ns_per_call": 14.18,
+            "gc": 0,
+            "checksum": 0
+          },
+          "B_saved_per_call": 372.0,
+          "checksum_matches": true
+        },
+        "HospitalVisit": {
+          "before": {
+            "B_per_call": 2356.0,
+            "ns_per_call": 1625.79,
+            "gc": 0,
+            "checksum": 5338
+          },
+          "after": {
+            "B_per_call": 0.0,
+            "ns_per_call": 23.89,
+            "gc": 0,
+            "checksum": 5338
+          },
+          "B_saved_per_call": 2356.0,
+          "checksum_matches": true
+        },
+        "ReadMaxHealth": {
+          "before": {
+            "B_per_call": 1682.6672,
+            "ns_per_call": 4094.13,
+            "gc": 0,
+            "checksum": 8340496768
+          },
+          "after": {
+            "B_per_call": 1682.6672,
+            "ns_per_call": 4105.28,
+            "gc": 0,
+            "checksum": 8340496768
+          },
+          "B_saved_per_call": 0.0,
+          "checksum_matches": true
+        },
+        "ReadHealth": {
+          "before": {
+            "B_per_call": 1682.6672,
+            "ns_per_call": 4917.24,
+            "gc": 1,
+            "checksum": 7736629495
+          },
+          "after": {
+            "B_per_call": 1682.6672,
+            "ns_per_call": 4138.19,
+            "gc": 0,
+            "checksum": 7736629495
+          },
+          "B_saved_per_call": 0.0,
+          "checksum_matches": true
+        },
+        "ReadHealthPercent": {
+          "before": {
+            "B_per_call": 3365.3344,
+            "ns_per_call": 8148.52,
+            "gc": 0,
+            "checksum": 611425
+          },
+          "after": {
+            "B_per_call": 3365.3344,
+            "ns_per_call": 9013.34,
+            "gc": 1,
+            "checksum": 611425
+          },
+          "B_saved_per_call": 0.0,
+          "checksum_matches": true
+        },
+        "GetService": {
+          "before": {
+            "B_per_call": 1584.0,
+            "ns_per_call": 25108.14,
+            "gc": 0,
+            "checksum": 771060000
+          },
+          "after": {
+            "B_per_call": 1584.0,
+            "ns_per_call": 25940.83,
+            "gc": 0,
+            "checksum": 771060000
+          },
+          "B_saved_per_call": 0.0,
+          "checksum_matches": true
+        },
+        "GetServices": {
+          "before": {
+            "B_per_call": 1584.0,
+            "ns_per_call": 25586.79,
+            "gc": 1,
+            "checksum": 835000
+          },
+          "after": {
+            "B_per_call": 1584.0,
+            "ns_per_call": 25896.64,
+            "gc": 0,
+            "checksum": 835000
+          },
+          "B_saved_per_call": 0.0,
+          "checksum_matches": true
+        }
+      },
+      "hero_count": [
+        30,
+        30
+      ],
+      "hero_order_matches": true,
+      "hero_field_differences": {},
+      "services_match": true
+    }
+  ]
+}

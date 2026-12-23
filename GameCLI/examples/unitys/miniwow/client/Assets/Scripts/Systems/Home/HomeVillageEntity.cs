@@ -356,6 +356,7 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
             state.createdDay = HomeVillageSave.dailyDay;
         }
 
+        IndexTaxDeliveries();
         var legacy = state.fixedFailureSeen.HasValue ? null : MiniwowStore.Report(state.reportId);
         bool failureMigrated = legacy != null && legacy.mode == FightMode.Fixed && !legacy.won;
         if (failureMigrated)
@@ -563,6 +564,20 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
             || hero.phase == ExploreDispatchPhase.LeavingMap || hero.phase == ExploreDispatchPhase.Suspended;
     }
 
+    /// <summary>Reads the heroes currently inside a paid service, in original facility order.</summary>
+    /// <param name="result">Caller-owned list replaced with current hero identities.</param>
+    public void CollectIndoorHeroes(List<int> result)
+    {
+        result.Clear();
+        foreach (var visit in state.inn.visits.Values)
+            if (visit.phase == InnVisitPhase.Dining)
+                result.Add(visit.heroId);
+
+        foreach (var visit in state.hospital.visits.Values)
+            if (visit.phase == HospitalVisitPhase.Healing)
+                result.Add(visit.heroId);
+    }
+
     /// <summary>Commits actual dispatch transitions with energy and absolute event observations.</summary>
     /// <param name="explore">Existing exploration rule owner.</param>
     /// <param name="paused">Whether a live battle owns these heroes.</param>
@@ -571,11 +586,11 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
     public bool AdvanceDispatches(ExploreEntity explore, bool paused, int[] busyHeroes = null)
     {
         long now = DateTime.UtcNow.Ticks;
-        if (!explore.NeedsDispatchUpdate(state, paused, now, busyHeroes))
+        if (!explore.NeedsDispatchUpdate(state, paused, now, busyHeroes, this))
             return false;
 
         var next = Candidate(VillageWrite.Dispatch | VillageWrite.Events);
-        if (!explore.AdvanceDispatches(next, paused, now, busyHeroes))
+        if (!explore.AdvanceDispatches(next, paused, now, busyHeroes, this))
             return false;
 
         Commit(next);
@@ -1200,10 +1215,10 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
         if (battleOccupied)
             return Config.Excel.TEXT_BLACKSMITH_BUSY;
 
-        var order = forge.CapturePurchases().FirstOrDefault(item => item.purchaseId == purchaseId);
-        if (order != null && (InnEntity.IsServing(state, order.heroId) || HospitalEntity.IsServing(state, order.heroId)
-            || state.tax.entries.Values.Any(entry => entry.heroId == order.heroId && TaxEntity.IsPending(entry))
-            || state.explore.dispatches != null && state.explore.dispatches.TryGetValue(order.heroId, out var dispatch)
+        if (forge.TryGetBuyer(purchaseId, out int buyerId)
+            && (InnEntity.IsServing(state, buyerId) || HospitalEntity.IsServing(state, buyerId)
+            || HasPendingTax(buyerId)
+            || state.explore.dispatches != null && state.explore.dispatches.TryGetValue(buyerId, out var dispatch)
             && dispatch.phase != ExploreDispatchPhase.Home))
             return Config.Excel.TEXT_BLACKSMITH_BUSY;
 
@@ -1615,8 +1630,12 @@ public sealed partial class HomeVillageEntity : XEntity, ITaskRewardReceiver
                 next.heroGoldById.Add(id, Config.Excel.recruitHeroConfig[id].InitialGold);
         }
 
+        bool taxChanged = !ReferenceEquals(state.tax, next.tax);
         MiniwowStore.SaveVillage(ReferenceEquals(state, next) ? null : state, next);
         state = next;
+        if (taxChanged)
+            IndexTaxDeliveries();
+
         previewIdle = null;
         buildings.Restore(state.buildings);
         heroes.Restore(state);

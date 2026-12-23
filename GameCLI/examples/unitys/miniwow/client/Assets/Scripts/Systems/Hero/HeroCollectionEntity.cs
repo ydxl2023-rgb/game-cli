@@ -21,7 +21,7 @@ public sealed class HeroCollectionEntity : XEntity
     public HeroCollectionEntity(HomeVillageSave saved)
     {
         primary = new HeroEntity(saved);
-        Restore(saved);
+        RestoreMembers(saved);
     }
 
     /// <summary>Releases each owned hero exactly once.</summary>
@@ -74,6 +74,13 @@ public sealed class HeroCollectionEntity : XEntity
     public void Restore(HomeVillageSave saved)
     {
         primary.Restore(saved);
+        RestoreMembers(saved);
+    }
+
+    /// <summary>Restores recruits after the primary owner has consumed the same input.</summary>
+    /// <param name="saved">Authoritative village snapshot.</param>
+    private void RestoreMembers(HomeVillageSave saved)
+    {
         foreach (int id in saved.recruit.heroes)
         {
             if (id == saved.heroId)

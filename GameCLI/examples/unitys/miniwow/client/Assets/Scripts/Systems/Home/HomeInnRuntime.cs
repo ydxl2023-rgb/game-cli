@@ -43,11 +43,12 @@ public sealed class HomeInnRuntime
     /// <param name="home">Existing authoritative village and actor collection.</param>
     public void RetireRoutes(HomeEntity home)
     {
-        var visits = home.village.CaptureInnVisits().ToDictionary(visit => visit.heroId);
         foreach (int heroId in routes.Keys.ToArray())
-            if (!visits.TryGetValue(heroId, out var current)
-                || current.visitId != routes[heroId].visitId || current.phase != routes[heroId].phase)
+        {
+            var route = routes[heroId];
+            if (!home.village.MatchesInnRoute(heroId, route.visitId, route.phase))
                 Remove(home, heroId);
+        }
     }
 
     /// <summary>Moves actual heroes and reports arrival without changing payment or service state.</summary>
@@ -55,14 +56,15 @@ public sealed class HomeInnRuntime
     /// <param name="elapsed">Elapsed world simulation interval.</param>
     public void Tick(HomeEntity home, float elapsed)
     {
-        var visits = home.village.CaptureInnVisits().ToDictionary(visit => visit.heroId);
-        exits.RemoveWhere(id => !visits.Values.Any(visit => visit.visitId == id
-            && visit.phase == InnVisitPhase.Leaving));
+        // Synchronous arrivals can change the village while this pass is in progress.
+        var visits = home.village.CaptureInnVisits();
+        if (exits.Count > 0)
+            RetireExits(visits);
 
         var view = scene.GetInnView();
         var forge = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
         bool gathering = scene.IsGatheringPresented() || RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>();
-        foreach (var visit in visits.Values)
+        foreach (var visit in visits)
         {
             int actorId = visit.heroId == home.village.configuration.HeroID
                 ? home.village.configuration.ActorID : Config.Excel.recruitHeroConfig[visit.heroId].ActorID;
@@ -71,9 +73,9 @@ public sealed class HomeInnRuntime
             bool busy = gathering || home.village.IsDispatched(visit.heroId);
             if (!serving)
                 busy |= forge.HasPurchase(visit.heroId)
-                    || home.village.CapturePendingTaxes().Any(entry => entry.heroId == visit.heroId)
-                    || home.village.CaptureHospitalVisits().Any(patient => patient.heroId == visit.heroId
-                        && patient.phase != HospitalVisitPhase.Complete);
+                    || home.village.HasPendingTax(visit.heroId)
+                    || home.village.TryGetHospitalVisitTiming(visit.heroId, out var phase, out _, out _)
+                        && phase != HospitalVisitPhase.Complete;
 
             bool waiting = visit.phase == InnVisitPhase.Waiting;
             if (!actor || busy || (waiting && visit.waitReason == InnWaitReason.Busy))
@@ -150,7 +152,7 @@ public sealed class HomeInnRuntime
         }
 
         if (view)
-            view.Retain(visits.Values.Select(visit => visit.heroId).ToArray());
+            view.Retain(visits.Select(visit => visit.heroId).ToArray());
     }
 
     /// <summary>Stops owned movement and feedback before the scene releases its actors.</summary>
@@ -164,6 +166,34 @@ public sealed class HomeInnRuntime
 
         if (scene.GetInnView())
             scene.GetInnView().Clear();
+    }
+
+    /// <summary>Forgets completed exits before projecting the next visit pass.</summary>
+    /// <param name="visits">Frozen visitor order for this pass.</param>
+    private void RetireExits(InnVisitSave[] visits)
+    {
+        List<string> retired = null;
+        foreach (string id in exits)
+        {
+            bool current = false;
+            foreach (var visit in visits)
+            {
+                if (visit.visitId != id || visit.phase != InnVisitPhase.Leaving)
+                    continue;
+
+                current = true;
+                break;
+            }
+
+            if (!current)
+            {
+                retired ??= new List<string>();
+                retired.Add(id);
+            }
+        }
+
+        if (retired != null)
+            exits.ExceptWith(retired);
     }
 
     /// <summary>Stops only a route still owned by this visit.</summary>

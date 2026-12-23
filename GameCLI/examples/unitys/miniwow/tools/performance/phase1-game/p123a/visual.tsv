@@ -1,0 +1,37 @@
+1	count
+3	left
+2	stop
+2	route Heroes
+0.3	check Hero
+2	ReqHeroDeploy
+0.3	check BattleDeployment
+1	scrollDown
+1	count
+1	scrollUp
+1	filters
+1	ReqBattleDeploymentClose
+1	ReqHeroClose
+2	InnOpenRequested
+1	check Inn
+1	ReqInnClose
+18	ReqHospitalVisit
+1	check Hospital
+1	ReqHospitalClose
+2	tax
+1	taxclose
+2	ReqChapterTaskOpen
+1	check ChapterTask
+1	ReqChapterTaskClose
+1	count
+5	ReturnToLogin
+1	check Login
+1	count
+65	wait
+1	count
+10	login
+1	home
+1	popup
+1	signoff
+1	popup
+1	check Home
+1	count

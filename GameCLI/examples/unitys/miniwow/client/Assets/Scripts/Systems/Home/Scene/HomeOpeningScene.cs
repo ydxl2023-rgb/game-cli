@@ -382,8 +382,8 @@ public sealed class HomeOpeningScene : MonoBehaviour
 
         garen.gameObject.SetActive(opening.phase == HomeOpeningPhase.AwaitRecruit
             && village.recovery != HeroRecoveryPhase.Healing
-            && !village.CaptureInnVisits().Any(visit => visit.heroId == village.configuration.HeroID
-                && visit.phase == InnVisitPhase.Dining)
+            && !(village.TryGetInnVisitTiming(village.configuration.HeroID, out var phase, out _, out _)
+                && phase == InnVisitPhase.Dining)
             && !village.IsDispatchHidden(village.configuration.HeroID)
             && village.exploration != ExplorePhase.Traveling && village.exploration != ExplorePhase.Executing);
     }

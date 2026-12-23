@@ -197,7 +197,7 @@ public sealed partial class TaskSystem : RuntimeSystem
         var collection = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         List<TaskEntity> changed = null;
         List<Config.Task> scheduled = null;
-        foreach (var task in collection.GetTasks())
+        foreach (var task in collection.GetProgressCandidates(message))
         {
             if (!task.Apply(message))
                 continue;

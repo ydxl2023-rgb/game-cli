@@ -137,7 +137,7 @@ public sealed class UIHospital : UIWidget<VMHospital>
     /// <summary>Warms the sprite paths used by the initial medicine and material card bindings.</summary>
     /// <param name="services">Recipes unlocked at the current hospital level.</param>
     /// <param name="complete">Receives the combined result before the cards show their quantities.</param>
-    public static void Prepare(BuildingService[] services, Action<bool> complete)
+    public static void Prepare(BuildingServices services, Action<bool> complete)
     {
         var items = Config.Excel.homeBuildingItemConfig;
         var products = services.Select(service => items[service.productId].IconPath);
@@ -157,20 +157,22 @@ public sealed class UIHospital : UIWidget<VMHospital>
 
         var village = home.village;
         var patients = village.CaptureHealingPatients(out automatic);
-        var services = hospital.CaptureServices(village);
+        var services = hospital.ReadServices(village);
         int levelNumber = village.buildings.Level(hospital.buildingId);
         var level = Config.Excel.homeBuildingLevelConfig[hospital.buildingId * 1000 + Math.Max(1, levelNumber)];
-        if (!services.Any(service => service.productId == selectedProductId))
-            selectedProductId = services.Last().productId;
+        var selected = services.SelectRecipe(selectedProductId);
+        selectedProductId = selected.productId;
+        long stock = 0;
+        foreach (var service in services)
+            stock = checked(stock + village.Count(service.productId));
 
-        var selected = services.Single(service => service.productId == selectedProductId);
         vm.Title = string.Format(CommonText.Get(Config.Excel.TEXT_HOSPITAL_LEVEL_LABEL), levelNumber);
         vm.Gem = home.gem.ToString();
         vm.PriceBonus = "+" + level.PricePercent + "%";
         vm.TimeBonus = "-" + level.CutSeconds + "s";
         vm.CapacityBonus = level.Capacity.ToString();
         vm.Gold = village.Count(village.configuration.GoldID).ToString();
-        presentation.Invalidate(level.ID, services.Sum(service => village.Count(service.productId)), selected.price);
+        presentation.Invalidate(level.ID, stock, selected.price);
         presentation.InvalidateUpgrade(village, tasks, level);
         vm.AutoSelected = automatic;
         vm.Automatic = CommonText.Get(automatic
@@ -351,10 +353,10 @@ public sealed class UIHospital : UIWidget<VMHospital>
     /// <summary>Refreshes original-order cards while retaining bound models between stock changes.</summary>
     /// <param name="services">Actual available medicine recipes.</param>
     /// <param name="village">Committed inventory.</param>
-    private void RefreshRecipes(BuildingService[] services, HomeVillageEntity village)
+    private void RefreshRecipes(BuildingServices services, HomeVillageEntity village)
     {
-        bool changed = vm.Products.Count != services.Length;
-        for (int index = 0; !changed && index < services.Length; index++)
+        bool changed = vm.Products.Count != services.length;
+        for (int index = 0; !changed && index < services.length; index++)
             changed = vm.Products[index].productId != services[index].productId;
         if (changed)
         {
@@ -394,7 +396,7 @@ public sealed class UIHospital : UIWidget<VMHospital>
             material.Stock = village.Count(service.materialId).ToString();
             material.Price = string.Empty;
             material.Selection = false;
-            material.Shortage = service == services.Last() && village.Count(service.materialId) == 0;
+            material.Shortage = service == services[services.length - 1] && village.Count(service.materialId) == 0;
             material.isGuideTarget = service == services[0];
             material.SelectInteractable = !manualCooldowns.ContainsKey(service.productId);
         }

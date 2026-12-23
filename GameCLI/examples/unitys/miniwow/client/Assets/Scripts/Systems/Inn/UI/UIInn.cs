@@ -122,17 +122,19 @@ public sealed class UIInn : UIWidget<VMInn>
 
         var village = home.village;
         var state = village.CaptureDiners();
-        var services = inn.CaptureServices(village);
+        var services = inn.ReadServices(village);
         int levelNumber = village.buildings.Level(inn.buildingId);
         var level = Config.Excel.homeBuildingLevelConfig[inn.buildingId * 1000 + Math.Max(1, levelNumber)];
-        if (!services.Any(service => service.productId == selectedProductId))
-            selectedProductId = services.Last().productId;
+        var selected = services.SelectRecipe(selectedProductId);
+        selectedProductId = selected.productId;
+        long stock = 0;
+        foreach (var service in services)
+            stock = checked(stock + village.Count(service.productId));
 
-        var selected = services.Single(service => service.productId == selectedProductId);
         vm.Title = string.Format(CommonText.Get(Config.Excel.TEXT_INN_LEVEL), levelNumber);
         vm.Gold = village.Count(village.configuration.GoldID).ToString();
         vm.Gem = home.gem.ToString();
-        presentation.Invalidate(level.ID, services.Sum(service => village.Count(service.productId)), selected.price);
+        presentation.Invalidate(level.ID, stock, selected.price);
         presentation.InvalidateUpgrade(village, tasks, level);
         vm.RepairVisible = levelNumber == 0;
         vm.BusinessVisible = levelNumber > 0;
@@ -265,10 +267,10 @@ public sealed class UIInn : UIWidget<VMInn>
     /// <summary>Refreshes bound recipe cells; only changed configuration rebuilds membership.</summary>
     /// <param name="services">Original-order recipes.</param>
     /// <param name="village">Committed inventory.</param>
-    private void RefreshRecipes(BuildingService[] services, HomeVillageEntity village)
+    private void RefreshRecipes(BuildingServices services, HomeVillageEntity village)
     {
-        bool changed = vm.Products.Count != services.Length;
-        for (int index = 0; !changed && index < services.Length; index++)
+        bool changed = vm.Products.Count != services.length;
+        for (int index = 0; !changed && index < services.length; index++)
             changed = vm.Products[index].productId != services[index].productId;
         if (changed)
         {
@@ -308,7 +310,7 @@ public sealed class UIInn : UIWidget<VMInn>
             material.Stock = village.Count(service.materialId).ToString();
             material.Price = string.Empty;
             material.Selection = false;
-            material.Shortage = service == services.Last() && village.Count(service.materialId) == 0;
+            material.Shortage = service == services[services.length - 1] && village.Count(service.materialId) == 0;
             material.isGuideTarget = service == services[0];
             material.SelectInteractable = !manualCooldowns.ContainsKey(service.productId);
         }

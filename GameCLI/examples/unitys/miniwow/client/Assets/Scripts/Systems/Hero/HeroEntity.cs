@@ -60,7 +60,17 @@ public sealed partial class HeroEntity : XEntity
     /// <returns>Actual health, including zero for a dead or absent hero.</returns>
     public static long ReadHealth(HomeVillageSave saved, int heroId)
     {
-        long maximum = ReadMaxHealth(saved, heroId);
+        return ReadHealth(saved, heroId, out _);
+    }
+
+    /// <summary>Reads actual and maximum health from the same equipment calculation.</summary>
+    /// <param name="saved">Committed state or isolated candidate.</param>
+    /// <param name="heroId">Actual owned identity.</param>
+    /// <param name="maximum">Health limit for this exact input.</param>
+    /// <returns>Health capped at the equipped maximum, preserving zero for death.</returns>
+    public static long ReadHealth(HomeVillageSave saved, int heroId, out long maximum)
+    {
+        maximum = ReadMaxHealth(saved, heroId);
         if (maximum == 0)
             return 0;
 
@@ -83,9 +93,7 @@ public sealed partial class HeroEntity : XEntity
         if (heroId <= 0 || heroId != saved.heroId && !saved.recruit.heroes.Contains(heroId))
             return 0;
 
-        var attributes = BlacksmithEntity.CaptureAttributes(saved, heroId);
-
-        return checked((long)attributes.baseHealth + attributes.equipmentHealth);
+        return BlacksmithEntity.ReadEquippedHealth(saved, heroId);
     }
 
     /// <summary>Projects a display percentage without ever writing it back to health.</summary>
@@ -94,9 +102,9 @@ public sealed partial class HeroEntity : XEntity
     /// <returns>Ceiling percentage for display, retaining zero for death.</returns>
     public static int ReadHealthPercent(HomeVillageSave saved, int heroId)
     {
-        long maximum = ReadMaxHealth(saved, heroId);
+        long current = ReadHealth(saved, heroId, out long maximum);
 
-        return maximum == 0 ? 0 : (int)((ReadHealth(saved, heroId) * 100 + maximum - 1) / maximum);
+        return DisplayHealthPercent(current, maximum);
     }
 
     /// <summary>Migrates each missing owner once and caps actual health after equipment changes.</summary>
@@ -136,11 +144,10 @@ public sealed partial class HeroEntity : XEntity
     /// <returns>Actual original-unit health recovered after the maximum limit.</returns>
     internal static long RecoverHealth(HomeVillageSave next, int heroId, int percent)
     {
-        long before = ReadHealth(next, heroId);
+        long before = ReadHealth(next, heroId, out long maximum);
         if (before <= 0 || percent <= 0)
             return 0;
 
-        long maximum = ReadMaxHealth(next, heroId);
         long after = Math.Min(maximum, checked(before + (maximum * percent + 99) / 100));
         next.healthPoints[heroId] = after;
 
@@ -156,9 +163,9 @@ public sealed partial class HeroEntity : XEntity
         initialStar = configurationId == 0 ? 0 : Config.Excel.heroGrowthConfig[configurationId].InitStar;
         star = configurationId == 0 ? 0 : ReadStar(saved, configurationId);
         level = configurationId == 0 ? 0 : ReadLevel(saved, configurationId);
-        health = ReadHealth(saved, configurationId);
-        maxHealth = ReadMaxHealth(saved, configurationId);
-        healthPercent = ReadHealthPercent(saved, configurationId);
+        health = ReadHealth(saved, configurationId, out long maximum);
+        maxHealth = maximum;
+        healthPercent = DisplayHealthPercent(health, maximum);
         gold = HomeVillageEntity.ReadHeroGold(saved, configurationId);
         recovery = configurationId == saved.heroId ? saved.recovery : HeroRecoveryPhase.Idle;
         healingEndTicks = configurationId == saved.heroId ? saved.healingEndTicks : 0;
@@ -173,5 +180,14 @@ public sealed partial class HeroEntity : XEntity
                 recovery = HeroRecoveryPhase.Traveling;
             healingEndTicks = visit.endTicks;
         }
+    }
+
+    /// <summary>Projects the original ceiling percentage from one coherent health read.</summary>
+    /// <param name="current">Actual health.</param>
+    /// <param name="maximum">Limit from the same input.</param>
+    /// <returns>Rounded-up percentage, or zero when no health is available.</returns>
+    private static int DisplayHealthPercent(long current, long maximum)
+    {
+        return maximum == 0 ? 0 : (int)((current * 100 + maximum - 1) / maximum);
     }
 }

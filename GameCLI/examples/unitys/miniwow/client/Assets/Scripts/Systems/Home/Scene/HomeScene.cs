@@ -63,6 +63,9 @@ public sealed class HomeScene : MonoBehaviour
     /// <summary>Current paid-dining actor identities projected from the existing village.</summary>
     private readonly HashSet<int> innDiningActors = new HashSet<int>();
 
+    /// <summary>Reusable hero identities whose paid services hide the outdoor actors.</summary>
+    private readonly List<int> indoorHeroes = new List<int>();
+
     /// <summary>Original fifteen-position hotel exit offset sequence.</summary>
     private int innExitIndex;
 
@@ -629,14 +632,11 @@ public sealed class HomeScene : MonoBehaviour
     {
         openingScene.ShowVillage(opening, village);
         innDiningActors.Clear();
-        foreach (var visit in village.CaptureInnVisits())
-            if (visit.phase == InnVisitPhase.Dining)
-                innDiningActors.Add(visit.heroId == village.configuration.HeroID
-                    ? village.configuration.ActorID : Config.Excel.recruitHeroConfig[visit.heroId].ActorID);
-        foreach (var visit in village.CaptureHospitalVisits())
-            if (visit.phase == HospitalVisitPhase.Healing)
-                innDiningActors.Add(visit.heroId == village.configuration.HeroID
-                    ? village.configuration.ActorID : Config.Excel.recruitHeroConfig[visit.heroId].ActorID);
+        village.CollectIndoorHeroes(indoorHeroes);
+        foreach (int heroId in indoorHeroes)
+            innDiningActors.Add(heroId == village.configuration.HeroID
+                ? village.configuration.ActorID : Config.Excel.recruitHeroConfig[heroId].ActorID);
+
         sceneInput.HidePrototypeTargets();
     }
 

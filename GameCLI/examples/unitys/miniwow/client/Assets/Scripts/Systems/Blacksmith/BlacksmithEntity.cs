@@ -420,15 +420,27 @@ public sealed partial class BlacksmithEntity : XEntity
     /// <returns>Detached reservations, including committed actions still waiting.</returns>
     public BlacksmithPurchase[] CapturePurchases()
     {
-        return orders.Select(order => new BlacksmithPurchase {
-            purchaseId = order.purchaseId,
-            equipmentId = order.equipmentId,
-            heroId = order.heroId,
-            replacedId = order.replacedId,
-            recipeId = order.recipeId,
-            price = order.price,
-            committed = order.committed
-        }).ToArray();
+        if (orders.Count == 0)
+            return Array.Empty<BlacksmithPurchase>();
+
+        var result = new BlacksmithPurchase[orders.Count];
+        for (int index = 0; index < orders.Count; index++)
+        {
+            var order = orders[index];
+
+            result[index] = new BlacksmithPurchase
+            {
+                purchaseId = order.purchaseId,
+                equipmentId = order.equipmentId,
+                heroId = order.heroId,
+                replacedId = order.replacedId,
+                recipeId = order.recipeId,
+                price = order.price,
+                committed = order.committed
+            };
+        }
+
+        return result;
     }
 
     /// <summary>Checks whether one hero is reserved or completing the original final wait.</summary>
@@ -436,7 +448,46 @@ public sealed partial class BlacksmithEntity : XEntity
     /// <returns>Whether this hero still owns a counter action.</returns>
     public bool HasPurchase(int heroId)
     {
-        return orders.Any(order => order.heroId == heroId);
+        foreach (var order in orders)
+            if (order.heroId == heroId)
+                return true;
+
+        return false;
+    }
+
+    /// <summary>Checks the original buyer without copying the order or other pending actions.</summary>
+    /// <param name="purchaseId">Exact reservation reaching its payment boundary.</param>
+    /// <param name="heroId">Owner of the first matching reservation.</param>
+    /// <returns>Whether that action still exists.</returns>
+    public bool TryGetBuyer(string purchaseId, out int heroId)
+    {
+        foreach (var order in orders)
+        {
+            if (order.purchaseId != purchaseId)
+                continue;
+
+            heroId = order.heroId;
+
+            return true;
+        }
+
+        heroId = 0;
+
+        return false;
+    }
+
+    /// <summary>Freezes only the buyer identities needed by the service and dispatch clocks.</summary>
+    /// <returns>Detached identities in reservation order, including final waits.</returns>
+    public int[] CapturePurchaseHeroes()
+    {
+        if (orders.Count == 0)
+            return Array.Empty<int>();
+
+        var result = new int[orders.Count];
+        for (int index = 0; index < orders.Count; index++)
+            result[index] = orders[index].heroId;
+
+        return result;
     }
 
     /// <summary>Releases only the matching reservation or completed counter action.</summary>
@@ -570,68 +621,28 @@ public sealed partial class BlacksmithEntity : XEntity
             baseArmor = HeroEntity.ReadBase(heroId, level, star, 4107)
         };
 
-        if (village.manor.auraLevel > 0)
-            HomeVillageEntity.AddAuraModifiers(village, result.modifiers);
-
         result.equipment = village.blacksmith.Worn(heroId).Select(VillageCopy.Copy).ToArray();
         result.equipmentIds = result.equipment.Select(item => item.id).ToArray();
-        int attack = 0;
-        int health = 0;
-        int armor = 0;
-        foreach (var item in result.equipment)
-        {
-            var row = Config.Excel.blacksmithEnhanceConfig[item.recipeId * 100 + item.level];
-            attack += row.Attack;
-            health += row.Health;
-            armor += row.Armor;
-            foreach (int id in item.affixes)
-            {
-                var affix = Config.Excel.blacksmithAffixPackConfig[id];
-                result.modifiers.TryGetValue(affix.AttributeID, out int value);
-                result.modifiers[affix.AttributeID] = checked(value + affix.AttributeValue);
-            }
-        }
-
-        // Apply trade-specific fixed values before the existing star and equipment percentage calculation.
-        int trade = Config.Excel.blacksmithHeroConfig[heroId].Trade;
-        foreach (var attribute in HomeVillageEntity.StatueAttributes(village))
-        {
-            var row = Config.Excel.statueAttributeConfig[attribute.id];
-            if (row.Trade != trade)
-                continue;
-
-            switch (row.BaseID)
-            {
-                case 4100:
-                    attack = checked(attack + attribute.value);
-                    break;
-                case 4101:
-                    health = checked(health + attribute.value);
-                    break;
-                case 4107:
-                    armor = checked(armor + attribute.value);
-                    break;
-                default:
-                    throw new InvalidOperationException($"Unsupported statue attribute {attribute.id}.");
-            }
-        }
-
-        result.equipmentAttack = HeroEntity.ReadBase(heroId, level, star, 4100,
-            checked(attack + Bonus(4100)), Bonus(4112)) - result.baseAttack;
-        result.equipmentHealth = HeroEntity.ReadBase(heroId, level, star, 4101,
-            checked(health + Bonus(4101)), Bonus(4113)) - result.baseHealth;
-        result.equipmentArmor = HeroEntity.ReadBase(heroId, level, star, 4107,
-            checked(armor + Bonus(4107)), Bonus(4114)) - result.baseArmor;
+        result.equipmentHealth = CalculateEquipment(village, heroId, level, star, result.baseHealth, result);
 
         var rule = Config.Excel.fightRuleConfig[Config.Excel.exploreDispatchSettingConfig[1].HuntingRuleID];
         result.power = FightResolver.NormalizeHero(result, rule, out _, out _, out _);
 
         return result;
+    }
 
-        int Bonus(int id)
-        {
-            return result.modifiers.TryGetValue(id, out int value) ? value : 0;
-        }
+    /// <summary>Reads equipped health in original units without creating display or battle data.</summary>
+    /// <param name="village">Exact committed, preview or transaction state.</param>
+    /// <param name="heroId">Owned hero.</param>
+    /// <returns>Base and equipped health using the display projection's integer arithmetic.</returns>
+    internal static long ReadEquippedHealth(HomeVillageSave village, int heroId)
+    {
+        int star = HeroEntity.ReadStar(village, heroId);
+        int level = HeroEntity.ReadLevel(village, heroId);
+        int baseHealth = HeroEntity.ReadBase(heroId, level, star, 4101);
+        int equipment = CalculateEquipment(village, heroId, level, star, baseHealth, null);
+
+        return checked((long)baseHealth + equipment);
     }
 
     /// <summary>Validates and mutates only an isolated save candidate.</summary>
@@ -668,6 +679,72 @@ public sealed partial class BlacksmithEntity : XEntity
                 return 0;
             default:
                 throw new InvalidOperationException("Unsupported forge operation: " + action);
+        }
+    }
+
+    /// <summary>Applies ordered worn items and statues, expanding other attributes only for a full projection.</summary>
+    /// <param name="village">State being evaluated.</param>
+    /// <param name="heroId">Actual hero key.</param>
+    /// <param name="level">Hero level from this state.</param>
+    /// <param name="star">Current or preview star.</param>
+    /// <param name="baseHealth">Already evaluated ungeared health.</param>
+    /// <param name="display">Optional destination of modifiers, attack and armor.</param>
+    /// <returns>Equipped health delta after the common star and percentage calculation.</returns>
+    private static int CalculateEquipment(HomeVillageSave village, int heroId, int level, int star,
+        int baseHealth, BlacksmithAttributes display)
+    {
+        var modifiers = display?.modifiers;
+        var bonuses = HomeVillageEntity.AddAuraModifiers(village, modifiers);
+        (int attack, int health, int armor) values = default;
+        for (int slot = 0; slot < 3; slot++)
+        {
+            if (!village.blacksmith.Owners(slot).TryGetValue(heroId, out var item))
+                continue;
+
+            var row = Config.Excel.blacksmithEnhanceConfig[item.recipeId * 100 + item.level];
+            if (display != null)
+            {
+                values.attack += row.Attack;
+                values.armor += row.Armor;
+            }
+
+            values.health += row.Health;
+            foreach (int id in item.affixes)
+            {
+                var affix = Config.Excel.blacksmithAffixPackConfig[id];
+                if (modifiers != null)
+                {
+                    modifiers.TryGetValue(affix.AttributeID, out int value);
+                    modifiers[affix.AttributeID] = checked(value + affix.AttributeValue);
+                }
+                else if (affix.AttributeID == 4101)
+                    bonuses.flat = checked(bonuses.flat + affix.AttributeValue);
+                else if (affix.AttributeID == 4113)
+                    bonuses.percent = checked(bonuses.percent + affix.AttributeValue);
+            }
+        }
+
+        int trade = Config.Excel.blacksmithHeroConfig[heroId].Trade;
+        values = HomeVillageEntity.AddStatueAttributes(village, trade, values, display == null);
+        if (display != null)
+        {
+            display.equipmentAttack = HeroEntity.ReadBase(heroId, level, star, 4100,
+                checked(values.attack + Bonus(4100)), Bonus(4112)) - display.baseAttack;
+            bonuses.flat = Bonus(4101);
+            bonuses.percent = Bonus(4113);
+        }
+
+        int health = HeroEntity.ReadBase(heroId, level, star, 4101,
+            checked(values.health + bonuses.flat), bonuses.percent) - baseHealth;
+        if (display != null)
+            display.equipmentArmor = HeroEntity.ReadBase(heroId, level, star, 4107,
+                checked(values.armor + Bonus(4107)), Bonus(4114)) - display.baseArmor;
+
+        return health;
+
+        int Bonus(int id)
+        {
+            return modifiers.TryGetValue(id, out int value) ? value : 0;
         }
     }
 

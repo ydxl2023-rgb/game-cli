@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System;
 using Oathx.Entity;
-using UnityEngine;
 
 /// <summary>Supported ownership domains of building conditions.</summary>
 public enum HomeBuildingConditionOwner
@@ -70,11 +69,21 @@ public sealed class BuildingEntity : XEntity
     /// <summary>Levels keyed by stable building instance ID.</summary>
     private readonly Dictionary<int, int> levels;
 
+    /// <summary>Resolved service groups for the current configuration load.</summary>
+    private BuildingServiceIndex serviceIndex;
+
     /// <summary>Restores a private copy of the committed building collection.</summary>
     /// <param name="saved">Persisted building levels.</param>
     public BuildingEntity(Dictionary<int, int> saved)
     {
         levels = new Dictionary<int, int>(saved);
+    }
+
+    /// <summary>Releases all service configuration references with the owning village.</summary>
+    public override void Destroy()
+    {
+        serviceIndex = null;
+        base.Destroy();
     }
 
     /// <summary>Reads the level of a building, including an unrepaired building.</summary>
@@ -239,34 +248,14 @@ public sealed class BuildingEntity : XEntity
 
     /// <summary>Resolves every current food or medicine in the original goods order.</summary>
     /// <param name="buildingId">Configured service building.</param>
-    /// <returns>Detached values derived from the actual building level.</returns>
-    public BuildingService[] GetServices(int buildingId)
+    /// <returns>Immutable services for the current level and configuration.</returns>
+    public BuildingServices GetServices(int buildingId)
     {
         int levelId = buildingId * 1000 + Math.Max(1, Level(buildingId));
-        var level = Config.Excel.homeBuildingLevelConfig[levelId];
-        var services = new List<BuildingService>();
-        foreach (var good in Config.Excel.homeBuildingGoodsConfig.Values
-            .Where(row => row.LevelID == levelId).OrderBy(row => row.Order))
-        {
-            if (good.RecoveryPercent < 0)
-                throw new InvalidOperationException("Service recovery configuration is unresolved: " + good.ID);
+        if (serviceIndex == null || !serviceIndex.IsCurrent())
+            serviceIndex = new BuildingServiceIndex();
 
-            var item = Config.Excel.homeBuildingItemConfig[good.ProductID];
-
-            var service = new BuildingService
-            {
-                buildingId = buildingId,
-                materialId = good.MaterialID,
-                productId = good.ProductID,
-                price = Mathf.RoundToInt(good.ServiceBasePrice * (1f + level.PricePercent / 100f)),
-                seconds = item.UseSeconds - level.CutSeconds,
-                recoveryPercent = good.RecoveryPercent
-            };
-
-            services.Add(service);
-        }
-
-        return services.ToArray();
+        return serviceIndex.Read(buildingId, levelId);
     }
 
     /// <summary>Revalidates the complete displayed operation against the committed aggregate.</summary>

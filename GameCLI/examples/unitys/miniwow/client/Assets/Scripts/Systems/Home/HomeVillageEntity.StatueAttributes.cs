@@ -10,22 +10,22 @@ public sealed partial class HomeVillageEntity
     public Dictionary<int, int> ReadStatueAttributes(bool additional)
     {
         var totals = new Dictionary<int, int>();
-        foreach (var attribute in StatueAttributes(state))
-        {
-            if (attribute.additional != additional)
-                continue;
-
-            totals.TryGetValue(attribute.id, out int previous);
-            totals[attribute.id] = checked(previous + attribute.value);
-        }
+        AddStatueAttributes(state, 0, default, false, totals, additional);
 
         return totals;
     }
 
-    /// <summary>Enumerates each occupied part once, including only its current level and saved rolls.</summary>
-    /// <param name="village">Committed state or the caller's isolated preview.</param>
-    /// <returns>Original attribute IDs and fixed values with their overview section.</returns>
-    internal static IEnumerable<(int id, int value, bool additional)> StatueAttributes(HomeVillageSave village)
+    /// <summary>Walks definition, part and rolled values once in their original order.</summary>
+    /// <param name="village">Committed state or isolated preview.</param>
+    /// <param name="trade">Hero trade for equipped values.</param>
+    /// <param name="values">Equipment contributions before the statue step.</param>
+    /// <param name="healthOnly">Skip unrelated hero attributes when reading health.</param>
+    /// <param name="overview">Optional overview destination keyed by the original attribute ID.</param>
+    /// <param name="additional">Whether the overview requests rolled values.</param>
+    /// <returns>Fixed hero values before applying star and affix bonuses.</returns>
+    internal static (int attack, int health, int armor) AddStatueAttributes(HomeVillageSave village,
+        int trade, (int attack, int health, int armor) values, bool healthOnly,
+        Dictionary<int, int> overview = null, bool additional = false)
     {
         foreach (var item in village.totems.Values)
         {
@@ -35,13 +35,50 @@ public sealed partial class HomeVillageEntity
             var seal = Excel.totemConfig[item.defId];
             var part = Excel.statuePartConfig[village.StatuePartId(seal.Part)];
             for (int i = 0; i < seal.AttributeIDs.Count; i++)
-                yield return (seal.AttributeIDs[i], seal.AttributeValues[i], false);
+                Apply(seal.AttributeIDs[i], seal.AttributeValues[i], false);
 
             for (int i = 0; i < part.AttributeIDs.Count; i++)
-                yield return (part.AttributeIDs[i], part.AttributeValues[i], false);
+                Apply(part.AttributeIDs[i], part.AttributeValues[i], false);
 
             foreach (var roll in item.attrList)
-                yield return (roll.defId, roll.value, true);
+                Apply(roll.defId, roll.value, true);
+        }
+
+        return values;
+
+        void Apply(int id, int amount, bool rolled)
+        {
+            if (overview != null)
+            {
+                if (rolled == additional)
+                {
+                    overview.TryGetValue(id, out int previous);
+                    overview[id] = checked(previous + amount);
+                }
+            }
+            else
+            {
+                var row = Excel.statueAttributeConfig[id];
+                if (row.Trade == trade)
+                {
+                    switch (row.BaseID)
+                    {
+                        case 4100:
+                            if (!healthOnly)
+                                values.attack = checked(values.attack + amount);
+                            break;
+                        case 4101:
+                            values.health = checked(values.health + amount);
+                            break;
+                        case 4107:
+                            if (!healthOnly)
+                                values.armor = checked(values.armor + amount);
+                            break;
+                        default:
+                            throw new System.InvalidOperationException("Unsupported statue attribute " + id + ".");
+                    }
+                }
+            }
         }
     }
 }

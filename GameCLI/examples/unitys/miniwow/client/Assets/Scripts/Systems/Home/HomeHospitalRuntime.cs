@@ -50,14 +50,15 @@ public sealed class HomeHospitalRuntime
     /// <param name="home">Existing village and actor owner.</param>
     public void RetireRoutes(HomeEntity home)
     {
-        var visits = home.village.CaptureHospitalVisits().ToDictionary(visit => visit.heroId);
         var forge = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
         bool gathering = scene.IsGatheringPresented() || RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>();
         foreach (int heroId in routes.Keys.ToArray())
-            if (!visits.TryGetValue(heroId, out var visit)
-                || visit.visitId != routes[heroId].visitId || visit.phase != routes[heroId].phase
-                || IsBusy(home, forge, visit, gathering))
+        {
+            var route = routes[heroId];
+            if (!home.village.MatchesHospitalRoute(heroId, route.visitId, route.phase)
+                || IsBusy(home, forge, heroId, gathering))
                 RemoveRoute(home, heroId);
+        }
     }
 
     /// <summary>Moves real patients and reports exact arrivals without committing treatment or money.</summary>
@@ -65,16 +66,17 @@ public sealed class HomeHospitalRuntime
     /// <param name="elapsed">Current world simulation interval.</param>
     public void Tick(HomeEntity home, float elapsed)
     {
-        var visits = home.village.CaptureHospitalVisits().ToDictionary(visit => visit.heroId);
-        interiors.RemoveWhere(id => !visits.Values.Any(visit => visit.visitId == id
-            && visit.phase == HospitalVisitPhase.Healing));
-        exits.RemoveWhere(id => !visits.Values.Any(visit => visit.visitId == id
-            && visit.phase == HospitalVisitPhase.Leaving));
+        // Synchronous arrivals can change the village while this pass is in progress.
+        var visits = home.village.CaptureHospitalVisits();
+        if (interiors.Count > 0)
+            RetireVisits(interiors, visits, HospitalVisitPhase.Healing);
+        if (exits.Count > 0)
+            RetireVisits(exits, visits, HospitalVisitPhase.Leaving);
 
         var view = scene.GetHospitalView();
         var forge = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
         bool gathering = scene.IsGatheringPresented() || RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>();
-        foreach (var visit in visits.Values)
+        foreach (var visit in visits)
         {
             if (visit.phase == HospitalVisitPhase.Complete)
             {
@@ -88,7 +90,7 @@ public sealed class HomeHospitalRuntime
                 ? home.village.configuration.ActorID : Config.Excel.recruitHeroConfig[visit.heroId].ActorID;
             var actor = home.FindActor(actorId);
             bool waiting = visit.phase == HospitalVisitPhase.Waiting;
-            if (!actor || IsBusy(home, forge, visit, gathering)
+            if (!actor || IsBusy(home, forge, visit.heroId, gathering)
                 || (waiting && visit.waitReason == HospitalWaitReason.Busy))
             {
                 routes.Remove(visit.heroId);
@@ -176,7 +178,7 @@ public sealed class HomeHospitalRuntime
 
         if (view)
         {
-            view.Retain(visits.Values.Where(visit => visit.phase != HospitalVisitPhase.Complete)
+            view.Retain(visits.Where(visit => visit.phase != HospitalVisitPhase.Complete)
                 .Select(visit => visit.heroId).ToArray());
             view.Tick(elapsed);
         }
@@ -196,23 +198,53 @@ public sealed class HomeHospitalRuntime
             view.Clear();
     }
 
+    /// <summary>Releases obsolete presentation identities before this patient pass.</summary>
+    /// <param name="owners">Active interior or exit owners.</param>
+    /// <param name="visits">Frozen patients for this pass.</param>
+    /// <param name="phase">Stage that keeps an owner active.</param>
+    private static void RetireVisits(HashSet<string> owners, HospitalVisitSave[] visits, HospitalVisitPhase phase)
+    {
+        List<string> retired = null;
+        foreach (string id in owners)
+        {
+            bool current = false;
+            foreach (var visit in visits)
+            {
+                if (visit.visitId != id || visit.phase != phase)
+                    continue;
+
+                current = true;
+                break;
+            }
+
+            if (!current)
+            {
+                retired ??= new List<string>();
+                retired.Add(id);
+            }
+        }
+
+        if (retired != null)
+            owners.ExceptWith(retired);
+    }
+
     /// <summary>Reads current action owners without implementing another hero AI.</summary>
     /// <param name="home">Shared transaction and actor owner.</param>
     /// <param name="forge">Current equipment order entity.</param>
-    /// <param name="visit">Exact current hospital visit.</param>
+    /// <param name="heroId">Current patient identity.</param>
     /// <param name="gathering">Whether the existing battle presentation owns the world party.</param>
     /// <returns>Whether a higher existing owner currently prevents this world projection.</returns>
-    private bool IsBusy(HomeEntity home, BlacksmithEntity forge, HospitalVisitSave visit, bool gathering)
+    private bool IsBusy(HomeEntity home, BlacksmithEntity forge, int heroId, bool gathering)
     {
-        if (gathering || home.village.IsDispatched(visit.heroId))
+        if (gathering || home.village.IsDispatched(heroId))
             return true;
 
-        if (home.village.IsHospitalServing(visit.heroId))
+        if (home.village.IsHospitalServing(heroId))
             return false;
 
-        return forge.HasPurchase(visit.heroId)
-            || home.village.CapturePendingTaxes().Any(entry => entry.heroId == visit.heroId)
-            || home.village.IsInnServing(visit.heroId);
+        return forge.HasPurchase(heroId)
+            || home.village.HasPendingTax(heroId)
+            || home.village.IsInnServing(heroId);
     }
 
     /// <summary>Stops movement only while its exact hospital route remains the current owner.</summary>

@@ -16,7 +16,27 @@ public sealed partial class HomeVillageEntity
     /// <returns>Detached visits without exposing mutable transaction data.</returns>
     public HospitalVisitSave[] CaptureHospitalVisits()
     {
-        return state.hospital.visits.Values.Select(VillageCopy.Copy).ToArray();
+        var visits = state.hospital.visits;
+        if (visits.Count == 0)
+            return Array.Empty<HospitalVisitSave>();
+
+        var result = new HospitalVisitSave[visits.Count];
+        int index = 0;
+        foreach (var visit in visits.Values)
+            result[index++] = VillageCopy.Copy(visit);
+
+        return result;
+    }
+
+    /// <summary>Matches a route to its exact visit without projecting the whole queue.</summary>
+    /// <param name="heroId">Hero currently assigned to the route.</param>
+    /// <param name="visitId">Receipt captured when movement began.</param>
+    /// <param name="phase">Stage that owns the movement.</param>
+    /// <returns>Whether the visit still owns this route.</returns>
+    public bool MatchesHospitalRoute(int heroId, string visitId, HospitalVisitPhase phase)
+    {
+        return state.hospital.visits.TryGetValue(heroId, out var visit)
+            && visit.visitId == visitId && visit.phase == phase;
     }
 
     /// <summary>Reads a visit's clock without exposing the mutable service record.</summary>

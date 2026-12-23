@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using Oathx.Widget;
 using Spine.Unity;
 using UnityEngine;
@@ -74,6 +76,10 @@ public sealed class ReqHeroUpgrade : UIRequestEvent
 [Config("Assets/Data/Widgets/Hero/UIHero.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public sealed class UIHero : UIWidget<VMHero>
 {
+    /// <summary>Path plans expire with the corresponding generated ability table.</summary>
+    private static readonly ConditionalWeakTable<IReadOnlyDictionary<int, Ability>, DetailArt> detailArt =
+        new ConditionalWeakTable<IReadOnlyDictionary<int, Ability>, DetailArt>();
+
     /// <summary>Deployed horizontal roster.</summary>
     [SerializeField]
     private ScrollRect deployed;
@@ -439,9 +445,9 @@ public sealed class UIHero : UIWidget<VMHero>
 
         // Request detail art with the roster so a page turn can bind it alongside the live skeleton.
         var resources = UIResourceManager.GetSingleton();
-        var icons = heroAbilityConfig.Values.Select(skill => skill.Icon);
-        foreach (string path in backgrounds.Concat(qualities).Concat(trades).Concat(icons).Distinct())
-            resources.LoadAsync<Sprite>(path, null);
+        var art = detailArt.GetOrCreateValue(heroAbilityConfig);
+        foreach (string path in art.Paths(backgrounds, qualities, trades))
+            resources.PreloadAsync<Sprite>(path);
 
         vm.CloseClick = Send<ReqHeroClose>;
         vm.DeployClick = Send<ReqHeroDeploy>;
@@ -517,6 +523,36 @@ public sealed class UIHero : UIWidget<VMHero>
         vm.RosterVisible = true;
 
         return true;
+    }
+
+    /// <summary>Shares path strings across page instances without retaining widgets or Unity assets.</summary>
+    private sealed class DetailArt
+    {
+        /// <summary>Serialized inputs in their original order, including duplicates.</summary>
+        private string[] sources;
+
+        /// <summary>Distinct addresses in first-request order.</summary>
+        private string[] paths;
+
+        /// <summary>Rebuilds only when the prefab art changes within this configuration.</summary>
+        /// <param name="backs">Detail backgrounds by quality.</param>
+        /// <param name="badges">Detail badges by quality.</param>
+        /// <param name="icons">Profession icons in filter order.</param>
+        /// <returns>The original preload sequence, including configured skill icons.</returns>
+        public string[] Paths(string[] backs, string[] badges, string[] icons)
+        {
+            int offset = backs.Length + badges.Length;
+            if (sources == null || sources.Length != offset + icons.Length
+                || !sources.AsSpan(0, backs.Length).SequenceEqual(backs)
+                || !sources.AsSpan(backs.Length, badges.Length).SequenceEqual(badges)
+                || !sources.AsSpan(offset).SequenceEqual(icons))
+            {
+                sources = backs.Concat(badges).Concat(icons).ToArray();
+                paths = sources.Concat(heroAbilityConfig.Values.Select(skill => skill.Icon)).Distinct().ToArray();
+            }
+
+            return paths;
+        }
     }
 
     /// <summary>Moves both rosters back to the start only after a filter change.</summary>

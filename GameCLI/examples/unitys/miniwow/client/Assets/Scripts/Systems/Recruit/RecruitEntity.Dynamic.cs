@@ -505,7 +505,7 @@ public sealed partial class RecruitEntity
     /// <param name="tasks">Actual task activation and progress.</param>
     private static void RecordCallTaskProgress(HomeVillageSave next, TaskCollectionEntity tasks)
     {
-        foreach (var task in tasks.GetTasks())
+        foreach (var task in tasks.GetActiveTasks(ETaskConditionType.HeroRecruitmentCount))
         {
             if (!task.AcceptsUnfilteredCount(ETaskConditionType.HeroRecruitmentCount))
                 continue;

@@ -5,6 +5,15 @@ using System.Linq;
 /// <summary>Random encounters and tax use the existing village transaction boundary.</summary>
 public sealed partial class HomeVillageEntity
 {
+    /// <summary>Outstanding receipts in committed ledger order, including multiple bags per hero.</summary>
+    private readonly List<HomeHeroTaxSave> pendingTaxes = new List<HomeHeroTaxSave>();
+
+    /// <summary>Distinct heroes with at least one outstanding tax or material bag.</summary>
+    private readonly HashSet<int> taxCarriers = new HashSet<int>();
+
+    /// <summary>Unique carriers in the order of their first outstanding receipt.</summary>
+    private readonly List<int> taxCarrierOrder = new List<int>();
+
     /// <summary>Unflushed elapsed time for the on-screen production counter.</summary>
     private IdleProductionSave previewIdle;
 
@@ -84,15 +93,26 @@ public sealed partial class HomeVillageEntity
         return state.tax.entries.Values.Select(VillageCopy.Copy).ToArray();
     }
 
+    /// <summary>Checks current tax ownership without copying the hero's deliveries.</summary>
+    /// <param name="heroId">Hero whose world action is being considered.</param>
+    /// <returns>Whether at least one committed bag still needs delivery.</returns>
+    public bool HasPendingTax(int heroId)
+    {
+        return taxCarriers.Contains(heroId);
+    }
+
     /// <summary>Captures only outstanding tax and material bags for actual village navigation.</summary>
     /// <returns>Detached pending hero deliveries.</returns>
     public HomeHeroTaxSave[] CapturePendingTaxes()
     {
-        var pending = state.tax.entries.Values.Where(TaxEntity.IsPending).ToArray();
-        if (pending.Length == 0)
+        if (pendingTaxes.Count == 0)
             return Array.Empty<HomeHeroTaxSave>();
 
-        return pending.Select(VillageCopy.Copy).ToArray();
+        var result = new HomeHeroTaxSave[pendingTaxes.Count];
+        for (int index = 0; index < result.Length; index++)
+            result[index] = VillageCopy.Copy(pendingTaxes[index]);
+
+        return result;
     }
 
     /// <summary>Claims the original event reward separately from monster gold and tax.</summary>
@@ -242,6 +262,68 @@ public sealed partial class HomeVillageEntity
     internal ExploreRandomEventSave[] CaptureMapEvents()
     {
         return state.explore.randomEvents.Values.Select(VillageCopy.Copy).ToArray();
+    }
+
+    /// <summary>Checks a dispatch input without applying a committed index to an independent candidate.</summary>
+    /// <param name="saved">State used for this dispatch decision.</param>
+    /// <param name="heroId">Potential explorer.</param>
+    /// <param name="owner">Village supplying the state, or null for a detached rule call.</param>
+    /// <returns>Whether the supplied state still has a delivery for this hero.</returns>
+    internal static bool IsTaxCarrier(HomeVillageSave saved, int heroId, HomeVillageEntity owner)
+    {
+        if (owner && ReferenceEquals(owner.state.tax, saved.tax))
+            return owner.HasPendingTax(heroId);
+
+        foreach (var entry in saved.tax.entries.Values)
+            if (entry.heroId == heroId && TaxEntity.IsPending(entry))
+                return true;
+
+        return false;
+    }
+
+    /// <summary>Freezes ownership for one service pass or a counter loop that can publish events.</summary>
+    /// <param name="forge">Optional source of higher-priority counter reservations.</param>
+    /// <returns>Distinct buyers followed by other carriers in first-receipt order.</returns>
+    internal int[] CaptureBusyHeroes(BlacksmithEntity forge = null)
+    {
+        var buyers = forge ? forge.CapturePurchaseHeroes() : Array.Empty<int>();
+        if (taxCarriers.Count == 0)
+            return buyers;
+
+        if (buyers.Length == 0)
+            return taxCarrierOrder.ToArray();
+
+        var reserved = new HashSet<int>(buyers);
+        int count = buyers.Length + taxCarriers.Count;
+        foreach (int buyer in buyers)
+            if (taxCarriers.Contains(buyer))
+                count--;
+
+        var result = new int[count];
+        buyers.CopyTo(result, 0);
+        int index = buyers.Length;
+        foreach (int carrier in taxCarrierOrder)
+            if (!reserved.Contains(carrier))
+                result[index++] = carrier;
+
+        return result;
+    }
+
+    /// <summary>Rebuilds membership only on load and publication of an isolated tax domain.</summary>
+    private void IndexTaxDeliveries()
+    {
+        pendingTaxes.Clear();
+        taxCarriers.Clear();
+        taxCarrierOrder.Clear();
+        foreach (var entry in state.tax.entries.Values)
+        {
+            if (!TaxEntity.IsPending(entry))
+                continue;
+
+            pendingTaxes.Add(entry);
+            if (taxCarriers.Add(entry.heroId))
+                taxCarrierOrder.Add(entry.heroId);
+        }
     }
 
     /// <summary>Commits the nonrefundable horn and frozen attempt at successful assembly.</summary>

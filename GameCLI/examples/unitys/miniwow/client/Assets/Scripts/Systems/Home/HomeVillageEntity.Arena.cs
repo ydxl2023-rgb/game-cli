@@ -30,7 +30,7 @@ public sealed partial class HomeVillageSave
     /// <param name="team">Previously validated attacking owners.</param>
     /// <param name="tasks">Task activations at the time of settlement.</param>
     /// <returns>Whether the candidate can be persisted.</returns>
-    internal bool SettleArena(long revision, ArenaRecord result, int[] team, IEnumerable<TaskEntity> tasks)
+    internal bool SettleArena(long revision, ArenaRecord result, int[] team, ReadOnlySpan<TaskEntity> tasks)
     {
         int ticket = Excel.arenaSettingConfig[1].TicketItemID;
         if (arena.revision != revision || arena.pending != 0 || !arena.opponents.Contains(result.uid)
@@ -248,7 +248,7 @@ public sealed partial class HomeVillageEntity
 
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var next = Candidate(VillageWrite.Arena | VillageWrite.Daily | VillageWrite.Trial);
-        if (!next.SettleArena(revision, result, team, tasks.GetTasks()))
+        if (!next.SettleArena(revision, result, team, tasks.GetActiveTasks(ETaskConditionType.PVPTimes)))
             return false;
 
         Commit(next);

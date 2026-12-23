@@ -45,6 +45,9 @@ public interface ITaskRewardReceiver
 /// <summary>Owns one issued task's configuration, completion rules, progress and claim state.</summary>
 public sealed class TaskEntity : XEntity
 {
+    /// <summary>Owner of issued tasks only. Daily and trial projections are independent.</summary>
+    private readonly TaskCollectionEntity owner;
+
     /// <summary>The exported definition used by all rules for this instance.</summary>
     public Config.Task configuration
     { get; private set; }
@@ -75,6 +78,14 @@ public sealed class TaskEntity : XEntity
         configuration = definition;
     }
 
+    /// <summary>Associates an issued task with its progress index.</summary>
+    /// <param name="definition">Validated task configuration.</param>
+    /// <param name="collection">Collection publishing this instance.</param>
+    internal TaskEntity(Config.Task definition, TaskCollectionEntity collection) : this(definition)
+    {
+        owner = collection;
+    }
+
     /// <summary>Restores a validated local task receipt without executing rewards again.</summary>
     /// <param name="savedProgress">Saved absolute progress.</param>
     /// <param name="savedStatus">Saved stable task status.</param>
@@ -90,10 +101,13 @@ public sealed class TaskEntity : XEntity
             || (savedStatus != TaskStatus.Active && savedProgress != configuration.FinishValue))
             throw new InvalidOperationException("Invalid saved task receipt: " + configuration.ID);
 
+        bool wasActive = status == TaskStatus.Active;
         progress = savedProgress;
         status = savedStatus;
         forgeBaseline = savedBaseline;
         forgeCarry = savedCarry;
+        if (wasActive != (status == TaskStatus.Active))
+            owner?.RefreshActivity(this);
     }
 
     /// <summary>Starts counting new pieces without granting credit for past manufacture.</summary>
@@ -135,7 +149,10 @@ public sealed class TaskEntity : XEntity
 
         progress = next;
         if (progress == configuration.FinishValue)
+        {
             status = TaskStatus.Completed;
+            owner?.RefreshActivity(this);
+        }
 
         return true;
     }

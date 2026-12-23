@@ -135,10 +135,18 @@ public sealed class InnEntity : XEntity
     public int buildingId
     { get { return 60017; } }
 
+    /// <summary>Captures a detached array for existing external review observers.</summary>
+    /// <param name="village">Current building collection.</param>
+    /// <returns>An independent array of immutable services.</returns>
+    public BuildingService[] CaptureServices(HomeVillageEntity village)
+    {
+        return ReadServices(village).ToArray();
+    }
+
     /// <summary>Reads every unlocked food in the original configured order.</summary>
     /// <param name="village">Current building collection.</param>
-    /// <returns>Detached service definitions.</returns>
-    public BuildingService[] CaptureServices(HomeVillageEntity village)
+    /// <returns>Read-only recipes for the current level.</returns>
+    public BuildingServices ReadServices(HomeVillageEntity village)
     {
         return village.buildings.GetServices(buildingId);
     }
@@ -247,8 +255,7 @@ public sealed class InnEntity : XEntity
 
         if (action == InnAction.Craft)
         {
-            var foods = CaptureServices(village);
-            var food = productId == 0 ? foods[0] : foods.FirstOrDefault(item => item.productId == productId);
+            var food = ReadServices(village).FindRecipe(productId);
 
             return food != null && Craft(next, food);
         }
@@ -482,7 +489,7 @@ public sealed class InnEntity : XEntity
             return InnWaitReason.Full;
 
         bool stocked = false;
-        foreach (var item in CaptureServices(village))
+        foreach (var item in ReadServices(village))
         {
             if (!next.items.TryGetValue(item.productId, out long stock) || stock <= 0)
                 continue;
@@ -544,7 +551,7 @@ public sealed class InnEntity : XEntity
             return false;
 
         var setting = Config.Excel.homeInnSettingConfig[buildingId];
-        var foods = CaptureServices(village);
+        var foods = ReadServices(village);
         bool changed = false;
         if (saved.workId != null)
         {

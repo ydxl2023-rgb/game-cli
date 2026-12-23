@@ -13,7 +13,7 @@ public static class VillageTaskObservations
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
         var blacksmith = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
         BlacksmithSave saved = null;
-        foreach (var task in tasks.GetTasks())
+        foreach (var task in tasks.GetActiveTasks())
         {
             if (task.status != TaskStatus.Active)
                 continue;
@@ -102,7 +102,7 @@ public static class VillageTaskObservations
         }
 
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-        foreach (var task in tasks.GetTasks())
+        foreach (var task in tasks.GetActiveTasks())
         {
             var condition = task.configuration.TaskConditionType;
             if (task.status == TaskStatus.Active && (condition == ETaskConditionType.HaveStatueNumber

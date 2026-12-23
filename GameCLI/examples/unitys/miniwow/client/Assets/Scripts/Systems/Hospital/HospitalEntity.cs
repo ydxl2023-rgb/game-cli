@@ -155,10 +155,18 @@ public sealed class HospitalEntity : XEntity
     public int buildingId
     { get { return 60018; } }
 
+    /// <summary>Captures a detached array for existing external review observers.</summary>
+    /// <param name="village">Current building collection.</param>
+    /// <returns>An independent array of immutable services.</returns>
+    public BuildingService[] CaptureServices(HomeVillageEntity village)
+    {
+        return ReadServices(village).ToArray();
+    }
+
     /// <summary>Reads every unlocked medicine in the original configured order.</summary>
     /// <param name="village">Current building collection.</param>
-    /// <returns>Detached service definitions.</returns>
-    public BuildingService[] CaptureServices(HomeVillageEntity village)
+    /// <returns>Read-only recipes for the current level.</returns>
+    public BuildingServices ReadServices(HomeVillageEntity village)
     {
         return village.buildings.GetServices(buildingId);
     }
@@ -268,9 +276,7 @@ public sealed class HospitalEntity : XEntity
 
         if (action == HospitalAction.Craft)
         {
-            var medicines = CaptureServices(village);
-            var medicine = productId == 0 ? medicines[0]
-                : medicines.FirstOrDefault(item => item.productId == productId);
+            var medicine = ReadServices(village).FindRecipe(productId);
 
             return medicine != null && Craft(next, medicine);
         }
@@ -285,13 +291,14 @@ public sealed class HospitalEntity : XEntity
     /// <returns>Whether a new visit was accepted.</returns>
     internal static bool Request(HomeVillageSave next, int heroId, bool firstTreatment = false)
     {
-        long health = HeroEntity.ReadHealth(next, heroId);
-        long maximum = HeroEntity.ReadMaxHealth(next, heroId);
-        if (!HeroResources.WorldReady(heroId) || !CanVisit(next, heroId)
-            || next.explore.IsAway(heroId) || InnEntity.IsServing(next, heroId)
-            || health >= maximum || health * 100 > maximum * 80 && !(firstTreatment && heroId == next.heroId)
-            || next.hospital.visits.TryGetValue(heroId, out var previous)
+        if (next.hospital.visits.TryGetValue(heroId, out var previous)
             && previous.phase != HospitalVisitPhase.Complete)
+            return false;
+
+        long health = HeroEntity.ReadHealth(next, heroId, out long maximum);
+        if (!HeroResources.WorldReady(heroId) || !CanVisit(next, heroId, health)
+            || next.explore.IsAway(heroId) || InnEntity.IsServing(next, heroId)
+            || health >= maximum || health * 100 > maximum * 80 && !(firstTreatment && heroId == next.heroId))
             return false;
 
         var visit = new HospitalVisitSave
@@ -427,10 +434,15 @@ public sealed class HospitalEntity : XEntity
             if (visit.phase != HospitalVisitPhase.Waiting && visit.phase != HospitalVisitPhase.GoingToWait)
                 continue;
 
-            bool busy = paused || busyHeroes.Contains(visit.heroId) || !CanVisit(next, visit.heroId)
-                || next.explore.IsAway(visit.heroId)
-                || InnEntity.IsServing(next, visit.heroId);
-            var reason = busy ? HospitalWaitReason.Busy : CheckService(next, village, tasks, visit, out _);
+            var reason = HospitalWaitReason.Busy;
+            if (!paused && !busyHeroes.Contains(visit.heroId))
+            {
+                long health = HeroEntity.ReadHealth(next, visit.heroId, out long maximum);
+                if (CanVisit(next, visit.heroId, health) && !next.explore.IsAway(visit.heroId)
+                    && !InnEntity.IsServing(next, visit.heroId))
+                    reason = CheckService(next, village, tasks, visit, out _, (health, maximum));
+            }
+
             if (visit.waitReason != reason)
             {
                 visit.waitReason = reason;
@@ -502,19 +514,29 @@ public sealed class HospitalEntity : XEntity
     /// <param name="tasks">Current prerequisites.</param>
     /// <param name="visit">Actual waiting or reserved hero.</param>
     /// <param name="medicine">First affordable stocked medicine in original order.</param>
+    /// <param name="waiting">Health already checked by this waiting pass, absent on actual arrival.</param>
     /// <returns>The actual rejection reason.</returns>
     private HospitalWaitReason CheckService(HomeVillageSave next, HomeVillageEntity village,
-        TaskCollectionEntity tasks, HospitalVisitSave visit, out BuildingService medicine)
+        TaskCollectionEntity tasks, HospitalVisitSave visit, out BuildingService medicine,
+        (long health, long maximum)? waiting = null)
     {
         medicine = null;
         int level = village.buildings.Level(buildingId);
         if (level == 0 || !village.buildings.IsAvailable(buildingId, tasks))
             return HospitalWaitReason.Locked;
 
-        if (!CanVisit(next, visit.heroId) || next.explore.IsAway(visit.heroId)
-            || HeroEntity.ReadHealth(next, visit.heroId) >= HeroEntity.ReadMaxHealth(next, visit.heroId)
-            || InnEntity.IsServing(next, visit.heroId))
-            return HospitalWaitReason.Busy;
+        if (waiting.HasValue)
+        {
+            if (waiting.Value.health >= waiting.Value.maximum)
+                return HospitalWaitReason.Busy;
+        }
+        else
+        {
+            long health = HeroEntity.ReadHealth(next, visit.heroId, out long maximum);
+            if (!CanVisit(next, visit.heroId, health) || next.explore.IsAway(visit.heroId)
+                || health >= maximum || InnEntity.IsServing(next, visit.heroId))
+                return HospitalWaitReason.Busy;
+        }
 
         int used = next.hospital.visits.Values.Count(item => item.heroId != visit.heroId
             && (item.phase == HospitalVisitPhase.GoingToHealing || item.phase == HospitalVisitPhase.Healing));
@@ -522,7 +544,7 @@ public sealed class HospitalEntity : XEntity
             return HospitalWaitReason.Full;
 
         bool stocked = false;
-        foreach (var item in CaptureServices(village))
+        foreach (var item in ReadServices(village))
         {
             if (!next.items.TryGetValue(item.productId, out long stock) || stock <= 0)
                 continue;
@@ -584,7 +606,7 @@ public sealed class HospitalEntity : XEntity
             return false;
 
         var setting = Config.Excel.homeHospitalSettingConfig[buildingId];
-        var medicines = CaptureServices(village);
+        var medicines = ReadServices(village);
         bool changed = false;
         if (saved.workId != null)
         {
@@ -630,13 +652,14 @@ public sealed class HospitalEntity : XEntity
     /// <summary>Rejects dead or unacknowledged heroes while higher-priority recovery owns them.</summary>
     /// <param name="saved">Detached or committed hero state.</param>
     /// <param name="heroId">Actual visitor identity.</param>
+    /// <param name="health">Health already read from the same input.</param>
     /// <returns>Whether living ownership permits a treatment intention.</returns>
-    private static bool CanVisit(HomeVillageSave saved, int heroId)
+    private static bool CanVisit(HomeVillageSave saved, int heroId, long health)
     {
         if (heroId <= 0 || heroId != saved.heroId && !saved.recruit.heroes.Contains(heroId))
             return false;
 
         return (heroId != saved.heroId || saved.recruitmentAcknowledged)
-            && HeroEntity.ReadHealth(saved, heroId) > 0 && !GraveyardEntity.IsVisiting(saved, heroId);
+            && health > 0 && !GraveyardEntity.IsVisiting(saved, heroId);
     }
 }

@@ -1,0 +1,42 @@
+{
+  "tag": "town1",
+  "mode": "town",
+  "tid": 35300,
+  "frames": 109215,
+  "seconds": 1800.5442785,
+  "main": {
+    "n": 107838,
+    "fps": 59.891890073282646,
+    "p50": 16.689600000063365,
+    "p95": 17.427400000002535,
+    "p99": 17.853000000059183,
+    "worst": 165.94630000000166,
+    "cpuPerFrame": 2.437684304234129,
+    "BperFrame": 30551.615469500546,
+    "medianB": 19912.0,
+    "draw": 252.0,
+    "focused": 0.7463973738385355,
+    "gt50": 1,
+    "gt100": 1,
+    "collections": 267
+  },
+  "sampleCostMedianMs": 6.4545,
+  "threadSamples": 33735,
+  "transactions": 51,
+  "commits": 51,
+  "rollbacks": 0,
+  "actionsReceived": 10793,
+  "actionsRejected": 0,
+  "passed": true,
+  "hashes": {
+    "Audit.exe": "4f310fb768efaa7d3d09c24b2860e4af57e78a232d1665ff7ebd50886cb5ce61",
+    "AuditAlloc.dll": "93fb1e7b3ef822bc140c0701f737a8221a043a54d9121c879e2cc8c39f1dad94",
+    "Audit_Data/boot.config": "babed1216a732c295cfb12525c7eb1bc424ee190235e779ef380d788d8325689",
+    "Audit_Data/Managed/Assembly-CSharp.dll": "13b0cb5a3a49f8ef96997f2c1df124a77b5e51c4af4198b71b423e0f84f44d7e",
+    "Audit_Data/Managed/Oathx.Sql.dll": "b21459ba369934d4f11cdde3efeae1d923054fa80e3bb3877a36c629bf2cc4ad",
+    "Audit_Data/Managed/Oathx.Bundle.dll": "f2e47ec7691124c9781bc52bec902e74641278486ecb7db8fc1fa51d448b7a17",
+    "Audit_Data/Managed/Oathx.Core.dll": "8f1f08685a131114600f535191acebc81ed69013fc269f7b25d9a584580a18e9",
+    "Audit_Data/Managed/Oathx.Entity.dll": "89d3efd34320acb77a122109246f1b1e5b3d5aed3977e2eaa3e95fa665a9089a",
+    "Audit_Data/Managed/LongTrace.dll": "9cae210ee4681dafa29d845feb5be52df70bf0034925a6f1b826cf5a730c2594"
+  }
+}

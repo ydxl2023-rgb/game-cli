@@ -1,0 +1,7 @@
+ minute  frames      p95       p99     peak        meanB  collections    monoMiB    monoMin    heapMiB   unityMiB  reservedMiB  privateMiB      wsMiB objects components active keys refs bundles  draw  gpu
+      1    3593 17.42624 17.864424 165.9463 30539.783746          6.0 107.117188 100.199219 382.984375 154.579412   235.046875 1214.265625 718.714844   15757       8581    340   22   35      30 138.0  NaN
+     30    3577 17.53002 18.016172  21.5230 30719.365390          9.0 102.765625 100.156250 382.984375 142.467753   235.046875 1215.925781 722.859375   15727       8581    340   22   35       0 249.0  NaN
+slopes MiB/min {'privateMiB': np.float64(0.0127), 'wsMiB': np.float64(0.1448), 'monoMin': np.float64(-0.002), 'heapMiB': np.float64(-0.0), 'unityMiB': np.float64(0.0001)}
+transaction ms [  9.5633   11.00262 103.96272 147.6528 ] DML size        33
+sum     567886
+Name: variableBytes, dtype: int64

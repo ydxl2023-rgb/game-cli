@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 using System.Collections;
 using Oathx.Core;
 using Oathx.Entity;
@@ -15,8 +14,8 @@ public sealed class HospitalSystem : RuntimeSystem
     /// <summary>Task guide owning the current hospital walk until arrival or cancellation.</summary>
     private TaskPresentationAction navigation;
 
-    /// <summary>Recipe snapshot owning the sprite callbacks before UISystem takes over opening.</summary>
-    private BuildingService[] openingRecipes;
+    /// <summary>Current open request, independent of the shared recipe list.</summary>
+    private Action<bool> openingRequest;
 
     /// <summary>Owned treatment clock, stopped with this system.</summary>
     private Coroutine treatment;
@@ -109,7 +108,7 @@ public sealed class HospitalSystem : RuntimeSystem
     /// <summary>Releases treatment and presentation when this system or its Home session closes.</summary>
     private void UninstallHospital()
     {
-        openingRecipes = null;
+        openingRequest = null;
         incomeFlight = null;
         if (navigation != null)
         {
@@ -181,7 +180,7 @@ public sealed class HospitalSystem : RuntimeSystem
         if (!ReferenceEquals(navigation, message.action))
             return;
 
-        openingRecipes = null;
+        openingRequest = null;
         navigation = null;
         XPluginUtility.FireEvent(new HomeResidentNavigationCancelled { action = message.action });
     }
@@ -370,8 +369,7 @@ public sealed class HospitalSystem : RuntimeSystem
         while (true)
         {
             var forge = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
-            int[] busy = forge.CapturePurchases().Select(order => order.heroId)
-                .Concat(home.village.CapturePendingTaxes().Select(entry => entry.heroId)).Distinct().ToArray();
+            int[] busy = home.village.CaptureBusyHeroes(forge);
             var runtime = RuntimeManager.GetSingleton().QueryRuntime<HomeRuntime>();
             bool paused = RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>() != null
                 || runtime && runtime.IsGatheringPresented();
@@ -470,19 +468,21 @@ public sealed class HospitalSystem : RuntimeSystem
         if (!entity)
             return;
 
-        var recipes = entity.CaptureServices(home.village);
-        openingRecipes = recipes;
+        var recipes = entity.ReadServices(home.village);
+        Action<bool> prepared = null;
+        prepared = OnPrepared;
+        openingRequest = prepared;
 
-        UIHospital.Prepare(recipes, OnPrepared);
+        UIHospital.Prepare(recipes, prepared);
 
         /// <summary>Ignores completed sprite requests from a cancelled walk or an earlier session.</summary>
         /// <param name="loaded">Whether all recipe icons reached the shared cache.</param>
         void OnPrepared(bool loaded)
         {
-            if (!ReferenceEquals(openingRecipes, recipes))
+            if (!ReferenceEquals(openingRequest, prepared))
                 return;
 
-            openingRecipes = null;
+            openingRequest = null;
             if (!loaded || !IsActive())
             {
                 CompleteNavigation(false);
@@ -542,8 +542,7 @@ public sealed class HospitalSystem : RuntimeSystem
 
         var hospital = XEntityManager.GetSingleton().QueryEntity<HospitalEntity>();
         var home = XEntityManager.GetSingleton().QueryEntity<HomeEntity>();
-        var services = hospital.CaptureServices(home.village);
-        var service = productId == 0 ? services[0] : services.FirstOrDefault(item => item.productId == productId);
+        var service = hospital.ReadServices(home.village).FindRecipe(productId);
         if (service == null)
         {
             page.ShowMissingMaterial();
@@ -611,7 +610,7 @@ public sealed class HospitalSystem : RuntimeSystem
     /// <param name="message">Return intention.</param>
     private void OnHospitalClose(ReqHospitalClose message)
     {
-        openingRecipes = null;
+        openingRequest = null;
 
         System.Type[] widgets = new System.Type[]
         {

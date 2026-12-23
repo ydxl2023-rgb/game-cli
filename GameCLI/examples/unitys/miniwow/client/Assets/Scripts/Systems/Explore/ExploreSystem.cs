@@ -264,7 +264,7 @@ public sealed partial class ExploreSystem : RuntimeSystem
             changed |= home.village.AdvanceRandomEvents(explore, System.DateTime.UtcNow.Ticks);
             bool paused = RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>() != null;
             var forge = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
-            int[] busyHeroes = forge.CapturePurchases().Select(order => order.heroId).ToArray();
+            int[] busyHeroes = forge.CapturePurchaseHeroes();
             changed |= home.village.AdvanceDispatches(explore, paused, busyHeroes);
             if (home.village.exploration == ExplorePhase.Traveling
                 || home.village.exploration == ExplorePhase.Executing)

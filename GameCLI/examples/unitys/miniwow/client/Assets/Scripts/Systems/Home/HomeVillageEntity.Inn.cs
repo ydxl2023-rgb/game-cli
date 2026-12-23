@@ -1,5 +1,4 @@
 using System;
-using System.Linq;
 
 /// <summary>Inn operations persist through the existing village save owner.</summary>
 public sealed partial class HomeVillageEntity
@@ -16,7 +15,27 @@ public sealed partial class HomeVillageEntity
     /// <returns>Detached visits without exposing mutable transaction data.</returns>
     public InnVisitSave[] CaptureInnVisits()
     {
-        return state.inn.visits.Values.Select(VillageCopy.Copy).ToArray();
+        var visits = state.inn.visits;
+        if (visits.Count == 0)
+            return Array.Empty<InnVisitSave>();
+
+        var result = new InnVisitSave[visits.Count];
+        int index = 0;
+        foreach (var visit in visits.Values)
+            result[index++] = VillageCopy.Copy(visit);
+
+        return result;
+    }
+
+    /// <summary>Matches a route to its exact visit without projecting the whole queue.</summary>
+    /// <param name="heroId">Hero currently assigned to the route.</param>
+    /// <param name="visitId">Receipt captured when movement began.</param>
+    /// <param name="phase">Stage that owns the movement.</param>
+    /// <returns>Whether the visit still owns this route.</returns>
+    public bool MatchesInnRoute(int heroId, string visitId, InnVisitPhase phase)
+    {
+        return state.inn.visits.TryGetValue(heroId, out var visit)
+            && visit.visitId == visitId && visit.phase == phase;
     }
 
     /// <summary>Reads a visit's clock without exposing the mutable service record.</summary>

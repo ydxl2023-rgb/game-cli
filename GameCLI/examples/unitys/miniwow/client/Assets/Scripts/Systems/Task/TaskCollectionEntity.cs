@@ -13,6 +13,13 @@ public sealed class TaskCollectionEntity : XEntity
     /// <summary>All issued tasks, including claimed tasks retained for duplicate-claim protection.</summary>
     private readonly Dictionary<int, TaskEntity> tasks = new Dictionary<int, TaskEntity>();
 
+    /// <summary>Active observations across conditions in issuance order.</summary>
+    private readonly TaskCandidates active = new TaskCandidates();
+
+    /// <summary>Active recipients by condition, independent of claimed receipts.</summary>
+    private readonly Dictionary<ETaskConditionType, TaskCandidates> conditions =
+        new Dictionary<ETaskConditionType, TaskCandidates>();
+
     /// <summary>Task order copied from the current chapter definition.</summary>
     private readonly List<int> chapterTasks = new List<int>();
 
@@ -117,7 +124,7 @@ public sealed class TaskCollectionEntity : XEntity
             foreach (var existing in tasks.Values)
                 existing.Destroy();
 
-            tasks.Clear();
+            ClearTasks();
             chapterTasks.Clear();
             pendingDialogues.Clear();
             guideGroups.Clear();
@@ -135,7 +142,7 @@ public sealed class TaskCollectionEntity : XEntity
     public bool ActivateForgeTasks(HomeVillageEntity village)
     {
         long? total = null;
-        foreach (var task in tasks.Values)
+        foreach (var task in GetActiveTasks(ETaskConditionType.ForgeAnyEquipment))
         {
             if (task.status != TaskStatus.Active || task.forgeBaseline.HasValue
                 || task.configuration.TaskConditionType != ETaskConditionType.ForgeAnyEquipment)
@@ -180,11 +187,11 @@ public sealed class TaskCollectionEntity : XEntity
                 throw new InvalidOperationException("A chapter cannot reissue a claimed task: " + taskId);
             }
 
-            candidates.Add(taskId, new TaskEntity(Excel.taskConfig[taskId]));
+            candidates.Add(taskId, new TaskEntity(Excel.taskConfig[taskId], this));
         }
 
         foreach (var pair in candidates)
-            tasks.Add(pair.Key, pair.Value);
+            AddTask(pair.Key, pair.Value);
 
         chapterTasks.Clear();
         chapterTasks.AddRange(chapter.TaskIDs);
@@ -199,7 +206,7 @@ public sealed class TaskCollectionEntity : XEntity
         if (tasks.ContainsKey(id))
             return false;
 
-        tasks.Add(id, new TaskEntity(Excel.taskConfig[id]));
+        AddTask(id, new TaskEntity(Excel.taskConfig[id], this));
 
         return true;
     }
@@ -315,11 +322,73 @@ public sealed class TaskCollectionEntity : XEntity
 
         pendingDialogues.Clear();
         guideGroups.Clear();
-        tasks.Clear();
+        ClearTasks();
         chapterTasks.Clear();
         chapterId = 0;
 
         base.Destroy();
+    }
+
+    /// <summary>Freezes the active observation range across synchronous village events.</summary>
+    /// <returns>Active recipients in issuance order with live state.</returns>
+    internal ReadOnlySpan<TaskEntity> GetActiveTasks()
+    {
+        return active.Read();
+    }
+
+    /// <summary>Reads a stable subset without materializing old reward receipts.</summary>
+    /// <param name="condition">Reported business condition.</param>
+    /// <returns>Active recipients for this condition in issuance order.</returns>
+    internal ReadOnlySpan<TaskEntity> GetActiveTasks(ETaskConditionType condition)
+    {
+        return conditions.TryGetValue(condition, out var group) ? group.Read() : default;
+    }
+
+    /// <summary>Selects only eligible recipients. Apply retains authoritative parameter checks.</summary>
+    /// <param name="message">Absolute observation, optionally directed at one task.</param>
+    /// <returns>A stable range for this dispatch, including all matching broadcast recipients.</returns>
+    internal ReadOnlySpan<TaskEntity> GetProgressCandidates(TaskProgressReported message)
+    {
+        if (tasks.Count == 0)
+            return default;
+
+        // Apply used to reject negative reports before checking identity or status.
+        if (message.value < 0)
+            throw new ArgumentOutOfRangeException(nameof(message.value));
+
+        var group = GetActiveTasks(message.condition);
+        if (message.taskId == 0)
+            return group;
+
+        for (int i = 0; i < group.Length; i++)
+        {
+            if (group[i].configuration.ID == message.taskId)
+                return group.Slice(i, 1);
+        }
+
+        return default;
+    }
+
+    /// <summary>Retires completions immediately and preserves order when restoring a live receipt.</summary>
+    /// <param name="task">Task crossing the active boundary.</param>
+    internal void RefreshActivity(TaskEntity task)
+    {
+        if (!tasks.TryGetValue(task.configuration.ID, out var current) || !ReferenceEquals(current, task))
+            return;
+
+        if (task.status != TaskStatus.Active)
+        {
+            active.Remove(task);
+            conditions[task.configuration.TaskConditionType].Remove(task);
+
+            return;
+        }
+
+        // A directly restored existing task must recover its original position.
+        active.Clear();
+        conditions.Clear();
+        foreach (var existing in tasks.Values)
+            IndexActive(existing);
     }
 
     /// <summary>Checks all receipts before exposing a new chapter to the running systems.</summary>
@@ -335,7 +404,7 @@ public sealed class TaskCollectionEntity : XEntity
         var restored = new Dictionary<int, TaskEntity>();
         foreach (var receipt in saved.tasks)
         {
-            var task = new TaskEntity(Excel.taskConfig[receipt.id]);
+            var task = new TaskEntity(Excel.taskConfig[receipt.id], this);
             task.Restore(receipt.progress, receipt.status, receipt.forgeBaseline, receipt.forgeCarry);
             restored.Add(receipt.id, task);
         }
@@ -351,7 +420,8 @@ public sealed class TaskCollectionEntity : XEntity
 
         var ordered = new Dictionary<int, TaskEntity>();
         foreach (int id in chapter.TaskIDs)
-            ordered.Add(id, restored.TryGetValue(id, out var task) ? task : new TaskEntity(Excel.taskConfig[id]));
+            ordered.Add(id, restored.TryGetValue(id, out var task)
+                ? task : new TaskEntity(Excel.taskConfig[id], this));
 
         foreach (var pair in restored)
         {
@@ -360,7 +430,7 @@ public sealed class TaskCollectionEntity : XEntity
         }
 
         foreach (var pair in ordered)
-            tasks.Add(pair.Key, pair.Value);
+            AddTask(pair.Key, pair.Value);
 
         chapterId = saved.chapterId;
         chapterTasks.AddRange(chapter.TaskIDs);
@@ -387,6 +457,41 @@ public sealed class TaskCollectionEntity : XEntity
         }
 
         return recovered;
+    }
+
+    /// <summary>Publishes an issued instance after validation.</summary>
+    /// <param name="id">Existing collection key.</param>
+    /// <param name="task">Newly issued or restored instance.</param>
+    private void AddTask(int id, TaskEntity task)
+    {
+        tasks.Add(id, task);
+        IndexActive(task);
+    }
+
+    /// <summary>Adds only live observations, in the same order as the issued collection.</summary>
+    /// <param name="task">Published task.</param>
+    private void IndexActive(TaskEntity task)
+    {
+        if (task.status != TaskStatus.Active)
+            return;
+
+        var condition = task.configuration.TaskConditionType;
+        if (!conditions.TryGetValue(condition, out var group))
+        {
+            group = new TaskCandidates();
+            conditions.Add(condition, group);
+        }
+
+        active.Add(task);
+        group.Add(task);
+    }
+
+    /// <summary>Discards both receipt and observation references before rollback or release.</summary>
+    private void ClearTasks()
+    {
+        tasks.Clear();
+        active.Clear();
+        conditions.Clear();
     }
 
     /// <summary>Keep issued ordinals stable even when the UI restores the current chapter first.</summary>
@@ -435,6 +540,48 @@ public sealed class TaskCollectionEntity : XEntity
             forgeBaseline = task.forgeBaseline,
             forgeCarry = task.forgeCarry
         };
+    }
+
+    /// <summary>Shares a stable iteration range until membership changes, including during nested dispatch.</summary>
+    private sealed class TaskCandidates
+    {
+        /// <summary>Current members in the owner's order.</summary>
+        private readonly List<TaskEntity> members = new List<TaskEntity>();
+
+        /// <summary>Last published membership. Older readers retain their own range.</summary>
+        private TaskEntity[] published;
+
+        /// <summary>Publishes only once for each distinct membership.</summary>
+        /// <returns>A read-only range that survives synchronous changes.</returns>
+        public ReadOnlySpan<TaskEntity> Read()
+        {
+            published ??= members.ToArray();
+
+            return published;
+        }
+
+        /// <summary>Appends a newly active task.</summary>
+        /// <param name="task">Issued recipient.</param>
+        public void Add(TaskEntity task)
+        {
+            members.Add(task);
+            published = null;
+        }
+
+        /// <summary>Stops future dispatch to a completed task.</summary>
+        /// <param name="task">Retiring recipient.</param>
+        public void Remove(TaskEntity task)
+        {
+            members.Remove(task);
+            published = null;
+        }
+
+        /// <summary>Discards the current range while preserving outstanding readers.</summary>
+        public void Clear()
+        {
+            members.Clear();
+            published = null;
+        }
     }
 }
 

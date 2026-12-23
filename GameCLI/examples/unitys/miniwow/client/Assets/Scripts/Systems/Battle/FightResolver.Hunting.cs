@@ -21,6 +21,8 @@ public static partial class FightResolver
             throw new InvalidOperationException("Unsupported local hunting action-order version.");
 
         var hero = new HeroEntity(saved, heroId);
+        long before = hero.health;
+        long maximum = hero.maxHealth;
         var ally = CreateAlly(hero, 0, new[] { heroId }, inputs);
         hero.Destroy();
         var enemy = CreateEnemy(definition.MonsterID, 0, -1, inputs);
@@ -84,8 +86,6 @@ public static partial class FightResolver
         lane.won = enemy.health == 0 && ally.health > 0;
         report.won = lane.won.Value;
         report.wins = report.won ? 1 : 0;
-        long before = HeroEntity.ReadHealth(saved, heroId);
-        long maximum = HeroEntity.ReadMaxHealth(saved, heroId);
         long after = ally.health == 0 ? 0 : Math.Min(maximum,
             Math.Max(0, checked(before + (long)(ally.health - ally.participant.health)
                 * inputs.rule.HealthInput / inputs.rule.HealthOutput)));

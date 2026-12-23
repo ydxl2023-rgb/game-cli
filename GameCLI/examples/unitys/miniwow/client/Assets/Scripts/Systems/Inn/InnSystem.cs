@@ -1,6 +1,5 @@
 using System.Collections;
 using System;
-using System.Linq;
 using Oathx.Core;
 using Oathx.Entity;
 using Oathx.Widget;
@@ -454,8 +453,7 @@ public sealed class InnSystem : RuntimeSystem
         while (true)
         {
             var forge = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
-            int[] busyHeroes = forge.CapturePurchases().Select(order => order.heroId)
-                .Concat(home.village.CapturePendingTaxes().Select(entry => entry.heroId)).Distinct().ToArray();
+            int[] busyHeroes = home.village.CaptureBusyHeroes(forge);
             bool paused = RuntimeManager.GetSingleton().QueryRuntime<FightRuntime>() != null;
             if (home.village.AdvanceInn(inn, tasks, busyHeroes, paused, out int producedProductId))
             {

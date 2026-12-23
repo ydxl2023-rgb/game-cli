@@ -66,15 +66,13 @@ public sealed class HomeEquipmentPurchaseRuntime
     {
         var forge = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
         var orders = forge.CapturePurchases();
-        foreach (int heroId in routes.Keys.ToArray())
-            if (!orders.Any(order => order.heroId == heroId && order.purchaseId == routes[heroId].purchaseId))
-                Remove(home, heroId);
+        RetireRoutes(home, orders);
 
         if (orders.Length == 0)
             return;
 
         var explore = XEntityManager.GetSingleton().QueryEntity<ExploreEntity>();
-        var pendingTaxes = home.village.CapturePendingTaxes();
+        var pendingTaxes = home.village.CaptureBusyHeroes();
         foreach (var order in orders)
         {
             var hero = home.village.heroes.Find(order.heroId);
@@ -89,7 +87,7 @@ public sealed class HomeEquipmentPurchaseRuntime
             }
 
             if (!order.committed && routes.ContainsKey(order.heroId)
-                && (pendingTaxes.Any(entry => entry.heroId == order.heroId)
+                && (System.Array.IndexOf(pendingTaxes, order.heroId) >= 0
                     || home.village.IsInnServing(order.heroId)
                     || home.village.IsHospitalServing(order.heroId)))
                 Remove(home, order.heroId);
@@ -106,9 +104,7 @@ public sealed class HomeEquipmentPurchaseRuntime
     {
         var forge = XEntityManager.GetSingleton().QueryEntity<BlacksmithEntity>();
         var orders = forge.CapturePurchases();
-        foreach (int heroId in routes.Keys.ToArray())
-            if (!orders.Any(order => order.heroId == heroId && order.purchaseId == routes[heroId].purchaseId))
-                Remove(home, heroId);
+        RetireRoutes(home, orders);
 
         if (orders.Length == 0)
             return;
@@ -117,14 +113,15 @@ public sealed class HomeEquipmentPurchaseRuntime
             return;
 
         var setting = Config.Excel.blacksmithSettingConfig[60002];
-        var pendingTaxes = home.village.CapturePendingTaxes();
+        var pendingTaxes = home.village.CaptureBusyHeroes();
         foreach (var order in orders)
         {
             var recipe = Config.Excel.blacksmithRecipeConfig[order.recipeId];
             if (!routes.TryGetValue(order.heroId, out var route))
             {
                 if (home.village.IsDispatched(order.heroId)
-                    || pendingTaxes.Any(entry => entry.heroId == order.heroId) || tax.HasRoute(order.heroId))
+                    || System.Array.IndexOf(pendingTaxes, order.heroId) >= 0
+                    || tax.HasRoute(order.heroId))
                     continue;
 
                 if (home.village.IsInnServing(order.heroId)
@@ -227,6 +224,29 @@ public sealed class HomeEquipmentPurchaseRuntime
 
         if (scene.GetPurchaseView())
             scene.GetPurchaseView().Clear();
+    }
+
+    /// <summary>Stops counter routes absent from this pass's frozen order list.</summary>
+    /// <param name="home">Current actor owner.</param>
+    /// <param name="orders">Detached counter actions before synchronous callbacks.</param>
+    private void RetireRoutes(HomeEntity home, BlacksmithPurchase[] orders)
+    {
+        foreach (int heroId in routes.Keys.ToArray())
+        {
+            var route = routes[heroId];
+            bool current = false;
+            foreach (var order in orders)
+            {
+                if (order.heroId != heroId || order.purchaseId != route.purchaseId)
+                    continue;
+
+                current = true;
+                break;
+            }
+
+            if (!current)
+                Remove(home, heroId);
+        }
     }
 
     /// <summary>Stops only a route still held by this counter action.</summary>

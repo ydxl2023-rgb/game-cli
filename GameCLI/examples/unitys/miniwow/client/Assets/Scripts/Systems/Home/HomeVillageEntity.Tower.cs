@@ -191,7 +191,7 @@ public sealed partial class HomeVillageEntity
         tower.sweeps = checked(tower.sweeps + quantity);
         tower.Recover(next, DateTimeOffset.UtcNow.ToUnixTimeSeconds());
         var tasks = XEntityManager.GetSingleton().QueryEntity<TaskCollectionEntity>();
-        foreach (var task in tasks.GetTasks())
+        foreach (var task in tasks.GetActiveTasks(ETaskConditionType.SweepDungeon))
         {
             if (task.status != TaskStatus.Active
                 || task.configuration.TaskConditionType != ETaskConditionType.SweepDungeon)
