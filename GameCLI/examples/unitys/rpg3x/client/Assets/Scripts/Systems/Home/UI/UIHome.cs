@@ -100,8 +100,9 @@ public sealed class UIHome : UIWidget<VMHome>
     private Image[] cooldowns;
 
     /// <summary>Manual threat control stays available without replacing the village menu.</summary>
-    private Button challenge;
-    private Image challengeCooldown;
+    private readonly Button[] guardButtons = new Button[2];
+    private readonly Image[] guardCooldowns = new Image[2];
+    private int[] guardSkills;
 
     /// <summary>Skill art shared with the learning page.</summary>
     [SerializeField]
@@ -372,28 +373,34 @@ public sealed class UIHome : UIWidget<VMHome>
     /// <summary>Move the existing button between village and expedition controls.</summary>
     internal void PlaceChallenge(Transform panel)
     {
-        challenge.gameObject.SetActive(false);
-        var rect = (RectTransform)challenge.transform;
-        rect.SetParent(panel ? panel : village.transform, false);
-        rect.anchorMin = rect.anchorMax = panel ? new Vector2(0.5f, 0.5f) : new Vector2(1f, 0f);
-        rect.anchoredPosition = panel ? Vector2.zero : new Vector2(-114f, 324f);
+        for (int i = 0; i < guardButtons.Length; i++)
+        {
+            var button = guardButtons[i];
+            button.gameObject.SetActive(false);
+            var rect = (RectTransform)button.transform;
+            rect.SetParent(panel ? panel : village.transform, false);
+            rect.anchorMin = rect.anchorMax = panel ? new Vector2(0.5f, 0.5f) : new Vector2(1f, 0f);
+            rect.anchoredPosition = panel ? new Vector2(-160f * i, 0f) : new Vector2(-114f - 160f * i, 324f);
+        }
     }
 
-    /// <summary>Reuse the battle shortcut and radial cooldown for the chief's taunt.</summary>
+    /// <summary>Show only learned manual talents and their current simulation cooldowns.</summary>
     internal void ShowChallenge(IActor actor, bool visible)
     {
-        if (!visible || !actor.TryGetSkill(HomeVirtualWorld.tauntId, out var owned)
-            || owned is not ActorSkill skill || !skill.isEnabled)
+        for (int i = 0; i < guardButtons.Length; i++)
         {
-            if (challenge)
-                challenge.gameObject.SetActive(false);
+            var button = guardButtons[i];
+            if (!visible || !actor.TryGetSkill(guardSkills[i], out var owned)
+                || owned is not ActorSkill skill || !skill.isEnabled)
+            {
+                button.gameObject.SetActive(false);
+                continue;
+            }
 
-            return;
+            button.gameObject.SetActive(true);
+            button.interactable = skill.remainingCooldown <= Oathx.Battle.Maths.f64.Zero;
+            guardCooldowns[i].fillAmount = skill.remainingCooldown.Float / skill.cooldown.Float;
         }
-
-        challenge.gameObject.SetActive(true);
-        challenge.interactable = skill.remainingCooldown <= Oathx.Battle.Maths.f64.Zero;
-        challengeCooldown.fillAmount = skill.remainingCooldown.Float / skill.cooldown.Float;
     }
 
     /// <summary>Update the HUD after a completed simulation batch.</summary>
@@ -619,14 +626,20 @@ public sealed class UIHome : UIWidget<VMHome>
     protected override bool Bind()
     {
         int chief = int.Parse(Config.Excel.propConstById(Config.Excel.CONST_INITIAL_HERO_ID).Value);
-        int slot = Config.Excel.characterConfig[chief].SkillList.IndexOf(HomeVirtualWorld.tauntId);
-        challenge = Instantiate(skills[0], village.transform);
-        challenge.name = "Taunt";
+        guardSkills = Config.Excel.characterConfig[chief].SkillList.ToArray();
+        for (int i = 0; i < guardButtons.Length; i++)
+        {
+            int slot = i;
+            var button = Instantiate(skills[0], village.transform);
+            var icon = System.IO.Path.GetFileName(Config.Excel.skillConfig[guardSkills[i]].Icon);
+            button.name = icon;
+            button.image.sprite = icons.First(sprite => sprite && sprite.name == icon);
+            button.onClick.AddListener(() => cast(slot));
+            guardButtons[i] = button;
+            guardCooldowns[i] = button.transform.GetChild(0).GetComponent<Image>();
+        }
+
         PlaceChallenge(null);
-        var icon = System.IO.Path.GetFileName(Config.Excel.skillConfig[HomeVirtualWorld.tauntId].Icon);
-        challenge.image.sprite = icons.First(sprite => sprite && sprite.name == icon);
-        challengeCooldown = challenge.transform.GetChild(0).GetComponent<Image>();
-        challenge.onClick.AddListener(() => cast(slot));
 
         foreground = village.transform.Cast<RectTransform>()
             .Concat(battle.transform.Cast<RectTransform>())

@@ -3,6 +3,14 @@ using System.Linq;
 using Config;
 using Newtonsoft.Json.Linq;
 
+/// <summary>One atomic talent edit.</summary>
+public enum TalentAction
+{
+    Learn,
+    Refund,
+    Recommend
+}
+
 /// <summary>Shared allocation rules for the UI and local server.</summary>
 public static class TalentRules
 {
@@ -31,7 +39,7 @@ public static class TalentRules
         int initial = int.Parse(Excel.propConstById(Excel.CONST_TALENT_INITIAL).Value);
         int perLevel = int.Parse(Excel.propConstById(Excel.CONST_TALENT_PER_LEVEL).Value);
 
-        return System.Math.Min(51, initial + (hero.level - 1) * perLevel) - Spent(hero);
+        return System.Math.Min(hero.configurationId == Excel.CHAR_WARRIOR ? Plan().Length : 51, initial + (hero.level - 1) * perLevel) - Spent(hero);
     }
 
     /// <summary>Only consecutive configured ranks are learnable.</summary>
@@ -113,6 +121,61 @@ public static class TalentRules
         return 0;
     }
 
+    /// <summary>First unlearned skill introduced by this experience settlement.</summary>
+    public static int Guide(HeroData hero, int previousLevel)
+    {
+        if (hero.configurationId != Excel.CHAR_WARRIOR || Remaining(hero) < cost)
+            return 0;
+
+        var steps = Newtonsoft.Json.JsonConvert.DeserializeObject<int[][]>(Excel.propConstById(Excel.CONST_GUARD_GUIDE).Value);
+        foreach (var step in steps)
+        {
+            int id = step[1];
+            if (step[0] > previousLevel && step[0] <= hero.level && hero.talents[id] == 0 && Unlocked(hero, id))
+                return id;
+        }
+
+        return 0;
+    }
+
+    /// <summary>Rank order from the warrior progression table.</summary>
+    private static int[] Plan()
+    {
+        return Newtonsoft.Json.JsonConvert.DeserializeObject<int[]>(Excel.propConstById(Excel.CONST_GUARD_PLAN).Value);
+    }
+
+    /// <summary>Find the first missing rank without replacing player choices.</summary>
+    public static int Next(HeroData hero)
+    {
+        if (hero.configurationId != Excel.CHAR_WARRIOR)
+            return 0;
+
+        var ranks = new Dictionary<int, int>();
+        foreach (int id in Plan())
+        {
+            ranks.TryGetValue(id, out int rank);
+            ranks[id] = rank + 1;
+
+            if (hero.talents[id] <= rank && Unlocked(hero, id))
+                return id;
+        }
+
+        return 0;
+    }
+
+    /// <summary>Check prerequisites and tier costs after removing one point.</summary>
+    public static bool CanRefund(HeroData hero, int id)
+    {
+        if (!hero.talents.TryGetValue(id, out int rank) || rank == 0)
+            return false;
+
+        hero.talents[id]--;
+        bool valid = hero.talents.All(pair => pair.Value == 0 || Unlocked(hero, pair.Key));
+        hero.talents[id]++;
+
+        return valid;
+    }
+
     /// <summary>Skill grants belonging exclusively to the allocated ranks.</summary>
     /// <param name="hero">Current hero snapshot.</param>
     /// <returns>Skills exclusive to this talent allocation.</returns>
@@ -134,7 +197,8 @@ public static class TalentRules
         }
 
         skills.ExceptWith(character.Skills);
-        skills.ExceptWith(character.SkillList);
+        if (hero.configurationId != Excel.CHAR_WARRIOR)
+            skills.ExceptWith(character.SkillList);
 
         return skills;
     }

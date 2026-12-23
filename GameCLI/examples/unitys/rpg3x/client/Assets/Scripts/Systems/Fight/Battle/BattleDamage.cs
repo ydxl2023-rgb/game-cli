@@ -78,7 +78,8 @@ namespace Oathx.Battle
         /// <param name="random">World-owned deterministic generator.</param>
         /// <returns>Outcome and actual health change.</returns>
         public static BattleDamageResult Apply(IActor attacker, IActor receiver, f64 damageRate,
-            f64 flatValue, bool healing, bool canBlock, BattleDamageRandom random, TalentHit talent = default)
+            f64 flatValue, bool healing, bool canBlock, BattleDamageRandom random, TalentHit talent = default,
+            int damagePercent = 100)
         {
             var result = new BattleDamageResult();
             var hp = Read(receiver, UnitProperty.Hp);
@@ -138,6 +139,9 @@ namespace Oathx.Battle
 
             if (!healing)
             {
+                if (damagePercent != 100)
+                    value = f64.Floor(value * f64.Ratio(damagePercent, 100));
+
                 Write(attacker, UnitProperty.Hatred, Read(attacker, UnitProperty.Hatred) + value);
                 var shield = Read(receiver, UnitProperty.Shield) - value;
                 Write(receiver, UnitProperty.Shield, f64.Max(f64.Zero, shield));

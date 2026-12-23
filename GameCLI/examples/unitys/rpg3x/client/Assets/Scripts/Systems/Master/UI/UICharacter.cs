@@ -69,7 +69,6 @@ public sealed class UICharacter : UIWidget<VMCharacter>
 
             return true;
         };
-        vm.SkillClick = button => Send(new ReqOpenSkill { heroId = hero.heroId });
         vm.TalentClick = button => Send(new ReqOpenTalent { heroId = hero.heroId });
         vm.WearClick = button =>
         {

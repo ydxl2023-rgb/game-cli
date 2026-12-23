@@ -18,6 +18,9 @@ public sealed partial class HomeWorld
     /// <summary>Consume the on-screen button at the next synchronization point.</summary>
     private bool fuelRequested;
 
+    /// <summary>Combat blocks ignition, but an existing fire can still be fed.</summary>
+    private bool ignitionBlocked;
+
     /// <summary>Latest synchronized chief location.</summary>
     private Vector3 chiefGround;
 
@@ -30,8 +33,11 @@ public sealed partial class HomeWorld
     /// <summary>Current inventory used to guide unpaid repairs.</summary>
     private long woodBalance;
 
-    /// <summary>Whether the unlocked mill is operating.</summary>
-    private bool canChop;
+    /// <summary>Player intent survives short interruptions and depleted trees.</summary>
+    private bool loggingRequested;
+    private int nextTree = -1;
+    private f64 nextTreeCheck;
+
     private bool partnerCutting;
     private int partnerActor;
     private int partnerHero;
@@ -119,8 +125,6 @@ public sealed partial class HomeWorld
     }
 
 
-    /// <summary>Manual logging remains available to fund construction after the first order.</summary>
-    private bool manualLogging;
     private HomeGrove grove;
 
     private Vector3 TreePoint(int slot)
@@ -134,9 +138,6 @@ public sealed partial class HomeWorld
 
     /// <summary>Simulation time at the first swing.</summary>
     private f64 cutStarted;
-
-    /// <summary>Position before swinging the axe.</summary>
-    private Vector3 cutOrigin;
 
     /// <summary>Space consecutive board flights apart.</summary>
     private float nextBoardPickup;
@@ -284,14 +285,10 @@ public sealed partial class HomeWorld
         if (woodRevision != master.revision)
         {
             woodStatus = master.tasks.GetStatus(fireRules.collectId);
-            manualLogging = woodStatus is TaskStatus.Active or TaskStatus.Ready or TaskStatus.Claimed
-                || master.tasks.GetStatus(fireRules.chopId) == TaskStatus.Claimed;
             woodRevision = master.revision;
         }
 
         woodBalance = master.GetResourceValue(fireRules.resource);
-        canChop = objective?.allowLogging == true || fireRules.manualLogging
-            && (master.IsFacilityUnlocked(fireRules.logging.facilityId) ? logic.millOperational : manualLogging);
         bool enabled = woodStatus == TaskStatus.Claimed;
         bool alive = logic.TryFindActor(fireRules.buildingId, out var building)
             && building.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero;
@@ -299,12 +296,13 @@ public sealed partial class HomeWorld
             && logic.actor.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero;
         int fuel = (fireRules.Remaining(hearth, minute) + 59) / 60;
         bool lit = alive && fireRules.Burning(hearth, minute);
-        bool interact = available && enabled && alive && NearFire();
+        ignitionBlocked = !lit && logic.chiefInRange;
+        bool interact = available && enabled && alive && NearFire() && !ignitionBlocked;
         bool collecting = objective != null && (objective.guide == "Board" || objective.shortageGuide == "Board")
             && TaskGuideKind() == "Board";
         presentation.SetCampfire(hearth.boards, fuel, lit, interact, firePending, collecting);
-        UpdateLogging(available, canChop && !joystick.pressed && !keyboardMoving && weaponLoading == null
-            && logic.actor.currentSkillExecution == null, minute);
+        UpdateLogging(available, !logic.chiefInRange && !joystick.pressed && !keyboardMoving
+            && weaponLoading == null && logic.actor.currentSkillExecution == null, minute);
         if (lit && previousFuel > fireRules.warning && fuel <= fireRules.warning)
             ShowTaskFeedback("火堆燃料不足，请及时添柴。");
         else if (alive && previousFuel > 0 && fuel == 0)
@@ -314,11 +312,11 @@ public sealed partial class HomeWorld
             checkpointHour = -1;
 
         previousFuel = fuel;
+        bool clicked = fuelRequested;
+        fuelRequested = false;
         if (firePending)
             return;
 
-        bool clicked = fuelRequested;
-        fuelRequested = false;
         if (!alive && hearth.fuel != 0)
             SendCampfire(CampfireAction.Destroyed, minute);
         else if (interact && clicked)
@@ -338,6 +336,13 @@ public sealed partial class HomeWorld
         }
     }
 
+    private bool InTreeReach(int slot)
+    {
+        var rule = fireRules.logging;
+
+        return rule.sites[slot].InReach(chiefGround.x, chiefGround.z, rule.reach);
+    }
+
     /// <summary>Use the same harvest sites for navigation, interaction and settlement.</summary>
     /// <param name="slot">Nearest authored location.</param>
     /// <returns>Standing position beside the trunk.</returns>
@@ -345,6 +350,7 @@ public sealed partial class HomeWorld
     {
         var sites = fireRules.logging.sites;
         float best = float.MaxValue;
+        bool inReach = false;
         var point = Vector3.zero;
         slot = -1;
         for (int i = 0; i < sites.Length; i++)
@@ -353,9 +359,15 @@ public sealed partial class HomeWorld
                 continue;
 
             var location = TreePoint(i);
-            float distance = (chiefGround - location).sqrMagnitude;
-            if (distance < best)
+            var site = sites[i];
+            float dx = chiefGround.x - site.trunkX;
+            float dz = chiefGround.z - site.trunkZ;
+            float distance = dx * dx + dz * dz;
+            bool near = InTreeReach(i);
+
+            if (near == inReach ? distance < best : near)
             {
+                inReach = near;
                 best = distance;
                 point = location;
                 slot = i;
@@ -367,6 +379,7 @@ public sealed partial class HomeWorld
 
     /// <summary>Count swings on the completed battle clock and cancel when the chief moves.</summary>
     /// <param name="available">Can the chief work this tick?</param>
+    /// <param name="canSwing">The actor is free to use the axe.</param>
     /// <param name="minute">Current world minute.</param>
     private void UpdateLogging(bool available, bool canSwing, long minute)
     {
@@ -386,19 +399,45 @@ public sealed partial class HomeWorld
             ReleaseLogger();
 
         var rule = fireRules.logging;
-        var point = NearestTree(out int slot);
-        bool near = available && canSwing && slot >= 0 && (point - chiefGround).sqrMagnitude <= rule.reach * rule.reach;
-        if (cutting >= 0 && (!near || slot != cutting || (chiefGround - cutOrigin).sqrMagnitude > 0.01f))
+        if (loggingRequested && (departure != null || logic.actor.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero))
             StopLogging();
 
-        if (presentation.ShowChop(near && !firePending && cutting < 0, point))
+        if (cutting >= 0 && (!canSwing || grove.Empty(cutting) || !InTreeReach(cutting)))
+            ReleaseTree();
+
+        int slot = -1;
+        var point = Vector3.zero;
+        if (available && !logic.chiefInRange && cutting < 0)
         {
-            StopMove();
+            NearestTree(out slot);
+            if (slot >= 0 && InTreeReach(slot))
+            {
+                var tree = rule.sites[slot];
+                point = new Vector3(tree.trunkX, 0f, tree.trunkZ);
+            }
+            else
+                slot = -1;
+        }
+
+        if (presentation.ShowChop(slot >= 0 && !loggingRequested, point))
+        {
             CancelTaskRoute();
+            loggingRequested = true;
+        }
+
+        if (loggingRequested && cutting < 0 && available && canSwing)
+        {
+            if (slot < 0)
+            {
+                ApproachNextTree();
+                return;
+            }
+
+            StopMove();
+            nextTree = -1;
             grove.chief = cutting = slot;
-            cutOrigin = chiefGround;
             cutStarted = logic.clock.elapsedSeconds;
-            presentation.lumberMill.StartCut(actorView, slot);
+            presentation.lumberMill.StartCut(actorView, slot, point - chiefGround);
         }
 
         if (cutting >= 0)
@@ -422,8 +461,37 @@ public sealed partial class HomeWorld
         }
     }
 
-    /// <summary>Release the axe and discard any unfinished swings until the next button press.</summary>
-    private void StopLogging()
+    /// <summary>Continue at a reachable free stand after a tree runs out.</summary>
+    private void ApproachNextTree()
+    {
+        var now = logic.clock.elapsedSeconds;
+        if (nextTree >= 0 && grove.Available(nextTree) && now < nextTreeCheck)
+            return;
+
+        nextTree = logic.FindTimberStand(grove);
+        if (nextTree < 0 || !QueueMove(TreePoint(nextTree), 0f))
+        {
+            StopLogging();
+            ShowTaskFeedback("暂时没有可到达的空闲树木。");
+
+            return;
+        }
+
+        nextTreeCheck = now + f64.FromInt(2);
+    }
+
+    /// <summary>Explicit movement or a task click ends the whole harvesting session.</summary>
+    internal void StopLogging()
+    {
+        if (nextTree >= 0 && inputWorld != null)
+            StopMove();
+
+        nextTree = -1;
+        loggingRequested = false;
+        ReleaseTree();
+    }
+
+    private void ReleaseTree()
     {
         ReleaseLogger();
         if (cutting >= 0)

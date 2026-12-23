@@ -124,6 +124,8 @@ namespace Config
         public const int CONST_TALENT_COST = 90014;
         public const int CONST_INITIAL_HERO_SKILLS = 90015;
         public const int CONST_HOME_FARM = 90016;
+        public const int CONST_GUARD_PLAN = 90017;
+        public const int CONST_GUARD_GUIDE = 90018;
         /// <summary>
         /// config ConstConfig table
         /// </summary>

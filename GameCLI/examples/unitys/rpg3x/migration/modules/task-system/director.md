@@ -296,3 +296,9 @@ propTask 的 K 列 TaskType 必填，区分 Main 主线、Branch 支线、Daily 
 TaskEntity.GetStatus 对未开放步骤返回 Locked，对可调度但未选中的步骤返回 Available。前台按目标进度显示 Active 或 Ready，领取后为 Claimed。NPC 休息或已执行的步骤被打断时显示 Suspended。恢复时重新计算前台，保留任务进度、交付材料和领取记录，不恢复之前的自动寻路。存档版本 34 的 task_run 只补充被打断和失败的记录，新一轮派发时清理旧记录。
 
 单步骤 Errand 可以在 Parameters 配置 failCondition，使用导演条件表达式。例如限时采集可用 hour >= 16 并在派发条件中限定 hour < 16。条件为真时不会新发该委托，已发且未达标的任务进入 Failed，不能领奖。条件解除后需重新满足冷却和次数限制才能重发。默认不配置失败条件，不让现有任务因时间到或战斗打断而失败。
+
+## 自由伐木
+
+村长脱战后可在任意有库存、未被占用的采伐树旁点击「砍伐」。Logging 的 sites、reach、swings、secondsPerSwing 继续提供树位、站位半径和每份木材的动作周期。站位与树干两侧均可交互，客户端和本地服务器共用 Point.InReach。任务参数 allowLogging 保留给导演评估伐木任务，日常伐木不依赖该任务或伐木场的解锁状态。
+
+一次点击持续砍伐，耗尽后自动寻找下一处可达空闲树位。入战暂停，脱战继续。摇杆移动或点击任务栏取消连续采伐。普通任务进度刷新不打断。配置 guide 为 Tree 只负责前往树旁，首次开工仍需点击砍伐按钮。

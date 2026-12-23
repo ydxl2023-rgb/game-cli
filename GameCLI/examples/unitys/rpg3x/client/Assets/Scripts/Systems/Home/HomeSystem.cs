@@ -346,6 +346,8 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <returns>True after publishing the intention.</returns>
     private bool OnTask(ReqHomeTask request)
     {
+        world?.StopLogging();
+
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         var task = master.tasks.GetCurrentTask();
         if (task == null && master.tasks.restingFacility != 0)
