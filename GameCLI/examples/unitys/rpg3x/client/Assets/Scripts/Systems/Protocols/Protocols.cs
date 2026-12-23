@@ -680,6 +680,10 @@ public sealed class ReqChangeTalent
     public int talentId
     { get; set; }
 
+    /// <summary>Allocation action validated against the saved ranks.</summary>
+    public TalentAction action
+    { get; set; }
+
     /// <summary>Explicit refund of every allocated rank.</summary>
     public bool reset
     { get; set; }

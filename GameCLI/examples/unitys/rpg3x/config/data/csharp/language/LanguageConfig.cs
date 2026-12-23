@@ -403,7 +403,7 @@ namespace Config
         public const int LGCommonTextContext7720 = 1906967650;
         /// <summary>
         /// LG-CommonTextConfig-CommonText-79014-Context-78-2-0
-        /// 重置三系
+        /// 重置
         /// </summary>
         public const int LGCommonTextContext7820 = 1344559532;
         /// <summary>
@@ -428,7 +428,7 @@ namespace Config
         public const int LGCommonTextContext8220 = 906573273;
         /// <summary>
         /// LG-CommonTextConfig-CommonText-79019-Context-83-2-0
-        /// 本系前几层需投入 {0} 点
+        /// 前面各阶需投入 {0} 点
         /// </summary>
         public const int LGCommonTextContext8320 = 553572091;
         /// <summary>
@@ -463,7 +463,7 @@ namespace Config
         public const int LGCommonTextContext9020 = 1207021937;
         /// <summary>
         /// LG-CommonTextConfig-CommonText-79027-Context-91-2-0
-        /// 重置后返还 {0} 点，保留普通技能。
+        /// 重置后返还 {0} 点，保留基础技能。
         /// </summary>
         public const int LGCommonTextContext9120 = 1324433663;
         /// <summary>
@@ -1712,6 +1712,136 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext34320 = 138661077;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-85001-Context-344-2-0
+        /// 嘲讽
+        /// </summary>
+        public const int LGCommonTextContext34420 = 100312027;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85003-Context-346-2-0
+        /// 冲锋
+        /// </summary>
+        public const int LGCommonTextContext34620 = 1107120191;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85004-Context-347-2-0
+        /// 坚韧
+        /// </summary>
+        public const int LGCommonTextContext34720 = 1575243669;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85005-Context-348-2-0
+        /// 破甲攻击
+        /// </summary>
+        public const int LGCommonTextContext34820 = 142237755;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85006-Context-349-2-0
+        /// 横扫千军
+        /// </summary>
+        public const int LGCommonTextContext34920 = 1865857781;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85007-Context-350-2-0
+        /// 挑战怒吼
+        /// </summary>
+        public const int LGCommonTextContext35020 = 1460812712;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85008-Context-351-2-0
+        /// 挑衅
+        /// </summary>
+        public const int LGCommonTextContext35120 = 1965677366;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85009-Context-352-2-0
+        /// 复仇
+        /// </summary>
+        public const int LGCommonTextContext35220 = 799194268;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85010-Context-353-2-0
+        /// 破釜沉舟
+        /// </summary>
+        public const int LGCommonTextContext35320 = 1497111005;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85011-Context-354-2-0
+        /// 强化嘲讽
+        /// </summary>
+        public const int LGCommonTextContext35420 = 1122223599;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85013-Context-356-2-0
+        /// 血性狂暴
+        /// </summary>
+        public const int LGCommonTextContext35620 = 331425135;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85014-Context-357-2-0
+        /// 挫志怒吼
+        /// </summary>
+        public const int LGCommonTextContext35720 = 2079435509;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85015-Context-358-2-0
+        /// 强化盾墙
+        /// </summary>
+        public const int LGCommonTextContext35820 = 1128422647;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85016-Context-359-2-0
+        /// 雷霆一击
+        /// </summary>
+        public const int LGCommonTextContext35920 = 1281193881;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85018-Context-361-2-0
+        /// 震荡猛击
+        /// </summary>
+        public const int LGCommonTextContext36120 = 979662336;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85019-Context-362-2-0
+        /// 顺劈斩
+        /// </summary>
+        public const int LGCommonTextContext36220 = 1894678018;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85020-Context-363-2-0
+        /// 盾牌猛击
+        /// </summary>
+        public const int LGCommonTextContext36320 = 1209602193;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85000-Context-364-2-0
+        /// 战士 · 防护
+        /// </summary>
+        public const int LGCommonTextContext36420 = 2109964250;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85021-Context-365-2-0
+        /// 已用 {0} / {1}    剩余 {2}
+        /// </summary>
+        public const int LGCommonTextContext36520 = 1561233952;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85022-Context-366-2-0
+        /// 推荐加点
+        /// </summary>
+        public const int LGCommonTextContext36620 = 478586336;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85023-Context-367-2-0
+        /// 退回
+        /// </summary>
+        public const int LGCommonTextContext36720 = 781718524;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85024-Context-368-2-0
+        /// 手
+        /// </summary>
+        public const int LGCommonTextContext36820 = 1138431388;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85025-Context-369-2-0
+        /// 建议学习 · {0}
+        /// </summary>
+        public const int LGCommonTextContext36920 = 647904104;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85026-Context-370-2-0
+        /// 本级天赋已分配
+        /// </summary>
+        public const int LGCommonTextContext37020 = 76067163;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85027-Context-371-2-0
+        /// 推荐 · 守村群拉
+        /// </summary>
+        public const int LGCommonTextContext37120 = 437848339;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85028-Context-372-2-0
+        /// 升至 {0} 级 · 点击学习「{1}」
+        /// </summary>
+        public const int LGCommonTextContext37220 = 1953465191;
+        /// <summary>
         /// LG-FacilityConfig-Facility-1-Name-3-2-0
         /// 旅店
         /// </summary>
@@ -2237,16 +2367,6 @@ namespace Config
         /// </summary>
         public const int LGLegacyLanguageEN12520 = 1644575325;
         /// <summary>
-        /// LG-LegacyLanguageConfig-LegacyLanguage-30003-EN-126-2-0
-        /// 嘲讽
-        /// </summary>
-        public const int LGLegacyLanguageEN12620 = 838934017;
-        /// <summary>
-        /// LG-LegacyLanguageConfig-LegacyLanguage-30004-EN-127-2-0
-        /// 坚韧
-        /// </summary>
-        public const int LGLegacyLanguageEN12720 = 1995184077;
-        /// <summary>
         /// LG-LegacyLanguageConfig-LegacyLanguage-30005-EN-128-2-0
         /// 愤怒
         /// </summary>
@@ -2297,11 +2417,6 @@ namespace Config
         /// </summary>
         public const int LGLegacyLanguageEN13720 = 608978491;
         /// <summary>
-        /// LG-LegacyLanguageConfig-LegacyLanguage-30015-EN-138-2-0
-        /// 复仇
-        /// </summary>
-        public const int LGLegacyLanguageEN13820 = 80782891;
-        /// <summary>
         /// LG-LegacyLanguageConfig-LegacyLanguage-30016-EN-139-2-0
         /// 死地而生
         /// </summary>
@@ -2351,11 +2466,6 @@ namespace Config
         /// 反击
         /// </summary>
         public const int LGLegacyLanguageEN14620 = 1356664205;
-        /// <summary>
-        /// LG-LegacyLanguageConfig-LegacyLanguage-40007-EN-147-2-0
-        /// 冲锋
-        /// </summary>
-        public const int LGLegacyLanguageEN14720 = 1992374683;
         /// <summary>
         /// LG-LegacyLanguageConfig-LegacyLanguage-40008-EN-148-2-0
         /// 强力的攻击，使近战攻击所造成的伤害提高2点
@@ -6446,6 +6556,126 @@ namespace Config
         /// 乱箭飞舞命中至少3名不同敌人时，在首个命中点生成额外冰霜陷阱，可爆炸，不消耗常规陷阱冷却，冷却18秒
         /// </summary>
         public const int LGTalentAttrPrompt68160 = 54006881;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2500101-Prompt-682-6-0
+        /// 队友被追击时优先保护治疗者。追平最高仇恨并强制目标攻击自己 3 秒，冷却 10 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt68260 = 887769186;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2500201-Prompt-683-6-0
+        /// 首级学会盾牌格挡，持盾消耗 10 怒强化下一次格挡。每级常驻格挡率增加 2 个百分点。
+        /// </summary>
+        public const int LGTalentAttrPrompt68360 = 1686315214;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2500301-Prompt-688-6-0
+        /// 仅接战时沿路径冲向敌人，眩晕 2 秒，获得 15 怒。
+        /// </summary>
+        public const int LGTalentAttrPrompt68860 = 841057142;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2500401-Prompt-689-6-0
+        /// 每级提高 2% 装备护甲，适合承受连续物理攻击。
+        /// </summary>
+        public const int LGTalentAttrPrompt68960 = 197331066;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2500501-Prompt-694-6-0
+        /// 首级消耗 15 怒削弱护甲，最多叠 5 层。每升一级少耗 1 怒，满级消耗 11 怒。
+        /// </summary>
+        public const int LGTalentAttrPrompt69460 = 650645521;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2500601-Prompt-699-6-0
+        /// 英勇攻击命中时，额外攻击 3 米内最近的 2 个敌人，造成 40% 伤害，副目标仇恨提高 50%。
+        /// </summary>
+        public const int LGTalentAttrPrompt69960 = 490325045;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2500602-Prompt-700-6-0
+        /// 英勇攻击命中时，额外攻击 3 米内最近的 2 个敌人，造成 50% 伤害，副目标仇恨提高 50%。
+        /// </summary>
+        public const int LGTalentAttrPrompt70060 = 1268613667;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2500603-Prompt-701-6-0
+        /// 英勇攻击命中时，额外攻击 3 米内最近的 2 个敌人，造成 60% 伤害，副目标仇恨提高 50%。
+        /// </summary>
+        public const int LGTalentAttrPrompt70160 = 1125665173;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2500604-Prompt-702-6-0
+        /// 英勇攻击命中时，额外攻击 3 米内最近的 2 个敌人，造成 70% 伤害，副目标仇恨提高 50%。
+        /// </summary>
+        public const int LGTalentAttrPrompt70260 = 1968409427;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2500605-Prompt-703-6-0
+        /// 英勇攻击命中时，额外攻击 3 米内最近的 2 个敌人，造成 80% 伤害，副目标仇恨提高 50%。
+        /// </summary>
+        public const int LGTalentAttrPrompt70360 = 1975205441;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2500701-Prompt-704-6-0
+        /// 群体嘲讽。强制 6 米内可嘲讽敌人攻击自己 6 秒，不复制仇恨。无需怒气，冷却 60 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt70460 = 1897837449;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2500801-Prompt-705-6-0
+        /// 每级提高 3% 常规仇恨，满级提高 15%。不增加强制攻击时间。
+        /// </summary>
+        public const int LGTalentAttrPrompt70560 = 355384565;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2500901-Prompt-710-6-0
+        /// 格挡、招架或闪避后消耗 5 怒反击，优先接住漏怪。每次升级额外仇恨提高 10%。
+        /// </summary>
+        public const int LGTalentAttrPrompt71060 = 382305466;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2501001-Prompt-715-6-0
+        /// 血量低于 30% 时临时获得最大生命的 30%，持续 10 秒，冷却 90 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt71560 = 1757602051;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2501101-Prompt-716-6-0
+        /// 每级使单体嘲讽冷却缩短 1 秒。只要求学会嘲讽，不要求挑战怒吼。
+        /// </summary>
+        public const int LGTalentAttrPrompt71660 = 868378139;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2501201-Prompt-721-6-0
+        /// 持盾减伤 60%，持续 6 秒，无需怒气，冷却 90 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt72160 = 368438794;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2501301-Prompt-722-6-0
+        /// 入战缺怒且生命高于 60% 时，消耗 3% 最大生命获得 10 怒。升级每次多获 2 怒，冷却 60 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt72260 = 564457322;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2501401-Prompt-727-6-0
+        /// 附近至少 2 名敌人时，消耗 10 怒降低敌人 10% 攻击力并建立群体仇恨。每次升级提高 15% 初始仇恨。
+        /// </summary>
+        public const int LGTalentAttrPrompt72760 = 23148670;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2501501-Prompt-732-6-0
+        /// 每级使盾墙冷却缩短 6 秒，满级冷却 60 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt73260 = 1165285161;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2501601-Prompt-737-6-0
+        /// 消耗 20 怒震击最多 4 名敌人，降低攻速 10%。每次升级减少 2 怒消耗。
+        /// </summary>
+        public const int LGTalentAttrPrompt73760 = 332026273;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2501701-Prompt-742-6-0
+        /// 每级提高 1 个百分点闪避率。成功闪避可触发复仇。
+        /// </summary>
+        public const int LGTalentAttrPrompt74260 = 1078106352;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2501801-Prompt-747-6-0
+        /// 优先打断敌人施法，击晕普通敌人 3 秒，冷却 30 秒。首领免疫眩晕时仍造成伤害。
+        /// </summary>
+        public const int LGTalentAttrPrompt74760 = 602212808;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2501901-Prompt-748-6-0
+        /// 怒气达到 45 时消耗 20 怒，额外攻击一个未受控的目标。每次升级增加 20% 副目标仇恨。
+        /// </summary>
+        public const int LGTalentAttrPrompt74860 = 576497548;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2502001-Prompt-753-6-0
+        /// 持盾消耗 20 怒造成攻击力 180% 加格挡率点数的伤害和高额仇恨。冷却 6 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt75360 = 1214481892;
         /// <summary>
         /// LG-TaskConfig-Task-60001-Description-3-3-0
         /// 打水去交易行救火

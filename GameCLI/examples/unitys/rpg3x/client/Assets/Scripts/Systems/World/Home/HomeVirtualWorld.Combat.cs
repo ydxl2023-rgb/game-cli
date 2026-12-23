@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using Oathx.Battle;
 using Oathx.Battle.Maths;
 
@@ -27,7 +28,7 @@ public abstract partial class PartyVirtualWorld
     /// <param name="executionId">Direct strike execution, or zero for effect-owned impacts.</param>
     /// <param name="entry">Original direct hit presentation reference.</param>
     private bool ApplyDamage(IActor caster, IActor target, WorldSkillConfigure skill,
-        long executionId = 0, SkillFrameEvent entry = default, int portions = 1)
+        long executionId = 0, SkillFrameEvent entry = default, int portions = 1, int sweepRank = 0)
     {
         if (skill.skillType == 2 && target is BuildingActor)
             return false;
@@ -49,7 +50,8 @@ public abstract partial class PartyVirtualWorld
         var shield = Stat(target, UnitProperty.Shield);
         var talent = PrepareHit(caster, target, id, skill.skillType == 2);
         var result = BattleDamage.Apply(caster, target, skill.damageRate / f64.FromInt(portions),
-            effects.Evaluate(target, caster, skill.value), skill.skillType == 2, canBlock, damageRandom, talent);
+            effects.Evaluate(target, caster, skill.value), skill.skillType == 2, canBlock, damageRandom, talent,
+            sweepRank == 0 ? 100 : 30 + 10 * sweepRank);
 
         // Only a living hostile recipient recoils. Further hits still resolve without restarting the lock.
         if (!result.dead && skill.skillType != 2 && caster.campId != target.campId
@@ -67,13 +69,16 @@ public abstract partial class PartyVirtualWorld
         if (result.hpChange < f64.Zero && !result.dead && caster is MasterActor
             && caster.campId != target.campId && monsters.ContainsKey(target.actorId))
         {
-            int threat = caster.TryGetSkill(tauntId, out _) ? 200 : 100;
+            int threat = caster.TryGetSkill(tauntId, out var taunt) && taunt.isEnabled ? 200 : 100;
             if (training.TryGetValue(caster.actorId, out var owner))
             {
-                threat += owner[20206] * 10 - owner[22203] * 10 - owner[23203] * 12;
+                threat += owner[25008] * 3 + owner[20206] * 10 - owner[22203] * 10 - owner[23203] * 12;
                 if (id == 13002 && Aura(caster, 23215) != null)
                     threat = 0;
             }
+
+            if (sweepRank > 0)
+                threat = threat * 3 / 2;
 
             if (threat > 0)
                 monsterControls[target.actorId].AddHatred(caster, -result.hpChange * f64.Ratio(threat, 100));
@@ -122,6 +127,22 @@ public abstract partial class PartyVirtualWorld
 
         BattleEffect.Execute(effects, target, caster, effects.AllocateSourceId(),
             skill.skill.skillId, skill.effects.effects);
+
+        if (caster == actor && id == 11001 && sweepRank == 0 && control != null
+            && playerWeapon == SkillCastCondition.SwordShield && training.TryGetValue(actorId, out var talents))
+        {
+            if (talents[25006] > 0)
+            {
+                var enemies = Nearby(actor.enemies, position, f64.FromInt(3))
+                    .Where(unit => unit != target && monsters.ContainsKey(unit.actorId)).Take(2).ToArray();
+
+                foreach (var enemy in enemies)
+                    ApplyDamage(actor, enemy, skill, executionId, entry, sweepRank: talents[25006]);
+            }
+
+            if (!result.dead && Stat(target, UnitProperty.Hp) > f64.Zero && monsters.ContainsKey(target.actorId))
+                GuardStrike(talents, target);
+        }
 
         return true;
     }

@@ -57,10 +57,10 @@ public sealed class HomeLumberView
             axe.SetActive(false);
         }
 
-        public void Begin(Transform view, Transform anchor)
+        public void Begin(Transform view, Vector3 direction)
         {
             chief = view;
-            facingTree = anchor.forward;
+            facingTree = direction;
             var avatar = view.GetComponentInChildren<XAvatarActor>();
             var hand = avatar.GetBoneNogPoint("41");
             foreach (var grip in new[] { hand, avatar.GetBoneNogPoint("40") })
@@ -185,16 +185,16 @@ public sealed class HomeLumberView
     }
 
     /// <summary>Equip the mayor at the chosen tree.</summary>
-    public void StartCut(Transform view, int site)
+    public void StartCut(Transform view, int site, Vector3 direction)
     {
         mayorTree = site;
-        mayor.Begin(view, anchors[site]);
+        mayor.Begin(view, direction.sqrMagnitude > 0f ? direction : anchors[site].forward);
     }
 
     public void StartPartner(Transform view, int site)
     {
         partnerTree = site;
-        partner.Begin(view, anchors[site]);
+        partner.Begin(view, anchors[site].forward);
     }
 
     public void PartnerSwing(float progress)

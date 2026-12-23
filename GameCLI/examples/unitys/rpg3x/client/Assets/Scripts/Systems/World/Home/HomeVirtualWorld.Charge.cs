@@ -179,7 +179,11 @@ public abstract partial class PartyVirtualWorld
             BattleEffect.Execute(effects, target, caster, source, execution.skillId, commands.Skip(1).ToArray());
 
             if (execution.skillId == chargeSkillId)
+            {
                 ChargeArrived(caster);
+                if (caster == actor)
+                    ChangePower(caster, BattlePower.Rage, f64.FromInt(15));
+            }
 
             if (monsters.ContainsKey(target.actorId) && caster is MasterActor)
             {
@@ -197,6 +201,54 @@ public abstract partial class PartyVirtualWorld
                 guardVisual?.Invoke(caster.actorId, target.actorId, execution.skillId);
             }
         }
+    }
+
+    private const int challengeShout = 11022;
+    private const int shieldWall = 11023;
+
+    /// <summary>Only the two unlocked defensive commands bypass the normal attack queue.</summary>
+    private SkillCastResult CastGuard(int id)
+    {
+        if (!actor.TryGetSkill(id, out var owned) || owned is not ActorSkill skill || !skill.isEnabled
+            || !training.TryGetValue(actor.actorId, out var state))
+            return SkillCastResult.NotLearned;
+
+        if (skill.remainingCooldown > f64.Zero)
+            return SkillCastResult.CoolingDown;
+
+        if (playerWeapon != SkillCastCondition.SwordShield || Stat(actor, UnitProperty.Hp) <= f64.Zero
+            || !actor.attackWindowOpen || effects.HasStatus(actor, stunStatus | silenceStatus) || castingItem != 0)
+            return SkillCastResult.Unavailable;
+
+        if (id == shieldWall)
+        {
+            Give(actor, actor, 25012, 6);
+            skill.remainingCooldown = skill.cooldown - f64.FromInt(state[25015] * 6);
+        }
+        else
+        {
+            int count = 0;
+            foreach (var enemy in Nearby(actor.enemies, position, skill.maxDistance))
+            {
+                if (!monsters.ContainsKey(enemy.actorId) || IsLeader(enemy) || monsterControls[enemy.actorId].boss)
+                    continue;
+
+                Give(actor, enemy, 20207, 6);
+                monsterControls[enemy.actorId].Stop();
+                monsterTargets[enemy.actorId] = actor;
+                guardVisual?.Invoke(actorId, enemy.actorId, tauntId);
+                count++;
+            }
+
+            if (count == 0)
+                return SkillCastResult.NoTarget;
+
+            skill.remainingCooldown = skill.cooldown;
+        }
+
+        Engage(actor);
+
+        return SkillCastResult.Accepted;
     }
 
     /// <summary>Prefer an attacker not already targeting the chief, then the nearest enemy.</summary>
@@ -221,7 +273,8 @@ public abstract partial class PartyVirtualWorld
                 continue;
 
             var distance = F64Vector3D.Distance(position, GetActorPosition(enemy.actorId));
-            bool assist = monsterTargets.TryGetValue(enemy.actorId, out var victim) && victim != actor;
+            bool assist = monsterTargets.TryGetValue(enemy.actorId, out var victim) && victim != actor
+                && victim is MasterActor && Aura(enemy, 20207) == null && !IsLeader(enemy) && !monsterControls[enemy.actorId].boss;
             if (distance > skill.maxDistance || protecting && !assist
                 || target != null && assist == protecting && distance >= best)
                 continue;
@@ -231,7 +284,7 @@ public abstract partial class PartyVirtualWorld
             best = distance;
         }
 
-        if (target == null)
+        if (target == null || !protecting)
             return SkillCastResult.NoTarget;
 
         return Challenge(actor, target) ? SkillCastResult.Accepted : SkillCastResult.Unavailable;
@@ -266,7 +319,10 @@ public abstract partial class PartyVirtualWorld
 
         skill.remainingCooldown = skill.cooldown;
         Engage(guard);
-        monsterControls[enemy.actorId].TakeLead(guard, 2);
+        if (training.TryGetValue(guard.actorId, out var state))
+            Reduce(guard, tauntId, f64.FromInt(state[25011]));
+
+        monsterControls[enemy.actorId].TakeLead(guard, guard == actor ? 0 : 2);
         guardVisual?.Invoke(guard.actorId, enemy.actorId, tauntId);
 
         return true;

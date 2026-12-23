@@ -386,6 +386,35 @@ namespace Config
         public const int HOME_HERO_DEPLOY = 80302;
         public const int HOME_TEAM_REVIVED = 80303;
         public const int HOME_TEAM_NO_DEAD = 80304;
+        public const int GUARD_NODE_25001 = 85001;
+        public const int GUARD_NODE_25002 = 85002;
+        public const int GUARD_NODE_25003 = 85003;
+        public const int GUARD_NODE_25004 = 85004;
+        public const int GUARD_NODE_25005 = 85005;
+        public const int GUARD_NODE_25006 = 85006;
+        public const int GUARD_NODE_25007 = 85007;
+        public const int GUARD_NODE_25008 = 85008;
+        public const int GUARD_NODE_25009 = 85009;
+        public const int GUARD_NODE_25010 = 85010;
+        public const int GUARD_NODE_25011 = 85011;
+        public const int GUARD_NODE_25012 = 85012;
+        public const int GUARD_NODE_25013 = 85013;
+        public const int GUARD_NODE_25014 = 85014;
+        public const int GUARD_NODE_25015 = 85015;
+        public const int GUARD_NODE_25016 = 85016;
+        public const int GUARD_NODE_25017 = 85017;
+        public const int GUARD_NODE_25018 = 85018;
+        public const int GUARD_NODE_25019 = 85019;
+        public const int GUARD_NODE_25020 = 85020;
+        public const int GUARD_TITLE = 85000;
+        public const int GUARD_POINTS = 85021;
+        public const int GUARD_RECOMMEND = 85022;
+        public const int GUARD_BACK = 85023;
+        public const int GUARD_MANUAL = 85024;
+        public const int GUARD_TIP = 85025;
+        public const int GUARD_DONE = 85026;
+        public const int GUARD_PLAN = 85027;
+        public const int GUARD_GUIDE = 85028;
         /// <summary>
         /// config CommonTextConfig table
         /// </summary>

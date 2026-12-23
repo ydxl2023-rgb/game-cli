@@ -1,11 +1,12 @@
 using System.Collections.Generic;
+using System.Linq;
 using Config;
 using Oathx.Entity;
 using Oathx.Widget;
 using UnityEngine;
 using UnityEngine.UI;
 
-/// <summary>One hero's three specializations share the same point budget.</summary>
+/// <summary>Configured hero tree with a shared allocation budget.</summary>
 [Config("Assets/Data/Widgets/Talent/UITalent.prefab", WidgetLayer.topmost, cacheWidget: false)]
 public sealed class UITalent : UIWidget<VMTalent>
 {
@@ -30,17 +31,48 @@ public sealed class UITalent : UIWidget<VMTalent>
     [SerializeField]
     private Button reset;
 
+    [SerializeField]
+    private Button refund;
+
+    [SerializeField]
+    private Button recommend;
+
+    [SerializeField]
+    private Text suggestion;
+
+    [SerializeField]
+    private GameObject connectors;
+
     private HeroData hero;
     private Dictionary<int, int> slots;
     private int branch;
     private int selected;
     private bool confirming;
+    private int guideFrom;
+    private int guidedTalent;
+
+    /// <summary>Focus the suggested node and leave the actual purchase to the player.</summary>
+    public void Guide(HeroEntity entry, int previousLevel)
+    {
+        Show(entry);
+        guideFrom = previousLevel;
+        SelectLesson();
+        Draw();
+    }
+
+    private void SelectLesson()
+    {
+        guidedTalent = TalentRules.Guide(hero, guideFrom);
+        if (guidedTalent != 0)
+            selected = guidedTalent;
+    }
 
     /// <summary>Open the first branch of an unlocked hero.</summary>
     public void Show(HeroEntity entry)
     {
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         book.Roster(master, entry.heroId, Show);
+        guidedTalent = 0;
         slots = entry.GetTalentSlots();
         hero = entry.Capture();
 
@@ -53,6 +85,9 @@ public sealed class UITalent : UIWidget<VMTalent>
         if (data.heroId == hero.heroId)
         {
             hero = data;
+            if (guidedTalent != 0)
+                SelectLesson();
+
             Draw();
         }
     }
@@ -70,6 +105,8 @@ public sealed class UITalent : UIWidget<VMTalent>
     {
         vm.CloseClick = Send<ReqCloseTalent>;
         vm.ResetClick = button => Confirm();
+        refund.onClick.AddListener(() => Submit(false, TalentAction.Refund));
+        recommend.onClick.AddListener(() => Submit(false, TalentAction.Recommend));
 
         for (int i = 0; i < tabs.Length; i++)
         {
@@ -82,6 +119,7 @@ public sealed class UITalent : UIWidget<VMTalent>
             int index = i;
             cells[i].onClick.AddListener(() =>
             {
+                guidedTalent = 0;
                 selected = slots[branch * cells.Length + index + 1];
                 Draw();
             });
@@ -105,12 +143,36 @@ public sealed class UITalent : UIWidget<VMTalent>
         confirming = false;
         int spent = TalentRules.Spent(hero);
         int balance = TalentRules.Remaining(hero);
-        vm.Points = CommonText.Get(Excel.BOOK_POINTS, balance, spent + balance);
+        bool guard = hero.configurationId == Excel.CHAR_WARRIOR;
+        vm.Points = guard ? CommonText.Get(Excel.GUARD_POINTS, spent, spent + balance, balance)
+            : CommonText.Get(Excel.BOOK_POINTS, balance, spent + balance);
+        refund.interactable = TalentRules.CanRefund(hero, selected);
+        refund.GetComponentInChildren<Text>().text = CommonText.Get(Excel.GUARD_BACK);
+        recommend.gameObject.SetActive(guard);
+        suggestion.gameObject.SetActive(guard);
+        connectors.SetActive(guard);
+
+        if (guard)
+        {
+            int next = balance > 0 ? TalentRules.Next(hero) : 0;
+            recommend.interactable = next != 0;
+            recommend.GetComponentInChildren<Text>().text = CommonText.Get(Excel.GUARD_RECOMMEND);
+            suggestion.text = next == 0 ? CommonText.Get(Excel.GUARD_DONE)
+                : CommonText.Get(Excel.GUARD_TIP, CommonText.Get(Excel.talentConfig[next].Name));
+
+            if (guidedTalent != 0)
+                suggestion.text = CommonText.Get(Excel.GUARD_GUIDE, hero.level, CommonText.Get(Excel.talentConfig[guidedTalent].Name));
+        }
+
         reset.interactable = spent > 0;
         reset.GetComponentInChildren<Text>().text = CommonText.Get(Excel.BOOK_RESET);
 
         for (int i = 0; i < tabs.Length; i++)
         {
+            tabs[i].gameObject.SetActive(!guard);
+            if (guard)
+                continue;
+
             int first = slots[i * cells.Length + 1];
             var name = CommonText.Get(TalentRules.Rule(first)[3]);
             tabs[i].image.sprite = i == branch ? activeTab : normalTab;
@@ -129,11 +191,18 @@ public sealed class UITalent : UIWidget<VMTalent>
             var button = cells[index];
             int id = pair.Value;
             var config = Excel.talentConfig[id];
-            int tile = TalentRules.Rule(id)[4];
+            var rule = TalentRules.Rule(id);
+            int tile = rule[4];
             var icon = button.transform.Find("Icon").GetComponent<RawImage>();
 
             button.gameObject.SetActive(true);
-            button.image.color = id == selected ? new Color32(255, 184, 38, 255) : new Color32(117, 76, 41, 255);
+            button.image.color = id == selected ? new Color32(28, 115, 98, 255)
+                : hero.talents[id] == TalentRules.Limit(id) ? new Color32(200, 145, 58, 255)
+                : new Color32(114, 95, 72, 255);
+            var marker = button.transform.Find("Marker");
+            marker.gameObject.SetActive(rule.Length > 5 && rule[5] == 1);
+            var manual = marker.GetComponentInChildren<Text>(true);
+            manual.text = CommonText.Get(Excel.GUARD_MANUAL);
             icon.texture = System.Array.Find(sheets, value => value.name == config.Icon);
             icon.uvRect = new Rect((tile % 5 + .04f) / 5, (8 - tile / 5 + .04f) / 9, .92f / 5, .92f / 9);
             icon.color = TalentRules.Unlocked(hero, id) ? Color.white : Color.gray;
@@ -149,9 +218,9 @@ public sealed class UITalent : UIWidget<VMTalent>
         int error = TalentRules.Check(hero, selected);
         int label = rank == max ? Excel.BOOK_FULL : rank == 0 ? Excel.BOOK_LEARN : Excel.BOOK_UP;
 
-        book.Describe(Excel.BOOK_TALENT, CommonText.Get(node.Name), CommonText.Get(Excel.BOOK_LEVEL, rank, max),
+        book.Describe(guard ? Excel.GUARD_TITLE : Excel.BOOK_TALENT, CommonText.Get(node.Name), CommonText.Get(Excel.BOOK_LEVEL, rank, max),
             CommonText.Get(rank == max ? Excel.BOOK_NOW : Excel.BOOK_NEXT, CommonText.GetConfigured(attr.Prompt)),
-            message ?? (error == 0 ? CommonText.Get(Excel.BOOK_COST, TalentRules.cost) : CommonText.Get(error)),
+            message ?? (rank == max ? string.Empty : error == 0 ? CommonText.Get(Excel.BOOK_COST, TalentRules.cost) : CommonText.Get(error)),
             label, error == 0 ? () => Submit(false) : null);
     }
 
@@ -162,20 +231,23 @@ public sealed class UITalent : UIWidget<VMTalent>
             return Submit(true);
 
         confirming = true;
+        recommend.interactable = false;
+        refund.interactable = false;
         reset.GetComponentInChildren<Text>().text = CommonText.Get(Excel.BOOK_CONFIRM);
-        book.Describe(Excel.BOOK_TALENT, CommonText.Get(Excel.BOOK_RESET), string.Empty,
+        book.Describe(hero.configurationId == Excel.CHAR_WARRIOR ? Excel.GUARD_TITLE : Excel.BOOK_TALENT, CommonText.Get(Excel.BOOK_RESET), string.Empty,
             CommonText.Get(Excel.BOOK_REFUND, TalentRules.Spent(hero)), string.Empty, Excel.BOOK_CANCEL, Draw);
 
         return true;
     }
 
     /// <summary>Send the selected rank or the full refund request.</summary>
-    private bool Submit(bool refund)
+    private bool Submit(bool refund, TalentAction action = TalentAction.Learn)
     {
         return Send(new ReqAllocateTalent
         {
             heroId = hero.heroId,
-            talentId = refund ? 0 : selected,
+            talentId = refund || action == TalentAction.Recommend ? 0 : selected,
+            action = action,
             reset = refund
         });
     }

@@ -59,7 +59,7 @@ public sealed class HeroBook : MonoBehaviour
 
         var content = (RectTransform)portrait.transform.parent;
         var heroes = master.GetUnlockHeros();
-        content.sizeDelta = new Vector2(content.sizeDelta.x, heroes.Length * 240);
+        content.sizeDelta = new Vector2(content.sizeDelta.x, heroes.Length * 170);
 
         for (int i = 0; i < heroes.Length; i++)
         {
@@ -67,9 +67,10 @@ public sealed class HeroBook : MonoBehaviour
             var config = Excel.characterConfig[hero.configurationId];
             var button = Cell(portrait, i);
 
-            button.image.color = selected == hero.heroId ? new Color32(85, 42, 25, 245) : Color.clear;
+            button.transform.Find("Ring").GetComponent<Image>().color = selected == hero.heroId
+                ? new Color32(255, 218, 111, 255) : new Color32(145, 124, 102, 255);
             button.transform.Find("Mask/Face").GetComponent<Image>().sprite = Icon(config.HeadUrl);
-            button.GetComponentInChildren<Text>().text = CommonText.RoleName(master, hero);
+
             button.onClick.AddListener(() => choose(hero));
         }
 
@@ -99,7 +100,8 @@ public sealed class HeroBook : MonoBehaviour
         level.text = rank;
         description.text = text;
         hint.text = message;
-        action.GetComponentInChildren<Text>().text = CommonText.Get(label);
+        action.gameObject.SetActive(click != null);
+        action.GetComponentInChildren<Text>(true).text = CommonText.Get(label);
         action.onClick.RemoveAllListeners();
         action.interactable = click != null;
 

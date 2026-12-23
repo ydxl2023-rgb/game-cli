@@ -98,6 +98,9 @@ public sealed partial class HomeWorld
     /// <returns>Whether its interaction could be started.</returns>
     public bool GuideTask(int taskId, bool fromTaskBar = false)
     {
+        if (fromTaskBar && loggingRequested)
+            StopLogging();
+
         if (taskId != storyId)
             return ShowTaskFeedback("任务已更新，请查看当前目标。");
 
@@ -136,7 +139,7 @@ public sealed partial class HomeWorld
             if (hero.TryGetSkill(skillId, out var learned) && learned.level > 0)
                 XPluginUtility.FireEvent(new TaskTalkFinished { taskId = taskId });
             else
-                XPluginUtility.FireEvent(new ReqOpenSkill());
+                XPluginUtility.FireEvent(new ReqOpenTalent { heroId = hero.heroId });
 
             return true;
         }
@@ -188,7 +191,12 @@ public sealed partial class HomeWorld
 
         if ((task.Condition == "IgniteCampfire" || task.Condition == "AddFuel") && NearFire()
             && point.x == fireRules.x && point.z == fireRules.z)
+        {
+            if (ignitionBlocked)
+                return ShowTaskFeedback("战斗中无法点燃火堆，请先脱战。");
+
             return ShowTaskFeedback("点击火堆上方的按钮投入木材。");
+        }
 
         if (guideAnchor == point && guideTarget.HasValue)
             point = guideTarget.Value;
@@ -732,11 +740,14 @@ public sealed partial class HomeWorld
                 if (guidedTree >= 0 && guideRequested)
                 {
                     point = TreePoint(guidedTree);
-                    return canChop;
+                    return true;
                 }
 
                 point = NearestTree(out int treeIndex);
-                return canChop && treeIndex >= 0;
+                if (treeIndex >= 0 && InTreeReach(treeIndex))
+                    point = chiefGround;
+
+                return treeIndex >= 0;
 
             case "Mailbox":
                 if (!presentation.inbox || presentation.inbox.offer?.taskId == storyId)
@@ -812,15 +823,14 @@ public sealed partial class HomeWorld
             return;
         }
 
-        if (menuVisible || grove == null || !canChop)
+        if (menuVisible || grove == null)
             return;
 
-        float reach = fireRules.logging.reach;
         if (seekTree || !grove.Available(guidedTree))
         {
             seekTree = false;
-            var nearby = NearestTree(out int slot);
-            if (slot >= 0 && (nearby - chiefGround).sqrMagnitude <= reach * reach)
+            NearestTree(out int slot);
+            if (slot >= 0 && InTreeReach(slot))
             {
                 CancelTaskRoute();
                 return;
@@ -843,7 +853,7 @@ public sealed partial class HomeWorld
         }
 
         var point = TreePoint(guidedTree);
-        if ((chiefGround - point).sqrMagnitude <= reach * reach)
+        if (InTreeReach(guidedTree))
         {
             CancelTaskRoute();
             return;

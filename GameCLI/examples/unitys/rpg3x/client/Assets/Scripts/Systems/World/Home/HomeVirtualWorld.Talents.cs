@@ -232,6 +232,9 @@ public abstract partial class PartyVirtualWorld
         if (TryFindActor(value.ownerActorId, out var unit))
         {
             unit.RemoveBuffEffects(value.instanceId);
+            if (value.buffId == 25010)
+                unit.SetPropertyBaseValue((int)UnitProperty.Hp, f64.Min(Stat(unit, UnitProperty.Hp), Stat(unit, UnitProperty.MaxHp)));
+
             if (IsBarrier(value.buffId))
                 unit.SetPropertyBaseValue((int)UnitProperty.Shield,
                     f64.Max(f64.Zero, Stat(unit, UnitProperty.Shield) - value.amount));
@@ -347,9 +350,20 @@ public abstract partial class PartyVirtualWorld
 
         if (training.TryGetValue(target.actorId, out var defender) && !heal)
         {
+            if (Aura(target, 25012) != null)
+                hit.reduction += 60;
+
             hit.criticalReduction = defender[22003] * 10;
             if (Form(target) == SkillCastCondition.SwordShield)
+            {
                 hit.block = defender[20201] * 2;
+                var block = Aura(target, 25002);
+                if (block != null)
+                {
+                    hit.block += 75;
+                    EndTalent(block);
+                }
+            }
 
             if (Below(target, 40))
                 hit.reduction += defender[20105] * 5;
@@ -603,9 +617,123 @@ public abstract partial class PartyVirtualWorld
             RestoreMana(owner, rate * time);
     }
 
+    /// <summary>Evaluate defensive reactions on the simulation clock, including while repositioning.</summary>
+    private void UpdateGuard(Training state)
+    {
+        if (Stat(actor, UnitProperty.Hp) <= f64.Zero || playerWeapon != SkillCastCondition.SwordShield
+            || effects.HasStatus(actor, stunStatus | silenceStatus) || castingItem != 0 || !actor.attackWindowOpen)
+            return;
+
+        if (state[25001] > 0)
+            ChallengeAttacker();
+
+        if (!InCombat(actor))
+            return;
+
+        if (Below(actor, 30) && Ready(state, 25010, 90))
+        {
+            int hp = f64.FloorToInt(Percent(actor, 30, UnitProperty.MaxHp));
+            Modify(actor, actor, 25010, 10, UnitProperty.MaxHp, hp);
+            Pulse(actor, actor, f64.FromInt(hp));
+        }
+
+        if (!Below(actor, 61) && actor.GetPropertyValue((int)BattlePower.Rage) < f64.FromInt(15)
+            && Ready(state, 25013, 60))
+        {
+            Pulse(actor, actor, -Percent(actor, 3, UnitProperty.MaxHp));
+            ChangePower(actor, BattlePower.Rage, f64.FromInt(8 + state[25013] * 2));
+        }
+
+        if (SpendGuard(state, 25002, 10, 5))
+            Give(actor, actor, 25002, 5);
+
+        if (state[25014] > 0 && Nearby(actor.enemies, position, f64.FromInt(6)).Where(unit =>
+                monsters.ContainsKey(unit.actorId)).Skip(1).Any() && Ready(state, 25014, 12))
+        {
+            foreach (var enemy in Nearby(actor.enemies, position, f64.FromInt(6)))
+            {
+                if (!monsters.ContainsKey(enemy.actorId))
+                    continue;
+
+                Modify(actor, enemy, 25014, 12, UnitProperty.Attack, -10, true);
+                monsterControls[enemy.actorId].AddHatred(actor, Percent(actor, 85 + 15 * state[25014]));
+            }
+        }
+    }
+
+    /// <summary>Charge rage only after the talent and its cooldown are validated.</summary>
+    private bool SpendGuard(Training state, int id, int cost, int seconds)
+    {
+        var amount = f64.FromInt(cost);
+        if (actor.GetPropertyValue((int)BattlePower.Rage) < amount || !Ready(state, id, seconds))
+            return false;
+
+        ChangePower(actor, BattlePower.Rage, -amount);
+
+        return true;
+    }
+
+    /// <summary>Resolve learned melee reactions at a confirmed strike, never from a render callback.</summary>
+    private void GuardStrike(Training state, IActor target)
+    {
+        if (Ready(state, 25018, 30) && !IsLeader(target) && !monsterControls[target.actorId].boss)
+        {
+            var stun = new BattleEffectDefinition
+            {
+                kind = BattleEffectKind.AddStatus,
+                id = stunStatus,
+                duration = f64.FromInt(3)
+            };
+            BattleEffect.Execute(effects, target, actor, effects.AllocateSourceId(), 25018, new[] { stun });
+            target.InterruptSkill();
+            monsterControls[target.actorId].Stop();
+        }
+
+        if (Aura(actor, 25009) is TalentBuff revenge && SpendGuard(state, 25009, 5, 1))
+        {
+            EndTalent(revenge);
+            GuardHit(target, Percent(actor, 100), 190 + 10 * state[25009]);
+        }
+        else if (SpendGuard(state, 25020, 20, 6))
+        {
+            GuardHit(target, Percent(actor, 180) + Stat(actor, UnitProperty.BlockRate), 250);
+        }
+        else if (actor.GetPropertyValue((int)BattlePower.Rage) >= f64.FromInt(45) && state[25019] > 0)
+        {
+            var other = Nearby(actor.enemies, position, f64.FromInt(3)).FirstOrDefault(unit =>
+                unit != target && monsters.ContainsKey(unit.actorId) && !effects.HasStatus(unit, stunStatus));
+            if (other != null && SpendGuard(state, 25019, 20, 1))
+                GuardHit(other, Percent(actor, 100), 80 + 20 * state[25019]);
+        }
+        else if (state[25016] > 0 && Nearby(actor.enemies, position, f64.FromInt(4)).Skip(1).Any()
+            && SpendGuard(state, 25016, 22 - 2 * state[25016], 8))
+        {
+            foreach (var enemy in Nearby(actor.enemies, position, f64.FromInt(4))
+                .Where(unit => monsters.ContainsKey(unit.actorId)).Take(4).ToArray())
+            {
+                Modify(actor, enemy, 25016, 8, UnitProperty.AttackSpeed, -10, true);
+                GuardHit(enemy, Percent(actor, 65), 100);
+            }
+        }
+        else if (SpendGuard(state, 25005, 16 - state[25005], 5))
+        {
+            Modify(actor, target, 25005, 15, UnitProperty.Defense, -10, true);
+            monsterControls[target.actorId].AddHatred(actor, Percent(actor, 180));
+        }
+    }
+
+    private void GuardHit(IActor target, f64 damage, int threat)
+    {
+        monsterControls[target.actorId].AddHatred(actor, damage * f64.Ratio(threat, 100));
+        Pulse(actor, target, -damage);
+    }
+
     private void UpdateTraining(f64 step)
     {
         UpdatePower(actor, step);
+        if (currentTick % 6 == 0 && training.TryGetValue(actor.actorId, out var guard))
+            UpdateGuard(guard);
+
         foreach (int id in defenders.Values)
             UpdatePower(FindActor(id), step);
 
@@ -960,6 +1088,10 @@ public abstract partial class PartyVirtualWorld
     {
         if (training.TryGetValue(target.actorId, out var victim) && !hit.dead)
         {
+            if (target == actor && victim[25009] > 0
+                && (hit.flags & (BattleDamageFlags.Dodge | BattleDamageFlags.Blocked)) != 0)
+                Give(target, target, 25009, 5);
+
             if ((hit.flags & BattleDamageFlags.Dodge) != 0 && victim[23204] > 0)
                 Give(target, target, 23204, 4);
 

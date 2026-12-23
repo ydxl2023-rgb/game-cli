@@ -355,7 +355,7 @@ public sealed partial class DataBaseService : IDisposable
                 return null;
 
             var character = Config.Excel.characterConfig[Int(rows[0], "config")];
-            if (!character.SkillList.Contains(skillId)
+            if (character.ID == Config.Excel.CHAR_WARRIOR || !character.SkillList.Contains(skillId)
                 || !Config.Excel.skillConfig.TryGetValue(skillId, out var skill)
                 || !Config.Excel.skillAttrConfig.ContainsKey(skill.Attr * 100 + 1))
                 return null;
@@ -1285,9 +1285,10 @@ public sealed partial class DataBaseService : IDisposable
             const int mealSchemaVersion = 32;
             const int professionSchemaVersion = 33;
             const int taskRunSchemaVersion = 34;
+            const int guardSchemaVersion = 35;
 
-            if (database.schemaVersion > taskRunSchemaVersion)
-                throw new InvalidOperationException($"Local save version {database.schemaVersion} exceeds supported version {taskRunSchemaVersion}.");
+            if (database.schemaVersion > guardSchemaVersion)
+                throw new InvalidOperationException($"Local save version {database.schemaVersion} exceeds supported version {guardSchemaVersion}.");
 
             database.Migrate(1, CreateSchema);
             database.Migrate(2, CreateAccountSchema);
@@ -1383,6 +1384,7 @@ public sealed partial class DataBaseService : IDisposable
                 session.Execute("CREATE TRIGGER reset_task_run AFTER INSERT ON master_tasks BEGIN "
                     + "DELETE FROM task_run WHERE task_id=NEW.task_id; END");
             });
+            database.Migrate(guardSchemaVersion, UpgradeGuard);
         }
         catch
         {

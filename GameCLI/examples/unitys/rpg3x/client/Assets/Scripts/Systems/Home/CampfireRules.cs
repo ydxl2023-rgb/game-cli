@@ -18,6 +18,21 @@ public sealed class CampfireRules
         public int wood;
         public float trunkX;
         public float trunkZ;
+
+        /// <summary>Allow the authored stand and approaches from any side of the trunk.</summary>
+        public bool InReach(float playerX, float playerZ, float reach)
+        {
+            float dx = playerX - x;
+            float dz = playerZ - z;
+            if (dx * dx + dz * dz <= reach * reach)
+                return true;
+
+            dx = playerX - trunkX;
+            dz = playerZ - trunkZ;
+            float radius = reach + 0.65f;
+
+            return dx * dx + dz * dz <= radius * radius;
+        }
     }
 
     /// <summary>Manual harvesting parameters shared by the village and the local authority.</summary>
@@ -118,12 +133,6 @@ public sealed class CampfireRules
     /// <summary>Collection objective key.</summary>
     public int collectId;
 
-    /// <summary>Manual cutting objective available before construction.</summary>
-    public int chopId;
-
-    /// <summary>Manual chopping may be disabled independently of the hired worker.</summary>
-    public bool manualLogging;
-
     /// <summary>Shared wood threshold for guidance and server pickup validation.</summary>
     public int RequiredWood(string condition, TaskParameters rule)
     {
@@ -171,8 +180,6 @@ public sealed class CampfireRules
         result.repairCollectId = repair.ID;
         result.repairWood = (int)repair.Target;
         result.collectId = pickup.ID;
-        result.chopId = chop.ID;
-        result.manualLogging = TaskParameters.Definition(chop.ID).allowLogging;
         result.igniteId = fire.ID;
         var time = JsonConvert.DeserializeObject<HomeWorldConfigure>(
             Config.Excel.propConstById(Config.Excel.CONST_HOME_RUNTIME).Value);

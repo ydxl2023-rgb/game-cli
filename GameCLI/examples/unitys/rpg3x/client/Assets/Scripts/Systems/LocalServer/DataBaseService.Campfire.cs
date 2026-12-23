@@ -239,15 +239,8 @@ public sealed partial class DataBaseService
             if (request.slot < 0 || request.slot >= rule.sites.Length)
                 return "未找到树木。";
 
-            if (active?.allowLogging != true && (!hearth.manualLogging
-                || !tasks.Any(task => (task.taskId == hearth.collectId || task.taskId == hearth.chopId) && task.claimed)
-                && (long)session.Scalar("SELECT count(*) FROM master_facilities WHERE facility_id=?", rule.facilityId) == 0))
-                return "请先修复伐木场。";
-
             var point = rule.sites[request.slot];
-            float dx = point.x - request.x;
-            float dz = point.z - request.z;
-            if (!(dx * dx + dz * dz <= rule.reach * rule.reach))
+            if (!point.InReach(request.x, request.z, rule.reach))
                 return "请靠近可砍伐的树木。";
 
             if (!Harvest(session, point, 0))

@@ -726,8 +726,6 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
         var timing = EnvironmentSkill(id) == null ? GetSkillTimeline(template.skill.animation) : template.skill.timeline;
         var definition = template.CreateInstance(timing);
         definition.skill.ownerActorId = actorId;
-        if (id == tauntId)
-            definition.skill.autoCast = false;
 
         ConfigureSkill(definition);
 
@@ -750,9 +748,9 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
             return;
         }
 
-        if (id == tauntId)
+        if (id == challengeShout || id == shieldWall)
         {
-            skillRequested?.Invoke(id, ChallengeAttacker());
+            skillRequested?.Invoke(id, CastGuard(id));
 
             return;
         }
