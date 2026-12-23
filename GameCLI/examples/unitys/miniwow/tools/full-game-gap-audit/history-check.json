@@ -1,0 +1,78 @@
+{
+  "candidate_files": 363,
+  "candidate_drift": [
+    "client/Assets/Data/Widgets/Battle/UIBattleEntry.prefab",
+    "client/Assets/Scripts/Systems/Task/TaskSystem.Chapter.cs",
+    "client/Assets/Scripts/Systems/Task/TaskSystem.cs",
+    "tools/mainline-chapters-27-40/dialogue.py",
+    "tools/mainline-chapters-27-40/freeze.py",
+    "tools/mainline-chapters-27-40/verify.mjs"
+  ],
+  "cli": {
+    "True": 108
+  },
+  "new_claims": 67,
+  "side": [
+    {
+      "id": "63506",
+      "mp4": true,
+      "pts": true,
+      "restore": true,
+      "actions": [
+        "TaskChapterPlate",
+        "JumpClick",
+        "Main/MainPage/LeaderCom"
+      ],
+      "receipts": [
+        281,
+        281
+      ],
+      "same": true
+    },
+    {
+      "id": "63806",
+      "mp4": true,
+      "pts": true,
+      "restore": true,
+      "actions": [
+        "TaskChapterPlate",
+        "JumpClick",
+        "Main/MainPage/LeaderCom"
+      ],
+      "receipts": [
+        308,
+        308
+      ],
+      "same": true
+    },
+    {
+      "id": "63825",
+      "mp4": true,
+      "pts": true,
+      "restore": true,
+      "actions": [
+        "TaskChapterPlate",
+        "BackClick",
+        "TaskChapterPlate",
+        "BackClick"
+      ],
+      "receipts": [
+        326,
+        326
+      ],
+      "same": true,
+      "005-initial-first": [
+        63822,
+        63823,
+        63824,
+        63825
+      ],
+      "006-initial-again": [
+        63822,
+        63823,
+        63824,
+        63825
+      ]
+    }
+  ]
+}

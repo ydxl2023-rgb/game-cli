@@ -1,0 +1,53 @@
+﻿id,system,priority,first,depends,deliver,accept,resources,decision
+D-25,S25,P1,主城常驻,,背包详情、来源、合成、分解、自选与随机,奖励类型白名单、无效选择、整数溢出、重入与旧物品迁移,Main / item,本地范围待选
+D-26,S26,P2,63213与开服日2,D-25,府邸藏品抽取、养成与套装,材料转换、重复抽取、冷却、属性进战、每日80010,"Relic / relic,reliclevelup,relicmaterialconvert,relicset,relicstarup",本地范围待选
+D-27,S27,P2,63509与开服日7,D-25,府邸宠物抽取、装备和分解,核免费次数、互斥装配、重置返还、出战技能并替换占位反馈,"Pet / pet,petdraw,petlv,petstar",本地范围待选
+D-28,S28,P2,63817与开服日15,D-25,府邸专精书、技能与天赋,心愿池、锁词条、替换取消、重置成本与生效,"Book / book,booklevel,bookdraw,bookskilllib,bookstar,booktalent",本地范围待选
+D-29,S29,P2,圣印符文,D-25,圣印符文槽位、合成、能量,锁定不消耗、装卸返还、有效属性进入战斗,"Lord / totemrune,totemenergyattribute",本地范围待选
+D-30,S30,P2,英雄档案,,英雄档案入口核实,补调用和投放依据后再定图鉴点及大师被动,"Hero / heroarchivelevel,heropool",仅查证，不启动开发
+D-31,S31,P2,60101及建筑,D-25,建筑祈福与等级效果,核建筑存在、消耗、批量及属性，与领地Aura隔离,"Bless / blesslv,blessrank",本地范围待选
+D-32,S32,P2,佣兵背包,D-25,佣兵图鉴、羁绊与持有状态,核持有、解雇、锁定、图鉴一次奖与羁绊属性，秘境临时身份隔离,"Manor / manorworkerfetter,manorclothes",本地范围待选
+D-33,S33,P2,头像设置,,设置、改名、头像、音效与帧率,核授权拒绝、音量持久化、切场回放和返回,"Player,Main / head,border,body",本地范围待选
+D-34,S34,P3,菜单邮件,D-47,收件箱与附件,批领与单领互斥、过期、删除、未读同步及离线补发,Main / global,须先决定服务端与多人状态
+D-35,S35,P3,世界或公会,D-47,世界、公会与领地消息,断线补拉、权限、去重、屏蔽和分享卡过期,"Chat / aichat,manorchat",须先决定服务端与多人状态
+D-36,S36,P3,62701,D-47,公会治理、捐献和商店,权限、转让、退出、捐献扣款与商店限购,"Family / familyactivity,familydonate,familyflag,familylevel,familymanage,familypermission,famliyshop",须先决定服务端与多人状态
+D-37,S37,P3,公会首领,D-36,公会首领与共同血量,并发结算、队伍锁、个人与集体奖分别防重,"FamilyBoss,BossBattle / familyboss,familybosshp,familybossperson,familybossrank",须先决定服务端与多人状态
+D-38,S38,P3,菜单排行,D-47,排名和里程碑,核同分、刷新、跨服身份、榜期快照和领奖,"Rank / rank,rankshow",须先决定服务端与多人状态
+D-39,S39,P3,地图11,D-36 D-38 D-42,矿战、守箱、体力与赛季奖励,多人争夺唯一归属、有效期、断线恢复与回放,"MineWar / minewarfamilybox,minewarglobal,minewarmilestone,minewarpersonbox,minewarrankfamily,minewarrankleader,minewarrankperson,minewarscorelevel",须先决定服务端与多人状态
+D-40,S40,P3,领地2级,D-47,商队与邀请护送,过期加入、退出重邀、送达领取并发与商店,Convoy / convoy,须先决定服务端与多人状态
+D-41,S41,P2,交易市场,D-25,交易行材料与装备市场,区分本地货架和在线挂单，核库存、卖方分账与日报,Shop / shop,本地范围待选
+D-42,S42,P3,主城活动,D-25,活动生命周期、条件、任务和冲刺,多活动并存、红点、期末未领、时钟和关闭迟到回调,"Activity,SprintActivity / activity,activitybase,mainactivity,taskorientedactivity",活动日历、奖池与服务授权
+D-43,S43,P3,限时活动,D-42,魔术夜抽奖、翻牌、记录与兑换,服务端结果和翻牌严格对应，中断重进不二次扣券,ActivityMagic / magicnightmain,活动日历、奖池与服务授权
+D-44,S44,P3,限时活动,D-42,转盘抽取、进度和商店,落点、奖池、次数、保底与兑换收据,ActivityLuckyWheel / luckywheel,活动日历、奖池与服务授权
+D-45,S45,P3,活动商城,D-42 D-48,商城、基金、权益、战令及限时礼包,核非付费领取、资格、日切和订单确认，未付款不授予,"Mall,ActivityCharge,ActivityPushGift,ManorMall / pay,privilegecard,pushgiftpack,fundrebate,fundrebatemain,continuerecharge,activepassmain,activepassstage",活动日历、奖池与服务授权
+D-46,S46,P3,开服活动,D-42 D-38,开服榜和分期领奖,榜型互斥、结算快照、跨期防重,NewRank / newserverrankmain,活动日历、奖池与服务授权
+D-47,S47,P3,登录或设置,,账号、选服、公告、客服、注销与问卷,核身份隔离、授权、重连、切服和停用冷却,"Login,Player / global",平台准入与合规决定
+D-48,S48,P3,商品确认,D-47,支付、代金券和发货,订单签验、退款、取消、重放与补单，无真实服务不得开通,Mall / pay,平台准入与合规决定
+D-49,S49,P3,微信入口,D-47,微信群、订阅、分享与游戏圈,拒绝、恢复、撤回、过期链接、去重和平台不可用,"WXSubscription,WXChatGroup,WXClub / messagesubscribe",平台准入与合规决定
+D-50,S50,P3,领地刷新,D-47,领地激励视频,广告未完播不得刷新，中途关闭、迟到回调和重复发奖,Manor / manorglobal,平台准入与合规决定
+D-51,S51,P4,宝箱,,核宝箱入口,找到开箱触发和积分奖可达证据后再立项,"Box / box,boxpoint",仅查证，不启动开发
+D-52,S52,P4,额外池,,核独立召唤,找到召唤池非测试调用与投放依据,Hero / summonpool,仅查证，不启动开发
+D-53,S53,P4,据点,,核据点战,明确与矿战区别和可达时段,"TurfWar / turfwarfamilybox,turfwarfamilyrobot,turfwarpersonbox",仅查证，不启动开发
+D-54,S54,P4,榜单,,核三日榜,找到分组与任务榜真实投放,"Day3Rank / day3militaryrank,day3totalrank",仅查证，不启动开发
+D-55,S55,P4,菜单,,核跨服争霸,补活动记录、页面创建器与服务实现,CrossServerArena / mainfunctions,仅查证，不启动开发
+MW-034,S09,P1,三店货架,MW-033 MW-072 MW-075 MW-077,接入裁缝与首饰及装备部位扩展 · 交易和穿戴已测，质量R5 Q13/Q20限定通过，跨店负向分支仍缺,核激活基线、批量、失败、取消和售出不加计,"Forge / equipmentaffixlib,equipmentaffixpack,equipmentenhancelevel,equipmentshop,proficiencyexpreward",依实时依赖和原轮次，未授权不重跑
+MW-036,S21,P1,主城礼包,MW-025,接入礼包查看入口与真实页面 · 确认仅查看，价格提示和中断已测，全部动态未签，不要求支付,查看仅在真页就绪提交，发行包不可触发测试领取,Activity / firstrecharge,依实时依赖和原轮次，未授权不重跑
+MW-037,S18,P1,主城任务,MW-025,接入每日任务页面与入口 · 首箱实收，7类观察未接，60和90不可达,逐个核80003、4、7至11及60和90档，跨期不重领,"Fund / dailytask,progresstask",依实时依赖和原轮次，未授权不重跑
+MW-039,S19,P1,主城活动,MW-025,接入七日签到与周期奖励 · 首日已有，跨激活提前领取及全周期未闭,验第1到7天、早领拒绝和重启,Activity / activity,依实时依赖和原轮次，未授权不重跑
+MW-040,S20,P1,主城活动,MW-025,接入成长试炼与进度奖励 · 锁定与公告恢复有证，阶段、奖励和安全区未全,跨阶段、跳转返回、安全区与奖励收据,Activity / trialofgrowth,依实时依赖和原轮次，未授权不重跑
+MW-042,S13,P1,试炼竞技场,MW-060 MW-063,接入竞技场挑战与累计次数 · 遮罩已修，运行切长屏榜单下方留白及专项静态检查遗留,核输赢均计次、拒绝重复、长屏榜单与重启,"PvPArena / rankpvpreward,rankpvprobot,rankpvprobothero,robot",依实时依赖和原轮次，未授权不重跑
+MW-046,S07,P1,地图搜索或税页,MW-061 MW-072,扩展区域品质副本并接入搜索 · 蓝紫及付费搜索有证，资源不足、取消、重复及媒体不全,核无资源、取消、重复、掉落、交税与收据,"Tax / adventurerandomevent,explorationpack,explorationpage",依实时依赖和原轮次，未授权不重跑
+MW-054,S22,P0,1-10,MW-031 MW-032 MW-033 MW-035 MW-038 MW-041 MW-070 MW-072 MW-076 MW-077,集成并连续验收第一至十章主线 · 旧12项进度已推进至自然47/96，60980出发未受理，辅助96不替代,旧档章界恢复、错误目标取消和全部领完不重发,"Task,Guide / task,taskunlock,chaptertask,guide,guidetask,guidetrigger,conversation,featureunlock",依实时依赖和原轮次，未授权不重跑
+MW-078,S22,P0,11-14,MW-054 MW-032 MW-033 MW-035 MW-038 MW-041 MW-070 MW-072 MW-076 MW-077,配置并验收第十一至十四章内容 · 保留054依赖及自然链阻断，Q06等待重叠规则已变，Q10、22、26待复核,旧档章界恢复、错误目标取消和全部领完不重发,"Task,Guide / task,taskunlock,chaptertask,guide,guidetask,guidetrigger,conversation,featureunlock",依实时依赖和原轮次，未授权不重跑
+MW-055,S22,P0,15-26,MW-078 MW-070 MW-072 MW-076 MW-077,配置并验收第十五至二十六章内容 · 88项有收据，62202等已修，16个领取缺片隔离补核，078、自然经济及历史战斗动态仍阻断,旧档章界恢复、错误目标取消和全部领完不重发,"Task,Guide / task,taskunlock,chaptertask,guide,guidetask,guidetrigger,conversation,featureunlock",依实时依赖和原轮次，未授权不重跑
+MW-056,S22,P0,27-40,MW-055 MW-070 MW-072 MW-076 MW-077,配置并验收第二十七至四十章内容 · 145辅助及接续，首开和终点已修，63501文案、055依赖保留,旧档章界恢复、错误目标取消和全部领完不重发,"Task,Guide / task,taskunlock,chaptertask,guide,guidetask,guidetrigger,conversation,featureunlock",依实时依赖和原轮次，未授权不重跑
+MW-051,S09,P0,41-4,MW-062 MW-033 MW-072 MW-075 MW-077,核对并接入中后期打造机制 · 核63828激活后制造及同类材料，不预判重写,制造1+2、取消、售出、重复观察、激活前与重启精确,"Forge / equipmentaffixlib,equipmentaffixpack,equipmentenhancelevel,equipmentshop,proficiencyexpreward",依实时依赖和原轮次，未授权不重跑
+MW-052,S22,P0,41-1至113末,MW-056 MW-070 MW-072 MW-076 MW-077,分批配置并验收第四十一至113章内容 · 41至113章未正式配置,各章数组与首通来源、真实手动领取、旧档接续、重启,"Task,Guide / task,taskunlock,chaptertask,guide,guidetask,guidetrigger,conversation,featureunlock",依实时依赖和原轮次，未授权不重跑
+MW-053,S17,P0,114-4至6,MW-050 MW-059 MW-042,接入末章助威及独立次数口径 · 本地助威胜负已测，64224至64226独立计数及派发未验,助威、招募、竞技分别激活，成功与失败、重启和幂等,Manor / manorcardgift,依实时依赖和原轮次，未授权不重跑
+MW-057,S22,P0,114全章,MW-034 MW-036 MW-037 MW-039 MW-040 MW-042 MW-043 MW-044 MW-045 MW-046 MW-047 MW-048 MW-049 MW-050 MW-051 MW-052 MW-053 MW-070 MW-071 MW-072 MW-073 MW-074 MW-076 MW-077,验收全主线能力覆盖与最终章界 · 末章、完整主线自然可达和跨系统回归未验,64221至64227逐项领、冷启动无重派、完整自然链,"Task,Guide / task,taskunlock,chaptertask,guide,guidetask,guidetrigger,conversation,featureunlock",依实时依赖和原轮次，未授权不重跑
+MW-071,S06,P1,动态招募,MW-070,英雄资源铺量：57人模型、动画及技能表现接入 · 已有候选与代表样本，逐英雄动画技能及绑定覆盖待核,逐人核表现、属性、技能、重复转碎与恢复,"Hero / hero,herocallpool,herocalllevel,heroequip,herolevel,herostar,heroskill,heroskillbuff,heroskilleffect,herosound,herostarmaptoskilllist,attribute,attributepower",依实时依赖和原轮次，未授权不重跑
+MW-073,S07,P0,地区6起,MW-072,随机副本资源铺量：地图、怪物和同类型技能表现 · 已有实战实例，地图怪物及同类型技能铺量另核,核无资源、取消、重复、掉落、交税与收据,"Tax / adventurerandomevent,explorationpack,explorationpage",依实时依赖和原轮次，未授权不重跑
+D-FIX,S05,P0,41-1,MW-068,固定战逐区铺量，先106009至106016,三路胜负、83101来源、首通重入、80028及模型高度,chapter-battles.csv 固定战,与MW-073分开，授权后实施
+D-SIDE,S22,P2,领地2级等,MW-076,支线和订单的接取、提交、任务栏和奖励,6条解锁、重复接取、抢占与撤销、主线隔离,tbtaskunlock / tbordertaskcontent,核订单投放
+D-PRE,S22,P0,60980,,前批自然链和冻结差异归因，登记各单缺证,确认旧结果可复用范围、缺少的录像与额度，保留历史失败,history-check.json,超原额度先决定是否授权
+D-BASE,S90,P1,旧档接续,,核登录、时钟、存档及引导清理，复用MW-001至008,迁移、重启、回登录、切换与中断收据一致,FunctionSystem / PlayerPrefs,核历史拆单范围
