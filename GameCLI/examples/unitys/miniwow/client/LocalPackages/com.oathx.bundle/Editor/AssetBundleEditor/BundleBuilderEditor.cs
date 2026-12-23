@@ -377,7 +377,23 @@ namespace Oathx.Bundle.Editor
 
             // build asset bundles
             var buildManifest = BuildPipeline.BuildAssetBundles(hotfixVersionDirectory, buildInfo.options, buildInfo.buildTarget);
-            if (buildManifest)
+            if (!buildManifest)
+            {
+                Debug.LogError("AssetBundle build returned no manifest.");
+                return false;
+            }
+
+            string report = Path.Combine(buildOutputDirectory, "bundle-dependencies.csv");
+            string cycle = BundleDependencyCheck.WriteReport(buildManifest.GetAllAssetBundles(),
+                buildManifest.GetDirectDependencies,
+                name => new FileInfo(Path.Combine(hotfixVersionDirectory, name)).Length, report);
+            if (cycle != null)
+            {
+                Debug.LogError($"AssetBundle cycle detected: {cycle}. See {report}");
+                return false;
+            }
+
+            // Publish only after the dependency graph passes validation.
             {
                 // if copy to streaming assets
                 if (buildInfo.copyToStreaming)
