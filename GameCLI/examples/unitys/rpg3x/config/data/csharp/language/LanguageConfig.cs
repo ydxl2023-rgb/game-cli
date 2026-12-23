@@ -1842,6 +1842,186 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext37220 = 1953465191;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-86000-Context-373-2-0
+        /// 盗贼 · 战斗
+        /// </summary>
+        public const int LGCommonTextContext37320 = 99163273;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86001-Context-374-2-0
+        /// 邪恶攻击
+        /// </summary>
+        public const int LGCommonTextContext37420 = 22522791;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86002-Context-375-2-0
+        /// 精确
+        /// </summary>
+        public const int LGCommonTextContext37520 = 1964692565;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86003-Context-376-2-0
+        /// 双持专精
+        /// </summary>
+        public const int LGCommonTextContext37620 = 495336119;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86004-Context-377-2-0
+        /// 脚踢
+        /// </summary>
+        public const int LGCommonTextContext37720 = 919233977;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86005-Context-378-2-0
+        /// 剔骨
+        /// </summary>
+        public const int LGCommonTextContext37820 = 913954671;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86006-Context-379-2-0
+        /// 切割
+        /// </summary>
+        public const int LGCommonTextContext37920 = 1738976013;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86007-Context-380-2-0
+        /// 强化邪恶攻击
+        /// </summary>
+        public const int LGCommonTextContext38020 = 1066395406;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86008-Context-381-2-0
+        /// 强化脚踢
+        /// </summary>
+        public const int LGCommonTextContext38120 = 1429365608;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86009-Context-382-2-0
+        /// 恶意
+        /// </summary>
+        public const int LGCommonTextContext38220 = 335372718;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86010-Context-383-2-0
+        /// 强化剔骨
+        /// </summary>
+        public const int LGCommonTextContext38320 = 1458240059;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86011-Context-384-2-0
+        /// 强化切割
+        /// </summary>
+        public const int LGCommonTextContext38420 = 1002731117;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86012-Context-385-2-0
+        /// 疾跑
+        /// </summary>
+        public const int LGCommonTextContext38520 = 920493563;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86013-Context-386-2-0
+        /// 致命偷袭
+        /// </summary>
+        public const int LGCommonTextContext38620 = 1553134705;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86015-Context-388-2-0
+        /// 无情
+        /// </summary>
+        public const int LGCommonTextContext38820 = 952014677;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86017-Context-390-2-0
+        /// 封印命运
+        /// </summary>
+        public const int LGCommonTextContext39020 = 529036446;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86018-Context-391-2-0
+        /// 无情打击
+        /// </summary>
+        public const int LGCommonTextContext39120 = 707141272;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86019-Context-392-2-0
+        /// 迅捷反应
+        /// </summary>
+        public const int LGCommonTextContext39220 = 968800858;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86020-Context-393-2-0
+        /// 冲动
+        /// </summary>
+        public const int LGCommonTextContext39320 = 34959449;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87000-Context-394-2-0
+        /// 牧师 · 神圣
+        /// </summary>
+        public const int LGCommonTextContext39420 = 1627868023;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87001-Context-395-2-0
+        /// 快速治疗
+        /// </summary>
+        public const int LGCommonTextContext39520 = 1388206051;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87002-Context-396-2-0
+        /// 恢复
+        /// </summary>
+        public const int LGCommonTextContext39620 = 2079505335;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87003-Context-397-2-0
+        /// 神圣专精
+        /// </summary>
+        public const int LGCommonTextContext39720 = 1458404795;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87004-Context-398-2-0
+        /// 真言术盾
+        /// </summary>
+        public const int LGCommonTextContext39820 = 1597813647;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87005-Context-399-2-0
+        /// 治疗链
+        /// </summary>
+        public const int LGCommonTextContext39920 = 1610586451;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87006-Context-400-2-0
+        /// 冥想
+        /// </summary>
+        public const int LGCommonTextContext40020 = 466927421;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87007-Context-401-2-0
+        /// 强化快疗
+        /// </summary>
+        public const int LGCommonTextContext40120 = 1263170645;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87008-Context-402-2-0
+        /// 强化护盾
+        /// </summary>
+        public const int LGCommonTextContext40220 = 1073316461;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87009-Context-403-2-0
+        /// 绝望祷言
+        /// </summary>
+        public const int LGCommonTextContext40320 = 61371437;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87011-Context-405-2-0
+        /// 精神指引
+        /// </summary>
+        public const int LGCommonTextContext40520 = 1136892926;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87012-Context-406-2-0
+        /// 驱散魔法
+        /// </summary>
+        public const int LGCommonTextContext40620 = 1615392010;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87014-Context-408-2-0
+        /// 治疗祷言
+        /// </summary>
+        public const int LGCommonTextContext40820 = 1136398550;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87015-Context-409-2-0
+        /// 心灵专注
+        /// </summary>
+        public const int LGCommonTextContext40920 = 2074610382;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87017-Context-411-2-0
+        /// 危急救护
+        /// </summary>
+        public const int LGCommonTextContext41120 = 1631712405;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87018-Context-412-2-0
+        /// 神圣节制
+        /// </summary>
+        public const int LGCommonTextContext41220 = 1180033773;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87019-Context-413-2-0
+        /// 苦修
+        /// </summary>
+        public const int LGCommonTextContext41320 = 312400649;
+        /// <summary>
         /// LG-FacilityConfig-Facility-1-Name-3-2-0
         /// 旅店
         /// </summary>
@@ -6676,6 +6856,416 @@ namespace Config
         /// 持盾消耗 20 怒造成攻击力 180% 加格挡率点数的伤害和高额仇恨。冷却 6 秒。
         /// </summary>
         public const int LGTalentAttrPrompt75360 = 1214481892;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600101-Prompt-754-6-0
+        /// 消耗 45 能量，造成 110% 武器伤害，命中获得 1 个连击点。
+        /// </summary>
+        public const int LGTalentAttrPrompt75460 = 1711302411;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600102-Prompt-755-6-0
+        /// 消耗 45 能量，造成 120% 武器伤害，命中获得 1 个连击点。
+        /// </summary>
+        public const int LGTalentAttrPrompt75560 = 798089023;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600103-Prompt-756-6-0
+        /// 消耗 45 能量，造成 130% 武器伤害，命中获得 1 个连击点。
+        /// </summary>
+        public const int LGTalentAttrPrompt75660 = 1268848215;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600104-Prompt-757-6-0
+        /// 消耗 45 能量，造成 140% 武器伤害，命中获得 1 个连击点。
+        /// </summary>
+        public const int LGTalentAttrPrompt75760 = 1064714011;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600105-Prompt-758-6-0
+        /// 消耗 45 能量，造成 150% 武器伤害，命中获得 1 个连击点。
+        /// </summary>
+        public const int LGTalentAttrPrompt75860 = 1765527131;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600201-Prompt-759-6-0
+        /// 每级提高 1% 命中率，让连击更稳定。
+        /// </summary>
+        public const int LGTalentAttrPrompt75960 = 1753028363;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600301-Prompt-764-6-0
+        /// 每级提高副手武器伤害 10%，最高提高 50%。
+        /// </summary>
+        public const int LGTalentAttrPrompt76460 = 368194690;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600401-Prompt-769-6-0
+        /// 优先打断附近的治疗和危险法术，封锁同系施法 5 秒。消耗 25 能量，冷却 10 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt76960 = 1369780154;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600501-Prompt-770-6-0
+        /// 消耗 35 能量和全部连击点，造成高额物理伤害。每个连击点提供 35% 武器伤害。
+        /// </summary>
+        public const int LGTalentAttrPrompt77060 = 871184177;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600502-Prompt-771-6-0
+        /// 消耗 35 能量和全部连击点，造成高额物理伤害。每个连击点提供 40% 武器伤害。
+        /// </summary>
+        public const int LGTalentAttrPrompt77160 = 1912254737;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600503-Prompt-772-6-0
+        /// 消耗 35 能量和全部连击点，造成高额物理伤害。每个连击点提供 45% 武器伤害。
+        /// </summary>
+        public const int LGTalentAttrPrompt77260 = 1479493573;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600504-Prompt-773-6-0
+        /// 消耗 35 能量和全部连击点，造成高额物理伤害。每个连击点提供 50% 武器伤害。
+        /// </summary>
+        public const int LGTalentAttrPrompt77360 = 171845381;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600505-Prompt-774-6-0
+        /// 消耗 35 能量和全部连击点，造成高额物理伤害。每个连击点提供 55% 武器伤害。
+        /// </summary>
+        public const int LGTalentAttrPrompt77460 = 2009952489;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600601-Prompt-775-6-0
+        /// 消耗 25 能量和全部连击点，攻速提高 10%。每个连击点延长 3 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt77560 = 394528077;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600602-Prompt-776-6-0
+        /// 消耗 25 能量和全部连击点，攻速提高 15%。每个连击点延长 3 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt77660 = 1362241175;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600603-Prompt-777-6-0
+        /// 消耗 25 能量和全部连击点，攻速提高 20%。每个连击点延长 3 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt77760 = 1289871669;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600604-Prompt-778-6-0
+        /// 消耗 25 能量和全部连击点，攻速提高 25%。每个连击点延长 3 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt77860 = 578859723;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600605-Prompt-779-6-0
+        /// 消耗 25 能量和全部连击点，攻速提高 30%。每个连击点延长 3 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt77960 = 40091885;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600701-Prompt-780-6-0
+        /// 每级减少邪恶攻击 2 点能量消耗，满级只需 35 能量。
+        /// </summary>
+        public const int LGTalentAttrPrompt78060 = 277309244;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600801-Prompt-785-6-0
+        /// 打断成功后，额外沉默目标 1 秒。免疫沉默的首领仍可被打断指定技能。
+        /// </summary>
+        public const int LGTalentAttrPrompt78560 = 1515724472;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600802-Prompt-786-6-0
+        /// 打断成功后，额外沉默目标 2 秒。免疫沉默的首领仍可被打断指定技能。
+        /// </summary>
+        public const int LGTalentAttrPrompt78660 = 550577338;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600901-Prompt-787-6-0
+        /// 每级提高物理暴击率 1%。
+        /// </summary>
+        public const int LGTalentAttrPrompt78760 = 157361895;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2601001-Prompt-792-6-0
+        /// 每级提高剔骨伤害 5%。适合优先击杀敌方施法者。
+        /// </summary>
+        public const int LGTalentAttrPrompt79260 = 91487323;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2601101-Prompt-797-6-0
+        /// 每级延长切割持续时间 10%，减少维持攻速所需的连击点。
+        /// </summary>
+        public const int LGTalentAttrPrompt79760 = 1341174605;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2601201-Prompt-802-6-0
+        /// 发现可以赶上打断的危险施法时，移速提高 70%，持续 3 秒。冷却 30 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt80260 = 1483295641;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2601301-Prompt-803-6-0
+        /// 每级提高邪恶攻击和剔骨的暴击伤害 6%。
+        /// </summary>
+        public const int LGTalentAttrPrompt80360 = 860701447;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2601401-Prompt-808-6-0
+        /// 面对多个敌人时提高 20% 攻速，近战攻击可波及一个额外目标。持续 12 秒，冷却 60 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt80860 = 752693733;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2601501-Prompt-809-6-0
+        /// 释放终结技后，每级有 12% 几率保留 1 个连击点。
+        /// </summary>
+        public const int LGTalentAttrPrompt80960 = 700890543;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2601601-Prompt-814-6-0
+        /// 仇恨接近当前坦克时主动降低自身 30% 仇恨。消耗 20 能量，冷却 10 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt81460 = 1603658942;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2601701-Prompt-815-6-0
+        /// 邪恶攻击暴击时，每级有 20% 几率额外获得 1 个连击点。
+        /// </summary>
+        public const int LGTalentAttrPrompt81560 = 816368596;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2601801-Prompt-820-6-0
+        /// 每个连击点提供 10% 的回能几率。满级五星终结技必定回复 25 能量。
+        /// </summary>
+        public const int LGTalentAttrPrompt82060 = 1167433019;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2601802-Prompt-821-6-0
+        /// 每个连击点提供 20% 的回能几率。满级五星终结技必定回复 25 能量。
+        /// </summary>
+        public const int LGTalentAttrPrompt82160 = 1326430795;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2601901-Prompt-822-6-0
+        /// 每级减少脚踢冷却时间 1 秒。满级时，脚踢的冷却时间缩短至 7 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt82260 = 300785084;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2602001-Prompt-825-6-0
+        /// 能量恢复速度提高 100%，持续 15 秒。遭遇精英、首领或密集敌群时自动开启，冷却 90 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt82560 = 931374221;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700101-Prompt-826-6-0
+        /// 队友生命低于 65% 时，优先治疗生命比例最低者。恢复 110% 法强的生命。
+        /// </summary>
+        public const int LGTalentAttrPrompt82660 = 2001582824;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700102-Prompt-827-6-0
+        /// 队友生命低于 65% 时，优先治疗生命比例最低者。恢复 120% 法强的生命。
+        /// </summary>
+        public const int LGTalentAttrPrompt82760 = 1358650668;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700103-Prompt-828-6-0
+        /// 队友生命低于 65% 时，优先治疗生命比例最低者。恢复 130% 法强的生命。
+        /// </summary>
+        public const int LGTalentAttrPrompt82860 = 633936664;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700104-Prompt-829-6-0
+        /// 队友生命低于 65% 时，优先治疗生命比例最低者。恢复 140% 法强的生命。
+        /// </summary>
+        public const int LGTalentAttrPrompt82960 = 1586621988;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700105-Prompt-830-6-0
+        /// 队友生命低于 65% 时，优先治疗生命比例最低者。恢复 150% 法强的生命。
+        /// </summary>
+        public const int LGTalentAttrPrompt83060 = 1586062971;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700201-Prompt-831-6-0
+        /// 持续受伤的队友生命低于 85% 时施放。每 2 秒恢复 12% 法强的生命，持续 8 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt83160 = 715915983;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700202-Prompt-832-6-0
+        /// 持续受伤的队友生命低于 85% 时施放。每 2 秒恢复 15% 法强的生命，持续 8 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt83260 = 2048349085;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700203-Prompt-833-6-0
+        /// 持续受伤的队友生命低于 85% 时施放。每 2 秒恢复 18% 法强的生命，持续 8 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt83360 = 2016103147;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700204-Prompt-834-6-0
+        /// 持续受伤的队友生命低于 85% 时施放。每 2 秒恢复 21% 法强的生命，持续 8 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt83460 = 1225630357;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700205-Prompt-835-6-0
+        /// 持续受伤的队友生命低于 85% 时施放。每 2 秒恢复 24% 法强的生命，持续 8 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt83560 = 549890207;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700301-Prompt-836-6-0
+        /// 每级提高 1% 治疗暴击率。持续治疗也能暴击。
+        /// </summary>
+        public const int LGTalentAttrPrompt83660 = 1654707123;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700401-Prompt-841-6-0
+        /// 优先保护正被多个敌人攻击的队友。吸收 100% 法强的伤害，持续 6 秒，同一目标 12 秒内只能获得一次。
+        /// </summary>
+        public const int LGTalentAttrPrompt84160 = 991280790;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700501-Prompt-842-6-0
+        /// 至少两人生命低于 80% 时，从伤势最重者开始治疗，最多治疗 3 人。首跳为 100% 法强，每跳衰减 25%。
+        /// </summary>
+        public const int LGTalentAttrPrompt84260 = 80924158;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700502-Prompt-843-6-0
+        /// 至少两人生命低于 80% 时，从伤势最重者开始治疗，最多治疗 3 人。首跳为 110% 法强，每跳衰减 25%。
+        /// </summary>
+        public const int LGTalentAttrPrompt84360 = 941165206;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700503-Prompt-844-6-0
+        /// 至少两人生命低于 80% 时，从伤势最重者开始治疗，最多治疗 3 人。首跳为 120% 法强，每跳衰减 25%。
+        /// </summary>
+        public const int LGTalentAttrPrompt84460 = 33060038;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700504-Prompt-845-6-0
+        /// 至少两人生命低于 80% 时，从伤势最重者开始治疗，最多治疗 3 人。首跳为 130% 法强，每跳衰减 25%。
+        /// </summary>
+        public const int LGTalentAttrPrompt84560 = 1478093494;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700505-Prompt-846-6-0
+        /// 至少两人生命低于 80% 时，从伤势最重者开始治疗，最多治疗 3 人。首跳为 140% 法强，每跳衰减 25%。
+        /// </summary>
+        public const int LGTalentAttrPrompt84660 = 229295798;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700601-Prompt-847-6-0
+        /// 战斗中每 5 秒额外恢复最大法力值的 0.4%。
+        /// </summary>
+        public const int LGTalentAttrPrompt84760 = 1136214786;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700602-Prompt-848-6-0
+        /// 战斗中每 5 秒额外恢复最大法力值的 0.8%。
+        /// </summary>
+        public const int LGTalentAttrPrompt84860 = 324517432;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700603-Prompt-849-6-0
+        /// 战斗中每 5 秒额外恢复最大法力值的 1.2%。
+        /// </summary>
+        public const int LGTalentAttrPrompt84960 = 1116125454;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700604-Prompt-850-6-0
+        /// 战斗中每 5 秒额外恢复最大法力值的 1.6%。
+        /// </summary>
+        public const int LGTalentAttrPrompt85060 = 454142475;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700605-Prompt-851-6-0
+        /// 战斗中每 5 秒额外恢复最大法力值的 2.0%。
+        /// </summary>
+        public const int LGTalentAttrPrompt85160 = 802636573;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700701-Prompt-852-6-0
+        /// 每级缩短快速治疗的施法时间 6%，最高缩短 30%。
+        /// </summary>
+        public const int LGTalentAttrPrompt85260 = 518777901;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700801-Prompt-857-6-0
+        /// 每级提高真言术盾的吸收量 8%，最高提高 40%。
+        /// </summary>
+        public const int LGTalentAttrPrompt85760 = 480682925;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700901-Prompt-862-6-0
+        /// 牧师自身生命低于 25% 时，立即恢复 30% 最大生命。冷却 60 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt86260 = 1107939976;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701001-Prompt-863-6-0
+        /// 每级使治疗链每次跳转的衰减减少 3 个百分点，满级每跳只衰减 10%。
+        /// </summary>
+        public const int LGTalentAttrPrompt86360 = 1379220217;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701101-Prompt-868-6-0
+        /// 将自身精神的 5% 额外计入治疗法强。
+        /// </summary>
+        public const int LGTalentAttrPrompt86860 = 1291174761;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701102-Prompt-869-6-0
+        /// 将自身精神的 10% 额外计入治疗法强。
+        /// </summary>
+        public const int LGTalentAttrPrompt86960 = 1827840661;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701103-Prompt-870-6-0
+        /// 将自身精神的 15% 额外计入治疗法强。
+        /// </summary>
+        public const int LGTalentAttrPrompt87060 = 1307028838;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701104-Prompt-871-6-0
+        /// 将自身精神的 20% 额外计入治疗法强。
+        /// </summary>
+        public const int LGTalentAttrPrompt87160 = 1479648654;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701105-Prompt-872-6-0
+        /// 将自身精神的 25% 额外计入治疗法强。
+        /// </summary>
+        public const int LGTalentAttrPrompt87260 = 489170934;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701201-Prompt-873-6-0
+        /// 移除一名队友身上的一个可驱散效果。优先解除沉默和定身，其次解除持续伤害。冷却 8 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt87360 = 1994665746;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701301-Prompt-874-6-0
+        /// 直接治疗暴击后，使受治疗者受到的物理伤害降低 2%，持续 6 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt87460 = 2103006154;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701302-Prompt-875-6-0
+        /// 直接治疗暴击后，使受治疗者受到的物理伤害降低 4%，持续 6 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt87560 = 724121726;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701303-Prompt-876-6-0
+        /// 直接治疗暴击后，使受治疗者受到的物理伤害降低 6%，持续 6 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt87660 = 488148758;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701304-Prompt-877-6-0
+        /// 直接治疗暴击后，使受治疗者受到的物理伤害降低 8%，持续 6 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt87760 = 158311914;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701305-Prompt-878-6-0
+        /// 直接治疗暴击后，使受治疗者受到的物理伤害降低 10%，持续 6 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt87860 = 967272842;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701401-Prompt-879-6-0
+        /// 至少 3 人生命低于 65% 时，治疗附近至多 6 名受伤队友，每人恢复 90% 法强的生命。冷却 15 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt87960 = 2061670158;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701501-Prompt-880-6-0
+        /// 法力低于 35% 时，下次直接治疗不耗法力且暴击率提高 25%。冷却 45 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt88060 = 1998396779;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701601-Prompt-881-6-0
+        /// 真言术盾被击破时，下次快速治疗的施法时间额外缩短 10%，持续 5 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt88160 = 1565520595;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701602-Prompt-882-6-0
+        /// 真言术盾被击破时，下次快速治疗的施法时间额外缩短 20%，持续 5 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt88260 = 1951299689;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701603-Prompt-883-6-0
+        /// 真言术盾被击破时，下次快速治疗的施法时间额外缩短 30%，持续 5 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt88360 = 501636447;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701604-Prompt-884-6-0
+        /// 真言术盾被击破时，下次快速治疗的施法时间额外缩短 40%，持续 5 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt88460 = 1025916537;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701605-Prompt-885-6-0
+        /// 真言术盾被击破时，下次快速治疗的施法时间额外缩短 50%，持续 5 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt88560 = 1150977419;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701701-Prompt-886-6-0
+        /// 目标生命低于 35% 时，每级提高 8% 直接治疗量。
+        /// </summary>
+        public const int LGTalentAttrPrompt88660 = 967051191;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701801-Prompt-891-6-0
+        /// 每级使治疗链与治疗祷言的法力消耗降低 4%。
+        /// </summary>
+        public const int LGTalentAttrPrompt89160 = 229418272;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701901-Prompt-896-6-0
+        /// 队友生命低于 30% 时，1.5 秒内连续治疗 3 次，每次恢复 65% 法强的生命。冷却 18 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt89660 = 626368808;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2702001-Prompt-897-6-0
+        /// 至少 3 人生命低于 45% 时立即治疗全队，恢复 120% 法强的生命，并在 6 秒内分三次共恢复 15% 最大生命。冷却 90 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt89760 = 2091065371;
         /// <summary>
         /// LG-TaskConfig-Task-60001-Description-3-3-0
         /// 打水去交易行救火

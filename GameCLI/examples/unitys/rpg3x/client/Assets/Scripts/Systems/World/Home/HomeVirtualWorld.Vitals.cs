@@ -40,7 +40,14 @@ public abstract partial class PartyVirtualWorld
             return true;
 
         if (skill.cost > f64.Zero)
-            return unit.GetPropertyValue((int)skill.pool) >= skill.cost;
+        {
+            var required = PowerCost(unit, skill);
+            if (skill.pool == BattlePower.Energy && skill.skill.skillId != kick
+                && training.TryGetValue(unit.actorId, out var state) && state.reserveEnergy)
+                required += GetCombatSkill(unit, kick).cost;
+
+            return unit.GetPropertyValue((int)skill.pool) >= required;
+        }
 
         return skill.manaRate <= f64.Zero || Stat(unit, UnitProperty.Mp) >= ManaCost(unit, skill);
     }
@@ -64,7 +71,7 @@ public abstract partial class PartyVirtualWorld
             ChangePower(unit, BattlePower.Rage, -time * f64.FromInt(3));
 
         if (currentTick % f64.CeilToInt(f64.FromInt(2) / deltaTime) == 0)
-            ChangePower(unit, BattlePower.Energy, f64.FromInt(20));
+            ChangePower(unit, BattlePower.Energy, f64.FromInt(Aura(unit, 26020) == null ? 20 : 40));
     }
 
     /// <summary>Use the actual change after shields, defense and health limits.</summary>

@@ -39,7 +39,7 @@ public static class TalentRules
         int initial = int.Parse(Excel.propConstById(Excel.CONST_TALENT_INITIAL).Value);
         int perLevel = int.Parse(Excel.propConstById(Excel.CONST_TALENT_PER_LEVEL).Value);
 
-        return System.Math.Min(hero.configurationId == Excel.CHAR_WARRIOR ? Plan().Length : 51, initial + (hero.level - 1) * perLevel) - Spent(hero);
+        return System.Math.Min(SingleTree(hero.configurationId) ? Plan(hero.configurationId).Length : 51, initial + (hero.level - 1) * perLevel) - Spent(hero);
     }
 
     /// <summary>Only consecutive configured ranks are learnable.</summary>
@@ -138,20 +138,48 @@ public static class TalentRules
         return 0;
     }
 
-    /// <summary>Rank order from the warrior progression table.</summary>
-    private static int[] Plan()
+    /// <summary>These professions earn their additional skills exclusively through one tree.</summary>
+    public static bool SingleTree(int character)
     {
-        return Newtonsoft.Json.JsonConvert.DeserializeObject<int[]>(Excel.propConstById(Excel.CONST_GUARD_PLAN).Value);
+        return character == Excel.CHAR_WARRIOR || CompanionTree(character);
+    }
+
+    public static bool CompanionTree(int character)
+    {
+        return character == Excel.CHAR_ROBBERS || character == Excel.CHAR_PASTOR;
+    }
+
+    private static int[] Plan(int character)
+    {
+        int key = character switch
+        {
+            Excel.CHAR_ROBBERS => Excel.CONST_ROGUE_PLAN,
+            Excel.CHAR_PASTOR => Excel.CONST_PRIEST_PLAN,
+            _ => Excel.CONST_GUARD_PLAN
+        };
+
+        return Newtonsoft.Json.JsonConvert.DeserializeObject<int[]>(Excel.propConstById(key).Value);
+    }
+
+    /// <summary>The healer spends the first available point on the recommended opening spell.</summary>
+    public static void LearnStarter(HeroData hero)
+    {
+        if (hero.configurationId == Config.Excel.CHAR_PASTOR && Remaining(hero) >= cost)
+        {
+            hero.talents[Next(hero)]++;
+            foreach (int grant in Grants(hero))
+                hero.skills[grant] = 1;
+        }
     }
 
     /// <summary>Find the first missing rank without replacing player choices.</summary>
     public static int Next(HeroData hero)
     {
-        if (hero.configurationId != Excel.CHAR_WARRIOR)
+        if (!SingleTree(hero.configurationId))
             return 0;
 
         var ranks = new Dictionary<int, int>();
-        foreach (int id in Plan())
+        foreach (int id in Plan(hero.configurationId))
         {
             ranks.TryGetValue(id, out int rank);
             ranks[id] = rank + 1;
@@ -197,7 +225,7 @@ public static class TalentRules
         }
 
         skills.ExceptWith(character.Skills);
-        if (hero.configurationId != Excel.CHAR_WARRIOR)
+        if (!SingleTree(hero.configurationId))
             skills.ExceptWith(character.SkillList);
 
         return skills;

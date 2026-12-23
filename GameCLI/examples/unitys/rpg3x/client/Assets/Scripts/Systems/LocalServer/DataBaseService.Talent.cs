@@ -25,24 +25,32 @@ public sealed partial class DataBaseService
         }
     }
 
-    /// <summary>Archive retired warrior ranks and refund them once, leaving other heroes intact.</summary>
-    private static void UpgradeGuard(ISqlSession session)
+    /// <summary>Archive retired profession ranks and refund them once, leaving other heroes intact.</summary>
+    private static void UpgradeTree(ISqlSession session, int characterId, string archive)
     {
-        var warrior = Config.Excel.characterConfig[Config.Excel.CHAR_WARRIOR];
-        var slots = Newtonsoft.Json.JsonConvert.DeserializeObject<System.Collections.Generic.Dictionary<int, int>>(warrior.Talents);
-        session.Execute("CREATE TABLE hero_ranks_v34 AS SELECT * FROM hero_ranks WHERE hero_id IN "
-            + "(SELECT id FROM server_hero WHERE config=?)", Config.Excel.CHAR_WARRIOR);
+        var character = Config.Excel.characterConfig[characterId];
+        var slots = Newtonsoft.Json.JsonConvert.DeserializeObject<System.Collections.Generic.Dictionary<int, int>>(character.Talents);
+        session.Execute($"CREATE TABLE {archive} AS SELECT * FROM hero_ranks WHERE hero_id IN "
+            + "(SELECT id FROM server_hero WHERE config=?)", characterId);
 
-        foreach (var row in session.Query("SELECT id FROM server_hero WHERE config=?", Config.Excel.CHAR_WARRIOR))
+        foreach (var row in session.Query("SELECT id FROM server_hero WHERE config=?", characterId))
         {
             int id = Int(row, "id");
             session.Execute("DELETE FROM hero_ranks WHERE hero_id=?", id);
 
-            foreach (int skill in warrior.Skills)
-                session.Execute("INSERT INTO hero_ranks VALUES(?,0,?,1)", id, skill);
+            var hero = new HeroData { heroId = id, configurationId = characterId, level = 1 };
+            foreach (int skill in character.Skills)
+                hero.skills.Add(skill, 1);
 
             foreach (int talent in slots.Values)
-                session.Execute("INSERT INTO hero_ranks VALUES(?,1,?,0)", id, talent);
+                hero.talents.Add(talent, 0);
+
+            TalentRules.LearnStarter(hero);
+            foreach (var skill in hero.skills)
+                session.Execute("INSERT INTO hero_ranks VALUES(?,0,?,?)", id, skill.Key, skill.Value);
+
+            foreach (var rank in hero.talents)
+                session.Execute("INSERT INTO hero_ranks VALUES(?,1,?,?)", id, rank.Key, rank.Value);
         }
     }
 

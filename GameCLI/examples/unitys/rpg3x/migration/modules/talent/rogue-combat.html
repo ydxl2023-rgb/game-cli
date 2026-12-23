@@ -1,0 +1,143 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>盗贼 · 战斗天赋试配</title>
+<style>
+*{box-sizing:border-box}
+html{background:#1e302f}body{margin:0;display:grid;justify-items:center;padding:6px 0 18px;background:radial-gradient(ellipse at top,#415954,#1e302f 80%);font:14px "Microsoft YaHei",sans-serif;color:#402d21}
+button{font:inherit;cursor:pointer;color:inherit;border:0;background:none;padding:0}
+button:disabled{opacity:.5;cursor:default}button:focus-visible{outline:2px solid #248578}button[hidden]{display:none}
+main,aside{width:min(100vw,510px);container-type:inline-size}
+main{position:relative;isolation:isolate;filter:drop-shadow(0 5px 10px #0d1a1844)}
+main:before{content:"";position:absolute;inset:0;z-index:-1;border-image:url(../../../client/Assets/Data/Widgets/Talent/Art/common_box_back.png) 240 422 fill / 22.222cqw 39.074cqw stretch;filter:brightness(1.12) saturate(.85)}
+header{display:grid;justify-items:center;gap:.7cqw;padding:6.1cqw 0 2.2cqw}
+header strong{display:flex;align-items:center;gap:3cqw;font-size:4.7cqw;line-height:1.2;letter-spacing:.22cqw}
+header strong:before,header strong:after{content:"";width:18cqw;height:1.3cqw;background:#946837;clip-path:polygon(0 50%,92% 38%,96% 0,100% 50%,96% 100%,92% 62%)}
+header strong:after{transform:scaleX(-1)}
+#score{font-size:3cqw;font-variant-numeric:tabular-nums;color:#624a34}
+#score b{color:#185d51}
+article{display:flex;margin:0 5cqw 0 4.4cqw;padding-bottom:6.4cqw;gap:2cqw}
+.heroes{width:13.4cqw;display:flex;flex-direction:column;align-items:center;gap:2.6cqw;padding:2.6cqw 1.5cqw 0 0;border-right:1px solid #885e363d}
+.heroes img{width:10.6cqw;aspect-ratio:1;object-fit:contain;background:#95836d;border:.45cqw solid #735a40;border-radius:50%;box-shadow:0 .4cqw #fcf2d78c}
+.heroes img:nth-child(2){background:#37665b;border-color:#ffe29a;box-shadow:0 0 0 .5cqw #93652a,0 .8cqw #5d421f66}
+.book{flex:1;min-width:0}
+section,footer{display:flex;align-items:center;justify-content:space-between}
+section{padding:1.25cqw 1cqw;border-block:1px solid #986e434f;font-size:2.78cqw;color:#64482d;min-height:6.4cqw}
+#route{color:#245e50;font-weight:bold}
+#tree{position:relative;aspect-ratio:500/840;margin:1.6cqw 0 .9cqw}
+#tree svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.node{position:absolute;width:24%;height:11.6%;transform:translate(-50%,-4.72cqw);display:flex;flex-direction:column;align-items:center;gap:1.1cqw;font-size:2.74cqw;white-space:nowrap;color:#756450}
+.node span{line-height:1.25;padding:0 .3cqw;text-shadow:0 1px #fff5dcbb}
+.node.on,.node.ready{color:#392917}
+.node.sel span,.node.path span{color:#135347;font-weight:bold}
+.node i{display:block;position:relative;flex:none;width:9.44cqw;height:9.44cqw;background:url(../../../client/Assets/Data/Widgets/Talent/Book/Tree3.png) 0 0/500% 900%;border-radius:1.35cqw;filter:grayscale(1) opacity(.66);box-shadow:0 0 0 .35cqw #82705a,0 .65cqw #4e372c61}
+.on i,.ready i{filter:none;box-shadow:0 0 0 .36cqw #3f7566,0 .62cqw #426056}
+.full i{box-shadow:0 0 0 .3cqw #e6af4c,0 0 0 .5cqw #91632d,0 .72cqw #6d4627}
+.ultimate i:before{content:"";position:absolute;inset:-1.25cqw -3cqw;background:linear-gradient(135deg,#d5a259,#98652c);clip-path:polygon(0 10%,14% 20%,14% 83%,4% 65%,10% 65%,2% 44%,8% 44%,0 10%,100% 10%,92% 44%,98% 44%,90% 65%,96% 65%,86% 83%,86% 20%,100% 10%)}
+.node.sel i,.node.path i{outline:.42cqw solid #1c7362;outline-offset:.65cqw}
+.node:hover i{filter:brightness(1.12)}
+i b,em{position:absolute;bottom:-.7cqw;right:-1.15cqw;background:#342b23;color:#ffefd2;border-radius:.7cqw;font:bold 2.4cqw Arial;padding:.23cqw .68cqw}
+.full b{color:#ffda80}em{font:bold 2.25cqw sans-serif;left:-1.4cqw;right:auto;top:-.6cqw;bottom:auto;background:#b7452c;color:white}
+.detail{border-top:1px solid #986e436b;background:#fff4d72b;padding:1.5cqw .9cqw}
+#desc{font-size:2.85cqw;line-height:1.48;min-height:19.3cqw}
+#desc strong{font-size:3.35cqw;color:#244f45}
+#desc small{display:block;color:#725334;font-size:2.64cqw;margin-top:.5cqw}
+footer{gap:1.45cqw;margin-top:1.4cqw}
+footer button,#add{border-radius:1.35cqw;padding:1.2cqw 1.5cqw;font-weight:bold;font-size:3cqw;color:#fff9e9;background:#946a46;box-shadow:0 .47cqw #67452c,inset 0 1px #ffffff52}
+footer button{width:26%}#clear{background:#c54a39;box-shadow:0 .47cqw #953126,inset 0 1px #ffffff52}
+#suggest{flex:1;background:#477d47;box-shadow:0 .47cqw #305837,inset 0 1px #ffffff52}
+#add{float:right;background:#387061;font-size:2.6cqw;padding:.6cqw 1.4cqw}
+footer button:active:not(:disabled),#add:active{transform:translateY(.4cqw);box-shadow:none}
+aside{color:#c8d5c8;text-align:center;font-size:12px;margin-top:8px}
+</style>
+<main><header><strong>盗贼 · 战斗</strong><span id="score"></span></header><article><div class="heroes" aria-label="英雄头像"><img src="../../../client/Assets/Data/Widgets/Skill/Icons/head_body.png" alt="战士"><img src="../../../client/Assets/Data/Widgets/Skill/Icons/head_boy_war.png" alt="盗贼"><img src="../../../client/Assets/Data/Widgets/Skill/Icons/head_boy_pastr.png" alt="牧师"><img src="../../../client/Assets/Data/Widgets/Skill/Icons/head_boy_magic.png" alt="法师"><img src="../../../client/Assets/Data/Widgets/Skill/Icons/head_boy_hunter.png" alt="猎人"></div>
+<div class="book"><section><span id="hint"></span><span id="route"></span></section><div id="tree"></div><div class="detail"><button id="add">学习</button><div id="desc" aria-live="polite"></div></div><footer><button id="clear">重置</button><button id="undo" title="退回所选天赋的 1 点">退回</button><button id="suggest">推荐加点</button></footer></div></article></main>
+<aside>点击图标查看技能 · 试配不修改游戏存档</aside>
+<script>
+const $=id=>document.getElementById(id)
+const gates=[0,4,10,18,26,34,45]
+// 名称、图集序号、学习阶、格号（1–28）、等级上限、类型、效果、前置节点
+const nodes=[["邪恶攻击", 26, 0, 1, 5, "自动", "消耗 45 能量，造成 110% 至 150% 武器伤害，命中获得 1 个连击点。"],
+ ["精确", 0, 0, 2, 5, "被动", "每级提高 1% 命中率，让连击更稳定。"],
+ ["双持专精", 15, 0, 3, 5, "被动", "每级提高副手武器伤害 10%，最高提高 50%。"],
+ ["脚踢", 41, 0, 4, 1, "自动", "优先打断附近的治疗和危险法术，封锁同系施法 5 秒。消耗 25 能量，冷却 10 秒。"],
+ ["剔骨", 22, 1, 6, 5, "终结技", "消耗 35 能量和全部连击点，造成高额物理伤害。每个连击点提供 35% 至 55% 武器伤害。"],
+ ["切割", 28, 1, 7, 5, "终结技", "消耗 25 能量和全部连击点，攻速提高 10% 至 30%。每个连击点延长 3 秒。"],
+ ["强化邪恶攻击", 1, 2, 9, 5, "被动", "每级减少邪恶攻击 2 点能量消耗，满级只需 35 能量。", 0],
+ ["强化脚踢", 9, 2, 12, 2, "被动", "打断成功后，额外沉默目标 1／2 秒。免疫沉默的首领仍可被打断指定技能。", 3],
+ ["恶意", 35, 3, 13, 5, "被动", "每级提高物理暴击率 1%。"],
+ ["强化剔骨", 24, 3, 14, 5, "被动", "每级提高剔骨伤害 5%。适合优先击杀敌方施法者。", 4],
+ ["强化切割", 13, 3, 15, 5, "被动", "每级延长切割持续时间 10%，减少维持攻速所需的连击点。", 5],
+ ["疾跑", 31, 3, 16, 1, "自动", "发现可以赶上打断的危险施法时，移速提高 70%，持续 3 秒。冷却 30 秒。"],
+ ["致命偷袭", 12, 4, 17, 5, "被动", "每级提高邪恶攻击和剔骨的暴击伤害 6%。"],
+ ["剑刃乱舞", 19, 4, 18, 1, "自动", "面对多个敌人时提高 20% 攻速，近战攻击可波及一个额外目标。持续 12 秒，冷却 60 秒。"],
+ ["无情", 3, 4, 19, 5, "被动", "释放终结技后，每级有 12% 几率保留 1 个连击点。"],
+ ["佯攻", 32, 4, 20, 1, "自动", "仇恨接近当前坦克时主动降低自身 30% 仇恨。消耗 20 能量，冷却 10 秒。"],
+ ["封印命运", 42, 5, 21, 5, "被动", "邪恶攻击暴击时，每级有 20% 几率额外获得 1 个连击点。"],
+ ["无情打击", 29, 5, 23, 2, "被动", "每个连击点提供 10%／20% 的回能几率。满级五星终结技必定回复 25 能量。"],
+ ["迅捷反应", 33, 5, 24, 3, "被动", "每级减少脚踢冷却时间 1 秒。满级时，脚踢的冷却时间缩短至 7 秒。"],
+ ["冲动", 27, 6, 26, 1, "终极技能", "能量恢复速度提高 100%，持续 15 秒。遭遇精英、首领或密集敌群时自动开启，冷却 90 秒。", 13]].map(([name,icon,tier,slot,max,mode,info,parent=-1,showLink=true])=>({name,icon,tier,slot,showLink,x:((slot-1)%4+.5)*125,y:48+Math.floor((slot-1)/4)*120,max,mode,info,parent}))
+const sum=a=>a.reduce((x,y)=>x+y,0)
+const recommended=[0, 3, 1, 2, 4, 5, 0, 0, 1, 2, 7, 6, 6, 6, 0, 0, 1, 2, 11, 8, 8, 8, 9, 10, 6, 6, 13, 15, 12, 12, 8, 8, 1, 2, 18, 17, 16, 16, 18, 12, 9, 4, 5, 1, 2, 19, 18, 17, 16, 16, 16, 12, 12, 4, 4, 4, 5, 5, 5, 14]
+const base=recommended.slice(0,46)
+let ranks=nodes.map(()=>0),level=60,selected=3,log=[]
+function need(i,a=ranks){
+ const n=nodes[i]
+ if(n.parent>=0&&!a[n.parent])return '先学'+nodes[n.parent].name
+ const spent=sum(a.map((v,j)=>nodes[j].tier<n.tier?v:0))
+ return spent<gates[n.tier]?'前面各阶还差 '+(gates[n.tier]-spent)+' 点':''
+}
+function refund(i){
+ if(!ranks[i])return false
+ const a=ranks.slice();a[i]--
+ return a.every((v,j)=>!v||!need(j,a))
+}
+function learn(i){
+ if(i<0||log.length>=level||need(i)||ranks[i]>=nodes[i].max)return false
+ ranks[i]++;log.push(i);return true
+}
+function recommend(){
+ const count=nodes.map(()=>0)
+ for(const i of recommended)if(++count[i]>ranks[i]&&!need(i))return i
+ return -1
+}
+function links(){
+ let svg='<svg viewBox="0 0 500 840" aria-hidden="true">'
+ nodes.forEach(({x,y,parent},j)=>{
+  if(parent<0)return
+  const color=selected===j?'#166453':ranks[parent]?'#9b5a22':'#94846d'
+  const line='M'+x+' '+(nodes[parent].y+66)+' V'+(y-49)
+  const tip='M'+x+' '+(y-40)+' l-10 -14 h20 Z'
+  svg+='<path d="'+line+'" fill="none" stroke="#f9e9c499" stroke-width="8"/><path d="'+line+'" fill="none" stroke="'+color+'" stroke-width="4"/><path d="'+tip+'" fill="'+color+'" stroke="none"/>'
+ })
+ return svg+'</svg>'
+}
+function draw(){
+ const i=selected,n=nodes[i],points=level-log.length,next=recommend()
+ $('score').innerHTML='已用 '+log.length+' / '+level+'　<b>剩余 '+points+'</b>'
+ $('hint').textContent=!points?'已分配本级全部点数':next<0?'基础已齐 · 自由强化':'建议强化 · '+nodes[next].name
+ $('route').textContent=points?'输出 · 打断':''
+ $('suggest').disabled=!points
+
+ $('tree').innerHTML=links()+nodes.map(({name,icon:k,x,y,max,mode},j)=>{
+  return '<button data-n="'+j+'" style="left:'+x/5+'%;top:'+y/8.4+'%" class="node '+(ranks[j]?'on':need(j)?'':'ready')+(j===i?' sel':'')+(ranks[j]===max?' full':'')+(n.parent===j?' path':'')+(j===19?' ultimate':'')+'"><i style="background-position:'+k%5*25+'% '+Math.floor(k/5)*12.5+'%"><b>'+ranks[j]+'/'+max+'</b>'+(mode==='手动'?'<em>手</em>':'')+'</i><span>'+name+'</span></button>'
+ }).join('')
+ $('desc').innerHTML='<strong>'+n.name+' · '+n.mode+'</strong>　'+ranks[i]+'/'+n.max+'<br>'+n.info+'<small>第 '+(n.tier+1)+' 阶 · '+(n.tier?'前面各阶累计 '+gates[n.tier]+' 点':'初始可学')+(n.parent>=0?' · 前置 '+nodes[n.parent].name:'')+'</small>'
+ $('undo').disabled=!refund(i)
+ $('add').hidden=!!need(i)||!points||ranks[i]>=n.max
+ $('add').textContent=(ranks[i]?'提升':'学习')+' · 1 点'
+ if(need(i))$('desc').lastElementChild.textContent+=' · '+need(i)
+}
+$('tree').onclick=e=>{const b=e.target.closest('button');if(b){selected=+b.dataset.n;draw()}}
+$('suggest').onclick=()=>{
+ const before=log.length
+ while(log.length<level){
+  if(!learn(recommend()))break
+ }
+ draw()
+ $('hint').textContent='已推荐加点 · 投入 '+(log.length-before)+' 点'
+}
+$('add').onclick=()=>{learn(selected);draw()}
+$('undo').onclick=()=>{ranks[selected]--;log.splice(log.lastIndexOf(selected),1);draw()}
+$('clear').onclick=()=>{ranks.fill(0);log=[];selected=3;draw()}
+for(const i of base.slice(0,level))learn(i)
+draw()
+</script></html>

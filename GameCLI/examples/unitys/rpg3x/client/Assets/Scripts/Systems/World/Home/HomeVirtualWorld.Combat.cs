@@ -49,9 +49,12 @@ public abstract partial class PartyVirtualWorld
 
         var shield = Stat(target, UnitProperty.Shield);
         var talent = PrepareHit(caster, target, id, skill.skillType == 2);
+        int percent = sweepRank == 0 ? 100 : 30 + 10 * sweepRank;
+        if (id == eviscerate && training.TryGetValue(caster.actorId, out var finisher))
+            percent += finisher[26010] * 5;
+
         var result = BattleDamage.Apply(caster, target, skill.damageRate / f64.FromInt(portions),
-            effects.Evaluate(target, caster, skill.value), skill.skillType == 2, canBlock, damageRandom, talent,
-            sweepRank == 0 ? 100 : 30 + 10 * sweepRank);
+            effects.Evaluate(target, caster, skill.value), skill.skillType == 2, canBlock, damageRandom, talent, percent);
 
         // Only a living hostile recipient recoils. Further hits still resolve without restarting the lock.
         if (!result.dead && skill.skillType != 2 && caster.campId != target.campId

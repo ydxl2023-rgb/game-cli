@@ -604,6 +604,7 @@ public sealed partial class HomeWorld : PlayWorld
         var configuration = new HomeVirtualWorldConfigure
         {
             fightId = setting.fightId,
+            fireRules = CampfireRules.Load(),
             defenses = Config.Excel.taskConfig.Values.Where(task => task.Condition == "DefendVillage")
                 .ToDictionary(task => task.ID, task =>
                 {

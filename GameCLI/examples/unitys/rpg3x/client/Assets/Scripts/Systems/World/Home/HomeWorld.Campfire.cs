@@ -180,6 +180,9 @@ public sealed partial class HomeWorld
             checkpointHour = -1;
 
         hearth = data;
+        var simulation = logic;
+        var snapshot = new CampfireData { minute = data.minute, fuel = data.fuel, lit = data.lit };
+        battleThread.SendInput(() => simulation.SyncHearth(snapshot));
         if (!string.IsNullOrEmpty(data.error))
         {
             StopLogging();

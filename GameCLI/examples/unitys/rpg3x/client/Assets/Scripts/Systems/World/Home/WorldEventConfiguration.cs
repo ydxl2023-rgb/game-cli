@@ -268,6 +268,27 @@ public static class WorldEventConfiguration
         var hero = unit as HeroEntity;
         var skills = Config.Excel.characterConfig[unit.configurationId].Skills;
 
+        if (hero != null && TalentRules.CompanionTree(unit.configurationId))
+        {
+            var catalog = skills.Select(CreateSkill).ToList();
+            foreach (int talent in hero.GetTalentSlots().Values)
+            {
+                var rank = Config.Excel.talentAttrConfig[Config.Excel.talentConfig[talent].AttrId * 100 + 1];
+                foreach (var operation in Newtonsoft.Json.Linq.JArray.Parse(rank.Effects))
+                {
+                    if ((string)operation[0] != "AddSkill")
+                        continue;
+
+                    var entry = CreateSkill((int)operation[1]);
+                    entry.unlockTalent = talent;
+                    entry.skill.isEnabled = false;
+                    catalog.Add(entry);
+                }
+            }
+
+            return catalog.ToArray();
+        }
+
         // Guard reactions are encounter skills and do not change saved hero skill lists.
         if (hero != null && skills.Contains(HomeVirtualWorld.chargeSkillId))
             return skills.Concat(new[] { HomeVirtualWorld.interveneId, HomeVirtualWorld.tauntId })

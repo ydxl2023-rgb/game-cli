@@ -43,6 +43,8 @@ public sealed class UITalent : UIWidget<VMTalent>
     [SerializeField]
     private GameObject connectors;
 
+    private RectTransform linksRoot;
+    private int linksOwner;
     private HeroData hero;
     private Dictionary<int, int> slots;
     private int branch;
@@ -137,22 +139,68 @@ public sealed class UITalent : UIWidget<VMTalent>
         Draw();
     }
 
+    private int Title()
+    {
+        return TalentRules.SingleTree(hero.configurationId) ? TalentRules.Rule(slots[1])[3] : Excel.BOOK_TALENT;
+    }
+
+    /// <summary>Reuse the existing shaft and tip artwork for the vertical companion prerequisites.</summary>
+    private void ShowConnections()
+    {
+        connectors.SetActive(hero.configurationId == Excel.CHAR_WARRIOR);
+        bool show = TalentRules.CompanionTree(hero.configurationId);
+        if (linksRoot)
+        {
+            linksRoot.gameObject.SetActive(show);
+            if (!show || linksOwner == hero.configurationId)
+                return;
+
+            linksRoot.gameObject.SetActive(false);
+            Destroy(linksRoot.gameObject);
+        }
+
+        if (!show)
+            return;
+
+        linksOwner = hero.configurationId;
+        linksRoot = new GameObject("TalentLinks", typeof(RectTransform)).GetComponent<RectTransform>();
+        linksRoot.SetParent(connectors.transform.parent, false);
+        linksRoot.SetSiblingIndex(connectors.transform.GetSiblingIndex());
+        var line = connectors.GetComponentInChildren<Image>(true);
+        var arrow = connectors.GetComponentInChildren<RawImage>(true);
+        var links = Newtonsoft.Json.JsonConvert.DeserializeObject<int[][]>(Excel.characterConfig[hero.configurationId].TalentLinks);
+        foreach (var pair in links)
+        {
+            var start = cells[slots.First(value => value.Value == pair[0]).Key - 1].GetComponent<RectTransform>().anchoredPosition;
+            var end = cells[slots.First(value => value.Value == pair[1]).Key - 1].GetComponent<RectTransform>().anchoredPosition;
+            var shaft = Instantiate(line, linksRoot).rectTransform;
+            var tip = Instantiate(arrow, linksRoot).rectTransform;
+            float top = start.y - 101f;
+            float bottom = end.y + 88f;
+
+            shaft.sizeDelta = new Vector2(6f, top - bottom);
+            shaft.anchoredPosition = new Vector2(start.x, (top + bottom) / 2f);
+            tip.localRotation = Quaternion.identity;
+            tip.anchoredPosition = new Vector2(end.x, end.y + 74f);
+        }
+    }
+
     /// <summary>Render ranks, local requirements and the next effect from the same snapshot.</summary>
     private void Draw()
     {
         confirming = false;
         int spent = TalentRules.Spent(hero);
         int balance = TalentRules.Remaining(hero);
-        bool guard = hero.configurationId == Excel.CHAR_WARRIOR;
-        vm.Points = guard ? CommonText.Get(Excel.GUARD_POINTS, spent, spent + balance, balance)
+        bool single = TalentRules.SingleTree(hero.configurationId);
+        vm.Points = single ? CommonText.Get(Excel.GUARD_POINTS, spent, spent + balance, balance)
             : CommonText.Get(Excel.BOOK_POINTS, balance, spent + balance);
         refund.interactable = TalentRules.CanRefund(hero, selected);
         refund.GetComponentInChildren<Text>().text = CommonText.Get(Excel.GUARD_BACK);
-        recommend.gameObject.SetActive(guard);
-        suggestion.gameObject.SetActive(guard);
-        connectors.SetActive(guard);
+        recommend.gameObject.SetActive(single);
+        suggestion.gameObject.SetActive(single);
+        ShowConnections();
 
-        if (guard)
+        if (single)
         {
             int next = balance > 0 ? TalentRules.Next(hero) : 0;
             recommend.interactable = next != 0;
@@ -169,8 +217,8 @@ public sealed class UITalent : UIWidget<VMTalent>
 
         for (int i = 0; i < tabs.Length; i++)
         {
-            tabs[i].gameObject.SetActive(!guard);
-            if (guard)
+            tabs[i].gameObject.SetActive(!single);
+            if (single)
                 continue;
 
             int first = slots[i * cells.Length + 1];
@@ -218,7 +266,7 @@ public sealed class UITalent : UIWidget<VMTalent>
         int error = TalentRules.Check(hero, selected);
         int label = rank == max ? Excel.BOOK_FULL : rank == 0 ? Excel.BOOK_LEARN : Excel.BOOK_UP;
 
-        book.Describe(guard ? Excel.GUARD_TITLE : Excel.BOOK_TALENT, CommonText.Get(node.Name), CommonText.Get(Excel.BOOK_LEVEL, rank, max),
+        book.Describe(Title(), CommonText.Get(node.Name), CommonText.Get(Excel.BOOK_LEVEL, rank, max),
             CommonText.Get(rank == max ? Excel.BOOK_NOW : Excel.BOOK_NEXT, CommonText.GetConfigured(attr.Prompt)),
             message ?? (rank == max ? string.Empty : error == 0 ? CommonText.Get(Excel.BOOK_COST, TalentRules.cost) : CommonText.Get(error)),
             label, error == 0 ? () => Submit(false) : null);
@@ -234,7 +282,7 @@ public sealed class UITalent : UIWidget<VMTalent>
         recommend.interactable = false;
         refund.interactable = false;
         reset.GetComponentInChildren<Text>().text = CommonText.Get(Excel.BOOK_CONFIRM);
-        book.Describe(hero.configurationId == Excel.CHAR_WARRIOR ? Excel.GUARD_TITLE : Excel.BOOK_TALENT, CommonText.Get(Excel.BOOK_RESET), string.Empty,
+        book.Describe(Title(), CommonText.Get(Excel.BOOK_RESET), string.Empty,
             CommonText.Get(Excel.BOOK_REFUND, TalentRules.Spent(hero)), string.Empty, Excel.BOOK_CANCEL, Draw);
 
         return true;

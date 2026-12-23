@@ -775,7 +775,7 @@
       "Description": "757585493",
       "Condition": "IgniteCampfire",
       "Target": 1,
-      "Parameters": "{\"buildingId\":99993,\"x\":-5.5,\"z\":25.5,\"radius\":3.5,\"capacity\":100,\"perWood\":25,\"perHour\":10,\"igniteCost\":2,\"warning\":25,\"binding\":\"Hearth\",\"guide\":\"Hearth\",\"shortageGuide\":\"Board\",\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}]}",
+      "Parameters": "{\"buildingId\":99993,\"x\":-5.5,\"z\":25.5,\"radius\":3.5,\"capacity\":100,\"perWood\":25,\"perHour\":10,\"igniteCost\":2,\"warning\":25,\"binding\":\"Hearth\",\"guide\":\"Hearth\",\"shortageGuide\":\"Board\",\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}],\"nightSiege\":{\"raidGroupId\":14,\"intervalMinutes\":60,\"maxAlive\":12,\"raidHealthPercent\":200,\"raidAttackPercent\":500}}",
       "GuideID": 0,
       "Rewards": [],
       "AutoReceive": 1,

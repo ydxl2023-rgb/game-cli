@@ -875,6 +875,7 @@ public sealed partial class HomeWorld
     {
         UpdateTreeRoute();
         if (menuVisible || departure != null || activeTaskId != 0 || requestedRepair != 0
+            || (logic.chiefInRange && storyId != 0 && Config.Excel.taskConfig[storyId].Condition == "DefendVillage")
             || logic.actor.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero
             || !TryTaskPoint(out var target, out float radius, out _)
             || (chiefGround - target).sqrMagnitude <= radius * radius && (!AtNpcAnchor(target)

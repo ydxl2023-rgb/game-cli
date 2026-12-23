@@ -11,6 +11,8 @@ public sealed class HomeVirtualWorldConfigure : PartyVirtualWorldConfigure
     /// <summary>Noncombat travel multiplier relative to the chief's normal speed.</summary>
     public f64 travelScale { get; set; } = f64.One;
 
+    public CampfireRules fireRules;
+
     /// <summary>Detached seasonal and story defense multipliers.</summary>
     public Dictionary<int, (int health, int attack, int size, int target, int casualty, int group)> defenses;
 }
@@ -18,6 +20,11 @@ public sealed class HomeVirtualWorldConfigure : PartyVirtualWorldConfigure
 /// <summary>Detached combat data shared by village and chapter simulations.</summary>
 public class PartyVirtualWorldConfigure : WorldConfigure
 {
+    public PriestPolicy priest;
+
+    /// <summary>Only explicitly listed spells can be interrupted before their first hit.</summary>
+    public readonly Dictionary<int, (int school, int priority)> interrupts = new Dictionary<int, (int, int)>();
+
     /// <summary>Ignore obsolete damage repairs while the spring awaits its unlock task.</summary>
     public bool springLockedOnEntry { get; set; }
 

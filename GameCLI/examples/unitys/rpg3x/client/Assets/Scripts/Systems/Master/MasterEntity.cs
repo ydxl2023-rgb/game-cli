@@ -542,6 +542,7 @@ public sealed class MasterEntity : XEntity
             elapsedRaw = source.elapsedRaw,
             lumberWorkRaw = source.lumberWorkRaw,
             defenseTaskId = source.defenseTaskId,
+            nextSiegeMinute = source.nextSiegeMinute,
             killCount = source.killCount,
             damageRandomState = source.damageRandomState,
             spawnRandomState = source.spawnRandomState
@@ -593,6 +594,7 @@ public sealed class MasterEntity : XEntity
                 hpRaw = value.hpRaw,
                 defenseMember = value.defenseMember,
                 targetBuildingId = value.targetBuildingId,
+                nightRaider = value.nightRaider,
                 hasEnteredVillage = value.hasEnteredVillage
             });
         }

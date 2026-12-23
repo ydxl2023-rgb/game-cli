@@ -344,10 +344,18 @@ public abstract partial class PartyVirtualWorld
 
         if (monsterTargets.TryGetValue(caster.actorId, out var target)
             && !(definition?.skillType == 2 && target is BuildingActor))
-            return TryFindActor(target.actorId, out var current) && ReferenceEquals(current, target)
-                && target.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero
-                && (target == GetInvasionTarget(caster)
-                    || IsWithinDetection(caster, target, selected ?? definition?.skill)) ? target : null;
+        {
+            if (!TryFindActor(target.actorId, out var current) || current != target || Stat(target, UnitProperty.Hp) <= f64.Zero)
+                return null;
+
+            var skill = selected ?? definition?.skill;
+            if (skill != null && HolySpell(skill.skillId))
+                return target is MasterActor && target.campId == caster.campId && InRadius(caster, target, 8) ? target : null;
+
+            bool assigned = target == GetInvasionTarget(caster) || HuntDefender(caster, target);
+
+            return assigned || IsWithinDetection(caster, target, skill) ? target : null;
+        }
 
         IEnumerable<IActor> candidates = caster.enemies;
         if (definition?.skillType == 2)
@@ -540,6 +548,11 @@ public abstract partial class PartyVirtualWorld
         long executionId, SkillFrameEvent entry)
     {
         if (entry.checkType != SkillAttackCheckType.Normal)
+            return;
+
+        // Attack3 has multiple impact frames. Resolve the finisher once per cast.
+        if (skill.skill.skillId == eviscerate && (!training.TryGetValue(caster.actorId, out var finisher)
+            || finisher.combo == 0 || !finisher.First(eviscerate, executionId)))
             return;
 
         var target = GetSkillTarget(caster);
@@ -817,7 +830,7 @@ public abstract partial class PartyVirtualWorld
                 return challenger;
 
             if (hatred == null)
-                return world.GetInvasionTarget(owner);
+                return world.SiegeTarget(owner);
 
             IActor target = null;
             var highest = f64.Zero;
@@ -851,7 +864,7 @@ public abstract partial class PartyVirtualWorld
                 return GetPriorityTarget();
             }
 
-            return target ?? world.GetInvasionTarget(owner);
+            return target ?? world.SiegeTarget(owner);
         }
 
         /// <summary>Choose an available skill with a legal target.</summary>
@@ -860,6 +873,10 @@ public abstract partial class PartyVirtualWorld
         {
             world.monsterTargets.Remove(owner.actorId);
             var objective = activeAlarm ? attacker : GetPriorityTarget();
+            if (isDefender && world.training.TryGetValue(owner.actorId, out var combat) && combat.interruptTarget != 0
+                && world.TryFindActor(combat.interruptTarget, out var caster) && caster.currentSkillExecution != null)
+                objective = caster;
+
             if (world.beastOwners.TryGetValue(owner.actorId, out var master))
                 world.monsterTargets.TryGetValue(master.actorId, out objective);
 
@@ -883,13 +900,20 @@ public abstract partial class PartyVirtualWorld
                     .ThenByDescending(value => owner is MasterActor && value.skill.skillId == chargeSkillId)
                     .ThenByDescending(value => value.priority)
                     .ThenBy(value => value.skill.cooldown).ThenBy(value => value.skill.skillId);
+            IActor[] patients = null;
             foreach (var entry in entries)
             {
                 if (entry.skill.skillId == interveneId || entry.skill.skillId == tauntId)
                     continue;
 
-                owner.TryGetSkill(entry.skill.skillId, out var owned);
-                var skill = (ActorSkill)owned;
+                if (!owner.TryGetSkill(entry.skill.skillId, out var owned) || owned is not ActorSkill skill
+                    || world.SpellLocked(owner, skill.skillId))
+                    continue;
+
+                if (skill.skillId == eviscerate && (!world.training.TryGetValue(owner.actorId, out var rogue)
+                    || rogue.combo < 4))
+                    continue;
+
                 var weapon = owner == world.actor ? world.playerWeapon : candidate.weaponCondition;
                 if (skill.skillId == chargeSkillId && world.InCombat(owner))
                     continue;
@@ -904,6 +928,19 @@ public abstract partial class PartyVirtualWorld
 
                 if (!world.CanPay(owner, entry))
                     continue;
+
+                if (HolySpell(skill.skillId))
+                {
+                    patients ??= world.Patients(owner, 8).ToArray();
+                    var patientTarget = world.ChoosePatient(owner, skill.skillId, patients);
+                    if (patientTarget == null)
+                        continue;
+
+                    selected = skill;
+                    world.monsterTargets[owner.actorId] = patientTarget;
+
+                    return true;
+                }
 
                 if (objective != null && entry.skillType != 2)
                 {
@@ -982,7 +1019,8 @@ public abstract partial class PartyVirtualWorld
                 return BehaviorStatus.Failure;
 
             var target = world.GetSkillTarget(owner, selected);
-            if (onDuty && attacker != null && target?.campId != owner.campId
+            bool intercept = world.training.TryGetValue(owner.actorId, out var state) && state.interruptTarget == target?.actorId;
+            if (!intercept && onDuty && attacker != null && target?.campId != owner.campId
                 && (!activeAlarm || target != attacker || !world.IsWithinDetection(owner, attacker, selected)))
                 return BehaviorStatus.Failure;
 
@@ -1175,6 +1213,10 @@ public abstract partial class PartyVirtualWorld
             }
 
             if (selected.skillId == interveneId && !CanIntervene(out _))
+                return BehaviorStatus.Failure;
+
+            if (isDefender && (HolySpell(selected.skillId) || world.PowerOf(owner) == BattlePower.Energy)
+                && !world.CanPay(owner, world.GetCombatSkill(owner, selected.skillId)))
                 return BehaviorStatus.Failure;
 
             if (!world.StartCombatSkill(owner, selected))
