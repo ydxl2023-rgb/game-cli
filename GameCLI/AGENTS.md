@@ -1,5 +1,14 @@
 # GameCLI development instructions
 
+## Test output retention and disk space
+
+- Check free space on the output drive before large test runs and builds, and again at task completion. Below 50 GiB, immediately inspect project-owned test output for cleanup. Low space alone never authorizes deleting unrelated data.
+- For completed runs, retain test videos, screenshots, frame dumps and raw JSON/JSONL test logs for 48 hours from last modification. Remove expired outputs during these checks. Identify generated files by run location and purpose, never by extension alone. Keep acceptance conclusions, provenance, required summaries and essential failure evidence. Preserve raw evidence still needed for pending review or unresolved defects.
+- Record the exact paths of temporary standalone projects and performance builds when creating them, including those outside the workspace. Automatically remove these disposable copies when the task or performance acceptance finishes, after syncing changes and retaining necessary evidence. Recheck deferred items at the next cleanup.
+- Verify ownership, resolved paths, active processes, locks and unsynced changes before removal. Skip active projects, builds and runs, user saves and backups, tracked files, source assets, configuration, unique edits and uncertain targets. Never follow links into other directories. Recheck free space and report reclaimed space and skipped items.
+
+## Development workflows
+
 Before writing, modifying, or reviewing Unity C# code in this directory, read and follow [the development-rules skill](skills/oathx/development-rules/SKILL.md). These are required project conventions confirmed by the user.
 
 Before Unity implementation or refactoring, also read [the development source study](skills/oathx/references/development/README.md) and its relevant chapters. Run its source drift check, inspect the actual reference methods and target framework overloads, and record the reference mechanism plus any necessary product differences. Do not invent a replacement mechanism where the reference already provides one. Update stale conclusions before refreshing the source baseline. An inventory is not evidence of full source review.

@@ -17,6 +17,8 @@ description: 使用或维护 com.oathx.core 的 XApp、插件、XEventModule 生
 
 ## 系统契约
 
+- 支持该字段的版本通过 XAppConfigure.disableTracking 统一控制启动时的埋点策略。旧配置默认保持开启。关闭时跳过内置渠道初始化和埋点登录，管理器不注册或派发统计请求。开发环境默认值由各产品配置，禁止把项目偏好写成全框架默认值。
+
 - 应用事件统一经 `XPluginUtility`（定义在框架 XPluginManager.cs 内）。FireEvent 同步派发、PostEvent 入队；GameUISender 的 Send/Post 分别使用这两个入口，不保留仅用于派发的 dispatcher 引用。事件入口统一不授权改变原有时序。
 - 系统的初始化事务封装为带业务名的 InstallX/UninstallX，避免隐藏框架 Install/Uninstall；OnActive 订阅后直接返回 bool InstallX 的结果。只有订阅的系统不增加空安装方法。完整准则见共享开发规范。
 

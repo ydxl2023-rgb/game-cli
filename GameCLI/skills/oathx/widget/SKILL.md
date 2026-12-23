@@ -5,6 +5,12 @@ description: 使用 com.oathx.widget 编写 UIWidget 与 VM，维护 Binding、M
 
 # Oathx Widget
 
+## 预加载幂等性
+
+UI 资源预加载属于 Oathx 公共能力。按缓存生命周期、规范化地址和兼容类型合并预热，已有有效预热持有时重复调用不得发起加载或增加引用。真实消费者独立取得和归还。失败或失效后允许重试，退出后隔离迟到回调。核对目标包实际接口与空回调语义，不能假设历史版本已支持。修改包后同步对应维护源并验证冷热路径及混合请求。
+
+## 页面开发
+
 系统级页面和子窗口统一遵循[System、Widget 与 UI 意图事件](../development-rules/SKILL.md#systemwidget-与-ui-意图事件)。
 
 必须遵守 [开发规范](../development-rules/SKILL.md)。工程定位见 [Oathx](../SKILL.md)。
