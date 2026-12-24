@@ -28,9 +28,6 @@ public sealed partial class DataBaseService : IDisposable
     /// <summary>Meal inventory and the outstanding supply reservation.</summary>
     private TaskParameters mealSupply;
 
-    /// <summary>Recipes that run while spare ingredients remain.</summary>
-    private int[] automaticRecipes;
-
     /// <summary>
     /// Persistent database location.
     /// </summary>
@@ -87,8 +84,6 @@ public sealed partial class DataBaseService : IDisposable
         products = TownProducts.Read();
         ValidateDrops(products);
         mealSupply = TaskParameters.Definition(roles["HeroMeals"]);
-        automaticRecipes = Config.Excel.taskConfig.Values.Where(task => task.Condition == "ProduceItem"
-            && TaskParameters.Definition(task.ID).autoProduce).Select(task => task.ID).OrderBy(id => id).ToArray();
         statistics = new DirectorStatistics(hearth);
         EnsureStorage(createMaster);
 
@@ -750,10 +745,7 @@ public sealed partial class DataBaseService : IDisposable
             {
                 var output = config.Rewards[0];
                 if (request.operation == TaskOperation.Purchase)
-                {
                     AddResource(session, output.Id, output.Num);
-                    StartProduction(session);
-                }
                 else
                     QueueProduction(session, request.taskId, parameters.duration, output);
 
@@ -786,8 +778,6 @@ public sealed partial class DataBaseService : IDisposable
             }
 
             session.Execute("UPDATE master_player SET revision=revision+1 WHERE pid=1");
-            if (config.Condition == "PurchaseItem")
-                StartProduction(session);
 
             var result = ReadTaskResponse(session, parameters.recruitTaskId);
             if (config.Condition == "Expedition")
@@ -904,37 +894,6 @@ public sealed partial class DataBaseService : IDisposable
             + "quantity INTEGER NOT NULL)");
     }
 
-    /// <summary>Start one prepaid batch per idle facility, keeping pending deliveries in the bag.</summary>
-    private bool StartProduction(ISqlSession session)
-    {
-        bool started = false;
-        foreach (int id in automaticRecipes)
-        {
-            var recipe = TaskParameters.Definition(id);
-            int building = Config.Excel.facilityConfig[recipe.facilityId].BuildingId;
-            if ((long)session.Scalar("SELECT COUNT(*) FROM master_facilities WHERE facility_id=?"
-                + " AND EXISTS(SELECT 1 FROM master_tasks WHERE task_id=? AND claimed=1)"
-                + " AND NOT EXISTS(SELECT 1 FROM production_orders WHERE facility_id=?)"
-                + " AND NOT EXISTS(SELECT 1 FROM world_buildings WHERE building_id=? AND hp_raw<=0)",
-                recipe.facilityId, id, recipe.facilityId, building) == 0)
-                continue;
-
-            var tasks = ReadTasks(session);
-            if (recipe.costs.Any(cost => (long)session.Scalar(
-                "SELECT COALESCE(SUM(number),0) FROM master_resources WHERE prop_id=?", cost.id)
-                < cost.number + TaskParameters.GetReserve(tasks, cost.id)))
-                continue;
-
-            foreach (var cost in recipe.costs)
-                AddResource(session, cost.id, -cost.number);
-
-            QueueProduction(session, id, recipe.productionSeconds, Config.Excel.taskConfig[id].Rewards[0]);
-            started = true;
-        }
-
-        return started;
-    }
-
     /// <summary>Append work behind the last order at the same facility.</summary>
     /// <param name="session">Active trade transaction.</param>
     /// <param name="taskId">Validated recipe and facility.</param>
@@ -966,7 +925,7 @@ public sealed partial class DataBaseService : IDisposable
             session.Execute("DELETE FROM production_orders WHERE id=?", row.GetInt64("id"));
         }
 
-        if (StartProduction(session) || rows.Count > 0)
+        if (rows.Count > 0)
             session.Execute("UPDATE master_player SET revision=revision+1 WHERE pid=1");
     }
 

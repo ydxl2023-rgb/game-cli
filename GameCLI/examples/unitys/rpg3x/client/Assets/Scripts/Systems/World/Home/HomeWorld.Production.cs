@@ -46,8 +46,10 @@ public sealed partial class HomeWorld
     private void UpdateNpcVisit()
     {
         var position = logic.position;
+        int busyClinic = care != null && (carePhase == CarePhase.Inside || presentation.payingClinic)
+            ? care.facilityId : 0;
         int selected = presentation.UpdateNpcPrompt(new UnityEngine.Vector2(position.X.Float, position.Z.Float),
-            !menuVisible && departure == null && logic.actor.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero);
+            !menuVisible && departure == null && logic.actor.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero, busyClinic);
         if (selected != 0)
         {
             pendingFacility = 0;
@@ -98,6 +100,15 @@ public sealed partial class HomeWorld
         if (operation == TaskOperation.BuyIngredient && productionSite != TownProducts.current.shop)
         {
             InteractFacility(TownProducts.current.shop);
+
+            return;
+        }
+
+        if (operation == TaskOperation.MakeProduct && activity?.facilityId == productionSite
+            && activity.deliveryProductId == item)
+        {
+            if (requestedRepair == 0 && presentation.ClinicReady(productionSite))
+                BeginActivity(storyId, productionSite, XEntityManager.GetSingleton().QueryEntity<MasterEntity>());
 
             return;
         }
@@ -207,9 +218,15 @@ public sealed partial class HomeWorld
     }
 
     /// <summary>Only close the counter that accepted the materials.</summary>
-    internal void FinishDelivery(int facilityId)
+    internal void FinishDelivery(ProductionChanged receipt)
     {
-        if (productionSite == facilityId)
+        IEnumerable<TaskResource> costs = receipt.operation == TaskOperation.MakeProduct
+            ? TownProducts.current.products[receipt.productId].costs
+            : TaskParameters.Definition(receipt.taskId).costs;
+        foreach (var cost in costs)
+            presentation.QueueDelivery(receipt.facilityId, cost.id);
+
+        if (productionSite == receipt.facilityId)
             CloseProduction();
     }
 

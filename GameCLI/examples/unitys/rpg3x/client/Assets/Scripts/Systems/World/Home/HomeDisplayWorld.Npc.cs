@@ -30,8 +30,9 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Resolve a click only while its original NPC is still within reach.</summary>
     /// <param name="chief">Chief position on the horizontal plane.</param>
     /// <param name="available">Whether the chief can interact.</param>
+    /// <param name="busyClinic">Clinic currently treating a guest or collecting payment.</param>
     /// <returns>Requested facility or zero.</returns>
-    internal int UpdateNpcPrompt(Vector2 chief, bool available)
+    internal int UpdateNpcPrompt(Vector2 chief, bool available, int busyClinic)
     {
         nearbyNpc = 0;
         bool canVisit = available && !formationOpen && !visit && !officeOpen && state == DisplayWorldState.Running;
@@ -41,6 +42,9 @@ public sealed partial class HomeDisplayWorld
             float nearest = float.MaxValue;
             foreach (var id in facilityNpcs.Keys)
             {
+                if (id == busyClinic)
+                    continue;
+
                 var facility = Config.Excel.facilityConfig[id];
                 float distance = (new Vector2(facility.X, facility.Z) - chief).sqrMagnitude;
                 if (distance >= nearest || distance > facility.Radius * facility.Radius || !CanVisit(facility))
@@ -60,7 +64,7 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Follow the NPC after camera motion and respect existing quest actions.</summary>
     private void DrawNpcPrompt()
     {
-        if (nearbyNpc == 0 || visit || occupiedClinic != 0 || payment != null || state != DisplayWorldState.Running
+        if (nearbyNpc == 0 || visit || state != DisplayWorldState.Running
             || !CanVisit(Config.Excel.facilityConfig[nearbyNpc])
             || !npcNames.TryGetValue(nearbyNpc, out var name)
             || !UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud))

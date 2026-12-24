@@ -238,11 +238,7 @@ public sealed partial class HomeWorld
         if (objective.useBucket && NeedsWater())
         {
             var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
-            if (watering == wellStop || !VisitWell(master, fromTaskBar))
-                return false;
-
-            guideRequested = fromTaskBar;
-            return ShowTaskFeedback("正在前往水井打水");
+            return VisitWell(master, fromTaskBar);
         }
 
         if (fromTaskBar && TaskGuideKind() == "Tree")
@@ -262,11 +258,8 @@ public sealed partial class HomeWorld
         if (facility != 0 && IsNearFacility(Config.Excel.facilityConfig[facility]))
         {
             if (fromTaskBar && (objective.useBucket || task.Condition == "RepairFacility"
-                || activity != null && !activity.autoDeliver && activity.facilityId == facility))
+                || activity != null && activity.facilityId == facility))
                 return UseTaskPrompt(facility);
-
-            if (activity?.autoDeliver == true)
-                return ShowTaskFeedback("已到达，请等待交付。");
 
             return ShowTaskFeedback(CommonText.GetConfigured(task.Description));
         }
@@ -397,7 +390,9 @@ public sealed partial class HomeWorld
 
             foreach (var cost in activity.costs)
             {
-                if (Config.Excel.taskConfig[storyId].Condition == "StockOrder")
+                if (activity.deliveryProductId != 0)
+                    presentation.QueueDelivery(requestedRepair, cost.id);
+                else if (Config.Excel.taskConfig[storyId].Condition == "StockOrder")
                     presentation.FlyItem(chiefGround + Vector3.up, presentation.yard + Vector3.up * 0.4f, false, cost.id);
                 else if (activity.visitorTaskId != 0)
                     presentation.FlyItem(chiefGround + Vector3.up, presentation.PatientPosition(activity.visitorTaskId) + Vector3.up,
@@ -474,7 +469,8 @@ public sealed partial class HomeWorld
 
         if (task != null && activity != null)
         {
-            if (Config.Excel.taskConfig[task.taskId].Condition == "PurchaseItem" && activity.facilityId == facilityId)
+            if (activity.facilityId == facilityId && (activity.deliveryProductId != 0
+                || Config.Excel.taskConfig[task.taskId].Condition == "PurchaseItem"))
             {
                 var shop = Config.Excel.facilityConfig[facilityId];
                 if (!IsNearFacility(shop) || !presentation.CanVisit(shop))
@@ -819,14 +815,6 @@ public sealed partial class HomeWorld
             || !IsNearFacility(Config.Excel.facilityConfig[activity.facilityId])))
             presentation.CloseFormation();
 
-        if (activity != null && activity.autoDeliver && activeTaskId == 0 && requestedRepair == 0
-            && courier == null && !menuVisible && IsNearFacility(Config.Excel.facilityConfig[activity.facilityId])
-            && (activity.visitorTaskId != 0 || presentation.ClinicReady(activity.facilityId)))
-        {
-            var player = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
-            BeginActivity(storyId, activity.facilityId, player);
-        }
-
         UpdateRepairPrompt();
 
         if (pendingFacility == 0 || logic == null)
@@ -1155,7 +1143,7 @@ public sealed partial class HomeWorld
         string caption = null;
         string action = "RepairFacility";
 
-        if (activity != null && !activity.autoDeliver && activity.pickupRadius == 0)
+        if (activity != null && activity.deliveryProductId == 0 && activity.pickupRadius == 0)
         {
             if (IsNearFacility(Config.Excel.facilityConfig[activity.facilityId]))
                 facilityId = activity.facilityId;

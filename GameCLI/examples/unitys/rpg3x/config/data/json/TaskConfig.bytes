@@ -551,7 +551,7 @@
       "Description": "1720305976",
       "Condition": "ProduceItem",
       "Target": 1,
-      "Parameters": "{\"facilityId\":2,\"caption\":\"\\u5236\\u4f5c\\u836f\\u5242\",\"duration\":3,\"costs\":[{\"id\":77001,\"number\":1}],\"activity\":true}",
+      "Parameters": "{\"facilityId\":2,\"caption\":\"\\u5236\\u4f5c\\u836f\\u5242\",\"duration\":0,\"costs\":[{\"id\":77001,\"number\":1}],\"activity\":true,\"deliveryProductId\":77101,\"productionSeconds\":3}",
       "GuideID": 0,
       "Rewards": [
         {
@@ -605,7 +605,7 @@
       "Description": "686205585",
       "Condition": "ProduceItem",
       "Target": 1,
-      "Parameters": "{\"facilityId\":1,\"caption\":\"\\u4ea4\\u4ed8\\u5c0f\\u9c7c\",\"duration\":0,\"costs\":[{\"id\":77011,\"number\":1}],\"activity\":true,\"openAfter\":59010,\"busy\":true,\"autoDeliver\":true,\"productionSeconds\":6,\"autoProduce\":true}",
+      "Parameters": "{\"facilityId\":1,\"caption\":\"\\u4ea4\\u4ed8\\u5c0f\\u9c7c\",\"duration\":0,\"costs\":[{\"id\":77011,\"number\":1}],\"activity\":true,\"openAfter\":59010,\"busy\":true,\"productionSeconds\":6,\"deliveryProductId\":77111}",
       "GuideID": 0,
       "Rewards": [
         {
@@ -736,7 +736,7 @@
       "Description": "8066971",
       "Condition": "ReceiveFreeHero",
       "Target": 1,
-      "Parameters": "{\"facilityId\":2,\"caption\":\"\\u4ea4\\u4ed8\\u5b81\\u795e\\u82b1\",\"duration\":0,\"costs\":[{\"id\":77001,\"number\":1}],\"heroConfigId\":10003,\"heroName\":\"\\u7267\\u5e08\\u4f0a\\u8299\",\"rescueTaskId\":0,\"recruitTaskId\":59019,\"visitorTaskId\":59019,\"patientX\":-25.5,\"patientZ\":-2.5,\"standX\":-24.5,\"standZ\":-2.5,\"standRadius\":1.1,\"autoDeliver\":true,\"speech\":\"\\u6211\\u52a0\\u5165\\u4e86\\uff01\\u5927\\u5bb6\\u7684\\u4f24\\u5c31\\u4ea4\\u7ed9\\u6211\\u5427\\u3002\",\"activity\":true,\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}],\"peaceful\":true,\"patrolAfter\":59022,\"patrolBuildings\":[99994,99995,99998]}",
+      "Parameters": "{\"facilityId\":2,\"caption\":\"\\u4ea4\\u4ed8\\u5b81\\u795e\\u82b1\",\"duration\":0,\"costs\":[{\"id\":77001,\"number\":1}],\"heroConfigId\":10003,\"heroName\":\"\\u7267\\u5e08\\u4f0a\\u8299\",\"rescueTaskId\":0,\"recruitTaskId\":59019,\"visitorTaskId\":59019,\"patientX\":-25.5,\"patientZ\":-2.5,\"standX\":-24.5,\"standZ\":-2.5,\"standRadius\":1.1,\"speech\":\"\\u6211\\u52a0\\u5165\\u4e86\\uff01\\u5927\\u5bb6\\u7684\\u4f24\\u5c31\\u4ea4\\u7ed9\\u6211\\u5427\\u3002\",\"activity\":true,\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}],\"peaceful\":true,\"patrolAfter\":59022,\"patrolBuildings\":[99994,99995,99998]}",
       "GuideID": 0,
       "Rewards": [],
       "AutoReceive": 1,
@@ -889,7 +889,7 @@
       "Description": "1834361992",
       "Condition": "BrewMedicine",
       "Target": 1,
-      "Parameters": "{\"admissionTaskId\":59027,\"skipIf\":59009,\"facilityId\":2,\"duration\":0,\"caption\":\"\\u533b\\u5e08\\u5236\\u836f\",\"costs\":[{\"id\":77001,\"number\":1}],\"autoDeliver\":true,\"activity\":true,\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}]}",
+      "Parameters": "{\"admissionTaskId\":59027,\"skipIf\":59009,\"facilityId\":2,\"duration\":0,\"caption\":\"\\u533b\\u5e08\\u5236\\u836f\",\"costs\":[{\"id\":77001,\"number\":1}],\"activity\":true,\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}],\"deliveryProductId\":77101}",
       "GuideID": 0,
       "Rewards": [
         {
@@ -2068,7 +2068,7 @@
       "Description": "1263917927",
       "Condition": "BrewMedicine",
       "Target": 1,
-      "Parameters": "{\"facilityId\":2,\"duration\":0,\"caption\":\"\\u533b\\u5e08\\u5236\\u836f\",\"costs\":[{\"id\":77001,\"number\":1}],\"autoDeliver\":true,\"activity\":true,\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}],\"busy\":true}",
+      "Parameters": "{\"facilityId\":2,\"duration\":0,\"caption\":\"\\u533b\\u5e08\\u5236\\u836f\",\"costs\":[{\"id\":77001,\"number\":1}],\"activity\":true,\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}],\"busy\":true,\"deliveryProductId\":77101}",
       "GuideID": 0,
       "Rewards": [
         {
@@ -2182,7 +2182,7 @@
       "Description": "2144041636",
       "Condition": "ProduceItem",
       "Target": 1,
-      "Parameters": "{\"facilityId\":1,\"caption\":\"\\u4ea4\\u4ed8\\u5c0f\\u9c7c\",\"duration\":0,\"costs\":[{\"id\":77011,\"number\":1}],\"activity\":true,\"busy\":true,\"autoDeliver\":true,\"productionSeconds\":3}",
+      "Parameters": "{\"facilityId\":1,\"caption\":\"\\u4ea4\\u4ed8\\u5c0f\\u9c7c\",\"duration\":0,\"costs\":[{\"id\":77011,\"number\":1}],\"activity\":true,\"busy\":true,\"productionSeconds\":3,\"deliveryProductId\":77111}",
       "GuideID": 0,
       "Rewards": [
         {
@@ -2382,7 +2382,7 @@
       "Description": "1234843205",
       "Condition": "BrewMedicine",
       "Target": 1,
-      "Parameters": "{\"facilityId\":2,\"duration\":0,\"caption\":\"\\u533b\\u5e08\\u5236\\u836f\",\"costs\":[{\"id\":77001,\"number\":1}],\"autoDeliver\":true,\"activity\":true,\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}],\"busy\":true,\"openAfter\":65310,\"requiresNpc\":true}",
+      "Parameters": "{\"facilityId\":2,\"duration\":0,\"caption\":\"\\u533b\\u5e08\\u5236\\u836f\",\"costs\":[{\"id\":77001,\"number\":1}],\"activity\":true,\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}],\"busy\":true,\"openAfter\":65310,\"requiresNpc\":true,\"deliveryProductId\":77101}",
       "GuideID": 0,
       "Rewards": [
         {
@@ -2435,7 +2435,7 @@
       "Description": "456036895",
       "Condition": "ProduceItem",
       "Target": 1,
-      "Parameters": "{\"facilityId\":1,\"caption\":\"\\u4ea4\\u4ed8\\u5c0f\\u9c7c\",\"duration\":0,\"costs\":[{\"id\":77011,\"number\":1}],\"activity\":true,\"busy\":true,\"autoDeliver\":true,\"productionSeconds\":6,\"openAfter\":65320,\"requiresNpc\":true}",
+      "Parameters": "{\"facilityId\":1,\"caption\":\"\\u4ea4\\u4ed8\\u5c0f\\u9c7c\",\"duration\":0,\"costs\":[{\"id\":77011,\"number\":1}],\"activity\":true,\"busy\":true,\"productionSeconds\":6,\"openAfter\":65320,\"requiresNpc\":true,\"deliveryProductId\":77111}",
       "GuideID": 0,
       "Rewards": [
         {

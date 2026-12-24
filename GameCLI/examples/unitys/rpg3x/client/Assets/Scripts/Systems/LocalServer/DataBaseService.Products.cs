@@ -74,9 +74,6 @@ public sealed partial class DataBaseService
 
                 if (offer.count > included)
                     AddResource(session, offer.material.id, offer.count - included);
-
-                if (purchaseTask != 0)
-                    StartProduction(session);
             }
             else if (product == null)
                 return null;

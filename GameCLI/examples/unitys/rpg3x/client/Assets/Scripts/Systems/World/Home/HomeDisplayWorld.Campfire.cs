@@ -608,6 +608,17 @@ public sealed partial class HomeDisplayWorld
         var title = ActionLabel(button);
         title.font = fuelLabel.font;
         title.rectTransform.sizeDelta = new Vector2(280f, 65f);
+        if (action == "DrawWater")
+        {
+            var glyph = button.transform.Find("ActionIcon").GetComponent<Text>();
+            glyph.rectTransform.anchorMin = glyph.rectTransform.anchorMax = Vector2.one * 0.5f;
+            glyph.rectTransform.anchoredPosition = Vector2.zero;
+            glyph.alignment = TextAnchor.MiddleCenter;
+            title.rectTransform.anchorMin = title.rectTransform.anchorMax = Vector2.one * 0.5f;
+            title.rectTransform.anchoredPosition = Vector2.down * 58f;
+            title.alignment = TextAnchor.MiddleCenter;
+        }
+
         title.text = caption;
         button.onClick.AddListener(() =>
         {
@@ -677,6 +688,17 @@ public sealed partial class HomeDisplayWorld
     /// <param name="chief">Current chief position.</param>
     private void UpdatePickups(float deltaTime, Vector3 chief)
     {
+        if (!visit && deliveries.Count > 0)
+        {
+            deliveryDelay -= deltaTime;
+            if (deliveryDelay <= 0f)
+            {
+                var delivery = deliveries.Dequeue();
+                DeliverToNpc(delivery.facility, delivery.item);
+                deliveryDelay = deliveries.Count == 0 ? 0f : 0.14f;
+            }
+        }
+
         UpdateLoot(deltaTime, chief);
         if (saleTime > 0f)
         {

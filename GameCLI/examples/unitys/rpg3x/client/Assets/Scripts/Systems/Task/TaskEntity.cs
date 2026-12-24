@@ -23,6 +23,9 @@ public sealed class TaskEntity : XEntity
     /// <summary>Chapter heads eligible for selection in this snapshot.</summary>
     private readonly HashSet<int> available = new HashSet<int>();
 
+    /// <summary>Keep the well unavailable until the draw request settles.</summary>
+    internal bool awaitingWater { get; set; }
+
     /// <summary>Closed service blocking an otherwise available objective.</summary>
     public int restingFacility { get; private set; }
 

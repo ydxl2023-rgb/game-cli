@@ -11,6 +11,17 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Visit actions by source task.</summary>
     private readonly Dictionary<int, Text> recipeLabels = new Dictionary<int, Text>();
 
+    /// <summary>Committed material flights waiting for the counter to close.</summary>
+    private readonly Queue<(int facility, int item)> deliveries = new();
+
+    /// <summary>Spacing between ingredient icons in the same delivery.</summary>
+    private float deliveryDelay;
+
+    internal void QueueDelivery(int facilityId, int resource)
+    {
+        deliveries.Enqueue((facilityId, resource));
+    }
+
     /// <summary>Active catalog and its visit controls.</summary>
     private UIProductCounter counter;
 
@@ -125,6 +136,7 @@ public sealed partial class HomeDisplayWorld
 
         counter = null;
         recipeLabels.Clear();
+        visit.SetActive(false);
         UnityEngine.Object.Destroy(visit);
         visit = null;
     }

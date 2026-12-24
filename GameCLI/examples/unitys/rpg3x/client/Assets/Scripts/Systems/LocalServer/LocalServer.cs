@@ -285,7 +285,7 @@ public sealed partial class LocalServer : IDisposable
     [RpcOfflineCallLocal]
     public void TaskInteract(ReqTaskInteract request)
     {
-        Enqueue(() => ReplyTask(nameof(TaskInteract), request.sessionToken, () => database.InteractTask(request)));
+        Enqueue(() => ReplyTask(nameof(TaskInteract), request.sessionToken, () => database.InteractTask(request), request.operation));
     }
 
     /// <summary>Serialize fuel changes together with inventory and task updates.</summary>
@@ -405,11 +405,13 @@ public sealed partial class LocalServer : IDisposable
     /// <param name="method">Registered request and reply method.</param>
     /// <param name="token">Caller session.</param>
     /// <param name="operation">Synchronous database operation.</param>
-    private void ReplyTask(string method, string token, Func<TaskResponse> operation)
+    /// <param name="kind">Identify the rejected interaction even without a database snapshot.</param>
+    private void ReplyTask(string method, string token, Func<TaskResponse> operation,
+        TaskOperation kind = TaskOperation.Objective)
     {
         if (string.IsNullOrEmpty(sessionToken) || token != sessionToken)
         {
-            Reply(XRpcType.Tcp, method, (int)ServerError.Unauthorized, new TaskResponse());
+            Reply(XRpcType.Tcp, method, (int)ServerError.Unauthorized, new TaskResponse { operation = kind });
         }
         else
         {
@@ -417,12 +419,12 @@ public sealed partial class LocalServer : IDisposable
             {
                 var response = operation();
                 var error = response == null ? ServerError.InvalidRequest : ServerError.None;
-                Reply(XRpcType.Tcp, method, (int)error, response ?? new TaskResponse());
+                Reply(XRpcType.Tcp, method, (int)error, response ?? new TaskResponse { operation = kind });
             }
             catch (Exception exception)
             {
                 ReportError(exception);
-                Reply(XRpcType.Tcp, method, (int)ServerError.StorageFailure, new TaskResponse());
+                Reply(XRpcType.Tcp, method, (int)ServerError.StorageFailure, new TaskResponse { operation = kind });
             }
         }
     }
