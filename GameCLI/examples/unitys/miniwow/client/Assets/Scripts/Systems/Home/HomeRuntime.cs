@@ -63,7 +63,6 @@ public sealed class HomeRuntime : GameRuntime
     {
         opening = new HomeOpeningRuntime(context);
         village = new HomeVillageRuntime(context);
-        recruitment = new HomeRecruitRuntime(context.GetRecruitment());
         Debug.Log("MINIWOW_TOWN_READY");
     }
 
@@ -73,7 +72,8 @@ public sealed class HomeRuntime : GameRuntime
     {
         opening.Tick(deltaTime);
         village.Tick(deltaTime);
-        recruitment.Tick();
+        if (!recruitment.Tick(true, out _))
+            XPluginUtility.PostEvent(new ReturnToLogin { failed = true });
     }
 
     /// <summary>Stops gestures and releases owned world feedback before asynchronous scene release.</summary>
@@ -531,6 +531,30 @@ public sealed class HomeRuntime : GameRuntime
 
                     yield break;
                 }
+
+                recruitment = new HomeRecruitRuntime(context.GetRecruitment());
+                bool viewsReady;
+                while (true)
+                {
+                    if (GetCurrentState().state.Equals(RuntimeState.Unload))
+                        break;
+
+                    if (!recruitment.Tick(false, out viewsReady))
+                    {
+                        Debug.LogError("MINIWOW_TOWN_ACTOR_VISUAL_LOAD_FAILED");
+                        XPluginUtility.PostEvent(new ReturnToLogin { failed = true });
+
+                        yield break;
+                    }
+
+                    if (viewsReady)
+                        break;
+
+                    yield return null;
+                }
+
+                if (GetCurrentState().state.Equals(RuntimeState.Unload))
+                    continue;
 
                 SceneManager.SetActiveScene(scene);
                 SetState(RuntimeState.Ready);

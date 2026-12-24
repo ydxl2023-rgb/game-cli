@@ -196,7 +196,10 @@ public static class MiniwowRecruitSetup
     private static void InstallScene()
     {
         var scenes = JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/SceneConfig.bytes"));
-        var rows = JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/RecruitHeroConfig.bytes"));
+        MiniwowAndroidBuildSetup.RequireIdentity();
+        if (Enumerable.Range(0, EditorSceneManager.sceneCount).Any(i => EditorSceneManager.GetSceneAt(i).isDirty))
+            throw new InvalidOperationException("Save open scene edits before rebuilding recruitment.");
+
         var scene = EditorSceneManager.OpenScene((string)scenes["data"]["10002"]["Path"]);
         var nodes = scene.GetRootGameObjects()
             .SelectMany(root => root.GetComponentsInChildren<Transform>(true)).ToArray();
@@ -204,45 +207,10 @@ public static class MiniwowRecruitSetup
         var fields = new SerializedObject(home);
         var camera = (Camera)fields.FindProperty("sceneCamera").objectReferenceValue;
         var actors = fields.FindProperty("actors");
+        var shapes = BindRecruitActors(home, fields, false, false);
         var presentation = home.GetComponent<HomeRecruitScene>();
         if (!presentation)
             presentation = home.gameObject.AddComponent<HomeRecruitScene>();
-
-        var shapes = new ActorShape[2];
-        int index = 0;
-        foreach (var property in ((JObject)rows["data"]).Properties())
-        {
-            var row = property.Value;
-            if ((int)row["ActorID"] == 0)
-                continue;
-
-            string name = "RecruitHero" + (int)row["ID"];
-            var existing = home.transform.Find(name);
-            var root = existing ? existing.gameObject : new GameObject(name);
-            root.transform.SetParent(home.transform, false);
-            root.transform.position = new Vector3((float)row["StartX"], (float)row["StartY"], (float)row["StartZ"]);
-            var visual = root.transform.Find("Visual");
-            if (!visual)
-            {
-                visual = new GameObject("Visual").transform;
-                visual.SetParent(root.transform, false);
-            }
-
-            visual.rotation = Quaternion.Euler(30f, -135f, 0f);
-            visual.localScale = Vector3.one * 1.65f;
-            var skeleton = MiniwowTownSetup.ImportSkeleton((string)row["Model"]);
-            var animation = visual.GetComponent<SkeletonAnimation>();
-            if (!animation)
-                animation = SkeletonAnimation.AddToGameObject(visual.gameObject, skeleton);
-
-            var shape = root.GetComponent<ActorShape>();
-            if (!shape)
-                shape = root.AddComponent<ActorShape>();
-
-            ConfigureShape(shape, animation, camera, ActorAnimationNames.walk);
-            ConfigureActor(actors, (int)row["ActorID"], (int)row["ID"], shape, root.transform);
-            shapes[index++] = shape;
-        }
 
         var brother = nodes.Single(node => node.name == "NPC_brother_2");
         var brotherData = ImportBrotherSkeleton();
@@ -266,18 +234,120 @@ public static class MiniwowRecruitSetup
         fields.FindProperty("recruitment").objectReferenceValue = presentation;
         fields.ApplyModifiedPropertiesWithoutUndo();
         EditorSceneManager.MarkSceneDirty(scene);
-        EditorSceneManager.SaveScene(scene);
+        if (!EditorSceneManager.SaveScene(scene))
+            throw new IOException("Could not save the recruitment scene.");
+
         EditorSceneManager.OpenScene((string)scenes["data"]["10001"]["Path"]);
     }
 
-    /// <summary>Configures the established actor presentation contract.</summary>
+    /// <summary>Validates the entire roster before updating scene bindings without rewriting owned prefabs.</summary>
+    /// <param name="home">Authoring root.</param>
+    /// <param name="fields">Pending Home scene edits.</param>
+    /// <param name="dungeon">Whether to place later actors at their dungeon destinations.</param>
+    /// <param name="dryRun">Whether to validate only.</param>
+    /// <returns>Recruit shapes in configuration order.</returns>
+    internal static ActorShape[] BindRecruitActors(HomeScene home, SerializedObject fields, bool dungeon, bool dryRun)
+    {
+        var config = JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/RecruitHeroConfig.bytes"));
+        var rows = ((JObject)config["data"]).Properties().Select(item => item.Value)
+            .Where(row => (int)row["ActorID"] != 0).ToArray();
+        if (rows.Length == 0 || rows.Select(row => (int)row["ID"]).Distinct().Count() != rows.Length
+            || rows.Select(row => (int)row["ActorID"]).Distinct().Count() != rows.Length)
+            throw new InvalidDataException("Expected unique recruitment actors and heroes.");
+
+        var camera = (Camera)fields.FindProperty("sceneCamera").objectReferenceValue;
+        var actors = fields.FindProperty("actors");
+        var shapes = new ActorShape[rows.Length];
+        var positions = new Vector3[rows.Length];
+        var paths = new string[rows.Length];
+        for (int index = 0; index < rows.Length; index++)
+        {
+            var row = rows[index];
+            int id = (int)row["ActorID"];
+            int hero = (int)row["ID"];
+            string name = "RecruitHero" + hero;
+            var root = home.transform.Find(name);
+            var shape = root ? root.GetComponent<ActorShape>() : null;
+            string path = $"Assets/Data/Scenes/Home/Actors/{name}.prefab";
+            var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            string current = shape ? new SerializedObject(shape).FindProperty("visualPrefabPath").stringValue : null;
+            if (!string.IsNullOrEmpty(current) && (current != path || !prefab))
+                throw new InvalidDataException($"Invalid deferred visual for {name}: {current}");
+
+            if (prefab)
+            {
+                var view = prefab.GetComponent<SkeletonAnimation>();
+                if (!view || !view.skeletonDataAsset || root && root.Find("Visual"))
+                    throw new InvalidDataException($"Missing or conflicting visual for {name}.");
+
+                paths[index] = path;
+            }
+            else if (!AssetDatabase.LoadAssetAtPath<SkeletonDataAsset>((string)row["SkeletonPath"]))
+                throw new InvalidDataException($"Missing source skeleton for {name}.");
+
+            string point = dungeon && id >= 9 ? "End" : "Start";
+            positions[index] = dungeon && id < 9 && root ? root.position
+                : new Vector3((float)row[point + "X"], (float)row[point + "Y"], (float)row[point + "Z"]);
+            shapes[index] = shape;
+        }
+
+        if (dryRun)
+            return shapes;
+
+        for (int index = 0; index < rows.Length; index++)
+        {
+            var row = rows[index];
+            int hero = (int)row["ID"];
+            string name = "RecruitHero" + hero;
+            var root = home.transform.Find(name);
+            if (!root)
+            {
+                root = new GameObject(name).transform;
+                root.SetParent(home.transform, false);
+            }
+
+            root.position = positions[index];
+            if (!shapes[index])
+                shapes[index] = root.gameObject.AddComponent<ActorShape>();
+
+            SkeletonAnimation animation = null;
+            if (paths[index] == null)
+            {
+                var visual = root.Find("Visual");
+                if (!visual)
+                {
+                    visual = new GameObject("Visual").transform;
+                    visual.SetParent(root, false);
+                    visual.rotation = Quaternion.Euler(30f, -135f, 0f);
+                    visual.localScale = Vector3.one * 1.65f;
+                }
+
+                animation = visual.GetComponent<SkeletonAnimation>();
+                if (!animation)
+                {
+                    var data = AssetDatabase.LoadAssetAtPath<SkeletonDataAsset>((string)row["SkeletonPath"]);
+                    animation = SkeletonAnimation.AddToGameObject(visual.gameObject, data);
+                }
+            }
+
+            ConfigureShape(shapes[index], animation, camera, ActorAnimationNames.walk, paths[index]);
+            ConfigureActor(actors, (int)row["ActorID"], hero, shapes[index], root);
+        }
+
+        return shapes;
+    }
+
+    /// <summary>Binds either the authored visual or its independent prefab.</summary>
     /// <param name="shape">Actor view.</param>
-    /// <param name="animation">Recovered skeleton.</param>
+    /// <param name="animation">Embedded skeleton, if any.</param>
     /// <param name="camera">Scene projection camera.</param>
-    /// <param name="walk">Original movement clip or empty for a resident.</param>
-    private static void ConfigureShape(ActorShape shape, SkeletonAnimation animation, Camera camera, string walk)
+    /// <param name="walk">Movement clip or empty for a resident.</param>
+    /// <param name="path">Independent visual asset for deferred actors.</param>
+    private static void ConfigureShape(ActorShape shape, SkeletonAnimation animation, Camera camera,
+        string walk, string path = null)
     {
         var fields = new SerializedObject(shape);
+        fields.FindProperty("visualPrefabPath").stringValue = path ?? string.Empty;
         fields.FindProperty("animationView").objectReferenceValue = animation;
         fields.FindProperty("sceneCamera").objectReferenceValue = camera;
         fields.FindProperty("walkAnimation").stringValue = walk;

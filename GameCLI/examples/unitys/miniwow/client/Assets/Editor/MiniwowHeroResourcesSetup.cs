@@ -247,17 +247,14 @@ public static class MiniwowHeroResourcesSetup
             var input = (HomeSceneInput)data.FindProperty("sceneInput").objectReferenceValue;
             var fields = new SerializedObject(input);
             var actors = data.FindProperty("actors");
-            var renderers = rows.Select(row =>
+            var shapes = rows.Select(row =>
             {
                 var binding = Enumerable.Range(0, actors.arraySize).Select(i => actors.GetArrayElementAtIndex(i))
                     .Single(item => item.FindPropertyRelative("actorId").intValue == (int)row["actor"]);
-                var shape = new SerializedObject(binding.FindPropertyRelative("shape").objectReferenceValue);
-                var view = (SkeletonAnimation)shape.FindProperty("animationView").objectReferenceValue;
-
-                return view.GetComponent<MeshRenderer>();
+                return (ActorShape)binding.FindPropertyRelative("shape").objectReferenceValue;
             }).ToArray();
-            if (renderers.Any(item => !item) || renderers.Distinct().Count() != rows.Count)
-                throw new InvalidDataException("Invalid hero renderers.");
+            if (shapes.Any(item => !item) || shapes.Distinct().Count() != rows.Count)
+                throw new InvalidDataException("Invalid hero actor bindings.");
 
             var result = new JObject { ["actors"] = rows.Count, ["files"] = files.Count, ["installed"] = installed };
             if (!installed && preview)
@@ -290,7 +287,7 @@ public static class MiniwowHeroResourcesSetup
             for (int i = 0; i < rows.Count; i++)
             {
                 var voice = voices.GetArrayElementAtIndex(i);
-                voice.FindPropertyRelative("visual").objectReferenceValue = renderers[i];
+                voice.FindPropertyRelative("actor").objectReferenceValue = shapes[i];
                 var choices = voice.FindPropertyRelative("clips");
                 var names = rows[i]["clips"].Values<string>().ToArray();
                 choices.arraySize = names.Length;

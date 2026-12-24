@@ -5,12 +5,12 @@ using System.Collections.Generic;
 /// <summary>Owns one captured Home pointer and translates it into existing runtime intentions.</summary>
 public sealed class HomeSceneInput : MonoBehaviour
 {
-    /// <summary>One actual world renderer and its original ordered click profile.</summary>
+    /// <summary>One stable world actor and its original ordered click profile.</summary>
     [System.Serializable]
     private sealed class HeroVoice
     {
-        /// <summary>Spine renderer hidden when the actor leaves the town.</summary>
-        public MeshRenderer visual;
+        /// <summary>Actor supplying its current visible renderer for click tests.</summary>
+        public ActorShape actor;
 
         /// <summary>Original ClickSound choices for this actor.</summary>
         public AudioClip[] clips;
@@ -238,9 +238,7 @@ public sealed class HomeSceneInput : MonoBehaviour
             float nearest = sceneCamera.farClipPlane;
             foreach (var voice in heroVoices)
             {
-                var visual = voice.visual;
-                if (!visual || !visual.enabled || !visual.gameObject.activeInHierarchy
-                    || !visual.bounds.IntersectRay(ray, out float distance) || distance >= nearest)
+                if (!voice.actor || !voice.actor.IntersectsVisual(ray, out float distance) || distance >= nearest)
                     continue;
 
                 nearest = distance;

@@ -36,8 +36,17 @@ public sealed class HomeRecruitScene : MonoBehaviour
     /// <summary>Projects entity eligibility without creating or deleting logical actors.</summary>
     /// <param name="index">Additional hero slot.</param>
     /// <param name="visible">Whether its current recruitment phase exposes the actor.</param>
-    public void ShowActor(int index, bool visible)
+    /// <returns>Whether this presentation request has not failed.</returns>
+    public bool ShowActor(int index, bool visible)
     {
-        recruits[index].gameObject.SetActive(visible);
+        return recruits[index].SetVisible(visible);
+    }
+
+    /// <summary>Reports whether a requested recruitment presentation is initialized.</summary>
+    /// <param name="index">Configured additional hero slot.</param>
+    /// <returns>Whether the actor can be presented immediately.</returns>
+    public bool IsActorReady(int index)
+    {
+        return recruits[index].IsVisualReady();
     }
 }

@@ -1,0 +1,16 @@
+*.log
+*.backup
+*.json
+*.jsonl
+*.manifest
+*.cs.txt
+*-command.txt
+owner-release-failure-evidence.txt
+
+# One-off drivers tied to local Library snapshots and the pre-migration scene.
+/benchmark.py
+/actor-all/prepare_*.py
+/actor-all/finalize_evidence.py
+/actor-all/verify_assets.py
+/actor-batch/prepare_probe.py
+/actor-batch/verify_assets.py

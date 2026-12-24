@@ -14,6 +14,10 @@ public sealed class HomeGraveyardGhost : MonoBehaviour
     [SerializeField]
     private SkeletonRenderer skeleton;
 
+    /// <summary>Authored actor that supplies replacement visuals without retaining prefab dependencies.</summary>
+    [SerializeField]
+    private ActorShape actorShape;
+
     /// <summary>Normal-pass source formula recovered from the original compiled shader.</summary>
     [SerializeField]
     private Shader ghostShader;
@@ -28,6 +32,9 @@ public sealed class HomeGraveyardGhost : MonoBehaviour
     /// <param name="village">Existing authoritative hero owner.</param>
     public void Invalidate(HomeVillageEntity village)
     {
+        if (!skeleton)
+            return;
+
         var hero = village.heroes.Find(heroId);
         bool dead = hero && hero.health == 0;
         if (!dead)
@@ -82,9 +89,29 @@ public sealed class HomeGraveyardGhost : MonoBehaviour
         properties = new MaterialPropertyBlock();
     }
 
+    /// <summary>Attaches to the actor's current and future visual instances.</summary>
+    private void OnEnable()
+    {
+        if (actorShape)
+            actorShape.SubscribeVisual(BindVisual);
+    }
+
     /// <summary>Releases the transient shader materials whenever the actual hero view is disabled.</summary>
     private void OnDisable()
     {
+        if (actorShape)
+            actorShape.UnsubscribeVisual(BindVisual);
+
         Clear();
+        if (actorShape)
+            skeleton = null;
+    }
+
+    /// <summary>Restores the previous instance before accepting a replacement or release.</summary>
+    /// <param name="visual">Current actor visual, or null while hidden or pending.</param>
+    private void BindVisual(SkeletonRenderer visual)
+    {
+        Clear();
+        skeleton = visual;
     }
 }

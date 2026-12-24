@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Newtonsoft.Json.Linq;
-using Spine.Unity;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -218,79 +217,29 @@ public static class MiniwowDungeonTaxSetup
     public static string InstallActors(bool dryRun)
     {
         MiniwowAndroidBuildSetup.RequireIdentity();
-        var rows = JObject.Parse(File.ReadAllText("Assets/Data/Jsons/Excels/RecruitHeroConfig.bytes"))["data"];
-        var scene = EditorSceneManager.OpenScene(ScenePath(), OpenSceneMode.Additive);
+        string path = ScenePath();
+        if (UnityEngine.SceneManagement.SceneManager.GetSceneByPath(path).isLoaded)
+            throw new InvalidOperationException("Close Home before rebuilding its recruitment actors.");
+
+        var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Additive);
         try
         {
             var home = scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<HomeScene>(true)).Single();
             var fields = new SerializedObject(home);
             var actors = fields.FindProperty("actors");
-            var camera = (Camera)fields.FindProperty("sceneCamera").objectReferenceValue;
-            var shapes = new List<ActorShape>();
-            foreach (var property in ((JObject)rows).Properties())
-            {
-                var row = property.Value;
-                int id = (int)row["ActorID"];
-                if (id == 0)
-                    continue;
-
-                var existing = home.transform.Find("RecruitHero" + (int)row["ID"]);
-                if (dryRun)
-                    continue;
-
-                var root = existing ? existing.gameObject : new GameObject("RecruitHero" + (int)row["ID"]);
-                root.transform.SetParent(home.transform, false);
-                if (id >= 9)
-                    root.transform.position = new Vector3((float)row["EndX"], (float)row["EndY"], (float)row["EndZ"]);
-                var visual = root.transform.Find("Visual");
-                if (!visual)
-                {
-                    visual = new GameObject("Visual").transform;
-                    visual.SetParent(root.transform, false);
-                    visual.rotation = Quaternion.Euler(30f, -135f, 0f);
-                    visual.localScale = Vector3.one * 1.65f;
-                }
-                var skeleton = AssetDatabase.LoadAssetAtPath<SkeletonDataAsset>((string)row["SkeletonPath"]);
-                if (!skeleton)
-                    throw new InvalidDataException("The original owned-hero skeleton is missing.");
-                var animation = visual.GetComponent<SkeletonAnimation>();
-                if (!animation)
-                    animation = SkeletonAnimation.AddToGameObject(visual.gameObject, skeleton);
-                var shape = root.GetComponent<ActorShape>();
-                if (!shape)
-                    shape = root.AddComponent<ActorShape>();
-                var binding = new SerializedObject(shape);
-                binding.FindProperty("animationView").objectReferenceValue = animation;
-                binding.FindProperty("sceneCamera").objectReferenceValue = camera;
-                binding.FindProperty("walkAnimation").stringValue = ActorAnimationNames.walk;
-                binding.ApplyModifiedPropertiesWithoutUndo();
-                shapes.Add(shape);
-                int index = -1;
-                for (int candidate = 0; candidate < actors.arraySize; candidate++)
-                    if (actors.GetArrayElementAtIndex(candidate).FindPropertyRelative("actorId").intValue == id)
-                        index = candidate;
-                if (index < 0)
-                    index = actors.arraySize++;
-                var actor = actors.GetArrayElementAtIndex(index);
-                actor.FindPropertyRelative("actorId").intValue = id;
-                actor.FindPropertyRelative("configId").intValue = (int)row["ID"];
-                actor.FindPropertyRelative("destinationId").intValue = 0;
-                actor.FindPropertyRelative("moveSpeed").floatValue = 3.2f;
-                actor.FindPropertyRelative("shape").objectReferenceValue = shape;
-                actor.FindPropertyRelative("route").arraySize = 1;
-                actor.FindPropertyRelative("route").GetArrayElementAtIndex(0).objectReferenceValue = root.transform;
-            }
+            var shapes = MiniwowRecruitSetup.BindRecruitActors(home, fields, true, dryRun);
             if (!dryRun)
             {
                 fields.ApplyModifiedPropertiesWithoutUndo();
                 var presentation = new SerializedObject(home.GetComponent<HomeRecruitScene>());
                 var recruits = presentation.FindProperty("recruits");
-                recruits.arraySize = shapes.Count;
-                for (int index = 0; index < shapes.Count; index++)
+                recruits.arraySize = shapes.Length;
+                for (int index = 0; index < shapes.Length; index++)
                     recruits.GetArrayElementAtIndex(index).objectReferenceValue = shapes[index];
                 presentation.ApplyModifiedPropertiesWithoutUndo();
                 EditorSceneManager.MarkSceneDirty(scene);
-                EditorSceneManager.SaveScene(scene);
+                if (!EditorSceneManager.SaveScene(scene))
+                    throw new IOException("Could not save the recruitment actors.");
             }
 
             return new JObject { ["ok"] = true, ["dryRun"] = dryRun, ["actors"] = actors.arraySize }.ToString();

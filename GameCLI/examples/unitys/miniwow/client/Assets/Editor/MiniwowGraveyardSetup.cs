@@ -259,7 +259,10 @@ public static class MiniwowGraveyardSetup
                 continue;
 
             var shape = (ActorShape)binding.FindPropertyRelative("shape").objectReferenceValue;
-            var skeleton = shape.GetComponentsInChildren<Spine.Unity.SkeletonRenderer>(true).Single();
+            string visualPath = new SerializedObject(shape).FindProperty("visualPrefabPath").stringValue;
+            var visual = string.IsNullOrEmpty(visualPath)
+                ? shape.gameObject : AssetDatabase.LoadAssetAtPath<GameObject>(visualPath);
+            var skeleton = visual.GetComponentsInChildren<Spine.Unity.SkeletonRenderer>(true).Single();
             result.Add(new JObject
             {
                 ["heroId"] = heroId,
@@ -279,7 +282,8 @@ public static class MiniwowGraveyardSetup
 
             var fields = new SerializedObject(ghost);
             fields.FindProperty("heroId").intValue = heroId;
-            Set(fields, "skeleton", skeleton);
+            Set(fields, "actorShape", shape);
+            Set(fields, "skeleton", string.IsNullOrEmpty(visualPath) ? skeleton : null);
             Set(fields, "ghostShader", shader);
             fields.ApplyModifiedPropertiesWithoutUndo();
             references.Add(ghost);

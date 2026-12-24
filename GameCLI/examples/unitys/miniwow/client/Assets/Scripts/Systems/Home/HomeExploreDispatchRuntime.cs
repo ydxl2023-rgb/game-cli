@@ -27,6 +27,9 @@ public sealed class HomeExploreDispatchRuntime
     /// <summary>Actual route identities owned by this particular Home scene attachment.</summary>
     private readonly Dictionary<int, WorldRoute> routes = new Dictionary<int, WorldRoute>();
 
+    /// <summary>Recruit presentation slots in the same order as the authored recruitment scene.</summary>
+    private readonly Dictionary<int, int> recruitSlots = new Dictionary<int, int>();
+
     /// <summary>Original entrance offset sequence for interrupted map heroes.</summary>
     private int entranceIndex;
 
@@ -38,6 +41,11 @@ public sealed class HomeExploreDispatchRuntime
     public HomeExploreDispatchRuntime(HomeScene context)
     {
         scene = context;
+        foreach (var definition in Config.Excel.recruitHeroConfig.Values)
+        {
+            if (definition.ActorID != 0)
+                recruitSlots.Add(definition.ActorID, recruitSlots.Count);
+        }
     }
 
     /// <summary>Installs current routes and reports only their actual endpoint arrival.</summary>
@@ -71,6 +79,10 @@ public sealed class HomeExploreDispatchRuntime
                 routes.Remove(actorId);
                 continue;
             }
+
+            if (!IsPresentationReady(actorId))
+                continue;
+
             var actor = home.FindActor(actorId);
             if (!routes.TryGetValue(actorId, out var route) || route.dispatchId != hero.dispatchId
                 || route.phase != hero.phase)
@@ -157,9 +169,18 @@ public sealed class HomeExploreDispatchRuntime
     {
         int actorId = Config.Excel.exploreDispatchHeroConfig[arrival.heroId].ActorID;
 
-        return routes.TryGetValue(actorId, out var route) && ReferenceEquals(route, arrival.route)
+        return IsPresentationReady(actorId) && routes.TryGetValue(actorId, out var route)
+            && ReferenceEquals(route, arrival.route)
             && route.dispatchId == arrival.dispatchId && route.phase == arrival.phase
             && HasArrived(home.FindActor(actorId), route);
+    }
+
+    /// <summary>Defers world movement until a returning recruit has a live visual again.</summary>
+    /// <param name="actorId">World actor identity, including the permanently mounted primary hero.</param>
+    /// <returns>Whether dispatch can issue or complete the world route.</returns>
+    private bool IsPresentationReady(int actorId)
+    {
+        return !recruitSlots.TryGetValue(actorId, out int slot) || scene.GetRecruitment().IsActorReady(slot);
     }
 
     /// <summary>Uses the existing world navigation completion condition for both sending and accepting arrival.</summary>
