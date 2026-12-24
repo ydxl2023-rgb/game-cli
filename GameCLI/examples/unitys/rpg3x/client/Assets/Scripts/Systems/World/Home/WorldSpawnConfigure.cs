@@ -41,6 +41,10 @@ public sealed class WorldSpawnConfigure
 /// <summary>One profession candidate with its own character properties.</summary>
 public sealed class WorldSpawnCandidate
 {
+    public int protectPriority;
+    public bool rangedThreat;
+    public bool eliteThreat;
+
     /// <summary>Original character identity.</summary>
     public int characterId
     { get; set; }
@@ -135,6 +139,11 @@ public sealed class WorldMonsterFactory : IActorFactory
 /// <summary>Shared player and monster skill data with original hit rules.</summary>
 public sealed class WorldSkillConfigure
 {
+    public bool openerOnly;
+    public bool rescueCast;
+    public int guardThreat;
+    public int leadAttack;
+
     /// <summary>Give a skill its own mutable cooldown and animation binding.</summary>
     /// <param name="timeline">Current weapon timing.</param>
     /// <returns>Runtime definition sharing only read-only effect data.</returns>

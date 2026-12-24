@@ -155,6 +155,9 @@ namespace Oathx.Battle.Render
         /// <summary>Presentation only. Skill eligibility belongs to the simulation.</summary>
         private float reactionRemaining;
 
+        /// <summary>Resume the controlled character's gait on the first movement frame after a hit.</summary>
+        internal bool controlled;
+
         /// <summary>Shared original death material, never mutated by an instance.</summary>
         private Material dissolveTemplate;
 
@@ -337,6 +340,9 @@ namespace Oathx.Battle.Render
         /// <summary>Heroes and monsters use different clips bound to the same animator state.</summary>
         public void PlayReaction(float duration)
         {
+            if (controlled)
+                SetLocomotion(0f);
+
             reactionRemaining = duration;
             animator.speed = hitLength > 0f ? hitLength / duration : 1f;
             animator.Play("Hit", 0, 0f);
@@ -605,6 +611,14 @@ namespace Oathx.Battle.Render
         {
             if (animator)
             {
+                if (controlled && speed > ActorAnimationNames.movingSpeed
+                    && (reactionRemaining > 0f || !animator.IsInTransition(0) && IsAnimatorState("Hit")))
+                {
+                    reactionRemaining = 0f;
+                    animator.speed = 1f;
+                    animator.CrossFadeInFixedTime(walk ? ActorAnimationNames.walkState : "Run", 0.055f);
+                }
+
                 if (backpack && animationExecution == 0 && reactionRemaining <= 0f)
                     animator.speed = walk && speed > 0f ? speed / walkContactSpeed : 1f;
 
@@ -613,6 +627,19 @@ namespace Oathx.Battle.Render
                 animator.SetBool(ActorAnimationNames.run, !walk && speed > ActorAnimationNames.movingSpeed);
                 animator.SetBool(ActorAnimationNames.walk, walk && speed > 0f);
             }
+        }
+
+        /// <summary>Use the full drinking motion even on weapon controllers with a placeholder clip.</summary>
+        internal void PlayMeal(AnimationClip motion, float progress)
+        {
+            if (animationExecution != 0 || reactionRemaining > 0f || IsAnimatorState("Drink") || progress >= 0.95f)
+                return;
+
+            if (skillController && motion && skillController["Drink"] != motion)
+                skillController["Drink"] = motion;
+
+            animator.Play("Drink", 0, progress);
+            animator.Update(0f);
         }
 
         /// <summary>
@@ -663,6 +690,8 @@ namespace Oathx.Battle.Render
             skillVisuals.Clear();
             executionPresentations.Clear();
             animationExecution = 0;
+            reactionRemaining = 0f;
+            controlled = false;
             sampled = false;
             previous = current = Vector3.zero;
         }

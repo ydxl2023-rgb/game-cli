@@ -16,6 +16,11 @@ public sealed class Rpg3xGmWindow : EditorWindow
 
     /// <summary>Scroll offset on smaller displays.</summary>
     private Vector2 scroll;
+    private bool showStatistics;
+    private AnalysisSystem analysis;
+    private PlayerStatistics sample;
+    private string[] advice;
+    private double nextSample;
 
     /// <summary>Last command result.</summary>
     private string feedback;
@@ -76,10 +81,21 @@ public sealed class Rpg3xGmWindow : EditorWindow
                 groups = Excel.worldSpawnConfig.Keys.OrderByDescending(id => id).ToArray();
                 groupNames = groups.Select(id => $"组 {id}    每波 {Excel.worldSpawnConfig[id].Count} 只").ToArray();
                 groupIndex = 0;
+                analysis = new AnalysisSystem();
+                sample = null;
                 ids = Excel.itemConfig.Keys.OrderBy(id => id).ToArray();
                 names = ids.Select(ItemName).ToArray();
                 Filter();
             }
+        }
+
+        if (showStatistics && home && EditorApplication.isPlaying && EditorApplication.timeSinceStartup >= nextSample)
+        {
+            nextSample = EditorApplication.timeSinceStartup + 0.5;
+            var game = XPluginManager.GetSingleton().QueryPlugin<GamePlugin>();
+            sample = game.Query<HomeSystem>().StatisticsForEditor();
+            if (sample != null)
+                advice = analysis.Analyze(sample).ToArray();
         }
 
         Repaint();
@@ -120,6 +136,10 @@ public sealed class Rpg3xGmWindow : EditorWindow
         bool playing = EditorApplication.isPlayingOrWillChangePlaymode;
         if (playing && home && groups != null && ids != null && choices != null)
         {
+            showStatistics = EditorGUILayout.Foldout(showStatistics, "玩家统计与分析", true);
+            if (showStatistics && sample != null)
+                DrawStatistics();
+
             using (new EditorGUI.DisabledScope(EditorApplication.isPaused))
                 DrawCommands();
         }
@@ -141,6 +161,67 @@ public sealed class Rpg3xGmWindow : EditorWindow
             EditorGUILayout.HelpBox(feedback, MessageType.Info);
 
         EditorGUILayout.EndScrollView();
+    }
+
+    private void DrawStatistics()
+    {
+        var data = sample;
+        EditorGUILayout.LabelField($"主城在线 {data.playedMs / 1000} 秒　已结束 {data.encounters} 场　团灭 {data.wipes} 次");
+        EditorGUILayout.LabelField($"击杀 {data.kills}　阵亡 {data.deaths}　建筑损毁 {data.buildingsLost}");
+        EditorGUILayout.LabelField($"输出 {data.damage}　承伤 {data.taken}　治疗 {data.healing}　饥饿失血 {data.hungerDamage}");
+        EditorGUILayout.LabelField("近期战斗", EditorStyles.boldLabel);
+        if (data.active != null)
+            DrawFight("进行中", data.active);
+
+        for (int i = data.recent.Count - 1; i >= 0; i--)
+            DrawFight(data.recent[i].wipe ? "团灭" : "结束", data.recent[i]);
+
+        EditorGUILayout.LabelField("任务记录", EditorStyles.boldLabel);
+        foreach (var pair in data.tasks.OrderByDescending(entry => entry.Key == data.foreground))
+        {
+            var row = pair.Value;
+            string title = Excel.taskConfig.TryGetValue(pair.Key, out var task)
+                ? CommonText.GetConfigured(task.Description) : pair.Key.ToString();
+            string first = row.firstClickMs < 0 ? "未点击" : $"{row.firstClickMs / 1000f:F1} 秒";
+            string status = row.state switch
+            {
+                "Claimed" => "已完成",
+                "Failed" => "失败",
+                "Suspended" => "已中断",
+                _ => "进行中"
+            };
+            EditorGUILayout.LabelField($"{pair.Key}  {title}  {status}", EditorStyles.wordWrappedLabel);
+            EditorGUILayout.LabelField($"本次 {row.runMs / 1000} 秒　寻路 {row.travelMs / 1000} 秒　战斗 {row.battleMs / 1000} 秒");
+            EditorGUILayout.LabelField($"首次点击 {first}　点击 {row.runClicks}　进度 {row.progress}");
+            EditorGUILayout.LabelField($"累计 {row.totalMs / 1000} 秒　完成 {row.completed}　中断 {row.interruptions}　失败 {row.failed}");
+        }
+
+        EditorGUILayout.LabelField("资源变化", EditorStyles.boldLabel);
+        foreach (var pair in data.resources)
+        {
+            var resource = Excel.propCommonTextById(pair.Key);
+            string name = resource == null ? pair.Key.ToString() : CommonText.GetConfigured(resource.Context);
+            EditorGUILayout.LabelField($"{name}　现有 {pair.Value.balance}　增加 {pair.Value.received}　消耗 {pair.Value.spent}");
+        }
+
+        EditorGUILayout.LabelField("村长技能释放次数", EditorStyles.boldLabel);
+        foreach (var pair in data.casts.OrderByDescending(entry => entry.Value))
+            EditorGUILayout.LabelField($"技能 {pair.Key}　{pair.Value} 次");
+
+        EditorGUILayout.LabelField("诊断建议（只读）", EditorStyles.boldLabel);
+        if (advice.Length == 0)
+            EditorGUILayout.LabelField("暂无命中规则");
+
+        foreach (string tip in advice)
+            EditorGUILayout.HelpBox(tip, MessageType.Info);
+
+        EditorGUILayout.Space(10);
+    }
+
+    private static void DrawFight(string label, EncounterStatistics fight)
+    {
+        EditorGUILayout.LabelField($"{label}　{(fight.lastHitMs - fight.startMs) / 1000f:F1} 秒　击杀 {fight.kills}　阵亡 {fight.deaths}　嘲讽 {fight.taunts}");
+        EditorGUILayout.LabelField($"输出 {fight.damage}　承伤 {fight.taken}　治疗 {fight.healing}　队友受击 {fight.allyHits}/{fight.hitsTaken}");
     }
 
     /// <summary>Submit one wave, one currency or a batch of loose items.</summary>

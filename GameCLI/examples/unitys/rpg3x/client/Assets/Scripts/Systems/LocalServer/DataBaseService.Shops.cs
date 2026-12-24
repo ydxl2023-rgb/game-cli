@@ -6,7 +6,7 @@ using Oathx.Sql;
 public sealed partial class DataBaseService
 {
     /// <summary>Settle each hero once per slot without consuming reserved expedition supplies.</summary>
-    private TaskResource ServeMeals(ISqlSession session, HomeWorldCheckpoint checkpoint, out List<int> diners)
+    private TaskResource ServeMeals(ISqlSession session, HomeWorldCheckpoint checkpoint, SaveWorldResponse receipt, out List<int> diners)
     {
         diners = null;
         if (checkpoint.meals.Count == 0)
@@ -34,14 +34,28 @@ public sealed partial class DataBaseService
         if (task > 0 && (long)session.Scalar("SELECT COUNT(*) FROM master_tasks WHERE task_id=? AND claimed=0", task) > 0)
             reserve = mealSupply.reservedQuantity;
 
-        long stock = (long)session.Scalar("SELECT COALESCE(SUM(number),0) FROM master_resources WHERE prop_id=?", id);
-        if (stock <= reserve)
-            return null;
+        var order = DirectorSystem.MealOrder(ReadTasks(session), mealSupply);
+        int invited = order == null ? 0 : (int)(long)session.Scalar(
+            "SELECT COALESCE(MAX(id),0) FROM server_hero WHERE recruit_task_id=?",
+            TaskParameters.Definition(order.taskId).senderRecruitId);
+        TaskResource balance = null;
+        diners = new List<int>();
+        foreach (int hero in arrivals.OrderByDescending(value => value == invited).ThenBy(value => value))
+        {
+            var meal = products.foods.Where(value => hero != invited || value.id == id)
+                .OrderByDescending(value => value.satiety)
+                .FirstOrDefault(value => ProductBalance(session, value.id) > (value.id == id ? reserve : 0));
+            if (meal == null)
+                continue;
 
-        diners = arrivals.OrderBy(hero => hero).Take((int)System.Math.Min(arrivals.Count, stock - reserve)).ToList();
-        session.Execute("UPDATE master_resources SET number=number-? WHERE prop_id=?", diners.Count, id);
+            balance = ServeProduct(session, meal, receipt.stock);
+            receipt.servings.Add(hero, meal.id);
+            diners.Add(hero);
+            if (checkpoint.nutrition.TryGetValue(hero, out var nutrition))
+                nutrition.Eat(meal);
+        }
 
-        return new TaskResource { id = id, number = stock - diners.Count };
+        return balance;
     }
 
     /// <summary>Only the specified hero buying the specified product can complete a directed sale.</summary>

@@ -35,11 +35,54 @@ public sealed partial class HomeWorld
     private readonly Dictionary<int, int> recruits = new Dictionary<int, int>();
     private readonly Dictionary<int, Civilian> civilians = new Dictionary<int, Civilian>();
 
+    /// <summary>Visible meal props keyed by roster identity.</summary>
+    private readonly Dictionary<int, SpriteRenderer> dishes = new Dictionary<int, SpriteRenderer>();
+
+    /// <summary>Mirror the simulation action without delaying combat or changing the equipped weapon.</summary>
+    private void DisplayMeal(int id, int actorId)
+    {
+        int recipe = logic.EatingDish(id);
+        if (recipe == 0 && dishes.Count == 0)
+            return;
+
+        dishes.TryGetValue(id, out var prop);
+        if (recipe == 0 || !presentation.TryGetShape(actorId, out var shape)
+            || shape.IsAnimatorState(ActorAnimationNames.deadState))
+        {
+            if (prop)
+                Object.Destroy(prop.gameObject);
+
+            dishes.Remove(id);
+
+            return;
+        }
+
+        if (!prop)
+        {
+            if (!Oathx.Widget.UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud))
+                return;
+
+            prop = new GameObject("Meal").AddComponent<SpriteRenderer>();
+            prop.sprite = hud.Delivery(recipe).icon;
+            prop.transform.SetParent(shape.GetBoneNogPoint("41"), false);
+            prop.transform.localScale = Vector3.one * (0.28f / prop.sprite.bounds.size.y / prop.transform.lossyScale.y);
+            dishes[id] = prop;
+        }
+
+        shape.PlayMeal(presentation.eatingMotion, logic.MealProgress(id));
+        if (Camera.main)
+            prop.transform.rotation = Camera.main.transform.rotation;
+    }
+
     /// <summary>Each configured peaceful recruit owns an independent stance.</summary>
     private void UpdateCivilian()
     {
+        DisplayMeal(hero.heroId, logic.actor.actorId);
         foreach (var person in civilians.Values)
+        {
             UpdateStance(person);
+            DisplayMeal(person.heroId, person.actorId);
+        }
     }
 
     private void UpdateStance(Civilian person)
@@ -109,13 +152,19 @@ public sealed partial class HomeWorld
     }
 
     /// <summary>Show the dining line only after a portion was deducted.</summary>
-    public bool ShowMeal(int heroId)
+    /// <param name="heroId">Persistent roster identity.</param>
+    /// <param name="productId">Product deducted from stock.</param>
+    /// <returns>Whether the meal was shown.</returns>
+    public bool ShowMeal(int heroId, int productId)
     {
+        var meal = System.Array.Find(TownProducts.current.foods, value => value.id == productId);
+        var world = inputWorld;
+        battleThread.SendInput(() => world.ConsumeProduct(heroId, meal));
         if (!civilians.TryGetValue(heroId, out var person))
             return false;
 
         presentation.ShowPurchase(person.actorId, mealOffer.facilityId, mealOffer.materialId, mealOffer.currencyId);
-        presentation.ShowRecoverySpeech(person.actorId, mealOffer.caption);
+        presentation.ShowRecoverySpeech(person.actorId, meal.name + "真香！");
 
         return true;
     }
@@ -137,7 +186,9 @@ public sealed partial class HomeWorld
                     continue;
 
                 int id = patient.actorId;
-                runner.Dispatch(() => presentation.ShowPurchase(id, offer.facilityId, sale.medicine.id, sale.income.id, true));
+                int dose = sale.servings[heroId];
+                world.ConsumeProduct(heroId, System.Array.Find(TownProducts.current.medicines, item => item.id == dose));
+                runner.Dispatch(() => presentation.ShowPurchase(id, offer.facilityId, offer.materialId, sale.income.id, true));
             }
         });
 

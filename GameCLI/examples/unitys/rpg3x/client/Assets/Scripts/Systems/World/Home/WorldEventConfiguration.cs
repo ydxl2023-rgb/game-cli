@@ -192,6 +192,10 @@ public static class WorldEventConfiguration
                 maxDistance = ToFixed(attributes.MaxCastDistance),
                 timeline = timeline
             },
+            openerOnly = definition.OpenerOnly != 0,
+            rescueCast = definition.RescueCast != 0,
+            guardThreat = attributes.GuardThreat,
+            leadAttack = attributes.LeadAttack,
             checkType = attributes.CheckType,
             angle = ToFixed(attributes.Angle),
             checkCount = attributes.CheckCount,
@@ -222,6 +226,14 @@ public static class WorldEventConfiguration
         return ai;
     }
 
+    /// <summary>Read the rescue rotation on the main thread before starting the simulation.</summary>
+    public static GuardPolicy GetGuard(int characterId)
+    {
+        var policy = GetAI(characterId).GuardPolicy;
+
+        return string.IsNullOrEmpty(policy) ? null : JsonConvert.DeserializeObject<GuardPolicy>(policy);
+    }
+
     /// <summary>Detach actor data for both recruited heroes and invasion templates.</summary>
     /// <param name="unit">Persistent hero or temporary invasion unit.</param>
     /// <param name="shape">Prepared matching appearance.</param>
@@ -249,6 +261,9 @@ public static class WorldEventConfiguration
             hitTimeline = shape.hitTimeline,
             skills = BuildSkills(unit, shape),
             thinkTime = ToFixed(ai.ThinkTime[0]),
+            protectPriority = ai.ProtectPriority,
+            rangedThreat = ai.RangedThreat != 0,
+            eliteThreat = ai.EliteThreat != 0,
             detectionRadius = ToFixed(ai.DetectionRadius),
             followRadius = ToFixed(ai.FollowRadius),
             assistEnabled = ai.AssistEnable != 0,

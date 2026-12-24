@@ -249,8 +249,10 @@ namespace Oathx.Battle.Render
             label.fontSize = popup.critical ? 42 : 32;
             label.color = result.amount > 0 ? new Color32(106, 255, 94, 255)
                 : popup.critical ? new Color32(255, 192, 34, 255)
-                : plate != null && plate.sample.power != BattlePower.None ? new Color32(255, 102, 82, 255) : Color.white;
-            label.text = (result.flags & BattleDamageFlags.Dodge) != 0 ? "闪避"
+                : result.starvation || plate != null && plate.sample.power != BattlePower.None
+                    ? new Color32(255, 102, 82, 255) : Color.white;
+            label.text = result.starvation ? "饥饿 " + result.amount
+                : (result.flags & BattleDamageFlags.Dodge) != 0 ? "闪避"
                 : (result.flags & BattleDamageFlags.NoHit) != 0 ? "未命中"
                 : result.amount > 0 ? "+" + result.amount
                 : (result.flags & BattleDamageFlags.Blocked) != 0 ? "格挡 " + -result.amount

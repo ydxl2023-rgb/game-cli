@@ -94,20 +94,30 @@ public sealed class MasterSystem : RuntimeSystem
                 XPluginUtility.FireEvent(new HeroPromoted { heroId = player.heroId, previousLevel = previousLevel });
         }
 
+        if (response.durability.Count > 0)
+        {
+            foreach (var hero in master.GetHeros())
+                hero.ApplyDurability(response.durability);
+        }
+
         if (response.clinic != null)
         {
-            master.ApplyBalance(response.clinic.medicine);
+            foreach (var balance in response.clinic.stock)
+                master.ApplyBalance(balance);
+
             master.ApplyBalance(response.clinic.income);
             XPluginUtility.FireEvent(new HomeMedicineSold { sale = response.clinic });
         }
 
+        foreach (var balance in response.stock)
+            master.ApplyBalance(balance);
+
         if (response.food != null)
         {
-            master.ApplyBalance(response.food);
             master.ApplyBalance(response.mealIncome);
 
             foreach (int id in response.diners)
-                XPluginUtility.FireEvent(new HomeMealServed { heroId = id });
+                XPluginUtility.FireEvent(new HomeMealServed { heroId = id, productId = response.servings[id] });
         }
 
         if ((response.clinic != null || response.food != null)
@@ -258,6 +268,7 @@ public sealed class MasterSystem : RuntimeSystem
     /// <returns>True when Login restoration was scheduled.</returns>
     private bool OnClosed(HomeClosed result)
     {
+        RedPointSystem.GetSingleton().Clear();
         XCoroutine.Run(RestoreLogin());
 
         return true;
@@ -291,6 +302,9 @@ public sealed class MasterSystem : RuntimeSystem
 /// <summary>Confirmed meal at a village counter.</summary>
 public sealed class HomeMealServed : IEvent
 {
+    /// <summary>Stock item delivered to this diner.</summary>
+    public int productId;
+
     /// <summary>Roster identity of the diner.</summary>
     public int heroId;
 }

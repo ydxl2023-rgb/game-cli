@@ -158,11 +158,15 @@ public sealed class TaskSystem : RuntimeSystem
 
             XPluginUtility.FireEvent(new ProductionChanged
             {
+                productId = response.productId,
                 operation = response.operation,
                 buildingId = response.buildingId,
                 taskId = response.taskId,
                 facilityId = response.facilityId
             });
+
+            if (response.operation == TaskOperation.BuyIngredient && response.taskId != 0)
+                PublishCurrent();
         }
 
         return true;

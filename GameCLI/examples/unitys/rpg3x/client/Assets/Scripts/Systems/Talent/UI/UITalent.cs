@@ -50,23 +50,42 @@ public sealed class UITalent : UIWidget<VMTalent>
     private int branch;
     private int selected;
     private bool confirming;
-    private int guideFrom;
-    private int guidedTalent;
+    private int clickedTalent;
+    private int shownLesson;
+    private string normalSuggestion;
 
-    /// <summary>Focus the suggested node and leave the actual purchase to the player.</summary>
-    public void Guide(HeroEntity entry, int previousLevel)
+    /// <summary>Point at the configured cell before offering the real learn button.</summary>
+    internal RectTransform LessonTarget(int heroId, int lesson)
     {
-        Show(entry);
-        guideFrom = previousLevel;
-        SelectLesson();
-        Draw();
-    }
+        if (hero == null || hero.heroId != heroId || confirming)
+            return null;
 
-    private void SelectLesson()
-    {
-        guidedTalent = TalentRules.Guide(hero, guideFrom);
-        if (guidedTalent != 0)
-            selected = guidedTalent;
+        if (shownLesson != lesson)
+        {
+            if (lesson != 0 && clickedTalent == 0 && selected != lesson)
+            {
+                selected = lesson;
+                Draw();
+            }
+
+            shownLesson = lesson;
+            suggestion.text = lesson == 0 ? normalSuggestion
+                : CommonText.Get(Excel.GUARD_GUIDE, hero.level, CommonText.Get(Excel.talentConfig[lesson].Name));
+        }
+
+        if (lesson == 0)
+            return null;
+
+        if (clickedTalent == lesson && selected == lesson && book.actionTarget.gameObject.activeInHierarchy)
+            return book.actionTarget;
+
+        foreach (var slot in slots)
+        {
+            if (slot.Value == lesson)
+                return (RectTransform)cells[slot.Key - 1].transform;
+        }
+
+        return null;
     }
 
     /// <summary>Open the first branch of an unlocked hero.</summary>
@@ -74,7 +93,7 @@ public sealed class UITalent : UIWidget<VMTalent>
     {
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         book.Roster(master, entry.heroId, Show);
-        guidedTalent = 0;
+        clickedTalent = 0;
         slots = entry.GetTalentSlots();
         hero = entry.Capture();
 
@@ -87,8 +106,7 @@ public sealed class UITalent : UIWidget<VMTalent>
         if (data.heroId == hero.heroId)
         {
             hero = data;
-            if (guidedTalent != 0)
-                SelectLesson();
+            clickedTalent = 0;
 
             Draw();
         }
@@ -121,8 +139,8 @@ public sealed class UITalent : UIWidget<VMTalent>
             int index = i;
             cells[i].onClick.AddListener(() =>
             {
-                guidedTalent = 0;
                 selected = slots[branch * cells.Length + index + 1];
+                clickedTalent = selected;
                 Draw();
             });
         }
@@ -205,11 +223,10 @@ public sealed class UITalent : UIWidget<VMTalent>
             int next = balance > 0 ? TalentRules.Next(hero) : 0;
             recommend.interactable = next != 0;
             recommend.GetComponentInChildren<Text>().text = CommonText.Get(Excel.GUARD_RECOMMEND);
-            suggestion.text = next == 0 ? CommonText.Get(Excel.GUARD_DONE)
+            shownLesson = 0;
+            normalSuggestion = next == 0 ? CommonText.Get(Excel.GUARD_DONE)
                 : CommonText.Get(Excel.GUARD_TIP, CommonText.Get(Excel.talentConfig[next].Name));
-
-            if (guidedTalent != 0)
-                suggestion.text = CommonText.Get(Excel.GUARD_GUIDE, hero.level, CommonText.Get(Excel.talentConfig[guidedTalent].Name));
+            suggestion.text = normalSuggestion;
         }
 
         reset.interactable = spent > 0;

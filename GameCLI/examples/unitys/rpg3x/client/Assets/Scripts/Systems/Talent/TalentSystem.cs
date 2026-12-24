@@ -2,14 +2,22 @@ using Oathx.Core;
 using Oathx.Entity;
 using Oathx.Rpc;
 using Oathx.Widget;
+using UnityEngine;
 
 /// <summary>Own the talent window and server-confirmed progression.</summary>
 public sealed class TalentSystem : RuntimeSystem
 {
+    private TutorialSpotlight spotlight;
+    private int chiefId;
+    private int lesson;
+    private bool available;
+
     /// <summary>Register character and talent page actions.</summary>
     /// <returns>True when the action was accepted.</returns>
     public override bool OnActive()
     {
+        Subscribe<HomeEntered>(OnEntered);
+        Subscribe<HomeClosed>(OnClosed);
         Subscribe<HeroPromoted>(OnPromoted);
         Subscribe<ReqOpenTalent>(OnOpen);
         Subscribe<ReqCloseTalent>(OnClose);
@@ -21,6 +29,7 @@ public sealed class TalentSystem : RuntimeSystem
     /// <summary>Release page and listeners.</summary>
     public override void OnDetive()
     {
+        ClearLesson();
         UnsubscribeAll();
 
         CloseTalent();
@@ -44,6 +53,9 @@ public sealed class TalentSystem : RuntimeSystem
         }
 
         int id = response.hero.heroId;
+        if (id == chiefId)
+            RefreshLesson(response.hero);
+
 
         XPluginUtility.FireEvent(new HeroTalentsChanged { heroId = id });
         if (ui.TryGetWidget<UICharacter>(out var character))
@@ -54,30 +66,110 @@ public sealed class TalentSystem : RuntimeSystem
         return true;
     }
 
-    /// <summary>Offer the newly unlocked lesson once, without spending the player's point.</summary>
+    /// <summary>Recover unspent points and unfinished lessons from the committed hero.</summary>
+    private bool OnEntered(HomeEntered entry)
+    {
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        chiefId = master.mainHeroId;
+        var indicators = RedPointSystem.GetSingleton();
+        indicators.Set("canGuide", false);
+        indicators.Set("chiefSelected", true);
+        RefreshLesson(master.GetHero(chiefId).Capture());
+
+        return true;
+    }
+
+    /// <summary>Release page references before the next login.</summary>
+    private bool OnClosed(HomeClosed entry)
+    {
+        ClearLesson();
+
+        return true;
+    }
+
+    private void ClearLesson()
+    {
+        chiefId = 0;
+        available = false;
+        lesson = 0;
+        if (spotlight)
+            Object.Destroy(spotlight.gameObject);
+
+        spotlight = null;
+    }
+
+    /// <summary>Refresh an already open tree without opening a new page.</summary>
     private bool OnPromoted(HeroPromoted request)
     {
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
-        var player = master.GetHero(request.heroId);
-        var hero = player.Capture();
-        int guide = TalentRules.Guide(hero, request.previousLevel);
-        var ui = UISystem.GetSingleton();
-
-        if (ui.TryGetWidget<UITalent>(out var page))
+        var hero = master.GetHero(request.heroId).Capture();
+        if (request.heroId == master.mainHeroId)
         {
-            if (guide != 0)
-                page.Guide(player, request.previousLevel);
-            else
-                page.Refresh(hero);
-
-            return true;
+            chiefId = request.heroId;
+            RefreshLesson(hero);
         }
 
-        return guide != 0 && ui.OpenWidget<UITalent>(widget =>
+        if (UISystem.GetSingleton().TryGetWidget<UITalent>(out var page))
+            page.Refresh(hero);
+
+        return true;
+    }
+
+    /// <summary>Keep the earliest unlearned step when one battle awards multiple levels.</summary>
+    private void RefreshLesson(HeroData hero)
+    {
+        int points = TalentRules.Remaining(hero);
+        int cost = TalentRules.cost;
+        var indicators = RedPointSystem.GetSingleton();
+        indicators.Set("talentPoints", points);
+        indicators.Set("talentCost", cost);
+        available = points >= cost;
+        lesson = available ? TalentRules.Guide(hero, 0) : 0;
+    }
+
+    /// <summary>Guide only visible controls, suspending the lesson without changing the player's selection.</summary>
+    public override void Update(float deltaTime)
+    {
+        if (chiefId == 0)
+            return;
+
+        var ui = UISystem.GetSingleton();
+        bool canGuide = ui.TryGetWidget<UIHome>(out var homeView) && homeView.canGuide && !homeView.dialogueOpen;
+        var top = ui.GetTopWidget();
+        var character = top as UICharacter;
+        var indicators = RedPointSystem.GetSingleton();
+        indicators.Set("canGuide", canGuide);
+        indicators.Set("chiefSelected", !character || character.chiefSelected);
+
+        bool safe = canGuide && available;
+
+        RectTransform target = null;
+        if (top is UITalent page)
+            target = page.LessonTarget(chiefId, safe ? lesson : 0);
+        else if (safe && lesson != 0)
         {
-            if (widget)
-                widget.Guide(player, request.previousLevel);
-        });
+            if (character && character.chiefSelected && !character.detail.activeSelf)
+                target = character.talentEntry;
+            else if (top is UIHome || top is UIWorldTime)
+                target = homeView.heroEntry;
+        }
+
+        if (!target || !target.gameObject.activeInHierarchy)
+        {
+            if (spotlight)
+                spotlight.gameObject.SetActive(false);
+
+            return;
+        }
+
+        var owner = target.GetComponentInParent<IWidget>();
+        if (!spotlight)
+            spotlight = TutorialSpotlight.Create(owner.transform);
+        else if (spotlight.transform.parent != owner.transform)
+            spotlight.transform.SetParent(owner.transform, false);
+
+        spotlight.gameObject.SetActive(true);
+        spotlight.Focus(target);
     }
 
     /// <summary>Open the tree of the selected hero.</summary>

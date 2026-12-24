@@ -25,9 +25,6 @@ public sealed partial class HomeWorld
     /// <summary>Elapsed work at the interaction point.</summary>
     private f64 workTime;
 
-    /// <summary>Allow an explicit move away to leave the pickup radius.</summary>
-    private bool leavingPickup;
-
     /// <summary>Only the task bar opts the current objective into route guidance.</summary>
     private bool guideRequested;
 
@@ -83,6 +80,56 @@ public sealed partial class HomeWorld
             && site.NpcCharacterId != 0 && point.x == site.X && point.z == site.Z;
     }
 
+    /// <summary>Reserve space for the returning attendant when choosing a repair position.</summary>
+    private Vector3 RebuildApproach(Vector3 target, float radius)
+    {
+        var point = logic.TaskApproach(F64Vector3D.FromFloat(target.x, target.y, target.z),
+            ToFixed(radius * 0.8f), true, side: ApproachSide());
+
+        return new Vector3(point.X.Float, point.Y.Float, point.Z.Float);
+    }
+
+    /// <summary>Temporary navigation target while the current task's service is down.</summary>
+    private int rebuildTarget;
+
+    /// <summary>Keep the original task record and resume it when the building is restored.</summary>
+    private bool UpdateRebuildGuide()
+    {
+        int id = DirectorSystem.RequiredBuilding(objective, fireRules);
+        if (id != 0 && !logic.NeedsRebuild(id))
+            id = 0;
+
+        if (id == 0 && rebuildTarget == 0)
+            return false;
+
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        if (id != 0 && master.tasks.GetStatus(storyId) != TaskStatus.Active)
+            id = 0;
+
+        if (id != rebuildTarget)
+        {
+            if (guideRequested)
+                StopMove();
+
+            CancelTaskRoute();
+            guideTarget = null;
+            rebuildTarget = id;
+            if (id != 0)
+            {
+                CancelActivity();
+                CloseProduction();
+                pendingFacility = 0;
+                presentation.ShowRepairPrompt(0, false, cameraView, "RepairFacility", null);
+            }
+        }
+
+        if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud))
+            hud.ShowRebuild(master, id, fireRules, id != 0 && logic.IsRebuilding(id),
+                id != 0 && presentation.CanRepairBuilding(id));
+
+        return id != 0;
+    }
+
     /// <summary>Start reconstruction only after the wood payment is committed.</summary>
     /// <param name="buildingId">Destroyed building identity.</param>
     public void Rebuild(int buildingId)
@@ -98,11 +145,46 @@ public sealed partial class HomeWorld
     /// <returns>Whether its interaction could be started.</returns>
     public bool GuideTask(int taskId, bool fromTaskBar = false)
     {
+        if (fromTaskBar)
+        {
+            selectedPickup = null;
+            presentation.CancelHarvestClick();
+        }
+
+        if (forageSlot >= 0)
+            CancelTaskRoute();
+
         if (fromTaskBar && loggingRequested)
             StopLogging();
 
         if (taskId != storyId)
             return ShowTaskFeedback("任务已更新，请查看当前目标。");
+
+        if (fromTaskBar)
+        {
+            taskClicks = clickedTask == taskId ? taskClicks + 1 : 1;
+            clickedTask = taskId;
+        }
+
+        if (rebuildTarget != 0)
+        {
+            if (logic.IsRebuilding(rebuildTarget))
+                return ShowTaskFeedback("正在修复，完成后将继续原任务。");
+
+            if (woodBalance >= fireRules.repairWood && presentation.CanRepairBuilding(rebuildTarget))
+                return RequestBuildingRepair(rebuildTarget);
+
+            if (!TryTaskPoint(out var destination, out float reach, out _))
+                return ShowTaskFeedback("正在补充修复用的木材。");
+
+            bool repair = woodBalance >= fireRules.repairWood;
+            if (!QueueMove(destination, repair ? reach * 0.8f : reach, fromTaskBar, repair))
+                return ShowTaskFeedback("暂时无法到达修复目标。");
+
+            guideRequested = fromTaskBar;
+
+            return true;
+        }
 
         if (activity?.useItemId > 0 && activity.rescueTaskId == taskId && logic.actor.currentSkillExecution != null)
             return ShowTaskFeedback("正在使用技能，请稍候。");
@@ -198,10 +280,12 @@ public sealed partial class HomeWorld
             return ShowTaskFeedback("点击火堆上方的按钮投入木材。");
         }
 
-        if (guideAnchor == point && guideTarget.HasValue)
-            point = guideTarget.Value;
+        bool flower = TaskGuideKind() == "Pickup";
+        if (flower && (chiefGround - point).sqrMagnitude <= radius * radius && !OnFlower(point))
+            return ShowTaskFeedback("已到达，请点击采集。");
 
-        if (!QueueMove(point, AtNpcAnchor(point) ? radius * 0.9f : 0f, fromTaskBar))
+        bool reservePost = AtNpcAnchor(point);
+        if (!QueueMove(point, reservePost ? radius * 0.9f : radius, fromTaskBar, reservePost || flower))
             return ShowTaskFeedback("现在无法前往任务地点。");
 
         guideRequested = fromTaskBar;
@@ -234,7 +318,8 @@ public sealed partial class HomeWorld
             if (facility.Function == "SpiritHealer")
                 return RequestRevival(facility);
 
-            if (!Recipes(master, facilityId).Any())
+            if (facilityId != TownProducts.current.shop && TownProducts.current.Menu(facilityId).Length == 0
+                && !Recipes(master, facilityId).Any())
                 return ShowTaskFeedback(name + "已解锁");
         }
         else
@@ -259,7 +344,8 @@ public sealed partial class HomeWorld
             return true;
 
         var destination = new Vector3(facility.X, facility.Y, facility.Z);
-        if (QueueMove(destination, facility.NpcCharacterId > 0 ? facility.Radius * 0.9f : 0f))
+        bool reservePost = facility.NpcCharacterId > 0;
+        if (QueueMove(destination, ArrivalRadius(facility), keepClear: reservePost))
         {
             pendingFacility = facilityId;
 
@@ -307,10 +393,7 @@ public sealed partial class HomeWorld
                 joinedTask = storyId;
 
             if (activity.pickupRadius > 0)
-            {
-                var point = gatheringPoint + Vector3.up * 0.75f;
-                presentation.FlyItem(point, chiefGround, true, Config.Excel.taskConfig[storyId].Rewards[0].Id);
-            }
+                ShowFlowerPickup(storyId);
 
             foreach (var cost in activity.costs)
             {
@@ -344,7 +427,11 @@ public sealed partial class HomeWorld
         activity = task != null && (TaskParameters.Definition(task.taskId).activity || condition == "Expedition")
             ? TaskParameters.Read(task.taskId) : null;
         if (activity?.pickupRadius > 0)
+        {
             activity.PreparePickups(XEntityManager.GetSingleton().QueryEntity<LoginEntity>().tmcreate, task.taskId);
+            if (task.harvestedSlots != null && task.harvestedSlots.Length < activity.pickupPoints.Length)
+                activity.pickupPoints = activity.pickupPoints.Where((_, index) => !task.harvestedSlots.Contains(index)).ToArray();
+        }
 
         RefreshDefenders(joinedTask);
         RefreshStory(master, task?.taskId ?? 0, condition);
@@ -387,6 +474,15 @@ public sealed partial class HomeWorld
 
         if (task != null && activity != null)
         {
+            if (Config.Excel.taskConfig[task.taskId].Condition == "PurchaseItem" && activity.facilityId == facilityId)
+            {
+                var shop = Config.Excel.facilityConfig[facilityId];
+                if (!IsNearFacility(shop) || !presentation.CanVisit(shop))
+                    return false;
+
+                return productionSite == facilityId || OpenProduction(master, facilityId);
+            }
+
             if (courier != null && courier.facilityId == facilityId)
                 return ShowTaskFeedback(CommonText.GetConfigured(Config.Excel.facilityConfig[facilityId].NpcName) + "正在返回。");
 
@@ -418,7 +514,7 @@ public sealed partial class HomeWorld
 
         var parameters = TaskParameters.Read(task.taskId);
         var facility = Config.Excel.facilityConfig[facilityId];
-        if (parameters.facilityId != facilityId || !IsNearFacility(facility))
+        if (parameters.facilityId != facilityId || !presentation.CanRepair(facility) || !IsNearFacility(facility))
             return false;
 
         if (master.GetResourceValue(fireRules.resource) < repairCost)
@@ -513,20 +609,118 @@ public sealed partial class HomeWorld
     /// <summary>Keep the same flower for the pose and reward flight.</summary>
     private Vector3 gatheringPoint;
 
-    /// <summary>Ground resources use their own position, independent of the associated facility.</summary>
-    private bool NearPickup()
+    /// <summary>Finish stepping off the selected plant before starting its gather pose.</summary>
+    private bool approachingFlower;
+
+    /// <summary>Use the navigation grid even when joystick movement stops off center.</summary>
+    private bool OnFlower(Vector3 point)
     {
-        return InPickupRange(logic.position.X.Float, logic.position.Z.Float);
+        return logic.OnPost(F64Vector3D.FromFloat(point.x, 0f, point.z));
     }
 
-    /// <summary>Compare an actor or click position against the configured pickup circle.</summary>
-    private bool InPickupRange(float x, float z)
-    {
-        var point = activity.NearestPickup(x, z);
-        float dx = x - point.x;
-        float dz = z - point.z;
+    /// <summary>Optional gathering never advances an unrelated foreground task.</summary>
+    private int extraFlowerTask;
+    private f64 extraFlowerTime;
 
-        return dx * dx + dz * dz <= activity.pickupRadius * activity.pickupRadius;
+    /// <summary>Use the same control for quest plants and the rest of the patch.</summary>
+    private void UpdatePickupPrompt()
+    {
+        var point = canHarvest && extraFlowerTask == 0 && productionSite == 0
+            ? presentation.NearbyFlower(chiefGround) : null;
+        if (approachingFlower)
+        {
+            if (point != gatheringPoint)
+            {
+                CancelFlower();
+
+                return;
+            }
+
+            if (OnFlower(gatheringPoint) || (chiefGround - gatheringPoint).sqrMagnitude < 1f)
+                return;
+        }
+        else
+        {
+            if (!presentation.ShowHarvest("GatherHerb", point, 65f))
+                return;
+
+            gatheringPoint = point.Value;
+            CancelTaskRoute();
+            if (OnFlower(gatheringPoint))
+            {
+                float radius = TaskParameters.Definition(presentation.flowerTaskId).pickupRadius;
+                approachingFlower = QueueMove(gatheringPoint, radius, keepClear: true);
+
+                return;
+            }
+        }
+
+        approachingFlower = false;
+        StopMove();
+        if (activity?.pickupRadius > 0)
+            StartWork(storyId);
+        else
+            extraFlowerTask = presentation.flowerTaskId;
+    }
+
+    /// <summary>Use the original plant duration and pose for a free harvest.</summary>
+    private void AdvanceFlower(int steps)
+    {
+        if (extraFlowerTask == 0)
+            return;
+
+        if (!canHarvest || productionSite != 0 || OnFlower(gatheringPoint)
+            || presentation.NearbyFlower(chiefGround) != gatheringPoint)
+        {
+            CancelFlower();
+
+            return;
+        }
+
+        var rules = TaskParameters.Definition(extraFlowerTask);
+        extraFlowerTime += logic.deltaTime * f64.FromInt(steps);
+        presentation.Gather(extraFlowerTime.Float, rules.duration, gatheringPoint);
+        if (extraFlowerTime < f64.FromInt(rules.duration))
+            return;
+
+        var request = new TaskInteractRequested
+        {
+            operation = TaskOperation.GatherHerb,
+            taskId = extraFlowerTask,
+            facilityId = rules.facilityId,
+            xRaw = logic.position.X.Raw,
+            zRaw = logic.position.Z.Raw,
+            durationRaw = extraFlowerTime.Raw
+        };
+        CancelFlower();
+        requestedRepair = rules.facilityId;
+        XPluginUtility.FireEvent(request);
+    }
+
+    /// <summary>Release the shared pose on movement or combat.</summary>
+    private void CancelFlower()
+    {
+        if (extraFlowerTask != 0)
+            presentation.EndGathering();
+
+        approachingFlower = false;
+        extraFlowerTask = 0;
+        extraFlowerTime = f64.Zero;
+    }
+
+    /// <summary>Remove exactly the plant confirmed by the server.</summary>
+    internal void ReceiveFlower(int taskId)
+    {
+        requestedRepair = 0;
+        ShowFlowerPickup(taskId);
+    }
+
+    /// <summary>Keep the pickup flight anchored to the harvested flower.</summary>
+    private void ShowFlowerPickup(int taskId)
+    {
+        presentation.CollectFlower(gatheringPoint);
+        var point = gatheringPoint + Vector3.up * 0.75f;
+        presentation.FlyItem(point, chiefGround, true, Config.Excel.taskConfig[taskId].Rewards[0].Id);
     }
 
     /// <summary>Advance only while the hero remains alive and stationary at the work site.</summary>
@@ -537,7 +731,9 @@ public sealed partial class HomeWorld
             return;
 
         bool gathering = activity.pickupRadius > 0;
-        if (!(gathering ? NearPickup() : IsNearFacility(Config.Excel.facilityConfig[activity.facilityId]))
+        if (gathering && (logic.chiefInRange || OnFlower(gatheringPoint)
+            || presentation.NearbyFlower(chiefGround) != gatheringPoint)
+            || !gathering && !IsNearFacility(Config.Excel.facilityConfig[activity.facilityId])
             || logic.actor.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero
             || logic.actor.currentSkillExecution != null)
         {
@@ -594,6 +790,21 @@ public sealed partial class HomeWorld
         });
     }
 
+    /// <summary>Use the same reach for selecting a free stand and accepting arrival.</summary>
+    private float ArrivalRadius(Config.Facility facility)
+    {
+        if (activity?.facilityId == facility.ID)
+        {
+            if (activity.clearSeconds > 0)
+                return facility.Radius * 0.4f;
+
+            if (activity.partySize > 0)
+                return facility.Radius * 0.65f;
+        }
+
+        return facility.Radius * 0.9f;
+    }
+
     /// <summary>Submit a single interaction when the logical actor reaches the configured range.</summary>
     /// <returns>Whether a pending interaction was submitted.</returns>
     private bool UpdateFacilityInteraction()
@@ -601,22 +812,12 @@ public sealed partial class HomeWorld
         if (departure != null || actions.Count > 0 || pendingLetter != null)
             return false;
 
+        if (fireRules != null && UpdateRebuildGuide())
+            return false;
+
         if (presentation.formationOpen && (activity == null
             || !IsNearFacility(Config.Excel.facilityConfig[activity.facilityId])))
             presentation.CloseFormation();
-
-        if (leavingPickup && (activity?.pickupRadius is not > 0 || !NearPickup()))
-            leavingPickup = false;
-
-        if (!leavingPickup && activity?.pickupRadius > 0 && activeTaskId == 0 && requestedRepair == 0 && !menuVisible
-            && !keyboardMoving && joystick?.pressed != true && logic.actor.currentSkillExecution == null
-            && logic.actor.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero && NearPickup())
-        {
-            var picked = activity.NearestPickup(logic.position.X.Float, logic.position.Z.Float);
-            gatheringPoint = new Vector3(picked.x, 0f, picked.z);
-            StopMove();
-            StartWork(storyId);
-        }
 
         if (activity != null && activity.autoDeliver && activeTaskId == 0 && requestedRepair == 0
             && courier == null && !menuVisible && IsNearFacility(Config.Excel.facilityConfig[activity.facilityId])
@@ -638,16 +839,8 @@ public sealed partial class HomeWorld
         var position = logic.position;
         float x = position.X.Float - facility.X;
         float z = position.Z.Float - facility.Z;
-        float arrival = 0.9f;
-        if (activity?.facilityId == facility.ID)
-        {
-            if (activity.clearSeconds > 0)
-                arrival = 0.4f;
-            else if (activity.partySize > 0)
-                arrival = 0.65f;
-        }
-
-        if (x * x + z * z > facility.Radius * facility.Radius * arrival * arrival)
+        float arrival = ArrivalRadius(facility);
+        if (x * x + z * z > arrival * arrival)
             return false;
 
         pendingFacility = 0;
@@ -690,6 +883,9 @@ public sealed partial class HomeWorld
 
     private string TaskGuideKind()
     {
+        if (rebuildTarget != 0)
+            return woodBalance < fireRules.repairWood ? "Board" : "Rebuild";
+
         if (objective.shortageGuide == null)
             return objective.guide;
 
@@ -710,7 +906,10 @@ public sealed partial class HomeWorld
         if (objective == null || fireRules == null)
             return false;
 
-        if (objective.useBucket && NeedsWater())
+        if (rebuildTarget != 0 && logic.IsRebuilding(rebuildTarget))
+            return false;
+
+        if (rebuildTarget == 0 && objective.useBucket && NeedsWater())
         {
             point = new Vector3(farmRules.wellX, 0f, farmRules.wellZ);
             radius = 0.5f;
@@ -725,7 +924,7 @@ public sealed partial class HomeWorld
             return true;
         }
 
-        if (rescuePoint != null)
+        if (rebuildTarget == 0 && rescuePoint != null)
         {
             point = new Vector3(rescuePoint.standX, 0f, rescuePoint.standZ);
             radius = rescuePoint.standRadius;
@@ -773,6 +972,16 @@ public sealed partial class HomeWorld
                 radius = fireRules.pickupRadius;
                 return true;
 
+            case "Rebuild":
+                if (rebuildTarget == fireRules.buildingId)
+                    goto case "Hearth";
+
+                var workplace = Config.Excel.facilityConfig.Values.First(value => value.BuildingId == rebuildTarget);
+                point = new Vector3(workplace.X, workplace.Y, workplace.Z);
+                radius = workplace.Radius;
+
+                return true;
+
             case "Hearth":
                 point = new Vector3(fireRules.x, 0f, fireRules.z);
                 radius = fireRules.radius;
@@ -796,9 +1005,11 @@ public sealed partial class HomeWorld
         return true;
     }
 
-    /// <summary>Drop manual guidance without removing the objective marker.</summary>
+    /// <summary>Hide both guide visuals while retaining the cached approach for the next click.</summary>
     private void CancelTaskRoute()
     {
+        CancelForage();
+        CancelFlower();
         seekTree = false;
         guidedTree = -1;
         if (guideRequested)
@@ -837,7 +1048,7 @@ public sealed partial class HomeWorld
             }
 
             guidedTree = logic.FindTimberStand(grove);
-            if (guidedTree < 0 || !QueueMove(TreePoint(guidedTree), 0f, true))
+            if (guidedTree < 0 || !QueueMove(TreePoint(guidedTree), fireRules.logging.reach, true))
             {
                 CancelTaskRoute();
                 ShowTaskFeedback("暂时没有可到达的空闲树木。");
@@ -873,13 +1084,22 @@ public sealed partial class HomeWorld
     /// <summary>Keep the destination visible until an interaction takes over.</summary>
     private void UpdateTaskGuide()
     {
+        if (forageSlot >= 0)
+        {
+            guideTarget = null;
+            guidePath = null;
+
+            return;
+        }
+
         UpdateTreeRoute();
         if (menuVisible || departure != null || activeTaskId != 0 || requestedRepair != 0
             || (logic.chiefInRange && storyId != 0 && Config.Excel.taskConfig[storyId].Condition == "DefendVillage")
             || logic.actor.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero
             || !TryTaskPoint(out var target, out float radius, out _)
-            || (chiefGround - target).sqrMagnitude <= radius * radius && (!AtNpcAnchor(target)
-                || (chiefGround - target).sqrMagnitude >= 1f))
+            || (chiefGround - target).sqrMagnitude <= radius * radius
+                && (TaskGuideKind() != "Pickup" || !OnFlower(target))
+                && (!AtNpcAnchor(target) || (chiefGround - target).sqrMagnitude >= 1f))
         {
             guideTarget = null;
             guidePath = null;
@@ -888,13 +1108,27 @@ public sealed partial class HomeWorld
         }
 
         bool changed = guideAnchor != target || !guideTarget.HasValue;
-        if (changed)
+        var anchor = F64Vector3D.FromRaw(ToFixed(target.x).Raw, 0, ToFixed(target.z).Raw);
+        if (logic.TryApproachGoal(anchor, out var goal))
+        {
+            var next = new Vector3(goal.X.Float, goal.Y.Float, goal.Z.Float);
+            changed = changed || guideTarget.Value != next;
+            guideAnchor = target;
+            guideTarget = next;
+        }
+        else if (changed)
         {
             guideAnchor = target;
             bool post = AtNpcAnchor(target);
-            var point = logic.TaskApproach(F64Vector3D.FromFloat(target.x, 0f, target.z),
-                ToFixed(post ? radius * 0.9f : radius), post, side: post ? ApproachSide() : F64Vector3D.Zero);
-            guideTarget = new Vector3(point.X.Float, point.Y.Float, point.Z.Float);
+            if (rebuildTarget != 0 && woodBalance >= fireRules.repairWood)
+                guideTarget = RebuildApproach(target, radius);
+            else
+            {
+                bool keepClear = post || TaskGuideKind() == "Pickup";
+                var point = logic.TaskApproach(anchor, ToFixed(post ? radius * 0.9f : radius), keepClear,
+                    side: keepClear ? ApproachSide() : F64Vector3D.Zero);
+                guideTarget = new Vector3(point.X.Float, point.Y.Float, point.Z.Float);
+            }
         }
 
         if (!guideRequested || pathPoints.Count > 1)
@@ -961,7 +1195,12 @@ public sealed partial class HomeWorld
         }
 
         if (facilityId != 0 && action == "RepairFacility")
+        {
+            if (!presentation.CanRepair(Config.Excel.facilityConfig[facilityId]))
+                facilityId = 0;
+
             caption = string.Format(CommonText.GetConfigured(objective.caption), repairCost);
+        }
 
         bool available = CanUsePrompt();
         if (objective?.counterWeapon != null && UISystem.GetSingleton().TryGetWidget<UIHome>(out var weaponHud))
@@ -972,8 +1211,8 @@ public sealed partial class HomeWorld
         else if (action == "DouseFire" && UISystem.GetSingleton().TryGetWidget<UIHome>(out var fireHud))
             fireHud.ShowFacilityAction(facilityId != 0 && available, caption);
 
-        if (action == "PurchaseItem" && UISystem.GetSingleton().TryGetWidget<UIHome>(out var actionHud))
-            actionHud.ShowFacilityAction(facilityId != 0 && available, "购买");
+        if (action == "PurchaseItem" || action == "UseFood")
+            facilityId = 0;
 
         if (task != null && (action == "RepairFacility" || action == "UnlockFacility")
             && objective?.facilityAction == true

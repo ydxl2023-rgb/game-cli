@@ -31,6 +31,9 @@ public sealed partial class HomeWorld : PlayWorld
     /// </summary>
     private HomeDisplayWorld presentation;
 
+    /// <summary>Last pickup batch included in a checkpoint.</summary>
+    private int savedPickupRevision;
+
     /// <summary>
     /// Runtime display of the actual accepted navigation route.
     /// </summary>
@@ -191,7 +194,7 @@ public sealed partial class HomeWorld : PlayWorld
         CaptureCheckpoint();
         cameraController.Follow(actorView);
         joystick.pressedChanged += OnJoystickPressedChanged;
-        cameraController.floatingJoystick = true;
+        SyncChiefControls();
 
         return true;
     }
@@ -246,6 +249,13 @@ public sealed partial class HomeWorld : PlayWorld
     protected override void BeginClose()
     {
         CancelActions();
+        foreach (var dish in dishes.Values)
+        {
+            if (dish)
+                UnityEngine.Object.Destroy(dish.gameObject);
+        }
+
+        dishes.Clear();
         loadedWeapon?.Dispose();
         loadedWeapon = null;
         weaponLoading = null;
@@ -324,7 +334,7 @@ public sealed partial class HomeWorld : PlayWorld
         }
 
         var direction = Vector2.zero;
-        if (!menuVisible)
+        if (!menuVisible && cameraController.floatingJoystick)
         {
             ReadSkillInput();
             ReadPointer();
@@ -346,11 +356,14 @@ public sealed partial class HomeWorld : PlayWorld
             UpdateCivilian();
             UpdateCampfire();
             UpdateFarm();
+            UpdateForage();
+            UpdatePickupPrompt();
+            UpdateFarmHarvest();
             UpdateTaskGuide();
             if (accumulated >= step)
             {
                 SynchronizeInput();
-                if (!menuVisible)
+                if (!menuVisible && cameraController.floatingJoystick)
                     ReadDirectionalInput(direction);
 
                 int limit = activeTaskId != 0 || departure != null || loadedWeapon != null ? 1 : 4;
@@ -372,10 +385,14 @@ public sealed partial class HomeWorld : PlayWorld
         presentation.goldMine.Present(minerSample, interpolation, deltaTime, resting);
         presentation.lumberMill.Present(lumberSample, interpolation, deltaTime, resting);
 
-        taskGuide?.Draw(menuVisible ? null : guideTarget);
+        // Cache the approach for navigation, but show both guide visuals only on request.
+        Vector3? marker = null;
+        if (guideRequested && !menuVisible)
+            marker = forageSlot >= 0 ? BushPoint(forageSlot) : guideTarget;
 
-        if (guideRequested && guideTarget.HasValue && !menuVisible && actorView
-            && (pathPoints.Count > 1 || guidePath != null))
+        taskGuide?.Draw(marker);
+
+        if (marker.HasValue && actorView && (pathPoints.Count > 1 || guidePath != null))
         {
             pathView ??= new HomePathView(actorView.parent);
             pathView.Update(pathPoints.Count > 1 ? pathPoints : guidePath.points, actorView.position);
@@ -388,7 +405,13 @@ public sealed partial class HomeWorld : PlayWorld
     /// <returns>Detached checkpoint, or null while loading.</returns>
     public HomeWorldCheckpoint CaptureWorld()
     {
-        return logic == null || logic.scheduler == null ? null : logic.CaptureWorld();
+        if (logic == null || logic.scheduler == null)
+            return null;
+
+        var snapshot = logic.CaptureWorld();
+        snapshot.collectedLoot = presentation?.CapturePickups();
+
+        return snapshot;
     }
 
     /// <summary>Read collected letters anywhere in the village.</summary>
@@ -429,16 +452,16 @@ public sealed partial class HomeWorld : PlayWorld
         return RequestMove(worldPosition, false);
     }
 
-    private bool RequestMove(Vector3 worldPosition, bool fromTaskBar)
+    private bool RequestMove(Vector3 worldPosition, bool fromTaskBar, float radius = 0f)
     {
         StopLogging();
         CancelTaskRoute();
 
-        return QueueMove(worldPosition, 0f, fromTaskBar);
+        return QueueMove(worldPosition, radius, fromTaskBar);
     }
 
     /// <summary>Resolve an uncached facility approach on the simulation thread.</summary>
-    private bool QueueMove(Vector3 worldPosition, float postRadius, bool fromTaskBar = false)
+    private bool QueueMove(Vector3 worldPosition, float radius, bool fromTaskBar = false, bool keepClear = false)
     {
         if (state != PlayWorldState.Fight || isClosing || isClosed || previousInput is not AIMaster)
             return false;
@@ -446,7 +469,7 @@ public sealed partial class HomeWorld : PlayWorld
         pendingFacility = 0;
         var target = F64Vector3D.FromRaw(ToFixed(worldPosition.x).Raw, 0, ToFixed(worldPosition.z).Raw);
 
-        var side = postRadius > 0f ? ApproachSide() : F64Vector3D.Zero;
+        var side = keepClear ? ApproachSide() : F64Vector3D.Zero;
         CancelFarm();
         var commands = fromTaskBar && objective?.onNavigate != null
             ? BattleEffectConfiguration.Navigation(objective.onNavigate) : null;
@@ -455,12 +478,10 @@ public sealed partial class HomeWorld : PlayWorld
         var runner = battleThread;
         runner.SendInput(() =>
         {
-            var destination = postRadius > 0f ? world.TaskApproach(target, ToFixed(postRadius), true, side: side) : target;
-            if (!world.RequestMove(destination, commands))
+            if (!world.RequestMove(target, commands, ToFixed(radius), side, request))
                 runner.Dispatch(() => RejectMove(request));
         });
 
-        leavingPickup = activity?.pickupRadius > 0 && NearPickup() && !InPickupRange(worldPosition.x, worldPosition.z);
         CancelActivity();
 
         return true;
@@ -537,7 +558,7 @@ public sealed partial class HomeWorld : PlayWorld
     /// <returns>Whether the running world accepted the input.</returns>
     private bool RequestBuildingRepair(int buildingId)
     {
-        if (state != PlayWorldState.Fight)
+        if (state != PlayWorldState.Fight || !presentation.CanRepairBuilding(buildingId))
             return false;
 
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
@@ -604,7 +625,10 @@ public sealed partial class HomeWorld : PlayWorld
         var configuration = new HomeVirtualWorldConfigure
         {
             fightId = setting.fightId,
+            products = TownProducts.current ?? TownProducts.Read(),
+            portions = TownProducts.current.products.ToDictionary(pair => pair.Key, pair => master.GetResourceValue(pair.Value.bagId)),
             fireRules = CampfireRules.Load(),
+            statistics = StatisticsPolicy.Read(),
             defenses = Config.Excel.taskConfig.Values.Where(task => task.Condition == "DefendVillage")
                 .ToDictionary(task => task.ID, task =>
                 {
@@ -618,6 +642,7 @@ public sealed partial class HomeWorld : PlayWorld
             campId = setting.campId,
             canBlock = weaponPreviews[weaponIndex].canBlock,
             detectionRadius = ToFixed(WorldEventConfiguration.GetAI(hero.configurationId).DetectionRadius),
+            guard = WorldEventConfiguration.GetGuard(hero.configurationId),
             time = setting.CreateCalendar(),
             events = WorldEventConfiguration.BuildEvents(setting.fightId),
             spawnGroups = WorldEventConfiguration.BuildSpawnGroups(presentation.GetMonsterTemplate),
@@ -633,6 +658,7 @@ public sealed partial class HomeWorld : PlayWorld
             springHealPercent = setting.springHealPercent,
             springRetreatPercent = setting.springRetreatPercent,
             springResumePercent = setting.springResumePercent,
+            reviveWeaknessPercent = setting.reviveWeaknessPercent,
             heroRevivePercent = setting.heroRevivePercent,
             heroSurgeryPercent = setting.heroSurgeryPercent,
             surgeryTicks = setting.heroSurgerySeconds * setting.tickRate,
@@ -659,6 +685,14 @@ public sealed partial class HomeWorld : PlayWorld
 
         foreach (var building in configuration.buildings)
         {
+            var site = Config.Excel.facilityConfig.Values.FirstOrDefault(value => value.BuildingId == building.buildingId);
+            if (building.buildingId != configuration.invasionBuildingId && site != null && !master.IsFacilityUnlocked(site.ID))
+            {
+                building.pendingFacilityId = site.ID;
+
+                continue;
+            }
+
             building.hp = master.GetOrCreateBuilding(building.buildingId, building.maxHp).hp;
             if (building.buildingId == configuration.invasionBuildingId && presentation.springLocked)
                 building.hp = f64.Zero;
@@ -749,6 +783,27 @@ public sealed partial class HomeWorld : PlayWorld
         CompleteClose();
     }
 
+    /// <summary>Hand primary drags to the camera while the chief is fallen.</summary>
+    private void SyncChiefControls()
+    {
+        bool alive = logic.actor.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero;
+        presentation.UpdateRepairOrigin(alive ? new Vector2(logic.position.X.Float, logic.position.Z.Float) : null);
+
+        if (cameraController.floatingJoystick == alive)
+            return;
+
+        cameraController.floatingJoystick = alive;
+        pointerPressed = false;
+        keyboardMoving = false;
+        joystick.Cancel();
+        if (!alive)
+        {
+            CancelTaskRoute();
+            pendingFacility = 0;
+            logic.actor.input?.Reset();
+        }
+    }
+
     /// <summary>
     /// Discard gestures and navigation belonging to a replaced input.
     /// </summary>
@@ -818,7 +873,8 @@ public sealed partial class HomeWorld : PlayWorld
     /// <summary>Apply the current encounter's stance at a completed simulation boundary.</summary>
     private void RefreshCombatWeapon()
     {
-        if (weaponLoading != null || departure != null)
+        if (weaponLoading != null || departure != null
+            || logic.actor.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
             return;
 
         if (logic.chiefInRange || presentation.formationOpen)
@@ -864,7 +920,17 @@ public sealed partial class HomeWorld : PlayWorld
     /// <summary>Commit model, controller, timing and camera after old skill commands are consumed.</summary>
     private void OnWeaponFrame()
     {
-        if (!logic.actor.attackWindowOpen)
+        // A pending appearance starts in Idle and would replace the fallen model.
+        if (logic.actor.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
+        {
+            loadedWeapon.Dispose();
+            loadedWeapon = null;
+            weaponLoading = null;
+
+            return;
+        }
+
+        if (logic.actor.isReacting || !logic.actor.attackWindowOpen)
             return;
 
         if (logic.actor.currentSkillExecution != null)
@@ -1071,7 +1137,7 @@ public sealed partial class HomeWorld : PlayWorld
             var plane = new Plane(Vector3.up, new Vector3(0f, sampleHeight, 0f));
             var ray = cameraView.ScreenPointToRay(point);
             if (presentation.TryPickResource(ray, out var pickup))
-                RequestMove(pickup);
+                selectedPickup = pickup;
             else if (presentation.TryGetOfficeDestination(ray, out var destination))
                 VisitOffice(destination);
             else if (presentation.TryGetFacility(ray, out var facilityId))

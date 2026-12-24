@@ -153,6 +153,7 @@ public sealed partial class HomeWorld
         DispatchEarlyLetter(XEntityManager.GetSingleton().QueryEntity<MasterEntity>().tasks.GetCurrentTask());
         taskGuide = new HomeTaskGuide(actorView.parent);
         presentation.PrepareCampfire(hud, fireRules, () => fuelRequested = true);
+        pendingLoot = XEntityManager.GetSingleton().QueryEntity<MasterEntity>().homeWorld?.groundLoot;
         presentation.ShowPickup(storyId, activity);
     }
 
@@ -303,6 +304,8 @@ public sealed partial class HomeWorld
         bool interact = available && enabled && alive && NearFire() && !ignitionBlocked;
         bool collecting = objective != null && (objective.guide == "Board" || objective.shortageGuide == "Board")
             && TaskGuideKind() == "Board";
+        if (!collecting && woodBalance < fireRules.repairWood)
+            collecting = logic.NeedsRepairWood(fireRules.buildingId);
         presentation.SetCampfire(hearth.boards, fuel, lit, interact, firePending, collecting);
         UpdateLogging(available, !logic.chiefInRange && !joystick.pressed && !keyboardMoving
             && weaponLoading == null && logic.actor.currentSkillExecution == null, minute);
@@ -317,6 +320,7 @@ public sealed partial class HomeWorld
         previousFuel = fuel;
         bool clicked = fuelRequested;
         fuelRequested = false;
+
         if (firePending)
             return;
 
@@ -328,6 +332,7 @@ public sealed partial class HomeWorld
         {
             if (hearth.boards == 0)
             {
+                nextBoardPickup = Time.time + 1f;
                 SendCampfire(CampfireAction.Sync, minute);
 
                 return;
@@ -335,7 +340,10 @@ public sealed partial class HomeWorld
 
             int slot = ClosestBoard(out float distance);
             if (slot >= 0 && distance <= fireRules.pickupRadius * fireRules.pickupRadius)
+            {
+                nextBoardPickup = Time.time + HomeDisplayWorld.flightTime;
                 SendCampfire(CampfireAction.Pickup, minute, slot);
+            }
         }
     }
 
@@ -422,7 +430,7 @@ public sealed partial class HomeWorld
                 slot = -1;
         }
 
-        if (presentation.ShowChop(slot >= 0 && !loggingRequested, point))
+        if (presentation.ShowHarvest("ChopWood", slot >= 0 && canHarvest ? point : null, 135f))
         {
             CancelTaskRoute();
             loggingRequested = true;
@@ -472,7 +480,7 @@ public sealed partial class HomeWorld
             return;
 
         nextTree = logic.FindTimberStand(grove);
-        if (nextTree < 0 || !QueueMove(TreePoint(nextTree), 0f))
+        if (nextTree < 0 || !QueueMove(TreePoint(nextTree), fireRules.logging.reach))
         {
             StopLogging();
             ShowTaskFeedback("暂时没有可到达的空闲树木。");

@@ -97,6 +97,8 @@ Profile 公共组件：[开发](system/profile/development/SKILL.md) / [验收](
 | [rpg3x-packages](rpg3x-packages/SKILL.md) | Oathx 依赖库集成 |
 | [rpg3x-excel](rpg3x-excel/SKILL.md) | Excel 配置与导出 |
 | [rpg3x-tasks](rpg3x-tasks/SKILL.md) | 任务与引导 |
+| [rpg3x-director](rpg3x-director/SKILL.md) | 任务派发、空闲补位、抢占恢复与主线确定性 |
+| [rpg3x-statistics](rpg3x-statistics/SKILL.md) | 玩家战斗、任务耗时、资源统计与弱项诊断 |
 | [rpg3x-facilities](rpg3x-facilities/SKILL.md) | 建筑交互与修复 |
 | [rpg3x-timeline](rpg3x-timeline/SKILL.md) | 世界时间与事件 |
 | [rpg3x-verification](rpg3x-verification/SKILL.md) | Unity 运行验收 |

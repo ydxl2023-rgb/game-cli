@@ -24,7 +24,7 @@ public sealed partial class HomeDisplayWorld
     internal bool CanVisit(Config.Facility facility)
     {
         return facilityNpcs.TryGetValue(facility.ID, out var npc) && npc.transform.gameObject.activeInHierarchy
-            && !buildingRepairs.ContainsKey(facility.BuildingId);
+            && IsWorkplaceIntact(facility.ID);
     }
 
     /// <summary>Resolve a click only while its original NPC is still within reach.</summary>
