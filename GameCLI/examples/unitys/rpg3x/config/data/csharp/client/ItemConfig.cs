@@ -139,6 +139,18 @@ namespace Config
         public string LegacyAliases { get; private set; }
 
         /// <summary>
+        /// 背包分类 0货币 1装备 2食物 3药品 4宝石 5杂物
+        /// </summary>
+        [JsonProperty]
+        public int BagCategory { get; private set; }
+
+        /// <summary>
+        /// 每格堆叠上限（武器装备固定1）
+        /// </summary>
+        [JsonProperty]
+        public int StackLimit { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (Item exists)

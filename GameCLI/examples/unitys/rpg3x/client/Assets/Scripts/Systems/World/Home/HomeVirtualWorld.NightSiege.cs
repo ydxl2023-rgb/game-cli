@@ -36,6 +36,35 @@ public abstract partial class PartyVirtualWorld
         ScaleInvader(monster, siege.raidHealthPercent, siege.raidAttackPercent);
     }
 
+    /// <summary>Scheduled raids respect the same recovery window as unlit campfire waves.</summary>
+    internal bool CanReceiveRaid()
+    {
+        return clock.time.totalMinutes >= nextSiegeMinute && HasStandingDefender();
+    }
+
+    private bool HasStandingDefender()
+    {
+        if (Stat(actor, UnitProperty.Hp) > f64.Zero)
+            return true;
+
+        foreach (int id in defenders.Values)
+        {
+            if (TryFindActor(id, out var hero) && Stat(hero, UnitProperty.Hp) > f64.Zero)
+                return true;
+        }
+
+        return false;
+    }
+
+    private void OnRaiderKilled(int id)
+    {
+        if (!nightRaiders.Remove(id) || nightRaiders.Count != 0)
+            return;
+
+        var siege = ((HomeVirtualWorldConfigure)configure).fireRules.nightSiege;
+        nextSiegeMinute = System.Math.Max(nextSiegeMinute, clock.time.totalMinutes + siege.recoveryMinutes);
+    }
+
     /// <summary>Remove survivors without invoking deaths, rewards or defense progress.</summary>
     private void UpdateNightSiege()
     {
@@ -44,7 +73,7 @@ public abstract partial class PartyVirtualWorld
 
         var fire = ((HomeVirtualWorldConfigure)configure).fireRules;
         long minute = clock.time.totalMinutes;
-        if (invasionTarget == null)
+        if (invasionTarget == null || fire.nightSiege.retreatOnDefeat && !HasStandingDefender())
         {
             if (nightRaiders.Count == 0)
                 return;
@@ -52,7 +81,8 @@ public abstract partial class PartyVirtualWorld
             foreach (int id in nightRaiders.OrderBy(value => value).ToArray())
                 DestroyActor(id);
 
-            nextSiegeMinute = fire.Day(minute) * 1440 + fire.dawn;
+            nextSiegeMinute = System.Math.Max(fire.Day(minute) * 1440 + fire.dawn,
+                minute + fire.nightSiege.recoveryMinutes);
             eventRevision++;
 
             return;
@@ -62,9 +92,12 @@ public abstract partial class PartyVirtualWorld
             return;
 
         lastSiegeCheck = minute;
+        if (minute < nextSiegeMinute)
+            return;
+
         bool standing = TryFindActor(fire.buildingId, out var hearth) && Stat(hearth, UnitProperty.Hp) > f64.Zero;
         if (!DirectorSystem.NightSiegeDue(fire, hearthSnapshot, minute, standing,
-            nextSiegeMinute, nightRaiders.Count, nightGroup.count))
+            nextSiegeMinute, monsters.Count - corpseExpiry.Count, nightGroup.count))
             return;
 
         var random = new WorldSpawnRandom(spawnRandom.state);
@@ -81,7 +114,7 @@ public abstract partial class PartyVirtualWorld
     private bool HuntDefender(IActor source, IActor target)
     {
         return nightRaiders.Contains(source.actorId) && monsterControls.TryGetValue(target.actorId, out var control)
-            && control.isDefender && !control.aftercare && target.campId != source.campId;
+            && control.isDefender && target.campId != source.campId;
     }
 
     /// <summary>Taunts and damage threat take precedence over the nearest standing defender.</summary>

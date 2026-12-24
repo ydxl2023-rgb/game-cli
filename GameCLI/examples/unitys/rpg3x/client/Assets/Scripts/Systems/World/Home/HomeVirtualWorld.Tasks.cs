@@ -108,6 +108,9 @@ public abstract partial class PartyVirtualWorld
     /// <summary>Replan around occupied cells without steering through a stationary villager.</summary>
     internal bool ResumeTaskMove(F64Vector3D destination)
     {
+        if (TryApproachGoal(destination, out var goal))
+            destination = goal;
+
         if (actor.input is not AIMaster || !navigation.TryWorldToCell(destination, out var cell))
             return false;
 
@@ -126,6 +129,7 @@ public abstract partial class PartyVirtualWorld
         unlockedFacilities.UnionWith(facilities);
 
         var setting = (PartyVirtualWorldConfigure)configure;
+        UnlockBuildings(setting);
         foreach (int id in unlockedFacilities)
         {
             if (setting.repairObstacles.Remove(id))

@@ -470,6 +470,9 @@ public enum ItemAttributeOperation
 /// </summary>
 public sealed class ItemData
 {
+    /// <summary>Remaining durability as a percentage of maximum.</summary>
+    public int durability { get; set; } = 100;
+
     /// <summary>
     /// Item configuration identifier.
     /// </summary>
@@ -1065,6 +1068,9 @@ public sealed class TaskData
     public bool claimed
     { get; set; }
 
+    /// <summary>Already collected slots in the current gathering patch.</summary>
+    public int[] harvestedSlots { get; set; }
+
     /// <summary>Previously displaced by another objective, including across login.</summary>
     public bool interrupted { get; set; }
 
@@ -1107,6 +1113,9 @@ public sealed class ReqTaskReceive
 /// <summary>Committed task progress and resource balances without replacing hero entities.</summary>
 public sealed class TaskResponse
 {
+    /// <summary>Committed counter product or ingredient.</summary>
+    public int productId { get; set; }
+
     public BagData bag { get; set; }
 
     /// <summary>Repaired plots with soil state or harvest minute on the village clock.</summary>
@@ -1210,6 +1219,15 @@ public sealed class ReqSaveWorld
 /// <summary>Acknowledgment identifying the committed world.</summary>
 public sealed class SaveWorldResponse
 {
+    /// <summary>Durability of worn items affected by revival, indexed by item GUID.</summary>
+    public Dictionary<string, int> durability { get; set; } = new Dictionary<string, int>();
+
+    /// <summary>Product actually issued to each visitor.</summary>
+    public Dictionary<int, int> servings { get; set; } = new Dictionary<int, int>();
+
+    /// <summary>Final stock by output after every visitor has been served.</summary>
+    public List<TaskResource> stock { get; set; } = new List<TaskResource>();
+
     /// <summary>Food remaining after settling new arrivals.</summary>
     public TaskResource food { get; set; }
 
@@ -1242,9 +1260,65 @@ public sealed class SaveWorldResponse
 
 }
 
-/// <summary>One settlement for the patients who bought medicine in this save.</summary>
+/// <summary>Fixed-point satiety in sixtieths and one active meal bonus.</summary>
+public sealed class HeroNutrition
+{
+    /// <summary>One hundred points in simulation units.</summary>
+    public const int capacity = 6000;
+
+    /// <summary>Remaining satiety in sixtieths of a point.</summary>
+    public int units;
+
+    /// <summary>Hysteresis between hunger onset and recovery.</summary>
+    public bool starving;
+
+    /// <summary>Sequence of paid portions opened by this hero.</summary>
+    public long portions;
+
+    /// <summary>Recipe of the last opened portion.</summary>
+    public int portionId;
+
+    /// <summary>Remaining fixed ticks before the meal takes effect.</summary>
+    public int eatingTicks;
+
+    /// <summary>Absolute village minute when another medicine can be used.</summary>
+    public long nextMedicine;
+
+    /// <summary>Last processed world minute.</summary>
+    public long minute;
+
+    /// <summary>Most recently eaten food.</summary>
+    public int dish;
+
+    /// <summary>Absolute end minute of the meal bonus.</summary>
+    public long expires;
+
+    /// <summary>Record the latest dish and cap the resulting satiety.</summary>
+    /// <param name="food">Meal or ingredient category.</param>
+    public void Eat(TownProduct food)
+    {
+        units = Math.Min(capacity, units + food.satiety * 60);
+        dish = food.id;
+        expires = minute + food.hours * 60;
+    }
+
+    /// <summary>Detach the meal record for the next save.</summary>
+    /// <returns>Independent value copy.</returns>
+    public HeroNutrition Copy()
+    {
+        return (HeroNutrition)MemberwiseClone();
+    }
+}
+
+/// <summary>Committed hospital sales.</summary>
 public sealed class ClinicSale
 {
+    /// <summary>Product actually issued to each visitor.</summary>
+    public Dictionary<int, int> servings { get; set; } = new Dictionary<int, int>();
+
+    /// <summary>Final stock by output after every visitor has been served.</summary>
+    public List<TaskResource> stock { get; set; } = new List<TaskResource>();
+
     /// <summary>Stable hero identities in service order.</summary>
     public List<int> patients { get; set; } = new List<int>();
 
@@ -1283,13 +1357,22 @@ public sealed class HeroRecovery
 /// <summary>Atomic snapshot of world time, event progress and surviving monsters.</summary>
 public sealed class HomeWorldCheckpoint
 {
+    /// <summary>Passive measurements, never consumed by the task scheduler.</summary>
+    public PlayerStatistics statistics { get; set; }
+
+    /// <summary>Next ripe village minute for each planted bush.</summary>
+    public long[] harvestMinutes { get; set; } = Array.Empty<long>();
+
     /// <summary>Cumulative worker harvests keyed by stable tree identity.</summary>
     public Dictionary<int, int> workerCuts { get; set; }
 
     /// <summary>Task whose wave has already entered this world.</summary>
     public int defenseTaskId { get; set; }
 
-    /// <summary>Absolute minute of the next eligible night wave.</summary>
+    /// <summary>Nutrition by persistent hero identity.</summary>
+    public Dictionary<int, HeroNutrition> nutrition { get; set; } = new Dictionary<int, HeroNutrition>();
+
+    /// <summary>Earliest minute for the next night wave.</summary>
     public long nextSiegeMinute { get; set; }
 
     /// <summary>Persistent identities of fallen Home party members, excluding expedition casualties.</summary>
@@ -1303,6 +1386,12 @@ public sealed class HomeWorldCheckpoint
 
     /// <summary>Monotonic count of defeated Home invaders.</summary>
     public long killCount { get; set; }
+
+    /// <summary>Individual ground stacks whose pickup flights have completed.</summary>
+    public List<long> collectedLoot;
+
+    /// <summary>Server-owned drops still waiting for collection.</summary>
+    public List<HomeLoot> groundLoot = new List<HomeLoot>();
 
     /// <summary>Unacknowledged tail ending at killCount, in simulation order.</summary>
     public List<HomeKill> kills { get; set; } = new List<HomeKill>();
@@ -1447,7 +1536,19 @@ public enum TaskOperation
     DrawWater,
 
     /// <summary>Water a dry plot or restore a ruined one with timber and water.</summary>
-    WaterPlot
+    WaterPlot,
+
+    /// <summary>Buy a single ingredient at the counter.</summary>
+    BuyIngredient,
+
+    /// <summary>Commit the complete recipe at the visited facility.</summary>
+    MakeProduct,
+
+    /// <summary>Purchase a prepared meal or medicine for the party bag.</summary>
+    BuyProduct = 12,
+
+    /// <summary>Gather a remaining plant without claiming the quest again.</summary>
+    GatherHerb = 13
 }
 
 /// <summary>Pending production order.</summary>
@@ -1531,6 +1632,10 @@ public sealed class ReqTaskInteract
 /// <summary>One enemy death and the living Home party at that simulation step.</summary>
 public sealed class HomeKill
 {
+    /// <summary>Death position captured before the navigation agent is released.</summary>
+    public long xRaw;
+    public long zRaw;
+
     /// <summary>Monster configuration, never an item or award amount.</summary>
     public int characterId { get; set; }
 
@@ -1554,6 +1659,20 @@ public sealed class HeroProgress
     public long gained { get; set; }
 }
 
+/// <summary>One rolled stack. Only the server creates and settles these records.</summary>
+public sealed class HomeLoot
+{
+    /// <summary>Stable kill and roll identity, including duplicate items in the same kill.</summary>
+    public long pickupId;
+    public long kill;
+    public long xRaw;
+    public long zRaw;
+    public int itemId;
+    public int count;
+    public int power;
+    public int overflowGold;
+}
+
 /// <summary>Authoritative changes from the same transaction as the Home checkpoint.</summary>
 public sealed class KillRewards
 {
@@ -1572,9 +1691,104 @@ public sealed class KillRewards
     /// <summary>Only included if items were added.</summary>
     public BagData bag { get; set; }
 
-    /// <summary>New equipment definitions for feedback.</summary>
-    public List<int> items { get; set; } = new List<int>();
+    /// <summary>Granted quantities by inventory identity, excluding overflow.</summary>
+    public Dictionary<int, int> items { get; set; } = new Dictionary<int, int>();
+
+    /// <summary>Absolute resource totals after the transaction.</summary>
+    public List<TaskResource> lootBalances { get; set; } = new List<TaskResource>();
 
     /// <summary>Progress for heroes who earned experience.</summary>
     public List<HeroProgress> heroes { get; set; } = new List<HeroProgress>();
+}
+
+/// <summary>Bounded encounter history and foreground task measurements for a single save.</summary>
+public sealed class PlayerStatistics
+{
+    public long playedMs;
+    public long hungerDamage;
+    public long lastHungerMs;
+    public long deaths;
+    public long buildingsLost;
+    public long encounters;
+    public long wipes;
+    public long battleMs;
+    public long kills;
+    public long damage;
+    public long taken;
+    public long healing;
+    public int foreground;
+    public EncounterStatistics active;
+    public List<EncounterStatistics> recent = new();
+    public Dictionary<int, TaskStatistics> tasks = new();
+    public Dictionary<int, ResourceStatistics> resources = new();
+    public Dictionary<int, long> casts = new();
+
+    public PlayerStatistics Copy()
+    {
+        var copy = (PlayerStatistics)MemberwiseClone();
+        copy.active = active?.Copy();
+        copy.recent = new List<EncounterStatistics>(recent.Count);
+        foreach (var encounter in recent)
+            copy.recent.Add(encounter.Copy());
+
+        copy.tasks = new Dictionary<int, TaskStatistics>();
+        foreach (var pair in tasks)
+            copy.tasks.Add(pair.Key, pair.Value.Copy());
+
+        copy.resources = new Dictionary<int, ResourceStatistics>();
+        foreach (var pair in resources)
+            copy.resources.Add(pair.Key, pair.Value.Copy());
+
+        copy.casts = new Dictionary<int, long>(casts);
+
+        return copy;
+    }
+}
+
+/// <summary>One encounter from first contact to disengagement.</summary>
+public sealed class EncounterStatistics
+{
+    public long startMs;
+    public long lastHitMs;
+    public long damage;
+    public long taken;
+    public long healing;
+    public int hitsTaken;
+    public int allyHits;
+    public int kills;
+    public int deaths;
+    public int taunts;
+    public bool wipe;
+
+    public EncounterStatistics Copy() => (EncounterStatistics)MemberwiseClone();
+}
+
+/// <summary>Foreground time excludes time spent on other objectives and offline time.</summary>
+public sealed class TaskStatistics
+{
+    public int runs;
+    public int completed;
+    public int failed;
+    public int interruptions;
+    public int clicks;
+    public int runClicks;
+    public long firstClickMs = -1;
+    public long totalMs;
+    public long runMs;
+    public long travelMs;
+    public long battleMs;
+    public long progress;
+    public string state;
+
+    public TaskStatistics Copy() => (TaskStatistics)MemberwiseClone();
+}
+
+/// <summary>Changes between committed inventory observations.</summary>
+public sealed class ResourceStatistics
+{
+    public long balance;
+    public long received;
+    public long spent;
+
+    public ResourceStatistics Copy() => (ResourceStatistics)MemberwiseClone();
 }

@@ -155,7 +155,7 @@ public sealed partial class HomeDisplayWorld
             }
 
             var npc = pair.Value.transform.gameObject;
-            if (unlocked && npcArrivals.Any(arrival => arrival.IsWaitingFor(npc)))
+            if (unlocked && (!IsWorkplaceIntact(pair.Key) || npcArrivals.Any(arrival => arrival.IsWaitingFor(npc))))
                 unlocked = false;
 
             if (animate && unlocked && (pair.Key == healerId || pair.Key == cashier.ID) && !npc.activeSelf)
@@ -165,6 +165,33 @@ public sealed partial class HomeDisplayWorld
         }
 
         RefreshWindowLights();
+    }
+
+    /// <summary>Standalone NPCs have no destructible workplace.</summary>
+    private bool IsWorkplaceIntact(int id)
+    {
+        return !buildingRepairs.ContainsKey(Config.Excel.facilityConfig[id].BuildingId);
+    }
+
+    /// <summary>Apply destruction and completed repairs without changing the permanent unlock.</summary>
+    private void RefreshBuildingState(int buildingId)
+    {
+        RefreshWindowLights();
+        if (!repairSites.TryGetValue(buildingId, out var site) || !facilityNpcs.TryGetValue(site.ID, out var shape))
+            return;
+
+        var npc = shape.transform.gameObject;
+        if (!IsWorkplaceIntact(site.ID))
+        {
+            CancelArrival(npc);
+            npc.SetActive(false);
+        }
+        else
+        {
+            var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+            npc.SetActive(master.IsFacilityUnlocked(site.ID)
+                && (!facilityRepairs.TryGetValue(site.ID, out var repair) || repair.isComplete));
+        }
     }
 
     /// <summary>Resume NPC animation with the presentation clock.</summary>
@@ -269,6 +296,9 @@ public sealed partial class HomeDisplayWorld
             caption = null;
             action = "RepairFacility";
         }
+
+        if (action == "RepairFacility" && facilityId != 0 && !CanRepair(Config.Excel.facilityConfig[facilityId]))
+            facilityId = 0;
 
         if (payment != null && action == "ReceiveFreeHero")
             facilityId = 0;
@@ -752,7 +782,7 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Include the construction interval so the approach stays clear during the reveal.</summary>
     internal bool OccupiesPost(int id)
     {
-        return facilityNpcs.TryGetValue(id, out var npc) && npc.transform.parent.gameObject.activeInHierarchy
+        return IsWorkplaceIntact(id) && facilityNpcs.TryGetValue(id, out var npc) && npc.transform.parent.gameObject.activeInHierarchy
             && (npc.transform.gameObject.activeSelf || constructingFacility == id
                 || facilityRepairs.TryGetValue(id, out var repair) && repair.isComplete);
     }
@@ -801,6 +831,9 @@ public sealed partial class HomeDisplayWorld
                     }
 
                     RefreshWindowLights();
+                    if (!IsWorkplaceIntact(pair.Key))
+                        continue;
+
                     var npc = facilityNpcs[pair.Key].transform;
                     if (npc.parent.gameObject.activeInHierarchy)
                         PlayArrival(npc.gameObject);

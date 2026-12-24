@@ -20,6 +20,8 @@ public static class WorldEventUtility
         engine.Register("GetEnemyCount", ExpressionFunctionKind.Query, ExpressionValueKind.Number,
             arguments => new ExpressionValue(f64.FromInt(world.actor.enemies.Count(
                 actor => actor.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero))));
+        engine.Register("CanReceiveRaid", ExpressionFunctionKind.Query, ExpressionValueKind.Boolean,
+            arguments => new ExpressionValue(world.CanReceiveRaid()));
         engine.Register("SpawnGroup", ExpressionFunctionKind.Command, ExpressionValueKind.Boolean,
             arguments => new ExpressionValue(SpawnGroup(world, ReadId(arguments[0]))), ExpressionValueKind.Number);
 

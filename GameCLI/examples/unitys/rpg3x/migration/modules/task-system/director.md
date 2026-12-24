@@ -6,6 +6,14 @@
 
 点火伏击期间优先引导村长清场，村长也倒下时可直接求助。首次阵亡引导优先于守夜。加伦复活后触发的招募申请保留完整后续委托。高优先级任务结束后回到先前进度。普通任务仍然遵循章节和 TaskIDs 的顺序。
 
+## 前置修复和任务优先级
+
+在 propTask.Parameters 中填写整数 priority 可调整没有导演规则的章节任务优先级，默认 0。仍然只比较各章已经开放的任务，分数相同按章节顺序。如果任务有 propTaskDirector 行，沿用该行的 Interrupt 和 Priority。旅店补给 59012 使用 46，优先于夜间备木 63002 的 45，低于紧急点火的 100。
+
+当前任务需要的建筑战损时，任务栏临时引导补木材、回建筑门口和确认修复，重建完成后恢复原目标。优先使用 requiredFacilityId，其次使用本地活动或出征的 facilityId。采花按地面点位执行，远程求助不依赖建筑。火堆使用 Hearth 引导及 Board 缺料引导。商店采购 59010 与旅店补给 59012 共用此规则。
+
+只要有已解锁且尚未支付修复费的受损建筑或火堆，库存低于 BoardSupply.Target 时可以靠近拾取木板。木板用尽后按缺口补刷。不会把拾取计作砍树、补给或其他无关任务。初次建设仍由原有解锁任务负责。
+
 ## 配置
 
 编辑 config/propTaskDirector.xlsx 和 config/propTask.xlsx，使用 e2cs 导出。规则引用的目标必须已在 TaskChapter 中，且不得兼作无条件主线。重复任务用独立编号，避免重置剧情或重复发放剧情奖励。
@@ -209,10 +217,22 @@ patrolAfter 使用已领奖的任务 ID。留空或 0 表示入队即生效。59
 
 ### 多点采集
 
-在 propTask 的 GatherHerb 条件下使用 guide 为 Pickup、activity 为 true。pickupPoints 是校验过的可行走坐标数组，pickupCount 是同时出现的采集点数量。客户端和 LocalServer 使用存档创建时间与任务 ID 确定同一组不重复的点，重登时保持不变。旧单点配置可继续使用 pickupX、pickupZ。单次任务的多个点互为备选，采任意一株即结算一次并清理其余任务模型。
+在 propTask 的 GatherHerb 条件下使用 guide 为 Pickup、activity 为 true。pickupPoints 是校验过的可行走坐标数组，pickupCount 是同时出现的采集点数量。客户端和 LocalServer 使用存档创建时间与首项奖励的资源 ID 选出同一组不重复的点。旧单点配置可继续使用 pickupX、pickupZ。任务结算后只移除采到的那株，其余保留在场景中。再次接到同一资源的采集任务时，优先使用本次进入 Home 后剩下的植株。未接采集任务时不会重复发放任务奖励。
 
 - 62023 从旅店后方荒田边的 11 个点抽取 4 个。前往指向最近一株，也可以直接点选或靠近别的植株。采集半径 1.15，持续 2 秒，奖励 1 株宁神花，随后通过 59019 交给伊芙。
 - 复用时可调整 pickupCount 为 2，或更换 pickupPoints。候选点间距应大于两倍 pickupRadius，且须验证可从村内到达。任务文案和前置邮件应同步更新。
+
+### 资源交互按钮
+
+村长存活、脱战且空闲时，进入可操作资源的范围，在资源上方显示圆形按钮。离开、死亡、入战、开始工作或资源耗尽时隐藏。任务采集点沿用任务开放条件，点击一次只处理当前点位。地面木板和掉落树种在满足条件时靠近自动拾取，不显示按钮。砍伐沿用连续工作规则。水井和成熟田地也提供就近操作，原有点击水井和田地的入口仍可用。
+
+新增资源先复用现有采集配置。确需扩展操作时，在 HomeDisplayWorld 的 AddHarvestButton 注册图标与名称，使用 ShowHarvest 投影和校验本次点击，目标不可用时传入空点位。HomeWorld 的 canHarvest 统一处理角色状态，各资源独立判断距离、成熟度和解锁条件。不得把资源坐标写入任务导航缓存。
+
+### 野外食物与夜间引导
+
+在 propConst.xlsx 的 CONST_TOWN_PRODUCTS 中配置 forage。sites 是可行走的 XZ 坐标，顺序对应存档中的灌木编号，扩展时应追加坐标。radius 为采集半径，seconds 为采摘秒数，satiety 为即时饱食度收益，regrowMinutes 为每株独立的游戏分钟冷却。采摘保留灌木，不替换正餐效果。示例使用 2 秒、20 点、2880 分钟。
+
+夜间饱食度低于 hungry 时显示采摘捷径。玩家点击才开始导航，摇杆、战斗和切换任务可中断。白天可点选结果的灌木。夜间求生不占用任务槽，不改变当前任务的进度。
 
 ## 夜间值班与任务补位
 
@@ -311,15 +331,19 @@ TaskEntity.GetStatus 对未开放步骤返回 Locked，对可调度但未选中�
 {
   "nightSiege": {
     "raidGroupId": 14,
-    "intervalMinutes": 60,
-    "maxAlive": 12,
-    "raidHealthPercent": 200,
-    "raidAttackPercent": 500
+    "intervalMinutes": 180,
+    "maxAlive": 4,
+    "raidHealthPercent": 80,
+    "raidAttackPercent": 60,
+    "recoveryMinutes": 90,
+    "retreatOnDefeat": true
   }
 }
 ```
 
 - 夜间按世界时间配置从 nightStartHour 到次日 dayStartHour。未点火、燃料耗尽或火堆被毁均可触发。首次满足条件即派兵。后续波次按上一次成功派兵的游戏分钟计时。点火或天亮停止增援，存活怪物继续进攻。
-- propWorldSpawn 决定每波人数、角色池、阵营、出生点和目标。仅在整波可容纳时派兵，数量不足或出生点暂时不可用时下一个游戏分钟重试。maxAlive 只统计夜袭存活者。攻血百分比相对于各自模板，普通怪物及守卫任务不受倍率影响。
+- propWorldSpawn 决定每波人数、角色池、阵营、出生点和目标。仅在整波可容纳时派兵，数量不足或出生点暂时不可用时下一个游戏分钟重试。maxAlive 在派兵时统计全场存活怪物。旧档超额夜袭按角色 ID 升序保留至上限，保留剧情怪与普通怪。攻血百分比相对于各自模板，普通怪物及守卫任务不受倍率影响。
 - 嘲讽与仇恨优先，随后在存活的守城英雄和侦测范围内的村长之间选择最近的角色，没有目标后进攻建筑。治疗中的角色不作为远距离追击目标。最后一座可攻击建筑被毁后，夜袭幸存者撤场，不产生击杀收益，不清除普通波次。本夜抢修建筑不会立即再刷。
+- recoveryMinutes 是清掉最后一只夜袭怪后的最短休整时间。与派兵间隔取较晚时间。retreatOnDefeat 开启时，村长与在场英雄全部阵亡会让夜袭怪无奖励撤离，下一次增援至少等到次日黎明和休整期结束。剧情防守独立结算。
+- propWorldEvent 可使用 `GetEnemyCount() == 0 && CanReceiveRaid()`，要求场上无活怪、有存活守军且已过增援冷却。比如将 intervalMinutes 改为 240、recoveryMinutes 改为 120，即可配置每 4 游戏小时至多一波、清场后至少休息 2 游戏小时。
 - 存档第 38 版在 world_clock 保存 next_siege_minute，在 world_monsters 保存 night_raider。重登按原角色模板恢复强化和当前血量，不补发离线波次。

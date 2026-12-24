@@ -8,6 +8,25 @@ using Oathx.Entity;
 /// <summary>Route visits to the recipes learned at each facility.</summary>
 public sealed partial class HomeWorld
 {
+    /// <summary>Resolve a committed offer or recipe to its inventory resource.</summary>
+    internal void ShowPurchase(ProductionChanged receipt)
+    {
+        if (receipt.operation == TaskOperation.BuyProduct)
+        {
+            int id = receipt.productId;
+            var world = inputWorld;
+            battleThread.SendInput(() => world.StorePortion(id));
+            presentation.ShowPurchase(id);
+
+            return;
+        }
+
+        int resource = receipt.operation == TaskOperation.BuyIngredient
+            ? TownProducts.current.offers[receipt.productId].material.id
+            : Config.Excel.taskConfig[receipt.taskId].Rewards.First().Id;
+        presentation.ShowPurchase(resource);
+    }
+
     /// <summary>Facility currently serving the player.</summary>
     private int productionSite;
 
@@ -16,6 +35,12 @@ public sealed partial class HomeWorld
 
     /// <summary>Remaining time shown on the next delivery.</summary>
     private int productionSeconds;
+
+    /// <summary>Last committed satiety shown at the counter.</summary>
+    private int shownSatiety;
+
+    /// <summary>Sales can change stock without advancing the task revision.</summary>
+    private long shownGold;
 
     /// <summary>Visit the selected NPC at a completed simulation boundary.</summary>
     private void UpdateNpcVisit()
@@ -59,10 +84,32 @@ public sealed partial class HomeWorld
         productionSite = facilityId;
         productionRevision = -1;
         presentation.ShowRecipes(Config.Excel.facilityConfig[facilityId], Recipes(master, facilityId).ToArray(),
-            OrderRecipe, CloseProduction);
+            OrderRecipe, CloseProduction, TradeAtCounter);
         UpdateProduction();
 
         return true;
+    }
+
+    /// <summary>Send the selected product with the last synchronized position.</summary>
+    /// <param name="operation">Requested counter action.</param>
+    /// <param name="item">Ingredient or product identity.</param>
+    private void TradeAtCounter(TaskOperation operation, int item)
+    {
+        if (operation == TaskOperation.BuyIngredient && productionSite != TownProducts.current.shop)
+        {
+            InteractFacility(TownProducts.current.shop);
+
+            return;
+        }
+
+        XPluginUtility.FireEvent(new TaskInteractRequested
+        {
+            operation = operation,
+            itemId = item,
+            facilityId = productionSite,
+            xRaw = ToFixed(chiefGround.x).Raw,
+            zRaw = ToFixed(chiefGround.z).Raw
+        });
     }
 
     /// <summary>Submit a single purchase or production order.</summary>
@@ -115,6 +162,9 @@ public sealed partial class HomeWorld
         if (taskId == 0)
             return false;
 
+        if (taskId < 0)
+            return TownProducts.current.foods.Any(item => item.id == -taskId);
+
         var recipe = Config.Excel.taskConfig[taskId];
 
         return recipe.Condition == "ProduceItem" && recipe.Rewards[0].Id == mealOffer.materialId;
@@ -140,13 +190,27 @@ public sealed partial class HomeWorld
             return;
         }
 
-        int seconds = master.GetProductionSeconds(productionSite);
-        if (productionRevision == master.revision && productionSeconds == seconds)
+        presentation.UpdateProductionProgress();
+        int seconds = productionSite == TownProducts.current.inn || productionSite == TownProducts.current.clinic
+            ? 0 : master.GetProductionSeconds(productionSite);
+        int satiety = master.GetHero(master.mainHeroId).satiety;
+        long gold = master.GetResourceValue(TownProducts.current.gold);
+        if (productionRevision == master.revision && productionSeconds == seconds
+            && shownSatiety == satiety && shownGold == gold)
             return;
 
         productionRevision = master.revision;
+        shownGold = gold;
+        shownSatiety = satiety;
         productionSeconds = seconds;
         presentation.RefreshRecipes(master, master.GetProductionCount(productionSite), seconds);
+    }
+
+    /// <summary>Only close the counter that accepted the materials.</summary>
+    internal void FinishDelivery(int facilityId)
+    {
+        if (productionSite == facilityId)
+            CloseProduction();
     }
 
     /// <summary>Release visit controls without cancelling queued work.</summary>

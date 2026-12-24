@@ -8,14 +8,17 @@ using Object = UnityEngine.Object;
 /// <summary>Village pickups, their shared mail flight and the floating fuel control.</summary>
 public sealed partial class HomeDisplayWorld
 {
-    /// <summary>Manual tree interaction using the common circular widget.</summary>
-    private Button chopButton;
+    /// <summary>One reusable world button per gathering action.</summary>
+    private readonly Dictionary<string, Button> harvestButtons = new Dictionary<string, Button>();
+
+    /// <summary>Keep a click bound to the resource that was on screen.</summary>
+    private readonly Dictionary<Button, Vector3> harvestPoints = new Dictionary<Button, Vector3>();
+
+    private Button pressedHarvest;
+    private Vector3 pressedPoint;
 
     /// <summary>Original equipment icon from the task configuration.</summary>
     private Texture axeIcon;
-
-    /// <summary>One user request to start a three-swing cycle.</summary>
-    private bool chopPressed;
 
     /// <summary>Reusable timber pickup for confirmed harvests.</summary>
     private GameObject log;
@@ -45,20 +48,10 @@ public sealed partial class HomeDisplayWorld
         log.SetActive(true);
     }
 
-    /// <summary>Consume the interaction only when the player is still at the tree.</summary>
-    /// <param name="visible">Whether harvesting is allowed.</param>
-    /// <param name="point">Ground anchor.</param>
-    /// <returns>Whether the button was clicked.</returns>
-    internal bool ShowChop(bool visible, Vector3 point)
+    /// <summary>Discard unprocessed clicks when a task takes control.</summary>
+    internal void CancelHarvestClick()
     {
-        bool press = visible && chopPressed;
-        chopPressed = false;
-        if (visible && !press)
-            PositionFacilityButton(pickupHud, chopButton, npcCamera.WorldToScreenPoint(point), repairOffsetY + 135f);
-        else if (chopButton.gameObject.activeSelf)
-            chopButton.gameObject.SetActive(false);
-
-        return press;
+        pressedHarvest = null;
     }
 
     /// <summary>Reusable six-sample Ranch arc, attached to the existing Home canvas.</summary>
@@ -78,6 +71,9 @@ public sealed partial class HomeDisplayWorld
 
         /// <summary>Track the moving chief.</summary>
         private bool follow;
+
+        /// <summary>Counter purchases travel entirely in the HUD canvas.</summary>
+        private bool purchase;
 
         /// <summary>Purchase handoff endpoints and optional second leg on this pooled flight.</summary>
         private Transform recipient;
@@ -119,8 +115,15 @@ public sealed partial class HomeDisplayWorld
         /// <param name="end">World destination.</param>
         /// <param name="toChief">Track chief on arrival.</param>
         /// <param name="resource">Resource icon, or zero for an envelope.</param>
-        public void Launch(Vector3 start, Vector3 end, bool toChief, int resource)
+        /// <param name="toMenu">Use HUD coordinates and land on the hero icon.</param>
+        public void Launch(Vector3 start, Vector3 end, bool toChief, int resource, bool toMenu = false)
         {
+            purchase = toMenu;
+            if (purchase)
+                icon.transform.SetAsLastSibling();
+            else
+                icon.transform.SetAsFirstSibling();
+
             follow = toChief;
             elapsed = 0f;
             icon.name = resource == 0 ? "MailboxLetter" : "Delivery_" + resource;
@@ -143,7 +146,7 @@ public sealed partial class HomeDisplayWorld
                 end += Vector3.up * 1.15f;
 
             float height = Mathf.Lerp(1.2f, 0.3f, Mathf.Abs(start.y - end.y) / 2f);
-            var control = (start + end) * 0.5f + Vector3.up * (height * 2.5f);
+            var control = (start + end) * 0.5f + Vector3.up * (purchase ? 320f : height * 2.5f);
             for (int i = 0; i < path.Length; i++)
             {
                 float t = i / (float)(path.Length - 1);
@@ -175,39 +178,50 @@ public sealed partial class HomeDisplayWorld
             else if (recipient)
                 point += (recipient.position + Vector3.up - path[last]) * Mathf.SmoothStep(0f, 1f, t);
 
-            var screen = camera.WorldToScreenPoint(point);
-            var canvas = icon.canvas;
-            var uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
-            var parent = (RectTransform)icon.transform.parent;
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, screen, uiCamera, out var local);
             var rect = icon.rectTransform;
-            if (recipient)
+            if (purchase)
+                rect.localPosition = point;
+            else
             {
-                // Keep the two arcs clear of nameplates when the actors line up on screen.
-                float offset = rect.sizeDelta.x * 4f * t * (1f - t);
-                local.x += seller ? -offset : offset;
+                var screen = camera.WorldToScreenPoint(point);
+                var canvas = icon.canvas;
+                var uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+                var parent = (RectTransform)icon.transform.parent;
+                RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, screen, uiCamera, out var local);
+                rect.localPosition = local;
             }
 
-            rect.localPosition = local;
             rect.localRotation = Quaternion.Euler(0f, 0f, Mathf.Lerp(-18f, 14f, t));
             float scale = Mathf.SmoothStep(0.4f, 1f, t / 0.2f) * Mathf.SmoothStep(0f, 1f, (1f - t) / 0.24f);
             rect.localScale = Vector3.one * scale;
             if (t < 1f)
                 return;
 
-            if (seller && recipient && hud.Delivery(fee) != null)
+            if (purchase)
             {
-                Launch(point, seller.position + Vector3.up, false, fee);
-                recipient = seller;
-            }
-            else
-            {
-                recipient = null;
-                icon.gameObject.SetActive(false);
+                float bounce = Mathf.Clamp01((elapsed - flightTime) / 0.2f);
+                hud.heroMenuIcon.localScale = Vector3.one * (1f + 0.2f * Mathf.Sin(Mathf.PI * bounce));
+                if (bounce < 1f)
+                    return;
             }
 
+            if (seller && recipient && hud.Delivery(fee) != null)
+            {
+                // Start the coin at the handoff and retain the unused part of this frame.
+                float remainder = elapsed - flightTime;
+                recipient = seller;
+                seller = null;
+                Launch(point, recipient.position + Vector3.up, false, fee);
+                fee = 0;
+                Update(remainder, chief, camera);
+
+                return;
+            }
+
+            recipient = null;
             seller = null;
             fee = 0;
+            icon.gameObject.SetActive(false);
         }
 
         /// <summary>Remove the pooled graphic.</summary>
@@ -236,6 +250,36 @@ public sealed partial class HomeDisplayWorld
     /// <summary>One prop per candidate.</summary>
     private Transform[] planks;
 
+    /// <summary>Source of the live plants, retained after the objective changes.</summary>
+    internal int flowerTaskId { get; private set; }
+
+    /// <summary>Only visible flowers can offer a harvest.</summary>
+    internal Vector3? NearbyFlower(Vector3 chief)
+    {
+        if (flowerTaskId == 0)
+            return null;
+
+        float radius = TaskParameters.Definition(flowerTaskId).pickupRadius;
+        float nearest = radius * radius;
+        Vector3? result = null;
+        foreach (var flower in pickups)
+        {
+            if (!flower.activeSelf)
+                continue;
+
+            var point = flower.transform.position;
+            point.y = 0f;
+            float distance = (point - chief).sqrMagnitude;
+            if (distance <= nearest)
+            {
+                result = point;
+                nearest = distance;
+            }
+        }
+
+        return result;
+    }
+
     /// <summary>Nonblocking task pickup attached to the village.</summary>
     private readonly List<GameObject> pickups = new List<GameObject>();
 
@@ -257,6 +301,9 @@ public sealed partial class HomeDisplayWorld
         gathering?.Restore();
         gathering = null;
     }
+
+    /// <summary>Nonblocking berry patches use the village interaction layer.</summary>
+    internal HomeBerryPatch berries;
 
     /// <summary>Resource represented by the current scene instance.</summary>
     private int pickupResource;
@@ -325,6 +372,7 @@ public sealed partial class HomeDisplayWorld
         }
 
         var template = repairWidgetTemplate.transform.Find("RoundRepair").GetComponent<Button>();
+        berries = new HomeBerryPatch(root.transform, TownProducts.current.forage);
         fuelButton = Object.Instantiate(template, hud.transform, false);
         fuelButton.name = "CampfireFuel";
         fuelButton.transform.SetAsFirstSibling();
@@ -340,18 +388,12 @@ public sealed partial class HomeDisplayWorld
         fuelButton.onClick.AddListener(() => press());
         fuelButton.gameObject.SetActive(false);
 
-        chopButton = Object.Instantiate(template, hud.transform, false);
-        chopButton.name = "ChopWood";
-        chopButton.transform.SetAsFirstSibling();
-        ShowActionIcon(chopButton, "ProduceItem");
-        var tool = chopButton.transform.Find("ActivityIcon").GetComponent<RawImage>();
-        tool.texture = axeIcon;
-        tool.uvRect = new Rect(0f, 0f, 1f, 1f);
-        var label = ActionLabel(chopButton);
-        label.font = fuelLabel.font;
-        label.text = "砍伐";
-        chopButton.onClick.AddListener(() => chopPressed = true);
-        chopButton.gameObject.SetActive(false);
+        AddHarvestButton(template, "ChopWood", "砍伐", "ProduceItem", axeIcon);
+        AddHarvestButton(template, "Forage", "采" + TownProducts.current.forage.name, "UseFood",
+            Resources.Load<Texture2D>("HomeWeather/WildBerries"));
+        AddHarvestButton(template, "GatherHerb", "采集", "GatherHerb");
+        AddHarvestButton(template, "DrawWater", "打水", "DouseFire");
+        AddHarvestButton(template, "Harvest", "收割", "UseFood");
         log = Object.Instantiate(timber.prefab, group, false);
         log.name = "TimberDrop";
         log.transform.localScale *= 1.35f;
@@ -404,6 +446,9 @@ public sealed partial class HomeDisplayWorld
     internal bool TryPickResource(Ray ray, out Vector3 destination)
     {
         destination = Vector3.zero;
+        if (berries != null && berries.Pick(ray, out destination))
+            return true;
+
         foreach (var pickup in pickups)
         {
             if (!pickup.activeSelf)
@@ -482,23 +527,18 @@ public sealed partial class HomeDisplayWorld
             payment = flight;
     }
 
-    /// <summary>Reserve an independent arc for each customer.</summary>
-    private ItemFlight LaunchItem(Vector3 start, Vector3 end, bool follow, int resource)
+    /// <summary>Remove only the flower whose reward was committed.</summary>
+    /// <param name="point">Captured plant position at the start of gathering.</param>
+    internal void CollectFlower(Vector3 point)
     {
-        var flight = flights.Find(item => !item.active);
-        if (flight == null)
+        foreach (var flower in pickups)
         {
-            flight = new ItemFlight(pickupHud);
-            flights.Add(flight);
+            if ((flower.transform.position - point).sqrMagnitude < 0.01f)
+            {
+                flower.SetActive(false);
+                break;
+            }
         }
-
-        if (!follow && resource == Config.Excel.RESOURCE_WOOD && end == fireCenter)
-            fuelDelay = flightTime;
-
-        flight.Launch(start, end, follow, resource);
-        flight.Update(0f, end, npcCamera);
-
-        return flight;
     }
 
     /// <summary>Present the current pickup using the resource granted on collection.</summary>
@@ -506,10 +546,26 @@ public sealed partial class HomeDisplayWorld
     /// <param name="task">Configured activity, or null outside an interaction.</param>
     internal void ShowPickup(int taskId, TaskParameters task)
     {
-        int count = task?.pickupRadius > 0 ? task.pickupPoints.Length : 0;
+        if (task == null || task.pickupRadius <= 0)
+            return;
+
+        flowerTaskId = taskId;
+        int count = task.pickupPoints.Length;
         if (count > 0)
         {
             int resource = Config.Excel.taskConfig[taskId].Rewards[0].Id;
+            if (pickupResource == resource && pickups.Any(item => item.activeSelf))
+            {
+                var remaining = task.pickupPoints.Where(site => pickups.Any(item => item.activeSelf
+                    && (item.transform.position - new Vector3(site.x, 0f, site.z)).sqrMagnitude < 0.01f)).ToArray();
+                if (remaining.Length > 0)
+                {
+                    task.pickupPoints = remaining;
+
+                    return;
+                }
+            }
+
             if (pickupResource != resource)
             {
                 foreach (var pickup in pickups)
@@ -535,11 +591,93 @@ public sealed partial class HomeDisplayWorld
         }
     }
 
+    /// <summary>Share the same circular control and click handling across village resources.</summary>
+    private void AddHarvestButton(Button template, string action, string caption, string icon, Texture texture = null)
+    {
+        var button = Object.Instantiate(template, pickupHud.transform, false);
+        button.name = action;
+        button.transform.SetAsFirstSibling();
+        ShowActionIcon(button, icon);
+        if (texture)
+        {
+            var image = button.transform.Find("ActivityIcon").GetComponent<RawImage>();
+            image.texture = texture;
+            image.uvRect = new Rect(0f, 0f, 1f, 1f);
+        }
+
+        var title = ActionLabel(button);
+        title.font = fuelLabel.font;
+        title.rectTransform.sizeDelta = new Vector2(280f, 65f);
+        title.text = caption;
+        button.onClick.AddListener(() =>
+        {
+            pressedHarvest = button;
+            pressedPoint = harvestPoints[button];
+        });
+
+        button.gameObject.SetActive(false);
+        harvestButtons.Add(action, button);
+    }
+
+    /// <summary>Project a nearby resource and consume a click only while it remains eligible.</summary>
+    internal bool ShowHarvest(string action, Vector3? point, float offset = 0f, bool shortcut = false)
+    {
+        if (!harvestButtons.TryGetValue(action, out var button))
+            return false;
+
+        bool clicked = pressedHarvest == button;
+        if (clicked)
+            pressedHarvest = null;
+
+        if (!point.HasValue || clicked && pressedPoint == point.Value)
+        {
+            button.gameObject.SetActive(false);
+
+            return clicked && point.HasValue;
+        }
+
+        harvestPoints[button] = point.Value;
+        if (shortcut)
+        {
+            var rect = (RectTransform)button.transform;
+            rect.anchorMin = rect.anchorMax = new Vector2(0f, 1f);
+            rect.anchoredPosition = new Vector2(92f, -272f);
+            button.gameObject.SetActive(true);
+        }
+        else
+        {
+            var screen = npcCamera.WorldToScreenPoint(point.Value);
+            PositionFacilityButton(pickupHud, button, screen, repairOffsetY + offset);
+        }
+
+        return false;
+    }
+
+    /// <summary>Reserve an independent arc for each customer.</summary>
+    private ItemFlight LaunchItem(Vector3 start, Vector3 end, bool follow, int resource, bool toMenu = false)
+    {
+        var flight = flights.Find(item => !item.active);
+        if (flight == null)
+        {
+            flight = new ItemFlight(pickupHud);
+            flights.Add(flight);
+        }
+
+        if (!follow && resource == Config.Excel.RESOURCE_WOOD && end == fireCenter)
+            fuelDelay = flightTime;
+
+        flight.Launch(start, end, follow, resource, toMenu);
+        flight.Update(0f, end, npcCamera);
+
+        return flight;
+    }
+
     /// <summary>Project the action after camera motion.</summary>
     /// <param name="deltaTime">Presentation seconds.</param>
     /// <param name="chief">Current chief position.</param>
     private void UpdatePickups(float deltaTime, Vector3 chief)
     {
+        UpdateLoot(deltaTime, chief);
         if (saleTime > 0f)
         {
             saleTime -= deltaTime;
@@ -589,6 +727,7 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Release HUD clones when leaving Home.</summary>
     private void ReleasePickups()
     {
+        ReleaseLoot();
         EndWater();
         fireJet?.Dispose();
         fireJet = null;
@@ -599,9 +738,16 @@ public sealed partial class HomeDisplayWorld
 
         flights.Clear();
         pickups.Clear();
+        flowerTaskId = 0;
+        berries?.Dispose();
+        berries = null;
         payment = null;
-        if (chopButton)
-            Object.Destroy(chopButton.gameObject);
+        foreach (var button in harvestButtons.Values)
+            Object.Destroy(button.gameObject);
+
+        harvestButtons.Clear();
+        harvestPoints.Clear();
+        pressedHarvest = null;
 
         if (fuelButton)
             Object.Destroy(fuelButton.gameObject);

@@ -7,6 +7,9 @@ public sealed class WorldBuildingConfigure
     public int buildingId
     { get; set; }
 
+    /// <summary>Facility required before this site can enter combat, or zero for an existing building.</summary>
+    public int pendingFacilityId { get; set; }
+
     /// <summary>Configured campId.</summary>
     public int campId
     { get; set; }

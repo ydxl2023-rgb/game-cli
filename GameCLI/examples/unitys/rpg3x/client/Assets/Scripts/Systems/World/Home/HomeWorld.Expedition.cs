@@ -31,6 +31,7 @@ public sealed partial class HomeWorld
             weapon = GetWeaponCondition(),
             canBlock = weaponPreviews[weaponIndex].canBlock,
             detectionRadius = ToFixed(WorldEventConfiguration.GetAI(hero.configurationId).DetectionRadius),
+            guard = WorldEventConfiguration.GetGuard(hero.configurationId),
             time = setting.CreateCalendar(),
             spawnGroups = WorldEventConfiguration.BuildSpawnGroups(presentation.GetMonsterTemplate),
             chiefHeroId = master.mainHeroId,
@@ -172,7 +173,7 @@ public sealed partial class HomeWorld
     {
         level.Shutdown();
         level = null;
-        cameraController.floatingJoystick = true;
+        SyncChiefControls();
         joystick.Cancel();
         presentation.CloseFormation();
         departure = null;

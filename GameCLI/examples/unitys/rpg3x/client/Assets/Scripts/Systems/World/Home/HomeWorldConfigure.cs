@@ -28,6 +28,12 @@ public sealed class HomeWorldConfigure : WorldConfigure
     /// <summary>Percentage of maximum health restored to recruited heroes on revival.</summary>
     public int heroRevivePercent { get; set; }
 
+    /// <summary>Attack reduction after resurrection, in percent.</summary>
+    public int reviveWeaknessPercent { get; set; }
+
+    /// <summary>Maximum remaining equipment durability after revival, in percent.</summary>
+    public int reviveDurabilityPercent { get; set; }
+
     /// <summary>Chance of surgery per revived recruit, in percent.</summary>
     public int heroSurgeryPercent { get; set; }
 

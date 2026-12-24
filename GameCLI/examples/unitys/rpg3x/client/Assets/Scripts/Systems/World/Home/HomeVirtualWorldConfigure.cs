@@ -11,7 +11,14 @@ public sealed class HomeVirtualWorldConfigure : PartyVirtualWorldConfigure
     /// <summary>Noncombat travel multiplier relative to the chief's normal speed.</summary>
     public f64 travelScale { get; set; } = f64.One;
 
+    /// <summary>Validated nutrition settings shared by the active village.</summary>
+    public TownProducts products;
+
+    /// <summary>Detached counts of purchased food, indexed by recipe.</summary>
+    public Dictionary<int, long> portions;
+
     public CampfireRules fireRules;
+    public StatisticsPolicy statistics;
 
     /// <summary>Detached seasonal and story defense multipliers.</summary>
     public Dictionary<int, (int health, int attack, int size, int target, int casualty, int group)> defenses;
@@ -21,6 +28,8 @@ public sealed class HomeVirtualWorldConfigure : PartyVirtualWorldConfigure
 public class PartyVirtualWorldConfigure : WorldConfigure
 {
     public PriestPolicy priest;
+    public GuardPolicy guard;
+    public ThreatSwitchPolicy threatSwitch;
 
     /// <summary>Only explicitly listed spells can be interrupted before their first hit.</summary>
     public readonly Dictionary<int, (int school, int priority)> interrupts = new Dictionary<int, (int, int)>();
@@ -73,6 +82,9 @@ public class PartyVirtualWorldConfigure : WorldConfigure
 
     /// <summary>Percentage of maximum health restored to recruited heroes on revival.</summary>
     public int heroRevivePercent { get; set; }
+
+    /// <summary>Attack reduction after resurrection, in percent.</summary>
+    public int reviveWeaknessPercent { get; set; }
 
     /// <summary>Chance of surgery per revived recruit, in percent.</summary>
     public int heroSurgeryPercent { get; set; }
@@ -178,4 +190,34 @@ public class PartyVirtualWorldConfigure : WorldConfigure
     /// <summary>Detached rank templates for effects granting a skill during simulation.</summary>
     public Dictionary<(int id, int level), WorldSkillConfigure> ranks { get; }
         = new Dictionary<(int, int), WorldSkillConfigure>();
+}
+
+/// <summary>Threat required to displace a living target still in detection range.</summary>
+public sealed class ThreatSwitchPolicy
+{
+    public int meleePercent;
+    public int rangedPercent;
+}
+
+/// <summary>Detached rescue priorities, timing and threat bonuses from the chief's AI row.</summary>
+public sealed class GuardPolicy
+{
+    public int[] skills;
+    public int radius;
+    public int intervalMs;
+    public int warningPercent;
+    public int criticalHp;
+    public int criticalBonus;
+    public int woundedHp;
+    public int woundedBonus;
+    public int extraAttacker;
+    public int eliteBonus;
+    public int castingBonus;
+    public int sweepRadius;
+    public int sweepTargets;
+    public int shoutSeconds;
+    public int revengeThreat;
+    public int slamThreat;
+    public int clapThreat;
+    public int sweepThreat;
 }

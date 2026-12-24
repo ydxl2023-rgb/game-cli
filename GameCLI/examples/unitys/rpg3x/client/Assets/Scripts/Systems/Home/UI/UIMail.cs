@@ -36,6 +36,9 @@ public sealed class UIMail : MonoBehaviour
     [SerializeField]
     private Button confirm;
 
+    /// <summary>Shared parchment action with its original sliced background and label.</summary>
+    internal Button actionTemplate => confirm;
+
     /// <summary>Pending, working and completed pages.</summary>
     [SerializeField]
     private Button[] tabs;

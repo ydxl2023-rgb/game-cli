@@ -54,8 +54,18 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     /// <summary>One projected action per destroyed building, including restored checkpoints.</summary>
     private readonly Dictionary<int, Button> buildingRepairs = new Dictionary<int, Button>();
 
+    /// <summary>Interaction points indexed independently of the construction effect template.</summary>
+    private readonly Dictionary<int, Config.Facility> repairSites = Config.Excel.facilityConfig.Values
+        .Where(site => site.BuildingId != 0).ToDictionary(site => site.BuildingId);
+
+    /// <summary>Last completed simulation position, absent while the chief is dead.</summary>
+    private Vector2? repairOrigin;
+
     /// <summary>Independent construction effects for simultaneous village repairs.</summary>
     private readonly Dictionary<int, GameObject> constructionEffects = new Dictionary<int, GameObject>();
+
+    /// <summary>Unarmed hand-to-mouth animation shared by the party.</summary>
+    internal AnimationClip eatingMotion;
 
     /// <summary>Base motion sets for recruits who carry their equipment on their back.</summary>
     internal readonly Dictionary<int, AnimatorOverrideController> unarmedControllers
@@ -388,13 +398,13 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
             if (command.op == RenderOp.Death && Config.Excel.buildingConfig.ContainsKey(command.actorId))
             {
                 buildingRepairs.TryAdd(command.actorId, null);
-                RefreshWindowLights();
+                RefreshBuildingState(command.actorId);
             }
 
             if (command.op == RenderOp.Health && command.health > f64.Zero
                 && buildingRepairs.Remove(command.actorId, out var button))
             {
-                RefreshWindowLights();
+                RefreshBuildingState(command.actorId);
                 if (button)
                     UnityEngine.Object.Destroy(button.gameObject);
 
@@ -459,6 +469,36 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         ShowRepairCountdown(button, remaining, fraction);
     }
 
+    /// <summary>Refresh repair access even when a task pauses its prompt updates.</summary>
+    /// <param name="origin">Living chief's ground position.</param>
+    internal void UpdateRepairOrigin(Vector2? origin)
+    {
+        repairOrigin = origin;
+        if (displayedAction == "RepairFacility" && repairTarget != 0 && !CanRepair(Config.Excel.facilityConfig[repairTarget]))
+            repairWidget.SetActive(false);
+    }
+
+    /// <summary>Check the entrance shared with the task guide.</summary>
+    /// <param name="site">Facility being repaired.</param>
+    /// <returns>Whether the living chief is within interaction range.</returns>
+    internal bool CanRepair(Config.Facility site)
+    {
+        return repairOrigin.HasValue && (repairOrigin.Value - new Vector2(site.X, site.Z)).sqrMagnitude <= site.Radius * site.Radius;
+    }
+
+    /// <summary>Resolve the actual entrance or the campfire's own interaction circle.</summary>
+    /// <param name="id">Damaged building.</param>
+    /// <returns>Whether its repair button is in reach.</returns>
+    internal bool CanRepairBuilding(int id)
+    {
+        if (id != hearthRules.buildingId)
+            return repairSites.TryGetValue(id, out var site) && CanRepair(site);
+
+        var fire = new Vector2(hearthRules.x, hearthRules.z);
+
+        return repairOrigin.HasValue && (repairOrigin.Value - fire).sqrMagnitude <= hearthRules.radius * hearthRules.radius;
+    }
+
     /// <summary>Keep repair actions attached to their buildings while the camera moves.</summary>
     private void UpdateBuildingRepairs()
     {
@@ -468,10 +508,10 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         foreach (var building in buildings)
         {
             int id = building.buildingId;
-            if (springLocked && id == springBuildingId)
+            if (!buildingRepairs.TryGetValue(id, out var button))
                 continue;
 
-            if (!buildingRepairs.TryGetValue(id, out var button))
+            if (springLocked && id == springBuildingId)
                 continue;
 
             if (!button)
@@ -487,6 +527,13 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
                 button.onClick.AddListener(() => buildingRepairRequested(id));
 
                 buildingRepairs[id] = button;
+            }
+
+            if (!CanRepairBuilding(id))
+            {
+                button.gameObject.SetActive(false);
+
+                continue;
             }
 
             var anchor = new Vector3(building.position.X.Float, building.max.Y.Float + 1f, building.position.Z.Float);
@@ -531,6 +578,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     public void ReplaceAppearance(ActorShape shape)
     {
         ReplaceShape(actorId, shape);
+        shape.controlled = true;
         hitTimeline = shape.hitTimeline;
         skillPresentations = shape.skillPresentations;
         battlePresentation = shape.battlePresentation;
@@ -580,6 +628,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
 
             HomeWeaponPreview.CarryOnBack(shape);
             AddShape(actorId, shape);
+            shape.controlled = true;
             hitTimeline = shape.hitTimeline;
             battlePresentation = shape.battlePresentation;
             InstallBattlePresentation(shape.battlePresentation, shape.battleResources);
@@ -605,17 +654,22 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     /// <summary>Cancel any pending reveal before reassigning the model to another actor.</summary>
     protected override void ReleaseShape(ActorShape shape)
     {
+        CancelArrival(shape.transform.gameObject);
+        base.ReleaseShape(shape);
+    }
+
+    /// <summary>Prevent a delayed reveal after an actor leaves or its workplace falls.</summary>
+    private void CancelArrival(GameObject target)
+    {
         for (int index = npcArrivals.Count - 1; index >= 0; index--)
         {
             var arrival = npcArrivals[index];
-            if (arrival.IsWaitingFor(shape.transform.gameObject))
+            if (arrival.IsWaitingFor(target))
             {
                 EffectPool.GetSingleton().Release(arrival.gameObject);
                 npcArrivals.RemoveAt(index);
             }
         }
-
-        base.ReleaseShape(shape);
     }
 
     /// <summary>Create a view only after its logical spawn command has arrived.</summary>
@@ -726,6 +780,9 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
             yield return XRes.LoadAsync<AnimatorOverrideController>(path,
                 asset => unarmedControllers[id] = (AnimatorOverrideController)asset);
         }
+
+        eatingMotion = unarmedControllers.Values.Select(controller => controller["Drink"])
+            .FirstOrDefault(clip => clip && clip.length > 0.5f);
 
         var characters = recruits.Select(task => task.heroConfigId);
         foreach (int characterId in Config.Excel.worldSpawnConfig.Values

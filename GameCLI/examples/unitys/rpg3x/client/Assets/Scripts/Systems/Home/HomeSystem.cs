@@ -16,6 +16,19 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// </summary>
     private HomeWorld world;
 
+#if UNITY_EDITOR
+    /// <summary>Request a detached sample at the next safe frame boundary.</summary>
+    public PlayerStatistics StatisticsForEditor()
+    {
+        if (world == null)
+            return null;
+
+        world.statisticsRequested = true;
+
+        return world.editorStatistics ?? submitted?.statistics;
+    }
+#endif
+
     /// <summary>Show a suspension once per shift without masking subsequent objective updates.</summary>
     private int notifiedFacility;
 
@@ -112,7 +125,7 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <summary>Deliver the receipt to the active Home simulation.</summary>
     private bool OnMealServed(HomeMealServed receipt)
     {
-        return world != null && world.ShowMeal(receipt.heroId);
+        return world != null && world.ShowMeal(receipt.heroId, receipt.productId);
     }
 
     /// <summary>Supply a waiting patient after the sale is confirmed.</summary>
@@ -214,6 +227,13 @@ public sealed partial class HomeSystem : RuntimeSystem
 
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         widget.Invalidate(master);
+        if (result.operation == TaskOperation.GatherHerb)
+        {
+            world.ReceiveFlower(result.taskId);
+
+            return true;
+        }
+
         if (result.operation == TaskOperation.Repair)
         {
             world.Rebuild(result.buildingId);
@@ -225,14 +245,26 @@ public sealed partial class HomeSystem : RuntimeSystem
             || result.operation == TaskOperation.DrawWater || result.operation == TaskOperation.WaterPlot)
             return world.ShowFarmReceipt(result.operation, master);
 
+        if (result.operation == TaskOperation.BuyProduct || result.operation == TaskOperation.BuyIngredient
+            || result.operation == TaskOperation.Purchase)
+        {
+            world.ShowPurchase(result);
+
+            return widget.ShowSkillFeedback("购买成功");
+        }
+
         if (result.operation == TaskOperation.Collect)
         {
             world.RefreshDining(master);
 
-            return widget.ShowSkillFeedback("生产完成，已放入背包");
+            var facility = Config.Excel.facilityConfig[result.facilityId];
+            return widget.ShowSkillFeedback($"生产完成，已存入{CommonText.GetConfigured(facility.Name)}库存");
         }
 
-        return widget.ShowSkillFeedback(result.operation == TaskOperation.Purchase ? "购买成功" : "已加入生产队列");
+        if (result.operation == TaskOperation.MakeProduct || result.operation == TaskOperation.Produce)
+            world.FinishDelivery(result.facilityId);
+
+        return widget.ShowSkillFeedback("已加入生产队列");
     }
 
     /// <summary>Refresh the HUD after committed task progression.</summary>

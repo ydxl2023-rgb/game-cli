@@ -15,6 +15,11 @@ public sealed class TaskEntity : XEntity
     /// <summary>Resolved once when the server snapshot changes.</summary>
     private TaskData current;
 
+    /// <summary>Read the resolved objective without copying or selecting a task.</summary>
+    internal int snapshotRevision { get; private set; }
+    internal int foregroundId => current?.taskId ?? 0;
+    internal long foregroundProgress => current?.progress ?? 0;
+
     /// <summary>Chapter heads eligible for selection in this snapshot.</summary>
     private readonly HashSet<int> available = new HashSet<int>();
 
@@ -33,6 +38,7 @@ public sealed class TaskEntity : XEntity
 
         available.Clear();
         current = DirectorSystem.Current(tasks, out int facility, available);
+        snapshotRevision++;
         restingFacility = facility;
     }
 
@@ -108,6 +114,7 @@ public sealed class TaskEntity : XEntity
             progress = task.progress,
             claimed = task.claimed,
             failed = task.failed,
+            harvestedSlots = task.harvestedSlots,
             interrupted = task.interrupted,
             waitingForNpc = task.waitingForNpc
         };

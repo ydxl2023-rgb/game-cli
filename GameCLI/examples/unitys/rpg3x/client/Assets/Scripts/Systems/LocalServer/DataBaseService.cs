@@ -13,6 +13,9 @@ public sealed partial class DataBaseService : IDisposable
     /// </summary>
     private ISqlDatabase database;
 
+    /// <summary>Equipment condition cap for a newly revived guard.</summary>
+    private int reviveDurability;
+
     /// <summary>Stable seed shared with the client through login.</summary>
     private long profileCreated;
 
@@ -79,6 +82,10 @@ public sealed partial class DataBaseService : IDisposable
         hearth = CampfireRules.Load();
         var roles = TaskParameters.Bindings();
         clinicSupply = TaskParameters.Definition(roles["ClinicSupply"]);
+        reviveDurability = Newtonsoft.Json.JsonConvert.DeserializeObject<HomeWorldConfigure>(
+            Config.Excel.propConstById(Config.Excel.CONST_HOME_RUNTIME).Value).reviveDurabilityPercent;
+        products = TownProducts.Read();
+        ValidateDrops(products);
         mealSupply = TaskParameters.Definition(roles["HeroMeals"]);
         automaticRecipes = Config.Excel.taskConfig.Values.Where(task => task.Condition == "ProduceItem"
             && TaskParameters.Definition(task.ID).autoProduce).Select(task => task.ID).OrderBy(id => id).ToArray();
@@ -182,6 +189,8 @@ public sealed partial class DataBaseService : IDisposable
             CompleteSowing(session, CurrentTask(ReadTasks(session)));
             CollectProduction(session, 0);
 
+            RepackBag(session);
+
             return new LocalAccountData {
                 pid = 1,
                 tmcreate = created,
@@ -205,7 +214,9 @@ public sealed partial class DataBaseService : IDisposable
             var balance = SettleLumber(session, checkpoint);
             var rewards = SettleKills(session, checkpoint);
             var clinic = SellMedicine(session, checkpoint);
-            var food = ServeMeals(session, checkpoint, out var diners);
+            var receipt = new SaveWorldResponse();
+            SettlePortions(session, checkpoint, receipt.stock);
+            var food = ServeMeals(session, checkpoint, receipt, out var diners);
             bool served = food != null && RecordMeal(session, diners);
             TaskResource mealIncome = null;
             if (food != null)
@@ -222,6 +233,19 @@ public sealed partial class DataBaseService : IDisposable
             if (served && schedule == null)
                 schedule = ReadTasks(session);
 
+            foreach (var patient in checkpoint.recoveries)
+            {
+                var items = session.Query("SELECT guid FROM hero_items WHERE hero_id=? AND durability>?"
+                    + " AND NOT EXISTS(SELECT 1 FROM world_recovery WHERE world_id=? AND hero_id=?)",
+                    patient.heroId, reviveDurability, checkpoint.worldId, patient.heroId);
+                foreach (var item in items)
+                {
+                    var guid = item.GetString("guid");
+                    session.Execute("UPDATE hero_items SET durability=? WHERE guid=?", reviveDurability, guid);
+                    receipt.durability[guid] = reviveDurability;
+                }
+            }
+
             session.Execute("DELETE FROM world_recovery WHERE world_id=?", checkpoint.worldId);
             foreach (var care in checkpoint.recoveries)
             {
@@ -236,10 +260,14 @@ public sealed partial class DataBaseService : IDisposable
             session.Execute("DELETE FROM world_events WHERE world_id=?", checkpoint.worldId);
             session.Execute("DELETE FROM world_monsters WHERE world_id=?", checkpoint.worldId);
             session.Execute("INSERT OR REPLACE INTO world_clock"
-                + "(world_id,elapsed_raw,spawn_random_state,damage_random_state,lumber_work_raw,kill_count,defense_task,next_siege_minute)"
-                + " VALUES(?,?,?,?,?,?,?,?)",
+                + "(world_id,elapsed_raw,spawn_random_state,damage_random_state,lumber_work_raw,kill_count,"
+                + "defense_task,next_siege_minute,nutrition,harvest_minutes,ground_loot)"
+                + " VALUES(?,?,?,?,?,?,?,?,?,?,?)",
                 checkpoint.worldId, checkpoint.elapsedRaw, (long)checkpoint.spawnRandomState,
-                (long)checkpoint.damageRandomState, checkpoint.lumberWorkRaw, checkpoint.killCount, checkpoint.defenseTaskId, checkpoint.nextSiegeMinute);
+                (long)checkpoint.damageRandomState, checkpoint.lumberWorkRaw, checkpoint.killCount, checkpoint.defenseTaskId, checkpoint.nextSiegeMinute,
+                Newtonsoft.Json.JsonConvert.SerializeObject(checkpoint.nutrition),
+                Newtonsoft.Json.JsonConvert.SerializeObject(checkpoint.harvestMinutes),
+                Newtonsoft.Json.JsonConvert.SerializeObject(checkpoint.groundLoot));
             foreach (var value in checkpoint.events)
                 session.Execute("INSERT INTO world_events VALUES(?,?,?,?)", checkpoint.worldId,
                     value.eventId, value.lastMinute, value.completed);
@@ -255,11 +283,22 @@ public sealed partial class DataBaseService : IDisposable
                     value.actorId, value.characterId, value.campId, value.xRaw, value.yRaw, value.zRaw, value.hpRaw,
                     value.hasEnteredVillage, value.defenseMember, value.targetBuildingId, value.nightRaider);
 
+            if (checkpoint.statistics != null)
+            {
+                session.Execute("INSERT INTO player_statistics VALUES(?,?,?) ON CONFLICT(world_id)"
+                    + " DO UPDATE SET elapsed_raw=excluded.elapsed_raw,summary=excluded.summary"
+                    + " WHERE excluded.elapsed_raw>=player_statistics.elapsed_raw", checkpoint.worldId, checkpoint.elapsedRaw,
+                    Newtonsoft.Json.JsonConvert.SerializeObject(checkpoint.statistics));
+            }
+
             return new SaveWorldResponse
             {
                 worldId = checkpoint.worldId,
                 checkpoint = checkpoint,
                 clinic = clinic,
+                durability = receipt.durability,
+                servings = receipt.servings,
+                stock = receipt.stock,
                 food = food,
                 mealIncome = mealIncome,
                 diners = diners,
@@ -289,17 +328,16 @@ public sealed partial class DataBaseService : IDisposable
                 continue;
             }
 
-            if (session.Execute("UPDATE master_resources SET number=number-1 WHERE prop_id=? AND number>0", offer.materialId) == 0)
+            var dose = products.medicines.OrderByDescending(item => item.hp)
+                .FirstOrDefault(item => ProductBalance(session, item.id) > 0);
+            if (dose == null)
                 break;
 
             patient.ticks++;
             result ??= new ClinicSale();
             result.patients.Add(patient.heroId);
-            result.medicine = new TaskResource
-            {
-                id = offer.materialId,
-                number = (long)session.Scalar("SELECT number FROM master_resources WHERE prop_id=?", offer.materialId)
-            };
+            result.servings[patient.heroId] = dose.id;
+            result.medicine = ServeProduct(session, dose, result.stock);
             result.income = new TaskResource
             {
                 id = offer.currencyId,
@@ -500,6 +538,10 @@ public sealed partial class DataBaseService : IDisposable
             || request.operation == TaskOperation.DrawWater || request.operation == TaskOperation.WaterPlot)
             return TendPlot(request);
 
+        if (request.operation == TaskOperation.BuyIngredient || request.operation == TaskOperation.MakeProduct
+            || request.operation == TaskOperation.BuyProduct)
+            return TradeProduct(request);
+
         if (request.operation == TaskOperation.Collect)
         {
             if (request.facilityId <= 0)
@@ -542,7 +584,8 @@ public sealed partial class DataBaseService : IDisposable
                     < Oathx.Battle.Maths.f64.FromFloat(effect.duration))
                 return null;
         }
-        if (!repeat && (parameters.activity || config.Condition == "TreatGuest")
+        if ((!repeat || request.operation == TaskOperation.GatherHerb)
+            && (parameters.activity || config.Condition == "TreatGuest")
             && request.durationRaw < Oathx.Battle.Maths.f64.FromInt(parameters.clearSeconds + parameters.duration).Raw)
             return null;
 
@@ -586,11 +629,13 @@ public sealed partial class DataBaseService : IDisposable
         }
 
         bool herb = config.Condition == "GatherHerb";
+        int flowerSlot = -1;
         if (herb)
         {
             parameters.PreparePickups(profileCreated, request.taskId);
             var point = parameters.NearestPickup(Oathx.Battle.Maths.f64.FromRaw(request.xRaw).Float,
                 Oathx.Battle.Maths.f64.FromRaw(request.zRaw).Float);
+            flowerSlot = System.Array.IndexOf(parameters.pickupPoints, point);
             targetX = point.x;
             targetZ = point.z;
         }
@@ -613,6 +658,27 @@ public sealed partial class DataBaseService : IDisposable
             var task = tasks.FirstOrDefault(value => value.taskId == request.taskId);
             if (task == null)
                 return null;
+
+            int required = DirectorSystem.RequiredBuilding(parameters, hearth);
+            if (required != 0 && (long)session.Scalar(
+                "SELECT COUNT(*) FROM world_buildings WHERE building_id=? AND hp_raw<=0", required) != 0)
+                return null;
+
+            if (request.operation == TaskOperation.GatherHerb)
+            {
+                if (!herb || (!task.claimed && CurrentTask(tasks) == request.taskId)
+                    || request.revision != (long)session.Scalar("SELECT revision FROM master_player WHERE pid=1"))
+                    return null;
+
+                var flower = config.Rewards[0];
+                if (session.Execute("INSERT OR IGNORE INTO harvested_flowers VALUES(?,?)", flower.Id, flowerSlot) == 0)
+                    return null;
+
+                AddResource(session, flower.Id, flower.Num);
+                session.Execute("UPDATE master_player SET revision=revision+1 WHERE pid=1");
+
+                return ReadOrderResponse(session, request);
+            }
 
             if (repeat)
             {
@@ -694,6 +760,17 @@ public sealed partial class DataBaseService : IDisposable
                 session.Execute("UPDATE master_player SET revision=revision+1 WHERE pid=1");
 
                 return ReadOrderResponse(session, request);
+            }
+
+            if (herb)
+            {
+                int resource = config.Rewards[0].Id;
+                if ((long)session.Scalar("SELECT COUNT(*) FROM harvested_flowers WHERE resource=?", resource)
+                    >= parameters.pickupPoints.Length)
+                    session.Execute("DELETE FROM harvested_flowers WHERE resource=?", resource);
+
+                if (session.Execute("INSERT OR IGNORE INTO harvested_flowers VALUES(?,?)", resource, flowerSlot) == 0)
+                    return null;
             }
 
             session.Execute("UPDATE master_tasks SET progress=? WHERE task_id=?", config.Target, request.taskId);
@@ -958,9 +1035,8 @@ public sealed partial class DataBaseService : IDisposable
                 || request.revision != (long)session.Scalar("SELECT revision FROM master_player WHERE pid=1"))
                 return null;
 
-            var spring = Config.Excel.facilityConfig.Values.FirstOrDefault(value =>
-                value.BuildingId == request.buildingId && value.Function == "LifeSpring");
-            if (spring != null && !ReadFacilities(session).Contains(spring.ID))
+            var site = Config.Excel.facilityConfig.Values.FirstOrDefault(value => value.BuildingId == request.buildingId);
+            if (site != null && !ReadFacilities(session).Contains(site.ID))
                 return null;
 
             if (session.Execute("UPDATE world_buildings SET repairing=1 WHERE world_id=? AND building_id=?"
@@ -1067,13 +1143,20 @@ public sealed partial class DataBaseService : IDisposable
 
         var row = rows[0];
 
+        var statistics = session.Query("SELECT summary FROM player_statistics WHERE world_id=?", Int(row, "world_id"));
         var result = new HomeWorldCheckpoint
         {
+            statistics = statistics.Count == 0 ? null
+                : Newtonsoft.Json.JsonConvert.DeserializeObject<PlayerStatistics>(statistics[0].GetString("summary")),
             worldId = Int(row, "world_id"),
             elapsedRaw = row.GetInt64("elapsed_raw"),
             lumberWorkRaw = row.GetInt64("lumber_work_raw"),
             killCount = row.GetInt64("kill_count"),
+            groundLoot = ReadLoot(row.GetString("ground_loot")),
             defenseTaskId = Int(row, "defense_task"),
+            harvestMinutes = Newtonsoft.Json.JsonConvert.DeserializeObject<long[]>(row.GetString("harvest_minutes")),
+            nutrition = Newtonsoft.Json.JsonConvert.DeserializeObject<System.Collections.Generic.Dictionary<int, HeroNutrition>>(
+                row.GetString("nutrition")),
             nextSiegeMinute = row.GetInt64("next_siege_minute"),
             damageRandomState = checked((uint)row.GetInt64("damage_random_state")),
             spawnRandomState = checked((uint)row.GetInt64("spawn_random_state"))
@@ -1187,6 +1270,21 @@ public sealed partial class DataBaseService : IDisposable
         return tasks;
     }
 
+    /// <summary>Include patch state only when sending the village task list to the client.</summary>
+    private System.Collections.Generic.List<TaskData> ReadPlayerTasks(ISqlSession session)
+    {
+        var tasks = ReadTasks(session);
+        var current = DirectorSystem.Current(tasks.ToDictionary(value => value.taskId));
+        if (current != null && Config.Excel.taskConfig[current.taskId].Condition == "GatherHerb")
+        {
+            int resource = Config.Excel.taskConfig[current.taskId].Rewards[0].Id;
+            current.harvestedSlots = session.Query("SELECT slot FROM harvested_flowers WHERE resource=?", resource)
+                .Select(row => Int(row, "slot")).ToArray();
+        }
+
+        return tasks;
+    }
+
     /// <summary>Resolve the first unclaimed configured task.</summary>
     /// <param name="tasks">Current progress records.</param>
     /// <returns>Task identity, or zero after all configured chapters finish.</returns>
@@ -1216,10 +1314,17 @@ public sealed partial class DataBaseService : IDisposable
             {
                 long added = session.Execute("INSERT OR IGNORE INTO master_facilities VALUES(?)", id);
                 var facility = Config.Excel.facilityConfig[id];
-                if (added == 0 || facility.Function != "LifeSpring")
+                if (added == 0 || !Config.Excel.buildingConfig.TryGetValue(facility.BuildingId, out var building))
                     continue;
 
-                var building = Config.Excel.buildingConfig[facility.BuildingId];
+                if (facility.Function != "LifeSpring")
+                {
+                    session.Execute("UPDATE world_buildings SET hp_raw=?,repairing=0 WHERE world_id=? AND building_id=?",
+                        Oathx.Battle.Maths.f64.FromFloat(building.MaxHp).Raw, building.WorldId, building.ID);
+
+                    continue;
+                }
+
                 session.Execute("INSERT INTO world_buildings(world_id,building_id,hp_raw,repairing) VALUES(?,?,0,1)"
                     + " ON CONFLICT(world_id,building_id) DO UPDATE SET hp_raw=0,repairing=1",
                     building.WorldId, building.ID);
@@ -1247,7 +1352,7 @@ public sealed partial class DataBaseService : IDisposable
             revision = (long)session.Scalar("SELECT revision FROM master_player WHERE pid=1"),
             production = ReadProduction(session),
             unlockedFacilities = ReadFacilities(session),
-            tasks = ReadTasks(session)
+            tasks = ReadPlayerTasks(session)
         };
 
         if (recruitTaskId > 0)
@@ -1287,7 +1392,7 @@ public sealed partial class DataBaseService : IDisposable
             const int mealSchemaVersion = 32;
             const int professionSchemaVersion = 33;
             const int taskRunSchemaVersion = 34;
-            const int schemaVersion = 38;
+            const int schemaVersion = 44;
 
             if (database.schemaVersion > schemaVersion)
                 throw new InvalidOperationException($"Local save version {database.schemaVersion} exceeds supported version {schemaVersion}.");
@@ -1389,10 +1494,40 @@ public sealed partial class DataBaseService : IDisposable
             database.Migrate(35, session => UpgradeTree(session, Config.Excel.CHAR_WARRIOR, "hero_ranks_v34"));
             database.Migrate(36, session => UpgradeTree(session, Config.Excel.CHAR_ROBBERS, "hero_ranks_v35"));
             database.Migrate(37, session => UpgradeTree(session, Config.Excel.CHAR_PASTOR, "hero_ranks_v36"));
-            database.Migrate(schemaVersion, session =>
+            database.Migrate(38, session =>
             {
                 session.Execute("ALTER TABLE world_clock ADD COLUMN next_siege_minute INTEGER NOT NULL DEFAULT 0");
                 session.Execute("ALTER TABLE world_monsters ADD COLUMN night_raider INTEGER NOT NULL DEFAULT 0");
+            });
+            database.Migrate(39, session =>
+            {
+                session.Execute("ALTER TABLE world_clock ADD COLUMN nutrition TEXT NOT NULL DEFAULT '{}'");
+            });
+
+            database.Migrate(40, session =>
+            {
+                session.Execute("ALTER TABLE hero_items ADD COLUMN durability INTEGER NOT NULL DEFAULT 100");
+                session.Execute("UPDATE hero_items SET durability=? WHERE hero_id IN"
+                    + " (SELECT hero_id FROM world_recovery)", reviveDurability);
+            });
+
+            database.Migrate(41, session =>
+            {
+                session.Execute("ALTER TABLE world_clock ADD COLUMN harvest_minutes TEXT NOT NULL DEFAULT '[]'");
+            });
+
+            database.Migrate(42, session =>
+            {
+                session.Execute("ALTER TABLE world_clock ADD COLUMN ground_loot TEXT NOT NULL DEFAULT '[]'");
+            });
+
+            database.Migrate(43, session =>
+            {
+                session.Execute("CREATE TABLE harvested_flowers(resource INTEGER,slot INTEGER,PRIMARY KEY(resource,slot))");
+            });
+            database.Migrate(schemaVersion, session =>
+            {
+                session.Execute("CREATE TABLE player_statistics(world_id INTEGER PRIMARY KEY, elapsed_raw INTEGER NOT NULL, summary TEXT NOT NULL)");
             });
         }
         catch
@@ -1607,9 +1742,13 @@ public sealed partial class DataBaseService : IDisposable
     /// <summary>Store a typed instance in a hero slot or in the shared inventory.</summary>
     private static void InsertItem(ISqlSession session, ItemData item, int? heroId, int part)
     {
-        session.Execute("INSERT INTO hero_items VALUES(?,?,?,?,?,?,?,?,?,?)", item.guid, heroId, part,
+        session.Execute("INSERT INTO hero_items(guid,hero_id,part,config,number,level,quality,"
+            + "apparel,reward_id,reward_number) VALUES(?,?,?,?,?,?,?,?,?,?)", item.guid, heroId, part,
             item.propId, item.number, item.level, item.quality, item.apparel,
             item.resolvePrice?.resourceId, item.resolvePrice?.number);
+        if (item.durability < 100)
+            session.Execute("UPDATE hero_items SET durability=? WHERE guid=?", item.durability, item.guid);
+
         var groups = new[] { item.coreAttrs, item.mainAttrs, item.viceAttrs, item.backAttrs };
         for (var group = 0; group < groups.Length; group++)
         {
@@ -1650,7 +1789,7 @@ public sealed partial class DataBaseService : IDisposable
             crops = ReadCrops(session),
             production = ReadProduction(session),
             unlockedFacilities = ReadFacilities(session),
-            tasks = ReadTasks(session),
+            tasks = ReadPlayerTasks(session),
             bag = ReadBag(session),
             homeWorld = ReadWorld(session),
             pid = Int(row, "pid"),
@@ -1725,6 +1864,8 @@ public sealed partial class DataBaseService : IDisposable
         var identity = row.GetString("guid");
 
         var item = new ItemData {
+            // Recruitment migration reads the ten original columns before schema 40.
+            durability = row.count == 10 ? 100 : Int(row, "durability"),
             guid = identity,
             propId = Int(row, "config"),
             number = Int(row, "number"),

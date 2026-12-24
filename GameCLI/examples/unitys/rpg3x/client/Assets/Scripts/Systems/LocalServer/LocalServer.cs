@@ -463,6 +463,7 @@ public sealed partial class LocalServer : IDisposable
             {
                 guid = Guid.NewGuid().ToString("N"),
                 propId = config.ID,
+                level = config.PartType == 0 ? config.Level : 0,
                 quality = config.Quality
             };
 

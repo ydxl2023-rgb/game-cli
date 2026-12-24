@@ -41,6 +41,9 @@ namespace Oathx.Battle
         /// </summary>
         private bool pending;
 
+        /// <summary>A new destination takes priority over a route suspended by a hit.</summary>
+        public bool hasPendingDestination => pending;
+
         /// <summary>
         /// Persistent direct movement direction, independent of destination search.
         /// </summary>

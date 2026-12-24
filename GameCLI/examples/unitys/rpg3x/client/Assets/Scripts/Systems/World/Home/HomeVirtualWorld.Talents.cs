@@ -97,18 +97,21 @@ public abstract partial class PartyVirtualWorld
                 return;
             }
 
-            ClearTalents(owner.actorId);
+            ClearTalents(owner.actorId, true);
         }
 
         if (state.ranks.Count > 0)
             training[owner.actorId] = state;
     }
 
-    private void ClearTalents(int source)
+    /// <summary>Release effects when replacing talents or removing their owner.</summary>
+    /// <param name="source">Caster actor identity.</param>
+    /// <param name="keepPermanent">Preserve ongoing recovery during a talent reset.</param>
+    private void ClearTalents(int source, bool keepPermanent = false)
     {
         for (int i = talentBuffs.Count - 1; i >= 0; i--)
         {
-            if (talentBuffs[i].casterActorId == source)
+            if (talentBuffs[i].casterActorId == source && (!keepPermanent || !talentBuffs[i].isPermanent))
                 EndTalent(talentBuffs[i]);
         }
 
@@ -209,6 +212,7 @@ public abstract partial class PartyVirtualWorld
         }
 
         value.amount = amount;
+        value.isPermanent = id == revivalWeakness || id == hungerAura || id == energyAura;
         value.remainingDuration = f64.FromInt(seconds);
 
         if (IsSlow(id) && training.TryGetValue(target.actorId, out var victim))
@@ -229,9 +233,15 @@ public abstract partial class PartyVirtualWorld
             return;
 
         var buff = Give(source, target, id, seconds);
+        ApplyModifier(target, buff, property, value, ratio);
+    }
+
+    /// <summary>Attach several properties to a single removable buff instance.</summary>
+    private void ApplyModifier(IActor target, TalentBuff buff, UnitProperty property, int value, bool ratio)
+    {
         target.AddPropertyModifier(new EffectModifier
         {
-            modifierId = buff.instanceId,
+            modifierId = buff.buffId == energyAura ? ++talentSerial : buff.instanceId,
             sourceInstanceId = buff.instanceId,
             propertyId = (int)property,
             operation = ratio ? PropertyModifierOperation.Multiply : PropertyModifierOperation.Add,
@@ -273,7 +283,7 @@ public abstract partial class PartyVirtualWorld
         Give(caster, unit, id, seconds, amount);
     }
 
-    private void Pulse(IActor caster, IActor unit, f64 change)
+    private void Pulse(IActor caster, IActor unit, f64 change, bool starvation = false)
     {
         var hp = Stat(unit, UnitProperty.Hp);
         if (hp <= f64.Zero || change == f64.Zero)
@@ -293,7 +303,7 @@ public abstract partial class PartyVirtualWorld
 
         var next = f64.Clamp(hp + change, f64.Zero, max);
         unit.SetPropertyBaseValue((int)UnitProperty.Hp, next);
-        PublishImpact(caster, unit, next - hp);
+        PublishImpact(caster, unit, next - hp, starvation: starvation);
         EmitCommand(RenderCommand.CreateHealth(unit.actorId, next, max));
         if (next == f64.Zero)
         {
@@ -659,9 +669,6 @@ public abstract partial class PartyVirtualWorld
             || effects.HasStatus(actor, stunStatus | silenceStatus) || castingItem != 0 || !actor.attackWindowOpen)
             return;
 
-        if (state[25001] > 0)
-            ChallengeAttacker();
-
         if (!InCombat(actor))
             return;
 
@@ -727,15 +734,15 @@ public abstract partial class PartyVirtualWorld
         if (Aura(actor, 25009) is TalentBuff revenge && SpendGuard(state, 25009, 5, 1))
         {
             EndTalent(revenge);
-            GuardHit(target, Percent(actor, 100), 190 + 10 * state[25009]);
+            GuardHit(target, Percent(actor, 100), guardPolicy.revengeThreat + 10 * state[25009]);
         }
         else if (SpendGuard(state, 25020, 20, 6))
         {
-            GuardHit(target, Percent(actor, 180) + Stat(actor, UnitProperty.BlockRate), 250);
+            GuardHit(target, Percent(actor, 180) + Stat(actor, UnitProperty.BlockRate), guardPolicy.slamThreat);
         }
         else if (actor.GetPropertyValue((int)BattlePower.Rage) >= f64.FromInt(45) && state[25019] > 0)
         {
-            var other = Nearby(actor.enemies, position, f64.FromInt(3)).FirstOrDefault(unit =>
+            var other = GuardTargets(guardPolicy.sweepRadius).FirstOrDefault(unit =>
                 unit != target && monsters.ContainsKey(unit.actorId) && !effects.HasStatus(unit, stunStatus));
             if (other != null && SpendGuard(state, 25019, 20, 1))
                 GuardHit(other, Percent(actor, 100), 80 + 20 * state[25019]);
@@ -743,11 +750,10 @@ public abstract partial class PartyVirtualWorld
         else if (state[25016] > 0 && Nearby(actor.enemies, position, f64.FromInt(4)).Skip(1).Any()
             && SpendGuard(state, 25016, 22 - 2 * state[25016], 8))
         {
-            foreach (var enemy in Nearby(actor.enemies, position, f64.FromInt(4))
-                .Where(unit => monsters.ContainsKey(unit.actorId)).Take(4).ToArray())
+            foreach (var enemy in GuardTargets(4).Take(4).ToArray())
             {
                 Modify(actor, enemy, 25016, 8, UnitProperty.AttackSpeed, -10, true);
-                GuardHit(enemy, Percent(actor, 65), 100);
+                GuardHit(enemy, Percent(actor, 65), guardPolicy.clapThreat);
             }
         }
         else if (SpendGuard(state, 25005, 16 - state[25005], 5))
@@ -807,6 +813,9 @@ public abstract partial class PartyVirtualWorld
 
                 continue;
             }
+
+            if (buff.isPermanent)
+                continue;
 
             buff.remainingDuration -= step;
             buff.pulse -= step;

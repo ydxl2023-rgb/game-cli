@@ -16,6 +16,9 @@ public sealed partial class HomeWorld
     /// <summary>Highest acknowledged invasion kill awaiting the next simulation boundary.</summary>
     private long confirmedKills;
 
+    /// <summary>Restore after HUD installation and only sample navigation between worker batches.</summary>
+    private List<HomeLoot> pendingLoot;
+
     /// <summary>Skills installed by talents on each deployed defender.</summary>
     private readonly Dictionary<int, HashSet<int>> defenderGrants = new Dictionary<int, HashSet<int>>();
 
@@ -33,6 +36,17 @@ public sealed partial class HomeWorld
     public bool QueueProgress(HomeKillsSettled receipt)
     {
         confirmedKills = Math.Max(confirmedKills, receipt.count);
+        pendingLoot = XEntityManager.GetSingleton().QueryEntity<MasterEntity>().homeWorld.groundLoot;
+        foreach (var pair in receipt.rewards.items)
+        {
+            var product = TownProducts.current.BagProduct(pair.Key);
+            if (product != null)
+            {
+                var world = inputWorld;
+                battleThread.SendInput(() => world.StorePortion(product.id, pair.Value));
+            }
+        }
+
         foreach (var item in receipt.rewards.heroes)
             pendingProgress.Add(item.heroId);
 
@@ -42,6 +56,12 @@ public sealed partial class HomeWorld
     /// <summary>Update base stats without resetting current health, buffs, skills or animation.</summary>
     private void ApplyProgress()
     {
+        if (pendingLoot != null && fireRules != null)
+        {
+            presentation.ScatterLoot(logic, pendingLoot);
+            pendingLoot = null;
+        }
+
         if (confirmedKills == 0)
             return;
 
