@@ -3,6 +3,14 @@ using System.Linq;
 using Config;
 using Newtonsoft.Json.Linq;
 
+/// <summary>One atomic talent edit.</summary>
+public enum TalentAction
+{
+    Learn,
+    Refund,
+    Recommend
+}
+
 /// <summary>Shared allocation rules for the UI and local server.</summary>
 public static class TalentRules
 {
@@ -31,7 +39,7 @@ public static class TalentRules
         int initial = int.Parse(Excel.propConstById(Excel.CONST_TALENT_INITIAL).Value);
         int perLevel = int.Parse(Excel.propConstById(Excel.CONST_TALENT_PER_LEVEL).Value);
 
-        return System.Math.Min(51, initial + (hero.level - 1) * perLevel) - Spent(hero);
+        return System.Math.Min(SingleTree(hero.configurationId) ? Plan(hero.configurationId).Length : 51, initial + (hero.level - 1) * perLevel) - Spent(hero);
     }
 
     /// <summary>Only consecutive configured ranks are learnable.</summary>
@@ -113,6 +121,89 @@ public static class TalentRules
         return 0;
     }
 
+    /// <summary>First unlearned skill introduced by this experience settlement.</summary>
+    public static int Guide(HeroData hero, int previousLevel)
+    {
+        if (hero.configurationId != Excel.CHAR_WARRIOR || Remaining(hero) < cost)
+            return 0;
+
+        var steps = Newtonsoft.Json.JsonConvert.DeserializeObject<int[][]>(Excel.propConstById(Excel.CONST_GUARD_GUIDE).Value);
+        foreach (var step in steps)
+        {
+            int id = step[1];
+            if (step[0] > previousLevel && step[0] <= hero.level && hero.talents[id] == 0 && Unlocked(hero, id))
+                return id;
+        }
+
+        return 0;
+    }
+
+    /// <summary>These professions earn their additional skills exclusively through one tree.</summary>
+    public static bool SingleTree(int character)
+    {
+        return character == Excel.CHAR_WARRIOR || CompanionTree(character);
+    }
+
+    public static bool CompanionTree(int character)
+    {
+        return character == Excel.CHAR_ROBBERS || character == Excel.CHAR_PASTOR;
+    }
+
+    private static int[] Plan(int character)
+    {
+        int key = character switch
+        {
+            Excel.CHAR_ROBBERS => Excel.CONST_ROGUE_PLAN,
+            Excel.CHAR_PASTOR => Excel.CONST_PRIEST_PLAN,
+            _ => Excel.CONST_GUARD_PLAN
+        };
+
+        return Newtonsoft.Json.JsonConvert.DeserializeObject<int[]>(Excel.propConstById(key).Value);
+    }
+
+    /// <summary>The healer spends the first available point on the recommended opening spell.</summary>
+    public static void LearnStarter(HeroData hero)
+    {
+        if (hero.configurationId == Config.Excel.CHAR_PASTOR && Remaining(hero) >= cost)
+        {
+            hero.talents[Next(hero)]++;
+            foreach (int grant in Grants(hero))
+                hero.skills[grant] = 1;
+        }
+    }
+
+    /// <summary>Find the first missing rank without replacing player choices.</summary>
+    public static int Next(HeroData hero)
+    {
+        if (!SingleTree(hero.configurationId))
+            return 0;
+
+        var ranks = new Dictionary<int, int>();
+        foreach (int id in Plan(hero.configurationId))
+        {
+            ranks.TryGetValue(id, out int rank);
+            ranks[id] = rank + 1;
+
+            if (hero.talents[id] <= rank && Unlocked(hero, id))
+                return id;
+        }
+
+        return 0;
+    }
+
+    /// <summary>Check prerequisites and tier costs after removing one point.</summary>
+    public static bool CanRefund(HeroData hero, int id)
+    {
+        if (!hero.talents.TryGetValue(id, out int rank) || rank == 0)
+            return false;
+
+        hero.talents[id]--;
+        bool valid = hero.talents.All(pair => pair.Value == 0 || Unlocked(hero, pair.Key));
+        hero.talents[id]++;
+
+        return valid;
+    }
+
     /// <summary>Skill grants belonging exclusively to the allocated ranks.</summary>
     /// <param name="hero">Current hero snapshot.</param>
     /// <returns>Skills exclusive to this talent allocation.</returns>
@@ -134,7 +225,8 @@ public static class TalentRules
         }
 
         skills.ExceptWith(character.Skills);
-        skills.ExceptWith(character.SkillList);
+        if (!SingleTree(hero.configurationId))
+            skills.ExceptWith(character.SkillList);
 
         return skills;
     }

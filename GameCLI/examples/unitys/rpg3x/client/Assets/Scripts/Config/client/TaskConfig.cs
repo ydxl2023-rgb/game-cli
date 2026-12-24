@@ -83,6 +83,12 @@ namespace Config
         public int AutoReceive { get; private set; }
 
         /// <summary>
+        /// TaskType
+        /// </summary>
+        [JsonProperty]
+        public string TaskType { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (Task exists)

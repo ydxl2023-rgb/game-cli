@@ -13,7 +13,9 @@ description: RPG3X 项目中处理 Home 怪物进村、索敌、追击抖动、�
 
 ## 实施
 
-Home 入侵怪物出生和读档后直接锁定设施表 Function 为 Well 的水井。仅靠近不转火。每只怪按英雄对自身造成的实际生命损失独立累计仇恨，优先攻击检测范围内仇恨最高的存活英雄，同值取较小 actorId。追击中可切换，施法结束后再选。死亡和超距清除，无仇恨时回水井，水井被毁且无仇恨时，改攻离水井最近的存活建筑，重建共享流场；建筑全毁时新怪向水井遗址集结并沿途索敌。验证读档时水井 HP 为零及行进中目标被毁两条路径。重登重新累计。回归用 tools/home-navigation/WellProbe.cs。守卫仍在 NPC 间巡逻，远征遭遇战独立。普通索敌按 propAI.DetectionRadius 和目标类型选最近合法目标。建筑按可攻击边界量距。追击避免每帧重复寻路。AIMaster 方向输入优先，松开后恢复自动索敌。医生类技能按目标规则检查伤员。
+Home 入侵先检查任务和刷怪组。DefendVillage 的 raidBuildingId 优先于 propWorldSpawn.TargetBuildingId，两者均为 propBuilding.ID。0 表示继承上层默认规则。指定目标的怪物各自保存指令，禁止切换全村流场来改变单波目标。仅攻击共享目标时走共享流场，其他目标走可达的建筑攻击点。同步核对 world_monsters、WorldMonsterCheckpoint、MasterEntity.CopyWorld 和 Home 读档，旧防守波次由任务配置恢复目标。示例见 migration/modules/task-system/director.md。
+
+仅靠近不转火。每只怪按英雄对自身造成的实际生命损失独立累计仇恨，优先攻击检测范围内仇恨最高的存活英雄，同值取较小 actorId。追击中可切换，施法结束后再选。死亡和超距清除，无仇恨时返回指定建筑。未指定或目标被毁时，优先生命之泉，其次是离泉最近的存活建筑。建筑全部被毁时向泉的遗址集结。重登重新累计仇恨。验证两个不同目标的波次并存、目标被毁后改攻、修复后重新进攻及读档。守卫仍在 NPC 间巡逻，远征遭遇战独立。普通索敌按 propAI.DetectionRadius 和目标类型选最近合法目标。建筑按可攻击边界量距。追击避免每帧重复寻路。AIMaster 方向输入优先，松开后恢复自动索敌。医生类技能按目标规则检查伤员。
 
 ## 验收
 

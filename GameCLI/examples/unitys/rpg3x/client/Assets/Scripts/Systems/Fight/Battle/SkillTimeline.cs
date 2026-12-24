@@ -21,7 +21,10 @@ namespace Oathx.Battle
         WarningStart,
 
         /// <summary>Remove a targeting warning.</summary>
-        WarningEnd
+        WarningEnd,
+
+        /// <summary>Change whether the current motion permits skill input.</summary>
+        AttackWindow
     }
 
     /// <summary>Authored attack frame dispatch, independent of configured skill effects.</summary>
@@ -52,6 +55,15 @@ namespace Oathx.Battle
         /// <summary>Original attack frame dispatch type.</summary>
         public SkillAttackCheckType checkType
         { get; }
+
+        /// <summary>Boolean payload of an AttackWindow marker.</summary>
+        public bool open => dataId != 0;
+
+        /// <summary>Use the existing numeric frame payload for serialized boolean values.</summary>
+        public static SkillFrameEvent AttackWindow(f64 time, bool open)
+        {
+            return new SkillFrameEvent(time, SkillEventKind.AttackWindow, open ? 1 : 0);
+        }
 
         /// <summary>Capture one authored event.</summary>
         /// <param name="eventTime">Nonnegative local time.</param>

@@ -5,8 +5,76 @@ using Oathx.Battle.Maths;
 using Oathx.Behavior;
 
 /// <summary>Village duty for recruited heroes.</summary>
-public sealed partial class HomeVirtualWorld
+public abstract partial class PartyVirtualWorld
 {
+    /// <summary>Only an invited hero may visit before regular service opens.</summary>
+    private bool diningOpen;
+
+    /// <summary>Actor assigned to the current customer objective.</summary>
+    private int invitedDiner;
+
+    /// <summary>Apply the active service objective at a completed frame boundary.</summary>
+    internal void SetDiningService(bool open, int recruitId)
+    {
+        diningOpen = open;
+        recruitedActors.TryGetValue(recruitId, out invitedDiner);
+    }
+
+    /// <summary>Latest active meal slot. Level worlds have no village schedule.</summary>
+    private long mealTime;
+
+    private void RefreshMealTime(WorldTime time)
+    {
+        mealTime = -1;
+        var setting = (PartyVirtualWorldConfigure)configure;
+        if (setting.mealMinutes == null)
+            return;
+
+        foreach (int minute in setting.mealMinutes)
+        {
+            long elapsed = (time.totalMinutes - minute + 1440) % 1440;
+            if (elapsed < setting.mealWindow)
+                mealTime = System.Math.Max(mealTime, time.totalMinutes - elapsed);
+        }
+    }
+
+    /// <summary>Leave the shared formation on the next patrol step without interrupting combat.</summary>
+    internal void AssignPatrol(int heroId, (int facilityId, int buildingId, F64Vector3D point)[] route)
+    {
+        var control = monsterControls[defenders[heroId]];
+        control.route = route;
+        control.patrolRank = -1;
+    }
+
+    /// <summary>Return tools and draw equipment before combat animations start.</summary>
+    internal bool NeedsWeapon(IActor hero)
+    {
+        return monsterControls[hero.actorId].armed;
+    }
+
+    /// <summary>Read the draw phase only after the simulation step has completed.</summary>
+    internal bool DrawingWeapon(IActor hero)
+    {
+        return monsterControls[hero.actorId].drawing;
+    }
+
+    /// <summary>Send the helper to the assigned tree's own chopping stand.</summary>
+    internal void AssignLogging(int id, int site)
+    {
+        if (!monsterControls.TryGetValue(id, out var control))
+            return;
+
+        if (site < 0)
+        {
+            control.woodPost = null;
+            return;
+        }
+
+        var tree = ((PartyVirtualWorldConfigure)configure).timberPoints[site];
+        control.woodPost = tree;
+        control.firstPost = null;
+    }
+
     /// <summary>Walked route of the current village patrol leader, oldest sample first.</summary>
     private readonly List<F64Vector3D> patrolTrail = new List<F64Vector3D>();
 
@@ -19,7 +87,7 @@ public sealed partial class HomeVirtualWorld
     /// <summary>Shared patrol speed, independent of combat properties.</summary>
     private f64 walkSpeed
     {
-        get { return ((HomeVirtualWorldConfigure)configure).walkSpeed; }
+        get { return ((PartyVirtualWorldConfigure)configure).walkSpeed; }
     }
 
     /// <summary>Largest distance still to close at the next patrol stop.</summary>
@@ -84,15 +152,12 @@ public sealed partial class HomeVirtualWorld
     /// <param name="target">Surviving party member or unlocked patrol building.</param>
     private void AlertDefenders(IActor source, IActor target)
     {
-        if (IsExpeditionActor(source) || IsExpeditionActor(target))
-            return;
-
         AssistPriority priority;
         if (target == actor)
             priority = AssistPriority.Leader;
         else if (target is BuildingActor)
         {
-            var setting = (HomeVirtualWorldConfigure)configure;
+            var setting = (PartyVirtualWorldConfigure)configure;
             if (target.actorId != setting.invasionBuildingId
                 && !setting.patrolPosts.Any(post => post.buildingId == target.actorId && IsFacilityUnlocked(post.facilityId)))
                 return;
@@ -114,11 +179,66 @@ public sealed partial class HomeVirtualWorld
 
     private sealed partial class MonsterControl
     {
+        /// <summary>One arrival per meal, including unsuccessful visits.</summary>
+        public long lastMeal = -1;
+
+        /// <summary>End tick of the stop at the counter.</summary>
+        private long diningUntil;
+
+        /// <summary>Whether the active route belongs to a meal instead of a patrol.</summary>
+        private bool goingToMeal;
+
         /// <summary>Only the idle guard branch requests a place in the next navigation step.</summary>
         public bool patrolRequested;
 
+        /// <summary>First assignment before the regular NPC patrol circuit.</summary>
+        public F64Vector3D? firstPost;
+
+        /// <summary>Remain beside the tree until released or combat takes precedence.</summary>
+        public F64Vector3D? woodPost;
+
         /// <summary>Previous place in the column, or -1 when off patrol.</summary>
         public int patrolRank = -1;
+
+        /// <summary>Personal landmarks remain valid even before the shops open.</summary>
+        public (int facilityId, int buildingId, F64Vector3D point)[] route;
+
+        /// <summary>Personal patrols advance independently of the formation leader.</summary>
+        private int routeIndex;
+
+        private void AdvancePost()
+        {
+            if (route != null)
+                routeIndex = (routeIndex + 1) % route.Length;
+            else
+                world.patrolIndex = (world.patrolIndex + 1) % world.posts.Length;
+        }
+
+        /// <summary>Keep the draw independent from damage, charge and combat timers.</summary>
+        private long equipUntil;
+
+        public bool armed => equipUntil != 0;
+        public bool drawing => world.currentTick < equipUntil;
+
+        public void Sheath()
+        {
+            equipUntil = 0;
+        }
+
+        private bool DrawWeapon()
+        {
+            if (!armed && candidate.weaponCondition != SkillCastCondition.Any)
+            {
+                Stop();
+                goal = null;
+                entryTarget = null;
+                entryRetry = f64.Zero;
+                repath = f64.Zero;
+                equipUntil = world.currentTick + f64.CeilToInt(candidate.equipDuration / world.deltaTime);
+            }
+
+            return drawing;
+        }
 
         /// <summary>Recruited heroes can patrol while stationed in the village.</summary>
         public bool isDefender;
@@ -126,7 +246,7 @@ public sealed partial class HomeVirtualWorld
         /// <summary>Only recruits currently in the village may respond.</summary>
         public bool onDuty
         {
-            get { return isDefender && !world.IsExpeditionActor(owner); }
+            get { return isDefender && world is HomeVirtualWorld; }
         }
 
         /// <summary>Priority enemy until the alarm expires.</summary>
@@ -150,7 +270,7 @@ public sealed partial class HomeVirtualWorld
         /// <summary>Next village threat scan in simulation ticks.</summary>
         private long nextScan;
 
-        /// <summary>Discard movement orders on expedition transfer or alarm changes.</summary>
+        /// <summary>Discard movement orders on revival or alarm changes.</summary>
         public void ResetGuard()
         {
             patrolRequested = false;
@@ -168,7 +288,6 @@ public sealed partial class HomeVirtualWorld
 
         /// <summary>End the response when either participant dies, leaves Home or times out.</summary>
         private bool activeAlarm => attacker != null && world.currentTick < alarmExpiry
-            && !world.IsExpeditionActor(protectedActor) && !world.IsExpeditionActor(attacker)
             && protectedActor.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero
             && world.TryFindActor(attacker.actorId, out var current) && current == attacker
             && attacker.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero;
@@ -179,7 +298,7 @@ public sealed partial class HomeVirtualWorld
         /// <param name="request">Priority of this call.</param>
         public void Respond(IActor source, IActor target, AssistPriority request)
         {
-            if (NeedsSpring() || regrouping)
+            if (NeedsRecovery() || regrouping)
                 return;
 
             if (request == AssistPriority.Defender)
@@ -242,12 +361,14 @@ public sealed partial class HomeVirtualWorld
             {
                 Stop();
                 entryTarget = null;
-                var posts = ((HomeVirtualWorldConfigure)world.configure).patrolPosts;
-                world.patrolIndex = (world.patrolIndex + 1) % posts.Length;
-                entryRetry = f64.Clamp(world.patrolGap / world.walkSpeed, f64.FromInt(2), f64.FromInt(8));
+                AdvancePost();
+                entryRetry = route != null ? f64.FromInt(2)
+                    : f64.Clamp(world.patrolGap / world.walkSpeed, f64.FromInt(2), f64.FromInt(8));
             }
 
-            world.patrolGap = f64.Zero;
+            if (route == null)
+                world.patrolGap = f64.Zero;
+
             if (entryRetry <= f64.Zero)
                 Patrol(position);
         }
@@ -258,8 +379,7 @@ public sealed partial class HomeVirtualWorld
             get
             {
                 return isDefender && !world.deadActors.Contains(world.actorId)
-                    && world.IsExpeditionActor(owner) == world.IsExpeditionActor(world.actor)
-                    && (world.InCombat(world.actor) || world.IsExpeditionActor(owner));
+                    && world.InCombat(world.actor);
             }
         }
 
@@ -269,7 +389,7 @@ public sealed partial class HomeVirtualWorld
             if (!withLeader)
                 return false;
 
-            var radius = ((HomeVirtualWorldConfigure)world.configure).detectionRadius * f64.FromInt(2);
+            var radius = ((PartyVirtualWorldConfigure)world.configure).detectionRadius * f64.FromInt(2);
 
             return Distance(world.actor) > radius * radius;
         }
@@ -336,7 +456,7 @@ public sealed partial class HomeVirtualWorld
         }
 
         /// <summary>Recognize contacts in the village without revealing distant spawn points.</summary>
-        private bool ThreatensVillage(int id, HomeVirtualWorldConfigure setting)
+        private bool ThreatensVillage(int id, PartyVirtualWorldConfigure setting)
         {
             if (world.monsterControls[id].hasEnteredVillage)
                 return true;
@@ -366,7 +486,7 @@ public sealed partial class HomeVirtualWorld
                 return;
 
             nextScan = world.currentTick + f64.CeilToInt(f64.Ratio(1, 2) / world.deltaTime);
-            var setting = (HomeVirtualWorldConfigure)world.configure;
+            var setting = (PartyVirtualWorldConfigure)world.configure;
             var nearest = f64.Zero;
             foreach (int id in world.monsters.Keys)
             {
@@ -442,11 +562,46 @@ public sealed partial class HomeVirtualWorld
 
             var position = world.GetActorPosition(owner.actorId);
             entryRetry -= deltaTime;
+
+            if (woodPost.HasValue && !engaged && attacker == null
+                && !owner.enemies.Any(enemy => enemy.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero
+                    && world.IsWithinDetection(owner, enemy)))
+            {
+                Sheath();
+                if (F64Vector3D.Distance(position, woodPost.Value) < f64.Ratio(1, 2))
+                    Stop();
+                else
+                    ApproachPoint(position, woodPost.Value);
+
+                return BehaviorStatus.Running;
+            }
+
+            if (firstPost.HasValue && !engaged && attacker == null)
+            {
+                if (F64Vector3D.Distance(position, firstPost.Value) <= world.map.cellSize)
+                {
+                    Stop();
+                    firstPost = null;
+                    entryTarget = null;
+                    entryRetry = f64.Zero;
+                }
+                else if (!owner.enemies.Any(enemy => enemy.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero
+                        && world.IsWithinDetection(owner, enemy)))
+                {
+                    ApproachPoint(position, firstPost.Value);
+
+                    return BehaviorStatus.Running;
+                }
+            }
+
             if (attacker == null && !engaged)
                 ScanVillage();
 
             if (attacker != null && !CanEngageAttacker())
             {
+                if (DrawWeapon())
+                    return BehaviorStatus.Running;
+
                 ApproachPoint(position, world.GetActorPosition(attacker.actorId));
 
                 return BehaviorStatus.Running;
@@ -462,7 +617,7 @@ public sealed partial class HomeVirtualWorld
                     entryRetry = f64.Zero;
                 }
 
-                return BehaviorStatus.Success;
+                return DrawWeapon() ? BehaviorStatus.Running : BehaviorStatus.Success;
             }
 
             if (engaged)
@@ -478,9 +633,75 @@ public sealed partial class HomeVirtualWorld
                 return BehaviorStatus.Running;
             }
 
-            patrolRequested = true;
+            Sheath();
+            if (!VisitDiningPost(position))
+                patrolRequested = true;
 
             return BehaviorStatus.Running;
+        }
+
+        /// <summary>Combat, rescue and recovery take precedence over a meal.</summary>
+        private bool VisitDiningPost(F64Vector3D position)
+        {
+            var setting = (PartyVirtualWorldConfigure)world.configure;
+            var post = setting.diningPost;
+            bool invited = world.invitedDiner == owner.actorId;
+            bool scheduled = world.diningOpen && world.mealTime > lastMeal
+                && (lastMeal < 0 || world.mealTime - lastMeal >= setting.mealWindow);
+            if ((!invited && !scheduled) || !world.IsFacilityUnlocked(post.facilityId)
+                || world.deadActors.Contains(post.buildingId))
+            {
+                if (goingToMeal)
+                {
+                    Stop();
+                    goingToMeal = false;
+                    entryTarget = null;
+                    entryRetry = f64.Zero;
+                }
+
+                return world.currentTick < diningUntil;
+            }
+
+            if (F64Vector3D.Distance(position, post.point) <= setting.mealRadius)
+            {
+                Stop();
+                entryTarget = null;
+                entryRetry = f64.Zero;
+                goingToMeal = false;
+                if (invited)
+                {
+                    world.invitedDiner = 0;
+                    lastMeal = world.clock.time.totalMinutes;
+                }
+                else
+                    lastMeal = world.mealTime;
+
+                diningUntil = world.currentTick + setting.mealTicks;
+                world.eventRevision++;
+
+                return true;
+            }
+
+            if (!goingToMeal)
+            {
+                Stop();
+                goingToMeal = true;
+                entryTarget = null;
+                entryRetry = f64.Zero;
+            }
+
+            if (entryRetry <= f64.Zero)
+            {
+                entryRetry = f64.One;
+                bool stalled = F64Vector3D.Distance(position, entryPosition) <= f64.Ratio(1, 4);
+                entryPosition = position;
+                if ((stalled || !world.navigation.HasDestination(owner.actorId))
+                    && TryFindEntry(position, post.point, out var spot, 1)
+                    && world.navigation.TrySetDestination(owner.actorId, spot))
+                    entryTarget = spot;
+            }
+
+            return true;
         }
 
         /// <summary>Use pathfinding to rejoin from afar and take short collision-checked steps in line.</summary>
@@ -522,17 +743,18 @@ public sealed partial class HomeVirtualWorld
                 return;
 
             Stop();
-            var posts = ((HomeVirtualWorldConfigure)world.configure).patrolPosts;
+            var posts = route ?? world.posts;
             if (entryTarget.HasValue)
             {
                 entryTarget = null;
-                world.patrolIndex = (world.patrolIndex + 1) % posts.Length;
+                AdvancePost();
             }
 
             for (int index = 0; index < posts.Length; index++)
             {
-                var post = posts[world.patrolIndex];
-                if (world.IsFacilityUnlocked(post.facilityId) && !world.deadActors.Contains(post.buildingId)
+                var post = posts[route == null ? world.patrolIndex : routeIndex];
+                bool available = world.IsFacilityUnlocked(post.facilityId) && !world.deadActors.Contains(post.buildingId);
+                if ((route != null || available)
                     && F64Vector3D.Distance(position, post.point) > f64.FromInt(2)
                     && TryFindEntry(position, post.point, out var point, 1)
                     && world.navigation.TrySetDestination(owner.actorId, point))
@@ -542,7 +764,7 @@ public sealed partial class HomeVirtualWorld
                     break;
                 }
 
-                world.patrolIndex = (world.patrolIndex + 1) % posts.Length;
+                AdvancePost();
             }
         }
     }

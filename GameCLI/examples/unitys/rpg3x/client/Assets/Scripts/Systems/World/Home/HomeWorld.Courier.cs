@@ -1,3 +1,5 @@
+using System.Linq;
+using Oathx.Entity;
 using Oathx.Battle.Maths;
 using Oathx.Pathfinder;
 using UnityEngine;
@@ -7,6 +9,18 @@ public sealed partial class HomeWorld
 {
     /// <summary>Active delivery, including the walk back after the objective advances.</summary>
     private NpcCourier courier;
+
+    /// <summary>Send the request during logging without replacing the ignition objective.</summary>
+    private void DispatchEarlyLetter(TaskData task)
+    {
+        if (objective == null || objective.earlyMailId == 0 || courier != null || !presentation.inbox
+            || fireRules == null || task.taskId == fireRules.collectId && task.progress == 0)
+            return;
+
+        var letter = TaskParameters.Read(objective.earlyMailId);
+        if (!presentation.inbox.HasLetter((VillageLetter)letter.letterId))
+            courier = new NpcCourier(letter, presentation);
+    }
 
     /// <summary>Delay the inbox until a personal handoff finishes.</summary>
     internal bool directDelivery
@@ -19,6 +33,18 @@ public sealed partial class HomeWorld
     {
         /// <summary>Sender position and idle orientation.</summary>
         private readonly Config.Facility home;
+
+        /// <summary>Whether the sender must walk to the post box.</summary>
+        private readonly bool mailboxOnly;
+
+        /// <summary>Recruited sender who uses the battle actor's normal navigation.</summary>
+        private readonly int heroId;
+
+        /// <summary>Applicant flying to a personal handoff before walking to the assigned post.</summary>
+        private readonly int visitorId;
+
+        /// <summary>Original position of the visiting applicant or attendant.</summary>
+        private readonly F64Vector3D origin;
 
         /// <summary>Unique mail receipt.</summary>
         private readonly VillageLetter letter;
@@ -50,7 +76,7 @@ public sealed partial class HomeWorld
         /// <summary>Facility without its attendant.</summary>
         internal int facilityId
         {
-            get { return home.ID; }
+            get { return home?.ID ?? 0; }
         }
 
         /// <summary>Whether the chief intercepted this letter.</summary>
@@ -59,13 +85,35 @@ public sealed partial class HomeWorld
 
         /// <summary>Read one configured delivery assignment.</summary>
         /// <param name="task">Active story letter.</param>
-        internal NpcCourier(TaskParameters task)
+        internal NpcCourier(TaskParameters task, HomeDisplayWorld display)
         {
-            home = Config.Excel.facilityConfig[task.facilityId];
+            if (task.senderRecruitId > 0)
+            {
+                var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+                heroId = master.GetHeros().Single(hero => hero.recruitTaskId == task.senderRecruitId).heroId;
+            }
+            else if (task.visitorTaskId > 0)
+            {
+                visitorId = task.visitorTaskId;
+                var visitor = TaskParameters.Read(visitorId);
+                origin = F64Vector3D.FromFloat(visitor.patientX, 0f, visitor.patientZ);
+            }
+            else
+            {
+                home = Config.Excel.facilityConfig[task.facilityId];
+                origin = new F64Vector3D(ToFixed(home.X), ToFixed(home.Y), ToFixed(home.Z));
+            }
+
+            mailboxOnly = task.mailboxOnly;
             letter = (VillageLetter)task.letterId;
             speed = ToFixed(task.walkSpeed);
             radius = ToFixed(task.deliveryRadius);
-            point = new F64Vector3D(ToFixed(home.X), ToFixed(home.Y), ToFixed(home.Z));
+            point = origin;
+            if (visitorId > 0)
+            {
+                var position = display.PatientPosition(visitorId);
+                point = F64Vector3D.FromFloat(position.x, position.y, position.z);
+            }
         }
 
         /// <summary>Advance through dispatch, handoff and return on completed world steps.</summary>
@@ -80,24 +128,36 @@ public sealed partial class HomeWorld
                 return false;
 
             retry -= deltaTime;
-            if (route == null)
+            if (heroId != 0)
+            {
+                if (inbox.HasLetter(letter))
+                {
+                    if (sent)
+                        display.ShowDelivery(new Vector3(point.X.Float, point.Y.Float, point.Z.Float), direct);
+
+                    return true;
+                }
+
+                var box = display.mailboxDestination;
+                var goal = F64Vector3D.FromFloat(box.x, box.y, box.z);
+                if (retry <= f64.Zero && world.logic.DeliverRequest(heroId, goal, radius, out point, out bool personal))
+                {
+                    direct = personal;
+                    sent = true;
+                    retry = f64.FromInt(2);
+                    inbox.Deliver(letter, direct);
+                }
+
+                return false;
+            }
+
+            if (route == null && !sent && !returning)
             {
                 if (inbox.HasLetter(letter))
                     return true;
 
-                if (retry > f64.Zero || !display.ClinicReady(home.ID))
+                if (retry > f64.Zero || home != null && !display.ClinicReady(home.ID))
                     return false;
-
-                var box = display.mailboxDestination;
-                var goal = new F64Vector3D(ToFixed(box.x), ToFixed(box.y), ToFixed(box.z));
-                if (!world.logic.TryGuestPath(point, goal, out var path))
-                {
-                    retry = f64.One;
-
-                    return false;
-                }
-
-                route = path;
             }
 
             if (sent)
@@ -113,10 +173,29 @@ public sealed partial class HomeWorld
                     return false;
                 }
 
-                display.ShowDelivery(home.ID, direct);
+                display.ShowDelivery(new Vector3(point.X.Float, point.Y.Float, point.Z.Float), direct);
+                if (route == null && point == origin)
+                    return true;
+
                 returning = true;
+                retry = f64.Zero;
                 sent = false;
                 index--;
+            }
+
+            if (returning && route == null)
+            {
+                if (retry > f64.Zero)
+                    return false;
+
+                if (!world.logic.TryGuestPath(origin, point, out route))
+                {
+                    retry = f64.One;
+
+                    return false;
+                }
+
+                index = route.points.Count - 1;
             }
 
             var remaining = speed * deltaTime;
@@ -124,10 +203,26 @@ public sealed partial class HomeWorld
             {
                 if (!returning)
                 {
-                    direct = F64Vector3D.Distance(point, world.logic.position) <= radius;
+                    direct = !mailboxOnly && F64Vector3D.Distance(point, world.logic.position) <= radius;
+                    if (!direct && route == null)
+                    {
+                        var box = display.mailboxDestination;
+                        var goal = new F64Vector3D(ToFixed(box.x), ToFixed(box.y), ToFixed(box.z));
+                        if (!world.logic.TryGuestPath(point, goal, out var path))
+                        {
+                            retry = f64.One;
+
+                            return false;
+                        }
+
+                        route = path;
+                    }
+
                     if (direct || index == route.points.Count)
                     {
-                        display.MoveCourier(home.ID, new Vector3(point.X.Float, point.Y.Float, point.Z.Float), 0f);
+                        if (route != null)
+                            Move(display, 0f);
+
                         sent = true;
                         retry = f64.FromInt(2);
                         inbox.Deliver(letter, direct);
@@ -136,8 +231,7 @@ public sealed partial class HomeWorld
                     }
                 }
 
-                var next = index < 0 ? new F64Vector3D(ToFixed(home.X), ToFixed(home.Y), ToFixed(home.Z))
-                    : route.points[index];
+                var next = index < 0 ? origin : route.points[index];
                 var distance = F64Vector3D.Distance(point, next);
                 if (distance > remaining)
                 {
@@ -147,7 +241,13 @@ public sealed partial class HomeWorld
 
                 if (index < 0)
                 {
-                    display.ReturnCourier(home);
+                    if (home != null)
+                        display.ReturnCourier(home);
+                    else
+                    {
+                        point = origin;
+                        Move(display, 0f);
+                    }
 
                     return true;
                 }
@@ -157,9 +257,19 @@ public sealed partial class HomeWorld
                 index += returning ? -1 : 1;
             }
 
-            display.MoveCourier(home.ID, new Vector3(point.X.Float, point.Y.Float, point.Z.Float), speed.Float);
+            Move(display, speed.Float);
 
             return false;
+        }
+
+        /// <summary>Move the sender without changing the hospital attendant's position.</summary>
+        private void Move(HomeDisplayWorld display, float pace)
+        {
+            var location = new Vector3(point.X.Float, point.Y.Float, point.Z.Float);
+            if (home != null)
+                display.MoveCourier(home.ID, location, pace);
+            else
+                display.WalkVisitor(visitorId, location, pace);
         }
     }
 }

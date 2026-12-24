@@ -25,6 +25,35 @@ public sealed partial class DataBaseService
         }
     }
 
+    /// <summary>Archive retired profession ranks and refund them once, leaving other heroes intact.</summary>
+    private static void UpgradeTree(ISqlSession session, int characterId, string archive)
+    {
+        var character = Config.Excel.characterConfig[characterId];
+        var slots = Newtonsoft.Json.JsonConvert.DeserializeObject<System.Collections.Generic.Dictionary<int, int>>(character.Talents);
+        session.Execute($"CREATE TABLE {archive} AS SELECT * FROM hero_ranks WHERE hero_id IN "
+            + "(SELECT id FROM server_hero WHERE config=?)", characterId);
+
+        foreach (var row in session.Query("SELECT id FROM server_hero WHERE config=?", characterId))
+        {
+            int id = Int(row, "id");
+            session.Execute("DELETE FROM hero_ranks WHERE hero_id=?", id);
+
+            var hero = new HeroData { heroId = id, configurationId = characterId, level = 1 };
+            foreach (int skill in character.Skills)
+                hero.skills.Add(skill, 1);
+
+            foreach (int talent in slots.Values)
+                hero.talents.Add(talent, 0);
+
+            TalentRules.LearnStarter(hero);
+            foreach (var skill in hero.skills)
+                session.Execute("INSERT INTO hero_ranks VALUES(?,0,?,?)", id, skill.Key, skill.Value);
+
+            foreach (var rank in hero.talents)
+                session.Execute("INSERT INTO hero_ranks VALUES(?,1,?,?)", id, rank.Key, rank.Value);
+        }
+    }
+
     /// <summary>Validate the saved hero before changing its tree.</summary>
     /// <param name="request">Requested action and target hero.</param>
     /// <returns>Committed result or null for an invalid operation.</returns>
@@ -39,25 +68,49 @@ public sealed partial class DataBaseService
 
             var hero = ReadHero(session, rows[0]);
             var previous = TalentRules.Grants(hero);
+            var saved = hero.talents.ToArray();
             if (request.reset)
             {
-                if (request.talentId != 0 || TalentRules.Spent(hero) == 0)
+                if (request.action != TalentAction.Learn || request.talentId != 0 || TalentRules.Spent(hero) == 0)
                     return null;
 
                 foreach (int key in hero.talents.Keys.ToArray())
                     hero.talents[key] = 0;
+            }
+            else if (request.action == TalentAction.Recommend)
+            {
+                if (request.talentId != 0 || TalentRules.Remaining(hero) < TalentRules.cost)
+                    return null;
 
-                session.Execute("UPDATE hero_ranks SET level=0 WHERE hero_id=? AND kind=1", hero.heroId);
+                while (TalentRules.Remaining(hero) >= TalentRules.cost)
+                {
+                    int id = TalentRules.Next(hero);
+                    if (id == 0 || TalentRules.Check(hero, id) != 0)
+                        return null;
+
+                    hero.talents[id]++;
+                }
+            }
+            else if (request.action == TalentAction.Refund)
+            {
+                if (!TalentRules.CanRefund(hero, request.talentId))
+                    return null;
+
+                hero.talents[request.talentId]--;
             }
             else
             {
-                if (TalentRules.Check(hero, request.talentId) != 0)
+                if (request.action != TalentAction.Learn || TalentRules.Check(hero, request.talentId) != 0)
                     return null;
 
                 hero.talents[request.talentId]++;
+            }
 
-                session.Execute("UPDATE hero_ranks SET level=level+1 WHERE hero_id=? AND kind=1 AND id=?",
-                    hero.heroId, request.talentId);
+            foreach (var pair in saved)
+            {
+                if (pair.Value != hero.talents[pair.Key])
+                    session.Execute("UPDATE hero_ranks SET level=? WHERE hero_id=? AND kind=1 AND id=?",
+                        hero.talents[pair.Key], hero.heroId, pair.Key);
             }
 
             var current = TalentRules.Grants(hero);

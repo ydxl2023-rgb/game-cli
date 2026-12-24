@@ -6,6 +6,7 @@ using Oathx.Battle;
 using Oathx.Battle.Maths;
 using Oathx.Battle.Render;
 using Oathx.Core;
+using Oathx.Bundle.Assets;
 using Oathx.Widget;
 using Oathx.Pathfinder;
 using UnityEngine;
@@ -21,6 +22,9 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     /// <summary>Building table identity of the bound spring.</summary>
     public int springBuildingId
     { get; private set; }
+
+    /// <summary>Keep the combat repair button hidden until the first construction is paid.</summary>
+    public bool springLocked { get; private set; }
 
     /// <summary>Capture the spring ground position before starting the battle thread.</summary>
     public F64Vector3D springCenter
@@ -52,6 +56,10 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
 
     /// <summary>Independent construction effects for simultaneous village repairs.</summary>
     private readonly Dictionary<int, GameObject> constructionEffects = new Dictionary<int, GameObject>();
+
+    /// <summary>Base motion sets for recruits who carry their equipment on their back.</summary>
+    internal readonly Dictionary<int, AnimatorOverrideController> unarmedControllers
+        = new Dictionary<int, AnimatorOverrideController>();
 
     /// <summary>Preloaded monster appearances cloned when spawn commands arrive.</summary>
     private readonly Dictionary<int, ActorShape> monsterTemplates = new Dictionary<int, ActorShape>();
@@ -153,6 +161,10 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     /// </summary>
     private Action<UIJoystick, HomeCamera, Transform> bindControls;
 
+    /// <summary>Detached window events for the equipped player model.</summary>
+    public SkillTimeline hitTimeline
+    { get; private set; }
+
     /// <summary>Authored timing detached from the loaded presentation resources.</summary>
     public IReadOnlyList<SkillPresentationDefinition> skillPresentations
     { get; private set; }
@@ -188,6 +200,19 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     /// </summary>
     protected override void OnShutdown()
     {
+        foreach (var speech in speeches)
+        {
+            if (speech.panel)
+                UnityEngine.Object.Destroy(speech.panel.gameObject);
+        }
+
+        speeches.Clear();
+        if (speechPanel)
+        {
+            UnityEngine.Object.Destroy(speechPanel.texture);
+            UnityEngine.Object.Destroy(speechPanel);
+        }
+
         guardFlashes.Clear();
         UnityEngine.Object.Destroy(guardMesh);
         UnityEngine.Object.Destroy(guardMaterial);
@@ -198,6 +223,15 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
             template.Dispose();
 
         monsterTemplates.Clear();
+        unarmedControllers.Clear();
+        foreach (var shopper in shoppers.Values)
+            shopper.Dispose();
+
+        shoppers.Clear();
+        foreach (var visitor in buyers.Values)
+            visitor.Dispose();
+
+        buyers.Clear();
         foreach (var npc in facilityNpcs.Values)
             npc.Dispose();
 
@@ -205,6 +239,10 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         occupiedClinic = 0;
         clinics.Clear();
         clinicExits.Clear();
+        taskTemplates.Clear();
+        ClearActionEffect();
+        flight = null;
+        patientGrid = null;
         ShowRescue(0, false, false);
         foreach (var patient in patients.Values)
             patient.Dispose();
@@ -253,6 +291,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
             UnityEngine.Object.Destroy(repairWidget);
 
         repairWidget = null;
+        lumberMill?.ground.Dispose();
         gridView?.Dispose();
         gridView = null;
         weather?.Dispose();
@@ -285,16 +324,34 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         {
             UpdateNpcNames();
             UpdatePatientCaption();
+            UpdateRecoverySpeech();
         }
 
         if (state == DisplayWorldState.Running)
         {
+            UpdateBucket();
             UpdateGuardFlashes(deltaTime);
             daylight?.Update(deltaTime);
             weather?.Update(deltaTime, worldTime);
             UpdateFacilityRepairs(deltaTime);
             UpdateFireEffects(deltaTime);
             UpdateNpcArrivals(deltaTime);
+
+            if (rescueSite != 0 && patients[rescueSite].transform.gameObject.activeInHierarchy)
+                patients[rescueSite].Update(deltaTime, interpolation);
+
+            if (flight != null && flight.Update(deltaTime))
+                flight = null;
+
+            if (buyer.transform.gameObject.activeInHierarchy)
+                buyer.Update(deltaTime, interpolation);
+
+            foreach (var shopper in shoppers.Values)
+            {
+                if (shopper.transform.gameObject.activeInHierarchy)
+                    shopper.Update(deltaTime, interpolation);
+            }
+
             foreach (var npc in facilityNpcs.Values)
             {
                 if (npc.transform.gameObject.activeInHierarchy)
@@ -325,6 +382,9 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
             if (command.op == RenderOp.Revive && TryGetView(command.actorId, out var heroView))
                 PlayArrival(heroView.gameObject);
 
+            if (command.op == RenderOp.Death && speeches.Count > 0)
+                ClearRecoverySpeech(command.actorId);
+
             if (command.op == RenderOp.Death && Config.Excel.buildingConfig.ContainsKey(command.actorId))
             {
                 buildingRepairs.TryAdd(command.actorId, null);
@@ -340,6 +400,18 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
 
                 if (constructionEffects.Remove(command.actorId, out var effect))
                     UnityEngine.Object.Destroy(effect);
+            }
+
+            if (command.op == RenderOp.Spawn && command.actorId == joiningActor)
+            {
+                if (!string.IsNullOrEmpty(joiningSpeech))
+                    ShowRecoverySpeech(joiningActor, CommonText.GetConfigured(joiningSpeech));
+
+                joiningSpeech = null;
+                joiningActor = 0;
+                ShowRescue(0, true, true);
+
+                continue;
             }
 
             if (frame.tick > 0 && command.op == RenderOp.Spawn
@@ -396,6 +468,9 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         foreach (var building in buildings)
         {
             int id = building.buildingId;
+            if (springLocked && id == springBuildingId)
+                continue;
+
             if (!buildingRepairs.TryGetValue(id, out var button))
                 continue;
 
@@ -456,6 +531,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     public void ReplaceAppearance(ActorShape shape)
     {
         ReplaceShape(actorId, shape);
+        hitTimeline = shape.hitTimeline;
         skillPresentations = shape.skillPresentations;
         battlePresentation = shape.battlePresentation;
     }
@@ -490,6 +566,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         root.transform.SetParent(parent, false);
         joystickRoot = UnityEngine.Object.Instantiate(controls, parent);
         joystickRoot.SetActive(false);
+        joystickRoot.GetComponent<GraphicRaycaster>().enabled = false;
 
         var joystick = joystickRoot.GetComponentInChildren<UIJoystick>(true);
         if (!joystick)
@@ -501,7 +578,9 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
             if (state != DisplayWorldState.Loading)
                 return false;
 
+            HomeWeaponPreview.CarryOnBack(shape);
             AddShape(actorId, shape);
+            hitTimeline = shape.hitTimeline;
             battlePresentation = shape.battlePresentation;
             InstallBattlePresentation(shape.battlePresentation, shape.battleResources);
             skillPresentations = shape.skillPresentations;
@@ -639,10 +718,18 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     {
         var recruits = Config.Excel.taskChapterConfig.Values.SelectMany(chapter => chapter.TaskIDs)
             .Select(id => Config.Excel.taskConfig[id]).Where(value => value.Condition == "ReceiveFreeHero")
-            .Select(value => TaskParameters.Read(value.ID).heroConfigId);
+            .Select(value => TaskParameters.Read(value.ID)).ToArray();
 
+        foreach (int id in recruits.Select(task => task.heroConfigId).Distinct())
+        {
+            var path = Config.Excel.characterConfig[id].OverrideController;
+            yield return XRes.LoadAsync<AnimatorOverrideController>(path,
+                asset => unarmedControllers[id] = (AnimatorOverrideController)asset);
+        }
+
+        var characters = recruits.Select(task => task.heroConfigId);
         foreach (int characterId in Config.Excel.worldSpawnConfig.Values
-            .SelectMany(value => value.CharacterIds).Concat(recruits).Distinct())
+            .SelectMany(value => value.CharacterIds).Concat(characters).Distinct())
         {
             yield return ActorShapeFactory.LoadAsync(WorldEventConfiguration.BuildAvatar(characterId), root.transform,
                 shape =>
@@ -662,7 +749,8 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
                 yield break;
         }
 
-        var map = navigation.CreateMap();
+        var forest = CampfireRules.Load().logging.sites;
+        var map = navigation.CreateMap(forest.SelectMany(HomeGrove.Footprint));
         PrepareMailbox(map);
         gridView = new HomeGridView(map, root.transform);
         gridView.Update(hero.transform.position, showNavigation);

@@ -112,10 +112,13 @@ public sealed class TaskSystem : RuntimeSystem
         {
             operation = request.operation,
             buildingId = request.buildingId,
+            plotId = request.plotId,
+            villageMinute = request.villageMinute,
             heroIds = request.heroIds,
             defeatedCount = request.defeatedCount,
             revision = master.revision,
             taskId = request.taskId,
+            itemId = request.itemId,
             skillId = request.skillId,
             durationRaw = request.durationRaw,
             facilityId = request.facilityId,
@@ -146,10 +149,13 @@ public sealed class TaskSystem : RuntimeSystem
 
         if (response.operation == TaskOperation.Objective)
         {
-            PublishCurrent();
+            PublishCurrent(response.taskId);
         }
         else
         {
+            if (response.operation == TaskOperation.Sow)
+                PublishCurrent();
+
             XPluginUtility.FireEvent(new ProductionChanged
             {
                 operation = response.operation,
@@ -235,13 +241,15 @@ public sealed class TaskSystem : RuntimeSystem
 
     /// <summary>Publish a detached view for story, guidance and future task widgets.</summary>
     /// <returns>True after publishing the current task.</returns>
-    private bool PublishCurrent()
+    /// <param name="expeditionId">Newly settled expedition or zero.</param>
+    private bool PublishCurrent(int expeditionId = 0)
     {
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         var task = master.tasks.GetCurrentTask();
 
         XPluginUtility.FireEvent(new TaskChanged
         {
+            expeditionId = expeditionId,
             task = task,
             status = task == null ? TaskStatus.Claimed : master.tasks.GetStatus(task.taskId)
         });

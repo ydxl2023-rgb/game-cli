@@ -622,6 +622,51 @@ namespace Oathx.Pathfinder
             return TryRouteAround(entry, new GridCell(x, z));
         }
 
+        /// <summary>Let an idle ally clear a narrow exit when the requester cannot detour.</summary>
+        internal bool TryYieldPassage(int id)
+        {
+            if (!entries.TryGetValue(id, out var leader) || leader.moving || leader.agent.passingGroup == 0
+                || !TryGetRouteCell(id, 0, out var next))
+                return false;
+
+            foreach (var pair in entries)
+            {
+                var ally = pair.Value;
+                if (ally == leader || ally.active || ally.moving || ally.agent.passingGroup != leader.agent.passingGroup
+                    || ally.agent.cellX != next.x || ally.agent.cellZ != next.z)
+                    continue;
+
+                // A one-cell step can block the next bend again. Find the first side exit.
+                var previous = new GridCell(leader.agent.cellX, leader.agent.cellZ);
+                for (int ahead = 1; ahead <= 4; ahead++)
+                {
+                    bool hasStep = TryGetRouteCell(id, ahead, out var forward);
+                    for (int direction = 0; direction < 4; direction++)
+                    {
+                        int x = next.x + (direction == 0 ? 1 : direction == 1 ? -1 : 0);
+                        int z = next.z + (direction == 2 ? 1 : direction == 3 ? -1 : 0);
+                        if (x == previous.x && z == previous.z || hasStep && x == forward.x && z == forward.z
+                            || !obstacles.CanTraverse(next.x, next.z, x, z) || !Free(pair.Key, next.x, next.z, x, z))
+                            continue;
+
+                        SetDestination(pair.Key, x, z);
+                        leader.waiting = f64.Zero;
+                        return true;
+                    }
+
+                    if (!hasStep || !Free(pair.Key, next.x, next.z, forward.x, forward.z))
+                        break;
+
+                    previous = next;
+                    next = forward;
+                }
+
+                return false;
+            }
+
+            return false;
+        }
+
         /// <summary>Opposing walkers sidestep before both searches select the same bypass.</summary>
         /// <param name="x">Current column.</param>
         /// <param name="z">Current row.</param>

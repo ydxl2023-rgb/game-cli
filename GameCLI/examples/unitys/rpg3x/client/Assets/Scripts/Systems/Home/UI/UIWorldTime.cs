@@ -52,6 +52,9 @@ public sealed class UIWorldTime : UIWidget<VMWorldTime>
         vm.WorldTimeText = string.Format(format.text, value.year, value.month, value.day,
             value.hour, value.minute, CommonText.Get(season));
 
+        if (value.daysToSeasonEnd == 0 && value.hour < 18)
+            vm.WorldTimeText = $"<size=50><b>{value.hour:00}:{value.minute:00}</b></size>\n{CommonText.Get(season)}末 18时首领来袭";
+
         return true;
     }
 }

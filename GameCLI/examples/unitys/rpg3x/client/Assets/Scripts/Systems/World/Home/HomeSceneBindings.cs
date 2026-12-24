@@ -143,6 +143,15 @@ public sealed class HomeSceneBindings : MonoBehaviour
     /// <summary>Two rising marks starting beside the affected character.</summary>
     public void ShowSpringHealing(Vector3 position)
     {
+        // Keep clinic pulses active even when the spring is hidden.
+        if (healing.transform.parent == lifeSpring)
+        {
+            healing.transform.SetParent(transform, false);
+            var main = healing.main;
+            main.simulationSpace = ParticleSystemSimulationSpace.World;
+            healing.Play();
+        }
+
         var pulse = new ParticleSystem.EmitParams
         {
             position = position + new Vector3(-0.45f, 1.35f, 0),

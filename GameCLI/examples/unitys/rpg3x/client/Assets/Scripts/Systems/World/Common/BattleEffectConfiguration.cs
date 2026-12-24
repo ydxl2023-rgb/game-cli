@@ -96,6 +96,12 @@ public static class BattleEffectConfiguration
         return ParseCommands(JArray.Parse(json));
     }
 
+    /// <summary>Use the normal effect parser and buff duration for each task navigation command.</summary>
+    public static IReadOnlyList<BattleEffectDefinition> Navigation(TaskAction[] actions)
+    {
+        return actions.Select(step => ParseCommand(new JArray(step.action, step.buffId))).ToArray();
+    }
+
     /// <summary>Resolve immediate commands for an exact configured skill rank.</summary>
     /// <param name="skillId">Skill group identifier.</param>
     /// <param name="level">Learned rank.</param>

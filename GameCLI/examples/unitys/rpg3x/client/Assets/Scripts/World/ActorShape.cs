@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using Oathx.Avatar;
+using Oathx.Battle.Maths;
 using UnityEngine;
 
 namespace Oathx.Battle.Render
@@ -24,6 +25,9 @@ namespace Oathx.Battle.Render
         /// <summary>Walk cycle shared by the hero weapon controllers.</summary>
         public const string walk = "walk";
 
+        /// <summary>Walking state shared by the village visitor controllers.</summary>
+        public const string walkState = "Walk";
+
         /// <summary>
         /// Speed threshold used by the original controller's locomotion transitions.
         /// </summary>
@@ -43,6 +47,9 @@ namespace Oathx.Battle.Render
         /// Armed resting animation state in the original controller.
         /// </summary>
         public const string fightState = "Fight";
+
+        /// <summary>Original equipment draw animation.</summary>
+        public const string equipChange = "EquipChange";
 
         /// <summary>Original death parameter.</summary>
         public const string dead = "dead";
@@ -137,6 +144,16 @@ namespace Oathx.Battle.Render
 
         /// <summary>Execution currently controlling animation speed.</summary>
         private long animationExecution;
+
+        /// <summary>Length of the active weapon or monster override for the Hit state.</summary>
+        private float hitLength;
+
+        /// <summary>Original clip markers converted before Unity callbacks are stripped.</summary>
+        public SkillTimeline hitTimeline
+        { get; private set; }
+
+        /// <summary>Presentation only. Skill eligibility belongs to the simulation.</summary>
+        private float reactionRemaining;
 
         /// <summary>Shared original death material, never mutated by an instance.</summary>
         private Material dissolveTemplate;
@@ -239,6 +256,9 @@ namespace Oathx.Battle.Render
             battleResources = resources;
         }
 
+        /// <summary>Duration of the weapon-specific override before runtime clipping.</summary>
+        public float equipDuration { get; private set; }
+
         /// <summary>Install preloaded skill resources and remove legacy animation callbacks.</summary>
         /// <param name="definitions">Exported event presentation data.</param>
         /// <param name="resources">Preloaded shared resources owned by the caller.</param>
@@ -258,6 +278,15 @@ namespace Oathx.Battle.Render
             for (int i = 0; i < overrides.Count; i++)
             {
                 var source = overrides[i].Value ? overrides[i].Value : overrides[i].Key;
+                if (source.name == ActorAnimationNames.equipChange)
+                    equipDuration = source.length;
+
+                if (overrides[i].Key.name == "Hit")
+                {
+                    hitLength = source.length;
+                    hitTimeline = ReadHitTimeline(source);
+                }
+
                 var clip = UnityEngine.Object.Instantiate(source);
                 clip.events = Array.Empty<AnimationEvent>();
                 skillClips.Add(clip);
@@ -288,9 +317,35 @@ namespace Oathx.Battle.Render
             footShadow.rotation = Quaternion.identity;
         }
 
+        /// <summary>Scale imported event positions with the motion, independently of the render frame rate.</summary>
+        private static SkillTimeline ReadHitTimeline(AnimationClip clip)
+        {
+            var duration = f64.Ratio(24, 100);
+            var events = new List<SkillFrameEvent>();
+            foreach (var marker in clip.events)
+            {
+                if (marker.functionName != nameof(SkillEventKind.AttackWindow))
+                    continue;
+
+                int position = Mathf.RoundToInt(Mathf.Clamp01(marker.time / clip.length) * 10000);
+                events.Add(SkillFrameEvent.AttackWindow(duration * f64.Ratio(position, 10000), marker.intParameter != 0));
+            }
+
+            return new SkillTimeline(duration, events);
+        }
+
+        /// <summary>Heroes and monsters use different clips bound to the same animator state.</summary>
+        public void PlayReaction(float duration)
+        {
+            reactionRemaining = duration;
+            animator.speed = hitLength > 0f ? hitLength / duration : 1f;
+            animator.Play("Hit", 0, 0f);
+        }
+
         /// <summary>Enter the original death state after logical skill cleanup.</summary>
         public virtual void PlayDeath()
         {
+            reactionRemaining = 0f;
             previous = current;
             model.SetActive(true);
             SetLocomotion(0f);
@@ -314,6 +369,7 @@ namespace Oathx.Battle.Render
         public void PlaySkill(long executionId, string state, float speed)
         {
             executionPresentations.Add(executionId, skillPresentations.Single(value => value.animation == state));
+            reactionRemaining = 0f;
             animationExecution = executionId;
             animator.speed = speed;
             Play(state);
@@ -477,6 +533,13 @@ namespace Oathx.Battle.Render
         /// <param name="interpolation">Fixed-step remainder fraction.</param>
         public void Update(float deltaTime, float interpolation)
         {
+            if (reactionRemaining > 0f)
+            {
+                reactionRemaining -= deltaTime;
+                if (reactionRemaining <= 0f)
+                    animator.speed = 1f;
+            }
+
             dissolve?.Update(deltaTime);
             if (shadowProperties != null)
             {
@@ -508,6 +571,31 @@ namespace Oathx.Battle.Render
                 footShadow.rotation = Quaternion.identity;
         }
 
+        /// <summary>Planted foot travels 0.33 units in one third of a second on the village Walk clip.</summary>
+        private const float walkContactSpeed = 0.99f;
+
+        /// <summary>Match a noncombat visitor's walk cycle to the simulated travel speed.</summary>
+        public void MoveVisitor(Vector3 point, float speed)
+        {
+            bool walking = speed > 0f;
+            SetLocomotion(speed, walking);
+            animator.speed = walking ? speed / walkContactSpeed : 1f;
+            if (walking != sampled)
+                animator.CrossFadeInFixedTime(walking ? ActorAnimationNames.walkState : ActorAnimationNames.idle, 0.1f, 0);
+
+            if (walking)
+            {
+                var direction = point - (sampled ? current : transform.localPosition);
+                direction.y = 0f;
+                Sample(point, direction);
+            }
+            else
+            {
+                sampled = false;
+                SetPosition(point);
+            }
+        }
+
         /// <summary>
         /// Change locomotion without restarting its state.
         /// </summary>
@@ -517,6 +605,9 @@ namespace Oathx.Battle.Render
         {
             if (animator)
             {
+                if (backpack && animationExecution == 0 && reactionRemaining <= 0f)
+                    animator.speed = walk && speed > 0f ? speed / walkContactSpeed : 1f;
+
                 // The legacy controller uses speed as a Run transition condition.
                 animator.SetFloat(ActorAnimationNames.speed, walk ? 0f : speed);
                 animator.SetBool(ActorAnimationNames.run, !walk && speed > ActorAnimationNames.movingSpeed);
@@ -576,9 +667,118 @@ namespace Oathx.Battle.Render
             previous = current = Vector3.zero;
         }
 
+        /// <summary>Hide the ground decal while this actor rides a flying mount.</summary>
+        public void ShowFootShadow(bool visible)
+        {
+            footShadowRenderer.enabled = visible;
+        }
+
+        /// <summary>Keep the original grip pose when moving a weapon to the spine.</summary>
+        private sealed class BackWeapon
+        {
+            private readonly Transform item;
+            private readonly Transform hand;
+            private readonly Pose grip;
+
+            public BackWeapon(Transform hand)
+            {
+                this.hand = hand;
+                item = hand.GetChild(0);
+                grip = new Pose(item.localPosition, item.localRotation);
+            }
+
+            public void Attach(Transform back, Vector3 position, Quaternion rotation)
+            {
+                item.SetParent(back, false);
+                item.SetLocalPositionAndRotation(position, rotation);
+            }
+
+            public void Draw()
+            {
+                Attach(hand, grip.position, grip.rotation);
+            }
+        }
+
+        private BackWeapon mainHand;
+        private BackWeapon shield;
+        private Transform backpack;
+
+        private readonly List<KeyValuePair<AnimationClip, AnimationClip>> armedMotions = new List<KeyValuePair<AnimationClip, AnimationClip>>();
+        private readonly List<KeyValuePair<AnimationClip, AnimationClip>> freeMotions = new List<KeyValuePair<AnimationClip, AnimationClip>>();
+
+        /// <summary>Keep combat and draw clips intact on this shape's private controller.</summary>
+        private void PrepareUnarmedMotions(AnimatorOverrideController unarmed)
+        {
+            var motions = new List<KeyValuePair<AnimationClip, AnimationClip>>();
+            unarmed.GetOverrides(motions);
+            foreach (var motion in motions)
+            {
+                if (!motion.Value || (motion.Key.name != ActorAnimationNames.idle && motion.Key.name != "Stand"
+                    && motion.Key.name != ActorAnimationNames.walkState && motion.Key.name != "Run"))
+                    continue;
+
+                var clip = UnityEngine.Object.Instantiate(motion.Value);
+                clip.events = Array.Empty<AnimationEvent>();
+                skillClips.Add(clip);
+                armedMotions.Add(new KeyValuePair<AnimationClip, AnimationClip>(motion.Key, skillController[motion.Key]));
+                freeMotions.Add(new KeyValuePair<AnimationClip, AnimationClip>(motion.Key, clip));
+            }
+        }
+
+        /// <summary>Use relaxed locomotion for both hidden and back-mounted weapons.</summary>
+        public void SetWeaponMotions(bool drawn, AnimatorOverrideController unarmed)
+        {
+            if (freeMotions.Count == 0)
+                PrepareUnarmedMotions(unarmed);
+
+            skillController.ApplyOverrides(drawn ? armedMotions : freeMotions);
+        }
+
+        /// <summary>Move equipped items between the hands and the back.</summary>
+        public void SetWeaponDrawn(bool drawn, Transform right, Transform left)
+        {
+            if (!backpack)
+            {
+                backpack = animator.GetComponentsInChildren<Transform>(true)
+                    .FirstOrDefault(bone => bone.name == "backpackShield01");
+                if (!backpack || right.childCount == 0 || left && left.childCount == 0)
+                {
+                    backpack = null;
+
+                    return;
+                }
+
+                mainHand = new BackWeapon(right);
+                if (left)
+                    shield = new BackWeapon(left);
+            }
+
+            if (drawn)
+            {
+                mainHand.Draw();
+                shield?.Draw();
+            }
+            else if (shield == null)
+                mainHand.Attach(backpack, new Vector3(-0.22f, 0.065f, -0.29f), Quaternion.Euler(-90f, 35f, 0f));
+            else
+            {
+                mainHand.Attach(backpack, new Vector3(0.44f, -0.085f, 0.31f), Quaternion.Euler(90f, 49f, 0f));
+                shield.Attach(backpack, new Vector3(-0.215f, -0.12f, 0f), Quaternion.Euler(-90f, 0f, -16f));
+            }
+        }
+
         /// <summary>Reset the existing controller and start with the original equipment pose.</summary>
         internal void Restore(ActorShape template, Transform parent)
         {
+            if (backpack)
+            {
+                mainHand.Draw();
+                shield?.Draw();
+            }
+
+            if (armedMotions.Count > 0)
+                skillController.ApplyOverrides(armedMotions);
+
             transform.SetParent(parent, false);
             transform.localScale = template.transform.localScale;
             heading = template.transform.localRotation;
@@ -598,6 +798,7 @@ namespace Oathx.Battle.Render
         /// <param name="armed">Whether the actor holds a drawn weapon.</param>
         private void ResetAnimator(bool armed)
         {
+            reactionRemaining = 0f;
             model.SetActive(true);
             animator.enabled = true;
             animator.Rebind();

@@ -20,3 +20,5 @@ description: RPG3X 项目中维护 ActorShape、角色外观、挂点、换装�
 检查 Idle、Fight、行走转弯、动作结束和死亡溶解。循环验证要观察首轮以后的骨骼变化。确认死亡立即解除导航占位，表现尾效可以继续。
 
 按需查阅 [actor-appearance](../../../examples/unitys/rpg3x/migration/modules/actor-appearance/README.md)、[weapon-switch](../../../examples/unitys/rpg3x/migration/modules/weapon-switch/README.md)、[death-dissolve](../../../examples/unitys/rpg3x/migration/modules/death-dissolve/README.md)。
+
+村庄非战斗角色共用 ActorShape.MoveVisitor。加伦、医师和木材顾客的走速由 propTask 的 walkSpeed 设置。当前 Walk 动画接触地面的脚掌约 1/3 秒后移 0.33 单位，按 0.99 单位/秒校准播放倍率。更换动作或模型比例时重新采样。验证从眩晕直接起步、停下恢复正常播放速度、转向与脚步，避免改动英雄巡逻及战斗速度。

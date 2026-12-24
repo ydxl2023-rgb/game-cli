@@ -44,7 +44,8 @@ public sealed partial class HomeWorld
                 continue;
 
             if (master.tasks.GetStatus(task.ID) == TaskStatus.Claimed
-                && TaskParameters.Read(task.ID).facilityId == facilityId)
+                && TaskParameters.Definition(task.ID).facilityId == facilityId
+                && TaskParameters.Definition(task.ID).productionSeconds == 0)
                 yield return task.ID;
         }
     }
@@ -97,9 +98,36 @@ public sealed partial class HomeWorld
         return true;
     }
 
+    /// <summary>Invite the first diner only when a portion can actually be sold.</summary>
+    internal void RefreshDining(MasterEntity master)
+    {
+        bool open = mealOffer.openAfter == 0 || master.tasks.GetStatus(mealOffer.openAfter) == TaskStatus.Claimed;
+        var sale = DirectorSystem.MealOrder(master.tasks.Capture(), mealOffer);
+        int reserve = mealOffer.reserveTaskId > 0 && master.tasks.GetStatus(mealOffer.reserveTaskId) != TaskStatus.Claimed
+            ? mealOffer.reservedQuantity : 0;
+        bool ready = sale != null && master.GetResourceValue(mealOffer.materialId) > reserve;
+        logic.SetDiningService(open && sale == null, ready ? TaskParameters.Definition(sale.taskId).senderRecruitId : 0);
+    }
+
+    /// <summary>Match the meal configured for visiting heroes.</summary>
+    private bool IsMealRecipe(int taskId)
+    {
+        if (taskId == 0)
+            return false;
+
+        var recipe = Config.Excel.taskConfig[taskId];
+
+        return recipe.Condition == "ProduceItem" && recipe.Rewards[0].Id == mealOffer.materialId;
+    }
+
     /// <summary>Close on departure and update only changed counters.</summary>
     private void UpdateProduction()
     {
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        int kitchen = mealOffer.facilityId;
+        bool cooking = activeTaskId != 0 && activity.facilityId == kitchen && IsMealRecipe(activeTaskId);
+        presentation.SetCooking(kitchen, cooking || IsMealRecipe(master.GetProductionRecipe(kitchen)));
+
         if (productionSite == 0)
             return;
 
@@ -112,7 +140,6 @@ public sealed partial class HomeWorld
             return;
         }
 
-        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         int seconds = master.GetProductionSeconds(productionSite);
         if (productionRevision == master.revision && productionSeconds == seconds)
             return;

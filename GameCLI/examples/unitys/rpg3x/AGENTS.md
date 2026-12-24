@@ -1,5 +1,7 @@
 # Rpg3x
 
+新增或调整任务时先执行 [任务开发工作流](../../../skills/oathx/rpg3x-tasks/SKILL.md)。优先组合已有配置，只有核实存在能力缺口后才扩展通用机制。
+
 Rpg3x development uses the [migration development Skill](../../../skills/oathx/rpg3x-migration/SKILL.md). For UI, scene and validation work, read its [historical corrections](../../../skills/oathx/rpg3x-migration/references/corrections.md). For character/combat work, also read its [Battle/Render contract](../../../skills/oathx/rpg3x-migration/references/battle-render.md). These distinguish confirmed product requirements from current implementation facts.
 
 Before writing or refactoring C#, study [the user-authored reference style](../../../skills/oathx/references/development/AUTHOR-STYLE.md). Match its direct workflow and avoid speculative defensive layers; retain the user’s explicit formatting corrections.

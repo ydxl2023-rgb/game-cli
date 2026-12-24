@@ -1,10 +1,8 @@
-using System;
-
 /// <summary>Shared preview and server pricing for introductory village letters.</summary>
 public static class MailTerms
 {
-    /// <summary>Recommended timber stock after a sale.</summary>
-    public const int reserve = 20;
+    /// <summary>Coins paid for each delivered log.</summary>
+    public const int unitPrice = 3;
 
     /// <summary>Evaluate a numbered choice against current spendable resources.</summary>
     /// <param name="id">Village letter identity.</param>
@@ -22,15 +20,15 @@ public static class MailTerms
         {
             case VillageLetter.Timber:
                 if (option == 1)
-                    logs = -20;
+                    logs = -2;
                 else if (option == 2)
-                    logs = -Math.Min(20, Math.Max(0, wood - Math.Max(reserve, locked)));
+                    logs = -1;
                 else
                     return option == 3;
 
-                coins = -logs * 3;
+                coins = -logs * unitPrice;
 
-                return logs < 0;
+                return wood + logs >= locked;
             case VillageLetter.Furnace:
                 if (option == 1)
                     coins = -30;

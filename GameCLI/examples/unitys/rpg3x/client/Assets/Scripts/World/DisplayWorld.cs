@@ -60,6 +60,17 @@ namespace Oathx.Battle.Render
         /// </summary>
         private readonly Dictionary<int, ActorShape> shapes = new Dictionary<int, ActorShape>();
 
+        /// <summary>Resolve a live shape for changes to its equipment pose.</summary>
+        internal bool TryGetShape(int actorId, out ActorShape shape)
+        {
+            return shapes.TryGetValue(actorId, out shape);
+        }
+
+        public ActorShape CloneShape(int actorId, Transform parent)
+        {
+            return shapes[actorId].Clone(parent);
+        }
+
         /// <summary>World-owned presentation of static battle effects.</summary>
         private BattlePresentation battlePresentation;
 
@@ -89,6 +100,9 @@ namespace Oathx.Battle.Render
         /// Resource unloading completion.
         /// </summary>
         public event Action closed;
+
+        /// <summary>Presentation overlays belong to one simulation.</summary>
+        internal readonly CombatHud combatHud = new CombatHud();
 
         /// <summary>
         /// Loading failure.
@@ -147,7 +161,8 @@ namespace Oathx.Battle.Render
         public virtual void AddShape(int actorId, ActorShape shape)
         {
             shapes.Add(actorId, shape);
-            shape.transform.gameObject.SetActive(false);
+            if (!(shape is BuildingShape))
+                shape.transform.gameObject.SetActive(false);
         }
 
         /// <summary>Replace a loaded appearance while preserving the displayed pose.</summary>
@@ -201,8 +216,23 @@ namespace Oathx.Battle.Render
                     continue;
                 }
 
+                if (cmd.op == RenderOp.Vitals)
+                {
+                    combatHud.Apply(cmd.actorId, cmd.readout);
+                    continue;
+                }
+
+                if (cmd.op == RenderOp.CombatText)
+                {
+                    if (TryGetView(cmd.actorId, out var recipient))
+                        combatHud.Show(cmd.actorId, recipient, cmd.readout);
+
+                    continue;
+                }
+
                 if (cmd.op == RenderOp.Despawn)
                 {
+                    combatHud.Remove(cmd.actorId);
                     battlePresentation?.RemoveActor(cmd.actorId);
                     ReleaseShape(shapes[cmd.actorId]);
                     shapes.Remove(cmd.actorId);
@@ -214,7 +244,9 @@ namespace Oathx.Battle.Render
                     if (!shapes.ContainsKey(cmd.actorId))
                         AddShape(cmd.actorId, CreateShape(cmd.actorType));
 
-                    shapes[cmd.actorId].transform.gameObject.SetActive(true);
+                    // Scene buildings retain their authored visibility when simulation actors spawn.
+                    if (!(shapes[cmd.actorId] is BuildingShape))
+                        shapes[cmd.actorId].transform.gameObject.SetActive(true);
                 }
 
                 var shape = shapes[cmd.actorId];
@@ -236,6 +268,8 @@ namespace Oathx.Battle.Render
                     else
                         shape.Play(cmd.animationName);
                 }
+                else if (cmd.op == RenderOp.Reaction)
+                    shape.PlayReaction(cmd.speed.Float);
                 else if (cmd.op == RenderOp.Hit)
                     shapes[cmd.sourceActorId].PlayHit(shape, cmd.executionId, cmd.frameEvent);
                 else if (cmd.op == RenderOp.SkillEvent)
@@ -261,6 +295,7 @@ namespace Oathx.Battle.Render
                 foreach (var shape in shapes.Values)
                     shape.Update(deltaTime, interpolation);
                 battlePresentation?.Update(deltaTime);
+                combatHud.Update(this, deltaTime);
             }
         }
 
@@ -278,6 +313,12 @@ namespace Oathx.Battle.Render
             return found;
         }
 
+        /// <summary>Turn a stationary speaker towards a conversation partner.</summary>
+        protected void FaceSpeaker(int id, Vector3 direction)
+        {
+            shapes[id].SetEulerAngles(Quaternion.LookRotation(direction).eulerAngles);
+        }
+
         /// <summary>
         /// Release owned presentation resources.
         /// </summary>
@@ -287,6 +328,7 @@ namespace Oathx.Battle.Render
             {
                 SetState(DisplayWorldState.Unloading);
 
+                combatHud.Dispose();
                 battlePresentation?.Dispose();
                 battlePresentation = null;
                 foreach (var shape in shapes.Values)

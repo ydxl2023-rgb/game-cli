@@ -10,6 +10,7 @@ public sealed class TalentSystem : RuntimeSystem
     /// <returns>True when the action was accepted.</returns>
     public override bool OnActive()
     {
+        Subscribe<HeroPromoted>(OnPromoted);
         Subscribe<ReqOpenTalent>(OnOpen);
         Subscribe<ReqCloseTalent>(OnClose);
         Subscribe<ReqAllocateTalent>(OnAllocate);
@@ -51,6 +52,32 @@ public sealed class TalentSystem : RuntimeSystem
             talent.Refresh(response.hero);
 
         return true;
+    }
+
+    /// <summary>Offer the newly unlocked lesson once, without spending the player's point.</summary>
+    private bool OnPromoted(HeroPromoted request)
+    {
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        var player = master.GetHero(request.heroId);
+        var hero = player.Capture();
+        int guide = TalentRules.Guide(hero, request.previousLevel);
+        var ui = UISystem.GetSingleton();
+
+        if (ui.TryGetWidget<UITalent>(out var page))
+        {
+            if (guide != 0)
+                page.Guide(player, request.previousLevel);
+            else
+                page.Refresh(hero);
+
+            return true;
+        }
+
+        return guide != 0 && ui.OpenWidget<UITalent>(widget =>
+        {
+            if (widget)
+                widget.Guide(player, request.previousLevel);
+        });
     }
 
     /// <summary>Open the tree of the selected hero.</summary>
@@ -103,6 +130,7 @@ public sealed class TalentSystem : RuntimeSystem
             revision = master.revision,
             heroId = request.heroId,
             talentId = request.talentId,
+            action = request.action,
             reset = request.reset
         });
 
@@ -131,6 +159,9 @@ public sealed class ReqAllocateTalent : UIRequestEvent
     /// <summary>Selected talent.</summary>
     public int talentId;
 
+    /// <summary>Single rank, refund or recommendation.</summary>
+    public TalentAction action;
+
     /// <summary>Confirmed reset.</summary>
     public bool reset;
 }
@@ -140,4 +171,11 @@ public sealed class HeroTalentsChanged : IEvent
 {
     /// <summary>Updated hero.</summary>
     public int heroId;
+}
+
+/// <summary>The player earned one or more levels in a committed kill batch.</summary>
+public sealed class HeroPromoted : IEvent
+{
+    public int heroId;
+    public int previousLevel;
 }

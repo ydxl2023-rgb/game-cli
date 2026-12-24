@@ -9,6 +9,9 @@ public sealed class TaskChanged : IEvent
     public TaskData task
     { get; set; }
 
+    /// <summary>Completed expedition whose cargo just arrived.</summary>
+    public int expeditionId { get; set; }
+
     /// <summary>Derived current task state.</summary>
     public TaskStatus status
     { get; set; }
@@ -62,6 +65,12 @@ public sealed class TaskRequestFailed : IEvent
 /// <summary>Request a task interaction at the player's logical position.</summary>
 public sealed class TaskInteractRequested : IEvent
 {
+    /// <summary>One-based crop bed selected in Home.</summary>
+    public int plotId { get; set; }
+
+    /// <summary>Logical minute of the farm interaction.</summary>
+    public long villageMinute { get; set; }
+
     /// <summary>Damaged world building for a paid reconstruction.</summary>
     public int buildingId
     { get; set; }
@@ -77,6 +86,9 @@ public sealed class TaskInteractRequested : IEvent
     /// <summary>Interaction requested by the player.</summary>
     public TaskOperation operation
     { get; set; }
+
+    /// <summary>Consumable that supplied this skill.</summary>
+    public int itemId { get; set; }
 
     /// <summary>Skill completing the environmental interaction.</summary>
     public int skillId

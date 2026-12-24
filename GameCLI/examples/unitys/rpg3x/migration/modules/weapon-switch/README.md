@@ -11,3 +11,9 @@ ActorShapeFactory始终创建去除AnimationEvent的运行时clip副本；初始
 资源保留原目录及GUID，新增24项。既有AlphaBlend/AlphaBlend_2Pass已适配SRPDefaultUnlit，无需本次再改shader。原工程一项OnAnimationEvent("Hide")没有接收实现，明确审计后跳过；既有材质缺失纹理保持原始问题记录，未造替代资源。资源、事件与运行证据位于runs/20261209-weapon-switch，外观资源审计位于runs/20261209-weapon-preview。
 
 验收：真实登录Home，物理E键切换及逐方案循环，六方案模型/控制器/实际Attack1片段/逻辑时长一致，旧模型释放，位置不变，正确回Fight或Idle；物理Q键在攻击中反向切换，旧执行终止且输入对象/朝向保持；准备阶段异常送达失败回调；Hero.Capture前后一致；加载中关闭无遗留。Unity PASS ALL，Console 0 error，CodeVerify 0 error。未做Player构建；不是正式装备穿戴或其他职业技能业务。临时探针归档后移除。
+
+## Home 巡逻英雄拔武器
+
+加伦等配置 peaceful 的剑盾英雄巡逻时将原剑盾挂在 Boy01 的 backpackShield01 上，其他驻村英雄仍隐藏手持武器。接敌后停止巡逻，播放旧工程的 EquipChange，在动作进度达到 45% 时将剑盾移回原手部挂点并恢复握持姿势。逻辑层按对应动画片段长度换算等待帧数，等待结束才允许攻击。连续换目标无需反复拔武器。恢复巡逻或死亡时收起武器。村长手动切换和关卡战斗沿用原流程。
+
+原始动画来自 Art/Controller/Animations 和 Art/Heros/Boy01/Animations。双手剑时长约 1.33 秒，其余形态约 1.17 秒。无武器形态保留动画资源，空手角色跳过拔武器等待。

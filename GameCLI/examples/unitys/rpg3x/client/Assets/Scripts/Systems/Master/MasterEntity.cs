@@ -80,6 +80,12 @@ public sealed class MasterEntity : XEntity
     /// <summary>Persistent building entities indexed by authored identity.</summary>
     private readonly Dictionary<int, BuildingEntity> buildings = new Dictionary<int, BuildingEntity>();
 
+    /// <summary>Check the saved defense outcome without cloning the entire world each tick.</summary>
+    public bool HasDefended(int taskId)
+    {
+        return worldCheckpoint?.defenseTaskId == taskId && !worldCheckpoint.monsters.Any(enemy => enemy.defenseMember);
+    }
+
     /// <summary>Independent copy of the latest committed Home checkpoint.</summary>
     public HomeWorldCheckpoint homeWorld
     {
@@ -119,6 +125,9 @@ public sealed class MasterEntity : XEntity
     /// Player resource quantities.
     /// </summary>
     private Dictionary<int, long> resources = new Dictionary<int, long>();
+
+    /// <summary>Crop maturity by occupied plot.</summary>
+    public Dictionary<int, long> crops { get; private set; } = new Dictionary<int, long>();
 
     /// <summary>
     /// Independent chapter progress records.
@@ -221,6 +230,7 @@ public sealed class MasterEntity : XEntity
         bag.Restore(data.bag);
         heros = nextHeros;
         resources = nextResources;
+        crops = data.crops ?? new Dictionary<int, long>();
         chapters = nextChapters;
         pid = data.pid;
         vip = data.vip;
@@ -255,6 +265,12 @@ public sealed class MasterEntity : XEntity
 
         production = CopyOrders(response.production);
         tasks.Apply(response.tasks);
+        if (response.bag != null)
+            bag.Restore(response.bag);
+
+        if (response.crops != null)
+            crops = response.crops;
+
         unlockedFacilities = new HashSet<int>(response.unlockedFacilities);
         resources = new Dictionary<int, long>(response.resources);
         revision = response.revision;
@@ -399,6 +415,18 @@ public sealed class MasterEntity : XEntity
         return TaskParameters.GetReserve(tasks.Capture(), resourceId);
     }
 
+    /// <summary>Find the active recipe even after the player leaves the kitchen.</summary>
+    public int GetProductionRecipe(int facilityId)
+    {
+        foreach (var order in production)
+        {
+            if (order.facilityId == facilityId && order.finishAt > DateTimeOffset.UtcNow.ToUnixTimeMilliseconds())
+                return order.taskId;
+        }
+
+        return 0;
+    }
+
     /// <summary>Count orders at one facility.</summary>
     /// <param name="facilityId">Configured facility.</param>
     /// <returns>Pending orders including the active one.</returns>
@@ -451,6 +479,7 @@ public sealed class MasterEntity : XEntity
             recoveredFromBackup = recoveredFromBackup,
             heros = GetHeros().Select(hero => hero.Capture()).ToList(),
             resources = GetResources(),
+            crops = new Dictionary<int, long>(crops),
             unlockedFacilities = GetUnlockedFacilities(),
             chapters = GetChapters().ToDictionary(chapter => chapter.chapterId)
         };
@@ -508,12 +537,29 @@ public sealed class MasterEntity : XEntity
         var result = new HomeWorldCheckpoint
         {
             worldId = source.worldId,
+            meals = new System.Collections.Generic.Dictionary<int, long>(source.meals),
+            fallenHeroes = new System.Collections.Generic.List<int>(source.fallenHeroes),
             elapsedRaw = source.elapsedRaw,
             lumberWorkRaw = source.lumberWorkRaw,
+            defenseTaskId = source.defenseTaskId,
+            nextSiegeMinute = source.nextSiegeMinute,
             killCount = source.killCount,
             damageRandomState = source.damageRandomState,
             spawnRandomState = source.spawnRandomState
         };
+
+        foreach (var item in source.recoveries)
+        {
+            result.recoveries.Add(new HeroRecovery
+            {
+                heroId = item.heroId,
+                surgery = item.surgery,
+                ticks = item.ticks,
+                xRaw = item.xRaw,
+                zRaw = item.zRaw,
+                hpRaw = item.hpRaw
+            });
+        }
 
         foreach (var value in source.events)
         {
@@ -546,6 +592,9 @@ public sealed class MasterEntity : XEntity
                 yRaw = value.yRaw,
                 zRaw = value.zRaw,
                 hpRaw = value.hpRaw,
+                defenseMember = value.defenseMember,
+                targetBuildingId = value.targetBuildingId,
+                nightRaider = value.nightRaider,
                 hasEnteredVillage = value.hasEnteredVillage
             });
         }

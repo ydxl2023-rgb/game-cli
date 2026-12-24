@@ -41,6 +41,9 @@ namespace Oathx.Battle.Render
         /// <summary>Persistent effects authored under the completed model.</summary>
         private GameObject ambient;
 
+        /// <summary>Recipe-driven plume on the completed building.</summary>
+        private ParticleSystem cookingSmoke;
+
         /// <summary>Presentation time remaining; paused with the world.</summary>
         public float remaining { get; private set; }
 
@@ -134,19 +137,34 @@ namespace Oathx.Battle.Render
             {
                 var effects = filter.transform.Find("BuildingEffects");
                 ambient = Object.Instantiate(template.gameObject, effects ? effects : filter.transform, false);
+                var outlet = ambient.transform.Find("InnChimney/CookingSmoke");
+                if (outlet)
+                    cookingSmoke = outlet.GetComponent<ParticleSystem>();
+            }
+        }
+
+        /// <summary>Stop new puffs at completion while existing ones drift away.</summary>
+        public void SetCooking(bool active)
+        {
+            if (cookingSmoke)
+            {
+                var emission = cookingSmoke.emission;
+                if (emission.enabled != active)
+                    emission.enabled = active;
             }
         }
 
         /// <summary>Light only the masked panes of a completed, standing building.</summary>
         /// <param name="lit">Whether the building has power at night.</param>
-        public void SetWindowLight(bool lit)
+        /// <param name="intensity">Multiplier for the authored pane emission.</param>
+        public void SetWindowLight(bool lit, float intensity = 1f)
         {
             var material = materials[0];
             if (!isComplete || !material.IsKeywordEnabled("_EMISSION"))
                 return;
 
             renderer.GetPropertyBlock(windows, 0);
-            windows.SetColor("_EmissionColor", lit ? material.GetColor("_EmissionColor") : Color.black);
+            windows.SetColor("_EmissionColor", lit ? material.GetColor("_EmissionColor") * intensity : Color.black);
             renderer.SetPropertyBlock(windows, 0);
         }
 
@@ -193,6 +211,7 @@ namespace Oathx.Battle.Render
                 Object.Destroy(ambient);
 
             ambient = null;
+            cookingSmoke = null;
             if (effect)
                 Object.Destroy(effect);
 

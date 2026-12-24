@@ -9,6 +9,9 @@ public sealed class WorldSpawnConfigure
     public int id
     { get; set; }
 
+    /// <summary>Initial building objective. Zero uses the shared village priority.</summary>
+    public int targetBuildingId { get; set; }
+
     /// <summary>Original character candidates in configured sampling order.</summary>
     public IReadOnlyList<WorldSpawnCandidate> candidates
     { get; set; }
@@ -42,8 +45,21 @@ public sealed class WorldSpawnCandidate
     public int characterId
     { get; set; }
 
+    /// <summary>Profession pool for deployed heroes.</summary>
+    public BattlePower power { get; set; }
+
+    /// <summary>Use the original boss plate.</summary>
+    public bool boss { get; set; }
+
+    /// <summary>Duration of the authored draw before village combat.</summary>
+    public f64 equipDuration { get; set; }
+
     /// <summary>Equipped weapon form required by conditional skills.</summary>
     public SkillCastCondition weaponCondition
+    { get; set; }
+
+    /// <summary>Attack window markers from this appearance's Hit override.</summary>
+    public SkillTimeline hitTimeline
     { get; set; }
 
     /// <summary>Configured level-one skills with character animation timing.</summary>
@@ -131,6 +147,9 @@ public sealed class WorldSkillConfigure
         return definition;
     }
 
+    /// <summary>Talent unlocking this defender action, or zero for a base skill.</summary>
+    public int unlockTalent { get; set; }
+
     /// <summary>Template copied for each actor.</summary>
     public ActorSkill skill
     { get; set; }
@@ -166,6 +185,10 @@ public sealed class WorldSkillConfigure
     /// <summary>Fraction of maximum mana charged by the authored cost expression.</summary>
     public f64 manaRate
     { get; set; }
+
+    /// <summary>Flat class resource cost from the skill rank.</summary>
+    public BattlePower pool { get; set; }
+    public f64 cost { get; set; }
 
     /// <summary>Damage multiplier percentage.</summary>
     public f64 damageRate

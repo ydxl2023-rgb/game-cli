@@ -7,10 +7,6 @@ public partial class VMCharacter : VM
     [Binding]
     ButtonClick closeClick;
 
-    /// <summary>Open skills for this hero.</summary>
-    [Binding]
-    ButtonClick skillClick;
-
     /// <summary>Request the best compatible outfit.</summary>
     [Binding]
     ButtonClick wearClick;

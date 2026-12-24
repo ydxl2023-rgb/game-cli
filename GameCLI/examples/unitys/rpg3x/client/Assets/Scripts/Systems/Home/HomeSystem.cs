@@ -16,6 +16,9 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// </summary>
     private HomeWorld world;
 
+    /// <summary>Show a suspension once per shift without masking subsequent objective updates.</summary>
+    private int notifiedFacility;
+
     /// <summary>Last immutable checkpoint submitted to the local session.</summary>
     private HomeWorldCheckpoint submitted;
 
@@ -29,6 +32,8 @@ public sealed partial class HomeSystem : RuntimeSystem
         Subscribe<HomeEntered>(OnHomeEntered);
         Subscribe<HeroSkillsChanged>(OnHeroSkillsChanged);
         Subscribe<HomeKillsSettled>(OnKillsSettled);
+        Subscribe<HomeMealServed>(OnMealServed);
+        Subscribe<HomeMedicineSold>(OnMedicineSold);
         Subscribe<HeroTalentsChanged>(OnTalentsChanged);
         Subscribe<HeroEquipmentChanged>(OnEquipmentChanged);
         Subscribe<ProductionChanged>(OnProductionChanged);
@@ -104,6 +109,18 @@ public sealed partial class HomeSystem : RuntimeSystem
         world?.Shutdown();
     }
 
+    /// <summary>Deliver the receipt to the active Home simulation.</summary>
+    private bool OnMealServed(HomeMealServed receipt)
+    {
+        return world != null && world.ShowMeal(receipt.heroId);
+    }
+
+    /// <summary>Supply a waiting patient after the sale is confirmed.</summary>
+    private bool OnMedicineSold(HomeMedicineSold receipt)
+    {
+        return world != null && world.SupplyPatients(receipt.sale);
+    }
+
     /// <summary>Forward the receipt to the simulation at its next completed frame.</summary>
     /// <param name="receipt">Settled kill batch.</param>
     /// <returns>Whether the world accepted the receipt.</returns>
@@ -158,11 +175,15 @@ public sealed partial class HomeSystem : RuntimeSystem
             if (widget && IsActive())
             {
                 var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+                widget.dayStartHour = world.dayStartHour;
                 widget.cast = world.RequestSkillSlot;
                 widget.openMail = world.OpenMail;
                 InstallMail(widget, master);
                 world.InstallCampfire(widget);
                 widget.Invalidate(master);
+                notifiedFacility = master.tasks.restingFacility;
+                if (notifiedFacility != 0)
+                    widget.ShowSkillFeedback(widget.RestNotice(notifiedFacility));
 
                 UISystem.GetSingleton().OpenWidget<UIWorldTime>(clock =>
                 {
@@ -200,8 +221,16 @@ public sealed partial class HomeSystem : RuntimeSystem
             return true;
         }
 
+        if (result.operation == TaskOperation.Sow || result.operation == TaskOperation.Harvest
+            || result.operation == TaskOperation.DrawWater || result.operation == TaskOperation.WaterPlot)
+            return world.ShowFarmReceipt(result.operation, master);
+
         if (result.operation == TaskOperation.Collect)
+        {
+            world.RefreshDining(master);
+
             return widget.ShowSkillFeedback("生产完成，已放入背包");
+        }
 
         return widget.ShowSkillFeedback(result.operation == TaskOperation.Purchase ? "购买成功" : "已加入生产队列");
     }
@@ -213,26 +242,52 @@ public sealed partial class HomeSystem : RuntimeSystem
     {
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         world?.RefreshFacilities();
+        int resting = master.tasks.restingFacility;
         if (mail && startingMailTask != 0 && result.task?.taskId != startingMailTask)
         {
+            var letter = TaskParameters.Definition(startingMailTask);
+            var step = master.tasks.PendingStep(letter);
+            if (step?.waitingForNpc == true)
+                resting = TaskParameters.Definition(step.taskId).facilityId;
+
             startingMailTask = 0;
             mail.FinishStart();
             mail.Close();
-            if (result.task != null)
+            if (result.task != null && (letter.followUps == null || step?.taskId == result.task.taskId))
                 world.GuideTask(result.task.taskId);
         }
 
         if (mail)
+        {
+            if (result.task != null && Config.Excel.taskConfig[result.task.taskId].Condition == "CollectMail")
+                mail.synchronized = false;
+
             SendMail(MailAction.Sync);
+        }
 
         if (!UISystem.GetSingleton().TryGetWidget<UIHome>(out var widget))
             return false;
 
         widget.Invalidate(master);
-        if (result.status == TaskStatus.Ready)
+        bool changed = resting != notifiedFacility;
+        notifiedFacility = resting;
+        if (resting != 0 && (changed || result.task == null
+            || TaskParameters.Definition(result.task.taskId).guide == "Raid"))
+            return widget.ShowSkillFeedback(widget.RestNotice(resting));
+
+        if (result.expeditionId > 0)
+        {
+            var config = Config.Excel.taskConfig[result.expeditionId];
+            var mission = TaskParameters.Read(result.expeditionId);
+            var shops = ((HomeDisplayWorld)world.displayWorld).tradeRoute.businesses;
+            var shop = Array.Find(shops, item => item.materialId == mission.materialId);
+            var cargo = config.Rewards.Find(item => item.Id == mission.materialId);
+            widget.ShowSkillFeedback($"第 {mission.levelNumber} 关胜利，{shop.materialName} +{cargo.Num} 已入库");
+        }
+        else if (result.status == TaskStatus.Ready)
             widget.ShowSkillFeedback("任务条件已完成，点击任务按钮领取奖励并解锁。");
         else if (result.task == null)
-            widget.ShowSkillFeedback("当前任务线已完成。");
+            widget.ShowSkillFeedback("暂时没有急事，留意来信和夜间火堆。");
         else
             widget.ShowSkillFeedback(CommonText.GetConfigured(Config.Excel.taskConfig[result.task.taskId].Description));
 
@@ -244,7 +299,7 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <returns>Whether the world accepted its target.</returns>
     private bool OnTaskGuide(TaskGuideRequested request)
     {
-        return world != null && world.GuideTask(request.taskId);
+        return world != null && world.GuideTask(request.taskId, fromTaskBar: true);
     }
 
     /// <summary>Explain a rejected server interaction without changing task progress.</summary>
@@ -291,6 +346,18 @@ public sealed partial class HomeSystem : RuntimeSystem
     /// <returns>True after publishing the intention.</returns>
     private bool OnTask(ReqHomeTask request)
     {
+        world?.StopLogging();
+
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        var task = master.tasks.GetCurrentTask();
+        if (task == null && master.tasks.restingFacility != 0)
+            return UISystem.GetSingleton().TryGetWidget<UIHome>(out var widget)
+                && widget.ShowSkillFeedback(widget.RestNotice(master.tasks.restingFacility));
+
+        if (task == null || Config.Excel.taskConfig[task.taskId].Condition == "ServeCustomers"
+            && TaskParameters.Definition(task.taskId).senderRecruitId == 0)
+            return world.ShowTownReport(master);
+
         XPluginUtility.FireEvent(new TaskActionRequested());
 
         return true;

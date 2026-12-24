@@ -11,7 +11,8 @@
       "Parameters": "{\"$type\":\"Zombie.Table.task.EmptyCondition\"}",
       "GuideID": 0,
       "Rewards": [],
-      "AutoReceive": 0
+      "AutoReceive": 0,
+      "TaskType": "Branch"
     },
     "60002": {
       "ID": 60002,
@@ -23,7 +24,8 @@
       "Parameters": "{\"$type\":\"Zombie.Table.task.EmptyCondition\"}",
       "GuideID": 0,
       "Rewards": [],
-      "AutoReceive": 0
+      "AutoReceive": 0,
+      "TaskType": "Branch"
     },
     "60003": {
       "ID": 60003,
@@ -35,7 +37,8 @@
       "Parameters": "{\"$type\":\"Zombie.Table.task.EmptyCondition\"}",
       "GuideID": 0,
       "Rewards": [],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Branch"
     },
     "60004": {
       "ID": 60004,
@@ -47,7 +50,8 @@
       "Parameters": "{\"$type\":\"Zombie.Table.task.OneParamCondition\",\"Param1\":125}",
       "GuideID": 0,
       "Rewards": [],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Branch"
     },
     "60101": {
       "ID": 60101,
@@ -64,7 +68,8 @@
           "Num": 20
         }
       ],
-      "AutoReceive": 0
+      "AutoReceive": 0,
+      "TaskType": "Branch"
     },
     "60102": {
       "ID": 60102,
@@ -85,7 +90,8 @@
           "Num": 50
         }
       ],
-      "AutoReceive": 0
+      "AutoReceive": 0,
+      "TaskType": "Branch"
     },
     "60103": {
       "ID": 60103,
@@ -102,7 +108,8 @@
           "Num": 10
         }
       ],
-      "AutoReceive": 0
+      "AutoReceive": 0,
+      "TaskType": "Branch"
     },
     "60104": {
       "ID": 60104,
@@ -119,7 +126,8 @@
           "Num": 10
         }
       ],
-      "AutoReceive": 0
+      "AutoReceive": 0,
+      "TaskType": "Branch"
     },
     "60105": {
       "ID": 60105,
@@ -136,7 +144,8 @@
           "Num": 10
         }
       ],
-      "AutoReceive": 0
+      "AutoReceive": 0,
+      "TaskType": "Branch"
     },
     "60106": {
       "ID": 60106,
@@ -153,7 +162,8 @@
           "Num": 1
         }
       ],
-      "AutoReceive": 0
+      "AutoReceive": 0,
+      "TaskType": "Branch"
     },
     "60112": {
       "ID": 60112,
@@ -170,7 +180,8 @@
           "Num": 10
         }
       ],
-      "AutoReceive": 0
+      "AutoReceive": 0,
+      "TaskType": "Branch"
     },
     "60113": {
       "ID": 60113,
@@ -187,7 +198,8 @@
           "Num": 100
         }
       ],
-      "AutoReceive": 0
+      "AutoReceive": 0,
+      "TaskType": "Branch"
     },
     "60114": {
       "ID": 60114,
@@ -204,7 +216,8 @@
           "Num": 100
         }
       ],
-      "AutoReceive": 0
+      "AutoReceive": 0,
+      "TaskType": "Branch"
     },
     "60107": {
       "ID": 60107,
@@ -221,7 +234,8 @@
           "Num": 10
         }
       ],
-      "AutoReceive": 0
+      "AutoReceive": 0,
+      "TaskType": "Branch"
     },
     "60108": {
       "ID": 60108,
@@ -242,7 +256,8 @@
           "Num": 50
         }
       ],
-      "AutoReceive": 0
+      "AutoReceive": 0,
+      "TaskType": "Branch"
     },
     "60109": {
       "ID": 60109,
@@ -259,7 +274,8 @@
           "Num": 10
         }
       ],
-      "AutoReceive": 0
+      "AutoReceive": 0,
+      "TaskType": "Branch"
     },
     "60110": {
       "ID": 60110,
@@ -276,7 +292,8 @@
           "Num": 10
         }
       ],
-      "AutoReceive": 0
+      "AutoReceive": 0,
+      "TaskType": "Branch"
     },
     "60111": {
       "ID": 60111,
@@ -293,16 +310,17 @@
           "Num": 400
         }
       ],
-      "AutoReceive": 0
+      "AutoReceive": 0,
+      "TaskType": "Branch"
     },
     "62001": {
       "ID": 62001,
       "NumID": 62001,
-      "Order": 2,
+      "Order": 16,
       "Description": "2026846462",
       "Condition": "RepairFacility",
       "Target": 1,
-      "Parameters": "{\"facilityId\":1,\"costs\":[],\"unlockFacilities\":[1]}",
+      "Parameters": "{\"facilityId\":1,\"costs\":[],\"unlockFacilities\":[1],\"repairWood\":2,\"shortageGuide\":\"Board\",\"facilityAction\":true,\"readyLabel\":\"\\u4fee\\u590d\",\"caption\":\"\\u4fee\\u590d \\u00b7 \\u6728\\u6750 {0}\"}",
       "GuideID": 0,
       "Rewards": [
         {
@@ -310,28 +328,39 @@
           "Num": 10
         }
       ],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Main"
     },
     "62002": {
       "ID": 62002,
       "NumID": 62002,
-      "Order": 5,
+      "Order": 8,
       "Description": "665873440",
       "Condition": "RepairFacility",
       "Target": 1,
-      "Parameters": "{\"facilityId\":2,\"unlockFacilities\":[2]}",
+      "Parameters": "{\"facilityId\":2,\"unlockFacilities\":[2],\"shortageGuide\":\"Board\",\"facilityAction\":true,\"readyLabel\":\"\\u4fee\\u590d\",\"caption\":\"\\u4fee\\u590d \\u00b7 \\u6728\\u6750 {0}\",\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}]}",
       "GuideID": 0,
-      "Rewards": [],
-      "AutoReceive": 1
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 10
+        },
+        {
+          "Id": 70002,
+          "Num": 2
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Main"
     },
     "62003": {
       "ID": 62003,
       "NumID": 62003,
-      "Order": 5,
+      "Order": 2,
       "Description": "44454194",
       "Condition": "RepairFacility",
       "Target": 1,
-      "Parameters": "{\"facilityId\":3,\"costs\":[{\"id\":70001,\"number\":5}],\"unlockFacilities\":[3]}",
+      "Parameters": "{\"facilityId\":3,\"costs\":[],\"unlockFacilities\":[3],\"shortageGuide\":\"Board\",\"facilityAction\":true,\"readyLabel\":\"\\u4fee\\u590d\",\"caption\":\"\\u4fee\\u590d \\u00b7 \\u6728\\u6750 {0}\",\"repairWood\":2}",
       "GuideID": 0,
       "Rewards": [
         {
@@ -339,16 +368,17 @@
           "Num": 10
         }
       ],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Main"
     },
     "62004": {
       "ID": 62004,
       "NumID": 62004,
-      "Order": 13,
+      "Order": 23,
       "Description": "626268568",
-      "Condition": "InteractFacility",
+      "Condition": "UnlockFacility",
       "Target": 1,
-      "Parameters": "{\"facilityId\":4,\"costs\":[{\"id\":70001,\"number\":5}],\"unlockFacilities\":[4]}",
+      "Parameters": "{\"facilityId\":4,\"costs\":[{\"id\":70001,\"number\":5}],\"unlockFacilities\":[4],\"caption\":\"\\u89e3\\u9501\\u72ee\\u9e6b\",\"duration\":1,\"facilityAction\":true,\"activity\":true,\"readyLabel\":\"\\u89e3\\u9501\"}",
       "GuideID": 0,
       "Rewards": [
         {
@@ -356,16 +386,17 @@
           "Num": 10
         }
       ],
-      "AutoReceive": 0
+      "AutoReceive": 1,
+      "TaskType": "Main"
     },
     "62005": {
       "ID": 62005,
       "NumID": 62005,
-      "Order": 17,
+      "Order": 20,
       "Description": "1419580622",
       "Condition": "RepairFacility",
       "Target": 1,
-      "Parameters": "{\"facilityId\":5,\"costs\":[{\"id\":70001,\"number\":5}],\"unlockFacilities\":[5]}",
+      "Parameters": "{\"facilityId\":5,\"costs\":[{\"id\":70001,\"number\":5}],\"unlockFacilities\":[5],\"followUps\":[64006,64007],\"shortageGuide\":\"Board\",\"facilityAction\":true,\"readyLabel\":\"\\u4fee\\u590d\",\"caption\":\"\\u4fee\\u590d \\u00b7 \\u6728\\u6750 {0}\"}",
       "GuideID": 0,
       "Rewards": [
         {
@@ -373,16 +404,17 @@
           "Num": 10
         }
       ],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Daily"
     },
     "62006": {
       "ID": 62006,
       "NumID": 62006,
-      "Order": 21,
+      "Order": 30,
       "Description": "2124648096",
       "Condition": "RepairFacility",
       "Target": 1,
-      "Parameters": "{\"facilityId\":7,\"costs\":[{\"id\":70001,\"number\":10}],\"unlockFacilities\":[7]}",
+      "Parameters": "{\"facilityId\":7,\"costs\":[{\"id\":70001,\"number\":10}],\"unlockFacilities\":[7],\"followUps\":[64012,64013],\"shortageGuide\":\"Board\",\"facilityAction\":true,\"readyLabel\":\"\\u4fee\\u590d\",\"caption\":\"\\u4fee\\u590d \\u00b7 \\u6728\\u6750 {0}\"}",
       "GuideID": 0,
       "Rewards": [
         {
@@ -390,16 +422,17 @@
           "Num": 10
         }
       ],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Daily"
     },
     "62007": {
       "ID": 62007,
       "NumID": 62007,
-      "Order": 22,
+      "Order": 27,
       "Description": "199323482",
       "Condition": "RepairFacility",
       "Target": 1,
-      "Parameters": "{\"facilityId\":8,\"costs\":[{\"id\":70001,\"number\":10}],\"unlockFacilities\":[8]}",
+      "Parameters": "{\"facilityId\":8,\"costs\":[{\"id\":70001,\"number\":10}],\"unlockFacilities\":[8],\"followUps\":[64010,64011],\"shortageGuide\":\"Board\",\"facilityAction\":true,\"readyLabel\":\"\\u4fee\\u590d\",\"caption\":\"\\u4fee\\u590d \\u00b7 \\u6728\\u6750 {0}\"}",
       "GuideID": 0,
       "Rewards": [
         {
@@ -407,7 +440,8 @@
           "Num": 10
         }
       ],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Daily"
     },
     "59001": {
       "ID": 59001,
@@ -416,79 +450,90 @@
       "Description": "1221532607",
       "Condition": "LearnSkill",
       "Target": 1,
-      "Parameters": "{\"skillId\":16001,\"facilityId\":0}",
+      "Parameters": "{\"skillId\":16001,\"facilityId\":0,\"guide\":\"Skill\"}",
       "GuideID": 0,
       "Rewards": [],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Branch"
     },
     "59002": {
       "ID": 59002,
       "NumID": 59002,
-      "Order": 4,
+      "Order": 1,
       "Description": "1735435819",
       "Condition": "ExtinguishFire",
       "Target": 1,
-      "Parameters": "{\"skillId\":16001,\"facilityId\":3}",
+      "Parameters": "{\"useBucket\":true,\"facilityId\":3,\"waterHint\":\"\\u53bb\\u6c34\\u4e95\\u6253\\u6c34\\u6551\\u706b\",\"caption\":\"\\u706d\\u706b\",\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}],\"skipIf\":62003}",
       "GuideID": 0,
-      "Rewards": [],
-      "AutoReceive": 1
+      "Rewards": [
+        {
+          "Id": 70002,
+          "Num": 2
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Main"
     },
     "59003": {
       "ID": 59003,
       "NumID": 59003,
-      "Order": 1,
+      "Order": 15,
       "Description": "2090139936",
       "Condition": "ExtinguishFire",
       "Target": 1,
-      "Parameters": "{\"skillId\":16001,\"facilityId\":1}",
+      "Parameters": "{\"useBucket\":true,\"facilityId\":1,\"skipIf\":62001,\"waterHint\":\"\\u53bb\\u6c34\\u4e95\\u6253\\u6c34\\u6551\\u706b\",\"caption\":\"\\u706d\\u706b\",\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}]}",
       "GuideID": 0,
       "Rewards": [],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Main"
     },
     "59004": {
       "ID": 59004,
       "NumID": 59004,
-      "Order": 3,
+      "Order": 7,
       "Description": "1635522824",
       "Condition": "ExtinguishFire",
       "Target": 1,
-      "Parameters": "{\"facilityId\":2,\"skillId\":16001}",
+      "Parameters": "{\"facilityId\":2,\"useBucket\":true,\"waterHint\":\"\\u53bb\\u6c34\\u4e95\\u6253\\u6c34\\u6551\\u706b\",\"caption\":\"\\u706d\\u706b\",\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}],\"skipIf\":62002}",
       "GuideID": 0,
       "Rewards": [],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Main"
     },
     "59005": {
       "ID": 59005,
       "NumID": 59005,
-      "Order": 2,
+      "Order": 4,
       "Description": "1509253564",
       "Condition": "RescueHero",
       "Target": 1,
-      "Parameters": "{\"heroConfigId\":10001,\"heroName\":\"\\u52a0\\u4f26\",\"rescueTaskId\":59005,\"recruitTaskId\":59006,\"facilityId\":4,\"caption\":\"\\u6551\\u63f4\\u52a0\\u4f26\",\"duration\":2,\"careTaskId\":59009,\"dialogue\":[{\"speaker\":\"\\u52a0\\u4f26\",\"text\":\"\\u6751\\u957f\\uff1f\\u592a\\u597d\\u4e86\\u2026\\u2026\\u6211\\u7684\\u817f\\u88ab\\u538b\\u4f4f\\u4e86\\u3002\"},{\"speaker\":\"\\u6751\\u957f\",\"text\":\"\\u522b\\u4e71\\u52a8\\uff0c\\u6211\\u6765\\u6276\\u4f60\\u3002\\u7b49\\u533b\\u9662\\u7684\\u706b\\u6251\\u706d\\u4e86\\uff0c\\u6211\\u5c31\\u9001\\u4f60\\u53bb\\u627e\\u533b\\u5e08\\u3002\"}]}",
+      "Parameters": "{\"heroConfigId\":10004,\"heroName\":\"\\u52a0\\u4f26\",\"rescueTaskId\":59005,\"recruitTaskId\":59006,\"facilityId\":4,\"caption\":\"\\u4f7f\\u7528\\u7ef7\\u5e26\",\"careTaskId\":59009,\"useItemId\":1000022,\"patientX\":-40.5,\"patientZ\":5.5,\"standX\":-39.5,\"standZ\":4.5,\"standRadius\":0.72,\"activity\":true,\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}]}",
       "GuideID": 0,
       "Rewards": [],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Main"
     },
     "59006": {
       "ID": 59006,
       "NumID": 59006,
-      "Order": 11,
+      "Order": 5,
       "Description": "1085755500",
       "Condition": "ReceiveFreeHero",
       "Target": 1,
-      "Parameters": "{\"heroConfigId\":10001,\"heroName\":\"\\u52a0\\u4f26\",\"rescueTaskId\":59005,\"recruitTaskId\":59006,\"facilityId\":2,\"caption\":\"\\u62db\\u52df\\u52a0\\u4f26\",\"careTaskId\":59009,\"raidGroupId\":2}",
+      "Parameters": "{\"heroConfigId\":10004,\"heroName\":\"\\u52a0\\u4f26\",\"rescueTaskId\":59005,\"recruitTaskId\":59006,\"facilityId\":2,\"caption\":\"\\u62db\\u52df\\u52a0\\u4f26\",\"careTaskId\":59009,\"dialogue\":[{\"speaker\":\"\\u52a0\\u4f26\",\"text\":\"\\u591a\\u8c22\\u4f60\\u6551\\u4e86\\u6211\\uff01\\u7b49\\u4f24\\u597d\\u4e86\\uff0c\\u6211\\u4e5f\\u6765\\u5b88\\u6751\\u3002\"},{\"speaker\":\"\\u6751\\u957f\",\"text\":\"\\u6211\\u5148\\u6361\\u4e9b\\u6728\\u6750\\uff0c\\u53bb\\u533b\\u9662\\u706d\\u706b\\uff0c\\u4fee\\u597d\\u533b\\u9662\\u5c31\\u56de\\u6765\\u63a5\\u4f60\\u3002\"}],\"speech\":\"\\u6211\\u6765\\u5b88\\u4f4f\\u533b\\u9662\\uff01\",\"peaceful\":true,\"activity\":true,\"joinAtRescue\":true,\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}],\"patrolAfter\":59022,\"patrolBuildings\":[99993,99998,100001]}",
       "GuideID": 0,
       "Rewards": [],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Main"
     },
     "59007": {
       "ID": 59007,
       "NumID": 59007,
-      "Order": 7,
+      "Order": 8,
       "Description": "1972120720",
       "Condition": "PurchaseItem",
       "Target": 1,
-      "Parameters": "{\"facilityId\":3,\"caption\":\"\\u8d2d\\u4e70\\u5b81\\u795e\\u82b1\",\"duration\":0,\"costs\":[{\"id\":70001,\"number\":5}]}",
+      "Parameters": "{\"facilityId\":3,\"caption\":\"\\u8d2d\\u4e70\\u5b81\\u795e\\u82b1\",\"duration\":0,\"costs\":[{\"id\":70001,\"number\":5}],\"activity\":true,\"requiresNpc\":true}",
       "GuideID": 0,
       "Rewards": [
         {
@@ -496,16 +541,17 @@
           "Num": 1
         }
       ],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Branch"
     },
     "59008": {
       "ID": 59008,
       "NumID": 59008,
-      "Order": 8,
+      "Order": 9,
       "Description": "1720305976",
       "Condition": "ProduceItem",
       "Target": 1,
-      "Parameters": "{\"facilityId\":2,\"caption\":\"\\u5236\\u4f5c\\u836f\\u5242\",\"duration\":3,\"costs\":[{\"id\":77001,\"number\":1}]}",
+      "Parameters": "{\"facilityId\":2,\"caption\":\"\\u5236\\u4f5c\\u836f\\u5242\",\"duration\":3,\"costs\":[{\"id\":77001,\"number\":1}],\"activity\":true}",
       "GuideID": 0,
       "Rewards": [
         {
@@ -513,16 +559,17 @@
           "Num": 1
         }
       ],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Branch"
     },
     "59009": {
       "ID": 59009,
       "NumID": 59009,
-      "Order": 10,
+      "Order": 13,
       "Description": "437546580",
       "Condition": "TreatGuest",
       "Target": 1,
-      "Parameters": "{\"heroConfigId\":10001,\"heroName\":\"\\u52a0\\u4f26\",\"rescueTaskId\":59005,\"recruitTaskId\":59006,\"facilityId\":2,\"duration\":3,\"walkSpeed\":3.5,\"entranceX\":-32.95,\"entranceZ\":1.05,\"admissionTaskId\":59027,\"costs\":[{\"id\":77101,\"number\":1}]}",
+      "Parameters": "{\"heroConfigId\":10004,\"heroName\":\"\\u52a0\\u4f26\",\"rescueTaskId\":59005,\"recruitTaskId\":59006,\"facilityId\":2,\"duration\":3,\"walkSpeed\":1.65,\"entranceX\":-32.95,\"entranceZ\":1.05,\"admissionTaskId\":59027,\"costs\":[{\"id\":77101,\"number\":1}],\"walkOut\":true,\"guide\":\"Approach\",\"speech\":\"\\u6211\\u7ec8\\u4e8e\\u5eb7\\u590d\\u4e86\"}",
       "GuideID": 0,
       "Rewards": [
         {
@@ -530,16 +577,17 @@
           "Num": 10
         }
       ],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Main"
     },
     "59010": {
       "ID": 59010,
       "NumID": 59010,
-      "Order": 10,
+      "Order": 18,
       "Description": "991187061",
       "Condition": "PurchaseItem",
       "Target": 1,
-      "Parameters": "{\"facilityId\":3,\"caption\":\"\\u8d2d\\u4e70\\u5c0f\\u9c7c\",\"duration\":0,\"costs\":[{\"id\":70001,\"number\":5}]}",
+      "Parameters": "{\"facilityId\":3,\"caption\":\"\\u8d2d\\u4e70\\u5c0f\\u9c7c\",\"duration\":0,\"costs\":[{\"id\":70001,\"number\":5}],\"activity\":true,\"openAfter\":59047,\"busy\":true,\"requiresNpc\":true}",
       "GuideID": 0,
       "Rewards": [
         {
@@ -547,113 +595,126 @@
           "Num": 1
         }
       ],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Main"
     },
     "59011": {
       "ID": 59011,
       "NumID": 59011,
-      "Order": 11,
+      "Order": 19,
       "Description": "686205585",
       "Condition": "ProduceItem",
       "Target": 1,
-      "Parameters": "{\"facilityId\":1,\"caption\":\"\\u5236\\u4f5c\\u70b8\\u9c7c\",\"duration\":3,\"costs\":[{\"id\":77011,\"number\":1}]}",
+      "Parameters": "{\"facilityId\":1,\"caption\":\"\\u4ea4\\u4ed8\\u5c0f\\u9c7c\",\"duration\":0,\"costs\":[{\"id\":77011,\"number\":1}],\"activity\":true,\"openAfter\":59010,\"busy\":true,\"autoDeliver\":true,\"productionSeconds\":6,\"autoProduce\":true}",
       "GuideID": 0,
       "Rewards": [
         {
           "Id": 77111,
-          "Num": 1
+          "Num": 5
         }
       ],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Main"
     },
     "59012": {
       "ID": 59012,
       "NumID": 59012,
-      "Order": 12,
+      "Order": 31,
       "Description": "1814318337",
       "Condition": "UseFood",
       "Target": 1,
-      "Parameters": "{\"facilityId\":1,\"caption\":\"\\u4eab\\u7528\\u70b8\\u9c7c\",\"duration\":2,\"costs\":[{\"id\":77111,\"number\":1}]}",
+      "Parameters": "{\"facilityId\":1,\"caption\":\"\\u4eab\\u7528\\u70b8\\u9c7c\",\"duration\":2,\"costs\":[{\"id\":77111,\"number\":1}],\"activity\":true,\"openAfter\":59046}",
       "GuideID": 0,
       "Rewards": [],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Main"
     },
     "59013": {
       "ID": 59013,
       "NumID": 59013,
-      "Order": 14,
+      "Order": 24,
       "Description": "186146708",
       "Condition": "CallGryphon",
       "Target": 1,
-      "Parameters": "{\"facilityId\":4,\"caption\":\"\\u5439\\u54cd\\u72ee\\u9e6b\\u54e8\",\"duration\":2,\"costs\":[]}",
+      "Parameters": "{\"facilityId\":4,\"caption\":\"\\u5439\\u54cd\\u72ee\\u9e6b\\u54e8\",\"duration\":2,\"costs\":[],\"activity\":true}",
       "GuideID": 0,
       "Rewards": [],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Main"
     },
     "59014": {
       "ID": 59014,
       "NumID": 59014,
-      "Order": 6,
+      "Order": 34,
       "Description": "706263940",
       "Condition": "ReceiveFreeHero",
       "Target": 1,
-      "Parameters": "{\"facilityId\":3,\"caption\":\"\\u62db\\u52df\\u5f71\\u5203\\u51ef\",\"duration\":0,\"costs\":[],\"heroConfigId\":10004,\"heroName\":\"\\u5f71\\u5203\\u51ef\",\"rescueTaskId\":0,\"recruitTaskId\":59014}",
+      "Parameters": "{\"facilityId\":3,\"caption\":\"\\u62db\\u52df\\u5f71\\u5203\\u51ef\",\"duration\":0,\"costs\":[],\"heroConfigId\":10004,\"heroName\":\"\\u5f71\\u5203\\u51ef\",\"rescueTaskId\":0,\"recruitTaskId\":59014,\"activity\":true,\"openAfter\":59016,\"requiresNpc\":true}",
       "GuideID": 0,
       "Rewards": [],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Main"
     },
     "59015": {
       "ID": 59015,
       "NumID": 59015,
-      "Order": 15,
+      "Order": 35,
       "Description": "855169856",
       "Condition": "ReceiveFreeHero",
       "Target": 1,
-      "Parameters": "{\"facilityId\":4,\"caption\":\"\\u62db\\u52df\\u5feb\\u67aa\\u6258\\u6bd4\",\"duration\":0,\"costs\":[],\"heroConfigId\":10005,\"heroName\":\"\\u5feb\\u67aa\\u6258\\u6bd4\",\"rescueTaskId\":0,\"recruitTaskId\":59015}",
+      "Parameters": "{\"facilityId\":4,\"caption\":\"\\u62db\\u52df\\u5feb\\u67aa\\u6258\\u6bd4\",\"duration\":0,\"costs\":[],\"heroConfigId\":10005,\"heroName\":\"\\u5feb\\u67aa\\u6258\\u6bd4\",\"rescueTaskId\":0,\"recruitTaskId\":59015,\"activity\":true,\"openAfter\":59016}",
       "GuideID": 0,
       "Rewards": [],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Main"
     },
     "59016": {
       "ID": 59016,
       "NumID": 59016,
-      "Order": 16,
+      "Order": 33,
       "Description": "1268881632",
       "Condition": "Expedition",
       "Target": 1,
-      "Parameters": "{\"facilityId\":4,\"title\":\"\\u9996\\u6b21\\u51fa\\u5f81\",\"caption\":\"\\u51fa\\u5f81\",\"groupId\":1,\"partySize\":5,\"supplyTaskId\":59012,\"costs\":[]}",
+      "Parameters": "{\"facilityId\":4,\"title\":\"\\u9996\\u6b21\\u51fa\\u5f81\",\"caption\":\"\\u51fa\\u5f81\",\"partySize\":5,\"supplyTaskId\":59012,\"costs\":[],\"levelChapter\":1,\"levelNumber\":1,\"enemyHealthPercent\":65,\"enemyAttackPercent\":55,\"materialId\":78101,\"busy\":true,\"minPartySize\":2,\"openAfter\":59046}",
       "GuideID": 0,
       "Rewards": [
+        {
+          "Id": 78101,
+          "Num": 6
+        },
         {
           "Id": 70001,
           "Num": 10
         }
       ],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Main"
     },
     "62008": {
       "ID": 62008,
       "NumID": 62008,
-      "Order": 18,
+      "Order": 23,
       "Description": "2084779766",
       "Condition": "UnlockFacility",
       "Target": 1,
-      "Parameters": "{\"facilityId\":9,\"costs\":[],\"caption\":\"\\u5f00\\u901a\\u91d1\\u77ff\",\"duration\":2,\"requiredFacilityId\":5,\"unlockFacilities\":[9]}",
+      "Parameters": "{\"facilityId\":9,\"costs\":[],\"caption\":\"\\u5f00\\u901a\\u91d1\\u77ff\",\"duration\":2,\"requiredFacilityId\":5,\"unlockFacilities\":[9],\"followUps\":[64008,64009],\"facilityAction\":true,\"activity\":true,\"readyLabel\":\"\\u89e3\\u9501\"}",
       "GuideID": 0,
       "Rewards": [],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Daily"
     },
     "59017": {
       "ID": 59017,
       "NumID": 59017,
-      "Order": 19,
+      "Order": 24,
       "Description": "184410423",
       "Condition": "RecruitWorker",
       "Target": 1,
-      "Parameters": "{\"facilityId\":9,\"costs\":[],\"caption\":\"\\u62db\\u52df\\u77ff\\u5de5\",\"duration\":1,\"requiredFacilityId\":5}",
+      "Parameters": "{\"facilityId\":9,\"costs\":[],\"caption\":\"\\u62db\\u52df\\u77ff\\u5de5\",\"duration\":1,\"requiredFacilityId\":5,\"activity\":true,\"workerRole\":\"GoldMine\",\"openAfter\":64023}",
       "GuideID": 0,
       "Rewards": [],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Branch"
     },
     "59018": {
       "ID": 59018,
@@ -662,10 +723,11 @@
       "Description": "292743357",
       "Condition": "RecruitWorker",
       "Target": 1,
-      "Parameters": "{\"facilityId\":11,\"costs\":[],\"caption\":\"\\u62db\\u52df\\u4f10\\u6728\\u5de5\",\"duration\":1,\"productionSeconds\":10,\"output\":{\"id\":70002,\"number\":1}}",
+      "Parameters": "{\"facilityId\":11,\"costs\":[],\"caption\":\"\\u62db\\u52df\\u4f10\\u6728\\u5de5\",\"duration\":1,\"productionSeconds\":10,\"output\":{\"id\":70002,\"number\":1},\"activity\":true,\"workerRole\":\"LumberMill\",\"openAfter\":64023}",
       "GuideID": 0,
       "Rewards": [],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Branch"
     },
     "59019": {
       "ID": 59019,
@@ -674,127 +736,142 @@
       "Description": "8066971",
       "Condition": "ReceiveFreeHero",
       "Target": 1,
-      "Parameters": "{\"facilityId\":2,\"caption\":\"\\u62db\\u52df\\u7267\\u5e08\",\"duration\":0,\"costs\":[],\"heroConfigId\":10003,\"heroName\":\"\\u7267\\u5e08\\u4f0a\\u8299\",\"rescueTaskId\":0,\"recruitTaskId\":59019}",
+      "Parameters": "{\"facilityId\":2,\"caption\":\"\\u4ea4\\u4ed8\\u5b81\\u795e\\u82b1\",\"duration\":0,\"costs\":[{\"id\":77001,\"number\":1}],\"heroConfigId\":10003,\"heroName\":\"\\u7267\\u5e08\\u4f0a\\u8299\",\"rescueTaskId\":0,\"recruitTaskId\":59019,\"visitorTaskId\":59019,\"patientX\":-25.5,\"patientZ\":-2.5,\"standX\":-24.5,\"standZ\":-2.5,\"standRadius\":1.1,\"autoDeliver\":true,\"speech\":\"\\u6211\\u52a0\\u5165\\u4e86\\uff01\\u5927\\u5bb6\\u7684\\u4f24\\u5c31\\u4ea4\\u7ed9\\u6211\\u5427\\u3002\",\"activity\":true,\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}],\"peaceful\":true,\"patrolAfter\":59022,\"patrolBuildings\":[99994,99995,99998]}",
       "GuideID": 0,
       "Rewards": [],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Main"
     },
     "59020": {
       "ID": 59020,
       "NumID": 59020,
-      "Order": 9,
+      "Order": 36,
       "Description": "1234061874",
       "Condition": "ReceiveFreeHero",
       "Target": 1,
-      "Parameters": "{\"facilityId\":1,\"caption\":\"\\u62db\\u52df\\u6cd5\\u5e08\",\"duration\":0,\"costs\":[],\"heroConfigId\":10002,\"heroName\":\"\\u6cd5\\u5e08\\u8389\\u5a1c\",\"rescueTaskId\":0,\"recruitTaskId\":59020}",
+      "Parameters": "{\"facilityId\":1,\"caption\":\"\\u62db\\u52df\\u6cd5\\u5e08\",\"duration\":0,\"costs\":[],\"heroConfigId\":10002,\"heroName\":\"\\u6cd5\\u5e08\\u8389\\u5a1c\",\"rescueTaskId\":0,\"recruitTaskId\":59020,\"activity\":true,\"openAfter\":59016}",
       "GuideID": 0,
       "Rewards": [],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Main"
     },
     "59021": {
       "ID": 59021,
       "NumID": 59021,
-      "Order": 13,
+      "Order": 19,
       "Description": "2132158800",
       "Condition": "CollectResource",
-      "Target": 6,
-      "Parameters": "{\"resource\":70002,\"amount\":1,\"slots\":9,\"pickupRadius\":1.15,\"points\":[{\"x\":-71.5,\"z\":-2.5},{\"x\":-71.5,\"z\":0.5},{\"x\":-71.5,\"z\":3.5},{\"x\":-71.5,\"z\":6.5},{\"x\":-68.5,\"z\":1.5},{\"x\":-68.5,\"z\":5.5},{\"x\":-68.5,\"z\":8.5},{\"x\":-65.5,\"z\":3.5},{\"x\":-65.5,\"z\":7.5},{\"x\":-62.5,\"z\":2.5},{\"x\":-62.5,\"z\":5.5},{\"x\":-62.5,\"z\":8.5},{\"x\":-59.5,\"z\":1.5},{\"x\":-59.5,\"z\":4.5},{\"x\":-59.5,\"z\":7.5}]}",
+      "Target": 3,
+      "Parameters": "{\"resource\":70002,\"amount\":1,\"slots\":5,\"pickupRadius\":1.15,\"points\":[{\"x\":-42.5,\"z\":5.5},{\"x\":-41.5,\"z\":4.5},{\"x\":-40.5,\"z\":6.5},{\"x\":-38.5,\"z\":5.5},{\"x\":-39.5,\"z\":6.5}],\"binding\":\"FuelSupply\",\"allowLogging\":false,\"countStock\":true,\"guide\":\"Board\",\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}],\"followUps\":[59022,59036,62027,62004,59013,59012,64005,59016,59014,59015,59020]}",
       "GuideID": 0,
       "Rewards": [],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Main"
     },
     "59022": {
       "ID": 59022,
       "NumID": 59022,
-      "Order": 14,
+      "Order": 20,
       "Description": "757585493",
       "Condition": "IgniteCampfire",
       "Target": 1,
-      "Parameters": "{\"buildingId\":99993,\"x\":-5.5,\"z\":25.5,\"radius\":3.5,\"capacity\":100,\"perWood\":25,\"perHour\":10,\"igniteCost\":2,\"warning\":25,\"raidGroupId\":2}",
+      "Parameters": "{\"buildingId\":99993,\"x\":-5.5,\"z\":25.5,\"radius\":3.5,\"capacity\":100,\"perWood\":25,\"perHour\":10,\"igniteCost\":2,\"warning\":25,\"binding\":\"Hearth\",\"guide\":\"Hearth\",\"shortageGuide\":\"Board\",\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}],\"nightSiege\":{\"raidGroupId\":14,\"intervalMinutes\":60,\"maxAlive\":12,\"raidHealthPercent\":200,\"raidAttackPercent\":500}}",
       "GuideID": 0,
       "Rewards": [],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Main"
     },
     "59023": {
       "ID": 59023,
       "NumID": 59023,
-      "Order": 15,
+      "Order": 18,
       "Description": "808883111",
       "Condition": "AddFuel",
       "Target": 1,
-      "Parameters": "{\"amount\":1}",
+      "Parameters": "{\"amount\":1,\"binding\":\"Refill\",\"guide\":\"Hearth\",\"shortageGuide\":\"Board\"}",
       "GuideID": 0,
       "Rewards": [],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Emergency"
     },
     "59024": {
       "ID": 59024,
       "NumID": 59024,
-      "Order": 1,
+      "Order": 3,
       "Description": "1251215189",
       "Condition": "CollectMail",
       "Target": 1,
-      "Parameters": "{\"letterId\":1,\"author\":\"\\u65c5\\u5e97\\u8001\\u677f\",\"subject\":\"\\u5931\\u8e2a\\u7684\\u65c5\\u4eba\",\"message\":\"\\u6751\\u957f\\uff0c\\u6218\\u58eb\\u52a0\\u4f26\\u4eca\\u65e9\\u8fdb\\u4e86\\u6751\\uff0c\\u5374\\u6ca1\\u5230\\u65c5\\u5e97\\u3002\\n\\u6709\\u4eba\\u5728\\u72ee\\u9e6b\\u9a7f\\u7ad9\\u9644\\u8fd1\\u542c\\u89c1\\u547c\\u6551\\uff0c\\u8bf7\\u5feb\\u53bb\\u770b\\u770b\\uff01\",\"mailType\":\"Task\"}",
+      "Parameters": "{\"letterId\":1,\"author\":\"\\u65c5\\u5e97\\u8001\\u677f\",\"subject\":\"\\u5931\\u8e2a\\u7684\\u65c5\\u4eba\",\"message\":\"\\u6751\\u957f\\uff0c\\u4f10\\u6728\\u573a\\u5927\\u95e8\\u4e0b\\u6709\\u4eba\\u547c\\u6551\\uff01\\u8bf7\\u5e26\\u4e0a\\u4fe1\\u91cc\\u7684\\u7ef7\\u5e26\\uff0c\\u5feb\\u53bb\\u6551\\u4eba\\uff01\",\"mailType\":\"Task\",\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}]}",
       "GuideID": 0,
-      "Rewards": [],
-      "AutoReceive": 1
+      "Rewards": [
+        {
+          "Id": 1000022,
+          "Num": 1
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Main"
     },
     "59025": {
       "ID": 59025,
       "NumID": 59025,
-      "Order": 12,
+      "Order": 18,
       "Description": "2092445291",
       "Condition": "WaitForPeriod",
       "Target": 1,
-      "Parameters": "{\"startHour\":18,\"endHour\":6,\"caption\":\"\\u508d\\u665a\\u518d\\u53bb\\u4f10\\u6728\\u573a\\uff0c\\u767d\\u5929\\u53ef\\u4ee5\\u5728\\u6751\\u91cc\\u8d70\\u8d70\\u3002\",\"skipIf\":59021}",
+      "Parameters": "{\"startHour\":16,\"endHour\":6,\"caption\":\"\\u4e0b\\u5348\\u56db\\u70b9\\u5f00\\u59cb\\u5907\\u67f4\\uff0c\\u5929\\u9ed1\\u524d\\u70b9\\u71c3\\u6751\\u4e2d\\u592e\\u7684\\u706b\\u5806\\u3002\",\"skipIf\":59021,\"guide\":\"Caption\",\"actionLabel\":\"\\u63d0\\u793a\",\"hideProgress\":true}",
       "GuideID": 0,
       "Rewards": [],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Idle"
     },
     "59026": {
       "ID": 59026,
       "NumID": 59026,
-      "Order": 16,
+      "Order": 19,
       "Description": "2113751109",
       "Condition": "WaitForPeriod",
       "Target": 1,
-      "Parameters": "{\"startHour\":6,\"endHour\":18,\"caption\":\"\\u591c\\u95f4\\u6ce8\\u610f\\u6dfb\\u67f4\\uff0c\\u5929\\u4eae\\u540e\\u518d\\u53bb\\u6062\\u590d\\u6751\\u5e84\\u3002\",\"skipIf\":62001}",
+      "Parameters": "{\"startHour\":6,\"endHour\":18,\"caption\":\"\\u591c\\u95f4\\u6ce8\\u610f\\u6dfb\\u67f4\\uff0c\\u5929\\u4eae\\u540e\\u518d\\u53bb\\u6062\\u590d\\u6751\\u5e84\\u3002\",\"skipIf\":62001,\"guide\":\"Caption\",\"actionLabel\":\"\\u63d0\\u793a\",\"hideProgress\":true}",
       "GuideID": 0,
       "Rewards": [],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Branch"
     },
     "59027": {
       "ID": 59027,
       "NumID": 59027,
-      "Order": 6,
+      "Order": 9,
       "Description": "477218791",
       "Condition": "AdmitGuest",
       "Target": 1,
-      "Parameters": "{\"facilityId\":2,\"careTaskId\":59009,\"skipIf\":59009}",
+      "Parameters": "{\"facilityId\":2,\"careTaskId\":59009,\"skipIf\":59009,\"guide\":\"Description\",\"actionLabel\":\"\\u63d0\\u793a\",\"hideProgress\":true}",
       "GuideID": 0,
       "Rewards": [],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Main"
     },
     "59028": {
       "ID": 59028,
       "NumID": 59028,
-      "Order": 7,
+      "Order": 9,
       "Description": "1090746533",
       "Condition": "CollectMail",
       "Target": 1,
-      "Parameters": "{\"admissionTaskId\":59027,\"skipIf\":59009,\"letterId\":5,\"author\":\"\\u533b\\u5e08\",\"subject\":\"\\u6025\\u9700\\u5b81\\u795e\\u82b1\",\"message\":\"\\u6751\\u957f\\uff0c\\u52a0\\u4f26\\u7684\\u4f24\\u53e3\\u5df2\\u7ecf\\u5305\\u624e\\u597d\\u4e86\\uff0c\\u53ef\\u4ed6\\u4e00\\u76f4\\u5728\\u53d1\\u70e7\\u3002\\n\\n\\u8bf7\\u53bb\\u6c34\\u4e95\\u65c1\\u91c7\\u4e00\\u682a\\u5b81\\u795e\\u82b1\\uff0c\\u5e26\\u56de\\u533b\\u9662\\u5236\\u6210\\u5fae\\u6548\\u836f\\u5242\\u3002\\u6211\\u4f1a\\u5728\\u533b\\u9662\\u7b49\\u60a8\\u3002\",\"facilityId\":2,\"walkSpeed\":3.2,\"deliveryRadius\":2.6,\"mailType\":\"Task\"}",
+      "Parameters": "{\"admissionTaskId\":59027,\"skipIf\":59009,\"letterId\":5,\"author\":\"\\u533b\\u5e08\",\"subject\":\"\\u6025\\u9700\\u5b81\\u795e\\u82b1\",\"message\":\"\\u6751\\u957f\\uff0c\\u52a0\\u4f26\\u7684\\u4f24\\u53e3\\u5df2\\u7ecf\\u5305\\u624e\\u597d\\u4e86\\uff0c\\u53ef\\u4ed6\\u4e00\\u76f4\\u5728\\u53d1\\u70e7\\u3002\\n\\n\\u8bf7\\u53bb\\u6c34\\u4e95\\u65c1\\u91c7\\u4e00\\u682a\\u5b81\\u795e\\u82b1\\uff0c\\u5e26\\u56de\\u533b\\u9662\\u5236\\u6210\\u5fae\\u6548\\u836f\\u5242\\u3002\\u6211\\u4f1a\\u5728\\u533b\\u9662\\u7b49\\u60a8\\u3002\",\"facilityId\":2,\"walkSpeed\":1.4,\"deliveryRadius\":2.6,\"mailType\":\"Task\",\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true}",
       "GuideID": 0,
       "Rewards": [],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Branch"
     },
     "59029": {
       "ID": 59029,
       "NumID": 59029,
-      "Order": 8,
+      "Order": 11,
       "Description": "1052724835",
-      "Condition": "GatherHerb",
+      "Condition": "PurchaseItem",
       "Target": 1,
-      "Parameters": "{\"admissionTaskId\":59027,\"skipIf\":59009,\"facilityId\":6,\"duration\":0,\"pickupX\":1.5,\"pickupZ\":-12.5,\"pickupRadius\":1.15}",
+      "Parameters": "{\"facilityId\":3,\"caption\":\"\\u8d2d\\u4e70\\u5b81\\u795e\\u82b1\",\"duration\":0,\"costs\":[{\"id\":70001,\"number\":5}],\"activity\":true,\"skipIf\":59009,\"admissionTaskId\":59027,\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}],\"requiresNpc\":true}",
       "GuideID": 0,
       "Rewards": [
         {
@@ -802,16 +879,17 @@
           "Num": 1
         }
       ],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Main"
     },
     "59030": {
       "ID": 59030,
       "NumID": 59030,
-      "Order": 9,
+      "Order": 12,
       "Description": "1834361992",
       "Condition": "BrewMedicine",
       "Target": 1,
-      "Parameters": "{\"admissionTaskId\":59027,\"skipIf\":59009,\"facilityId\":2,\"duration\":0,\"caption\":\"\\u533b\\u5e08\\u5236\\u836f\",\"costs\":[{\"id\":77001,\"number\":1}],\"autoDeliver\":true}",
+      "Parameters": "{\"admissionTaskId\":59027,\"skipIf\":59009,\"facilityId\":2,\"duration\":0,\"caption\":\"\\u533b\\u5e08\\u5236\\u836f\",\"costs\":[{\"id\":77001,\"number\":1}],\"autoDeliver\":true,\"activity\":true,\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}]}",
       "GuideID": 0,
       "Rewards": [
         {
@@ -819,31 +897,1554 @@
           "Num": 1
         }
       ],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Main"
     },
     "59031": {
       "ID": 59031,
       "NumID": 59031,
-      "Order": 4,
+      "Order": 6,
       "Description": "1113372598",
       "Condition": "CollectRepairWood",
       "Target": 2,
-      "Parameters": "{\"skipIf\":62002,\"resource\":70002}",
+      "Parameters": "{\"skipIf\":62002,\"resource\":70002,\"binding\":\"BoardSupply\",\"guide\":\"Board\",\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}]}",
       "GuideID": 0,
       "Rewards": [],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Main"
     },
     "62009": {
       "ID": 62009,
       "NumID": 62009,
-      "Order": 23,
+      "Order": 34,
       "Description": "2136113997",
       "Condition": "RepairFacility",
       "Target": 1,
-      "Parameters": "{\"facilityId\":12,\"costs\":[],\"unlockFacilities\":[12]}",
+      "Parameters": "{\"facilityId\":12,\"costs\":[],\"unlockFacilities\":[12],\"followUps\":[64025,64014,64015],\"shortageGuide\":\"Board\",\"facilityAction\":true,\"readyLabel\":\"\\u4fee\\u590d\",\"caption\":\"\\u4fee\\u590d \\u00b7 \\u6728\\u6750 {0}\"}",
       "GuideID": 0,
       "Rewards": [],
-      "AutoReceive": 1
+      "AutoReceive": 1,
+      "TaskType": "Daily"
+    },
+    "59032": {
+      "ID": 59032,
+      "NumID": 59032,
+      "Order": 17,
+      "Description": "936463838",
+      "Condition": "FinishTalk",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":0,\"skipIf\":59021,\"dialogue\":[{\"speaker\":\"\\u52a0\\u4f26\",\"text\":\"\\u8fd9\\u5e2e\\u52ab\\u532a\\u7adf\\u7136\\u6478\\u5230\\u4e86\\u6c34\\u4e95\\u8fb9\\u3002\\u5230\\u4e86\\u665a\\u4e0a\\uff0c\\u8fd8\\u4f1a\\u6709\\u66f4\\u51f6\\u7684\\u602a\\u7269\\u6765\\u3002\"},{\"speaker\":\"\\u52a0\\u4f26\",\"text\":\"\\u4e0b\\u5348\\u56db\\u70b9\\u5f00\\u59cb\\u5907\\u67f4\\uff0c\\u5929\\u9ed1\\u524d\\u4e00\\u5b9a\\u8981\\u70b9\\u71c3\\u6751\\u4e2d\\u592e\\u7684\\u706b\\u5806\\u3002\\u6211\\u53bb\\u5de1\\u903b\\uff01\"}],\"guide\":\"Approach\"}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Main"
+    },
+    "62010": {
+      "ID": 62010,
+      "NumID": 62010,
+      "Order": 6,
+      "Description": "823110661",
+      "Condition": "RepairFacility",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":11,\"unlockFacilities\":[11],\"skipIf\":59018,\"shortageGuide\":\"Board\",\"facilityAction\":true,\"readyLabel\":\"\\u4fee\\u590d\",\"caption\":\"\\u4fee\\u590d \\u00b7 \\u6728\\u6750 {0}\",\"openAfter\":64023}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Branch"
+    },
+    "59033": {
+      "ID": 59033,
+      "NumID": 59033,
+      "Order": 7,
+      "Description": "1313995425",
+      "Condition": "CollectResource",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":11,\"skipIf\":59018,\"swings\":3,\"secondsPerSwing\":0.95,\"reach\":1.35,\"axe\":\"Assets/Data/Weapons/Prefabs/prefab/Axe01.prefab\",\"controller\":\"Assets/Data/Heros/Boy01/animatoroverridecontroller/SwordShield.OverrideController\",\"animation\":\"Attack1\",\"sites\":[{\"x\":-68.5,\"z\":-25.5,\"id\":1,\"wood\":24,\"trunkX\":-70.2,\"trunkZ\":-25.3},{\"x\":-77.5,\"z\":-19.5,\"id\":2,\"wood\":24,\"trunkX\":-78.6,\"trunkZ\":-20.2},{\"x\":-79.5,\"z\":9.5,\"id\":3,\"wood\":8,\"trunkX\":-80.3,\"trunkZ\":8.5},{\"id\":4,\"x\":-83.5,\"z\":2.5,\"wood\":18,\"trunkX\":-84.5,\"trunkZ\":1.5},{\"id\":5,\"x\":-80.5,\"z\":-4.5,\"wood\":20,\"trunkX\":-81.5,\"trunkZ\":-5.5},{\"id\":6,\"x\":-82.5,\"z\":-13.5,\"wood\":22,\"trunkX\":-83.5,\"trunkZ\":-14.5},{\"id\":7,\"x\":-73.5,\"z\":8.5,\"wood\":24,\"trunkX\":-74.5,\"trunkZ\":7.5},{\"id\":8,\"x\":-70.5,\"z\":-8.5,\"wood\":26,\"trunkX\":-71.5,\"trunkZ\":-9.5},{\"id\":9,\"x\":-66.5,\"z\":10.5,\"wood\":28,\"trunkX\":-67.5,\"trunkZ\":9.5},{\"id\":10,\"x\":-65.5,\"z\":-19.5,\"wood\":30,\"trunkX\":-66.5,\"trunkZ\":-20.5}],\"icon\":\"Assets/Data/Widgets/Character/Icons/axe01.png\",\"binding\":\"Logging\",\"allowLogging\":false,\"guide\":\"Board\",\"shakeDegrees\":0.85,\"seedId\":1000023,\"seedCount\":2,\"seedReach\":1.6,\"resource\":70002,\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}],\"openAfter\":64023}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Branch"
+    },
+    "62011": {
+      "ID": 62011,
+      "NumID": 62011,
+      "Order": 0,
+      "Description": "1931316930",
+      "Condition": "UnlockFacility",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":10,\"trigger\":\"HeroDeath\",\"unlockFacilities\":[10],\"caption\":\"\\u5524\\u9192\\u533b\\u8005\",\"duration\":0,\"costs\":[],\"dialogue\":[{\"speaker\":\"\\u7075\\u9b42\\u533b\\u8005\",\"text\":\"\\u6751\\u957f\\uff0c\\u6211\\u542c\\u5230\\u4e86\\u4f60\\u7684\\u53ec\\u5524\\u3002\\u8ba9\\u6211\\u4e3a\\u5012\\u4e0b\\u7684\\u4f19\\u4f34\\u5f15\\u8def\\uff0c\\u5e26\\u4ed6\\u4eec\\u56de\\u5230\\u5c0f\\u9547\\u3002\"},{\"speaker\":\"\\u7075\\u9b42\\u533b\\u8005\",\"text\":\"\\u4eca\\u540e\\u82e5\\u6709\\u4f19\\u4f34\\u9635\\u4ea1\\uff0c\\u65e0\\u8bba\\u767d\\u5929\\u9ed1\\u591c\\uff0c\\u90fd\\u53ef\\u4ee5\\u6765\\u5893\\u5730\\u627e\\u6211\\u590d\\u6d3b\\u3002\"}],\"binding\":\"SpiritGuide\",\"facilityAction\":true,\"activity\":true,\"readyLabel\":\"\\u89e3\\u9501\"}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Main"
+    },
+    "62012": {
+      "ID": 62012,
+      "NumID": 62012,
+      "Order": 7,
+      "Description": "860307690",
+      "Condition": "CollectMail",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":11,\"letterId\":6,\"author\":\"\\u65c5\\u884c\\u5546\\u4eba\",\"subject\":\"\\u7b2c\\u4e00\\u7b14\\u6728\\u6750\\u8ba2\\u5355\",\"message\":\"\\u6751\\u957f\\uff0c\\u6211\\u7684\\u8d27\\u8f66\\u574f\\u4e86\\uff0c\\u6025\\u9700\\u4e00\\u4efd\\u6728\\u6750\\u3002\\n\\n\\u8bf7\\u5e2e\\u6211\\u6361\\u4e00\\u4efd\\u6728\\u6750\\uff0c\\u9001\\u5230\\u4f10\\u6728\\u573a\\u65c1\\u7684\\u5806\\u573a\\u3002\\n\\u6211\\u4f1a\\u53bb\\u53d6\\u8d27\\uff0c\\u4ed8\\u7ed9\\u60a8 3 \\u679a\\u91d1\\u5e01\\u3002\",\"mailType\":\"Task\",\"skipIf\":59018,\"walkSpeed\":1.55,\"customerId\":23001,\"entryX\":37.5,\"entryZ\":31.5,\"yardX\":-70.5,\"yardZ\":-2.5,\"intervalMinutes\":180,\"exitX\":37.5,\"exitZ\":34.5,\"businesses\":[{\"facilityId\":1,\"customerId\":24001,\"materialId\":0,\"materialName\":\"\\u5ba2\\u623f\",\"price\":3,\"intervalMinutes\":225,\"serviceSeconds\":9,\"firstMinute\":375},{\"facilityId\":3,\"customerId\":21001,\"materialId\":78101,\"materialName\":\"\\u9999\\u6599\",\"price\":5,\"intervalMinutes\":345,\"serviceSeconds\":4,\"firstMinute\":395},{\"facilityId\":5,\"customerId\":22001,\"materialId\":78102,\"materialName\":\"\\u7cbe\\u94c1\",\"price\":8,\"intervalMinutes\":360,\"serviceSeconds\":5,\"firstMinute\":418},{\"facilityId\":8,\"customerId\":25001,\"materialId\":78103,\"materialName\":\"\\u971c\\u4e1d\",\"price\":7,\"intervalMinutes\":390,\"serviceSeconds\":6,\"firstMinute\":431},{\"facilityId\":7,\"customerId\":23001,\"materialId\":78104,\"materialName\":\"\\u661f\\u7802\",\"price\":10,\"intervalMinutes\":445,\"serviceSeconds\":7,\"firstMinute\":449}],\"binding\":\"TimberMarket\",\"paymentTaskId\":62013,\"minimumStock\":2,\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"followUps\":[59033,62016,62013,62017,62010,59018],\"openAfter\":64023}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Branch"
+    },
+    "62013": {
+      "ID": 62013,
+      "NumID": 62013,
+      "Order": 7,
+      "Description": "1341023546",
+      "Condition": "WaitPayment",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":11,\"skipIf\":59018,\"openAfter\":64023}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Branch"
+    },
+    "62014": {
+      "ID": 62014,
+      "NumID": 62014,
+      "Order": 7,
+      "Description": "247334954",
+      "Condition": "UnlockFacility",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":13,\"unlockFacilities\":[13],\"caption\":\"\\u5efa\\u9020\\u6536\\u94f6\\u53f0\",\"duration\":2,\"costs\":[],\"dialogue\":[{\"speaker\":\"\\u6751\\u957f\",\"text\":\"\\u987e\\u5ba2\\u8fd8\\u5f97\\u5728\\u4f10\\u6728\\u573a\\u627e\\u4eba\\u7ed3\\u8d26\\u3002\\u5728\\u6751\\u53e3\\u8bbe\\u4e2a\\u6536\\u94f6\\u53f0\\uff0c\\u4ee5\\u540e\\u5927\\u5bb6\\u53d6\\u5b8c\\u8d27\\uff0c\\u51fa\\u6751\\u65f6\\u7edf\\u4e00\\u4ed8\\u6b3e\\u5427\\u3002\"}],\"facilityAction\":true,\"activity\":true,\"readyLabel\":\"\\u89e3\\u9501\"}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Branch"
+    },
+    "62015": {
+      "ID": 62015,
+      "NumID": 62015,
+      "Order": 7,
+      "Description": "1082982730",
+      "Condition": "RecruitWorker",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":13,\"caption\":\"\\u62db\\u52df\\u6536\\u94f6\\u5458\",\"duration\":1,\"costs\":[],\"activity\":true,\"workerRole\":\"Cashier\"}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Branch"
+    },
+    "62016": {
+      "ID": 62016,
+      "NumID": 62016,
+      "Order": 7,
+      "Description": "712347250",
+      "Condition": "StockOrder",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":11,\"caption\":\"\\u5b58\\u653e\\u6728\\u6750\",\"duration\":0,\"costs\":[{\"id\":70002,\"number\":1}],\"skipIf\":59018,\"orderLetterId\":6,\"resource\":70002,\"activity\":true,\"openAfter\":64023}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Branch"
+    },
+    "62017": {
+      "ID": 62017,
+      "NumID": 62017,
+      "Order": 7,
+      "Description": "1419424349",
+      "Condition": "FinishTalk",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":11,\"skipIf\":59018,\"dialogue\":[{\"speaker\":\"\\u6751\\u957f\",\"text\":\"\\u7b2c\\u4e00\\u7b14\\u751f\\u610f\\u505a\\u6210\\u4e86\\uff01\\u5149\\u9760\\u6361\\u6728\\u6750\\u53ef\\u4e0d\\u591f\\uff0c\\u5f97\\u4fee\\u597d\\u4f10\\u6728\\u573a\\uff0c\\u8bf7\\u4f4d\\u4f10\\u6728\\u5de5\\u6765\\u5e2e\\u5fd9\\u3002\"}],\"guide\":\"Approach\",\"openAfter\":64023}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Branch"
+    },
+    "62018": {
+      "ID": 62018,
+      "NumID": 62018,
+      "Order": 2,
+      "Description": "2000446921",
+      "Condition": "FinishTalk",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":4,\"rescueTaskId\":59005,\"skipIf\":59004,\"speech\":\"\\u8c22\\u8c22\\u4f60\\uff0c\\u6751\\u957f\\uff01\",\"dialogue\":[{\"speaker\":\"\\u52a0\\u4f26\",\"text\":\"\\u8840\\u6b62\\u4f4f\\u4e86\\u2026\\u2026\\u53ef\\u6211\\u8fd8\\u662f\\u7ad9\\u4e0d\\u7a33\\u3002\\u6751\\u957f\\uff0c\\u6211\\u5f97\\u53bb\\u533b\\u9662\\u505a\\u624b\\u672f\\u3002\"},{\"speaker\":\"\\u6751\\u957f\",\"text\":\"\\u533b\\u9662\\u8fd8\\u5728\\u7740\\u706b\\u3002\\u6211\\u5148\\u53bb\\u706d\\u706b\\uff0c\\u4fee\\u597d\\u4e86\\u5c31\\u56de\\u6765\\u544a\\u8bc9\\u4f60\\u3002\"}],\"guide\":\"Approach\"}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Branch"
+    },
+    "62019": {
+      "ID": 62019,
+      "NumID": 62019,
+      "Order": 15,
+      "Description": "617923541",
+      "Condition": "DefendVillage",
+      "Target": 1,
+      "Parameters": "{\"raidGroupId\":3,\"raidMessage\":\"\\u52ab\\u532a\\u76ef\\u4e0a\\u4e86\\u65c5\\u5e97\\u7684\\u7cae\\u98df\\uff0c\\u548c\\u52a0\\u4f26\\u4e00\\u8d77\\u5b88\\u4f4f\\u5b83\\uff01\",\"skipIf\":59018,\"guide\":\"Raid\",\"busy\":true,\"actionLabel\":\"\\u63d0\\u793a\",\"hideProgress\":true,\"raidBuildingId\":100001,\"openAfter\":64023}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Branch"
+    },
+    "62020": {
+      "ID": 62020,
+      "NumID": 62020,
+      "Order": 8,
+      "Description": "200837446",
+      "Condition": "FinishTalk",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":4,\"rescueTaskId\":59005,\"skipIf\":59027,\"guideAfterRepair\":2,\"dialogue\":[{\"speaker\":\"\\u6751\\u957f\",\"text\":\"\\u52a0\\u4f26\\uff0c\\u533b\\u9662\\u4fee\\u597d\\u4e86\\uff01\\u533b\\u5e08\\u6b63\\u5728\\u7b49\\u4f60\\uff0c\\u5feb\\u53bb\\u505a\\u624b\\u672f\\u5427\\u3002\"},{\"speaker\":\"\\u52a0\\u4f26\",\"text\":\"\\u8c22\\u8c22\\u6751\\u957f\\uff0c\\u5305\\u624e\\u540e\\u6211\\u80fd\\u8d70\\u4e86\\u3002\\u6211\\u8fd9\\u5c31\\u53bb\\u533b\\u9662\\uff01\"}],\"guide\":\"Approach\",\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}]}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Branch"
+    },
+    "62021": {
+      "ID": 62021,
+      "NumID": 62021,
+      "Order": 1,
+      "Description": "1018017950",
+      "Condition": "CollectMail",
+      "Target": 1,
+      "Parameters": "{\"letterId\":7,\"author\":\"\\u52a0\\u4f26\",\"subject\":\"\\u6211\\u4eec\\u9700\\u8981\\u4e00\\u4f4d\\u7267\\u5e08\",\"message\":\"\\u6751\\u957f\\uff0c\\u72ee\\u9e6b\\u4fe1\\u4f7f\\u5df2\\u7ecf\\u51c6\\u5907\\u597d\\u4e86\\u3002\\u8bf7\\u6279\\u51c6\\u6211\\u7684\\u9080\\u8bf7\\uff0c\\u8ba9\\u7267\\u5e08\\u4f0a\\u8299\\u6765\\u5c0f\\u9547\\u3002\\u4eca\\u540e\\u518d\\u9047\\u5230\\u8fd9\\u6837\\u7684\\u6218\\u6597\\uff0c\\u6211\\u4eec\\u5c31\\u6709\\u4eba\\u7167\\u987e\\u4f24\\u5458\\u4e86\\u3002\",\"trigger\":\"HeroRevived\",\"senderRecruitId\":59006,\"followUps\":[62022,62023,59019],\"mailType\":\"Approval\",\"deliveryRadius\":2.6,\"deathTaskId\":62011,\"completionTaskId\":59019,\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"openAfter\":59013}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Main"
+    },
+    "62022": {
+      "ID": 62022,
+      "NumID": 62022,
+      "Order": 2,
+      "Description": "1519390510",
+      "Condition": "CollectMail",
+      "Target": 1,
+      "Parameters": "{\"letterId\":8,\"author\":\"\\u4f0a\\u8299\",\"subject\":\"\\u51fa\\u53d1\\u524d\\u7684\\u51c6\\u5907\",\"message\":\"\\u6751\\u957f\\uff0c\\u6536\\u5230\\u60a8\\u7684\\u9080\\u8bf7\\uff0c\\u6211\\u5df2\\u8d76\\u5230\\u5c0f\\u9547\\u3002\\n\\n\\u8bf7\\u53bb\\u65c5\\u5e97\\u540e\\u65b9\\u7684\\u8352\\u7530\\u8fb9\\u91c7\\u4e00\\u682a\\u5b81\\u795e\\u82b1\\uff0c\\u5e26\\u5230\\u533b\\u9662\\u65c1\\u4ea4\\u7ed9\\u6211\\u3002\\u5907\\u597d\\u968f\\u8eab\\u836f\\u6750\\uff0c\\u6211\\u5c31\\u53ef\\u4ee5\\u968f\\u961f\\u51fa\\u53d1\\u4e86\\u3002\",\"visitorTaskId\":59019,\"mailType\":\"Task\",\"deliveryRadius\":2.6,\"walkSpeed\":1.4,\"guide\":\"Description\",\"guideRadius\":0.8,\"busy\":true,\"actionLabel\":\"\\u67e5\\u770b\",\"onEnter\":[{\"action\":\"FlyTo\",\"target\":\"Master\",\"stationId\":4,\"prefab\":\"Assets/Data/Prefabs/CourierGryphon.prefab\",\"seconds\":3.8,\"height\":5.5,\"behind\":4,\"landingRadius\":1.65,\"orbitCount\":1,\"orbitRadius\":2.4,\"orbitSeconds\":3.2,\"orbitHeight\":3.135,\"bankAngle\":20,\"approachRatio\":0.68,\"dismountSeconds\":0.48,\"dismountDistance\":1.12,\"jumpHeight\":0.34,\"returnToStation\":true,\"returnSeconds\":2.8,\"wingRate\":11,\"wingAngle\":34},{\"action\":\"PlayBubble\",\"text\":\"\\u6751\\u957f\\uff0c\\u6211\\u6765\\u652f\\u63f4\\u4f60\\u4e86\\uff01\"}]}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Main"
+    },
+    "62023": {
+      "ID": 62023,
+      "NumID": 62023,
+      "Order": 3,
+      "Description": "2042093054",
+      "Condition": "GatherHerb",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":6,\"duration\":2,\"pickupRadius\":1.15,\"visitorTaskId\":59019,\"guide\":\"Pickup\",\"activity\":true,\"pickupCount\":4,\"pickupPoints\":[{\"x\":-10.5,\"z\":-21.5},{\"x\":-7.5,\"z\":-21.5},{\"x\":-4.5,\"z\":-21.5},{\"x\":-1.5,\"z\":-21.5},{\"x\":1.5,\"z\":-21.5},{\"x\":4.5,\"z\":-21.5},{\"x\":-10.5,\"z\":-27.5},{\"x\":-6.5,\"z\":-27.5},{\"x\":-2.5,\"z\":-27.5},{\"x\":1.5,\"z\":-27.5},{\"x\":5.5,\"z\":-27.5}]}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 77001,
+          "Num": 1
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Main"
+    },
+    "63001": {
+      "ID": 63001,
+      "NumID": 63001,
+      "Order": 1,
+      "Description": "836678870",
+      "Condition": "IgniteCampfire",
+      "Target": 1,
+      "Parameters": "{\"guide\":\"Hearth\",\"shortageGuide\":\"Board\"}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Emergency"
+    },
+    "64002": {
+      "ID": 64002,
+      "NumID": 64002,
+      "Order": 3,
+      "Description": "881680017",
+      "Condition": "DefendVillage",
+      "Target": 1,
+      "Parameters": "{\"raidGroupId\":3,\"raidMessage\":\"\\u62a4\\u9001\\u7b2c\\u4e00\\u6279\\u65c5\\u5ba2\\uff0c\\u51fb\\u9000\\u65c5\\u5e97\\u5916\\u7684\\u52ab\\u532a\",\"raidHealthPercent\":150,\"raidAttackPercent\":85,\"raidScalePercent\":115,\"followUps\":[],\"guide\":\"Raid\",\"busy\":true,\"actionLabel\":\"\\u63d0\\u793a\",\"hideProgress\":true,\"raidBuildingId\":100001}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 8
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Branch"
+    },
+    "64003": {
+      "ID": 64003,
+      "NumID": 64003,
+      "Order": 4,
+      "Description": "1516455547",
+      "Condition": "CollectMail",
+      "Target": 1,
+      "Parameters": "{\"letterId\":64003,\"author\":\"\\u65c5\\u5e97\\u8001\\u677f\",\"subject\":\"\\u65c5\\u4eba\\u7684\\u884c\\u56ca\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u5ba2\\u4eba\\u5e26\\u6765\\u7684\\u5e72\\u7cae\\u53ea\\u5269\\u4e00\\u5929\\u3002\\u5546\\u5e97\\u90a3\\u8fb9\\u8fd8\\u5728\\u5192\\u70df\\uff0c\\u8bf7\\u5148\\u6251\\u706d\\u5927\\u706b\\uff0c\\u4fee\\u597d\\u94fa\\u9762\\u3002\",\"mailType\":\"Task\",\"facilityId\":1,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":0,\"skipIf\":62003,\"followUps\":[59002,62003,59014,59007,59008,59020,64004],\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Branch"
+    },
+    "64004": {
+      "ID": 64004,
+      "NumID": 64004,
+      "Order": 11,
+      "Description": "1604536880",
+      "Condition": "DefendVillage",
+      "Target": 1,
+      "Parameters": "{\"raidGroupId\":2,\"raidMessage\":\"\\u62a4\\u536b\\u5546\\u961f\\uff0c\\u51fb\\u9000\\u6751\\u53e3\\u7684\\u4f0f\\u5175\",\"raidHealthPercent\":72,\"raidAttackPercent\":55,\"raidScalePercent\":100,\"guide\":\"Raid\",\"busy\":true,\"actionLabel\":\"\\u63d0\\u793a\",\"hideProgress\":true}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 8
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Branch"
+    },
+    "64005": {
+      "ID": 64005,
+      "NumID": 64005,
+      "Order": 32,
+      "Description": "1210907550",
+      "Condition": "CollectMail",
+      "Target": 1,
+      "Parameters": "{\"letterId\":64005,\"author\":\"\\u5546\\u4eba\",\"subject\":\"\\u5931\\u8e2a\\u7684\\u9999\\u6599\\u8f66\",\"message\":\"\\u6751\\u957f\\uff0c\\u5546\\u961f\\u5728\\u66ae\\u8272\\u68ee\\u6797\\u5931\\u53bb\\u4e86\\u8054\\u7cfb\\u3002\\u8bf7\\u5e26\\u4e0a\\u52a0\\u4f26\\u548c\\u4f0a\\u8299\\uff0c\\u4ece\\u72ee\\u9e6b\\u9a7f\\u7ad9\\u51fa\\u53d1\\uff0c\\u627e\\u56de\\u5931\\u8e2a\\u7684\\u8f66\\u961f\\u3002\",\"mailType\":\"Task\",\"facilityId\":3,\"deliveryRadius\":0,\"walkSpeed\":1.5,\"materialId\":78101,\"skipIf\":59016,\"followUps\":[],\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"openAfter\":59046,\"requiresNpc\":true}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Main"
+    },
+    "64006": {
+      "ID": 64006,
+      "NumID": 64006,
+      "Order": 21,
+      "Description": "267311592",
+      "Condition": "CollectMail",
+      "Target": 1,
+      "Parameters": "{\"letterId\":64006,\"author\":\"\\u94c1\\u5320\",\"subject\":\"\\u7184\\u706b\\u7684\\u953b\\u7089\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u65e7\\u94c1\\u5df2\\u7ecf\\u7528\\u5c3d\\u3002\\u7b2c 2 \\u5173\\u7684\\u5c71\\u9053\\u65c1\\u4e22\\u7740\\u4e00\\u6279\\u7cbe\\u94c1\\uff0c\\u8bf7\\u66ff\\u6211\\u593a\\u56de\\u6765\\u3002\",\"mailType\":\"Task\",\"facilityId\":5,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78102,\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"requiresNpc\":true}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Daily"
+    },
+    "64007": {
+      "ID": 64007,
+      "NumID": 64007,
+      "Order": 22,
+      "Description": "237462066",
+      "Condition": "Expedition",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":4,\"title\":\"\\u66ae\\u8272\\u68ee\\u6797 2\\uff1a\\u627e\\u56de\\u953b\\u7089\\u7cbe\\u94c1\",\"caption\":\"\\u51fa\\u5f81\",\"partySize\":5,\"supplyTaskId\":59012,\"costs\":[],\"levelChapter\":1,\"levelNumber\":2,\"enemyHealthPercent\":63,\"enemyAttackPercent\":51,\"materialId\":78102,\"busy\":true,\"minPartySize\":4}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 78102,
+          "Num": 8
+        },
+        {
+          "Id": 70001,
+          "Num": 11
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Daily"
+    },
+    "64008": {
+      "ID": 64008,
+      "NumID": 64008,
+      "Order": 25,
+      "Description": "1336014696",
+      "Condition": "CollectMail",
+      "Target": 1,
+      "Parameters": "{\"letterId\":64008,\"author\":\"\\u94c1\\u5320\",\"subject\":\"\\u77ff\\u9053\\u9047\\u88ad\",\"message\":\"\\u6751\\u957f\\uff0c\\u77ff\\u6d1e\\u91cc\\u4f20\\u6765\\u4e86\\u72fc\\u568e\\u3002\\u8bf7\\u6253\\u901a\\u7b2c 3 \\u5173\\uff0c\\u5e26\\u56de\\u4fee\\u8865\\u77ff\\u8f66\\u9700\\u8981\\u7684\\u7cbe\\u94c1\\u3002\",\"mailType\":\"Task\",\"facilityId\":5,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78102,\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"requiresNpc\":true}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Daily"
+    },
+    "64009": {
+      "ID": 64009,
+      "NumID": 64009,
+      "Order": 26,
+      "Description": "1576938342",
+      "Condition": "Expedition",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":4,\"title\":\"\\u66ae\\u8272\\u68ee\\u6797 3\\uff1a\\u6e05\\u527f\\u77ff\\u9053\\uff0c\\u5e26\\u56de\\u7cbe\\u94c1\",\"caption\":\"\\u51fa\\u5f81\",\"partySize\":5,\"supplyTaskId\":59012,\"costs\":[],\"levelChapter\":1,\"levelNumber\":3,\"enemyHealthPercent\":62,\"enemyAttackPercent\":48,\"materialId\":78102,\"busy\":true,\"minPartySize\":4}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 78102,
+          "Num": 8
+        },
+        {
+          "Id": 70001,
+          "Num": 12
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Daily"
+    },
+    "64010": {
+      "ID": 64010,
+      "NumID": 64010,
+      "Order": 28,
+      "Description": "610781037",
+      "Condition": "CollectMail",
+      "Target": 1,
+      "Parameters": "{\"letterId\":64010,\"author\":\"\\u88c1\\u7f1d\",\"subject\":\"\\u7b2c\\u4e00\\u4ef6\\u51ac\\u8863\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u79cb\\u98ce\\u4e00\\u5929\\u6bd4\\u4e00\\u5929\\u51c9\\u3002\\u7b2c 4 \\u5173\\u7684\\u6797\\u5730\\u80fd\\u627e\\u5230\\u971c\\u4e1d\\uff0c\\u6211\\u60f3\\u7ed9\\u5b88\\u591c\\u4eba\\u505a\\u4e00\\u6279\\u6597\\u7bf7\\u3002\",\"mailType\":\"Task\",\"facilityId\":8,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78103,\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"requiresNpc\":true}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Daily"
+    },
+    "64011": {
+      "ID": 64011,
+      "NumID": 64011,
+      "Order": 29,
+      "Description": "2117175179",
+      "Condition": "Expedition",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":4,\"title\":\"\\u66ae\\u8272\\u68ee\\u6797 4\\uff1a\\u91c7\\u56de\\u6597\\u7bf7\\u971c\\u4e1d\",\"caption\":\"\\u51fa\\u5f81\",\"partySize\":5,\"supplyTaskId\":59012,\"costs\":[],\"levelChapter\":1,\"levelNumber\":4,\"enemyHealthPercent\":60,\"enemyAttackPercent\":45,\"materialId\":78103,\"busy\":true,\"minPartySize\":4}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 78103,
+          "Num": 8
+        },
+        {
+          "Id": 70001,
+          "Num": 13
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Daily"
+    },
+    "64012": {
+      "ID": 64012,
+      "NumID": 64012,
+      "Order": 31,
+      "Description": "68533205",
+      "Condition": "CollectMail",
+      "Target": 1,
+      "Parameters": "{\"letterId\":64012,\"author\":\"\\u73e0\\u5b9d\\u5546\",\"subject\":\"\\u661f\\u7802\\u62a4\\u7b26\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u542c\\u8bf4\\u7b2c 5 \\u5173\\u7684\\u7cbe\\u82f1\\u770b\\u5b88\\u7740\\u661f\\u7802\\u3002\\u79cb\\u672b\\u5c06\\u6709\\u5f3a\\u654c\\u6765\\u72af\\uff0c\\u62a4\\u7b26\\u7684\\u6750\\u6599\\u5c31\\u9760\\u4f60\\u4e86\\u3002\",\"mailType\":\"Task\",\"facilityId\":7,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78104,\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"requiresNpc\":true}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Daily"
+    },
+    "64013": {
+      "ID": 64013,
+      "NumID": 64013,
+      "Order": 32,
+      "Description": "503127015",
+      "Condition": "Expedition",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":4,\"title\":\"\\u66ae\\u8272\\u68ee\\u6797 5\\uff1a\\u7a81\\u7834\\u7cbe\\u82f1\\u8425\\u5730\\uff0c\\u593a\\u56de\\u661f\\u7802\",\"caption\":\"\\u51fa\\u5f81\",\"partySize\":5,\"supplyTaskId\":59012,\"costs\":[],\"levelChapter\":1,\"levelNumber\":5,\"enemyHealthPercent\":58,\"enemyAttackPercent\":39,\"materialId\":78104,\"busy\":true,\"minPartySize\":4}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 78104,
+          "Num": 8
+        },
+        {
+          "Id": 70001,
+          "Num": 14
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Daily"
+    },
+    "64014": {
+      "ID": 64014,
+      "NumID": 64014,
+      "Order": 36,
+      "Description": "226218878",
+      "Condition": "CollectMail",
+      "Target": 1,
+      "Parameters": "{\"letterId\":64014,\"author\":\"\\u5546\\u4eba\",\"subject\":\"\\u51ac\\u5b63\\u5546\\u8def\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u5927\\u96ea\\u5c01\\u8def\\uff0c\\u5546\\u65c5\\u9700\\u8981\\u70ed\\u996e\\u3002\\u7b2c 6 \\u5173\\u6709\\u8d8a\\u51ac\\u9999\\u6599\\uff0c\\u51fa\\u53d1\\u524d\\u8bf7\\u68c0\\u67e5\\u961f\\u4f0d\\u3002\",\"mailType\":\"Task\",\"facilityId\":3,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78101,\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"requiresNpc\":true}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Daily"
+    },
+    "64015": {
+      "ID": 64015,
+      "NumID": 64015,
+      "Order": 37,
+      "Description": "2020422876",
+      "Condition": "Expedition",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":4,\"title\":\"\\u66ae\\u8272\\u68ee\\u6797 6\\uff1a\\u91cd\\u5f00\\u5546\\u8def\\uff0c\\u5e26\\u56de\\u9999\\u6599\",\"caption\":\"\\u51fa\\u5f81\",\"partySize\":5,\"supplyTaskId\":59012,\"costs\":[],\"levelChapter\":1,\"levelNumber\":6,\"enemyHealthPercent\":56,\"enemyAttackPercent\":40,\"materialId\":78101,\"busy\":true,\"minPartySize\":4}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 78101,
+          "Num": 8
+        },
+        {
+          "Id": 70001,
+          "Num": 15
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Daily"
+    },
+    "64016": {
+      "ID": 64016,
+      "NumID": 64016,
+      "Order": 38,
+      "Description": "1677377278",
+      "Condition": "CollectMail",
+      "Target": 1,
+      "Parameters": "{\"letterId\":64016,\"author\":\"\\u88c1\\u7f1d\",\"subject\":\"\\u96ea\\u5730\\u8fdc\\u884c\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u65c5\\u5ba2\\u4eec\\u8fd8\\u7f3a\\u4e00\\u6279\\u4fdd\\u6696\\u624b\\u5957\\u3002\\u8bf7\\u53bb\\u7b2c 7 \\u5173\\u5bfb\\u627e\\u7ed3\\u971c\\u7684\\u4e1d\\u7ebf\\u3002\",\"mailType\":\"Task\",\"facilityId\":8,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78103,\"followUps\":[64017,64026],\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"requiresNpc\":true}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Daily"
+    },
+    "64017": {
+      "ID": 64017,
+      "NumID": 64017,
+      "Order": 39,
+      "Description": "2122520496",
+      "Condition": "Expedition",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":4,\"title\":\"\\u66ae\\u8272\\u68ee\\u6797 7\\uff1a\\u62a4\\u9001\\u971c\\u4e1d\\u8f66\\u961f\",\"caption\":\"\\u51fa\\u5f81\",\"partySize\":5,\"supplyTaskId\":59012,\"costs\":[],\"levelChapter\":1,\"levelNumber\":7,\"enemyHealthPercent\":54,\"enemyAttackPercent\":38,\"materialId\":78103,\"busy\":true,\"minPartySize\":4}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 78103,
+          "Num": 8
+        },
+        {
+          "Id": 70001,
+          "Num": 16
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Daily"
+    },
+    "64018": {
+      "ID": 64018,
+      "NumID": 64018,
+      "Order": 42,
+      "Description": "673983654",
+      "Condition": "CollectMail",
+      "Target": 1,
+      "Parameters": "{\"letterId\":64018,\"author\":\"\\u94c1\\u5320\",\"subject\":\"\\u57ce\\u95e8\\u52a0\\u56fa\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u5317\\u98ce\\u628a\\u95e8\\u8f74\\u51bb\\u88c2\\u4e86\\u3002\\u7b2c 8 \\u5173\\u91cc\\u6709\\u7cbe\\u94c1\\uff0c\\u62ff\\u5230\\u540e\\u6211\\u5c31\\u80fd\\u52a8\\u5de5\\u3002\",\"mailType\":\"Task\",\"facilityId\":5,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78102,\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"requiresNpc\":true}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Daily"
+    },
+    "64019": {
+      "ID": 64019,
+      "NumID": 64019,
+      "Order": 43,
+      "Description": "1312864412",
+      "Condition": "Expedition",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":4,\"title\":\"\\u66ae\\u8272\\u68ee\\u6797 8\\uff1a\\u62a2\\u8fd0\\u52a0\\u56fa\\u57ce\\u95e8\\u7684\\u7cbe\\u94c1\",\"caption\":\"\\u51fa\\u5f81\",\"partySize\":5,\"supplyTaskId\":59012,\"costs\":[],\"levelChapter\":1,\"levelNumber\":8,\"enemyHealthPercent\":52,\"enemyAttackPercent\":36,\"materialId\":78102,\"busy\":true,\"minPartySize\":4}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 78102,
+          "Num": 8
+        },
+        {
+          "Id": 70001,
+          "Num": 17
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Daily"
+    },
+    "64020": {
+      "ID": 64020,
+      "NumID": 64020,
+      "Order": 44,
+      "Description": "482330805",
+      "Condition": "CollectMail",
+      "Target": 1,
+      "Parameters": "{\"letterId\":64020,\"author\":\"\\u73e0\\u5b9d\\u5546\",\"subject\":\"\\u96ea\\u591c\\u5f15\\u8def\\u706f\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u65c5\\u5ba2\\u5728\\u96ea\\u5730\\u91cc\\u8ff7\\u4e86\\u8def\\u3002\\u53d6\\u56de\\u7b2c 9 \\u5173\\u7684\\u661f\\u7802\\uff0c\\u6211\\u5c31\\u80fd\\u505a\\u4e00\\u76cf\\u5f15\\u8def\\u706f\\u3002\",\"mailType\":\"Task\",\"facilityId\":7,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78104,\"followUps\":[64021,64028],\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"requiresNpc\":true}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Daily"
+    },
+    "64021": {
+      "ID": 64021,
+      "NumID": 64021,
+      "Order": 45,
+      "Description": "178919923",
+      "Condition": "Expedition",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":4,\"title\":\"\\u66ae\\u8272\\u68ee\\u6797 9\\uff1a\\u70b9\\u4eae\\u96ea\\u591c\\uff0c\\u6536\\u96c6\\u661f\\u7802\",\"caption\":\"\\u51fa\\u5f81\",\"partySize\":5,\"supplyTaskId\":59012,\"costs\":[],\"levelChapter\":1,\"levelNumber\":9,\"enemyHealthPercent\":50,\"enemyAttackPercent\":35,\"materialId\":78104,\"busy\":true,\"minPartySize\":4}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 78104,
+          "Num": 8
+        },
+        {
+          "Id": 70001,
+          "Num": 18
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Daily"
+    },
+    "64022": {
+      "ID": 64022,
+      "NumID": 64022,
+      "Order": 48,
+      "Description": "551031669",
+      "Condition": "CollectMail",
+      "Target": 1,
+      "Parameters": "{\"letterId\":64022,\"author\":\"\\u5546\\u4eba\",\"subject\":\"\\u96ea\\u539f\\u5c3d\\u5934\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u52ab\\u532a\\u9996\\u9886\\u628a\\u6700\\u540e\\u7684\\u9999\\u6599\\u85cf\\u5728\\u7b2c 10 \\u5173\\u3002\\u8bf7\\u5e26\\u9f50\\u4e94\\u540d\\u82f1\\u96c4\\uff0c\\u6253\\u901a\\u6574\\u4e2a\\u66ae\\u8272\\u68ee\\u6797\\u3002\",\"mailType\":\"Task\",\"facilityId\":3,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78101,\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"requiresNpc\":true}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Daily"
+    },
+    "64023": {
+      "ID": 64023,
+      "NumID": 64023,
+      "Order": 49,
+      "Description": "1186688023",
+      "Condition": "Expedition",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":4,\"title\":\"\\u66ae\\u8272\\u68ee\\u6797 10\\uff1a\\u51fb\\u8d25\\u7ae0\\u8282\\u9996\\u9886\\uff0c\\u593a\\u56de\\u9999\\u6599\",\"caption\":\"\\u51fa\\u5f81\",\"partySize\":5,\"supplyTaskId\":59012,\"costs\":[],\"levelChapter\":1,\"levelNumber\":10,\"enemyHealthPercent\":45,\"enemyAttackPercent\":28,\"materialId\":78101,\"busy\":true,\"minPartySize\":4}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 78101,
+          "Num": 8
+        },
+        {
+          "Id": 70001,
+          "Num": 19
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Daily"
+    },
+    "64024": {
+      "ID": 64024,
+      "NumID": 64024,
+      "Order": 33,
+      "Description": "1930653315",
+      "Condition": "DefendVillage",
+      "Target": 1,
+      "Parameters": "{\"raidGroupId\":2,\"raidMessage\":\"\\u79cb\\u672b\\u524d\\u54e8\\uff0c\\u62e6\\u622a\\u9996\\u9886\\u7684\\u4fa6\\u5bdf\\u961f\",\"raidHealthPercent\":95,\"raidAttackPercent\":68,\"raidScalePercent\":115,\"followUps\":[],\"guide\":\"Raid\",\"busy\":true,\"actionLabel\":\"\\u63d0\\u793a\",\"hideProgress\":true}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 15
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Daily"
+    },
+    "64025": {
+      "ID": 64025,
+      "NumID": 64025,
+      "Order": 35,
+      "Description": "788991643",
+      "Condition": "DefendVillage",
+      "Target": 1,
+      "Parameters": "{\"raidGroupId\":2,\"raidMessage\":\"\\u4fdd\\u62a4\\u94f6\\u884c\\uff0c\\u51fb\\u9000\\u62a2\\u52ab\\u91d1\\u5e93\\u7684\\u5f3a\\u76d7\",\"raidHealthPercent\":100,\"raidAttackPercent\":72,\"raidScalePercent\":115,\"guide\":\"Raid\",\"busy\":true,\"actionLabel\":\"\\u63d0\\u793a\",\"hideProgress\":true}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 16
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Daily"
+    },
+    "64026": {
+      "ID": 64026,
+      "NumID": 64026,
+      "Order": 40,
+      "Description": "463199795",
+      "Condition": "DefendVillage",
+      "Target": 1,
+      "Parameters": "{\"raidGroupId\":2,\"raidMessage\":\"\\u96ea\\u591c\\u5b88\\u671b\\uff0c\\u4fdd\\u536b\\u65c5\\u5e97\\u91cc\\u7684\\u65c5\\u5ba2\",\"raidHealthPercent\":105,\"raidAttackPercent\":75,\"raidScalePercent\":115,\"guide\":\"Raid\",\"busy\":true,\"actionLabel\":\"\\u63d0\\u793a\",\"hideProgress\":true,\"raidBuildingId\":100001}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 17
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Daily"
+    },
+    "64027": {
+      "ID": 64027,
+      "NumID": 64027,
+      "Order": 41,
+      "Description": "1259256387",
+      "Condition": "DefendVillage",
+      "Target": 1,
+      "Parameters": "{\"raidGroupId\":2,\"raidMessage\":\"\\u5b88\\u4f4f\\u77ff\\u9053\\uff0c\\u51fb\\u9000\\u52ab\\u63a0\\u8005\",\"raidHealthPercent\":110,\"raidAttackPercent\":77,\"raidScalePercent\":120,\"followUps\":[64018,64019],\"guide\":\"Raid\",\"busy\":true,\"actionLabel\":\"\\u63d0\\u793a\",\"hideProgress\":true}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 18
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Daily"
+    },
+    "64028": {
+      "ID": 64028,
+      "NumID": 64028,
+      "Order": 46,
+      "Description": "1853273411",
+      "Condition": "DefendVillage",
+      "Target": 1,
+      "Parameters": "{\"raidGroupId\":2,\"raidMessage\":\"\\u4fdd\\u536b\\u8fd0\\u9001\\u661f\\u7802\\u7684\\u5546\\u65c5\",\"raidHealthPercent\":120,\"raidAttackPercent\":78,\"raidScalePercent\":120,\"guide\":\"Raid\",\"busy\":true,\"actionLabel\":\"\\u63d0\\u793a\",\"hideProgress\":true}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 19
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Daily"
+    },
+    "64029": {
+      "ID": 64029,
+      "NumID": 64029,
+      "Order": 47,
+      "Description": "1105001307",
+      "Condition": "DefendVillage",
+      "Target": 1,
+      "Parameters": "{\"raidGroupId\":2,\"raidMessage\":\"\\u5b88\\u4f4f\\u51ac\\u5b63\\u8865\\u7ed9\\u7ebf\",\"raidHealthPercent\":125,\"raidAttackPercent\":80,\"raidScalePercent\":125,\"followUps\":[64022,64023],\"guide\":\"Raid\",\"busy\":true,\"actionLabel\":\"\\u63d0\\u793a\",\"hideProgress\":true}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 20
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Daily"
+    },
+    "65003": {
+      "ID": 65003,
+      "NumID": 65003,
+      "Order": 1,
+      "Description": "1076182555",
+      "Condition": "DefendVillage",
+      "Target": 1,
+      "Parameters": "{\"raidGroupId\":4,\"raidMessage\":\"\\u79cb\\u672b\\u00b7\\u8d64\\u7130\\u5de8\\u9f99\\u6765\\u88ad\\uff01\\u5b88\\u4f4f\\u751f\\u547d\\u4e4b\\u6cc9\",\"raidHealthPercent\":900,\"raidAttackPercent\":155,\"raidScalePercent\":210,\"guide\":\"Raid\",\"busy\":true,\"actionLabel\":\"\\u63d0\\u793a\",\"hideProgress\":true}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 80
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Emergency"
+    },
+    "65004": {
+      "ID": 65004,
+      "NumID": 65004,
+      "Order": 1,
+      "Description": "890570621",
+      "Condition": "DefendVillage",
+      "Target": 1,
+      "Parameters": "{\"raidGroupId\":5,\"raidMessage\":\"\\u51ac\\u672b\\u00b7\\u5bd2\\u971c\\u9886\\u4e3b\\u6765\\u88ad\\uff01\\u5b88\\u4f4f\\u751f\\u547d\\u4e4b\\u6cc9\",\"raidHealthPercent\":900,\"raidAttackPercent\":155,\"raidScalePercent\":210,\"guide\":\"Raid\",\"busy\":true,\"actionLabel\":\"\\u63d0\\u793a\",\"hideProgress\":true}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 80
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Emergency"
+    },
+    "65001": {
+      "ID": 65001,
+      "NumID": 65001,
+      "Order": 1,
+      "Description": "663285775",
+      "Condition": "DefendVillage",
+      "Target": 1,
+      "Parameters": "{\"raidGroupId\":6,\"raidMessage\":\"\\u6625\\u672b\\u00b7\\u8352\\u6797\\u66b4\\u541b\\u6765\\u88ad\\uff01\\u5b88\\u4f4f\\u751f\\u547d\\u4e4b\\u6cc9\",\"raidHealthPercent\":900,\"raidAttackPercent\":155,\"raidScalePercent\":210,\"guide\":\"Raid\",\"busy\":true,\"actionLabel\":\"\\u63d0\\u793a\",\"hideProgress\":true}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 80
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Emergency"
+    },
+    "65002": {
+      "ID": 65002,
+      "NumID": 65002,
+      "Order": 1,
+      "Description": "1259777557",
+      "Condition": "DefendVillage",
+      "Target": 1,
+      "Parameters": "{\"raidGroupId\":7,\"raidMessage\":\"\\u590f\\u672b\\u00b7\\u70c8\\u65e5\\u7edf\\u9886\\u6765\\u88ad\\uff01\\u5b88\\u4f4f\\u751f\\u547d\\u4e4b\\u6cc9\",\"raidHealthPercent\":900,\"raidAttackPercent\":155,\"raidScalePercent\":210,\"guide\":\"Raid\",\"busy\":true,\"actionLabel\":\"\\u63d0\\u793a\",\"hideProgress\":true}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 80
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Emergency"
+    },
+    "65010": {
+      "ID": 65010,
+      "NumID": 65010,
+      "Order": 1,
+      "Description": "1798694260",
+      "Condition": "DefendVillage",
+      "Target": 1,
+      "Parameters": "{\"raidGroupId\":3,\"raidMessage\":\"\\u5de1\\u9632\\u6751\\u53e3\\uff0c\\u6e05\\u9664\\u6e38\\u8361\\u7684\\u52ab\\u532a\",\"raidHealthPercent\":140,\"raidAttackPercent\":90,\"raidScalePercent\":110,\"guide\":\"Raid\",\"busy\":true,\"actionLabel\":\"\\u63d0\\u793a\",\"hideProgress\":true}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 4
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Emergency"
+    },
+    "65011": {
+      "ID": 65011,
+      "NumID": 65011,
+      "Order": 1,
+      "Description": "1740720360",
+      "Condition": "DefendVillage",
+      "Target": 1,
+      "Parameters": "{\"raidGroupId\":3,\"raidMessage\":\"\\u5de1\\u9632\\u4f10\\u6728\\u533a\\uff0c\\u51fb\\u9000\\u88ad\\u6270\\u8005\",\"raidHealthPercent\":140,\"raidAttackPercent\":90,\"raidScalePercent\":110,\"guide\":\"Raid\",\"busy\":true,\"actionLabel\":\"\\u63d0\\u793a\",\"hideProgress\":true,\"raidBuildingId\":99992}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 4
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Emergency"
+    },
+    "65100": {
+      "ID": 65100,
+      "NumID": 65100,
+      "Order": 1,
+      "Description": "1927362824",
+      "Condition": "CollectMail",
+      "Target": 1,
+      "Parameters": "{\"letterId\":65100,\"author\":\"\\u5546\\u4eba\",\"subject\":\"\\u9999\\u6599\\u544a\\u6025\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u6700\\u540e\\u4e00\\u4efd\\u9999\\u6599\\u5df2\\u7ecf\\u7528\\u5b8c\\u4e86\\u3002\\u8bf7\\u5e26\\u961f\\u91cd\\u8fd4\\u66ae\\u8272\\u68ee\\u6797\\u7b2c 1 \\u5173\\uff0c\\u8865\\u9f50\\u5e93\\u5b58\\u540e\\u6211\\u4f1a\\u7ee7\\u7eed\\u63a5\\u5f85\\u987e\\u5ba2\\u3002\",\"mailType\":\"Task\",\"facilityId\":3,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78101,\"followUps\":[65101],\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"openAfter\":64023,\"requiresNpc\":true,\"onEnter\":[{\"action\":\"PlayBubble\",\"facilityId\":3,\"text\":\"\\u9999\\u6599\\u7528\\u5b8c\\u4e86\\uff01\\u6211\\u8981\\u53bb\\u901a\\u77e5\\u6751\\u957f\\u3002\"},{\"action\":\"Wait\",\"seconds\":3}]}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Commission"
+    },
+    "65101": {
+      "ID": 65101,
+      "NumID": 65101,
+      "Order": 1,
+      "Description": "1545598804",
+      "Condition": "Expedition",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":4,\"title\":\"\\u8865\\u8d27\\uff1a\\u524d\\u5f80\\u7b2c 1 \\u5173\\u53d6\\u56de\\u9999\\u6599\",\"caption\":\"\\u51fa\\u5f81\",\"partySize\":5,\"supplyTaskId\":59012,\"costs\":[],\"levelChapter\":1,\"levelNumber\":1,\"enemyHealthPercent\":65,\"enemyAttackPercent\":55,\"materialId\":78101,\"busy\":true,\"minPartySize\":4,\"openAfter\":64023}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 78101,
+          "Num": 8
+        },
+        {
+          "Id": 70001,
+          "Num": 10
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Commission"
+    },
+    "65102": {
+      "ID": 65102,
+      "NumID": 65102,
+      "Order": 1,
+      "Description": "122960432",
+      "Condition": "CollectMail",
+      "Target": 1,
+      "Parameters": "{\"letterId\":65102,\"author\":\"\\u94c1\\u5320\",\"subject\":\"\\u7cbe\\u94c1\\u544a\\u6025\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u6700\\u540e\\u4e00\\u4efd\\u7cbe\\u94c1\\u5df2\\u7ecf\\u7528\\u5b8c\\u4e86\\u3002\\u8bf7\\u5e26\\u961f\\u91cd\\u8fd4\\u66ae\\u8272\\u68ee\\u6797\\u7b2c 2 \\u5173\\uff0c\\u8865\\u9f50\\u5e93\\u5b58\\u540e\\u6211\\u4f1a\\u7ee7\\u7eed\\u63a5\\u5f85\\u987e\\u5ba2\\u3002\",\"mailType\":\"Task\",\"facilityId\":5,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78102,\"followUps\":[65103],\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"openAfter\":64023,\"requiresNpc\":true,\"onEnter\":[{\"action\":\"PlayBubble\",\"facilityId\":5,\"text\":\"\\u7cbe\\u94c1\\u7528\\u5b8c\\u4e86\\uff01\\u6211\\u8981\\u53bb\\u901a\\u77e5\\u6751\\u957f\\u3002\"},{\"action\":\"Wait\",\"seconds\":3}]}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Commission"
+    },
+    "65103": {
+      "ID": 65103,
+      "NumID": 65103,
+      "Order": 1,
+      "Description": "574165532",
+      "Condition": "Expedition",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":4,\"title\":\"\\u8865\\u8d27\\uff1a\\u524d\\u5f80\\u7b2c 2 \\u5173\\u53d6\\u56de\\u7cbe\\u94c1\",\"caption\":\"\\u51fa\\u5f81\",\"partySize\":5,\"supplyTaskId\":59012,\"costs\":[],\"levelChapter\":1,\"levelNumber\":2,\"enemyHealthPercent\":63,\"enemyAttackPercent\":51,\"materialId\":78102,\"busy\":true,\"minPartySize\":4,\"openAfter\":64023}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 78102,
+          "Num": 8
+        },
+        {
+          "Id": 70001,
+          "Num": 11
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Commission"
+    },
+    "65104": {
+      "ID": 65104,
+      "NumID": 65104,
+      "Order": 1,
+      "Description": "1158244168",
+      "Condition": "CollectMail",
+      "Target": 1,
+      "Parameters": "{\"letterId\":65104,\"author\":\"\\u88c1\\u7f1d\",\"subject\":\"\\u971c\\u4e1d\\u544a\\u6025\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u6700\\u540e\\u4e00\\u4efd\\u971c\\u4e1d\\u5df2\\u7ecf\\u7528\\u5b8c\\u4e86\\u3002\\u8bf7\\u5e26\\u961f\\u91cd\\u8fd4\\u66ae\\u8272\\u68ee\\u6797\\u7b2c 4 \\u5173\\uff0c\\u8865\\u9f50\\u5e93\\u5b58\\u540e\\u6211\\u4f1a\\u7ee7\\u7eed\\u63a5\\u5f85\\u987e\\u5ba2\\u3002\",\"mailType\":\"Task\",\"facilityId\":8,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78103,\"followUps\":[65105],\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"openAfter\":64023,\"requiresNpc\":true,\"onEnter\":[{\"action\":\"PlayBubble\",\"facilityId\":8,\"text\":\"\\u971c\\u4e1d\\u7528\\u5b8c\\u4e86\\uff01\\u6211\\u8981\\u53bb\\u901a\\u77e5\\u6751\\u957f\\u3002\"},{\"action\":\"Wait\",\"seconds\":3}]}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Commission"
+    },
+    "65105": {
+      "ID": 65105,
+      "NumID": 65105,
+      "Order": 1,
+      "Description": "359539404",
+      "Condition": "Expedition",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":4,\"title\":\"\\u8865\\u8d27\\uff1a\\u524d\\u5f80\\u7b2c 4 \\u5173\\u53d6\\u56de\\u971c\\u4e1d\",\"caption\":\"\\u51fa\\u5f81\",\"partySize\":5,\"supplyTaskId\":59012,\"costs\":[],\"levelChapter\":1,\"levelNumber\":4,\"enemyHealthPercent\":60,\"enemyAttackPercent\":45,\"materialId\":78103,\"busy\":true,\"minPartySize\":4,\"openAfter\":64023}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 78103,
+          "Num": 8
+        },
+        {
+          "Id": 70001,
+          "Num": 13
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Commission"
+    },
+    "65106": {
+      "ID": 65106,
+      "NumID": 65106,
+      "Order": 1,
+      "Description": "507271584",
+      "Condition": "CollectMail",
+      "Target": 1,
+      "Parameters": "{\"letterId\":65106,\"author\":\"\\u73e0\\u5b9d\\u5546\",\"subject\":\"\\u661f\\u7802\\u544a\\u6025\",\"message\":\"\\u6751\\u957f\\uff0c\\n\\n\\u6700\\u540e\\u4e00\\u4efd\\u661f\\u7802\\u5df2\\u7ecf\\u7528\\u5b8c\\u4e86\\u3002\\u8bf7\\u5e26\\u961f\\u91cd\\u8fd4\\u66ae\\u8272\\u68ee\\u6797\\u7b2c 5 \\u5173\\uff0c\\u8865\\u9f50\\u5e93\\u5b58\\u540e\\u6211\\u4f1a\\u7ee7\\u7eed\\u63a5\\u5f85\\u987e\\u5ba2\\u3002\",\"mailType\":\"Task\",\"facilityId\":7,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":78104,\"followUps\":[65107],\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"openAfter\":64023,\"requiresNpc\":true,\"onEnter\":[{\"action\":\"PlayBubble\",\"facilityId\":7,\"text\":\"\\u661f\\u7802\\u7528\\u5b8c\\u4e86\\uff01\\u6211\\u8981\\u53bb\\u901a\\u77e5\\u6751\\u957f\\u3002\"},{\"action\":\"Wait\",\"seconds\":3}]}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Commission"
+    },
+    "65107": {
+      "ID": 65107,
+      "NumID": 65107,
+      "Order": 1,
+      "Description": "1398307316",
+      "Condition": "Expedition",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":4,\"title\":\"\\u8865\\u8d27\\uff1a\\u524d\\u5f80\\u7b2c 5 \\u5173\\u53d6\\u56de\\u661f\\u7802\",\"caption\":\"\\u51fa\\u5f81\",\"partySize\":5,\"supplyTaskId\":59012,\"costs\":[],\"levelChapter\":1,\"levelNumber\":5,\"enemyHealthPercent\":58,\"enemyAttackPercent\":39,\"materialId\":78104,\"busy\":true,\"minPartySize\":4,\"openAfter\":64023}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 78104,
+          "Num": 8
+        },
+        {
+          "Id": 70001,
+          "Num": 14
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Commission"
+    },
+    "65200": {
+      "ID": 65200,
+      "NumID": 65200,
+      "Order": 1,
+      "Description": "158264684",
+      "Condition": "ServeCustomers",
+      "Target": 2,
+      "Parameters": "{\"actionLabel\":\"\\u5e93\\u5b58\",\"openAfter\":64023}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 6
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Idle"
+    },
+    "62024": {
+      "ID": 62024,
+      "NumID": 62024,
+      "Order": 13,
+      "Description": "1651872208",
+      "Condition": "RepairFacility",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":14,\"unlockFacilities\":[14],\"repairWood\":60,\"costs\":[{\"id\":70001,\"number\":100}],\"followUps\":[],\"shortageGuide\":\"Board\",\"facilityAction\":true,\"readyLabel\":\"\\u4fee\\u590d\",\"caption\":\"\\u4fee\\u590d \\u00b7 \\u6728\\u6750 {0}\"}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Branch"
+    },
+    "62025": {
+      "ID": 62025,
+      "NumID": 62025,
+      "Order": 17,
+      "Description": "552154194",
+      "Condition": "CollectMail",
+      "Target": 1,
+      "Parameters": "{\"skipIf\":62019,\"letterId\":9,\"author\":\"\\u52a0\\u4f26\",\"subject\":\"\\u7ed9\\u5c0f\\u9547\\u5907\\u7cae\",\"message\":\"\\u6751\\u957f\\uff0c\\u66ae\\u8272\\u68ee\\u6797\\u7684\\u9053\\u8def\\u7ec8\\u4e8e\\u5b89\\u5168\\u4e86\\uff01\\u6211\\u4eec\\u53ef\\u4ee5\\u5f00\\u59cb\\u91cd\\u5efa\\u5c0f\\u9547\\u4e86\\u3002\\u53bb\\u6751\\u4e2d\\u6c34\\u4e95\\u6253\\u4e00\\u6876\\u6c34\\uff0c\\u5e26\\u4e0a\\u6728\\u6750\\uff0c\\u4fee\\u590d\\u65c5\\u5e97\\u540e\\u7684\\u519c\\u7530\\uff0c\\u79cd\\u4e0b\\u7b2c\\u4e00\\u6279\\u5c0f\\u9ea6\\u3002\",\"mailType\":\"Task\",\"senderRecruitId\":59006,\"deliveryRadius\":2.6,\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"busy\":true,\"followUps\":[62026,62019],\"openAfter\":64023}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Branch"
+    },
+    "62026": {
+      "ID": 62026,
+      "NumID": 62026,
+      "Order": 18,
+      "Description": "1667982872",
+      "Condition": "SowCrop",
+      "Target": 1,
+      "Parameters": "{\"skipIf\":62019,\"reservePlots\":1,\"guide\":\"Field\",\"shortageGuide\":\"Board\",\"countGrowing\":true,\"waterHint\":\"\\u53bb\\u6c34\\u4e95\\u6253\\u6c34\\uff0c\\u5f00\\u57a6\\u519c\\u7530\",\"wetHint\":\"\\u5728\\u6e7f\\u6da6\\u7684\\u7530\\u5730\\u64ad\\u79cd\\u5c0f\\u9ea6\",\"pourHint\":\"\\u6d47\\u704c\\u4e00\\u5757\\u7530\\uff0c\\u51c6\\u5907\\u64ad\\u79cd\",\"openAfter\":64023,\"binding\":\"Farming\"}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Branch"
+    },
+    "62027": {
+      "ID": 62027,
+      "NumID": 62027,
+      "Order": 22,
+      "Description": "585828526",
+      "Condition": "FinishTalk",
+      "Target": 1,
+      "Parameters": "{\"skipIf\":62004,\"dialogue\":[{\"speaker\":\"\\u52a0\\u4f26\",\"text\":\"\\u6751\\u957f\\uff0c\\u591a\\u4e8f\\u4e86\\u4f60\\u548c\\u7075\\u9b42\\u533b\\u8005\\uff0c\\u6211\\u53c8\\u80fd\\u7ad9\\u8d77\\u6765\\u4e86\\u3002\"},{\"speaker\":\"\\u52a0\\u4f26\",\"text\":\"\\u521a\\u624d\\u8981\\u662f\\u6709\\u4eba\\u80fd\\u5728\\u6218\\u573a\\u4e0a\\u4e3a\\u6211\\u4eec\\u7597\\u4f24\\u5c31\\u597d\\u4e86\\u3002\\u6211\\u8ba4\\u8bc6\\u4e00\\u4f4d\\u7267\\u5e08\\uff0c\\u53eb\\u4f0a\\u8299\\u3002\"},{\"speaker\":\"\\u6751\\u957f\",\"text\":\"\\u6211\\u4eec\\u53bb\\u4fee\\u597d\\u72ee\\u9e6b\\u9a7f\\u7ad9\\uff0c\\u5439\\u54cd\\u53ec\\u96c6\\u54e8\\uff0c\\u8bf7\\u5979\\u6765\\u5e2e\\u5fd9\\uff01\"}],\"guide\":\"Approach\",\"senderRecruitId\":59006}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Main"
+    },
+    "59034": {
+      "ID": 59034,
+      "NumID": 59034,
+      "Order": 14,
+      "Description": "1568999",
+      "Condition": "DefendVillage",
+      "Target": 1,
+      "Parameters": "{\"raidGroupId\":8,\"raidMessage\":\"\\u6751\\u957f\\uff0c\\u9760\\u8fd1\\u52ab\\u532a\\uff0c\\u4f7f\\u7528\\u5632\\u8bbd\\u4fdd\\u62a4\\u52a0\\u4f26\\uff01\",\"raidBuildingId\":100000,\"raidHealthPercent\":65,\"raidAttackPercent\":30,\"raidScalePercent\":95,\"guide\":\"Raid\",\"busy\":true,\"actionLabel\":\"\\u63d0\\u793a\",\"hideProgress\":true,\"skipIf\":59021}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 5
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Main"
+    },
+    "59035": {
+      "ID": 59035,
+      "NumID": 59035,
+      "Order": 10,
+      "Description": "836703785",
+      "Condition": "FinishTalk",
+      "Target": 1,
+      "Parameters": "{\"admissionTaskId\":59027,\"skipIf\":59029,\"guide\":\"Approach\",\"facilityId\":0,\"dialogue\":[{\"speaker\":\"\\u533b\\u5e08\",\"text\":\"\\u52a0\\u4f26\\u5931\\u8840\\u8fc7\\u591a\\uff0c\\u5f97\\u8d76\\u7d27\\u5236\\u836f\\u3002\\u8bf7\\u53bb\\u521a\\u4fee\\u597d\\u7684\\u5546\\u5e97\\u4e70\\u4e00\\u682a\\u5b81\\u795e\\u82b1\\u3002\"}]}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Main"
+    },
+    "59036": {
+      "ID": 59036,
+      "NumID": 59036,
+      "Order": 21,
+      "Description": "717072175",
+      "Condition": "DefendVillage",
+      "Target": 1,
+      "Parameters": "{\"raidGroupId\":9,\"raidMessage\":\"\\u52ab\\u532a\\u76ef\\u4e0a\\u4e86\\u521a\\u71c3\\u8d77\\u7684\\u7bdd\\u706b\\uff0c\\u548c\\u52a0\\u4f26\\u4e00\\u8d77\\u8fce\\u6218\\uff01\",\"raidBuildingId\":99993,\"raidHealthPercent\":68,\"raidAttackPercent\":35,\"raidScalePercent\":100,\"guide\":\"Raid\",\"busy\":true,\"actionLabel\":\"\\u63d0\\u793a\",\"hideProgress\":true,\"raidCasualtyRecruitId\":59006,\"skipIf\":62027}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 10
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Main"
+    },
+    "59037": {
+      "ID": 59037,
+      "NumID": 59037,
+      "Order": 1,
+      "Description": "763859061",
+      "Condition": "Counterattack",
+      "Target": 1,
+      "Parameters": "{\"senderRecruitId\":59006,\"guide\":\"Raid\",\"raidMessage\":\"\\u5b88\\u4f4f\\u706b\\u5806\\uff0c\\u9760\\u8fd1\\u4f59\\u654c\\uff0c\\u677e\\u5f00\\u6447\\u6746\\u653b\\u51fb\\uff01\",\"counterWeapon\":\"SwordShield\",\"actionLabel\":\"\\u62d4\\u5251\",\"readyLabel\":\"\\u8fce\\u6218\",\"hideProgress\":true,\"busy\":true}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Emergency"
+    },
+    "59038": {
+      "ID": 59038,
+      "NumID": 59038,
+      "Order": 1,
+      "Description": "296647503",
+      "Condition": "ReviveRecruit",
+      "Target": 1,
+      "Parameters": "{\"senderRecruitId\":59006,\"facilityId\":10,\"guide\":\"Approach\",\"actionLabel\":\"\\u590d\\u6d3b\",\"hideProgress\":true,\"busy\":true}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Emergency"
+    },
+    "59039": {
+      "ID": 59039,
+      "NumID": 59039,
+      "Order": 1,
+      "Description": "1550846554",
+      "Condition": "CollectMail",
+      "Target": 1,
+      "Parameters": "{\"binding\":\"ClinicSupply\",\"facilityId\":2,\"letterId\":59039,\"author\":\"\\u533b\\u5e08\",\"subject\":\"\\u533b\\u9662\\u836f\\u6c34\\u544a\\u6025\",\"message\":\"\\u6751\\u957f\\uff0c\\u533b\\u9662\\u7684\\u6cbb\\u7597\\u836f\\u6c34\\u5df2\\u7ecf\\u7528\\u5b8c\\u4e86\\uff0c\\u4f24\\u5458\\u8fd8\\u5728\\u7b49\\u836f\\u3002\\u8bf7\\u53bb\\u5546\\u5e97\\u91c7\\u8d2d\\u4e00\\u682a\\u5b81\\u795e\\u82b1\\uff0c\\u9001\\u5230\\u533b\\u9662\\u3002\\u6211\\u53ef\\u4ee5\\u914d\\u5236\\u4e24\\u74f6\\u836f\\u6c34\\uff0c\\u4e00\\u74f6\\u6551\\u6025\\uff0c\\u4e00\\u74f6\\u5907\\u7528\\u3002\",\"mailType\":\"Task\",\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":77101,\"followUps\":[59040,59041],\"busy\":true,\"caption\":\"\\u6211\\u53bb\\u533b\\u9662\\u4e70\\u74f6\\u836f\\u6c34\\u3002\",\"medicineFee\":10,\"currencyId\":70001,\"onEnter\":[{\"action\":\"PlayBubble\",\"facilityId\":2,\"text\":\"\\u836f\\u6c34\\u6ca1\\u8d27\\u4e86\\uff01\\n\\u5f97\\u8d76\\u5feb\\u901a\\u77e5\\u6751\\u957f\\u3002\"},{\"action\":\"Wait\",\"seconds\":3}]}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Commission"
+    },
+    "59040": {
+      "ID": 59040,
+      "NumID": 59040,
+      "Order": 2,
+      "Description": "223510781",
+      "Condition": "PurchaseItem",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":3,\"caption\":\"\\u8d2d\\u4e70\\u5b81\\u795e\\u82b1\",\"duration\":0,\"costs\":[{\"id\":70001,\"number\":5}],\"activity\":true,\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}],\"busy\":true,\"requiresNpc\":true}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 77001,
+          "Num": 1
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Commission"
+    },
+    "59041": {
+      "ID": 59041,
+      "NumID": 59041,
+      "Order": 3,
+      "Description": "1263917927",
+      "Condition": "BrewMedicine",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":2,\"duration\":0,\"caption\":\"\\u533b\\u5e08\\u5236\\u836f\",\"costs\":[{\"id\":77001,\"number\":1}],\"autoDeliver\":true,\"activity\":true,\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}],\"busy\":true}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 77101,
+          "Num": 2
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Commission"
+    },
+    "59042": {
+      "ID": 59042,
+      "NumID": 59042,
+      "Order": 1,
+      "Description": "1199690969",
+      "Condition": "WaitForCare",
+      "Target": 1,
+      "Parameters": "{\"guide\":\"Approach\",\"facilityId\":2,\"hideProgress\":true,\"busy\":true}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Emergency"
+    },
+    "59043": {
+      "ID": 59043,
+      "NumID": 59043,
+      "Order": 25,
+      "Description": "1501364207",
+      "Condition": "DefendVillage",
+      "Target": 1,
+      "Parameters": "{\"openAfter\":59019,\"skipIf\":59016,\"raidGroupId\":10,\"raidMessage\":\"\\u52ab\\u532a\\u51b2\\u5411\\u6c34\\u4e95\\uff01\\u6751\\u957f\\u4e0a\\u524d\\u5632\\u8bbd\\uff0c\\u52a0\\u4f26\\u4ece\\u4fa7\\u9762\\u8fdb\\u653b\\uff01\",\"raidBuildingId\":99998,\"raidHealthPercent\":110,\"raidAttackPercent\":72,\"facilityId\":6,\"guide\":\"Approach\",\"busy\":true,\"hideProgress\":true,\"counterWeapon\":\"SwordShield\",\"actionLabel\":\"\\u62d4\\u5251\",\"readyLabel\":\"\\u524d\\u5f80\"}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Main"
+    },
+    "59044": {
+      "ID": 59044,
+      "NumID": 59044,
+      "Order": 26,
+      "Description": "321831621",
+      "Condition": "DefendVillage",
+      "Target": 1,
+      "Parameters": "{\"openAfter\":59043,\"skipIf\":59016,\"raidGroupId\":11,\"raidMessage\":\"\\u4fdd\\u62a4\\u4f0a\\u8299\\uff0c\\u5632\\u8bbd\\u653b\\u51fb\\u5979\\u7684\\u730e\\u5934\\u8005\\uff01\",\"raidBuildingId\":99993,\"raidHealthPercent\":120,\"raidAttackPercent\":75,\"guide\":\"Hearth\",\"busy\":true,\"hideProgress\":true,\"counterWeapon\":\"SwordShield\",\"actionLabel\":\"\\u62d4\\u5251\",\"readyLabel\":\"\\u524d\\u5f80\"}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Main"
+    },
+    "59045": {
+      "ID": 59045,
+      "NumID": 59045,
+      "Order": 27,
+      "Description": "2059492415",
+      "Condition": "DefendVillage",
+      "Target": 1,
+      "Parameters": "{\"openAfter\":59044,\"skipIf\":59016,\"raidGroupId\":12,\"raidMessage\":\"\\u9a91\\u5175\\u7a81\\u88ad\\u6c34\\u4e95\\uff01\\u6751\\u957f\\u62c9\\u4f4f\\u9a91\\u5175\\uff0c\\u8ba9\\u52a0\\u4f26\\u96c6\\u4e2d\\u653b\\u51fb\\u3002\",\"raidBuildingId\":99998,\"raidHealthPercent\":130,\"raidAttackPercent\":78,\"facilityId\":6,\"guide\":\"Approach\",\"busy\":true,\"hideProgress\":true,\"counterWeapon\":\"SwordShield\",\"actionLabel\":\"\\u62d4\\u5251\",\"readyLabel\":\"\\u524d\\u5f80\"}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Main"
+    },
+    "59046": {
+      "ID": 59046,
+      "NumID": 59046,
+      "Order": 28,
+      "Description": "1518073497",
+      "Condition": "DefendVillage",
+      "Target": 1,
+      "Parameters": "{\"openAfter\":59045,\"skipIf\":59016,\"raidGroupId\":13,\"raidMessage\":\"\\u98de\\u9f99\\u5e26\\u7740\\u63f4\\u519b\\u6251\\u5411\\u706b\\u5806\\uff01\\u5b88\\u4f4f\\u6700\\u540e\\u4e00\\u6ce2\\uff01\",\"raidBuildingId\":99993,\"raidHealthPercent\":145,\"raidAttackPercent\":80,\"guide\":\"Hearth\",\"busy\":true,\"hideProgress\":true,\"counterWeapon\":\"SwordShield\",\"actionLabel\":\"\\u62d4\\u5251\",\"readyLabel\":\"\\u524d\\u5f80\"}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Main"
+    },
+    "65110": {
+      "ID": 65110,
+      "NumID": 65110,
+      "Order": 1,
+      "Description": "894126065",
+      "Condition": "CollectMail",
+      "Target": 1,
+      "Parameters": "{\"binding\":\"HeroMeals\",\"mealFee\":1,\"currencyId\":70001,\"caption\":\"\\u70b8\\u9c7c\\u771f\\u9999\\uff01\",\"mealMinutes\":[480,720,1080],\"mealWindow\":150,\"mealSeconds\":3,\"mealRadius\":2.4,\"reserveTaskId\":59012,\"facilityId\":1,\"letterId\":65110,\"author\":\"\\u65c5\\u5e97\\u8001\\u677f\",\"subject\":\"\\u65c5\\u5e97\\u98df\\u7269\\u544a\\u6025\",\"message\":\"\\u6751\\u957f\\uff0c\\u82f1\\u96c4\\u4eec\\u6765\\u5403\\u996d\\uff0c\\u53a8\\u623f\\u7684\\u70b8\\u9c7c\\u5df2\\u7ecf\\u7528\\u5149\\u4e86\\u3002\\u8bf7\\u5230\\u5546\\u5e97\\u4e70\\u4e00\\u6279\\u5c0f\\u9c7c\\uff0c\\u518d\\u9001\\u56de\\u65c5\\u5e97\\uff0c\\u6211\\u6765\\u505a\\u516b\\u4efd\\u70b8\\u9c7c\\u3002\",\"mailType\":\"Task\",\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":77111,\"followUps\":[65111,65112],\"busy\":true,\"mailboxOnly\":true,\"openAfter\":59048,\"onEnter\":[{\"action\":\"PlayBubble\",\"facilityId\":1,\"text\":\"\\u6ca1\\u6709\\u98df\\u7269\\u4e86\\uff01\\u5f97\\u8d76\\u5feb\\u901a\\u77e5\\u6751\\u957f\\u3002\"},{\"action\":\"Wait\",\"seconds\":3}]}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Commission"
+    },
+    "65111": {
+      "ID": 65111,
+      "NumID": 65111,
+      "Order": 2,
+      "Description": "1185068049",
+      "Condition": "PurchaseItem",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":3,\"caption\":\"\\u8d2d\\u4e70\\u5c0f\\u9c7c\",\"duration\":0,\"costs\":[{\"id\":70001,\"number\":5}],\"activity\":true,\"busy\":true,\"requiresNpc\":true}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 77011,
+          "Num": 1
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Commission"
+    },
+    "65112": {
+      "ID": 65112,
+      "NumID": 65112,
+      "Order": 3,
+      "Description": "2144041636",
+      "Condition": "ProduceItem",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":1,\"caption\":\"\\u4ea4\\u4ed8\\u5c0f\\u9c7c\",\"duration\":0,\"costs\":[{\"id\":77011,\"number\":1}],\"activity\":true,\"busy\":true,\"autoDeliver\":true,\"productionSeconds\":3}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 77111,
+          "Num": 8
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Commission"
+    },
+    "59047": {
+      "ID": 59047,
+      "NumID": 59047,
+      "Order": 17,
+      "Description": "1235465943",
+      "Condition": "FinishTalk",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":1,\"guideAfterRepair\":1,\"guide\":\"Approach\",\"openAfter\":62001,\"skipIf\":59021,\"busy\":true,\"dialogue\":[{\"speaker\":\"\\u65c5\\u5e97\\u8001\\u677f\",\"text\":\"\\u6751\\u957f\\uff0c\\u7076\\u53f0\\u4fee\\u597d\\u4e86\\uff0c\\u53ef\\u53a8\\u623f\\u91cc\\u4e00\\u6761\\u9c7c\\u4e5f\\u6ca1\\u6709\\u3002\\u52a0\\u4f26\\u5de1\\u903b\\u4e86\\u534a\\u5929\\uff0c\\u8fd8\\u6ca1\\u5403\\u4e0a\\u5348\\u996d\\u5462\\u3002\"},{\"speaker\":\"\\u6751\\u957f\",\"text\":\"\\u6211\\u53bb\\u5546\\u5e97\\u4e70\\u4e9b\\u5c0f\\u9c7c\\u3002\\u54b1\\u4eec\\u5148\\u7ed9\\u4ed6\\u505a\\u4efd\\u70ed\\u4e4e\\u7684\\u70b8\\u9c7c\\uff01\"},{\"speaker\":\"\\u65c5\\u5e97\\u8001\\u677f\",\"text\":\"\\u4e70\\u56de\\u6765\\u7684\\u5c0f\\u9c7c\\u4ea4\\u7ed9\\u6211\\u5c31\\u597d\\u3002\\u53a8\\u623f\\u6709\\u9c7c\\u5c31\\u4f1a\\u5f00\\u9505\\uff0c\\u4f60\\u53bb\\u5fd9\\u5427\\uff01\"}]}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Main"
+    },
+    "59048": {
+      "ID": 59048,
+      "NumID": 59048,
+      "Order": 20,
+      "Description": "237831923",
+      "Condition": "ServeCustomers",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":1,\"guide\":\"Approach\",\"openAfter\":59011,\"skipIf\":59021,\"senderRecruitId\":59006,\"materialId\":77111,\"busy\":false,\"hideProgress\":true,\"actionLabel\":\"\\u524d\\u5f80\",\"background\":true}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Main"
+    },
+    "59049": {
+      "ID": 59049,
+      "NumID": 59049,
+      "Order": 21,
+      "Description": "588898675",
+      "Condition": "DefendVillage",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":6,\"guide\":\"Approach\",\"openAfter\":59011,\"skipIf\":59021,\"raidGroupId\":10,\"raidBuildingId\":99998,\"raidHealthPercent\":85,\"raidAttackPercent\":32,\"raidMessage\":\"\\u6c34\\u4e95\\u9644\\u8fd1\\u6709\\u52ab\\u532a\\uff01\\u548c\\u52a0\\u4f26\\u4e00\\u8d77\\u5b88\\u4f4f\\u6c34\\u4e95\\uff01\",\"busy\":true,\"actionLabel\":\"\\u524d\\u5f80\"}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 5
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Main"
+    },
+    "59050": {
+      "ID": 59050,
+      "NumID": 59050,
+      "Order": 22,
+      "Description": "1335134636",
+      "Condition": "DefendVillage",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":6,\"guide\":\"Approach\",\"raidGroupId\":10,\"raidBuildingId\":99998,\"raidHealthPercent\":245,\"raidAttackPercent\":12,\"raidScalePercent\":112,\"raidMessage\":\"\\u52a0\\u4f26\\uff1a\\u6751\\u957f\\uff0c\\u5438\\u5f15\\u4ed6\\u4eec\\u7684\\u6ce8\\u610f\\uff0c\\u6211\\u53bb\\u4fa7\\u9762\\u8fdb\\u653b\\uff01\",\"busy\":true,\"actionLabel\":\"\\u524d\\u5f80\"}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 8
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Emergency"
+    },
+    "63002": {
+      "ID": 63002,
+      "NumID": 63002,
+      "Order": 3,
+      "Description": "557786943",
+      "Condition": "ChopWood",
+      "Target": 3,
+      "Parameters": "{\"materialId\":70002,\"guide\":\"Tree\",\"countStock\":true,\"allowLogging\":true,\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}],\"busy\":true}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Daily"
+    },
+    "65301": {
+      "ID": 65301,
+      "NumID": 65301,
+      "Order": 1,
+      "Description": "511712996",
+      "Condition": "GatherHerb",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":6,\"duration\":2,\"pickupRadius\":1.15,\"guide\":\"Pickup\",\"activity\":true,\"pickupCount\":4,\"pickupPoints\":[{\"x\":-10.5,\"z\":-21.5},{\"x\":-7.5,\"z\":-21.5},{\"x\":-4.5,\"z\":-21.5},{\"x\":-1.5,\"z\":-21.5},{\"x\":1.5,\"z\":-21.5},{\"x\":4.5,\"z\":-21.5},{\"x\":-10.5,\"z\":-27.5},{\"x\":-6.5,\"z\":-27.5},{\"x\":-2.5,\"z\":-27.5},{\"x\":1.5,\"z\":-27.5},{\"x\":5.5,\"z\":-27.5}],\"busy\":true,\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}]}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 77001,
+          "Num": 1
+        },
+        {
+          "Id": 70001,
+          "Num": 2
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Branch"
+    },
+    "65302": {
+      "ID": 65302,
+      "NumID": 65302,
+      "Order": 2,
+      "Description": "1386959986",
+      "Condition": "ChopWood",
+      "Target": 2,
+      "Parameters": "{\"materialId\":70002,\"guide\":\"Tree\",\"allowLogging\":true,\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}],\"busy\":true}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 3
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Branch"
+    },
+    "65303": {
+      "ID": 65303,
+      "NumID": 65303,
+      "Order": 3,
+      "Description": "1580494600",
+      "Condition": "DefendVillage",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":6,\"guide\":\"Approach\",\"raidGroupId\":10,\"raidBuildingId\":99998,\"raidHealthPercent\":110,\"raidAttackPercent\":18,\"raidScalePercent\":100,\"raidMessage\":\"\\u52ab\\u532a\\u6b63\\u51b2\\u5411\\u6c34\\u4e95\\uff0c\\u5feb\\u53bb\\u62e6\\u4f4f\\u4ed6\\u4eec\\uff01\",\"busy\":true,\"actionLabel\":\"\\u524d\\u5f80\"}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 5
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Branch"
+    },
+    "65304": {
+      "ID": 65304,
+      "NumID": 65304,
+      "Order": 4,
+      "Description": "916422426",
+      "Condition": "DefendVillage",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":1,\"guide\":\"Approach\",\"raidGroupId\":10,\"raidBuildingId\":100001,\"raidHealthPercent\":110,\"raidAttackPercent\":18,\"raidScalePercent\":100,\"raidMessage\":\"\\u52ab\\u532a\\u6b63\\u51b2\\u5411\\u65c5\\u5e97\\uff0c\\u5feb\\u53bb\\u62e6\\u4f4f\\u4ed6\\u4eec\\uff01\",\"busy\":true,\"actionLabel\":\"\\u524d\\u5f80\"}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 70001,
+          "Num": 5
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Branch"
+    },
+    "65310": {
+      "ID": 65310,
+      "NumID": 65310,
+      "Order": 5,
+      "Description": "1767068425",
+      "Condition": "CollectMail",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":2,\"letterId\":65310,\"author\":\"\\u533b\\u5e08\",\"subject\":\"\\u5907\\u4e9b\\u5b81\\u795e\\u82b1\",\"message\":\"\\u6751\\u957f\\uff0c\\u836f\\u67b6\\u4e0a\\u7684\\u836f\\u6c34\\u4e0d\\u591a\\u4e86\\u3002\\u80fd\\u53bb\\u65c5\\u5e97\\u540e\\u65b9\\u7684\\u8352\\u7530\\u8fb9\\u91c7\\u4e00\\u682a\\u5b81\\u795e\\u82b1\\u5417\\uff1f\\u9001\\u6765\\u540e\\u6211\\u5c31\\u80fd\\u518d\\u914d\\u4e24\\u74f6\\u3002\",\"mailType\":\"Task\",\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":77101,\"followUps\":[65311,65312],\"busy\":true,\"requiresNpc\":true}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Commission"
+    },
+    "65311": {
+      "ID": 65311,
+      "NumID": 65311,
+      "Order": 6,
+      "Description": "1566958341",
+      "Condition": "GatherHerb",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":6,\"duration\":2,\"pickupRadius\":1.15,\"guide\":\"Pickup\",\"activity\":true,\"pickupCount\":4,\"pickupPoints\":[{\"x\":-10.5,\"z\":-21.5},{\"x\":-7.5,\"z\":-21.5},{\"x\":-4.5,\"z\":-21.5},{\"x\":-1.5,\"z\":-21.5},{\"x\":1.5,\"z\":-21.5},{\"x\":4.5,\"z\":-21.5},{\"x\":-10.5,\"z\":-27.5},{\"x\":-6.5,\"z\":-27.5},{\"x\":-2.5,\"z\":-27.5},{\"x\":1.5,\"z\":-27.5},{\"x\":5.5,\"z\":-27.5}],\"busy\":true,\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}],\"openAfter\":65310}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 77001,
+          "Num": 1
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Commission"
+    },
+    "65312": {
+      "ID": 65312,
+      "NumID": 65312,
+      "Order": 7,
+      "Description": "1234843205",
+      "Condition": "BrewMedicine",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":2,\"duration\":0,\"caption\":\"\\u533b\\u5e08\\u5236\\u836f\",\"costs\":[{\"id\":77001,\"number\":1}],\"autoDeliver\":true,\"activity\":true,\"onNavigate\":[{\"action\":\"AddBuff\",\"buffId\":30001}],\"busy\":true,\"openAfter\":65310,\"requiresNpc\":true}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 77101,
+          "Num": 2
+        },
+        {
+          "Id": 70001,
+          "Num": 4
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Commission"
+    },
+    "65320": {
+      "ID": 65320,
+      "NumID": 65320,
+      "Order": 8,
+      "Description": "1131279527",
+      "Condition": "CollectMail",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":1,\"letterId\":65320,\"author\":\"\\u65c5\\u5e97\\u8001\\u677f\",\"subject\":\"\\u665a\\u9910\\u5907\\u6599\",\"message\":\"\\u6751\\u957f\\uff0c\\u53a8\\u623f\\u91cc\\u7684\\u70b8\\u9c7c\\u5feb\\u89c1\\u5e95\\u4e86\\u3002\\u8bf7\\u82b1 5 \\u91d1\\u5e01\\u4e70\\u4e00\\u6761\\u5c0f\\u9c7c\\u4ea4\\u7ed9\\u6211\\uff0c\\u6211\\u6765\\u51c6\\u5907\\u4e0b\\u4e00\\u9505\\u3002\",\"mailType\":\"Task\",\"guide\":\"Mailbox\",\"guideRadius\":0.8,\"deliveryRadius\":2.6,\"walkSpeed\":1.5,\"materialId\":77111,\"followUps\":[65321,65322],\"busy\":true,\"requiresNpc\":true}",
+      "GuideID": 0,
+      "Rewards": [],
+      "AutoReceive": 1,
+      "TaskType": "Commission"
+    },
+    "65321": {
+      "ID": 65321,
+      "NumID": 65321,
+      "Order": 9,
+      "Description": "623147645",
+      "Condition": "PurchaseItem",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":3,\"caption\":\"\\u8d2d\\u4e70\\u5c0f\\u9c7c\",\"duration\":0,\"costs\":[{\"id\":70001,\"number\":5}],\"activity\":true,\"busy\":true,\"requiresNpc\":true,\"openAfter\":65320}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 77011,
+          "Num": 1
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Commission"
+    },
+    "65322": {
+      "ID": 65322,
+      "NumID": 65322,
+      "Order": 10,
+      "Description": "456036895",
+      "Condition": "ProduceItem",
+      "Target": 1,
+      "Parameters": "{\"facilityId\":1,\"caption\":\"\\u4ea4\\u4ed8\\u5c0f\\u9c7c\",\"duration\":0,\"costs\":[{\"id\":77011,\"number\":1}],\"activity\":true,\"busy\":true,\"autoDeliver\":true,\"productionSeconds\":6,\"openAfter\":65320,\"requiresNpc\":true}",
+      "GuideID": 0,
+      "Rewards": [
+        {
+          "Id": 77111,
+          "Num": 5
+        }
+      ],
+      "AutoReceive": 1,
+      "TaskType": "Commission"
     }
   }
 }

@@ -6,8 +6,28 @@ using Oathx.Pathfinder;
 /// <summary>
 /// Resolved Home simulation data supplied before startup.
 /// </summary>
-public sealed class HomeVirtualWorldConfigure : WorldConfigure
+public sealed class HomeVirtualWorldConfigure : PartyVirtualWorldConfigure
 {
+    /// <summary>Noncombat travel multiplier relative to the chief's normal speed.</summary>
+    public f64 travelScale { get; set; } = f64.One;
+
+    public CampfireRules fireRules;
+
+    /// <summary>Detached seasonal and story defense multipliers.</summary>
+    public Dictionary<int, (int health, int attack, int size, int target, int casualty, int group)> defenses;
+}
+
+/// <summary>Detached combat data shared by village and chapter simulations.</summary>
+public class PartyVirtualWorldConfigure : WorldConfigure
+{
+    public PriestPolicy priest;
+
+    /// <summary>Only explicitly listed spells can be interrupted before their first hit.</summary>
+    public readonly Dictionary<int, (int school, int priority)> interrupts = new Dictionary<int, (int, int)>();
+
+    /// <summary>Ignore obsolete damage repairs while the spring awaits its unlock task.</summary>
+    public bool springLockedOnEntry { get; set; }
+
     /// <summary>Persistent player identity, distinct from the combat actor ID.</summary>
     public int chiefHeroId { get; set; }
 
@@ -53,6 +73,22 @@ public sealed class HomeVirtualWorldConfigure : WorldConfigure
 
     /// <summary>Percentage of maximum health restored to recruited heroes on revival.</summary>
     public int heroRevivePercent { get; set; }
+
+    /// <summary>Chance of surgery per revived recruit, in percent.</summary>
+    public int heroSurgeryPercent { get; set; }
+
+    /// <summary>Time at the hospital in fixed ticks.</summary>
+    public int surgeryTicks { get; set; }
+
+    /// <summary>Dining schedule and service point resolved before simulation starts.</summary>
+    public (int facilityId, int buildingId, F64Vector3D point) diningPost { get; set; }
+    public int[] mealMinutes { get; set; }
+    public int mealWindow { get; set; }
+    public int mealTicks { get; set; }
+    public f64 mealRadius { get; set; }
+
+    /// <summary>Clinic identity, damageable building and navigation anchor.</summary>
+    public (int facilityId, int buildingId, F64Vector3D point) clinic { get; set; }
 
     /// <summary>Worker contact cell at the exposed ore seam.</summary>
     public F64Vector3D minePoint { get; set; }
@@ -106,6 +142,10 @@ public sealed class HomeVirtualWorldConfigure : WorldConfigure
     /// Authoritative movement speed.
     /// </summary>
     public f64 speed
+    { get; set; }
+
+    /// <summary>Attack window markers from this appearance's Hit override.</summary>
+    public SkillTimeline hitTimeline
     { get; set; }
 
     /// <summary>Exported animation timelines without Unity resources.</summary>

@@ -4,7 +4,7 @@ using Oathx.Battle;
 using Oathx.Battle.Maths;
 
 /// <summary>Path-led skills own navigation from cast acceptance to contact.</summary>
-public sealed partial class HomeVirtualWorld
+public abstract partial class PartyVirtualWorld
 {
     /// <summary>Warrior charge is available only before the first hostile action.</summary>
     internal const int chargeSkillId = 11008;
@@ -18,7 +18,7 @@ public sealed partial class HomeVirtualWorld
     /// <summary>Start or stop a rush, mark contact or show a challenge on the main thread.</summary>
     public event System.Action<int, int, int> guardVisual;
 
-    /// <summary>Per-hero disengagement deadline in simulation ticks.</summary>
+    /// <summary>Per-actor disengagement deadline in simulation ticks.</summary>
     private readonly Dictionary<int, long> combatUntil = new Dictionary<int, long>();
 
     /// <summary>One locked destination per charging actor.</summary>
@@ -30,14 +30,20 @@ public sealed partial class HomeVirtualWorld
     /// <returns>Whether this hero is engaged.</returns>
     private bool InCombat(IActor hero)
     {
-        return combatUntil.TryGetValue(hero.actorId, out var until) && currentTick < until;
+        return hero is MasterActor && HasCombatContact(hero);
+    }
+
+    /// <summary>Both sides keep their plates through the normal disengagement interval.</summary>
+    private bool HasCombatContact(IActor unit)
+    {
+        return combatUntil.TryGetValue(unit.actorId, out var until) && currentTick < until;
     }
 
     /// <summary>Keep the encounter active across recovery, pursuit and target changes.</summary>
-    /// <param name="hero">Party member entering combat.</param>
+    /// <param name="hero">Combatant entering combat.</param>
     private void Engage(IActor hero)
     {
-        if (hero is MasterActor)
+        if (hero is not BuildingActor)
             combatUntil[hero.actorId] = currentTick + f64.CeilToInt(f64.FromInt(4) / deltaTime);
     }
 
@@ -47,9 +53,21 @@ public sealed partial class HomeVirtualWorld
     /// <returns>Whether the skill started.</returns>
     private bool StartCombatSkill(IActor caster, ActorSkill skill)
     {
+        if (!caster.attackWindowOpen || SpellLocked(caster, skill.skillId))
+            return false;
+
         var commands = GetCombatSkill(caster, skill.skillId).effects.momentarys;
         if (commands.Count == 0 || commands[0].kind != BattleEffectKind.Path)
-            return caster.TryStartSkill(skill.skillId, f64.One, out _);
+        {
+            var speed = HolySpell(skill.skillId) ? HolySpeed(caster, skill.skillId) : RogueSpeed(caster);
+            if (!caster.TryStartSkill(skill.skillId, speed, out _))
+                return false;
+
+            if (speed != f64.One && !HolySpell(skill.skillId))
+                skill.remainingCooldown /= speed;
+
+            return true;
+        }
 
         var move = commands[0];
         var origin = GetActorPosition(caster.actorId);
@@ -140,7 +158,7 @@ public sealed partial class HomeVirtualWorld
             var target = charge.target;
             if (!TryFindActor(target.actorId, out var current) || current != target
                 || target.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero
-                || effects.HasStatus(caster, stunStatus) || IsExpeditionActor(caster) != IsExpeditionActor(target))
+                || effects.HasStatus(caster, stunStatus))
             {
                 caster.InterruptSkill();
 
@@ -170,7 +188,11 @@ public sealed partial class HomeVirtualWorld
             BattleEffect.Execute(effects, target, caster, source, execution.skillId, commands.Skip(1).ToArray());
 
             if (execution.skillId == chargeSkillId)
+            {
                 ChargeArrived(caster);
+                if (caster == actor)
+                    ChangePower(caster, BattlePower.Rage, f64.FromInt(15));
+            }
 
             if (monsters.ContainsKey(target.actorId) && caster is MasterActor)
             {
@@ -190,14 +212,101 @@ public sealed partial class HomeVirtualWorld
         }
     }
 
+    private const int challengeShout = 11022;
+    private const int shieldWall = 11023;
+
+    /// <summary>Only the two unlocked defensive commands bypass the normal attack queue.</summary>
+    private SkillCastResult CastGuard(int id)
+    {
+        if (!actor.TryGetSkill(id, out var owned) || owned is not ActorSkill skill || !skill.isEnabled
+            || !training.TryGetValue(actor.actorId, out var state))
+            return SkillCastResult.NotLearned;
+
+        if (skill.remainingCooldown > f64.Zero)
+            return SkillCastResult.CoolingDown;
+
+        if (playerWeapon != SkillCastCondition.SwordShield || Stat(actor, UnitProperty.Hp) <= f64.Zero
+            || !actor.attackWindowOpen || effects.HasStatus(actor, stunStatus | silenceStatus) || castingItem != 0)
+            return SkillCastResult.Unavailable;
+
+        if (id == shieldWall)
+        {
+            Give(actor, actor, 25012, 6);
+            skill.remainingCooldown = skill.cooldown - f64.FromInt(state[25015] * 6);
+        }
+        else
+        {
+            int count = 0;
+            foreach (var enemy in Nearby(actor.enemies, position, skill.maxDistance))
+            {
+                if (!monsters.ContainsKey(enemy.actorId) || IsLeader(enemy) || monsterControls[enemy.actorId].boss)
+                    continue;
+
+                Give(actor, enemy, 20207, 6);
+                monsterControls[enemy.actorId].Stop();
+                monsterTargets[enemy.actorId] = actor;
+                guardVisual?.Invoke(actorId, enemy.actorId, tauntId);
+                count++;
+            }
+
+            if (count == 0)
+                return SkillCastResult.NoTarget;
+
+            skill.remainingCooldown = skill.cooldown;
+        }
+
+        Engage(actor);
+
+        return SkillCastResult.Accepted;
+    }
+
+    /// <summary>Prefer an attacker not already targeting the chief, then the nearest enemy.</summary>
+    private SkillCastResult ChallengeAttacker()
+    {
+        if (!actor.TryGetSkill(tauntId, out var owned) || owned is not ActorSkill skill || !skill.isEnabled)
+            return SkillCastResult.NotLearned;
+
+        if (skill.remainingCooldown > f64.Zero)
+            return SkillCastResult.CoolingDown;
+
+        if (playerWeapon != SkillCastCondition.SwordShield || Stat(actor, UnitProperty.Hp) <= f64.Zero
+            || effects.HasStatus(actor, stunStatus) || castingItem != 0)
+            return SkillCastResult.Unavailable;
+
+        IActor target = null;
+        bool protecting = false;
+        var best = f64.Zero;
+        foreach (var enemy in actor.enemies)
+        {
+            if (!monsters.ContainsKey(enemy.actorId) || !CanEngage(actor, enemy) || Stat(enemy, UnitProperty.Hp) <= f64.Zero)
+                continue;
+
+            var distance = F64Vector3D.Distance(position, GetActorPosition(enemy.actorId));
+            bool assist = monsterTargets.TryGetValue(enemy.actorId, out var victim) && victim != actor
+                && victim is MasterActor && Aura(enemy, 20207) == null && !IsLeader(enemy) && !monsterControls[enemy.actorId].boss;
+            if (distance > skill.maxDistance || protecting && !assist
+                || target != null && assist == protecting && distance >= best)
+                continue;
+
+            target = enemy;
+            protecting = assist;
+            best = distance;
+        }
+
+        if (target == null || !protecting)
+            return SkillCastResult.NoTarget;
+
+        return Challenge(actor, target) ? SkillCastResult.Accepted : SkillCastResult.Unavailable;
+    }
+
     /// <summary>Taunt a single invader and retain a threat lead after forced targeting expires.</summary>
     /// <param name="guard">Responding warrior.</param>
     /// <param name="enemy">Attacker threatening a party member.</param>
     /// <returns>Whether the taunt was spent.</returns>
     private bool Challenge(IActor guard, IActor enemy)
     {
-        if (!guard.TryGetSkill(tauntId, out var owned) || !(owned is ActorSkill skill)
-            || !skill.isEnabled || !skill.autoCast || skill.remainingCooldown > f64.Zero
+        if (!guard.attackWindowOpen || !guard.TryGetSkill(tauntId, out var owned) || !(owned is ActorSkill skill)
+            || !skill.isEnabled || guard != actor && !skill.autoCast || skill.remainingCooldown > f64.Zero
             || effects.HasStatus(guard, silenceStatus) || !monsters.ContainsKey(enemy.actorId)
             || !navigation.TryGetAgentState(guard.actorId, out var guardState)
             || !navigation.TryGetAgentState(enemy.actorId, out var enemyState)
@@ -219,7 +328,10 @@ public sealed partial class HomeVirtualWorld
 
         skill.remainingCooldown = skill.cooldown;
         Engage(guard);
-        monsterControls[enemy.actorId].TakeLead(guard, 2);
+        if (training.TryGetValue(guard.actorId, out var state))
+            Reduce(guard, tauntId, f64.FromInt(state[25011]));
+
+        monsterControls[enemy.actorId].TakeLead(guard, guard == actor ? 0 : 2);
         guardVisual?.Invoke(guard.actorId, enemy.actorId, tauntId);
 
         return true;

@@ -13,7 +13,77 @@ public sealed class CampfireRules
 
         /// <summary>Ground Z coordinate.</summary>
         public float z;
+
+        public int id;
+        public int wood;
+        public float trunkX;
+        public float trunkZ;
+
+        /// <summary>Allow the authored stand and approaches from any side of the trunk.</summary>
+        public bool InReach(float playerX, float playerZ, float reach)
+        {
+            float dx = playerX - x;
+            float dz = playerZ - z;
+            if (dx * dx + dz * dz <= reach * reach)
+                return true;
+
+            dx = playerX - trunkX;
+            dz = playerZ - trunkZ;
+            float radius = reach + 0.65f;
+
+            return dx * dx + dz * dz <= radius * radius;
+        }
     }
+
+    /// <summary>Manual harvesting parameters shared by the village and the local authority.</summary>
+    public sealed class Logging
+    {
+        /// <summary>Required operating facility.</summary>
+        public int facilityId;
+
+        /// <summary>Hits per log.</summary>
+        public int swings;
+
+        /// <summary>Duration of one swing.</summary>
+        public float secondsPerSwing;
+
+        /// <summary>Interaction distance from a stand point.</summary>
+        public float reach;
+
+        /// <summary>Tool prefab for the right hand.</summary>
+        public string axe;
+
+        /// <summary>Icon used on the harvesting button.</summary>
+        public string icon;
+
+        /// <summary>One-handed animation set.</summary>
+        public string controller;
+
+        /// <summary>Chopping clip in the animation set.</summary>
+        public string animation;
+
+        /// <summary>World coordinates matching authored ChopPoint anchors.</summary>
+        public Point[] sites;
+        public float shakeDegrees;
+        public int seedId;
+        public int seedCount;
+        public float seedReach;
+    }
+
+    /// <summary>Optional recurring siege, independent of the foreground tutorial.</summary>
+    public sealed class Siege
+    {
+        public int raidGroupId;
+        public int intervalMinutes;
+        public int maxAlive;
+        public int raidHealthPercent = 100;
+        public int raidAttackPercent = 100;
+    }
+
+    public Siege nightSiege;
+
+    /// <summary>Reusable tree interaction.</summary>
+    public Logging logging;
 
     /// <summary>Wood resource key.</summary>
     public int resource;
@@ -57,6 +127,9 @@ public sealed class CampfireRules
     /// <summary>Invasion group on successful ignition. Zero disables the encounter.</summary>
     public int raidGroupId;
 
+    /// <summary>Optional notice for the configured wave.</summary>
+    public string raidMessage;
+
     /// <summary>Low fuel threshold.</summary>
     public int warning;
 
@@ -72,6 +145,20 @@ public sealed class CampfireRules
     /// <summary>Collection objective key.</summary>
     public int collectId;
 
+    /// <summary>Shared wood threshold for guidance and server pickup validation.</summary>
+    public int RequiredWood(string condition, TaskParameters rule)
+    {
+        switch (condition)
+        {
+            case "IgniteCampfire":
+                return igniteCost;
+            case "AddFuel":
+                return refill;
+            default:
+                return rule.repairWood > 0 ? rule.repairWood : repairWood;
+        }
+    }
+
     /// <summary>Ignition objective key.</summary>
     public int igniteId;
 
@@ -85,14 +172,22 @@ public sealed class CampfireRules
     /// <returns>Active village rules.</returns>
     public static CampfireRules Load()
     {
-        var tasks = Config.Excel.taskChapterConfig.Values.SelectMany(c => c.TaskIDs)
-            .Select(id => Config.Excel.taskConfig[id]).ToArray();
-        var repair = tasks.First(t => t.Condition == "CollectRepairWood");
-        var pickup = tasks.First(t => t.Condition == "CollectResource");
-        var fire = tasks.First(t => t.Condition == "IgniteCampfire");
-        var add = tasks.First(t => t.Condition == "AddFuel");
+        var roles = TaskParameters.Bindings();
+        var repair = Config.Excel.taskConfig[roles["BoardSupply"]];
+        var pickup = Config.Excel.taskConfig[roles["FuelSupply"]];
+        var fire = Config.Excel.taskConfig[roles["Hearth"]];
+        var add = Config.Excel.taskConfig[roles["Refill"]];
         var result = JsonConvert.DeserializeObject<CampfireRules>(pickup.Parameters);
         JsonConvert.PopulateObject(fire.Parameters, result);
+        var chop = Config.Excel.taskConfig[roles["Logging"]];
+        result.logging = JsonConvert.DeserializeObject<Logging>(chop.Parameters);
+        var forest = result.logging;
+        if (forest.sites.Length == 0 || forest.seedReach <= 0 || forest.shakeDegrees < 0
+            || forest.sites.Any(site => site.id <= 0 || site.wood <= 0)
+            || forest.sites.Select(site => site.id).Distinct().Count() != forest.sites.Length
+            || forest.seedCount <= 0 || !Config.Excel.itemConfig.ContainsKey(forest.seedId))
+            throw new InvalidOperationException("Invalid logging sites or seed definition.");
+
         result.refill = JsonConvert.DeserializeObject<CampfireRules>(add.Parameters).amount;
         result.repairCollectId = repair.ID;
         result.repairWood = (int)repair.Target;
@@ -105,8 +200,14 @@ public sealed class CampfireRules
         if (result.raidGroupId != 0 && !Config.Excel.worldSpawnConfig.ContainsKey(result.raidGroupId))
             throw new InvalidOperationException("Unknown campfire invasion group.");
 
+        var siege = result.nightSiege;
+        if (siege != null && (!Config.Excel.worldSpawnConfig.TryGetValue(siege.raidGroupId, out var group)
+            || siege.intervalMinutes <= 0 || siege.maxAlive < group.Count
+            || siege.raidHealthPercent <= 0 || siege.raidAttackPercent <= 0))
+            throw new InvalidOperationException("Invalid night siege configuration.");
+
         if (result.points.Length > 30 || result.slots > result.points.Length
-            || result.repairWood <= 0 || result.slots * result.amount < pickup.Target + result.repairWood
+            || result.repairWood <= 0 || result.slots * result.amount < result.repairWood
             || result.perWood <= 0 || result.perHour <= 0)
             throw new InvalidOperationException("Invalid campfire fuel or wood collection configuration.");
 

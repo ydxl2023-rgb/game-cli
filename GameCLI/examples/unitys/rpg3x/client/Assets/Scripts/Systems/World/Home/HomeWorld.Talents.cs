@@ -104,6 +104,9 @@ public sealed partial class HomeWorld
             else if (logic.TryGetDefender(id, out var defender))
             {
                 ApplyHeroProperties(entity, defender);
+                if (TalentRules.CompanionTree(entity.configurationId))
+                    continue;
+
                 var grants = TalentRules.Grants(entity.Capture());
                 if (defenderGrants.TryGetValue(id, out var previous))
                 {

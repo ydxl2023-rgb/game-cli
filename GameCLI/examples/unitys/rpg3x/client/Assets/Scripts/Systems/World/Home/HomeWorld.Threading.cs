@@ -34,11 +34,14 @@ public sealed partial class HomeWorld
     /// <param name="request">Movement command identity.</param>
     private void RejectMove(int request)
     {
-        if (request != moveRequest || pendingFacility == 0)
+        if (request != moveRequest)
             return;
 
+        CancelTaskRoute();
+        leavingPickup = false;
         pendingFacility = 0;
-        ShowTaskFeedback("暂时无法到达该建筑");
+        pendingPlot = 0;
+        ShowTaskFeedback("暂时无法到达该位置");
     }
 
     /// <summary>Capture only committed hour or event transitions before submitting more steps.</summary>
@@ -71,8 +74,10 @@ public sealed partial class HomeWorld
         minerSample = world.miner.Capture();
         lumberSample = world.lumberjack.Capture();
         sampleTime = Math.Max(0, sampleTime - steps * setting.deltaTime.Double);
-        if (presentation.showNavigation)
+        if (guideRequested)
             world.CopyMovePath(pathPoints);
+        else
+            pathPoints.Clear();
 
         if (isClosing || isClosed)
             return;
@@ -80,14 +85,24 @@ public sealed partial class HomeWorld
         if (loadedWeapon != null)
             OnWeaponFrame();
 
+        RefreshCombatWeapon();
+
         if (UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud))
         {
             int enemyId = 0;
             var target = departure == null ? null : world.GetOpponent(presentation.recentOpponent, out enemyId);
 
-            hud.ShowCombat(world.actor, target, weaponPreviews[weaponIndex].skillCharacterId, enemyId);
+            hud.ShowCombat(world.actor, target, hero.configurationId, enemyId);
+            hud.ShowChallenge(world.actor, world.chiefInRange && weaponIndex != 0 && !menuVisible);
         }
 
+        foreach (var pair in world.defenseScale)
+        {
+            if (presentation.TryGetView(pair.Key, out var model))
+                model.localScale *= pair.Value * 0.01f;
+        }
+
+        world.defenseScale.Clear();
         var repairs = world.buildingRepairs;
         for (int i = 0; i < repairs.Count; i++)
         {
@@ -97,15 +112,23 @@ public sealed partial class HomeWorld
         }
 
         AdvanceStory(steps);
-        AdvanceActivity(steps);
-        AdvanceExpedition();
+        if (actions.Count == 0 && pendingLetter == null)
+            AdvanceActivity(steps);
+
         CaptureCheckpoint();
     }
 
     /// <summary>Resolve dynamic skill ranks before the worker can execute an effect.</summary>
     /// <param name="configuration">Simulation-owned configuration.</param>
-    private void PrepareSkills(HomeVirtualWorldConfigure configuration)
+    private void PrepareSkills(PartyVirtualWorldConfigure configuration)
     {
+        configuration.priest = Newtonsoft.Json.JsonConvert.DeserializeObject<PriestPolicy>(
+            Config.Excel.propConstById(Config.Excel.CONST_PRIEST_AI).Value);
+
+        var rules = Config.Excel.propConstById(Config.Excel.CONST_ROGUE_INTERRUPT);
+        foreach (var row in Newtonsoft.Json.JsonConvert.DeserializeObject<int[][]>(rules.Value))
+            configuration.interrupts.Add(row[0], (row[1], row[2]));
+
         foreach (var entry in Config.Excel.skillConfig.Values)
         {
             var environment = HomeEnvironmentSkill.Read(entry.ID);

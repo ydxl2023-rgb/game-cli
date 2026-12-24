@@ -45,22 +45,15 @@ public sealed partial class HomeDisplayWorld
     /// <param name="speed">Walk speed, or zero at the destination.</param>
     internal void MoveCourier(int id, Vector3 point, float speed)
     {
-        var actor = facilityNpcs[id];
-        var direction = point - actor.transform.position;
-        direction.y = 0f;
-        if (direction.sqrMagnitude > 0.00001f)
-            actor.SetEulerAngles(Quaternion.LookRotation(direction).eulerAngles);
-
-        actor.SetPosition(point);
-        actor.SetLocomotion(speed, speed > 0f);
+        facilityNpcs[id].MoveVisitor(point, speed);
     }
 
     /// <summary>Fly a confirmed envelope from its sender to the box or the chief.</summary>
-    /// <param name="id">Sender facility.</param>
+    /// <param name="point">Courier position at the handoff.</param>
     /// <param name="direct">Whether the chief received the letter in person.</param>
-    internal void ShowDelivery(int id, bool direct)
+    internal void ShowDelivery(Vector3 point, bool direct)
     {
-        var start = facilityNpcs[id].transform.position + Vector3.up;
+        var start = point + Vector3.up;
         if (direct && TryGetView(actorId, out var view))
             FlyItem(start, view.position, true);
         else

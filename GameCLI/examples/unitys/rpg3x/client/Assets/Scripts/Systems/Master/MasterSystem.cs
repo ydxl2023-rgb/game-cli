@@ -23,10 +23,6 @@ public sealed class MasterSystem : RuntimeSystem
         Subscribe<ReturnToLogin>(OnCloseHome);
         Subscribe<HomeClosed>(OnClosed);
         Subscribe<ReqOpenCharacter>(OnCharacter);
-        Subscribe<ReqOpenSkill>(OnOpenSkill);
-        Subscribe<ReqCloseSkill>(OnCloseSkill);
-        Subscribe<ReqSelectSkillHero>(OnSelectSkillHero);
-        Subscribe<ReqLearnSkill>(OnLearnSkill);
 
         return true;
     }
@@ -38,7 +34,6 @@ public sealed class MasterSystem : RuntimeSystem
     {
         UnsubscribeAll();
 
-        CloseSkills();
         CloseCharacter();
     }
 
@@ -59,9 +54,28 @@ public sealed class MasterSystem : RuntimeSystem
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         master.homeWorld = response.checkpoint;
 
+        if (response.scheduledTasks != null)
+        {
+            int resting = master.tasks.restingFacility;
+            var previous = master.tasks.GetCurrentTask();
+            master.tasks.Apply(response.scheduledTasks);
+
+            var task = master.tasks.GetCurrentTask();
+            if (previous?.taskId != task?.taskId || resting != master.tasks.restingFacility)
+            {
+                XPluginUtility.FireEvent(new TaskChanged
+                {
+                    task = task,
+                    status = task == null ? TaskStatus.Claimed : master.tasks.GetStatus(task.taskId)
+                });
+            }
+        }
+
         var rewards = response.rewards;
         if (rewards != null && rewards.revision > master.revision)
         {
+            var player = master.GetHero(master.mainHeroId);
+            int previousLevel = player.level;
             var promoted = master.ApplyRewards(rewards);
             XPluginUtility.FireEvent(new HomeKillsSettled
             {
@@ -75,7 +89,30 @@ public sealed class MasterSystem : RuntimeSystem
 
             if (ui.TryGetWidget<UIHome>(out var hud))
                 hud.ShowRewards(master, rewards, promoted);
+
+            if (player.level > previousLevel)
+                XPluginUtility.FireEvent(new HeroPromoted { heroId = player.heroId, previousLevel = previousLevel });
         }
+
+        if (response.clinic != null)
+        {
+            master.ApplyBalance(response.clinic.medicine);
+            master.ApplyBalance(response.clinic.income);
+            XPluginUtility.FireEvent(new HomeMedicineSold { sale = response.clinic });
+        }
+
+        if (response.food != null)
+        {
+            master.ApplyBalance(response.food);
+            master.ApplyBalance(response.mealIncome);
+
+            foreach (int id in response.diners)
+                XPluginUtility.FireEvent(new HomeMealServed { heroId = id });
+        }
+
+        if ((response.clinic != null || response.food != null)
+            && UISystem.GetSingleton().TryGetWidget<UIHome>(out var shopHud))
+            shopHud.RefreshCurrencies(master);
 
         if (response.balance != null)
         {
@@ -88,7 +125,7 @@ public sealed class MasterSystem : RuntimeSystem
         return true;
     }
 
-    /// <summary>Apply a committed learning result and refresh the open skill page.</summary>
+    /// <summary>Apply a committed learning result.</summary>
     /// <param name="code">Server outcome.</param>
     /// <param name="response">Committed skill progression.</param>
     /// <returns>True when the result was accepted.</returns>
@@ -102,12 +139,6 @@ public sealed class MasterSystem : RuntimeSystem
         bool success = code == (int)ServerError.None && master.ApplySkill(response);
         if (success)
             XPluginUtility.FireEvent(new HeroSkillsChanged { heroId = response.heroId });
-        if (UISystem.GetSingleton().TryGetWidget<UISkill>(out var widget))
-        {
-            widget.Invalidate(master);
-            widget.ShowResult(success ? Config.Excel.SKILL_LEARN_SUCCESS : Config.Excel.SKILL_LEARN_FAILED);
-        }
-
         return success;
     }
 
@@ -121,79 +152,10 @@ public sealed class MasterSystem : RuntimeSystem
         });
     }
 
-    /// <summary>Open the skill catalog for the main hero.</summary>
-    /// <param name="request">Home learning entry.</param>
-    /// <returns>Whether loading was accepted.</returns>
-    private bool OnOpenSkill(ReqOpenSkill request)
-    {
-        return UISystem.GetSingleton().OpenWidget<UISkill>(widget =>
-        {
-            if (widget)
-            {
-                var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
-                if (master)
-                    widget.Invalidate(master, request.heroId);
-            }
-        });
-    }
-
-    /// <summary>Show another owned hero without changing the Home actor.</summary>
-    /// <param name="request">Selected persistent hero identity.</param>
-    /// <returns>Whether the open page was refreshed.</returns>
-    private bool OnSelectSkillHero(ReqSelectSkillHero request)
-    {
-        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
-        if (!master)
-            return false;
-
-        return UISystem.GetSingleton().TryGetWidget<UISkill>(out var widget)
-            && widget.Invalidate(master, request.heroId);
-    }
-
-    /// <summary>Request learning through the configured server session.</summary>
-    /// <param name="request">Hero and skill selected by the page.</param>
-    /// <returns>True when an authenticated request was sent.</returns>
-    private bool OnLearnSkill(ReqLearnSkill request)
-    {
-        var login = XEntityManager.GetSingleton().QueryEntity<LoginEntity>();
-        if (string.IsNullOrEmpty(login.sessionToken))
-            return false;
-
-        Rpc.StudySkill(new ReqStudySkill
-        {
-            heroId = request.heroId,
-            skillId = request.skillId,
-            sessionToken = login.sessionToken
-        });
-
-        return true;
-    }
-
-    /// <summary>Close the learning page.</summary>
-    /// <param name="request">Page close intent.</param>
-    /// <returns>True after requesting closure.</returns>
-    private bool OnCloseSkill(ReqCloseSkill request)
-    {
-        CloseSkills();
-
-        return true;
-    }
-
     /// <summary>Dispose the model preview when leaving Home.</summary>
     public static void CloseCharacter()
     {
         System.Type[] widgets = { typeof(UITalent), typeof(UICharacter) };
-
-        UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
-    }
-
-    /// <summary>Release the learning page and cancel pending loading.</summary>
-    private void CloseSkills()
-    {
-        Type[] widgets = new Type[]
-        {
-            typeof(UISkill)
-        };
 
         UISystem.GetSingleton().CloseWidget(widgets, immediate: true);
     }
@@ -269,7 +231,6 @@ public sealed class MasterSystem : RuntimeSystem
     /// <returns>True when unloading was scheduled.</returns>
     private bool OnCloseHome(IEvent request)
     {
-        CloseSkills();
         CloseCharacter();
 
         XCoroutine.Run(CloseHome());
@@ -325,6 +286,20 @@ public sealed class MasterSystem : RuntimeSystem
     {
         return typeof(MasterSystem).Assembly.GetType(Config.Excel.propFunctionSystemById(id).ClassType, true);
     }
+}
+
+/// <summary>Confirmed meal at a village counter.</summary>
+public sealed class HomeMealServed : IEvent
+{
+    /// <summary>Roster identity of the diner.</summary>
+    public int heroId;
+}
+
+/// <summary>Supply the simulation only after inventory and income have committed.</summary>
+public sealed class HomeMedicineSold : IEvent
+{
+    /// <summary>Patients served in this batch.</summary>
+    public ClinicSale sale;
 }
 
 /// <summary>Confirmed kill receipt for the Home simulation.</summary>

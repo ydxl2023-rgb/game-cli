@@ -7,7 +7,7 @@ using Oathx.Battle;
 using Oathx.Battle.Maths;
 
 /// <summary>Actor-specific AI targets and logical skill presentation.</summary>
-public sealed partial class HomeVirtualWorld
+public abstract partial class PartyVirtualWorld
 {
     /// <summary>Resolve the leader's active opponent during a completed step.</summary>
     public IActor GetOpponent(int attacker, out int characterId)
@@ -71,14 +71,37 @@ public sealed partial class HomeVirtualWorld
             && TryFindActor(id, out defender);
     }
 
+    /// <summary>Give a recovered defender a mailbox destination before normal patrol resumes.</summary>
+    internal bool DeliverRequest(int heroId, F64Vector3D mailbox, f64 radius, out F64Vector3D point, out bool direct)
+    {
+        point = F64Vector3D.Zero;
+        direct = false;
+        if (!TryGetDefender(heroId, out var sender))
+            return false;
+
+        var control = monsterControls[sender.actorId];
+        if (control.aftercare || !control.onDuty)
+            return false;
+
+        point = GetActorPosition(sender.actorId);
+        direct = F64Vector3D.Distance(point, position) <= radius;
+        if (!direct && F64Vector3D.Distance(point, mailbox) > map.cellSize)
+        {
+            control.firstPost = mailbox;
+
+            return false;
+        }
+
+        control.firstPost = null;
+
+        return true;
+    }
+
     /// <summary>Return fallen Home heroes to separate walkable cells beside the healer.</summary>
     /// <param name="site">Configured healer position.</param>
     /// <returns>Number of heroes returned to duty.</returns>
     public int ReviveHeroes(F64Vector3D site)
     {
-        if (expeditionParty.Count != 0)
-            return 0;
-
         var occupied = new List<F64Vector3D> { site };
         var heroes = defenders.OrderBy(pair => pair.Key).Select(pair => pair.Value).Prepend(actorId).ToArray();
         foreach (int id in heroes)
@@ -104,46 +127,83 @@ public sealed partial class HomeVirtualWorld
 
             var maxHp = Stat(hero, UnitProperty.MaxHp);
             var hp = hero == actor ? maxHp
-                : Percent(hero, ((HomeVirtualWorldConfigure)configure).heroRevivePercent, UnitProperty.MaxHp);
+                : Percent(hero, ((PartyVirtualWorldConfigure)configure).heroRevivePercent, UnitProperty.MaxHp);
 
             hero.SetPropertyBaseValue((int)UnitProperty.Hp, hp);
+            hero.SetPropertyBaseValue((int)BattlePower.Rage, f64.Zero);
+            hero.SetPropertyBaseValue((int)BattlePower.Energy, f64.FromInt(100));
             hero.SetPropertyBaseValue((int)UnitProperty.Mp, hero.GetPropertyValue((int)UnitProperty.MaxMp));
 
             EmitCommand(RenderCommand.CreateRevive(id));
             PlaceMember(hero, point);
             EmitCommand(RenderCommand.CreateHealth(id, hp, maxHp));
             if (hero != actor)
-                monsterControls[id].BeginRecovery();
+            {
+                var setting = (PartyVirtualWorldConfigure)configure;
+                uint seed = unchecked((uint)(clock.elapsedSeconds.Raw >> 12) ^ (uint)id * 2654435761u);
+                var random = new BattleDamageRandom(seed);
+                bool surgery = !SpringAvailable() || ClinicAvailable() && random.Next(1, 100) <= setting.heroSurgeryPercent;
+                monsterControls[id].BeginAftercare(surgery);
+            }
 
             occupied.Add(point);
             count++;
         }
 
+        if (count > 0)
+            eventRevision++;
+
         return count;
+    }
+
+    /// <summary>Restore only fallen party members from the last Home checkpoint.</summary>
+    /// <param name="heroId">Persistent hero identity.</param>
+    /// <param name="member">Newly deployed actor.</param>
+    private void RestoreCasualty(int heroId, IActor member)
+    {
+        var saved = ((PartyVirtualWorldConfigure)configure).checkpoint;
+        if (saved != null && saved.fallenHeroes.Contains(heroId))
+        {
+            member.SetPropertyBaseValue((int)UnitProperty.Hp, f64.Zero);
+            PublishDeath(member);
+        }
     }
 
     /// <summary>Deploy an ally near its recruitment site without adding it to the invasion checkpoint.</summary>
     /// <param name="heroId">Persistent roster identity.</param>
     /// <param name="candidate">Character template with the recruit's own attributes and skills.</param>
     /// <param name="site">Preferred walkable spawn location.</param>
+    /// <param name="joining">Keep the position already occupied by a rescued guest.</param>
+    /// <param name="firstPost">Optional first assignment for a newly recruited defender.</param>
+    /// <param name="recruitId">Story identity of the recruited hero.</param>
     /// <returns>Whether a new ally joined the battle.</returns>
-    public bool DeployDefender(int heroId, WorldSpawnCandidate candidate, F64Vector3D site)
+    public bool DeployDefender(int heroId, WorldSpawnCandidate candidate, F64Vector3D site, bool joining = false,
+        F64Vector3D? firstPost = null, int recruitId = 0)
     {
         if (WasDeployed(heroId))
             return false;
 
-        var occupied = new List<F64Vector3D> { site, position };
+        var saved = ((PartyVirtualWorldConfigure)configure).checkpoint;
+        var recovery = saved?.recoveries.Find(item => item.heroId == heroId);
+        var post = site;
+        var occupied = new List<F64Vector3D> { position };
         foreach (int id in defenders.Values)
         {
             if (TryFindActor(id, out _))
                 occupied.Add(GetActorPosition(id));
         }
 
-        // Leave the approach from the village center open for returning players.
-        var outward = site - position;
-        var length = f64.Sqrt(outward.X * outward.X + outward.Z * outward.Z);
-        var offset = length > f64.Zero ? f64.FromInt(4) / length : f64.Zero;
-        var post = new F64Vector3D(site.X + outward.X * offset, site.Y, site.Z + outward.Z * offset);
+        if (recovery != null)
+            post = F64Vector3D.FromRaw(recovery.xRaw, 0, recovery.zRaw);
+        else if (!joining)
+        {
+            occupied.Add(site);
+            var outward = site - position;
+            var length = f64.Sqrt(outward.X * outward.X + outward.Z * outward.Z);
+            var offset = length > f64.Zero ? f64.FromInt(4) / length : f64.Zero;
+            post = new F64Vector3D(site.X + outward.X * offset, site.Y, site.Z + outward.Z * offset);
+        }
+
         if (!TryReserveMonsterSpawn(int.MinValue, post, out var point, occupied))
             return false;
 
@@ -160,12 +220,27 @@ public sealed partial class HomeVirtualWorld
         foreach (var property in candidate.properties)
             defender.AddProperty(property.Key, property.Value);
 
+        InstallPower(defender);
         InstallCombatAI(defender, candidate);
         navigation.SetPassingGroup(defender.actorId, campId);
         monsterControls[defender.actorId].hasEnteredVillage = true;
         monsterControls[defender.actorId].isDefender = true;
+        monsterControls[defender.actorId].firstPost = firstPost;
+        if (saved != null && saved.meals.TryGetValue(heroId, out long meal))
+            monsterControls[defender.actorId].lastMeal = meal;
+
         defenders.Add(heroId, defender.actorId);
-        RebuildExpeditionRelations();
+        if (recruitId > 0)
+            recruitedActors[recruitId] = defender.actorId;
+
+        RestoreCasualty(heroId, defender);
+        if (recovery != null)
+        {
+            var hp = f64.Min(f64.FromRaw(recovery.hpRaw), Stat(defender, UnitProperty.MaxHp));
+            defender.SetPropertyBaseValue((int)UnitProperty.Hp, hp);
+            monsterControls[defender.actorId].BeginAftercare(recovery.surgery || !SpringAvailable(), recovery.ticks);
+        }
+
 
         return true;
     }
@@ -223,10 +298,10 @@ public sealed partial class HomeVirtualWorld
     /// <returns>Whether the candidate is inside this actor's detection area.</returns>
     private bool IsWithinDetection(IActor source, IActor target, ActorSkill skill = null)
     {
-        if (expeditionParty.Count > 0 && IsExpeditionActor(source) != IsExpeditionActor(target))
+        if (!CanEngage(source, target))
             return false;
 
-        var radius = source == actor ? ((HomeVirtualWorldConfigure)configure).detectionRadius
+        var radius = source == actor ? ((PartyVirtualWorldConfigure)configure).detectionRadius
             : monsterControls[source.actorId].candidate.detectionRadius;
         if (skill?.skillId == chargeSkillId || skill?.skillId == interveneId)
             radius = f64.Max(radius, AttackRange(source, skill));
@@ -235,6 +310,25 @@ public sealed partial class HomeVirtualWorld
         var offset = GetTargetPoint(origin, target) - origin;
 
         return offset.X * offset.X + offset.Z * offset.Z <= radius * radius;
+    }
+
+    /// <summary>Keep combat stance independent from steering and from the AI's temporary target.</summary>
+    internal bool chiefInRange { get; private set; }
+
+    /// <summary>Use the chief's configured detection radius even while manual movement suspends AI.</summary>
+    private bool HasNearbyEnemy()
+    {
+        if (Stat(actor, UnitProperty.Hp) <= f64.Zero)
+            return false;
+
+        for (int i = 0; i < actor.enemies.Count; i++)
+        {
+            var enemy = actor.enemies[i];
+            if (Stat(enemy, UnitProperty.Hp) > f64.Zero && IsWithinDetection(actor, enemy))
+                return true;
+        }
+
+        return false;
     }
 
     /// <summary>Read the target selected by AI, retaining manual untargeted casting.</summary>
@@ -250,10 +344,18 @@ public sealed partial class HomeVirtualWorld
 
         if (monsterTargets.TryGetValue(caster.actorId, out var target)
             && !(definition?.skillType == 2 && target is BuildingActor))
-            return TryFindActor(target.actorId, out var current) && ReferenceEquals(current, target)
-                && target.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero
-                && (target == GetInvasionTarget(caster)
-                    || IsWithinDetection(caster, target, selected ?? definition?.skill)) ? target : null;
+        {
+            if (!TryFindActor(target.actorId, out var current) || current != target || Stat(target, UnitProperty.Hp) <= f64.Zero)
+                return null;
+
+            var skill = selected ?? definition?.skill;
+            if (skill != null && HolySpell(skill.skillId))
+                return target is MasterActor && target.campId == caster.campId && InRadius(caster, target, 8) ? target : null;
+
+            bool assigned = target == GetInvasionTarget(caster) || HuntDefender(caster, target);
+
+            return assigned || IsWithinDetection(caster, target, skill) ? target : null;
+        }
 
         IEnumerable<IActor> candidates = caster.enemies;
         if (definition?.skillType == 2)
@@ -319,7 +421,7 @@ public sealed partial class HomeVirtualWorld
     /// <param name="characterId">Original character configuration identity.</param>
     private void InstallMonsterAI(IActor value, int characterId)
     {
-        var setting = (HomeVirtualWorldConfigure)configure;
+        var setting = (PartyVirtualWorldConfigure)configure;
         var candidate = setting.spawnGroups.SelectMany(group => group.candidates)
             .First(item => item.characterId == characterId);
 
@@ -391,15 +493,23 @@ public sealed partial class HomeVirtualWorld
             {
                 control.Stop();
                 control.patrolRequested = false;
+                if (owner.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
+                    control.Sheath();
+
                 owner.InterruptSkill();
             }
             else if (!publish && control.patrolRequested && control.onDuty)
             {
-                if (rank == 0)
-                    RecordPatrol(owner.actorId);
-
                 navigation.SetAgentSpeed(owner.actorId, walkSpeed);
-                control.March(rank++);
+                if (control.route != null)
+                    control.March(0);
+                else
+                {
+                    if (rank == 0)
+                        RecordPatrol(owner.actorId);
+
+                    control.March(rank++);
+                }
             }
 
             if (!publish || !navigation.TryGetAgentState(owner.actorId, out var sample))
@@ -438,6 +548,11 @@ public sealed partial class HomeVirtualWorld
         long executionId, SkillFrameEvent entry)
     {
         if (entry.checkType != SkillAttackCheckType.Normal)
+            return;
+
+        // Attack3 has multiple impact frames. Resolve the finisher once per cast.
+        if (skill.skill.skillId == eviscerate && (!training.TryGetValue(caster.actorId, out var finisher)
+            || finisher.combo == 0 || !finisher.First(eviscerate, executionId)))
             return;
 
         var target = GetSkillTarget(caster);
@@ -538,10 +653,13 @@ public sealed partial class HomeVirtualWorld
         public F64Vector3D facing;
 
         /// <summary>World providing navigation and effect services.</summary>
-        private readonly HomeVirtualWorld world;
+        private readonly PartyVirtualWorld world;
 
         /// <summary>Detached profession and skill configuration.</summary>
         public readonly WorldSpawnCandidate candidate;
+
+        /// <summary>Per-instance boss override for a chapter finale.</summary>
+        public bool boss;
 
         /// <summary>Whether the invader has reached attack range, retained for checkpoint compatibility.</summary>
         public bool hasEnteredVillage;
@@ -571,11 +689,12 @@ public sealed partial class HomeVirtualWorld
         /// <param name="simulation">Owning logical world.</param>
         /// <param name="actor">Controlled actor.</param>
         /// <param name="definition">Profession configuration.</param>
-        public MonsterControl(HomeVirtualWorld simulation, IActor actor, WorldSpawnCandidate definition)
+        public MonsterControl(PartyVirtualWorld simulation, IActor actor, WorldSpawnCandidate definition)
         {
             world = simulation;
             owner = actor;
             candidate = definition;
+            boss = definition?.boss == true;
         }
 
         /// <summary>Check life and movement control restrictions.</summary>
@@ -589,7 +708,13 @@ public sealed partial class HomeVirtualWorld
         /// <summary>Only defenders patrol before combat. Invaders select their objective immediately.</summary>
         public BehaviorStatus Approach(f64 deltaTime)
         {
-            if (RecoverAtSpring())
+            if (onDuty && drawing)
+                return BehaviorStatus.Running;
+
+            if (world.TryOrder(owner, out bool moving))
+                return moving ? BehaviorStatus.Running : BehaviorStatus.Success;
+
+            if (Recover())
                 return BehaviorStatus.Running;
 
             if (owner == world.actor)
@@ -619,7 +744,7 @@ public sealed partial class HomeVirtualWorld
             if (onDuty)
                 return Guard(deltaTime);
 
-            if (world.invasionTarget != null || hasEnteredVillage || !world.monsters.ContainsKey(owner.actorId))
+            if (world.GetInvasionTarget(owner) != null || hasEnteredVillage || !world.monsters.ContainsKey(owner.actorId))
                 return BehaviorStatus.Success;
 
             if (owner.enemies.Any(value => value.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero
@@ -633,7 +758,7 @@ public sealed partial class HomeVirtualWorld
             if (world.navigation.IsFollowingFlow(owner.actorId))
                 return BehaviorStatus.Running;
 
-            var setting = (HomeVirtualWorldConfigure)world.configure;
+            var setting = (PartyVirtualWorldConfigure)world.configure;
             if (world.TryFindActor(setting.invasionBuildingId, out var spring)
                 && Distance(spring) > f64.FromInt(9) && world.navigation.TryFollowFlow(owner.actorId))
                 return BehaviorStatus.Running;
@@ -705,7 +830,7 @@ public sealed partial class HomeVirtualWorld
                 return challenger;
 
             if (hatred == null)
-                return world.GetInvasionTarget(owner);
+                return world.SiegeTarget(owner);
 
             IActor target = null;
             var highest = f64.Zero;
@@ -739,7 +864,7 @@ public sealed partial class HomeVirtualWorld
                 return GetPriorityTarget();
             }
 
-            return target ?? world.GetInvasionTarget(owner);
+            return target ?? world.SiegeTarget(owner);
         }
 
         /// <summary>Choose an available skill with a legal target.</summary>
@@ -748,6 +873,10 @@ public sealed partial class HomeVirtualWorld
         {
             world.monsterTargets.Remove(owner.actorId);
             var objective = activeAlarm ? attacker : GetPriorityTarget();
+            if (isDefender && world.training.TryGetValue(owner.actorId, out var combat) && combat.interruptTarget != 0
+                && world.TryFindActor(combat.interruptTarget, out var caster) && caster.currentSkillExecution != null)
+                objective = caster;
+
             if (world.beastOwners.TryGetValue(owner.actorId, out var master))
                 world.monsterTargets.TryGetValue(master.actorId, out objective);
 
@@ -763,7 +892,7 @@ public sealed partial class HomeVirtualWorld
                 rescuePending = false;
 
             var entries = owner == world.actor
-                ? ((HomeVirtualWorldConfigure)world.configure).skills.Values
+                ? ((PartyVirtualWorldConfigure)world.configure).skills.Values
                     .Where(value => owner.TryGetSkill(value.skill.skillId, out var learned) && learned.isEnabled)
                     .OrderByDescending(value => value.skill.skillId == chargeSkillId)
                     .ThenBy(value => value.skill.cooldown).ThenBy(value => value.skill.skillId)
@@ -771,13 +900,20 @@ public sealed partial class HomeVirtualWorld
                     .ThenByDescending(value => owner is MasterActor && value.skill.skillId == chargeSkillId)
                     .ThenByDescending(value => value.priority)
                     .ThenBy(value => value.skill.cooldown).ThenBy(value => value.skill.skillId);
+            IActor[] patients = null;
             foreach (var entry in entries)
             {
                 if (entry.skill.skillId == interveneId || entry.skill.skillId == tauntId)
                     continue;
 
-                owner.TryGetSkill(entry.skill.skillId, out var owned);
-                var skill = (ActorSkill)owned;
+                if (!owner.TryGetSkill(entry.skill.skillId, out var owned) || owned is not ActorSkill skill
+                    || world.SpellLocked(owner, skill.skillId))
+                    continue;
+
+                if (skill.skillId == eviscerate && (!world.training.TryGetValue(owner.actorId, out var rogue)
+                    || rogue.combo < 4))
+                    continue;
+
                 var weapon = owner == world.actor ? world.playerWeapon : candidate.weaponCondition;
                 if (skill.skillId == chargeSkillId && world.InCombat(owner))
                     continue;
@@ -790,8 +926,21 @@ public sealed partial class HomeVirtualWorld
                     || skill.remainingCooldown > f64.Zero)
                     continue;
 
-                if (entry.manaRate > f64.Zero && Stat(owner, UnitProperty.Mp) < world.ManaCost(owner, entry))
+                if (!world.CanPay(owner, entry))
                     continue;
+
+                if (HolySpell(skill.skillId))
+                {
+                    patients ??= world.Patients(owner, 8).ToArray();
+                    var patientTarget = world.ChoosePatient(owner, skill.skillId, patients);
+                    if (patientTarget == null)
+                        continue;
+
+                    selected = skill;
+                    world.monsterTargets[owner.actorId] = patientTarget;
+
+                    return true;
+                }
 
                 if (objective != null && entry.skillType != 2)
                 {
@@ -866,11 +1015,12 @@ public sealed partial class HomeVirtualWorld
         /// <returns>Current pursuit status.</returns>
         public BehaviorStatus Chase(f64 deltaTime)
         {
-            if (NeedsSpring() || BeyondLeash())
+            if (NeedsRecovery() || BeyondLeash())
                 return BehaviorStatus.Failure;
 
             var target = world.GetSkillTarget(owner, selected);
-            if (onDuty && attacker != null && target?.campId != owner.campId
+            bool intercept = world.training.TryGetValue(owner.actorId, out var state) && state.interruptTarget == target?.actorId;
+            if (!intercept && onDuty && attacker != null && target?.campId != owner.campId
                 && (!activeAlarm || target != attacker || !world.IsWithinDetection(owner, attacker, selected)))
                 return BehaviorStatus.Failure;
 
@@ -912,7 +1062,7 @@ public sealed partial class HomeVirtualWorld
             if (repath <= f64.Zero)
             {
                 repath = f64.Max(candidate?.thinkTime ?? f64.Ratio(1, 5), f64.Ratio(1, 5));
-                if (target == world.GetInvasionTarget(owner))
+                if (target == world.invasionTarget)
                 {
                     repath = f64.One;
                     var position = world.GetActorPosition(owner.actorId);
@@ -1031,11 +1181,14 @@ public sealed partial class HomeVirtualWorld
         /// <returns>Whether the skill began successfully.</returns>
         public BehaviorStatus Cast()
         {
+            if (!owner.attackWindowOpen)
+                return BehaviorStatus.Failure;
+
             Stop();
             if (selected.skillId == chargeSkillId && world.InCombat(owner))
                 return BehaviorStatus.Failure;
 
-            if (NeedsSpring() || BeyondLeash() || !InRange() || world.effects.HasStatus(owner, silenceStatus))
+            if (NeedsRecovery() || BeyondLeash() || !InRange() || world.effects.HasStatus(owner, silenceStatus))
                 return BehaviorStatus.Failure;
 
             var weapon = owner == world.actor ? world.playerWeapon : candidate.weaponCondition;
@@ -1060,6 +1213,10 @@ public sealed partial class HomeVirtualWorld
             }
 
             if (selected.skillId == interveneId && !CanIntervene(out _))
+                return BehaviorStatus.Failure;
+
+            if (isDefender && (HolySpell(selected.skillId) || world.PowerOf(owner) == BattlePower.Energy)
+                && !world.CanPay(owner, world.GetCombatSkill(owner, selected.skillId)))
                 return BehaviorStatus.Failure;
 
             if (!world.StartCombatSkill(owner, selected))

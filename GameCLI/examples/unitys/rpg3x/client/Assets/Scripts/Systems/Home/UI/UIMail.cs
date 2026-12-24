@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Oathx.Battle;
+using Oathx.Core;
 using Oathx.Widget;
 using UnityEngine;
 using UnityEngine.UI;
@@ -9,6 +10,9 @@ using UnityEngine.UI;
 /// <summary>Village ledger embedded in UIHome. All transactions are submitted by HomeSystem.</summary>
 public sealed class UIMail : MonoBehaviour
 {
+    /// <summary>Distance between successive rows in the mail prefab.</summary>
+    private const float rowHeight = 164f;
+
     /// <summary>Portrait reference frame.</summary>
     [SerializeField]
     private RectTransform book;
@@ -142,7 +146,7 @@ public sealed class UIMail : MonoBehaviour
     private static readonly string[] messages =
     {
         "", "村长，靠近办公室门口的邮箱即可收信。\n点击主界面「邮件」，随时查看和批示。",
-        "村长，商队想买20份木材，每份3金币。\n修栅栏得留20份，您看卖多少合适？",
+        "村长，我想买两份木材，每份3金币。\n若库存紧张，一份也行。取货后付款。",
         "村长，炉芯快用完了。商队带来了新货，\n花30金币就能补足，您看要买吗？",
         "村长，村口有几处栅栏松动了。\n拨8份木材，我们今晚就能把缺口补上。"
     };
@@ -150,7 +154,7 @@ public sealed class UIMail : MonoBehaviour
     /// <summary>Available decisions in server order.</summary>
     private static readonly string[][] options =
     {
-        null, null, new[] { "全部卖出", "只卖余量", "拒绝交易" },
+        null, null, new[] { "出售两份", "出售一份", "拒绝交易" },
         new[] { "采购炉芯", "暂缓采购" }, new[] { "立即加固", "维持巡逻" }
     };
 
@@ -171,6 +175,9 @@ public sealed class UIMail : MonoBehaviour
 
     /// <summary>Current village inventory.</summary>
     private MasterEntity master;
+
+    /// <summary>Resolve opening times from the active village.</summary>
+    private UIHome home;
 
     /// <summary>Home shortcut indicator.</summary>
     private Text hudBadge;
@@ -199,9 +206,9 @@ public sealed class UIMail : MonoBehaviour
     /// <summary>Exact timber change shown in the preview.</summary>
     private long quantity;
 
-    /// <summary>First authoritative snapshot received for this Home session.</summary>
+    /// <summary>Wait for current receipts before dispatching a repeat courier.</summary>
     internal bool synchronized
-    { get; private set; }
+    { get; set; }
 
     /// <summary>Uncollected letters in the physical box.</summary>
     public bool awaitingPickup { get; private set; }
@@ -227,6 +234,7 @@ public sealed class UIMail : MonoBehaviour
     {
         stories = TaskParameters.Letters();
         master = player;
+        home = hud;
         send = request;
         var marker = Instantiate(badge.transform.parent.gameObject, hud.mailIcon.transform.parent, false);
         marker.name = "MailCount";
@@ -244,11 +252,19 @@ public sealed class UIMail : MonoBehaviour
 
         startTask.onClick.AddListener(() =>
         {
-            var entry = offer;
-            if (entry != null && entry.id == selected && startTask.interactable)
+            if (offer?.id == selected)
             {
                 startTask.interactable = false;
-                accept(entry.taskId);
+                accept(offer.taskId);
+            }
+            else if (stories.TryGetValue((int)selected, out var letter))
+            {
+                var step = master.tasks.PendingStep(letter);
+                if (step != null && step.taskId == master.tasks.GetCurrentTask()?.taskId)
+                {
+                    Close();
+                    XPluginUtility.FireEvent(new TaskActionRequested());
+                }
             }
         });
 
@@ -297,11 +313,11 @@ public sealed class UIMail : MonoBehaviour
         int current = master.tasks.GetCurrentTask()?.taskId ?? 0;
         offer = letters.Find(item => item.taskId != 0 && item.taskId == current);
         awaitingPickup = letters.Any(item => item.stage == MailStage.Delivered);
-        due = letters.Where(item => item.stage == MailStage.Working).Select(item => item.due).DefaultIfEmpty().Min();
+        due = letters.Where(item => item.stage == MailStage.Working && item.due > 0).Select(item => item.due).DefaultIfEmpty().Min();
         int pending = letters.Count(item => item.stage == MailStage.Pending);
         badge.text = pending.ToString();
         badge.transform.parent.gameObject.SetActive(pending > 0);
-        int outstanding = pending + (offer == null ? 0 : 1);
+        int outstanding = pending + (offer?.stage == MailStage.Receipt ? 1 : 0);
         hudBadge.text = outstanding > 0 ? outstanding.ToString() : "!";
         hudBadge.transform.parent.gameObject.SetActive(outstanding > 0 || awaitingPickup);
         var settled = letters.Find(item => item.id == submitted && item.stage != MailStage.Pending);
@@ -382,9 +398,17 @@ public sealed class UIMail : MonoBehaviour
     internal void ShowStory(WorldTime time, VillageLetter letter)
     {
         Show(time);
-        stage = MailStage.Receipt;
+        stage = offer?.stage ?? MailStage.Receipt;
         selected = letter;
         Draw();
+
+        int index = visible.FindIndex(item => item.id == selected);
+        if (index >= 0)
+        {
+            float height = scroll.viewport.rect.height;
+            scroll.StopMovement();
+            scroll.content.anchoredPosition = Vector2.up * Mathf.Max(0f, (index + 1) * rowHeight - height);
+        }
     }
 
     /// <summary>Reset selection and scrolling on page changes.</summary>
@@ -392,9 +416,39 @@ public sealed class UIMail : MonoBehaviour
     private void Switch(MailStage page)
     {
         stage = page;
-        selected = page == MailStage.Receipt ? offer?.id ?? default : default;
+        selected = page == offer?.stage ? offer.id : default;
         scroll.content.anchoredPosition = Vector2.zero;
         Draw();
+    }
+
+    /// <summary>Reuse the authored rows and grow the pool to the largest page opened.</summary>
+    private void EnsureRows(int count)
+    {
+        int first = rows.Length;
+        if (count <= first)
+            return;
+
+        Array.Resize(ref rows, count);
+        Array.Resize(ref captions, count);
+        Array.Resize(ref senders, count);
+        Array.Resize(ref times, count);
+        Array.Resize(ref pictures, count);
+
+        var template = (RectTransform)rows[0].transform.parent;
+        for (int i = first; i < count; i++)
+        {
+            var border = Instantiate(template, scroll.content, false);
+            border.anchoredPosition = template.anchoredPosition + Vector2.down * (i * rowHeight);
+            var row = border.GetChild(rows[0].transform.GetSiblingIndex());
+            rows[i] = row.GetComponent<Button>();
+            captions[i] = row.GetChild(captions[0].transform.GetSiblingIndex()).GetComponent<Text>();
+            senders[i] = row.GetChild(senders[0].transform.GetSiblingIndex()).GetComponent<Text>();
+            times[i] = row.GetChild(times[0].transform.GetSiblingIndex()).GetComponent<Text>();
+            pictures[i] = row.GetChild(pictures[0].transform.GetSiblingIndex()).GetComponent<RawImage>();
+
+            int index = i;
+            rows[i].onClick.AddListener(() => Select(visible[index]));
+        }
     }
 
     /// <summary>Refresh balances and reusable rows.</summary>
@@ -410,7 +464,8 @@ public sealed class UIMail : MonoBehaviour
         for (int i = 0; i < tabs.Length; i++)
             tabs[i].image.color = i + 1 == (int)stage ? new Color32(98, 45, 16, 255) : new Color32(115, 62, 36, 130);
 
-        scroll.content.sizeDelta = new Vector2(0f, visible.Count * 164f);
+        EnsureRows(visible.Count);
+        scroll.content.sizeDelta = new Vector2(0f, visible.Count * rowHeight);
         for (int i = 0; i < rows.Length; i++)
         {
             rows[i].transform.parent.gameObject.SetActive(i < visible.Count);
@@ -421,7 +476,9 @@ public sealed class UIMail : MonoBehaviour
             int id = (int)entry.id;
             stories.TryGetValue(id, out var story);
             captions[i].text = story?.subject ?? titles[id];
-            senders[i].text = entry.type == VillageMailType.Task
+            senders[i].text = entry.type == VillageMailType.Approval
+                ? story.author + (entry.stage == MailStage.Pending ? " · 招募申请" : " · 已批准")
+                : entry.type == VillageMailType.Task
                 ? story.author + (entry == offer ? " · 任务邮件" : " · 已接取")
                 : story != null ? story.author + " · 通知"
                 : authors[id] + " · " + (entry.option == 0 ? summaries[id] : options[id][entry.option - 1]);
@@ -436,20 +493,27 @@ public sealed class UIMail : MonoBehaviour
     /// <param name="entry">Selected letter or empty page.</param>
     private void Select(VillageMailData entry)
     {
-        bool pending = entry != null && stage == MailStage.Pending;
+        bool pending = entry != null && stage == MailStage.Pending && entry.type != VillageMailType.Approval;
         for (int i = 0; i < visible.Count; i++)
             rows[i].image.color = visible[i] == entry ? yellow : paper;
 
         foreach (var button in choices)
             button.gameObject.SetActive(false);
 
-        startTask.gameObject.SetActive(entry != null && entry == offer);
-        confirm.gameObject.SetActive(pending);
-        stock.transform.parent.gameObject.SetActive(pending);
-        hint.text = "";
-        outcome.text = "";
         int id = (int)(entry?.id ?? default);
         stories.TryGetValue(id, out var story);
+        var step = entry?.type == VillageMailType.Task && entry != offer && entry.stage == MailStage.Receipt
+            ? master.tasks.PendingStep(story) : null;
+        bool resume = step != null && step.taskId == master.tasks.GetCurrentTask()?.taskId;
+        startTask.gameObject.SetActive((entry != null && entry == offer) || resume);
+        if (startTask.gameObject.activeSelf)
+            startTask.GetComponentInChildren<Text>(true).text = resume ? "继续任务"
+                : entry.type == VillageMailType.Approval ? "批准招募" : "开始任务";
+
+        confirm.gameObject.SetActive(pending);
+        stock.transform.parent.gameObject.SetActive(pending);
+        hint.text = step != null && !resume && !step.waitingForNpc ? "请先完成当前任务。" : string.Empty;
+        outcome.text = "";
         heading.text = story == null ? pages[(int)stage] : "村民来信";
         subject.text = entry == null ? "暂无" + heading.text : story?.subject ?? titles[id];
         body.text = entry == null ? (awaitingPickup ? "办公室门口有新信，点击上方「前往收件」。" : "有新消息时，村民会寄信给您。")
@@ -457,7 +521,7 @@ public sealed class UIMail : MonoBehaviour
         if (pending)
         {
             if (selected != entry.id)
-                option = entry.id == VillageLetter.Timber ? 2 : 1;
+                option = 1;
 
             selected = entry.id;
             Preview(option);
@@ -471,7 +535,13 @@ public sealed class UIMail : MonoBehaviour
                     : $"木材 {entry.wood:+0;-0;0}　金币 {entry.gold:+0;-0;0}";
                 body.text = $"村长批示「{options[id][entry.option - 1]}」。\n{result}";
                 outcome.text = stage == MailStage.Working ? "正在办理" : "已办结";
+                if (entry.id == VillageLetter.Timber && stage == MailStage.Working)
+                    outcome.text = "等待取货结账";
             }
+            else if (story != null && story.customerId > 0 && entry.gold > 0)
+                outcome.text = $"已交付 {-entry.wood} 份木材，收到 {entry.gold} 金币";
+            else if (step?.waitingForNpc == true)
+                outcome.text = home.RestNotice(TaskParameters.Definition(step.taskId).facilityId);
             else
                 outcome.text = story?.author ?? authors[id];
         }
@@ -488,7 +558,7 @@ public sealed class UIMail : MonoBehaviour
         long lockedGold = master.GetTaskReserve(70001);
         bool buying = selected == VillageLetter.Furnace;
         stock.text = buying ? $"现有金币  {coins}　　　 主线预留  {lockedGold}"
-            : $"现有木材  {timber}　　　 " + (selected == VillageLetter.Timber ? "修缮建议储备  20" : $"主线预留  {locked}");
+            : $"现有木材  {timber}　　　 " + $"主线预留  {locked}";
         var labels = options[(int)selected];
         for (int i = 0; i < labels.Length; i++)
         {
@@ -504,11 +574,10 @@ public sealed class UIMail : MonoBehaviour
             quantity = logs;
             bool enough = valid && (logs >= 0 || timber + logs >= locked)
                 && (change >= 0 || coins + change >= lockedGold);
-            bool shortage = selected == VillageLetter.Timber && timber + logs < MailTerms.reserve;
             confirm.interactable = enough && submitted == default;
-            hint.color = enough && !shortage ? green : new Color32(178, 55, 28, 255);
-            hint.text = !enough ? "可用资源不足或已预留" : shortage ? $"修缮还差 {20 - timber - logs} 木材"
-                : selected == VillageLetter.Timber ? "修缮储备充足" : logs == 0 && change == 0 ? "暂不动用库存" : "批示后立即拨付";
+            hint.color = enough ? green : new Color32(178, 55, 28, 255);
+            hint.text = !enough ? "可用资源不足或已预留" : selected == VillageLetter.Timber && logs < 0
+                ? "批复后备货，顾客取货后付款" : logs == 0 && change == 0 ? "暂不动用库存" : "批示后立即拨付";
         }
     }
 

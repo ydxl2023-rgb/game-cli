@@ -15,6 +15,15 @@ namespace Oathx.Battle
         SkillExecution currentSkillExecution
         { get; }
 
+        /// <summary>Whether the current motion permits skill input.</summary>
+        bool attackWindowOpen { get; }
+
+        /// <summary>Begin a reaction and dispatch its first frame immediately.</summary>
+        bool PlayHit(SkillTimeline timeline);
+
+        /// <summary>Discard pending motion markers when returning to Idle or Fight.</summary>
+        void ReturnToLocomotion();
+
         /// <summary>Ordered simulation events with actor-local execution identity.</summary>
         event System.Action<long, SkillFrameEvent> skillEvent;
 

@@ -10,6 +10,16 @@ using UnityEngine.UI;
 [Config("Assets/Data/Widgets/Home/UIHome.prefab", WidgetLayer.center, cacheWidget: false)]
 public sealed class UIHome : UIWidget<VMHome>
 {
+    /// <summary>Original overhead layouts for the active world.</summary>
+    [SerializeField]
+    internal RectTransform heroPlate;
+
+    [SerializeField]
+    internal RectTransform monsterPlate;
+
+    [SerializeField]
+    internal RectTransform bossPlate;
+
     /// <summary>Modal conversation owned by the current Home view.</summary>
     private GameObject dialogue;
 
@@ -19,33 +29,23 @@ public sealed class UIHome : UIWidget<VMHome>
         get { return dialogue; }
     }
 
-    /// <summary>Medicinal flower used in the doctor handoff.</summary>
-    [SerializeField]
-    internal Sprite herbIcon;
-
-    /// <summary>Shared timber icon for fuel actions and both directions of pickup flight.</summary>
-    [SerializeField]
-    private Sprite timberIcon;
-
-    /// <summary>Lightweight nonblocking scene pickup.</summary>
-    [SerializeField]
-    private GameObject boardPrefab;
-
-    /// <summary>Flower cluster with the same pickup sparkle as firewood.</summary>
-    [SerializeField]
-    internal GameObject herbPrefab;
-
-    /// <summary>Original currency artwork.</summary>
-    internal Sprite woodSprite
+    /// <summary>Resource presentation shared by collection, deliveries and guest payments.</summary>
+    [System.Serializable]
+    internal sealed class DeliveryAsset
     {
-        get { return timberIcon; }
+        /// <summary>Inventory resource key.</summary>
+        public int resource;
+
+        /// <summary>Icon used in the delivery arc.</summary>
+        public Sprite icon;
+
+        /// <summary>Optional walk-up pickup.</summary>
+        public GameObject prefab;
     }
 
-    /// <summary>Single-mesh timber bundle.</summary>
-    internal GameObject woodPickup
-    {
-        get { return boardPrefab; }
-    }
+    /// <summary>Resource artwork authored on the Home prefab.</summary>
+    [SerializeField]
+    private DeliveryAsset[] deliveries;
 
     /// <summary>Authored mail page using the same canvas as the Home controls.</summary>
     [SerializeField]
@@ -99,6 +99,11 @@ public sealed class UIHome : UIWidget<VMHome>
     [SerializeField]
     private Image[] cooldowns;
 
+    /// <summary>Manual threat control stays available without replacing the village menu.</summary>
+    private readonly Button[] guardButtons = new Button[2];
+    private readonly Image[] guardCooldowns = new Image[2];
+    private int[] guardSkills;
+
     /// <summary>Skill art shared with the learning page.</summary>
     [SerializeField]
     private Sprite[] icons;
@@ -123,6 +128,21 @@ public sealed class UIHome : UIWidget<VMHome>
 
     /// <summary>Last opponent template used to resolve the localized name.</summary>
     private int opponentId;
+
+    /// <summary>Allow a fallen mayor to call for help without navigating.</summary>
+    private bool spiritGuide;
+
+    /// <summary>Calendar hour shared by the task bar and inbox.</summary>
+    internal int dayStartHour { get; set; }
+
+    /// <summary>Explain a blocked visit using the configured attendant and opening hour.</summary>
+    internal string RestNotice(int facilityId)
+    {
+        var facility = Config.Excel.facilityConfig[facilityId];
+        string name = CommonText.GetConfigured(facility.NpcName);
+
+        return $"{name}已休息，{dayStartHour:00}:00 后可继续任务。";
+    }
 
     /// <summary>Authored HUD controls in front of projected scene actions.</summary>
     private RectTransform[] foreground;
@@ -175,20 +195,12 @@ public sealed class UIHome : UIWidget<VMHome>
         ShowSkillFeedback(text);
     }
 
-    /// <summary>Use the HUD currency sprites for all village transfers.</summary>
-    /// <param name="resource">Transferred item or currency.</param>
-    /// <returns>Matching inventory graphic.</returns>
-    internal Sprite DeliveryIcon(int resource)
+    /// <summary>Resolve shared visual assets for a configured resource.</summary>
+    /// <param name="resource">Inventory resource key.</param>
+    /// <returns>Matching asset or null for a resource without a delivery visual.</returns>
+    internal DeliveryAsset Delivery(int resource)
     {
-        if (resource == Config.Excel.RESOURCE_WOOD)
-            return timberIcon;
-
-        if (resource == 77001)
-            return herbIcon;
-
-        string icon = resource == Config.Excel.RESOURCE_DIAMOND ? "DiamondIcon" : "GoldIcon";
-
-        return GetComponentsInChildren<Image>(true).First(image => image.name == icon).sprite;
+        return System.Array.Find(deliveries, item => item.resource == resource);
     }
 
     /// <summary>Read one line per tap and resume the interaction after the last line.</summary>
@@ -235,14 +247,23 @@ public sealed class UIHome : UIWidget<VMHome>
             }
             else
             {
-                dialogue.SetActive(false);
-                Destroy(dialogue);
-                dialogue = null;
-                complete();
+                CloseTaskDialogue();
+                complete?.Invoke();
             }
         });
 
         return true;
+    }
+
+    /// <summary>Dismiss an interrupted scene dialogue without accepting the next step.</summary>
+    internal void CloseTaskDialogue()
+    {
+        if (dialogue)
+        {
+            dialogue.SetActive(false);
+            Destroy(dialogue);
+            dialogue = null;
+        }
     }
 
     /// <summary>Present the village panel skin with the selected service title.</summary>
@@ -349,6 +370,39 @@ public sealed class UIHome : UIWidget<VMHome>
     /// <summary>Manual input uses the same path as the number keys.</summary>
     public System.Func<int, bool> cast { private get; set; }
 
+    /// <summary>Move the existing button between village and expedition controls.</summary>
+    internal void PlaceChallenge(Transform panel)
+    {
+        for (int i = 0; i < guardButtons.Length; i++)
+        {
+            var button = guardButtons[i];
+            button.gameObject.SetActive(false);
+            var rect = (RectTransform)button.transform;
+            rect.SetParent(panel ? panel : village.transform, false);
+            rect.anchorMin = rect.anchorMax = panel ? new Vector2(0.5f, 0.5f) : new Vector2(1f, 0f);
+            rect.anchoredPosition = panel ? new Vector2(-160f * i, 0f) : new Vector2(-114f - 160f * i, 324f);
+        }
+    }
+
+    /// <summary>Show only learned manual talents and their current simulation cooldowns.</summary>
+    internal void ShowChallenge(IActor actor, bool visible)
+    {
+        for (int i = 0; i < guardButtons.Length; i++)
+        {
+            var button = guardButtons[i];
+            if (!visible || !actor.TryGetSkill(guardSkills[i], out var owned)
+                || owned is not ActorSkill skill || !skill.isEnabled)
+            {
+                button.gameObject.SetActive(false);
+                continue;
+            }
+
+            button.gameObject.SetActive(true);
+            button.interactable = skill.remainingCooldown <= Oathx.Battle.Maths.f64.Zero;
+            guardCooldowns[i].fillAmount = skill.remainingCooldown.Float / skill.cooldown.Float;
+        }
+    }
+
     /// <summary>Update the HUD after a completed simulation batch.</summary>
     /// <param name="actor">Main hero at the synchronization point.</param>
     /// <param name="target">Current hostile or null outside combat.</param>
@@ -357,6 +411,13 @@ public sealed class UIHome : UIWidget<VMHome>
     /// <returns>Whether the combat controls are in use.</returns>
     public bool ShowCombat(IActor actor, IActor target, int characterId, int enemyId)
     {
+        if (spiritGuide && actor.GetPropertyValue((int)UnitProperty.Hp).Raw <= 0)
+        {
+            vm.TaskAction = "求助";
+            vm.TaskText = "呼唤灵魂医者，复活队伍";
+            spiritGuide = false;
+        }
+
         bool active = target != null;
 
         if (active != battle.activeSelf)
@@ -445,6 +506,14 @@ public sealed class UIHome : UIWidget<VMHome>
         vm.DiamondText = entity.GetResourceValue(Config.Excel.RESOURCE_DIAMOND).ToString(CultureInfo.InvariantCulture);
     }
 
+    /// <summary>Show the action that the task bar will perform at the building.</summary>
+    /// <param name="ready">Whether the chief can interact at the current position.</param>
+    /// <param name="caption">The available facility action.</param>
+    internal void ShowFacilityAction(bool ready, string caption)
+    {
+        vm.TaskAction = ready ? caption : CommonText.Get(Config.Excel.HOME_TASK_GO);
+    }
+
     /// <summary>Refresh resource balances and the current task.</summary>
     /// <param name="entity">Player data owned by Master.</param>
     /// <returns>True when the view was refreshed.</returns>
@@ -462,8 +531,24 @@ public sealed class UIHome : UIWidget<VMHome>
         vm.PlayerName = CommonText.Get(Config.Excel.HOME_PLAYER_ID, entity.pid);
 
         var task = entity.tasks.GetCurrentTask();
-        vm.TaskVisible = task != null;
-        if (task != null)
+        spiritGuide = false;
+        vm.TaskVisible = true;
+        if (task == null && entity.tasks.restingFacility != 0)
+        {
+            var site = Config.Excel.facilityConfig[entity.tasks.restingFacility];
+            vm.TaskText = CommonText.GetConfigured(site.NpcName) + "已休息";
+            vm.TaskProgress = $"{dayStartHour:00}:00 上班";
+            vm.TaskAction = "详情";
+            vm.ChapterText = string.Empty;
+        }
+        else if (task == null)
+        {
+            vm.TaskText = "查看库存，准备季末防守";
+            vm.TaskProgress = string.Empty;
+            vm.TaskAction = "查看";
+            vm.ChapterText = string.Empty;
+        }
+        else
         {
             var config = Config.Excel.taskConfig[task.taskId];
             var chapter = Config.Excel.taskChapterConfig.Values.First(value => value.TaskIDs.Contains(task.taskId));
@@ -472,24 +557,43 @@ public sealed class UIHome : UIWidget<VMHome>
             vm.TaskProgress = task.progress.ToString(CultureInfo.InvariantCulture) + "/" + config.Target;
             vm.TaskAction = CommonText.Get(entity.tasks.GetStatus(task.taskId) == TaskStatus.Ready
                 ? Config.Excel.HOME_TASK_RECEIVE : Config.Excel.HOME_TASK_GO);
-            if (config.Condition == "WaitForPeriod")
+            var parameters = TaskParameters.Definition(task.taskId);
+            if (!string.IsNullOrEmpty(parameters.waterHint))
             {
-                vm.TaskProgress = "";
-                vm.TaskAction = "提示";
+                if (parameters.wetHint != null && entity.crops.ContainsValue(FarmRules.Wet))
+                    vm.TaskText = CommonText.GetConfigured(parameters.wetHint);
+                else if (entity.GetResourceValue(FarmRules.Read().waterId) == 0)
+                    vm.TaskText = CommonText.GetConfigured(parameters.waterHint);
+                else if (parameters.pourHint != null)
+                    vm.TaskText = CommonText.GetConfigured(parameters.pourHint);
             }
 
-            if (TaskParameters.IsFacility(config.Condition) || TaskParameters.IsActivity(config.Condition))
+            if (!string.IsNullOrEmpty(parameters.actionLabel))
+                vm.TaskAction = CommonText.GetConfigured(parameters.actionLabel);
+
+            if (parameters.hideProgress)
             {
-                var parameters = TaskParameters.Read(task.taskId);
+                vm.TaskProgress = string.Empty;
+                if (parameters.guide == "Raid" && entity.tasks.restingFacility != 0)
+                {
+                    var site = Config.Excel.facilityConfig[entity.tasks.restingFacility];
+                    vm.TaskProgress = $"{CommonText.GetConfigured(site.NpcName)} {dayStartHour:00}:00 上班";
+                }
+            }
+
+            if (parameters.facilityAction || parameters.activity)
+            {
+                spiritGuide = parameters.trigger == "HeroDeath";
+                if (parameters.repairWood > 0)
+                    vm.TaskProgress = $"木材 {entity.GetResourceValue(Config.Excel.RESOURCE_WOOD)}/{parameters.repairWood}";
                 foreach (var cost in parameters.costs)
                 {
                     vm.TaskProgress += " · " + CommonText.Get(cost.id)
                         + " " + cost.number;
                 }
 
-                if (TaskParameters.IsFacility(config.Condition)
-                    && entity.tasks.GetStatus(task.taskId) == TaskStatus.Ready)
-                    vm.TaskAction = "解锁";
+                if (parameters.readyLabel != null && entity.tasks.GetStatus(task.taskId) == TaskStatus.Ready)
+                    vm.TaskAction = CommonText.GetConfigured(parameters.readyLabel);
             }
         }
 
@@ -521,6 +625,22 @@ public sealed class UIHome : UIWidget<VMHome>
     /// <returns>True when the action is bound.</returns>
     protected override bool Bind()
     {
+        int chief = int.Parse(Config.Excel.propConstById(Config.Excel.CONST_INITIAL_HERO_ID).Value);
+        guardSkills = Config.Excel.characterConfig[chief].SkillList.ToArray();
+        for (int i = 0; i < guardButtons.Length; i++)
+        {
+            int slot = i;
+            var button = Instantiate(skills[0], village.transform);
+            var icon = System.IO.Path.GetFileName(Config.Excel.skillConfig[guardSkills[i]].Icon);
+            button.name = icon;
+            button.image.sprite = icons.First(sprite => sprite && sprite.name == icon);
+            button.onClick.AddListener(() => cast(slot));
+            guardButtons[i] = button;
+            guardCooldowns[i] = button.transform.GetChild(0).GetComponent<Image>();
+        }
+
+        PlaceChallenge(null);
+
         foreground = village.transform.Cast<RectTransform>()
             .Concat(battle.transform.Cast<RectTransform>())
             .Concat(GetComponentsInChildren<Button>(true).Select(button => (RectTransform)button.transform))

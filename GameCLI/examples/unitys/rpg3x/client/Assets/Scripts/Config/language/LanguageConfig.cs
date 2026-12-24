@@ -253,7 +253,7 @@ namespace Config
         public const int LGCommonTextContext4620 = 1208748414;
         /// <summary>
         /// LG-CommonTextConfig-CommonText-70103-Context-47-2-0
-        /// 切换法杖后释放冰雨灭火
+        /// 去水井打水，扑灭大火
         /// </summary>
         public const int LGCommonTextContext4720 = 1493271244;
         /// <summary>
@@ -403,7 +403,7 @@ namespace Config
         public const int LGCommonTextContext7720 = 1906967650;
         /// <summary>
         /// LG-CommonTextConfig-CommonText-79014-Context-78-2-0
-        /// 重置三系
+        /// 重置
         /// </summary>
         public const int LGCommonTextContext7820 = 1344559532;
         /// <summary>
@@ -428,7 +428,7 @@ namespace Config
         public const int LGCommonTextContext8220 = 906573273;
         /// <summary>
         /// LG-CommonTextConfig-CommonText-79019-Context-83-2-0
-        /// 本系前几层需投入 {0} 点
+        /// 前面各阶需投入 {0} 点
         /// </summary>
         public const int LGCommonTextContext8320 = 553572091;
         /// <summary>
@@ -463,7 +463,7 @@ namespace Config
         public const int LGCommonTextContext9020 = 1207021937;
         /// <summary>
         /// LG-CommonTextConfig-CommonText-79027-Context-91-2-0
-        /// 重置后返还 {0} 点，保留普通技能。
+        /// 重置后返还 {0} 点，保留基础技能。
         /// </summary>
         public const int LGCommonTextContext9120 = 1324433663;
         /// <summary>
@@ -1712,6 +1712,316 @@ namespace Config
         /// </summary>
         public const int LGCommonTextContext34320 = 138661077;
         /// <summary>
+        /// LG-CommonTextConfig-CommonText-85001-Context-344-2-0
+        /// 嘲讽
+        /// </summary>
+        public const int LGCommonTextContext34420 = 100312027;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85003-Context-346-2-0
+        /// 冲锋
+        /// </summary>
+        public const int LGCommonTextContext34620 = 1107120191;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85004-Context-347-2-0
+        /// 坚韧
+        /// </summary>
+        public const int LGCommonTextContext34720 = 1575243669;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85005-Context-348-2-0
+        /// 破甲攻击
+        /// </summary>
+        public const int LGCommonTextContext34820 = 142237755;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85006-Context-349-2-0
+        /// 横扫千军
+        /// </summary>
+        public const int LGCommonTextContext34920 = 1865857781;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85007-Context-350-2-0
+        /// 挑战怒吼
+        /// </summary>
+        public const int LGCommonTextContext35020 = 1460812712;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85008-Context-351-2-0
+        /// 挑衅
+        /// </summary>
+        public const int LGCommonTextContext35120 = 1965677366;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85009-Context-352-2-0
+        /// 复仇
+        /// </summary>
+        public const int LGCommonTextContext35220 = 799194268;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85010-Context-353-2-0
+        /// 破釜沉舟
+        /// </summary>
+        public const int LGCommonTextContext35320 = 1497111005;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85011-Context-354-2-0
+        /// 强化嘲讽
+        /// </summary>
+        public const int LGCommonTextContext35420 = 1122223599;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85013-Context-356-2-0
+        /// 血性狂暴
+        /// </summary>
+        public const int LGCommonTextContext35620 = 331425135;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85014-Context-357-2-0
+        /// 挫志怒吼
+        /// </summary>
+        public const int LGCommonTextContext35720 = 2079435509;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85015-Context-358-2-0
+        /// 强化盾墙
+        /// </summary>
+        public const int LGCommonTextContext35820 = 1128422647;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85016-Context-359-2-0
+        /// 雷霆一击
+        /// </summary>
+        public const int LGCommonTextContext35920 = 1281193881;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85018-Context-361-2-0
+        /// 震荡猛击
+        /// </summary>
+        public const int LGCommonTextContext36120 = 979662336;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85019-Context-362-2-0
+        /// 顺劈斩
+        /// </summary>
+        public const int LGCommonTextContext36220 = 1894678018;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85020-Context-363-2-0
+        /// 盾牌猛击
+        /// </summary>
+        public const int LGCommonTextContext36320 = 1209602193;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85000-Context-364-2-0
+        /// 战士 · 防护
+        /// </summary>
+        public const int LGCommonTextContext36420 = 2109964250;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85021-Context-365-2-0
+        /// 已用 {0} / {1}    剩余 {2}
+        /// </summary>
+        public const int LGCommonTextContext36520 = 1561233952;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85022-Context-366-2-0
+        /// 推荐加点
+        /// </summary>
+        public const int LGCommonTextContext36620 = 478586336;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85023-Context-367-2-0
+        /// 退回
+        /// </summary>
+        public const int LGCommonTextContext36720 = 781718524;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85024-Context-368-2-0
+        /// 手
+        /// </summary>
+        public const int LGCommonTextContext36820 = 1138431388;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85025-Context-369-2-0
+        /// 建议学习 · {0}
+        /// </summary>
+        public const int LGCommonTextContext36920 = 647904104;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85026-Context-370-2-0
+        /// 本级天赋已分配
+        /// </summary>
+        public const int LGCommonTextContext37020 = 76067163;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85027-Context-371-2-0
+        /// 推荐 · 守村群拉
+        /// </summary>
+        public const int LGCommonTextContext37120 = 437848339;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-85028-Context-372-2-0
+        /// 升至 {0} 级 · 点击学习「{1}」
+        /// </summary>
+        public const int LGCommonTextContext37220 = 1953465191;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86000-Context-373-2-0
+        /// 盗贼 · 战斗
+        /// </summary>
+        public const int LGCommonTextContext37320 = 99163273;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86001-Context-374-2-0
+        /// 邪恶攻击
+        /// </summary>
+        public const int LGCommonTextContext37420 = 22522791;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86002-Context-375-2-0
+        /// 精确
+        /// </summary>
+        public const int LGCommonTextContext37520 = 1964692565;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86003-Context-376-2-0
+        /// 双持专精
+        /// </summary>
+        public const int LGCommonTextContext37620 = 495336119;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86004-Context-377-2-0
+        /// 脚踢
+        /// </summary>
+        public const int LGCommonTextContext37720 = 919233977;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86005-Context-378-2-0
+        /// 剔骨
+        /// </summary>
+        public const int LGCommonTextContext37820 = 913954671;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86006-Context-379-2-0
+        /// 切割
+        /// </summary>
+        public const int LGCommonTextContext37920 = 1738976013;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86007-Context-380-2-0
+        /// 强化邪恶攻击
+        /// </summary>
+        public const int LGCommonTextContext38020 = 1066395406;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86008-Context-381-2-0
+        /// 强化脚踢
+        /// </summary>
+        public const int LGCommonTextContext38120 = 1429365608;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86009-Context-382-2-0
+        /// 恶意
+        /// </summary>
+        public const int LGCommonTextContext38220 = 335372718;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86010-Context-383-2-0
+        /// 强化剔骨
+        /// </summary>
+        public const int LGCommonTextContext38320 = 1458240059;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86011-Context-384-2-0
+        /// 强化切割
+        /// </summary>
+        public const int LGCommonTextContext38420 = 1002731117;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86012-Context-385-2-0
+        /// 疾跑
+        /// </summary>
+        public const int LGCommonTextContext38520 = 920493563;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86013-Context-386-2-0
+        /// 致命偷袭
+        /// </summary>
+        public const int LGCommonTextContext38620 = 1553134705;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86015-Context-388-2-0
+        /// 无情
+        /// </summary>
+        public const int LGCommonTextContext38820 = 952014677;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86017-Context-390-2-0
+        /// 封印命运
+        /// </summary>
+        public const int LGCommonTextContext39020 = 529036446;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86018-Context-391-2-0
+        /// 无情打击
+        /// </summary>
+        public const int LGCommonTextContext39120 = 707141272;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86019-Context-392-2-0
+        /// 迅捷反应
+        /// </summary>
+        public const int LGCommonTextContext39220 = 968800858;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-86020-Context-393-2-0
+        /// 冲动
+        /// </summary>
+        public const int LGCommonTextContext39320 = 34959449;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87000-Context-394-2-0
+        /// 牧师 · 神圣
+        /// </summary>
+        public const int LGCommonTextContext39420 = 1627868023;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87001-Context-395-2-0
+        /// 快速治疗
+        /// </summary>
+        public const int LGCommonTextContext39520 = 1388206051;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87002-Context-396-2-0
+        /// 恢复
+        /// </summary>
+        public const int LGCommonTextContext39620 = 2079505335;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87003-Context-397-2-0
+        /// 神圣专精
+        /// </summary>
+        public const int LGCommonTextContext39720 = 1458404795;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87004-Context-398-2-0
+        /// 真言术盾
+        /// </summary>
+        public const int LGCommonTextContext39820 = 1597813647;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87005-Context-399-2-0
+        /// 治疗链
+        /// </summary>
+        public const int LGCommonTextContext39920 = 1610586451;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87006-Context-400-2-0
+        /// 冥想
+        /// </summary>
+        public const int LGCommonTextContext40020 = 466927421;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87007-Context-401-2-0
+        /// 强化快疗
+        /// </summary>
+        public const int LGCommonTextContext40120 = 1263170645;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87008-Context-402-2-0
+        /// 强化护盾
+        /// </summary>
+        public const int LGCommonTextContext40220 = 1073316461;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87009-Context-403-2-0
+        /// 绝望祷言
+        /// </summary>
+        public const int LGCommonTextContext40320 = 61371437;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87011-Context-405-2-0
+        /// 精神指引
+        /// </summary>
+        public const int LGCommonTextContext40520 = 1136892926;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87012-Context-406-2-0
+        /// 驱散魔法
+        /// </summary>
+        public const int LGCommonTextContext40620 = 1615392010;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87014-Context-408-2-0
+        /// 治疗祷言
+        /// </summary>
+        public const int LGCommonTextContext40820 = 1136398550;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87015-Context-409-2-0
+        /// 心灵专注
+        /// </summary>
+        public const int LGCommonTextContext40920 = 2074610382;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87017-Context-411-2-0
+        /// 危急救护
+        /// </summary>
+        public const int LGCommonTextContext41120 = 1631712405;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87018-Context-412-2-0
+        /// 神圣节制
+        /// </summary>
+        public const int LGCommonTextContext41220 = 1180033773;
+        /// <summary>
+        /// LG-CommonTextConfig-CommonText-87019-Context-413-2-0
+        /// 苦修
+        /// </summary>
+        public const int LGCommonTextContext41320 = 312400649;
+        /// <summary>
         /// LG-FacilityConfig-Facility-1-Name-3-2-0
         /// 旅店
         /// </summary>
@@ -1821,6 +2131,21 @@ namespace Config
         /// 银行
         /// </summary>
         public const int LGFacilityName1420 = 279068414;
+        /// <summary>
+        /// LG-FacilityConfig-Facility-13-Name-15-2-0
+        /// 收银台
+        /// </summary>
+        public const int LGFacilityName1520 = 205401326;
+        /// <summary>
+        /// LG-FacilityConfig-Facility-13-NpcName-15-18-0
+        /// 收银员
+        /// </summary>
+        public const int LGFacilityNpcName15180 = 317451480;
+        /// <summary>
+        /// LG-FacilityConfig-Facility-14-Name-16-2-0
+        /// 生命之泉
+        /// </summary>
+        public const int LGFacilityName1620 = 1177181234;
         /// <summary>
         /// LG-LegacyLanguageConfig-LegacyLanguage-10000-CN-3-3-0
         /// 你的游戏版本有更新, 更新包大小为 %s/MB 当前处于 %s, 点击确定进行更新
@@ -2222,16 +2547,6 @@ namespace Config
         /// </summary>
         public const int LGLegacyLanguageEN12520 = 1644575325;
         /// <summary>
-        /// LG-LegacyLanguageConfig-LegacyLanguage-30003-EN-126-2-0
-        /// 嘲讽
-        /// </summary>
-        public const int LGLegacyLanguageEN12620 = 838934017;
-        /// <summary>
-        /// LG-LegacyLanguageConfig-LegacyLanguage-30004-EN-127-2-0
-        /// 坚韧
-        /// </summary>
-        public const int LGLegacyLanguageEN12720 = 1995184077;
-        /// <summary>
         /// LG-LegacyLanguageConfig-LegacyLanguage-30005-EN-128-2-0
         /// 愤怒
         /// </summary>
@@ -2282,11 +2597,6 @@ namespace Config
         /// </summary>
         public const int LGLegacyLanguageEN13720 = 608978491;
         /// <summary>
-        /// LG-LegacyLanguageConfig-LegacyLanguage-30015-EN-138-2-0
-        /// 复仇
-        /// </summary>
-        public const int LGLegacyLanguageEN13820 = 80782891;
-        /// <summary>
         /// LG-LegacyLanguageConfig-LegacyLanguage-30016-EN-139-2-0
         /// 死地而生
         /// </summary>
@@ -2336,11 +2646,6 @@ namespace Config
         /// 反击
         /// </summary>
         public const int LGLegacyLanguageEN14620 = 1356664205;
-        /// <summary>
-        /// LG-LegacyLanguageConfig-LegacyLanguage-40007-EN-147-2-0
-        /// 冲锋
-        /// </summary>
-        public const int LGLegacyLanguageEN14720 = 1992374683;
         /// <summary>
         /// LG-LegacyLanguageConfig-LegacyLanguage-40008-EN-148-2-0
         /// 强力的攻击，使近战攻击所造成的伤害提高2点
@@ -3053,7 +3358,7 @@ namespace Config
         public const int LGLegacyLanguageCN30830 = 185227736;
         /// <summary>
         /// LG-LegacyLanguageConfig-LegacyLanguage-49002-CN-309-3-0
-        /// 手持法杖向地面区域引导冰雨3秒，移动打断施法，扑灭范围内的灾害火焰。
+        /// 手持法杖向地面区域引导冰雨3秒，移动打断施法。
         /// </summary>
         public const int LGLegacyLanguageCN30930 = 2111422588;
         /// <summary>
@@ -3116,6 +3421,21 @@ namespace Config
         /// 援护
         /// </summary>
         public const int LGLegacyLanguageCN32130 = 1966327043;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-49004-CN-322-3-0
+        /// 急救绷带
+        /// </summary>
+        public const int LGLegacyLanguageCN32230 = 413187201;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-49005-CN-323-3-0
+        /// 持续包扎伤口3秒，移动会中断包扎。
+        /// </summary>
+        public const int LGLegacyLanguageCN32330 = 119997263;
+        /// <summary>
+        /// LG-LegacyLanguageConfig-LegacyLanguage-49006-CN-324-3-0
+        /// 松树种子
+        /// </summary>
+        public const int LGLegacyLanguageCN32430 = 443613401;
         /// <summary>
         /// LG-LoginServerConfig-LoginServer-1-Name-3-2-0
         /// 1 区 · 本地演示
@@ -6417,6 +6737,536 @@ namespace Config
         /// </summary>
         public const int LGTalentAttrPrompt68160 = 54006881;
         /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2500101-Prompt-682-6-0
+        /// 队友被追击时优先保护治疗者。追平最高仇恨并强制目标攻击自己 3 秒，冷却 10 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt68260 = 887769186;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2500201-Prompt-683-6-0
+        /// 首级学会盾牌格挡，持盾消耗 10 怒强化下一次格挡。每级常驻格挡率增加 2 个百分点。
+        /// </summary>
+        public const int LGTalentAttrPrompt68360 = 1686315214;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2500301-Prompt-688-6-0
+        /// 仅接战时沿路径冲向敌人，眩晕 2 秒，获得 15 怒。
+        /// </summary>
+        public const int LGTalentAttrPrompt68860 = 841057142;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2500401-Prompt-689-6-0
+        /// 每级提高 2% 装备护甲，适合承受连续物理攻击。
+        /// </summary>
+        public const int LGTalentAttrPrompt68960 = 197331066;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2500501-Prompt-694-6-0
+        /// 首级消耗 15 怒削弱护甲，最多叠 5 层。每升一级少耗 1 怒，满级消耗 11 怒。
+        /// </summary>
+        public const int LGTalentAttrPrompt69460 = 650645521;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2500601-Prompt-699-6-0
+        /// 英勇攻击命中时，额外攻击 3 米内最近的 2 个敌人，造成 40% 伤害，副目标仇恨提高 50%。
+        /// </summary>
+        public const int LGTalentAttrPrompt69960 = 490325045;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2500602-Prompt-700-6-0
+        /// 英勇攻击命中时，额外攻击 3 米内最近的 2 个敌人，造成 50% 伤害，副目标仇恨提高 50%。
+        /// </summary>
+        public const int LGTalentAttrPrompt70060 = 1268613667;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2500603-Prompt-701-6-0
+        /// 英勇攻击命中时，额外攻击 3 米内最近的 2 个敌人，造成 60% 伤害，副目标仇恨提高 50%。
+        /// </summary>
+        public const int LGTalentAttrPrompt70160 = 1125665173;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2500604-Prompt-702-6-0
+        /// 英勇攻击命中时，额外攻击 3 米内最近的 2 个敌人，造成 70% 伤害，副目标仇恨提高 50%。
+        /// </summary>
+        public const int LGTalentAttrPrompt70260 = 1968409427;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2500605-Prompt-703-6-0
+        /// 英勇攻击命中时，额外攻击 3 米内最近的 2 个敌人，造成 80% 伤害，副目标仇恨提高 50%。
+        /// </summary>
+        public const int LGTalentAttrPrompt70360 = 1975205441;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2500701-Prompt-704-6-0
+        /// 群体嘲讽。强制 6 米内可嘲讽敌人攻击自己 6 秒，不复制仇恨。无需怒气，冷却 60 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt70460 = 1897837449;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2500801-Prompt-705-6-0
+        /// 每级提高 3% 常规仇恨，满级提高 15%。不增加强制攻击时间。
+        /// </summary>
+        public const int LGTalentAttrPrompt70560 = 355384565;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2500901-Prompt-710-6-0
+        /// 格挡、招架或闪避后消耗 5 怒反击，优先接住漏怪。每次升级额外仇恨提高 10%。
+        /// </summary>
+        public const int LGTalentAttrPrompt71060 = 382305466;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2501001-Prompt-715-6-0
+        /// 血量低于 30% 时临时获得最大生命的 30%，持续 10 秒，冷却 90 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt71560 = 1757602051;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2501101-Prompt-716-6-0
+        /// 每级使单体嘲讽冷却缩短 1 秒。只要求学会嘲讽，不要求挑战怒吼。
+        /// </summary>
+        public const int LGTalentAttrPrompt71660 = 868378139;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2501201-Prompt-721-6-0
+        /// 持盾减伤 60%，持续 6 秒，无需怒气，冷却 90 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt72160 = 368438794;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2501301-Prompt-722-6-0
+        /// 入战缺怒且生命高于 60% 时，消耗 3% 最大生命获得 10 怒。升级每次多获 2 怒，冷却 60 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt72260 = 564457322;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2501401-Prompt-727-6-0
+        /// 附近至少 2 名敌人时，消耗 10 怒降低敌人 10% 攻击力并建立群体仇恨。每次升级提高 15% 初始仇恨。
+        /// </summary>
+        public const int LGTalentAttrPrompt72760 = 23148670;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2501501-Prompt-732-6-0
+        /// 每级使盾墙冷却缩短 6 秒，满级冷却 60 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt73260 = 1165285161;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2501601-Prompt-737-6-0
+        /// 消耗 20 怒震击最多 4 名敌人，降低攻速 10%。每次升级减少 2 怒消耗。
+        /// </summary>
+        public const int LGTalentAttrPrompt73760 = 332026273;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2501701-Prompt-742-6-0
+        /// 每级提高 1 个百分点闪避率。成功闪避可触发复仇。
+        /// </summary>
+        public const int LGTalentAttrPrompt74260 = 1078106352;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2501801-Prompt-747-6-0
+        /// 优先打断敌人施法，击晕普通敌人 3 秒，冷却 30 秒。首领免疫眩晕时仍造成伤害。
+        /// </summary>
+        public const int LGTalentAttrPrompt74760 = 602212808;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2501901-Prompt-748-6-0
+        /// 怒气达到 45 时消耗 20 怒，额外攻击一个未受控的目标。每次升级增加 20% 副目标仇恨。
+        /// </summary>
+        public const int LGTalentAttrPrompt74860 = 576497548;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2502001-Prompt-753-6-0
+        /// 持盾消耗 20 怒造成攻击力 180% 加格挡率点数的伤害和高额仇恨。冷却 6 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt75360 = 1214481892;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600101-Prompt-754-6-0
+        /// 消耗 45 能量，造成 110% 武器伤害，命中获得 1 个连击点。
+        /// </summary>
+        public const int LGTalentAttrPrompt75460 = 1711302411;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600102-Prompt-755-6-0
+        /// 消耗 45 能量，造成 120% 武器伤害，命中获得 1 个连击点。
+        /// </summary>
+        public const int LGTalentAttrPrompt75560 = 798089023;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600103-Prompt-756-6-0
+        /// 消耗 45 能量，造成 130% 武器伤害，命中获得 1 个连击点。
+        /// </summary>
+        public const int LGTalentAttrPrompt75660 = 1268848215;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600104-Prompt-757-6-0
+        /// 消耗 45 能量，造成 140% 武器伤害，命中获得 1 个连击点。
+        /// </summary>
+        public const int LGTalentAttrPrompt75760 = 1064714011;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600105-Prompt-758-6-0
+        /// 消耗 45 能量，造成 150% 武器伤害，命中获得 1 个连击点。
+        /// </summary>
+        public const int LGTalentAttrPrompt75860 = 1765527131;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600201-Prompt-759-6-0
+        /// 每级提高 1% 命中率，让连击更稳定。
+        /// </summary>
+        public const int LGTalentAttrPrompt75960 = 1753028363;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600301-Prompt-764-6-0
+        /// 每级提高副手武器伤害 10%，最高提高 50%。
+        /// </summary>
+        public const int LGTalentAttrPrompt76460 = 368194690;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600401-Prompt-769-6-0
+        /// 优先打断附近的治疗和危险法术，封锁同系施法 5 秒。消耗 25 能量，冷却 10 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt76960 = 1369780154;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600501-Prompt-770-6-0
+        /// 消耗 35 能量和全部连击点，造成高额物理伤害。每个连击点提供 35% 武器伤害。
+        /// </summary>
+        public const int LGTalentAttrPrompt77060 = 871184177;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600502-Prompt-771-6-0
+        /// 消耗 35 能量和全部连击点，造成高额物理伤害。每个连击点提供 40% 武器伤害。
+        /// </summary>
+        public const int LGTalentAttrPrompt77160 = 1912254737;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600503-Prompt-772-6-0
+        /// 消耗 35 能量和全部连击点，造成高额物理伤害。每个连击点提供 45% 武器伤害。
+        /// </summary>
+        public const int LGTalentAttrPrompt77260 = 1479493573;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600504-Prompt-773-6-0
+        /// 消耗 35 能量和全部连击点，造成高额物理伤害。每个连击点提供 50% 武器伤害。
+        /// </summary>
+        public const int LGTalentAttrPrompt77360 = 171845381;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600505-Prompt-774-6-0
+        /// 消耗 35 能量和全部连击点，造成高额物理伤害。每个连击点提供 55% 武器伤害。
+        /// </summary>
+        public const int LGTalentAttrPrompt77460 = 2009952489;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600601-Prompt-775-6-0
+        /// 消耗 25 能量和全部连击点，攻速提高 10%。每个连击点延长 3 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt77560 = 394528077;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600602-Prompt-776-6-0
+        /// 消耗 25 能量和全部连击点，攻速提高 15%。每个连击点延长 3 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt77660 = 1362241175;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600603-Prompt-777-6-0
+        /// 消耗 25 能量和全部连击点，攻速提高 20%。每个连击点延长 3 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt77760 = 1289871669;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600604-Prompt-778-6-0
+        /// 消耗 25 能量和全部连击点，攻速提高 25%。每个连击点延长 3 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt77860 = 578859723;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600605-Prompt-779-6-0
+        /// 消耗 25 能量和全部连击点，攻速提高 30%。每个连击点延长 3 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt77960 = 40091885;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600701-Prompt-780-6-0
+        /// 每级减少邪恶攻击 2 点能量消耗，满级只需 35 能量。
+        /// </summary>
+        public const int LGTalentAttrPrompt78060 = 277309244;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600801-Prompt-785-6-0
+        /// 打断成功后，额外沉默目标 1 秒。免疫沉默的首领仍可被打断指定技能。
+        /// </summary>
+        public const int LGTalentAttrPrompt78560 = 1515724472;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600802-Prompt-786-6-0
+        /// 打断成功后，额外沉默目标 2 秒。免疫沉默的首领仍可被打断指定技能。
+        /// </summary>
+        public const int LGTalentAttrPrompt78660 = 550577338;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2600901-Prompt-787-6-0
+        /// 每级提高物理暴击率 1%。
+        /// </summary>
+        public const int LGTalentAttrPrompt78760 = 157361895;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2601001-Prompt-792-6-0
+        /// 每级提高剔骨伤害 5%。适合优先击杀敌方施法者。
+        /// </summary>
+        public const int LGTalentAttrPrompt79260 = 91487323;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2601101-Prompt-797-6-0
+        /// 每级延长切割持续时间 10%，减少维持攻速所需的连击点。
+        /// </summary>
+        public const int LGTalentAttrPrompt79760 = 1341174605;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2601201-Prompt-802-6-0
+        /// 发现可以赶上打断的危险施法时，移速提高 70%，持续 3 秒。冷却 30 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt80260 = 1483295641;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2601301-Prompt-803-6-0
+        /// 每级提高邪恶攻击和剔骨的暴击伤害 6%。
+        /// </summary>
+        public const int LGTalentAttrPrompt80360 = 860701447;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2601401-Prompt-808-6-0
+        /// 面对多个敌人时提高 20% 攻速，近战攻击可波及一个额外目标。持续 12 秒，冷却 60 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt80860 = 752693733;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2601501-Prompt-809-6-0
+        /// 释放终结技后，每级有 12% 几率保留 1 个连击点。
+        /// </summary>
+        public const int LGTalentAttrPrompt80960 = 700890543;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2601601-Prompt-814-6-0
+        /// 仇恨接近当前坦克时主动降低自身 30% 仇恨。消耗 20 能量，冷却 10 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt81460 = 1603658942;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2601701-Prompt-815-6-0
+        /// 邪恶攻击暴击时，每级有 20% 几率额外获得 1 个连击点。
+        /// </summary>
+        public const int LGTalentAttrPrompt81560 = 816368596;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2601801-Prompt-820-6-0
+        /// 每个连击点提供 10% 的回能几率。满级五星终结技必定回复 25 能量。
+        /// </summary>
+        public const int LGTalentAttrPrompt82060 = 1167433019;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2601802-Prompt-821-6-0
+        /// 每个连击点提供 20% 的回能几率。满级五星终结技必定回复 25 能量。
+        /// </summary>
+        public const int LGTalentAttrPrompt82160 = 1326430795;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2601901-Prompt-822-6-0
+        /// 每级减少脚踢冷却时间 1 秒。满级时，脚踢的冷却时间缩短至 7 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt82260 = 300785084;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2602001-Prompt-825-6-0
+        /// 能量恢复速度提高 100%，持续 15 秒。遭遇精英、首领或密集敌群时自动开启，冷却 90 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt82560 = 931374221;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700101-Prompt-826-6-0
+        /// 队友生命低于 65% 时，优先治疗生命比例最低者。恢复 110% 法强的生命。
+        /// </summary>
+        public const int LGTalentAttrPrompt82660 = 2001582824;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700102-Prompt-827-6-0
+        /// 队友生命低于 65% 时，优先治疗生命比例最低者。恢复 120% 法强的生命。
+        /// </summary>
+        public const int LGTalentAttrPrompt82760 = 1358650668;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700103-Prompt-828-6-0
+        /// 队友生命低于 65% 时，优先治疗生命比例最低者。恢复 130% 法强的生命。
+        /// </summary>
+        public const int LGTalentAttrPrompt82860 = 633936664;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700104-Prompt-829-6-0
+        /// 队友生命低于 65% 时，优先治疗生命比例最低者。恢复 140% 法强的生命。
+        /// </summary>
+        public const int LGTalentAttrPrompt82960 = 1586621988;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700105-Prompt-830-6-0
+        /// 队友生命低于 65% 时，优先治疗生命比例最低者。恢复 150% 法强的生命。
+        /// </summary>
+        public const int LGTalentAttrPrompt83060 = 1586062971;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700201-Prompt-831-6-0
+        /// 持续受伤的队友生命低于 85% 时施放。每 2 秒恢复 12% 法强的生命，持续 8 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt83160 = 715915983;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700202-Prompt-832-6-0
+        /// 持续受伤的队友生命低于 85% 时施放。每 2 秒恢复 15% 法强的生命，持续 8 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt83260 = 2048349085;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700203-Prompt-833-6-0
+        /// 持续受伤的队友生命低于 85% 时施放。每 2 秒恢复 18% 法强的生命，持续 8 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt83360 = 2016103147;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700204-Prompt-834-6-0
+        /// 持续受伤的队友生命低于 85% 时施放。每 2 秒恢复 21% 法强的生命，持续 8 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt83460 = 1225630357;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700205-Prompt-835-6-0
+        /// 持续受伤的队友生命低于 85% 时施放。每 2 秒恢复 24% 法强的生命，持续 8 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt83560 = 549890207;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700301-Prompt-836-6-0
+        /// 每级提高 1% 治疗暴击率。持续治疗也能暴击。
+        /// </summary>
+        public const int LGTalentAttrPrompt83660 = 1654707123;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700401-Prompt-841-6-0
+        /// 优先保护正被多个敌人攻击的队友。吸收 100% 法强的伤害，持续 6 秒，同一目标 12 秒内只能获得一次。
+        /// </summary>
+        public const int LGTalentAttrPrompt84160 = 991280790;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700501-Prompt-842-6-0
+        /// 至少两人生命低于 80% 时，从伤势最重者开始治疗，最多治疗 3 人。首跳为 100% 法强，每跳衰减 25%。
+        /// </summary>
+        public const int LGTalentAttrPrompt84260 = 80924158;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700502-Prompt-843-6-0
+        /// 至少两人生命低于 80% 时，从伤势最重者开始治疗，最多治疗 3 人。首跳为 110% 法强，每跳衰减 25%。
+        /// </summary>
+        public const int LGTalentAttrPrompt84360 = 941165206;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700503-Prompt-844-6-0
+        /// 至少两人生命低于 80% 时，从伤势最重者开始治疗，最多治疗 3 人。首跳为 120% 法强，每跳衰减 25%。
+        /// </summary>
+        public const int LGTalentAttrPrompt84460 = 33060038;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700504-Prompt-845-6-0
+        /// 至少两人生命低于 80% 时，从伤势最重者开始治疗，最多治疗 3 人。首跳为 130% 法强，每跳衰减 25%。
+        /// </summary>
+        public const int LGTalentAttrPrompt84560 = 1478093494;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700505-Prompt-846-6-0
+        /// 至少两人生命低于 80% 时，从伤势最重者开始治疗，最多治疗 3 人。首跳为 140% 法强，每跳衰减 25%。
+        /// </summary>
+        public const int LGTalentAttrPrompt84660 = 229295798;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700601-Prompt-847-6-0
+        /// 战斗中每 5 秒额外恢复最大法力值的 0.4%。
+        /// </summary>
+        public const int LGTalentAttrPrompt84760 = 1136214786;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700602-Prompt-848-6-0
+        /// 战斗中每 5 秒额外恢复最大法力值的 0.8%。
+        /// </summary>
+        public const int LGTalentAttrPrompt84860 = 324517432;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700603-Prompt-849-6-0
+        /// 战斗中每 5 秒额外恢复最大法力值的 1.2%。
+        /// </summary>
+        public const int LGTalentAttrPrompt84960 = 1116125454;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700604-Prompt-850-6-0
+        /// 战斗中每 5 秒额外恢复最大法力值的 1.6%。
+        /// </summary>
+        public const int LGTalentAttrPrompt85060 = 454142475;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700605-Prompt-851-6-0
+        /// 战斗中每 5 秒额外恢复最大法力值的 2.0%。
+        /// </summary>
+        public const int LGTalentAttrPrompt85160 = 802636573;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700701-Prompt-852-6-0
+        /// 每级缩短快速治疗的施法时间 6%，最高缩短 30%。
+        /// </summary>
+        public const int LGTalentAttrPrompt85260 = 518777901;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700801-Prompt-857-6-0
+        /// 每级提高真言术盾的吸收量 8%，最高提高 40%。
+        /// </summary>
+        public const int LGTalentAttrPrompt85760 = 480682925;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2700901-Prompt-862-6-0
+        /// 牧师自身生命低于 25% 时，立即恢复 30% 最大生命。冷却 60 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt86260 = 1107939976;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701001-Prompt-863-6-0
+        /// 每级使治疗链每次跳转的衰减减少 3 个百分点，满级每跳只衰减 10%。
+        /// </summary>
+        public const int LGTalentAttrPrompt86360 = 1379220217;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701101-Prompt-868-6-0
+        /// 将自身精神的 5% 额外计入治疗法强。
+        /// </summary>
+        public const int LGTalentAttrPrompt86860 = 1291174761;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701102-Prompt-869-6-0
+        /// 将自身精神的 10% 额外计入治疗法强。
+        /// </summary>
+        public const int LGTalentAttrPrompt86960 = 1827840661;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701103-Prompt-870-6-0
+        /// 将自身精神的 15% 额外计入治疗法强。
+        /// </summary>
+        public const int LGTalentAttrPrompt87060 = 1307028838;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701104-Prompt-871-6-0
+        /// 将自身精神的 20% 额外计入治疗法强。
+        /// </summary>
+        public const int LGTalentAttrPrompt87160 = 1479648654;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701105-Prompt-872-6-0
+        /// 将自身精神的 25% 额外计入治疗法强。
+        /// </summary>
+        public const int LGTalentAttrPrompt87260 = 489170934;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701201-Prompt-873-6-0
+        /// 移除一名队友身上的一个可驱散效果。优先解除沉默和定身，其次解除持续伤害。冷却 8 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt87360 = 1994665746;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701301-Prompt-874-6-0
+        /// 直接治疗暴击后，使受治疗者受到的物理伤害降低 2%，持续 6 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt87460 = 2103006154;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701302-Prompt-875-6-0
+        /// 直接治疗暴击后，使受治疗者受到的物理伤害降低 4%，持续 6 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt87560 = 724121726;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701303-Prompt-876-6-0
+        /// 直接治疗暴击后，使受治疗者受到的物理伤害降低 6%，持续 6 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt87660 = 488148758;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701304-Prompt-877-6-0
+        /// 直接治疗暴击后，使受治疗者受到的物理伤害降低 8%，持续 6 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt87760 = 158311914;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701305-Prompt-878-6-0
+        /// 直接治疗暴击后，使受治疗者受到的物理伤害降低 10%，持续 6 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt87860 = 967272842;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701401-Prompt-879-6-0
+        /// 至少 3 人生命低于 65% 时，治疗附近至多 6 名受伤队友，每人恢复 90% 法强的生命。冷却 15 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt87960 = 2061670158;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701501-Prompt-880-6-0
+        /// 法力低于 35% 时，下次直接治疗不耗法力且暴击率提高 25%。冷却 45 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt88060 = 1998396779;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701601-Prompt-881-6-0
+        /// 真言术盾被击破时，下次快速治疗的施法时间额外缩短 10%，持续 5 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt88160 = 1565520595;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701602-Prompt-882-6-0
+        /// 真言术盾被击破时，下次快速治疗的施法时间额外缩短 20%，持续 5 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt88260 = 1951299689;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701603-Prompt-883-6-0
+        /// 真言术盾被击破时，下次快速治疗的施法时间额外缩短 30%，持续 5 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt88360 = 501636447;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701604-Prompt-884-6-0
+        /// 真言术盾被击破时，下次快速治疗的施法时间额外缩短 40%，持续 5 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt88460 = 1025916537;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701605-Prompt-885-6-0
+        /// 真言术盾被击破时，下次快速治疗的施法时间额外缩短 50%，持续 5 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt88560 = 1150977419;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701701-Prompt-886-6-0
+        /// 目标生命低于 35% 时，每级提高 8% 直接治疗量。
+        /// </summary>
+        public const int LGTalentAttrPrompt88660 = 967051191;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701801-Prompt-891-6-0
+        /// 每级使治疗链与治疗祷言的法力消耗降低 4%。
+        /// </summary>
+        public const int LGTalentAttrPrompt89160 = 229418272;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2701901-Prompt-896-6-0
+        /// 队友生命低于 30% 时，1.5 秒内连续治疗 3 次，每次恢复 65% 法强的生命。冷却 18 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt89660 = 626368808;
+        /// <summary>
+        /// LG-TalentAttrConfig-TalentAttr-2702001-Prompt-897-6-0
+        /// 至少 3 人生命低于 45% 时立即治疗全队，恢复 120% 法强的生命，并在 6 秒内分三次共恢复 15% 最大生命。冷却 90 秒。
+        /// </summary>
+        public const int LGTalentAttrPrompt89760 = 2091065371;
+        /// <summary>
         /// LG-TaskConfig-Task-60001-Description-3-3-0
         /// 打水去交易行救火
         /// </summary>
@@ -6508,7 +7358,7 @@ namespace Config
         public const int LGTaskDescription2030 = 505057981;
         /// <summary>
         /// LG-TaskConfig-Task-62001-Description-21-3-0
-        /// 修复旅店，恢复营业
+        /// 修复旅店，重新开张
         /// </summary>
         public const int LGTaskDescription2130 = 2026846462;
         /// <summary>
@@ -6523,7 +7373,7 @@ namespace Config
         public const int LGTaskDescription2330 = 44454194;
         /// <summary>
         /// LG-TaskConfig-Task-62004-Description-24-3-0
-        /// 前往狮鹫，解锁狮鹫
+        /// 解锁狮鹫驿站，寻找牧师
         /// </summary>
         public const int LGTaskDescription2430 = 626268568;
         /// <summary>
@@ -6548,27 +7398,27 @@ namespace Config
         public const int LGTaskDescription2830 = 1221532607;
         /// <summary>
         /// LG-TaskConfig-Task-59002-Description-29-3-0
-        /// 释放冰雨扑灭商店火灾
+        /// 去水井打水，扑灭商店大火
         /// </summary>
         public const int LGTaskDescription2930 = 1735435819;
         /// <summary>
         /// LG-TaskConfig-Task-59003-Description-30-3-0
-        /// 释放冰雨扑灭旅店火灾
+        /// 提水扑灭旅店大火
         /// </summary>
         public const int LGTaskDescription3030 = 2090139936;
         /// <summary>
         /// LG-TaskConfig-Task-59004-Description-31-3-0
-        /// 加伦受伤了，冰雨扑灭医院大火
+        /// 提水扑灭医院大火
         /// </summary>
         public const int LGTaskDescription3130 = 1635522824;
         /// <summary>
         /// LG-TaskConfig-Task-59005-Description-32-3-0
-        /// 去狮鹫驿站救出加伦
+        /// 前往伐木场大门，用绷带救治加伦
         /// </summary>
         public const int LGTaskDescription3230 = 1509253564;
         /// <summary>
         /// LG-TaskConfig-Task-59006-Description-33-3-0
-        /// 在医院招募战士加伦
+        /// 邀请加伦加入队伍
         /// </summary>
         public const int LGTaskDescription3330 = 1085755500;
         /// <summary>
@@ -6583,7 +7433,7 @@ namespace Config
         public const int LGTaskDescription3530 = 1720305976;
         /// <summary>
         /// LG-TaskConfig-Task-59009-Description-36-3-0
-        /// 陪加伦前往医院治疗
+        /// 等待加伦完成治疗
         /// </summary>
         public const int LGTaskDescription3630 = 437546580;
         /// <summary>
@@ -6593,7 +7443,7 @@ namespace Config
         public const int LGTaskDescription3730 = 991187061;
         /// <summary>
         /// LG-TaskConfig-Task-59011-Description-38-3-0
-        /// 在旅店制作炸鱼
+        /// 将小鱼交给旅店老板
         /// </summary>
         public const int LGTaskDescription3830 = 686205585;
         /// <summary>
@@ -6603,7 +7453,7 @@ namespace Config
         public const int LGTaskDescription3930 = 1814318337;
         /// <summary>
         /// LG-TaskConfig-Task-59013-Description-40-3-0
-        /// 找驯兽师吹响狮鹫哨
+        /// 吹响狮鹫哨，邀请牧师
         /// </summary>
         public const int LGTaskDescription4030 = 186146708;
         /// <summary>
@@ -6618,7 +7468,7 @@ namespace Config
         public const int LGTaskDescription4230 = 855169856;
         /// <summary>
         /// LG-TaskConfig-Task-59016-Description-43-3-0
-        /// 在狮鹫处编队，前往村外消灭入侵者
+        /// 暮色森林 1：夺回商店的香料
         /// </summary>
         public const int LGTaskDescription4330 = 1268881632;
         /// <summary>
@@ -6638,7 +7488,7 @@ namespace Config
         public const int LGTaskDescription4630 = 292743357;
         /// <summary>
         /// LG-TaskConfig-Task-59019-Description-47-3-0
-        /// 前往医院招募牧师伊芙
+        /// 把宁神花交给医院旁的伊芙
         /// </summary>
         public const int LGTaskDescription4730 = 8066971;
         /// <summary>
@@ -6648,12 +7498,12 @@ namespace Config
         public const int LGTaskDescription4830 = 1234061874;
         /// <summary>
         /// LG-TaskConfig-Task-59021-Description-49-3-0
-        /// 前往伐木场拾取木板
+        /// 拾取木材，为点火备柴
         /// </summary>
         public const int LGTaskDescription4930 = 2132158800;
         /// <summary>
         /// LG-TaskConfig-Task-59022-Description-50-3-0
-        /// 点燃村庄中央的火堆
+        /// 点燃村中央的火堆
         /// </summary>
         public const int LGTaskDescription5030 = 757585493;
         /// <summary>
@@ -6668,7 +7518,7 @@ namespace Config
         public const int LGTaskDescription5230 = 1251215189;
         /// <summary>
         /// LG-TaskConfig-Task-59025-Description-53-3-0
-        /// 傍晚 18:00 准备过夜
+        /// 巡视村庄，16点开始备柴
         /// </summary>
         public const int LGTaskDescription5330 = 2092445291;
         /// <summary>
@@ -6678,7 +7528,7 @@ namespace Config
         public const int LGTaskDescription5430 = 2113751109;
         /// <summary>
         /// LG-TaskConfig-Task-59027-Description-55-3-0
-        /// 送加伦到医院门口
+        /// 等加伦走进医院
         /// </summary>
         public const int LGTaskDescription5530 = 477218791;
         /// <summary>
@@ -6688,17 +7538,17 @@ namespace Config
         public const int LGTaskDescription5630 = 1090746533;
         /// <summary>
         /// LG-TaskConfig-Task-59029-Description-57-3-0
-        /// 在水井边采集宁神花
+        /// 在商店购买宁神花
         /// </summary>
         public const int LGTaskDescription5730 = 1052724835;
         /// <summary>
         /// LG-TaskConfig-Task-59030-Description-58-3-0
-        /// 将宁神花交给医师
+        /// 把宁神花交给医师制药
         /// </summary>
         public const int LGTaskDescription5830 = 1834361992;
         /// <summary>
         /// LG-TaskConfig-Task-59031-Description-59-3-0
-        /// 拾取木材，准备修复医院
+        /// 拾取大门旁的木材
         /// </summary>
         public const int LGTaskDescription5930 = 1113372598;
         /// <summary>
@@ -6706,6 +7556,481 @@ namespace Config
         /// 修复银行，恢复营业
         /// </summary>
         public const int LGTaskDescription6030 = 2136113997;
+        /// <summary>
+        /// LG-TaskConfig-Task-59032-Description-61-3-0
+        /// 听加伦说说夜里的危险
+        /// </summary>
+        public const int LGTaskDescription6130 = 936463838;
+        /// <summary>
+        /// LG-TaskConfig-Task-62010-Description-62-3-0
+        /// 修复伐木场，准备招工
+        /// </summary>
+        public const int LGTaskDescription6230 = 823110661;
+        /// <summary>
+        /// LG-TaskConfig-Task-59033-Description-63-3-0
+        /// 在大门旁拾取一份木材
+        /// </summary>
+        public const int LGTaskDescription6330 = 1313995425;
+        /// <summary>
+        /// LG-TaskConfig-Task-62011-Description-64-3-0
+        /// 前往墓地，唤醒灵魂医者
+        /// </summary>
+        public const int LGTaskDescription6430 = 1931316930;
+        /// <summary>
+        /// LG-TaskConfig-Task-62012-Description-65-3-0
+        /// 前往邮箱，接收木材订单
+        /// </summary>
+        public const int LGTaskDescription6530 = 860307690;
+        /// <summary>
+        /// LG-TaskConfig-Task-62013-Description-66-3-0
+        /// 等待顾客取货付款
+        /// </summary>
+        public const int LGTaskDescription6630 = 1341023546;
+        /// <summary>
+        /// LG-TaskConfig-Task-62014-Description-67-3-0
+        /// 前往村口，建造收银台
+        /// </summary>
+        public const int LGTaskDescription6730 = 247334954;
+        /// <summary>
+        /// LG-TaskConfig-Task-62015-Description-68-3-0
+        /// 在村口招募收银员
+        /// </summary>
+        public const int LGTaskDescription6830 = 1082982730;
+        /// <summary>
+        /// LG-TaskConfig-Task-62016-Description-69-3-0
+        /// 将木材送到伐木场堆场
+        /// </summary>
+        public const int LGTaskDescription6930 = 712347250;
+        /// <summary>
+        /// LG-TaskConfig-Task-62017-Description-70-3-0
+        /// 听听村长的打算
+        /// </summary>
+        public const int LGTaskDescription7030 = 1419424349;
+        /// <summary>
+        /// LG-TaskConfig-Task-62018-Description-71-3-0
+        /// 听加伦说明伤情
+        /// </summary>
+        public const int LGTaskDescription7130 = 2000446921;
+        /// <summary>
+        /// LG-TaskConfig-Task-62019-Description-72-3-0
+        /// 保护旅店，击退劫匪
+        /// </summary>
+        public const int LGTaskDescription7230 = 617923541;
+        /// <summary>
+        /// LG-TaskConfig-Task-62020-Description-73-3-0
+        /// 告诉加伦，医院已经修好了
+        /// </summary>
+        public const int LGTaskDescription7330 = 200837446;
+        /// <summary>
+        /// LG-TaskConfig-Task-62021-Description-74-3-0
+        /// 审批加伦的牧师招募申请
+        /// </summary>
+        public const int LGTaskDescription7430 = 1018017950;
+        /// <summary>
+        /// LG-TaskConfig-Task-62022-Description-75-3-0
+        /// 等候牧师骑狮鹫抵达身边
+        /// </summary>
+        public const int LGTaskDescription7530 = 1519390510;
+        /// <summary>
+        /// LG-TaskConfig-Task-62023-Description-76-3-0
+        /// 去旅店后方的荒田边为伊芙采集宁神花
+        /// </summary>
+        public const int LGTaskDescription7630 = 2042093054;
+        /// <summary>
+        /// LG-TaskConfig-Task-63001-Description-77-3-0
+        /// 夜间守护，重新点燃火堆
+        /// </summary>
+        public const int LGTaskDescription7730 = 836678870;
+        /// <summary>
+        /// LG-TaskConfig-Task-64002-Description-78-3-0
+        /// 护送第一批旅客，击退旅店外的劫匪
+        /// </summary>
+        public const int LGTaskDescription7830 = 881680017;
+        /// <summary>
+        /// LG-TaskConfig-Task-64003-Description-79-3-0
+        /// 接收旅店老板的来信：旅人的行囊
+        /// </summary>
+        public const int LGTaskDescription7930 = 1516455547;
+        /// <summary>
+        /// LG-TaskConfig-Task-64004-Description-80-3-0
+        /// 护卫商队，击退村口的伏兵
+        /// </summary>
+        public const int LGTaskDescription8030 = 1604536880;
+        /// <summary>
+        /// LG-TaskConfig-Task-64005-Description-81-3-0
+        /// 接收商人的来信：失踪的香料车
+        /// </summary>
+        public const int LGTaskDescription8130 = 1210907550;
+        /// <summary>
+        /// LG-TaskConfig-Task-64006-Description-82-3-0
+        /// 接收铁匠的来信：熄火的锻炉
+        /// </summary>
+        public const int LGTaskDescription8230 = 267311592;
+        /// <summary>
+        /// LG-TaskConfig-Task-64007-Description-83-3-0
+        /// 暮色森林 2：找回锻炉精铁
+        /// </summary>
+        public const int LGTaskDescription8330 = 237462066;
+        /// <summary>
+        /// LG-TaskConfig-Task-64008-Description-84-3-0
+        /// 接收铁匠的来信：矿道遇袭
+        /// </summary>
+        public const int LGTaskDescription8430 = 1336014696;
+        /// <summary>
+        /// LG-TaskConfig-Task-64009-Description-85-3-0
+        /// 暮色森林 3：清剿矿道，带回精铁
+        /// </summary>
+        public const int LGTaskDescription8530 = 1576938342;
+        /// <summary>
+        /// LG-TaskConfig-Task-64010-Description-86-3-0
+        /// 接收裁缝的来信：第一件冬衣
+        /// </summary>
+        public const int LGTaskDescription8630 = 610781037;
+        /// <summary>
+        /// LG-TaskConfig-Task-64011-Description-87-3-0
+        /// 暮色森林 4：采回斗篷霜丝
+        /// </summary>
+        public const int LGTaskDescription8730 = 2117175179;
+        /// <summary>
+        /// LG-TaskConfig-Task-64012-Description-88-3-0
+        /// 接收珠宝商的来信：星砂护符
+        /// </summary>
+        public const int LGTaskDescription8830 = 68533205;
+        /// <summary>
+        /// LG-TaskConfig-Task-64013-Description-89-3-0
+        /// 暮色森林 5：突破精英营地，夺回星砂
+        /// </summary>
+        public const int LGTaskDescription8930 = 503127015;
+        /// <summary>
+        /// LG-TaskConfig-Task-64014-Description-90-3-0
+        /// 接收商人的来信：冬季商路
+        /// </summary>
+        public const int LGTaskDescription9030 = 226218878;
+        /// <summary>
+        /// LG-TaskConfig-Task-64015-Description-91-3-0
+        /// 暮色森林 6：重开商路，带回香料
+        /// </summary>
+        public const int LGTaskDescription9130 = 2020422876;
+        /// <summary>
+        /// LG-TaskConfig-Task-64016-Description-92-3-0
+        /// 接收裁缝的来信：雪地远行
+        /// </summary>
+        public const int LGTaskDescription9230 = 1677377278;
+        /// <summary>
+        /// LG-TaskConfig-Task-64017-Description-93-3-0
+        /// 暮色森林 7：护送霜丝车队
+        /// </summary>
+        public const int LGTaskDescription9330 = 2122520496;
+        /// <summary>
+        /// LG-TaskConfig-Task-64018-Description-94-3-0
+        /// 接收铁匠的来信：城门加固
+        /// </summary>
+        public const int LGTaskDescription9430 = 673983654;
+        /// <summary>
+        /// LG-TaskConfig-Task-64019-Description-95-3-0
+        /// 暮色森林 8：抢运加固城门的精铁
+        /// </summary>
+        public const int LGTaskDescription9530 = 1312864412;
+        /// <summary>
+        /// LG-TaskConfig-Task-64020-Description-96-3-0
+        /// 接收珠宝商的来信：雪夜引路灯
+        /// </summary>
+        public const int LGTaskDescription9630 = 482330805;
+        /// <summary>
+        /// LG-TaskConfig-Task-64021-Description-97-3-0
+        /// 暮色森林 9：点亮雪夜，收集星砂
+        /// </summary>
+        public const int LGTaskDescription9730 = 178919923;
+        /// <summary>
+        /// LG-TaskConfig-Task-64022-Description-98-3-0
+        /// 接收商人的来信：雪原尽头
+        /// </summary>
+        public const int LGTaskDescription9830 = 551031669;
+        /// <summary>
+        /// LG-TaskConfig-Task-64023-Description-99-3-0
+        /// 暮色森林 10：击败章节首领，夺回香料
+        /// </summary>
+        public const int LGTaskDescription9930 = 1186688023;
+        /// <summary>
+        /// LG-TaskConfig-Task-64024-Description-100-3-0
+        /// 秋末前哨，拦截首领的侦察队
+        /// </summary>
+        public const int LGTaskDescription10030 = 1930653315;
+        /// <summary>
+        /// LG-TaskConfig-Task-64025-Description-101-3-0
+        /// 保护银行，击退抢劫金库的强盗
+        /// </summary>
+        public const int LGTaskDescription10130 = 788991643;
+        /// <summary>
+        /// LG-TaskConfig-Task-64026-Description-102-3-0
+        /// 雪夜守望，保卫旅店里的旅客
+        /// </summary>
+        public const int LGTaskDescription10230 = 463199795;
+        /// <summary>
+        /// LG-TaskConfig-Task-64027-Description-103-3-0
+        /// 保护矿道，击退劫掠者
+        /// </summary>
+        public const int LGTaskDescription10330 = 1259256387;
+        /// <summary>
+        /// LG-TaskConfig-Task-64028-Description-104-3-0
+        /// 保卫运送星砂的商旅
+        /// </summary>
+        public const int LGTaskDescription10430 = 1853273411;
+        /// <summary>
+        /// LG-TaskConfig-Task-64029-Description-105-3-0
+        /// 守住冬季补给线
+        /// </summary>
+        public const int LGTaskDescription10530 = 1105001307;
+        /// <summary>
+        /// LG-TaskConfig-Task-65003-Description-106-3-0
+        /// 秋末·赤焰巨龙来袭！守住生命之泉
+        /// </summary>
+        public const int LGTaskDescription10630 = 1076182555;
+        /// <summary>
+        /// LG-TaskConfig-Task-65004-Description-107-3-0
+        /// 冬末·寒霜领主来袭！守住生命之泉
+        /// </summary>
+        public const int LGTaskDescription10730 = 890570621;
+        /// <summary>
+        /// LG-TaskConfig-Task-65001-Description-108-3-0
+        /// 春末·荒林暴君来袭！守住生命之泉
+        /// </summary>
+        public const int LGTaskDescription10830 = 663285775;
+        /// <summary>
+        /// LG-TaskConfig-Task-65002-Description-109-3-0
+        /// 夏末·烈日统领来袭！守住生命之泉
+        /// </summary>
+        public const int LGTaskDescription10930 = 1259777557;
+        /// <summary>
+        /// LG-TaskConfig-Task-65010-Description-110-3-0
+        /// 巡防村口，清除游荡的劫匪
+        /// </summary>
+        public const int LGTaskDescription11030 = 1798694260;
+        /// <summary>
+        /// LG-TaskConfig-Task-65011-Description-111-3-0
+        /// 巡防伐木区，击退袭扰者
+        /// </summary>
+        public const int LGTaskDescription11130 = 1740720360;
+        /// <summary>
+        /// LG-TaskConfig-Task-65100-Description-112-3-0
+        /// 接收商人的来信：香料告急
+        /// </summary>
+        public const int LGTaskDescription11230 = 1927362824;
+        /// <summary>
+        /// LG-TaskConfig-Task-65101-Description-113-3-0
+        /// 补货：前往第 1 关取回香料
+        /// </summary>
+        public const int LGTaskDescription11330 = 1545598804;
+        /// <summary>
+        /// LG-TaskConfig-Task-65102-Description-114-3-0
+        /// 接收铁匠的来信：精铁告急
+        /// </summary>
+        public const int LGTaskDescription11430 = 122960432;
+        /// <summary>
+        /// LG-TaskConfig-Task-65103-Description-115-3-0
+        /// 补货：前往第 2 关取回精铁
+        /// </summary>
+        public const int LGTaskDescription11530 = 574165532;
+        /// <summary>
+        /// LG-TaskConfig-Task-65104-Description-116-3-0
+        /// 接收裁缝的来信：霜丝告急
+        /// </summary>
+        public const int LGTaskDescription11630 = 1158244168;
+        /// <summary>
+        /// LG-TaskConfig-Task-65105-Description-117-3-0
+        /// 补货：前往第 4 关取回霜丝
+        /// </summary>
+        public const int LGTaskDescription11730 = 359539404;
+        /// <summary>
+        /// LG-TaskConfig-Task-65106-Description-118-3-0
+        /// 接收珠宝商的来信：星砂告急
+        /// </summary>
+        public const int LGTaskDescription11830 = 507271584;
+        /// <summary>
+        /// LG-TaskConfig-Task-65107-Description-119-3-0
+        /// 补货：前往第 5 关取回星砂
+        /// </summary>
+        public const int LGTaskDescription11930 = 1398307316;
+        /// <summary>
+        /// LG-TaskConfig-Task-65200-Description-120-3-0
+        /// 小镇营业：接待两批顾客
+        /// </summary>
+        public const int LGTaskDescription12030 = 158264684;
+        /// <summary>
+        /// LG-TaskConfig-Task-62024-Description-121-3-0
+        /// 重建生命之泉
+        /// </summary>
+        public const int LGTaskDescription12130 = 1651872208;
+        /// <summary>
+        /// LG-TaskConfig-Task-62025-Description-122-3-0
+        /// 收取加伦的备粮信
+        /// </summary>
+        public const int LGTaskDescription12230 = 552154194;
+        /// <summary>
+        /// LG-TaskConfig-Task-62026-Description-123-3-0
+        /// 修复一块田，播种小麦
+        /// </summary>
+        public const int LGTaskDescription12330 = 1667982872;
+        /// <summary>
+        /// LG-TaskConfig-Task-62027-Description-124-3-0
+        /// 听听复活后的加伦怎么说
+        /// </summary>
+        public const int LGTaskDescription12430 = 585828526;
+        /// <summary>
+        /// LG-TaskConfig-Task-59034-Description-125-3-0
+        /// 与加伦击退医院旁的劫匪
+        /// </summary>
+        public const int LGTaskDescription12530 = 1568999;
+        /// <summary>
+        /// LG-TaskConfig-Task-59035-Description-126-3-0
+        /// 听医师说明药方
+        /// </summary>
+        public const int LGTaskDescription12630 = 836703785;
+        /// <summary>
+        /// LG-TaskConfig-Task-59036-Description-127-3-0
+        /// 迎战劫匪，保护火堆
+        /// </summary>
+        public const int LGTaskDescription12730 = 717072175;
+        /// <summary>
+        /// LG-TaskConfig-Task-59037-Description-128-3-0
+        /// 加伦倒下了，消灭余敌
+        /// </summary>
+        public const int LGTaskDescription12830 = 763859061;
+        /// <summary>
+        /// LG-TaskConfig-Task-59038-Description-129-3-0
+        /// 前往灵魂医者处复活加伦
+        /// </summary>
+        public const int LGTaskDescription12930 = 296647503;
+        /// <summary>
+        /// LG-TaskConfig-Task-59039-Description-130-3-0
+        /// 收取医师的药材采购信
+        /// </summary>
+        public const int LGTaskDescription13030 = 1550846554;
+        /// <summary>
+        /// LG-TaskConfig-Task-59040-Description-131-3-0
+        /// 去商店采购宁神花
+        /// </summary>
+        public const int LGTaskDescription13130 = 223510781;
+        /// <summary>
+        /// LG-TaskConfig-Task-59041-Description-132-3-0
+        /// 把宁神花送给医师配药
+        /// </summary>
+        public const int LGTaskDescription13230 = 1263917927;
+        /// <summary>
+        /// LG-TaskConfig-Task-59042-Description-133-3-0
+        /// 跟随伤员去医院购买药水
+        /// </summary>
+        public const int LGTaskDescription13330 = 1199690969;
+        /// <summary>
+        /// LG-TaskConfig-Task-59043-Description-134-3-0
+        /// 举盾迎战，守卫水井 1/4
+        /// </summary>
+        public const int LGTaskDescription13430 = 1501364207;
+        /// <summary>
+        /// LG-TaskConfig-Task-59044-Description-135-3-0
+        /// 守住火堆 2/4 · 掩护牧师
+        /// </summary>
+        public const int LGTaskDescription13530 = 321831621;
+        /// <summary>
+        /// LG-TaskConfig-Task-59045-Description-136-3-0
+        /// 守卫水井 3/4 · 击退骑兵
+        /// </summary>
+        public const int LGTaskDescription13630 = 2059492415;
+        /// <summary>
+        /// LG-TaskConfig-Task-59046-Description-137-3-0
+        /// 守住火堆 4/4 · 击败飞龙
+        /// </summary>
+        public const int LGTaskDescription13730 = 1518073497;
+        /// <summary>
+        /// LG-TaskConfig-Task-65110-Description-138-3-0
+        /// 收取旅店老板的食物采购信
+        /// </summary>
+        public const int LGTaskDescription13830 = 894126065;
+        /// <summary>
+        /// LG-TaskConfig-Task-65111-Description-139-3-0
+        /// 去商店采购小鱼
+        /// </summary>
+        public const int LGTaskDescription13930 = 1185068049;
+        /// <summary>
+        /// LG-TaskConfig-Task-65112-Description-140-3-0
+        /// 把采购的小鱼交给旅店老板
+        /// </summary>
+        public const int LGTaskDescription14030 = 2144041636;
+        /// <summary>
+        /// LG-TaskConfig-Task-59047-Description-141-3-0
+        /// 听听旅店老板的请求
+        /// </summary>
+        public const int LGTaskDescription14130 = 1235465943;
+        /// <summary>
+        /// LG-TaskConfig-Task-59048-Description-142-3-0
+        /// 加伦到旅店购买炸鱼
+        /// </summary>
+        public const int LGTaskDescription14230 = 237831923;
+        /// <summary>
+        /// LG-TaskConfig-Task-59049-Description-143-3-0
+        /// 和加伦击退水井边的劫匪
+        /// </summary>
+        public const int LGTaskDescription14330 = 588898675;
+        /// <summary>
+        /// LG-TaskConfig-Task-59050-Description-144-3-0
+        /// 巡视村庄，击退水井旁的援军
+        /// </summary>
+        public const int LGTaskDescription14430 = 1335134636;
+        /// <summary>
+        /// LG-TaskConfig-Task-63002-Description-145-3-0
+        /// 砍树，补足过夜的木材
+        /// </summary>
+        public const int LGTaskDescription14530 = 557786943;
+        /// <summary>
+        /// LG-TaskConfig-Task-65301-Description-146-3-0
+        /// 采一株宁神花，补充药材
+        /// </summary>
+        public const int LGTaskDescription14630 = 511712996;
+        /// <summary>
+        /// LG-TaskConfig-Task-65302-Description-147-3-0
+        /// 到林地砍取两份木材
+        /// </summary>
+        public const int LGTaskDescription14730 = 1386959986;
+        /// <summary>
+        /// LG-TaskConfig-Task-65303-Description-148-3-0
+        /// 击退袭击水井的劫匪
+        /// </summary>
+        public const int LGTaskDescription14830 = 1580494600;
+        /// <summary>
+        /// LG-TaskConfig-Task-65304-Description-149-3-0
+        /// 击退袭击旅店的劫匪
+        /// </summary>
+        public const int LGTaskDescription14930 = 916422426;
+        /// <summary>
+        /// LG-TaskConfig-Task-65310-Description-150-3-0
+        /// 收取医师的备货信
+        /// </summary>
+        public const int LGTaskDescription15030 = 1767068425;
+        /// <summary>
+        /// LG-TaskConfig-Task-65311-Description-151-3-0
+        /// 为医师采一株宁神花
+        /// </summary>
+        public const int LGTaskDescription15130 = 1566958341;
+        /// <summary>
+        /// LG-TaskConfig-Task-65312-Description-152-3-0
+        /// 把宁神花送到医院配药
+        /// </summary>
+        public const int LGTaskDescription15230 = 1234843205;
+        /// <summary>
+        /// LG-TaskConfig-Task-65320-Description-153-3-0
+        /// 收取旅店老板的备货信
+        /// </summary>
+        public const int LGTaskDescription15330 = 1131279527;
+        /// <summary>
+        /// LG-TaskConfig-Task-65321-Description-154-3-0
+        /// 去商店买一条小鱼
+        /// </summary>
+        public const int LGTaskDescription15430 = 623147645;
+        /// <summary>
+        /// LG-TaskConfig-Task-65322-Description-155-3-0
+        /// 把小鱼交给旅店老板
+        /// </summary>
+        public const int LGTaskDescription15530 = 456036895;
         /// <summary>
         /// config data table
         /// </summary>

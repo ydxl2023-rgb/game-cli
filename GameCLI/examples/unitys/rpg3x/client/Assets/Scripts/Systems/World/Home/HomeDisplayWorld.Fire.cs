@@ -22,6 +22,9 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Current channel effect and its finite particle tail.</summary>
     private GameObject environmentView;
 
+    /// <summary>Unarmed wrapping motion used by first-aid channels.</summary>
+    private BandagePose bandage;
+
     /// <summary>Simulation-independent visual lifetime.</summary>
     private float environmentAge;
 
@@ -75,11 +78,22 @@ public sealed partial class HomeDisplayWorld
         environmentView.SetActive(true);
         environmentAge = 0f;
         environmentDuration = effect.duration;
+        if (effect.kind == HomeEnvironmentEffect.FirstAid && TryGetView(actorId, out var chief))
+        {
+            bandage = new BandagePose(chief, environmentView.transform.position);
+
+            return;
+        }
+
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         var task = master.tasks.GetCurrentTask();
         if (task != null && Config.Excel.taskConfig[task.taskId].Condition == "ExtinguishFire")
         {
-            int id = TaskParameters.Read(task.taskId).facilityId;
+            var parameters = TaskParameters.Read(task.taskId);
+            if (parameters.useBucket)
+                return;
+
+            int id = parameters.facilityId;
             var offset = GetFirePosition(id) - environmentView.transform.position;
             offset.y = 0f;
             if (offset.sqrMagnitude <= effect.radius * effect.radius)
@@ -91,6 +105,14 @@ public sealed partial class HomeDisplayWorld
     /// <param name="interrupted">Whether the logical channel was canceled.</param>
     public void EndEnvironmentSkill(bool interrupted)
     {
+        if (bandage != null)
+        {
+            bandage.Restore();
+            bandage = null;
+            EffectPool.GetSingleton().Release(environmentView);
+            environmentView = null;
+        }
+
         if (interrupted && environmentView)
             foreach (var particle in environmentView.GetComponentsInChildren<ParticleSystem>())
                 particle.Stop(false, ParticleSystemStopBehavior.StopEmitting);
@@ -149,10 +171,11 @@ public sealed partial class HomeDisplayWorld
         if (environmentView)
         {
             environmentAge += deltaTime;
+            bandage?.Sample(environmentAge, environmentDuration);
             if (fadingFire != 0)
                 SetFireEmission(fadingFire, Mathf.Clamp01(1f - environmentAge / environmentDuration));
 
-            if (environmentAge >= environmentDuration + 1f)
+            if (bandage == null && environmentAge >= environmentDuration + 1f)
             {
                 EffectPool.GetSingleton().Release(environmentView);
                 environmentView = null;
@@ -160,9 +183,21 @@ public sealed partial class HomeDisplayWorld
         }
     }
 
-    /// <summary>Scale fire visibility without changing its configured emission rates.</summary>
+    /// <summary>Aim the water arc at the roof of the burning building.</summary>
+    internal Vector3 FireSplashPoint(int facilityId)
+    {
+        var bounds = facilityBounds[facilityId];
+        return bounds.center + Vector3.up * bounds.extents.y;
+    }
+
+    /// <summary>Reduce emission during the pour and restore it on interruption.</summary>
     /// <param name="facilityId">Task fire.</param>
-    /// <param name="scale">Remaining visual intensity.</param>
+    /// <param name="progress">Fraction of the pour completed.</param>
+    internal void DouseFire(int facilityId, float progress)
+    {
+        SetFireEmission(facilityId, 1f - Mathf.SmoothStep(0f, 1f, (progress - 0.43f) * 2f));
+    }
+
     private void SetFireEmission(int facilityId, float scale)
     {
         var fire = disasterFires[facilityId];
@@ -194,6 +229,8 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Release scene-owned particles and loaded template references.</summary>
     private void ClearFireEffects()
     {
+        bandage?.Restore();
+        bandage = null;
         if (environmentView)
             EffectPool.GetSingleton().Release(environmentView);
 

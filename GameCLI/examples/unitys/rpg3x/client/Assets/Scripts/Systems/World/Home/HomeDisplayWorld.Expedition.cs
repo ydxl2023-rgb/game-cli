@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Oathx.Widget;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,6 +13,9 @@ public sealed partial class HomeDisplayWorld
 
     /// <summary>Enemy counter on the retreat control.</summary>
     private Text retreatLabel;
+    private Transform villageHud;
+    private UIWorldTime villageTime;
+    private UIHome partyHud;
 
     /// <summary>Last enemy count rendered.</summary>
     private int remaining;
@@ -24,9 +28,10 @@ public sealed partial class HomeDisplayWorld
 
     /// <summary>Preselect a party and allow replacements before deployment.</summary>
     /// <param name="heroes">Available defenders.</param>
-    /// <param name="size">Number of companions required.</param>
+    /// <param name="minimum">Fewest companions allowed to depart.</param>
+    /// <param name="size">Maximum companions in the formation.</param>
     /// <param name="depart">Submit a snapshot of the selection.</param>
-    public void ShowFormation(HeroEntity[] heroes, int size, Func<int[], bool> depart)
+    public void ShowFormation(HeroEntity[] heroes, int minimum, int size, Func<int[], bool> depart)
     {
         CloseFormation();
         formation = CreateVisit("ExpeditionFormation", 0.43f);
@@ -77,7 +82,7 @@ public sealed partial class HomeDisplayWorld
                 labels[hero.heroId].text = name + (slot < 0 ? "\n留守" : "\n出战 " + (slot + 1));
             }
 
-            launch.interactable = selected.Count == size;
+            launch.interactable = selected.Count >= minimum;
             ActionLabel(launch).text = CommonText.Get(Config.Excel.HOME_HERO_DEPLOY, selected.Count, size);
         }
     }
@@ -85,15 +90,32 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Replace the party selector with one compact retreat control.</summary>
     /// <param name="count">Initial wave size.</param>
     /// <param name="retreat">Leave without claiming the task.</param>
-    public void ShowRetreat(int count, Action retreat)
+    public void ShowRetreat(int count, Action retreat, Action march)
     {
         CloseFormation();
-        formation = CreateVisit("ExpeditionCombat", 0.81f);
-        var button = VisitButton(formation, "Retreat", Vector2.zero, "Dismiss");
+        formation = CreateVisit("ExpeditionCombat", 0.91f);
+        var button = VisitButton(formation, "Retreat", new Vector2(-298, 0), "Dismiss");
+        var advance = VisitButton(formation, "March", new Vector2(298, 0), "Expedition");
+        ActionLabel(advance).text = "前往营地";
+        advance.onClick.AddListener(() => march());
         button.onClick.AddListener(() => retreat());
+        villageHud = formation.transform.parent;
+        formation.transform.SetParent(villageHud.parent, false);
+        partyHud = villageHud.GetComponent<UIHome>();
+        partyHud.PlaceChallenge(formation.transform);
+        villageHud.gameObject.SetActive(false);
+        if (UISystem.GetSingleton().TryGetWidget(out villageTime))
+            villageTime.gameObject.SetActive(false);
+
         retreatLabel = ActionLabel(button);
         remaining = -1;
         UpdateRemaining(count);
+    }
+
+    /// <summary>Share the chief's taunt control while the village HUD is hidden.</summary>
+    public void UpdateChallenge(Oathx.Battle.IActor chief)
+    {
+        partyHud.ShowChallenge(chief, true);
     }
 
     /// <summary>Refresh the counter only on enemy deaths.</summary>
@@ -103,7 +125,7 @@ public sealed partial class HomeDisplayWorld
         if (remaining != count)
         {
             remaining = count;
-            retreatLabel.text = $"敌人剩余 {count}  ·  撤退";
+            retreatLabel.text = $"撤退 · 剩余 {count}";
         }
     }
 
@@ -112,6 +134,18 @@ public sealed partial class HomeDisplayWorld
     {
         if (formation)
         {
+            if (villageHud)
+            {
+                partyHud.PlaceChallenge(null);
+                partyHud = null;
+                villageHud.gameObject.SetActive(true);
+            }
+
+            if (villageTime)
+                villageTime.gameObject.SetActive(true);
+
+            villageTime = null;
+            villageHud = null;
             formation.SetActive(false);
             UnityEngine.Object.Destroy(formation);
             formation = null;

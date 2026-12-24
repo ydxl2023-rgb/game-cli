@@ -284,6 +284,9 @@ public sealed class LoginResponse
 /// </summary>
 public sealed class MasterData
 {
+    /// <summary>Repaired plots with soil state or harvest minute on the village clock.</summary>
+    public Dictionary<int, long> crops { get; set; }
+
     /// <summary>Shared inventory and installed packs.</summary>
     public BagData bag
     { get; set; } = new BagData();
@@ -677,6 +680,10 @@ public sealed class ReqChangeTalent
     public int talentId
     { get; set; }
 
+    /// <summary>Allocation action validated against the saved ranks.</summary>
+    public TalentAction action
+    { get; set; }
+
     /// <summary>Explicit refund of every allocated rank.</summary>
     public bool reset
     { get; set; }
@@ -798,7 +805,8 @@ public enum VillageMailType
 {
     Notice,
     Business,
-    Task
+    Task,
+    Approval
 }
 
 /// <summary>Mailbox lifecycle controlled by the server.</summary>
@@ -817,12 +825,54 @@ public enum MailAction
     Collect,
     Approve,
     PostLetter,
-    HandOver
+    HandOver,
+    PostOrder,
+    TakeOrder,
+    PayOrder,
+    LeaveVillage,
+    ShopPayment
+}
+
+/// <summary>Committed checkpoints for a single visiting buyer.</summary>
+public enum CustomerStage
+{
+    Away,
+    Arriving,
+    Waiting,
+    Stocked,
+    Carrying,
+    Paid,
+    Declined
+}
+
+/// <summary>Persistent receipt and destination for the current sale.</summary>
+public sealed class VillageOrder
+{
+    /// <summary>Visit identity used to reject late actions.</summary>
+    public int serial { get; set; }
+
+    /// <summary>Last confirmed milestone.</summary>
+    public CustomerStage stage { get; set; }
+
+    /// <summary>Letter associated with this visit.</summary>
+    public VillageLetter letter { get; set; }
+
+    /// <summary>Units reserved in the yard.</summary>
+    public int units { get; set; }
+
+    /// <summary>Payment destination chosen at pickup.</summary>
+    public bool counter { get; set; }
+
+    /// <summary>Next visit in village minutes.</summary>
+    public long nextVisit { get; set; }
 }
 
 /// <summary>Authenticated village correspondence.</summary>
 public sealed class ReqVillageMail
 {
+    /// <summary>Current visit for customer operations.</summary>
+    public int serial { get; set; }
+
     /// <summary>Current login authorization.</summary>
     public string sessionToken
     { get; set; }
@@ -891,6 +941,21 @@ public sealed class VillageMailData
 /// <summary>Mailbox and resource snapshot from a single transaction.</summary>
 public sealed class VillageMailResponse
 {
+    /// <summary>Game minute when each shop can serve its next customer.</summary>
+    public List<TaskResource> openings { get; set; } = new List<TaskResource>();
+
+    /// <summary>Shop whose visitor has finished checkout, including a rejected payment.</summary>
+    public int checkoutShop { get; set; }
+
+    /// <summary>Shop that accepted the current payment.</summary>
+    public int paidShop { get; set; }
+
+    /// <summary>Shop floor visible at the time of this transaction.</summary>
+    public VillageOrder order { get; set; }
+
+    /// <summary>First successful customer payment.</summary>
+    public TaskResponse payment { get; set; }
+
     /// <summary>Correspondence in delivery order.</summary>
     public List<VillageMailData> letters
     { get; set; } = new List<VillageMailData>();
@@ -904,6 +969,15 @@ public sealed class VillageMailResponse
     { get; set; }
 }
 
+/// <summary>Persistent timber consumption and uncollected drops.</summary>
+public sealed class TreeStock
+{
+    public int id { get; set; }
+    public int cuts { get; set; }
+    public int worker { get; set; }
+    public bool picked { get; set; }
+}
+
 /// <summary>Village fuel operations. Only the server decides the actual quantities.</summary>
 public enum CampfireAction
 {
@@ -911,7 +985,9 @@ public enum CampfireAction
     Pickup,
     Ignite,
     AddFuel,
-    Destroyed
+    Destroyed,
+    ChopWood,
+    PickSeed
 }
 
 /// <summary>Campfire command sampled on a completed battle step.</summary>
@@ -929,6 +1005,10 @@ public sealed class ReqCampfire
     /// <summary>Absolute village clock minute.</summary>
     public long minute { get; set; }
 
+    /// <summary>Hero who completed the companion swing cycle, or zero for a solo log.</summary>
+    public int helperId { get; set; }
+    public int helperSlot { get; set; } = -1;
+
     /// <summary>Candidate point in the lumber clearing.</summary>
     public int slot { get; set; }
 
@@ -942,6 +1022,9 @@ public sealed class ReqCampfire
 /// <summary>Server-owned fuel in sixtieths of a unit and uncollected board slots.</summary>
 public sealed class CampfireData
 {
+    public List<TreeStock> trees { get; set; }
+    public int helperSlot { get; set; } = -1;
+
     /// <summary>Revision for idempotent interactions.</summary>
     public long version { get; set; }
 
@@ -981,6 +1064,16 @@ public sealed class TaskData
     /// <summary>Whether the reward transaction completed.</summary>
     public bool claimed
     { get; set; }
+
+    /// <summary>Previously displaced by another objective, including across login.</summary>
+    public bool interrupted { get; set; }
+
+    /// <summary>Failed this run without earning a receipt.</summary>
+    public bool failed { get; set; }
+
+    /// <summary>Server-sampled availability. Progress survives the shift change.</summary>
+    public bool waitingForNpc
+    { get; set; }
 }
 
 /// <summary>Scripted interaction completion request.</summary>
@@ -1014,6 +1107,11 @@ public sealed class ReqTaskReceive
 /// <summary>Committed task progress and resource balances without replacing hero entities.</summary>
 public sealed class TaskResponse
 {
+    public BagData bag { get; set; }
+
+    /// <summary>Repaired plots with soil state or harvest minute on the village clock.</summary>
+    public Dictionary<int, long> crops { get; set; }
+
     /// <summary>Damaged world building for a paid reconstruction.</summary>
     public int buildingId
     { get; set; }
@@ -1112,6 +1210,21 @@ public sealed class ReqSaveWorld
 /// <summary>Acknowledgment identifying the committed world.</summary>
 public sealed class SaveWorldResponse
 {
+    /// <summary>Food remaining after settling new arrivals.</summary>
+    public TaskResource food { get; set; }
+
+    /// <summary>Village balance after the confirmed meal payments.</summary>
+    public TaskResource mealIncome { get; set; }
+
+    /// <summary>Only heroes who received a serving from available stock.</summary>
+    public List<int> diners { get; set; }
+
+    /// <summary>Purchases committed together with the recovery checkpoint.</summary>
+    public ClinicSale clinic { get; set; }
+
+    /// <summary>Complete task state when the director changed the schedule.</summary>
+    public List<TaskData> scheduledTasks { get; set; }
+
     /// <summary>Newly settled kills, omitted on ordinary and repeated saves.</summary>
     public KillRewards rewards { get; set; }
 
@@ -1129,9 +1242,65 @@ public sealed class SaveWorldResponse
 
 }
 
+/// <summary>One settlement for the patients who bought medicine in this save.</summary>
+public sealed class ClinicSale
+{
+    /// <summary>Stable hero identities in service order.</summary>
+    public List<int> patients { get; set; } = new List<int>();
+
+    /// <summary>Remaining doses after the sale.</summary>
+    public TaskResource medicine { get; set; }
+
+    /// <summary>Town balance including the fees.</summary>
+    public TaskResource income { get; set; }
+}
+
+/// <summary>Committed post-revival treatment in the village.</summary>
+public sealed class HeroRecovery
+{
+    /// <summary>Zero means travelling, one waits at the counter, higher ticks have already paid.</summary>
+    public const int waiting = 1;
+
+    /// <summary>Persistent recruit identity.</summary>
+    public int heroId { get; set; }
+
+    /// <summary>Whether treatment requires a visit to the hospital.</summary>
+    public bool surgery { get; set; }
+
+    /// <summary>Completed procedure ticks.</summary>
+    public int ticks { get; set; }
+
+    /// <summary>Position on the X axis.</summary>
+    public long xRaw { get; set; }
+
+    /// <summary>Position on the Z axis.</summary>
+    public long zRaw { get; set; }
+
+    /// <summary>Current health in fixed-point units.</summary>
+    public long hpRaw { get; set; }
+}
+
 /// <summary>Atomic snapshot of world time, event progress and surviving monsters.</summary>
 public sealed class HomeWorldCheckpoint
 {
+    /// <summary>Cumulative worker harvests keyed by stable tree identity.</summary>
+    public Dictionary<int, int> workerCuts { get; set; }
+
+    /// <summary>Task whose wave has already entered this world.</summary>
+    public int defenseTaskId { get; set; }
+
+    /// <summary>Absolute minute of the next eligible night wave.</summary>
+    public long nextSiegeMinute { get; set; }
+
+    /// <summary>Persistent identities of fallen Home party members, excluding expedition casualties.</summary>
+    public List<int> fallenHeroes { get; set; } = new List<int>();
+
+    /// <summary>Unfinished treatment for revived party members.</summary>
+    public List<HeroRecovery> recoveries { get; set; } = new List<HeroRecovery>();
+
+    /// <summary>Last meal arrival per recruited hero, in absolute village minutes.</summary>
+    public Dictionary<int, long> meals { get; set; } = new Dictionary<int, long>();
+
     /// <summary>Monotonic count of defeated Home invaders.</summary>
     public long killCount { get; set; }
 
@@ -1192,6 +1361,14 @@ public sealed class WorldEventCheckpoint
 /// <summary>Minimal persistent state for a surviving spawned actor.</summary>
 public sealed class WorldMonsterCheckpoint
 {
+    /// <summary>Assigned siege objective retained independently of short-lived threat.</summary>
+    public int targetBuildingId { get; set; }
+
+    public bool nightRaider { get; set; }
+
+    /// <summary>Whether this actor belongs to the active defense wave.</summary>
+    public bool defenseMember { get; set; }
+
     /// <summary>Whether village entry was completed before combat.</summary>
     public bool hasEnteredVillage
     { get; set; }
@@ -1258,7 +1435,19 @@ public enum TaskOperation
     Collect,
 
     /// <summary>Rebuild a destroyed structure.</summary>
-    Repair
+    Repair,
+
+    /// <summary>Plant an empty bed.</summary>
+    Sow,
+
+    /// <summary>Collect a ripe crop.</summary>
+    Harvest,
+
+    /// <summary>Fill the chief's single bucket at the well.</summary>
+    DrawWater,
+
+    /// <summary>Water a dry plot or restore a ruined one with timber and water.</summary>
+    WaterPlot
 }
 
 /// <summary>Pending production order.</summary>
@@ -1280,6 +1469,12 @@ public sealed class ProductionData
 /// <summary>Authenticated facility task interaction.</summary>
 public sealed class ReqTaskInteract
 {
+    /// <summary>One-based crop bed selected in Home.</summary>
+    public int plotId { get; set; }
+
+    /// <summary>Logical minute of the farm interaction.</summary>
+    public long villageMinute { get; set; }
+
     /// <summary>Damaged world building for a paid reconstruction.</summary>
     public int buildingId
     { get; set; }
@@ -1299,6 +1494,9 @@ public sealed class ReqTaskInteract
     /// <summary>Expected player revision before a repeat purchase or order.</summary>
     public long revision
     { get; set; }
+
+    /// <summary>Consumed item configuration, or zero for a learned skill.</summary>
+    public int itemId { get; set; }
 
     /// <summary>Skill that completed the environmental interaction; zero for repairs.</summary>
     public int skillId
