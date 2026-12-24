@@ -11,7 +11,7 @@ using UnityEngine.UI;
 public sealed class UIMail : MonoBehaviour
 {
     /// <summary>Distance between successive rows in the mail prefab.</summary>
-    private const float rowHeight = 164f;
+    private const float rowHeight = 132f;
 
     /// <summary>Portrait reference frame.</summary>
     [SerializeField]
@@ -25,9 +25,9 @@ public sealed class UIMail : MonoBehaviour
     [SerializeField]
     private Button close;
 
-    /// <summary>Navigate to the physical mailbox.</summary>
+    /// <summary>Decline the current business proposal.</summary>
     [SerializeField]
-    private Button pickup;
+    private Button decline;
 
     /// <summary>Task offer using the same footer slot as business decisions.</summary>
     private Button startTask;
@@ -38,6 +38,9 @@ public sealed class UIMail : MonoBehaviour
 
     /// <summary>Shared parchment action with its original sliced background and label.</summary>
     internal Button actionTemplate => confirm;
+
+    /// <summary>Shared sliced sprite for secondary actions and closing counters.</summary>
+    internal Sprite secondarySprite => close.image.sprite;
 
     /// <summary>Pending, working and completed pages.</summary>
     [SerializeField]
@@ -71,7 +74,7 @@ public sealed class UIMail : MonoBehaviour
     [SerializeField]
     private Text[] amounts;
 
-    /// <summary>Selected choice indicators.</summary>
+    /// <summary>Original circular indicators beside each decision.</summary>
     [SerializeField]
     private Image[] dots;
 
@@ -111,7 +114,7 @@ public sealed class UIMail : MonoBehaviour
     [SerializeField]
     private Text body;
 
-    /// <summary>Relevant stock and reserve.</summary>
+    /// <summary>Current stock for the selected proposal.</summary>
     [SerializeField]
     private Text stock;
 
@@ -154,7 +157,7 @@ public sealed class UIMail : MonoBehaviour
         "村长，村口有几处栅栏松动了。\n拨8份木材，我们今晚就能把缺口补上。"
     };
 
-    /// <summary>Available decisions in server order.</summary>
+    /// <summary>Server decision labels. The last option is always the decline action.</summary>
     private static readonly string[][] options =
     {
         null, null, new[] { "出售两份", "出售一份", "拒绝交易" },
@@ -165,16 +168,13 @@ public sealed class UIMail : MonoBehaviour
     private static readonly string[] pages = { "", "待批来信", "执行进度", "办结回执" };
 
     /// <summary>Default text colour.</summary>
-    private static readonly Color brown = new Color32(109, 61, 33, 255);
+    private static readonly Color brown = new Color32(78, 46, 28, 255);
 
     /// <summary>Positive resource or selection colour.</summary>
     private static readonly Color green = new Color32(65, 119, 18, 255);
 
     /// <summary>Selected row background.</summary>
-    private static readonly Color yellow = new Color32(255, 234, 173, 255);
-
-    /// <summary>Inactive row colour.</summary>
-    private static readonly Color paper = new Color32(255, 248, 236, 255);
+    private static readonly Color highlight = new Color32(255, 220, 147, 164);
 
     /// <summary>Current village inventory.</summary>
     private MasterEntity master;
@@ -203,11 +203,8 @@ public sealed class UIMail : MonoBehaviour
     /// <summary>Decision awaiting a server reply.</summary>
     private VillageLetter submitted;
 
-    /// <summary>One-based choice index.</summary>
-    private int option;
-
-    /// <summary>Exact timber change shown in the preview.</summary>
-    private long quantity;
+    /// <summary>Selected proposal, or zero while awaiting a choice.</summary>
+    private int selectedOption;
 
     /// <summary>Wait for current receipts before dispatching a repeat courier.</summary>
     internal bool synchronized
@@ -230,10 +227,9 @@ public sealed class UIMail : MonoBehaviour
     /// <param name="hud">Current Home controls.</param>
     /// <param name="player">Current player inventory.</param>
     /// <param name="request">Authenticated request or request callback.</param>
-    /// <param name="walk">Navigate to the mailbox.</param>
     /// <param name="accept">Start the selected task through Home.</param>
     public void Bind(UIHome hud, MasterEntity player, Action<MailAction, VillageLetter, int, long> request,
-        Action walk, Action<int> accept)
+        Action<int> accept)
     {
         stories = TaskParameters.Letters();
         master = player;
@@ -271,19 +267,19 @@ public sealed class UIMail : MonoBehaviour
             }
         });
 
-        confirm.onClick.AddListener(Approve);
+        confirm.onClick.AddListener(() => Approve(selectedOption));
+        decline.onClick.AddListener(() => Approve(options[(int)selected].Length));
 
-        pickup.onClick.AddListener(() =>
+        for (int i = 0; i < choices.Length; i++)
         {
-            Close();
-            walk();
-        });
+            int index = i;
+            choices[i].onClick.AddListener(() => Preview(index + 1));
+        }
 
         for (int i = 0; i < tabs.Length; i++)
         {
             int index = i;
             tabs[i].onClick.AddListener(() => Switch((MailStage)(index + 1)));
-            choices[i].onClick.AddListener(() => Preview(index + 1));
         }
 
         for (int i = 0; i < rows.Length; i++)
@@ -358,7 +354,7 @@ public sealed class UIMail : MonoBehaviour
             clock.clockArea.gameObject.SetActive(false);
 
         var area = ((RectTransform)transform).rect;
-        book.localScale = Vector3.one * Mathf.Min(area.width / 1080f, area.height / 1920f);
+        book.localScale = Vector3.one * Mathf.Min(1f, area.width / 1060f, area.height / 1800f);
         date.text = $"{time.month}月{time.day}日  {time.hour:00}:{time.minute:00}";
         var first = offer ?? letters.Where(item => item.stage != MailStage.Delivered)
             .OrderBy(item => item.stage).FirstOrDefault();
@@ -459,13 +455,12 @@ public sealed class UIMail : MonoBehaviour
     {
         gold.text = master.GetResourceValue(70001).ToString();
         wood.text = master.GetResourceValue(Config.Excel.RESOURCE_WOOD).ToString();
-        pickup.gameObject.SetActive(awaitingPickup);
         heading.text = pages[(int)stage];
         visible.Clear();
         visible.AddRange(letters.Where(item => item.stage == stage).OrderByDescending(item => item.due));
         count.text = $"共 {visible.Count} 封";
         for (int i = 0; i < tabs.Length; i++)
-            tabs[i].image.color = i + 1 == (int)stage ? new Color32(98, 45, 16, 255) : new Color32(115, 62, 36, 130);
+            tabs[i].image.color = i + 1 == (int)stage ? brown : new Color32(143, 108, 77, 255);
 
         EnsureRows(visible.Count);
         scroll.content.sizeDelta = new Vector2(0f, visible.Count * rowHeight);
@@ -498,7 +493,7 @@ public sealed class UIMail : MonoBehaviour
     {
         bool pending = entry != null && stage == MailStage.Pending && entry.type != VillageMailType.Approval;
         for (int i = 0; i < visible.Count; i++)
-            rows[i].image.color = visible[i] == entry ? yellow : paper;
+            rows[i].image.color = visible[i] == entry ? highlight : Color.clear;
 
         foreach (var button in choices)
             button.gameObject.SetActive(false);
@@ -514,20 +509,21 @@ public sealed class UIMail : MonoBehaviour
                 : entry.type == VillageMailType.Approval ? "批准招募" : "开始任务";
 
         confirm.gameObject.SetActive(pending);
+        decline.gameObject.SetActive(pending);
         stock.transform.parent.gameObject.SetActive(pending);
         hint.text = step != null && !resume && !step.waitingForNpc ? "请先完成当前任务。" : string.Empty;
         outcome.text = "";
         heading.text = story == null ? pages[(int)stage] : "村民来信";
         subject.text = entry == null ? "暂无" + heading.text : story?.subject ?? titles[id];
-        body.text = entry == null ? (awaitingPickup ? "办公室门口有新信，点击上方「前往收件」。" : "有新消息时，村民会寄信给您。")
+        body.text = entry == null ? (awaitingPickup ? "办公室门口有新信，靠近邮箱即可收取。" : "有新消息时，村民会寄信给您。")
             : story?.message ?? messages[id];
         if (pending)
         {
-            if (selected != entry.id)
-                option = 1;
+            if (selected != entry.id || options[id].Length == 2)
+                selectedOption = options[id].Length == 2 ? 1 : 0;
 
             selected = entry.id;
-            Preview(option);
+            Preview(selectedOption);
         }
         else if (entry != null)
         {
@@ -551,44 +547,51 @@ public sealed class UIMail : MonoBehaviour
     }
 
     /// <summary>Preview current stock and the resulting trade.</summary>
-    /// <param name="index">One-based decision index.</param>
-    private void Preview(int index)
+    /// <param name="option">Selected choice, or zero before the player decides.</param>
+    private void Preview(int option)
     {
-        option = index;
+        selectedOption = option;
         long timber = master.GetResourceValue(Config.Excel.RESOURCE_WOOD);
         long coins = master.GetResourceValue(70001);
-        long locked = master.GetTaskReserve(Config.Excel.RESOURCE_WOOD);
-        long lockedGold = master.GetTaskReserve(70001);
         bool buying = selected == VillageLetter.Furnace;
-        stock.text = buying ? $"现有金币  {coins}　　　 主线预留  {lockedGold}"
-            : $"现有木材  {timber}　　　 " + $"主线预留  {locked}";
+        stock.text = buying ? $"现有金币  {coins}" : $"现有木材  {timber}";
         var labels = options[(int)selected];
-        for (int i = 0; i < labels.Length; i++)
+        int plans = labels.Length - 1;
+        bool available = false;
+        decline.interactable = submitted == default;
+        for (int i = 0; i < plans; i++)
         {
-            choices[i].gameObject.SetActive(true);
-            dots[i].color = index == i + 1 ? green : Color.clear;
-            actions[i].text = labels[i];
-            bool valid = MailTerms.Quote(selected, i + 1, timber, locked, out long logs, out long change);
-            amounts[i].text = logs == 0 && change == 0 ? "库存不变" : buying ? $"金币 {coins} → {coins + change}"
-                : $"木材 {timber} → {timber + logs}" + (change > 0 ? $"  <color=#437613>+{change} 金币</color>" : "");
-            if (index != i + 1)
-                continue;
+            bool valid = MailTerms.Quote(selected, i + 1, out long logs, out long change);
+            bool enough = valid && timber + logs >= 0 && coins + change >= 0;
+            if (option == i + 1)
+                available = enough;
 
-            quantity = logs;
-            bool enough = valid && (logs >= 0 || timber + logs >= locked)
-                && (change >= 0 || coins + change >= lockedGold);
-            confirm.interactable = enough && submitted == default;
-            hint.color = enough ? green : new Color32(178, 55, 28, 255);
-            hint.text = !enough ? "可用资源不足或已预留" : selected == VillageLetter.Timber && logs < 0
-                ? "批复后备货，顾客取货后付款" : logs == 0 && change == 0 ? "暂不动用库存" : "批示后立即拨付";
+            choices[i].gameObject.SetActive(true);
+            choices[i].interactable = plans > 1 && enough && submitted == default;
+            bool chosen = option == i + 1;
+            choices[i].image.color = chosen ? highlight : Color.clear;
+            dots[i].color = chosen ? green : Color.clear;
+            actions[i].text = labels[i];
+            actions[i].color = enough ? brown : new Color32(155, 54, 27, 255);
+            amounts[i].text = buying ? $"金币 {coins} → {coins + change}"
+                : $"木材 {timber} → {timber + logs}" + (change > 0 ? $"  <color=#437613>+{change} 金币</color>" : "");
         }
+
+        confirm.interactable = available && submitted == default;
+        hint.color = option == 0 || available ? green : new Color32(178, 55, 28, 255);
+        hint.text = option == 0 ? "请选择方案" : !available ? "库存不足"
+            : plans > 1 ? "同意后备货，取货后付款" : "同意后立即拨付";
     }
 
-    /// <summary>Keep the approval disabled until the reply.</summary>
-    private void Approve()
+    /// <summary>Submit one decision and wait for the server receipt.</summary>
+    /// <param name="option">One-based server choice, including the decline option.</param>
+    private void Approve(int option)
     {
+        if (submitted != default || !MailTerms.Quote(selected, option, out long logs, out _))
+            return;
+
         submitted = selected;
-        confirm.interactable = false;
-        send(MailAction.Approve, selected, option, quantity);
+        Preview(option);
+        send(MailAction.Approve, selected, option, logs);
     }
 }

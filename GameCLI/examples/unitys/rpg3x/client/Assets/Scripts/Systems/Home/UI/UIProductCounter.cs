@@ -74,6 +74,17 @@ internal sealed class UIProductCounter
     /// <summary>Current roster and inventory.</summary>
     private MasterEntity player;
 
+    /// <summary>One reserved recipe may use the materials committed to the current task.</summary>
+    private TaskParameters delivery;
+
+    private IEnumerable<TaskResource> Costs(TownProduct product)
+    {
+        if (delivery?.deliveryProductId == product.id)
+            return delivery.costs;
+
+        return product.costs;
+    }
+
     /// <summary>Highlighted item identity.</summary>
     private int selected;
 
@@ -111,7 +122,9 @@ internal sealed class UIProductCounter
         StyleHeading(Label(frame, title.text, 0, 153, 850, 62, 47));
         status = Label(frame, "", 66, 153, 490, 60, 31);
         status.alignment = TextAnchor.MiddleRight;
-        Click(frame, "×", 385, 153, 80, 74, close, ink);
+        var dismiss = Click(frame, "×", 385, 153, 80, 74, close, Color.white);
+        dismiss.image.sprite = hud.mailTemplate.secondarySprite;
+        dismiss.image.type = Image.Type.Sliced;
         Box(frame, "Rule", 0, 201, 850, 2, ink);
         string[] groups = site == rules.shop ? new[] { "全部", "食材", "药材" }
             : menu.Select(item => item.group).Distinct().Prepend("全部").ToArray();
@@ -123,7 +136,7 @@ internal sealed class UIProductCounter
                 () => Filter(index, groups[index]), ink));
         }
 
-        var view = Box(frame, "Items", 0, 752, 850, 810, new Color(1, 1, 1, 0.08f));
+        var view = Box(frame, "Items", 0, 752, 850, 810, Color.clear);
         view.gameObject.AddComponent<RectMask2D>();
         content = new GameObject("Content", typeof(RectTransform)).GetComponent<RectTransform>();
         content.SetParent(view, false);
@@ -156,6 +169,9 @@ internal sealed class UIProductCounter
         meter = Label(frame, "", -275, 1490, 300, 106, 31);
         consume = CounterAction("Purchase", "购买", -10, 190, TakeProduct);
         submit = CounterAction("Submit", "", 265, 320, Submit);
+        if (site != rules.shop)
+            submit.image.sprite = hud.mailTemplate.secondarySprite;
+
         Filter(0, groups[0]);
     }
 
@@ -163,6 +179,17 @@ internal sealed class UIProductCounter
     /// <param name="master">Latest player state.</param>
     internal void Refresh(MasterEntity master)
     {
+        if (player == null && master.tasks.GetCurrentTask() is { } task)
+        {
+            var definition = TaskParameters.Definition(task.taskId);
+            if (definition.facilityId == site && definition.deliveryProductId != 0
+                && master.tasks.GetStatus(task.taskId) == TaskStatus.Active)
+            {
+                delivery = definition;
+                selected = definition.deliveryProductId;
+            }
+        }
+
         player = master;
         long gold = player.GetResourceValue(rules.gold);
         status.text = $"金币  {gold}";
@@ -182,7 +209,7 @@ internal sealed class UIProductCounter
                 long amount = player.GetResourceValue(row.id);
                 var item = Array.Find(menu, value => value.id == row.id);
                 string gain = item.satiety > 0 ? $"饱食度 +{item.satiety}" : $"生命 +{item.hp}%";
-                int missing = item.costs.Count(cost => player.GetResourceValue(cost.id) < cost.number);
+                int missing = Costs(item).Count(cost => player.GetResourceValue(cost.id) < cost.number);
                 var indicator = indicators[row.id];
                 row.description.text = gain;
                 indicator.stock.text = $"库存 {amount}";
@@ -211,15 +238,16 @@ internal sealed class UIProductCounter
         }
 
         var product = Array.Find(menu, item => item.id == selected);
-        recipe.text = product.name + " · 配方　　　" + product.seconds + " 秒 / 份";
+        recipe.text = delivery?.deliveryProductId == selected
+            ? product.name + " · 任务交付" : product.name + " · 配方　　　" + product.seconds + " 秒 / 份";
         bool missingPart = false;
         bool held = false;
         var lines = new List<string>();
-        foreach (var cost in product.costs)
+        foreach (var cost in Costs(product))
         {
             long available = player.GetResourceValue(cost.id);
             missingPart |= available < cost.number;
-            held |= available - cost.number < player.GetTaskReserve(cost.id);
+            held |= delivery?.deliveryProductId != selected && available - cost.number < player.GetTaskReserve(cost.id);
             var color = available < cost.number ? "#922D19" : "#2C5622";
             lines.Add($"<color={color}>{rules.Ingredient(cost.id).name} {available}/{cost.number}</color>");
         }
@@ -516,7 +544,7 @@ internal sealed class UIProductCounter
         else
         {
             var item = Array.Find(menu, value => value.id == selected);
-            var missing = item.costs.FirstOrDefault(cost => player.GetResourceValue(cost.id) < cost.number);
+            var missing = Costs(item).FirstOrDefault(cost => player.GetResourceValue(cost.id) < cost.number);
             if (missing == null)
                 trade(TaskOperation.MakeProduct, selected);
             else

@@ -262,7 +262,7 @@ public sealed partial class HomeSystem : RuntimeSystem
         }
 
         if (result.operation == TaskOperation.MakeProduct || result.operation == TaskOperation.Produce)
-            world.FinishDelivery(result.facilityId);
+            world.FinishDelivery(result);
 
         return widget.ShowSkillFeedback("已加入生产队列");
     }

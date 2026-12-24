@@ -314,8 +314,8 @@ public sealed class TaskParameters
     public int guideAfterRepair
     { get; set; }
 
-    /// <summary>Begin the handoff automatically when the recipient is in reach.</summary>
-    public bool autoDeliver
+    /// <summary>Counter product whose material button submits this objective.</summary>
+    public int deliveryProductId
     { get; set; }
 
     /// <summary>Walk from the tent entrance to the healer before settling the fee.</summary>
@@ -442,10 +442,6 @@ public sealed class TaskParameters
 
     /// <summary>Duration of the main interaction in seconds.</summary>
     public int duration
-    { get; set; }
-
-    /// <summary>Use spare ingredients for another batch after the first delivery.</summary>
-    public bool autoProduce
     { get; set; }
 
     /// <summary>Track progress without occupying the task bar.</summary>
