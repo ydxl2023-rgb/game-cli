@@ -38,6 +38,7 @@ public partial class GamePlugin : XPlugin
     public override bool Startup()
     {
         LoadConfigFiles();
+        RedPointSystem.GetSingleton().Startup();
         InstallLocalServer();
         try
         {
@@ -100,6 +101,8 @@ public partial class GamePlugin : XPlugin
             if (module is RuntimeSystem system && system.IsActive())
                 system.Update(deltaTime);
         }
+
+        RedPointSystem.GetSingleton().Refresh();
     }
 
     /// <summary>Install a module and register its protocols before activation.</summary>
@@ -253,6 +256,7 @@ public partial class GamePlugin : XPlugin
     /// <summary>Release the UI resource services.</summary>
     private void UninstallUISystem()
     {
+        RedPointSystem.GetSingleton().Shutdown();
         UISystem.GetSingleton().Shutdown();
     }
 

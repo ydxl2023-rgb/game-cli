@@ -11,7 +11,7 @@
 | 入院 | 59027 | AdmitGuest 的 careTaskId 指向末尾的 TreatGuest。伤员自行走到该治疗任务的 entranceX、entranceZ，按 walkSpeed 前进。无需村长陪同 |
 | 送信 | 59028 | CollectMail 填写 facilityId、walkSpeed、deliveryRadius 和信件内容。发送人须有可行走的 NPC 站位。省略 deliveryRadius 时沿用直接投箱的剧情信 |
 | 采药 | 59029 | GatherHerb 用 pickupX、pickupZ 放置宁神花，进入 pickupRadius 自动俯身采集，duration 配置持续秒数，当前为 2 秒。移动打断后需要重新采集。服务端按花的位置校验，Rewards 发放宁神花 77001 |
-| 制药 | 59030 | BrewMedicine 的 autoDeliver 使村长靠近医师时直接交花，costs 消耗一株花，Rewards 发放微效药剂 77101 |
+| 制药 | 59030 | BrewMedicine 用 deliveryProductId 选中药房配方，村长点击交付材料后交花，costs 消耗一株花，Rewards 发放微效药剂 77101 |
 | 出院 | 59009 | TreatGuest 设置 walkOut 后，治疗结束从门口走到医师身边，再由服务端检查药剂、扣除并结算一次 |
 | 致谢 | 59032 | FinishTalk 在付费动画结束且村长靠近后展示 dialogue。读完最后一句才推进到招募，旧档按 skipIf 跳过 |
 | 招募 | 59006 | ReceiveFreeHero 以 careTaskId 的完成回执为前置。招募时用 patrolX、patrolZ 指定首个巡逻点，speech 在新英雄头顶显示一次。途中遇敌先应战，战后继续前往村口。刷怪由独立守村任务触发 |
@@ -61,6 +61,6 @@ HomeWorld.TryTaskPoint 同时给终点光圈和任务栏前往提供目标，目
 | 62021 | 加伦（招募记录 59006）完成复活后的恢复，再到邮箱投信。途遇村长可当面交付。7 号信使用 Approval，收件进入待批，批准后归入回执。 |
 | 62022 | 伊芙按 visitorTaskId 引用 59019 的外观与站位，暂时不参与战斗。她投递 8 号任务信，送达后原路返回医院旁。 |
 | 62023 | 接取后前往水井采集一株宁神花，使用 GatherHerb 的持续采集和移动取消规则。 |
-| 59019 | 村长在伊芙身边自动交付一株宁神花，服务端校验位置和库存后将伊芙加入队伍。 |
+| 59019 | 村长在伊芙身边点击任务按钮交付一株宁神花，服务端校验位置和库存后将伊芙加入队伍。 |
 
 验收时分别在待批、已批准和已入队状态重登。检查重复复活不重发、审批不直接发放英雄、交付只扣一次、原主线进度保留。

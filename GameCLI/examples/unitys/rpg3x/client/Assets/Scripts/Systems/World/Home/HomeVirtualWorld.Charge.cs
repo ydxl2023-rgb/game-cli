@@ -6,7 +6,7 @@ using Oathx.Battle.Maths;
 /// <summary>Path-led skills own navigation from cast acceptance to contact.</summary>
 public abstract partial class PartyVirtualWorld
 {
-    /// <summary>Warrior charge is available only before the first hostile action.</summary>
+    /// <summary>Path-based warrior charge. Opener restrictions come from the skill definition.</summary>
     internal const int chargeSkillId = 11008;
 
     /// <summary>Rush to intercept the attacker of another party member.</summary>
@@ -24,6 +24,9 @@ public abstract partial class PartyVirtualWorld
     /// <summary>One locked destination per charging actor.</summary>
     private readonly SortedDictionary<int, (IActor caster, IActor target, F64Vector3D goal)> charges
         = new SortedDictionary<int, (IActor, IActor, F64Vector3D)>();
+
+    /// <summary>Keep guidance suspended during pursuit and the full disengagement interval.</summary>
+    internal bool canGuideChief => !chiefInRange && !InCombat(actor) && actor.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero;
 
     /// <summary>Check the encounter lock for an opening charge.</summary>
     /// <param name="hero">Acting party member.</param>
@@ -115,6 +118,9 @@ public abstract partial class PartyVirtualWorld
         navigation.SetAgentSpeed(caster.actorId, move.speed);
         if (caster.TryStartSkill(skill.skillId, playback, out var execution))
         {
+            if (skill.skillId == chargeSkillId)
+                navigation.BeginPassThrough(caster.actorId);
+
             execution.contactGrace = f64.One;
             guardVisual?.Invoke(caster.actorId, 0, skill.skillId);
 
@@ -144,6 +150,35 @@ public abstract partial class PartyVirtualWorld
             return false;
 
         return from.x == to.x && from.z == to.z || navigation.CanTraverse(from.x, from.z, to.x, to.z);
+    }
+
+    /// <summary>Find a clear melee stand when someone occupies the impact point.</summary>
+    private bool RedirectCharge(IActor caster, IActor target, F64Vector3D origin, F64Vector3D point)
+    {
+        if (!navigation.TryWorldToCell(point, out var center))
+            return false;
+
+        var stands = new List<F64Vector3D>(8);
+        for (int x = center.x - 1; x <= center.x + 1; x++)
+        {
+            for (int z = center.z - 1; z <= center.z + 1; z++)
+            {
+                if (!map.IsWalkable(x, z) || navigation.IsBlocked(x, z))
+                    continue;
+
+                var stand = navigation.GetCellCenter(x, z);
+                if (HasChargeContact(stand, point, target))
+                    stands.Add(stand);
+            }
+        }
+
+        if (!navigation.TryFindNearestFree(origin, stands, out int index, out _, out _)
+            || !navigation.TrySetDestination(caster.actorId, stands[index]))
+            return false;
+
+        charges[caster.actorId] = (caster, target, stands[index]);
+
+        return true;
     }
 
     /// <summary>Follow a moving opponent and apply the remaining commands only at contact.</summary>
@@ -179,8 +214,21 @@ public abstract partial class PartyVirtualWorld
                 continue;
             }
 
-            StopCharge(caster);
             var execution = caster.currentSkillExecution;
+            if (execution.skillId == chargeSkillId && navigation.TryWorldToCell(state.position, out var cell)
+                && !navigation.IsFree(cell, caster.actorId))
+            {
+                if (navigation.HasDestination(caster.actorId) && navigation.TryWorldToCell(charge.goal, out var goal)
+                    && navigation.IsFree(goal, caster.actorId) && HasChargeContact(charge.goal, point, target))
+                    continue;
+
+                if (!RedirectCharge(caster, target, state.position, point))
+                    caster.InterruptSkill();
+
+                continue;
+            }
+
+            StopCharge(caster);
             execution.contactGrace = f64.Zero;
             effects.SetTarget(caster, target);
             var commands = GetCombatSkill(caster, execution.skillId).effects.momentarys;
@@ -197,7 +245,12 @@ public abstract partial class PartyVirtualWorld
             if (monsters.ContainsKey(target.actorId) && caster is MasterActor)
             {
                 var control = monsterControls[target.actorId];
-                control.TakeLead(caster, 4);
+                var definition = GetCombatSkill(caster, execution.skillId);
+                if (caster == actor && definition.rescueCast && !control.boss && !IsLeader(target))
+                    ClaimTarget(caster, target, definition);
+                else
+                    control.TakeLead(caster, definition.leadAttack);
+
                 if (effects.HasStatus(target, stunStatus))
                 {
                     target.InterruptSkill();
@@ -236,15 +289,19 @@ public abstract partial class PartyVirtualWorld
         }
         else
         {
+            if (guardPolicy == null)
+                return SkillCastResult.Unavailable;
+
+            var definition = GetCombatSkill(actor, id);
             int count = 0;
             foreach (var enemy in Nearby(actor.enemies, position, skill.maxDistance))
             {
-                if (!monsters.ContainsKey(enemy.actorId) || IsLeader(enemy) || monsterControls[enemy.actorId].boss)
+                if (!monsters.ContainsKey(enemy.actorId) || IsLeader(enemy) || monsterControls[enemy.actorId].boss
+                    || !CanEngage(actor, enemy))
                     continue;
 
-                Give(actor, enemy, 20207, 6);
-                monsterControls[enemy.actorId].Stop();
-                monsterTargets[enemy.actorId] = actor;
+                Give(actor, enemy, 20207, guardPolicy.shoutSeconds);
+                ClaimTarget(actor, enemy, definition);
                 guardVisual?.Invoke(actorId, enemy.actorId, tauntId);
                 count++;
             }
@@ -255,48 +312,146 @@ public abstract partial class PartyVirtualWorld
             skill.remainingCooldown = skill.cooldown;
         }
 
+        statistics?.Cast(id, id == challengeShout);
         Engage(actor);
 
         return SkillCastResult.Accepted;
     }
 
-    /// <summary>Prefer an attacker not already targeting the chief, then the nearest enemy.</summary>
-    private SkillCastResult ChallengeAttacker()
+    private GuardPolicy guardPolicy => ((PartyVirtualWorldConfigure)configure).guard;
+    private long guardRetryTick;
+    private readonly Dictionary<int, int> attackerCounts = new Dictionary<int, int>();
+    private readonly List<(IActor enemy, IActor victim, f64 distance, int score)> rescues
+        = new List<(IActor, IActor, f64, int)>();
+
+    private void ClaimTarget(IActor guard, IActor enemy, WorldSkillConfigure definition)
     {
-        if (!actor.TryGetSkill(tauntId, out var owned) || owned is not ActorSkill skill || !skill.isEnabled)
-            return SkillCastResult.NotLearned;
+        var control = monsterControls[enemy.actorId];
+        control.TakeLead(guard, definition.leadAttack);
+        if (monsterTargets.TryGetValue(enemy.actorId, out var victim) && victim == guard)
+            return;
 
-        if (skill.remainingCooldown > f64.Zero)
-            return SkillCastResult.CoolingDown;
+        enemy.InterruptSkill();
+        enemy.input.Reset();
+        control.Stop();
+        monsterTargets[enemy.actorId] = guard;
+    }
 
-        if (playerWeapon != SkillCastCondition.SwordShield || Stat(actor, UnitProperty.Hp) <= f64.Zero
-            || effects.HasStatus(actor, stunStatus) || castingItem != 0)
-            return SkillCastResult.Unavailable;
+    private IEnumerable<IActor> GuardTargets(int radius)
+    {
+        return Nearby(actor.enemies, position, f64.FromInt(radius))
+            .Where(enemy => monsters.ContainsKey(enemy.actorId) && CanEngage(actor, enemy))
+            .OrderByDescending(enemy => monsterControls[enemy.actorId].GuardRisk());
+    }
 
-        IActor target = null;
-        bool protecting = false;
-        var best = f64.Zero;
+    private bool IsRescueTarget(IActor enemy, out IActor victim)
+    {
+        victim = null;
+
+        return guardPolicy?.skills?.Length > 0 && monsters.ContainsKey(enemy.actorId)
+            && monsterTargets.TryGetValue(enemy.actorId, out victim) && victim is MasterActor && victim != actor
+            && monsterControls.ContainsKey(victim.actorId) && Stat(victim, UnitProperty.Hp) > f64.Zero
+            && !IsLeader(enemy) && !monsterControls[enemy.actorId].boss && CanEngage(actor, enemy)
+            && InRadius(actor, enemy, guardPolicy.radius);
+    }
+
+    /// <summary>Resolve the most endangered ally first, trying each legal response in table order.</summary>
+    private bool TryRescue()
+    {
+        var policy = guardPolicy;
+        if (policy?.skills == null || policy.skills.Length == 0 || currentTick < guardRetryTick || playerWeapon != SkillCastCondition.SwordShield
+            || !actor.attackWindowOpen || castingItem != 0 || Stat(actor, UnitProperty.Hp) <= f64.Zero
+            || effects.HasStatus(actor, stunStatus | silenceStatus) || charges.ContainsKey(actorId))
+            return false;
+
+        guardRetryTick = currentTick + f64.CeilToInt(f64.Ratio(policy.intervalMs, 1000) / deltaTime);
+        attackerCounts.Clear();
+        rescues.Clear();
         foreach (var enemy in actor.enemies)
         {
-            if (!monsters.ContainsKey(enemy.actorId) || !CanEngage(actor, enemy) || Stat(enemy, UnitProperty.Hp) <= f64.Zero)
+            if (Stat(enemy, UnitProperty.Hp) <= f64.Zero || !IsRescueTarget(enemy, out var victim))
                 continue;
 
-            var distance = F64Vector3D.Distance(position, GetActorPosition(enemy.actorId));
-            bool assist = monsterTargets.TryGetValue(enemy.actorId, out var victim) && victim != actor
-                && victim is MasterActor && Aura(enemy, 20207) == null && !IsLeader(enemy) && !monsterControls[enemy.actorId].boss;
-            if (distance > skill.maxDistance || protecting && !assist
-                || target != null && assist == protecting && distance >= best)
-                continue;
+            attackerCounts.TryGetValue(victim.actorId, out int count);
+            attackerCounts[victim.actorId] = count + 1;
+            int score = monsterControls[victim.actorId].candidate.protectPriority;
+            if (Below(victim, policy.criticalHp))
+                score += policy.criticalBonus;
+            else if (Below(victim, policy.woundedHp))
+                score += policy.woundedBonus;
 
-            target = enemy;
-            protecting = assist;
-            best = distance;
+            if (monsterControls[enemy.actorId].candidate.eliteThreat)
+                score += policy.eliteBonus;
+
+            if (enemy.currentSkillExecution != null)
+                score += policy.castingBonus;
+
+            rescues.Add((enemy, victim, F64Vector3D.Distance(position, GetActorPosition(enemy.actorId)), score));
         }
 
-        if (target == null || !protecting)
-            return SkillCastResult.NoTarget;
+        for (int i = 0; i < rescues.Count; i++)
+        {
+            var entry = rescues[i];
+            entry.score += (attackerCounts[entry.victim.actorId] - 1) * policy.extraAttacker;
+            rescues[i] = entry;
+        }
 
-        return Challenge(actor, target) ? SkillCastResult.Accepted : SkillCastResult.Unavailable;
+        rescues.Sort((left, right) =>
+        {
+            int order = right.score.CompareTo(left.score);
+            if (order != 0)
+                return order;
+
+            if (left.distance != right.distance)
+                return left.distance < right.distance ? -1 : 1;
+
+            return left.enemy.actorId.CompareTo(right.enemy.actorId);
+        });
+
+        foreach (var entry in rescues)
+        {
+            foreach (int id in policy.skills)
+            {
+                if (TryRescueSkill(id, entry.enemy, entry.distance))
+                    return true;
+            }
+        }
+
+        return false;
+    }
+
+    private bool TryRescueSkill(int id, IActor enemy, f64 distance)
+    {
+        if (!actor.TryGetSkill(id, out var owned) || owned is not ActorSkill skill || !skill.isEnabled
+            || skill.isPassive || skill.remainingCooldown > f64.Zero || distance < skill.minDistance
+            || distance > skill.maxDistance || SpellLocked(actor, id))
+            return false;
+
+        var definition = GetCombatSkill(actor, id);
+        if (!definition.rescueCast || definition.openerOnly && InCombat(actor)
+            || !MeetsSkillCondition(skill, playerWeapon) || !CanPay(actor, definition))
+            return false;
+
+        if (id == tauntId)
+            return Challenge(actor, enemy);
+
+        if (id == challengeShout)
+            return CastGuard(id) == SkillCastResult.Accepted;
+
+        if (skill.timeline == null || actor.currentSkillExecution != null)
+            return false;
+
+        monsterTargets.TryGetValue(actorId, out var previous);
+        monsterTargets[actorId] = enemy;
+        if (TryCastSkill(id) == SkillCastResult.Accepted)
+            return true;
+
+        if (previous == null)
+            monsterTargets.Remove(actorId);
+        else
+            monsterTargets[actorId] = previous;
+
+        return false;
     }
 
     /// <summary>Taunt a single invader and retain a threat lead after forced targeting expires.</summary>
@@ -318,20 +473,15 @@ public abstract partial class PartyVirtualWorld
             definition.effects.momentarys))
             return false;
 
-        if (!monsterTargets.TryGetValue(enemy.actorId, out var victim) || victim != guard)
-        {
-            enemy.InterruptSkill();
-            enemy.input.Reset();
-            monsterControls[enemy.actorId].Stop();
-            monsterTargets[enemy.actorId] = guard;
-        }
-
         skill.remainingCooldown = skill.cooldown;
         Engage(guard);
         if (training.TryGetValue(guard.actorId, out var state))
             Reduce(guard, tauntId, f64.FromInt(state[25011]));
 
-        monsterControls[enemy.actorId].TakeLead(guard, guard == actor ? 0 : 2);
+        if (guard == actor)
+            statistics?.Cast(tauntId, true);
+
+        ClaimTarget(guard, enemy, definition);
         guardVisual?.Invoke(guard.actorId, enemy.actorId, tauntId);
 
         return true;

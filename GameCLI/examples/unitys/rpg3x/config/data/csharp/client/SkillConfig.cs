@@ -91,6 +91,18 @@ namespace Config
         public string TargetMode { get; private set; }
 
         /// <summary>
+        /// 仅开战施放
+        /// </summary>
+        [JsonProperty]
+        public int OpenerOnly { get; private set; }
+
+        /// <summary>
+        /// 可自动救援
+        /// </summary>
+        [JsonProperty]
+        public int RescueCast { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (Skill exists)

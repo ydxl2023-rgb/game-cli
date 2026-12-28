@@ -73,15 +73,15 @@ public abstract partial class PartyVirtualWorld
             && caster.campId != target.campId && monsters.ContainsKey(target.actorId))
         {
             int threat = caster.TryGetSkill(tauntId, out var taunt) && taunt.isEnabled ? 200 : 100;
+            if (caster == actor && guardPolicy != null && playerWeapon == SkillCastCondition.SwordShield && skill.guardThreat > 0)
+                threat = sweepRank > 0 ? guardPolicy.sweepThreat : skill.guardThreat;
+
             if (training.TryGetValue(caster.actorId, out var owner))
             {
                 threat += owner[25008] * 3 + owner[20206] * 10 - owner[22203] * 10 - owner[23203] * 12;
                 if (id == 13002 && Aura(caster, 23215) != null)
                     threat = 0;
             }
-
-            if (sweepRank > 0)
-                threat = threat * 3 / 2;
 
             if (threat > 0)
                 monsterControls[target.actorId].AddHatred(caster, -result.hpChange * f64.Ratio(threat, 100));
@@ -131,13 +131,13 @@ public abstract partial class PartyVirtualWorld
         BattleEffect.Execute(effects, target, caster, effects.AllocateSourceId(),
             skill.skill.skillId, skill.effects.effects);
 
-        if (caster == actor && id == 11001 && sweepRank == 0 && control != null
+        if (caster == actor && guardPolicy != null && id == 11001 && sweepRank == 0 && control != null
             && playerWeapon == SkillCastCondition.SwordShield && training.TryGetValue(actorId, out var talents))
         {
             if (talents[25006] > 0)
             {
-                var enemies = Nearby(actor.enemies, position, f64.FromInt(3))
-                    .Where(unit => unit != target && monsters.ContainsKey(unit.actorId)).Take(2).ToArray();
+                var enemies = GuardTargets(guardPolicy.sweepRadius)
+                    .Where(unit => unit != target).Take(guardPolicy.sweepTargets).ToArray();
 
                 foreach (var enemy in enemies)
                     ApplyDamage(actor, enemy, skill, executionId, entry, sweepRank: talents[25006]);

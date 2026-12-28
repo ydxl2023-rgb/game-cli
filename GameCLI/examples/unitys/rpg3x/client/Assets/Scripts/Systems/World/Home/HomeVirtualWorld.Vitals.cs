@@ -75,11 +75,13 @@ public abstract partial class PartyVirtualWorld
     }
 
     /// <summary>Use the actual change after shields, defense and health limits.</summary>
-    private void PublishImpact(IActor source, IActor target, f64 change, BattleDamageFlags flags = BattleDamageFlags.None)
+    private void PublishImpact(IActor source, IActor target, f64 change,
+        BattleDamageFlags flags = BattleDamageFlags.None, bool starvation = false)
     {
         if (target is BuildingActor)
             return;
 
+        statistics?.Impact(actor, source, target, change, starvation);
         if (change < f64.Zero && source.campId != target.campId)
         {
             if (PowerOf(source) == BattlePower.Rage)
@@ -96,6 +98,7 @@ public abstract partial class PartyVirtualWorld
         EmitCommand(new RenderCommand(RenderOp.CombatText, target.actorId, new CombatReadout
         {
             amount = change < f64.Zero ? -amount : amount,
+            starvation = starvation,
             flags = flags
         }));
     }

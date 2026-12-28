@@ -133,6 +133,12 @@ namespace Config
         public string MissingFields { get; private set; }
 
         /// <summary>
+        /// 掉落组ID（0无掉落）
+        /// </summary>
+        [JsonProperty]
+        public int DropId { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (Character exists)

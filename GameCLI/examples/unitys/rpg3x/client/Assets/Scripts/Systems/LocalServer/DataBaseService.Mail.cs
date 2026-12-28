@@ -118,7 +118,7 @@ public sealed partial class DataBaseService
             }
             else if (trading && request.action == MailAction.Approve)
             {
-                var valid = MailTerms.Quote(request.id, request.option, wood, locked, out long logs, out long coins);
+                var valid = MailTerms.Quote(request.id, request.option, out long logs, out long coins);
                 if (request.id == VillageLetter.Timber && (long)session.Scalar(
                     "SELECT count(*) FROM village_order WHERE stage=? AND letter=? AND serial=?",
                     (int)CustomerStage.Waiting, (int)request.id, request.serial) == 0)
@@ -128,9 +128,8 @@ public sealed partial class DataBaseService
                 else if ((long)session.Scalar(
                     "SELECT count(*) FROM village_mail WHERE id=? AND stage=1", (int)request.id) == 0)
                     result.error = "这封信已处理或尚未领取。";
-                else if ((logs < 0 && wood + logs < locked)
-                    || (coins < 0 && gold + coins < TaskParameters.GetReserve(tasks, 70001)))
-                    result.error = "可用资源不足，主线预留不能动用。";
+                else if (wood + logs < 0 || gold + coins < 0)
+                    result.error = "库存不足。";
                 else
                 {
                     if (logs != 0)

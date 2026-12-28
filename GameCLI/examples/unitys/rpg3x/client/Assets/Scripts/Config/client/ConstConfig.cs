@@ -130,6 +130,9 @@ namespace Config
         public const int CONST_ROGUE_INTERRUPT = 90020;
         public const int CONST_PRIEST_PLAN = 90021;
         public const int CONST_PRIEST_AI = 90022;
+        public const int CONST_TOWN_PRODUCTS = 90023;
+        public const int CONST_THREAT_SWITCH = 90024;
+        public const int CONST_PLAYER_STATISTICS = 90025;
         /// <summary>
         /// config ConstConfig table
         /// </summary>

@@ -105,6 +105,11 @@ public sealed partial class DataBaseService
                 tasks.TryGetValue(id, out var pending) && !pending.claimed))
                 continue;
 
+            if (rule.Mode == "Restock" && products.Menu(request.facilityId).Any(item =>
+                item.id != request.materialId && (ProductBalance(session, item.id) > 0
+                    || (long)session.Scalar("SELECT COUNT(*) FROM production_orders WHERE output_id=?", item.id) > 0)))
+                continue;
+
             if ((rule.Mode == "Restock" || optional) && request.materialId > 0 && (long)session.Scalar(
                 "SELECT COUNT(*) FROM production_orders WHERE facility_id=? AND output_id=?",
                 request.facilityId, request.materialId) > 0)

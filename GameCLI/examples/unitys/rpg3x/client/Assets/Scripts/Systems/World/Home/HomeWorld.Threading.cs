@@ -1,6 +1,7 @@
 using System;
 using Oathx.Battle;
 using Oathx.Widget;
+using Oathx.Entity;
 using Oathx.Battle.Maths;
 
 /// <summary>Host integration at fixed step boundaries.</summary>
@@ -11,6 +12,12 @@ public sealed partial class HomeWorld
 
     /// <summary>Last movement request identity for asynchronous rejection.</summary>
     private int moveRequest;
+#if UNITY_EDITOR
+    internal bool statisticsRequested;
+    internal PlayerStatistics editorStatistics;
+#endif
+    private int clickedTask;
+    private int taskClicks;
 
     /// <summary>Ground plane of the last delivered player sample.</summary>
     private float sampleHeight;
@@ -38,7 +45,6 @@ public sealed partial class HomeWorld
             return;
 
         CancelTaskRoute();
-        leavingPickup = false;
         pendingFacility = 0;
         pendingPlot = 0;
         ShowTaskFeedback("暂时无法到达该位置");
@@ -49,12 +55,15 @@ public sealed partial class HomeWorld
     {
         var world = logic;
         long hour = world.clock.time.totalMinutes / 60;
-        if (hour == checkpointHour && presentedRevision == world.eventRevision)
+        int revision = presentation.pickupRevision;
+        if (hour == checkpointHour && presentedRevision == world.eventRevision
+            && checkpoint != null && savedPickupRevision == revision)
             return;
 
         checkpointHour = hour;
         presentedRevision = world.eventRevision;
-        checkpoint = world.CaptureWorld();
+        savedPickupRevision = revision;
+        checkpoint = CaptureWorld();
     }
 
     /// <summary>Pass a value copy of the current steering input to the simulation.</summary>
@@ -82,6 +91,13 @@ public sealed partial class HomeWorld
         if (isClosing || isClosed)
             return;
 
+        if (world.blockedApproach != 0)
+        {
+            RejectMove(world.blockedApproach);
+            world.blockedApproach = 0;
+        }
+
+        SyncChiefControls();
         if (loadedWeapon != null)
             OnWeaponFrame();
 
@@ -92,6 +108,9 @@ public sealed partial class HomeWorld
             int enemyId = 0;
             var target = departure == null ? null : world.GetOpponent(presentation.recentOpponent, out enemyId);
 
+            hud.canGuide = departure == null && world.canGuideChief && target == null
+                && !presentation.officeOpen && !presentation.formationOpen && productionSite == 0;
+            hud.ShowSatiety(world.chiefSatiety, world.chiefStarving);
             hud.ShowCombat(world.actor, target, hero.configurationId, enemyId);
             hud.ShowChallenge(world.actor, world.chiefInRange && weaponIndex != 0 && !menuVisible);
         }
@@ -111,6 +130,19 @@ public sealed partial class HomeWorld
             presentation.ShowBuildingRepair(repair.id, remaining, (float)(repair.end - world.currentTick) / repair.ticks);
         }
 
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        world.statistics.Observe(master, guideRequested && world.travellingForTask, clickedTask, taskClicks);
+        taskClicks = 0;
+#if UNITY_EDITOR
+        if (statisticsRequested)
+        {
+            editorStatistics = world.statistics.Capture();
+            statisticsRequested = false;
+        }
+#endif
+
+        AdvanceForage(steps);
+        AdvanceFlower(steps);
         AdvanceStory(steps);
         if (actions.Count == 0 && pendingLetter == null)
             AdvanceActivity(steps);
@@ -122,6 +154,9 @@ public sealed partial class HomeWorld
     /// <param name="configuration">Simulation-owned configuration.</param>
     private void PrepareSkills(PartyVirtualWorldConfigure configuration)
     {
+        configuration.threatSwitch = Newtonsoft.Json.JsonConvert.DeserializeObject<ThreatSwitchPolicy>(
+            Config.Excel.propConstById(Config.Excel.CONST_THREAT_SWITCH).Value);
+
         configuration.priest = Newtonsoft.Json.JsonConvert.DeserializeObject<PriestPolicy>(
             Config.Excel.propConstById(Config.Excel.CONST_PRIEST_AI).Value);
 

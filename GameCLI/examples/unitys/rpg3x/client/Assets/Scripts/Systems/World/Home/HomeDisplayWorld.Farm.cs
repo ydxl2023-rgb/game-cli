@@ -41,6 +41,14 @@ public sealed partial class HomeDisplayWorld
         return facilityBounds[id].center;
     }
 
+    /// <summary>Center the draw control above the well using the same offset as building actions.</summary>
+    internal Vector3 WellTop(int id)
+    {
+        var bounds = facilityBounds[id];
+
+        return new Vector3(bounds.center.x, bounds.max.y, bounds.center.z);
+    }
+
     internal void CarryWater(bool full)
     {
         if (!bucket)
@@ -131,7 +139,11 @@ public sealed partial class HomeDisplayWorld
         bucket.SetPositionAndRotation(position, rotation);
 
         if (drawingWater)
+        {
+            DrawFromWell(position, rotation, forward);
+
             return;
+        }
 
         if (fightingFire)
         {
@@ -158,6 +170,33 @@ public sealed partial class HomeDisplayWorld
             point.y = Mathf.Lerp(mouth.y, end.y, t * t) + 0.25f * Mathf.Sin(t * Mathf.PI);
 
             drop.position = point;
+        }
+    }
+
+    /// <summary>Dip the bucket into the well and lift a short splash with the filled bucket.</summary>
+    private void DrawFromWell(Vector3 grip, Quaternion rotation, Vector3 forward)
+    {
+        float dip = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.24f, 0.48f, waterPhase));
+        float lift = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(0.52f, 0.89f, waterPhase));
+        var rim = waterTarget - forward * 0.22f;
+        var bucketPoint = Vector3.Lerp(grip, rim - Vector3.up * 0.18f, dip * (1f - lift));
+        bucket.SetPositionAndRotation(bucketPoint, Quaternion.Slerp(rotation, Quaternion.LookRotation(forward), lift));
+
+        for (int i = 0; i < droplets.Length; i++)
+        {
+            var drop = droplets[i];
+            float t = (waterPhase - 0.42f - i % 3 * 0.055f) / 0.32f;
+            bool visible = t > 0f && t < 1f;
+            if (drop.gameObject.activeSelf != visible)
+                drop.gameObject.SetActive(visible);
+
+            if (!visible)
+                continue;
+
+            float angle = i * (2f * Mathf.PI / droplets.Length);
+            var radial = new Vector3(Mathf.Cos(angle), 0, Mathf.Sin(angle));
+            drop.position = rim + radial * (0.14f + t * 0.56f) + Vector3.up * (2.6f * t * (1f - t));
+            drop.localScale = Vector3.one * (1.65f * (1f - t * t));
         }
     }
 }

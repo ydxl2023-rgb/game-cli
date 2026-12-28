@@ -179,6 +179,9 @@ public abstract partial class PartyVirtualWorld
 
     private sealed partial class MonsterControl
     {
+        /// <summary>Persistent hero identity for nutrition.</summary>
+        public int rosterId;
+
         /// <summary>One arrival per meal, including unsuccessful visits.</summary>
         public long lastMeal = -1;
 
@@ -455,10 +458,34 @@ public abstract partial class PartyVirtualWorld
             return true;
         }
 
+        /// <summary>Living guards defend the town even when the chief is down or a patient needs supplies.</summary>
+        /// <returns>Whether combat takes precedence over noncombat assignments.</returns>
+        private bool MustDefend()
+        {
+            if (!onDuty)
+                return false;
+
+            if (withLeader || activeAlarm || world.InCombat(owner))
+                return true;
+
+            var setting = (PartyVirtualWorldConfigure)world.configure;
+            foreach (int id in world.monsters.Keys)
+            {
+                if (world.deadActors.Contains(id))
+                    continue;
+
+                if (world.defenseMembers.Contains(id) || world.IsWithinDetection(owner, world.FindActor(id))
+                    || candidate.assistEnabled && ThreatensVillage(id, setting))
+                    return true;
+            }
+
+            return false;
+        }
+
         /// <summary>Recognize contacts in the village without revealing distant spawn points.</summary>
         private bool ThreatensVillage(int id, PartyVirtualWorldConfigure setting)
         {
-            if (world.monsterControls[id].hasEnteredVillage)
+            if (world.defenseMembers.Contains(id) || world.monsterControls[id].hasEnteredVillage)
                 return true;
 
             var point = world.GetActorPosition(id);
@@ -482,7 +509,8 @@ public abstract partial class PartyVirtualWorld
         /// <summary>Find a live invader already threatening the village, including after revival.</summary>
         private void ScanVillage()
         {
-            if (!candidate.assistEnabled || world.currentTick < nextScan || world.monsters.Count == 0)
+            if (world.currentTick < nextScan || world.monsters.Count == 0
+                || !candidate.assistEnabled && world.defenseMembers.Count == 0)
                 return;
 
             nextScan = world.currentTick + f64.CeilToInt(f64.Ratio(1, 2) / world.deltaTime);
@@ -490,7 +518,7 @@ public abstract partial class PartyVirtualWorld
             var nearest = f64.Zero;
             foreach (int id in world.monsters.Keys)
             {
-                if (world.deadActors.Contains(id))
+                if (world.deadActors.Contains(id) || !candidate.assistEnabled && !world.defenseMembers.Contains(id))
                     continue;
 
                 var enemy = world.FindActor(id);
@@ -544,7 +572,8 @@ public abstract partial class PartyVirtualWorld
 
             return owner.TryGetSkill(chargeSkillId, out var skill) && skill is ActorSkill charge
                 && charge.isEnabled && charge.autoCast
-                && charge.remainingCooldown <= f64.Zero && !world.InCombat(owner)
+                && charge.remainingCooldown <= f64.Zero
+                && (!world.GetCombatSkill(owner, chargeSkillId).openerOnly || !world.InCombat(owner))
                 && world.IsWithinDetection(owner, attacker, charge);
         }
 
@@ -562,6 +591,9 @@ public abstract partial class PartyVirtualWorld
 
             var position = world.GetActorPosition(owner.actorId);
             entryRetry -= deltaTime;
+
+            if (attacker == null && !engaged)
+                ScanVillage();
 
             if (woodPost.HasValue && !engaged && attacker == null
                 && !owner.enemies.Any(enemy => enemy.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero
@@ -593,9 +625,6 @@ public abstract partial class PartyVirtualWorld
                     return BehaviorStatus.Running;
                 }
             }
-
-            if (attacker == null && !engaged)
-                ScanVillage();
 
             if (attacker != null && !CanEngageAttacker())
             {
@@ -646,8 +675,22 @@ public abstract partial class PartyVirtualWorld
             var setting = (PartyVirtualWorldConfigure)world.configure;
             var post = setting.diningPost;
             bool invited = world.invitedDiner == owner.actorId;
-            bool scheduled = world.diningOpen && world.mealTime > lastMeal
-                && (lastMeal < 0 || world.mealTime - lastMeal >= setting.mealWindow);
+            long now = world.clock.time.totalMinutes;
+            var kitchen = world.kitchen;
+            bool scheduled = false;
+            if (world.diningOpen && kitchen != null)
+            {
+                int units = world.Nutrition(rosterId, now).units;
+                scheduled = (lastMeal < 0 || now - lastMeal >= kitchen.retry)
+                    && (units < kitchen.hungry * 60 || units < kitchen.initial * 60 && world.mealTime > lastMeal);
+            }
+            if (world.EatingDish(rosterId) != 0)
+            {
+                Stop();
+
+                return true;
+            }
+
             if ((!invited && !scheduled) || !world.IsFacilityUnlocked(post.facilityId)
                 || world.deadActors.Contains(post.buildingId))
             {
@@ -674,7 +717,7 @@ public abstract partial class PartyVirtualWorld
                     lastMeal = world.clock.time.totalMinutes;
                 }
                 else
-                    lastMeal = world.mealTime;
+                    lastMeal = now;
 
                 diningUntil = world.currentTick + setting.mealTicks;
                 world.eventRevision++;

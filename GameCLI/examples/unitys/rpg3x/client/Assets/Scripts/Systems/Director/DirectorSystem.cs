@@ -63,6 +63,22 @@ public static class DirectorSystem
         return false;
     }
 
+    /// <summary>Resolve the workplace needed before a local objective can be performed.</summary>
+    public static int RequiredBuilding(TaskParameters step, CampfireRules fire)
+    {
+        if (step == null || step.trigger == "HeroDeath")
+            return 0;
+
+        if (step.guide == "Hearth" && step.shortageGuide == "Board")
+            return fire.buildingId;
+
+        int id = step.requiredFacilityId;
+        if (id == 0 && step.pickupRadius == 0 && (step.activity || step.partySize > 0))
+            id = step.facilityId;
+
+        return id > 0 && Config.Excel.facilityConfig.TryGetValue(id, out var facility) ? facility.BuildingId : 0;
+    }
+
     /// <summary>Only an empty task bar or a configured idle task admits random errands.</summary>
     public static bool IsIdle(TaskData task)
     {
@@ -129,7 +145,7 @@ public static class DirectorSystem
                     continue;
                 }
 
-                int score = 0;
+                int score = objective.priority;
                 if (rule != null)
                     score = rule.Interrupt == 0 ? -1 : rule.Priority;
 

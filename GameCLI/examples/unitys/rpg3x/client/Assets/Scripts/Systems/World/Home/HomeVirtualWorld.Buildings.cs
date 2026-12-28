@@ -40,6 +40,40 @@ public abstract partial class PartyVirtualWorld
     /// <summary>Construction deadlines sampled only after the worker completes its batch.</summary>
     public IReadOnlyList<(int id, long end, int ticks)> buildingRepairs => repairs;
 
+    /// <summary>Only previously installed buildings can require a combat repair.</summary>
+    internal bool NeedsRebuild(int id)
+    {
+        return deadActors.Contains(id) && TryFindActor(id, out var actor) && actor is BuildingActor;
+    }
+
+    /// <summary>Offer spare boards while at least one repair still needs payment.</summary>
+    internal bool NeedsRepairWood(int hearthId)
+    {
+        if (NeedsRebuild(hearthId) && !IsRebuilding(hearthId))
+            return true;
+
+        foreach (var site in Config.Excel.facilityConfig.Values)
+        {
+            if (site.BuildingId != 0 && IsFacilityUnlocked(site.ID)
+                && NeedsRebuild(site.BuildingId) && !IsRebuilding(site.BuildingId))
+                return true;
+        }
+
+        return false;
+    }
+
+    /// <summary>Read the current construction list without allocating a predicate each frame.</summary>
+    internal bool IsRebuilding(int id)
+    {
+        foreach (var repair in repairs)
+        {
+            if (repair.id == id)
+                return true;
+        }
+
+        return false;
+    }
+
     /// <summary>Keep destroyed buildings out of combat until construction finishes.</summary>
     /// <param name="buildingId">Identity of the damaged scene building.</param>
     /// <returns>Whether the simulation accepted this repair.</returns>
@@ -96,16 +130,14 @@ public abstract partial class PartyVirtualWorld
         RegisterActorFactory(buildingActorType, new BuildingActorFactory());
         foreach (var item in setting.buildings)
         {
-            var value = (BuildingActor)AddActor(buildingActorType, item.buildingId, item.campId);
-            value.min = item.min;
-            value.max = item.max;
-            value.AddProperty((int)UnitProperty.MaxHp, item.maxHp);
-            value.AddProperty((int)UnitProperty.Hp, item.hp);
-            value.AddProperty((int)UnitProperty.Defense, item.defense);
-            SetActorPosition(value.actorId, item.position);
-            EmitCommand(RenderCommand.CreateHealth(value.actorId,
-                value.GetPropertyValue((int)UnitProperty.Hp), item.maxHp));
-            PublishDeath(value);
+            if (item.pendingFacilityId != 0)
+            {
+                ReserveActorId(item.buildingId);
+
+                continue;
+            }
+
+            RegisterBuilding(item, item.hp);
         }
 
         if (setting.checkpoint != null)
@@ -120,6 +152,42 @@ public abstract partial class PartyVirtualWorld
         RefreshInvasionTarget(setting);
     }
 
+    /// <summary>Only constructed buildings participate in targeting and area effects.</summary>
+    private void RegisterBuilding(WorldBuildingConfigure item, f64 hp)
+    {
+        var value = (BuildingActor)AddActor(buildingActorType, item.buildingId, item.campId);
+        value.min = item.min;
+        value.max = item.max;
+        value.AddProperty((int)UnitProperty.MaxHp, item.maxHp);
+        value.AddProperty((int)UnitProperty.Hp, hp);
+        value.AddProperty((int)UnitProperty.Defense, item.defense);
+        SetActorPosition(value.actorId, item.position);
+        EmitCommand(RenderCommand.CreateHealth(value.actorId,
+            value.GetPropertyValue((int)UnitProperty.Hp), item.maxHp));
+        PublishDeath(value, restoring: true);
+    }
+
+    /// <summary>First construction starts at full health regardless of stale ruin damage in older saves.</summary>
+    private void UnlockBuildings(PartyVirtualWorldConfigure setting)
+    {
+        bool changed = false;
+        foreach (var item in setting.buildings)
+        {
+            if (item.pendingFacilityId == 0 || !IsFacilityUnlocked(item.pendingFacilityId))
+                continue;
+
+            RegisterBuilding(item, item.maxHp);
+            item.pendingFacilityId = 0;
+            changed = true;
+        }
+
+        if (changed)
+        {
+            RefreshInvasionTarget(setting);
+            eventRevision++;
+        }
+    }
+
     /// <summary>Prefer the spring, then the closest surviving building to its footprint.</summary>
     /// <param name="setting">Home building and wave definitions.</param>
     private void RefreshInvasionTarget(PartyVirtualWorldConfigure setting)
@@ -128,7 +196,7 @@ public abstract partial class PartyVirtualWorld
             return;
 
         var origin = GetActorPosition(center.actorId);
-        var next = setting.buildings.Where(item => item.campId == center.campId)
+        var next = setting.buildings.Where(item => item.pendingFacilityId == 0 && item.campId == center.campId)
             .Select(item => (BuildingActor)FindActor(item.buildingId))
             .Where(value => value.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero)
             .OrderByDescending(value => value == center)

@@ -18,6 +18,9 @@ namespace Oathx.Battle
         /// <summary>Whether the current motion permits skill input.</summary>
         bool attackWindowOpen { get; }
 
+        /// <summary>Whether the full hit timeline is still playing, independent of the attack window.</summary>
+        bool isReacting { get; }
+
         /// <summary>Begin a reaction and dispatch its first frame immediately.</summary>
         bool PlayHit(SkillTimeline timeline);
 

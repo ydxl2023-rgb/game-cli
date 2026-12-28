@@ -568,6 +568,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8403272849762149816}
+  - {fileID: 8172352011023450001}
   m_Father: {fileID: 4094162886883630826}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -3262,6 +3263,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95b70312c8ed56940841bd6399d350d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  counterPaper: {fileID: 21300000, guid: c2ff4862f5405764bbe593fa92cff34a, type: 3}
   heroPlate: {fileID: 3521610888521673842, guid: 80e74d1d2f39f6940a384bffa7614d5a, type: 3}
   monsterPlate: {fileID: 6631559024828762825, guid: 452e3c7cf20e6de4ab1790f67b74d85f, type: 3}
   bossPlate: {fileID: 847836702995122706, guid: 6807d6b31df94964e88fe08ec3643981, type: 3}
@@ -3282,14 +3284,154 @@ MonoBehaviour:
     icon: {fileID: 21300000, guid: 51a67b15fb084c4894bf4ca8e324f8eb, type: 3}
     prefab: {fileID: 2030976489300344685, guid: ab965a8875f6415baec32000be0021dc, type: 3}
   - resource: 77011
-    icon: {fileID: 21300000, guid: 6a83723b23c49f247b3903968b29bc0d, type: 3}
+    icon: {fileID: 213077011, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
     prefab: {fileID: 0}
   - resource: 77111
     icon: {fileID: 21300000, guid: 6a83723b23c49f247b3903968b29bc0d, type: 3}
     prefab: {fileID: 0}
+  - resource: 78105
+    icon: {fileID: 213078105, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81003
+    icon: {fileID: 213081003, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81004
+    icon: {fileID: 213081004, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81005
+    icon: {fileID: 213081005, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81006
+    icon: {fileID: 213081006, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81007
+    icon: {fileID: 213081007, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81008
+    icon: {fileID: 213081008, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81009
+    icon: {fileID: 213081009, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81010
+    icon: {fileID: 213081010, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81011
+    icon: {fileID: 213081011, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81012
+    icon: {fileID: 213081012, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81013
+    icon: {fileID: 213081013, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81014
+    icon: {fileID: 213081014, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81015
+    icon: {fileID: 213081015, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81016
+    icon: {fileID: 213081016, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81017
+    icon: {fileID: 213081017, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81018
+    icon: {fileID: 213081018, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81019
+    icon: {fileID: 213081019, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81020
+    icon: {fileID: 213081020, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81021
+    icon: {fileID: 213081021, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81022
+    icon: {fileID: 213081022, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81023
+    icon: {fileID: 213081023, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81024
+    icon: {fileID: 213081024, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81025
+    icon: {fileID: 213081025, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81101
+    icon: {fileID: 213081101, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81102
+    icon: {fileID: 213081102, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81103
+    icon: {fileID: 213081103, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81104
+    icon: {fileID: 213081104, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81105
+    icon: {fileID: 213081105, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81106
+    icon: {fileID: 213081106, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81107
+    icon: {fileID: 213081107, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81108
+    icon: {fileID: 213081108, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81109
+    icon: {fileID: 213081109, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81110
+    icon: {fileID: 213081110, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81111
+    icon: {fileID: 213081111, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81201
+    icon: {fileID: 213081201, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81202
+    icon: {fileID: 213081202, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81203
+    icon: {fileID: 213081203, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81204
+    icon: {fileID: 213081204, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81205
+    icon: {fileID: 213081205, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81206
+    icon: {fileID: 213081206, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81207
+    icon: {fileID: 213081207, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81208
+    icon: {fileID: 213081208, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81209
+    icon: {fileID: 213081209, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81210
+    icon: {fileID: 213081210, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
+  - resource: 81211
+    icon: {fileID: 213081211, guid: 0914f8b9205a4512822366b40e3bd381, type: 3}
+    prefab: {fileID: 0}
   mailTemplate: {fileID: 4999131979180621711, guid: 2a9822b6e2c72604b83593e81f9b384f, type: 3}
+  heroMenuIcon: {fileID: 500033884226359576}
   village: {fileID: 1459438369951505106}
   portrait: {fileID: 8274734309945198594}
+  hungerMask: {fileID: 8172352011023450003}
   pending:
   - {fileID: 8198938872284115971}
   - {fileID: 478855375254185479}
@@ -4804,6 +4946,81 @@ MonoBehaviour:
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!1 &8172352011023450000
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8172352011023450001}
+  - component: {fileID: 8172352011023450002}
+  - component: {fileID: 8172352011023450003}
+  m_Layer: 5
+  m_Name: HungerMask
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &8172352011023450001
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8172352011023450000}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 395143484625377554}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 123, y: 123}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &8172352011023450002
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8172352011023450000}
+  m_CullTransparentMesh: 1
+--- !u!114 &8172352011023450003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8172352011023450000}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 68bf93faecec15341852b7f31da8d2bd, type: 3}
+  m_Type: 3
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 1
+  m_FillAmount: 0
   m_FillClockwise: 1
   m_FillOrigin: 0
   m_UseSpriteMesh: 0

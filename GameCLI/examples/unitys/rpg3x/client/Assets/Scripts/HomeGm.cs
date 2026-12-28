@@ -78,25 +78,9 @@ public sealed partial class DataBaseService
             }
             else
             {
-                var template = Excel.itemConfig[id];
                 var bag = ReadBag(session);
-                int capacity = BagEntity.baseCapacity + bag.packs.Sum(pack => Excel.itemConfig[pack.propId].Value);
-                if (count > capacity - bag.items.Count)
-                    throw new InvalidOperationException($"背包剩余 {capacity - bag.items.Count} 格，本次未发放");
-
-                for (int i = 0; i < count; i++)
-                {
-                    var item = template.PartType > 0 ? CreateDrop(id, power) : new ItemData
-                    {
-                        guid = Guid.NewGuid().ToString("N"),
-                        propId = id,
-                        quality = template.Quality,
-                        level = template.Level
-                    };
-
-                    InsertItem(session, item, null, 0);
-                    bag.items.Add(item);
-                }
+                if (!StoreItems(session, bag, id, count, power))
+                    throw new InvalidOperationException("背包剩余格数不足，本次未发放");
 
                 result.bag = bag;
                 result.balance = new TaskResource

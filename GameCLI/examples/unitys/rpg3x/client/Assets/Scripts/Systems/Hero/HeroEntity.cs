@@ -9,6 +9,9 @@ using Newtonsoft.Json.Linq;
 /// </summary>
 public sealed class HeroEntity : UnitEntity
 {
+    /// <summary>Last committed village satiety, from zero to one hundred.</summary>
+    public int satiety { get; internal set; } = TownProducts.current?.initial ?? 80;
+
     /// <summary>
     /// Current persistent progression level.
     /// </summary>
@@ -507,6 +510,17 @@ public sealed class HeroEntity : UnitEntity
         Restore(candidate);
 
         return true;
+    }
+
+    /// <summary>Apply the server's confirmed wear to the same item instances.</summary>
+    /// <param name="changes">Remaining durability by item GUID.</param>
+    internal void ApplyDurability(IReadOnlyDictionary<string, int> changes)
+    {
+        foreach (var item in equipment.Values)
+        {
+            if (changes.TryGetValue(item.guid, out int percent))
+                item.durability = percent;
+        }
     }
 
     /// <summary>

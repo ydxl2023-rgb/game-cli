@@ -16,6 +16,9 @@ public enum TaskType
 /// <summary>Reusable facility interaction parameters stored in the task configuration.</summary>
 public sealed class TaskParameters
 {
+    /// <summary>Foreground priority for chapter tasks without a director rule.</summary>
+    public int priority { get; set; }
+
     /// <summary>Optional unique role supplying shared village settings.</summary>
     public string binding { get; set; }
 
@@ -259,7 +262,9 @@ public sealed class TaskParameters
 
         if (pickupCount > 0 && pickupCount < pickupPoints.Length)
         {
-            var random = new System.Random(unchecked((int)created ^ taskId));
+            // Requests for the same herb share one patch, including director errands.
+            int seed = Config.Excel.taskConfig[taskId].Rewards[0].Id;
+            var random = new System.Random(unchecked((int)created ^ seed));
             for (int i = 0; i < pickupCount; i++)
             {
                 int index = random.Next(i, pickupPoints.Length);
@@ -309,8 +314,8 @@ public sealed class TaskParameters
     public int guideAfterRepair
     { get; set; }
 
-    /// <summary>Begin the handoff automatically when the recipient is in reach.</summary>
-    public bool autoDeliver
+    /// <summary>Counter product whose material button submits this objective.</summary>
+    public int deliveryProductId
     { get; set; }
 
     /// <summary>Walk from the tent entrance to the healer before settling the fee.</summary>
@@ -437,10 +442,6 @@ public sealed class TaskParameters
 
     /// <summary>Duration of the main interaction in seconds.</summary>
     public int duration
-    { get; set; }
-
-    /// <summary>Use spare ingredients for another batch after the first delivery.</summary>
-    public bool autoProduce
     { get; set; }
 
     /// <summary>Track progress without occupying the task bar.</summary>

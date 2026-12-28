@@ -11,8 +11,30 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Visit actions by source task.</summary>
     private readonly Dictionary<int, Text> recipeLabels = new Dictionary<int, Text>();
 
+    /// <summary>Committed material flights waiting for the counter to close.</summary>
+    private readonly Queue<(int facility, int item)> deliveries = new();
+
+    /// <summary>Spacing between ingredient icons in the same delivery.</summary>
+    private float deliveryDelay;
+
+    internal void QueueDelivery(int facilityId, int resource)
+    {
+        deliveries.Enqueue((facilityId, resource));
+    }
+
+    /// <summary>Active catalog and its visit controls.</summary>
+    private UIProductCounter counter;
+
     /// <summary>Container for the visit controls.</summary>
     private GameObject visit;
+
+    /// <summary>Send the purchased goods above the counter to the hero menu.</summary>
+    internal void ShowPurchase(int resource)
+    {
+        var icon = pickupHud.heroMenuIcon;
+        var end = pickupHud.transform.InverseTransformPoint(icon.TransformPoint(icon.rect.center));
+        LaunchItem(pickupHud.purchaseOrigin, end, false, resource, true);
+    }
 
     /// <summary>Only a standing kitchen can emit cooking smoke.</summary>
     internal void SetCooking(int facilityId, bool active)
@@ -26,10 +48,20 @@ public sealed partial class HomeDisplayWorld
     /// <param name="recipes">Recipe task identifiers.</param>
     /// <param name="order">Order handler.</param>
     /// <param name="close">Dismiss handler.</param>
-    public void ShowRecipes(Config.Facility facility, int[] recipes, Func<int, bool> order, Action close)
+    /// <param name="trade">Submit a catalog transaction.</param>
+    public void ShowRecipes(Config.Facility facility, int[] recipes, Func<int, bool> order, Action close,
+        Action<TaskOperation, int> trade)
     {
         UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud);
         visit = hud.CreateNpcVisit(facility.Function, CommonText.GetConfigured(facility.Name), close);
+        var rules = TownProducts.current;
+        if (facility.ID == rules.shop || rules.Menu(facility.ID).Length > 0)
+        {
+            counter = new UIProductCounter(hud, visit, facility.ID, close, trade);
+
+            return;
+        }
+
         if (facility.ID == healerId)
         {
             var template = repairWidgetTemplate.transform.Find("RoundRevive").GetComponent<Button>();
@@ -47,7 +79,11 @@ public sealed partial class HomeDisplayWorld
             float y = (i / 2 - (recipes.Length > 2 ? 0.5f : 0f)) * 240 + 48;
             var position = new Vector2(x, y);
             var button = VisitButton(visit, "ProductionRecipe_" + id, position, Config.Excel.taskConfig[id].Condition);
-            button.onClick.AddListener(() => order(id));
+            button.onClick.AddListener(() =>
+            {
+                hud.purchaseOrigin = hud.transform.InverseTransformPoint(button.transform.position);
+                order(id);
+            });
             recipeLabels.Add(id, ActionLabel(button));
         }
 
@@ -56,12 +92,25 @@ public sealed partial class HomeDisplayWorld
         exit.onClick.AddListener(() => close());
     }
 
+    /// <summary>Advance the active row without rebuilding the counter.</summary>
+    internal void UpdateProductionProgress()
+    {
+        counter?.UpdateProgress();
+    }
+
     /// <summary>Show stock, costs and the time to the next delivery.</summary>
     /// <param name="master">Authoritative inventory.</param>
     /// <param name="count">Pending orders.</param>
     /// <param name="seconds">Next delivery countdown.</param>
     public void RefreshRecipes(MasterEntity master, int count, int seconds)
     {
+        if (counter != null)
+        {
+            counter.Refresh(master);
+
+            return;
+        }
+
         foreach (var pair in recipeLabels)
         {
             var task = Config.Excel.taskConfig[pair.Key];
@@ -82,7 +131,12 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Release all controls for this visit.</summary>
     public void HideRecipes()
     {
+        if (counter != null && UISystem.GetSingleton().TryGetWidget<UIWorldTime>(out var clock))
+            clock.SetVisible(true);
+
+        counter = null;
         recipeLabels.Clear();
+        visit.SetActive(false);
         UnityEngine.Object.Destroy(visit);
         visit = null;
     }

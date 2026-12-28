@@ -368,6 +368,13 @@ namespace Oathx.Battle
             return CreateActor(actorType, actorId, campId, F64Vector3D.Zero);
         }
 
+        /// <summary>Keep generated summon IDs above actors reserved for later registration.</summary>
+        /// <param name="actorId">Authored identity to reserve.</param>
+        protected void ReserveActorId(int actorId)
+        {
+            nextActorId = Math.Max(nextActorId, actorId);
+        }
+
         /// <summary>Check whether a world-local creation policy is registered.</summary>
         /// <param name="actorType">Factory key.</param>
         /// <returns>Whether the factory exists.</returns>
@@ -571,7 +578,7 @@ namespace Oathx.Battle
             if (actorId <= 0 || actors.ContainsKey(actorId))
                 throw new InvalidOperationException("Actor ID is invalid or duplicated.");
 
-            nextActorId = Math.Max(nextActorId, actorId);
+            ReserveActorId(actorId);
             var factory = factories[actorType];
             var actor = factory.CreateActor(actorId, campId);
             if (actor == null || actor.actorId != actorId || actor.campId != campId)

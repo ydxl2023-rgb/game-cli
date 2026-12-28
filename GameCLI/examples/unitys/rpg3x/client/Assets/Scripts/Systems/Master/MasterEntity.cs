@@ -30,6 +30,9 @@ public sealed class MasterEntity : XEntity
         if (rewards.bag != null)
             bag.Restore(rewards.bag);
 
+        foreach (var balance in rewards.lootBalances)
+            ApplyBalance(balance);
+
         ApplyBalance(rewards.balance);
         revision = rewards.revision;
 
@@ -96,6 +99,15 @@ public sealed class MasterEntity : XEntity
         set
         {
             worldCheckpoint = CopyWorld(value);
+            if (value != null)
+            {
+                foreach (var pair in value.nutrition)
+                {
+                    if (heros.TryGetValue(pair.Key, out var hero))
+                        hero.satiety = pair.Value.units / 60;
+                }
+            }
+
             foreach (var building in buildings.Values)
                 building.Destroy();
 
@@ -226,9 +238,9 @@ public sealed class MasterEntity : XEntity
         production = CopyOrders(data.production);
         tasks.Apply(data.tasks);
         unlockedFacilities = new HashSet<int>(data.unlockedFacilities);
+        heros = nextHeros;
         homeWorld = data.homeWorld;
         bag.Restore(data.bag);
-        heros = nextHeros;
         resources = nextResources;
         crops = data.crops ?? new Dictionary<int, long>();
         chapters = nextChapters;
@@ -427,6 +439,28 @@ public sealed class MasterEntity : XEntity
         return 0;
     }
 
+    /// <summary>Resolve queued counter and task recipes in server completion order.</summary>
+    public IEnumerable<(int product, int seconds, long finish)> GetProductionOrders(int facilityId, long now)
+    {
+        foreach (var order in production)
+        {
+            if (order.facilityId != facilityId || order.finishAt <= now)
+                continue;
+
+            if (order.taskId < 0)
+            {
+                var product = Array.Find(TownProducts.current.Menu(facilityId), item => item.id == -order.taskId);
+                yield return (product.id, product.seconds, order.finishAt);
+
+                continue;
+            }
+
+            var recipe = TaskParameters.Definition(order.taskId);
+            int duration = recipe.productionSeconds > 0 ? recipe.productionSeconds : recipe.duration;
+            yield return (Config.Excel.taskConfig[order.taskId].Rewards[0].Id, duration, order.finishAt);
+        }
+    }
+
     /// <summary>Count orders at one facility.</summary>
     /// <param name="facilityId">Configured facility.</param>
     /// <returns>Pending orders including the active one.</returns>
@@ -536,7 +570,10 @@ public sealed class MasterEntity : XEntity
 
         var result = new HomeWorldCheckpoint
         {
+            statistics = source.statistics?.Copy(),
             worldId = source.worldId,
+            harvestMinutes = (long[])source.harvestMinutes.Clone(),
+            nutrition = source.nutrition.ToDictionary(pair => pair.Key, pair => pair.Value.Copy()),
             meals = new System.Collections.Generic.Dictionary<int, long>(source.meals),
             fallenHeroes = new System.Collections.Generic.List<int>(source.fallenHeroes),
             elapsedRaw = source.elapsedRaw,
@@ -544,6 +581,7 @@ public sealed class MasterEntity : XEntity
             defenseTaskId = source.defenseTaskId,
             nextSiegeMinute = source.nextSiegeMinute,
             killCount = source.killCount,
+            groundLoot = new List<HomeLoot>(source.groundLoot),
             damageRandomState = source.damageRandomState,
             spawnRandomState = source.spawnRandomState
         };

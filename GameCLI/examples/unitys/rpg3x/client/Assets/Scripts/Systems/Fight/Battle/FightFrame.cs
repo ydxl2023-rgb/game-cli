@@ -124,6 +124,7 @@ namespace Oathx.Battle
         public BattlePower power;
         public BattleDamageFlags flags;
         public int amount;
+        public bool starvation;
         public ushort life;
         public ushort shield;
         public ushort resource;

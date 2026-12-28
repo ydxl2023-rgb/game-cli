@@ -29,6 +29,9 @@ namespace Oathx.Pathfinder
             /// <summary>Endpoint of the currently reserved movement segment.</summary>
             public GridCell next;
 
+            /// <summary>Last unoccupied position reserved during a pass-through move.</summary>
+            public F64Vector3D? safeStop;
+
             /// <summary>Whether a destination remains pending.</summary>
             public bool active;
 
@@ -123,9 +126,9 @@ namespace Oathx.Pathfinder
         }
 
         /// <summary>Check reservations without adding an agent or changing the search scheduler.</summary>
-        internal bool IsFree(int x, int z)
+        internal bool IsFree(int x, int z, int? except = null)
         {
-            return Free(null, x, z, x, z);
+            return Free(except, x, z, x, z);
         }
 
         /// <summary>Register an agent at an unoccupied cell; only this crowd may advance its follower.</summary>
@@ -297,6 +300,10 @@ namespace Oathx.Pathfinder
             {
                 foreach (var entry in entries.Values)
                 {
+                    if (entry.safeStop.HasValue && map.TryWorldToCell(entry.safeStop.Value, out int sx, out int sz)
+                        && cell.x == sx && cell.z == sz)
+                        return false;
+
                     int x = entry.agent.cellX;
                     int z = entry.agent.cellZ;
                     int nx = entry.moving ? entry.next.x : x;
@@ -337,6 +344,9 @@ namespace Oathx.Pathfinder
                     if (entry.moving)
                     {
                         remaining = entry.agent.AdvanceDistance(remaining);
+                        if (entry.safeStop.HasValue && map.TryWorldToCell(entry.agent.position, out int cx, out int cz)
+                            && Free(pair.Key, cx, cz, cx, cz, false))
+                            entry.safeStop = entry.agent.position;
                         if (entry.agent.needsPath)
                             entry.moving = false;
                         else
@@ -418,7 +428,7 @@ namespace Oathx.Pathfinder
                             if (target > entry.index)
                             {
                                 var endpoint = entry.route.cells[target];
-                                if (Free(pair.Key, x, z, endpoint.x, endpoint.z) &&
+                                if ((entry.safeStop.HasValue || Free(pair.Key, x, z, endpoint.x, endpoint.z)) &&
                                     GridPathSmoother.CanShortcut(map, obstacles, start, endpoint, wallClearance,
                                         entry.agent.position != map.GetCenter(x, z)))
                                 {
@@ -434,7 +444,8 @@ namespace Oathx.Pathfinder
                         next = entry.route.cells[entry.index];
                     }
 
-                    if (obstacles.CanTraverse(x, z, next.x, next.z) && Free(pair.Key, x, z, next.x, next.z))
+                    if (obstacles.CanTraverse(x, z, next.x, next.z)
+                        && (entry.safeStop.HasValue || Free(pair.Key, x, z, next.x, next.z)))
                     {
                         Move(pair.Key, entry, next);
 
@@ -517,12 +528,26 @@ namespace Oathx.Pathfinder
             entry.route = null;
         }
 
+        /// <summary>Allow passage through agents until stopped, retaining a valid interruption point.</summary>
+        internal void BeginPassThrough(int id)
+        {
+            var entry = entries[id];
+            entry.safeStop ??= entry.agent.position;
+        }
+
         /// <summary>Cancel a route at the current continuous position.</summary>
         /// <param name="id">Registered agent.</param>
         internal void StopImmediately(int id)
         {
             var entry = entries[id];
-            entry.agent.StopImmediately();
+            if (entry.safeStop.HasValue)
+            {
+                entry.agent.SetFreePosition(entry.safeStop.Value);
+                entry.safeStop = null;
+            }
+            else
+                entry.agent.StopImmediately();
+
             entry.active = false;
             entry.following = false;
             entry.moving = false;
@@ -872,6 +897,10 @@ namespace Oathx.Pathfinder
                     continue;
 
                 var other = pair.Value;
+                if (other.safeStop.HasValue && map.TryWorldToCell(other.safeStop.Value, out int sx, out int sz)
+                    && sx >= Math.Min(x, nx) && sx <= Math.Max(x, nx) && sz >= Math.Min(z, nz) && sz <= Math.Max(z, nz))
+                    return false;
+
                 var start = ReservationStart(other);
                 int ox = start.x;
                 int oz = start.z;

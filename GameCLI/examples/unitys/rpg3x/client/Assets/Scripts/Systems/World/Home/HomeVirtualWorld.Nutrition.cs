@@ -1,0 +1,375 @@
+using System;
+using System.Collections.Generic;
+using Oathx.Battle;
+using Oathx.Battle.Maths;
+
+/// <summary>Village hunger advances only on published game minutes.</summary>
+public abstract partial class PartyVirtualWorld
+{
+    /// <summary>Detached meal state by roster identity.</summary>
+    private readonly Dictionary<int, HeroNutrition> nutrition = new Dictionary<int, HeroNutrition>();
+
+    /// <summary>Village rules excluded from expedition simulations.</summary>
+    private TownProducts kitchen;
+
+    /// <summary>Deadlines use the same clock as hunger and are independent per bush.</summary>
+    private long[] harvestMinutes = Array.Empty<long>();
+
+    /// <summary>Controlled hero identity.</summary>
+    private int villageChief;
+
+    /// <summary>Source for the low satiety penalty.</summary>
+    private const int hungerAura = 81300;
+
+    /// <summary>High satiety grants one combined attack and defense bonus.</summary>
+    private const int energyAura = 81302;
+
+    /// <summary>Unopened servings shared by the village party.</summary>
+    private Dictionary<int, long> portions;
+
+    /// <summary>Only active meals need per-tick updates.</summary>
+    private readonly List<int> eating = new List<int>();
+
+    /// <summary>Completed batch state used to attach the correct dish.</summary>
+    internal int EatingDish(int hero)
+    {
+        return nutrition.TryGetValue(hero, out var food) && food.eatingTicks > 0 ? food.portionId : 0;
+    }
+
+    /// <summary>Resume the visible action at its actual phase after loading or an interrupted pose.</summary>
+    internal float MealProgress(int id)
+    {
+        int duration = f64.CeilToInt(f64.FromFloat(kitchen.eatSeconds) / deltaTime);
+
+        return 1f - (float)nutrition[id].eatingTicks / duration;
+    }
+
+    /// <summary>Accept one confirmed purchase on the simulation thread.</summary>
+    internal void StorePortion(int recipe, int count = 1)
+    {
+        portions[recipe] += count;
+    }
+
+    /// <summary>Finish the action before applying food effects. Death pauses an opened meal.</summary>
+    private void AdvanceEating()
+    {
+        for (int i = eating.Count - 1; i >= 0; i--)
+        {
+            int hero = eating[i];
+            var unit = actor;
+            if (hero != villageChief && !TryGetDefender(hero, out unit))
+                continue;
+
+            var food = nutrition[hero];
+            if (unit == null || Stat(unit, UnitProperty.Hp) <= f64.Zero || --food.eatingTicks > 0)
+                continue;
+
+            eating.RemoveAt(i);
+            var product = kitchen.products[food.portionId];
+            ConsumeProduct(hero, product);
+            if (product.satiety == 0)
+            {
+                food.nextMedicine = clock.time.totalMinutes + kitchen.medicineCooldown;
+                eventRevision++;
+            }
+        }
+    }
+
+    /// <summary>Reserve one item before another hero can select it.</summary>
+    private void BeginConsumption(int hero, HeroNutrition state, TownProduct item)
+    {
+        portions[item.id]--;
+        state.portions++;
+        state.portionId = item.id;
+        state.eatingTicks = f64.CeilToInt(f64.FromFloat(kitchen.eatSeconds) / deltaTime);
+        eating.Add(hero);
+        eventRevision++;
+    }
+
+    /// <summary>Prefer a matching antidote, then healing, then mana for casters.</summary>
+    private TownProduct SelectMedicine(IActor unit)
+    {
+        bool injured = Stat(unit, UnitProperty.Hp) <= Percent(unit, kitchen.medicineHp, UnitProperty.MaxHp);
+        bool thirsty = PowerOf(unit) == BattlePower.Mana && Stat(unit, UnitProperty.MaxMp) > f64.Zero
+            && Stat(unit, UnitProperty.Mp) <= Percent(unit, kitchen.medicineMp, UnitProperty.MaxMp);
+        TownProduct heal = null;
+        TownProduct mana = null;
+        foreach (var dose in kitchen.medicines)
+        {
+            if (!portions.TryGetValue(dose.id, out long available) || available <= 0)
+                continue;
+
+            if (dose.cleanse != null)
+            {
+                foreach (int key in dose.cleanse)
+                {
+                    if (effects.FindHostileBuff(unit, key) != null)
+                        return dose;
+                }
+
+                continue;
+            }
+
+            if (injured && dose.hp > 0 && (heal == null || dose.hp > heal.hp))
+                heal = dose;
+
+            if (thirsty && dose.mp > 0 && (mana == null || dose.mp > mana.mp))
+                mana = dose;
+        }
+
+        return heal ?? mana;
+    }
+
+    /// <summary>Read the chief's satiety at a completed simulation boundary.</summary>
+    internal int chiefSatiety
+    {
+        get
+        {
+            if (nutrition.TryGetValue(villageChief, out var food))
+                return food.units;
+
+            return kitchen == null ? HeroNutrition.capacity : kitchen.initial * 60;
+        }
+    }
+
+    /// <summary>Drive the warning tint from the same hysteresis as the penalty.</summary>
+    internal bool chiefStarving => IsStarving(villageChief);
+
+    /// <summary>Keep a starving hero's health visible between damage pulses.</summary>
+    private bool IsStarving(int hero)
+    {
+        return nutrition.TryGetValue(hero, out var food) && food.starving;
+    }
+
+    /// <summary>Whether the configured bush can yield fruit now.</summary>
+    /// <param name="slot">Plant index in the village configuration.</param>
+    /// <returns>True after the entire regrowth interval.</returns>
+    internal bool IsRipe(int slot)
+    {
+        return clock.time.totalMinutes >= harvestMinutes[slot];
+    }
+
+    /// <summary>Eat a single ripe crop after an uninterrupted gathering action.</summary>
+    /// <param name="slot">Plant index.</param>
+    /// <returns>Whether fruit was consumed.</returns>
+    internal bool EatFruit(int slot)
+    {
+        var crop = kitchen.forage;
+        var site = crop.sites[slot];
+        var dx = position.X - f64.FromFloat(site.x);
+        var dz = position.Z - f64.FromFloat(site.z);
+        var reach = f64.FromFloat(crop.radius);
+        if (!IsRipe(slot) || chiefSatiety >= HeroNutrition.capacity || Stat(actor, UnitProperty.Hp) <= f64.Zero
+            || chiefInRange || dx * dx + dz * dz > reach * reach)
+            return false;
+
+        harvestMinutes[slot] = clock.time.totalMinutes + crop.regrowMinutes;
+        var state = Nutrition(villageChief, clock.time.totalMinutes);
+        state.units = Math.Min(HeroNutrition.capacity, state.units + crop.satiety * 60);
+        RefreshFoodBonus(actor, state);
+        eventRevision++;
+
+        return true;
+    }
+
+    /// <summary>Only a committed sale can issue a food bonus or a dose.</summary>
+    /// <param name="hero">Roster identity.</param>
+    /// <param name="product">Committed product.</param>
+    internal void ConsumeProduct(int hero, TownProduct product)
+    {
+        IActor unit = actor;
+        if (hero != villageChief && !TryGetDefender(hero, out unit))
+            return;
+
+        if (product.satiety > 0)
+        {
+            var state = Nutrition(hero, clock.time.totalMinutes);
+            if (state.dish != 0 && Aura(unit, state.dish) is TalentBuff previous)
+                EndTalent(previous);
+
+            state.Eat(product);
+            RefreshFoodBonus(unit, state);
+            eventRevision++;
+        }
+
+        if (product.hp > 0)
+            Pulse(unit, unit, Stat(unit, UnitProperty.MaxHp) * f64.Ratio(product.hp, 100));
+
+        if (product.mp > 0 && PowerOf(unit) == BattlePower.Mana)
+        {
+            var max = Stat(unit, UnitProperty.MaxMp);
+            var mp = Stat(unit, UnitProperty.Mp) + max * f64.Ratio(product.mp, 100);
+            unit.SetPropertyBaseValue((int)UnitProperty.Mp, f64.Min(mp, max));
+        }
+
+        if (product.cleanse == null)
+            return;
+
+        foreach (int key in product.cleanse)
+        {
+            if (effects.FindHostileBuff(unit, key) is EffectBuff debuff)
+            {
+                effects.RemoveBuff(debuff);
+                break;
+            }
+        }
+    }
+
+    /// <summary>Restore a private copy of each hero's last meal.</summary>
+    /// <param name="setting">Active world configuration.</param>
+    private void InstallNutrition(PartyVirtualWorldConfigure setting)
+    {
+        nutrition.Clear();
+        eating.Clear();
+        portions = (setting as HomeVirtualWorldConfigure)?.portions ?? new Dictionary<int, long>();
+        kitchen = (setting as HomeVirtualWorldConfigure)?.products;
+        villageChief = setting.chiefHeroId;
+        harvestMinutes = new long[kitchen?.forage.sites.Length ?? 0];
+        if (kitchen == null || setting.checkpoint == null)
+            return;
+
+        var saved = setting.checkpoint.harvestMinutes;
+        Array.Copy(saved, harvestMinutes, Math.Min(saved.Length, harvestMinutes.Length));
+        foreach (var pair in setting.checkpoint.nutrition)
+        {
+            nutrition.Add(pair.Key, pair.Value.Copy());
+            if (pair.Value.eatingTicks > 0)
+                eating.Add(pair.Key);
+        }
+    }
+
+    /// <summary>Initialize a new recruit at the current game minute.</summary>
+    /// <param name="hero">Roster identity.</param>
+    /// <param name="minute">Current game minute.</param>
+    /// <returns>Current nutrition record.</returns>
+    private HeroNutrition Nutrition(int hero, long minute)
+    {
+        if (!nutrition.TryGetValue(hero, out var food))
+        {
+            food = new HeroNutrition { units = kitchen.initial * 60, minute = minute };
+            nutrition.Add(hero, food);
+        }
+
+        return food;
+    }
+
+    /// <summary>Restore passive effects immediately on spawn without charging elapsed time.</summary>
+    private void RestoreNutrition(int hero, IActor unit)
+    {
+        if (kitchen != null && Stat(unit, UnitProperty.Hp) > f64.Zero)
+            RefreshFoodBonus(unit, Nutrition(hero, clock.time.totalMinutes));
+    }
+
+    /// <summary>Tick living village heroes once per game minute.</summary>
+    /// <param name="minute">Current game minute.</param>
+    private void AdvanceNutrition(long minute)
+    {
+        if (kitchen == null || actor == null)
+            return;
+
+        FeedClock(villageChief, actor, minute);
+        foreach (var pair in defenders)
+        {
+            if (TryGetDefender(pair.Key, out var unit))
+                FeedClock(pair.Key, unit, minute);
+            else if (nutrition.TryGetValue(pair.Key, out var state))
+                state.minute = minute;
+        }
+    }
+
+    /// <summary>Charge the elapsed interval and resolve starvation.</summary>
+    /// <param name="hero">Roster identity.</param>
+    /// <param name="unit">Target actor.</param>
+    /// <param name="minute">Current game minute.</param>
+    private void FeedClock(int hero, IActor unit, long minute)
+    {
+        var food = Nutrition(hero, minute);
+        long elapsed = minute - food.minute;
+        if (elapsed <= 0)
+            return;
+
+        food.minute = minute;
+        if (Stat(unit, UnitProperty.Hp) <= f64.Zero)
+            return;
+
+        int rate = kitchen.perHour + (InCombat(unit) ? kitchen.extraCombat : 0);
+        food.units = (int)Math.Max(0L, food.units - elapsed * rate);
+        RefreshFoodBonus(unit, food);
+        if (food.eatingTicks > 0)
+            return;
+
+        if (minute >= food.nextMedicine && SelectMedicine(unit) is TownProduct dose)
+        {
+            BeginConsumption(hero, food, dose);
+
+            return;
+        }
+
+        if (food.units > kitchen.starve * 60)
+            return;
+
+        foreach (var dish in kitchen.foods)
+        {
+            if (portions.TryGetValue(dish.id, out long available) && available > 0)
+            {
+                BeginConsumption(hero, food, dish);
+
+                return;
+            }
+        }
+
+        if (Aura(unit, hungerAura) != null && minute % kitchen.starveMinutes == 0)
+        {
+            var damage = Stat(unit, UnitProperty.MaxHp) * f64.Ratio(kitchen.starveDamage, 100);
+            var loss = f64.Min(damage, Stat(unit, UnitProperty.Hp) - f64.One);
+            if (loss > f64.Zero)
+                Pulse(unit, unit, -loss, starvation: true);
+        }
+    }
+
+    /// <summary>Reconcile meal and hunger effects with current satiety.</summary>
+    /// <param name="unit">Target actor.</param>
+    /// <param name="state">Current meal state.</param>
+    private void RefreshFoodBonus(IActor unit, HeroNutrition state)
+    {
+        state.starving = state.units <= kitchen.starve * 60 || state.starving && state.units < kitchen.weak * 60;
+        var weak = Aura(unit, hungerAura);
+        if (state.starving && weak == null)
+            Modify(unit, unit, hungerAura, 0, UnitProperty.Attack, -kitchen.penalty, true);
+        else if (!state.starving && weak != null)
+            EndTalent(weak);
+
+        var energy = Aura(unit, energyAura);
+        if (state.units >= kitchen.energized * 60 && energy == null)
+        {
+            energy = Give(unit, unit, energyAura, 0);
+            ApplyModifier(unit, energy, UnitProperty.Attack, kitchen.energyAttack, true);
+            ApplyModifier(unit, energy, UnitProperty.Defense, kitchen.energyDefense, true);
+        }
+        else if (state.units < kitchen.energized * 60 && energy != null)
+            EndTalent(energy);
+
+        if (state.dish == 0)
+            return;
+
+        var buff = Aura(unit, state.dish);
+        if (state.expires <= state.minute)
+        {
+            if (buff != null)
+                EndTalent(buff);
+
+            state.dish = 0;
+        }
+        else if (buff == null)
+        {
+            var meal = Array.Find(kitchen.foods, item => item.id == state.dish);
+            if (meal != null && meal.stat != 0)
+            {
+                var time = ((PartyVirtualWorldConfigure)configure).time;
+                int seconds = f64.CeilToInt(time.realMinutesPerDay
+                    * f64.Ratio((int)(state.expires - state.minute), 24));
+                Modify(unit, unit, meal.id, seconds, (UnitProperty)meal.stat, meal.bonus, true);
+            }
+        }
+    }
+}

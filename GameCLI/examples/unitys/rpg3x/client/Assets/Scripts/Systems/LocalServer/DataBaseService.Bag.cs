@@ -41,6 +41,105 @@ public sealed partial class DataBaseService
         return bag;
     }
 
+    /// <summary>Combine only interchangeable items. Preserve unique rolls and legacy records.</summary>
+    private static bool CanStack(ItemData item)
+    {
+        return Excel.itemConfig[item.propId].PartType == 0 && item.resolvePrice == null
+            && item.coreAttrs.Length + item.mainAttrs.Length + item.viceAttrs.Length + item.backAttrs.Length == 0
+            && item.slotAttrs.Length == 0 && item.skillAttrs.Length == 0 && item.legacyFields.Count == 0;
+    }
+
+    /// <summary>Fill existing slots first. Validate the entire grant before modifying storage.</summary>
+    private static bool StoreItems(ISqlSession session, BagData bag, int id, int count, int power = 0)
+    {
+        var config = Excel.itemConfig[id];
+        int limit = BagEntity.StackLimit(config);
+        int capacity = BagEntity.baseCapacity + bag.packs.Sum(pack => Excel.itemConfig[pack.propId].Value);
+        long free = (long)System.Math.Max(0, capacity - bag.items.Count) * limit;
+        var partials = bag.items.Where(item => item.propId == id && item.number < limit
+            && item.level == config.Level && item.quality == config.Quality && item.durability == 100 && CanStack(item)).ToArray();
+        if (count <= 0 || count > free + partials.Sum(item => (long)limit - item.number))
+            return false;
+
+        foreach (var item in partials)
+        {
+            int add = System.Math.Min(count, limit - item.number);
+            item.number += add;
+            session.Execute("UPDATE hero_items SET number=? WHERE guid=?", item.number, item.guid);
+            count -= add;
+            if (count == 0)
+                return true;
+        }
+
+        foreach (int size in BagEntity.Stacks(count, limit))
+        {
+            var item = config.PartType > 0 ? CreateDrop(id, power) : NewStack(config, size);
+            InsertItem(session, item, null, 0);
+            bag.items.Add(item);
+        }
+
+        return true;
+    }
+
+    /// <summary>One loose stack or installed expansion pack.</summary>
+    private static ItemData NewStack(Item config, int count)
+    {
+        return new ItemData
+        {
+            guid = System.Guid.NewGuid().ToString("N"),
+            propId = config.ID,
+            number = count,
+            quality = config.Quality,
+            level = config.Level
+        };
+    }
+
+    /// <summary>Repack old saves after a limit changes without discarding overflow.</summary>
+    private static void RepackBag(ISqlSession session)
+    {
+        var items = ReadBag(session).items.Where(CanStack).ToArray();
+        foreach (var item in items)
+        {
+            var config = Excel.itemConfig[item.propId];
+            if (item.level == 0 && config.Level > 0 || item.quality == 0 && config.Quality > 0)
+            {
+                if (item.level == 0)
+                    item.level = config.Level;
+
+                if (item.quality == 0)
+                    item.quality = config.Quality;
+
+                session.Execute("UPDATE hero_items SET level=?,quality=? WHERE guid=?", item.level, item.quality, item.guid);
+            }
+        }
+
+        var groups = items.GroupBy(item => (item.propId, item.level, item.quality, item.durability));
+        foreach (var group in groups)
+        {
+            var config = Excel.itemConfig[group.Key.propId];
+            var rows = group.ToArray();
+            int index = 0;
+            foreach (int size in BagEntity.Stacks(rows.Sum(item => (long)item.number), BagEntity.StackLimit(config)))
+            {
+                if (index >= rows.Length)
+                {
+                    var extra = NewStack(config, size);
+                    extra.level = group.Key.level;
+                    extra.quality = group.Key.quality;
+                    extra.durability = group.Key.durability;
+                    InsertItem(session, extra, null, 0);
+                }
+                else if (rows[index].number != size)
+                    session.Execute("UPDATE hero_items SET number=? WHERE guid=?", size, rows[index].guid);
+
+                index++;
+            }
+
+            for (; index < rows.Length; index++)
+                DeleteItem(session, rows[index].guid);
+        }
+    }
+
     /// <summary>Check all instance identities before mutating the inventory.</summary>
     public BagResponse ChangeBag(ReqChangeBag request)
     {
@@ -134,7 +233,13 @@ public sealed partial class DataBaseService
             || bag.packs.Count >= BagEntity.packSlots)
             return false;
 
-        session.Execute("UPDATE hero_items SET part=? WHERE guid=?", bag.packs.Count + 1, target.guid);
+        if (target.number > 1)
+        {
+            session.Execute("UPDATE hero_items SET number=number-1 WHERE guid=?", target.guid);
+            InsertItem(session, NewStack(config, 1), null, bag.packs.Count + 1);
+        }
+        else
+            session.Execute("UPDATE hero_items SET part=? WHERE guid=?", bag.packs.Count + 1, target.guid);
 
         return true;
     }

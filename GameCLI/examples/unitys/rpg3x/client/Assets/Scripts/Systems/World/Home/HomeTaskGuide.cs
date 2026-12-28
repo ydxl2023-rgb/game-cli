@@ -22,6 +22,7 @@ internal sealed class HomeTaskGuide : IDisposable
     internal HomeTaskGuide(Transform parent)
     {
         root = new GameObject("HomeTaskGuide");
+        root.SetActive(false);
         root.transform.SetParent(parent, false);
         solid = new Material(Shader.Find("Sprites/Default"));
         ring = CreateLine("Destination", solid, 0.13f);
@@ -45,7 +46,7 @@ internal sealed class HomeTaskGuide : IDisposable
         UnityEngine.Object.Destroy(solid);
     }
 
-    /// <summary>Keep the pulsing destination visible independently of the route.</summary>
+    /// <summary>Draw the requested destination even when the path has no remaining segments.</summary>
     /// <param name="target">Ground point or null while no travel is required.</param>
     internal void Draw(Vector3? target)
     {

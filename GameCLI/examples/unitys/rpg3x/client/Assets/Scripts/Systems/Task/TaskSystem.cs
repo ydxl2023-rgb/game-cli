@@ -85,6 +85,9 @@ public sealed class TaskSystem : RuntimeSystem
     [RpcServerCallClient(XRpcType.Tcp)]
     public bool TaskInteract(int code, TaskResponse response)
     {
+        if (response?.operation == TaskOperation.DrawWater)
+            XEntityManager.GetSingleton().QueryEntity<MasterEntity>().tasks.awaitingWater = false;
+
         return ApplyResponse(code, response);
     }
 
@@ -104,10 +107,15 @@ public sealed class TaskSystem : RuntimeSystem
     private bool OnInteract(TaskInteractRequested request)
     {
         var login = XEntityManager.GetSingleton().QueryEntity<LoginEntity>();
-        if (string.IsNullOrEmpty(login.sessionToken))
-            return false;
-
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        if (string.IsNullOrEmpty(login.sessionToken))
+        {
+            if (request.operation == TaskOperation.DrawWater)
+                master.tasks.awaitingWater = false;
+
+            return false;
+        }
+
         Rpc.TaskInteract(new ReqTaskInteract
         {
             operation = request.operation,
@@ -158,11 +166,15 @@ public sealed class TaskSystem : RuntimeSystem
 
             XPluginUtility.FireEvent(new ProductionChanged
             {
+                productId = response.productId,
                 operation = response.operation,
                 buildingId = response.buildingId,
                 taskId = response.taskId,
                 facilityId = response.facilityId
             });
+
+            if (response.operation == TaskOperation.BuyIngredient && response.taskId != 0)
+                PublishCurrent();
         }
 
         return true;

@@ -44,6 +44,9 @@ public sealed class HeroBook : MonoBehaviour
     [SerializeField]
     private Button action;
 
+    /// <summary>Current detail action, shared by learning and upgrades.</summary>
+    internal RectTransform actionTarget => (RectTransform)action.transform;
+
     /// <summary>Resolve the existing skill and portrait assets by their configuration names.</summary>
     public Sprite Icon(string path)
     {

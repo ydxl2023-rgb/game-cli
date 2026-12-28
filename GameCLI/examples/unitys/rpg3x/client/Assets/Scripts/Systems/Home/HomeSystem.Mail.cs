@@ -92,7 +92,7 @@ public sealed partial class HomeSystem
         display.inbox = mail;
         world.customerAction = action => SendMail(action);
         world.shopPayment = (id, opening) => SendMail(MailAction.ShopPayment, default, id, opening);
-        mail.Bind(hud, master, SendMail, () => world.RequestMove(display.mailboxDestination), StartMailTask);
+        mail.Bind(hud, master, SendMail, StartMailTask);
         lastTimber = master.GetResourceValue(Config.Excel.RESOURCE_WOOD);
         SendMail(MailAction.Sync);
     }

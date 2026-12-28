@@ -118,6 +118,9 @@ public sealed class TaskInteractRequested : IEvent
 /// <summary>Committed purchase, order or delivery.</summary>
 public sealed class ProductionChanged : IEvent
 {
+    /// <summary>Committed counter product or ingredient.</summary>
+    public int productId { get; set; }
+
     /// <summary>Damaged world building for a paid reconstruction.</summary>
     public int buildingId
     { get; set; }

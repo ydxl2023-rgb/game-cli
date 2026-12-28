@@ -7,6 +7,12 @@ using UnityEngine.UI;
 [Config("Assets/Data/Widgets/Character/UICharacter.prefab", WidgetLayer.dialog, cacheWidget: false)]
 public sealed class UICharacter : UIWidget<VMCharacter>
 {
+    /// <summary>Only the village chief is eligible for the introductory lessons.</summary>
+    internal bool chiefSelected => hero != null && hero.heroId == master.mainHeroId;
+
+    /// <summary>Original talent entry on the character sheet.</summary>
+    internal RectTransform talentEntry { get; private set; }
+
     /// <summary>Hero selection and appearance.</summary>
     public UICharacterInfo info;
 
@@ -45,8 +51,8 @@ public sealed class UICharacter : UIWidget<VMCharacter>
             info.ShowStats(entity);
         }
 
-        if (rewards.bag != null)
-            inventory.Show(master.bag);
+        if (rewards.bag != null || rewards.lootBalances.Count > 0)
+            inventory.Show(master);
 
         if (!IsInvoking(nameof(ClearResult)))
             ClearResult();
@@ -69,6 +75,7 @@ public sealed class UICharacter : UIWidget<VMCharacter>
 
             return true;
         };
+        talentEntry = (RectTransform)GetComponent<Metadata>().metadatas.Find(value => value.name == "talentClick").targets[0].transform;
         vm.TalentClick = button => Send(new ReqOpenTalent { heroId = hero.heroId });
         vm.WearClick = button =>
         {
@@ -99,9 +106,16 @@ public sealed class UICharacter : UIWidget<VMCharacter>
         var entity = master.GetHero(id);
         hero = entity.Capture();
         info.Show(entity, hero, this);
-        inventory.Show(master.bag);
+        inventory.Show(master);
         detail.SetActive(false);
         ClearResult();
+    }
+
+    /// <summary>Resolve an original item icon for the shared slot.</summary>
+    internal static string ItemIcon(Config.Item config)
+    {
+        return "Assets/Data/Widgets/Character/Icons/"
+            + System.IO.Path.GetFileName(config.Icon).ToLowerInvariant() + ".png";
     }
 
     /// <summary>Apply the shared slot bindings to worn, loose and pack instances.</summary>
@@ -127,16 +141,23 @@ public sealed class UICharacter : UIWidget<VMCharacter>
             var config = Config.Excel.itemConfig[item.propId];
             model.type = config.PartType;
             if (model.IconVisible)
-                model.Icon = "Assets/Data/Widgets/Character/Icons/"
-                    + System.IO.Path.GetFileName(config.Icon).ToLowerInvariant() + ".png";
+                model.Icon = ItemIcon(config);
 
-            model.Text = config.Type == 2 ? "+" + config.Value : item.number > 1 ? item.number.ToString() : "";
+            model.Text = item.number > 1 ? item.number.ToString() : config.Type == 2 ? "+" + config.Value : "";
             model.Arrow = !worn && EquipmentSystem.Improves(hero, item);
             if (!worn && config.PartType > 0 && !EquipmentSystem.CanWear(hero, item))
                 slot.GetComponent<CanvasGroup>().alpha = 0.5f;
 
             button.onClick.AddListener(() => Inspect(slot, item, worn));
         }
+    }
+
+    /// <summary>Inspect a stack or recipe without offering an equipment action.</summary>
+    internal void InspectStock(string text)
+    {
+        action.gameObject.SetActive(false);
+        description.text = text;
+        detail.SetActive(true);
     }
 
     /// <summary>Inspect without moving a slot. Batch selection never opens the detail card.</summary>
@@ -167,7 +188,7 @@ public sealed class UICharacter : UIWidget<VMCharacter>
             .Select(value => UICharacterInfo.Attribute((UnitProperty)value.attrId) + " +" + value.value));
         description.text = (pack ? "扩容背包" : CommonText.GetLegacy(config.Name)) + "\n" + (pack
             ? "安装后永久增加 " + config.Value + " 格背包容量"
-            : stats + "\n装备评分  " + EquipmentSystem.Score(item).ToString("0.##"));
+            : stats + $"\n装备评分  {EquipmentSystem.Score(item):0.##}    耐久 {item.durability}%");
         action.interactable = allowed;
         action.GetComponentInChildren<Text>().text = allowed
             ? pack ? "扩容" : worn ? "卸下" : "穿戴"
@@ -221,8 +242,9 @@ public sealed class UICharacter : UIWidget<VMCharacter>
     {
         var entity = master.GetHero(hero.heroId);
         int key = Config.Excel.characterConfig[entity.configurationId].Attr + entity.level;
-        vm.Status = Config.Excel.attrConfig.ContainsKey(key + 1)
+        string progress = Config.Excel.attrConfig.ContainsKey(key + 1)
             ? $"经验  {entity.experience} / {Config.Excel.attrConfig[key].MaxExp}" : "已达满级";
+        vm.Status = $"{progress}　饱食度 {entity.satiety}/100";
     }
 }
 

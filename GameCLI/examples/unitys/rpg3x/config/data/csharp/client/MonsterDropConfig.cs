@@ -4,10 +4,32 @@ using Newtonsoft.Json;
 namespace Config
 {
     [System.Serializable]
+    public class MonsterDropDrops
+    {
+        /// <summary>
+        /// 独立掉落 {道具ID,数量,概率万分比}，逗号分隔
+        /// </summary>
+        [JsonProperty]
+        public int ItemId { get; private set; }
+
+        /// <summary>
+        /// 独立掉落 {道具ID,数量,概率万分比}，逗号分隔
+        /// </summary>
+        [JsonProperty]
+        public int Count { get; private set; }
+
+        /// <summary>
+        /// 独立掉落 {道具ID,数量,概率万分比}，逗号分隔
+        /// </summary>
+        [JsonProperty]
+        public int Chance { get; private set; }
+    }
+
+    [System.Serializable]
     public class MonsterDrop
     {
         /// <summary>
-        /// 怪物配置ID
+        /// 掉落组ID
         /// </summary>
         [JsonProperty]
         public int ID { get; private set; }
@@ -25,13 +47,13 @@ namespace Config
         public int Experience { get; private set; }
 
         /// <summary>
-        /// 装备概率（万分比）
+        /// 装备池触发率（万分比）
         /// </summary>
         [JsonProperty]
         public int Chance { get; private set; }
 
         /// <summary>
-        /// 满包折算金币
+        /// 每件满包折价金币
         /// </summary>
         [JsonProperty]
         public int OverflowGold { get; private set; }
@@ -43,10 +65,16 @@ namespace Config
         public int Power { get; private set; }
 
         /// <summary>
-        /// 装备池（等权）
+        /// 装备池（等权抽一件）
         /// </summary>
         [JsonProperty]
         public List<int> Items { get; private set; }
+
+        /// <summary>
+        /// 独立掉落 {道具ID,数量,概率万分比}，逗号分隔
+        /// </summary>
+        [JsonProperty]
+        public List<MonsterDropDrops> Drops { get; private set; }
 
         /// <summary>
         /// override bool operator

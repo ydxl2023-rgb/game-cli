@@ -73,20 +73,27 @@ public sealed partial class HomeWorld
 
     private bool VisitWell(MasterEntity master, bool fromTaskBar = false)
     {
+        if (watering == wellStop || master.tasks.awaitingWater)
+            return false;
+
         if (master.GetResourceValue(farmRules.waterId) > 0)
             return ShowTaskFeedback(objective?.useBucket == true ? "水桶已满，前往着火建筑灭火" : "水桶已满，点击田地浇水");
 
-        if (!RequestMove(new Vector3(farmRules.wellX, 0f, farmRules.wellZ), fromTaskBar))
+        var well = new Vector3(farmRules.wellX, 0f, farmRules.wellZ);
+        if ((chiefGround - well).sqrMagnitude <= 4f)
+            return ShowTaskFeedback("点击水井上方的打水按钮");
+
+        if (!RequestMove(well, fromTaskBar, 0.5f))
             return false;
 
-        pendingPlot = wellStop;
-        return true;
+        guideRequested = fromTaskBar;
+        return ShowTaskFeedback("到达水井后，点击打水按钮");
     }
 
     private bool VisitPlot(Vector3 point, bool fromTaskBar = false)
     {
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
-        if (master.tasks.GetStatus(farmingTask) is not (TaskStatus.Active or TaskStatus.Ready or TaskStatus.Claimed))
+        if (!CanUseFields(master))
             return false;
 
         for (int i = 0; i < farmRules.plots.Length; i++)
@@ -95,13 +102,58 @@ public sealed partial class HomeWorld
             if (Mathf.Abs(point.x - plot.x) > 2.2f || Mathf.Abs(point.z - plot.z) > 2f)
                 continue;
 
-            if (RequestMove(new Vector3(plot.x, 0f, plot.z), fromTaskBar))
+            if (RequestMove(new Vector3(plot.x, 0f, plot.z), fromTaskBar, 1.6f))
                 pendingPlot = i + 1;
 
             return true;
         }
 
         return false;
+    }
+
+    /// <summary>Match the field interaction and harvest prompt to the farming unlock.</summary>
+    private bool CanUseFields(MasterEntity master)
+    {
+        return master.tasks.GetStatus(farmingTask) is TaskStatus.Active or TaskStatus.Ready or TaskStatus.Claimed;
+    }
+
+    /// <summary>Offer water and ripe field actions beside the same locations used by navigation.</summary>
+    private void UpdateFarmHarvest()
+    {
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        bool available = canHarvest && pendingPlot == 0;
+        var well = new Vector3(farmRules.wellX, 0f, farmRules.wellZ);
+        bool draw = available && !master.tasks.awaitingWater && master.GetResourceValue(farmRules.waterId) == 0
+            && (chiefGround - well).sqrMagnitude <= 4f;
+        if (presentation.ShowHarvest("DrawWater", draw ? presentation.WellTop(farmRules.wellId) : null))
+        {
+            CancelTaskRoute();
+            StopMove();
+            BeginWater(wellStop, chiefGround, presentation.WellCenter(farmRules.wellId));
+
+            return;
+        }
+
+        Vector3? target = null;
+        if (available && master.crops.Count > 0 && CanUseFields(master))
+        {
+            for (int i = 0; i < farmRules.plots.Length; i++)
+            {
+                if (!master.crops.TryGetValue(i + 1, out long ready) || ready <= FarmRules.Wet || ready > farmMinute)
+                    continue;
+
+                var plot = farmRules.plots[i];
+                var point = new Vector3(plot.x, 0f, plot.z);
+                if ((chiefGround - point).sqrMagnitude <= 2.56f)
+                {
+                    target = point;
+                    break;
+                }
+            }
+        }
+
+        if (presentation.ShowHarvest("Harvest", target, 70f))
+            VisitPlot(target.Value);
     }
 
     private void UpdateFarm()
@@ -140,23 +192,12 @@ public sealed partial class HomeWorld
         }
 
         int id = pendingPlot;
-        var target = new Vector3(farmRules.wellX, 0f, farmRules.wellZ);
-        if (id > 0)
-        {
-            var plot = farmRules.plots[id - 1];
-            target = new Vector3(plot.x, 0f, plot.z);
-        }
-
-        if ((here - target).sqrMagnitude > (id == wellStop ? 0.25f : 2.56f))
+        var plot = farmRules.plots[id - 1];
+        var target = new Vector3(plot.x, 0f, plot.z);
+        if ((here - target).sqrMagnitude > 2.56f)
             return;
 
         StopMove();
-        if (id == wellStop)
-        {
-            BeginWater(id, here, presentation.WellCenter(farmRules.wellId));
-            return;
-        }
-
         bool repaired = master.crops.TryGetValue(id, out long ready);
         if (!repaired || ready == FarmRules.Dry)
         {
@@ -249,6 +290,9 @@ public sealed partial class HomeWorld
 
     private void SubmitFarm(int id, TaskOperation operation, f64 elapsed)
     {
+        if (operation == TaskOperation.DrawWater)
+            XEntityManager.GetSingleton().QueryEntity<MasterEntity>().tasks.awaitingWater = true;
+
         XPluginUtility.FireEvent(new TaskInteractRequested
         {
             operation = operation,

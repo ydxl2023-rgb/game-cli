@@ -76,6 +76,8 @@ public sealed class CampfireRules
         public int raidGroupId;
         public int intervalMinutes;
         public int maxAlive;
+        public int recoveryMinutes;
+        public bool retreatOnDefeat;
         public int raidHealthPercent = 100;
         public int raidAttackPercent = 100;
     }
@@ -202,7 +204,7 @@ public sealed class CampfireRules
 
         var siege = result.nightSiege;
         if (siege != null && (!Config.Excel.worldSpawnConfig.TryGetValue(siege.raidGroupId, out var group)
-            || siege.intervalMinutes <= 0 || siege.maxAlive < group.Count
+            || siege.intervalMinutes <= 0 || siege.recoveryMinutes < 0 || siege.maxAlive < group.Count
             || siege.raidHealthPercent <= 0 || siege.raidAttackPercent <= 0))
             throw new InvalidOperationException("Invalid night siege configuration.");
 

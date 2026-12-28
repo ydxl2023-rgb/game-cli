@@ -10,6 +10,16 @@ using UnityEngine.UI;
 [Config("Assets/Data/Widgets/Home/UIHome.prefab", WidgetLayer.center, cacheWidget: false)]
 public sealed class UIHome : UIWidget<VMHome>
 {
+    /// <summary>Permission sampled after the latest completed Home batch.</summary>
+    internal bool canGuide;
+
+    /// <summary>Existing bottom hero menu entry.</summary>
+    internal RectTransform heroEntry { get; private set; }
+
+    /// <summary>Shared parchment from the talent screen.</summary>
+    [SerializeField]
+    internal Sprite counterPaper;
+
     /// <summary>Original overhead layouts for the active world.</summary>
     [SerializeField]
     internal RectTransform heroPlate;
@@ -55,9 +65,23 @@ public sealed class UIHome : UIWidget<VMHome>
     [SerializeField]
     private GameObject village;
 
+    /// <summary>Landing point on the bottom hero menu.</summary>
+    [SerializeField]
+    internal RectTransform heroMenuIcon;
+
+    /// <summary>Button center in HUD coordinates, retained if the counter closes before settlement.</summary>
+    internal Vector3 purchaseOrigin;
+
     /// <summary>Hero portrait shortcut.</summary>
     [SerializeField]
     private Button portrait;
+
+    /// <summary>Bottom-up hunger overlay clipped to the chief portrait.</summary>
+    [SerializeField]
+    private Image hungerMask;
+
+    /// <summary>Last value painted on this portrait.</summary>
+    private int displayedSatiety = -1;
 
     /// <summary>Menu entries without an installed system.</summary>
     [SerializeField]
@@ -166,7 +190,7 @@ public sealed class UIHome : UIWidget<VMHome>
     {
         RefreshCurrencies(player);
         level.text = player.GetHero(player.mainHeroId).level.ToString(CultureInfo.InvariantCulture);
-        var text = $"金币 +{rewards.gold}";
+        var text = rewards.gold > 0 ? $"金币 +{rewards.gold}" : string.Empty;
         if (rewards.heroes.Count > 0)
         {
             long gain = rewards.heroes[0].gained;
@@ -174,10 +198,16 @@ public sealed class UIHome : UIWidget<VMHome>
                 ? $"   每人经验 +{gain}" : $"   队伍经验 +{rewards.heroes.Sum(entry => entry.gained)}";
         }
 
-        if (rewards.items.Count == 1)
-            text += "   获得" + CommonText.GetLegacy(Config.Excel.itemConfig[rewards.items[0]].Name);
-        else if (rewards.items.Count > 1)
-            text += $"   装备 ×{rewards.items.Count}";
+        foreach (var pair in rewards.items.Take(2))
+        {
+            string name = Config.Excel.itemConfig.TryGetValue(pair.Key, out var item)
+                ? CommonText.GetLegacy(item.Name)
+                : TownProducts.current.BagProduct(pair.Key)?.name ?? TownProducts.current.Ingredient(pair.Key).name;
+            text += $"   {name} ×{pair.Value}";
+        }
+
+        if (rewards.items.Count > 2)
+            text += $" 等{rewards.items.Count}种";
 
         if (rewards.overflow > 0)
             text += $"   背包已满，含折价 {rewards.overflow} 金币";
@@ -192,7 +222,8 @@ public sealed class UIHome : UIWidget<VMHome>
         else if (promoted.Count > 1)
             text += $"   {promoted.Count} 人升级";
 
-        ShowSkillFeedback(text);
+        if (text.Length > 0)
+            ShowSkillFeedback(text.TrimStart());
     }
 
     /// <summary>Resolve shared visual assets for a configured resource.</summary>
@@ -221,11 +252,13 @@ public sealed class UIHome : UIWidget<VMHome>
         var title = frame.Find("Title").GetComponent<Text>();
         title.rectTransform.anchoredPosition = new Vector2(0, 113f);
         title.alignment = TextAnchor.MiddleLeft;
+        title.color = new Color32(92, 48, 22, 255);
         title.fontSize = 39;
         var body = frame.Find("Message").GetComponent<Text>();
         body.rectTransform.sizeDelta = new Vector2(820f, 152f);
         body.alignment = TextAnchor.MiddleLeft;
         body.horizontalOverflow = HorizontalWrapMode.Wrap;
+        body.color = title.color;
         body.fontSize = 35;
         var hint = Instantiate(title, frame, false);
         hint.name = "Continue";
@@ -294,9 +327,9 @@ public sealed class UIHome : UIWidget<VMHome>
         frame.transform.SetParent(mask, false);
         frame.rectTransform.sizeDelta = new Vector2(900, 760);
         var skin = facilities.transform.parent.GetComponent<Image>();
-        frame.sprite = skin.sprite;
-        frame.type = skin.type;
-        frame.color = skin.color;
+        frame.sprite = message == null ? skin.sprite : counterPaper;
+        frame.type = message == null ? skin.type : Image.Type.Simple;
+        frame.color = message == null ? skin.color : Color.white;
 
         var title = Instantiate(facilities, frame.transform, false);
         title.name = "Title";
@@ -401,6 +434,25 @@ public sealed class UIHome : UIWidget<VMHome>
             button.interactable = skill.remainingCooldown <= Oathx.Battle.Maths.f64.Zero;
             guardCooldowns[i].fillAmount = skill.remainingCooldown.Float / skill.cooldown.Float;
         }
+    }
+
+    /// <summary>Shade the missing satiety without affecting portrait input.</summary>
+    /// <param name="units">Chief satiety in sixtieths of a point.</param>
+    /// <param name="starving">Active hunger penalty.</param>
+    public void ShowSatiety(int units, bool starving)
+    {
+        if (displayedSatiety == units)
+            return;
+
+        displayedSatiety = units;
+        var rules = TownProducts.current;
+        hungerMask.fillAmount = 1f - (float)units / HeroNutrition.capacity;
+        if (starving)
+            hungerMask.color = new Color32(212, 32, 16, 148);
+        else if (units < rules.hungry * 60)
+            hungerMask.color = new Color32(224, 107, 12, 120);
+        else
+            hungerMask.color = new Color32(27, 17, 14, 115);
     }
 
     /// <summary>Update the HUD after a completed simulation batch.</summary>
@@ -514,6 +566,32 @@ public sealed class UIHome : UIWidget<VMHome>
         vm.TaskAction = ready ? caption : CommonText.Get(Config.Excel.HOME_TASK_GO);
     }
 
+    private (int id, long wood, bool building, bool nearby) rebuildGuide;
+
+    /// <summary>Present a prerequisite without replacing the task or its saved progress.</summary>
+    internal void ShowRebuild(MasterEntity master, int id, CampfireRules rules, bool building, bool nearby)
+    {
+        if (id == 0)
+        {
+            if (rebuildGuide.id != 0)
+                Invalidate(master);
+
+            return;
+        }
+
+        long wood = master.GetResourceValue(rules.resource);
+        if (rebuildGuide == (id, wood, building, nearby))
+            return;
+
+        rebuildGuide = (id, wood, building, nearby);
+        string name = id == rules.buildingId ? "火堆" : CommonText.GetConfigured(
+            Config.Excel.facilityConfig.Values.First(site => site.BuildingId == id).Name);
+        bool shortage = wood < rules.repairWood;
+        vm.TaskText = building ? name + "修复中" : shortage ? "拾取木材，修复" + name : "修复" + name;
+        vm.TaskProgress = building ? string.Empty : $"木材 {wood}/{rules.repairWood}";
+        vm.TaskAction = building ? "等待" : nearby && !shortage ? "修复" : CommonText.Get(Config.Excel.HOME_TASK_GO);
+    }
+
     /// <summary>Refresh resource balances and the current task.</summary>
     /// <param name="entity">Player data owned by Master.</param>
     /// <returns>True when the view was refreshed.</returns>
@@ -522,6 +600,7 @@ public sealed class UIHome : UIWidget<VMHome>
         if (!vm)
             return false;
 
+        rebuildGuide = default;
         var unlocked = entity.GetUnlockedFacilities();
         facilities.text = unlocked.Count == 0 ? emptyVillage.text : string.Join("    ",
             unlocked.Select(id => CommonText.GetConfigured(Config.Excel.facilityConfig[id].Name)));
@@ -647,6 +726,7 @@ public sealed class UIHome : UIWidget<VMHome>
             .Distinct().ToArray();
 
         vm.TaskClick = Send<ReqHomeTask>;
+        heroEntry = (RectTransform)GetComponent<Metadata>().metadatas.Find(value => value.name == "skillClick").targets[0].transform;
         vm.SkillClick = Send<ReqOpenCharacter>;
         portrait.onClick.AddListener(() => Send<ReqOpenCharacter>(portrait));
 

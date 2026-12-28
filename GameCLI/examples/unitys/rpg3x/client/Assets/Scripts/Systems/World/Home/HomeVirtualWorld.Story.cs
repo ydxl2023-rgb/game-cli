@@ -4,6 +4,52 @@ using Oathx.Pathfinder;
 /// <summary>Use the live village grid for noncombat visitors.</summary>
 public abstract partial class PartyVirtualWorld
 {
+    /// <summary>Route identity reported to the HUD when all approaches become occupied.</summary>
+    internal int blockedApproach { get; set; }
+
+    /// <summary>Last accepted movement command.</summary>
+    private int approachRequest;
+
+    /// <summary>Original interaction area retained while the chief approaches a task.</summary>
+    private F64Vector3D approachAnchor;
+
+    /// <summary>Zero for unrestricted ground clicks.</summary>
+    private f64 approachRadius;
+
+    /// <summary>Preferred lateral direction for reserved NPC posts.</summary>
+    private F64Vector3D approachSide;
+
+    /// <summary>Keep the guide on the same cell as the live navigation order.</summary>
+    internal bool TryApproachGoal(F64Vector3D anchor, out F64Vector3D goal)
+    {
+        goal = default;
+        if (approachRadius <= f64.Zero || !movementGoal.HasValue || approachAnchor != anchor)
+            return false;
+
+        goal = navigation.GetCellCenter(movementGoal.Value);
+
+        return true;
+    }
+
+    /// <summary>Replan only when another agent or obstacle has taken the destination.</summary>
+    private void UpdateApproach()
+    {
+        if (approachRadius <= f64.Zero || !movementGoal.HasValue || navigation.IsFree(movementGoal.Value, actorId))
+            return;
+
+        var next = TaskApproach(approachAnchor, approachRadius, approachSide != F64Vector3D.Zero, side: approachSide);
+        if (next != position && navigation.TryWorldToCell(next, out var cell) && navigation.TrySetDestination(actorId, cell))
+        {
+            movementGoal = cell;
+
+            return;
+        }
+
+        blockedApproach = approachRequest;
+        navigation.StopAgentImmediately(actorId);
+        movementGoal = null;
+    }
+
     /// <summary>Resolve a blocked task point to a reachable cell inside the interaction radius.</summary>
     /// <param name="target">Configured objective.</param>
     /// <param name="radius">Accepted interaction range.</param>
@@ -14,7 +60,7 @@ public abstract partial class PartyVirtualWorld
     internal F64Vector3D TaskApproach(F64Vector3D target, f64 radius, bool keepClear = false, F64Vector3D? origin = null,
         F64Vector3D side = default)
     {
-        if (!navigation.TryWorldToCell(target, out var cell) || !keepClear && !navigation.IsBlocked(cell))
+        if (!navigation.TryWorldToCell(target, out var cell) || !keepClear && navigation.IsFree(cell, actorId))
             return target;
 
         int range = f64.CeilToInt(radius / map.cellSize);
@@ -29,7 +75,7 @@ public abstract partial class PartyVirtualWorld
 
                 var point = navigation.GetCellCenter(x, z);
                 var distance = F64Vector3D.Distance(point, target);
-                if (distance > radius || keepClear && distance < map.cellSize)
+                if (distance > radius || keepClear && (distance < map.cellSize || !origin.HasValue && distance < f64.One))
                     continue;
 
                 candidates.Add(point);
@@ -44,7 +90,7 @@ public abstract partial class PartyVirtualWorld
         if (candidates.Count > 0 && navigation.TryFindNearestFree(origin ?? position, candidates, out int best, out _, out _))
             return candidates[best];
 
-        return keepClear ? (origin ?? position) : target;
+        return origin ?? position;
     }
 
     /// <summary>Manual approaches must leave the entire future NPC cell clear.</summary>

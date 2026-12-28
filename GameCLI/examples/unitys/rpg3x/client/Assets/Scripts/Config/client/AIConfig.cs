@@ -67,6 +67,30 @@ namespace Config
         public int AssistEnable { get; private set; }
 
         /// <summary>
+        /// 保护权重
+        /// </summary>
+        [JsonProperty]
+        public int ProtectPriority { get; private set; }
+
+        /// <summary>
+        /// 远程职业
+        /// </summary>
+        [JsonProperty]
+        public int RangedThreat { get; private set; }
+
+        /// <summary>
+        /// 精英威胁
+        /// </summary>
+        [JsonProperty]
+        public int EliteThreat { get; private set; }
+
+        /// <summary>
+        /// 主坦策略(JSON)
+        /// </summary>
+        [JsonProperty]
+        public string GuardPolicy { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (AI exists)

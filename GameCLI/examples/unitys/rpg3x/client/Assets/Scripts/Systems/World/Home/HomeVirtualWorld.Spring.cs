@@ -6,6 +6,9 @@ using Oathx.Pathfinder;
 /// <summary>Village recovery is available while the spring is standing.</summary>
 public abstract partial class PartyVirtualWorld
 {
+    /// <summary>Attack penalty owned by the current recovery episode.</summary>
+    private const int revivalWeakness = 81301;
+
     /// <summary>Report only effective healing. The presentation owns all particle state.</summary>
     public event System.Action<int> springHealed;
 
@@ -132,6 +135,9 @@ public abstract partial class PartyVirtualWorld
             aftercare = true;
             surgery = hospital;
             treatmentTicks = ticks;
+            var setting = (PartyVirtualWorldConfigure)world.configure;
+            world.Modify(owner, owner, revivalWeakness, 0, UnitProperty.Attack, -setting.reviveWeaknessPercent, true);
+
             world.recoveryStarted?.Invoke(owner.actorId, surgery);
             if (ticks > HeroRecovery.waiting)
                 world.treatmentChanged?.Invoke(owner.actorId, true);
@@ -143,6 +149,10 @@ public abstract partial class PartyVirtualWorld
             if (treatmentTicks > HeroRecovery.waiting)
                 world.treatmentChanged?.Invoke(owner.actorId, false);
 
+            var weakness = world.Aura(owner, revivalWeakness);
+            if (weakness != null)
+                world.EndTalent(weakness);
+
             surgery = false;
             aftercare = false;
             recovering = false;
@@ -152,11 +162,13 @@ public abstract partial class PartyVirtualWorld
         /// <summary>Only an acknowledged purchase starts treatment.</summary>
         public bool TakeMedicine()
         {
-            if (!surgery || treatmentTicks != HeroRecovery.waiting)
+            if (!surgery || treatmentTicks > HeroRecovery.waiting)
                 return false;
 
-            treatmentTicks++;
-            world.treatmentChanged?.Invoke(owner.actorId, true);
+            // A paid dose can arrive during the move from the clinic to the fight.
+            treatmentTicks = HeroRecovery.waiting + 1;
+            if (recovering)
+                world.treatmentChanged?.Invoke(owner.actorId, true);
 
             return true;
         }
@@ -236,8 +248,17 @@ public abstract partial class PartyVirtualWorld
             if (owner != world.actor && !onDuty)
                 return false;
 
-            if (surgery)
-                return true;
+            if (aftercare)
+            {
+                if (MustDefend())
+                    return false;
+
+                if (!surgery && !world.SpringAvailable())
+                    surgery = true;
+
+                return surgery || !world.InSpring(world.GetActorPosition(owner.actorId))
+                    || Below(owner, ((PartyVirtualWorldConfigure)world.configure).springResumePercent);
+            }
 
             var setting = (PartyVirtualWorldConfigure)world.configure;
             if (!world.SpringAvailable())
@@ -245,18 +266,30 @@ public abstract partial class PartyVirtualWorld
 
             var threshold = recovering ? setting.springResumePercent : setting.springRetreatPercent;
 
-            return Below(owner, threshold);
+            return Below(owner, threshold) && !MustDefend();
         }
 
         /// <summary>Preempt patrol and pursuit. Manual movement already takes priority over the leader's tree.</summary>
         private bool Recover()
         {
-            if (surgery && onDuty && VisitClinic())
-                return true;
+            if (recovering && MustDefend())
+            {
+                Stop();
+                ResetGuard();
+                recovering = false;
+                if (treatmentTicks == HeroRecovery.waiting)
+                    treatmentTicks = 0;
+                else if (treatmentTicks > HeroRecovery.waiting)
+                    world.treatmentChanged?.Invoke(owner.actorId, false);
+
+                world.eventRevision++;
+
+                return false;
+            }
 
             if (!NeedsRecovery())
             {
-                if (recovering)
+                if (recovering || aftercare && !MustDefend())
                 {
                     if (aftercare)
                         world.eventRevision++;
@@ -269,7 +302,14 @@ public abstract partial class PartyVirtualWorld
             }
 
             if (!recovering)
+            {
                 BeginRecovery();
+                if (treatmentTicks > HeroRecovery.waiting)
+                    world.treatmentChanged?.Invoke(owner.actorId, true);
+            }
+
+            if (surgery && onDuty && VisitClinic())
+                return true;
 
             var point = world.GetActorPosition(owner.actorId);
             var navigation = world.navigation;

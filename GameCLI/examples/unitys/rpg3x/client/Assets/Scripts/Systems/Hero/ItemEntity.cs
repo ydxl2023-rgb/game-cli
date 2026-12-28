@@ -48,6 +48,9 @@ public sealed class ItemEntity : XEntity
     /// </summary>
     private Dictionary<string, string> legacyFields;
 
+    /// <summary>Current durability in percent, independent of enhancement level.</summary>
+    public int durability { get; internal set; }
+
     /// <summary>
     /// Stable persistent item identity.
     /// </summary>
@@ -140,6 +143,7 @@ public sealed class ItemEntity : XEntity
         return new ItemData
         {
             propId = configurationId,
+            durability = durability,
             guid = guid,
             number = number,
             level = level,
@@ -361,6 +365,7 @@ public sealed class ItemEntity : XEntity
 
         legacyFields = new Dictionary<string, string>(snapshot.legacyFields, StringComparer.Ordinal);
         configurationId = snapshot.propId;
+        durability = snapshot.durability;
         guid = snapshot.guid;
         number = snapshot.number;
         level = snapshot.level;

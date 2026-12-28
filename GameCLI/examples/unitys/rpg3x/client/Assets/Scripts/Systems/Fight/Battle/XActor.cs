@@ -24,6 +24,9 @@ namespace Oathx.Battle
         private int reactionIndex;
         private f64 reactionTime;
 
+        /// <summary>Movement resumes when the active reaction finishes.</summary>
+        public bool isReacting => reaction != null;
+
         /// <summary>Shared by manual, autonomous and triggered skill execution.</summary>
         public bool attackWindowOpen { get; private set; } = true;
 

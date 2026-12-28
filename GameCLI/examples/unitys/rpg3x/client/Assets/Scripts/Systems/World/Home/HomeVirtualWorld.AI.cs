@@ -165,7 +165,7 @@ public abstract partial class PartyVirtualWorld
         if (saved != null && saved.fallenHeroes.Contains(heroId))
         {
             member.SetPropertyBaseValue((int)UnitProperty.Hp, f64.Zero);
-            PublishDeath(member);
+            PublishDeath(member, restoring: true);
         }
     }
 
@@ -225,6 +225,7 @@ public abstract partial class PartyVirtualWorld
         navigation.SetPassingGroup(defender.actorId, campId);
         monsterControls[defender.actorId].hasEnteredVillage = true;
         monsterControls[defender.actorId].isDefender = true;
+        monsterControls[defender.actorId].rosterId = heroId;
         monsterControls[defender.actorId].firstPost = firstPost;
         if (saved != null && saved.meals.TryGetValue(heroId, out long meal))
             monsterControls[defender.actorId].lastMeal = meal;
@@ -234,6 +235,7 @@ public abstract partial class PartyVirtualWorld
             recruitedActors[recruitId] = defender.actorId;
 
         RestoreCasualty(heroId, defender);
+        RestoreNutrition(heroId, defender);
         if (recovery != null)
         {
             var hp = f64.Min(f64.FromRaw(recovery.hpRaw), Stat(defender, UnitProperty.MaxHp));
@@ -324,7 +326,8 @@ public abstract partial class PartyVirtualWorld
         for (int i = 0; i < actor.enemies.Count; i++)
         {
             var enemy = actor.enemies[i];
-            if (Stat(enemy, UnitProperty.Hp) > f64.Zero && IsWithinDetection(actor, enemy))
+            if (Stat(enemy, UnitProperty.Hp) > f64.Zero
+                && (IsWithinDetection(actor, enemy) || IsRescueTarget(enemy, out _)))
                 return true;
         }
 
@@ -814,6 +817,41 @@ public abstract partial class PartyVirtualWorld
             AddHatred(guard, f64.Max(f64.Zero, highest - own) + bonus);
         }
 
+        private f64 ThreatOf(IActor hero)
+        {
+            if (hatred != null && hero != null)
+            {
+                foreach (var entry in hatred)
+                {
+                    if (entry.hero == hero)
+                        return entry.damage;
+                }
+            }
+
+            return f64.Zero;
+        }
+
+        /// <summary>Prioritize loose enemies before rivals approaching the tank's threat.</summary>
+        public int GuardRisk()
+        {
+            if (world.monsterTargets.TryGetValue(owner.actorId, out var victim)
+                && victim is MasterActor && victim != world.actor && Stat(victim, UnitProperty.Hp) > f64.Zero)
+                return 2;
+
+            if (hatred == null)
+                return 0;
+
+            var warning = ThreatOf(world.actor) * f64.FromInt(world.guardPolicy.warningPercent);
+            foreach (var entry in hatred)
+            {
+                if (entry.hero != world.actor && entry.damage > f64.Zero && entry.damage * f64.FromInt(100) >= warning
+                    && Stat(entry.hero, UnitProperty.Hp) > f64.Zero && world.IsWithinDetection(owner, entry.hero))
+                    return 1;
+            }
+
+            return 0;
+        }
+
         /// <summary>Drop lost contacts and break equal damage by stable actor ID.</summary>
         /// <returns>The highest threat in sight or the default siege objective.</returns>
         private IActor GetPriorityTarget()
@@ -826,12 +864,17 @@ public abstract partial class PartyVirtualWorld
 
             var taunt = world.Aura(owner, 20207);
             if (taunt != null && !world.IsLeader(owner) && world.TryFindActor(taunt.casterActorId, out var challenger)
-                && Stat(challenger, UnitProperty.Hp) > f64.Zero)
+                && Stat(challenger, UnitProperty.Hp) > f64.Zero && world.IsWithinDetection(owner, challenger))
                 return challenger;
 
             if (hatred == null)
                 return world.SiegeTarget(owner);
 
+            world.monsterTargets.TryGetValue(owner.actorId, out var held);
+            var retained = held is MasterActor && Stat(held, UnitProperty.Hp) > f64.Zero
+                && world.TryFindActor(held.actorId, out var live) && live == held && world.IsWithinDetection(owner, held)
+                ? ThreatOf(held) : f64.Zero;
+            var rules = ((PartyVirtualWorldConfigure)world.configure).threatSwitch;
             IActor target = null;
             var highest = f64.Zero;
             for (int index = hatred.Count - 1; index >= 0; index--)
@@ -845,6 +888,15 @@ public abstract partial class PartyVirtualWorld
                     hatred.RemoveAt(index);
 
                     continue;
+                }
+
+                if (retained > f64.Zero && hero != held)
+                {
+                    bool ranged = world.monsterControls.TryGetValue(hero.actorId, out var member)
+                        && member.candidate.rangedThreat;
+                    int percent = ranged ? rules.rangedPercent : rules.meleePercent;
+                    if (entry.damage * f64.FromInt(100) <= retained * f64.FromInt(percent))
+                        continue;
                 }
 
                 if (target == null || entry.damage > highest
@@ -871,8 +923,11 @@ public abstract partial class PartyVirtualWorld
         /// <returns>Whether a skill and target were selected.</returns>
         public bool Select()
         {
-            world.monsterTargets.Remove(owner.actorId);
             var objective = activeAlarm ? attacker : GetPriorityTarget();
+            world.monsterTargets.TryGetValue(owner.actorId, out var previous);
+            if (!world.monsters.ContainsKey(owner.actorId))
+                world.monsterTargets.Remove(owner.actorId);
+
             if (isDefender && world.training.TryGetValue(owner.actorId, out var combat) && combat.interruptTarget != 0
                 && world.TryFindActor(combat.interruptTarget, out var caster) && caster.currentSkillExecution != null)
                 objective = caster;
@@ -915,7 +970,7 @@ public abstract partial class PartyVirtualWorld
                     continue;
 
                 var weapon = owner == world.actor ? world.playerWeapon : candidate.weaponCondition;
-                if (skill.skillId == chargeSkillId && world.InCombat(owner))
+                if (entry.openerOnly && world.InCombat(owner))
                     continue;
 
                 if (!MeetsSkillCondition(skill, weapon))
@@ -951,7 +1006,7 @@ public abstract partial class PartyVirtualWorld
                         continue;
 
                     selected = skill;
-                    world.monsterTargets[owner.actorId] = objective;
+                    SelectTarget(objective, previous);
 
                     return true;
                 }
@@ -977,12 +1032,19 @@ public abstract partial class PartyVirtualWorld
                     continue;
 
                 selected = skill;
-                world.monsterTargets[owner.actorId] = target;
+                SelectTarget(target, previous);
 
                 return true;
             }
 
             return false;
+        }
+
+        private void SelectTarget(IActor target, IActor previous)
+        {
+            world.monsterTargets[owner.actorId] = target;
+            if (target != previous && target is MasterActor && target != world.actor && world.monsters.ContainsKey(owner.actorId))
+                world.guardRetryTick = 0;
         }
 
         /// <summary>Use a charge to close a gap, never back away to create one.</summary>
@@ -1040,7 +1102,7 @@ public abstract partial class PartyVirtualWorld
             if (target.campId != owner.campId && world.InCombat(owner))
             {
                 world.Engage(owner);
-                if (selected.skillId == chargeSkillId)
+                if (world.GetCombatSkill(owner, selected.skillId).openerOnly)
                 {
                     Stop();
 
@@ -1185,7 +1247,7 @@ public abstract partial class PartyVirtualWorld
                 return BehaviorStatus.Failure;
 
             Stop();
-            if (selected.skillId == chargeSkillId && world.InCombat(owner))
+            if (world.GetCombatSkill(owner, selected.skillId).openerOnly && world.InCombat(owner))
                 return BehaviorStatus.Failure;
 
             if (NeedsRecovery() || BeyondLeash() || !InRange() || world.effects.HasStatus(owner, silenceStatus))

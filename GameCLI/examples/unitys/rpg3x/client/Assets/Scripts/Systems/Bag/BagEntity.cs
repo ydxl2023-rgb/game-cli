@@ -2,6 +2,17 @@ using System.Collections.Generic;
 using System.Linq;
 using Config;
 
+/// <summary>Backpack categories from propItem, independent of item use and equipment rules.</summary>
+public enum BagCategory
+{
+    Currency = 0,
+    Equipment = 1,
+    Food = 2,
+    Medicine = 3,
+    Gems = 4,
+    Miscellaneous = 5
+}
+
 /// <summary>Shared inventory owned by the local player.</summary>
 public sealed class BagEntity
 {
@@ -21,6 +32,32 @@ public sealed class BagEntity
 
     /// <summary>Total capacity including equipped bags.</summary>
     public int capacity => baseCapacity + packs.Sum(item => item.GetConfiguration().Value);
+
+    /// <summary>Equipment always owns one slot regardless of the configured limit.</summary>
+    public static int StackLimit(Item item)
+    {
+        return item.PartType > 0 ? 1 : System.Math.Max(1, item.StackLimit);
+    }
+
+    /// <summary>Split a balance without allocating an instance per unit.</summary>
+    public static IEnumerable<int> Stacks(long amount, int limit)
+    {
+        if (limit <= 0)
+            throw new System.ArgumentOutOfRangeException(nameof(limit));
+
+        while (amount > 0)
+        {
+            int size = (int)System.Math.Min(amount, limit);
+            yield return size;
+            amount -= size;
+        }
+    }
+
+    /// <summary>Resolve loose instances by their configured inventory category.</summary>
+    public IEnumerable<ItemEntity> GetItems(BagCategory category)
+    {
+        return items.Where(item => item.GetConfiguration().BagCategory == (int)category);
+    }
 
     /// <summary>Restore a committed inventory.</summary>
     public void Restore(BagData data)

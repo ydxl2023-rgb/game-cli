@@ -362,6 +362,13 @@ namespace Oathx.Pathfinder
             return IsBlocked(cell.x, cell.z);
         }
 
+        /// <summary>Check walkability and crowd reservations except the approaching agent's own.</summary>
+        public bool IsFree(GridCell cell, int agentId)
+        {
+            return map.IsWalkable(cell.x, cell.z) && !IsBlocked(cell)
+                && (crowd == null || crowd.IsFree(cell.x, cell.z, agentId));
+        }
+
         /// <summary>Check the cell containing the supplied world position.</summary>
         /// <param name="position">World position; Y is ignored.</param>
         /// <returns>True for blocked cells or positions outside the map.</returns>
@@ -617,6 +624,12 @@ namespace Oathx.Pathfinder
         public void SetPassingGroup(int id, int group)
         {
             agents[id].passingGroup = group;
+        }
+
+        /// <summary>Ignore agent reservations along a route until StopAgentImmediately, retaining terrain collision.</summary>
+        public void BeginPassThrough(int id)
+        {
+            crowd?.BeginPassThrough(id);
         }
 
         /// <summary>Cancel navigation immediately without snapping the agent to a cell center.</summary>

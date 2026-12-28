@@ -151,6 +151,18 @@ namespace Config
         public string MissingFields { get; private set; }
 
         /// <summary>
+        /// 坦克伤害仇恨百分比
+        /// </summary>
+        [JsonProperty]
+        public int GuardThreat { get; private set; }
+
+        /// <summary>
+        /// 抢回仇恨攻击力倍数
+        /// </summary>
+        [JsonProperty]
+        public int LeadAttack { get; private set; }
+
+        /// <summary>
         /// override bool operator
         /// </summary>
         public static implicit operator bool (SkillAttr exists)

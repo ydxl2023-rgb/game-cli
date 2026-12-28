@@ -40,6 +40,9 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
     /// <summary>Persistent sequence independent of reusable actor IDs.</summary>
     private long killCount;
 
+    internal StatisticsSystem statistics { get; private set; }
+    internal bool travellingForTask => movementGoal.HasValue && locomotionGrace > f64.Zero;
+
     /// <summary>Only enemies summoned by this objective can block its completion.</summary>
     private readonly HashSet<int> defenseMembers = new HashSet<int>();
 
@@ -268,6 +271,7 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
         if (state != VirtualWorldState.Running)
             return;
 
+        statistics?.Update(step, !HasStandingDefender());
         UpdateNightSiege();
 
         foreach (var entry in corpseExpiry.Where(value => value.Value <= currentTick).ToArray())
@@ -280,9 +284,13 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
     protected override void OnStartup()
     {
         var setting = (PartyVirtualWorldConfigure)configure;
+        if (setting is HomeVirtualWorldConfigure homeSettings && homeSettings.statistics != null)
+            statistics = new StatisticsSystem(homeSettings.statistics, setting.checkpoint?.statistics);
+
         siegeOrders.Clear();
         killCount = setting.checkpoint?.killCount ?? 0;
         defenseMembers.Clear();
+        InstallNutrition(setting);
         InstallNightSiege(setting);
         recruitedActors.Clear();
         pendingCasualty = 0;
@@ -343,6 +351,7 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
 
         InstallWorldEvents(setting);
         RestoreCasualty(setting.chiefHeroId, actor);
+        RestoreNutrition(setting.chiefHeroId, actor);
         var control = new MonsterControl(this, actor, null);
         masterAI = MonsterBehavior.Create(actor, control.CanAct,
             () => actor.currentSkillExecution != null, control.Select, control.InRange,
@@ -441,6 +450,7 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
     protected override void OnUpdate(f64 step)
     {
         UpdateBuildingRepairs();
+        AdvanceEating();
         clock.Update(step);
 
         eventRevision += scheduler.Update(clock.time.totalMinutes, ExecuteWorldEvent);
@@ -467,7 +477,8 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
                 navigation.StopAgentImmediately(actorId);
                 movementGoal = null;
             }
-            if (manual.TryTakeDestination(out var target))
+
+            if (!actor.isReacting && manual.TryTakeDestination(out var target))
             {
                 masterAI.enabled = false;
                 actor.InterruptSkill();
@@ -475,6 +486,7 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
                 navigation.SetAgentSpeed(actorId, speed);
                 ApplyDestination(target);
             }
+
             if (manual.TryGetMoveDirection(out heading))
             {
                 EndTaskNavigation();
@@ -485,10 +497,25 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
                 navigation.SetAgentSpeed(actorId, speed);
                 directional = true;
                 movementGoal = null;
-                navigation.MoveAgent(actorId, heading, step);
+
+                if (!actor.isReacting)
+                    navigation.MoveAgent(actorId, heading, step);
             }
         }
 
+        if (actor.isReacting)
+        {
+            locomotionGrace = f64.Zero;
+            if (navigation.HasDestination(actorId))
+            {
+                if (movementGoal.HasValue && actor.input is AIMaster player && !player.hasPendingDestination)
+                    player.SetDestination(navigation.GetCellCenter(movementGoal.Value));
+
+                navigation.StopAgentImmediately(actorId);
+            }
+        }
+
+        UpdateApproach();
         if (movementGoal.HasValue && !navigation.HasDestination(actorId))
             movementGoal = null;
 
@@ -508,20 +535,24 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
 
         bool home = this is HomeVirtualWorld;
         chiefInRange = home && HasNearbyEnemy();
-        masterAI.enabled = actor.input is AIMaster && !directional && !movementGoal.HasValue
+        masterAI.enabled = actor.input is AIMaster && !actor.isReacting && !directional && !movementGoal.HasValue
             && (!home || chiefInRange && playerWeapon != SkillCastCondition.Any)
             && !requested && !effectMoving && !IsChanneling() && !PreparingFireCast();
-        masterAI.Update(step);
+        if (masterAI.enabled && TryRescue())
+            masterAI.Reset();
+        else
+            masterAI.Update(step);
 
         effects.Update(step);
         UpdateTraining(step);
         HealAtSpring();
         PublishDeath(actor);
-        PublishVitals(actor, chiefInRange);
+        PublishVitals(actor, chiefInRange || IsStarving(villageChief));
         foreach (var control in monsterControls.Values)
         {
             PublishDeath(control.owner);
-            PublishVitals(control.owner, control.isDefender && control.armed, control.boss);
+            bool show = control.isDefender && (control.armed || IsStarving(control.rosterId));
+            PublishVitals(control.owner, show, control.boss);
         }
 
         if (effects.HasStatus(actor, stunStatus) || actor.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
@@ -558,7 +589,7 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
         if (moved)
             facing = directional ? heading : displacement;
         locomotionGrace = moved ? f64.Ratio(15, 100) : f64.Max(f64.Zero, locomotionGrace - step);
-        bool walking = moved || (locomotionGrace > f64.Zero && navigation.HasDestination(actorId));
+        bool walking = !actor.isReacting && (moved || locomotionGrace > f64.Zero && navigation.HasDestination(actorId));
 
         Publish(navigationState.position, walking ? speed : f64.Zero);
     }
@@ -644,6 +675,9 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
     {
         var checkpoint = new HomeWorldCheckpoint
         {
+            statistics = statistics?.Capture(),
+            harvestMinutes = (long[])harvestMinutes.Clone(),
+            nutrition = nutrition.ToDictionary(pair => pair.Key, pair => pair.Value.Copy()),
             worldId = fightId,
             elapsedRaw = clock.elapsedSeconds.Raw,
             lumberWorkRaw = lumberWorkRaw,
@@ -713,6 +747,9 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
 
         foreach (var item in ((PartyVirtualWorldConfigure)configure).buildings)
         {
+            if (item.pendingFacilityId != 0)
+                continue;
+
             checkpoint.buildings.Add(new WorldBuildingCheckpoint
             {
                 buildingId = item.buildingId,
@@ -833,9 +870,6 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
         if (!actor.attackWindowOpen)
             return SkillCastResult.Unavailable;
 
-        if (skillId == chargeSkillId && InCombat(actor))
-            return SkillCastResult.Unavailable;
-
         if (!PrepareEnvironmentCast(skillId))
             return SkillCastResult.Unavailable;
 
@@ -854,7 +888,11 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
         if (!MeetsSkillCondition(skill, playerWeapon))
             return SkillCastResult.ConditionNotMet;
 
-        if (!force && !CanPay(actor, GetCombatSkill(actor, skillId)))
+        var definition = GetCombatSkill(actor, skillId);
+        if (definition.openerOnly && InCombat(actor))
+            return SkillCastResult.Unavailable;
+
+        if (!force && !CanPay(actor, definition))
             return SkillCastResult.Unavailable;
 
         if (!skill.isEnabled || (!force && skill.isPassive))
@@ -934,15 +972,22 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
         return RequestMove(target, null);
     }
 
-    internal bool RequestMove(F64Vector3D target, IReadOnlyList<BattleEffectDefinition> commands)
+    internal bool RequestMove(F64Vector3D target, IReadOnlyList<BattleEffectDefinition> commands,
+        f64 radius = default, F64Vector3D side = default, int request = 0)
     {
         RequireRunning();
         EndTaskNavigation();
-        if (actor?.input is not AIMaster manual || !navigation.TryFindPath(position, target, out var path))
+        var destination = radius > f64.Zero ? TaskApproach(target, radius, side != F64Vector3D.Zero, side: side) : target;
+        if (actor?.input is not AIMaster manual || radius > f64.Zero && destination == position
+            || !navigation.TryFindPath(position, destination, out _))
             return false;
 
+        approachRequest = request;
+        approachAnchor = target;
+        approachRadius = radius;
+        approachSide = side;
         BeginTaskNavigation(commands);
-        manual.SetDestination(target);
+        manual.SetDestination(destination);
 
         return true;
     }
@@ -1089,6 +1134,15 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
         {
             foreach (var saved in setting.checkpoint.monsters.OrderBy(value => value.actorId))
             {
+                // Older checkpoints can exceed the current cap. Never trim story enemies.
+                if (saved.nightRaider && !saved.defenseMember && nightGroup != null
+                    && nightRaiders.Count >= ((HomeVirtualWorldConfigure)setting).fireRules.nightSiege.maxAlive)
+                {
+                    eventRevision++;
+
+                    continue;
+                }
+
                 var monster = AddActor(saved.characterId, saved.actorId, saved.campId);
                 if (saved.targetBuildingId > 0)
                     siegeOrders[saved.actorId] = saved.targetBuildingId;
@@ -1163,6 +1217,7 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
     /// <param name="value">Immutable minute sample.</param>
     private void PublishTime(WorldTime value)
     {
+        AdvanceNutrition(value.totalMinutes);
         RefreshMealTime(value);
         EmitCommand(RenderCommand.CreateWorldTime(value));
     }
@@ -1172,6 +1227,9 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
     /// <param name="caster">Owner of this skill execution.</param>
     private void BeginSkillEffects(IActor caster, SkillExecution execution)
     {
+        if (caster == actor)
+            statistics?.Cast(execution.skillId);
+
         CastTalents(caster, execution);
         long source = effects.AllocateSourceId();
         effectSources.Add((caster.actorId, execution.executionId), source);
@@ -1246,15 +1304,19 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
 
     /// <summary>Release dead combatant navigation and publish death after interrupted skill cleanup.</summary>
     /// <param name="value">Actor whose health changed or was sampled.</param>
-    private void PublishDeath(IActor value)
+    private void PublishDeath(IActor value, bool restoring = false)
     {
         if (value.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero || !deadActors.Add(value.actorId))
             return;
 
+        if (!restoring && (value == actor || value is BuildingActor || defenders.ContainsValue(value.actorId)
+            || monsters.ContainsKey(value.actorId)))
+            statistics?.Death(monsters.ContainsKey(value.actorId), value is BuildingActor);
+
         if (monsters.TryGetValue(value.actorId, out int monsterId))
         {
-            nightRaiders.Remove(value.actorId);
-            RecordKill(monsterId);
+            OnRaiderKilled(value.actorId);
+            RecordKill(monsterId, GetActorPosition(value.actorId));
             ResolveLastStand(value.actorId);
         }
 
@@ -1294,7 +1356,8 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
 
     /// <summary>Freeze the party before another frame can revive or deploy a hero.</summary>
     /// <param name="monsterId">Defeated invasion template.</param>
-    private void RecordKill(int monsterId)
+    /// <param name="origin">Final position of the defeated actor.</param>
+    private void RecordKill(int monsterId, F64Vector3D origin)
     {
         var members = new List<int>();
         if (Stat(actor, UnitProperty.Hp) > f64.Zero)
@@ -1308,7 +1371,13 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
         }
 
         members.Sort();
-        pendingKills.Add(new HomeKill { characterId = monsterId, heroIds = members.ToArray() });
+        pendingKills.Add(new HomeKill
+        {
+            characterId = monsterId,
+            heroIds = members.ToArray(),
+            xRaw = origin.X.Raw,
+            zRaw = origin.Z.Raw
+        });
         killCount++;
         eventRevision++;
     }

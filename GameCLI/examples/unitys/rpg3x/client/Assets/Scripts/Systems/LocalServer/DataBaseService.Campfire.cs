@@ -61,27 +61,14 @@ public sealed partial class DataBaseService
             return "请靠近种子。";
 
         var bag = ReadBag(session);
-        var stack = bag.items.FirstOrDefault(item => item.propId == rule.seedId);
-        if (stack == null && bag.items.Count >= BagEntity.baseCapacity + bag.packs.Sum(pack => Config.Excel.itemConfig[pack.propId].Value))
-            return "背包已满，种子已留在地上。";
-
-        if (session.Execute("UPDATE timber_tree SET picked=1 WHERE id=? AND cuts>=? AND picked=0", site.id, site.wood) != 1)
+        if ((long)session.Scalar("SELECT COUNT(*) FROM timber_tree WHERE id=? AND cuts>=? AND picked=0",
+            site.id, site.wood) == 0)
             return "种子尚未掉落或已拾取。";
 
-        if (stack != null)
-            session.Execute("UPDATE hero_items SET number=number+? WHERE guid=?", rule.seedCount, stack.guid);
-        else
-        {
-            var item = Config.Excel.itemConfig[rule.seedId];
-            InsertItem(session, new ItemData
-            {
-                guid = Guid.NewGuid().ToString("N"),
-                propId = item.ID,
-                number = rule.seedCount,
-                level = item.Level,
-                quality = item.Quality
-            }, null, 0);
-        }
+        if (!StoreItems(session, bag, rule.seedId, rule.seedCount))
+            return "背包已满，种子已留在地上。";
+
+        session.Execute("UPDATE timber_tree SET picked=1 WHERE id=?", site.id);
 
         return null;
     }
@@ -175,8 +162,27 @@ public sealed partial class DataBaseService
             ReceiveTaskReward(session, task.ID);
     }
 
-    /// <summary>Allow only the current collection or its configured wood shortage.</summary>
+    /// <summary>Allow one repair payment even when a different objective owns the task bar.</summary>
     private int BoardDemand(ISqlSession session, int current)
+    {
+        int demand = ObjectiveBoardDemand(session, current);
+        long stock = ProductBalance(session, hearth.resource);
+        if (stock >= hearth.repairWood)
+            return demand;
+
+        foreach (var row in session.Query("SELECT building_id FROM world_buildings WHERE hp_raw=0 AND repairing=0"))
+        {
+            int id = Int(row, "building_id");
+            if (id == hearth.buildingId || Config.Excel.facilityConfig.Values.Any(site => site.BuildingId == id
+                && (long)session.Scalar("SELECT COUNT(*) FROM master_facilities WHERE facility_id=?", site.ID) != 0))
+                return Math.Max(demand, hearth.repairWood - (int)stock);
+        }
+
+        return demand;
+    }
+
+    /// <summary>Original stock target or remaining collection count.</summary>
+    private int ObjectiveBoardDemand(ISqlSession session, int current)
     {
         if (current == 0)
             return 0;
@@ -280,7 +286,7 @@ public sealed partial class DataBaseService
 
             data.boards &= ~(1 << slot);
             AddResource(session, hearth.resource, hearth.amount);
-            condition = active.guide == "Board" ? Config.Excel.taskConfig[current].Condition : null;
+            condition = active?.guide == "Board" ? Config.Excel.taskConfig[current].Condition : null;
             progress = hearth.amount;
         }
         else
@@ -318,8 +324,8 @@ public sealed partial class DataBaseService
             progress = 1;
         }
 
-        if (active?.countStock == true
-            && (request.action == CampfireAction.ChopWood || request.action == CampfireAction.Pickup))
+        if (active?.countStock == true && (request.action == CampfireAction.ChopWood
+            || request.action == CampfireAction.Pickup && active.guide == "Board"))
             CountStoredWood(session, current);
         else if (current != 0 && Config.Excel.taskConfig[current].Condition == condition)
         {

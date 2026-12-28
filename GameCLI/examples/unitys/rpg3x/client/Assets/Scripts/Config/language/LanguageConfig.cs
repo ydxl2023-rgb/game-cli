@@ -6738,7 +6738,7 @@ namespace Config
         public const int LGTalentAttrPrompt68160 = 54006881;
         /// <summary>
         /// LG-TalentAttrConfig-TalentAttr-2500101-Prompt-682-6-0
-        /// 队友被追击时优先保护治疗者。追平最高仇恨并强制目标攻击自己 3 秒，冷却 10 秒。
+        /// 优先保护受袭队友，强制敌人攻击自己 3 秒。追平最高仇恨后额外获得攻击力 6 倍的仇恨，冷却 10 秒。
         /// </summary>
         public const int LGTalentAttrPrompt68260 = 887769186;
         /// <summary>
@@ -6748,7 +6748,7 @@ namespace Config
         public const int LGTalentAttrPrompt68360 = 1686315214;
         /// <summary>
         /// LG-TalentAttrConfig-TalentAttr-2500301-Prompt-688-6-0
-        /// 仅接战时沿路径冲向敌人，眩晕 2 秒，获得 15 怒。
+        /// 战斗中也能冲锋。沿路径冲向 4 至 14 米内的敌人，眩晕 2 秒，获得 15 怒气，并额外建立攻击力 5 倍的仇恨。
         /// </summary>
         public const int LGTalentAttrPrompt68860 = 841057142;
         /// <summary>
@@ -6763,32 +6763,32 @@ namespace Config
         public const int LGTalentAttrPrompt69460 = 650645521;
         /// <summary>
         /// LG-TalentAttrConfig-TalentAttr-2500601-Prompt-699-6-0
-        /// 英勇攻击命中时，额外攻击 3 米内最近的 2 个敌人，造成 40% 伤害，副目标仇恨提高 50%。
+        /// 英勇攻击额外命中 3 米内最多 2 个敌人，优先攻击仇恨失控或不稳的目标，造成 40% 伤害和 4 倍伤害仇恨。
         /// </summary>
         public const int LGTalentAttrPrompt69960 = 490325045;
         /// <summary>
         /// LG-TalentAttrConfig-TalentAttr-2500602-Prompt-700-6-0
-        /// 英勇攻击命中时，额外攻击 3 米内最近的 2 个敌人，造成 50% 伤害，副目标仇恨提高 50%。
+        /// 英勇攻击额外命中 3 米内最多 2 个敌人，优先攻击仇恨失控或不稳的目标，造成 50% 伤害和 4 倍伤害仇恨。
         /// </summary>
         public const int LGTalentAttrPrompt70060 = 1268613667;
         /// <summary>
         /// LG-TalentAttrConfig-TalentAttr-2500603-Prompt-701-6-0
-        /// 英勇攻击命中时，额外攻击 3 米内最近的 2 个敌人，造成 60% 伤害，副目标仇恨提高 50%。
+        /// 英勇攻击额外命中 3 米内最多 2 个敌人，优先攻击仇恨失控或不稳的目标，造成 60% 伤害和 4 倍伤害仇恨。
         /// </summary>
         public const int LGTalentAttrPrompt70160 = 1125665173;
         /// <summary>
         /// LG-TalentAttrConfig-TalentAttr-2500604-Prompt-702-6-0
-        /// 英勇攻击命中时，额外攻击 3 米内最近的 2 个敌人，造成 70% 伤害，副目标仇恨提高 50%。
+        /// 英勇攻击额外命中 3 米内最多 2 个敌人，优先攻击仇恨失控或不稳的目标，造成 70% 伤害和 4 倍伤害仇恨。
         /// </summary>
         public const int LGTalentAttrPrompt70260 = 1968409427;
         /// <summary>
         /// LG-TalentAttrConfig-TalentAttr-2500605-Prompt-703-6-0
-        /// 英勇攻击命中时，额外攻击 3 米内最近的 2 个敌人，造成 80% 伤害，副目标仇恨提高 50%。
+        /// 英勇攻击额外命中 3 米内最多 2 个敌人，优先攻击仇恨失控或不稳的目标，造成 80% 伤害和 4 倍伤害仇恨。
         /// </summary>
         public const int LGTalentAttrPrompt70360 = 1975205441;
         /// <summary>
         /// LG-TalentAttrConfig-TalentAttr-2500701-Prompt-704-6-0
-        /// 群体嘲讽。强制 6 米内可嘲讽敌人攻击自己 6 秒，不复制仇恨。无需怒气，冷却 60 秒。
+        /// 强制 6 米内可嘲讽敌人攻击自己 6 秒，额外建立攻击力 3 倍的仇恨。可自动救援或手动释放，冷却 60 秒。
         /// </summary>
         public const int LGTalentAttrPrompt70460 = 1897837449;
         /// <summary>

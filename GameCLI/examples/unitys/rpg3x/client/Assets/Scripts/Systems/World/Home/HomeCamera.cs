@@ -107,10 +107,27 @@ public sealed class HomeCamera : MonoBehaviour
     /// </summary>
     private readonly HashSet<int> worldTouches = new HashSet<int>();
 
+    /// <summary>Whether the chief owns primary pointer gestures.</summary>
+    private bool steering;
+
     /// <summary>
     /// Reserve primary drags for steering while Home is active.
     /// </summary>
-    public bool floatingJoystick { get; set; }
+    public bool floatingJoystick
+    {
+        get { return steering; }
+        set
+        {
+            steering = value;
+            dragging = false;
+            fingerId = -1;
+            pinchDistance = 0f;
+            worldTouches.Clear();
+
+            if (steering)
+                pan = Vector3.zero;
+        }
+    }
 
     /// <summary>
     /// Restore the source camera projection and initial framing.
