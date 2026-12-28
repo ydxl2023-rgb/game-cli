@@ -1,0 +1,3094 @@
+{
+  "项目": "Miniwow",
+  "角色": [
+    {
+      "英雄ID": "125",
+      "名称": "石盾加伦",
+      "职业": "Tank",
+      "展示模型": "hero_20025/hero_20025_v",
+      "战斗模型": "hero_20025/hero_20025",
+      "动作秒数": {
+        "attack": 0.533333,
+        "battle_idle": 0.6,
+        "collect": 1.0,
+        "death": 0.333333,
+        "evade": 0.266667,
+        "fishing_1": 0.833333,
+        "fishing_2": 2.666667,
+        "fishing_3": 0.666667,
+        "hit": 0.166667,
+        "idle": 1.333333,
+        "jump": 0.5,
+        "mining": 0.533333,
+        "run": 0.6,
+        "runaway": 0.533333,
+        "skill": 0.5,
+        "walk": 0.8
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20025/preview.png",
+          "来源": "client/Assets/Data/Widgets/Battle/Images/hero_20025_body.png",
+          "SHA256": "73ecf975104644ba213cb0cdc737995bb407b1a57f1674c6a88e204556cfb971"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20025/Town/hero_20025.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20025/hero_20025.skel.bytes",
+          "SHA256": "6c91fc1fa99f93f4c8b221bad2d37b2cf380b2f2c9ca5852b8a0275c11d41ca6"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20025/Town/hero_20025.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20025/hero_20025.atlas.txt",
+          "SHA256": "42b1711faed93bacc06873f425904e09658b78cf98c3a5d34575e95f282f288c"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20025/Town/hero_20025.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20025/hero_20025.png",
+          "SHA256": "8279895fb80c01ad40f988c88cd86a5ef5f3baf30d8a7369233dab9402f91006"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20025/Explore/hero_20025.skel.bytes",
+          "来源": "client/Assets/Data/Widgets/Explore/Models/hero_20025/hero_20025.skel.bytes",
+          "SHA256": "6c91fc1fa99f93f4c8b221bad2d37b2cf380b2f2c9ca5852b8a0275c11d41ca6"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20025/Explore/hero_20025.atlas.txt",
+          "来源": "client/Assets/Data/Widgets/Explore/Models/hero_20025/hero_20025.atlas.txt",
+          "SHA256": "7f2d5ae8da3208354066cb9d1c1acfc687a78cff6a881b7b9152659353db4173"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20025/Explore/hero_20025.png",
+          "来源": "client/Assets/Data/Widgets/Explore/Models/hero_20025/hero_20025.png",
+          "SHA256": "8279895fb80c01ad40f988c88cd86a5ef5f3baf30d8a7369233dab9402f91006"
+        }
+      ]
+    },
+    {
+      "英雄ID": "126",
+      "名称": "血刃马克斯",
+      "职业": "Tank",
+      "展示模型": "hero_20026/hero_20026_v",
+      "战斗模型": "hero_20026/hero_20026",
+      "动作秒数": {
+        "attack": 0.533333,
+        "battle_idle": 0.6,
+        "collect": 1.0,
+        "death": 0.333333,
+        "evade": 0.266667,
+        "fishing_1": 0.833333,
+        "fishing_2": 2.666667,
+        "fishing_3": 0.666667,
+        "hit": 0.166667,
+        "idle": 0.666667,
+        "jump": 0.5,
+        "mining": 0.533333,
+        "run": 0.6,
+        "runaway": 0.533333,
+        "skill": 0.5,
+        "walk": 0.8
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20026/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20026.png",
+          "SHA256": "3191cd8e17bfab0796289ddd27963fd64cbf3c4bd7b842abc3940362b4afa78e"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20026/Town/hero_20026.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20026/hero_20026.skel.bytes",
+          "SHA256": "468498dec2fe539a330f7b3787ce48fe7a59b0848979e3ea17f57d7aca8ed0b2"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20026/Town/hero_20026.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20026/hero_20026.atlas.txt",
+          "SHA256": "b4a7ee94e386fad368a7be1888f2f7cb8af42115f2b407ffde0f36dba1ee5a93"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20026/Town/hero_20026.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20026/hero_20026.png",
+          "SHA256": "f12455753771fe3bdd26844f65a8f409a03c49f278bf56b7d673421245bcb041"
+        }
+      ]
+    },
+    {
+      "英雄ID": "127",
+      "名称": "铁壁格伦",
+      "职业": "Tank",
+      "展示模型": "hero_20027/hero_20027_v",
+      "战斗模型": "hero_20027/hero_20027",
+      "动作秒数": {
+        "attack": 0.533333,
+        "battle_idle": 0.6,
+        "collect": 1.0,
+        "death": 0.333333,
+        "evade": 0.266667,
+        "fishing_1": 0.833333,
+        "fishing_2": 0.833333,
+        "fishing_3": 0.333333,
+        "hit": 0.166667,
+        "idle": 0.666667,
+        "jump": 0.5,
+        "mining": 0.533333,
+        "run": 0.6,
+        "runaway": 0.533333,
+        "skill": 0.5,
+        "walk": 0.8
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20027/preview.png",
+          "来源": "client/Assets/Data/Widgets/Battle/Images/hero_20027_body.png",
+          "SHA256": "85568b2975b111e24d939ca5f1613f4e76f38b3f8b04f0fdaad7c4edb18627c9"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20027/Explore/hero_20027.skel.bytes",
+          "来源": "client/Assets/Data/Widgets/Explore/Models/hero_20027/hero_20027.skel.bytes",
+          "SHA256": "3bba3728589e95d718fcdc6dcb099f390056e496604dfd3a5ef6fd27545e2e14"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20027/Explore/hero_20027.atlas.txt",
+          "来源": "client/Assets/Data/Widgets/Explore/Models/hero_20027/hero_20027.atlas.txt",
+          "SHA256": "b36bd44ed5dd2fff4f034fecf033896e4e53e1dda4f2a57a4efa7796f54b9427"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20027/Explore/hero_20027.png",
+          "来源": "client/Assets/Data/Widgets/Explore/Models/hero_20027/hero_20027.png",
+          "SHA256": "056c3c04ceec6865369e546ea30ce981afdafa283b7b24389db4b6221bfe26f1"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20027/Town/hero_20027.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20027/hero_20027.skel.bytes",
+          "SHA256": "3bba3728589e95d718fcdc6dcb099f390056e496604dfd3a5ef6fd27545e2e14"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20027/Town/hero_20027.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20027/hero_20027.atlas.txt",
+          "SHA256": "b36bd44ed5dd2fff4f034fecf033896e4e53e1dda4f2a57a4efa7796f54b9427"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20027/Town/hero_20027.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20027/hero_20027.png",
+          "SHA256": "056c3c04ceec6865369e546ea30ce981afdafa283b7b24389db4b6221bfe26f1"
+        }
+      ]
+    },
+    {
+      "英雄ID": "128",
+      "名称": "铜肩奥恩",
+      "职业": "Tank",
+      "展示模型": "hero_20028/hero_20028_v",
+      "战斗模型": "hero_20028/hero_20028",
+      "动作秒数": {
+        "attack": 0.533333,
+        "battle_idle": 0.6,
+        "collect": 1.0,
+        "death": 0.333333,
+        "evade": 0.266667,
+        "fishing_1": 0.833333,
+        "fishing_2": 2.666667,
+        "fishing_3": 0.666667,
+        "hit": 0.166667,
+        "idle": 0.666667,
+        "jump": 0.5,
+        "mining": 0.533333,
+        "run": 0.6,
+        "runaway": 0.533333,
+        "skill": 0.5,
+        "walk": 0.8
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20028/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20028.png",
+          "SHA256": "62ce5d4f706f28cd403cc64ce0b23c17e8a0f973fc121c10672ae0a738906966"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20028/Town/hero_20028.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20028/hero_20028.skel.bytes",
+          "SHA256": "00329a680601dce09e025476f869bc17de65d4b12baeaac3dce6d29e8c7c77ef"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20028/Town/hero_20028.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20028/hero_20028.atlas.txt",
+          "SHA256": "3ddc79a1e2e2e1f87feb77e1fc8ca957966ab940a14ec22922458dd60dfe295a"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20028/Town/hero_20028.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20028/hero_20028.png",
+          "SHA256": "c8c1bc772c5fd164e70b9671416553e95949e3e4b52dc1be017f203fcbcba137"
+        }
+      ]
+    },
+    {
+      "英雄ID": "129",
+      "名称": "影刃凯",
+      "职业": "Captain",
+      "展示模型": "hero_20029/hero_20029_v",
+      "战斗模型": "hero_20029/hero_20029",
+      "动作秒数": {
+        "attack": 0.466667,
+        "battle_idle": 0.666667,
+        "collect": 0.666667,
+        "death": 0.3,
+        "evade": 0.166667,
+        "fishing": 2.0,
+        "fishing_1": 0.833333,
+        "fishing_2": 0.833333,
+        "fishing_3": 0.333333,
+        "hit": 0.2,
+        "idle": 1.0,
+        "jump": 0.5,
+        "mining": 0.533333,
+        "run": 0.6,
+        "runaway": 0.533333,
+        "skill": 0.566667,
+        "walk": 0.8
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20029/preview.png",
+          "来源": "client/Assets/Data/Widgets/Battle/Images/hero_20029_body.png",
+          "SHA256": "10ea8f9fd0c0d1a2b52f41b4b440250ca8c894b829a6026ead169ff74144b7cf"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20029/Town/hero_20029.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20029/hero_20029.skel.bytes",
+          "SHA256": "cab8e47e23fce8432b4cc4556c4188eea0637e162d2ab4001255e98441d94927"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20029/Town/hero_20029.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20029/hero_20029.atlas.txt",
+          "SHA256": "76a3c44c864fa6d544df82e6028c23321b38dccfb908dfac1338e1e297e13eb7"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20029/Town/hero_20029.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20029/hero_20029.png",
+          "SHA256": "cd111e2431a50ac5af44c6605d010b6548023fd05bcdc6b83e9556e04a88d071"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20029/Explore/hero_20029.skel.bytes",
+          "来源": "client/Assets/Data/Widgets/Explore/Models/hero_20029/hero_20029.skel.bytes",
+          "SHA256": "cab8e47e23fce8432b4cc4556c4188eea0637e162d2ab4001255e98441d94927"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20029/Explore/hero_20029.atlas.txt",
+          "来源": "client/Assets/Data/Widgets/Explore/Models/hero_20029/hero_20029.atlas.txt",
+          "SHA256": "0cdcf43da27386f74f2a72fb75213b235a966189694ace4f50aa454994f5814d"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20029/Explore/hero_20029.png",
+          "来源": "client/Assets/Data/Widgets/Explore/Models/hero_20029/hero_20029.png",
+          "SHA256": "cd111e2431a50ac5af44c6605d010b6548023fd05bcdc6b83e9556e04a88d071"
+        }
+      ]
+    },
+    {
+      "英雄ID": "130",
+      "名称": "窃影杰米",
+      "职业": "Captain",
+      "展示模型": "hero_20030/hero_20030_v",
+      "战斗模型": "hero_20030/hero_20030",
+      "动作秒数": {
+        "attack": 0.466667,
+        "battle_idle": 0.666667,
+        "collect": 0.666667,
+        "death": 0.3,
+        "evade": 0.166667,
+        "fishing": 2.0,
+        "fishing_1": 0.833333,
+        "fishing_2": 0.833333,
+        "fishing_3": 0.333333,
+        "hit": 0.2,
+        "idle": 1.0,
+        "jump": 0.5,
+        "mining": 0.533333,
+        "run": 0.6,
+        "runaway": 0.533333,
+        "skill": 0.566667,
+        "walk": 0.8
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20030/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20030.png",
+          "SHA256": "402a8d279b66fb397882958d332fba4887f8e06fbda843baf3844226aeb7c834"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20030/Town/hero_20030.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20030/hero_20030.skel.bytes",
+          "SHA256": "787f0865476a9e8d39aef2276f445059038b2d45d3830d4285783906d0eebebb"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20030/Town/hero_20030.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20030/hero_20030.atlas.txt",
+          "SHA256": "1c2606831bbc1f9f78f965fd5197fb585d26baa65a373761798e82e7d6f17735"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20030/Town/hero_20030.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20030/hero_20030.png",
+          "SHA256": "cb046931f9ab8c4549b167cdcbeaed8b2aaf0857a43ff26b8e4c3497f6bbbf64"
+        }
+      ]
+    },
+    {
+      "英雄ID": "131",
+      "名称": "快刀罗尔",
+      "职业": "Captain",
+      "展示模型": "hero_20031/hero_20031_v",
+      "战斗模型": "hero_20031/hero_20031",
+      "动作秒数": {
+        "attack": 0.466667,
+        "battle_idle": 0.666667,
+        "collect": 0.666667,
+        "death": 0.3,
+        "evade": 0.166667,
+        "fishing": 2.0,
+        "fishing_1": 0.833333,
+        "fishing_2": 0.833333,
+        "fishing_3": 0.333333,
+        "hit": 0.2,
+        "idle": 1.0,
+        "jump": 0.5,
+        "mining": 0.533333,
+        "run": 0.6,
+        "runaway": 0.533333,
+        "skill": 0.566667,
+        "walk": 0.8
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20031/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20031.png",
+          "SHA256": "c7e3027fa68f45aefaeb28072bad6673cd3646557a21e91be2f9c688381680e6"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20031/Town/hero_20031.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20031/hero_20031.skel.bytes",
+          "SHA256": "b435fc547852c4e5704f6565e4b1819c398d34e6b1d4446c9aaee0cf44ab7dab"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20031/Town/hero_20031.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20031/hero_20031.atlas.txt",
+          "SHA256": "dbed953a7375a25afa8bedcfb1d7f077777e7df732fc36775a9aedd3c2afe0ec"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20031/Town/hero_20031.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20031/hero_20031.png",
+          "SHA256": "700e948bf22ad5d8b8182403a1728dbe2858e46d0868d8f58532eea23a151ce9"
+        }
+      ]
+    },
+    {
+      "英雄ID": "132",
+      "名称": "猎峰维克",
+      "职业": "Captain",
+      "展示模型": "hero_20032/hero_20032_v",
+      "战斗模型": "hero_20032/hero_20032",
+      "动作秒数": {
+        "attack": 0.466667,
+        "battle_idle": 0.666667,
+        "collect": 0.666667,
+        "death": 0.3,
+        "evade": 0.166667,
+        "fishing": 2.0,
+        "fishing_1": 0.833333,
+        "fishing_2": 0.833333,
+        "fishing_3": 0.333333,
+        "hit": 0.2,
+        "idle": 1.0,
+        "jump": 0.5,
+        "mining": 0.533333,
+        "run": 0.6,
+        "runaway": 0.533333,
+        "skill": 0.566667,
+        "walk": 0.8
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20032/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20032.png",
+          "SHA256": "28d2443ddd85d42fbe0dbb2ec8a021838279963e921ed34632fad283efd6626a"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20032/FirstBattle/hero_20032.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20032/hero_20032.skel.bytes",
+          "SHA256": "13fe129a2955d6616026cdc984fc610d231cd02a13e54ed11998c69a5cee79b7"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20032/FirstBattle/hero_20032.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20032/hero_20032.atlas.txt",
+          "SHA256": "b436a8b838214f04917ea376c70593a56e41b6a1cfb4040b537f794548c1b98a"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20032/FirstBattle/hero_20032.png",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20032/hero_20032.png",
+          "SHA256": "05329dd8ef7b63acc48a7ef8ba9478ac673ddf43804e893a5a0b18331288015f"
+        }
+      ]
+    },
+    {
+      "英雄ID": "133",
+      "名称": "快枪托比",
+      "职业": "Ranger",
+      "展示模型": "hero_20033/hero_20033_v",
+      "战斗模型": "hero_20033/hero_20033",
+      "动作秒数": {
+        "attack": 0.433333,
+        "battle_idle": 0.666667,
+        "collect": 0.8,
+        "death": 0.333333,
+        "evade": 0.2,
+        "fishing": 2.0,
+        "fishing_1": 0.833333,
+        "fishing_2": 0.833333,
+        "fishing_3": 0.333333,
+        "hit": 0.166667,
+        "idle": 0.666667,
+        "jump": 0.633333,
+        "mining": 0.4,
+        "run": 0.666667,
+        "runaway": 0.733333,
+        "skill": 0.866667,
+        "walk": 0.8
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20033/preview.png",
+          "来源": "client/Assets/Data/Widgets/Battle/Images/hero_20033_body.png",
+          "SHA256": "833da9037bdd7e74d5410853d11ed44efe39dad2674cbeca410b59e87342182c"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20033/Explore/hero_20033.skel.bytes",
+          "来源": "client/Assets/Data/Widgets/Explore/Models/hero_20033/hero_20033.skel.bytes",
+          "SHA256": "02a50159855b503a237c4d1a1dc2ad55b60f63e4ad069835510bcfc713796210"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20033/Explore/hero_20033.atlas.txt",
+          "来源": "client/Assets/Data/Widgets/Explore/Models/hero_20033/hero_20033.atlas.txt",
+          "SHA256": "ebd20765c46eea8d1c97c52329f118e6023551696c397bdba03ddc01fd47ff65"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20033/Explore/hero_20033.png",
+          "来源": "client/Assets/Data/Widgets/Explore/Models/hero_20033/hero_20033.png",
+          "SHA256": "95a75e813b1fc0991afc1082611d727fd0b3fd4744aaf84eb9d8671acdd929ef"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20033/Town/hero_20033.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20033/hero_20033.skel.bytes",
+          "SHA256": "02a50159855b503a237c4d1a1dc2ad55b60f63e4ad069835510bcfc713796210"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20033/Town/hero_20033.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20033/hero_20033.atlas.txt",
+          "SHA256": "78a7a4d31035bd50286591b2b83439230de4b1f846e7e99ed02693c257da2aea"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20033/Town/hero_20033.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20033/hero_20033.png",
+          "SHA256": "95a75e813b1fc0991afc1082611d727fd0b3fd4744aaf84eb9d8671acdd929ef"
+        }
+      ]
+    },
+    {
+      "英雄ID": "134",
+      "名称": "锐射莱姆",
+      "职业": "Ranger",
+      "展示模型": "hero_20034/hero_20034_v",
+      "战斗模型": "hero_20034/hero_20034",
+      "动作秒数": {
+        "attack": 0.433333,
+        "battle_idle": 0.666667,
+        "collect": 0.8,
+        "death": 0.333333,
+        "evade": 0.2,
+        "fishing": 2.0,
+        "fishing_1": 0.833333,
+        "fishing_2": 0.833333,
+        "fishing_3": 0.333333,
+        "hit": 0.166667,
+        "idle": 0.666667,
+        "jump": 0.633333,
+        "mining": 0.4,
+        "run": 0.666667,
+        "runaway": 0.733333,
+        "skill": 0.866667,
+        "walk": 0.8
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20034/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20034.png",
+          "SHA256": "ee12c9e930489cf7e2a10940825048f415bec56ca9df7dc0abdc8ecd7625ee93"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20034/Town/hero_20034.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20034/hero_20034.skel.bytes",
+          "SHA256": "15a8c7ed606dea76ec685d002e9523ee886ff2a3b9917261438a8712e9d7d499"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20034/Town/hero_20034.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20034/hero_20034.atlas.txt",
+          "SHA256": "3f9e98378888bbb10b99f2f3e0483e1a097476ebb89fc6ac009aaf6988003f83"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20034/Town/hero_20034.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20034/hero_20034.png",
+          "SHA256": "f25555869e86dda728fad4d471a641b43874aee0268e6e152a631c41659c19ce"
+        }
+      ]
+    },
+    {
+      "英雄ID": "135",
+      "名称": "致命格雷",
+      "职业": "Ranger",
+      "展示模型": "hero_20035/hero_20035_v",
+      "战斗模型": "hero_20035/hero_20035",
+      "动作秒数": {
+        "attack": 0.433333,
+        "battle_idle": 0.666667,
+        "collect": 0.8,
+        "death": 0.333333,
+        "evade": 0.2,
+        "fishing": 2.0,
+        "fishing_1": 0.833333,
+        "fishing_2": 0.833333,
+        "fishing_3": 0.333333,
+        "hit": 0.166667,
+        "idle": 0.666667,
+        "jump": 0.633333,
+        "mining": 0.4,
+        "run": 0.666667,
+        "runaway": 0.733333,
+        "skill": 0.866667,
+        "walk": 0.8
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20035/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20035.png",
+          "SHA256": "f0ad0729c9e65dbe5cf53c9149ba1a0e02b6f185590ef325d2c9047866d4a2f1"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20035/FirstBattle/hero_20035.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20035/hero_20035.skel.bytes",
+          "SHA256": "8c4d56288e8a843f363fa9e1474bab23a2a911483168927eb98dbcffc6680a1c"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20035/FirstBattle/hero_20035.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20035/hero_20035.atlas.txt",
+          "SHA256": "d11917740d01fb03254eed056e8c274f3f52bec37449fb0a72ba94b94c25a8d9"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20035/FirstBattle/hero_20035.png",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20035/hero_20035.png",
+          "SHA256": "f9fec696b9e5e0fa615e5910a41cfe52d27ea8839a5e90d729d0417b75f7f66e"
+        }
+      ]
+    },
+    {
+      "英雄ID": "136",
+      "名称": "追猎沃夫",
+      "职业": "Ranger",
+      "展示模型": "hero_20036/hero_20036_v",
+      "战斗模型": "hero_20036/hero_20036",
+      "动作秒数": {
+        "attack": 0.433333,
+        "battle_idle": 0.666667,
+        "collect": 0.8,
+        "death": 0.333333,
+        "evade": 0.2,
+        "fishing": 2.0,
+        "fishing_1": 0.833333,
+        "fishing_2": 0.833333,
+        "fishing_3": 0.333333,
+        "hit": 0.166667,
+        "idle": 0.666667,
+        "jump": 0.633333,
+        "mining": 0.4,
+        "run": 0.666667,
+        "runaway": 0.733333,
+        "skill": 0.866667,
+        "walk": 0.8
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20036/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20036.png",
+          "SHA256": "fd83a9876b8d9be4d1e12075d6eb8d20caf39b6019ad261212b639202f4a7974"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20036/Town/hero_20036.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20036/hero_20036.skel.bytes",
+          "SHA256": "ebaf7841a4c6c39b997544dcd0bbb709f06a7e075511cd7ecd6576dc86081b6b"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20036/Town/hero_20036.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20036/hero_20036.atlas.txt",
+          "SHA256": "596c36faf91f9d00e2322749157ae838f05e66184c7beb05945ae255fdf72f7e"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20036/Town/hero_20036.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20036/hero_20036.png",
+          "SHA256": "2217131aaea767eeaae80a3bf13b4a963653e1bb0ed9e6e838e2eacebb8b9d98"
+        }
+      ]
+    },
+    {
+      "英雄ID": "137",
+      "名称": "烈焰艾拉",
+      "职业": "Mage",
+      "展示模型": "hero_20037/hero_20037_v",
+      "战斗模型": "hero_20037/hero_20037",
+      "动作秒数": {
+        "attack": 0.466667,
+        "battle_idle": 1.333333,
+        "collect": 1.333333,
+        "death": 0.3,
+        "evade": 0.2,
+        "fish": 2.533333,
+        "fishing_1": 1.0,
+        "fishing_2": 1.0,
+        "fishing_3": 0.533333,
+        "hit": 0.166667,
+        "idle": 1.333333,
+        "jump": 0.666667,
+        "mining": 0.533333,
+        "run": 0.533333,
+        "runaway": 0.266667,
+        "skill": 0.833333,
+        "walk": 0.666667
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20037/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20037.png",
+          "SHA256": "4150d97fc16e4fa750b45d8cd0623c54eddf5429b9b03518b82d74b7ecb09915"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20037/FirstBattle/hero_20037.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20037/hero_20037.skel.bytes",
+          "SHA256": "a7718f02844615f9ad94a1054dc341c6308b579b9d4e68f977a5dd642710adab"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20037/FirstBattle/hero_20037.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20037/hero_20037.atlas.txt",
+          "SHA256": "171c52423e8133d9fe72b6339a1cd26059911eae38baa5c98e77b1b8b443ad8e"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20037/FirstBattle/hero_20037.png",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20037/hero_20037.png",
+          "SHA256": "24ee175cdf76afcdad74e7ea72f1cfc38c8bd3c2bb9da9c51d61234d0fccc72b"
+        }
+      ]
+    },
+    {
+      "英雄ID": "138",
+      "名称": "奥术科恩",
+      "职业": "Mage",
+      "展示模型": "hero_20038/hero_20038_v",
+      "战斗模型": "hero_20038/hero_20038",
+      "动作秒数": {
+        "attack": 0.466667,
+        "battle_idle": 0.666667,
+        "collect": 1.333333,
+        "death": 0.3,
+        "evade": 0.2,
+        "fish": 2.533333,
+        "fishing_1": 1.0,
+        "fishing_2": 1.0,
+        "fishing_3": 0.533333,
+        "hit": 0.166667,
+        "idle": 0.666667,
+        "jump": 0.666667,
+        "mining": 0.533333,
+        "run": 0.533333,
+        "runaway": 0.266667,
+        "skill": 0.666667,
+        "walk": 0.666667
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20038/preview.png",
+          "来源": "client/Assets/Data/Widgets/Battle/Images/hero_20038_body.png",
+          "SHA256": "a2f4f6b1ef1c270ea247b9caa5294020c76dd3ae5ac63137b341d2fd9a8bd927"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20038/FirstBattle/hero_20038.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20038/hero_20038.skel.bytes",
+          "SHA256": "983df530486b103f75e046e3301ab734670fbdd4a8f5a3833f6a69ee4587b2ee"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20038/FirstBattle/hero_20038.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20038/hero_20038.atlas.txt",
+          "SHA256": "142e6b4160508168600a3cad2fb606e25badcf25dc7fd50a8b60935e5ad798f2"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20038/FirstBattle/hero_20038.png",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20038/hero_20038.png",
+          "SHA256": "e9de80c1bf26f1bf6966d044b80f54822eaf4aad9e7ab6806b33b35c706c281f"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20038/Explore/hero_20038.skel.bytes",
+          "来源": "client/Assets/Data/Widgets/Explore/Models/hero_20038/hero_20038.skel.bytes",
+          "SHA256": "983df530486b103f75e046e3301ab734670fbdd4a8f5a3833f6a69ee4587b2ee"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20038/Explore/hero_20038.atlas.txt",
+          "来源": "client/Assets/Data/Widgets/Explore/Models/hero_20038/hero_20038.atlas.txt",
+          "SHA256": "142e6b4160508168600a3cad2fb606e25badcf25dc7fd50a8b60935e5ad798f2"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20038/Explore/hero_20038.png",
+          "来源": "client/Assets/Data/Widgets/Explore/Models/hero_20038/hero_20038.png",
+          "SHA256": "e9de80c1bf26f1bf6966d044b80f54822eaf4aad9e7ab6806b33b35c706c281f"
+        }
+      ]
+    },
+    {
+      "英雄ID": "139",
+      "名称": "寒冰雷姆",
+      "职业": "Mage",
+      "展示模型": "hero_20039/hero_20039_v",
+      "战斗模型": "hero_20039/hero_20039",
+      "动作秒数": {
+        "attack": 0.466667,
+        "battle_idle": 0.666667,
+        "collect": 1.333333,
+        "death": 0.3,
+        "evade": 0.2,
+        "fish": 2.533333,
+        "fishing_1": 1.0,
+        "fishing_2": 1.0,
+        "fishing_3": 0.533333,
+        "hit": 0.166667,
+        "idle": 0.666667,
+        "jump": 0.666667,
+        "mining": 0.533333,
+        "run": 0.533333,
+        "runaway": 0.266667,
+        "skill": 0.666667,
+        "walk": 0.666667
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20039/preview.png",
+          "来源": "client/Assets/Data/Widgets/Battle/Images/hero_20039_body.png",
+          "SHA256": "6ded40a983f5028aef0235829e14b19bb85abd7e940ca95dc8b4153fd0e48250"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20039/Town/hero_20039.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20039/hero_20039.skel.bytes",
+          "SHA256": "2afaa147b36926a9c212cca63502da07a6223e5d95a48aa6190b876dc81f385d"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20039/Town/hero_20039.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20039/hero_20039.atlas.txt",
+          "SHA256": "5787c389cecc8a2fe25e2443468d4036d195fbca13d239f69aa672fe90e33259"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20039/Town/hero_20039.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20039/hero_20039.png",
+          "SHA256": "c8e523d8878b8a276eb7484497d4599198e20aba8beff331908814f8293fa5c1"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20039/Explore/hero_20039.skel.bytes",
+          "来源": "client/Assets/Data/Widgets/Explore/Models/hero_20039/hero_20039.skel.bytes",
+          "SHA256": "2afaa147b36926a9c212cca63502da07a6223e5d95a48aa6190b876dc81f385d"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20039/Explore/hero_20039.atlas.txt",
+          "来源": "client/Assets/Data/Widgets/Explore/Models/hero_20039/hero_20039.atlas.txt",
+          "SHA256": "5787c389cecc8a2fe25e2443468d4036d195fbca13d239f69aa672fe90e33259"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20039/Explore/hero_20039.png",
+          "来源": "client/Assets/Data/Widgets/Explore/Models/hero_20039/hero_20039.png",
+          "SHA256": "c8e523d8878b8a276eb7484497d4599198e20aba8beff331908814f8293fa5c1"
+        }
+      ]
+    },
+    {
+      "英雄ID": "140",
+      "名称": "剧毒玛拉",
+      "职业": "Mage",
+      "展示模型": "hero_20040/hero_20040_v",
+      "战斗模型": "hero_20040/hero_20040",
+      "动作秒数": {
+        "attack": 0.466667,
+        "battle_idle": 0.666667,
+        "collect": 1.333333,
+        "death": 0.3,
+        "evade": 0.2,
+        "fish": 2.533333,
+        "fishing_1": 1.0,
+        "fishing_2": 1.0,
+        "fishing_3": 0.533333,
+        "hit": 0.166667,
+        "idle": 0.666667,
+        "jump": 0.666667,
+        "mining": 0.533333,
+        "run": 0.533333,
+        "runaway": 0.266667,
+        "skill": 0.666667,
+        "walk": 0.666667
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20040/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20040.png",
+          "SHA256": "f837bc5ea21501d2c54faa63bff1c3bfb3e56138b101938f9d3f690fe38db441"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20040/Town/hero_20040.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20040/hero_20040.skel.bytes",
+          "SHA256": "9db35bd199a3dd7cbdb5266f728b2a0577dbf27ea085f41c71956d0d34af5b9f"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20040/Town/hero_20040.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20040/hero_20040.atlas.txt",
+          "SHA256": "6a39379d42f26e9b2c3b8254f8f3ee7e09a62bafd481492ad8fa64427eb8a761"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20040/Town/hero_20040.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20040/hero_20040.png",
+          "SHA256": "0c4d0ecbbfff22aea6e6dd36906d444b5b119a5b871614f42e8b36353a6caf82"
+        }
+      ]
+    },
+    {
+      "英雄ID": "141",
+      "名称": "赐福伊莱亚",
+      "职业": "Healer",
+      "展示模型": "hero_20041/hero_20041_v",
+      "战斗模型": "hero_20041/hero_20041",
+      "动作秒数": {
+        "attack": 0.266667,
+        "battle_idle": 1.666667,
+        "collect": 0.666667,
+        "death": 0.166667,
+        "evade": 0.2,
+        "fish": 3.766667,
+        "fishing_1": 0.9,
+        "fishing_2": 1.433333,
+        "fishing_3": 1.4,
+        "hit": 0.133333,
+        "idle": 2.0,
+        "jump": 0.5,
+        "mining": 0.833333,
+        "run": 0.6,
+        "runaway": 0.533333,
+        "skill": 0.566667,
+        "walk": 0.8
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20041/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20041.png",
+          "SHA256": "166bf38984e23f7127b7f226a735aa5bc9a7aaf3cbd5e844e8022faff369f48d"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20041/FirstBattle/hero_20041.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20041/hero_20041.skel.bytes",
+          "SHA256": "a43e9b465bc8e565b3dc7381ac8d92b02b30399e73e0663811e11c05583a3369"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20041/FirstBattle/hero_20041.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20041/hero_20041.atlas.txt",
+          "SHA256": "ee2638af07063ed9259f090d545cf7e667ac716d21fe56144d16668ca4dc2010"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20041/FirstBattle/hero_20041.png",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20041/hero_20041.png",
+          "SHA256": "450ca5b91a6ca0bb985c5d2140ab44d7d6e94e98dc227024a13be3a043836175"
+        }
+      ]
+    },
+    {
+      "英雄ID": "142",
+      "名称": "沐光莉亚",
+      "职业": "Healer",
+      "展示模型": "hero_20042/hero_20042_v",
+      "战斗模型": "hero_20042/hero_20042",
+      "动作秒数": {
+        "attack": 0.266667,
+        "battle_idle": 2.0,
+        "collect": 0.666667,
+        "death": 0.166667,
+        "evade": 0.2,
+        "fish": 3.766667,
+        "fishing_1": 0.9,
+        "fishing_2": 1.433333,
+        "fishing_3": 1.4,
+        "hit": 0.133333,
+        "idle": 2.0,
+        "jump": 0.5,
+        "mining": 0.834182,
+        "run": 0.6,
+        "runaway": 0.533333,
+        "skill": 0.566667,
+        "walk": 0.8
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20042/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20042.png",
+          "SHA256": "06a954935279072ca8a4587ffca0edbe1fb2ee492b6d32f50a5cc964e2676e54"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20042/Town/hero_20042.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20042/hero_20042.skel.bytes",
+          "SHA256": "fa366c2f1d39604f825ad876a2c21a1eb346d3ece4181abd77c16cc0a8708e8f"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20042/Town/hero_20042.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20042/hero_20042.atlas.txt",
+          "SHA256": "d2768341bbf4a0a62f15497d722d94919d49ca05de9ef067842189a0acb04be0"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20042/Town/hero_20042.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20042/hero_20042.png",
+          "SHA256": "65c5985db31275eba6eef6560fa0d7d7d89c13bdb9b71650cca7c93ab34e627f"
+        }
+      ]
+    },
+    {
+      "英雄ID": "143",
+      "名称": "护阵科恩",
+      "职业": "Healer",
+      "展示模型": "hero_20043/hero_20043_v",
+      "战斗模型": "hero_20043/hero_20043",
+      "动作秒数": {
+        "attack": 0.266667,
+        "battle_idle": 2.0,
+        "collect": 0.666667,
+        "death": 0.166667,
+        "evade": 0.2,
+        "fish": 3.766667,
+        "fishing_1": 0.9,
+        "fishing_2": 1.433333,
+        "fishing_3": 1.4,
+        "hit": 0.133333,
+        "idle": 2.0,
+        "jump": 0.5,
+        "mining": 0.833333,
+        "run": 0.6,
+        "runaway": 0.533333,
+        "skill": 0.566667,
+        "walk": 0.8
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20043/preview.png",
+          "来源": "client/Assets/Data/Widgets/Battle/Images/hero_20043_body.png",
+          "SHA256": "f6c910096680e16833a3d5886e3fe0819e95ffdf2336bfc7a4814b0edeacad43"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20043/Town/hero_20043.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20043/hero_20043.skel.bytes",
+          "SHA256": "69554a35872e10905df54d2b67b7cc79c3f43d8a7166029c6445b7d365cbe2df"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20043/Town/hero_20043.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20043/hero_20043.atlas.txt",
+          "SHA256": "6f88a1eda55d717942b35d867f0d06a3f2244a6b2c85573e9726766cdae47101"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20043/Town/hero_20043.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20043/hero_20043.png",
+          "SHA256": "5c7a527d8e74c18e65700bfd0c4e4658a4e6ebab387ff22e0265a9d4691e2996"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20043/Explore/hero_20043.skel.bytes",
+          "来源": "client/Assets/Data/Widgets/Explore/Models/hero_20043/hero_20043.skel.bytes",
+          "SHA256": "69554a35872e10905df54d2b67b7cc79c3f43d8a7166029c6445b7d365cbe2df"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20043/Explore/hero_20043.atlas.txt",
+          "来源": "client/Assets/Data/Widgets/Explore/Models/hero_20043/hero_20043.atlas.txt",
+          "SHA256": "6f88a1eda55d717942b35d867f0d06a3f2244a6b2c85573e9726766cdae47101"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20043/Explore/hero_20043.png",
+          "来源": "client/Assets/Data/Widgets/Explore/Models/hero_20043/hero_20043.png",
+          "SHA256": "5c7a527d8e74c18e65700bfd0c4e4658a4e6ebab387ff22e0265a9d4691e2996"
+        }
+      ]
+    },
+    {
+      "英雄ID": "144",
+      "名称": "盾卫加雷斯",
+      "职业": "Healer",
+      "展示模型": "hero_20044/hero_20044_v",
+      "战斗模型": "hero_20044/hero_20044",
+      "动作秒数": {
+        "attack": 0.266667,
+        "battle_idle": 2.0,
+        "collect": 0.666667,
+        "death": 0.166667,
+        "evade": 0.2,
+        "fish": 3.766667,
+        "fishing_1": 0.9,
+        "fishing_2": 1.433333,
+        "fishing_3": 1.4,
+        "hit": 0.133333,
+        "idle": 2.0,
+        "jump": 0.5,
+        "mining": 0.833333,
+        "run": 0.6,
+        "runaway": 0.533333,
+        "skill": 0.566667,
+        "walk": 0.8
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20044/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20044.png",
+          "SHA256": "fe27a2ee128d259440cb5055d733cf7e564e05d02b3fb323514e6d727d2d01a6"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20044/Town/hero_20044.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20044/hero_20044.skel.bytes",
+          "SHA256": "7cc45f5ae3ad8564197ab56615dd90d8f699ea875752805188f022eda39f0356"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20044/Town/hero_20044.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20044/hero_20044.atlas.txt",
+          "SHA256": "71dbb8a8007164ca44a7a23577039ecef5b8f499b134ce535a933d55b0a4ff40"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20044/Town/hero_20044.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20044/hero_20044.png",
+          "SHA256": "be171720446022bd2564e8229417bbb4f0c0da6e54fc0acfb26c261569002c0f"
+        }
+      ]
+    },
+    {
+      "英雄ID": "145",
+      "名称": "圣光骑士",
+      "职业": "Tank",
+      "展示模型": "hero_20045/hero_20045_v",
+      "战斗模型": "hero_20045/hero_20045",
+      "动作秒数": {
+        "attack": 0.4,
+        "battle_idle": 0.666667,
+        "collect": 0.666667,
+        "death": 0.333333,
+        "evade": 0.2,
+        "fish": 2.0,
+        "fishing_1": 0.666667,
+        "fishing_2": 0.666667,
+        "fishing_3": 0.666667,
+        "hit": 0.166667,
+        "idle": 0.8,
+        "jump": 0.633333,
+        "mining": 0.533333,
+        "run": 0.8,
+        "runaway": 0.4,
+        "skill": 0.633333,
+        "walk": 0.6
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20045/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20045.png",
+          "SHA256": "7f5a527f4e95894648a796723bdd9ebb76944ba3414878bdba3deda9c1820543"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20045/FirstBattle/hero_20045.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20045/hero_20045.skel.bytes",
+          "SHA256": "5dd118cdfb3c468cf1e92d7ab5b484ce7c7fa02da2ff42838341be827ff54707"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20045/FirstBattle/hero_20045.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20045/hero_20045.atlas.txt",
+          "SHA256": "a1b62ba197c7d8786efe8ab562ab66e616dfaeea17cc921bd9c54f9ba8d58259"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20045/FirstBattle/hero_20045.png",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20045/hero_20045.png",
+          "SHA256": "6ef5d793faee210e75a1b4f85a194dbf0bb3c3af9c5d0399b99177967b183bd5"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20045/Town/hero_20045.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20045/hero_20045.skel.bytes",
+          "SHA256": "5dd118cdfb3c468cf1e92d7ab5b484ce7c7fa02da2ff42838341be827ff54707"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20045/Town/hero_20045.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20045/hero_20045.atlas.txt",
+          "SHA256": "a1b62ba197c7d8786efe8ab562ab66e616dfaeea17cc921bd9c54f9ba8d58259"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20045/Town/hero_20045.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20045/hero_20045.png",
+          "SHA256": "6ef5d793faee210e75a1b4f85a194dbf0bb3c3af9c5d0399b99177967b183bd5"
+        }
+      ]
+    },
+    {
+      "英雄ID": "146",
+      "名称": "冰霜女巫",
+      "职业": "Mage",
+      "展示模型": "hero_20046/hero_20046_v",
+      "战斗模型": "hero_20046/hero_20046",
+      "动作秒数": {
+        "attack": 0.466667,
+        "battle_idle": 4.0,
+        "collect": 1.333333,
+        "death": 0.3,
+        "evade": 0.2,
+        "fish": 2.533333,
+        "fishing_1": 1.0,
+        "fishing_2": 1.0,
+        "fishing_3": 0.533333,
+        "hit": 0.166667,
+        "idle": 0.666667,
+        "jump": 0.666667,
+        "mining": 0.533333,
+        "run": 0.533333,
+        "runaway": 0.266667,
+        "skill": 0.666667,
+        "walk": 0.666667
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20046/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20046.png",
+          "SHA256": "40fc58b52e3e57a2184a34b07292043b6d8576aec1ad39f1096e2ae4477dc167"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20046/FirstBattle/hero_20046.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20046/hero_20046.skel.bytes",
+          "SHA256": "d2e7929a112150e93efe977738b2d0327c43f87b172590e2ab5f32012b8ae379"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20046/FirstBattle/hero_20046.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20046/hero_20046.atlas.txt",
+          "SHA256": "fae5122dad764ffa768274c2f1c2635553c81cb51659fff63cbca1d5ce69bd10"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20046/FirstBattle/hero_20046.png",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20046/hero_20046.png",
+          "SHA256": "bbaa76b3b9c675d7e22f208cf26fe651de0eb7fa00526d824b933352b5a3dcd2"
+        }
+      ]
+    },
+    {
+      "英雄ID": "147",
+      "名称": "赏金枪客",
+      "职业": "Ranger",
+      "展示模型": "hero_20047/hero_20047_v",
+      "战斗模型": "hero_20047/hero_20047",
+      "动作秒数": {
+        "attack": 0.466667,
+        "battle_idle": 1.333333,
+        "collect": 1.0,
+        "death": 0.333333,
+        "evade": 0.2,
+        "fishing": 2.766667,
+        "fishing_1": 1.333333,
+        "fishing_2": 1.0,
+        "fishing_3": 0.433333,
+        "hit": 0.166667,
+        "idle": 0.666667,
+        "jump": 0.633333,
+        "mining": 0.6,
+        "run": 0.533333,
+        "runaway": 0.4,
+        "skill": 0.933333,
+        "walk": 0.666667
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20047/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20047.png",
+          "SHA256": "03932ff4d88444e73683a34fbe7ab70c44f78267117dc80dcc2a8fe27a9be249"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20047/Town/hero_20047.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20047/hero_20047.skel.bytes",
+          "SHA256": "fb4e812372e4d062ccde9943f6bc9da024b8103ffcef3162cb37caa89f08675e"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20047/Town/hero_20047.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20047/hero_20047.atlas.txt",
+          "SHA256": "9b83f438ba34ef79470d4d7bcc8ac397c3fad67ad9314fc4e4c3117f765fcb59"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20047/Town/hero_20047.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20047/hero_20047.png",
+          "SHA256": "f7cf2d7cb4703833b45dda6132ab4b12d5cb399f50f3eb1284b282151e397d25"
+        }
+      ]
+    },
+    {
+      "英雄ID": "148",
+      "名称": "光明使者",
+      "职业": "Healer",
+      "展示模型": "hero_20048/hero_20048_v",
+      "战斗模型": "hero_20048/hero_20048",
+      "动作秒数": {
+        "attack": 0.366667,
+        "battle_idle": 0.666667,
+        "collect": 0.666667,
+        "death": 0.333333,
+        "evade": 0.2,
+        "fishing_1": 0.866667,
+        "fishing_2": 2.666667,
+        "fishing_3": 1.266667,
+        "fishing_全帧": 4.8,
+        "hit": 0.2,
+        "idle": 0.666667,
+        "jump": 0.633333,
+        "mining": 0.666667,
+        "run": 0.6,
+        "runaway": 0.266667,
+        "skill": 0.9,
+        "walk": 0.666667
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20048/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20048.png",
+          "SHA256": "fc8386e1b737e092a9e0ffb1b289a85b57b015d22596b6084dfc40a09ca0a208"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20048/Town/hero_20048.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20048/hero_20048.skel.bytes",
+          "SHA256": "5624e084abea914e098b80619b20398297f1b4193c9aa1dcb26ed81bd5770bce"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20048/Town/hero_20048.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20048/hero_20048.atlas.txt",
+          "SHA256": "2a135e6ed68ef912e47ac34d991e79668eb6d6ff9a9c31ec86a26ae963c18582"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20048/Town/hero_20048.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20048/hero_20048.png",
+          "SHA256": "0493efa3397b895e87e13172f69921aeb89f7348f5a2676c7e3e16e4ea36d23f"
+        }
+      ]
+    },
+    {
+      "英雄ID": "149",
+      "名称": "精灵游侠",
+      "职业": "Ranger",
+      "展示模型": "hero_20049/hero_20049_v",
+      "战斗模型": "hero_20049/hero_20049",
+      "动作秒数": {
+        "attack": 0.533333,
+        "battle_idle": 2.4,
+        "collect": 2.666667,
+        "death": 0.3,
+        "evade": 0.233333,
+        "fishing_1": 0.866667,
+        "fishing_2": 2.666667,
+        "fishing_3": 1.133333,
+        "fishing_全帧": 4.8,
+        "hit": 0.133333,
+        "idle": 3.0,
+        "jump": 0.5,
+        "mining": 1.0,
+        "run": 0.6,
+        "runaway": 0.533333,
+        "skill": 0.666667,
+        "walk": 0.8
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20049/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20049.png",
+          "SHA256": "1efa02c1d0961cafadc9f32ec220778451b79e434c850c39b0b63956c1715702"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20049/FirstBattle/hero_20049.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20049/hero_20049.skel.bytes",
+          "SHA256": "691a80e0037077b77803d2b3fedcb0a6067123400f0119be202231d2549de80f"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20049/FirstBattle/hero_20049.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20049/hero_20049.atlas.txt",
+          "SHA256": "db4dda4df28014c2a1201867912989f91cb64b137a00667927db6499d548f4f1"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20049/FirstBattle/hero_20049.png",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20049/hero_20049.png",
+          "SHA256": "f1da52b39fb9829600007de525bc339f2f9a46d1e08418b6309848c72e1319ca"
+        }
+      ]
+    },
+    {
+      "英雄ID": "150",
+      "名称": "自然之主",
+      "职业": "Healer",
+      "展示模型": "hero_20050/hero_20050_v",
+      "战斗模型": "hero_20050/hero_20050",
+      "动作秒数": {
+        "attack": 0.366667,
+        "battle_idle": 0.633333,
+        "collect": 0.666667,
+        "death": 0.4,
+        "evade": 0.333333,
+        "fishing_1": 0.866667,
+        "fishing_2": 2.666667,
+        "fishing_3": 1.3,
+        "fishing_全帧": 4.833334,
+        "hit": 0.2,
+        "idle": 0.633333,
+        "jump": 0.633333,
+        "mining": 1.0,
+        "mining22": 2.333334,
+        "run": 0.6,
+        "runaway": 0.266667,
+        "skill": 0.666667,
+        "walk": 0.666667
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20050/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20050.png",
+          "SHA256": "e658350d9ee12e7a4658fc61f39421f28fe02212eba87f502644f2339ab9f4c6"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20050/FirstBattle/hero_20050.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20050/hero_20050.skel.bytes",
+          "SHA256": "dd890c8feca24a43df011af3af96e95408c07b5b2a808be4c73f270370e73ab9"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20050/FirstBattle/hero_20050.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20050/hero_20050.atlas.txt",
+          "SHA256": "955186c9249e1f7e4dfb2cb5e0a425765baf84c91f7d91eb25a8db943704afbf"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20050/FirstBattle/hero_20050.png",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20050/hero_20050.png",
+          "SHA256": "fcac68c765a40dd3c02416d7e057de5b653075b8a8d5ce3be1a0c0f15fc68d7b"
+        }
+      ]
+    },
+    {
+      "英雄ID": "151",
+      "名称": "血蹄酋长",
+      "职业": "Tank",
+      "展示模型": "hero_20051/hero_20051_v",
+      "战斗模型": "hero_20051/hero_20051",
+      "动作秒数": {
+        "attack": 0.566667,
+        "battle_idle": 2.666667,
+        "collect": 0.933333,
+        "death": 0.533333,
+        "evade": 0.266667,
+        "fishing": 2.0,
+        "fishing_1": 0.833333,
+        "fishing_2": 0.833333,
+        "fishing_3": 0.333333,
+        "hit": 0.2,
+        "idle": 2.666667,
+        "jump": 0.633333,
+        "mining": 0.533333,
+        "run": 0.6,
+        "runaway": 0.4,
+        "skill": 1.466667,
+        "walk": 0.666667
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20051/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20051.png",
+          "SHA256": "56670cec123a28678bff64333b23791791186723ffc1d5a10a4959f29e4aaf37"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20051/FirstBattle/hero_20051.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20051/hero_20051.skel.bytes",
+          "SHA256": "b0438053f483eae9de35c0000fb4f9799dc2772079cff3c14e45b9111896f35c"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20051/FirstBattle/hero_20051.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20051/hero_20051.atlas.txt",
+          "SHA256": "b35d43733c0d93838c792964391cc5277b0d37e0fd357de8fe0cdd73cdb1f159"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20051/FirstBattle/hero_20051.png",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20051/hero_20051.png",
+          "SHA256": "cfc8d252581b9add1bac56cbe094a5bbd1bf68530b6d3a2eb0e7d9710eb908da"
+        }
+      ]
+    },
+    {
+      "英雄ID": "152",
+      "名称": "迅疾剑客",
+      "职业": "Captain",
+      "展示模型": "hero_20052/hero_20052_v",
+      "战斗模型": "hero_20052/hero_20052",
+      "动作秒数": {
+        "attack": 0.566667,
+        "battle_idle": 0.666667,
+        "collect": 0.666667,
+        "death": 0.333333,
+        "evade": 0.2,
+        "fishing_1": 0.866667,
+        "fishing_2": 2.666667,
+        "fishing_3": 1.133333,
+        "fishing_全帧": 4.6,
+        "hit": 0.166667,
+        "idle": 0.666667,
+        "jump": 0.633333,
+        "mining": 1.0,
+        "run": 0.533333,
+        "runaway": 0.266667,
+        "skill": 0.0,
+        "skill_1": 0.566667,
+        "walk": 0.666667
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20052/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20052.png",
+          "SHA256": "f6530cfef447689f3bd06fa7e014816d5d8fc7c4f16b4f3d6f9e24f262352f15"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20052/FirstBattle/hero_20052.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20052/hero_20052.skel.bytes",
+          "SHA256": "14ac4f1e82e180eadf780cfffd2636b4f93591bfae1edb9b696871c7cb93dcf5"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20052/FirstBattle/hero_20052.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20052/hero_20052.atlas.txt",
+          "SHA256": "474d14fa192bb9a6ee9afd6890d5899184ee019caee8e9c183a8a8379856efe4"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20052/FirstBattle/hero_20052.png",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20052/hero_20052.png",
+          "SHA256": "8ab54a52942f57ace6b4a7801206488a95089e1733d1575956d0fe146c405b4e"
+        }
+      ]
+    },
+    {
+      "英雄ID": "153",
+      "名称": "毁灭先知",
+      "职业": "Mage",
+      "展示模型": "hero_20053/hero_20053_v",
+      "战斗模型": "hero_20053/hero_20053",
+      "动作秒数": {
+        "attack": 0.333333,
+        "battle_idle": 3.0,
+        "collect": 2.666667,
+        "death": 0.266667,
+        "evade": 0.233333,
+        "fishing_1": 0.866667,
+        "fishing_2": 2.666667,
+        "fishing_3": 1.1,
+        "fishing_全帧": 4.8,
+        "hit": 0.133333,
+        "idle": 3.0,
+        "jump": 0.5,
+        "mining": 1.0,
+        "run": 0.6,
+        "runaway": 0.533333,
+        "skill": 0.833333,
+        "walk": 0.8
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20053/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20053.png",
+          "SHA256": "6d3a098f133dd4c539de03a438c079cc58cdfb9266d022123d256101f28c4715"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20053/FirstBattle/hero_20053.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20053/hero_20053.skel.bytes",
+          "SHA256": "3593b4107d7c172ac851ebe0d11a95be8cd95b94645b8ea1279e00c6adc91294"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20053/FirstBattle/hero_20053.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20053/hero_20053.atlas.txt",
+          "SHA256": "3a30c6e61c45ea76b8233dc8028456d9311165bd742cc6d7b84244c4e19147ce"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20053/FirstBattle/hero_20053.png",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20053/hero_20053.png",
+          "SHA256": "342cac42e1ac8db5f0f8ea14c9467dcac6007c74dc6c9c2937055bbb0b59553d"
+        }
+      ]
+    },
+    {
+      "英雄ID": "154",
+      "名称": "逐日卡尔",
+      "职业": "Mage",
+      "展示模型": "hero_20054/hero_20054_v",
+      "战斗模型": "hero_20054/hero_20054",
+      "动作秒数": {
+        "attack": 0.433333,
+        "attack11": 0.266667,
+        "battle_idle": 2.666667,
+        "collect": 0.666667,
+        "death": 0.233333,
+        "evade": 0.2,
+        "fish": 3.766667,
+        "fishing_1": 0.9,
+        "fishing_2": 1.433333,
+        "fishing_3": 1.4,
+        "hit": 0.133333,
+        "idle": 2.666667,
+        "idle111": 2.0,
+        "jump": 0.5,
+        "mining": 0.833333,
+        "run": 0.8,
+        "run111": 0.6,
+        "runaway": 0.533333,
+        "skill": 1.166667,
+        "walk": 0.8
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20054/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20054.png",
+          "SHA256": "174f6278727fa8579eac43c9912be5889697cf6d28a0f1e77bba22600d239d00"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20054/FirstBattle/hero_20054.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20054/hero_20054.skel.bytes",
+          "SHA256": "64bc97eabbf55d8c2344793405c608e38304ad550376a244ede93a0bf277f4e3"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20054/FirstBattle/hero_20054.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20054/hero_20054.atlas.txt",
+          "SHA256": "e4b562c5f387123ca0caa743dca82ac6a4f48af54afa5490049f3b99e9d8c429"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20054/FirstBattle/hero_20054.png",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20054/hero_20054.png",
+          "SHA256": "0b6558fdc94f00eed26a9fe75213504c2480b7dbf033f47edde33ac9d41935b4"
+        }
+      ]
+    },
+    {
+      "英雄ID": "155",
+      "名称": "凝甲精灵",
+      "职业": "Ranger",
+      "展示模型": "hero_20055/hero_20055_v",
+      "战斗模型": "hero_20055/hero_20055",
+      "动作秒数": {
+        "attack": 0.533333,
+        "battle_idle": 2.4,
+        "collect": 2.666667,
+        "death": 0.3,
+        "evade": 0.233333,
+        "fishing_1": 0.866667,
+        "fishing_2": 2.666667,
+        "fishing_3": 1.133333,
+        "fishing_全帧": 4.8,
+        "hit": 0.133333,
+        "idle": 3.0,
+        "jump": 0.5,
+        "mining": 1.0,
+        "run": 0.6,
+        "runaway": 0.533333,
+        "skill": 0.666667,
+        "walk": 0.8
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20055/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20055.png",
+          "SHA256": "ee0cbbc1aaef1d7fd33ca40c9c906101ca5bde016de20eecce9d643c4868e2c0"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20055/FirstBattle/hero_20055.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20055/hero_20055.skel.bytes",
+          "SHA256": "9cc1c2c1497f423b1ab0cc5a83d7600337f4d19231f9ac3b8272158a8b2fc0c0"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20055/FirstBattle/hero_20055.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20055/hero_20055.atlas.txt",
+          "SHA256": "c92a380437b9d2f06ad39d8221c25a5e416c0a017bd3894c45b9d6b3d86b3a86"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20055/FirstBattle/hero_20055.png",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20055/hero_20055.png",
+          "SHA256": "0f80568ed17b8a27723a1e539b24e65027f1ddd470ee3d52e77a09f848217faf"
+        }
+      ]
+    },
+    {
+      "英雄ID": "156",
+      "名称": "强袭牧师",
+      "职业": "Healer",
+      "展示模型": "hero_20056/hero_20056_v",
+      "战斗模型": "hero_20056/hero_20056",
+      "动作秒数": {
+        "attack": 0.4,
+        "battle_idle": 0.666667,
+        "collect": 0.666667,
+        "death": 0.4,
+        "evade": 0.2,
+        "fish": 1.833333,
+        "fishing_1": 0.666667,
+        "fishing_2": 0.666667,
+        "fishing_3": 0.333333,
+        "hit": 0.166667,
+        "idle": 0.666667,
+        "jump": 0.5,
+        "mining": 0.466667,
+        "run": 0.533333,
+        "runaway": 0.466667,
+        "skill": 0.666667,
+        "walk": 0.666667
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20056/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20056.png",
+          "SHA256": "088993082f5375d26d2c9b4da62d32d6d8c760fe6dbb4785ccf356ef8265d2e6"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20056/Town/hero_20056.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20056/hero_20056.skel.bytes",
+          "SHA256": "20e140cd06a91adc9ddbd5a1fadccbd5f4ef4c3b5b7d30d6473536479bb1f978"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20056/Town/hero_20056.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20056/hero_20056.atlas.txt",
+          "SHA256": "e84c745fc4c7ca89dcb3800f8cf85f304df847d687cb10ba86cc1c40f9785c5c"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20056/Town/hero_20056.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20056/hero_20056.png",
+          "SHA256": "bf21e272da4078c49bcf7ca9430d6fdd8c4113cbfcd9a029e76f6a67a20dbcbc"
+        }
+      ]
+    },
+    {
+      "英雄ID": "157",
+      "名称": "风暴酒仙",
+      "职业": "Tank",
+      "展示模型": "hero_20057/hero_20057_v",
+      "战斗模型": "hero_20057/hero_20057",
+      "动作秒数": {
+        "attack": 0.4,
+        "battle_idle": 0.666667,
+        "collect": 0.666667,
+        "death": 0.433333,
+        "evade": 0.2,
+        "fish": 2.0,
+        "fishing_1": 0.833333,
+        "fishing_2": 0.833333,
+        "fishing_3": 0.333333,
+        "hit": 0.166667,
+        "idle": 0.666667,
+        "jump": 0.5,
+        "mining": 0.433333,
+        "run": 0.666667,
+        "runaway": 0.533333,
+        "skill": 1.0,
+        "walk": 0.8
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20057/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20057.png",
+          "SHA256": "9e5a9d97bb0773b046642cc5f076f587268f14d4408690dfccd744a511494126"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20057/FirstBattle/hero_20057.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20057/hero_20057.skel.bytes",
+          "SHA256": "3b0374a8a95d871484f9424449009ee02d2c7f3bc70f6ab937f16ec383d822fd"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20057/FirstBattle/hero_20057.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20057/hero_20057.atlas.txt",
+          "SHA256": "530c5dd233ebf61a2b19ddc5821111199e8daff28caafd3d7092d76c5c6bd8b0"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20057/FirstBattle/hero_20057.png",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20057/hero_20057.png",
+          "SHA256": "c3f7a00c96cb7eeca7b5631db03b82c150ad53448caa869821453b078bb6adf5"
+        }
+      ]
+    },
+    {
+      "英雄ID": "158",
+      "名称": "恶魔之猎",
+      "职业": "Captain",
+      "展示模型": "hero_20058/hero_20058_v",
+      "战斗模型": "hero_20058/hero_20058",
+      "动作秒数": {
+        "attack": 0.5,
+        "battle_idle": 0.666667,
+        "collect": 0.666667,
+        "death": 0.4,
+        "evade": 0.2,
+        "fishing": 1.833333,
+        "fishing_1": 0.833333,
+        "fishing_2": 0.666667,
+        "fishing_3": 0.333333,
+        "hit": 0.166667,
+        "idle": 5.333334,
+        "jump": 0.5,
+        "run": 0.533333,
+        "runaway": 0.533333,
+        "skill": 0.9,
+        "walk": 0.8
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20058/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20058.png",
+          "SHA256": "af7d23a382676260e854549bd89ee5dc24fc775288bc4c61f8444489bfdf409e"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20058/FirstBattle/hero_20058.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20058/hero_20058.skel.bytes",
+          "SHA256": "5314ed4a1b03c859b0d2a47b109a8cb8121ef502224d12f4cfea921dc43f09f1"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20058/FirstBattle/hero_20058.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20058/hero_20058.atlas.txt",
+          "SHA256": "c56f101578a45dcfebddae71816e7bc12eb244598ce5323b5092b2779091c199"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20058/FirstBattle/hero_20058.png",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20058/hero_20058.png",
+          "SHA256": "fddd1ccb2504d75a06325d7fe31f19de84f7752a747cba956ef6cc32c8d03131"
+        }
+      ]
+    },
+    {
+      "英雄ID": "159",
+      "名称": "复仇领主",
+      "职业": "Captain",
+      "展示模型": "hero_20059/hero_20059_v",
+      "战斗模型": "hero_20059/hero_20059",
+      "动作秒数": {
+        "attack": 0.4,
+        "battle_idle": 1.066667,
+        "collect": 0.666667,
+        "death": 0.4,
+        "evade": 0.2,
+        "fish": 1.833333,
+        "fishing_1": 0.833333,
+        "fishing_2": 0.666667,
+        "fishing_3": 0.333333,
+        "hit": 0.166667,
+        "idle": 1.333333,
+        "jump": 0.5,
+        "mining": 0.466667,
+        "run": 0.533333,
+        "runaway": 0.533333,
+        "skill": 0.666667,
+        "walk": 0.666667
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20059/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20059.png",
+          "SHA256": "51680874d0cf323fdb4b9dbd2f5f82a1056cc1aad14d3638f17e2d58df3063fd"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20059/FirstBattle/hero_20059.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20059/hero_20059.skel.bytes",
+          "SHA256": "2057e51f08e3eb0d9f814c9e91004ab895f483d81caeada5c5edf5e67214791a"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20059/FirstBattle/hero_20059.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20059/hero_20059.atlas.txt",
+          "SHA256": "64c433262b2dcde765563b7f9f6496bf9532b1bf0c984fe6ec3ee96c1d927cff"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20059/FirstBattle/hero_20059.png",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20059/hero_20059.png",
+          "SHA256": "024b1188aadb7736aabc1362871b862b8d72e39ee1add3f9451c6127b8db317d"
+        }
+      ]
+    },
+    {
+      "英雄ID": "160",
+      "名称": "月之祭祀",
+      "职业": "Ranger",
+      "展示模型": "hero_20060/hero_20060_v",
+      "战斗模型": "hero_20060/hero_20060",
+      "动作秒数": {
+        "attack": 0.5,
+        "battle_idle": 0.666667,
+        "collect": 0.666667,
+        "death": 0.4,
+        "evade": 0.2,
+        "fishing_1": 0.833333,
+        "fishing_2": 1.0,
+        "fishing_3": 0.5,
+        "hit": 0.166667,
+        "idle": 1.6,
+        "jump": 0.5,
+        "mining": 0.533333,
+        "run": 0.533333,
+        "runaway": 0.533333,
+        "skill": 1.233333,
+        "walk": 0.666667
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20060/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20060.png",
+          "SHA256": "b7898e5766084a377ff13ebf50e4edac1ff8c6ff10384e03151803b64b36a6f3"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20060/Town/hero_20060.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20060/hero_20060.skel.bytes",
+          "SHA256": "a97c58d44fed4c4fc9e5a0d756d84f23218ae1cf96eb7f9fec2f5a70264ff872"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20060/Town/hero_20060.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20060/hero_20060.atlas.txt",
+          "SHA256": "2d04d73c303fd4b73afdc0d260c42d65a04a6f4f28a1a81ec3fd57abbed4846a"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20060/Town/hero_20060.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20060/hero_20060.png",
+          "SHA256": "17bc844248f1e3163dc95e9301bc487e17fc4d3cb72c0c31874f095caeb0f61f"
+        }
+      ]
+    },
+    {
+      "英雄ID": "161",
+      "名称": "暗影萨满",
+      "职业": "Healer",
+      "展示模型": "hero_20061/hero_20061_v",
+      "战斗模型": "hero_20061/hero_20061",
+      "动作秒数": {
+        "attack": 0.6,
+        "battle_idle": 1.333333,
+        "collect": 0.8,
+        "death": 0.333333,
+        "evade": 0.3,
+        "fishing_1": 0.866667,
+        "fishing_2": 1.333333,
+        "fishing_3": 1.133333,
+        "hit": 0.2,
+        "idle": 1.333333,
+        "jump": 0.633333,
+        "mining": 0.666667,
+        "run": 0.533333,
+        "runaway": 0.533333,
+        "skill": 0.766667,
+        "walk": 0.8
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20061/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20061.png",
+          "SHA256": "f7003ec802a43d0702ea0831fc181a8842afee2bbeafe1b67c59a21ccb928165"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20061/FirstBattle/hero_20061.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20061/hero_20061.skel.bytes",
+          "SHA256": "34662203e38b545caaa70caa75ea89107fd0026b1f5e916563df70a51c5c0afd"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20061/FirstBattle/hero_20061.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20061/hero_20061.atlas.txt",
+          "SHA256": "c7661881c8e824878df099c60d437ed14e907361ed53b566d5ab0e7ea775952e"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20061/FirstBattle/hero_20061.png",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20061/hero_20061.png",
+          "SHA256": "5432c0bfc75f216b0dcaeab17d154795d9b86cf8dce03553a04b8b90f3f66125"
+        }
+      ]
+    },
+    {
+      "英雄ID": "162",
+      "名称": "狂怒狱主",
+      "职业": "Tank",
+      "展示模型": "hero_20062/hero_20062_v",
+      "战斗模型": "hero_20062/hero_20062",
+      "动作秒数": {
+        "attack": 0.6,
+        "battle_idle": 3.333334,
+        "collect": 0.666667,
+        "death": 0.6,
+        "evade": 0.333333,
+        "fishing_1": 1.3,
+        "fishing_2": 1.333333,
+        "fishing_3": 1.166667,
+        "hit": 0.166667,
+        "idle": 3.333334,
+        "jump": 0.633333,
+        "mining": 1.0,
+        "run": 0.533333,
+        "runaway": 0.466667,
+        "skill": 0.6,
+        "walk": 0.8
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20062/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20062.png",
+          "SHA256": "d9a381faff862fd542e9d9441982c35b7ac8357bd1e8d6c914f78e29e9c9c104"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20062/FirstBattle/hero_20062.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20062/hero_20062.skel.bytes",
+          "SHA256": "d1308c4750be68697ffcff2190142b17d221a036c33f1359d63b2aaf5056df9e"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20062/FirstBattle/hero_20062.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20062/hero_20062.atlas.txt",
+          "SHA256": "a6ed5a9547b5fc708fc0bcaa8102361a2989f4de790a0bfddcd60c1fb04183b3"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20062/FirstBattle/hero_20062.png",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20062/hero_20062.png",
+          "SHA256": "6dc553934069e115fc0861e08be26ad7aa697e893327baa59dedc38d161ce6be"
+        }
+      ]
+    },
+    {
+      "英雄ID": "163",
+      "名称": "巫妖之王",
+      "职业": "Mage",
+      "展示模型": "hero_20063/hero_20063_v",
+      "战斗模型": "hero_20063/hero_20063",
+      "动作秒数": {
+        "attack": 0.5,
+        "battle_idle": 0.666667,
+        "collect": 0.666667,
+        "death": 0.4,
+        "evade": 0.2,
+        "fishing_1": 0.833333,
+        "fishing_2": 0.666667,
+        "fishing_3": 0.533333,
+        "hit": 0.166667,
+        "idle": 1.0,
+        "jump": 0.666667,
+        "mining": 0.466667,
+        "run": 0.666667,
+        "runaway": 0.533333,
+        "skill": 1.0,
+        "walk": 1.0
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20063/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20063.png",
+          "SHA256": "8643a1d270a633df5e28f4f1adfb92bccdc57fcf480de2c76ac4645911f0ce3d"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20063/Town/hero_20063.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20063/hero_20063.skel.bytes",
+          "SHA256": "ba258cb58f3143874668be286dd883438b18dbf57c9c85ad6f65dbe4cff10023"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20063/Town/hero_20063.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20063/hero_20063.atlas.txt",
+          "SHA256": "96b22b92c3191d89a50eeb3b21fca2f0873434206fc4a68eb6b502ddf35ccf0a"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20063/Town/hero_20063.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20063/hero_20063.png",
+          "SHA256": "35a113c98cc770cd9f76589df5d1371e7b09e8af66e2e0ffe9cbf5146d464e89"
+        }
+      ]
+    },
+    {
+      "英雄ID": "164",
+      "名称": "不朽先知",
+      "职业": "Healer",
+      "展示模型": "hero_20064/hero_20064_v",
+      "战斗模型": "hero_20064/hero_20064",
+      "动作秒数": {
+        "attack": 0.466667,
+        "battle_idle": 0.666667,
+        "collect": 0.666667,
+        "death": 0.4,
+        "evade": 0.2,
+        "fishing_1": 0.833333,
+        "fishing_2": 0.666667,
+        "fishing_3": 0.5,
+        "hit": 0.166667,
+        "idle": 1.0,
+        "jump": 0.666667,
+        "mining": 0.466667,
+        "run": 0.666667,
+        "runaway": 0.533333,
+        "skill": 0.733333,
+        "walk": 0.8
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20064/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20064.png",
+          "SHA256": "cbf359e7f5a90e2bab07b7b2bfbb875481b2fd0753c26162e3db15c3a5673349"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20064/Town/hero_20064.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20064/hero_20064.skel.bytes",
+          "SHA256": "28a51771f9a09d1e0edc3157cdb0d368cf36b5613859fc9f6af7ee097dc62071"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20064/Town/hero_20064.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20064/hero_20064.atlas.txt",
+          "SHA256": "32915f155e5f00868dd3cae496b9e6cdef344f0e9d7e50dc314c665d5e0d0cc4"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20064/Town/hero_20064.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20064/hero_20064.png",
+          "SHA256": "99ba85a351d1461b19a614f62c54b9a1252aad93cd0657781715526a8a1dce1a"
+        }
+      ]
+    },
+    {
+      "英雄ID": "165",
+      "名称": "深渊海妖",
+      "职业": "Captain",
+      "展示模型": "hero_20065/hero_20065_v",
+      "战斗模型": "hero_20065/hero_20065",
+      "动作秒数": {
+        "attack": 0.6,
+        "battle_idle": 0.666667,
+        "collect": 0.666667,
+        "death": 0.4,
+        "evade": 0.2,
+        "fishing_1": 0.833333,
+        "fishing_2": 1.333333,
+        "fishing_3": 0.5,
+        "hit": 0.166667,
+        "idle": 0.8,
+        "jump": 0.533333,
+        "mining": 0.5,
+        "run": 0.666667,
+        "runaway": 0.533333,
+        "skill": 1.333333,
+        "walk": 0.8
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20065/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20065.png",
+          "SHA256": "71d4af49ee8cbdd313ebae9738ec9b5e1559bbc5fda6acf7bb2d72c8770394f1"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20065/FirstBattle/hero_20065.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20065/hero_20065.skel.bytes",
+          "SHA256": "5659775381539b11537818a2ffbf840d28c587bc31c772fc4376fb90d068ce7a"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20065/FirstBattle/hero_20065.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20065/hero_20065.atlas.txt",
+          "SHA256": "e0f9b0232c15e0debb1f13db1de5845d15d9f0e9344f523a2fee9f2b092b46ea"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20065/FirstBattle/hero_20065.png",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20065/hero_20065.png",
+          "SHA256": "7ff59340b9d0ad18a075bf42631c9929dbff561ac3cfe3c5b71e5f5fae483aad"
+        }
+      ]
+    },
+    {
+      "英雄ID": "166",
+      "名称": "风行使者",
+      "职业": "Ranger",
+      "展示模型": "hero_20066/hero_20066_v",
+      "战斗模型": "hero_20066/hero_20066",
+      "动作秒数": {
+        "attack": 0.533333,
+        "battle_idle": 2.4,
+        "collect": 2.666667,
+        "death": 0.3,
+        "evade": 0.233333,
+        "fishing_1": 0.866667,
+        "fishing_2": 2.666667,
+        "fishing_3": 1.133333,
+        "fishing_全帧": 4.8,
+        "hit": 0.133333,
+        "idle": 3.0,
+        "jump": 0.5,
+        "mining": 1.0,
+        "run": 0.6,
+        "runaway": 0.533333,
+        "skill": 0.666667,
+        "walk": 0.8
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20066/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20066.png",
+          "SHA256": "2912de8e5e7519dbfb90db9d588dd4da97efb2a0ce49691eaf1d14cea2846d14"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20066/Town/hero_20066.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20066/hero_20066.skel.bytes",
+          "SHA256": "5003c66f8035f208ed983382a93d0e141365df2320b7b952df7a51fe016eece8"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20066/Town/hero_20066.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20066/hero_20066.atlas.txt",
+          "SHA256": "63565f1b26c4c3e90a43b1df0046ceaa4955f1c6f80c4c5653501467b3b2f366"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20066/Town/hero_20066.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20066/hero_20066.png",
+          "SHA256": "f41f22823c5f791ac787d89c4b8b0e67896505b72bd8ecfe501b3e4df1c26e29"
+        }
+      ]
+    },
+    {
+      "英雄ID": "167",
+      "名称": "圣光主教",
+      "职业": "Healer",
+      "展示模型": "hero_20067/hero_20067_v",
+      "战斗模型": "hero_20067/hero_20067",
+      "动作秒数": {
+        "attack": 0.5,
+        "battle_idle": 0.666667,
+        "collect": 0.666667,
+        "death": 0.433333,
+        "evade": 0.2,
+        "fishing_1": 0.833333,
+        "fishing_2": 1.0,
+        "fishing_3": 0.5,
+        "hit": 0.166667,
+        "idle": 1.6,
+        "jump": 0.533333,
+        "mining": 0.5,
+        "run": 0.533333,
+        "runaway": 0.533333,
+        "skill": 1.166667,
+        "walk": 0.666667
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20067/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20067.png",
+          "SHA256": "8bda2c3026919ab68b890d002fc03fc2b57dc4e21b96af2d5f0961cfb2d0a25b"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20067/FirstBattle/hero_20067.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20067/hero_20067.skel.bytes",
+          "SHA256": "564fcff154767b6abef9314d9ce75844a92b4615ab89382fef28487dbc0cf21f"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20067/FirstBattle/hero_20067.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20067/hero_20067.atlas.txt",
+          "SHA256": "b5e360805cda9ecb71badb87de739dc2b42a5215fad911245bc3d34e002c2489"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20067/FirstBattle/hero_20067.png",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20067/hero_20067.png",
+          "SHA256": "1a1b9d997007629828c2b3806117caf805610fefc1ba4a30767c9a9dd8652eb5"
+        }
+      ]
+    },
+    {
+      "英雄ID": "168",
+      "名称": "剧毒刃拳",
+      "职业": "Tank",
+      "展示模型": "hero_20068/hero_20068_v",
+      "战斗模型": "hero_20068/hero_20068",
+      "动作秒数": {
+        "attack": 0.5,
+        "battle_idle": 0.6,
+        "collect": 0.666667,
+        "death": 0.4,
+        "evade": 0.2,
+        "fishing_1": 0.833333,
+        "fishing_2": 1.0,
+        "fishing_3": 0.5,
+        "hit": 0.166667,
+        "idle": 1.6,
+        "jump": 0.533333,
+        "mining": 0.5,
+        "run": 0.533333,
+        "runaway": 0.533333,
+        "skill": 1.166667,
+        "walk": 0.8
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20068/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20068.png",
+          "SHA256": "9040a46e5ce0806b6f37d0ebd8756a582ec76bbba785bf70b4c68642403ee21b"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20068/FirstBattle/hero_20068.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20068/hero_20068.skel.bytes",
+          "SHA256": "d9f023749432b0892159adf6610ff381d87d5669b77f7b8ae55b7078efa318ed"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20068/FirstBattle/hero_20068.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20068/hero_20068.atlas.txt",
+          "SHA256": "b0cea9dbed8b490d0166469945452d656d0205c136c527a88373fd0c73b8a333"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20068/FirstBattle/hero_20068.png",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20068/hero_20068.png",
+          "SHA256": "497c5c80db2db30045db16d93ed5a3109c623831142af789c0ea3434fb8757c6"
+        }
+      ]
+    },
+    {
+      "英雄ID": "169",
+      "名称": "瘟疫毒法",
+      "职业": "Mage",
+      "展示模型": "hero_20069/hero_20069_v",
+      "战斗模型": "hero_20069/hero_20069",
+      "动作秒数": {
+        "attack": 0.666667,
+        "battle_idle": 2.666667,
+        "collect": 0.666667,
+        "death": 0.333333,
+        "evade": 0.2,
+        "fishing_1": 1.133333,
+        "fishing_2": 2.6,
+        "fishing_3": 0.7,
+        "hit": 0.2,
+        "idle": 2.666667,
+        "jump": 0.5,
+        "mining": 0.6,
+        "run": 0.6,
+        "runaway": 0.533333,
+        "skill": 1.666667,
+        "walk": 1.066667
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20069/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20069.png",
+          "SHA256": "ac333b55f2a1f94c864ad173775a889c650c3995f0ac8c1b6193fd0429279f4b"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20069/FirstBattle/hero_20069.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20069/hero_20069.skel.bytes",
+          "SHA256": "5d978212348f580679bd95dae02316c405a6f7d820f076dff1b2646de8078fe1"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20069/FirstBattle/hero_20069.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20069/hero_20069.atlas.txt",
+          "SHA256": "d5b14b4292036f7dd9b5f073189898e8e79575b60568d89d9bd140d9dfeba031"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20069/FirstBattle/hero_20069.png",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20069/hero_20069.png",
+          "SHA256": "aec6b23ad19da61c44e0853a55c26511bc7a45064a9e23266dda54ce317fc256"
+        }
+      ]
+    },
+    {
+      "英雄ID": "170",
+      "名称": "凋零游侠",
+      "职业": "Ranger",
+      "展示模型": "hero_20070/hero_20070_v",
+      "战斗模型": "hero_20070/hero_20070",
+      "动作秒数": {
+        "attack": 0.5,
+        "battle_idle": 0.666667,
+        "collect": 0.666667,
+        "death": 0.4,
+        "evade": 0.2,
+        "fishing_1": 0.833333,
+        "fishing_2": 1.0,
+        "fishing_3": 0.5,
+        "hit": 0.166667,
+        "idle": 0.8,
+        "jump": 0.533333,
+        "mining": 0.533333,
+        "run": 0.533333,
+        "runaway": 0.533333,
+        "skill": 1.0,
+        "walk": 0.666667
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20070/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20070.png",
+          "SHA256": "4d92a3e47e0e2007035ebe973ba44aa7ee1065bc5fd43f0193bd5bfe51574414"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20070/FirstBattle/hero_20070.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20070/hero_20070.skel.bytes",
+          "SHA256": "c7fda91cca6b460887b4d63ff3e6a5c97a56a4b43369aacb5c286a2d9f0b4d13"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20070/FirstBattle/hero_20070.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20070/hero_20070.atlas.txt",
+          "SHA256": "e4c98411711eb98fd028ddf9b13882d83bb0758cfa5f2a0418db5723ebf09f50"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20070/FirstBattle/hero_20070.png",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20070/hero_20070.png",
+          "SHA256": "271bd884e95166585155612a3bf8e4fe58f2ac802503a44b84d1f25b1b45eacd"
+        }
+      ]
+    },
+    {
+      "英雄ID": "171",
+      "名称": "鬼魅猎手",
+      "职业": "Captain",
+      "展示模型": "hero_20071/hero_20071_v",
+      "战斗模型": "hero_20071/hero_20071",
+      "动作秒数": {
+        "attack": 0.5,
+        "battle_idle": 0.666667,
+        "collect": 0.666667,
+        "death": 0.4,
+        "evade": 0.2,
+        "fishing_1": 0.833333,
+        "fishing_2": 1.0,
+        "fishing_3": 0.5,
+        "hit": 0.166667,
+        "idle": 0.8,
+        "jump": 0.533333,
+        "mining": 0.533333,
+        "run": 0.533333,
+        "runaway": 0.533333,
+        "skill": 1.666667,
+        "walk": 0.666667
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20071/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20071.png",
+          "SHA256": "07ecb851d039dbe8ca1b0bf127ce31f33bb77335a4f489a7f344fbe038956a9a"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20071/FirstBattle/hero_20071.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20071/hero_20071.skel.bytes",
+          "SHA256": "ca8b0371a0ee180b8f4fe7df614710ec7e52eaa7dbc9bb027b8760fafbb12269"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20071/FirstBattle/hero_20071.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20071/hero_20071.atlas.txt",
+          "SHA256": "bf45f3f127b4e13d1b152c4bd6a659bfc691eeb10365a770eb980fb0d71ef4c8"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20071/FirstBattle/hero_20071.png",
+          "来源": "client/Assets/Data/Scenes/FirstBattle/hero_20071/hero_20071.png",
+          "SHA256": "6b689ba3511544872b120e86094d1c6f058e907a07e90533dc157eef34e84720"
+        }
+      ]
+    },
+    {
+      "英雄ID": "172",
+      "名称": "怒斩战士",
+      "职业": "Tank",
+      "展示模型": "hero_20072/hero_20072_v",
+      "战斗模型": "hero_20072/hero_20072",
+      "动作秒数": {
+        "attack": 0.5,
+        "battle_idle": 0.666667,
+        "collect": 0.666667,
+        "death": 0.4,
+        "evade": 0.2,
+        "fishing_1": 0.833333,
+        "fishing_2": 1.0,
+        "fishing_3": 0.5,
+        "hit": 0.166667,
+        "idle": 0.8,
+        "jump": 0.533333,
+        "mining": 0.5,
+        "run": 0.533333,
+        "runaway": 0.533333,
+        "skill": 0.733333,
+        "walk": 0.666667
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20072/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20072.png",
+          "SHA256": "9f3f09c1516ca3425ff24c81136bde7239e203094450d322da94ab3ab90bf1b2"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20072/Town/hero_20072.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20072/hero_20072.skel.bytes",
+          "SHA256": "18d8b775d6cc2e19858bf1132e94525d7d6110fccdb721fed583c1266cdd6490"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20072/Town/hero_20072.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20072/hero_20072.atlas.txt",
+          "SHA256": "39ca50f03729b72887305cc54c24149623b24558ace02a87c1e47cd28aaa3b63"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20072/Town/hero_20072.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20072/hero_20072.png",
+          "SHA256": "83755578605915bb1889ec1773aa9caa948413392afc70f8f890a99df686c584"
+        }
+      ]
+    },
+    {
+      "英雄ID": "173",
+      "名称": "汲血之酋",
+      "职业": "Tank",
+      "展示模型": "hero_20073/hero_20073_v",
+      "战斗模型": "hero_20073/hero_20073",
+      "动作秒数": {
+        "attack": 0.566667,
+        "battle_idle": 2.666667,
+        "collect": 0.933333,
+        "death": 0.533333,
+        "evade": 0.266667,
+        "fishing": 2.0,
+        "fishing_1": 0.833333,
+        "fishing_2": 0.833333,
+        "fishing_3": 0.333333,
+        "hit": 0.2,
+        "idle": 2.666667,
+        "jump": 0.633333,
+        "mining": 0.533333,
+        "run": 0.6,
+        "runaway": 0.4,
+        "skill": 0.866667,
+        "walk": 0.666667
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20073/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20073.png",
+          "SHA256": "45008926ea034ce6f0b5a60ef3a4b61169d00c53b4f0d296c1da4f39854bec3a"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20073/Town/hero_20073.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20073/hero_20073.skel.bytes",
+          "SHA256": "3b0e888c3e58f55a846e173622ff93e44da228e58ff05ceefefa91512c872ac0"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20073/Town/hero_20073.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20073/hero_20073.atlas.txt",
+          "SHA256": "415ea1a42db4cabb192b2ecf6869fda311620711e5ed65847cf06a8fa9e6dc23"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20073/Town/hero_20073.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20073/hero_20073.png",
+          "SHA256": "1607556d92ec7d65e4e79b68d9c89fcec0ba7f826c013958ce1b0d364c549fcb"
+        }
+      ]
+    },
+    {
+      "英雄ID": "174",
+      "名称": "炎魔术士",
+      "职业": "Mage",
+      "展示模型": "hero_20074/hero_20074_v",
+      "战斗模型": "hero_20074/hero_20074",
+      "动作秒数": {
+        "attack": 0.266667,
+        "battle_idle": 2.0,
+        "collect": 0.666667,
+        "death": 0.166667,
+        "evade": 0.2,
+        "fishing_1": 0.9,
+        "fishing_2": 1.433333,
+        "fishing_3": 1.4,
+        "hit": 0.133333,
+        "idle": 2.0,
+        "jump": 0.5,
+        "mining": 0.833333,
+        "run": 0.6,
+        "runaway": 0.533333,
+        "skill": 0.566667,
+        "walk": 0.8
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20074/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20074.png",
+          "SHA256": "8538a3dbc25c502b6826d999fff2533682c55709f6545dc8a5cfec8f29e3702c"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20074/Town/hero_20074.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20074/hero_20074.skel.bytes",
+          "SHA256": "fde888867e09ca1b28c38b8597402d4b6329ad6f0eaf70d5c1da830c343ba6a0"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20074/Town/hero_20074.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20074/hero_20074.atlas.txt",
+          "SHA256": "3a52b2d82a5f75b700cd8fa933b2a45d5edbf9b0656dc68d49bdadb1739b29c5"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20074/Town/hero_20074.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20074/hero_20074.png",
+          "SHA256": "428e6fa3d2d653dc844cc3491e4c6c72d2dcb1436feb1d5e6c23658f941814ee"
+        }
+      ]
+    },
+    {
+      "英雄ID": "175",
+      "名称": "冰霜术士",
+      "职业": "Mage",
+      "展示模型": "hero_20075/hero_20075_v",
+      "战斗模型": "hero_20075/hero_20075",
+      "动作秒数": {
+        "attack": 0.5,
+        "battle_idle": 0.666667,
+        "collect": 0.666667,
+        "death": 0.466667,
+        "evade": 0.2,
+        "fishing_1": 0.833333,
+        "fishing_2": 1.0,
+        "fishing_3": 0.5,
+        "hit": 0.166667,
+        "idle": 0.8,
+        "jump": 0.533333,
+        "mining": 0.533333,
+        "run": 0.533333,
+        "runaway": 0.533333,
+        "skill": 0.5,
+        "walk": 0.666667
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20075/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20075.png",
+          "SHA256": "98e1a5af91b8857d1e37f98b5094d53bff69062337e31708f5e7780f10bffe95"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20075/Town/hero_20075.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20075/hero_20075.skel.bytes",
+          "SHA256": "5cdd539490963acc95f124cef9467b72d9ab96aca66c0c5200372ccac7690552"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20075/Town/hero_20075.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20075/hero_20075.atlas.txt",
+          "SHA256": "bfe6669a8532c6f307cfc504c12901f4b71a0155f07d23e50353d557d52b7f00"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20075/Town/hero_20075.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20075/hero_20075.png",
+          "SHA256": "f62f9f97efccabad11600ecf939bcb45bb61884c7192ddf47520e0f02b195857"
+        }
+      ]
+    },
+    {
+      "英雄ID": "176",
+      "名称": "圣光使者",
+      "职业": "Healer",
+      "展示模型": "hero_20076/hero_20076_v",
+      "战斗模型": "hero_20076/hero_20076",
+      "动作秒数": {
+        "attack": 0.5,
+        "battle_idle": 0.666667,
+        "collect": 0.666667,
+        "death": 0.433333,
+        "evade": 0.2,
+        "fishing_1": 0.833333,
+        "fishing_2": 1.0,
+        "fishing_3": 0.5,
+        "hit": 0.166667,
+        "idle": 0.8,
+        "jump": 0.566667,
+        "mining": 0.533333,
+        "run": 0.466667,
+        "runaway": 0.533333,
+        "skill": 0.933333,
+        "walk": 0.666667
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20076/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20076.png",
+          "SHA256": "a858e5177ccea00a655481a03642294ee705a5093f1ac10e1f28cdafc56b390c"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20076/Town/hero_20076.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20076/hero_20076.skel.bytes",
+          "SHA256": "3a3e69f5619814180f0eef62ea6df2b17fa9e08b7841d03ef9ad68b3bb4ad895"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20076/Town/hero_20076.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20076/hero_20076.atlas.txt",
+          "SHA256": "b7c6e5b4c95b7dfa168363564a8fb0050bba38951ba2735751ea936eb82822c8"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20076/Town/hero_20076.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20076/hero_20076.png",
+          "SHA256": "4e2604d1dc9780c9ecda755dd6bb7f7377bc4231e963e4bfca0d3338a034086f"
+        }
+      ]
+    },
+    {
+      "英雄ID": "177",
+      "名称": "神圣主教",
+      "职业": "Healer",
+      "展示模型": "hero_20077/hero_20077_v",
+      "战斗模型": "hero_20077/hero_20077",
+      "动作秒数": {
+        "attack": 0.433333,
+        "battle_idle": 0.666667,
+        "collect": 0.666667,
+        "death": 0.4,
+        "evade": 0.2,
+        "fishing_1": 0.833333,
+        "fishing_2": 1.0,
+        "fishing_3": 0.5,
+        "hit": 0.166667,
+        "idle": 0.8,
+        "jump": 0.533333,
+        "mining": 0.5,
+        "run": 0.6,
+        "runaway": 0.533333,
+        "skill": 0.833333,
+        "walk": 0.666667
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20077/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20077.png",
+          "SHA256": "b8467516f601e6e0e071d5345a6c1eb1414a1380b3a5776f4d86a5a19389fda9"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20077/Town/hero_20077.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20077/hero_20077.skel.bytes",
+          "SHA256": "ee80096173ec97ec404b6cb2ac22d8ea86fcc776eafc76e3e30ceb270a905f66"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20077/Town/hero_20077.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20077/hero_20077.atlas.txt",
+          "SHA256": "bbf7bce5d06c5c155d538f7b183758317cf7498953d00a0e388c3529d2406dcb"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20077/Town/hero_20077.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20077/hero_20077.png",
+          "SHA256": "7173ed73a8e70c1d3a261c4ed2e55ee50bc93090f5961f3e89dc96d3cc0e9e03"
+        }
+      ]
+    },
+    {
+      "英雄ID": "178",
+      "名称": "淬毒猎手",
+      "职业": "Ranger",
+      "展示模型": "hero_20078/hero_20078_v",
+      "战斗模型": "hero_20078/hero_20078",
+      "动作秒数": {
+        "attack": 0.466667,
+        "battle_idle": 0.666667,
+        "collect": 0.666667,
+        "death": 0.5,
+        "evade": 0.2,
+        "fishing_1": 0.833333,
+        "fishing_2": 1.0,
+        "fishing_3": 0.5,
+        "hit": 0.166667,
+        "idle": 0.8,
+        "jump": 0.6,
+        "mining": 0.6,
+        "run": 0.533333,
+        "runaway": 0.533333,
+        "skill": 0.466667,
+        "walk": 0.666667
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20078/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20078.png",
+          "SHA256": "e436f550a170c5d0af5e779a96b9a1d95ef93a4e5328e51898d602018968c659"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20078/Town/hero_20078.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20078/hero_20078.skel.bytes",
+          "SHA256": "d4db86bbcad9436ea7dad59a04ecc17e0fbfdd76be67351e660f8d0e7e91aef0"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20078/Town/hero_20078.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20078/hero_20078.atlas.txt",
+          "SHA256": "8efd63e588e8e917f7e1e19ba24b4f29a35a68ac6593cf3a37c97e6e39d43fc0"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20078/Town/hero_20078.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20078/hero_20078.png",
+          "SHA256": "3448ba4b87c201949421a0ecf30dda7cafac7c246ad54be8f6e6133fc81ee821"
+        }
+      ]
+    },
+    {
+      "英雄ID": "179",
+      "名称": "烈焰猎手",
+      "职业": "Ranger",
+      "展示模型": "hero_20079/hero_20079_v",
+      "战斗模型": "hero_20079/hero_20079",
+      "动作秒数": {
+        "attack": 0.466667,
+        "battle_idle": 0.666667,
+        "collect": 0.666667,
+        "death": 0.433333,
+        "evade": 0.2,
+        "fishing_1": 0.833333,
+        "fishing_2": 1.0,
+        "fishing_3": 0.5,
+        "hit": 0.166667,
+        "idle": 0.8,
+        "jump": 0.533333,
+        "mining": 0.533333,
+        "run": 0.533333,
+        "runaway": 0.533333,
+        "skill": 0.466667,
+        "walk": 0.666667
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20079/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20079.png",
+          "SHA256": "54b2584eeddaf2a81f94a8212c10cdf84300141d2a44d04ad0c2210fe28c2d33"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20079/Town/hero_20079.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20079/hero_20079.skel.bytes",
+          "SHA256": "09b65d1235144d96557bd870781c8d4bb9ad7595852fa79c35de443e985c392b"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20079/Town/hero_20079.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20079/hero_20079.atlas.txt",
+          "SHA256": "c85646a9888a83c7709ab6b9757e3f384d07d1dcaa98a1a94037cfea485e82ca"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20079/Town/hero_20079.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20079/hero_20079.png",
+          "SHA256": "0da984354b725feaee82808d7433778f34add58d8a8852ee672c1fa61399b817"
+        }
+      ]
+    },
+    {
+      "英雄ID": "180",
+      "名称": "暗夜刺客",
+      "职业": "Captain",
+      "展示模型": "hero_20080/hero_20080_v",
+      "战斗模型": "hero_20080/hero_20080",
+      "动作秒数": {
+        "attack": 0.5,
+        "battle_idle": 0.666667,
+        "collect": 0.666667,
+        "death": 0.4,
+        "evade": 0.2,
+        "fishing_1": 0.833333,
+        "fishing_2": 1.0,
+        "fishing_3": 0.5,
+        "hit": 0.166667,
+        "idle": 0.8,
+        "jump": 0.533333,
+        "mining": 0.533333,
+        "run": 0.533333,
+        "runaway": 0.533333,
+        "skill": 0.733333,
+        "walk": 0.666667
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20080/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20080.png",
+          "SHA256": "8dddcd37dd99719b513cd9a83e2ac43c129b8809ed4791faaf112ae7539857ff"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20080/Town/hero_20080.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20080/hero_20080.skel.bytes",
+          "SHA256": "ce7d996b4c9ef95a174300d389fe088785a0829211491f11f344ea291f92e9db"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20080/Town/hero_20080.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20080/hero_20080.atlas.txt",
+          "SHA256": "c398a9b2c28685a3018c581144f89b27d3d6a117d62a7755d56a566ccbc40f73"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20080/Town/hero_20080.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20080/hero_20080.png",
+          "SHA256": "0183756c79891ac9b93c89bf98e7f3184f6937014cbc616796bbcada075f72af"
+        }
+      ]
+    },
+    {
+      "英雄ID": "181",
+      "名称": "斩杀之刺",
+      "职业": "Captain",
+      "展示模型": "hero_20081/hero_20081_v",
+      "战斗模型": "hero_20081/hero_20081",
+      "动作秒数": {
+        "attack": 0.466667,
+        "battle_idle": 0.8,
+        "collect": 0.666667,
+        "death": 0.3,
+        "evade": 0.166667,
+        "fishing": 2.0,
+        "fishing_1": 0.833333,
+        "fishing_2": 0.833333,
+        "fishing_3": 0.333333,
+        "hit": 0.2,
+        "idle": 1.0,
+        "jump": 0.5,
+        "mining": 0.533333,
+        "run": 0.6,
+        "runaway": 0.533333,
+        "skill": 0.733333,
+        "walk": 0.8
+      },
+      "资源": [
+        {
+          "类型": "整身立绘",
+          "路径": "characters/20081/preview.png",
+          "来源": "client/Assets/Data/Widgets/Hero/Images/hero_20081.png",
+          "SHA256": "8b1528e51702a96df9686115fd03f157c0e580ef693f3c2a70ba7546e45ca0b6"
+        },
+        {
+          "类型": "骨骼",
+          "路径": "characters/20081/Town/hero_20081.skel.bytes",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20081/hero_20081.skel.bytes",
+          "SHA256": "4323f0061809d258264e9c6d2e678774cbb276aea8758cf6b2607ffb0f6b056d"
+        },
+        {
+          "类型": "图集描述",
+          "路径": "characters/20081/Town/hero_20081.atlas.txt",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20081/hero_20081.atlas.txt",
+          "SHA256": "49043a759faaa60436864acf0641cf3e521e62d20642522b9e32be7c11e85327"
+        },
+        {
+          "类型": "纹理",
+          "路径": "characters/20081/Town/hero_20081.png",
+          "来源": "client/Assets/Data/Scenes/Town/Spine/hero_20081/hero_20081.png",
+          "SHA256": "58d850d30b3481238c9666b8cd5b79d716e0f4623cd93084b3cb26999c46109d"
+        }
+      ]
+    }
+  ]
+}
