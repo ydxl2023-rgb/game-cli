@@ -37,12 +37,12 @@
       "ProtectPriority": 30,
       "RangedThreat": 0,
       "EliteThreat": 0,
-      "GuardPolicy": "{\"skills\":[11021,11008,11022],\"radius\":14,\"intervalMs\":200,\"warningPercent\":85,\"criticalHp\":30,\"criticalBonus\":100,\"woundedHp\":50,\"woundedBonus\":50,\"extraAttacker\":20,\"eliteBonus\":30,\"castingBonus\":20,\"sweepRadius\":3,\"sweepTargets\":2,\"shoutSeconds\":6,\"revengeThreat\":400,\"slamThreat\":500,\"clapThreat\":400,\"sweepThreat\":400}"
+      "GuardPolicy": "{\"skills\":[11021,11008,11022],\"radius\":18,\"intervalMs\":200,\"warningPercent\":85,\"criticalHp\":30,\"criticalBonus\":100,\"woundedHp\":50,\"woundedBonus\":50,\"extraAttacker\":20,\"eliteBonus\":30,\"castingBonus\":20,\"sweepRadius\":3,\"sweepTargets\":2,\"shoutSeconds\":6,\"revengeThreat\":400,\"slamThreat\":500,\"clapThreat\":400,\"sweepThreat\":400}"
     },
     "10002": {
       "ID": 10002,
-      "DetectionRadius": 8,
-      "FollowRadius": 3,
+      "DetectionRadius": 14,
+      "FollowRadius": 7,
       "PursuitDuration": 4,
       "ThinkTime": [
         0.2,
@@ -60,8 +60,8 @@
     },
     "10003": {
       "ID": 10003,
-      "DetectionRadius": 8,
-      "FollowRadius": 3,
+      "DetectionRadius": 14,
+      "FollowRadius": 7,
       "PursuitDuration": 4,
       "ThinkTime": [
         0.2,

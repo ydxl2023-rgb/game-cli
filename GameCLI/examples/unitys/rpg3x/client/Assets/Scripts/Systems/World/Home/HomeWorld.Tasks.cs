@@ -277,6 +277,12 @@ public sealed partial class HomeWorld
         if (flower && (chiefGround - point).sqrMagnitude <= radius * radius && !OnFlower(point))
             return ShowTaskFeedback("已到达，请点击采集。");
 
+        if (conversation?.senderRecruitId > 0)
+        {
+            guideAnchor = point;
+            radius *= 0.5f;
+        }
+
         bool reservePost = AtNpcAnchor(point);
         if (!QueueMove(point, reservePost ? radius * 0.9f : radius, fromTaskBar, reservePost || flower))
             return ShowTaskFeedback("现在无法前往任务地点。");
@@ -309,7 +315,7 @@ public sealed partial class HomeWorld
         if (master.IsFacilityUnlocked(facilityId) && activity?.facilityId != facilityId)
         {
             if (facility.Function == "SpiritHealer")
-                return RequestRevival(facility);
+                return OpenProduction(master, facilityId);
 
             if (facilityId != TownProducts.current.shop && TownProducts.current.Menu(facilityId).Length == 0
                 && !Recipes(master, facilityId).Any())
@@ -351,7 +357,7 @@ public sealed partial class HomeWorld
     }
 
     /// <summary>Restore workers from committed recruitment and facility access.</summary>
-    private void RefreshWorkers(MasterEntity master)
+    private void RefreshWorkers(MasterEntity master, int recruited)
     {
         var (taskId, job) = TaskParameters.Worker("GoldMine");
         var forge = Config.Excel.facilityConfig[job.requiredFacilityId];
@@ -364,12 +370,21 @@ public sealed partial class HomeWorld
         var (recruitId, mill) = TaskParameters.Worker("LumberMill");
         bool hired = master.IsFacilityUnlocked(mill.facilityId)
             && master.tasks.GetStatus(recruitId) == TaskStatus.Claimed;
+        if (recruited == recruitId && hired && (mill.entryX != 0f || mill.entryZ != 0f))
+            logic.lumberjack.entrance = F64Vector3D.FromFloat(mill.entryX, 0f, mill.entryZ);
+
         logic.SetLumberWork(Config.Excel.facilityConfig[mill.facilityId].BuildingId, hired ? mill.productionSeconds : 0);
     }
 
     /// <summary>Apply committed unlocks and start the first spring reconstruction.</summary>
-    public void RefreshFacilities()
+    public void RefreshFacilities(long deliveredPortions = 0, int hireTaskId = 0)
     {
+        if (hireTaskId != 0)
+        {
+            arrivals.Enqueue(hireTaskId);
+            CloseProduction();
+        }
+
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         if (requestedRepair != 0 && storyId != 0 && Config.Excel.taskConfig[storyId].Condition == "RepairFacility"
             && master.IsFacilityUnlocked(requestedRepair))
@@ -391,7 +406,7 @@ public sealed partial class HomeWorld
             foreach (var cost in activity.costs)
             {
                 if (activity.deliveryProductId != 0)
-                    presentation.QueueDelivery(requestedRepair, cost.id);
+                    presentation.QueueDelivery(requestedRepair, cost.id, cost.number * deliveredPortions);
                 else if (Config.Excel.taskConfig[storyId].Condition == "StockOrder")
                     presentation.FlyItem(chiefGround + Vector3.up, presentation.yard + Vector3.up * 0.4f, false, cost.id);
                 else if (activity.visitorTaskId != 0)
@@ -413,7 +428,7 @@ public sealed partial class HomeWorld
         }
 
         logic?.SetUnlockedFacilities(master.GetUnlockedFacilities());
-        RefreshWorkers(master);
+        RefreshWorkers(master, completed != null ? completedTaskId : 0);
         var task = master.tasks.GetCurrentTask();
         if (activeTaskId != task?.taskId)
             CancelActivity();
@@ -448,7 +463,7 @@ public sealed partial class HomeWorld
         }
 
         if (completed?.trigger == "HeroDeath")
-            RequestRevival(Config.Excel.facilityConfig[completed.facilityId], true);
+            InteractFacility(completed.facilityId);
 
         if (completed != null && completed.raidGroupId != 0)
             StartRaid(completed.raidGroupId, completed.raidMessage);
@@ -470,7 +485,7 @@ public sealed partial class HomeWorld
         if (task != null && activity != null)
         {
             if (activity.facilityId == facilityId && (activity.deliveryProductId != 0
-                || Config.Excel.taskConfig[task.taskId].Condition == "PurchaseItem"))
+                || Config.Excel.taskConfig[task.taskId].Condition is "PurchaseItem" or "UseFood"))
             {
                 var shop = Config.Excel.facilityConfig[facilityId];
                 if (!IsNearFacility(shop) || !presentation.CanVisit(shop))
@@ -514,7 +529,9 @@ public sealed partial class HomeWorld
             return false;
 
         if (master.GetResourceValue(fireRules.resource) < repairCost)
-            return ShowTaskFeedback($"修复需要 {repairCost} 份木材，请到大门旁拾取。");
+            return ShowTaskFeedback(parameters.shortageGuide == "Tree"
+                ? $"修复需要 {repairCost} 份木材，请到林区砍伐。"
+                : $"修复需要 {repairCost} 份木材，请到大门旁拾取。");
 
         if (master.tasks.GetStatus(task.taskId) == TaskStatus.Active
             && parameters.costs.Any(cost => master.GetResourceValue(cost.id) < cost.number))
@@ -811,10 +828,6 @@ public sealed partial class HomeWorld
         if (fireRules != null && UpdateRebuildGuide())
             return false;
 
-        if (presentation.formationOpen && (activity == null
-            || !IsNearFacility(Config.Excel.facilityConfig[activity.facilityId])))
-            presentation.CloseFormation();
-
         UpdateRepairPrompt();
 
         if (pendingFacility == 0 || logic == null)
@@ -896,6 +909,12 @@ public sealed partial class HomeWorld
 
         if (rebuildTarget != 0 && logic.IsRebuilding(rebuildTarget))
             return false;
+
+        if (rebuildTarget == 0 && conversation?.senderRecruitId > 0)
+        {
+            radius = conversation.guideRadius;
+            return TrySpeaker(conversation, out _, out point);
+        }
 
         if (rebuildTarget == 0 && objective.useBucket && NeedsWater())
         {
@@ -1093,6 +1112,24 @@ public sealed partial class HomeWorld
             guidePath = null;
 
             return;
+        }
+
+        if (conversation?.senderRecruitId > 0 && rebuildTarget == 0)
+        {
+            if (!guideRequested)
+            {
+                guideTarget = null;
+                guidePath = null;
+
+                return;
+            }
+
+            // Keep a moving speaker within reach without rebuilding the route each frame.
+            radius *= 0.5f;
+            if (guideAnchor.HasValue && (guideAnchor.Value - target).sqrMagnitude <= radius * radius)
+                target = guideAnchor.Value;
+            else
+                QueueMove(target, radius);
         }
 
         bool changed = guideAnchor != target || !guideTarget.HasValue;

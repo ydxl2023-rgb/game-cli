@@ -249,6 +249,9 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         occupiedClinic = 0;
         clinics.Clear();
         clinicExits.Clear();
+        stationRoutes.Clear();
+        hireFlight = null;
+        hireRider = null;
         taskTemplates.Clear();
         ClearActionEffect();
         flight = null;
@@ -350,6 +353,9 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
             if (rescueSite != 0 && patients[rescueSite].transform.gameObject.activeInHierarchy)
                 patients[rescueSite].Update(deltaTime, interpolation);
 
+            if (hireFlight != null && hireFlight.Update(deltaTime))
+                hireFlight = null;
+
             if (flight != null && flight.Update(deltaTime))
                 flight = null;
 
@@ -425,7 +431,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
             }
 
             if (frame.tick > 0 && command.op == RenderOp.Spawn
-                && monsterTemplates.ContainsKey(Math.Abs(command.actorType))
+                && monsterTemplates.ContainsKey(TalentRules.Appearance(Math.Abs(command.actorType)))
                 && TryGetView(command.actorId, out var view))
                 PlayArrival(view.gameObject);
         }
@@ -589,7 +595,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     /// <returns>World-owned presentation template.</returns>
     public ActorShape GetMonsterTemplate(int characterId)
     {
-        return monsterTemplates[characterId];
+        return monsterTemplates[TalentRules.Appearance(characterId)];
     }
 
     /// <summary>
@@ -677,7 +683,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     /// <returns>Owned presentation clone.</returns>
     protected override ActorShape CreateShape(int actorType)
     {
-        return ShapePool.GetSingleton().Rent(monsterTemplates[Math.Abs(actorType)], root.transform);
+        return ShapePool.GetSingleton().Rent(GetMonsterTemplate(Math.Abs(actorType)), root.transform);
     }
 
     /// <summary>Display time delivered by the logical frame stream.</summary>
@@ -770,11 +776,8 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
     private IEnumerator PrepareMonsters(GridMapAsset navigation, UIJoystick joystick,
         HomeCamera camera, ActorShape hero)
     {
-        var recruits = Config.Excel.taskChapterConfig.Values.SelectMany(chapter => chapter.TaskIDs)
-            .Select(id => Config.Excel.taskConfig[id]).Where(value => value.Condition == "ReceiveFreeHero")
-            .Select(value => TaskParameters.Read(value.ID)).ToArray();
-
-        foreach (int id in recruits.Select(task => task.heroConfigId).Distinct())
+        var recruits = TalentRules.Contracts.Values;
+        foreach (int id in recruits.Select(task => task.appearanceId).Distinct())
         {
             var path = Config.Excel.characterConfig[id].OverrideController;
             yield return XRes.LoadAsync<AnimatorOverrideController>(path,
@@ -784,7 +787,7 @@ public sealed partial class HomeDisplayWorld : DisplayWorld
         eatingMotion = unarmedControllers.Values.Select(controller => controller["Drink"])
             .FirstOrDefault(clip => clip && clip.length > 0.5f);
 
-        var characters = recruits.Select(task => task.heroConfigId);
+        var characters = recruits.Select(task => task.appearanceId);
         foreach (int characterId in Config.Excel.worldSpawnConfig.Values
             .SelectMany(value => value.CharacterIds).Concat(characters).Distinct())
         {

@@ -6,6 +6,14 @@ namespace Oathx.Battle.Render
     /// <summary>Exported BattlePresentationCatalog resource mapping.</summary>
     public sealed class BattlePresentationCatalog
     {
+        /// <summary>Persistent effects keyed by talent and released with the buff instance.</summary>
+        public Dictionary<int, string> talentAuras
+        { get; set; } = new Dictionary<int, string>();
+
+        /// <summary>Short combat cues keyed by the learned talent.</summary>
+        public Dictionary<int, TalentVisualDefinition> talents
+        { get; set; } = new Dictionary<int, TalentVisualDefinition>();
+
         /// <summary>Authored effects value.</summary>
         public Dictionary<string, List<SkillEffectDefinition>> effects
         { get; set; } = new Dictionary<string, List<SkillEffectDefinition>>();

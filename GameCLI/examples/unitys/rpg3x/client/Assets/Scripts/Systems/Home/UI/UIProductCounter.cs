@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>Shared scrolling counter for the general store, kitchen and clinic.</summary>
-internal sealed class UIProductCounter
+internal sealed class UIProductCounter : UIServicePanel
 {
     /// <summary>Configured services and ingredients.</summary>
     private readonly TownProducts rules = TownProducts.current;
@@ -18,18 +18,6 @@ internal sealed class UIProductCounter
 
     /// <summary>Current facility identity.</summary>
     private readonly int site;
-
-    /// <summary>Parchment panel.</summary>
-    private readonly RectTransform frame;
-
-    /// <summary>Scrollable list of products.</summary>
-    private readonly RectTransform content;
-
-    /// <summary>Owner of the delivery sprites.</summary>
-    private readonly UIHome hud;
-
-    /// <summary>Shared HUD typeface.</summary>
-    private readonly Font font;
 
     /// <summary>Gold remains visible while orders are in progress.</summary>
     private readonly Text status;
@@ -68,9 +56,6 @@ internal sealed class UIProductCounter
     /// <summary>Category selectors.</summary>
     private readonly List<Button> tabs = new();
 
-    /// <summary>Parchment text color.</summary>
-    private readonly Color ink = new Color32(78, 46, 28, 255);
-
     /// <summary>Current roster and inventory.</summary>
     private MasterEntity player;
 
@@ -85,6 +70,46 @@ internal sealed class UIProductCounter
         return product.costs;
     }
 
+    /// <summary>Cache each ingredient's task reserve for one counter refresh.</summary>
+    private readonly Dictionary<int, long> reserves = new();
+
+    /// <summary>Count complete recipes using the least available ingredient.</summary>
+    private (int missing, long portions) Supply(TownProduct product)
+    {
+        int missing = 0;
+        long portions = long.MaxValue;
+
+        foreach (var cost in Costs(product))
+        {
+            long available = player.GetResourceValue(cost.id);
+            if (available < cost.number)
+            {
+                missing++;
+                continue;
+            }
+
+            if (!reserves.TryGetValue(cost.id, out long reserved))
+            {
+                reserved = player.GetTaskReserve(cost.id);
+                reserves.Add(cost.id, reserved);
+            }
+
+            if (delivery?.deliveryProductId == product.id)
+            {
+                reserved = Math.Max(0, reserved - cost.number);
+                available = Math.Max(cost.number, available - reserved);
+                if (!product.Matches(delivery.costs))
+                    available = cost.number;
+            }
+            else
+                available -= reserved;
+
+            portions = Math.Min(portions, available / cost.number);
+        }
+
+        return (missing, missing > 0 || portions == long.MaxValue ? 0 : Math.Max(0, portions));
+    }
+
     /// <summary>Highlighted item identity.</summary>
     private int selected;
 
@@ -95,37 +120,13 @@ internal sealed class UIProductCounter
     /// <param name="close">Dismiss callback.</param>
     /// <param name="submitOrder">Submit a validated order.</param>
     internal UIProductCounter(UIHome owner, GameObject visit, int facility, Action close,
-        Action<TaskOperation, int> submitOrder)
+        Action<TaskOperation, int> submitOrder) : base(owner, visit, close)
     {
-        hud = owner;
-        if (Oathx.Widget.UISystem.GetSingleton().TryGetWidget<UIWorldTime>(out var clock))
-            clock.SetVisible(false);
-
         site = facility;
         trade = submitOrder;
         menu = rules.Menu(site);
-        frame = (RectTransform)visit.transform.Find("Window");
-        var background = frame.GetComponent<Image>();
-        background.sprite = hud.counterPaper;
-        background.type = Image.Type.Simple;
-        background.color = Color.white;
-        frame.gameObject.AddComponent<Button>().transition = Selectable.Transition.None;
-        frame.sizeDelta = new Vector2(1000, 1660);
-        var area = (RectTransform)hud.transform;
-        float scale = Mathf.Min(1f, area.rect.width / 1060, area.rect.height / 1800);
-        if (scale > 0)
-            frame.localScale = Vector3.one * scale;
-
-        var title = frame.Find("Title").GetComponent<Text>();
-        font = title.font;
-        title.gameObject.SetActive(false);
-        StyleHeading(Label(frame, title.text, 0, 153, 850, 62, 47));
         status = Label(frame, "", 66, 153, 490, 60, 31);
         status.alignment = TextAnchor.MiddleRight;
-        var dismiss = Click(frame, "×", 385, 153, 80, 74, close, Color.white);
-        dismiss.image.sprite = hud.mailTemplate.secondarySprite;
-        dismiss.image.type = Image.Type.Sliced;
-        Box(frame, "Rule", 0, 201, 850, 2, ink);
         string[] groups = site == rules.shop ? new[] { "全部", "食材", "药材" }
             : menu.Select(item => item.group).Distinct().Prepend("全部").ToArray();
         float width = 860f / groups.Length;
@@ -136,16 +137,6 @@ internal sealed class UIProductCounter
                 () => Filter(index, groups[index]), ink));
         }
 
-        var view = Box(frame, "Items", 0, 752, 850, 810, Color.clear);
-        view.gameObject.AddComponent<RectMask2D>();
-        content = new GameObject("Content", typeof(RectTransform)).GetComponent<RectTransform>();
-        content.SetParent(view, false);
-        content.anchorMin = content.anchorMax = content.pivot = new Vector2(0.5f, 1);
-        var scroll = view.gameObject.AddComponent<ScrollRect>();
-        scroll.horizontal = false;
-        scroll.viewport = view;
-        scroll.content = content;
-        scroll.movementType = ScrollRect.MovementType.Clamped;
         if (site == rules.shop)
         {
             foreach (var part in rules.materials)
@@ -179,18 +170,20 @@ internal sealed class UIProductCounter
     /// <param name="master">Latest player state.</param>
     internal void Refresh(MasterEntity master)
     {
-        if (player == null && master.tasks.GetCurrentTask() is { } task)
+        delivery = null;
+        int currentTask = master.tasks.foregroundId;
+        if (currentTask != 0 && master.tasks.GetStatus(currentTask) == TaskStatus.Active)
         {
-            var definition = TaskParameters.Definition(task.taskId);
-            if (definition.facilityId == site && definition.deliveryProductId != 0
-                && master.tasks.GetStatus(task.taskId) == TaskStatus.Active)
-            {
+            var definition = TaskParameters.Definition(currentTask);
+            if (definition.facilityId == site && definition.deliveryProductId != 0)
                 delivery = definition;
-                selected = definition.deliveryProductId;
-            }
         }
 
+        if (player == null && delivery != null)
+            selected = delivery.deliveryProductId;
+
         player = master;
+        reserves.Clear();
         long gold = player.GetResourceValue(rules.gold);
         status.text = $"金币  {gold}";
         if (site != rules.shop)
@@ -209,12 +202,12 @@ internal sealed class UIProductCounter
                 long amount = player.GetResourceValue(row.id);
                 var item = Array.Find(menu, value => value.id == row.id);
                 string gain = item.satiety > 0 ? $"饱食度 +{item.satiety}" : $"生命 +{item.hp}%";
-                int missing = Costs(item).Count(cost => player.GetResourceValue(cost.id) < cost.number);
+                var (missing, portions) = Supply(item);
                 var indicator = indicators[row.id];
                 row.description.text = gain;
                 indicator.stock.text = $"库存 {amount}";
-                indicator.supply.text = missing > 0 ? $"缺 {missing} 种材料" : "可交付";
-                indicator.supply.color = missing > 0 ? new Color32(146, 45, 25, 255) : new Color32(44, 86, 34, 255);
+                indicator.supply.text = missing > 0 ? $"缺 {missing} 种材料" : $"可交付 {portions} 份";
+                indicator.supply.color = portions == 0 ? new Color32(146, 45, 25, 255) : new Color32(44, 86, 34, 255);
             }
         }
 
@@ -240,14 +233,13 @@ internal sealed class UIProductCounter
         var product = Array.Find(menu, item => item.id == selected);
         recipe.text = delivery?.deliveryProductId == selected
             ? product.name + " · 任务交付" : product.name + " · 配方　　　" + product.seconds + " 秒 / 份";
-        bool missingPart = false;
-        bool held = false;
+        var supply = Supply(product);
+        bool missingPart = supply.missing > 0;
+        bool held = supply.portions == 0;
         var lines = new List<string>();
         foreach (var cost in Costs(product))
         {
             long available = player.GetResourceValue(cost.id);
-            missingPart |= available < cost.number;
-            held |= delivery?.deliveryProductId != selected && available - cost.number < player.GetTaskReserve(cost.id);
             var color = available < cost.number ? "#922D19" : "#2C5622";
             lines.Add($"<color={color}>{rules.Ingredient(cost.id).name} {available}/{cost.number}</color>");
         }
@@ -257,93 +249,8 @@ internal sealed class UIProductCounter
         meter.text = $"{product.price} 金币 / 份\n背包 {player.GetResourceValue(product.bagId)} 份";
         consume.interactable = player.GetResourceValue(selected) > player.GetTaskReserve(selected)
             && gold >= product.price + player.GetTaskReserve(rules.gold);
-        label.text = missingPart ? "去采购" : held ? "任务已预留" : "交付材料";
+        label.text = missingPart ? "去采购" : held ? "任务已预留" : $"全部交付 ×{supply.portions}";
         submit.interactable = missingPart || !held;
-    }
-
-    /// <summary>Create a top-anchored background.</summary>
-    /// <param name="root">Parent transform.</param>
-    /// <param name="name">Display or control name.</param>
-    /// <param name="x">Horizontal position.</param>
-    /// <param name="y">Distance from the top.</param>
-    /// <param name="width">Control width.</param>
-    /// <param name="height">Control height.</param>
-    /// <param name="color">Fill color.</param>
-    /// <returns>Created panel.</returns>
-    private RectTransform Box(Transform root, string name, float x, float y, float width, float height, Color color)
-    {
-        var image = new GameObject(name, typeof(RectTransform), typeof(Image)).GetComponent<Image>();
-        var rect = image.rectTransform;
-        rect.SetParent(root, false);
-        rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 1);
-        rect.anchoredPosition = new Vector2(x, -y);
-        rect.sizeDelta = new Vector2(width, height);
-        image.color = color;
-
-        return rect;
-    }
-
-    /// <summary>Create non-interactive counter text.</summary>
-    /// <param name="root">Parent transform.</param>
-    /// <param name="value">Display text.</param>
-    /// <param name="x">Horizontal position.</param>
-    /// <param name="y">Distance from the top.</param>
-    /// <param name="width">Control width.</param>
-    /// <param name="height">Control height.</param>
-    /// <param name="size">Maximum font size.</param>
-    /// <returns>Created label.</returns>
-    private Text Label(Transform root, string value, float x, float y, float width, float height, int size)
-    {
-        var text = new GameObject("Label", typeof(RectTransform), typeof(Text)).GetComponent<Text>();
-        var rect = text.rectTransform;
-        rect.SetParent(root, false);
-        rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 1);
-        rect.anchoredPosition = new Vector2(x, -y);
-        rect.sizeDelta = new Vector2(width, height);
-        text.font = font;
-        text.fontSize = size;
-        text.text = value;
-        text.alignment = TextAnchor.MiddleLeft;
-        text.color = ink;
-        text.raycastTarget = false;
-        text.resizeTextForBestFit = true;
-        text.resizeTextMinSize = 24;
-        text.resizeTextMaxSize = size;
-
-        return text;
-    }
-
-    /// <summary>Emphasize product names and headings on the parchment.</summary>
-    /// <param name="label">Counter heading.</param>
-    private static void StyleHeading(Text label)
-    {
-        label.fontStyle = FontStyle.Bold;
-        label.color = new Color32(49, 27, 16, 255);
-    }
-
-    /// <summary>Bind a counter command.</summary>
-    /// <param name="root">Parent transform.</param>
-    /// <param name="caption">Button label.</param>
-    /// <param name="x">Horizontal position.</param>
-    /// <param name="y">Distance from the top.</param>
-    /// <param name="width">Control width.</param>
-    /// <param name="height">Control height.</param>
-    /// <param name="handler">Click action.</param>
-    /// <param name="color">Fill color.</param>
-    /// <returns>Bound button.</returns>
-    private Button Click(Transform root, string caption, float x, float y, float width, float height,
-        Action handler, Color color)
-    {
-        var rect = Box(root, caption, x, y, width, height, color);
-        var button = rect.gameObject.AddComponent<Button>();
-        button.targetGraphic = rect.GetComponent<Image>();
-        button.navigation = new Navigation { mode = Navigation.Mode.None };
-        button.onClick.AddListener(() => handler());
-        var label = Label(rect, caption, 0, height / 2, width - 12, height, 36);
-        label.color = new Color32(255, 242, 209, 255);
-        label.alignment = TextAnchor.MiddleCenter;
-
-        return button;
     }
 
     /// <summary>Allocate one reusable product row.</summary>
@@ -504,33 +411,11 @@ internal sealed class UIProductCounter
             Refresh(player);
     }
 
-    /// <summary>Buy a finished product for the party bag.</summary>
+    /// <summary>Buy a product for the party bag.</summary>
     private void TakeProduct()
     {
         hud.purchaseOrigin = hud.transform.InverseTransformPoint(consume.transform.position);
         trade(TaskOperation.BuyProduct, selected);
-    }
-
-    /// <summary>Reuse the original confirmation control for counter transactions.</summary>
-    private Button CounterAction(string name, string caption, float x, float width, Action action)
-    {
-        var button = UnityEngine.Object.Instantiate(hud.mailTemplate.actionTemplate, frame, false);
-        button.name = name;
-        var rect = (RectTransform)button.transform;
-        rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 1f);
-        rect.anchoredPosition = new Vector2(x, -1490);
-        rect.sizeDelta = new Vector2(width, 86);
-
-        var label = button.GetComponentInChildren<Text>(true);
-        label.rectTransform.anchorMin = Vector2.zero;
-        label.rectTransform.anchorMax = Vector2.one;
-        label.rectTransform.anchoredPosition = Vector2.zero;
-        label.rectTransform.sizeDelta = new Vector2(-16, 0);
-        label.text = caption;
-        button.onClick.AddListener(action.Invoke);
-        button.gameObject.SetActive(true);
-
-        return button;
     }
 
     /// <summary>Route a missing ingredient to the shop or submit the order.</summary>

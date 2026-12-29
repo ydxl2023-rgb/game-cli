@@ -47,6 +47,18 @@ namespace Oathx.Pathfinder
             /// <summary>Seconds spent waiting for the next segment reservation.</summary>
             public f64 waiting;
 
+            /// <summary>Zero reserves solid space. Higher weights yield less.</summary>
+            public int weight;
+
+            /// <summary>Stable tie breaker for coincident agents.</summary>
+            public int identity;
+
+            /// <summary>Intrusive cell list rebuilt after route integration.</summary>
+            public Entry neighbor;
+
+            /// <summary>Correction computed from the same snapshot for every agent.</summary>
+            public F64Vector3D correction;
+
             /// <summary>Dynamic obstacle revision last inspected by this agent.</summary>
             public long revision;
 
@@ -83,7 +95,7 @@ namespace Oathx.Pathfinder
         { get; private set; }
 
         /// <summary>Agents in stable identifier order; mutate only on the simulation thread.</summary>
-        private readonly SortedDictionary<int, Entry> entries = new SortedDictionary<int, Entry>();
+        private readonly SortedList<int, Entry> entries = new SortedList<int, Entry>();
 
         /// <summary>Sorted identifiers visited by the round-robin search scheduler.</summary>
         private readonly List<int> searchOrder = new List<int>();
@@ -142,7 +154,7 @@ namespace Oathx.Pathfinder
             if (entries.ContainsKey(id) || obstacles.IsBlocked(x, z) || !Free(id, x, z, x, z))
                 throw new ArgumentException("Occupied or duplicate agent start.");
             var agent = new GridAIAgent(map, x, z, speed);
-            entries.Add(id, new Entry { agent = agent });
+            entries.Add(id, new Entry { agent = agent, identity = id });
             searchOrder.Add(id);
             searchOrder.Sort();
 
@@ -364,7 +376,7 @@ namespace Oathx.Pathfinder
                         if (!flow.ready)
                         {
                             if (!flow.TryContinue(new GridCell(x, z), out next)
-                                || !Free(pair.Key, x, z, next.x, next.z))
+                                || !Free(pair.Key, x, z, next.x, next.z, passUnits: entry.weight > 0))
                                 break;
 
                             Move(pair.Key, entry, next);
@@ -428,7 +440,8 @@ namespace Oathx.Pathfinder
                             if (target > entry.index)
                             {
                                 var endpoint = entry.route.cells[target];
-                                if ((entry.safeStop.HasValue || Free(pair.Key, x, z, endpoint.x, endpoint.z)) &&
+                                if ((entry.safeStop.HasValue || Free(pair.Key, x, z, endpoint.x, endpoint.z,
+                                    passUnits: entry.weight > 0 && entry.waiting >= f64.Ratio(1, 10))) &&
                                     GridPathSmoother.CanShortcut(map, obstacles, start, endpoint, wallClearance,
                                         entry.agent.position != map.GetCenter(x, z)))
                                 {
@@ -445,7 +458,8 @@ namespace Oathx.Pathfinder
                     }
 
                     if (obstacles.CanTraverse(x, z, next.x, next.z)
-                        && (entry.safeStop.HasValue || Free(pair.Key, x, z, next.x, next.z)))
+                        && (entry.safeStop.HasValue || Free(pair.Key, x, z, next.x, next.z,
+                            passUnits: entry.weight > 0 && entry.waiting >= f64.Ratio(1, 10))))
                     {
                         Move(pair.Key, entry, next);
 
@@ -467,6 +481,10 @@ namespace Oathx.Pathfinder
 
                         if (!entry.following && entry.agent.passingGroup != 0 && searchBudget > 0
                             && entry.waiting == f64.Zero && TryPass(entry, next, ref searchBudget))
+                            continue;
+
+                        if (!entry.following && entry.weight > 0 && entry.waiting == f64.Zero
+                            && TrySideStep(pair.Key, entry, next))
                             continue;
 
                         waitCount++;
@@ -504,6 +522,113 @@ namespace Oathx.Pathfinder
                 }
             }
             ScheduleSearches(ref searchBudget);
+            Separate(deltaTime);
+        }
+
+        /// <summary>Reused cell heads for the current navigation step.</summary>
+        private readonly Dictionary<int, Entry> buckets = new Dictionary<int, Entry>();
+
+        /// <summary>Opt a mobile unit into yielding. Leave fixed reservations solid.</summary>
+        internal void SetCrowdWeight(int id, int weight)
+        {
+            entries[id].weight = weight;
+        }
+
+        /// <summary>Keep route segments intact and distribute residual overlap to resting units.</summary>
+        private void Separate(f64 deltaTime)
+        {
+            buckets.Clear();
+            foreach (var pair in entries)
+            {
+                var unit = pair.Value;
+                unit.agent.separated = false;
+                unit.neighbor = null;
+                unit.correction = F64Vector3D.Zero;
+                if (unit.weight == 0 || unit.safeStop.HasValue || unit.moving || unit.active)
+                    continue;
+
+                int key = unit.agent.cellZ * map.width + unit.agent.cellX;
+                buckets.TryGetValue(key, out unit.neighbor);
+                buckets[key] = unit;
+            }
+
+            if (buckets.Count == 0)
+                return;
+
+            var spacing = f64.Min(map.cellSize, f64.Ratio(3, 5));
+            foreach (var pair in entries)
+            {
+                var unit = pair.Value;
+                if (unit.weight == 0 || unit.weight == int.MaxValue || unit.safeStop.HasValue || unit.moving || unit.active)
+                    continue;
+
+                int x = unit.agent.cellX;
+                int z = unit.agent.cellZ;
+                for (int row = z - 1; row <= z + 1; row++)
+                {
+                    for (int col = Math.Max(0, x - 1); col <= Math.Min(map.width - 1, x + 1); col++)
+                    {
+                        buckets.TryGetValue(row * map.width + col, out var other);
+                        for (; other != null; other = other.neighbor)
+                        {
+                            if (other == unit || unit.weight > other.weight)
+                                continue;
+
+                            var offset = unit.agent.position - other.agent.position;
+                            var square = F64Vector3D.LengthSqr(offset);
+                            if (square >= spacing * spacing)
+                                continue;
+
+                            var length = f64.Sqrt(square);
+                            if (length < f64.Ratio(1, 1000))
+                                offset = F64Vector3D.FromInt(unit.identity < other.identity ? -1 : 1, 0, 0);
+                            else
+                                offset = offset * (f64.One / length);
+
+                            var share = unit.weight == other.weight ? f64.Ratio(1, 2) : f64.One;
+                            unit.correction += offset * ((spacing - length) * share);
+                        }
+                    }
+                }
+            }
+
+            foreach (var pair in entries)
+            {
+                var unit = pair.Value;
+                var delta = unit.correction;
+                if (delta == F64Vector3D.Zero)
+                    continue;
+
+                var length = F64Vector3D.Length(delta);
+                if (length < f64.Ratio(1, 1000))
+                    continue;
+
+                var limit = f64.Min(deltaTime * f64.FromInt(2), spacing * f64.Ratio(1, 3));
+                if (length > limit)
+                    delta = delta * (limit / length);
+
+                if (!TrySeparate(unit, delta))
+                    TrySeparate(unit, new F64Vector3D(delta.Z, f64.Zero, -delta.X));
+            }
+        }
+
+        /// <summary>Keep the correction on the current floor and reject blocked corners.</summary>
+        private bool TrySeparate(Entry unit, F64Vector3D delta)
+        {
+            var point = unit.agent.position + delta;
+            if (!map.TryWorldToCell(point, out int nx, out int nz))
+                return false;
+
+            int x = unit.agent.cellX;
+            int z = unit.agent.cellZ;
+            if ((nx != x || nz != z) && (!obstacles.CanTraverse(x, z, nx, nz)
+                || !Free(unit.identity, x, z, nx, nz, false, false, true)))
+                return false;
+
+            unit.agent.SetFreePosition(new F64Vector3D(point.X, map.GetHeight(nx, nz), point.Z));
+            unit.agent.separated = true;
+
+            return true;
         }
 
         /// <summary>Remove an agent and release its reservation.</summary>
@@ -512,6 +637,7 @@ namespace Oathx.Pathfinder
         public bool RemoveAgent(int id)
         {
             bool removed = entries.Remove(id);
+            swept.RemoveAll(item => item.id == id);
             searchOrder.Remove(id);
             searchCursor = searchOrder.Count == 0 ? 0 : searchCursor % searchOrder.Count;
 
@@ -565,7 +691,7 @@ namespace Oathx.Pathfinder
         /// <returns>Whether no other reservation overlaps.</returns>
         internal bool CanMoveDirectly(int id, int x, int z, int nx, int nz)
         {
-            return Free(id, x, z, nx, nz, false);
+            return Free(id, x, z, nx, nz, false, false, entries[id].weight > 0);
         }
 
         /// <summary>Prefer a free downhill neighbor over replanning when several agents converge.</summary>
@@ -761,6 +887,38 @@ namespace Oathx.Pathfinder
             return false;
         }
 
+        /// <summary>Keep right on a straight approach and rejoin the authored path one edge later.</summary>
+        private bool TrySideStep(int id, Entry entry, GridCell next)
+        {
+            int x = entry.agent.cellX;
+            int z = entry.agent.cellZ;
+            int dx = next.x - x;
+            int dz = next.z - z;
+            if (!map.diagonal || Math.Abs(dx) + Math.Abs(dz) != 1 || entry.index + 1 >= entry.route.cells.Count)
+                return false;
+
+            var join = entry.route.cells[entry.index + 1];
+            if (join.x != next.x + dx || join.z != next.z + dz)
+                return false;
+
+            for (int side = 1; side >= -1; side -= 2)
+            {
+                int column = next.x + side * dz;
+                int row = next.z - side * dx;
+                if (!obstacles.CanTraverse(x, z, column, row) || !obstacles.CanTraverse(column, row, join.x, join.z)
+                    || !Free(id, column, row, column, row) || !Free(id, x, z, column, row, passUnits: true))
+                    continue;
+
+                Move(id, entry, new GridCell(column, row));
+                entry.index++;
+                entry.waiting = f64.Zero;
+
+                return true;
+            }
+
+            return false;
+        }
+
         /// <summary>Route around stationary units before falling back to a local sidestep.</summary>
         private bool TryDetour(Entry entry, ref int budget)
         {
@@ -881,22 +1039,24 @@ namespace Oathx.Pathfinder
         /// <param name="ignoreFollowers">Only inspect non-flow blockers when diagnosing a queue.</param>
         /// <returns>True when no other stationary cell or reserved segment overlaps.</returns>
         private bool Free(int? id, int x, int z, int nx, int nz, bool includeSwept = true,
-            bool ignoreFollowers = false)
+            bool ignoreFollowers = false, bool passUnits = false)
         {
             foreach (var occupied in swept)
             {
                 if (includeSwept && occupied.id != id && Math.Max(x, nx) >= Math.Min(occupied.x, occupied.nx)
                     && Math.Min(x, nx) <= Math.Max(occupied.x, occupied.nx)
                     && Math.Max(z, nz) >= Math.Min(occupied.z, occupied.nz)
-                    && Math.Min(z, nz) <= Math.Max(occupied.z, occupied.nz))
+                    && Math.Min(z, nz) <= Math.Max(occupied.z, occupied.nz)
+                    && (!passUnits || entries[occupied.id].weight == 0))
                     return false;
             }
-            foreach (var pair in entries)
+            var units = entries.Values;
+            for (int index = 0; index < units.Count; index++)
             {
-                if (pair.Key == id || ignoreFollowers && pair.Value.active && pair.Value.following)
+                var other = units[index];
+                if (other.identity == id || passUnits && other.weight > 0 || ignoreFollowers && other.active && other.following)
                     continue;
 
-                var other = pair.Value;
                 if (other.safeStop.HasValue && map.TryWorldToCell(other.safeStop.Value, out int sx, out int sz)
                     && sx >= Math.Min(x, nx) && sx <= Math.Max(x, nx) && sz >= Math.Min(z, nz) && sz <= Math.Max(z, nz))
                     return false;

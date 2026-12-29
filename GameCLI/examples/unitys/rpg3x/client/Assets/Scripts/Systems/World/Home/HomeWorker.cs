@@ -54,7 +54,9 @@ public sealed class HomeWorker
         /// <summary>Deposit the load.</summary>
         Unload,
         /// <summary>Approach the resource.</summary>
-        Walk
+        Walk,
+        /// <summary>Report to the depot before the first shift.</summary>
+        Arriving
     }
 
     /// <summary>Reserved noncombat navigation identity.</summary>
@@ -62,6 +64,9 @@ public sealed class HomeWorker
 
     /// <summary>Start the first trip at the depot for workers stationed there.</summary>
     private readonly bool fromDepot;
+
+    /// <summary>Optional spawn point used only on first hire.</summary>
+    public F64Vector3D? entrance { get; set; }
 
     /// <summary>Current resource site.</summary>
     private int site;
@@ -118,9 +123,20 @@ public sealed class HomeWorker
     {
         navigation = service;
         workerId = id;
-        sites = resources;
-        depot = dropPoint;
+        sites = System.Array.ConvertAll(resources, CellCenter);
+        depot = CellCenter(dropPoint);
         fromDepot = startAtDepot;
+    }
+
+    /// <summary>
+    /// Match the arrival check to the cell center used by grid movement.
+    /// </summary>
+    private F64Vector3D CellCenter(F64Vector3D point)
+    {
+        if (navigation.TryWorldToCell(point, out var cell))
+            return navigation.GetCellCenter(cell);
+
+        return point;
     }
 
     /// <summary>Capture a completed simulation sample.</summary>
@@ -148,12 +164,17 @@ public sealed class HomeWorker
         }
         else if (phase == Phase.Hidden)
         {
-            var origin = fromDepot ? depot : sites[site];
+            var origin = entrance ?? (fromDepot ? depot : sites[site]);
             if (navigation.TryAddAgent(workerId, origin, f64.FromInt(3)))
             {
                 navigation.TryGetAgentState(workerId, out var start);
                 previous = position = start.position;
-                if (fromDepot)
+                if (entrance.HasValue)
+                {
+                    Begin(Phase.Arriving, 0);
+                    Travel(depot, Phase.Arriving);
+                }
+                else if (fromDepot)
                     WalkToSite();
                 else
                     Begin(Phase.StartWork, 20);
@@ -230,6 +251,17 @@ public sealed class HomeWorker
 
             case Phase.Pickup:
                 Travel(depot, Phase.Carry);
+                break;
+
+            case Phase.Arriving:
+                if (F64Vector3D.Distance(position, depot) <= f64.Ratio(1, 10))
+                {
+                    entrance = null;
+                    WalkToSite();
+                }
+                else if (!navigation.HasDestination(workerId))
+                    Travel(depot, Phase.Arriving);
+
                 break;
 
             case Phase.Carry:

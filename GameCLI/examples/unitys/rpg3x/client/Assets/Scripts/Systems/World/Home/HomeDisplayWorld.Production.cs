@@ -12,18 +12,25 @@ public sealed partial class HomeDisplayWorld
     private readonly Dictionary<int, Text> recipeLabels = new Dictionary<int, Text>();
 
     /// <summary>Committed material flights waiting for the counter to close.</summary>
-    private readonly Queue<(int facility, int item)> deliveries = new();
+    private readonly Queue<(int facility, int item, long count)> deliveries = new();
+
+    /// <summary>Remaining icon flights for the current ingredient.</summary>
+    private long deliveryRemaining;
 
     /// <summary>Spacing between ingredient icons in the same delivery.</summary>
     private float deliveryDelay;
 
-    internal void QueueDelivery(int facilityId, int resource)
+    internal void QueueDelivery(int facilityId, int resource, long count)
     {
-        deliveries.Enqueue((facilityId, resource));
+        if (count > 0)
+            deliveries.Enqueue((facilityId, resource, count));
     }
 
     /// <summary>Active catalog and its visit controls.</summary>
     private UIProductCounter counter;
+    private UIHire hiring;
+
+    internal UIRevive revival;
 
     /// <summary>Container for the visit controls.</summary>
     private GameObject visit;
@@ -50,10 +57,18 @@ public sealed partial class HomeDisplayWorld
     /// <param name="close">Dismiss handler.</param>
     /// <param name="trade">Submit a catalog transaction.</param>
     public void ShowRecipes(Config.Facility facility, int[] recipes, Func<int, bool> order, Action close,
-        Action<TaskOperation, int> trade)
+        Action<TaskOperation, int> trade, Action<HeroDeath> restore, Action<Config.Death> acquire)
     {
         UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud);
-        visit = hud.CreateNpcVisit(facility.Function, CommonText.GetConfigured(facility.Name), close);
+        string title = facility.ID == healerId ? facility.NpcName : facility.Name;
+        visit = hud.CreateNpcVisit(facility.Function, CommonText.GetConfigured(title), close);
+        if (TalentRules.StationOffers(facility.ID).Any())
+        {
+            hiring = new UIHire(hud, visit, facility.ID, close, trade);
+
+            return;
+        }
+
         var rules = TownProducts.current;
         if (facility.ID == rules.shop || rules.Menu(facility.ID).Length > 0)
         {
@@ -64,12 +79,9 @@ public sealed partial class HomeDisplayWorld
 
         if (facility.ID == healerId)
         {
-            var template = repairWidgetTemplate.transform.Find("RoundRevive").GetComponent<Button>();
-            var revive = UnityEngine.Object.Instantiate(template, visit.transform, false);
-            ((RectTransform)revive.transform).anchoredPosition = Vector2.zero;
-            revive.GetComponentInChildren<Text>(true).font = hud.GetComponentInChildren<Text>(true).font;
-            revive.onClick.AddListener(() => reviveRequested(healerId));
-            revive.gameObject.SetActive(true);
+            revival = new UIRevive(hud, visit, close, restore, acquire);
+
+            return;
         }
 
         for (int i = 0; i < recipes.Length; i++)
@@ -104,6 +116,13 @@ public sealed partial class HomeDisplayWorld
     /// <param name="seconds">Next delivery countdown.</param>
     public void RefreshRecipes(MasterEntity master, int count, int seconds)
     {
+        if (hiring != null)
+        {
+            hiring.Refresh(master);
+
+            return;
+        }
+
         if (counter != null)
         {
             counter.Refresh(master);
@@ -131,9 +150,11 @@ public sealed partial class HomeDisplayWorld
     /// <summary>Release all controls for this visit.</summary>
     public void HideRecipes()
     {
-        if (counter != null && UISystem.GetSingleton().TryGetWidget<UIWorldTime>(out var clock))
+        if ((counter != null || revival != null || hiring != null) && UISystem.GetSingleton().TryGetWidget<UIWorldTime>(out var clock))
             clock.SetVisible(true);
 
+        revival = null;
+        hiring = null;
         counter = null;
         recipeLabels.Clear();
         visit.SetActive(false);

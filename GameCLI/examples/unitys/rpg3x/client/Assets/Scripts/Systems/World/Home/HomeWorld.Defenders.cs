@@ -10,6 +10,39 @@ using UnityEngine;
 /// <summary>Deploy healthy recruits from the authoritative roster.</summary>
 public sealed partial class HomeWorld
 {
+    private readonly Queue<int> arrivals = new Queue<int>();
+
+    /// <summary>Deploy only at a completed simulation boundary after dismounting.</summary>
+    private void UpdateArrival()
+    {
+        if (arrivals.Count == 0)
+            return;
+
+        var contract = TaskParameters.Definition(arrivals.Peek());
+        if (presentation.TryLandHire(contract, out var point))
+            RefreshDefenders(arrivals.Dequeue(), point);
+    }
+
+    /// <summary>Forward mail arrivals without reading mutable battle state.</summary>
+    internal bool TrySalaryPost(out int heroId)
+    {
+        heroId = 0;
+
+        return inputWorld != null && inputWorld.salaryPosts.TryDequeue(out heroId);
+    }
+
+    /// <summary>Restore individual purses and outstanding applications after login or a transaction.</summary>
+    internal void ReceiveWallets(VillageMailResponse response)
+    {
+        var world = inputWorld;
+        if (world == null)
+            return;
+
+        var pending = response.letters.Where(letter => letter.type == VillageMailType.Salary
+            && letter.stage != MailStage.Receipt).Select(letter => -(int)letter.id).ToHashSet();
+        battleThread.SendInput(() => world.SetWallets(response.wallets, pending));
+    }
+
     private sealed class Civilian
     {
         public int heroId;
@@ -47,7 +80,8 @@ public sealed partial class HomeWorld
 
         dishes.TryGetValue(id, out var prop);
         if (recipe == 0 || !presentation.TryGetShape(actorId, out var shape)
-            || shape.IsAnimatorState(ActorAnimationNames.deadState))
+            || shape.IsAnimatorState(ActorAnimationNames.deadState)
+            || !shape.TryPlayMeal(presentation.eatingMotion, logic.MealProgress(id)))
         {
             if (prop)
                 Object.Destroy(prop.gameObject);
@@ -69,7 +103,6 @@ public sealed partial class HomeWorld
             dishes[id] = prop;
         }
 
-        shape.PlayMeal(presentation.eatingMotion, logic.MealProgress(id));
         if (Camera.main)
             prop.transform.rotation = Camera.main.transform.rotation;
     }
@@ -163,7 +196,7 @@ public sealed partial class HomeWorld
         if (!civilians.TryGetValue(heroId, out var person))
             return false;
 
-        presentation.ShowPurchase(person.actorId, mealOffer.facilityId, mealOffer.materialId, mealOffer.currencyId);
+        presentation.ShowPurchase(person.actorId, mealOffer.facilityId, productId, mealOffer.currencyId);
         presentation.ShowRecoverySpeech(person.actorId, meal.name + "真香！");
 
         return true;
@@ -195,31 +228,51 @@ public sealed partial class HomeWorld
         return true;
     }
 
-    /// <summary>Resolve revival on the simulation thread, including when the leader cannot move.</summary>
-    /// <param name="healer">Station selected in the village.</param>
-    /// <param name="opening">First introduction during the cemetery quest.</param>
-    /// <returns>Whether the input was queued.</returns>
-    private bool RequestRevival(Config.Facility healer, bool opening = false)
+    private bool NeedRevivalFood()
     {
+        var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+
+        return master.casualties != null && master.casualties.Where(entry => !entry.revived)
+            .Select(RevivalRules.For).Any(rule => rule.CostType == "Food" && RevivalRules.Count(master, rule) < rule.Amount);
+    }
+
+    private void FindMaterial(Config.Death rule)
+    {
+        CloseProduction();
+        if (rule.CostType == "Food")
+        {
+            int slot = Enumerable.Range(0, TownProducts.current.forage.sites.Length)
+                .Where(i => logic.IsRipe(i)).OrderBy(i => (BushPoint(i) - chiefGround).sqrMagnitude)
+                .DefaultIfEmpty(-1).First();
+            if (slot >= 0 && VisitBush(BushPoint(slot)))
+                return;
+        }
+
+        InteractFacility(rule.FacilityId);
+    }
+
+    private void SubmitRevival(HeroDeath selected)
+    {
+        var healer = Config.Excel.facilityConfig[productionSite];
         var site = new F64Vector3D(ToFixed(healer.X), ToFixed(healer.Y), ToFixed(healer.Z));
+        CloseProduction();
         var world = inputWorld;
         var runner = battleThread;
         runner.SendInput(() =>
         {
-            int count = world.ReviveHeroes(site);
-            runner.Dispatch(() =>
-            {
-                if (count > 0)
-                {
-                    var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
-                    foreach (var entry in master.GetUnlockHeros())
-                        QueueWornOutfit(entry);
-                }
+            if (!world.PrepareRevival(selected, site))
+                runner.Dispatch(() => ShowTaskFeedback("暂时无法复活，请重新选择英雄"));
+        });
+    }
 
-                ShowTaskFeedback(count > 0 ? CommonText.Get(Config.Excel.HOME_TEAM_REVIVED, count)
-                    : opening ? CommonText.GetConfigured(healer.Name) + "已解锁"
-                    : CommonText.Get(Config.Excel.HOME_TEAM_NO_DEAD));
-            });
+    internal bool FinishRevival(RevivalResult result)
+    {
+        var world = inputWorld;
+        var runner = battleThread;
+        runner.SendInput(() =>
+        {
+            bool restored = world.ApplyRevival(result);
+            runner.Dispatch(() => ShowTaskFeedback(restored ? "复活成功" : result.error ?? "请重新选择英雄"));
         });
 
         return true;
@@ -227,7 +280,8 @@ public sealed partial class HomeWorld
 
     /// <summary>Apply recruitment or treatment after the committed roster reaches Home.</summary>
     /// <param name="joinedTask">Recruitment just accepted for a visible guest.</param>
-    private void RefreshDefenders(int joinedTask = 0)
+    /// <param name="landing">Station rider position at dismount.</param>
+    private void RefreshDefenders(int joinedTask = 0, Vector3? landing = null)
     {
         if (logic == null || logic.state != VirtualWorldState.Running)
             return;
@@ -236,17 +290,18 @@ public sealed partial class HomeWorld
         foreach (var recruit in master.GetHeros())
         {
             if (!recruit.unlocked || recruit.injured || recruit.recruitTaskId <= 0
-                || recruit.heroId == master.mainHeroId || logic.WasDeployed(recruit.heroId))
+                || recruit.heroId == master.mainHeroId || logic.WasDeployed(recruit.heroId)
+                || arrivals.Contains(recruit.recruitTaskId))
                 continue;
 
             var task = TaskParameters.Read(recruit.recruitTaskId);
             var site = Config.Excel.facilityConfig[task.facilityId];
             var point = new F64Vector3D(ToFixed(site.X), ToFixed(site.Y), ToFixed(site.Z));
             int guestId = task.visitorTaskId != 0 ? task.visitorTaskId : task.rescueTaskId;
-            bool joining = joinedTask == recruit.recruitTaskId && guestId != 0;
+            bool joining = joinedTask == recruit.recruitTaskId && (guestId != 0 || landing.HasValue);
             if (joining)
             {
-                var guestPoint = presentation.PatientPosition(guestId);
+                var guestPoint = landing ?? presentation.PatientPosition(guestId);
                 point = new F64Vector3D(ToFixed(guestPoint.x), ToFixed(guestPoint.y), ToFixed(guestPoint.z));
             }
 
@@ -266,7 +321,7 @@ public sealed partial class HomeWorld
                     patrol = task,
                     staff = candidate.weaponCondition == SkillCastCondition.Staff,
                     carryOnBack = task.peaceful,
-                    unarmed = presentation.unarmedControllers[task.heroConfigId]
+                    unarmed = presentation.unarmedControllers[TalentRules.Appearance(recruit.configurationId)]
                 };
 
                 if (logic.TryGetDefender(recruit.heroId, out var ally))

@@ -202,6 +202,25 @@ namespace Config
         public const int CHAR_MONSTER_WARBAND_DRAKE_HATCHLING = 28021;
         public const int CHAR_MONSTER_WARBAND_DRAKE_ADULT = 28022;
         public const int CHAR_MONSTER_WARBAND_DRAKE_ANCIENT = 28023;
+        public const int CHAR_SPEC_10101 = 10101;
+        public const int CHAR_SPEC_10102 = 10102;
+        public const int CHAR_SPEC_10103 = 10103;
+        public const int CHAR_SPEC_10104 = 10104;
+        public const int CHAR_SPEC_10106 = 10106;
+        public const int CHAR_SPEC_10108 = 10108;
+        public const int CHAR_SPEC_10109 = 10109;
+        public const int CHAR_SPEC_10110 = 10110;
+        public const int CHAR_SPEC_10111 = 10111;
+        public const int CHAR_SPEC_10112 = 10112;
+        public const int CHAR_SPEC_10113 = 10113;
+        public const int CHAR_SPEC_10114 = 10114;
+        public const int CHAR_SPEC_10115 = 10115;
+        public const int CHAR_SPEC_10116 = 10116;
+        public const int CHAR_SPEC_10117 = 10117;
+        public const int CHAR_SPEC_10118 = 10118;
+        public const int CHAR_SPEC_10119 = 10119;
+        public const int CHAR_SPEC_10120 = 10120;
+        public const int CHAR_SPEC_10121 = 10121;
         /// <summary>
         /// config CharacterConfig table
         /// </summary>

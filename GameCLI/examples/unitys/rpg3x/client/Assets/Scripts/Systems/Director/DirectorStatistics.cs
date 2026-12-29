@@ -48,7 +48,7 @@ internal sealed class DirectorStatistics
         return changed;
     }
 
-    /// <summary>Only an empty or explicitly idle foreground accepts optional work.</summary>
+    /// <summary>Only an empty or explicitly idle foreground accepts a director assignment.</summary>
     public bool idle { get; private set; }
 
     /// <summary>Foreground before this dispatch pass.</summary>

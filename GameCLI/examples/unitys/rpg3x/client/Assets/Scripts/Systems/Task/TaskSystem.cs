@@ -85,6 +85,33 @@ public sealed class TaskSystem : RuntimeSystem
     [RpcServerCallClient(XRpcType.Tcp)]
     public bool TaskInteract(int code, TaskResponse response)
     {
+        if (response?.operation == TaskOperation.LevelGather)
+        {
+            var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+            foreach (var pair in response.resources)
+                master.ApplyBalance(new TaskResource { id = pair.Key, number = pair.Value });
+
+            var home = XPluginManager.GetSingleton().QueryPlugin<GamePlugin>().Query<HomeSystem>();
+            home.ReceivePlant(code == (int)ServerError.None);
+
+            return true;
+        }
+
+        if (response?.operation == TaskOperation.LevelClear)
+        {
+            var home = XPluginManager.GetSingleton().QueryPlugin<GamePlugin>().Query<HomeSystem>();
+
+            if (code == (int)ServerError.None && response.bag != null)
+            {
+                var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+                master.bag.Restore(response.bag);
+                foreach (var pair in response.resources)
+                    master.ApplyBalance(new TaskResource { id = pair.Key, number = pair.Value });
+            }
+
+            return home.ReceiveLevelClear(code == (int)ServerError.None ? response : null);
+        }
+
         if (response?.operation == TaskOperation.DrawWater)
             XEntityManager.GetSingleton().QueryEntity<MasterEntity>().tasks.awaitingWater = false;
 
@@ -123,7 +150,11 @@ public sealed class TaskSystem : RuntimeSystem
             plotId = request.plotId,
             villageMinute = request.villageMinute,
             heroIds = request.heroIds,
+            collectedMaterialId = request.collectedMaterialId,
             defeatedCount = request.defeatedCount,
+            levelNumber = request.levelNumber,
+            routeSeed = request.routeSeed,
+            expeditionId = request.expeditionId,
             revision = master.revision,
             taskId = request.taskId,
             itemId = request.itemId,
@@ -152,12 +183,16 @@ public sealed class TaskSystem : RuntimeSystem
         }
 
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
+        int previous = master.tasks.foregroundId;
+        int contract = response.hero?.recruitTaskId ?? 0;
+        bool hired = contract > 0 && master.GetRecruitedHero(contract) == null && TaskParameters.Definition(contract).freeHire;
+
         if (!master.ApplyTasks(response))
             return false;
 
         if (response.operation == TaskOperation.Objective)
         {
-            PublishCurrent(response.taskId);
+            PublishCurrent(response.taskId, response.deliveredPortions, hired ? contract : 0);
         }
         else
         {
@@ -167,13 +202,15 @@ public sealed class TaskSystem : RuntimeSystem
             XPluginUtility.FireEvent(new ProductionChanged
             {
                 productId = response.productId,
+                deliveredPortions = response.deliveredPortions,
                 operation = response.operation,
                 buildingId = response.buildingId,
                 taskId = response.taskId,
                 facilityId = response.facilityId
             });
 
-            if (response.operation == TaskOperation.BuyIngredient && response.taskId != 0)
+            if (response.operation == TaskOperation.BuyIngredient && response.taskId != 0
+                || response.operation != TaskOperation.Sow && previous != master.tasks.foregroundId)
                 PublishCurrent();
         }
 
@@ -254,14 +291,16 @@ public sealed class TaskSystem : RuntimeSystem
     /// <summary>Publish a detached view for story, guidance and future task widgets.</summary>
     /// <returns>True after publishing the current task.</returns>
     /// <param name="expeditionId">Newly settled expedition or zero.</param>
-    private bool PublishCurrent(int expeditionId = 0)
+    private bool PublishCurrent(int expeditionId = 0, long deliveredPortions = 0, int hireTaskId = 0)
     {
         var master = XEntityManager.GetSingleton().QueryEntity<MasterEntity>();
         var task = master.tasks.GetCurrentTask();
 
         XPluginUtility.FireEvent(new TaskChanged
         {
+            hireTaskId = hireTaskId,
             expeditionId = expeditionId,
+            deliveredPortions = deliveredPortions,
             task = task,
             status = task == null ? TaskStatus.Claimed : master.tasks.GetStatus(task.taskId)
         });

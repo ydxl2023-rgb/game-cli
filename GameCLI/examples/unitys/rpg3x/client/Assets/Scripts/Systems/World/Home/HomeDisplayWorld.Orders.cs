@@ -35,7 +35,7 @@ public sealed partial class HomeDisplayWorld
     private GameObject timberYard;
 
     /// <summary>Reserved stock and carried goods.</summary>
-    private GameObject[] consignments;
+    private readonly List<GameObject> consignments = new();
 
     /// <summary>Current trading visitor.</summary>
     private ActorShape buyer;
@@ -226,16 +226,14 @@ public sealed partial class HomeDisplayWorld
         if (resume)
             MoveBuyer(BuyerStart(order), 0f);
 
-        if (consignments == null)
+        while (consignments.Count < order.units)
         {
-            consignments = new GameObject[2];
-            for (int i = 0; i < consignments.Length; i++)
-                consignments[i] = Object.Instantiate(pickupHud.Delivery(Config.Excel.RESOURCE_WOOD).prefab,
-                    root.transform, false);
+            var wood = pickupHud.Delivery(Config.Excel.RESOURCE_WOOD).prefab;
+            consignments.Add(Object.Instantiate(wood, root.transform, false));
         }
 
         bool loaded = order.stage == CustomerStage.Carrying || order.stage == CustomerStage.Paid;
-        for (int i = 0; i < consignments.Length; i++)
+        for (int i = 0; i < consignments.Count; i++)
         {
             var item = consignments[i];
             item.SetActive(i < order.units && (loaded || order.stage == CustomerStage.Stocked));

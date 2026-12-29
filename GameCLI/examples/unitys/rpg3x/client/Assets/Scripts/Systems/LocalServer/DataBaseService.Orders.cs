@@ -33,28 +33,32 @@ public sealed partial class DataBaseService
         };
     }
 
+    /// <summary>
+    /// Reserve the buyer route without publishing a collection objective.
+    /// </summary>
+    private static bool StartVisit(ISqlSession session, int letter)
+    {
+        return session.Execute("UPDATE village_order SET serial=serial+1,stage=?,letter=?,units=0,counter=0 WHERE stage=?",
+            (int)CustomerStage.Arriving, letter, (int)CustomerStage.Away) == 1;
+    }
+
     /// <summary>Accept arrivals only for this visit and pay exactly once after pickup.</summary>
     private void Trade(ISqlSession session, ReqVillageMail request, VillageMailResponse result,
         System.Collections.Generic.Dictionary<int, TaskParameters> stories, TaskParameters market,
-        int offer, bool staffed, long spare, ref long gold)
+        bool staffed, long spare, ref long gold)
     {
         var order = ReadOrder(session);
-        int key = order.stage == CustomerStage.Away ? offer : (int)order.letter;
-        bool scripted = stories.TryGetValue(key, out var shop) && shop.customerId > 0;
-        if (!scripted)
-            shop = market;
-
         if (order.stage == CustomerStage.Away)
         {
-            if (!scripted && (!staffed || spare < market.minimumStock || request.villageMinute < order.nextVisit))
-                return;
-
-            int letter = scripted ? offer : (int)VillageLetter.Timber;
-            session.Execute("UPDATE village_order SET serial=serial+1,stage=?,letter=?,units=0,counter=0",
-                (int)CustomerStage.Arriving, letter);
+            if (staffed && spare >= market.minimumStock && request.villageMinute >= order.nextVisit)
+                StartVisit(session, (int)VillageLetter.Timber);
 
             return;
         }
+
+        bool scripted = stories.TryGetValue((int)order.letter, out var shop) && shop.customerId > 0;
+        if (!scripted)
+            shop = market;
 
         if (request.serial != order.serial)
             return;
@@ -64,6 +68,13 @@ public sealed partial class DataBaseService
             session.Execute("INSERT OR REPLACE INTO village_mail(id,stage,sent) VALUES(?,0,?)",
                 (int)order.letter, request.villageMinute);
             session.Execute("UPDATE village_order SET stage=?", (int)CustomerStage.Waiting);
+
+            if (scripted)
+            {
+                var rule = Config.Excel.taskDirectorConfig.Values.Single(entry => entry.Mode == "Day"
+                    && TaskParameters.Definition(entry.TaskId).letterId == shop.letterId);
+                session.Execute("INSERT OR IGNORE INTO task_pending VALUES(?)", rule.TaskId);
+            }
         }
         else if (request.action == MailAction.TakeOrder && order.stage == CustomerStage.Stocked)
         {

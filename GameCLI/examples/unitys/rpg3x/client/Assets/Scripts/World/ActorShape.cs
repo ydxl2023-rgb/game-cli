@@ -611,6 +611,10 @@ namespace Oathx.Battle.Render
         {
             if (animator)
             {
+                bool moving = walk ? speed > 0f : speed > ActorAnimationNames.movingSpeed;
+                if (moving && animationExecution == 0 && reactionRemaining <= 0f && IsAnimatorState("Drink"))
+                    animator.Play(walk ? ActorAnimationNames.walkState : "Run", 0, 0f);
+
                 if (controlled && speed > ActorAnimationNames.movingSpeed
                     && (reactionRemaining > 0f || !animator.IsInTransition(0) && IsAnimatorState("Hit")))
                 {
@@ -624,22 +628,31 @@ namespace Oathx.Battle.Render
 
                 // The legacy controller uses speed as a Run transition condition.
                 animator.SetFloat(ActorAnimationNames.speed, walk ? 0f : speed);
-                animator.SetBool(ActorAnimationNames.run, !walk && speed > ActorAnimationNames.movingSpeed);
-                animator.SetBool(ActorAnimationNames.walk, walk && speed > 0f);
+                animator.SetBool(ActorAnimationNames.run, !walk && moving);
+                animator.SetBool(ActorAnimationNames.walk, walk && moving);
             }
         }
 
         /// <summary>Use the full drinking motion even on weapon controllers with a placeholder clip.</summary>
-        internal void PlayMeal(AnimationClip motion, float progress)
+        internal bool TryPlayMeal(AnimationClip motion, float progress)
         {
-            if (animationExecution != 0 || reactionRemaining > 0f || IsAnimatorState("Drink") || progress >= 0.95f)
-                return;
+            if (animationExecution != 0 || reactionRemaining > 0f
+                || animator.GetBool(ActorAnimationNames.run) || animator.GetBool(ActorAnimationNames.walk))
+                return false;
+
+            if (IsAnimatorState("Drink"))
+                return true;
+
+            if (progress >= 0.95f)
+                return false;
 
             if (skillController && motion && skillController["Drink"] != motion)
                 skillController["Drink"] = motion;
 
             animator.Play("Drink", 0, progress);
             animator.Update(0f);
+
+            return true;
         }
 
         /// <summary>

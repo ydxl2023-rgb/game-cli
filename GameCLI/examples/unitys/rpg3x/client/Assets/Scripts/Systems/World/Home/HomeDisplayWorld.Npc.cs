@@ -18,6 +18,33 @@ public sealed partial class HomeDisplayWorld
     /// <summary>World marker behind the fixed HUD controls.</summary>
     private Button npcEntrance;
 
+    /// <summary>Require both participants in the live camera view.</summary>
+    /// <param name="speaker">Speaker model in the village.</param>
+    /// <returns>Whether both models are active and on screen.</returns>
+    internal bool CanSeeSpeaker(Transform speaker)
+    {
+        return TryGetView(actorId, out var chief) && InDialogueView(chief) && InDialogueView(speaker);
+    }
+
+    /// <summary>Test the visible body instead of the floor at the model pivot.</summary>
+    private bool InDialogueView(Transform participant)
+    {
+        if (!participant || !participant.gameObject.activeInHierarchy)
+            return false;
+
+        var point = npcCamera.WorldToViewportPoint(participant.position + Vector3.up);
+        return point.z > 0f && point.x >= 0f && point.x <= 1f && point.y >= 0f && point.y <= 1f;
+    }
+
+    /// <summary>Match a rescued guest or a working attendant to the active conversation.</summary>
+    internal bool CanMeetAttendant(int rescueId, Config.Facility site)
+    {
+        if (rescueId > 0)
+            return patients.TryGetValue(rescueId, out var guest) && CanSeeSpeaker(guest.transform);
+
+        return site.NpcCharacterId == 0 || CanVisit(site) && CanSeeSpeaker(facilityNpcs[site.ID].transform);
+    }
+
     /// <summary>Check actual attendance, including night shifts and damaged buildings.</summary>
     /// <param name="facility">Service location.</param>
     /// <returns>Whether the NPC is available for a visit.</returns>

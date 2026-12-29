@@ -65,7 +65,7 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
 
         var guard = FindActor(id);
         guard.SetPropertyBaseValue((int)UnitProperty.Hp, f64.Zero);
-        PublishDeath(guard);
+        PublishDeath(guard, source: enemyId);
     }
 
     /// <summary>Original model scale multiplier awaiting its first rendered pose.</summary>
@@ -290,6 +290,11 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
         siegeOrders.Clear();
         killCount = setting.checkpoint?.killCount ?? 0;
         defenseMembers.Clear();
+        requestedRevival = null;
+        deaths.Clear();
+        if (setting.checkpoint != null)
+            deaths.AddRange(setting.checkpoint.deaths.ConvertAll(item => item.Copy()));
+
         InstallNutrition(setting);
         InstallNightSiege(setting);
         recruitedActors.Clear();
@@ -300,7 +305,6 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
         f64? elapsed = setting.checkpoint == null ? null : f64.FromRaw(setting.checkpoint.elapsedRaw);
         clock = new WorldClock(setting.time, elapsed);
         clock.minuteChanged += PublishTime;
-        RefreshMealTime(clock.time);
         EmitCommand(RenderCommand.CreateWorldTime(clock.time));
         map = setting.map;
         campId = setting.campId;
@@ -324,6 +328,7 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
         if (!navigation.TryAddAgent(actorId, spawn, setting.speed))
             throw new InvalidOperationException("Configured Home spawn is not walkable.");
 
+        navigation.SetCrowdWeight(actorId, int.MaxValue);
         navigation.SetPassingGroup(actorId, campId);
         navigation.TryGetAgentState(actorId, out var initial);
         position = initial.position;
@@ -450,7 +455,6 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
     protected override void OnUpdate(f64 step)
     {
         UpdateBuildingRepairs();
-        AdvanceEating();
         clock.Update(step);
 
         eventRevision += scheduler.Update(clock.time.totalMinutes, ExecuteWorldEvent);
@@ -591,6 +595,8 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
         locomotionGrace = moved ? f64.Ratio(15, 100) : f64.Max(f64.Zero, locomotionGrace - step);
         bool walking = !actor.isReacting && (moved || locomotionGrace > f64.Zero && navigation.HasDestination(actorId));
 
+        AdvanceEating(moved || directional || navigation.HasDestination(actorId)
+            || actor.input is AIMaster input && input.hasPendingDestination);
         Publish(navigationState.position, walking ? speed : f64.Zero);
     }
 
@@ -665,7 +671,7 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
             lumberWorkRaw += left;
             eventRevision++;
         }
-        else if (lumberjack.phase != HomeWorker.Phase.Hidden)
+        else if (lumberjack.phase != HomeWorker.Phase.Hidden && lumberjack.phase != HomeWorker.Phase.Arriving)
             lumberWorkRaw += Math.Min(step.Raw, left - 1);
     }
 
@@ -676,6 +682,8 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
         var checkpoint = new HomeWorldCheckpoint
         {
             statistics = statistics?.Capture(),
+            revive = requestedRevival,
+            deaths = deaths.ConvertAll(item => item.Copy()),
             harvestMinutes = (long[])harvestMinutes.Clone(),
             nutrition = nutrition.ToDictionary(pair => pair.Key, pair => pair.Value.Copy()),
             worldId = fightId,
@@ -1218,7 +1226,6 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
     private void PublishTime(WorldTime value)
     {
         AdvanceNutrition(value.totalMinutes);
-        RefreshMealTime(value);
         EmitCommand(RenderCommand.CreateWorldTime(value));
     }
 
@@ -1304,7 +1311,8 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
 
     /// <summary>Release dead combatant navigation and publish death after interrupted skill cleanup.</summary>
     /// <param name="value">Actor whose health changed or was sampled.</param>
-    private void PublishDeath(IActor value, bool restoring = false)
+    private void PublishDeath(IActor value, bool restoring = false, int source = 0, int skill = 0,
+        int damage = 0, bool starvation = false)
     {
         if (value.GetPropertyValue((int)UnitProperty.Hp) > f64.Zero || !deadActors.Add(value.actorId))
             return;
@@ -1339,6 +1347,9 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
         EmitCommand(RenderCommand.CreateLocomotion(value.actorId, f64.Zero));
         if (value == actor || defenders.ContainsValue(value.actorId))
         {
+            if (!restoring && kitchen != null)
+                RecordDeath(value, source, skill, damage, starvation);
+
             if (value != actor)
                 monsterControls[value.actorId].EndAftercare();
 
@@ -1487,6 +1498,8 @@ public abstract partial class PartyVirtualWorld : VirtualWorld
 
                 world.navigation.RemoveAgent(value.actorId);
                 world.navigation.AddAgent(value.actorId, point, world.speed);
+                world.navigation.SetCrowdWeight(value.actorId, int.MaxValue);
+                world.navigation.SetPassingGroup(value.actorId, value.campId);
                 world.effectMoving = false;
                 world.Publish(point, f64.Zero);
 

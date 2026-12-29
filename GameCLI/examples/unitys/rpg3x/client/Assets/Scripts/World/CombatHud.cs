@@ -322,6 +322,21 @@ namespace Oathx.Battle.Render
             pending = true;
         }
 
+        /// <summary>Borrow the template set while anchoring plates to the active world canvas.</summary>
+        internal void Attach(UIHome templates, Transform parent)
+        {
+            hud = templates;
+            var canvas = parent.GetComponentInParent<Canvas>();
+            uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
+            root = new GameObject("CombatHud", typeof(RectTransform), typeof(Canvas)).GetComponent<RectTransform>();
+            root.SetParent(parent, false);
+            root.SetAsFirstSibling();
+            root.anchorMin = Vector2.zero;
+            root.anchorMax = Vector2.one;
+            root.sizeDelta = Vector2.zero;
+            labels.Clear();
+        }
+
         /// <summary>Project the rendered poses with the camera that will draw this frame.</summary>
         private void ProjectFrame()
         {
@@ -340,15 +355,7 @@ namespace Oathx.Battle.Render
                 if (!UISystem.GetSingleton().TryGetWidget<UIHome>(out hud))
                     return;
 
-                var canvas = hud.GetComponentInParent<Canvas>();
-                uiCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
-                root = new GameObject("CombatHud", typeof(RectTransform), typeof(Canvas)).GetComponent<RectTransform>();
-                root.SetParent(hud.transform, false);
-                root.SetAsFirstSibling();
-                root.anchorMin = Vector2.zero;
-                root.anchorMax = Vector2.one;
-                root.sizeDelta = Vector2.zero;
-                labels.Clear();
+                Attach(hud, hud.transform);
             }
 
             if (!root.gameObject.activeInHierarchy)

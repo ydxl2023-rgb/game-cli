@@ -106,7 +106,10 @@ namespace Oathx.Battle
         CombatText,
 
         /// <summary>Play the struck unit's own reaction independently of the attacker's effects.</summary>
-        Reaction
+        Reaction,
+
+        /// <summary>Confirmed talent activation or impact.</summary>
+        Talent
     }
 
     /// <summary>Resource properties for a combatant. Mana retains its original property key.</summary>
@@ -161,6 +164,24 @@ namespace Oathx.Battle
         /// <summary>Source actor whose authored reaction belongs to a hit.</summary>
         public int sourceActorId
         { get; }
+
+        /// <summary>Presentation key from the talent tree.</summary>
+        public int talentId { get; }
+
+        /// <summary>Target a confirmed talent independently of the weapon animation.</summary>
+        public RenderCommand(int talent, int source, int target)
+            : this(RenderOp.Talent, target, default, default, default, null, source: source)
+        {
+            talentId = talent;
+        }
+
+        /// <summary>Snapshot a persistent talent effect without retaining the mutable buff.</summary>
+        public RenderCommand(TalentBuff buff)
+            : this(RenderOp.Talent, buff.ownerActorId, default, default, default, null,
+                execution: buff.instanceId, source: buff.casterActorId)
+        {
+            talentId = buff.buffId;
+        }
 
         /// <summary>Current health.</summary>
         public f64 health { get; }
@@ -253,6 +274,7 @@ namespace Oathx.Battle
         internal RenderCommand(RenderOp operation, int targetActorId, f64 positionX, f64 positionZ, int type = 0)
         {
             op = operation;
+            talentId = 0;
             actorId = targetActorId;
             readout = default;
             actorType = type;
@@ -297,6 +319,7 @@ namespace Oathx.Battle
             f64 currentHealth = default, f64 maximumHealth = default, bool walk = false)
         {
             op = operation;
+            talentId = 0;
             actorId = id;
             readout = default;
             actorType = 0;

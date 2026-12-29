@@ -46,6 +46,11 @@ namespace Oathx.MapGen
         public const byte grass = 1;
         public const byte road = 2;
         public const byte clearing = 3;
+        public const byte bank = 4;
+        public const byte water = 5;
+        public const byte deck = 6;
+        public const byte wheat = 7;
+        public const byte track = 8;
 
         public int seed;
         public int width;

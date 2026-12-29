@@ -1,4 +1,5 @@
 using System.Linq;
+using Oathx.Battle;
 using Oathx.Entity;
 using Oathx.Battle.Maths;
 using Oathx.Core;
@@ -186,6 +187,53 @@ public sealed partial class HomeWorld
         presentation.ShowRescue(patient, true, true);
     }
 
+    /// <summary>Resolve a recruited speaker for both approach guidance and face-to-face dialogue.</summary>
+    /// <param name="task">Conversation with a configured recruitment reference.</param>
+    /// <param name="speaker">Live actor identity.</param>
+    /// <param name="point">Current location on the village map.</param>
+    /// <returns>Whether the speaker is alive and deployed.</returns>
+    private bool TrySpeaker(TaskParameters task, out int speaker, out Vector3 point)
+    {
+        speaker = 0;
+        point = default;
+        if (!recruits.TryGetValue(task.senderRecruitId, out int hero) || !logic.TryGetDefender(hero, out var unit))
+            return false;
+
+        speaker = unit.actorId;
+        var position = logic.GetActorPosition(speaker);
+        point = new Vector3(position.X.Float, 0f, position.Z.Float);
+
+        return true;
+    }
+
+    /// <summary>Leave the story pending until the chief can meet the speaker.</summary>
+    /// <param name="task">Current talk objective.</param>
+    /// <returns>Whether dialogue may open now.</returns>
+    private bool CanStartConversation(TaskParameters task)
+    {
+        if (logic.actor.GetPropertyValue((int)UnitProperty.Hp) <= f64.Zero)
+            return false;
+
+        if (task.senderRecruitId > 0)
+        {
+            if (!TrySpeaker(task, out int speaker, out var point)
+                || (point - chiefGround).sqrMagnitude > task.guideRadius * task.guideRadius)
+                return false;
+
+            return presentation.TryGetView(speaker, out var view) && presentation.CanSeeSpeaker(view)
+                && logic.HasConversationSight(F64Vector3D.FromFloat(point.x, 0f, point.z));
+        }
+
+        if (task.facilityId == 0)
+            return true;
+
+        var site = Config.Excel.facilityConfig[task.facilityId];
+        if (!IsNearFacility(site))
+            return false;
+
+        return presentation.CanMeetAttendant(task.rescueTaskId, site);
+    }
+
     /// <summary>Use completed steps for time gates, walking and treatment.</summary>
     /// <param name="steps">Number of completed game steps.</param>
     private void AdvanceStory(int steps)
@@ -195,6 +243,16 @@ public sealed partial class HomeWorld
         AdvanceShops(elapsed);
         if (courier != null && courier.Advance(this, elapsed))
             courier = null;
+
+        if (kitchenLetterPending && courier == null && pendingLetter == null && presentation.inbox
+            && presentation.inbox.synchronized && presentation.ClinicReady(mealOffer.facilityId))
+        {
+            if (!presentation.inbox.HasLetter((VillageLetter)mealOffer.letterId))
+            {
+                courier = new NpcCourier(mealOffer, presentation);
+                kitchenLetterPending = false;
+            }
+        }
 
         if (!AdvanceActions(elapsed))
             return;
@@ -230,10 +288,7 @@ public sealed partial class HomeWorld
         }
 
         if (pendingClinic == 0 && conversation != null && !menuVisible
-            && (conversation.senderRecruitId == 0 || recruits.TryGetValue(conversation.senderRecruitId, out int speaker)
-                && logic.TryGetDefender(speaker, out _))
-            && !presentation.payingClinic && !presentation.payingCustomer
-            && (conversation.facilityId == 0 || IsNearFacility(Config.Excel.facilityConfig[conversation.facilityId]))
+            && !presentation.payingClinic && !presentation.payingCustomer && CanStartConversation(conversation)
             && UISystem.GetSingleton().TryGetWidget<UIHome>(out var hud))
         {
             int id = storyId;

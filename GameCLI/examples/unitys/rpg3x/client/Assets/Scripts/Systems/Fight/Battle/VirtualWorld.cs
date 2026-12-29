@@ -631,7 +631,7 @@ namespace Oathx.Battle
         /// <summary>
         /// Refresh all actor relationships from the stable world roster.
         /// </summary>
-        private void RebuildRelations()
+        protected virtual void RebuildRelations()
         {
             foreach (var actor in actors.Values)
                 actor.RebuildRelations(actors.Values);

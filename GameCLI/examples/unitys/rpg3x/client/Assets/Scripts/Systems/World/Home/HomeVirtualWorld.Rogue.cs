@@ -67,12 +67,16 @@ public abstract partial class PartyVirtualWorld
     {
         if (skill == sinisterStrike && state.First(26001, execution))
         {
+            ShowTalent(26001, source, target);
             bool extra = state[26017] > 0 && (hit.flags & BattleDamageFlags.Critical) != 0
                 && damageRandom.Next(0, 100) < state[26017] * 20;
             state.combo = Math.Min(5, state.combo + (extra ? 2 : 1));
         }
         else if (skill == eviscerate && state.First(26005, execution))
+        {
             FinishCombo(source, state);
+            ShowTalent(26005, source, target);
+        }
 
         if (hit.hpChange >= f64.Zero || Aura(source, 26014) == null)
             return;
@@ -162,7 +166,9 @@ public abstract partial class PartyVirtualWorld
         {
             state.interruptTarget = chosen.actorId;
             if (RogueAction(unit, state, sprint))
+            {
                 Give(unit, unit, 26012, 3, f64.FromInt(70));
+            }
 
             return;
         }
@@ -171,6 +177,7 @@ public abstract partial class PartyVirtualWorld
             return;
 
         chosen.InterruptSkill();
+        ShowTalent(26004, unit, chosen);
         monsterControls[chosen.actorId].Stop();
         Give(unit, chosen, 26100 + school, 5);
         if (state[26008] > 0 && !IsLeader(chosen) && !monsterControls[chosen.actorId].boss)
@@ -194,16 +201,23 @@ public abstract partial class PartyVirtualWorld
         bool group = Nearby(unit.enemies, GetActorPosition(unit.actorId), f64.FromInt(3))
             .Where(value => monsters.ContainsKey(value.actorId)).Skip(1).Any();
         if ((group || IsLeader(target) || monsterControls[target.actorId].boss) && RogueAction(unit, state, rush))
+        {
             Give(unit, unit, 26020, 15);
+            ShowTalent(26020, unit, unit);
+        }
 
         if (group && RogueAction(unit, state, flurry))
+        {
             Give(unit, unit, 26014, 12);
+            ShowTalent(26014, unit, unit);
+        }
 
         if (state.combo >= 2 && Aura(unit, 26006) == null && RogueAction(unit, state, slice))
         {
             var haste = Give(unit, unit, 26006, 1, f64.FromInt(5 + 5 * state[26006]));
             haste.remainingDuration = f64.Ratio((6 + 3 * state.combo) * (10 + state[26011]), 10);
             FinishCombo(unit, state);
+            ShowTalent(26006, unit, unit);
         }
 
         if (state[26016] > 0)
@@ -228,7 +242,10 @@ public abstract partial class PartyVirtualWorld
             }
 
             if (tank > f64.Zero && own >= tank * f64.Ratio(9, 10) && world.RogueAction(unit, state, feint))
+            {
                 AddHatred(unit, -own * f64.Ratio(3, 10));
+                world.ShowTalent(26016, unit, unit);
+            }
         }
     }
 }

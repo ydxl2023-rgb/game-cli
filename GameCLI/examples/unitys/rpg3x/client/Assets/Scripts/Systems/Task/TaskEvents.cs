@@ -5,9 +5,15 @@ using Oathx.Core;
 /// </summary>
 public sealed class TaskChanged : IEvent
 {
+    /// <summary>Newly hired station contract, absent on roster refresh.</summary>
+    public int hireTaskId { get; set; }
+
     /// <summary>Current task, or null after the configured sequence ends.</summary>
     public TaskData task
     { get; set; }
+
+    /// <summary>Paid portions including the first story delivery.</summary>
+    public long deliveredPortions { get; set; }
 
     /// <summary>Completed expedition whose cargo just arrived.</summary>
     public int expeditionId { get; set; }
@@ -65,6 +71,18 @@ public sealed class TaskRequestFailed : IEvent
 /// <summary>Request a task interaction at the player's logical position.</summary>
 public sealed class TaskInteractRequested : IEvent
 {
+    /// <summary>Mission material collected during this sortie, or zero.</summary>
+    public int collectedMaterialId { get; set; }
+
+    /// <summary>Identity shared by all rooms of one expedition.</summary>
+
+    public string expeditionId { get; set; }
+
+    /// <summary>Room and route identity for the expedition checkpoint.</summary>
+    public int levelNumber { get; set; }
+
+    public int routeSeed { get; set; }
+
     /// <summary>One-based crop bed selected in Home.</summary>
     public int plotId { get; set; }
 
@@ -118,6 +136,9 @@ public sealed class TaskInteractRequested : IEvent
 /// <summary>Committed purchase, order or delivery.</summary>
 public sealed class ProductionChanged : IEvent
 {
+    /// <summary>Complete recipes paid for by this interaction.</summary>
+    public long deliveredPortions { get; set; }
+
     /// <summary>Committed counter product or ingredient.</summary>
     public int productId { get; set; }
 

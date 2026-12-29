@@ -13,6 +13,7 @@ public sealed class LevelPreviewStage : PreviewSceneStage
     private LevelMap level;
     private Material surface;
     private Mesh ground;
+    private Mesh walls;
     private Texture2D palette;
     private GameObject content;
 
@@ -50,6 +51,8 @@ public sealed class LevelPreviewStage : PreviewSceneStage
             DestroyImmediate(surface);
         if (palette)
             DestroyImmediate(palette);
+        if (walls)
+            DestroyImmediate(walls);
         if (ground)
             DestroyImmediate(ground);
     }
@@ -80,15 +83,18 @@ public sealed class LevelPreviewStage : PreviewSceneStage
         Release();
         level = map;
         content = Node($"Level {map.chapter}-{map.number:00}", null);
-        ground = LevelGround.Build(map, out palette);
+        var plan = LevelRegionPlan.Load(map.chapter);
+        ground = LevelGround.Plane(map.terrain);
+        palette = new LevelLandscape().Bake(plan, map);
+        walls = new LevelWallMesh().Build(plan);
+        LevelEnvironment.AttachWalls(Node("Ramparts", content.transform), walls,
+            AssetDatabase.LoadAssetAtPath<Material>(LevelEnvironment.shared));
         surface = new Material(Shader.Find("Universal Render Pipeline/Simple Lit"));
         surface.SetTexture("_BaseMap", palette);
         surface.SetFloat("_Smoothness", 0);
         surface.SetColor("_BaseColor", new Color(0.81f, 0.81f, 0.81f));
-        LevelGround.PreviewShadows(map, palette);
         content.AddComponent<MeshFilter>().sharedMesh = ground;
         content.AddComponent<MeshRenderer>().sharedMaterial = surface;
-        var shared = AssetDatabase.LoadAssetAtPath<Material>(LevelEnvironment.shared);
         var decor = Node("Environment", content.transform);
         foreach (var item in map.terrain.objects)
         {
@@ -99,7 +105,7 @@ public sealed class LevelPreviewStage : PreviewSceneStage
 
             var node = Node(key, decor.transform);
             node.AddComponent<MeshFilter>().sharedMesh = mesh;
-            node.AddComponent<MeshRenderer>().sharedMaterial = shared;
+            node.AddComponent<MeshRenderer>().sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>(LevelEnvironment.MaterialPath(key));
             LevelEnvironment.Place(node, mesh, item);
         }
 
@@ -119,7 +125,7 @@ public sealed class LevelPreviewStage : PreviewSceneStage
                 unit.transform.SetParent(group.transform, false);
                 unit.transform.position = LevelGround.Position(actor.point);
                 unit.transform.localScale = Vector3.one * (float)config.Scale * actor.scalePercent / 100f;
-                unit.transform.forward = actor.rank > 0 ? Vector3.back : (group.transform.position - unit.transform.position).normalized;
+                unit.transform.forward = actor.rank > 0 || actor.point.DistanceSquared(camp.center) == 0 ? Vector3.back : (group.transform.position - unit.transform.position).normalized;
             }
         }
     }
@@ -137,7 +143,17 @@ public sealed class LevelPreviewStage : PreviewSceneStage
             Handles.Label(origin + Vector3.up, "出生点");
             foreach (var camp in level.camps)
             {
-                Handles.DrawWireDisc(LevelGround.Position(camp.center), Vector3.up, camp.alertRadius * 0.5f);
+                using (new Handles.DrawingScope(Color.red))
+                {
+                    foreach (var unit in camp.monsters)
+                    {
+                        var pos = LevelGround.Position(unit.point) + Vector3.up * 2;
+                        Handles.DrawSolidDisc(pos, Vector3.up, unit.rank == 0 ? .55f : 1.15f);
+                        if (unit.rank == 4)
+                            Handles.Label(pos, "☠ BOSS");
+                    }
+                }
+
                 foreach (var actor in camp.monsters.Where(unit => unit.patrol.Count > 0))
                 {
                     var points = actor.patrol.Prepend(actor.point).Select(LevelGround.Position).ToArray();

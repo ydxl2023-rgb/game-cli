@@ -27,12 +27,18 @@ public abstract partial class PartyVirtualWorld
     /// <summary>Unopened servings shared by the village party.</summary>
     private Dictionary<int, long> portions;
 
+    /// <summary>Wait for the chief to stop before opening a serving or resuming a meal.</summary>
+    private bool mealPending;
+
     /// <summary>Only active meals need per-tick updates.</summary>
     private readonly List<int> eating = new List<int>();
 
     /// <summary>Completed batch state used to attach the correct dish.</summary>
     internal int EatingDish(int hero)
     {
+        if (hero == villageChief && mealPending)
+            return 0;
+
         return nutrition.TryGetValue(hero, out var food) && food.eatingTicks > 0 ? food.portionId : 0;
     }
 
@@ -51,7 +57,7 @@ public abstract partial class PartyVirtualWorld
     }
 
     /// <summary>Finish the action before applying food effects. Death pauses an opened meal.</summary>
-    private void AdvanceEating()
+    private void AdvanceEating(bool travelling)
     {
         for (int i = eating.Count - 1; i >= 0; i--)
         {
@@ -61,6 +67,13 @@ public abstract partial class PartyVirtualWorld
                 continue;
 
             var food = nutrition[hero];
+            if (hero == villageChief && kitchen.products[food.portionId].satiety > 0)
+            {
+                mealPending = travelling;
+                if (travelling)
+                    continue;
+            }
+
             if (unit == null || Stat(unit, UnitProperty.Hp) <= f64.Zero || --food.eatingTicks > 0)
                 continue;
 
@@ -73,6 +86,32 @@ public abstract partial class PartyVirtualWorld
                 eventRevision++;
             }
         }
+
+        if (!mealPending || travelling || Stat(actor, UnitProperty.Hp) <= f64.Zero)
+            return;
+
+        var chief = nutrition[villageChief];
+        if (chief.eatingTicks > 0)
+            return;
+
+        mealPending = false;
+        if (chief.units <= kitchen.starve * 60 && SelectFood() is TownProduct dish)
+            BeginConsumption(villageChief, chief, dish);
+    }
+
+    /// <summary>Recheck shared inventory when movement ends.</summary>
+    private TownProduct SelectFood()
+    {
+        if (requestedRevival != null)
+            return null;
+
+        foreach (var dish in kitchen.foods)
+        {
+            if (portions.TryGetValue(dish.id, out long available) && available > 0)
+                return dish;
+        }
+
+        return null;
     }
 
     /// <summary>Reserve one item before another hero can select it.</summary>
@@ -152,24 +191,37 @@ public abstract partial class PartyVirtualWorld
     /// <summary>Eat a single ripe crop after an uninterrupted gathering action.</summary>
     /// <param name="slot">Plant index.</param>
     /// <returns>Whether fruit was consumed.</returns>
-    internal bool EatFruit(int slot)
+    internal bool EatFruit(int slot, bool reserve)
     {
         var crop = kitchen.forage;
         var site = crop.sites[slot];
         var dx = position.X - f64.FromFloat(site.x);
         var dz = position.Z - f64.FromFloat(site.z);
         var reach = f64.FromFloat(crop.radius);
-        if (!IsRipe(slot) || chiefSatiety >= HeroNutrition.capacity || Stat(actor, UnitProperty.Hp) <= f64.Zero
+        if (!IsRipe(slot) || !reserve && chiefSatiety >= HeroNutrition.capacity || Stat(actor, UnitProperty.Hp) <= f64.Zero
             || chiefInRange || dx * dx + dz * dz > reach * reach)
             return false;
 
         harvestMinutes[slot] = clock.time.totalMinutes + crop.regrowMinutes;
+        if (reserve)
+        {
+            Nutrition(villageChief, clock.time.totalMinutes).fruitSaved++;
+            eventRevision++;
+        }
+        else
+            EatWildFruit();
+
+        return true;
+    }
+
+    /// <summary>Apply the same food bonus for a field crop while the village is paused.</summary>
+    internal void EatWildFruit()
+    {
+        var crop = kitchen.forage;
         var state = Nutrition(villageChief, clock.time.totalMinutes);
         state.units = Math.Min(HeroNutrition.capacity, state.units + crop.satiety * 60);
         RefreshFoodBonus(actor, state);
         eventRevision++;
-
-        return true;
     }
 
     /// <summary>Only a committed sale can issue a food bonus or a dose.</summary>
@@ -221,6 +273,7 @@ public abstract partial class PartyVirtualWorld
     {
         nutrition.Clear();
         eating.Clear();
+        mealPending = false;
         portions = (setting as HomeVirtualWorldConfigure)?.portions ?? new Dictionary<int, long>();
         kitchen = (setting as HomeVirtualWorldConfigure)?.products;
         villageChief = setting.chiefHeroId;
@@ -300,6 +353,9 @@ public abstract partial class PartyVirtualWorld
 
         if (minute >= food.nextMedicine && SelectMedicine(unit) is TownProduct dose)
         {
+            if (hero == villageChief)
+                mealPending = false;
+
             BeginConsumption(hero, food, dose);
 
             return;
@@ -308,20 +364,21 @@ public abstract partial class PartyVirtualWorld
         if (food.units > kitchen.starve * 60)
             return;
 
-        foreach (var dish in kitchen.foods)
+        if (SelectFood() is TownProduct dish)
         {
-            if (portions.TryGetValue(dish.id, out long available) && available > 0)
-            {
+            if (hero == villageChief)
+                mealPending = true;
+            else
                 BeginConsumption(hero, food, dish);
 
-                return;
-            }
+            return;
         }
 
         if (Aura(unit, hungerAura) != null && minute % kitchen.starveMinutes == 0)
         {
             var damage = Stat(unit, UnitProperty.MaxHp) * f64.Ratio(kitchen.starveDamage, 100);
-            var loss = f64.Min(damage, Stat(unit, UnitProperty.Hp) - f64.One);
+            var floor = hero == villageChief ? f64.One : f64.Zero;
+            var loss = f64.Min(damage, Stat(unit, UnitProperty.Hp) - floor);
             if (loss > f64.Zero)
                 Pulse(unit, unit, -loss, starvation: true);
         }

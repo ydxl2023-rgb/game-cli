@@ -220,6 +220,7 @@ public sealed partial class HomeWorld : PlayWorld
             cameraController.floatingJoystick = false;
         }
 
+        arrivals.Clear();
         CloseProduction();
         presentation?.CloseFormation();
         logic?.StopMove();
@@ -300,6 +301,14 @@ public sealed partial class HomeWorld : PlayWorld
     /// <param name="deltaTime">Application frame duration.</param>
     protected override void Advance(float deltaTime)
     {
+        if (pendingParty != null && weaponLoading == null)
+        {
+            var party = pendingParty;
+            pendingParty = null;
+            if (presentation.formationTask != 0)
+                Depart(room, party);
+        }
+
         if (level != null)
         {
             AdvanceExpedition(deltaTime);
@@ -317,7 +326,7 @@ public sealed partial class HomeWorld : PlayWorld
         }
 
         var ui = UISystem.GetSingleton();
-        bool visible = presentation.officeOpen || productionSite != 0
+        bool visible = presentation.officeOpen || presentation.formationOpen || productionSite != 0
             || (ui.TryGetWidget<UIHome>(out var hud) && hud.dialogueOpen)
             || ui.TryGetWidget<UICharacter>(out _);
         if (menuVisible != visible)
@@ -352,6 +361,7 @@ public sealed partial class HomeWorld : PlayWorld
             SyncNpcPosts();
             UpdateFacilityInteraction();
             UpdateProduction();
+            UpdateArrival();
             UpdateNpcVisit();
             UpdateCivilian();
             UpdateCampfire();
@@ -619,7 +629,8 @@ public sealed partial class HomeWorld : PlayWorld
         }
 
         var roles = TaskParameters.Bindings();
-        var meals = TaskParameters.Definition(roles["HeroMeals"]);
+        mealTaskId = roles["HeroMeals"];
+        var meals = TaskParameters.Definition(mealTaskId);
         mealOffer = meals;
 
         var configuration = new HomeVirtualWorldConfigure
@@ -663,8 +674,8 @@ public sealed partial class HomeWorld : PlayWorld
             heroSurgeryPercent = setting.heroSurgeryPercent,
             surgeryTicks = setting.heroSurgerySeconds * setting.tickRate,
             diningPost = posts.First(value => value.facilityId == meals.facilityId),
-            mealMinutes = meals.mealMinutes,
-            mealWindow = meals.mealWindow,
+            diningRules = meals,
+            salaryPost = F64Vector3D.FromFloat(presentation.mailboxDestination.x, 0f, presentation.mailboxDestination.z),
             mealTicks = meals.mealSeconds * setting.tickRate,
             mealRadius = ToFixed(meals.mealRadius),
             clinic = posts.First(value => Config.Excel.facilityConfig[value.facilityId].Function == "Heal"),
@@ -826,7 +837,12 @@ public sealed partial class HomeWorld : PlayWorld
     private void OnJoystickPressedChanged(bool pressed)
     {
         if (level != null)
+        {
+            if (!pressed)
+                joystick.gameObject.SetActive(false);
+
             return;
+        }
 
         if (pressed)
         {
@@ -1108,8 +1124,9 @@ public sealed partial class HomeWorld : PlayWorld
             pointerOrigin = point;
             pointerTravel = 0f;
             var ray = cameraView.ScreenPointToRay(point);
-            if (!presentation.TryPickResource(ray, out _) && !presentation.TryGetOfficeDestination(ray, out _)
-                && !presentation.TryGetFacility(ray, out _) && joystick.transform.parent.gameObject.activeInHierarchy)
+            bool free = level != null || (!presentation.TryPickResource(ray, out _)
+                && !presentation.TryGetOfficeDestination(ray, out _) && !presentation.TryGetFacility(ray, out _));
+            if (free && joystick.transform.parent.gameObject.activeInHierarchy)
             {
                 joystick.gameObject.SetActive(true);
                 joystick.transform.position = point;
@@ -1134,6 +1151,14 @@ public sealed partial class HomeWorld : PlayWorld
         joystick.OnPointerUp(pointer);
         if (pointerTravel < 8f && !HitInterface())
         {
+            if (level != null)
+            {
+                CancelPicking();
+                level.MoveTo(point);
+
+                return;
+            }
+
             var plane = new Plane(Vector3.up, new Vector3(0f, sampleHeight, 0f));
             var ray = cameraView.ScreenPointToRay(point);
             if (presentation.TryPickResource(ray, out var pickup))

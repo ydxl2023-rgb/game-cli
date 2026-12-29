@@ -124,7 +124,6 @@ public sealed partial class HomeDisplayWorld
 
             bool first = stack.kill != lastScatter;
             lastScatter = stack.kill;
-            bool gold = stack.itemId == goldId;
             var origin = new F64Vector3D(f64.FromRaw(stack.xRaw), f64.Zero, f64.FromRaw(stack.zRaw));
             if (first)
                 BurstLoot(new Vector3(origin.X.Float, 0.75f, origin.Z.Float));
@@ -149,20 +148,25 @@ public sealed partial class HomeDisplayWorld
             icon.image.sprite = null;
             fallingLoot.Add(icon);
             ShowLootShell(icon);
-            if (gold)
-            {
-                LoadLootSprite(icon, goldPileIcon);
-
-                continue;
-            }
-
-            var product = TownProducts.current.BagProduct(stack.itemId);
-            var delivery = pickupHud.Delivery(product?.id ?? stack.itemId);
-            if (delivery != null)
-                icon.image.sprite = delivery.icon;
-            else
-                LoadLootSprite(icon, UICharacter.ItemIcon(Config.Excel.itemConfig[stack.itemId]));
+            SetLootImage(icon, stack.itemId);
         }
+    }
+
+    private void SetLootImage(LootIcon icon, int id)
+    {
+        if (id == goldId)
+        {
+            LoadLootSprite(icon, goldPileIcon);
+
+            return;
+        }
+
+        var product = TownProducts.current.BagProduct(id);
+        var delivery = pickupHud.Delivery(product?.id ?? id);
+        if (delivery != null)
+            icon.image.sprite = delivery.icon;
+        else
+            LoadLootSprite(icon, UICharacter.ItemIcon(Config.Excel.itemConfig[id]));
     }
 
     /// <summary>Ignore completed loads after the icon has been recycled.</summary>
@@ -176,13 +180,15 @@ public sealed partial class HomeDisplayWorld
         });
     }
 
+    /// <summary>Shared sparkle for ground drops and harvestable plants.</summary>
+    internal Transform pickupSpark => pickupHud.Delivery(hearthRules.resource).prefab.transform.Find("PickupSpark");
+
     /// <summary>Reuse the timber prefab's sparkle without copying the timber mesh or collider.</summary>
-    private LootIcon CreateLootIcon()
+    private LootIcon CreateLootIcon(Transform parent = null)
     {
         var image = new GameObject("MonsterLoot").AddComponent<SpriteRenderer>();
-        image.transform.SetParent(root.transform, false);
-        var template = pickupHud.Delivery(hearthRules.resource).prefab.transform.Find("PickupSpark");
-        var spark = Object.Instantiate(template.gameObject, root.transform, false);
+        image.transform.SetParent(parent ? parent : root.transform, false);
+        var spark = Object.Instantiate(pickupSpark.gameObject, image.transform.parent, false);
         spark.GetComponent<ParticleSystemRenderer>().sortingOrder = 2;
         spark.SetActive(false);
 
@@ -198,7 +204,7 @@ public sealed partial class HomeDisplayWorld
         if (!icon.shell)
         {
             var orb = new GameObject("LootOrb");
-            orb.transform.SetParent(root.transform, false);
+            orb.transform.SetParent(icon.image.transform.parent, false);
             orb.AddComponent<MeshFilter>().sharedMesh = lootShell;
             icon.shell = orb.AddComponent<MeshRenderer>();
             icon.shell.sharedMaterial = icon.image.sharedMaterial;
@@ -277,8 +283,7 @@ public sealed partial class HomeDisplayWorld
             size.enabled = true;
             size.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.EaseInOut(0f, 1f, 1f, 0f));
             var renderer = emitter.GetComponent<ParticleSystemRenderer>();
-            var spark = pickupHud.Delivery(hearthRules.resource).prefab.transform.Find("PickupSpark");
-            renderer.sharedMaterial = spark.GetComponent<ParticleSystemRenderer>().sharedMaterial;
+            renderer.sharedMaterial = pickupSpark.GetComponent<ParticleSystemRenderer>().sharedMaterial;
             lootBurst.Play();
         }
 
@@ -343,51 +348,214 @@ public sealed partial class HomeDisplayWorld
                 continue;
             }
 
-            var point = icon.landing;
-            float pop = 1f;
-            float roll = 0f;
-            if (t < 1f)
-            {
-                float launch = Mathf.Min(t / 0.74f, 1f);
-                float bounce = Mathf.Max((t - 0.74f) / 0.26f, 0f);
-                float spread = launch * (1.8f - 0.9f * launch) + 0.1f * bounce;
-                point = Vector3.Lerp(icon.origin, icon.landing, spread);
-                point.y += 4f * icon.peak * launch * (1f - launch) + 0.84f * bounce * (1f - bounce);
-                roll = icon.tilt * Mathf.Sin(launch * Mathf.PI * 2f) * (1f - launch);
-                pop = Mathf.Min(1f, launch * 6f) * (1f + launch * (1f - launch));
-            }
-
-            if (flight > 0f)
-            {
-                float progress = flight * flight;
-                point = Vector3.Lerp(icon.landing, chief + Vector3.up * 1.15f, progress)
-                    + Vector3.up * (4f * progress * (1f - progress));
-            }
-
-            var view = icon.image.transform;
-            var rotation = npcCamera.transform.rotation;
-            if (t < 1f)
-                rotation *= Quaternion.Euler(0f, 0f, roll);
-
-            view.SetPositionAndRotation(point, rotation);
-            if (icon.image.sprite)
-            {
-                var size = icon.image.sprite.bounds.size;
-                float scale = 0.62f * pop / Mathf.Max(size.x, size.y);
-                view.localScale = Vector3.one * (scale * Mathf.Clamp01((1f - flight) * 5f));
-            }
-
-            var shell = icon.shell.transform;
-            shell.SetPositionAndRotation(point, rotation);
-            shell.localScale = Vector3.one * (0.49f * pop * Mathf.Clamp01((1f - flight) * 5f));
-
-            bool sparkle = t >= 1f && flight == 0f;
-            if (icon.spark.activeSelf != sparkle)
-            {
-                icon.spark.transform.position = icon.landing + Vector3.up * 0.14f - npcCamera.transform.forward * 0.12f;
-                icon.spark.SetActive(sparkle);
-            }
+            DrawLoot(icon, chief, t, flight);
         }
+    }
+
+    private void DrawLoot(LootIcon icon, Vector3 chief, float t, float flight)
+    {
+        var point = icon.landing;
+        float pop = 1f;
+        float roll = 0f;
+        if (t < 1f)
+        {
+            float launch = Mathf.Min(t / 0.74f, 1f);
+            float bounce = Mathf.Max((t - 0.74f) / 0.26f, 0f);
+            float spread = launch * (1.8f - 0.9f * launch) + 0.1f * bounce;
+            point = Vector3.Lerp(icon.origin, icon.landing, spread);
+            point.y += 4f * icon.peak * launch * (1f - launch) + 0.84f * bounce * (1f - bounce);
+            roll = icon.tilt * Mathf.Sin(launch * Mathf.PI * 2f) * (1f - launch);
+            pop = Mathf.Min(1f, launch * 6f) * (1f + launch * (1f - launch));
+        }
+
+        if (flight > 0f)
+        {
+            float progress = flight * flight;
+            point = Vector3.Lerp(icon.landing, chief + Vector3.up * 1.15f, progress)
+                + Vector3.up * (4f * progress * (1f - progress));
+        }
+
+        var view = icon.image.transform;
+        var rotation = npcCamera.transform.rotation;
+        if (t < 1f)
+            rotation *= Quaternion.Euler(0f, 0f, roll);
+
+        view.SetPositionAndRotation(point, rotation);
+        if (icon.image.sprite)
+        {
+            var size = icon.image.sprite.bounds.size;
+            float scale = 0.62f * pop / Mathf.Max(size.x, size.y);
+            view.localScale = Vector3.one * (scale * Mathf.Clamp01((1f - flight) * 5f));
+        }
+
+        var shell = icon.shell.transform;
+        shell.SetPositionAndRotation(point, rotation);
+        shell.localScale = Vector3.one * (0.49f * pop * Mathf.Clamp01((1f - flight) * 5f));
+
+        bool sparkle = t >= 1f && flight == 0f;
+        if (icon.spark.activeSelf != sparkle)
+        {
+            icon.spark.transform.position = icon.landing + Vector3.up * 0.14f - npcCamera.transform.forward * 0.12f;
+            icon.spark.SetActive(sparkle);
+        }
+    }
+
+    private readonly List<LootIcon> fieldLoot = new List<LootIcon>();
+    private readonly HashSet<(int, int)> fieldCells = new HashSet<(int, int)>();
+    internal bool collectingFieldLoot => fieldLoot.Count != 0;
+
+    /// <summary>Scatter the rolls belonging to this guard at its last live position.</summary>
+    internal void ScatterFieldLoot(LevelVirtualWorld world, Transform parent, F64Vector3D origin, int ordinal, List<HomeLoot> stacks)
+    {
+        foreach (var stack in stacks)
+        {
+            if (stack.kill != ordinal)
+                continue;
+
+            int index = fieldLoot.Count;
+            var point = world.LootPoint(origin, fieldCells, index, index * goldenAngle, 1.2f);
+            var icon = CreateLootIcon(parent);
+            icon.origin = new Vector3(origin.X.Float, 0.85f, origin.Z.Float);
+            icon.landing = new Vector3(point.X.Float, point.Y.Float + 0.52f, point.Z.Float);
+            icon.cell = world.LootCell(point);
+            icon.peak = 1.12f;
+            icon.tilt = index % 2 == 0 ? 30f : -30f;
+            ShowLootShell(icon);
+            SetLootImage(icon, stack.itemId);
+            fieldLoot.Add(icon);
+        }
+    }
+
+    /// <summary>Collect nearby drops in combat and sweep remaining spoils before settlement.</summary>
+    internal void UpdateFieldLoot(LevelWorld level, float deltaTime)
+    {
+        if (fieldLoot.Count == 0 || level.defeated)
+            return;
+
+        float radius = pickupCells * level.cellSize;
+        var chief = level.chiefPosition;
+        var position = new Vector2(chief.X.Float, chief.Z.Float);
+        for (int i = fieldLoot.Count - 1; i >= 0; i--)
+        {
+            var icon = fieldLoot[i];
+            icon.age += deltaTime;
+            if (icon.flight > 0f || icon.age >= scatterTime && (level.remaining == 0
+                || icon.age >= scatterTime + groundTime && DistanceToLoot(icon, position) <= radius * radius))
+                icon.flight += deltaTime / flightTime;
+
+            if (icon.flight >= 1f)
+            {
+                fieldCells.Remove(icon.cell);
+                DestroyFieldIcon(icon);
+                fieldLoot.RemoveAt(i);
+
+                continue;
+            }
+
+            DrawLoot(icon, level.chiefView.position, Mathf.Clamp01(icon.age / scatterTime), icon.flight);
+        }
+    }
+
+    private static void DestroyFieldIcon(LootIcon icon)
+    {
+        Object.Destroy(icon.shell.gameObject);
+        Object.Destroy(icon.image.gameObject);
+        Object.Destroy(icon.spark);
+    }
+
+    internal void ClearFieldLoot()
+    {
+        foreach (var icon in fieldLoot)
+            DestroyFieldIcon(icon);
+
+        fieldLoot.Clear();
+        fieldCells.Clear();
+    }
+
+    private LootIcon cargo;
+    private Mesh ingots;
+
+    /// <summary>Only the chief can collect the objective. Keep the field live until the pickup reaches him.</summary>
+    internal bool CollectCargo(LevelWorld level, string name, float deltaTime)
+    {
+        if (cargo == null)
+        {
+            cargo = CreateLootIcon(((LevelDisplayWorld)level.displayWorld).fieldRoot);
+            cargo.origin = level.cargoOrigin + Vector3.up * 0.85f;
+            cargo.landing = level.cargoLanding + Vector3.up * 0.52f;
+            cargo.peak = 1.25f;
+            cargo.tilt = 32f;
+            ShowLootShell(cargo);
+            ShowIngots(cargo);
+            encounterStatus.text = "靠近拾取" + name;
+            marchButton.gameObject.SetActive(false);
+        }
+
+        cargo.age += deltaTime;
+        var chief = level.chiefPosition;
+        var position = new Vector2(chief.X.Float, chief.Z.Float);
+        float radius = pickupCells * level.cellSize;
+        if (cargo.flight > 0f || cargo.age >= scatterTime + groundTime
+            && DistanceToLoot(cargo, position) <= radius * radius)
+            cargo.flight += deltaTime / flightTime;
+
+        if (cargo.flight < 1f)
+        {
+            DrawLoot(cargo, level.chiefView.position, Mathf.Clamp01(cargo.age / scatterTime), cargo.flight);
+
+            return false;
+        }
+
+        ClearCargo();
+        ShowFieldResult("已拾取" + name);
+
+        return true;
+    }
+
+    /// <summary>Three silver ingots share one mesh and the existing drop material.</summary>
+    private void ShowIngots(LootIcon icon)
+    {
+        var vertices = new List<Vector3>();
+        var colors = new List<Color32>();
+        var indices = new List<int>();
+        void Face(Color32 color, Vector3 a, Vector3 b, Vector3 c, Vector3 d)
+        {
+            int n = vertices.Count;
+            vertices.AddRange(new[] { a, b, c, d });
+            colors.AddRange(new[] { color, color, color, color });
+            indices.AddRange(new[] { n, n + 1, n + 2, n, n + 2, n + 3 });
+        }
+
+        foreach (var center in new[] { new Vector3(-0.31f, -0.3f), new Vector3(0.31f, -0.3f), new Vector3(0f, 0.04f) })
+        {
+            var a = center + new Vector3(-0.43f, 0);
+            var b = center + new Vector3(-0.36f, 0.25f);
+            var c = center + new Vector3(0.02f, 0.25f);
+            var d = center + new Vector3(0.09f, 0);
+            var edge = new Vector3(0.38f, 0.25f);
+            Face(new Color32(101, 139, 182, 255), a, b, c, d);
+            Face(new Color32(224, 249, 255, 255), b, b + edge, c + edge, c);
+            Face(new Color32(54, 78, 116, 255), d, c, c + edge, d + edge);
+        }
+
+        ingots = new Mesh { name = "MissionIngots" };
+        ingots.SetVertices(vertices);
+        ingots.SetColors(colors);
+        ingots.SetTriangles(indices, 0);
+        var model = new GameObject("Ingots");
+        model.transform.SetParent(icon.shell.transform, false);
+        model.AddComponent<MeshFilter>().sharedMesh = ingots;
+        model.AddComponent<MeshRenderer>().sharedMaterial = icon.image.sharedMaterial;
+    }
+
+    internal void ClearCargo()
+    {
+        if (cargo == null)
+            return;
+
+        DestroyFieldIcon(cargo);
+        Object.Destroy(ingots);
+        cargo = null;
     }
 
     /// <summary>The scene root owns both the icons and the particle instances.</summary>

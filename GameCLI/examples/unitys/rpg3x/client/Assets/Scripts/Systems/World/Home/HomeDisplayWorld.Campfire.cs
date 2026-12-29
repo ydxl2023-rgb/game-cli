@@ -693,8 +693,15 @@ public sealed partial class HomeDisplayWorld
             deliveryDelay -= deltaTime;
             if (deliveryDelay <= 0f)
             {
-                var delivery = deliveries.Dequeue();
+                var delivery = deliveries.Peek();
+                if (deliveryRemaining == 0)
+                    deliveryRemaining = delivery.count;
+
                 DeliverToNpc(delivery.facility, delivery.item);
+                deliveryRemaining--;
+                if (deliveryRemaining == 0)
+                    deliveries.Dequeue();
+
                 deliveryDelay = deliveries.Count == 0 ? 0f : 0.14f;
             }
         }

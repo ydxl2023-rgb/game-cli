@@ -74,6 +74,9 @@ namespace Oathx.Battle.Render
         /// <summary>World-owned presentation of static battle effects.</summary>
         private BattlePresentation battlePresentation;
 
+        /// <summary>One shared mesh for short talent cues in this world.</summary>
+        private readonly TalentVisuals talentVisuals = new TalentVisuals();
+
         /// <summary>
         /// Next expected simulation frame.
         /// </summary>
@@ -153,6 +156,12 @@ namespace Oathx.Battle.Render
                 SetState(DisplayWorldState.Ready);
         }
 
+        /// <summary>Register an existing scene view without resetting its animator or visibility.</summary>
+        protected void BindShape(int actorId, ActorShape shape)
+        {
+            shapes.Add(actorId, shape);
+        }
+
         /// <summary>
         /// Transfer a loaded shape before its actor is registered in the virtual world.
         /// </summary>
@@ -160,7 +169,7 @@ namespace Oathx.Battle.Render
         /// <param name="shape">Owned actor presentation.</param>
         public virtual void AddShape(int actorId, ActorShape shape)
         {
-            shapes.Add(actorId, shape);
+            BindShape(actorId, shape);
             if (!(shape is BuildingShape))
                 shape.transform.gameObject.SetActive(false);
         }
@@ -186,6 +195,7 @@ namespace Oathx.Battle.Render
         public void InstallBattlePresentation(BattlePresentationCatalog catalog,
             IReadOnlyDictionary<string, UnityEngine.Object> resources)
         {
+            talentVisuals.Configure(catalog.talents);
             battlePresentation = new BattlePresentation(catalog, resources, id => shapes[id]);
         }
 
@@ -216,6 +226,19 @@ namespace Oathx.Battle.Render
                     continue;
                 }
 
+                if (cmd.op == RenderOp.Talent)
+                {
+                    if (!shapes.ContainsKey(cmd.actorId))
+                        continue;
+
+                    if (cmd.executionId != 0)
+                        battlePresentation.PlayTalentAura(cmd);
+                    else if (!battlePresentation.TryPlayTalent(cmd))
+                        talentVisuals.Play(cmd, this);
+
+                    continue;
+                }
+
                 if (cmd.op == RenderOp.Vitals)
                 {
                     combatHud.Apply(cmd.actorId, cmd.readout);
@@ -229,6 +252,9 @@ namespace Oathx.Battle.Render
 
                     continue;
                 }
+
+                if (cmd.op == RenderOp.Death || cmd.op == RenderOp.Despawn)
+                    talentVisuals.Remove(cmd.actorId);
 
                 if (cmd.op == RenderOp.Despawn)
                 {
@@ -295,6 +321,7 @@ namespace Oathx.Battle.Render
                 foreach (var shape in shapes.Values)
                     shape.Update(deltaTime, interpolation);
                 battlePresentation?.Update(deltaTime);
+                talentVisuals.Update(deltaTime, this);
                 combatHud.Update(this, deltaTime);
             }
         }
@@ -328,6 +355,7 @@ namespace Oathx.Battle.Render
             {
                 SetState(DisplayWorldState.Unloading);
 
+                talentVisuals.Dispose();
                 combatHud.Dispose();
                 battlePresentation?.Dispose();
                 battlePresentation = null;
